@@ -4,10 +4,12 @@
 Generated rather than hand-typed so the 24-variable constraint system and the
 orbit chains cannot drift from what the probe measured.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import sys, snappy
 from collections import deque
-sys.path.insert(0, "/home/user/qou/computations/probes")
-sys.path.insert(0, "/home/user/qou/computations")
+sys.path.insert(0, _os_rr.path.join(_REPO, "computations/probes"))
+sys.path.insert(0, _os_rr.path.join(_REPO, "computations"))
 from borromean_angle_structure_lp_probe import gluing, ga_equalities
 
 M, N, r, edge_rows, _ = gluing(snappy, "L6a4")
@@ -236,6 +238,6 @@ src = "\n".join(L)
 # Lean uses ∧ / ∀ / ∈ ; emit them after assembling to keep the generator ASCII.
 src = (src.replace("@A@", "∧").replace("@O@", "∨").replace("forall ", "∀ ")
           .replace(" in (", " ∈ (").replace("Real", "ℝ"))
-out = "/home/user/qou/folio/quantum-observable-universe/lean/QOU/Knot/L6a4AngleStructure.lean"
+out = _os_rr.path.join(_REPO, "folio/quantum-observable-universe/lean/QOU/Knot/L6a4AngleStructure.lean")
 open(out, "w").write(src + "\n")
 print("wrote", out, "-", len(src.splitlines()), "lines")

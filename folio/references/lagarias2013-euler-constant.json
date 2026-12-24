@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lagarias2013-euler-constant",
+  "library": {
+    "docId": "arxiv-1303.1856v6",
+    "dir": "library/arxiv-1303.1856v6",
+    "pdf": "library/arxiv-1303.1856v6/1303.1856v6.pdf",
+    "stage": "sections",
+    "pages": 93,
+    "sections": 27,
+    "arxiv": "1303.1856v6"
+  },
+  "type": "article",
+  "title": "Euler's constant: Euler's work and modern developments",
+  "author": [
+    {
+      "family": "Lagarias",
+      "given": "Jeffrey C."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "number": "arXiv:1303.1856",
+  "note": "ACCESS: arXiv open access; ingested to library/arxiv-1303.1856v6/. Bull. Amer. Math. Soc. 50 (2013) 527-628 per the arXiv comments (UNVERIFIED here). Relevance: transcendence status of gamma; gamma as an exponential period, the class the Bethe log appears to sit in. PDF library/arxiv-1303.1856v6/."
+}

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-21T02:59:28.742166+00:00",
-  "commitSha": "3484afe606d9966e2d1d90129ef2d7fe379fb71c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:13:53.514602+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "D_trace_difference_classical_floor_is_1_over_8",
@@ -54,27 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24214,
+  "durationMs": 433,
   "computation": "hbar-q-order-of-binding-observables-probe",
   "scriptFile": "hbar_q_order_of_binding_observables_probe.py",
-  "scriptHash": "fb8d4fb97c0d",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "f0e6b1d547ce",
+  "scriptCommitSha": "9a5f460939667ad6740f51fc28c19cdbdfb6a017",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -218,8 +218,8 @@
     "the_two_producers_disagree": {
       "quantity": "tr_M(W_free) - tr_M(W_atom) for the deuteron = 0.147046677980408",
       "binding_canonical (convention B)": {
-        "scale_MeV": "0.78233340931",
-        "binding_MeV": "0.1150395289",
+        "scale_MeV": "0.78233355931",
+        "binding_MeV": "0.115039551",
         "vs_AME_2.22456637": "19.3374x short"
       },
       "derive_binding_chain_cooperative (convention A)": {
@@ -227,7 +227,7 @@
         "binding_MeV": "0.6155346536",
         "vs_AME_2.22456637": "3.61404x short"
       },
-      "ratio": "5.3506361",
+      "ratio": "5.3506351",
       "note": "Same trace difference, two live producers, two conventions, 5.35x apart. The registry rule 'atom level MUST use B' rests on the hbar_q^2 claim this probe refutes, so the rule cannot currently adjudicate. Recorded as an inconsistency to resolve, NOT resolved here -- picking the convention that lands closer to AME would be exactly the fit this lane keeps walking into."
     },
     "what_is_NOT_concluded": "That the hbar_q-suppressed route is refuted. Delta(net) and the Plancherel block sum both pass the classical-limit test cleanly, and Delta(net) x convention A still predicts Q_beta to 0.168%. What is refuted is the assumption -- mine, stated last turn without checking -- that the trace difference belongs to that category. It does not, and the registry's hbar_q index for it is wrong by two orders.",

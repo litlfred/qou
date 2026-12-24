@@ -89,7 +89,7 @@ def main() -> int:
     # old `mpf(Q)` was a round-trip that capped the whole sweep at ~17 digits.
     # Read the pin as the SOURCE STRING and build the mpf here, i.e. AFTER
     # `set_compute_dps()`.  Do NOT substitute the module-level `Q_MP`:
-    # `q_parameter` builds it at `mp.dps = 50`, so it is a 50-digit cap,
+    # `q_parameter` builds it at 50-digit precision, so it is a 50-digit cap,
     # BELOW `OUTPUT_DPS = 60`.  Measured against the exact 50-digit decimal
     # in `Fraction` arithmetic, `mpf(Q_50_DIGIT_STR)` built at dps 70 sits
     # 4.594e-72 from it and `Q_MP` sits 2.015e-50.
@@ -283,7 +283,7 @@ def main() -> int:
     print()
     print("─── Top 10 non-trivial closest matches ───")
     for i, m in enumerate(top10_nontrivial, 1):
-        print(f"  {i}. {m['form']:<50} = {m['value']:.6e} (residue {m['rel_residue']*100:6.3f}%)")
+        print(f"  {i}. {m['form']:<50} = {mp.nstr(m['value'], 7)} (residue {mp.nstr(m['rel_residue']*100, 5)}%)")
     print()
     if n_sub_one_pct > 0:
         print(f"→ {n_sub_one_pct} NON-TRIVIAL MATCH(ES) within 1% — investigate!")

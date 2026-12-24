@@ -1,0 +1,589 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/bar-apply-transfer-proof",
+    "path": "folio/quantum-observable-universe/mass-theory/bar-apply-transfer-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:03.940Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "(S↔P column of prop:bar-apply-transfer row) The Lean ref `bar_apply_transfer` (sibling .lean:82-85) is `lower_bound_transfer` and encodes item 1 only. Item 3 (md:20-22) is an iff, but the Lean has only the one-directional `neg_transfer` (.lean:69-75), which is not part of the ref. Item 2's positive claim (md:16-18, \"If P is continuous … bar-invariance forces P to extend symmetrically\") is not encoded anywhere. Proof: (1) is correct, and (3) is correct once (1) is applied at a⁻¹. The proof writes only \"Negate (1)\" and leaves the substitution implicit. (2): for a Prop-valued P, \"continuous\" is not defined. The argument \"every limit point of {P} is bar-conjugate to a limit point of ¬P\" (prf:4) proves nothing, so the statement claims more than is proved. prf:9-17 asserts non-degeneracy of 𝓔_q above 1/φ². This inherits the conflict with the Descartes table noted under bar-t-duality-substrate."
+      },
+      {
+        "field_hash": {
+          "md": "9bd7d85f7820",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:10:14.675Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes, label references replaced by titles, and witness/Lean file names removed from the prose. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:bar-apply-transfer row) The Lean ref `bar_apply_transfer` (sibling .lean:82-85) is `lower_bound_transfer` and encodes item 1 only. Item 3 (md:20-22) is an iff, but the Lean has only the one-directional `neg_transfer` (.lean:69-75), which is not part of the ref. Item 2's positive claim (md:16-18, \"If P is continuous … bar-invariance forces P to extend symmetrically\") is not encoded anywhere. Proof: (1) is correct, and (3) is correct once (1) is applied at a⁻¹. The proof writes only \"Negate (1)\" and leaves the substitution implicit. (2): for a Prop-valued P, \"continuous\" is not defined. The argument \"every limit point of {P} is bar-conjugate to a limit point of ¬P\" (prf:4) proves nothing, so the statement claims more than is proved. prf:9-17 asserts non-degeneracy of 𝓔_q above 1/φ². This inherits the conflict with the Descartes table noted under bar-t-duality-substrate."
+      },
+      {
+        "field_hash": {
+          "md": "d32dc6e79b07",
+          "ts": "431af8ee6463"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:36:23Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "The objections are answered by the current text: (3) is derived by applying (1) at a^{-1} and negating, with the substitution written out; (2) defines continuity of a property (indicator continuous, i.e. the truth set clopen in R_{>0}), gives the counterexample q in (a, a^{-1}) for the first clause, and proves the second clause from connectedness; the use paragraph cites bar T-duality, whose proof shows Delta(E_q) < 0 for every q > 0, so the old conflict about non-degeneracy above 1/phi^2 is gone."
+      },
+      {
+        "field_hash": {
+          "md": "b7771f527290",
+          "ts": "431af8ee6463"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:00:56.044Z",
+        "reviewed_sha": "2a113c26045f6777a98a6070332327108b90b729",
+        "notes": "The objections are answered by the current text: (3) is derived by applying (1) at a^{-1} and negating, with the substitution written out; (2) defines continuity of a property (indicator continuous, i.e. the truth set clopen in R_{>0}), gives the counterexample q in (a, a^{-1}) for the first clause, and proves the second clause from connectedness; the use paragraph cites bar T-duality, whose proof shows Delta(E_q) < 0 for every q > 0, so the old conflict about non-degeneracy above 1/phi^2 is gone. [Re-stamped after wording fix (no bare not-proved-here line); mathematics unchanged.]"
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:03:10.000Z",
+        "reviewed_sha": "4b0671b8ea9b7a42963536e0f38e6f2fcc00cd11",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.163Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.200Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.240Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.278Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.317Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.355Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.394Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      },
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.548Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "'The bar-transfer principle establishes that a one-sided substrate bound ... yields the bar-conjugate bound.' sits AFTER the QED box and opens the application discussion, so it functions as a lead-in rather than a closing restatement; the block ends on a four-item list of eligible predicates. MATH FINDINGS recorded here (see notes).",
+        "notes": "STANDING-TRAP FINDINGS, report only, do not fix inline. (1) The clause-(2) argument is not a proof: 'Under continuity, every limit point of {q : P(q)} is bar-conjugate to a limit point of not-P, forcing the symmetric extension.' P is Prop-valued, so 'continuous' can only mean locally constant, and on the connected R_{>0} that makes P constant - the conclusion is then vacuous rather than derived. The counterexample in the same clause is correct and does the real work; only the continuity half is unsupported. (2) The counterexample is described as 'bar-invariant on (a, a^{-1}) but false outside'; the indicator of a bar-symmetric interval is bar-invariant on ALL of R_{>0}, which is what makes it a valid instance of the hypothesis - as written it reads as if the hypothesis were only locally satisfied. (3) The worked application transfers 'q_0 > 1/phi^2 => E_{q_0} non-degenerate' to 'q_0 < phi^2 => E_{1/q_0} non-degenerate'. Clause (1) literally outputs E_{q_0}, not E_{1/q_0}; the two agree by bar-invariance, but the displayed step is not the clause being applied. (4) Band checked: phi^2 = 2.618033988750, 1/phi^2 = 0.381966011250, and q_0 = 1.1099785827513808 lies in the super-classical wing (1, phi^2) as the text says. Section 7a generator convention respected (sigma_i, never T). (5) Two trailing spaces at line ends in the clause block."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.433Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.472Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "1c781921ac0c",
+          "ts": "fcde2bf646b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:e00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:30:56.510Z",
+        "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of the proof block: three clause proofs, worked bar-application, and the eligible-predicate list. All ten categories judged."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d32dc6e79b07",
+          "ts": "431af8ee6463"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:36:23Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "notes": "Parts 1 and 3 are bar_apply_transfer (both iffs). Part 2 is now formal in the sibling .lean (verified exit 0, sorry-free): two_sided_extension_fails (the bar-invariant property q in (a, a^{-1}) holds on the interval and fails at a^{-1} + 1) and two_sided_extension_of_clopen (truth set clopen in Ioi 0 and P on a non-empty (a, a^{-1}) gives P on all of R_{>0}), with continuity read as in the narrative."
+      },
+      {
+        "field_hash": {
+          "md": "b7771f527290",
+          "ts": "431af8ee6463"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:00:56.068Z",
+        "reviewed_sha": "2a113c26045f6777a98a6070332327108b90b729",
+        "notes": "Parts 1 and 3 are bar_apply_transfer (both iffs). Part 2 is now formal in the sibling .lean (verified exit 0, sorry-free): two_sided_extension_fails (the bar-invariant property q in (a, a^{-1}) holds on the interval and fails at a^{-1} + 1) and two_sided_extension_of_clopen (truth set clopen in Ioi 0 and P on a non-empty (a, a^{-1}) gives P on all of R_{>0}), with continuity read as in the narrative. [Re-stamped after wording fix (no bare not-proved-here line); mathematics unchanged.]"
+      }
+    ]
+  }
+}

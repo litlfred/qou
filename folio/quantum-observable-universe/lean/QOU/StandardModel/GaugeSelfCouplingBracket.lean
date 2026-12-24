@@ -29,11 +29,9 @@ What is proved here, all over a generic commutative ring `R` (§7c) except the l
   chirality sandwich `Π_L(s) X Π_R(s)` squares to zero (`sandwich_sq`) and satisfies
   `[s, Π_L X Π_R] = (q + q⁻¹) • Π_L X Π_R` (`sandwich_ad`): sandwiches are the charged root
   directions with respect to the Cartan `s`. Generic ring with a unit `q`.
-* `wwgamma_reduces`: `τ (x * [s⁴, t⁴]) = f₄² · τ (x * [s, t])` for every linear `τ`. The nonzero
-  value of the generator factor in the two-dimensional block is an exact computation in
-  `computations/probes/gauge_self_coupling/`, not restated in Lean here (a concrete matrix
-  representation over a field would be a new strangler crossing; a ring-first endomorphism version
-  is future work).
+* `wwgamma_reduces`: `τ (x * [s⁴, t⁴]) = f₄² · τ (x * [s, t])` for every linear `τ`. The value
+  of the generator factor, for every cyclic trace, is proved in
+  `QOU.StandardModel.GaugeSelfCouplingValue` (`wwgamma_value`, `theta_block`).
 
 No measured value enters. Nothing here is wired.
 -/
@@ -163,8 +161,8 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 /-- **W W γ reduces to the generator triple.** For any `R`-linear `τ` (cyclic or not) and any `x`,
 `τ (x * [s⁴, t⁴]) = f₄² · τ (x * [s, t])`. With `x = V = σ₀σ₁⁻¹` this is the W W γ vertex
 (coefficient `φ₀₁`); its generator factor `τ (V * [σ₀, σ₁])` equals `−(q² + 1 + q⁻²)` in the
-two-dimensional block trace (exact computation, `gauge_self_coupling_probe.py`; not restated here,
-because a concrete 2×2 representation would add a strangler crossing). -/
+two-dimensional block trace (`generator_triple`, `theta_block` in
+`QOU.StandardModel.GaugeSelfCouplingValue`). -/
 theorem wwgamma_reduces (τ : A → R) (hsmul : ∀ (c : R) (x : A), τ (c • x) = c * τ x) (h : R) (s t x : A) (hs : s * s = h • s + 1)
     (ht : t * t = h • t + 1) :
     τ (x * (s ^ 4 * t ^ 4 - t ^ 4 * s ^ 4))

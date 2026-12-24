@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-16T02:32:03.621508+00:00",
-  "commitSha": "151a1a22060801fa50abb638233a9d8eb0d68e83",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:16:51.657462+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "the complex Sabra q-ladder conserves energy inviscidly (per-triad coefficient sum is zero on any ladder; drift is RK2 only)",
@@ -27,22 +27,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 41036,
+  "durationMs": 57808,
   "computation": "qns-phase-decorrelation-probe",
   "scriptFile": "qns_phase_decorrelation_probe.py",
   "scriptHash": "68792981e659",
-  "scriptCommitSha": "69e6123f1614192675ebca40909ff2bf370baf3c",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qns_phase_decorrelation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qns_phase_decorrelation_probe.py"
   },
   "description": "SF10 (bean qou-wgyz): phase-decorrelation probe for the SF arc's irreducible caveat. Complex Sabra-type q-shell model (per-triad exact energy conservation on the [n]_q ladder, delta = 0.5, two deterministic phase windings), compared rung-by-rung against the real DN model at matched eps. Measures the modulus damped-forced ratio (the rung_equilibrium_forced instance — no new Lean needed, the invariant applies verbatim to moduli) and the coherence ratio sup|u_n|(Sabra)/sup u_n(DN). Scope (a); float64 complex RK2 exploratory tier; one phase-dynamical model class, not full NS sweeping.",
   "data": {

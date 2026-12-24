@@ -150,24 +150,35 @@ def main() -> int:
         all_ev = [e for evs in spec.values() for e in evs]
         distinct = sorted(set(complex(round(e.real, 5), round(e.imag, 5)) for e in all_ev),
                           key=lambda z: (z.real, z.imag))
-        # pick the largest-|λ| block and verify a Lagrange projector is idempotent
+        # pick the largest-|λ| block and verify a Lagrange projector is idempotent in mpmath
         big = max(spec, key=lambda s: len(spec[s]))
         B, dim = beta_matrix(big, word, q0)
-        Bnp = _to_np(B, dim)
-        d_ev = sorted(set(complex(round(e.real, 6), round(e.imag, 6))
-                          for e in np.linalg.eigvals(Bnp)), key=lambda z: z.real)
-        _, resid = lagrange_spectral_projector(Bnp, d_ev[-1], d_ev)
+        eigs_mp, _ = mp.eig(B)
+        # Cluster distinct eigenvalues at mpmath working precision
+        d_ev_mp = []
+        for ev in sorted(eigs_mp, key=lambda z: (mp.re(z), mp.im(z))):
+            if not any(abs(ev - u) < mp.mpf("1e-12") for u in d_ev_mp):
+                d_ev_mp.append(ev)
+        target_mp = d_ev_mp[-1]
+        P_mp = mp.eye(dim)
+        I_mp = mp.eye(dim)
+        for mu in d_ev_mp:
+            if abs(mu - target_mp) < mp.mpf("1e-12"):
+                continue
+            P_mp = P_mp * (B - mu * I_mp) / (target_mp - mu)
+        diff_mp = P_mp * P_mp - P_mp
+        resid_mp = max(abs(diff_mp[i, j]) for i in range(dim) for j in range(dim))
         mult = q1_swap_multiplicities(m, n)
         tot_sym = sum(v["dim_sym_+1"] for v in mult.values())
         tot_anti = sum(v["dim_antisym_-1"] for v in mult.values())
         rows.append({"m_block": m, "n_strands": n, "word_len": len(word),
                      "n_distinct_eigs": len(distinct),
-                     "projector_idempotency_resid": resid,
+                     "projector_idempotency_resid": mp.nstr(resid_mp, 20),
                      "total_dim_sym_q1": tot_sym, "total_dim_antisym_q1": tot_anti})
         print(f"\n  m={m}, n={n}: β word length {len(word)}, "
               f"{len(distinct)} distinct eigenvalues across λ⊢{n}")
         print(f"    Lagrange projector (top eigval, block {big}, dim {dim}): "
-              f"‖P²−P‖ = {resid:.2e}  {'✓ idempotent' if resid < 1e-6 else '✗'}")
+              f"‖P²−P‖ = {mp.nstr(resid_mp, 6)}  {'✓ idempotent' if resid_mp < mp.mpf('1e-6') else '✗'}")
         print(f"    q→1 anchor: Σ dim S²(bosonic) = {tot_sym}, "
               f"Σ dim Λ²(fermionic) = {tot_anti}  (total {tot_sym+tot_anti})")
 
@@ -185,10 +196,11 @@ def main() -> int:
         "generator-level rank case in QOU.Hecke.SpectralProjector."
     )
     w.add_data("demos", rows)
+    max_resid_mp = max(mp.mpf(r["projector_idempotency_resid"]) for r in rows)
     w.add_assertion(
         name="lagrange_projector_idempotent",
-        computed=max(r["projector_idempotency_resid"] for r in rows),
-        expected=0.0, tolerance=1e-6,
+        computed=mp.nstr(max_resid_mp, 20),
+        expected="0", tolerance="1e-6",
         source="max ‖P²−P‖ over the demo blocks — the full-matrix spectral "
                "projector built from β's actual spectrum is idempotent.",
     )

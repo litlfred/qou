@@ -15,7 +15,8 @@
   "title": "Leading-order chiral mass laws for the model's pions and kaons",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-strange-ratio-from-kaon-pion-core"
   ],
   "cites": [
     "references/dashen1969",

@@ -34,16 +34,13 @@ the classification proves. -/
 def IsTotallyGeodesic (S : Set E) : Prop :=
   ∀ x ∈ S, ∀ y ∈ S, ∀ γ : ℝ → E, IsHypMinimizer γ x y → ∀ t ∈ Set.Icc (0 : ℝ) 1, γ t ∈ S
 
-/-- **THE WALL — geodesic uniqueness in `H³`, an open conjecture.**  Between two
-points of `H³`, a constant-speed minimiser is unique (pointwise on `[0,1]`).
+/-- **Geodesic uniqueness in `H³`.**  Between two points of `H³`, a constant-speed
+minimiser is unique (pointwise on `[0,1]`).
 
-This is the one genuinely open, Mathlib-scale input of the whole T2 development.
-It is axiomatised as a `class` with a **content-bearing** field — a real
-`∀`-quantified equality, the honest uniqueness proposition — and is deliberately
-given **NO instance**: the open state is a content-bearing carrier with no
-witness, per AGENTS.md §3b-tax.  It is a *primary* conjecture (no other
-conjecture class appears in its signature).  Existence of minimisers is part of
-the same wall and is likewise not asserted. -/
+The statement is a class so that this file does not depend on its proof. It is
+proved: `hypMinimizerUnique_derived` builds the witness, the instance is declared
+in `TotallyGeodesicUnconditional`, and `exists_unique_hypMinimizer` proves that a
+minimiser exists as well (both under `HyperbolicGeodesicUniqueness/`). -/
 class HypMinimizerUnique : Prop where
   unique : ∀ x ∈ upperH, ∀ y ∈ upperH, ∀ γ δ : ℝ → E,
     IsHypMinimizer γ x y → IsHypMinimizer δ x y →

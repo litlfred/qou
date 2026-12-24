@@ -106,7 +106,7 @@ def main() -> int:
     sign_flip = Sv["proton"] * Sv["muon"] < 0
 
     # ---- 2. slope level: the swing is S'(q*)*(dq) ----
-    qstar = mp.findroot(S, (qp + qm) / 2)
+    qstar = mp.findroot(S, (qp + qm) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     hh = mp.mpf("1e-18")
     Sprime = (S(qstar + hh) - S(qstar - hh)) / (2 * hh)
     swing_pred = Sprime * (qp - qm)

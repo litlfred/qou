@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-09T19:32:32.132824+00:00",
-  "commitSha": "4b706cee6e392099574cc34b7a52d7cc480cd0b7",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:26:28.854477+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "deuteron_trefoil_betti_one_is_2",
@@ -42,23 +42,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 7,
   "computation": "nastokes-transverse-curvature-seifert",
   "scriptFile": "nastokes_transverse_curvature_seifert_probe.py",
-  "scriptHash": "f2f892727cb3",
-  "scriptCommitSha": "838ef79f6bc846d394cdcfb4746b86dd3cf4c367",
+  "scriptHash": "ff49c8961b02",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/nastokes_transverse_curvature_seifert_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/nastokes_transverse_curvature_seifert_probe.py"
   },
   "description": "Forward Seifert-Betti magnitude of the transverse NA-Stokes surface curvature (qou-prjo geometric route), vs AME as fixed ratios. b₁ = c−s+1; deuteron trefoil anchor b₁=2; links = A−1; b₁(A)=2(A−1). Diagonal (∝b₁) undershoots 4He, off-diagonal (∝C(b₁,2)) overshoots; AME bracketed between. Additive envelope exactly linear (pairwise cap). T vs 3He splitting invisible (isospin-blind). NO CLOSURE (scope-(a)); magnitude needs the missing transport/surface-2-form data. No fit, no AME inversion, 0 free parameters.",
   "auditOnly": "docs/audits/2026-08-08-nastokes-transverse-surface-curvature-geometric-route.md",

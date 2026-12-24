@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5949b63fca9f",
+          "ts": "4010f93f4ca7",
+          "lean": "57619eb2527d",
+          "lean_statement": "311b75157700"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T14:55:12.984Z",
+        "reviewed_sha": "3dcc183203bf325916133e11a06d36c3937fdd67",
+        "evidence": "Proof items 1-3 match calibration_lengths_statement: integer system, cleared trace identity 4q^5(q^2+1)^2 tr = -(q^2-1)S16 with f(q+1)S16 = 4q^6(q^2+1)^2 (calTwo_mul_trace, trace_zD_delta), and 5f-4 = (q-1)C/((q+1)S16) with C(1) = -264, (q+1)S16(1) = 20 (calTwo_sub_four_fifths, calTwo_slope_data). Reviewed 2026-12-22."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T14:55:12.984Z"
+}

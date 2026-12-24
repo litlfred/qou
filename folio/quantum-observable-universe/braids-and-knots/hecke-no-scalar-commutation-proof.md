@@ -7,5 +7,3 @@ $$
 against the hypothesis. So no scalar $\mu$ exists.
 
 For distant generators the commutation $\sigma_i\sigma_j = \sigma_j\sigma_i$ is one of the defining relations of the Hecke algebra.
-
-In Lean (`HeckeTemperleyLieb/HeckeNoScalarCommutation.lean`): the trace values are `trace_values`, using the ring-level convention-D trace `normalizedOcneanuTrace`; the theorem is `no_scalar_commutation`, and the distant case is `far_commute`.

@@ -8,7 +8,8 @@ branched over its 12 vertices. The abstract dart model of the same cover is
 `QOU.BringsSurface.IcosahedralBranchedCoversG2.deg3_icosahedral_surface` (genus 4, `A₅`-free,
 orbifold signature `(0; 2, 5, 5)`). This file gives it as a list of triangles, so that graph
 computations (Kron reduction, Foster, spectra) can run on it directly. The isomorphism between
-the two models is not proved here.
+the two models is not proved here; `QOU.Brings.A5Action` proves directly that `A₅` acts on this
+table with signature `(0; 2, 5, 5)`.
 
 The table is produced by `computations/probes/icosahedral_volume/bring_lifted_tiling.py`: lifted
 triangles are the 60 elements of `A₅`, and the edge gluing is the unique one (up to the base

@@ -264,7 +264,7 @@ def main() -> int:
 
     builder.add_assertion(
         name="cache_coverage_complete",
-        computed=cache_coverage > 0.999999,
+        computed=cache_coverage > 1 - 1e-6,
         expected=True,
         tolerance=mp.mpf(0),
         source="cached_sum / reported_tr_M",

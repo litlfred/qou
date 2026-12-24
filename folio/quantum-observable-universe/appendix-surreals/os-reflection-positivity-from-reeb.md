@@ -19,7 +19,7 @@ In the QOU framework:
 
 | OS axiom | QOU input |
 |----------|-----------|
-| OS0 (temperedness) | $\tau_{\mathrm{arch}}$ images of partial products $\Phi_n$ are tempered by the [archimedean limit conjecture](#conj:dilogarithm-archimedean-limit) at every $x \in (0, 1)$. |
+| OS0 (temperedness) | $\tau_{\mathrm{arch}}$ images of partial products $\Phi_n$ are tempered by the [archimedean limit theorem](#thm:dilogarithm-archimedean-limit) at every $x \in (0, 1)$. |
 | OS1 (Euclidean covariance) | $S_5$-action on Bring's coordinate ring is the categorical lift of the $\mathrm{SO}(4) / \mathrm{Spin}(4)$ rotation group, and the [$\mathbb{Z}_2 \hookrightarrow U(1)_{\xi}$](#conj:reeb-u1-chart-swap) hierarchy is the Euclidean time translation. |
 | **OS2 (reflection positivity)** | **This conjecture.** |
 | OS3 (symmetry / locality) | Nakayama-covariant braiding and $\ast$-hermiticity on $A / \mathrm{rad}\,\tau$. |

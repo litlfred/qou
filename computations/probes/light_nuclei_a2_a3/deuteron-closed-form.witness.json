@@ -57,10 +57,10 @@
  "lean": "qou:QOU.MassTheory.GammaGammaDeuteron.one_lt_ratio",
  "note": "PROBE. The bond alone raises the deuteron trace for every q > 1, so it unbinds under the log law; scope (b) for this word and trace only, says nothing about a closure with further terms. No fit, no selection; AME not used.",
  "scriptFile": "deuteron_closed_form_probe.py",
- "scriptHash": "ca7c845816ef",
- "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
- "commitSha": "700670f381c9bff893418863aee0f2dcbc34e318",
+ "scriptHash": "ca5dc84cefc9",
+ "scriptCommitSha": "380f1ed938eaf680febda6988b10e72d831d36ba",
+ "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
  "engine": "python",
- "computedAt": "2026-12-19T05:41:30.461628+00:00",
+ "computedAt": "2026-12-22T11:18:42.362877+00:00",
  "durationMs": 0
 }

@@ -13,6 +13,7 @@ export default proposition({
   title: "Bring's surface supplies the data of a quantum observable universe",
   uses: [
     "def:brings-surface",
+    "def:quantum-observable-universe",
     "thm:qu-to-qou",
     "prop:yekutieli-lifting",
     "lem:brings-euler-characteristic",

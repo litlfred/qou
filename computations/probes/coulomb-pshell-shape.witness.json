@@ -43,5 +43,9 @@
     "Z=6: cumulative sum = Lean double sum": true,
     "Z=7: cumulative sum = Lean double sum": true,
     "Z=8: cumulative sum = Lean double sum": true
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T17:34:20.943317+00:00",
+  "scriptHash": "ad89153192af",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5"
 }

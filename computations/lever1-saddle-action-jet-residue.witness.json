@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:12:32.457101+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T09:40:35.198147+00:00",
+  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "assertions": [
     {
       "name": "saddle_actions_computed_and_jet_exactness_exclusion",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 240,
   "computation": "lever1-saddle-action-jet-residue",
   "scriptFile": "lever1_saddle_action_jet_residue_probe.py",
-  "scriptHash": "a1af67f237f0",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "e2f89a5a675f",
+  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -63,14 +61,14 @@
       "(-1.760333434582082242517040835672694628644360099803589601391963262790653 + 1.772841517310809880247709224573162878981684062295364670606306945109148j)"
     ],
     "pair_action_abs": [
-      0.42936841466982467,
-      2.498347623211879,
-      2.498347623211879
+      "0.429368414669824696993674869271447305859682903518893245035426",
+      "2.49834762321187894180915005982362953111217910048817175639945",
+      "2.49834762321187894180915005982362953111217910048817175639945"
     ],
     "abs_over_inv_sqrt2": [
-      0.6072186352807011,
-      3.5331970922688263,
-      3.5331970922688263
+      "0.607218635280701068276137594391290794553664184371330960673870",
+      "3.53319709226882632741452783694522496605972989843708302932003",
+      "3.53319709226882632741452783694522496605972989843708302932003"
     ],
     "colliding_pair_same_both_ends": false,
     "res_infinity_n0": [

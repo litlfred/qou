@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ruedenberg1962",
+  "type": "article-journal",
+  "title": "The Physical Nature of the Chemical Bond",
+  "author": [
+    {
+      "family": "Ruedenberg",
+      "given": "Klaus"
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "34",
+  "issue": "2",
+  "page": "326-376",
+  "issued": {
+    "date-parts": [
+      [
+        1962
+      ]
+    ]
+  },
+  "DOI": "10.1103/RevModPhys.34.326",
+  "note": "Metadata only, no library copy. Cited by the anharmonic vibrational ladder work (bean qou-zf3c, PR #13600); added with the 2026-12-11 H2 intake."
+}

@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "barnich-brandt-henneaux2000",
+  "library": {
+    "docId": "arxiv-hep-th-0002245v3",
+    "dir": "library/arxiv-hep-th-0002245v3",
+    "pdf": "library/arxiv-hep-th-0002245v3/0002245v3.pdf",
+    "stage": "sections",
+    "pages": 150,
+    "sections": 103,
+    "arxiv": "hep-th/0002245"
+  },
   "type": "article-journal",
   "title": "Local BRST cohomology in gauge theories",
   "author": [
@@ -29,5 +38,5 @@
       ]
     ]
   },
-  "note": "Owner upload 2026-12-13; held in library/arxiv-hep-th-0002245v3/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083)."
+  "note": "Owner upload 2026-12-13; held in library/arxiv-hep-th-0002245v3/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083). PDF library/arxiv-hep-th-0002245v3/."
 }

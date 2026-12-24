@@ -52,7 +52,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from witness_base import WitnessBuilder  # noqa: E402
 
 START = time.monotonic()
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 # Substrate q0 (proton-anchored). FALSIFICATION reference only -- not tuned.
 #
@@ -71,13 +71,13 @@ mp.mp.dps = 60
 # experimental (proton) pin. Taking the constant by import closes the class --
 # a literal cannot drift from a source it does not have.
 from q_parameter import Q_50_DIGIT_STR as _Q0_PROTON_STR  # noqa: E402
+from codata_constants import M_P_MEV_VALIDATION as M_P_MEV  # noqa: E402 — registry (no inline literal)
 
 Q0_STR = _Q0_PROTON_STR
-Q0 = mp.mpf(Q0_STR)
-
-# PDG / CODATA falsification references (NOT fit targets).
-from codata_constants import M_P_MEV_VALIDATION as M_P_MEV  # noqa: E402 — registry (no inline literal)
-M_N_MINUS_M_P_MEV = mp.mpf("1.29333236")   # m_n - m_p, PDG 2024 (MeV)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q0 = mp.mpf(Q0_STR)
+    # PDG / CODATA falsification references (NOT fit targets).
+    M_N_MINUS_M_P_MEV = mp.mpf("1.29333236")   # m_n - m_p, PDG 2024 (MeV)
 
 
 # ---------------------------------------------------------------------------
@@ -149,6 +149,11 @@ def main() -> int:
     above stay at module level, so they remain importable, which is what
     the gate needs.
     """
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _run()
+
+
+def _run() -> int:
     w = WitnessBuilder("inter-nucleon-linked-channel", engine="mpmath+sympy",
                        start_time=START)
     w.set_description(

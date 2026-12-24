@@ -10,7 +10,7 @@ values on the cited `5₂` pair `(4, 3)` (`(7, 1)`, chiral) and on the amphichir
 pair `(3, 3)` (odd part `0`, `τ`-fixed). The input constants `4, 3` are the cited
 entries of the `q → 0` Stokes matrices, as in the narrative.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/dt-spectrum-bar-eigenspace.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/dt-spectrum-bar-eigenspace.md
 -/
 
 namespace QOU.MassTheory.Backing.DtSpectrumBarEigenspace

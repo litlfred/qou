@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L46",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L46",
+      "ref": "docs/coordination/owner-rulings.md#L240",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L240",
       "quote": "New PR after 13206 merges … Yes, open the PR"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 46"
+      "note": "from owner-rulings.md line 240"
     }
   ],
   "summary": "The observations agreement reviews and the Wenzl-weight Lean lemma ship as a second PR after #13206 merges",
   "createdAt": "2026-12-08",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L46",
+  "targetLabel": "docs/coordination/owner-rulings.md#L240",
   "tags": {
     "roles": [
       "adjudicator",

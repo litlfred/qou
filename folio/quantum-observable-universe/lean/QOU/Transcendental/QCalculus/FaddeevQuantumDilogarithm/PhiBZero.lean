@@ -14,7 +14,7 @@ namespace QOU.MathlibExt.FaddeevQuantumDilogarithm
 
 open Complex
 
-/-- **Faddeev `Φ_b` (conjecture-class, §3b).** `Φ : ℂ → ℂ` satisfies the two
+/-- **Faddeev `Φ_b`: the two shift equations.** `Φ : ℂ → ℂ` satisfies the two
 modular-double `q`-difference equations of the non-compact quantum dilogarithm
 at modular parameter `b > 0`:
 $$\Phi_b(z - \tfrac{ib}{2}) = \bigl(1 + e^{2\pi b z}\bigr)\,\Phi_b(z + \tfrac{ib}{2}),
@@ -34,14 +34,17 @@ evaluator `computations/qbeta/phi_b_evaluator.py`:
 `|Φ_b(z − i/(2b))| ≈ 1.11e−6 ≠ 0` while the `k = 0` dual product factor at
 `z + i/(2b)` vanishes to `3e−34`).  An unguarded `∀ z` axiom is therefore
 unsatisfiable by any total-function encoding of `Φ_b`; the guard excludes
-exactly the dual pole lattice.  `shift_b` needs no guard: its prefactor-zero
-points are genuine *zeros* of `Φ_b` (numerator/compact half), where
-`0 = 0 · Φ(·)` holds.
+exactly the dual pole lattice.  `shift_b` carries no guard, so it fixes the value
+of the total function `Φ` to be `0` wherever its prefactor vanishes, and on the
+`b`-lattice below. A total function with these values exists for every `b` with
+`Re b > 0` (`Complex.Faddeev.fibrePhi_faddeevPhi`). For real `b` whose square is a
+ratio of two odd positive integers the origin is one of these points, and there the
+class misses the value `Φ_b(0) ≠ 0`.
 
-The `sorry`-free consequences below hold for *any* `Φ` in this class; the open
-conjecture is that the integral `Φ_b` **is** such a `Φ` (on the `Im b² > 0`
-substrate branch this is discharged by the modular-double product — see
-`QOU.MathlibExt.PhiBProd`; the `|q| = 1` fibre regime, real `b`, remains open). -/
+The consequences below hold for *any* `Φ` in this class. On the `Im b² > 0` branch
+the modular-double product is an instance (`QOU.MathlibExt.PhiBProd`); on the `|q| = 1`
+fibre regime, real `b > 0`, the continued Faddeev integral is one
+(`Complex.Faddeev.fibrePhi_faddeevPhi`). -/
 class FaddeevPhi (b : ℂ) (Φ : ℂ → ℂ) : Prop where
   /-- `Re b > 0` (covers real `b > 0` — the `|q| = 1` fibre regime — and the
   product-supported substrate branch `arg b = π/4`). -/

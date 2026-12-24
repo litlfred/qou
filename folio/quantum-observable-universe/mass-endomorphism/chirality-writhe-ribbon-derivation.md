@@ -18,4 +18,15 @@ $$
 
 *where $h = q - q^{-1}$ and $\kappa_\lambda = \sum_{x \in \lambda} c(x)$ is the total content of $\lambda$. In particular $a^{\mathrm{fr}}_K(\beta) = 1 + w(\beta)\,h + O(h^2)$ whenever $\langle c\rangle_\beta = 1$.*
 
-The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the :refterm[chirality factor]{#frobenius-self-pairing-chirality} in the Kauffman framing; its identification with the normalised Frobenius self-pairing is pending.
+The expansion comes from an identity that holds at every $q$ where $\mathrm{tr}_M(\beta) \neq 0$,
+
+$$
+  a^{\mathrm{fr}}_K(\beta) - 1
+  \;=\;
+  h\,\frac{\sum_\lambda y_\lambda\,\chi^\lambda(\beta)\;q^{w\kappa_\lambda}[w\kappa_\lambda]_q}{\sum_\lambda y_\lambda\,\chi^\lambda(\beta)},
+  \qquad w = w(\beta),
+$$
+
+with $[m]_q = (q^m - q^{-m})/(q - q^{-1})$: the deviation from $1$ is $h$ times the average of $q^{w\kappa}[w\kappa]_q$, which becomes $w\,\kappa$ at $q = 1$.
+
+The first-order Hecke deformation factor is therefore fixed by the topological writhe, weighted by the average content. The ribbon-framed factor is read as the :refterm[chirality factor]{#frobenius-self-pairing-chirality} in the Kauffman framing; it does not agree with the normalised Frobenius self-pairing in general, whose [values](#prop:chirality-self-pairing-values) on the trefoil have first-order term $0$, $0$ or $3zh$ under the three readings of $\beta^*$.

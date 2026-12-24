@@ -69,7 +69,7 @@ representation theory alone: the **Murphy product** `Φ_n = L_0 L_1 ⋯ L_n ∈ 
 Items 1 and 3 hold over any field with `q ≠ 0` not a root of unity (the genericity Ram 4.1
 presupposes); the Wedderburn form adds `CharZero`.  Items 2 and 4 are over `ℤ`.
 
-Refs: [ram1997] Theorem 4.1; [murphy1992]; [hoefsmit1974]; [kassel-turaev2008].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974]; [kassel-turaev2008].
 -/
 
 namespace QOU.Nuclear.IsospinCasimirTwist
@@ -128,7 +128,6 @@ theorem seminormalRep_murphyProd_scalar {K : Type*} [Field K] (q : K) (hq0 : q �
     seminormalRep q hq0 hq2 n hN (murphyProd K q q⁻¹ n n)
       = q ^ (2 * ∑ c ∈ μ.cells, cellContent c)
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
   rw [seminormalRep_murphyProd q hq0 hq2 n hN n le_rfl]
   ext T U
   by_cases h : T = U
@@ -360,7 +359,6 @@ theorem seminormalRep_barSymTwist {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
     seminormalRep q hq0 hq2 n hN (barSymTwist K q q⁻¹ n)
       = (q ^ (2 * ∑ c ∈ μ.cells, cellContent c) + q ^ (-(2 * ∑ c ∈ μ.cells, cellContent c)))
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
   rw [barSymTwist, map_add, seminormalRep_murphyProd_scalar q hq0 hq2 n hN,
     seminormalRep_murphyProdInv q hq0 hq2 n hN n le_rfl, add_smul]
   congr 1

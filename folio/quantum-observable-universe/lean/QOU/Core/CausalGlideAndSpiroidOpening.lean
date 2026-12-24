@@ -1,3 +1,5 @@
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -110,17 +112,14 @@ theorem first_step_q_sub_one {ε q₁ : R} (hq₁ : (1 - ε) * q₁ = 1) :
     q₁ - 1 = q₁ * ε := by
   linear_combination hq₁
 
-/-- Over any integral domain, a non-zero invertible first step `ε ≠ 0` with `(1 - ε) * q₁ = 1`
+/-- Over any commutative ring, a non-zero first step `ε ≠ 0` with `(1 - ε) * q₁ = 1`
 forces `q₁ - 1 ≠ 0` (`q₁ ≠ 1`). -/
-theorem first_step_q_sub_one_ne_zero [IsDomain R] {ε q₁ : R}
+theorem first_step_q_sub_one_ne_zero {ε q₁ : R}
     (hq₁ : (1 - ε) * q₁ = 1) (hε : ε ≠ 0) :
     q₁ - 1 ≠ 0 := by
   rw [first_step_q_sub_one hq₁]
-  have hq₁_ne : q₁ ≠ 0 := by
-    intro h0
-    rw [h0, mul_zero] at hq₁
-    exact zero_ne_one hq₁
-  exact mul_ne_zero hq₁_ne hε
+  intro h0
+  exact hε (by linear_combination (1 - ε) * h0 - ε * hq₁)
 
 /-- Iterated `n`-step formal-group glide `s_n` accumulated from a sequence of step increments
 `ε : ℕ → R` starting at `s₀ = 0`. -/
@@ -221,11 +220,11 @@ theorem one_sub_inv_eq_zero_iff_eq_one {q qi : R} (hq : q * qi = 1) :
     rw [hq1, one_mul] at hq
     rw [hq, sub_self]
 
-/-- Over any integral domain with `q * qi = 1` and `q² + 1 ≠ 0`, the chiral Burau transfer step has
-period `3` (`V(q, qi)³ = I₂`) if and only if `1 - qi = 0`. -/
-theorem chiralBurauStep_cubed_eq_one_iff_hbar_zero [IsDomain R] {q qi : R}
-    (hq : q * qi = 1) (hq2 : q ^ 2 + 1 ≠ 0) :
-    chiralBurauStep q qi ^ 3 = 1 ↔ 1 - qi = 0 := by
+/-- Over any commutative ring with `q * qi = 1` in which `q² + 1` is not a zero divisor, the chiral
+Burau transfer step has period `3` (`V(q, qi)³ = I₂`) if and only if `(1 - qi)² = 0`. -/
+theorem chiralBurauStep_cubed_eq_one_iff_hbar_sq {q qi : R}
+    (hq : q * qi = 1) (hq2 : q ^ 2 + 1 ∈ nonZeroDivisors R) :
+    chiralBurauStep q qi ^ 3 = 1 ↔ (1 - qi) ^ 2 = 0 := by
   constructor
   · intro hV3
     have hsub : chiralBurauStep q qi ^ 3 - (1 : Matrix (Fin 2) (Fin 2) R) = 0 :=
@@ -233,9 +232,7 @@ theorem chiralBurauStep_cubed_eq_one_iff_hbar_zero [IsDomain R] {q qi : R}
     have hentry : (chiralBurauStep q qi ^ 3 - (1 : Matrix (Fin 2) (Fin 2) R)) 1 0 = 0 := by
       rw [hsub]; rfl
     rw [chiralBurauStep_cubed_sub_one_entry10 q qi hq] at hentry
-    rcases mul_eq_zero.mp hentry with hsq | hq2_zero
-    · exact pow_eq_zero hsq
-    · exact absurd hq2_zero hq2
+    exact mem_nonZeroDivisors_iff_right.1 hq2 _ hentry
   · intro hhbar
     have hbulk : qBulk q qi = 0 := by
       rw [qBulk_eq_neg_mul_sq hq, hhbar]
@@ -244,12 +241,22 @@ theorem chiralBurauStep_cubed_eq_one_iff_hbar_zero [IsDomain R] {q qi : R}
     rw [hbulk, zero_smul] at hsub
     exact sub_eq_zero.mp hsub
 
-/-- Over any integral domain with `q * qi = 1` and `q² + 1 ≠ 0`, the chiral Burau transfer step has
-period `3` (`V(q, qi)³ = I₂`) if and only if `q = 1`. -/
-theorem chiralBurauStep_cubed_eq_one_iff [IsDomain R] {q qi : R}
-    (hq : q * qi = 1) (hq2 : q ^ 2 + 1 ≠ 0) :
-    chiralBurauStep q qi ^ 3 = 1 ↔ q = 1 :=
-  (chiralBurauStep_cubed_eq_one_iff_hbar_zero hq hq2).trans (one_sub_inv_eq_zero_iff_eq_one hq)
+/-- The same in terms of `q`: period `3` if and only if `(q - 1)² = 0`. -/
+theorem chiralBurauStep_cubed_eq_one_iff_sq {q qi : R}
+    (hq : q * qi = 1) (hq2 : q ^ 2 + 1 ∈ nonZeroDivisors R) :
+    chiralBurauStep q qi ^ 3 = 1 ↔ (q - 1) ^ 2 = 0 := by
+  rw [chiralBurauStep_cubed_eq_one_iff_hbar_sq hq hq2]
+  constructor <;> intro h
+  · linear_combination q ^ 2 * h + (2 * q - q * qi - 1) * hq
+  · linear_combination qi ^ 2 * h + (2 * qi - q * qi - 1) * hq
+
+/-- In a reduced commutative ring (for example an integral domain) in which `q² + 1` is not a zero
+divisor, the chiral Burau transfer step has period `3` if and only if `q = 1`. -/
+theorem chiralBurauStep_cubed_eq_one_iff [IsReduced R] {q qi : R}
+    (hq : q * qi = 1) (hq2 : q ^ 2 + 1 ∈ nonZeroDivisors R) :
+    chiralBurauStep q qi ^ 3 = 1 ↔ q = 1 := by
+  rw [chiralBurauStep_cubed_eq_one_iff_sq hq hq2, ← sub_eq_zero (a := q)]
+  exact ⟨fun h => IsReduced.eq_zero _ ⟨2, h⟩, fun h => by rw [h]; ring⟩
 
 end SpiroidPeriodThreeUnlocking
 
@@ -313,7 +320,7 @@ theorem chiralBurauStep_cubed_eq_one_iff_ordered {q qi : L} (hq : q * qi = 1) :
   have hpos : (0 : L) < q ^ 2 + 1 := by
     have hsq : (0 : L) ≤ q ^ 2 := sq_nonneg q
     linarith
-  exact chiralBurauStep_cubed_eq_one_iff hq (ne_of_gt hpos)
+  exact chiralBurauStep_cubed_eq_one_iff hq (mem_nonZeroDivisors_of_ne_zero (ne_of_gt hpos))
 
 /-- Monotonic irreversible causal glide on `(0, 1)`: in any strictly ordered commutative ring, if
 `0 ≤ s < 1` and `0 < ε < 1`, then `0 < F(s, ε)`, `s < F(s, ε)`, and `F(s, ε) < 1` (each positive
@@ -345,40 +352,49 @@ theorem elliptic_spiroid_unlocked_window {q qi : L}
   rw [hq1, hqi1] at hgt
   norm_num at hgt
 
-/-- Master bundled theorem for `prop:first-step-causal-glide-and-spiroid-opening`: collects the
-multiplicative formal-group glide law, the `n`-step complement product, the `2 × 2` chiral Burau
-period-3 unlocking identity and its `(1, 0)` obstruction, the division-free causal cone
-factorization, and ordered-cut irreversible entry into the unlocked elliptic `q`-spiroid window. -/
+/-- Master bundled theorem for `prop:first-step-causal-glide-and-spiroid-opening`. Over any
+commutative ring `R`: the multiplicative formal-group glide law, the first step `q₁ ≠ 1`, the
+`n`-step complement product, the `2 × 2` chiral Burau period-3 identity, its `(1, 0)` entry, period
+`3` exactly when `(q - 1)² = 0` if `q² + 1` is not a zero divisor, and the division-free causal cone
+factorization. Over an ordered commutative ring `L`: irreversible entry into the unlocked elliptic
+`q`-spiroid window. -/
 theorem universal_first_step_causal_glide_and_spiroid_opening
-    (s ε q qi ω u : L) (steps : ℕ → L) (n : ℕ)
-    (hq : q * qi = 1) :
+    {R : Type*} [CommRing R] (s ε q qi ω u : R) (steps : ℕ → R) (n : ℕ) (hq : q * qi = 1)
+    (s' ε' p p' : L) (hp : p * p' = 1) :
     (1 - formalGlide s ε = (1 - s) * (1 - ε) ∧
       formalGlide s ε - s = ε * (1 - s) ∧
+      (∀ q₁ : R, (1 - ε) * q₁ = 1 → q₁ - 1 = q₁ * ε ∧ (ε ≠ 0 → q₁ - 1 ≠ 0)) ∧
       1 - iteratedFormalGlide steps n = ∏ k ∈ Finset.range n, (1 - steps k)) ∧
     (chiralBurauStep q qi ^ 3 - 1 =
         qBulk q qi •
-          ((qBulk q qi - 2) • chiralBurauStep q qi - (1 : Matrix (Fin 2) (Fin 2) L)) ∧
-      (chiralBurauStep q qi ^ 3 - (1 : Matrix (Fin 2) (Fin 2) L)) 1 0 =
+          ((qBulk q qi - 2) • chiralBurauStep q qi - (1 : Matrix (Fin 2) (Fin 2) R)) ∧
+      (chiralBurauStep q qi ^ 3 - (1 : Matrix (Fin 2) (Fin 2) R)) 1 0 =
         (1 - qi) ^ 2 * (q ^ 2 + 1) ∧
-      (chiralBurauStep q qi ^ 3 = 1 ↔ q = 1)) ∧
+      (q ^ 2 + 1 ∈ nonZeroDivisors R →
+        (chiralBurauStep q qi ^ 3 = 1 ↔ (1 - qi) ^ 2 = 0) ∧
+        (chiralBurauStep q qi ^ 3 = 1 ↔ (q - 1) ^ 2 = 0))) ∧
     (causalConeForm q ω u = (ω - (q - 1) * u) * (ω + (q - 1) * u) ∧
       causalConeForm q ω u = ω ^ 2 - (q * (1 - qi)) ^ 2 * u ^ 2 ∧
-      causalConeForm (1 : L) ω u = ω ^ 2) ∧
-    ((0 ≤ s → s < 1 → 0 < ε → ε < 1 → s < formalGlide s ε ∧ formalGlide s ε < 1) ∧
-      (2 < q + qi → q + qi < 3 →
-        Matrix.trace (chiralBurauStep q qi) ^ 2 - 4 < 0 ∧ chiralBurauStep q qi ^ 3 ≠ 1)) := by
+      causalConeForm (1 : R) ω u = ω ^ 2) ∧
+    ((0 ≤ s' → s' < 1 → 0 < ε' → ε' < 1 → s' < formalGlide s' ε' ∧ formalGlide s' ε' < 1) ∧
+      (chiralBurauStep p p' ^ 3 = 1 ↔ p = 1) ∧
+      (2 < p + p' → p + p' < 3 →
+        Matrix.trace (chiralBurauStep p p') ^ 2 - 4 < 0 ∧ chiralBurauStep p p' ^ 3 ≠ 1)) := by
   refine ⟨⟨one_sub_formalGlide s ε, formalGlide_sub_left s ε,
+      fun q₁ h => ⟨first_step_q_sub_one h, first_step_q_sub_one_ne_zero h⟩,
       one_sub_iteratedFormalGlide steps n⟩,
     ⟨chiralBurauStep_cubed_sub_one q qi hq,
       chiralBurauStep_cubed_sub_one_entry10 q qi hq,
-      chiralBurauStep_cubed_eq_one_iff_ordered hq⟩,
+      fun h2 => ⟨chiralBurauStep_cubed_eq_one_iff_hbar_sq hq h2,
+        chiralBurauStep_cubed_eq_one_iff_sq hq h2⟩⟩,
     ⟨causalConeForm_factor q ω u,
       causalConeForm_eq_hbar hq ω u,
       causalConeForm_at_one ω u⟩,
     ⟨fun hs0 hs1 hε0 hε1 =>
         ⟨(formalGlide_strict_irreversible hs0 hs1 hε0 hε1).2.1,
           (formalGlide_strict_irreversible hs0 hs1 hε0 hε1).2.2⟩,
-      fun hgt hlt => elliptic_spiroid_unlocked_window hq hgt hlt⟩⟩
+      chiralBurauStep_cubed_eq_one_iff_ordered hp,
+      fun hgt hlt => elliptic_spiroid_unlocked_window hp hgt hlt⟩⟩
 
 end OrderedIrreversibilityAndEllipticWindow
 

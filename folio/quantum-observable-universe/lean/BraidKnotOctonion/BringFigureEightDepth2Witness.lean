@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.BraidKnot.BringFigureEightDepth2Witness — conjecture carrier
 
 **§3b-cond class axiomatisation** for content block
-[`conj:bring-figure-eight-depth-2-witness`](../../../mass-theory/bring-figure-eight-depth-2-witness.md):
+[`conj:bring-figure-eight-depth-2-witness`](../../../mass-archimedean-realisation/bring-figure-eight-depth-2-witness.md):
 *Bring figure-8 volume as depth-2 grouplike value (50-digit numerical witness)*.
 
 Primary conjecture carrier with **no instance** — the honest open state per
@@ -59,7 +59,7 @@ The block states the conjecture is *"conditional on
 `conj:gb-depth-period-correspondence`"*. That would naturally be an instance
 parameter — the §3b-cond shape — but it cannot be one: the corresponding class
 `QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence` exists only as a
-**co-located stub** (`mass-theory/gb-depth-period-correspondence.lean`), and per
+**co-located stub** (`mass-archimedean-realisation/gb-depth-period-correspondence.lean`), and per
 `QOU.GroundRingAnnotations` co-located stubs are documentation that `lake` does
 not compile. A library module cannot import one.
 
@@ -83,7 +83,7 @@ namespace QOU.BraidKnot
 /-- **Bring figure-8 volume as a depth-2 grouplike value.**
 
 The conjecture of
-[`conj:bring-figure-eight-depth-2-witness`](../../../mass-theory/bring-figure-eight-depth-2-witness.md):
+[`conj:bring-figure-eight-depth-2-witness`](../../../mass-archimedean-realisation/bring-figure-eight-depth-2-witness.md):
 the hyperbolic volume of the figure-8 knot equals the standard part of the
 depth-2 grouplike value at the regular-ideal-tetrahedron shape parameter.
 

@@ -62,39 +62,13 @@ bar-odd carrier over the prime-19 cubic field). Companion audit
 `docs/audits/2026-07-11-fmap-action-qsqrt3-saddle-entropy-block.md` (#3571).
 
 -- Ref: [leitner2026] the 4₁ trace field ℚ(√−3); Kashaev saddle at x*=5/6
+
+Archimedean step: T3 `laplaceB1_at_saddle`. The remaining 12 statement(s) of this file are one per module in the `Qsqrt3SaddleArithmetic/` chain; import `QOU.Transcendental.Nuclear.Qsqrt3SaddleArithmetic.OhtsukiKappa4MemQPiFour` for all of them.
 -/
 
 namespace QOU.QBeta.Qsqrt3Saddle
 
 open Real
-
-/-- At the saddle `x* = 5/6`, `2·sin(5π/6) = 1` (so `G'(x*) = log 1 = 0`). -/
-theorem sin_saddle : 2 * Real.sin (5 * π / 6) = 1 := by
-  have h : (5 : ℝ) * π / 6 = π - π / 6 := by ring
-  rw [h, Real.sin_pi_sub, Real.sin_pi_div_six]
-  norm_num
-
-/-- `sin(5π/6) = 1/2`. -/
-theorem sin_saddle' : Real.sin (5 * π / 6) = 1 / 2 := by
-  have := sin_saddle; linarith
-
-/-- `cos(5π/6) = −√3/2`. -/
-theorem cos_saddle : Real.cos (5 * π / 6) = -(Real.sqrt 3 / 2) := by
-  have h : (5 : ℝ) * π / 6 = π - π / 6 := by ring
-  rw [h, Real.cos_pi_sub, Real.cos_pi_div_six]
-
-/-- **Critical point:** `G'(x*) = log(2 sin(5π/6)) = 0`. -/
-theorem grad_saddle_zero : Real.log (2 * Real.sin (5 * π / 6)) = 0 := by
-  rw [sin_saddle, Real.log_one]
-
-/-- `cot(5π/6) = −√3` — the arithmetic that puts the Hessian in `ℚ(√3)`. -/
-theorem cot_saddle : Real.cos (5 * π / 6) / Real.sin (5 * π / 6) = -Real.sqrt 3 := by
-  rw [cos_saddle, sin_saddle']; ring
-
-/-- **The Hessian `G''(x*) = π·cot(5π/6) = −√3·π ∈ ℚ(√3)·π`.** -/
-theorem hessian_eq :
-    π * (Real.cos (5 * π / 6) / Real.sin (5 * π / 6)) = -Real.sqrt 3 * π := by
-  rw [cot_saddle]; ring
 
 /-- The leading saddle-Laplace `1/N` coefficient as a function of the first three
     saddle Taylor data `(g₂, g₃, g₄)`:
@@ -127,18 +101,6 @@ theorem laplaceB1_at_saddle :
   field_simp
   linear_combination (-552960 : ℝ) * h3
 
-/-- **The naive saddle `b₁` is a rational multiple of `√3·π` — i.e. it lives in
-    `ℚ(√3)·π`** (`b₁ = (1/54)·√3π`). This is the exact arithmetic *home* of the
-    even channel; it is NOT the observable action coefficient `c₁` (see the module
-    docstring's honest-scope note). -/
-theorem laplaceB1_saddle_mem_qsqrt3 :
-    ∃ r : ℚ, laplaceB1 (-2 * Real.sqrt 3 * π) (-8 * π ^ 2) (-16 * Real.sqrt 3 * π ^ 3)
-      = (r : ℝ) * (Real.sqrt 3 * π) := by
-  refine ⟨1 / 54, ?_⟩
-  rw [laplaceB1_at_saddle]
-  push_cast
-  ring
-
 /-! ## The observable leading coefficient `κ₁ = 11·√3·π/108`
 
 The naive saddle `b₁ = √3π/54` above is the **integral**-Laplace coefficient; it
@@ -166,23 +128,6 @@ open keystone; nothing here is wired to production, and no `c_k` value changes. 
     value of the `[1/N]` coefficient of `log J_N(4₁)`; numerical Ohtsuki
     identification — see the section docstring). -/
 noncomputable def ohtsukiKappa1 : ℝ := 11 * Real.sqrt 3 * π / 108
-
-/-- **`κ₁ = (11/2)·b₁`.** The Euler–Maclaurin sum-vs-integral correction multiplies
-    the naive integral-Laplace saddle `b₁ = √3π/54` by exactly `11/2`. Pure algebra
-    over the certified `laplaceB1_at_saddle` value. -/
-theorem ohtsukiKappa1_eq_eleven_halves_b1 :
-    ohtsukiKappa1
-      = (11 / 2) * laplaceB1 (-2 * Real.sqrt 3 * π) (-8 * π ^ 2)
-          (-16 * Real.sqrt 3 * π ^ 3) := by
-  rw [ohtsukiKappa1, laplaceB1_at_saddle]; ring
-
-/-- **`κ₁ ∈ ℚ(√3)·π`** (`κ₁ = (11/108)·√3π`) — the exact even-channel observable
-    leading coefficient lives in the same real quadratic field `ℚ(√3)` as the naive
-    saddle `b₁`, not merely near it. -/
-theorem ohtsukiKappa1_mem_qsqrt3 :
-    ∃ r : ℚ, ohtsukiKappa1 = (r : ℝ) * (Real.sqrt 3 * π) := by
-  refine ⟨11 / 108, ?_⟩
-  rw [ohtsukiKappa1]; push_cast; ring
 
 /-! ## Higher rungs `κ₂, κ₃, κ₄` — the √3-parity alternation
 
@@ -213,25 +158,5 @@ noncomputable def ohtsukiKappa3 : ℝ := 1081 * Real.sqrt 3 * π ^ 3 / 21870
 /-- `κ₄ = (98/729)·π⁴` — the fourth rung (even rung: pure rational).
     Numerical Ohtsuki identification, 19 confirmed digits. -/
 noncomputable def ohtsukiKappa4 : ℝ := 98 * π ^ 4 / 729
-
-/-- **`κ₂ ∈ ℚ·π²`** — the even-rung parity: a rational multiple of `π²`,
-    with no `√3` factor. -/
-theorem ohtsukiKappa2_mem_q_pi_sq :
-    ∃ r : ℚ, ohtsukiKappa2 = (r : ℝ) * π ^ 2 := by
-  refine ⟨2 / 27, ?_⟩
-  rw [ohtsukiKappa2]; push_cast; ring
-
-/-- **`κ₃ ∈ ℚ·√3·π³`** — the odd-rung parity: a rational multiple of `√3·π³`,
-    like `κ₁`. -/
-theorem ohtsukiKappa3_mem_qsqrt3_pi_cube :
-    ∃ r : ℚ, ohtsukiKappa3 = (r : ℝ) * (Real.sqrt 3 * π ^ 3) := by
-  refine ⟨1081 / 21870, ?_⟩
-  rw [ohtsukiKappa3]; push_cast; ring
-
-/-- **`κ₄ ∈ ℚ·π⁴`** — the even-rung parity: a rational multiple of `π⁴`. -/
-theorem ohtsukiKappa4_mem_q_pi_four :
-    ∃ r : ℚ, ohtsukiKappa4 = (r : ℝ) * π ^ 4 := by
-  refine ⟨98 / 729, ?_⟩
-  rw [ohtsukiKappa4]; push_cast; ring
 
 end QOU.QBeta.Qsqrt3Saddle

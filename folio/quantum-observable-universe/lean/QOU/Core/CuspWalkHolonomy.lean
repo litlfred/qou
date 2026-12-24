@@ -28,6 +28,23 @@ open QOU.Core.QuaternionPoincare QOU.Core.EdgeCycleDevelop
 
 variable {n : ℕ} {G : Gluing n} {pair : Fin n → Fin 4 → SL2C}
 
+/-- **A walk round a cusp fixes the cusp**: the holonomy `h` of a cusp walk from `c₀` to `c` sends the
+vertex vector of `c` to a nonzero multiple of that of `c₀`. -/
+theorem cuspReach_vertex_ne (W : Fin n × Fin 4 → ℂ × ℂ)
+    (hpv : ∀ i k m, m ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair i k) (W (i, m)) =
+      d • W ((G.partner i k).1, G.perm i k m))
+    {c₀ c : Fin n × Fin 4} {h : SL2C} (hr : CuspReach G pair c₀ c h) :
+    ∃ κ : ℂ, κ ≠ 0 ∧ linSL h (W c) = κ • W c₀ := by
+  induction hr with
+  | base => exact ⟨1, one_ne_zero, by rw [linSL_one, one_smul]⟩
+  | @step c h k hk _ ih =>
+    obtain ⟨κ, hκ, hκW⟩ := ih
+    obtain ⟨d, hd, hdW⟩ := hpv c.1 k c.2 (Ne.symm hk)
+    have hW' : W ((G.partner c.1 k).1, G.perm c.1 k c.2) = d⁻¹ • linSL (pair c.1 k) (W c) := by
+      rw [hdW, smul_smul, inv_mul_cancel₀ hd, one_smul]
+    exact ⟨d⁻¹ * κ, mul_ne_zero (inv_ne_zero hd) hκ, by
+      rw [linSL_mul, hW', linSL_smul, linSL_inv_linSL, linSL_smul, hκW, smul_smul]⟩
+
 /-- **Along a cusp walk the developed vertex is a multiple of the base vertex**, with the
 cusp weights scaling by the square of the multiple. -/
 theorem cuspReach_vertex (W : Fin n × Fin 4 → ℂ × ℂ) (ψ : Fin n × Fin 4 → ℂ)

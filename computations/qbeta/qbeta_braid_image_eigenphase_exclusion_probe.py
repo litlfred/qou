@@ -299,7 +299,8 @@ def main() -> int:
     # ---- 12. The concrete miss at the substrate anchor (60 dps, no float64). --
     from mpmath import mp, mpf, cos as mpcos, sqrt as mpsqrt
 
-    mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.dps))
     from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # proton pin (owner default)
 
     q0 = Q_MP

@@ -353,7 +353,7 @@
     "correction": "This file's first draft presented the supergolden zero as a rigid fingerprint. It is not: z_D - 1 = (q^3-q^2-1)/(q^2+1), so psi is exactly z_D = 1, and the corpus already records psi in two places (centered_hecke_variance_positive, spectrahedral-phase-collapse). The correction forces the two-tier split: tier 1 is necessary but nearly free for z-built candidates.",
     "prior_art": [
       "content/quantum-observable-universe/lean/QOU/Observations/centered_hecke_variance_positive.lean — names psi as the z<1 threshold",
-      "content/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.md — psi as convention-C Gram degeneracy at u = 1/psi, multiplicity 5"
+      "content/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.md — psi as convention-C Gram degeneracy at u = 1/psi, multiplicity 5"
     ]
   },
   "q0Anchor": "proton",
