@@ -66,7 +66,8 @@ section surjective
 variable (F : Mero X.X) (h : merFun X.X)
 
 /-- The value of `h dF` at the point, in its own chart. -/
-noncomputable def formValue (y : X.X) : ℂ := limUnder (𝓝[≠] (chartAt ℂ y y)) (prodF F h y)
+noncomputable def formValue (y : X.X) : ℂ :=
+  toMeromorphicNFAt (prodF F h y) (chartAt ℂ y y) (chartAt ℂ y y)
 
 /-- The form `h dF`. -/
 noncomputable def formOf (y : X.X) : TangentSpace 𝓘(ℂ) y →L[ℂ] ℂ :=
@@ -78,8 +79,7 @@ include hF hh
 theorem prodF_tendsto (y : X.X) :
     Tendsto (prodF F h y) (𝓝[≠] (chartAt ℂ y y)) (𝓝 (formValue F h y)) := by
   have hy := mem_chart_target ℂ y
-  refine tendsto_nhds_limUnder ((tendsto_nhds_iff_meromorphicOrderAt_nonneg
-    (prodF_meromorphic F h y hy)).2 ?_)
+  refine tendsto_normalForm (prodF_meromorphic F h y hy) ?_
   have h4 := meromorphicOrderAt_mul (meromorphicAt_inChart h y hy) (dF_meromorphic F y hy)
   change 0 ≤ meromorphicOrderAt (inChart (h : X.X → ℂ) y * dF F y) _
   obtain ⟨m, hm, -⟩ := order_dF hF y

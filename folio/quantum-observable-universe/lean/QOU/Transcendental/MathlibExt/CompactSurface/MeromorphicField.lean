@@ -209,7 +209,8 @@ theorem mk_rep (F : Mero X) : mk (rep F) = F := Quotient.out_eq F
 
 /-- A representative that is holomorphic where the order is not negative. -/
 noncomputable def regular (F : Mero X) (y : X) : ℂ :=
-  if 0 ≤ ord y F then limUnder (𝓝[≠] y) (rep F : X → ℂ) else 0
+  if 0 ≤ ord y F then toMeromorphicNFAt (fun w => (rep F : X → ℂ) ((chartAt ℂ y).symm w))
+    (chartAt ℂ y y) (chartAt ℂ y y) else 0
 
 theorem regular_eq {F : Mero X} {x : X} (h : ord x F < 0) : regular F x = 0 :=
   if_neg (not_le.2 h)
@@ -246,10 +247,11 @@ theorem regular_of_tendsto {F : Mero X} {y : X} {c : ℂ}
       rw [ordAt] at h2
       rw [h2] at h1
       exact_mod_cast h1
-  haveI := neBot_punctured y
+  have h1 := h.comp (tendsto_coordinate_symm (mem_chart_source ℂ y))
   refine ⟨h0, ?_⟩
   rw [regular, if_pos h0]
-  exact h.limUnder_eq
+  exact tendsto_nhds_unique (tendsto_normalForm (f.2 y)
+    ((tendsto_nhds_iff_meromorphicOrderAt_nonneg (f.2 y)).1 ⟨c, h1⟩)) h1
 
 /-- **The regular representative**: near every point it equals the given function outside the point,
 and it is holomorphic where the order is not negative. -/
