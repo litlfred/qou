@@ -175,12 +175,14 @@ end Ring
 
 section Span
 
-open QOU.Mathlib QOU.SchurWeyl.SeparatedRing QOU.SchurWeyl.SemisimpleCriterion
+open QOU.Mathlib QOU.SchurWeyl.SeparatedRing QOU.SchurWeyl.UniformSplitting
+open QOU.SchurWeyl.SemisimpleCriterion hiding rep rep_σ rep_qJM repAll repAll_apply repAll_bijective
+  repAll_surjective diagAlg isUnit_coupling single_elem_mem single_elem_self_mem
 
 variable {R : Type*} [CommRing R] {q : Rˣ}
 
 /-- Every tensor is the sum of its components in the blocks with at most two rows. -/
-theorem exists_eq_sum_block {m : ℕ} (h : SeparatedUpTo q (m + 1)) (x : Tensor R 2 (m + 1)) :
+theorem exists_eq_sum_block {m : ℕ} (h : QIntUnits q (m + 1)) (x : Tensor R 2 (m + 1)) :
     ∃ y : Nat.Partition (m + 1) → Tensor R 2 (m + 1),
       (∀ lam, y lam ∈ block 2 h lam) ∧
       (∀ lam, 2 < (partitionShape lam).colLen 0 → y lam = 0) ∧ x = ∑ lam, y lam := by
@@ -188,7 +190,7 @@ theorem exists_eq_sum_block {m : ℕ} (h : SeparatedUpTo q (m + 1)) (x : Tensor 
     (sum_block h x).symm⟩
   exact (Submodule.eq_bot_iff _).mp (block_eq_bot h lam hlam) _ ⟨x, rfl⟩
 
-variable (hq : ∀ n, SeparatedUpTo q n) (v₀ : Fin 2 → R)
+variable (hq : ∀ n, QIntUnits q n) (v₀ : Fin 2 → R)
 
 /-- **Finite sums suffice.** Each vector of the limit comes from one level, and there it is a
 finite sum of components in the blocks of at most two rows. -/
@@ -227,9 +229,9 @@ theorem tensor_tower_spans [Nontrivial R]
       ¬ ∀ x, cartanEnd (kSl2 (q : R) ((q⁻¹ : Rˣ) : R)) (append v₀ m x)
           = append v₀ m (cartanEnd (kSl2 (q : R) ((q⁻¹ : Rˣ) : R)) x)) ∧
     (⨆ (m : ℕ) (lam : {lam : Nat.Partition (m + 1) // (partitionShape lam).colLen 0 ≤ 2}),
-      (block 2 (separatedUpTo_of_units hu (m + 1)) lam.1).map (toLimit v₀ m) = ⊤) ∧
+      (block 2 (qIntUnits_of_units hu (m + 1)) lam.1).map (toLimit v₀ m) = ⊤) ∧
     ∀ z : towerLimit v₀, ∃ (m : ℕ) (y : Nat.Partition (m + 1) → Tensor R 2 (m + 1)),
-      (∀ lam, y lam ∈ block 2 (separatedUpTo_of_units hu (m + 1)) lam) ∧
+      (∀ lam, y lam ∈ block 2 (qIntUnits_of_units hu (m + 1)) lam) ∧
       (∀ lam, 2 < (partitionShape lam).colLen 0 → y lam = 0) ∧
       z = ∑ lam, toLimit v₀ m (y lam) := by
   have h1 : IsUnit ((q : R) - 1) := by
@@ -242,8 +244,8 @@ theorem tensor_tower_spans [Nontrivial R]
   exact ⟨fun m => ⟨append_injective v₀ hv m,
       fun h x => rhoGL_heckeIncl_append v₀ _ _ (Units.mul_inv q) m h x,
       append_not_cartan_equivariant (Units.mul_inv q) h1 h0 m⟩,
-    iSup_map_block_eq_top (separatedUpTo_of_units hu) v₀,
-    exists_level_eq_sum_block (separatedUpTo_of_units hu) v₀⟩
+    iSup_map_block_eq_top (qIntUnits_of_units hu) v₀,
+    exists_level_eq_sum_block (qIntUnits_of_units hu) v₀⟩
 
 /-- Over a field the hypotheses are: `q ≠ 0` is not a root of unity, and `v₀ ≠ 0`. -/
 theorem units_of_notRootOfUnity {K : Type*} [Field K] {q : Kˣ}

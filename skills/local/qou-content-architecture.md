@@ -668,7 +668,7 @@ and alignments). Only `&` in prose text causes LaTeX errors.
 | `folio/quantum-observable-universe/lean/` | `qou` Lake package (lib: `QOU`) |
 | `folio/unital-groebner-bases/lean/` | `ugb` Lake package (lib: `UGB`) |
 | `folio/leitner2005-formal-groups/lean/` | `leitner2005` Lake package (lib: `Leitner2005`) |
-| `folio-assistant/schemas/lean-packages.ts` | Registry mapping `lean.ref` URI prefixes → Lake packages |
+| `schemas/lean-packages.ts` | Registry mapping `lean.ref` URI prefixes → Lake packages |
 | `blueprint/src/` | LeanBlueprint source (content.tex, preamble.tex, web.tex, print.tex) |
 | `home_page/` | Jekyll landing page for GitHub Pages |
 | `.github/workflows/` | CI/CD pipelines |
