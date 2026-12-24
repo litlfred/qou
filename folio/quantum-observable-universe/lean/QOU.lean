@@ -1106,6 +1106,8 @@ import MathlibExt.GridNonabelianStokes
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.HadamardRecurrence
 import MathlibExt.H4VertexEnergy
+import MathlibExt.HaagDualityModels
+import MathlibExt.HaagDualityRestriction
 import MathlibExt.HigherKGroup
 import MathlibExt.HalfOpenSimplexCount
 import MathlibExt.HbarQCanonical
@@ -1794,6 +1796,9 @@ import MathlibExt.AmenableCollapse.MultiMean
 import MathlibExt.AmenableCollapse.ProbPowers
 import MathlibExt.AmenableCollapse.RelativeNorm
 import MathlibExt.AmenableCollapse.SingularNorm
+import MathlibExt.Hyperbolic.Bracket
+import MathlibExt.Hyperbolic.IdealShape
+import MathlibExt.Hyperbolic.MoebiusOnePoint
 import MathlibExt.HyperbolicDihedral
 import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 import MathlibExt.BlockEmbedding
@@ -2142,6 +2147,7 @@ import QOU.Confinement.MarkovCostBlindToSignBlock
 import QOU.Confinement.MatrixTestCertificate
 import QOU.Confinement.NucleonConventionDPositivity
 import QOU.Confinement.NucleonStateWeightedSelection
+import QOU.Confinement.PhaseBoundaryMinorZeros
 import QOU.Confinement.PhotonColourWeightConstraints
 import QOU.Confinement.PhotonPairPolygon
 import QOU.Confinement.PhotonVertexCubic
@@ -3739,6 +3745,7 @@ import QOU.MassTheory.PerLoopMeasureBettiRoute
 import QOU.MassTheory.PerLoopMeasureShadowAssembly
 import QOU.MassTheory.PeriodMapWeightReduction
 import QOU.MassTheory.PhotonClaspChargeForm
+import QOU.MassTheory.PhotonWiringClasses
 import QOU.MassTheory.PhysicsProofGapsClosure
 import QOU.MassTheory.PinchedOctahedronDegenerate
 import QOU.MassTheory.PnBalancePointSpectralGap
@@ -4992,13 +4999,16 @@ import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.VevDoubletLoopClosure
+import QOU.StandardModel.EwLoopClosedThroughEps
 import QOU.StandardModel.VevPivotalTwist
 import QOU.StandardModel.ElectroweakVevCustodialClosure
+import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonRelativisticDiracQuenching
+import QOU.StandardModel.NucleonTwoBodyPionCloudMoments
 import QOU.StandardModel.CabibboTwoSectorTexture
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
@@ -12487,3 +12497,8 @@ import QOU.StandardModel.JointVolumeCartanF8Bridge
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.BringCurveCKMHierarchy
 import QOU.StandardModel.YukawaGenerationSplittingBridge
+import QOU.Nuclear.CantedIsovectorRmfBindingCollapse
+import QOU.Nuclear.RelativisticMeanFieldMagicNumbers
+import QOU.StandardModel.NPTwoSectorPathwayA
+import QOU.StandardModel.BringCurveCKMClosure
+import QOU.StandardModel.NTableCrossRowEquivalences

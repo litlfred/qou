@@ -36,7 +36,9 @@ class EwVevReducedHypotheses (q Nv treeTerm zeroMode s c αloop b0 : ℝ) (k : �
   zero_mode : zeroMode = perCarrierZeroMode 3 4
   /-- Sector assignment: the loop dressing the vev sector is read as an abelian loop with the
   SM vev-sector matter content (owner ruling 2026-12-19, `σ = +1`, the electromagnetic sign).
-  Fallback: the `SU(2)_L` loop `oneLoopB0 2 6 (1/2)`, which gives `s = −1`. -/
+  Fallback: the `SU(2)_L` loop `oneLoopB0 2 6 (1/2)`, which carries `s = −1`, whose named premise
+  is `EwLoopClosedThroughEps` (`QOU.StandardModel.EwLoopClosedThroughEps`): the vev loop is closed
+  through ε. -/
   sector_group : b0 = oneLoopB0 (0 : ℝ) (12 * (1 / 2)) (1 / 2)
   /-- Sign rule `s = sgn b₀` (`signRule`; screening `b₀ > 0` gives `s = +1`). -/
   sign_rule : s = signRule b0
