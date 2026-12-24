@@ -32,7 +32,7 @@ theorem pushPlace_asIdeal (φ : R ≃+* R) (v : HeightOneSpectrum R) :
     (pushPlace φ v).asIdeal = v.asIdeal.map φ :=
   Ideal.comap_symm φ
 
-theorem primeDeg_pushPlace (k : Type*) [Field k] [Algebra k R] (φ : R ≃+* R)
+theorem primeDeg_pushPlace (k : Type*) [CommRing k] [Algebra k R] (φ : R ≃+* R)
     (hφ : ∀ c : k, φ (algebraMap k R c) = algebraMap k R c) (v : HeightOneSpectrum R) :
     Module.finrank k (R ⧸ (pushPlace φ v).asIdeal) = Module.finrank k (R ⧸ v.asIdeal) := by
   let e : R ≃ₐ[k] R := AlgEquiv.ofRingEquiv (f := φ) hφ

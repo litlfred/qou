@@ -1,7 +1,29 @@
 # The two-loop form of 1/α: what is proved, what is independent, what is missing (2026-12-23, extended 2026-12-24)
 
 Conjecture: `conj:alpha-em-two-loop-bloch-schwinger`. Beans `qou-3l2l`, `qou-l4t2`, `qou-amvo`.
-No measured value enters any statement or proof, and nothing is fitted.
+No measured value enters any statement or proof.
+
+## Standing with respect to the postulates (2026-12-24, read this first)
+
+**No term of the formula below follows from the postulates of the paper.** The tree term `q[9][10]`, the zero mode `2/(3π)`,
+the one-loop factor `[2]/(8π)`, its correction `h²` and the two-loop term are all assumed. The results of this note
+say what follows once some of these terms are granted. They do not derive α.
+
+What the postulates leave open:
+
+| Question | Answer | Kind of evidence |
+|---|---|---|
+| Do they fix `q`? | No. Under the hypotheses of the existence theorem, every admissible twist scalar occurs in some model | proved in Lean by the thread on the Coulomb potential and α, not merged |
+| Do they give the photon field an action? | No. `tr D²` of the twisted Laplacian does not see the twist on any finite graph. `tr D⁴` on a square does, with a coefficient `f₄` that the paper sets to 0 | proved in Lean, draft PR #18809; the value `f₄ = 0` is read from the paper |
+| Does the paper fix the strength of such an action (`f₄` and the edge weights `κ`)? | No statement was found that does | a search of the text, not a proof |
+
+So three things are missing before `α` can be computed: a value for `q`, a rule that selects the action, and a rule for
+the edge weights in space. Until then there is no derived quantity to compare the formula with. These results
+belong to other threads and were not re-checked here.
+
+**Correction.** In the section on the first coupling below, the coupling `u` was matched to the known factor
+`[2]/(8π)`. That was a search for a term that gives a known number, not a derivation. It stays only as a record,
+and nothing should be built on it.
 
 ## Summary
 
@@ -132,7 +154,7 @@ and `T` is its value without interaction.
 neither contains a term `Δ`. So `Δ` must multiply the vertex through something that scales the area or the
 number of modes of the plane, not through a shift of the weight.
 
-### The first coupling: not derived, reduced to one number (2026-12-24)
+### The first coupling: matched to a known factor, not derived (2026-12-24; record only)
 
 The first condition is `(N+2) u = H = [2]/(8π)`. It is **not derived**. What was tested:
 
@@ -158,9 +180,9 @@ The first condition is `(N+2) u = H = [2]/(8π)`. It is **not derived**. What wa
 genus. Items 1 and 4 use the first reading. Under the second, item 1 gives no explanation of the 8, and item 4
 does not apply. The two agree only at genus 4, and nothing proved so far chooses between them.
 
-**Verdict.** The definition explains the 8 under the first reading, if `N = b₁`. It explains neither `[2]` nor `1/π`. So the first
-test of the definition is not passed, and not failed either. What would pass it is a derivation of
-`N (N+2) u = [2]/π`: one closed strand, of value `[2]`, for the whole vertex, per period `π`.
+**Verdict.** The first coupling is not derived. Under the first reading and with `N = b₁`, the 8 is the average in the
+definition; `[2]/π` has no source. Both the definition and the target were inputs, so this is not
+evidence for the formula. The question to ask is the one in the first section: which action, if any, do the postulates select?
 
 ## Lean
 

@@ -24,6 +24,7 @@ two-loop conjecture asks `(N+2) u = H` with `H = [2]/(8π)`. Here `d` stands for
 * `sq_sum_le_area`: `(∫ B)² ≤ Area · ∫ B²`, for finite weighted sums.
 * `contact_not_universal`: no local vertex with one positive coupling gives `d/(π b₁)` at every genus.
 
+The target `[2]/(8π)` is an assumed term of the formula and `u` is matched to it. Nothing here derives a coupling.
 No measured value.
 -/
 
