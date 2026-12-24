@@ -14,10 +14,8 @@
   "kind": "proof",
   "title": "Proof of existence of hadrons",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-exists"
-  ],
-  "cites": [
-    "references/rolfsen"
+    "papers/quantum-observable-universe/blocks/prop-hadron-exists",
+    "papers/quantum-observable-universe/blocks/prop-torus-link-t2n-genus"
   ],
   "leanRef": "qou:QOU.HadronExists.hadron_exists_stable",
   "text": "hadron-exists-proof.md",
