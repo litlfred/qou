@@ -29,7 +29,7 @@ TREND = ("0.05", "0.1", "0.2", "0.3", "0.5", "1", "2", "5", "10", "20")
 def motion(nu: mpf) -> mpf:
     """Motion energy of the bound pair in units hbar^2/(m lam^2); its net energy is nu^2 there."""
     zero = mp.besseljzero(nu, 1)
-    slope = 2 * zero * mp.quad(lambda t: mp.besselk(0, 2 * zero * mp.sinh(t)) * mp.exp(-2 * nu * t), [0, 1, 4])
+    slope = mp.diff(lambda v: mp.besseljzero(v, 1), nu)
     return nu * zero / slope - nu**2
 
 

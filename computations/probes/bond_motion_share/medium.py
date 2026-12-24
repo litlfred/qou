@@ -17,32 +17,33 @@ sys.path[:0] = [str(REPO / "computations")]
 
 import _path_bridge  # noqa: E402, F401
 import numpy as np  # noqa: E402
+from flint import acb, arb  # noqa: E402
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
-from scipy.integrate import quad  # noqa: E402
-from scipy.special import spherical_jn  # noqa: E402
 
 OUT = HERE / "bond-motion-medium.witness.json"
 BULK = json.loads((HERE.parent / "finer_spacing/finer-spacing.witness.json").read_text())
 FERMI = json.loads((HERE / "bond-motion-share.witness.json").read_text())["fermi_MeV"]
 DENSITY = np.sqrt(2)  # nucleons per d^3
 KF = float(np.cbrt(3 * np.pi**2 / np.sqrt(2)))
-DECAY = 3.0  # 2 d / lam, with lam = 2d/3
+DECAY = 3  # 2 d / lam, with lam = 2d/3
 X = 0.05
 SPECIES = [(spin, iso) for spin in (0, 1) for iso in (0, 1)]
 
 
-def filled(y: float) -> float:
-    return 3 * spherical_jn(1, y) / y if y > 0 else 1.0
-
-
 def overlap(ki: float, kj: float) -> float:
-    """Exchange over direct part of the bond law for two fillings."""
+    """Exchange over direct part of the bond law for two fillings, as a certified enclosure."""
 
-    def law(r: float) -> float:
-        return 4 * np.pi * r * r * np.exp(-DECAY * r)
+    def slope(y: acb) -> acb:
+        return 3 * (y.sin() - y * y.cos()) / y**3
 
-    top = quad(lambda r: law(r) * filled(ki * r) * filled(kj * r), 0, 15, epsabs=1e-12, epsrel=1e-11, limit=200)[0]
-    return top / (8 * np.pi / DECAY**3)
+    def law(r: acb, _analytic: bool) -> acb:
+        return r * r * (-DECAY * r).exp() * slope(ki * r) * slope(kj * r)
+
+    start, end = arb(2) ** -30, arb(30)
+    value = acb.integral(law, start, end).real
+    value += arb(0, start**3)  # |integrand| <= r^2 on [0, start]
+    value += arb(0, 1000 * (-DECAY * end).exp())  # and on the tail r^2 e^(-DECAY r)
+    return float(value * DECAY**3 / 2)
 
 
 def channel_sums(x: float, arm: str, free: bool = True) -> np.ndarray:

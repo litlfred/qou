@@ -1,0 +1,41 @@
+{
+  "status": "diagnostic, nothing wired",
+  "f_squared": 0.1762529301471236,
+  "rows": {
+    "pairs": {
+      "size_MeV": 6.077567229891421,
+      "fillings_held_MeV": 0.7202359520650957,
+      "fillings_free_MeV": 0.5680810056382767
+    },
+    "triangles": {
+      "size_MeV": 4.170523044489082,
+      "fillings_held_MeV": 4.170523044490081,
+      "fillings_free_MeV": 4.014175149245957
+    },
+    "tetrahedra": {
+      "size_MeV": 0.6361985445412829,
+      "fillings_held_MeV": 1.2708065927212517,
+      "fillings_free_MeV": 1.3993804719750533
+    },
+    "motion held in the pairs": {
+      "size_MeV": 21.028123768857334,
+      "fillings_held_MeV": -4.2632564145606e-12,
+      "fillings_free_MeV": -0.7153538390909374
+    }
+  },
+  "coefficient_fillings_held_MeV": 17.84385657197069,
+  "coefficient_MeV": 16.948573770466872,
+  "production_MeV": 23.364581965397047,
+  "predictions": {
+    "J1": true,
+    "J2": true,
+    "J3": true
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T07:25:33.669528+00:00",
+  "scriptFile": "cells.py",
+  "scriptHash": "78ff615744b0",
+  "commitSha": "b9f2dc8d268944ea348b79cb2d2ae2ed108af12a"
+}
