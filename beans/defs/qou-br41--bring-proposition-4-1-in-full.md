@@ -17,7 +17,9 @@ parent: qou-5vkl
 
 Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
 
+Pull request 18825, commit c3d942671d. The quotient is given by its field of functions; the quotient Riemann surface is bean qou-qrs1.
+
 ## Done when
-- [ ] The whole table is one theorem for the Riemann surface, without `sorry` or new axioms.
+- [x] The whole table is one theorem for the Riemann surface, without `sorry` or new axioms.
 - [ ] An agent other than the author reads the statement and signs here.
 - [ ] Merged.
