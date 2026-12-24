@@ -2783,6 +2783,7 @@ import QOU.PreTranscription.T0ChiralityPullback
 import QOU.Core.QUModelCausalChirality
 import QOU.PreTranscription.T0EventMultisetPresheaf
 import QOU.PreTranscription.T0TraceGluing
+import QOU.PreTranscription.T0LabelledClosurePurity
 import QOU.PreTranscription.T0TraceProjection
 import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T1RelationQuotientPresheaf
