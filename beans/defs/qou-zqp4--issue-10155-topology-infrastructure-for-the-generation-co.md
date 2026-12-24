@@ -8,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-24T00:55:52Z
+updated_at: 2026-12-24T07:47:22Z
 parent: qou-5vkl
 ---
 
@@ -64,3 +64,8 @@ Second result, same branch, head effdb4f9f4: `HeckeTemperleyLieb/ConwayDegreeBou
 
 ## 2026-12-24 00:55Z smearing thread (relayed)
 Stage E compiles in Lean with no cited steps. In a cusped hyperbolic 3-manifold, an annulus with boundary in the cusps and non-contractible core moves into the cusps rel boundary, and so does a π₁-injective torus; both hold for every finite-volume quotient of H³. The PR opens after PR 18565 merges. Still open: stage D (classification of annuli) and S-equivalence of the Seifert matrices of all surfaces of a link. Priority normal: after the tau ruling these stages no longer prove the generation count.
+
+
+
+## 2026-12-24 07:41Z
+Stage D (classification of annuli) and S-equivalence of the Seifert matrices of all surfaces of a link are claimed by 'Prove volume additivity over blocks'. The smearing thread keeps stage E (waiting on 18565).

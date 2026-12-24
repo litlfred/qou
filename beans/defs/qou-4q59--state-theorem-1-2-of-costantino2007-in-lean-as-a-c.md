@@ -1,13 +1,13 @@
 ---
 # qou-4q59
 title: State Theorem 1.2 of costantino2007 in Lean as a cited result
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-24T05:08:19Z
+updated_at: 2026-12-24T07:47:22Z
 parent: qou-5vkl
 ---
 
@@ -53,3 +53,8 @@ PR #18712 (issue #18710), head 64402683ee7bbd4b10d694d01e2a3ee4105a5f6e, handed 
 
 ## 2026-12-24 05:08Z
 litlfred/qou#18712 is with the merge steward ('Clear stalled milestone items, part 2'). Part 2 is also taking the signed-sum clause of prop:thurston-volume-additivity (francaviglia2003 §2, left cited when 6cbt and 730x closed), Lean first, recorded in ALLOCATION.md.
+
+
+
+## 2026-12-24 07:41Z closed
+Costantino Theorem 1.2 is fully proved on main through PR 18712. Issue 18536 is closed.
