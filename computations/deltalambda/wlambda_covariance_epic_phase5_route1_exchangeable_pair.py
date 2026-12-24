@@ -210,7 +210,10 @@ def main() -> int:
                     "τ₃=3/n (Fulman-analogue of the transposition τ₁=2/n); exact identity "
                     "E_P[Δf·ω₃]=−(3/n)cov/n! verified n≤9 ⇒ kernel⇔E_P[Δf·ω₃]≥0 (local reformulation). "
                     "Construction only; sign still open. No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Stein exchangeable-pair Plancherel covariance check on S_n partitions; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

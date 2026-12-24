@@ -141,7 +141,10 @@ def main() -> int:
     wb.add_data("naive_ansatz_falsified", bool(p1_falsified and p2_falsified))
     wb.add_data("gate", "verified 5_2 cyclotomic coefficients (Masbaum twist-knot formula)")
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "5_2 knot Habiro-archimedean complex volume setup from shape cubic; no q0 evaluation",
+    })
     return 0 if all_passed else 1
 
 

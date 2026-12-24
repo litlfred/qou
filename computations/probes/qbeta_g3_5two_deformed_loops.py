@@ -314,7 +314,10 @@ def main() -> int:
                      source="c1_printed/certified ratio saddle-"
                             "dependent at u->0 — not absorbable by "
                             "any frame constant")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates deformed 5_2 loop coefficients at t = log(q_at(50)), canonical proton anchor",
+    })
     return 0 if ok else 1
 
 
