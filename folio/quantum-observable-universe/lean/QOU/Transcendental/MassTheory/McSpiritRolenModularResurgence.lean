@@ -3,7 +3,7 @@ import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.BorelSummabl
 /-!
 # QOU.MassTheory.McSpiritRolenModularResurgence — McSpirit–Rolen, Corollary 1.6 (modular resurgent series)
 
--- Ref: [arxiv-2505.00799v2] E. McSpirit, L. Rolen, *Quantum modular forms and resurgence*,
+-- Ref: [mcspirit-rolen2025] E. McSpirit, L. Rolen, *Quantum modular forms and resurgence*,
 -- Corollary 1.6, p. 7 (a corollary of Theorem 1.5, Types 4–6; definitions §1, §2.1–§2.3;
 -- median resummation Props. in §3.2).
 

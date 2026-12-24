@@ -12,7 +12,7 @@ radius of a ball of the volume of `Ω`. The size of the operator is at most that
 operator with kernel `1 / (4π|y - x|²)` (`enorm_biotSavart_le`), the integral of this kernel over
 `Ω` is at most `R` for every pole (`lintegral_kernel_le`), and Schur's test gives the bound.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §13, Thm 7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §13, Thm 7.
 
 Archimedean step: T3 `deTurckGluckR3`
 -/
