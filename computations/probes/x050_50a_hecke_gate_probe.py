@@ -170,7 +170,7 @@ def kraus_model(c4: int, c6: int):
     return None
 
 
-def minimize(c4: int, c6: int):
+def minimal_weierstrass_model(c4: int, c6: int):
     """Laska–Kraus–Connell: return (c4_min, c6_min, minimal model). Divides
     out u⁴|c4, u⁶|c6 as far as an integral model still exists (ℚ has class
     number 1, so the global minimal model exists and this procedure finds
@@ -258,7 +258,7 @@ def main():
     j_task = Fraction(c4_s**3, disc_s)
     assert j_task == Fraction(-25, 2), j_task  # = j(5τ₀), BDH22 eq (12)
 
-    c4_m, c6_m, min_model = minimize(c4_s, c6_s)
+    c4_m, c6_m, min_model = minimal_weierstrass_model(c4_s, c6_s)
     assert (c4_m, c6_m) == (25, 1475), (c4_m, c6_m)
     assert min_model == (1, 0, 1, -1, -2), min_model  # y²+xy+y = x³−x−2
     _, _, disc_min = invariants(*min_model)

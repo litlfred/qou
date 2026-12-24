@@ -42,7 +42,7 @@ is SDP-feasible only in the classical limit.
 ## Scope
 
 This file proves the `2×2` obstruction and the general `d×d` constructive
-ordered-field AM-GM bound (`sum_ge_card_of_prod_eq_one`, `card_le_trace_of_det_one`).
+ordered-ring AM-GM bound (`sum_ge_card_of_prod_eq_one`, `card_le_trace_of_det_one`).
 It does **not** claim the γγ route is excluded — that would need the ellipticity
 and the eigenvalue argument formalised too, and the `q`-independence of the trace
 formula, none of which is here. What it removes is the possibility that the probe's
@@ -128,11 +128,11 @@ generators `σᵢ` and `σᵢ₊₁` are conjugate, so their block images share 
 determinant and `det(σᵢσᵢ₊₁⁻¹) = 1` — hence so does every γγ word.
 -/
 
-/-- **Constructive ordered-field AM-GM at unit product (`sum_ge_card_of_prod_eq_one`):**
-Over every ordered field `K`, if `x : Fin n → K` has strictly positive entries with `∏ i, x i = 1`,
+/-- **Constructive AM-GM at unit product, over an ordered ring (`sum_ge_card_of_prod_eq_one`):**
+Over every linearly ordered commutative ring `K`, if `x : Fin n → K` has strictly positive entries with `∏ i, x i = 1`,
 then `(n : K) ≤ ∑ i, x i`. Proved by pure induction on `n` via `(1 - x_i)(x_j - 1) > 0`
 contraction without logarithms or analytic completeness (`qou-dk7p`). -/
-theorem sum_ge_card_of_prod_eq_one {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
+theorem sum_ge_card_of_prod_eq_one {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] :
     ∀ {n : ℕ} (x : Fin n → K), (∀ i, 0 < x i) → ∏ i, x i = 1 → (n : K) ≤ ∑ i, x i
   | 0, _, _, _ => by simp
   | 1, x, _, hprod => by
@@ -211,7 +211,7 @@ theorem sum_ge_card_of_prod_eq_one {K : Type*} [Field K] [LinearOrder K] [IsStri
 trace at least its dimension.
 
 The eigenvalues are non-negative with product `1`, so none is zero, and
-constructive ordered-field AM-GM (`sum_ge_card_of_prod_eq_one`) gives `d ≤ Σ λᵢ`.
+constructive ordered-ring AM-GM (`sum_ge_card_of_prod_eq_one`) gives `d ≤ Σ λᵢ`.
 
 Equality holds exactly at the identity (each `λᵢ = 1`); the `d = 2` case of
 that is `eq_one_of_trace_eq_two` above. -/

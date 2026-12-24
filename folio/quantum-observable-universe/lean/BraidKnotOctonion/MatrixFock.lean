@@ -18,7 +18,7 @@ import Mathlib.LinearAlgebra.Finsupp.Supported
 
 Base ring: any commutative ring.
 
--- Ref: [toledanolaredo2002] §3.
+-- Ref: [toledano-laredo2000] §3.
 -/
 
 set_option autoImplicit false

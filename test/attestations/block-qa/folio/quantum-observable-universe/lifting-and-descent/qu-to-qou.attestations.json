@@ -120,6 +120,22 @@
         },
         "result": "pass",
         "evidence": "Each item now carries the hypotheses its proof uses: item 1 a further, strictly lowering step while the dimension is positive (hstrict in descent_terminates); items 2 and 3 a principal U(1)-bundle over a smooth surface, with the Reeb bundle as an example; item 5 an arbitrary central extension of presheaves of groups. The statement says that no item uses the axioms beyond the data named, which is correct. Items 1, 2, 3 and 5 agree with QOU.LiftingDescent.QuToQou.qu_to_qou (which uses continuous functions, as the author note says); item 4 and the Euler number in item 2 are cited to their lemmas. Lean read, not recompiled here; no Lean file changed."
+      },
+      {
+        "field_hash": {
+          "md": "a039df5dac20",
+          "ts": "c686c03bbaac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "16783fdb16bac7e21fe3f541db3399667297e8a7",
+        "severity": "info",
+        "evidence": "Read the change since the independent review of 2026-12-23: in item 4 the word 'cited' is removed after the link to lem:riemann-hurwitz, and the proof no longer cites Forster for it, because that lemma is now proved (MathlibExt.RiemannHurwitzHolomorphic.riemann_hurwitz, issue #18711). The proof's introduction says that two inputs are proved separately, which is so for both lemmas. No hypothesis or conclusion changes; items 1, 2, 3 and 5 still agree with QOU.LiftingDescent.QuToQou.qu_to_qou.",
+        "notes": "Read by the session that made the change, not by an independent reviewer."
       }
     ],
     "voice-branch-jargon": [

@@ -11,8 +11,7 @@ The declaration below takes the divergence of the closest-pair integral as a hyp
 content block's `lean.ref` names `non_self_intersection_of_uniform_contact`, in
 `NonSelfIntersectionDivergence/UniformContact.lean`, which proves that divergence from a bound on
 the separation that is uniform along the approach.  Both live behind the transcendental boundary
-because their statements are limits over `ℝ`; the algebraic context form stays in
-`QOU/BraidsAndKnots/non_self_intersection.lean`.
+because their statements are limits over `ℝ`.
 
 Archimedean step: T3 non_self_intersection (the categorical mass diverges as the closest separation decreases to `|ℏ_q|`)
 -/

@@ -23,7 +23,7 @@ universe u
 namespace RiemannRoch
 
 section
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F] [IsDomain F]
 
 /-- The fourth elementary symmetric function. -/
 def bringE4 (z : Fin 5 → F) : F :=
@@ -59,8 +59,8 @@ theorem isSeparable_of_simple_root {K₀ : Type*} [Field K₀] [Algebra K₀ F] 
   refine (separable_iff_derivative_ne_zero (minpoly.irreducible hint)).2 fun h0 => hd ?_
   rw [hg, derivative_mul, h0, zero_mul, zero_add, map_mul, minpoly.aeval, zero_mul]
 
-theorem finite_separable_of_adjoin {K₀ : Type*} [Field K₀] [Algebra K₀ F] {ι : Type*} [Finite ι]
-    {r : ι → F} (htop : IntermediateField.adjoin K₀ (Set.range r) = ⊤)
+theorem finite_separable_of_adjoin {F : Type*} [Field F] {K₀ : Type*} [Field K₀] [Algebra K₀ F]
+    {ι : Type*} [Finite ι] {r : ι → F} (htop : IntermediateField.adjoin K₀ (Set.range r) = ⊤)
     (hsep : ∀ i, IsSeparable K₀ (r i)) :
     FiniteDimensional K₀ F ∧ Algebra.IsSeparable K₀ F := by
   constructor
@@ -221,7 +221,7 @@ end coordinate
 /-! ### Existence -/
 
 /-- Coefficients of `∏ (T - rᵢ) = T⁵ + y T - y`. -/
-theorem bringEq_of_prod {F : Type*} [Field F] {y : F} {r : Fin 5 → F}
+theorem bringEq_of_prod {F : Type*} [CommRing F] [IsDomain F] {y : F} {r : Fin 5 → F}
     (h : (X ^ 5 + C y * X - C y : F[X]) = ∏ i, (X - C (r i))) :
     BringEq r ∧ bringE4 r = y ∧ bringE5 r = y := by
   have e : ∏ i, (X - C (r i)) = X ^ 5 - C (∑ i, r i) * X ^ 4 + C (bringE2 r) * X ^ 3 -

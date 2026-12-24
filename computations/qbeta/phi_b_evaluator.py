@@ -63,8 +63,6 @@ from __future__ import annotations
 
 import mpmath as mp
 
-mp.mp.dps = 35  # working precision for the quadrature battery
-
 
 def log_phi_b(z, b):
     """log Φ_b(z) via the contour integral along ℝ + iδ.
@@ -130,6 +128,11 @@ def _relerr(a, c):
 
 
 def main() -> int:
+    with mp.workdps(max(35, mp.mp.dps)):
+        return _run_battery()
+
+
+def _run_battery() -> int:
     print("=" * 78)
     print(" Faddeev Φ_b evaluator — self-validation battery (native regime)")
     print("=" * 78)

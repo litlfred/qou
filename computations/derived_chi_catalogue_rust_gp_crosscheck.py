@@ -47,6 +47,7 @@ from derived_chi_catalogue_matrix_m import (  # noqa: E402
     standard_young_tableaux,
     _shape_partitions_of,
 )
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -67,7 +68,6 @@ def _q0_value_exact() -> sp.Rational:
 def _mpf_at_q0(expr: sp.Expr, q_sym: sp.Symbol, q0: sp.Rational) -> mp.mpf:
     """Evaluate a symbolic Laurent poly at q₀ as an mpf via an exact
     decimal-string round-trip (compute-author §1.1: no `float(expr)`)."""
-    val = sp.nsimplify(expr.subs(q_sym, q0)) if expr.free_symbols else expr
     # sp.N with extra guard digits, serialised as a string, parsed by mpmath.
     return mp.mpf(str(sp.N(expr.subs(q_sym, q0), CROSSCHECK_DPS + 15)))
 
@@ -114,7 +114,7 @@ def crosscheck_word(
 
 
 def main() -> int:
-    mp.mp.dps = CROSSCHECK_DPS + 25
+    set_compute_dps(CROSSCHECK_DPS + 25)
     q_sym = sp.Symbol("q", positive=True)
     q0 = _q0_value_exact()
 

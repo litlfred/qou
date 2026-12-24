@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the Riemann--Hurwitz count for $\\Sigma_4 \\to \\mathbb{P}(V)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-brings-riemann-hurwitz"
+    "papers/quantum-observable-universe/blocks/lem-brings-riemann-hurwitz",
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
   ],
   "text": "brings-riemann-hurwitz-proof.md",
   "provenance": "authored"

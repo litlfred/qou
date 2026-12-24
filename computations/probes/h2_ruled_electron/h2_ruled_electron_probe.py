@@ -27,7 +27,6 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import mpmath as mp
-mp.mp.dps = max(mp.mp.dps, 40)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2_gg_atom"))
@@ -76,12 +75,8 @@ def bonded_rows(m, atom2):
     w1, _ = kct.atom("pe", False)
     w2, _ = kct.atom(atom2, False)
     x = w1 + kct.shift(w2, 6)
-    prefix = {}
-    for lam in ga.two_row(N):
-        dim = kct.cols(list(lam))[1]
-        I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
-        prefix[lam] = kct.right_apply(I, x, list(lam))
-    dx = {lam: [prefix[lam][i][i] for i in range(len(prefix[lam]))] for lam in prefix}
+    prefix = base.build_prefix(x, N)
+    dx = base.prefix_diag(prefix)
     lcx = ga.level_chars(dx, N, 1)
     trx = mp.fsum(y(l) * lcx[(N, l)] for l in ga.two_row(N))
     bare_fails = sorted({k for (k, mu), v in lcx.items() if v < -TOL})
@@ -106,11 +101,12 @@ def bonded_rows(m, atom2):
 
 
 def _job(args):
-    m, atom2 = args
-    r = bonded_rows(m, atom2)
-    npass = sum(1 for row in r["rows"] if row["reading3_every_level"])
-    log(f"done V^{m} atom2={atom2}: bare pass={r['bare_every_level']}, {npass}/155 bonds pass")
-    return r
+    with mp.workdps(max(70, mp.mp.dps)):
+        m, atom2 = args
+        r = bonded_rows(m, atom2)
+        npass = sum(1 for row in r["rows"] if row["reading3_every_level"])
+        log(f"done V^{m} atom2={atom2}: bare pass={r['bare_every_level']}, {npass}/155 bonds pass")
+        return r
 
 
 # ── two-term insertion (PR #8743 derived form), exact on every basis state ─────────────────────────
@@ -137,6 +133,11 @@ def colours_for(atom2):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):
@@ -167,8 +168,7 @@ def main() -> int:
           "derived (#8743) constant on all W_m, both layouts; pairs-only not constant (the check has teeth)")
 
     jobs = [(m, a) for m in (3, 6) for a in ("pe", "ep")]
-    with Pool(len(jobs)) as pool:
-        res = pool.map(_job, jobs)
+    res = [_job(j) for j in jobs]
     results = {f"nucleon=V^{r['m']},atom2={r['atom2']}": r for r in res}
 
     # E0: V_s^k rows reproduce h2_gg_atom (nucleon V^3, Tw0 electron)
