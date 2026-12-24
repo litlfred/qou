@@ -5,10 +5,9 @@ status: todo
 type: feature
 priority: high
 tags:
-    - needs-worker
     - reorg-2026-10-04
 created_at: 2026-07-25T03:29:34Z
-updated_at: 2026-12-24T02:11:03Z
+updated_at: 2026-12-24T02:13:09Z
 parent: b9cj
 ---
 
@@ -61,3 +60,8 @@ Coordinator assignment; backup qou-085a. Coordinating with the zero-fit thread (
 
 ## 2026-12-24 02:12Z claimed
 Claimed by 'Derive electric charge from braid writhe', after its second reading of slck.
+
+
+
+## 2026-12-24 02:13Z next step corrected (electric charge thread read it; claim released)
+The finite-n Fulman route is blocked by docs/audits/2026-08-28-covariance-kernel-M1-fulman-stein-finite-n.md: those theorems bound a distribution's distance from the normal law, not the sign of a covariance. The live target is the explicit finite-n bound on rho_P and V_D/V_A (2026-09-04 audit, qou-k5r5). That proves only M_1 > 0, not the full inequality. 16 routes are recorded as failed, and no new one was found. Next step: qou-k5r5.
