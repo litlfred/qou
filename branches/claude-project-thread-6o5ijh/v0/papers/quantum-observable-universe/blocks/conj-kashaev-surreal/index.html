@@ -300,16 +300,18 @@ leading terms of the remainder:</p>
 <pre><code class="language-math math-display">  \delta_N \;=\; \frac{3\pi \log N}{N}
    \;-\; \frac{\pi \log 3}{2N} \;+\; r_N ,</code></pre>
 <p>since <code class="language-math math-inline">(2\pi/N)\cdot\tfrac{3}{2}\log N = 3\pi \log N / N</code> and
-<code class="language-math math-inline">(2\pi/N)\cdot(-\tfrac{1}{4}\log 3) = -\pi \log 3 / (2N)</code>. <strong>The two
-named terms are derived; the order of <code class="language-math math-inline">r_N</code> is not.</strong> A relative
-correction <code class="language-math math-inline">1 + O(1/N)</code> in the asymptotic above would give
-<code class="language-math math-inline">r_N = O(1/N^2)</code>, and check 1 of the probe below measures exactly
-that — the residual after subtracting the two terms falls by a factor
+<code class="language-math math-inline">(2\pi/N)\cdot(-\tfrac{1}{4}\log 3) = -\pi \log 3 / (2N)</code>. Both
+named terms are proved: the quotient of <code class="language-math math-inline">\langle 4_1 \rangle_N</code> by
+<code class="language-math math-inline">N^{3/2} e^{N\mathrm{Vol}(4_1)/2\pi}</code> tends to <code class="language-math math-inline">3^{-1/4}</code>, which says
+<code class="language-math math-inline">N r_N \to 0</code>. The next term is known too. With
+<code class="language-math math-inline">\omega_1 = \tfrac{11\sqrt3\,\pi}{108}</code>,</p>
+<pre><code class="language-math math-display">  r_N = \frac{2\pi}{N} \log\Bigl(1 + \frac{\omega_1}{N} + E_N\Bigr),</code></pre>
+<p>and there is a proved bound for <code class="language-math math-inline">|E_N|</code> at each level <code class="language-math math-inline">N</code>, a closed form in <code class="language-math math-inline">N</code> and two cut
+points of the sum, which one may choose within stated inequalities. The predicted
+leading term is therefore <code class="language-math math-inline">r_N \approx \tfrac{11\sqrt3\,\pi^2}{54}\,N^{-2}</code>. That the bound for <code class="language-math math-inline">E_N</code> is of smaller order than <code class="language-math math-inline">1/N</code> along
+a good choice of cut points was checked numerically and is not proved. Check 1 of the probe below agrees: the residual after subtracting the two named terms, taken relative to the first, falls by a factor
 <code class="language-math math-inline">0.4928, 0.4966, 0.4983, 0.4992, 0.4996</code> on successive doublings, against
-<code class="language-math math-inline">1/2</code> for a clean <code class="language-math math-inline">1/N</code> relative tail. That rate is measured here, not
-derived; the proposition cited above states the leading asymptotic and
-records the step from its two proved analytic inputs to the saddle
-hypotheses as still assumed.</p>
+<code class="language-math math-inline">1/2</code> for a clean <code class="language-math math-inline">1/N</code> relative tail.</p>
 <p>At <code class="language-math math-inline">N = \omega</code> the leading monomial of <code class="language-math math-inline">\delta</code> is therefore
 <code class="language-math math-inline">(\log \omega)/\omega</code>, which in the Berarducci--Mantova hierarchy
 <span class="cite" data-keys="berarducci-mantova2018">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/berarducci-mantova2018/">Berarducci and Mantova 2018</a>]</span> sits <strong>strictly between grade <code class="language-math math-inline">-1</code> and
@@ -373,10 +375,8 @@ from <code class="language-math math-inline">\mathrm{Vol}(4_1)</code> by a quant
 so the reduction is not the truncation of a convergent tail. The surreal
 form relocates the analysis into <code class="language-math math-inline">\mathrm{st}</code> faithfully; it does not
 make it small.</p>
-<p><strong>Scope.</strong> This is an asymptotic statement about <code class="language-math math-inline">4_1</code> alone, resting on a
-cited expansion that is not re-derived here. What is established is that
-this corpus's own computed Kashaev sum reproduces that expansion, and that
-the three consequences hold. It does not bear on the volume conjecture for
+<p><strong>Scope.</strong> This is a statement about <code class="language-math math-inline">4_1</code> alone. The two named terms of <code class="language-math math-inline">\delta_N</code>
+are proved, and the computed Kashaev sum reproduces them and the three consequences. It does not bear on the volume conjecture for
 any other knot, does not alter <code class="language-math math-inline">\mathrm{st}</code>, and does not weaken the
 figure-eight discharge.</p>
 <p><strong>Connection to QOU</strong></p>

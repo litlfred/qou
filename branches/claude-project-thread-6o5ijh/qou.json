@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/2557f412e2c1f2ad61a49cdf6edb8d5b5a10418d",
-  "sourceCommitSha": "2557f412e2c1f2ad61a49cdf6edb8d5b5a10418d",
-  "sourceTree": "6a30bf1a86c0967d28174de191feb1cb331849d5",
-  "sourceCommitAt": "2026-12-24T00:18:13Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/458bbbfe99f795c15314fe00f2131261b755b6c1",
+  "sourceCommitSha": "458bbbfe99f795c15314fe00f2131261b755b6c1",
+  "sourceTree": "28f698a632ea882b14c55b018b9a8c9e34fce44e",
+  "sourceCommitAt": "2026-12-24T01:46:52Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 88,
     "TranslationSource": 219,
     "GraphTypology": 25,
-    "QaAttestation": 4624,
+    "QaAttestation": 4634,
     "Subgraph": 28,
     "Asset": 14,
     "Tool": 487
@@ -16025,6 +16025,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/positive-braid-genus",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/positive-braid-genus",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/positive-braid-genus (folio/quantum-observable-universe/braids-and-knots/positive-braid-genus), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/positive-braid-genus.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate",
@@ -19154,6 +19163,24 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations (folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof (folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/eightfold-way/cauchy-decomposition",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/eightfold-way/cauchy-decomposition (folio/quantum-observable-universe/eightfold-way/cauchy-decomposition), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/eightfold-way/cauchy-decomposition.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -23126,6 +23153,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus (folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/twist-block-constraints",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/twist-block-constraints",
@@ -25481,6 +25517,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-volume-below-five-two (folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-volume-below-five-two), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-volume-below-five-two.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume (folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -45149,6 +45194,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing (folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion (folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation",
@@ -45389,6 +45452,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro (folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp (folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -46445,6 +46517,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar (folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/su2-basis",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/su2-basis",
@@ -46955,6 +47036,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/weight-decomposition (folio/quantum-observable-universe/quantum-observable-universes/weight-decomposition), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weight-decomposition.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof (folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/weyl-module-dimension-proof.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -48617,7 +48707,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 44291,
+      "fileCount": 44792,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -48633,7 +48723,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/library"
       ],
       "description": "L1 source content: one directory per ingested document, and reference DATASETS (e.g. CODATA) whose values are addressable as {{ qou.library.<entry>.<slug> }}.",
-      "fileCount": 104086,
+      "fileCount": 104144,
       "inSubgraph": "https://litlfred.github.io/qou/directory/library"
     },
     {
@@ -48649,7 +48739,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2722,
+      "fileCount": 2723,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -48683,7 +48773,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16339,
+      "fileCount": 16347,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -48796,7 +48886,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1986,
+      "fileCount": 1989,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -48831,7 +48921,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4624,
+      "fileCount": 4634,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -49005,7 +49095,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 20683,
+      "fileCount": 21137,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -65039,8 +65129,8 @@
   ],
   "staging": {
     "branch": "claude/project-thread-6o5ijh",
-    "sha": "2557f412e2c1f2ad61a49cdf6edb8d5b5a10418d",
+    "sha": "458bbbfe99f795c15314fe00f2131261b755b6c1",
     "pr": "claude/project-thread-6o5ijh",
-    "run": "51471725561"
+    "run": "51487523101"
   }
 }

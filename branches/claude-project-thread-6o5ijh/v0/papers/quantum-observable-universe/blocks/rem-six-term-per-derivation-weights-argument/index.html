@@ -70,7 +70,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-six-term-per-derivation-weights-argument</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:six-term-per-derivation-weights-argument">en/quantum-observable-universe/#rem:six-term-per-derivation-weights-argument</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.11.344</span> <strong>Argument for the six-term per-derivation weights (not a proof).</strong> <em>Argument (not a proof).</em>
+<p><span class="fa-block-kind">Remark II.11.345</span> <strong>Argument for the six-term per-derivation weights (not a proof).</strong> <em>Argument (not a proof).</em>
 The constituent baseline
 <code class="language-math math-inline">Z\,m_{\mathfrak{p}} + N\,m_{\mathfrak{n}} + Z\,m_e</code> is the
 free-particle sum.  The binding energy is the
@@ -123,9 +123,7 @@ and is positive for bound systems.  The argument assumes the
 scale assignment of each term; it does not derive it, and the
 Catalan scale it uses is itself conjectural.</p>
 <p><strong>Comparison boundary.</strong> The measured inputs enter here and only here.</p>
-<p>The assembly is implemented in
-the formal derivation
-as <code>assemble_per_derivation_weights(Z, N)</code> with hardcoded
+<p>The comparison evaluates the assembly with the
 constants <code class="language-math math-inline">E_{0,\beta} = 0.78233356</code> MeV (CODATA <span class="cite" data-keys="codata2022">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> β-decay <code class="language-math math-inline">Q</code>),
 <code class="language-math math-inline">\alpha = m_e \cdot 8G = 3.74446989</code> MeV, <code class="language-math math-inline">m_e = 0.510999\;\text{MeV}</code>.
 Across the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a>..<code class="language-math math-inline">{}^{9}</code>Be spectrum (12 atoms):</p>
@@ -148,26 +146,18 @@ the single-<code class="language-math math-inline">E_0</code> assembly (14.7% me
 total mass, not on binding.</p>
 <p><strong>Open questions.</strong></p>
 <ol>
-<li><em><code class="language-math math-inline">T_4</code> binding contribution vanishes empirically.</em> The
-evaluation of <code class="language-math math-inline">T_4</code> gives the same value for
-bound and free configurations, so the differential
-<code class="language-math math-inline">T_4^{\rm atom} - T_4^{\rm free} = 0</code> identically.  Either
-<code class="language-math math-inline">T_4</code> is independent of inter-nucleon crossings by
-construction (in which case it cancels out of the binding
-formula and contributes only to the total mass via the
-<code class="language-math math-inline">Z\,m_{\mathfrak{p}}</code> baseline), or the implementation is
-missing a coupling.  Investigation pending.</li>
-<li><em><code class="language-math math-inline">T_6</code> Habiro residue witness coverage.</em> The
-<code>_load_canonical_t6_MeV</code> helper currently returns 0 for
-<code class="language-math math-inline">A \geq 5</code> atoms because the Habiro residue witness lacks
-data for them.  Once populated, <code class="language-math math-inline">T_6</code> will start
-contributing to the heavier-atom predictions; expect
-<code class="language-math math-inline">{\sim}\,</code>few-keV-level corrections per atom based on the
-<code class="language-math math-inline">A \leq 4</code> pattern.</li>
-<li><em><code class="language-math math-inline">{}^{4}</code>He outlier (0.525 %).</em> Largest residual in the spectrum.
-Worth a focused look — possibly a missing <code class="language-math math-inline">T_4</code> contribution
-that would manifest only at the doubly-magic <code class="language-math math-inline">{}^{4}</code>He
-configuration.</li>
+<li><em>Is the <code class="language-math math-inline">T_4</code> binding contribution zero by construction?</em> The
+evaluation gives <code class="language-math math-inline">T_4</code> the same value for bound and free
+configurations, so <code class="language-math math-inline">T_4^{\rm atom} - T_4^{\rm free} = 0</code> there. If
+<code class="language-math math-inline">T_4</code> does not depend on the inter-nucleon crossings, it cancels out
+of the binding formula and enters only the total mass, through the
+<code class="language-math math-inline">Z\,m_{\mathfrak{p}}</code> baseline. That independence is not proved.</li>
+<li><em>The <code class="language-math math-inline">T_6</code> term for <code class="language-math math-inline">A \geq 5</code>.</em> The Habiro residue has been evaluated
+only for <code class="language-math math-inline">A \leq 4</code>. For the heavier atoms the comparison above sets
+<code class="language-math math-inline">T_6 = 0</code>.</li>
+<li><em>Why is <code class="language-math math-inline">{}^{4}</code>He the largest residual (0.525 %)?</em> One possibility is
+a <code class="language-math math-inline">T_4</code> contribution specific to the doubly-magic configuration, which
+item 1 leaves open.</li>
 </ol>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">

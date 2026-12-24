@@ -491,6 +491,25 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QuantumWeight.PBWCrystal.G2.saito",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/PBWCrystal/TypeG2Star.lean",
+      "line": 399
+     },
+     "package": "qou",
+     "module": "MathlibExt.PBWCrystal.TypeG2Star",
+     "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeG2Star/QuantumWeight.PBWCrystal.G2.saito",
+     "description": {
+      "layer": "L2",
+      "text": "**Saito's theorem in type `G₂`, for both words.** Both PBW bases span `L(∞)`, their classes modulo `q` are the elements of `B(∞)`, each once,\nand an involution `M` relates the two labels of an element of `B(∞)`.\n\nProved in part. Missing: the types other than `G₂`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QuantumWeight.PBWCrystal.Lusztig.saito",
      "keyword": "theorem",
      "status": "partial",
@@ -651,6 +670,11 @@
     "number": "2.12",
     "pages": "5-9",
     "lean": [
+     {
+      "name": "QuantumWeight.PBWCrystal.G2.saito",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/MathlibExt.PBWCrystal.TypeG2Star/QuantumWeight.PBWCrystal.G2.saito"
+     },
      {
       "name": "QuantumWeight.PBWCrystal.Lusztig.saito",
       "status": "partial",
@@ -894,12 +918,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/2557f412e2c1f2ad61a49cdf6edb8d5b5a10418d/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/458bbbfe99f795c15314fe00f2131261b755b6c1/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/RootSystem",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/2557f412e2c1f2ad61a49cdf6edb8d5b5a10418d/folio/quantum-observable-universe/lean/MathlibExt/RootSystem"
+     "href": "https://github.com/litlfred/qou/tree/458bbbfe99f795c15314fe00f2131261b755b6c1/folio/quantum-observable-universe/lean/MathlibExt/RootSystem"
     }
    ]
   }
