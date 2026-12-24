@@ -1371,10 +1371,6 @@
   "QOU/Core/CategoricalHiggsIdempotent.lean": {
    "field-tactic": 1
   },
-  "QOU/Core/CategoricalLagrangianTwoTermBridge.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
   "QOU/Core/CutLimit.lean": {
    "field-class": 1
   },
@@ -1465,10 +1461,6 @@
    "field-class": 7,
    "field-tactic": 5
   },
-  "QOU/FluidDynamics/DECNavierStokes.lean": {
-   "field-class": 7,
-   "field-tactic": 3
-  },
   "QOU/FluidDynamics/QArithmetic.lean": {
    "field-class": 12
   },
@@ -1508,7 +1500,7 @@
    "field-tactic": 1
   },
   "QOU/LiftingDescent/ChenMultiplicativeIntegralBridge.lean": {
-   "field-class": 7,
+   "field-class": 6,
    "field-tactic": 5
   },
   "QOU/LiftingDescent/MassGap.lean": {
@@ -1630,9 +1622,6 @@
   "QOU/MassTheory/FourOneAPolynomialFromGluing.lean": {
    "field-class": 1,
    "field-tactic": 3
-  },
-  "QOU/MassTheory/FramingSpinOrbitDiracScale.lean": {
-   "field-class": 1
   },
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
    "field-class": 2,
@@ -1831,10 +1820,6 @@
   },
   "QOU/MassTheory/WStdSuperExponential.lean": {
    "field-tactic": 2
-  },
-  "QOU/MassTheory/WeightedTwoTermBridge.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/MassTheory/YLambdaSignThreshold.lean": {
    "field-tactic": 1
