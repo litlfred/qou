@@ -40,9 +40,36 @@ further variants will be tried. The work continues on the operator.
 
 These are bookkeeping. None of them fixes an energy.
 
+## An error in the pair weights that every value above uses
+
+The ratio `w_like/w_pn = 0.788` is the source of the pair part. It comes from the braid word of two nucleons on six strands, each carrying a flavour
+doublet, and an average over all states with the flavour of `pn` or `pp`. **Most of these states are not two nucleons.** Three doublets also form an
+isospin 3/2 state, which is not a nucleon.
+
+| | `pn` states | `pp` states | `pn` weight | `pp` weight | Ratio |
+|---|---|---|---|---|---|
+| All flavour states (production) | 20 | 15 | 0.0013557 | 0.0010684 | 0.788 |
+| Both nucleons isospin doublets | 8 | 4 | 0.0002478 | 0.0010925 | 4.41 |
+
+With the second set and a single nucleon also taken as a doublet, like bonds are the stronger ones, and the isospin 0 part of the pair has a negative
+weight, −0.000598: it does not bind. So the order "unlike binds more than like", on which a symmetry energy from the bonds rests, comes from states that two
+nucleons cannot be in. The probe `computations/probes/pair_word_two_nucleon_states/` rebuilds production's two weights to 11 digits by an independent
+route before it restricts the states. It was a check for an error, so it was not preregistered. Double precision.
+
+Limits: the word carries nucleons partly out of the doublet states (4.5 % of the norm), and the weight is a function of a trace and a squared norm, not
+the energy of a state. So the second row is not a better weight. It shows that the present one does not describe two nucleons.
+
+## What the paper's pair word fixes
+
+- **Flavour:** yes, through the trace above, with the error just named.
+- **Spin:** absent. The word acts on flavour only, so it says nothing about spin 0 against spin 1 (A11, A12).
+- **Position:** absent. It has no distance and no motion (A8, A10).
+- **Energy:** the weight is a nonlinear readout of traces. It is not an operator whose lowest value could be taken, so channel strengths and shares
+  (A5, A12) cannot be read from it.
+
 ## The last variant, recorded as a failed test
 
-`contact.py` (rule A12) gives 32.6 MeV in uniform matter and 23.6 MeV with pairs only. Its prediction L1 to L3 held, but they were not blind. Scored with
+`contact.py` (rule A12) gives 32.6 MeV in uniform matter and 23.6 MeV with pairs only. Its predictions L1 to L3 held, but they were not blind. Scored with
 the rest of production unchanged (`score.py`):
 
 | Symmetry term | Binding % | Beta % | Alpha % | Mean residual, A ≥ 200 (MeV) |
@@ -69,5 +96,5 @@ has to settle, and not assume:
 2. how the bond acts on spin, isospin and position of a pair (A5, A8, A10, A11, A12);
 3. whether triangles and larger cells have an energy of their own, or only repeat pairs (A6, A7, A13).
 
-Item 2 comes first for the symmetry energy: with the pair operator on two nucleons known, the like and unlike parts follow by calculation, and A8 and A11
+Item 2 comes first for the symmetry energy. The present pair word cannot supply it, because it has no spin and no position. With a pair operator on two nucleons known, the like and unlike parts follow by calculation, and A8 and A11
 or A12 are decided.
