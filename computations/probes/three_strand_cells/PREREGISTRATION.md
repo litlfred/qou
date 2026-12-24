@@ -44,3 +44,10 @@ constants already use. It is an assumption, stated here.
 
 The factors and their spread over the choices named above. A match would make the trace a candidate derivation, to be
 checked on the octahedron next. A mismatch is the fourth route to fail. No weight is fitted or selected.
+
+## Amendment 1 (2026-12-24, after the path and triangle runs started and before the tetrahedron runs)
+
+Running every port assignment of the tetrahedron (6⁴ = 1296, each with 64 subsets on 12 strands) does not fit the
+session. For the tetrahedron only, the run uses the six assignments in which every nucleon uses the same order of its
+ports, plus 18 assignments drawn at random with the fixed seed 20261224. Everything else is unchanged, including the
+three predictions. The path and the triangle still run every assignment.
