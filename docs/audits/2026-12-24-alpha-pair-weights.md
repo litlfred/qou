@@ -8,7 +8,8 @@ The formation factor `S` is not derived. The spectrum the production arm already
 gap `(3/2) w_tet/√A`, gives values that are too small for all six emitters if the well has a sharp edge, by a factor 2 for ²¹⁰Po, about
 20 for ²¹²Po and ²¹⁴Po, and up to 120 for ²³⁸U. No single gap size repairs this. The
 size of the shortfall depends on the edge of the well, which is not derived; the missing contrast between
-²¹⁰Po and ²¹²Po does not.
+²¹⁰Po and ²¹²Po hardly does. With the edge that the model's own bond implies, the needed values are close
+to the sharp-edge ones.
 
 ## Preregistered test
 
@@ -71,7 +72,8 @@ been shown to match, so this is a lead, not a result.
    force that couples the low orbits to many others, including unbound ones, and gains from the
    surface. I found no such operator in the repository. More shells alone do not help (next section).
 2. **The edge of the well.** The needed `S` assumes a sharp edge at the touching radius. A soft edge
-   lowers it by 3.6 powers of ten per fm (soft-edge test below). No edge is derived.
+   lowers it by 3.6 powers of ten per fm. The model's bond fixes a width and a place that nearly cancel
+   (bond-edge test below), but it is 4.3 times too weak to give the depth.
 3. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
 4. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
    of a single pair (0.247 against 0.161 at six times the gap), so large-gap values are not trustworthy.
@@ -114,12 +116,37 @@ depth is fixed by the 11 interior nodes, and nothing is adjusted to a half-life.
 
 So the size of `S` cannot be compared with a half-life until the edge is derived: the computed values
 0.004 to 0.008 for polonium are too small for a sharp edge and too large for the pion-length edge. A width
-picked to match would be a fit and is not proposed. **The ratio of ²¹²Po to ²¹⁰Po does not depend on
-the edge** (13 to 16 over the whole range), and there the constant gap gives 1.6. That failure stands.
+picked to match would be a fit and is not proposed. The ratio of ²¹²Po to ²¹⁰Po depends on the edge much
+less: 13 to 16 over this range, and 9.5 with the edge of the next section. The constant gap gives 1.6, so
+that failure stands.
 
 **Correction.** An earlier version said that a real interior might lower the needed value through the
 α's speed. By `AlphaAssaultReal.flat_well_fastest` (PR #18378) it is the other way round: at a fixed
 interior phase the flat interior already gives the least needed value. The edge lowers it, not the speed.
+
+## The edge that follows from the bond between neighbours
+
+Preregistered in `PREREGISTRATION-bond-edge.md`. The bond acts at one site spacing `d` = 2.12 fm. Averaging it
+over the α's four sites and the daughter ball gives a well with no free length: it starts to fall inside the
+daughter's surface and is zero beyond `R_d + √(3/8)·d + d`. The closed form was checked against random
+sampling. The depth comes from the 11 nodes.
+
+| Nuclide | needed `S`, sharp edge at the touching radius | needed `S`, bond edge | shift in powers of ten |
+|---|---:|---:|---:|
+| ²¹⁰Po | 0.0091 | 0.0073 | −0.10 |
+| ²¹²Po | 0.118 | 0.069 | −0.23 |
+| ²¹⁴Po | 0.172 | 0.111 | −0.19 |
+| ²²²Rn | 0.235 | 0.202 | −0.07 |
+| ²²⁶Ra | 0.217 | 0.213 | −0.01 |
+| ²³⁸U | 0.280 | 0.339 | +0.08 |
+
+* K1 (within 1.5), K2 (spread below 0.4) and K4 (no `S` above 1) held. K3 (ratio of ²¹²Po to ²¹⁰Po
+  between 11 and 18) **failed**: it is 9.5.
+* So the touching radius is not an extra assumption about the barrier's size: the bond's reach gives the
+  same half-lives to within a factor 1.7. This is a numerical agreement, not a proof.
+* **The depth does not come out.** The 11 nodes require 184 to 191 MeV; four nucleons with twelve bonds
+  of 0.89 MeV give 43. The bond is 4.3 times too weak, or the well is not a plain sum of bonds.
+* The α is assumed to keep its shape, and blocking and exchange are left out.
 
 ## Limits of this calculation
 
