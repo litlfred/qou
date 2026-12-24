@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.CechChernRefinementIndep.ExistsRefinementGaugeLift
 import QOU.Transcendental.MathlibExt.CechChernClassH2
 import QOU.Transcendental.MathlibExt.CechChernClassH2.CechChernEqOneIff
-import QOU.Transcendental.MathlibExt.CechRealLiftRefinement
+import QOU.Transcendental.MathlibExt.CechRealLiftRefinement.ExistsRefinementIsRealLift
 
 /-!
 # `CechChernRefinementIndep`, step 4 of 5: `cechChern_indep_refinement`

@@ -9,5 +9,7 @@ Let $\Sigma$ be a finite alphabet and $I \subseteq \Sigma \times \Sigma$ a symme
      $$F(u_1 \vee u_2) \;\xrightarrow{\ \cong\ }\; F(u_1) \times_{F(u_1 \wedge u_2)} F(u_2).$$
 
    In particular every $J_{CF}$-sheaf has a unique initial state: $F(1)$ is a point.
+5. **(Points.)** Call a trace $p$ *prime* when $p \ne 1$ and $p = a \vee b$ implies $a = p$ or $b = p$. A trace is prime exactly when its dependence poset has a greatest element. Let $\mathcal{P} \subseteq \mathcal{B}_+$ be the full subcategory of prime traces. Restriction to $\mathcal{P}$ is an equivalence
+   $$\mathrm{Sh}(\mathcal{B}_+, J_{CF}) \;\simeq\; [\mathcal{P}^{\mathrm{op}}, \mathbf{Set}].$$
 
 The sheaf condition thus needs only two pieces at a time, but it must hold for *all* pairs of prefixes of a common trace, not only for single letters.

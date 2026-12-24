@@ -37,8 +37,7 @@ import _path_bridge  # noqa: F401, E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps(95)
-mp.mp.dps = max(mp.mp.dps, 95)
+set_compute_dps(max(95, mp.mp.dps))
 
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION, ame_binding_mev  # noqa: E402
 from pyhecke.constants import pn_interface_offset  # noqa: E402

@@ -24,7 +24,8 @@ Exact sympy over Q(q); numerics in mpmath at 40 dps.
 """
 import itertools, sympy as sp
 from mpmath import mp, mpf, log, catalan
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mp.dps))
 q = sp.symbols('q', positive=True); h = q - 1/q
 qs = sp.Rational('1.1099785827513808075916690956107688798744991218736')
 R = sp.Matrix([[q,0,0,0],[0,0,1,0],[0,1,h,0],[0,0,0,q]])

@@ -71,6 +71,13 @@
  ],
  "reference_computed_not_measured": "-2.903724377034119598311",
  "reference_source": "Schwartz 2006, arXiv:math-ph/0605018",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "atomic problem at classical coupling; the producer never reads q0",
+ "engine": "python",
+ "computedAt": "2026-12-22T17:58:31.204049+00:00",
+ "scriptFile": "hylleraas.py",
+ "scriptHash": "44bc8c21c9ef",
+ "commitSha": "1ed24455fcfac1f74b68c06c8bcac204bd3de73c",
  "exact_certificates": {
   "method": "Sylvester inertia of H - E S by exact LDL^T",
   "width": "1/1000000000000",

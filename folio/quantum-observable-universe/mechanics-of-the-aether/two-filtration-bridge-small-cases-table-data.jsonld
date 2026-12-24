@@ -12,7 +12,7 @@
   ],
   "label": "tbl:two-filtration-bridge-small-cases-table-data",
   "kind": "table",
-  "title": "Max-hook filtration and period-depth verification for $n \\leq 3$",
+  "title": "Predicted depths and known knot periods for $n \\leq 4$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-two-filtration-bridge-small-cases"
   ],

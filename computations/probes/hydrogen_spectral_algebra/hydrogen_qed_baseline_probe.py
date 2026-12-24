@@ -9,12 +9,13 @@ import mpmath as mp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 set_compute_dps()
 M = mp.mpf
 LV = json.load(open(os.path.join(ROOT, "computations/data/nist-asd-h-i/levels-labelled.json")))["levels"]
 LL = {"s": 0, "p": 1, "d": 2}
 a = 1 / M("137.035999177")              # CODATA 2022
-mN = M("1836.152673426")                # m_p/m_e
+mN = M(_codata_value("proton-electron mass ratio"))                # m_p/m_e
 mmu = M("206.7682827")                  # m_mu/m_e
 lamC = M("386.15926744")                # reduced Compton wavelength, fm
 rF = M("1.947")                         # Friar radius, fm (eq. 52)

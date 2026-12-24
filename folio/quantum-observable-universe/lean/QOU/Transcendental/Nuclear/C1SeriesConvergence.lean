@@ -84,14 +84,6 @@ namespace QOU.QBeta.C1Series
 
 /-! General infrastructure — nothing about C1 enters. -/
 
-/-- Partial geometric sums are bounded by `(1-ρ)⁻¹`. -/
-lemma geom_partial_le {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (k : ℕ) :
-    ∑ j ∈ Finset.range k, ρ ^ j ≤ (1 - ρ)⁻¹ := by
-  have hs : Summable (fun j : ℕ => ρ ^ j) := summable_geometric_of_lt_one hρ0 hρ1
-  calc ∑ j ∈ Finset.range k, ρ ^ j
-      ≤ ∑' j : ℕ, ρ ^ j := hs.sum_le_tsum _ (fun j _ => pow_nonneg hρ0 j)
-    _ = (1 - ρ)⁻¹ := tsum_geometric_of_lt_one hρ0 hρ1
-
 lemma zeroSideRatio_eq (p q t : ℂ) (ht : t ≠ 0) (hp : p ≠ 0) (k : ℕ) :
     zeroSideRatio p q t k = (1 + zeroSideTail p q t k)⁻¹ := by
   have hN : t ^ 2 * p ^ (2 * k) ≠ 0 := mul_ne_zero (pow_ne_zero _ ht) (pow_ne_zero _ hp)

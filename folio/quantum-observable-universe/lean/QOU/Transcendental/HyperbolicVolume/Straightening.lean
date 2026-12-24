@@ -1,0 +1,55 @@
+import QOU.Transcendental.HyperbolicVolume.Straightening.VolRangeStrLe
+
+set_option autoImplicit false
+
+/-!
+# Straightening of singular simplices
+
+The statements are split one per module, in this order:
+
+* `Q_hyp` (QOU.Transcendental.HyperbolicVolume.Straightening.QHyp)
+* `causal_hyp` (QOU.Transcendental.HyperbolicVolume.Straightening.CausalHyp)
+* `hyp_c` (QOU.Transcendental.HyperbolicVolume.Straightening.HypC)
+* `hyp_smulH` (QOU.Transcendental.HyperbolicVolume.Straightening.HypSmulH)
+* `liftH_rayPt` (QOU.Transcendental.HyperbolicVolume.Straightening.LiftHRayPt)
+* `rayPt_hyp` (QOU.Transcendental.HyperbolicVolume.Straightening.RayPtHyp)
+* `smulH_rayPt` (QOU.Transcendental.HyperbolicVolume.Straightening.SmulHRayPt)
+* `rayPt_smul` (QOU.Transcendental.HyperbolicVolume.Straightening.RayPtSmul)
+* `rayPt_congr` (QOU.Transcendental.HyperbolicVolume.Straightening.RayPtCongr)
+* `continuous_coords_ptOf` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousCoordsPtOf)
+* `continuous_H3_z` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousH3Z)
+* `continuous_H3_t` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousH3T)
+* `continuous_liftH` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousLiftH)
+* `continuous_hermAct` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousHermAct)
+* `continuous_smulH` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousSmulH)
+* `continuous_pushB` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousPushB)
+* `causal_comb` (QOU.Transcendental.HyperbolicVolume.Straightening.CausalComb)
+* `Q_comb_pos` (QOU.Transcendental.HyperbolicVolume.Straightening.QCombPos)
+* `continuous_comb` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousComb)
+* `continuous_straight` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousStraight)
+* `straight_congr` (QOU.Transcendental.HyperbolicVolume.Straightening.StraightCongr)
+* `str_apply` (QOU.Transcendental.HyperbolicVolume.Straightening.StrApply)
+* `comb_vertex` (QOU.Transcendental.HyperbolicVolume.Straightening.CombVertex)
+* `str_vertex` (QOU.Transcendental.HyperbolicVolume.Straightening.StrVertex)
+* `verts_str` (QOU.Transcendental.HyperbolicVolume.Straightening.VertsStr)
+* `str_eq_of_verts` (QOU.Transcendental.HyperbolicVolume.Straightening.StrEqOfVerts)
+* `str_str` (QOU.Transcendental.HyperbolicVolume.Straightening.StrStr)
+* `pushB_vertex` (QOU.Transcendental.HyperbolicVolume.Straightening.PushBVertex)
+* `comb_pushB` (QOU.Transcendental.HyperbolicVolume.Straightening.CombPushB)
+* `str_comp_pushB` (QOU.Transcendental.HyperbolicVolume.Straightening.StrCompPushB)
+* `str_smulH` (QOU.Transcendental.HyperbolicVolume.Straightening.StrSmulH)
+* `continuous_hyp` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousHyp)
+* `causal_geodV` (QOU.Transcendental.HyperbolicVolume.Straightening.CausalGeodV)
+* `Q_geodV_pos` (QOU.Transcendental.HyperbolicVolume.Straightening.QGeodVPos)
+* `geodPt_zero` (QOU.Transcendental.HyperbolicVolume.Straightening.GeodPtZero)
+* `geodPt_one` (QOU.Transcendental.HyperbolicVolume.Straightening.GeodPtOne)
+* `geodPt_self` (QOU.Transcendental.HyperbolicVolume.Straightening.GeodPtSelf)
+* `geodPt_smulH` (QOU.Transcendental.HyperbolicVolume.Straightening.GeodPtSmulH)
+* `continuous_geodPt` (QOU.Transcendental.HyperbolicVolume.Straightening.ContinuousGeodPt)
+* `strHomotopy_apply` (QOU.Transcendental.HyperbolicVolume.Straightening.StrHomotopyApply)
+* `strHomotopy_vertex` (QOU.Transcendental.HyperbolicVolume.Straightening.StrHomotopyVertex)
+* `strHomotopy_comp_pushB` (QOU.Transcendental.HyperbolicVolume.Straightening.StrHomotopyCompPushB)
+* `strHomotopy_smulH` (QOU.Transcendental.HyperbolicVolume.Straightening.StrHomotopySmulH)
+* `range_str_subset` (QOU.Transcendental.HyperbolicVolume.Straightening.RangeStrSubset)
+* `vol_range_str_le` (QOU.Transcendental.HyperbolicVolume.Straightening.VolRangeStrLe)
+-/

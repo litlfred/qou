@@ -38,7 +38,6 @@ import bethe as b1  # noqa: E402  (v1 helpers: polynomials, ground state, propos
 Q = b1.Q
 DPS = 80
 DPS_CHECK = 120      # safeguard (c): the same sums recomputed at this precision
-mp.mp.dps = DPS
 Z = 2
 K_SETS = 10
 RATIO = 4
@@ -336,18 +335,18 @@ def bethe(mode, rule_name, certify=True, check_dps=True):
 
 
 def main():
-    args = sys.argv[1:]
-    out = os.path.join(HERE, "helium-bethe-log-v2.witness.json")
-    wit = json.load(open(out)) if os.path.exists(out) else {
-        "probe": "helium_bethe_log", "preregistration": "PREREGISTRATION-v2.md",
-        "units": "energies Hartree; ln k0 in Rydberg units, ln(2 dE / E_h)", "dps": DPS, "Z": Z}
-    if "--select" in args:
-        wit["check1_v2_one_electron"] = [bethe("one", r) for r in ("main", "comparison")]
-        wit["code_check_independent_electrons"] = [bethe("indep", "main", certify=False)]
-    if "--helium" in args:
-        wit["helium"] = [bethe("helium", r) for r in ("comparison", "main")]
-    json.dump(wit, open(out, "w"), indent=1)
-
+    with mp.workdps(DPS):
+        args = sys.argv[1:]
+        out = os.path.join(HERE, "helium-bethe-log-v2.witness.json")
+        wit = json.load(open(out)) if os.path.exists(out) else {
+            "probe": "helium_bethe_log", "preregistration": "PREREGISTRATION-v2.md",
+            "units": "energies Hartree; ln k0 in Rydberg units, ln(2 dE / E_h)", "dps": DPS, "Z": Z}
+        if "--select" in args:
+            wit["check1_v2_one_electron"] = [bethe("one", r) for r in ("main", "comparison")]
+            wit["code_check_independent_electrons"] = [bethe("indep", "main", certify=False)]
+        if "--helium" in args:
+            wit["helium"] = [bethe("helium", r) for r in ("comparison", "main")]
+        json.dump(wit, open(out, "w"), indent=1)
 
 if __name__ == "__main__":
     main()

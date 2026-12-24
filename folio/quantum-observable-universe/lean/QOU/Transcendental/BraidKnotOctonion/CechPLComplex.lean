@@ -1,5 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveValues
-import QOU.Core.PL.UniformBarycenter
+import QOU.Core.Cech.SimplexPieces
 import QOU.Transcendental.BraidKnotOctonion.CechNerveValues.NvalPull
 import Mathlib.Analysis.Convex.PathConnected
 
@@ -8,14 +8,17 @@ import Mathlib.Analysis.Convex.PathConnected
 
 A finite simplicial complex with vertex type `V` and faces `F : Finset (Finset V)`
 is realised as `PSpace F`: barycentric points of `ℝ^V` (nonnegative, summing to
-`1`) whose support lies in one face. This generalises `Genus4.Space` (vertices
-`Fin N`, faces listed by a function) to any finite vertex type, so that the
-vertex set can grow under subdivision.
+`1`) whose support lies in one face. The vertex type is any finite type, so that the vertex set can
+grow under subdivision; `Genus4.Space` is the case of vertices `Fin N`.
 
 A **linear piece** `piece F S L` is the set of points whose `S`-coordinates are
 positive and on which every linear form `ℓ ∈ L` (a coefficient vector) is
 positive. It is **admissible** if every form has nonpositive coefficients
 outside `S`. Open stars and their intersections are the pieces with `L = ∅`.
+
+The realisation, the pieces, their star-convexity and the nerve statement are proved over any
+ordered commutative ring in `QOU.Core.Cech.SimplexPieces`. This file and its chain add the topology
+over `ℝ`.
 
 ## Results, all sorry-free
 
@@ -47,139 +50,17 @@ namespace CentralExtension.Cech.PL
 
 variable {V : Type} [Fintype V] [DecidableEq V] (F : Finset (Finset V))
 
-/-- Geometric realisation inside the standard simplex of `ℝ^V`. -/
-def Real4 : Set (V → ℝ) :=
-  {p | (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1 ∧ ∃ f ∈ F, ∀ i, 0 < p i → i ∈ f}
-
 /-- The realised complex. -/
 abbrev PSpace := {p : V → ℝ // p ∈ Real4 F}
-
-/-- Value of the linear form with coefficient vector `ℓ`. -/
-def lf (ℓ p : V → ℝ) : ℝ := ∑ w, ℓ w * p w
-
-/-- A **linear piece** of the ambient simplex. -/
-def pieceA (S : Finset V) (L : Set (V → ℝ)) : Set (V → ℝ) :=
-  {p | p ∈ Real4 F ∧ (∀ v ∈ S, 0 < p v) ∧ ∀ ℓ ∈ L, 0 < lf ℓ p}
-
-/-- A **linear piece** of the realised complex. -/
-def piece (S : Finset V) (L : Set (V → ℝ)) : Set (PSpace F) :=
-  {x | (∀ v ∈ S, 0 < x.1 v) ∧ ∀ ℓ ∈ L, 0 < lf ℓ x.1}
-
-/-- Every form has nonpositive coefficients outside `S`. -/
-def Admissible (S : Finset V) (L : Set (V → ℝ)) : Prop := ∀ ℓ ∈ L, ∀ w ∉ S, ℓ w ≤ 0
-
-theorem Admissible.union {S S' : Finset V} {L L' : Set (V → ℝ)} (h : Admissible S L)
-    (h' : Admissible S' L') : Admissible (S ∪ S') (L ∪ L') := by
-  rintro ℓ (hℓ | hℓ) w hw
-  · exact h ℓ hℓ w fun hS => hw (Finset.mem_union_left _ hS)
-  · exact h' ℓ hℓ w fun hS => hw (Finset.mem_union_right _ hS)
-
-theorem admissible_empty (S : Finset V) : Admissible S (∅ : Set (V → ℝ)) := fun _ h => h.elim
-
-theorem piece_inter (S S' : Finset V) (L L' : Set (V → ℝ)) :
-    piece F S L ∩ piece F S' L' = piece F (S ∪ S') (L ∪ L') := by
-  ext x
-  simp only [piece, Set.mem_inter_iff, Set.mem_setOf_eq, Finset.mem_union, Set.mem_union]
-  constructor
-  · rintro ⟨⟨h1, h2⟩, h3, h4⟩
-    exact ⟨fun v hv => hv.elim (h1 v) (h3 v), fun ℓ hℓ => hℓ.elim (h2 ℓ) (h4 ℓ)⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨⟨fun v hv => h1 v (Or.inl hv), fun ℓ hℓ => h2 ℓ (Or.inl hℓ)⟩,
-      fun v hv => h1 v (Or.inr hv), fun ℓ hℓ => h2 ℓ (Or.inr hℓ)⟩
-
-theorem piece_image (S : Finset V) (L : Set (V → ℝ)) :
-    Subtype.val '' piece F S L = pieceA F S L := by
-  ext p; constructor
-  · rintro ⟨x, hx, rfl⟩; exact ⟨x.2, hx⟩
-  · rintro ⟨hp, hS⟩; exact ⟨⟨p, hp⟩, hS, rfl⟩
-
-/-- The renormalised restriction of `p` to `S`. -/
-noncomputable def proj (S : Finset V) (p : V → ℝ) : V → ℝ :=
-  fun w => if w ∈ S then p w / ∑ u ∈ S, p u else 0
-
-theorem lf_proj (S : Finset V) (ℓ p : V → ℝ) :
-    lf ℓ (proj S p) = (∑ w ∈ S, ℓ w * p w) / ∑ u ∈ S, p u := by
-  unfold lf proj
-  simp only [mul_ite, mul_zero]
-  rw [Finset.sum_ite_mem, Finset.univ_inter, div_eq_mul_inv, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun w _ => ?_
-  ring
-
-theorem lf_split (S : Finset V) (ℓ p : V → ℝ) :
-    lf ℓ p = ∑ w ∈ S, ℓ w * p w + ∑ w ∈ Finset.univ.filter (· ∉ S), ℓ w * p w := by
-  unfold lf
-  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (· ∈ S)]
-  congr 1
-  rw [Finset.filter_mem_eq_inter, Finset.univ_inter]
-
-theorem proj_mem {S : Finset V} {L : Set (V → ℝ)} (hS : S.Nonempty) (hL : Admissible S L)
-    {p : V → ℝ} (hp : p ∈ pieceA F S L) : proj S p ∈ pieceA F S L := by
-  obtain ⟨⟨hp0, hp1, f, hf, hpf⟩, hpS, hpL⟩ := hp
-  have hs : 0 < ∑ u ∈ S, p u := Finset.sum_pos (fun u hu => hpS u hu) hS
-  refine ⟨⟨fun i => ?_, ?_, f, hf, fun i hi => ?_⟩, fun v hv => ?_, fun ℓ hℓ => ?_⟩
-  · unfold proj; split_ifs
-    · exact div_nonneg (hp0 i) hs.le
-    · exact le_rfl
-  · unfold proj
-    simp_rw [div_eq_mul_inv]
-    rw [Finset.sum_ite_mem, Finset.univ_inter, ← Finset.sum_mul, mul_inv_cancel₀ hs.ne']
-  · unfold proj at hi
-    split_ifs at hi with h
-    · exact hpf i (hpS i h)
-    · exact (lt_irrefl _ hi).elim
-  · simp only [proj, if_pos hv]; exact div_pos (hpS v hv) hs
-  · rw [lf_proj]
-    apply div_pos _ hs
-    have h1 := hpL ℓ hℓ
-    rw [lf_split S] at h1
-    have h2 : ∑ w ∈ Finset.univ.filter (· ∉ S), ℓ w * p w ≤ 0 :=
-      Finset.sum_nonpos fun w hw => mul_nonpos_of_nonpos_of_nonneg
-        (hL ℓ hℓ w (Finset.mem_filter.1 hw).2) (hp0 w)
-    linarith
-
-theorem proj_pos_mem {S : Finset V} {p : V → ℝ} {w : V} (h : 0 < proj S p w) : w ∈ S := by
-  by_contra hw; simp [proj, hw] at h
-
-/-- An admissible piece is star-convex about the restriction of any of its points. -/
-theorem piece_starConvex {S : Finset V} {L : Set (V → ℝ)}
-    {c : V → ℝ} (hc : c ∈ pieceA F S L) (hcS : ∀ w, 0 < c w → w ∈ S) :
-    StarConvex ℝ c (pieceA F S L) := by
-  obtain ⟨⟨hc0, hc1, -, -, -⟩, hcpos, hcL⟩ := hc
-  intro p ⟨⟨hp0, hp1, g, hg, hpg⟩, hpS, hpL⟩ a b ha hb hab
-  have hlin : ∀ ℓ : V → ℝ, lf ℓ (a • c + b • p) = a * lf ℓ c + b * lf ℓ p := by
-    intro ℓ; unfold lf
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_add, Finset.sum_add_distrib,
-      Finset.mul_sum]
-    congr 1 <;> exact Finset.sum_congr rfl fun _ _ => by ring
-  have hpos : ∀ x y : ℝ, 0 < x → 0 < y → 0 < a * x + b * y := by
-    intro x y hx hy
-    rcases ha.eq_or_lt with h | h
-    · subst h; have : b = 1 := by linarith
-      subst this; simpa using hy
-    · exact add_pos_of_pos_of_nonneg (mul_pos h hx) (mul_nonneg hb hy.le)
-  refine ⟨⟨fun i => ?_, ?_, g, hg, fun i hi => ?_⟩, fun v hv => ?_, fun ℓ hℓ => ?_⟩
-  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    exact add_nonneg (mul_nonneg ha (hc0 i)) (mul_nonneg hb (hp0 i))
-  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hc1, hp1]; linarith
-  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hi
-    by_cases hu : 0 < c i
-    · exact hpg i (hpS i (hcS i hu))
-    · by_cases hpi : 0 < p i
-      · exact hpg i hpi
-      · exfalso
-        have h1 : c i = 0 := le_antisymm (not_lt.mp hu) (hc0 i)
-        have h2 : p i = 0 := le_antisymm (not_lt.mp hpi) (hp0 i)
-        rw [h1, h2] at hi; simp at hi
-  · simpa only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using hpos _ _ (hcpos v hv) (hpS v hv)
-  · rw [hlin]; exact hpos _ _ (hcL ℓ hℓ) (hpL ℓ hℓ)
 
 theorem pieceA_isPreconnected {S : Finset V} {L : Set (V → ℝ)} (hS : S.Nonempty)
     (hL : Admissible S L) : IsPreconnected (pieceA F S L) := by
   rcases (pieceA F S L).eq_empty_or_nonempty with h | ⟨p, hp⟩
   · rw [h]; exact isPreconnected_empty
-  · exact ((piece_starConvex F (proj_mem F hS hL hp) fun w h => proj_pos_mem h).isPathConnected
-      (proj_mem F hS hL hp)).isConnected.isPreconnected
+  · have hs : 0 < ∑ u ∈ S, p u := Finset.sum_pos (fun u hu => hp.2.1 u hu) hS
+    have hm := proj_mem F hL hp (inv_pos.2 hs) (mul_inv_cancel₀ hs.ne')
+    exact ((piece_starConvex F hm fun w h => proj_pos_mem h).isPathConnected
+      hm).isConnected.isPreconnected
 
 /-- **Admissible pieces are preconnected.** -/
 theorem piece_isPreconnected {S : Finset V} {L : Set (V → ℝ)} (hS : S.Nonempty)
@@ -193,20 +74,6 @@ theorem piece_isPreconnected {S : Finset V} {L : Set (V → ℝ)} (hS : S.Nonemp
 properties (`unifW_sum`, `unifW_pos`, `unifW_nonneg`, `unifW_pos_mem`, `unifW_le_one`) are in
 `QOU.Core.PL.UniformBarycenter`. -/
 noncomputable abbrev unif (S : Finset V) : V → ℝ := QOU.Core.PL.unifW S
-
-theorem unif_mem {S : Finset V} (hS : S.Nonempty) {f : Finset V} (hf : f ∈ F) (hSf : S ⊆ f) :
-    unif S ∈ Real4 F :=
-  ⟨QOU.Core.PL.unifW_nonneg (K := ℝ) S, QOU.Core.PL.unifW_sum (K := ℝ) hS, f, hf, fun _ hi => hSf (QOU.Core.PL.unifW_pos_mem (K := ℝ) hi)⟩
-
-/-- Nerve: the stars of `S` meet iff `S` lies in a face. -/
-theorem inter_nonempty_iff {S : Finset V} (hS : S.Nonempty) :
-    (piece F S ∅).Nonempty ↔ ∃ f ∈ F, S ⊆ f := by
-  constructor
-  · rintro ⟨x, hx, -⟩
-    obtain ⟨-, -, f, hf, hpf⟩ := x.2
-    exact ⟨f, hf, fun v hv => hpf v (hx v hv)⟩
-  · rintro ⟨f, hf, hSf⟩
-    exact ⟨⟨unif S, unif_mem F hS hf hSf⟩, fun v hv => QOU.Core.PL.unifW_pos (K := ℝ) hv, fun _ h => h.elim⟩
 
 /-- The open star of a vertex. -/
 def star (v : V) : Opens (PSpace F) :=

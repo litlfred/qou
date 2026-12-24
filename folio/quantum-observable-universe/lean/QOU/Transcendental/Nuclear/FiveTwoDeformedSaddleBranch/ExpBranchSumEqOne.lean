@@ -47,7 +47,7 @@ theorem exp_branchSum_eq_one {x y₁ y₂ y₃ : ℂ} (hx : x ≠ 0)
   have hd₂ : x - y₂ ≠ 0 := sub_ne_zero_of_one_sub_div hx hc₂
   have hd₃ : x - y₃ ≠ 0 := sub_ne_zero_of_one_sub_div hx hc₃
   -- the three Vieta products
-  have pA : (1 - y₁) * (1 - y₂) * (1 - y₃) = 1 := prod_one_sub' x y₁ y₂ y₃ hx h₁ h₂ h₃
+  have pA : (1 - y₁) * (1 - y₂) * (1 - y₃) = 1 := prod_one_sub' x y₁ y₂ y₃ (mem_nonZeroDivisors_of_ne_zero hx) h₁ h₂ h₃
   have pB : (1 - x * y₁) * (1 - x * y₂) * (1 - x * y₃) = x := by
     linear_combination (-1 : ℂ) * h₁ + x * h₂ - x ^ 3 * h₃
   have pC : (x - y₁) * (x - y₂) * (x - y₃) = x ^ 2 := by

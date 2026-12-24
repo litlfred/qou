@@ -1,3 +1,4 @@
+import QOU.Core.BulkFloorIndex
 import QOU.Transcendental.MathlibExt.DilogPartBBranchPointSum
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
 
@@ -18,7 +19,7 @@ The **iterated-limit** reading of W-P1 (coordination ledger
 **without any Diophantine / no-resonance hypothesis** by taking the two limits in order:
 
 * **INNER (this file, bulk):** fix `x ∈ (0,1)` and a target `ρ ∈ (x,1)` *interior*, and
-  choose `n(q) = ⌊log(ρ/x)/log q⌋` — the largest `n` with `x qⁿ ≤ ρ`.  Because `ρ` stays
+  choose `n(q)`, the largest `n` with `x qⁿ ≤ ρ`.  Because `ρ` stays
   bounded away from the branch point `u = 1/x`, the endpoint converges *cleanly*:
   `ρ/q < x q^{n(q)} ≤ ρ`, so `x q^{n(q)} → ρ⁻` as `q → 1⁺` (the floor error `frac·log q`
   is absorbed by the `1/q → 1` factor — **no oscillation**, which is exactly what the
@@ -36,14 +37,14 @@ The **iterated-limit** reading of W-P1 (coordination ledger
 
 This file provides the INNER brick, sorry-free:
 
-* `nOfQ` — the bulk floor index `n(q) = ⌊log(ρ/x)/log q⌋₊`.
-* `nOfQ_mul_pow_le` / `nOfQ_mul_pow_gt` — the two-sided endpoint bracket
-  `ρ/q < x q^{n(q)} ≤ ρ` for `1 < q`.
+* `nOfQ` — the bulk floor index `n(q)`, the largest `n` with `x qⁿ ≤ ρ`; no logarithm is needed.
+* `nOfQ_mul_pow_le` / `lt_nOfQ_mul_pow_mul` — the two-sided endpoint bracket
+  `ρ/q < x q^{n(q)} ≤ ρ` for `1 < q`. These and `nOfQ` are in `QOU.Core.BulkFloorIndex`,
+  over any archimedean ordered commutative ring.
 * `tendsto_nOfQ_mul_pow` — the clean endpoint limit `x q^{n(q)} → ρ` in `𝓝[>] 1`.
 * `wp1_bulk_tendsto` — the INNER bulk closure `−(1−q)·Σ → Li₂(x) − Li₂(ρ)`.
 
-Everything is over `ℝ` (archimedean — `LiTwo`, `Real.log`, `Real.exp`, and the ordering
-`1 < q` live past the substrate→archimedean wall).
+The limits are over `ℝ` (`LiTwo` and `Real.log` live past the substrate→archimedean wall).
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; bean qou-jplv; PR #4299
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
@@ -59,77 +60,9 @@ open _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBranch
 
 open Filter Topology _root_.QPochhammer
 
-/-- The **bulk floor index** `n(q) = ⌊log(ρ/x)/log q⌋₊` — the largest `n` with
-    `x qⁿ ≤ ρ` when `1 < q` and `x < ρ`.  Unlike the branch-point index
-    `⌊log_q(1/x)⌋`, the target `ρ` is *interior* (`ρ < 1`), which is what makes the
-    endpoint limit oscillation-free. -/
-noncomputable def nOfQ (x q ρ : ℝ) : ℕ := ⌊Real.log (ρ / x) / Real.log q⌋₊
-
-/-- **Upper endpoint bound.**  For `0 < x`, `x < ρ`, `1 < q`:  `x · q^{n(q)} ≤ ρ`.
-    Floor gives `n(q) ≤ log(ρ/x)/log q`, so `n(q)·log q ≤ log(ρ/x)`, hence
-    `q^{n(q)} = exp(n(q)·log q) ≤ exp(log(ρ/x)) = ρ/x`. -/
-theorem nOfQ_mul_pow_le {x ρ q : ℝ} (hx0 : 0 < x) (hxρ : x < ρ) (hq1 : 1 < q) :
-    x * q ^ (nOfQ x q ρ) ≤ ρ := by
-  have hq0 : 0 < q := by linarith
-  have ht : 0 < Real.log q := Real.log_pos hq1
-  have hρ0 : 0 < ρ := lt_trans hx0 hxρ
-  have hρx1 : 1 < ρ / x := (one_lt_div hx0).mpr hxρ
-  have hL : 0 < Real.log (ρ / x) := Real.log_pos hρx1
-  have hr0 : 0 ≤ Real.log (ρ / x) / Real.log q := le_of_lt (div_pos hL ht)
-  have hnle : ((nOfQ x q ρ : ℕ) : ℝ) ≤ Real.log (ρ / x) / Real.log q :=
-    Nat.floor_le hr0
-  have hnt : ((nOfQ x q ρ : ℕ) : ℝ) * Real.log q ≤ Real.log (ρ / x) :=
-    (le_div_iff₀ ht).mp hnle
-  have hpow : q ^ (nOfQ x q ρ) = Real.exp (((nOfQ x q ρ : ℕ) : ℝ) * Real.log q) := by
-    have h := Real.exp_nat_mul (Real.log q) (nOfQ x q ρ)
-    rw [Real.exp_log hq0] at h
-    exact h.symm
-  have hexpL : Real.exp (Real.log (ρ / x)) = ρ / x := Real.exp_log (by positivity)
-  have hq_n_le : q ^ (nOfQ x q ρ) ≤ ρ / x := by
-    rw [hpow]
-    calc Real.exp (((nOfQ x q ρ : ℕ) : ℝ) * Real.log q)
-        ≤ Real.exp (Real.log (ρ / x)) := Real.exp_le_exp.mpr hnt
-      _ = ρ / x := hexpL
-  calc x * q ^ (nOfQ x q ρ) ≤ x * (ρ / x) := mul_le_mul_of_nonneg_left hq_n_le hx0.le
-    _ = ρ := by field_simp
-
-/-- **Lower endpoint bound.**  For `0 < x`, `x < ρ`, `1 < q`:  `ρ/q < x · q^{n(q)}`.
-    Floor gives `log(ρ/x)/log q < n(q) + 1`, so `log(ρ/x) − log q < n(q)·log q`, hence
-    `q^{n(q)} = exp(n(q)·log q) > exp(log(ρ/x) − log q) = (ρ/x)·(1/q) = ρ/(x q)`, so
-    `x q^{n(q)} > ρ/q`. -/
-theorem nOfQ_mul_pow_gt {x ρ q : ℝ} (hx0 : 0 < x) (hxρ : x < ρ) (hq1 : 1 < q) :
-    ρ / q < x * q ^ (nOfQ x q ρ) := by
-  have hq0 : 0 < q := by linarith
-  have ht : 0 < Real.log q := Real.log_pos hq1
-  have hρ0 : 0 < ρ := lt_trans hx0 hxρ
-  have hρx1 : 1 < ρ / x := (one_lt_div hx0).mpr hxρ
-  have hlt : Real.log (ρ / x) / Real.log q < ((nOfQ x q ρ : ℕ) : ℝ) + 1 :=
-    Nat.lt_floor_add_one _
-  have hnt : Real.log (ρ / x) - Real.log q < ((nOfQ x q ρ : ℕ) : ℝ) * Real.log q := by
-    have h := (div_lt_iff₀ ht).mp hlt
-    rw [add_mul, one_mul] at h
-    linarith
-  have hpow : q ^ (nOfQ x q ρ) = Real.exp (((nOfQ x q ρ : ℕ) : ℝ) * Real.log q) := by
-    have h := Real.exp_nat_mul (Real.log q) (nOfQ x q ρ)
-    rw [Real.exp_log hq0] at h
-    exact h.symm
-  have hexpL : Real.exp (Real.log (ρ / x)) = ρ / x := Real.exp_log (by positivity)
-  have hstep : ρ / (x * q) < q ^ (nOfQ x q ρ) := by
-    rw [hpow]
-    have hmono : Real.exp (Real.log (ρ / x) - Real.log q)
-        < Real.exp (((nOfQ x q ρ : ℕ) : ℝ) * Real.log q) := Real.exp_lt_exp.mpr hnt
-    have heq : Real.exp (Real.log (ρ / x) - Real.log q) = ρ / (x * q) := by
-      rw [Real.exp_sub, hexpL, Real.exp_log hq0]
-      field_simp
-    rw [heq] at hmono
-    exact hmono
-  have hval : x * (ρ / (x * q)) = ρ / q := by field_simp
-  calc ρ / q = x * (ρ / (x * q)) := hval.symm
-    _ < x * q ^ (nOfQ x q ρ) := mul_lt_mul_of_pos_left hstep hx0
-
 /-- **Clean endpoint limit (INNER, bulk).**  For `0 < x`, `x < ρ`, `ρ < 1`, the endpoint
     `x · q^{n(q)}` converges to `ρ` as `q → 1⁺`.  Squeezed between `ρ/q → ρ` (lower,
-    `nOfQ_mul_pow_gt`) and the constant `ρ` (upper, `nOfQ_mul_pow_le`).  The absence of
+    `lt_nOfQ_mul_pow_mul`) and the constant `ρ` (upper, `nOfQ_mul_pow_le`).  The absence of
     oscillation — the whole point of the bulk route — is visible in the `ρ/q` lower
     envelope tending to `ρ` cleanly. -/
 theorem tendsto_nOfQ_mul_pow {x ρ : ℝ} (hx0 : 0 < x) (hxρ : x < ρ) (_hρ1 : ρ < 1) :
@@ -141,7 +74,7 @@ theorem tendsto_nOfQ_mul_pow {x ρ : ℝ} (hx0 : 0 < x) (hxρ : x < ρ) (_hρ1 :
     exact h.mono_left nhdsWithin_le_nhds
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlow tendsto_const_nhds ?_ ?_
   · filter_upwards [self_mem_nhdsWithin] with q hq
-    exact (nOfQ_mul_pow_gt hx0 hxρ hq).le
+    exact ((div_lt_iff₀ (one_pos.trans hq)).mpr (lt_nOfQ_mul_pow_mul hx0 hxρ hq)).le
   · filter_upwards [self_mem_nhdsWithin] with q hq
     exact nOfQ_mul_pow_le hx0 hxρ hq
 

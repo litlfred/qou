@@ -1,0 +1,83 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier",
+    "path": "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "01c17a58fa4e",
+          "ts": "c26b6ad98840",
+          "lean": "8c97dd7a161a"
+        },
+        "result": "pass",
+        "evidence": "items 1 to 4 match the conjuncts of skein_transseries_grade_and_counting_decision_barrier.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: the Scope paragraph no longer says items 3 and 4 concern the model W.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "01c17a58fa4e",
+          "ts": "c26b6ad98840",
+          "lean": "6431b115ad5d"
+        },
+        "result": "pass",
+        "evidence": "the theorem now uses the bound C n^k + C of the statement for level 0 and for the budget; recompiled by the reviewer, axioms propext, Classical.choice, Quot.sound; items 1 to 4 match.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "01c17a58fa4e",
+          "ts": "c26b6ad98840",
+          "lean": "8c97dd7a161a"
+        },
+        "result": "pass",
+        "evidence": "items 1 to 4 match the conjuncts of skein_transseries_grade_and_counting_decision_barrier.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: the Scope paragraph no longer says items 3 and 4 concern the model W.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "01c17a58fa4e",
+          "ts": "c26b6ad98840",
+          "lean": "6431b115ad5d"
+        },
+        "result": "pass",
+        "evidence": "the theorem now uses the bound C n^k + C of the statement for level 0 and for the budget; recompiled by the reviewer, axioms propext, Classical.choice, Quot.sound; items 1 to 4 match.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

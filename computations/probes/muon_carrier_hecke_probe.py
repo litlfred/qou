@@ -50,13 +50,85 @@ def hbar(q):
 
 
 def G(z, q):
-    """q-volume, Lambert form (as in q_volume_carrier_probe): sum_m (m+1) z q^-m/(1 - z q^-m)."""
-    return mp.nsum(lambda m: (m + 1) * z * q ** (-m) / (1 - z * q ** (-m)), [0, mp.inf])
+    """q-volume, Lambert form (as in q_volume_carrier_probe): sum_m (m+1) z q^-m/(1 - z q^-m).
+
+    Exact split at M where r = |z| q^{-M} <= 1/4 plus exact rearranged tail
+    sum_{k>=1} z^k q^{-kM} (M + 1 - M q^{-k}) / (1 - q^{-k})^2, with proved
+    remainder bound <= (M + 1) / ((1 - q^{-1})^2 (1 - r)) * r^{K+1}.
+    """
+    qi = 1 / q
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    az = abs(z)
+    if az == 0:
+        return mp.mpf(0)
+    M = 0
+    r = az
+    q_abs_i = abs(qi)
+    while r > mp.mpf(1) / 4:
+        M += 1
+        r *= q_abs_i
+    head = mp.mpf(0)
+    qm = mp.mpf(1)
+    for m in range(M):
+        w = z * qm
+        head += (m + 1) * w / (1 - w)
+        qm *= qi
+    pref = (M + 1) / ((1 - q_abs_i) ** 2 * (1 - r))
+    tail = mp.mpf(0)
+    zk = z
+    qkm = qm
+    qk = qi
+    r_pow = r
+    while True:
+        tail += zk * qkm * (M + 1 - M * qk) / ((1 - qk) ** 2)
+        r_pow *= r
+        if pref * r_pow < tol:
+            break
+        zk *= z
+        qkm *= qm
+        qk *= qi
+    return head + tail
 
 
 def log_P(w, q):
-    """log prod_{k>=0} (1 - w q^-k), |q| > 1."""
-    return mp.nsum(lambda k: mp.log(1 - w * q ** (-k)), [0, mp.inf])
+    """log prod_{k>=0} (1 - w q^-k), |q| > 1.
+
+    Exact split at M where r = |w| |q|^{-M} <= 1/4 plus exact rearranged tail
+    -sum_{n>=1} (w q^{-M})^n / (n (1 - q^{-n})), with proved remainder bound
+    <= r^{N+1} / ((N + 1) (1 - |q|^{-1}) (1 - r)).
+    """
+    qi = 1 / q
+    q_abs_i = abs(qi)
+    tol = mp.mpf(10) ** (-(mp.mp.dps + 5))
+    aw = abs(w)
+    if aw == 0:
+        return mp.mpf(0)
+    M = 0
+    r = aw
+    while r > mp.mpf(1) / 4:
+        M += 1
+        r *= q_abs_i
+    head = mp.mpf(0)
+    qk = mp.mpf(1)
+    for _ in range(M):
+        head += mp.log(1 - w * qk)
+        qk *= qi
+    base = w * qk
+    tail = mp.mpf(0)
+    bn = base
+    qn = qi
+    r_pow = r
+    n = 1
+    denom_floor = (1 - q_abs_i) * (1 - r)
+    while True:
+        tail -= bn / (n * (1 - qn))
+        n += 1
+        r_pow *= r
+        if r_pow / (n * denom_floor) < tol:
+            break
+        bn *= base
+        qn *= qi
+    return head + tail
 
 
 def tau_e(q):

@@ -13,7 +13,6 @@ namespace QOU.Archimedean.BalancedKernelTightness
 
 open MeasureTheory Filter Topology
 open QOU.MathlibExt.FrechetShohat
-open QOU.Archimedean.BalancedKernelConfluence
 
 /-- **Convergent second moments ⇒ tight (the balanced-kernel form).**
 A sequence of Borel probability measures on `ℝ` whose second moments
@@ -28,18 +27,5 @@ theorem isTightMeasureSet_of_tendsto_integral_sq
     IsTightMeasureSet (Set.range μs) := by
   obtain ⟨C, hC⟩ := exists_forall_le_of_tendsto h
   exact isTightMeasureSet_of_integral_sq_le μs hint hC
-
-/-! ## The two remaining classical inputs — Mathlib-gap hypothesis
-classes (§3b-tax; content-bearing; NO instance in this repo)
-
-Both are TRUE classical theorems, carried as classes so every downstream
-result stays sorry-free and wears its exact classical inputs in its type
-(the `FrechetShohat.lean` discipline). Creating an `instance` requires
-genuinely formalizing the classical proof (an upstream Mathlib
-contribution); fabricating one to unlock physics would violate
-§Axiomatization-is-NOT-a-Proof. Together with the PROVED tightness above
-these two classes are strictly FINER than the monolithic
-`FrechetShohatStieltjes` class: tightness (its analytic core) is now
-discharged, and what remains is selection + moment passage. -/
 
 end QOU.Archimedean.BalancedKernelTightness

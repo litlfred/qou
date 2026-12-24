@@ -44,8 +44,8 @@ namespace QPochhammerMachinery
 Base ring is a generic `[CommRing R]` per AGENTS.md §7c: the q-Pochhammer
 symbol and its recursion are purely algebraic (`q ^ k` is `Monoid.npow`,
 `k : ℕ`), with no archimedean construct. The archimedean specialisation
-`R := ℝ` at the substrate `q₀` happens at the consumer sites. Only the
-Gaussian q-binomial (which divides) needs `[Field R]`. -/
+`R := ℝ` at the substrate `q₀` happens at the consumer sites. The
+Gaussian q-binomial divides by `Ring.inverse`, so it too lives over `[CommRing R]`. -/
 
 variable {R : Type*}
 
@@ -118,19 +118,19 @@ caller needs. (The balanced one has the proved q-Pascal `qBinom_pascal`.) -/
 /-- **Gaussian q-binomial** `[n k]_q` as a quotient of q-Pochhammers (standard
 `(q;q)` normalization — see the normalization note above; distinct from the
 balanced canonical `QPartitionCombinatorics.qBinom`).
-Well-defined when `(q;q)_k ≠ 0` and `(q;q)_{n-k} ≠ 0`. -/
-noncomputable def qBinomial [Field R] (n k : ℕ) (q : R) : R :=
-  qPochhammerDiag q n / (qPochhammerDiag q k * qPochhammerDiag q (n - k))
+Meaningful when `(q;q)_k` and `(q;q)_{n-k}` are units; the quotient uses `Ring.inverse`. -/
+noncomputable def qBinomial [CommRing R] (n k : ℕ) (q : R) : R :=
+  qPochhammerDiag q n * Ring.inverse (qPochhammerDiag q k * qPochhammerDiag q (n - k))
 
 /-- `[n 0]_q = 1`, provided the diagonal q-Pochhammer `(q;q)_n` is
-nonzero (needed so the quotient `(q;q)_n / (q;q)_n` cancels to `1`;
+a unit (needed so the quotient `(q;q)_n / (q;q)_n` cancels to `1`;
 `qBinomial` is defined as a real quotient and is not totalized at the
 `(q;q)_n = 0` locus, e.g. roots of unity). -/
-theorem qBinomial_zero [Field R] (n : ℕ) (q : R) (hq : qPochhammerDiag q n ≠ 0) :
+theorem qBinomial_zero [CommRing R] (n : ℕ) (q : R) (hq : IsUnit (qPochhammerDiag q n)) :
     qBinomial n 0 q = 1 := by
   unfold qBinomial
   rw [qPochhammerDiag_zero, Nat.sub_zero, one_mul]
-  exact div_self hq
+  exact Ring.mul_inverse_cancel _ hq
 
 /-! ## The q-Pochhammer / Habiro projective system and root-of-unity truncation (bean `qou-n2un`)
 

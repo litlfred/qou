@@ -295,7 +295,7 @@ noncomputable def ofHeckeConventionD {q : K} {m n : ℕ}
     (a : ∀ i, J i)
     (B : QOU.Hecke.IwahoriHecke K q m →ₐ[K] QOU.SchurWeyl.Hecke K q q⁻¹ n) :
     KnotFactorFrobeniusPairing K (QOU.Hecke.IwahoriHecke K q m) :=
-  ofHecke hq0 E a (pullbackConventionDTrace hq0 hq2 B) (pullbackConventionDTrace_cyclic hq0 hq2 B)
+  ofHecke hq0.isUnit E a (pullbackConventionDTrace hq0 hq2 B) (pullbackConventionDTrace_cyclic hq0 hq2 B)
 
 theorem ofHeckeConventionD_factors {q : K} {m n : ℕ}
     {ι : Type*} [Fintype ι] [DecidableEq ι]

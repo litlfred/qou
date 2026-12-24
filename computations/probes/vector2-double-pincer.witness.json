@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-19T03:54:56.783777+00:00",
-  "commitSha": "e46953ed3dd54b5f2eae1b020f68bf995d69501f",
+  "computedAt": "2026-12-22T18:01:39.221693+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "S_spectrum_pm_sqrt5_pm_1",
@@ -54,21 +54,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 276,
+  "durationMs": 633,
   "computation": "vector2-double-pincer",
   "scriptFile": "vector2_double_pincer_probe.py",
   "scriptHash": "748db7d0654b",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/vector2_double_pincer_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/vector2_double_pincer_probe.py"
   },
   "description": "Vector-2 double pincer (uploaded-papers ideas A5 + B4) on the Δ_λ magnitude scalar m ∈ (0, 1/√5). A5: exact characteristic polynomials of the He⁴ [1⁴] exchange matrix S (spec {±√5,±1}), S² (spec {5,5,1,1}), the RR92 S₅-Gram c and BDH22 M_S=5I−J (both spec {5,5,5,1}, cospectral) — the naive 'S = equivariant square root of the period Gram' is REFUTED EXACTLY by the multiplicity mismatch (charpoly(S²)=(x−5)²(x−1)² ≠ (x−5)³(x−1)=charpoly(c); same eigenvalue set {5,1}, multiplicity (2,2) vs (3,1)). B4: the quadratic Gauss sum g₅=Σ_(k mod 5)ζ₅^(k²)=√5 (exact) is the origin of GK Cor 1.2's 1/√N=1/√5 prefactor; the icosahedral (2,3,5) vacuum-row normalization is the same √5. Both √5's coincide as algebraic numbers, but NO object-level S-matrix↔Gauss-sum map exists — anti-numerology gate; m stays OPEN; nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-uploaded-papers-binding-mass-gap-ideas.md",

@@ -919,6 +919,38 @@
         "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
         "evidence": "Only change: one sentence appended to the post-statement remark (not part of the proved statement) pointing back to step (3) of the fibre-adjoint involution proof. Lemma statement and Lean untouched.",
         "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "1cdb2cc550bf",
+          "ts": "a05372251d48",
+          "lean": "3474c0bdeec7",
+          "lean_statement": "22dfa448d48c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "802465dc5dbe817e90b17866cc278d2fcbb30e27",
+        "evidence": "Independent reading of the statement, narrative proof and MathlibExt/UqSl2SpinOne.lean (spin_one_invariants), 2026-12-23: all parts match, over any commutative ring; the wording notes on the maximal ideal and on uniqueness of n are applied."
+      },
+      {
+        "field_hash": {
+          "md": "1cdb2cc550bf",
+          "ts": "a05372251d48",
+          "lean": "a3b2011cb379",
+          "lean_statement": "0a5f3e455c19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "682b51115a685c34f73a1d1a12092b37b8bf839f",
+        "evidence": "Independent reading of the statement, narrative proof and MathlibExt/UqSl2SpinOne.lean (spin_one_invariants), 2026-12-23: all parts match over any commutative ring; the ideal in part 4 is the annihilator of W in both."
       }
     ],
     "proof-rater-strategy-clarity": [

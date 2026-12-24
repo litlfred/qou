@@ -77,6 +77,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp  # noqa: E402
+from _dps_floor import dps_floor
 
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
@@ -305,6 +306,7 @@ def _alpha_beta(ds, q, qi):
 
 
 # ── the transfer-matrix sweep ──────────────────────────────────────────────
+@dps_floor
 def chi_all_lambda(word, n: int, *, dps: int = 50, q=None,
                    max_rows: int | None = None):
     """`{λ ⊢ n: χ^λ(word)}` (mpf) for a MONOTONE (c,d,gen0) braid `word`,
@@ -319,8 +321,6 @@ def chi_all_lambda(word, n: int, *, dps: int = 50, q=None,
 
     `max_rows` (default `None` = every λ ⊢ n) restricts the sweep to shapes
     with at most that many rows; see `_addable`."""
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
     if q is None:
         q = mp.mpf(Q_50_DIGIT_STR)
     qi = 1 / q

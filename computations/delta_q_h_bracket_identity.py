@@ -41,7 +41,10 @@ def main() -> None:
         print("sympy unavailable — install sympy to run the symbolic proof.")
         w.set_description("delta_q = h[k]_q symbolic proof (sympy unavailable).")
         w.add_data("status", "sympy-unavailable")
-        w.save()
+        w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "symbolic polynomial identity in Z[q^{+-1/2}, h^{-1}] via sympy; no numeric q0 evaluation",
+        })
         return
 
     q = sp.symbols("q", positive=True)
@@ -93,7 +96,10 @@ def main() -> None:
         "field_simp proof of deltaQ q k = (q - q^{-1}) * qbracket q k; this sympy "
         "proof is the reset-resilient cross-check while the Lean env is restoring."
     )
-    w.save()
+    w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic polynomial identity in Z[q^{+-1/2}, h^{-1}] via sympy; no numeric q0 evaluation",
+    })
     print("\nDone. Witness saved (delta-q-h-bracket-identity).")
 
 

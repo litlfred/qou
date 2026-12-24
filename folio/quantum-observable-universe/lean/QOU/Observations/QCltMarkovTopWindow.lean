@@ -22,15 +22,17 @@ slope of `κ_{2k}(S_n)` (`QCltMarkovCumulantSlopeSharp`).
   pair words on `k` indices in which the chords of `i` and `i + 1` interleave for every `i`;
   `N_1, N_2, N_3 = 1, 2, 12 = k T_{2k−1}/2^{k−1}` (`topCoeff_values`).
 
-## Proved downstream, and what is not proved
+## Proved downstream
 
 At `ε = 1/δ`, with `β = 1 − δ⁻²` and `χ_i(w) = 1` when the chords of `i − 1` and `i` cross:
 `τ(X_w) = β ∏_{i ≥ 1} (β − χ_i(w))` for a pair word `w` (`M_pair`,
 `QCltMarkovTopWindowMoment`), hence `cum(w) = (−1)^{k−1} β ∏ χ_i(w)` (`cum_pair`, Mayer
 expansion on the path) and `W_{2k}(k) = (−1)^{k−1} β N_k` (`topWindow_eq_crossChain`,
-`QCltMarkovTopWindowCumulant`). **Not proved:** `N_k = k T_{2k−1}/2^{k−1}` (the chord-length
-chain has the kernel `min(x, y)` on `[0, 1]`, whose iterates count alternating permutations).
-The probe `computations/qclt/tl_top_window_crossing_probe.py` checks it for `k ≤ 11`,
+`QCltMarkovTopWindowCumulant`). Then `2^{k−1} N_k = k T_{2k−1}` for every `k ≥ 1`
+(`crossChain_tangent`, `CrossingChainTangentNumbers`), so `W_{2k}(k)` is
+`(−1)^{k−1} β k T_{2k−1}/2^{k−1}` (`topWindow_tangent`,
+`QCltMarkovTopWindowCumulant`).
+The probe `computations/qclt/tl_top_window_crossing_probe.py` checks the count for `k ≤ 11`,
 exactly.
 
 -- Ref: [jones1983] https://doi.org/10.1007/BF01389127
@@ -112,7 +114,7 @@ theorem zigzag_values :
     (List.range 12).map zigzag = [1, 1, 1, 2, 5, 16, 61, 272, 1385, 7936, 50521, 353792] := by
   decide
 
-/-- The conjectured top-window coefficient `a_k = k T_{2k−1} / 2^{k−1}` (OEIS A002105 times
+/-- The top-window coefficient `a_k = k T_{2k−1} / 2^{k−1}` (OEIS A002105 times
 `k`). -/
 def topCoeff (k : ℕ) : ℕ := k * zigzag (2 * k - 1) / 2 ^ (k - 1)
 

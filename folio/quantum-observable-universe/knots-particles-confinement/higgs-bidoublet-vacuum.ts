@@ -13,4 +13,7 @@ export default definition({
     "etingof-gelaki-nikshych-ostrik2015-tensor-categories",
   ],
   uses: ["prop:higgs-vacuum-residual-idempotent", "conj:g-action-on-aether"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: QOU.Gravity.HiggsBidoublet. Former wording: is forced by two facts, both checked in Lean. | (Schur's lemma, `no_vacuum_point_on_simple`) | (the zig-zag identity, `coevaluation_ne_zero`)" },
+  ],
 });

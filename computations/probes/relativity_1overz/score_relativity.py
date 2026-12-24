@@ -4,6 +4,7 @@ included). alpha: CODATA 2022 1/alpha, a measured input (owner card 2026-12-19).
 Arithmetic exact: rationals, plus the closed form of R1c in ln 2, ln 3, ln 5
 (sympy); only the printed percentages are rounded for display."""
 import json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 import os
 import sys
 from fractions import Fraction as F
@@ -47,4 +48,5 @@ for seq, (path, n) in SEQ.items():
                             "Z2_resid_third": pct(Z ** 2 * (obs - ip3)),
                             "Z2_resid_rel": pct(Z ** 2 * (obs - ip3 - rel0 - rel1)),
                             "Z2_resid_rel_contact": pct(Z ** 2 * (obs - ip3 - rel0 - rel1 - relc))})
-json.dump(out, sys.stdout, indent=1)
+json.dump(q0_stamped(out, "independent",
+    reason="reads no value of q0: 1/Z + alpha^2 relativistic IP scoring using CODATA 2022 alpha against NIST ASD"), sys.stdout, indent=1)

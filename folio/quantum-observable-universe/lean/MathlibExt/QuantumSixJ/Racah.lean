@@ -45,11 +45,8 @@ Only terminating sums occur, and every quotient is given as a (numerator, denomi
 * `sixJ_hook₀₀` … `sixJ_hook₂₂`: the four `6j` symbols of three spin-`1/2` strands, as explicit
   pairs; their quotients are `-1 / [2]`, `[3] / [2] ^ 2`, `1`, `1 / [2]`.
 
-## Not proved here
-
-The general orthogonality relation and the Biedenharn–Elliott (pentagon) identity for `sixJNum /
-sixJDen` are not stated in this file; see bean `qou-q6j3`.  The case of three spin-`1/2` strands
-is `MathlibExt.QuantumSixJ.sum_hookF_mul_hookF`.
+The orthogonality relation and the pentagon (Biedenharn–Elliott) identity for all colours are in
+`MathlibExt.QuantumSixJ.RacahPentagon`.
 
 ## References
 

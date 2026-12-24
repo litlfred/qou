@@ -88,14 +88,4 @@ def aRat (n : ℕ) : ℚ :=
       + alphaQ n * (alphaQ n - 1) * ∑ i ∈ Finset.range (2 * n + 1 + j),
           (-alphaQ n) ^ (2 * n + 1 + j - 1 - i) / (i + 1))
 
-/-- **Baker's theorem, rational-coefficient case** (A. Baker, *Linear forms in the logarithms of
-algebraic numbers I*, Mathematika 13 (1966) 204–216), as a class: a rational number plus a
-nonzero `ℚ`-linear combination of logarithms of positive rationals is transcendental. Not in
-Mathlib; no instance is given here. For positive rational arguments the combination equals
-`(1/D)·ln R` with `R` rational, so Hermite–Lindemann already implies this case. -/
-class BakerRationalLogs : Prop where
-  transcendental : ∀ (b0 : ℚ) (s : Finset ℕ) (b α : ℕ → ℚ), (∀ i ∈ s, 0 < α i) →
-    (∑ i ∈ s, (b i : ℝ) * Real.log (α i)) ≠ 0 →
-    Transcendental ℚ ((b0 : ℝ) + ∑ i ∈ s, (b i : ℝ) * Real.log (α i))
-
 end QOU.Observations.BetheLogSeries

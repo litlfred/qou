@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof",
+    "path": "folio/quantum-observable-universe/braids-and-knots/gs-composition-diamond-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d681ed015db4",
+          "ts": "53ffb1431d86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18672",
+          "version": "v1"
+        },
+        "reviewed_tree": "21cf219de58dda5acd68014253cf20a25757cf7d",
+        "evidence": "avoid_of_linearIndependent, isGrobnerShirshovBasis_of_avoid, idealLeadingWords_of_avoid, avoid_of_idealLeadingWords, MultiStep.coeff_top, quotEval",
+        "notes": "Each implication of the narrative is the Lean implication of the same clauses."
+      }
+    ]
+  }
+}

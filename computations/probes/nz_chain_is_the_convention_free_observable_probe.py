@@ -84,7 +84,6 @@ import mpmath as mp  # noqa: E402
 from substrate.codata_constants import ame_binding_mev as B  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 65
 
 CHAIN = [(1, 2), (2, 4), (3, 6), (4, 8), (6, 12), (8, 16)]
 
@@ -94,6 +93,11 @@ def fmt(x):
 
 
 def main():
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     wb = WitnessBuilder("nz-chain-convention-free-observable", engine="mpmath")
     wb.set_description(
         "The N=Z self-conjugate chain (2H,4He,6Li,8Be,12C,16O) has no mirror "

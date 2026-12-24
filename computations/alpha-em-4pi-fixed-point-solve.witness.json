@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:32:48.114652+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2026-12-22T12:42:23.372340+00:00",
+  "commitSha": "cc85f16cc6e40140662906d9f144a76ad844f4ee",
   "assertions": [
     {
       "name": "fixed_point_forms_solved",
@@ -14,7 +14,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 207,
+  "durationMs": 227,
   "computation": "alpha-em-4pi-fixed-point-solve",
   "scriptFile": "alpha_em_4pi_fixed_point_solve.py",
   "scriptHash": "01111f66f19b",
@@ -27,13 +27,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -49,7 +49,7 @@
     "T_tree_plus_zero_mode": "137.035415444371778089071283756",
     "H_value": "0.0800110440961106725184460190327",
     "h_squared": "0.0437062085325219894020193356774",
-    "CODATA_alpha_inv": "137.035999084",
+    "CODATA_alpha_inv": "137.035999177",
     "experimental_sigma_ppb": 0.15,
     "forms_solved": {
       "A_quadratic": {
@@ -57,17 +57,17 @@
         "formula": "α²·H + α·T - 1 = 0  ⇒  α = (-T + √(T²+4H)) / (2H)",
         "alpha_solved": "0.00729735255708024095409785697398",
         "alpha_inv_solved": "137.035999313169007502203657865",
-        "residual_ppb": 1.6723270456964245,
-        "ratio_to_sigma": 11.148846971309498,
-        "verdict": "OFF (~2 ppb)"
+        "residual_ppb": 0.993673256078671,
+        "ratio_to_sigma": 6.624488373857806,
+        "verdict": "NEAR-DERIVED"
       },
       "B_cubic_schwinger": {
         "label": "Form B — cubic with -h²·α correction (Schwinger)",
         "formula": "α³·h²·H - α²·H - T·α + 1 = 0  ⇒  α on the perturbative branch (certified cut)",
         "alpha_solved": "0.00729735256699660673373929531974",
         "alpha_inv_solved": "137.035999126950912420172700496",
-        "residual_ppb": 0.31342795110243077,
-        "ratio_to_sigma": 2.089519674016205,
+        "residual_ppb": -0.36522583759310084,
+        "ratio_to_sigma": 2.434838917287339,
         "verdict": "NEAR-DERIVED"
       },
       "C_quartic_schwinger_extended": {
@@ -75,18 +75,18 @@
         "formula": "h⁴·H·α⁴ - h²·H·α³ + H·α² + T·α - 1 = 0  ⇒  α on the perturbative branch (certified cut)",
         "alpha_solved": "0.00729735256699344401186199957698",
         "alpha_inv_solved": "137.03599912701030474751840449",
-        "residual_ppb": 0.3138613578549827,
-        "ratio_to_sigma": 2.0924090523665515,
+        "residual_ppb": -0.364792430840843,
+        "ratio_to_sigma": 2.4319495389389534,
         "verdict": "NEAR-DERIVED"
       }
     },
     "best": {
-      "label": "Form B — cubic with -h²·α correction (Schwinger)",
-      "formula": "α³·h²·H - α²·H - T·α + 1 = 0  ⇒  α on the perturbative branch (certified cut)",
-      "alpha_solved": "0.00729735256699660673373929531974",
-      "alpha_inv_solved": "137.035999126950912420172700496",
-      "residual_ppb": 0.31342795110243077,
-      "ratio_to_sigma": 2.089519674016205,
+      "label": "Form C — quartic with -h²·α + h⁴·α² correction",
+      "formula": "h⁴·H·α⁴ - h²·H·α³ + H·α² + T·α - 1 = 0  ⇒  α on the perturbative branch (certified cut)",
+      "alpha_solved": "0.00729735256699344401186199957698",
+      "alpha_inv_solved": "137.03599912701030474751840449",
+      "residual_ppb": -0.364792430840843,
+      "ratio_to_sigma": 2.4319495389389534,
       "verdict": "NEAR-DERIVED"
     }
   },

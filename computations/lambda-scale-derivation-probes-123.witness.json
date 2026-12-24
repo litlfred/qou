@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:52:37.205641+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:26:05.863961+00:00",
+  "commitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
   "assertions": [
     {
       "name": "probe_3_lobachevsky_matches_Vol_B3_within_1e-25",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 55,
   "computation": "lambda-scale-derivation-probes-123",
   "scriptFile": "lambda_scale_derivation_probes_123.py",
-  "scriptHash": "bdb31109112f",
-  "scriptCommitSha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
+  "scriptHash": "85b72f8ea8b2",
+  "scriptCommitSha": "3177f209b658fb8d7bd713fd1f0719233548995c",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -27,15 +27,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -56,10 +53,10 @@
       "V(-q)": "16.2516979035126",
       "V(q^4)": "4.07750884531505",
       "V(q) - V(q^{-1}) (odd part)": "0.0",
-      "delta_lambda_pn": "0.00339084569699052",
-      "implied_delta_S_pn": "2.53098828922",
-      "implied_delta_S_pn_MeV": "1.2933324 MeV",
-      "codata_delta_m_pn_MeV": "1.2933324 MeV"
+      "delta_lambda_pn": "0.00339084609025901",
+      "implied_delta_S_pn": "2.53098858276",
+      "implied_delta_S_pn_MeV": "1.2933325 MeV",
+      "codata_delta_m_pn_MeV": "1.2933325 MeV"
     },
     "probe_2_strange_baryons": {
       "lambda_Lambda": "2.9250864022",

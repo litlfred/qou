@@ -7,12 +7,16 @@ from __future__ import annotations
 
 import fcntl
 import json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 import sys
 import time
 from fractions import Fraction as F
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+
+set_compute_dps()
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -53,7 +57,9 @@ def assemble():
                     "(mass-velocity, Darwin), corrections on R in [3/5, 61/10] (the whole C3 window); not included: QED (alpha^3), "
                     "relativistic recoil, the second-order nonadiabatic potential",
            "theorem": "bounds on the eigenvalues of H_w, whose corrections are DEFINED to act on the C3 window [3/5, 61/10] only",
-           "hypothesis_H_cut": "named, unproved, used in no proof: corrections for R < 3/5 and R > 61/10 (outside the C3 window) change the v <= 2 levels by much less than the widths; needed only to read the theorem as a statement about the full effective Hamiltonian",
+           "H_cut": "proved (issue 16411): switching the corrections on for R < 3/5 and R > 61/10 keeps every level in its interval; "
+                    "IMS localisation (certify_hcut_ims.py) reduces it to c >= 0 and c_perp >= 0 outside the window, proved by "
+                    "certify_hpos_small.py (0 < R <= 3/5) and certify_hpos_large.py (R >= 61/10)",
            "measured_value_role": "comparison after the theorem; enters no proof",
            "levels_Eh": {f"N{N}v{v}": [mp.nstr(mpq(lv(tab, N, v)[0]), 15), mp.nstr(mpq(lv(tab, N, v)[1]), 15)]
                          for N in range(3) for v in range(3)},
@@ -68,7 +74,8 @@ def assemble():
                            "passed": all(lv(tab, N, v)[0] <= lv(tab, N, v)[1] for N in range(3) for v in range(3))},
                           {"name": "exploratory_corrected_values_inside", "passed": all(inside.values())}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
-    WIT.write_text(json.dumps(out, indent=2) + "\n")
+    WIT.write_text(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: certified H2+ relativistic/nonadiabatic residual cut in atomic units"), indent=2) + "\n")
     print(json.dumps(out, indent=1))
 
 

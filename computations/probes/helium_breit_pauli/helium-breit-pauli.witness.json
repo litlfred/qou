@@ -37,5 +37,12 @@
    "delta_r12": "0.1064037535338304222264156",
    "E": "-2.9037243051753868501625"
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "atomic problem at classical coupling; the producer never reads q0",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:21:44.992974+00:00",
+ "scriptFile": "expvals.py",
+ "scriptHash": "69a20bd22bf8",
+ "commitSha": "1ed24455fcfac1f74b68c06c8bcac204bd3de73c"
 }

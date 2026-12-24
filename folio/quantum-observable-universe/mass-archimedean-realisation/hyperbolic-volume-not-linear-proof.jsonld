@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hyperbolic-volume-not-linear",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hyperbolic-volume-not-linear",
+  "kind": "proof",
+  "title": "Proof that the hyperbolic volume of closures is not linear on the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-hyperbolic-volume-not-linear"
+  ],
+  "cites": [
+    "references/martelli2016",
+    "references/thurston1978"
+  ],
+  "text": "hyperbolic-volume-not-linear-proof.md",
+  "provenance": "authored"
+}

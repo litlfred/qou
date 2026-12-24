@@ -10,8 +10,9 @@ import mpmath as mp
 from functools import reduce
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools/qou-substrate/python"))
 from qou_substrate.constants import Q_50_DIGIT_STR
+from qou_substrate.precision import set_compute_dps
 
-mp.mp.dps = 60
+set_compute_dps(60)
 kp = lambda *m: reduce(sp.kronecker_product, m)
 checks = []
 def check(name, ok, d=""):
@@ -62,13 +63,9 @@ def build(s):
                 chiS=chiS, chiA=chiA, cop=cop, E=E, F=F, Kh=Kh)
 
 
-
-_H = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "channel-split.witness.json")))["results"]["q0 proton"]["P2b chiral double commutator"]
-NEEDED = mp.mpf(_H["kappa_req"]) * mp.mpf(_H["<p|E|p>"])  # FINDINGS §15
-FULL = mp.mpf(_H["<p|E|p>"])  # FINDINGS §16: one full chiral crossing per generator
-
 def M(A):
-    return mp.matrix([[mp.mpf(sp.N(A[i, j], 60)) for j in range(A.cols)] for i in range(A.rows)])
+    prec = max(60, mp.mp.dps)
+    return mp.matrix([[mp.mpf(sp.N(A[i, j], prec)) for j in range(A.cols)] for i in range(A.rows)])
 def kron(A, B):
     C = mp.matrix(A.rows*B.rows, A.cols*B.cols)
     for i in range(A.rows):
@@ -79,41 +76,62 @@ def kron(A, B):
                         C[i*B.rows + k, j*B.cols + l] = A[i, j]*B[k, l]
     return C
 def expv(v, O):
-    return (v.T*O*v)[0] / (v.T*v)[0]
+    return (v.T*(O*v))[0] / (v.T*v)[0]
+def dress_kron(v, MV, A, B, Ainv, Binv, base):
+    """Exact <v| (A x B) MV (A^-1 x B^-1) |v> / <v|v> - base via O(n^2) matvec."""
+    X = kron(A, B)
+    Xinv = kron(Ainv, Binv)
+    left = v.T * X
+    right = MV * (Xinv * v)
+    return (left * right)[0] / (v.T * v)[0] - base
 
-out = {}; raw = {}
-for label, s in (("q=1", sp.Integer(1)), ("q0 proton", sp.sqrt(sp.Rational(Q_50_DIGIT_STR)))):
-    b = build(s); q = mp.mpf(sp.N(b["q"], 60))
-    Rc = M(b["Rc"]); Ri = mp.inverse(Rc); I2 = mp.eye(2); I8 = mp.eye(8)
-    p = M(b["p"]); MV = M(b["MV"]); base = expv(p, MV)
-    R1, R2 = kron(Rc, I2), kron(I2, Rc); R1i, R2i = kron(Ri, I2), kron(I2, Ri)
-    V = R1*R2i
-    br2 = q + 1/q
-    J1, J2 = (R1 + R1i)/br2, (R2 + R2i)/br2
-    check(f"{label}: J^2 = 1", mp.mnorm(J1*J1 - I8, 1) < mp.mpf(10)**-45)
-    dress = lambda X: expv(p, X*MV*mp.inverse(X)) - base
-    res = {"G": mp.nstr(base, 30)}
-    for name, X in (("photon iso only 1 x R1R2^-1", kron(I8, V)),
-                    ("photon chiral R1R2^-1 x R1R2^-1", kron(V, V)),
-                    ("photon spin only R1R2^-1 x 1", kron(V, I8))):
-        d = dress(X); raw[(label, name)] = d
-        res[name] = {"shift": mp.nstr(d, 30),
-                     "rel_to_needed": mp.nstr(d/NEEDED - 1, 12) if label != "q=1" else "n/a",
-                     "rel_to_full_crossing": mp.nstr(d/FULL - 1, 12) if label != "q=1" else "n/a"}
-    ax = dress(kron(J1, J1)) + dress(kron(J2, J2)); raw[(label, "axial")] = ax
-    res["axial J x J per crossing"] = mp.nstr(ax, 30)
-    print(label, res)
-    out[label] = res
-tol = mp.mpf(10)**-40
-check("prediction 1: axial J x J shift is 0 at q0", abs(raw[("q0 proton", "axial")]) < tol, mp.nstr(raw[("q0 proton", "axial")], 5))
-names = ["photon iso only 1 x R1R2^-1", "photon chiral R1R2^-1 x R1R2^-1", "photon spin only R1R2^-1 x 1"]
-check("prediction 2: photon placements 0 at q = 1", all(abs(raw[("q=1", n)]) < tol for n in names))
-hits = [n for n in names if abs(raw[("q0 proton", n)]/NEEDED - 1) < mp.mpf("0.01")]
-check("prediction 3: no placement within 1 % of 0.08805", not hits, hits)
-eq = [n for n in names if abs(raw[("q0 proton", n)] - FULL) < tol]
-check("prediction 4: photon shift != full-crossing shift", not eq, eq)
-json.dump({"q0Anchor": "proton", "q0AnchorReason": "evaluates the vertex dressings at the proton pin Q_50_DIGIT_STR",
-           "preregistration": "PREREGISTRATION_J_crossing_rule.md", "needed_shift": mp.nstr(NEEDED, 25),
-           "full_crossing_shift": mp.nstr(FULL, 25), "results": out, "checks": checks},
-          open("crossing-rule.witness.json", "w"), indent=1, default=str)
-print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    with mp.workdps(max(60, mp.mp.dps)):
+        _H = json.load(open(os.path.join(here, "channel-split.witness.json")))["results"]["q0 proton"]["P2b chiral double commutator"]
+        NEEDED = mp.mpf(_H["kappa_req"]) * mp.mpf(_H["<p|E|p>"])  # FINDINGS §15
+        FULL = mp.mpf(_H["<p|E|p>"])  # FINDINGS §16: one full chiral crossing per generator
+        out = {}; raw = {}
+        for label, s in (("q=1", sp.Integer(1)), ("q0 proton", sp.sqrt(sp.Rational(Q_50_DIGIT_STR)))):
+            b = build(s); q = mp.mpf(sp.N(b["q"], max(60, mp.mp.dps)))
+            Rc = M(b["Rc"]); Ri = mp.inverse(Rc); I2 = mp.eye(2); I8 = mp.eye(8)
+            p = M(b["p"]); MV = M(b["MV"]); base = expv(p, MV)
+            R1, R2 = kron(Rc, I2), kron(I2, Rc); R1i, R2i = kron(Ri, I2), kron(I2, Ri)
+            V = R1*R2i
+            Vi = R2*R1i
+            br2 = q + 1/q
+            J1, J2 = (R1 + R1i)/br2, (R2 + R2i)/br2
+            check(f"{label}: J^2 = 1", mp.mnorm(J1*J1 - I8, 1) < mp.mpf(10)**-45)
+            res = {"G": mp.nstr(base, 30)}
+            for name, A, B, Ainv, Binv in (
+                ("photon iso only 1 x R1R2^-1", I8, V, I8, Vi),
+                ("photon chiral R1R2^-1 x R1R2^-1", V, V, Vi, Vi),
+                ("photon spin only R1R2^-1 x 1", V, I8, Vi, I8),
+            ):
+                d = dress_kron(p, MV, A, B, Ainv, Binv, base); raw[(label, name)] = d
+                res[name] = {"shift": mp.nstr(d, 30),
+                             "rel_to_needed": mp.nstr(d/NEEDED - 1, 12) if label != "q=1" else "n/a",
+                             "rel_to_full_crossing": mp.nstr(d/FULL - 1, 12) if label != "q=1" else "n/a"}
+            ax = dress_kron(p, MV, J1, J1, J1, J1, base) + dress_kron(p, MV, J2, J2, J2, J2, base)
+            raw[(label, "axial")] = ax
+            res["axial J x J per crossing"] = mp.nstr(ax, 30)
+            print(label, res)
+            out[label] = res
+        tol = mp.mpf(10)**-40
+        check("prediction 1: axial J x J shift is 0 at q0", abs(raw[("q0 proton", "axial")]) < tol, mp.nstr(raw[("q0 proton", "axial")], 5))
+        names = ["photon iso only 1 x R1R2^-1", "photon chiral R1R2^-1 x R1R2^-1", "photon spin only R1R2^-1 x 1"]
+        check("prediction 2: photon placements 0 at q = 1", all(abs(raw[("q=1", n)]) < tol for n in names))
+        hits = [n for n in names if abs(raw[("q0 proton", n)]/NEEDED - 1) < mp.mpf("0.01")]
+        check("prediction 3: no placement within 1 % of 0.08805", not hits, hits)
+        eq = [n for n in names if abs(raw[("q0 proton", n)] - FULL) < tol]
+        check("prediction 4: photon shift != full-crossing shift", not eq, eq)
+        json.dump({"q0Anchor": "proton", "q0AnchorReason": "evaluates the vertex dressings at the proton pin Q_50_DIGIT_STR",
+                   "preregistration": "PREREGISTRATION_J_crossing_rule.md", "needed_shift": mp.nstr(NEEDED, 25),
+                   "full_crossing_shift": mp.nstr(FULL, 25), "results": out, "checks": checks},
+                  open(os.path.join(here, "crossing-rule.witness.json"), "w"), indent=1, default=str)
+        print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.GenPathMem
+import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.ContinuousOnGenCoeffOf
 
 /-!
 # `BraidRep`, step 4 of 5: `continuousOn_genCoeff`
@@ -19,11 +19,9 @@ variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpa
 variable (ρ : Equiv.Perm (Fin (m + 1)) →* A) (κ c : ℂ)
 
 omit [CompleteSpace A] in
+/-- The permutation case of `continuousOn_genCoeffOf`. -/
 lemma continuousOn_genCoeff (j : Fin m) :
     ContinuousOn (fun t => kzForm ρ κ c (genPath j t) (genPath' j t)) (Icc 0 1) :=
-  continuousOn_transportCoeff
-    (fun _ ht => ((kz_isFlatOn_region ρ κ c).hasFDerivAt _ (genPath_mem j ht)).continuousAt)
-    (fun t _ => (hasDerivAt_genPath j t).continuousAt.continuousWithinAt)
-    (continuous_genPath' j).continuousOn
+  continuousOn_genCoeffOf (kzResidue_fourT ρ c) κ j
 
 end KZHolonomy

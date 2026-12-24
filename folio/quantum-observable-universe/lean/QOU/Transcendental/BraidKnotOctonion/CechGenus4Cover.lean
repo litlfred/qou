@@ -40,7 +40,7 @@ variable {nV nE nF : ℕ} (S : TriSurface nV nE nF)
 theorem U_inter4 (i j k l : Fin nV) :
     ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k ⊓ S.openStar l : Opens S.Surf) : Set S.Surf) =
       {x : S.Surf | ∀ v ∈ ({i, j, k, l} : Finset (Fin nV)), 0 < x.1 v} := by
-  ext x; simp [TriSurface.openStar, Genus4.star, and_assoc]
+  ext x; simp [TriSurface.openStar, PL.star, and_assoc]
 
 
 
@@ -48,7 +48,7 @@ theorem U_inter4 (i j k l : Fin nV) :
 theorem star4_nonempty_iff (i j k l : Fin nV) :
     ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k ⊓ S.openStar l : Opens S.Surf) : Set S.Surf).Nonempty ↔ S.Q {i, j, k, l} := by
   show _ ↔ ∃ f, ({i, j, k, l} : Finset (Fin nV)) ⊆ S.face f
-  rw [U_inter4, ← Genus4.inter_nonempty_iff S.face (by simp : ({i, j, k, l} : Finset (Fin nV)).Nonempty),
-    ← Genus4.star_set_eq, Set.image_nonempty]
+  rw [U_inter4, Genus4.star_set_eq, PL.inter_nonempty_iff _ (by simp)]
+  simp
 
 end CentralExtension.Cech.TriSurface

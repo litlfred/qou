@@ -9,5 +9,12 @@
   "3s": "16358013/3200000000",
   "3p": "19213173/6400000000",
   "3d": "47041893/32000000000"
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: exact symbolic Breit-Pauli contact matrix elements on hydrogenic orbitals",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:57:50.019718+00:00",
+ "scriptFile": "r1_contact.py",
+ "scriptHash": "a34c113f04f3",
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
 }

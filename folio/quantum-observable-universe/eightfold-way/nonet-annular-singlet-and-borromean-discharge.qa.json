@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f0e3e00e002",
+          "ts": "992062d208a0",
+          "lean": "37a58253482b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:30.523Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Statement names E_8 the complementary quasi-idempotent and drops the cleared-sigma_2 wording; the Lean uses op21Sigma1 = (q,0;-1,-q^-1) uncleared, so the statement now matches it. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:13:30.523Z"
+}

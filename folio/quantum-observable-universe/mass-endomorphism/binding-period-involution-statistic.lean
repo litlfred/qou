@@ -33,9 +33,10 @@ identity is then proved for `n = 3, 4, 5`
 bundled in `binding_period_involution_statistic`
 (`prop:binding-period-involution-statistic-small-n`).
 
-NOT proved here: the identity for general `n`
-(`prop:binding-period-involution-statistic`, cited to Stanley's q-hook-length
-formula and RSK on involutions; formalisation tracked in bean qou-gdvu), and the
+The identity for general `n` is proved in
+`QOU.Mass.InvolutionStatisticGeneral.binding_period_involution_statistic_general`
+(`QOU/MassTheory/InvolutionStatisticGeneral.lean`), from RSK descent preservation,
+the growth-diagram symmetry of RSK and the q-hook formula. NOT proved here: the
 degree / `H_min` statements of `rem:binding-period-involution-statistic-degree`.
 Exact symbolic verification to `n = 8` (764 involutions):
 `computations/lever1_kernel_maj_involution_identification.py`; the transfer

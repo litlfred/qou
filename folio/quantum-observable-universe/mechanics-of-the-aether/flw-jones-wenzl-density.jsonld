@@ -29,6 +29,7 @@
     "FKLW",
     "classical"
   ],
+  "leanRef": "qou:QOU.PathTower.flw_jones_wenzl_density",
   "text": "flw-jones-wenzl-density.md",
   "provenance": "authored"
 }

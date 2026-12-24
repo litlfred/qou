@@ -73,9 +73,11 @@ def main() -> int:
     d_B2 = mp.zeta(3) - L3
 
     rows = {}
+    residuals = {}
     for name, d in (("C_formc", d_C), ("B1_planar_cs", d_B1), ("B2_zagier_L3", d_B2)):
         c2 = H * d / (8 * mp.pi)
         a = solve_cubic(c2 - H * h2, H, T, mpf(-1), aB)
+        residuals[name] = abs((c2 - H * h2) * a ** 3 + H * a ** 2 + T * a - 1)
         inv = 1 / a
         r = (inv - codata) / codata * mpf(10) ** 9
         rows[name] = {"delta": fmt(d, 60), "alpha_inv": fmt(inv, 60),
@@ -100,6 +102,8 @@ def main() -> int:
         "illustrates the Lean theorem no_second_order_germ.")
     wb.add_data("slots", rows)
     wb.add_data("germ_table", germ)
+    for name, residual in residuals.items():
+        wb.add_assertion(f"{name}_solves_the_cubic", fmt(residual, 20), "0", "1e-70")
     from qou_substrate.constants import Q_50_DIGIT_STR  # q0 stamp (qou-3f7a)
     wb.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     return 0

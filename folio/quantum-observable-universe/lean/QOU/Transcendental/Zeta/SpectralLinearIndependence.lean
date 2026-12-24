@@ -31,7 +31,7 @@ together with its dual.
 **Mertens.** `InghamLI` cites Ingham (1942): LI implies `M(x)/√x` is unbounded above and below,
 so it refutes the `ε = 0` bound `MertensEpsZeroBound`. It does not touch the `ε`-form
 `MertensSqrtBound`, which is RH by Littlewood; `rh_li_mertens` proves the two are consistent:
-under both cited classes, RH and LI give the `ε`-form and the failure of the `ε = 0` form.
+under the cited class, RH and LI give the `ε`-form and the failure of the `ε = 0` form.
 
 **Selberg / Maass.** The spectral statements `SpectralLI` and `SimpleSpectrum` are stated for a
 sequence of spectral parameters; Mathlib has no Laplacian on the modular surface, so

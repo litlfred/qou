@@ -37,16 +37,16 @@
     "convention_D_row_cap": "The last two forms carry the factor (A z - q^3), whose root is exactly the production convention D, z = q^3/(q^2+1) = q^3/A. So under D both vanish IDENTICALLY -- equivalently the Wenzl level is Q^r = q^4 = Q^2, r = 2, and Wenzl's row cap (s_{alpha,r} = 0 for l(alpha) > r; Orellana, Crelle 508 (1999) 157-178, p. 5) kills every lambda with three or more rows. tr_M then factors through the two-row (Temperley-Lieb) quotient and only (4,), (3,1), (2,2) carry weight. Convention C sat at r ~ 2.5995, not an integer, and capped nothing. Asserted at run time; bean qou-fq0f.",
     "notation": "A = q^2+1, B = q^4+q^2+1, C = q^4+1 (the wedderburn4 genericity factors h2, h3, h4)"
   },
-  "commitSha": "13125cf518208cd3ef80da3709656d8e687d75aa",
+  "commitSha": "011cffd975f0d56038228e66c1b1171c73169dd9",
   "compute": "h4_markov_weights_closed_form",
-  "computedAt": "2026-12-19T04:51:37.486574+00:00",
+  "computedAt": "2026-12-22T16:54:00.853626+00:00",
   "cross_check_alpha_k_jones_markov_h4": {
     "cross_check_passed": true,
     "markov_z": "0.612688037146465251595829863945899248026308391545064759724287",
-    "markov_z_convention": "C (z = 1/(sqrt(q) + 1/sqrt(q))) -- deliberately, and ONLY here: this arm reproduces a C-era artifact and must be evaluated at the z that artifact used. It is an input being quoted, not a convention this computation adopts. Both sides of the comparison are frozen in C, so this cross-check does NOT detect a live convention change; the row-cap assertion in the anchor block does.",
+    "markov_z_convention": "D (z = q^3/(q^2+1)), as recorded in the quoted artifact since 2026-12-16. It is an input being quoted, so this cross-check does NOT detect a live convention change on its own; the row-cap assertion in the anchor block does.",
     "max_relative_difference_allowed": "1e-12",
     "note": "The published values are floats from an independent numerical constraint system (status: exploratory). Agreement at this level confirms the closed forms and fixes the partition labelling, which the spectral computation alone does not determine.",
-    "published_q0_source": "computations/alpha-k-jones-markov-h4.witness.json:substrate.q_0 (read at run time, not transcribed -- it is a muon-era value stale against both documented pins, quoted here only as the input those published floats were computed at)",
+    "published_q0_source": "computations/alpha/alpha-k-jones-markov-h4.witness.json:substrate.q_0 (read at run time, not transcribed; the artifact is at the proton pin)",
     "sum_w_times_dim": "1.000000000000000000000000",
     "weights": {
       "(1,1,1,1)": {
@@ -90,9 +90,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "scriptFile": "h4_markov_weights_closed_form.py",
-  "scriptHash": "4854544e92aa",
+  "scriptHash": "07d322d2854a",
   "source_of_truth": "generator actions and TRM4 transcribed from folio/quantum-observable-universe/lean/QOU/Machinery/HeckeH4StabilizationRung.lean",
   "status": "derived",
   "verification_by_q": {

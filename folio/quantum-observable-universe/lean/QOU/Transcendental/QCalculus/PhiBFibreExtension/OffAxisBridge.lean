@@ -16,11 +16,13 @@ namespace QOU.MathlibExt
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
 open QOU.MathlibExt.FaddeevPhiBRealIntegral
 
-/-- **The def↔contour identification (§3b conjecture class).**  The
+/-- **The fibre-branch extension.**  The
     constructed real-integral `phiB b` extends to a full Faddeev `Φ_b` on the
     fibre branch: a function `Φ : ℂ → ℂ` that (i) restricts to `phiB b` on
     the real axis and (ii) satisfies the two modular-double shift equations.
-    The open content is the analytic continuation; no instance is fabricated.
+    Inhabited for every `b > 0` whose square is not a ratio of two odd positive integers
+    (`Complex.Faddeev.phiBFibreExtensionOfPos`), and empty at those ratios
+    (`Complex.Faddeev.isEmpty_phiBFibreExtension`).
     (`0 < b` puts the real `b` in `FaddeevPhi`'s `Re b > 0` scope.) -/
 -- Ref: [leitner2026] docs/audits/2026-07-13-phib-proof-status-and-monodromy-datum-gap-audit.md §G1
 class PhiBFibreExtension (b : ℝ) where

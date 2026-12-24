@@ -2,8 +2,10 @@
 Are all cotangent weights of the result positive? Intrinsic lengths, mpmath 60 dps. Edge conductances as in
 prop:high-energy-impact-folding-rebound: c12=c03=1, c13=c20=q, c10=c23=1/q; each facet's shape = its cotangent triangle."""
 import mpmath as mp, itertools
-mp.mp.dps = 60
 def run(qv, centre):
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run(qv, centre)
+def _run(qv, centre):
     q = mp.mpf(qv); s = q+1+1/q; r = mp.sqrt(s)
     c = {(1, 2): 1, (0, 3): 1, (1, 3): q, (0, 2): q, (0, 1): 1/q, (2, 3): 1/q}
     C = lambda i, j: c[tuple(sorted((i, j)))]

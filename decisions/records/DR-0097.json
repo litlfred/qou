@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L343",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L343",
+      "ref": "docs/coordination/owner-rulings.md#L540",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L540",
       "quote": "I don't want to adopt the helon, keep as a fallback"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 343"
+      "note": "from owner-rulings.md line 540"
     }
   ],
   "summary": "The helon is a fallback, not adopted",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L343",
+  "targetLabel": "docs/coordination/owner-rulings.md#L540",
   "tags": {
     "roles": [
       "adjudicator",

@@ -45,7 +45,6 @@ except ImportError:  # pragma: no cover
     Q = Fraction
 
 DPS = 80
-mp.mp.dps = DPS
 Z = 2
 OMEGA_P = 4          # polynomial order i + j + k of each 1P exponent set (fixed before the run)
 OMEGA_GROUND = 8     # ground state: the omega = 8 entry of helium-hylleraas.witness.json
@@ -373,32 +372,32 @@ def main():
     """Default: check 1 (one electron, Z = 2) on the preregistered sets K = 3, 4, 5, certified,
     plus a labelled diagnostic beyond the preregistered exponent rule. The helium run is a
     separate step (--helium) and is made only after checks 1-3 pass (PREREGISTRATION.md)."""
-    if "--helium" in sys.argv[1:]:
-        res = [run(False, K, OMEGA_P, True) for K in (3, 4, 5)]
-        json.dump({"probe": "helium_bethe_log", "helium": res},
-                  open(os.path.join(HERE, "helium-bethe-log.helium.json"), "w"), indent=1)
-        return
-    check1 = [run(True, K, OMEGA_P, True) for K in (3, 4, 5)]
-    diag = []
-    for om in (OMEGA_P, 8):
-        for K in (5, 6, 7, 8, 9, 10, 12):
-            r = run(True, K, om, False)
-            diag.append({k: r[k] for k in ("K_sets", "omega_p", "n_basis", "ln_k0_Ry",
-                                           "denominator_vector", "oscillator_strength_sum",
-                                           "overlap_condition_unit_diagonal")})
-    wit = {"probe": "helium_bethe_log", "preregistration": "PREREGISTRATION.md",
-           "units": "energies Hartree; ln k0 in Rydberg units, ln(2 dE / E_h)", "dps": DPS, "Z": Z,
-           "omega_p": OMEGA_P,
-           "check1_one_electron_preregistered_sets": check1,
-           "diagnostic_beyond_preregistered_K": {
-               "note": "Not preregistered. More exponent sets 4^(m-1) Z, m = 1..K, to separate "
-                       "basis truncation from code error. Not certified; no prediction uses it.",
-               "rows": diag},
-           "helium": {"status": "not run",
-                      "reason": "check 1 failed at the preregistered basis (see compare.py, "
-                                "FINDINGS.md); PREREGISTRATION.md says stop"}}
-    json.dump(wit, open(os.path.join(HERE, "helium-bethe-log.witness.json"), "w"), indent=1)
-
+    with mp.workdps(DPS):
+        if "--helium" in sys.argv[1:]:
+            res = [run(False, K, OMEGA_P, True) for K in (3, 4, 5)]
+            json.dump({"probe": "helium_bethe_log", "helium": res},
+                      open(os.path.join(HERE, "helium-bethe-log.helium.json"), "w"), indent=1)
+            return
+        check1 = [run(True, K, OMEGA_P, True) for K in (3, 4, 5)]
+        diag = []
+        for om in (OMEGA_P, 8):
+            for K in (5, 6, 7, 8, 9, 10, 12):
+                r = run(True, K, om, False)
+                diag.append({k: r[k] for k in ("K_sets", "omega_p", "n_basis", "ln_k0_Ry",
+                                               "denominator_vector", "oscillator_strength_sum",
+                                               "overlap_condition_unit_diagonal")})
+        wit = {"probe": "helium_bethe_log", "preregistration": "PREREGISTRATION.md",
+               "units": "energies Hartree; ln k0 in Rydberg units, ln(2 dE / E_h)", "dps": DPS, "Z": Z,
+               "omega_p": OMEGA_P,
+               "check1_one_electron_preregistered_sets": check1,
+               "diagnostic_beyond_preregistered_K": {
+                   "note": "Not preregistered. More exponent sets 4^(m-1) Z, m = 1..K, to separate "
+                           "basis truncation from code error. Not certified; no prediction uses it.",
+                   "rows": diag},
+               "helium": {"status": "not run",
+                          "reason": "check 1 failed at the preregistered basis (see compare.py, "
+                                    "FINDINGS.md); PREREGISTRATION.md says stop"}}
+        json.dump(wit, open(os.path.join(HERE, "helium-bethe-log.witness.json"), "w"), indent=1)
 
 if __name__ == "__main__":
     main()
