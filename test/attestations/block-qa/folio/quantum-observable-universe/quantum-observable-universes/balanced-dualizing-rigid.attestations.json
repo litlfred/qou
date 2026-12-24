@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/balanced-dualizing-rigid",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/balanced-dualizing-rigid"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T03:36:19Z",
+        "reviewed_sha": "98d8cfbf09a010bc9e99ece8fece815ac2b02248",
+        "field_hash": {
+          "md": "4b1e6414be67",
+          "ts": "7a563d5a4b52",
+          "proof_md": "d5cf0f0104b2"
+        },
+        "result": "pass",
+        "evidence": "Statement, proof and Lean agree. Lean item 1: L left noetherian, zero in negative degrees, L_0 = R, parts projective, X balanced dualizing and isomorphic to an IsPerfect complex, gives IsRigidDualizing; item 2 for a semisimple ring with finitely generated parts. IsPerfect against item 6 of the definition: a homotopy equivalence of F_n with a bounded complex of finitely generated projectives gives a homotopy from 1 to a map with finitely generated image; conversely such a homotopy makes the bounded complex of projectives F_n a compact object of the homotopy category, hence homotopy equivalent to a bounded complex of finitely generated projectives. So the two are equivalent. Proof checked by hand: Q -> N is an R-homotopy equivalence with inverse y -> u (x) y; Hom_L(C, L^*) is the graded dual of C, so L^* need not be injective; Gamma I is injective by the splitting argument; Hom(N, -) preserves quasi-isomorphisms because N is in each degree the dual of a perfect complex; fact 3 has finitely many pairs a + b = g because F is bounded below in internal degree; F -> F^** is a homotopy equivalence in each degree; the truncation in item 2. The Lean chain homOuter_qiso_of has the same steps in the same order. Compiled from source at this commit with direct lean (78 library files, then the block file); #print axioms gives propext, Classical.choice, Quot.sound only."
+      }
+    ]
+  }
+}
