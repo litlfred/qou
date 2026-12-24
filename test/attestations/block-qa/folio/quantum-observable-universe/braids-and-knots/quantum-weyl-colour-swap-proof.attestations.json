@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap-proof",
+    "path": "folio/quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dffea3bb3ca5",
+          "ts": "c50e1bb5743f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18680",
+          "version": "v1"
+        },
+        "reviewed_tree": "0301df962b15b4dc7b6f4b93fde70c37e11990e6",
+        "evidence": "Lean hypotheses are CommRing K with q (and q^2+1 where stated) a unit; the text now has the same hypotheses",
+        "notes": "Statement and proof read against the Lean; only the ground ring changed."
+      }
+    ]
+  }
+}

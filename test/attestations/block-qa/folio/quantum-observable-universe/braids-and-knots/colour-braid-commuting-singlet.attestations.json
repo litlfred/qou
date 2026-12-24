@@ -25,6 +25,21 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "QOU.Braiding.ColourRelabel.braid_commuting_fixes_singlet (lean/BraidKnotOctonion/ColourRelabel.lean:65): Field K, q!=0, q^2+1!=0, K-linear Phi on T3 K commuting with R12 q and R23 q (Jimbo braiding, JimboGl3Singlet.lean:47-54) => Phi(eps q) = Phi(eps q)(0,1,2) * eps q, exactly the main claim; the 'in particular' q^2=1 is swap_braid_commuting_imp (same file :97) via swap01_eps_proportional. Sorry-free; cone R12_eps/R23_eps/singlet_unique are concrete fin_cases computations. Narrative proof explains the mechanism (both braidings act by -q^-1; joint eigenspace is the singlet line).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "e661d2d7dab5",
+          "ts": "1fd7ea136c97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18680",
+          "version": "v1"
+        },
+        "reviewed_tree": "0301df962b15b4dc7b6f4b93fde70c37e11990e6",
+        "evidence": "Lean hypotheses are CommRing K with q (and q^2+1 where stated) a unit; the text now has the same hypotheses",
+        "notes": "Statement and proof read against the Lean; only the ground ring changed."
       }
     ]
   }

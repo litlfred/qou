@@ -25,6 +25,21 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.Braiding.ColourRelabel.swap01_eps_proportional_iff (lean/BraidKnotOctonion/ColourRelabel.lean:56): over a Field K with q ≠ 0, '(∃ c : K, swapT (eps q) = fun a b d => c * eps q a b d) ↔ q ^ 2 = 1'. Same hypotheses (field, q unit), same normalisation (eps q 0 1 2 = 1), same swap of colours 0,1 acting on all three slots. eps is the explicit q-antisymmetric vector, shown to be the singlet of Jimbo's braiding by R12_eps/R23_eps and singlet_unique (JimboGl3Singlet.lean). Both directions proved sorry-free by entry evaluation and fin_cases; the scalar -q⁻¹ is the witness of the reverse direction (swap01_eps_of_sq_eq_one, line 47) and is forced by the (0,1,2) entry. Narrative proof (prf:colour-relabel-singlet) is the same entry computation, explained.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "5f7576d451e9",
+          "ts": "203d90b69a5b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18680",
+          "version": "v1"
+        },
+        "reviewed_tree": "0301df962b15b4dc7b6f4b93fde70c37e11990e6",
+        "evidence": "Lean hypotheses are CommRing K with q (and q^2+1 where stated) a unit; the text now has the same hypotheses",
+        "notes": "Statement and proof read against the Lean; only the ground ring changed."
       }
     ]
   }

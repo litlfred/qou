@@ -9,4 +9,7 @@ export default proposition({
   title: "Swapping two colours preserves the quantum singlet only at q squared equal to one",
   tags: ["colour", "quantum-group", "braid-group"],
   uses: ["prop:colour-singlet-flavour-generator"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "Restated over any commutative ring with q a unit; the Lean was already in that generality. Issue #18680." },
+  ],
 });
