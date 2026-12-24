@@ -12040,6 +12040,9 @@ import QOU.Core.SubRealNonzero
 import QOU.Core.YoungBoundary
 import QOU.Core.YoungBoundaryExcess
 import QOU.Core.YoungContentSecondDifference
+import QOU.Core.Tauberian.Matching
+import QOU.Core.Tauberian.VerticalLine
+import QOU.Core.Tauberian.WindowPairs
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Ext
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Mass
 import QOU.Transcendental.MathlibExt.CauchyTransformUnique.Resolvent
