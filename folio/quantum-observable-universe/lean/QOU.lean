@@ -12475,3 +12475,4 @@ import QOU.MathlibExt.SequenceSpan
 import QOU.Core.NonAbelianSquareHolonomy
 import QOU.Core.ClassicalRankTypeD
 import QOU.Nuclear.NPSecondOrderObstructions
+import QOU.Core.ProtonMassSpectralActionBridge
