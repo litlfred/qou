@@ -138,7 +138,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/chemistry/row2-coulson-bent.witness.json", "§3.3b, §4 (row-2 Coulson-Bent rehybridization NH3 -0.017 deg, H2O -0.041 deg, conditional)"),
     ("computations/probes/diatomic-re-conditional-rows.witness.json", "§3.3b, §4 (diatomic r_e from the one-sided shell sum, ratio and absolute Conditional rows)"),
     ("computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json", "§3.3b, §4 (Kutzelnigg row-3 H2S 92.41 deg & zero-fit Wedderburn L_vap(H2O) 39.99 kJ/mol, conditional)"),
-    ("computations/nuclear/bcs-alpha-preformation.witness.json", "§3.5a, §4 (zero-fit BCS Kramers pair alpha-preformation 0.068 dex med on 6 emitters / 0.076 dex across 12 emitters, conditional)"),
+    ("computations/nuclear/bcs-alpha-preformation.witness.json", "§3.5a, §4 (legacy 2-subshell BCS Kramers pair alpha-preformation 0.068 dex med on 6 emitters / 0.076 dex across 12 emitters, selected 1/20 + C1/C2)"),
+    ("computations/nuclear/alpha-spectrum-preformation.witness.json", "§3.5a, §4 (zero-fit 30-subshell BCS S_alpha retiring hardcoded 1/20: 0.111 dex med / 0.156 dex mean RMF & 0.119 / 0.166 dex CK on canonical 6, 0.157 / 0.222 dex across 24.2 decades, conditional)"),
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
     ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.2% med & composite FNS beta half-lives, conditional)"),
     ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s, conditional)"),
@@ -1236,6 +1237,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mlvh = loaded["computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json"]["data"]
     dre = loaded["computations/probes/diatomic-re-conditional-rows.witness.json"]["data"]
     bcsa = loaded["computations/nuclear/bcs-alpha-preformation.witness.json"]["data"]
+    aspr = loaded["computations/nuclear/alpha-spectrum-preformation.witness.json"]["data"]
     acdb = loaded["computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json"]["data"]
     cbhq = loaded["computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"]["data"]
     ewut = loaded["computations/standard_model/electroweak-unitarity-triangle.witness.json"]["data"]
@@ -3932,20 +3934,61 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     bcs6_mean = _m(bcs_coh["bcs_C2_400_27_10_6_emitter_mean_abs_dex"])
     bcs12_med = _m(bcs_coh["bcs_C1_12_emitter_24decade_median_abs_dex"])
     bcs12_mean = _m(bcs_coh["bcs_C1_12_emitter_24decade_mean_abs_dex"])
+    aspr_coh = aspr["cohort_summaries_zero_fit_no_1_over_20"]
+    aspr_po210 = aspr["emitters_13"]["210Po"]
+    aspr_po212 = aspr["emitters_13"]["212Po"]
+    aspr_po214 = aspr["emitters_13"]["214Po"]
+    aspr_u238 = aspr["emitters_13"]["238U"]
+    aspr_po210_dex_rmf = _m(aspr_po210["dex_BCS_30sub_RMF"])
+    aspr_po210_dex_ck = _m(aspr_po210["dex_BCS_30sub_CK"])
+    aspr_po210_t_rmf = _m(aspr_po210["T_half_prolate_bare_s"]) / _m(aspr_po210["S_BCS_30sub_RMF"])
+    aspr_c6_rmf_med = _m(aspr_coh["canonical_6_bcs_rmf_med_abs_dex"])
+    aspr_c6_rmf_mean = _m(aspr_coh["canonical_6_bcs_rmf_mean_abs_dex"])
+    aspr_c6_ck_med = _m(aspr_coh["canonical_6_bcs_ck_med_abs_dex"])
+    aspr_c6_ck_mean = _m(aspr_coh["canonical_6_bcs_ck_mean_abs_dex"])
+    aspr_c6_bare_med = _m(aspr_coh["canonical_6_bare_med_abs_dex"])
+    aspr_c6_bare_mean = _m(aspr_coh["canonical_6_bare_mean_abs_dex"])
+    aspr_c12_ck_med = _m(aspr_coh["cohort_12_bcs_ck_med_abs_dex"])
+    aspr_c12_ck_mean = _m(aspr_coh["cohort_12_bcs_ck_mean_abs_dex"])
+    aspr_c12_rmf_med = _m(aspr_coh["cohort_12_bcs_rmf_med_abs_dex"])
+    aspr_c12_rmf_mean = _m(aspr_coh["cohort_12_bcs_rmf_mean_abs_dex"])
+    aspr_c12_bare_med = _m(aspr_coh["cohort_12_bare_med_abs_dex"])
+    aspr_c12_bare_mean = _m(aspr_coh["cohort_12_bare_mean_abs_dex"])
     alpha_gamow_rows.extend([
         (
-            f"| **Heavy cohort ($N=6$) + Fröman Prolate $\\Lambda_{{\\mathrm{{FCC}}}}$ + BCS Kramers Preformation** | `210..214Po, 222Rn, 226Ra, 238U` | "
+            f"| **Heavy cohort ($N=6$) + Fröman Prolate $\\Lambda_{{\\mathrm{{FCC}}}}$ + BCS Kramers Preformation** (legacy `1/20` + `C1/C2`) | `210..214Po, 222Rn, 226Ra, 238U` | "
             f"AME2020 | — | — | "
             f"**Mean `{_fmt_fixed(bcs6_mean, 3)}` / Med `{_fmt_fixed(bcs6_med, 3)}`** | "
             f"**`{_fmt_fixed(mpf(10) ** bcs6_med, 2)}x` med** | "
-            f"{prol_sel_link}: [`thm:row2-coulson-bent-and-bcs-alpha-preformation`](folio/quantum-observable-universe/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation.md) continuous BCS pair occupation (`{_fmt_fixed(_m(bcs_coh['bcs_C1_400_26_10_6_emitter_median_abs_dex']), 3)} dex` med `C1`, zero fitted parameters) |"
+            f"{prol_sel_link}: [`thm:row2-coulson-bent-and-bcs-alpha-preformation`](folio/quantum-observable-universe/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation.md) continuous BCS pair occupation (`{_fmt_fixed(_m(bcs_coh['bcs_C1_400_26_10_6_emitter_median_abs_dex']), 3)} dex` med `C1`; superseded by 30-subshell zero-fit BCS below) |"
         ),
         (
-            f"| **Extended 24-decade cohort ($N=12$) + Fröman Prolate + BCS Kramers** | `210..218Po, 220..222Rn, 224..226Ra, 230..232Th, 238U` | "
+            f"| **Extended 24-decade cohort ($N=12$) + Fröman Prolate + BCS Kramers** (legacy `1/20` + `C1/C2`) | `210..218Po, 220..222Rn, 224..226Ra, 230..232Th, 238U` | "
             f"AME2020 | — | — | "
             f"**Mean `{_fmt_fixed(bcs12_mean, 3)}` / Med `{_fmt_fixed(bcs12_med, 3)}`** | "
             f"**`{_fmt_fixed(mpf(10) ** bcs12_med, 2)}x` med** | "
-            f"{prol_sel_link}: zero-fit Kramers-gap BCS preformation across 24 decades of $T_{{1/2}}$ (`{_fmt_fixed(_m(bcs_coh['bcs_C2_12_emitter_24decade_mean_abs_dex']), 3)}` mean / `{_fmt_fixed(_m(bcs_coh['bcs_C2_12_emitter_24decade_median_abs_dex']), 3)}` med `C2`) |"
+            f"{prol_sel_link}: Kramers-gap BCS preformation across 24 decades of $T_{{1/2}}$ (`{_fmt_fixed(_m(bcs_coh['bcs_C2_12_emitter_24decade_mean_abs_dex']), 3)}` mean / `{_fmt_fixed(_m(bcs_coh['bcs_C2_12_emitter_24decade_median_abs_dex']), 3)}` med `C2`; superseded by 30-subshell zero-fit BCS below) |"
+        ),
+        (
+            f"| **`210Po` + 30-Subshell Spectrum BCS (retiring `1/20`, `N43` RMF & $C_K$)** | `(84, 126, 210)` | "
+            f"`{_fmt_fixed(_m(aspr_po210['Q_alpha_AME_MeV']), 4)}` | `{_fmt_sci(_m(aspr_po210['T_half_exp_s']), 3)}` | "
+            f"`{_fmt_sci(aspr_po210_t_rmf, 3)}` | **`{_fmt_fixed(aspr_po210_dex_rmf, 3, signed=True)}`** | "
+            f"**`{_fmt_fixed(mpf(10) ** abs(aspr_po210_dex_rmf), 2)}x`** | "
+            f"{prol_cond_link}: zero-fit 30-subshell BCS (`AlphaSpectrumPreformation`, zero hardcoded `1/20`) gives automatic $N=126$ suppression $S_\\alpha^{{\\mathrm{{RMF}}}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_RMF']), 4)}$ (`{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_rmf']), 2)}x` below `212Po`) and $S_\\alpha^{{C_K}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_CK']), 4)}$ (`{_fmt_fixed(aspr_po210_dex_ck, 3, signed=True)} dex`, `{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_ck']), 2)}x` below `212Po`) |"
+        ),
+        (
+            f"| **Heavy cohort ($N=6$) + Fröman Prolate + 30-Subshell Spectrum BCS (production, zero `1/20`)** | `210..214Po, 222Rn, 226Ra, 238U` | "
+            f"AME2020 | — | — | "
+            f"**Mean `{_fmt_fixed(aspr_c6_rmf_mean, 3)}` / Med `{_fmt_fixed(aspr_c6_rmf_med, 3)}`** | "
+            f"**`{_fmt_fixed(mpf(10) ** aspr_c6_rmf_med, 2)}x` med** | "
+            f"{prol_cond_link}: zero-fit 30-subshell BCS (`AlphaSpectrumPreformation`, retiring hardcoded `1/20` and selected `(27/26, 33/26)` chamber ratios) cuts bare prolate WKB `{_fmt_fixed(aspr_c6_bare_mean, 3)} / {_fmt_fixed(aspr_c6_bare_med, 3)} dex` to **`{_fmt_fixed(aspr_c6_rmf_mean, 3)} / {_fmt_fixed(aspr_c6_rmf_med, 3)} dex`** (`N43` RMF: `212Po` `{_fmt_fixed(_m(aspr_po212['dex_BCS_30sub_RMF']), 3, signed=True)}`, `214Po` `{_fmt_fixed(_m(aspr_po214['dex_BCS_30sub_RMF']), 3, signed=True)}`, `238U` `{_fmt_fixed(_m(aspr_u238['dex_BCS_30sub_RMF']), 3, signed=True)} dex`) and **`{_fmt_fixed(aspr_c6_ck_mean, 3)} / {_fmt_fixed(aspr_c6_ck_med, 3)} dex`** (Kenyon–Reeb $C_K$) |"
+        ),
+        (
+            f"| **Extended 24-decade cohort ($N=12$) + Fröman Prolate + 30-Subshell Spectrum BCS (production, zero `1/20`)** | `210..218Po, 220..222Rn, 224..226Ra, 230..232Th, 238U` | "
+            f"AME2020 | — | — | "
+            f"**Mean `{_fmt_fixed(aspr_c12_ck_mean, 3)}` / Med `{_fmt_fixed(aspr_c12_ck_med, 3)}`** | "
+            f"**`{_fmt_fixed(mpf(10) ** aspr_c12_ck_med, 2)}x` med** | "
+            f"{prol_cond_link}: zero-fit 30-subshell BCS across `24.2` decades retiring hardcoded `1/20` cuts bare prolate WKB `{_fmt_fixed(aspr_c12_bare_mean, 3)} / {_fmt_fixed(aspr_c12_bare_med, 3)} dex` to **`{_fmt_fixed(aspr_c12_ck_mean, 3)} / {_fmt_fixed(aspr_c12_ck_med, 3)} dex`** ($C_K$) and **`{_fmt_fixed(aspr_c12_rmf_mean, 3)} / {_fmt_fixed(aspr_c12_rmf_med, 3)} dex`** (`N43` RMF) |"
         ),
     ])
 
