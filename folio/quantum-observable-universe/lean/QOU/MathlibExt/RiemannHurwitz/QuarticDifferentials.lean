@@ -101,7 +101,6 @@ variable {k : Type*} [Field k] {F : Type*} [Field F] [Algebra k F] [Algebra k[X]
 /-- The coefficients of an effective divisor on a finite set add up to at most its degree. -/
 theorem sum_le_deg {Q : Divisor (chart₁ k F) (chart₂ k F)} (hQ : 0 ≤ Q)
     (T : Finset (Place (chart₁ k F) (chart₂ k F))) : ∑ p ∈ T, dcoeff Q p ≤ deg k Q := by
-  classical
   set f := (divEquiv k F).symm Q with hf
   have hQf : Q = divEquiv k F f := by rw [hf, AddEquiv.apply_symm_apply]
   have hfp : ∀ p, f p = dcoeff Q p := fun p => by rw [hQf, dcoeff_divEquiv]
@@ -113,11 +112,9 @@ theorem sum_le_deg {Q : Divisor (chart₁ k F) (chart₂ k F)} (hQ : 0 ≤ Q)
     rw [hQf, deg_divEquiv, Finsupp.sum]
     exact Finset.sum_congr rfl fun p _ => by rw [placeDeg_eq_one, Nat.cast_one, mul_one]
   rw [h1]
-  calc ∑ p ∈ T, dcoeff Q p = ∑ p ∈ T, f p := Finset.sum_congr rfl fun p _ => (hfp p).symm
-    _ ≤ ∑ p ∈ T ∪ f.support, f p := Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left
-        fun p _ _ => h0 p
-    _ = ∑ p ∈ f.support, f p := (Finset.sum_subset Finset.subset_union_right fun p _ hp =>
-        Finsupp.notMem_support_iff.1 hp).symm
+  rw [Finset.sum_congr rfl fun p _ => (hfp p).symm, ← Finset.sum_filter_ne_zero]
+  exact Finset.sum_le_sum_of_subset_of_nonneg
+    (fun p hp => Finsupp.mem_support_iff.2 (Finset.mem_filter.1 hp).2) fun p _ _ => h0 p
 
 /-- A function without zeros and poles is constant. -/
 theorem const_of_pord {f : F} (hf0 : f ≠ 0) (h : ∀ P : Place (chart₁ k F) (chart₂ k F),
@@ -244,7 +241,6 @@ theorem quartic_divisor (hg : genus k E = 3)
     (P : Place (chart₁ k E) (chart₂ k E)) :
     4 * dcoeff (cotraceDiv k E W₀) P + pord P (algebraMap (RatFunc k) E s) =
       if Nat.card (stabilizer G (toPoint P)) = 3 then 2 else 0 := by
-  classical
   have hs' : algebraMap (RatFunc k) E s ≠ 0 :=
     (_root_.map_ne_zero_iff _ (algebraMap (RatFunc k) E).injective).2 hs
   obtain ⟨Q, hQ, hd, hQP⟩ := effective hω₀ hW₀ hs' hj
@@ -279,18 +275,18 @@ theorem quartic_divisor (hg : genus k E = 3)
   split_ifs with h
   · have hP : P ∈ hfin.toFinset := (Set.Finite.mem_toFinset hfin).2 h
     have h4 := sum_le_deg hQ hfin.toFinset
-    rw [← Finset.add_sum_erase _ _ hP, hd] at h4
-    have h5 : ((hfin.toFinset.erase P).card : ℤ) * 2 ≤ ∑ p ∈ hfin.toFinset.erase P, dcoeff Q p := by
-      rw [← nsmul_eq_mul]
-      exact Finset.card_nsmul_le_sum _ _ _ fun p hp =>
-        h2 p ((Set.Finite.mem_toFinset hfin).1 (Finset.mem_of_mem_erase hp))
-    rw [Finset.card_erase_of_mem hP, hcard] at h5
-    have := h2 P h
-    norm_num at h5
+    have h5 : ∀ p ∈ hfin.toFinset, 0 ≤ dcoeff Q p - 2 := fun p hp => by
+      have := h2 p ((Set.Finite.mem_toFinset hfin).1 hp)
+      omega
+    have h6 : ∑ p ∈ hfin.toFinset, (dcoeff Q p - 2) ≤ 0 := by
+      rw [Finset.sum_sub_distrib, Finset.sum_const, hcard, nsmul_eq_mul]
+      norm_num
+      omega
+    have h7 := (Finset.sum_eq_zero_iff_of_nonneg h5).1 (le_antisymm h6 (Finset.sum_nonneg h5)) P hP
     omega
   · have hP : P ∉ hfin.toFinset := fun hP => h ((Set.Finite.mem_toFinset hfin).1 hP)
-    have h4 := sum_le_deg hQ (insert P hfin.toFinset)
-    rw [Finset.sum_insert hP, hd] at h4
+    have h4 := sum_le_deg hQ (Finset.cons P hfin.toFinset hP)
+    rw [Finset.sum_cons, hd] at h4
     have h5 : (hfin.toFinset.card : ℤ) * 2 ≤ ∑ p ∈ hfin.toFinset, dcoeff Q p := by
       rw [← nsmul_eq_mul]
       exact Finset.card_nsmul_le_sum _ _ _ fun p hp => h2 p ((Set.Finite.mem_toFinset hfin).1 hp)

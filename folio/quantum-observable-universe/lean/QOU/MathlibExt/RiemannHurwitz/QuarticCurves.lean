@@ -145,42 +145,36 @@ theorem fixed_points (hg : genus k E = 3)
   have hdisj : Disjoint (fixedBy (curvePoints k E) (Φ a)) (fixedBy (curvePoints k E) (Φ b)) := by
     rw [Set.disjoint_left]
     intro ν ha hb
-    classical
     let H : Subgroup (E ≃ₐ[k] E) := four.map Φ
     haveI : Finite H := Finite.of_equiv four (four.equivMapOfInjective Φ hΦ).toEquiv
     haveI := isCyclic_stabilizer H ν
-    haveI : Fintype (stabilizer H ν) := Fintype.ofFinite _
-    let x : ∀ s ∈ four, Φ s • ν = ν → stabilizer H ν := fun s hs h =>
-      ⟨⟨Φ s, Subgroup.mem_map_of_mem Φ hs⟩, h⟩
-    have hle := IsCyclic.card_pow_eq_one_le (α := stabilizer H ν) (n := 2) (by norm_num)
-    have hs : ({1, x a (.inr (.inl rfl)) ha, x b (.inr (.inr (.inl rfl))) hb} :
-        Finset (stabilizer H ν)) ⊆ Finset.univ.filter (fun y => y ^ 2 = 1) := by
+    -- the elements of the four-group that fix `ν`
+    let S : Subgroup (Equiv.Perm (Fin 4)) := four ⊓ (stabilizer (E ≃ₐ[k] E) ν).comap Φ
+    let f : S →* stabilizer H ν :=
+      { toFun := fun s => ⟨⟨Φ s.1, Subgroup.mem_map_of_mem Φ s.2.1⟩, s.2.2⟩
+        map_one' := Subtype.ext (Subtype.ext (map_one Φ))
+        map_mul' := fun s t => Subtype.ext (Subtype.ext (map_mul Φ s.1 t.1)) }
+    have hf : Function.Injective f := fun s t h =>
+      Subtype.ext (hΦ (congrArg (fun y : stabilizer H ν => y.1.1) h))
+    haveI : IsCyclic S := isCyclic_of_injective f hf
+    haveI : Fintype S := Fintype.ofFinite _
+    have hle := IsCyclic.card_pow_eq_one_le (α := S) (n := 2) (by norm_num)
+    let xa : S := ⟨a, .inr (.inl rfl), ha⟩
+    let xb : S := ⟨b, .inr (.inr (.inl rfl)), hb⟩
+    have hs : ({1, xa, xb} : Finset S) ⊆ Finset.univ.filter (fun y => y ^ 2 = 1) := by
       intro y hy
       simp only [Finset.mem_insert, Finset.mem_singleton] at hy
       rw [Finset.mem_filter]
       refine ⟨Finset.mem_univ _, ?_⟩
       rcases hy with rfl | rfl | rfl
       · exact one_pow _
-      · refine Subtype.ext (Subtype.ext ?_)
-        change Φ a ^ 2 = 1
-        rw [← map_pow, pow_two, a_sq, map_one]
-      · refine Subtype.ext (Subtype.ext ?_)
-        change Φ b ^ 2 = 1
-        rw [← map_pow, pow_two, b_sq, map_one]
-    have hval : ∀ {s t : Equiv.Perm (Fin 4)}, s ≠ t → Φ s ≠ Φ t := fun h h' => h (hΦ h')
-    have h3 : ({1, x a (.inr (.inl rfl)) ha, x b (.inr (.inr (.inl rfl))) hb} :
-        Finset (stabilizer H ν)).card = 3 := by
+      · exact Subtype.ext ((pow_two a).trans a_sq)
+      · exact Subtype.ext ((pow_two b).trans b_sq)
+    have h3 : ({1, xa, xb} : Finset S).card = 3 := by
       refine Finset.card_eq_three.2 ⟨_, _, _, ?_, ?_, ?_, rfl⟩
-      · intro h
-        refine hval (show (1 : Equiv.Perm (Fin 4)) ≠ a by decide) ?_
-        rw [map_one]
-        exact congrArg (fun y : stabilizer H ν => y.1.1) h
-      · intro h
-        refine hval (show (1 : Equiv.Perm (Fin 4)) ≠ b by decide) ?_
-        rw [map_one]
-        exact congrArg (fun y : stabilizer H ν => y.1.1) h
-      · intro h
-        exact hval (show a ≠ b by decide) (congrArg (fun y : stabilizer H ν => y.1.1) h)
+      · exact fun h => (by decide : (1 : Equiv.Perm (Fin 4)) ≠ a) (congrArg Subtype.val h)
+      · exact fun h => (by decide : (1 : Equiv.Perm (Fin 4)) ≠ b) (congrArg Subtype.val h)
+      · exact fun h => (by decide : a ≠ b) (congrArg Subtype.val h)
     have := Finset.card_le_card hs
     omega
   rw [Set.ncard_union_eq hdisj hfa hfb]
@@ -192,7 +186,6 @@ theorem quotient_line (hg : genus k E = 3) {G : Subgroup (E ≃ₐ[k] E)} [Finit
     (hG : Nat.card G = 24)
     (h3 : {ν : curvePoints k E | Nat.card (stabilizer G ν) = 3}.ncard = 8) {g' : ℕ}
     (hq : IsQuotientGenus k G (genus k E) g') : g' = 0 := by
-  classical
   obtain ⟨T, hT, hRH⟩ := hq.hurwitz
   have hfin : {ν : curvePoints k E | Nat.card (stabilizer G ν) = 3}.Finite :=
     Set.finite_of_ncard_ne_zero (by omega)

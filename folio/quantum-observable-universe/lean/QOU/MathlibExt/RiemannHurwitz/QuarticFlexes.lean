@@ -76,7 +76,6 @@ theorem ncard_le (hg : genus k E = 3) :
     0 < (weierstrassSet k E (genus k E)).ncard ∧ (weierstrassSet k E (genus k E)).ncard ≤ 24 ∧
       ∀ p : Place (chart₁ k E) (chart₂ k E), 2 ≤ weierstrassWeight k E p →
         (weierstrassSet k E (genus k E)).ncard < 24 := by
-  classical
   obtain ⟨Δ, hΔ, hd⟩ := weierstrassWeight_sum (k := k) (F := E)
   rw [hg] at hd
   norm_num at hd

@@ -385,7 +385,6 @@ theorem weierstrass_orbit (hg : genus k E = 3) (h : IsQuartic k t x y) (ht0 : t 
     (ht3 : t ≠ 3) : (weierstrassSet k E 3).ncard = 24 ∧
       ∀ ν ∈ weierstrassSet k E 3, ∀ ν' ∈ weierstrassSet k E 3,
         ∃ σ : E ≃ₐ[k] E, ν' = fun f => ν (σ f) := by
-  classical
   have hN := ncard_le (k := k) (E := E) hg
   rw [hg] at hN
   have hfin : (weierstrassSet k E 3).Finite := Set.finite_of_ncard_pos hN.1
