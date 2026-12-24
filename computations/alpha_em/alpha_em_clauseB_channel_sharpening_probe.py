@@ -84,7 +84,8 @@ def main():
     wp0, wm0 = float(wp.subs(q, q0)), float(wm.subs(q, q0))
     f2 = (pf == 0 and sp.simplify(wp + wm - 1) == 0
           and all(not sym.is_real for sym in eq_half)
-          and abs(wp0 - 5.309) < 0.01 and abs(wm0 + 4.309) < 0.01)
+          and abs(wp0 - sp.Rational(5309, 1000)) < 0.01
+          and abs(wm0 + sp.Rational(4309, 1000)) < 0.01)
     check("half_is_not_a_channel_weight", f2,
           f"partial fractions: w+ = q^2/(q^2-1), w- = -1/(q^2-1) (sum 1, exact); "
           f"(w+,w-) = (1/2,1/2) iff q^2 = -1 (roots {eq_half}, never real); at q0: "

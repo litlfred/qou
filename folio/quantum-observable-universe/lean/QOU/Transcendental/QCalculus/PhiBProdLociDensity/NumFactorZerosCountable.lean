@@ -1,6 +1,7 @@
 import QOU.Transcendental.QCalculus.PhiBProdUniquenessComplete
 import QOU.Transcendental.QCalculus.PhiBProdDivisor
 import QOU.Transcendental.MathlibExt.PeriodicDenseReal
+import QOU.Transcendental.MathlibExt.PeriodicDenseReal.DensePrimaryPoleCompl
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!

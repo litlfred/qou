@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy+rust",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:49:46.634876+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "computedAt": "2026-12-22T22:21:14.280836+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "q0_pin_roundtrip",
@@ -36,11 +36,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 24,
   "computation": "deuteron-from-scratch-ledger",
   "scriptFile": "deuteron_from_scratch_ledger.py",
   "scriptHash": "0b637ff3fb39",
-  "scriptCommitSha": "6598149a2521c791000541fa96a3fa5773b71ef1",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -49,14 +49,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -214,9 +214,9 @@
         "error_source": "link-volume route: error is the Kashaev linearization (tr ~ exp(Vol)) + the ρ-scale rule not yet derived for A>2"
       },
       "R4_diag_Qbeta_dtr": {
-        "B_MeV": "0.11503952891212266302",
-        "err_rel_pct": "-94.828675859944169653174230955876844568684249797568",
-        "ratio_AME_over_pred": "19.337407072479580801607300866630552804583322961598",
+        "B_MeV": "0.11503955096912436009",
+        "err_rel_pct": "-94.828674868424937855924485525769646455737390740001",
+        "ratio_AME_over_pred": "19.337403364839755878068804782764877538843429838697",
         "tier": "DIAGNOSTIC (Q_β scale, self-labeled wrong-scale)",
         "error_source": "scale mismatch: Q_β = ℏ/P_skew^β vs the E₀ family; the residual B_AME/B_pred IS the Δ_λ(D) object probed symbolically (P1)"
       },
@@ -265,10 +265,10 @@
             "error_from_binding_MeV": "-0.024254597901309064762950472072885969683365709651"
           },
           "R4_diag_Qbeta_dtr": {
-            "m_D_MeV": "1877.7229429900089737",
-            "err_m_D_ppm": "1124.9645059412690675914149593100641851331079430552",
+            "m_D_MeV": "1877.722942967951972",
+            "err_m_D_ppm": "1124.9644941813791842011772328242249903158352084846",
             "error_from_nucleon_masses_MeV": "0.00047114892109633592736669959423145651504820035643838",
-            "error_from_binding_MeV": "2.1095266710878773369751711689543731979014856057203"
+            "error_from_binding_MeV": "2.109526649030875639913900802530163844913831955164"
           },
           "R5_rotational_mu0": {
             "m_D_MeV": "1875.8183995757890049",
@@ -312,10 +312,10 @@
             "error_from_binding_MeV": "-0.024254597901309064762950472072885969683365709651"
           },
           "R4_diag_Qbeta_dtr": {
-            "m_D_MeV": "1877.7224853755477976",
-            "err_m_D_ppm": "1124.7205246537673078773560406321922200722926055232",
+            "m_D_MeV": "1877.7224853534907959",
+            "err_m_D_ppm": "1124.7205128938774244871183141463530252550198709526",
             "error_from_nucleon_masses_MeV": "0.000013534459920268697398293229312513794395241026850863",
-            "error_from_binding_MeV": "2.1095266710878773369751711689543731979014856057203"
+            "error_from_binding_MeV": "2.109526649030875639913900802530163844913831955164"
           },
           "R5_rotational_mu0": {
             "m_D_MeV": "1875.8179419613278288",

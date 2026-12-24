@@ -1,8 +1,8 @@
 {
   "engine": "python-exact+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:49:37.054139+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:42:30.232670+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "covariance_epic_A2_hook_frullani_reduction",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 36,
   "computation": "wlambda-covariance-epic-A2-hook-reduction",
   "scriptFile": "wlambda_covariance_epic_A2_hook_reduction.py",
-  "scriptHash": "8672949cbfd0",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "d53d8d0c111b",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -51,5 +49,7 @@
     "frullani_verified_nmax": 10,
     "reduced_target": "Cov_Planch(H_s, omega3) <= 0 for all s>0, H_s = sum_box e^{-s h}",
     "reduced_target_verified_nmax": 13
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Plancherel hook-moment reduction of log-covariance on S_n partitions; no q0 dependence"
 }

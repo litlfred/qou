@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "aea5b67467d5484df260d7d39c29d3613c926b68",
+          "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -101,9 +101,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-18",
-              "ref": "aea5b67467d5484df260d7d39c29d3613c926b68",
-              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus) and at 18:35Z wrote \"merge all green and ready\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMEteeavqr8U2EHdzn38x6X6): merge the ready harness PRs, then repin qou to the new heads."
+              "on": "2026-12-23",
+              "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
+              "evidence": "science PRs 360, 362 to 366, 368 and 369 were merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PR 354 was merged on the card litlfred answered there with \"Merge all three in order\" at 14:22Z, PR 356 on the one at 15:56Z. Earlier commits up to 25ca06a3ec8f are merges litlfred approved there the same day: PR 342 (09:10Z), 344, 346 and 348 (12:15Z, 12:28Z, 12:46Z), 350 (12:51Z) and 352 (13:52Z)."
             }
           }
         }
@@ -114,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "b89835a03542cf66c2974b729dc0f24be0fb8bd4",
+          "ref": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -135,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-20",
-              "ref": "b89835a03542cf66c2974b729dc0f24be0fb8bd4",
-              "evidence": "litlfred tapped \"Yes, re-pin core to b89835a\" at 2026-12-20 15:41Z on the decision card \"Approve re-pinning qou to folio-assistant-core b89835a, recording your consent?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgGvgRyX1ocGYe6gitpHFiKF) in the QOU project thread \"Catch unresolved value tokens in rendering\": re-pin qou to folio-assistant-core b89835a (core PR 1000, the site stale-proof fix)."
+              "on": "2026-12-23",
+              "ref": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8",
+              "evidence": "core PRs 1017, 1019, 1020, 1021 and 1022 were merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PRs 1009 and 1011 were merged on the card litlfred answered there with \"Merge all three in order\" at 14:22Z, PR 1013 on the one at 15:56Z, and earlier commits up to 27ec9d94f42e (PRs 1003, 1005, 1007) were approved with \"Yes, move core too\" at 13:57Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgYKEXTXwjsRvfqMSWtb7r5V)."
             }
           }
         }
@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
+          "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-21",
-              "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
-              "evidence": "litlfred 2026-12-21 00:59Z in the QOU project thread \"Slim previews\" (qou-uipv) tapped \"Yes, re-pin qou\" on the card \"Re-pin qou to cat-harness-tools e3480bc to get the file list?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6udmyyPpgPWFcs6SEnJt1P): re-pin to cat-harness-tools PR 2709 (preview share breakdown logging)."
+              "on": "2026-12-23",
+              "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
+              "evidence": "cat-harness-tools PR 2647 was merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PR 2732 was merged on the card litlfred answered with \"Merge all three in order\" at 15:56Z. Earlier commits up to 92c89553a760 (PRs 2724, 2726, 2728 and 2730) are merges litlfred approved there the same day at 11:57Z, 12:28Z, 12:46Z and 12:51Z."
             }
           }
         }

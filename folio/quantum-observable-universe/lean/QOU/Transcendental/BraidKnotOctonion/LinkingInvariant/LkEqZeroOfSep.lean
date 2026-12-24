@@ -50,7 +50,8 @@ theorem lk_eq_zero_of_sep (h : Disjoint P.carrier Q.carrier) (hP : ∀ i, P.v i 
     show 1 / 2 < y 2
     linarith
   rw [hs t ht nε, lkConeV_eq]
-  refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun i _ => iota_eq_zero_of_disjoint ?_
+  refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun i _ =>
+    iota_eq_zero_of_disjoint (fun _ hx => hx.ne'.isUnit) ?_
   have hseg : segment ℝ (t (some (.inr j))) (t (some (.inr (Q.next j)))) ⊆ {w : E3 | 1 / 2 < w 2} :=
     (convex_halfSpace_gt lin _).segment_subset (hi _ _ (nt.2 j) (hQ j))
       (hi _ _ (nt.2 _) (hQ _))

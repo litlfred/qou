@@ -1487,9 +1487,9 @@ def main() -> int:
     table_34a_specs = [
         ("3H", "3H -> 3He (1/2+ -> 1/2+ mirror)", 1, 2, False, Fraction(1, 1), one + three * (g_a_zero ** 2), q_3h_exp_gs, q_3h_exp_gs, zero, mp.mpf("3.8878e8"), one),
         ("14C", "14C -> 14N (0+ -> 1+ p-shell GT)", 6, 8, False, Fraction(1, 1), (g_a_zero ** 2) * (p_coll ** 3), q_14c_exp_gs, q_14c_exp_gs, zero, mp.mpf("1.7987832e11"), one),
-        ("60Co", "60Co -> 60Ni** (5+ -> 4+ GT)", 27, 33, False, Fraction(1, 32), (g_a_zero ** 2) * (one / mp.mpf(32)) * p_coll, q_60co_exp_gs, q_60co_exp_br, q_60co_exp_gs - q_60co_exp_br, mp.mpf("1.6635273e8"), mp.mpf("0.9988")),
+        ("60Co", "60Co -> 60Ni** (5+ -> 4+ GT)", 27, 33, False, Fraction(1, 48), (g_a_zero ** 2) * (one / mp.mpf(48)) * p_coll, q_60co_exp_gs, q_60co_exp_br, q_60co_exp_gs - q_60co_exp_br, mp.mpf("1.6635273e8"), mp.mpf("0.9988")),
         ("90Sr", "90Sr -> 90Y (0+ -> 2- unique 1u)", 38, 52, True, Fraction(1, 12), (g_a_zero ** 2) * (one / mp.mpf(12)), q_90sr_exp_gs, q_90sr_exp_gs, zero, mp.mpf("9.085e8"), one),
-        ("137Cs", "137Cs -> 137Ba* (7/2+ -> 11/2- unique 1u, 94.7%)", 55, 82, True, Fraction(1, 48), (g_a_zero ** 2) * (one / mp.mpf(48)), q_137cs_exp_gs, q_137cs_exp_1u, e_star_137ba_mev, mp.mpf("9.490e8"), mp.mpf("0.9470")),
+        ("137Cs", "137Cs -> 137Ba* (7/2+ -> 11/2- unique 1u, 94.7%)", 55, 82, True, Fraction(1, 96), (g_a_zero ** 2) * (one / mp.mpf(96)), q_137cs_exp_gs, q_137cs_exp_1u, e_star_137ba_mev, mp.mpf("9.490e8"), mp.mpf("0.9470")),
         ("210Bi", "210Bi -> 210Po (1- -> 0+ non-unique 1st-forb. RaE)", 83, 127, False, Fraction(1, 100), (g_a_zero ** 2) * (one / mp.mpf(100)) * p_coll, q_210bi_exp_gs, q_210bi_exp_gs, zero, mp.mpf("4.330368e5"), one),
     ]
 

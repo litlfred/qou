@@ -2,13 +2,14 @@
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composite_beta_error_split"))
+import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path; qou-pa02)
 import mpmath as mp
 import qou_substrate.precision as _P
-setattr(mp.mp, "dps", _P.COMPUTE_DPS)
+_P.set_compute_dps()
 import composite_beta_error_split_probe as P
 import codata_constants as CC
 from q_parameter import q_at
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
 summ = json.load(open(os.path.join(COMPD, "mass-table-comprehensive.witness.json")))["data"]["summary"]
@@ -53,4 +54,4 @@ out["best_with_corpus_amplitude"] = bc; out["SH5_ratio"] = mp.nstr(ratio, 4); ou
 out["a_kin_MeV"] = mp.nstr(a_kin, 8); out["kappa"] = mp.nstr(kap, 8)
 print(json.dumps(out, indent=1))
 atomic_write_json(os.path.join(HERE, "beta-asymmetry-shape.witness.json"),
-    dict(description="Diagnostic: shape of the beta Q error against asymmetry; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out))
+    q0_stamped(dict(description="Diagnostic: shape of the beta Q error against asymmetry; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "proton"))

@@ -202,7 +202,10 @@ def main() -> int:
         source="No order≤2 deg≤2 holonomic recurrence on the available c_k. "
                "Expected False (and not decisive — free rungs unreliable).",
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "D-finite holonomic recurrence test on exact rational c_1..c_10 sequence; no q0 dependence",
+    })
     print(f"  Witness: {out.name}")
     return 1 if inconclusive else 0
 

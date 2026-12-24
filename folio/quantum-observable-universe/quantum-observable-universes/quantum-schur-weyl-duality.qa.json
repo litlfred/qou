@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6e65836d8b85",
+          "ts": "c65f33b19c1e",
+          "lean": "2af775a85929",
+          "lean_statement": "99625149385d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:26:38.954Z",
+        "reviewed_sha": "c6d3c193ccc39eddccdfc47215048886a5d32805",
+        "evidence": "Read statement against quantum_schur_weyl_duality clause by clause: commutants (1), decomposition equivariant for both actions (2), M_lambda = 0 iff more than N rows (3), simple and pairwise non-isomorphic (4). Lean is for n = m+1 >= 1 over any field, the text over C; n = 0 is the scalars. The label lambda of V_lambda is the separate theorem mult_highestWeight (characteristic 0), cited in the block. Reviewed by the agent that wrote the proof."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:26:38.954Z"
+}

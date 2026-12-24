@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Lusztig canonical basis at $q = 1$ — decategorification of Kashiwara crystal via Kazhdan–Lusztig polynomials",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-reverse-limit-q-to-infinity",
+    "papers/quantum-observable-universe/blocks/prop-reverse-crystal-bar-image",
     "papers/quantum-observable-universe/blocks/conj-kazhdan-lusztig-classical-limit"
   ],
   "cites": [

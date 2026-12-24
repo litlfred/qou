@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-10-13T14:20:17.362414+00:00",
-  "commitSha": "d3fc1984798d417519e0e0a4d07c80a6e62169b6",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T13:37:43.858255+00:00",
+  "commitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
   "assertions": [
     {
       "name": "tr_one_equals_one_under_wenzl",
@@ -42,26 +42,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 164,
   "computation": "magnus-omega2-markov-stabilisation",
   "scriptFile": "magnus_omega2_markov_stabilisation_probe.py",
-  "scriptHash": "4a6b8a43f61b",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "2cc2aebf7eff",
+  "scriptCommitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 140,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 80,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -88,7 +86,7 @@
         "tr_one_plancherel": "26.3135102450764009208111742206796448712731818100937200471686",
         "raw_trace_wenzl": "0.891276847195360662944917394473792031918244704566177683896836",
         "raw_trace_plancherel": "-0.447232086331978973118629707123585249272188669463374753939695",
-        "raw_markov_residual_rel_wenzl": "7.36070493353452152854323677949632737375261772287445571210736e-141",
+        "raw_markov_residual_rel_wenzl": "5.88856394682761722283458942359706189900209417829956456968589e-141",
         "raw_markov_residual_rel_plancherel": "1.05638191028328323356532056219179939708536287535750214440441",
         "z_implied_wenzl": "0.612688037146465251595829863945899248026308391545087014074774",
         "z_implied_plancherel": "-10.8667484671607898256290118347532828173776131068400771731528",
@@ -117,7 +115,7 @@
         "z_implied_plancherel": "0.178780919120280013540099821930557973998473113057001715318402",
         "P_wenzl": "-5.09951859853097667654943449916074035368512142278644947258505",
         "P_wenzl_predicted": "-5.09951859853097667654943449916074035368512142278644947258505",
-        "P_wenzl_residual_rel": "6.17510136413505707236874347282794107895056752694325153779847e-141",
+        "P_wenzl_residual_rel": "8.23346848551340942982499129710392143860075670259100205039796e-141",
         "P_plancherel": "1.76675440482535806861430943415878811656936759966559060523761",
         "P_plancherel_predicted": "0.889069208480343197106386957109377641306219579204738102315741",
         "P_plancherel_residual_rel": "0.496778269774158671483104734811417087930767431250848252667517",

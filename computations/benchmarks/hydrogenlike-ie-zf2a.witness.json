@@ -111,5 +111,12 @@
   "O2_all_pass": true,
   "O3_signs_positive": true,
   "O3_increasing": true,
-  "O3_pass": true
+  "O3_pass": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T10:13:13.789388+00:00",
+  "scriptFile": "hydrogenlike_ie_zf2a.py",
+  "scriptHash": "1bcf235467fd",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
 }

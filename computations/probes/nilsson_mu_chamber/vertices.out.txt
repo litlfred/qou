@@ -1,0 +1,9 @@
+vertex C, D, mu = D/C
+41/676 17/676 17/41
+17/274 3/137 6/17
+10/149 3/149 3/10
+29/430 11/430 11/29
+13/176 1/44 4/13
+4/53 1/53 1/4
+mu range over the closed hexagon: 1/4 17/41
+Thomas ray mu = 1/2 inside: False

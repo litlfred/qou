@@ -26,13 +26,14 @@ Sorry-free, no axioms beyond the standard three. Beans `qou-ph1k`, `qou-gkco`.
 
 Archimedean step: T1 `cLiTwoExt_reflection` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 
-Archimedean step: T3 `mem_slitPlane_of_mem_reflDomain`. The remaining 4 statement(s) of this file are one per module in the `ComplexDilogReflectionExt/` chain; import `QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.CLiTwoExtReflection` for all of them.
+The domain `reflDomain` and its membership and star-convexity lemmas are algebraic and live in `QOU.Core.ComplexDilogDomains`. The 4 archimedean statements of this file are one per module in the `ComplexDilogReflectionExt/` chain; import `QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.CLiTwoExtReflection` for all of them.
 
 -/
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
 import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique.EqOnOfAnalyticOnNhdOfEventuallyEq
 import QOU.Transcendental.QCalculus.ComplexRogersDilog.BranchIm
+import QOU.Core.ComplexDilogDomains
 
 namespace QOU.Archimedean
 open _root_.ConstantOffOnePoint _root_.DilogReflection
@@ -41,111 +42,7 @@ open _root_.ConstantOffOnePoint _root_.DilogReflection
 open Complex QOU.MathlibExt Set
 
 
-/-- The domain of the principal-branch reflection identity: `ℂ` minus both
-real rays `(−∞,0]` and `[1,∞)`. -/
-def reflDomain : Set ℂ := {z : ℂ | z.im ≠ 0 ∨ (0 < z.re ∧ z.re < 1)}
-
-theorem mem_slitPlane_of_mem_reflDomain {z : ℂ} (hz : z ∈ reflDomain) :
-    z ∈ slitPlane := by
-  rw [mem_slitPlane_iff]
-  rcases hz with h | h
-  · exact Or.inr h
-  · exact Or.inl h.1
-
-theorem one_sub_mem_slitPlane_of_mem_reflDomain {z : ℂ} (hz : z ∈ reflDomain) :
-    1 - z ∈ slitPlane := by
-  rw [mem_slitPlane_iff]
-  rcases hz with h | h
-  · refine Or.inr ?_
-    simpa using h
-  · refine Or.inl ?_
-    simp only [sub_re, one_re]
-    linarith [h.2]
-
-
-/-- `reflDomain = slitPlane ∩ (1 − ·)⁻¹' slitPlane`. -/
-theorem reflDomain_eq :
-    reflDomain = slitPlane ∩ (fun z : ℂ => 1 - z) ⁻¹' slitPlane := by
-  ext z
-  refine ⟨fun hz => ⟨mem_slitPlane_of_mem_reflDomain hz,
-    one_sub_mem_slitPlane_of_mem_reflDomain hz⟩, ?_⟩
-  rintro ⟨h1, h2⟩
-  rw [mem_slitPlane_iff] at h1
-  rw [mem_preimage, mem_slitPlane_iff] at h2
-  simp only [sub_re, one_re, sub_im, one_im, zero_sub, ne_eq, neg_eq_zero] at h2
-  rcases h1 with h1 | h1
-  · rcases h2 with h2 | h2
-    · exact Or.inr ⟨h1, by linarith⟩
-    · exact Or.inl h2
-  · exact Or.inl h1
-
-
-theorem mem_notCut_of_mem_reflDomain {z : ℂ} (hz : z ∈ reflDomain) : z ∈ notCut := by
-  rw [notCut_eq_preimage_slitPlane]
-  exact one_sub_mem_slitPlane_of_mem_reflDomain hz
-
-
-theorem one_sub_mem_notCut_of_mem_reflDomain {z : ℂ} (hz : z ∈ reflDomain) :
-    1 - z ∈ notCut := by
-  rw [notCut_eq_preimage_slitPlane]
-  show 1 - (1 - z) ∈ slitPlane
-  rw [sub_sub_cancel]
-  exact mem_slitPlane_of_mem_reflDomain hz
-
-
-/-- **`reflDomain` is the Rogers domain.** Both are `ℂ` with the two real cuts
-`(−∞,0]` and `[1,∞)` removed: `reflDomain_eq` writes this set as
-`slitPlane ∩ (1 − ·)⁻¹' slitPlane`, and `one_sub_mem_slitPlane_iff` identifies the
-second factor with `notCut`. -/
-theorem reflDomain_eq_rogersDomain : reflDomain = rogersDomain := by
-  rw [reflDomain_eq]
-  ext z
-  simp only [Set.mem_inter_iff, Set.mem_preimage, rogersDomain]
-  rw [one_sub_mem_slitPlane_iff]
-
-
-theorem half_mem_reflDomain : (1 / 2 : ℂ) ∈ reflDomain :=
-  Or.inr ⟨by norm_num, by norm_num⟩
-
-
-/-- **`reflDomain` is star-convex about `½`.** A segment from `½` to a non-real
-point is non-real except at `½`; a segment from `½` to a point of `(0,1)` stays
-in `(0,1)`. -/
-theorem starConvex_half_reflDomain : StarConvex ℝ (1 / 2 : ℂ) reflDomain := by
-  intro w hw a b ha hb hab
-  simp only [Complex.real_smul]
-  have him' : ((a : ℂ) * (1 / 2) + (b : ℂ) * w).im = b * w.im := by simp
-  have hre' : ((a : ℂ) * (1 / 2) + (b : ℂ) * w).re = a * (1 / 2) + b * w.re := by simp
-  rcases hw with him | hre
-  · rcases eq_or_lt_of_le hb with hb0 | hbpos
-    · refine Or.inr ?_
-      rw [hre', ← hb0]
-      have ha1 : a = 1 := by linarith
-      rw [ha1]
-      constructor <;> norm_num
-    · refine Or.inl ?_
-      rw [him']
-      exact mul_ne_zero (ne_of_gt hbpos) him
-  · refine Or.inr ?_
-    rw [hre']
-    obtain ⟨h0, h1⟩ := hre
-    have hbw : b * w.re ≤ b := by nlinarith
-    have hbw0 : 0 ≤ b * w.re := mul_nonneg hb h0.le
-    rcases eq_or_lt_of_le ha with ha0 | hapos
-    · have hb1 : b = 1 := by linarith
-      rw [← ha0, hb1]
-      constructor <;> linarith
-    · constructor <;> nlinarith
-
-
-theorem isPreconnected_reflDomain : IsPreconnected reflDomain :=
-  (starConvex_half_reflDomain.isPathConnected half_mem_reflDomain).isConnected.isPreconnected
-
-
-/-- Non-vacuity: the domain contains the 5₂ saddle root region — any non-real
-point, e.g. `i`. -/
-theorem I_mem_reflDomain : Complex.I ∈ reflDomain := Or.inl (by simp)
-
-
+/-! `reflDomain`, its membership lemmas and its star-convexity about `½` are in
+`QOU.Core.ComplexDilogDomains`; the analytic steps are the `ComplexDilogReflectionExt/` chain. -/
 
 end QOU.Archimedean

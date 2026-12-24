@@ -14,19 +14,17 @@
   "kind": "remark",
   "title": "Without a Gröbner--Shirshov basis the normal-form words are not a basis",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
+    "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
+    "papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis",
-  "cites": [
-    "references/bokutchenli2011"
-  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
   "tags": [
     "groebner-shirshov",
     "normal-form",
     "hecke-algebra"
   ],
-  "leanRef": "ugb:UGB.GrobnerShirshov.not_normalFormBasis_of_not_gs",
+  "leanRef": "qou:QOU.GrobnerShirshov.HeckeCommRing.defining_not_linearIndependent",
   "text": "gs-composition-diamond-converse.md",
   "provenance": "authored"
 }

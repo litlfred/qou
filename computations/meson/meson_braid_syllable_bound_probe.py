@@ -265,7 +265,10 @@ def main() -> None:
         computed=1 if all(r["s_max"] >= r["s_min"] for r in rows) else 0,
         expected=1, tolerance=0, unit="boolean",
         source="Every target admits a non-empty, finite syllable window.")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure braid-group syllable-length lower bound on meson candidate words; no q0 dependence",
+    })
 
     print(f"v8 = {mp.nstr(V8, 12)}   2*v8 = {mp.nstr(2*V8, 12)} "
           f"(corpus Borromean 7.32772475342)\n")

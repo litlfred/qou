@@ -6,13 +6,13 @@ export default proposition({
   title: "Wedderburn-Artin decomposition of $H_3(q)$",
   uses: ["rem:calibration-inputs"],
   cites: ["geckpfeiffer2000"],
-  provedIn: {
-    cite: "geckpfeiffer2000",
-    locator:
-      "Ch. 7–8 (Tits's deformation theorem and Wedderburn–Artin decomposition H_n(q) ≅ ⊕_{λ⊢n} M_{f^λ}(K) of split semisimple Iwahori–Hecke algebras, specialised to n = 3: K ⊕ M_2(K) ⊕ K of dimension 1² + 2² + 1² = 6 with dim Z(H_3(q)) = 3)",
-  },
   proofs: ["prf:three-parameters-wedderburn"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Proved instead of cited (`qou-cw7h`): the narrative proof is self-contained and `three_parameters_wedderburn_ring` has the full decomposition with the action of the generators, over any commutative ring where $q$ and $(q^2+1)(q^4+q^2+1)$ are units. Geck–Pfeiffer stays in the references.",
+    },
     {
       kind: "note",
       date: "2026-12-15",

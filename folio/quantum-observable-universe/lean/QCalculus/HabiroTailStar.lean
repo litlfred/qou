@@ -34,7 +34,7 @@ theorem for all n.
 ## Base ring (§7c)
 
 No archimedean construct appears anywhere: the whole file is pre-wall.
-It is split at the weakest typeclass each part actually needs, following
+It is stated at the weakest typeclass each part actually needs, following
 the convention already used by `QOU.QBeta.QCasoratianBarParity` and
 `QOU.QBeta.LevelMapValuation` in this same directory:
 
@@ -45,13 +45,9 @@ the convention already used by `QOU.QBeta.QCasoratianBarParity` and
   (the R[h] pattern) rather than as a field division — so the identities
   hold verbatim over `ℤ[q, q⁻¹]`, which is where these coefficients
   actually live. This is the mathematical heart of (★).
-* **`section FieldCompat` — `Field R`, `a ≠ 0`.** Only `masbaumC` and
-  `star` sit here, and only because the Masbaum coefficient carries
-  **negative integer powers** `a ^ (z : ℤ)` of a ring element, which need
-  a `GroupWithZero`/`Field` (or `a : Rˣ`) to be `zpow`. The two literal
-  `q⁻¹` bar-inversion lemmas are re-derived here from the division-free
-  ones for downstream convenience (`HabiroTailCorollaries`,
-  `LevelMapValuation` consume these signatures unchanged).
+* **`section Units` — generic `CommRing R`, `a : Rˣ`.** `masbaumC` and
+  `star` sit here, because the Masbaum coefficient carries negative
+  integer powers of `a`: they are taken in the unit group of `R`.
 -/
 import Mathlib.Tactic
 
@@ -175,7 +171,7 @@ lemma gaussBinom_succ_succ' (q : R) : ∀ n k : ℕ,
 `[n,k]_q = q^{k(n−k)}·[n,k]_{qi}`, unconditional (both sides vanish for
 `k > n`). This is the lemma that collapses the quadratic exponents of the
 Masbaum transform, and it needs no field — only the unit witness, so it
-holds verbatim over `ℤ[q, q⁻¹]`. The literal `q⁻¹` form is
+holds verbatim over `ℤ[q, q⁻¹]`. The form for a unit is
 `gaussBinom_inv` below. -/
 lemma gaussBinom_inv' (q qi : R) (hq : q * qi = 1) : ∀ n k : ℕ,
     gaussBinom q n k = q ^ (k * (n - k)) * gaussBinom qi n k := by
@@ -225,7 +221,7 @@ def qPoch (q : R) (n : ℕ) : R := ∏ j ∈ range n, (1 - q ^ (j + 1))
 /-- **Bar-inversion of the squared Pochhammer**, division-free:
 `(q;q)_n² = q^{n(n+1)}·(qi;qi)_n²` whenever `q * qi = 1`. (The unsquared
 form carries a `(−1)ⁿ` and the half-exponent `n(n+1)/2`; squaring clears
-both, and the square is what (★) needs.) The literal `q⁻¹` form is
+both, and the square is what (★) needs.) The form for a unit is
 `qPoch_sq_inv` below. -/
 lemma qPoch_sq_inv' (q qi : R) (hq : q * qi = 1) : ∀ n : ℕ,
     qPoch q n ^ 2 = q ^ (n * (n + 1)) * qPoch qi n ^ 2 := by
@@ -249,76 +245,73 @@ lemma qPoch_sq_inv' (q qi : R) (hq : q * qi = 1) : ∀ n : ℕ,
 
 end BaseRing
 
-section FieldCompat
+section Units
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Literal-`q⁻¹` form of `gaussBinom_inv'`, for `q ≠ 0` in a field. The
-mathematical content is the division-free lemma; this is the shape the
-Masbaum transform and the downstream corollaries consume. -/
-lemma gaussBinom_inv (q : R) (hq : q ≠ 0) : ∀ n k : ℕ,
-    gaussBinom q n k = q ^ (k * (n - k)) * gaussBinom q⁻¹ n k :=
-  gaussBinom_inv' q q⁻¹ (mul_inv_cancel₀ hq)
+/-- `gaussBinom_inv'` for a unit `q`. The mathematical content is the division-free lemma;
+this is the shape the Masbaum transform and the corollaries consume. -/
+lemma gaussBinom_inv (q : Rˣ) (n k : ℕ) :
+    gaussBinom (q : R) n k = (q : R) ^ (k * (n - k)) * gaussBinom (↑q⁻¹ : R) n k :=
+  gaussBinom_inv' _ _ q.mul_inv n k
 
-/-- Literal-`q⁻¹` form of `qPoch_sq_inv'`, for `q ≠ 0` in a field. -/
-lemma qPoch_sq_inv (q : R) (hq : q ≠ 0) : ∀ n : ℕ,
-    qPoch q n ^ 2 = q ^ (n * (n + 1)) * qPoch q⁻¹ n ^ 2 :=
-  qPoch_sq_inv' q q⁻¹ (mul_inv_cancel₀ hq)
+/-- `qPoch_sq_inv'` for a unit `q`. -/
+lemma qPoch_sq_inv (q : Rˣ) (n : ℕ) :
+    qPoch (q : R) n ^ 2 = (q : R) ^ (n * (n + 1)) * qPoch (↑q⁻¹ : R) n ^ 2 :=
+  qPoch_sq_inv' _ _ q.mul_inv n
 
 /-- The exact Masbaum coefficient `C_{5₂,n}(a)` (integer Laurent in `a`;
 DOI 10.2140/agt.2003.3.537), transcribed from the merged compute:
 `C_n(a) = (−1)ⁿ Σ_k a^{3n²+5n+k²−2k−3nk} · a^{−k(n−k)}·[n,k]_{a²}` —
-stated with ℤ-exponents via `zpow`. -/
-noncomputable def masbaumC (a : R) (n : ℕ) : R :=
+stated with ℤ-exponents in the unit group of `R`. -/
+def masbaumC (a : Rˣ) (n : ℕ) : R :=
   (-1) ^ n * ∑ k ∈ range (n + 1),
-    a ^ ((3 * n ^ 2 + 5 * n + k ^ 2 : ℤ) - 2 * k - 3 * n * k - k * (n - k))
-      * gaussBinom (a ^ 2) n k
+    ((a ^ ((3 * n ^ 2 + 5 * n + k ^ 2 : ℤ) - 2 * k - 3 * n * k - k * (n - k)) : Rˣ) : R)
+      * gaussBinom ((a : R) ^ 2) n k
 
 /-- **The (★) identity** at every order `n` (stated; machine-exactly
 verified for n ≤ 32 as integer-Laurent dict equality, and numerically
 to 1e-497 for n ≤ 64). -/
-theorem star (a : R) (ha : a ≠ 0) (n : ℕ) :
-    masbaumC a n * qPoch (a ^ 2) n ^ 2 * a ^ (-(5 * (n : ℤ) ^ 2 + 7 * n))
-      = (-1) ^ n * qPoch (a ^ 2)⁻¹ n ^ 2
+theorem star (a : Rˣ) (n : ℕ) :
+    masbaumC a n * qPoch ((a : R) ^ 2) n ^ 2 * ((a ^ (-(5 * (n : ℤ) ^ 2 + 7 * n)) : Rˣ) : R)
+      = (-1) ^ n * qPoch (((a ^ 2)⁻¹ : Rˣ) : R) n ^ 2
           * ∑ k ∈ range (n + 1),
-              ((a ^ 2)⁻¹) ^ (k * (n + 1)) * gaussBinom (a ^ 2)⁻¹ n k := by
-  have ha2 : (a ^ 2 : R) ≠ 0 := pow_ne_zero _ ha
-  -- `(a²)^m` and `((a²)⁻¹)^m` as `zpow`s of `a`
-  have hpos : ∀ m : ℕ, ((a ^ 2 : R)) ^ m = a ^ (2 * (m : ℤ)) := by
+              (((a ^ 2)⁻¹ : Rˣ) : R) ^ (k * (n + 1)) * gaussBinom (((a ^ 2)⁻¹ : Rˣ) : R) n k := by
+  have hpos : ∀ m : ℕ, ((a : R) ^ 2) ^ m = ((a ^ (2 * (m : ℤ)) : Rˣ) : R) := by
     intro m
-    rw [show (2 * (m : ℤ)) = ((2 * m : ℕ) : ℤ) by push_cast; ring,
-        zpow_natCast, pow_mul]
-  have hinv : ∀ m : ℕ, ((a ^ 2 : R)⁻¹) ^ m = a ^ (-(2 * (m : ℤ))) := by
+    rw [show (2 * (m : ℤ)) = ((2 * m : ℕ) : ℤ) by push_cast; ring, zpow_natCast,
+      Units.val_pow_eq_pow_val, pow_mul]
+  have hinv : ∀ m : ℕ, (((a ^ 2)⁻¹ : Rˣ) : R) ^ m = ((a ^ (-(2 * (m : ℤ))) : Rˣ) : R) := by
     intro m
-    rw [inv_pow, hpos m, ← zpow_neg]
-  -- exponent-collecting shapes (the base is nonzero, so `zpow` adds)
-  have e1 : ∀ (x y z : ℤ) (g : R),
-      a ^ x * (a ^ y * g) * a ^ z = a ^ (x + y + z) * g := by
-    intro x y z g
-    rw [zpow_add₀ ha, zpow_add₀ ha]
-    ring
-  have e2 : ∀ (x y : ℤ) (g : R), a ^ x * (a ^ y * g) = a ^ (x + y) * g := by
+    rw [← Units.val_pow_eq_pow_val, inv_pow, ← pow_mul, zpow_neg,
+      show (2 * (m : ℤ)) = ((2 * m : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
+  have e2 : ∀ (x y : ℤ) (g : R), ((a ^ x : Rˣ) : R) * (((a ^ y : Rˣ) : R) * g)
+      = ((a ^ (x + y) : Rˣ) : R) * g := by
     intro x y g
-    rw [zpow_add₀ ha]
+    rw [zpow_add, Units.val_mul]
     ring
-  -- the Pochhammer prefactor, inverted
-  have hP := qPoch_sq_inv (a ^ 2) ha2 n
-  -- the prefactor cancellation `(a²)^{n(n+1)} · a^{−2n(n+1)} = 1`
-  have hcancel : (a ^ 2 : R) ^ (n * (n + 1))
-      * a ^ (-(2 * ((n : ℤ) * ((n : ℤ) + 1)))) = 1 := by
-    rw [hpos (n * (n + 1)), ← zpow_add₀ ha]
+  have e1 : ∀ (x y z : ℤ) (g : R),
+      ((a ^ x : Rˣ) : R) * (((a ^ y : Rˣ) : R) * g) * ((a ^ z : Rˣ) : R)
+        = ((a ^ (x + y + z) : Rˣ) : R) * g := by
+    intro x y z g
+    rw [zpow_add, zpow_add, Units.val_mul, Units.val_mul]
+    ring
+  have hP := qPoch_sq_inv (a ^ 2) n
+  have hB := gaussBinom_inv (a ^ 2) n
+  rw [Units.val_pow_eq_pow_val] at hP
+  simp only [Units.val_pow_eq_pow_val] at hB
+  have hcancel : ((a : R) ^ 2) ^ (n * (n + 1))
+      * ((a ^ (-(2 * ((n : ℤ) * ((n : ℤ) + 1)))) : Rˣ) : R) = 1 := by
+    rw [hpos (n * (n + 1)), ← Units.val_mul, ← zpow_add]
     have hz : (2 * ((n * (n + 1) : ℕ) : ℤ))
         + (-(2 * ((n : ℤ) * ((n : ℤ) + 1)))) = 0 := by
       push_cast
       ring
-    rw [hz, zpow_zero]
-  -- the sum-level identity: bar-inversion collapses every term, and the
-  -- surviving `a`-exponent is `−2(n+1)(n+k)` — linear in `k` after the
-  -- quadratic parts cancel.
-  have hsum : masbaumC a n * a ^ (-(5 * (n : ℤ) ^ 2 + 7 * n))
-      = (-1) ^ n * (a ^ (-(2 * ((n : ℤ) * ((n : ℤ) + 1))))
+    rw [hz, zpow_zero, Units.val_one]
+  have hsum : masbaumC a n * ((a ^ (-(5 * (n : ℤ) ^ 2 + 7 * n)) : Rˣ) : R)
+      = (-1) ^ n * (((a ^ (-(2 * ((n : ℤ) * ((n : ℤ) + 1)))) : Rˣ) : R)
           * ∑ k ∈ range (n + 1),
-              ((a ^ 2)⁻¹) ^ (k * (n + 1)) * gaussBinom (a ^ 2)⁻¹ n k) := by
+              (((a ^ 2)⁻¹ : Rˣ) : R) ^ (k * (n + 1)) * gaussBinom (((a ^ 2)⁻¹ : Rˣ) : R) n k) := by
     rw [masbaumC, mul_assoc]
     congr 1
     rw [Finset.sum_mul, Finset.mul_sum]
@@ -326,28 +319,24 @@ theorem star (a : R) (ha : a ≠ 0) (n : ℕ) :
     intro k hk
     have hkn : k ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
     have hcast : ((n - k : ℕ) : ℤ) = (n : ℤ) - (k : ℤ) := Nat.cast_sub hkn
-    rw [gaussBinom_inv (a ^ 2) ha2 n k, hpos (k * (n - k)),
-        hinv (k * (n + 1)), e1, e2]
-    congr 1
+    rw [hB k, hpos (k * (n - k)), hinv (k * (n + 1)), e1, e2]
+    congr 3
     push_cast [hcast]
     ring
-  -- Ref: [leitner2026] computations/qbeta-habiro-tail-util.witness.json
-  -- (machine-exact n ≤ 32) + qbeta-5two-gbar-pole-ladder.witness.json
-  -- (1e-497, n ≤ 64) — the compute this proof now discharges.
-  linear_combination (masbaumC a n * a ^ (-(5 * (n : ℤ) ^ 2 + 7 * n))) * hP
-    + ((a ^ 2 : R) ^ (n * (n + 1)) * qPoch (a ^ 2)⁻¹ n ^ 2) * hsum
-    + ((-1 : R) ^ n * qPoch (a ^ 2)⁻¹ n ^ 2
-        * ∑ k ∈ range (n + 1),
-            ((a ^ 2)⁻¹) ^ (k * (n + 1)) * gaussBinom (a ^ 2)⁻¹ n k) * hcancel
+  linear_combination (masbaumC a n * ((a ^ (-(5 * (n : ℤ) ^ 2 + 7 * n)) : Rˣ) : R)) * hP
+    + (((a : R) ^ 2) ^ (n * (n + 1)) * qPoch (((a ^ 2)⁻¹ : Rˣ) : R) n ^ 2) * hsum
+    + ((-1 : R) ^ n * qPoch (((a ^ 2)⁻¹ : Rˣ) : R) n ^ 2
+        * ∑ k ∈ range (n + 1), (((a ^ 2)⁻¹ : Rˣ) : R) ^ (k * (n + 1))
+            * gaussBinom (((a ^ 2)⁻¹ : Rˣ) : R) n k) * hcancel
 
 /-- (★) at `n = 0`: both sides are `1`. -/
-example (a : R) :
-    masbaumC a 0 * qPoch (a ^ 2) 0 ^ 2 * a ^ (-(5 * (0 : ℤ) ^ 2 + 7 * 0))
-      = (-1) ^ 0 * qPoch (a ^ 2)⁻¹ 0 ^ 2
+example (a : Rˣ) :
+    masbaumC a 0 * qPoch ((a : R) ^ 2) 0 ^ 2 * ((a ^ (-(5 * (0 : ℤ) ^ 2 + 7 * 0)) : Rˣ) : R)
+      = (-1) ^ 0 * qPoch (((a ^ 2)⁻¹ : Rˣ) : R) 0 ^ 2
           * ∑ k ∈ range 1,
-              ((a ^ 2)⁻¹) ^ (k * 1) * gaussBinom (a ^ 2)⁻¹ 0 k := by
+              (((a ^ 2)⁻¹ : Rˣ) : R) ^ (k * 1) * gaussBinom (((a ^ 2)⁻¹ : Rˣ) : R) 0 k := by
   simp [masbaumC, qPoch, gaussBinom]
 
-end FieldCompat
+end Units
 
 end QOU.QBeta.HabiroTailStar

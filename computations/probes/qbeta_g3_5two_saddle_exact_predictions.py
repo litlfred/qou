@@ -284,7 +284,10 @@ def main() -> int:
                      tolerance=0.5,
                      source="deformed pole-phase deviation from kinematic "
                             "well above the 4_1 null floor")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 5_2 saddle exact predictions at t = log(q_at(50)), canonical proton anchor",
+    })
     return 0 if ok else 1
 
 

@@ -13,6 +13,9 @@ export default remark({
     "localized-knot",
     "spectral-filter",
   ],
-  uses: ["thm:embeddability-closure"],
+  uses: ["thm:embeddability-closure", "def:localized-knot"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "The former hypothesis, that every knot of genus at most 4 admits a localized knot structure, holds for every knot by the definition; the genus bound is stated as its own condition. Owner card tap 18:02:25Z 2026-12-22, option \"Prove it in the remark\"; bean qou-kz9i." },
+  ],
   cites: ["scharlemann-thompson1989"],
 });

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4a7328c9c4be",
+          "ts": "bc32b21f098f",
+          "lean": "8128a7cfac43",
+          "lean_statement": "974cb7d6f327"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:48:26.437Z",
+        "reviewed_sha": "eedab49d83584cb1d877a63b87e817007d8db149",
+        "evidence": "ribbon_framed_trace_remainder: fullTwist_zpow_scalar is Step 1 (block scalar q^{2 w c(mu)}), twist_remainder is Step 2, the finite sum over shapes is Step 3's single identity; the division by U and regularity at q=1 are the narrative's last paragraph"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:48:26.437Z"
+}

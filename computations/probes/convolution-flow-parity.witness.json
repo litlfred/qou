@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-10-12T20:14:28.932820+00:00",
-  "commitSha": "5eabe589ed10838df6df2590748dfba0ccdb08dc",
+  "computedAt": "2026-12-22T23:35:49.696305+00:00",
+  "commitSha": "d718e8408d9116c01b98a280f481d57e53843976",
   "assertions": [
     {
       "name": "evaluator_reproduces_committed_H6_deuteron_free_characters",
@@ -41,24 +41,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 34,
   "computation": "convolution-flow-parity",
   "scriptFile": "convolution_flow_parity_probe.py",
-  "scriptHash": "de837994d892",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "fd9e0b82b1af",
+  "scriptCommitSha": "d718e8408d9116c01b98a280f481d57e53843976",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "cd378682bfd642d0"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -534,5 +534,6 @@
       "t": "20.0",
       "feasible": true
     }
-  ]
+  ],
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

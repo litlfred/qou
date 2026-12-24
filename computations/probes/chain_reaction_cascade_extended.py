@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import chain_reaction_cascade_probe as P
 import mpmath as mp
 from itertools import product
-mp.mp.dps = P.DPS
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(P.DPS)
 q = mp.mpf(P.Q_50_DIGIT_STR); h = q - 1/q
 C = P.Chars(9, q)
 t0 = time.time()

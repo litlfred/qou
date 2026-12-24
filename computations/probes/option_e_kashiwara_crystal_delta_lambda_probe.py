@@ -226,7 +226,6 @@ def main() -> int:
         "option-e-kashiwara-crystal-delta-lambda-probe",
         engine="sympy+mpmath",
     )
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_audit_only("docs/audits/2026-06-04-option-e-kashiwara-crystal-scope.md")
     w.set_description(
         "Option E (Kashiwara crystal at q→1) for Δ_λ closure — "
@@ -365,6 +364,7 @@ def main() -> int:
         ),
     )
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     out_path = w.save()
     repo_root = COMPUTE_DIR.parent.parent
     try:

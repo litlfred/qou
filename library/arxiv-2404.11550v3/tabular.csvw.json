@@ -1,0 +1,61 @@
+{
+  "$schema": "folio-tabular-csvw/v1",
+  "doc_id": "arxiv-2404.11550v3",
+  "source": {
+    "file": "arxiv-2404.11550v3.pdf",
+    "sha256": "e54620fc3f2b343a00972b63c7d9a2d2265d4ca640ca94e793e5348880ae44b4",
+    "bytes": 670601,
+    "pages": 31,
+    "text_source": "embedded",
+    "extractor": "pymupdf",
+    "mtime": "2026-12-23T22:29:29Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "note": "tables extracted from the PDF pages by pdf-tables.py — drafts, not checked against the page"
+  },
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  },
+  "tables": [
+    {
+      "url": "tables/table-1.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "col-1",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "modular-resurgent-structures",
+            "titles": "Modular resurgent structures",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 26,
+        "columns": 2,
+        "source": "measured"
+      },
+      "fac:label": "Table 1",
+      "fac:pages": [
+        1
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.10",
+        "confidence": null,
+        "id": "tab-p001-001",
+        "at": "2026-12-23"
+      }
+    }
+  ]
+}

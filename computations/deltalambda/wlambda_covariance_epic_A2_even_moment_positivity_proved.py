@@ -202,7 +202,10 @@ def main() -> int:
             source=("M_2,M_4,M_6 exact polynomials (interp-verified) = n(n-1)(n-2)/3 times manifestly "
                     "positive cofactor (1 / 5(3n-8) / 21(3n-8)^2) => M_{2j}>0 for all n>=3, PROVED. "
                     "First proved positivity beyond k<=7 decide. Does not prove A2. No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact even-moment Plancherel covariance positivity on S_n partitions; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

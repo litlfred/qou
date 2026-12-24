@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-24T16:12:31.771831+00:00",
-  "commitSha": "147d2d526433e7e3e1de5ed17c5c137b43b0bf73",
+  "computedAt": "2026-12-24T14:39:27.131165+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "saddle_branch_delta_sqrt_minus3",
@@ -22,24 +22,31 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 2297,
   "computation": "qbeta-g3-formal-gaussian-loops-41gate",
   "scriptFile": "qbeta_g3_formal_gaussian_loops_41gate.py",
-  "scriptHash": "6711caad1706",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "f49b32a64690",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_formal_gaussian_loops_41gate.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_formal_gaussian_loops_41gate.py"
   },
   "description": "W2 part 1: formal-Gaussian higher-loop engine for state-integral saddles, gated EXACTLY on the printed 4_1 loop coefficients (GGM 42) on the delta = sqrt(-3) branch of the printed curve (38), with the Faddeev expansion product-certified and the e^{-hbar/24} normalization derived-then-verified. The well-conditioned algebraic route to the unprinted 5_2 c_2/c_3 that the phi_odd derivation needs.",
   "contentBlock": "conj:im-q-physical-role",
@@ -71,5 +78,7 @@
       ]
     },
     "verdict": "LOOP ENGINE CERTIFIED — the formal-Gaussian higher-loop engine reproduces the printed 4_1 loop coefficients (42) EXACTLY at all three printed orders (c_1 = 11/72sqrt(-3), c_2 = 697/2/(72sqrt(-3))^2, c_3 = 724351/30/(72sqrt(-3))^3; rel devs 3.35e-61, 1.52e-60, 1.64e-59), on the delta = sqrt(-3) saddle branch (xi = e^(i pi/3), the printed curve (38) via xi = -e^w), with the Faddeev expansion product-certified (G0), the subleading vertices B_2(1/2)/2! = -1/24, B_4(1/2)/4! = 7/5760, and the e^(-hbar/24) normalization derived-then-verified on two held-out orders. This is the well-conditioned algebraic route to higher loops the 2c-2 obstruction called for (loop data rational in the saddle per GGM (12)) — no ill-conditioned inversion anywhere. NEXT (W2 part 2): run the engine on the deformed 5_2 potential (231) at the sigma-saddles -> the unprinted exact c_2, c_3, gate the printed 2-loop (238) on the way, then re-extract phi_odd with the extended transseries. No fit; no c_k wired; scope-(a)."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "formal Gaussian higher-loop expansion engine gated on figure-eight 4_1 exact coefficients; no q0 evaluation"
 }

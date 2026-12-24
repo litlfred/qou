@@ -11,7 +11,7 @@ is a **spin-isospin Young-symmetry (Pauli) projection** — i.e. Δ_λ is a
 multiplicity / dimension coming from the Wigner SU(4) = SU(2)_S × SU(2)_I action
 on each nucleon's 4-dim internal space (the corpus already carries this angle:
 `particle-interactions/wigner-su4-from-spin-isospin.md`,
-`mass-theory/schur-weyl-mass-decomposition.ts`). PR #2461 calls it "NOVEL" and
+`mass-archimedean-realisation/schur-weyl-mass-decomposition.ts`). PR #2461 calls it "NOVEL" and
 "untested".
 
 It is **neither novel nor untested** in its decisive instance. The

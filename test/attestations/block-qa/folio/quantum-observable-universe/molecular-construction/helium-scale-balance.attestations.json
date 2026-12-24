@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/molecular-construction/helium-scale-balance",
+    "path": "folio/quantum-observable-universe/molecular-construction/helium-scale-balance"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "802c57a1f5dd",
+          "ts": "d810c8826281",
+          "lean": "4e4fd50510d7",
+          "lean_statement": "83ce64969816"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-lamb-helium",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:58:09.494Z",
+        "reviewed_sha": "98de301f97242d65aebd1608631a7e6d78c4d3ed",
+        "evidence": "helium_scale_balance_statement proves 8J=5, E(s*)<=E(s) for all unit s>0, and 256 E(s*) = -(16Z-5)^2 kappa^2/(2tau), matching items 1-2, with inputs (b),(c) as heliumEnergy/pairMoment/OneSMoments and the olean srcsha matching the sorry-free source.",
+        "notes": "OneSMoments is satisfiable over Q (1/4,1/4,1/16,1/32,3/128); the Lean's unit hypothesis on (2Z-J)kappa is implicit in the statement's critical scale formula and could be stated explicitly (Z>5/16)."
+      },
+      {
+        "field_hash": {
+          "md": "0f1d9324a289",
+          "ts": "b5b6fa38b597",
+          "lean": "adb7f99ce2a8",
+          "lean_statement": "00348de2a2d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "274633f1977a17a30626dbf7e7ed5fa95531a1ed",
+        "evidence": "Independent reading 2026-12-23: statement, proof and helium_hartree agree; integrals recomputed. The one remark (variational bound) is repaired."
+      }
+    ]
+  }
+}

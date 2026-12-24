@@ -157,14 +157,14 @@ def main() -> int:
             "word": str(word),
             "L_word_length": L,
             "w_writhe": w,
-            "chi_sym_Hoefsmit": float(mpc(chi_sym).real),
-            "chi_alt_Hoefsmit": float(mpc(chi_alt).real),
+            "chi_sym_Hoefsmit": mp.nstr(mpc(chi_sym).real, 50),
+            "chi_alt_Hoefsmit": mp.nstr(mpc(chi_alt).real, 50),
             "pauli_ratio_Hoefsmit": (
-                float(mpc(pauli_ratio).real)
+                mp.nstr(mpc(pauli_ratio).real, 50)
                 if pauli_ratio is not None else None
             ),
-            "pauli_closed_form": float(pauli_closed),
-            "ratio_residue": float(ratio_residue),
+            "pauli_closed_form": mp.nstr(pauli_closed, 50),
+            "ratio_residue": mp.nstr(ratio_residue, 30),
             "is_fermionic_by_parity": (L % 2 == 1),
         })
 
@@ -186,14 +186,14 @@ def main() -> int:
         .add_parameter("q_0_50dps", Q_50_DIGIT_STR)
         .add_parameter("num_braids_tested", len(BRAIDS))
         .add_parameter("max_pauli_ratio_residue",
-                       float(max_ratio_residue))
+                       mp.nstr(max_ratio_residue, 30))
         .add_parameter("max_1d_character_residue",
-                       float(max_closed_form_residue))
+                       mp.nstr(max_closed_form_residue, 30))
         .add_data("per_braid_results", results)
         .add_assertion(
             name="pauli_factor_equals_neg1_L_times_q_minus_2w",
             computed=max_ratio_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=mp.mpf("1e-40"),
             unit=(
                 "max over 8 B_3 braids of "
                 "|χ_(1^3)(β)/χ_(3)(β) − (−1)^L · q^{−2w}|"
@@ -207,7 +207,7 @@ def main() -> int:
         .add_assertion(
             name="universal_1d_closed_form_cross_check",
             computed=max_closed_form_residue,
-            expected=0.0, tolerance=1e-40,
+            expected=0, tolerance=mp.mpf("1e-40"),
             unit=(
                 "max over 8 braids and 2 1d-irreps of |Hoefsmit "
                 "character − closed form|"
@@ -226,14 +226,15 @@ def main() -> int:
     print(f"{'braid':<22} {'L':<3} {'w':<3} {'F_Pauli ratio':<18} "
           f"{'(−1)^L q^{-2w}':<18} {'residue':<10}")
     for r in results:
+        pr_str = mp.nstr(mpf(r['pauli_ratio_Hoefsmit']), 12) if r['pauli_ratio_Hoefsmit'] is not None else "0"
         print(f"  {r['label']:<20} {r['L_word_length']:<3} "
               f"{r['w_writhe']:<3} "
-              f"{(r['pauli_ratio_Hoefsmit'] if r['pauli_ratio_Hoefsmit'] is not None else 0):<18.10f} "
-              f"{r['pauli_closed_form']:<18.10f} "
-              f"{r['ratio_residue']:<10.2e}")
+              f"{pr_str:<18} "
+              f"{mp.nstr(mpf(r['pauli_closed_form']), 12):<18} "
+              f"{mp.nstr(mpf(r['ratio_residue']), 4):<10}")
     print()
-    print(f"max ratio residue: {float(max_ratio_residue):.2e}")
-    print(f"max 1d-char residue: {float(max_closed_form_residue):.2e}")
+    print(f"max ratio residue: {mp.nstr(max_ratio_residue, 4)}")
+    print(f"max 1d-char residue: {mp.nstr(max_closed_form_residue, 4)}")
     return 0
 
 

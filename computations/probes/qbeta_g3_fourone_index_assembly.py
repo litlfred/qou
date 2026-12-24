@@ -364,7 +364,10 @@ def main() -> int:
     wb.add_assertion("quantum_a_polynomial_annihilation",
                      computed=1 if aj_ok else 0, expected=1, tolerance=0,
                      source="L̂_4₁ (DGG eq C.7) annihilates the certified I_41 over 9 charges — same q-difference operator as the W_m/Stokes route")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 4_1 3d-index assembly at t = log(q_at(50)), canonical proton anchor",
+    })
     return 0 if certified else 1
 
 

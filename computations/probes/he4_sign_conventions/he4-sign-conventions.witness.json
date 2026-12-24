@@ -66,5 +66,10 @@
   "reflection_invariance": true,
   "right_entry_chain_law_2nucleon": true
  },
- "note": "Production placement is ruled chirality, left entry: B = -0.862 keV."
+ "note": "Production placement is ruled chirality, left entry: B = -0.862 keV.",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:38.034708+00:00",
+ "scriptFile": "he4_sign_conventions_probe.py",
+ "scriptHash": "f4155775d9f8",
+ "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }
