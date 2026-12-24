@@ -4,7 +4,7 @@ Date: 2026-12-24. Issue #18808. For the chain from the postulates to the energie
 
 ## Answer
 
-**No.** The three definitions that carry the postulates (`def:quantum-universe`, `def:quantum-observable-universe`, `def:flavoured-quantum-observable-universe`) name neither a connection nor an action. The action is a separate definition, `def:categorical-lagrangian`, and it stops at the square of the operator. On a graph that square does not see the connection at all. So in the paper as it stands a charge has no field, and two charges have no energy between them.
+**No.** The three definitions that carry the postulates (`def:quantum-universe`, `def:quantum-observable-universe`, `def:flavoured-quantum-observable-universe`) name neither a connection nor an action. The action is a separate definition, `def:categorical-lagrangian`, and it stops at the square of the operator. It has no term in the curvature, for each of the three operators in the section on scope, and on a graph that square does not see the connection at all. So as the paper stands the photon field carries no energy from place to place, and no 1/r energy of two charges follows.
 
 The first power that sees the connection on a square is the fourth. There the term is exactly quadratic in the curvature, and its coefficient is a free number.
 
@@ -20,12 +20,12 @@ The first power that sees the connection on a square is the fourth. There the te
 | H + H⁻¹ − 2 = (H − 1)² H⁻¹ | `holonomy_defect` |
 | For the action Σ f_k tr D^k, k ≤ 4, the curvature-squared term is 4f₄κ₀κ₁κ₂κ₃ (H − 1)² H⁻¹; f₁, f₂, f₃ do not enter | `square_action` |
 
-`QOU/Electromagnetism/PairEnergy.lean`, for any action B(A, A) − 2J(A) with B symmetric:
+`QOU/Electromagnetism/PairEnergy.lean`, for any action B(A, A) − 2J(A) with B symmetric and biadditive:
 
 | Statement | Lean |
 |---|---|
 | The interaction of two currents is −2J₁(A₂), and J₁(A₂) = J₂(A₁) | `pair_energy`, `reciprocity` |
-| A unit c in front of B divides it by c; c = −1 reverses its sign | `solves_scale`, `pair_scale` |
+| With c·B in place of B, c times the new interaction is the old one; c = −1 reverses its sign | `pair_scale` |
 | With B = 0 only J = 0 has a stationary potential | `no_quadratic_term` |
 | Gauge invariance conserves the current and leaves no mass term for a static potential | `current_conserved`, `static_massless` |
 
@@ -44,9 +44,21 @@ There is an earlier gap. By `prop:module-connection-twist`, item 3, the aether A
 
 With both, the remaining step to 1/r is the lattice Green function of #18363. Its hypothesis "massless" follows from gauge invariance (`static_massless`). Its hypothesis "nearest neighbours with equal weights" would have to come from the weights κ and the squares of the star lattice; that is not proved here.
 
-## Scope
+## Scope: which operator
 
-The graph statements are for the twisted Laplacian, the paper's own operator with a gauge field. They are not a statement about every representative N of a categorical connection. On a graph with triangles, such as the face-centred cubic one, tr D³ can already see a holonomy. The square is the smallest closed walk of the star lattice that is not a retraced one.
+litlfred ruled on 2026-12-21, and again on 2026-12-24, that the kinetic operator is the twisted Dirac operator read from the frame coaction. The statements above need to be read for three operators.
+
+| Operator | Does the result hold? |
+|---|---|
+| Twisted graph Laplacian, with the twist as a free variable | Yes. This is what `trace_sq_twist` and `square_action` are about |
+| Twisted Dirac operator of a module, with a free one-form a and the representative N kept | The trace of D² does depend on a, through 2h·t(D r) + h²·t(r²) with r the right multiplication by ι(a) (`trace_sq_module_twist`). There is still no term in the curvature, so a does not propagate from place to place and no 1/r can follow. A contact term is not excluded |
+| Operator read from the frame coaction, P_X = (χ ⊗ 1)∘δ_X | The conclusion holds for a stronger reason: no free connection is left, so there is no photon field that could have an energy. P_X is fixed by the coaction δ and the contraction χ |
+
+The third operator does not give the energy of two charges by itself either. It commutes with every morphism, and after transcription with isospin lowering, so it has the same value on two protons and on two neutrons (`ChargeSymmetryIndependence` in PR #18432 proves this step). It is an interaction that sees isospin, not electric charge.
+
+So with the frame coaction the photon needs its own definition: a field that can be varied, in addition to the coaction. The statements of `PairEnergy.lean` hold for any such field.
+
+On a graph with triangles, such as the face-centred cubic one, tr D³ can already see a holonomy. The square is the smallest closed walk of the star lattice that is not a retraced one.
 
 ## Literature
 
