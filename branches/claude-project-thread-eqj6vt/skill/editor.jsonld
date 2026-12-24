@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/editor.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-eqj6vt",
+    "sha": "482314ffb56864044901ccf77e8ffeb306c25106",
+    "pr": "claude/project-thread-eqj6vt",
+    "run": "51477000879"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/editor",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "editor",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/editor.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}
