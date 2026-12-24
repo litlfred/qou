@@ -1,0 +1,104 @@
+# The linear symmetry energy and the pairing strength, from the model's own pieces (2026-12-24)
+
+Beans `qou-o16c`, `qou-r6r0`; issue #18350. Gaps 3 and 6 of the pipeline evaluation of the same day. Diagnostic: nothing is
+wired, no predicted value changes, no parameter is chosen, and no measured value enters a proof.
+
+## Result
+
+1. **The linear part is fixed by isospin symmetry, where the energy comes from bonds or from pairing.** It is twice the
+   quadratic coefficient: `D² + 2D = 4T(T+1)`, `D = |N − Z| = 2T`. For bond counts this is one rule: replace `N` by `N + 1`.
+   So production's shape `D(D+2)` is right for these parts, and its split into `D² + D(D+4)` has no meaning of its own.
+2. **The second half of production's coefficient can be replaced by the model's bonds.** Production doubles `a_kin`
+   (13.14 MeV) and divides by `1 + κA^(-1/3)`; neither step has a source. The bonds give 4.4, 4.8 and 5.0 MeV at
+   `A` = 40, 100 and 208. With the kinetic part this is 18.1 at 208, against production's 19.6.
+3. **The printed errors get worse, not better.** See the table.
+4. **The kinetic linear part is still a premise.** Filling levels gives `D²` only. It becomes `D² + 2D` if the pairing
+   field turns rigidly in isospin space, which needs strong pairing.
+5. **The pairing strength is not derived, and the bond cannot supply it.** The isospin-1 bond gives `G·A = 0.20 MeV`; the
+   odd-even gap would need 13.2 MeV. The cost of sharing a site, 410 MeV for this pair, enters the same average with
+   the opposite sign, so the total is repulsive.
+
+## Effect on each printed error
+
+Medians, in percent, bulk-rule nuclei only (2477 bindings, 982 beta from binding differences, 1051 alpha). Every other
+production term is unchanged.
+
+| Symmetry term | Binding | Beta | Alpha | Mean residual, A ≥ 200 (MeV) |
+|---|---|---|---|---|
+| Production | 0.54 | 12.0 | 17.9 | −30 |
+| Kinetic `D²` | 3.27 | 117.8 | 15.4 | −98 |
+| Kinetic `D² + 2D` | 2.73 | 102.7 | 16.1 | −93 |
+| Kinetic `D²` + bonds | 1.35 | 30.4 | 16.7 | −51 |
+| **Kinetic `D² + 2D` + bonds** | **0.95** | **21.7** | **17.7** | **−45** |
+| The same, with production's `κ` on the kinetic part | 2.40 | 86.8 | 16.4 | −77 |
+
+A negative residual means the nucleus is bound too strongly. The row in bold rests on the premise in point 4;
+the row "Kinetic `D²` + bonds" does not. Either should be judged together with the exact volume, surface, curvature and radius terms, which also act on heavy nuclei.
+
+Preregistered predictions (`computations/probes/isospin_symmetric_symmetry_term/PREREGISTRATION.md`, committed first):
+P2, P3 and P4 held. **P1 failed:** the bonds give 27 % of production's linear part (median), not under 15 %.
+The first run used a wrong `ħ` (`q − 1/q` in place of `1 − 1/q`), which made the bonds 9.4 times too small. It was found by
+comparing with the recorded edge weight, 0.483 MeV, not by its scores. The probe now stops unless its weights reproduce the
+exact volume energy, 15.378765 MeV. With the wrong weights P1 held.
+
+## The term
+
+For `Z ≤ N`, `A = Z + N`, `(A)_k = A(A−1)…(A−k+1)`:
+
+    E_sym(Z, N) = −a_kin D(D+2)/A − [W(A/2, A/2) − W(Z, N)]
+    W(Z, N) = [2 S_e (b_pair − b_like) + 3 S_f w_face] · Z(N+1)/(A)₂ + 6 S_t w_tet · Z(Z−1)N(N+1)/(A)₄
+
+`S_e, S_f, S_t` are production's edge shares, triangle caps and tetrahedron caps summed over the ball of `A` sites; the values
+for each `A` are in the witness. The surface dependence comes from these sums, so no `κ` is needed.
+
+## Derivation
+
+**Bonds.** The strong force does not single out a direction of isospin, so the unlike-pair count is replaced by the
+operator that has it on its diagonal: `1 − P` for an edge, `(3/2)(1 − Π_sym)` for a triangle, `3Π₀` for a tetrahedron
+(`2026-12-07-beta-analog-isospin-split.md`). Averaged over all placements at fixed `T`, such an operator depends on `T` only.
+The average is a ratio of numbers of ways to couple isospins, which gives `Z(N+1)/(A)₂` where fixed `(Z, N)` gives
+`ZN/(A)₂`. A tetrahedron can reach isospin 0 in two ways; that gives `2Z(Z−1)N(N+1)/(A)₄`.
+
+**Pairing on one shell.** With isovector pairs, `2Σ P†_a P_a = m(2Ω + 3 − m) − T(T+1)` on any state of `m` pairs, so
+`−GΣP†P` contains `(G/2)T(T+1)`. The strength that opens the odd-even gap `GΩ/2` therefore also makes a linear
+symmetry term. Gaps 3 and 6 share this one unknown.
+
+**Pairing strength.** For plane waves on the sites at one nucleon per site, `k_F d = (3π²√2/2)^(1/3) = 2.756` whatever the
+spacing. The bond between neighbours, `v = b_like/[2]`, averaged over the Fermi surface is `G·A = 12 v (sin x/x)²` with
+`x = k_F d`. Since `(sin x/x)² = 0.0186`, it nearly cancels.
+
+## What is still a reading
+
+- The dependence on `N − Z` follows the average over placements while the size at `N = Z` stays that of the ordered
+  placement. The ordered placement alone makes the beta step too large (`2026-12-07-beta-average-vs-arranged.md`).
+- The kinetic linear part (point 4). With the pairing strength found here it has no support inside the
+  model, so without that premise the row to read is "Kinetic `D²` + bonds".
+- `a_kin` rests on the spacing, gap 1.
+- Hinges and octahedra carry no isospin dependence here.
+
+## What would derive the pairing strength
+
+Not the bond, and not the packed network (`2026-12-23-packed-network-asymmetry-pairing.md`: zero). What remains is an
+attraction between nucleons on different sites that does not cancel over the Fermi surface, that is, one longer in range than
+one spacing or acting between levels of a finite nucleus rather than plane waves. Neither is in the model today.
+
+## Lean (new, no `sorry`)
+
+| File in `QOU/Nuclear/` | Statements |
+|---|---|
+| `IsospinSectorBondCount.lean` | `pair_ratio`, `quartet_ratio` (integers), `pair_ratio_ring`, `linear_twice_quadratic` (any commutative ring) |
+| `IsovectorPairingIsospin.lean` | `invariant_comm`, `pairing_energy`, `isospin_shape` (any commutative ring) |
+
+Not in Lean: that the ballot count is the multiplicity of isospin `T`; that averages at fixed `T` are ratios of these counts;
+that fermion pairs satisfy the relations of `PairAlgebra`, which are hypotheses; the plane-wave average.
+
+## Literature
+
+- Neergård, nucl-th/0201009 and nucl-th/0304060 (both read): equal level spacing, isovector pairing and a
+  symmetry force give a symmetry energy close to `T(T+1)`. The interaction alone gives the linear part of its own quadratic
+  term; the kinetic linear part needs
+  a pair gap comparable to the level spacing, and below the threshold of pair condensation it is mostly absent. The first paper quotes Talmi for one shell and Bohr and
+  Mottelson for `t_i·t_j` forces.
+- Corpus: `IsospinBondClassAsymmetry` has the average at fixed `(Z, N)`; `complete_graph_casimir`
+  (`BetaAverageVsArranged`) has the edge case of the `N + 1` rule on the complete graph; `QuasiSpinSeniorityStaggering` has
+  the gap for a given `G` and one species.
