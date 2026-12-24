@@ -1,14 +1,14 @@
 ---
 # qou-pgtc
-$schema: bean/1.0.0
 title: Prove cited result arxiv-2211.08164v2#theorem:2 (reyescarocca2022) in Lean
 status: in-progress
 type: task
+priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-23T17:29:18Z
+updated_at: 2026-12-24T01:05:18Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,8 @@ Two slips in the source, neither in the statement:
 - The parameter of Klein's quartic is printed as (3/2)(−1 ± 7i); it should be (3/2)(−1 ± √7 i). The doc comment in ReyesCaroccaWeierstrass.lean copies the misprint.
 
 Check of the Klein parameter: the degree-2 contravariant of 𝒞_t is 𝒞_m with m = 2t(t+6)/(t²+12). For Klein its square m(m(t)) returns t, which leaves t = 0, t = 2 or t² + 3t + 18 = 0, that is t = (3/2)(−1 ± √7 i).
+
+
+
+## 2026-12-24 01:05Z hydrogen thread (relayed)
+The corrected statement is in litlfred/qou#18580. The proof has started on a new branch from main, avoiding Remark 4.1. The function-field part is in progress: genus 3 with group S₄ gives the quartic family, which contains Klein's quartic. The step from function fields to compact Riemann surfaces is not started, and it is large.

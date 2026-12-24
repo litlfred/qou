@@ -1,14 +1,14 @@
 ---
 # qou-uw6v
-$schema: bean/1.0.0
 title: Prove cited result helicity03mmj#theorem:2.5 (khesin2003) in Lean
 status: in-progress
 type: task
+priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-23T17:29:18Z
+updated_at: 2026-12-24T01:05:18Z
 parent: qou-5vkl
 ---
 
@@ -55,3 +55,8 @@ Not signed off: GeodesicsAreShortClosed. It quantifies over every linking form w
 Fix: join statements 2 and 3. For every μ, ν, G there is one linking form K with the bound 1/r² such that for every field and every system of shortest geodesics of G the system is short for K. This is enough for the proof of Theorem 2.5, because ShortPathsTheorem gives a limit for each K and two linking forms give the same limit (the last point needs its own lemma, since the limit `lam` in ShortPathsTheorem is chosen after K). With this change the file is signed off, with no further reading of the rest.
 
 2026-12-24, after sign-off: read the changed parts of KhesinCorrected.lean at 21ea254698 (PR #18580). Signed off: GeodesicsAreShort (one K for each μ, ν, G), HasInverseSquareBound (some path in place of the distance: the same bound up to a factor 4 in C, since x ≠ y gives a positive distance), IsLinkingNumber (same signed sum), IsGeodesicSystem.shortest. LimitsAgree agrees with the lemma proposed above. Argument on paper, not in Lean: test K − K′ against a bounded function φ that is invariant under both flows, and close the orbits by a family of paths with bounded density; the short parts are o(T₁T₂), so the ergodic average of K(ξ, ξ) − K′(ξ, ξ) is zero almost everywhere.
+
+
+
+## 2026-12-24 01:05Z hydrogen thread (relayed)
+The three Khesin differences are fixed and signed off by the second reader. The corrected statement is in litlfred/qou#18580, which is with the merge steward.
