@@ -1,5 +1,5 @@
 {
-  "producer": "computations/probes/strand_end_merge_ceiling/strand_end_merge_ceiling_probe.py",
+  "scriptFile": "computations/probes/strand_end_merge_ceiling/strand_end_merge_ceiling_probe.py",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874",
   "q0AnchorReason": "q0 enters through cf.Q (binding_ceiling_q0 helpers, proton pin)",
@@ -8,10 +8,10 @@
   },
   "data": {
     "t1_free_nucleon_trace": "0.998562163836787265951213135146650202094",
-    "ln_t1": "-0.001438870841546400373086782631174819182876",
+    "ln_t1": "-0.00143887084154640037308678263117481918289",
     "per_strand_ln_1_plus_q_minus2": "0.5942401045746543637224564474676943452842",
     "per_strand_bulk_with_t1": "0.5937604809608055635980941865906360722232",
-    "per_nucleon_bulk_MeV": "7.5303376514762802288",
+    "per_nucleon_bulk_MeV": "7.5303376514762802287",
     "constant_term_ln_1_minus_q_minus2": "-1.669473277964215961538549345607490517945",
     "classical_per_strand_ln2": "0.6931471805599453094172321214581765680755",
     "ruled_bond_minus_ln_z_minus_h_over_2": "0.676963077 (nucleus-bond-valence witness)",
@@ -94,12 +94,12 @@
     {
       "name": "K1_free_trace_multiplicative",
       "passed": true,
-      "detail": "t1 = 0.998562163836787265951213135147, max |tr_A - t1^A| (A=2,3) = 1.03e-40"
+      "detail": "t1 = 0.998562163836787265951213135147, max |tr_A - t1^A| (A=2,3) = 7.78e-62"
     },
     {
       "name": "K2_y_closed_form",
       "passed": true,
-      "detail": "max rel dev n=1..240: 2.79e-39"
+      "detail": "max rel dev n=1..240: 1.93e-59"
     },
     {
       "name": "K3_reproduces_3inf_A2_A3",
@@ -108,6 +108,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 220,
-  "auditOnly": true
+  "durationMs": 0,
+  "auditOnly": true,
+  "scriptHash": "e05b561ed8df",
+  "scriptCommitSha": "311e7e558ec785f696b42dc02db8eaa4fac65dde",
+  "commitSha": "311e7e558ec785f696b42dc02db8eaa4fac65dde",
+  "engine": "python",
+  "computedAt": "2026-12-24T14:54:48.237398+00:00"
 }

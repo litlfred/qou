@@ -1,71 +1,80 @@
-We show that if all $S$-polynomials reduce to zero and $f \in I$ then $f$ has a
-Gröbner basis representation — i.e. a representation satisfying
-([Definition 5.1](#def:groebner-basis)). As $\mathcal{G}$ generates $I$ we may
-choose a representation of $f$ as:
+**Gröbner basis implies zero remainder.** Let $S$ be an $S$-polynomial for $\mathcal{G}$, say
+$S = \lambda\, u \cdot g \cdot v - \lambda'\, u' \cdot g' \cdot v'$ with
+$g, g' \in \mathcal{G}$ and $u, u', v, v' \in \mathcal{B}$. Both terms are
+multiples of generators, so $S \in I$.
+
+First we say what any run of the [division algorithm](#def:division-algorithm)
+on $S$ produces. It ends with $S = r + \tilde{S}$, where
+$\tilde{S} = \sum_i \lambda_i u_i \cdot h_i \cdot v_i$ lies in $I$ and $r$ is
+the sum of the leading terms moved to the remainder. A leading term
+$\LT(f_{i-1})$ is moved to the remainder only when no $\LT(u \cdot g \cdot v)$,
+$g \in \mathcal{G}$, divides it. Because $\mathcal{G}$ is
+[unital](#def:unital), the leading coefficient of every non-zero
+$u \cdot g \cdot v$ is a unit, so a multiple of $\LT(u \cdot g \cdot v)$ equals
+$\LT(f_{i-1})$ as soon as the two leading monomials agree. Hence every
+monomial occurring in $r$ is a *normal word*: a basis element that is the
+leading monomial of no non-zero $u \cdot g \cdot v$ with $g \in \mathcal{G}$.
+(Such a decomposition always exists: the algorithm terminates because each step
+lowers the leading monomial in a well-ordering.)
+
+Now take any decomposition $S = r + \tilde{S}$ of this kind and suppose
+$r \ne 0$. Since $S$ and $\tilde{S}$ lie in $I$, so does $r = S - \tilde{S}$.
+As $\mathcal{G}$ is a [Gröbner basis](#def:groebner-basis), $r$ has a
+representation $r = \sum_k \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k$ with
+$\LM(u_k \cdot g_{\gamma_k} \cdot v_k) \le \LM(r)$ for every non-zero term. The
+coefficient of $\LM(r)$ in $r$ is not zero, and only terms whose leading
+monomial is $\LM(r)$ can contribute to it, because a term whose leading
+monomial lies below $\LM(r)$ has coefficient zero there. So some non-zero
+$u_k \cdot g_{\gamma_k} \cdot v_k$ has leading monomial exactly $\LM(r)$. But
+$\LM(r)$ is a monomial of $r$, hence a normal word, and a normal word is the
+leading monomial of no such product. This contradiction shows $r = 0$.
+
+The argument used only that $S \in I$, so every element of $I$ has zero
+remainder in every run of the algorithm; the $S$-polynomials are the case the
+statement names.
+
+**Zero remainder implies Gröbner basis.** Now suppose every $S$-polynomial
+reduces to zero. For $a$ a monomial (or $a = -\infty$), write $L(a)$ for the
+$R$-span of the products $u \cdot g \cdot v$ ($g \in \mathcal{G}$,
+$u, v \in \mathcal{B}$) that are zero or have leading monomial at most $a$.
+Every element of $I$ lies in some $L(a)$, since it is a finite combination of
+such products. A representation as in the
+[definition of a Gröbner basis](#def:groebner-basis) is exactly the statement
+$h \in L(\LM(h))$. We show, by well-founded induction on $a$, that every
+$h \in L(a)$ lies in $L(\LM(h))$.
+
+Always $\LM(h) \le a$: a monomial above $a$ has coefficient zero in every term.
+If $\LM(h) = a$ there is nothing to prove. Otherwise $\LM(h) < a$, so $a$ is a
+monomial $\alpha$, and we write $h = \sum_x c_x w_x$ with products $w_x$ in
+$L(\alpha)$. Let $T$ be the set of $x$ with $w_x \ne 0$ and $\LM(w_x) = \alpha$,
+the *top* products. If $T$ is empty, $h$ already lies in a span $L(a')$ with
+$a' < \alpha$. Otherwise fix $x_0 \in T$. Its leading coefficient $\mu$ is a
+unit because $\mathcal{G}$ is unital. For $x \in T$ put
+$\lambda_x = \LC(w_x)\,\mu^{-1}$, so that $\LC(w_x) = \lambda_x \LC(w_{x_0})$
+and
 
 $$
-f = \sum_i h_i \cdot g_{\gamma_i} \cdot h_i' \qquad h_i, h_i' \in A \qquad \gamma_i \in \Gamma \tag{2}
+S_x := w_x - \lambda_x\, w_{x_0}
 $$
 
-As $A$ has an $R$-basis given by $\mathcal{B}$ then we may write
-$h_i = \sum_{k \in K} c_k \beta_k$, $h_i' = \sum_{k' \in K'} c'_{k'} \beta'_{k'}$
-with $c_k, c'_{k'} \in R^{\ast}$ and $\beta_k, \beta'_{k'} \in \mathcal{B}$, so
-that we have:
+is an $S$-polynomial. Its leading terms cancel, so $\LM(S_x) < \alpha$, and by
+hypothesis $S_x \in L(\LM(S_x))$. Now
 
 $$
-f = \sum_{i,k,k'} c_k c'_{k'} \beta_k \cdot g_i \cdot \beta'_{k'}
+h = \sum_{x \notin T} c_x w_x + \sum_{x \in T} c_x S_x
+  + \Big(\sum_{x \in T} c_x \lambda_x\Big) w_{x_0}.
 $$
 
-If for some representation of $f$ as in (Equation 2) we have for all
-$\beta_k \cdot g_i \cdot \beta'_{k'} \ne 0$ that
-$\LM(\beta_k \cdot g_i \cdot \beta'_{k'}) \le \LM(f)$ then we are done.
-Otherwise, let us suppose that for all such representations of $f$ we have the
-maximal term appearing $\alpha := \max\{ \LM(h_i \cdot g_i \cdot h'_i) \}$ is
-such that $\alpha > \LM(f)$. Over all such representations we may choose one so
-that $\alpha$ is minimal. We will now produce a new representation for $f$ whose
-corresponding maximal term is strictly less than $\alpha$, thereby obtaining a
-contradiction. To this end, let us define
-$T := \{ i \mid \LM(h_i \cdot g_i \cdot h'_i) = \alpha \}$ and:
+The coefficient of $\alpha$ in $h$ is zero because $\LM(h) < \alpha$. Only the
+top products contribute to it, so
+$\sum_{x \in T} c_x \LC(w_x) = 0$, and multiplying by $\mu^{-1}$ gives
+$\sum_{x \in T} c_x \lambda_x = 0$. The last term vanishes. Every remaining
+term lies strictly below $\alpha$, and there are finitely many, so $h$ lies in
+some $L(a')$ with $a' < \alpha$. The induction hypothesis at $a'$ gives
+$h \in L(\LM(h))$.
 
-```tex
-\begin{align*}
-g &:= \sum_{i \in T} \LT(h_i) \cdot g_i \cdot \LT(h_i') \\
-  &= \sum_{i \in T} \LC(h_i) \LC(h'_i) \LM(h_i) \cdot g_i \cdot \LM(h'_i)
-\end{align*}
-```
-
-so that each term of $f - g$ has leading monomial less than $\alpha$. As
-$\mathcal{G}$ is assumed to be unital, we have that
-$a_i := \LC(\LM(h_i) \cdot g_i \cdot \LM(h'_i)) \in R^{\times}$ so that we may
-apply to ([Proposition 7](#prop:s-polynomial-decomposition)) to $g$ and write:
-
-$$
-g = \sum_{i \ne j \in T} d_{i,j} S_{i,j} \tag{3}
-$$
-
-where the $S_{i,j}$ are the $S$-polynomials about
-$\LM(h_i) \cdot g_i \cdot \LM(h'_i)$ and $\LM(h_j) \cdot g_j \cdot \LM(h'_j)$
-given by:
-
-$$
-S_{i,j} := \frac{1}{a_i} \LM(h_i) \cdot g_i \cdot \LM(h'_i) - \frac{1}{a_j} \LM(h_j) \cdot g_j \cdot \LM(h'_j)
-$$
-
-But then, the $S_{i,j}$'s are also $S$-polynomials about $g_i$ and $g_j$, so
-that we have, by assumption, that they reduce to zero on the division
-algorithm, i.e. that:
-
-$$
-S_{i,j} = \sum_l \lambda_{l_{i,j}} u_{l_{i,j}} \cdot g_{l_{i,j}} \cdot v_{l_{i,j}} \qquad u_{l_{i,j}}, v_{l_{i,j}} \in \mathcal{B}, \ \lambda_{l_{i,j}} \in R^{\ast}, \ g_{l_{i,j}} \in \mathcal{G} \tag{4}
-$$
-
-As $\LM(S_{i,j}) < \alpha$ we see that by substituting (Equation 4) into
-(Equation 3) we are able to write $g$, and thus $f$, in the form of
-(Equation 2) such that the leading monomial of each term is strictly less than
-$\alpha$, our desired contradiction.
-
-*Editorial notes.* (a) The source writes the expansion of the right-hand factor
-as "$h_i = \sum_{k' \in K'} c'_{k'} \beta'_{k'}$"; it is $h_i'$. (b) In the
-second term of $S_{i,j}$ the source writes $\LM(h_i) \cdot g_j \cdot \LM(h'_j)$;
-it is $\LM(h_j)$. (c) The source repeats "the the" before "$S$-polynomials";
-one is written. (d) As in the source, $g_i$ abbreviates $g_{\gamma_i}$.
+This is the descent of the source's argument (kept in
+[the remark](#rem:buchberger-converse-source-argument)): a representation whose
+top monomial lies above $\LM(h)$ is replaced by one with a lower top monomial,
+using the $S$-polynomials of the top products. The well-ordering ends the
+descent.

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
+import QOU.MassTheory.PreBlochRingEquivMap
 
 /-!
 # `Fig8RamakrishnanRigidity`, step 1 of 5: `isOfFinAddOrder_regulator_eq_zero`
@@ -22,10 +23,23 @@ def algGens : Set (PreBloch ℂ) :=
 def algBloch : AddSubgroup (PreBloch ℂ) :=
   BlochGroup ℂ ⊓ AddSubgroup.closure algGens
 
-/-- **Ramakrishnan's rigidity conjecture** (cited, open; no instance provided). -/
+/-- Complex conjugation acting on `P(ℂ)`: `[z] ↦ [z̄]`. -/
+noncomputable def conjP : PreBloch ℂ →+ PreBloch ℂ :=
+  QOU.Archimedean.PreBlochRingEquivMap.preBlochMap Complex.conjAe.toRingEquiv
+
+/-- **Ramakrishnan's rigidity conjecture, in the form the volume `D` can test** (cited, open;
+no instance provided): if an algebraic Bloch class `ξ` has `D(ξ) = 0`, then `ξ − ξ̄` is
+torsion.
+
+This follows from the conjecture as Neumann and Yang state it (injectivity of the full
+Bloch map `ρ : B(F) ⊗ ℚ → ℂ/ℚ(2)` for every `F ⊂ ℂ`): `ρ(ξ̄)` is the complex conjugate of
+`ρ(ξ)` and `ℚ(2)` is real, so `ρ(ξ − ξ̄) = 2i·Im ρ(ξ)`, which is `2i·D(ξ) = 0`.
+The stronger form "`D(ξ) = 0` implies `ξ` torsion" is false
+(`RamakrishnanRigidityFails.not_dOnlyRigidity`): conjugation fixes classes from real
+fields, and there `D` vanishes. -/
 class RamakrishnanRigidity : Prop where
   torsion_of_regulator_eq_zero :
-    ∀ ξ ∈ algBloch, regulator ξ = 0 → IsOfFinAddOrder ξ
+    ∀ ξ ∈ algBloch, regulator ξ = 0 → IsOfFinAddOrder (ξ - conjP ξ)
 
 /-- The unconditional half: torsion classes have regulator `0`. -/
 theorem isOfFinAddOrder_regulator_eq_zero {ξ : PreBloch ℂ} (h : IsOfFinAddOrder ξ) :

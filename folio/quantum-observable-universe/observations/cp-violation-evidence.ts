@@ -3,7 +3,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "sec:cp-violation-evidence",
   uses: [
-    "conj:complex-chirality-rotation",
+    "prop:mirror-conjugation-unit-circle",
     "prop:crossing-energy-decomposition",
     "def:crossing-energy",
     "prop:antiparticle-crossing-reversal",

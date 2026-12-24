@@ -48,8 +48,16 @@ Modes:
   --json [PATH]          Emit machine-readable JSON inventory (to PATH or stdout).
   --write-baseline       Write `docs/audits/vacuum-aether-hypothesis-baseline.json` (refuses overwrite unless --force).
   --shrink               Lower baseline counts monotonically after a pullback tranche.
-  --check                Drain-only ratchet check against `docs/audits/vacuum-aether-hypothesis-baseline.json`.
+  --check                Drain-only ratchet check against `docs/audits/vacuum-aether-hypothesis-baseline.json`,
+                         with the hand-reviewed exceptions of `docs/audits/vacuum-aether-exceptions.json`.
   --selftest             Run built-in classifier & debt-detector unit tests.
+
+Exceptions. A finding that is not an over-hypothesis (the statement is false or meaningless over a
+general ring, or the detector counts the subject of the statement) is recorded in
+`docs/audits/vacuum-aether-exceptions.json` as `{"files": {path: {debt class: count, "reason": text,
+"pr": where}}}`. The count is the reviewed growth above the baseline, so `--check` allows
+`baseline + count`; a further finding in the same file still fails. An entry without a reason, with an
+unknown debt class or with a count that is not a positive integer fails the check.
 """
 from __future__ import annotations
 
@@ -66,6 +74,7 @@ LEAN_ROOT = FOLIO_QOU / "lean"
 QOU_LEAN_DIR = LEAN_ROOT / "QOU"
 TRANS_PREFIX = "QOU/Transcendental/"
 BASELINE_PATH = ROOT / "docs" / "audits" / "vacuum-aether-hypothesis-baseline.json"
+EXCEPTIONS_PATH = ROOT / "docs" / "audits" / "vacuum-aether-exceptions.json"
 SCHEMA_VERSION = "vacuum-aether-hypothesis/v1"
 
 STRATA_ORDER = ("V0", "V1", "V2", "A1", "A2", "T3_T4")
@@ -564,6 +573,49 @@ def print_summary(report: dict[str, Any]) -> None:
         )
 
 
+def exception_errors(exceptions: dict[str, dict[str, Any]]) -> list[str]:
+    """Entries that are not usable: no reason, no count, an unknown key, or a bad count."""
+    errors: list[str] = []
+    for path, entry in sorted(exceptions.items()):
+        if not str(entry.get("reason", "")).strip():
+            errors.append(f"EXCEPTION  {path}: no reason")
+        counts = {k: v for k, v in entry.items() if k not in ("reason", "pr")}
+        if not counts:
+            errors.append(f"EXCEPTION  {path}: no debt class")
+        for d_cls, val in counts.items():
+            if d_cls not in DEBT_CLASSES:
+                errors.append(f"EXCEPTION  {path}: unknown debt class {d_cls}")
+            elif isinstance(val, bool) or not isinstance(val, int) or val <= 0:
+                errors.append(f"EXCEPTION  {path}  {d_cls}: count must be a positive integer")
+    return errors
+
+
+def compare(
+    cur_files: dict[str, dict[str, int]],
+    base_files: dict[str, dict[str, int]],
+    exceptions: dict[str, dict[str, Any]],
+) -> tuple[list[str], list[str]]:
+    """Findings above `baseline + exception`, and exceptions larger than the growth they cover."""
+    grew: list[str] = []
+    stale: list[str] = []
+    for path, c_debts in sorted(cur_files.items()):
+        for d_cls, c_val in c_debts.items():
+            b_val = base_files.get(path, {}).get(d_cls, 0)
+            e_val = exceptions.get(path, {}).get(d_cls, 0)
+            if c_val > b_val + e_val:
+                word = "GREW " if b_val else "NEW  "
+                extra = f", {e_val} excepted" if e_val else ""
+                grew.append(f"{word} {path}  {d_cls}: ({b_val} -> {c_val}{extra})")
+    for path, entry in sorted(exceptions.items()):
+        for d_cls in DEBT_CLASSES:
+            if d_cls in entry:
+                b_val = base_files.get(path, {}).get(d_cls, 0)
+                growth = max(0, cur_files.get(path, {}).get(d_cls, 0) - b_val)
+                if entry[d_cls] > growth:
+                    stale.append(f"{path}  {d_cls}: {entry[d_cls]} excepted, {growth} found")
+    return grew, stale
+
+
 def run_check(report: dict[str, Any]) -> int:
     if not BASELINE_PATH.exists():
         print(f"ERROR: missing baseline {BASELINE_PATH.relative_to(ROOT)}", file=sys.stderr)
@@ -573,21 +625,26 @@ def run_check(report: dict[str, Any]) -> int:
     cur_payload = build_baseline_payload(report)
     cur_files: dict[str, dict[str, int]] = cur_payload["files"]
 
-    grew: list[str] = []
+    exceptions: dict[str, dict[str, Any]] = {}
+    if EXCEPTIONS_PATH.exists():
+        exceptions = json.loads(EXCEPTIONS_PATH.read_text(encoding="utf-8")).get("files", {})
+    errors = exception_errors(exceptions)
+    if errors:
+        for line in errors:
+            print(line)
+        print(f"vacuum-aether-axiom-audit: FAIL ({len(errors)} unusable exception entries)")
+        return 1
+
+    grew, stale = compare(cur_files, base_files, exceptions)
     drained = 0
-    for path, c_debts in sorted(cur_files.items()):
-        b_debts = base_files.get(path)
-        for d_cls, c_val in c_debts.items():
-            if b_debts is None or d_cls not in b_debts:
-                grew.append(f"NEW   {path}  {d_cls}: (0 -> {c_val})")
-            elif c_val > b_debts[d_cls]:
-                grew.append(f"GREW  {path}  {d_cls}: ({b_debts[d_cls]} -> {c_val})")
     for path, b_debts in base_files.items():
         c_debts = cur_files.get(path, {})
         for d_cls, b_val in b_debts.items():
             if c_debts.get(d_cls, 0) < b_val:
                 drained += 1
 
+    for line in stale:
+        print(f"note: exception larger than needed, lower it: {line}")
     for line in grew:
         print(line)
     if grew:
@@ -595,7 +652,8 @@ def run_check(report: dict[str, Any]) -> int:
         return 1
     print(
         f"vacuum-aether-axiom-audit: clean ({len(DEBT_CLASSES)} debt classes checked; "
-        f"{drained} baseline entries drained below ceiling)"
+        f"{drained} baseline entries drained below ceiling; {len(exceptions)} files with "
+        f"hand-reviewed exceptions)"
     )
     return 0
 
@@ -640,7 +698,22 @@ def run_selftest() -> int:
     )
     assert "field_on_ring_algebra" in r_md["debts"], r_md
 
-    print("selftest ok (6 fixtures)")
+    # 6. Exceptions: they cover the reviewed growth above the baseline and nothing more
+    cls = "field_on_ring_algebra"
+    base = {"a.md": {cls: 2}}
+    exc = {"a.md": {cls: 1, "reason": "a dimension over a field"}}
+    assert compare({"a.md": {cls: 3}}, base, exc) == ([], [])
+    grew, _ = compare({"a.md": {cls: 4}}, base, exc)
+    assert len(grew) == 1 and "2 -> 4" in grew[0], grew
+    assert compare({"b.md": {cls: 1}}, base, exc)[0], "a finding without an exception must fail"
+    assert compare({"a.md": {cls: 2}}, base, exc)[1], "an exception that covers nothing is reported"
+    assert exception_errors(exc) == []
+    assert exception_errors({"a.md": {cls: 1, "reason": " "}})
+    assert exception_errors({"a.md": {"reason": "no count"}})
+    assert exception_errors({"a.md": {"field": 1, "reason": "unknown class"}})
+    assert exception_errors({"a.md": {cls: 0, "reason": "zero"}})
+
+    print("selftest ok (7 fixtures)")
     return 0
 
 

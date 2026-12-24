@@ -29,8 +29,9 @@ import mpmath as mp  # noqa: E402
 import qou_substrate.constants as C  # noqa: E402
 import beta_pair_creation_word_probe as BP  # noqa: E402
 from hecke_exact import KF, h, q  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(60)
 N = 4
 Q0 = mp.mpf(C.Q_50_DIGIT_STR)
 ME = mp.mpf(C.M_E_MEV_STR)

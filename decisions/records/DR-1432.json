@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1432",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "No diagrammatic composition and no whiskering notation in the paper",
+  "decides": "No diagrammatic composition and no whiskering notation in the paper",
+  "statement": "No diagrammatic composition and no whiskering notation in the paper.",
+  "topics": [
+    "lean",
+    "paper",
+    "knots",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L116",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L116",
+      "quote": "I DONT WANT THISWrite diagrammatic composition as u ≫ v := v ∘ u … USE \\circ instead. … and no whiskering notation.. use \\otimes id_X or so"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`thm:pre-transcription-functor-boundary-spine` and its proof; `folio/quantum-observable-universe/notation/notation-collisions.md`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 116"
+    }
+  ],
+  "summary": "No diagrammatic composition and no whiskering notation in the paper",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L116",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -295,9 +295,7 @@ def compute_tr_m_for_atom(Z: int, N: int, label: str,
 
 
 def main() -> int:
-    from q_parameter import Q as _Q_FLOAT_DOC  # noqa: E402
-    global Q_FLOAT_FOR_DOC  # captured by the witness's calibration_anchors
-    Q_FLOAT_FOR_DOC = _Q_FLOAT_DOC
+    from q_parameter import Q_50_DIGIT_STR as _Q_50_DOC  # noqa: E402
     rows = []
     for (Z, N, label, specs) in ATOMS:
         print(f"\n→ Computing |tr_M({label})| via Wenzl LR "
@@ -324,7 +322,7 @@ def main() -> int:
         "derivation_inputs": {
             "upstream_witness_hashes": upstream_hashes,
             "calibration_anchors": {
-                "Q_0": str(Q_FLOAT_FOR_DOC),
+                "Q_0": _Q_50_DOC,
                 "note": (
                     "q_0 is the CAL-2 substrate parameter; no other "
                     "calibration enters this consumer."

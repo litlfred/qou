@@ -22,6 +22,7 @@
     "papers/quantum-observable-universe/blocks/thm-weinberg-dim5-rg-and-chiral-ckm-alpha"
   ],
   "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison",
+  "leanVerified": true,
   "text": "qou-flat-d4-operator-exhaustion-proof.md",
   "provenance": "authored"
 }

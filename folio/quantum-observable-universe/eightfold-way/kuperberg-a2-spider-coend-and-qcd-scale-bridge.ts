@@ -7,7 +7,7 @@ export default theorem({
     validation: "leanok",
   },
   title:
-    "Rank-$2$ Kuperberg $A_2$ web spider projector algebras, $\\dim_q(\\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q > 8$ across locally varying $q(x) > 1$ patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl coend sum $1^2 + 8^2 = 65$, and Caswell--Jones $\\mathrm{SU}(3)_c$ beta ladders",
+    "Rank-$2$ Kuperberg $A_2$ web spider projector algebras, $\\dim_q(\\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q > 8$ across locally varying $q(x) > 1$ patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl quantum Plancherel sum $[3]_q^4 + 2$, and Caswell--Jones $\\mathrm{SU}(3)_c$ beta ladders",
   uses: [
     "def:aether-parameter",
     "prop:color-su3-from-g2",

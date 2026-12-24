@@ -35,89 +35,83 @@ Refs:
 
 namespace QOU.MathlibExt.QPartitionCombinatorics
 
-/-! Base ring for the **algebraic** q-integer core (§7c): a generic `[Field R]`.
-The q-bracket / q-factorial / q-dimension / q-binomial and their algebraic
-identities hold over any field (the balanced `[n]_q` needs `q⁻¹` and division,
-hence a field, but no ordering). The `1 < q` positivity / nonvanishing lemmas
-below stay over `ℝ` — they are genuinely archimedean — and reference the generic
-`qBracket` etc. with `R := ℝ` inferred. -/
-variable {R : Type*} [Field R]
+/-! Base ring: a commutative ring `R`. The bracket, factorial, dimension and binomial divide
+through `Ring.inverse`, and each identity asks only that the elements it divides by are units.
+Over a field `Ring.inverse` is `⁻¹`; `qBracket_eq_ite` and `qBracket_eq_formula` give the
+displayed quotient there. The `1 < q` positivity lemmas are about the order and stay over `ℝ`. -/
+variable {R : Type*} [CommRing R]
 
 /-! ## q-bracket and q-factorial -/
 
-/-- The **q-bracket** `[n]_q = (q^n − q^{-n}) / (q − q⁻¹)` for `n : ℕ`.
-    At `n = 0` we set `[0]_q := 0`; for `n ≥ 1` the formula reduces to
-    `1 + q² + q⁴ + … + q^{2(n−1)}` (up to a `q^{-(n-1)}` factor). -/
-noncomputable def qBracket (q : R) (n : ℕ) : R :=
-  if n = 0 then 0
-  else (q ^ n - q ^ (-(n : ℤ))) / (q - q⁻¹)
+/-- The **q-bracket** `[n]_q = (q^n − q^{-n}) / (q − q⁻¹)` for `n : ℕ`: the canonical balanced
+q-integer. It vanishes at `n = 0`. -/
+noncomputable def qBracket (q : R) (n : ℕ) : R := QOU.QInteger.qIntBal q n
 
-/-- **Bridge to the canonical balanced bracket.**  The `n = 0` guard is
-redundant — `qIntBal q 0 = (1 − 1)/(q − q⁻¹) = 0` already — so the agreement is
-unconditional, on the degenerate locus too.  The `def` is kept because
-`qFactorial` and the `1 < q` positivity lemmas below unfold it. -/
+/-- **Bridge to the canonical balanced bracket.** -/
 theorem qBracket_eq_canonical (q : R) (n : ℕ) :
-    qBracket q n = QOU.QInteger.qIntBal q n := by
-  unfold qBracket
-  split_ifs with h
-  · subst h
-    simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
-  · simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, zpow_neg,
-      zpow_natCast, inv_pow]
+    qBracket q n = QOU.QInteger.qIntBal q n := rfl
+
+/-- The defining formula over a commutative ring. -/
+theorem qBracket_eq_inverse (q : R) (n : ℕ) :
+    qBracket q n = (q ^ n - Ring.inverse q ^ n) * Ring.inverse (q - Ring.inverse q) := rfl
 
 @[simp]
 theorem qBracket_zero (q : R) : qBracket q 0 = 0 := by
-  unfold qBracket; simp
+  simp [qBracket_eq_inverse]
 
-/-- **`[1]_q = 1` whenever the denominator is well-defined.**
-
-    Proved directly: `(q^1 - q^(-1)) / (q - q⁻¹) = (q - q⁻¹)/(q - q⁻¹) = 1`. -/
-theorem qBracket_one {q : R} (h_denom_ne : q - q⁻¹ ≠ 0) :
+/-- **`[1]_q = 1`** when `q − q⁻¹` is a unit. -/
+theorem qBracket_one_of_isUnit {q : R} (h : IsUnit (q - Ring.inverse q)) :
     qBracket q 1 = 1 := by
-  unfold qBracket
-  rw [if_neg (by decide : (1 : ℕ) ≠ 0), zpow_neg, zpow_natCast, pow_one]
-  exact div_self h_denom_ne
+  rw [qBracket_eq_inverse, pow_one, pow_one, Ring.mul_inverse_cancel _ h]
 
-/-- **`[2]_q = q + q⁻¹`** when `q ≠ 0` and the denominator is nonzero.
+/-- **`[2]_q = q + q⁻¹`** when `q − q⁻¹` is a unit. -/
+theorem qBracket_two_of_isUnit {q : R} (h : IsUnit (q - Ring.inverse q)) :
+    qBracket q 2 = q + Ring.inverse q :=
+  QOU.QInteger.qIntBal_two_of_isUnit q h
 
-    Proved via difference of squares:
-      `(q² − q⁻²) = (q − q⁻¹)(q + q⁻¹)`,
-    then `mul_div_cancel_left₀`. -/
-theorem qBracket_two {q : R} (hq_ne : q ≠ 0)
-    (h_denom_ne : q - q⁻¹ ≠ 0) :
-    qBracket q 2 = q + q⁻¹ := by
-  unfold qBracket
-  rw [if_neg (by decide : (2 : ℕ) ≠ 0)]
-  have h1 : q ^ (-((2 : ℕ) : ℤ)) = q⁻¹ ^ 2 := by
-    rw [zpow_neg, zpow_natCast, inv_pow]
-  rw [h1]
-  have h2 : q ^ (2 : ℕ) - q⁻¹ ^ 2 = (q - q⁻¹) * (q + q⁻¹) := by ring
-  rw [h2]
-  exact mul_div_cancel_left₀ (q + q⁻¹) h_denom_ne
-
-/-- **The if-guard is redundant: the closed formula already vanishes at `n = 0`.**
-`qBracket q n = (q^n − q^{-n}) / (q − q⁻¹)` for *every* `n` (at `n = 0` both sides are
-`0`), so downstream proofs may use the uniform formula without case-splitting. -/
-theorem qBracket_eq_formula (q : R) (n : ℕ) :
-    qBracket q n = (q ^ n - q ^ (-(n : ℤ))) / (q - q⁻¹) := by
-  rcases Nat.eq_zero_or_pos n with h | h
-  · subst h; simp [qBracket]
-  · rw [qBracket, if_neg h.ne']
-
-/-- **Balanced quantum-integer addition identity** `[a+b]_q = q^b·[a]_q + q^{-a}·[b]_q`.
-The defining relation behind the q-Pascal rule for the Gaussian binomial (and hence the
-Rogers–Szegő / continuous q-Hermite three-term recurrence). Verified at the formula level:
-`q^b(q^a−q^{-a}) + q^{-a}(q^b−q^{-b}) = q^{a+b} − q^{-a-b}`. -/
-theorem qBracket_add (q : R) (hq : q ≠ 0) (a b : ℕ) :
-    qBracket q (a + b) = q ^ b * qBracket q a + q ^ (-(a : ℤ)) * qBracket q b := by
-  simp only [qBracket_eq_formula]
-  rw [mul_div_assoc', mul_div_assoc', ← add_div]
-  congr 1
-  have e1 : q ^ (a + b) = q ^ a * q ^ b := pow_add q a b
-  have e2 : q ^ (-((a + b : ℕ) : ℤ)) = q ^ (-(a : ℤ)) * q ^ (-(b : ℤ)) := by
-    rw [← zpow_add₀ hq]; congr 1; omega
-  rw [e1, e2, ← zpow_natCast q a, ← zpow_natCast q b]
+/-- **Balanced quantum-integer addition identity** `[a+b]_q = q^b·[a]_q + q^{-a}·[b]_q`,
+with no hypothesis on `q`. The defining relation behind the q-Pascal rule for the Gaussian
+binomial, and hence the Rogers–Szegő / continuous q-Hermite three-term recurrence. -/
+theorem qBracket_add_inverse (q : R) (a b : ℕ) :
+    qBracket q (a + b) = q ^ b * qBracket q a + Ring.inverse q ^ a * qBracket q b := by
+  simp only [qBracket_eq_inverse]
   ring
+
+/-! ### Over a field
+
+Field forms below use `F`. -/
+
+variable {F : Type*} [Field F]
+
+/-- Over a field the bracket is the displayed quotient, with the value `0` at `n = 0`. -/
+theorem qBracket_eq_ite (q : F) (n : ℕ) :
+    qBracket q n = if n = 0 then 0 else (q ^ n - q ^ (-(n : ℤ))) / (q - q⁻¹) := by
+  split_ifs with h
+  · rw [h, qBracket_zero]
+  · rw [qBracket_eq_inverse, Ring.inverse_eq_inv', zpow_neg, zpow_natCast, inv_pow, div_eq_mul_inv]
+
+/-- **The quotient formula holds for every `n`**: at `n = 0` both sides are `0`. -/
+theorem qBracket_eq_formula (q : F) (n : ℕ) :
+    qBracket q n = (q ^ n - q ^ (-(n : ℤ))) / (q - q⁻¹) := by
+  rw [qBracket_eq_ite]
+  split_ifs with h
+  · simp [h]
+  · rfl
+
+/-- `[1]_q = 1` over a field, when `q − q⁻¹ ≠ 0`. -/
+theorem qBracket_one {q : F} (h_denom_ne : q - q⁻¹ ≠ 0) : qBracket q 1 = 1 :=
+  qBracket_one_of_isUnit (by rw [Ring.inverse_eq_inv']; exact h_denom_ne.isUnit)
+
+/-- `[2]_q = q + q⁻¹` over a field, when `q − q⁻¹ ≠ 0`. -/
+theorem qBracket_two {q : F} (_hq_ne : q ≠ 0) (h_denom_ne : q - q⁻¹ ≠ 0) :
+    qBracket q 2 = q + q⁻¹ := by
+  rw [qBracket_two_of_isUnit (by rw [Ring.inverse_eq_inv']; exact h_denom_ne.isUnit),
+    Ring.inverse_eq_inv']
+
+/-- The addition identity over a field, with an integer power. -/
+theorem qBracket_add (q : F) (_hq : q ≠ 0) (a b : ℕ) :
+    qBracket q (a + b) = q ^ b * qBracket q a + q ^ (-(a : ℤ)) * qBracket q b := by
+  rw [qBracket_add_inverse, Ring.inverse_eq_inv', zpow_neg, zpow_natCast, inv_pow]
 
 /-- The **q-factorial** `[n]_q! = ∏_{k=1}^n [k]_q`.
 
@@ -189,9 +183,7 @@ theorem q_pow_dom_inv_at_q_gt_one {q : ℝ} (n : ℕ) (hq : 1 < q) (hn : 1 ≤ n
 /-- For `q > 1` and `n ≥ 1`, the q-bracket `[n]_q > 0`. -/
 theorem qBracket_pos {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) :
     0 < qBracket q n := by
-  have hn_ne : n ≠ 0 := Nat.one_le_iff_ne_zero.mp hn
-  unfold qBracket
-  simp only [if_neg hn_ne]
+  rw [qBracket_eq_formula]
   apply div_pos
   · linarith [q_pow_dom_inv_at_q_gt_one n hq hn]
   · exact q_sub_q_inv_pos_at_q_gt_one hq
@@ -282,16 +274,27 @@ end Partition
     Computed as a fold over rows × columns, using
     `Partition.hookLength` for each cell. -/
 noncomputable def qDim (q : R) (lam : Partition) : R :=
-  qFactorial q lam.size /
-    (List.range lam.length).foldl
+  qFactorial q lam.size * Ring.inverse
+    ((List.range lam.length).foldl
       (fun acc i =>
         acc * (List.range ((lam[i]?).getD 0)).foldl
           (fun a j => a * qBracket q (Partition.hookLength lam i j))
           1)
-      1
+      1)
+
+/-- Over a field the dimension is the displayed quotient. -/
+theorem qDim_eq_div (q : F) (lam : Partition) :
+    qDim q lam = qFactorial q lam.size /
+      (List.range lam.length).foldl
+        (fun acc i =>
+          acc * (List.range ((lam[i]?).getD 0)).foldl
+            (fun a j => a * qBracket q (Partition.hookLength lam i j))
+            1)
+        1 := by
+  rw [qDim, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 @[simp]
-theorem qDim_nil (q : R) : qDim q [] = qFactorial q 0 / 1 := by
+theorem qDim_nil (q : R) : qDim q [] = 1 := by
   unfold qDim
   simp
 
@@ -824,7 +827,7 @@ theorem hookLength_addBoxRow_of_ne_corner
 /-- **THEOREM (q-Schur weight at H₂).** The Markov weight of partition
     lam ⊢ 2 is y_lam = q^{c(lam)} / [2]_q. This is the bridge between the
     content-sum formula and the explicitly-proved H₂ weights. -/
--- Ref: [wenzl1988] Theorem 5 specialised to n=2
+-- Ref: [wenzl1988] Theorem 3.6(a) at n = 2
 -- Ref: [leitner2026] prop:q-schur-y-lambda-closed-form (H₂ case)
 theorem qSchur_H2_content_bridge (q : ℝ) (hq : 1 < q) :
     contentSum [2] = 1 ∧ contentSum [1, 1] = -1 := by
@@ -847,26 +850,37 @@ Consolidates the third standard q-analog primitive alongside `qBracket`
       `(q;q)ₙ/((q;q)ₖ(q;q)_{n-k})`, a *different* normalization (e.g. `[2 choose 1]`
       is `q+q⁻¹` here vs `1+q` there). Not interchangeable. -/
 noncomputable def qBinom (q : R) (n k : ℕ) : R :=
-  qFactorial q n / (qFactorial q k * qFactorial q (n - k))
+  qFactorial q n * Ring.inverse (qFactorial q k * qFactorial q (n - k))
+
+/-- Over a field the binomial is the displayed quotient. -/
+theorem qBinom_eq_div (q : F) (n k : ℕ) :
+    qBinom q n k = qFactorial q n / (qFactorial q k * qFactorial q (n - k)) := by
+  rw [qBinom, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- `[n choose 0]_q = 1` when `[n]_q!` is a unit. -/
+theorem qBinom_zero_right_of_isUnit {q : R} {n : ℕ} (h : IsUnit (qFactorial q n)) :
+    qBinom q n 0 = 1 := by
+  rw [qBinom, qFactorial_zero, Nat.sub_zero, one_mul, Ring.mul_inverse_cancel _ h]
+
+/-- `[n choose n]_q = 1` when `[n]_q!` is a unit. -/
+theorem qBinom_self_of_isUnit {q : R} {n : ℕ} (h : IsUnit (qFactorial q n)) :
+    qBinom q n n = 1 := by
+  rw [qBinom, Nat.sub_self, qFactorial_zero, mul_one, Ring.mul_inverse_cancel _ h]
 
 /-- `[n choose 0]_q = 1` (for `q > 1`, so `[n]_q! ≠ 0`). -/
 theorem qBinom_zero_right {q : ℝ} (hq : 1 < q) (n : ℕ) :
-    qBinom q n 0 = 1 := by
-  unfold qBinom
-  rw [qFactorial_zero, Nat.sub_zero, one_mul]
-  exact div_self (qFactorial_ne_zero hq n)
+    qBinom q n 0 = 1 :=
+  qBinom_zero_right_of_isUnit (qFactorial_ne_zero hq n).isUnit
 
 /-- `[n choose n]_q = 1` (for `q > 1`). -/
 theorem qBinom_self {q : ℝ} (hq : 1 < q) (n : ℕ) :
-    qBinom q n n = 1 := by
-  unfold qBinom
-  rw [Nat.sub_self, qFactorial_zero, mul_one]
-  exact div_self (qFactorial_ne_zero hq n)
+    qBinom q n n = 1 :=
+  qBinom_self_of_isUnit (qFactorial_ne_zero hq n).isUnit
 
 /-- The Gaussian binomial is **positive** for `q > 1`. -/
 theorem qBinom_pos {q : ℝ} (hq : 1 < q) (n k : ℕ) :
     0 < qBinom q n k := by
-  unfold qBinom
+  rw [qBinom_eq_div]
   exact div_pos (qFactorial_pos hq n)
     (mul_pos (qFactorial_pos hq k) (qFactorial_pos hq (n - k)))
 

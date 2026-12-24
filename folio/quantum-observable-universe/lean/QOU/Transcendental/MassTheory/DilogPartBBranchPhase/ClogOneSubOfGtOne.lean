@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit
+import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit.PartialProductLogEqMseries
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!

@@ -1,0 +1,57 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3a5a8032c117",
+          "ts": "90fe06157840",
+          "lean": "4f9f56219caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:24:39.361Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "lean.ref QOU.BraidsAndKnots.FibreRankTwoAndE0Closure.fibre_rank_two_and_e0_closure_package (compiles, lean-direct): hypotheses match the .md one for one (strict ordered domain R, 1<q, 1<=a, q qi=1, a ai=1, the three balanced q-integer relations, dS+dL=bN^2, dL bN-relation, dL=1, Markov/Wedderburn equations, FibreRanks n d with d>=0, PolyBounded (coendRank d), s+1=n^2, the M1 relation). Conclusions match: item 1 (bN=q+qi, z(q+qi)=q^2, y13=0, (q+qi)^2 y21=1) via axiom5a_exterior_unit_pins_convention_D_and_h3_weights, item 2 (n=2, C(n,2)=1, s=3, RankNaturality n s 1 i.e. s+1=n^2 and s-1=n, 6 coendRank=(J+1)(J+2)(2J+3)) via aether_coend_growth_discharges_rank_two, with the equivalence to growth of d_k from polyBounded_coendRank_iff_eq_two; item 3 via u1_strictly_exceeds_backup_e0_and_tower_pos and proton_scales_incompatible_pole_order_with_e0. PR edit only adds a clause saying condition 3(b) implies growth of d_k; the hypothesis of the theorem is still polynomial growth of coendRank, as in Lean.",
+        "notes": "The clause '3(b) implies polynomial growth' is not formalised in this package: in Lean it is VacuumRingNoetherianRank.eq_two_of_noetherian, which takes the cited steps CupHilbert (Zhang 1998) and NoetherianSubexp (Stephenson-Zhang 1997) as named hypotheses with no instance. The link to def:quantum-observable-universe carries the citation; consider saying 'which condition 3(b) implies by [zhang1998] and Stephenson-Zhang'."
+      },
+      {
+        "field_hash": {
+          "md": "fd030e835f29",
+          "ts": "90fe06157840",
+          "lean": "4f9f56219caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol-i-particle-names-restamp-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:26:09.208Z",
+        "reviewed_sha": "6e76091b73f47ebaecf582871c51999e145e56bc",
+        "notes": "[re-stamp 2026-12-18] Diff read: particle names in the statement prose replaced by algebraic names (block, three-strand block, calibrated q_0, standard-tableau channels) for the three-volume reorg, on Carl's tap 'Yes, reword and re-attest'. No change to hypotheses, conclusions, formulas or the Lean, so the previous pass verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "d8a35185fdc4",
+          "ts": "90fe06157840",
+          "lean": "4f9f56219caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:30.446Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:46:30.446Z"
+}

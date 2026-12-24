@@ -17,10 +17,6 @@
     "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
     "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer"
   ],
-  "cites": [
-    "references/jones1987",
-    "references/geckpfeiffer2000"
-  ],
   "text": "markov-trace-hecke-functional-proof.md",
   "provenance": "authored"
 }

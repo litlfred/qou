@@ -92,6 +92,8 @@ for r in rows:
         o = byid[r['antiparticle_of']]
         if [[i, -e] for i, e in o['word']] != r['word']: bad.append((rid, 'not the mirror word of', o['id']))
         if 'lk' in o and r.get('lk') != -o['lk']: bad.append((rid, 'antiparticle lk sign'))
+from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+_WB_prov.stamp_staleness_metadata(wit, script_path=__file__, engine=wit.get("engine") or "python", q0_anchor=False)
 atomic_write_json(os.path.join(HERE, 'dictionary.witness.json'), q0_stamped(wit, "independent", 'producer reads no q0: braid-closure and knot-invariant data only'), indent=1)
 if bad:
     for b in bad: print('MISMATCH', b)

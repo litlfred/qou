@@ -55,6 +55,21 @@
         "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
         "evidence": "Only change: the link on 'the quartic coefficient' is removed, words kept; the sentence still says items 3 and 4 concern the leading form only. Statement items unchanged.",
         "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "bb638a814d05",
+          "ts": "2d40e9a27ed7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:53:12.461371Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Items 1-5 vs lean/QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume.lean: V41_zero_re/V41_zero_im (item 1), V41_even + nzPoly41_no_u3 via NeumannZagierParity.no_cubic_rung (item 2), imV41, imV41_pos_iff, imV41_neg_iff, imV41_zero_on_diagonal (item 3), signflip_forces_diagonal_cross (item 4), imV41_le_cuspModulus_reSq + imV41_leading_unreachable_of_lt (item 5). kappa = sqrt3/4 = cuspModulus, V41 = VOL_4_1 + i kappa u^2 as defined. 'not on the axes' is unformalised but immediate. Inline proof is brief but names the mechanism per item (evenness, kappa>0, Im^2>=0). Compiled clean 2026-12-18 (overlay), axioms propext/Classical.choice/Quot.sound. Note: Lean docstrings quote measured S(muon)/S(proton) values in comments only; no theorem uses them."
       }
     ]
   }

@@ -64,7 +64,7 @@ ring-membership claim about the leading structure, NOT a purely-cyclotomic claim
   AGENTS.md permanence principle (a proved algebraic piece is a correct
   contribution even while the total binding is not derived) — nothing more.
 
-Base ring: `[Field R]` for the symmetric q-integers `[k]_q = (qᵏ−q⁻ᵏ)/(q−q⁻¹)`
+Base ring: `[CommRing R]` for the symmetric q-integers `[k]_q = (qᵏ−q⁻ᵏ)/(q−q⁻¹)`
 (inverse `q⁻¹`; fibre q-deformation, no archimedean structure — AGENTS.md §7c
 allows `Field` for `x⁻¹`), plus a pure `[CommRing R]` companion for the
 division-free Habiro-tail polynomial identity. Sorry-free.

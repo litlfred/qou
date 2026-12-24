@@ -87,4 +87,15 @@ theorem cupcap_share_breaks_port_bound {q u : R} (hu : (q ^ 2 + 1) * u = q)
   have := (pos_iff_pos_of_mul_pos this).mp hpos
   linarith
 
+/-- **Bundled statement** for `prop:projector-share-port-bound`: (1) the two channel shares sum to
+one; (2) the projector share respects the port bound, with equality exactly at `q² = 1`; (3) the
+unnormalised cup–cap share breaks the bound whenever `q² + 1 < 4q`. -/
+theorem projector_share_port_bound_package {q s t u : R}
+    (hs : (q ^ 2 + 1) ^ 2 * s = q ^ 2) (ht : (q ^ 2 + 1) ^ 2 * t = q ^ 4 + q ^ 2 + 1)
+    (hu : (q ^ 2 + 1) * u = q) :
+    s + t = 1 ∧ (4 * s ≤ 1 ∧ (4 * s = 1 ↔ q ^ 2 = 1)) ∧ (q ^ 2 + 1 < 4 * q → 1 < 4 * u) :=
+  ⟨projector_shares_sum_one hs ht,
+    ⟨projector_share_port_bound hs, projector_share_port_eq_iff hs⟩,
+    fun hq => cupcap_share_breaks_port_bound hu hq⟩
+
 end QOU.Nuclear.ProjectorBondShare

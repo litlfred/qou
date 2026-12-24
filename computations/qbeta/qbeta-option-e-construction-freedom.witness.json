@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-12T08:51:35.029859+00:00",
-  "commitSha": "41be3a4da65e743c3e5b2d6c8394d0a1f1f2721d",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T17:25:00.790350+00:00",
+  "commitSha": "4bd70caa2a638861d24d654a5b8d807bbfa12c83",
   "assertions": [
     {
       "name": "imported_machinery_reproduces_the_gen_grouped_residual",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 34,
+  "durationMs": 158,
   "computation": "qbeta-option-e-construction-freedom",
   "scriptFile": "qbeta_option_e_construction_freedom_probe.py",
-  "scriptHash": "1a92638f854b",
-  "scriptCommitSha": "41be3a4da65e743c3e5b2d6c8394d0a1f1f2721d",
+  "scriptHash": "4ce465a5b87f",
+  "scriptCommitSha": "4bd70caa2a638861d24d654a5b8d807bbfa12c83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,12 +42,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

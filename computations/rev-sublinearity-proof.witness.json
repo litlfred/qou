@@ -39,7 +39,7 @@
   ],
   "checks_passed": 7,
   "checks_total": 7,
-  "computedAt": "2026-11-20T15:20:33.816872+00:00",
+  "computedAt": "2026-12-23T06:34:07.452237+00:00",
   "constants": {
     "A_sqrt2_predicted_REV_over_sqrt_n": "5.0959456500661407443",
     "A_sum_eps_odd": "3.6033777257198572643",
@@ -288,5 +288,9 @@
       "note": "no upper bound on REV established"
     }
   ],
-  "withdrawn": "REV = O(n^{3/4}) -- rested entirely on the refuted L2"
+  "withdrawn": "REV = O(n^{3/4}) -- rested entirely on the refuted L2",
+  "engine": "python",
+  "scriptFile": "rev_sublinearity_proof_probe.py",
+  "scriptHash": "ce75793fed45",
+  "commitSha": "59720b840120ebd39a9be0cac2c8c49802af3368"
 }

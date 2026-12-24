@@ -8,7 +8,7 @@ $$
   (q^2 + 1 + q^{-2})\,f_{2j+1}^2\,f_{2k+1}^2.
 $$
 
-Whenever $R$ is strict linearly ordered with $q > 1$, this commutator determinant is strictly positive across all $(2j + 1, 2k + 1) \in \{3, 5, 7\}^2$ and strictly increasing in $q$. Furthermore, extending $V_{(2,1)}$ by a third generation scalar $c_u, c_d > 0$ breaks the shared-word determinant-square lock: $\det\nolimits_3 M_u\cdot\det\nolimits_3 M_d = -c_u c_d < 0$.
+Whenever $R$ is strict linearly ordered with $q > 1$, this commutator determinant is strictly positive across all $(2j + 1, 2k + 1) \in \{3, 5, 7\}^2$, and it is strictly increasing in $q$: for $1 < q_1 < q_2$ its value at $q_1$ is strictly smaller than its value at $q_2$. Furthermore, for $q > 1$ and third-generation scalars $c_u, c_d > 0$, the block operators $M_u := \rho(\sigma_0)^3 \oplus c_u$ and $M_d := \rho(\sigma_1^{-1})^2 \oplus c_d$ on $R^3$ do not commute and break the shared-word determinant-square lock: $\det\nolimits_3 M_u\cdot\det\nolimits_3 M_d = -c_u c_d < 0$.
 
 2. *Orthogonal reality vanishing and coboundary rephasing invariance.* Over any commutative ring $R$, every purely real $3 \times 3$ mixing operator $V \in \mathrm{End}_R(R^3)$ has vanishing Jarlskog plaquette imaginary part $\mathrm{Im}(V_{12}V_{23}V_{13}^* V_{22}^*) = 0$ \cite{cabibbo1963, kobayashi-maskawa1973, jarlskog1985}, and every pair of real symmetric $3 \times 3$ mass-squared operators $(H_u, H_d)$ satisfies $\det\nolimits_3[H_u, H_d] = 0$. In the Gaussian ring $R[i] = R[T]/(T^2 + 1)$, for diagonal $H_d = \mathrm{diag}(d_1, d_2, d_3)$ and Hermitian $H_u$ with off-diagonal entries $(h_{12}, h_{23}, h_{13})$,
 

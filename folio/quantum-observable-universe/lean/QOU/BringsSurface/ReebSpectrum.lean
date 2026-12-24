@@ -64,8 +64,8 @@ structure ReebSpectrum (H : Type*) [AddCommGroup H] [Module ℂ H] where
 /-- **The identification, as a named hypothesis.** The Frobenius eigenvalues of
     `Z` are the `q`-powers of the Reeb spectrum of `R`.
 
-    This is the open content of bean `qou-qspc`. **No instance is provided** —
-    supplying one would assert the identification, which is exactly what is not
+    This is the open content of bean `qou-rsid` (successor of `qou-qspc`).
+    **No instance is provided** — supplying one would assert the identification, which is exactly what is not
     established. Downstream results take it as an explicit `[…]` hypothesis
     (§3b-cond) so the dependency is visible in the type. -/
 class HasReebSpectralCoords (Z : LocalQZetaFunction) {H : Type*}

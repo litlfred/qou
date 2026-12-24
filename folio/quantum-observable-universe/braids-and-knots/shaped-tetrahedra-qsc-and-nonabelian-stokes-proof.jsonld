@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.ShapedTetrahedraScAndNonAbelianStokes.shaped_tetrahedra_qsc_and_nonabelian_stokes",
+  "leanVerified": true,
   "text": "shaped-tetrahedra-qsc-and-nonabelian-stokes-proof.md",
   "provenance": "authored"
 }

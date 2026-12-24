@@ -1,12 +1,12 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#. verbatim quotation q:cantor-1867, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:5
 msgid "— Georg Cantor, doctoral thesis (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 msgstr "——格奥尔格·康托尔（Georg Cantor），博士论文（1867）：In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
@@ -32,7 +32,6 @@ msgstr "代价高昂的结果缓存于代码仓库中。数值见证与生成它
 msgid "In mathematics the art of proposing a question must be held of higher value than solving it."
 msgstr "在数学中，提出问题的艺术应比解决问题更受重视。"
 
-#. verbatim quotation q:pascal-1657, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:7
 msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
 msgstr "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. ——布莱兹·帕斯卡（Blaise Pascal），《致外省人信札》（Lettres provinciales，XVI，1657）"
@@ -66,19 +65,19 @@ msgid "This monograph is a work in progress. Many of its results are proved, som
 msgstr "本专著仍在撰写之中。其中许多结果已获证明，有些以已声明的猜想为条件，而若干与实验的比较还远未完成。发布本书是为了让他人能够检验、更正并在其基础上继续工作。欢迎有意义的贡献。贡献政策见<a0>贡献与作者身份</a0>。"
 
 #. Title of chapter block "chap:authors-note"
-#: folio/quantum-observable-universe/authors-note/authors-note.ts:4
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:16
 msgctxt "title"
 msgid "Author's Note"
 msgstr "作者说明"
+
+#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
+msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
+msgstr "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。"
 
 #: folio/quantum-observable-universe/authors-note/authors-note.ts:20
 msgctxt "title"
 msgid "Status, machine verification, compute stack, and contributions"
 msgstr "工作现状、机器验证、计算技术栈与贡献"
-
-#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
-msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
-msgstr "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。"
 
 #~ msgid "$-0.37$ ppb ($2.4\\sigma$)"
 #~ msgstr "$-0.37$ ppb（$2.4\\sigma$）"

@@ -24,6 +24,72 @@
         "reviewed_at": "2026-12-07T23:42:46.042Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "Read statement, proof and Lean QCalculus.FigureEightStokesQSeries.figureEight_stokes_leading. Lean definitions of G^j_m (exponent n(n-1)/2+kn = n(n+1)/2+mn with m=k-1), E1, W_{-1} and both sandwiches match the statement; the bundled theorem gives W(0), det=2, 2S+(0), 2S-(0) over any CommRing and the halved form under IsLeftRegular 2 (= 2 not a zero divisor). Rechecked Steps 2-4 by hand. lean-verify exit 0, sorry-free; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "b60cbce1c964",
+          "ts": "21e0bc68bc01"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:proof-drain-molecular-binding-2026-12-07 at 2026-12-07T23:42:46.042Z (md hash d48532ab37ac) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:proof-drain-molecular-binding-2026-12-07",
+          "reviewed_at": "2026-12-07T23:42:46.042Z",
+          "md": "d48532ab37ac"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "3a46e88191f5",
+          "ts": "21e0bc68bc01",
+          "lean": "d58ca91ddc87",
+          "lean_statement": "16e409bc2a18"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "3825a4574291",
+          "ts": "49f9e4cd3d7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18260",
+          "version": "v1"
+        },
+        "reviewed_tree": "62ae15a7583f003b29a754383544a9d82fc31f1e",
+        "evidence": "Statement and proof read clause by clause against the theorem named in lean.ref",
+        "notes": "Every clause of the statement (determinant for all m, orthogonality or recursion, integrality, det S = 1, inversion, constant terms) is a conjunct of the Lean theorem; the narrative steps follow the Lean lemmas. Reviewed by the author of the text, not by an independent reader."
+      },
+      {
+        "field_hash": {
+          "md": "3825a4574291",
+          "ts": "49f9e4cd3d7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18260",
+          "version": "v1"
+        },
+        "reviewed_tree": "a832bd0cf807cb073626f0a90654afbbd9a06ab3",
+        "evidence": "Statement and proof read clause by clause against the theorem named in lean.ref",
+        "notes": "Constant terms, the determinant of two consecutive rows for every m, the halves, det S = 1, inversion and the halved constant terms are conjuncts of the Lean theorem, now stated on 2x2 records. Reviewed by the author of the text, not by an independent reader."
       }
     ]
   }

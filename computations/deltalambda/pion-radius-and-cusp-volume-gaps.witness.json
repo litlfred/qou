@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T02:34:23.500128+00:00",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:33:08.144745+00:00",
+  "commitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
   "assertions": [
     {
       "name": "hopf_bond_wplane_annihilated",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 120,
   "computation": "pion-radius-and-cusp-volume-gaps",
   "scriptFile": "pion_radius_and_cusp_volume_gap_probe.py",
-  "scriptHash": "75b98d546a81",
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptHash": "f3b397584ecf",
+  "scriptCommitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -98,15 +98,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -147,7 +144,7 @@
         "n_cusps": 1,
         "vol": "2.02988321281931",
         "cusp_vol": "1.73205080756888",
-        "density": "0.85327608831408",
+        "density": "0.853276088314081",
         "A_assignment": 1,
         "cusp_vol_per_A": "1.73205080756888"
       },
@@ -179,20 +176,20 @@
         "n_cusps": 3,
         "vol": "10.1494160640965",
         "cusp_vol": "7.34846922834953",
-        "density": "0.724028769925461",
+        "density": "0.724028769925462",
         "A_assignment": 4,
         "cusp_vol_per_A": "1.83711730708738"
       },
       "L6a5": {
         "n_cusps": 3,
         "vol": "5.33348956689812",
-        "cusp_vol": "3.96862696659688",
-        "density": "0.744095758849488",
+        "cusp_vol": "3.96862696659689",
+        "density": "0.744095758849489",
         "A_assignment": 3,
-        "cusp_vol_per_A": "1.32287565553229"
+        "cusp_vol_per_A": "1.3228756555323"
       }
     },
-    "cusp_density_spread": "1.41225389617687",
+    "cusp_density_spread": "1.41225389617688",
     "facevalue_radius_coefficients": {
       "per_cusp_V2": "0.781592641796772029527011402840010256780706150542895891078375",
       "whole_B3_V6": "1.12725165178682661662260089857653340539469236754312544184212",

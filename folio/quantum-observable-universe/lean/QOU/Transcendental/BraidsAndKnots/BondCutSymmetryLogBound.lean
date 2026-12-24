@@ -28,6 +28,8 @@ import QOU.BraidsAndKnots.BondCutSymmetry
 
 namespace QOU.Hecke.BondCutSymmetryLogBound
 
+/-! Archimedean step: T3 `energySlope_eq_log_form`. The remaining 3 statement(s) of this file are one per module in the `BondCutSymmetryLogBound/` chain; import `QOU.Transcendental.BraidsAndKnots.BondCutSymmetryLogBound.EnergySlopeConvexLeTwoLog` for all of them. -/
+
 open QOU.Hecke.BondCutSymmetry
 
 section Real
@@ -53,58 +55,6 @@ theorem interface_mem {bpp bnn w : ℝ} (h : bnn ≤ bpp) (hw0 : 0 ≤ w) (hw1 :
   unfold interface
   constructor <;> nlinarith
 
-/-- **Invariant (1): the convex family bounds the slope.** For every weight in
-`[0, 1]`, `δ ≤ (e_nn - e_pp)/2`, with equality at `w = 0` (pure `σ⁻¹`
-interface). The *sign* can be flipped by a weight below the crossing; the
-*magnitude* cannot exceed half the like-species splitting, whatever the weight. -/
-theorem energySlope_convex_le {bpp bnn w : ℝ} (hnn : 0 < bnn) (h : bnn ≤ bpp)
-    (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
-    energySlope (-Real.log bpp) (-Real.log (interface bpp bnn w)) (-Real.log bnn)
-      ≤ (Real.log bpp - Real.log bnn) / 2 := by
-  have hmem := interface_mem h hw0 hw1
-  have hlog : Real.log bnn ≤ Real.log (interface bpp bnn w) :=
-    Real.log_le_log hnn hmem.1
-  unfold energySlope
-  linarith
-
-/-- With the pinned bonds `b_pp = q²/[2]_q`, `b_nn = q⁻²/[2]_q`, half the
-like-species splitting is exactly `2 ln q`: `b_pp/b_nn = q⁴`. -/
-theorem half_splitting_pinned {q : ℝ} (hq : 0 < q) :
-    (Real.log (q ^ 2 / (q + 1 / q)) - Real.log ((q ^ 2)⁻¹ / (q + 1 / q))) / 2
-      = 2 * Real.log q := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hsum : 0 < q + 1 / q := by positivity
-  have hpp : 0 < q ^ 2 / (q + 1 / q) := by positivity
-  have hnn : 0 < (q ^ 2)⁻¹ / (q + 1 / q) := by positivity
-  have hratio : q ^ 2 / (q + 1 / q) / ((q ^ 2)⁻¹ / (q + 1 / q)) = q ^ 4 := by
-    field_simp
-  rw [← Real.log_div (ne_of_gt hpp) (ne_of_gt hnn), hratio, Real.log_pow]
-  push_cast
-  ring
-
-/-- **Invariant (1), pinned: `δ ≤ 2 ln q` for every convex interface weight.**
-At `q₀` the bound is `0.2087`, attained at `w = 0`; the corpus sits at
-`-0.0218`. Through `bondSum_wellMixed_symmetry` the symmetry coefficient of
-*any* convex interface on a degree-`k` well-mixed graph is at most
-`(k/2)·ln q` per unit `E₀` — one order of magnitude below the SEMF target. -/
-theorem energySlope_convex_le_two_log {q w : ℝ} (hq : 1 ≤ q)
-    (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
-    energySlope (-Real.log (q ^ 2 / (q + 1 / q)))
-        (-Real.log (interface (q ^ 2 / (q + 1 / q)) ((q ^ 2)⁻¹ / (q + 1 / q)) w))
-        (-Real.log ((q ^ 2)⁻¹ / (q + 1 / q)))
-      ≤ 2 * Real.log q := by
-  have hq0 : 0 < q := by linarith
-  have hsum : 0 < q + 1 / q := by positivity
-  have hnn : 0 < (q ^ 2)⁻¹ / (q + 1 / q) := by positivity
-  have hle : (q ^ 2)⁻¹ / (q + 1 / q) ≤ q ^ 2 / (q + 1 / q) := by
-    apply div_le_div_of_nonneg_right _ hsum.le
-    have h1 : (1 : ℝ) ≤ q ^ 2 := by nlinarith
-    calc (q ^ 2)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ h1
-      _ ≤ q ^ 2 := h1
-  calc _ ≤ (Real.log (q ^ 2 / (q + 1 / q)) - Real.log ((q ^ 2)⁻¹ / (q + 1 / q))) / 2 :=
-        energySlope_convex_le hnn hle hw0 hw1
-    _ = 2 * Real.log q := half_splitting_pinned hq0
 
 end Real
-
 end QOU.Hecke.BondCutSymmetryLogBound

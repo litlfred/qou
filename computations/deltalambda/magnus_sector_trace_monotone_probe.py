@@ -114,7 +114,11 @@ def main():
     ap.add_argument("--A", type=int, nargs="+", default=[2, 3, 4])
     ap.add_argument("--dps", type=int, default=65)
     args = ap.parse_args()
-    mp.mp.dps = args.dps
+    with mp.workdps(max(args.dps, mp.mp.dps)):
+        _run(args)
+
+
+def _run(args):
     TE._WANT_DPS = args.dps
     q = base.Q0
 

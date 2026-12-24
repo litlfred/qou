@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-2007.08280v4/blocks/prose-sec-040",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Cohomological exponential periods are naive exponential periods",
+  "pageStart": 57,
+  "pageEnd": 57,
+  "text": "../sections/sec-040-10-cohomological-exponential-periods-are-naive-e.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2007.08280v4",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2007.08280v4",
+  "provenance": "ingested"
+}

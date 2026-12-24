@@ -9,6 +9,8 @@ Real `ciSup` convergence `mzv : List ℕ → ℝ`, stuffle limit theorem `mzv_mu
 zeta evaluations behind `QOU/Transcendental/` (`qou-dk7p`). The combinatorial stuffle algebra and
 finite-`N` homomorphism `zetaTruncField_mul` over arbitrary fields `[Field K]` live in
 `MathlibExt/MultipleZeta.lean`.
+
+Archimedean step: T3 `summable_succ_rpow_neg`. The remaining 10 statement(s) of this file are one per module in the `MultipleZetaReal/` chain; import `QOU.Transcendental.MathlibExt.MultipleZetaReal.MzvTwoTwo` for all of them.
 -/
 
 namespace MZV
@@ -157,69 +159,10 @@ theorem zetaTrunc_bddAbove {l : List ℕ} (h : Admissible l) : BddAbove (Set.ran
 /-- The **multiple zeta value** `ζ(s)`: the supremum of the truncated sums. -/
 noncomputable def mzv (l : List ℕ) : ℝ := ⨆ N, zetaTrunc l N
 
-theorem tendsto_zetaTrunc {l : List ℕ} (h : Admissible l) :
-    Tendsto (zetaTrunc l) atTop (𝓝 (mzv l)) :=
-  tendsto_atTop_ciSup (zetaTrunc_monotone l) (zetaTrunc_bddAbove h)
-
-theorem mzv_nonneg (l : List ℕ) : 0 ≤ mzv l :=
-  Real.iSup_nonneg fun N => zetaTrunc_nonneg l N
-
-@[simp] theorem mzv_nil : mzv [] = 1 := by simp [mzv]
-
-/-- **The stuffle (harmonic product) relation.** For admissible words `u, v`,
-`ζ(u) ζ(v) = ∑_{w ∈ u ∗ v} ζ(w)`. -/
-theorem mzv_mul {u v : List ℕ} (hu : Admissible u) (hv : Admissible v) :
-    mzv u * mzv v = ((stuffle u v).map mzv).sum := by
-  have h1 := (tendsto_zetaTrunc hu).mul (tendsto_zetaTrunc hv)
-  have h2 : Tendsto (fun N => ((stuffle u v).map fun w => zetaTrunc w N).sum) atTop
-      (𝓝 ((stuffle u v).map mzv).sum) :=
-    tendsto_list_sum _ fun w hw => tendsto_zetaTrunc (admissible_of_mem_stuffle hu hv w hw)
-  have h3 : (fun N => zetaTrunc u N * zetaTrunc v N) =
-      fun N => ((stuffle u v).map fun w => zetaTrunc w N).sum :=
-    funext fun N => zetaTrunc_mul N u v
-  rw [h3] at h1
-  exact tendsto_nhds_unique h1 h2
-
 /-! ## Depth one and two -/
 
 theorem zetaTrunc_singleton (s N : ℕ) :
     zetaTrunc [s] N = ∑ n ∈ range N, 1 / ((n : ℝ) + 1) ^ s := by
   simp [zetaTrunc_cons]
-
-/-- In depth one, `ζ(s) = ∑_{n ≥ 1} n^{-s}`. -/
-theorem mzv_singleton_eq_of_hasSum {s : ℕ} (hs : 2 ≤ s) {a : ℝ}
-    (h : HasSum (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ s) a) : mzv [s] = a := by
-  refine tendsto_nhds_unique (tendsto_zetaTrunc (admissible_singleton hs)) ?_
-  rw [show zetaTrunc [s] = fun N => ∑ n ∈ range N, 1 / ((n : ℝ) + 1) ^ s from
-    funext (zetaTrunc_singleton s)]
-  exact h.tendsto_sum_nat
-
-private theorem hasSum_shift {s : ℕ} (hs : s ≠ 0) {a : ℝ}
-    (h : HasSum (fun n : ℕ => 1 / (n : ℝ) ^ s) a) :
-    HasSum (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ s) a := by
-  have h' := (hasSum_nat_add_iff (f := fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ s) 1).mpr
-    (by simpa [hs] using h)
-  simpa [Nat.cast_add, Nat.cast_one] using h'
-
-/-- `ζ(2) = π²/6`. -/
-theorem mzv_singleton_two : mzv [2] = π ^ 2 / 6 :=
-  mzv_singleton_eq_of_hasSum le_rfl (hasSum_shift (by norm_num) hasSum_zeta_two)
-
-/-- `ζ(4) = π⁴/90`. -/
-theorem mzv_singleton_four : mzv [4] = π ^ 4 / 90 :=
-  mzv_singleton_eq_of_hasSum (by norm_num) (hasSum_shift (by norm_num) hasSum_zeta_four)
-
-/-- The depth-one stuffle relation `ζ(a) ζ(b) = ζ(a, b) + ζ(b, a) + ζ(a + b)`. -/
-theorem mzv_singleton_mul {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) :
-    mzv [a] * mzv [b] = mzv [a, b] + mzv [b, a] + mzv [a + b] := by
-  rw [mzv_mul (admissible_singleton ha) (admissible_singleton hb)]
-  simp [stuffle_cons_cons]
-  ring
-
-/-- `ζ(2, 2) = π⁴/120`, from `ζ(2)² = 2 ζ(2, 2) + ζ(4)`. -/
-theorem mzv_two_two : mzv [2, 2] = π ^ 4 / 120 := by
-  have h := mzv_singleton_mul (a := 2) (b := 2) le_rfl le_rfl
-  rw [mzv_singleton_two, show (2 : ℕ) + 2 = 4 from rfl, mzv_singleton_four] at h
-  linarith
 
 end MZV

@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian"
   ],
   "leanRef": "qou:MathlibExt.Electrical.CellDiracBridge.cell_dirac_bridge",
+  "leanVerified": true,
   "text": "cellular-dirac-bridge-proof.md",
   "provenance": "authored"
 }

@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
@@ -31,7 +32,6 @@ msgid "The Perron–Frobenius theorem. A nonnegative irreducible matrix has a si
 msgstr "佩龙–弗罗贝尼乌斯定理。非负不可约矩阵具有模最大的单正特征值及相应的正特征向量 \\cite{horn-johnson-2013}。它是热核数值备选方案（<a0>计算备选方案</a0>）、$q_0$ 处的高斯障碍（<a1>高斯障碍</a1>）以及马尔可夫链涨落分析（<a2>马尔可夫涨落</a2>）的基础。"
 
 #. Title of prose block "prose:classical-results-background"
-#: folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts:14
 #: folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts:5
 msgctxt "title"
 msgid "Background theorems cited, not restated"

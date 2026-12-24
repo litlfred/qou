@@ -14,8 +14,7 @@
   "kind": "remark",
   "title": "Unmapped genus-$4$ torus knot generators",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
-    "papers/quantum-observable-universe/blocks/rem-knot-formula-table"
+    "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
   "tags": [

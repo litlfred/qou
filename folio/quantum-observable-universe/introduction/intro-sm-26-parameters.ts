@@ -12,6 +12,7 @@ export default table({
   title:
     "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)",
   uses: [
+    "prop:btest-weinberg-unification-scale-free",
     "app:standard-model",
     "prose:sm-params-intro",
     "def:three-calibration-discipline",
@@ -34,6 +35,9 @@ export default table({
     "prop:hypercharge-fermat-cubic",
     "conj:weinberg-angle-categorical",
     "conj:weak-axial-cabibbo-cayley",
+    "conj:heavy-quark-yukawa-boundary-locks",
+    "conj:chiral-light-quark-mass-laws",
+    "conj:baryon-number-superselection",
     "prop:odd-strands-force-chirality",
     "prop:tau-leptonic-universality",
     "prop:em-coupling-fixed-point",
@@ -58,6 +62,9 @@ export default table({
     "thm:higgs-plancherel-and-spectral-quartic",
     "rem:sm-params-higgs-mass",
     "prop:heavy-quark-pendleton-ross-georgi-jarlskog",
+    "conj:bar-even-vertex-conjugate-mass",
+    "prop:charm-lock-coefficient-from-bar-even-mass",
+    "prop:strange-ratio-from-kaon-pion-core",
     "thm:complex-skew-cayley-full-ckm-jarlskog",
     "conj:common-scale-skew-cayley-ckm-texture",
     "thm:electroweak-unitarity-triangle-and-weinberg-rg",
@@ -78,6 +85,9 @@ export default table({
     "sec:introduction-named-choices",
   ],
   cites: [
+    "giveon-hall-sarid1991",
+    "lam2008-horizontal-symmetry",
+    "king2012-tbc",
     "codata2022",
     "pdg2024",
     "flag2024",
@@ -87,4 +97,18 @@ export default table({
     "antusch-drees-kersten-lindner-ratz2001",
   ],
   tags: ["introduction", "standard-model", "lagrangian", "parameters", "summary-table"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMYC4wdzs8kvnK8yzyuSXFK2 (15:43Z 2026-12-18), verbatim \"Adopt as named hypothesis\": rows 25 and 26 say that c10 = [3]_q^2 is derived from premise B (conj:bar-even-vertex-conjugate-mass, prop:charm-lock-coefficient-from-bar-even-mass), the norm g * gbar of the q-Clebsch, not g^2; named factor F11 retired.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG (15:43Z 2026-12-18), verbatim \"Replace with derived m_s\": rows 25 and 26 state the strange ratio 2 m_s = (2[3]_q[4]_q - 1)(m_u + m_d) as derived from leading-order GMOR and the N40 kaon-pion core (prop:strange-ratio-from-kaon-pion-core), conditional on N40, not as a postulate; the P7 postulate 2 m_s = 3[3]_q^2 (m_u + m_d) is retired. Row 25's NLO-ellipse value moves from 0.46103 (-0.23 sigma) to 0.56818 (+1.68 sigma), and the m_u(2 GeV) span to 1.94-2.30 MeV.",
+    },
+  ],
 });

@@ -1,25 +1,5 @@
 {
  "boundary": "QOU/Transcendental/",
- "quantities": {
-  "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
-   "BraidGeneric": [
-    "classical-choice"
-   ],
-   "braidBadSet": [
-    "classical-choice"
-   ],
-   "braidJonesRT": [
-    "classical-choice"
-   ],
-   "kashaevSigma": [
-    "classical-choice"
-   ]
-  },
-  "MathlibExt/CechPrincipalCircleClassification.lean": {
-   "paracompactCocycleChern": [
-    "classical-choice"
-   ]
-  }
- },
+ "quantities": {},
  "schema": "coev-routing/v1"
 }

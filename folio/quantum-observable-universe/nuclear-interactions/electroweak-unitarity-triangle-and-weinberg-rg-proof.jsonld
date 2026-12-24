@@ -22,6 +22,7 @@
     "papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure"
   ],
   "leanRef": "qou:QOU.StandardModel.ElectroweakTriangleAndWeinbergRG.electroweak_triangle_and_weinberg_rg_package",
+  "leanVerified": true,
   "text": "electroweak-unitarity-triangle-and-weinberg-rg-proof.md",
   "provenance": "authored"
 }

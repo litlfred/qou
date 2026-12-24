@@ -27,6 +27,7 @@
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianTiltedSum.lean
 -/
 import QOU.Transcendental.MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound.AbsTsumGaussianSubSqrtLe
 
 /-!
 # GaussianTailBound

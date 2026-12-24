@@ -75,3 +75,12 @@ Two producers were written and are committed. **No number was recomputed for
 the two findings, no manifest was edited, and no witness was retired.** The
 disagreements reported are measurements; which side is correct is not claimed
 in either case.
+
+## 2026-12-19 — option 2 applied
+
+`4he-binding-full-pipeline.witness.json` now carries
+`"auditOnly": "docs/audits/2026-08-30-tier-a-producers-status.md"`. No number
+changed. It is kept, not retired, under the owner's 2026-12-06 ruling ("Retire
+anything unless it's potentially useful"): `BraneGeometricResummation.lean`
+still cites its divergence. The mpf recomputation stays open for anyone who
+needs the tower's digits. With this, all four Tier-A witnesses are addressed.

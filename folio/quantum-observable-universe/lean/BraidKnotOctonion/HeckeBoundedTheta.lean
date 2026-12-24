@@ -30,28 +30,28 @@ namespace QOU.BraidKnot.Hecke
 
 open Finset Matrix QOU.MathlibExt.QPartitionCombinatorics QOU.BraidKnot.Keystone
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
 variable {V : Type*} [AddCommGroup V] [Module A V] [Module R V] [IsScalarTower R A V]
 
 /-! ## §1  The general statements -/
 
 /-- **The full twist acts by `θ_λ²`** on a bounded presentation.  `prod_jmEigen` is reused verbatim
 — it never mentioned a presentation. -/
-theorem fullTwistB_smul_eq_theta_sq (H : HeckeGeneratorsBelow R A q n) (hq : q ≠ 0)
+theorem fullTwistB_smul_eq_theta_sq {q : Rˣ} (H : HeckeGeneratorsBelow R A (q : R) n)
     {l : Partition} {m : ℕ} (hm : m < n) (e : Fin (m + 1) ≃ {c // c ∈ cells l}) (v : V)
     (hw : IsJMWeightB H v (jmEigen q e) (m + 1)) :
-    (deltaB H m ^ (m + 1)) • v = ((theta q l) ^ 2) • v := by
-  rw [fullTwistB_smul_of_weight H v _ m hm hw, prod_jmEigen q hq e]
+    (deltaB H m ^ (m + 1)) • v = ((thetaUnit q l : R) ^ 2) • v := by
+  rw [fullTwistB_smul_of_weight H v _ m hm hw, prod_jmEigen q e]
 
 /-- **The twist scalar is pinned, not merely permitted**, on a bounded presentation. -/
-theorem twistB_scalar_eq_theta_sq [NoZeroSMulDivisors R V] (H : HeckeGeneratorsBelow R A q n)
-    (hq : q ≠ 0) {l : Partition} {m : ℕ} (hm : m < n)
+theorem twistB_scalar_eq_theta_sq [NoZeroSMulDivisors R V] {q : Rˣ}
+    (H : HeckeGeneratorsBelow R A (q : R) n) {l : Partition} {m : ℕ} (hm : m < n)
     (e : Fin (m + 1) ≃ {c // c ∈ cells l}) (v : V) (hv : v ≠ 0) (s : R)
     (hw : IsJMWeightB H v (jmEigen q e) (m + 1))
     (hs : (deltaB H m ^ (m + 1)) • v = s • v) :
-    s = (theta q l) ^ 2 := by
-  have h := (fullTwistB_smul_eq_theta_sq H hq hm e v hw).symm.trans hs
-  have hz : (s - (theta q l) ^ 2) • v = 0 := by rw [sub_smul, h, sub_self]
+    s = (thetaUnit q l : R) ^ 2 := by
+  have h := (fullTwistB_smul_eq_theta_sq H hm e v hw).symm.trans hs
+  have hz : (s - (thetaUnit q l : R) ^ 2) • v = 0 := by rw [sub_smul, h, sub_self]
   rcases smul_eq_zero.mp hz with hc | hcv
   · linear_combination (norm := ring_nf) hc
   · exact absurd hcv hv
@@ -63,35 +63,35 @@ theorem contentSum_two_one : contentSum [2, 1] = 0 := by decide
 
 /-- Hence `θ_{(2,1)}² = 1`: the full twist of `B₃` is predicted to act **trivially** on the
 seminormal vector of the 2-dimensional block. -/
-theorem theta_two_one_sq (q : R) : (theta q [2, 1]) ^ 2 = 1 := by
-  unfold theta
+theorem theta_two_one_sq (q : Rˣ) : (thetaUnit q [2, 1]) ^ 2 = 1 := by
+  unfold thetaUnit
   rw [contentSum_two_one, zpow_zero, one_pow]
 
 /-! ## §3  The independent check -/
 
 section StdThree
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **The falsifiability check.**  `(σ₀σ₁)³ = 1` for the explicit `2×2` seminormal pair, by direct
 matrix computation — no Jucys–Murphy input whatsoever.
 
 This is the same number `θ_{(2,1)}² = 1` predicts, reached by a completely different route, so §1's
 conclusion is constrained by an independently-proved case rather than free. -/
-theorem stdTwo_fullTwist_eq_one (q : K) (hq : q ≠ 0) :
+theorem stdTwo_fullTwist_eq_one (q : K) (hq : IsUnit q) :
     (stdTwo0 q * stdTwo1 q) ^ 3 = 1 := by
   have e : (stdTwo0 q * stdTwo1 q) ^ 3
       = stdTwo0 q * stdTwo1 q * (stdTwo0 q * stdTwo1 q) * (stdTwo0 q * stdTwo1 q) := by
     rw [pow_succ, pow_succ, pow_one]
   rw [e]
+  have h := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [stdTwo0, stdTwo1, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    simp [stdTwo0, stdTwo1, Matrix.mul_apply, Fin.sum_univ_two] <;> grind
 
 /-- **The two routes agree.**  The Jucys–Murphy product of the eigenvalues on `e₀` is
 `1 · q² · q⁻² = 1`, and the full twist really is the identity.  Both sides are `θ_{(2,1)}²`. -/
-theorem stdTwoBelow3_twist_trivial (q : K) (hq : q ≠ 0) :
+theorem stdTwoBelow3_twist_trivial (q : K) (hq : IsUnit q) :
     jmProdB (stdTwoBelow3 q hq) 3 = 1 := by
   rw [stdTwoBelow3_jmProd_eq_fullTwist]
   exact stdTwo_fullTwist_eq_one q hq
@@ -101,10 +101,10 @@ on `e₀` equals `θ_{(2,1)}²`, on a 2-dimensional module.
 
 Left side computed from the JM spectrum; right side from the content sum of the partition. They are
 the same, and `stdTwo_fullTwist_eq_one` reaches it a third way from the matrices alone. -/
-theorem stdTwoBelow3_twist_eq_theta_sq (q : K) (hq : q ≠ 0) :
-    jmProdB (stdTwoBelow3 q hq) 3
-      = algebraMap K (Matrix (Fin 2) (Fin 2) K) ((theta q [2, 1]) ^ 2) := by
-  rw [stdTwoBelow3_twist_trivial q hq, theta_two_one_sq, map_one]
+theorem stdTwoBelow3_twist_eq_theta_sq (q : Kˣ) :
+    jmProdB (stdTwoBelow3 (q : K) q.isUnit) 3
+      = algebraMap K (Matrix (Fin 2) (Fin 2) K) ((thetaUnit q [2, 1] ^ 2 : Kˣ) : K) := by
+  rw [stdTwoBelow3_twist_trivial _ q.isUnit, theta_two_one_sq, Units.val_one, map_one]
 
 end StdThree
 
