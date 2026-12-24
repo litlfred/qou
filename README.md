@@ -102,8 +102,8 @@ and shows `—` for a chapter that has not been published.
 | II.7 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/quantum-observable-universe/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/knots-particles-confinement.pdf) |
 | II.8 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/quantum-observable-universe/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/eightfold-way.pdf) |
 | II.9 | Mass Analysis | [`mass-theory/`](folio/quantum-observable-universe/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-theory.pdf) |
-| II.10 | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower | [`mass-habiro-plancherel/`](folio/quantum-observable-universe/mass-habiro-plancherel/) | — |
-| II.11 | Post-Wall Archimedean Period and Three-Calibration Realisation | [`mass-archimedean-realisation/`](folio/quantum-observable-universe/mass-archimedean-realisation/) | — |
+| II.10 | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower | [`mass-habiro-plancherel/`](folio/quantum-observable-universe/mass-habiro-plancherel/) | [mass-habiro-plancherel.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-habiro-plancherel.pdf) |
+| II.11 | Post-Wall Archimedean Period and Three-Calibration Realisation | [`mass-archimedean-realisation/`](folio/quantum-observable-universe/mass-archimedean-realisation/) | [mass-archimedean-realisation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/mass-archimedean-realisation.pdf) |
 | II.12 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/quantum-observable-universe/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/nuclear-interactions.pdf) |
 | II.13 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/quantum-observable-universe/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/molecular-construction.pdf) |
 | II.14 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/quantum-observable-universe/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/chapters/organic-chemistry.pdf) |
@@ -213,9 +213,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1128 | 1114 | **1114 sorry-free (98.8%)** |
-| | Conjectures (open) | 355 | 304 | **229 class-axiomatised (64.5%)** |
-| | Definitions | 357 | 350 | — |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1209 | 1194 | **1194 sorry-free (98.8%)** |
+| | Conjectures (open) | 347 | 301 | **226 class-axiomatised (65.1%)** |
+| | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -252,11 +252,16 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AdicDeformation` | `AdicDeformation.lean` |
 | `MathlibExt.AdicDeformationGauge` | `AdicDeformationGauge.lean` |
 | `MathlibExt.AdicDeformationOneParameter` | `AdicDeformationOneParameter.lean` |
+| `MathlibExt.AdjointQuantum` | `AdjointQuantum.lean` |
+| `MathlibExt.AdjointUnitary` | `AdjointUnitary.lean` |
+| `MathlibExt.AdjointUnits` | `AdjointUnits.lean` |
 | `MathlibExt.AffineGroupPoints` | `AffineGroupPoints.lean` |
 | `MathlibExt.AffineGroupTorsors` | `AffineGroupTorsors.lean` |
 | `MathlibExt.AffineRelativeChains` | `AffineRelativeChains.lean` |
 | `MathlibExt.AffineSimplicialEmbedding` | `AffineSimplicialEmbedding.lean` |
 | `MathlibExt.AffineSimplicialSSet` | `AffineSimplicialSSet.lean` |
+| `MathlibExt.AffineTower` | `AffineTower.lean` |
+| `MathlibExt.AffineTowerStrands` | `AffineTowerStrands.lean` |
 | `MathlibExt.AlexandrovConeSheaf` | `AlexandrovConeSheaf.lean` |
 | `MathlibExt.AlgebraicKOne` | `AlgebraicKOne.lean` |
 | `MathlibExt.AlgebraicKOneEuclidean` | `AlgebraicKOneEuclidean.lean` |
@@ -265,11 +270,20 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AlienBridgeEquation` | `AlienBridgeEquation.lean` |
 | `MathlibExt.AlienDerivation` | `AlienDerivation.lean` |
 | `MathlibExt.AlternatingInsertion` | `AlternatingInsertion.lean` |
+| `MathlibExt.AlternatingMapShift` | `AlternatingMapShift.lean` |
 | `MathlibExt.AlternatingPairing` | `AlternatingPairing.lean` |
+| `MathlibExt.AmalgamFirstLetter` | `AmalgamFirstLetter.lean` |
+| `MathlibExt.AmalgamGates` | `AmalgamGates.lean` |
+| `MathlibExt.AnnulusOneStrand` | `AnnulusOneStrand.lean` |
+| `MathlibExt.AnnulusStrand` | `AnnulusStrand.lean` |
 | `MathlibExt.AntiInvolutionPalindrome` | `AntiInvolutionPalindrome.lean` |
+| `MathlibExt.ArrayThree` | `ArrayThree.lean` |
 | `MathlibExt.AssociatorGammaRelations` | `AssociatorGammaRelations.lean` |
 | `MathlibExt.AtomWordShadow` | `AtomWordShadow.lean` |
+| `MathlibExt.AverageProjection` | `AverageProjection.lean` |
+| `MathlibExt.AveragingCocycle` | `AveragingCocycle.lean` |
 | `MathlibExt.AveragingZigzag` | `AveragingZigzag.lean` |
+| `MathlibExt.BackwardRecursion` | `BackwardRecursion.lean` |
 | `MathlibExt.BalancedFullTwist` | `BalancedFullTwist.lean` |
 | `MathlibExt.BalancedPolarPart` | `BalancedPolarPart.lean` |
 | `MathlibExt.BalancedQuantumTwist` | `BalancedQuantumTwist.lean` |
@@ -281,13 +295,21 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BesselAiry` | `BesselAiry.lean` |
 | `MathlibExt.BetaSystem` | `BetaSystem.lean` |
 | `MathlibExt.BialgebraConvolution` | `BialgebraConvolution.lean` |
+| `MathlibExt.BijectiveModMaximal` | `BijectiveModMaximal.lean` |
 | `MathlibExt.BilinearTraceCyclicity` | `BilinearTraceCyclicity.lean` |
 | `MathlibExt.BilinearTraceRepBasis` | `BilinearTraceRepBasis.lean` |
+| `MathlibExt.BinaryIcosahedral` | `BinaryIcosahedral.lean` |
+| `MathlibExt.BinaryIcosahedralSL` | `BinaryIcosahedralSL.lean` |
+| `MathlibExt.BinaryIcosahedralTable` | `BinaryIcosahedralTable.lean` |
 | `MathlibExt.BindingQHermiteOscillator` | `BindingQHermiteOscillator.lean` |
 | `MathlibExt.BlochSuslinAndGoncharovB3` | `BlochSuslinAndGoncharovB3.lean` |
 | `MathlibExt.BlockCentreScalar` | `BlockCentreScalar.lean` |
 | `MathlibExt.BlockEmbedding` | `BlockEmbedding.lean` |
+| `MathlibExt.BlockHomology` | `BlockHomology.lean` |
 | `MathlibExt.BlockSchurDirichlet` | `BlockSchurDirichlet.lean` |
+| `MathlibExt.BorelAssembly` | `BorelAssembly.lean` |
+| `MathlibExt.BorelFreeHomology` | `BorelFreeHomology.lean` |
+| `MathlibExt.BorelFreeStable` | `BorelFreeStable.lean` |
 | `MathlibExt.BorelRank` | `BorelRank.lean` |
 | `MathlibExt.BorelStableGenerators` | `BorelStableGenerators.lean` |
 | `MathlibExt.BorelStateIntegralSummability` | `BorelStateIntegralSummability.lean` |
@@ -297,34 +319,48 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BostConnesHecke` | `BostConnesHecke.lean` |
 | `MathlibExt.BoundedOrderWronskian` | `BoundedOrderWronskian.lean` |
 | `MathlibExt.BoxIsotopy` | `BoxIsotopy.lean` |
+| `MathlibExt.BraidBlocks` | `BraidBlocks.lean` |
 | `MathlibExt.BraidedEventJoin` | `BraidedEventJoin.lean` |
 | `MathlibExt.BraidModular` | `BraidModular.lean` |
 | `MathlibExt.BraidModularKernel` | `BraidModularKernel.lean` |
 | `MathlibExt.BraidPeriodConjecture` | `BraidPeriodConjecture.lean` |
 | `MathlibExt.BranchedCoverRiemannHurwitz` | `BranchedCoverRiemannHurwitz.lean` |
 | `MathlibExt.BranchLocusSymmetry` | `BranchLocusSymmetry.lean` |
+| `MathlibExt.BrickTiling` | `BrickTiling.lean` |
 | `MathlibExt.BringCanonicalUniqueness` | `BringCanonicalUniqueness.lean` |
+| `MathlibExt.BringContactOrder` | `BringContactOrder.lean` |
 | `MathlibExt.BringCyclicFixedPoints` | `BringCyclicFixedPoints.lean` |
 | `MathlibExt.BringEllipticQuotients` | `BringEllipticQuotients.lean` |
+| `MathlibExt.BringHodgeSplitting` | `BringHodgeSplitting.lean` |
 | `MathlibExt.BringJacobianIsogeny` | `BringJacobianIsogeny.lean` |
 | `MathlibExt.BringJacobianProduct` | `BringJacobianProduct.lean` |
+| `MathlibExt.BringLinearAutomorphisms` | `BringLinearAutomorphisms.lean` |
 | `MathlibExt.BringLineStabilizer` | `BringLineStabilizer.lean` |
+| `MathlibExt.BringMirrorCohomology` | `BringMirrorCohomology.lean` |
+| `MathlibExt.BringOsculatingPlane` | `BringOsculatingPlane.lean` |
 | `MathlibExt.BringPlaneSextic` | `BringPlaneSextic.lean` |
 | `MathlibExt.BringPolarizationForm` | `BringPolarizationForm.lean` |
+| `MathlibExt.BringQuarterTurn` | `BringQuarterTurn.lean` |
 | `MathlibExt.BringSchottkyRelation` | `BringSchottkyRelation.lean` |
 | `MathlibExt.BringSiegelFixedLine` | `BringSiegelFixedLine.lean` |
+| `MathlibExt.BringSpinStructure` | `BringSpinStructure.lean` |
 | `MathlibExt.BringSymmetricLocus` | `BringSymmetricLocus.lean` |
 | `MathlibExt.BringSymmetricLocusPositivity` | `BringSymmetricLocusPositivity.lean` |
+| `MathlibExt.BringTritangentOrbits` | `BringTritangentOrbits.lean` |
+| `MathlibExt.BringTritangentPlanes` | `BringTritangentPlanes.lean` |
 | `MathlibExt.BringWeierstrassPoints` | `BringWeierstrassPoints.lean` |
 | `MathlibExt.BrionVertexCones` | `BrionVertexCones.lean` |
+| `MathlibExt.CanonicalAnticommutation` | `CanonicalAnticommutation.lean` |
 | `MathlibExt.CarrierCrossingQuantisation` | `CarrierCrossingQuantisation.lean` |
 | `MathlibExt.CategoricalPolyJets` | `CategoricalPolyJets.lean` |
 | `MathlibExt.CauchyBinet` | `CauchyBinet.lean` |
+| `MathlibExt.CausalSite` | `CausalSite.lean` |
 | `MathlibExt.CechAveragedCochain` | `CechAveragedCochain.lean` |
 | `MathlibExt.CechCentralExtensionObstruction` | `CechCentralExtensionObstruction.lean` |
 | `MathlibExt.CechChernClass` | `CechChernClass.lean` |
 | `MathlibExt.CechColimit` | `CechColimit.lean` |
 | `MathlibExt.CechColimitConverse` | `CechColimitConverse.lean` |
+| `MathlibExt.CechDuality` | `CechDuality.lean` |
 | `MathlibExt.CechGenus4Degree` | `CechGenus4Degree.lean` |
 | `MathlibExt.CechGenus4Nerve` | `CechGenus4Nerve.lean` |
 | `MathlibExt.CechGerbe` | `CechGerbe.lean` |
@@ -333,22 +369,28 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CechGoodRefinement` | `CechGoodRefinement.lean` |
 | `MathlibExt.CechH2ColimitAndBundleClassification` | `CechH2ColimitAndBundleClassification.lean` |
 | `MathlibExt.CechNerveNormalize` | `CechNerveNormalize.lean` |
+| `MathlibExt.CellularAlgebra` | `CellularAlgebra.lean` |
 | `MathlibExt.CellularEulerFibration` | `CellularEulerFibration.lean` |
 | `MathlibExt.CellularHodgeAndDolbeaultSplit` | `CellularHodgeAndDolbeaultSplit.lean` |
+| `MathlibExt.CentralBinomialCoefficients` | `CentralBinomialCoefficients.lean` |
 | `MathlibExt.CentralExtensionH2` | `CentralExtensionH2.lean` |
 | `MathlibExt.CentralExtensionObstruction` | `CentralExtensionObstruction.lean` |
 | `MathlibExt.ChainKunneth` | `ChainKunneth.lean` |
 | `MathlibExt.ChainNaturality` | `ChainNaturality.lean` |
 | `MathlibExt.ChainTensor` | `ChainTensor.lean` |
+| `MathlibExt.ChainTensorSymm` | `ChainTensorSymm.lean` |
 | `MathlibExt.ChapotonNewtonConjecture` | `ChapotonNewtonConjecture.lean` |
 | `MathlibExt.CharacterSecondMoment` | `CharacterSecondMoment.lean` |
 | `MathlibExt.ChartCell` | `ChartCell.lean` |
 | `MathlibExt.ChartCellGood` | `ChartCellGood.lean` |
+| `MathlibExt.ChartDenominator` | `ChartDenominator.lean` |
 | `MathlibExt.CitedClusterDilog` | `CitedClusterDilog.lean` |
 | `MathlibExt.CitedLatticeBonds` | `CitedLatticeBonds.lean` |
 | `MathlibExt.CitedLatticeCounts` | `CitedLatticeCounts.lean` |
 | `MathlibExt.CitedLatticeCubBonds` | `CitedLatticeCubBonds.lean` |
 | `MathlibExt.CitedPBWCrystal` | `CitedPBWCrystal.lean` |
+| `MathlibExt.ClosedSwelling` | `ClosedSwelling.lean` |
+| `MathlibExt.CoalgebraExp` | `CoalgebraExp.lean` |
 | `MathlibExt.CobdDuality` | `CobdDuality.lean` |
 | `MathlibExt.CocycleTorsor` | `CocycleTorsor.lean` |
 | `MathlibExt.CoefficientChange` | `CoefficientChange.lean` |
@@ -357,8 +399,12 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ColourCubicHomogeneous` | `ColourCubicHomogeneous.lean` |
 | `MathlibExt.CombinatorialMapEuler` | `CombinatorialMapEuler.lean` |
 | `MathlibExt.CombinatorialMapQuotient` | `CombinatorialMapQuotient.lean` |
+| `MathlibExt.CommensurableReduction` | `CommensurableReduction.lean` |
+| `MathlibExt.CommutatorShift` | `CommutatorShift.lean` |
+| `MathlibExt.CommutingInvolution` | `CommutingInvolution.lean` |
 | `MathlibExt.CommutingUnitFamilies` | `CommutingUnitFamilies.lean` |
 | `MathlibExt.CompactVanishing` | `CompactVanishing.lean` |
+| `MathlibExt.ComplexHoms` | `ComplexHoms.lean` |
 | `MathlibExt.ComplexSpan` | `ComplexSpan.lean` |
 | `MathlibExt.ConcentratedColumnCollapse` | `ConcentratedColumnCollapse.lean` |
 | `MathlibExt.ConeAcyclic` | `ConeAcyclic.lean` |
@@ -368,6 +414,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ConnectedGroupoidGerbe` | `ConnectedGroupoidGerbe.lean` |
 | `MathlibExt.ConstantGroupScheme` | `ConstantGroupScheme.lean` |
 | `MathlibExt.ContactForms` | `ContactForms.lean` |
+| `MathlibExt.ContMDiffChart` | `ContMDiffChart.lean` |
 | `MathlibExt.ConvolutionAlgebra` | `ConvolutionAlgebra.lean` |
 | `MathlibExt.CoordinateTransvections` | `CoordinateTransvections.lean` |
 | `MathlibExt.CopiesChains` | `CopiesChains.lean` |
@@ -377,11 +424,25 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CosimplicialIdentities` | `CosimplicialIdentities.lean` |
 | `MathlibExt.CosimplicialTwistedCocycle` | `CosimplicialTwistedCocycle.lean` |
 | `MathlibExt.CoveringMonodromy` | `CoveringMonodromy.lean` |
+| `MathlibExt.CoveringVoltage` | `CoveringVoltage.lean` |
+| `MathlibExt.CrossedGroupoid` | `CrossedGroupoid.lean` |
+| `MathlibExt.CrossedGroupoidDescent` | `CrossedGroupoidDescent.lean` |
+| `MathlibExt.CrossedGroupoidEquivalence` | `CrossedGroupoidEquivalence.lean` |
+| `MathlibExt.CrossingChains` | `CrossingChains.lean` |
+| `MathlibExt.CrossingChainsMoves` | `CrossingChainsMoves.lean` |
+| `MathlibExt.CrossingChainsSum` | `CrossingChainsSum.lean` |
+| `MathlibExt.CrossingChainsTransfer` | `CrossingChainsTransfer.lean` |
+| `MathlibExt.CrossingChainsTwist` | `CrossingChainsTwist.lean` |
 | `MathlibExt.CrossingModelPairLocality` | `CrossingModelPairLocality.lean` |
 | `MathlibExt.CrossingMomentAlgebra` | `CrossingMomentAlgebra.lean` |
 | `MathlibExt.CrossingMomentHankel` | `CrossingMomentHankel.lean` |
 | `MathlibExt.CrossingMoments` | `CrossingMoments.lean` |
+| `MathlibExt.CrossProduct` | `CrossProduct.lean` |
 | `MathlibExt.CrystalBallReciprocity` | `CrystalBallReciprocity.lean` |
+| `MathlibExt.CrystalBase` | `CrystalBase.lean` |
+| `MathlibExt.CubicBound` | `CubicBound.lean` |
+| `MathlibExt.CubicSplittingField` | `CubicSplittingField.lean` |
+| `MathlibExt.CupAlgebraNoetherian` | `CupAlgebraNoetherian.lean` |
 | `MathlibExt.CupAlgebraNotNoetherian` | `CupAlgebraNotNoetherian.lean` |
 | `MathlibExt.CupAlgebraNotNoetherianAll` | `CupAlgebraNotNoetherianAll.lean` |
 | `MathlibExt.CupEigenspace` | `CupEigenspace.lean` |
@@ -389,6 +450,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CuspWindingLattice` | `CuspWindingLattice.lean` |
 | `MathlibExt.CycleClass` | `CycleClass.lean` |
 | `MathlibExt.CycleCountSwap` | `CycleCountSwap.lean` |
+| `MathlibExt.CyclicPrism` | `CyclicPrism.lean` |
 | `MathlibExt.CyclicQuantumDilog` | `CyclicQuantumDilog.lean` |
 | `MathlibExt.CyclicRotationCharacter` | `CyclicRotationCharacter.lean` |
 | `MathlibExt.CyclotomicDegree` | `CyclotomicDegree.lean` |
@@ -400,20 +462,26 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.DedekindGL` | `DedekindGL.lean` |
 | `MathlibExt.DedekindLocalData` | `DedekindLocalData.lean` |
 | `MathlibExt.DedekindStability` | `DedekindStability.lean` |
+| `MathlibExt.DeligneGoncharovNumbers` | `DeligneGoncharovNumbers.lean` |
 | `MathlibExt.DemazureOperator` | `DemazureOperator.lean` |
 | `MathlibExt.DerivationConnection` | `DerivationConnection.lean` |
 | `MathlibExt.DetFin` | `DetFin.lean` |
 | `MathlibExt.DetOneAddMinors` | `DetOneAddMinors.lean` |
+| `MathlibExt.DetPairSums` | `DetPairSums.lean` |
+| `MathlibExt.DiagonalHomology` | `DiagonalHomology.lean` |
 | `MathlibExt.DimensionZero` | `DimensionZero.lean` |
 | `MathlibExt.DiracPropagator` | `DiracPropagator.lean` |
 | `MathlibExt.DirectionalWronskian` | `DirectionalWronskian.lean` |
+| `MathlibExt.DirectSumCancellation` | `DirectSumCancellation.lean` |
 | `MathlibExt.DirichletApprox` | `DirichletApprox.lean` |
 | `MathlibExt.DirichletInverseSystem` | `DirichletInverseSystem.lean` |
+| `MathlibExt.DiscreteWronskian` | `DiscreteWronskian.lean` |
 | `MathlibExt.DividedPowerBialgebra` | `DividedPowerBialgebra.lean` |
 | `MathlibExt.DividedPowerHurwitzRing` | `DividedPowerHurwitzRing.lean` |
 | `MathlibExt.DividedPowerSL2Tower` | `DividedPowerSL2Tower.lean` |
 | `MathlibExt.DomainWallZeroMode` | `DomainWallZeroMode.lean` |
 | `MathlibExt.DoublyPeriodicLiouville` | `DoublyPeriodicLiouville.lean` |
+| `MathlibExt.DualFamily` | `DualFamily.lean` |
 | `MathlibExt.DualSurjective` | `DualSurjective.lean` |
 | `MathlibExt.DworkExp` | `DworkExp.lean` |
 | `MathlibExt.EDCoherentLocality` | `EDCoherentLocality.lean` |
@@ -422,18 +490,28 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.EmodEqOfCastSub` | `EmodEqOfCastSub.lean` |
 | `MathlibExt.EmptyPolytopeSpecialValue` | `EmptyPolytopeSpecialValue.lean` |
 | `MathlibExt.EndBaseChange` | `EndBaseChange.lean` |
-| `MathlibExt.EndSemisimple` | `EndSemisimple.lean` |
+| `MathlibExt.EndDeterminant` | `EndDeterminant.lean` |
+| `MathlibExt.EndEntries` | `EndEntries.lean` |
+| `MathlibExt.EndMap` | `EndMap.lean` |
 | `MathlibExt.EndSemisimpleGeneral` | `EndSemisimpleGeneral.lean` |
+| `MathlibExt.EquivariantBijection` | `EquivariantBijection.lean` |
 | `MathlibExt.EquivariantFormAdjoint` | `EquivariantFormAdjoint.lean` |
 | `MathlibExt.EquivariantFormD` | `EquivariantFormD.lean` |
 | `MathlibExt.EquivariantReducibleImages` | `EquivariantReducibleImages.lean` |
+| `MathlibExt.EquivariantTubeHom` | `EquivariantTubeHom.lean` |
 | `MathlibExt.EulerCharacteristic` | `EulerCharacteristic.lean` |
 | `MathlibExt.EulerCharExactSequence` | `EulerCharExactSequence.lean` |
 | `MathlibExt.EulerCharFinite` | `EulerCharFinite.lean` |
+| `MathlibExt.ExistsMinOfFinite` | `ExistsMinOfFinite.lean` |
+| `MathlibExt.ExpandHom` | `ExpandHom.lean` |
 | `MathlibExt.ExtensionClass` | `ExtensionClass.lean` |
 | `MathlibExt.ExteriorContactProjection` | `ExteriorContactProjection.lean` |
+| `MathlibExt.ExteriorTop` | `ExteriorTop.lean` |
+| `MathlibExt.ExteriorWedgeBasis` | `ExteriorWedgeBasis.lean` |
 | `MathlibExt.FaceCount` | `FaceCount.lean` |
 | `MathlibExt.FactorialMultiplication` | `FactorialMultiplication.lean` |
+| `MathlibExt.FaddeevNotPole` | `FaddeevNotPole.lean` |
+| `MathlibExt.FibreAlternating` | `FibreAlternating.lean` |
 | `MathlibExt.FibreBraidingRankOne` | `FibreBraidingRankOne.lean` |
 | `MathlibExt.FibreCoend` | `FibreCoend.lean` |
 | `MathlibExt.FibreCoendAntipode` | `FibreCoendAntipode.lean` |
@@ -441,22 +519,38 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FibreCoendFunctional` | `FibreCoendFunctional.lean` |
 | `MathlibExt.FibreCoendFunctor` | `FibreCoendFunctor.lean` |
 | `MathlibExt.FibreCoendTwist` | `FibreCoendTwist.lean` |
+| `MathlibExt.FibreExact` | `FibreExact.lean` |
+| `MathlibExt.FibreIsom` | `FibreIsom.lean` |
+| `MathlibExt.FibreIsomClosed` | `FibreIsomClosed.lean` |
+| `MathlibExt.FibreIsomFlat` | `FibreIsomFlat.lean` |
+| `MathlibExt.FibreIsomFunctor` | `FibreIsomFunctor.lean` |
+| `MathlibExt.FibreIsomGerbe` | `FibreIsomGerbe.lean` |
+| `MathlibExt.FibreIsomPartial` | `FibreIsomPartial.lean` |
+| `MathlibExt.FibreIsomPoints` | `FibreIsomPoints.lean` |
 | `MathlibExt.FibreLoopScalar` | `FibreLoopScalar.lean` |
 | `MathlibExt.FibrePowers` | `FibrePowers.lean` |
+| `MathlibExt.FibreRank` | `FibreRank.lean` |
 | `MathlibExt.FibreTorsionFree` | `FibreTorsionFree.lean` |
 | `MathlibExt.FilterDvdEmod` | `FilterDvdEmod.lean` |
 | `MathlibExt.FilteredComplexSpectralSequence` | `FilteredComplexSpectralSequence.lean` |
 | `MathlibExt.FinitelyGeneratedConeClosed` | `FinitelyGeneratedConeClosed.lean` |
+| `MathlibExt.FirstCoordinateShift` | `FirstCoordinateShift.lean` |
 | `MathlibExt.FiveTwoCubicRational` | `FiveTwoCubicRational.lean` |
+| `MathlibExt.FiveTwoCubicSignature` | `FiveTwoCubicSignature.lean` |
 | `MathlibExt.FiveTwoFiveTermArguments` | `FiveTwoFiveTermArguments.lean` |
 | `MathlibExt.FiveTwoLevelSevenLadder` | `FiveTwoLevelSevenLadder.lean` |
 | `MathlibExt.FiveTwoRogersExtend` | `FiveTwoRogersExtend.lean` |
 | `MathlibExt.FlagBasis` | `FlagBasis.lean` |
 | `MathlibExt.FlatOfRegularComplete` | `FlatOfRegularComplete.lean` |
 | `MathlibExt.FormalBorelDividedPower` | `FormalBorelDividedPower.lean` |
+| `MathlibExt.FormalExtension` | `FormalExtension.lean` |
+| `MathlibExt.FormalIntertwine` | `FormalIntertwine.lean` |
 | `MathlibExt.FormalLaurentResidue` | `FormalLaurentResidue.lean` |
+| `MathlibExt.FormalNatural` | `FormalNatural.lean` |
 | `MathlibExt.FormalResidue` | `FormalResidue.lean` |
 | `MathlibExt.FormalWeierstrassLaurentODE` | `FormalWeierstrassLaurentODE.lean` |
+| `MathlibExt.FoxCalculusClosedBraid` | `FoxCalculusClosedBraid.lean` |
+| `MathlibExt.FreeActionSection` | `FreeActionSection.lean` |
 | `MathlibExt.FreeAlgebraTriangularOperators` | `FreeAlgebraTriangularOperators.lean` |
 | `MathlibExt.FreedmanHeGenusHandleNeedsVanishingLinking` | `FreedmanHeGenusHandleNeedsVanishingLinking.lean` |
 | `MathlibExt.FreeGradedCommutative` | `FreeGradedCommutative.lean` |
@@ -466,17 +560,24 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FrobeniusPowerSums` | `FrobeniusPowerSums.lean` |
 | `MathlibExt.FundamentalClass` | `FundamentalClass.lean` |
 | `MathlibExt.GammaRationalRelations` | `GammaRationalRelations.lean` |
+| `MathlibExt.GateChains` | `GateChains.lean` |
 | `MathlibExt.GaussianWindowSum` | `GaussianWindowSum.lean` |
 | `MathlibExt.GaussSumModFour` | `GaussSumModFour.lean` |
 | `MathlibExt.GaussSumSpectralDual` | `GaussSumSpectralDual.lean` |
+| `MathlibExt.GeneralizedWeylAlgebra` | `GeneralizedWeylAlgebra.lean` |
 | `MathlibExt.GeneralLinearStability` | `GeneralLinearStability.lean` |
 | `MathlibExt.GenericConeDecomposition` | `GenericConeDecomposition.lean` |
+| `MathlibExt.GenericIntertwiner` | `GenericIntertwiner.lean` |
+| `MathlibExt.GenericSolution` | `GenericSolution.lean` |
+| `MathlibExt.GenusFourSignatures` | `GenusFourSignatures.lean` |
 | `MathlibExt.GenWronskian` | `GenWronskian.lean` |
 | `MathlibExt.GerbeCentralExtensionAndCocycleComparison` | `GerbeCentralExtensionAndCocycleComparison.lean` |
 | `MathlibExt.GermStabiliserCyclic` | `GermStabiliserCyclic.lean` |
 | `MathlibExt.GLTower` | `GLTower.lean` |
+| `MathlibExt.GlueMatrixUnits` | `GlueMatrixUnits.lean` |
 | `MathlibExt.GradedCommutativeSeries` | `GradedCommutativeSeries.lean` |
 | `MathlibExt.GramNondegenerate` | `GramNondegenerate.lean` |
+| `MathlibExt.GramRowExtend` | `GramRowExtend.lean` |
 | `MathlibExt.GridNonabelianStokes` | `GridNonabelianStokes.lean` |
 | `MathlibExt.GromovChains` | `GromovChains.lean` |
 | `MathlibExt.GromovSingularChains` | `GromovSingularChains.lean` |
@@ -484,8 +585,10 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GroundRingCore` | `GroundRingCore.lean` |
 | `MathlibExt.GroupAlgebraCenter` | `GroupAlgebraCenter.lean` |
 | `MathlibExt.GroupCohomologyDuality` | `GroupCohomologyDuality.lean` |
+| `MathlibExt.GroupCohomologyNaturality` | `GroupCohomologyNaturality.lean` |
 | `MathlibExt.GroupCohomologyResolution` | `GroupCohomologyResolution.lean` |
 | `MathlibExt.GroupExtensionHomology` | `GroupExtensionHomology.lean` |
+| `MathlibExt.GroupHomologyBaseChange` | `GroupHomologyBaseChange.lean` |
 | `MathlibExt.GroupHomologyDirectedColimit` | `GroupHomologyDirectedColimit.lean` |
 | `MathlibExt.GroupHomologyDirectedUnion` | `GroupHomologyDirectedUnion.lean` |
 | `MathlibExt.GroupHomologyNormal` | `GroupHomologyNormal.lean` |
@@ -494,6 +597,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GroupHomologyTransfer` | `GroupHomologyTransfer.lean` |
 | `MathlibExt.GroupKunneth` | `GroupKunneth.lean` |
 | `MathlibExt.GroupLikeQuantumPressure` | `GroupLikeQuantumPressure.lean` |
+| `MathlibExt.GroupsOrder144And252` | `GroupsOrder144And252.lean` |
 | `MathlibExt.H4VertexEnergy` | `H4VertexEnergy.lean` |
 | `MathlibExt.HadamardRecurrence` | `HadamardRecurrence.lean` |
 | `MathlibExt.HalfOpenSimplexCount` | `HalfOpenSimplexCount.lean` |
@@ -526,10 +630,15 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HomogeneousCoordinates` | `HomogeneousCoordinates.lean` |
 | `MathlibExt.HomogeneousRegular` | `HomogeneousRegular.lean` |
 | `MathlibExt.HomologicalStability` | `HomologicalStability.lean` |
+| `MathlibExt.HomologyBialgebra` | `HomologyBialgebra.lean` |
+| `MathlibExt.HomologyCoalgebra` | `HomologyCoalgebra.lean` |
 | `MathlibExt.HomologyConjugate` | `HomologyConjugate.lean` |
+| `MathlibExt.HomologyCross` | `HomologyCross.lean` |
+| `MathlibExt.HomologyEquivalence` | `HomologyEquivalence.lean` |
 | `MathlibExt.HomologyOfCycles` | `HomologyOfCycles.lean` |
 | `MathlibExt.HomotopyDescent` | `HomotopyDescent.lean` |
 | `MathlibExt.HomotopyGroupFunctor` | `HomotopyGroupFunctor.lean` |
+| `MathlibExt.HomotopyGroupTensor` | `HomotopyGroupTensor.lean` |
 | `MathlibExt.HomotopyLifting` | `HomotopyLifting.lean` |
 | `MathlibExt.HopfAntipodeAntimul` | `HopfAntipodeAntimul.lean` |
 | `MathlibExt.HopfGroupLikeAntipode` | `HopfGroupLikeAntipode.lean` |
@@ -538,17 +647,33 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HorizontalContour` | `HorizontalContour.lean` |
 | `MathlibExt.HorizontalLineNeZero` | `HorizontalLineNeZero.lean` |
 | `MathlibExt.HorizontalLineSubNeZero` | `HorizontalLineSubNeZero.lean` |
+| `MathlibExt.HorizontalTrace` | `HorizontalTrace.lean` |
+| `MathlibExt.HorizontalTraceMonoidal` | `HorizontalTraceMonoidal.lean` |
+| `MathlibExt.HorizontalTraceTurn` | `HorizontalTraceTurn.lean` |
+| `MathlibExt.HurewiczBaseChange` | `HurewiczBaseChange.lean` |
+| `MathlibExt.HurewiczPrimitive` | `HurewiczPrimitive.lean` |
 | `MathlibExt.HurwitzBessel` | `HurwitzBessel.lean` |
 | `MathlibExt.HurwitzExpLog` | `HurwitzExpLog.lean` |
 | `MathlibExt.HurwitzInversionMirror` | `HurwitzInversionMirror.lean` |
+| `MathlibExt.HyperbolicDihedral` | `HyperbolicDihedral.lean` |
 | `MathlibExt.HyperellipticOnePointRiemannRoch` | `HyperellipticOnePointRiemannRoch.lean` |
 | `MathlibExt.HypermapEuler` | `HypermapEuler.lean` |
 | `MathlibExt.IdemCorner` | `IdemCorner.lean` |
 | `MathlibExt.IdemOrder` | `IdemOrder.lean` |
 | `MathlibExt.IdempotentBaseChange` | `IdempotentBaseChange.lean` |
+| `MathlibExt.IdempotentRank` | `IdempotentRank.lean` |
+| `MathlibExt.IdempotentRankAtStalk` | `IdempotentRankAtStalk.lean` |
+| `MathlibExt.IndependentDet` | `IndependentDet.lean` |
 | `MathlibExt.IndiscreteChains` | `IndiscreteChains.lean` |
 | `MathlibExt.InjectionMeasurable` | `InjectionMeasurable.lean` |
 | `MathlibExt.InjectionPairs` | `InjectionPairs.lean` |
+| `MathlibExt.InjectiveIntertwiner` | `InjectiveIntertwiner.lean` |
+| `MathlibExt.InjectiveSquareRegular` | `InjectiveSquareRegular.lean` |
+| `MathlibExt.IntegerGroup` | `IntegerGroup.lean` |
+| `MathlibExt.IntegerLattice` | `IntegerLattice.lean` |
+| `MathlibExt.IntegrableSerre` | `IntegrableSerre.lean` |
+| `MathlibExt.IntegralEnd` | `IntegralEnd.lean` |
+| `MathlibExt.Intertwiner` | `Intertwiner.lean` |
 | `MathlibExt.IntervalComplex` | `IntervalComplex.lean` |
 | `MathlibExt.InvariantComplex` | `InvariantComplex.lean` |
 | `MathlibExt.InvariantsFromCharacter` | `InvariantsFromCharacter.lean` |
@@ -561,6 +686,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.JetModuleSplitting` | `JetModuleSplitting.lean` |
 | `MathlibExt.JetProlongationTheorem` | `JetProlongationTheorem.lean` |
 | `MathlibExt.JonesTLPositivity` | `JonesTLPositivity.lean` |
+| `MathlibExt.KashiwaraOperators` | `KashiwaraOperators.lean` |
 | `MathlibExt.KhesinHelicityInvariance` | `KhesinHelicityInvariance.lean` |
 | `MathlibExt.KLCoordinateLaurent` | `KLCoordinateLaurent.lean` |
 | `MathlibExt.KummerAdams` | `KummerAdams.lean` |
@@ -568,6 +694,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.KummerLevels` | `KummerLevels.lean` |
 | `MathlibExt.KummerTower` | `KummerTower.lean` |
 | `MathlibExt.KunnethUnit` | `KunnethUnit.lean` |
+| `MathlibExt.LadderCyclotomic` | `LadderCyclotomic.lean` |
 | `MathlibExt.LagrangeCoeffSum` | `LagrangeCoeffSum.lean` |
 | `MathlibExt.LagrangeCornerNodeSum` | `LagrangeCornerNodeSum.lean` |
 | `MathlibExt.LatticeComplex` | `LatticeComplex.lean` |
@@ -583,18 +710,27 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.LatticeGaugeShadow` | `LatticeGaugeShadow.lean` |
 | `MathlibExt.LatticeOrbitArgument` | `LatticeOrbitArgument.lean` |
 | `MathlibExt.LatticeOrbits` | `LatticeOrbits.lean` |
+| `MathlibExt.LatticePairing` | `LatticePairing.lean` |
 | `MathlibExt.LatticePolytopeQReciprocity` | `LatticePolytopeQReciprocity.lean` |
 | `MathlibExt.LatticePolytopeVertexFormula` | `LatticePolytopeVertexFormula.lean` |
 | `MathlibExt.LatticeSiegelFiniteness` | `LatticeSiegelFiniteness.lean` |
 | `MathlibExt.LatticeSiegelGram` | `LatticeSiegelGram.lean` |
 | `MathlibExt.LatticeSiegelReduction` | `LatticeSiegelReduction.lean` |
 | `MathlibExt.LatticeSiegelSL` | `LatticeSiegelSL.lean` |
+| `MathlibExt.LatticeStabilizer` | `LatticeStabilizer.lean` |
+| `MathlibExt.LatticeWalkFrame` | `LatticeWalkFrame.lean` |
+| `MathlibExt.LaurentCokernel` | `LaurentCokernel.lean` |
 | `MathlibExt.LaurentReciprocalQuadratic` | `LaurentReciprocalQuadratic.lean` |
+| `MathlibExt.LaurentSystem` | `LaurentSystem.lean` |
 | `MathlibExt.LaurentTwoValuation` | `LaurentTwoValuation.lean` |
 | `MathlibExt.LaurentUnits` | `LaurentUnits.lean` |
 | `MathlibExt.LeftSteps` | `LeftSteps.lean` |
+| `MathlibExt.LegendreConvolution` | `LegendreConvolution.lean` |
+| `MathlibExt.LEnsembleRing` | `LEnsembleRing.lean` |
 | `MathlibExt.LexMinimalCone` | `LexMinimalCone.lean` |
 | `MathlibExt.LieValuedForms` | `LieValuedForms.lean` |
+| `MathlibExt.LiftedIntertwiner` | `LiftedIntertwiner.lean` |
+| `MathlibExt.LightConeForm` | `LightConeForm.lean` |
 | `MathlibExt.LinearExtensionEquality` | `LinearExtensionEquality.lean` |
 | `MathlibExt.LinearExtensionMajorIndex` | `LinearExtensionMajorIndex.lean` |
 | `MathlibExt.LinearSimplices` | `LinearSimplices.lean` |
@@ -605,6 +741,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.LinkDiagramSl2` | `LinkDiagramSl2.lean` |
 | `MathlibExt.LinkDiagramStateSum` | `LinkDiagramStateSum.lean` |
 | `MathlibExt.LinkDiagramTurnSlide` | `LinkDiagramTurnSlide.lean` |
+| `MathlibExt.LinkVolumeClass` | `LinkVolumeClass.lean` |
+| `MathlibExt.LinkVolumeMoves` | `LinkVolumeMoves.lean` |
 | `MathlibExt.LipschitzFlow` | `LipschitzFlow.lean` |
 | `MathlibExt.LiShanlanIdentity` | `LiShanlanIdentity.lean` |
 | `MathlibExt.ListComplex` | `ListComplex.lean` |
@@ -625,14 +763,18 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MagnusChenAndAssociatorConjugation` | `MagnusChenAndAssociatorConjugation.lean` |
 | `MathlibExt.MajStandardization` | `MajStandardization.lean` |
 | `MathlibExt.ManifoldLocalHomology` | `ManifoldLocalHomology.lean` |
+| `MathlibExt.ManifoldRestrictScalars` | `ManifoldRestrictScalars.lean` |
 | `MathlibExt.MapGenusNonneg` | `MapGenusNonneg.lean` |
 | `MathlibExt.MatrixCoefficientBialgebra` | `MatrixCoefficientBialgebra.lean` |
 | `MathlibExt.MatrixSemisimple` | `MatrixSemisimple.lean` |
 | `MathlibExt.MatrixSemisimpleGeneral` | `MatrixSemisimpleGeneral.lean` |
 | `MathlibExt.MatrixSpecialization` | `MatrixSpecialization.lean` |
+| `MathlibExt.MatrixUnitsOfCoordinates` | `MatrixUnitsOfCoordinates.lean` |
 | `MathlibExt.MayerVietorisChains` | `MayerVietorisChains.lean` |
 | `MathlibExt.MayerVietorisEuler` | `MayerVietorisEuler.lean` |
 | `MathlibExt.MayerVietorisFinite` | `MayerVietorisFinite.lean` |
+| `MathlibExt.Mean` | `Mean.lean` |
+| `MathlibExt.MeasurableProducts` | `MeasurableProducts.lean` |
 | `MathlibExt.MeromorphicPuncturedBounded` | `MeromorphicPuncturedBounded.lean` |
 | `MathlibExt.MertensConvolutionBound` | `MertensConvolutionBound.lean` |
 | `MathlibExt.MertensEpsZero` | `MertensEpsZero.lean` |
@@ -648,8 +790,10 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MirrorComplex` | `MirrorComplex.lean` |
 | `MathlibExt.MirrorLiftSqrtNegOne` | `MirrorLiftSqrtNegOne.lean` |
 | `MathlibExt.MixedStar` | `MixedStar.lean` |
+| `MathlibExt.MixingRephasing` | `MixingRephasing.lean` |
 | `MathlibExt.MonoidalCalcVar` | `MonoidalCalcVar.lean` |
 | `MathlibExt.MonomialBraidWitness` | `MonomialBraidWitness.lean` |
+| `MathlibExt.MonopoleAlgebra` | `MonopoleAlgebra.lean` |
 | `MathlibExt.MoritaGamma` | `MoritaGamma.lean` |
 | `MathlibExt.MotivicPeriodFiltration` | `MotivicPeriodFiltration.lean` |
 | `MathlibExt.MugerCentre` | `MugerCentre.lean` |
@@ -658,27 +802,40 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MultilinearBundleCore` | `MultilinearBundleCore.lean` |
 | `MathlibExt.MultilinearValues` | `MultilinearValues.lean` |
 | `MathlibExt.MultipleZeta` | `MultipleZeta.lean` |
+| `MathlibExt.MurphyPowerSumAlgebra` | `MurphyPowerSumAlgebra.lean` |
 | `MathlibExt.MvGenWronskian` | `MvGenWronskian.lean` |
 | `MathlibExt.MvPolynomialHeight` | `MvPolynomialHeight.lean` |
+| `MathlibExt.MvPolynomialSubRegular` | `MvPolynomialSubRegular.lean` |
 | `MathlibExt.NegativePolylogRational` | `NegativePolylogRational.lean` |
 | `MathlibExt.NegligibleMorphisms` | `NegligibleMorphisms.lean` |
 | `MathlibExt.NerveChains` | `NerveChains.lean` |
 | `MathlibExt.NerveCover` | `NerveCover.lean` |
 | `MathlibExt.NerveCoverChains` | `NerveCoverChains.lean` |
+| `MathlibExt.NerveProduct` | `NerveProduct.lean` |
+| `MathlibExt.NestedSums` | `NestedSums.lean` |
 | `MathlibExt.NoetherianRetract` | `NoetherianRetract.lean` |
 | `MathlibExt.NonAbelianStokes` | `NonAbelianStokes.lean` |
+| `MathlibExt.NonnegativeQuadraticForm` | `NonnegativeQuadraticForm.lean` |
 | `MathlibExt.NormBound` | `NormBound.lean` |
 | `MathlibExt.NumberFieldReduction` | `NumberFieldReduction.lean` |
 | `MathlibExt.NumberFieldSiegelFinite` | `NumberFieldSiegelFinite.lean` |
+| `MathlibExt.NumberOrder` | `NumberOrder.lean` |
+| `MathlibExt.NumberOrderCommensurable` | `NumberOrderCommensurable.lean` |
 | `MathlibExt.OddDistribution` | `OddDistribution.lean` |
 | `MathlibExt.OfModuleAsModule` | `OfModuleAsModule.lean` |
+| `MathlibExt.OneSubPrimitiveRoot` | `OneSubPrimitiveRoot.lean` |
+| `MathlibExt.OpenInduction` | `OpenInduction.lean` |
 | `MathlibExt.OrbitArgument` | `OrbitArgument.lean` |
+| `MathlibExt.OrbitChains` | `OrbitChains.lean` |
 | `MathlibExt.OrbitCount` | `OrbitCount.lean` |
+| `MathlibExt.OrbitCrossing` | `OrbitCrossing.lean` |
 | `MathlibExt.OrbitQuotientCount` | `OrbitQuotientCount.lean` |
 | `MathlibExt.OrbitSelect` | `OrbitSelect.lean` |
 | `MathlibExt.OrbitStabiliserCount` | `OrbitStabiliserCount.lean` |
 | `MathlibExt.OrderedCliqueComplex` | `OrderedCliqueComplex.lean` |
 | `MathlibExt.OrderedConeCocycle` | `OrderedConeCocycle.lean` |
+| `MathlibExt.OrderedConeCocyclePerm` | `OrderedConeCocyclePerm.lean` |
+| `MathlibExt.OrderedConeCrossing` | `OrderedConeCrossing.lean` |
 | `MathlibExt.OrderedConeFaces` | `OrderedConeFaces.lean` |
 | `MathlibExt.OrderedConeProjective` | `OrderedConeProjective.lean` |
 | `MathlibExt.OrderPolytopeLowestTerms` | `OrderPolytopeLowestTerms.lean` |
@@ -693,6 +850,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.PagedSpectralSequence` | `PagedSpectralSequence.lean` |
 | `MathlibExt.PairedTraceStepBound` | `PairedTraceStepBound.lean` |
 | `MathlibExt.PairPartitionWeight` | `PairPartitionWeight.lean` |
+| `MathlibExt.PairPatternWeight` | `PairPatternWeight.lean` |
 | `MathlibExt.PairPatternWords` | `PairPatternWords.lean` |
 | `MathlibExt.PairwiseCumulantVanishing` | `PairwiseCumulantVanishing.lean` |
 | `MathlibExt.PeriodicDense` | `PeriodicDense.lean` |
@@ -713,22 +871,30 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.PhiQPiece` | `PhiQPiece.lean` |
 | `MathlibExt.PiExtendScalars` | `PiExtendScalars.lean` |
 | `MathlibExt.PiTensorMonomialBasis` | `PiTensorMonomialBasis.lean` |
+| `MathlibExt.PiTensorOfTensor` | `PiTensorOfTensor.lean` |
 | `MathlibExt.PivotalCategory` | `PivotalCategory.lean` |
 | `MathlibExt.PivotalDuality` | `PivotalDuality.lean` |
 | `MathlibExt.PivotalTrace` | `PivotalTrace.lean` |
 | `MathlibExt.PlaceApprox` | `PlaceApprox.lean` |
+| `MathlibExt.PlaceField` | `PlaceField.lean` |
 | `MathlibExt.PlaceNorm` | `PlaceNorm.lean` |
 | `MathlibExt.PlaceReduction` | `PlaceReduction.lean` |
 | `MathlibExt.PlaceSiegelFinite` | `PlaceSiegelFinite.lean` |
 | `MathlibExt.PlusConstruction` | `PlusConstruction.lean` |
 | `MathlibExt.PNeqNpEquivalence` | `PNeqNpEquivalence.lean` |
 | `MathlibExt.Polylogarithm` | `Polylogarithm.lean` |
+| `MathlibExt.PolylogWords` | `PolylogWords.lean` |
 | `MathlibExt.PolynomialCompCMulX` | `PolynomialCompCMulX.lean` |
 | `MathlibExt.PolytopeEdges` | `PolytopeEdges.lean` |
 | `MathlibExt.PolytopeFaces` | `PolytopeFaces.lean` |
+| `MathlibExt.PositiveBraidWord` | `PositiveBraidWord.lean` |
+| `MathlibExt.PositiveLevel` | `PositiveLevel.lean` |
 | `MathlibExt.PositiveTrace` | `PositiveTrace.lean` |
+| `MathlibExt.PositiveTraceGns` | `PositiveTraceGns.lean` |
 | `MathlibExt.PosSemidefDiagZero` | `PosSemidefDiagZero.lean` |
+| `MathlibExt.PowerMapHomology` | `PowerMapHomology.lean` |
 | `MathlibExt.PowerSeriesHensel` | `PowerSeriesHensel.lean` |
+| `MathlibExt.PowerSeriesOperators` | `PowerSeriesOperators.lean` |
 | `MathlibExt.PowerSeriesTruncation` | `PowerSeriesTruncation.lean` |
 | `MathlibExt.PPartitionLinearExtension` | `PPartitionLinearExtension.lean` |
 | `MathlibExt.PPartitionReciprocity` | `PPartitionReciprocity.lean` |
@@ -742,6 +908,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.PrimitiveProduct` | `PrimitiveProduct.lean` |
 | `MathlibExt.PrimitiveTower` | `PrimitiveTower.lean` |
 | `MathlibExt.PrimitiveTransfer` | `PrimitiveTransfer.lean` |
+| `MathlibExt.PrincipalMinorRing` | `PrincipalMinorRing.lean` |
+| `MathlibExt.PrismSum` | `PrismSum.lean` |
 | `MathlibExt.ProductHomology` | `ProductHomology.lean` |
 | `MathlibExt.ProjectiveFrame` | `ProjectiveFrame.lean` |
 | `MathlibExt.QAlienBridgeEquation` | `QAlienBridgeEquation.lean` |
@@ -749,10 +917,12 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QCharacter` | `QCharacter.lean` |
 | `MathlibExt.QCommutationWord` | `QCommutationWord.lean` |
 | `MathlibExt.QConnectionGauge` | `QConnectionGauge.lean` |
+| `MathlibExt.QDifferenceDuality` | `QDifferenceDuality.lean` |
 | `MathlibExt.QEhrhartPolynomial` | `QEhrhartPolynomial.lean` |
 | `MathlibExt.QEhrhartQuasiPolynomial` | `QEhrhartQuasiPolynomial.lean` |
 | `MathlibExt.QEhrhartRootsOfUnity` | `QEhrhartRootsOfUnity.lean` |
 | `MathlibExt.QEhrhartSeries` | `QEhrhartSeries.lean` |
+| `MathlibExt.QExponentialFormal` | `QExponentialFormal.lean` |
 | `MathlibExt.QGevreyTaming` | `QGevreyTaming.lean` |
 | `MathlibExt.QOper` | `QOper.lean` |
 | `MathlibExt.QPairWord` | `QPairWord.lean` |
@@ -760,14 +930,17 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QPolynomialSeries` | `QPolynomialSeries.lean` |
 | `MathlibExt.QStep` | `QStep.lean` |
 | `MathlibExt.QuadraticClassIndependence` | `QuadraticClassIndependence.lean` |
+| `MathlibExt.QuadraticDualCup` | `QuadraticDualCup.lean` |
 | `MathlibExt.QuadraticIrrationalBadlyApproximable` | `QuadraticIrrationalBadlyApproximable.lean` |
 | `MathlibExt.QuadraticRootSheafTorsor` | `QuadraticRootSheafTorsor.lean` |
 | `MathlibExt.QuadraticRootTorsor` | `QuadraticRootTorsor.lean` |
+| `MathlibExt.QuantumAdjointModule` | `QuantumAdjointModule.lean` |
 | `MathlibExt.QuantumAffinePBW` | `QuantumAffinePBW.lean` |
 | `MathlibExt.QuantumAffineSpace` | `QuantumAffineSpace.lean` |
 | `MathlibExt.QuantumCasimirEigenvalue` | `QuantumCasimirEigenvalue.lean` |
 | `MathlibExt.QuantumClassification` | `QuantumClassification.lean` |
 | `MathlibExt.QuantumDilogFunctionalEquation` | `QuantumDilogFunctionalEquation.lean` |
+| `MathlibExt.QuantumDilogLemmas` | `QuantumDilogLemmas.lean` |
 | `MathlibExt.QuantumExterior` | `QuantumExterior.lean` |
 | `MathlibExt.QuantumFieldExtension` | `QuantumFieldExtension.lean` |
 | `MathlibExt.QuantumFundamentalModules` | `QuantumFundamentalModules.lean` |
@@ -776,12 +949,15 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumModularCocycle` | `QuantumModularCocycle.lean` |
 | `MathlibExt.QuantumModularTower` | `QuantumModularTower.lean` |
 | `MathlibExt.QuantumModularTowerEnergy` | `QuantumModularTowerEnergy.lean` |
+| `MathlibExt.QuantumPlaneKoszul` | `QuantumPlaneKoszul.lean` |
 | `MathlibExt.QuantumPlaneNoetherian` | `QuantumPlaneNoetherian.lean` |
 | `MathlibExt.QuantumPlaneOpposite` | `QuantumPlaneOpposite.lean` |
 | `MathlibExt.QuantumPlanePBW` | `QuantumPlanePBW.lean` |
 | `MathlibExt.QuantumSimplicity` | `QuantumSimplicity.lean` |
+| `MathlibExt.QuantumStrings` | `QuantumStrings.lean` |
 | `MathlibExt.QuantumTensorRule` | `QuantumTensorRule.lean` |
 | `MathlibExt.QuantumTorus` | `QuantumTorus.lean` |
+| `MathlibExt.QuantumVectorModule` | `QuantumVectorModule.lean` |
 | `MathlibExt.QuantumWeightCounting` | `QuantumWeightCounting.lean` |
 | `MathlibExt.QuantumWeightDual` | `QuantumWeightDual.lean` |
 | `MathlibExt.QuantumWeightIntertwiner` | `QuantumWeightIntertwiner.lean` |
@@ -790,14 +966,20 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumWeightMultiplicity` | `QuantumWeightMultiplicity.lean` |
 | `MathlibExt.QuantumWeightQuotient` | `QuantumWeightQuotient.lean` |
 | `MathlibExt.QuantumWeightReducibility` | `QuantumWeightReducibility.lean` |
+| `MathlibExt.QuantumWeightRelabel` | `QuantumWeightRelabel.lean` |
 | `MathlibExt.QuantumWeightSplitting` | `QuantumWeightSplitting.lean` |
 | `MathlibExt.QuantumWeightStability` | `QuantumWeightStability.lean` |
 | `MathlibExt.QuantumWeightTensor` | `QuantumWeightTensor.lean` |
 | `MathlibExt.QuasitriangularYangBaxter` | `QuasitriangularYangBaxter.lean` |
 | `MathlibExt.RankMinor` | `RankMinor.lean` |
+| `MathlibExt.RankTwoCrossing` | `RankTwoCrossing.lean` |
+| `MathlibExt.RankTwoPairing` | `RankTwoPairing.lean` |
 | `MathlibExt.RationalConvexHull` | `RationalConvexHull.lean` |
+| `MathlibExt.RationalHomologyDescent` | `RationalHomologyDescent.lean` |
+| `MathlibExt.RationalHurewicz` | `RationalHurewicz.lean` |
 | `MathlibExt.RationalKFractionField` | `RationalKFractionField.lean` |
 | `MathlibExt.RationalKGroup` | `RationalKGroup.lean` |
+| `MathlibExt.RealRingHom` | `RealRingHom.lean` |
 | `MathlibExt.ReebMachine` | `ReebMachine.lean` |
 | `MathlibExt.ReebReturnMap` | `ReebReturnMap.lean` |
 | `MathlibExt.ReebSphere` | `ReebSphere.lean` |
@@ -810,6 +992,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RegTraceGramProduct` | `RegTraceGramProduct.lean` |
 | `MathlibExt.RegTraceMatrix` | `RegTraceMatrix.lean` |
 | `MathlibExt.RegularHom` | `RegularHom.lean` |
+| `MathlibExt.RegularRootOfUnity` | `RegularRootOfUnity.lean` |
 | `MathlibExt.RelativeChains` | `RelativeChains.lean` |
 | `MathlibExt.RelativeCycleLift` | `RelativeCycleLift.lean` |
 | `MathlibExt.RelativeCycles` | `RelativeCycles.lean` |
@@ -828,6 +1011,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RibbonModular` | `RibbonModular.lean` |
 | `MathlibExt.RibbonModularRelations` | `RibbonModularRelations.lean` |
 | `MathlibExt.RibbonPartialTrace` | `RibbonPartialTrace.lean` |
+| `MathlibExt.RibbonSelfBraiding` | `RibbonSelfBraiding.lean` |
+| `MathlibExt.RibbonStrandCircle` | `RibbonStrandCircle.lean` |
 | `MathlibExt.RibbonTrace` | `RibbonTrace.lean` |
 | `MathlibExt.RibbonVerlinde` | `RibbonVerlinde.lean` |
 | `MathlibExt.RiemannHurwitzCount` | `RiemannHurwitzCount.lean` |
@@ -835,6 +1020,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RightDualIsoUnique` | `RightDualIsoUnique.lean` |
 | `MathlibExt.RigidTensorDual` | `RigidTensorDual.lean` |
 | `MathlibExt.RingConLiftAlgHom` | `RingConLiftAlgHom.lean` |
+| `MathlibExt.RingInversePos` | `RingInversePos.lean` |
 | `MathlibExt.RingInverseSupport` | `RingInverseSupport.lean` |
 | `MathlibExt.RootLatticeGrowthA` | `RootLatticeGrowthA.lean` |
 | `MathlibExt.RootsOfUnityProduct` | `RootsOfUnityProduct.lean` |
@@ -860,6 +1046,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.RowCapObstruction` | `RowCapObstruction.lean` |
 | `MathlibExt.RSZIsoformalInterface` | `RSZIsoformalInterface.lean` |
 | `MathlibExt.RSZIsoformalInterfaceInstances` | `RSZIsoformalInterfaceInstances.lean` |
+| `MathlibExt.SaturatedReduction` | `SaturatedReduction.lean` |
 | `MathlibExt.SchenstedCascadeRightInverse` | `SchenstedCascadeRightInverse.lean` |
 | `MathlibExt.SchenstedDescent` | `SchenstedDescent.lean` |
 | `MathlibExt.SchenstedGrowth` | `SchenstedGrowth.lean` |
@@ -877,6 +1064,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SchenstedSymmetry` | `SchenstedSymmetry.lean` |
 | `MathlibExt.SchenstedUninsertInvariants` | `SchenstedUninsertInvariants.lean` |
 | `MathlibExt.SchenstedWordRecovery` | `SchenstedWordRecovery.lean` |
+| `MathlibExt.SchlafliAlgebra` | `SchlafliAlgebra.lean` |
 | `MathlibExt.SeifertVanKampen` | `SeifertVanKampen.lean` |
 | `MathlibExt.SelfDualSES` | `SelfDualSES.lean` |
 | `MathlibExt.SemilinearSemisimple` | `SemilinearSemisimple.lean` |
@@ -892,6 +1080,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SiegelSetGL` | `SiegelSetGL.lean` |
 | `MathlibExt.SiegelUpperHalfSpace` | `SiegelUpperHalfSpace.lean` |
 | `MathlibExt.Sigma235FalseThetaExponent` | `Sigma235FalseThetaExponent.lean` |
+| `MathlibExt.SignedMatching` | `SignedMatching.lean` |
 | `MathlibExt.SignedMonomialBasis` | `SignedMonomialBasis.lean` |
 | `MathlibExt.SignedMonomialSeries` | `SignedMonomialSeries.lean` |
 | `MathlibExt.SignFlipResidue` | `SignFlipResidue.lean` |
@@ -903,6 +1092,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SimplicialHodgeLaplacian` | `SimplicialHodgeLaplacian.lean` |
 | `MathlibExt.SimplicialHomotopyChain` | `SimplicialHomotopyChain.lean` |
 | `MathlibExt.SimplicialModuleHomology` | `SimplicialModuleHomology.lean` |
+| `MathlibExt.SimplicialModuleHurewicz` | `SimplicialModuleHurewicz.lean` |
+| `MathlibExt.SimplyConnectedCocycle` | `SimplyConnectedCocycle.lean` |
 | `MathlibExt.SingularChains` | `SingularChains.lean` |
 | `MathlibExt.SingularHomotopyInvariance` | `SingularHomotopyInvariance.lean` |
 | `MathlibExt.SingularNaturality` | `SingularNaturality.lean` |
@@ -920,8 +1111,11 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.Sl2HighestWeight` | `Sl2HighestWeight.lean` |
 | `MathlibExt.Sl2Modules` | `Sl2Modules.lean` |
 | `MathlibExt.Sl2SymSquareSpinOne` | `Sl2SymSquareSpinOne.lean` |
+| `MathlibExt.SL2UnitaryIrreducible` | `SL2UnitaryIrreducible.lean` |
 | `MathlibExt.Sl2WeightBound` | `Sl2WeightBound.lean` |
+| `MathlibExt.Sl2WeightDecomposition` | `Sl2WeightDecomposition.lean` |
 | `MathlibExt.SL2ZPositiveWords` | `SL2ZPositiveWords.lean` |
+| `MathlibExt.SL2ZPresentation` | `SL2ZPresentation.lean` |
 | `MathlibExt.SlicePerturbation` | `SlicePerturbation.lean` |
 | `MathlibExt.SlotFockTrace` | `SlotFockTrace.lean` |
 | `MathlibExt.SmallCentredSimplex` | `SmallCentredSimplex.lean` |
@@ -934,29 +1128,46 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SphereFaceCount` | `SphereFaceCount.lean` |
 | `MathlibExt.SpinLabelsClassification` | `SpinLabelsClassification.lean` |
 | `MathlibExt.SplayPoisson` | `SplayPoisson.lean` |
+| `MathlibExt.SplitAlgebraInvolution` | `SplitAlgebraInvolution.lean` |
+| `MathlibExt.SplitAlgebraPairing` | `SplitAlgebraPairing.lean` |
+| `MathlibExt.SplitBicommutant` | `SplitBicommutant.lean` |
+| `MathlibExt.SplitChains` | `SplitChains.lean` |
 | `MathlibExt.SplitFrames` | `SplitFrames.lean` |
 | `MathlibExt.SplitIsotypic` | `SplitIsotypic.lean` |
 | `MathlibExt.SplitRestriction` | `SplitRestriction.lean` |
+| `MathlibExt.SplitSphereCover` | `SplitSphereCover.lean` |
+| `MathlibExt.SplitSphereEssential` | `SplitSphereEssential.lean` |
+| `MathlibExt.SquarefreeDiscriminant` | `SquarefreeDiscriminant.lean` |
 | `MathlibExt.StableGLBaseChange` | `StableGLBaseChange.lean` |
 | `MathlibExt.StableGLFunctor` | `StableGLFunctor.lean` |
+| `MathlibExt.StableProjection` | `StableProjection.lean` |
 | `MathlibExt.StableRangeFrames` | `StableRangeFrames.lean` |
 | `MathlibExt.StableRankStability` | `StableRankStability.lean` |
+| `MathlibExt.StableSequence` | `StableSequence.lean` |
+| `MathlibExt.StableSubmodule` | `StableSubmodule.lean` |
+| `MathlibExt.StablyFreeCancel` | `StablyFreeCancel.lean` |
 | `MathlibExt.StablyFreeRankOne` | `StablyFreeRankOne.lean` |
 | `MathlibExt.StackGerbe` | `StackGerbe.lean` |
 | `MathlibExt.StackGerbeCentralExtensionTheorem417` | `StackGerbeCentralExtensionTheorem417.lean` |
 | `MathlibExt.StarConvexRay` | `StarConvexRay.lean` |
 | `MathlibExt.StarGramSchmidt` | `StarGramSchmidt.lean` |
+| `MathlibExt.StarGramSchmidtTriangular` | `StarGramSchmidtTriangular.lean` |
 | `MathlibExt.StephensonZhang` | `StephensonZhang.lean` |
+| `MathlibExt.StereographicAlgebra` | `StereographicAlgebra.lean` |
 | `MathlibExt.StereographicCaps` | `StereographicCaps.lean` |
 | `MathlibExt.StickelbergerCongruence` | `StickelbergerCongruence.lean` |
 | `MathlibExt.StickelbergerLeadingTerm` | `StickelbergerLeadingTerm.lean` |
+| `MathlibExt.StrandMoves` | `StrandMoves.lean` |
+| `MathlibExt.StrandWords` | `StrandWords.lean` |
 | `MathlibExt.StrangeSumRootOfUnity` | `StrangeSumRootOfUnity.lean` |
+| `MathlibExt.StripRecursion` | `StripRecursion.lean` |
 | `MathlibExt.SubcomplexChains` | `SubcomplexChains.lean` |
 | `MathlibExt.SubdivisionDetection` | `SubdivisionDetection.lean` |
 | `MathlibExt.SubgroupsS5` | `SubgroupsS5.lean` |
 | `MathlibExt.SubspaceExcision` | `SubspaceExcision.lean` |
 | `MathlibExt.SurfaceGroupCocycles` | `SurfaceGroupCocycles.lean` |
 | `MathlibExt.SymmetricCasimir` | `SymmetricCasimir.lean` |
+| `MathlibExt.SymmetricDifferentials` | `SymmetricDifferentials.lean` |
 | `MathlibExt.SymmetricGroupPoincare` | `SymmetricGroupPoincare.lean` |
 | `MathlibExt.SymplecticLefschetz` | `SymplecticLefschetz.lean` |
 | `MathlibExt.TangentAlgebraTruncation` | `TangentAlgebraTruncation.lean` |
@@ -981,9 +1192,17 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TemperleyLiebTwoTwoIdempotent` | `TemperleyLiebTwoTwoIdempotent.lean` |
 | `MathlibExt.TensorEigenvalueSum` | `TensorEigenvalueSum.lean` |
 | `MathlibExt.TensorTraceCharacter` | `TensorTraceCharacter.lean` |
+| `MathlibExt.TetrahedronFold` | `TetrahedronFold.lean` |
+| `MathlibExt.TetrahedronLengths` | `TetrahedronLengths.lean` |
 | `MathlibExt.ThetaCharacteristicCount` | `ThetaCharacteristicCount.lean` |
+| `MathlibExt.ThreeSymmetric` | `ThreeSymmetric.lean` |
+| `MathlibExt.ThreeSymmetricComplex` | `ThreeSymmetricComplex.lean` |
+| `MathlibExt.ThreeSymmetricSkew` | `ThreeSymmetricSkew.lean` |
+| `MathlibExt.ThreeSymmetricUnique` | `ThreeSymmetricUnique.lean` |
+| `MathlibExt.ThreeTermForm` | `ThreeTermForm.lean` |
 | `MathlibExt.TiltDerivativeCovariance` | `TiltDerivativeCovariance.lean` |
 | `MathlibExt.TimeSlots` | `TimeSlots.lean` |
+| `MathlibExt.TorsionFreeDependence` | `TorsionFreeDependence.lean` |
 | `MathlibExt.TorsionGeneratedToTorsionFree` | `TorsionGeneratedToTorsionFree.lean` |
 | `MathlibExt.TorsionIso` | `TorsionIso.lean` |
 | `MathlibExt.TorsionQuotient` | `TorsionQuotient.lean` |
@@ -991,6 +1210,9 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TorsorDescent` | `TorsorDescent.lean` |
 | `MathlibExt.TorsorLift` | `TorsorLift.lean` |
 | `MathlibExt.TorsorObstruction` | `TorsorObstruction.lean` |
+| `MathlibExt.TorusBraidChains` | `TorusBraidChains.lean` |
+| `MathlibExt.TorusEndomorphism` | `TorusEndomorphism.lean` |
+| `MathlibExt.TorusRegion` | `TorusRegion.lean` |
 | `MathlibExt.TowerColimitStates` | `TowerColimitStates.lean` |
 | `MathlibExt.TowerMittagLeffler` | `TowerMittagLeffler.lean` |
 | `MathlibExt.TraceDeterminant` | `TraceDeterminant.lean` |
@@ -1001,31 +1223,46 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TracePi` | `TracePi.lean` |
 | `MathlibExt.TraceWeightsOfAlgEquiv` | `TraceWeightsOfAlgEquiv.lean` |
 | `MathlibExt.TranscendentalAdjoint` | `TranscendentalAdjoint.lean` |
+| `MathlibExt.TranscriptionFibreRankTwo` | `TranscriptionFibreRankTwo.lean` |
+| `MathlibExt.TransitiveWeierstrassSignatures` | `TransitiveWeierstrassSignatures.lean` |
 | `MathlibExt.TransvectionDet` | `TransvectionDet.lean` |
+| `MathlibExt.TriangleGroupOrder420` | `TriangleGroupOrder420.lean` |
+| `MathlibExt.TriangleGroupsOrder60And72` | `TriangleGroupsOrder60And72.lean` |
 | `MathlibExt.TriangularBasis` | `TriangularBasis.lean` |
 | `MathlibExt.TripleChains` | `TripleChains.lean` |
 | `MathlibExt.TruncatedEdgeProduct` | `TruncatedEdgeProduct.lean` |
 | `MathlibExt.TruncatedExpLog` | `TruncatedExpLog.lean` |
 | `MathlibExt.TruncatedLog` | `TruncatedLog.lean` |
+| `MathlibExt.TunnellCoefficients` | `TunnellCoefficients.lean` |
+| `MathlibExt.TwistedCocycle` | `TwistedCocycle.lean` |
 | `MathlibExt.TwistedNormEquivariantVanishing` | `TwistedNormEquivariantVanishing.lean` |
+| `MathlibExt.TwistTensor` | `TwistTensor.lean` |
 | `MathlibExt.TypeACasimir` | `TypeACasimir.lean` |
 | `MathlibExt.UnimodularPairs` | `UnimodularPairs.lean` |
 | `MathlibExt.UnimodularSequences` | `UnimodularSequences.lean` |
 | `MathlibExt.UnitGtOneDichotomy` | `UnitGtOneDichotomy.lean` |
 | `MathlibExt.UnitModulus` | `UnitModulus.lean` |
 | `MathlibExt.UnitParticlePrincipalPart` | `UnitParticlePrincipalPart.lean` |
+| `MathlibExt.UnitsExtend` | `UnitsExtend.lean` |
+| `MathlibExt.UnitSpecialization` | `UnitSpecialization.lean` |
 | `MathlibExt.UqMinus` | `UqMinus.lean` |
 | `MathlibExt.UqMinusA2PBW` | `UqMinusA2PBW.lean` |
+| `MathlibExt.UqRankTwoFibre` | `UqRankTwoFibre.lean` |
 | `MathlibExt.UqSl2Classification` | `UqSl2Classification.lean` |
 | `MathlibExt.UqSl2ClebschGordan` | `UqSl2ClebschGordan.lean` |
 | `MathlibExt.UqSl2CompleteReducibility` | `UqSl2CompleteReducibility.lean` |
 | `MathlibExt.UqSl2Modules` | `UqSl2Modules.lean` |
+| `MathlibExt.UqSl2SpinOne` | `UqSl2SpinOne.lean` |
 | `MathlibExt.UqSl2TensorInvariants` | `UqSl2TensorInvariants.lean` |
 | `MathlibExt.UqSl2WeightStrings` | `UqSl2WeightStrings.lean` |
 | `MathlibExt.VacuumAlgebra` | `VacuumAlgebra.lean` |
+| `MathlibExt.VacuumAlgebraNoetherianIff` | `VacuumAlgebraNoetherianIff.lean` |
 | `MathlibExt.VacuumAlgebraQuantumPlane` | `VacuumAlgebraQuantumPlane.lean` |
 | `MathlibExt.VacuumAlgebraRankTwo` | `VacuumAlgebraRankTwo.lean` |
 | `MathlibExt.VandermondeUpdateRatio` | `VandermondeUpdateRatio.lean` |
+| `MathlibExt.VectorChains` | `VectorChains.lean` |
+| `MathlibExt.VectorEigen` | `VectorEigen.lean` |
+| `MathlibExt.VectorNerve` | `VectorNerve.lean` |
 | `MathlibExt.VoltageCells` | `VoltageCells.lean` |
 | `MathlibExt.VoltageCount` | `VoltageCount.lean` |
 | `MathlibExt.VoltageGenus` | `VoltageGenus.lean` |
@@ -1051,8 +1288,10 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.WallCrossing` | `WallCrossing.lean` |
 | `MathlibExt.WangSequence` | `WangSequence.lean` |
 | `MathlibExt.WeightedChebyshev` | `WeightedChebyshev.lean` |
+| `MathlibExt.WeightedProductBound` | `WeightedProductBound.lean` |
 | `MathlibExt.WeightedTraceCasimir` | `WeightedTraceCasimir.lean` |
 | `MathlibExt.WeightedTraceGram` | `WeightedTraceGram.lean` |
+| `MathlibExt.WeightProjections` | `WeightProjections.lean` |
 | `MathlibExt.WellCoordinatedLattice` | `WellCoordinatedLattice.lean` |
 | `MathlibExt.WeylAlgebra` | `WeylAlgebra.lean` |
 | `MathlibExt.WeylSimplicity` | `WeylSimplicity.lean` |
@@ -1064,34 +1303,63 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.ZetaInvolutionParity` | `ZetaInvolutionParity.lean` |
 | `MathlibExt.ZetaTwoCusps` | `ZetaTwoCusps.lean` |
 | `MathlibExt.AlgebraicComplexity.*` | `2 files` |
-| `MathlibExt.BostConnes.*` | `6 files` |
+| `MathlibExt.AmenableCollapse.*` | `7 files` |
+| `MathlibExt.AngleStructure.*` | `3 files` |
+| `MathlibExt.BostConnes.*` | `11 files` |
 | `MathlibExt.CategoryTheory.*` | `6 files` |
-| `MathlibExt.Cluster.*` | `10 files` |
-| `MathlibExt.DualQuasiBialgebra.*` | `15 files` |
-| `MathlibExt.Electrical.*` | `91 files` |
+| `MathlibExt.Cellular.*` | `2 files` |
+| `MathlibExt.Cluster.*` | `22 files` |
+| `MathlibExt.CompactQuantum.*` | `1 files` |
+| `MathlibExt.CuspChains.*` | `12 files` |
+| `MathlibExt.DGBimodule.*` | `83 files` |
+| `MathlibExt.DualQuasiBialgebra.*` | `16 files` |
+| `MathlibExt.Electrical.*` | `102 files` |
+| `MathlibExt.FibredGerbe.*` | `2 files` |
 | `MathlibExt.FunctionField.*` | `3 files` |
+| `MathlibExt.GarsiaProcesi.*` | `4 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
 | `MathlibExt.KanComplex.*` | `20 files` |
+| `MathlibExt.KashaevJones.*` | `18 files` |
 | `MathlibExt.KleinIcosahedral.*` | `10 files` |
-| `MathlibExt.KLR.*` | `18 files` |
-| `MathlibExt.KZHolonomy.*` | `14 files` |
+| `MathlibExt.KLR.*` | `19 files` |
+| `MathlibExt.KZHolonomy.*` | `17 files` |
 | `MathlibExt.LieCohomology.*` | `37 files` |
-| `MathlibExt.LinearAlgebra.*` | `1 files` |
+| `MathlibExt.LinearAlgebra.*` | `3 files` |
+| `MathlibExt.LinkDiagram.*` | `6 files` |
 | `MathlibExt.LRSymmetry.*` | `10 files` |
+| `MathlibExt.MisraMiwa.*` | `17 files` |
+| `MathlibExt.ModifiedTrace.*` | `11 files` |
+| `MathlibExt.ModularBranching.*` | `10 files` |
+| `MathlibExt.OneLoopTorsion.*` | `12 files` |
 | `MathlibExt.Order.*` | `1 files` |
-| `MathlibExt.PimsnerPopa.*` | `4 files` |
-| `MathlibExt.Polylog.*` | `1 files` |
+| `MathlibExt.PBWCrystal.*` | `40 files` |
+| `MathlibExt.PimsnerPopa.*` | `6 files` |
+| `MathlibExt.PoincareSphere.*` | `5 files` |
+| `MathlibExt.Polylog.*` | `7 files` |
+| `MathlibExt.QBorel.*` | `1 files` |
+| `MathlibExt.QBorelLevel.*` | `1 files` |
+| `MathlibExt.QDifferenceModule.*` | `7 files` |
 | `MathlibExt.QHolonomic.*` | `3 files` |
-| `MathlibExt.QuantumKoszul.*` | `15 files` |
-| `MathlibExt.QuantumSixJ.*` | `3 files` |
+| `MathlibExt.QuantumCasimir.*` | `34 files` |
+| `MathlibExt.QuantumExterior.*` | `7 files` |
+| `MathlibExt.QuantumKoszul.*` | `16 files` |
+| `MathlibExt.QuantumSixJ.*` | `15 files` |
+| `MathlibExt.QuantumSL2.*` | `14 files` |
 | `MathlibExt.RepresentationTheory.*` | `1 files` |
-| `MathlibExt.RigidDual.*` | `6 files` |
+| `MathlibExt.RigidDual.*` | `18 files` |
 | `MathlibExt.RingTheory.*` | `0 files` |
+| `MathlibExt.RootSystem.*` | `1 files` |
+| `MathlibExt.Smearing.*` | `6 files` |
 | `MathlibExt.Stickelberger.*` | `4 files` |
 | `MathlibExt.StraightDegree.*` | `7 files` |
-| `MathlibExt.Tetrahedron.*` | `6 files` |
+| `MathlibExt.SurrealNumbers.*` | `5 files` |
+| `MathlibExt.Tetrahedron.*` | `8 files` |
+| `MathlibExt.TetrahedronIndex.*` | `3 files` |
+| `MathlibExt.TiltingSl2.*` | `8 files` |
 | `MathlibExt.Toric.*` | `5 files` |
 | `MathlibExt.TwistedGroupAlgebra.*` | `14 files` |
+| `MathlibExt.TwistedTorsion.*` | `6 files` |
+| `MathlibExt.WeightedGraph.*` | `1 files` |
 
 **Unital Gröbner Bases over Arbitrary Commutative Ground Rings**
 
@@ -1099,7 +1367,7 @@ by Lean modulo a single, named, axiomatised input.
 |--------|--------|
 | `UGB.GrobnerShirshov` | `GrobnerShirshov.lean` |
 | `UGB.UnitalGroebner` | `UnitalGroebner.lean` |
-| `UGB.GrobnerShirshov.*` | `9 files` |
+| `UGB.GrobnerShirshov.*` | `11 files` |
 | `UGB.UnitalGroebner.*` | `9 files` |
 
 **Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic**
@@ -1133,6 +1401,7 @@ by Lean modulo a single, named, axiomatised input.
 | `FothLeitner2003.QuatrissonActionSmooth` | `QuatrissonActionSmooth.lean` |
 | `FothLeitner2003.RankClassification` | `RankClassification.lean` |
 | `FothLeitner2003.RankCorrected` | `RankCorrected.lean` |
+| `FothLeitner2003.RankDomain` | `RankDomain.lean` |
 | `FothLeitner2003.RankErratum` | `RankErratum.lean` |
 | `FothLeitner2003.SchoutenJacobi` | `SchoutenJacobi.lean` |
 | `FothLeitner2003.SchoutenLie` | `SchoutenLie.lean` |

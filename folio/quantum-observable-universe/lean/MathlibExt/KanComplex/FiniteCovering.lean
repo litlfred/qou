@@ -219,7 +219,7 @@ end Transfer
 
 section Kernel
 
-variable {k : Type u} [CommRing k] [IsSemisimpleRing k] {G Q : Type u} [Group G] [Group Q] [Fintype Q]
+variable {k : Type u} [CommRing k] [SSet.SplitChains k] {G Q : Type u} [Group G] [Group Q] [Fintype Q]
   (π : G →* Q)
 
 omit [Fintype Q] in

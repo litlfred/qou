@@ -114,6 +114,8 @@ export default chapter({
         "sm-params-intro",
         "sm-params-lepton-masses",
         "sm-params-quark-masses",
+        "mixing-phase-three-generations",
+        "mixing-phase-three-generations-proof",
         "sm-params-ckm",
         "complex-skew-cayley-full-ckm-jarlskog",
         "complex-skew-cayley-full-ckm-jarlskog-proof",

@@ -84,12 +84,14 @@ def main():
     print(f"{'object':12s} {'c2^even':>13s} {'c3^even':>13s} {'c4^even':>13s}")
     for name, c, sgn, ml in rows:
         print(f"{name:12s} {float(c[2]):+13.5f} {float(c[3]):+13.5f} {float(c[4]):+13.4f}")
-    print("\nGATE target: c2=-8.00641, c3=+86.66116")
+    c_ref = next(c for name, c, _, _ in rows if name == "H3 (ref)")
+    c2_ref, c3_ref = float(c_ref[2]), float(c_ref[3])
+    print(f"\nGATE target (live H3 ref): c2={c2_ref:+.5f}, c3={c3_ref:+.5f}")
     for name, c, sgn, ml in rows:
         if name == "H3 (ref)":
             continue
-        g2 = abs(float(c[2]) + 8.00641) < 0.05
-        g3 = abs(float(c[3]) - 86.66116) < 0.5
+        g2 = abs(float(c[2]) - c2_ref) < 0.05
+        g3 = abs(float(c[3]) - c3_ref) < 0.5
         verdict = "PASS (valid object)" if (g2 and g3) else "FAIL (lower rung moved -> object wrong)"
         print(f"  {name}: c2 gate {'ok' if g2 else 'X'}, c3 gate {'ok' if g3 else 'X'} -> {verdict}")
 

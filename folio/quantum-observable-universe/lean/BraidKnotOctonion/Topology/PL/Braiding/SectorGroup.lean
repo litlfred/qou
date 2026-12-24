@@ -42,7 +42,9 @@ namespace Sec
 
 open Finset
 
-variable {m : ℕ} {A B : Fin (m + 1) → ℝ × ℝ}
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m : ℕ} {A B : Fin (m + 1) → 𝕜 × 𝕜}
 
 /-- `pq x (r, x.2)` is the distance of `r` from the meeting of `x`, times a positive number. -/
 lemma pq_eq_mul {x : Pr m} (h : SW A B x) (r : Fin (m + 1)) :
@@ -58,7 +60,7 @@ lemma pq_zero_iff {x : Pr m} (h : SW A B x) (r : Fin (m + 1)) :
   rw [pq_eq_mul h, mul_eq_zero, pt_meet h, sub_eq_zero]
   exact ⟨fun e => e.resolve_right h.den_pos.ne', Or.inl⟩
 
-variable {v : ℝ}
+variable {v : 𝕜}
 
 /-- **Two strands at one point of the line `t = v` swap, met at `v`.** -/
 lemma meet_pair (hv0 : 0 < v) (hv1 : v < 1) {q r : Fin (m + 1)}
@@ -92,7 +94,7 @@ lemma meet_pair (hv0 : 0 < v) (hv1 : v < 1) {q r : Fin (m + 1)}
   · exact Or.inl (hsw _ rfl rfl ha)
 
 /-- A swap met at `v` is **alone at its point**: no other strand is there. -/
-def Iso (A B : Fin (m + 1) → ℝ × ℝ) (v : ℝ) (e : Pr m) : Prop :=
+def Iso (A B : Fin (m + 1) → 𝕜 × 𝕜) (v : 𝕜) (e : Pr m) : Prop :=
   ∀ r, r ≠ e.1 → r ≠ e.2 → (pt A B r v).1 ≠ (pt A B e.1 v).1
 
 /-- The other strand of a pair with `p`. -/
@@ -106,7 +108,7 @@ lemma mem_oth {p : Fin (m + 1)} {e : Pr m} (h : e.1 = p ∨ e.2 = p) :
   · split_ifs with h' <;> simp [h, h', or_comm]
 
 /-- Three distinct reals, sorted. -/
-lemma sort3 {α : Type*} (x : α → ℝ) {a b c : α} (h1 : x a ≠ x b) (h2 : x a ≠ x c)
+lemma sort3 {α : Type*} (x : α → 𝕜) {a b c : α} (h1 : x a ≠ x b) (h2 : x a ≠ x c)
     (h3 : x b ≠ x c) : ∃ u w' w, (∀ r, (r = u ∨ r = w' ∨ r = w) ↔ (r = a ∨ r = b ∨ r = c)) ∧
       x w' < x u ∧ x w < x w' := by
   rcases lt_or_gt_of_ne h1 with e1 | e1 <;> rcases lt_or_gt_of_ne h2 with e2 | e2 <;>
@@ -133,7 +135,7 @@ theorem classify (hv0 : 0 < v) (hv1 : v < 1) (p : Fin (m + 1))
       (∀ g, SW A B g ∧ mt A B g = v ↔ g = (u, w') ∨ g = (u, w) ∨ g = (w', w)) ∧
       ∀ r, r ≠ u → r ≠ w' → r ≠ w → (pt A B r v).1 ≠ (pt A B u v).1) := by
   set G : Pr m → Prop := fun g => SW A B g ∧ mt A B g = v with hGdef
-  set pos : Fin (m + 1) → ℝ := fun r => (pt A B r v).1 with hpos
+  set pos : Fin (m + 1) → 𝕜 := fun r => (pt A B r v).1 with hpos
   have F1 : ∀ e, G e → pos e.1 = pos e.2 := fun e he => by
     have := pt_meet he.1; rw [he.2] at this; exact this
   have F2 : ∀ q r, q ≠ r → pos q = pos r → G (q, r) ∨ G (r, q) := fun q r hqr h =>
@@ -367,7 +369,7 @@ lemma ov_eq {x : Pr m} (h : SW A B x) :
     exact (pos_iff_pos_of_mul_pos this).1 ht
 
 /-- With no two strands at one point, **a swap has nonzero height**. -/
-lemma det_ne_of_col (hcol : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ q r, pt A B q t = pt A B r t → q = r)
+lemma det_ne_of_col (hcol : ∀ t ∈ Set.Icc (0 : 𝕜) 1, ∀ q r, pt A B q t = pt A B r t → q = r)
     {x : Pr m} (h : SW A B x) :
     det2 ((A x.1).1 - (A x.2).1, (A x.1).2 - (A x.2).2)
       ((B x.1).1 - (B x.2).1, (B x.1).2 - (B x.2).2) ≠ 0 := by
@@ -386,7 +388,7 @@ lemma pq_triple (u w' w : Fin (m + 1)) :
 
 /-- The signs of three height differences are realisable: the outer one agrees with one of the
 inner ones. -/
-lemma decide_triple (a b c : ℝ) :
+lemma decide_triple (a b c : 𝕜) :
     decide (0 < a - c) = decide (0 < a - b) ∨ decide (0 < a - c) = decide (0 < b - c) := by
   by_cases h1 : 0 < a - b <;> by_cases h2 : 0 < b - c <;> by_cases h3 : 0 < a - c <;>
     simp [h1, h2, h3] <;> linarith

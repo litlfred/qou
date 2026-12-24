@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T06:34:09.238301+00:00",
-  "commitSha": "59720b840120ebd39a9be0cac2c8c49802af3368",
+  "computedAt": "2026-12-23T10:49:02.627503+00:00",
+  "commitSha": "1d6c1fe85f652521e4ab64692613813695073de5",
   "assertions": [
     {
       "name": "C1",
@@ -69,11 +69,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 845,
+  "durationMs": 1974,
   "computation": "growing-width-cut-shape-exclusion",
   "scriptFile": "growing_width_cut_shape_exclusion_probe.py",
-  "scriptHash": "ef4ba6de6176",
-  "scriptCommitSha": "59720b840120ebd39a9be0cac2c8c49802af3368",
+  "scriptHash": "74c5352186ff",
+  "scriptCommitSha": "1d6c1fe85f652521e4ab64692613813695073de5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

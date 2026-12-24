@@ -102,7 +102,10 @@ def main() -> int:
         source="geometric-form Q_β error (ppb) exceeds the production Habiro "
                "Q_β error — the flavor-split route does not improve Q_β",
     )
-    w.save()
+    w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates flavor_split_leading at canonical proton anchor q_parameter.Q_MP",
+    })
     print("\n  Witness: flavor-split-alpha-qbeta-amplification.witness.json")
     return 0
 

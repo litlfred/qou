@@ -329,6 +329,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Milnor 1954 — link groups; μ̄-invariants defined mod gcd of pairwise linkings ──
   { id: "milnor1954" },
+  { id: "artin1925" },
 
   // ── Garoufalidis–Lê 2005 — colored Jones is q-holonomic (knots AND links) ──
   { id: "garoufalidis-le-2005" },
@@ -1108,6 +1109,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+  { id: "morton1999" },
 
   // ── Cromwell 1989 ─────────────────────────────────────────────
   { id: "cromwell1989" },
@@ -2468,6 +2470,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "frigerio2006" },
 
+  { id: "frigerio-moraschini2021" },
+  { id: "culler1986" },
+
   { id: "mellor-melvin2003" },
 
   { id: "kitano-twisted-alexander" },
@@ -2486,6 +2491,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Borodin–Okounkov–Olshanski 2000 (descent DPP / discrete Bessel kernel) ──
   { id: "borodin-okounkov-olshanski2000" },
+  { id: "borodin2007periodic-schur" },
   { id: "brundan2017" },
   { id: "tonini2014" },
   { id: "tonini2020" },
@@ -4741,6 +4747,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "fang2023helium" },
   { id: "borho-macpherson1983" },
   { id: "szigeti2007jordan" },
+
+  { id: "du-parshall-scott1998" },
+  { id: "inoue-kabaya2010" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

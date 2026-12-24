@@ -7,7 +7,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.BraidsAndKnots.KazhdanLusztigClassicalLimit", validation: "stub" },
   uses: [
     "conj:hecke-anyonic-aether",
-    "conj:crystal-graph-realization",
+    "prop:hecke-simple-modules-restricted",
   ],
   cites: [
     "kassel1995",

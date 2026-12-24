@@ -1,3 +1,4 @@
+import MathlibExt.MonopoleAlgebra
 import QOU.Transcendental.MathlibExt.AsymptoticLinking.BiotSavartPotential
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
@@ -133,25 +134,8 @@ theorem curl_monoField {N r : E3} (hN : N ⬝ᵥ N = 1) (h : r ∈ U N) (a b : E
     dmono N r a b - dmono N r b a = r ⬝ᵥ (a ⨯₃ b) * (nrm r)⁻¹ ^ 3 := by
   have hp := nrm_pos_of_ne (ne_zero_of_mem h)
   have hD : 0 < nrm r + N ⬝ᵥ r := h
-  have hs := nrm_sq r
-  rw [dmono, dmono]
-  set p := nrm r
-  simp only [cross_apply, dotProduct, Fin.sum_univ_three, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val] at *
-  generalize N 0 = n0 at *; generalize N 1 = n1 at *; generalize N 2 = n2 at *
-  generalize r 0 = r0 at *; generalize r 1 = r1 at *; generalize r 2 = r2 at *
-  generalize a 0 = a0; generalize a 1 = a1; generalize a 2 = a2
-  generalize b 0 = b0; generalize b 1 = b1; generalize b 2 = b2
-  field_simp
-  linear_combination (a0*b1*n0^2*r2 + a0*b1*n0*n2*r0 + a0*b1*n1^2*r2 + a0*b1*n1*n2*r1 + 2*a0*b1*n2^2*r2 +
-      2*a0*b1*n2*p - a0*b1*r2 - a0*b2*n0^2*r1 - a0*b2*n0*n1*r0 - 2*a0*b2*n1^2*r1 -
-      a0*b2*n1*n2*r2 - 2*a0*b2*n1*p - a0*b2*n2^2*r1 + a0*b2*r1 - a1*b0*n0^2*r2 -
-      a1*b0*n0*n2*r0 - a1*b0*n1^2*r2 - a1*b0*n1*n2*r1 - 2*a1*b0*n2^2*r2 - 2*a1*b0*n2*p +
-      a1*b0*r2 + 2*a1*b2*n0^2*r0 + a1*b2*n0*n1*r1 + a1*b2*n0*n2*r2 + 2*a1*b2*n0*p +
-      a1*b2*n1^2*r0 + a1*b2*n2^2*r0 - a1*b2*r0 + a2*b0*n0^2*r1 + a2*b0*n0*n1*r0 +
-      2*a2*b0*n1^2*r1 + a2*b0*n1*n2*r2 + 2*a2*b0*n1*p + a2*b0*n2^2*r1 - a2*b0*r1 -
-      2*a2*b1*n0^2*r0 - a2*b1*n0*n1*r1 - a2*b1*n0*n2*r2 - 2*a2*b1*n0*p - a2*b1*n1^2*r0 -
-      a2*b1*n2^2*r0 + a2*b1*r0) * hs + ((r0^2 + r1^2 + r2^2)*(a0*b1*r2 - a0*b2*r1 - a1*b0*r2 + a1*b2*r0 + a2*b0*r1 - a2*b1*r0)) * hN
+  rw [← Monopole.curl_eq hN (nrm_sq r) (inv_mul_cancel₀ hp.ne') (inv_mul_cancel₀ hD.ne') a b, dmono, dmono]
+  simp only [div_eq_mul_inv, mul_inv, mul_pow, inv_pow]
 
 /-! ### The transition function -/
 
@@ -164,18 +148,8 @@ noncomputable def transIm (N M r : E3) : ℝ := (N ⨯₃ M) ⬝ᵥ r
 /-- `|trans|² = 2 (1 + N·M)(|r| + N·r)(|r| + M·r)`. -/
 lemma trans_sq {N M : E3} (hN : N ⬝ᵥ N = 1) (hM : M ⬝ᵥ M = 1) (r : E3) :
     transRe N M r ^ 2 + transIm N M r ^ 2 =
-      2 * (1 + N ⬝ᵥ M) * ((nrm r + N ⬝ᵥ r) * (nrm r + M ⬝ᵥ r)) := by
-  have hs := nrm_sq r
-  rw [transRe, transIm]
-  set p := nrm r
-  simp only [cross_apply, dotProduct, Fin.sum_univ_three, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val] at *
-  generalize N 0 = n0 at *; generalize N 1 = n1 at *; generalize N 2 = n2 at *
-  generalize M 0 = m0 at *; generalize M 1 = m1 at *; generalize M 2 = m2 at *
-  generalize r 0 = r0 at *; generalize r 1 = r1 at *; generalize r 2 = r2 at *
-  linear_combination ((m0*n0 + m1*n1 + m2*n2 - 1)*(m0*n0 + m1*n1 + m2*n2 + 1)) * hs + (-m0^2*r0^2 + m0^2*r1^2 + m0^2*r2^2 - 2*m0*m1*r0*r1 - 2*m0*m2*r0*r2 + m1^2*r2^2 -
-      2*m1*m2*r1*r2 + m2^2*r1^2 + r0^2) * hN + (-2*n0*n1*r0*r1 - 2*n0*n2*r0*r2 + n1^2*r0^2 - n1^2*r1^2 - 2*n1*n2*r1*r2 + n2^2*r0^2 -
-      n2^2*r2^2 + r1^2 + r2^2) * hM
+      2 * (1 + N ⬝ᵥ M) * ((nrm r + N ⬝ᵥ r) * (nrm r + M ⬝ᵥ r)) :=
+  Monopole.norm_sq hN hM (nrm_sq r)
 
 /-- The derivative of the argument of the transition function is `(W_N - W_M) · dr / 2`. -/
 lemma trans_arg {N M r : E3} (hN : N ⬝ᵥ N = 1) (hM : M ⬝ᵥ M = 1) (h1 : r ∈ U N) (h2 : r ∈ U M)
@@ -190,17 +164,8 @@ lemma trans_arg {N M r : E3} (hN : N ⬝ᵥ N = 1) (hM : M ⬝ᵥ M = 1) (h1 : r
   have hs := nrm_sq r
   have key : (transIm N M a * transRe N M r * nrm r -
       transIm N M r * (r ⬝ᵥ a * (1 + N ⬝ᵥ M) + nrm r * (N ⬝ᵥ a + M ⬝ᵥ a))) =
-      (1 + N ⬝ᵥ M) * ((N ⨯₃ r) ⬝ᵥ a * (nrm r + M ⬝ᵥ r) - (M ⨯₃ r) ⬝ᵥ a * (nrm r + N ⬝ᵥ r)) := by
-    rw [transRe, transIm, transIm]
-    set p := nrm r
-    simp only [cross_apply, dotProduct, Fin.sum_univ_three, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val] at *
-    generalize N 0 = n0 at *; generalize N 1 = n1 at *; generalize N 2 = n2 at *
-    generalize M 0 = m0 at *; generalize M 1 = m1 at *; generalize M 2 = m2 at *
-    generalize r 0 = r0 at *; generalize r 1 = r1 at *; generalize r 2 = r2 at *
-    generalize a 0 = a0; generalize a 1 = a1; generalize a 2 = a2
-    linear_combination (-(m0*n0 + m1*n1 + m2*n2 + 1)*(a0*m1*n2 - a0*m2*n1 - a1*m0*n2 + a1*m2*n0 + a2*m0*n1 -
-      a2*m1*n0)) * hs + (-p*(a0*m1*r2 - a0*m2*r1 - a1*m0*r2 + a1*m2*r0 + a2*m0*r1 - a2*m1*r0)) * hN + (p*(a0*n1*r2 - a0*n2*r1 - a1*n0*r2 + a1*n2*r0 + a2*n0*r1 - a2*n1*r0)) * hM
+      (1 + N ⬝ᵥ M) * ((N ⨯₃ r) ⬝ᵥ a * (nrm r + M ⬝ᵥ r) - (M ⨯₃ r) ⬝ᵥ a * (nrm r + N ⬝ᵥ r)) :=
+    Monopole.arg_key hN hM hs a
   rw [trans_sq hN hM, monoField, monoField, smul_dotProduct, smul_dotProduct, smul_eq_mul,
     smul_eq_mul]
   generalize transIm N M a = ya at *

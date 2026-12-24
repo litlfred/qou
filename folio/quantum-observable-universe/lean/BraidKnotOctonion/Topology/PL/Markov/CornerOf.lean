@@ -32,11 +32,6 @@ variable {a b c m d x z u v : Fin 3 → ℝ} {R S : Set ((Fin 3 → ℝ) × (Fin
 
 /-! ## Facts on Δ-moves -/
 
-lemma dedges_fst_unique {a b b' : Fin 3 → ℝ} (h : (a, b) ∈ L.dedges) (h' : (a, b') ∈ L.dedges) :
-    b = b' :=
-  congrArg (fun x : L.dedges => x.1.2)
-    (L.edgeSystem.start_injective (a₁ := ⟨_, h⟩) (a₂ := ⟨_, h'⟩) rfl)
-
 lemma exists_next (h : (a, b) ∈ L.dedges) : ∃ z, (b, z) ∈ L.dedges := by
   obtain ⟨⟨⟨p, z⟩, hf⟩, e⟩ := L.edgeSystem.ends ⟨_, h⟩
   exact ⟨z, by rw [show b = p from e.symm]; exact hf⟩
@@ -121,7 +116,7 @@ theorem PolygonalLink.IsBraided.exists_moved (hL : L.IsBraided) :
 
 /-! ## Coordinates -/
 
-lemma ind_of_plane (h : Frame a b m) {c₀ c₁ c₂ c₃ : ℝ}
+lemma ind_of_plane (h : Frame ℝ a b m) {c₀ c₁ c₂ c₃ : ℝ}
     (ha : c₀ * a 0 + c₁ * a 1 + c₂ * a 2 + c₃ = 0) (hb : c₀ * b 0 + c₁ * b 1 + c₂ * b 2 + c₃ = 0)
     (hm : c₀ * m 0 + c₁ * m 1 + c₂ * m 2 + c₃ = 0) (hd : c₀ * d 0 + c₁ * d 1 + c₂ * d 2 + c₃ ≠ 0) :
     Ind b a m d := by
@@ -215,7 +210,7 @@ theorem tet_right (hL : L.IsBraided) (hL' : L'.IsBraided) (h : IsDelta L M a b m
     (hmd : 0 < turn m d) (hdb : 0 < turn d b) : TetForm L L' := by
   have hbr := isBraided_iff.1 hL
   -- the first triangle is not flat
-  have hF : Frame a b m := h.flat_or_frame.resolve_left fun hx => by
+  have hF : Frame ℝ a b m := h.flat_or_frame.resolve_left fun hx => by
     obtain ⟨α, β, h0, h1, h2, rfl⟩ := hx
     have : turn (α • a + β • b) b = α * turn a b := by
       simp only [turn, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring

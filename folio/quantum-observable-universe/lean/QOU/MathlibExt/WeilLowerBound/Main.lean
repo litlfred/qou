@@ -46,8 +46,7 @@ theorem add_pow_of_sq_card (q₀ : ℕ) (hq : Nat.card k = q₀ ^ 2) (a b : E) :
 omit [FiniteDimensional (RatFunc k) F] [Algebra.IsSeparable (RatFunc k) F] in
 /-- **The twisted count over the Galois group.** Each `σ ∈ Gal(E / k(x))` has Frobenius places
 of total degree at most `q + (2g + 1) q₀`. -/
-theorem frobCount_le [DecidableEq (HeightOneSpectrum (chart₁ k E))]
-    [DecidableEq (HeightOneSpectrum (chart₂ k E))] [Fintype k]
+theorem frobCount_le [Fintype k]
     (hk : ∀ f : E, IsAlgebraic k f → f ∈ Set.range (algebraMap k E))
     (P₀ : HeightOneSpectrum (chart₁ k E)) (hP₀ : primeDeg k P₀ = 1)
     (q₀ : ℕ) (hqk : Fintype.card k = q₀ ^ 2) (hq₀ : (genus k E + 1) ^ 2 < q₀)
@@ -179,8 +178,7 @@ theorem sum_frobCount_sub [Fintype k] [IsScalarTower k[X] F E] [IsScalarTower k 
   push_cast; ring
 
 /-- **The lower bound.** -/
-theorem lowerBound [DecidableEq (HeightOneSpectrum (chart₁ k E))]
-    [DecidableEq (HeightOneSpectrum (chart₂ k E))]
+theorem lowerBound
     (hk : ∀ f : E, IsAlgebraic k f → f ∈ Set.range (algebraMap k E))
     (P₀ : HeightOneSpectrum (chart₁ k E)) (hP₀ : primeDeg k P₀ = 1)
     (q₀ : ℕ) (hq : Nat.card k = q₀ ^ 2) (hq₀ : (genus k E + 1) ^ 2 < q₀) :

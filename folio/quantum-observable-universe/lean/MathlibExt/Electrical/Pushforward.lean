@@ -34,7 +34,7 @@ namespace MathlibExt.Electrical
 open Finset
 
 variable {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 namespace Network
 
@@ -65,6 +65,8 @@ theorem sum_pos_pairs (N : Network V K) (A B : Finset V) (f : V → V → K)
   split_ifs with h
   · rfl
   · exact hf x hx y hy h
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Effective resistance decreases along maps of networks** that do not lose conductance
 between fibres. -/

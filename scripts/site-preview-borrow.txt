@@ -7,6 +7,10 @@
 # folio/references/<name>.json): the preview then keeps the pages of the entries
 # the branch changed and takes the others from the live site.
 #
+# A source written =glob holds one page per file, at the file's own path below the
+# site path (test/attestations/<path>.attestations.json); a source written @glob
+# holds content blocks, one page per block at its @id. Both keep the changed pages only.
+#
 # The work plan lives on its own branch, not on the previewed one.
 en/beans                               -
 todo-items                             -
@@ -18,10 +22,34 @@ assets/library/realisations            library/* folio/*.lean
 en/rust-api                            crates/* scripts/build-rust-api-site.py tool-defs/crates.json
 en/python-api                          tools/* computations/*.py scripts/site-step.sh
 v0/references                          ~folio/references/* ~library/*
+# Library block nodes (~132 MB, 44k+ files) and glossary namespace nodes (~9 MB) under v0/.
+v0/library                             ~library/* index.lock.json
+v0/ns                                  glossary/* index.lock.json
+# Mirror bibliography pages under folio-assistant-core/ (~3.4 MB, 3.8k files).
+folio-assistant-core/bibliography      ~folio/references/* ~library/* index.lock.json
+# Non-English locale copies (ar/es/fr/ru/zh: ~159 MB total, ~28.7 MB index.hydrated.html each).
+# `/*` keeps every locale paper's index.html for coverage while borrowing unchanged hydrated builds.
+ar/*                                   translations/* index.lock.json
+es/*                                   translations/* index.lock.json
+fr/*                                   translations/* index.lock.json
+ru/*                                   translations/* index.lock.json
+zh/*                                   translations/* index.lock.json
+translationSource                      translations/* index.lock.json
 # The platform's own pages, which change with the platform version qou pins. One
 # folder per layer below each; /* keeps the index page of every one of them.
 en/cat-harness/bean/*                  -
 en/cat-harness/library/*               ~library/* index.lock.json
+en/cat-harness/processes               processes/* index.lock.json
 en/cat-harness/software-library/*      tool-defs/* index.lock.json
 en/cat-harness/tools/*                 tool-defs/* index.lock.json
 en/cat-harness/translation-status/*    index.lock.json
+# One page per checking record, and per library document's footnotes. Main adds records on every merge.
+en/cat-harness-tools/qa-attestations/*          =test/attestations/* index.lock.json
+en/cat-harness-tools/folio-document-footnotes/* =library/* index.lock.json
+en/cat-harness-tools/folio-run-context/*        index.lock.json
+# One page per content block. A Lean change can alter the "Lean verified" mark of any block, so it keeps them all.
+v0/papers/*/blocks                     @folio/* folio/*.lean index.lock.json scripts/site-step.sh
+# The same records as single-page nodes (~31 MB, 9.3k files); keep only changed attestations.
+attestation                            =test/attestations/* index.lock.json
+# The Lean browser: every module and declaration, with the blocks that cite them.
+en/lean                                folio/*.lean folio/*.ts index.lock.json

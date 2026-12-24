@@ -22,8 +22,8 @@ include hq
 
 theorem tl_braid {i j : Fin n} (h : i.val + 1 = j.val) :
     tl q i * tl q j * tl q i = tl q i ∧ tl q j * tl q i * tl q j = tl q j :=
-  ⟨ContinuousLinearMap.ext fun v => LinearMap.congr_fun (Eq_adj_up hq h) v,
-    ContinuousLinearMap.ext fun v => LinearMap.congr_fun (Eq_adj_down hq h) v⟩
+  ⟨ContinuousLinearMap.ext fun v => LinearMap.congr_fun (Eq_adj_up (mul_inv_cancel₀ hq) h) v,
+    ContinuousLinearMap.ext fun v => LinearMap.congr_fun (Eq_adj_down (mul_inv_cancel₀ hq) h) v⟩
 
 end Tensor
 

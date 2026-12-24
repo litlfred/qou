@@ -46,6 +46,7 @@ export default conjecture({
     "crew2023",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "2026-12-23: the text said the order of r_N was not derived and the saddle hypotheses were assumed. Lean has `tendsto_kashaev_constant` (the constant 3^(-1/4), no hypotheses) and `abs_kashaev_sub_oneOverN_cut` (the 1/N term with an explicit error at every N and pair of cut points). That the error is o(1/N) along a choice of cut points is not in Lean." },
     {
       kind: "status",
       date: "2026-12-04",

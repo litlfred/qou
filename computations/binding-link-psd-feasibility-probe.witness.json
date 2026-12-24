@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T00:12:58.261028+00:00",
-  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:09:50.635035+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "hopf_link_psd_at_h3",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 27,
   "computation": "binding-link-psd-feasibility-probe",
   "scriptFile": "binding_link_psd_feasibility_probe.py",
-  "scriptHash": "9471b10a8c5a",
-  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "scriptHash": "4172da124dc0",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -26,15 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -49,5 +47,8 @@
     "result_²H_binding_L_H_—_σ_2²_variant": "True",
     "result_³He_whole-atom_L6a4": "True",
     "result_control:_trivial_(unknot)": "True"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates binding-link PSD feasibility at canonical proton anchor q_at() / q_parameter",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

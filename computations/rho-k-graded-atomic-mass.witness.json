@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T01:45:02.572785+00:00",
-  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "computedAt": "2026-12-24T16:07:22.630699+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "single_gen_mean_abs_err_pct",
-      "computed": "0.49393820737418078678195711759930609490691852117368",
+      "computed": "0.49393709068576470475032514911885670237657368446109",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.5",
@@ -14,7 +14,7 @@
     },
     {
       "name": "single_gen_max_abs_err_pct",
-      "computed": "0.62016358867705725248367626624930201036981888660174",
+      "computed": "0.62013580499660675458590483112485936247098462139632",
       "expected": 0.0,
       "passed": true,
       "tolerance": 1.0,
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 183,
   "computation": "rho-k-graded-atomic-mass",
   "scriptFile": "rho_k_graded_atomic_mass.py",
-  "scriptHash": "16bea9cb7086",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "726f88d1ac02",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,7 +39,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -88,7 +89,7 @@
         "sum_log_V_full": "-1.8265115142074367861572662807606803429863231301826",
         "single_gen_MeV": "-6.8392986833686145036324183109069892376477113650009",
         "M_pred_MeV": "3749.823235798986874533714581689093010762352288635",
-        "M_obs_MeV": "3728.4013307525797",
+        "M_obs_MeV": "3728.4013307525797383636",
         "err_pct": "0.57456006331",
         "pair_gen_open_residual_MeV": "-21.4219050464"
       },
@@ -103,9 +104,9 @@
         "sum_log_V_full": "-4.0195316054201200480044641296313408886378753144297",
         "single_gen_MeV": "-15.050973948355977727059583511537755232034245808374",
         "M_pred_MeV": "6559.4910066383407529836944164884622447679657541916",
-        "M_obs_MeV": "6535.367",
-        "err_pct": "0.369130098407",
-        "pair_gen_open_residual_MeV": "-24.1240066383"
+        "M_obs_MeV": "6535.3658306924606414472",
+        "err_pct": "0.36914805645",
+        "pair_gen_open_residual_MeV": "-24.1251759459"
       },
       {
         "Z": 4,
@@ -118,9 +119,9 @@
         "sum_log_V_full": "-5.29295739122484063625215008058860311451733602346",
         "single_gen_MeV": "-19.819265433231199689251352097953356321971499256414",
         "M_pred_MeV": "8433.0539823946432755401761479020466436780285007436",
-        "M_obs_MeV": "8394.794",
-        "err_pct": "0.455758442609",
-        "pair_gen_open_residual_MeV": "-38.2599823946"
+        "M_obs_MeV": "8394.79538389825519064",
+        "err_pct": "0.455741882283",
+        "pair_gen_open_residual_MeV": "-38.2585984964"
       },
       {
         "Z": 5,
@@ -133,9 +134,9 @@
         "sum_log_V_full": "-6.5663831770295612244998360315458653403967967324903",
         "single_gen_MeV": "-24.587556918106421651443120684368957411908752704454",
         "M_pred_MeV": "10306.616958150945798096657879315631042588091247296",
-        "M_obs_MeV": "10255.103",
-        "err_pct": "0.502325117075",
-        "pair_gen_open_residual_MeV": "-51.5139581509"
+        "M_obs_MeV": "10255.10284818313581752",
+        "err_pct": "0.502326604915",
+        "pair_gen_open_residual_MeV": "-51.5141099678"
       },
       {
         "Z": 6,
@@ -163,9 +164,9 @@
         "sum_log_V_full": "-8.1936404432310397273956960355469914723836266753343",
         "single_gen_MeV": "-30.680756107744724314591261242984994687333978605201",
         "M_pred_MeV": "13117.638114580499487316123238757015005312666021395",
-        "M_obs_MeV": "13043.782",
-        "err_pct": "0.566217026477",
-        "pair_gen_open_residual_MeV": "-73.8561145805"
+        "M_obs_MeV": "13043.78086891368522081",
+        "err_pct": "0.566225747037",
+        "pair_gen_open_residual_MeV": "-73.8572456668"
       },
       {
         "Z": 8,
@@ -178,9 +179,9 @@
         "sum_log_V_full": "-9.4670662290357603156433819865042536982630873843646",
         "single_gen_MeV": "-35.449047592619946276783029829400595777271232053241",
         "M_pred_MeV": "14991.201090336802009872604970170599404222728767947",
-        "M_obs_MeV": "14899.169",
-        "err_pct": "0.617699486037",
-        "pair_gen_open_residual_MeV": "-92.0320903368"
+        "M_obs_MeV": "14899.1686573455187496472",
+        "err_pct": "0.617701800066",
+        "pair_gen_open_residual_MeV": "-92.0324329913"
       },
       {
         "Z": 9,
@@ -193,9 +194,9 @@
         "sum_log_V_full": "-11.660086320248443577490579835374914243914639568612",
         "single_gen_MeV": "-43.660722857607309500210195030031361771657766496614",
         "M_pred_MeV": "17800.868861176155888322584804969968638228342233503",
-        "M_obs_MeV": "17696.901",
-        "err_pct": "0.587491907064",
-        "pair_gen_open_residual_MeV": "-103.967861176"
+        "M_obs_MeV": "17696.9005255636085499004",
+        "err_pct": "0.587494603715",
+        "pair_gen_open_residual_MeV": "-103.968335613"
       },
       {
         "Z": 10,
@@ -208,15 +209,18 @@
         "sum_log_V_full": "-12.013917800645201492138753888418778150022008802425",
         "single_gen_MeV": "-44.985630562370390201166567002231797957145738949321",
         "M_pred_MeV": "18738.327041849407054985568432997768202042854261051",
-        "M_obs_MeV": "18622.835",
-        "err_pct": "0.620163588677",
-        "pair_gen_open_residual_MeV": "-115.492041849"
+        "M_obs_MeV": "18622.84014222021847693",
+        "err_pct": "0.620135804997",
+        "pair_gen_open_residual_MeV": "-115.486899629"
       }
     ],
-    "mean_abs_err_pct": "0.493938207374",
-    "max_abs_err_pct": "0.620163588677"
+    "mean_abs_err_pct": "0.493937090686",
+    "max_abs_err_pct": "0.620135804997"
   },
   "caveats": [
     "h3_weights_legacy: atom_per_generator_volumes weights per-generator V-hats with H_3 Wedderburn weights for A>=2 (DeprecationWarning intentionally NOT suppressed); the correct H_{3A} weights are the pyhecke/atom.py Tier-2 fix (dedicated PR per docs/audits/2026-05-25-h3-vs-h3a-legacy-bug-audit.md §7). The 0.18-0.3% single-gen accuracy here is measured WITH the published-table (H_3) weights — the same convention as the prop's Table 1; re-baseline when the Tier-2 fix lands."
-  ]
+  ],
+  "q0Anchor": "muon",
+  "q0AnchorReason": "reads LO proton and neutron masses from canonical_mass facade (muon-anchored)",
+  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
 }

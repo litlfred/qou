@@ -4,6 +4,9 @@ import QOU.Transcendental.MassTheory.KohnoAssemblyGL
 import QOU.BraidsAndKnots.ClusterNonResonant
 import HeckeTemperleyLieb.BraidRepTwist
 import BraidKnotOctonion.JimboBraidRep
+import BraidKnotOctonion.BlockSites
+import BraidKnotOctonion.JimboOperators
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.IsUnitSubOfNotRoot
 
 /-!
 # Drinfeld–Kohno for tensor powers of the vector representation
@@ -13,7 +16,7 @@ the block residues `B(P,Q) = Σ_{i,j} (P_{(P,i),(Q,j)} − c)`, and its monodrom
 `kzBraidRepBlock` of the braid group on `m+1` strands on `(ℂ^d)^{⊗(m+1)(k+1)}`.
 
 **`kzBlock_conj_cabledJimbo`**: for every complex `κ` with `q = e^{2πiκ}` not a root of unity there is
-one invertible `U` such that
+one invertible operator `U` on `(ℂ^d)^{⊗(m+1)(k+1)}` such that
 
 * for every `j`, `U · e^{2πiκc(k+1)²} θ_B(σ_j) = Ř(blockCrossing j) · U`, where `Ř(blockCrossing j)` is Jimbo's
   R-matrix representation of the braid that carries block `j` past block `j+1`: the braiding of
@@ -23,6 +26,10 @@ one invertible `U` such that
 
 The second part identifies, with the same `U`, the Hecke algebra of each block on both sides, hence the
 idempotents that cut out the submodules of `(ℂ^d)^{⊗(k+1)}`.
+
+The statement is about operators: `onTensor` reads each of the three representations on the tensor
+space, and `braidEnd` is Jimbo's generator there. The monodromies are constructed in a normed
+algebra of coordinate arrays, and the proof works there before it passes to operators.
 
 **Proof.** `exists_conj_cable` conjugates the block monodromy to the cabled monodromy of all
 `(m+1)(k+1)` strands; its condition holds because the sums of transpositions have integer eigenvalues
@@ -41,58 +48,38 @@ namespace KZHolonomy.Cabling
 
 open General QOU.KZ.FuchsianFormal QOU.MathlibExt.Braid QOU.HeckeTemperleyLieb.CableBraid
 open QOU.Mass.KohnoAssemblyGL QOU.IwahoriHecke.TensorEmbedGL QOU.Mass.KohnoAssembly
+open QOU.SchurWeyl.QuantumGLRing
 
 variable {d m k : ℕ}
 
 attribute [local instance] matNNormedRing matNNormedAlgebra
 
-/-- The permutations of the strands in blocks, acting on `(ℂ^d)^{⊗(m+1)(k+1)}`. -/
-noncomputable abbrev blockPermRep (d m k : ℕ) :
-    Equiv.Perm (Fin (m + 1) × Fin (k + 1)) →* MatN d (len m k) :=
-  pairRep (m := m) (k := k) (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)))
-
 /-- **Drinfeld–Kohno for `(ℂ^d)^{⊗(k+1)}` at every point.** -/
 theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (qC κ)) :
-    ∃ U : (MatN d (len m k))ˣ,
-      (∀ j : Fin m, (U : MatN d (len m k)) *
+    ∃ U : (Module.End ℂ (Tensor ℂ d (len m k + 1)))ˣ,
+      (∀ j : Fin m, (U : Module.End ℂ (Tensor ℂ d (len m k + 1))) *
           (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) ^ ((k + 1) ^ 2) •
-            ((kzBraidRepBlock (blockPermRep d m k) c κ (σ j) : (MatN d (len m k))ˣ) :
-              MatN d (len m k))) =
-        ((jimboBraid (d := d) (mul_inv_cancel₀ (qC_ne_zero κ)) (len m k) (blockCrossing k j) :
-          (MatN d (len m k))ˣ) : MatN d (len m k)) * U) ∧
-      ∀ (a : Fin (m + 1)) (i : Fin k), (U : MatN d (len m k)) *
+            (onTensor (kzBraidRepBlock (blockPermRep ℂ d m k) c κ) (σ j) :
+              Module.End ℂ (Tensor ℂ d (len m k + 1)))) =
+        onTensor (jimboBraid (d := d) (mul_inv_cancel₀ (qC_ne_zero κ)) (len m k))
+          (blockCrossing k j) * U) ∧
+      ∀ (a : Fin (m + 1)) (i : Fin k), (U : Module.End ℂ (Tensor ℂ d (len m k + 1))) *
           (Complex.exp (2 * κ * (Real.pi * Complex.I) * c) •
-            ((kzBraidRepOf (innerRes_fourT (permResid_pairFourT (blockPermRep d m k) c) a) κ
-              (innerRes_equivariant (permResid_equivariant (blockPermRep d m k) c) a) (σ i) :
-              (MatN d (len m k))ˣ) : MatN d (len m k))) =
-        strandBraid (d := d) (qC κ) (qC κ)⁻¹ ⟨(k + 1) * a + i, inBlock_lt a i⟩ * U := by
-  -- a rational coupling gives a root of unity
-  have hirr : ∀ r : ℚ, (r : ℂ) ≠ κ := by
-    rintro r rfl
-    refine hκ r.den r.den_pos ?_
-    have hd : (r.den : ℂ) ≠ 0 := Nat.cast_ne_zero.2 r.den_ne_zero
-    have hr : (r : ℂ) * r.den = r.num := by
-      rw [Rat.cast_def, div_mul_cancel₀ _ hd]
-    rw [qC, ← Complex.exp_nat_mul, show (r.den : ℂ) * (2 * (r : ℂ) * (Real.pi * Complex.I)) =
-      (r.num : ℂ) * (2 * Real.pi * Complex.I) by rw [← hr]; ring]
-    exact Complex.exp_int_mul_two_pi_mul_I _
-  have hunit : ∀ (a : ℕ) (n : ℤ), 0 < a → IsUnit ((a : ℂ) - n * κ) := fun a n ha => by
-    refine isUnit_iff_ne_zero.2 fun h0 => ?_
-    have ha' : (a : ℂ) ≠ 0 := Nat.cast_ne_zero.2 ha.ne'
-    have hn : (n : ℂ) ≠ 0 := fun e => ha' (by simpa [e] using h0)
-    refine hirr ((a : ℚ) / n) ?_
-    push_cast
-    rw [div_eq_iff hn]
-    linear_combination h0
-  obtain ⟨C, hC1, hC2⟩ := exists_conj_cable (permResid_pairFourT (blockPermRep d m k) c)
-    (permResid_equivariant (blockPermRep d m k) c) κ
-    (QOU.KZ.ClusterNonResonant.nonResonant_clusterSum (blockPermRep d m k) Prod.fst c κ hunit)
+            (onTensor (kzBraidRepOf
+              (innerRes_fourT (permResid_pairFourT (blockPermRep ℂ d m k) c) a) κ
+              (innerRes_equivariant (permResid_equivariant (blockPermRep ℂ d m k) c) a)) (σ i) :
+              Module.End ℂ (Tensor ℂ d (len m k + 1)))) =
+        braidEnd (d := d) (qC κ) (qC κ)⁻¹ ⟨(k + 1) * a + i, inBlock_lt a i⟩ * U := by
+  have hunit := isUnit_sub_of_notRoot hκ
+  obtain ⟨C, hC1, hC2, -⟩ := exists_conj_cable (permResid_pairFourT (blockPermRep ℂ d m k) c)
+    (permResid_equivariant (blockPermRep ℂ d m k) c) κ
+    (QOU.KZ.ClusterNonResonant.nonResonant_clusterSum (blockPermRep ℂ d m k) Prod.fst c κ hunit)
   obtain ⟨V, hV⟩ := kz_conj_jimboN_complex_σ (d := d) (m := len m k) c κ hκ
   set s : ℂˣ := Units.mk0 (Complex.exp (2 * κ * (Real.pi * Complex.I) * c)) (Complex.exp_ne_zero _)
     with hs
   set θ := kzBraidRepOf (m := len m k)
-    (strands_fourT (permResid_pairFourT (blockPermRep d m k) c)) κ
-    (strands_equivariant (permResid_equivariant (blockPermRep d m k) c)) with hθ
+    (strands_fourT (permResid_pairFourT (blockPermRep ℂ d m k) c)) κ
+    (strands_equivariant (permResid_equivariant (blockPermRep ℂ d m k) c)) with hθ
   have hkz : θ = kzBraidRep (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1))) κ c :=
     kzBraidRepOf_congr (n := len m k) (strandRep_pairRep _) (strands_pairRep _ _) _
       (kzResidue_fourT _ c) _ (permResid_equivariant _ c) κ
@@ -111,11 +98,14 @@ theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParame
     rw [hz, h] at h1
     rw [Units.val_mul, ← mul_assoc, ← h1, Units.val_mul, Units.val_mul]
     simp only [mul_smul_comm, smul_mul_assoc, mul_assoc, Units.inv_mul, mul_one]
-  refine ⟨V * C, fun j => ?_, fun a i => ?_⟩
-  · refine hstep _ _ _ (hC1 j) ?_
+  refine ⟨Units.map (endOf ℂ d (len m k + 1) : MatN d (len m k) →* _) (V * C),
+    fun j => ?_, fun a i => ?_⟩
+  · refine (map_smul_mul_eq _ ?_)
+    refine hstep _ _ _ (hC1 j) ?_
     rw [exponentSum_blockCrossing, toAdd_ofAdd, zpow_natCast, Units.val_pow_eq_pow_val]
     rfl
-  · refine (hstep _ _ _ (hC2 a i) ?_).trans ?_
+  · refine (map_smul_mul_eq _ ?_)
+    refine (hstep _ _ _ (hC2 a i) ?_).trans ?_
     · rw [inBlock, exponentSum_gen (inBlock_lt a i), toAdd_ofAdd, zpow_one]; rfl
     · rw [inBlock, gen, dif_pos (inBlock_lt a i), jimboBraid_σ]
 

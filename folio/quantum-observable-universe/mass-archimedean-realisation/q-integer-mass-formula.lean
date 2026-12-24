@@ -112,82 +112,10 @@ noncomputable def binding_energy_bw (q m_e : ℝ) (Z N : ℕ)
   -- Term 7: shell correction (increases binding at magic numbers)
   + delta_S q m_e * (f_Z + f_N) / A ^ (2/3 : ℝ)
 
--- ── Conjecture class (AGENTS.md §3b-cond axiomatisation) ───────
-
--- ── NAME COLLISION — this file is the one a content block resolves to ──
---
--- `QOU.Interactions.QIntegerMassFormula` is declared twice. The other is
--- `lean/QOU/Transcendental/Confinement/QIntegerMassFormula.lean`, which IS compiled by lake
--- and has zero consumers there; this file is NOT compiled, and is what
--- `mass-archimedean-realisation/q-integer-mass-formula.ts` resolves to, siblings being resolved
--- first.
---
--- They differ in the field carrying the conjecture: this one states `fits_AME`
--- directly and supplies no instance, so its conditional is genuinely
--- conditional. The compiled one forwards `fits_AME` to `IsAMEValue.fits_bound`
--- and carries a `canonical` (demoted to a `def` on 2026-08-28).
---
--- So `#print axioms` and `lake build` see the other file; the manuscript sees
--- this one. Bean `qou-ltal`.
-
-/-- **Conjecture class.** An instance asserts the existence of:
-    (i) the magic-proximity function `f_magic : ℕ → ℝ` peaking at
-        {2, 8, 20, 28, 50, 82, 126},
-    (ii) a CODATA-accuracy bound: for every (Z, N) with binding
-         energy in the AME database, the q-integer formula matches
-         to within `tolerance`.
-
-    The `tolerance` value is the conjectured precision (currently
-    ~1% per the manuscript Ch 11 §8 scorecard); a rigorous
-    derivation would pin it from categorical first principles.
-
-    `sorry` in any concrete instance is understood as **conjecture**,
-    not missing proof. Downstream blocks may take
-    `[QIntegerMassFormula]` as an explicit hypothesis to remain
-    `theorem`/`proposition` per AGENTS.md §3b-cond.
-
-    Ref: [leitner2026] Ch 11 §8, conj:q-integer-mass-formula -/
-class QIntegerMassFormula where
-  /-- Magic-proximity function. Peaks at the nuclear magic numbers
-      {2, 8, 20, 28, 50, 82, 126}; smooth decay between magics. -/
-  f_magic : ℕ → ℝ
-  /-- Tolerance of the seven-term q-integer fit to AME binding
-      energies (conjectured ~1% per manuscript scorecard). -/
-  tolerance : ℝ
-  /-- Tolerance is positive and bounded by 1% (manuscript bound). -/
-  tolerance_bound : 0 < tolerance ∧ tolerance ≤ (1 : ℝ) / 100
-  /-- **Conjectural accuracy.** For every (Z, N) with a measured
-      binding energy `B_AME` in the AME database, the seven-term
-      formula matches to within `tolerance` of the experimental value.
-      This is the conjecture proper; the `sorry` in a concrete
-      instance carries this assertion.
-
-      **Comparison point, not a prediction (owner card 2026-11-22).**
-      `B_AME` is a MEASURED value (the Atomic Mass Evaluation). This field
-      compares a model expression with measured binding energies; it is
-      kept as a labelled comparison (owner choice "Keep as comparison",
-      bean `qou-ltal`), the same treatment as `v / m_e = 40 · q_0^90`.
-      The seven coefficients and `f_magic` were chosen against the
-      measured table and are NOT derived, so nothing downstream may cite
-      this field or `fits_AME_conditional` as a prediction. -/
-  fits_AME :
-    ∀ (q m_e : ℝ) (Z N : ℕ) (B_AME : ℝ),
-      ∃ δ : ℝ, |δ| ≤ tolerance ∧
-        B_AME = (1 + δ) * binding_energy_bw q m_e Z N (f_magic Z) (f_magic N)
-
-/-- **Downstream conditional theorem (AGENTS.md §3b-cond).**
-    Conditional on `[QIntegerMassFormula]`, every (Z, N) admits a
-    relative residual `δ` with `|δ| ≤ tolerance` between the AME
-    binding energy and the seven-term prediction. Fully verified
-    by Lean once an instance is fixed.
-
-    Comparison point only: `B_AME` is measured, so this theorem is never a
-    prediction (owner card 2026-11-22, bean `qou-ltal`). -/
-theorem fits_AME_conditional [inst : QIntegerMassFormula]
-    (q m_e : ℝ) (Z N : ℕ) (B_AME : ℝ) :
-    ∃ δ : ℝ, |δ| ≤ inst.tolerance ∧
-      B_AME = (1 + δ) * binding_energy_bw q m_e Z N
-        (inst.f_magic Z) (inst.f_magic N) :=
-  inst.fits_AME q m_e Z N B_AME
+-- The conjecture class `QIntegerMassFormula` and the conditional theorem
+-- `fits_AME_conditional` are in the Recycle Bin (owner card 2026-12-24, "Bin three, fix the
+-- crystal one"): the accuracy field quantified over every `q`, `m_e` and every real `B_AME`,
+-- which is false, and the class had no instance. A true form needs a
+-- pinned `q` and a table of measured binding energies, so it is a comparison, not a theorem.
 
 end QOU.Interactions

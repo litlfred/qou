@@ -1,5 +1,5 @@
 import HeckeTemperleyLieb.KaroubiTLDecomp
-import MathlibExt.EndSemisimple
+import MathlibExt.EndSemisimpleGeneral
 
 /-!
 # Wedderburn blocks of the Temperley–Lieb algebra at generic `q`
@@ -36,7 +36,7 @@ Hypothesis `hg : ∀ k, IsUnit (qint δ (k + 1))`. Ring-first: `K` a commutative
 * `tl_isSemisimpleRing`, and **`Ext¹` vanishing** in the form `tl_exists_isCompl`: every
   submodule of every `TL_{n+1}(δ)`-module has a complement, so every short exact sequence of
   modules splits. Both take as a named hypothesis that the rings `Module.End K (W → K)` are
-  semisimple, which holds over a field (`EndSemisimple`); it is discharged over `ℚ` below.
+  semisimple, which holds over a semisimple ring (`EndSemisimpleGeneral`); it is discharged over `ℚ` below.
 * Non-vacuity at `δ = 5/2` over `ℚ`: semisimple, complements exist, the `t = 2` block of
   `TL_4` has rank 3.
 
@@ -462,7 +462,7 @@ theorem tlWedderburn_block_card (N t : ℕ) :
 
 include hg in
 /-- **Semisimplicity of `TL_{n+1}(δ)` at generic `q`**, from that of the endomorphism rings of
-finite free `K`-modules (which holds over a field, `EndSemisimple`). -/
+finite free `K`-modules (which holds over a semisimple ring, `EndSemisimpleGeneral`). -/
 theorem tl_isSemisimpleRing
     (hK : ∀ (W : Type) [Fintype W] [DecidableEq W], IsSemisimpleRing (Module.End K (W → K)))
     (n : ℕ) : IsSemisimpleRing (TLFin K δ n) :=
@@ -486,7 +486,7 @@ end TL
 
 theorem endSemisimple_rat (W : Type) [Fintype W] [DecidableEq W] :
     IsSemisimpleRing (Module.End ℚ (W → ℚ)) :=
-  EndSemisimple.isSemisimpleRing_end ℚ (W → ℚ)
+  inferInstance
 
 /-- `TL_4(5/2)` over `ℚ` is semisimple. -/
 example : IsSemisimpleRing (TLFin ℚ (5 / 2 : ℚ) 3) := tl_isSemisimpleRing hg52 endSemisimple_rat 3

@@ -7,7 +7,7 @@ import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 `KZAssociatorExists K` asks, for every truncation level `N ≥ 2`, for a group-like `K`-associator
 modulo degree `N` for the exponential `e^{X/2}` (cited result: Drinfeld 1991 §5, Drinfeld 1990
 §2). The levels `N ≤ 10` are proved in `KZLevelTen.lean` from one explicit rational associator
-(`kzAssociatorExists_le_ten`), over every domain containing `ℚ`. Hence the class is equivalent to
+(`kzAssociatorExists_le_ten`), over every commutative `ℚ`-algebra. Hence the class is equivalent to
 its levels `N ≥ 11` (`kzAssociatorExists_of_eleven_le`).
 -/
 
@@ -15,8 +15,8 @@ namespace QOU.BraidsAndKnots.RationalAssociator
 
 open TensorProduct
 
-/-- **The KZ hypothesis at the levels `N ≤ 10`**, over every domain `K` containing `ℚ`. -/
-theorem kzAssociatorExists_le_ten (K : Type*) [CommRing K] [IsDomain K] [Algebra ℚ K]
+/-- **The KZ hypothesis at the levels `N ≤ 10`**, over every commutative `ℚ`-algebra `K`. -/
+theorem kzAssociatorExists_le_ten (K : Type*) [CommRing K] [Algebra ℚ K]
     (N : ℕ) (hN : N ≤ 10) :
     ∃ Ψ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2), AssocK K N (expHalfTrunc N) Ψ ∧ GLK K N Ψ :=
   ⟨(1 : K) ⊗ₜ phi9Poly, assocK_of_assocU4 (assoc_GL_le_ten hN).1,
@@ -24,7 +24,7 @@ theorem kzAssociatorExists_le_ten (K : Type*) [CommRing K] [IsDomain K] [Algebra
 
 namespace KZTowerTarget
 
-variable (K : Type*) [CommRing K] [IsDomain K] [Algebra ℚ K]
+variable (K : Type*) [CommRing K] [Algebra ℚ K]
 
 /-- `KZAssociatorExists K` reduces to the levels `N ≥ 11`. -/
 theorem kzAssociatorExists_of_eleven_le

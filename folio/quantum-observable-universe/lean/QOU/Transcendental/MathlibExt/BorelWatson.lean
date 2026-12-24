@@ -14,7 +14,7 @@
       no completeness): WHERE the least term sits. The truncation sequence
       `t_N = N!·xᴺ` has ratio `t_{N+1}/t_N = (N+1)x`, so it stops decreasing
       exactly when `(N+1)x > 1` — the least term is at `N ≈ 1/x`. This index
-      selection is `factorialPow_succ_le_iff`, valid over any ordered field.
+      selection is `factorialPow_succ_le_iff`, valid over any ordered commutative ring.
     * ARCHIMEDEAN (ℝ — genuinely needs `Real.exp`, Stirling, completeness): the
       VALUE of that least term is `e^{−1/x}`. This is `gevrey1_remainder_expDecay`,
       built on brick 1 (`factorial_le_stirling_upper`).
@@ -34,14 +34,14 @@ namespace Borel
 open scoped Nat
 open Real
 
-/-! ### Pre-archimedean: the least-term index (generic ordered field) -/
+/-! ### Pre-archimedean: the least-term index (generic ordered commutative ring) -/
 
 /-- **Least-term index (pre-archimedean).** For `0 < x` in any linearly
-    ordered field, the truncation term `t_N = N!·xᴺ` stops decreasing exactly
+    ordered commutative ring, the truncation term `t_N = N!·xᴺ` stops decreasing exactly
     when `(N+1)·x > 1`: `t_{N+1} ≤ t_N ↔ (N+1)·x ≤ 1`. No `exp`, no
     completeness — pure order theory; the least term therefore sits at
     `N ≈ 1/x`. -/
-theorem factorialPow_succ_le_iff {K : Type*} [Field K] [LinearOrder K]
+theorem factorialPow_succ_le_iff {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] {x : K} (hx : 0 < x) (N : ℕ) :
     ((N + 1)! : K) * x ^ (N + 1) ≤ (N ! : K) * x ^ N ↔ ((N : K) + 1) * x ≤ 1 := by
   have hpos : (0 : K) < (N ! : K) * x ^ N := by positivity

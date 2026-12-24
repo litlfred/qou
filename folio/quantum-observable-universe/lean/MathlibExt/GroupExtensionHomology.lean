@@ -7,8 +7,8 @@ import MathlibExt.RationalKGroup
 
 `KTheory.homologyMap_bijective_of_ker`: let `π : G → Q` and `π' : G' → Q` be surjective homomorphisms and
 `f : G → G'` a homomorphism over `Q`. If `f` induces isomorphisms `H_n(ker π; k) ≅ H_n(ker π'; k)` for all `n`,
-it induces isomorphisms `H_n(G; k) ≅ H_n(G'; k)` for all `n`. The coefficients `k` are a commutative
-semisimple ring. No spectral sequence is used.
+it induces isomorphisms `H_n(G; k) ≅ H_n(G'; k)` for all `n`. The coefficients `k` are a commutative ring
+over which chains split. No spectral sequence is used.
 -/
 
 set_option autoImplicit false
@@ -52,7 +52,7 @@ theorem homologyMap_eq_id_iff (f : G →* G) (n : ℕ) :
     rfl
 
 /-- **Extensions with the same quotient, and kernels with the same homology, have the same homology.** -/
-theorem homologyMap_bijective_of_ker [IsSemisimpleRing k] (π : G →* Q) (hπ : Function.Surjective π)
+theorem homologyMap_bijective_of_ker [SSet.SplitChains k] (π : G →* Q) (hπ : Function.Surjective π)
     (π' : G' →* Q) (hπ' : Function.Surjective π') (f : G →* G') (hf : π'.comp f = π)
     (h : ∀ n, Function.Bijective (homologyMap k (kerMap π' f hf) n)) (n : ℕ) :
     Function.Bijective (homologyMap k f n) :=
