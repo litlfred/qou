@@ -244,7 +244,8 @@ theorem minus_two_mul_tau (ω : R) (hω : ω ^ 2 + ω + 1 = 0)
     (S₁ S₂ : (Fin 2 → R) →ₗ[R] (Fin 2 → R)) (hsec : IsSection (rhoMinus ω 1) S₁ S₂) :
     (6 : R) * tau (rhoMinus ω 1) S₁ S₂ = 1 := by
   have h := quotient_mul_torsion (rhoMinus ω 1)
-    ((neg_mul_neg _ _).trans (symXinv_mul_symX ω hω 1 (by rw [symXinv_two, symX_two, symXinv_mul_symX_two])))
+    ((neg_mul_neg _ _).trans
+      (symXinv_mul_symX ω hω 1 (by rw [symXinv_two, symX_two, symXinv_mul_symX_two])))
     (symZinv_mul_symZ ω hω 1 (by rw [symZinv_two, symZ_two, symZinv_mul_symZ_two]))
     r2 (relator_minus_two ω hω) (6) (torsion_minus_two ω hω) (det_symZ_mem_two ω hω) S₁ S₂ hsec
   exact h.trans (by norm_num)
@@ -268,7 +269,8 @@ theorem minus_four_mul_tau (ω : R) (hω : ω ^ 2 + ω + 1 = 0)
     (S₁ S₂ : (Fin 4 → R) →ₗ[R] (Fin 4 → R)) (hsec : IsSection (rhoMinus ω 3) S₁ S₂) :
     (36 : R) * tau (rhoMinus ω 3) S₁ S₂ = 1 := by
   have h := quotient_mul_torsion (rhoMinus ω 3)
-    ((neg_mul_neg _ _).trans (symXinv_mul_symX ω hω 3 (by rw [symXinv_four, symX_four, symXinv_mul_symX_four])))
+    ((neg_mul_neg _ _).trans
+      (symXinv_mul_symX ω hω 3 (by rw [symXinv_four, symX_four, symXinv_mul_symX_four])))
     (symZinv_mul_symZ ω hω 3 (by rw [symZinv_four, symZ_four, symZinv_mul_symZ_four]))
     r2 (relator_minus_four ω hω) (36) (torsion_minus_four ω hω) hd S₁ S₂ hsec
   exact h.trans (by norm_num)
@@ -292,7 +294,8 @@ theorem minus_six_mul_tau (ω : R) (hω : ω ^ 2 + ω + 1 = 0)
     (S₁ S₂ : (Fin 6 → R) →ₗ[R] (Fin 6 → R)) (hsec : IsSection (rhoMinus ω 5) S₁ S₂) :
     (726 : R) * tau (rhoMinus ω 5) S₁ S₂ = 1 := by
   have h := quotient_mul_torsion (rhoMinus ω 5)
-    ((neg_mul_neg _ _).trans (symXinv_mul_symX ω hω 5 (by rw [symXinv_six, symX_six, symXinv_mul_symX_six])))
+    ((neg_mul_neg _ _).trans
+      (symXinv_mul_symX ω hω 5 (by rw [symXinv_six, symX_six, symXinv_mul_symX_six])))
     (symZinv_mul_symZ ω hω 5 (by rw [symZinv_six, symZ_six, symZinv_mul_symZ_six]))
     r2 (relator_minus_six ω hω) (726) (torsion_minus_six ω hω) hd S₁ S₂ hsec
   exact h.trans (by norm_num)
