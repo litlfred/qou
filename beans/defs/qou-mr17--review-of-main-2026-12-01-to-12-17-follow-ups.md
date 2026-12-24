@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-23T17:40:00Z
+updated_at: 2026-12-24T07:30:00Z
 parent: qou-xip2
 ---
 
@@ -24,7 +24,7 @@ Open follow-ups (each needs an owner call or a follow-up PR):
 - [x] Stage-T2 wave of 12-08 to 12-10 (#13253 to #13357, 71 feat(...) PRs):
       three scorecard rows were relabelled Selected only after the owner asked.
       Audit every other row the wave introduced for selected ingredients.
-- [ ] "substrate" is in 45 QOU prose blocks (5 at the window start); ruling
+- [x] "substrate" is in 45 QOU prose blocks (5 at the window start); ruling
       2026-11-27 says aether. Rewording is content: ask the owner first.
 - [ ] scripts/generate-accuracy-scorecard.py --check fails on main:
       computations/accuracy/accuracy-headlines.witness.json is stale.
@@ -32,7 +32,7 @@ Open follow-ups (each needs an owner call or a follow-up PR):
       QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.VolumeTowerDecomposition.tendstoZero
 - [x] transcendental-per-theorem audit and strangler-ratchet-diff did not
       finish inside 100 s in the review container; re-run where Lean is built.
-- [ ] N51 to N54 (production nuclear arm constants) are labelled fits or
+- [x] N51 to N54 (production nuclear arm constants) are labelled fits or
       selected constants and still feed the headline nuclear rows.
 
 Not follow-ups (recorded so nobody re-reports them): the 4 real sorries in
@@ -71,3 +71,9 @@ Claimed by thread "Prove the photon–electron spectral duality" (session https:
 Out-of-date paper and scorecard text found on item 7: the N53 row of `intro-named-choices.md`, the 12-22 ruling row, and the production-arm comment and label in `generate-accuracy-scorecard.py` still name N53 as a selected constant of the production arm. The code dropped it on 12-15.
 
 Limits: the axiom-guard check was that sources exist, not a Lean run. The 20 Conditional rows were not audited again.
+
+## 2026-12-24 — items 3 and 7 closed by PR #18600
+
+Merged 07:26:46Z (issue #18599; owner card tap 00:40:23Z, "Fix both"). `observations/substrate-parameter-locality` says "aether parameter", and the N53 row, the scorecard text and its generator say the cap is dropped. The N52 constant stays under qou-nq52.
+
+Left open: item 4 only. `scripts/generate-accuracy-scorecard.py --check` still reports `computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json` as older than its producer (seen on 2026-12-24 at de09db14d9). Rerunning that producer can change a scored value, so it needs the owner.
