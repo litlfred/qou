@@ -11557,6 +11557,13 @@ import BraidKnotOctonion.Topology.PL.Seifert.NewColour
 import BraidKnotOctonion.Topology.PL.Seifert.OneSided
 import BraidKnotOctonion.Topology.PL.Seifert.PlanePaths
 import BraidKnotOctonion.Topology.PL.Seifert.Pieces
+import BraidKnotOctonion.Topology.PL.Seifert.Refine
+import BraidKnotOctonion.Topology.PL.Seifert.PlanePath
+import BraidKnotOctonion.Topology.PL.Seifert.PlaneShift
+import BraidKnotOctonion.Topology.PL.Seifert.PlaneSum
+import BraidKnotOctonion.Topology.PL.Seifert.Parity
+import BraidKnotOctonion.Topology.PL.Seifert.GenusSum
+import BraidKnotOctonion.Topology.PL.Seifert.AffineImage
 import BraidKnotOctonion.Topology.PL.Seifert.PlaneCount
 import BraidKnotOctonion.Topology.PL.Seifert.PlaneCut
 import BraidKnotOctonion.Topology.PL.Seifert.PlaneHalves
@@ -11592,6 +11599,8 @@ import QOU.BraidsAndKnots.GenBraid.BandWord
 import QOU.BraidsAndKnots.GenBraid.BandIsotopy
 import QOU.BraidsAndKnots.GenBraid.BandSurface
 import QOU.BraidsAndKnots.GenBraid.TwistKnotGenus
+import QOU.BraidsAndKnots.GenBraid.MirrorWord
+import QOU.BraidsAndKnots.GenBraid.PrimeKnots
 import BraidKnotOctonion.FigureEightClosure
 import BraidKnotOctonion.FigureEightKashaev
 import HeckeTemperleyLieb.BorromeanColouredJones
