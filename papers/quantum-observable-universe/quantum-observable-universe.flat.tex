@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/06f9023c22a0c9a890b42543ca771022b3dc3ac3}{\texttt{06f9023c2}})}
+\date{2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/d71251f51df938d15bb09294a359434f97c581fa}{\texttt{d71251f51}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/06f9023c22a0c9a890b42543ca771022b3dc3ac3}{\texttt{06f9023c2}})}
+{\large 2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/d71251f51df938d15bb09294a359434f97c581fa}{\texttt{d71251f51}})}
 \end{center}
 
 \vspace{0.8em}
@@ -44757,9 +44757,9 @@ The \hyperref[def:confinement-level]{confinement level} is defined by a shadow-p
 
 The rest of the section turns to graded modules over the Khovanov–Lauda–Rouquier algebra. The \hyperref[def:cemetery-group]{cemetery group} consists of the modules whose graded Euler characteristic vanishes on every residue sequence, the modules that no trace observes. The simple modules and their branching operators form a Kashiwara crystal (\hyperref[prop:hecke-simple-modules-restricted]{simple modules}), and \hyperref[prop:crystal-reduction-readings]{reduction and the crystal} shows that a reduction step cannot in general be read as one of its operators. \hyperref[prop:cemetery-group-emergence]{Cemetery emergence} proves that once a module enters the cemetery group, every induced continuation stays there and is unobservable.
 
-\begin{definition}[{Confinement level via shadow-price filtration}]
+\begin{definition}[{Confinement level read from the block terms of the trace}]
   \label{def:confinement-level}
-  \blockannot[compiled]{def:confinement-level}{QOU.BraidsAndKnots.ConfinementLevel}{quantum-observable-universe/knots-particles-confinement/confinement-level.md}
+  \blockannot[compiled]{def:confinement-level}{QOU.HeckeTL.BlockEnergyLevel.level}{quantum-observable-universe/knots-particles-confinement/confinement-level.md}
   \uses{def:hecke-normal-form}
 \emph{Fix the \refterm{aether-parameter}{aether parameter} $q$. Sort the Wedderburn-block knot operators by energy:}
 
@@ -44780,7 +44780,15 @@ The rest of the section turns to graded modules over the Khovanov–Lauda–Rouq
 
 \emph{Tied operators enter the filtration together at the level of their common energy. The filtration is well-defined under degeneracy.}
 
-\emph{A closed braid $K$ with \refterm{hecke-normal-form}{Hecke normal form} $T_w \in H_n(R, q)$ is \textbf{confined at level $\ell$ at $q$} if and only if $\ell$ is the smallest integer with $T_w \in J^\ell(q)$. One writes $\ell(K, q) :=\allowbreak{} \min\{\ell : T_w \in J^\ell(q)\}$.}
+\emph{Write the Markov trace in Wedderburn form, $\mathrm{tr}_M =\allowbreak{} \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$, and let $\mathrm{lev}(\lambda)$ be the index $\ell$ with $E(\lambda, q) = E_\ell(q)$. A closed braid $K$ with \refterm{hecke-normal-form}{Hecke normal form} $T_w \in H_n(R, q)$ is \textbf{confined at level $\ell$ at $q$} if $\ell$ is the highest index of a block on which the trace of $T_w$ has a nonzero term:}
+
+\[
+  \ell(K, q) \;:=\; \max\{\mathrm{lev}(\lambda) : \lambda \vdash n,\; y_\lambda\, \chi^\lambda(T_w) \neq 0\},
+\]
+
+\emph{and $\ell(K, q) := 0$ when there is no such block. Equivalently, $\ell(K, q)$ is the least $\ell$ such that the trace of $T_w$ has no nonzero term on a block outside $J^\ell(q)$.}
+
+The level is read from the trace and not from membership in the filtration, because the image of a braid is invertible and so lies in $J^\ell(q)$ only when $J^\ell(q)$ is the whole algebra (\hyperref[prop:confinement-level-all-braids]{all braids have the same membership level}).
 
 \textbf{Per-atom truncation $k_{\max}(K, q)$.}
 \emph{The truncation $k_{\max}$ is not a global parameter. The interaction-strand requirement determines it per atom-word $K$ at $q$. It is the smallest $k$ such that the NF $T_w$ of $K$ requires no partition of size $> k$ to express its operator content. Concretely:}
@@ -44796,104 +44804,77 @@ The rest of the section turns to graded modules over the Khovanov–Lauda–Rouq
 
 \begin{proposition}[{Local constancy of confinement level off $\mathcal{B}$}]
   \label{prop:confinement-local-constancy}
-  \blockannot[compiled]{prop:confinement-local-constancy}{QOU.BraidKnot.ConfinementLocalConstancy}{quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.md}
+  \blockannot[compiled]{prop:confinement-local-constancy}{QOU.HeckeTL.BlockEnergyLevel.eventually_levelOf_eq}{quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.md}
   \uses{def:local-shadow-ordering, prop:phase-boundary-variety, def:confinement-level, prop:shadow-price-continuity}
 \emph{Let $K$ be a closed braid with \refterm{hecke-normal-form}{Hecke normal form} $T_w \in H_n(R, q)$, and let $\mathcal{B}$ be the \hyperref[prop:phase-boundary-variety]{phase-boundary variety} for the partitions $\lambda \vdash k$, $2 \leq k \leq n$, on an open set $Q \subseteq \mathbb{R}$ on which $H_n(q)$ is semisimple and the central idempotents $e_\lambda(q)$ and the shadow prices have no poles. Let}
 
 \[
   \mathcal{Z}_K
   \;:=\;
-  \{q \in Q : e_\lambda(q)\, T_w = 0 \text{ for some } \lambda \text{ with } e_\lambda(\cdot)\, T_w \not\equiv 0\}
+  \{q \in Q : y_\lambda(q)\, \chi^\lambda_q(T_w) = 0 \text{ for some } \lambda \text{ with } y_\lambda\, \chi^\lambda(T_w) \not\equiv 0\}
 \]
 
-\emph{be the set of isolated parameters at which a block component of $T_w$ that is not identically zero vanishes. Then the \hyperref[def:confinement-level]{confinement level} $\ell(K, q)$ is \textbf{locally constant} on $Q \setminus (\mathcal{B} \cup \mathcal{Z}_K)$: for any such $q$ there exists an open $U \ni q$ such that $\ell(K, q') = \ell(K, q)$ for all $q' \in U$. The level changes only at points of $\mathcal{B} \cup \mathcal{Z}_K$; the points of $\mathcal{B}$ are the \textbf{categorical phase boundaries}.}
+\emph{be the set of isolated parameters at which a term of the trace of $T_w$ that is not identically zero vanishes. Then the \hyperref[def:confinement-level]{confinement level} $\ell(K, q)$ is \textbf{locally constant} on $Q \setminus (\mathcal{B} \cup \mathcal{Z}_K)$: for any such $q$ there exists an open $U \ni q$ such that $\ell(K, q') = \ell(K, q)$ for all $q' \in U$. The level changes only at points of $\mathcal{B} \cup \mathcal{Z}_K$; the points of $\mathcal{B}$ are the \textbf{categorical phase boundaries}.}
 \end{proposition}
 
 \begin{proof}[{Proof of local constancy of confinement level off $\mathcal{B}$}]
   \label{prf:confinement-local-constancy}
   \blockannot[drafted]{prf:confinement-local-constancy}{QOU.BraidKnot.ConfinementLocalConstancy}{quantum-observable-universe/knots-particles-confinement/confinement-local-constancy-proof.md}
   \uses{prop:confinement-local-constancy, prop:phase-boundary-variety, prop:shadow-price-continuity, rem:shadow-price-rationality, def:confinement-level}
-The confinement level is read off from two pieces of data: the order of the block energies, which decides which blocks enter each level of the filtration, and the set of blocks on which $T_w$ has a nonzero component, which decides the first level that contains $T_w$. The idea is that away from $\mathcal{B}$ the order of the energies cannot change, and away from $\mathcal{Z}_K$ the set of blocks carrying $T_w$ cannot change; both statements come from continuity, so both data, and with them the level, are constant on a neighbourhood.
+The confinement level is read off from two pieces of data: the order of the block energies, which decides which blocks enter each level of the filtration, and the set of blocks on which the trace of $T_w$ has a nonzero term, whose highest index is the level. The idea is that away from $\mathcal{B}$ the order of the energies cannot change, and away from $\mathcal{Z}_K$ the set of blocks with a nonzero term cannot change; both statements come from continuity, so both data, and with them the level, are constant on a neighbourhood.
 
 \emph{Step 1: the energy order is locally constant off $\mathcal{B}$.} Fix $q \in Q \setminus \mathcal{B}$. Sort the partitions into three kinds. If $u_\lambda \equiv 0$, then $E(\lambda, \cdot) = 0$ everywhere and $\lambda$ never appears among the nonzero energies. If $u_\lambda \not\equiv 0$, then $q$ is not a zero of $u_\lambda$ (those zeros lie in $\mathcal{B}$), so $E(\lambda, q) > 0$, and by \hyperref[prop:shadow-price-continuity]{shadow-price continuity}, whose rationality hypothesis holds by \hyperref[rem:shadow-price-rationality]{the rationality of shadow prices}, $E(\lambda, \cdot) =\allowbreak{} \lvert u_\lambda \rvert$ stays positive on a neighbourhood. For two partitions with $y_{\lambda_1}^2 \equiv\allowbreak{} y_{\lambda_2}^2$, the energies agree at every point, so the two always enter the filtration together. For two with $y_{\lambda_1}^2 \not\equiv\allowbreak{} y_{\lambda_2}^2$, $q \notin \mathcal{B}_{\lambda_1, \lambda_2}$ gives a strict inequality, say $E(\lambda_1, q) < E(\lambda_2, q)$, and by continuity it persists on a neighbourhood. There are finitely many partitions, so intersecting these finitely many neighbourhoods gives one open $U_1 \ni q$ on which every comparison between energies is the same as at $q$. On $U_1$ the list $E_1 < E_2 < \cdots < E_m$ of distinct nonzero energies therefore has the same length, and each value $E_\ell$ is attained by the same set of partitions. Hence the filtration $J^1 \subseteq J^2 \subseteq \cdots$ is built from the same blocks at every point of $U_1$.
 
-\emph{Step 2: the blocks carrying $T_w$ are locally constant off $\mathcal{Z}_K$.} On $Q$ the algebra is semisimple, so $T_w = \sum_\lambda e_\lambda(q) T_w$, and $T_w$ lies in a sum of blocks exactly when its components on all other blocks vanish. A component with $e_\lambda(\cdot) T_w \equiv 0$ is zero at every point. A component that is not identically zero is nonzero at $q$, because $q \notin \mathcal{Z}_K$; since $e_\lambda(q)$ depends continuously on $q$ on $Q$, it stays nonzero on a neighbourhood. Intersecting over the finitely many $\lambda$ gives an open $U_2 \ni q$ on which $T_w$ has a nonzero component on exactly the same blocks as at $q$. In particular the per-atom truncation $k_{\max}(K, \cdot)$, which is defined by which blocks carry a nonzero component, is constant on $U_2$.
+\emph{Step 2: the blocks with a nonzero term are locally constant off $\mathcal{Z}_K$.} The term $y_\lambda(q)\, \chi^\lambda_q(T_w)$ depends continuously on $q$ on $Q$, where the weights and the characters have no poles. A term that is identically zero is zero at every point. A term that is not identically zero is nonzero at $q$, because $q \notin \mathcal{Z}_K$, and by continuity it stays nonzero on a neighbourhood. Intersecting over the finitely many $\lambda$ gives an open $U_2 \ni q$ on which the trace of $T_w$ has a nonzero term on exactly the same blocks as at $q$.
 
-\emph{Step 3: the level.} By definition $\ell(K, q')$ is the least $\ell$ with $T_w \in J^\ell(q')$, that is, the least $\ell$ such that every block carrying a nonzero component of $T_w$ is among the blocks of $J^\ell(q')$. On $U = U_1 \cap U_2$ both the blocks of each $J^\ell$ (Step 1) and the blocks carrying $T_w$ (Step 2) are the same as at $q$, so this least $\ell$ is the same: $\ell(K, q') = \ell(K, q)$ for all $q' \in U$. Consequently the level can change only at points of $\mathcal{B} \cup \mathcal{Z}_K$. $\square$
+\emph{Step 3: the level.} By definition $\ell(K, q')$ is the highest index of a block with a nonzero term at $q'$. On $U = U_1 \cap U_2$ the index of each block (Step 1) and the set of blocks with a nonzero term (Step 2) are the same as at $q$, so this highest index is the same: $\ell(K, q') = \ell(K, q)$ for all $q' \in U$. Consequently the level can change only at points of $\mathcal{B} \cup \mathcal{Z}_K$. $\square$
 \end{proof}
 
 \begin{proposition}[{Existence of the confinement level, and its bound by the top level $m$}]
   \label{prop:confinement-level-exists}
-  \blockannot[compiled]{prop:confinement-level-exists}{QOU.BraidKnot.confinement_level_exists}{quantum-observable-universe/knots-particles-confinement/confinement-level-exists.md}
+  \blockannot[compiled]{prop:confinement-level-exists}{QOU.HeckeTL.BlockEnergyLevel.confinement_level_exists}{quantum-observable-universe/knots-particles-confinement/confinement-level-exists.md}
   \uses{def:hecke-normal-form, def:confinement-level}
-\emph{Let $K$ be a closed braid with normal form $T_w \in H_{n(K)}(q)$ at $q$ in the generic locus, so that the central primitive idempotents $e_\lambda$, $\lambda \vdash n(K)$, of $H_{n(K)}(q)$ sum to $1$. Then $T_w$ lies in the top level $J^{m}(q)$ of the \hyperref[def:confinement-level]{confinement filtration}, and the \refterm{confinement-level}{confinement level} $\ell(K, q) =\allowbreak{} \min\{\ell : T_w \in J^\ell(q)\}$ exists, is at most $m$, and is unique.}
+\emph{Let $K$ be a closed braid with normal form $T_w \in H_{n(K)}(q)$, and let the Markov trace be $\mathrm{tr}_M =\allowbreak{} \sum_\lambda y_\lambda \chi^\lambda$ with energy indices $\mathrm{lev}(\lambda) \le m$. Then the \refterm{confinement-level}{confinement level} $\ell(K, q)$ exists and is at most $m$; it is the least $\ell$ such that $y_\lambda \chi^\lambda(T_w) = 0$ for every $\lambda$ with $\mathrm{lev}(\lambda) > \ell$; and the trace of $T_w$ is carried by the blocks at or below it,}
 
-The membership $T_w \in J^{m}(q)$ comes from the definition: the filtration sums the Wedderburn blocks of $H_{n(K)}(q)$ by energy, and every block energy is at most the top value $E_m(q)$, so the top level is the whole algebra.
+\[
+  \mathrm{tr}_M(T_w) \;=\; \sum_{\mathrm{lev}(\lambda) \le \ell(K, q)} y_\lambda\, \chi^\lambda(T_w).
+\]
 \end{proposition}
 
 \begin{proof}[{Proof of Existence of the confinement level}]
   \label{prf:confinement-level-exists}
   \blockannot[drafted]{prf:confinement-level-exists}{}{quantum-observable-universe/knots-particles-confinement/confinement-level-exists-proof.md}
   \uses{prop:confinement-level-exists, def:confinement-level}
-The levels of the filtration are spanned by Wedderburn blocks, and the idempotents of all the blocks add up to $1$. So every element splits into pieces, one in each block, and all the blocks have entered by the top level $m$. Once $T_w$ is known to lie in some level, a least such level exists, is at most $m$, and is unique, because these are properties of the natural numbers.
+The level is a maximum over a finite set of indices, so it exists, and every index is at most $m$, so it is at most $m$. The rest says that the maximum of the indices of the nonzero terms is the first index above which all terms vanish.
 
-\emph{The top level is the whole algebra.} By the \hyperref[def:confinement-level]{definition of the confinement level}, $J^\ell(q)$ is the span of the blocks $H_n(q)e_\lambda$ with $E(\lambda, q) \leq E_\ell(q)$, and every block energy is at most the largest listed value $E_m(q)$, so every $e_\lambda$ lies in $J^m(q)$. For $q$ in the generic locus the $e_\lambda$ sum to $1$, hence
+\emph{The least index with nothing above it.} If $\ell \ge \ell(K, q)$ and $\mathrm{lev}(\lambda) > \ell$, then $\lambda$ cannot carry a nonzero term, since its index would then be at most the maximum $\ell(K, q)$. Conversely, if every term above $\ell$ vanishes, then every block with a nonzero term has index at most $\ell$, so their maximum is at most $\ell$. So $\ell(K, q) \le \ell$ exactly when no nonzero term lies above $\ell$.
 
-\[
-  T_w = T_w \cdot 1 = \sum_{\lambda \vdash n} T_w\, e_\lambda ,
-\]
-a finite sum whose term $T_w e_\lambda$ is a multiple of $e_\lambda$ and so lies in $J^m(q)$. Therefore $T_w \in J^m(q)$; the same argument applies to any element, so $J^m(q) = H_n(q)$. When the energy values increase, so do the levels.
-
-\emph{A least level, at most $m$.} The set $\{\ell : T_w \in J^\ell(q)\}$ contains $m$, so it is a nonempty set of natural numbers and has a least element $\ell(K, q)$. Since $m$ belongs to the set, $\ell(K, q) \leq m$.
-
-\emph{Uniqueness.} Two least elements of the same set are each at most the other, so they are equal. $\square$
+\emph{The trace.} Split $\mathrm{tr}_M(T_w) =\allowbreak{} \sum_\lambda y_\lambda \chi^\lambda(T_w)$ into the blocks with $\mathrm{lev}(\lambda) \le\allowbreak{} \ell(K, q)$ and the rest. The terms of the rest are $0$ by the previous step, which leaves the stated sum. $\square$
 \end{proof}
 
 \begin{proposition}[{Uniqueness of the confinement level}]
   \label{prop:confinement-level-unique}
-  \blockannot[compiled]{prop:confinement-level-unique}{QOU.BraidKnot.ConfinementLevel.unique}{quantum-observable-universe/knots-particles-confinement/confinement-level-unique.md}
+  \blockannot[compiled]{prop:confinement-level-unique}{QOU.HeckeTL.BlockEnergyLevel.level_unique}{quantum-observable-universe/knots-particles-confinement/confinement-level-unique.md}
   \uses{prop:confinement-level-exists, def:local-shadow-ordering}
-\emph{The \refterm{confinement-level}{confinement level} $\ell(K, q) =\allowbreak{} \min\{\ell : T_w \in J^\ell(q)\}$ is unique: any two confinement levels for the same braid at the same $q$ are equal.}
-
-\emph{The argument is antisymmetry. If $\ell_1$ and $\ell_2$ are both least elements of $\{\ell : T_w \in J^\ell(q)\}$, then each is valid and each bounds the other below, so $\ell_1 \le \ell_2$ and $\ell_2 \le \ell_1$.}
-
-\emph{Two further properties of the filtration are worth stating, though \textbf{neither is used in the uniqueness argument}:}
-
-\begin{enumerate}
-  \item \emph{The filtration $J^\bullet(q)$ is \textbf{monotone}: $J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) =\allowbreak{} H_n(R, q)$, so the valid level set is \textbf{upward-closed}. This is what makes $\ell$ a threshold rather than an isolated index, and it is why tied operators enter together at a single level without disturbing uniqueness.}
-  \item \emph{The valid set is \textbf{nonempty} (it contains $m$, since $J^m = H_n$). This is what \href{confinement-level-exists.md}{Existence of the confinement level} needs — existence follows from nonemptiness by well-ordering of $\mathbb{N}$ — and it is not needed here.}
-\end{enumerate}
+\emph{The \refterm{confinement-level}{confinement level} is determined by the property that defines it: if an index $\ell$ has no nonzero term $y_\lambda \chi^\lambda(T_w)$ on a block above it, and is at most every other index with this property, then $\ell = \ell(K, q)$.}
 \end{proposition}
 
 \begin{proof}[{Proof of the uniqueness of the confinement level}]
   \label{prf:confinement-level-unique}
   \blockannot[drafted]{prf:confinement-level-unique}{}{quantum-observable-universe/knots-particles-confinement/confinement-level-unique-proof.md}
-  \uses{prop:confinement-level-unique, def:confinement-level}
-A confinement level is defined as a least element of a set of
-natural numbers, and a least element is unique whenever it exists. The proof
-is the standard argument for that fact, applied to the set of levels at which
-$T_w$ lies in the filtration.
+  \uses{prop:confinement-level-unique, def:confinement-level, prop:confinement-level-exists}
+Both $\ell$ and $\ell(K, q)$ are least elements of the same set of indices, the indices with no nonzero term above them, and a least element is unique.
 
-Let $S =\allowbreak{} \{\ell \in \mathbb{N} : T_w \in J^\ell(q)\}$, and suppose
-$\ell_1$ and $\ell_2$ are both confinement levels, that is, both lie in $S$ and
-each is at most every element of $S$. Since $\ell_2 \in S$ and $\ell_1$ is a
-lower bound of $S$, $\ell_1 \le \ell_2$. Exchanging the roles gives
-$\ell_2 \le \ell_1$, so $\ell_1 = \ell_2$ by antisymmetry of $\le$.
-
-Only the definition of a least element is used. The monotonicity of the
-filtration and the nonemptiness of $S$, recorded in the statement, matter for
-the existence of the level, not for its uniqueness. The Lean theorem
-\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Confinement\allowbreak{}Level.\allowbreak{}unique} is this argument and depends on no
-axioms. $\square$
+The level $\ell(K, q)$ belongs to this set (\hyperref[prop:confinement-level-exists]{existence}), so the minimality of $\ell$ gives $\ell \le \ell(K, q)$. The index $\ell$ belongs to the set, and $\ell(K, q)$ is at most every member of it, again by existence, so $\ell(K, q) \le \ell$. Hence $\ell = \ell(K, q)$. $\square$
 \end{proof}
 
-\begin{proposition}[{All braids on $n$ strands have the same confinement level}]
+\begin{proposition}[{All braids on $n$ strands lie in the same filtration levels}]
   \label{prop:confinement-level-all-braids}
   \blockannot[compiled]{prop:confinement-level-all-braids}{QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff}{quantum-observable-universe/knots-particles-confinement/confinement-level-all-braids.md}
   \uses{def:confinement-level, prop:confinement-level-exists}
-\emph{Let $q$ be nonzero and not a root of unity, and let $J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) =\allowbreak{} H_n(R, q)$ be the \hyperref[def:confinement-level]{confinement filtration}. The image $T_w \in H_n(R, q)$ of a braid on $n$ strands lies in $J^\ell(q)$ if and only if $J^\ell(q) = H_n(R, q)$. So all closed braids on $n$ strands have the same \refterm{confinement-level}{confinement level} at $q$: the least $\ell$ for which $E_\ell(q)$ is at least every block energy $E(\lambda, q)$, $\lambda \vdash n$.}
+\emph{Let $q$ be nonzero and not a root of unity, and let $J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) =\allowbreak{} H_n(R, q)$ be the \hyperref[def:confinement-level]{confinement filtration}. The image $T_w \in H_n(R, q)$ of a braid on $n$ strands lies in $J^\ell(q)$ if and only if $J^\ell(q) = H_n(R, q)$. So the least $\ell$ with $T_w \in J^\ell(q)$ is the same for all closed braids on $n$ strands: the least $\ell$ for which $E_\ell(q)$ is at least every block energy $E(\lambda, q)$, $\lambda \vdash n$.}
 
-The level therefore depends on a braid only through its number of strands. It separates elements of $H_n(R, q)$ that are not invertible, such as the block idempotents, whose levels are the positions of their energies.
+Membership in the filtration therefore depends on a braid only through its number of strands. It separates elements of $H_n(R, q)$ that are not invertible, such as the block idempotents, whose least levels are the positions of their energies. This is why the \refterm{confinement-level}{confinement level} is read from the terms of the trace instead.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Proof that all braids on $n$ strands have the same confinement level}]
@@ -44906,7 +44887,7 @@ The generators $\sigma_i$ of $H_n(R, q)$ are invertible because $q \neq 0$, so t
 
 Suppose $T_w \in J^\ell(q)$ and let $\lambda \vdash n$. The component of $T_w$ in the block of $\lambda$ is invertible, and the block is not zero, so this component is not $0$. Hence $E(\lambda, q) \leq E_\ell(q)$. This holds for every $\lambda$, so $J^\ell(q)$ contains all blocks and equals $H_n(R, q)$. Conversely, if $E_\ell(q)$ bounds every block energy then $J^\ell(q)$ is everything and contains $T_w$.
 
-The condition that $E_\ell(q)$ bounds every block energy does not mention the braid. So the set of levels that contain $T_w$, and its least element, are the same for all braids on $n$ strands. $\square$
+The condition that $E_\ell(q)$ bounds every block energy does not mention the braid. So the set of indices $\ell$ with $T_w \in J^\ell(q)$, and its least element, are the same for all braids on $n$ strands. $\square$
 \end{proof}
 
 \begin{definition}[{Cemetery group (modules annihilated by $\tau$ on every residue sequence)}]
@@ -57145,39 +57126,48 @@ ${}^{4}$He & $Z{=}2$ + $N{=}2$ & $\{\sigma_0, \ldots, \sigma_{10}, \sigma_{pp}, 
 \label{sec:gs-axiomatic-backing}
 \sectionannot{sec:gs-axiomatic-backing}
 \phantomsection\label{prose:intro-gs-axiomatic-backing}
-The \refterm{habiro-ring}{Habiro} completion of the previous sections controls the cleared trace algebraically, but the chapter also uses a second route to the mass: a spectral sum of cyclotomic residues indexed by the \refterm{groebner-shirshov-basis}{Gröbner–Shirshov} confinement filtration of $H_n(q)$. This section isolates, as six explicit conjectures, what that route needs, so that later uses of it can name their hypotheses. None of the six is proved here.
+The \refterm{habiro-ring}{Habiro} completion of the previous sections controls the cleared trace algebraically, but the chapter also uses a second route to the mass: a spectral sum of cyclotomic residues indexed by the \refterm{groebner-shirshov-basis}{Gröbner–Shirshov} confinement filtration of $H_n(q)$. This section isolates what that route needs, so that later uses of it can name their hypotheses: two propositions, proved, and four conjectures.
 
-The conjectures form a chain. The \hyperref[conj:gs-graded-markov-trace-existence]{graded Markov trace} must exist at each filtration level where the trace vanishes on the next level. Given it, the \hyperref[conj:gs-residue-at-root-existence]{residue at a root of unity} of the quantum dilogarithm times the graded trace must be a well-defined real number. These two make the \hyperref[conj:gs-spectral-decomposition-existence]{spectral decomposition} of the mass, a descended trace plus a sum of residues, meaningful, and \hyperref[conj:gs-spectral-sum-finite]{finiteness of the spectral sum} asserts that the residues vanish beyond the confinement level. The last two conjectures compare this route with the Habiro one: the \hyperref[conj:gs-archimedean-agreement-trace]{trace agreement} asserts that evaluating the Habiro polynomial trace at the square root of $q_0$ reproduces the Gröbner–Shirshov mass for every braid, and the \hyperref[conj:gs-archimedean-agreement-residue]{residue agreement} records the proton instance, with similar identities expected for the neutron, deuteron and triton.
+The results form a chain. The \hyperref[prop:graded-trace-block-sum]{graded Markov trace} is the part of the trace carried by the Wedderburn blocks of one energy index; it exists at every index, vanishes above the confinement level, and the graded pieces add up to the trace. The \hyperref[conj:gs-residue-at-root-existence]{residue at a root of unity} of the quantum dilogarithm times the graded trace must be a well-defined Habiro evaluation. Together these make the \hyperref[conj:gs-spectral-decomposition-existence]{spectral decomposition} of the mass, a descended trace plus a sum of residues, meaningful, and the \hyperref[prop:graded-trace-residue-vanishing]{residue sum stops at the confinement level}, because above it the graded trace is zero. The last two conjectures compare this route with the Habiro one: the \hyperref[conj:gs-archimedean-agreement-trace]{trace agreement} asserts that evaluating the Habiro polynomial trace at the square root of $q_0$ reproduces the Gröbner–Shirshov mass for every braid, and the \hyperref[conj:gs-archimedean-agreement-residue]{residue agreement} records the proton instance, with similar identities expected for the neutron, deuteron and triton.
 
-\begin{conjecture}[{Existence of the graded Markov trace on the GS filtration (categorical existence)}]
-  \label{conj:gs-graded-markov-trace-existence}
-  \blockannot[spec]{conj:gs-graded-markov-trace-existence}{QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence}{quantum-observable-universe/mass-habiro-plancherel/gs-graded-markov-trace-existence.md}
-  \uses{prop:gb-spectral-sequence, thm:markov-trace-ring-level}
-\textbf{Theorem (existence of the graded Markov trace).}
-\emph{Let $H_n(R, q)$ carry the Gröbner–Shirshov confinement filtration $J^\bullet(q)$ (\hyperref[def:confinement-level]{confinement level}). Let $\ell \in \{0, 1, \ldots, \ell(K, q)\}$ be a filtration level at which the Markov trace vanishes on the next level, $\mathrm{tr}_M\bigl(J^{\ell+1}(q)\bigr) =\allowbreak{} 0$; equivalently, since $J^{\ell+1}(q)$ is a two-sided ideal, $J^{\ell+1}(q)$ lies in the radical of the trace form (\hyperref[prop:graded-markov-trace-from-gs-filtration]{graded Markov trace from the GS filtration}). At such a level there exists a well-defined real-valued functional}
+\begin{proposition}[{The graded Markov trace on the energy blocks}]
+  \label{prop:graded-trace-block-sum}
+  \blockannot[compiled]{prop:graded-trace-block-sum}{QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum}{quantum-observable-universe/mass-habiro-plancherel/graded-trace-block-sum.md}
+  \uses{def:confinement-level, thm:markov-trace-ring-level}
+\emph{Write the Markov trace (\hyperref[thm:markov-trace-ring-level]{Jones–Markov trace}) on $H_n(R, q)$ in Wedderburn form, $\mathrm{tr}_M =\allowbreak{} \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$, over a commutative coefficient ring $R$, and let $\mathrm{lev}(\lambda)$ be the energy index of the block $\lambda$. For $\ell \ge 0$ define the \textbf{graded Markov trace} at index $\ell$ as the part of the trace carried by the blocks of index $\ell$,}
 
 \[
-  \mathrm{tr}_{M, \ell} \colon J^\ell(q) / J^{\ell+1}(q) \;\longrightarrow\; \mathbb{R}
+  \mathrm{tr}_{M, \ell}(x) \;:=\; \sum_{\mathrm{lev}(\lambda) = \ell} y_\lambda\, \chi^\lambda(x), \qquad x \in H_n(R, q).
 \]
 
-\emph{obtained as the \refterm{descent} of the Markov trace $\mathrm{tr}_M$ (\hyperref[thm:markov-trace-ring-level]{Jones–Markov trace}) along the projection $J^\ell(q) \twoheadrightarrow J^\ell(q) / J^{\ell+1}(q)$, and the values $\mathrm{tr}_{M, \ell}(T_w)$ at these levels depend only on the GS-normal form of $T_w$.}
+\emph{Then for every closed braid $K$ with normal form $T_w$ and \refterm{confinement-level}{confinement level} $\ell(K, q)$:}
 
-The condition is not automatic. When the trace form $(x, y) \mapsto \mathrm{tr}_M(xy)$ is non-degenerate, as for generic $q$, it holds only where $J^{\ell+1}(q) = 0$, that is, at the top non-zero level $\ell = \ell(K, q)$. Descent at lower levels needs a degenerate trace form, as at the Markov parameter $z = q^3/(q^2+1)$ for $n \ge 3$, where the radical is non-zero.
+\begin{enumerate}
+  \item \emph{$\mathrm{tr}_{M, \ell}(T_w) = 0$ for every $\ell > \ell(K, q)$;}
+  \item \emph{$\mathrm{tr}_M(T_w) =\allowbreak{} \sum_{\ell = 0}^{N} \mathrm{tr}_{M, \ell}(T_w)$ for every $N \ge \ell(K, q)$.}
+\end{enumerate}
 
-\textbf{Categorical statement.} The Markov trace acts as a cyclic 0-cocycle on the Hochschild complex. It induces a functional on the associated graded piece $J^\ell/J^{\ell+1}$ exactly at the levels where it vanishes on $J^{\ell+1}$.
+The graded trace is the trace of the component of $x$ in the blocks of index $\ell$: when the central idempotents $e_\lambda$ exist, $\mathrm{tr}_{M, \ell}(x) =\allowbreak{} \mathrm{tr}_M(e_{(\ell)}\, x)$ with $e_{(\ell)} =\allowbreak{} \sum_{\mathrm{lev}(\lambda) = \ell} e_\lambda$. It is defined at every index, so no condition on the trace form is needed. The \hyperref[prop:graded-markov-trace-from-gs-filtration]{descent of the trace along a descending filtration} is a different construction, which exists only at the levels where the trace vanishes on the next level.
+\end{proposition}
 
-\textbf{Conjectural status.} With the descent condition as hypothesis, the existence and uniqueness of $\mathrm{tr}_{M, \ell}$ is the \hyperref[prop:graded-markov-trace-from-gs-filtration]{proposition on the GS filtration}. What remains conjectural is that the values depend only on the GS-normal form of $T_w$, and which levels satisfy the descent condition for a given $K$ and $q$. Proving these requires a precise definition of the confinement level and the construction of $\mathrm{gr}^\ell H_n(R, q)$.
+\begin{proof}[{Proof (Lean verified): Proof of the graded Markov trace on the energy blocks}]
+  \label{prf:graded-trace-block-sum}
+  \blockannot[drafted]{prf:graded-trace-block-sum}{}{quantum-observable-universe/mass-habiro-plancherel/graded-trace-block-sum-proof.md}
+  \uses{prop:graded-trace-block-sum, prop:confinement-level-exists}
+Both parts come from regrouping the finitely many terms $y_\lambda \chi^\lambda(T_w)$ of the trace by the index of their block.
 
-\textbf{Empirical witness.} The formal derivation emits exact algebraic values for the \refterm{categorical-proton}{proton}, \refterm{categorical-neutron}{neutron}, and deuteron atoms. These agree with the Habiro-side values to a relative tolerance of $10^{-9}$.
-\end{conjecture}
+\emph{Part 1.} If $\ell > \ell(K, q)$, every block of index $\ell$ lies above the level, and the trace of $T_w$ has no nonzero term on a block above the level (\hyperref[prop:confinement-level-exists]{existence of the level}). So each term of $\mathrm{tr}_{M, \ell}(T_w)$ is $0$, and so is their sum.
+
+\emph{Part 2.} Since $N \ge \ell(K, q)$, the trace of $T_w$ is the sum of its terms on the blocks of index at most $N$, again by existence of the level. Those blocks fall into the disjoint classes $\mathrm{lev}(\lambda) =\allowbreak{} 0, 1, \ldots, N$, and the sum over the class $\mathrm{lev}(\lambda) = \ell$ is $\mathrm{tr}_{M, \ell}(T_w)$. Adding the classes gives $\mathrm{tr}_M(T_w) =\allowbreak{} \sum_{\ell = 0}^{N} \mathrm{tr}_{M, \ell}(T_w)$. $\square$
+\end{proof}
 
 \begin{conjecture}[{Existence of the cyclotomic residue at each filtration level}]
   \label{conj:gs-residue-at-root-existence}
   \blockannot[spec]{conj:gs-residue-at-root-existence}{BraidKnotOctonion.ResidueAtRoot}{quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.md}
-  \uses{conj:gs-graded-markov-trace-existence, def:habiro-ring}
+  \uses{prop:graded-trace-block-sum, def:habiro-ring}
 For an element $x$ of the \hyperref[def:habiro-ring]{Habiro ring} $\widehat{\mathbb{Z}[q]} =\allowbreak{} \varprojlim_n \mathbb{Z}[q]/((q;q)_n)$ and a root of unity $\zeta$, the \textbf{Habiro evaluation} $\mathrm{ev}_\zeta(x) \in \mathbb{Z}[\zeta]$ is the image of $x$ under the cyclotomic projection $\widehat{\mathbb{Z}[q]} \to\allowbreak{} \mathbb{Z}[q]/(\Phi^{\mathrm{cyc}}_\ell(q)) \cong\allowbreak{} \mathbb{Z}[\zeta]$, with $\Phi^{\mathrm{cyc}}_\ell$ the $\ell$-th cyclotomic polynomial and $\ell$ the order of $\zeta$. In this block $\mathrm{Res}_{q \to \zeta}[x]$ means $\mathrm{ev}_\zeta(x)$; it is defined only for $x$ in the Habiro ring.
 
-\emph{Conjecture. For each filtration level $\ell \ge 1$ at which the graded Markov trace $\mathrm{tr}_{M, \ell}$ exists (\hyperref[conj:gs-graded-markov-trace-existence]{graded Markov trace existence}), and each primitive $\ell$-th root of unity $\zeta_\ell$:}
+\emph{Conjecture. For each level $\ell \ge 1$, with $\mathrm{tr}_{M, \ell}$ the \hyperref[prop:graded-trace-block-sum]{graded Markov trace on the energy blocks}, and each primitive $\ell$-th root of unity $\zeta_\ell$:}
 
 \begin{enumerate}
   \item \emph{(membership) $\Phi_q(u) \cdot \mathrm{tr}_{M, \ell}(T_w)$ lies in the Habiro ring, where $\Phi_q$ is the quantum dilogarithm and $u$ is specialised as in the downstream mass formula, so that}
@@ -57204,7 +57194,7 @@ As a $q$-series the quantum dilogarithm has the unit circle as a natural boundar
 \begin{conjecture}[{Spectral decomposition of the mass into descended trace and residue sum}]
   \label{conj:gs-spectral-decomposition-existence}
   \blockannot[drafted]{conj:gs-spectral-decomposition-existence}{QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition}{quantum-observable-universe/mass-habiro-plancherel/gs-spectral-decomposition-existence.md}
-  \uses{conj:gs-residue-at-root-existence}
+  \uses{conj:gs-residue-at-root-existence, prop:graded-trace-block-sum, prop:graded-trace-residue-vanishing}
 \emph{For every closed braid $K$ with normal form $T_w \in H_n(R, q_0)$, the categorical mass decomposes as}
 
 \[
@@ -57212,6 +57202,8 @@ As a $q$-series the quantum dilogarithm has the unit circle as a natural boundar
 \]
 
 \emph{where $\mathrm{tr}_M^{(0)}$ is the descended (level-$0$) Markov trace.}
+
+Here $\mathrm{tr}_{M, \ell}$ is the \hyperref[prop:graded-trace-block-sum]{graded Markov trace on the energy blocks} and $\ell(K, q_0)$ the \refterm{confinement-level}{confinement level} read from the block terms of the trace. The terms at levels above $\ell(K, q_0)$ are zero (\hyperref[prop:graded-trace-residue-vanishing]{the residue sum stops at the confinement level}), so the finite range of the sum is not an extra assumption.
 
 Each term $\mathrm{Res}_{q \to \zeta_\ell}[\,\cdot\,]$ is the Habiro evaluation of \hyperref[conj:gs-residue-at-root-existence]{the residue-existence conjecture}, so the statement is conditional on its membership hypothesis at every level in the sum. The terms lie in $\mathbb{Z}[\zeta_\ell]$, and the right side is a real number only if each summand is bar-invariant or the non-real parts cancel; neither is shown. The level $\ell = 0$ of the sum has no primitive root of unity attached and needs a convention, which is open.
 
@@ -57224,22 +57216,27 @@ Each term $\mathrm{Res}_{q \to \zeta_\ell}[\,\cdot\,]$ is the Habiro evaluation 
 \emph{Forward references (Chapter 12C).} The residue split of the graded trace on the confinement filtration is \hyperref[prop:graded-trace-residue-split]{Graded-trace residue split on the confinement filtration}, and the unified mass formula is \hyperref[conj:knot-mass-formula-unified]{Unified mass formula: tower + Frobenius co-Casimir correction}.
 \end{conjecture}
 
-\begin{conjecture}[{Finiteness of the GS residue spectral sum}]
-  \label{conj:gs-spectral-sum-finite}
-  \blockannot[spec]{conj:gs-spectral-sum-finite}{QOU.BraidKnot.spectral_sum_finite}{quantum-observable-universe/mass-habiro-plancherel/gs-spectral-sum-finite.md}
-  \uses{conj:gs-residue-at-root-existence}
-\emph{For every closed braid $K$ with normal form $T_w$, there exists a finite cutoff $N = \ell(K, q_0)$ such that the cyclotomic residue vanishes for all $\ell \geq N$:}
+\begin{proposition}[{The residue spectral sum stops at the confinement level}]
+  \label{prop:graded-trace-residue-vanishing}
+  \blockannot[compiled]{prop:graded-trace-residue-vanishing}{QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero}{quantum-observable-universe/mass-habiro-plancherel/graded-trace-residue-vanishing.md}
+  \uses{prop:graded-trace-block-sum, conj:gs-residue-at-root-existence}
+\emph{Let the coefficient ring $R$ of $q$ be a ring in which the Habiro evaluation of the \hyperref[conj:gs-residue-at-root-existence]{residue conjecture} is defined, and let the \refterm{confinement-level}{confinement level} $\ell(K)$ of a closed braid $K$ with normal form $T_w$ be computed over $R$, so that a trace term counts as zero only when it is zero in $R$. Then for every additive map $\mathrm{res} \colon R \to M$ into an abelian group, and every $\ell > \ell(K)$,}
 
 \[
-  \forall \ell \geq N \colon\quad \mathrm{Res}_{q \to \zeta_\ell}\bigl[\Phi_q \cdot \mathrm{tr}_{M, \ell}(T_w)\bigr] \;=\; 0.
+  \mathrm{res}\bigl(\mathrm{tr}_{M, \ell}(T_w)\bigr) \;=\; 0 .
 \]
 
-\textbf{Categorical statement.} The \refterm{confinement-level}{confinement level} $\ell(K, q_0)$ is finite and unique. If $T_w \in J^\ell(q_0)$ for $\ell > \ell(K, q_0)$, then $T_w \equiv 0$, contradicting genericity.
+\emph{In particular $\mathrm{Res}_{q \to \zeta_\ell}\bigl[\Phi_q \cdot \mathrm{tr}_{M, \ell}(T_w)\bigr] =\allowbreak{} \mathrm{ev}_{\zeta_\ell}(\Phi_q \cdot 0) =\allowbreak{} 0$ for $\ell > \ell(K)$, so the residue spectral sum has the finite cutoff $N = \ell(K)$.}
 
-\textbf{Conjectural status.} Proving the bound requires a precise definition of the confinement level $\ell(K, q_0)$ and establishing $\mathrm{tr}_{M, \ell} \equiv 0$ for $\ell > \ell(K, q_0)$.
+The cutoff needs no membership hypothesis: above the level the element whose residue is taken is $0$, which lies in the Habiro ring.
+\end{proposition}
 
-\textbf{Empirical witness.} Witness scripts truncate the sum at $\ell = 6$, observing zero contributions beyond it. Homologically, strata outside $J^{\ell(K, q_0)}$ map into the \refterm{cemetery-group}{cemetery group}, vanishing without term-by-term cancellation.
-\end{conjecture}
+\begin{proof}[{Proof (Lean verified): Proof that the residue spectral sum stops at the confinement level}]
+  \label{prf:graded-trace-residue-vanishing}
+  \blockannot[drafted]{prf:graded-trace-residue-vanishing}{}{quantum-observable-universe/mass-habiro-plancherel/graded-trace-residue-vanishing-proof.md}
+  \uses{prop:graded-trace-residue-vanishing, prop:graded-trace-block-sum}
+For $\ell > \ell(K)$ the graded trace $\mathrm{tr}_{M, \ell}(T_w)$ is the zero element of $R$ (\hyperref[prop:graded-trace-block-sum]{graded trace on the blocks}, part 1), and an additive map sends $0$ to $0$. For the residue, the map $x \mapsto\allowbreak{} \mathrm{ev}_{\zeta_\ell}(\Phi_q \cdot x)$ is additive on the elements where it is defined, and $\Phi_q \cdot 0 = 0$ lies in the Habiro ring, so its evaluation is $0$. $\square$
+\end{proof}
 
 \begin{conjecture}[{Archimedean agreement: Habiro polynomial trace evaluates to GB mass}]
   \label{conj:gs-archimedean-agreement-trace}
@@ -71190,7 +71187,7 @@ The cyclotomic term sits inside the modulus. The trace itself is $L(u_0) + B(u_0
 
 \textbf{Reading through principal parts.} In the language of \refterm{cyclotomic-principal-part}{cyclotomic principal parts}, $L$ has its only pole at $u = 0$ and $B/(u^4+1)^{n-1}$ vanishes at infinity with poles only at the roots of $u^4+1$, so $r_\zeta(T_w; u) :=\allowbreak{} \mathrm{PP}_\zeta f_w$ vanishes unless $\zeta^4 = -1$, $\sum_{\zeta^4=-1} r_\zeta(T_w; u) =\allowbreak{} B(u)/(u^4+\allowbreak{}1)^{n-1}$, and the cyclotomic-regular part is $f_w^{\mathrm{reg}} = L$. Each $r_\zeta(T_w; u_0) =\allowbreak{} \sum_{j=1}^{n-1} \mathrm{Res}_{u = \zeta}\bigl[(u -\allowbreak{} \zeta)^{j-1} f_w(u)\bigr] / (u_0 -\allowbreak{} \zeta)^{j}$, and for $n = 2$, $r_\zeta(T_w; u_0) =\allowbreak{} \mathrm{Res}_{u=\zeta} f_w/(u_0 -\allowbreak{} \zeta)$; for $\mathrm{tr}_M(\sigma_1)$ this is $\zeta^{3}/\bigl(4(u_0-\zeta)\bigr)$. This reading uses the uniqueness of partial fractions over $\mathbb{Q}(\zeta_8)$ \cite{lang2002algebra} and is not part of the proposition or of its proof.
 
-In the reading through the \refterm{confinement-level}{confinement filtration}, which makes $H_n(R, q)$ a filtered algebra, each residue term is expected to be a stratum residue $\mathrm{Res}_{q=\zeta_\ell}\bigl[\Phi_q \cdot \mathrm{tr}_{M,\ell}(T_w)\bigr]$ at a filtration level $\ell$, with $\ell$ running up to the confinement level $\ell(\mathcal{K}, q_0)$, and the stratum residues are expected to feed the cyclotomic coefficients $a_m$ of the Habiro expansion. That identification is not part of this proposition: the residues at each level are the content of \hyperref[conj:gs-residue-at-root-existence]{the existence of the cyclotomic residue at each filtration level}, and the finiteness of the level sum is \hyperref[conj:gs-spectral-sum-finite]{the finiteness of the spectral sum}.
+In the reading through the \refterm{confinement-level}{confinement filtration}, which makes $H_n(R, q)$ a filtered algebra, each residue term is expected to be a stratum residue $\mathrm{Res}_{q=\zeta_\ell}\bigl[\Phi_q \cdot \mathrm{tr}_{M,\ell}(T_w)\bigr]$ at a filtration level $\ell$, with $\ell$ running up to the confinement level $\ell(\mathcal{K}, q_0)$, and the stratum residues are expected to feed the cyclotomic coefficients $a_m$ of the Habiro expansion. That identification is not part of this proposition: the residues at each level are the content of \hyperref[conj:gs-residue-at-root-existence]{the existence of the cyclotomic residue at each filtration level}, and the level sum stops at the confinement level because \hyperref[prop:graded-trace-residue-vanishing]{the graded trace vanishes above it}.
 
 Under the fibre functor $\tau$, the categorical filtration stratum maps to the geometric jet bundle on the elliptic curve. The cyclotomic residues map to Picard-Lefschetz residues at the discriminant locus off $S^1$, forcing convergent evaluation on the archimedean side.
 \end{proposition}
@@ -114500,7 +114497,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:computational-horizon]{def} & Computational horizon & Ch 30 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.ComputationalHorizon}{\texttt{QOU.\allowbreak{}Information\allowbreak{}Theory.\allowbreak{}Computational\allowbreak{}Horizon}} \\
 \hyperref[def:confined-particle]{def} & Confined particle & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinedParticle}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Confined\allowbreak{}Particle}} \\
 \hyperref[def:iterated-confinement-layer]{def} & Confinement layer, confined motif, and functorial column promotion & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ToricConicOpt.ConfinementLayerTower/QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer}{\texttt{QOU.\allowbreak{}Mathlib\allowbreak{}Infra.\allowbreak{}Confinement\allowbreak{}Layer\allowbreak{}Tower.\allowbreak{}Confinement\allowbreak{}Layer}} \\
-\hyperref[def:confinement-level]{def} & Confinement level via shadow-price filtration & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinementLevel}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Confinement\allowbreak{}Level}} \\
+\hyperref[def:confinement-level]{def} & Confinement level read from the block terms of the trace & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.level}{\texttt{QOU.\allowbreak{}Hecke\allowbreak{}TL.\allowbreak{}Block\allowbreak{}Energy\allowbreak{}Level.\allowbreak{}level}} \\
 \hyperref[def:constituent-magnetic-moment]{def} & Constituent magnetic moment of a three-strand state & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.NucleonMagneticMoment/QOU.StandardModel.NucleonMagneticMoment.muP}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Nucleon\allowbreak{}Magnetic\allowbreak{}Moment.\allowbreak{}mu\allowbreak{}P}} \\
 \hyperref[def:contact-affine-chart]{def} & Contact affine chart on $\mathbb{P}(V)$ & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.ContactAffineChart/QOU.ContactAffineChart}{\texttt{QOU.\allowbreak{}Contact\allowbreak{}Affine\allowbreak{}Chart}} \\
 \hyperref[def:ccg-cosimplicial-identities]{def} & Cosimplicial identities & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.CosimplicialIdentities/CosimplicialIdentities}{\texttt{Cosimplicial\allowbreak{}Identities}} \\
@@ -115009,7 +115006,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:alpha-em-categorical-trace-ratio]{prop} & Algebraic identity: $\alpha_{EM} =\allowbreak{} h^2 / [q \cdot \delta^{\mathrm{top}}_q(T_{2,9}) \cdot \delta^{\mathrm{top}}_q(T_{3,5})]$ & Ch 32 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.AlphaEmCategoricalTraceRatio/QOU.ArchimedeanUniverse.alpha_em_categorical_trace_ratio}{\texttt{QOU.\allowbreak{}Archimedean\allowbreak{}Universe.\allowbreak{}alpha\_\allowbreak{}em\_\allowbreak{}categorical\_\allowbreak{}trace\_\allowbreak{}ratio}} \\
 \hyperref[prop:kinematic-inertia-dispersion-equivalence]{prop} & Algebraic kinematic inertia from the second velocity jet and equivalence criteria for holonomy mass & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.KinematicInertiaDispersionEquivalence/QOU.BraidsAndKnots.kinematic_inertia_dispersion_equivalence}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}kinematic\_\allowbreak{}inertia\_\allowbreak{}dispersion\_\allowbreak{}equivalence}} \\
 \hyperref[prop:q-difference-rational-obstruction-and-hypertranscendence]{prop} & Algebraic rational-solution and differential-telescoping obstructions for first-order q-difference towers & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QDifferenceHypertranscendence/QOU.Core.QDifferenceHypertranscendence.q_difference_rational_obstruction_and_hypertranscendence}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}QDifference\allowbreak{}Hypertranscendence.\allowbreak{}q\_\allowbreak{}difference\_\allowbreak{}rational\_\allowbreak{}obstruction\_\allowbreak{}and\_\allowbreak{}hypertranscendence}} \\
-\hyperref[prop:confinement-level-all-braids]{prop} & All braids on $n$ strands have the same confinement level & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ConfinementLevelOfBraids/QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff}{\texttt{QOU.\allowbreak{}Schur\allowbreak{}Weyl.\allowbreak{}Confinement\allowbreak{}Level\allowbreak{}Of\allowbreak{}Braids.\allowbreak{}braid\_\allowbreak{}mem\_\allowbreak{}iff}} \\
+\hyperref[prop:confinement-level-all-braids]{prop} & All braids on $n$ strands lie in the same filtration levels & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ConfinementLevelOfBraids/QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff}{\texttt{QOU.\allowbreak{}Schur\allowbreak{}Weyl.\allowbreak{}Confinement\allowbreak{}Level\allowbreak{}Of\allowbreak{}Braids.\allowbreak{}braid\_\allowbreak{}mem\_\allowbreak{}iff}} \\
 \hyperref[prop:markov-pair-z2]{prop} & All-pairs Markov-trace identity $\mathrm{tr}_M(\sigma_i\sigma_j) =\allowbreak{} z^2$ & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.MarkovPairZ2/QOU.Hecke.markov_pair_z2_of_lt}{\texttt{QOU.\allowbreak{}Hecke.\allowbreak{}markov\_\allowbreak{}pair\_\allowbreak{}z2\_\allowbreak{}of\_\allowbreak{}lt}} \\
 \hyperref[prop:kesten-amenability]{prop} & Amenability is equality of the norm and the dimension & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.KestenAmenability/QOU.FluidDynamics.kesten_amenability}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}kesten\_\allowbreak{}amenability}} \\
 \hyperref[prop:quantum-weyl-colour-swap]{prop} & An explicit colour swap that commutes with the braiding and fixes the colour singlet & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.QuantumWeylColourSwap/QOU.Braiding.QuantumWeylColourSwap.quantum_weyl_colour_swap}{\texttt{QOU.\allowbreak{}Braiding.\allowbreak{}Quantum\allowbreak{}Weyl\allowbreak{}Colour\allowbreak{}Swap.\allowbreak{}quantum\_\allowbreak{}weyl\_\allowbreak{}colour\_\allowbreak{}swap}} \\
@@ -115222,7 +115219,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:categorical-laplace-exists]{prop} & Existence of the categorical Laplace transform & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalLaplaceTransformExists/QOU.CategoricalLaplaceExists.categorical_laplace_exists}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Laplace\allowbreak{}Exists.\allowbreak{}categorical\_\allowbreak{}laplace\_\allowbreak{}exists}} \\
 \hyperref[prop:categorical-neutron-exists]{prop} & Existence of the categorical neutron & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.CategoricalNeutronExists/QOU.CategoricalNeutron.exists_labelled}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Neutron.\allowbreak{}exists\_\allowbreak{}labelled}} \\
 \hyperref[prop:categorical-proton-exists]{prop} & Existence of the categorical proton & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.CategoricalProtonExists/QOU.CategoricalProton.exists_in_hecke}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Proton.\allowbreak{}exists\_\allowbreak{}in\_\allowbreak{}hecke}} \\
-\hyperref[prop:confinement-level-exists]{prop} & Existence of the confinement level, and its bound by the top level $m$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.ConfinementLevelExists/QOU.BraidKnot.confinement_level_exists}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}confinement\_\allowbreak{}level\_\allowbreak{}exists}} \\
+\hyperref[prop:confinement-level-exists]{prop} & Existence of the confinement level, and its bound by the top level $m$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.confinement_level_exists}{\texttt{QOU.\allowbreak{}Hecke\allowbreak{}TL.\allowbreak{}Block\allowbreak{}Energy\allowbreak{}Level.\allowbreak{}confinement\_\allowbreak{}level\_\allowbreak{}exists}} \\
 \hyperref[prop:frobenius-pairing-exists]{prop} & Existence of the Frobenius pairing & Ch 2 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.FrobeniusPairingExists/QOU.FrobeniusPairing.pairing_bijective}{\texttt{QOU.\allowbreak{}Frobenius\allowbreak{}Pairing.\allowbreak{}pairing\_\allowbreak{}bijective}} \\
 \hyperref[prop:knot-operator-energy-exists]{prop} & Existence of the knot operator energy & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.KnotOperatorEnergyExists/QOU.BraidKnot.knotOperatorEnergy_exists}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}knot\allowbreak{}Operator\allowbreak{}Energy\_\allowbreak{}exists}} \\
 \hyperref[prop:assembly-projector-exists]{prop} & Existence of the symmetric-block assembly projector & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.AssemblyProjectorExists/QOU.Molecular.symmetric_assembly_projector_idempotent}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}symmetric\_\allowbreak{}assembly\_\allowbreak{}projector\_\allowbreak{}idempotent}} \\
@@ -115342,7 +115339,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:level-selection-not-linear]{prop} & Linear level-selection is excluded (exponential beats linear) & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.Backing.LevelSelectionNotLinear/QOU.Transcendental.MassTheory.Backing.LevelSelectionNotLinear.level_selection_not_linear_sqrt2}{\texttt{QOU.\allowbreak{}Transcendental.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Level\allowbreak{}Selection\allowbreak{}Not\allowbreak{}Linear.\allowbreak{}level\_\allowbreak{}selection\_\allowbreak{}not\_\allowbreak{}linear\_\allowbreak{}sqrt2}} \\
 \hyperref[prop:borromean-photon-factorisations]{prop} & Linking neutrality selects the photon factorisation of the Borromean core & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PhotonNeutralSelection/QOU.PhotonNeutralSelection.neutral_selects_corpus}{\texttt{QOU.\allowbreak{}Photon\allowbreak{}Neutral\allowbreak{}Selection.\allowbreak{}neutral\_\allowbreak{}selects\_\allowbreak{}corpus}} \\
 \hyperref[prop:lr-coefficient-hecke]{prop} & Littlewood-Richardson coefficient $c^\lambda_{\mu\nu}$ for Iwahori-Hecke branching & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.HeckeLittlewoodRichardson/QOU.SchurWeyl.HeckeLR.pairMult_eq_lrCoeff}{\texttt{QOU.\allowbreak{}Schur\allowbreak{}Weyl.\allowbreak{}Hecke\allowbreak{}LR.\allowbreak{}pair\allowbreak{}Mult\_\allowbreak{}eq\_\allowbreak{}lr\allowbreak{}Coeff}} \\
-\hyperref[prop:confinement-local-constancy]{prop} & Local constancy of confinement level off $\mathcal{B}$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.ConfinementLocalConstancy/QOU.BraidKnot.ConfinementLocalConstancy}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Confinement\allowbreak{}Local\allowbreak{}Constancy}} \\
+\hyperref[prop:confinement-local-constancy]{prop} & Local constancy of confinement level off $\mathcal{B}$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.eventually_levelOf_eq}{\texttt{QOU.\allowbreak{}Hecke\allowbreak{}TL.\allowbreak{}Block\allowbreak{}Energy\allowbreak{}Level.\allowbreak{}eventually\_\allowbreak{}level\allowbreak{}Of\_\allowbreak{}eq}} \\
 \hyperref[prop:local-aether-q]{prop} & Local Value of the Aether Parameter & Ch 30 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.LocalSubstrateQ/QOU.Experimental.local_aether_q_unique_root}{\texttt{QOU.\allowbreak{}Experimental.\allowbreak{}local\_\allowbreak{}aether\_\allowbreak{}q\_\allowbreak{}unique\_\allowbreak{}root}} \\
 \hyperref[prop:chi-lambda-w0-sign-weighting]{prop} & Long-element $\chi_\lambda(w_0)$ sign-character weighting of the $c_k$ chain at $H_3$ & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.ChiLambdaW0SignWeighting/QOU.MassTheory.Backing.ChiLambdaW0SignWeighting.chi_lambda_w0_sign_weighting}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Chi\allowbreak{}Lambda\allowbreak{}W0\allowbreak{}Sign\allowbreak{}Weighting.\allowbreak{}chi\_\allowbreak{}lambda\_\allowbreak{}w0\_\allowbreak{}sign\_\allowbreak{}weighting}} \\
 \hyperref[prop:photon-filtration-depth-bounds]{prop} & Lower bound on the photon stopping depth $L(n)$ & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ParticlesDefined.PhotonFiltrationDepthBounds/QOU.PhotonStoppingDepth.photon_length_lower_bound}{\texttt{QOU.\allowbreak{}Photon\allowbreak{}Stopping\allowbreak{}Depth.\allowbreak{}photon\_\allowbreak{}length\_\allowbreak{}lower\_\allowbreak{}bound}} \\
@@ -115853,7 +115850,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:categorical-dirac-operator-unique]{prop} & Uniqueness of the categorical Dirac operator & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalDiracOperatorUnique/QOU.CategoricalDirac.unique_of_contraction}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Dirac.\allowbreak{}unique\_\allowbreak{}of\_\allowbreak{}contraction}} \\
 \hyperref[prop:categorical-hodge-star-unique]{prop} & Uniqueness of the categorical Hodge star & Ch 2 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.CategoricalHodgeStarUnique/QOU.CategoricalHodgeStar.unique_of_nondegenerate}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Hodge\allowbreak{}Star.\allowbreak{}unique\_\allowbreak{}of\_\allowbreak{}nondegenerate}} \\
 \hyperref[prop:categorical-lagrangian-unique]{prop} & Uniqueness of the categorical Lagrangian & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalLagrangianUnique/QOU.CategoricalLagrangian.unique}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Lagrangian.\allowbreak{}unique}} \\
-\hyperref[prop:confinement-level-unique]{prop} & Uniqueness of the confinement level & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinementLevel/QOU.BraidKnot.ConfinementLevel.unique}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Confinement\allowbreak{}Level.\allowbreak{}unique}} \\
+\hyperref[prop:confinement-level-unique]{prop} & Uniqueness of the confinement level & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.level_unique}{\texttt{QOU.\allowbreak{}Hecke\allowbreak{}TL.\allowbreak{}Block\allowbreak{}Energy\allowbreak{}Level.\allowbreak{}level\_\allowbreak{}unique}} \\
 \hyperref[prop:unstable-atom-decay-channel]{prop} & Uniqueness of the decay channel off the boundary variety & Ch 23 & \texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Unstable\allowbreak{}Atom.\allowbreak{}decay\_\allowbreak{}channel} \\
 \hyperref[prop:q-heat-equation-unique]{prop} & Uniqueness of the formal solution of the $q$-heat equation, component by component & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.QHeatEquationUnique/QOU.QHeatEquation.exists_unique}{\texttt{QOU.\allowbreak{}QHeat\allowbreak{}Equation.\allowbreak{}exists\_\allowbreak{}unique}} \\
 \hyperref[prop:frobenius-pairing-unique]{prop} & Uniqueness of the Frobenius pairing & Ch 2 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.FrobeniusPairingUnique/QOU.frobenius_pairing_unique}{\texttt{QOU.\allowbreak{}frobenius\_\allowbreak{}pairing\_\allowbreak{}unique}} \\
@@ -116133,13 +116130,13 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:categorical-fourier-exists]{conj} & Existence of the categorical Fourier transform & Ch 4 & — \\
 \hyperref[conj:categorical-reeb-exists]{conj} & Existence of the categorical Reeb derivation & Ch 4 & — \\
 \hyperref[conj:gs-residue-at-root-existence]{conj} & Existence of the cyclotomic residue at each filtration level & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ResidueAtRoot}{\texttt{Braid\allowbreak{}Knot\allowbreak{}Octonion.\allowbreak{}Residue\allowbreak{}At\allowbreak{}Root}} \\
-\hyperref[conj:gs-graded-markov-trace-existence]{conj} & Existence of the graded Markov trace on the GS filtration (categorical existence) & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.IwahoriHecke.MarkovTrace/QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence}{\texttt{QOU.\allowbreak{}Iwahori\allowbreak{}Hecke.\allowbreak{}Markov\allowbreak{}Trace.\allowbreak{}Graded\allowbreak{}Markov\allowbreak{}Trace\allowbreak{}Existence}} \\
+\hyperref[prop:graded-trace-block-sum]{prop} & The graded Markov trace on the energy blocks & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum}{\texttt{QOU.\allowbreak{}Hecke\allowbreak{}TL.\allowbreak{}Block\allowbreak{}Energy\allowbreak{}Level.\allowbreak{}graded\_\allowbreak{}trace\_\allowbreak{}block\_\allowbreak{}sum}} \\
 \hyperref[prop:categorical-connection-exists-braided]{prop} & Existence and universality of the universal first-order calculus & Ch 2 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.CategoricalConnectionExistsBraided/QOU.CategoricalConnection.UniversalCalculus.universal_calculus}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Connection.\allowbreak{}Universal\allowbreak{}Calculus.\allowbreak{}universal\_\allowbreak{}calculus}} \\
 \hyperref[conj:archimedean-remainder-exponential-decay]{conj} & Exponential decay of the archimedean brane-tower truncation remainder & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.ArchimedeanRemainderExponentialDecay/QOU.Interactions.ArchimedeanRemainderExponentialDecay}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}Archimedean\allowbreak{}Remainder\allowbreak{}Exponential\allowbreak{}Decay}} \\
 \hyperref[conj:cs-evaluation-faithfulness]{conj} & Faithfulness of the Chern--Simons evaluation on the brane tower & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence/QOU.Archimedean.CSEvaluationFaithful}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}CSEvaluation\allowbreak{}Faithful}} \\
 \hyperref[conj:fcc-discrete-poisson-coulomb]{conj} & FCC discrete Poisson Coulomb for the helium-3 to tritium split & Ch 33 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.FccDiscretePoissonCoulomb/QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Fcc\allowbreak{}Discrete\allowbreak{}Poisson\allowbreak{}Coulomb.\allowbreak{}Fcc\allowbreak{}Discrete\allowbreak{}Poisson\allowbreak{}Coulomb\allowbreak{}Class}} \\
 \hyperref[conj:fermion-boson-weight]{conj} & Fermions are knots, bosons are links in the $T(2,n)$ family & Ch 19 & — \\
-\hyperref[conj:gs-spectral-sum-finite]{conj} & Finiteness of the GS residue spectral sum & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.GBResidueSpectralSum/QOU.BraidKnot.spectral_sum_finite}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}spectral\_\allowbreak{}sum\_\allowbreak{}finite}} \\
+\hyperref[prop:graded-trace-residue-vanishing]{prop} & The residue spectral sum stops at the confinement level & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero}{\texttt{QOU.\allowbreak{}Hecke\allowbreak{}TL.\allowbreak{}Block\allowbreak{}Energy\allowbreak{}Level.\allowbreak{}map\_\allowbreak{}graded\allowbreak{}Trace\_\allowbreak{}eq\_\allowbreak{}zero}} \\
 \hyperref[conj:casimir-first-q-correction]{conj} & First aether correction to the Casimir force is carried by the figure-eight knot $4_1$ & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.FigureEightCasimirWeight/QOU.AppendixSurreals.FirstInteractingCasimirCorrection}{\texttt{QOU.\allowbreak{}Appendix\allowbreak{}Surreals.\allowbreak{}First\allowbreak{}Interacting\allowbreak{}Casimir\allowbreak{}Correction}} \\
 \hyperref[conj:em-coupling-form-b-additive]{conj} & Form B: the zero-defect rival of the two-loop fine-structure fixed point & Ch 33 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.AlphaEmConditionalReduction/QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Alpha\allowbreak{}Em\allowbreak{}Conditional\allowbreak{}Reduction.\allowbreak{}Form\allowbreak{}BMinimal\allowbreak{}Kernel\allowbreak{}Class}} \\
 \hyperref[conj:neutron-lifetime-weak-bridge]{conj} & Free-neutron lifetime from the Fermi golden rule on the model couplings & Ch 33 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.WeakDecayKMSPassivityAndCouplings/QOU.StandardModel.NeutronLifetimeWeakBridgeClass}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Neutron\allowbreak{}Lifetime\allowbreak{}Weak\allowbreak{}Bridge\allowbreak{}Class}} \\
@@ -116779,7 +116776,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:computational-horizon]{def} & Computational horizon & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.ComputationalHorizon}{\texttt{QOU.\allowbreak{}Information\allowbreak{}Theory.\allowbreak{}Computational\allowbreak{}Horizon}} \\
 \hyperref[def:confined-particle]{def} & Confined particle & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinedParticle}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Confined\allowbreak{}Particle}} \\
 \hyperref[def:iterated-confinement-layer]{def} & Confinement layer, confined motif, and functorial column promotion & Molecular Construction from Nucleon Braids & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/ToricConicOpt.ConfinementLayerTower/QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer}{\texttt{QOU.\allowbreak{}Mathlib\allowbreak{}Infra.\allowbreak{}Confinement\allowbreak{}Layer\allowbreak{}Tower.\allowbreak{}Confinement\allowbreak{}Layer}} \\
-\hyperref[def:confinement-level]{def} & Confinement level via shadow-price filtration & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinementLevel}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Confinement\allowbreak{}Level}} \\
+\hyperref[def:confinement-level]{def} & Confinement level read from the block terms of the trace & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.level}{\texttt{QOU.\allowbreak{}Hecke\allowbreak{}TL.\allowbreak{}Block\allowbreak{}Energy\allowbreak{}Level.\allowbreak{}level}} \\
 \hyperref[def:constituent-magnetic-moment]{def} & Constituent magnetic moment of a three-strand state & The Eightfold Way and Flavor Structure & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.NucleonMagneticMoment/QOU.StandardModel.NucleonMagneticMoment.muP}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Nucleon\allowbreak{}Magnetic\allowbreak{}Moment.\allowbreak{}mu\allowbreak{}P}} \\
 \hyperref[def:coulomb-charge]{def} & Coulomb charge of a knot composite & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.CoulombCharge/QOU.Braiding.CoulombCharge}{\texttt{QOU.\allowbreak{}Braiding.\allowbreak{}Coulomb\allowbreak{}Charge}} \\
 \hyperref[def:covalent-bond-types]{def} & Covalent bond (shared Hopf links) & Organic Chemistry from Hopf Chains & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/OrganicChemistry.CovalentBondTypes/QOU.Organic.CovalentBond}{\texttt{QOU.\allowbreak{}Organic.\allowbreak{}Covalent\allowbreak{}Bond}} \\
@@ -121825,7 +121822,7 @@ Every definition in the text, alphabetically (359 entries). Each term links to i
 \hangindent=1em\hyperref[def:computational-horizon]{Computational horizon}\dotfill\ref{def:computational-horizon}, p.\,\pageref{def:computational-horizon}\,\folioleanhref{QOU.InformationTheory.ComputationalHorizon}{$\forall$}\par
 \hangindent=1em\hyperref[def:confined-particle]{Confined particle}\dotfill\ref{def:confined-particle}, p.\,\pageref{def:confined-particle}\,\folioleanhref{QOU.BraidsAndKnots.ConfinedParticle}{$\forall$}\par
 \hangindent=1em\hyperref[def:iterated-confinement-layer]{Confinement layer, confined motif, and functorial column promotion}\dotfill\ref{def:iterated-confinement-layer}, p.\,\pageref{def:iterated-confinement-layer}\,\folioleanhref{QOU.MathlibInfra.ConfinementLayerTower.ConfinementLayer}{$\forall$}\par
-\hangindent=1em\hyperref[def:confinement-level]{Confinement level via shadow-price filtration}\dotfill\ref{def:confinement-level}, p.\,\pageref{def:confinement-level}\,\folioleanhref{QOU.BraidsAndKnots.ConfinementLevel}{$\forall$}\par
+\hangindent=1em\hyperref[def:confinement-level]{Confinement level read from the block terms of the trace}\dotfill\ref{def:confinement-level}, p.\,\pageref{def:confinement-level}\,\folioleanhref{QOU.HeckeTL.BlockEnergyLevel.level}{$\forall$}\par
 \hangindent=1em\hyperref[def:constituent-magnetic-moment]{Constituent magnetic moment of a three-strand state}\dotfill\ref{def:constituent-magnetic-moment}, p.\,\pageref{def:constituent-magnetic-moment}\,\folioleanhref{QOU.StandardModel.NucleonMagneticMoment.muP}{$\forall$}\par
 \hangindent=1em\hyperref[def:contact-affine-chart]{Contact affine chart on $\mathbb{P}(V)$}\dotfill\ref{def:contact-affine-chart}, p.\,\pageref{def:contact-affine-chart}\,\folioleanhref{QOU.ContactAffineChart}{$\forall$}\par
 \hangindent=1em\hyperref[def:ccg-cosimplicial-identities]{Cosimplicial identities}\dotfill\ref{def:ccg-cosimplicial-identities}, p.\,\pageref{def:ccg-cosimplicial-identities}\,\folioleanhref{CosimplicialIdentities}{$\forall$}\par
