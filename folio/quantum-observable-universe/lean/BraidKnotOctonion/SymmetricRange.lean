@@ -13,7 +13,7 @@ Over a field of characteristic `0`:
 * `exists_retract`: an operator that fixes the image of an injective map `J` of a space of dimension `D`, and has rank at
   most `D`, is `J I` with `I J = 1`.
 
--- Ref: [toledanolaredo2002] §5.
+-- Ref: [toledano-laredo2000] §5.
 -/
 
 set_option autoImplicit false

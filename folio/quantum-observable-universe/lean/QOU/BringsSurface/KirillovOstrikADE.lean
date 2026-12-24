@@ -7,11 +7,14 @@ import Mathlib.Tactic
 
 **Source.** A. Kirillov Jr. and V. Ostrik, *On a `q`-analogue of the McKay correspondence and the
 ADE classification of `\widehat{sl}_2` conformal field theories*, Adv. Math. 171 (2002) 183–227,
-arXiv math/0101219 (`kirillov-ostrik2002` in `references.bib`). Cited, not re-proved.
+arXiv math/0101219 (`kirillov-ostrik2002` in `references.bib`).
 
-**The theorem (KO, Thm. 6.1, cited).** Let `C_k` be the semisimple level-`k` category of
-`U_q 𝔰𝔩₂`, `q = e^{πi/(k+2)}`, with simples `L_0, …, L_k` (`L_j` of spin `j/2`). The connected
-commutative separable ("étale", rigid, trivial-twist) algebras `A ∈ C_k` are, up to isomorphism:
+**The theorem (KO, Thm. 6.1).** Proved in `HeckeTemperleyLieb`: the list in
+`KirillovOstrikEveryLevel`, the algebras of type `E₆` and `E₈` in `TLExceptionalSix` and
+`TLExceptionalEight`, their modules in `TLExceptionalModules`. Let `C_k` be the semisimple
+level-`k` category of `U_q 𝔰𝔩₂`, `q = e^{πi/(k+2)}`, with simples `L_0, …, L_k` (`L_j` of spin
+`j/2`). The connected commutative separable ("étale", rigid, trivial-twist) algebras `A ∈ C_k`
+are, up to isomorphism:
 * `A_{k+1}`: `A = L_0`, every `k`;
 * `D_{2n}`: `A = L_0 ⊕ L_k`, `k = 4n − 4`;
 * `E₆`: `A = L_0 ⊕ L_6`, `k = 10`;
@@ -22,7 +25,7 @@ occur only as module categories, not as commutative algebras (type II). This is 
 `q`-analogue of McKay: at `q = 1`, finite subgroups `Γ ⊂ SU(2)` give affine ADE graphs via
 `Rep Γ`; at `q = e^{πi/h}` the "finite quantum subgroups" are the algebras above.
 
-QOU does not formalise `C_k` as a category here. What this file proves are the **exact,
+This file does not use the category `C_k`. What it proves are the **exact,
 decidable shadows** of the theorem, each over `ℕ`, `ℤ`, `ℚ`, or an arbitrary commutative ring:
 
 ## 1. The twist test (`T`-condition)
@@ -36,18 +39,21 @@ so there is no `E₇`-shaped algebra at the `E₇` Coxeter level, only `D_{10}`.
 The twist test is **necessary, not sufficient**: at `k = 13`, `L_{10}` has trivial twist
 (`trivialTwist_13`), yet `L_0 ⊕ L_{10}` is not an algebra; `L_{10} ⊗ L_{10}` does not even contain
 `L_{10}` (`fusion_13_10_10_10`). KO exclude such candidates with the `S`-matrix (modular
-invariance), which needs the trigonometric `S`-entries; that step is cited, not formalised.
+invariance), which needs the trigonometric `S`-entries; `KirillovOstrikEveryLevel` excludes them
+through integer vectors on the graph instead.
 
 ## 2. Local modules: `E₈` at level 28 gives Fibonacci, `E₆` at level 10 gives Ising-type data
-The `E₈` algebra's local modules are `A` and `L_6 ⊕ L_{12} ⊕ L_{16} ⊕ L_{22}` (KO, cited). All four
-summands of the second have `h ≡ 2/5 (mod 1)` (`E8_local_twist`), and the central charge
+The `E₈` algebra's local modules are `A` and `L_6 ⊕ L_{12} ⊕ L_{16} ⊕ L_{22}` (`modules_eight` in
+`HeckeTemperleyLieb/TLExceptionalModules.lean`). All four summands of the second have
+`h ≡ 2/5 (mod 1)` (`E8_local_twist`), and the central charge
 `c = 3k/(k+2)` is `14/5` (`centralCharge_28`). These are the twist and central charge of the
 Fibonacci category `(G₂)₁`. The **same** Fibonacci twist `2/5` is that of `L_2` at level `3`
 (`confWeight_3_2`), the root-of-unity Fibonacci of `FibonacciAtRootOfUnity`
 (`fib_pentagon_of_primitive_five`), and `c(3) + 1 = c(28)` (`centralCharge_3_add_one`): the
 level-3 category is Fibonacci times one `SU(2)_1`-type factor. So two routes reach one Fibonacci:
 the fifth root of unity (`k = 3`) and the `E₈` algebra at the icosahedral level `k = 28`.
-For `E₆`: local modules `A`, `L_3 ⊕ L_7`, `L_4 ⊕ L_{10}` with `h ≡ 5/16, 1/2` and `c = 5/2`
+For `E₆`: local modules `A`, `L_3 ⊕ L_7`, `L_4 ⊕ L_{10}` (`modules_six`) with
+`h ≡ 5/16, 1/2` and `c = 5/2`
 (`E6_local_twist`, `centralCharge_10`): the data of `so(5)_1`, an Ising-type category.
 
 ## 3. Coxeter spectra at roots of unity (exact, over any commutative ring)

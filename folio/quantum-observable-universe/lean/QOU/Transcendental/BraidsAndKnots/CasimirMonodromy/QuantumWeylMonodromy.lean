@@ -18,7 +18,7 @@ The sums in `casimirRep` and `casimirFormal` run over ordered pairs. So the coup
 
 *Proof.* `V` is a weight module (`exists_qwt`), `W` exists by `exists_deformation` over the field `ℂ`, and the isomorphism is `casimir_weyl`. ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
 Archimedean step: T3 `quantumWeyl_monodromy`
 -/
@@ -35,7 +35,7 @@ open GenericSolution PowerSeries
 variable {m : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
 /-- **The monodromy of the Casimir connection of `𝔰𝔩_{m+1}` is the quantum Weyl group action**, over `ℂ⟦h⟧` and for every number `h` such that `e^{2πih}` is not a
-root of unity. -/
+root of unity. The isomorphisms preserve weights. -/
 theorem quantumWeyl_monodromy (φ : slEnd ℂ (Fin (m + 1)) →ₗ⁅ℂ⁆ Module.End ℂ V) :
     let hx := glRelations_of_rep φ
     ((∃ (W : Type) (_ : AddCommGroup W) (_ : Module ℂ⟦X⟧ W) (_ : Module.Free ℂ⟦X⟧ W) (_ : Module.Finite ℂ⟦X⟧ W)
@@ -45,7 +45,8 @@ theorem quantumWeyl_monodromy (φ : slEnd ℂ (Fin (m + 1)) →ₗ⁅ℂ⁆ Modu
         (σ' : QWt qO (cartanA m) (fun _ => 1) (Module.End ℂ⟦X⟧ W)) (N : ℕ),
         (∀ μ, Module.finrank ℂ (weightSpace (fun a b => φ (slE a b)) μ) = Module.finrank ℂ⟦X⟧ (LinearMap.range (σ'.P μ))) → (∀ j, σ'.E j ^ N = 0) →
         ∃ τ : BraidGroup m →* (Module.End ℂ⟦X⟧ W)ˣ, (∀ j, (τ (σ j) : Module.End ℂ⟦X⟧ W) = σ'.lusztigT N j) ∧
-          ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, ∀ (g : BraidGroup m) z,
+          ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, (∀ μ, ∀ v ∈ weightSpace (fun a b => φ (slE a b)) μ, σ'.P μ (U (1 ⊗ₜ[ℂ] v)) = U (1 ⊗ₜ[ℂ] v)) ∧
+            ∀ (g : BraidGroup m) z,
             U (formalAct (casimirFormal hx g : (Module.End ℂ V)⟦X⟧) z) = (τ g : Module.End ℂ⟦X⟧ W) (U z)) ∧
     ∀ h : ℂ, (∀ n : ℕ, 0 < n → Complex.exp (2 * Real.pi * Complex.I * h) ^ n ≠ 1) →
       (∃ (W : Type) (_ : AddCommGroup W) (_ : Module ℂ W) (_ : FiniteDimensional ℂ W) (σ' : QWt (qU h) (cartanA m) (fun _ => 1) (Module.End ℂ W)) (N : ℕ),
@@ -53,7 +54,7 @@ theorem quantumWeyl_monodromy (φ : slEnd ℂ (Fin (m + 1)) →ₗ⁅ℂ⁆ Modu
       ∀ (W : Type) [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] (σ' : QWt (qU h) (cartanA m) (fun _ => 1) (Module.End ℂ W)) (N : ℕ),
         (∀ μ, Module.finrank ℂ (weightSpace (fun a b => φ (slE a b)) μ) = Module.finrank ℂ (LinearMap.range (σ'.P μ))) → (∀ j, σ'.E j ^ N = 0) →
         ∃ τ : BraidGroup m →* (Module.End ℂ W)ˣ, (∀ j, (τ (σ j) : Module.End ℂ W) = σ'.lusztigT N j) ∧
-          ∃ U : V ≃ₗ[ℂ] W, ∀ (g : BraidGroup m) v, U ((casimirRep hx (h / 2) g : Module.End ℂ V) v) = (τ g : Module.End ℂ W) (U v) :=
+          ∃ U : V ≃ₗ[ℂ] W, (∀ μ, ∀ v ∈ weightSpace (fun a b => φ (slE a b)) μ, σ'.P μ (U v) = U v) ∧ ∀ (g : BraidGroup m) v, U ((casimirRep hx (h / 2) g : Module.End ℂ V) v) = (τ g : Module.End ℂ W) (U v) :=
   ⟨toledano_laredo φ, fun _ hh => casimir_monodromy (glRelations_of_rep φ) hh⟩
 
 end KZHolonomy
