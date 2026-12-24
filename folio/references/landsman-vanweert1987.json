@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "landsman-vanweert1987",
+  "type": "article-journal",
+  "title": "Real- and imaginary-time field theory at finite temperature and density",
+  "author": [
+    {
+      "family": "Landsman",
+      "given": "N. P."
+    },
+    {
+      "family": "van Weert",
+      "given": "Ch. G."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "145",
+  "issue": "3-4",
+  "page": "141-249",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-1573(87)90121-9",
+  "URL": "https://doi.org/10.1016/0370-1573(87)90121-9",
+  "note": "Fields verified 2026-12-18 against the Crossref record."
+}

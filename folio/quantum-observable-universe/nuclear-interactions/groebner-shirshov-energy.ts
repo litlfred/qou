@@ -24,6 +24,7 @@ export default theorem({
   ],
   cites: ["bergman1978"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Item 2 no longer takes confluence as a hypothesis: the Lean bundle uses `heckeCompleted_normalForm_unique` and `normal_form_exists` for every number of generators and real q > 0, q ≠ 1 (`energyPathChange_completePath`, `exists_completePath`). Supersedes the Part 2 remark of the 2026-12-07 caveat. Bean qou-n2un." },
     { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \"Lean statement pending\" for the cited composition-diamond theorem." },
     {
       kind: "status",

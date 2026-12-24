@@ -10,7 +10,7 @@ NF basis of `HeckeH4StabilizationRung` via the `mulNF₄` / `H4A` algebra of
 `HeckeH4AlgebraLaws` (W0).
 
 At each root $\ell$ of the Hecke quadratic $x^2 = h\,x + 1$ (at
-$h = q - q^{-1}$ over a field: $q$ and $-q^{-1}$), sending **all three**
+$h = q - q^{-1}$ at a unit $q$: $q$ and $-q^{-1}$), sending **all three**
 generators $\sigma_0, \sigma_1, \sigma_2 \mapsto \ell$ extends to an algebra
 homomorphism $H_4(q) \to R$.  On the subscript NF basis (word lengths
 `[0,1,1,2,2,3,1,2,2,2,3,3,3,3,3,4,4,4,4,4,5,5,5,6]`) the character is
@@ -27,7 +27,7 @@ partitions $(4)$ (at $\ell_+ = q$, χ⁺) and $(1,1,1,1)$ (at
 $\ell_- = -q^{-1}$, χ⁻).  Everything here is sorry-free: the generic-root
 functional, its three per-generator intertwiners, multiplicativity on the
 full NF product, the `H4A.character` AlgHom, and the two concrete
-characters `characterPlus` / `characterMinus` at the field-level roots.
+characters `characterPlus` / `characterMinus` at a unit `q`.
 
 Proved here (sorry-free):
 
@@ -39,7 +39,7 @@ Proved here (sorry-free):
 * `H4A.character` — the induced algebra homomorphism `H4A R h →ₐ[R] R` at
   any root of the quadratic (generic `[CommRing R]`);
 * `characterPlus` / `characterMinus` — the two concrete 1-dim blocks χ± at
-  `l = q` / `l = -q⁻¹` over a `[Field K]` (the only section needing `q⁻¹`,
+  `l = q` / `l = -q⁻¹` at a unit `q` (the only section needing `q⁻¹`,
   per §7c; root facts `root_q` / `root_negInv` re-stated from the H3 file
   in the `H4` namespace).
 
@@ -54,8 +54,8 @@ is discharged by computation — no axiom, no conditional class, no
 the three matrix blocks (W2a–c) are separate tranches, still open.
 Nothing wired; `1/(8π)` stays phase-4.
 
-Base ring (§7c): generic `[CommRing R]` throughout; `[Field K]` only in the
-final section, where the concrete roots `q`, `-q⁻¹` need `q⁻¹`.  No `ℝ`.
+Base ring (§7c): generic `[CommRing R]` throughout; the final section takes `q` a unit.
+No `ℝ`.
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01239526
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
@@ -192,49 +192,47 @@ def character (l : R) (hl : l * l = h * l + 1) : H4A R h →ₐ[R] R where
 
 end H4A
 
-/-! ## The two concrete characters χ± at the field-level roots
+/-! ## The two concrete characters χ± at a unit `q`
 
-The only section needing `q⁻¹` (§7c): over a field, the Hecke quadratic at
+The only section needing `q⁻¹` (§7c): at a unit `q`, the Hecke quadratic at
 `h = q - q⁻¹` has the two roots `q` and `-q⁻¹`.  The root facts are
 re-stated from `HeckeH3Wedderburn` in the `H4` namespace (per the design
 §"Genericity hypotheses"). -/
 
-section FieldRoots
+section UnitRoots
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- `q` is a root of the Hecke quadratic at `h = q - q⁻¹` (sorry-free). -/
-theorem root_q (q : K) (hq : q ≠ 0) : q * q = (q - q⁻¹) * q + 1 := by
-  field_simp
-  all_goals ring
+theorem root_q (q : K) (hq : IsUnit q) : q * q = (q - (Ring.inverse q)) * q + 1 := by
+  linear_combination (Ring.mul_inverse_cancel _ hq)
 
 /-- `-q⁻¹` is the other root (sorry-free). -/
-theorem root_negInv (q : K) (hq : q ≠ 0) :
-    (-q⁻¹) * (-q⁻¹) = (q - q⁻¹) * (-q⁻¹) + 1 := by
-  field_simp
-  all_goals ring
+theorem root_negInv (q : K) (hq : IsUnit q) :
+    (-(Ring.inverse q)) * (-(Ring.inverse q)) = (q - (Ring.inverse q)) * (-(Ring.inverse q)) + 1 := by
+  linear_combination (Ring.mul_inverse_cancel _ hq)
 
 /-- **χ⁺ — the trivial-type character of H₄(q) (sorry-free)**: the
     one-dimensional Wedderburn block of the partition `(4)`, at the root
     `l = q`. -/
-noncomputable def H4A.characterPlus (q : K) (hq : q ≠ 0) :
-    H4A K (q - q⁻¹) →ₐ[K] K :=
+noncomputable def H4A.characterPlus (q : K) (hq : IsUnit q) :
+    H4A K (q - (Ring.inverse q)) →ₐ[K] K :=
   H4A.character q (root_q q hq)
 
 /-- **χ⁻ — the sign-type character of H₄(q) (sorry-free)**: the
     one-dimensional Wedderburn block of the partition `(1,1,1,1)`, at the
     root `l = -q⁻¹`. -/
-noncomputable def H4A.characterMinus (q : K) (hq : q ≠ 0) :
-    H4A K (q - q⁻¹) →ₐ[K] K :=
-  H4A.character (-q⁻¹) (root_negInv q hq)
+noncomputable def H4A.characterMinus (q : K) (hq : IsUnit q) :
+    H4A K (q - (Ring.inverse q)) →ₐ[K] K :=
+  H4A.character (-(Ring.inverse q)) (root_negInv q hq)
 
-@[simp] lemma H4A.characterPlus_apply (q : K) (hq : q ≠ 0)
-    (x : H4A K (q - q⁻¹)) : H4A.characterPlus q hq x = chiNF₄ q x.v := rfl
+@[simp] lemma H4A.characterPlus_apply (q : K) (hq : IsUnit q)
+    (x : H4A K (q - (Ring.inverse q))) : H4A.characterPlus q hq x = chiNF₄ q x.v := rfl
 
-@[simp] lemma H4A.characterMinus_apply (q : K) (hq : q ≠ 0)
-    (x : H4A K (q - q⁻¹)) :
-    H4A.characterMinus q hq x = chiNF₄ (-q⁻¹) x.v := rfl
+@[simp] lemma H4A.characterMinus_apply (q : K) (hq : IsUnit q)
+    (x : H4A K (q - (Ring.inverse q))) :
+    H4A.characterMinus q hq x = chiNF₄ (-(Ring.inverse q)) x.v := rfl
 
-end FieldRoots
+end UnitRoots
 
 end QOU.Machinery.H4

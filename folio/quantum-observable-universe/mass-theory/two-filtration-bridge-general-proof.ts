@@ -5,4 +5,5 @@ export default remark({
   interprets: "conj:two-filtration-bridge-general",
   title: "Argument for two filtration bridge general (not a proof)",
   uses: ["conj:two-filtration-bridge-general"],
+  cites: ["neumann2004"],
 });

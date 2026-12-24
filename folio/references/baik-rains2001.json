@@ -5,9 +5,9 @@
     "docId": "arxiv-math-9910019v1",
     "dir": "library/arxiv-math-9910019v1",
     "pdf": "library/arxiv-math-9910019v1/9910019v1.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 17,
-    "sections": 4,
+    "sections": 8,
     "arxiv": "math/9910019v1"
   },
   "type": "article",

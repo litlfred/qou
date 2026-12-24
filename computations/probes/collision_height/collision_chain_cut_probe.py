@@ -411,6 +411,8 @@ def main():
     wb.add_parameter("arb_prec_bits", 600)
     wb.add_parameter("blend_eps", cert["blend_eps"][str(re)])
     wb.add_parameter("blend_state", cert["blend_state"])
+    for name, passed in checks.items():
+        wb.add_assertion(name, bool(passed), True)
     wb.add_data("checks", checks)
     wb.add_data("pd_per_block", res["pd"])
     wb.add_data("L_chain", str(L))

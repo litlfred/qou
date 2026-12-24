@@ -199,34 +199,28 @@ def main():
     # the channels. Same failure mode as derived_bond_graph_binding: not a
     # stale constant but a stale FACT still driving live logic.
     #
-    # 🛑 KNOWN DEFECT, measured 2026-08-25 (bean `qou-b7vr`): `z_bar` is only
-    # HALF the bar image. The chains `pg0/pg1/ng0/ng1` below are reused from
-    # `nucleon_chains(..., h)` — built with the UNBARRED `h` — while the
-    # recurrence is handed `qi - q = -h`. So one evaluation carries `h` at
-    # both signs, and `vhat_bar != vhat(1/q)`.
+    # Bar image, fixed 2026-12-22 (bean `qou-b7vr`, owner card "Fix the three
+    # defects, keep rest"): the bar image substitutes q -> 1/q EVERYWHERE, so
+    # the crossing chains are rebuilt with the barred h (= qi - q) as well as
+    # z_bar. Before the fix the chains reused the UNBARRED h while the
+    # recurrence got -h, so one evaluation carried h at both signs; measured
+    # then at q0: vhat_bar(q) - vhat(1/q) = -0.18083. With the barred chains
+    # that difference is 0 by construction: vhat_bar is vhat evaluated at 1/q.
     #
-    # Measured at q0: `vhat_bar(q) - vhat(1/q) = -0.18083`, and candidate 3's
-    # geometric mean `sqrt(|vhat|*|vhat_bar|)` is NOT bar-symmetric —
-    # gm(q) = 0.5561 vs gm(1/q) = 0.3112. Rebuilding the chain with the barred
-    # `h` makes BOTH differences exactly 0.0, so the fix is known; it is not
-    # applied here because it moves `cand3_bar_sym`'s committed p/n signal
-    # (+0.995 %) and that figure backs a recorded refutation of candidate 3
-    # in docs/audits/2026-06-01-vhat-tower-im-cancellation.md.
-    #
-    # NOTE ON THE NAME: `cand3_bar_sym` is NOT stale. Candidate 3 IS the
-    # "bar-symmetrization of the argument" of the module header, and the
-    # geometric-mean construction would be exactly bar-symmetric on a correct
-    # bar image (verified: difference 0.0). Do not rename it to `_bar_image` —
-    # that would relabel this defect as the intent.
+    # NOTE ON THE NAME: `cand3_bar_sym` is the "bar-symmetrization of the
+    # argument" of the module header; on the correct bar image the geometric
+    # mean is exactly bar-symmetric.
+    pg0_bar, pg1_bar = nucleon_chains(("u", "u", "d"), qi - q)
+    ng0_bar, ng1_bar = nucleon_chains(("u", "d", "d"), qi - q)
     z_bar = _markov_z(qi)
     vhat_bar = {
         "proton": {
-            "g0": _std_vhat(pg0, qi, q, z_bar, qi - q),
-            "g1": _std_vhat(pg1, qi, q, z_bar, qi - q),
+            "g0": _std_vhat(pg0_bar, qi, q, z_bar, qi - q),
+            "g1": _std_vhat(pg1_bar, qi, q, z_bar, qi - q),
         },
         "neutron": {
-            "g0": _std_vhat(ng0, qi, q, z_bar, qi - q),
-            "g1": _std_vhat(ng1, qi, q, z_bar, qi - q),
+            "g0": _std_vhat(ng0_bar, qi, q, z_bar, qi - q),
+            "g1": _std_vhat(ng1_bar, qi, q, z_bar, qi - q),
         },
     }
     out["vhat_std_derived"] = {n: {g: str(v) for g, v in d.items()} for n, d in vhat.items()}

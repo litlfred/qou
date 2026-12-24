@@ -120,5 +120,14 @@
     "why_it_helps": "Re Li2(zeta_7^k) = pi^2 B_2(k/7) is elementary -- the cosine Fourier series of B_2 -- needing only real analysis and Cl_2, NOT the complex Li_2 continuation that blocks qou-clx8/qou-ph1k. The corpus already has Cl_2 from #4666. And it replaces three fitted-looking integers with a named classical object (Kubert / multiplication relations).",
     "still_open": "the distribution relation itself is verified, not derived.",
     "sum_rule_status": "verified to 80 dps, unproved -- UNCHANGED"
-  }
+  },
+  "scriptFile": "qbeta_5two_route10_kubert_distribution_probe.py",
+  "scriptHash": "b1be62a3f8cf",
+  "scriptCommitSha": "682fb420169f2cefd87a7d1216767731278df208",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208",
+  "engine": "python",
+  "computedAt": "2026-12-23T00:45:01.958828+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

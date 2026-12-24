@@ -92,10 +92,8 @@ sys.path.insert(0, str(COMP))
 sys.path.insert(0, str(COMP / "substrate"))
 import _path_bridge  # noqa: F401,E402
 
+from decimal import localcontext  # noqa: E402
 import mpmath as mp  # noqa: E402
-
-mp.mp.dps = 40
-getcontext().prec = 60
 
 #: The two CODATA adjustments of the muon-electron mass ratio.
 RATIOS = {"CODATA_2018": "206.7682830", "CODATA_2022": "206.7682827"}
@@ -126,6 +124,12 @@ def rounds_to(value, published: str) -> bool:
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)), localcontext() as _ctx:
+        _ctx.prec = max(60, _ctx.prec)
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool]] = []
 
     def check(name, ok):

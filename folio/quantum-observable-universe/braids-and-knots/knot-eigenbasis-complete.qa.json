@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0e59d92a2f9e",
+          "ts": "6462c20ab232",
+          "lean": "8dd9ee73f38f",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:43:10.342Z",
+        "reviewed_sha": "cc478eeb670e18967e1bc68e9dab81e7ed06931f",
+        "evidence": "Every clause of the statement is a clause of the lean.ref theorem; char 0, q not a root of unity in both."
+      },
+      {
+        "field_hash": {
+          "md": "8ef708aecb0e",
+          "ts": "6462c20ab232",
+          "lean": "8dd9ee73f38f",
+          "lean_statement": "08dc3fa71ec3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:27:06.736Z",
+        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
+        "evidence": "Field of characteristic 0 named; Lean tensor_tower_decomposition has the same hypotheses and conclusion."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:27:06.736Z"
+}

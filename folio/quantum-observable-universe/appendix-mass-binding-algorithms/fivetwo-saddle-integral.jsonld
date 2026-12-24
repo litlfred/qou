@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-integral",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fivetwo-saddle-integral",
+  "kind": "proposition",
+  "title": "The three saddle values of $5_2$ as one real integral",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fivetwo-saddle-integral"
+  ],
+  "tags": [
+    "five-two",
+    "dilogarithm",
+    "integral",
+    "trace-field"
+  ],
+  "leanRef": "qou:FiveTwo.sum_re_cLiTwoExt_eq_integral",
+  "text": "fivetwo-saddle-integral.md",
+  "provenance": "authored"
+}

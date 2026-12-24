@@ -1,8 +1,8 @@
 {
   "engine": "snappy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-08T08:38:27.377802+00:00",
-  "commitSha": "f61a551c8d128d088d3731b89d84e9162ffc5ead",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:35:57.475943+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "offset_vanishes_at_symmetric_point",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 39,
+  "durationMs": 19,
   "computation": "qbeta-sdp-angle-offset-theta",
   "scriptFile": "qbeta_sdp_angle_offset_theta_probe.py",
-  "scriptHash": "e0c013a282da",
-  "scriptCommitSha": "653f8d644e1ad96bcb4260c33ebb9578787fd546",
+  "scriptHash": "2bb948f75824",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,10 +42,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_sdp_angle_offset_theta_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_sdp_angle_offset_theta_probe.py"
   },
   "description": "Owner proposal 2026-08-07: the interaction IS an SDP/LP solution, so theta_K may be recoverable from the solution's geometry — magnitude, angle of incidence, offset from the lattice saddle. Measures, for both anchors (4_1 = m004 = muon, Borromean = L6a4 = proton), the complete structure's angle vector (Rivin's critical point of the volume functional = the saddle) and the Casson-Rivin max-strictness LP optimum, then their offset norm and direction. Gate G0 confirms the geometric point satisfies the same generalised-angle-structure linear system as the LP. Tests the readings against the A_omega-free constraint curve of PR #4513. This is the first route in the arc supplying BOTH anchors absolutely rather than a ratio, hence the first capable of failing. Metric fixed in advance (Euclidean, pi-units). Nothing fitted; nothing wired.",
   "contentBlock": "conj:im-q-physical-role",

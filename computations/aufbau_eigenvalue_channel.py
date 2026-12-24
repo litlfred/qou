@@ -32,7 +32,8 @@ import sys
 import mpmath as mp
 sys.path.insert(0, "substrate"); sys.path.insert(0, ".")
 from q_parameter import Q_MP as q0, Q_INV_MP as qi0
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(50, mp.mp.dps))
 
 LET = "spdfghi"
 NMAX = 6

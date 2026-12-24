@@ -136,5 +136,13 @@
   "kappa_star_MeV": "1.2084",
   "source": "PR #10932 diagnostic"
  },
- "fitted_parameters": 0
+ "fitted_parameters": 0,
+ "scriptFile": "edge_isospin_channel_probe.py",
+ "scriptHash": "ef868cd2aaa1",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "95c4efb43bf8d65767f1170ddab2867af06b59d2",
+ "engine": "python",
+ "computedAt": "2026-12-19T11:42:54.476218+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

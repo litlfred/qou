@@ -6,7 +6,7 @@ import Mathlib.Algebra.Algebra.Prod
 /-!
 # QOU.Archimedean.RossoJonesH4 — Rosso–Jones at `r = 4`, convention D
 
-Part (iii) of [`prop:rj-canonical-inner-product`](../../../predicted-spectra/rj-canonical-inner-product.md)
+Part (iii) of [`prop:rj-canonical-inner-product`](../../../knots-particles-confinement/rj-canonical-inner-product.md)
 at `r = 4`. Same conventions as `QOU.Archimedean.rj_canonical_inner_product`: Hecke relation
 `σ² = (q − q⁻¹)σ + 1`, `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)` (`qIntBal`), `z = z_D = q³/(q²+1)`.
 Everything is over a generic commutative ring `R` (§7c), with `q⁻¹ = Ring.inverse q` and `q`,

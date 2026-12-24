@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L737",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L737",
+      "ref": "docs/coordination/owner-rulings.md#L935",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L935",
       "quote": "where q₀² is a spring constant in all but name.---> these should be remarked especially if we can derive classical formulas. when we can in a chapter that shold be highluighted in chapter intro (general rule) … (key results in chapter are ihghlted in intro)"
     }
   ],
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 737"
+      "note": "from owner-rulings.md line 935"
     }
   ],
   "summary": "Classical/mechanical readings get a remark, and classical formulas a chapter derives are highlighted in its intro; every chapter intro highlights its key results",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L737",
+  "targetLabel": "docs/coordination/owner-rulings.md#L935",
   "tags": {
     "roles": [
       "adjudicator",

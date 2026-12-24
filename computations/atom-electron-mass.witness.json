@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:39:39.448778+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T22:14:12.060238+00:00",
+  "commitSha": "8cef39186ba1f770ba5e98021c7443a4c3b5c131",
   "assertions": [
     {
       "name": "h_shell_binding_equals_rydberg",
@@ -67,11 +67,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 73,
   "computation": "atom-electron-mass",
   "scriptFile": "atom_electron_mass.py",
-  "scriptHash": "0b4deb33cfec",
-  "scriptCommitSha": "5c40b2635cbb5e96abe0ce428d8baa77d3616aa9",
+  "scriptHash": "f6d153bdf14a",
+  "scriptCommitSha": "8cef39186ba1f770ba5e98021c7443a4c3b5c131",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -79,15 +79,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -177,8 +174,8 @@
         "m_atom_mev": "5620.5151076194744810440483972726559486010862563080075333241544723187550357099769",
         "M_ame_mev": "5603.0515027599999999999999999999999999999999999999999999999999999999999994027763",
         "delta_total_mev": "17.463604859474481044048397272655948601086256308007533324154472318755036307200639",
-        "delta_nuclear_mev": "17.463839372947898200152616559031080993538810148995215444077327064191701562947947",
-        "delta_electron_kev": "-0.23451347341715610421928637513239245255384098768211992285474543666525574730795777"
+        "delta_nuclear_mev": "17.463839372947902200152616559031080993538810148995215444077327064191701562947947",
+        "delta_electron_kev": "-0.23451347342115610421928637513239245255384098768211992285474543666525574730795429"
       },
       "7Li": {
         "Z": 3,

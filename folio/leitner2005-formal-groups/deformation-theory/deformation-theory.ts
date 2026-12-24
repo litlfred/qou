@@ -28,6 +28,7 @@ export default chapter({
         "skewed-cohomologous",
         "skewed-cohomologous-proof",
         "cohomologous",
+        "cohomologous-proof",
       ],
     }),
   ],

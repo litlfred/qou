@@ -364,7 +364,7 @@ def main() -> int:
     t_start = time.monotonic()
     print("=" * 76)
     print("  Level-locality of the binding producer's braid words  (qou-hxz4)")
-    print(f"  q0 = {Q_50_DIGIT_STR[:24]}…  (proton pin, string)   mp.dps = {mp.mp.dps}")
+    print(f"  q0 = {Q_50_DIGIT_STR[:24]}…  (proton pin, string)   dps={mp.mp.dps}")
     print(f"  kernel available: {H._HAS_LP_KERNEL}")
     print("=" * 76)
     check("Rust kernel present (the words captured are the ones it receives)",

@@ -3,8 +3,8 @@
   "name": "witness-raw-float64-audit",
   "description": "Witnesses carrying raw float64 JSON numbers. Enforces the stated NO-FLOAT64 rule, which the padding audit does not: that gate catches only FAKE precision (float64 padded past ~17 digits), so honest float64 passes it. Ratchet only \u2014 draining is PR #4677.",
   "data": {
-    "dirty_witnesses": 3,
-    "total_fields": 319,
+    "dirty_witnesses": 0,
+    "total_fields": 0,
     "lp_dual_carved_out_fields": 0,
     "lp_dual_carved_out_by_file": {},
     "lp_dual_carved_out_field_names": [
@@ -16,6 +16,16 @@
       "y0_star",
       "y_star"
     ],
+    "lp_dual_name_collisions": {
+      "computations/probes/borromean-angle-structure-lp-probe.witness.json": {
+        "path": "/data/comparison_table/sdp_side/beta_bor_nf_lp/duality_gap",
+        "reason": "copy of borromean-axial-coupling's exact duality gap 0 (Q(q) certificate)"
+      },
+      "computations/whitehead-saddle.witness.json": {
+        "path": "/saddle_location/x_star",
+        "reason": "saddle coordinate x* = 1/4 of the Whitehead volume integral, not LP output"
+      }
+    },
     "ephemeral_duration_carved_out_fields": 7,
     "ephemeral_duration_carved_out_by_file": {
       "qou-mass/src/qou_mass/binding-canonical.witness.json": 7
@@ -33,18 +43,18 @@
     "deprecated_f64_carved_out_by_file": {},
     "f64_integrator_carved_out_by_file": {},
     "f64_integrator_declared_tier": "float64-integrator",
-    "baseline_files": 6,
-    "baseline_fields": 684,
+    "baseline_files": 0,
+    "baseline_fields": 0,
     "new_not_baselined": 0,
     "regressed": 0,
-    "drained_files": 6
+    "drained_files": 0
   },
   "scriptFile": "witness_raw_float64_audit.py",
-  "scriptHash": "eac6299ee91d",
-  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
-  "commitSha": "3b833a1e972e30cf4604503f603b3d07b6bac39c",
+  "scriptHash": "c313e794515a",
+  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
+  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
   "engine": "python",
-  "computedAt": "2026-12-06T20:17:22.531214+00:00",
+  "computedAt": "2026-12-19T16:30:15.108040+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

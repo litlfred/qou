@@ -15,11 +15,11 @@
   "title": "Proof of Hochschild cocenter factorisation, conjugation quantifier blindness, and outer-derivation criterion",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cocenter-trace-and-outer-derivation-wall",
-    "papers/quantum-observable-universe/blocks/prop-block-rigidity"
+    "papers/quantum-observable-universe/blocks/prop-block-rigidity",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "cites": [
     "references/weibel1994",
-    "references/geckpfeiffer2000",
     "references/jones1987"
   ],
   "leanVerified": true,

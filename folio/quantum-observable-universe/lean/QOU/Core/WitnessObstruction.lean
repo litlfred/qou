@@ -38,8 +38,8 @@ discipline applies: this prunes the search before running it.
 ## Scope
 
 This is scope **(a)**: it rules out module categories as QOU witnesses. It does
-**not** show a QOU exists anywhere, and it is not progress toward discharging
-`QuantumObservableUniverse.exists_instance`, whose `sorry` is untouched.
+**not** show that a QOU exists; that is `QuantumObservableUniverse.exists_instance`,
+proved in `QOU.Core.QFaithfulObservableUniverseWitness`.
 
 -- Ref: [leitner2026] §2-quantum-observable-universes/quantum-observable-universe-exists
 -- Ref: [kassel1995] Quantum Groups (Springer GTM 155), §IX (quantum SU(2))

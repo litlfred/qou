@@ -61,12 +61,17 @@ def _setdefault_provenance(out: dict, caller_file: Optional[str]) -> None:
     closes for the whole class rather than producer by producer (bean
     ``qou-7aum``).
 
-    Every field is ``setdefault``: a value the producer set itself wins, so a
+    ``computedAt`` is filled too. Every field is ``setdefault``: a value the producer set itself wins, so a
     specific ``engine`` such as ``"sympy 1.14.0"`` is never downgraded. Nothing
     numeric is touched. When the caller is not a file on disk (``<stdin>``,
     ``<string>``) only ``engine`` is filled, because there is no script to name.
     """
     out.setdefault("engine", "python")
+    # computedAt as well: the accuracy scorecard
+    # (`scripts/generate-accuracy-scorecard.py --check`) refuses a witness with
+    # no usable computedAt, and hand-rolled producers never wrote one.
+    from datetime import datetime, timezone
+    out.setdefault("computedAt", datetime.now(timezone.utc).isoformat())
     if not caller_file or caller_file.startswith("<") or not os.path.isfile(caller_file):
         return
     out.setdefault("scriptFile", os.path.basename(caller_file))

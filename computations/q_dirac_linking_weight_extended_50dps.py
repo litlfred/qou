@@ -250,7 +250,8 @@ def main():
             h2 = (q0 - qi) ** 2
             hbar_q = 1 - qi
             lw_at_q0 = mp.mpf("2.5") + r["a_2_norm"] * h2
-            m_e = mp.mpf("0.51099895069")
+            from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+            m_e = +_CODATA_M_E
             vol_b3 = 8 * G
             geom_leading = vol_b3 / hbar_q ** 2
             m_p_pred = m_e * geom_leading * lw_at_q0

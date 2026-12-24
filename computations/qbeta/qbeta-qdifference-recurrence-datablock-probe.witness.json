@@ -1,30 +1,30 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:46:09.618811+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-23T02:51:20.360563+00:00",
+  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "assertions": [
     {
       "name": "c3_experimental_uncertainty_is_order_unity",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
       "source": "δc_3/|c_3| = 0.447 (~45% experimental uncertainty from δQ/u³) — c_3 is a low-significance datum, confirming the data-block."
     },
     {
       "name": "c4_unmeasured_uncertainty_exceeds_value",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
       "source": "c_4 extracts to 0 (no residual datum) with nominal error bar δc_4 = 9.2e+01 — c_4 is experimentally unmeasured; recurrence-fitting to c_4+ is circular."
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 16,
   "computation": "qbeta-qdifference-recurrence-datablock-probe",
   "scriptFile": "qbeta_qdifference_recurrence_datablock_probe.py",
-  "scriptHash": "82f9a57b9415",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "602fea09908d",
+  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,8 +32,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -49,54 +49,54 @@
   "contentBlock": "conj:qbeta-precision-ladder",
   "data": {
     "u_substrate": "0.00851723455015614218925557360330920296919422161162716337301758",
-    "dQ_rel_codata": 4.857263190079065e-07,
+    "dQ_rel_codata": "0.000000485726319007906499774157055008823049794882766320888891384659",
     "ck_with_uncertainty": [
       {
         "k": 2,
         "c_k": "-1.00000000000000000000000000000000000000000000000000000000000",
         "exp_uncertainty": "exact",
-        "rel_uncertainty": 0.0,
+        "rel_uncertainty": "0",
         "status": "PROVED exact (q-indep)"
       },
       {
         "k": 3,
-        "c_k": "-1.76045485833244113729941248537926622785094931846760078724592",
-        "exp_uncertainty": "0.786132615446429413500980287747177902661235837683653257820714",
-        "rel_uncertainty": 0.4465508511766551,
+        "c_k": "-1.76045485833244113729941248537926622785094931697142931455447",
+        "exp_uncertainty": "0.786132615446429413500980287747177902661235837683653768423691",
+        "rel_uncertainty": "0.446550851176655130496843656134745761953019100935535286465634",
         "status": "~2.2σ hint"
       },
       {
         "k": 4,
         "c_k": "0.0",
-        "exp_uncertainty": "92.2990450500177476667789667260256326331973302109996519564497",
+        "exp_uncertainty": "92.2990450500177476667789667260256326331973302109997119058351",
         "rel_uncertainty": null,
         "status": "UNMEASURED (unc > value)"
       },
       {
         "k": 5,
         "c_k": "0.0",
-        "exp_uncertainty": "10836.7386745649355829635870143178046248041311470579025314610",
+        "exp_uncertainty": "10836.7386745649355829635870143178046248041311470579095700585",
         "rel_uncertainty": null,
         "status": "UNMEASURED (unc > value)"
       },
       {
         "k": 6,
         "c_k": "0.0",
-        "exp_uncertainty": "1272330.66211218418165135502587595095596158355845473630837889",
+        "exp_uncertainty": "1272330.66211218418165135502587595095596158355845473713477359",
         "rel_uncertainty": null,
         "status": "UNMEASURED (unc > value)"
       },
       {
         "k": 7,
         "c_k": "0.0",
-        "exp_uncertainty": "149383072.007669341658596749586377256937280261884368923802726",
+        "exp_uncertainty": "149383072.007669341658596749586377256937280261884369020828902",
         "rel_uncertainty": null,
         "status": "UNMEASURED (unc > value)"
       },
       {
         "k": 8,
         "c_k": "0.0",
-        "exp_uncertainty": "17538917253.9496140471313783031393869767955621049992016983702",
+        "exp_uncertainty": "17538917253.9496140471313783031393869767955621049992130901165",
         "rel_uncertainty": null,
         "status": "UNMEASURED (unc > value)"
       }

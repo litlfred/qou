@@ -1,7 +1,7 @@
 {
   "computation": "multi-level-jet-sum",
   "description": "Multi-level jet sum of mass tower \u2014 CURRENT IMPL is a single-level flat sum with all-pairs quadratic term (matching rem:mass-endomorphism-jet-tower's single-level form).  A genuine multi-level version requires jet-lifted V\u0302 at each level n; per-level lift not yet implemented.  This module is a stub that documents the interface and provides the single-level flat sum for callers migrating from tower_binding_full.",
-  "timestamp": "2026-08-16T12:59:48.639965+00:00",
+  "timestamp": "2026-12-23T08:45:01.362253+00:00",
   "parameters": {
     "q0": 1.1099785827513808,
     "z_markov_sq": 0.3753866308623884,
@@ -14,36 +14,36 @@
       "Z": 1,
       "N": 1,
       "A": 2,
-      "B_AME_MeV": 2.22452,
-      "B_pred_MeV": "-0.056377577846738",
-      "delta_m_over_m_pct": "0.121547768687886"
+      "B_AME_MeV": 2.2245662,
+      "B_pred_MeV": -0.7929786337067661,
+      "delta_m_over_m_pct": 0.16080329297335932
     },
     {
       "atom": "T",
       "Z": 1,
       "N": 2,
       "A": 3,
-      "B_AME_MeV": 8.481821,
-      "B_pred_MeV": "-0.0950301647161145",
-      "delta_m_over_m_pct": "0.304703765618299"
+      "B_AME_MeV": 8.4817962,
+      "B_pred_MeV": -1.1890165489410183,
+      "delta_m_over_m_pct": 0.3435681702527616
     },
     {
       "atom": "3He",
       "Z": 2,
       "N": 1,
       "A": 3,
-      "B_AME_MeV": 7.71804,
-      "B_pred_MeV": "nan",
-      "delta_m_over_m_pct": "nan"
+      "B_AME_MeV": "7.71804132",
+      "B_pred_MeV": -9.43543576603843,
+      "delta_m_over_m_pct": "0.6093995291727925165245656795412682002193490185507519150840543451875414"
     },
     {
       "atom": "4He",
       "Z": 2,
       "N": 2,
       "A": 4,
-      "B_AME_MeV": 28.295674,
-      "B_pred_MeV": "nan",
-      "delta_m_over_m_pct": "nan"
+      "B_AME_MeV": "28.2956624",
+      "B_pred_MeV": -10.778009251423578,
+      "delta_m_over_m_pct": "1.041107161014477662288893624170515819316832107497358567198799788792594"
     },
     {
       "atom": "6Li",
@@ -51,53 +51,62 @@
       "N": 3,
       "A": 6,
       "B_AME_MeV": 32.0,
-      "B_pred_MeV": "nan",
-      "delta_m_over_m_pct": "nan"
+      "B_pred_MeV": -29.43687662815333,
+      "delta_m_over_m_pct": 1.0913123765885475
     },
     {
       "atom": "9Be",
       "Z": 4,
       "N": 5,
       "A": 9,
-      "B_AME_MeV": 58.165,
-      "B_pred_MeV": "nan",
-      "delta_m_over_m_pct": "nan"
+      "B_AME_MeV": 58.1640237,
+      "B_pred_MeV": -60.27215793710338,
+      "delta_m_over_m_pct": 1.4025330056924499
     },
     {
       "atom": "10B",
       "Z": 5,
       "N": 5,
       "A": 10,
-      "B_AME_MeV": 64.75,
-      "B_pred_MeV": "nan",
-      "delta_m_over_m_pct": "nan"
+      "B_AME_MeV": 64.750835,
+      "B_pred_MeV": -92.77555249712371,
+      "delta_m_over_m_pct": 1.6788987892927834
     },
     {
       "atom": "12C",
       "Z": 6,
       "N": 6,
       "A": 12,
-      "B_AME_MeV": 92.161728,
-      "B_pred_MeV": "nan",
-      "delta_m_over_m_pct": "nan"
+      "B_AME_MeV": 92.1617352,
+      "B_pred_MeV": -137.45529477664766,
+      "delta_m_over_m_pct": 2.0393607263409406
     },
     {
       "atom": "14N",
       "Z": 7,
       "N": 7,
       "A": 14,
-      "B_AME_MeV": 104.659,
-      "B_pred_MeV": "nan",
-      "delta_m_over_m_pct": "nan"
+      "B_AME_MeV": 104.6586072,
+      "B_pred_MeV": -190.80862794491168,
+      "delta_m_over_m_pct": 2.249326474495473
     },
     {
       "atom": "16O",
       "Z": 8,
       "N": 8,
       "A": 16,
-      "B_AME_MeV": 127.619,
-      "B_pred_MeV": "nan",
-      "delta_m_over_m_pct": "nan"
+      "B_AME_MeV": 127.6193152,
+      "B_pred_MeV": -252.83554749675164,
+      "delta_m_over_m_pct": 2.534278615597781
     }
-  ]
+  ],
+  "scriptFile": "multi_level_jet_sum.py",
+  "scriptHash": "49561d11f6cf",
+  "scriptCommitSha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
+  "commitSha": "6a3edc637b3328eb9d826f381b49547ccd41372a",
+  "engine": "python",
+  "computedAt": "2026-12-23T08:45:02.339604+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

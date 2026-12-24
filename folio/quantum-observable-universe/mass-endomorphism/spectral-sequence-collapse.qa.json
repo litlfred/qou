@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f327efe0f82f",
+          "ts": "7170fc22185e",
+          "lean": "40476a559b48",
+          "lean_statement": "57fda7c57a1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:14:21.018Z",
+        "reviewed_sha": "6b13adc42c67bdc65c1af113d9f970aa967a5416",
+        "evidence": "hecke_limit_page states all three claims (positive-degree cocycles are coboundaries, late pages zero there, degree-0 page = centre graded by the length filtration) for any separable H_{n+1}(R,q); prf:spectral-sequence-collapse follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "7dc4813d0f71",
+          "ts": "7170fc22185e",
+          "lean": "40476a559b48",
+          "lean_statement": "57fda7c57a1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:01:21.061Z",
+        "reviewed_sha": "906288290379a586b38053c18d2d2a714b09fd19",
+        "evidence": "hecke_limit_page states all three claims (positive-degree cocycles are coboundaries, late pages zero there, degree-0 page = centre graded by the length filtration) for any separable H_{n+1}(R,q). The paragraph added on main (affine Hecke algebra has homology in every degree) is a pointer to a prior-art remark and makes no claim about the finite algebra beyond these."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:01:21.061Z"
+}

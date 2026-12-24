@@ -53,7 +53,9 @@ Not proved here:
   `N + 3` strands is isomorphic to `s` on `N + 1` strands"; stating that as an isomorphism needs
   `Hom(m, n)` for `m ≠ n`.
 
-No empirical input; everything is over an arbitrary field.
+No empirical input; everything is over an arbitrary commutative ring; the list of
+simple objects is over a local ring, and `exists_simple_not_mvn_std` shows that it fails over every
+ring with an idempotent other than `0` and `1`.
 
 -- Ref: [jones1983] Index for subfactors, §4 (the basic construction and `e x e = E(x) e`).
 -- Ref: [leitner2026] the Temperley–Lieb chapter (bean `hkmt`).
@@ -63,6 +65,7 @@ namespace QOU.HeckeTemperleyLieb.TLCupCap
 
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLCable QOU.HeckeTemperleyLieb.TLSemisimpleQuotient
+open QOU.HeckeTemperleyLieb.TLVacuumRow (LevelRoot)
 
 
 /-! ## Idempotents in an algebra -/
@@ -169,47 +172,61 @@ end Idem
 
 section IdemField
 
-variable {K : Type*} {A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K : Type*} {A : Type*} [CommRing K] [IsLocalRing K] [Ring A] [Algebra K A]
+
+/-- In a local ring `d` or `d - 1` is a unit. -/
+theorem isUnit_or_sub_one (d : K) : IsUnit d ∨ IsUnit (d - 1) := by
+  rcases IsLocalRing.isUnit_or_isUnit_one_sub_self d with h | h
+  · exact Or.inl h
+  · right; rw [← neg_sub]; exact h.neg
 
 theorem eq_of_smul_idem {E g : A} {d : K} (hg : g * g = g) (hg0 : g ≠ 0) (hE : E * E = E)
     (h : g = d • E) : g = E := by
-  have hE0 : E ≠ 0 := by rintro rfl; rw [smul_zero] at h; exact hg0 h
   have h2 : (d * d) • E = d • E := by
     have := hg; rw [h, smul_mul_smul_comm, hE] at this; exact this
   have h3 : (d * (d - 1)) • E = 0 := by rw [mul_sub, mul_one, sub_smul, h2, sub_self]
-  rcases smul_eq_zero.mp h3 with h4 | h4
-  · rcases mul_eq_zero.mp h4 with h5 | h5
-    · rw [h5, zero_smul] at h; exact absurd h hg0
-    · rw [h, sub_eq_zero.mp h5, one_smul]
-  · exact absurd h4 hE0
+  rcases isUnit_or_sub_one d with hd | hd
+  · rw [mul_smul, hd.smul_eq_zero, sub_smul, one_smul, sub_eq_zero] at h3
+    rw [h, h3]
+  · rw [mul_comm, mul_smul, hd.smul_eq_zero] at h3
+    exact absurd (h.trans h3) hg0
 
 /-- **A simple idempotent in the ideal of `E` is equivalent to one in the corner `E A E`.** -/
 theorem exists_mvn_corner {f E : A} (hf : IsSimpleIdem K f) (hE : E * E = E) (hfE : f ∈ J K E) :
     ∃ g, MvN f g ∧ E * g * E = g := by
   obtain ⟨hf1, hf0, hfc⟩ := hf
-  have key : ∃ a b : A, f * (a * E * b) * f ≠ 0 := by
+  have key : ∃ (a b : A) (c : K), IsUnit c ∧ f * (a * E * b) * f = c • f := by
     by_contra hcon
     push_neg at hcon
-    have hall : ∀ u ∈ J K E, f * u * f = 0 := by
+    have hall : ∀ u ∈ J K E, ∃ c : K, ¬ IsUnit c ∧ f * u * f = c • f := by
       intro u hu
       induction hu using Submodule.span_induction with
-      | mem w hw => obtain ⟨a, b, rfl⟩ := hw; exact hcon a b
-      | zero => simp
-      | add a b _ _ ha hb => rw [mul_add, add_mul, ha, hb, add_zero]
-      | smul r a _ ha => rw [mul_smul_comm, smul_mul_assoc, ha, smul_zero]
+      | mem w hw =>
+        obtain ⟨a, b, rfl⟩ := hw
+        obtain ⟨c, hc⟩ := hfc (a * E * b)
+        exact ⟨c, fun hu => hcon a b c hu hc, hc⟩
+      | zero => exact ⟨0, not_isUnit_zero, by simp⟩
+      | add a b _ _ ha hb =>
+        obtain ⟨c, hc, hca⟩ := ha
+        obtain ⟨d, hd, hdb⟩ := hb
+        exact ⟨c + d, IsLocalRing.nonunits_add hc hd, by rw [mul_add, add_mul, hca, hdb, add_smul]⟩
+      | smul r a _ ha =>
+        obtain ⟨c, hc, hca⟩ := ha
+        exact ⟨r * c, fun h => hc (isUnit_of_mul_isUnit_right h), by
+          rw [mul_smul_comm, smul_mul_assoc, hca, smul_smul]⟩
     apply hf0
-    have := hall f hfE
-    rwa [hf1, hf1] at this
-  obtain ⟨a, b, hne⟩ := key
-  obtain ⟨c, hc⟩ := hfc (a * E * b)
-  have hc0 : c ≠ 0 := by rintro rfl; rw [zero_smul] at hc; exact hne hc
+    obtain ⟨c, hc, hcf⟩ := hall f hfE
+    rw [hf1, hf1] at hcf
+    have h1 := (isUnit_or_sub_one c).resolve_left hc
+    rw [← h1.smul_eq_zero, sub_smul, one_smul, ← hcf, sub_self]
+  obtain ⟨a, b, c, ⟨v, rfl⟩, hc⟩ := key
   obtain ⟨x, hx⟩ : ∃ x, x = E * b * f := ⟨_, rfl⟩
-  obtain ⟨y, hy⟩ : ∃ y, y = c⁻¹ • (f * a * E) := ⟨_, rfl⟩
+  obtain ⟨y, hy⟩ : ∃ y, y = ((v⁻¹ : Kˣ) : K) • (f * a * E) := ⟨_, rfl⟩
   have hyx : y * x = f := by
     rw [hy, hx, smul_mul_assoc]
     have : f * a * E * (E * b * f) = f * (a * E * b) * f := by
       simp only [mul_assoc]; rw [← mul_assoc E E, hE]
-    rw [this, hc, smul_smul, inv_mul_cancel₀ hc0, one_smul]
+    rw [this, hc, smul_smul, Units.inv_mul, one_smul]
   have fy : f * y = y := by rw [hy, mul_smul_comm]; simp only [← mul_assoc, hf1]
   have xf : x * f = x := by rw [hx, mul_assoc, hf1]
   have Ex : E * x = x := by rw [hx, ← mul_assoc, ← mul_assoc, hE]
@@ -426,22 +443,24 @@ end Tower
 
 section TowerField
 
-variable {K : Type*} [Field K] (δ : K)
+variable {K : Type*} [CommRing K] (δ : K)
 
 /-- `p_N` is a simple object (the hypothesis of `simple_mvn_std` is met). -/
-theorem isSimpleIdem_jw {N : ℕ} (hS : JWSpec δ N) : IsSimpleIdem K (jw δ N) :=
+theorem isSimpleIdem_jw [Nontrivial K] {N : ℕ} (hS : JWSpec δ N) : IsSimpleIdem K (jw δ N) :=
   ⟨hS.2.2.1, jw_ne_zero δ N, fun x => ⟨augmentation K δ adjFin x, jw_corner hS x⟩⟩
 
 /-- **The central split.** A simple idempotent is `p_N` or is killed by it. -/
-theorem split {N : ℕ} (hS : JWSpec δ N) {f : TLFin K δ N} (hf : IsSimpleIdem K f) :
+theorem split [IsLocalRing K] {N : ℕ} (hS : JWSpec δ N) {f : TLFin K δ N} (hf : IsSimpleIdem K f) :
     f = jw δ N ∨ f * jw δ N = 0 := by
   have hfp : f * jw δ N = augmentation K δ adjFin f • jw δ N := mul_eq_aug_smul_left hS.2.1 f
   have hpf : jw δ N * f = augmentation K δ adjFin f • jw δ N := mul_eq_aug_smul hS.1 f
   have haug : augmentation K δ adjFin f * (augmentation K δ adjFin f - 1) = 0 := by
     rw [mul_sub, ← map_mul, hf.1, mul_one, sub_self]
-  rcases mul_eq_zero.mp haug with h0 | h1
-  · right; rw [hfp, h0, zero_smul]
+  rcases isUnit_or_sub_one (augmentation K δ adjFin f) with h | h
+  swap
+  · right; rw [hfp, (h.mul_left_eq_zero).1 haug, zero_smul]
   · left
+    have h1 := (h.mul_right_eq_zero).1 haug
     rw [sub_eq_zero.mp h1, one_smul] at hfp hpf
     obtain ⟨c, hc⟩ := hf.2.2 (jw δ N)
     rw [hfp, hpf] at hc
@@ -482,7 +501,7 @@ end Markov
 
 section MarkovField
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] [IsLocalRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- **Completeness of the simples on nondegenerate levels.** If `δε = 1`, the projectors `p_m`
 are defined and the trace form is nondegenerate for every `m ≤ N`, then every simple idempotent
@@ -537,9 +556,9 @@ theorem simple_mvn_std (hε : δ * ε = 1) (N : ℕ) (hS : ∀ m ≤ N, JWSpec �
     exact ⟨_, Std.cap hs, hfg.trans (hh ▸ mvn_capEmb δ hδ hhs')⟩
 
 /-- **At a root of unity, every simple object on fewer than `k + 1` strands is standard.**
-At a primitive `2(k+2)`-th root `ζ`, `δ = ζ + ζ⁻¹`, every simple idempotent of `TL_{N+1}` with
+Over a local ring, at a root `ζ` of level `k`, `δ = ζ + ζ⁻¹`, every simple idempotent of `TL_{N+1}` with
 `N + 1 ≤ k` is equivalent to the vacuum or to some `p_m`, `m ≤ N`, with cups. -/
-theorem simple_mvn_std_root {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) {ε : K}
+theorem simple_mvn_std_root {ζ : Kˣ} (k : ℕ) (hζ : LevelRoot ζ k) {ε : K}
     (T : MarkovTower ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) ε)
     (hε : ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) * ε = 1) {N : ℕ} (hN : N + 1 ≤ k)
     (f : TLFin K ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) N) (hf : IsSimpleIdem K f) :
@@ -548,5 +567,30 @@ theorem simple_mvn_std_root {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * 
     (fun m hm => nondegenerate_root k hζ T hε (by omega)) f hf
 
 end MarkovField
+
+section NotLocal
+
+variable {K : Type*} [CommRing K] (δ : K)
+
+/-- **Why a local ring.** If `K` has an idempotent `a` other than `0` and `1`, the list of simple
+objects is already wrong on one strand: `a·1` is a simple idempotent of `TL_1 = K`, and it is not
+equivalent to the only standard object `p_0 = 1`. -/
+theorem exists_simple_not_mvn_std {a : K} (ha : a * a = a) (h0 : a ≠ 0) (h1 : a ≠ 1) :
+    ∃ f : TLFin K δ 0, IsSimpleIdem K f ∧ ∀ s, Std δ 0 s → ¬ MvN f s := by
+  have hx : ∀ x : TLFin K δ 0, x = augmentation K δ adjFin x • 1 := level_zero δ
+  refine ⟨a • 1, ⟨by rw [smul_mul_smul_comm, ha, mul_one], fun h => h0 ?_, fun x =>
+    ⟨augmentation K δ adjFin x * a, ?_⟩⟩, fun s hs => ?_⟩
+  · simpa using congrArg (augmentation K δ adjFin) h
+  · conv_lhs => rw [hx x]
+    rw [smul_mul_smul_comm, smul_mul_smul_comm, one_mul, one_mul, smul_smul]
+    congr 1; ring
+  · cases hs
+    rintro ⟨-, -, x, y, -, -, hxy, hyx⟩
+    have e1 := congrArg (augmentation K δ adjFin) hxy
+    have e2 := congrArg (augmentation K δ adjFin) hyx
+    simp only [jw, map_mul, map_smul, map_one, smul_eq_mul, mul_one] at e1 e2
+    exact h1 (by rw [← e1, mul_comm, e2])
+
+end NotLocal
 
 end QOU.HeckeTemperleyLieb.TLCupCap

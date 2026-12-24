@@ -52,9 +52,11 @@ partitions differs qualitatively -- and the quantities compared differ at
 O(0.1), ~15 orders above the float64 floor. No agreement at any digit count is
 claimed.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import sys, numpy as np
-sys.path[:0]=['/home/user/qou/computations','/home/user/qou/computations/_deprecated',
-              '/home/user/qou/computations/substrate']
+sys.path[:0]=[_os_rr.path.join(_REPO, 'computations'),_os_rr.path.join(_REPO, 'computations/_deprecated'),
+              _os_rr.path.join(_REPO, 'computations/substrate')]
 from hoefsmit_blocks_direct import extract_blocks_direct
 from level_k_binding import standard_young_tableaux, q0, qi, HA
 from sympy.utilities.iterables import partitions as sp

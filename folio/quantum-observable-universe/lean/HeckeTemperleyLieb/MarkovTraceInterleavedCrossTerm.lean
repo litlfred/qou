@@ -138,28 +138,33 @@ end Abstract
 section ConventionD
 
 /-- The convention-D Markov defect `z² − h z − 1` at `z = q³/(q²+1)`, `h = q − q⁻¹`, in closed
-form: `−(q⁴+q²+1)/(q²+1)²`. -/
-theorem markovDefect_convD {K : Type*} [Field K] (q : K) (h2 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 3 / (q ^ 2 + 1)) ^ 2 - (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) - 1
-      = -(q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-  field_simp
-  ring
+form: `(q²+1)²·(z² − h z − 1) = −(q⁴+q²+1)`, for a unit `q` and `(q²+1)·z = q³`. -/
+theorem markovDefect_convD {R : Type*} [CommRing R] (q : Rˣ) (z : R) (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) :
+    ((q : R) ^ 2 + 1) ^ 2 * (z ^ 2 - ((q : R) - ↑q⁻¹) * z - 1) = -((q : R) ^ 4 + q ^ 2 + 1) := by
+  linear_combination (((q : R) ^ 2 + 1) * z + q ^ 3 - ((q : R) - ↑q⁻¹) * (q ^ 2 + 1)) * hz
+    + ((q : R) ^ 4 + q ^ 2) * q.mul_inv
 
-/-- **The cross term is strictly negative at convention D for every real `q > 0`:** the
-interleaved trace is smaller than the per-bond product, so an interleaved word class carries
-extra log-suppression (extra binding). -/
-theorem crossTerm_neg_convD (q : ℝ) (hq : 0 < q) :
-    (q ^ 3 / (q ^ 2 + 1)) * ((q ^ 3 / (q ^ 2 + 1)) ^ 2 - (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) - 1)
-      < 0 := by
-  have h2 : q ^ 2 + 1 ≠ 0 := by positivity
-  rw [markovDefect_convD q h2]
-  have hz : 0 < q ^ 3 / (q ^ 2 + 1) := by positivity
-  have hd : -(q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 < 0 := by
-    apply div_neg_of_neg_of_pos
-    · have : 0 < q ^ 4 + q ^ 2 + 1 := by positivity
-      linarith
-    · positivity
-  exact mul_neg_of_pos_of_neg hz hd
+/-- **The convention-D Markov defect is strictly negative** over an ordered commutative ring, for a
+positive unit `q`. -/
+theorem markovDefect_convD_neg {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q : Rˣ) (hq : 0 < (q : R)) (z : R) (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) :
+    z ^ 2 - ((q : R) - ↑q⁻¹) * z - 1 < 0 := by
+  have h := markovDefect_convD q z hz
+  have h0 : 0 < ((q : R) ^ 2 + 1) ^ 2 := by positivity
+  have h1 : 0 < (q : R) ^ 4 + q ^ 2 + 1 := by positivity
+  by_contra hc
+  push_neg at hc
+  linarith [mul_nonneg h0.le hc]
+
+/-- **The cross term is strictly negative at convention D for every positive unit `q`** of an
+ordered commutative ring: the interleaved trace is smaller than the per-bond product, so an
+interleaved word class carries extra log-suppression (extra binding). -/
+theorem crossTerm_neg_convD {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q : Rˣ) (hq : 0 < (q : R)) (z : R) (hz : ((q : R) ^ 2 + 1) * z = q ^ 3) :
+    z * (z ^ 2 - ((q : R) - ↑q⁻¹) * z - 1) < 0 := by
+  have h0 : 0 < (q : R) ^ 2 + 1 := by positivity
+  have hz0 : 0 < z := (pos_iff_pos_of_mul_pos (hz ▸ pow_pos hq 3)).mp h0
+  exact mul_neg_of_pos_of_neg hz0 (markovDefect_convD_neg q hq z hz)
 
 end ConventionD
 

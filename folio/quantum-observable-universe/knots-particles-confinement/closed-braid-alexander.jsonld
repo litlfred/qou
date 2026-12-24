@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-closed-braid-alexander",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:closed-braid-alexander",
+  "kind": "theorem",
+  "title": "The Alexander polynomial of a closed coloured braid",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-closed-braid-alexander"
+  ],
+  "cites": [
+    "references/morton1999",
+    "references/birman1974"
+  ],
+  "tags": [
+    "alexander-polynomial",
+    "burau",
+    "closed-braid",
+    "fox-calculus"
+  ],
+  "leanRef": "qou:ClosedBraid.alexander",
+  "text": "closed-braid-alexander.md",
+  "provenance": "authored"
+}

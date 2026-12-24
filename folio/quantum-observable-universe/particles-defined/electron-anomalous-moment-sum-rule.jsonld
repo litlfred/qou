@@ -29,7 +29,8 @@
     "compton-scattering",
     "sum-rule",
     "lamb-shift",
-    "ring-first"
+    "ring-first",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.AnomalousMomentSumRule.kappa_of_sum_rule",
   "text": "electron-anomalous-moment-sum-rule.md",

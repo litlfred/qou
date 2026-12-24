@@ -133,6 +133,22 @@
         "reviewed_at": "2026-12-09T23:25:40.031Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.symmetric_point_channel_collapse (symmetric-point-channel-collapse.lean:41, sorry-free over [CommRing R] [Invertible (2 : R)]): s^2 = 1 implies s^-1 = s and (1/2)*(s + s^-1) = s."
+      },
+      {
+        "field_hash": {
+          "md": "cf38ac5cc696",
+          "ts": "97c9d450c125",
+          "lean": "afac8ccfc2d4",
+          "lean_statement": "674ff48d08d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "16215fb626386c0509789fe6f0ce7edc1903a65a",
+        "notes": "Read against symmetric_point_channel_collapse: commutative ring with 2 a unit, s^2 = 1 gives s inverse equal to s and the half sum equal to s; the hypotheses now agree word for word."
       }
     ],
     "proof-statement-integrity": [

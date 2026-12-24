@@ -1,0 +1,25 @@
+gap (muon pin over one-term proton pin): 11.61406 ppb of q
+
+A. electromagnetic term in the proton law
+  (i) all-pairs, derived (ruled): shift 0.0, gap left 11.61406 ppb (100.0 %), m_mu 211.2059 ppb, 1/alpha(C) -0.0241122 ppb
+  (ii) adjacent, derived: shift 4.5746309, gap left 7.0394294 ppb (60.611 %), m_mu 128.0145 ppb, 1/alpha(C) 31.2361 ppb
+  (iii) adjacent, plain: shift 11.170941, gap left 0.4431194 ppb (3.8154 %), m_mu 8.058284 ppb, 1/alpha(C) 76.3113 ppb
+
+B. constant needed if everything else is exact
+  c = 11.9995522354 +- 4.716e-5;  12 is 9.4936 sigma away
+  1 sigma window: simplest rational 24251/2021
+  2 sigma window: simplest rational 22139/1845
+  3 sigma window: simplest rational 20375/1698
+
+C. look-elsewhere for an integer constant
+  members 6318, distinct near members 26, d0 = 0.000447765
+  expected chance hits 2*d0*N_near = 0.02328
+   2*|tr V3|*[2][3]*q^-3: C = 11.99955224, distance 0.00044776  HIT
+   4*|tr V3|*[3]*q^-3: C = 1.984581675, distance 0.015418
+   3*|tr 1|*[2]^2*q^-3: C = -1.976873774, distance 0.023126
+   1*|tr FT|*[2][3]*q^0: C = -14.02346126, distance 0.023461
+   2*|tr 1|*[2]^2*q^1: C = 19.97615668, distance 0.023843
+
+D. three values of q0 (offset from the one-term proton pin, ppb)
+  proton 0 +- 0.00083;  alpha(C) 0.0035286 +- 0.0224;  muon 11.61406 +- 1.223
+  alpha-proton 0.1572 sigma; muon-proton 9.494 sigma; muon-alpha 9.489 sigma

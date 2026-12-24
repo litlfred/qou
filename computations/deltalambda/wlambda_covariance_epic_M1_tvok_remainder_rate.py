@@ -34,7 +34,8 @@ from __future__ import annotations
 import sys
 import mpmath as mp
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(50, mp.mp.dps))
 TARGET = 8 / mp.pi ** 2
 CAND_C1 = -2 / (3 * mp.pi ** 2)
 
