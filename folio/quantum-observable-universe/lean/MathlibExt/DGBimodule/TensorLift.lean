@@ -168,7 +168,8 @@ theorem exists_normT {ρ : X₁.X →ₗ[R] X₁.X} {ρ' : Y₁.X →ₗ[R] Y₁
     · subst h
       rw [if_pos rfl, if_pos rfl]
       change _ = tn ((ρ ^ j) x₁) ((ρ' ^ j) y₁)
-      rw [← hpow j n x, hx', ← hpow' j n y, hy']
+      have hy'' : κ' (n - j) y = y₁ := hy'
+      rw [← hpow j n x, hx', ← hpow' j n y, hy'']
     · rw [if_neg (by change ¬ k + n = k' + n; omega), if_neg h, map_zero, tn_zero]
   · filter_upwards with j
     filter_upwards with n
