@@ -12532,3 +12532,4 @@ import QOU.StandardModel.NTableCrossRowEquivalences
 import QOU.StandardModel.BringCurvePMNSClosure
 import QOU.StandardModel.NeutronLifetimePathwayAClosure
 import QOU.Nuclear.SuperheavyMagicAndChargeRadii
+import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
