@@ -30,3 +30,5 @@ Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg o
 - `conj:q-plancherel-asymptotic-skeleton`: the Lean theorem is about a variance majorant 1/sqrt(n-3) that the page no longer states. Needs a Lean target that matches a clause of the page.
 
 2026-12-23: the owner approved the corrections and the merges on a card. PR #18477 (cleanup), PR #18562 (eighteen corrected pages, stacked on it) and PR #18494 (q* values) are with the merge steward.
+
+2026-12-24: PR #18477, PR #18562 and PR #18494 are merged. Left for this item: the five blocks listed above that need a decision or other work.

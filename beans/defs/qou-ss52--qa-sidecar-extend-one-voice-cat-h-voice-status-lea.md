@@ -27,3 +27,5 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 Left, found on the way:
 - `QBetaQStarClosedFormExclusion.lean`: the theorems assume `StrictMonoOn Φ I`, but the actual Φ has derivative about -3.63 at q*, so it is strictly decreasing and the hypothesis fails. The docstring says that a larger ratio gives a larger q*, which is the wrong direction. It needs `StrictAntiOn` and a corrected docstring.
 - `computations/qbeta/qstar_anchor_interval_convention_probe.py` still compares against the old q* and fails 3 assertions on main.
+
+2026-12-24: PR #18494 is merged. Left: the two items found on the way (above).
