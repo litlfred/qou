@@ -8,7 +8,7 @@ tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T04:00:00Z
-updated_at: 2026-12-24T02:13:31Z
+updated_at: 2026-12-24T03:24:48Z
 parent: qou-stm0
 ---
 
@@ -25,3 +25,8 @@ The matrix-use ratchet shows 0 for the bridge file, or the file is retired, and 
 
 ## 2026-12-24 02:15Z claimed
 Claimed by 'Derive electric charge from braid writhe'.
+
+
+
+## 2026-12-24 03:24Z done in PR, close on merge
+litlfred/qou#18697 (issue 18696) is with the merge steward. JimboEndBridge.lean is retired to fsh-guts/retired-lean/drinfeld-kohno/, and BraidRepBlockCorner.lean has 0 per-theorem debt. The matrix form of strandBraid keeps its name and signature because other files use it; the comparison theorems use braidEnd instead. Close when 18697 merges.
