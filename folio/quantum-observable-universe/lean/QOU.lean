@@ -1512,8 +1512,10 @@ import MathlibExt.TorsionQuotient
 import MathlibExt.TorsionFreeDependence
 import MathlibExt.InjectiveSquareRegular
 import MathlibExt.QuantumSixJ.QRacah
+import MathlibExt.QuantumSixJ.QuantumCharacteristic
 import MathlibExt.QuantumSixJ.RacahPentagon
 import MathlibExt.QuantumSixJ.RacahRecurrence
+import MathlibExt.QuantumSixJ.Tetrahedron
 import MathlibExt.QuantumSixJ.TetrahedronSymmetry
 import MathlibExt.QuantumSixJ.ZeroColour
 import MathlibExt.PositiveLevel
