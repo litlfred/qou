@@ -610,6 +610,7 @@ import MathlibExt.StereographicCaps
 import MathlibExt.SingularSphere
 import QOU.Transcendental.MathlibExt.ArnoldSphere.CarriedFlow
 import QOU.Transcendental.MathlibExt.ArnoldSphere.ClosedManifold
+import QOU.Transcendental.MathlibExt.KhesinCorrected
 import QOU.Transcendental.MathlibExt.SphereCoveringLift
 import QOU.Transcendental.MathlibExt.SplitSphereCut
 import MathlibExt.SplitSphereEssential
@@ -5710,6 +5711,7 @@ import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.Kappa41Relation
 import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.KappaTailAnnihilated
 import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.Ohtsuki41GradeZero
 import QOU.Transcendental.BringsSurface.QRHReebPeriodicityAndExplicitTail
+import QOU.Transcendental.BringsSurface.ReyesCaroccaCorrected
 import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
 import QOU.Transcendental.BringsSurface.ScratchZeta5
 import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5Reductions
