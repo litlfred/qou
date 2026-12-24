@@ -5,6 +5,7 @@
  "hbar_omega_unit_MeV": "43.22663601",
  "C": "0.06710737577",
  "D": "0.0223161324",
+ "part_p5_n6_212Po": "0.005016399427",
  "ratio_212_210": "1.5878261",
  "rows": {
   "210Po": {
@@ -229,8 +230,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-24T02:24:45.446318+00:00",
+ "computedAt": "2026-12-24T02:30:16.205239+00:00",
  "scriptFile": "arm_levels_probe.py",
- "scriptHash": "df485b79ec2d",
- "commitSha": "5fbc1b2522346cc9f81c1b5b7dfa66f4908cb00f"
+ "scriptHash": "e07dc02e6f2a",
+ "commitSha": "1feaabcdd9f6346056481044610f865244ba827a"
 }

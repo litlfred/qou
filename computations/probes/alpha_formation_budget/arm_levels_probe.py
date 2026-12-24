@@ -41,8 +41,8 @@ def rat(x) -> mp.mpf:
     return mp.mpf(int(x.p)) / int(x.q)
 
 
-def main() -> int:
-    mp.mp.dps = DPS
+def arm_scale() -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf]:
+    """ħω unit (MeV), spin-orbit C, orbit-orbit D and the tetrahedral pair weight (MeV) of the arm."""
     q = q_at(DPS)
     h = q - 1 / q
 
@@ -58,6 +58,12 @@ def main() -> int:
     c_so, d_ll = rho * (q - 1) / 2, (q - 1) / (4 * q**2)
     w_tet = (mp.mpf(str(M_E_MEV)) * (1 + q) / (1 - 1 / q) ** 3
              * compute_k2_slot1_invariants(q, work_dps=DPS)["b1_k2_markov"] * rho**2)
+    return hw, c_so, d_ll, w_tet
+
+
+def main() -> int:
+    mp.mp.dps = DPS
+    hw, c_so, d_ll, w_tet = arm_scale()
     subs = CHAMBER_ORDERED_SUBSHELLS_30
     unit = [twice_nilsson_centroid(mp.mpf(1), c_so, d_ll, s) / 2 for s in subs]
     pairs = [(l + 1) if up else l for _, l, up in subs]
@@ -99,6 +105,8 @@ def main() -> int:
         for label, scale in (("half_gap", mp.mpf(1) / 2), ("double_gap", mp.mpf(2))):
             alt = formation(z, n, scale)[0]
             rows[k][label] = {"S": mp.nstr(alt, 8), "dex": mp.nstr(mp.log10(alt / mp.mpf(need)), 5)}
+    p, m = (normalised(c, 212, mp.mpf(3) / 2 * w_tet / mp.sqrt(212))[0] for c in (84, 128))
+    part_56 = share(10, 12) * p[5] * m[6]
     dex = {k: mp.log10(size[k] / mp.mpf(v[2])) for k, v in NEEDED.items()}
     ratio = size["212Po"] / size["210Po"]
     checks = {"E1_210Po_down_by_0.3_dex": mp.log10(size["210Po"] / mp.mpf("0.070")) < mp.mpf("-0.3"),
@@ -113,6 +121,7 @@ def main() -> int:
     ceiling = share(10, 12)
     out = {"id": "alpha-formation-arm-levels", "bean": "qou-o6v0", "prereg": "PREREGISTRATION-levels.md",
            "hbar_omega_unit_MeV": mp.nstr(hw, 10), "C": mp.nstr(c_so, 10), "D": mp.nstr(d_ll, 10),
+           "part_p5_n6_212Po": mp.nstr(part_56, 10),
            "ratio_212_210": mp.nstr(ratio, 8), "rows": rows,
            "exploratory_gap_scan": scan, "uncorrelated_pair_ceiling_212Po": mp.nstr(ceiling, 10),
            "checks": {k: bool(v) for k, v in checks.items()}}
