@@ -12,4 +12,4 @@ The volume formula is a statement about ideal tetrahedra, and the proof has two 
 
 **What rests on citations.** Besides the fact cited in Step 1 (that the signed sum of a straightened triangulation does not depend on the triangulation), two facts in the statement are cited rather than proved. The first is that a diagram triangulation places an ideal octahedron at each crossing, so that the number of tetrahedra is not the number of crossings. The second is the minimality of $V(4_1)$, the theorem of Cao and Meyerhoff quoted in Step 5.
 
-**Torus knots.** Step 3 shows only that real shapes give a zero sum. That the volume of a torus knot is zero is [a separate proposition](#prop:torus-link-simplicial-volume-zero), proved from the braid word. ∎
+**Torus knots.** Step 3 shows only that real shapes give a zero sum. The complement of a torus knot [carries no complete hyperbolic metric of finite volume](#prop:torus-links-not-hyperbolic), and that its simplicial volume is zero is [a separate proposition](#prop:torus-link-simplicial-volume-zero), proved from the braid word. ∎

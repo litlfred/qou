@@ -7,7 +7,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:substrate-parameter-locality",
-  title: "The substrate parameter is a local value, and the constants it fixes drift together",
+  title: "The aether parameter is a local value, and the constants it fixes drift together",
   tags: ["varying-constants", "substrate-parameter", "observations"],
   authorNotes: [
     { kind: "note", date: "2026-12-22", body: "Lean for the proved parts: `kappaMu_eq_neg_two_cq`, `linear_response_covariation_eliminates_dq`, `covariation_ratio_alpha3`, `covariation_ratio_alpha2` and `covariation_ratio_alpha2_pos_of_gt_one` in [`SubstrateParameterLocality.lean`](../lean/QOU/Observations/SubstrateParameterLocality.lean). The conjecture itself (that q₀ is a local value) has no Lean form: it is a statement about the world, not about the algebra." },

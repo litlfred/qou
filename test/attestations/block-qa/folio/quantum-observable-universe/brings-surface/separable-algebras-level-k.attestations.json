@@ -37,6 +37,21 @@
         "reviewed_tree": "3502d72862390793edd16b6bb7f732de1bf3cd9c",
         "evidence": "Read against typeD, typeD_obj, OrderTwo.*, braiding_eq_id, ptrR_braiding, kirillovOstrik_list_of_twist",
         "notes": "Statement and proof steps match the Lean; E6, E8 existence stays cited"
+      },
+      {
+        "field_hash": {
+          "md": "36e2f8a40d78",
+          "ts": "df10ecfbf881"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18382",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ba24f8a16e97e674e0f925d7e936195549f2308",
+        "evidence": "Statement and proof compared with comm_separable_six, comm_separable_eight, typeD, kirillovOstrik_list_of_twist, kirillovOstrik_icosahedral_level",
+        "notes": "Compared by the author of the text; not an independent review"
       }
     ]
   }

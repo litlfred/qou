@@ -12,7 +12,7 @@
   ],
   "label": "prop:wenzl-bridge-jimbo-model",
   "kind": "proposition",
-  "title": "The Wenzl bridge for the Jimbo model $V = K^d$: the Markov trace is unique and equals the Wenzl trace",
+  "title": "The Wenzl bridge for the Jimbo model $V = R^d$: the Markov trace is unique and equals the Wenzl trace",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-wenzl-bridge-jimbo-model"
   ],
