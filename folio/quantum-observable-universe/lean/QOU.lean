@@ -12490,3 +12490,4 @@ import QOU.StandardModel.YukawaGenerationSplittingBridge
 import QOU.Nuclear.CantedIsovectorRmfBindingCollapse
 import QOU.Nuclear.RelativisticMeanFieldMagicNumbers
 import QOU.StandardModel.NPTwoSectorPathwayA
+import QOU.StandardModel.BringCurveCKMClosure
