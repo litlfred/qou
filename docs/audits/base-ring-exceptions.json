@@ -1699,6 +1699,12 @@
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (F) is a field by definition: its places are normalised valuations \u03bd with \u03bd(x\u207b\u00b9) = \u2212\u03bd(x), and the divisors, Riemann\u2013Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (\u03bd = \u2212deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = \u2124 and F = \u211a(x) the functions without poles form \u211a, which is not a finitely generated \u2124-module, so the dimensions \u2113(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
   },
+  "QOU/MathlibExt/BringGenus/CurveOfModel.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field F."
+  },
   "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
    "field-class": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
@@ -2105,6 +2111,12 @@
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations \u03bd with \u03bd(x\u207b\u00b9) = \u2212\u03bd(x), and the divisors, Riemann\u2013Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (\u03bd = \u2212deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = \u2124 and F = \u211a(x) the functions without poles form \u211a, which is not a finitely generated \u2124-module, so the dimensions \u2113(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
+  "QOU/MathlibExt/RiemannHurwitz/KleinQuartic.lean": {
+   "field-class": 2,
+   "field-tactic": 6,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
   "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
    "field-class": 5,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
@@ -2130,6 +2142,47 @@
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations \u03bd with \u03bd(x\u207b\u00b9) = \u2212\u03bd(x), and the divisors, Riemann\u2013Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (\u03bd = \u2212deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = \u2124 and F = \u211a(x) the functions without poles form \u211a, which is not a finitely generated \u2124-module, so the dimensions \u2113(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
   },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticCanonical.lean": {
+   "field-class": 21,
+   "field-tactic": 3,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticCurves.lean": {
+   "field-class": 4,
+   "field-tactic": 2,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticDifferentials.lean": {
+   "field-class": 6,
+   "field-tactic": 1,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticFamily.lean": {
+   "field-class": 7,
+   "field-tactic": 10,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticFlexes.lean": {
+   "field-class": 2,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticOrbit.lean": {
+   "field-class": 8,
+   "field-tactic": 3,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticSymmetricPoints.lean": {
+   "field-class": 4,
+   "field-tactic": 2,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field E."
+  },
   "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
    "field-class": 9,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
@@ -2139,6 +2192,11 @@
    "field-class": 5,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E, F, L) is a field by definition: its places are normalised valuations \u03bd with \u03bd(x\u207b\u00b9) = \u2212\u03bd(x), and the divisors, Riemann\u2013Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (\u03bd = \u2212deg) is given by no prime of A, so a statement over A would miss places; the constant field K, k must be a field: for k = \u2124 and F = \u211a(x) the functions without poles form \u211a, which is not a finitely generated \u2124-module, so the dimensions \u2113(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/SymmetricFourAction.lean": {
+   "field-class": 2,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize IsSimpleRing k."
   },
   "QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean": {
    "field-class": 2,
@@ -2154,6 +2212,11 @@
    "field-class": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The function field (E) is a field by definition: its places are normalised valuations \u03bd with \u03bd(x\u207b\u00b9) = \u2212\u03bd(x), and the divisors, Riemann\u2013Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (\u03bd = \u2212deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = \u2124 and F = \u211a(x) the functions without poles form \u211a, which is not a finitely generated \u2124-module, so the dimensions \u2113(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveQuartics.lean": {
+   "field-class": 2,
+   "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   },
   "QOU/MathlibExt/RiemannHurwitz/TransitiveSignature.lean": {
    "field-class": 8,
