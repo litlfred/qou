@@ -1806,31 +1806,31 @@ theorem substrateLagrangian_trace_hyps {d : ℕ} (q qinv : R) (hq : q * qinv = 1
 end CategoryStructure
 
 /-- **Concrete Unconditional Substrate Instantiation of `CategoricalLagrangianTwoTermBridge`:**
-    for any `[Field F]`, `q ≠ 0`, and any spatial KZ connection matrix `Ω : Mat_3(F)`,
+    over any commutative ring `F`, for any unit `q` and any spatial KZ connection matrix `Ω : Mat_3(F)`,
     the concrete substrate configurations `L_n` and `L_p` on `matFrobHopf 3` satisfy every
     hypothesis of `trace_lagrangian_diff_concrete_borromean_weight_space` without uninstantiated
     oracles. -/
-theorem substrate_borromean_two_term_instantiation {F : Type*} [Field F]
-    (q : F) (hq : q ≠ 0) (Ω : Matrix (Fin 3) (Fin 3) F) :
-    let L_n := substrateLagrangian (d := 1) q q⁻¹ (mul_inv_cancel₀ hq) Ω
-      (q⁻¹ • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
+theorem substrate_borromean_two_term_instantiation {F : Type*} [CommRing F]
+    (q : F) (hq : IsUnit q) (Ω : Matrix (Fin 3) (Fin 3) F) :
+    let L_n := substrateLagrangian (d := 1) q (Ring.inverse q) (Ring.mul_inverse_cancel q hq) Ω
+      (Ring.inverse q • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
       ((QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q12n +
         QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q23n) *
           QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
-    let L_p := substrateLagrangian (d := 1) q q⁻¹ (mul_inv_cancel₀ hq) Ω
+    let L_p := substrateLagrangian (d := 1) q (Ring.inverse q) (Ring.mul_inverse_cancel q hq) Ω
       (q • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3A q)
       ((QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q12p +
         QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q23p) *
           QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3A q)
     evalTraceLin 3 L_n.lagrangian - evalTraceLin 3 L_p.lagrangian =
-      (1 - q⁻¹) ^ 2 * (q⁻¹ - q) *
-        (-(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6) +
-      (1 - q⁻¹) *
-        (3 * (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) /
-          q ^ 6) := by
+      (1 - Ring.inverse q) ^ 2 * (Ring.inverse q - q) *
+        (-(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) * Ring.inverse q ^ 6) +
+      (1 - Ring.inverse q) *
+        (3 * (2 * q ^ 12 - 7 * q ^ 10 + 10 * q ^ 8 - 12 * q ^ 6 + 10 * q ^ 4 - 7 * q ^ 2 + 2) *
+          Ring.inverse q ^ 6) := by
   intro L_n L_p
-  have H := substrateLagrangian_trace_hyps (d := 1) q q⁻¹ (mul_inv_cancel₀ hq) Ω
-    (q⁻¹ • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
+  have H := substrateLagrangian_trace_hyps (d := 1) q (Ring.inverse q) (Ring.mul_inverse_cancel q hq) Ω
+    (Ring.inverse q • QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)
     ((QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q12n +
       QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.Q23n) *
         QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3B q)

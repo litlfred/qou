@@ -19,7 +19,8 @@ import f10m_probe as M  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(50, mp.mp.dps))
 q = mp.mpf(M.q)
 h = q - 1 / q
 p = q ** -2

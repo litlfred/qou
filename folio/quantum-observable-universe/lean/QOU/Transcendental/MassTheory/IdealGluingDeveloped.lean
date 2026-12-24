@@ -36,8 +36,8 @@ by `κ`. If `κ² ≠ 1`, then `γ` moves points along an axis that ends at the 
 So `κ² = 1` for every closed walk round a cusp, and then the cusps have horospheres that the pairings
 preserve (`QOU.Core.CuspScaling.exists_cuspWeights`).
 
-**What is not proved here**: that `GluedTets D` is homeomorphic to the glued simplices without their
-vertices when the condition at the cusps fails. When it holds, this is `gluedTets_homeomorph`.
+`GluedTets D` is homeomorphic to the glued simplices without their vertices, whether or not the condition at the cusps
+holds (`gluedTets_homeomorph_of_edge`, `QOU.Transcendental.MassTheory.IdealTetSimplex`).
 
 The statements are split one per module, in this order:
 

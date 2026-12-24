@@ -35,10 +35,18 @@ include H in
 theorem exists_middle {i j : Fin m} (hij : (i : ℕ) + 1 = j) {y : A}
     (hy : y ∈ Algebra.adjoin K ({t i, t j, e i, e j} : Set A)) :
     ∃ a : K, e j * y * e i = a • (e j * e i) := by
-  let S : Submodule K A := Submodule.span K {e i, e j * e i, t j * e i}
-  have m1 : e i ∈ S := Submodule.subset_span (by simp)
-  have m2 : e j * e i ∈ S := Submodule.subset_span (by simp)
-  have m3 : t j * e i ∈ S := Submodule.subset_span (by simp)
+  -- the multiples of `e_i`, `e_j e_i`, `t_j e_i` are stable under left multiplication by `y`
+  let P : A → Prop := fun x => ∃ a b c : K, x = a • e i + b • (e j * e i) + c • (t j * e i)
+  have Padd {x x' : A} (h : P x) (h' : P x') : P (x + x') := by
+    obtain ⟨a, b, c, rfl⟩ := h
+    obtain ⟨a', b', c', rfl⟩ := h'
+    exact ⟨a + a', b + b', c + c', by simp only [add_smul]; abel⟩
+  have Psmul (r : K) {x : A} (h : P x) : P (r • x) := by
+    obtain ⟨a, b, c, rfl⟩ := h
+    exact ⟨r * a, r * b, r * c, by simp only [smul_add, mul_smul]⟩
+  have m1 : P (e i) := ⟨1, 0, 0, by simp⟩
+  have m2 : P (e j * e i) := ⟨0, 1, 0, by simp⟩
+  have m3 : P (t j * e i) := ⟨0, 0, 1, by simp⟩
   have k1 : t i * (e j * e i) = t j * e i + z • (e j * e i) - z • e i := by
     have h := H.t_e hij
     rw [add_mul, sub_mul, smul_mul_assoc, smul_mul_assoc, one_mul, ← mul_assoc (e i),
@@ -46,44 +54,36 @@ theorem exists_middle {i j : Fin m} (hij : (i : ℕ) + 1 = j) {y : A}
     rw [h]; abel
   have k2 : t j * (t j * e i) = e i + z • (t j * e i) - (z * r) • (e j * e i) := by
     rw [← mul_assoc, H.skein, sub_mul, add_mul, one_mul, smul_mul_assoc, smul_mul_assoc]
-  have left (g : A) (h1 : g * e i ∈ S) (h2 : g * (e j * e i) ∈ S) (h3 : g * (t j * e i) ∈ S) :
-      ∀ x ∈ S, g * x ∈ S := by
-    have : S ≤ S.comap (LinearMap.mulLeft K g) := by
-      refine Submodule.span_le.mpr ?_
-      rintro x (rfl | rfl | rfl)
-      exacts [h1, h2, h3]
-    exact fun x hx => this hx
-  have key : ∀ x ∈ S, y * x ∈ S := by
-    refine Algebra.adjoin_induction (p := fun y _ => ∀ x ∈ S, y * x ∈ S) ?_ (fun c x hx => ?_)
+  have left (g : A) (h1 : P (g * e i)) (h2 : P (g * (e j * e i))) (h3 : P (g * (t j * e i)))
+      (x : A) (hx : P x) : P (g * x) := by
+    obtain ⟨a, b, c, rfl⟩ := hx
+    rw [mul_add, mul_add, mul_smul_comm, mul_smul_comm, mul_smul_comm]
+    exact Padd (Padd (Psmul a h1) (Psmul b h2)) (Psmul c h3)
+  have key : ∀ x, P x → P (y * x) := by
+    refine Algebra.adjoin_induction (p := fun y _ => ∀ x, P x → P (y * x)) ?_ (fun c x hx => ?_)
       (fun a b _ _ ha hb x hx => ?_) (fun a b _ _ ha hb x hx => ?_) hy
     · rintro g (rfl | rfl | rfl | rfl)
-      · refine left _ (H.te i ▸ S.smul_mem _ m1) ?_ ?_
-        · rw [k1]; exact S.sub_mem (S.add_mem m3 (S.smul_mem _ m2)) (S.smul_mem _ m1)
+      · refine left _ (H.te i ▸ Psmul _ m1) ?_ ?_
+        · exact ⟨-z, z, 1, by rw [k1, neg_smul, one_smul]; abel⟩
         · rw [← mul_assoc, H.tte i j hij]; exact m2
       · refine left _ m3 ?_ ?_
-        · rw [← mul_assoc, H.te, smul_mul_assoc]; exact S.smul_mem _ m2
-        · rw [k2]; exact S.sub_mem (S.add_mem m1 (S.smul_mem _ m3)) (S.smul_mem _ m2)
-      · refine left _ (H.ee i ▸ S.smul_mem _ m1) ?_ ?_
+        · rw [← mul_assoc, H.te, smul_mul_assoc]; exact Psmul _ m2
+        · exact ⟨1, -(z * r), z, by rw [k2, neg_smul, one_smul]; abel⟩
+      · refine left _ (H.ee i ▸ Psmul _ m1) ?_ ?_
         · rw [← mul_assoc, H.eee i j hij]; exact m1
-        · rw [← mul_assoc, H.ete i j hij]; exact S.smul_mem _ m1
+        · rw [← mul_assoc, H.ete i j hij]; exact Psmul _ m1
       · refine left _ m2 ?_ ?_
-        · rw [← mul_assoc, H.ee, smul_mul_assoc]; exact S.smul_mem _ m2
-        · rw [← mul_assoc, H.et, smul_mul_assoc]; exact S.smul_mem _ m2
-    · rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]; exact S.smul_mem _ hx
-    · rw [add_mul]; exact S.add_mem (ha x hx) (hb x hx)
+        · rw [← mul_assoc, H.ee, smul_mul_assoc]; exact Psmul _ m2
+        · rw [← mul_assoc, H.et, smul_mul_assoc]; exact Psmul _ m2
+    · rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]; exact Psmul _ hx
+    · rw [add_mul]; exact Padd (ha x hx) (hb x hx)
     · rw [mul_assoc]; exact ha _ (hb x hx)
-  let T : Submodule K A := Submodule.span K {e j * e i}
-  have m : e j * e i ∈ T := Submodule.mem_span_singleton_self _
-  have fin : S ≤ T.comap (LinearMap.mulLeft K (e j)) := by
-    refine Submodule.span_le.mpr ?_
-    rintro x (rfl | rfl | rfl)
-    · exact m
-    · change e j * (e j * e i) ∈ T
-      rw [← mul_assoc, H.ee, smul_mul_assoc]; exact T.smul_mem _ m
-    · change e j * (t j * e i) ∈ T
-      rw [← mul_assoc, H.et, smul_mul_assoc]; exact T.smul_mem _ m
-  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp (fin (key _ m1))
-  exact ⟨a, by rw [ha, mul_assoc]; rfl⟩
+  obtain ⟨a, b, c, h⟩ := key _ m1
+  have he1 : e j * (e j * e i) = δ • (e j * e i) := by rw [← mul_assoc, H.ee, smul_mul_assoc]
+  have he2 : e j * (t j * e i) = r • (e j * e i) := by rw [← mul_assoc, H.et, smul_mul_assoc]
+  exact ⟨a + b * δ + c * r, by
+    rw [mul_assoc, h, mul_add, mul_add, mul_smul_comm, mul_smul_comm, mul_smul_comm, he1, he2,
+      add_smul, add_smul, mul_smul, mul_smul]⟩
 
 end QOU.KohnoBCD.IsBMWRep
 
