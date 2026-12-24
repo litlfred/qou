@@ -91,25 +91,57 @@ def fit_cut(cD, keep, k):
     cand = big(2 * k + 3, range(4 * k + 10, 14 * k + 34, 2))
     lin = MON[6:]
     P = pick(lin, cand)
-    quad = lambda p: ev(MON[:6], cD, p)  # noqa: E731
-    val = lambda p: deficit(shape(*p, keep(*p))) - quad(p)  # noqa: E731
+    deg2 = lambda p: ev(MON[:6], cD, p)  # noqa: E731
+    val = lambda p: deficit(shape(*p, keep(*p))) - deg2(p)  # noqa: E731
     c = solve(lin, P, [val(p) for p in P])
     rest = [p for p in cand if p not in P and max(p) <= max(map(max, P)) + 2][:4]
     err = max(abs(ev(lin, c, p) - val(p)) for p in rest)
     return [cD[i] for i in range(6)] + list(c), err
 
 
+def part(mons, c, d):
+    """The part of degree d, as {monomial: coefficient}."""
+    return {m: c[i] for i, m in enumerate(mons) if sum(m) == d}
+
+
+def val(f, v):
+    return mp.fsum(c * v[0] ** m[0] * v[1] ** m[1] * v[2] ** m[2] for m, c in f.items())
+
+
+def grad(f):
+    return [{tuple(e - (i == j) for j, e in enumerate(m)): c * m[i] for m, c in f.items() if m[i]} for i in range(3)]
+
+
 def optimum(cD, cA):
-    """Minimise the quadratic deficit at fixed cubic volume; return (v0 at n = 1, a_surf, a_edge)."""
-    q = lambda v: mp.fsum(cD[i] * mp.mpf(v[0]) ** m[0] * v[1] ** m[1] * v[2] ** m[2] for i, m in enumerate(MON) if sum(m) == 2)  # noqa: E731
-    lin = lambda v: mp.fsum(cD[i] * v[m.index(1)] for i, m in enumerate(MON) if sum(m) == 1)  # noqa: E731
-    vol = lambda v, d: mp.fsum(cA[i] * mp.mpf(v[0]) ** m[0] * v[1] ** m[1] * v[2] ** m[2] for i, m in enumerate(MON3) if sum(m) == d)  # noqa: E731
-    ratio = lambda a, b: q((1, a, b)) / vol((1, a, b), 3) ** (mp.mpf(2) / 3)  # noqa: E731
-    a, b = mp.findroot(lambda a, b: [mp.diff(ratio, (a, b), (1, 0)), mp.diff(ratio, (a, b), (0, 1))], (0.73, 0.74))
-    v = (mp.mpf(1), a, b)
-    size = vol(v, 3) ** (mp.mpf(1) / 3)
-    a_s = q(v) / size ** 2
-    return v, a_s, (lin(v) - mp.mpf(2) / 3 * a_s * vol(v, 2) / size) / size
+    """Minimise the deficit Q + L + C at fixed count V3 + V2 + V1 + V0, for large shapes, in closed form.
+
+    Q = s . grad V3 with s the facet energies (Q is energy times area), so the best shape is v = R s (Wulff), and
+    a_surf = 3 V3(s)^(1/3). The next two coefficients follow from v = R s + w with one linear solve for w.
+    Returns (a/n, b/n, a_surf, a_edge, constant)."""
+    dot = lambda x, y: mp.fsum(i * j for i, j in zip(x, y))  # noqa: E731
+    Q, L, C = (part(MON, cD, d) for d in (2, 1, 0))
+    V3, V2, V1 = (part(MON3, cA, d) for d in (3, 2, 1))
+    g3 = grad(V3)
+    keys = MON[:6]
+    M = mp.matrix([[g3[j].get(m, mp.mpf(0)) for j in range(3)] for m in keys])
+    piv = [0, 1, 2]  # n^2, a^2, b^2 fix s; the other three coefficients check the identity
+    s = mp.lu_solve(mp.matrix([[M[i, j] for j in range(3)] for i in piv]), mp.matrix([Q[keys[i]] for i in piv]))
+    s = [s[i] for i in range(3)]
+    assert max(abs(dot([M[i, j] for j in range(3)], s) - Q[m]) for i, m in enumerate(keys)) < mp.mpf(10) ** -35
+    at = lambda fs, v: [val(f, v) for f in fs]  # noqa: E731
+    H3 = [at(grad(f), s) for f in g3]
+    HQ = [at(grad(f), s) for f in grad(Q)]
+    lin = at(grad(L), s)
+    w = mp.lu_solve(mp.matrix([[HQ[i][j] - 2 * H3[i][j] for j in range(3)] for i in range(3)]),
+                    mp.matrix([2 * x - y for x, y in zip(at(grad(V2), s), lin)]))
+    w = [w[i] for i in range(3)]
+    V = val(V3, s)
+    a_s, root = 3 * mp.cbrt(V), mp.cbrt(V)
+    a_e = (dot(lin, s) - 2 * val(V2, s)) / root
+    al = (dot(at(g3, s), w) + val(V2, s)) / V
+    be = (dot(w, [dot(r, w) for r in H3]) / 2 + dot(at(grad(V2), s), w) + val(V1, s)) / V
+    con = val(Q, w) + val(L, w) + C[0, 0, 0] - 3 * V * (2 * be / 3 - al ** 2 / 9) - a_e * root * al / 3
+    return s[1] / s[0], s[2] / s[0], a_s, a_e, con
 
 
 # rows removed along one kind of edge; `n`, `a`, `b` are the plane positions, k the number of layers of the cut
@@ -127,36 +159,25 @@ def main():
     cand = big(3, range(14, 26, 2))
     P = pick(MON3, cand)
     cA = solve(MON3, P, [len(shape(*p)) for p in P])
-    v, a_s, a_e = optimum(cD, cA)
+    ra, rb, a_s, a_e, con = optimum(cD, cA)
     s = mp.nstr
     out = {"deficit_polynomial": {str(MON[i]): s(cD[i], 15) for i in range(10)},
            "count_polynomial": {str(MON3[i]): s(cA[i], 10) for i in range(len(MON3)) if abs(cA[i]) > 1e-20},
-           "shape_a_over_n": s(v[1], 12), "shape_b_over_n": s(v[2], 12),
-           "a_surf": s(a_s, 15), "a_edge_sharp": s(a_e, 15), "cuts": {}}
+           "shape_a_over_n": s(ra, 12), "shape_b_over_n": s(rb, 12),
+           "a_surf": s(a_s, 15), "a_edge_sharp": s(a_e, 15), "constant": s(con, 15), "cuts": {}}
     print("sharp", s(a_e, 12), "checked on", checked, flush=True)
     for name, mk in CUTS.items():
         rows = []
         for k in range(1, 4):
             c, err = fit_cut(cD, mk(k), k)
-            assert err < mp.mpf(10) ** -40 and optimum(c, cA)[2] > a_e, (name, k)
-            rows.append([k, s(optimum(c, cA)[2] - a_e, 12), s(err, 3)])
+            assert err < mp.mpf(10) ** -40 and optimum(c, cA)[3] > a_e, (name, k)
+            rows.append([k, s(optimum(c, cA)[3] - a_e, 12), s(err, 3)])
         out["cuts"][name] = rows
         print(name, rows, flush=True)
-    # the same minimum over real (n, a, b) at fixed A, without expanding: its distance from the two terms tends to a constant
-    vol = lambda x: ev(MON3, cA, x)  # noqa: E731
-    con = []
-    for A in (10 ** 3, 10 ** 5, 10 ** 7, 10 ** 9):
-        def shape_eq(n, a, b, mu, A=A):
-            d = lambda f, o: mp.diff(lambda *x: f(x), (n, a, b), o)  # noqa: E731
-            return [d(lambda x: ev(MON, cD, x), o) - mu * d(vol, o) for o in ((1, 0, 0), (0, 1, 0), (0, 0, 1))] + [vol((n, a, b)) - A]
-        n0 = (A / mp.fsum(cA[i] * v[0] ** m[0] * v[1] ** m[1] * v[2] ** m[2] for i, m in enumerate(MON3) if sum(m) == 3)) ** (mp.mpf(1) / 3)
-        x = mp.findroot(shape_eq, (n0, n0 * v[1], n0 * v[2], a_s / n0), tol=mp.mpf(10) ** -40)
-        con.append([A, s(ev(MON, cD, x[:3]) - a_s * mp.mpf(A) ** (mp.mpf(2) / 3) - a_e * mp.mpf(A) ** (mp.mpf(1) / 3), 12)])
-    out["minimum_minus_two_terms"] = con
     # the best integer shapes: how far their deficit lies above the two terms
     tab = {}
     for q in big(1, range(4, 40, 2)):
-        A = int(mp.nint(vol(q)))
+        A = len(shape(*q))
         r = ev(MON, cD, q) - a_s * mp.mpf(A) ** (mp.mpf(2) / 3) - a_e * mp.mpf(A) ** (mp.mpf(1) / 3)
         w_ = int(mp.log(A, 2))
         if w_ not in tab or r < tab[w_][1]:

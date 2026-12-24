@@ -15,7 +15,8 @@ B(A) = 15.3788 A − 18.2116 A^(2/3) + 1.5294 A^(1/3) + 3.104 + … MeV.
 
 **How it follows.** On the clusters |x|+|y|+|z| ≤ n, |x|,|y| ≤ a, |z| ≤ b the deficit a_vol A − B is exactly one quadratic polynomial in
 (n, a, b), and A is a cubic one. The polynomial from ten clusters gives eleven others to more than 40 digits. The rest is the minimum of the
-first at a fixed value of the second.
+first at a fixed value of the second. It is a closed form: the quadratic part of the deficit is s · ∇V₃, with V₃ the cubic part of A and s the
+three facet energies, so the best shape is proportional to s (Wulff's rule) and a_surf = 3 V₃(s)^(1/3). One linear solve gives the next two terms.
 
 **Why a_surf changes.** The proton planes are the planes of constant z. A (001) facet cuts four pair contacts per site, a (100) facet two pair and
 two like contacts, so their energies differ. `wulff.py` used the (001) value for all six. The best shape is slightly flattened across the
