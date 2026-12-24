@@ -1493,6 +1493,7 @@ import MathlibExt.Smearing.SmearBounds
 import MathlibExt.Smearing.StraightFamily
 import MathlibExt.CuspChains.Alt
 import MathlibExt.CuspChains.AltHomotopy
+import MathlibExt.CuspChains.PushHomologous
 import MathlibExt.CuspChains.Depth
 import MathlibExt.CuspChains.Lift
 import MathlibExt.CuspChains.Orbits
@@ -10401,6 +10402,7 @@ import QOU.Transcendental.MathlibExt.StraightDegree.Cusped.CountRelative
 import QOU.Transcendental.MathlibExt.StraightDegree.Cusped.FundamentalCompact
 import QOU.Transcendental.MathlibExt.StraightDegree.Cusped.FundamentalCusps
 import QOU.Transcendental.MathlibExt.StraightDegree.Cusped.VolumeCocycle
+import QOU.Transcendental.MathlibExt.StraightDegree.Cusped.OrbitDegree
 import QOU.Transcendental.MathlibExt.StraightDegree.Cusped.VolumeCusps
 import QOU.Transcendental.MathlibExt.StraightDegree.Euclidean.FinHull
 import QOU.Transcendental.MathlibExt.StraightDegree.Euclidean.Geometry
@@ -10638,6 +10640,7 @@ import QOU.Transcendental.HyperbolicVolume.Gaussian.IsCompactBox
 import QOU.Transcendental.HyperbolicVolume.Gaussian.PtSmul
 import QOU.Transcendental.HyperbolicVolume.Ideal.Det4Infty
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolShape
+import QOU.Transcendental.HyperbolicVolume.Ideal.RepresentationVolume
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolSymmetry
 import QOU.Transcendental.HyperbolicVolume.Ideal.ParabolicFixedPoint
 import QOU.Transcendental.HyperbolicVolume.Ideal.SumIVolFaces
@@ -10911,6 +10914,11 @@ import QOU.Transcendental.HyperbolicVolume.Cusped.HoroSmulH
 import QOU.Transcendental.HyperbolicVolume.Cusped.Horofunction
 import QOU.Transcendental.HyperbolicVolume.Cusped.IVolNear
 import QOU.Transcendental.HyperbolicVolume.Cusped.IdealTiling
+import QOU.Transcendental.HyperbolicVolume.Cusped.DistOfHull
+import QOU.Transcendental.HyperbolicVolume.Cusped.DistSegment
+import QOU.Transcendental.HyperbolicVolume.Cusped.FiniteMeets
+import QOU.Transcendental.HyperbolicVolume.Cusped.VolumeDegree
+import QOU.Transcendental.HyperbolicVolume.Cusped.VolumeIndependent
 import QOU.Transcendental.HyperbolicVolume.Cusped.IdealVertices
 import QOU.Transcendental.HyperbolicVolume.Cusped.Levels
 import QOU.Transcendental.HyperbolicVolume.Cusped.LiftBHypVec
@@ -11465,6 +11473,8 @@ import MathlibExt.LinkDiagram.PlaneParity
 import MathlibExt.LinkDiagram.CycleRank
 import MathlibExt.Mean
 import MathlibExt.OrderedConeCocyclePerm
+import MathlibExt.OrderedConeCrossing
+import MathlibExt.OrbitCrossing
 import MathlibExt.PrismSum
 import HeckeTemperleyLieb.DiagramDegreeBounds
 import HeckeTemperleyLieb.HabiroBorromean
