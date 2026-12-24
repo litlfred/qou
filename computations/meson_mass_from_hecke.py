@@ -52,13 +52,8 @@ from pathlib import Path
 
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps, fmt, str_at_true_precision  # noqa: E402
-try:
-    from mpmath import mp, mpf, fabs, sqrt, log, clsin, pi as mppi
-    set_compute_dps(85)
-    HAS_MP = True
-except ImportError:
-    HAS_MP = False
-    from decimal import Decimal as mpf
+from mpmath import mp, mpf, fabs, sqrt, log, clsin, pi as mppi  # mpmath required; the float64/Decimal fallback is removed (qou-rlqb)
+set_compute_dps(85)
 
 HERE = Path(__file__).resolve().parent
 
@@ -70,30 +65,20 @@ set_compute_dps(85)
 
 # CODATA-2022 / PDG constants — centralised in the registry
 # (computations/substrate/codata_constants.py) per the hidden-codata-
-# literals consolidation.  The inline literals are kept only on the
-# degraded no-mpmath (Decimal) path, since the registry requires mpmath.
-if HAS_MP:
-    import sys as _sys
-    _sys.path.insert(0, str(HERE / "substrate"))
-    from codata_constants import (  # noqa: E402
-        M_E_MEV, M_PI_PM_MEV_VALIDATION, M_PI_0_MEV_VALIDATION,
-        M_K_PM_MEV_VALIDATION, M_K_0_MEV_VALIDATION,
-        M_MU_MEV_VALIDATION, M_P_MEV_VALIDATION,
-    )
-else:
-    M_E_MEV                = mpf("0.51099895069")
-    M_PI_PM_MEV_VALIDATION = mpf("139.57039")
-    M_PI_0_MEV_VALIDATION  = mpf("134.9768")
-    M_K_PM_MEV_VALIDATION  = mpf("493.677")
-    M_K_0_MEV_VALIDATION   = mpf("497.611")
-    M_MU_MEV_VALIDATION    = mpf("105.6583755")
-    M_P_MEV_VALIDATION     = mpf("938.27208816")  # noqa: P31 — no-mpmath except-fallback; HAS_MP path imports codata_constants
+# literals consolidation.
+import sys as _sys
+_sys.path.insert(0, str(HERE / "substrate"))
+from codata_constants import (  # noqa: E402
+    M_E_MEV, M_PI_PM_MEV_VALIDATION, M_PI_0_MEV_VALIDATION,
+    M_K_PM_MEV_VALIDATION, M_K_0_MEV_VALIDATION,
+    M_MU_MEV_VALIDATION, M_P_MEV_VALIDATION,
+)
 
 # ══════════════════════════════════════════════════════════════════
 #  SUBSTRATE (from constants.py — replicated here for standalone)
 # ══════════════════════════════════════════════════════════════════
 
-VOL_4_1 = 2 * clsin(2, mppi / 3) if HAS_MP else mpf("2.029883212819307")
+VOL_4_1 = 2 * clsin(2, mppi / 3)
 # CAL-2 m_mu/m_e from the registry, NOT a private copy. This line read
 # `mpf("206.7682830")` behind a comment asserting `(= experimental_constants
 # .MU_OVER_E)`. That equality ended with PR #4860 / #5149: 206.7682830 is the
@@ -105,7 +90,7 @@ from q_parameter import MASS_RATIO_MU_E_STR as _MU_E_STR  # noqa: E402
 MASS_RATIO_MU_E = mpf(_MU_E_STR)
 
 HBAR_Q_SQ = VOL_4_1 / MASS_RATIO_MU_E
-HBAR_Q = sqrt(HBAR_Q_SQ) if HAS_MP else mpf(str(math.sqrt(float(HBAR_Q_SQ))))
+HBAR_Q = sqrt(HBAR_Q_SQ)
 q0 = mpf(1) / (mpf(1) - HBAR_Q)
 h_q = q0 - 1/q0
 m_e = M_E_MEV  # MeV, CODATA 2022 (registry)

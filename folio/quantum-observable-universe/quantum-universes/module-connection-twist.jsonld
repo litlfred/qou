@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-module-connection-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:module-connection-twist",
+  "kind": "proposition",
+  "title": "Twists live on modules, not on the algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-connection",
+    "papers/quantum-observable-universe/blocks/def-categorical-module-connection",
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-module-connection-twist"
+  ],
+  "cites": [
+    "references/connes1994"
+  ],
+  "tags": [
+    "connection",
+    "module",
+    "twist",
+    "gauge",
+    "dirac",
+    "ring-level"
+  ],
+  "leanRef": "qou:MathlibExt.ModuleConnection.module_connection_twist",
+  "text": "module-connection-twist.md",
+  "provenance": "authored"
+}

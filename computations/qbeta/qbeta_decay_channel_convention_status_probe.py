@@ -98,7 +98,11 @@ def solve_weights(q: mp.mpf, z: mp.mpf) -> dict[str, mp.mpf]:
 
 
 def main() -> int:
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at(DPS)
 
     reg = json.loads(REG.read_text())

@@ -49,7 +49,17 @@ for _p in ("tools/pyhecke/python", "tools/qou-substrate/python", "computations/s
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
-from hoefsmit_mpmath import BlockCacheMP, seminormal_matrices_mp, chi_lambda_of_word_sparse_mp  # noqa: E402
+from hoefsmit_mpmath import (  # noqa: E402
+    BlockCacheMP,
+    _HAS_FLINT_ARB,
+    _arb_to_mpf_checked,
+    _flint,
+    _mpf_to_arb,
+    _prepare_flint_generators,
+    _step_columns_flint,
+    chi_lambda_of_word_sparse_mp,
+    seminormal_matrices_mp,
+)
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n, partitions_of  # noqa: E402
 
@@ -57,6 +67,7 @@ DPS = 40
 set_compute_dps(DPS)
 TOL = mp.mpf("1e-30")
 KMAX = 6
+MMAX = 3
 
 
 def V(g, h):
@@ -67,12 +78,31 @@ def bond(i, h):
     return V(3 * i + 2, h) + V(3 * i + 1, h)
 
 
+def _word_to_arb_mat(prepped, dim: int, word):
+    """Build exact ``dim x dim`` ``flint.arb_mat`` of ``word`` at ambient flint dps."""
+    cols = []
+    for j in range(dim):
+        col = _flint.arb_mat(dim, 1)
+        col[j, 0] = 1
+        cols.append(col)
+    for c, d, g in word:
+        _step_columns_flint(cols, prepped[int(g)], _mpf_to_arb(c), _mpf_to_arb(d), dim)
+    M = _flint.arb_mat(dim, dim)
+    for j in range(dim):
+        col = cols[j]
+        for r in range(dim):
+            M[r, j] = col[r, 0]
+    return M
+
+
 class Chars:
     """Characters chi_lambda on the blocks with y_lambda > 0 (convention D)."""
 
     def __init__(self, n, q):
         self.n = n
-        cache = BlockCacheMP(q, q - 1 / q)
+        self.q = q
+        h = q - 1 / q
+        cache = BlockCacheMP(q, h)
         y = {tuple(k): mp.mpf(v) for k, v in y_lambda_su_n(n, q, 2).items()}
         self.blocks = []
         for lam in partitions_of(n):
@@ -81,11 +111,107 @@ class Chars:
                 sig, dim, _ = seminormal_matrices_mp(lam, cache=cache)
                 self.blocks.append((lam, sig, dim))
         self.memo = {}
+        self._flint_ready = False
+        if _HAS_FLINT_ARB and n % 3 == 0:
+            A = n // 3
+            target_dps = max(int(mp.mp.dps), DPS)
+            guard = max(target_dps + 40, 100)
+            old_dps = _flint.ctx.dps
+            try:
+                _flint.ctx.dps = guard
+                v_pow = []
+                b_pow = []
+                for _, sig, dim in self.blocks:
+                    prepped = _prepare_flint_generators(sig, dim)
+                    blk_v = []
+                    for i in range(A):
+                        m1 = _word_to_arb_mat(prepped, dim, V(3 * i, h))
+                        pows = {1: m1}
+                        cur = m1
+                        for p in range(2, KMAX + 1):
+                            cur = cur * m1
+                            pows[p] = cur
+                        blk_v.append(pows)
+                    blk_b = []
+                    for b in range(A - 1):
+                        m1 = _word_to_arb_mat(prepped, dim, bond(b, h))
+                        pows = {1: m1}
+                        cur = m1
+                        for p in range(2, MMAX + 1):
+                            cur = cur * m1
+                            pows[p] = cur
+                        blk_b.append(pows)
+                    v_pow.append(blk_v)
+                    b_pow.append(blk_b)
+                self._arb_guard = guard
+                self._arb_target_dps = target_dps
+                self._v_pow = v_pow
+                self._b_pow = b_pow
+                self._p_cache = {}
+                self._b_cache = {}
+                self._flint_ready = True
+            finally:
+                _flint.ctx.dps = old_dps
+
+    def _chi_flint_fast(self, key):
+        if not self._flint_ready or not isinstance(key, tuple) or len(key) != 3:
+            return None
+        k_tup, bonds_tup, m_tup = key
+        A = self.n // 3
+        if len(k_tup) != A or any(not (1 <= ki <= KMAX) for ki in k_tup):
+            return None
+        m_eff = tuple(1 for _ in bonds_tup) if m_tup is None else m_tup
+        if len(m_eff) != len(bonds_tup):
+            return None
+        if any(not (0 <= b < A - 1) for b in bonds_tup) or any(not (1 <= mi <= MMAX) for mi in m_eff):
+            return None
+        old_dps = _flint.ctx.dps
+        try:
+            _flint.ctx.dps = self._arb_guard
+            tol_arb = _flint.arb(10) ** (-(self._arb_target_dps + 5))
+            p_mats = self._p_cache.get(k_tup)
+            if p_mats is None:
+                p_mats = []
+                for bi in range(len(self.blocks)):
+                    mat = self._v_pow[bi][0][k_tup[0]]
+                    for i in range(1, A):
+                        mat = mat * self._v_pow[bi][i][k_tup[i]]
+                    p_mats.append(mat)
+                self._p_cache[k_tup] = p_mats
+            b_mats = None
+            if bonds_tup:
+                bkey = (bonds_tup, m_eff)
+                b_mats = self._b_cache.get(bkey)
+                if b_mats is None:
+                    b_mats = []
+                    for bi in range(len(self.blocks)):
+                        mat = self._b_pow[bi][bonds_tup[0]][m_eff[0]]
+                        for j in range(1, len(bonds_tup)):
+                            mat = mat * self._b_pow[bi][bonds_tup[j]][m_eff[j]]
+                        b_mats.append(mat)
+                    self._b_cache[bkey] = b_mats
+            out = []
+            for bi, (_, _, dim) in enumerate(self.blocks):
+                prod_mat = p_mats[bi] if b_mats is None else (p_mats[bi] * b_mats[bi])
+                tr_arb = _flint.arb(0)
+                for r in range(dim):
+                    tr_arb = tr_arb + prod_mat[r, r]
+                val = _arb_to_mpf_checked(tr_arb, self._arb_target_dps, tol_arb)
+                if val is None:
+                    return None
+                out.append(val)
+            return out
+        finally:
+            _flint.ctx.dps = old_dps
 
     def chi(self, word, key):
         if key not in self.memo:
-            self.memo[key] = [chi_lambda_of_word_sparse_mp(sig, dim, word, self.n - 1)
-                              for _, sig, dim in self.blocks]
+            fast = self._chi_flint_fast(key)
+            if fast is not None:
+                self.memo[key] = fast
+            else:
+                self.memo[key] = [chi_lambda_of_word_sparse_mp(sig, dim, word, self.n - 1)
+                                  for _, sig, dim in self.blocks]
         return self.memo[key]
 
 
@@ -135,9 +261,6 @@ def energy(C, k, bonds, h, m=None):
     if viol < TOL:
         viol = mp.mpf(0)
     return (viol, 2 * sum(k) + (0 if m is None else 4 * sum(m))), ch
-
-
-MMAX = 3
 
 
 def joint_bond_cascade(C, A, h, log):
@@ -255,7 +378,11 @@ def brute(C, A, bonds, h):
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _run_main(t0)
+
+
+def _run_main(t0: float) -> int:
     q = Q_MP
     h = q - 1 / q
 
@@ -263,8 +390,10 @@ def main() -> int:
         print(s, flush=True)
 
     out = {}
+    Cs = {}
     for A in (1, 2, 3):
         C = Chars(3 * A, q)
+        Cs[A] = C
         log(f"\nA = {A} (H_{3 * A}), live blocks {[b[0] for b in C.blocks]}, wall {time.time() - t0:.0f} s")
         res = {"live_blocks": [list(b[0]) for b in C.blocks]}
         for label, bonds in (("unbonded", []), ("bonded", list(range(A - 1)))):
@@ -296,7 +425,6 @@ def main() -> int:
     # Owner ruling 2026-11-15: reading 3 per bonded group.  Fully bonded chains
     # are one group, so their rows above are unchanged; re-run what differs.
     log(f"\nRULE: reading 3 per bonded group (owner 2026-11-15), wall {time.time() - t0:.0f} s")
-    Cs = {s: Chars(3 * s, q) for s in (1, 2, 3)}
     grp = {}
     for A in (2, 3):
         r = {}

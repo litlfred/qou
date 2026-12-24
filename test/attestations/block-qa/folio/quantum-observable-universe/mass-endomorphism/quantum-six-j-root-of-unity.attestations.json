@@ -1,0 +1,26 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-root-of-unity",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-root-of-unity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b9cfb5e43f80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "notes": "The narrative proof follows MathlibExt.QuantumSixJ.quantum_sixJ_identities_root: tri_eq_zero and tetZ_eq_zero for the two halves of the bad-face argument, tetZ_up_up, tetZ_up_down, tetZ_down_up, tetZ_down_down and tri_mul_tetZ for what carries over, pentagon_edge_one (sum_pentTerm_one, pentTerm_add_pentTerm) and pentagon_edge_zero for colours one and zero, exists_unit_tetZ and pentagon for the induction step, orthogonality for item 2. The remarks after the statement are tetra_eq_zero_root, qInt_root and qInt_golden.",
+        "reviewed_tree": "b6a921ea458c75b373aa287c609ae23df5fc389f"
+      }
+    ]
+  }
+}

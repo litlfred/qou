@@ -8,6 +8,7 @@ import MathlibExt.WeightedTraceCasimir
 import BraidKnotOctonion.JimboKernelGeneric
 import QOU.Core.BlockWeakCounit
 import HeckeTemperleyLieb.OcneanuWeightTwoRowPositive
+import HeckeTemperleyLieb.SeminormalCharBranching
 
 /-!
 # The Markov Frobenius form on `H_n(q)/rad` is a weighted block trace with invertible Gram
@@ -356,8 +357,9 @@ theorem quotTrace_braidWord {q : K} (hq0 : q ≠ 0)
         ((braidWord hq0 n w : Hecke K q q⁻¹ n) :
           TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
       = ∑ lam : TwoRowIdx n, twoRowWeight q n lam
-          * (seminormalRep q hq0 hq2 n (partitionShape_card_succ lam.1)
-              (braidWord hq0 n w : Hecke K q q⁻¹ n)).trace := by
+          * LinearMap.trace K _ (seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ lam.1)
+              (braidWord hq0 n w : Hecke K q q⁻¹ n)) := by
+  simp only [trace_seminormalRepEnd]
   rw [quotTrace_mk, wtrace_eq_weightedTrace]
   rfl
 

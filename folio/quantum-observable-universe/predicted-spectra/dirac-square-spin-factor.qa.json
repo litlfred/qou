@@ -1,0 +1,80 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70c18380521b",
+          "ts": "51ea17e212bf",
+          "lean": "4a3ca5298c04",
+          "lean_statement": "78d68c756ace"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:46:52.939Z",
+        "reviewed_sha": "219885717d84372a9dd846b04ab0b4c8db7db045",
+        "severity": "major",
+        "evidence": "Italic items 1 and 2 match TwistedCellDirac.spin_orbit_factors (dirac_sq_spin, orbital_cross_term), lean-verify exit 0, and the proof explains the anticommutation and the cross-product bookkeeping correctly. The block fails on what it draws from them. dirac-square-spin-factor.md: 'the moment is g_l L + g_s S with g_l = 1 and g_s = 2 ... The ratio g_s/g_l = 2 is the factor in gamma_a gamma_b = 2 Sigma_ab, and no value is put in.' (a) The 2 is the hypothesis hS : g a * g b = 2 * S a b, i.e. the definition Sigma_ab = (1/2) gamma_a gamma_b; dirac_sq_clifford has coefficient 1 on gamma_a gamma_b F_ab, and dirac_sq_spin only substitutes hS (definitional laundering of the headline number). Nothing in the Lean shows that (1/2) gamma_a gamma_b is the correctly normalised spin generator (so(3) relations [Sigma01, Sigma12] = Sigma02, or spin-1/2 Casimir 3/4), which is the actual reason g_s = 2. (b) The orbital 1 is likewise the 1/2 put in by writing the kinetic momentum as p - (1/2)A' with A' = B x x. (c) Items 1 and 2 share no variables: nabla_a is not p_a - (1/2)A'_a, F_ab is never related to B_c (F_ab = -i eps_abc B_c up to sign) nor Sigma_ab to S_c, so the comparison g_s/g_l = 2 and the relative sign of the L and S couplings are not proved. (d) hS quantifies over a = b too, forcing 2 Sigma_aa = 1, so 2 must be a unit in A; 'Let A be a ring' does not say so.",
+        "notes": "Fix (text): replace the last paragraph's 'Reading F as the field ... no value is put in' with: 'With the spin generators normalised as Sigma_ab = (1/2) gamma_a gamma_b and the symmetric gauge A = (1/2) B x x, the two coefficients are 2 and 1. Reading F as the magnetic field, Sigma_ab as the spin S_c and dividing by 2m would give g_s = 2, g_l = 1; that reading is not proved here.' State 'with 2 a unit in A' and 'for a != b'. Fix (Lean, to earn the claim): restrict hS to a != b; prove Sigma_ab := (1/2) gamma_a gamma_b satisfy the so(3) relations with unit structure constants (fixing the 1/2); prove in one statement, with nabla_a = d_a - i A_a, A = (1/2) B x x and [d_a, x_b] = delta_ab, that F_ab = -i eps_abc B_c, so that D^2 contains -(B.L) and 2 S.B together. Otherwise move the g-factor reading to a conjecture item. Also: the TwistedCellDirac module doc names paper block 'prop:twisted-dirac-square-spin-factor', but the block label is prop:dirac-square-spin-factor."
+      },
+      {
+        "field_hash": {
+          "md": "09471ca0ee00",
+          "ts": "b60afb213507",
+          "lean": "108bfbdbf3f9",
+          "lean_statement": "28328ecab880"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:18:22.243Z",
+        "reviewed_sha": "b171fca06f00843475d8e5ba417af7a1c326978a",
+        "severity": "minor",
+        "evidence": "Statement agrees with PauliSpinFactor.g_factor_statement: Canonical (2h = 1, [x,x] = [p,p] = 0, [p_a,x_b] = c delta_ab), B in R^3, nabla_a = p_a - h(B x x)_a (cov/pot), L = x x p, gamma_a^2 = 1, anticommuting for a != b, commuting with x and p, S = c h (g1g2, g2g0, g0g1); item 1 = L_algebra and spin_algebra, item 2 = the square. The physical reading (c = -i hbar, charge, 1/(2m)) is outside the italics and labelled as such; no value enters. The earlier laundering defect is gone: the 1/2 in S is now pinned by the shared relations. Two false sentences: (1) Proof, *Curvature*: 'For (a, b) = (0, 1) the two brackets give -cB_2 and cB_2, so [nabla_0, nabla_1] = -h * 2cB_2 = -cB_2'. The brackets in the displayed order are [p_0,(Bxx)_1] = [p_0, B_2 x_0] = +cB_2 and [p_1,(Bxx)_0] = [p_1, -B_2 x_1] = -cB_2; with the values as written the difference is -2cB_2 and the conclusion would be +cB_2. (2) Non-italic paragraph: 'scaling S by lambda scales the left side of item 1 by lambda^2 and the right side by lambda, so only lambda = 1 keeps the relations of L' -- lambda = 0 also keeps them, and in general one only gets lambda(lambda - 1) c S_k = 0, which forces lambda = 1 only when c S_k is not annihilated by a nonzero scalar; this sentence carries the claim 'The ratio 2 ... is therefore proved, not put in', and no Lean declaration proves it. All other steps checked by hand (pairing to gamma_a gamma_b [nabla_a, nabla_b], -c(B_0 g1g2 + B_1 g2g0 + B_2 g0g1) = -2 B.S, cross term -2h (Bxx)_a p_a summing to -B.L, [L_0,L_1] = -c L_2, [g_a g_b, g_b g_d] = 2 g_a g_d).",
+        "notes": "Fix (1): 'For (a, b) = (0, 1) the two brackets give cB_2 and -cB_2, so [nabla_0, nabla_1] = -h * 2cB_2 = -cB_2'. Fix (2): replace 'so only lambda = 1 keeps the relations of L' by 'so a nonzero rescaling keeps the relations of L only if lambda(lambda - 1) c S_k = 0; over a field with c != 0 and S nonzero this forces lambda = 1'."
+      },
+      {
+        "field_hash": {
+          "md": "ce0ce9c72c11",
+          "ts": "b60afb213507",
+          "lean": "108bfbdbf3f9",
+          "lean_statement": "28328ecab880"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:30:00.942Z",
+        "reviewed_sha": "9fc2b56d460c8d7d54c2b333b591d8e97f04d7a4",
+        "notes": "Items 1-2 match PauliSpinFactor.g_factor_statement exactly (2h = 1, [p_a,x_b] = c delta_ab, B in R^3, gamma Clifford and commuting with x, p). Checked by hand: curvature [nabla_0,nabla_1] = -cB_2, [nabla_0,nabla_2] = cB_1, [nabla_1,nabla_2] = -cB_0; Clifford square -c(B_0 g1g2 - B_1 g0g2 + B_2 g0g1) = -2 B.S using 2h = 1; orbital cross term -2h (Bxx).p = -B.L with positions left; [L_0,L_1] = -cL_2; [g_a g_b, g_b g_d] = 2 g_a g_d, [S_0,S_1] = -cS_2. Proof follows the Lean route (cov_curvature, dirac_sq_clifford, orbital_cross, L_algebra, spin_algebra). Physical reading labelled. Non-blocking defect in the remark after the statement: 'over a field, with c != 0 and S != 0, this forces lambda = 1' is false as written since lambda = 0 also solves lambda(lambda-1)c S_k = 0; write 'forces lambda in {0, 1}, so lambda = 1 for any nonzero rescaling'."
+      },
+      {
+        "field_hash": {
+          "md": "fb30050b2428",
+          "ts": "b60afb213507",
+          "lean": "108bfbdbf3f9",
+          "lean_statement": "28328ecab880"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:35:32.714Z",
+        "reviewed_sha": "97351e844de5ddb30b7c81b30a9b9f5152ed14f0",
+        "notes": "Fresh review 2026-12-15. Items 1-2 match PauliSpinFactor.g_factor_statement exactly (R commutative with 2h = 1, A an R-algebra, [x,x] = [p,p] = 0, [p_a,x_b] = c delta_ab, B in R^3, nabla_a = p_a - h(Bxx)_a, L = x x p with positions left, gamma_a^2 = 1, anticommuting for a != b, commuting with x and p, S = c h (g1g2, g2g0, g0g1)). Checked by hand: [nabla_0,nabla_1] = -h(cB_2 + cB_2) = -cB_2, [nabla_0,nabla_2] = cB_1, [nabla_1,nabla_2] = -cB_0; pairing gives -c(B_0 g1g2 - B_1 g0g2 + B_2 g0g1) = -2 B.S by 2h = 1; cross term -2h (Bxx).p = -B.L (triple product, positions left, checked termwise); [L_0,L_1] = c x1p0 - c x0p1 = -cL_2; [g_a g_b, g_b g_d] = 2 g_a g_d, [S_0,S_1] = -cS_2. Proof follows the Lean route (cov_curvature, dirac_sq_clifford, orbital_cross/kinetic_expansion, L_algebra, spin_algebra) and explains each step. No measured value. The lambda-rescaling remark is correct as written (lambda in {0,1}) and outside the italics; the physical reading (c = -i hbar, charge, 1/(2m), g_l = 1, g_s = 2) is labelled 'not part of the statement'."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:35:32.714Z"
+}

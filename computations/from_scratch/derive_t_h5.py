@@ -25,12 +25,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent))  # for experimental_constants
-from hoefsmit_general import (
+import _path_bridge  # noqa: F401, E402
+from decimal import Decimal  # noqa: E402
+from hoefsmit_general import (  # noqa: E402
     q, partitions_of, chi_lambda_braid, chi_lambda_braid_numeric,
 )
-from wenzl_y_axiomatic import derive_wenzl_y
+from wenzl_y_axiomatic import derive_wenzl_y  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
-from codata_constants import AME_B_TRITIUM_MEV_VALIDATION
+from codata_constants import AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 
 
 if __name__ == "__main__":
@@ -100,18 +102,19 @@ if __name__ == "__main__":
     B_pred = M_E * rho * tr_M_q0
     B_AME = AME_B_TRITIUM_MEV_VALIDATION
     err = (B_pred - B_AME) / B_AME * 100
-    print(f"  B_pred = {M_E} · {rho} · {tr_M_q0:.6f} = {B_pred:.6f} MeV")
-    print(f"  B_AME  = {B_AME:.6f} MeV")
-    print(f"  err = {err:+.2f}%")
+    print(f"  B_pred = {M_E} · {rho} · {tr_M_q0:.6f} = {float(B_pred):.6f} MeV")
+    print(f"  B_AME  = {float(B_AME):.6f} MeV")
+    print(f"  err = {float(err):+.2f}%")
     print()
 
+    wenzl_ref = float(Decimal("0.012889"))
     print("Cross-check: existing compute (probe_sdp_canonical_paper_formula):")
     print("  Plancherel  tr_M(T_w(T)) = -0.000995")
     print("  Wenzl-Schur tr_M(T_w(T)) =  0.012889")
     print(f"  From-scratch              =  {tr_M_q0:.6f}")
-    if abs(tr_M_q0 - 0.012889) < 1e-3:
+    if abs(tr_M_q0 - wenzl_ref) < 1e-3:
         print("  ✓ MATCHES Wenzl-Schur to 3 decimal places")
     elif abs(tr_M_q0 + 0.000995) < 1e-3:
         print("  ✓ MATCHES Plancherel to 3 decimal places")
     else:
-        print(f"  ✗ Discrepancy of {abs(tr_M_q0 - 0.012889):.6f} from Wenzl-Schur")
+        print(f"  ✗ Discrepancy of {abs(tr_M_q0 - wenzl_ref):.6f} from Wenzl-Schur")

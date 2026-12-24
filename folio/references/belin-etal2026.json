@@ -1,0 +1,51 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "belin-etal2026",
+  "library": {
+    "docId": "arxiv-2601.07906v2",
+    "dir": "library/arxiv-2601.07906v2",
+    "pdf": "library/arxiv-2601.07906v2/2601.07906v2.pdf",
+    "stage": "candidates",
+    "pages": 117,
+    "sections": 34,
+    "arxiv": "2601.07906v2"
+  },
+  "type": "article-journal",
+  "title": "A universal sum over topologies in 3d gravity",
+  "author": [
+    {
+      "family": "Belin",
+      "given": "Alexandre"
+    },
+    {
+      "family": "Collier",
+      "given": "Scott"
+    },
+    {
+      "family": "Eberhardt",
+      "given": "Lorenz"
+    },
+    {
+      "family": "Liska",
+      "given": "Diego"
+    },
+    {
+      "family": "Post",
+      "given": "Boris"
+    }
+  ],
+  "container-title": "SciPost Physics",
+  "volume": "21",
+  "page": "017",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2601.07906",
+  "DOI": "10.21468/SciPostPhys.21.1.017",
+  "URL": "https://arxiv.org/abs/2601.07906",
+  "note": "PDF library/arxiv-2601.07906v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

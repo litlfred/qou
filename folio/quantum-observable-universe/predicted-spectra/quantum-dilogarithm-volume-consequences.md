@@ -43,6 +43,6 @@ The computation has two levels, corresponding to levels 0 and 1 of the conjectur
 - **Level 0** ($B_A$, 1 strand per nucleon): The inter-nucleon crossings. The quantum dilogarithm $\Phi_q$ gives the total binding energy. (Verified: $\Delta\Phi > 0$ for all beta decays, meaning the daughter is less bound).
 - **Level 1** ($B_{3A}$, 3 strands per nucleon): The intra-nucleon Borromean crossings. The crossing change $\mathfrak{d} \to \mathfrak{u}$ inside one nucleon produces the $Q$-value, which is the mass difference between parent and daughter. This splitting generates the neutron-proton mass difference $m_n - m_p = \mathcal{S}_{\mathfrak{d}\mathfrak{d}} - \mathcal{S}_{\mathfrak{u}\mathfrak{u}} \approx 1.293$ MeV.
 
-The coface map $\delta^0 \colon \mathfrak{G}_0 \to \mathfrak{G}_1$ embeds the Level 0 computation into Level 1. The binding energy at Level 0 is the projection of the full Level 1 computation onto the inter-nucleon sector.
+The coaugmentation $\mathfrak{G}_0 \to \mathfrak{G}_1$ embeds the Level 0 computation into Level 1. The binding energy at Level 0 is the projection of the full Level 1 computation onto the inter-nucleon sector.
 
 The factored trace $\prod_i \hat{V}_i$ applies at both levels. At Level 1, the product has $3A - 1$ factors instead of $A - 1$. The $Q$-value emerges from the log-ratio of traced volumes at the 3 quark-level generators of the converting nucleon.

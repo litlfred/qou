@@ -1,6 +1,6 @@
 import QOU.Transcendental.Observations.QCltMarkovJonesRoot.SkPos
 import QOU.Observations.QCltMarkovJonesRootPath
-import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
+import QOU.Transcendental.Observations.QCltMarkovJonesPositivity.JonesKolmogorovOfTwoLe
 
 /-!
 # `QCltMarkovJonesRoot`, step 7 of 15: `sk_rec`

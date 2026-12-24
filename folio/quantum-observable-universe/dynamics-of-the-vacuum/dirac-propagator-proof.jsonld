@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-dirac-propagator",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dirac-propagator",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dirac-propagator",
+    "papers/quantum-observable-universe/blocks/def-odd-dirac-operator",
+    "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian"
+  ],
+  "leanRef": "qou:MathlibExt.DiracPropagator.oddPropagator_two_sided",
+  "text": "dirac-propagator-proof.md",
+  "provenance": "authored"
+}

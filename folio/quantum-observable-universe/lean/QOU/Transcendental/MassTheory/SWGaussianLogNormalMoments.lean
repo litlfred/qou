@@ -52,6 +52,8 @@ theorem balancedNormalizer_eq_logNormal_moment_mul_jackson (v : ℝ) (hv : 1 < v
     have : (v ^ 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (one_lt_pow₀ hv two_ne_zero)
     linarith
   rw [integral_pow_swLogNormal v hv.le k]
-  exact balancedNormalizer_eq_gauss_mul_jackson v hv0 hp k
+  have h := balancedNormalizer_eq_gauss_mul_jackson v hv0.isUnit
+    (by simpa only [Ring.inverse_eq_inv', inv_pow] using hp.isUnit) k
+  simpa only [Ring.inverse_eq_inv', inv_pow, div_eq_mul_inv] using h
 
 end QOU.Archimedean.SWGaussianLogNormalMoments

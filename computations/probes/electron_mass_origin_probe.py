@@ -18,8 +18,13 @@ import sys
 import mpmath as mp
 from qou_substrate.witness import atomic_write_json
 
-mp.mp.dps = 60
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+for _p in (ROOT / "computations" / "substrate", ROOT / "computations"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(max(60, mp.mp.dps))
 W = json.loads((ROOT / "computations/probes/electroweak-bring-schwinger-bridge.witness.json").read_text())
 q = mp.mpf(W["q0Value"])
 fp = W["data"]["electroweak_vev_fixed_point"]
@@ -27,7 +32,10 @@ Nv_pred = mp.mpf(fp["N_v_fixed_point_pred"])
 Nv_exp = mp.mpf(fp["N_v_exp_v_over_mp"])
 
 # CODATA 2022 comparison values
-MP_ME = mp.mpf("1836.152673426")
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+MP_ME = mp.mpf(_codata_value("proton-electron mass ratio"))
+import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 ME_MEV = +_CODATA_M_E
 MPL_GEV = mp.mpf("1.220890e19")  # Planck mass energy, CODATA 2022
@@ -40,7 +48,10 @@ ye_qou = mp.sqrt(2) / (MP_ME * Nv_pred)
 ye_sm = mp.sqrt(2) / (MP_ME * Nv_exp)
 rel_ppb = (ye_qou / ye_sm - 1) * mp.mpf(10) ** 9
 nv_ppb = (Nv_pred / Nv_exp - 1) * mp.mpf(10) ** 9
-p1 = abs(rel_ppb + nv_ppb * Nv_exp / Nv_pred) < mp.mpf("0.01") and abs(rel_ppb - mp.mpf("29.37")) < mp.mpf("0.01")
+# The y_e gap is RECORDED, not asserted (owner card 2026-12-22, "Record, don't assert"),
+# as the vev bridge records N_v since the sigma = +1 ruling (2026-12-19). Only the exact
+# identity rel = -nv * N_exp/N_pred is asserted.
+p1 = abs(rel_ppb + nv_ppb * Nv_exp / Nv_pred) < mp.mpf("0.01")
 out["P1"] = {"y_e_QOU": mp.nstr(ye_qou, 15), "y_e_SM_tree": mp.nstr(ye_sm, 15),
              "rel_ppb": mp.nstr(rel_ppb, 8), "N_v_rel_ppb": mp.nstr(nv_ppb, 8), "held": bool(p1)}
 ok &= p1

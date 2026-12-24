@@ -1,7 +1,9 @@
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.RayArg
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf
+import QOU.Transcendental.BraidKnotOctonion.KummerDilogHalf.KummerUnitCircle
 import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines
+import QOU.Transcendental.BraidKnotOctonion.IdealTetLawOfSines.LogSinSubLogSin
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 
 /-!
@@ -26,7 +28,7 @@ variable {φ r : ℝ}
 /-- `θ₂ = −arg(1−z) = −Im log(1−z)` on the upper half plane. -/
 theorem tetAngle₂_eq {z : ℂ} (hz : 0 < z.im) :
     tetAngle₂ z = -(Complex.log (1 - z)).im := by
-  have h1z : (1 : ℂ) - z ≠ 0 := IdealTet.one_sub_ne_zero hz
+  have h1z : (1 : ℂ) - z ≠ 0 := QOU.Core.PositiveImaginaryPart.one_sub_ne_zero_of_map_pos Complex.imAddGroupHom Complex.one_im hz
   have hne : Complex.arg (1 - z) ≠ π := by
     intro h
     have := Complex.arg_eq_pi_iff.mp h

@@ -3,8 +3,8 @@ import QOU.BraidsAndKnots.GBSpectralSequencePerm
 /-!
 # `QOU.BraidKnot.FirstPage` — `E₁ = H(E₀)` for a filtered cochain complex, and the first page of the length spectral sequence of `H_{n+1}(R, q)`
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). The companion files prove that the zeroth page `(gr^p C^•, d₀)` of the
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). The companion files prove that the zeroth page `(gr^p C^•, d₀)` of the
 length filtration of the Hochschild complex of `H_{n+1}(R, q)` is the weight-`p` Hochschild
 complex of the nil-Coxeter algebra `NC_{n+1}` (`proj_coordDiff`, `perm_hecke_first_page_all`).
 This file proves the remaining step, `E₁ = H(E₀)` ([weibel1994] §5.4), and combines the two.
@@ -44,9 +44,11 @@ cochains of the graded algebra `B`, `hom` the weight-`p` ones, `π = proj ℓ p`
 The bijection is stated without quotient types, as the three facts that make the induced map
 well defined, onto and injective (the quotient-free form keeps the file at pre-transcription
 stage `T2`: no `Module`, `Submodule` or quotient). The facts surjectivity and the kernel do not
-use `d ∘ d = 0`; only the well-definedness `B₀^p + Z₀^{p+1} ⊆ Z₁^p` does, and it is stated with
-`d ∘ d = 0` as a hypothesis (for the Hochschild complex in coordinates, `coordDiff`, the identity
-`d ∘ d = 0` is not formalised in the repository).
+use `d ∘ d = 0`; only the well-definedness `B₀^p + Z₀^{p+1} ⊆ Z₁^p` does, and here it is stated
+with `d ∘ d = 0` as a hypothesis. `GBSpectralSequenceDSquared` proves `d ∘ d = 0` for the
+coordinate Hochschild coboundary of every associative table and the associativity of the Hecke
+and nil-Coxeter tables, and states the result with no hypothesis
+(`PermLength.perm_hecke_e1_eq_hh_nilCoxeter_full`).
 
 Ring-first: no field, no fraction, no matrix type, no `classical`.
 -/

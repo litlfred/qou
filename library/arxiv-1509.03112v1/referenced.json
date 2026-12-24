@@ -1,0 +1,80 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "The Relation between the Perturbative QCD Scale $Λ_s$ and Hadronic Masses from Light-Front Holography",
+    "version": "v1",
+    "document_number": "arXiv:1509.03112v1",
+    "date": "2015-09-10",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1509.03112v1.pdf",
+    "sha256": "2c153b95d94387d2d968b52182ed682b3e27e8a712fc89c7f04a5476631ec01b",
+    "bytes": 455472,
+    "mtime": "2026-12-18T15:43:53Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2 Light-Front QCD",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "3  LF holography",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "4  Determining s at all scales",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "4.1  s at small Q2 from LF Holography",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "4.2 Behavior of s at large Q2",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "5 Relation between MS and hadron masses",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "6 Determination of the hadron spectrum",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "7 Summary",
+      "page": 4
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1509.03112"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (read on the abs page 2026-12-18) lets arXiv distribute, not this folio. Owner fair-use ruling 2026-12-04: no full paper in the KG, only short statements of results the folio cites, with links back to the source. PDF held in litlfred/qou-private, not in public qou."
+  }
+}

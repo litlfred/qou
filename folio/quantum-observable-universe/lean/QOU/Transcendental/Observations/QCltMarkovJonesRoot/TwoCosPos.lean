@@ -1,6 +1,6 @@
 import QOU.Transcendental.Observations.QCltMarkovJonesRoot.NuAEig
 import QOU.Observations.QCltMarkovJonesRootPath
-import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
+import QOU.Transcendental.Observations.QCltMarkovJonesPositivity.JonesKolmogorovOfTwoLe
 
 /-!
 # `QCltMarkovJonesRoot`, step 11 of 15: `two_cos_pos`

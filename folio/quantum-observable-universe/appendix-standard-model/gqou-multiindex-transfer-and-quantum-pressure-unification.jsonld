@@ -41,7 +41,8 @@
     "transfer-matrix",
     "kron-reduction",
     "quantum-pressure",
-    "tellegen-gyrator"
+    "tellegen-gyrator",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.gqou_multiindex_transfer_and_quantum_pressure_package",
   "text": "gqou-multiindex-transfer-and-quantum-pressure-unification.md",

@@ -8,6 +8,7 @@ export default remark({
     "prop:higgs-vacuum-residual-idempotent",
     "conj:mass-endomorphism",
     "conj:g-action-on-aether",
+    "def:higgs-bidoublet-vacuum",
   ],
   tags: ["graviton", "categorical-higgs", "residual", "interpretation", "open-problem"],
   authorNotes: [

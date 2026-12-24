@@ -16,8 +16,8 @@ see a shadow in the physics." This file makes the mathematical half of that rema
   `V` algebraic over `F` forces `q₀` algebraic over `F`. This is the relative version of
   `isAlgebraic_q0_of_isAlgebraic_vol` (which is the case `F = ℚ`).
 * `q0_algebraic_over_pi_of_not_fig8PeriodConjecture`: if `π` and `Vol(4₁)` are **not**
-  algebraically independent over `ℚ` (the negation of `Fig8PeriodConjecture`) and `π` is
-  transcendental (Lindemann, the cited class `PiTranscendental`), then every `q₀` locked to
+  algebraically independent over `ℚ` (the negation of `Fig8PeriodConjecture`), then, since `π`
+  is transcendental (Lindemann, `Real.transcendental_pi`), every `q₀` locked to
   `Vol(4₁)` by such a rational pin is algebraic over `ℚ(π)`.
 
 So a failure of the 4₁ period conjecture would make the anchor `q₀` a root of a nonzero
@@ -34,10 +34,9 @@ section Shadow
 
 open QOU.Archimedean.Fig8Motive
 
-/-- **The shadow.** If `π` and `Vol(4₁)` are not algebraically independent over `ℚ`, then (with
-Lindemann) every `q₀` locked to `Vol(4₁)` by a non-degenerate rational pin is algebraic over
+/-- **The shadow.** If `π` and `Vol(4₁)` are not algebraically independent over `ℚ`, then every `q₀` locked to `Vol(4₁)` by a non-degenerate rational pin is algebraic over
 `ℚ(π)`. -/
-theorem q0_algebraic_over_pi_of_not_fig8PeriodConjecture [hπ : PiTranscendental]
+theorem q0_algebraic_over_pi_of_not_fig8PeriodConjecture
     (hnot : ¬ Fig8PeriodConjecture)
     {r_p : ℚ} {P Q : Polynomial ℚ} {q₀ : ℝ}
     (hq0_ne0 : q₀ ≠ 0) (hq0_ne1 : q₀ ≠ 1)

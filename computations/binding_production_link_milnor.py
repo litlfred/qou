@@ -106,7 +106,10 @@ def main() -> int:
             computed=str(int(ok)), expected="1", tolerance=0,
             source=("production atom_braid_word_3A places A−1 inter-nucleon bonds (linear "
                     "chain): M_2=A−1, M_3=μ̄_123=0; undershoots (open 9b coordination gap)."))
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact integer count of inter-nucleon braid crossings A-1 and Milnor invariant M_3=0; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

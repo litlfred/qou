@@ -1,0 +1,42 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "akemann-gorski-kieburg2022",
+  "library": {
+    "docId": "akemann-2022-j-phys-a-math-theor-55-194002",
+    "dir": "library/akemann-2022-j-phys-a-math-theor-55-194002",
+    "pdf": "library/akemann-2022-j-phys-a-math-theor-55-194002/Akemann_2022_J._Phys._A__Math._Theor._55_194002.pdf",
+    "stage": "candidates",
+    "pages": 35,
+    "sections": 20
+  },
+  "type": "article-journal",
+  "title": "Consecutive level spacings in the chiral Gaussian unitary ensemble: from the hard and soft edge to the bulk",
+  "author": [
+    {
+      "family": "Akemann",
+      "given": "G."
+    },
+    {
+      "family": "Gorski",
+      "given": "V."
+    },
+    {
+      "family": "Kieburg",
+      "given": "M."
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "55",
+  "page": "194002",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "number": "arXiv:2112.12447",
+  "DOI": "10.1088/1751-8121/ac5f16",
+  "URL": "https://doi.org/10.1088/1751-8121/ac5f16",
+  "note": "PDF library/akemann-2022-j-phys-a-math-theor-55-194002/ — bibliographic data read from the title page of the held published version on 2026-12-22."
+}

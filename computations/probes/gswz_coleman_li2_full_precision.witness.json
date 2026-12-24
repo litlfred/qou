@@ -130,5 +130,14 @@
    ]
   }
  },
- "scope": "scope-(a): full-precision Coleman Li_2 at Teichmuller points via Besser-de Jeu; D_5 = Li_2 there (Iwasawa log kills roots of unity); eps_m units still queued (qou-9p9y)"
+ "scope": "scope-(a): full-precision Coleman Li_2 at Teichmuller points via Besser-de Jeu; D_5 = Li_2 there (Iwasawa log kills roots of unity); eps_m units still queued (qou-9p9y)",
+ "scriptFile": "gswz_coleman_li2_full_precision_probe.py",
+ "scriptHash": "cb310c776469",
+ "scriptCommitSha": "unknown",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:32.242132+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
