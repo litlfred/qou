@@ -131,6 +131,7 @@ import BraidKnotOctonion.JonesMarkovTraceAllStrands
 import BraidKnotOctonion.JonesPolynomialClosure
 import BraidKnotOctonion.JonesMobiusDiagonal
 import BraidKnotOctonion.HoefsmitSeminormalForm
+import BraidKnotOctonion.SeminormalCouplingFree
 import BraidKnotOctonion.JucysMurphySpectrum
 import BraidKnotOctonion.KashaevWindowIndex
 import BraidKnotOctonion.KeystoneDefectGeneral
