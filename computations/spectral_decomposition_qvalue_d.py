@@ -266,8 +266,15 @@ def mat_mul(A, B):
             [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]]
 
 
-def log_abs_skein(p, n, z, ha):
-    """sum_j ln|V_j|, V_j = z M_j[0][0] + M_j[1][0]; returns (sum, n_zero, n_neg)."""
+def log_abs_skein(p, n, z, ha, readout="second_row"):
+    """sum_j ln|V_j|; returns (sum, n_zero, n_neg).
+
+    readout "second_row" (current; owner ruling 2026-12-11,
+    prop:skein-polynomial-transfer-matrix, CorrectedReadout.readout):
+        V_j = z M_j[1][0] + M_j[1][1], the Markov trace of M21*sigma + M22.
+    readout "first_column_RETIRED": V_j = z M_j[0][0] + M_j[1][0]; used only by
+    the _C_HISTORICAL provenance columns, which must reproduce figures quoted
+    before 2026-10-10."""
     types = ["p"] * p + ["n"] * n
     A = p + n
     acc = mp.mpf(0)
@@ -277,7 +284,12 @@ def log_abs_skein(p, n, z, ha):
         for j in range(i + 1, A):
             c, d = crossing_coeffs(types[i], types[j], ha)
             M = mat_mul(M, t_mat(c, d, ha))
-        V = z * M[0][0] + M[1][0]
+        if readout == "second_row":
+            V = z * M[1][0] + M[1][1]
+        elif readout == "first_column_RETIRED":
+            V = z * M[0][0] + M[1][0]
+        else:
+            raise ValueError(readout)
         if V == 0:
             n_zero += 1
             continue
@@ -287,9 +299,9 @@ def log_abs_skein(p, n, z, ha):
     return acc, n_zero, n_neg
 
 
-def delta_ln_p(Z, N, z, ha):
-    par, z0p, negp = log_abs_skein(Z, N, z, ha)
-    dau, z0d, negd = log_abs_skein(Z + 1, N - 1, z, ha)
+def delta_ln_p(Z, N, z, ha, readout="second_row"):
+    par, z0p, negp = log_abs_skein(Z, N, z, ha, readout)
+    dau, z0d, negd = log_abs_skein(Z + 1, N - 1, z, ha, readout)
     return abs(dau - par), {"zero_V_parent": z0p, "zero_V_daughter": z0d,
                             "neg_V_parent": negp, "neg_V_daughter": negd}
 
@@ -343,7 +355,7 @@ def main():
     for Z, N, name, qexp_s, qerr_s in NUCLEI:
         qexp = mp.mpf(qexp_s)
         dlnD, diagD = delta_ln_p(Z, N, Z_D, HA)
-        dlnC, _ = delta_ln_p(Z, N, Z_C_HIST, HA)
+        dlnC, _ = delta_ln_p(Z, N, Z_C_HIST, HA, readout="first_column_RETIRED")
         qbare_D = dlnD / LN_Q * HBAR_Q * M_E / 3            # published formula
         qbare_D_lnnorm = dlnD * M_E / 3                     # deprecated normalisation
         qbare_C_lnnorm = dlnC * M_E / 3                     # historical provenance
@@ -409,6 +421,8 @@ def main():
     w.add_parameter("q0", fmt(Q0))
     w.add_parameter("q0_anchor", "proton")
     w.add_parameter("markov_convention", "D: z = q^3/(q^2+1)")
+    w.add_parameter("readout", "second row: V = z*M21 + M22 (CorrectedReadout.readout); "
+                    "_C_HISTORICAL columns: retired first column z*M11 + M21")
     w.add_parameter("z_D", fmt(Z_D))
     w.add_parameter("m_e_MeV", _E_MEV.value_str)
     w.add_parameter("mp_dps", DPS)
@@ -422,6 +436,13 @@ def main():
     for t in table1:
         w.add_assertion(f"Pauli^D[{t['knot']}] = 0", computed=t["pauli_D"], expected="0",
                         tolerance="1e-50", unit="dimensionless")
+    q2 = Q0 ** 2
+    trit_closed = mp.log(q2 * (q2 ** 2 + 1) * (q2 ** 2 + q2 + 2) / (q2 + 1) ** 3)
+    trit_row = next(r for r in rows if r["nucleus"] == "3H")
+    w.add_assertion("3H: delta ln P_D = ln[q^2(q^4+1)(q^4+q^2+2)/(q^2+1)^3] "
+                    "(second-row readout, = beta-decay-matrix.py)",
+                    computed=trit_row["delta_ln_P_D"], expected=fmt(trit_closed),
+                    tolerance="1e-55", unit="dimensionless")
     w.add_assertion("tr_M^D(T_beta) = z^2 - (q-q^-1) z", computed=fmt(tr_tb_D),
                     expected=fmt(Z_D**2 - HA * Z_D), tolerance="1e-60",
                     unit="dimensionless")
@@ -445,8 +466,9 @@ def main():
         "~1.053 larger); both are emitted."
     )
     w.add_caveat(
-        "Columns suffixed _C_HISTORICAL use the excised convention C and exist only "
-        "to identify the provenance of figures the block quoted before 2026-10-10."
+        "Columns suffixed _C_HISTORICAL use the excised convention C and the retired "
+        "first-column readout, and exist only to identify the provenance of figures "
+        "the block quoted before 2026-10-10."
     )
     w.add_caveat(
         "The Pauli branch of part (iii) vanishes identically under D, so the combined "
