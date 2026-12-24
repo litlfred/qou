@@ -11995,6 +11995,9 @@ import QOU.BraidsAndKnots.GenBraid.BandSurface
 import QOU.BraidsAndKnots.GenBraid.TwistKnotGenus
 import QOU.BraidsAndKnots.GenBraid.MirrorWord
 import QOU.BraidsAndKnots.GenBraid.PrimeKnots
+import QOU.BraidsAndKnots.GenBraid.HomogeneousGenus
+import QOU.BringsSurface.HomogeneousThreeBraidGenus
+import QOU.BringsSurface.LinkAnnulusGenerationIndex
 import BraidKnotOctonion.FigureEightClosure
 import BraidKnotOctonion.FigureEightKashaev
 import HeckeTemperleyLieb.BorromeanColouredJones
