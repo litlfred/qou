@@ -4458,6 +4458,11 @@ import QOU.StandardModel.FureySuperalgebraQ
 import QOU.StandardModel.FureySuperalgebraTrace
 import QOU.StandardModel.FureySuperalgebra
 import QOU.PreTranscription.T2FureyCayleyDicksonAether
+import QOU.PreTranscription.T2OctonionColourTriple
+import QOU.PreTranscription.T2OctonionDoublingRescale
+import QOU.PreTranscription.T2ColourFusionNoGo
+import QOU.PreTranscription.T2QuantumSl3ColourModel
+import QOU.PreTranscription.T2DualityFixesGenerated
 import QOU.PreTranscription.T2LandauYang
 import QOU.PreTranscription.T2N12BidoubletConjugation
 import QOU.StandardModel.OnShellHiggsMechanism
