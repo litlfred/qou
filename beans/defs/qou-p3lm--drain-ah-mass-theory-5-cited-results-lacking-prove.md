@@ -2,13 +2,13 @@
 # qou-p3lm
 $schema: bean/1.0.0
 title: 'Drain a–h mass-theory: 5 cited results lacking provedIn, proof or Lean'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - needs-worker
 created_at: 2026-12-07T23:30:26Z
-updated_at: 2026-12-24T00:50:54Z
+updated_at: 2026-12-24T01:40:35Z
 parent: qou-lpep
 ---
 
@@ -31,3 +31,5 @@ Done when: each block above leaves the baseline (result-completeness-ratchet --u
 - Waiting on the owner's card (thread 'Drain mass-theory proofs, blocks a–h') before any content PR. Restored Lean cache lacks the newer QOU/Transcendental modules; a cone build is needed for any Lean edit there.
 
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: the cited results listed above still need a checked locator, a narrative proof or Lean. Paper text needs a card.
+
+2026-12-24 closed (thread Clear stalled milestone items, part 2), checked on main: closed_braid_connected_sum, connected_sum_multiplicativity and the coloured Jones q-holonomic theorem are proved in Lean with no citation; frakD-energy-decomposition has a narrative proof and Lean; habiro-tail-cyclotomic-iff-n-le-5 has Lean. None of the five is left in docs/audits/result-completeness-baseline.json.
