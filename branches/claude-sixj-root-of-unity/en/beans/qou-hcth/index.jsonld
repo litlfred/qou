@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hcth",
+  "dcterms:title": "Bring's curve: the points a, b, c, d of the Hulek-Craig model, and Propositions 2.8, 5.12 and Theorem 5.11 in full",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T07:50:00Z",
+  "dcterms:modified": "2026-12-24T07:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hcth--bring-hulek-craig-points-and-theta-characteristic.md"
+  },
+  "dcterms:description": "Propositions 2.8 and 5.12 and Theorem 5.11 of Braden and Disney-Hogg (s40879-023-00706-0) are in Lean as \"part\": the points `a`, `b`, `c` are not known to be the points with these names in the source, and the divisor `L = 2d + b` of the source does not occur.\n\nBy hand: in the model `t⁵ x² (x - 1) = -(x + 1)` put `X = 2 t⁴ x² / (x + 1)` and `Y = -t³ x`. Then `X (Y⁵ + 1) + (X Y)² - X⁴ Y - 2 Y³ = 0`, the Hulek-Craig equation (2) of the source, and `div X = 3a + 2b - 4c - d`, `div Y = a - b - 3c + 3d` (Corollary 2.5), where `a, b, c, d` lie over `x = ∞, 0, 1, -1`. The two projections of the quadric are `(Y³ - X)/(Y - X²) = t` and `(Y - X²)/(Y² X - 1) = -1/(x t²)`, with the poles `2b + c` and `2d + b`, as in the source.\n\nClaimed by \"Prove cited information and knot results in Lean\" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.\n\n## Done when\n- [ ] The three results are stated for the Riemann surface with these points and divisors, and proved without `sorry` or new axioms.\n- [ ] An agent other than the author reads the statement and signs here.\n- [ ] Merged."
+}
