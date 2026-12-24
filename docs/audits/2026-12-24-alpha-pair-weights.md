@@ -69,12 +69,12 @@ been shown to match, so this is a lead, not a result.
 ## What is missing, exactly
 
 1. **An attraction strong enough to pair nucleons.** The model's bond, taken between the actual orbits,
-   gives a gap 14 to 16 times smaller than the one production uses (pairing thread). The constant gap is a
-   reading. Strength alone is not enough: see item 2.
+   gives a gap 14 to 16 times smaller than the one production uses (pairing thread). Since the bond energies
+   are net, they also do not say how strongly two nucleons attract. The constant gap is a reading. Strength alone is not enough: see item 2.
 2. **Something that holds ²¹⁰Po back.** No pairing strength tried here gives the contrast with ²¹²Po.
 3. **The edge of the well.** The needed `S` assumes a sharp edge at the touching radius. A soft edge
    lowers it by 3.6 powers of ten per fm. The model's bond fixes a width and a place that nearly cancel
-   (bond-edge test below), but neighbour bonds alone give at most 60 % of the depth.
+   (bond-edge test below). The depth is not derived.
 4. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
 5. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
    of a single pair (0.247 against 0.161 at six times the gap), so large-gap values are not trustworthy.
@@ -145,11 +145,10 @@ sampling. The depth comes from the 11 nodes.
   between 11 and 18) **failed**: it is 9.5.
 * So the touching radius is not an extra assumption about the barrier's size: the bond's reach gives the
   same half-lives to within a factor 1.7. This is a numerical agreement, not a proof.
-* **The depth does not come out.** The 11 nodes require 184 to 191 MeV; four nucleons with twelve bonds
-  of 0.89 MeV give 43, 4.3 times less. The 0.89 MeV is the bond in the spin-0, isospin-1 channel only;
-  the proton-neutron bond `w_tet/ρ²` = 2.28 MeV is stronger. If all 48 bonds had that
-  strength, the depth would be 109 MeV, still at most 60 % of what the nodes require. So neighbour bonds alone
-  cannot give this depth; the face and tetrahedron terms are not counted here.
+* **The depth cannot be checked against the bonds.** The 11 nodes require 184 to 191 MeV. The bond energies
+  are net energies that already include the nucleons' motion (owner ruling, 2026-12-24), so their sum is not
+  the depth of a potential. An earlier version compared the two and called the bonds too weak; that
+  comparison is withdrawn. The depth is not derived.
 * The α is assumed to keep its shape, and blocking and exchange are left out.
 
 ## With the model's own pairing force
@@ -174,6 +173,8 @@ model's isospin-1 bond between these orbits (branch `claude/project-thread-tlhoz
 Preregistered in `PREREGISTRATION-cell-force.md`; all three predictions held. **Conditional:** the pairing
 thread's candidate adds the triangles, tetrahedra and octahedra that a pair completes with its neighbours,
 and leaves out the cost of two nucleons on one site, which in first order is far larger and repulsive.
+**Since withdrawn:** with that cost included the pairing thread finds no gap (PR #18747), so the second row
+is not a derived force. It is kept only to show what a gap of that size would do.
 
 | Pairing | `S(²¹⁰Po)` | `S(²¹²Po)` | ratio |
 |---|---:|---:|---:|
