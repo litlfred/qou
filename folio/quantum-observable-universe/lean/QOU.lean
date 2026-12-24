@@ -4133,7 +4133,9 @@ import QOU.Nuclear.OneRadiusLawMoments
 import QOU.Nuclear.OneSidedVertexNormalisation
 import QOU.Nuclear.ProtonPlaquetteDecoupling
 import QOU.Nuclear.ProtonSpectralActionBridge
+import QOU.Nuclear.CottinghamDipoleAndThresholdObstruction
 import QOU.StandardModel.LagrangianBraidingUniqueness
+import QOU.StandardModel.TriangleThresholdChargeClassification
 import QOU.Leptons.CoendGenerationSplitting
 import QOU.Nuclear.WeakVertexCountingBound
 import QOU.Nuclear.WeakVertexOnTripletChannel
