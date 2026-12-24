@@ -3,11 +3,10 @@ import Mathlib.Data.Int.Interval
 import Mathlib.RingTheory.Flat.Basic
 
 /-!
-# Tensor products over the ground ring, and cones
+# Tensor products over the ground ring
 
 * `ten X Y`: the complex `X ⊗ Y` over `R`, with the action of `S` on `X` and of `T` on `Y`.
 * `ten_exact`: `Y ⊗ F` is exact if `Y` is exact and `F` is bounded and flat over `R`.
-* `cone φ`: the cone of a map of complexes. It is exact if and only if `φ` is a quasi-isomorphism.
 -/
 
 set_option autoImplicit false

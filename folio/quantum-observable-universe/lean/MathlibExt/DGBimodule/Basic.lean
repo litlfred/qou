@@ -130,9 +130,10 @@ structure DualLeft : Prop where
       ∀ x, φ x = b • x + (I.d (ψ x) + m.negOnePow • ψ (I.d x))
   inj : ∀ (g : G), ∀ b ∈ 𝒯 g, (∃ ψ : I.X →ₗ[S] I.X, I.HasDegree ψ (-1) g ∧ ∀ x, b • x = I.d (ψ x) + ψ (I.d x)) → b = 0
 
-/-- `I` is a bounded resolution of `X` whose terms are injective over `S` and over `T`. -/
+/-- `I` is isomorphic to `X` in the derived category, and is a bounded complex whose terms are injective over `S` and over
+`T`. -/
 structure IsInjectiveResolution : Prop where
-  exists_hom : ∃ φ : Hom X I, φ.IsQuasiIso
+  qiso : QIso X I
   bounded : I.Bounded
   left : I.InjectiveLeft
   right : I.swap.InjectiveLeft

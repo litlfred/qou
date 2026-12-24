@@ -123,18 +123,19 @@ theorem rees_pointOne (hΦ : ∀ a : A, ∃ n, a ∈ Φ.F n) : IsPointOne Φ.ree
       rw [← X_smul, map_sub, evalAt_smul, eval_X, one_smul, sub_self]
 
 /-- **The complex over `A` attached to a complex over the Rees algebra**: invert `t` on both sides, take internal degree
-zero, and shift by `-1`. -/
+zero, and shift by `-1`. The formula `(A ⊗ X ⊗ A)[-1]` of the source has this meaning: its proof uses the internal degree
+zero part of `X` with `t` inverted. -/
 def specialize (hΦ : ∀ a : A, ∃ n, a ∈ Φ.F n) (X : Bi Φ.reesGr) : Bi (triv R A) :=
   (dehom X (rees_pointOne hΦ) (rees_pointOne hΦ).op).shift (-1)
 
 variable (Φ) in
-/-- A connected filtration over a commutative ring: exhaustive, `F 0 = R`, with every step finitely generated and every
-quotient `F n / F (n - 1)` projective. Over a field the last condition always holds. -/
+/-- A connected filtration over a commutative ring: exhaustive, `F 0 = R`, with every step finitely generated and projective
+over `R`. Over a field a finitely generated module is projective. -/
 structure IsConnected : Prop where
   exhaustive : ∀ a : A, ∃ n, a ∈ Φ.F n
   injective : Function.Injective (algebraMap R A)
   zero : ∀ a ∈ Φ.F 0, ∃ r, a = algebraMap R A r
   finite : ∀ n, Module.Finite R (Φ.F n)
-  projective : ∀ n, Module.Projective R (Φ.Piece n)
+  projective : ∀ n, Module.Projective R (Φ.F n)
 
 end MathlibExt.RigidDual.RingFiltration

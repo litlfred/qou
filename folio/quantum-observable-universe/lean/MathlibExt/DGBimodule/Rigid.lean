@@ -116,10 +116,10 @@ structure IsBimoduleResolution (h : IsGradedAlg 𝓛) (P : Bi 𝓛) : Prop where
 
 /-- **Rigid complex** (Van den Bergh; Yekutieli–Zhang, Definition 3.1): `X` is isomorphic to `RHom (L, X ⊗ X)`, taken over
 the enveloping algebra for the outer action, in the derived category of bimodules. The tensor product is derived over `R`:
-it is formed from a bounded complex `F` of flat `R`-modules quasi-isomorphic to `X`. Over a field every bounded `X` is
-such an `F`. -/
+it is formed from a bounded complex `F` of flat `R`-modules isomorphic to `X` in the derived category. Over a field every
+bounded `X` is such an `F`. -/
 def IsRigid (h : IsGradedAlg 𝓛) (X : Bi 𝓛) : Prop :=
-  ∃ F : Bi 𝓛, F.Bounded ∧ Module.Flat R F.X ∧ (∃ φ : BiCpx.Hom F X, φ.IsQuasiIso) ∧
+  ∃ F : Bi 𝓛, F.Bounded ∧ Module.Flat R F.X ∧ BiCpx.QIso F X ∧
     ∃ P : Bi 𝓛, IsBimoduleResolution h P ∧ BiCpx.QIso X (homOuter P F h.internal)
 
 /-- **Rigid dualizing complex.** -/
