@@ -35,7 +35,7 @@ Base ring (§7c): any field for the block statement; `CharZero` for the Wedderbu
 is what `heckeWedderburn` needs.  `q ≠ 0` and `NotRootOfUnity q` are the genericity Ram 4.1
 presupposes.
 
-Refs: [ram1997] Theorem 4.1; [murphy1992]; [hoefsmit1974].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974].
 -/
 
 namespace QOU.SchurWeyl

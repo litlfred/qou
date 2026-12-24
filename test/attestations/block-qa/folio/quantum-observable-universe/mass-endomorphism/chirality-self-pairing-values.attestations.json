@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/chirality-self-pairing-values",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/chirality-self-pairing-values"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "42040b15613c",
+          "ts": "83911d38c72f",
+          "lean": "8b01962dbbc3",
+          "lean_statement": "615935a6a2aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane1-chirality-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb36b87087dbcd3340c2fe8baad680adf3ce61ee",
+        "evidence": "Lean QOU.BraidKnot.ChiralitySelfPairing.chirality_self_pairing_values (7 conjuncts); tracedHecke3_of_family",
+        "notes": "Read statement, proof and Lean. Inverse: tau(beta beta^-1)=1 for units. Mirror: sigma1^3 sigma1^-3 = 1; sigma1^3 sigma2 and (sigma1 sigma2^-1)^2 with inverted letters in the same order give the stated common value. Reversal: tau(sigma1^6) and (sigma1 sigma2^-1)^2 (sigma2^-1 sigma1)^2 give the stated polynomials, and the difference from 1-h^2. sigma^-1 = sigma - h is used throughout, as in the proof. tracedHecke3_of_family shows every Markov trace family satisfies the hypotheses. Closure identifications (trefoil, figure-eight) are standard topology, stated in prose only."
+      }
+    ]
+  }
+}
