@@ -260,6 +260,18 @@ theorem vertex_mem {t u : T} {k : Fin 3} (h : Q.P u k ∈ convexHull ℝ (Set.ra
   obtain ⟨x, ⟨h3, -⟩, rfl⟩ := convexHull_nonempty_iff.1 ⟨_, h2⟩
   exact h3
 
+/-- No vertex is inside an edge. -/
+theorem vertex_notMem_openSegment (u t : T) (n k : Fin 3) : Q.P u n ∉ openSegment ℝ (Q.P t k) (Q.P t (k + 1)) := by
+  intro h
+  have hne : Q.P t k ≠ Q.P t (k + 1) := fun h => absurd (Q.injective t h) ((by decide : ∀ k : Fin 3, k ≠ k + 1) k)
+  have h1 : Q.P u n ∈ convexHull ℝ ({Q.P t k, Q.P t (k + 1)} : Set (Fin 3 → ℝ)) := by rw [convexHull_pair]; exact openSegment_subset_segment ℝ _ _ h
+  have sub : ({Q.P t k, Q.P t (k + 1)} : Set (Fin 3 → ℝ)) ⊆ Set.range (Q.P t) := by rintro _ (rfl | rfl); exacts [⟨k, rfl⟩, ⟨_, rfl⟩]
+  have h2 := inter_hull (Q.frame t) sub (Set.singleton_subset_iff.2 (Q.vertex_mem (convexHull_mono sub h1))) h1 (subset_convexHull ℝ _ rfl)
+  obtain ⟨x, h3, rfl⟩ := convexHull_nonempty_iff.1 ⟨_, h2⟩
+  rcases h3 with h3 | h3 <;> rw [h3] at h
+  · exact hne (left_mem_openSegment_iff.1 h)
+  · exact hne (right_mem_openSegment_iff.1 h)
+
 /-- **A segment without a vertex inside, on a line that no triangle crosses, is an edge.** -/
 theorem edge_mem (he : φ e = 1) (hφ : ∀ t k, φ (Q.P t k) = c) {z w : Fin 3 → ℝ} (hzw : z ≠ w) (hz : ∃ t k, Q.P t k = z) (hw : ∃ t k, Q.P t k = w)
     {ψ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} (hψ : ψ w = ψ z) (hl : ∀ x, φ x = c → ψ x = ψ z → ∃ r, x = pt z w r)
