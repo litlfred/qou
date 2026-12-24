@@ -84,7 +84,7 @@ line is a thermal line; which physical object carries it is missing statement B.
 ## Lean
 
 Directory `QOU/Transcendental/MassTheory/FormCTwoLoopIndependence/`, and
-`QOU/Core/TwoLoopCubicWindow.lean`, `QOU/Core/ContactTransverseMode.lean` (over commutative rings). One analytic theorem per file.
+`QOU/Core/TwoLoopCubicWindow.lean`, `QOU/Core/PlaneSpeciesCount.lean`, `QOU/Observations/PhotonPolarisationCount.lean` (over commutative rings). One analytic theorem per file.
 
 | Result | Theorem |
 |---|---|
@@ -98,7 +98,7 @@ Directory `QOU/Transcendental/MassTheory/FormCTwoLoopIndependence/`, and
 | both series as located cuts, with explicit rates | `evenPart_convergesTo`, `modeSlot_convergesTo` |
 | mode count | `modeSlot_bose`, `modeSlot_qplane`, `modeSlot_fermi_lt`, `formC_excludes_two_modes_and_fermi` |
 | mode content forced | `deltaB3_sq_lt`, `modeSlot_mixed`, `mode_content_unique` |
-| one transverse mode, one species | `ContactTransverseMode.transverseEquiv`, `finrank_transverse`, `laplacian_one_zero`, `naive_four_zeros` (over commutative rings) |
+| one transverse mode, one species | `PhotonPolarisationCount.contactTransverseEquiv`, `finrank_contactTransverse`, `laplacian_one_zero`, `naive_four_zeros` (over commutative rings) |
 | the gauge line gives `Δ` | `gauge_line_slot` |
 | the coefficient as a free energy | `formCCoeff_eq_phase_space` |
 

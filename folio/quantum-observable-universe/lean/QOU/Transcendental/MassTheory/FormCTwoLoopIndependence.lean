@@ -30,7 +30,8 @@ Write `T(q) = q[9][10] + 2/(3π)`, `H = [2]/(8π)`, `h = q − q⁻¹`, and cons
 * **The mode content is forced.** At any one `q > 1`, `b` Bose and `f` Fermi modes give `Δ` only for
   `b = 1`, `f = 0` (`mode_content_unique`).
 * **A gauge field has that content.** On the contact space (a plane and the Reeb direction) a massless
-  gauge field has one transverse mode (`QOU.Core.ContactTransverseMode.transverseEquiv`), so if it is
+  gauge field has one transverse mode
+  (`QOU.Observations.PhotonPolarisationCount.contactTransverseEquiv`), so if it is
   Bose its slot is `Δ` (`gauge_line_slot`).
 * **The second loop factor.** `c` is `H/4` times the free energy per unit area of that mode
   (`formCCoeff_eq_phase_space`): the `π` in `1/(8π)` is the count of plane modes, and `1/4` is left.
