@@ -118,12 +118,218 @@ theorem component (hT : IsInternal 𝒯) (hΦ : ∀ j, MapDegree C I (Φ j) q (g
   have h3 := I.right_mem hb (hΦ j l m hm)
   by_cases hk : k = e - g j
   · subst hk
+    beta_reduce
     rw [proj_same _ hb]
     rw [show e - g j + (l + g j) = l + e by ring] at h3
     exact proj_same _ h3
-  · rw [proj_ne _ hk hb, zero_smul]
+  · beta_reduce
+    rw [proj_ne _ hk hb, zero_smul]
     exact proj_ne _ (fun e' => hk (by rw [Prod.mk.injEq] at e'; linear_combination e'.2)) h3
 
+/-- **The Auslander condition for a submodule of `Ext^q (C, I)` given by finitely many homogeneous cocycles.** -/
+theorem exists_primitive (hT : IsInternal 𝒯) (hA : AuslanderLeft I) [Module.Finite S C.X] {p G : ℤ} (hpq : p < q)
+    (hΦ : ∀ j, MapDegree C I (Φ j) q (g j)) (hΦd : ∀ j c, I.d (Φ j c) = 0) {x : J → I.X}
+    (hx : ∀ j, x j ∈ I.gr (p, g j + G)) (hxd : ∀ j, I.d (x j) = 0)
+    (hrel : ∀ c : J → T, ∑ j, c j • Φ j ∈ cobound C I q hT → ∑ j, c j • x j = 0) :
+    ∃ z : J → I.X, (∀ j, z j ∈ I.gr (p - 1, g j + G)) ∧ (∀ j, I.d (z j) = x j) ∧
+      ∀ c : J → T, ∑ j, c j • Φ j ∈ cobound C I q hT → ∑ j, c j • z j = 0 := by
+  classical
+  let Z := cobound C I q hT
+  let W : Submodule T (C.X →ₗ[S] I.X) := Submodule.span T (Set.range Φ) ⊔ Z
+  have hΦW : ∀ j, Φ j ∈ W := fun j => Submodule.mem_sup_left (Submodule.subset_span ⟨j, rfl⟩)
+  have hZW : Z ≤ W := le_sup_right
+  have hW : ∀ w ∈ W, ∃ c : J → T, w - ∑ j, c j • Φ j ∈ Z := fun w hw => by
+    obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 hw
+    obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun T).1 ha
+    exact ⟨c, by rwa [add_sub_cancel_left]⟩
+  have hom_mem : ∀ (h : ℤ) (ψ : C.X →ₗ[S] I.X), MapDegree C I ψ (q - 1) h → ∀ φ : C.X →ₗ[S] I.X,
+      (∀ m, φ m = I.d (ψ m)) → φ ∈ Z := fun h ψ hψ φ hφ => ⟨ψ, Submodule.subset_span ⟨h, hψ⟩, hφ⟩
+  let dS : I.X →ₗ[S] I.X := { toFun := I.d, map_add' := map_add I.d, map_smul' := I.d_left }
+  have hWext : IsExtSubmodule C I q W :=
+    { cocycle := fun φ hφ m => by
+        obtain ⟨c, Ψ, -, h2⟩ := hW φ hφ
+        have h3 := h2 m
+        rw [LinearMap.sub_apply, sub_eq_iff_eq_add] at h3
+        rw [h3, map_add, I.d_d, zero_add, LinearMap.sum_apply, map_sum]
+        exact Finset.sum_eq_zero fun j _ => by rw [LinearMap.smul_apply, I.d_right, hΦd, smul_zero]
+      graded := by
+        refine sup_le (Submodule.span_le.2 ?_) ?_
+        · rintro _ ⟨j, rfl⟩
+          exact Submodule.subset_span ⟨hΦW j, g j, hΦ j⟩
+        · rintro β ⟨Ψ, h1, h2⟩
+          obtain rfl : β = dS ∘ₗ Ψ := LinearMap.ext h2
+          clear h2
+          refine Submodule.span_induction (p := fun Ψ _ => dS ∘ₗ Ψ ∈ Submodule.span T {φ | φ ∈ W ∧ ∃ g, MapDegree C I φ q g})
+            ?_ (by simp only [LinearMap.comp_zero]; exact zero_mem _)
+            (fun _ _ _ _ hx hy => by simp only [LinearMap.comp_add]; exact add_mem hx hy) (fun r Ψ _ hx => ?_) h1
+          · rintro Ψ ⟨h, hh⟩
+            exact Submodule.subset_span ⟨hZW (hom_mem h Ψ hh _ fun _ => rfl), h, fun l m hm =>
+              I.d_mem' (sub_add_cancel q 1) (hh l m hm)⟩
+          · have : dS ∘ₗ (r • Ψ) = algebraMap R T r • dS ∘ₗ Ψ := LinearMap.ext fun c => by
+              change I.d (r • Ψ c) = algebraMap R T r • I.d (Ψ c)
+              rw [map_smul, algebraMap_smul]
+            beta_reduce
+            rw [this]; exact Submodule.smul_mem _ _ hx
+      coboundary := fun h ψ hψ φ hφ => hZW (hom_mem h ψ hψ φ hφ) }
+  obtain ⟨θ, hθ⟩ := exists_linear_of_generators W Z Φ hW x hrel
+  have hθΦ : ∀ j, θ ⟨Φ j, hΦW j⟩ = x j := fun j => by
+    rw [hθ _ (Pi.single j 1) (by simp [Pi.single_apply])]
+    simp [Pi.single_apply]
+  obtain ⟨η, h1, h2, h3⟩ := hA C inferInstance q W hWext p hpq G θ (fun e φ hφ => by
+      obtain ⟨c, hc⟩ := hW φ.1 φ.2
+      obtain ⟨Ψ, k1, k2⟩ := component hT hΦ c hc e
+      have : φ.1 - ∑ j, proj hT (e - g j) (c j) • Φ j ∈ Z := ⟨Ψ, Submodule.subset_span ⟨e, k1⟩, fun m => by
+        refine induction C.internal (p := fun m => (φ.1 - ∑ j, proj hT (e - g j) (c j) • Φ j) m = I.d (Ψ m))
+          (by simp only [map_zero]) (fun a b ha hb => by simp only [map_add, ha, hb]) (fun l m hm => ?_) m
+        have h4 := k2 l m hm
+        rw [add_sub_cancel, proj_same _ (hφ l m hm)] at h4
+        beta_reduce
+        rw [LinearMap.sub_apply, h4, add_sub_cancel_left]⟩
+      rw [hθ φ _ this]
+      refine Submodule.sum_mem _ fun j _ => ?_
+      have h5 := I.right_mem (proj_mem hT (e - g j) (c j)) (hx j)
+      rwa [show e - g j + (g j + G) = e + G by ring] at h5)
+    (fun h ψ hψ φ hφ => by
+      rw [hθ φ 0 (by simpa using hom_mem h ψ hψ φ.1 hφ)]; simp)
+    (fun φ => by
+      obtain ⟨c, hc⟩ := hW φ.1 φ.2
+      rw [hθ φ c hc, map_sum]
+      exact Finset.sum_eq_zero fun j _ => by rw [I.d_right, hxd, smul_zero])
+  have hηZ : ∀ β : W, β.1 ∈ Z → η β = 0 := by
+    have : ∀ Ψ ∈ homSum C I (q - 1), ∀ β : W, (∀ m, β.1 m = I.d (Ψ m)) → η β = 0 := fun Ψ hΨ => by
+      refine Submodule.span_induction (p := fun Ψ _ => ∀ β : W, (∀ m, β.1 m = I.d (Ψ m)) → η β = 0) ?_ ?_ ?_ ?_ hΨ
+      · rintro Ψ ⟨h, hh⟩ β hβ
+        exact h2 h Ψ hh β hβ
+      · intro β hβ
+        have : β = 0 := Subtype.ext (LinearMap.ext fun m => (hβ m).trans (map_zero _))
+        rw [this, map_zero]
+      · intro a b ha hb k1 k2 β hβ
+        have m1 : dS ∘ₗ a ∈ W := hZW ⟨a, ha, fun _ => rfl⟩
+        have m2 : dS ∘ₗ b ∈ W := hZW ⟨b, hb, fun _ => rfl⟩
+        have : β = ⟨_, m1⟩ + ⟨_, m2⟩ := Subtype.ext (LinearMap.ext fun m => (hβ m).trans (map_add I.d _ _))
+        rw [this, map_add, k1 _ fun _ => rfl, k2 _ fun _ => rfl, add_zero]
+      · intro r a ha k1 β hβ
+        have m1 : dS ∘ₗ a ∈ W := hZW ⟨a, ha, fun _ => rfl⟩
+        have : β = algebraMap R T r • ⟨_, m1⟩ := Subtype.ext (LinearMap.ext fun m => (hβ m).trans (by
+          change I.d (r • a m) = algebraMap R T r • I.d (a m)
+          rw [map_smul, algebraMap_smul]))
+        rw [this, map_smul, k1 _ fun _ => rfl, smul_zero]
+    rintro β ⟨Ψ, h1, h2⟩
+    exact this Ψ h1 β h2
+  refine ⟨fun j => η ⟨Φ j, hΦW j⟩, fun j => h1 (g j) ⟨Φ j, hΦW j⟩ (hΦ j), fun j => by rw [← h3, hθΦ], fun c hc => ?_⟩
+  have : ∑ j, c j • η ⟨Φ j, hΦW j⟩ = η ⟨∑ j, c j • Φ j, hZW hc⟩ := by
+    simp only [← map_smul, ← map_sum]
+    exact congrArg η (Subtype.ext (by rw [AddSubmonoidClass.coe_finset_sum]; rfl))
+  rw [this, hηZ _ hc]
+
 end Graded
+
+section Main
+
+variable {R S T A B : Type u} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Algebra R T] [Ring A] [Algebra R A]
+  [Ring B] [Algebra R B] {𝒮 : ℤ → Submodule R S} {𝒯 : ℤ → Submodule R T} {𝒜 : Unit → Submodule R A}
+  {ℬ : Unit → Submodule R B} {s : S} {t : T} {πS : S →ₐ[R] A} {πT : T →ₐ[R] B}
+  {hS : IsPointOne 𝒮 s πS} {hT : IsPointOne 𝒯 t πT} {I : BiCpx 𝒮 𝒯} {Y : BiCpx 𝒜 ℬ} {δ : I.X →ₗ[R] Y.X}
+
+/-- The map `kap` for the action of `T`. -/
+abbrev kapR (s : S) (t : T) (δ : I.X →ₗ[R] Y.X) (e : ℤ) : I.X →ₗ[R] Y.X := IsDehom.kap (X := I.swap) (Y := Y.swap) t s δ e
+
+/-- Elements `y j` of `Y` lift to elements `x j` of `I`, with the same relations. -/
+theorem IsDehom.exists_lift_relations (h : IsDehom hS hT I Y δ) [IsNoetherianRing T] {J : Type u} [Fintype J] {g : J → ℤ}
+    {p : ℤ} {y : J → Y.X} (hy : ∀ j, y j ∈ Y.gr (p, ())) (hyd : ∀ j, Y.d (y j) = 0) (K : Submodule T (J → T))
+    (hK : ∀ c ∈ K, ∀ e : ℤ, ∑ j, πT (proj hT.graded.internal (e - g j) (c j)) • y j = 0) :
+    ∃ G : ℤ, ∃ x : J → I.X, (∀ j, x j ∈ I.gr (p, g j + G)) ∧ (∀ j, I.d (x j) = 0) ∧
+      (∀ j, kapR s t δ G (x j) = y j) ∧ ∀ c ∈ K, ∑ j, c j • x j = 0 := by
+  classical
+  have h' := h.swap
+  choose N₀ hN₀ using fun j => h'.kap_surj (hy j)
+  obtain ⟨N, hN⟩ : ∃ N : ℤ, ∀ j, N₀ j ≤ N ∧ N₀ j ≤ g j + N := by
+    refine ⟨∑ j, (|N₀ j| + |g j|), fun j => ?_⟩
+    have h1 : |N₀ j| + |g j| ≤ ∑ j, (|N₀ j| + |g j|) :=
+      Finset.single_le_sum (f := fun j => |N₀ j| + |g j|) (fun i _ => by positivity) (Finset.mem_univ j)
+    have := le_abs_self (N₀ j); have := neg_abs_le (g j); have := abs_nonneg (g j)
+    constructor <;> omega
+  choose x x1 x2 using fun j => hN₀ j N (g j) (hN j).1 (hN j).2
+  have x1 : ∀ j, x j ∈ I.gr (p, g j + 2 * N) := x1
+  -- the submodule generated by the `d (x j)` and by the relations
+  let L : (J → T) →ₗ[T] I.X := Fintype.linearCombination T x
+  have hL : ∀ c, L c = ∑ j, c j • x j := fun c => Fintype.linearCombination_apply T x c
+  let D : (J → T) →ₗ[T] I.X := Fintype.linearCombination T fun j => I.d (x j)
+  have hD : ∀ c, D c = ∑ j, c j • I.d (x j) := fun c => Fintype.linearCombination_apply T _ c
+  have hker : ∀ {i : ℤ × ℤ} {z : I.X}, z ∈ I.gr i → kapR s t δ (2 * N) z = 0 → ∃ k : ℕ, t ^ k • s ^ k • z = 0 := fun hz h0 =>
+    h'.kap_zero (X := I.swap) hz h0
+  have mono : ∀ {k l : ℕ} (_ : k ≤ l) {z : I.X}, t ^ k • s ^ k • z = 0 → t ^ l • s ^ l • z = 0 := fun hkl z hz =>
+    st_mono (X := I.swap) (s := t) (t := s) hkl hz
+  have sum0 : ∀ {ι : Type} (σ : Finset ι) (z : ι → I.X), (∀ i ∈ σ, ∃ k : ℕ, t ^ k • s ^ k • z i = 0) →
+      ∃ k : ℕ, t ^ k • s ^ k • ∑ i ∈ σ, z i = 0 := fun σ z hz => by
+    choose! k hk using hz
+    refine ⟨∑ i ∈ σ, k i, ?_⟩
+    rw [Finset.smul_sum, Finset.smul_sum]
+    exact Finset.sum_eq_zero fun i hi => mono (Finset.single_le_sum (fun _ _ => Nat.zero_le _) hi) (hk i hi)
+  have hKt : ∀ z ∈ K.map L, ∃ k : ℕ, t ^ k • s ^ k • z = 0 := by
+    rintro _ ⟨c, hc, rfl⟩
+    -- the homogeneous components of `∑ c j x j`
+    have h1 : ∀ i, proj I.internal i (L c) =
+        if i.1 = p then ∑ j, proj hT.graded.internal (i.2 - 2 * N - g j) (c j) • x j else 0 := fun i => by
+      rw [hL, map_sum]
+      split_ifs with hi
+      · refine Finset.sum_congr rfl fun j _ => ?_
+        refine induction hT.graded.internal (p := fun b => proj I.internal i (b • x j) =
+          proj hT.graded.internal (i.2 - 2 * N - g j) b • x j) (by simp only [zero_smul, map_zero])
+          (fun a b ha hb => by simp only [add_smul, map_add, ha, hb]) (fun k b hb => ?_) (c j)
+        have h3 := I.right_mem hb (x1 j)
+        beta_reduce
+        by_cases hk : k = i.2 - 2 * N - g j
+        · subst hk
+          rw [proj_same _ hb]
+          have : i = (p, i.2 - 2 * N - g j + (g j + 2 * N)) := Prod.ext hi (by ring)
+          rw [this] 
+          simpa using proj_same I.internal h3
+        · rw [proj_ne _ hk hb, zero_smul]
+          exact proj_ne _ (fun e' => hk (by rw [← e']; ring)) h3
+      · refine Finset.sum_eq_zero fun j _ => ?_
+        refine induction hT.graded.internal (p := fun b => proj I.internal i (b • x j) = 0)
+          (by simp only [zero_smul, map_zero]) (fun a b ha hb => by simp only [add_smul, map_add, ha, hb, add_zero])
+          (fun k b hb => proj_ne _ (fun e' => hi (by rw [← e'])) (I.right_mem hb (x1 j))) (c j)
+    obtain ⟨σ, hσ⟩ := exists_sum I.internal (L c)
+    rw [hσ]
+    refine sum0 σ _ fun i _ => hker (proj_mem _ _ _) ?_
+    rw [h1]
+    split_ifs with hi
+    · rw [map_sum, ← hK c hc (i.2 - 2 * N)]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      exact (h'.kap_left (2 * N) _ (x j)).trans (congrArg _ (x2 j))
+    · exact map_zero _
+  have hDt : ∀ z ∈ LinearMap.range D, ∃ k : ℕ, t ^ k • s ^ k • z = 0 := by
+    rintro _ ⟨c, rfl⟩
+    have h1 : ∀ j, ∃ k : ℕ, t ^ k • s ^ k • I.d (x j) = 0 := fun j =>
+      hker (i := (p + 1, g j + 2 * N)) (I.d_mem (x1 j)) ((h'.kap_d _ _).trans ((congrArg Y.d (x2 j)).trans (hyd j)))
+    choose k hk using h1
+    refine ⟨∑ j, k j, ?_⟩
+    rw [hD, Finset.smul_sum, Finset.smul_sum]
+    refine Finset.sum_eq_zero fun j _ => ?_
+    rw [smul_comm (s ^ _) (c j), smul_smul, hT.pow_central, mul_smul,
+      mono (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ j)) (hk j), smul_zero]
+  obtain ⟨k, hk⟩ := exists_uniform (X := I.swap) (s := t) (t := s) hT.central (K := K.map L ⊔ LinearMap.range D)
+    (((IsNoetherian.noetherian K).map L).sup (Module.Finite.iff_fg.1 inferInstance)) fun z hz => by
+      obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 hz
+      obtain ⟨k, hk⟩ := hKt a ha
+      obtain ⟨l, hl⟩ := hDt b hb
+      refine ⟨max k l, ?_⟩
+      change t ^ _ • s ^ _ • ((a : I.X) + b) = 0
+      rw [smul_add, smul_add, mono (le_max_left _ _) hk, mono (le_max_right _ _) hl, add_zero]
+  have hk : ∀ z ∈ K.map L ⊔ LinearMap.range D, t ^ k • s ^ k • (z : I.X) = 0 := hk
+  refine ⟨2 * N + 2 * k, fun j => t ^ k • s ^ k • x j, fun j => ?_, fun j => ?_, fun j => ?_, fun c hc => ?_⟩
+  · have := I.right_mem (hT.pow_mem k) (I.left_mem (hS.pow_mem k) (x1 j))
+    rwa [show (k : ℤ) + (k + (g j + 2 * N)) = g j + (2 * N + 2 * k) by ring] at this
+  · rw [I.d_right, I.d_left]
+    refine hk _ (Submodule.mem_sup_right ⟨Pi.single j 1, ?_⟩)
+    rw [hD]; simp [Pi.single_apply]
+  · exact (h'.kap_st (2 * N) k (x j)).trans (x2 j)
+  · rw [← hk _ (Submodule.mem_sup_left (Submodule.mem_map_of_mem hc)), hL, Finset.smul_sum, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [smul_comm (s ^ k) (c j), smul_smul, smul_smul, hT.pow_central]
+
+end Main
 
 end MathlibExt.DGBimodule
