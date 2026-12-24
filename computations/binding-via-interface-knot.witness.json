@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:35:35.030442+00:00",
-  "commitSha": "39ed9842a6bec8e321c58daf461fc565fd39293c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:54:20.570539+00:00",
+  "commitSha": "6e299153eb5a7559aa06481a2af37c5446182689",
   "assertions": [
     {
       "name": "data_loaded",
@@ -23,6 +23,15 @@
       "source": "QOU.Mass.AtomTraceFactorisation.tr_atomWord"
     },
     {
+      "name": "unified_with_block_multiplicative_D",
+      "computed": "2.42174692377158902707985486832474116989483423751167798354976",
+      "expected": "2.42174692377158902707985486832474116989483423751167798354976",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "MeV",
+      "source": "binding_block_multiplicative.predict_binding (canonical FCC + N21 - N47)"
+    },
+    {
       "name": "interleaved_T1_atom_is_word_trace_T",
       "computed": "0.0291440423609720653572542187918698440658388035647367465940865",
       "expected": "0.0291440423609720653572542187918698440658388035647367465940865",
@@ -32,6 +41,15 @@
       "source": "QOU.Mass.AtomTraceFactorisation.tr_atomWord"
     },
     {
+      "name": "unified_with_block_multiplicative_T",
+      "computed": "7.71465159879831255875976513212444780804346424861010619105720",
+      "expected": "7.71465159879831255875976513212444780804346424861010619105720",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "MeV",
+      "source": "binding_block_multiplicative.predict_binding (canonical FCC + N21 - N47)"
+    },
+    {
       "name": "interleaved_T1_atom_is_word_trace_3He",
       "computed": "0.0585962536544363802189567154521302568308771072841734686810084",
       "expected": "0.0585962536544363802189567154521302568308771072841734686810084",
@@ -39,14 +57,23 @@
       "tolerance": "1e-40",
       "unit": "convention-D trace",
       "source": "QOU.Mass.AtomTraceFactorisation.tr_atomWord"
+    },
+    {
+      "name": "unified_with_block_multiplicative_3He",
+      "computed": "5.98077688304081484658260463045623949057295729688656656815666",
+      "expected": "5.98077688304081484658260463045623949057295729688656656815666",
+      "passed": true,
+      "tolerance": "1e-50",
+      "unit": "MeV",
+      "source": "binding_block_multiplicative.predict_binding (canonical FCC + N21 - N47)"
     }
   ],
   "allPassed": true,
-  "durationMs": 1541,
+  "durationMs": 107134,
   "computation": "binding-via-interface-knot",
   "scriptFile": "binding_via_interface_knot.py",
-  "scriptHash": "dbb0208b29cc",
-  "scriptCommitSha": "ee69a8353cc2466c7c0e159720845a44a43efe79",
+  "scriptHash": "5a0a963b8ca2",
+  "scriptCommitSha": "6e299153eb5a7559aa06481a2af37c5446182689",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -54,13 +81,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -68,12 +95,14 @@
     ],
     "reproduce": "python3 -u computations/binding_via_interface_knot.py"
   },
-  "description": "Categorical binding energy via interface-knot Δ_I^K + Hecke-product constituent vacuum (both in same H_{3A}(q)). Li_2^q tower T1 + T2 + T3 on the convention-D Markov trace of the interleaved atom word, one factor per nucleon block and one per bond. The per-generator tables are kept as sample arguments.",
+  "description": "Categorical binding energy via interface-knot Δ_I^K + Hecke-product constituent vacuum (both in same H_{3A}(q)). Unified canonical -Li_2^q(-|V|) tower (ident:mass-endomorphism-tower) on the convention-D Markov trace of the interleaved atom word, N21 energy unit U = m_e / f, 3D FCC contact graph with adjacent-only T3, and N47 FCC diffuse-surface Coulomb subtraction (derived alpha_EM). The per-generator tables are kept as sample arguments.",
   "parameters": {
-    "Q_beta_CAL3_MeV": "0.78233355931",
     "m_e_CAL1_MeV": "0.51099895069",
-    "MeV_scale_factor": "E_0=Q_beta_CAL3",
-    "MeV_scale_note": "B_MeV_* fields use Q_beta as the dimensionful scale; pentagon-reduction-li2q.witness.json uses m_e. Same B_dim_* values, different MeV multipliers by ~m_e/E_0 ≈ 0.654×.",
+    "f_N21": "0.113544918148185595554565771953799465666118182197320743208480",
+    "U_N21_MeV": "4.50041233922159085333376241058496979800089090706835226057868",
+    "Q_beta_comparison_only_MeV": "0.78233355931",
+    "MeV_scale_factor": "U_N21=m_e/f_N21",
+    "MeV_scale_note": "Primary B_MeV_* fields use corpus N21 U = m_e / f (~4.5004 MeV) minus N47 FCC Coulomb E_C^{N47}(Z, A), unified identically with binding-block-multiplicative.witness.json. Superseded per-generator and pre-recovery 1D-chain Q_beta values are kept for comparison.",
     "q0_50dps": "1.1099785827513808075916690956107688798744991218736",
     "z_markov_50dps": "0.61268803714646525159582986394589924802630839154506"
   },
@@ -158,12 +187,27 @@
           "B_dim_with_t3": "2.30620565625665541718134364069275384582827252816137375382723",
           "B_MeV_with_t3": "1.80422207956012360339967349815139587033252344198517973889087"
         },
-        "B_dim_first_order": "0.514805933791435306383993619183545560985529416895596492296096",
-        "B_MeV_first_order": "0.402749958536961786436990093708191894911359900124640854483556",
-        "ratio_pred_over_AME": "0.181046515287772414431627206107955742072930848326581989101316",
-        "B_dim_with_t3": "0.685163352905014148422601924408908986258745922894313603818987",
-        "B_MeV_with_t3": "0.536026284586953347081362785574077335093648578474859178635061",
-        "ratio_with_t3_over_AME": "0.240957668325156314557581062579336742189847431141792578991383",
+        "pre_recovery_chain_1d_Q_beta": {
+          "B_dim_first_order": "0.514805933791435306383993619183545560985529416895596492296096",
+          "B_MeV_first_order": "0.402749958536961786436990093708191894911359900124640854483556",
+          "B_dim_with_t3": "0.685163352905014148422601924408908986258745922894313603818987",
+          "B_MeV_with_t3": "0.536026284586953347081362785574077335093648578474859178635061"
+        },
+        "n_fcc_edges": {
+          "p-p": 0,
+          "p-n": 1,
+          "n-n": 0
+        },
+        "B_dim_first_order": "0.367759255811026837274498890163627869981820907153846713307530",
+        "B_MeV_first_order": "1.65506829271489471804685479474616787865753504114402413872173",
+        "ratio_pred_over_AME": "0.743995972210175052577376566607084059201086054954904978202820",
+        "B_dim_with_t3": "0.538116674924605679313107195388991295255037413152563824830422",
+        "B_MeV_strong_with_t3": "2.42174692377158902707985486832474116989483423751167798354976",
+        "E_C_N47_MeV": "0.0",
+        "B_MeV_with_t3": "2.42174692377158902707985486832474116989483423751167798354976",
+        "ratio_with_t3_over_AME": "1.08863783139903367545540108823227700299268874871499799985712",
+        "T2_fcc_diff": "0.367759255811026837274498890163627869981820907153846713307530",
+        "T3_fcc_adj_diff": "0.170357419113578842038608305225363425273216505998717111522891",
         "T3_atom_contribution": "0.302224233538989242425802077810761066659160852063151713149027",
         "T3_free_contribution": "0.472581652652568084464410383036124491932377358061868824671918",
         "T3_imag_residue_atom": "0.0",
@@ -172,7 +216,7 @@
         "B_pred_sign": "+",
         "canonical_status": "canonical-with-empirical-assignment",
         "T3_deferred": false,
-        "T3_method": "direct Li_2^q (all pair products inside the radius)"
+        "T3_method": "direct canonical -Li_2^q(-|V|) on 3D FCC adjacent pairs (all products < q_0)"
       },
       "T": {
         "Z": 1,
@@ -263,12 +307,27 @@
           "B_dim_with_t3": "5.27305429077235212181071892237590718850694987336825798481226",
           "B_MeV_with_t3": "4.12528733173480192439681041665231107257485721910394304763251"
         },
-        "B_dim_first_order": "0.934709332763966548910172203274960402933669406909872151091539",
-        "B_MeV_first_order": "0.731254479221509150322672221253124610626409352946656988340490",
-        "ratio_pred_over_AME": "0.0862145779005523794974786379862704801403279829980655498820509",
-        "B_dim_with_t3": "1.71668409059201512043675981738057599326116039677976151846049",
-        "B_MeV_with_t3": "1.34301957480370167423662862969493161766594218759352269091016",
-        "ratio_with_t3_over_AME": "0.158341410608722439503631156534382613162285388040038345994468",
+        "pre_recovery_chain_1d_Q_beta": {
+          "B_dim_first_order": "0.934709332763966548910172203274960402933669406909872151091539",
+          "B_MeV_first_order": "0.731254479221509150322672221253124610626409352946656988340490",
+          "B_dim_with_t3": "1.71668409059201512043675981738057599326116039677976151846049",
+          "B_MeV_with_t3": "1.34301957480370167423662862969493161766594218759352269091016"
+        },
+        "n_fcc_edges": {
+          "p-p": 0,
+          "p-n": 2,
+          "n-n": 1
+        },
+        "B_dim_first_order": "1.18954057413866065407142670797540226077444034316013625054769",
+        "B_MeV_first_order": "5.35342307785836401541537882803302377346785011326094688837598",
+        "ratio_pred_over_AME": "0.631166200133217538923580694857184115490519580423418672612763",
+        "B_dim_with_t3": "1.71420994728955641896497974271469888192966812846641679963452",
+        "B_MeV_strong_with_t3": "7.71465159879831255875976513212444780804346424861010619105720",
+        "E_C_N47_MeV": "0.0",
+        "B_MeV_with_t3": "7.71465159879831255875976513212444780804346424861010619105720",
+        "ratio_with_t3_over_AME": "0.909553992678851745902567799509784001653265878825301908463351",
+        "T2_fcc_diff": "1.18954057413866065407142670797540226077444034316013625054769",
+        "T3_fcc_adj_diff": "0.524669373150895764893553034739296621155227785306280549086831",
         "T3_atom_contribution": "0.874154078896326247213153377872846225236598896331179247010458",
         "T3_free_contribution": "1.65612883672437481873974099197846181556408988620106861437941",
         "T3_imag_residue_atom": "0.0",
@@ -277,7 +336,7 @@
         "B_pred_sign": "+",
         "canonical_status": "canonical-with-empirical-assignment",
         "T3_deferred": false,
-        "T3_method": "direct Li_2^q (all pair products inside the radius)"
+        "T3_method": "direct canonical -Li_2^q(-|V|) on 3D FCC adjacent pairs (all products < q_0)"
       },
       "3He": {
         "Z": 2,
@@ -368,12 +427,27 @@
           "B_dim_with_t3": "5.15957808717996020943543093760524011079000184667026414555641",
           "B_MeV_with_t3": "4.03651108948137975115179373104039802358152088066702062093102"
         },
-        "B_dim_first_order": "0.782081613960846908033865925133208596072684627625947627056142",
-        "B_MeV_first_order": "0.611848692720898748544142563228789066846231452197729562386480",
-        "ratio_pred_over_AME": "0.0792751253009486024031991789373821422928364747595999605747744",
-        "B_dim_with_t3": "1.45457687467982205922160109702597742669780150858385024977434",
-        "B_MeV_with_t3": "1.13796430365828100822828879427333357576020567396229108348999",
-        "ratio_with_t3_over_AME": "0.147442110825377261420037175218612793816994707921865736200799",
+        "pre_recovery_chain_1d_Q_beta": {
+          "B_dim_first_order": "0.782081613960846908033865925133208596072684627625947627056142",
+          "B_MeV_first_order": "0.611848692720898748544142563228789066846231452197729562386480",
+          "B_dim_with_t3": "1.45457687467982205922160109702597742669780150858385024977434",
+          "B_MeV_with_t3": "1.13796430365828100822828879427333357576020567396229108348999"
+        },
+        "n_fcc_edges": {
+          "p-p": 1,
+          "p-n": 2,
+          "n-n": 0
+        },
+        "B_dim_first_order": "1.02025848042682134626384249360309982296469006847455423680189",
+        "B_MeV_first_order": "3.78024635001562730430751408600517882950287657553607148491649",
+        "ratio_pred_over_AME": "0.489793484289823328428036206212637745958954852490485433798700",
+        "B_dim_with_t3": "1.50922046149849355235181262897267842730498476567399153174455",
+        "B_MeV_strong_with_t3": "6.79211438753352426284826592825920701257668355876221530942898",
+        "E_C_N47_MeV": "0.811337504492709416265661297802967522003726261875648741272320",
+        "B_MeV_with_t3": "5.98077688304081484658260463045623949057295729688656656815666",
+        "ratio_with_t3_over_AME": "0.774908637446996052954871279499218785028862387184857228537960",
+        "T2_fcc_diff": "1.02025848042682134626384249360309982296469006847455423680189",
+        "T3_fcc_adj_diff": "0.488961981071672206087970135369578604340294697199437294942665",
         "T3_atom_contribution": "1.13164235688110679681010910413427821979988496345442434661910",
         "T3_free_contribution": "1.80413761760008194799784427602704705042500184441232696933730",
         "T3_imag_residue_atom": "0.0",
@@ -382,7 +456,7 @@
         "B_pred_sign": "+",
         "canonical_status": "canonical-with-empirical-assignment",
         "T3_deferred": false,
-        "T3_method": "direct Li_2^q (all pair products inside the radius)"
+        "T3_method": "direct canonical -Li_2^q(-|V|) on 3D FCC adjacent pairs (all products < q_0)"
       }
     },
     "atoms_computed": [
@@ -395,7 +469,8 @@
       "4He"
     ],
     "deferral_note": "4He H_12 character sum requires > 12 GB RAM. Run with INCLUDE_4HE=1 on a larger host, or cherry-pick the geck_pfeiffer Rust kernel from PR #761 for a faster path.",
-    "max_over_min_abs_first_order": "2.28377457115928418955220919515446978426848681444942111112110",
+    "max_over_min_abs_first_order": "1.51899932537676146834313948430535600133388028371870496261398",
+    "max_over_min_abs_with_t3": "1.40485959091338271322084111235077380348130781928586188654729",
     "all_signs_correct_first_order": true,
     "compared_to_tensor_product_baseline": {
       "tensor_product_max_over_min": "3.96",
@@ -405,10 +480,11 @@
         "Wrong Hecke algebra (independent H_3 instead of common H_{3A})",
         "No interface knot in baseline (tensor → no inter-block crossing)"
       ],
-      "this_first_order_max_over_min": "2.28377457115928418955220919515446978426848681444942111112110",
+      "this_first_order_max_over_min": "1.51899932537676146834313948430535600133388028371870496261398",
+      "this_with_t3_max_over_min": "1.40485959091338271322084111235077380348130781928586188654729",
       "this_first_order_sign_correct": true
     },
-    "verdict": "PARTIAL — max/min^(1) = 2.284, signs correct. Tower terms beyond T3 are not computed."
+    "verdict": "STRONG — max/min(T2+T3_adj) = 1.405 < 1.5×, signs correct. Major improvement over tensor-product 3.96× variance + sign-wrong; unified identically with binding_block_multiplicative."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
