@@ -1,15 +1,14 @@
 ---
 # qou-wbd3
-$schema: bean/1.0.0
 title: Drain the strangler debt admitted to land Weil's bound (22 pre-transcription files, 11 base-ring files, 4 per-theorem units)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T04:05:00Z
-updated_at: 2026-12-23T04:05:00Z
+updated_at: 2026-12-24T04:17:07Z
 parent: qou-stm0
 ---
 
@@ -28,3 +27,8 @@ Routes: the per-theorem units go if the lower-bound criterion is proved by a fin
 ## Done when
 
 Every entry above is gone from its baseline or exceptions file (or the owner rules it permanent and the ruling is in docs/coordination/owner-rulings.md), and the three ratchet checks show no entry for these files.
+
+
+
+## 2026-12-24 04:17Z claimed
+Claimed by 'Derive electric charge from braid writhe'. Base-ring entries first, one PR per batch.
