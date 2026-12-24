@@ -39,38 +39,42 @@ namespace Sec
 
 open Set Filter Topology Finset
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 variable {m : ℕ}
 
 /-- **The moving half-plane.** -/
-def Bs (B₀ B₁ : Fin (m + 1) → ℝ × ℝ) (s : ℝ) : Fin (m + 1) → ℝ × ℝ :=
+def Bs (B₀ B₁ : Fin (m + 1) → 𝕜 × 𝕜) (s : 𝕜) : Fin (m + 1) → 𝕜 × 𝕜 :=
   fun q => (1 - s) • B₀ q + s • B₁ q
 
 /-- **A move of one vertex** `p` of the half-plane shared by the sectors `A → B` and `B → C`. -/
-structure Move (A C B₀ B₁ : Fin (m + 1) → ℝ × ℝ) (p : Fin (m + 1)) : Prop where
+structure Move (A C B₀ B₁ : Fin (m + 1) → 𝕜 × 𝕜) (p : Fin (m + 1)) : Prop where
   fix : ∀ q, q ≠ p → B₁ q = B₀ q
   ga0 : Gen A B₀
   gb0 : Gen B₀ C
   ga1 : Gen A B₁
   gb1 : Gen B₁ C
-  cola : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, ∀ q r,
+  cola : ∀ s ∈ Icc (0 : 𝕜) 1, ∀ t ∈ Icc (0 : 𝕜) 1, ∀ q r,
     pt A (Bs B₀ B₁ s) q t = pt A (Bs B₀ B₁ s) r t → q = r
-  colb : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, ∀ q r,
+  colb : ∀ s ∈ Icc (0 : 𝕜) 1, ∀ t ∈ Icc (0 : 𝕜) 1, ∀ q r,
     pt (Bs B₀ B₁ s) C q t = pt (Bs B₀ B₁ s) C r t → q = r
 
-variable {A C B₀ B₁ : Fin (m + 1) → ℝ × ℝ} {p : Fin (m + 1)}
+variable {A C B₀ B₁ : Fin (m + 1) → 𝕜 × 𝕜} {p : Fin (m + 1)}
 
 lemma Bs_zero : Bs B₀ B₁ 0 = B₀ := by funext q; simp [Bs]
 
 lemma Bs_one : Bs B₀ B₁ 1 = B₁ := by funext q; simp [Bs]
 
-lemma Bs_fix (h : Move A C B₀ B₁ p) (s : ℝ) {q : Fin (m + 1)} (hq : q ≠ p) :
+lemma Bs_fix (h : Move A C B₀ B₁ p) (s : 𝕜) {q : Fin (m + 1)} (hq : q ≠ p) :
     Bs B₀ B₁ s q = B₀ q := by
   simp only [Bs, h.fix q hq, ← add_smul, sub_add_cancel, one_smul]
 
-lemma dd_Bs (s : ℝ) (x : Pr m) : dd (Bs B₀ B₁ s) x = (1 - s) * dd B₀ x + s * dd B₁ x := by
+lemma dd_Bs (s : 𝕜) (x : Pr m) : dd (Bs B₀ B₁ s) x = (1 - s) * dd B₀ x + s * dd B₁ x := by
   simp only [dd, Bs, Prod.fst_add, Prod.smul_fst, smul_eq_mul]; ring
 
-lemma cont_Bs (q : Fin (m + 1)) (z : ℝ) : ContinuousAt (fun s => Bs B₀ B₁ s q) z := by
+variable [TopologicalSpace 𝕜] [OrderTopology 𝕜]
+
+lemma cont_Bs (q : Fin (m + 1)) (z : 𝕜) : ContinuousAt (fun s => Bs B₀ B₁ s q) z := by
   unfold Bs; fun_prop
 
 /-- **The first sector moves one strand.** -/
@@ -95,11 +99,11 @@ lemma Move.mvb (h : Move A C B₀ B₁ p) : Mv (Bs B₀ B₁) (fun _ => C) p whe
   gen0 := by rw [Bs_zero]; exact h.gb0
   col := h.colb
 
-lemma dd_swap (D : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : dd D x.swap = - dd D x := by
+lemma dd_swap (D : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : dd D x.swap = - dd D x := by
   simp only [dd, Prod.fst_swap, Prod.snd_swap]; ring
 
 /-- The moving difference at the tie changes sign at `z`. -/
-lemma tie_flip {z : ℝ} {x : Pr m} (hz : dd (Bs B₀ B₁ z) x = 0) (s : ℝ) :
+lemma tie_flip {z : 𝕜} {x : Pr m} (hz : dd (Bs B₀ B₁ z) x = 0) (s : 𝕜) :
     dd (Bs B₀ B₁ s) x * z = dd B₀ x * (z - s) := by
   have e1 := dd_Bs (B₀ := B₀) (B₁ := B₁) s x
   have e2 := dd_Bs (B₀ := B₀) (B₁ := B₁) z x
@@ -109,7 +113,7 @@ lemma tie_flip {z : ℝ} {x : Pr m} (hz : dd (Bs B₀ B₁ z) x = 0) (s : ℝ) :
 /-- **The tie, on the two sides of a wall**: the swaps met at the shared half-plane read the same
 letter (passing through), or a pair of letters that cancel on one side and nothing on the
 other. -/
-theorem tie_cross (h : Move A C B₀ B₁ p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+theorem tie_cross (h : Move A C B₀ B₁ p) {z : 𝕜} (hz0 : 0 < z) (hz1 : z < 1) :
     ∀ᶠ x in 𝓝[<] z, ∀ᶠ y in 𝓝[>] z, ∀ la lb la' lb' : List (Pr m),
       IsEv A (Bs B₀ B₁ x) la → IsEv (Bs B₀ B₁ x) C lb →
       IsEv A (Bs B₀ B₁ y) la' → IsEv (Bs B₀ B₁ y) C lb' →
@@ -159,7 +163,7 @@ theorem tie_cross (h : Move A C B₀ B₁ p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 
     filter_upwards [nhdsWithin_le_nhds ra, nhdsWithin_le_nhds rb] with x hax hbx
     filter_upwards [nhdsWithin_le_nhds ra, nhdsWithin_le_nhds rb] with y hay hby
     intro la lb la' lb' hla hlb hla' hlb'
-    have e1 : ∀ (s : ℝ) (l : List (Pr m)), IsEv A (Bs B₀ B₁ s) l →
+    have e1 : ∀ (s : 𝕜) (l : List (Pr m)), IsEv A (Bs B₀ B₁ s) l →
         (∀ g, SW A (Bs B₀ B₁ s) g → Rel (fun _ => A) (Bs B₀ B₁) z g) →
         l.filter (fun g => mt A Bz g = 1) = [] := by
       intro s l hl hs
@@ -167,7 +171,7 @@ theorem tie_cross (h : Move A C B₀ B₁ p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 
       intro g hg hm
       have hsw := (hl.2 g).1 hg
       exact noT g hsw.ne (memA s hs g hsw (by simpa using hm)).2
-    have e2 : ∀ (s : ℝ) (l : List (Pr m)), IsEv (Bs B₀ B₁ s) C l →
+    have e2 : ∀ (s : 𝕜) (l : List (Pr m)), IsEv (Bs B₀ B₁ s) C l →
         (∀ g, SW (Bs B₀ B₁ s) C g → Rel (Bs B₀ B₁) (fun _ => C) z g) →
         l.filter (fun g => mt Bz C g = 0) = [] := by
       intro s l hl hs
@@ -189,7 +193,7 @@ theorem tie_cross (h : Move A C B₀ B₁ p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 
     intro g hg hd
     obtain ⟨r, hr, hr', hg'⟩ := tied g hg hd
     rw [uniq r hr hr'] at hg'; exact hg'
-  have hsw : ∀ D : Fin (m + 1) → ℝ × ℝ, dd D ((q, p) : Pr m) = - dd D (p, q) := fun D =>
+  have hsw : ∀ D : Fin (m + 1) → 𝕜 × 𝕜, dd D ((q, p) : Pr m) = - dd D (p, q) := fun D =>
     dd_swap D (p, q)
   obtain ⟨e, he, hAe⟩ : ∃ e : Pr m, (e = (p, q) ∨ e = (q, p)) ∧ 0 < dd A e := by
     rcases lt_or_gt_of_ne (h.ga0.startA p q hpq) with o | o
@@ -199,7 +203,7 @@ theorem tie_cross (h : Move A C B₀ B₁ p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 
     rcases lt_or_gt_of_ne (h.gb0.startB p q hpq) with o | o
     · exact ⟨(p, q), Or.inl rfl, o⟩
     · exact ⟨(q, p), Or.inr rfl, by rw [hsw]; simp only [dd]; linarith⟩
-  have hz01 : z ∈ Icc (0 : ℝ) 1 := ⟨hz0.le, hz1.le⟩
+  have hz01 : z ∈ Icc (0 : 𝕜) 1 := ⟨hz0.le, hz1.le⟩
   have hBe : dd Bz e = 0 := by rcases he with rfl | rfl <;> simp [hDz, hsw]
   have hBf : dd Bz f = 0 := by rcases hf with rfl | rfl <;> simp [hDz, hsw]
   have he12 : e.1 ≠ e.2 := by rcases he with rfl | rfl <;> simp [hpq, hqp]

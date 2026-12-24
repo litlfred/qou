@@ -47,7 +47,7 @@ closure):
 |---|---|
 | bond-count multiplicity $M_n = n-1$ | proved ([linear-chain bond count](#prop:linear-chain-bond-count)) |
 | $\bar\mu$ sign-rep obstruction (coupling through $\lvert\bar\mu\rvert$ only) | proved |
-| Milnor-indeterminacy gate (Hopf spectator $\Rightarrow$ inactive; $\alpha$-only activation) | proved (+ literature `milnor1954`) |
+| Milnor-indeterminacy gate (Hopf spectator $\Rightarrow$ inactive; $\alpha$-only activation) | proved |
 | W-plane annihilation on $\mathrm{Vol}=0$ bond channels | proved |
 | $\mathrm{Cal}_\pi$ bond-channel class selection | conditional (on an open binding-volume ledger hypothesis) |
 | $\alpha\cdot\alpha$ activation applied to specific isotopes ($^8\mathrm{Be}\approx 0$, $k\ge 3$) | conditional on the Brunnian arrangement model |

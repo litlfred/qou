@@ -28,8 +28,8 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.AlphaClusterActivationGate.alpha_cluster_activation_gate",
     validation: "not_checked",
   },
-  cites: ["milnor1954", "ame2020"],
-  uses: [],
+  cites: ["ame2020"],
+  uses: ["prop:milnor-triple-number"],
   proofs: ["prf:alpha-cluster-activation-gate"],
   tags: [
     "binding",

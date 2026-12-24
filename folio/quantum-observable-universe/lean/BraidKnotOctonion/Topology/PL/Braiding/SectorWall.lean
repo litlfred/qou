@@ -33,15 +33,18 @@ namespace Sec
 
 open Set Filter Topology Finset
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜]
+  [OrderTopology 𝕜]
+
 variable {m : ℕ}
 
 section mid
 
-variable {A B : ℝ → Fin (m + 1) → ℝ × ℝ} {p : Fin (m + 1)}
+variable {A B : 𝕜 → Fin (m + 1) → 𝕜 × 𝕜} {p : Fin (m + 1)}
 
 /-- **The letters met inside a sector cross a wall**, for any finite set of meeting points
 strictly inside the sector. -/
-lemma mid_cross (h : Mv A B p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) (vs : List ℝ)
+lemma mid_cross (h : Mv A B p) {z : 𝕜} (hz0 : 0 < z) (hz1 : z < 1) (vs : List 𝕜)
     (hvs : ∀ v ∈ vs, 0 < v ∧ v < 1) :
     ∀ᶠ x in 𝓝[<] z, ∀ᶠ y in 𝓝[>] z, ∀ l l' : List (Pr m),
       IsEv (A x) (B x) l → IsEv (A y) (B y) l' →
@@ -64,16 +67,16 @@ lemma mid_cross (h : Mv A B p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) (vs : List 
     · simp only [List.mem_filter, hl.2, decide_eq_true_eq]
     · simp only [List.mem_filter, hl'.2, decide_eq_true_eq]
 
-lemma mem_vals_Ioo {z v : ℝ} (hv : v ∈ vals A B z) : 0 < v ∧ v < 1 := by
+lemma mem_vals_Ioo {z v : 𝕜} (hv : v ∈ vals A B z) : 0 < v ∧ v < 1 := by
   obtain ⟨g, hg, rfl⟩ := mem_vals.1 hv
   exact Sec.mt_mem hg
 
 end mid
 
-variable {A C B₀ B₁ : Fin (m + 1) → ℝ × ℝ} {p : Fin (m + 1)}
+variable {A C B₀ B₁ : Fin (m + 1) → 𝕜 × 𝕜} {p : Fin (m + 1)}
 
 /-- **The two sectors' word across a wall** of the move. -/
-theorem wall_cross (h : Move A C B₀ B₁ p) {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+theorem wall_cross (h : Move A C B₀ B₁ p) {z : 𝕜} (hz0 : 0 < z) (hz1 : z < 1) :
     ∀ᶠ x in 𝓝[<] z, ∀ᶠ y in 𝓝[>] z, ∀ la lb la' lb' : List (Pr m),
       IsEv A (Bs B₀ B₁ x) la → IsEv (Bs B₀ B₁ x) C lb →
       IsEv A (Bs B₀ B₁ y) la' → IsEv (Bs B₀ B₁ y) C lb' →

@@ -34,7 +34,7 @@ the basis vector indexed by a standard Young tableau `T` with eigenvalue
   coincide up to a bar-even scalar and a λ-independent shift (see bean `qou-8vt2`).
 
 * **Seminormal eigenvalue** — GAP: `L_k` acts with eigenvalue `q^{2c(k)}` on the
-  seminormal basis. Ref: [ram1997] Theorem 4.1; [murphy1992]; [hoefsmit1974].
+  seminormal basis. Ref: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974].
 
 * **Commutativity** — the Murphy elements commute pairwise, generating the
   Gelfand–Tsetlin subalgebra. **Proved** (`qJM_commute`, via `qJM_commute_proved`)
@@ -286,7 +286,7 @@ normalisation `σ² = (q − q⁻¹)σ + 1` with eigenvalues `{q, −q⁻¹}`.  
 Kazhdan–Lusztig normalisation `T² = (q−1)T + q` (eigenvalues `{q, −1}`), the
 eigenvalue would be `q^c`.  The factor-of-2 difference is pure convention.
 
-Refs: [ram1997] Theorem 4.1; [murphy1992] Theorem 1.1; [hoefsmit1974] §3.
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992] Theorem 1.1; [hoefsmit1974] §3.
 -/
 
 section AdjacentReduction
@@ -889,7 +889,7 @@ Via `cosh_eq_sq_bracket_add_two`, this equals `(q − q⁻¹)² · Σ_{c ∈ λ}
 showing the two candidate bar-even brackets differ only by normalisation and
 a λ-independent shift — no spectral degree of freedom remains.
 
-Ref: [ram1997] Theorem 4.1 + the per-cell cosh–bracket identity above.
+Ref: [ram1997] (3.20), Theorem 3.22 + the per-cell cosh–bracket identity above.
 GAP: requires the per-element eigenvalue (itself gapped on bean SW-4 residual).
 The formal statement would quantify over Partition N, SYT, etc.; we leave
 it as a docstring-level specification until the general seminormal rep lands. -/
@@ -913,7 +913,7 @@ sorry-free on every seminormal representation that the corpus currently construc
 
 Together these exhibit `q^{2c}` for contents `c ∈ {−n, …, n}` with the correct sign structure,
 grounding the convention in real representation matrices rather than a docstring.
-Ref: [ram1997] Theorem 4.1; [murphy1992]; [murphy1981]; [hoefsmit1974]. -/
+Ref: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [murphy1981]; [hoefsmit1974]. -/
 
 section EigenvalueGrounding
 
@@ -934,7 +934,7 @@ variable (K : Type*) [CommRing K] (q qi : K) (n : ℕ)
 /-- **Trivial-rep eigenvalue** (sorry-free): `ρ_triv(L_k) = q^{2k}` for `k ≤ n`.
 The Murphy element `L_k` acts on the (unique) SYT of the one-row shape `(N)` by `q^{2c}` with
 `c = k` the content of the cell holding entry `k+1`.  Realises the `q^{2c}` convention on the
-symmetric channel.  Ref: [ram1997] Thm 4.1; [murphy1992]. -/
+symmetric channel.  Ref: [ram1997] (3.20), Theorem 3.22; [murphy1992]. -/
 theorem qJM_rhoTriv : ∀ k, k ≤ n → rhoTriv K q qi n (qJM K q qi n k) = q ^ (2 * k)
   | 0, _ => by simp
   | k + 1, hk => by
@@ -954,7 +954,7 @@ theorem qJMInv_rhoTriv : ∀ k, k ≤ n → rhoTriv K q qi n (qJMInv K q qi n k)
 /-- **Sign-rep eigenvalue** (sorry-free): `ρ_sign(L_k) = qi^{2k}` for `k ≤ n`.
 On the one-column shape `(1^N)` the cell holding entry `k+1` has content `−k`, so once `q·qi = 1`
 this reads `q^{2·(−k)} = q^{−2k}` — the `q^{2c}` convention on the antisymmetric channel.
-Ref: [ram1997] Thm 4.1; [murphy1992]. -/
+Ref: [ram1997] (3.20), Theorem 3.22; [murphy1992]. -/
 theorem qJM_rhoSign : ∀ k, k ≤ n → rhoSign K q qi n (qJM K q qi n k) = qi ^ (2 * k)
   | 0, _ => by simp
   | k + 1, hk => by
@@ -975,17 +975,18 @@ theorem barSymJMSum_rhoTriv :
 
 end EigenvalueGrounding
 
-/-- **`(2,1)` eigenvalue** (sorry-free, over `ℝ`): `ρ_{(2,1)}(L_1) = diag(q², q⁻²)`.
+/-- **`(2,1)` eigenvalue** (sorry-free, over any commutative ring with `q` and `q² + 1` units): `ρ_{(2,1)}(L_1) = diag(q², q⁻²)`.
 `L_1 = σ_0²` and `ρ_{(2,1)}(σ_0) = S0 = diag(q, −q⁻¹)`, so `ρ_{(2,1)}(L_1) = S0² = diag(q², q⁻²)`.
 The diagonal entries are `q^{2·(+1)}` and `q^{2·(−1)}`: the two SYT of `(2,1)` whose cell holding
 entry `2` has content `+1` (row-sharing) resp. `−1` (column-sharing).  This is the first
-*genuinely 2-dimensional* witness of the `q^{2c}` convention.  Ref: [ram1997] Thm 4.1. -/
-theorem qJM_seminormalRep21_one (q : ℝ) (hq : q ≠ 0) :
-    LinearMap.toMatrixAlgEquiv' (seminormalRep21 q hq (qJM ℝ q q⁻¹ 2 1))
-      = !![q ^ 2, 0; 0, (q⁻¹) ^ 2] := by
-  have h1 : qJM ℝ q q⁻¹ 2 1 = σ ℝ q q⁻¹ 2 0 * σ ℝ q q⁻¹ 2 0 :=
-    qJM_one ℝ q q⁻¹ 2 (by norm_num)
-  rw [h1, map_mul, seminormalRep21_σ0 q hq, T0, ← map_mul,
+*genuinely 2-dimensional* witness of the `q^{2c}` convention.  Ref: [ram1997] (3.20), Theorem 3.22. -/
+theorem qJM_seminormalRep21_one {R : Type*} [CommRing R] (q qi : R)
+    (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1)) :
+    LinearMap.toMatrixAlgEquiv' (seminormalRep21 q qi hq h2 (qJM R q qi 2 1))
+      = !![q ^ 2, 0; 0, qi ^ 2] := by
+  have h1 : qJM R q qi 2 1 = σ R q qi 2 0 * σ R q qi 2 0 :=
+    qJM_one R q qi 2 (by norm_num)
+  rw [h1, map_mul, seminormalRep21_σ0 q qi hq h2, T0, ← map_mul,
     LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv']
   ext i j
   fin_cases i <;> fin_cases j <;>

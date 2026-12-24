@@ -274,7 +274,9 @@ theorem sPolysReduce_of_isGroebnerBasis {G : Set A} (hG : IsGroebnerBasis b G) :
   exact this
 
 /-- **Theorem 8 (Buchberger), both directions.** A unital `𝒢` is a Gröbner basis (Def. 5.1)
-exactly when its S-polynomials reduce to zero. -/
+exactly when its S-polynomials reduce to zero.
+
+Cited result: arxiv-math-0409565v2#theorem:8 (corrected: S-polynomials use the leading terms of the products u·g·v; the printed form fails, see the module doc) -/
 theorem isGroebnerBasis_iff_sPolysReduce {G : Set A} (hU : IsUnital b G) :
     IsGroebnerBasis b G ↔ SPolysReduce b G :=
   ⟨sPolysReduce_of_isGroebnerBasis b, buchberger_converse b hU⟩

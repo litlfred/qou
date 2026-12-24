@@ -33,7 +33,7 @@
   not reachable from the Wedderburn weights its producer's comment claims:
   `computations/wedderburn_beta3_provenance_probe.py`.
 
-  Base ring: a generic `Field R` (§7c).  Nothing here is archimedean — no
+  Base ring: any commutative ring (§7c), with `q` and `q - q⁻¹` units.  Nothing here is archimedean — no
   ordering, no `Real.sqrt`, no substrate value of `q` is used or needed.
 
   -- Ref: [leitner2026] AGENTS.md §7a (Hecke–Skein convention)
@@ -46,23 +46,21 @@ namespace QOU.Mass.WedderburnMassFormulaCoefficients
 
 open QOU.QInteger
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **The third balanced q-integer, in closed form**: `[3]_q = q² + 1 + q⁻²`. -/
-theorem qIntBal_three_eq (q : R) (hq : q ≠ 0) (hqq : q - q⁻¹ ≠ 0) :
-    qIntBal q 3 = q ^ 2 + 1 + (q⁻¹) ^ 2 := by
-  have hinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  rw [qIntBal_def, div_eq_iff hqq]
-  linear_combination (q - q⁻¹) * hinv
+theorem qIntBal_three_eq (q : R) (hq : IsUnit q) (hqq : IsUnit (q - Ring.inverse q)) :
+    qIntBal q 3 = q ^ 2 + 1 + Ring.inverse q ^ 2 :=
+  qIntBal_three_of_isUnit q hq hqq
 
 /-- **The identity.** The Hecke–Skein parameter squared is the third balanced
 q-integer, shifted by `3`:  `h_A² = [3]_q − 3`.
 
 Needs `q ≠ q⁻¹` only because `qIntBal` divides by `q − q⁻¹`; at `q = ±1` the
 quantum integer degenerates and the statement is vacuous rather than false. -/
-theorem haSq_eq_qIntBal_three_sub_three (q : R) (hq : q ≠ 0) (hqq : q - q⁻¹ ≠ 0) :
-    (q - q⁻¹) ^ 2 = qIntBal q 3 - 3 := by
-  have hinv : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+theorem haSq_eq_qIntBal_three_sub_three (q : R) (hq : IsUnit q) (hqq : IsUnit (q - Ring.inverse q)) :
+    (q - Ring.inverse q) ^ 2 = qIntBal q 3 - 3 := by
+  have hinv : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   rw [qIntBal_three_eq q hq hqq]
   linear_combination (-2 : R) * hinv
 
@@ -79,8 +77,8 @@ would need `(2 : R) ≠ 0`, a hypothesis the content does not require.
 Falsifiable, and it is exactly what the recorded pair `(β₂, β₃) =
 (−6.087415, 0.0499)` violates: it evaluates to `2(0.0499) − 6.087415 + 6 =
 +0.012385`, not `0`.  The same `β₂` forces `β₃ = 0.0437073`. -/
-theorem beta3_of_beta2 (q b₂ b₃ : R) (hq : q ≠ 0) (hqq : q - q⁻¹ ≠ 0)
-    (h₂ : b₂ = -2 * qIntBal q 3) (h₃ : b₃ = (q - q⁻¹) ^ 2) :
+theorem beta3_of_beta2 (q b₂ b₃ : R) (hq : IsUnit q) (hqq : IsUnit (q - Ring.inverse q))
+    (h₂ : b₂ = -2 * qIntBal q 3) (h₃ : b₃ = (q - Ring.inverse q) ^ 2) :
     2 * b₃ + b₂ + 6 = 0 := by
   subst h₂
   subst h₃
@@ -91,9 +89,9 @@ theorem beta3_of_beta2 (q b₂ b₃ : R) (hq : q ≠ 0) (hqq : q - q⁻¹ ≠ 0)
 failing `2·β₃ + β₂ + 6 = 0` cannot be the published formula's two coefficients —
 for **any** `q`.  This is what makes the finding independent of which pin, which
 convention, and which rounding produced the recorded numbers. -/
-theorem coeffs_inconsistent_of_ne (q b₂ b₃ : R) (hq : q ≠ 0) (hqq : q - q⁻¹ ≠ 0)
+theorem coeffs_inconsistent_of_ne (q b₂ b₃ : R) (hq : IsUnit q) (hqq : IsUnit (q - Ring.inverse q))
     (hne : 2 * b₃ + b₂ + 6 ≠ 0) :
-    ¬ (b₂ = -2 * qIntBal q 3 ∧ b₃ = (q - q⁻¹) ^ 2) := by
+    ¬ (b₂ = -2 * qIntBal q 3 ∧ b₃ = (q - Ring.inverse q) ^ 2) := by
   rintro ⟨h₂, h₃⟩
   exact hne (beta3_of_beta2 q b₂ b₃ hq hqq h₂ h₃)
 

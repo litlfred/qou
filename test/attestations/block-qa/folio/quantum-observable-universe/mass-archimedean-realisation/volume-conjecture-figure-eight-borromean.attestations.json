@@ -59,6 +59,55 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "ec4545c6c60e",
+          "ts": "dd3aa35edb33",
+          "lean": "77f744e0dd84",
+          "lean_statement": "ee17716532d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "exact-error-bounds",
+          "version": "v1"
+        },
+        "reviewed_tree": "41712ebeeae2ea95c23c80ddffd0a066003c10ed",
+        "evidence": "Read statement, proof, VolumeConjectureFigureEightBorromean.lean, KashaevThreeHalvesBand.lean and BorromeanThreeHalvesBand.lean with its five modules.",
+        "notes": "Reviewed by the agent that made the edit. Conjuncts: the finite sum for 4_1, both limits, the band [-3,4] for N >= 36 and |.| <= 5 for N >= 400. The multiples 1/(4e), 16, 1/8, 2 of sqrt N are the lower and upper factors in those files."
+      },
+      {
+        "field_hash": {
+          "md": "d2dea027ad70",
+          "ts": "af1e6405b56f",
+          "lean": "f9a2ec36ebfe",
+          "lean_statement": "3c8911fff07e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6e4d91b702f6ab68d568ef8f07c9ed43969623c4",
+        "evidence": "Statement and proof unchanged and match the Lean reference; the closing scope paragraph now points to the proved coloured Jones formulas instead of citing them."
+      },
+      {
+        "field_hash": {
+          "md": "2224bb569265",
+          "ts": "268ff47e8c44",
+          "lean": "77f744e0dd84",
+          "lean_statement": "ee17716532d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7d5308f091432c2e9ded3215835bc1abdc16a2bb",
+        "evidence": "Merge with main: main's statement and proof with the explicit bounds are unchanged; the closing scope paragraph points to the proved coloured Jones formulas instead of citing them."
       }
     ]
   }

@@ -26,7 +26,7 @@ the braid relations of the `S_j` make the two sides of a braid relation end at t
 
 `monodromyRep_zero_σ`: at `κ = 0` the representation is `σ_j ↦ S_j`.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), §3.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), §3.
 
 Archimedean step: T3 `BraidedResidues.monodromyRep_zero_σ` (the zero form has constant transport).
 -/

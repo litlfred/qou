@@ -32,7 +32,8 @@ is padded by repeated breakpoints (`GenBraid.deltaEquiv_stutter_all'`).
 
 ## What is a THEOREM here
 
-* `LevelClosure.deltaEquiv_mix` — a straight-line family of closed braids has Δ-equivalent ends.
+* `LevelClosure.mix` — a straight-line family of closed braids has Δ-equivalent ends, and the
+  closing arcs correspond.
 * `GenBraid.genClosure_dedges_level` — the closure of a generic braid as a `LevelClosure`.
 * `GenBraid.deltaEquiv_closureLink_conj` — **conjugation.**
 
@@ -45,10 +46,25 @@ open Set
 
 namespace LevelClosure
 
+open GenBraid (straight_vec)
+
 variable {n K : ℕ}
 
-/-- **A straight-line family of closed braids has Δ-equivalent ends.** -/
-theorem deltaEquiv_mix (hK : 0 < K) {x : Fin (K + 1) → ℝ} (hx : StrictMono x) (hx0 : x 0 = 0)
+/-- The corners of the closing arc at a level depend affinely on the level. -/
+lemma straight_rect (m : ℝ) (lam₀ lam₁ ζ₀ ζ₁ : Fin n → ℝ) (r : Fin n) (j : Fin 5) (u : ℝ) :
+    Straight fun t : unitInterval =>
+      (![(GeomBraid.closureRect m (mixF t.1 lam₀ lam₁ r) j u).1,
+        (GeomBraid.closureRect m (mixF t.1 lam₀ lam₁ r) j u).2, mixF t.1 ζ₀ ζ₁ r] :
+          Fin 3 → ℝ) := by
+  refine straight_vec (a := (GeomBraid.closureRect m (lam₀ r) j u).1)
+    (a' := (GeomBraid.closureRect m (lam₁ r) j u).1)
+    (b := (GeomBraid.closureRect m (lam₀ r) j u).2)
+    (b' := (GeomBraid.closureRect m (lam₁ r) j u).2) (fun θ => ?_) (fun θ => ?_) (fun θ => rfl)
+  all_goals fin_cases j <;> simp only [GeomBraid.closureRect, mixF] <;> ring
+
+/-- **A straight-line family of closed braids has Δ-equivalent ends, and the closing arcs
+correspond.** -/
+theorem mix (hK : 0 < K) {x : Fin (K + 1) → ℝ} (hx : StrictMono x) (hx0 : x 0 = 0)
     (σ : Equiv.Perm (Fin n)) {P₀ P₁ : Fin n → Fin (K + 1) → ℝ × ℝ} {lam₀ lam₁ ζ₀ ζ₁ : Fin n → ℝ}
     (h0₀ : ∀ p, P₀ p 0 = (-lam₀ p, ζ₀ p)) (h0₁ : ∀ p, P₁ p 0 = (-lam₁ p, ζ₁ p))
     (hl₀ : ∀ p, P₀ p (Fin.last K) = (-lam₀ (σ p), ζ₀ (σ p)))
@@ -58,16 +74,36 @@ theorem deltaEquiv_mix (hK : 0 < K) {x : Fin (K + 1) → ℝ} (hx : StrictMono x
     (hsep : ∀ t ∈ Icc (0 : ℝ) 1, ArcSep (mixF t lam₀ lam₁) (mixF t ζ₀ ζ₁))
     (hD : ∀ t ∈ Icc (0 : ℝ) 1, Distinct (mixP t P₀ P₁)) {L L' : PolygonalLink ℝ (Fin 3 → ℝ)}
     (hL : L.dedges = edgeSet (lS x P₀ lam₀ ζ₀) (lT x P₀ lam₀ ζ₀))
-    (hL' : L'.dedges = edgeSet (lS x P₁ lam₁ ζ₁) (lT x P₁ lam₁ ζ₁)) : DeltaEquiv L L' := by
-  refine EdgeSystem.deltaEquiv_of_family
-    (fun t : unitInterval => lS x (mixP t.1 P₀ P₁) (mixF t.1 lam₀ lam₁) (mixF t.1 ζ₀ ζ₁))
-    (fun t : unitInterval => lT x (mixP t.1 P₀ P₁) (mixF t.1 lam₀ lam₁) (mixF t.1 ζ₀ ζ₁))
-    (fun i => (mix_continuous x P₀ P₁ lam₀ lam₁ ζ₀ ζ₁ i).1)
-    (fun i => (mix_continuous x P₀ P₁ lam₀ lam₁ ζ₀ ζ₁ i).2)
-    (fun t => edgeSystem_mix hK hx hx0 σ h0₀ h0₁ hl₀ hl₁ hy₀ hy₁ hlam₀ hlam₁ t.2 (hsep t.1 t.2)
-      (hD t.1 t.2)) ?_ ?_
-  · simpa using hL
-  · simpa using hL'
+    (hL' : L'.dedges = edgeSet (lS x P₁ lam₁ ζ₁) (lT x P₁ lam₁ ζ₁)) :
+    DeltaEquiv L L' ∧ ∀ r, HostEquiv L (lS x P₀ lam₀ ζ₀ (.inr (r, 1))) (lT x P₀ lam₀ ζ₀ (.inr (r, 1)))
+      L' (lS x P₁ lam₁ ζ₁ (.inr (r, 1))) (lT x P₁ lam₁ ζ₁ (.inr (r, 1))) := by
+  have hE := fun t : unitInterval => edgeSystem_mix hK hx hx0 σ h0₀ h0₁ hl₀ hl₁ hy₀ hy₁ hlam₀
+    hlam₁ t.2 (hsep t.1 t.2) (hD t.1 t.2)
+  constructor
+  · refine EdgeSystem.deltaEquiv_of_family
+      (fun t : unitInterval => lS x (mixP t.1 P₀ P₁) (mixF t.1 lam₀ lam₁) (mixF t.1 ζ₀ ζ₁))
+      (fun t : unitInterval => lT x (mixP t.1 P₀ P₁) (mixF t.1 lam₀ lam₁) (mixF t.1 ζ₀ ζ₁))
+      (fun i => (mix_continuous x P₀ P₁ lam₀ lam₁ ζ₀ ζ₁ i).1)
+      (fun i => (mix_continuous x P₀ P₁ lam₀ lam₁ ζ₀ ζ₁ i).2)
+      hE ?_ ?_
+    · simpa using hL
+    · simpa using hL'
+  · intro r
+    have := EdgeSystem.hostEquiv_of_straight
+      (fun t : unitInterval => lS x (mixP t.1 P₀ P₁) (mixF t.1 lam₀ lam₁) (mixF t.1 ζ₀ ζ₁))
+      (fun t : unitInterval => lT x (mixP t.1 P₀ P₁) (mixF t.1 lam₀ lam₁) (mixF t.1 ζ₀ ζ₁))
+      (by
+        rintro (i | ⟨r, j⟩)
+        · exact straight_vec (a := x i.2.castSucc) (a' := x i.2.castSucc) (fun θ => by ring)
+            (fun θ => rfl) (fun θ => rfl)
+        · exact straight_rect _ lam₀ lam₁ ζ₀ ζ₁ r j 0)
+      (by
+        rintro (i | ⟨r, j⟩)
+        · exact straight_vec (a := x i.2.succ) (a' := x i.2.succ) (fun θ => by ring)
+            (fun θ => rfl) (fun θ => rfl)
+        · exact straight_rect _ lam₀ lam₁ ζ₀ ζ₁ r j 1)
+      hE (L := L) (L' := L') (by simpa using hL) (by simpa using hL') (.inr (r, 1))
+    simpa using this
 
 end LevelClosure
 
@@ -91,6 +127,15 @@ theorem genClosure_dedges_level (B : GenBraid n K) (hB : B.Distinct) :
     rcases i with ⟨p, k⟩ | ⟨r, j⟩
     · rfl
     · fin_cases j <;> funext c <;> fin_cases c <;> simp [lT, rotV, closureRect] <;> ring
+
+/-- The marked edge of a closing arc, in the closure by levels. -/
+lemma closeS_level (B : GenBraid n K) (r : Fin n) :
+    B.closeS r = lS B.x B.pos lvl (fun _ => 0) (.inr (r, 1)) := by
+  funext c; fin_cases c <;> simp [lS, closeS, rotV, closureRect]
+
+lemma closeT_level (B : GenBraid n K) (r : Fin n) :
+    B.closeT r = lT B.x B.pos lvl (fun _ => 0) (.inr (r, 1)) := by
+  funext c; fin_cases c <;> simp [lT, closeT, rotV, closureRect] <;> ring
 
 /-! ## The two strands of a crossing -/
 
