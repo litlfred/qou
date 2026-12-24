@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:46:05.683450+00:00",
-  "commitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
+  "computedAt": "2026-12-23T15:20:23.730413+00:00",
+  "commitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "assertions": [
     {
       "name": "three_term_sector_certified",
@@ -32,11 +32,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 34,
   "computation": "qbeta-g3-5two-sector-prony",
   "scriptFile": "qbeta_g3_5two_sector_prony.py",
-  "scriptHash": "05ce92e378c7",
-  "scriptCommitSha": "acfbf4344b505a01216fe99beb1d577cdf6e2978",
+  "scriptHash": "aa39c648f22f",
+  "scriptCommitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -49,7 +49,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T10:58:56.310747+00:00",
-  "commitSha": "83d57ef17b144b626ca8620bde87377647aecf1f",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T12:21:01.769259+00:00",
+  "commitSha": "459cb9793ee99cc6f1cdb6e91b462645d2437f4c",
   "assertions": [
     {
       "name": "multiplicative_law_refuted_beyond_hydrogen",
@@ -14,26 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 89,
   "computation": "atom-mass-derived",
   "scriptFile": "atom_mass_derived.py",
-  "scriptHash": "7bac38e9b3d9",
-  "scriptCommitSha": "83d57ef17b144b626ca8620bde87377647aecf1f",
+  "scriptHash": "a890dba98eb0",
+  "scriptCommitSha": "459cb9793ee99cc6f1cdb6e91b462645d2437f4c",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -51,7 +52,7 @@
     "neutron_tr_M": "0.4152946400093759"
   },
   "data": {
-    "best_relative_error_beyond_hydrogen": "0.999985859218983",
+    "best_relative_error_beyond_hydrogen": "0.999985859218982753304771904367953538894653320312500000000000",
     "best_relative_error_element": "Carbon",
     "n_atoms_with_nonpositive_derived_mass": 5,
     "results": [
@@ -62,15 +63,15 @@
         "A": 1,
         "nucleus_terms": 6,
         "atom_terms": 6,
-        "nucleus_net": 0.9991251242185005,
+        "nucleus_net": 0.9991251242185006,
         "atom_net": 1.4892124142349137,
         "tr_M_nucleus": 0.5443700781796952,
-        "tr_M_atom": 0.8765774382551423,
-        "M_derived_MeV": "1510.86214600383",
+        "tr_M_atom": 0.8765774382551421,
+        "M_derived_MeV": "1510.86214600383368633629288524389266967773437500000000000000",
         "M_observed_MeV": 938.783,
-        "delta_MeV": "572.079146003834",
-        "delta_pct": "60.9383793702947",
-        "elapsed_s": 0.00012946128845214844
+        "delta_MeV": "572.079146003833670874882955104112625122070312500000000000000",
+        "delta_pct": "60.9383793702946903181327797938138246536254882812500000000000",
+        "elapsed_s": 0.00029206275939941406
       },
       {
         "element": "Helium",
@@ -79,15 +80,15 @@
         "A": 4,
         "nucleus_terms": 24,
         "atom_terms": 24,
-        "nucleus_net": 0.5604071437858479,
-        "atom_net": 1.2866565657620923,
-        "tr_M_nucleus": -0.007280943659089793,
-        "tr_M_atom": -0.06916280180278007,
-        "M_derived_MeV": "-119.208474454223",
-        "M_observed_MeV": 3728.401,
-        "delta_MeV": "-3847.60947445422",
-        "delta_pct": "-103.197308295278",
-        "elapsed_s": 0.0011827945709228516
+        "nucleus_net": 0.5604071437858474,
+        "atom_net": 1.2866565657620914,
+        "tr_M_nucleus": -0.007280943659089781,
+        "tr_M_atom": -0.06916280180278,
+        "M_derived_MeV": "-119.208474454222624672183883376419544219970703125000000000000",
+        "M_observed_MeV": 3728.4013307525797,
+        "delta_MeV": "-3847.60980520680232075392268598079681396484375000000000000000",
+        "delta_pct": "-103.197308011639393043878953903913497924804687500000000000000",
+        "elapsed_s": 0.011333703994750977
       },
       {
         "element": "Lithium",
@@ -96,15 +97,15 @@
         "A": 7,
         "nucleus_terms": 192,
         "atom_terms": 216,
-        "nucleus_net": 0.436787730717604,
-        "atom_net": 0.9214423034804107,
-        "tr_M_nucleus": 0.015632871067625873,
-        "tr_M_atom": -0.07085473696929338,
-        "M_derived_MeV": "-122.12468092386",
+        "nucleus_net": 0.4367877307176042,
+        "atom_net": 0.9214423034804099,
+        "tr_M_nucleus": 0.015632871067625852,
+        "tr_M_atom": -0.0708547369692933,
+        "M_derived_MeV": "-122.124680923859799008823756594210863113403320312500000000000",
         "M_observed_MeV": 6535.367,
-        "delta_MeV": "-6657.49168092386",
-        "delta_pct": "-101.86867364792",
-        "elapsed_s": 0.03801369667053223
+        "delta_MeV": "-6657.49168092386025818996131420135498046875000000000000000000",
+        "delta_pct": "-101.868673647920005009837041143327951431274414062500000000000",
+        "elapsed_s": 0.07936549186706543
       },
       {
         "element": "Beryllium",
@@ -113,15 +114,15 @@
         "A": 9,
         "nucleus_terms": 576,
         "atom_terms": 1632,
-        "nucleus_net": 0.3590086835151405,
-        "atom_net": 1.2982417809258109,
-        "tr_M_nucleus": 0.00390697013732161,
-        "tr_M_atom": -0.003203757573458599,
-        "M_derived_MeV": "-5.52197196901023",
+        "nucleus_net": 0.35900868351513854,
+        "atom_net": 1.2982417809258033,
+        "tr_M_nucleus": 0.003906970137321603,
+        "tr_M_atom": -0.003203757573458626,
+        "M_derived_MeV": "-5.52197196901028064530692063271999359130859375000000000000000",
         "M_observed_MeV": 8394.794,
-        "delta_MeV": "-8400.31597196901",
-        "delta_pct": "-100.065778528562",
-        "elapsed_s": 0.2942044734954834
+        "delta_MeV": "-8400.31597196901020652148872613906860351562500000000000000000",
+        "delta_pct": "-100.065778528561992288814508356153964996337890625000000000000",
+        "elapsed_s": 0.2791740894317627
       },
       {
         "element": "Boron",
@@ -130,15 +131,15 @@
         "A": 11,
         "nucleus_terms": 1152,
         "atom_terms": 5472,
-        "nucleus_net": 0.2909429033845769,
-        "atom_net": 1.342621815892791,
-        "tr_M_nucleus": 0.0009870640261744972,
-        "tr_M_atom": -0.00014659632583552718,
-        "M_derived_MeV": "-0.25267230227716",
+        "nucleus_net": 0.2909429033845767,
+        "atom_net": 1.3426218158927945,
+        "tr_M_nucleus": 0.0009870640261744953,
+        "tr_M_atom": -0.00014659632583552377,
+        "M_derived_MeV": "-0.252672302277154148253401899637538008391857147216796875000000",
         "M_observed_MeV": 10255.103,
-        "delta_MeV": "-10255.3556723023",
-        "delta_pct": "-100.002463868986",
-        "elapsed_s": 1.4000225067138672
+        "delta_MeV": "-10255.3556723022757068974897265434265136718750000000000000000",
+        "delta_pct": "-100.002463868985771000552631448954343795776367187500000000000",
+        "elapsed_s": 0.7778618335723877
       },
       {
         "element": "Carbon",
@@ -147,15 +148,15 @@
         "A": 12,
         "nucleus_terms": 1152,
         "atom_terms": 6432,
-        "nucleus_net": 0.23902981701830373,
-        "atom_net": 1.6992073716648108,
-        "tr_M_nucleus": 3.929436657545018e-05,
-        "tr_M_atom": 9.170652360293028e-05,
-        "M_derived_MeV": "0.158064660355707",
+        "nucleus_net": 0.23902981701830353,
+        "atom_net": 1.6992073716648097,
+        "tr_M_nucleus": 3.929436657545052e-05,
+        "tr_M_atom": 9.170652360292909e-05,
+        "M_derived_MeV": "0.158064660355704600380732927078497596085071563720703125000000",
         "M_observed_MeV": 11177.93,
-        "delta_MeV": "-11177.7719353396",
-        "delta_pct": "-99.9985859218983",
-        "elapsed_s": 2.59173321723938
+        "delta_MeV": "-11177.7719353396441874792799353599548339843750000000000000000",
+        "delta_pct": "-99.9985859218982682250498328357934951782226562500000000000000",
+        "elapsed_s": 1.3565723896026611
       },
       {
         "element": "Nitrogen",
@@ -164,15 +165,15 @@
         "A": 14,
         "nucleus_terms": 2304,
         "atom_terms": 12864,
-        "nucleus_net": 0.185243317241653,
-        "atom_net": 1.6888556780949124,
-        "tr_M_nucleus": -3.803589420274522e-06,
-        "tr_M_atom": 1.474581142643283e-05,
-        "M_derived_MeV": "0.0254157674199955",
+        "nucleus_net": 0.1852433172416532,
+        "atom_net": 1.6888556780949107,
+        "tr_M_nucleus": -3.8035894202744917e-06,
+        "tr_M_atom": 1.474581142643201e-05,
+        "M_derived_MeV": "0.0254157674199940869508296259482449386268854141235351562500000",
         "M_observed_MeV": 13043.781,
-        "delta_MeV": "-13043.7555842326",
-        "delta_pct": "-99.9998051503056",
-        "elapsed_s": 8.510164737701416
+        "delta_MeV": "-13043.7555842325800767866894602775573730468750000000000000000",
+        "delta_pct": "-99.9998051503055620514714973978698253631591796875000000000000",
+        "elapsed_s": 2.9922056198120117
       },
       {
         "element": "Oxygen",
@@ -181,15 +182,15 @@
         "A": 16,
         "nucleus_terms": 4608,
         "atom_terms": 25728,
-        "nucleus_net": 0.1447226447411573,
-        "atom_net": 1.9338378651514454,
-        "tr_M_nucleus": -5.008158102799607e-06,
-        "tr_M_atom": 4.90230936588775e-06,
-        "M_derived_MeV": "0.00844958280430213",
+        "nucleus_net": 0.14472264474115637,
+        "atom_net": 1.933837865151434,
+        "tr_M_nucleus": -5.008158102799974e-06,
+        "tr_M_atom": 4.902309365888157e-06,
+        "M_derived_MeV": "0.00844958280430282981932066377339651808142662048339843750000000",
         "M_observed_MeV": 14899.169,
-        "delta_MeV": "-14899.1605504172",
-        "delta_pct": "-99.9999432882277",
-        "elapsed_s": 26.752673625946045
+        "delta_MeV": "-14899.1605504171948268776759505271911621093750000000000000000",
+        "delta_pct": "-99.9999432882276551026734523475170135498046875000000000000000",
+        "elapsed_s": 6.596912384033203
       },
       {
         "element": "Fluorine",
@@ -198,15 +199,15 @@
         "A": 19,
         "nucleus_terms": 18432,
         "atom_terms": 102912,
-        "nucleus_net": 0.13721797766323446,
-        "atom_net": 2.2789884268348612,
-        "tr_M_nucleus": 5.302771116902635e-06,
-        "tr_M_atom": -3.008837120477548e-07,
-        "M_derived_MeV": "-0.000518600857200883",
+        "nucleus_net": 0.1372179776632254,
+        "atom_net": 2.278988426834902,
+        "tr_M_nucleus": 5.302771116903137e-06,
+        "tr_M_atom": -3.0088371204778843e-07,
+        "M_derived_MeV": "-0.000518600857200940466677774320913840711000375449657440185546875",
         "M_observed_MeV": 17696.901,
-        "delta_MeV": "-17696.9015186009",
-        "delta_pct": "-100.000002930461",
-        "elapsed_s": 176.40914225578308
+        "delta_MeV": "-17696.9015186008582531940191984176635742187500000000000000000",
+        "delta_pct": "-100.000002930461434402786835562437772750854492187500000000000",
+        "elapsed_s": 34.032660722732544
       },
       {
         "element": "Neon",
@@ -215,20 +216,20 @@
         "A": 20,
         "nucleus_terms": 18432,
         "atom_terms": 102912,
-        "nucleus_net": 0.0852127921292742,
-        "atom_net": 2.172118192374258,
-        "tr_M_nucleus": -9.130543143403004e-07,
-        "tr_M_atom": 2.54694672229534e-07,
-        "M_derived_MeV": "0.000438989782610001",
+        "nucleus_net": 0.08521279212926781,
+        "atom_net": 2.1721181923745965,
+        "tr_M_nucleus": -9.130543143401575e-07,
+        "tr_M_atom": 2.5469467222954865e-07,
+        "M_derived_MeV": "0.000438989782610026677868442224195177914225496351718902587890625",
         "M_observed_MeV": 18622.835,
-        "delta_MeV": "-18622.8345610102",
-        "delta_pct": "-99.9999976427339",
-        "elapsed_s": 228.55271673202515
+        "delta_MeV": "-18622.8345610102151113096624612808227539062500000000000000000",
+        "delta_pct": "-99.9999976427338594930915860459208488464355468750000000000000",
+        "elapsed_s": 37.94980549812317
       }
     ],
     "lean_uniqueness_ref": {
       "generic": "qou:QOU.BraidKnot.@nucleus_uniqueness_closed (3*A)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },

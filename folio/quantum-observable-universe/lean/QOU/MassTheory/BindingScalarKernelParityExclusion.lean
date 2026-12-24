@@ -60,7 +60,7 @@ van der Put–Reversat). Slope `1/2` has `r = 2 = rank 𝒦`. Measured corrobora
 
 **Scope (b), structural exclusion, invariant cited** — the degree parity
 `2u − 2p = 1` being unsolvable over ℤ, equivalently the non-integrality of the
-Newton slope. It holds for every field `K` and every `q ∈ K` with `q ≠ 0, 1`.
+Newton slope. It holds for every domain `K` and every `q ∈ K` with `q ≠ 0, 1`.
 
 **What is NOT excluded, and must not be read as excluded.** The carrier `𝒦`
 stands; the audit's depth-`d = 2` prediction stands; the prolongation-symbol
@@ -79,8 +79,9 @@ every body term from the deuteron base case" — is wrong by exactly one initial
 condition: a rank-2 module needs TWO. The genuine three-body `n = 3` term is
 independently required (bean `qou-hh9q`).
 
-`§7c`: generic `[Field K]` throughout (the Riccati needs `x⁻¹`; no ordering, no
-`Real`, no archimedean structure — this is fibre-level algebra). Sorry-free.
+`§7c`: any domain `K` for the degree argument (degrees add only without zero divisors), any commutative
+ring for the definitions and for `kernel_coeff_existsUnique`; no ordering, no
+`Real`, no archimedean structure — this is fibre-level algebra. Sorry-free.
 
 -- Ref: [leitner2026] mass-theory, prop:binding-genfun-qdifference;
 --      conj:qdifference-kernel-prolongation-symbol
@@ -147,14 +148,14 @@ theorem sub_sub_ne_zero_of_top_unique' {K : Type*} [CommRing K] {A B C : K[X]} {
 
 /-- The q-dilation `(dil q P)(x) = P(qx)`, the substitution the shift `σ`
 performs on a polynomial coefficient-wise. -/
-noncomputable def dil {K : Type*} [Field K] (q : K) (P : K[X]) : K[X] :=
+noncomputable def dil {K : Type*} [CommRing K] (q : K) (P : K[X]) : K[X] :=
   P.comp (C q * X)
 
-@[simp] theorem natDegree_dil {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (P : K[X]) :
+@[simp] theorem natDegree_dil {K : Type*} [CommRing K] [IsDomain K] {q : K} (hq : q ≠ 0) (P : K[X]) :
     (dil q P).natDegree = P.natDegree := by
   rw [dil, natDegree_comp]; simp [natDegree_C_mul_X _ hq]
 
-theorem dil_ne_zero {K : Type*} [Field K] {q : K} (hq : q ≠ 0) {P : K[X]} (hP : P ≠ 0) :
+theorem dil_ne_zero {K : Type*} [CommRing K] [IsDomain K] {q : K} (hq : q ≠ 0) {P : K[X]} (hP : P ≠ 0) :
     dil q P ≠ 0 := by
   rw [dil]
   refine leadingCoeff_ne_zero.mp ?_
@@ -167,21 +168,21 @@ theorem dil_ne_zero {K : Type*} [Field K] {q : K} (hq : q ≠ 0) {P : K[X]} (hP 
 Substituting `σy = a·y` with `a = P/Q` into `L_𝒦 y = 0` and multiplying through
 by `Q(qx)Q(x)` gives exactly this polynomial; `a` solves the Riccati iff the
 residual vanishes. No coprimality of `P, Q` is needed anywhere below. -/
-noncomputable def riccatiResidual {K : Type*} [Field K] (q : K) (P Q : K[X]) : K[X] :=
+noncomputable def riccatiResidual {K : Type*} [CommRing K] (q : K) (P Q : K[X]) : K[X] :=
   (C (q ^ 2) * X - 1) * dil q P * P
     - C (q - 1) * (P * dil q Q)
     - C (q - 1) * (dil q Q * Q)
 
-/-- **THE EXCLUSION.** For any field `K` and any `q ≠ 0, 1`, the cleared
+/-- **THE EXCLUSION.** For any domain `K` and any `q ≠ 0, 1`, the cleared
 q-Riccati residual of `L_𝒦` is nonzero for every pair of nonzero polynomials.
-Hence the q-Riccati has **no solution `a ∈ K(x)`**, so `L_𝒦` has no first-order
+Hence the q-Riccati has **no solution `a = P/Q`** in the fraction field of `K[x]`, so `L_𝒦` has no first-order
 right factor and the rank-2 module `𝒦` is irreducible.
 
 The proof is the parity: by `riccati_degree_unique_max` exactly one of the three
 terms attains the top degree — the `PP` term (degree `1 + 2p`) when `u ≤ p`, the
 `QQ` term (degree `2u`) when `p < u` — and by `sub_sub_ne_zero_of_top_unique` a
 lone top-degree term cannot cancel. -/
-theorem no_rational_riccati_solution {K : Type*} [Field K] {q : K}
+theorem no_rational_riccati_solution {K : Type*} [CommRing K] [IsDomain K] {q : K}
     (hq0 : q ≠ 0) (hq1 : q ≠ 1) {P Q : K[X]} (hP : P ≠ 0) (hQ : Q ≠ 0) :
     riccatiResidual q P Q ≠ 0 := by
   set p := P.natDegree with hp
@@ -228,7 +229,7 @@ of the cleared q-Riccati identity below; that identity is unsatisfiable. So the
 rank-1 form of `prop:binding-genfun-qdifference` cannot hold on the carrier `𝒦`
 of `conj:qdifference-kernel-prolongation-symbol`, for ANY depth `d` — the depth
 never enters the argument, only the degrees do. -/
-theorem no_scalar_kernel_on_carrier {K : Type*} [Field K] {q : K}
+theorem no_scalar_kernel_on_carrier {K : Type*} [CommRing K] [IsDomain K] {q : K}
     (hq0 : q ≠ 0) (hq1 : q ≠ 1) {P Q : K[X]} (hP : P ≠ 0) (hQ : Q ≠ 0) :
     (C (q ^ 2) * X - 1) * dil q P * P
       ≠ C (q - 1) * (P * dil q Q) + C (q - 1) * (dil q Q * Q) := by
@@ -246,7 +247,7 @@ Logically independent of the exclusion, and it sharpens
 /-- **Exactly one new kernel coefficient per body order.** Matching the
 coefficient of `x^{k+1}` in `G(qx) = R(q,x)·G(x)` expresses `(q^{k+1} − 1)·h_{k+1}`
 as `r_{k+1}·h_0` plus a tail involving only kernel coefficients of order `≤ k`.
-For ANY body sequence with `h_0 ≠ 0` that equation has exactly one solution
+For ANY body sequence with `h_0` a unit (over a field: `h_0 ≠ 0`) that equation has exactly one solution
 `r_{k+1}` — whatever the body terms are.
 
 So kernel coefficients and body terms are in bijection, one for one: an
@@ -256,16 +257,16 @@ stated — the recursion transfers the unknown, it does not remove it. Every bit
 of the ansatz's content therefore lives in the FINITENESS of the Laurent window,
 which is precisely what `no_rational_riccati_solution` shows is unattainable in
 the scalar form. -/
-theorem kernel_coeff_existsUnique {K : Type*} [Field K] {q : K} (h : ℕ → K)
-    (h0 : h 0 ≠ 0) (r : ℕ → K) (k : ℕ) :
+theorem kernel_coeff_existsUnique {K : Type*} [CommRing K] {q : K} (h : ℕ → K)
+    (h0 : IsUnit (h 0)) (r : ℕ → K) (k : ℕ) :
     ∃! rk : K, (q ^ (k + 1) - 1) * h (k + 1)
       = rk * h 0 + ∑ j ∈ Finset.range k, r (j + 1) * h (k - j) := by
   set S := ∑ j ∈ Finset.range k, r (j + 1) * h (k - j) with hS
   set T := (q ^ (k + 1) - 1) * h (k + 1) with hT
-  refine ⟨(T - S) / h 0, ?_, ?_⟩
-  · field_simp; ring
+  obtain ⟨c, hc⟩ := h0.exists_right_inv
+  refine ⟨(T - S) * c, ?_, ?_⟩
+  · linear_combination (S - T) * hc
   · intro y hy
-    rw [eq_div_iff h0]
-    linear_combination -hy
+    linear_combination -c * hy - y * hc
 
 end QOU.Mass.BindingScalarKernelParityExclusion

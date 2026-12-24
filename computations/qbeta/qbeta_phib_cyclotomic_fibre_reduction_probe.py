@@ -142,7 +142,10 @@ def main() -> int:
                      tolerance=0.5, source="N=5: p(5)=7 partitions, ζ₅ 5 roots — the S₅ organization")
     ok = c1 and c2 and c3
     print(f"\n  ALL GATES: {'OK' if ok else 'FAIL'}")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "cyclotomic fibre reduction of Phi_b at roots of unity; no numeric q0 evaluation",
+    })
     return 0 if ok else 1
 
 
