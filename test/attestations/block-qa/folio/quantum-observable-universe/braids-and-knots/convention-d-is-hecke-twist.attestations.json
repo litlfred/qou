@@ -73,6 +73,21 @@
         "reviewed_sha": "4c6aa903186e89c97d8852709aebe35451cab87b",
         "evidence": "Read the changed paragraph after the proof against T0KinkLemma.ptrRight_braiding_eq_twist and XXZChain.tlRep; statement and proof are unchanged.",
         "notes": "Reviewed by the agent that wrote the change. The two facts that were cited are theorems of the corpus; items 1 to 4 and their proof are as before (convention_d_of_markov, hecke_of_tl, curl_hecke, curl_rescaled)."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T16:26:26Z",
+        "reviewed_sha": "58bddf0ca5b54d493ea28416a92ad63cd6a68cac",
+        "field_hash": {
+          "md": "60354463b73f",
+          "ts": "91590577d4ec"
+        },
+        "result": "pass",
+        "evidence": "PASS. One change since the pass at 0d45f71577: the models meant are now those with a cup and a cap 'whose braiding is a multiple of c_q', which is the hypothesis of thm:vacuum-ring-sqrt-q. Everything else, the Lean included, is unchanged; the Lean was compiled at 0d45f71577 (axioms: propext, Quot.sound)."
       }
     ],
     "proof-substantive": [

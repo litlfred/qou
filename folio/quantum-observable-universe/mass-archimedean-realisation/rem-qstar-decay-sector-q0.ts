@@ -15,6 +15,7 @@ export default remark({
     "mu-p-tension",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Values refreshed to the CODATA-2022 neutron Q-value, from the witness qbeta-c3-imq-qstar-ladder-amplification (q* = 1.109978512558623839574375, -544.49% of the anchor interval) and qstar_anchor_interval_convention_probe.py. The previous text quoted q* = 1.10997859303152 at 79.7% of the interval, which belongs to the earlier Q-value 0.78233341 MeV." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The computation is recorded in [`qbeta_c3_imq_qstar_ladder_amplification_probe.py`](../../../computations/qbeta/qbeta_c3_imq_qstar_ladder_amplification_probe.py) (witness [`qbeta-c3-imq-qstar-ladder-amplification.witness.json`](../../../computations/qbeta/qbeta-c3-imq-qstar-ladder-amplification.witness.json))." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean is likewise untouched: `qstarRootStrictMonoInAnchor` and `qstarRootUniqueInAnchor` are stated about an abstract $\\Phi$ with a `StrictMonoOn` hypothesis and never mention $z$ or $\\alpha$" },
     {

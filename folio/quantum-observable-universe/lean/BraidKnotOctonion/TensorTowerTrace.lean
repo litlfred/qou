@@ -10,7 +10,9 @@ set_option autoImplicit false
 
 namespace QOU.SchurWeyl.TwoRow
 
-open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.SemisimpleCriterion
+open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.UniformSplitting
+open QOU.SchurWeyl.SemisimpleCriterion hiding rep rep_σ rep_qJM repAll repAll_apply repAll_bijective
+  repAll_surjective diagAlg isUnit_coupling single_elem_mem single_elem_self_mem
 open QOU.SchurWeyl.QuantumGLRing (Tensor braidEnd rhoGL rhoGL_σ weightEnd weightEnd_apply cartanEnd
   kSl2 sl2GensEnd uqGensCartan content_zero_add_content_one)
 open QOU.SchurWeyl.QuantumGL (content braidEnd_apply_word)
