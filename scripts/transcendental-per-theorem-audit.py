@@ -104,6 +104,7 @@ DEBT = {
         r"|\bexists_isLUB\b|\bCompleteSpace\b|\bNormedAlgebra\s+ℂ|\bsqrt_\w+",
     "topology": r"\bdist\b|\bnndist\b|\bedist\b|\bdist_\w+|\bEuclideanGeometry\.\w+|\bEuclideanSpace\b"
         r"|\bLinearIsometry\w*|\bIsometry\w*|\bIsometryEquiv\b|\bContinuous\w*|\bIsCompact\b|\bMetric\.\w+|\bIsOpen\b|\bIsClosed\b|\bcontinuous_\w+"
+        r"|\bIsEmbedding\b|\bIsInducing\b|\bIsOpenEmbedding\b|\bIsClosedEmbedding\b|\bHomeomorph\b|≃ₜ"
         r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
     # The norm is the archimedean absolute value (on ℂ it is √(re² + im²)); owner card
     # 2026-12-14 "Teach the audit real powers". `Complex.normSq` and `|x|` on an ordered
