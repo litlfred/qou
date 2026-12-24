@@ -2,6 +2,8 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.Basic
+import Mathlib.Topology.Separation.Basic
+import Mathlib.Order.Filter.Finite
 
 /-!
 # The confinement level read from block energies
@@ -49,10 +51,17 @@ def term (y : Λ → R) (χ : Λ → A →ₗ[R] R) (x : A) (l : Λ) : R := y l 
 def support (y : Λ → R) (χ : Λ → A →ₗ[R] R) (x : A) : Finset Λ :=
   univ.filter fun l => term y χ x l ≠ 0
 
+/-- The highest index `lev λ` of a block on which the family `t` of terms is nonzero, and `0`
+when there is none. -/
+def levelOf (lev : Λ → ℕ) (t : Λ → R) : ℕ := (univ.filter fun l => t l ≠ 0).sup lev
+
 /-- **The block-energy level** of `x`: the highest energy index `lev λ` of a block on which the
 trace of `x` has a nonzero term, and `0` when there is none. -/
 def level (lev : Λ → ℕ) (y : Λ → R) (χ : Λ → A →ₗ[R] R) (x : A) : ℕ :=
   (support y χ x).sup lev
+
+theorem level_eq_levelOf (lev : Λ → ℕ) (y : Λ → R) (χ : Λ → A →ₗ[R] R) (x : A) :
+    level lev y χ x = levelOf lev (term y χ x) := rfl
 
 variable (lev : Λ → ℕ) (y : Λ → R) (χ : Λ → A →ₗ[R] R)
 
@@ -146,5 +155,53 @@ theorem sum_gradedTrace [DecidableEq Λ] {x : A} {N : ℕ} (h : level lev y χ x
 theorem map_gradedTrace_eq_zero {M : Type*} [AddCommMonoid M] (res : R →+ M) {x : A} {ℓ : ℕ}
     (h : level lev y χ x < ℓ) : res (gradedTrace lev y χ x ℓ) = 0 := by
   rw [gradedTrace_eq_zero lev y χ h, map_zero]
+
+/-- **The graded trace on the blocks**, bundled: the trace of `x` is the sum of its graded
+pieces up to any `N` at least the level, and every graded piece above the level vanishes. -/
+theorem graded_trace_block_sum [DecidableEq Λ] (x : A) :
+    (∀ N, level lev y χ x ≤ N →
+      ∑ ℓ ∈ range (N + 1), gradedTrace lev y χ x ℓ = ∑ l, term y χ x l) ∧
+    ∀ ℓ, level lev y χ x < ℓ → gradedTrace lev y χ x ℓ = 0 :=
+  ⟨fun _ h => sum_gradedTrace lev y χ h, fun _ h => gradedTrace_eq_zero lev y χ h⟩
+
+/-! ### Existence, uniqueness and local constancy -/
+
+/-- **Existence of the level** (`prop:confinement-level-exists`): the level is at most the top
+energy index, it is the least index with no nonzero term above it, and the trace lives at or
+below it. -/
+theorem confinement_level_exists (x : A) :
+    level lev y χ x ≤ univ.sup lev ∧
+    (∀ ℓ, level lev y χ x ≤ ℓ ↔ ∀ l, ℓ < lev l → term y χ x l = 0) ∧
+    ∑ l, term y χ x l =
+      ∑ l ∈ univ.filter (fun l => lev l ≤ level lev y χ x), term y χ x l :=
+  ⟨level_le_top lev y χ, fun _ => level_le_iff lev y χ, trace_eq_sum_le lev y χ le_rfl⟩
+
+/-- **Uniqueness of the level** (`prop:confinement-level-unique`): an index with no nonzero
+term above it, and at most every other such index, is the level. -/
+theorem level_unique {x : A} {ℓ : ℕ} (h : ∀ l, ℓ < lev l → term y χ x l = 0)
+    (hmin : ∀ ℓ', (∀ l, ℓ' < lev l → term y χ x l = 0) → ℓ ≤ ℓ') : ℓ = level lev y χ x :=
+  le_antisymm (hmin _ fun _ hl => level_spec lev y χ hl) ((level_le_iff lev y χ).2 h)
+
+/-- **Local constancy of the level** (`prop:confinement-local-constancy`). Let the energy
+indices `lev q` and the terms `t q` depend on a parameter `q` in a topological space, the terms
+continuously, with values in a T1 space. If near `q₀` the energy indices do not change, and each
+term that vanishes at `q₀` vanishes near `q₀`, then the level is constant near `q₀`. -/
+theorem eventually_levelOf_eq {Q : Type*} [TopologicalSpace Q] [TopologicalSpace R] [T1Space R]
+    {lev : Q → Λ → ℕ} {t : Q → Λ → R} {q₀ : Q} (ht : ∀ l, ContinuousAt (fun q => t q l) q₀)
+    (hlev : ∀ l, ∀ᶠ q in nhds q₀, lev q l = lev q₀ l)
+    (hz : ∀ l, t q₀ l = 0 → ∀ᶠ q in nhds q₀, t q l = 0) :
+    ∀ᶠ q in nhds q₀, levelOf (lev q) (t q) = levelOf (lev q₀) (t q₀) := by
+  have hsupp : ∀ l, ∀ᶠ q in nhds q₀, (t q l ≠ 0 ↔ t q₀ l ≠ 0) := fun l => by
+    by_cases h0 : t q₀ l = 0
+    · filter_upwards [hz l h0] with q hq
+      simp [hq, h0]
+    · filter_upwards [(ht l).eventually_ne h0] with q hq
+      simp [hq, h0]
+  filter_upwards [Filter.eventually_all.2 hsupp, Filter.eventually_all.2 hlev] with q h1 h2
+  unfold levelOf
+  have hs : (univ.filter fun l => t q l ≠ 0) = univ.filter fun l => t q₀ l ≠ 0 := by
+    ext l; simp only [mem_filter, mem_univ, true_and]; exact h1 l
+  rw [hs]
+  exact Finset.sup_congr rfl fun l _ => h2 l
 
 end QOU.HeckeTL.BlockEnergyLevel
