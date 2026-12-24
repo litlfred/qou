@@ -61,11 +61,11 @@ theorem isLoop_of_knot {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : L.k = 1) {F
   have m : ∀ {x}, x ∈ F ↔ x ∈ L.dedges := fun {x} => by rw [← hF]; rfl
   have one : ∀ i j : Fin L.k, i = j := fun i j => Fin.ext (by have := i.2; have := j.2; omega)
   let i₀ : Fin L.k := ⟨0, by omega⟩
-  refine ⟨⟨_, m.2 ⟨i₀, 0, rfl⟩⟩, fun h h' => dedges_fst_unique (m.1 h) (m.1 h'), fun h h' => dedges_snd_unique (m.1 h) (m.1 h'), fun {a b} h => ?_,
+  refine ⟨⟨_, m.2 ⟨i₀, 0, rfl⟩⟩, fun h h' => PolygonalLink.dedges_fst_unique (m.1 h) (m.1 h'), fun h h' => PolygonalLink.dedges_snd_unique (m.1 h) (m.1 h'), fun {a b} h => ?_,
     fun E hE h0 hcl => ?_⟩
   · obtain ⟨i, j, e⟩ := m.1 h
-    refine ⟨_, m.2 ⟨i, (L.comp i).next j, ?_⟩⟩
-    rw [(Prod.ext_iff.1 e).2]
+    obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 e
+    exact ⟨(L.comp i).v ((L.comp i).next ((L.comp i).next j)), m.2 ⟨i, (L.comp i).next j, rfl⟩⟩
   · obtain ⟨x, hx⟩ := h0
     obtain ⟨i, j, rfl⟩ := m.1 (hE hx)
     have step : ∀ n : ℕ, (((L.comp i).v (((L.comp i).next^[n]) j), (L.comp i).v ((L.comp i).next (((L.comp i).next^[n]) j)))) ∈ E := by
@@ -79,8 +79,173 @@ theorem isLoop_of_knot {L : PolygonalLink ℝ (Fin 3 → ℝ)} (hL : L.k = 1) {F
     obtain ⟨i', l, rfl⟩ := m.1 hy
     obtain rfl := one i i'
     obtain ⟨n, hn⟩ : ∃ n : ℕ, ((L.comp i).next^[n]) j = l := by
-      sorry
+      refine ⟨((L.comp i).n + 1 - j.val) + l.val, Fin.ext ?_⟩
+      rw [Polygon.iterate_next_val, ← add_assoc, show j.val + ((L.comp i).n + 1 - j.val) = (L.comp i).n + 1 by have := j.2; omega, Nat.add_mod_left,
+        Nat.mod_eq_of_lt l.2]
     rw [← hn]; exact step n
+
+/-! ## A large triangle in a plane -/
+
+/-- The surface with one triangle. -/
+theorem exists_triangleDisc {p : Fin 3 → Fin 3 → ℝ} (hp : Frame ℝ (p 0) (p 1) (p 2)) : ∃ (L : PolygonalLink ℝ (Fin 3 → ℝ)) (S : SeifertSurface L),
+    L.dedges = {(p 0, p 1), (p 1, p 2), (p 2, p 0)} ∧ L.k = 1 ∧ S.Connected ∧ S.euler = 1 ∧ Set.range S.pos = Set.range p ∧
+      ∃ t, ∀ k, S.pos (S.tri t k) = p k := by
+  obtain ⟨M, hM, hU⟩ := exists_triangle hp
+  have hk : M.k = 1 := hU.card_eq.symm
+  let S : SeifertSurface M :=
+    { V := Fin 3
+      T := Unit
+      pos := p
+      tri := fun _ => id
+      tri_injective := fun _ => Function.injective_id
+      meets := fun _ _ t s ht hs h => unique_of_frame (p := id) hp ht hs h
+      coherent := by
+        rintro ⟨_, i⟩ ⟨_, j⟩ h
+        exact Prod.ext rfl (congrArg Prod.fst h)
+      used := fun v => ⟨(), v, rfl⟩
+      fan := fun _ _ _ _ _ => Relation.ReflTransGen.refl
+      boundary := by
+        rw [hM]
+        ext e
+        constructor
+        · rintro (rfl | rfl | rfl)
+          · exact ⟨(), 0, rfl, fun _ l h => by revert l; decide⟩
+          · exact ⟨(), 1, rfl, fun _ l h => by revert l; decide⟩
+          · exact ⟨(), 2, rfl, fun _ l h => by revert l; decide⟩
+        · rintro ⟨-, i, rfl, -⟩
+          fin_cases i
+          exacts [Or.inl rfl, Or.inr (Or.inl rfl), Or.inr (Or.inr rfl)] }
+  refine ⟨M, S, hM, hk, ⟨⟨()⟩, fun _ _ => Relation.ReflTransGen.refl⟩, ?_, rfl, (), fun k => rfl⟩
+  have h1 := S.two_mul_euler
+  have h2 : S.bdry.card = 3 := by
+    change ((univ.image fun x : Unit × Fin 3 => ((id x.2 : Fin 3), (id (x.2 + 1) : Fin 3))).filter
+      fun e => e.swap ∉ (univ.image fun x : Unit × Fin 3 => ((id x.2 : Fin 3), (id (x.2 + 1) : Fin 3)))).card = 3
+    decide
+  have h3 : Fintype.card S.V = 3 := rfl
+  have h4 : Fintype.card S.T = 1 := rfl
+  rw [h2, h3, h4] at h1
+  push_cast at h1; linarith
+
+/-- **A triangle in a plane with given points in its interior.** -/
+theorem exists_bigTriangle (he : φ e = 1) {Z : Set (Fin 3 → ℝ)} (hZ : Z.Finite) (hZc : ∀ z ∈ Z, φ z = c) :
+    ∃ p : Fin 3 → Fin 3 → ℝ, Frame ℝ (p 0) (p 1) (p 2) ∧ (∀ k, φ (p k) = c) ∧ ∀ z ∈ convexHull ℝ Z, z ∈ convexHull ℝ (Set.range p) ∧
+      ∀ k, z ∉ segment ℝ (p k) (p (k + 1)) := by
+  -- two directions in the plane
+  obtain ⟨u, v, hu, hv, huv⟩ : ∃ u v, φ u = 0 ∧ φ v = 0 ∧ ∀ s t : ℝ, s • u + t • v = 0 → s = 0 ∧ t = 0 := by
+    have h1 := φ.finrank_range_add_finrank_ker
+    have h2 : LinearMap.range φ = ⊤ := LinearMap.range_eq_top.2 fun r => ⟨r • e, by rw [map_smul, he, smul_eq_mul, mul_one]⟩
+    rw [h2, finrank_top, Module.finrank_self, Module.finrank_fin_fun] at h1
+    let b := Module.finBasisOfFinrankEq ℝ (LinearMap.ker φ) (by omega : Module.finrank ℝ (LinearMap.ker φ) = 2)
+    refine ⟨b 0, b 1, (b 0).2, (b 1).2, fun s t h => ?_⟩
+    have h3 := Fintype.linearIndependent_iff.1 b.linearIndependent ![s, t] (by
+      rw [Fin.sum_univ_two]; exact Subtype.ext h)
+    exact ⟨h3 0, h3 1⟩
+  set o := c • e with ho
+  have hoc : φ o = c := by rw [ho, map_smul, he, smul_eq_mul, mul_one]
+  have hF : Frame ℝ o (o + u) (o + v) := fun s t h => huv s t (by rw [← h]; module)
+  obtain ⟨C⟩ := exists_coords hF
+  have eW : ∀ x, φ x = 0 → x = C.U x • u + C.V x • v := by
+    -- `u, v` span the directions of the plane
+    have g : ∀ x, x = C.U x • u + C.V x • v + (x - C.U x • u - C.V x • v) := fun x => by module
+    have Uu := C.Ub; have Vu := C.Vb; have Wu := C.Wb; have Uv := C.Uc; have Vv := C.Vc; have Wv := C.Wc
+    rw [add_sub_cancel_left] at Uu Vu Wu Uv Vv Wv
+    set d := e - C.U e • u - C.V e • v with hd
+    have dU : C.U d = 0 := by rw [hd, map_sub, map_sub, map_smul, map_smul, Uu, Uv]; simp
+    have dV : C.V d = 0 := by rw [hd, map_sub, map_sub, map_smul, map_smul, Vu, Vv]; simp
+    have dφ : φ d = 1 := by rw [hd, map_sub, map_sub, map_smul, map_smul, hu, hv, he]; simp
+    have dW : C.W d ≠ 0 := fun h => by rw [C.eq_zero d dU dV h, map_zero] at dφ; exact zero_ne_one dφ
+    intro x hx
+    set y := x - C.U x • u - C.V x • v with hy
+    have yU : C.U y = 0 := by rw [hy, map_sub, map_sub, map_smul, map_smul, Uu, Uv]; simp
+    have yV : C.V y = 0 := by rw [hy, map_sub, map_sub, map_smul, map_smul, Vu, Vv]; simp
+    have yφ : φ y = 0 := by rw [hy, map_sub, map_sub, map_smul, map_smul, hu, hv, hx]; simp
+    have hyd : C.W d • y - C.W y • d = 0 := by
+      refine C.eq_zero _ ?_ ?_ ?_
+      · rw [map_sub, map_smul, map_smul, yU, dU]; simp
+      · rw [map_sub, map_smul, map_smul, yV, dV]; simp
+      · rw [map_sub, map_smul, map_smul, smul_eq_mul, smul_eq_mul]; ring
+    have h1 : C.W y = 0 := by
+      have := congrArg φ hyd
+      rw [map_sub, map_smul, map_smul, yφ, dφ, map_zero] at this
+      simpa using this
+    rw [h1, zero_smul, sub_zero] at hyd
+    have h2 : y = 0 := (smul_eq_zero.1 hyd).resolve_left dW
+    have h3 := g x
+    rw [← hy, h2, add_zero] at h3; exact h3
+  -- a bound for the coordinates
+  obtain ⟨N, hN⟩ : ∃ N : ℝ, ∀ z ∈ Z, |C.U (z - o)| ≤ N ∧ |C.V (z - o)| ≤ N := by
+    obtain ⟨N₁, h1⟩ := (hZ.image fun z => |C.U (z - o)|).bddAbove
+    obtain ⟨N₂, h2⟩ := (hZ.image fun z => |C.V (z - o)|).bddAbove
+    exact ⟨max N₁ N₂, fun z hz => ⟨(h1 ⟨z, hz, rfl⟩).trans (le_max_left _ _), (h2 ⟨z, hz, rfl⟩).trans (le_max_right _ _)⟩⟩
+  replace hZc : ∀ z ∈ convexHull ℝ Z, φ z = c := fun z hz => by
+    have : convexHull ℝ Z ⊆ {x | φ x = c} := convexHull_min hZc (convex_hyperplane φ.isLinear c)
+    exact this hz
+  replace hN : ∀ z ∈ convexHull ℝ Z, |C.U (z - o)| ≤ N ∧ |C.V (z - o)| ≤ N := by
+    have key : ∀ f : (Fin 3 → ℝ) →ₗ[ℝ] ℝ, (∀ z ∈ Z, |f (z - o)| ≤ N) → ∀ z ∈ convexHull ℝ Z, |f (z - o)| ≤ N := fun f h z hz => by
+      have h1 : convexHull ℝ Z ⊆ {x | f x ≤ f o + N} := convexHull_min (fun x hx => by
+        have := (abs_le.1 (h x hx)).2; rw [map_sub] at this; change f x ≤ f o + N; linarith) (convex_halfSpace_le f.isLinear _)
+      have h2 : convexHull ℝ Z ⊆ {x | f o - N ≤ f x} := convexHull_min (fun x hx => by
+        have := (abs_le.1 (h x hx)).1; rw [map_sub] at this; change f o - N ≤ f x; linarith) (convex_halfSpace_ge f.isLinear _)
+      have g1 : f z ≤ f o + N := h1 hz
+      have g2 : f o - N ≤ f z := h2 hz
+      rw [map_sub]; exact abs_le.2 ⟨by linarith, by linarith⟩
+    exact fun z hz => ⟨key C.U (fun z hz => (hN z hz).1) z hz, key C.V (fun z hz => (hN z hz).2) z hz⟩
+  set R := |N| + 1 with hR
+  have hR0 : 0 < R := by positivity
+  set M := 4 * R with hM
+  have hM0 : 0 < M := by positivity
+  set a := o - R • u - R • v with ha
+  let p : Fin 3 → Fin 3 → ℝ := ![a, a + M • u, a + M • v]
+  have e0 : p 0 = a := rfl
+  have e1 : p 1 = a + M • u := rfl
+  have e2 : p 2 = a + M • v := rfl
+  have hF' : Frame ℝ (p 0) (p 1) (p 2) := by
+    rw [e0, e1, e2]
+    intro s t h
+    obtain ⟨h1, h2⟩ := huv (s * M) (t * M) (by rw [← h]; module)
+    exact ⟨(mul_eq_zero.1 h1).resolve_right hM0.ne', (mul_eq_zero.1 h2).resolve_right hM0.ne'⟩
+  have hac : φ a = c := by rw [ha, map_sub, map_sub, map_smul φ R u, map_smul φ R v, hu, hv, hoc]; simp
+  refine ⟨p, hF', fun k => ?_, fun z hz => ?_⟩
+  · fin_cases k
+    · exact hac
+    · change φ (a + M • u) = c; rw [map_add, map_smul, hu, hac]; simp
+    · change φ (a + M • v) = c; rw [map_add, map_smul, hv, hac]; simp
+  obtain ⟨h1, h2⟩ := hN z hz
+  have hNR : N < R := by have := le_abs_self N; linarith
+  obtain ⟨h3, h4⟩ := abs_le.1 h1
+  obtain ⟨h5, h6⟩ := abs_le.1 h2
+  -- the weights
+  let w : Fin 3 → ℝ := ![1 - (C.U (z - o) + R) / M - (C.V (z - o) + R) / M, (C.U (z - o) + R) / M, (C.V (z - o) + R) / M]
+  have w1 : 0 < (C.U (z - o) + R) / M := div_pos (by linarith) hM0
+  have w2 : 0 < (C.V (z - o) + R) / M := div_pos (by linarith) hM0
+  have w0 : 0 < 1 - (C.U (z - o) + R) / M - (C.V (z - o) + R) / M := by
+    have g1 : (C.U (z - o) + R) / M < 1 / 2 := (div_lt_iff₀ hM0).2 (by linarith)
+    have g2 : (C.V (z - o) + R) / M < 1 / 2 := (div_lt_iff₀ hM0).2 (by linarith)
+    linarith
+  have hw : ∀ k, 0 < w k := fun k => by fin_cases k; exacts [w0, w1, w2]
+  have hz' : z = realize p w := by
+    have h7 := eW (z - o) (by rw [map_sub, hoc, hZc z hz, sub_self])
+    have g1 : (C.U (z - o) + R) / M * M = C.U (z - o) + R := div_mul_cancel₀ _ hM0.ne'
+    have g2 : (C.V (z - o) + R) / M * M = C.V (z - o) + R := div_mul_cancel₀ _ hM0.ne'
+    unfold realize
+    rw [Fin.sum_univ_three]
+    change z = (1 - (C.U (z - o) + R) / M - (C.V (z - o) + R) / M) • a + ((C.U (z - o) + R) / M) • (a + M • u) + ((C.V (z - o) + R) / M) • (a + M • v)
+    have : (1 - (C.U (z - o) + R) / M - (C.V (z - o) + R) / M) • a + ((C.U (z - o) + R) / M) • (a + M • u) + ((C.V (z - o) + R) / M) • (a + M • v) =
+        a + ((C.U (z - o) + R) / M * M) • u + ((C.V (z - o) + R) / M * M) • v := by module
+    rw [this, g1, g2, ha]
+    have h8 : z = o + (C.U (z - o) • u + C.V (z - o) • v) := by rw [← h7]; module
+    nth_rewrite 1 [h8]; module
+  have hbary : IsBaryOn (univ : Finset (Fin 3)) w := ⟨fun k => (hw k).le, by
+      rw [Fin.sum_univ_three]; change 1 - (C.U (z - o) + R) / M - (C.V (z - o) + R) / M + (C.U (z - o) + R) / M + (C.V (z - o) + R) / M = 1; ring,
+    fun k hk => absurd (mem_univ k) hk⟩
+  refine ⟨?_, fun k h => ?_⟩
+  · rw [← Set.image_univ, ← coe_univ]; exact mem_hull_iff.2 ⟨w, hbary, hz'.symm⟩
+  · obtain ⟨r, s, hr, hs, hrs, h⟩ := h
+    obtain ⟨g1, g2⟩ := isBaryOn_pair (pos := p) (A := {k, k + 1}) (x := k) (y := k + 1) (by simp) (by simp) hr hs hrs
+    have := weights_unique hF' hbary g1 (hz'.symm.trans (h.symm.trans g2.symm))
+    have h9 := hw (k + 2)
+    rw [this, g1.2.2 (k + 2) ((by decide : ∀ k : Fin 3, k + 2 ∉ ({k, k + 1} : Finset (Fin 3))) k)] at h9
+    exact lt_irrefl _ h9
 
 /-! ## Triangles in a plane -/
 
@@ -196,6 +361,41 @@ theorem edge_mem (he : φ e = 1) (hφ : ∀ t k, φ (Q.P t k) = c) {z w : Fin 3 
     exacts [(hzw (h.trans h'.symm)).elim, Or.inl ⟨h, h'⟩, Or.inr ⟨h, h'⟩, (hzw (h.trans h'.symm)).elim]
   rcases step hkl with rfl | rfl <;> rcases fin with ⟨h, h'⟩ | ⟨h, h'⟩
   exacts [⟨t, _, Or.inl ⟨h.symm, h'.symm⟩⟩, ⟨t, _, Or.inr ⟨h'.symm, h.symm⟩⟩, ⟨t, _, Or.inr ⟨h'.symm, h.symm⟩⟩, ⟨t, _, Or.inl ⟨h.symm, h'.symm⟩⟩]
+
+/-- **A point on a line that no triangle crosses, and on no edge, is a vertex.** -/
+theorem vertex_of_line (hφ : ∀ t k, φ (Q.P t k) = c) {z w : Fin 3 → ℝ} {ψ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ} (hl : ∀ x, φ x = c → ψ x = ψ z → ∃ r, x = pt z w r)
+    (side : ∀ t, (∀ k, ψ (Q.P t k) ≤ ψ z) ∨ ∀ k, ψ z ≤ ψ (Q.P t k)) (hn : ∀ t k, z ∉ openSegment ℝ (Q.P t k) (Q.P t (k + 1)))
+    (hc : ∃ t, z ∈ convexHull ℝ (Set.range (Q.P t))) : ∃ t k, Q.P t k = z := by
+  obtain ⟨t, ht⟩ := hc
+  have h1 : z ∈ convexHull ℝ {x ∈ Set.range (Q.P t) | ψ x = ψ z} := by
+    rcases side t with h | h
+    · exact mem_hull_plane (by rintro _ ⟨k, rfl⟩; exact h k) ht le_rfl
+    · have := mem_hull_plane (φ := -ψ) (c := -ψ z) (A := Set.range (Q.P t)) (by rintro _ ⟨k, rfl⟩; simpa using h k) ht (by simp)
+      simpa using this
+  have hF := Q.frame t
+  -- one of the vertices is not on the line
+  obtain ⟨n, hn'⟩ : ∃ n, ψ (Q.P t n) ≠ ψ z := by
+    by_contra hcon
+    push_neg at hcon
+    obtain ⟨r0, h0⟩ := hl _ (hφ t 0) (hcon 0)
+    obtain ⟨r1, h1⟩ := hl _ (hφ t 1) (hcon 1)
+    obtain ⟨r2, h2⟩ := hl _ (hφ t 2) (hcon 2)
+    have h3 := hF (r2 - r0) (-(r1 - r0)) (by rw [h0, h1, h2]; unfold pt; module)
+    have h4 : r1 = r0 := by have := h3.2; linarith
+    exact (ne_of_frame hF).1 (by rw [h0, h1, h4])
+  have h2 : z ∈ convexHull ℝ ({Q.P t (n + 1), Q.P t (n + 1 + 1)} : Set (Fin 3 → ℝ)) := by
+    refine convexHull_mono ?_ h1
+    rintro _ ⟨⟨k, rfl⟩, h⟩
+    rcases (by decide : ∀ n k : Fin 3, k = n ∨ k = n + 1 ∨ k = n + 1 + 1) n k with rfl | rfl | rfl
+    exacts [(hn' h).elim, Or.inl rfl, Or.inr rfl]
+  rw [convexHull_pair, segment_eq_image_lineMap] at h2
+  obtain ⟨r, ⟨r0, r1⟩, h3⟩ := h2
+  rw [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add] at h3
+  rcases r0.lt_or_eq with r0 | rfl
+  · rcases r1.lt_or_eq with r1 | rfl
+    · exact (hn t (n + 1) ⟨1 - r, r, by linarith, r0, by ring, by rw [← h3]; module⟩).elim
+    · exact ⟨t, n + 1 + 1, by rw [← h3]; module⟩
+  · exact ⟨t, n + 1, by rw [← h3]; module⟩
 
 end Triangles
 
