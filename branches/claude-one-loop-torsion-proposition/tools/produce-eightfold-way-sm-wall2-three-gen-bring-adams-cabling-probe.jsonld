@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/one-loop-torsion-proposition",
-    "sha": "e9b949604a94a509c0eca48758c9943818972b50",
+    "sha": "4a23f695e5b2c30e24a873bc7d56fcf8b851570e",
     "pr": "claude/one-loop-torsion-proposition",
-    "run": "51538729059"
+    "run": "51538817376"
   },
   "@graph": [
     {
