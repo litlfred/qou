@@ -47,13 +47,13 @@ theorem fibre_charge {q' : K} (hq : ∀ x, (1 - q') * x = 0 → x = 0) (X : Fin 
   constructor
   · intro h
     have h00 := h 0 0; have h11 := h 1 1; have h01 := h 0 1
-    simp [form, Fin.sum_univ_two] at h00 h11 h01
+    simp [form] at h00 h11 h01
     refine ⟨hq _ ?_, hq _ ?_, ?_⟩
     · linear_combination h00
     · linear_combination h11
     · linear_combination h01
   · rintro ⟨h10, h01, h11⟩ i j
-    fin_cases i <;> fin_cases j <;> simp [form, Fin.sum_univ_two, h10, h01, h11]
+    fin_cases i <;> fin_cases j <;> simp [form, h10, h01, h11]
 
 /-- **A charge that does not see colour vanishes**, up to `3`-torsion: the volume form of `W` carries
 the sum of the three line charges. -/
