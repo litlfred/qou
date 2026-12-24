@@ -72,6 +72,7 @@ import MathlibExt.SymmetricCasimir
 import MathlibExt.BringHodgeSplitting
 import MathlibExt.ThreeSymmetric
 import MathlibExt.ThreeSymmetricSkew
+import MathlibExt.ThreeSymmetricUnique
 import MathlibExt.UqRankTwoFibre
 import MathlibExt.TranscriptionFibreRankTwo
 import MathlibExt.TiltingSl2.Summand
