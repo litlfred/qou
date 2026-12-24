@@ -191,7 +191,7 @@ def main():
     wb.add_assertion("deuteron_sign_correct",
                      computed=1 if deut_b_pred > 0 else 0,
                      expected=1, tolerance=0)
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates transfer-matrix shell binding at canonical proton-anchored q_parameter.Q_MP"})
     print(f"\n✓ Witness: shell-binding-transfer-matrix.witness.json")
 
 

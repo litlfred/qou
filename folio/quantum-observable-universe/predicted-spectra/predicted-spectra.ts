@@ -302,6 +302,7 @@ export default chapter({
             "fine-structure-intro",
             "dirac-coulomb-large-component",
             "dirac-coulomb-first-order",
+            "ribbon-twist-spin-orbit-eigenvalue",
             "bohr-kinetic-scale-from-dirac",
           ],
         }),

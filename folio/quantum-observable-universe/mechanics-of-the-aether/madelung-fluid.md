@@ -16,6 +16,9 @@ where $Q_q$ is the $q$-deformed Bohm quantum potential, called the quantum press
 
 **Chart.** The [$q$-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) is written in the Reeb phase $s$, with kinetic term $-\tfrac12\hbar_q\Delta_q$. In a fluid time $t = c\,s$ its Madelung split has quantum-potential prefactor $\hbar_q/(2c)$ and effective mass $m = \hbar_q c$. The prefactor $\hbar_q^2/2$ above, and a unit coefficient on the kinetic term $\tfrac12\lVert\nabla_A S\rVert^2$ of the phase equation, are this split in the chart $c = t_P = 1/\hbar_q$, that is, in units with $c_q = 1$, where $m = 1$. In Reeb time ($c = 1$) the same split has $m = \hbar_q$. The mass is fixed by the chart, not by a separate constant.
 
+**The chart.**
+These equations are written in the [$q$-connection](#ex:q-connection) chart in units with $c_q = 1$, in which one Reeb step and one edge both have length $\hbar_q$. In that chart the kinetic coefficient $\tfrac{1}{2}\hbar_q$ of the [$q$-deformed Schrödinger equation](#rem:schrodinger-jet-coaction) becomes $\hbar_q^2/2$. The mass parameter of the split is therefore $m = 1$, which is the rest energy $m c_q^2 = 1$ of the chart and not an inertial mass. This is why the velocity is $v = \nabla_A S$ with no mass factor and the prefactor of $Q_q$ is $\hbar_q^2/(2m) = \hbar_q^2/2$. Nelson's diffusion constant of the split is $D = \hbar_q/(2m) = \hbar_q/2$.
+
 **$|\psi|^2$ as fluid density; $q$ as :refterm[brane]{#brane} thickness.**
 The [aether parameter](#def:aether-parameter) $q$ modulates the effective thickness of the quantum fluid. The prefactor of $Q_q$ is $\hbar_q^2/2$ with $\hbar_q = 1 - q^{-1}$. As $q \to 1$ it tends to $0$ and the Euler equation loses the $Q_q$ term; as $q \to \infty$ it increases to $1/2$. No relation between $Q_q$ and inertial mass is derived.
 
