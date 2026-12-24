@@ -12474,6 +12474,7 @@ import QOU.Core.AmplitudeVariance
 import QOU.Core.FirstCoupling
 import QOU.Core.TwoLoopCubicWindow
 import QOU.StandardModel.Option4FermiDensityOfStates
+import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.MathlibExt.ExtendByZero
 import QOU.MathlibExt.SequenceSpan
@@ -12484,3 +12485,4 @@ import QOU.Core.ProtonMassSpectralActionBridge
 import QOU.StandardModel.JointVolumeCartanF8Bridge
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.BringCurveCKMHierarchy
+import QOU.StandardModel.YukawaGenerationSplittingBridge
