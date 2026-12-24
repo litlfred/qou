@@ -1,3 +1,4 @@
+---
 # qou-swr1
 $schema: bean/1.0.0
 title: Quantum Schur-Weyl duality for U_q(gl_d) over a commutative ring
