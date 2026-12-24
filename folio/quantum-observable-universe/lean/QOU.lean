@@ -272,6 +272,7 @@ import BraidKnotOctonion.SchenstedStandardCount
 import BraidKnotOctonion.SchenstedWordOfPermSurj
 import BraidKnotOctonion.SchenstedWordSurjectivity
 import BraidKnotOctonion.SecondMomentKernelVanishes
+import BraidKnotOctonion.SectorWeightKink
 import BraidKnotOctonion.SeminormalContentCasimir
 import BraidKnotOctonion.SeminormalRangeTop
 import BraidKnotOctonion.SeminormalRestriction
@@ -3640,6 +3641,7 @@ import QOU.Nuclear.DTBehrendParityObstruction
 import QOU.Nuclear.DTChiralityBarInvolutionLink
 import QOU.Nuclear.DTIndexAmplitudeE
 import QOU.Nuclear.DecayFibreBarParity
+import QOU.Nuclear.DecayFunctionalKink
 import QOU.Nuclear.DecayFunctionalUnification
 import QOU.Nuclear.DeformedSaddleCurve
 import QOU.Nuclear.DeformedShellQuadrupole
