@@ -473,8 +473,7 @@ theorem exists_normalForm (A B g : (K × K) ≃ₗ[K] (K × K)) (hB : B = g * A 
     have hd : (m : K) - (m : K)⁻¹ ≠ 0 := by
       intro h0
       apply hm
-      field_simp at h0
-      linear_combination h0
+      linear_combination (m : K) * h0 + mul_inv_cancel₀ hm0
     refine ⟨w + (-c / ((m : K) - (m : K)⁻¹)) • g v, ?_, ?_⟩
     · intro h0
       apply hw (c / ((m : K) - (m : K)⁻¹))
