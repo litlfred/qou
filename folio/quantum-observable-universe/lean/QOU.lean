@@ -9807,6 +9807,7 @@ import MathlibExt.QuantumSL2.FusionRule
 import MathlibExt.QuantumSL2.HalfTwist
 import MathlibExt.QuantumSL2.SimpleEnd
 import MathlibExt.QuantumSL2.KauffmanCrossing
+import MathlibExt.QuantumSL2.KauffmanSquare
 import MathlibExt.LinkDiagram.CycleParity
 import MathlibExt.LinkDiagram.PlaneParity
 import MathlibExt.LinkDiagram.CycleRank

@@ -238,6 +238,8 @@ export default chapter({
         "fusion-rule-semisimple-proof",
         "fusion-from-simple-fundamental-object",
         "fusion-from-simple-fundamental-object-proof",
+        "kauffman-fusion",
+        "kauffman-fusion-proof",
         "quantum-quotient-fusion",
         "quantum-quotient-fusion-proof",
         "first-step-causal-glide-and-spiroid-opening",
