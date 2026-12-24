@@ -41,6 +41,6 @@ def fiveTwoGluing : QOU.MathlibExt.GluingData 3 3 :=
     ![![1, 1, 0], ![1, 0, 0], ![1, 1, 0]]]⟩
 
 theorem fiveTwoShape_ne_zero : fiveTwoShape ≠ 0 :=
-  QOU.Knot.IdealTet.ne_zero_of_im_pos fiveTwoShape_im_pos
+  QOU.Core.PositiveImaginaryPart.ne_zero_of_map_pos Complex.imAddGroupHom fiveTwoShape_im_pos
 
 end QOU.Knot.FiveTwoVolume

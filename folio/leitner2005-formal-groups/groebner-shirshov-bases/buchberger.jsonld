@@ -17,6 +17,9 @@
     "papers/leitner2005-formal-groups/blocks/def-admissible-system",
     "papers/leitner2005-formal-groups/blocks/thm-division"
   ],
+  "proofs": [
+    "papers/leitner2005-formal-groups/blocks/prf-buchberger-criterion"
+  ],
   "cites": [
     "references/leitner2005",
     "references/leitnerpawloski2004"

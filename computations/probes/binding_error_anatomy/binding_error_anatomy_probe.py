@@ -36,7 +36,6 @@ sys.path.insert(0, os.path.join(COMP, "substrate"))
 sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 85
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
@@ -131,7 +130,7 @@ def d6(out):
     return res
 
 
-if __name__ == "__main__":
+def _main():
     mt = json.load(open(MT))
     s = mt["data"]["summary"]
     bp = {(r["Z"], r["N"]): r.get("B_3d_cas_MeV") or r["B_pred_MeV"] for r in mt["data"]["rows"] if r.get("B_pred_MeV")}  # lattice-Coulomb column (production B_pred moved to corpus Coulomb 2026-12-04)
@@ -216,3 +215,8 @@ if __name__ == "__main__":
         "n_nuclides": len(out), "D1_reproduces_witness": bool(D1), "D1_max_abs_diff_MeV": mp.nstr(worst, 5),
         "D2_by_band": D2, "D3_residual_shapes": D3, "D4_overall_scale": D4, "D5_coulomb_scale": D5, "D6_corpus_coulomb": D6,
         "seconds": int(time.time() - T0)}, indent=1)
+
+
+if __name__ == "__main__":
+    with mp.workdps(max(85, mp.mp.dps)):
+        _main()

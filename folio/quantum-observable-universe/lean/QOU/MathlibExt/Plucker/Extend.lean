@@ -18,7 +18,8 @@ open Polynomial IntermediateField
 
 namespace RiemannRoch
 
-variable {k K F : Type*} [Field k] [Field K] [Field F] [Algebra k K] [Algebra K F] [Algebra k F]
+variable {k K F : Type*} [CommRing k] [IsDomain k] [Field K] [Field F] [Algebra k K] [Algebra K F]
+    [Algebra k F]
   [IsScalarTower k K F] [FiniteDimensional K F] [Algebra.IsSeparable K F]
 
 /-- **Derivations extend along finite separable extensions.** -/
