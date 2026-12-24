@@ -8,11 +8,13 @@ import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
 import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCounterexample
 import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
+import Leitner2005.RingTheory.GroebnerShirshov.LeadingMonomialCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
 import Leitner2005.RingTheory.GroebnerShirshov.OrderedBasis
 import Leitner2005.RingTheory.GroebnerShirshov.PBW
 import Leitner2005.RingTheory.GroebnerShirshov.PBWUniversal
+import Leitner2005.RingTheory.GroebnerShirshov.RingNormalForms
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.BiderivationRigidity
 import Leitner2005.Thesis.ChangeOfBasis
@@ -73,7 +75,12 @@ General results:
   Gröbner–Shirshov, and PBW, for any ordered basis (Prop. 3.2.1, Cor. 3.2.2);
 * `Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms` (`GroebnerShirshov`, imports `UGB`):
   over a field, `A = I ⊕ O(I)` and the leading-monomial criterion for a Gröbner basis
-  (Props. 3.1.5, 3.1.6).
+  (Props. 3.1.5, 3.1.6);
+* `Leitner2005.RingTheory.GroebnerShirshov.RingNormalForms` (`GroebnerShirshov.RingNormalForms`):
+  over any commutative ring, `A = I ⊕ O(I)` exactly when `I` has monic leading elements
+  (Prop. 3.1.5);
+* `Leitner2005.RingTheory.GroebnerShirshov.LeadingMonomialCriterion` (`GroebnerShirshov`): the
+  leading-monomial criterion over any commutative ring, for unital sets (Prop. 3.1.6).
 
 Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the preprint's
 `Leitner2005`, `Leitner2005.DistPresentation`):

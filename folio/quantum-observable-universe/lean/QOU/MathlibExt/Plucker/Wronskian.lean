@@ -349,7 +349,8 @@ end derivation
 
 section order
 
-variable {K : Type*} [Field K] {k : Type*} [Field k] [Algebra k K] {ν : K → ℤ} (hν : IsNormVal ν)
+variable {K : Type*} [Field K] {k : Type*} [CommRing k] [IsDomain k] [Algebra k K] {ν : K → ℤ}
+    (hν : IsNormVal ν)
   (E : Derivation k K K)
 
 include hν in

@@ -18,6 +18,7 @@ theorem term_bound {N n k : ℕ} {R : ℝ} (hN : 24 ≤ N) (hR : 0 ≤ R) (hRN :
     |whiteheadTerm N n k - ampB N * whitehead2DGauss N n k|
       ≤ ampB N * (whitehead2DGauss N n k * winF N R + tailF N R) := by
   have hpi3 := Real.pi_gt_three
+  have hQ : ∀ x y : ℝ, 0 ≤ Qf x y := QOU.Core.WhiteheadWindowAlgebra.quad_nonneg
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have hnk : n + k ≤ N - 1 := by omega
   have hSpos : 0 < whiteheadTerm N n k := whiteheadTerm_pos (by omega)
@@ -54,7 +55,7 @@ theorem term_bound {N n k : ℕ} {R : ℝ} (hN : 24 ≤ N) (hR : 0 ≤ R) (hRN :
     have hS0pos : 0 < whiteheadTerm N (N / 2) (N / 4) := whiteheadTerm_pos (by omega)
     have hlogB : Real.log (whiteheadTerm N (N / 2) (N / 4)) ≤ Dw N (N / 2) (N / 4) := by
       unfold Dw
-      have := Qf_nonneg (((N / 2 : ℕ) : ℝ) - N / 2) (((N / 4 : ℕ) : ℝ) - N / 4)
+      have := hQ (((N / 2 : ℕ) : ℝ) - N / 2) (((N / 4 : ℕ) : ℝ) - N / 4)
       have : 0 ≤ π / N * Qf (((N / 2 : ℕ) : ℝ) - N / 2) (((N / 4 : ℕ) : ℝ) - N / 4) := by positivity
       linarith
     have hSle : whiteheadTerm N n k
@@ -63,10 +64,10 @@ theorem term_bound {N n k : ℕ} {R : ℝ} (hN : 24 ≤ N) (hR : 0 ≤ R) (hRN :
       apply Real.exp_le_exp.mpr; linarith
     have hEle : whitehead2DGauss N n k ≤ Real.exp (-(R ^ 2 / (2 * N))) := by
       rw [hE]; apply Real.exp_le_exp.mpr
-      have hq := Qf_ge_out hR hout
+      have hq : R ^ 2 ≤ 2 * Qf x y := QOU.Core.WhiteheadWindowAlgebra.sq_le_two_mul_quad hR hout
       have : R ^ 2 / (2 * N) ≤ π / N * Qf x y := by
         rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) hNpos]
-        have hQ0 : 0 ≤ Qf x y := Qf_nonneg x y
+        have hQ0 : 0 ≤ Qf x y := hQ x y
         have h1 : R ^ 2 ≤ π * Qf x y * 2 := by nlinarith
         have := mul_le_mul_of_nonneg_right h1 hNpos.le
         linarith

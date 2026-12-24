@@ -23,7 +23,8 @@ namespace RiemannRoch
 variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E] {ν : E → ℤ}
 
 /-- The values of functions at a point. -/
-def HasValues (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k E] (ν : E → ℤ) : Prop :=
+def HasValues (k : Type*) {E : Type*} [CommRing k] [IsDomain k] [Field E] [Algebra k E]
+    (ν : E → ℤ) : Prop :=
   ∀ f : E, Near ν 0 f → ∃ c : k, Near ν 1 (f - algebraMap k E c)
 
 section fix
