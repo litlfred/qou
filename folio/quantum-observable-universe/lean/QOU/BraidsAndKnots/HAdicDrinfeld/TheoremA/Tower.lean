@@ -203,20 +203,17 @@ theorem compatible_isAssociator_unique (hc : ∀ n, c n ^ n = 0)
     (hR n ▸ rHalf_sub_one (t n) (Nat.le_add_left 1 (n + 1)) (c n))
     (fun a => hR n ▸ rHalf_commute_comul (t n) (hs n) (ht n) (n + 2) (c n) a)
     (fun _ hX => hR n ▸ rHalf_commute (t n) (hs n) (ht n) hX (n + 2) (c n)) (h n) (h' n) (h1 n) (h1' n)
-  refine ⟨fun n => twistSeq (envelopeData (t n) (hs n) (ht n)) (Φ n) (Φ' n) (n + 2), key, fun n => ?_⟩
-  have e := envMap2_twistSeq (π n) (t (n + 1)) (hs (n + 1)) (ht (n + 1)) (t n) (hs n) (ht n)
-    (h0 (n + 1)) (h1 (n + 1)) (h1' (n + 1)) (n + 3)
-  rw [hΦ, hΦ'] at e
-  refine e.trans ?_
+  refine ⟨fun n => (twistSeq (envelopeData (t n) (hs n) (ht n)) (h0 n) ⟨Φ n, h1 n⟩ ⟨Φ' n, h1' n⟩ (n + 2) :
+    ((U n) ⊗[k n] (U n))ˣ), key, fun n => ?_⟩
+  refine (envMap2_twistSeq (π n) (t (n + 1)) (hs (n + 1)) (ht (n + 1)) (t n) (hs n) (ht n) (h0 (n + 1)) (h0 n)
+    ⟨Φ (n + 1), h1 (n + 1)⟩ ⟨Φ' (n + 1), h1' (n + 1)⟩ ⟨Φ n, h1 n⟩ ⟨Φ' n, h1' n⟩ (hΦ n) (hΦ' n) (n + 3)).trans ?_
   -- the step after the last one is trivial, because the twist already carries `Φ` to `Φ'`
-  have hT : twist (comul (k n) (L n)) (twistSeq (envelopeData (t n) (hs n) (ht n)) (Φ n) (Φ' n) (n + 2))
-      (Φ n) = Φ' n := (key n).2.2
-  have hst : stepTwist (envelopeData (t n) (hs n) (ht n)) (Φ' n) (Φ' n) = 1 := by
-    refine Units.ext ?_
-    rw [(stepTwist_val (t n) (hs n) (ht n) (h0 n) (h1' n) (h1' n)).1, sub_self, map_zero, map_zero, sub_zero,
-      Units.val_one]
-  change stepTwist _ (twist (comul (k n) (L n)) _ (Φ n)) (Φ' n) * _ = _
-  rw [hT, hst, one_mul]
+  refine (congrArg (· * _) (Units.ext ?_)).trans (one_mul _)
+  refine (stepTwist_val _ _ _ _).trans ?_
+  have hT := congrArg (Units.val (α := T3 (k n) (U n))) (key n).2.2
+  refine (congrArg (fun x => 1 - (envelopeData (t n) (hs n) (ht n)).s ((envelopeData (t n) (hs n) (ht n)).winv x))
+    (sub_eq_zero.2 hT.symm)).trans ?_
+  rw [map_zero, map_zero, sub_zero]; rfl
 
 end Tower
 

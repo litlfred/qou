@@ -12,7 +12,7 @@ with `Φ, Φ', R ≡ 1` modulo `c`:
   `CobarHomotopy.lean` and `W⁻¹` the inverse of the total weight. The pentagon and the two hexagons, linearised at
   `1`, are exactly the hypotheses of `EulerData.total_weight_eq`;
 * `twistSeq_spec`: hence `Φ' = Φ^F` for a symmetric invariant normalised `F ≡ 1` modulo `c`, the explicit product
-  `twistSeq` of the step twists.
+  `twistSeq` of the step twists. Each factor carries its inverse, the geometric sum, so nothing is chosen.
 
 The input is `WeightedData`: the maps `e`, `w`, `W⁻¹` and what they commute with. `WeightedEnvelope.lean` supplies it
 for `U(L)`.
@@ -54,6 +54,44 @@ structure WeightedData (D : CasimirData k A) (ε : A →ₐ[k] k) extends EulerD
     D.face3 (winv f) = Λ (D.face3 f) ∧ D.face4 (winv f) = Λ (D.face4 f)
   winv_right : ∀ f, rightCounit ε f = 0 → rightCounit ε (winv f) = 0
   invariant : ∀ f, (∀ a, Commute f (D.coprod3 a)) → ∀ a, Commute (toEulerData.s (winv f)) (D.Δ a)
+
+/-- The units `≡ 1` modulo `c`. -/
+def nearOne (c : k) (B : Type*) [Ring B] [Algebra k B] : Subgroup Bˣ where
+  carrier := {u | (u : B) - 1 ∈ Lev c 1 B}
+  one_mem' := by
+    change ((1 : Bˣ) : B) - 1 ∈ Lev c 1 B
+    rw [Units.val_one, sub_self]; exact Submodule.zero_mem _
+  mul_mem' := fun {u v} hu hv => by
+    have h : ((u * v : Bˣ) : B) - 1 = ((u : B) - 1) * v + ((v : B) - 1) := by
+      rw [Units.val_mul]; noncomm_ring
+    change ((u * v : Bˣ) : B) - 1 ∈ Lev c 1 B
+    rw [h]; exact Submodule.add_mem _ (Lev.mul_right _ hu) hv
+  inv_mem' := fun {u} hu => by
+    have h : ((u⁻¹ : Bˣ) : B) - 1 = -(((u : B) - 1) * (u⁻¹ : Bˣ)) := by
+      rw [sub_mul, Units.mul_inv, one_mul, neg_sub]
+    change ((u⁻¹ : Bˣ) : B) - 1 ∈ Lev c 1 B
+    rw [h]; exact Submodule.neg_mem _ (Lev.mul_right _ hu)
+
+theorem mem_nearOne {c : k} {B : Type*} [Ring B] [Algebra k B] {u : Bˣ} :
+    u ∈ nearOne c B ↔ (u : B) - 1 ∈ Lev c 1 B := Iff.rfl
+
+theorem um_mem_nearOne {c : k} {B C : Type*} [Ring B] [Algebra k B] [Ring C] [Algebra k C]
+    (f : B →ₐ[k] C) {u : Bˣ} (h : u ∈ nearOne c B) : um f u ∈ nearOne c C := by
+  have := Lev.map f.toLinearMap h
+  rw [AlgHom.toLinearMap_apply] at this
+  rw [map_sub, map_one] at this
+  exact this
+
+/-- `1 − x` as a unit, with inverse `1 + x + ⋯ + x^{N−1}`, when `x ∈ c B` and `c^N = 0`. -/
+def oneSub {c : k} {B : Type*} [Ring B] [Algebra k B] {N : ℕ} (hc : c ^ N = 0) {x : B} (hx : x ∈ Lev c 1 B) :
+    nearOne c B :=
+  have h0 : x ^ N = 0 := by
+    obtain ⟨y, hy⟩ := mem_Lev.1 hx
+    rw [← hy, pow_one, smul_pow, hc, zero_smul]
+  ⟨⟨1 - x, ∑ i ∈ Finset.range N, x ^ i, by rw [mul_neg_geom_sum, h0, sub_zero],
+    by rw [geom_sum_mul_neg, h0, sub_zero]⟩, by
+      change 1 - x - 1 ∈ Lev c 1 B
+      rw [sub_sub_cancel_left]; exact Submodule.neg_mem _ hx⟩
 
 section Counit
 
@@ -324,21 +362,33 @@ theorem IsTwist.mul {F G : (A ⊗[k] A)ˣ} (hF : IsTwist D ε F) (hG : IsTwist D
     by rw [Units.val_mul, map_mul, hF.symm, hG.symm],
     by rw [Units.val_mul, map_mul, map_mul, hF.counit, hG.counit, one_mul]⟩
 
-open Classical in
-/-- The twist `1 − s(W⁻¹(Φ' − Φ))` of one step. -/
-noncomputable def stepTwist (Φ Φ' : (T3 k A)ˣ) : (A ⊗[k] A)ˣ :=
-  if h : IsUnit (1 - W.s (W.winv ((Φ' : T3 k A) - Φ))) then h.unit else 1
+theorem twist_mem_nearOne {F : (A ⊗[k] A)ˣ} {Φ : (T3 k A)ˣ} (hF : F ∈ nearOne c (A ⊗[k] A))
+    (hΦ : Φ ∈ nearOne c (T3 k A)) : twist D.Δ F Φ ∈ nearOne c (T3 k A) := by
+  have h1 := um_mem_nearOne (k := k) (B := A ⊗[k] A) (C := T3 k A) leg23 hF
+  have h2 := um_mem_nearOne (k := k) (B := A ⊗[k] A) (C := T3 k A) (cof2 D.Δ) hF
+  have h3 := um_mem_nearOne (k := k) (B := A ⊗[k] A) (C := T3 k A) (cof1 D.Δ) hF
+  have h4 := um_mem_nearOne (k := k) (B := A ⊗[k] A) (C := T3 k A) cof3 hF
+  exact mul_mem (mul_mem (mul_mem (mul_mem h1 h2) hΦ) (inv_mem h3)) (inv_mem h4)
 
-theorem stepTwist_eq {Φ Φ' : (T3 k A)ˣ} {F : (A ⊗[k] A)ˣ}
-    (hF : (F : A ⊗[k] A) = 1 - W.s (W.winv ((Φ' : T3 k A) - Φ))) : stepTwist W Φ Φ' = F := by
-  have h : IsUnit (1 - W.s (W.winv ((Φ' : T3 k A) - Φ))) := ⟨F, hF⟩
-  rw [stepTwist, dif_pos h]
-  exact Units.ext (h.unit_spec.trans hF.symm)
+theorem step_mem {Φ Φ' : (T3 k A)ˣ} (h : Φ ∈ nearOne c (T3 k A)) (h' : Φ' ∈ nearOne c (T3 k A)) :
+    W.s (W.winv ((Φ' : T3 k A) - Φ)) ∈ Lev c 1 (A ⊗[k] A) := by
+  have hd : (Φ' : T3 k A) - Φ ∈ Lev c 1 (T3 k A) := by
+    rw [← sub_sub_sub_cancel_right _ _ (1 : T3 k A)]; exact Submodule.sub_mem _ h' h
+  exact Lev.map W.s (Lev.map W.winv hd)
+
+/-- The twist `1 − s(W⁻¹(Φ' − Φ))` of one step, with its inverse given by the geometric sum. -/
+noncomputable def stepTwist {N : ℕ} (hc : c ^ N = 0) (Φ Φ' : nearOne c (T3 k A)) : nearOne c (A ⊗[k] A) :=
+  oneSub hc (step_mem W Φ.2 Φ'.2)
+
+theorem stepTwist_val {N : ℕ} (hc : c ^ N = 0) (Φ Φ' : nearOne c (T3 k A)) :
+    ((stepTwist W hc Φ Φ' : (A ⊗[k] A)ˣ) : A ⊗[k] A) =
+      1 - W.s (W.winv (((Φ' : (T3 k A)ˣ) : T3 k A) - (Φ : (T3 k A)ˣ))) := rfl
 
 /-- The product of the first `n` step twists. -/
-noncomputable def twistSeq (Φ Φ' : (T3 k A)ˣ) : ℕ → (A ⊗[k] A)ˣ
+noncomputable def twistSeq {N : ℕ} (hc : c ^ N = 0) (Φ Φ' : nearOne c (T3 k A)) : ℕ → nearOne c (A ⊗[k] A)
   | 0 => 1
-  | n + 1 => stepTwist W (twist D.Δ (twistSeq Φ Φ' n) Φ) Φ' * twistSeq Φ Φ' n
+  | n + 1 => stepTwist W hc ⟨twist D.Δ (twistSeq hc Φ Φ' n) Φ, twist_mem_nearOne (twistSeq hc Φ Φ' n).2 Φ.2⟩ Φ' *
+      twistSeq hc Φ Φ' n
 
 /-- **Uniqueness up to twist, with an explicit twist.** Let `c^N = 0`. If `Φ, Φ'` satisfy the conditions of Theorem A
 for the same `R` and `Φ, Φ', R ≡ 1` modulo `c`, then `Φ' = Φ^F` for the product `F` of the first `N` step twists. -/
@@ -350,34 +400,37 @@ theorem twistSeq_spec {N : ℕ} (hc : c ^ N = 0) (hco : ∀ a, D.coprod3' a = D.
     (hRF : ∀ X : A ⊗[k] A, (∀ a, Commute X (D.Δ a)) → Commute (R : A ⊗[k] A) X)
     {Φ Φ' : (T3 k A)ˣ} (h : IsAssociator D ε R Φ) (h' : IsAssociator D ε R Φ')
     (h1 : (Φ : T3 k A) - 1 ∈ Lev c 1 (T3 k A)) (h1' : (Φ' : T3 k A) - 1 ∈ Lev c 1 (T3 k A)) :
-    IsTwist D ε (twistSeq W Φ Φ' N) ∧
-      ((twistSeq W Φ Φ' N : (A ⊗[k] A)ˣ) : A ⊗[k] A) - 1 ∈ Lev c 1 (A ⊗[k] A) ∧
-      twist D.Δ (twistSeq W Φ Φ' N) Φ = Φ' := by
-  have key : ∀ n : ℕ, IsTwist D ε (twistSeq W Φ Φ' n) ∧
-      ((twistSeq W Φ Φ' n : (A ⊗[k] A)ˣ) : A ⊗[k] A) - 1 ∈ Lev c 1 (A ⊗[k] A) ∧
-      ((twist D.Δ (twistSeq W Φ Φ' n) Φ : (T3 k A)ˣ) : T3 k A) - 1 ∈ Lev c 1 (T3 k A) ∧
-      (Φ' : T3 k A) - (twist D.Δ (twistSeq W Φ Φ' n) Φ : (T3 k A)ˣ) ∈ Lev c (n + 1) (T3 k A) := by
+    IsTwist D ε ((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ N : (A ⊗[k] A)ˣ)) ∧
+      (((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ N : (A ⊗[k] A)ˣ) : (A ⊗[k] A)ˣ) : A ⊗[k] A) - 1 ∈ Lev c 1 (A ⊗[k] A) ∧
+      twist D.Δ ((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ N : (A ⊗[k] A)ˣ)) Φ = Φ' := by
+  have key : ∀ n : ℕ, IsTwist D ε ((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ)) ∧
+      (((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ) : (A ⊗[k] A)ˣ) : A ⊗[k] A) - 1 ∈ Lev c 1 (A ⊗[k] A) ∧
+      ((twist D.Δ ((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ)) Φ : (T3 k A)ˣ) : T3 k A) - 1 ∈ Lev c 1 (T3 k A) ∧
+      (Φ' : T3 k A) - (twist D.Δ ((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ)) Φ : (T3 k A)ˣ) ∈ Lev c (n + 1) (T3 k A) := by
     intro n
     induction n with
     | zero =>
       refine ⟨isTwist_one, ?_, ?_, ?_⟩
-      · rw [twistSeq, Units.val_one, sub_self]; exact Submodule.zero_mem _
-      · rw [twistSeq, twist_one]; exact h1
-      · rw [twistSeq, twist_one, ← sub_sub_sub_cancel_right _ _ (1 : T3 k A)]
+      · exact (twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ 0).2
+      · rw [twistSeq, Subgroup.coe_one, twist_one]; exact h1
+      · rw [twistSeq, Subgroup.coe_one, twist_one, ← sub_sub_sub_cancel_right _ _ (1 : T3 k A)]
         exact Submodule.sub_mem _ h1' h1
     | succ n ih =>
       obtain ⟨hF, hF1, hT1, hd⟩ := ih
       have hA := isAssociator_twist h hF hco hl hRΔ (hRF _ hF.invariant)
       obtain ⟨G, hG, hGt, hG1, hGT, hGd⟩ := step W hc hl hR hA h' hT1 h1' (Nat.succ_pos n) hd
-      have e : twistSeq W Φ Φ' (n + 1) = G * twistSeq W Φ Φ' n := by
-        rw [twistSeq, stepTwist_eq W hG]
-      have e' : twist D.Δ (twistSeq W Φ Φ' (n + 1)) Φ =
-          twist D.Δ G (twist D.Δ (twistSeq W Φ Φ' n) Φ) := by
+      have e : (twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ (n + 1) : (A ⊗[k] A)ˣ) = G * (twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ) := by
+        
+        refine Units.ext ?_
+        change (((stepTwist W hc _ _ : (A ⊗[k] A)ˣ) * _ : (A ⊗[k] A)ˣ) : A ⊗[k] A) = _
+        rw [Units.val_mul, Units.val_mul, stepTwist_val, hG]
+      have e' : twist D.Δ ((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ (n + 1) : (A ⊗[k] A)ˣ)) Φ =
+          twist D.Δ G (twist D.Δ ((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ)) Φ) := by
         rw [e, twist_twist hF.invariant]
       refine ⟨e ▸ hGt.mul hF, ?_, e' ▸ hGT, e' ▸ hGd⟩
-      have : ((G * twistSeq W Φ Φ' n : (A ⊗[k] A)ˣ) : A ⊗[k] A) - 1 =
-          ((G : A ⊗[k] A) - 1) * (twistSeq W Φ Φ' n : (A ⊗[k] A)ˣ) +
-            (((twistSeq W Φ Φ' n : (A ⊗[k] A)ˣ) : A ⊗[k] A) - 1) := by
+      have : ((G * (twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ) : (A ⊗[k] A)ˣ) : A ⊗[k] A) - 1 =
+          ((G : A ⊗[k] A) - 1) * ((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ) : (A ⊗[k] A)ˣ) +
+            ((((twistSeq W hc ⟨Φ, h1⟩ ⟨Φ', h1'⟩ n : (A ⊗[k] A)ˣ) : (A ⊗[k] A)ˣ) : A ⊗[k] A) - 1) := by
         rw [Units.val_mul]; noncomm_ring
       rw [e, this]
       exact Submodule.add_mem _ (Lev.mul_right _ hG1) hF1

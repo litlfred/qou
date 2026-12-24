@@ -295,35 +295,6 @@ theorem envMap3_twist (G : (U ⊗[k] U)ˣ) (Φ : (T3 k U)ˣ) :
     Units.ext (envMap3_cof3 φ (G : U ⊗[k] U))
   rw [twist, map_mul, map_mul, map_mul, map_mul, map_inv, map_inv, h1, h2, h3, h4, twist]
 
-/-- The units `≡ 1` modulo `c`. -/
-def nearOne (c : k) (B : Type*) [Ring B] [Algebra k B] : Subgroup Bˣ where
-  carrier := {u | (u : B) - 1 ∈ Lev c 1 B}
-  one_mem' := by
-    change ((1 : Bˣ) : B) - 1 ∈ Lev c 1 B
-    rw [Units.val_one, sub_self]; exact Submodule.zero_mem _
-  mul_mem' := fun {u v} hu hv => by
-    have h : ((u * v : Bˣ) : B) - 1 = ((u : B) - 1) * v + ((v : B) - 1) := by
-      rw [Units.val_mul]; noncomm_ring
-    change ((u * v : Bˣ) : B) - 1 ∈ Lev c 1 B
-    rw [h]; exact Submodule.add_mem _ (Lev.mul_right _ hu) hv
-  inv_mem' := fun {u} hu => by
-    have h : ((u⁻¹ : Bˣ) : B) - 1 = -(((u : B) - 1) * (u⁻¹ : Bˣ)) := by
-      rw [sub_mul, Units.mul_inv, one_mul, neg_sub]
-    change ((u⁻¹ : Bˣ) : B) - 1 ∈ Lev c 1 B
-    rw [h]; exact Submodule.neg_mem _ (Lev.mul_right _ hu)
-
-omit [Algebra ℚ k] in
-theorem mem_nearOne {c : k} {B : Type*} [Ring B] [Algebra k B] {u : Bˣ} :
-    u ∈ nearOne c B ↔ (u : B) - 1 ∈ Lev c 1 B := Iff.rfl
-
-omit [Algebra ℚ k] in
-theorem um_mem_nearOne {c : k} {B C : Type*} [Ring B] [Algebra k B] [Ring C] [Algebra k C]
-    (f : B →ₐ[k] C) {u : Bˣ} (h : u ∈ nearOne c B) : um f u ∈ nearOne c C := by
-  have := Lev.map f.toLinearMap h
-  rw [AlgHom.toLinearMap_apply] at this
-  rw [map_sub, map_one] at this
-  exact this
-
 section Casimir
 
 variable (t : L ⊗[k] L) (hs : TensorProduct.comm k L L t = t) (ht : ∀ x : L, ⁅x, t⁆ = 0)
@@ -345,41 +316,6 @@ theorem envMap2_s (f : T3 k U) : envMap2 φ ((envelopeData t hs ht).s f) =
 
 variable {c : k}
 
-omit [Algebra ℚ k] in
-theorem twist_mem_nearOne {F : (U ⊗[k] U)ˣ} {Φ : (T3 k U)ˣ} (hF : F ∈ nearOne c (U ⊗[k] U))
-    (hΦ : Φ ∈ nearOne c (T3 k U)) : twist (comul k L) F Φ ∈ nearOne c (T3 k U) := by
-  have h1 := um_mem_nearOne (k := k) (B := U ⊗[k] U) (C := T3 k U) leg23 hF
-  have h2 := um_mem_nearOne (k := k) (B := U ⊗[k] U) (C := T3 k U) (cof2 (comul k L)) hF
-  have h3 := um_mem_nearOne (k := k) (B := U ⊗[k] U) (C := T3 k U) (cof1 (comul k L)) hF
-  have h4 := um_mem_nearOne (k := k) (B := U ⊗[k] U) (C := T3 k U) cof3 hF
-  exact mul_mem (mul_mem (mul_mem (mul_mem h1 h2) hΦ) (inv_mem h3)) (inv_mem h4)
-
-/-- The defining formula of the step twist, for solutions `≡ 1` modulo a nilpotent `c`. -/
-theorem stepTwist_val {N : ℕ} (hc : c ^ N = 0) {Φ Φ' : (T3 k U)ˣ} (h1 : Φ ∈ nearOne c (T3 k U))
-    (h1' : Φ' ∈ nearOne c (T3 k U)) :
-    ((stepTwist (envelopeData t hs ht) Φ Φ' : (U ⊗[k] U)ˣ) : U ⊗[k] U) =
-        1 - (envelopeData t hs ht).s (winv k L ((Φ' : T3 k U) - Φ)) ∧
-      stepTwist (envelopeData t hs ht) Φ Φ' ∈ nearOne c (U ⊗[k] U) := by
-  have hd : (Φ' : T3 k U) - Φ ∈ Lev c 1 (T3 k U) := by
-    rw [← sub_sub_sub_cancel_right _ _ (1 : T3 k U)]; exact Submodule.sub_mem _ h1' h1
-  have hs1 : (envelopeData t hs ht).s (winv k L ((Φ' : T3 k U) - Φ)) ∈ Lev c 1 (U ⊗[k] U) :=
-    Lev.map (envelopeData t hs ht).s (Lev.map (winv k L) hd)
-  have hu : (1 - (envelopeData t hs ht).s (winv k L ((Φ' : T3 k U) - Φ))) - 1 ∈
-      Lev c 1 (U ⊗[k] U) := by
-    rw [sub_sub_cancel_left]; exact Submodule.neg_mem _ hs1
-  have e := stepTwist_eq (envelopeData t hs ht) (Φ := Φ) (Φ' := Φ')
-    (F := (isUnit_of_sub_one_mem hc hu).unit) (IsUnit.unit_spec _)
-  rw [e]
-  exact ⟨IsUnit.unit_spec _, hu⟩
-
-/-- The partial twists are `≡ 1` modulo `c`. -/
-theorem twistSeq_mem_nearOne {N : ℕ} (hc : c ^ N = 0) {Φ Φ' : (T3 k U)ˣ}
-    (h1 : Φ ∈ nearOne c (T3 k U)) (h1' : Φ' ∈ nearOne c (T3 k U)) (n : ℕ) :
-    twistSeq (envelopeData t hs ht) Φ Φ' n ∈ nearOne c (U ⊗[k] U) := by
-  induction n with
-  | zero => exact one_mem _
-  | succ n ih => exact mul_mem (stepTwist_val t hs ht hc (twist_mem_nearOne ih h1) h1').2 ih
-
 omit [Algebra ℚ k] [Algebra ℚ k'] in
 theorem SemiAlgHom.units_mem_nearOne {B : Type*} {B' : Type*} [Ring B] [Algebra k B] [Ring B']
     [Algebra k' B'] (f : SemiAlgHom ρ B B') {u : Bˣ} (h : u ∈ nearOne c B) :
@@ -389,32 +325,24 @@ theorem SemiAlgHom.units_mem_nearOne {B : Type*} {B' : Type*} [Ring B] [Algebra 
   exact this
 
 /-- **The constructed twist is natural.** -/
-theorem envMap2_twistSeq {N : ℕ} (hc : c ^ N = 0) {Φ Φ' : (T3 k U)ˣ}
-    (h1 : Φ ∈ nearOne c (T3 k U)) (h1' : Φ' ∈ nearOne c (T3 k U)) (n : ℕ) :
-    (envMap2 φ).units (twistSeq (envelopeData t hs ht) Φ Φ' n) =
-      twistSeq (envelopeData t' hs' ht') ((envMap3 φ).units Φ) ((envMap3 φ).units Φ') n := by
+theorem envMap2_twistSeq {c' : k'} {N N' : ℕ} (hc : c ^ N = 0) (hc' : c' ^ N' = 0)
+    (Φ Φ' : nearOne c (T3 k U)) (Ψ Ψ' : nearOne c' (T3 k' U')) (h : (envMap3 φ).units Φ = Ψ)
+    (h' : (envMap3 φ).units Φ' = Ψ') (n : ℕ) :
+    (envMap2 φ).units (twistSeq (envelopeData t hs ht) hc Φ Φ' n) =
+      twistSeq (envelopeData t' hs' ht') hc' Ψ Ψ' n := by
   induction n with
   | zero => exact map_one _
   | succ n ih =>
-    have hc' : ρ c ^ N = 0 := by rw [← map_pow, hc, map_zero]
-    have hT := twist_mem_nearOne (twistSeq_mem_nearOne t hs ht hc h1 h1' n) h1
-    have hv := (stepTwist_val t hs ht hc hT h1').1
-    have hv' := (stepTwist_val t' hs' ht' hc' ((envMap3 φ).units_mem_nearOne hT)
-      ((envMap3 φ).units_mem_nearOne h1')).1
-    have hstep : (envMap2 φ).units (stepTwist (envelopeData t hs ht)
-          (twist (comul k L) (twistSeq (envelopeData t hs ht) Φ Φ' n) Φ) Φ') =
-        stepTwist (envelopeData t' hs' ht') ((envMap3 φ).units
-          (twist (comul k L) (twistSeq (envelopeData t hs ht) Φ Φ' n) Φ))
-          ((envMap3 φ).units Φ') := by
-      refine Units.ext (Eq.trans ?_ hv'.symm)
-      change envMap2 φ (stepTwist (envelopeData t hs ht) _ Φ' : (U ⊗[k] U)ˣ) = 1 -
-        (envelopeData t' hs' ht').s (winv k' L' (envMap3 φ (Φ' : T3 k U) - envMap3 φ (twist (comul k L)
-          (twistSeq (envelopeData t hs ht) Φ Φ' n) Φ : (T3 k U)ˣ)))
-      rw [hv, ← envMap3_sub, ← envMap3_winv, ← envMap2_s φ t hs ht t' hs' ht', ← semi_one (envMap2 φ)]
-      exact semi_sub _ _ _
-    rw [envMap3_twist, ih] at hstep
-    rw [twistSeq, twistSeq, map_mul, ih]
-    exact congrArg (· * _) hstep
+    have hT := envMap3_twist φ (twistSeq (envelopeData t hs ht) hc Φ Φ' n : (U ⊗[k] U)ˣ) (Φ : (T3 k U)ˣ)
+    rw [ih, h] at hT
+    refine Eq.trans (map_mul (envMap2 φ).units _ _) ?_
+    refine Eq.trans (congrArg (_ * ·) ih) (congrArg (· * _) (Units.ext ?_))
+    change envMap2 φ (1 - (envelopeData t hs ht).s (winv k L (((Φ' : (T3 k U)ˣ) : T3 k U) -
+        (twist (comul k L) (twistSeq (envelopeData t hs ht) hc Φ Φ' n : (U ⊗[k] U)ˣ) Φ : (T3 k U)ˣ)))) =
+      1 - (envelopeData t' hs' ht').s (winv k' L' (((Ψ' : (T3 k' U')ˣ) : T3 k' U') -
+        (twist (comul k' L') (twistSeq (envelopeData t' hs' ht') hc' Ψ Ψ' n : (U' ⊗[k'] U')ˣ) Ψ : (T3 k' U')ˣ)))
+    rw [← hT, ← h', semi_sub, semi_one, envMap2_s φ t hs ht t' hs' ht', envMap3_winv, envMap3_sub]
+    rfl
 
 end Casimir
 
