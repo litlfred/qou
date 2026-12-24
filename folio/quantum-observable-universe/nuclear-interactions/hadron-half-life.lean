@@ -171,7 +171,7 @@ theorem mass_splitting (q mu_u mu_d : ℝ) :
     `rem:hadron-half-life-derivation`). They are data because none of them has a closed
     form in the corpus yet: `|𝒲(q)|²` is `|tr_M((σ₁σ₂)⁵)|²` in `H₃(q)`
     (`def:beta-decay-skein` carries only its 10-crossing budget), `|ℳ_q|²` is
-    `s² · ∏ |V̂ᵢ^par / V̂ᵢ^dau|²` (`prop:trace-ratio-observable`), `f(Q)` is the
+    the squared nuclear matrix element (an input), `f(Q)` is the
     Sargent integral `∝ Q⁵`, and `μ₀` is the unit choice. -/
 -- Ref: [leitner2026] §6/hadron-half-life
 structure BetaRateData where
@@ -181,7 +181,7 @@ structure BetaRateData where
   /-- `μ₀`, the dimensional scale (a unit choice). -/
   mu0 : ℝ
   mu0_pos : 0 < mu0
-  /-- `|ℳ_q|²`, the parent/daughter Markov-trace ratio. -/
+  /-- `|ℳ_q|²`, the squared nuclear matrix element (an input). -/
   M2 : ℝ
   M2_pos : 0 < M2
   /-- `f(Q)`, the Sargent phase-space integral. -/

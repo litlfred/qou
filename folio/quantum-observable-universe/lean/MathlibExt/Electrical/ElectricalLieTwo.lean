@@ -149,8 +149,9 @@ theorem isMiddle_iff_isUnit_two {m : ℕ} (hm : 3 ≤ m) :
   simpa only [LieHom.map_lie, LieHom.map_sub, f, lift_gen] using h1
 
 /-- **Lam–Pylyavskyy, Theorem 3.1, with the exact condition on the base ring.** The electrical Lie
-algebra on `2n` generators is isomorphic to `sp_{2n}` exactly when `n ≤ 1` or `2` is invertible.
-Ref: [lam-pylyavskyy2015] Theorem 3.1. -/
+algebra on `2n` generators is isomorphic to `sp_{2n}` exactly when `n ≤ 1` or `2` is invertible. The
+paper has the real numbers.
+Ref: [lam-pylyavskyy2015] Theorem 3.1. Cited result: arxiv-1103.3475v3#theorem:3.1 -/
 theorem nonempty_equiv_symplectic_iff (n : ℕ) :
     Nonempty (ElectricalLie k (2 * n) ≃ₗ⁅k⁆ Symplectic k n) ↔ n ≤ 1 ∨ IsUnit (2 : k) := by
   constructor
