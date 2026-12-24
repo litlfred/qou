@@ -96,5 +96,5 @@ has to settle, and not assume:
 2. how the bond acts on spin, isospin and position of a pair (A5, A8, A10, A11, A12);
 3. whether triangles and larger cells have an energy of their own, or only repeat pairs (A6, A7, A13).
 
-Item 2 comes first for the symmetry energy. The present pair word cannot supply it, because it has no spin and no position. With a pair operator on two nucleons known, the like and unlike parts follow by calculation, and A8 and A11
-or A12 are decided.
+Item 2 comes first for the symmetry energy. The present pair word cannot supply it, because it has no spin and no position. With a pair operator on two
+nucleons known, the like and unlike parts follow by calculation, and A8 and A11 or A12 are decided.
