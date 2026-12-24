@@ -6702,6 +6702,7 @@ import QOU.Transcendental.MassTheory.IdealGluingQuotient.FiveTwoIsHyperbolic
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.GluedTets
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.GluedTetsIsHyperbolic
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.HypVolumeRegionLtTop
+import QOU.Transcendental.MassTheory.IdealGluingQuotient.HypVolumeRegion
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.IsHyperbolicOfQuotient
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.IsometryPoincareExt
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.PlacedFree
@@ -9692,6 +9693,9 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Direction
 import QOU.Transcendental.HyperbolicVolume.Angled.Holonomy
 import QOU.Transcendental.HyperbolicVolume.Angled.TriangleCloses
 import QOU.Transcendental.HyperbolicVolume.Angled.CriticalComplete
+import QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic
+import QOU.Transcendental.HyperbolicVolume.Angled.CriticalQuotient
+import QOU.Transcendental.HyperbolicVolume.Angled.QuotientVolume
 import QOU.Transcendental.HyperbolicVolume.Angled.EdgeOfComplete
 import QOU.Transcendental.HyperbolicVolume.Angled.FacePairing
 import QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations
