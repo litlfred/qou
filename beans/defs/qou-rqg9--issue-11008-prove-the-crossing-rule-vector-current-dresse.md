@@ -2,7 +2,7 @@
 # qou-rqg9
 $schema: bean/1.0.0
 title: 'Issue #11008: Prove the crossing rule: vector current dressed by one crossing, axial not'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -38,3 +38,5 @@ Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). 
 
 ## Result 2026-12-23 (thread "Complete the mass theory results, I–P")
 The rule 'dress the magnetic current once, leave the axial current' is extra data: the two operators are proportional, so no linear dressing moves one and not the other (`QOU/StandardModel/CrossingDressing.lean`, `LinearMap.map_fixes_smul_iff`). The one-crossing shifts 4h^2 q^{-2}/[3] and 4h^2 q^2/[3], and the second commutator as the sum of the two opposite one-crossing shifts, are proved. The rule itself is not derived; the bean stays open. Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.
+
+2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.

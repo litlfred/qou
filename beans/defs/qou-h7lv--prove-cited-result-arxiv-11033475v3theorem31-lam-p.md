@@ -2,7 +2,7 @@
 # qou-h7lv
 $schema: bean/1.0.0
 title: Prove cited result arxiv-1103.3475v3#theorem:3.1 (lam-pylyavskyy2015) in Lean
-status: in-progress
+status: completed
 type: task
 tags:
     - cited-result
@@ -31,3 +31,5 @@ Thread "Complete the mass theory results, I–P", https://claude.ai/code/session
 Proved on branch claude/project-thread-e5cdx0-lp, 9b9e856428 (axioms propext, Classical.choice, Quot.sound). Owner card posted 2026-12-23 for the pull request; the audit has not been rerun here.
 
 PR #18544 (issue #18543), handed to the merge steward 2026-12-23. The owner card was withdrawn: the "Only if paper is unchanged" ruling covers it.
+
+2026-12-24: merged in PR #18544 (478894250b, 00:18Z). Done.

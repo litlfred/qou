@@ -2,7 +2,7 @@
 # qou-9x7m
 $schema: bean/1.0.0
 title: 'Issue #11071: Define the 17 undefined particle names in Lean and index them'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -52,3 +52,5 @@ Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). 
 
 ## Result 2026-12-23 (thread "Complete the mass theory results, I–P")
 Bonded light nuclei are defined as elements of the Hecke tower with the ruled cup-cap bond, any tree routing; the trace does not depend on the routing (`QOU/Nuclear/BondedNucleusElement.lean`). `CanonicalWeakIsospinFromBowtie` is gone from main (#11111). By owner ruling the graviton and the neutrino flavour stay open. Not covered: nuclei whose bonds close a cycle (the routing is then extra data). Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.
+
+2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.

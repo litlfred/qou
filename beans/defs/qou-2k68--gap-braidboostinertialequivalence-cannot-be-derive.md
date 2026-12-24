@@ -2,7 +2,7 @@
 # qou-2k68
 $schema: bean/1.0.0
 title: 'GAP: BraidBoostInertialEquivalence cannot be derived until inertial mass has an independent definition'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
@@ -119,3 +119,5 @@ Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). 
 
 ## Result 2026-12-23 (thread "Complete the mass theory results, I–P")
 Inertial mass has an independent definition on main (`kinematicInertia`, second velocity jet). New: on the causal cone every regular mass function has exactly one dispersion, and 'inertia = holonomy mass' is the same statement as 'rest energy = m c_q^2' (`QOU/Core/ConeDispersionUnique.lean`). The conjecture block still points to the class that takes the inertia as a free function; pointing it to the kinematic class is a content change and needs an owner card. The identification itself is open. Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.
+
+2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.

@@ -2,7 +2,7 @@
 # qou-b3sp
 $schema: bean/1.0.0
 title: 'Issue #8809: Derive the −12 m_e constant in the proton identity'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -51,3 +51,5 @@ Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). 
 
 ## Result 2026-12-23 (thread "Complete the mass theory results, I–P")
 The 12 is still a fitted input, and this is now a theorem about the attempts: a mass rule that is natural in the volume readout and vanishes at the zero readout forces the 12 term to be 0 (`QOU/MassTheory/ProtonConstantNoGo.lean`: `offset_eq_zero_of_rule`, `twelve_eq_zero_of_rule`). Every constant is equally consistent with the other premises (`existsUnique_offset`). A derivation therefore needs a premise that does not vanish with the volume. Not derived; the bean stays open. Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.
+
+2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.
