@@ -79451,8 +79451,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/PhotonPolarization.lean",
-          "bytes": 14293,
-          "size": "14.0 KB"
+          "bytes": 14054,
+          "size": "13.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/PhotonStoppingDepth.lean",
@@ -157311,7 +157311,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-habiro-plancherel/breit-wheeler-vertex-literature.md",
-          "bytes": 1855,
+          "bytes": 1824,
           "size": "1.8 KB"
         },
         {
@@ -188801,8 +188801,8 @@
         },
         {
           "path": "quantum-observable-universe/particles-defined/photon-polarization-proof.md",
-          "bytes": 2904,
-          "size": "2.8 KB"
+          "bytes": 3074,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/particles-defined/photon-polarization-proof.ts",

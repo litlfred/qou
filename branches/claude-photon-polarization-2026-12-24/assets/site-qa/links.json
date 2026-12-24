@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 71251,
+ "pages": 71240,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -91,28 +91,52 @@
    "href": "index.json"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
   },
   {
    "page": "en/beans/qou-cnse/index.html",
@@ -139,100 +163,100 @@
    "href": "../qou-rtxm/"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
+   "page": "en/beans/qou-rs38/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
+   "page": "en/beans/qou-rs38/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-rs38/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-rs38/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-rs38/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-rs38/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
+   "page": "en/beans/qou-tk22/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
+   "page": "en/beans/qou-tk22/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
-   "href": "../qou-lpep/"
+   "page": "en/beans/qou-tk22/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
-   "href": "../qou-lpep/"
+   "page": "en/beans/qou-tk22/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
-   "href": "../qou-lpep/"
+   "page": "en/beans/qou-tk22/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
-   "href": "../qou-lpep/"
+   "page": "en/beans/qou-tk22/index.html",
+   "href": "../qou-sfms/"
   },
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
@@ -1808,6 +1832,10 @@
   },
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
+   "href": "qou/library/arxiv-2404.11550v3/footnotes/"
+  },
+  {
+   "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
    "href": "qou/library/arxiv-2404.19155v2/footnotes/"
   },
   {
@@ -3217,10 +3245,6 @@
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
    "href": "qou/library/zhao-standard-2010/footnotes/"
-  },
-  {
-   "page": "en/cat-harness-tools/folio-document-footnotes/v1/qou/library/arxiv-2404.11550v3/footnotes/index.html",
-   "href": "../../../"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/cat-harness/index.html",
@@ -7440,6 +7464,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/positive-braid-genus.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.attestations/"
   },
   {
@@ -10593,6 +10621,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -20380,6 +20412,14 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -20485,6 +20525,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -20953,6 +20997,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/sqrt-q-ribbon-structure.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -25932,6 +25980,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/positive-braid-genus.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.attestations/"
   },
   {
@@ -29085,6 +29137,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -38872,6 +38928,14 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -38977,6 +39041,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -39445,6 +39513,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/sqrt-q-ribbon-structure.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -44424,6 +44496,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/positive-braid-genus.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.attestations/"
   },
   {
@@ -47577,6 +47653,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -57364,6 +57444,14 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -57469,6 +57557,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -57937,6 +58029,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/sqrt-q-ribbon-structure.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -65397,10 +65493,6 @@
    "href": "https://litlfred.github.io/qou/branches/claude-photon-polarization-2026-12-24/en/cat-harness/library/"
   },
   {
-   "page": "en/cat-harness/library/qou/arxiv-2404.11550v3/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-photon-polarization-2026-12-24/en/cat-harness/library/qou/arxiv-2404.11550v3/"
-  },
-  {
    "page": "en/cat-harness/library/qou/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-photon-polarization-2026-12-24/en/cat-harness/library/qou/"
   },
@@ -65657,10 +65749,6 @@
    "href": "https://litlfred.github.io/qou/branches/claude-photon-polarization-2026-12-24/en/folio-assistant-core/bibliography/"
   },
   {
-   "page": "en/folio-assistant-core/bibliography/library/arxiv-2404.11550v3/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-photon-polarization-2026-12-24/en/folio-assistant-core/bibliography/library/arxiv-2404.11550v3/"
-  },
-  {
    "page": "en/folio-assistant-core/bibliography/references/culler1986/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-photon-polarization-2026-12-24/en/folio-assistant-core/bibliography/references/culler1986/"
   },
@@ -65815,14 +65903,6 @@
   {
    "page": "skill/math-citation.html",
    "href": "https://litlfred.github.io/qou/schema/skills/math-citation/output.schema.json"
-  },
-  {
-   "page": "v0/references/arxiv-2404.11550v3/index.html",
-   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2404.11550v3"
-  },
-  {
-   "page": "v0/references/arxiv-2404.11550v3/index.html",
-   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2404.11550v3/manifest.jsonld"
   },
   {
    "page": "zh/folio-assistant-core/glossary/index.html",

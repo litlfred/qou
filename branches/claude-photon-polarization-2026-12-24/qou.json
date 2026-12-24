@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/6d8422d2b9d1d07145677fb198290cd9dbcf2c3c",
-  "sourceCommitSha": "6d8422d2b9d1d07145677fb198290cd9dbcf2c3c",
-  "sourceTree": "cc236698106afa62f1463a194738292387080c0b",
-  "sourceCommitAt": "2026-12-24T01:46:59Z",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/c24e472192a32c2f0935902994d04eabf0b1984a",
+  "sourceCommitSha": "c24e472192a32c2f0935902994d04eabf0b1984a",
+  "sourceTree": "07eecd3adf2ce3f774e5ef2efb0fc873a15f1b32",
+  "sourceCommitAt": "2026-12-24T02:23:44Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -65129,8 +65129,8 @@
   ],
   "staging": {
     "branch": "claude/photon-polarization-2026-12-24",
-    "sha": "6d8422d2b9d1d07145677fb198290cd9dbcf2c3c",
+    "sha": "c24e472192a32c2f0935902994d04eabf0b1984a",
     "pr": "claude/photon-polarization-2026-12-24",
-    "run": "51485588229"
+    "run": "51491073659"
   }
 }
