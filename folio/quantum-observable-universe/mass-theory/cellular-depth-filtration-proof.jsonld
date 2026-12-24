@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the cell-depth filtration properties",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration"
+    "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
   ],
   "text": "cellular-depth-filtration-proof.md",
   "provenance": "authored"

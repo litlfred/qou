@@ -1,4 +1,4 @@
-# qou-scene (skeleton)
+# qou-scene
 
 The scene format of the GPU engine, `qou-scene/v1` (design note §3.1, PR #11101;
 issue #11112). Bean: `qou-91r5`, epic `qou-2swo`.
@@ -15,8 +15,10 @@ status, and a scene that breaks a status rule does not load:
 
 - JSON schema: [`schemas/qou-scene/qou-scene.schema.json`](../../schemas/qou-scene/qou-scene.schema.json)
 - Example: [`schemas/qou-scene/examples/beta-and-tetrahedron.json`](../../schemas/qou-scene/examples/beta-and-tetrahedron.json)
-- The `lean` names are resolved by `scripts/lean-ref-check.py` (PR #11070), not by
-  a second checker. This crate checks only the shape (`qou:` prefix).
+- The `lean` names are resolved by `scripts/lean-ref-check.py` (its `scene`
+  references), not by a second checker. This crate checks only the shape (`qou:` prefix).
 
-Later: per-kind payloads mapped to library functions (`qou-mesh`, `qou-tower`),
-typed frame buffers (positions, indices, status codes) for the wasm boundary.
+- `payload`: the fields of each kind, checked on load, and the `qou-mesh`
+  function that draws it (table in the module docs).
+- `frame`: `Frame`, the typed vertex and index buffers with status codes that
+  cross the wasm boundary. A `byStep` status must be resolved first.

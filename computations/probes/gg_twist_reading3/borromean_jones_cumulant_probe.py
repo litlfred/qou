@@ -28,7 +28,6 @@ import itertools, json, os, sys, time
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 70
 A, t = sp.symbols("A t", positive=True)
 d = -A**2 - A**-2
 
@@ -82,6 +81,11 @@ def restrict(word, n, keep):
     return out, len(keep)
 
 def main():
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     V3 = [(0, 1), (1, -1)] * 3
     checks = []
     t0 = time.time()

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:46:42.488564+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "computedAt": "2026-12-22T17:55:20.287478+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "unit_circle_canonical_basis_hypothesis_falsified",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 147,
+  "durationMs": 149,
   "computation": "bring-zero-mode-bloch-hunt",
   "scriptFile": "bring_zero_mode_bloch_hunt.py",
-  "scriptHash": "f40fdf5eb4bd",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "fd79d93da7a3",
+  "scriptCommitSha": "a574ae159901881acad83aadea5fbdbe653e87d8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,13 +27,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {

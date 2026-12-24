@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:50:49.552689+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "computedAt": "2026-12-24T01:41:23.336549+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
   "assertions": [
     {
       "name": "all_candidates_transpose_invariant",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 63,
+  "durationMs": 43,
   "computation": "gap-a3-transpose-invariant-plambda-probe",
   "scriptFile": "gap_a3_transpose_invariant_plambda_probe.py",
-  "scriptHash": "04018494424b",
-  "scriptCommitSha": "0d9aedfc69c9dbd371b6575158a873eed02bc09a",
+  "scriptHash": "620f92240219",
+  "scriptCommitSha": "9dce34a7b326c83f6f51a65aa1eb7de7270b46d0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,10 +31,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -46,10 +44,10 @@
   "auditOnly": "docs/audits/2026-06-20-gap-a3-transpose-invariant-plambda.md",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
-    "A_D_at_q0": "22.975451662315613206466261572364816994981714298291",
+    "A_D_at_q0": "40.967112366174112238562095314359286442785276731854",
     "tr_M_beta_D": "0.1519683392042316075926656977510661412712409646552478719212028954008668",
-    "target_after_A_factored": "-0.1894734417382284989104672294731036662590919611610931919935792110238943",
-    "flat_scale_c_star": "-1.246795501815634434455165461559301641754198186960967498907078638659447"
+    "target_after_A_factored": "-0.1062617707354849150887583640328235318424834928858442908637016760354276",
+    "flat_scale_c_star": "-0.6992362441539798158755513821641642764713300987825868290139803071374456"
   },
   "data": {
     "discipline": "EXPLORATORY",
@@ -61,9 +59,9 @@
         "formula": "P_λ = 1",
         "bar_even_admissible": true,
         "S_at_q0": "0.1519683392042316075926656977510661412712409646552478719212028954008668",
-        "target": "-0.1894734417382284989104672294731036662590919611610931919935792110238943",
-        "relative_error": "-1.802056149981098933808936645113961745329863654631367995877341382654871",
-        "verdict": "SCALE c*=-1.2468 (control)"
+        "target": "-0.1062617707354849150887583640328235318424834928858442908637016760354276",
+        "relative_error": "-2.430131816479164896121675222180574606888370763447720601913844759478496",
+        "verdict": "SCALE c*=-0.6992 (control)"
       },
       {
         "code": "T1",
@@ -71,8 +69,8 @@
         "formula": "P_λ = f^λ (= dim_λ)",
         "bar_even_admissible": true,
         "S_at_q0": "0.1008718875970683585853511202242230094277193102687454947381368622734302",
-        "target": "-0.1894734417382284989104672294731036662590919611610931919935792110238943",
-        "relative_error": "-1.532380088057039114675606553585844561447789453065845026828752237085371",
+        "target": "-0.1062617707354849150887583640328235318424834928858442908637016760354276",
+        "relative_error": "-1.949277307341005319222206125386951629082619307123387406291094061319925",
         "verdict": "REFUTED"
       },
       {
@@ -81,8 +79,8 @@
         "formula": "P_λ = n(λ) + n(λᵀ)",
         "bar_even_admissible": true,
         "S_at_q0": "2.339323137092741827920803926394859567015382527304862172334075944407344",
-        "target": "-0.1894734417382284989104672294731036662590919611610931919935792110238943",
-        "relative_error": "-13.34644346791720217778355751847300748016097939466249953967467880936682",
+        "target": "-0.1062617707354849150887583640328235318424834928858442908637016760354276",
+        "relative_error": "-23.01472007196235584152970742779540930047532911353118107899843178859932",
         "verdict": "REFUTED"
       },
       {
@@ -91,8 +89,8 @@
         "formula": "P_λ = Σ h",
         "bar_even_admissible": true,
         "S_at_q0": "3.251133172318131473476798112901256414642828315236349403861293316812545",
-        "target": "-0.1894734417382284989104672294731036662590919611610931919935792110238943",
-        "relative_error": "-18.15878036780379578063717738915677795214016132245070751493872710529605",
+        "target": "-0.1062617707354849150887583640328235318424834928858442908637016760354276",
+        "relative_error": "-31.5955109708373452182597587608788569418055536942175046904815003454703",
         "verdict": "REFUTED"
       },
       {
@@ -101,8 +99,8 @@
         "formula": "P_λ = Σ h²",
         "bar_even_admissible": true,
         "S_at_q0": "13.99774283258859526360477007229144984046149187836120874597936420634102",
-        "target": "-0.1894734417382284989104672294731036662590919611610931919935792110238943",
-        "relative_error": "-74.87707060247265118723831012936766771634338669967495698379467931282118",
+        "target": "-0.1062617707354849150887583640328235318424834928858442908637016760354276",
+        "relative_error": "-132.7288685827838134002267018415668824281733940750584315798692330652899",
         "verdict": "REFUTED"
       },
       {
@@ -111,12 +109,30 @@
         "formula": "P_λ = ∏ [h]_q at q₀",
         "bar_even_admissible": true,
         "S_at_q0": "145.2202650892812137578332453451486102693662642172495837594257420391972",
-        "target": "-0.1894734417382284989104672294731036662590919611610931919935792110238943",
-        "relative_error": "-767.4412687975220041019081485891044931247226682839716469628488108026642",
+        "target": "-0.1062617707354849150887583640328235318424834928858442908637016760354276",
+        "relative_error": "-1367.62756590773195748789505159993568515690722998618442398192003404515",
         "verdict": "REFUTED"
       }
     ],
-    "synthesis_verdict": "All natural transpose-invariant single functionals (Specht dim, n(λ)+n(λᵀ), Σh, Σh², ∏[h]_q) REFUTE the deuteron P_λ target. Bar-even admissibility is necessary but these elementary symmetric functionals are insufficient: GAP-A-3 P_λ, if it exists categorically, is a non-elementary transpose-invariant object (e.g. a knot-dependent symmetric combination), consistent with the s5-so3 keystone framing (conj:s5-so3-fiber-action) where the per-atom selection is operator-valued. No fit attempted; the elementary symmetric family is now excluded."
+    "synthesis_verdict": "All natural transpose-invariant single functionals (Specht dim, n(λ)+n(λᵀ), Σh, Σh², ∏[h]_q) REFUTE the deuteron P_λ target. Bar-even admissibility is necessary but these elementary symmetric functionals are insufficient: GAP-A-3 P_λ, if it exists categorically, is a non-elementary transpose-invariant object (e.g. a knot-dependent symmetric combination), consistent with the s5-so3 keystone framing (conj:s5-so3-fiber-action) where the per-atom selection is operator-valued. No fit attempted; the elementary symmetric family is now excluded.",
+    "upstream_witness_hashes": [
+      {
+        "path": "y-lambda-at-q0.witness.json",
+        "sha256": "3df672015f3ad4eae047acd6cc9acc5d2aa3350fd82b7189db647aae4cbd14c0",
+        "size_bytes": 48429,
+        "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "computedAt": "2026-12-23T00:41:26.634322+00:00"
+      },
+      {
+        "path": "chi-deuteron-h6-at-q0-50dps.witness.json",
+        "sha256": "5ddd21cea17da333e39700c19e1989ff7b787be217114cd3bfaa2502ab8130df",
+        "size_bytes": 5274,
+        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "computedAt": "2026-11-24T15:45:51.005177+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

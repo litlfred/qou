@@ -96,7 +96,7 @@ def main() -> int:
     repro = abs(S(qp) - mp.mpf("0.26942835")) < mp.mpf("1e-6") and abs(S(qm) - mp.mpf("0.31891043")) < mp.mpf("1e-6")
 
     # ---- 1. q* root-found ----
-    qstar = mp.findroot(S, (qp + qm) / 2)
+    qstar = mp.findroot(S, (qp + qm) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     frac = (qstar - qp) / (qm - qp)
     print("\n[1] q* (S=0, root-found — pure bar-even / ε=0 point):")
     print(f"    q* = {mp.nstr(qstar,25)}   ({mp.nstr(frac*100,5)}% muon-ward; not interpolated)")

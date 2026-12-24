@@ -188,7 +188,7 @@ def main() -> int:
         print(f"  {atom:<10}  {b:>22}  {p:>22}  {py:>22}")
         # Numeric ratios where comparable
         try:
-            bv = float(bridge_map.get(atom, 0))
+            bv = mp.mpf(str(bridge_map.get(atom, 0)))
             # A MISSING peel value must not become 0.0. It did: the default
             # here is `0`, so removing the (wrong) proton/neutron seeds turned
             # a fabricated PASS into a fabricated FAIL — "ratio = 0.0 ✗" reads
@@ -196,8 +196,8 @@ def main() -> int:
             # path recorded nothing. Absent is absent; skip the row.
             if atom not in peel_map:
                 raise ValueError("no markov_peel value recorded for this atom")
-            pv = float(peel_map[atom])
-            pyv = float(pyhecke_map.get(atom, 0))
+            pv = mp.mpf(str(peel_map[atom]))
+            pyv = mp.mpf(str(pyhecke_map.get(atom, 0)))
             rows.append({
                 "atom": atom,
                 "bridge_canonical": bv,
@@ -249,7 +249,9 @@ def main() -> int:
             "wrong.  T ≠ ³He on the canonical path (ratio in verdict), "
             "refuting PR #524's 'isospin forces equality' claim."
         ),
-        "rows": rows,
+        # mpf values go out as decimal strings, not binary64 floats (raw-float64 ratchet).
+        "rows": [{k: (mp.nstr(v, 20) if isinstance(v, mp.mpf) else v) for k, v in r.items()}
+                 for r in rows],
         "verdict": {
             "canonical_path": "Hoefsmit+Wenzl bridge ≡ markov_peel",
             "pr_518_path": "pyhecke legacy H_3-per-generator (≈15% off canonical)",

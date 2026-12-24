@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1354",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
+  "decides": "How should the paper treat the muon relation, given it is only leading order?",
+  "statement": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the truncation). No number moves.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "mass",
+    "q0",
+    "knots",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Label as derived leading order",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L170",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L170",
+      "quote": "Label as derived leading order … merge and continuea … other orders?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14323",
+      "url": "https://github.com/litlfred/qou/pull/14323"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sd9s"
+    },
+    {
+      "kind": "file",
+      "ref": "`conj:muon-lepton-relation`; `/mnt/project-files/muon-relation-2026-12-14/report.md`; bean `qou-sd9s`; thread \"Derive the muon mass relation\""
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 170"
+    }
+  ],
+  "summary": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
+  "createdAt": "2026-12-14",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L170",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14323",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

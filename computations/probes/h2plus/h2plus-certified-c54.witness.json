@@ -179,5 +179,12 @@
       "passed": true
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: certified H2+ relativistic/nonadiabatic residual cut in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-23T05:20:41.531032+00:00",
+  "scriptFile": "certify_c54.py",
+  "scriptHash": "dc090068793a",
+  "commitSha": "079c0ccf1f0e778e9c03d204fa3a4337cee6ca83"
 }

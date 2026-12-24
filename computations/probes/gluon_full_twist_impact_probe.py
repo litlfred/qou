@@ -88,38 +88,37 @@ def tr(nf):
 
 
 def main():
-    mp.mp.dps = DPS
-    rows = []
-    for name, Z, N in ATOMS:
-        ref = build_atom_nf_mp(Z, N, DPS)
-        mine = build(Z, N, GLUONS["sigma0^2"])
-        assert all(abs(a - b) < mp.mpf(10) ** -40 for a, b in zip(ref, mine)), name
-        t0, t1 = tr(mine), tr(build(Z, N, GLUONS["full_twist"]))
-        rows.append({"atom": name, "tr_sigma0sq": mp.nstr(t0, 20),
-                     "tr_full_twist": mp.nstr(t1, 20),
-                     "rel_change": mp.nstr((t1 - t0) / abs(t0), 8),
-                     "sign_flip": bool((t0 > 0) != (t1 > 0))})
-    nuc = {}
-    for gname, g in GLUONS.items():
-        p, n = build(0, 0, g, 'p'), build(0, 0, g, 'n')
-        nuc[gname] = {"tr_p": mp.nstr(tr(p), 20), "tr_n": mp.nstr(tr(n), 20),
-                      "tr_n_minus_p": mp.nstr(tr([a - b for a, b in zip(n, p)]), 20)}
-    rel = [abs(mp.mpf(r["rel_change"])) for r in rows if r["atom"] != "1H"]
-    verdict = {
-        "P1_np_trace_matches_paper": abs(mp.mpf(nuc["full_twist"]["tr_n_minus_p"])
-                                         + mp.mpf("0.22202517")) < mp.mpf("1e-7"),
-        "P2_every_A_ge_2_moves_over_10pct": all(x > mp.mpf("0.1") for x in rel),
-        "P3_no_sign_flip": not any(r["sign_flip"] for r in rows),
-    }
-    out = {"probe": "gluon_full_twist_impact", "dps": DPS, "convention": "D",
-           "preregistered": "bean qou-hpwf, 2026-12-22", "nucleon": nuc,
-           "atoms": rows, "verdict": {k: bool(v) for k, v in verdict.items()}}
-    path = os.path.join(os.path.dirname(__file__), "gluon-full-twist-impact.witness.json")
-    with open(path, "w") as f:
-        json.dump(out, f, indent=2)
-        f.write("\n")
-    print(json.dumps(out, indent=2))
-
+    with mp.workdps(DPS):
+        rows = []
+        for name, Z, N in ATOMS:
+            ref = build_atom_nf_mp(Z, N, DPS)
+            mine = build(Z, N, GLUONS["sigma0^2"])
+            assert all(abs(a - b) < mp.mpf(10) ** -40 for a, b in zip(ref, mine)), name
+            t0, t1 = tr(mine), tr(build(Z, N, GLUONS["full_twist"]))
+            rows.append({"atom": name, "tr_sigma0sq": mp.nstr(t0, 20),
+                         "tr_full_twist": mp.nstr(t1, 20),
+                         "rel_change": mp.nstr((t1 - t0) / abs(t0), 8),
+                         "sign_flip": bool((t0 > 0) != (t1 > 0))})
+        nuc = {}
+        for gname, g in GLUONS.items():
+            p, n = build(0, 0, g, 'p'), build(0, 0, g, 'n')
+            nuc[gname] = {"tr_p": mp.nstr(tr(p), 20), "tr_n": mp.nstr(tr(n), 20),
+                          "tr_n_minus_p": mp.nstr(tr([a - b for a, b in zip(n, p)]), 20)}
+        rel = [abs(mp.mpf(r["rel_change"])) for r in rows if r["atom"] != "1H"]
+        verdict = {
+            "P1_np_trace_matches_paper": abs(mp.mpf(nuc["full_twist"]["tr_n_minus_p"])
+                                             + mp.mpf("0.22202517")) < mp.mpf("1e-7"),
+            "P2_every_A_ge_2_moves_over_10pct": all(x > mp.mpf("0.1") for x in rel),
+            "P3_no_sign_flip": not any(r["sign_flip"] for r in rows),
+        }
+        out = {"probe": "gluon_full_twist_impact", "dps": DPS, "convention": "D",
+               "preregistered": "bean qou-hpwf, 2026-12-22", "nucleon": nuc,
+               "atoms": rows, "verdict": {k: bool(v) for k, v in verdict.items()}}
+        path = os.path.join(os.path.dirname(__file__), "gluon-full-twist-impact.witness.json")
+        with open(path, "w") as f:
+            json.dump(out, f, indent=2)
+            f.write("\n")
+        print(json.dumps(out, indent=2))
 
 if __name__ == "__main__":
     main()

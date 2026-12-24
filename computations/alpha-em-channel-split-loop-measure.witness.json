@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T12:42:30.288972+00:00",
-  "commitSha": "f5125c1ddf1b754749728b2295b8f0dc12364138",
+  "computedAt": "2026-12-22T17:55:17.512250+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "loop_tower_factorizes_two_channels",
@@ -30,10 +30,10 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 566,
+  "durationMs": 501,
   "computation": "alpha-em-channel-split-loop-measure",
   "scriptFile": "alpha_em_channel_split_loop_measure_probe.py",
-  "scriptHash": "a24e8bab4733",
+  "scriptHash": "8cc94af0a136",
   "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
   "precisionMetadata": {
     "compute_dps": 85,

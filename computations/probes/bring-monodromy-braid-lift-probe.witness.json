@@ -240,11 +240,11 @@
     ]
   },
   "scriptFile": "bring_monodromy_braid_lift_probe.py",
-  "scriptHash": "fe72ecac3636",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
-  "commitSha": "86c133daf79505fa24516b700eb05d1a6f27f3c4",
+  "scriptHash": "326e98504044",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "84a443b7c528f7a6da6e988b87a6c608c9bbe3e4",
   "engine": "python",
-  "computedAt": "2026-12-15T17:57:05.943055+00:00",
+  "computedAt": "2026-12-22T17:45:02.237116+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

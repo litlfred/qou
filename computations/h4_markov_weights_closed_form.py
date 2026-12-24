@@ -50,7 +50,7 @@ sign one — ``q`` and ``-q⁻¹`` being the two Hecke eigenvalues.
 
 Independent confirmation
 ------------------------
-``computations/alpha-k-jones-markov-h4.witness.json`` carries the same five
+``computations/alpha/alpha-k-jones-markov-h4.witness.json`` carries the same five
 weights as *floats*, at the substrate anchor, obtained by a different method (a
 numerical constraint system, ``status: exploratory``). The closed forms above
 reproduce all five to ~16 significant figures. That cross-check also fixes the
@@ -127,21 +127,19 @@ WORDS = {
 }
 
 # Published floats to cross-check against, from
-# computations/alpha-k-jones-markov-h4.witness.json (status: exploratory).
+# computations/alpha/alpha-k-jones-markov-h4.witness.json (status: exploratory).
 #
-# The anchor those floats were computed at is read from that witness at run
-# time and is deliberately NOT copied here. It is a muon-era value that is
-# stale against both documented pins, and embedding it would put a stale q0
-# literal into this witness — which is the recurring defect the q0-drift gate
-# exists to catch (AGENTS.md, "q0 anchor convention"). It is an input being
-# quoted, not an anchor this computation adopts.
+# The anchor those floats were computed at (the proton pin) is read from that
+# witness at run time and is deliberately NOT copied here, so this file holds
+# no q0 literal that could go stale. It is an input being quoted, not an
+# anchor this computation adopts.
 #
 # This computation has no anchor of its own: the weights are exact rational
 # functions of symbolic q, so they hold at every q on the genericity locus.
 # Where a number is wanted, the canonical pin is the experimental (proton) one
 # per the 2026-08-07 owner directive, and it is taken live from
 # qou_substrate.constants rather than transcribed.
-XCHECK_SOURCE = "alpha-k-jones-markov-h4.witness.json"
+XCHECK_SOURCE = "alpha/alpha-k-jones-markov-h4.witness.json"
 #
 # The Markov parameter the artifact records (substrate.markov_z): convention D,
 # z = q^3/(q^2+1), at the proton pin. The artifact was regenerated in D on
@@ -177,8 +175,7 @@ def CANONICAL_Z(q_expr):
 # 2026-09-06: a convention change.  It asserted that transcribing `XCHECK_Z`
 # makes "a CONVENTION change break loudly".  It does not.  C -> D landed
 # 2026-08-09 and this producer kept exiting 0, because BOTH sides of the
-# comparison are frozen in C -- a self-consistent historical reproduction, which
-# is what it should be.  Believing it was a live-convention tripwire is why the
+# comparison were then a C-era record; since 2026-12-16 both are in D.  Believing it was a live-convention tripwire is why the
 # [3b] canonical-pin arm went on evaluating at C for four weeks (qou-fq0f).
 #
 # 1e-12 is set from the measured floor with headroom, not fitted: the
@@ -347,8 +344,8 @@ def main():
             "decomposition_failures": bad,
         }
 
-    print("\n[3] Cross-check against computations/alpha-k-jones-markov-h4.witness.json")
-    src = Path(__file__).with_name(XCHECK_SOURCE)
+    print("\n[3] Cross-check against computations/alpha/alpha-k-jones-markov-h4.witness.json")
+    src = Path(__file__).parent / XCHECK_SOURCE
     published_q0 = json.loads(src.read_text())["substrate"]["q_0"]
     q0 = sympify(published_q0)
     z0 = sympify(XCHECK_Z)
@@ -478,19 +475,14 @@ def main():
         "cross_check_alpha_k_jones_markov_h4": {
             "markov_z": XCHECK_Z,
             "markov_z_convention": (
-                "C (z = 1/(sqrt(q) + 1/sqrt(q))) -- deliberately, and ONLY here: "
-                "this arm reproduces a C-era artifact and must be evaluated at "
-                "the z that artifact used. It is an input being quoted, not a "
-                "convention this computation adopts. Both sides of the comparison "
-                "are frozen in C, so this cross-check does NOT detect a live "
-                "convention change; the row-cap assertion in the anchor block "
-                "does."
+                "D (z = q^3/(q^2+1)), as recorded in the quoted artifact since "
+                "2026-12-16. It is an input being quoted, so this cross-check "
+                "does NOT detect a live convention change on its own; the "
+                "row-cap assertion in the anchor block does."
             ),
             "published_q0_source": (
                 f"computations/{XCHECK_SOURCE}:substrate.q_0 (read at run time, "
-                "not transcribed -- it is a muon-era value stale against both "
-                "documented pins, quoted here only as the input those published "
-                "floats were computed at)"
+                "not transcribed; the artifact is at the proton pin)"
             ),
             "weights": xres,
             "worst_relative_difference": f"{worst:.3e}",

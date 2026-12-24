@@ -23,5 +23,7 @@
       ]
     ]
   },
-  "note": "ACCESS: arXiv hep-ph/0112110 listing in search results 2026-12-22; paper not opened; UNVERIFIED: journal volume and page, DOI not checked. Prior art for a fixed ratio between drifts of the proton-electron mass ratio and alpha. Cited for conj:substrate-parameter-locality."
+  "number": "arXiv:hep-ph/0112110",
+  "URL": "https://arxiv.org/abs/hep-ph/0112110",
+  "note": "ACCESS: arXiv listing in search results 2026-12-22; paper not opened; UNVERIFIED: journal volume and page from memory, DOI not checked. Prior art for a fixed ratio between drifts of the proton-electron mass ratio and alpha. Cited for conj:substrate-parameter-locality."
 }

@@ -63,6 +63,7 @@ Archimedean (ℝ): `‖·‖`, ordering `0 < z` — §7c.
 import QOU.Transcendental.MassTheory.HyperbolicGeodesicZAxis
 import QOU.Transcendental.MassTheory.HyperbolicIsometryInversion
 import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine
+import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine.DHHorizTranslation
 
 namespace QOU.Archimedean.HyperbolicMetric
 

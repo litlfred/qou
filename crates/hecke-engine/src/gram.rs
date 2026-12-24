@@ -698,6 +698,10 @@ mod tests {
         assert_eq!(Q_0, qou_constants::q0::proton(320).to_f64());
     }
 
+    fn parse_ref(s: &str) -> f64 {
+        s.parse().expect("pinned reference decimal")
+    }
+
     #[test]
     fn z_at_q0_matches_python() {
         // Pin history:
@@ -711,9 +715,9 @@ mod tests {
         // a drift instead of a bare inequality, but the two sides now agree
         // exactly at the proton pin.
         let z = markov_z(Q_0);
-        assert!((z - 0.6126880371464652).abs() < 1e-14, "z = {}", z);
+        assert!((z - parse_ref("0.6126880371464652")).abs() < 1e-14, "z = {}", z);
         // Guard the re-pin directly: this is NOT the muon-pin value.
-        assert!((z - 0.6126880505455892).abs() > 1e-9, "still on the muon pin");
+        assert!((z - parse_ref("0.6126880505455892")).abs() > 1e-9, "still on the muon pin");
     }
 
     #[test]
@@ -963,17 +967,18 @@ mod tests {
     /// does not prejudge, that decision.
     #[test]
     fn quotient_inverse_matches_python_pinv() {
-        const Q_PROTON: f64 = qou_named_inputs::Q0_PROTON_PIN_16DP;
-        let p = gram_quotient_inverse(Q_PROTON);
+        let q_proton = qou_named_inputs::Q0_PROTON_PIN_16DP;
+        let p = gram_quotient_inverse(q_proton);
         // pyhecke.gram.G_PINV row 0 at the proton pin.
         let expected_row0 = [
-            0.9012212173018036,
-            0.12260020756551251,
-            0.1226002075655125,
-            -0.40169476804296567,
-            -0.40169476804296567,
-            0.03862177933380513,
-        ];
+            "0.9012212173018036",
+            "0.12260020756551251",
+            "0.1226002075655125",
+            "-0.40169476804296567",
+            "-0.40169476804296567",
+            "0.03862177933380513",
+        ]
+        .map(parse_ref);
         for j in 0..6 {
             assert!(
                 (p[0][j] - expected_row0[j]).abs() < 1e-9,
@@ -998,51 +1003,52 @@ mod tests {
     /// immaterial at `n = 3`, rather than an assumption.
     #[test]
     fn tl_gram_matches_python_at_q0() {
-        const PY: [[f64; 5]; 5] = [
+        const PY: [[&str; 5]; 5] = [
             [
-                1.0,
-                0.61268803714646525,
-                0.61268803714646525,
-                0.37538663086238838,
-                0.37538663086238838,
+                "1.0",
+                "0.61268803714646525",
+                "0.61268803714646525",
+                "0.37538663086238838",
+                "0.37538663086238838",
             ],
             [
-                0.61268803714646525,
-                1.1280887441143538,
-                0.37538663086238838,
-                0.69116647835844453,
-                0.69116647835844453,
+                "0.61268803714646525",
+                "1.1280887441143538",
+                "0.37538663086238838",
+                "0.69116647835844453",
+                "0.69116647835844453",
             ],
             [
-                0.61268803714646525,
-                0.37538663086238838,
-                1.1280887441143538,
-                0.69116647835844453,
-                0.69116647835844453,
+                "0.61268803714646525",
+                "0.37538663086238838",
+                "1.1280887441143538",
+                "0.69116647835844453",
+                "0.69116647835844453",
             ],
             [
-                0.37538663086238838,
-                0.69116647835844453,
-                0.69116647835844453,
-                0.51988210134553457,
-                1.2725842145975,
+                "0.37538663086238838",
+                "0.69116647835844453",
+                "0.69116647835844453",
+                "0.51988210134553457",
+                "1.2725842145975",
             ],
             [
-                0.37538663086238838,
-                0.69116647835844453,
-                0.69116647835844453,
-                1.2725842145975,
-                0.51988210134553457,
+                "0.37538663086238838",
+                "0.69116647835844453",
+                "0.69116647835844453",
+                "1.2725842145975",
+                "0.51988210134553457",
             ],
         ];
         let g = gram_matrix_tl(Q_0);
         for i in 0..5 {
             for j in 0..5 {
+                let want = parse_ref(PY[i][j]);
                 assert!(
-                    (g[i][j] - PY[i][j]).abs() < 1e-12,
+                    (g[i][j] - want).abs() < 1e-12,
                     "entry ({i},{j}): rust {} vs python {}",
                     g[i][j],
-                    PY[i][j]
+                    want
                 );
             }
         }

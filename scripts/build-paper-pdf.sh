@@ -589,8 +589,20 @@ python3 -I - "$ROOT/references.bib" references.bib <<'PY'
 import sys
 src, dst = sys.argv[1], sys.argv[2]
 out, skip, depth = [], False, 0
+# A merge that keeps both of two new neighbouring entries loses the first one's
+# closing brace (git treats the shared "}" line as common): three times on
+# 2026-12-22, and the first stopped all six papers. Close such an entry here;
+# the committed file still needs `scripts/check-references-bib.ts --write`.
+entry = None
 for line in open(src, encoding="utf-8"):
     s = line.lstrip()
+    if line.startswith("@"):
+        if entry:
+            print(f"::warning::references.bib: {entry} has no closing brace; closed it for this build", file=sys.stderr)
+            out.append("}\n")
+        entry, skip = line.strip(), False
+    elif line.startswith("}"):
+        entry = None
     if not skip and s.lower().startswith("note") and "=" in s.split("{", 1)[0]:
         skip, depth = True, 0
     if skip:

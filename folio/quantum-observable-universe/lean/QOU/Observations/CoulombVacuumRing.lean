@@ -1,5 +1,6 @@
 import QOU.PreTranscription.T2VacuumAetherHypothesisStrata
 import Mathlib.RingTheory.AdjoinRoot
+import QOU.Observations.BohrModel
 
 /-!
 # The Coulomb scale over the vacuum ring and its quadratic extension
@@ -346,5 +347,59 @@ theorem of_injective_top [Nontrivial K] : Function.Injective (jTop δ) := by
     exact lt_of_le_of_lt degree_C_le (by norm_num)
 
 end Top
+
+/-! ### The q-integers as Chebyshev values, and the Coulomb field of the Bohr balance -/
+
+/-- `chebU` commutes with ring maps. -/
+theorem chebU_map {L : Type*} [CommRing L] (f : K →+* L) (n : ℕ) :
+    f (chebU δ n) = chebU (f δ) n := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    match n, ih with
+    | 0, _ => simp [chebU]
+    | 1, _ => simp [chebU]
+    | n + 2, ih =>
+      simp only [chebU, map_sub, map_mul]
+      rw [ih (n + 1) (by omega), ih n (by omega)]
+
+/-- **`[n]_q` is the Chebyshev value of the vacuum ring:** in `k[q]`,
+`ι (chebU δ n) = Σ_{j<n} q^{n−1−j} q^{−j}` and `(q − q⁻¹) · ι (chebU δ n) = qⁿ − q⁻ⁿ`. -/
+theorem qint_eq_chebU (n : ℕ) :
+    ι (chebU δ n) = balancedLaurentSum Q Qi n ∧ (Q - Qi) * ι (chebU δ n) = Q ^ n - Qi ^ n := by
+  rw [chebU_map, ← q_add_qi δ]
+  exact (cheb_pullback_specialization (q_mul_qi δ) n).2
+
+/-- **The Coulomb field of the Bohr balance from the vacuum-ring charge premise.**  If
+`[9][10] α = q⁻¹` with `[9][10]` a non-zero-divisor, `c (q − 1) = 1`, and the vacuum-ring premise
+`[9][10] e₀² = ħc` holds, then `κ = e₀² · ħ_q c_q` satisfies `κ = α · ħc`. -/
+theorem coulomb_of_chargeVacuum (e0sq hbarc : K) (h : CoulombChargeVacuum δ e0sq hbarc)
+    (α c : AetherExt K δ) (hα : ι (chebU δ 9 * chebU δ 10) * α = Qi)
+    (hreg : ∀ x : AetherExt K δ, ι (chebU δ 9 * chebU δ 10) * x = 0 → x = 0)
+    (hc : c * (Q - 1) = 1) :
+    ι e0sq * ((1 - Qi) * c) = α * ι hbarc := by
+  apply sub_eq_zero.mp
+  apply hreg
+  have hk := kappa_of_charge δ e0sq hbarc h c hc
+  linear_combination hk - ι hbarc * hα
+
+/-- **The Bohr scale hypotheses over `k[q]`**, with the Coulomb field supplied by the vacuum-ring
+charge premise: `κ = e₀² ħ_q c_q` and `coulomb : κ = α ħ c` with `ħ c = ħ · c` in the vacuum ring. -/
+noncomputable def bohrScaleHypotheses_of_chargeVacuum (e0sq hbar cl : K)
+    (h : CoulombChargeVacuum δ e0sq (hbar * cl))
+    (α c τ mass : AetherExt K δ) (hα : ι (chebU δ 9 * chebU δ 10) * α = Qi)
+    (hreg : ∀ x : AetherExt K δ, ι (chebU δ 9 * chebU δ 10) * x = 0 → x = 0)
+    (hc : c * (Q - 1) = 1) (hu : IsUnit (ι hbar))
+    (hkin : 2 * mass * τ = ι hbar ^ 2) :
+    QOU.Observations.BohrModel.BohrScaleHypotheses (AetherExt K δ) where
+  τ := τ
+  κ := ι e0sq * ((1 - Qi) * c)
+  mass := mass
+  hbar := ι hbar
+  c := ι cl
+  α := α
+  hbar_unit := hu
+  kinetic := hkin
+  coulomb := by
+    rw [coulomb_of_chargeVacuum δ e0sq (hbar * cl) h α c hα hreg hc, map_mul, mul_assoc]
 
 end QOU.Observations.CoulombVacuumRing

@@ -106,10 +106,11 @@ from mpmath import mp  # noqa: E402
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.dps = 60
+_WORK_DPS = 60
 Q0 = Q_MP
-LNQ = mp.log(Q0)
-T = Q0 ** 2
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    LNQ = mp.log(Q0)
+    T = Q0 ** 2
 
 from zn_hook_length_closed_form_probe import (  # noqa: E402
     conjugate,
@@ -147,6 +148,11 @@ def staircase(k: int) -> tuple:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     results = []
 
     def check(tag, ok, msg):

@@ -6,6 +6,7 @@ zeta > 0 is taken from computations/probes/zeta_sign_dirac/ (conditional on H1' 
 import itertools
 import json
 import pathlib
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 from sympy import Rational, Symbol, simplify
 
@@ -60,5 +61,6 @@ witness = {"probe": "p_shell_fs_sign_probe", "bean": "qou-zf1c", "preregistratio
            "results": out, "checks": checks,
            "comparison_data": "NIST ASD (SRD 78) C I and O I 2p ground-term levels; comparison only"}
 path = pathlib.Path(__file__).with_name("p-shell-fs-sign.witness.json")
-path.write_text(json.dumps(witness, indent=2, default=str) + "\n")
+path.write_text(json.dumps(q0_stamped(witness, "independent",
+    reason="reads no value of q0: exact symbolic rational spin-orbit matrix elements on p^n shells"), indent=2, default=str) + "\n")
 print(json.dumps(witness, indent=2, default=str))

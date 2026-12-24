@@ -1,5 +1,5 @@
 *On the complex Iwahori–Hecke algebra $H_n(\mathbb{C}, q)$ with
-$q \in \mathbb{C}^\times$, the two ring anti-involutions*
+$q \in \mathbb{C}^\times$, the two ring involutions*
 
 $$
 \beta_L \colon q \mapsto q^{-1},\quad \sigma_i \mapsto \sigma_i^{-1}
@@ -33,4 +33,4 @@ The interpretation of the two new channels remains open. This proposition only r
 - It does not claim the two new channels carry physical content.
 - It does not introduce a further calibration input.
 
-It claims only that on complex $q$ with $\mathrm{Im}(q) \neq 0$ the two anti-involutions split, and that the framework's current real-axis convention makes the split invisible.
+It claims only that on complex $q$ with $\mathrm{Im}(q) \neq 0$ the two involutions split, and that the framework's current real-axis convention makes the split invisible.

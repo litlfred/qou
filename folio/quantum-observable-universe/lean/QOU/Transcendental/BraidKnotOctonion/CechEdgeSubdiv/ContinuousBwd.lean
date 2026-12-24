@@ -20,7 +20,7 @@ variable {V : Type} [Fintype V] [DecidableEq V]
 
 variable {F : Finset (Finset V)} {a b : V}
 
-theorem continuous_bwd : Continuous (bwd (V := V) a b) := by
+theorem continuous_bwd : Continuous (bwd (K := ℝ) (V := V) a b) := by
   have hm : Continuous fun p : V → ℝ => min (p a) (p b) :=
     (continuous_apply a).min (continuous_apply b)
   refine continuous_pi fun x => ?_

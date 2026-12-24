@@ -76,9 +76,10 @@ for p in (str(HERE.parent / "substrate"), str(HERE.parent), str(HERE)):
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
-from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(60)
+from qou_substrate.constants import q_at  # noqa: E402
 
 
 # ---------- exact transfer-operator Z_n(q) (mirrors lever1 W6/W9) ----------
@@ -199,11 +200,20 @@ def main() -> int:
     print(f"(C3) theta measure Σ p_k u_k^n == q0^(n^2) exactly (n≤7): "
           f"{'PASS' if mom_ok else 'FAIL'}")
 
-    # Borel radius (nearest Padé pole of φ).
+    # Borel radius (nearest Padé pole of φ), via Frobenius companion eigenvalues (sdx8).
     a = [mp.mpf(0)] + [Z[n] / n for n in range(1, N + 1)]
     bcoef = [a[n] / q0 ** (n * n) for n in range(0, N + 1)]
-    _, qd = mp.pade(bcoef, L, L)
-    poles = sorted(mp.polyroots(qd[::-1]), key=lambda z: abs(z))
+    p_pad, qd = mp.pade(bcoef, L, L)
+    deg_q = len(qd) - 1
+    while deg_q > 0 and qd[deg_q] == 0:
+        deg_q -= 1
+    comp = mp.zeros(deg_q, deg_q)
+    for i_c in range(deg_q - 1):
+        comp[i_c + 1, i_c] = mp.mpf(1)
+    for i_c in range(deg_q):
+        comp[i_c, deg_q - 1] = -qd[i_c] / qd[deg_q]
+    poles_raw, _ = mp.eig(comp)
+    poles = sorted(list(poles_raw), key=lambda z: abs(z))
     radius = abs(poles[0])
     print(f"     q-Borel radius (nearest φ pole) = {mp.nstr(radius, 6)}")
 
@@ -231,11 +241,33 @@ def main() -> int:
     print(f"\n period robustness at x=ln q0: Z_n/n -> {mp.nstr(best/B_D*100,4)}% ; "
           f"Z_n -> {mp.nstr(me*fZn/B_D*100,4)}% of B_D (both undershoot)")
 
-    # diagnostic-only: what coupling WOULD give B_D (a fit if adopted)
-    try:
-        xstar = mp.findroot(lambda x: me * mp.re(resum(Z, q0, N, L, KM, x)) - B_D,
-                            mp.mpf("0.5"))
-    except Exception:
+    # diagnostic-only: what coupling WOULD give B_D (measured-inverse fit if adopted),
+    # isolated on rational bracket [11/10, 23/20] with proved sign change (sdx8).
+    def _resum_diff(xv):
+        phi_v = lambda xi: mp.polyval(p_pad[::-1], xi) / mp.polyval(qd[::-1], xi)  # noqa: E731
+        fv = mp.fsum((q0 ** (-k * k) / Theta) * phi_v(xv * q0 ** (2 * k))
+                     for k in range(-KM, KM + 1))
+        return me * mp.re(fv) - B_D
+
+    lo_x, hi_x = mp.mpf(11) / 10, mp.mpf(23) / 20
+    flo_x, fhi_x = _resum_diff(lo_x), _resum_diff(hi_x)
+    if flo_x * fhi_x <= 0:
+        s_lo = 1 if flo_x > 0 else -1
+        tol_x = mp.mpf(10) ** (-35)
+        while hi_x - lo_x > tol_x:
+            mid_x = (lo_x + hi_x) / 2
+            if mid_x == lo_x or mid_x == hi_x:
+                break
+            fm_x = _resum_diff(mid_x)
+            if fm_x == 0:
+                lo_x = hi_x = mid_x
+                break
+            if (1 if fm_x > 0 else -1) == s_lo:
+                lo_x = mid_x
+            else:
+                hi_x = mid_x
+        xstar = (lo_x + hi_x) / 2
+    else:
         xstar = mp.mpf("nan")
     print(f" [diagnostic only] x giving B_D = {mp.nstr(xstar, 6)}  "
           f"(> Borel radius {mp.nstr(radius,4)}, > substrate x≤{mp.nstr(lnq,4)}) "

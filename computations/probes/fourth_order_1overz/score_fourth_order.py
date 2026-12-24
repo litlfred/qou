@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 from mpmath import mp, mpf, zeta
 
@@ -187,7 +188,8 @@ def main():
                    and all(mpf(s8[i + 1]["Z2_times_residual"]) > mpf(s8[i]["Z2_times_residual"])
                            for i in range(len(s8) - 1)))
     out["predictions"] = q
-    json.dump(out, sys.stdout, indent=1, sort_keys=True)
+    json.dump(q0_stamped(out, "independent",
+        reason="reads no value of q0: pure 1/Z Coulomb perturbation coefficients scored against NIST ASD"), sys.stdout, indent=1, sort_keys=True)
     print()
 
 

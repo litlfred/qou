@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L420",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L420",
+      "ref": "docs/coordination/owner-rulings.md#L617",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L617",
       "quote": "Root-of-unity quotient (Recommended)"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 420"
+      "note": "from owner-rulings.md line 617"
     }
   ],
   "summary": "Hecke modularity (`hkmt`) is restated at a root of unity",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L420",
+  "targetLabel": "docs/coordination/owner-rulings.md#L617",
   "tags": {
     "roles": [
       "adjudicator",

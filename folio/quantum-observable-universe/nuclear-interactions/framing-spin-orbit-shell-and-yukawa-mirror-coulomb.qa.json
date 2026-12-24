@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-22T11:39:37.046Z",
         "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
         "notes": "30 corrected to 29 subshells (1s1/2 to 1j15/2, degeneracies sum to 184). The Lean evaluates cumSpinOrbitCleared4 at the closures [2,8,...,184] and does not count subshells; agreement unchanged. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "30102fea2fb9",
+          "ts": "6f6e837d5ba3",
+          "lean": "6fd80e5d8b65",
+          "lean_statement": "6a2600d3eca9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:09:29.567Z",
+        "reviewed_sha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+        "notes": "Symbol renamed: the local hbar_q := q - q^{-1} is now h (owner card 2026-12-22). Formulas and the Lean are unchanged; agreement as before."
       }
     ]
   },
-  "updated_at": "2026-12-22T11:39:37.046Z"
+  "updated_at": "2026-12-22T15:09:29.567Z"
 }

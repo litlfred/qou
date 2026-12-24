@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:spin-orbit-ladder-ribbon-exclusion",
   title: "The spin-orbit magic ladder, and why one ribbon twist cannot produce it",
   lean: {
-    ref: "qou:QOU.MassTheory.SpinOrbitLadder.ribbon_inversion_iff",
+    ref: "qou:QOU.MassTheory.SpinOrbitLadder.spin_orbit_ladder",
     validation: "leanok",
   },
   uses: [],

@@ -14,8 +14,9 @@ export default remark({
     "prop:t-from-trace-cyclicity",
     "def:antineutrino-knot",
     "def:categorical-proton",
+    "prop:milnor-triple-number",
   ],
-  cites: ["rolfsen", "milnor1954"],
+  cites: ["rolfsen"],
   tags: [
     "time-reversal", "parity", "chirality-reversal", "energy-barrier", "topological-protection",
     "electron", "proton", "neutron", "feynman-stueckelberg",

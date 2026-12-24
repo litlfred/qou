@@ -512,6 +512,13 @@
    "beta": "-11/20"
   }
  ],
- "seconds": 499,
- "allPassed": true
+ "seconds": 749,
+ "allPassed": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "atomic problem at classical coupling; the producer never reads q0",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:00:49.825213+00:00",
+ "scriptFile": "gap_small.py",
+ "scriptHash": "79e55449870f",
+ "commitSha": "1ed24455fcfac1f74b68c06c8bcac204bd3de73c"
 }

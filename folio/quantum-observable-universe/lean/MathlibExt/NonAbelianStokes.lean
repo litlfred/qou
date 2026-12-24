@@ -30,27 +30,23 @@ Mathlib objects, taken from `LieValuedForms` (bean `qou-ghc6`):
   (`boundary`), now a definition; `cellBoundary_closed` proves the loop closes.
 * `piecewiseAffineLineIntegral` — the finite-slice ordered product.
 
-## What is still assumed (the §3b-cond class `NonAbelianStokes E 𝔤 G L`)
+## The class `NonAbelianStokes E 𝔤 G L` and its instance
 
-Mathlib (pinned `f897ebcf`) has **no** path-ordered exponential, holonomy,
-parallel transport, multiplicative line or surface integral, and no forms on
-**manifolds**.  So the class still carries, as data plus axioms:
+The class packages the multiplicative line integral `MI₁(α; γ)`, the multiplicative surface integral
+`MI₂(α, β; σ)`, a finite slicing of the line integral and the identity
+`MI₁(α; ∂σ) = MI₂(α, F_α; σ)` for smooth data (`IsSmoothCell`: `α` is `C¹` near the cell and `σ` is
+`C²` near the square). `∂σ` is the concrete `cellBoundary σ` and `F_α` the concrete `curvature L α`.
 
-1. `lineIntegral` — the multiplicative line integral `MI₁(α; γ) ∈ G`;
-2. `surfaceIntegral` — the multiplicative surface integral `MI₂(α, β; σ) ∈ G`;
-3. `slice` — the finite generator decomposition of `MI₁(α; γ)`;
-4. `stokes` — **Yekutieli-Stokes** `MI₁(α; ∂σ) = MI₂(α, F_α; σ)`, with `∂σ`
-   the concrete `cellBoundary σ` and `F_α` the concrete `curvature L α`;
-5. `finite_slice` — `MI₁(α; γ) = piecewiseAffineLineIntegral (slice α γ)`.
+`QOU.Transcendental.MathlibExt.StokesInstance` proves it: for a real Banach algebra `A` with the
+commutator bracket and `G = Aˣ` its group of units, both integrals are limits of ordered products,
+and the Stokes identity is the theorem `SurfaceStokes.lineHol_cellBoundary`. Not covered: forms on
+manifolds, and Lie groups that are not given inside a Banach algebra.
 
-Consequences proved from the concrete calculus, not assumed: the abelian
-reduction of Stokes to `dα` (`stokes_of_bracket_eq_zero`), the flat-constant
-connection case (`stokes_const_flat`), the restatement through `d_α α`
-(`stokes_via_covExtDeriv`), and the finite-slice form of Stokes
-(`stokes_finite_slice`).
+Consequences proved for every instance: the abelian reduction of Stokes to `dα`
+(`stokes_of_bracket_eq_zero`), the flat constant connection (`stokes_const_flat`), the restatement
+through `d_α α` (`stokes_via_covExtDeriv`), and the finite-slice form (`stokes_finite_slice`).
 
-The only model given is the degenerate `punitInstance` (all integrals `1`),
-a `def` and not an `instance`.  It shows consistency, not content.
+`punitInstance` (all integrals `1`) is a `def`, not an instance.
 
 **References**:
 - Yekutieli, *Nonabelian Multiplicative Integration on Surfaces*
@@ -158,6 +154,29 @@ theorem cellBoundary_four {E : Type*} (σ : ℝ → ℝ → E) : cellBoundary σ
 theorem cellBoundary_closed {E : Type*} (σ : ℝ → ℝ → E) : cellBoundary σ 4 = cellBoundary σ 0 := by
   rw [cellBoundary_four, cellBoundary_zero]
 
+/-- The second side of the boundary: `σ(1, t)`. -/
+theorem cellBoundary_right {E : Type*} (σ : ℝ → ℝ → E) {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) :
+    cellBoundary σ (1 + t) = σ 1 t := by
+  rcases h0.eq_or_lt with rfl | h
+  · simpa using cellBoundary_one σ
+  · rw [cellBoundary, if_neg (by linarith), if_pos (by linarith)]; ring_nf
+
+/-- The third side of the boundary: `σ(1 - t, 1)`. -/
+theorem cellBoundary_top {E : Type*} (σ : ℝ → ℝ → E) {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) :
+    cellBoundary σ (2 + t) = σ (1 - t) 1 := by
+  rcases h0.eq_or_lt with rfl | h
+  · simpa using cellBoundary_two σ
+  · rw [cellBoundary, if_neg (by linarith), if_neg (by linarith), if_pos (by linarith)]
+    ring_nf
+
+/-- The fourth side of the boundary: `σ(0, 1 - t)`. -/
+theorem cellBoundary_left {E : Type*} (σ : ℝ → ℝ → E) {t : ℝ} (h0 : 0 ≤ t) :
+    cellBoundary σ (3 + t) = σ 0 (1 - t) := by
+  rcases h0.eq_or_lt with rfl | h
+  · simpa using cellBoundary_three σ
+  · rw [cellBoundary, if_neg (by linarith), if_neg (by linarith), if_neg (by linarith)]
+    ring_nf
+
 
 variable {E 𝔤 : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup 𝔤] [NormedSpace ℝ 𝔤]
@@ -170,44 +189,31 @@ variable (E 𝔤) in
 /-- `Ω²(E; 𝔤)`: a `𝔤`-valued 2-form on the real normed space `E`. -/
 abbrev LieValuedTwoForm := TwoForm E 𝔤
 
-/-- The **multiplicative line integral** `MI₁(α; γ) ∈ G` of a `𝔤`-valued
-    1-form `α` along a path `γ : ℝ → E`.  In the genuine theory it is the limit
-    of ordered products of `exp(α_{γ(tᵢ)}(γ'(tᵢ)) Δt)`; Mathlib has no
-    path-ordered exponential, so it is data here. -/
+/-- Smooth data for the Stokes identity: `α` is `C¹` on an open set `D`, `σ` is `C²` on an open
+neighbourhood `O` of the square `[0, 1]²`, and `σ` maps the square into `D`. -/
+def IsSmoothCell (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E) : Prop :=
+  ∃ (D : Set E) (O : Set (ℝ × ℝ)), IsOpen D ∧ IsOpen O ∧ Set.Icc 0 1 ×ˢ Set.Icc 0 1 ⊆ O ∧
+    ContDiffOn ℝ 1 α D ∧ ContDiffOn ℝ 2 (Function.uncurry σ) O ∧
+    Set.MapsTo (Function.uncurry σ) (Set.Icc 0 1 ×ˢ Set.Icc 0 1) D
+
+/-- The **multiplicative line integral** `MI₁(α; γ) ∈ G` of a `𝔤`-valued 1-form `α` along a path
+`γ`: in the instance, the limit of the ordered products of `1 + ∫ α(γ')` over the pieces. -/
 structure MultiplicativeLineIntegral (E 𝔤 G : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup 𝔤] [NormedSpace ℝ 𝔤] where
   /-- The integral-evaluation map. -/
   integrate : LieValuedOneForm E 𝔤 → (ℝ → E) → G
 
 /-- The **multiplicative surface integral** `MI₂(α, β; σ) ∈ G` of a `𝔤`-valued
-    2-form `β`, with auxiliary connection 1-form `α`, over a 2-cell `σ`.  Data,
-    for the same reason as `MultiplicativeLineIntegral`. -/
+    2-form `β`, with auxiliary connection 1-form `α`, over a 2-cell `σ`. -/
 structure MultiplicativeSurfaceIntegral (E 𝔤 G : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup 𝔤] [NormedSpace ℝ 𝔤] where
   /-- The surface-integral-evaluation map. -/
   integrate : LieValuedOneForm E 𝔤 → LieValuedTwoForm E 𝔤 → (ℝ → ℝ → E) → G
 
-/-- **Yekutieli's non-abelian Stokes** as a §3b-cond class, over the concrete
-    forms, for a fixed continuous Lie bracket `L` on `𝔤`.
-
-    Only the two multiplicative integrals and the finite slicing are data;
-    the boundary (`cellBoundary`) and the curvature (`curvature L`) are
-    definitions.  The Stokes field is Yekutieli's
-      `MI₁(α; ∂σ) = MI₂(α, F_α; σ)`,  `F_α = dα + ½[α ∧ α]`.
-
-    **Restated 2026-11-21.**  The abstract version read
-    `MI₁(α; ∂σ) = MI₂(α, covariantD α β; σ)` for an arbitrary 2-form `β` and a
-    `covariantD` that was itself a field.  Over concrete forms that does not
-    typecheck as mathematics: the covariant derivative of a 2-form is a 3-form,
-    which cannot be integrated over a 2-cell.  The degree-consistent statement,
-    and the one Yekutieli proves, puts the curvature of `α` on the right; by
-    `stokes_via_covExtDeriv` it is equivalently written through
-    `covExtDeriv L α α = d_α α`.
-
-    **`slice` now takes `α`.**  The abstract field was `slice : path → List G`,
-    which forced `MI₁(α; γ)` to be the same for every connection `α` — false in
-    any model with a non-trivial connection.  The generator actions of the
-    finite slicing depend on the connection being integrated. -/
+/-- **Non-abelian Stokes**, for a fixed continuous Lie bracket `L` on `𝔤`: two multiplicative
+integrals with `MI₁(α; ∂σ) = MI₂(α, F_α; σ)`, `F_α = dα + ½[α ∧ α]`, on smooth data. The boundary
+(`cellBoundary`) and the curvature (`curvature L`) are definitions. The instance for the units of a
+real Banach algebra is `QOU.Transcendental.MathlibExt.StokesInstance`. -/
 class NonAbelianStokes (E 𝔤 G : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup 𝔤] [NormedSpace ℝ 𝔤] [Group G]
     (L : ContinuousLieBracket 𝔤) where
@@ -219,11 +225,10 @@ class NonAbelianStokes (E 𝔤 G : Type*) [NormedAddCommGroup E] [NormedSpace �
       actions. -/
   slice : LieValuedOneForm E 𝔤 → (ℝ → E) → List G
   /-- **Yekutieli-Stokes identity**: `MI₁(α; ∂σ) = MI₂(α, F_α; σ)`. -/
-  stokes : ∀ (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E),
+  stokes : ∀ (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E), IsSmoothCell α σ →
     lineIntegral.integrate α (cellBoundary σ)
       = surfaceIntegral.integrate α (curvature L α) σ
-  /-- **Finite-slice axiom**: on a piecewise-affine surface the
-      multiplicative integral IS the finite generator product. -/
+  /-- The line integral is the product of its slicing. -/
   finite_slice : ∀ (α : LieValuedOneForm E 𝔤) (γ : ℝ → E),
     lineIntegral.integrate α γ = piecewiseAffineLineIntegral (slice α γ)
 
@@ -241,7 +246,7 @@ def punitInstance (E 𝔤 G : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
   lineIntegral := { integrate := fun _ _ => 1 }
   surfaceIntegral := { integrate := fun _ _ _ => 1 }
   slice _ _ := []
-  stokes _ _ := rfl
+  stokes _ _ _ := rfl
   finite_slice _ _ := rfl
 
 variable {G : Type*} [Group G] {L : ContinuousLieBracket 𝔤}
@@ -255,10 +260,11 @@ theorem finite_slice_eq_piecewiseAffine [S : NonAbelianStokes E 𝔤 G L]
 /-- **Stokes at finite slice depth**: the ordered generator product along the
     boundary loop equals the surface integral of the curvature. -/
 theorem stokes_finite_slice [S : NonAbelianStokes E 𝔤 G L]
-    (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E) :
+    (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E)
+    (h : IsSmoothCell α σ) :
     piecewiseAffineLineIntegral (S.slice α (cellBoundary σ))
       = S.surfaceIntegral.integrate α (curvature L α) σ := by
-  rw [← S.finite_slice, S.stokes]
+  rw [← S.finite_slice, S.stokes α σ h]
 
 /-- `F_α = d_α α − ½[α ∧ α]`, from `LieValuedForms.covExtDeriv_self`. -/
 theorem curvature_eq_covExtDeriv_sub (L : ContinuousLieBracket 𝔤) (α : LieValuedOneForm E 𝔤) :
@@ -269,30 +275,33 @@ theorem curvature_eq_covExtDeriv_sub (L : ContinuousLieBracket 𝔤) (α : LieVa
 /-- **Stokes through the covariant exterior derivative**:
     `MI₁(α; ∂σ) = MI₂(α, d_α α − ½[α ∧ α]; σ)`. -/
 theorem stokes_via_covExtDeriv [S : NonAbelianStokes E 𝔤 G L]
-    (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E) :
+    (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E)
+    (h : IsSmoothCell α σ) :
     S.lineIntegral.integrate α (cellBoundary σ)
       = S.surfaceIntegral.integrate α
           (fun x => covExtDeriv L α α x - (1 / 2 : ℝ) • bracketWedge L α α x) σ := by
-  rw [S.stokes, curvature_eq_covExtDeriv_sub]
+  rw [S.stokes α σ h, curvature_eq_covExtDeriv_sub]
 
 /-- **Abelian reduction**: for the zero bracket, the Stokes identity has the
     ordinary exterior derivative `dα` on the right
     (`LieValuedForms.curvature_of_bracket_eq_zero`). -/
 theorem stokes_of_bracket_eq_zero [S : NonAbelianStokes E 𝔤 G L] (hL : L.bracket = 0)
-    (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E) :
+    (α : LieValuedOneForm E 𝔤) (σ : ℝ → ℝ → E)
+    (h : IsSmoothCell α σ) :
     S.lineIntegral.integrate α (cellBoundary σ)
       = S.surfaceIntegral.integrate α (extDeriv α) σ := by
-  rw [S.stokes, curvature_of_bracket_eq_zero L hL]
+  rw [S.stokes α σ h, curvature_of_bracket_eq_zero L hL]
 
 /-- **Flat constant connection**: if a constant 1-form `A` has all brackets
     `⁅A v, A w⁆ = 0`, its curvature vanishes
     (`LieValuedForms.curvature_const_eq_zero_iff`), so the boundary holonomy is
     the surface integral of the zero 2-form. -/
 theorem stokes_const_flat [S : NonAbelianStokes E 𝔤 G L] (A : E [⋀^Fin 1]→L[ℝ] 𝔤)
-    (hA : ∀ v w : E, L.bracket (A (fun _ => v)) (A (fun _ => w)) = 0) (σ : ℝ → ℝ → E) :
+    (hA : ∀ v w : E, L.bracket (A (fun _ => v)) (A (fun _ => w)) = 0) (σ : ℝ → ℝ → E)
+    (h : IsSmoothCell (fun _ => A) σ) :
     S.lineIntegral.integrate (fun _ => A) (cellBoundary σ)
       = S.surfaceIntegral.integrate (fun _ => A) 0 σ := by
-  rw [S.stokes, (curvature_const_eq_zero_iff L A).mpr hA]
+  rw [S.stokes _ σ h, (curvature_const_eq_zero_iff L A).mpr hA]
 
 end Forms
 

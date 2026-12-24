@@ -1,24 +1,24 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-15T20:42:43.414609+00:00",
-  "commitSha": "e8b02bc7c2ab4e82557f7f610a9686f3c90950f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T09:35:26.598111+00:00",
+  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "assertions": [
     {
       "name": "nn_bond_is_crossing_inverse_of_pp",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "1e-09",
+      "tolerance": "0.00000000100000000000000000000000000000000000000000000000000000000000",
       "source": "The n-n bond is σ⁻¹ and the p-p bond is σ, so their symmetric-channel Hecke eigenvalues (q for σ, q⁻¹ for σ⁻¹) multiply to exactly 1 — the n-n interface is the crossing-inverse of p-p, not a small isospin perturbation. This structural inverse is the mechanism of the ~78% L_nn/L_pp gap (~570x the derived p/n split, ~78x the experimental CSB bound)."
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 97,
   "computation": "charge-symmetry-bond-probe",
   "scriptFile": "charge_symmetry_bond_probe.py",
-  "scriptHash": "e87925ea0aef",
-  "scriptCommitSha": "d156e8d5099de6a6f55635372453302e81510eb3",
+  "scriptHash": "8079b9ceb858",
+  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,34 +26,39 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/charge_symmetry_bond_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/charge_symmetry_bond_probe.py"
   },
   "description": "Quantifies the strong-charge-symmetry breaking in the production B_sym bond assignment (bean 754x step 1). The p-p bond is the bare crossing sigma (c,d)=(1,0) and the n-n bond is its inverse sigma^-1 (1,-h) — inverse Hecke eigenvalue spectra {q,-1/q} vs {1/q,-q}. The resulting per-bond gap L_nn/L_pp - 1 ~ 78% at q0 exceeds the substrate-DERIVED p/n flavor split flavor_split_leading(q0) ~ 0.14% by ~570x and the EXPERIMENTAL CSB bound (~1%, nn vs pp scattering lengths) by ~78x. It drives a spurious ~3-4.5x over-split of mirror-nucleus binding differences (3H/3He, 7Li/7Be, 13C/13N) whose true origin is the unwired Coulomb energy. Scope-limited diagnostic (a): measures the tension, does not rewire B_sym. No fit.",
   "data": {
-    "q0": 1.1099785827513808,
-    "E0_MeV": 4.185981363294476,
-    "h": 0.2090602987956393,
-    "L_pp": 0.6071661568624256,
-    "L_pn": 0.6767409298031529,
-    "L_nn": 0.7899954929259222,
-    "L_nn_over_L_pp": 1.301119115413613,
-    "bond_charge_asymmetry": 0.301119115413613,
-    "delta_flavor_leading_derived": 0.0013757108070270958,
-    "experimental_csb_bound": 0.01,
+    "q0": "1.10997858275138080759166909561076887987449912187360000000000",
+    "E0_MeV": "4.22748335562903055026805602658721115361518419806473100034162",
+    "h": "0.209060298795639315430846213129674943859757495263063078255215",
+    "L_pp": "0.607166156862425564861548766942394575999152357453852300005960",
+    "L_pn": "0.676740929803152870231636729034957439696823375384424028894735",
+    "L_nn": "0.789995492925922187215176687939138908676692701583323030838162",
+    "L_nn_over_L_pp": "1.30111911541361307225502333712429474779012946215919403728672",
+    "bond_charge_asymmetry": "0.301119115413613072255023337124294747790129462159194037286718",
+    "delta_flavor_leading_derived": "0.00137571080702709600855110927410655062222547601193777493132134",
+    "experimental_csb_bound": "0.0100000000000000000000000000000000000000000000000000000000000",
     "crossing_eigs": {
       "sigma_pp": [
-        1.1099785827513808,
-        -0.9009182839557415
+        "1.10997858275138080759166909561076887987449912187360000000000",
+        "-0.900918283955741492160822882481093936014741626610536921744785"
       ],
       "sigma_inv_nn": [
-        0.9009182839557415,
-        -1.1099785827513808
+        "0.900918283955741492160822882481093936014741626610536921744785",
+        "-1.10997858275138080759166909561076887987449912187360000000000"
       ]
     },
     "mirror_pairs": [
@@ -61,26 +66,28 @@
         "pair": "3H-3He",
         "hi": "3H",
         "lo": "3He",
-        "dB_sym": 0.7653201934252998,
-        "dB_AME": 0.7637548800000014,
-        "over_split_ratio": 1.0020494971178429
+        "dB_sym": "0.772907975129138431967847580527995354821903341439683697358334",
+        "dB_AME": "0.763754880000000000000000000000000000000000000000000000000000",
+        "over_split_ratio": "1.01198433603349078694966581493789650787161365363673184956715"
       },
       {
         "pair": "7Li-7Be",
         "hi": "7Li",
         "lo": "7Be",
-        "dB_sym": 2.295960580275896,
-        "dB_AME": 1.644239799999994,
-        "over_split_ratio": 1.396366016852228
+        "dB_sym": "2.31872392538741529590354274158398606446571002431905109207500",
+        "dB_AME": "1.64423980000000000000000000000000000000000000000000000000000",
+        "over_split_ratio": "1.41021031444891146407205490439045817067906398100754591396888"
       },
       {
         "pair": "13C-13N",
         "hi": "13C",
         "lo": "13N",
-        "dB_sym": 4.591921160551749,
-        "dB_AME": 3.0028192999999987,
-        "over_split_ratio": 1.5292032925696697
+        "dB_sym": "4.63744785077483059180708548316797212893142004863810218415000",
+        "dB_AME": "3.00281930000000000000000000000000000000000000000000000000000",
+        "over_split_ratio": "1.54436460787861280624081691601221962604656898556569893637956"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

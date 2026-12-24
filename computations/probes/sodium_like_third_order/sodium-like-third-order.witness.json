@@ -1,4 +1,5 @@
 {
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014",
  "comparison": [
   {
    "IP_obs": "0.1888575948",
@@ -301,6 +302,7 @@
    "spectrum": "Ca X"
   }
  ],
+ "computedAt": "2026-12-22T18:57:37.899445+00:00",
  "core_E3": {
   "N4": {
    "Lmax": 5,
@@ -368,8 +370,11 @@
    "value": "-1.322948"
   }
  },
+ "engine": "python",
  "measured_inputs_in_model": "none",
  "preregistration": "computations/probes/sodium_like_third_order/PREREGISTRATION.md",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: third-order 1/Z sodium-like Coulomb perturbation coefficients scored against NIST ASD",
  "raw_E3": {
   "3d_N4_L2": "-8.6636788233162079705",
   "3d_N4_L3": "-8.3675581066050145952",
@@ -395,5 +400,7 @@
   "he_N4_L5": "-5.0777040855604270997",
   "he_N5_L2": "-5.213349820007566848",
   "he_N5_L3": "-5.1324858110502275795"
- }
+ },
+ "scriptFile": "score_sodium_third_order.py",
+ "scriptHash": "e0580f2d8d22"
 }

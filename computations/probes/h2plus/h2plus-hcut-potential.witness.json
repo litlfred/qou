@@ -33,5 +33,12 @@
       "passed": true
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: certified H2+ asymptotic cut potential bounds in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:57:02.515279+00:00",
+  "scriptFile": "certify_hcut_potential.py",
+  "scriptHash": "ebabdbba7707",
+  "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
 }

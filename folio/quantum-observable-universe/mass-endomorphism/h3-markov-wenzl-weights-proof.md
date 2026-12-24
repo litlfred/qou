@@ -50,7 +50,7 @@ $$
 $$
 
 The formula itself holds wherever $[2]_q$ is invertible, by the direct computation on
-the normal-form basis in the Lean proof; at $q = 1$ it gives $1/4$. The Lean proof also gives uniqueness of the
+the normal-form basis; at $q = 1$ it gives $1/4$. The same computation gives uniqueness of the
 three weights whenever $[3]_q$ is invertible, without the condition on $h$.
 
 Then Step 2 gives $y_{(3)} = 1 - 2/[2]_q^2 = ([2]_q^2 - 2)/[2]_q^2
@@ -66,8 +66,7 @@ trace factors through $\mathrm{TL}_3$ — has two parts. The first is derived:
 the fibre has rank two, because the Noetherian vacuum algebra, condition 3(b)
 of the [quantum observable universe](#def:quantum-observable-universe), bounds
 the rank by two, the volume form excludes rank zero, and two-strand chirality,
-condition 5, excludes rank one
-(`QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral`). The second is
+condition 5, excludes rank one. The second is
 that the fibre braiding is the Kauffman crossing $p + p^{-1}U$ found below, on
 which the $q$-antisymmetriser of $\mathrm{H}_3(q)$, $q = p^2$, acts as zero on
 $V^{\otimes 3}$. It acts as zero also for the crossing of
@@ -92,22 +91,20 @@ the formula for $B^{-1}$ by $B$ gives a linear relation between $B$, $1$ and
 $U$, and eliminating $U$ leaves $(1 - p^3 s^{-1})(B + s^{-1}) = 0$. The crossing
 is not a scalar, since a scalar crossing would make $V \otimes V$ factor through
 $\mathbf 1$, which rank two forbids. So over a domain, where the free
-fibre makes the endomorphisms of $V \otimes V$ torsion-free, $s = p^3$
-(`QOU.QuantumObservableUniverse.twistScalar_eq_cube`). If also
+fibre makes the endomorphisms of $V \otimes V$ torsion-free, $s = p^3$. If also
 $p^4 \neq 1$, the linear relation can be solved for $B$:
 
 $$
   B \;=\; p + p^{-1}\,U ,
 $$
 
-the Kauffman crossing (`QOU.QuantumObservableUniverse.braiding_eq_kauffman`). With $q = p^2$ the generators of $\mathrm{H}_3(q)$ act
+the Kauffman crossing. With $q = p^2$ the generators of $\mathrm{H}_3(q)$ act
 as $pB_i = q + U_i$. Expanding the $q$-antisymmetriser in the $U_i$ and using
 $U_i^2 = -[2]_q\,U_i$ and $U_1U_2U_1 = U_1$, every coefficient cancels, so it
-acts as zero on $V^{\otimes 3}$
-(`QOU.QuantumObservableUniverse.antisymmetriser_eq_zero`). This is what the
+acts as zero on $V^{\otimes 3}$. This is what the
 trace needs in order to factor through $\mathrm{TL}_3$. Rank two without the
 coform would not be enough. The $\mathrm{GL}(1|1)$-type Hecke crossing also acts
-on a rank-two fibre, and, with $q$ now its own Hecke parameter, a direct computation, not part of the Lean proof, shows
+on a rank-two fibre, and, with $q$ now its own Hecke parameter, a direct computation, separate from this proof, shows
 that its $q$-antisymmetriser has entries such as $1 + q^{-2}$. For
 $q^4 \neq 1$ it is therefore non-zero, and by the argument above this crossing
 admits no such coform. The semisimple rigid monoidal categories with the fusion rules of

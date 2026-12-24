@@ -18,6 +18,7 @@ export default remark({
   },
   tags: ["appendix", "standard-model", "ckm", "brings-surface", "hodge"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: The four steps are checked in `QOU.StandardModel.BringMultiplicityPlane` as `isometry_images_not_orientation_odd`, `holomorphic_orientation_reversing_eq_multJ`, `gauge_fixing_vacForm_diagonal` and `jet_zero_orientation_vacuous`, over a commutative ring with no fractions." },
     {
       kind: "status",
       date: "2026-12-22",

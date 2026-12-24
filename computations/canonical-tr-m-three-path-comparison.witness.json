@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T11:24:10.906236+00:00",
-  "commitSha": "7411057e3ee7449acb4c70390f230a88ed75a916",
+  "computedAt": "2026-12-22T16:48:28.058960+00:00",
+  "commitSha": "63191e01e9c280664670a65a72d6d838552c2d84",
   "durationMs": 0,
   "computation": "canonical-tr-m-three-path-comparison",
   "scriptFile": "canonical_tr_m_three_path_comparison.py",
-  "scriptHash": "6d32f057e163",
-  "scriptCommitSha": "55d6f19e6ca5428606fbedf2c16c465e3811b0af",
+  "scriptHash": "79c79523f9af",
+  "scriptCommitSha": "6085f21fdcfc7839831eefcfafb6eb7c14e9591e",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -37,49 +37,49 @@
   "rows": [
     {
       "atom": "proton",
-      "bridge_canonical": 0.629328402202922,
-      "markov_peel": 0.629328402202922,
-      "pyhecke_SW_pseudo_canonical": 0.5054042265039308,
-      "peel_vs_bridge_ratio": 1.0,
-      "pyhecke_vs_bridge_ratio": 0.803085042300327
+      "bridge_canonical": "0.62932840220292191817",
+      "markov_peel": "0.62932840220292191817",
+      "pyhecke_SW_pseudo_canonical": "0.5054042265039308",
+      "peel_vs_bridge_ratio": "1.0",
+      "pyhecke_vs_bridge_ratio": "0.80308504230032707592"
     },
     {
       "atom": "neutron",
-      "bridge_canonical": 0.4751335171556822,
-      "markov_peel": 0.4751335171556822,
-      "pyhecke_SW_pseudo_canonical": 0.5054042265039308,
-      "peel_vs_bridge_ratio": 1.0,
-      "pyhecke_vs_bridge_ratio": 1.063709901017844
+      "bridge_canonical": "0.47513351715568221251",
+      "markov_peel": "0.47513351715568221251",
+      "pyhecke_SW_pseudo_canonical": "0.5054042265039308",
+      "peel_vs_bridge_ratio": "1.0",
+      "pyhecke_vs_bridge_ratio": "1.0637099010178439783"
     },
     {
       "atom": "deuteron",
-      "bridge_canonical": 0.1519683392042316,
-      "markov_peel": 0.1519683392042316,
-      "pyhecke_SW_pseudo_canonical": 0.13044803500008947,
-      "peel_vs_bridge_ratio": 1.0,
-      "pyhecke_vs_bridge_ratio": 0.8583895545820185
+      "bridge_canonical": "0.15196833920423160759",
+      "markov_peel": "0.15196833920423160759",
+      "pyhecke_SW_pseudo_canonical": "0.13044803500008947",
+      "peel_vs_bridge_ratio": "1.0",
+      "pyhecke_vs_bridge_ratio": "0.85838955458201850404"
     },
     {
       "atom": "tritium",
-      "bridge_canonical": 0.029144042360972067,
-      "markov_peel": 0.029144042360972067,
-      "pyhecke_SW_pseudo_canonical": 0.03740955111904189,
-      "peel_vs_bridge_ratio": 1.0,
-      "pyhecke_vs_bridge_ratio": 1.2836088644016825
+      "bridge_canonical": "0.029144042360972065357",
+      "markov_peel": "0.029144042360972065357",
+      "pyhecke_SW_pseudo_canonical": "0.03740955111904189",
+      "peel_vs_bridge_ratio": "1.0",
+      "pyhecke_vs_bridge_ratio": "1.2836088644016827558"
     },
     {
       "atom": "helium-3",
-      "bridge_canonical": 0.05859625365443638,
-      "markov_peel": 0.05859625365443638,
-      "pyhecke_SW_pseudo_canonical": 0.03740955111904189,
-      "peel_vs_bridge_ratio": 1.0,
-      "pyhecke_vs_bridge_ratio": 0.6384290596402244
+      "bridge_canonical": "0.058596253654436380219",
+      "markov_peel": "0.058596253654436380219",
+      "pyhecke_SW_pseudo_canonical": "0.03740955111904189",
+      "peel_vs_bridge_ratio": "1.0",
+      "pyhecke_vs_bridge_ratio": "0.63842905964022455809"
     },
     {
       "atom": "helium-4",
-      "bridge_canonical": 0.0,
-      "markov_peel": 0.01123741765976742,
-      "pyhecke_SW_pseudo_canonical": 0.009655642311246992,
+      "bridge_canonical": "0.0",
+      "markov_peel": "0.011237417659767421564",
+      "pyhecke_SW_pseudo_canonical": "0.009655642311246992",
       "peel_vs_bridge_ratio": null,
       "pyhecke_vs_bridge_ratio": null
     }

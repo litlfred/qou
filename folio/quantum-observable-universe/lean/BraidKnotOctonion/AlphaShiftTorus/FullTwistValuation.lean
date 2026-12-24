@@ -30,7 +30,7 @@ hypothesis on the representation beyond the seminormal construction already in t
 Everything is over an arbitrary field `K` with `q ≠ 0` not a root of unity, and an arbitrary
 valuation `v` on `K`: no Puiseux series and no measured input.
 
-Refs: [ram1997] Theorem 4.1; [wenzl1988].
+Refs: [ram1997] (3.20), Theorem 3.22; [wenzl1988].
 -/
 
 namespace QOU.BraidKnot.TorusFullTwist

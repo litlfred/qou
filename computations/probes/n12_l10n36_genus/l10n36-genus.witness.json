@@ -2,8 +2,8 @@
  "engine": "python",
  "engineVersion": "python 3.13.18",
  "snappyVersion": "3.3.2",
- "computedAt": "2026-12-19T04:48:10.101301+00:00",
- "commitSha": "34d04afcb487711c00fbe934b573a2d6d6d33369",
+ "computedAt": "2026-12-22T17:39:18.327575+00:00",
+ "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
  "word": [
   1,
   1,
@@ -305,5 +305,7 @@
  },
  "allPassed": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact link topology (snappy/spherogram/sympy); reads no q0"
+ "q0AnchorReason": "exact link topology (snappy/spherogram/sympy); reads no q0",
+ "scriptFile": "l10n36_genus_probe.py",
+ "scriptHash": "275386b3a75c"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T21:34:02.165229+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T09:38:07.175433+00:00",
+  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "assertions": [
     {
       "name": "logfree_binding_on_scale_all_atoms",
@@ -10,7 +10,7 @@
       "expected": 1,
       "passed": false,
       "tolerance": 0,
-      "source": "every B_logfree/B_AME in [0.4, 2.5] over D/T/3He/4He (range 0.333-1.383); on-scale, not a closure."
+      "source": "every B_logfree/B_AME in [0.4, 2.5] over D/T/3He/4He (range 0.3331-1.383); on-scale, not a closure."
     },
     {
       "name": "logfree_extensive_he4_gt_deuteron",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 2735,
+  "durationMs": 15015,
   "computation": "binding-log-free-energy",
   "scriptFile": "binding_log_free_energy.py",
-  "scriptHash": "afd7084a4542",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "7a89f81e1051",
+  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -68,9 +65,9 @@
         "tr_M_free": "0.2990150172",
         "tr_M_atom": "0.1519683392",
         "B_logfree_MeV": "3.0761756",
-        "ratio_logfree": 1.3828204508402435,
-        "B_linear_MeV": "0.11503953",
-        "ratio_linear": 0.0517132414005583
+        "ratio_logfree": "1.38282045084024349190074059569522605273439035114417357669309",
+        "B_linear_MeV": "0.11503955",
+        "ratio_linear": "0.0517132513157506214407551447423035354426260925999890221856827"
       },
       {
         "atom": "tritium",
@@ -81,9 +78,9 @@
         "tr_M_free": "0.1420720568",
         "tr_M_atom": "0.02914404236",
         "B_logfree_MeV": "7.1997115",
-        "ratio_logfree": 0.8488427781685163,
-        "B_linear_MeV": "0.088347359",
-        "ratio_linear": 0.01041611428256023
+        "ratio_logfree": "0.848842778168516292078733667261081574720779502560425497007349",
+        "B_linear_MeV": "0.088347375",
+        "ratio_linear": "0.0104161162796846320945097947615492029684599704833250888388496"
       },
       {
         "atom": "he3",
@@ -94,9 +91,9 @@
         "tr_M_free": "0.188178643",
         "tr_M_atom": "0.05859625365",
         "B_logfree_MeV": "5.3027839",
-        "ratio_logfree": 0.6870634242677215,
-        "B_linear_MeV": "0.10137663",
-        "ratio_linear": 0.013135020692380883
+        "ratio_logfree": "0.687063424267721447925789915555857112565993917367139841237214",
+        "B_linear_MeV": "0.10137665",
+        "ratio_linear": "0.0131350232108123856329594761860391045071816808782874471296484"
       },
       {
         "atom": "he4",
@@ -107,14 +104,14 @@
         "tr_M_free": "0.0894099805",
         "tr_M_atom": "0.01123741766",
         "B_logfree_MeV": "9.4263197",
-        "ratio_logfree": 0.3331365627481533,
-        "B_linear_MeV": "0.061157008",
-        "ratio_linear": 0.0021613562792157765
+        "ratio_logfree": "0.333136562748153301803622271713810689686650119708867401886395",
+        "B_linear_MeV": "0.061157019",
+        "ratio_linear": "0.00216135669362149901196131873768793305355081157037265865723663"
       }
     ],
     "headline": {
-      "logfree_ratio_range": "0.333-1.383x AME",
-      "linear_ratio_range": "0.002-0.052x AME",
+      "logfree_ratio_range": "0.3331-1.383x AME",
+      "linear_ratio_range": "0.002161-0.05171x AME",
       "verdict": "log-free-energy is extensive + on-scale; linear difference saturates. Functional wired to canonical tr_M; edge-set open."
     }
   },

@@ -2,7 +2,7 @@ The beta-decay framework ([hadron half-life](#def:hadron-half-life)) is verified
 
 **Quantities from $q$ and $\mu_0$**
 
-The half-life formula depends only on $q$ and $\mu_0$. Every physical constant factors into $q$-dependent components ([hadron half-life](#def:hadron-half-life)):
+Apart from the nuclear matrix element, which is an input, the half-life formula depends only on $q$ and $\mu_0$. Every physical constant factors into $q$-dependent components ([hadron half-life](#def:hadron-half-life)):
 
 See [Table 1](#tbl:hadron-half-life-verification-table1-data).
 
@@ -10,7 +10,7 @@ From $q$ and $\mu_0$ alone, the following are determined:
 
 1. **Skein polynomial**: $P_{\mathcal{N}}(q) = \prod_i \hat{V}_i(q)$.
 2. **$Q$-value**: $Q = \mathfrak{S}_q(\mathrm{par}) - \mathfrak{S}_q(\mathrm{dau}) - \mathfrak{S}_q(e)$.
-3. **Matrix element**: $|\mathcal{M}_q|^2 = s^2 \cdot \prod_i |\hat{V}_i^{\mathrm{par}} / \hat{V}_i^{\mathrm{dau}}|^2$.
+3. **Trace ratio**: $\prod_i |\hat{V}_i^{\mathrm{par}} / \hat{V}_i^{\mathrm{dau}}|^2$, which is not the matrix element.
 4. **Sensitivity**: $\partial \ln \Gamma / \partial \ln q \approx 48$.
 5. **Self-deformation**: $\Delta q_{\mathrm{eff}} = (A-1)/A^2 \cdot \hbar_q^2$.
 6. **Deuteron binding**: $B_d \approx 1.29$ MeV.
