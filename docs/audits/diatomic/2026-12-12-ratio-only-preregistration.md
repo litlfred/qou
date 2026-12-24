@@ -1,7 +1,7 @@
 # Ratio-only version of the step rule: preregistration
 
 Written before scoring. Scope (a), Conditional. Owner question: do we need lengths, or only length ratios?
-Rule used: one-sided profile C(p) = (q^(p+1) - 1)/(q^2 - 1), p = mean period, r_e = unit * C(p). In a ratio the unit (|Q|, the Compton length, alpha, so Reading R-C) cancels. Only ForwardHitResponse remains. Data: computations/data/nist-webbook-*/constants.json; 15% cut; alkali dimers excluded (known shell failure); no new molecules available (no HF sheet).
+Rule used: one-sided profile C(p) = (q^(p+1) - 1)/(q^2 - 1), p = mean period, r_e = unit * C(p). In a ratio the unit (|Q|, the Hartree length, alpha, so Reading R-C) cancels. Only ForwardHitResponse remains. Data: computations/data/nist-webbook-*/constants.json; 15% cut; alkali dimers excluded (known shell failure); no new molecules available (no HF sheet).
 Tests:
 - R1: r_e(AB)/r_e(H2) for the 12 non-alkali molecules (10 in-sample + HBr HI ICl held out minus H2 itself = 12).
 - R2: series ratios: HBr/HCl, HI/HCl, HI/HBr, Cl2/F2, Br2/Cl2, I2/Cl2, I2/Br2.

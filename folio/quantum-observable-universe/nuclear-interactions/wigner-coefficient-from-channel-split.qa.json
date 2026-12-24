@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5134bfe67bf4",
+          "ts": "3f92ce54fcd4",
+          "lean": "79ba5cd2382c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T22:10:02.276Z",
+        "reviewed_sha": "cc3ca1382b0ec26a8b13ead72e5eed248c99deb1",
+        "evidence": "QOU/Nuclear/NucleonPairSums.lean: pairSums_of_state, shape_of_specht, position_exchange, contact_energy_of_state; WignerCoefficientFromChannelSplit.lean: even_projector_split, kappa_W_from_edge_weights",
+        "notes": "Items 1-4 compared with the Lean statements; contact counting is the hypothesis hContact in both. The leading-order remark after the list is explanatory."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T22:10:02.276Z"
+}

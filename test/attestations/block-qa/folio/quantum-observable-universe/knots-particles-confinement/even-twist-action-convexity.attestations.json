@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/even-twist-action-convexity",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/even-twist-action-convexity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bb4e2df5a3b8",
+          "ts": "05af4d65081f",
+          "lean": "0d0668712f99",
+          "lean_statement": "4b12b0fca42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-even-twist",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T14:21:06.213Z",
+        "reviewed_sha": "517858c1904040091cfdade300d6b83d78eb37ee",
+        "evidence": "Statement (R comm ring, q unit, A an R-algebra, T^2 = (q - q^-1)T + 1, tr : A -> R any R-linear map, f(k) = tr(T^(2k)); items 1-5) matches QOU.ParticleInteractions.EvenTwistActionConvexity at HEAD 517858c190: item 1 = sq_hecke_quadratic, item 2 = even_twist_trace_recurrence (all k : N), item 3 = even_twist_trace_second_difference, item 4 = even_twist_triple_excess (the .ts lean.ref), item 5 = even_twist_triple_excess_pos over R (q != qi with q*qi = 1 is equivalent to q != +-1; f 3 > 0). Unit q written ring-first as the pair (q, qi), q*qi = 1. Narrative never stronger than Lean. Reviewer compiled the file with lean-direct (exit 0, no sorry); #print axioms for all five theorems = [propext, Classical.choice, Quot.sound]. Non-vacuity checked: A = R = reals, q = 2, qi = 1/2, T = 2, tr = id satisfies every hypothesis of item 5 (Lean example compiles). Narrative-proof algebra checked by hand: (T^2)^2 = (h^3 + 2h)T + h^2 + 1 = (h^2 + 2)(hT + 1) - 1; items 3-5 follow as stated; categorical action tr(Phi) is linear in Phi, so it is an instance of tr.",
+        "notes": "Non-blocking, in the sibling remark even-twist-action-convexity-reading.md: \"both totals have the same top degree\" is true only for the sum of the per-slot leading degrees (2k + c summed: 18 + 3c for both triples); the top degree of the total trace f(2)+f(3)+f(4) is 8 + c against 6 + c for 3f(3). Suggest rewording to \"the sums of the leading degrees are equal\"."
+      },
+      {
+        "field_hash": {
+          "md": "837189519ff8",
+          "ts": "05af4d65081f",
+          "lean": "d46be96f109c",
+          "lean_statement": "ff8b894193ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-least-action",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T16:01:57.880Z",
+        "reviewed_sha": "b62da73b189aae61c3199fdd2370df6e9d40ec16",
+        "evidence": "Items 1-7 match QOU.ParticleInteractions.EvenTwistActionConvexity at b62da73b18 (R comm ring, q*qi=1, A R-algebra, T*T=(q-qi)•T+1, tr : A ->l[R] R, f k = tr(T^(2k))): 1 sq_hecke_quadratic; 2 even_twist_trace_recurrence (all k : N); 3 even_twist_trace_second_difference; 4 even_twist_triple_excess (lean.ref); 5 even_twist_triple_excess_pos over R (q != qi with q*qi=1 iff q != +-1; f 3 > 0); 6 even_twist_trace_strictMono (qi < q, tr 1 > 0, tr T > 0 => forall k, 0 < f k and f k < f (k+1)); 7 bring_budget_three_slots (omega) and ew_triple_unique_maximiser (<= and equality => (1,2,3)) with k = g+1. Narrative proof hand-checked: both sides of item 1 equal (h^3+2h)T + h^2+1; item 6 d(0) = (q-qi) tr T, d(k+1) = d(k) + h^2 f(k+1) induction, same as Lean. Reviewer compiled with lean-direct (exit 0), #print axioms on all 8 theorems = [propext, Classical.choice, Quot.sound], no sorry. Non-vacuous: A = R, T = q, tr = id, q = 2.",
+        "notes": "Non-blocking: the Lean module docstring lists results only through even_twist_triple_excess_pos (not strictMono, bring_budget_three_slots, ew_triple_unique_maximiser); proof paragraph 5 restates item 5 as a (3,3,3) minimisation, interpretive but correct."
+      }
+    ]
+  }
+}

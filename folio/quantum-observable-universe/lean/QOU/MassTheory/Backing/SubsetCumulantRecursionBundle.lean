@@ -7,7 +7,7 @@ Bundles `sum_powerset_cum` (reconstruction), `cum_eq_sizeCum` (the `c_k`-only re
 `cum_eq_zero_of_additive_split` (mixed cumulants vanish) of
 `QOU.Mass.SubsetCumulantRecursion`, for set functions with values in any commutative ring.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/subset-cumulant-recursion.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/subset-cumulant-recursion.md
 -/
 
 namespace QOU.MassTheory.Backing.SubsetCumulantRecursionBundle

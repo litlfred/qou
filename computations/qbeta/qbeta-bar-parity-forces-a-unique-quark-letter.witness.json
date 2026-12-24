@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:11:21.545018+00:00",
-  "commitSha": "266c147ee39666e932727287228d9e48d3b84a5c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T16:12:50.269251+00:00",
+  "commitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
   "assertions": [
     {
       "name": "the_parametrisation_reproduces_the_census_cell",
@@ -37,7 +37,7 @@
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "the bar-odd constraint forces Q_beta = 0.353415697967 MeV, -54.825437 %, against the census assignment's -16.67794 %. The derived answer is the less accurate one. AGENTS.md: implement the specification and report what it gives even when that is worse; rank by derivational cleanliness, never by residual. No configuration was chosen for its value -- the constraint is a parity in q and the survivors collapse"
+      "source": "the bar-odd constraint forces Q_beta = 0.379962601351 MeV, -51.432148 %, against the census assignment's -10.419201 %. The derived answer is the less accurate one. AGENTS.md: implement the specification and report what it gives even when that is worse; rank by derivational cleanliness, never by residual. No configuration was chosen for its value -- the constraint is a parity in q and the survivors collapse"
     },
     {
       "name": "no_configuration_is_whole_element_PSD_feasible_so_reading_B_rejects_them_all",
@@ -48,26 +48,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21468,
+  "durationMs": 32707,
   "computation": "qbeta-bar-parity-forces-a-unique-quark-letter",
   "scriptFile": "qbeta_bar_parity_forces_a_unique_quark_letter_probe.py",
-  "scriptHash": "c194269f376d",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "a37b6bdcd639",
+  "scriptCommitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -202,12 +201,12 @@
       "collapse_identity": "Delta(sigma, sigma) = -Delta(inv, inv), exact",
       "closed_form_of_Delta": "-(q - 1)*(q + 1)*(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)*(q**12 - 4*q**10 + 6*q**8 - 7*q**6 + 6*q**4 - 4*q**2 + 1)/(4*q**9*(q**2 + 1)**2)",
       "abs_tr_Delta": "0.08359954806122697501484511",
-      "E0_MeV": "4.227483355629030550268056",
+      "E0_MeV": "4.545031763484319061471796",
       "E0_form": "tower_summed (canonical, qbeta_e0.canonical)",
-      "Q_beta_MeV": "0.35341569796694622747",
-      "err_pct": "-54.8254371538",
-      "census_Q_beta_MeV": "0.65185631006033753776",
-      "census_err_pct": "-16.6779404116"
+      "Q_beta_MeV": "0.37996260135121052485",
+      "err_pct": "-51.4321484961",
+      "census_Q_beta_MeV": "0.70082065030651773971",
+      "census_err_pct": "-10.4192013794"
     },
     "ruled_out_by_the_sdp_half": {
       "psd_feasible": {

@@ -67,6 +67,7 @@ theorem canonical_y3_eq_markovWeight0 (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y3 markovWeight0 canonicalMarkovZD
+  simp only [Ring.inverse_eq_inv']
   field_simp
   ring
 
@@ -77,6 +78,7 @@ theorem canonical_y21_eq_markovWeight2 (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y21 markovWeight2 canonicalMarkovZD
+  simp only [Ring.inverse_eq_inv']
   field_simp
   ring
 
@@ -87,6 +89,7 @@ theorem markovWeight1_at_markovZD (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold markovWeight1 canonicalMarkovZD
+  simp only [Ring.inverse_eq_inv']
   field_simp
   ring
 

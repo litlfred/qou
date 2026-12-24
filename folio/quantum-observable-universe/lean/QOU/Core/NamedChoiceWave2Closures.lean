@@ -45,8 +45,9 @@ Constructive Stage-`T0..T2` (`[Group G]` and `[CommRing R]`, `0` `sorry`, `0` cu
      even, with minimal positive crossing length `2 g` at prescribed positive linking `g ≥ 1`.
    - `b3_stabilised_electron_and_photon_vertex_order_three`: at `g = 1`, the palindrome base electron
      word `β_e = σ₀ σ₁ σ₀` is conjugate in every group to the positive 3-strand Markov stabilisation
-     `σ₀² σ₁` of `N26`'s minimal pure 2-braid `σ₀²`; in `B₃`, both relative generation connectors
-     `β_μ β_e⁻¹` and `β_τ β_μ⁻¹` shift/conjugate to `N1`'s chiral photon vertex `V = σ₀ σ₁⁻¹`;
+     `σ₀² σ₁` of `N26`'s minimal pure 2-braid `σ₀²`; in `B₃`, the relative generation connector
+     `β_μ β_e⁻¹` conjugates to `N1`'s chiral photon vertex `V = σ₀ σ₁⁻¹` and `β_τ β_μ⁻¹ = σ₀²`
+     (ruled tau word `σ₀⁶σ₁⁻¹`);
      and in `S₃`, `π₃(V) = (0 1)(1 2)` has exact order `3` (`π₃(V¹) ≠ 1`, `π₃(V²) ≠ 1`,
      `π₃(V³) = 1 ∈ P₃`), terminating the non-pure `V`-step orbit at `V³` (the pure Borromean baryon
      core of `N26`), matching the Bring `g(Σ₄) = 4 = 3 + 1` three-generation window `1 ≤ g ≤ 3`.
@@ -277,9 +278,9 @@ def s3PhotonVertex : Equiv.Perm (Fin 3) :=
 /-- **Stabilised Base Electron Conjugacy & Order-3 Photon-Vertex Generation Orbit (`N5 → N26 + N1`):**
 1. In every group `G`, the palindrome base electron word `a * b * a` (`g = 1`) is conjugate to
    `a ^ 2 * b`, the positive 3-strand Markov stabilisation of `N26`'s minimal pure 2-braid `a ^ 2`;
-2. In every 3-strand Artin braid target `B`, both `N5` generation connectors shift/conjugate to
+2. In every 3-strand Artin braid target `B`, the `N5` connector `β_μ β_e⁻¹` conjugates to
    `N1`'s chiral photon vertex `V = σ₀ σ₁⁻¹`, whose square is `4₁` and whose cube is the Borromean
-   core `V³`;
+   core `V³`, and the connector `β_τ β_μ⁻¹` of the ruled tau word `σ₀⁶σ₁⁻¹` is the full twist `σ₀²`;
 3. In `S₃`, `s3Sigma0` and `s3Sigma1` satisfy the braid relation, and `π₃(V) = s3PhotonVertex` has
    exact order `3`: `V¹` and `V²` are non-pure (`π₃(V¹) ≠ 1`, `π₃(V²) ≠ 1`), whereas `V³` is pure
    (`π₃(V³) = 1 ∈ P₃`), terminating the non-pure `V`-step orbit at the 3-component Borromean core. -/
@@ -288,7 +289,7 @@ theorem b3_stabilised_electron_and_photon_vertex_order_three
     (B : QOU.MassTheory.MuonN5ConnectorAndFrechet.ArtinB3Target G) :
     (a * b * a = a⁻¹ * (a ^ 2 * b) * a) ∧
     ((B.σ₀ ^ 2)⁻¹ * B.muonElectronConnector * B.σ₀ ^ 2 = B.pseudoAnosovV ∧
-      B.σ₀⁻¹ * B.tauMuonConnector * B.σ₀ ^ 3 = B.pseudoAnosovV ∧
+      B.tauMuonConnector = B.σ₀ ^ 2 ∧
       (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 2) * B.σ₀ ^ 2 = B.figureEightBraid ∧
       (B.σ₀ ^ 2)⁻¹ * (B.muonElectronConnector ^ 3) * B.σ₀ ^ 2 = B.borromeanCoreBraid) ∧
     (s3Sigma0 * s3Sigma1 * s3Sigma0 = s3Sigma1 * s3Sigma0 * s3Sigma1 ∧
@@ -297,7 +298,7 @@ theorem b3_stabilised_electron_and_photon_vertex_order_three
       s3PhotonVertex ^ 3 = 1) := by
   refine ⟨by group,
     ⟨B.conj_muonElectronConnector_eq_V,
-      B.tauMuonConnector_shifted_eq_V.2,
+      B.tauMuonConnector_eq_sig0_sq,
       B.conj_muonElectronConnector_sq_eq_figureEight,
       B.conj_muonElectronConnector_cube_eq_borromean⟩,
     by decide⟩

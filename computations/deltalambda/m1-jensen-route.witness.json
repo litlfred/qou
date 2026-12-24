@@ -136,5 +136,10 @@
  ],
  "passed": 5,
  "total": 5,
- "ms": 4927
+ "ms": 6654,
+ "engine": "python",
+ "computedAt": "2026-12-22T18:32:02.836122+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_jensen_route.py",
+ "scriptHash": "99ef4873b67c",
+ "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }

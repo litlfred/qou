@@ -10,5 +10,14 @@
   "match_digits": 17,
   "template_validated": true,
   "note": "Validates that the reduced-colored-Jones c_\u03c3 IS the 1-loop torsion prefactor |\u03c4|^{-1/2} on the known figure-eight case, making the Whitehead c_\u03c3=2^{-3/4} \u21d2 |\u03c4(L5a1)|=2\u221a2 a template-consistent identification.",
-  "timestamp": "2026-08-02T09:47:42+00:00"
+  "timestamp": "2026-12-23T00:41:22+00:00",
+  "scriptFile": "whitehead_c_sigma_fig8_calib.py",
+  "scriptHash": "ef5918f38194",
+  "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+  "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+  "engine": "python",
+  "computedAt": "2026-12-23T00:41:22.860162+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

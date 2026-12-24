@@ -27,15 +27,15 @@ No numerical value enters.
 -/
 
 namespace QOU.BraidsAndKnots.IsospinMurphyOctet
-open Matrix QOU.BraidsAndKnots.StrangeStrandOctet
-variable {R : Type*} [Field R]
+open QOU.BraidsAndKnots.StrangeStrandOctet
+variable {R : Type*} [CommRing R]
 
 /-- The second Jucys–Murphy element on two strands, `L₂ = Ř²`. -/
-def murphy2 (n : ℕ) (q : R) : Matrix (Fin n × Fin n) (Fin n × Fin n) R := jimbo n q * jimbo n q
+noncomputable def murphy2 (n : ℕ) (q : R) : Matrix (Fin n × Fin n) (Fin n × Fin n) R := jimbo n q * jimbo n q
 
 theorem murphy2_diag {n : ℕ} (q : R) (x : Fin n × Fin n) :
     murphy2 n q x x =
-      if x.1 = x.2 then q ^ 2 else if x.1 < x.2 then 1 else 1 + (q - q⁻¹) ^ 2 := by
+      if x.1 = x.2 then q ^ 2 else if x.1 < x.2 then 1 else 1 + (q - Ring.inverse q) ^ 2 := by
   obtain ⟨i, j⟩ := x
   unfold murphy2
   rw [Matrix.mul_apply]
@@ -66,7 +66,7 @@ theorem murphy2_diag {n : ℕ} (q : R) (x : Fin n × Fin n) :
 `2 + h²`, the same for every pair of distinct flavours. So a flavour-blind weighting of `L₂`
 cannot tell flavour pairs apart. -/
 theorem murphy2_pair_trace {n : ℕ} (q : R) {i j : Fin n} (h : i < j) :
-    murphy2 n q (i, j) (i, j) + murphy2 n q (j, i) (j, i) = 2 + (q - q⁻¹) ^ 2 := by
+    murphy2 n q (i, j) (i, j) + murphy2 n q (j, i) (j, i) = 2 + (q - Ring.inverse q) ^ 2 := by
   rw [murphy2_diag, murphy2_diag]
   simp [h.ne, h.ne', h, not_lt.mpr h.le]
   ring
@@ -77,7 +77,7 @@ equal to `2 (wᵢ + wⱼ) + wᵢ · h²`. The `h²` term carries the weight of t
 first in the order: the sum is sensitive to which flavour sits where. -/
 theorem weightedMurphy2_pair_trace {n : ℕ} (q : R) (w : Fin n → R) {i j : Fin n} (h : i < j) :
     (w i + w j * murphy2 n q (i, j) (i, j)) + (w j + w i * murphy2 n q (j, i) (j, i)) =
-      2 * (w i + w j) + w i * (q - q⁻¹) ^ 2 := by
+      2 * (w i + w j) + w i * (q - Ring.inverse q) ^ 2 := by
   rw [murphy2_diag, murphy2_diag]
   simp [h.ne, h.ne', h, not_lt.mpr h.le]
   ring

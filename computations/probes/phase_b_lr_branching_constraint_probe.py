@@ -106,8 +106,11 @@ WHERE THE REAL BLOCKER NOW SITS
 **The Gram is diagonal by construction**, keeping only `G_lambda,lambda =
 tr_M(P_lambda)` and discarding every off-diagonal Frobenius pairing. Against a
 diagonal Gram no demand vector can do work: the equality `Gx = u` has a unique
-solution and leaves no feasible set to optimise over, and the dual is pinned by
-`t` alone. So the branching constraint cannot bite until the `H_{3A}` Frobenius
+solution and leaves no feasible set to optimise over. The dual equations
+`y_0 + G_lambda y_lambda = t_lambda` do not mention the demand either. They do not
+determine the dual: their solutions form the one-parameter family
+`y_lambda = (t_lambda - y_0)/G_lambda`, and the prices `t/G` quoted here are its
+`y_0 = 0` member. So the branching constraint cannot bite until the `H_{3A}` Frobenius
 Gram is built with its off-diagonal entries. That is the next object to build,
 and it is a well-posed one — the `H_3` Gram already exists in full (`pyhecke.gram`,
 6x6, with its documented radical); what is missing is the `H_{3A}` analogue.
@@ -328,12 +331,23 @@ def solve_pair(atom: str, seq: str, prof: dict) -> dict:
 
     cur = solve_operator_selection_lp(t_pos, G_pos, float(t_pos.sum()),
                                       backend=BACKEND).to_dict()
-    n_target = float(sum(u[j] / G_pos[j, j] for j in range(len(pos))))
-    pb = solve_frobenius_dual_lp(t_pos, G_pos, n_target, u).to_dict()
+    # The derived net is computed EXACTLY from the u and G entries, read as the
+    # same rationals the solver reads them as (`to_fraction`):
+    # `solve_frobenius_dual_lp` is an exact rational solve (bean qou-lpdr), and
+    # with G diagonal the stacked system [1ᵀ; G] x = [n; u] is consistent iff
+    # n = Σ u_j / G_jj exactly; a float64-rounded n made it infeasible.
+    from fractions import Fraction
+    from pyhecke.exact_simplex import to_fraction
+    _u_q = [to_fraction(v) for v in u]
+    n_target_q = sum((_u_q[j] / to_fraction(G_pos[j, j])
+                      for j in range(len(pos))), Fraction(0))
+    n_target = float(n_target_q)
+    pb = solve_frobenius_dual_lp(t_pos, G_pos, n_target_q, _u_q).to_dict()
 
     # Does the dual move if the demand is scaled? (It must not: G is diagonal.)
-    pb2 = solve_frobenius_dual_lp(t_pos, G_pos, 7.3 * n_target,
-                                  7.3 * u).to_dict()
+    _k = Fraction(73, 10)
+    pb2 = solve_frobenius_dual_lp(t_pos, G_pos, _k * n_target_q,
+                                  [_k * v for v in _u_q]).to_dict()
     y1 = np.array(pb.get("y_star") or [], dtype=float)
     y2 = np.array(pb2.get("y_star") or [], dtype=float)
     predicted = np.array([t_pos[j] / G_pos[j, j] for j in range(len(pos))])
@@ -436,8 +450,9 @@ def main() -> int:
           f"{'PASS' if ok else 'FAIL'}")
     print("      y* = t/G = chi^lam_atom / dim S^lam exactly, and is")
     print("      INVARIANT under scaling u_demand by 7.3x. The Gram is")
-    print("      DIAGONAL, so the dual constraint y0.1 + G^T y = t pins y")
-    print("      from the cost alone and never mentions the demand.")
+    print("      DIAGONAL, so the dual constraint y0.1 + G^T y = t gives y")
+    print("      from the cost and y0 alone and never mentions the demand;")
+    print("      y* = t/G is the y0 = 0 point of that line of dual optima.")
     print("      => I first read the differing y* as Phase B separating the")
     print("         isotopes. Withdrawn: those prices are a property of the")
     print("         cost vector, already (Z,N)-dependent through chi_atom.")
@@ -482,8 +497,8 @@ def main() -> int:
     print("\n### VERDICT: the branching constraint is built, A-generic and")
     print("    validated, and its demand is genuinely (Z,N)-dependent. But it")
     print("    cannot bite against a DIAGONAL Gram: Gx = u has a unique")
-    print("    solution, leaving nothing to optimise, and the dual is pinned by")
-    print("    the cost alone. The next object to build is the H_{3A} Frobenius")
+    print("    solution, leaving nothing to optimise, and the dual optima are")
+    print("    a line fixed by the cost alone. The next object to build is the H_{3A} Frobenius")
     print("    Gram WITH its off-diagonal entries — the H_3 one already exists")
     print("    in full in pyhecke.gram. Not wired into production.")
 

@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-!
 # QOU.ObservableSubcategory
@@ -56,5 +57,39 @@ def ObservableSubcategory.ofSection {C : Type} (A0 : C → ℝ) :
     section is non-zero — by construction. -/
 theorem ObservableSubcategory.ofSection_observable {C : Type} (A0 : C → ℝ) (S : C) :
     (ObservableSubcategory.ofSection A0).isObservable S ↔ A0 S ≠ 0 := Iff.rfl
+
+/-! ### The subcategory itself
+
+The carrier above records the criterion through a scalar. The definition of the
+manuscript is stated directly here: a category of bundles, the degree-0 algebra of
+sections of each object, and the full subcategory where that algebra is not zero. -/
+
+open CategoryTheory
+
+universe v u w
+
+/-- `𝒮` is observable when its algebra of degree-0 sections `Γ(𝒮, A₀)` is not the
+zero ring. -/
+def isObservableObj {Bun : Type u} [Category.{v} Bun] (A0 : Bun → Type w)
+    [∀ S, Ring (A0 S)] : ObjectProperty Bun :=
+  fun S => Nontrivial (A0 S)
+
+/-- **The observable subcategory** `Bun° = {𝒮 ∈ Bun : Γ(𝒮, A₀) ≠ 0}`, the full
+subcategory of `Bun` on the observable objects (`def:observable-subcategory`). -/
+abbrev Observable {Bun : Type u} [Category.{v} Bun] (A0 : Bun → Type w)
+    [∀ S, Ring (A0 S)] : Type u :=
+  (isObservableObj A0).FullSubcategory
+
+/-- The unobservable objects are exactly those whose degree-0 algebra is zero: a
+single element, equivalently `1 = 0`. -/
+theorem not_isObservableObj_iff {Bun : Type u} [Category.{v} Bun] (A0 : Bun → Type w)
+    [∀ S, Ring (A0 S)] (S : Bun) :
+    ¬ isObservableObj A0 S ↔ (1 : A0 S) = 0 := by
+  rw [isObservableObj, not_nontrivial_iff_subsingleton, eq_comm, subsingleton_iff_zero_eq_one]
+
+/-- The inclusion `Bun° → Bun` is full and faithful. -/
+def observableInclusion {Bun : Type u} [Category.{v} Bun] (A0 : Bun → Type w)
+    [∀ S, Ring (A0 S)] : (isObservableObj A0).ι.FullyFaithful :=
+  (isObservableObj A0).fullyFaithfulι
 
 end QOU

@@ -1,8 +1,9 @@
 """Audit for bean qou-fi1p: writhe sign of bondL vs the production bond log-form. See PREREGISTRATION.md."""
 import json, pathlib
 from mpmath import mp, mpf, log
-mp.dps = 40
 from qou_substrate.constants import Q_50_DIGIT_STR
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 q = mpf(Q_50_DIGIT_STR); h = q - 1 / q; z = q**3 / (q**2 + 1)
 me = mpf("0.51099895000"); alpha = me / (q * (q - 1)); wr = log(1 - h)
 prod = lambda d, e: -log(z + d) - (e / 2) * wr

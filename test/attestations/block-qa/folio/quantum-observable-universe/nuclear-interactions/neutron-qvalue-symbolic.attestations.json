@@ -319,6 +319,22 @@
         "reviewed_at": "2026-12-18T14:40:07.290398Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Change since last verdict: 'convention-D trace' renamed 'pivotal quantum trace' in the comparison section (335b8a7db81), no math change. lean/QOU/Confinement/neutron_qvalue_symbolic.lean compiles (EXIT 0); neutron_qvalue_symbolic :202 axioms propext/Classical.choice/Quot.sound. Lean takes exactly the inputs the proof names as conditional (typed-crossing NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear trace with tr1=1, tr s_i=z, z(q^2+1)=q^3, decay functional |tr Delta|·E0 with E0·q(q-1)(1-hbar^2)=m_e) and proves Q_beta·2q(q^2+1)(2q-1)=m_e(q+1)(q^4+1) for q>1 over an ordered CommRing - the closed form of proof Step 4 and of the md 'Q-value from two inputs' section; Delta and sign of tr Delta (Steps 2-3) are the intermediate lemmas. Proof .md explains each step and names its two conditional inputs. Numerical/CODATA comparison is outside the proof. Note: the italic statement is prose ('derived symbolically'); the formula is given only in the following section, and the md writes the unit as gamma (= bare photon), the proof as 1."
+      },
+      {
+        "field_hash": {
+          "md": "c0fa7a8b16b1",
+          "ts": "29d5be297aaf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strangler-hub-worker",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:52:38.687Z",
+        "reviewed_sha": "0644b69d29baeb1c1a5686d98285b8bbd2f720ac",
+        "evidence": "The new closed form h(q^4+1)/(2q(q^2+1)) * m_e/(q(q-1)(1-hbar_q^2)) equals the proof's Step 4 and the lean.ref conclusion |tr(Delta)| E0 * 2q(q^2+1)(2q-1) = m_e (q+1)(q^4+1) of QOU.ParticleInteractions.neutron_qvalue_symbolic (z(q^2+1)=q^3, 2t=1, q>1); the character sentences cite prop:deuteron-binding-dressing-proton-net, proved in NucleonCharacterChannels. Removed Form A text is no longer claimed.",
+        "notes": "minor: numerical evaluation and comparison sections are unscored/comparison text outside the formal claim."
       }
     ],
     "proof-rater-strategy-clarity": [

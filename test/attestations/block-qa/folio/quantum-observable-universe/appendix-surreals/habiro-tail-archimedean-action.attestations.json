@@ -596,6 +596,23 @@
         "reviewed_at": "2026-12-08T01:25:21.389Z",
         "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
         "notes": "ClassicalDilog now states reflection on (0,1), duplication on (-1,1), Landen on x>-1, all true for the real dilogarithm, so the class is satisfiable; habiroAction is -4 times Mathlib's interval integral and LogSinhIntegral only supplies its dilog closed form, matching the statement's two stated conditions. Bundle adds bar-evenness of each summand and the -4 sinh^2 factor identity; Li2(phi^-2) derived by the narrative's elimination. Sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "58964e78e30c",
+          "ts": "1e0a52280843",
+          "lean": "5730893723a2",
+          "lean_statement": "0f9ee7c44342"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:surreals-appendix-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:00:19.157Z",
+        "reviewed_sha": "f0736c288f98455e2228d424f1bee2dae7f00622",
+        "notes": "Independent agent review of statement, narrative proof and Lean: they agree item by item, the bundled theorem has no hypotheses (classicalDilog and logSinhIntegral are proved instances on the correct domains), habiroAction is -4 times Mathlib's interval integral with integrability proved, LiTwo is the series sum x^k/k^2; constants confirmed numerically. After that review the author thread applied its findings: domains in the functional-equation sentence, a formal-sum caveat in item 1, and corrected remarks (outside the formal claim); Lean theorem unchanged, one helper lemma moved to its own module."
       }
     ]
   }

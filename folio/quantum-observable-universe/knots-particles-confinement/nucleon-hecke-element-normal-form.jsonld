@@ -12,7 +12,7 @@
   ],
   "label": "ex:nucleon-hecke-element-normal-form",
   "kind": "example",
-  "title": "Six-term normal form and net of the nucleon",
+  "title": "Six-term normal form and Markov trace of the nucleon",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-nucleon-hecke-element"
   ],
@@ -21,7 +21,7 @@
     "nucleon",
     "normal-form",
     "hecke-algebra",
-    "net",
+    "markov-trace",
     "witness"
   ],
   "text": "nucleon-hecke-element-normal-form.md",

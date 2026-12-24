@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "osipov2024-cubic",
+  "type": "article",
+  "title": "Ratios of the light quark masses: Cubic curve vs ellipse",
+  "author": [
+    {
+      "family": "Osipov",
+      "given": "A. A."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2404.13618",
+  "note": "arXiv:2404.13618. Read 2026-12-18 (T6-lit). Venue UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

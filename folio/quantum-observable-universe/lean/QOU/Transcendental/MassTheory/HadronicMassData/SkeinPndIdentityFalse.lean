@@ -117,9 +117,7 @@ relation for `L₊ / L₋ / L₀` — the three resolutions of a *single* crossi
 proton, neutron and deuteron are three different bound states; the deuteron is a
 bound state *of* a proton and a neutron, not the smoothing of a crossing between
 them. So the substitution was introduced in Lean, is not licensed by the
-narrative, and is what is false. Same shape as
-`QOU.Interactions.LRFusion.DoubleMagicConjecture`, where the Lean likewise
-invented a conjunct the `.md` does not assert.
+narrative, and is what is false.
 
 **The docstring's own "numerical verification" did not reproduce either.** It
 recorded `LHS ≈ 192.83`, `RHS ≈ 192.83`, `|LHS − RHS| < 0.01 ✓`. Both figures are

@@ -75,5 +75,6 @@ F(ζ) = N⁻²·conj(Σ ζ^{n+1}a_n²) and F(1) = N⁻²·conj(Σ a_n²).
 - `QOU/Transcendental/MassTheory/FiveTwoBoundaryStrange/Identities.lean`, `innerF_boundary_strange`: F(ζ) = (Σ_{n<N}(ζ;ζ)_n)/N² exactly, and |F(1)| = |Σ_{n<N}(ζ;ζ)_n²|/N², both at ζ = e^{2πi/N}.
 - `QOU/Transcendental/MassTheory/FiveTwoBoundaryStrange.lean`, `innerF_boundary_poly`: both boundary values grow at most polynomially, under two named hypotheses.
   - `KontsevichZagierPolyGrowth` is cited (Zagier, Topology 40 (2001)).
+    (2026-12-22, bean qou-kzs1: now proved, as `kontsevichZagier_polyGrowth`, with |Σ(ζ;ζ)_n| ≤ 4N². The finite strange identity 2Σ_{n<N}(ζ;ζ)_n = −Σ_{k<N} e_k(3k − (3k+2)ζ^{2k+1}), |e_k| = 1, comes from iterating a three-term functional equation N times; `MathlibExt/StrangeSumRootOfUnity.lean`.)
   - `SquareStrangePolyGrowth` is a conjecture, tracked by bean qou-sq52.
 - Measured (floating point, not in any proof): Σ(ζ;ζ)_n² = K²/N + ½·conj K + O(√N), where K = Σ(ζ;ζ)_n. The recurrence at y = ζ⁻¹ makes the ½·conj K term exact: S = (1 + conj K)/2 − (1−ζ⁻¹)G(ζ⁻¹)/2, with G(y) = Σyⁿ(ζ;ζ)_n².

@@ -3,5 +3,5 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:universal-braid-branching",
   title: "Proof of Universal braid character formula via Young's lattice branching",
-  uses: ["prop:universal-braid-branching"],
+  uses: ["prop:universal-braid-branching", "prop:hoefsmit-seminormal-form"],
 });

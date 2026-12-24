@@ -129,12 +129,20 @@ impl H {
         H { terms }
     }
 
-    fn eval_f64(&self, ha_val: f64) -> f64 {
+    fn eval_mpfr(&self, ha_val: &rug::Float) -> rug::Float {
+        use rug::ops::Pow;
+        let prec = ha_val.prec();
         let hp = P / 2;
-        self.terms.iter().map(|&(k, v)| {
-            let c = if v > hp { -((P - v) as f64) } else { v as f64 };
-            c * ha_val.powi(k as i32)
-        }).sum()
+        let mut sum = rug::Float::with_val(prec, 0);
+        for &(k, v) in &self.terms {
+            let c = if v > hp {
+                -rug::Float::with_val(prec, P - v)
+            } else {
+                rug::Float::with_val(prec, v)
+            };
+            sum += c * rug::Float::with_val(prec, ha_val.pow(k as i32));
+        }
+        sum
     }
 
     fn n_terms(&self) -> usize { self.terms.len() }
@@ -299,37 +307,50 @@ fn main() {
         }
         // Memory stats
         let total_terms: usize = terms.values().map(|h| h.n_terms()).sum();
-        let avg_terms = if terms.len() > 0 { total_terms as f64 / terms.len() as f64 } else { 0.0 };
+        let avg_terms = if !terms.is_empty() {
+            (rug::Float::with_val(64, total_terms) / rug::Float::with_val(64, terms.len())).to_f64()
+        } else {
+            0.0
+        };
         let mem_kb = (terms.len() * (33 + 8) + total_terms * 18) / 1024; // rough
         eprintln!("  strand {}/{}: {} words, {:.1} terms/word, ~{}KB, {:.1}s",
             k, a-1, terms.len(), avg_terms, mem_kb, t0.elapsed().as_secs_f64());
     }
 
-    // Evaluate F_Pauli
-    // Substrate anchor: the crate constant (PROTON pin), never a literal.
-    // Was a truncated 5-digit muon `1.10998`, 1277 ppb off this anchor.
-    let q0: f64 = hecke_engine::gram::Q_0;
-    let ha_val = q0 - 1.0/q0;
-    let div = 2.0_f64.powi(pn_count as i32);
+    // Evaluate F_Pauli at 256-bit MPFR using the solved PROTON pin.
+    use rug::ops::Pow;
+    use rug::Float;
+    const PREC: u32 = 256;
+    let q0 = qou_constants::q0::proton(PREC);
+    let ha_val = Float::with_val(PREC, &q0 - Float::with_val(PREC, 1) / &q0);
+    let div = Float::with_val(PREC, 2u32).pow(pn_count);
+    let t = q0.sqrt();
 
-    let mut tr_alt_val = 0.0_f64;
-    let mut net_val = 0.0_f64;
+    let mut tr_alt_val = Float::with_val(PREC, 0);
+    let mut net_val = Float::with_val(PREC, 0);
     for (w, h) in &terms {
-        let c_val = h.eval_f64(ha_val);
-        net_val += c_val;
+        let c_val = h.eval_mpfr(&ha_val);
+        net_val += &c_val;
         let wl = w.len() as i32;
-        let sign = if wl % 2 != 0 { -1.0 } else { 1.0 };
-        // For HA-power eval: need t^{-2ℓ} factor
-        let t = q0.sqrt();
-        tr_alt_val += sign * c_val * t.powi(-2 * wl);
+        let term = c_val * Float::with_val(PREC, (&t).pow(-2 * wl));
+        if wl % 2 != 0 {
+            tr_alt_val -= term;
+        } else {
+            tr_alt_val += term;
+        }
     }
-    tr_alt_val /= div;
-    net_val /= div;
-    let fp = if net_val.abs() > 1e-30 { (tr_alt_val / net_val).abs() } else { 0.0 };
+    tr_alt_val /= &div;
+    net_val /= &div;
+    let eps = Float::with_val(PREC, 10u32).pow(-30i32);
+    let fp = if net_val.clone().abs() > eps {
+        Float::with_val(PREC, &tr_alt_val / &net_val).abs()
+    } else {
+        Float::with_val(PREC, 0)
+    };
 
     // Strip + accumulate
     let elapsed = t0.elapsed().as_secs_f64();
-    println!("f_pauli = {:.10}", fp);
-    println!("  tr_alt = {:.10e}, net = {:.10e}", tr_alt_val, net_val);
+    println!("f_pauli = {:.10}", fp.to_f64());
+    println!("  tr_alt = {:.10e}, net = {:.10e}", tr_alt_val.to_f64(), net_val.to_f64());
     println!("  {} NF words, pn_dbl={}, {:.2}s", terms.len(), pn_count, elapsed);
 }

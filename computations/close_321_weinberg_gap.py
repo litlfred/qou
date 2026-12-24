@@ -856,9 +856,10 @@ def path_c_hook_q_sweep(q0, q0_float, eigs_321_sorted, cot_codata, wb):
         print(f"            rel err                     = "
               f"{combined_rel_err*100:.4f}%  "
               f"(predecessor: 2.1896%)")
+        predecessor_rel_err = abs(empirical - cot_codata) / cot_codata
         wb.add_assertion(
             "path_c_combined_better_than_predecessor",
-            computed=int(combined_rel_err < 0.02189),
+            computed=int(combined_rel_err < predecessor_rel_err),
             expected=1,
         )
 

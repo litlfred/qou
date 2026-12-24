@@ -24,7 +24,7 @@
     "limit",
     "dirac-operator"
   ],
-  "leanRef": "qou:QOU.Nuclear.GramSignature.dirac_coefficients_convex",
+  "leanRef": "qou:QOU.QBeta.GramSignature.dirac_coefficients_convex",
   "text": "connes-distance-not-reeb-step-count.md",
   "provenance": "authored"
 }

@@ -3,12 +3,17 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-spectral-sunset-selection",
   title: "Selection rule for the typed spectral sunset on Bring's surface",
-  lean: { ref: "qou:QOU.Core.BringSunsetSchur.spectral_sunset_statement_of_schur" },
+  lean: { ref: "qou:QOU.Transcendental.Brings.SunsetIntegral.spectral_sunset_statement_integral" },
   cites: ["serre1977"],
   uses: ["prop:bring-harmonic-types", "prop:bring-reflection-parity"],
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "two-loop", "selection-rule"],
   proofs: ["prf:bring-spectral-sunset-selection"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Bean `qou-vyjx`: the two assumptions of the earlier statement are proved. `invariants_eq_zero_of_sum_trace` (module `MathlibExt.InvariantsFromCharacter`): over a domain of characteristic zero in which the group order is a unit, a finite free representation whose character sums to zero has no nonzero invariants. `spectral_sunset_statement_integral` (module `QOU.Transcendental.BringsSurface.BringSunsetIntegral`): the triple integral over a compact metric space of finite area, for the two-dimensional Hausdorff measure, is invariant under isometries, and the selection rule follows. Still taken as given in Lean: that the modes are typed (the statement chooses such an eigenbasis), that $S_5$ and $c$ act on $\\mathcal{B}$ by isometries, that the Hausdorff measure is finite and is the area up to a constant, and that the seven rows of the character table are characters of representations of $S_5$. The version over a commutative ring stays as `spectral_sunset_statement_of_schur`. The expansion of $\\iint G^3$ over the full spectrum is proved in prose only. This supersedes the 2026-12-11 and 2026-11-28 notes where they differ.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

@@ -5,8 +5,15 @@
 # It builds nothing itself: it dispatches site-publish.yml on the PR's head
 # branch, and the canonical publisher there (folio-site-publish.yml) publishes
 # any non-default branch as a preview at gh-pages branches/<slug>/, queued
-# behind main's publishes in the same concurrency group. The main site's
-# review page (/en/review/) then lists it.
+# in its own concurrency group. The main site's review page (/en/review/)
+# then lists it.
+#
+# The dispatch runs the BRANCH's site-publish.yml, so a branch whose
+# reusable-workflow pin predates cat-harness-tools e6c1c5a (PR 2690) would
+# publish a full copy of the site. Eight such copies took gh-pages past
+# GitHub Pages' 1 GB limit on 2026-12-15. Such a branch is not dispatched;
+# the PR is told to merge main, and the push that does it dispatches
+# (qou-uipv).
 #
 # Runs when the label is added, and on each push to a PR that carries it.
 # A PR from a fork is skipped: its branch is not in this repository.
@@ -19,6 +26,7 @@ on:
 permissions:
   actions: write
   contents: read
+  pull-requests: write
 
 jobs:
   dispatch:
@@ -33,7 +41,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
+          PR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+          # The first cat-harness-tools commit whose publisher stores only what
+          # differs from the live site (PR 2690).
+          SLIM: e6c1c5ad1f2d10c8633e03dc3ba006f189b21c46
         run: |
           set -euo pipefail
+          pin=$(gh api "repos/$REPO/contents/.github/workflows/site-publish.yml?ref=$BRANCH" --jq .content | base64 -d \
+            | sed -n 's#.*litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@\([0-9a-f]\{40\}\).*#\1#p' | head -n1)
+          st=$([ -n "$pin" ] && gh api "repos/litlfred/cat-harness-tools/compare/$SLIM...$pin" --jq .status || echo unknown)
+          if [ "$st" != identical ] && [ "$st" != ahead ]; then
+            msg="Not dispatched: this branch's site-publish.yml pins cat-harness-tools ${pin:0:12} ($st of ${SLIM:0:12}), whose publisher stores a full copy of the site per preview. Merge main into the branch; that push dispatches the preview."
+            echo "::warning::$msg"
+            if [ "$ACTION" = labeled ]; then
+              printf '%s\n\n---\n_Posted by preview-on-label.yml (qou-uipv)_\n' "$msg" > "$RUNNER_TEMP/c.md"
+              gh api "repos/$REPO/issues/$PR/comments" -F body=@"$RUNNER_TEMP/c.md" >/dev/null || true
+            fi
+            exit 0
+          fi
           gh api -X POST "repos/$REPO/actions/workflows/site-publish.yml/dispatches" -f ref="$BRANCH"
           echo "site-publish dispatched on $BRANCH: its preview lands at branches/<slug>/ on gh-pages"
