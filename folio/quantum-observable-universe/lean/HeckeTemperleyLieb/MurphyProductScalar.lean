@@ -13,7 +13,7 @@ the eigenvalue
 
   `∏_k q^{2·content(cell of k+1 in T)} = q^{2 c(μ)}`,  `c(μ) = Σ_{cells} (column − row)`,
 
-the same for every `T` (`murphy_eigenvalue_prod`). By Ram's Theorem 4.1
+the same for every `T` (`murphy_eigenvalue_prod`). By Ram's Theorem 3.22
 (`SeminormalRep.seminormalRepOf_qJM`) the seminormal vectors are joint eigenvectors of the `L_k`
 with exactly these eigenvalues, so `M` acts on the channel `μ` as the scalar `q^{2c(μ)}`.
 

@@ -48,11 +48,14 @@ from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 WORK_DPS = 85
-mp.dps = WORK_DPS
 
 
 def run_probe() -> dict:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _run_probe()
+
+
+def _run_probe() -> dict:
     q = q_at(WORK_DPS)
     h = q - mpf(1) / q
     L = log(q)

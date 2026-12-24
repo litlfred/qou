@@ -53,7 +53,7 @@ Companion probe (both branches, plus the test-power bound on the restated gate):
 import Mathlib.Algebra.BigOperators.Intervals
 import QOU.Core.CutLimit
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -76,15 +76,13 @@ def qPoch {R : Type*} [CommRing R] (q : R) : ℕ → R
 
 /-! ## The exact reflection identity -/
 
-/-- **Termwise reflection.** For `q ≠ 0` in a field,
+/-- **Termwise reflection.** For a unit `q` of a commutative ring with inverse `qi`,
 `1 - q⁻ᵏ = -q⁻ᵏ * (1 - q^k)`, the single algebraic fact the whole trichotomy
 rests on. -/
-theorem one_sub_inv_pow {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (k : ℕ) :
-    1 - q⁻¹ ^ k = -(q⁻¹ ^ k) * (1 - q ^ k) := by
-  have h : q⁻¹ ^ k * q ^ k = 1 := by
-    rw [← mul_pow, inv_mul_cancel₀ hq, one_pow]
-  calc 1 - q⁻¹ ^ k = q⁻¹ ^ k * q ^ k - q⁻¹ ^ k := by rw [h]
-    _ = -(q⁻¹ ^ k) * (1 - q ^ k) := by ring
+theorem one_sub_inv_pow {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) (k : ℕ) :
+    1 - qi ^ k = -(qi ^ k) * (1 - q ^ k) := by
+  have h : q ^ k * qi ^ k = 1 := by rw [← mul_pow, hq, one_pow]
+  linear_combination -h
 
 /-- **The reflection identity.**
 `(q⁻¹;q⁻¹)ₙ = (-1)^n · q^(-(n(n+1)/2)) · (q;q)ₙ`, written multiplicatively as
@@ -95,25 +93,16 @@ to stay inside the ring (no negative exponents). The exponent
 `∑_{k<n} (k+1) = n(n+1)/2` is the blow-up factor: for `|q| > 1` it is exactly
 what separates the divergent branch from the convergent one.
 
-Generic — any field, `q ≠ 0`. No ordering, no `ℝ`. -/
-theorem qPoch_reflection {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ) :
-    q ^ (∑ k ∈ range n, (k + 1)) * qPoch q⁻¹ n = (-1) ^ n * qPoch q n := by
+Generic: any commutative ring, `q` a unit with inverse `qi`. No ordering, no `ℝ`. -/
+theorem qPoch_reflection {R : Type*} [CommRing R] (q qi : R) (hq : q * qi = 1) (n : ℕ) :
+    q ^ (∑ k ∈ range n, (k + 1)) * qPoch qi n = (-1) ^ n * qPoch q n := by
   induction n with
   | zero => simp
   | succ n ih =>
-      have hpow : q ^ (n + 1) ≠ 0 := pow_ne_zero _ hq
+      have h : q ^ (n + 1) * qi ^ (n + 1) = 1 := by rw [← mul_pow, hq, one_pow]
       rw [Finset.sum_range_succ, qPoch_succ, qPoch_succ, pow_add]
-      rw [one_sub_inv_pow q hq (n + 1)]
-      have hinv : q ^ (n + 1) * (q⁻¹ ^ (n + 1)) = 1 := by
-        rw [← mul_pow]; simp [mul_inv_cancel₀ hq]
-      calc
-        q ^ (∑ k ∈ range n, (k + 1)) * q ^ (n + 1) *
-            (qPoch q⁻¹ n * (-(q⁻¹ ^ (n + 1)) * (1 - q ^ (n + 1))))
-            = (q ^ (∑ k ∈ range n, (k + 1)) * qPoch q⁻¹ n) *
-              (-(q ^ (n + 1) * q⁻¹ ^ (n + 1)) * (1 - q ^ (n + 1))) := by ring
-        _ = ((-1) ^ n * qPoch q n) * (-(1 : K) * (1 - q ^ (n + 1))) := by
-              rw [ih, hinv]
-        _ = (-1) ^ (n + 1) * (qPoch q n * (1 - q ^ (n + 1))) := by ring
+      linear_combination (q ^ (n + 1) - 1) * ih
+        - q ^ (∑ k ∈ range n, (k + 1)) * qPoch qi n * h
 
 /-! ## Roots of unity: the evaluation exists -/
 

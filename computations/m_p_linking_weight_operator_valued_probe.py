@@ -245,7 +245,10 @@ def main() -> int:
         source="If a single canonical weight passes 1 ppm, that's the m_p closure",
     )
     w_out.add_data("lean_uniqueness_ref", lean_uniqueness_ref("proton"))
-    out = w_out.save()
+    out = w_out.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates operator-valued proton linking-weight probe at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"\n  Witness: {out.name}")
     return 0
 

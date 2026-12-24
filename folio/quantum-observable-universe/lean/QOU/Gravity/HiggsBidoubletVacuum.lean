@@ -61,7 +61,7 @@ theorem coevaluation_ne_zero [Preadditive C] [MonoidalCategory C] [MonoidalPread
 def bidoubletVacuum (K : Type*) [CommRing K] [Preadditive C] [Linear K C]
     [MonoidalCategory C] (A B : C) [ExactPairing A B] [ExactPairing B A] (t tInv : K)
     (ht : tInv * t = 1) (hdim : η_ A B ≫ ε_ B A = t • 𝟙 (𝟙_ C)) :
-    UnitVacuumPairing K (A ⊗ B) where
+    VacuumPairing K (A ⊗ B) where
   pt := η_ A B
   copt := ε_ B A
   scalar := t

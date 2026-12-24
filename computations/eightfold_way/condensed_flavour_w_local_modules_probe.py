@@ -286,6 +286,7 @@ def main():
         "producer": "computations/eightfold_way/condensed_flavour_w_local_modules_probe.py",
         "preregistration": "computations/eightfold_way/PREREGISTRATION_condensed_flavour_w.md",
         "q0Anchor": "independent",
+        "q0AnchorReason": "exact cyclotomic arithmetic over Q(zeta_L) with L = 8(k+2); no substrate q0 evaluation",
         "arithmetic": "exact: Q(zeta_L), L = 8(k+2), sqrt via Gauss sums",
         "fitted_parameters": 0,
         "checks": {n_: bool(ok) for n_, ok in checks},

@@ -53,7 +53,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'substrate'))
 import mpmath as mp
 from q_parameter import Q_MP  # canonical proton q0 (70-digit mpf)
-mp.mp.dps=40
-q0=Q_MP; me=mp.mpf('0.51099895069'); E0=me/(q0*(q0-1))
-rv=sp.lambdify(q,r,'mpmath')(q0)
-print('dE4',mp.nstr(E0*mp.log(rv),10),'cell',mp.nstr(2*E0*mp.log(q0),10))
+with mp.workdps(40):
+    q0=Q_MP; me=mp.mpf('0.51099895069'); E0=me/(q0*(q0-1))
+    rv=sp.lambdify(q,r,'mpmath')(q0)
+    print('dE4',mp.nstr(E0*mp.log(rv),10),'cell',mp.nstr(2*E0*mp.log(q0),10))

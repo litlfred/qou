@@ -229,7 +229,10 @@ def _main() -> int:
         ),
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "computes composed m_p/m_n predictions at canonical proton anchor Q_50_DIGIT_STR",
+    })
     print(f"\nWitness emitted: {out.name}")
     return 0
 

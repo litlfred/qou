@@ -176,7 +176,10 @@ def main() -> int:
     wb.add_assertion("newton_recovers_vol_4_1",
                      computed=float(err), expected=0.0, tolerance=1e-10,
                      source="gluing Newton solve at m=1 gives Vol(4₁)=D(z)+D(w)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact Neumann-Zagier gluing-equation Newton solve for 4_1 meridian holonomy; no q0 evaluation",
+    })
 
     print(f"\n  RESULT: {'ALL OK' if ok else 'CHECK'}  (𝔙 Newton solver validated; m(q₀) map open)")
     return 0 if ok else 1

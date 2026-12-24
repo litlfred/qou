@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T00:55:09.947574+00:00",
-  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:07:24.946053+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "one_dim_block_characters_scale_as_q_pow_n",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 3990,
   "computation": "meson-spectrum-predictions",
   "scriptFile": "meson_spectrum_predictions.py",
-  "scriptHash": "eb60e115fb52",
-  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "scriptHash": "85a0042ed71b",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -26,15 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -103,5 +101,8 @@
       "note": "structural ratio from character growth, not a fit; there is no independent expected value for the prediction itself",
       "has_independent_expected_value": false
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates CAL-3 meson spectrum predictions at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -57,7 +57,6 @@ def _bench_one(Z: int, N: int) -> dict:
     """
     from markov_peel import tr_M_atomic
     from hecke_symbolic import q as q_sym
-    from q_parameter import Q as Q0
     A = Z + N
     result = {"Z": Z, "N": N, "A": A,
               "slow_s": None, "fast_s": None,

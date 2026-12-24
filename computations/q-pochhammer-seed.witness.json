@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T17:36:40.688707+00:00",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
-  "durationMs": 31,
+  "computedAt": "2026-12-24T12:03:56.345890+00:00",
+  "commitSha": "c3f9efa01539d953028104f1a9b4777c23e7701b",
+  "durationMs": 162,
   "computation": "q-pochhammer-seed",
   "scriptFile": "q_pochhammer_seed.py",
-  "scriptHash": "401b23f21450",
-  "scriptCommitSha": "55d6f19e6ca5428606fbedf2c16c465e3811b0af",
+  "scriptHash": "85b76919ba4c",
+  "scriptCommitSha": "c3f9efa01539d953028104f1a9b4777c23e7701b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,11 +15,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

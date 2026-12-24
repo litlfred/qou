@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.Finiteness.Prod
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -16,6 +17,9 @@ Let `B` be a symmetric bilinear form on a module `M` over a commutative ring, `k
   the form descends to it (`gauge_invariant`) and agrees with the form there.
 * `splitEquiv`: `M ≃ (R × R) × {k, n}^⊥`. So if `M` is free of rank `D` and the transverse space is free
   of rank `d`, then `d + 2 = D` (`transverse_rank`). In `3 + 1` dimensions `d = 2`.
+* `contactTransverseEquiv`: on a plane and one time direction (`2 + 1` dimensions) `d = 1`, with the
+  explicit generator `(0, −b, a)` at the momentum `(E, a, b)`, over any commutative ring in which `E` is
+  a unit. This is the thermal line behind the two-loop term of `1/α` (bean `qou-amvo`).
 
 The projector in the sum over polarisations is `QOU.Observations.PhotonPolarisationSum`.
 
@@ -161,5 +165,70 @@ theorem two_polarisations [StrongRankCondition R] [Module.Free R (transverse B k
   have := transverse_rank hB hk hn; omega
 
 end Module
+
+section ContactSpace
+
+variable {R : Type*} [CommRing R]
+
+/-- Pairing of a potential with the momentum `(E, a, b)` for the form of weight `w`. -/
+def contactPairing (w E a b : R) : R × R × R →ₗ[R] R :=
+  E • LinearMap.fst R R (R × R) - (w ^ 2 * a) • (LinearMap.fst R R R ∘ₗ LinearMap.snd R R (R × R))
+    - (w ^ 2 * b) • (LinearMap.snd R R R ∘ₗ LinearMap.snd R R (R × R))
+
+/-- Potentials with the Lorenz condition and no Reeb component. -/
+def contactTransverse (w E a b : R) : Submodule R (R × R × R) :=
+  LinearMap.ker (contactPairing w E a b) ⊓ LinearMap.ker (LinearMap.fst R R (R × R))
+
+theorem mem_contactTransverse {w E a b : R} {e : R × R × R} :
+    e ∈ contactTransverse w E a b ↔ w ^ 2 * (a * e.2.1 + b * e.2.2) = 0 ∧ e.1 = 0 := by
+  simp only [contactTransverse, contactPairing, Submodule.mem_inf, LinearMap.mem_ker, LinearMap.sub_apply,
+    LinearMap.smul_apply, LinearMap.comp_apply, LinearMap.fst_apply, LinearMap.snd_apply,
+    smul_eq_mul]
+  constructor
+  · rintro ⟨h, h0⟩
+    refine ⟨?_, h0⟩
+    rw [h0] at h; linear_combination -h
+  · rintro ⟨h, h0⟩
+    refine ⟨?_, h0⟩
+    rw [h0]; linear_combination -h
+
+/-- **One transverse mode.** On the shell `E² = w² (a² + b²)` with `E` a unit (`u E = 1`), the
+transverse potentials are the multiples of `(0, −b, a)`. -/
+def contactTransverseEquiv {w E a b u : R} (hE : u * E = 1) (hs : E ^ 2 = w ^ 2 * (a ^ 2 + b ^ 2)) :
+    R ≃ₗ[R] contactTransverse w E a b where
+  toFun t := ⟨(0, -(t * b), t * a), mem_contactTransverse.2 ⟨by ring, rfl⟩⟩
+  map_add' s t := by
+    apply Subtype.ext
+    simp only [Submodule.coe_add, Prod.mk_add_mk, add_zero, Prod.mk.injEq, true_and]
+    constructor <;> ring
+  map_smul' s t := by
+    apply Subtype.ext
+    simp only [Submodule.coe_smul, Prod.smul_mk, smul_eq_mul, mul_zero, RingHom.id_apply,
+      Prod.mk.injEq, true_and]
+    constructor <;> ring
+  invFun e := (u * w) ^ 2 * (a * e.1.2.2 - b * e.1.2.1)
+  left_inv t := by
+    have h : (u * w) ^ 2 * (a ^ 2 + b ^ 2) = 1 := by
+      linear_combination (-(u ^ 2)) * hs + (u * E + 1) * hE
+    simp only
+    linear_combination t * h
+  right_inv e := by
+    obtain ⟨⟨x, y, z⟩, he⟩ := e
+    obtain ⟨h1, h2⟩ := mem_contactTransverse.1 he
+    have h : (u * w) ^ 2 * (a ^ 2 + b ^ 2) = 1 := by
+      linear_combination (-(u ^ 2)) * hs + (u * E + 1) * hE
+    simp only at h1 h2
+    apply Subtype.ext
+    simp only [Prod.mk.injEq]
+    refine ⟨h2.symm, ?_, ?_⟩
+    · linear_combination y * h - u ^ 2 * a * h1
+    · linear_combination z * h - u ^ 2 * b * h1
+
+/-- The rank of the transverse potentials is one. -/
+theorem finrank_contactTransverse [StrongRankCondition R] {w E a b u : R} (hE : u * E = 1)
+    (hs : E ^ 2 = w ^ 2 * (a ^ 2 + b ^ 2)) : Module.finrank R (contactTransverse w E a b) = 1 := by
+  rw [← (contactTransverseEquiv hE hs).finrank_eq, Module.finrank_self]
+
+end ContactSpace
 
 end QOU.Observations.PhotonPolarisationCount

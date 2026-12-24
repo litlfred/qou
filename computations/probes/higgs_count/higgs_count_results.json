@@ -1,0 +1,29 @@
+{
+ "a=0,b=1 (1,f,6Y=3)": [
+  "Q uc S",
+  "Q dc S+",
+  "L ec S+",
+  "L nuc S"
+ ],
+ "a=1,b=0 (f,1,6Y=-2)": [
+  "Q Q S",
+  "Q L S+",
+  "uc dc S+",
+  "uc ec S",
+  "dc nuc S"
+ ],
+ "a=1,b=2 (f,1,6Y=4)": [
+  "uc nuc S"
+ ],
+ "a=2,b=1 (fb,f,6Y=-1)": [
+  "Q nuc S",
+  "dc L S+"
+ ],
+ "a=3,b=0 (1,1,6Y=-6)": [
+  "ec nuc S"
+ ],
+ "a=3,b=2 (1,1,6Y=0)": [
+  "nuc nuc S",
+  "nuc nuc S+"
+ ]
+}

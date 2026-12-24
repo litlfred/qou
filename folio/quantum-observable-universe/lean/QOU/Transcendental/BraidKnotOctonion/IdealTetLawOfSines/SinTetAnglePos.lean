@@ -20,5 +20,5 @@ variable {z : ℂ}
 
 theorem sin_tetAngle₂_pos (hz : 0 < z.im) : 0 < Real.sin (tetAngle₂ z) := by
   rw [sin_tetAngle₂ hz]
-  exact div_pos hz (norm_pos_iff.mpr (one_sub_ne_zero hz))
+  exact div_pos hz (norm_pos_iff.mpr (QOU.Core.PositiveImaginaryPart.one_sub_ne_zero_of_map_pos Complex.imAddGroupHom Complex.one_im hz))
 end QOU.Knot.IdealTet
