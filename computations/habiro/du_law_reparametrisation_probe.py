@@ -194,7 +194,10 @@ def main(argv: list[str] | None = None) -> int:
         "du-law-reparametrisation", payload, script_path=__file__,
         engine="python-exact-integer", engine_version=sys.version.split()[0],
         output_dir=HERE, start_time=_T0)
-    out = b.save()
+    out = b.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "algebraic reparametrisation test on Habiro series D(u); no q0 dependence",
+    })
     print(f"\nwitness -> {out}")
     return 0
 

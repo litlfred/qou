@@ -23,7 +23,7 @@ theorem moments_do_not_imply_a2 :
       (∀ i, 1 ≤ p i) ∧ (∑ i, w i = 0) ∧
       (∀ k : ℕ, 1 ≤ k → 0 < ∑ i, w i * (p i : ℝ) ^ k) ∧
       ∑ i, w i * Real.log (p i) < 0 :=
-  ⟨ν, pt, by intro i; fin_cases i <;> simp [pt], moment_zero, moment_pos,
+  ⟨ν, pt, pt_pos, moment_zero, moment_pos,
     log_moment_neg⟩
 
 

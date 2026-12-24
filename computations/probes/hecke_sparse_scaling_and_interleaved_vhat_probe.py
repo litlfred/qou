@@ -63,6 +63,7 @@ from codata_constants import (  # noqa: E402
 )
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.constants import q_at as q_proton_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 from syt_prefix_cache import BlockCache, build_seminormal_matrices_cached  # noqa: E402
 
@@ -77,7 +78,7 @@ from hoefsmit_mpmath import (  # noqa: E402
 )
 
 DPS = 85
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 
 
 def _fmt(x) -> str:
@@ -456,8 +457,12 @@ def run_m45w_measurements(q85: mp.mpf) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t_start = time.monotonic()
-    mp.mp.dps = DPS
     q85 = q_proton_at(DPS)
 
     fmoi = run_fmoi_benchmarks(q85)

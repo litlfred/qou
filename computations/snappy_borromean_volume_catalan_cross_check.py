@@ -166,7 +166,7 @@ def main():
                 f"with 8·G at every emitted precision tier within "
                 "5 ULP of declared precision.")
     )
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save(extra={'q0Anchor': 'independent', 'q0AnchorReason': 'exact cross-check of hyperbolic Borromean rings volume against 16*Catalan; no physical q0 pin'})}")
     # Per Copilot review: return non-zero on tier mismatch so CI
     # runners keyed on exit code detect drift between producer and
     # canonical 8·G. The "independence layer" guarantee depends on

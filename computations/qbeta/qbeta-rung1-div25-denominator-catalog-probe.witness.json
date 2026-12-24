@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:47:15.128094+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T17:34:22.780999+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "div25_is_only_power_of_5_denominator_in_catalog",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 1347,
   "computation": "qbeta-rung1-div25-denominator-catalog-probe",
   "scriptFile": "qbeta_rung1_div25_denominator_catalog_probe.py",
-  "scriptHash": "444b52c381d3",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "5027f8c4df15",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -26,15 +26,13 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -117,5 +115,7 @@
       "H2_mmu_Qbeta_share_5ness": true,
       "interpretation": "/25 is NOT a generic Habiro-ring integer (rejecting candidate (b) in its strong form). It is a SPECIFIC marker of the L2-failing observables m_μ + Q_β c_3. Candidate (b-1) — coupling to cinquefoil T(2,5) sub-structure — remains the most natural narrowed hypothesis but is unproven."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer denominator catalog of QOU Habiro polynomial closures; no q0 dependence"
 }

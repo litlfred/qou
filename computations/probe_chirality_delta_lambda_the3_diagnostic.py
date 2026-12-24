@@ -193,7 +193,11 @@ def main() -> int:
                 f"(sign correct: {proved_sign_ok}); no enumerated magnitude variant "
                 "lands on target — consistent with the closed 18-saturation chain."),
     )
-    print(f"\nWitness: {w.save()}")
+    _w_out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates T/He-3 chirality delta_lambda diagnostic at canonical proton anchor Q_MP and chi witnesses",
+    })
+    print(f"\nWitness: {_w_out}")
     return 0
 
 

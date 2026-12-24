@@ -23,7 +23,7 @@ words in two letters to `ℚ`; `seriesTrunc φ N` is the sum of its terms of len
 
 namespace QOU.BraidsAndKnots.RationalAssociator
 
-open TensorProduct Friedrichs Natural
+open Friedrichs Natural
 
 local notation "F2" => FreeAlgebra ℚ (Fin 2)
 
@@ -66,7 +66,7 @@ theorem sub_seriesTrunc_mem (N : ℕ) (p : F2) : p - seriesTrunc (fun w => coeff
   | hsmul r p hp =>
     have : seriesTrunc (fun w => coeffW w (r • p)) N = r • seriesTrunc (fun w => coeffW w p) N := by
       simp [seriesTrunc, coeffW_smul, mul_smul, Finset.smul_sum]
-    rw [this, ← smul_sub]; exact Submodule.smul_mem _ r hp
+    rw [this, ← smul_sub]; exact (FF N).smul_mem r hp
 
 /-- **A compatible sequence of polynomials is one series.** -/
 theorem exists_series {Φ : ℕ → F2} {d : ℕ} (h : ∀ N, d ≤ N → Φ (N + 1) - Φ N ∈ FF N) :
@@ -96,7 +96,7 @@ theorem seriesTrunc_sub_mem (φ : List (Fin 2) → ℚ) {M N : ℕ} (h : N ≤ M
   have hs : wordsBelow N ⊆ wordsBelow M :=
     fun w hw => by simp only [mem_wordsBelow] at hw ⊢; omega
   rw [seriesTrunc, seriesTrunc, ← Finset.sum_sdiff hs, add_sub_cancel_right]
-  refine sum_mem fun w hw => Submodule.smul_mem _ _ (word_mem_FF w ?_)
+  refine sum_mem fun w hw => (FF N).smul_mem _ (word_mem_FF w ?_)
   simp only [Finset.mem_sdiff, mem_wordsBelow, not_lt] at hw
   exact hw.2
 
@@ -125,18 +125,6 @@ theorem AssocU4.second_hexagon {N : ℕ} {E Φ : F2} (hA : AssocU4 N E Φ) :
     eval (t N 1 + t N 0) 0 E = eval (t N 1) (t N 3) Φ * eval (t N 1) 0 E * eval (t N 0) (t N 1) Φ *
       eval (t N 0) 0 E * eval (t N 3) (t N 0) Φ :=
   hexagon_of_universal Φ E hA.hex dk3_310 (t_mem_Fil_one 3) (t_mem_Fil_one 1) (t_mem_Fil_one 0)
-
-/-- Group-likeness modulo total length `N` depends only on the element modulo words of length `N`. -/
-theorem GL.congr {N : ℕ} {Φ Ψ : F2} (hG : QOU.BraidsAndKnots.RationalAssociator.GL N Φ)
-    (h : Φ - Ψ ∈ FF N) : QOU.BraidsAndKnots.RationalAssociator.GL N Ψ := by
-  unfold QOU.BraidsAndKnots.RationalAssociator.GL at hG ⊢
-  have e : cop Ψ - Ψ ⊗ₜ[ℚ] Ψ = cop Φ - Φ ⊗ₜ[ℚ] Φ - cop (Φ - Ψ) + (Φ - Ψ) ⊗ₜ[ℚ] Φ +
-      Ψ ⊗ₜ[ℚ] (Φ - Ψ) := by
-    rw [map_sub, TensorProduct.sub_tmul, TensorProduct.tmul_sub]; abel
-  rw [e]
-  refine add_mem (add_mem (sub_mem hG (cop_mem_FF2 h)) ?_) ?_
-  · simpa using tmul_mem_FF2 h (mem_FF_zero Φ)
-  · simpa using tmul_mem_FF2 (mem_FF_zero Ψ) h
 
 /-- **Every rational associator extends to a formal one, given associators over a nontrivial
 commutative `ℚ`-algebra at every level.**

@@ -1,0 +1,92 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2581",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Match the KZ limit theorem to the definition of mass",
+  "decides": "Correct a missing factor in one mass theorem?",
+  "statement": "The limit in prop:mass-identity-kz-every-coupling is the framing-corrected trace; one added sentence divides it by the loop value [2] once per component of the closure to give the mass of def:mass-identity. The Lean and the predicted values stay.",
+  "topics": [
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:platform-chores-thread",
+      "name": "Stabilization platform chores thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, correct the text",
+      "chosen": true
+    },
+    {
+      "label": "Leave it",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJosMbDmKmxsHTxbWRPrZAN"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling.md"
+    },
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling-proof.md"
+    }
+  ],
+  "decidedAt": "2026-12-24",
+  "raisedAt": "2026-12-24",
+  "history": [
+    {
+      "at": "2026-12-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Match the KZ limit theorem to the definition of mass",
+  "createdAt": "2026-12-24",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "platform-chores-thread",
+        "displayName": "Stabilization platform chores thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
