@@ -35,18 +35,29 @@ set_compute_dps(DPS)
 OUT = HERE / "isospin-symmetric-symmetry-term.witness.json"
 
 
-def shares(a: int) -> tuple[int, float, float, float]:
-    """Edge shares, triangle caps and tetrahedron caps summed over the ball of `a` sites."""
+def shares(a: int) -> tuple[int, ...]:
+    """Edge shares, triangle caps and tetrahedron caps summed over the ball of `a` sites,
+
+    then the same sums over the edges, faces and tetrahedra that the alternating placement turns on.
+    """
     set_compute_dps(DPS)
     q = q_at(DPS)
     z = q**3 / (q**2 + 1)
     c = build_tfcg_oct_complex(a, build_fcc_shell_ordering(340), {})
     deg, nt, no = c["deg"], c["edge_nt"], c["edge_no"]
-    se = mp.fsum(
-        mp.mpf(1) if deg[u] <= 3 and deg[v] <= 3 else z / mp.sqrt(q) ** (nt[(u, v)] + no[(u, v)])
+    edges = [
+        (u, v, mp.mpf(1) if deg[u] <= 3 and deg[v] <= 3 else z / mp.sqrt(q) ** (nt[(u, v)] + no[(u, v)]))
         for u, v in c["edges"]
-    )
-    return a, float(se), float(sum(x[-1] for x in c["tri_caps"])), float(sum(x[-1] for x in c["tet_caps"]))
+    ]
+    kinds = (edges, c["tri_caps"], c["tet_caps"])
+    up = set(c["p_pref"])
+    total = [float(mp.fsum(x[-1] for x in k)) for k in kinds]
+    # an edge or face is on when it is mixed, a tetrahedron when it has two sites on each half
+    on = [
+        float(mp.fsum(x[-1] for x in k if sum(i in up for i in x[:-1]) in ok))
+        for k, ok in zip(kinds, ((1,), (1, 2), (2,)))
+    ]
+    return a, *total, *on
 
 
 def weights() -> dict[str, float]:
@@ -89,7 +100,7 @@ def main() -> int:
     A = np.array([z + n for z, n in keys], float)
     D = np.array([abs(n - z) for z, n in keys], float)
     prod = np.array([T[k][2] for k in keys])
-    se, sf, st = (np.array([S[z + n][i] for z, n in keys]) for i in range(3))
+    se, sf, st, oe, of, ot = (np.array([S[z + n][i] for z, n in keys]) for i in range(6))
 
     def count(shift: float, t: np.ndarray) -> np.ndarray:
         """Bond energy that depends on isospin; `shift` = 1 at fixed isospin, 0 at fixed Z, N."""
@@ -114,6 +125,12 @@ def main() -> int:
     wall = 1 + (9 * np.pi / 8) ** (2 / 3) / 3 * A ** (-1 / 3)
     arms["KwB"] = k2 / wall + bond
     arms["K1wB"] = (k2 + k1) / wall + bond
+    # PREREGISTRATION-3: the canted state
+    y = D * (D + 2) / A**2
+    pair_on, quart_on = oe * (w["b_pair"] - w["b_like"]) + of * w["w_face"], ot * w["w_tet"]
+    canted = -(y * pair_on + (2 * y - y**2) * quart_on)
+    arms["KC"] = k2 + canted
+    arms["K1C"] = k2 + k1 + canted
 
     def score(term: np.ndarray) -> dict[str, float]:
         new = dict(zip(keys, term - prod))
@@ -149,6 +166,14 @@ def main() -> int:
         "Q1": all(s[w]["beta_pct"] > s[u]["beta_pct"] for w, u in (("KwB", "KB"), ("K1wB", "K1B"))),
         "Q2": all(s[w]["binding_pct"] > s[u]["binding_pct"] for w, u in (("KwB", "KB"), ("K1wB", "K1B"))),
     }
+    small = (pair_on + 2 * quart_on) / A
+    ratio = float(np.median(small[nz & (A >= 40)] / (-bond[nz & (A >= 40)] * A[nz & (A >= 40)]
+                                                       / (D * (D + 2))[nz & (A >= 40)])))
+    preds["R1_canted_over_average"] = [ratio, 1.4 < ratio < 1.8]
+    for name, key in (("R2", "beta_pct"), ("R3", "binding_pct")):
+        preds[name] = all(s[c][key] < s[u][key] for c, u in (("KC", "KB"), ("K1C", "K1B")))
+    preds["R4"] = min(s["KC"]["beta_pct"], s["K1C"]["beta_pct"]) > s["P"]["beta_pct"]
+    canted_coef = {str(a): float(np.median(small[A == a])) for a in (40, 100, 208)}
     coef = {str(a): float(np.median(-bond[m] * A[m] / (D[m] * (D[m] + 2)))) for a in (40, 100, 208) for m in [(A == a) & nz]}
     out = {
         "status": "diagnostic, nothing wired",
@@ -157,6 +182,7 @@ def main() -> int:
         "a_kin_MeV": ak,
         "shares_by_A": S,
         "bond_coefficient_of_D(D+2)/A_MeV": coef,
+        "canted_coefficient_of_D(D+2)/A_MeV": canted_coef,
         "scores": scores,
         "predictions": preds,
     }
