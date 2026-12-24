@@ -79,3 +79,25 @@ neighbours, is the same kind of rule as the bulk share 1/[2] and cap 1/4 that th
 rule fixed the share from the number of neighbours, it would have to give 1 at three neighbours and about
 1.05 / [2] in the bulk (the bulk bonds give 6.32 MeV per nucleon, and 0.34 MeV is 5.4 % of that; with the corrected
 bulk residual of 0.09 to 0.13 MeV, about 1.014 to 1.021 / [2]). Nothing here derives such a rule; it is the next thing to look for.
+
+## Can one rule give the share from the number of neighbours?
+
+**Where the share comes from.** The production share is s_k = z q^(−k/2) = q^(2 − k/2) / [2], with k the number of
+tetrahedra and octahedra on the bond and z = q³/(q² + 1). It is copied unchanged into fourteen nuclear probes and is
+derived in none of them. `docs/audits/2026-12-17-accuracy-conditional-rows-audit.md` (row 581) records it as an
+interpolation between two endpoints, z at k = 0 and 1/[2] at k = 4, under the conjecture
+`conj:tfcg-half-twist-k2-pion-sphere-unification`, and rates it Cannot-tell. The port cap is different. The cap
+min(1, 3/deg) is proved in `QOU/Nuclear/ThreeStrandPortCapDerivation.lean`, and the cap is already 1 when a site
+has at most three neighbours.
+
+**What follows.** For q > 1, s_k decreases in k, and s_0 = z = 0.6127 < 1. So no k gives share 1: the share-1
+rule at three neighbours is outside the range of s_k. It is not the cap either, because the proved cap is already 1
+there and is applied separately. The rule is a third, independent choice. Any single rule that depends on the number
+of neighbours would have to reach 1 at three neighbours, with k = 1, and 1/[2] in the bulk, with k = 4. The two
+endpoints of s_k are 0.6127 and 0.4973, so a form q^(a − bk) with s = 1 at k = 1 and s = 1/[2] at k = 4 needs
+q^(3b) = [2], about q^6.8. Nothing in the corpus has that exponent. The pairing work found that bulk bonds may not
+count as net binding at r0 = 1.172 fm (`docs/audits/2026-12-24-finer-spacing.md`, branch
+`claude/project-thread-tlhozq`). That question is open with the owner, so this section assumes neither reading.
+
+**Result.** The share has no derivation in the model now. Both its bulk value and its value at three neighbours
+are open, and the second cannot come from the first. Deriving the share is the gap, not choosing a rule for it.
