@@ -2500,6 +2500,7 @@ import QOU.PreTranscription.T0EvaluationPresheaf
 import QOU.PreTranscription.T1RelationQuotientPresheaf
 import QOU.PreTranscription.T0EvaluationUnique
 import QOU.BringsSurface.BringQuadric
+import QOU.BringsSurface.DescartesTheorem
 import QOU.BringsSurface.LeptonAlexander
 import QOU.Core.VanDerPutReversatAlgebra
 import QOU.Core.VirtualProjection
@@ -3435,6 +3436,7 @@ import QOU.MathlibExt.BringGenus.SectionDegree
 import QOU.MathlibExt.BringGenus.BaseChangeDegree
 import QOU.MathlibExt.BringGenus.NotHyperellipticAnyField
 import QOU.MathlibExt.BringGenus.AutomorphismGroupAnyField
+import QOU.MathlibExt.BringGenus.SymmetricFive
 import QOU.MathlibExt.RiemannHurwitz.Tame
 import QOU.MathlibExt.RiemannHurwitz.Galois
 import QOU.MathlibExt.RiemannHurwitz.GaloisFormula
@@ -3486,6 +3488,7 @@ import QOU.MathlibExt.RiemannHurwitz.BringQuotients
 import QOU.MathlibExt.RiemannHurwitz.PointDivisors
 import QOU.MathlibExt.RiemannHurwitz.BringRulings
 import QOU.MathlibExt.RiemannHurwitz.BringTheta
+import QOU.MathlibExt.RiemannHurwitz.EqualGenus
 import QOU.MathlibExt.RiemannHurwitz.GenusFourMaximal
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
