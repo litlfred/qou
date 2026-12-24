@@ -48,6 +48,25 @@
         "reviewed_sha": "bc26f3249de2db03bd52556487deb867e7263663",
         "evidence": "Full re-read at bc26f324 (after the ruling-attribution fix and the main merge b2b0fa78). Pre-existing (same sentence on main): 'The n = 7 electron is the most weakly bound alkali electron' and 'Francium minimises the outermost crossing energy' contradict the block's own table and the fixed bullet (Cs 3.89 eV < Fr 4.07 eV); 'The crossing energy decreases monotonically with n' is likewise qualified only by the next sentence.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "ea578318fb82",
+          "ts": "d9c06a357f98"
+        },
+        "result": "fail",
+        "notes": "[qsb4 triage] The page says that the n = 7 electron is the most weakly bound, against its own table, where caesium has the lower ionisation energy.",
+        "reviewed_at": "2026-12-23T17:25:38.000Z",
+        "reviewed_sha": "03c7c84d7c6c23008c00305af16932825330874d",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-5-6",
+          "agent_date": "2026-12-23"
+        },
+        "severity": "major",
+        "evidence": "The page says that the n = 7 electron is the most weakly bound, against its own table, where caesium has the lower ionisation energy."
       }
     ],
     "da-vacuous": [

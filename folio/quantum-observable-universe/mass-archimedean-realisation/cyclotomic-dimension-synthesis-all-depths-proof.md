@@ -24,10 +24,10 @@ After this step: $(K - 1)/2$ candidate generators in either case.
 
 - *$n$ odd:* $\sum_{k} \mathrm{Cl}_n(2\pi k/N) = (N^{1 - n} - 1)\,\zeta(n)$.
   This is **one linear relation** pulling 1 dim into the
-  $\zeta(n)$-line.  For $n$ odd, $\zeta(n)$ is **not** Tate-rational
-  (Apéry: $\zeta(3) \notin \pi^3 \mathbb{Q}$; conjecturally
-  $\zeta(2k + 1) \notin \pi^{2k + 1} \mathbb{Q}$ for all $k \geq 1$).
-  So this relation eliminates **1 dim** from the genuinely-new content.
+  $\zeta(n)$-line.  The genuinely new content is counted modulo that
+  line, so this relation eliminates **1 dim**, whether or not $\zeta(n)$ is
+  itself a rational multiple of $\pi^n$. (That it is not is expected for every
+  odd $n \geq 3$ and is open.)
 - *$n$ even:* $\sum_{k} \mathrm{Cl}_n(2\pi k/N) = 0$. Trivial — gives
   no relation. But also no $\zeta(n)$ subtraction is needed:
   $\zeta(2k) \in \pi^{2k} \mathbb{Q}$ is **Tate-rational**, hence
@@ -46,9 +46,9 @@ Borel's theorem:
 for prime $K$, $\mathbb{Q}(\zeta_K)$ is totally complex with $r_2 =
 (K - 1)/2$.
 
-- $n$ odd: $\dim K_{2n - 1}^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q} = r_2 = (K - 1)/2$.
+- $n$ odd: $\dim K_{2n - 1}^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q} = r_1 + r_2 = (K - 1)/2$, since $r_1 = 0$.
   Modding the $\zeta(n)$-line gives $(K - 3)/2$ predicted.
-- $n$ even: $\dim K_{2n - 1}^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q} = r_1 + r_2 = (K - 1)/2$.
+- $n$ even: $\dim K_{2n - 1}^{\mathrm{ind}}(\mathbb{Q}(\zeta_K)) \otimes \mathbb{Q} = r_2 = (K - 1)/2$.
   No $\zeta(n)$ subtraction (it is already Tate). All $(K - 1)/2$
   predicted.
 
@@ -56,24 +56,13 @@ Beilinson's conjecture asserts the regulator image saturates the
 Borel rank.  Combined with the upper bound: dimensions are exactly
 as stated.
 
-**Depth-2 case (corrected 2026-12-18)**
+**Depth 2**
 
-The text below overstated the depth-2 case. Bloch–Suslin and Borel give the rank of the regulator lattice, a statement about vectors in $\mathbb{R}^{(K-1)/2}$; they do not give the $\mathbb{Q}$-linear independence of the individual values $\mathrm{Cl}_2(2\pi j/K)$, which is open. The proved part is the upper bound, :ref[prop:cyclotomic-dimension-upper-bound].
+The upper bound $\dim_{\mathbb{Q}} \mathcal{V}_{2, K} \leq (K - 1)/2$ is proved in :ref[prop:cyclotomic-dimension-upper-bound]. Bloch–Suslin and Borel give the rank of the regulator lattice, a statement about vectors in $\mathbb{R}^{(K-1)/2}$; they do not give the $\mathbb{Q}$-linear independence of the individual values $\mathrm{Cl}_2(2\pi j/K)$, so equality is open here too.
 
-**Former text**
+The bound and the numbers that span, for small primes $K$:
 
-For $n = 2$: Bloch–Suslin
-proves the regulator image is precisely $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$
-without invoking Beilinson. So:
-
-$$
-  \dim_{\mathbb{Q}} \mathcal{V}_{2, K} \;=\; (K - 1)/2
-  \quad \text{(unconditional theorem for } n = 2 \text{)}.
-$$
-
-This gives concrete dimensions per prime $K$:
-
-| $K$ | $\dim_{\mathbb{Q}} \mathcal{V}_{2, K}$ | Generators |
+| $K$ | $\dim_{\mathbb{Q}} \mathcal{V}_{2, K} \leq$ | Generators |
 |---|---|---|
 | 3 | 1 | $\mathrm{Cl}_2(2\pi/3)$ |
 | 5 | 2 | $\mathrm{Cl}_2(2\pi/5),\, \mathrm{Cl}_2(4\pi/5)$ |
@@ -87,8 +76,8 @@ Beilinson-conditional:
 
 | Prime $K$ | $n = 3$ (odd, $(K-3)/2$) | $n = 4$ (even, $(K-1)/2$) | $n = 5$ (odd, $(K-3)/2$) |
 |---|---|---|---|
-| 5 | 1 (confirmed) | 2 | 1 |
-| 7 | 2 (confirmed) | 3 | 2 |
+| 5 | 1 | 2 | 1 |
+| 7 | 2 | 3 | 2 |
 | 11 | 4 | 5 | 4 |
 | 13 | 5 | 6 | 5 |
 
@@ -100,6 +89,7 @@ gave $(K - 3)/2$ at $n = 3$.  This proposition extends to:
 - All odd $n$: same $(K - 3)/2$ formula.
 - All even $n$: $(K - 1)/2$ — one MORE dimension than the odd case.
 
-The parity difference comes from $\zeta(n)$'s Tate-rationality:
-$\zeta(2k) \in \pi^{2k} \mathbb{Q}$ is "free" at even depths;
-$\zeta(2k + 1)$ is "costly" at odd depths (subtracts one dim).
+The parity difference comes from the orbit sum. At even depth $\zeta(2k)$ is a
+rational multiple of $\pi^{2k}$ and the orbit sum of the imaginary parts is zero, so nothing is subtracted.
+At odd depth the orbit sum of the real parts is a non-zero rational multiple of $\zeta(2k + 1)$, which removes
+one dimension.
