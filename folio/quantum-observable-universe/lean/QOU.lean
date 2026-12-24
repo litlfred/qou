@@ -146,6 +146,7 @@ import BraidKnotOctonion.MilnorMagnusCoefficient
 import BraidKnotOctonion.MilnorSignRepObstruction
 import BraidKnotOctonion.MilnorTriple.Borromean
 import BraidKnotOctonion.MilnorTriple.Components
+import BraidKnotOctonion.MilnorTriple.LabelledClosure
 import BraidKnotOctonion.MilnorTriple.Longitude
 import BraidKnotOctonion.MilnorTriple.Main
 import BraidKnotOctonion.MilnorTriple.Markov
@@ -1538,6 +1539,7 @@ import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
 import QOU.BraidsAndKnots.TLWallNumberFiltration
+import QOU.BraidsAndKnots.TransitionClosures
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.UnknottingByCrossingChanges
