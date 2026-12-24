@@ -1,7 +1,7 @@
 ---
 # qou-sl23
 title: 'Schlesinger math/0111022 Lemma 2 and Corollary 3: the q-deformed multiple polylogarithms form an algebra'
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T06:01:09Z
-updated_at: 2026-12-24T06:01:09Z
+updated_at: 2026-12-24T06:01:40Z
 parent: qou-sfms
 ---
 
@@ -23,3 +23,7 @@ three wrong locators in Lean comments (Vojta, Isaev-Ogievetsky, Nguyen-Tran). No
 - [ ] Lemma 2 and Corollary 3 proved for a complete normed field
 - [ ] Three locators corrected
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+## Scrapped
+
+Duplicate of qou-sch2: PR #18606 already proves both results. Nothing from this item was pushed.
