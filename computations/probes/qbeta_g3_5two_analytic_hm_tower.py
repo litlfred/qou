@@ -488,7 +488,10 @@ def main() -> int:
                      tolerance=0.5,
                      source="independent mpmath towers reproduce the "
                             "derived (92) identity to < 1e-40")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "analytic 5_2 u=0 H^eps_{k,m} tower from GGM eqs 89-95; no numeric q0 evaluation",
+    })
     return 0 if ok else 1
 
 

@@ -310,7 +310,10 @@ def _run_main() -> int:
         "note": verdict,
     })
 
-    out_path = builder.save()
+    out_path = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "comparison of Vol(5_2) and adjoint Reidemeister torsion invariants; no q0 evaluation",
+    })
     print(f"\nWitness: {out_path}")
     print("\nVERDICT:", verdict)
     return 0

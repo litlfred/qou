@@ -271,7 +271,10 @@ def main() -> int:
         computed="1" if em_ok else "0", expected="1", tolerance="0.5",
         source=("N.eps_k against -(pi/12)cot(theta) at five theta over three N; "
                 "residual quarters per doubling; eps vanishes at theta = pi/2"))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Kashaev figure-eight reflection symmetry and 1/N closed-form term at roots of unity; no q0 dependence",
+    })
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

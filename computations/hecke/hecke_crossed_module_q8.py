@@ -196,7 +196,10 @@ def main() -> int:
         source="Exact Z[i] quaternion representation curvature trace tr(sum_{k<l} s_k s_l c_k c_l) = -12 on Borromean braid",
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Hecke crossed module (H_3(q), Q_8) curvature extraction at generic small h; does not use q0",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

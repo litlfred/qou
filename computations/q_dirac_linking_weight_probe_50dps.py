@@ -429,7 +429,10 @@ def main():
         ),
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "H_4 q-Dirac linking-weight candidates evaluated on generic sample q values; does not evaluate at q0",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 
