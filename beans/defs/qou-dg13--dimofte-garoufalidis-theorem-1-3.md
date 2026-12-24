@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T05:05:00Z
-updated_at: 2026-12-24T05:05:00Z
+updated_at: 2026-12-24T05:35:00Z
 parent: qou-sfms
 ---
 
@@ -26,3 +26,7 @@ relation for tangent vectors; this work does not depend on it. No scored value u
 - [ ] The invariant is defined from a gluing, with all four choices explicit
 - [ ] It is the same up to sign for any two sets of choices
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+## Progress 2026-12-24
+
+Proved in full: `OneLoop.dimofte_garoufalidis_theorem_1_3` (commutative ring, 2 invertible, factor u with u*u = 1) and `..._domain` (sign). Figure-eight knot worked out in `OneLoop/FigureEight.lean`. PR #18727, head b65d217ddf, with the merge steward. Close when it merges.
