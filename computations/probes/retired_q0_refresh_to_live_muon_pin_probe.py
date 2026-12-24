@@ -186,7 +186,7 @@ def main() -> int:
 
     results = {}
     slips = []
-    truncations = []
+    decimal_roundings = []
     for block, fn in BLOCKS.items():
         print("\n" + "=" * 78)
         print(f"  {block}")
@@ -207,7 +207,7 @@ def main() -> int:
                 tr = mp.mpf(p) <= ov < mp.mpf(p) + mp.mpf(10) ** (-dp)
                 if tr:
                     mark = "  <- truncation, not an error"
-                    truncations.append((block, name, p, o))
+                    decimal_roundings.append((block, name, p, o))
                 else:
                     mark = "  <- published != retired (pre-existing SLIP)"
                     slips.append((block, name, p, o))
@@ -247,7 +247,7 @@ def main() -> int:
     for b, n, p, o in slips:
         print(f"      {n:<32} published {p}   at retired pin {o}")
     print("    TRUNCATIONS — a legitimate rendering, not an error:")
-    for b, n, p, o in truncations:
+    for b, n, p, o in decimal_roundings:
         print(f"      {n:<32} published {p}   at retired pin {o}")
     check("three published figures are neither the rounding nor the truncation "
           "of the retired pin's own value — wrong at their own anchor by 1e-11 "
@@ -255,7 +255,7 @@ def main() -> int:
           "construction", len(slips) == 3)
     check("the fourth discrepancy is a TRUNCATION and not an error — the same "
           "rendering that defeats a half-ulp matcher, documented in "
-          "scripts/witness-block-agreement.py", len(truncations) == 1)
+          "scripts/witness-block-agreement.py", len(decimal_roundings) == 1)
 
     print("\n" + "=" * 78)
     print("§D  MAGNITUDE — NOTHING PHYSICAL MOVES")
@@ -310,7 +310,7 @@ def main() -> int:
             for b, n, p, o in slips])
         wb.add_data("truncations_not_errors", [
             {"block": b, "row": n, "published": p, "at_retired_pin": o}
-            for b, n, p, o in truncations])
+            for b, n, p, o in decimal_roundings])
         for name, ok in checks:
             wb.add_assertion(name=name, computed=str(int(ok)), expected="1")
         wb.add_caveat(

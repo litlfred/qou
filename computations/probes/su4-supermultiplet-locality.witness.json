@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T12:15:23.773979+00:00",
-  "commitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
+  "computedAt": "2026-12-24T16:06:45.888059+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "gate_present_for_A_le_4",
@@ -33,8 +33,8 @@
   "durationMs": 0,
   "computation": "su4-supermultiplet-locality",
   "scriptFile": "su4_supermultiplet_locality_probe.py",
-  "scriptHash": "16ea8d47a94a",
-  "scriptCommitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
+  "scriptHash": "a6fc8350fbeb",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,7 +47,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -117,5 +118,8 @@
     "measured_source": "probes/interface-operator-pairwise-ceiling.witness.json",
     "scoping": "docs/scope/2026-07-05-gap-a4-interface-operator-attack-scoping.md §3"
   },
-  "auditOnly": true
+  "auditOnly": true,
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads proton-anchored upstream witness probes/interface-operator-pairwise-ceiling.witness.json",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
