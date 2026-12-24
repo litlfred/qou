@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:three-generations-even-ladder",
   lean: { ref: "qou:QOU.BringsSurface.EvenLadderEssentialCurves.three_generations_even_ladder" },
   title: "Three generations on the even lepton ladder, conditional on null-homologous components",
-  tags: ["leptons", "generations", "s5", "torus-link", "conditional"],
+  tags: ["leptons", "generations", "s5", "torus-link", "conditional", "key-result"],
   uses: [
     "def:brings-surface",
     "prop:s5-equivariant-torus-knots",

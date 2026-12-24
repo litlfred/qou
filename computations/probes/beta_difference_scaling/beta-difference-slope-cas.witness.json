@@ -46,5 +46,10 @@
    "r2_model": "0.006414",
    "r2_ame": "0.234"
   }
- }
+ },
+ "engine": "python",
+ "computedAt": "2026-12-22T18:55:08.351571+00:00",
+ "scriptFile": "slope_check_cas.py",
+ "scriptHash": "6df805e67765",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432"
 }

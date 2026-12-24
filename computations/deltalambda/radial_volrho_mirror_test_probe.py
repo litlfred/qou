@@ -35,8 +35,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 COMP = REPO / "computations"
 
-# C_knot from PR #4556 (on main), master-formula convention, 0-fit.
-C_KNOT = {"T": 4.444, "3He": 3.292}
+# C_knot from PR #4556 (loaded live from sibling vol-t-he3-snappy.witness.json).
+_CK_UPSTREAM = json.loads(
+    (Path(__file__).resolve().parent / "vol-t-he3-snappy.witness.json").read_text(encoding="utf-8")
+)["inputs"]["C_knot_master_formula"]
+C_KNOT = {"T": float(_CK_UPSTREAM["T"]), "3He": float(_CK_UPSTREAM["3He"])}
 
 WIT = {
     "T": COMP / "chi-tritium-h9-at-q0-50dps.witness.json",

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-spin-not-from-so3-frame",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:spin-not-from-so3-frame",
+  "kind": "proof",
+  "title": "Proof that spin one half is not produced by the SO(3) frame action",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-spin-not-from-so3-frame"
+  ],
+  "text": "spin-not-from-so3-frame-proof.md",
+  "provenance": "authored"
+}

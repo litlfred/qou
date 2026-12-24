@@ -15,10 +15,16 @@ So "re-weighting" was never a move — scope-(b), invariant named.
 WHAT REMAINS, and it is scope-(a): the only actual freedom is the **operator** (which word,
 which trace object).  This probe therefore measures the budget the operator would have to beat:
 
-    Δ²g = P + N,    P = Σ_{y_λ>0} y_λ Δ²|χ|_λ,    N = Σ_{y_λ<0} y_λ Δ²|χ|_λ
+    Δ²g = P + N,    P = Σ_{y_λ>0} y_λ Δ²χ_λ,    N = Σ_{y_λ<0} y_λ Δ²χ_λ
+
+TRACE OBJECT AND CONVENTION.  `g` is the **signed cyclic Markov trace**
+`tr_M = Σ_λ y_λ χ_λ` (bare character) with **convention-D** weights, `z = z_D = q³/(q²+1)`
+(owner ruling 2026-12-22, "Signed cyclic, rerun under D", bean qou-8jq2; preregistered in
+`mu3-signed-trace-rerun.prereg.md`).  Until 2026-12-22 it was `Σ_λ y_λ |χ_λ|`.  Every word
+is gated against the production signed tr_M (`tr_M_via_wenzl_bridge_mpfr`).
 
 The door needs `P + N < 0`, i.e. `|N| > P`.  Reported: the current shortfall, and a **ceiling**
-on `|N|` from `|Δ²|χ|_λ| ≤ 4·max_λ|χ_λ|` (four terms, each bounded by the largest character).
+on `|N|` from `|Δ²χ_λ| ≤ 4·max_λ|χ_λ|` (four terms, each bounded by the largest character).
 
 SCOPE DISCIPLINE — the ceiling is scope-(a), NOT (b).  `max|χ|` is measured on *this* word.
 A different braid word has different characters, and `|χ|` grows with word length, so there is
@@ -68,6 +74,7 @@ from schur_principal_mpmath import y_lambda_at_q0_mpmath  # noqa: E402
 from q_parameter import Q_MP as Q0_MP  # noqa: E402 — the mpf, NOT the float64 `Q`
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import _mu3_signed_trace as ST  # noqa: E402
 
 set_compute_dps(40)
 q0 = Q0_MP
@@ -101,7 +108,13 @@ def main() -> int:
 
         ce, ca, cb, cab = g_of(set()), g_of({ga}), g_of({gb}), g_of({ga, gb})
         B = sorted(set(ce) & set(ca) & set(cb) & set(cab) & set(_Y9))
-        d2chi = {l: abs(cab[l]) - abs(ca[l]) - abs(cb[l]) + abs(ce[l]) for l in B}
+        sg = ST.signed
+        d2chi = {l: sg(cab[l]) - sg(ca[l]) - sg(cb[l]) + sg(ce[l]) for l in B}
+        prod_ok, prod_diff = True, mp.mpf(0)
+        for sub, ch in ((set(), ce), ({ga}, ca), ({gb}, cb), ({ga, gb}, cab)):
+            word = [x for x in full if x[2] % 3 != 2 or x[2] in sub]
+            _o, _p, dif, ok = ST.check_production(word, _Y9, ch, q0)
+            prod_ok, prod_diff = prod_ok and ok, max(prod_diff, dif)
 
         # Under trace convention D the Wenzl level collapses to r = 2, so the y_λ tower
         # is the SU(2) two-row specialisation and every λ with ℓ(λ) ≥ 3 is EXACTLY 0
@@ -124,7 +137,7 @@ def main() -> int:
         shortfall = P / abs(Nn) if Nn else mp.inf          # factor the route is short by
         ceil_ratio = ceiling / P if P else mp.inf
         bound_sane = ceiling >= abs(Nn)
-        gates_ok = gates_ok and bound_sane
+        gates_ok = gates_ok and bound_sane and prod_ok
 
         print(f"── {name} ──")
         print(f"   blocks with y_λ > 0 / y_λ < 0    = {len(pos_blocks)} / {len(neg_blocks)}"
@@ -147,7 +160,9 @@ def main() -> int:
         print(f"   CEILING on |N| = Σ|y_neg|·4·max|χ| = {float(ceiling):.6f}")  # float64-ok: display-only print
         print(f"   ceiling / P                      = {float(ceil_ratio):.4f}"  # float64-ok: display-only print
               f"   → even at the ceiling the route {'FALLS SHORT' if ceil_ratio < 1 else 'COULD reach'}")
-        print(f"   (bound sane, ceiling ≥ |N|: {bound_sane})\n")
+        print(f"   (bound sane, ceiling ≥ |N|: {bound_sane})")
+        print(f"   production signed tr_M on all four words: {'OK' if prod_ok else 'FAIL'}"
+              f" (max |Δ| {mp.nstr(prod_diff, 3)})\n")
 
         results[name] = {
             "P_positive_weight": mp.nstr(P, 20), "N_negative_weight": mp.nstr(Nn, 20),
@@ -164,6 +179,8 @@ def main() -> int:
             "ceiling_over_P": mp.nstr(ceil_ratio, 10),
             "ceiling_below_P": bool(ceil_ratio < 1),
             "bound_sane": bool(bound_sane),
+            "production_ok": bool(prod_ok),
+            "production_max_abs_diff": mp.nstr(prod_diff, 5),
         }
 
     both_short = all(r["ceiling_below_P"] for r in results.values())
@@ -193,7 +210,7 @@ def main() -> int:
 
     w = WitnessBuilder("mu3-door-budget", engine="pyhecke_native",
                        output_dir=Path(__file__).resolve().parent)
-    w.add_assertion("ceiling_bounds_measured_N", 1 if gates_ok else 0, 1)
+    w.add_assertion("ceiling_bounds_measured_N_and_production_tr_M", 1 if gates_ok else 0, 1)
     # Was an add_assertion(name, X, X) -- computed and expected the SAME expression,
     # so it read as a check while being `x == x`: tautologically true, unable to fail,
     # and rendered as "passed": true for the QA pipeline. It is a RECORDED FINDING
@@ -201,6 +218,8 @@ def main() -> int:
     w.add_data("ceiling_below_P_both_isotopes", 1 if both_short else 0)
     w.add_parameter("q0", mp.nstr(q0, 30))
     w.add_parameter("q0_anchor", "experimental/proton")
+    for _k, _v in ST.stamp(q0).items():
+        w.add_parameter(_k, _v)
     w.add_data("results", results)
     w.add_caveat(
         "SCOPE: the weights-are-fixed statement is scope-(b) with the invariant named "
@@ -216,7 +235,8 @@ def main() -> int:
         "there is no re-weighting freedom to foreclose in the first place."
     )
     w.set_description(
-        "Decomposes Delta^2 g into positive- and negative-weight contributions to quantify "
+        "Decomposes Delta^2 g of the signed cyclic Markov trace tr_M = sum y_lambda chi_lambda "
+        "(convention D, z = z_D) into positive- and negative-weight contributions to quantify "
         "the mu3 door budget. Establishes scope-(b) that the 're-weight the Wedderburn "
         "weights' escape does not exist (tr_M unique => y_lambda fixed). Under the canonical "
         "trace convention D the scope-(a) half is moot: the Wenzl level collapses to r=2, so "

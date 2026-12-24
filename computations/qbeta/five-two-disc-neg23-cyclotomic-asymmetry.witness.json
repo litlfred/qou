@@ -1,7 +1,7 @@
 {
   "computation": "five-two-disc-neg23-cyclotomic-asymmetry",
   "scriptFile": "five_two_disc_neg23_cyclotomic_asymmetry_probe.py",
-  "computedAt": "2026-12-04T19:41:27.588292+00:00",
+  "computedAt": "2026-12-22T16:45:07.400396+00:00",
   "bean": "qou-dq2q",
   "absorbed_beans": [
     "qou-ynff",
@@ -473,9 +473,9 @@
   "wired": false,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptHash": "7d8a095d81d0",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
-  "commitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
+  "scriptHash": "d61320b82881",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "durationMs": 0,
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

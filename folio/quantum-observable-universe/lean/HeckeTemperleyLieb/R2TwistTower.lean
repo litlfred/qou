@@ -15,7 +15,9 @@ trace is `Σ_λ f^λ w_λ q^{2c(λ)}` with `w_λ = ocneanuWeight`. The definitio
 below **are** that formula, written out at `n = 2, 3`; the eigenvalue `q^{2c(λ)}` of the full twist
 is standard and is taken as part of the candidate's definition, not proved here.
 
-* `kappa1_eq`: `κ₁ = (q²−1)(q⁸+q⁶+q⁴+1)/(q²+1)²`.
+* `kappa1_eq`: `κ₁ = (q²−1)(q⁸+q⁶+q⁴+1)/(q²+1)²`, over any commutative ring in which `q`,
+  `q² − 1`, `q² + 1` and `q⁴ + q² + 1` are units.
+* `kappa1_eq_zero_iff`: in such a ring `κ₁ = 0` exactly when `q⁸ + q⁶ + q⁴ + 1 = 0`.
 * `kappa1_ne_zero`: `κ₁ ≠ 0` for every real `q ≠ 0` with `q² ≠ 1`.
 * `candidateA_not_kummer_zero_set`: hence the zero set is not `{n : n ∣ 6}`, since `1 ∣ 6`.
 
@@ -31,150 +33,96 @@ namespace QOU.SchurWeyl.R2TwistTower
 
 open YoungDiagram
 
+variable {R : Type*} [CommRing R]
+
 /-- Convention-D Markov parameter. -/
-noncomputable def zD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
+noncomputable def zD (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
 /-- Candidate-A full-twist trace on two strands, `Σ_{λ ⊢ 2} f^λ w_λ q^{2c(λ)}`. -/
-noncomputable def twist2 (q : ℝ) : ℝ :=
-  ocneanuWeight q (zD q) (ofRowLens [2] (by decide)) * q ^ (2 : ℤ)
-    + ocneanuWeight q (zD q) (ofRowLens [1, 1] (by decide)) * q ^ (-2 : ℤ)
+noncomputable def twist2 (q : R) : R :=
+  ocneanuWeight q (zD q) (ofRowLens [2] (by decide)) * q ^ 2
+    + ocneanuWeight q (zD q) (ofRowLens [1, 1] (by decide)) * Ring.inverse q ^ 2
 
-/-- Candidate-A full-twist trace on three strands, `Σ_{λ ⊢ 3} f^λ w_λ q^{2c(λ)}` (`f^{(2,1)} = 2`). -/
-noncomputable def twist3 (q : ℝ) : ℝ :=
-  ocneanuWeight q (zD q) (ofRowLens [3] (by decide)) * q ^ (6 : ℤ)
-    + 2 * ocneanuWeight q (zD q) (ofRowLens [2, 1] (by decide)) * q ^ (0 : ℤ)
-    + ocneanuWeight q (zD q) (ofRowLens [1, 1, 1] (by decide)) * q ^ (-6 : ℤ)
+/-- Candidate-A full-twist trace on three strands, `Σ_{λ ⊢ 3} f^λ w_λ q^{2c(λ)}` (`f^{(2,1)} = 2`,
+content sum `0`). -/
+noncomputable def twist3 (q : R) : R :=
+  ocneanuWeight q (zD q) (ofRowLens [3] (by decide)) * q ^ 6
+    + 2 * ocneanuWeight q (zD q) (ofRowLens [2, 1] (by decide))
+    + ocneanuWeight q (zD q) (ofRowLens [1, 1, 1] (by decide)) * Ring.inverse q ^ 6
 
 /-- Candidate-A level-1 obstruction `κ₁ = tr_M(Δ²₍₃₎) − tr_M(Δ²₍₂₎)`. -/
-noncomputable def kappa1 (q : ℝ) : ℝ := twist3 q - twist2 q
+noncomputable def kappa1 (q : R) : R := twist3 q - twist2 q
 
-private theorem dens {q : ℝ} (hq2 : q ^ 2 ≠ 1) :
-    q ^ 2 - 1 ≠ 0 ∧ q ^ 4 - 1 ≠ 0 ∧ q ^ 6 - 1 ≠ 0 := by
-  have h2 : q ^ 2 - 1 ≠ 0 := sub_ne_zero_of_ne hq2
-  refine ⟨h2, ?_, ?_⟩
-  · rw [show q ^ 4 - 1 = (q ^ 2 - 1) * (q ^ 2 + 1) by ring]
-    exact mul_ne_zero h2 (by positivity)
-  · rw [show q ^ 6 - 1 = (q ^ 2 - 1) * (q ^ 4 + q ^ 2 + 1) by ring]
-    exact mul_ne_zero h2 (by positivity)
-
-theorem w_two (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
+theorem w_two (q : R) (h2 : IsUnit (q ^ 2 - 1)) (h : IsUnit (q ^ 2 + 1)) :
     ocneanuWeight q (zD q) (ofRowLens [2] (by decide))
-      = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
-  obtain ⟨h2, h4, -⟩ := dens hq2
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
+      = (q ^ 4 + q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 := by
   have k0 : hookLength (ofRowLens [2] (by decide)) (0, 0) = 2 := by decide
   have k1 : hookLength (ofRowLens [2] (by decide)) (0, 1) = 1 := by decide
-  rw [ocneanuWeight, zD,
-    show (ofRowLens [2] (by decide : _)).cells = {(0, 0), (0, 1)} from by decide]
-  norm_num [k0, k1]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹^2 - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
-      + 2*q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹^2 - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹
-      + q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + q^2*(q ^ 2 + 1)⁻¹^2
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + (q ^ 2
-      + 1)⁻¹^2) * (mul_inv_cancel₀ h2) + ((q ^ 2 - 1)⁻¹*(q - 1)*(q
-      + 1)*(q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹^2 - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
-      + 2*q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹^2 - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹
-      + q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + q^2*(q ^ 2 + 1)⁻¹^2
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + (q ^ 2
-      + 1)⁻¹^2)) * (mul_inv_cancel₀ h4) + (-(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q - 1)^4*(q
-      + 1)^4*(q^2 + 1)*(q^4*(q ^ 2 + 1)⁻¹ + q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹
-      + 1)) * (mul_inv_cancel₀ hp)
+  rw [ocneanuWeight,
+    show (ofRowLens [2] (by decide : _)).cells = {(0, 0), (0, 1)} from by decide,
+    mul_inverse_common_unit (h2.pow 2) (x' := 1 + q * zD q) (y' := q ^ 2 + 1) (by simp; ring)
+      (by simp [k0, k1]; ring), zD]
+  linear_combination -Ring.inverse (q ^ 2 + 1) * Ring.mul_inverse_cancel _ h
 
-theorem w_oneOne (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
-    ocneanuWeight q (zD q) (ofRowLens [1, 1] (by decide)) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
-  obtain ⟨h2, h4, -⟩ := dens hq2
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
+theorem w_oneOne (q : R) (h2 : IsUnit (q ^ 2 - 1)) (h : IsUnit (q ^ 2 + 1)) :
+    ocneanuWeight q (zD q) (ofRowLens [1, 1] (by decide))
+      = q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2 := by
   have k0 : hookLength (ofRowLens [1, 1] (by decide)) (0, 0) = 2 := by decide
   have k1 : hookLength (ofRowLens [1, 1] (by decide)) (1, 0) = 1 := by decide
-  rw [ocneanuWeight, zD,
-    show (ofRowLens [1, 1] (by decide : _)).cells = {(0, 0), (1, 0)} from by decide]
-  norm_num [k0, k1]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^2*(q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
-      + q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹^2 - 2*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ - q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
-      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + (q ^ 2
-      + 1)⁻¹^2)) * (mul_inv_cancel₀ h2) + (q^2*(q ^ 2 - 1)⁻¹*(q - 1)*(q
-      + 1)*(q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
-      + q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹^2 - 2*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ - q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2
-      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 2 + 1)⁻¹^2 - (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹ + (q ^ 2
-      + 1)⁻¹^2)) * (mul_inv_cancel₀ h4) + (-q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q - 1)^4*(q
-      + 1)^4*(q^2 + 1)*((q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ hp)
+  rw [ocneanuWeight,
+    show (ofRowLens [1, 1] (by decide : _)).cells = {(0, 0), (1, 0)} from by decide,
+    mul_inverse_common_unit (h2.pow 2) (x' := q ^ 2 - q * zD q) (y' := q ^ 2 + 1) (by simp; ring)
+      (by simp [k0, k1]; ring), zD]
+  linear_combination -q ^ 2 * Ring.inverse (q ^ 2 + 1) * Ring.mul_inverse_cancel _ h
 
-theorem w_three (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
-    ocneanuWeight q (zD q) (ofRowLens [3] (by decide)) = (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
-  obtain ⟨h2, h4, h6⟩ := dens hq2
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  rw [ocneanuWeight_rowLens_three _ _ hq2, markovWeight0, zD]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-(q ^ 2 + 1)⁻¹*(q^12*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^10*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^10*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 5*q^8*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 + 1)⁻¹^3 + 2*q^8*(q ^ 2
-      + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 6*q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^6*(q ^ 2
-      + 1)⁻¹^3 + 3*q^6*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 + 1)⁻¹^2 + q^6*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 5*q^4*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - 2*q^4*(q ^ 2
-      + 1)⁻¹^3 + 3*q^4*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹^2 + 2*q^4*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^4*(q ^ 2 + 1)⁻¹ + 3*q^2*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^2*(q ^ 2 + 1)⁻¹^3 + 2*q^2*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2
-      + 1)⁻¹^2 + q^2*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - (q ^ 2 + 1)⁻¹^3 + (q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + (q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ hp) + ((q ^ 2 + 1)⁻¹^5*(q^2 + 1)^3*(q^4
-      + 1)) * (mul_inv_cancel₀ hp')
+theorem w_three (q : R) (h2 : IsUnit (q ^ 2 - 1)) (h : IsUnit (q ^ 2 + 1))
+    (h' : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    ocneanuWeight q (zD q) (ofRowLens [3] (by decide))
+      = (q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 := by
+  rw [ocneanuWeight_rowLens_three _ _ h2, markovWeight0, zD]
+  have e := Ring.mul_inverse_cancel _ h
+  have e' := Ring.mul_inverse_cancel _ h'
+  generalize Ring.inverse (q ^ 2 + 1) = a at e ⊢
+  generalize Ring.inverse (q ^ 4 + q ^ 2 + 1) = b at e' ⊢
+  grind
 
-theorem w_twoOne (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
-    ocneanuWeight q (zD q) (ofRowLens [2, 1] (by decide)) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
-  obtain ⟨h2, h4, h6⟩ := dens hq2
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  rw [ocneanuWeight_rowLens_twoOne _ _ hq2, markovWeight2, zD]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q^2*(q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^4*(q ^ 2
-      + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^2*(q ^ 2
-      + 1)⁻¹^3 + q^2*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - (q ^ 2 + 1)⁻¹^3 + (q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ - (q ^ 2 + 1)⁻¹^2 + (q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hp) + (q^2*(q ^ 2
-      + 1)⁻¹^4*(q^2 + 1)^2) * (mul_inv_cancel₀ hp')
+theorem w_twoOne (q : R) (h2 : IsUnit (q ^ 2 - 1)) (h : IsUnit (q ^ 2 + 1))
+    (h' : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    ocneanuWeight q (zD q) (ofRowLens [2, 1] (by decide))
+      = q ^ 2 * Ring.inverse (q ^ 2 + 1) ^ 2 := by
+  rw [ocneanuWeight_rowLens_twoOne _ _ h2, markovWeight2, zD]
+  have e := Ring.mul_inverse_cancel _ h
+  have e' := Ring.mul_inverse_cancel _ h'
+  generalize Ring.inverse (q ^ 2 + 1) = a at e ⊢
+  generalize Ring.inverse (q ^ 4 + q ^ 2 + 1) = b at e' ⊢
+  grind
 
-theorem w_oneCubed (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
+theorem w_oneCubed (q : R) (h2 : IsUnit (q ^ 2 - 1)) (h : IsUnit (q ^ 2 + 1)) :
     ocneanuWeight q (zD q) (ofRowLens [1, 1, 1] (by decide)) = 0 := by
-  obtain ⟨h2, h4, h6⟩ := dens hq2
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  rw [ocneanuWeight_rowLens_oneCubed _ _ hq2, markovWeight1, zD]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^6*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2*(q ^ 2
-      + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hp)
+  rw [ocneanuWeight_rowLens_oneCubed _ _ h2, markovWeight1, zD,
+    show q ^ 3 * Ring.inverse (q ^ 2 + 1) * (q ^ 2 + 1) - q ^ 3 = 0 by
+      linear_combination q ^ 3 * Ring.mul_inverse_cancel _ h]
+  ring
 
-theorem kappa1_eq (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    kappa1 q = (q ^ 2 - 1) * (q ^ 8 + q ^ 6 + q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  rw [kappa1, twist3, twist2, w_two q hq2, w_oneOne q hq2, w_three q hq2, w_twoOne q hq2,
-    w_oneCubed q hq2]
-  simp only [zpow_neg, zpow_ofNat]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-(q ^ 2 + 1)⁻¹^2*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
+theorem kappa1_eq (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 - 1)) (h : IsUnit (q ^ 2 + 1))
+    (h' : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    kappa1 q = (q ^ 2 - 1) * (q ^ 8 + q ^ 6 + q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2 := by
+  rw [kappa1, twist3, twist2, w_two q h2 h, w_oneOne q h2 h, w_three q h2 h h', w_twoOne q h2 h h',
+    w_oneCubed q h2 h]
+  linear_combination -(Ring.inverse (q ^ 2 + 1) ^ 2 * (q * Ring.inverse q + 1))
+    * Ring.mul_inverse_cancel q hq
+
+/-- **When candidate A vanishes at level 1**, over any commutative ring in which the denominators
+are units: exactly at the roots of `q⁸ + q⁶ + q⁴ + 1`. -/
+theorem kappa1_eq_zero_iff (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 - 1))
+    (h : IsUnit (q ^ 2 + 1)) (h' : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    kappa1 q = 0 ↔ q ^ 8 + q ^ 6 + q ^ 4 + 1 = 0 := by
+  rw [kappa1_eq q hq h2 h h', (h.ringInverse.pow 2).mul_left_eq_zero, h2.mul_right_eq_zero]
 
 theorem kappa1_ne_zero (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) : kappa1 q ≠ 0 := by
-  rw [kappa1_eq q hq hq2]
-  have h2 : q ^ 2 - 1 ≠ 0 := sub_ne_zero_of_ne hq2
-  have hp : (0 : ℝ) < q ^ 8 + q ^ 6 + q ^ 4 + 1 := by positivity
-  have hp2 : (q ^ 2 + 1 : ℝ) ^ 2 ≠ 0 := by positivity
-  exact div_ne_zero (mul_ne_zero h2 hp.ne') hp2
+  obtain ⟨h2, h, h', -⟩ := hook_units_real hq2
+  rw [Ne, kappa1_eq_zero_iff q hq.isUnit h2 h h']
+  positivity
 
 /-- **Candidate A does not have the Kummer zero set.** Any level sequence `κ` whose level-1 term is
 the candidate-A defect `kappa1 q` fails `κ n = 0 ↔ n ∣ 6` already at `n = 1`, for every real

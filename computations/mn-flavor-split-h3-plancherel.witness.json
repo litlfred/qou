@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T07:11:49.838229+00:00",
-  "commitSha": "b57e4933f7e706aabdc83710ba04e277241af09b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:12:50.787719+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "h3_plancherel_scan_completed",
@@ -14,26 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 4,
   "computation": "mn-flavor-split-h3-plancherel",
   "scriptFile": "mn_flavor_split_h3_plancherel.py",
-  "scriptHash": "d0dbb853c83a",
-  "scriptCommitSha": "592fe76b52d8ec3f79c8f3fc50f4f93be1277551",
+  "scriptHash": "aa3ac15b0512",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -48,7 +49,7 @@
   },
   "data": {
     "best_candidate": "(d) (P_triv + P_sign) · h · [2]_q · ℏ_q²",
-    "best_ppm": "-1277.07388907",
+    "best_ppm": "-1277.18964067",
     "verdict": "NULL at H_3 — Plancherel-channel decomposition at H_3 does NOT find a tighter form than baseline X(q) = ℏ_q²·h·[2]_q. Combined with PR #1650's NULL at H_2: the Plancherel-channel template at H_n with classical weights does NOT close the m_n flavor-split residual. Likely requires q-deformed Plancherel or different categorical operator entirely."
   },
   "q0Anchor": "proton",

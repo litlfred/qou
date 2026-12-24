@@ -1,0 +1,118 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1324",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "decides": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "statement": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no instance) with a case-(c) block, not as a theorem.",
+  "topics": [
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep open, cite Jimbo bridge",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1299",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1299",
+      "quote": "Keep open, cite Jimbo bridge"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5BsyCEE6A57bUdC7x842vY"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14214",
+      "url": "https://github.com/litlfred/qou/pull/14214"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z4wf"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-apwi"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14214, beans `qou-z4wf`, `qou-apwi`, `prop:sm-colour-schur-weyl-commutant`"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1299"
+    }
+  ],
+  "summary": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1299",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14214",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

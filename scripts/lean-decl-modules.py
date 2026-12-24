@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Map each Lean declaration in the folio's own sources to the module that declares it.
 
-    python3 scripts/lean-decl-modules.py > decl-modules.json   # {"decls": {name: module}, "modules": [...]}
+    python3 scripts/lean-decl-modules.py > decl-modules.json   # {"decls": {name: module}, "modules": [...], "aliases": {name: target}}
 
 Reads every tracked library file of the three Lake packages
 (folio/<paper>/lean/**/*.lean, module = its path under the package) and every
@@ -11,6 +11,12 @@ declaration's full name is the enclosing `namespace` stack plus its own
 name. The parse is lexical: comments and strings are dropped, and `section`
 and `namespace` blocks are tracked by their `end`. It is for linking, so a
 name it cannot see is simply absent.
+
+An `alias A := B` declares `A` in the module that holds the alias, so it is
+listed under `decls` like any other declaration. Its target is recorded under
+`aliases` ({full alias name: full target name}), resolved the way Lean does:
+`B` relative to each enclosing namespace, innermost first, then from the root.
+A target the parse cannot find is left out of `aliases`.
 
 Used by scripts/lean-doc-links.ts: a block's lean.ref links to the module
 named here, so an index links to where the declaration is declared now even
@@ -35,6 +41,7 @@ DECL = re.compile(
 NS = re.compile(r"^\s*namespace\s+(\S+)")
 SEC = re.compile(r"^\s*(?:noncomputable\s+)?section\b(?:\s+(\S+))?")
 END = re.compile(r"^\s*end\b(?:\s+(\S+))?")
+ALIAS = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:protected\s+)?alias\s+([^\s:⟨]+)\s*:=\s*(\S+)")
 
 
 def strip(src: str) -> str:
@@ -64,7 +71,9 @@ def strip(src: str) -> str:
     return "".join(out)
 
 
-def decls(path: Path) -> list[str]:
+def decls(path: Path, aliases: list[tuple[str, list[str], str]] | None = None) -> list[str]:
+    """Full names declared in `path`. Each `alias A := B` is appended to
+    `aliases` as (full alias name, enclosing namespace parts, B as written)."""
     try:
         text = strip(path.read_text(encoding="utf-8", errors="replace"))
     except OSError:
@@ -86,12 +95,30 @@ def decls(path: Path) -> list[str]:
                 continue
             prefix = [p for _, parts in stack for p in parts]
             names.append(".".join(prefix + [name]))
+        elif m := ALIAS.match(line):
+            prefix = [p for _, parts in stack for p in parts]
+            full = ".".join(prefix + [m.group(1)])
+            names.append(full)
+            if aliases is not None:
+                aliases.append((full, prefix, m.group(2)))
     return names
+
+
+def resolve(target: str, prefix: list[str], known: dict[str, str]) -> str | None:
+    if target.startswith("_root_."):
+        target = target[len("_root_."):]
+        return target if target in known else None
+    for k in range(len(prefix), -1, -1):
+        name = ".".join(prefix[:k] + [target])
+        if name in known:
+            return name
+    return None
 
 
 def main() -> int:
     out: dict[str, str] = {}
     modules: set[str] = set()
+    pending: list[tuple[str, list[str], str]] = []
     files = subprocess.run(["git", "ls-files", "-z", "*.lean"], cwd=ROOT, capture_output=True, text=True).stdout.split("\0")
     for paper in PACKAGES:
         base = f"folio/{paper}/lean/"
@@ -100,16 +127,20 @@ def main() -> int:
                 continue
             mod = f[len(base):-len(".lean")].replace("/", ".")
             modules.add(mod)
-            for d in decls(ROOT / f):
+            for d in decls(ROOT / f, pending):
                 out.setdefault(d, mod)
     listing = subprocess.run([sys.executable, "scripts/gen-lean-blocks-shadow.py", "--list"], cwd=ROOT, capture_output=True, text=True).stdout
     for row in listing.splitlines():
         parts = row.split("\t")
         if len(parts) == 3:
             modules.add(parts[1])
-            for d in decls(ROOT / parts[2]):
+            for d in decls(ROOT / parts[2], pending):
                 out.setdefault(d, parts[1])
-    json.dump({"decls": out, "modules": sorted(modules)}, sys.stdout, sort_keys=True)
+    aliases = {}
+    for full, prefix, target in pending:
+        if (t := resolve(target, prefix, out)) is not None and t != full:
+            aliases[full] = t
+    json.dump({"decls": out, "modules": sorted(modules), "aliases": aliases}, sys.stdout, sort_keys=True)
     return 0
 
 

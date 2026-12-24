@@ -18,7 +18,11 @@
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-categorical-connection",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
-    "papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter"
+    "papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter",
+    "papers/quantum-observable-universe/blocks/lem-coaction-defect-composition",
+    "papers/quantum-observable-universe/blocks/prop-dq-square-varying-parameter",
+    "papers/quantum-observable-universe/blocks/prop-q-dirac-weitzenbock",
+    "papers/quantum-observable-universe/blocks/prop-connection-jet-of-coaction"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
   "cites": [

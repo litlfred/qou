@@ -258,48 +258,65 @@ theorem coord_tvec : ∀ (k : ℕ) (a b : Fin k → Fin n),
 
 /-! ## Faithfulness -/
 
+/-- **The orbit of a strictly decreasing word separates the `T_w`**: if `Σ_w c_w T_w` kills
+`tvec d`, then every `c_w` is zero. -/
+theorem coeff_eq_zero_of_action_tvec (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n)
+    (hd : StrictAnti d) (c : Perm (Fin (m + 1)) → R)
+    (hx : ((crossing (n := n) q qi h).heckeAction m
+      (∑ w, c w • stdElt (K := R) (q := q) (qi := qi) m w)).hom (tvec (m + 1) d) = 0) :
+    ∀ w, c w = 0 := by
+  let evalV : End (P R n (m + 1)) →ₗ[R] P R n (m + 1) :=
+    { toFun := fun f => f.hom (tvec (m + 1) d)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  have hv : evalV ((crossing (n := n) q qi h).heckeAction m
+      (∑ w, c w • stdElt (K := R) (q := q) (qi := qi) m w)) = 0 := hx
+  have hev : ∀ w, evalV ((crossing (n := n) q qi h).heckeAction m
+      (stdElt (K := R) (q := q) (qi := qi) m w)) = tvec (m + 1) (d ∘ ⇑w⁻¹) :=
+    fun w => stdElt_tvec q qi h d hd w
+  rw [map_sum, map_sum] at hv
+  simp only [map_smul, hev] at hv
+  intro w0
+  have := congrArg (coord (m + 1) (d ∘ ⇑w0⁻¹)) hv
+  rw [map_sum, map_zero] at this
+  simp only [map_smul, coord_tvec, smul_eq_mul, mul_ite, mul_one, mul_zero] at this
+  rw [Finset.sum_eq_single w0 (fun p _ hp => if_neg fun heq => hp ?_) (by simp)] at this
+  · simpa using this
+  · exact inv_injective (Equiv.ext fun x => congrFun (hd.injective.comp_left heq) x)
+
+/-- Every element of `H_{m+1}(q)` is a combination of the `T_w`. -/
+theorem exists_sum_stdElt {m : ℕ} (x : Hecke R q qi m) :
+    ∃ c : Perm (Fin (m + 1)) → R, ∑ w, c w • stdElt (K := R) (q := q) (qi := qi) m w = x := by
+  have hmem : x ∈ Submodule.span R (Set.range (cosetFam (K := R) (q := q) (qi := qi) m)) := by
+    rw [span_cosetFam_eq_top]
+    trivial
+  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun R).mp hmem
+  exact ⟨fun w => c ((permOfEquiv m).symm w),
+    (permOfEquiv m).symm.sum_comp fun p => c p • cosetFam (K := R) (q := q) (qi := qi) m p⟩
+
+/-- An element of `H_{m+1}(q)` that kills a strictly decreasing basis tensor is zero. -/
+theorem eq_zero_of_action_tvec (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n)
+    (hd : StrictAnti d) (x : Hecke R q qi m)
+    (hx : ((crossing (n := n) q qi h).heckeAction m x).hom (tvec (m + 1) d) = 0) : x = 0 := by
+  obtain ⟨c, rfl⟩ := exists_sum_stdElt q qi x
+  exact Finset.sum_eq_zero fun w _ => by
+    rw [coeff_eq_zero_of_action_tvec q qi h d hd c hx w, zero_smul]
+
+/-- The strictly decreasing word `j ↦ m - j`, for `m + 1 ≤ n`. -/
+def decWord {m : ℕ} (hm : m + 1 ≤ n) : Fin (m + 1) → Fin n := fun j => ⟨m - j, by omega⟩
+
+theorem strictAnti_decWord {m : ℕ} (hm : m + 1 ≤ n) : StrictAnti (decWord hm) := by
+  intro i j hij
+  simp only [decWord, Fin.lt_iff_val_lt_val] at hij ⊢
+  have := j.2
+  omega
+
 /-- **The `GL_n` Hecke action on `(R^n)^{⊗(m+1)}` is faithful for `m + 1 ≤ n`**, over any
 commutative ring with `q * qi = 1`. -/
 theorem heckeAction_injective (h : q * qi = 1) {m : ℕ} (hm : m + 1 ≤ n) :
     Function.Injective ((crossing (n := n) q qi h).heckeAction m) := by
   rw [injective_iff_map_eq_zero]
   intro x hx
-  set d : Fin (m + 1) → Fin n := fun j => ⟨m - j, by omega⟩ with hd_def
-  have hd : StrictAnti d := by
-    intro i j hij
-    simp only [hd_def, Fin.lt_iff_val_lt_val] at hij ⊢
-    have := j.2
-    omega
-  have hmem : x ∈ Submodule.span R (Set.range (cosetFam (K := R) (q := q) (qi := qi) m)) := by
-    rw [span_cosetFam_eq_top]
-    trivial
-  obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun R).mp hmem
-  have hfam : ∀ p, cosetFam (K := R) (q := q) (qi := qi) m p =
-      stdElt (K := R) (q := q) (qi := qi) m (permOf m p) := by
-    intro p
-    rw [stdElt]
-    exact congrArg _ ((permOfEquiv m).symm_apply_apply p).symm
-  let evalV : End (P R n (m + 1)) →ₗ[R] P R n (m + 1) :=
-    { toFun := fun f => f.hom (tvec (m + 1) d)
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl }
-  have hv := congrArg evalV hx
-  rw [map_sum, map_sum, map_zero] at hv
-  simp only [map_smul, hfam] at hv
-  have hev : ∀ p, evalV ((crossing (n := n) q qi h).heckeAction m
-      (stdElt (K := R) (q := q) (qi := qi) m (permOf m p))) = tvec (m + 1) (d ∘ ⇑(permOf m p)⁻¹) :=
-    fun p => stdElt_tvec q qi h d hd _
-  simp only [hev] at hv
-  have hc : ∀ p0, c p0 = 0 := by
-    intro p0
-    have := congrArg (coord (m + 1) (d ∘ ⇑(permOf m p0)⁻¹)) hv
-    rw [map_sum, map_zero] at this
-    simp only [map_smul, coord_tvec, smul_eq_mul, mul_ite, mul_one, mul_zero] at this
-    rw [Finset.sum_eq_single p0 (fun p _ hp => if_neg fun heq => hp ?_) (by simp)] at this
-    · simpa using this
-    · apply permOf_injective m
-      have h1 := hd.injective.comp_left heq
-      exact inv_injective (Equiv.ext fun x => congrFun h1 x)
-  simp [hc]
+  exact eq_zero_of_action_tvec q qi h _ (strictAnti_decWord hm) x (by rw [hx]; rfl)
 
 end QOU.OrientedSkein.GLn

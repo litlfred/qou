@@ -1,0 +1,11 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "szigeti2007jordan",
+  "type": "article",
+  "title": "The Jordan normal base in lattices and nilpotent endomorphisms of finitely generated semisimple modules",
+  "author": [
+    { "family": "Szigeti", "given": "Jenő" }
+  ],
+  "issued": { "date-parts": [[2007]] },
+  "URL": "https://arxiv.org/abs/math/0702443"
+}

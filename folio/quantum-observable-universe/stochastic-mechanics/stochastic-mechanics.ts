@@ -21,6 +21,8 @@ export default chapter({
       blocks: [
         "stochastic-mechanics-intro",
         "stochastic-mechanics-chapter-thread",
+        "gibbs-weight",
+        "vertex-factor",
       ],
     }),
     section({
@@ -69,6 +71,7 @@ export default chapter({
         "phi-q-aj-machinery-identification",
         "phi-q-aj-machinery-identification-details",
         "reverse-limit-q-to-infinity",
+        "jackson-depth-filtration",
         "graded-baer-star-Hq",
         "outro-stochastic-mechanics",
       ],

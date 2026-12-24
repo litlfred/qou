@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-torus-links-not-hyperbolic",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torus-links-not-hyperbolic",
+  "kind": "proof",
+  "title": "Proof of Torus links are not hyperbolic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic"
+  ],
+  "text": "torus-links-not-hyperbolic-proof.md",
+  "provenance": "authored"
+}

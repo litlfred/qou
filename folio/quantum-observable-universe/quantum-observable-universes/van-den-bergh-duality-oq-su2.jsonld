@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-van-den-bergh-duality-oq-su2",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:van-den-bergh-duality-oq-su2",
+  "kind": "theorem",
+  "title": "Van den Bergh duality for $\\mathcal{O}_q(\\mathrm{SU}(2))$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group",
+    "papers/quantum-observable-universe/blocks/thm-rigid-dualizing-oq-su2"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-van-den-bergh-duality-oq-su2"
+  ],
+  "cites": [
+    "references/brown-zhang-2008"
+  ],
+  "tags": [
+    "duality",
+    "quantum-group",
+    "hochschild",
+    "nakayama-automorphism"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.vanDenBergh_oqSU2",
+  "text": "van-den-bergh-duality-oq-su2.md",
+  "leanSource": "van-den-bergh-duality-oq-su2.lean",
+  "provenance": "authored"
+}

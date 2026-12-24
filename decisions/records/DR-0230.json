@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L435",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L435",
+      "ref": "docs/coordination/owner-rulings.md#L632",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L632",
       "quote": "ingest in KG fully then formalize in lean and as paper in folio/ fully as a v2 so to say. expect errata..."
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 435"
+      "note": "from owner-rulings.md line 632"
     }
   ],
   "summary": "The `leitner2005-formal-groups` folio is the 2005 thesis, rebuilt as a v2 with explicit errata; the arXiv preprint stays a separate reference",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L435",
+  "targetLabel": "docs/coordination/owner-rulings.md#L632",
   "tags": {
     "roles": [
       "adjudicator",

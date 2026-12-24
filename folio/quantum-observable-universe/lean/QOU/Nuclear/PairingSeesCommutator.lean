@@ -1,6 +1,13 @@
 /-
 # A bilinear pairing sees what every linear trace cannot
 
+**Scope (2026-12-22).** `epsNPq` below names the short-model value `h²/2 − h`
+of the earlier nucleon difference. The library constant
+`QOU.Interactions.QBetaEnergyScale.epsNPq` is now the counit of the full-twist
+difference, `(q²−1)P₁₂(q)/(4q⁷)`; the short-model library is in fsh-guts at
+`retired-blocks/delta-short-model-consumers-2026-12-22/`. The theorems in this
+file are unchanged and still hold for the value they state.
+
 `qou-xzrj`. The Q_β ansatz's functional `epsNPq` has a part — 7.67 % of it at
 the substrate anchor — that lies in the commutator subspace `[H,H]` of `H₃(q)`.
 Every Markov trace annihilates that part, so no trace, no augmentation and no

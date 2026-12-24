@@ -1,5 +1,7 @@
 # Audit: Q_β 1248 ppb — σ_theory vs σ_CAL decomposition (is it improvable by derivation?)
 
+> **Superseded figures (2026-12-19, bean `qou-h9rd`).** This is a dated record and its numbers are kept as written. On the live CODATA-2022 Q_β (owner ruling 2026-11-20) and the z_D base, the probe now reports σ_theory = 602242.2 ppb, σ_exp = 485.7 ppb and a 100× target of 4.857 ppb. Quote [`qbeta-habiro-residual.witness.json`](../../computations/probes/qbeta-habiro-residual.witness.json), not this page.
+
 **Date:** 2026-06-29
 **Branch / PR:** `claude/qbeta-habiro-residual-2026-06-29`
 **Probe:** [`computations/probes/qbeta_habiro_residual_probe.py`](../../computations/probes/qbeta_habiro_residual_probe.py)

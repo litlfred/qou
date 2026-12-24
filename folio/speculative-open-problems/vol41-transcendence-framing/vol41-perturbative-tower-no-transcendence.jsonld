@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "The loop expansion adds no transcendence beyond the leading complex volume",
   "uses": [
-    "papers/speculative-open-problems/blocks/rem-vol41-weight-two-requirements"
+    "papers/speculative-open-problems/blocks/rem-vol41-weight-two-requirements",
+    "papers/quantum-observable-universe/blocks/prop-two-bridge-one-loop-torsion"
   ],
   "cites": [
     "references/dimofte-garoufalidis-2013",

@@ -1,5 +1,7 @@
 import QOU.Transcendental.MassTheory.TotallyGeodesicFaces
+import QOU.Transcendental.MassTheory.TotallyGeodesicFaces.HemisphereIsTotallyGeodesic
 import QOU.Transcendental.MassTheory.HyperbolicGeodesicUniqueness
+import QOU.Transcendental.MassTheory.HyperbolicGeodesicUniqueness.HypMinimizerUniquePointwise
 
 /-!
 # `TotallyGeodesicUnconditional`, step 1 of 2: `verticalPlane_isTotallyGeodesic_uncond`

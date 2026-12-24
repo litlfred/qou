@@ -93,34 +93,34 @@ sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 from qou_substrate import constants as _c  # noqa: E402
 
 DPS = 50
-mp.mp.dps = DPS
 
-Q0 = mp.mpf(_c.Q_50_DIGIT_STR)
-M_E = mp.mpf(str(_c._E_MEV.value))
-TWO_Q = Q0 + 1/Q0
-HBAR = (Q0 - 1)/Q0
-H = Q0 - 1/Q0
-E0 = M_E/(Q0*(Q0 - 1))/(1 - HBAR**2)
-Z_D = Q0**3/(Q0**2 + 1)                       # convention D Markov parameter
-DELTA_F = (Q0 - 1)**2 * (1 - Q0**-4)/3        # _li_2_q_util.flavor_split_leading
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf(_c.Q_50_DIGIT_STR)
+    M_E = mp.mpf(str(_c._E_MEV.value))
+    TWO_Q = Q0 + 1/Q0
+    HBAR = (Q0 - 1)/Q0
+    H = Q0 - 1/Q0
+    E0 = M_E/(Q0*(Q0 - 1))/(1 - HBAR**2)
+    Z_D = Q0**3/(Q0**2 + 1)                       # convention D Markov parameter
+    DELTA_F = (Q0 - 1)**2 * (1 - Q0**-4)/3        # _li_2_q_util.flavor_split_leading
 
-#: the three canonical interface letters `(c, d)` meaning `c.sigma + d`,
-#: exactly as `atom_braid_word_3A` emits them.
-LETTERS = {
-    "pp": (mp.mpf(1), mp.mpf(0)),
-    "pn": (mp.mpf(1), -H*(mp.mpf(1)/2 - DELTA_F/4)),
-    "nn": (mp.mpf(1), -H),
-}
+    #: the three canonical interface letters `(c, d)` meaning `c.sigma + d`,
+    #: exactly as `atom_braid_word_3A` emits them.
+    LETTERS = {
+        "pp": (mp.mpf(1), mp.mpf(0)),
+        "pn": (mp.mpf(1), -H*(mp.mpf(1)/2 - DELTA_F/4)),
+        "nn": (mp.mpf(1), -H),
+    }
 
-#: SEMF targets (Rohlf 1994 / Krane 1988). TARGETS ONLY -- never searched on.
-A_V_TARGET = mp.mpf("15.75")
-A_A_TARGET = mp.mpf("23.7")
+    #: SEMF targets (Rohlf 1994 / Krane 1988). TARGETS ONLY -- never searched on.
+    A_V_TARGET = mp.mpf("15.75")
+    A_A_TARGET = mp.mpf("23.7")
 
-#: the recorded `b_pn` closed form of `qbeta_bond_cut_symmetry_shape_probe`.
-B_PN_RECORDED = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
-                  + Q0**2 - 2*Q0 + 1)/(12*Q0**5*(Q0**2 + 1)))
+    #: the recorded `b_pn` closed form of `qbeta_bond_cut_symmetry_shape_probe`.
+    B_PN_RECORDED = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
+                      + Q0**2 - 2*Q0 + 1)/(12*Q0**5*(Q0**2 + 1)))
 
-TOL = mp.mpf(10)**(-40)
+    TOL = mp.mpf(10)**(-40)
 MAX_M = 12
 K_DEGREES = (2, 12)                           # chain and close-packed
 
@@ -156,6 +156,11 @@ def energy_slope(bpp, bpn, bnn):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

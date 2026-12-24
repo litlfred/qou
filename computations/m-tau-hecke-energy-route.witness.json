@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-08T08:03:47.525985+00:00",
-  "commitSha": "7cfd7ffc53dc1d948bd547835942ed52cdc88a63",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-19T12:38:05.953481+00:00",
+  "commitSha": "727ee2499de13593061c3cb59ed1110fdeb262a2",
   "assertions": [
     {
       "name": "candidates_evaluated",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 4,
   "computation": "m-tau-hecke-energy-route",
   "scriptFile": "m_tau_hecke_energy_route.py",
-  "scriptHash": "c3bcd6ba9fb9",
-  "scriptCommitSha": "6fec1f0d2dc0a19feefbdac4b90234a51c39e430",
+  "scriptHash": "a349d9bf55f5",
+  "scriptCommitSha": "e3dd4ebafdc74372db4b898d87a7672c07fc637f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,10 +36,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/m_tau_hecke_energy_route.py"
+    ],
+    "reproduce": "python3 -u computations/m_tau_hecke_energy_route.py"
   },
   "description": "EXPLORATORY scoping of the muon-anchored Hecke-energy route to m_tau (bean qou-se9w), after the census route closed. Tests a CLOSED pre-declared list of candidates for the dimensionless factor F_tau = m_tau/m_mu = 16.8170, each built only from corpus-canonical objects (chi_(2,1), Seifert volumes, quantum integers, hbar_q). All residuals reported, matches and misses alike. NOT a fit and NOT wired: a near-match here is a candidate requiring independent structural derivation, not a result.",
   "contentBlock": "rem:m-tau-knot-prediction",
@@ -146,9 +157,9 @@
         "rationale": "character ratio with the CAL-2 exponent"
       }
     ],
-    "verdict": "No pre-declared candidate reaches 1% of the target; the best is (chi7/chi5)/hbar_q at 12.338416% . The muon-anchored Hecke route does NOT close m_tau with the corpus's existing factor vocabulary \u2014 an honest negative. Closing it requires a new structural ingredient (e.g. a genuine Markov trace of the tau braid in a higher-strand algebra, or the lepton-sector analogue of the nucleon's -6*m_e binding subtraction), not another combination of these factors."
+    "verdict": "No pre-declared candidate reaches 1% of the target; the best is (chi7/chi5)/hbar_q at 12.338416% . The muon-anchored Hecke route does NOT close m_tau with the corpus's existing factor vocabulary — an honest negative. Closing it requires a new structural ingredient (e.g. a genuine Markov trace of the tau braid in a higher-strand algebra, or the lepton-sector analogue of the nucleon's -6*m_e binding subtraction), not another combination of these factors."
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808076",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): data.target.q0). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key."
 }

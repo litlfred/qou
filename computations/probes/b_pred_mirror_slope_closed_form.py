@@ -94,7 +94,7 @@ MIRROR_PAIRS = [(2, 4), (3, 5), (4, 5), (4, 6), (5, 7)]
 
 # Measured b_pred from kappa-writhe-side-decomposition-probe.witness.json
 # (rounded to 4 decimals there).
-MEASURED = {6: 1.326, 8: 1.365, 9: 1.369, 10: 1.371, 12: 1.372}
+MEASURED = {6: "1.326", 8: "1.365", 9: "1.369", 10: "1.371", 12: "1.372"}  # decimal strings, not float64 (qou-rlqb)
 
 
 def nucleon_word(quarks):
@@ -133,7 +133,7 @@ def main() -> int:
         A = Z + N; dT = N - Z
         corr = mp.log((1 - eps(N, Z)) / (1 - eps(Z, N))) / (dT * lnq)
         bp = plateau + corr
-        dev = abs(bp - mp.mpf(str(MEASURED[A])))
+        dev = abs(bp - mp.mpf(MEASURED[A]))
         max_dev = max(max_dev, dev)
         min_dev = dev if min_dev is None else min(min_dev, dev)
         rows.append({"A": A, "pair": f"({Z},{N})<->({N},{Z})",
@@ -141,7 +141,7 @@ def main() -> int:
                      "eps_correction": fmt(corr),
                      "b_pred_measured": str(MEASURED[A]),
                      "abs_dev": fmt(dev)})
-        print(f"A={A:>2}: closed {float(bp):.5f}  measured {MEASURED[A]:.3f}"
+        print(f"A={A:>2}: closed {float(bp):.5f}  measured {MEASURED[A]}"
               f"  (ε-corr {float(corr):+.5f})")
 
     kappa_fw = -plateau / 4

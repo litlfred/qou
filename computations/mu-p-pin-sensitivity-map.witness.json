@@ -2,8 +2,8 @@
   "schema": "witness/v1",
   "witness": {
     "id": "mu-p-pin-sensitivity-map",
-    "scriptHash": "f7a82298ed75",
-    "scriptCommitSha": "8d91dbe8f0d55ef7067c94c93906f8296c4d910b",
+    "scriptHash": "a1c3fa5d05be",
+    "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
     "producer": "computations/mu_p_pin_sensitivity_map.py",
     "description": "Relative pin-sensitivity S(O)=dlogO/dlogq of the canonical mass chain. Localizes the 11.5 ppb μ–p tension in the absolute muon anchor ℏ_q²; F_Bor/W_λ/mass-ratios are pin-robust."
   },
@@ -29,7 +29,7 @@
         {
           "observable": "Vol(4_1) [const]",
           "value": "2.02988321281930725",
-          "S_dlogO_dlogq": "-2.289886364452372e-40",
+          "S_dlogO_dlogq": "0.0",
           "exact_S": "0.0"
         },
         {
@@ -124,7 +124,7 @@
         {
           "observable": "Vol(4_1) [const]",
           "value": "2.02988321281930725",
-          "S_dlogO_dlogq": "-2.289886364452372e-40",
+          "S_dlogO_dlogq": "0.0",
           "exact_S": "0.0"
         },
         {
@@ -202,12 +202,12 @@
       ]
     }
   },
-  "scriptHash": "f7a82298ed75",
-  "scriptCommitSha": "8d91dbe8f0d55ef7067c94c93906f8296c4d910b",
-  "commitSha": "e8fadaea289f291a2286cdf6248e5286078c978f",
+  "scriptFile": "mu_p_pin_sensitivity_map.py",
+  "scriptHash": "a1c3fa5d05be",
+  "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
   "engine": "python",
-  "computedAt": "2026-09-04T02:44:26.838395+00:00",
+  "computedAt": "2026-12-22T23:47:07.234723+00:00",
   "durationMs": 0,
-  "q0Anchor": "ambiguous",
-  "scriptFile": "mu_p_pin_sensitivity_map.py"
+  "q0Anchor": "ambiguous"
 }

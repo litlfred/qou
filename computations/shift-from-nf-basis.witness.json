@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-24T18:07:31.525741+00:00",
-  "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
+  "computedAt": "2026-12-24T16:08:10.976417+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "shift_proton_h3_finite",
@@ -36,26 +36,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 401,
   "computation": "shift-from-nf-basis",
   "scriptFile": "shift_from_nf_basis.py",
-  "scriptHash": "a8629a1293ef",
-  "scriptCommitSha": "4db77890a72ec5ffaddefafa437fc483b33bc5b8",
+  "scriptHash": "cf5666d7f4b5",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -107,5 +108,7 @@
   },
   "caveats": [
     "Predictions may differ from the standalone-empirical shifts (20 for proton, 16 for neutron) due to (a) different trace conventions (this script uses canonical Markov via TR_M_SYM, while the standalone witness uses Schur-Weyl-weighted trace) and (b) the embedded-vs-standalone H-context shift difference.  The empirical n-context shifts (18 for proton, 21 for neutron) in the atomic-braid embedding require Littlewood-Richardson branching analysis (see Sub-lemma 2.1 in docs/audits/2026-05-04-sub-lemma-2-1-categorical-proof.md)."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic normal-form basis shift computation in formal indeterminate q; no physical q0 pin"
 }

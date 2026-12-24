@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2065",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open and merge five more Lean proofs for the Foth–Leitner edition (ranks of κ and ℵ, Proposition 3.2, the factor in Proposition 4.2, Theorem 6.1)",
+  "decides": "Open and merge five more Lean proofs for the Foth–Leitner edition: the ranks of κ and ℵ at a rotation in any two rows (so Theorem 5.7 fails for every n ≥ 3), Proposition 3.2 for a finite free Lie algebra, the factor in Proposition 4.2, and Theorem 6.1 with its written proof",
+  "statement": "Open and merge five more Lean proofs for the Foth–Leitner edition: the ranks of κ and ℵ at a rotation in any two rows (so Theorem 5.7 fails for every n ≥ 3), Proposition 3.2 for a finite free Lie algebra, the factor in Proposition 4.2, and Theorem 6.1 with its written proof.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1807",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1807",
+      "quote": "Open it, merge when checks pass"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCAUDb5U1LqfqUks6tEYBK1"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-23",
+      "transition": "backfill",
+      "by": "agent:ledger-keeper",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1807"
+    }
+  ],
+  "summary": "Open and merge five more Lean proofs for the Foth–Leitner edition (ranks of κ and ℵ, Proposition 3.2, the factor in Proposition 4.2, Theorem 6.1)",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1807",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

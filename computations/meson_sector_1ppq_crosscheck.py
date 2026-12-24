@@ -133,7 +133,11 @@ def main():
     w.add_assertion("all_l1_pass", computed=1 if all_pass else 0,
                      expected=1, tolerance=0,
                      source="All 4 meson algebraic identities at 10⁻⁴⁰")
-    print(f"\n  Witness: {w.save()}")
+    _w_out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates meson-sector m_K/m_pi cross-check at canonical proton anchor q_parameter.Q_MP",
+    })
+    print(f"\n  Witness: {_w_out}")
 
 
 if __name__ == "__main__":

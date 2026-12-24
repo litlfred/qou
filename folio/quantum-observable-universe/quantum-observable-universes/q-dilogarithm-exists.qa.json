@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f5819b44f0e5",
+          "ts": "0a18112d46dd",
+          "lean": "8022d2b0b9a9",
+          "lean_statement": "32287b5e9e32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:22:09.231Z",
+        "reviewed_sha": "8e45676906a56e49a23de0a207da20679bb8e40f",
+        "evidence": "The statement is inhabitation of the structure QDilogarithm H over a carrier with a zero; Lean QOU.QDilogarithm.exists_of_addZeroClass proves Nonempty (QDilogarithm H) for [AddZeroClass H], with the identically zero evaluation as witness, as the text says. The only change is the remark on uniqueness: it now cites prop:five-term-not-rank-one (QOU.FiveTermNotRankOne.not_rank_one) and is not part of the claim. AddZeroClass also gives the addition, which the five-term relation in the structure needs.",
+        "notes": "Review by the author of the change, not an independent reader."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:22:09.231Z"
+}
