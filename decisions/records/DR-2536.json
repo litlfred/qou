@@ -2,14 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-2536",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Pull request for the Yekutieli–Zhang theorem",
-  "decides": "Pull request for the Yekutieli–Zhang theorem",
-  "statement": "The proof of the Yekutieli–Zhang theorem over every commutative ring, with the theorem that balanced dualizing complexes are rigid, is opened as one pull request and merged when checks pass.",
+  "kind": "change-set",
+  "title": "Merge the ten commutative-ring files next to scored predictions",
+  "decides": "Open and merge the ten files next to scored predictions?",
+  "statement": "Ten Lean files proved over a commutative ring, among them the collision saddle and the spin–orbit scale that are named beside scored rows, are merged when checks pass. The statements those rows rest on do not change.",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "lean"
+    "lean",
+    "base-ring"
   ],
   "participants": [
     {
@@ -19,43 +18,58 @@
       "role": "decider"
     },
     {
-      "id": "agent:ledger-keeper",
-      "name": "Ledger-keeping agent",
+      "id": "agent:strangler-debt-thread",
+      "name": "Track strangler debt and simplify proofs thread agent",
       "kind": "agent",
-      "role": "triager"
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when green",
+      "chosen": true
+    },
+    {
+      "label": "Open it, don't merge yet",
+      "chosen": false
+    },
+    {
+      "label": "Leave them over a field",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
-      "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2005",
-      "quote": "Open it, merge when checks pass"
-    },
-    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEPsysWKx91Bb3anQizPab4"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9k4WmSniRr5JEZYEhYbJZn"
     }
   ],
-  "decidedAt": "2026-12-24",
-  "raisedAt": "2026-12-24",
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#18078",
+      "url": "https://github.com/litlfred/qou/issues/18078"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
   "history": [
     {
-      "at": "2026-12-24",
+      "at": "2026-12-23",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Pull request for the Yekutieli–Zhang theorem",
-  "createdAt": "2026-12-24",
-  "priority": "high",
+  "summary": "Merge the ten commutative-ring files next to scored predictions",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2005",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "reviewer"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -69,8 +83,8 @@
       },
       {
         "provider": "agent",
-        "id": "ledger-keeper",
-        "displayName": "Ledger-keeping agent"
+        "id": "strangler-debt-thread",
+        "displayName": "Track strangler debt and simplify proofs thread agent"
       }
     ],
     "references": [],
