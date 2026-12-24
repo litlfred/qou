@@ -1,9 +1,4 @@
-import Mathlib.Topology.PartitionOfUnity
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import QOU.Transcendental.MathlibExt.CompactSurface.IntegralOperator.PairingSub
 
 /-!
 # `1 + A` for an integral operator `A` with a continuous kernel
@@ -14,77 +9,14 @@ used.
 
 Archimedean step: T3 finite_codim
 -/
+
 set_option autoImplicit false
 open Set Filter Topology MeasureTheory
+
 namespace IntegralOperator
-
-section algebra
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
-
-/-- If `A` differs from an operator of finite rank by one of norm less than 1, the range of `1 + A`
-has finite codimension. -/
-theorem finite_quotient (A F : E →L[ℂ] E) (hF : FiniteDimensional ℂ (LinearMap.range F))
-    (h : ‖F - A‖ < 1) :
-    FiniteDimensional ℂ (E ⧸ LinearMap.range ((1 : E →L[ℂ] E) + A)) := by
-  obtain ⟨S, hS⟩ : IsUnit (1 - (F - A)) := isUnit_one_sub_of_norm_lt_one h
-  let W : Submodule ℂ E := LinearMap.ker F
-  haveI : Module.Finite ℂ (LinearMap.range (F : E →ₗ[ℂ] E)) := hF
-  haveI : FiniteDimensional ℂ (E ⧸ W) :=
-    Module.Finite.equiv (F : E →ₗ[ℂ] E).quotKerEquivRange.symm
-  let T : E →ₗ[ℂ] E := ((S : E →L[ℂ] E) : E →ₗ[ℂ] E)
-  have hT : Function.Surjective T := fun y => ⟨(↑S⁻¹ : E →L[ℂ] E) y, by
-    change ((S : E →L[ℂ] E) * (↑S⁻¹ : E →L[ℂ] E)) y = y
-    rw [Units.mul_inv]; rfl⟩
-  let R := LinearMap.range ((1 : E →L[ℂ] E) + A)
-  have hW : W ≤ (R.comap T) := fun x hx => by
-    refine ⟨x, ?_⟩
-    have hx' : F x = 0 := hx
-    change _ = (S : E →L[ℂ] E) x
-    rw [hS]
-    simp [hx']
-  exact Module.Finite.of_surjective (W.mapQ R T hW) fun y => by
-    obtain ⟨y, rfl⟩ := R.mkQ_surjective y
-    obtain ⟨x, rfl⟩ := hT y
-    exact ⟨W.mkQ x, rfl⟩
-
-end algebra
 
 variable {K : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K] [MeasurableSpace K]
   [BorelSpace K] (μ : Measure K) [IsFiniteMeasure μ]
-
-theorem integrable_mul (f g : C(K, ℂ)) : MeasureTheory.Integrable (fun y => f y * g y) μ :=
-  (f * g).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-
-/-- Integration against `f`. -/
-noncomputable def pairing (f : C(K, ℂ)) : C(K, ℂ) →L[ℂ] ℂ :=
-  LinearMap.mkContinuous
-    { toFun := fun g => ∫ y, f y * g y ∂μ
-      map_add' := fun g h => by
-        simp only [ContinuousMap.add_apply, mul_add]
-        exact integral_add (integrable_mul μ f g) (integrable_mul μ f h)
-      map_smul' := fun c g => by
-        simp only [ContinuousMap.smul_apply, smul_eq_mul, RingHom.id_apply]
-        rw [← integral_const_mul]; congr 1; ext y; ring } (‖f‖ * μ.real univ) fun g => by
-    refine (norm_integral_le_of_norm_le_const (C := ‖f‖ * ‖g‖)
-        (Eventually.of_forall fun y => ?_)).trans
-      (le_of_eq (by ring))
-    rw [norm_mul]
-    exact mul_le_mul (f.norm_coe_le_norm y) (g.norm_coe_le_norm y) (norm_nonneg _) (norm_nonneg _)
-
-theorem pairing_apply (f g : C(K, ℂ)) : pairing μ f g = ∫ y, f y * g y ∂μ := rfl
-
-theorem norm_pairing_le (f g : C(K, ℂ)) : ‖pairing μ f g‖ ≤ ‖f‖ * μ.real univ * ‖g‖ :=
-  by
-    rw [pairing_apply]
-    refine (norm_integral_le_of_norm_le_const (C := ‖f‖ * ‖g‖)
-        (Eventually.of_forall fun y => ?_)).trans
-      (le_of_eq (by ring))
-    rw [norm_mul]
-    exact mul_le_mul (f.norm_coe_le_norm y) (g.norm_coe_le_norm y) (norm_nonneg _) (norm_nonneg _)
-
-theorem pairing_sub (f f' g : C(K, ℂ)) : pairing μ (f - f') g = pairing μ f g - pairing μ f' g := by
-  simp only [pairing_apply, ContinuousMap.sub_apply, sub_mul]
-  exact integral_sub (integrable_mul μ f g) (integrable_mul μ f' g)
 
 /-- **An integral operator with continuous kernel.** `1 + A` has a range of finite codimension. -/
 theorem finite_codim (Φ : C(K, C(K, ℂ))) :

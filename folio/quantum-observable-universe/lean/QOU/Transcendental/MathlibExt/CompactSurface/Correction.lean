@@ -1,5 +1,4 @@
-import QOU.Transcendental.MathlibExt.CompactSurface.CauchyTransform
-import QOU.Transcendental.MathlibExt.CompactSurface.DiscCover
+import QOU.Transcendental.MathlibExt.CompactSurface.Correction.ErrorContDiffAt
 
 /-!
 # Solving `∂̄ u = Ω` up to an integral operator
@@ -13,9 +12,7 @@ Archimedean step: T3 exists_dbar
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
-
 universe u
-
 open Set Filter Topology Metric Dolbeault
 open scoped Manifold ContDiff
 
@@ -23,151 +20,15 @@ namespace CompactSurface
 
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X] {ι : Type*} [Fintype ι]
 
-/-- The product rule for `∂̄`. -/
-theorem dzbar_mul {f g : ℂ → ℂ} {z : ℂ} (hf : DifferentiableAt ℝ f z)
-    (hg : DifferentiableAt ℝ g z) :
-    dzbar (fun w => f w * g w) z = dzbar f z * g z + f z * dzbar g z := by
-  simp only [dzbar, fderiv_fun_mul hf hg, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.smul_apply, smul_eq_mul]
-  ring
-
-theorem dzbar_congr {f g : ℂ → ℂ} {z : ℂ} (h : f =ᶠ[𝓝 z] g) : dzbar f z = dzbar g z := by
-  rw [dzbar, dzbar, h.fderiv_eq]
-
-theorem dzbar_contDiffAt {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ 2 f z) :
-    ContDiffAt ℝ 1 (dzbar f) z := by
-  have h : ContDiffAt ℝ 1 (fderiv ℝ f) z := hf.fderiv_right (by norm_num)
-  have h1 : ∀ v : ℂ, ContDiffAt ℝ 1 (fun w => fderiv ℝ f w v) z := fun v =>
-    h.clm_apply contDiffAt_const
-  exact ((h1 1).add (contDiffAt_const.mul (h1 Complex.I))).div_const 2
-
-/-- A smooth cutoff function on the plane. -/
-theorem exists_cutoff {r R : ℝ} (hr : 0 < r) (hR : r < R) : ∃ χ : ℂ → ℝ, ContDiff ℝ 2 χ ∧
-    (∀ w, ‖w‖ ≤ r → χ w = 1) ∧ (∀ w, R < ‖w‖ → χ w = 0) ∧ ∀ w, 0 ≤ χ w := by
-  let f : ContDiffBump (0 : ℂ) := ⟨r, R, hr, hR⟩
-  refine ⟨f, f.contDiff, fun w hw => f.one_of_mem_closedBall (mem_closedBall_zero_iff.2 hw),
-    fun w hw => f.zero_of_le_dist ?_, fun w => f.nonneg⟩
-  rw [dist_zero_right]; exact hw.le
-
-/-- The derivatives `∂̄v` in two coordinates. -/
-theorem dzbar_transition {e e' : OpenPartialHomeomorph X ℂ} (h : e.MDifferentiable 𝓘(ℂ) 𝓘(ℂ))
-    (h' : e'.MDifferentiable 𝓘(ℂ) 𝓘(ℂ)) {w : ℂ} (hw : w ∈ e.target) (hx : e.symm w ∈ e'.source)
-    {v : X → ℂ} (hv : DifferentiableAt ℝ (fun z => v (e'.symm z)) (e' (e.symm w))) :
-    dzbar (fun w => v (e.symm w)) w = dzbar (fun z => v (e'.symm z)) (e' (e.symm w)) *
-      (starRingEnd ℂ) (deriv (fun w => e' (e.symm w)) w) := by
-  rw [← dzbar_comp_holo hv (transition h h' hw hx).hasDerivAt]
-  refine dzbar_congr ?_
-  filter_upwards [transition_eventually hw hx] with y hy
-  rw [e'.left_inv hy.2]
-
 namespace DiscCover
 
 variable (C : DiscCover X ι)
-
-theorem mem_target (i : ι) {w : ℂ} (hw : ‖w‖ ≤ 4) : w ∈ (C.e i).target :=
-  C.ball i (mem_closedBall_zero_iff.2 hw)
-
-/-- A partition of unity in the discs of radius `3/4`. -/
-theorem exists_partition : ∃ ψ : ι → ℂ → ℂ, (∀ i, ContDiff ℝ 2 (ψ i)) ∧
-    (∀ i w, 3 / 4 < ‖w‖ → ψ i w = 0) ∧ ∀ x, ∑ i, ext (C.e i) (ψ i) x = 1 := by
-  obtain ⟨β, hβ, h1, h0, hn⟩ := exists_cutoff (r := 1 / 2) (R := 3 / 4) (by norm_num) (by norm_num)
-  let b : ℂ → ℂ := fun w => (β w : ℂ)
-  have hb : ContDiff ℝ 2 b := Complex.ofRealCLM.contDiff.comp hβ
-  have hb0 : ∀ w, 3 / 4 < ‖w‖ → b w = 0 := fun w hw => by simp only [b, h0 w hw]; simp
-  let S : X → ℂ := fun x => ∑ i, ext (C.e i) b x
-  have hS : ∀ x, S x ≠ 0 := fun x => by
-    have e : S x = ((∑ i, (C.e i).source.indicator (fun x => β (C.e i x)) x : ℝ) : ℂ) := by
-      simp only [S, ext, Complex.ofReal_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      by_cases hx : x ∈ (C.e i).source
-      · rw [indicator_of_mem hx, indicator_of_mem hx]
-      · rw [indicator_of_notMem hx, indicator_of_notMem hx, Complex.ofReal_zero]
-    rw [e, Complex.ofReal_ne_zero]
-    refine ne_of_gt (Finset.sum_pos' (fun i _ => indicator_nonneg (fun _ _ => hn _) _) ?_)
-    obtain ⟨i, hi, hx⟩ := C.cover x
-    exact ⟨i, Finset.mem_univ i, by rw [indicator_of_mem hi, h1 _ hx.le]; norm_num⟩
-  refine ⟨fun i w => b w / S ((C.e i).symm w), fun i => ?_, fun i w hw => ?_, fun x => ?_⟩
-  · refine contDiff_iff_contDiffAt.2 fun w => ?_
-    rcases le_or_gt ‖w‖ 1 with hw | hw
-    · have hwt := C.mem_target i (hw.trans (by norm_num))
-      have h2 : ContDiffAt ℝ 2 (fun w => S ((C.e i).symm w)) w := by
-        refine ContDiffAt.sum fun j _ => ?_
-        exact ext_contDiffAt (C.md i) (C.md j) (C.ball j) hb (by norm_num) hb0 hwt
-      have h3 := hb.contDiffAt.mul (h2.inv (hS _))
-      exact h3.congr_of_eventuallyEq (Eventually.of_forall fun v => div_eq_mul_inv _ _)
-    · refine (contDiffAt_const (c := (0 : ℂ))).congr_of_eventuallyEq ?_
-      filter_upwards [(isOpen_lt continuous_const continuous_norm).eventually_mem hw] with v hv
-      rw [hb0 v ((by norm_num : (3 / 4 : ℝ) < 1).trans hv), zero_div]
-  · simp only [hb0 w hw, zero_div]
-  · have e : ∀ i, ext (C.e i) (fun w => b w / S ((C.e i).symm w)) x = ext (C.e i) b x / S x :=
-      fun i => by
-        by_cases hx : x ∈ (C.e i).source
-        · rw [ext_of_mem hx, ext_of_mem hx, (C.e i).left_inv hx]
-        · rw [ext_of_notMem hx, ext_of_notMem hx, zero_div]
-    rw [Finset.sum_congr rfl fun i _ => e i, ← Finset.sum_div]
-    exact div_self (hS x)
-
-/-- A `(0,1)`-form, given by its coefficients in the unit discs. -/
-def Compat (Ω : ι → ℂ → ℂ) : Prop :=
-  ∀ i j w, ‖w‖ < 1 → (C.e i).symm w ∈ (C.e j).source → ‖C.e j ((C.e i).symm w)‖ < 1 →
-    Ω i w = Ω j (C.e j ((C.e i).symm w)) *
-      (starRingEnd ℂ) (deriv (fun w => C.e j ((C.e i).symm w)) w)
-
-/-- The coefficients of `∂̄χ`, for the cutoff function `χ` in the disc `l`. -/
-noncomputable def θ (χ : ℂ → ℂ) (i l : ι) (w : ℂ) : ℂ :=
-  dzbar (fun w => ext (C.e l) χ ((C.e i).symm w)) w
 
 section cutoff
 
 variable {χ : ℂ → ℂ} (hχ : ContDiff ℝ 2 χ) (h1 : ∀ w, ‖w‖ ≤ 2 → χ w = 1)
   (h0 : ∀ w, 3 < ‖w‖ → χ w = 0)
 include hχ h1 h0
-
-theorem θ_contDiffAt (i l : ι) {w : ℂ} (hw : w ∈ (C.e i).target) :
-    ContDiffAt ℝ 1 (dzbar fun w => ext (C.e l) χ ((C.e i).symm w)) w :=
-  dzbar_contDiffAt (ext_contDiffAt (C.md i) (C.md l) (C.ball l) hχ (by norm_num) h0 hw)
-
-theorem θ_eventually_zero (i l : ι) {w : ℂ} (hw : w ∈ (C.e i).target)
-    (hx : (C.e i).symm w ∈ (C.e l).source → ‖C.e l ((C.e i).symm w)‖ < 2) :
-    ∀ᶠ v in 𝓝 w, C.θ χ i l v = 0 := by
-  have key : ∃ c : ℂ, ∀ᶠ v in 𝓝 w, ext (C.e l) χ ((C.e i).symm v) = c := by
-    by_cases hs : (C.e i).symm w ∈ (C.e l).source
-    · refine ⟨1, ?_⟩
-      have h2 := ((transition (C.md i) (C.md l) hw hs).continuousAt.norm).eventually
-        (gt_mem_nhds (hx hs))
-      filter_upwards [h2, transition_eventually hw hs] with v hv hv'
-      rw [ext_of_mem hv'.2, h1 _ hv.le]
-    · refine ⟨0, ?_⟩
-      have h2 := ext_eventually (C.ball l) (r := 3) (by norm_num) (x := (C.e i).symm w)
-        fun h => absurd h hs
-      filter_upwards [((C.e i).continuousAt_symm hw).eventually h2] with v hv
-      by_cases hv' : (C.e i).symm v ∈ (C.e l).source
-      · rw [ext_of_mem hv', h0 _ (hv hv')]
-      · exact ext_of_notMem hv'
-  obtain ⟨c, hc⟩ := key
-  filter_upwards [hc.eventually_nhds] with v hv
-  rw [θ, dzbar_congr (g := fun _ => c) hv, dzbar_const]
-
-/-- The error term: smooth, although `g` is only continuous. -/
-theorem error_contDiffAt {g : ℂ → ℂ} (hg : ContinuousOn g (closedBall 0 1))
-    (hg0 : ∀ w, 1 < ‖w‖ → g w = 0) (i l : ι) {w : ℂ} (hw : w ∈ (C.e i).target) :
-    ContDiffAt ℝ 1 (fun w => C.θ χ i l w * cauchy g (C.e l ((C.e i).symm w))) w := by
-  by_cases hx : (C.e i).symm w ∈ (C.e l).source → ‖C.e l ((C.e i).symm w)‖ < 2
-  · refine (contDiffAt_const (c := (0 : ℂ))).congr_of_eventuallyEq ?_
-    filter_upwards [C.θ_eventually_zero hχ h1 h0 i l hw hx] with v hv
-    rw [hv, zero_mul]
-  · push_neg at hx
-    obtain ⟨hs, h2⟩ := hx
-    refine (C.θ_contDiffAt hχ h1 h0 i l hw).mul ?_
-    have h3 : AnalyticAt ℂ (cauchy g) (C.e l ((C.e i).symm w)) := by
-      rw [Complex.analyticAt_iff_eventually_differentiableAt]
-      filter_upwards [(isOpen_lt continuous_const continuous_norm).eventually_mem
-        (show (1 : ℝ) < ‖C.e l ((C.e i).symm w)‖ by linarith)] with v hv
-      exact cauchy_differentiableAt hg hg0 hv
-    exact ContDiffAt.comp (g := cauchy g) (f := fun w => C.e l ((C.e i).symm w)) w
-      ((h3.contDiffAt (n := 1)).restrict_scalars ℝ)
-      ((transition_contDiffAt (C.md i) (C.md l) hw hs).of_le
-          (show (1 : WithTop ℕ∞) ≤ 2 by norm_num))
 
 /-- **Correction of the local solutions.** If `g` solves the integral equation, the Cauchy
 transforms of the `g i` glue to a function `u` with `∂̄u = Ω`. -/
