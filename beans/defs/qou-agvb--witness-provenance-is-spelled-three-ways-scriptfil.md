@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-22T23:10:33Z
+updated_at: 2026-12-24T00:50:23Z
 parent: qou-5vkl
 ---
 
@@ -208,3 +208,6 @@ Causes of all 51 "Moved values", plus the leftovers from qou-vn63 and phase-b-lr
 No committed value has been changed. The owner card on how to refresh them is pending.
 
 2026-12-22: PR #17570 merged: 133 witnesses gained scriptFile and three scripts read the H3/H4 Lean files from their new folder. PR #17625 merged: the compound-shift part is retired. Open: the witnesses listed above and the owner card on the 51 moved values (other thread).
+
+## 2026-12-24 no owner question left on the 51 moved values (thread "Clear stalled milestone items, part 1")
+Measured on main 6dec31ca1a8. The owner already answered: card tap 2026-12-22 22:07:01Z, "Refresh, work items for bugs" (docs/coordination/owner-rulings.md). PR #17734 merged 2026-12-22 23:18Z refreshed 45 of them, with the six flipped preregistered verdicts recorded. The bug items qou-mece, qou-ca27, qou-rpl3 and qou-pa02 are completed; only qou-b56c (bpp-a-dependence-bound, retire or re-baseline) is open and has its own question. The 17 files held on 2026-12-19 all carry scriptFile on main. Left over: ElectronCountRigidity.lean lines 36-37 still quote the old 806421x and 6.0000012400 in the docstring, and the scriptFile spelling work of 2026-12-22.

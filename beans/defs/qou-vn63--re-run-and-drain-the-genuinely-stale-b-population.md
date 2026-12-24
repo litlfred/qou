@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-22T20:04:28Z
+updated_at: 2026-12-24T00:50:23Z
 parent: qou-5vkl
 ---
 
@@ -52,3 +52,6 @@ Not re-run: sublemma-2-1-deuteron-branching (no producer writes that file name; 
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
 
 2026-12-22 (thread "Clear stalled milestone items, part 1"): re-measured. What remains is only witnesses whose values move on a re-run, which need the owner's acceptance, the same class as the list on qou-agvb. That list is being diagnosed by thread "Update the shape-of-a-drum work for the vacuum ring"; these belong on the same card.
+
+## 2026-12-24 no owner question left (thread "Clear stalled milestone items, part 1")
+The ruling of 2026-12-22 22:07:01Z ("Refresh, work items for bugs") covers moves that trace to an owner ruling, a constants update or run noise; PR #17734 applied it. A further moved value needs its cause traced, not a new card, unless the cause is none of these.
