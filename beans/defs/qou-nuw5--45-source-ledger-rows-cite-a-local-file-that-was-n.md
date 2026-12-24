@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T16:00:20Z
-updated_at: 2026-12-24T00:35:00Z
+updated_at: 2026-12-24T00:50:00Z
 parent: qou-5vkl
 ---
 
@@ -30,3 +30,5 @@ PR #17310 merged: the 36 arXiv rows are re-pointed. Left: the 4 non-arXiv and 13
 
 ## 2026-12-24: claimed
 Claimed by thread "Drain the exposition backlog lane": the 17 rows left after PR #17310.
+
+All 17 files found, and two more for `fixed` and `partial` rows: five on the unmerged intake branch, fourteen in qou-private. Rows re-pointed on branch `claude/source-ledger-last-rows` (PR closes issue #17308). Close this item when it merges.

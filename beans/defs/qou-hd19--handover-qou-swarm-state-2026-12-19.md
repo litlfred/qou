@@ -2,7 +2,7 @@
 # qou-hd19
 $schema: bean/1.0.0
 title: '2026-12-19 swarm handover: per-thread status of the Dec 18 sibling wave (SM conditionals, three-volume reorg, base-ring and Module.End ports)'
-status: in-progress
+status: todo
 type: task
 parent: qou-swrm
 priority: high
@@ -10,7 +10,7 @@ tags:
     - handover
     - swarm
 created_at: 2026-12-19T01:55:00Z
-updated_at: 2026-12-24T00:35:00Z
+updated_at: 2026-12-24T00:50:00Z
 related: [qou-h0v1, qou-hd05, qou-cohd]
 ---
 
@@ -357,3 +357,34 @@ Hyperbolic library status for the handover: P1–P5 merged (#14506, #14569, #145
 
 ## 2026-12-24: claimed
 Claimed by thread "Drain the exposition backlog lane": each PR and open item below is checked against main.
+
+## 4. Check against main, 2026-12-24 (this section replaces section 3 as the current state)
+
+117 pull requests are named in section 3. **111 are merged, 6 are still open** (GitHub state read 2026-12-24T00:40Z). Claim released; what is left is the list below.
+
+**Open pull requests** (no activity since 2026-12-19, except the last one):
+
+| PR | State | What is missing from main |
+|---|---|---|
+| #15622 Yukawa form factor, Lean proofs of items 1-4 | no conflict | the proofs as lemmas |
+| #15736 electroweak vev, `EwLoopClosedThroughEps` and the D^1/D^4 labels | conflicts with main | `EwLoopClosedThroughEps.lean`; main mentions the name only in two audits |
+| #15614 atomicity T6 and conductor 7 modular data | conflicts with main | `AtomicityTangentForm.lean`, `ConductorSevenModular.lean` (main cites the second one) |
+| #14123 Pieri photon shift | conflicts with main | `PhotonWiringClasses.lean` |
+| #14220 presheaf restriction from Haag duality | conflicts with main | `HaagDualityModels.lean`, `HaagDualityRestriction.lean` |
+| #9400 Lean 4.35 upgrade (draft, last touched 2026-11-25) | conflicts with main | to be closed when the redo opens |
+
+**Unmerged branches:**
+- `claude/lean-v4-35-verso-2026-12-11` (858e9ee371, 148 commits, last 2026-12-19): the redo of #9400. No PR; main is still on Lean 4.24.0.
+- `claude/assoc-u4-seven` (f6ce507dda): degree-6 hexagon and inversion. Superseded: the library has the associator at every level since #18138 (bean qou-rat8). The degree-8 pentagon work of the same section is superseded too.
+- `claude/confinement-screening-triality-s6-2026-12-19`: duplicates #15670, which is merged. Kept; deleting it needs the owner.
+- `claude/vol3-derivations-to-vol2` was never pushed, and its patches are not in this project's files. The move of 50 derivation blocks to Vol II would have to be redone, after an owner answer to the questions in its section.
+
+**Finished since:** #15744 (sign-twisted loop), #15801 (Foth-Leitner Theorem 5.7 erratum), beans qou-cfkj, qou-hprp, qou-jmwy.
+
+**Carried by their own beans:** qou-skf0 (proof sketches), qou-ijqk (colour as a Deligne factor, a conjecture), qou-nm1o (two-loop Lambert W), qou-f2xg (confinement), qou-4tee, qou-8are, qou-n24q (Higgs, lepton number, hypercharge), qou-w3eg (hyperbolic volume).
+
+**Owner cards named in section 3:** none of the ten open ones is recorded in `docs/coordination/owner-rulings.md`, so treat them as unanswered and ask again only if the work is taken up. The one on the Majorana scale was followed by a ruling on 2026-12-19 (bean qou-mrsc).
+
+**Not checked:** the threads that never filled in a section named no pull request, so there is nothing to compare for them.
+
+**Done when:** the six pull requests are merged or closed, and the Lean 4.35 branch has a pull request or its own bean.
