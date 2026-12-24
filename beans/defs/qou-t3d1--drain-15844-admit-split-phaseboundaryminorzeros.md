@@ -1,13 +1,13 @@
 ---
 # qou-t3d1
 title: 'Drain the 15844 admit: split PhaseBoundaryMinorZeros (matrix-use 2, per-theorem 3)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - strangler-admit
 created_at: 2026-12-19T15:00:00Z
-updated_at: 2026-12-24T07:33:23Z
+updated_at: 2026-12-24T07:48:31Z
 parent: qou-t3cf
 ---
 
@@ -33,3 +33,8 @@ Drain, once the other PRs have landed:
 
 ## 2026-12-24 07:40Z claimed
 Claimed by 'Build knot-theory Lean layer' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
+
+
+
+## 2026-12-24 07:49Z claim released
+'Build knot-theory Lean layer' can't open a workspace because the account is at its session limit. The bean is free again.
