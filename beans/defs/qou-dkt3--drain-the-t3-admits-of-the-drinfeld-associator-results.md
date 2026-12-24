@@ -1,15 +1,14 @@
 ---
 # qou-dkt3
-$schema: bean/1.0.0
-title: 'Drain the pre-transcription admits of the Drinfeld associator results'
-status: todo
+title: Drain the pre-transcription admits of the Drinfeld associator results
+status: in-progress
 type: task
 priority: normal
 tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T05:30:00Z
-updated_at: 2026-12-23T05:30:00Z
+updated_at: 2026-12-24T03:25:01Z
 parent: qou-stm0
 ---
 
@@ -34,3 +33,8 @@ Routes, to be tried in this order:
 **2026-12-23, PR #18138 (issue #18137).** The 18 files that this bean drains are admitted in it (owner card tap 2026-12-23 07:22:39Z, DR-2236). Not yet on main: it merges after the Kohno B, C, D branch `claude/kohno-bcd-7rv0kw`. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
 
 **2026-12-23, PR #18138 merged** (12:19Z, merge commit `5844ef16e2`). On main now, so the 18 admits are in the baseline and this drain can start. Session: https://claude.ai/code/session_01Qmmkt5a1xDRYx8MVsKzHEq
+
+
+
+## 2026-12-24 03:25Z claimed
+Claimed by 'Derive electric charge from braid writhe'. PRs go in batches.
