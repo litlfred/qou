@@ -1013,8 +1013,6 @@ structure Model.Invariant (M : Model R ι) (θ : Rˣ) : Prop where
   r3 : ∀ a₀ a₂ b₀ b₂ c₀ c₂ : ι,
     ∑ i, ∑ j, ∑ k, M.X true b₀ j a₀ i * M.X true c₀ k i a₂ * M.X true k c₂ j b₂ =
     ∑ i, ∑ j, ∑ k, M.X true c₀ k b₀ j * M.X true k c₂ a₀ i * M.X true j b₂ i a₂
-  slide : ∀ (s : Bool) (t : ℤ) (a b c d : ι), ((M.K a ^ t * M.K c ^ t : Rˣ) : R) * M.X s a b c d =
-    M.X s a b c d * ((M.K b ^ t * M.K d ^ t : Rˣ) : R)
 
 /-- **The writhe-normalised value** of a bundled code. -/
 noncomputable def normValue (M : Model R ι) (θ : Rˣ) (D : Bundled.{u}) : R :=
@@ -1058,11 +1056,6 @@ theorem normValue_eq_of_move (hM : M.Invariant θ) {D D' : Bundled.{u}} (h : Mov
     rw [value_r3 M R₀ a₀ a₁ a₂ b₀ b₁ b₂ c₀ c₁ c₂ hint hab hac hbc hbd hM.r3, writhe_add,
       writhe_add]
     rfl
-  | slide R₀ uin uout oin oout e f s t he hf hef hbd =>
-    simp only [normValue]
-    rw [value_slide M R₀ uin uout oin oout e f s t he hf hef hbd (hM.slide s t), writhe_add,
-      writhe_add, writhe_add, writhe_add]
-    rfl
 
 /-- **Invariance.** For a model satisfying the local identities, the writhe-normalised value is an
 invariant of Reidemeister equivalence. -/
@@ -1099,7 +1092,6 @@ theorem idModel_invariant (R : Type*) [CommRing R] (b : ι) : (idModel R b).Inva
     simp only [idModel, ite_and, mul_ite, mul_one, mul_zero]
     simp [Finset.sum_ite_eq, eq_comm]
     split_ifs <;> simp_all
-  slide s t a b c d := by simp [idModel]
 
 end Invariance
 

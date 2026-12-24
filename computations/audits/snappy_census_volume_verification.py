@@ -17,7 +17,7 @@ Three sections:
       of the NAMED knots.
 
   S3  `conj:canonical-knot-id-sdp` §"Historical evidence" table
-      (mass-theory/conj-canonical-knot-id-sdp.md, volume-matching rows):
+      (mass-archimedean-realisation/conj-canonical-knot-id-sdp.md, volume-matching rows):
       the three claimed volumes (3.16396, 3.42721, 5.33349) vs the live
       census volumes of the knots they are attached to (6_2, 8_11,
       L6a4). All three rows disagree with their named knots while being
@@ -34,7 +34,7 @@ docs/audits/2026-06-06-thread2-deuteron-perknot-gating.md.
 Ref: docs/audits/2026-06-06-thread2-deuteron-perknot-gating.md
 Ref: docs/audits/2026-06-04-option-a-vol-per-knot-scoping.md
 Ref: docs/audits/2026-06-02-vol-usage-audit-uniform-vs-per-knot.md
-Ref: folio/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp.md
+Ref: folio/quantum-observable-universe/mass-archimedean-realisation/conj-canonical-knot-id-sdp.md
 """
 from __future__ import annotations
 

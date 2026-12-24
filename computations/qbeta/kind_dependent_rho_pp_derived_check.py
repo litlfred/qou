@@ -58,7 +58,6 @@ from __future__ import annotations
 import sympy as sp
 from mpmath import mp, mpf, log
 
-mp.dps = 50
 
 _q = sp.symbols("q", positive=True)
 
@@ -89,6 +88,11 @@ def b_ratio_kind(rho_1, rho_2, rho_3):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
 
     print("1. SYMBOLIC — the derived letters, and that they are the corpus's")

@@ -30,7 +30,7 @@
     "category-theory",
     "frobenius"
   ],
-  "leanRef": "qou:QOU.frobenius_relation",
+  "leanRef": "qou:QOU.frobenius_relation_monoidal",
   "text": "frobenius-relation.md",
   "provenance": "authored"
 }

@@ -73,9 +73,9 @@
       "folio/quantum-observable-universe/climax-volume-mass/phase-boundary-variety.lean",
       "folio/quantum-observable-universe/climax-volume-mass/q-momentum.lean",
       "folio/quantum-observable-universe/climax-volume-mass/selection-rule-c2-prediction.lean",
-      "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+      "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
       "folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-relations.lean",
-      "folio/quantum-observable-universe/information-theory/information-theoretic-time.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean",
       "folio/quantum-observable-universe/knots-particles-confinement/confinement-grading-correspondence-conditional.lean",
       "folio/quantum-observable-universe/knots-particles-confinement/coulomb-charge.lean",
       "folio/quantum-observable-universe/lean/BraidKnotOctonion/BrunnianBindingChannel.lean",
@@ -354,16 +354,16 @@
       "folio/quantum-observable-universe/nuclear-interactions/typed-garside-element.lean",
       "folio/quantum-observable-universe/observations/building-block-knots.lean",
       "folio/quantum-observable-universe/observations/hadron-half-life-verification.lean",
-      "folio/quantum-observable-universe/observations/hopf-diquark.lean",
+      "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean",
       "folio/quantum-observable-universe/observations/strangelet-double-beta.lean",
-      "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.lean",
-      "folio/quantum-observable-universe/predicted-spectra/knot-operator-selection.lean",
-      "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
-      "folio/quantum-observable-universe/predicted-spectra/q-value-transition.lean",
-      "folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.lean",
-      "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean",
+      "folio/quantum-observable-universe/mass-theory/bar-t-duality-substrate.lean",
+      "folio/quantum-observable-universe/knots-particles-confinement/knot-operator-selection.lean",
+      "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
+      "folio/quantum-observable-universe/nuclear-interactions/q-value-transition.lean",
+      "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form.lean",
+      "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean",
       "folio/quantum-observable-universe/predicted-spectra/torus-knot-shell-binding.lean",
-      "folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable.lean",
+      "folio/quantum-observable-universe/mass-theory/trace-ratio-observable.lean",
       "folio/quantum-observable-universe/quantum-observable-universes/q-gaussian-obstruction-at-q0.lean",
       "folio/quantum-observable-universe/quantum-observable-universes/substrate-radial-coordinate.lean",
       "folio/quantum-observable-universe/stochastic-mechanics/markov-closure-map-axiomatic.lean",
@@ -405,9 +405,9 @@
       "folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3.lean",
       "folio/quantum-observable-universe/climax-volume-mass/skein-bar-antisymmetry.lean",
       "folio/quantum-observable-universe/information-theory/hopf-link-symmetric-decomposition.lean",
-      "folio/quantum-observable-universe/information-theory/information-bandwidth.lean",
-      "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.lean",
-      "folio/quantum-observable-universe/information-theory/planck-time.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/information-bandwidth.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/planck-time.lean",
       "folio/quantum-observable-universe/information-theory/van-der-waals-hopf-channel.lean",
       "folio/quantum-observable-universe/information-theory/vdw-pskew-isolation.lean",
       "folio/quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.lean",
@@ -2646,28 +2646,28 @@
       "folio/quantum-observable-universe/observations/elliptic-stability-locus.lean",
       "folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio.lean",
       "folio/quantum-observable-universe/predicted-spectra/alpha-em-shift-multiplicative-chain.lean",
-      "folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone-proof.lean",
-      "folio/quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.lean",
+      "folio/quantum-observable-universe/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone-proof.lean",
+      "folio/quantum-observable-universe/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone.lean",
       "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.lean",
-      "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean",
+      "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean",
       "folio/quantum-observable-universe/predicted-spectra/baryon-product-from-alt.lean",
-      "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.lean",
-      "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean",
-      "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.lean",
+      "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.lean",
+      "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean",
+      "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean",
       "folio/quantum-observable-universe/predicted-spectra/gamma-gamma-generates-particles.lean",
-      "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.lean",
-      "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.lean",
-      "folio/quantum-observable-universe/predicted-spectra/torus-hopf-stability.lean",
-      "folio/quantum-observable-universe/predicted-spectra/two-component-seifert-orbital-and-spin-stats.lean",
-      "folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime-proof.lean",
-      "folio/quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.lean",
+      "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.lean",
+      "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.lean",
+      "folio/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability.lean",
+      "folio/quantum-observable-universe/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.lean",
+      "folio/quantum-observable-universe/nuclear-interactions/weak-kms-passivity-and-neutron-lifetime-proof.lean",
+      "folio/quantum-observable-universe/nuclear-interactions/weak-kms-passivity-and-neutron-lifetime.lean",
       "folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-collision-rewrite-bridge.lean",
       "folio/quantum-observable-universe/quantum-networks-and-entanglement/high-energy-impact-folding-rebound.lean",
       "folio/quantum-observable-universe/quantum-networks-and-entanglement/kenyon-angle-divided-powers.lean",
       "folio/quantum-observable-universe/quantum-networks-and-entanglement/kron-reduction.lean",
       "folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit.lean",
       "folio/quantum-observable-universe/quantum-networks-and-entanglement/spectral-loop-current-scale-bridge.lean",
-      "folio/quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-simplicial-network-saturation.lean",
+      "folio/quantum-observable-universe/nuclear-interactions/tetrahedral-simplicial-network-saturation.lean",
       "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists.lean",
       "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.lean",
       "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.lean",
@@ -2696,13 +2696,13 @@
       "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-exists.lean",
       "folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou.lean",
       "folio/quantum-observable-universe/quantum-universes/quantum-universe-su2.lean",
-      "folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.lean"
+      "folio/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.lean"
     ],
     "mixed_files": [
-      "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+      "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
       "folio/quantum-observable-universe/climax-volume-mass/vertex-algebra-jet-relations.lean",
-      "folio/quantum-observable-universe/information-theory/gravitational-constant.lean",
-      "folio/quantum-observable-universe/information-theory/q-exponential-taylor.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.lean",
+      "folio/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor.lean",
       "folio/quantum-observable-universe/lean/BraidKnotOctonion/PresentedHeckeMarkovTrace.lean",
       "folio/quantum-observable-universe/lean/BraidKnotOctonion/TemperleyLiebDimCatalan.lean",
       "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MarkovTraceInterleavedCrossTerm.lean",
@@ -2891,7 +2891,7 @@
         ]
       },
       {
-        "file": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+        "file": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
         "evidence": [
           "Real.tanh ×3",
           "Real.exp ×2",
@@ -2911,13 +2911,13 @@
         ]
       },
       {
-        "file": "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean",
+        "file": "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean",
         "evidence": [
           "Real.sqrt ×4"
         ]
       },
       {
-        "file": "folio/quantum-observable-universe/fluid-dynamics/quantum-volume.lean",
+        "file": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-volume.lean",
         "evidence": [
           "Real.pi ×3"
         ]
@@ -2946,7 +2946,7 @@
         ]
       },
       {
-        "file": "folio/quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.lean",
+        "file": "folio/quantum-observable-universe/mechanics-of-the-aether/q-gaussian-solves-q-heat.lean",
         "evidence": [
           "Real.rpow ×1",
           "Real.exp ×14",
@@ -2954,7 +2954,7 @@
         ]
       },
       {
-        "file": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.lean",
+        "file": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean",
         "evidence": [
           "Real.exp ×1"
         ]

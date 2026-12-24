@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "6cdde994b3ae67283c3fb6e4c2357429d2f90d1b",
+          "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -101,9 +101,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-16",
-              "ref": "6cdde994b3ae67283c3fb6e4c2357429d2f90d1b",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and 2026-12-16 owner directives on schema-compliant .ts + proof-block tutorial, user proof-sketch prompting, interactive Knowledge-Graph BPMN process/skill links, and bold content-block titles alongside kind labels. Brings folio-assistant-sci#323 (6cdde994b3ae: schema-compliant TS + proof-block tutorial, KG BPMN task-panel links, and bold LaTeX block titles) and folio-assistant-core#994 (13cad35b2b5e: bold HTML content-block titles alongside kind labels)."
+              "on": "2026-12-23",
+              "ref": "ef35bbc5c8d6042b07969674fb80e53ecfc0acbc",
+              "evidence": "science PRs 360, 362 to 366, 368 and 369 were merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PR 354 was merged on the card litlfred answered there with \"Merge all three in order\" at 14:22Z, PR 356 on the one at 15:56Z. Earlier commits up to 25ca06a3ec8f are merges litlfred approved there the same day: PR 342 (09:10Z), 344, 346 and 348 (12:15Z, 12:28Z, 12:46Z), 350 (12:51Z) and 352 (13:52Z)."
             }
           }
         }
@@ -114,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "13cad35b2b5e8c8d630e148ed2c01f017cb13e2e",
+          "ref": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -135,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-16",
-              "ref": "13cad35b2b5e8c8d630e148ed2c01f017cb13e2e",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and 2026-12-16 owner directive on bold content-block titles alongside kind labels. Brings folio-assistant-core#994 (13cad35b2b5e: bold HTML content-block titles alongside kind labels) and folio-assistant-sci#323 (6cdde994b3ae: bold LaTeX block titles + schema-compliant .ts proof-block tutorial and KG BPMN overlay)."
+              "on": "2026-12-23",
+              "ref": "a44c815c1816c2b1a151f9a5ff0bb220d5c389a8",
+              "evidence": "core PRs 1017, 1019, 1020, 1021 and 1022 were merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PRs 1009 and 1011 were merged on the card litlfred answered there with \"Merge all three in order\" at 14:22Z, PR 1013 on the one at 15:56Z, and earlier commits up to 27ec9d94f42e (PRs 1003, 1005, 1007) were approved with \"Yes, move core too\" at 13:57Z (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgYKEXTXwjsRvfqMSWtb7r5V)."
             }
           }
         }
@@ -148,7 +148,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "2d875da6f8662f7fc7824be1a45f916e25b9ca8d",
+          "ref": "000d2be12299f447a124a26727910e942a8e2db3",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -163,9 +163,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-16",
-              "ref": "2d875da6f8662f7fc7824be1a45f916e25b9ca8d",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and owner directive 2026-12-16T16:33:15Z (\"make needed fixes to skills/processes inKG to avoid encountering same issues in future\"). Brings cat-harness#1516 (2d875da6f866: req:agent-workflow#shallow-refspec-and-scratch-hygiene, req:agent-workflow#fictional-example-identifiers, paginated READY_FOR_REVIEW_EVENT discovery, 429/404 subagent revival, core.quotePath=false beans pushes, and atomic same-turn decision cards) and folio-assistant-sci#321 (a87a1270cfae: tutorial handle CI guard)."
+              "on": "2026-12-18",
+              "ref": "000d2be12299f447a124a26727910e942a8e2db3",
+              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus): merge the ready harness PRs, then repin qou to the new heads."
             }
           }
         }
@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "041517b3e1f2067d0fb05c32059eee6e71b0d87a",
+          "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-16",
-              "ref": "041517b3e1f2067d0fb05c32059eee6e71b0d87a",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and project thread \"Site and PDF status\" (qou#15153, qou-uist; plus 2026-12-11 card \"Fix the false macro warnings\" for folio-assistant-sci#298). Brings cat-harness-tools#2686 (041517b3e1f2: root publish writes build.json), cat-harness#1514 (ea653517fe84: footer PDF build/failure stamp from papers/status.json), and folio-assistant-sci#298 (b658176a74b8: LaTeX preflight drops false undefined-macro and Cyrillic findings)."
+              "on": "2026-12-23",
+              "ref": "cbcad406e164f4934f21e9471619f0eddf64e144",
+              "evidence": "cat-harness-tools PR 2647 was merged on litlfred's message of 2026-12-23 15:59Z in the QOU project thread \"Clear the stabilization platform chores\": \"Try all that you can. Merge all that is green and ready for the next 12 hours\", with the limit set at 16:00Z that nothing which affects how the accuracy of the predictive models is computed or derived is merged; none of these does. PR 2732 was merged on the card litlfred answered with \"Merge all three in order\" at 15:56Z. Earlier commits up to 92c89553a760 (PRs 2724, 2726, 2728 and 2730) are merges litlfred approved there the same day at 11:57Z, 12:28Z, 12:46Z and 12:51Z."
             }
           }
         }

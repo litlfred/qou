@@ -9,7 +9,7 @@ below is trustworthy.
 from itertools import combinations
 from mpmath import mp, mpf, mpc, matrix, exp, pi, cos, cosh, log, nstr, eig, sqrt
 
-mp.dps = 30
+_WORK_DPS = 30
 
 def sectors(N, m):
     return list(combinations(range(N), m))
@@ -72,6 +72,11 @@ def spectrum(H):
     return sorted(mp.re(v) for v in eig(H, left=False, right=False))
 
 def run(N, m, Delta, label):
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _run_impl(N, m, Delta, label)
+
+
+def _run_impl(N, m, Delta, label):
     reps, info = orbit_data(N, m)
     Evac = Delta * N
     bands = {}

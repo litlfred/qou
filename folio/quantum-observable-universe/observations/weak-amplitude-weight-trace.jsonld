@@ -18,6 +18,12 @@
     "papers/quantum-observable-universe/blocks/def-nucleon-elements-gamma-gamma-base",
     "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
   ],
+  "cites": [
+    "references/wick-wightman-wigner1952",
+    "references/itoh2015-q-schur-weyl",
+    "references/mathas-soriano2006",
+    "references/bichon-derijdt-vaes2006"
+  ],
   "tags": [
     "beta-decay"
   ],

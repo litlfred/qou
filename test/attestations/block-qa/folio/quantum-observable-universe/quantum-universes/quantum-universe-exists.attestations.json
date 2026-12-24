@@ -118,6 +118,23 @@
         "reviewed_at": "2026-12-09T23:25:39.064Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.QuantumUniverse.exists_instance and QOU.TrivialWitness.nonempty_quantumUniverse (quantum-universe-exists.lean:43, sorry-free over [CommRing R]): ModuleCat R with unit aether A = R satisfies all QuantumUniverse axioms; repaired duplicate/meta closing sentence in quantum-universe-exists-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "6256f94cc953",
+          "ts": "856772d541ca",
+          "lean": "47315caf5d30"
+        },
+        "result": "pass",
+        "evidence": "exists_instance is the trivial witness; the fields Lean lacks (well-foundedness, frame coaction, Haar invariance, axiom 4, chirality descent) are proved in the text.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: the statement and proof now cover axiom 4 and the model's conditions, and the Scope names the condition the witness fails.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -742,6 +759,25 @@
         "severity": "minor",
         "evidence": "Full-context read of folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.md (1 lines, kind=proposition, title=\"Existence of quantum universes\"). prose reads aloud without stalling; no noun-chain built for the eye only",
         "notes": "no fix needed"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "6256f94cc953",
+          "ts": "856772d541ca",
+          "lean": "47315caf5d30"
+        },
+        "result": "pass",
+        "evidence": "exists_instance is the trivial witness; the fields Lean lacks (well-foundedness, frame coaction, Haar invariance, axiom 4, chirality descent) are proved in the text.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: the statement and proof now cover axiom 4 and the model's conditions, and the Scope names the condition the witness fails.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

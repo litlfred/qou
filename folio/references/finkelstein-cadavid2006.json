@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "finkelstein-cadavid2006",
+  "type": "article-journal",
+  "title": "Masses and Interactions of q-Fermionic Knots",
+  "author": [
+    {
+      "family": "Finkelstein",
+      "given": "Robert J."
+    },
+    {
+      "family": "Cadavid",
+      "given": "A. C."
+    }
+  ],
+  "container-title": "International Journal of Modern Physics A",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.1142/S0217751X06032496",
+  "URL": "https://doi.org/10.1142/S0217751X06032496",
+  "note": "arXiv:hep-th/0507022. Read from arXiv abs 2026-12-18 (T6-lit); journal from DOI prefix; volume/pages UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

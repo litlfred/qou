@@ -64,7 +64,7 @@ L_factored = {m: sp.factor(L[m]) for m in range(1, MMAX + 1)}
 L_at_1 = {m: sp.simplify(L[m].subs(q, 1)) for m in range(1, MMAX + 1)}
 classical_ok = bool(L_at_1[1] == 1 and L_at_1[2] == sp.Rational(1, 2)
                     and all(L_at_1[m] == 0 for m in range(3, MMAX + 1)))
-truncates_at_2 = all(L[m] == 0 for m in range(3, MMAX + 1))
+terminates_at_deg_2 = all(L[m] == 0 for m in range(3, MMAX + 1))
 # do the higher L_m (m>=3) carry a (q-1) factor (Habiro/fibre signature, vanish at q=1)?
 def has_root_at_1(expr):
     if expr == 0:
@@ -87,7 +87,7 @@ results = {
     "L_at_q1": {f"m={m}": str(L_at_1[m]) for m in range(1, MMAX + 1)},
     "L_at_q0": {f"m={m}": ev(L[m]) for m in range(1, MMAX + 1)},
     "classical_limit_is_exp_x_plus_x2over2": bool(classical_ok),
-    "log_truncates_at_degree_2": bool(truncates_at_2),
+    "log_truncates_at_degree_2": bool(terminates_at_deg_2),
     "higher_L_all_vanish_at_q1": bool(higher_all_vanish_at_q1),
 }
 assertions = {
@@ -96,7 +96,7 @@ assertions = {
     "higher_corrections_vanish_at_q1": bool(higher_all_vanish_at_q1),  # (q-1)| L_{>=3}
 }
 
-if truncates_at_2:
+if terminates_at_deg_2:
     verdict = (
         "EXACT q-GAUSSIAN HABIRO ELEMENT. The binding q-EGF Ŝ(z)=Σ S(m) z^m/[m]_q! has "
         "log Ŝ(z) = L_1 z + L_2 z² with ALL L_{≥3}=0 — i.e. Ŝ = exp_q(L_1 z + L_2 z²), the exact "
@@ -143,7 +143,7 @@ witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "lever1-binding-habiro-qexponential.witness.json")
 atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
-print(f"\n  classical limit exp(x+x²/2)? {classical_ok}   log truncates at z²? {truncates_at_2}")
+print(f"\n  classical limit exp(x+x²/2)? {classical_ok}   log truncates at z²? {terminates_at_deg_2}")
 print(f"  higher L_(≥3) all vanish at q=1 (carry q-1)? {higher_all_vanish_at_q1}")
 for m in range(1, MMAX + 1):
     print(f"    L({m}) = {L_factored[m]}    [q=1: {L_at_1[m]}]")

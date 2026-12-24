@@ -43,3 +43,7 @@ Verdict: not a restatement as an ansatz of the same form, and not a derivation f
 - No Lean build; `sorry` and `axiom` were checked by grep only.
 - No search for a derivation of premise (b) beyond the blocks that mention the Helmholtz operator (six blocks, one relevant).
 - No change to `intro-named-choices`, the ratchet baseline or any block.
+
+## 5. Outcome (owner card, 2026-12-17)
+
+The owner chose "State it in the N64 row": the mass-term premise is now a second clause of the N64 row, the N65 row reads "Merged into N64", and the dependency list says so. The count stays at 16. The Lean file, the theorem block and the ratchet baseline are unchanged.

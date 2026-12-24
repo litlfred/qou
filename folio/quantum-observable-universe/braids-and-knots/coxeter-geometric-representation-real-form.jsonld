@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation",
     "papers/quantum-observable-universe/blocks/prop-coxeter-tits-residue-collapse",
-    "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal"
+    "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal",
+    "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation-real"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-coxeter-geometric-representation",
   "cites": [

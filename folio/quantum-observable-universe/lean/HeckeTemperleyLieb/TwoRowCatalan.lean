@@ -1,5 +1,4 @@
 import HeckeTemperleyLieb.BallotNumbers
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -14,9 +13,9 @@ Counting core of Step 4 of
   `QOU.Mathlib.ballot_sq_sum_catalan`, which proved it first). Read through Wedderburn,
   the two-row blocks of the Hecke algebra `H_n(q)` have total dimension
   `C_n = dim End_{gl₂}(V^{⊗n})`.
-* `qint_num_ne_zero` / `qint_ne_zero`: over any field, if `q ≠ 0` and
-  `q^(2m) ≠ 1` then the numerator `q^m − q⁻¹^m` of the quantum integer
-  `[m]_q` is nonzero, and so is `[m]_q` itself when also `q² ≠ 1`. The quantum
+* `qint_num_ne_zero` / `qint_ne_zero`: over any commutative ring, if `q` is a
+  unit and `q^(2m) ≠ 1` then the numerator `q^m − q⁻¹^m` of the quantum integer
+  `[m]_q` is nonzero, and so is `[m]_q` itself. The quantum
   trace of a two-row minimal idempotent is a product of such quantum integers,
   hence nonzero under these hypotheses.
 -/
@@ -45,27 +44,20 @@ theorem twoRow_sum_sq_eq_catalan (n : ℕ) :
   simp only [f_eq_ballot]
   exact QOU.Mathlib.ballot_sq_sum_catalan n
 
-/-- The quantum integer `[m]_q = (q^m − q⁻¹^m)/(q − q⁻¹)`. -/
-def qint {K : Type*} [Field K] (q : K) (m : ℕ) : K :=
-  (q ^ m - q⁻¹ ^ m) / (q - q⁻¹)
-
-/-- The numerator of `[m]_q` is nonzero when `q ≠ 0` and `q^(2m) ≠ 1`. -/
-theorem qint_num_ne_zero {K : Type*} [Field K] {q : K} (hq : q ≠ 0) {m : ℕ}
-    (hm : 1 ≤ m) (h2m : q ^ (2 * m) ≠ 1) : q ^ m - q⁻¹ ^ m ≠ 0 := by
-  have _ := hm
+/-- The numerator `q^m − q⁻¹^m` of `[m]_q` is nonzero when `q` is a unit and `q^(2m) ≠ 1`, over any
+commutative ring. -/
+theorem qint_num_ne_zero {R : Type*} [CommRing R] (q : Rˣ) {m : ℕ} (h2m : (q : R) ^ (2 * m) ≠ 1) :
+    (q : R) ^ m - (↑q⁻¹ : R) ^ m ≠ 0 := by
   intro h
   apply h2m
-  have e : q ^ m = q⁻¹ ^ m := sub_eq_zero.mp h
-  calc q ^ (2 * m) = q ^ m * q ^ m := by rw [two_mul, pow_add]
-    _ = q ⁻¹ ^ m * q ^ m := by rw [← e]
-    _ = 1 := by rw [← mul_pow, inv_mul_cancel₀ hq, one_pow]
+  have e : (q : R) ^ m * (↑q⁻¹ : R) ^ m = 1 := by rw [← mul_pow, q.mul_inv, one_pow]
+  linear_combination (q : R) ^ m * h + e
 
-/-- `[m]_q ≠ 0` when `q ≠ 0`, `q² ≠ 1` and `q^(2m) ≠ 1`. -/
-theorem qint_ne_zero {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
-    {m : ℕ} (hm : 1 ≤ m) (h2m : q ^ (2 * m) ≠ 1) : qint q m ≠ 0 := by
-  unfold qint
-  have hden : q ^ 1 - q⁻¹ ^ 1 ≠ 0 := qint_num_ne_zero hq le_rfl (by simpa using hq2)
-  simp only [pow_one] at hden
-  exact div_ne_zero (qint_num_ne_zero hq hm h2m) hden
+/-- The quantum integer `[m]_q`, any `x` with `(q − q⁻¹)·x = q^m − q⁻¹^m`, is nonzero when `q` is a
+unit and `q^(2m) ≠ 1`. -/
+theorem qint_ne_zero {R : Type*} [CommRing R] (q : Rˣ) {m : ℕ} (h2m : (q : R) ^ (2 * m) ≠ 1) {x : R}
+    (hx : ((q : R) - ↑q⁻¹) * x = (q : R) ^ m - (↑q⁻¹ : R) ^ m) : x ≠ 0 := by
+  rintro rfl
+  exact qint_num_ne_zero q h2m (by rw [← hx, mul_zero])
 
 end QOU.Mass.TwoRowCatalan

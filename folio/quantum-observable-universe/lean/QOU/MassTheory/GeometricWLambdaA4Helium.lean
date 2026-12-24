@@ -11,7 +11,7 @@ derived `μ₄ = −4.591 < 0`: the A=4 SIGN is settled and the MAGNITUDE became
 open test.  This file records the forward, 0-fit magnitude finding.
 
 **The s5-so3 fiber action supplies a NORMALIZED color-tube weight.**  Per
-`brings-surface/inter-nucleon-channel-color-tube.md` the color-tube weight `W_λ` from the
+`knots-particles-confinement/inter-nucleon-channel-color-tube.md` the color-tube weight `W_λ` from the
 `S₅ ↔ SO(3)` fiber action is **normalised to `Σ_λ W_λ = 1`**, and the genuine geometric
 (Beasley–Witten / WRT(S³/2I)) measure is `W_geom_λ = d_q(λ)²/D²`, `D² = Σ d_q²`
 (`WLambdaMTCLocalizationObligation.lean` C1: `Σ W_geom = 1`, "NOT `[n]_q!`").

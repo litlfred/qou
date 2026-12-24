@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLCollinear
+import BraidKnotOctonion.Topology.PL.TriangleParam
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Algebra.Module.Basic
@@ -23,15 +24,14 @@ the triangle does not degenerate at the shared vertex. That is what makes "every
 small perturbation of a link is Δ-equivalent to it" provable with a compactness argument rather
 than with explicit angle estimates.
 
-## What is a DEFINITION here
-
-* `triParams` — the parameter triangle `{(s, t) | 0 ≤ s, 0 ≤ t, s + t ≤ 1}`.
-* `triPt a b c (s, t) = a + s • (b - a) + t • (c - a)`.
+The parametrized triangle (`triParams`, `triPt`, `convexHull_triple_eq_image_of_inv`,
+`convexHull_pair_dup`) is stated over an ordered commutative ring and lives in `BraidKnotOctonion.Topology.PL.TriangleParam`
+(same names; per-theorem strangler, bean `qou-tnz4`).
 
 ## What is a THEOREM here
 
-* `isCompact_triParams`, `convexHull_triple_eq_image` — the triangle is the compact image
-  `triPt a b c '' triParams`.
+* `isCompact_triParams` — the parameter triangle over `ℝ` is compact, so a triangle is the compact
+  image `triPt a b c '' triParams`.
 * `eventually_forall_mem_of_isCompact` — an open condition holding over a compact parameter set at
   `x₀` holds over it for all `x` near `x₀`.
 * `eventually_segment_inter_convexHull_eq_empty` — disjointness persists.
@@ -46,10 +46,7 @@ open Set Filter Topology
 section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The closed triangle of parameters `s, t ≥ 0`, `s + t ≤ 1`. -/
-def triParams : Set (ℝ × ℝ) := {p | 0 ≤ p.1 ∧ 0 ≤ p.2 ∧ p.1 + p.2 ≤ 1}
-
-lemma isCompact_triParams : IsCompact triParams := by
+lemma isCompact_triParams : IsCompact (triParams : Set (ℝ × ℝ)) := by
   refine ((isCompact_Icc (a := (0:ℝ)) (b := 1)).prod
     (isCompact_Icc (a := (0:ℝ)) (b := 1))).of_isClosed_subset ?_ ?_
   · exact (isClosed_le continuous_const continuous_fst).inter
@@ -58,43 +55,10 @@ lemma isCompact_triParams : IsCompact triParams := by
   · rintro ⟨s, t⟩ ⟨hs, ht, hst⟩
     exact ⟨⟨hs, by linarith⟩, ⟨ht, by linarith⟩⟩
 
-/-- The triangle with vertices `a, b, c`, parametrized. -/
-def triPt (a b c : E) (p : ℝ × ℝ) : E := a + p.1 • (b - a) + p.2 • (c - a)
-
+/-- The triangle is its parametrized image, over `ℝ`. -/
 lemma convexHull_triple_eq_image (a b c : E) :
-    convexHull ℝ {a, b, c} = triPt a b c '' triParams := by
-  apply Subset.antisymm
-  · refine convexHull_min ?_ ?_
-    · intro x hx
-      rcases hx with rfl | rfl | rfl
-      · exact ⟨(0, 0), ⟨le_rfl, le_rfl, by norm_num⟩, by simp [triPt]⟩
-      · exact ⟨(1, 0), ⟨by norm_num, le_rfl, by norm_num⟩, by simp [triPt]⟩
-      · exact ⟨(0, 1), ⟨le_rfl, by norm_num, by norm_num⟩, by simp [triPt]⟩
-    · intro x hx y hy α β hα hβ hαβ
-      obtain ⟨⟨s, t⟩, ⟨hs, ht, hst⟩, rfl⟩ := hx
-      obtain ⟨⟨s', t'⟩, ⟨hs', ht', hst'⟩, rfl⟩ := hy
-      refine ⟨(α * s + β * s', α * t + β * t'), ⟨by positivity, by positivity, ?_⟩, ?_⟩
-      · nlinarith
-      · simp only [triPt, smul_add, add_smul, smul_smul]
-        rw [show (α : ℝ) = 1 - β by linarith]
-        simp only [sub_smul, one_smul]; abel
-  · rintro _ ⟨⟨s, t⟩, ⟨hs, ht, hst⟩, rfl⟩
-    have hconv := convex_convexHull ℝ ({a, b, c} : Set E)
-    have ha : a ∈ convexHull ℝ ({a, b, c} : Set E) := subset_convexHull ℝ _ (by simp)
-    have hb : b ∈ convexHull ℝ ({a, b, c} : Set E) := subset_convexHull ℝ _ (by simp)
-    have hc : c ∈ convexHull ℝ ({a, b, c} : Set E) := subset_convexHull ℝ _ (by simp)
-    by_cases h0 : s + t = 0
-    · have hs0 : s = 0 := by linarith
-      have ht0 : t = 0 := by linarith
-      subst hs0 ht0; simpa [triPt] using ha
-    · have hpos : 0 < s + t := lt_of_le_of_ne (by linarith) (Ne.symm h0)
-      have hy : (s / (s + t)) • b + (t / (s + t)) • c ∈ convexHull ℝ ({a, b, c} : Set E) :=
-        hconv hb hc (by positivity) (by positivity) (by field_simp)
-      have := hconv ha hy (by linarith : 0 ≤ 1 - (s + t)) hpos.le (by ring)
-      convert this using 1
-      simp only [triPt, smul_add, smul_smul, sub_smul, smul_sub, one_smul]
-      field_simp
-      module
+    convexHull ℝ {a, b, c} = triPt a b c '' (triParams : Set (ℝ × ℝ)) :=
+  convexHull_triple_eq_image_of_inv (fun t ht => ⟨t⁻¹, mul_inv_cancel₀ ht.ne'⟩) a b c
 
 /-- **Compactness.** If `F x₀ y` lies in an open set for every `y` in a compact `K`, the same holds
 for all `x` near `x₀`. -/
@@ -243,9 +207,6 @@ theorem eventually_segment_inter_convexHull_subset {o w y z : X → E}
       simp only [zero_smul, add_zero] at hv
       exact hv.symm
   · simp
-
-lemma convexHull_pair_dup (a b : E) : convexHull ℝ {a, b, b} = segment ℝ a b := by
-  rw [Set.insert_eq_of_mem (Set.mem_singleton b), convexHull_pair]
 
 /-- **Disjoint segments stay disjoint.** -/
 theorem eventually_segment_inter_segment_eq_empty {a b c d : X → E}

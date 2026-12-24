@@ -31,6 +31,9 @@ Under the conjecture of bean `qou-joo1`, the Bethe prefactor
 2. the dispersion is the lattice Laplacian (N65 has the one-axis symbol in Lean);
 3. each mode is normalised as an oscillator, 1/(2 omega) (the 1/2; without it the product is
    4 alpha/(3 pi), as a sibling thread's gap analysis points out);
+   proved ring-first in `QOU/StandardModel/PhotonModeNorm.lean` (`two_omega_vacuum_variance`;
+   `bethe_prefactor_of_cubic_shell` assembles the prefactor with `three_avg_zz`), block
+   `prop:photon-mode-norm`, PR 14691;
 4. two transverse polarisations: the 2/3 is the transverse trace, exact at every frequency
    (Lean `three_avg_zz`, `trace_transverse`).
 Claims 1 to 3 remain to be derived from the photon step. A further premise is that the spacing a is

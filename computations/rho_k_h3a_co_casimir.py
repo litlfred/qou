@@ -360,7 +360,7 @@ def main() -> int:
     #            far co-Casimir restriction is from satisfying the
     #            constraint), NOT a production scaling factor.
     # Tolerance dynamically tied to mp.dps (Gemini PR #613 review):
-    # at mp.dps = 50, this gives 10^-40 (matching the prior literal).
+    # at 50 dps, this gives 10^-40 (matching the prior literal).
     # Variable renamed from `lambda_scale` per owner directive
     # 2026-05-24: "no lambda-scale ANYWHERE in production".
     _eps = mp.mpf(10) ** -(mp.mp.dps - 10)

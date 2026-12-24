@@ -5,9 +5,11 @@ Pure static inspection; no arithmetic, so NO-FLOAT64 is satisfied vacuously.
 Reports file-local AND one-hop-import-cone, because a file-local grep
 undercounts (a producer can read q0 through a helper).
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import json, re, subprocess, pathlib, collections, sys
 
-ROOT = pathlib.Path("/home/user/qou")
+ROOT = pathlib.Path(_REPO)
 MU, PR = "1.109978595", "1.1099785827"
 Q0F = ("q_0_50dps", "q0", "q_0", "q0_50dps")
 

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4e4288b38488",
+          "ts": "6af5fbeb76c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strangler-hub-worker",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:48:59.732Z",
+        "reviewed_sha": "6ffa589e7cdffbc117dce7b4bf96b967c570b6c0",
+        "evidence": "Independent review. Read the statement (.md items 1-3 and the sin^2 reading), the narrative proof (-proof.md) and QOU/StandardModel/BTestWeinbergRG.lean. lean.ref btest_weinberg_package bundles btest_two_stage_projective (item 1; det(e,f) = e32 f21 - e21 f32 matches 15*((e3-e2)(f2-f1)-(e2-e1)(f3-f2))*LR), btest_two_stage_uv_log (item 2) and btest_triplet_lr_over_sm_nh2 (item 3, e=(42,-70,-210), f=(126,-90,-210), hypothesis 3uEM = 5u1+3u2; checked by hand: both sides reduce to 8uU - 240tR). The sin^2 reading is btest_triplet_lr_sin2_reading with 4c=1, 3uEM d=1, 30tR=lR as hypotheses, as the statement says. Same commutative ring, hypotheses and conclusions; ring / linear_combination certificates of non-trivial polynomial identities, not vacuous. Narrative explains why u_U and L_U drop out. lean-direct on BTestWeinbergRG.lean: exit 0."
+      },
+      {
+        "field_hash": {
+          "md": "4e4288b38488",
+          "ts": "6af5fbeb76c0",
+          "lean": "5b0a54501139",
+          "lean_statement": "37d22f797581"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:revive-reviewer-session_01Qmmkt5ZMWZazqDu6gwQaua",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T17:04:56.951Z",
+        "reviewed_sha": "99bc6ced2f7df8b8a48f2239ec09c8fa6acc640f",
+        "evidence": "Independent review (not the PR author). Statement items 1-3 match btest_weinberg_package conjuncts term by term: item 1 = btest_two_stage_projective with det(e,f)=e32 f21 - e21 f32; item 2 = btest_two_stage_uv_log; item 3 = btest_triplet_lr_over_sm_nh2 with slopes (42,-70,-210)/(126,-90,-210). The sin^2 reading matches btest_triplet_lr_sin2_reading (inverses c of 4, d of 3uEM, 30 tR = lR as hypotheses, CommRing). Narrative proof re-derived by hand: B-relation, x(-15) with 15u1 = 3D - 3N gives item 1; 5u1+3u2 = 8uU+360tR and 12u2-4u3 = 8uU-240tR give item 3; multiplying by cd gives the reading. The narrative explains why tU drops out (5*42+3*(-70)=0, 12*(-70)-4*(-210)=0). Non-vacuous: genuine polynomial identities, no sorry, no Field, no R."
+      }
+    ]
+  }
+}

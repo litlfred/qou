@@ -1,0 +1,1654 @@
+{
+ "note": "Vacuum-aether audit findings with a hand-reviewed reason: either the statement is field-bound in substance (the reason says why no commutative-ring form exists) or it is already over a commutative ring and the module the detector counts is the object of the statement. Per file: the debt classes and the count above the hypothesis baseline that the reason covers, the reason, and where it was recorded. Never add an entry for a statement that could be restated.",
+ "files": {
+  "QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
+   "gratuitous_post_tau_fibre": 9,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any nontrivial commutative ring (chiral_odd_rank_two, with IsUnit and non-zero-divisor hypotheses, no field). The Matrix and LinearMap tokens are the transfer matrix F diag(0, u, v) F whose rank is the statement.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/CupChangeOfGenerators.lean": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the Hilbert function hilb E d is Module.finrank k of a degree piece of a quotient algebra, i.e. a dimension. Over a commutative ring the degree pieces need not be free, so the Hilbert function is not defined. The rescaling step ctxSpan_singleton_smul is now stated over any commutative ring for a unit c (qou-aq30), and the rewriting-system bridge already takes a unit leading term u; only the dimension statements keep the field.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/GLnResidues.lean": {
+   "gratuitous_post_tau_fibre": 9,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the annihilator statements are over CommRing (section Annihilator); the ring form nonResonant_of_isUnit_sub (indicial values k - (a_i - a_j) units, over any commutative ring) is now proved (qou-aq30, via FuchsianFormal.nonResonant_of_aeval_of_isUnit). The one field binder left is nonResonant_of_int_roots, which gets those units from c not rational; over a ring that hypothesis does not give units. The Matrix and LinearMap tokens are the tensor-power operators (flips, Casimirs on legs) the statements are about, over CommRing.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/VectorLevelTen.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over an arbitrary commutative Q-algebra (section 7c). The one Module token is the free module k^N whose tensor powers carry Drinfeld's crossings; the statement is a conjugacy of operators on it.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/VectorWords.lean": {
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over an arbitrary commutative Q-algebra with c^M = 0. The Module tokens are the vector representation (k^N)^{tensor p}, on which the BMW relations are stated.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/WeightForm.lean": {
+   "gratuitous_post_tau_fibre": 15,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over an arbitrary commutative ring. The LinearMap and TensorProduct tokens are the invariant form and tensor (cup and cap) on k^N, which are the objects of the statement.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/NucleonWeightSpaceEnd.lean": {
+   "gratuitous_post_tau_fibre": 12,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative ring; the file is the weight-space restriction of the level-2 Jimbo braiding to K^3, so the endomorphisms of K^3 are the content (the statement is about this representation).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): explicit 3x3 matrices of the Cartan and pairwise electromagnetic operators on the nucleon weight spaces of (C^2)^{tensor 3}; the statements are about these representation matrices (traces and products of named matrices), so the Matrix tokens are the content.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/Descent.lean": {
+   "gratuitous_post_tau_fibre": 5,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): exists_of_baseChange_of_retraction is already over any commutative ring k with a retraction; the field binder is only for exists_retraction, which needs k a field (a nonzero vector of K spans a free line with a complement, so a retraction exists; over a ring it can fail). The Module and TensorProduct tokens are the linear system L x = w and its base change.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/FormalSeries.lean": {
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over Q, as in Drinfeld's equations for one series; the Submodule and TensorProduct tokens are the truncation ideal of words of length at least N and the coproduct for group-likeness, which are the content of the statement.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/KZTowerLowLevels.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over every commutative Q-algebra K; the three tensor tokens are the coproduct in the group-likeness condition of a K-associator modulo degree N, which is part of the statement of KZAssociatorExists K.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/NaturalDenominatorsLink.lean": {
+   "gratuitous_post_tau_fibre": 16,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over Q and commutative Q-algebras; the Submodule and TensorProduct tokens are the degree filtration and coproduct of the completed free algebra used to state group-likeness and the APS hypothesis.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BringsSurface/BringH1Cup.lean": {
+   "gratuitous_post_tau_fibre": 19,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring with 2 = 0; the Submodule and LinearMap tokens are the cocycles and the cup form on H^1(Bring; R), which are what is computed.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BringsSurface/BringH1ModTwo.lean": {
+   "gratuitous_post_tau_fibre": 25,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring with 2 = 0; the module tokens are H^1(Bring; R) and its isomorphism with R^8, which is the theorem.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/BringsSurface/BringH1ThetaModel.lean": {
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over F_2-type rings as in BringH1ModTwo; the Submodule tokens are the cohomology classes identified with the theta-characteristic model, which is the statement.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/KohnoThm128Tq.lean": {
+   "gratuitous_post_tau_fibre": 39,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; Kohno's T(q) is an operator on V tensor V = R^{iota x iota}, so its decomposition T = K0 + q K1 + (1 - q^2) K2 is a statement about these endomorphisms.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/LieDerivativeComplex.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over a commutative ring; the Chevalley-Eilenberg forms are alternating R-multilinear maps L^n -> M into an R-module, so the linear-map tokens are the forms themselves.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/Basic.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 8,
+   "reason": "Hand-reviewed 2026-12-23: everything is over a commutative ring. Skew-symmetry, {a,a} = {a,-1} and the residue map K3(E) -> K2(k) need only the class NegSelf k ({a,-a} = 0 for every unit), which holds whenever 1 - a is a unit (sym2_neg_self_of_isUnit) and can fail in a ring with few units. The one field binder left is the instance NegSelf k for a field k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the tensor square of the unit group of which Milnor K2 is the quotient, which is the definition of K2, not a wrapper around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/BraidSymbol.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23: the target is Milnor's K2 of a field and the upper triangular entries are units because they are nonzero in a field; for a ring K2(SL2) is not the Matsumoto extension. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the tensor square of the unit group of which Milnor K2 is the quotient, which is the definition of K2, not a wrapper around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/CentralExtension.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-23: the Matsumoto central extension of SL2(k) by K2(k) is a statement about a field (the cocycle uses the tame symbol of nonzero vectors of k^2). (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the tensor square of the unit group of which Milnor K2 is the quotient, which is the definition of K2, not a wrapper around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/DegreeFiltration.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-23: Milnor's exact sequence for K2(K(t)) is over a field K and its rational function field (monic irreducible polynomials, residue fields K[t]/(pi)). (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the tensor square of the unit group of which Milnor K2 is the quotient, which is the definition of K2, not a wrapper around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/FiniteExtension.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-23: the kernel of K2(K) -> K2(F) for a finite separable field extension F/K, via a primitive element and Milnor's sequence; the statement is about fields. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/FunctionRealisation.lean": {
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the function field Frac(F[l, m]/P) of a component and its K2; the TensorProduct tokens build K2 as a quotient of a tensor square of units. Milnor K2 of the function field is defined for that field.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/PluckerTameSymbol.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 9,
+   "reason": "Hand-reviewed 2026-12-23: the tame symbol of the plane, {det(u,v)/det(u,w), ...} for nonzero vectors, divides by determinants; the Plücker identity T4 = 0 is in K2 of a field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the tensor square of the unit group of which Milnor K2 is the quotient, which is the definition of K2, not a wrapper around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/RationalResidue.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-23: residues (tame symbols) of K(t) at monic irreducible polynomials and at infinity; K a field, E = K(t) its fraction field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the tensor square of the unit group of which Milnor K2 is the quotient, which is the definition of K2, not a wrapper around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/SL2Cocycle.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23: SL2 and its action are over CommRing; the cocycle sigma(g,h) is the tame symbol of three nonzero vectors of k^2, which needs nonzero entries to be units (a field). (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the tensor square of the unit group of which Milnor K2 is the quotient, which is the definition of K2, not a wrapper around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/MilnorK/SymbolTorsion.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-23: Li-Wang Prop. 3.2 over a field of characteristic 0: function field of a component, Zariski's lemma (a finite extension field L), separability from char 0, K2 of fields. The eigenvalue variety itself (EigenvalueVariety.lean) is over CommRing. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/ReesFiltration.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; the Submodule tokens are the ideals F(n) of the filtration whose Rees algebra is built, i.e. the content.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/Core/exists_axiom_2_observability.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over a commutative ring, with 2 not a zero divisor as the exact hypothesis; the Matrix tokens are the spin-1 adjoint representation of sl2, on which Hom(1, V1) = 0 is stated.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/EightfoldWay/UqSl3ConcreteInstance.lean": {
+   "gratuitous_post_tau_fibre": 8,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring; the endomorphism rings Module.End R (iota -> R) of the weight spaces carry the elementary units and partial traces that are the statement.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/FluidDynamics/VortexRotorSpectrum.lean": {
+   "gratuitous_post_tau_fibre": 13,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative ring with the q-Casimir cleared of denominators; the module tokens are the weight modules on which the q-rotor Hamiltonian acts, whose eigenvalues are the content.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/GrobnerShirshov/HomogeneousGrading.lean": {
+   "gratuitous_post_tau_fibre": 14,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative ring; the degree pieces degPart sys d are Submodules of the quotient algebra and the main result is a basis of them, so the module tokens are the content.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/AveragedLetterSpectrum.lean": {
+   "chiral_q_on_bar_even": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the flagged declaration is the definition qTwo q = q + q^-1, the map from the chiral unit q to the vacuum-ring parameter delta. The theorems that use it evaluate the averaged letter on the eigenvalues q and -q^-1 of the Hecke generator, which need the chiral root, so the definition stays on units.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/AxialCoupling.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): proofs over Z[q, q^-1]; the Matrix tokens are the irreducible representation matrices of H3(q) whose traces give the colour average.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean": {
+   "gratuitous_post_tau_fibre": 48,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the Matrix tokens are Matrix.cons_val_* and head/tail simp lemmas for the vector notation ![...] of shape triples, not matrices; the statements are edge and cusp equations of shapes at a root t of a polynomial. (Whether they hold over a field other than C is a base-ring question, not a post-transcription one.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/ColouredJonesIntegralHolonomic.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): the descent IsQHolonomic.descend goes from an equation over a field K to one over a domain A, by a linear functional over Frac(A); the field is the fraction field in the statement. The integrality statements are over Z[q^{+-1}].",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/ColouredJonesResidue.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative Q-algebra K and its Laurent series ring K((hbar)); the module tokens are the state spaces V_N of the ring model rModelOf, on which the invariant is evaluated.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/ColouredJonesStateSumHolonomic.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 10,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): Garoufalidis-Le Theorem 1 with K a field and s not a root of unity: q-holonomicity is a nonzero linear recurrence with coefficients in K[q^n], and the proof divides by q-integers [N]. The integral form over a domain is ColouredJonesIntegralHolonomic.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/ElectronPionRelations.lean": {
+   "chiral_q_on_bar_even": 1,
+   "reason": "Hand-reviewed 2026-12-24 (statement): h_sq says h^2 + 2 = delta^2 - 2 for h = q - q^-1 and delta = q + q^-1. It is the identity that translates h, which is not in the vacuum ring, into delta, so it has to name q. The relation in h alone is pion_sq, which has no q.",
+   "pr": "qou-aq30 second half"
+  },
+  "QOU/MassTheory/FlipSymmetryGenInverse.lean": {
+   "gratuitous_post_tau_fibre": 9,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring with q^2 = h q + 1; the module tokens are the strand space St n -> R on which the Hecke generator and its inverse letter act.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/MuonConditional/Fig8WadaKitano.lean": {
+   "gratuitous_post_tau_fibre": 19,
+   "reason": "Hand-reviewed 2026-12-24 (binders and statements): already over any commutative ring; three auxiliary lemmas take a domain of characteristic zero to show that a determinant is a non-zero-divisor. The linear maps are the sections S1, S2 of the chain complex whose torsion is the statement, and LinearMap.det is compared with the determinant of a kernel.",
+   "pr": "qou-aq30 late findings"
+  },
+  "QOU/MassTheory/NeumannZagierBloch.lean": {
+   "gratuitous_post_tau_fibre": 15,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over Z and Q; the Matrix tokens are the Neumann-Zagier gluing matrices A, B whose rows define the Bloch classes, which are the content.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/QHolonomicClosure.lean": {
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative ring; the two Module tokens are the coefficient module of q-holonomic sequences closed under shifts and sums, the content of the closure lemmas.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/QuantumSl2Trefoil.lean": {
+   "gratuitous_post_tau_fibre": 28,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over a commutative ring; the module tokens are V2 tensor V2 and the R-matrix on it, used to evaluate the invariant on the trefoil.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MassTheory/RaLSymplectic.lean": {
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over Z; the Matrix tokens are the gluing rows raA a, raB a whose product A B^T is shown symmetric, the content of the statement.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/Bound.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/DegreeSum.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/FrobSum.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/Frobenius.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/LSpaces.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/Order.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/PoleOrders.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/StepBound.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/Twisted.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Bombieri/Vanishing.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroup.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 3 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroupAnyField.lean": {
+   "field_on_ring_algebra": 7,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 11 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/Automorphisms.lean": {
+   "field_on_ring_algebra": 5,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 38 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/BaseChangeDegree.lean": {
+   "field_on_ring_algebra": 9,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field K. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/CanonicalMap.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 62 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/Coordinate.lean": {
+   "field_on_ring_algebra": 9,
+   "gratuitous_post_tau_fibre": 14,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined. The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 5 errors, first: failed to synthesize Inv k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/Equations.lean": {
+   "field_on_ring_algebra": 11,
+   "gratuitous_post_tau_fibre": 11,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined. The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/FourierPoint.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 7,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 3 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/Genus.lean": {
+   "field_on_ring_algebra": 16,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/KummerModel.lean": {
+   "field_on_ring_algebra": 11,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/LocalContact.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/LowDegree.lean": {
+   "field_on_ring_algebra": 10,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 78 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/LowDegreeModel.lean": {
+   "field_on_ring_algebra": 6,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/Model.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperelliptic.lean": {
+   "field_on_ring_algebra": 10,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 22 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperellipticAnyField.lean": {
+   "field_on_ring_algebra": 6,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 10 errors, first: failed to synthesize DivisionRing K. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/PermutationAutomorphisms.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 78 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/PlaceOrders.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/PlacesOfPoints.lean": {
+   "field_on_ring_algebra": 5,
+   "gratuitous_post_tau_fibre": 5,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 59 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/PointsAtPlaces.lean": {
+   "field_on_ring_algebra": 9,
+   "gratuitous_post_tau_fibre": 21,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 44 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/PoleDegree.lean": {
+   "field_on_ring_algebra": 9,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 71 errors, first: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/SectionDegree.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassCanonical.lean": {
+   "field_on_ring_algebra": 6,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 33 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassLocal.lean": {
+   "field_on_ring_algebra": 6,
+   "gratuitous_post_tau_fibre": 21,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 40 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassPoints.lean": {
+   "field_on_ring_algebra": 8,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 45 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean": {
+   "field_on_ring_algebra": 7,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 9 errors, first: failed to synthesize Field F. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassValues.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Comodule.lean": {
+   "gratuitous_post_tau_fibre": 170,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring K; a comodule is a K-module with a coaction M -> A tensor M, so LinearMap and TensorProduct are its definition.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/ConstantField/Constants.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/ConstantField/FunctionField.lean": {
+   "field_on_ring_algebra": 6,
+   "gratuitous_post_tau_fibre": 10,
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/ConstantField/Genus.lean": {
+   "field_on_ring_algebra": 7,
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/ConstantField/IntegralClosure.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/ConstantField/Main.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/ConstantField/Places.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/ConstantField/PrimeSplitting.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/ConvolutionDual.lean": {
+   "gratuitous_post_tau_fibre": 93,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring K; the convolution algebra is the linear dual A ->l[K] K with x * y = mu (x tensor y) Delta, so the linear maps and tensor products are its definition.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveRH/BringZeta.lean": {
+   "field_on_ring_algebra": 3,
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveRH/ConstExtGalois.lean": {
+   "field_on_ring_algebra": 8,
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveRH/ConstantDescent.lean": {
+   "field_on_ring_algebra": 5,
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveRH/LocalZeta.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveRH/Main.lean": {
+   "field_on_ring_algebra": 4,
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveRH/OneField.lean": {
+   "field_on_ring_algebra": 7,
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
+   "field_on_ring_algebra": 6,
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveRH/Statement.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/ClassCount.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/Constants.lean": {
+   "field_on_ring_algebra": 8,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/EffectiveClass.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/Main.lean": {
+   "field_on_ring_algebra": 6,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/Numerator.lean": {
+   "field_on_ring_algebra": 4,
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/Places.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/RationalityArith.lean": {
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/RiemannRochGeneral.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/CurveZeta/Schmidt.lean": {
+   "field_on_ring_algebra": 9,
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/EndComodule.lean": {
+   "gratuitous_post_tau_fibre": 71,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring K, for a finite free comodule with a basis; the matrix coefficients and End(L) are linear maps by definition.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/Automorphisms.lean": {
+   "field_on_ring_algebra": 5,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/CanonicalClass.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/CoordinateChange.lean": {
+   "field_on_ring_algebra": 10,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/DiagonalBasis.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/Kummer.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/KummerFormula.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined. The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/Rational.lean": {
+   "field_on_ring_algebra": 12,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/Valuations.lean": {
+   "field_on_ring_algebra": 5,
+   "gratuitous_post_tau_fibre": 8,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined. The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/FunctionFieldGenus/Weierstrass.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): function-field theory of a curve over a field k: the function field F/k, its places (normalised valuations of F), RatFunc k, Riemann-Roch spaces as k-vector spaces and field degrees [F : k(x)]. Field-bound in substance: a place is a valuation of a field and the genus is a k-dimension; over a commutative ring there is no function field and the dimensions are not defined.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-22: one binder. The forms live in F[X] over the base field of an elliptic curve; the proof uses maximal ideals of F[X] and that a polynomial unit is a nonzero constant, which hold over a field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/HasseWeil/DegreeRecurrence.lean": {
+   "field_on_ring_algebra": 3,
+   "gratuitous_post_tau_fibre": 5,
+   "reason": "Hand-reviewed 2026-12-22: the points P0 - nQ live on the curve over the function field L of the curve, a field by construction; the chord law divides by x1 - x2 there (field_simp). F[X] is a Euclidean domain only over a field. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/HasseWeil/HasseBound.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-22: Hasse's bound is a statement about a finite field F_q and the function field of the curve; it uses the Frobenius x -> x^q of F_q and an algebraic closure of F_q. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/HasseWeil/PointCount.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "reason": "Hand-reviewed 2026-12-22: the point count of a curve over a finite field F_q, through the factorisation X^q - X = prod (X - a) over F_q. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/BinaryForm.lean": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/Bolza.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/BolzaEquation.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/CanonicalPencil.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/CurveIsomorphism.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/Equation.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/Genus.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated). The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/GenusTwo.lean": {
+   "field_on_ring_algebra": 6,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/Iterate.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/Mobius.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Hyperelliptic/Rebase.lean": {
+   "field_on_ring_algebra": 6,
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): hyperelliptic function fields F/k(x) of degree 2 (y^2 = f(x), f squarefree), their Mobius coordinate changes and binary forms. Field-bound in substance: the statements are about field extensions of k(x) and their degrees; the Mobius maps invert, and squarefree factorisation and roots need k a field (algebraically closed where stated).",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Plucker/Adapted.lean": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field K. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Plucker/Different.lean": {
+   "field_on_ring_algebra": 5,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 7 errors, first: failed to synthesize Field K. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Plucker/DivDx.lean": {
+   "field_on_ring_algebra": 4,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Plucker/Extend.lean": {
+   "field_on_ring_algebra": 3,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize DivisionRing K. (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Plucker/Local.lean": {
+   "field_on_ring_algebra": 4,
+   "gratuitous_post_tau_fibre": 8,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize Field K. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Plucker/Main.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 3,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 26 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Plucker/Places.lean": {
+   "field_on_ring_algebra": 6,
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 52 errors, first: Type mismatch (algebraMap k[X] (RatFunc k)) (derivative p). (reason as in base-ring-exceptions.json.)",
+   "pr": "qou-aq30 first half"
+  },
+  "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 6 errors, first: Type mismatch quotDeriv p q. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/Plucker/Weight.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 89 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/Plucker/Wronskian.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 39,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 8 errors, first: failed to synthesize Field K. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 76 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 74 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringRulings.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTheta.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Conorm.lean": {
+   "field_on_ring_algebra": 3,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Cotrace.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCover.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 97 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCoverOrders.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field E. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicStabilizer.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 18 errors, first: failed to synthesize Field E. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/ExtendedIdeal.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 80 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPointCounts.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPoints.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Formula.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointCover.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointSymmetry.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FunctionField.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Galois.lean": {
+   "field_on_ring_algebra": 6,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GaloisFormula.lean": {
+   "field_on_ring_algebra": 3,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourMaximal.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 53 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder120.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 89 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean": {
+   "field_on_ring_algebra": 6,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 82 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Differential.lean": {
+   "field_on_ring_algebra": 7,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 80 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Hurwitz.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 20 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60PowerSums.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
+   "field_on_ring_algebra": 8,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 61 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 69 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize DivisionRing K. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointValues.lean": {
+   "field_on_ring_algebra": 4,
+   "gratuitous_post_tau_fibre": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 19 errors, first: failed to synthesize Field E. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuadraticOverLine.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 25 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
+   "field_on_ring_algebra": 9,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/RamifiedOrders.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field L. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Signature.lean": {
+   "gratuitous_post_tau_fibre": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: no field binder; the counts are field_simp in the Hurwitz bound 1 - sum 1/a_i >= 1/42, proved in the ordered field Q with linarith, an order construct the base-ring rule exempts. Restating it over N with denominators cleared is tracked in the bean. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Tame.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TraceDual.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): places, ramification and the different for a finite extension of Dedekind domains and their fraction fields, or the function fields of curves built from them. Field-bound in substance: the residue fields, the fraction fields and the degree over the constant field k are the objects of the statement; over a general ring there is no factorisation of ideals and no ramification index. The base A and its extension B are already rings (Dedekind domains)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 79 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveOrders.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 33 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveSignature.lean": {
+   "field_on_ring_algebra": 9,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 55 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveWeierstrass.lean": {
+   "field_on_ring_algebra": 15,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 17 errors, first: failed to synthesize Field k. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/Abstract.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/Bases.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/CanonicalDivisor.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/ChartIdeal.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/Charts.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/ConstantField.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/DegreeBound.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/RiemannRoch/DifferentialLine.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/DivisorOrder.lean": {
+   "field_on_ring_algebra": 2,
+   "gratuitous_post_tau_fibre": 3,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/RiemannRoch/EulerChar.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/InftyRing.lean": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/Main.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/PairDimension.lean": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/PrincipalDivisor.lean": {
+   "field_on_ring_algebra": 6,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/Riemann.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/RiemannRoch/WeilDifferential.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/Stepanov/LevelSet.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound counts roots of a polynomial over a finite field F_q (multiplicity count of (X - x)^L | R). (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/Stepanov/LinearAlgebra.lean": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's coefficient choice is a dimension count of F-vector spaces (ker_ne_bot_of_finrank_lt on degreeLT F n), which needs F a field. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/Stepanov/Parameters.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound with the parameters chosen, a corollary of the finite-field statement in LevelSet. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/Stepanov/PointCount.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the point count of y^d = g(x) over a finite field F_q, split by the level sets g(x)^c = zeta; inverts the d-th root eta. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/Stepanov/Roots.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the number of d-th roots of an element of a finite field F_q with d | q - 1 (cyclic unit group). (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/Stepanov/Taylor.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's vanishing to order L at the points of a finite field F_q (x^q = x), the Frobenius step of the method. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/WeilLowerBound/ChartTower.lean": {
+   "field_on_ring_algebra": 3,
+   "gratuitous_post_tau_fibre": 3,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusPower.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/WeilLowerBound/GaloisAction.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/WeilLowerBound/Main.lean": {
+   "field_on_ring_algebra": 3,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/WeilLowerBound/NoDec.lean": {
+   "field_on_ring_algebra": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/WeilLowerBound/ProjectiveLine.lean": {
+   "field_on_ring_algebra": 1,
+   "gratuitous_post_tau_fibre": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about, not wrappers around a ring identity."
+  },
+  "QOU/MathlibExt/WeilLowerBound/RationalPlaces.lean": {
+   "field_on_ring_algebra": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/WeilLowerBound/Transport.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/WeilLowerBound/TwistedCount.lean": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/MathlibExt/WeilLowerBound/TwistedSum.lean": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields. (reason as in base-ring-exceptions.json.)"
+  },
+  "QOU/Nuclear/E0TowerCandidateDefinitions.lean": {
+   "chiral_q_on_bar_even": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. h_sq_add_four, h^2 + 4 = (q + qi)^2, relates the odd h = q - qi to the bar-even q + qi, so q itself has to be named."
+  },
+  "QOU/Nuclear/NPChargeSymmetryTheta.lean": {
+   "gratuitous_post_tau_fibre": 28,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R] with explicit inverses. The objects are endomorphisms of the free module on the eight basis tensors of V^(⊗3): braidings, spin flip and charge symmetry. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/Nuclear/NPPremiseNSuperselection.lean": {
+   "gratuitous_post_tau_fibre": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R] and an arbitrary R-algebra, with explicit inverses. The endomorphisms are the charge and the interaction that superselection is about. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/Nuclear/NPPremiseNTwoStrand.lean": {
+   "gratuitous_post_tau_fibre": 7,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is an identity between endomorphisms of the free module on the four basis tensors of V ⊗ V. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/EwTreePrefactorSources.lean": {
+   "chiral_q_on_bar_even": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. qTwo is the bar-even quantum integer q + qi; the detector counts the q in its definition."
+  },
+  "QOU/StandardModel/GaugeCommutantHighestWeight.lean": {
+   "gratuitous_post_tau_fibre": 11,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative domain, not a field; the domain is used to cancel q - q' between two weights, and over a ring with zero divisors the weight spaces need not be independent. The subject is the commutant of raising and weight operators on a module. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/GaugeCommutantHighestWeightGl3.lean": {
+   "gratuitous_post_tau_fibre": 19,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative domain, not a field; the domain is used to cancel q - q' between two weights, and over a ring with zero divisors the weight spaces need not be independent. The subject is the commutant of raising and weight operators on a module. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/GaugeCommutantHighestWeightGl3Model.lean": {
+   "gratuitous_post_tau_fibre": 6,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative domain, not a field; the domain is used to cancel q - q' between two weights, and over a ring with zero divisors the weight spaces need not be independent. The subject is the commutant of raising and weight operators on a module. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/GaugeCommutantHighestWeightModel.lean": {
+   "gratuitous_post_tau_fibre": 5,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative domain, not a field; the domain is used to cancel q - q' between two weights, and over a ring with zero divisors the weight spaces need not be independent. The subject is the commutant of raising and weight operators on a module. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/GaugeCommutantOperatorTensor.lean": {
+   "gratuitous_post_tau_fibre": 23,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative domain, not a field; the two-strand weights are separated by cancelling nonzero differences. The subject is the commutant of U_q(gl_2) and U_q(gl_3) among all linear endomorphisms. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/HeckeH3Model.lean": {
+   "gratuitous_post_tau_fibre": 4,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is about spans: the Lie closure of the photon directions is a submodule of H_3(q). The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/N18MixedCableRecouplingDefect.lean": {
+   "chiral_q_on_bar_even": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. defect_coefficient_forms rewrites a coefficient given in q and qi in bar-even form, so both sides have to be written."
+  },
+  "QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean": {
+   "gratuitous_post_tau_fibre": 48,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is about comodules and tensor powers of the two fibres (colour as a Deligne factor). The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/RankTwoProductFormGlue.lean": {
+   "gratuitous_post_tau_fibre": 29,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative domain, not a field; the product form is read off from the linear independence of thirty words. The subject is crossings as endomorphisms of a module. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/StandardModel/RankTwoProductFormModel.lean": {
+   "gratuitous_post_tau_fibre": 66,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative domain, not a field; the product form is read off from the linear independence of thirty words. The subject is crossings as endomorphisms of a module. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/VariationalBicomplex/CoactionBicommutant.lean": {
+   "gratuitous_post_tau_fibre": 58,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is about a coaction End(L) → A ⊗ End(L) and equivariant endomorphisms. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/VariationalBicomplex/EndComoduleAction.lean": {
+   "gratuitous_post_tau_fibre": 30,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing K] and a Hopf algebra A over it, L free of finite rank. The statement is about comodules and End(L); a finite free L is what makes End(L) a comodule. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/VariationalBicomplex/PointDerivationLeibniz.lean": {
+   "gratuitous_post_tau_fibre": 107,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing K]. The statement is about functionals on a bialgebra acting on tensor products of comodules. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "QOU/VariationalBicomplex/WeylAveraging.lean": {
+   "gratuitous_post_tau_fibre": 51,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is a linear projection of End(L) onto the inner derivations. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the item is stated for units 4 and 3u of a commutative ring; the field of characteristic 0 is an example."
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring. The remark needs a basis vector fixed by the reflection. Over a ring with 2 a unit the fixed submodule is only projective of rank one, and it need not be free, so the conjugacy is false in general."
+  },
+  "folio/quantum-observable-universe/appendix-standard-model/sm-colour-homfly-level-three.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the proposition is over a commutative ring. The field occurs in a remark after the proof that applies the vanishing criterion for quantum dimensions, where a product is zero only if a factor is."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/braids-and-knots-chapter-thread.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a chapter thread that tells the reader what the chapters prove; it names the definition and links it. No result is stated from the axioms here."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/colour-singlet-invariants.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where it reads q ≠ 0."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis-decomposition.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): items 1 and 3 are over a commutative ring. Item 2 is about irreducible modules: over a ring with an ideal 0 ≠ I ≠ R the submodule I·V_λ is proper, so the statement is false there. The splitting V^(⊗n) ≅ ⊕ V_λ ⊗ S_λ over a commutative ring is in prop:knot-eigenbasis-complete."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/hecke-semisimple-criterion.md": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where the side conditions hold by themselves and the criterion becomes the classical one."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/hecke-simple-modules-restricted.md": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): items 1 and 2 are over a commutative ring. Item 3 says that modules are simple and pairwise non-isomorphic, which is false over a ring with a proper nonzero ideal."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): stated and proved over a commutative ring. One sentence translates the unit hypothesis to a field; the last sentence reads off irreducibility, which is false over a ring with a proper nonzero ideal and is replaced there by item 5."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-detection.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): stated and proved over a nonzero commutative ring; the sentence translates the unit hypothesis to a field."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-spanning.md": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where q is not a root of unity and v_0 ≠ 0."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/modular-branching-rule.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the statement is about simple modules and simple submodules. Over a ring with a proper nonzero ideal I a nonzero free module M has the proper submodule I M, so it is not simple and the statement is false.",
+   "pr": "qou-aq30 late findings"
+  },
+  "folio/quantum-observable-universe/braids-and-knots/q-casimir-normalisation.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring; the sentence says what the cited book proves."
+  },
+  "folio/quantum-observable-universe/braids-and-knots/restricted-partitions-crystal.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): items 1 to 3 are combinatorial and name no ring. Item 4 labels the simple modules of the Hecke algebra, a classification that is false over a ring with a proper nonzero ideal.",
+   "pr": "qou-aq30 late findings"
+  },
+  "folio/quantum-observable-universe/braids-and-knots/why-b3.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): an exposition of why three strands occur; it names the one condition it starts from, 3(b)."
+  },
+  "folio/quantum-observable-universe/brings-surface/archimedean-condition-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/brings-surface/brings-surface-chapter-thread.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a chapter thread that tells the reader what the chapters prove; it names the definition and links it. No result is stated from the axioms here."
+  },
+  "folio/quantum-observable-universe/brings-surface/color-bundles.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the word is the physical field Φ on the base (a Higgs field), not a field of scalars."
+  },
+  "folio/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis-general-q.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is about simple modules and highest weights, and detection by the trace needs dim S_λ ≠ 0; it fails already in characteristic 2. The splitting over a commutative ring is in prop:knot-eigenbasis-complete."
+  },
+  "folio/quantum-observable-universe/brings-surface/exceptional-algebras-level-k.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): stated and proved over a commutative ring; the sentence says when the hypotheses hold in a field.",
+   "pr": "qou-aq30 late findings"
+  },
+  "folio/quantum-observable-universe/brings-surface/exceptional-algebras-local-modules.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): stated and proved over a commutative ring; the sentence says what the three parts mean over a field, where the modules are simple.",
+   "pr": "qou-aq30 late findings"
+  },
+  "folio/quantum-observable-universe/brings-surface/klein-icosahedral-quotient.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is about points of the projective line P^1(K) and which of them the sixty maps identify. The proof reads one zero factor off a product of sixty, and item 4 solves an equation of degree sixty over an algebraically closed field. A domain embeds in its fraction field, so nothing is lost there; with zero divisors item 2 fails."
+  },
+  "folio/quantum-observable-universe/brings-surface/type-d-algebra-level-k.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the block states the algebra over any commutative ring in which 2 is invertible, and the Temperley–Lieb case over a commutative ring. The field is kept only for the abstract fusion category of the first part, where the objects are simple and the fusion rules are read off from dimensions of morphism spaces."
+  },
+  "folio/quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction.md": {
+   "field_on_ring_algebra": 3,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where the hypothesis says that End(V ⊗ V) is two-dimensional and the braiding is not a scalar."
+  },
+  "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/eightfold-way/baryon-multiplets-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "reason": "Hand-reviewed 2026-12-24 (whole text): a section introduction that states no result. It names the axiom system because the section is conditional on it; the statements it points to carry their own hypotheses.",
+   "pr": "qou-aq30 second half"
+  },
+  "folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where the submodules I·(V ⊗ V*) are the two trivial ones; item 2 is the classical case SU(3) over ℂ."
+  },
+  "folio/quantum-observable-universe/eightfold-way/meson-octet-intro.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the submodules are classified over a commutative ring; the sentence adds that the two summands are irreducible over a field, which is false over a ring with a proper nonzero ideal."
+  },
+  "folio/quantum-observable-universe/eightfold-way/quantum-modules-no-symmetry.md": {
+   "field_on_ring_algebra": 3,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where q is not a root of unity."
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/observable-mtc-verlinde.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the sentence names the classical setting: a modular category has simple objects, which are defined over a field. The proposition itself is about one explicit category at a root of unity."
+  },
+  "folio/quantum-observable-universe/fluid-dynamics/tilting-modules-tensor-powers.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): stated over a commutative ring; a field is one example of a ring over which finitely generated projective modules are free, and the last paragraph specialises to a field.",
+   "pr": "qou-aq30 late findings"
+  },
+  "folio/quantum-observable-universe/information-theory/information-theory-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/information-theory/swampland-no-global-symmetry.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the sentence names the classical example of an affine algebraic group over a field, in the reading of the observability condition."
+  },
+  "folio/quantum-observable-universe/introduction/intro-key-results.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/c-equals-bar-iff-all-1dim.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where q is not a root of unity."
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/cemetery-group.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): a definition: τ is an alternating sum of dimensions of finite-dimensional graded modules over a KLR algebra, and dimension needs a field. The Lean definition works with the graded character, a list of homogeneous basis vectors."
+  },
+  "folio/quantum-observable-universe/knots-particles-confinement/shell-schur-weyl-self-duality.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring with unit quantum integers; the sentence translates that hypothesis to a field and names the idempotents there."
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/aether-classical-limit-canonical-ring.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring; the sentence compares two quadrics over a field, where the class of a determinant modulo squares decides."
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/causal-cone-energy-momentum-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent-chapter-thread.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a chapter thread that tells the reader what the chapters prove; it names the definition and links it. No result is stated from the axioms here."
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/lifting-zadachi-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/localized-knot-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/qu-to-qou.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): the passage from a quantum universe to an observable one is about the axioms, and each item states which of them it uses."
+  },
+  "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/mass-archimedean-realisation/jones-markov-weights-unique.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): restated over a commutative ring in which q and [1]_q, …, [n]_q are units (markov_weights_unique_ring); the sentence that names a field says that the hypothesis is then the semisimplicity criterion."
+  },
+  "folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-jimbo-model.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): restated over a commutative ring; the sentence translates the unit hypothesis of part 2 to a field, where q is not a root of unity."
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights-context.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a scope remark on which trace is used; it links the one condition that gives rank two."
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/markov-trace-gram-determinant.md": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the determinant is computed over a commutative ring; the remark after it lists the zeros of the determinant over a field, where zero and not a unit are the same."
+  },
+  "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-root-of-unity.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): stated and proved over a commutative ring; the sentence translates the hypothesis to a field and adds that no field is needed.",
+   "pr": "qou-aq30 late findings"
+  },
+  "folio/quantum-observable-universe/mass-habiro-plancherel/nilpotent-jordan-form-over-a-ring.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where the modules Q_j are free and the result is the usual Jordan form."
+  },
+  "folio/quantum-observable-universe/mass-habiro-plancherel/specht-module-recognition.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where the conditions say v ≠ 0 and dim V ≤ dim S^μ."
+  },
+  "folio/quantum-observable-universe/mass-habiro-plancherel/springer-from-point-counts.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the coefficients C are a commutative ring. The field k is the one over which GL_n(k) and its flags are taken; the count uses the Bruhat decomposition and Jordan forms, which fail over a general ring."
+  },
+  "folio/quantum-observable-universe/mass-theory/mass-algebraic-markov-gram-intro.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the sentence says that the result holds over a commutative ring and not only over a field."
+  },
+  "folio/quantum-observable-universe/mechanics-of-the-aether/discrete-energy-circulation-interpretation.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the interpretation of a proposition over a ring; the sentence counts harmonic velocities on a closed surface by a dimension over a field of characteristic 0."
+  },
+  "folio/quantum-observable-universe/models-of-qous/models-of-qous-chapter-thread.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a chapter thread that tells the reader what the chapters prove; it names the definition and links it. No result is stated from the axioms here."
+  },
+  "folio/quantum-observable-universe/models-of-qous/non-archimedean-models-intro.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the sentence reports the hypothesis of a cited theorem on Poisson structures."
+  },
+  "folio/quantum-observable-universe/observations/double-slit-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/predicted-spectra/dirac-square-spin-factor.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the word is the magnetic field, not a field of scalars."
+  },
+  "folio/quantum-observable-universe/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement and proof are over a commutative ring; the sentence says what the cited book treats."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/cup-eigenspace-vacuum-algebra.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): the items are stated over a commutative ring with explicit unit hypotheses; the definition is linked only where the text says which condition of it the result is about."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/dequantised-action.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a definition: it names the universe whose action is dequantised and lists the extra data it needs."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/differential-structures-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/dual-rigid-bimodule.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where relatively injective means injective."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-rigidity.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the sentence names the classical example of an affine algebraic group over a field; the quantum case that follows is over a commutative ring R."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/fibre-polynomial-growth.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the statement is over R; one sentence says that no field is needed and the other says what the cited paper proves.",
+   "pr": "qou-aq30 second half"
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/intro-heisenberg-commutator.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the Bloch group is defined for a field (the classes [x] need x and 1 - x invertible for every x ≠ 0, 1), and the trace field of the knot is the example."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/qou-existence-intro.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are over a commutative ring; the sentence translates the trivial radical to a field, where a finite-dimensional pairing is then perfect."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): part 4 is over a commutative ring; one sentence translates its unit hypothesis to a field, and the remark compares it with the classification over a field."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the definition is over a commutative ring; the sentence relates condition 3(b) to the cited classification of Artin-Schelter regular algebras, which is over a field.",
+   "pr": "qou-aq30 second half"
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the sentence says that the classical results are over a field and that the present ones are over a commutative ring."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/rees-rigid-dual.md": {
+   "field_on_ring_algebra": 2,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the results are stated and proved over a commutative ring; the sentence translates the hypothesis to a field, where every quotient F_n / F_(n-1) is projective."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-brings.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): an example that applies a theorem on rigid dualizing complexes, which are defined for algebras over a field (def:rigid-dualizing-complex)."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-complex.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the definition of Van den Bergh and Yekutieli–Zhang is for algebras over a field; over a base ring A ⊗ A^op has to be replaced by a derived tensor product, a different notion."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-equivalence.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): stated over a commutative ring with finitely generated projective comodules; the sentence says that over a field this is the classical reconstruction theorem."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): the proposition is over a commutative ring with explicit hypotheses; the definition is linked only in the remark after it."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/temperley-lieb-comodule-maps.md": {
+   "field_on_ring_algebra": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring; the sentence cites the corresponding theorem in the literature, which is over a field."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the statement is over a nonzero commutative Noetherian ring; one sentence gives a field as an example of a local ring and the other says what the cited paper proves.",
+   "pr": "qou-aq30 second half"
+  },
+  "folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.md": {
+   "overbundled_qou_axiom": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): an existence statement about models of the quantum-universe axioms over every commutative ring; the observable universe is named only in the scope remark, which says that these models do not extend to one."
+  },
+  "QOU/MassTheory/BridgeASimpleFibreNotHecke.lean": {
+   "gratuitous_post_tau_fibre": 29,
+   "reason": "Hand-reviewed 2026-12-24 (binders and statements): already over any commutative ring; only scalar_of_commute takes a domain, for the cancellation by q^2 - 1. The linear maps are the crossing, the group action, the cap and the endomorphisms on one, two and three strands, and the statement is about these operators on the fibre.",
+   "pr": "qou-aq30 late findings"
+  }
+ }
+}

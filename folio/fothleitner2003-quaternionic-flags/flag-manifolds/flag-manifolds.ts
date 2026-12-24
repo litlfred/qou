@@ -12,12 +12,12 @@ export default chapter({
     section({
       title: "Multiplicative actions",
       label: "sec:fl-multiplicative",
-      blocks: ["fl-multiplicative-action", "fl-kappa-multiplicative", "fl-action-multiplicative", "fl-action-multiplicative-proof", "fl-embeddings", "fl-embeddings-respect", "fl-embeddings-respect-proof"],
+      blocks: ["fl-multiplicative-action", "fl-kappa-multiplicative", "fl-kappa-multiplicative-proof", "fl-action-multiplicative", "fl-action-multiplicative-proof", "fl-embeddings", "fl-embeddings-respect", "fl-embeddings-respect-proof"],
     }),
     section({
       title: "Tetraplectic leaves and Bruhat cells",
       label: "sec:fl-leaves-and-cells",
-      blocks: ["fl-leaves-in-cells", "fl-leaves-in-cells-proof", "fl-leaves-as-orbits", "fl-leaves-are-cells", "fl-leaves-are-cells-proof"],
+      blocks: ["fl-leaves-in-cells", "fl-leaves-in-cells-proof", "fl-leaves-as-orbits", "fl-leaves-are-cells", "fl-leaves-are-cells-proof", "fl-leaves-are-cells-corrected", "fl-leaves-are-cells-corrected-proof", "fl-leaves-are-cells-corrected-scope"],
     }),
   ],
 });

@@ -102,7 +102,8 @@ from qou_substrate.constants import q_at
 from codata_constants import M_P_MEV_VALIDATION as MP, M_N_MEV_VALIDATION as MN
 q0 = mp.mpf(str(q_at()))
 W = json.load(open(ROOT / "computations/m-p-substrate-identity-50dps.witness.json"))["data"]["predictions"]
-Q0 = mp.mpf(W["Q_beta_MeV"]); me = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+Q0 = mp.mpf(W["Q_beta_MeV"]); me = +_CODATA_M_E
 Freq = (mp.mpf(str(MN)) - mp.mpf(str(MP)) - me) / Q0
 strand = ((q0 + 1 / q0) / 2) ** 3
 hb0 = 1 - 1 / q0; d20 = q0 + 1 / q0

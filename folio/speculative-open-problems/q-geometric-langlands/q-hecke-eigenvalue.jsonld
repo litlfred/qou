@@ -17,6 +17,9 @@
     "papers/speculative-open-problems/blocks/def-q-hecke-eigensheaf",
     "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity"
   ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-q-hecke-eigenvalue-sketch"
+  ],
   "cites": [
     "references/frenkel2007"
   ],

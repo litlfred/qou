@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-12T12:23:58.595612+00:00",
-  "commitSha": "e8c04d2b49fd5c0a492e5d3ed8964d5a73dd3765",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:06:07.419715+00:00",
+  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "assertions": [
     {
       "name": "exactly_two_slots_differ",
@@ -26,7 +26,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "|direct − expansion| = 7.7788e-62 at 60 dps"
+      "source": "|direct − expansion| = 1.1668e-61 at 60 dps"
     },
     {
       "name": "residual_still_minus_15_4514_pct",
@@ -54,24 +54,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 108,
   "computation": "qbeta-nucleon-flip-skein-expansion",
   "scriptFile": "qbeta_nucleon_flip_skein_expansion_probe.py",
-  "scriptHash": "9c2dd0a90fd1",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "612aa64b2455",
+  "scriptCommitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -109,7 +109,7 @@
     "delta": {
       "direct": "-0.158016004341491298055061430273",
       "three_term_expansion": "-0.158016004341491298055061430273",
-      "abs_gap": "7.7787691e-62",
+      "abs_gap": "1.1668154e-61",
       "s_term": "-0.161314845979396504865080121471",
       "s2_term": "0.00329884163790520681001869119864",
       "s2_over_s_pct": "2.044970888"

@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-exterior-square-borromean",
     "papers/quantum-observable-universe/blocks/prop-em-coupling-projection"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-em-coupling-bring-zero-mode-sketch"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995",

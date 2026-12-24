@@ -21,10 +21,45 @@
    "pr": "branch claude/lean-backing-mass-endo-mol-2026-12-07",
    "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: the centre argument is stated over any CommRing with the Wedderburn split as a hypothesis (central_block_scalar_of_split, central_eq_sum_of_split, same file); only the instantiation at H_{n+1}(q) is over a field. The split fails over Z[q,q^-1] (for n+1 = 2 the idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit) and at roots of unity, where H_n(q) is not semisimple; heckeWedderburnF is proved only over fields. Primitivity uses c^2 = c => c in {0,1}, false in a non-domain such as Z x Z."
   },
+  "BraidKnotOctonion/GelfandZetlinTrace.lean": {
+   "field-class": 1,
+   "pr": "branch claude/biane-characters-concentrate (bean qou-bia2)",
+   "reason": "Hand-reviewed 2026-12-22: the file is about the basis of a Specht module on which the Jucys-Murphy elements are diagonal. Over Z the eigenvectors span only a sublattice (for S_3 and the shape (2,1) the two eigenvectors of (1 2) have index 2), and separating two content vectors divides by a difference of contents. The Wedderburn splitting it uses (SpechtWedderburnGeneral) is proved only over fields. Everything about the inclusion S_q < S_{q+1} and the powers of the last Jucys-Murphy element is over any commutative ring, in SymmetricGroupInclusion.lean and StarTranspositionWords.lean."
+  },
+  "BraidKnotOctonion/HeckeCharacterBaseChange.lean": {
+   "field-class": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: one theorem of the file, blockChar_eq_character, has a field binder. It compares the ring character with the seminormal character, which is defined over a field, and is applied to the fraction field of the universal ring Z[t^±1, [k]^-1]. Every other declaration, and every result that uses it, is over a commutative ring."
+  },
+  "BraidKnotOctonion/HeckeCharacterPairQuantumIntegers.lean": {
+   "field-class": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: one section has a field binder: the identity over the fraction field of the universal ring Z[t^±1, [k]^-1], where the seminormal characters are defined. The results of the file, char_parabolic and char_pair, are over a commutative ring and follow by base change."
+  },
+  "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-character-table (bean qou-w8cg)",
+   "reason": "Hand-reviewed 2026-12-22: that a trace is determined by one word for each cycle type is proved over any commutative ring with q a unit, in the same file and in HeckeTemperleyLieb/HeckeCocenterCycleTypes.lean. Only the second half is over a field: heckeChar and heckeChar_linearIndependent (Schur orthogonality) are proved only over fields of characteristic zero, and over Z[q,q^-1] the table is not invertible (for n = 2 its determinant is -(q + q^-1))."
+  },
   "BraidKnotOctonion/HeckeJucysMurphySymmetricCenter.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HeckeBranchedBasis.lean": {
+   "field-class": 1,
+   "pr": "branch claude/ihy2-hecke-branched-basis-7rv0kw",
+   "reason": "Hand-reviewed 2026-12-22: the commuting matrix-unit decomposition (MathlibExt/CommutingUnitFamilies) is over any commutative ring, in its own file. This file applies it to the seminormal module of H_{M+1}(q), whose matrix units come from heckeWedderburnF, which is proved only over fields; the multiplicity is the finrank of a subspace."
+  },
+  "BraidKnotOctonion/HeckeBranchedTrace.lean": {
+   "field-class": 1,
+   "pr": "branch claude/ihy2-hecke-branched-basis-7rv0kw",
+   "reason": "Hand-reviewed 2026-12-22: the block trace lemma LinearMap.trace_comp_eq_sum_blocks is over any commutative ring, in the same file. Only the Hecke application is over a field, because the block decomposition HeckeBranched.phi rests on heckeWedderburnF, proved only over fields."
+  },
+  "BraidKnotOctonion/HeckeLittlewoodRichardson.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-littlewood-richardson",
+   "reason": "Hand-reviewed 2026-12-22: the Littlewood-Richardson identity for characters of words, and the uniqueness of its coefficients, are over any commutative ring in which q and the 1 - q^m are units, in the same file. Only the identification with the restriction multiplicity is over a field: the multiplicity is the finrank of a subspace (lrMult), and heckeWedderburnF is proved only over fields."
   },
   "BraidKnotOctonion/HeckeMixedBlockWeight.lean": {
    "field-class": 1,
@@ -32,21 +67,26 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (70 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/HeckeParabolicCharacter.lean": {
+   "field-class": 1,
+   "pr": "branch lane2-markov-weights (bean qou-dk0e; same stack as qou-gl34)",
+   "reason": "Hand-reviewed 2026-12-22: the trace argument is stated over any commutative ring in MathlibExt/SplitRestriction.lean, and the block inclusions are over any commutative ring in the same file. Only the instantiation at H_n(q) is over a field: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit, and the multiplicity is the finrank of a subspace."
+  },
   "BraidKnotOctonion/HeckeSimpleModules.lean": {
    "field-class": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (23 errors; first: failed to synthesize NeZero 1). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "BraidKnotOctonion/HeckeTowerNotFaithful.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "BraidKnotOctonion/HeckeTrivialBlockWeight.lean": {
    "field-class": 1,
    "field-tactic": 3,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (52 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HyperellipticZ5Uniqueness.lean": {
+   "field-class": 1,
+   "pr": "branch lane2-markov-weights (bean qou-9dai)",
+   "reason": "Hand-reviewed 2026-12-22: substitutions, curves, isomorphisms (with units) and the two normal forms are over any commutative ring in the same file. The classification fails over a ring: over Z[zeta_5, 1/10] the curve y^2 = x^5 z - 2 z^6 has the symmetry x -> zeta_5 x, but it is not isomorphic to y^2 = x^5 z - z^6, because five of its six branch points (the fifth roots of 2) are not defined over that ring, while those of the other curve are. Bolza's theorem needs an algebraically closed field."
   },
   "BraidKnotOctonion/JimboImageTower.lean": {
    "field-class": 1,
@@ -72,6 +112,11 @@
    "field-class": 1,
    "pr": "#11794",
    "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
+  },
+  "BraidKnotOctonion/ObservationTraceEveryN.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-character-table (bean qou-1jrr)",
+   "reason": "Hand-reviewed 2026-12-22: the trace laws of the observation map are stated over any commutative ring; only observation_eq_sum_heckeChar, the expansion in irreducible characters, is over a field, because heckeChar is built from the seminormal representation over a field, where the 1 - q^m are invertible."
   },
   "BraidKnotOctonion/OcneanuMarkovStabilisation.lean": {
    "field-class": 1,
@@ -122,9 +167,19 @@
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
   "BraidKnotOctonion/QuantumGLGenericField.lean": {
-   "field-class": 9,
+   "field-class": 5,
    "pr": "branch claude/schur-weyl-generic-q-2026-12-07 (owner card 2026-12-07, bean qou-gl34)",
    "reason": "Hand-reviewed 2026-12-07: the statements are about dimensions of matrix algebras and commutants (finrank, the bicommutant of a semisimple module, an ordered field for the dot-product complement); they need a field. The operators themselves are stated over a commutative ring (gensR, strandBraid) and the proof specialises from Q[T, T^-1]."
+  },
+  "BraidKnotOctonion/QuantumGLHWDimEq.lean": {
+   "field-class": 1,
+   "pr": "branch lane2-markov-weights (stack of beans qou-gl34, qou-gl343, qou-vfgm)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, moved here from QuantumGLHWDim.lean and weakened from an ordered field to any field. The statement dim HW_mu = f^mu is about the finrank of a subspace. Same stack as QuantumGLIsotypic.lean and QuantumGLGenericField.lean, already excepted under qou-gl34: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit."
+  },
+  "BraidKnotOctonion/QuantumGLHighestWeight.lean": {
+   "field-class": 2,
+   "pr": "branch lane2-markov-weights (stack of beans qou-gl34, qou-gl343, qou-vfgm)",
+   "reason": "Hand-reviewed 2026-12-22: two binders. A one-dimensional subspace is spanned by any nonzero vector, and dim(M_lambda meet HW_mu) is read off as a trace of an idempotent, which needs a field of characteristic 0. Same stack as QuantumGLIsotypic.lean and QuantumGLGenericField.lean, already excepted under qou-gl34: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit."
   },
   "BraidKnotOctonion/QuantumGLIsotypic.lean": {
    "field-class": 5,
@@ -132,23 +187,35 @@
    "pr": "branch claude/schur-weyl-isotypic-2026-12-07 (owner 2026-12-07, bean qou-gl34)",
    "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: this is only the field instantiation layer. The decomposition itself is stated over any CommRing in MathlibExt/SplitIsotypic.lean, with the Wedderburn split as a hypothesis. The split H_n(q) = prod End(S_lambda) fails over a ring: over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit, and at a root of unity H_n(q) is not semisimple. heckeWedderburnF is proved only over fields."
   },
-  "BraidKnotOctonion/QuantumSl2CGGeneral.lean": {
+  "BraidKnotOctonion/QuantumGLNotRootOfUnity.lean": {
    "field-class": 1,
-   "field-tactic": 10,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+   "pr": "branch lane2-markov-weights (stack of beans qou-gl34, qou-gl343, qou-vfgm)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, any field, no order and no characteristic. The statements compare dimensions of highest-weight spaces, use simple modules and the bicommutant of a semisimple module. Same stack as QuantumGLIsotypic.lean and QuantumGLGenericField.lean, already excepted under qou-gl34: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit."
   },
-  "BraidKnotOctonion/QuantumSl2Irreps.lean": {
+  "BraidKnotOctonion/QuantumSl2FiniteDimBraiding.lean": {
    "field-class": 1,
-   "field-tactic": 11,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-saiv; stack of qou-kd9k)",
+   "reason": "Hand-reviewed 2026-12-22, instantiation layer of the U_q(sl2) stack excepted under qou-kd9k. The hexagons, Yang-Baxter and the braid action are proved over any commutative ring for weight modules (QuantumSl2WeightRMatrix, QuantumSl2WeightBraidAction); this file only shows that finite-dimensional type-1 modules over a field are weight modules. The ring statement fails over Z[q,q^-1]: in V_0 + V_2 with weight vectors v and w_2, w_0, w_-2, the submodule spanned by v + w_2, (q^2-1)w_2, [2]w_2, w_0, w_-2 is stable but does not contain w_2, because (q^2-1, q+q^-1) is a proper ideal."
   },
-  "BraidKnotOctonion/QuantumWeylColourSwap.lean": {
+  "BraidKnotOctonion/QuantumSl2NotRootOfUnity.lean": {
    "field-class": 1,
-   "field-tactic": 3,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (84 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "pr": "branch lane2-markov-weights (stack of beans qou-gl34, qou-gl343, qou-vfgm)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, any field. It is the two-dimensional case of quantum_schur_weyl_duality, plus Lagrange interpolation at the points q^(n-2k), which divides by their differences. Same stack as QuantumGLIsotypic.lean and QuantumGLGenericField.lean, already excepted under qou-gl34: heckeWedderburnF is proved only over fields, because over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit."
+  },
+  "BraidKnotOctonion/RossoJonesSpecht.lean": {
+   "field-class": 1,
+   "pr": "branch claude/rosso-jones-specht-7rv0kw",
+   "reason": "Hand-reviewed 2026-12-23: the tensor model it bridges (Em, S, Wmod in SchurWeylTrace) is defined over a field because its operators carry q inverse; the Specht step is exists_hwSpace_equiv_specht, over a field of characteristic 0 since modules are compared by traces."
+  },
+  "BraidKnotOctonion/TensorTowerLimit.lean": {
+   "field-class": 1,
+   "pr": "bean qou-lxvm",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, any field. Only the span statement uses it, through isotypicDecomp and quantum_schur_weyl_duality_sl2, which are over a field (already excepted under qou-gl34); the intertwining, injectivity and non-equivariance lemmas are over a commutative ring."
+  },
+  "BraidKnotOctonion/RossoJonesForm.lean": {
+   "field-class": 1,
+   "pr": "qou-q425",
+   "reason": "Hand-reviewed: a minimal idempotent is defined by the rank (finrank of the range) of its image in a block, and the radical and the vanishing of d_lambda cancel nonzero elements; both need a field. The quantities d_lambda = prod [2+c]/[h] and the Wedderburn isomorphism used here are over a field as well."
   },
   "BraidKnotOctonion/Sl3AltBlockUnits.lean": {
    "field-class": 1,
@@ -165,6 +232,11 @@
    "field-tactic": 7,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (72 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/TemperleyLiebCommutantGL2.lean": {
+   "field-class": 1,
+   "pr": "#17395 (TL ≅ U_q(gl_2) commutant, qou-voa6); owner approved this entry on a decision card 2026-12-22 18:02Z",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. The isomorphism TL_{m+1}(q+q^-1) ≅ commutant of U_q(gl_2) on V^(m+1) combines range_rhoGL_eq_commutant_generic (already an exception here, field-bound) with tlRep_injective (in the baseline, field-bound); the identification of the range with the centralizer is a dimension count over a field. q is transcendental over Q, so the statement is generic, not at a specialised value."
   },
   "BraidKnotOctonion/Topology/PL/BraidClosureUnknot.lean": {
    "field-class": 1,
@@ -211,12 +283,6 @@
    "pr": "#11432",
    "reason": "Haar budget sign for 0 < q: the statement is an inequality over a strictly ordered field and divides by positive q-numbers; its ring core is OqSU2BudgetLittleQJacobi (CommRing, IsUnit hypotheses)."
   },
-  "CompactQuantumMetrics/OqSU2HaarHankel.lean": {
-   "field-class": 1,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (2 errors; first: Tactic `rewrite` failed: Did not find an occurrence of the pattern (haarState ?q) (zeta ?q ^ ?k) in the target). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "CompactQuantumMetrics/OqSU2HaarPositivity.lean": {
    "field-class": 5,
    "field-tactic": 1,
@@ -231,14 +297,8 @@
   },
   "CompactQuantumMetrics/PickKernelSOS.lean": {
    "field-class": 1,
-   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
-  },
-  "HeckeTemperleyLieb/CoherentBranchingFraction.lean": {
-   "field-class": 2,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (4 errors; first: failed to synthesize HDiv R R ?m.15). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "HeckeTemperleyLieb/HeckeCarrierInstancesAndFormalDischarge.lean": {
    "field-class": 2,
@@ -259,58 +319,52 @@
   "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
    "field-class": 4,
    "pr": "#11438",
-   "reason": "Springer correspondence for GL_n: nilpotent orbits over an algebraically closed field k and representations over an algebraically closed char-0 field C (IsAlgClosed)."
+   "reason": "The source's setting: SpringerData and SpringerThm21 state Shoji's Theorem 2.1 for l-adic cohomology, with both fields algebraically closed. The group, the unipotents, conjugation and IsoToSpecht are over any commutative ring."
   },
-  "HeckeTemperleyLieb/TLBraidedModular.lean": {
+  "HeckeTemperleyLieb/HyperplaneCount.lean": {
    "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the braid-derived S-matrix equals S via the vacuum and cable rows; S-matrix nondegeneracy itself is over a domain"
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "The count theta*(q-1)+1 = q^(dim W - dim A) holds over a field with q elements only. Over Z/4 there are 16-4 linear maps of R^2 onto R and two units, so theta = 6 and 6*3+1 is not 16. The count over any commutative ring is card_rankOneQuot (FreeFlag.lean), from which this file derives the field case."
   },
-  "HeckeTemperleyLieb/TLCableLoop.lean": {
+  "HeckeTemperleyLieb/NilpotentJordanType.lean": {
    "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the cable recursion and cable_trace are over a commutative ring with A and [k] units"
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "The type read from ranks, which determines the class only over a field: on Z^2 the nilpotents e2 -> e1 and e2 -> 2 e1 have the same ranks and are not conjugate. The Jordan form over any ring, read from the modules Q_j, is NilpotentOverRing.lean."
   },
-  "HeckeTemperleyLieb/TLCupCapCorner.lean": {
+  "HeckeTemperleyLieb/SpechtSignCharacterisation.lean": {
+   "field-class": 1,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "Two statements that are false over a ring: every invariant submodule has an invariant complement (2Z in Z has none), and a non-zero vector survives in a map to some Specht module (Z/2 over Z has no non-zero map to a free module). Everything else in the file is over any commutative ring, and the recognition theorem is over any commutative ring with n! a unit (SpechtRecognition.lean)."
+  },
+  "HeckeTemperleyLieb/SpringerCorrespondenceProof.lean": {
+   "field-class": 6,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "The base k is a field: the hypotheses count points over the finite fields of the characteristic of k and compare unipotents by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring with n! a unit (springer_of_topCounts_ring); the clauses about irreducible representations are for a coefficient field of characteristic 0."
+  },
+  "HeckeTemperleyLieb/GarsiaProcesiFlags.lean": {
+   "field-class": 1,
+   "pr": "qou-tits (Springer 2.1, algebraic model)",
+   "reason": "Counts flags over F_q, as in StrictFlagCount.lean. The coefficient ring of the Garsia-Procesi ring is any non-zero commutative ring."
+  },
+  "HeckeTemperleyLieb/SpringerGarsiaProcesi.lean": {
+   "field-class": 6,
+   "pr": "qou-tits (Springer 2.1, algebraic model)",
+   "reason": "The base k is a field: unipotents are compared by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring (gpTop_dual), with n! a unit for the Specht module itself (gpTop_specht, springer_gp_ring); the instance of SpringerData needs that structure's algebraically closed fields."
+  },
+  "HeckeTemperleyLieb/SpringerDataExists.lean": {
    "field-class": 3,
-   "pr": "#11438",
-   "reason": "Completeness of the simples of the semisimplified Temperley–Lieb tower; classifying simple idempotents up to equivalence needs a field (bean hkmt)."
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "The base k is a field as in SpringerCorrespondenceProof.lean. The representations exist over every non-zero commutative ring with n! a unit (exists_topCounts); the instance of SpringerData needs that structure's algebraically closed fields."
   },
-  "HeckeTemperleyLieb/TLGaussSumModulus.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "upstream-bound: level_functional_equation_and_modulus uses braid_modular_relation of TLBraidedModular, which is field-bound at a primitive root of unity; the Gauss-sum identity itself is over a commutative ring"
-  },
-  "HeckeTemperleyLieb/TLGlued.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "The glued K-linear category of the semisimplified Temperley–Lieb tower over all strand counts; built on the negligible quotient over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLHopfLinkRow.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the Hopf trace and e·p·e identity are over a commutative ring with A and [k] units"
-  },
-  "HeckeTemperleyLieb/TLNegligibleQuotient.lean": {
+  "HeckeTemperleyLieb/StrictFlagCount.lean": {
    "field-class": 2,
-   "pr": "#11438",
-   "reason": "Quotient of the Temperley–Lieb tower by the negligible ideal at a primitive root of unity, and its list of simples; semisimplification needs a field (bean hkmt)."
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "Counts over F_q, uniform in q: f^lambda q^n(lambda) + O(q^(n(lambda)-1)). It rests on card_hyper, which fails over Z/4 (see HyperplaneCount). The uniqueness of the flag of columns is over any commutative ring (freeFlag_cols in FreeFlag.lean)."
   },
-  "HeckeTemperleyLieb/TLQuotientModularData.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "Braiding and S/T modular data on the semisimplified Temperley–Lieb quotient; a modular category over a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLSemisimpleQuotient.lean": {
-   "field-class": 1,
-   "pr": "#11438",
-   "reason": "Which Jones–Wenzl projectors survive semisimplification at a root of unity; semisimplification and simple objects need a field (bean hkmt)."
-  },
-  "HeckeTemperleyLieb/TLSpinChainMarkovTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 8,
-   "pr": "#11601",
-   "reason": "the vacuum row from the spin-chain Markov trace is field-bound at a primitive root of unity (as TLVacuumRowFromJonesWenzl); the U_q(sl₂) spin-chain representation itself is restatable with q a unit (follow-up)"
+  "HeckeTemperleyLieb/StrictFlagDominance.lean": {
+   "field-class": 2,
+   "pr": "qou-spg1 (Springer 2.1)",
+   "reason": "The field case, in terms of dimensions, of dom_of_freeFlag (FreeFlag.lean), which is over any non-zero commutative ring; and the equality case, which compares dimensions n(nu) and n(mu) through it."
   },
   "HeckeTemperleyLieb/TLVacuumRowFromJonesWenzl.lean": {
    "field-class": 1,
@@ -334,11 +388,6 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (10 errors; first: typeclass instance problem is stuck, it is often due to metavariables HDiv (?m.47 k) K K /home/user/qou/folio/). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "MathlibExt/BostConnesCited.lean": {
-   "field-class": 3,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "MathlibExt/CellularHodgeAndDolbeaultSplit.lean": {
    "field-class": 2,
    "field-tactic": 1,
@@ -351,12 +400,6 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (48 errors; first: failed to synthesize HDiv ℕ ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "MathlibExt/Electrical/CitedStarTriangle.lean": {
-   "field-class": 1,
-   "field-tactic": 18,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (64 errors; first: failed to synthesize HDiv K K ?m.17). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "MathlibExt/Electrical/ConstructiveStrataClassification.lean": {
    "field-class": 5,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
@@ -367,21 +410,9 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/FacetBrocardSpiral.lean": {
-   "field-class": 2,
-   "field-tactic": 5,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (17 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "MathlibExt/Electrical/FacetSqrt3Flip.lean": {
    "field-class": 1,
    "field-tactic": 18,
-   "pr": "#11432",
-   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
-  },
-  "MathlibExt/Electrical/FacetSqrt3FlipEnergy.lean": {
-   "field-class": 1,
-   "field-tactic": 5,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
@@ -395,6 +426,11 @@
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/KenyonWilson.lean": {
+   "field-class": 3,
+   "pr": "issue #17776",
+   "reason": "The Laplacian identities are over a commutative ring (grove_response, grove_resistance). Only their connected-network form is field-bound: it divides grove sums that are positive by order, and uses effRes and the Kron reduction, which divide by arbitrary positive conductances."
   },
   "MathlibExt/Electrical/Kirchhoff.lean": {
    "field-class": 1,
@@ -425,7 +461,7 @@
   },
   "MathlibExt/Electrical/LadderContinuedFraction.lean": {
    "field-class": 2,
-   "field-tactic": 4,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (33 errors; first: failed to synthesize HDiv K K ?m.58). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -439,6 +475,11 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
+  "MathlibExt/Electrical/Reactance.lean": {
+   "field-class": 1,
+   "pr": "issue #17776",
+   "reason": "Foster's canonical form A*w - B/w + sum rho*w/(p^2 - w^2) is a function on all regular frequencies w; its poles, slope and sign changes divide by every nonzero difference p^2 - w^2 and use the order."
+  },
   "MathlibExt/Electrical/RefinementTower.lean": {
    "field-class": 2,
    "pr": "#11432",
@@ -448,6 +489,11 @@
    "field-class": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/SeriesParallel.lean": {
+   "field-class": 1,
+   "pr": "issue #17776",
+   "reason": "Resistor-network statement over a strictly ordered field: series and parallel laws for effRes, which divides by arbitrary positive conductances; a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
   "MathlibExt/Electrical/SeriesSubdivision.lean": {
    "field-class": 2,
@@ -460,12 +506,6 @@
    "field-tactic": 1,
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
-  },
-  "MathlibExt/Electrical/StarTriangleDuality.lean": {
-   "field-class": 1,
-   "field-tactic": 4,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "MathlibExt/Electrical/StellarAll.lean": {
    "field-class": 1,
@@ -491,21 +531,11 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/TetFlipWindow.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (7 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "MathlibExt/Electrical/TopologicalFoldingRebound.lean": {
    "field-class": 2,
    "field-tactic": 4,
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (45 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "MathlibExt/Electrical/VoltageLaw.lean": {
-   "field-class": 1,
-   "pr": "#11432",
-   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
   "MathlibExt/FunctionField/ThakurGammaFinite.lean": {
    "field-class": 2,
@@ -517,11 +547,6 @@
    "field-class": 2,
    "pr": "#11573",
    "reason": "Gauss and Jacobi sums over a finite field: Mathlib's gaussSum and jacobiSum take a multiplicative character of a finite field F (the field structure supplies F^× as a cyclic group and the character orthogonality), so the binder is the hypothesis of the Mathlib API, not a division in this file."
-  },
-  "MathlibExt/HasseDavenportTwo.lean": {
-   "field-class": 1,
-   "pr": "#11573",
-   "reason": "Hasse-Davenport for a character of order two over a finite field: Mathlib's gaussSum, jacobiSum and quadraticChar take a finite field F (cyclic F^×, the square-root count and the substitution x = (1+y)/2 need 2 invertible in F). The coefficient ring R stays a commutative domain."
   },
   "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": {
    "field-class": 1,
@@ -544,6 +569,41 @@
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11: the distribution relation sums ζ^a/(1 − ζ^a) over a primitive N-th root ζ in K, and twistLi uses the power-series inverse (1 − z·e^{−h})⁻¹; over a commutative ring 1 − ζ^a need not be a unit (in ℤ[ζ_p], 1 − ζ generates the prime over p), so these statements need a field (char 0 for the e^{−h} and Bernoulli coefficients). Its four field_simp calls were replaced by unit certificates."
   },
+  "MathlibExt/QuantumClassification.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, the field K of the modules. The statement classifies simple modules over a field. The proof cancels quantum integers [m] with m not 0, which vanish in some rings with q a unit. The identity of quantum integers used is over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumFieldExtension.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder for the field K and its extension L. The statement passes simplicity from K to L, and simplicity fails over a ring: over k[t] the trivial module has the stable submodule t k[t]. The proof uses linear forms on L as a vector space over K."
+  },
+  "MathlibExt/QuantumFundamentalModules.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder, for the last theorem only. It takes tensor products of nonzero vectors, and v ⊗ w = 0 with v, w not zero happens over a ring: 2 ⊗ 1 = 0 in Z/4 ⊗ Z/2. The Fock module and the tensor product of vectors killed by all E_i are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumGenericTypeA.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the instantiation at a transcendental number q in a field L of characteristic 0, compared with a field k of characteristic 0; two binders in each of its two sections. It only collects results from the other files of this stack. Transcendence is needed over a field: it makes the nonzero polynomials in q invertible."
+  },
+  "MathlibExt/QuantumSimplicity.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: two section binders, the field of fractions K of a principal ideal domain A and the residue field k where q becomes 1. The conclusion, simplicity over K, is a statement over a field; over A the submodule cL of the lattice L is stable for every non-unit c. The lattice, its specialisation and the reduction lemma are over commutative rings (QuantumWeightModule, exists_reduction)."
+  },
+  "MathlibExt/QuantumTensorRule.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder for each of the two fields compared, K for q and k for 1. The proof removes direct summands one at a time, which needs complete reducibility, false over k[t] (see QuantumWeightReducibility), and it reads dimensions from traces of projections in characteristic 0. The tensor product of weight modules is over any commutative ring (QuantumWeightTensor)."
+  },
+  "MathlibExt/QuantumWeightReducibility.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field K of the modules, and the residue field k of the last theorem, where q becomes 1. The conclusion fails over a ring: over k[t] the stable submodule t k[t] of the trivial module has no complement. The symmetry of the quantum binomials, the dual module and the lattice of stable submodules are over commutative rings in the same file."
+  },
   "MathlibExt/RiemannRochRationalAndGlobalResidueZero.lean": {
    "field-class": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
@@ -565,6 +625,11 @@
    "pr": "#11519",
    "reason": "The cited Kuniba-Okado birational 3D R (eq. 2.42) is defined through a generic Div, shared verbatim with the tropical semiring; a commutative ring has no Div, so the rational-map statements need a field."
   },
+  "MathlibExt/TorsionFreeDependence.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-eajhj5",
+   "reason": "Hand-reviewed 2026-12-23: the result is over any commutative ring without additive torsion. The one [Field K] sits in the hypothesis, which quantifies over the fields of characteristic zero that decide the question; the clearing-of-denominators lemma is over any localization."
+  },
   "MathlibExt/TowerMittagLeffler.lean": {
    "field-class": 1,
    "pr": "#11519",
@@ -575,33 +640,25 @@
    "pr": "branch claude/sl2-spin-labels (spin labels, generic q)",
    "reason": "Hand-reviewed 2026-12-15 (qou-kd9k, owner tap 'A: both, build U_q layer'): one section binder [Field 𝕜], q not a root of unity. The classification of simple finite-dimensional U_q(sl2)-modules (Kassel Ch. VI) needs a field: nonvanishing of q-q^{-1}, of the quantum integers [n] and of [n]! is cancelled, and simplicity and dimension are vector-space notions. Every commutation identity (k e^j = q^{2j} e^j k, (q-q^{-1}) e f^{l+1} x = [l+1] f^l A_l x, e^r f^r = [r]! P_r) is proved over a commutative ring in the same file."
   },
-  "MathlibExt/ZetaTwoCusps.lean": {
-   "field-class": 2,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (2 errors; first: failed to synthesize HDiv K K ?m.5). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  "MathlibExt/UqSl2CompleteReducibility.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq; stack of qou-kd9k)",
+   "reason": "Hand-reviewed 2026-12-22, same stack as MathlibExt/UqSl2Classification.lean (qou-kd9k): one section binder. The ring statement fails even when every quantum integer is a unit: for R = Q(q)[t] and the trivial module R, the stable submodule tR has no complement. The Casimir, its centrality, the restriction to stable submodules and the highest-weight span are proved over any commutative ring in the same file."
+  },
+  "MathlibExt/WeylSimplicity.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section binder [Field k], characteristic 0. The conclusion is that a highest-weight module is simple, which fails over a ring: over k[t] the trivial module k[t] has the stable submodule t k[t]. The proof cancels the nonzero integers in the eigenvalues of the Casimir operator. The operator itself (TypeACasimir) is built in any ring without 2-torsion, and the relations at q = 1 are proved over any commutative ring in the same file."
   },
   "QCalculus/BraidKnot/TowerUrsellConnected.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (8 errors; first: failed to synthesize HDiv K ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QCalculus/GaroufalidisWheelerPochhammerModule.lean": {
-   "field-class": 1,
-   "field-tactic": 2,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (17 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QCalculus/GaroufalidisWheelerSlash.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (28 errors; first: failed to synthesize HDiv K K ?m.36). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QCalculus/HabiroColoredJones.lean": {
-   "field-class": 4,
-   "field-tactic": 2,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QCalculus/HabiroTrefoil.lean": {
    "field-class": 1,
@@ -620,15 +677,30 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (44 errors; first: failed to synthesize Nontrivial K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
+  "QCalculus/QPartialFractions.lean": {
    "field-class": 1,
-   "pr": "#11549",
-   "reason": "chiral_odd_rank_two is a matrix-rank statement (Matrix.rank, rank_diagonal) over a field; rank as dimension count needs a division ring, so there is no ring core to split off."
+   "pr": "qou-gwc1",
+   "reason": "Hand-reviewed 2026-12-22: partial fractions. The proof is Lagrange interpolation, which Mathlib states over a field, and the statements divide by the differences 1 - a_i/a_j of the poles and by the finite q-Pochhammer symbols at the residues."
   },
-  "QOU/BraidsAndKnots/ColourFlavourMirrorRow.lean": {
+  "QCalculus/VanDerPutReversatClassification.lean": {
    "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (43 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "pr": "branch claude/lane3-vdpr-prop13-1797969600 (Prop. 1.3 of van der Put-Reversat)",
+   "reason": "Hand-reviewed 2026-12-22: classification of irreducible modules over K((z)) for K algebraically closed; it uses Irreducible and SlopeFamily, and dimension over the field K((z)). The part that holds over a commutative ring is in QOU/Core/VanDerPutReversatAlgebra.lean."
+  },
+  "QCalculus/VanDerPutReversatIrreducible.lean": {
+   "field-class": 1,
+   "pr": "branch claude/lane3-vdpr-prop13-1797969600 (Prop. 1.3 of van der Put-Reversat)",
+   "reason": "Hand-reviewed 2026-12-22: irreducibility of a finite-dimensional module over the field K((z)): the argument divides a vector of least support by one of its coordinates. Over a commutative ring the statement fails, since an ideal I of K gives the stable submodule I((z))^n. The part that holds over a commutative ring is in QOU/Core/VanDerPutReversatAlgebra.lean."
+  },
+  "QCalculus/VanDerPutReversatSlices.lean": {
+   "field-class": 1,
+   "pr": "branch claude/lane3-vdpr-prop13-1797969600 (Prop. 1.3 of van der Put-Reversat)",
+   "reason": "Hand-reviewed 2026-12-22: the scalar equation is solved by dividing by the values P(rho p^m), nonzero but not units in a ring, and the Newton slope uses the order of a product of Laurent series, additive only over a domain. The part that holds over a commutative ring is in QOU/Core/VanDerPutReversatAlgebra.lean."
+  },
+  "QCalculus/VanDerPutReversatSlopeFamily.lean": {
+   "field-class": 1,
+   "pr": "branch claude/lane3-vdpr-prop13-1797969600 (Prop. 1.3 of van der Put-Reversat)",
+   "reason": "Hand-reviewed 2026-12-22: a linear relation between the iterates of a vector exists by dimension over the field K((z)), is made monic by division, and its leading polynomial needs a root (IsAlgClosed K). The part that holds over a commutative ring is in QOU/Core/VanDerPutReversatAlgebra.lean."
   },
   "QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
    "field-class": 1,
@@ -636,8 +708,7 @@
    "reason": "non-resonance of c·(a+b+c') and c·(a+b) for c not the image of a rational is a statement about the integer roots of ad in a field: it separates them through K-linear root factors (nonResonant_of_int_roots, FuchsianFormal), which needs K to be a field of characteristic zero"
   },
   "QOU/BraidsAndKnots/GammaGammaEndpointSelection.lean": {
-   "field-class": 17,
-   "field-tactic": 3,
+   "field-class": 16,
    "pr": "#11596",
    "reason": "Ordered remainder after qou-gg5r 1/5 to 5/5: the 1 < q <= 23/20 vertex-chain sign table, positivity and boundary lemmas (onZeroBoundary, strictlyInterior, full-twist invariance), the ElectronNotTwoPhoton-bound neutral-pair factorisation and the master theorem stay over an ordered field (hub ruling: sign tables that need an order may stay, with a reduced count). All algebra is over a commutative ring with IsUnit q (shrink-only entry)."
   },
@@ -645,27 +716,6 @@
    "field-class": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/BraidsAndKnots/MirrorTraceBar.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize Inv R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/BraidsAndKnots/MuPPositiveDressingNoGo.lean": {
-   "field-class": 1,
-   "field-tactic": 3,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (28 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/BraidsAndKnots/RationalAssociator/KZTowerLowLevels.lean": {
-   "field-class": 1,
-   "pr": "qou-tnz5",
-   "reason": "same K-associator tower as KZTowerTarget (KZAssociatorExists K over a field K, from RationalAssociator.GroupLikeK); the file adds no division of its own"
-  },
-  "QOU/BraidsAndKnots/RationalAssociator/KZTowerTarget.lean": {
-   "field-class": 1,
-   "pr": "qou-tnz5",
-   "reason": "restates the K-associator tower GroupLikeKAssociatorTower K / AssocK K N / GLK K N of RationalAssociator.GroupLikeK and BaseChange, which are defined over a field K (the descent K ⊗ ℚ⟨X,Y⟩ → ℚ⟨X,Y⟩); the file adds no division of its own"
   },
   "QOU/BraidsAndKnots/SpinSectorMassFormula.lean": {
    "field-class": 1,
@@ -678,41 +728,15 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (32 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/BringsSurface/BringConeTwoIAction.lean": {
-   "field-class": 1,
-   "field-tactic": 2,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (7 errors; first: failed to synthesize HDiv ℕ ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/BringsSurface/BringSchurNoGo.lean": {
    "field-class": 1,
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11: the one binder is schur_end_finrank_one, Schur's lemma from Mathlib (FDRep k G with [Field k] [IsAlgClosed k]: End of a simple object is one-dimensional), which needs an algebraically closed field. The S5-invariant-matrix and triplet sections are now over CommRing (IsUnit 2, IsUnit 3)."
   },
-  "QOU/BringsSurface/EvenLadderMonodromyFixedPoints.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (5 errors; first: failed to synthesize NoZeroDivisors K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/BringsSurface/TorusEvaluationBlockRank.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 3)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (1 errors; first: failed to synthesize Nontrivial R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/Confinement/AtomicityLieChain.lean": {
    "field-class": 6,
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Free K L'). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/Confinement/KIndependenceNearOne.lean": {
-   "field-class": 1,
-   "pr": "#11409",
-   "reason": "the witness ε = min 1 (|r₀|/B) divides by a Lipschitz bound B that is an arbitrary positive element, not a unit of a general ordered ring"
-  },
-  "QOU/Confinement/QBetaChiralitySymmetricPoint.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (1 errors; first: Application type mismatch: The argument IsUnit.mk0 ?m.159 ?m.164 has type @IsUnit ?m.157 (@MonoidWithZero.toMo). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Confinement/QBetaIsospinHalfBlind.lean": {
    "field-class": 1,
@@ -731,25 +755,10 @@
    "pr": "#11896 (base-ring sweep batch 4)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (23 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/Core/ArchimedeanStep.lean": {
-   "field-class": 2,
-   "pr": "#11513",
-   "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
-  },
-  "QOU/Core/BinomialProductDiv.lean": {
-   "field-class": 1,
-   "pr": "base-ring regressions batch (2026-12-07)",
-   "reason": "Hand-reviewed 2026-12-07: the lemma is about quotients ∏ (n−j)/(j+1) in a characteristic-zero field (the ℝ form of a QBinomialHornSplit step); its denominator-free content is Mathlib's Nat.descFactorial_eq_factorial_mul_choose, so nothing remains to restate."
-  },
   "QOU/Core/BracketCut.lean": {
    "field-class": 1,
    "pr": "#11510",
    "reason": "Located cuts over a strictly ordered field: the cut structure Cut K of QOU.Core.LawvereCut (main) is stated over [Field K], and the located modulus divides ε by the arbitrary positive bracket width 2T₀ + 1; a strictly ordered comm ring in which every positive element is a unit is already a field. The divided powers go through Mathlib DividedPowers (dpK); no field tactic."
-  },
-  "QOU/Core/BraidingQuadraticOfFinrankTwo.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (10 errors; first: failed to synthesize NoZeroSMulDivisors R A). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Core/ConcaveHermiteHadamardStagedCut.lean": {
    "field-class": 1,
@@ -758,11 +767,6 @@
   },
   "QOU/Core/CoordinationBulkCriterion.lean": {
    "field-class": 4,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11 (field-bound by statement): the dominance statements quantify over every ε > 0 and need an A with ε^q·A > c, which fails in a non-Archimedean ordered ring (ℤ[x] with x a positive infinitesimal, ε = x, c = 1) and holds in every ordered field (A = 2c/ε^q); [Archimedean] would drop the non-Archimedean ordered fields (surreals). So they need an ordered field."
-  },
-  "QOU/Core/CoordinationSurfaceDeficit.lean": {
-   "field-class": 1,
    "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
    "reason": "Hand-reviewed 2026-12-11 (field-bound by statement): the dominance statements quantify over every ε > 0 and need an A with ε^q·A > c, which fails in a non-Archimedean ordered ring (ℤ[x] with x a positive infinitesimal, ε = x, c = 1) and holds in every ordered field (A = 2c/ε^q); [Archimedean] would drop the non-Archimedean ordered fields (surreals). So they need an ordered field."
   },
@@ -783,12 +787,6 @@
    "pr": "base-ring regressions batch (2026-12-07)",
    "reason": "Hand-reviewed 2026-12-07: the statement is field theory (IntermediateField ℚ K, IsAlgebraic over F, adjoin F⟮V⟯), so the field binder is intrinsic; the one field_simp clears q₀⁻¹ inside that field."
   },
-  "QOU/Core/FiveTwoFormalGaussian.lean": {
-   "field-class": 1,
-   "field-tactic": 11,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (59 errors; first: failed to synthesize HDiv F F ?m.9). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/Core/FiveTwoShapeDilogJet.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep batch 4)",
@@ -799,26 +797,21 @@
    "pr": "#11549",
    "reason": "bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity are a GL₂ normal form over an ordered field: they divide by arbitrary nonzero entries (α, Δ, b − c, q + 1, det E) and build an explicit inverse; a ring version would need every pivot a unit. The rest of the file is already CommRing."
   },
-  "QOU/Core/HasseDavenportProduct.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: F is the finite field of the Gauss sums (MulChar F C, AddChar F C, Fintype F); Hasse-Davenport is a statement about finite fields. The four binders are folded into one section variable."
-  },
   "QOU/Core/HeckeBlockBondCubicY2111.lean": {
    "field-class": 1,
-   "field-tactic": 25,
+   "field-tactic": 9,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
   "QOU/Core/HeckeBlockBondCubicY221.lean": {
    "field-class": 1,
-   "field-tactic": 21,
+   "field-tactic": 9,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
   "QOU/Core/HeckeBlockBondCubicY311.lean": {
    "field-class": 1,
-   "field-tactic": 35,
+   "field-tactic": 19,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
@@ -835,33 +828,27 @@
   },
   "QOU/Core/HeckeBlockTLHecke32.lean": {
    "field-class": 1,
-   "field-tactic": 14,
+   "field-tactic": 2,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
   "QOU/Core/HeckeBlockTLHecke33.lean": {
    "field-class": 1,
-   "field-tactic": 14,
+   "field-tactic": 2,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
   "QOU/Core/HeckeBlockTLHecke41.lean": {
    "field-class": 1,
-   "field-tactic": 18,
+   "field-tactic": 2,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
   "QOU/Core/HeckeBlockTLHecke51.lean": {
    "field-class": 1,
-   "field-tactic": 22,
+   "field-tactic": 6,
    "pr": "#11587",
    "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
-  },
-  "QOU/Core/HeckeDiracCovarianceObstructions.lean": {
-   "field-class": 2,
-   "field-tactic": 7,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (35 errors; first: failed to synthesize HDiv K K ?m.29). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean": {
    "field-class": 1,
@@ -873,11 +860,53 @@
    "pr": "#11539",
    "reason": "the Lagrange idempotent P_λ = Π_{λ'≠λ}(s − λ')/(λ − λ') divides by node differences; Mathlib's Lagrange interpolation (Lagrange.basis, nodal, interpolate) is defined only over a field"
   },
-  "QOU/Core/MassInRing.lean": {
+  "QOU/Core/MilnorK/Basic.lean": {
+   "field-class": 1,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3); restated over CommRing 2026-12-23 (owner rule 07:17Z)",
+   "reason": "Hand-reviewed 2026-12-23: everything is over a commutative ring. Skew-symmetry, {a,a} = {a,-1} and the residue map K3(E) -> K2(k) need only the class NegSelf k ({a,-a} = 0 for every unit), which holds whenever 1 - a is a unit (sym2_neg_self_of_isUnit) and can fail in a ring with few units. The one field binder left is the instance NegSelf k for a field k."
+  },
+  "QOU/Core/MilnorK/BraidSymbol.lean": {
+   "field-class": 1,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
+   "reason": "Hand-reviewed 2026-12-23: the target is Milnor's K2 of a field and the upper triangular entries are units because they are nonzero in a field; for a ring K2(SL2) is not the Matsumoto extension."
+  },
+  "QOU/Core/MilnorK/CentralExtension.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
+   "reason": "Hand-reviewed 2026-12-23: the Matsumoto central extension of SL2(k) by K2(k) is a statement about a field (the cocycle uses the tame symbol of nonzero vectors of k^2)."
+  },
+  "QOU/Core/MilnorK/DegreeFiltration.lean": {
+   "field-class": 2,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
+   "reason": "Hand-reviewed 2026-12-23: Milnor's exact sequence for K2(K(t)) is over a field K and its rational function field (monic irreducible polynomials, residue fields K[t]/(pi))."
+  },
+  "QOU/Core/MilnorK/FiniteExtension.lean": {
    "field-class": 3,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
+   "reason": "Hand-reviewed 2026-12-23: the kernel of K2(K) -> K2(F) for a finite separable field extension F/K, via a primitive element and Milnor's sequence; the statement is about fields."
+  },
+  "QOU/Core/MilnorK/PluckerTameSymbol.lean": {
+   "field-class": 1,
+   "field-tactic": 8,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
+   "reason": "Hand-reviewed 2026-12-23: the tame symbol of the plane, {det(u,v)/det(u,w), ...} for nonzero vectors, divides by determinants; the Plücker identity T4 = 0 is in K2 of a field."
+  },
+  "QOU/Core/MilnorK/RationalResidue.lean": {
+   "field-class": 2,
    "field-tactic": 1,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (15 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
+   "reason": "Hand-reviewed 2026-12-23: residues (tame symbols) of K(t) at monic irreducible polynomials and at infinity; K a field, E = K(t) its fraction field."
+  },
+  "QOU/Core/MilnorK/SL2Cocycle.lean": {
+   "field-class": 1,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
+   "reason": "Hand-reviewed 2026-12-23: SL2 and its action are over CommRing; the cocycle sigma(g,h) is the tame symbol of three nonzero vectors of k^2, which needs nonzero entries to be units (a field)."
+  },
+  "QOU/Core/MilnorK/SymbolTorsion.lean": {
+   "field-class": 3,
+   "pr": "Li-Wang Prop. 3.2 (issue #17740, bean qou-lwr3)",
+   "reason": "Hand-reviewed 2026-12-23: Li-Wang Prop. 3.2 over a field of characteristic 0: function field of a component, Zariski's lemma (a finite extension field L), separability from char 0, K2 of fields. The eigenvalue variety itself (EigenvalueVariety.lean) is over CommRing."
   },
   "QOU/Core/OctahedralShapeDilogJet.lean": {
    "field-class": 1,
@@ -911,12 +940,6 @@
    "field-class": 2,
    "pr": "#11549",
    "reason": "Sign behaviour of polynomials at large arguments over an ordered (Archimedean) field: the bounds divide by leading coefficients. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
-  },
-  "QOU/Core/WhiteheadDeformationCurve.lean": {
-   "field-class": 1,
-   "field-tactic": 9,
-   "pr": "#11896 (base-ring sweep batch 4)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize HDiv ℕ F F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Core/YekutieliZhangReesDualizing.lean": {
    "field-class": 1,
@@ -1137,11 +1160,6 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv F F F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/MassTheory/ColouredJonesResidue.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11: one [Field K] [CharZero K] binder: the file lives in K((hbar)) = HahnSeries Z K (a field only when K is) on top of QuantumSl2LaurentResidue.HasRes (field-typed, baselined), takes units and zpow of the Laurent series s = e^(hbar/2), inverts elements of nonzero residue, and uses exp K with 2^-1 (char 0)."
-  },
   "QOU/MassTheory/CyclotomicJets.lean": {
    "field-tactic": 6,
    "pr": "#11896 (base-ring sweep final batch)",
@@ -1199,14 +1217,13 @@
    "reason": "Hand-reviewed 2026-12-07: the statement is about SeminormalRep.ocneanuMarkovTraceColimit, the seminormal representation of the Hecke colimit at generic q, which is built over a field (semisimplicity at generic q). Its field_simp was replaced by unit algebra."
   },
   "QOU/MassTheory/MTower/KenyonChainKron.lean": {
-   "field-class": 3,
-   "field-tactic": 6,
+   "field-class": 2,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (54 errors; first: failed to synthesize Field ℕ). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/MassTheory/MTower/MassiveKenyonChain.lean": {
    "field-class": 1,
-   "field-tactic": 11,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (96 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1221,49 +1238,72 @@
    "pr": "#11638",
    "reason": "Part 1 is a statement about a quotient (CoherentBranching.fraction, defined over a field) and consumes sum_addable_ocneanuWeight, which is proved by polynomial interpolation in z over an infinite field; Part 2 (trace binding) is already over a CommRing."
   },
-  "QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean": {
-   "field-class": 3,
-   "field-tactic": 8,
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (53 errors; first: failed to synthesize Field F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/MassTheory/ProtonNormaliserBarSchur.lean": {
    "field-class": 1,
    "field-tactic": 3,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/MassTheory/RacahSchultenGordonBoundary.lean": {
-   "field-class": 2,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file closes the field engine at the boundary rows; the field statement qSchultenGordon_holds is the input the transfer evaluates at the generic point"
-  },
-  "QOU/MassTheory/RacahSchultenGordonHalf.lean": {
-   "field-class": 2,
-   "field-tactic": 30,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the half-step part of the field engine that only checks the q-Zeilberger certificate by field_simp, used once at the generic point"
-  },
-  "QOU/MassTheory/RacahSchultenGordonProof.lean": {
-   "field-class": 5,
-   "field-tactic": 2,
-   "pr": "#11537",
-   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the field engine that only checks the q-Zeilberger certificate (division by [n] and q-q^-1), used once at the generic point"
-  },
   "QOU/MassTheory/TetraplecticNahmQuadraticClassification.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (68 errors; first: failed to synthesize HDiv ℕ ℕ F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/MassTheory/TripleCollisionResidueConstant.lean": {
-   "field-class": 4,
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (23 errors; first: failed to synthesize NoZeroDivisors F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/MassTheory/YoungTL6.lean": {
    "field-class": 1,
    "pr": "#11587",
    "reason": "Young's seminormal (4,2) block for every q > 1 divides by its common denominator dY(q); the polynomial intertwiner identities above it are over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/MathlibExt/HasseWeil/CoprimeForms.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: one binder. The forms live in F[X] over the base field of an elliptic curve; the proof uses maximal ideals of F[X] and that a polynomial unit is a nonzero constant, which hold over a field."
+  },
+  "QOU/MathlibExt/HasseWeil/DegreeRecurrence.lean": {
+   "field-class": 3,
+   "field-tactic": 2,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the points P0 - nQ live on the curve over the function field L of the curve, a field by construction; the chord law divides by x1 - x2 there (field_simp). F[X] is a Euclidean domain only over a field."
+  },
+  "QOU/MathlibExt/HasseWeil/HasseBound.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Hasse's bound is a statement about a finite field F_q and the function field of the curve; it uses the Frobenius x -> x^q of F_q and an algebraic closure of F_q."
+  },
+  "QOU/MathlibExt/HasseWeil/PointCount.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the point count of a curve over a finite field F_q, through the factorisation X^q - X = prod (X - a) over F_q."
+  },
+  "QOU/MathlibExt/Stepanov/LevelSet.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound counts roots of a polynomial over a finite field F_q (multiplicity count of (X - x)^L | R)."
+  },
+  "QOU/MathlibExt/Stepanov/LinearAlgebra.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's coefficient choice is a dimension count of F-vector spaces (ker_ne_bot_of_finrank_lt on degreeLT F n), which needs F a field."
+  },
+  "QOU/MathlibExt/Stepanov/Parameters.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound with the parameters chosen, a corollary of the finite-field statement in LevelSet."
+  },
+  "QOU/MathlibExt/Stepanov/PointCount.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the point count of y^d = g(x) over a finite field F_q, split by the level sets g(x)^c = zeta; inverts the d-th root eta."
+  },
+  "QOU/MathlibExt/Stepanov/Roots.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the number of d-th roots of an element of a finite field F_q with d | q - 1 (cyclic unit group)."
+  },
+  "QOU/MathlibExt/Stepanov/Taylor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's vanishing to order L at the points of a finite field F_q (x^q = x), the Frobenius step of the method."
   },
   "QOU/Nuclear/BondLetterPositiveBasisNoGo.lean": {
    "field-class": 1,
@@ -1345,7 +1385,7 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (82 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/TermCompleteness.lean": {
-   "field-class": 4,
+   "field-class": 3,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize Field R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1416,16 +1456,6 @@
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "tauE is defined over a CommRing; the theorems tauE_eq_div, tauE_eq_trace and tauE_eq_framing_mul_y3 identify it with q^3(q^4+1)/(q^2+1)^2 and the Markov trace, which divides by q^2+1 and is cleared with field_simp. Tried CommRing: 18 errors."
   },
-  "QOU/Observations/KnotConvolutionHabiro41.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Formal exponential and logarithm on K[[X]] (gmExp, formalLog, gmExp_formalLog) use factorial denominators 1/n!, so need a Q-algebra; the file states it as a field of characteristic zero. A [CommRing K] [Algebra Q K] restatement is possible but is not a mechanical substitution."
-  },
-  "QOU/Observations/KnotConvolutionLog.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "logOp and expOp use formalLog and gmExp on K[[X]] (1/n! and 1/n coefficients), so K must be a Q-algebra; stated as a char-zero field. Needs a [CommRing K] [Algebra Q K] rewrite of the gmExp interface, not a substitution."
-  },
   "QOU/Observations/LeptonLinkLadderReadings.lean": {
    "field-class": 1,
    "field-tactic": 1,
@@ -1456,37 +1486,12 @@
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Ocneanu weights y2 = (q^4+q^2+1)/(q^2+1)^2 and y11 = q^2/(q^2+1)^2 on H2(q) are quotients by (q^2+1)^2, cleared with field_simp. Tried CommRing: 53 errors."
   },
-  "QOU/Observations/QCltMarkovCumulantBound.lean": {
-   "field-class": 3,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovCumulantSlopeSharp.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
   },
-  "QOU/Observations/QCltMarkovCumulants.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
   "QOU/Observations/QCltMarkovCumulantsAllOrders.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovCumulantsGeneral.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovFourthMoment.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovGapFactor.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
@@ -1498,11 +1503,6 @@
    "reason": "Ordered-field argument: the AM-GM bound 2 <= q + q^-1 and delta ne 0 for q > 0 divide by q and field_simp over a LinearOrder field K; it feeds the field-bound TL Markov trace (TLSpinChainMarkovTrace). Tried CommRing in place of Field: fails (inverses)."
   },
   "QOU/Observations/QCltMarkovSecondMoment.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
-  },
-  "QOU/Observations/QCltMarkovShift.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "Field-bound upstream: the file states results about a Temperley-Lieb MarkovTower delta eps over a field K (HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate, itself a reviewed field exception); the tower's trace and the stated bounds are over K."
@@ -1572,8 +1572,8 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (24 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/StandardModel/TransferMatrixLie.lean": {
-   "field-class": 2,
-   "field-tactic": 2,
+   "field-class": 1,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1584,10 +1584,1068 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (30 errors; first: failed to synthesize HDiv K ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "ToricConicOpt/ElectricalCollisionSaddle.lean": {
-   "field-class": 9,
-   "field-tactic": 5,
+   "field-class": 8,
+   "field-tactic": 1,
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv K K ?m.57). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HeckeWedderburnDecompInstance.lean": {
+   "field-class": 1,
+   "pr": "lane 2 batch of 2026-12-22 (bean qou-hah4)",
+   "reason": "Hand-reviewed 2026-12-22. The file puts AnyChar.heckeWedderburnF, seminormalRep and the Ocneanu trace into the class WedderburnDecomp; all three are defined over a field only. The split H_n(q) = prod End(S_lambda) fails over Z[q,q^-1] (for n = 2 the idempotent needs [2]_q to be a unit) and at roots of unity, so the statement has no version over a general ring. No characteristic hypothesis is made."
+  },
+  "MathlibExt/SL2BinaryForms.lean": {
+   "field-class": 2,
+   "pr": "lane 2, SU(2) representations (bean su2p)",
+   "reason": "Hand-reviewed 2026-12-22 (bean su2p). The group SL2 K, its product and its unipotents are over any commutative ring. A field is used for two things that fail over a general ring: the unipotents generate SL2 (an entry is divided by; false over general rings), and exp(t e) divides by factorials (characteristic 0)."
+  },
+  "MathlibExt/SL2ClebschGordan.lean": {
+   "field-class": 1,
+   "pr": "lane 2, SU(2) representations (bean su2p)",
+   "reason": "Hand-reviewed 2026-12-22 (bean su2p). Clebsch-Gordan for the group rests on the exponentials and on generation by unipotents of SL2BinaryForms; the ring-level statement for sl_2, with the units it needs, is Sl2Mod.su2_clebsch_gordan. Simplicity of V(n) is a statement about subspaces over a field."
+  },
+  "MathlibExt/QHolonomic/Elimination.lean": {
+   "field-class": 2,
+   "pr": "bean cjqh",
+   "reason": "Hand-reviewed 2026-12-22 (bean cjqh). The elimination counts dimensions: more functions than the dimension of a span gives a linear relation, over the field of fractions of K[[eps]]. The relation is then taken at eps = 0 after division by a power of eps. Over a general ring there is no dimension; the integral statement is obtained afterwards by descent (IsQHolonomic.descend). The summation half, MathlibExt/QHolonomic/Summation.lean, is over any commutative domain."
+  },
+  "MathlibExt/QHolonomic/Multisum.lean": {
+   "field-class": 1,
+   "pr": "bean cjqh",
+   "reason": "Hand-reviewed 2026-12-22 (bean cjqh). Combines Elimination (a dimension count over a field) with Summation (over any commutative domain); the atoms 1/(q;q)_m divide by q-factorials."
+  },
+  "QOU/MassTheory/ColouredJonesStateSumHolonomic.lean": {
+   "field-class": 1,
+   "pr": "bean cjqh",
+   "reason": "Hand-reviewed 2026-12-22 (bean cjqh). Applies the multisum theorem, which counts dimensions over a field, to the state sum. The version over Z[q,q^-1] is in ColouredJonesIntegralHolonomic.lean."
+  },
+  "QOU/MassTheory/ColouredJonesIntegralHolonomic.lean": {
+   "field-class": 2,
+   "pr": "bean cjqh",
+   "reason": "Hand-reviewed 2026-12-22 (bean cjqh). The result is over Z[q,q^-1]. The field is the ambient Q(s), in which the state sum is defined and in which integrality is a statement about a subring."
+  },
+  "MathlibExt/LatticeSiegelReduction.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "MathlibExt/LatticeSiegelFiniteness.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "MathlibExt/LatticeSiegelGram.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "MathlibExt/LatticeSiegelSL.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "MathlibExt/DirichletApprox.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the lattice-ring theory: it shows that the infinite places of a number field K are places on its mixed space and that O_K is a lattice ring there with fraction field K, and it obtains Dirichlet approximation from the general PlaceNorm.exists_approx with the integral basis. The statements name K, its ring of integers and its places, so there is no ring to restate them over; the proofs are in PlaceNorm.lean and PlaceApprox.lean, over a commutative star ring."
+  },
+  "MathlibExt/NumberFieldReduction.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of reduction theory for a lattice ring: exists_siegel_cover and finite_quot are one-line applications of PlaceNorm.exists_siegel_cover and PlaceNorm.finite_quot (PlaceReduction.lean, over a commutative star ring and a domain R with fraction ring L). The statements name K, O_K, its infinite places and the mixed space, so there is no ring to restate them over."
+  },
+  "MathlibExt/NumberFieldSiegelFinite.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-snidov (bean qou-rdgl, reduction theory over a number field)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder [Field K] [NumberField K]. This is the instance R = O_K of the finiteness of Siegel sets for a lattice ring: finite_siegel_equiv and finite_siegel_equiv_denom apply PlaceNorm.finite_siegel_coords and PlaceNorm.finite_siegel_equiv_denom (PlaceSiegelFinite.lean, over a commutative star ring). The statements name K, O_K and GL_N(O_K), so there is no ring to restate them over."
+  },
+  "MathlibExt/SiegelSetGL.lean": {
+   "field-class": 1,
+   "pr": "branch claude/siegel-reduction-2026-12-22 (reduction theory for GL_N(Z), bean qou-rdgl)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder. Reduction theory is about Gram-Schmidt coordinates: the unipotent coordinates mu_ij = B(e_j, b_i)/d_j and the size reduction divide by the torus coordinates d_j, and they are quotients even for integral frames (over Z the frame (2,0),(1,1) has mu_10 = 1/2), so the Siegel conditions are not statements in a ring. A positive definite form over an ordered domain extends to its fraction field with the same Siegel set, so the ordered-field statement is the general one."
+  },
+  "BraidKnotOctonion/TemperleyLiebCommutantSL2.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (owner card 2026-12-23; stack of beans qou-gl34, qou-gl343, bean qou-tlsl)",
+   "reason": "Hand-reviewed 2026-12-23: one file-level binder, any field. With zero divisors the statement is false when the quantum integers are only nonzero: take R free over k[t]/(t^2) with q^2 - t q + 1 = 0, so [2]_q = t is nonzero and nilpotent. At t = 0 and n = 3 the commutant of E, F, K has dimension 8 and the faithful image of TL_3 has dimension 5, so t times a commuting map outside the image commutes over R and is not in the image. The types and Schur-Weyl duality come from QuantumSl2NotRootOfUnity.lean and QuantumGLNotRootOfUnity.lean, already excepted under qou-gl34 (heckeWedderburnF is proved only over fields)."
+  },
+  "MathlibExt/QuantumWeightCounting.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, the field K of the modules. The statements split off simple summands and count them. Over k[t] this fails: the trivial module has the stable submodule t k[t], which has no complement."
+  },
+  "MathlibExt/QuantumWeightIntertwiner.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field section only, with the two fields K and k that are compared. It counts simple summands and uses that a tensor product of injective maps is injective; that fails over a ring: 2 : Z -> Z becomes 0 after tensoring with Z/2. Maps of weight modules, the tensor product and its associativity are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumWeightInvariant.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one section and one lemma. A tensor whose contractions with all linear forms are 0 is 0: this fails over Z for the module Z/2, which has no nonzero linear form. invt_of_prim cancels quantum integers [m], m not 0. Invariant vectors and their contractions are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumWeightSplitting.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, the field K of the modules. The conclusion, that extensions split and highest-weight modules are simple, fails over k[t], where t k[t] is a stable submodule of the trivial module without a complement. Images of highest-weight modules are over any commutative ring in the same file."
+  },
+  "MathlibExt/QuantumWeightStability.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: one file-level binder, the field K of the modules. The statements compare dimensions of weight spaces and produce a map onto a simple module from a direct summand; simple modules in this sense do not exist over a domain that is not a field, where cL is stable for a non-unit c."
+  },
+  "MathlibExt/QuantumWeightDual.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field section only. V = V** and the bijection of submodules of V and V* by annihilators need a field: Z/2 has the dual 0 over Z. The dual module and its relations are over any commutative ring in the same file."
+  },
+  "BraidKnotOctonion/QuantumTensorReducible.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field of tensor space, and a second field that is compared with it. Complete reducibility of tensor space fails over Z[q,q^-1]: the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit. Same stack as QuantumGLIsotypic.lean, excepted under qou-gl34."
+  },
+  "BraidKnotOctonion/QuantumWeightNotRootOfUnity.lean": {
+   "field-class": 5,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field L that contains q, the field of fractions of a principal ideal domain that specialises to L, and the field k of characteristic 0 for q = 1. The theorem compares dimensions over these fields. The reduction from the principal ideal domain is over a commutative ring (QuantumWeightModule, exists_lattice)."
+  },
+  "BraidKnotOctonion/QuantumTensorRuleNotRoot.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field L that contains q and the field k for q = 1. The statement compares multiplicities of simple summands, which needs complete reducibility, false over k[t] (see QuantumWeightReducibility.lean)."
+  },
+  "BraidKnotOctonion/QuantumReducibleNotRoot.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field L that contains q and the field k for q = 1. The conclusion is complete reducibility over L, false over k[t] (see QuantumWeightReducibility.lean)."
+  },
+  "BraidKnotOctonion/TensorTowerDecomposition.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-7qhxct",
+   "reason": "Hand-reviewed 2026-12-22 under the ring-first rule: the statement asserts that H_n(q) is a semisimple ring and that the S_lambda are simple modules, both false over a commutative ring that is not a field (over a local ring R with maximal ideal m, m * S_lambda is a proper submodule). The multiplicity spaces V_lambda are images and kernels whose vanishing is decided shape by shape, which also needs a field. The ring-level parts it uses (QuantumGLRing, seminormalRepOf) are already over CommRing."
+  },
+  "BraidKnotOctonion/TensorTowerDetection.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-7qhxct",
+   "reason": "Hand-reviewed 2026-12-22 under the ring-first rule: the statement is a dichotomy (a component of the Markov trace is nonzero exactly when the shape has at most two rows) together with simplicity of the V_lambda; over a commutative ring the nonzero scalars need not be units and the V_lambda are not simple. The decomposition it rests on is field-bound (TensorTowerDecomposition.lean)."
+  },
+  "QOU/MathlibExt/Bombieri/Bound.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/DegreeSum.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/FrobSum.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/Frobenius.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/LSpaces.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/Order.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/PoleOrders.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/StepBound.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/Twisted.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/Bombieri/Vanishing.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field."
+  },
+  "QOU/MathlibExt/ConstantField/Constants.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/FunctionField.lean": {
+   "field-class": 6,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/Genus.lean": {
+   "field-class": 7,
+   "field-tactic": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/IntegralClosure.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/Main.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/Places.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/ConstantField/PrimeSplitting.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the field of constants of a function field and the constant field extension F tensor k_r. Field-bound in substance: algebraic closure of k in F, field extensions and their degrees, places as height-one primes of Dedekind domains in a field."
+  },
+  "QOU/MathlibExt/CurveZeta/ClassCount.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Constants.lean": {
+   "field-class": 8,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/EffectiveClass.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Main.lean": {
+   "field-class": 6,
+   "field-tactic": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Numerator.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Places.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/RationalityArith.lean": {
+   "field-tactic": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/RiemannRochGeneral.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/CurveZeta/Schmidt.lean": {
+   "field-class": 9,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the zeta function of a function field over a finite field (rationality, functional equation, Schmidt). Field-bound in substance: effective divisors and divisor classes of a function field, counted by Riemann-Roch dimensions over the finite field k."
+  },
+  "QOU/MathlibExt/RiemannRoch/Abstract.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/Bases.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/CanonicalDivisor.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/ChartIdeal.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/Charts.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/ConstantField.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/DegreeBound.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/DifferentialLine.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/DivisorOrder.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/EulerChar.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/InftyRing.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/Main.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/PairDimension.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/PrincipalDivisor.lean": {
+   "field-class": 6,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/Riemann.lean": {
+   "field-class": 4,
+   "field-tactic": 1,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "QOU/MathlibExt/RiemannRoch/WeilDifferential.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Riemann-Roch for a function field F over a finite field k. Field-bound in substance: F is the function field (a field by definition), divisors are fractional ideals of Dedekind domains inside it, and l(D) is a finrank over the field k. Over a ring the dimension count and the duality with Weil differentials (an F-line) fail."
+  },
+  "BraidKnotOctonion/KohnoBCDCasimir.lean": {
+   "field-class": 1,
+   "field-tactic": 6,
+   "pr": "branch claude/kohno-bcd-7rv0kw",
+   "reason": "Hand-reviewed 2026-12-23: the projection identity for the trace-form Casimir (sum_trace_smul_eq_proj) is over any commutative ring. The so(B)/sp(B) part needs a nondegenerate form to define the adjoint through B.toDual and a basis of W, and divides by 2, so it is over a field. field_simp is used only to clear the factor 1/2 in the scalar identities of the spectral idempotents."
+  },
+  "BraidKnotOctonion/KohnoBCDDualBasis.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-066mo0",
+   "reason": "Hand-reviewed 2026-12-23: dual bases for the trace on an algebra of operators closed under adjoints, on an inner product space. Over a ring the statement fails: the scalar matrices Z*1 in M_2(Z) are closed under transpose, but tr(1*1) = 2 is not a unit, so the trace form has no dual basis. The intertwiner itself (KohnoBCDIntertwiner) is over any commutative ring."
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K and L: they are the fraction rings of the domains A and B, so the statement already forces them to be fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusPower.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: for k = Z/4 acting on A = B = F_2 the identity is a Frobenius for q = 4 (z = z^4), but the residue ring has 2 elements, not 4."
+  },
+  "QOU/MathlibExt/WeilLowerBound/Main.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). F: for F = k(x) x k(x) the field of constants is replaced by k x k, L(0) is not spanned by 1, and the count of rational places is 2(q + 1)."
+  },
+  "QOU/MathlibExt/WeilLowerBound/ProjectiveLine.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos)."
+  },
+  "QOU/MathlibExt/WeilLowerBound/RationalPlaces.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K and L: they are the fraction rings of the domains A and B, so the statement already forces them to be fields."
+  },
+  "QOU/MathlibExt/WeilLowerBound/Transport.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). K: the fraction ring of a Dedekind domain R, so it is a field; the statements are about orders of vanishing in K at the primes of R. The hypothesis carries no extra content."
+  },
+  "QOU/MathlibExt/WeilLowerBound/TwistedCount.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The fields are forced by the other hypotheses: F is the fraction ring of the Dedekind domains R1 and R2, and k is a finite commutative ring with a place P0 of degree 1, so it is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). Without P0 the theorem has no content: over k = Z/4 every degree is 0."
+  },
+  "MathlibExt/BringTritangentOrbits.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: planes and points of contact are projective, a point is a scalar multiple of a listed one and the scalar is a quotient of coordinates, which need not exist over a domain. Probe over [CommRing] [IsDomain]: 57 errors, first: failed to synthesize HDiv K K ?m.202."
+  },
+  "MathlibExt/BringTritangentPlanes.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: planes and points of contact are projective, a point is a scalar multiple of a listed one and the scalar is a quotient of coordinates, which need not exist over a domain. Probe over [CommRing] [IsDomain]: 4 errors, first: failed to synthesize HDiv K K ?m.7467."
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroup.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 3 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/AutomorphismGroupAnyField.lean": {
+   "field-class": 7,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 11 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/Automorphisms.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 38 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/BaseChangeDegree.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/BringGenus/CanonicalMap.lean": {
+   "field-class": 3,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 62 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 5 errors, first: failed to synthesize Inv k."
+  },
+  "QOU/MathlibExt/BringGenus/FourierPoint.lean": {
+   "field-class": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 3 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/LocalContact.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/LowDegree.lean": {
+   "field-class": 10,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 78 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/LowDegreeModel.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperelliptic.lean": {
+   "field-class": 10,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 22 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/NotHyperellipticAnyField.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 10 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/BringGenus/PermutationAutomorphisms.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 78 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PlaceOrders.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/PlacesOfPoints.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 59 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PointsAtPlaces.lean": {
+   "field-class": 9,
+   "field-tactic": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 44 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/PoleDegree.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 71 errors, first: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached."
+  },
+  "QOU/MathlibExt/BringGenus/SectionDegree.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassCanonical.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 33 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassLocal.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 40 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassPoints.lean": {
+   "field-class": 8,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 45 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassTransitive.lean": {
+   "field-class": 7,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 9 errors, first: failed to synthesize Field F."
+  },
+  "QOU/MathlibExt/BringGenus/WeierstrassValues.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Adapted.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/Different.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 7 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/DivDx.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Extend.lean": {
+   "field-class": 3,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/Plucker/Local.lean": {
+   "field-class": 4,
+   "field-tactic": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 12 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/Plucker/Main.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 26 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Places.lean": {
+   "field-class": 6,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 52 errors, first: Type mismatch (algebraMap k[X] (RatFunc k)) (derivative p)."
+  },
+  "QOU/MathlibExt/Plucker/RatFuncDeriv.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 6 errors, first: Type mismatch quotDeriv p q."
+  },
+  "QOU/MathlibExt/Plucker/Weight.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 89 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/Plucker/Wronskian.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 8 errors, first: failed to synthesize Field K."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 76 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 74 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringRulings.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringTheta.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCover.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 97 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicCoverOrders.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CyclicStabilizer.lean": {
+   "field-class": 4,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 18 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/DoubleCover.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FiniteAutomorphisms.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 80 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPointCounts.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FixedPoints.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointCover.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/FourPointSymmetry.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 16 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourMaximal.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 53 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder120.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 89 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Bring.lean": {
+   "field-class": 6,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 82 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Differential.lean": {
+   "field-class": 7,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 80 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60Hurwitz.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 20 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/GenusFourOrder60PowerSums.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
+   "field-class": 8,
+   "field-tactic": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 61 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 69 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 39 errors, first: failed to synthesize DivisionRing K."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 101 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PointValues.lean": {
+   "field-class": 4,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 19 errors, first: failed to synthesize Field E."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuadraticOverLine.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 25 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 48 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/RamifiedOrders.lean": {
+   "field-class": 5,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 15 errors, first: failed to synthesize Field L."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/Signature.lean": {
+   "field-tactic": 1,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: no field binder; the counts are field_simp in the Hurwitz bound 1 - sum 1/a_i >= 1/42, proved in the ordered field Q with linarith, an order construct the base-ring rule exempts. Restating it over N with denominators cleared is tracked in the bean."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 79 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveCurves.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 35 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveOrders.lean": {
+   "field-class": 2,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 33 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveSignature.lean": {
+   "field-class": 9,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 55 errors, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveWeierstrass.lean": {
+   "field-class": 15,
+   "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
+   "reason": "Hand-reviewed 2026-12-23: function-field theory of a curve: the function field F of the curve, its places (normalised valuations of F), RatFunc k and field degrees are field-bound in substance. Probe over [CommRing] [IsDomain]: 17 errors, first: failed to synthesize Field k."
+  },
+  "HeckeTemperleyLieb/SpechtRecognition.lean": {
+   "field-class": 1,
+   "pr": "ring versions of the Specht and Springer files (refs #18078)",
+   "reason": "One corollary, iso_specht_of_signVec: over a field the condition that a linear form takes the value 1 at v becomes v != 0, which is false over a ring (v = 2 in Z). The theorem itself, iso_specht_of_signVec_ring, is over any commutative ring with n! a unit."
+  },
+  "MathlibExt/HasseDavenportNorm.lean": {
+   "field-class": 1,
+   "pr": "qou-hdp1 slice C (Hasse-Davenport absolute values)",
+   "reason": "Only exists_pow_eq_one_of_lhs_eq_mul_rhs keeps [Field K] [NumberField K]: it is Kronecker's theorem (NumberField.Embeddings.pow_eq_one_of_norm_eq_one), which needs every conjugate of R, and the conjugates are the images under the embeddings K -> C only for a finite extension of Q. The finite field F is a finite integral domain (field structure derived), and every other value ring is a commutative domain."
+  },
+  "MathlibExt/NormBound.lean": {
+   "field-class": 1,
+   "pr": "qou-hdp1 (Jakubec route, norm step)",
+   "reason": "The statement is about a number field K and its norm N_{K/Q}, whose product over the embeddings into C (Algebra.norm_eq_prod_embeddings) needs a separable field extension; there is no ring version of the conjugate product."
+  },
+  "QOU/MathlibExt/CurveRH/BringZeta.lean": {
+   "field-class": 3,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: Bring's curve as such a function field."
+  },
+  "QOU/MathlibExt/CurveRH/ConstExtGalois.lean": {
+   "field-class": 8,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: K tensor F over K(x) is Galois (IsGalois and its splitting fields are notions for field extensions), and the splitting of a place in a constant extension, which counts places of degree one."
+  },
+  "QOU/MathlibExt/CurveRH/Main.lean": {
+   "field-class": 4,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the final statements, for a function field F over a finite field k."
+  },
+  "QOU/MathlibExt/CurveRH/OneField.lean": {
+   "field-class": 7,
+   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the same statement for F, through the Galois closure of F over k(x) and its field of constants."
+  },
+  "QOU/MathlibExt/CurveRH/ConstantDescent.lean": {
+   "field-class": 5,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the same statement compared for F over k, over a constant extension K, and for K tensor F."
+  },
+  "QOU/MathlibExt/CurveRH/LocalZeta.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the zeta function of F over k as a LocalQZetaFunction."
+  },
+  "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
+   "field-class": 6,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the lower bound for a tower F in E over k(x), and the Riemann hypothesis it gives for F."
+  },
+  "QOU/MathlibExt/CurveRH/Statement.lean": {
+   "field-class": 2,
+   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the definition CurveRH k F and the bound itself."
+  },
+  "MathlibExt/QuantumCasimir/ClassicalSimplicity.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: dual bases of two subspaces that a form pairs without radical (false over Z for the form 2xy), and the simplicity of highest-weight modules of g, false over k[t]. The Casimir computation itself is over a commutative ring."
+  },
+  "MathlibExt/QuantumCasimir/CanonicalElement.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: one section, for the existence of a dual system of a form with a radical. It needs a complement of the image, and Z with the form 2xy has none. The rest of the file is over a commutative ring, with the dual system as data."
+  },
+  "MathlibExt/QuantumCasimir/Simplicity.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: one section, whose conclusion is that a highest-weight module is simple. This is false over a ring that is not a field, since an ideal of scalars gives a submodule."
+  },
+  "BraidKnotOctonion/JimboRangeAtOne.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: the dimension of the algebra generated by Jimbo's braidings does not depend on q and is the sum of the squares of the numbers of tableaux. A dimension, and semisimplicity of the Hecke algebra, which fails over a ring with a non-invertible quantum integer."
+  },
+  "MathlibExt/QuantumCasimir/AllTypes.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: the field L that contains q and the field k for q = 1. The conclusions (highest-weight modules are simple and determined by the weight, complete reducibility) fail over k[t] (see QuantumWeightReducibility.lean). The specialisation at q is stated for every commutative Q-algebra."
+  },
+  "MathlibExt/QuantumCasimir/WeylInvariance.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-23: only the final theorem, over the field L that contains q and the field k for q = 1. It includes complete reducibility and simplicity, false over k[t]. The invariance of the multiplicities under reflections is over any commutative ring in which the quantum integers are units."
+  },
+  "BraidKnotOctonion/ModulePieces.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: every finite-dimensional sl2-module is a sum of images of idempotents of tensor powers. This is complete reducibility, false over Z and over k[t] (see QuantumWeightReducibility.lean)."
+  },
+  "BraidKnotOctonion/SymPowerModel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb)",
+   "reason": "Hand-reviewed 2026-12-23: one section, the symmetriser (it divides by n!) and the existence of a simple summand of every highest weight. The operators on words are over a commutative ring."
+  },
+  "BraidKnotOctonion/MatrixPrimitive.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: dimensions of the spaces of highest-weight vectors, and complete reducibility of finite-dimensional sl_n-modules, false over Z and over k[t]. The construction of the highest-weight vectors (MatrixMinors.lean) and the leading term (MatrixDominance.lean) are over commutative rings."
+  },
+  "BraidKnotOctonion/SymmetricRange.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: one section: the ranks of the images of symmetrisers, and a retraction built from equality of dimensions. Equal ranks do not give equal submodules over Z."
+  },
+  "MathlibExt/QuantumCasimir/Deformation.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: the deformation W is over a principal ideal domain; the field k is for the given module V only, which has to be a direct sum of simple modules."
+  },
+  "MathlibExt/InjectiveIntertwiner.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: an injective map of largest rank in a space of intertwiners, by comparison of dimensions and complements of kernels. A submodule over a ring need not have a complement."
+  },
+  "MathlibExt/SaturatedReduction.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: the base ring is a principal ideal domain O; the field k is its residue field, where the dimension is taken."
+  },
+  "MathlibExt/QuantumCasimir/Comparison.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: two finite-dimensional modules at q and q' with the same weight multiplicities have matching simple summands. This is complete reducibility, false over k[t]."
+  },
+  "MathlibExt/LiftedIntertwiner.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: the base ring is a principal ideal domain O; the field k is its residue field, where dimensions are compared."
+  },
+  "BraidKnotOctonion/RowsComparison.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: the comparison of a classical and a quantum module with the same weight multiplicities uses complete reducibility on both sides, false over k[t]."
+  },
+  "BraidKnotOctonion/RowsSeparate.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm)",
+   "reason": "Hand-reviewed 2026-12-23: finitely many maps to the modules of polynomials separate the vectors of a finite-dimensional module. It uses complete reducibility and a descending chain of subspaces."
+  },
+  "BraidKnotOctonion/Topology/PL/Seifert/ColourSystem.lean": {
+   "field-class": 1,
+   "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no)",
+   "reason": "Hand-reviewed 2026-12-23: the comparison of colourings with solutions is over any commutative ring; only the last two theorems (finite dimension, lower bound by the span of the determinant) are over a field. The ring statement is false: over Z the 1 x 1 system with determinant 2 T - 1 has span 1, but 2 y(k+1) = y(k) has only the solution 0 in functions Z -> Z, and the cokernel Z[1/2] is not finitely generated. The final results (GenBraid/ConwayGenus.lean) are over Z and every commutative ring."
+  },
+  "MathlibExt/LaurentCokernel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no)",
+   "reason": "Hand-reviewed 2026-12-23: the dimension of the cokernel of a square matrix over K[T, T^-1] is computed from its Smith normal form, which needs K[T, T^-1] to be a principal ideal ring, so K a field. The ring statement is false: over Z the 1 x 1 system with determinant 2 T - 1 has span 1, but 2 y(k+1) = y(k) has only the solution 0 in functions Z -> Z, and the cokernel Z[1/2] is not finitely generated."
+  },
+  "MathlibExt/LaurentSystem.lean": {
+   "field-class": 1,
+   "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no)",
+   "reason": "Hand-reviewed 2026-12-23: the pairing, the solution space and its description as a dual module are over any commutative ring; only the finiteness and the lower bound for the dimension are over a field. The ring statement is false: over Z the 1 x 1 system with determinant 2 T - 1 has span 1, but 2 y(k+1) = y(k) has only the solution 0 in functions Z -> Z, and the cokernel Z[1/2] is not finitely generated."
+  },
+  "MathlibExt/CategoryTheory/Linear/Regular.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: one section, decomposition into indecomposables with multiplicities. Induction on the dimension of End, and Schur's lemma, which needs an algebraically closed field. Direct sums and generalised inverses are over a commutative ring."
+  },
+  "HeckeTemperleyLieb/FusionGraphOfFunctor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the graph of multiplicities of a self-adjoint functor. Multiplicities are dimensions of Hom spaces, and their symmetry is Schur's lemma over an algebraically closed field."
+  },
+  "HeckeTemperleyLieb/KirillovOstrikEveryLevel.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the classification is stated by dimensions of Hom spaces and uses the graph of multiplicities, so it needs an algebraically closed field. The combinatorics of the graphs is over the integers."
+  },
+  "HeckeTemperleyLieb/KirillovOstrikTypeD.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
+   "reason": "Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
+  },
+  "BraidKnotOctonion/MurphyDecomposition.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: every module of finite length has the multiplicities of a sum of the modules D^nu. The ring statement is false: over Z the module Z/2 of H_1 is simple, and D^(1) = Z has infinite length, so Z/2 is no such sum. The multiplicities in the cell modules themselves are over a commutative ring (MurphyCharacter.lean, MurphyContentWords.lean)."
+  },
+  "BraidKnotOctonion/MurphyStable.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: one section: D^lambda is simple, and every simple submodule on fewer strands is some D^nu. The ring statement is false: over Z the module D^(1) = Z has the submodule 2Z. The extension of actions from generators is over a commutative ring. Over any ring the simple modules are those over the residue fields (MurphySimpleAnyRing.lean)."
+  },
+  "BraidKnotOctonion/MurphyFamily.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: the modules D^lambda as a system of simple modules. The ring statement is false: over Z the module D^(1) = Z is not simple. The theory of such systems (MathlibExt/ModularBranching) is over a commutative ring."
+  },
+  "BraidKnotOctonion/MurphyBranching.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: the only simple submodule of the restriction of D^lambda is D^mu. The ring statement is false: over Z the restriction of D^(1) = Z to H_0 = Z has no simple submodule. The uniqueness of the simple submodule for a simple module of finite length (MathlibExt/ModularBranching/Socle.lean) and the sign rule are over a commutative ring and over the integers."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/AngularComb.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there; this file compares two words sorted by that quotient. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/AngularEvents.lean": {
+   "field-class": 2,
+   "pr": "#18446",
+   "reason": "Cuts every sector at places strictly between its swap places; the cut points are quotients, and lie in the fraction field. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/AngularInsert.lean": {
+   "field-class": 2,
+   "pr": "#18446",
+   "reason": "Inserts the half-plane (1 - t) A + t C at a place t between two swap places, which is a quotient. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/AngularMove.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "Finitely many walls of a moving vertex are roots of affine functions, that is quotients; the two sectors are compared between them. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorConst.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "A sign that never vanishes along a segment is constant: the proof divides to find the root of an affine function. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorCross.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorGroup.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorMove.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorMoveWord.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The walls are the roots a / (a - b) of affine functions. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorNear.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorRelabel.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorSplit.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorWall.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorWord.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there; the quotient mt is defined here. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/MixedTensor/Bend.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "A step of the quantum Schur-Weyl duality for the mixed tensor space (Surjective.lean), which uses the semisimplicity over a field with q not a root of unity."
+  },
+  "BraidKnotOctonion/MixedTensor/Density.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "Semisimplicity: every family of endomorphisms of the highest-weight spaces comes from an operator that commutes with the quantum group. This is false over a ring where some [k] is not a unit."
+  },
+  "BraidKnotOctonion/MixedTensor/Frobenius.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The characters are traces on highest-weight spaces, and the formula needs that the mixed tensor space is semisimple, which holds over a field with q not a root of unity. The standard elements and the first part are over every commutative ring; the formula itself is also stated over the Laurent polynomial ring (frobenius_laurent)."
+  },
+  "BraidKnotOctonion/MixedTensor/HighestWeight.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The highest-weight spaces are shown to be nonzero with the simple modules over a field with q not a root of unity. The reversal of the letters is over every commutative ring."
+  },
+  "BraidKnotOctonion/MixedTensor/Simple.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The statement is that the modules are simple, which is a statement over a field."
+  },
+  "BraidKnotOctonion/MixedTensor/Surjective.lean": {
+   "field-class": 2,
+   "pr": "#18238",
+   "reason": "The double centralizer theorem for simple modules: over a field a nonzero vector generates a simple module. Over a ring where some [k] is not a unit the algebra need not give all operators that commute with the quantum group."
+  },
+  "BraidKnotOctonion/MixedTensor/TraceFormula.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The trace on a summand is the sum over the highest-weight spaces, with the values of the Hecke characters (hwCharStatement_all, trace_diag_eq), which are proved over a field of characteristic 0 because the tensor power is a direct sum of simple modules only there. The definitions and the lemmas before that section are over every commutative ring."
+  },
+  "BraidKnotOctonion/MixedTensor/Transpose.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "A step of the quantum Schur-Weyl duality for the mixed tensor space (Surjective.lean); it uses Bend.lean, which needs the semisimplicity over a field with q not a root of unity."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",

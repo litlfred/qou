@@ -31,4 +31,4 @@ $$
 
 so $F = d\varTheta + \varTheta \wedge \varTheta = 0$. The Maurer--Cartan form is a **flat** connection.
 
-**Categorical interpretation.** The connection $\varTheta$ corresponds to the natural transformation implementing parallel transport in $\mathbf{Rep}(\mathrm{SU}(2))$. Flatness ($F = 0$) means parallel transport around any contractible loop is trivial. Since $\mathrm{SU}(2) \cong S^3$ is connected, all monodromy is trivial. The Maurer--Cartan connection has trivial holonomy.
+**Categorical interpretation.** The connection $\varTheta$ corresponds to the natural transformation implementing parallel transport in $\mathrm{Rep}(\mathrm{SU}(2))$. Flatness ($F = 0$) means parallel transport around any contractible loop is trivial. Since $\mathrm{SU}(2) \cong S^3$ is connected, all monodromy is trivial. The Maurer--Cartan connection has trivial holonomy.

@@ -39,7 +39,7 @@ At a real substrate `q₀ > 1` the turn is a genuine boost of rapidity `ln q₀`
 That real-vs-compact split is the fibre-vs-observable `Im q` wall — the bar-odd
 `sinh` axis carries the boost, exactly the axis along which the cusp shape sits
 (`barOdd ω ^ 2 = −3`).  The archimedean rapidity `ln q₀` lives on the `ℝ`
-specialisation side; everything here is generic-field (§7c), no `c_k` wired.
+specialisation side; everything here holds over any commutative ring (§7c), no `c_k` wired.
 
 -- Ref: [leitner2026] folio/quantum-observable-universe/braids-and-knots/approach-to-exceptional-divisor.md
 -- Ref: [leitner2026] docs/audits/2026-07-11-planck-tick-disqualifier.md
@@ -49,7 +49,7 @@ namespace QOU.Knot.CuspShapeBarParity
 
 open BarParityZeta4Swap
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## Core cusp-shape lemmas — canonical home is `CuspShapeBarParity`
 
@@ -65,19 +65,15 @@ been moved to their natural home, the base module `BarParityZeta4Swap`
 (where `barEven` / `barOdd` are defined); what remains genuinely new here is the
 **meridian boost** `holonomy_hyperbola`. -/
 
-/-- **Boost hyperbola.** The meridian holonomy `q` (any nonzero field element)
+/-- **Boost hyperbola.** The meridian holonomy `q` (any unit)
 satisfies `barEven q ² − barOdd q ² = 4` — the `cosh² − sinh² = 1` identity.
 One meridian turn is a hyperbolic rotation.
 
-§7c note: the difference is `4·q·q⁻¹`, so the proof is a single explicit
-unit witness (`q · q⁻¹ = 1`) rather than a `field_simp` denominator clear.
-The `[Field R]` on the section variable is *not* removable here — it is
-inherited from `barEven` / `barOdd`, which are defined with the ring
-inverse `x⁻¹` in `BarParityZeta4Swap`. -/
-theorem holonomy_hyperbola {q : R} (hq : q ≠ 0) :
+The difference is `4·q·q⁻¹`, so the identity holds at every unit `q`. -/
+theorem holonomy_hyperbola {q : R} (hq : IsUnit q) :
     barEven q ^ 2 - barOdd q ^ 2 = 4 := by
   simp only [barEven, barOdd]
-  linear_combination (4 : R) * mul_inv_cancel₀ hq
+  linear_combination (4 : R) * Ring.mul_inverse_cancel _ hq
 
 /-- **Cusp bar-parity split (paper statement).** The figure-eight cusp shape
 `ω` (root of `Φ₆`) splits under the bar involution into a rational Volume part
@@ -99,10 +95,10 @@ theorem cusp_holonomy_hyperbola_and_reconstruct {ω : R} (hω : ω ^ 2 - ω + 1 
   rw [he, ho]
   ring
 
-/-- **`prop:meridian-holonomy-boost`, all three identities.** For `q ≠ 0` the bar-parity
+/-- **`prop:meridian-holonomy-boost`, all three identities.** For a unit `q` the bar-parity
 shapes lie on the hyperbola `barEven(q)² − barOdd(q)² = 4`, and for all `q, q'` they obey the
 boost addition laws for the product holonomy `q q'`. -/
-theorem meridian_holonomy_boost {q : R} (hq : q ≠ 0) (q' : R) :
+theorem meridian_holonomy_boost {q : R} (hq : IsUnit q) (q' : R) :
     barEven q ^ 2 - barOdd q ^ 2 = 4 ∧
     2 * barEven (q * q') = barEven q * barEven q' + barOdd q * barOdd q' ∧
     2 * barOdd (q * q') = barOdd q * barEven q' + barEven q * barOdd q' :=

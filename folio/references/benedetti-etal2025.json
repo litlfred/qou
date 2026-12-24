@@ -1,0 +1,52 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "benedetti-etal2025",
+  "library": {
+    "docId": "arxiv-2406.05311v1",
+    "dir": "library/arxiv-2406.05311v1",
+    "pdf": "library/arxiv-2406.05311v1/A_quantum_Murnaghan--Nakayama_rule_for_the_flag_ma.pdf",
+    "stage": "candidates",
+    "pages": 34,
+    "sections": 26,
+    "arxiv": "2406.05311v1"
+  },
+  "type": "article-journal",
+  "title": "A quantum Murnaghan–Nakayama rule for the flag manifold",
+  "author": [
+    {
+      "family": "Benedetti",
+      "given": "Carolina"
+    },
+    {
+      "family": "Bergeron",
+      "given": "Nantel"
+    },
+    {
+      "family": "Colmenarejo",
+      "given": "Laura"
+    },
+    {
+      "family": "Saliola",
+      "given": "Franco"
+    },
+    {
+      "family": "Sottile",
+      "given": "Frank"
+    }
+  ],
+  "container-title": "Algebraic Combinatorics",
+  "volume": "8",
+  "issue": "3",
+  "page": "619-653",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "number": "arXiv:2406.05311",
+  "DOI": "10.5802/alco.427",
+  "URL": "https://arxiv.org/abs/2406.05311",
+  "note": "PDF library/arxiv-2406.05311v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal reference as given there."
+}

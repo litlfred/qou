@@ -178,8 +178,20 @@ theorem isoMuPlus_twoRow_closed_form {R : Type*} [Field R]
     have hmul : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
     rw [h0, mul_zero] at hmul
     exact hmul.symm
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4*(q ^ 2 + 1)⁻¹^2 - q^3*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ + q^2*q⁻¹*(q ^ 2
+      + 1)⁻¹^2*(q + q⁻¹)⁻¹ + q^2*(q ^ 2 + 1)⁻¹^2 - q⁻¹*(q + q⁻¹)⁻¹ + (q ^ 2
+      + 1)⁻¹^2) * (mul_inv_cancel₀ hq) + (-q*q⁻¹*(q^7*(q ^ 2 + 1)⁻¹^3*(q + q⁻¹)⁻¹
+      + q^6*q⁻¹*(q ^ 2 + 1)⁻¹^3*(q + q⁻¹)⁻¹ - q^6*(q ^ 2 + 1)⁻¹^3 + 2*q^5*(q ^ 2 + 1)⁻¹^3*(q
+      + q⁻¹)⁻¹ + q^5*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹ + 2*q^4*q⁻¹*(q ^ 2 + 1)⁻¹^3*(q + q⁻¹)⁻¹
+      + q^4*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹ - 2*q^4*(q ^ 2 + 1)⁻¹^3 - q^4*(q ^ 2 + 1)⁻¹^2
+      + 2*q^3*(q ^ 2 + 1)⁻¹^3*(q + q⁻¹)⁻¹ + q^3*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹ + q^3*(q ^ 2
+      + 1)⁻¹*(q + q⁻¹)⁻¹ + 2*q^2*q⁻¹*(q ^ 2 + 1)⁻¹^3*(q + q⁻¹)⁻¹ + q^2*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q
+      + q⁻¹)⁻¹ + q^2*q⁻¹*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ - 2*q^2*(q ^ 2 + 1)⁻¹^3 - q^2*(q ^ 2 + 1)⁻¹^2
+      + q*(q ^ 2 + 1)⁻¹^3*(q + q⁻¹)⁻¹ + q*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹ + q⁻¹*(q ^ 2 + 1)⁻¹^3*(q
+      + q⁻¹)⁻¹ + q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹ + q⁻¹*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ + q⁻¹*(q
+      + q⁻¹)⁻¹ - (q ^ 2 + 1)⁻¹^3 - (q ^ 2 + 1)⁻¹^2)) * (mul_inv_cancel₀ hq2) + (q*q⁻¹*(q ^ 2
+      + 1)⁻¹^4*(q^2 + 1)^2*(q^2 - q + 1)*(q^2 + q + 1)) * (mul_inv_cancel₀ hs)
 
 /-- Exact rational closed form of `isoMuMinus` at the two-row `SU(2)` Markov parameter
 `z = q ^ 3 / (q ^ 2 + 1)`: `isoMuMinus q (q³/(q²+1)) = q² / (q² + 1)²`. -/
@@ -193,8 +205,13 @@ theorem isoMuMinus_twoRow_closed_form {R : Type*} [Field R]
     have hmul : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
     rw [h0, mul_zero] at hmul
     exact hmul.symm
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹) * (mul_inv_cancel₀ hq) + (-q*(q^4*(q ^ 2
+      + 1)⁻¹^3*(q + q⁻¹)⁻¹ + q^3*q⁻¹*(q ^ 2 + 1)⁻¹^3*(q + q⁻¹)⁻¹ - q^3*(q ^ 2 + 1)⁻¹^3
+      + q^2*(q ^ 2 + 1)⁻¹^3*(q + q⁻¹)⁻¹ + q^2*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹ + q*q⁻¹*(q ^ 2
+      + 1)⁻¹^3*(q + q⁻¹)⁻¹ + q*q⁻¹*(q ^ 2 + 1)⁻¹^2*(q + q⁻¹)⁻¹ - q*(q ^ 2 + 1)⁻¹^3 - q*(q ^ 2
+      + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹ + (q + q⁻¹)⁻¹)) * (mul_inv_cancel₀ hq2) + (q^2*(q ^ 2
+      + 1)⁻¹^4*(q^2 + 1)^2) * (mul_inv_cancel₀ hs)
 
 /-- Exact rational closed form of the Pauli-locked equal-scalar product `μ₊(q) · μ₋(q)` at
 `z = q ^ 3 / (q ^ 2 + 1)`. -/
@@ -203,7 +220,8 @@ theorem pauliLockedProduct_twoRow_closed_form {R : Type*} [Field R]
     isoMuPlus q (q ^ 3 / (q ^ 2 + 1)) * isoMuMinus q (q ^ 3 / (q ^ 2 + 1))
       = q ^ 2 * (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 4 := by
   rw [isoMuPlus_twoRow_closed_form q hq hq2, isoMuMinus_twoRow_closed_form q hq hq2]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- Exact sum-of-squares product deficit at `z = q ^ 3 / (q ^ 2 + 1)`:
 `1 - 4 * (μ₊(q) * μ₋(q)) = (q⁴ + 1)² / (q² + 1)⁴`. -/
@@ -213,8 +231,10 @@ theorem isoMu_twoRow_product_deficit {R : Type*} [Field R]
       = (q ^ 4 + 1) ^ 2 / (q ^ 2 + 1) ^ 4 := by
   rw [pauliLockedProduct_twoRow_closed_form q hq hq2]
   have hden : (q ^ 2 + 1) ^ 4 ≠ 0 := pow_ne_zero 4 hq2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)*(q^4*(q ^ 2 + 1)⁻¹^2
+      + 2*q^2*(q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹^2
+      + 1)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hden))
 
 /-- Over any strict ordered field, `μ₊(q) * μ₋(q) < 1 / 4` strictly for every `q ≠ 0` at
 `z = q ^ 3 / (q ^ 2 + 1)` — the balanced point `1 / 4` is never attained. -/
@@ -268,8 +288,12 @@ theorem classicalSpin_vs_twoRowIso_plus_diff {R : Type*} [Field R] [CharZero R]
   rw [isoMuPlus_twoRow_closed_form q hq hq2]
   have h4 : (4 : R) ≠ 0 := by norm_num
   have hden : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(q ^ 2 + 1)⁻¹^4*(q^2 + 1)^2*(q^2 - q + 1)*(q^2 + q
+      + 1)) * (mul_inv_cancel₀ h4) + ((q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)*(4*q^4*(q ^ 2
+      + 1)⁻¹^2*4⁻¹ - q^4*(q ^ 2 + 1)⁻¹^2 + 4*q^2*(q ^ 2 + 1)⁻¹^2*4⁻¹ - q^2*(q ^ 2 + 1)⁻¹^2
+      + 4*(q ^ 2 + 1)⁻¹^2*4⁻¹ - (q ^ 2 + 1)⁻¹^2
+      + 3*4⁻¹)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hden))
 
 /-- Exact discrepancy between the undeformed spin-singlet trace share `1 / 4` on `1 ⊕ 3` and
 `isoMuMinus` at `z = q ^ 3 / (q ^ 2 + 1)`: `(q² - 1)² / (4 (q² + 1)²)`. -/
@@ -280,8 +304,10 @@ theorem classicalSpin_vs_twoRowIso_minus_diff {R : Type*} [Field R] [CharZero R]
   rw [isoMuMinus_twoRow_closed_form q hq hq2]
   have h4 : (4 : R) ≠ 0 := by norm_num
   have hden : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq2
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*(q ^ 2 + 1)⁻¹^4*(q^2 + 1)^2) * (mul_inv_cancel₀ h4) + (-(q^2*(q ^ 2
+      + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)*(4*q^2*(q ^ 2 + 1)⁻¹^2*4⁻¹ - q^2*(q ^ 2 + 1)⁻¹^2
+      + 4⁻¹)) * (mul_inv_cancel₀ (ne_zero_pow (by norm_num) hden))
 
 /-- **Undeformed spin `(3/4, 1/4)` equals `q`-deformed two-row isospin `(μ₊(q), μ₋(q))` iff `q² = 1`.**
 Away from the classical limit `q² = 1`, an undeformed `SO(3)` / `2I` spin projector pair cannot

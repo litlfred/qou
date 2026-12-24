@@ -1,9 +1,9 @@
 {
-  "engine": "python 3.11.15 / sympy 1.14.0 / numpy (multi-q, int64 mod 2^31-1)",
+  "engine": "python 3.13.18 / sympy 1.14.0 / numpy (multi-q, int64 mod 2^31-1)",
   "scriptFile": "computations/borromean_qzeil_multiq.py",
-  "commitSha": "7db9bfaa383da0bfd65d7888fa2b9373967f302f",
-  "scriptHash": "41e95b83ba79",
-  "computedAt": "2026-07-07T14:02:10.188240+00:00",
+  "commitSha": "1a5029d0b24e4a25b51bb71ff798f7e010b23af8",
+  "scriptHash": "bef83b622c18",
+  "computedAt": "2026-12-22T17:10:40.222214+00:00",
   "description": "Decisive q-degree scan proving no low-degree qZeilberger telescoper exists for the Borromean diagonal colored Jones \u2014 the minimal recurrence is intrinsically high-degree; qZeilberger does not reduce it",
   "computation": "borromean-qzeil-multiq",
   "audit_only": true,
@@ -43,5 +43,9 @@
       }
     ]
   },
-  "wall_seconds": 8.4
+  "wall_seconds": "9.7",
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

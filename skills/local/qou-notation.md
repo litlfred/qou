@@ -70,7 +70,9 @@ permitted for defined terms. See
 
 - **Category notation**: Use bold `$\mathbf{C}$` for categories
   (Herrlich–Strecker style), never calligraphic `$\mathcal{C}$`.
-  Named categories are also bold: `$\mathbf{Rep}(\mathrm{SU}_q(2))$`.
+  Named categories are also bold (`$\mathbf{Mod}_R$`, `$\mathbf{Vec}$`), except the
+  representation-category constructor, which is roman like `\mathrm{End}` and
+  `\mathrm{Hom}`: `$\mathrm{Rep}(\mathrm{SU}_q(2))$` (owner card 2026-12-22).
   Calligraphic letters are reserved for sheaves, sites, algebras,
   bundles, and curves (`$\mathcal{S}$` = state bundle,
   `$\mathcal{E}_q$` = elliptic curve, `$\mathcal{O}$`, `$\mathcal{A}$`).
@@ -122,7 +124,7 @@ convention.
 
 | Family | Use for | Examples |
 |--------|---------|----------|
-| **bold** `\mathbf{...}` | Categories | `$\mathbf{C}, \mathbf{Rep}$` |
+| **bold** `\mathbf{...}` | Categories (but `$\mathrm{Rep}$` is roman) | `$\mathbf{C}, \mathbf{Mod}_R$` |
 | **calligraphic** `\mathcal{...}` | Sheaves, bundles, algebras, curves, braid words | `$\mathcal{S}, \mathcal{O}, \mathcal{A}, \mathcal{H}_q, \mathcal{E}_q, \mathcal{B}_K$` |
 | **fraktur** `\mathfrak{...}` | Physical observables: mass, energy, bandwidth, particles | `$\mathfrak{m}, \mathfrak{E}, \mathfrak{B}, \mathfrak{p}, \mathfrak{n}, \mathfrak{H}$` |
 | **Greek lowercase** | Morphisms, measures, exponents | `$\varrho, \mu, \chi, \tau, \sigma$` |

@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0cacadc09b5c",
+          "ts": "613e48e6c6b8",
+          "lean": "67dbafc2520a",
+          "lean_statement": "dff1577cc84b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:10:35.530Z",
+        "reviewed_sha": "cda3c58ecd3237219727f6b3035a693e41b418cb",
+        "evidence": "three_parameters_wedderburn_ring gives the isomorphism H_3 = K x End(K^2) x K sending each generator to (q, S_i, -1/q) with S_i satisfying the quadratic relation, under the same unit condition; the narrative builds the same three representations.",
+        "notes": "Author's own reading, not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:10:35.530Z"
+}

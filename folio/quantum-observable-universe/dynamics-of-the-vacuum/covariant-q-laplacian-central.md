@@ -1,0 +1,1 @@
+The [covariant $q$-Laplacian](#def:covariant-q-laplacian) commutes with $E$, $F$, $K$ and $K^{-1}$. Since $\Delta_q$ is itself a polynomial in $E$, $F$, $K$ and $K^{-1}$, so a central element of the algebra they generate, every element that commutes with these four generators commutes with $\Delta_q$, and so does every element of the algebra such elements generate.

@@ -123,11 +123,11 @@ def main() -> int:
         a1, a2 = H.extract_amplitudes(1, 5, N1, N2)
         r1 = abs(abs(a1) - A1_exact) / A1_exact
         r2 = abs(abs(a2) - A2_exact) / A2_exact
-        conv.append((N1, N2, float(r1), float(r2)))
+        conv.append((N1, N2, r1, r2))
         print(f"    N=({N1:3d},{N2:3d}):  |det|={mp.nstr(det, 3):>7}  rel|A_1|={mp.nstr(r1, 3):>10}"
               f"   rel|A_2|={mp.nstr(r2, 3):>10}")
     # illustration passes if every well-conditioned pair agrees to ~1%
-    illustration_ok = len(conv) >= 2 and all(c[2] < 0.02 and c[3] < 0.02 for c in conv)
+    illustration_ok = len(conv) >= 2 and all(c[2] < mp.mpf("0.02") and c[3] < mp.mpf("0.02") for c in conv)
     print(f"  extraction agrees with the exact S-matrix element on well-conditioned pairs: "
           f"{illustration_ok}\n")
 
@@ -159,10 +159,12 @@ def main() -> int:
         w.add_data("D2_zeta1_eq_10p2sqrt5", bool(d2_1_ok))
         w.add_data("D2_zeta2_eq_10m2sqrt5", bool(d2_2_ok))
         w.add_data("radical_identity_exact", bool(sym_ok))
-        w.add_data("A1_exact", float(A1_exact))
-        w.add_data("A2_exact", float(A2_exact))
-        w.add_data("extraction_illustration", [{"N1": c[0], "N2": c[1], "rel_A1": c[2], "rel_A2": c[3]}
-                                               for c in conv])
+        w.add_data("A1_exact", mp.nstr(A1_exact, 30))
+        w.add_data("A2_exact", mp.nstr(A2_exact, 30))
+        w.add_data("extraction_illustration", [
+            {"N1": c[0], "N2": c[1], "rel_A1": mp.nstr(c[2], 30), "rel_A2": mp.nstr(c[3], 30)}
+            for c in conv
+        ])
         w.add_data("extraction_agrees_well_conditioned", bool(illustration_ok))
         w.add_data("full_amplitude_closed_form", "A_m(alpha) = (2/sqrt5)*|sin(alpha*m*pi/5)|")
         w.add_assertion(

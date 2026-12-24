@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MathlibExt.Polylog.Basic.RealPolylogLeZeta
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
+import QOU.Transcendental.QCalculus.ComplexDilogarithm.CLiTwoExtOneIm
 
 /-!
 # Bridge: `polylog 2` is QOU's complex dilogarithm `cLiTwo`

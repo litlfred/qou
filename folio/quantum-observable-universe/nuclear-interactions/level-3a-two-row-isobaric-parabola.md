@@ -13,7 +13,7 @@ Let $R$ be a commutative ring. For a composite nucleus of mass number $A = Z + N
    $$
    *At mass number $A$, the two-row quotient activates $\lfloor 3A / 2 \rfloor + 1$ blocks (in particular, $19$ blocks exhausting $2^{36}$ states at $A = 12$).*
 
-3. (Writhe-over-$3A(3A - 1)$ scaling and Casimir--multiplicity unification.) *Over any characteristic-zero integral domain $R$, cancelling $2$ in the writhe-weighted conjugate content shift gives $e\bigl(2 c_{\mathrm{ferm}}(3A, k) - 2 c_{\mathrm{ferm}}(3A, k_0)\bigr) = -2e\bigl(T(T + 1) - T_0(T_0 + 1)\bigr)$, and for every invertible unit $u \in R^\times$ (specializing to the $3A(3A - 1)$ letter count of the full Murphy twist whenever $3A(3A - 1) \in R^\times$),*
+3. (Writhe-over-$3A(3A - 1)$ scaling and Casimir--multiplicity unification.) *Over any commutative ring $R$ in which $2$ is not a zero divisor, cancelling $2$ in the writhe-weighted conjugate content shift gives $e\bigl(2 c_{\mathrm{ferm}}(3A, k) - 2 c_{\mathrm{ferm}}(3A, k_0)\bigr) = -2e\bigl(T(T + 1) - T_0(T_0 + 1)\bigr)$, and for every invertible unit $u \in R^\times$ (specializing to the $3A(3A - 1)$ letter count of the full Murphy twist whenever $3A(3A - 1) \in R^\times$),*
    $$
      u^{-1} e\bigl(2 c_{\mathrm{ferm}}(3A, k) - 2 c_{\mathrm{ferm}}(3A, k_0)\bigr)
      = -\bigl(2e\,u^{-1}\bigr)\bigl(T(T + 1) - T_0(T_0 + 1)\bigr).
@@ -30,4 +30,4 @@ Let $R$ be a commutative ring. For a composite nucleus of mass number $A = Z + N
    $$
      3 \sum_{k = 0}^{N} (k + 1)(k + 2) = (N + 1)(N + 2)(N + 3),
    $$
-   *taking values $\{2, 8, 20, 40, 70, 112, 168\}$ for $N = 0, \dots, 6$. Whenever $4 u_F^3 = 3\pi_{\mathrm{sq}}$, $2 m_p \varepsilon_F = (u_F m_\pi)^2$, and $3 a_{\mathrm{sym}}^{\mathrm{kin}} = \varepsilon_F$ in $R$, the cleared kinetic symmetry slope satisfies $16\,(6 a_{\mathrm{sym}}^{\mathrm{kin}} m_p)^3 = (3\pi_{\mathrm{sq}})^2 m_\pi^6$ (and $384\,(a_{\mathrm{sym}}^{\mathrm{kin}} m_p)^3 = \pi_{\mathrm{sq}}^2 m_\pi^6$ over any characteristic-zero integral domain), restoring cleared isobaric mass curvature $M_{\mathrm{clr}}(Z + 1) - 2 M_{\mathrm{clr}}(Z) + M_{\mathrm{clr}}(Z - 1) = 2A\,c_{\mathrm{EM}} + 8(a_{\mathrm{sym}}^{\mathrm{pot}} + a_{\mathrm{sym}}^{\mathrm{kin}})$.*
+   *taking values $\{2, 8, 20, 40, 70, 112, 168\}$ for $N = 0, \dots, 6$. Whenever $4 u_F^3 = 3\pi_{\mathrm{sq}}$, $2 m_p \varepsilon_F = (u_F m_\pi)^2$, and $3 a_{\mathrm{sym}}^{\mathrm{kin}} = \varepsilon_F$ in $R$, the cleared kinetic symmetry slope satisfies $16\,(6 a_{\mathrm{sym}}^{\mathrm{kin}} m_p)^3 = (3\pi_{\mathrm{sq}})^2 m_\pi^6$ (and $384\,(a_{\mathrm{sym}}^{\mathrm{kin}} m_p)^3 = \pi_{\mathrm{sq}}^2 m_\pi^6$ when $3$ is not a zero divisor), restoring cleared isobaric mass curvature $M_{\mathrm{clr}}(Z + 1) - 2 M_{\mathrm{clr}}(Z) + M_{\mathrm{clr}}(Z - 1) = 2A\,c_{\mathrm{EM}} + 8(a_{\mathrm{sym}}^{\mathrm{pot}} + a_{\mathrm{sym}}^{\mathrm{kin}})$.*

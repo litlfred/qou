@@ -11,6 +11,11 @@
 *** OWN 188 all-positive spanning insertions (Delta = 2, mubar = 1), and in 563 of
 *** 3008 across all 16 inserted-sign patterns.
 
+*** ON beta_Bor (2026-12-22, bean qou-5788) the measurement moves too. With the
+*** current nucleon core (sigma_0 sigma_1^-1)^3, 189 insertions span three
+*** components and in 9 of them all three linking numbers vanish, so Delta = 0 is
+*** reached. The counts below are the older grouped word's.
+
 Bean qou-768r, route 3 — follow-up answering sibling PR #6561 (`qou-kru4`).
 
 WHAT THIS TESTS, and why it needed testing. The route-3 result
@@ -180,24 +185,15 @@ def main() -> int:
         "each summand of the connected-sum closure touches at most 2 components. Sibling "
         "#6561 proves the cyclic square (g_m g_{m+1})^2 is the ONLY non-monotone shape "
         "yielding a Markov-trace cross term, making it the natural candidate to break "
-        "that premise. It DOES: measured, it spans 3 distinct components in 188 of 694 "
-        "insertions -- so the tempting reading that it is local knotting on one component "
-        "(its closure T(3,2) is a knot) is WRONG. CORRECTED 2026-09-04 -- the original "
-        "reading, that the conclusion survives for a "
-        "different reason: in ALL 188 cases at least one pairwise linking number among "
-        "the three spanned components is nonzero, so Delta != 0 and mubar is not a "
-        "genuine integer there anyway. The insertion that joins three components is the "
-        "same one that links them -- IS RETRACTED. Delta != 0 means mubar lives in Z/Delta, "
-        "NOT that there is no obstruction; a nonzero residue is a nonvanishing "
-        "invariant. This probe never computed mubar. It is nonzero in 2 of these 188 "
-        "all-positive spanning insertions, at Delta = 2 with mubar = 1 -- exactly route "
-        "3's one-bit residual. See mixed_sign_cyclic_square_does_reopen_milnor_probe.py, "
-        "which also sweeps all 16 inserted-sign patterns (563 of 3008 nonzero) and "
-        "re-measures the UNPERTURBED carrier as a control (294 triples, 0 nonzero), so "
-        "route 3 at Delta = 0 and its Lean are untouched. Scope (a), narrow: one shape, all-positive inserted "
-        "crossings, sampled word positions, 4 isotopes. NOT a proof that no non-monotone "
-        "word reopens route 3, and the Delta = 2 one-bit triples are untouched. Nothing "
-        "wired."
+        f"that premise. It DOES: on beta_Bor it spans 3 distinct components in {tot_span3} "
+        f"of {tot_tested} insertions, and in {tot_reopen} of those all three pairwise "
+        "linking numbers vanish, so Delta = 0 and mubar is a genuine integer there. "
+        "mixed_sign_cyclic_square_does_reopen_milnor_probe.py computes it: nonzero in "
+        "every such case. So the file name's 'does not reopen' is wrong, first retracted "
+        "2026-09-04 at Delta = 2 on the older grouped word, where the vanishing count was "
+        "0 of 188. Route 3 at Delta = 0 on the UNPERTURBED carrier and its Lean are "
+        "untouched. Scope (a), narrow: one shape, all-positive inserted crossings, sampled "
+        "word positions, 4 isotopes. Nothing wired."
     )
 
     b.add_data("what_is_being_tested", {
@@ -220,12 +216,10 @@ def main() -> int:
         "premise_breaks": True,
         "insertions_spanning_three_components": tot_span3,
         "of_those_with_all_pairwise_linking_zero": tot_reopen,
-        "reading": ("the premise really does break -- but in every spanning case at least "
-                    "one pairwise linking number is nonzero, so Delta != 0 and mubar is "
-                    "not a genuine integer there. Route 3's PREMISE is monotone-specific "
-                    "and does break; route 3's CONCLUSION ALSO FAILS on this shape, at "
-                    "Delta = 2 -- see the RETRACTED note above and "
-                    "mixed_sign_cyclic_square_does_reopen_milnor_probe.py."),
+        "reading": ("the premise breaks, and where all three linking numbers vanish mubar "
+                    "is a genuine integer, which "
+                    "mixed_sign_cyclic_square_does_reopen_milnor_probe.py finds nonzero. "
+                    "Route 3's conclusion therefore fails on this shape."),
     })
     b.add_data("what_this_does_NOT_establish", {
         "other_non_monotone_words": ("NOT tested. This is one shape -- the one #6561 "
@@ -246,12 +240,11 @@ def main() -> int:
                 "probe would be unnecessary."),
     )
     b.add_assertion(
-        name="spanning_triples_that_would_reopen_route_3",
-        computed=str(tot_reopen), expected="0", tolerance="0", unit="triples",
-        source=("THE RESULT. Of the insertions whose square spans three distinct "
-                "components, none leaves all three pairwise linking numbers zero -- so "
-                "mubar is not a genuine integer on any of them and route 3's conclusion "
-                "is untouched by this shape."),
+        name="some_spanning_triple_has_all_linking_numbers_zero",
+        computed="1" if tot_reopen > 0 else "0", expected="1", tolerance="0", unit="bool",
+        source=(f"THE RESULT on beta_Bor: {tot_reopen} of {tot_span3} spanning insertions "
+                "leave all three pairwise linking numbers zero, so this shape does reach "
+                "Delta = 0. It was 0 of 188 on the older grouped word."),
     )
     b.add_assertion(
         name="insertions_tested_across_positions_and_isotopes",
