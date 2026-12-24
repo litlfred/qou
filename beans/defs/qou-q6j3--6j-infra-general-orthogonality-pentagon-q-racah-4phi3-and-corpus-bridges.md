@@ -35,3 +35,5 @@ Items 1 and 2. Plan: symmetric form of Biedenharn-Elliott in the Racah sums, sum
 - 2026-12-23 16:45Z: PR #18457 opened (head 00e20cc8ce) and handed to the merge steward: items 1-4. Root-of-unity case (item 5) on local branch sixjroot, own card open.
 
 - 2026-12-23: PR #18457 merged 17:55:46Z as a225642d3c (items 1-4). Item 5 (root of unity) waits for the owner's card.
+
+2026-12-24: in PR https://github.com/litlfred/qou/pull/18703 (head b75f04ee7a), handed to the merge steward. Close when it merges.

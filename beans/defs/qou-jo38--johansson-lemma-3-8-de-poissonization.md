@@ -22,3 +22,5 @@ Only the lemma; the open rate statement of qou-k5r5 stays open.
 - [ ] The mass of `lambda_1 <= x_1, ..., lambda_k <= x_k` does not increase with the number of boxes (Young's lattice, integers)
 - [ ] The two bounds with `mu_N, nu_N = N +- 4 sqrt(N log N)` and a constant that depends on nothing
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+2026-12-24: proved; it imports a file of PR 18606, so its pull request opens after that one merges.

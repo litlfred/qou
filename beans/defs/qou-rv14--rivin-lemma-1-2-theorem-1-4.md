@@ -24,3 +24,5 @@ for a triangulated surface.
 - [ ] Lemma 1.2 for interior and boundary vertices
 - [ ] Theorem 1.4: equal dihedral angles and equal dilatational holonomy give equal structures; Euclidean structures up to scale
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+2026-12-24: in PR https://github.com/litlfred/qou/pull/18707 (head 3ecee693cf), handed to the merge steward. Close when it merges.

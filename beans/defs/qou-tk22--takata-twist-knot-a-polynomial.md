@@ -23,3 +23,5 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 - [ ] Ratchets clean, merged
 
 Not covered: that the polynomial has no repeated factor.
+
+2026-12-24: in PR https://github.com/litlfred/qou/pull/18707 (head 3ecee693cf), handed to the merge steward. Close when it merges.

@@ -24,3 +24,5 @@ coamenability stated through the counit.
 - [ ] The spectrum of Re chi(u) on L^2 lies in [-n, n]
 - [ ] Amenable iff n is in that spectrum, for every u that generates
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+2026-12-24: in PR https://github.com/litlfred/qou/pull/18707 (head 3ecee693cf), handed to the merge steward. Close when it merges.
