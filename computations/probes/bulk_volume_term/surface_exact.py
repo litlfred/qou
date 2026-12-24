@@ -163,7 +163,7 @@ def main():
     a_surf = (3 / (2 * mp.pi)) ** (mp.mpf(2) / 3) * 16 * total / 2
     a_curv = (3 / (2 * mp.pi)) ** (mp.mpf(1) / 3) * 16 * curv / 2
     out = {"a_vol": V.fmt(bulk), "a_surf": V.fmt(a_surf), "a_curv": V.fmt(a_curv), "cones": len(cones), "planes": len(planes), "patterns": len(memo)}
-    (V.HERE / "surface_exact.out.json").write_text(json.dumps(out, indent=1) + "\n")
+    (V.HERE / "surface_exact.out.json").write_text(json.dumps(out, indent=1, default=str) + "\n")
     print(out)
 
 
