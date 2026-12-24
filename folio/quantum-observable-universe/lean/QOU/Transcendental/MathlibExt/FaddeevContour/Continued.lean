@@ -70,14 +70,17 @@ theorem continued_eq {b z : ℂ} {A B : ι → ℂ} (hb : 0 < b.re) {M : ℕ} (h
       (start b A B) ((Fintype.card ι + 2) * M) (z, 0, 0) := by
   refine descendAll_eq (R := Regular b A B) (fun x hx l => next_mem_base hb hx l) (stateIntegral_rec hb)
     (reach_base hb M h1 (by simpa using h2)) ?_
-  have := hc.upto (m := (Fintype.card ι + 2) * M) (k := 0) (N := 0) 0 (by rw [Nat.succ_mul]; omega)
-    (by rw [Nat.succ_mul]; omega)
+  have hK : ∀ r m : ℕ, (r + 1) * m + 1 = r * m + m + 1 := fun r m => by ring
+  rw [hK] at hc
+  have := hc.upto (m := (Fintype.card ι + 2) * M) (k := 0) (N := 0) 0 (by omega) (by omega)
   simpa using this
 
 /-- On the base it is the state integral. -/
 theorem continued_of_mem {b z : ℂ} {A B : ι → ℂ} (h0 : z.re < 0)
     (h : Fintype.card ι * b⁻¹.re < (z - (∑ j, B j - ∑ i, A i)).re) : continued b z A B = stateIntegral b z A B := by
-  rw [continued, descendAll_of_mem ⟨h0, by simpa using h⟩, start]
+  have hx : ((z, 0, 0) : ℂ × ℕ × ℕ) ∈ base b (∑ j, B j - ∑ i, A i) (Fintype.card ι) :=
+    ⟨h0, by simpa using h⟩
+  rw [continued, descendAll_of_mem hx, start]
   congr 1; funext i; simp [raise]
 
 /-- A property of functions of the parameters that passes to sums and products passes to the finite formula. -/
