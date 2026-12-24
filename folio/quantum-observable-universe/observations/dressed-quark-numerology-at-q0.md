@@ -1,4 +1,4 @@
-At $q_0 \approx 1.10998$, combining [Aether-pure derivation of the dressed-quark mass splitting](../mass-theory/flavor-dressed-mass-from-substrate-split.md) with the nucleon sum $m_p + m_n = 2M_N$ yields:
+At $q_0 \approx 1.10998$, combining [Aether-pure derivation of the dressed-quark mass splitting](../mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.md) with the nucleon sum $m_p + m_n = 2M_N$ yields:
 
 $$
   \mu_{\mathfrak{u}} \;\approx\; 307.40\,\text{MeV},
@@ -26,7 +26,7 @@ With equal dressings this is $6\kappa\,\bar\mu$, where $\kappa = w_+ + w_- = (q^
 
 **Distance from the aether bound**
 
-[Two-sided aether bound on the dressed-quark splitting](../mass-theory/flavor-mass-splitting-bound.md) gives an upper bound of $\approx 3.875\,\text{MeV}$ and a sharper bound of a third of that, $\approx 1.292\,\text{MeV}$. The realised value $1.271\,\text{MeV}$ is $32.8\%$ of the upper bound. The ratio is exactly $\tfrac13\,q(q^2+1)/(q^4+1)$.
+[Two-sided aether bound on the dressed-quark splitting](../mass-archimedean-realisation/flavor-mass-splitting-bound.md) gives an upper bound of $\approx 3.875\,\text{MeV}$ and a sharper bound of a third of that, $\approx 1.292\,\text{MeV}$. The realised value $1.271\,\text{MeV}$ is $32.8\%$ of the upper bound. The ratio is exactly $\tfrac13\,q(q^2+1)/(q^4+1)$.
 
 **Heavier flavors**
 

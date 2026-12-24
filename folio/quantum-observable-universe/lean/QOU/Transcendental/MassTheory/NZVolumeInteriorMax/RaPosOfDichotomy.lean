@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaBetaBorderFormulas
 import QOU.Transcendental.MassTheory.NZVolumeCritical
+import QOU.Transcendental.MassTheory.NZVolumeCritical.ExistsNzSolutionOfInteriorMax
 import QOU.MassTheory.RaLAngleStructure
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
@@ -27,12 +28,12 @@ open QOU.Archimedean.NahmRegulator QOU.Archimedean.LeptonBundleRegulator
 open QOU.Archimedean.TetraplecticNahmQuadraticClassification
 noncomputable section
 
-/-- **Flat-Corner Exclusion on `RᵃL` (`a ≥ 3`).** Any point `p ∈ closedPolytope (raA a) (raB a)`
+/-- **Flat-Corner Exclusion on `RᵃL` (`a ≥ 3`).** Any point `p ∈ closedPolytope (raAE a) (raBE a)`
 that satisfies `TetDichotomy (p.1 j) (p.2 j)` for every `j` and is not identically `(0, 0)`
 lies strictly in the open polytope `Pos p.1 p.2`. -/
 theorem ra_pos_of_dichotomy {a : ℕ} (h3 : 3 ≤ a)
     {p : (Fin (a + 1) → ℝ) × (Fin (a + 1) → ℝ)}
-    (hp : p ∈ closedPolytope (raA a) (raB a))
+    (hp : p ∈ closedPolytope (raAE a) (raBE a))
     (hD : ∀ j, TetDichotomy (p.1 j) (p.2 j))
     (hne : ¬ ∀ j, p.1 j = 0 ∧ p.2 j = 0) :
     Pos p.1 p.2 := by

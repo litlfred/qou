@@ -179,7 +179,6 @@ def _load_y_lambda_n(n: int) -> dict[tuple, mp.mpf]:
 
 def main() -> int:
     w = WitnessBuilder("markov-stab-trace-axis-probe", engine="sympy+mpmath")
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_audit_only("docs/audits/2026-06-04-markov-stab-trace-axis-scope.md")
     w.set_description(
         "Markov-stabilization trace-level axis probe for the H₃→H₄ jump "
@@ -342,6 +341,7 @@ def main() -> int:
     for line in synthesis.split(". "):
         print(f"    {line.strip()}")
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     out_path = w.save()
     repo_root = COMPUTE_DIR.parent.parent
     try:

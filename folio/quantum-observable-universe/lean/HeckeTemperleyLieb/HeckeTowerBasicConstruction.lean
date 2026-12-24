@@ -56,52 +56,52 @@ open QOU.Machinery.HeckeBraidedCategory
 
 /-! ## Proved layer — the Jones projection from the quadratic alone -/
 
-variable {R : Type*} [Field R] {H : Type*} [Ring H] [Algebra R H]
+variable {R : Type*} [CommRing R] {H : Type*} [Ring H] [Algebra R H]
 
 /-- The **Jones projection** attached to a Hecke generator: the
 normalized `−q⁻¹`-eigenchannel projector `e = (q+q⁻¹)⁻¹ • (q•1 − s)`.
 Defined for any element of any `R`-algebra; its projection identities
 below need only the Hecke quadratic. -/
-noncomputable def jonesIdempotent (q : R) (s : H) : H :=
-  (q + q⁻¹)⁻¹ • (q • (1 : H) - s)
+noncomputable def jonesIdempotent (q : Rˣ) (s : H) : H :=
+  Ring.inverse (q + (↑q⁻¹ : R)) • ((q : R) • (1 : H) - s)
 
 /-- The defining sum: `(q+q⁻¹) • e = q•1 − s`, i.e. the generator is
 recovered as `s = q•1 − (q+q⁻¹)•e` (`generator_eq_jones`). -/
-theorem smul_jonesIdempotent (q : R) (s : H) (hd : q + q⁻¹ ≠ 0) :
-    (q + q⁻¹) • jonesIdempotent q s = q • (1 : H) - s := by
-  rw [jonesIdempotent, smul_smul, mul_inv_cancel₀ hd, one_smul]
+theorem smul_jonesIdempotent (q : Rˣ) (s : H) (hd : IsUnit (q + (↑q⁻¹ : R))) :
+    (q + (↑q⁻¹ : R)) • jonesIdempotent q s = (q : R) • (1 : H) - s := by
+  rw [jonesIdempotent, smul_smul, Ring.mul_inverse_cancel _ hd, one_smul]
 
 /-- **Generator recovery**: `s = q•1 − (q+q⁻¹)•e`. Together with
 `jonesIdempotent_mul_self` this exhibits the Hecke algebra's generator
 layer as the idempotent layer of the basic construction — the standard
 Temperley–Lieb change of generators. -/
-theorem generator_eq_jones (q : R) (s : H) (hd : q + q⁻¹ ≠ 0) :
-    s = q • (1 : H) - (q + q⁻¹) • jonesIdempotent q s := by
+theorem generator_eq_jones (q : Rˣ) (s : H) (hd : IsUnit (q + (↑q⁻¹ : R))) :
+    s = (q : R) • (1 : H) - (q + (↑q⁻¹ : R)) • jonesIdempotent q s := by
   rw [smul_jonesIdempotent q s hd, sub_sub_cancel]
 
 /-- **Left eigen-channel identity**: `s · (q•1 − s) = (−q⁻¹) • (q•1 − s)`
 — the unnormalized Jones projection spans the antisymmetric channel. -/
-theorem mul_sub_channel (q : R) (s : H) (hq : q ≠ 0)
-    (hs : s * s = (q - q⁻¹) • s + 1) :
-    s * (q • (1 : H) - s) = (-q⁻¹) • (q • (1 : H) - s) := by
+theorem mul_sub_channel (q : Rˣ) (s : H)
+    (hs : s * s = (q - (↑q⁻¹ : R)) • s + 1) :
+    s * ((q : R) • (1 : H) - s) = (-(↑q⁻¹ : R)) • ((q : R) • (1 : H) - s) := by
   rw [mul_sub, mul_smul_comm, mul_one, hs, smul_sub, smul_smul, neg_mul,
-    inv_mul_cancel₀ hq, sub_add_eq_sub_sub, ← sub_smul]
-  have hsc : q - (q - q⁻¹) = q⁻¹ := by ring
+    q.inv_mul, sub_add_eq_sub_sub, ← sub_smul]
+  have hsc : q - (q - (↑q⁻¹ : R)) = (↑q⁻¹ : R) := by ring
   rw [hsc, neg_smul, neg_smul, one_smul, sub_neg_eq_add]
   abel
 
 /-- Auxiliary product identity: `(q•1 − s)² = (q+q⁻¹) • (q•1 − s)` under
 the Hecke quadratic — the unnormalized idempotency, from the channel
 identity. -/
-theorem sub_sq_eq (q : R) (s : H) (hq : q ≠ 0)
-    (hs : s * s = (q - q⁻¹) • s + 1) :
-    (q • (1 : H) - s) * (q • (1 : H) - s) = (q + q⁻¹) • (q • (1 : H) - s) := by
-  calc (q • (1 : H) - s) * (q • (1 : H) - s)
-      = q • (q • (1 : H) - s) - s * (q • (1 : H) - s) := by
+theorem sub_sq_eq (q : Rˣ) (s : H)
+    (hs : s * s = (q - (↑q⁻¹ : R)) • s + 1) :
+    ((q : R) • (1 : H) - s) * ((q : R) • (1 : H) - s) = (q + (↑q⁻¹ : R)) • ((q : R) • (1 : H) - s) := by
+  calc ((q : R) • (1 : H) - s) * ((q : R) • (1 : H) - s)
+      = (q : R) • ((q : R) • (1 : H) - s) - s * ((q : R) • (1 : H) - s) := by
         rw [sub_mul, smul_mul_assoc, one_mul]
-    _ = q • (q • (1 : H) - s) - (-q⁻¹) • (q • (1 : H) - s) := by
-        rw [mul_sub_channel q s hq hs]
-    _ = (q + q⁻¹) • (q • (1 : H) - s) := by
+    _ = (q : R) • ((q : R) • (1 : H) - s) - (-(↑q⁻¹ : R)) • ((q : R) • (1 : H) - s) := by
+        rw [mul_sub_channel q s hs]
+    _ = (q + (↑q⁻¹ : R)) • ((q : R) • (1 : H) - s) := by
         rw [← sub_smul]
         congr 1
         ring
@@ -110,45 +110,44 @@ theorem sub_sq_eq (q : R) (s : H) (hq : q ≠ 0)
 quadratic alone, in any `R`-algebra: `e² = e`. This is the proved local
 layer of the basic construction, valid at every rank simultaneously
 (apply to `s = σᵢ` of any presentation). -/
-theorem jonesIdempotent_mul_self (q : R) (s : H) (hq : q ≠ 0)
-    (hd : q + q⁻¹ ≠ 0) (hs : s * s = (q - q⁻¹) • s + 1) :
+theorem jonesIdempotent_mul_self (q : Rˣ) (s : H)
+    (hd : IsUnit (q + (↑q⁻¹ : R))) (hs : s * s = (q - (↑q⁻¹ : R)) • s + 1) :
     jonesIdempotent q s * jonesIdempotent q s = jonesIdempotent q s := by
-  rw [jonesIdempotent, smul_mul_smul_comm, sub_sq_eq q s hq hs, smul_smul,
-    mul_assoc, inv_mul_cancel₀ hd, mul_one]
+  rw [jonesIdempotent, smul_mul_smul_comm, sub_sq_eq q s hs, smul_smul,
+    mul_assoc, Ring.inverse_mul_cancel _ hd, mul_one]
 
 /-- The generator acts on its Jones projection by the antisymmetric
 eigenvalue: `s * e = (−q⁻¹) • e`. -/
-theorem mul_jonesIdempotent (q : R) (s : H) (hq : q ≠ 0)
-    (hs : s * s = (q - q⁻¹) • s + 1) :
-    s * jonesIdempotent q s = (-q⁻¹) • jonesIdempotent q s := by
-  rw [jonesIdempotent, mul_smul_comm, mul_sub_channel q s hq hs, smul_smul,
-    smul_smul, mul_comm ((q + q⁻¹)⁻¹) (-q⁻¹)]
+theorem mul_jonesIdempotent (q : Rˣ) (s : H)
+    (hs : s * s = (q - (↑q⁻¹ : R)) • s + 1) :
+    s * jonesIdempotent q s = (-(↑q⁻¹ : R)) • jonesIdempotent q s := by
+  rw [jonesIdempotent, mul_smul_comm, mul_sub_channel q s hs, smul_smul,
+    smul_smul, mul_comm (Ring.inverse (q + (↑q⁻¹ : R))) (-(↑q⁻¹ : R))]
 
 /-- Right-hand twin: `e * s = (−q⁻¹) • e`. -/
-theorem jonesIdempotent_mul (q : R) (s : H) (hq : q ≠ 0)
-    (hs : s * s = (q - q⁻¹) • s + 1) :
-    jonesIdempotent q s * s = (-q⁻¹) • jonesIdempotent q s := by
-  have key : (q • (1 : H) - s) * s = (-q⁻¹) • (q • (1 : H) - s) := by
+theorem jonesIdempotent_mul (q : Rˣ) (s : H)
+    (hs : s * s = (q - (↑q⁻¹ : R)) • s + 1) :
+    jonesIdempotent q s * s = (-(↑q⁻¹ : R)) • jonesIdempotent q s := by
+  have key : ((q : R) • (1 : H) - s) * s = (-(↑q⁻¹ : R)) • ((q : R) • (1 : H) - s) := by
     rw [sub_mul, smul_mul_assoc, one_mul, hs, smul_sub, smul_smul, neg_mul,
-      inv_mul_cancel₀ hq, sub_add_eq_sub_sub, ← sub_smul]
-    have hsc : q - (q - q⁻¹) = q⁻¹ := by ring
+      q.inv_mul, sub_add_eq_sub_sub, ← sub_smul]
+    have hsc : q - (q - (↑q⁻¹ : R)) = (↑q⁻¹ : R) := by ring
     rw [hsc, neg_smul, neg_smul, one_smul, sub_neg_eq_add]
     abel
   rw [jonesIdempotent, smul_mul_assoc, key, smul_smul, smul_smul,
-    mul_comm ((q + q⁻¹)⁻¹) (-q⁻¹)]
+    mul_comm (Ring.inverse (q + (↑q⁻¹ : R))) (-(↑q⁻¹ : R))]
 
 /-- **Concrete 2×2 slice**: for the diagonal generator
 `σ = diag(q, −q⁻¹)` of `heckeQuadratic_h2`, the Jones projection is
 exactly the antisymmetric-channel projector `diag(0, 1)`. -/
-theorem jonesIdempotent_h2 (q : R) (hd : q + q⁻¹ ≠ 0) :
-    jonesIdempotent q (Matrix.of ![![q, 0], ![0, -q⁻¹]]) =
+theorem jonesIdempotent_h2 (q : Rˣ) (hd : IsUnit (q + (↑q⁻¹ : R))) :
+    jonesIdempotent q (Matrix.of ![![(q : R), 0], ![0, -(↑q⁻¹ : R)]]) =
       Matrix.of ![![0, 0], ![0, (1 : R)]] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [jonesIdempotent, Matrix.smul_apply, Matrix.sub_apply,
       Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-  rw [mul_comm, ← sub_neg_eq_add, sub_neg_eq_add, add_comm]
-  exact mul_inv_cancel₀ (by rwa [add_comm] at hd)
+  exact Ring.inverse_mul_cancel _ hd
 
 /-- **Rank-bounded braided presentation.** The three Hecke relations, each
 guarded so it only speaks about generators that exist at rank `n`:
@@ -157,10 +156,10 @@ guarded so it only speaks about generators that exist at rank `n`:
 Compare `HeckeBraidedCategory.HeckeBraidedPresentation`, whose unguarded `∀ i`
 forces an infinite generator family — the reason it has no contentful instance.
 The guards here are exactly what makes a finite algebra able to satisfy it. -/
-class HeckeBraidedPresentationOfRank (q : R) (n : ℕ) (H : Type*)
+class HeckeBraidedPresentationOfRank (q : Rˣ) (n : ℕ) (H : Type*)
     [Ring H] [Algebra R H] (σ : ℕ → H) : Prop where
   /-- Hecke quadratic, for generators present at rank `n`. -/
-  hecke_quadratic : ∀ i, i + 1 < n → σ i * σ i = (q - q⁻¹) • σ i + 1
+  hecke_quadratic : ∀ i, i + 1 < n → σ i * σ i = (q - (↑q⁻¹ : R)) • σ i + 1
   /-- Braid relation, for adjacent pairs both present at rank `n`. -/
   braid_adjacent : ∀ i, i + 2 < n → σ i * σ (i + 1) * σ i = σ (i + 1) * σ i * σ (i + 1)
   /-- Far commutation, for non-adjacent pairs both present at rank `n`. -/
@@ -168,7 +167,7 @@ class HeckeBraidedPresentationOfRank (q : R) (n : ℕ) (H : Type*)
 
 /-- The unbounded class implies the bounded one at every rank — the guards only
 discard obligations. So existing consumers lose nothing by moving over. -/
-theorem ofRank_of_unbounded {q : R} {H : Type*} [Ring H] [Algebra R H]
+theorem ofRank_of_unbounded {q : Rˣ} {H : Type*} [Ring H] [Algebra R H]
     {σ : ℕ → H} [inst : QOU.Machinery.HeckeBraidedCategory.HeckeBraidedPresentation R q H σ]
     (n : ℕ) : HeckeBraidedPresentationOfRank q n H σ where
   hecke_quadratic i _ := inst.hecke_quadratic i
@@ -191,7 +190,7 @@ construction; for Hecke algebras it is classically built from the
 Kazhdan–Lusztig/word filtration (`ε` reads off the coefficient layer over
 the parabolic subalgebra), which is exactly what Mathlib lacks at
 general rank. OPEN — no instance. -/
-class HeckeConditionalExpectation (R : Type*) [Field R] (q : R) (rank : ℕ)
+class HeckeConditionalExpectation (R : Type*) [CommRing R] (q : Rˣ) (rank : ℕ)
     (Hn Hn1 : Type*) [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
     (σn1 : ℕ → Hn1) [HeckeBraidedPresentationOfRank q rank Hn1 σn1]
     (ι : Hn →ₐ[R] Hn1) (ε : Hn1 →ₗ[R] Hn) : Prop where
@@ -216,7 +215,7 @@ could be `e`. With `e² = e`, absorption at `y = e` gave `e = ι(ε e) · e`, wh
 forces `e = 0` at every Markov expectation `ε(e) = τ•1` with `τ ≠ 1`
 (`QOU.Machinery.HeckeTower.Instances.sameLevel_forces_e_eq_zero`). OPEN — no
 general instance. -/
-class JonesBasicConstruction (R : Type*) [Field R] (q : R) (rank : ℕ)
+class JonesBasicConstruction (R : Type*) [CommRing R] (q : Rˣ) (rank : ℕ)
     (Hn Hn1 Hn2 : Type*) [Ring Hn] [Ring Hn1] [Ring Hn2]
     [Algebra R Hn] [Algebra R Hn1] [Algebra R Hn2]
     (σn1 : ℕ → Hn1) [HeckeBraidedPresentationOfRank q rank Hn1 σn1]
@@ -294,7 +293,7 @@ whose own open input — the general `T_w`-basis determinant, the classical
 Schur-element product formula — is unchanged by any of this.
 
 -/
-class WenzlTowerStep (R : Type*) [Field R] (q : R) (rank : ℕ)
+class WenzlTowerStep (R : Type*) [CommRing R] (q : Rˣ) (rank : ℕ)
     (Hn Hn1 : Type*) [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
     (σn1 : ℕ → Hn1) [HeckeBraidedPresentationOfRank q rank Hn1 σn1]
     (ι : Hn →ₐ[R] Hn1) (trn1 : Hn1 → R) : Prop where
@@ -327,7 +326,7 @@ those two, was never built.
 Independent of the conditional expectation: it mentions neither `ε` nor the
 Jones projection, so it can be discharged separately, and a proof of it does not
 need any trace at all. OPEN — no instance. -/
-class HeckeCosetSpanning (R : Type*) [Field R] (q : R) (rank : ℕ)
+class HeckeCosetSpanning (R : Type*) [CommRing R] (q : Rˣ) (rank : ℕ)
     (Hlow Hn : Type*) [Ring Hlow] [Ring Hn] [Algebra R Hlow] [Algebra R Hn]
     (σn : ℕ → Hn) [HeckeBraidedPresentationOfRank q rank Hn σn]
     (ιlow : Hlow →ₐ[R] Hn) (k : ℕ) : Prop where
@@ -354,7 +353,7 @@ dependency edge, instead of an anonymous hypothesis threaded through call sites
 *compute* `ε` on an arbitrary element (see
 `MarkovTowerBridge.towerE_eq_of_spanning`). That computation is the new content;
 the assumption itself is relocated, not discharged. OPEN — no instance. -/
-class HeckeMarkovExpectation (R : Type*) [Field R] (q : R) (rank : ℕ)
+class HeckeMarkovExpectation (R : Type*) [CommRing R] (q : Rˣ) (rank : ℕ)
     (Hlow Hn : Type*) [Ring Hlow] [Ring Hn] [Algebra R Hlow] [Algebra R Hn]
     (σn : ℕ → Hn) [HeckeBraidedPresentationOfRank q rank Hn σn]
     (ιlow : Hlow →ₐ[R] Hn) (εlow : Hn →ₗ[R] Hlow)
@@ -399,9 +398,9 @@ far-commutation hold by `rfl`.
 Stated to pin down how weak the class is, not as a recommended instance: nothing
 conditional on a `HeckeBraidedPresentation` obtained this way carries Hecke
 content. -/
-theorem constant_generator_presentation {R : Type*} [Field R] {q : R}
+theorem constant_generator_presentation {R : Type*} [CommRing R] {q : Rˣ}
     {H : Type*} [Ring H] [Algebra R H] (s : H)
-    (hs : s * s = (q - q⁻¹) • s + 1) :
+    (hs : s * s = (q - (↑q⁻¹ : R)) • s + 1) :
     HeckeBraidedPresentation R q H (fun _ => s) where
   hecke_quadratic := fun _ => hs
   braid_adjacent := fun _ => rfl
@@ -410,7 +409,7 @@ theorem constant_generator_presentation {R : Type*} [Field R] {q : R}
 /-- **The obstruction to a finite-rank instance.** `far_commute` forces `σ 0` to
 commute with every `σ j` for `j ≥ 2` — so the generators past rank cannot be
 padded with a non-commuting real generator. -/
-theorem far_commute_zero {R : Type*} [Field R] {q : R}
+theorem far_commute_zero {R : Type*} [CommRing R] {q : Rˣ}
     {H : Type*} [Ring H] [Algebra R H] (σ : ℕ → H)
     [inst : HeckeBraidedPresentation R q H σ] (j : ℕ) (hj : 2 ≤ j) :
     σ 0 * σ j = σ j * σ 0 :=

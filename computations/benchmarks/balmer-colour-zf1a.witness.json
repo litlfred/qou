@@ -1,7 +1,7 @@
 {
   "bean": "qou-zf1a",
   "preregistration": "computations/benchmarks/PREREGISTRATION_balmer_zf1a.md",
-  "witness_commit": "1873bec641ad9820f5b97777427068b92c88db67",
+  "witness_commit": "3d09a3abe7f84cc850f6d414666f507fcc25402c",
   "R_inf_eV": "13.6056931235702",
   "R_H_eV": "13.5982872648627",
   "tolerance_alpha_sq": "0.0000532514",
@@ -64,5 +64,7 @@
       "pass_": true
     }
   ],
-  "all_pass": true
+  "all_pass": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

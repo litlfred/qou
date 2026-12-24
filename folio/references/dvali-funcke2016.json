@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dvali-funcke2016",
+  "library": {
+    "docId": "arxiv-1602.03191v4",
+    "dir": "library/arxiv-1602.03191v4",
+    "pdf": "library/arxiv-1602.03191v4/1602.03191v4.pdf",
+    "stage": "candidates",
+    "pages": 14,
+    "sections": 14,
+    "arxiv": "1602.03191v4"
+  },
+  "type": "article-journal",
+  "title": "Small neutrino masses from gravitational $\\theta$-term",
+  "author": [
+    {
+      "family": "Dvali",
+      "given": "Gia"
+    },
+    {
+      "family": "Funcke",
+      "given": "Lena"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "93",
+  "page": "113002",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "number": "arXiv:1602.03191",
+  "DOI": "10.1103/PhysRevD.93.113002",
+  "URL": "https://arxiv.org/abs/1602.03191",
+  "note": "PDF library/arxiv-1602.03191v4/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal volume, article number and year from the INSPIRE record."
+}

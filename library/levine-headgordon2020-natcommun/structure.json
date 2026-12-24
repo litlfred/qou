@@ -1,0 +1,556 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "levine-headgordon2020-natcommun",
+ "source": {
+  "file": "levine-headgordon2020-natcommun.pdf",
+  "sha256": "d578d5624c7c2cbd3454708414af42889937128b2cb16f6816794f995e9459be",
+  "bytes": 1141092,
+  "pages": 8,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-11T20:17:21Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": "10.1038/s41467-020-18670-8",
+  "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+  "authors_raw": "Daniel S. Levine1 & Martin Head-Gordon",
+  "title_lines": [
+   "ARTICLE",
+   "Clarifying the quantum mechanical origin of the",
+   "covalent chemical bond"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+   "Author": "Daniel S. Levine",
+   "Producer": "iText\u00ae 5.3.5 \u00a92000-2012 1T3XT BVBA (SPRINGER SBM; licensed version)",
+   "Creator": "Springer",
+   "CreationDate": "D:20200923122029+05'30'"
+  },
+  "title_raw": "ARTICLE Clarifying the quantum mechanical origin of the covalent chemical bond",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+   "heading": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+   "outline": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+   "text": "ARTICLE Clarifying the quantum mechanical origin of the covalent chemical bond",
+   "corroborated_by": [
+    "heading",
+    "outline",
+    "text",
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "Results",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 3,
+   "title": "Defining the ALMO-EDA for covalent bonds",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 3,
+   "title": "Analysis of kinetic energy during bond formation",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 3,
+   "title": "Kinetic energy in first-row hydrides",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 3,
+   "title": "Kinetic analysis of bonds at equilibrium",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Discussion",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Methods",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 3,
+   "title": "Computational details",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 3,
+   "title": "Description of ALMO-EDA method",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Data availability",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Code availability",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "References",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Acknowledgements",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Author contributions",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Competing interests",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "Additional information",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "At the stretched distance shown (2.2 \u212b), we see that the orbitals of the geometrically prepared fragment are just beginning to signi\ufb01cantly overlap, but the cores of the atoms are still well separated. This is the location where we would hypothesize the kinetic energy to be most lowered, and indeed",
+   "page": 3,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "graphic"
+   ],
+   "page_label": "3"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 7,
+   "n_words": 1,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-clarifying-the-quantum-mechanical-origin-of-the",
+   "number": null,
+   "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 3452,
+   "n_words": 539,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-results",
+   "number": null,
+   "title": "Results",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 1840,
+   "n_words": 284,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-002-defining-the-almo-eda-for-covalent-bonds",
+   "number": null,
+   "title": "Defining the ALMO-EDA for covalent bonds",
+   "level": 3,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 5545,
+   "n_words": 863,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-003-analysis-of-kinetic-energy-during-bond-formation",
+   "number": null,
+   "title": "Analysis of kinetic energy during bond formation",
+   "level": 3,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 5671,
+   "n_words": 898,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-004-kinetic-energy-in-first-row-hydrides",
+   "number": null,
+   "title": "Kinetic energy in first-row hydrides",
+   "level": 3,
+   "page_start": 3,
+   "page_end": 5,
+   "n_chars": 4418,
+   "n_words": 779,
+   "label_start": "3",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-005-kinetic-analysis-of-bonds-at-equilibrium",
+   "number": null,
+   "title": "Kinetic analysis of bonds at equilibrium",
+   "level": 3,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 838,
+   "n_words": 128,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-006-discussion",
+   "number": null,
+   "title": "Discussion",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 7446,
+   "n_words": 1138,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-007-methods",
+   "number": null,
+   "title": "Methods",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-008-computational-details",
+   "number": null,
+   "title": "Computational details",
+   "level": 3,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 308,
+   "n_words": 44,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-009-description-of-almo-eda-method",
+   "number": null,
+   "title": "Description of ALMO-EDA method",
+   "level": 3,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 6656,
+   "n_words": 1033,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-010-data-availability",
+   "number": null,
+   "title": "Data availability",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 141,
+   "n_words": 22,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-011-code-availability",
+   "number": null,
+   "title": "Code availability",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 249,
+   "n_words": 41,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-012-references",
+   "number": null,
+   "title": "References",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 7207,
+   "n_words": 1133,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-013-acknowledgements",
+   "number": null,
+   "title": "Acknowledgements",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 87,
+   "n_words": 13,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-014-author-contributions",
+   "number": null,
+   "title": "Author contributions",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 158,
+   "n_words": 23,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-015-competing-interests",
+   "number": null,
+   "title": "Competing interests",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 182,
+   "n_words": 27,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-016-additional-information",
+   "number": null,
+   "title": "Additional information",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 1441,
+   "n_words": 204,
+   "label_start": "8",
+   "label_end": "8"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 17,
+  "toc_inferred_entries": 0,
+  "figure_entries": 1,
+  "figure_sequence_gaps": [
+   "figure 1",
+   "figure 2"
+  ],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 18,
+  "chars_total": 45646,
+  "furniture_lines_stripped": 23
+ }
+}

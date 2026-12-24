@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:categorical-connection-exists-braided",
+  renamedFrom: ["conj:categorical-connection-exists-braided"],
   title: "Existence and universality of the universal first-order calculus",
   lean: { ref: "qou:QOU.CategoricalConnection.UniversalCalculus.universal_calculus",
     validation: "not_checked",

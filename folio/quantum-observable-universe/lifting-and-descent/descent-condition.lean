@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Group.Basic
+import MathlibExt.PresheafLiftTwist
 import QOU.LiftingDescent.QuantumCharClassCocycle
 
 
@@ -152,5 +153,62 @@ theorem descent_condition_of_lifts {g : I → I → G} (hg : ∀ a b c, g a b * 
     rw [defect_change_of_lift π hcent ξ _ (hinv β hβ), h]
     have := coboundary_inv_mul π hcent β hβ a b c
     simpa only [mul_assoc] using this
+
+end QOU.Torsion
+
+namespace QOU.Torsion
+
+open CategoryTheory Opposite CentralExtension CentralExtension.PresheafCentralExtension
+
+universe w' w v u
+
+/-- **`prop:descent-condition`, for sections over the overlaps.** Let `1 → 𝒜 → 𝓔 → 𝒢 → 1` be a
+central extension of presheaves of groups, `γ` a 1-cocycle of `𝒢`, and for each level `n` let `ξ n`
+be a 1-cochain of `𝓔` lifting `γ`, with `ξ (n + 1) = a n · ξ n` for band-valued `a n`.
+
+1. The deviation of each `ξ n` is an `𝒜`-valued Čech 2-cocycle, and any other lift of `γ` changes
+   it by a coboundary.
+2. The deviation of level `n + 1` is `δ (a n)` times that of level `n`.
+3. Band-valued corrections making every level a cocycle exist iff every deviation is a
+   coboundary. -/
+-- Ref: [yekutieli2010] Theorem 4.17
+theorem descent_condition_of_sections {C : Type u} [Category.{v} C] {I : Type w'} {U : I → C}
+    {𝒜 𝓔 𝒢 : Cᵒᵖ ⥤ GrpCat.{w}} (X : PresheafCentralExtension 𝒜 𝓔 𝒢)
+    (γ : PresheafOfGroups.OneCocycle 𝒢 U) (ξ : ℕ → PresheafOfGroups.OneCochain 𝓔 U)
+    (hξ : ∀ n (i j : I) ⦃T : C⦄ (a : T ⟶ U i) (b : T ⟶ U j),
+      X.π.app (op T) ((ξ n).ev i j a b) = γ.ev i j a b)
+    (a : ℕ → PresheafOfGroups.OneCochain 𝒜 U) (hstep : ∀ n, ξ (n + 1) = X.twist (a n) (ξ n)) :
+    (∀ n, (∀ (i j k l : I) ⦃T : C⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k) (s : T ⟶ U l),
+        (X.obstruction γ (ξ n) (hξ n)).ev i j k p q r *
+            (X.obstruction γ (ξ n) (hξ n)).ev i k l p r s =
+          (X.obstruction γ (ξ n) (hξ n)).ev j k l q r s *
+            (X.obstruction γ (ξ n) (hξ n)).ev i j l p q s) ∧
+      ∀ (ξ' : PresheafOfGroups.OneCochain 𝓔 U)
+        (hξ' : ∀ (i j : I) ⦃T : C⦄ (p : T ⟶ U i) (q : T ⟶ U j),
+          X.π.app (op T) (ξ'.ev i j p q) = γ.ev i j p q),
+        ∃ t : PresheafOfGroups.OneCochain 𝒜 U, ∀ (i j k : I) ⦃T : C⦄ (p : T ⟶ U i)
+          (q : T ⟶ U j) (r : T ⟶ U k), (X.obstruction γ ξ' hξ').ev i j k p q r =
+            (X.obstruction γ (ξ n) (hξ n)).ev i j k p q r *
+              (t.ev i j p q * t.ev j k q r * (t.ev i k p r)⁻¹)) ∧
+    (∀ n (i j k : I) ⦃T : C⦄ (p : T ⟶ U i) (q : T ⟶ U j) (r : T ⟶ U k),
+      (X.obstruction γ (ξ (n + 1)) (hξ (n + 1))).ev i j k p q r =
+        (a n).ev i j p q * (a n).ev j k q r * ((a n).ev i k p r)⁻¹ *
+          (X.obstruction γ (ξ n) (hξ n)).ev i j k p q r) ∧
+    ((∀ n, ∃ β : PresheafOfGroups.OneCochain 𝒜 U, ∀ (i j k : I) ⦃T : C⦄ (p : T ⟶ U i)
+        (q : T ⟶ U j) (r : T ⟶ U k), (X.twist β (ξ n)).ev i j p q * (X.twist β (ξ n)).ev j k q r =
+          (X.twist β (ξ n)).ev i k p r) ↔
+      ∀ n, IsCoboundary (X.obstruction γ (ξ n) (hξ n))) := by
+  refine ⟨fun n => ⟨X.obstruction_cocycle γ (ξ n) (hξ n),
+    X.obstruction_lift_change γ (ξ n) (hξ n)⟩, fun n i j k T p q r => ?_,
+    forall_congr' fun n => (X.descent_condition γ (ξ n) (hξ n)).2.2⟩
+  have key : ∀ (ξ' : PresheafOfGroups.OneCochain 𝓔 U)
+      (h' : ∀ (i j : I) ⦃T : C⦄ (p : T ⟶ U i) (q : T ⟶ U j),
+        X.π.app (op T) (ξ'.ev i j p q) = γ.ev i j p q), ξ' = X.twist (a n) (ξ n) →
+      (X.obstruction γ ξ' h').ev i j k p q r =
+        (a n).ev i j p q * (a n).ev j k q r * ((a n).ev i k p r)⁻¹ *
+          (X.obstruction γ (ξ n) (hξ n)).ev i j k p q r := by
+    rintro _ h' rfl
+    exact X.obstruction_twist γ (ξ n) (hξ n) (a n) i j k p q r
+  exact key _ (hξ (n + 1)) (hstep n)
 
 end QOU.Torsion

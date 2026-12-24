@@ -71,7 +71,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-from mpmath import (mp, mpf, pi, sin, log, clsin, cot, quad,  # noqa: E402
+from mpmath import (mp, mpf, pi, sin, log, clsin, cot,  # noqa: E402
                     fabs, nstr)
 
 
@@ -127,7 +127,8 @@ def check_trapezoid():
         for k in [N // 6, N // 3, N // 2, (2 * N) // 3]:
             th = mpf(k) * pi / N
             tot = eps(N, k) + eps(N, N - 1 - k)
-            trap = (f(th) + f(th + h)) / 2 - quad(f, [th, th + h]) / h
+            # Exact antiderivative: int_th^{th+h} log(2 sin x) dx = Lambda(th) - Lambda(th+h) (qou-sdx9).
+            trap = (f(th) + f(th + h)) / 2 - (lobachevsky(th) - lobachevsky(th + h)) / h
             d = fabs(tot - trap)
             if not (d < mpf(10) ** (-mp.dps + 8)):
                 ok = False

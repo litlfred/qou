@@ -166,7 +166,7 @@ def main() -> int:
                     val = _e_lambda_eigenvalue_on_syt(
                         lam, mu, T_prime, q,
                         union_contents=union_arg)
-                    row_data["e_lambda_values"][str(lam)] = float(val)
+                    row_data["e_lambda_values"][str(lam)] = mp.nstr(val, 30)
                     sum_over_lambda += val
                     if lam == mu:
                         residue = mp.fabs(val - 1)
@@ -176,17 +176,17 @@ def main() -> int:
                         residue = mp.fabs(val)
                         max_off_block_resid = max(
                             max_off_block_resid, residue)
-                row_data["sum_over_lambda"] = float(sum_over_lambda)
+                row_data["sum_over_lambda"] = mp.nstr(sum_over_lambda, 30)
                 completeness_residue = mp.fabs(sum_over_lambda - 1)
                 max_complete_resid = max(max_complete_resid,
                                           completeness_residue)
-                row_data["completeness_residue"] = float(
-                    completeness_residue)
+                row_data["completeness_residue"] = mp.nstr(
+                    completeness_residue, 30)
                 per_rows.append(row_data)
         return (per_rows,
-                float(max_own_block_resid),
-                float(max_off_block_resid),
-                float(max_complete_resid))
+                max_own_block_resid,
+                max_off_block_resid,
+                max_complete_resid)
 
     # Pass 1 — literal proposition formula (cells of λ only).
     literal_rows, lit_own, lit_off, lit_complete = _run_pass(None)
@@ -195,9 +195,9 @@ def main() -> int:
     corrected_rows, cor_own, cor_off, cor_complete = _run_pass(
         union_contents)
 
-    max_idempotent_value_residue = mp.mpf(cor_own)
-    max_off_block_residue = mp.mpf(cor_off)
-    max_completeness_residue = mp.mpf(cor_complete)
+    max_idempotent_value_residue = cor_own
+    max_off_block_residue = cor_off
+    max_completeness_residue = cor_complete
     per_lambda_mu = corrected_rows
 
     (
@@ -210,7 +210,7 @@ def main() -> int:
             "proposition's literal statement has the inner product "
             "range over cells of λ only; with that scope, the "
             "off-block projection does NOT vanish (off-block residue "
-            f"~{lit_off:.2e}).  The CORRECTED formula ranges the "
+            f"~{float(lit_off):.2e}).  The CORRECTED formula ranges the "
             "inner product over the UNION of cell contents across "
             "every μ ⊢ n (= {-2, -1, 0, 1, 2} for n = 3), and "
             "gives the actual central idempotent structure: e_λ on "
@@ -224,11 +224,11 @@ def main() -> int:
         .add_parameter("num_syts_tested", sum(
             len(standard_young_tableaux(mu)[0]) for mu in SHAPES))
         .add_parameter("max_idempotent_value_residue",
-                       float(max_idempotent_value_residue))
+                       mp.nstr(max_idempotent_value_residue, 30))
         .add_parameter("max_off_block_residue",
-                       float(max_off_block_residue))
+                       mp.nstr(max_off_block_residue, 30))
         .add_parameter("max_completeness_residue",
-                       float(max_completeness_residue))
+                       mp.nstr(max_completeness_residue, 30))
         .add_data("per_lambda_mu_T_prime_corrected_formula",
                   per_lambda_mu)
         .add_data("per_lambda_mu_T_prime_literal_formula",
@@ -236,15 +236,15 @@ def main() -> int:
         .add_data("formula_scope_correction_note", {
             "literal_proposition_scope":
                 "Inner Lagrange product ranges over cells of λ only.",
-            "literal_off_block_residue": lit_off,
-            "literal_completeness_residue": lit_complete,
+            "literal_off_block_residue": mp.nstr(lit_off, 30),
+            "literal_completeness_residue": mp.nstr(lit_complete, 30),
             "corrected_scope": (
                 "Inner Lagrange product ranges over the UNION of "
                 "distinct cell contents across all μ ⊢ n.  For "
                 "n = 3 this is {-2, -1, 0, 1, 2}."
             ),
-            "corrected_off_block_residue": cor_off,
-            "corrected_completeness_residue": cor_complete,
+            "corrected_off_block_residue": mp.nstr(cor_off, 30),
+            "corrected_completeness_residue": mp.nstr(cor_complete, 30),
             "interpretation": (
                 "The proposition's literal formula projects within "
                 "the JM-eigenvalue lattice of λ but does not "
@@ -260,8 +260,8 @@ def main() -> int:
         })
         .add_assertion(
             name="e_lambda_eigenvalue_1_on_own_block",
-            computed=float(max_idempotent_value_residue),
-            expected=0.0, tolerance=1e-40,
+            computed=max_idempotent_value_residue,
+            expected=0, tolerance=1e-40,
             unit=(
                 "max over (λ ⊢ 3, T' ∈ SYT(λ)) of |e_λ · v_{T'} − 1|"
             ),
@@ -272,8 +272,8 @@ def main() -> int:
         )
         .add_assertion(
             name="e_lambda_orthogonality_off_block",
-            computed=float(max_off_block_residue),
-            expected=0.0, tolerance=1e-40,
+            computed=max_off_block_residue,
+            expected=0, tolerance=1e-40,
             unit=(
                 "max over (λ ⊢ 3, μ ⊢ 3 with μ ≠ λ, T' ∈ SYT(μ)) "
                 "of |e_λ · v_{T'} − 0|"
@@ -287,8 +287,8 @@ def main() -> int:
         )
         .add_assertion(
             name="completeness_sum_e_lambda_equals_1",
-            computed=float(max_completeness_residue),
-            expected=0.0, tolerance=1e-40,
+            computed=max_completeness_residue,
+            expected=0, tolerance=1e-40,
             unit=(
                 "max over T' ∈ ∪_μ SYT(μ) of |Σ_λ e_λ · v_{T'} − 1|"
             ),
@@ -306,12 +306,12 @@ def main() -> int:
     print(f"{'μ':<12} {'T_idx':<5} {'e_(3) value':<15} "
           f"{'e_(2,1) value':<15} {'e_(1^3) value':<15} {'Σ':<8}")
     for r in per_lambda_mu:
-        e3 = r['e_lambda_values'].get('(3,)', 0.0)
-        e21 = r['e_lambda_values'].get('(2, 1)', 0.0)
-        e111 = r['e_lambda_values'].get('(1, 1, 1)', 0.0)
+        e3 = float(mp.mpf(r['e_lambda_values'].get('(3,)', '0')))
+        e21 = float(mp.mpf(r['e_lambda_values'].get('(2, 1)', '0')))
+        e111 = float(mp.mpf(r['e_lambda_values'].get('(1, 1, 1)', '0')))
         print(f"  {r['mu']:<10} {r['T_prime_index']:<5} "
               f"{e3:<15.10e} {e21:<15.10e} {e111:<15.10e} "
-              f"{r['sum_over_lambda']:.6f}")
+              f"{float(mp.mpf(r['sum_over_lambda'])):.6f}")
     print()
     print(f"max own-block residue:   "
           f"{float(max_idempotent_value_residue):.2e}")

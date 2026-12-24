@@ -81,9 +81,9 @@ theorem lineRestrict_dirGenWronskian [Fintype σ] [DecidableEq σ] {m : ℕ} (a 
     ← RingHom.map_det]
   rfl
 
-section Field
+section Domain
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [IsDomain K] [CharZero K]
 
 /-- Independent restrictions force a non-zero directional Wronskian: the univariate
 criterion, which already carries the order bound, transfers upstairs. -/
@@ -132,7 +132,7 @@ theorem dirGenWronskian_ne_zero_iff_exists_linearIndependent_lineRestrict
   ⟨exists_linearIndependent_lineRestrict_of_dirGenWronskian_ne_zero hm c f,
    fun ⟨a, ha⟩ => dirGenWronskian_ne_zero_of_lineRestrict_linearIndependent hm a c f ha⟩
 
-end Field
+end Domain
 
 /-! ### Next
 

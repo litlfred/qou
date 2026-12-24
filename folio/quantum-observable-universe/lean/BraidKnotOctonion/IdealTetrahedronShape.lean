@@ -39,25 +39,10 @@ open scoped UpperHalfPlane
 `Im (1/(1 − z)) = Im z / |1 − z|²` and `Im (1 − 1/z) = Im z / |z|²`. -/
 theorem mobius_im_pos (z : ℂ) (hz : 0 < z.im) :
     0 < (1 / (1 - z)).im ∧ 0 < (1 - 1 / z).im := by
-  have hz0 : z ≠ 0 := by
-    intro h; rw [h] at hz; simp at hz
-  have h1z : (1 : ℂ) - z ≠ 0 := by
-    intro h
-    have h' : ((1 : ℂ) - z).im = 0 := by rw [h]; simp
-    simp only [Complex.sub_im, Complex.one_im, zero_sub, neg_eq_zero] at h'
-    exact absurd h' (ne_of_gt hz)
-  have hnz : 0 < Complex.normSq z := Complex.normSq_pos.mpr hz0
-  have hn1z : 0 < Complex.normSq (1 - z) := Complex.normSq_pos.mpr h1z
-  constructor
-  · rw [one_div, Complex.inv_im]
-    have him : ((1 : ℂ) - z).im = -z.im := by simp
-    rw [him, show - -z.im / Complex.normSq (1 - z)
-        = z.im / Complex.normSq (1 - z) by ring]
-    exact div_pos hz hn1z
-  · have him : ((1 : ℂ) - 1 / z).im = -(1 / z).im := by simp
-    rw [him, one_div, Complex.inv_im,
-      show -(-z.im / Complex.normSq z) = z.im / Complex.normSq z by ring]
-    exact div_pos hz hnz
+  have hz0 : z ≠ 0 := by rintro rfl; simp at hz
+  have h1z : 1 - z ≠ 0 := fun h => by simp [← sub_eq_zero.mp h] at hz
+  simpa [Complex.inv_im, neg_div] using
+    ⟨div_pos hz (Complex.normSq_pos.2 h1z), div_pos hz (Complex.normSq_pos.2 hz0)⟩
 
 /-! ### Ideal tetrahedra -/
 

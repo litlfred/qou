@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-groebner-shirshov-basis",
+  "kind": "proposition",
+  "title": "The Gröbner--Shirshov basis of the Hecke algebra over any commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-groebner-shirshov-basis"
+  ],
+  "cites": [
+    "references/bokut2001",
+    "references/kangleeleeoh2002"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "hecke-algebra",
+    "normal-form",
+    "basis"
+  ],
+  "leanRef": "qou:QOU.GrobnerShirshov.HeckeCommRing.completed_isGrobnerShirshovBasis",
+  "text": "hecke-groebner-shirshov-basis.md",
+  "provenance": "authored"
+}

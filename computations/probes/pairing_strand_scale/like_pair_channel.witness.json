@@ -25,5 +25,7 @@
   "10": "3/2",
   "10bar": "0",
   "27": "1"
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact Fraction group-theory count; reads no q0"
 }

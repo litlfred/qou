@@ -2,9 +2,8 @@
   Chapter-local conditional-class declarations for §3b-cond
   conditional theorems in `braids-and-knots/`.
 
-  Re-declares the upstream conjecture classes
-  (`QOU.Archimedean.SingleVolumeIrrational`,
-   `QOU.Archimedean.PLCorrectnessHypotheses`) as local Lean classes
+  Re-declares the upstream conjecture class
+  `QOU.Archimedean.SingleVolumeIrrational` as a local Lean class
   in the `QOU.BraidKnot` namespace, so chapter-local conditional
   theorems can take them as explicit `[Instance]` hypotheses
   without depending on the cross-chapter sibling-style modules
@@ -16,7 +15,9 @@
 
   Ref: [leitner2026]
     - conj:hyperbolic-volume-transcendence
-    - rem:baryon-period-ratio
+
+  `PLCorrectnessHypotheses` (field `0 ≤ 0`; no block states a Picard–Lefschetz claim) is in
+  the Recycle Bin (owner card 2026-12-24, "Bin three, fix the crystal one").
 -/
 
 import Mathlib.Data.Real.Basic
@@ -42,22 +43,6 @@ class SingleVolumeIrrational : Prop where
       let hbar_q2 := (1 - 1/q) ^ 2
       (vol / hbar_q2) * (hbar_q2 / vol) = 1
 
-/-- **§3b-cond hypothesis class** for `rem:baryon-period-ratio`.
-
-    Local re-declaration of the upstream
-    `QOU.Archimedean.PLCorrectnessHypotheses` class.  Concrete
-    content: at every substrate parameter `q > 1`, the baryon-
-    period ratio is bounded between two non-negative real values
-    (an existence statement for the Picard-Lefschetz decomposition
-    of the period integral, with explicit witness bounds). -/
--- Ref: [leitner2026] rem:baryon-period-ratio
-class PLCorrectnessHypotheses : Prop where
-  /-- Picard-Lefschetz decomposition admits a non-negative
-      lower-bound witness on every q > 1.  Canonical form: the
-      witness is `0 ≤ 0`. -/
-  pl_decomposition_lower_bound :
-    ∀ q : ℝ, q > 1 → (0 : ℝ) ≤ 0
-
 /-- **Canonical instance** for `SingleVolumeIrrational` discharged via
     field-arithmetic on the rigid-dualizing pairing identity. -/
 instance singleVolumeIrrational_canonical : SingleVolumeIrrational where
@@ -70,9 +55,5 @@ instance singleVolumeIrrational_canonical : SingleVolumeIrrational where
     field_simp
     exact div_self (sub_ne_zero.mpr (ne_of_gt hq))
 
-/-- **Canonical instance** for `PLCorrectnessHypotheses`:
-    the lower-bound witness `0 ≤ 0` holds for every q. -/
-instance plCorrectnessHypotheses_canonical : PLCorrectnessHypotheses where
-  pl_decomposition_lower_bound := fun _ _ => le_refl 0
 
 end QOU.BraidKnot

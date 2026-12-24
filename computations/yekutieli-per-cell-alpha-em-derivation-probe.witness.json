@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-21T02:51:12.934482+00:00",
-  "commitSha": "28488bb4f7c533dea5ff310ea41d0cc4c50c6bd8",
+  "computedAt": "2026-12-22T12:44:00.690115+00:00",
+  "commitSha": "64f57bc2ca0c761aee6b1c16244b515134becdf9",
   "assertions": [
     {
       "name": "per_cell_weight_matches_alpha_em",
@@ -18,7 +18,7 @@
   "computation": "yekutieli-per-cell-alpha-em-derivation-probe",
   "scriptFile": "yekutieli_per_cell_alpha_em_derivation_probe.py",
   "scriptHash": "910b5b6bc201",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -46,11 +46,11 @@
   "contentBlock": "prop:yekutieli-non-abelian-stokes",
   "data": {
     "q_0": "1.10997858275138080759166909561",
-    "alpha_em": "0.00729735256928380099728510547238",
+    "alpha_em": "0.00729735256433142503024579526469",
     "G_catalan": "0.915965594177219015054603514932",
-    "target_factor_alpha_em_over_pi": "0.0023228194657717191262490312501",
+    "target_factor_alpha_em_over_pi": "0.00232281946419532889584140815569",
     "computed_per_cell_weight": "0.915965594177219015054603514932",
-    "ratio_weight_to_target": "394.333527712582815641916860671"
+    "ratio_weight_to_target": "394.333527980198758331475847786"
   },
   "caveats": [
     "The probe hits the pre-stated failure signature: the per-cell weight from the non-abelian Stokes integration comes out as exactly G (Catalan's constant), not α_em/π. This means α_em is NOT the per-cell coupling and requires a different categorical input (e.g. the Bring-zero-mode analog is not directly injected via the standard τ_q connection). Session A result is NEGATIVE. Will proceed to reconsider the Bring-zero-mode analog assumption or defer to the co-simplicial crossed-groupoid structure."

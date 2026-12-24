@@ -10,8 +10,8 @@ with its producer (which sits in ``_deprecated/``):
 | consumer | kind |
 |---|---|
 | ``binding_a3plus_joint_ji_combiner.py:112`` (``["tables_by_n"]``) | live producer |
-| ``mass-theory/alpha-k-derivation-procedure-proof.md`` | content block |
-| ``mass-theory/wedderburn-bratteli-recursion.lean`` | content block sibling |
+| ``mass-archimedean-realisation/alpha-k-derivation-procedure-proof.md`` | content block |
+| ``mass-archimedean-realisation/wedderburn-bratteli-recursion.lean`` | content block sibling |
 | ``mass-theory/wedderburn-bratteli-recursion-proof.md`` | content block |
 
 ## What changes
@@ -169,11 +169,15 @@ def verify(tables, checks, q, z_D) -> list[str]:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--check", action="store_true", help="verify without writing")
     args = ap.parse_args()
 
-    mp.mp.dps = DPS
     q = mp.mpf(Q0_STR)
     tables, checks, z_D = build(q)
     for n in sorted(tables):

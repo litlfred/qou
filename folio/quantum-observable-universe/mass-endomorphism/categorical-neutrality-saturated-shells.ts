@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:categorical-neutrality-saturated-shells",
   title:
-    "Categorical neutrality of saturated shells: full-twist identity action on $\\Phi_n$ at magic $n$",
+    "Categorical neutrality of saturated shells: full-twist identity action on $\\Phi_n$ at magic $n \\geq 8$",
   lean: {
     ref: "qou:QOU.ShellNeutrality.SaturatedShellConjecture",
     validation: "not_checked",
@@ -36,4 +36,11 @@ export default conjecture({
     ],
     status: "experimental",
   },
+  authorNotes: [
+    {
+      kind: "refined-framing",
+      date: "2026-12-23",
+      body: "The range was every magic $n$; it is now every magic $n \\geq 8$ (owner card 2026-12-23, \"Correct both, merge when green\"). At $n = 2$ the full twist acts on the two one-dimensional blocks by $q^{2}$ and $q^{-2}$, so for generic $q$ it fixes only $\\Phi_2 = 0$.",
+    },
+  ],
 });

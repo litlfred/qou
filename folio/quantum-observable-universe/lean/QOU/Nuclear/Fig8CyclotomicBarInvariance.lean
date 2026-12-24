@@ -19,14 +19,14 @@ so the divergence is symmetric and neither side of the pair is privileged.
   `q ↦ q⁻¹`. One line: the involution swaps the two brackets.
 
 * `fig8Term_bar_invariant` — hence so is the whole product `T_n(q)`.
-  `T_n(q) = T_n(q⁻¹)` for every `n` and every `q`, over any field. Generic
-  per §7c: no ordering, no `ℝ`, no archimedean input.
+  `T_n(q) = T_n(q⁻¹)` for every `n` and every unit `q` of any commutative
+  ring (§7c): no ordering, no `ℝ`, no archimedean input.
 
-* `fig8Factor_eq_neg_sq_div` — the closed form `(1 − qʲ)(1 − q⁻ʲ) =
-  −(qʲ − 1)²/qʲ`, stated without square roots so it stays over a generic field.
+* `pow_mul_fig8Factor` — the closed form `qʲ (1 − qʲ)(1 − q⁻ʲ) = −(qʲ − 1)²`,
+  without square roots or denominators, over the same rings.
 
-* `fig8Factor_nonpos` / `abs_fig8Factor` — over `ℝ` with `0 < q`, every factor is
-  `≤ 0` with `|factor| = (qʲ − 1)²/qʲ`. Away from
+* `fig8Factor_nonpos` / `pow_mul_abs_fig8Factor` — over an ordered commutative ring
+  with `0 < q`, every factor is `≤ 0` with `qʲ |factor| = (qʲ − 1)²`. Away from
   `q = 1` that product grows without bound in `n` — and by bar-invariance it
   grows *at the same rate* on both sides of the pair.
 
@@ -52,49 +52,44 @@ Companion probe: `computations/qbeta/qbeta_fig8_cyclotomic_bar_invariance.py`
 (exact invariance to 5.9e-49 at the substrate pair; growth rate → q₀).
 -/
 
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta.Fig8CyclotomicBarInvariance
 
-/-- One factor of the figure-eight cyclotomic term: `(1 − qʲ)(1 − q⁻ʲ)`. -/
-def fig8Factor {K : Type*} [Field K] (q : K) (j : ℕ) : K :=
-  (1 - q ^ j) * (1 - q⁻¹ ^ j)
+variable {R : Type*} [CommRing R]
+
+/-- One factor of the figure-eight cyclotomic term: `(1 − qʲ)(1 − q⁻ʲ)`, for a unit `q` of a commutative ring. -/
+def fig8Factor (q : Rˣ) (j : ℕ) : R :=
+  (1 - (q : R) ^ j) * (1 - (↑q⁻¹ : R) ^ j)
 
 /-- The figure-eight cyclotomic term `T_n(q) = ∏_{j=1}^{n} (1 − qʲ)(1 − q⁻ʲ)`,
 the `n`-th summand of `J(4₁; q) = Σ_n (q;q)_n (q⁻¹;q⁻¹)_n`. -/
-def fig8Term {K : Type*} [Field K] (q : K) : ℕ → K
+def fig8Term (q : Rˣ) : ℕ → R
   | 0 => 1
   | n + 1 => fig8Term q n * fig8Factor q (n + 1)
 
-@[simp] theorem fig8Term_zero {K : Type*} [Field K] (q : K) : fig8Term q 0 = 1 := rfl
+@[simp] theorem fig8Term_zero (q : Rˣ) : fig8Term q 0 = 1 := rfl
 
-@[simp] theorem fig8Term_succ {K : Type*} [Field K] (q : K) (n : ℕ) :
+@[simp] theorem fig8Term_succ (q : Rˣ) (n : ℕ) :
     fig8Term q (n + 1) = fig8Term q n * fig8Factor q (n + 1) := rfl
 
 /-! ## Bar invariance -/
 
 /-- **Each factor is fixed by the bar involution.** The involution `q ↦ q⁻¹`
-swaps the two brackets of `(1 − qʲ)(1 − q⁻ʲ)`, and multiplication commutes.
-
-Generic per §7c — any field, and **no** `q ≠ 0` hypothesis is needed: Lean's
-`0⁻¹ = 0` makes it hold at `q = 0` too. -/
-theorem fig8Factor_bar_invariant {K : Type*} [Field K] (q : K) (j : ℕ) :
-    fig8Factor q⁻¹ j = fig8Factor q j := by
+swaps the two brackets of `(1 − qʲ)(1 − q⁻ʲ)`, and multiplication commutes. -/
+theorem fig8Factor_bar_invariant (q : Rˣ) (j : ℕ) : fig8Factor q⁻¹ j = fig8Factor q j := by
   unfold fig8Factor
-  rw [inv_inv]
-  ring
+  rw [inv_inv, mul_comm]
 
 /-- **The whole term is fixed by the bar involution**, exactly — not merely in
 modulus. `T_n(q⁻¹) = T_n(q)` for every `n`.
 
 This is the front-(a) result: for `J(4₁)` the two members of a bar-pair are
 interchangeable, so moving the evaluation from `q₀` to `q₀⁻¹` changes nothing. -/
-theorem fig8Term_bar_invariant {K : Type*} [Field K] (q : K) :
-    ∀ n, fig8Term q⁻¹ n = fig8Term q n := by
+theorem fig8Term_bar_invariant (q : Rˣ) : ∀ n, fig8Term q⁻¹ n = fig8Term q n := by
   intro n
   induction n with
   | zero => simp
@@ -102,40 +97,33 @@ theorem fig8Term_bar_invariant {K : Type*} [Field K] (q : K) :
 
 /-! ## The closed form, and the sign -/
 
-/-- `(1 − qʲ)(1 − q⁻ʲ) = −(qʲ − 1)² / qʲ`.
-
-Stated with a division rather than a square root so it remains over a generic
-field; the `ℝ`-specific sign consequence is separated out below. -/
-theorem fig8Factor_eq_neg_sq_div {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (j : ℕ) :
-    fig8Factor q j = -((q ^ j - 1) ^ 2 / q ^ j) := by
-  have hqj : q ^ j ≠ 0 := pow_ne_zero _ hq
+/-- `qʲ (1 − qʲ)(1 − q⁻ʲ) = −(qʲ − 1)²`: the closed form without a denominator. As `qʲ` is a unit, it determines
+the factor. -/
+theorem pow_mul_fig8Factor (q : Rˣ) (j : ℕ) : (q : R) ^ j * fig8Factor q j = -((q : R) ^ j - 1) ^ 2 := by
+  have h : (q : R) ^ j * (↑q⁻¹ : R) ^ j = 1 := by rw [← mul_pow, q.mul_inv, one_pow]
   unfold fig8Factor
-  rw [inv_pow]
-  field_simp
-  ring
+  linear_combination ((q : R) ^ j - 1) * h
 
-/-- Over `ℝ` with `0 < q`, every factor is `≤ 0`. Archimedean: needs the
-ordering, so it takes `ℝ` and sits on that side of the wall. -/
-theorem fig8Factor_nonpos {q : ℝ} (hq : 0 < q) (j : ℕ) : fig8Factor q j ≤ 0 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hqj : 0 < q ^ j := pow_pos hq j
-  rw [fig8Factor_eq_neg_sq_div q hq0 j]
-  have : 0 ≤ (q ^ j - 1) ^ 2 / q ^ j := div_nonneg (sq_nonneg _) (le_of_lt hqj)
-  linarith
+section Ordered
 
-/-- The modulus of a factor, over `ℝ` with `0 < q`: `|(1 − qʲ)(1 − q⁻ʲ)| =
-(qʲ − 1)²/qʲ`, manifestly bar-symmetric via `fig8Factor_bar_invariant`. -/
-theorem abs_fig8Factor {q : ℝ} (hq : 0 < q) (j : ℕ) :
-    |fig8Factor q j| = (q ^ j - 1) ^ 2 / q ^ j := by
-  have hq0 : q ≠ 0 := ne_of_gt hq
-  have hqj : 0 < q ^ j := pow_pos hq j
-  rw [abs_of_nonpos (fig8Factor_nonpos hq j), fig8Factor_eq_neg_sq_div q hq0 j]
-  ring
+variable [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Bar invariance of the modulus**, the form the probe measures (ratio `1.0`
-to `5.9e-49` at the substrate pair). Immediate from the exact invariance. -/
-theorem abs_fig8Term_bar_invariant (q : ℝ) (n : ℕ) :
-    |fig8Term q⁻¹ n| = |fig8Term q n| := by
+/-- Over an ordered commutative ring with `0 < q`, every factor is `≤ 0`. -/
+theorem fig8Factor_nonpos {q : Rˣ} (hq : 0 < (q : R)) (j : ℕ) : fig8Factor q j ≤ 0 := by
+  refine nonpos_of_mul_nonpos_right ?_ (pow_pos hq j)
+  rw [pow_mul_fig8Factor]
+  exact neg_nonpos.2 (sq_nonneg _)
+
+/-- The modulus of a factor for `0 < q`: `qʲ |(1 − qʲ)(1 − q⁻ʲ)| = (qʲ − 1)²`. -/
+theorem pow_mul_abs_fig8Factor {q : Rˣ} (hq : 0 < (q : R)) (j : ℕ) :
+    (q : R) ^ j * |fig8Factor q j| = ((q : R) ^ j - 1) ^ 2 := by
+  rw [abs_of_nonpos (fig8Factor_nonpos hq j)]
+  linear_combination -pow_mul_fig8Factor q j
+
+/-- **Bar invariance of the modulus.** Immediate from the exact invariance. -/
+theorem abs_fig8Term_bar_invariant (q : Rˣ) (n : ℕ) : |fig8Term q⁻¹ n| = |fig8Term q n| := by
   rw [fig8Term_bar_invariant q n]
+
+end Ordered
 
 end QOU.QBeta.Fig8CyclotomicBarInvariance

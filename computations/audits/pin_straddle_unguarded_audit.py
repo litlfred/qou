@@ -523,6 +523,22 @@ def selftest() -> int:
         print(f"  {'STILL FLAGGED' if ok else 'clear       '} {desc}\n      {why}")
         if ok:
             rc = 1
+    # Stage 2's tenth false-positive mechanism (qou-mha1): a name compared only
+    # to skip it is not a load; the same name read outside the skip still is.
+    skip_src = ('for ext in sorted(HERE.glob("a-*.witness.json")):\n'
+                '    if ext.name in ("a-proton.witness.json", "a.witness.json"):\n'
+                '        continue\n'
+                'other = load("a.witness.json")\n')
+    tree = ast.parse(skip_src)
+    sk = _skip_nodes(tree)
+    lits = [(n.value, id(n) in sk) for n in ast.walk(tree)
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and n.value.endswith(".json")]
+    want = {("a-proton.witness.json", True), ("a.witness.json", True), ("a.witness.json", False),
+            ("a-*.witness.json", False)}
+    good = set(lits) == want and _excluded_names(tree) == {"a-proton.witness.json", "a.witness.json"}
+    print(f"  {'ok     ' if good else 'WRONG  '} skip-by-name guard is not a load; a separate read still is")
+    if not good:
+        rc = 1
     print("  PASS" if rc == 0 else f"  rc={rc}")
     return rc
 
@@ -699,6 +715,20 @@ def _anchor_keyed(tree: ast.Module) -> set[str]:
                     and c.value.endswith(".json")]
             if len(lits) >= 2:
                 out.update(lits)
+    # A name tested for MEMBERSHIP is not loaded: the guard
+    #     if ext.name in ("...-proton.witness.json", "...witness.json"):
+    #         continue
+    # exists to keep the muon table OUT of a glob. `atomic_mass_via_rho_k.py`
+    # (lines 284, 365) was reported as loading the muon witness for naming it
+    # there (bean qou-qyef, 2026-12-19).
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Compare) and any(
+                isinstance(op, (ast.In, ast.NotIn)) for op in n.ops):
+            for comp in n.comparators:
+                if isinstance(comp, (ast.Tuple, ast.List, ast.Set)):
+                    for c in comp.elts:
+                        if isinstance(c, ast.Constant) and isinstance(c.value, str):
+                            out.add(c.value)
     for n in ast.walk(tree):
         if not isinstance(n, ast.Dict):
             continue
@@ -709,6 +739,53 @@ def _anchor_keyed(tree: ast.Module) -> set[str]:
                 if isinstance(sub, ast.Constant) and isinstance(sub.value, str):
                     out.add(sub.value)
     return out
+
+
+def _excluded_names(tree: ast.Module) -> set[str]:
+    """Filename constants the module names only to SKIP them.
+
+    The tenth false-positive mechanism (bean qou-mha1, 2026-12-20): a consumer
+    that globs a family of witnesses and drops the other layer by name,
+
+        for ext in sorted(HERE.glob("atomic-tr-m-*.witness.json")):
+            if ext.name in ("atomic-tr-m-mpfr-50dps-proton.witness.json",
+                            "atomic-tr-m-mpfr-50dps.witness.json"):
+                continue
+
+    names the muon-stamped file precisely so that it is NOT read. Counting that
+    literal as a load reports the guard as the straddle it prevents. Verified on
+    `atomic_mass_via_rho_k.py`, whose comment records the guard as the fix.
+
+    Deliberately narrow: only an ``if`` whose test compares against ``.json``
+    literals with ``in`` or ``==`` and whose body is exactly ``continue``. A
+    literal the module also reads elsewhere is still measured, because the
+    same string appearing outside the skip is a separate constant node.
+    """
+    out: set[str] = set()
+    for n in ast.walk(tree):
+        if not (isinstance(n, ast.If) and len(n.body) == 1
+                and isinstance(n.body[0], ast.Continue) and not n.orelse):
+            continue
+        t = n.test
+        if not (isinstance(t, ast.Compare) and len(t.ops) == 1
+                and isinstance(t.ops[0], (ast.In, ast.Eq))):
+            continue
+        for sub in ast.walk(t.comparators[0]):
+            if isinstance(sub, ast.Constant) and isinstance(sub.value, str) \
+                    and sub.value.endswith(".json"):
+                out.add(sub.value)
+    return out
+
+
+def _skip_nodes(tree: ast.Module) -> set[int]:
+    """ids of the constant nodes inside the skip tests `_excluded_names` reads."""
+    ids: set[int] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.If) and len(n.body) == 1 and isinstance(n.body[0], ast.Continue) \
+                and not n.orelse and isinstance(n.test, ast.Compare) and len(n.test.ops) == 1 \
+                and isinstance(n.test.ops[0], (ast.In, ast.Eq)):
+            ids.update(id(sub) for sub in ast.walk(n.test.comparators[0]))
+    return ids
 
 
 def measure(hits: list[tuple[str, str]]) -> list[tuple[str, str, str, str]]:
@@ -734,10 +811,11 @@ def measure(hits: list[tuple[str, str]]) -> list[tuple[str, str, str, str]]:
             continue
         seen: set[Path] = set()
         keyed = _anchor_keyed(tree)
+        skipped = _skip_nodes(tree)
         for n in ast.walk(tree):
             if not (isinstance(n, ast.Constant) and isinstance(n.value, str)):
                 continue
-            if not n.value.endswith(".json") or n.value in keyed:
+            if not n.value.endswith(".json") or n.value in keyed or id(n) in skipped:
                 continue
             frag = n.value.rsplit("/", 1)[-1].lstrip("-_")
             cands = idx.get(frag, [])

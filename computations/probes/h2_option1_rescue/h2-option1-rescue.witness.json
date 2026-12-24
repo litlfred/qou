@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-15T13:43:14.283667+00:00",
-  "commitSha": "595351ba20a6224d564f162db6fc42f98fcc6b41",
+  "computedAt": "2026-12-23T06:22:16.625308+00:00",
+  "commitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
   "assertions": [
     {
       "name": "A0_control_a0_matches_derivation",
@@ -20,20 +20,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 29,
   "computation": "h2-option1-rescue",
   "scriptFile": "h2_option1_rescue_probe.py",
-  "scriptHash": "dea8123c01ea",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "237bf715f395",
+  "scriptCommitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -45,6 +48,7 @@
     "reproduce": "python3 -u computations/probes/h2_option1_rescue/h2_option1_rescue_probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "q0 enters through cf.Q (committed y-lambda-at-q0 witness, proton pin)",
   "description": "PROBE (bean qou-a1hh, owner card 'Measure option 1 first'): nucleon V^3, trefoil electron s0^3 s1, p-e letter sigma_2^a, a in -3..3; stage 1 hydrogen atom levels 1..6, stage 2 full H2 levels 1..12 with bonds V^k at s=4,5. Pre-registered. Nothing fitted or wired.",
   "weight_family": "markov_y_lambda_convention_D",

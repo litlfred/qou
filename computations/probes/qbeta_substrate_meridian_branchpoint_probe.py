@@ -60,11 +60,35 @@ def disc_4_1(m):
 
 # ---------- 5₂ : saddle-system Jacobian determinant ----------
 def saddle_5_2(m, seed):
-    m2 = m * m
-    sol = mp.findroot(lambda x, y: (m2 * x - y - x * y,
-                                    (m2 * y - 1) * (y - 1) - m2 * (m2 * x - y)),
-                      seed)
-    return mp.mpc(sol[0]), mp.mpc(sol[1])
+    """Exact closed-form Cardano solution of F1 = m^2*x - y - x*y = 0,
+    F2 = (m^2*y - 1)*(y - 1) - m^2*(m^2*x - y) = 0 (sdx8).
+
+    Eliminating x = y/(m^2 - y) yields the deformed 5_2 cubic:
+        m^2*y^3 - (m^4 + 1)*y^2 + (m^4 + m^2 + 1)*y - m^2 = 0.
+    """
+    dps = mp.mp.dps
+    with mp.workdps(dps + 25):
+        m2 = mp.mpc(m) * mp.mpc(m)
+        a, b, c, d = m2, -(m2 ** 2 + 1), m2 ** 2 + m2 + 1, -m2
+        shift = b / (3 * a)
+        p = (3 * a * c - b ** 2) / (3 * a ** 2)
+        q = (2 * b ** 3 - 9 * a * b * c + 27 * a ** 2 * d) / (27 * a ** 3)
+        s = mp.sqrt((q / 2) ** 2 + (p / 3) ** 3)
+        u3_a, u3_b = -q / 2 + s, -q / 2 - s
+        u3 = u3_a if abs(u3_a) >= abs(u3_b) else u3_b
+        if u3 == 0:
+            ts = [mp.mpc(0), mp.mpc(0), mp.mpc(0)]
+        else:
+            u = u3 ** (mp.mpf(1) / 3)
+            v = -p / (3 * u)
+            w = mp.mpc(-mp.mpf(1) / 2, mp.sqrt(3) / 2)
+            w2 = mp.mpc(-mp.mpf(1) / 2, -mp.sqrt(3) / 2)
+            ts = [u + v, w * u + w2 * v, w2 * u + w * v]
+        rs = [t - shift for t in ts]
+        cplx_up = [r for r in rs if mp.im(r) > 0]
+        y = cplx_up[0] if cplx_up else min(rs, key=lambda r: abs(r - seed[1]))
+        x = y / (m2 - y)
+    return +mp.mpc(x), +mp.mpc(y)
 
 def detJ_5_2(m, x, y):
     """det ∂(F₁,F₂)/∂(x,y). F₁=m²x−y−xy, F₂=(m²y−1)(y−1)−m²(m²x−y)."""
@@ -76,18 +100,38 @@ def detJ_5_2(m, x, y):
 
 
 def nearest_zero_real(f, center, span, n=4000):
-    """Nearest sign-change of real f(m) to `center` on [center−span, center+span]."""
+    """Nearest sign-change of real f(m) to `center` on [center−span, center+span],
+    refined by proved-sign-change interval halving on each sign-change subinterval (sdx8)."""
     xs = [center - span + 2 * span * k / n for k in range(n + 1)]
-    prev = f(xs[0])
+    prev = mp.re(f(xs[0]))
     best = None
+    tol = mp.mpf(10) ** -(mp.mp.dps - 2)
     for i in range(1, len(xs)):
-        cur = f(xs[i])
-        if prev == 0 or (prev.real if hasattr(prev, "real") else prev) * \
-                        (cur.real if hasattr(cur, "real") else cur) < 0:
-            root = mp.findroot(lambda m: mp.re(f(m)), (xs[i - 1] + xs[i]) / 2)
-            d = abs(root - center)
-            if best is None or d < best[1]:
-                best = (root, d)
+        cur = mp.re(f(xs[i]))
+        if prev == 0:
+            root = xs[i - 1]
+        elif prev * cur < 0:
+            x0, x1 = xs[i - 1], xs[i]
+            up = prev < 0
+            while x1 - x0 > tol:
+                mid = (x0 + x1) / 2
+                if mid == x0 or mid == x1:
+                    break
+                fm = mp.re(f(mid))
+                if fm == 0:
+                    x0 = x1 = mid
+                    break
+                if (fm > 0) == up:
+                    x1 = mid
+                else:
+                    x0 = mid
+            root = (x0 + x1) / 2
+        else:
+            prev = cur
+            continue
+        d = abs(root - center)
+        if best is None or d < best[1]:
+            best = (root, d)
         prev = cur
     return best
 
@@ -183,7 +227,7 @@ def main() -> int:
                  f"#3818) is the lever where the swing (in D(u)) lives. No c_k; no "
                  f"fit; scope-(a)."
                  if ok else "INCONCLUSIVE — an assertion failed; inspect output."))
-    wb.save()
+    wb.save({"q0Anchor": "proton"})
     print(f"\n  assertions passed: {ok}")
     print("  witness -> computations/probes/qbeta-substrate-meridian-branchpoint.witness.json")
     return 0 if ok else 1
