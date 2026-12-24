@@ -128,13 +128,8 @@ def box (p : C(E, B)) {U W : Set B} (hWU : W ⊆ U) (e : p ⁻¹' U ≃ₜ U × 
     refine Prod.ext (Subtype.ext h.symm) (Subtype.ext ?_)
     change (e ⟨(e.symm (⟨wf.1, hWU wf.1.2⟩, wf.2)).1, _⟩).2 = wf.2
     rw [Subtype.coe_eta, Homeomorph.apply_symm_apply]
-  continuous_toFun := by
-    refine Continuous.prodMk ((p.continuous.comp continuous_subtype_val).subtype_mk _) ?_
-    exact (continuous_snd.comp (e.continuous.comp (continuous_subtype_val.subtype_mk _))).subtype_mk _
-  continuous_invFun := by
-    refine Continuous.subtype_mk (continuous_subtype_val.comp (e.symm.continuous.comp ?_)) _
-    exact Continuous.prodMk ((continuous_subtype_val.comp continuous_fst).subtype_mk _)
-      (continuous_subtype_val.comp continuous_snd)
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
 
 /-- **The total space of a fibre bundle has open induction when the base and the fibre do.** -/
 theorem of_bundle (hB : OpenInduction B) (hF : OpenInduction F) (p : C(E, B))
