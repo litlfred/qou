@@ -1,15 +1,24 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T21:09:42.626202+00:00",
-  "commitSha": "f5d4719062c39ae4b263acfa9c5aee47fe0d2e85",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 15570,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T11:58:04.466533+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "assertions": [
+    {
+      "name": "li6_rectangle_min_eig_substantially_negative",
+      "computed": "0",
+      "expected": "1",
+      "passed": false,
+      "tolerance": 0,
+      "source": "min_eig of ρ_(6,6,6)(T_w_⁶Li) symmetric part = -4.8032; threshold -10.0"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 26110,
   "computation": "probe-4-li6-rectangular-python-targeted",
   "scriptFile": "probe_4_li6_rectangular_python.py",
-  "scriptHash": "ffd9596ddbfc",
-  "scriptCommitSha": "d882d17218e4ba101e32cf5905bce4f9b4ccfb81",
+  "scriptHash": "95b82cc2930f",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -39,26 +49,67 @@
     "A": 6,
     "n_0": 18,
     "braid_length": 71,
-    "q_0": 1.1099785827513808,
-    "h": 0.20906029879563937
+    "q_0": "1.1099785827513808",
+    "h": "0.20906029879563937"
   },
   "data": {
     "rectangular_pair_eigvals": {
       "[6, 6, 6]": {
-        "error": "no supported conversion for types: (dtype('float64'), dtype('O'))"
+        "shape": [
+          6,
+          6,
+          6
+        ],
+        "dim": 87516,
+        "min_eig_lanczos": "-4.8031926172602315",
+        "max_eig_lanczos": "4.154409154033209",
+        "top_eigs_LA": [
+          "4.154409154033209",
+          "4.079177120108987"
+        ],
+        "bot_eigs_SA": [
+          "-4.8031926172602315",
+          "-4.5871814361669205"
+        ],
+        "build_time_s": "7.105",
+        "max_eig_time_s": "2.636033058166504",
+        "min_eig_time_s": "2.1777589321136475"
       },
       "[3, 3, 3, 3, 3, 3]": {
-        "error": "no supported conversion for types: (dtype('float64'), dtype('O'))"
+        "shape": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "dim": 87516,
+        "min_eig_lanczos": "-3.7220703837262845",
+        "max_eig_lanczos": "3.12413286283842",
+        "top_eigs_LA": [
+          "3.12413286283842",
+          "3.1131964908211187"
+        ],
+        "bot_eigs_SA": [
+          "-3.7220703837262845",
+          "-3.521344589288942"
+        ],
+        "build_time_s": "7.526",
+        "max_eig_time_s": "3.362982749938965",
+        "min_eig_time_s": "3.2603468894958496"
       }
     },
     "lean_uniqueness_ref": {
       "nucleus": "⁶Li",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },
   "caveats": [
     "Lanczos tolerance 1e-6; for d_λ=87,516 this gives ~6 digits of agreement with exact dense-LAPACK eigvals. The braid action is applied on-the-fly so the d×d dense matrix is never materialised; this is the only way to get to (6,6,6) at the current Rust solver's compute budget."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

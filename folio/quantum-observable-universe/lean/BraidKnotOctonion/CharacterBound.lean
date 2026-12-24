@@ -41,20 +41,26 @@ variable {G : Type} [Group G] [Fintype G] {n : Type} [Fintype n] [DecidableEq n]
 
 theorem trace_inv_eq_star_trace (M : G →* Matrix n n ℂ) (h : G) :
     (M h⁻¹).trace = star (M h).trace := by
-  classical
   set P : Matrix n n ℂ := ∑ g, (M g)ᴴ * M g with hPdef
   have hinv : M h * M h⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
   have key : (M h)ᴴ * P * M h = P := by
     rw [hPdef, Finset.mul_sum, Finset.sum_mul]
     refine (Fintype.sum_equiv (Equiv.mulRight h) _ _ (fun g => ?_))
     simp only [Equiv.coe_mulRight, map_mul, conjTranspose_mul, Matrix.mul_assoc]
+  have hPsd : P.PosSemidef := by
+    rw [hPdef]
+    exact Finset.sum_induction _ PosSemidef
+      (fun _ _ ha hb => ha.add hb) PosSemidef.zero
+      (fun g _ => posSemidef_conjTranspose_mul_self (M g))
   have hP : P.PosDef := by
-    rw [hPdef, ← Finset.add_sum_erase _ _ (Finset.mem_univ (1 : G))]
-    simp only [map_one, conjTranspose_one, Matrix.mul_one]
-    exact Matrix.PosDef.one.add_posSemidef
-      (Finset.sum_induction _ (fun A : Matrix n n ℂ => A.PosSemidef)
-        (fun _ _ ha hb => ha.add hb) Matrix.PosSemidef.zero
-        (fun g _ => Matrix.posSemidef_conjTranspose_mul_self (M g)))
+    refine ⟨hPsd.1, fun x hx => ?_⟩
+    have hsum : star x ⬝ᵥ (P *ᵥ x) = ∑ g : G, star x ⬝ᵥ (((M g)ᴴ * M g) *ᵥ x) := by
+      rw [hPdef, sum_mulVec, dotProduct_sum]
+    rw [hsum]
+    refine Finset.sum_pos' (fun g _ => (posSemidef_conjTranspose_mul_self (M g)).2 x) ?_
+    refine ⟨(1 : G), Finset.mem_univ _, ?_⟩
+    simp only [map_one, conjTranspose_one, mul_one]
+    exact PosDef.one.2 x hx
   have hPu : IsUnit P.det := (Matrix.isUnit_iff_isUnit_det P).mp hP.isUnit
   have hPM : P * M h⁻¹ = (M h)ᴴ * P := by
     calc P * M h⁻¹ = (M h)ᴴ * P * M h * M h⁻¹ := by rw [key]

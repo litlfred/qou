@@ -24,7 +24,8 @@ from codata_constants import (  # noqa: E402
     AME_B_HE4_MEV_VALIDATION,
 )
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 q = +Q_MP  # proton pin, rounded to mp.dps
 h = q - 1 / q
 q2 = q ** 2

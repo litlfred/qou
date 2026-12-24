@@ -70,6 +70,32 @@ Usage:
     python computations/term5_aK_audit.py
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 
 # Path bridge (subdirectory refactor — Phase 2, 2026-06-02).
@@ -83,14 +109,15 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
-from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from _precision import fmt, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 
 import sys
 import time
 import json
 from pathlib import Path
 
+import mpmath as mp
 import sympy as sp
 
 HERE = Path(__file__).parent
@@ -103,13 +130,11 @@ from hecke_symbolic import (                                # noqa: E402
     q as q_sym,
 )
 from markov_trace_canonical import tr_M_element            # noqa: E402
-from hecke_core import h as _h_num                         # noqa: E402
-from q_parameter import Q as Q0                            # noqa: E402
-from witness_base import WitnessBuilder, record_upstream                    # noqa: E402
+from qou_substrate.constants import q_at                   # noqa: E402
+from witness_base import WitnessBuilder, record_upstream   # noqa: E402
 
-# Upstream hash records captured before the WitnessBuilder exists;
-# attached at construction. Owned by this module — see
-# `record_upstream` in qou_substrate.witness for why it is not global.
+Q0_MP = q_at(85)
+H_MP = Q0_MP - mp.mpf(1) / Q0_MP
 _UPSTREAM_RECORDS: list = []
 
 
@@ -218,38 +243,33 @@ def aK_via_gram_shared(
     # `tr(formal_var) = trace_of_NF`).  If anything still resists
     # numericisation, surface the symbolic form rather than
     # crashing the per-variant comparison.
-    evald = tr_sym.subs(q_sym, Q0).evalf(30)
+    q0_sp = sp.Float(str(Q0_MP), 85)
+    evald = tr_sym.subs(q_sym, q0_sp).evalf(85)
     try:
-        val_at_q0 = float(evald)  # float64-ok: legacy float-keyed audit table comparison (~2.2% effect)
+        val_mp = mp.mpf(str(evald))
     except (TypeError, ValueError):
-        # One or more residual formal vars present.  Try forcing
-        # them to 1 (their default trace contribution) and retry.
         free_left = [s for s in evald.free_symbols if s != q_sym]
         try:
-            evald2 = evald.subs({s: 1 for s in free_left}).evalf(30)
-            val_at_q0 = float(evald2)  # float64-ok: legacy float-keyed audit table comparison
+            evald2 = evald.subs({s: 1 for s in free_left}).evalf(85)
+            val_mp = mp.mpf(str(evald2))
         except (TypeError, ValueError):
-            val_at_q0 = float("nan")  # float64-ok: sentinel for unreduced symbolic residual
+            val_mp = mp.nan
     try:
-        sym_simp = sp.cancel(tr_sym)
+        raw_ops = int(sp.count_ops(tr_sym))
+        sym_simp = sp.cancel(tr_sym) if raw_ops <= 800 else tr_sym
         sym_form = str(sym_simp)
-        ops = int(sp.count_ops(sym_simp))
+        ops = raw_ops if raw_ops > 800 else int(sp.count_ops(sym_simp))
     except Exception:  # noqa: BLE001
         sym_form = "(simplification failed)"
         ops = -1
-    return {"variant": variant, "value_at_q0": val_at_q0,
+    val_str = fmt(val_mp) if mp.isfinite(val_mp) else str(val_mp)
+    return {"variant": variant, "value_at_q0": val_str,
             "symbolic": sym_form[:300], "ops": ops}
 
 
 def aK_via_gram(Z: int, N: int, *, variant: str) -> dict:
-    """Compute a_K = tr_M(β · β*ᵥ) under the named variant.
-
-    Standalone single-variant API — rebuilds β every call.  For
-    multi-variant audits use `_build_beta_reduced` +
-    `aK_via_gram_shared` instead (~4× faster across the variant
-    sweep).
-    """
-    h_num = float(_h_num)  # float64-ok: crossing_from_cd API expects float h_num
+    """Compute a_K = tr_M(β · β*ᵥ) under the named variant."""
+    h_num = float(H_MP)  # float64-ok: crossing_from_cd API expects float crossing tag
     beta_reduced, div, word = _build_beta_reduced(Z, N, h_num)
     return aK_via_gram_shared(
         beta_reduced, div, word, Z, N,
@@ -257,37 +277,16 @@ def aK_via_gram(Z: int, N: int, *, variant: str) -> dict:
     )
 
 
-def aK_closed_form(Z: int, N: int) -> float:
-    """Canonical closed-form `a_K = Π_{c ∈ pn-crossings} (1 + sign(c)·h)`.
-
-    Uses the (Z, N)-keyed sign pattern from
-    `paper_six_term_isotope_sweep.chirality_signs_for_isotope_inferred`,
-    which is the authoritative pattern per
-    `prop:chirality-dual-space-derivation` §"Verification" (D: 1+; T,
-    ³He: amphichiral 1+/1−; ⁴He: Borromean² 2+/2−).
-
-    Previous adjacency-counting implementation (used `['p']*Z + ['n']*N`
-    string ordering) gave 1.209 at T/³He instead of the canonical
-    0.956 = 1 − h² — fixed 2026-05-18 per audit doc
-    `docs/audits/2026-05-18-chirality-pn-counting-finding2.md`.
-    """
-    # Import lazily so the module load doesn't trigger the heavy
-    # paper_six_term_isotope_sweep import chain when callers only
-    # want the audit machinery (e.g. CI smoke tests).
+def aK_closed_form(Z: int, N: int) -> mp.mpf:
+    """Canonical closed-form `a_K = Π_{c ∈ pn-crossings} (1 + sign(c)·h)` in 85-dps mpmath."""
     from paper_six_term_isotope_sweep import (
         chirality_signs_for_isotope_inferred,
     )
-    from mpmath import mp, mpf
     signs = chirality_signs_for_isotope_inferred(Z, N)
-    # Carry the product in mpmath at the global dps (typically 50)
-    # so the closed-form value matches the 50-dps witness baseline;
-    # cast to float only at the return boundary (caller comparison
-    # is float-keyed against the legacy witness).
-    h_val = mpf(repr(_h_num))
-    a_K = mpf("1")
+    a_K = mp.mpf(1)
     for s in signs:
-        a_K *= mpf("1") + s * h_val
-    return float(a_K)  # float64-ok: legacy return boundary after 50-dps product (see comment above)
+        a_K *= mp.mpf(1) + mp.mpf(s) * H_MP
+    return a_K
 
 
 def main() -> int:
@@ -305,17 +304,11 @@ def main() -> int:
     )
     ap.add_argument(
         "--variants",
-        default="V1,V2,V3",
+        default="auto",
         help=(
             "Comma-separated subset of mirror variants {V1,V2,V3} to "
-            "audit. Default = all three. V1 (β⁻¹ in Hecke) is fast (~0.5s "
-            "even at A=2); V2/V3 explore alternative mirror conventions "
-            "and exhibit symbolic blowup at A≥2 (V2 alone takes >34 min "
-            "for deuteron in this implementation). Use `--variants V1` "
-            "for fast incremental backfill of the canonical-Hecke variant "
-            "across the spectrum. (V4 was retired 2026-05-18 — it was "
-            "byte-identical to V2; passing 'V4' (or any other unknown "
-            "variant) exits non-zero with an error message.)"
+            "audit, or 'auto' (default: V1,V2,V3 for A=1 nucleons and V1 "
+            "for A>=2 nuclei where V2/V3 exhibit >34-min symbolic blowup)."
         ),
     )
     ap.add_argument(
@@ -330,8 +323,14 @@ def main() -> int:
         ),
     )
     args = ap.parse_args()
+    set_compute_dps(85)
     requested = {a.strip() for a in args.atoms.split(",") if a.strip()}
-    raw_variants = [v.strip() for v in args.variants.split(",") if v.strip()]
+    auto_variants = args.variants.strip() == "auto"
+    raw_variants = (
+        ["V1", "V2", "V3"]
+        if auto_variants
+        else [v.strip() for v in args.variants.split(",") if v.strip()]
+    )
     if "V4" in raw_variants:
         print(
             "ERROR: V4 was retired 2026-05-18 (byte-identical to V2). "
@@ -406,11 +405,8 @@ def main() -> int:
             continue
         print(f"\n  === {label} (Z={Z}, N={N}, A={Z + N}) ===", flush=True)
         closed = aK_closed_form(Z, N)
-        print(f"    closed-form a_K = {closed:.10f}", flush=True)
-        # Build the reduced β prefix ONCE per atom — shared across
-        # the four variant runs.  Cuts wall time ~4× vs the previous
-        # rebuild-per-variant pattern.
-        h_num = float(_h_num)  # float64-ok: crossing_from_cd API expects float h_num
+        print(f"    closed-form a_K = {float(closed):.10f}", flush=True)
+        h_num = float(H_MP)  # float64-ok: crossing_from_cd API expects float crossing tag
         try:
             t_build = time.time()
             beta_reduced, div, word = _build_beta_reduced(Z, N, h_num)
@@ -424,12 +420,17 @@ def main() -> int:
             print(f"    β reduce FAILED: {exc!r}", flush=True)
             rows.append({
                 "atom": label, "Z": Z, "N": N, "A": Z + N,
-                "closed_form_aK": closed,
+                "closed_form_aK": fmt(closed),
                 "error": f"{type(exc).__name__}: {exc}",
             })
             continue
         variant_results = {}
-        for variant in requested_variants:
+        atom_variants = (
+            ["V1", "V2", "V3"] if (auto_variants and (Z + N) == 1)
+            else ["V1"] if auto_variants
+            else requested_variants
+        )
+        for variant in atom_variants:
             try:
                 t0 = time.time()
                 r = aK_via_gram_shared(
@@ -438,10 +439,11 @@ def main() -> int:
                 )
                 dt = time.time() - t0
                 variant_results[variant] = r
-                gap = abs(r["value_at_q0"] - closed)
-                tag = "≈ closed" if gap < 1e-6 else f"Δ={gap:.4f}"
+                val_mp = mp.mpf(r["value_at_q0"])
+                gap = abs(val_mp - closed)
+                tag = "≈ closed" if gap < mp.mpf("1e-6") else f"Δ={float(gap):.4f}"
                 print(
-                    f"    Gram[{variant}]  = {r['value_at_q0']:+.10f}  "
+                    f"    Gram[{variant}]  = {float(val_mp):+.10f}  "
                     f"({dt:.1f}s, {r['ops']} ops, {tag})",
                     flush=True,
                 )
@@ -457,23 +459,23 @@ def main() -> int:
                 }
         rows.append({
             "atom": label, "Z": Z, "N": N, "A": Z + N,
-            "closed_form_aK": closed,
+            "closed_form_aK": fmt(closed),
             "gram_variants": variant_results,
         })
 
     w = WitnessBuilder("term5-aK-audit", engine="sympy")
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
+    w.add_upstream_records(_UPSTREAM_RECORDS)
     w.set_description(
         "Term 5 chirality factor a_K — audit of the production closed "
-        "form `Π(1+sign·h)` over pn-crossings vs four Gram-matrix "
-        "variants `tr_M(β · β*⁻¹)` (PR #520 follow-up).  The proton "
-        "showed a 2.2% gap between closed-form (1.000) and Gram-V1 "
-        "(1.022 = cosh⁴(log q)); this audit tabulates all four mirror "
-        "conventions across the spectrum so the narrative can be "
-        "reconciled to a single canonical definition."
+        "form `Π(1+sign·h)` over pn-crossings vs Gram-matrix "
+        "variants `tr_M(β · β*⁻¹)` (PR #520 follow-up) evaluated at "
+        "85-dps proton q_0.  The proton showed a 2.2% gap between "
+        "closed-form (1.000) and Gram-V1 (1.022 = cosh⁴(log q)); this "
+        "audit tabulates the mirror conventions across the spectrum so "
+        "the narrative can be reconciled to a single canonical definition."
     )
     w.set_content_block("conj:knot-factor-frobenius-pairing")
-    w.add_parameter("q0", str(Q0))
+    w.add_parameter("q0", fmt(Q0_MP))
     w.add_data("results", rows)
     w.add_data("audited_atoms", audited_labels)
     w.add_data("skipped_atoms", skipped_labels)
@@ -487,7 +489,7 @@ def main() -> int:
                 "higher time budget to backfill."
             ),
         )
-    out_path = w.save()
+    out_path = _save_silent_witness(w)
     print(f"\n  → wrote {out_path}", flush=True)
     return 0
 

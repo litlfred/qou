@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T09:28:00.891873+00:00",
-  "commitSha": "f8612ad245261ab15b3b6f43f990348ff4800cde",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T06:43:52.639860+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "electron-m_e-derivation",
   "scriptFile": "derive_m_e_hecke_path_a.py",
-  "scriptHash": "a155aef05a6a",
-  "scriptCommitSha": "a4d9906659a83d4afe10bab1ccd55d9d0da1224f",
+  "scriptHash": "81224730550a",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -46,7 +45,7 @@
         "dimensionality": "cat-units (dimensionless)"
       },
       "t4_frobenius_co_casimir": {
-        "value_50dps_MeV": "0.942660455356415172559825294154255971049685724085279314343632",
+        "value_50dps_MeV": "0.942660455356415172559825294154255971049685724085278271247164",
         "formula": "M_E_MEV · z · ([2]_q + 1)",
         "irrep_decomposition": {
           "lambda_2_sym": "σ_1 ↦ +q, dim_q = [2]_q",
@@ -56,7 +55,7 @@
       },
       "m_e_hecke_partial": {
         "cat_units": "2.45742852845969443446146424142743468090229820600722103464036",
-        "MeV": "1.25574339943857465796784120261037594971958936567916079280104",
+        "MeV": "1.25574339943857465796784120261037594971958936567915940326412",
         "construction": "T1(e) + T4(e); same trustable subset as proton"
       },
       "no_fitting_assertion": "Both T1(e) and T4(e) are closed-form expressions in q_0 (CAL-2) and M_E_MEV (CAL-1). No upstream witness consumed; no CODATA m_p / m_n / m_e_other tuning. The construction is the H_2 instantiation of the master Frobenius co-Casimir formula proved in QOU.BraidKnot.MassFormulaCategorical."

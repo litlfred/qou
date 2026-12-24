@@ -1,4 +1,4 @@
-An archimedean QOU $(\mathbf{C}, \varTheta, G, \mathcal{S})$ ([quantum observable universe](#def:quantum-observable-universe)) uses $K = \mathbb{R}$, a real Lie group $G$, and a real vector bundle $\mathcal{S}$. A surreal QOU uses $K = \mathbf{No}$ with all axioms relaxed to hold up to an infinitesimal $\varepsilon$:
+An [archimedean](#ex:c-quantum-universe) [quantum observable universe](#def:quantum-observable-universe) uses $K = \mathbb{R}$, a real Lie group $G$, and a real vector bundle $\mathcal{S}$. A surreal QOU uses $K = \mathbf{No}$ with all axioms relaxed to hold up to an infinitesimal $\varepsilon$:
 
 | Axiom | Archimedean | Surreal |
 |---|---|---|

@@ -4,7 +4,7 @@
   "description": "chi^lambda separates the two n=3 SU_q(2) summands at the q where the two named Jones values of descartes_n3_both_detected coincide. Resolves the scope of QOU.Archimedean.jones_channels_not_separating (PR #6547): that negative is about the named Jones pair, not about the framework's ability to separate summands.",
   "bean": "qou-qhs3",
   "q0Anchor": "independent",
-  "q0AnchorReason": "every value is evaluated at q* ~ 0.7795, the root of jonesSymmetric(q) = jonesMixed(q) found by findroot, and the closed forms are checked pointwise at eight sample q (one of them a typed copy of the muon pin, used only as a sample point for an identity that holds at every q); no substrate pin is read and no result depends on which pin q0 is",
+  "q0AnchorReason": "every value is evaluated at q* ~ 0.7795, the root of jonesSymmetric(q) = jonesMixed(q) isolated exactly (CRootOf), and the closed forms are checked pointwise at eight sample q (one of them a typed copy of the muon pin, used only as a sample point for an identity that holds at every q); no substrate pin is read and no result depends on which pin q0 is",
   "precision": {
     "mp_dps": 60,
     "native_dps": 50,
@@ -24,7 +24,7 @@
   "jones_at_q_star": {
     "symmetric": "-2.06234479883629650831642041711",
     "mixed": "-2.06234479883629650831642041711",
-    "abs_gap": "0.0",
+    "abs_gap": "3.1115076389305708536e-61",
     "coincide": true
   },
   "character_separation_at_q_star": [
@@ -77,10 +77,10 @@
         "resid_gap_minus_qinv": "7.6962e-52"
       },
       {
-        "q": "1.1099785956427390466817951293800017527",
+        "q": "1.109978582751380807591669095610768879874",
         "resid_chi_sym_minus_q": "0.0",
-        "resid_chi_mixed_minus_q_minus_qinv": "6.27873e-51",
-        "resid_gap_minus_qinv": "6.27873e-51"
+        "resid_chi_mixed_minus_q_minus_qinv": "1.04331e-50",
+        "resid_gap_minus_qinv": "1.04331e-50"
       },
       {
         "q": "0.5",
@@ -134,5 +134,9 @@
   "verdict": "characters separate the n=3 summands at q*, where the named Jones pair coincides; sigma_1 alone separates at every q outside {0, 1}",
   "engine": {
     "pyhecke_native": "0.9.0"
-  }
+  },
+  "computedAt": "2026-12-22T18:50:21.539425+00:00",
+  "scriptFile": "descartes_n3_channel_separation_probe.py",
+  "scriptHash": "95383eb0b2cb",
+  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486"
 }

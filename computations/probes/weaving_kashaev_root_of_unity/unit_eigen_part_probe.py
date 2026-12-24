@@ -11,9 +11,16 @@ embedding w -> z^u (u a unit mod 4N), solve the Vandermonde system for the power
 coordinates mod p, rationally reconstruct, and confirm against a second prime. The same
 is done for a_m = <W(3,m)>_N (m = 2, 4, 5) and for E_N(m) = a_m - U_N(m). Signs of the real
 values at each conjugate are then evaluated from the exact rational coordinates at
-mp.dps = 80 (an exact algebraic number evaluated numerically; margins recorded).
+80 dps (an exact algebraic number evaluated numerically; margins recorded).
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, sys
 from fractions import Fraction
 from math import comb, gcd, isqrt
@@ -22,7 +29,8 @@ import flint
 import mpmath as mp
 import jordan_structure_probe as J
 
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(80, mp.mp.dps))
 HERE = Path(__file__).resolve().parent
 
 def ratrec(a, p):
@@ -122,8 +130,10 @@ def main():
                 rec[f"m{m}"] = {"a": mp.nstr(a.real, 20), "U": mp.nstr(U.real, 20), "E": mp.nstr((a - U).real, 20),
                                 "imag_max": mp.nstr(max(abs(a.imag), abs(U.imag)), 3)}
             row["conjugates"].append(rec)
-        print(json.dumps(row), flush=True); res["rows"].append(row)
-    (HERE / f"unit-eigen-part-N{sys.argv[1]}-{sys.argv[2]}.result.json").write_text(json.dumps(res, indent=1))
+        print(json.dumps(row, default=_mpf_strict_json_default), flush=True); res["rows"].append(row)
+    res["q0Anchor"] = "independent"
+    res["q0AnchorReason"] = "root-of-unity transfer-matrix unit-eigenvalue part; no real substrate q_0"
+    atomic_write_json(HERE / f"unit-eigen-part-N{sys.argv[1]}-{sys.argv[2]}.result.json", res, indent=1, ensure_ascii=True)
 
 if __name__ == "__main__":
     main()

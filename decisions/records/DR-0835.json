@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L898",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L898",
+      "ref": "docs/coordination/owner-rulings.md#L1101",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1101",
       "quote": "Both, as Conditional rows"
     },
     {
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 898"
+      "note": "from owner-rulings.md line 1101"
     }
   ],
   "summary": "The strong extensive term is built on both Coulomb bases, as Conditional rows: production keeps the q₀² Coulomb; the one-density (site-sum) Coulomb plus the octahedral-cell term…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L898",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1101",
   "tags": {
     "roles": [
       "adjudicator",

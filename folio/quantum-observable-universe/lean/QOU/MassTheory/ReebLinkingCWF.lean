@@ -1,7 +1,6 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
 
 /-!
 # QOU.MassTheory.ReebLinkingCWF — deriving the Reeb linking amplitude ℓ(z)
@@ -41,7 +40,7 @@ chosen.  The one residual structural bridge is the identification of the TL
 exchange channel with the CWF transverse direction, grounded in the Kauffman
 resolution above.
 
-This file proves — sorry-free over any ordered field `K` — the algebraic content: `ℓ` reads a
+This file proves — sorry-free over any commutative ring `K` in which the norm `r` is a unit — the algebraic content: `ℓ` reads a
 *unit* tangent, satisfies the CWF normalization `ℓ(z)²(1+z²) = z²`, and at
 the Markov value `z = 1/w` lands on the deformed criticality
 `ℓ(1/w)²(1+w²) = 1` — the hypothesis of
@@ -56,68 +55,60 @@ near-match with its unit anchor open (`reeb-linking-cwf-normalization.md`
 
 **Ring symbol for the norm (bean `qou-dk7p`).** The norm `√(1+z²)` is a symbol
 `r` with `r² = 1 + z²`, so `ℓ(z) = z/r` lives in the quadratic extension
-`K(√(1+z²))` and no completed real enters. The `Real.sqrt` forms `ell`,
+`K[√(1+z²)]` with `r` inverted and no completed real enters. The `Real.sqrt` forms `ell`,
 `ellDirect` and their theorems, under the original names, are in
 `QOU/Transcendental/MassTheory/ReebLinkingCWFReal.lean`.
 -/
 
 namespace QOU.MassTheory.ReebLinkingCWF
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K]
 
 /-- The **CWF linking functional** `ℓ(z) = z/r`, `r² = 1 + z²`: the transverse
     (exchange-channel) component of the unit-normalized channel direction
     `(1, z)`. -/
-def ellOf (r z : K) : K := z / r
+noncomputable def ellOf (r z : K) : K := z * Ring.inverse r
 
 /-- The **direct (identity-channel) component** of the unit tangent,
     `cos θ = 1/r`. -/
-def ellDirectOf (r : K) : K := 1 / r
+noncomputable def ellDirectOf (r : K) : K := Ring.inverse r
 
-theorem ne_zero_of_sq_eq_one_add_sq {r z : K} (hr : r ^ 2 = 1 + z ^ 2) : r ≠ 0 := by
-  rintro rfl
-  have : (0 : K) < 1 + z ^ 2 := by positivity
-  rw [← hr] at this
-  simp at this
+/-- A square root of a unit is a unit; here for `r² = 1 + z²`. -/
+theorem isUnit_of_sq_eq {r z : K} (hz : IsUnit (1 + z ^ 2)) (hr : r ^ 2 = 1 + z ^ 2) : IsUnit r :=
+  (isUnit_pow_iff two_ne_zero).mp (hr ▸ hz)
 
 /-- **Unit tangent (sorry-free).**  The direct and exchange components square
     to `1` — `(cos θ)² + (sin θ)² = 1` — confirming `ℓ` reads a *unit*
     tangent (the CWF normalization, step 2). -/
-theorem ellDirectOf_sq_add_ellOf_sq {r z : K} (hr : r ^ 2 = 1 + z ^ 2) :
+theorem ellDirectOf_sq_add_ellOf_sq {r z : K} (hu : IsUnit r) (hr : r ^ 2 = 1 + z ^ 2) :
     ellDirectOf r ^ 2 + ellOf r z ^ 2 = 1 := by
-  have h0 := ne_zero_of_sq_eq_one_add_sq hr
+  have e := Ring.mul_inverse_cancel r hu
   unfold ellOf ellDirectOf
-  rw [div_pow, div_pow, hr]
-  have h : (1 : K) + z ^ 2 ≠ 0 := by positivity
-  field_simp
+  linear_combination (r * Ring.inverse r + 1) * e - Ring.inverse r ^ 2 * hr
 
 /-- **The CWF normalization equation (sorry-free).**  `ℓ(z)²(1+z²) = z²`. -/
-theorem ellOf_sq_normalization {r z : K} (hr : r ^ 2 = 1 + z ^ 2) :
+theorem ellOf_sq_normalization {r z : K} (hu : IsUnit r) (hr : r ^ 2 = 1 + z ^ 2) :
     ellOf r z ^ 2 * (1 + z ^ 2) = z ^ 2 := by
-  have h : (1 : K) + z ^ 2 ≠ 0 := by positivity
+  have e := Ring.mul_inverse_cancel r hu
   unfold ellOf
-  rw [div_pow, hr]
-  field_simp
+  linear_combination z ^ 2 * (r * Ring.inverse r + 1) * e - z ^ 2 * Ring.inverse r ^ 2 * hr
 
 /-- **Deformed criticality (sorry-free).**  At the Markov value `z = 1/w`
     (`w = [2]_v` the loop value) the amplitude lands *exactly* on the
     criticality locus `ℓ(1/w)²(1+w²) = 1` — the hypothesis of
     `ReebPnMagnitude.ss_det_zero_at_criticality`.  So the derived `ℓ` puts
     the pn-bond at marginal stability with no free parameter. -/
-theorem ellOf_criticality {r w : K} (hw : w ≠ 0) (hr : r ^ 2 = 1 + (1 / w) ^ 2) :
-    ellOf r (1 / w) ^ 2 * (1 + w ^ 2) = 1 := by
-  have hpos : (1 : K) + (1 / w) ^ 2 ≠ 0 := by positivity
-  have hw2 : w ^ 2 ≠ 0 := pow_ne_zero 2 hw
+theorem ellOf_criticality {r z w : K} (hu : IsUnit r) (hzw : z * w = 1)
+    (hr : r ^ 2 = 1 + z ^ 2) : ellOf r z ^ 2 * (1 + w ^ 2) = 1 := by
+  have e := Ring.mul_inverse_cancel r hu
   unfold ellOf
-  rw [div_pow, hr]
-  field_simp
-  ring
+  linear_combination (r * Ring.inverse r + 1) * e - Ring.inverse r ^ 2 * hr +
+    Ring.inverse r ^ 2 * (z * w + 1) * hzw
 
 /-- **The amplitude is the exchange component of the unit tangent
     (sorry-free).**  `ℓ(z)` is the second (exchange) coordinate of the
     unit-normalized channel direction `(1, z)/r`. -/
 theorem ellOf_eq_exchange_unit_component (r z : K) :
-    ellOf r z = z * r⁻¹ := by
-  unfold ellOf; rw [div_eq_mul_inv]
+    ellOf r z = z * ellDirectOf r := rfl
 
 end QOU.MassTheory.ReebLinkingCWF

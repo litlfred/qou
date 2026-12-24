@@ -154,10 +154,14 @@ def color_tube_discriminant_roots():
     t4 = [-4 * x for x in _polymul(a, _polypow(c, 3))]
     t5 = [-27 * x for x in _polymul(_polypow(a, 2), _polypow(d, 2))]
     delta = reduce(_polyadd, [t1, t2, t3, t4, t5])
-    # mpmath polyroots wants highest-degree first
-    coeffs = list(reversed(delta))
-    roots = mp.polyroots(coeffs, maxsteps=200, extraprec=200)
-    return roots
+    # Δ has integer coefficients (CUBIC_A..D are integer), so its roots are
+    # algebraic numbers: exact CRootOf cuts with rational isolating rectangles
+    # (exact_algebraic, bean qou-y3xi; was mp.polyroots). Highest degree first.
+    from exact_algebraic import all_roots_mp
+    coeffs = [int(c) for c in reversed(delta)]
+    assert all(mp.mpf(c) == d for c, d in zip(coeffs, reversed(delta)))
+    # deterministic order: by real part, then imaginary part
+    return sorted(all_roots_mp(coeffs), key=lambda z: (mp.re(z), mp.im(z)))
 
 
 # ── (2) Canonical DERIVED hyperbolic shapes (Thurston/Neumann-Zagier) ─
@@ -177,8 +181,8 @@ def figure8_shapes():
 def borromean_volume_canonical():
     """CANONICAL Vol(ℬ_3) = 8·G (Catalan's constant) = 7.32772..., the
     production substrate constant (derive_m_baryon_volume_form.py,
-    borromean-bloch-group-element.md: r_2[ℬ_3] = 8·Λ(π/3) = 8G via the
-    8·[e^{iπ/3}] Bloch class; the regular ideal octahedron has volume 4G,
+    borromean-bloch-group-element.md: r_2[ℬ_3] = 8·D(i) = 16·Λ(π/4) = 8G via the
+    8·[i] Bloch class; the regular ideal octahedron has volume 4G,
     and ℬ_3 = 2 regular ideal octahedra → 8G). Returned as the closed
     constant 8·G — the Bloch-Wigner regulator value of the COMPLEX shape
     class, NOT recomputed from a (guessed) tetrahedral subdivision.

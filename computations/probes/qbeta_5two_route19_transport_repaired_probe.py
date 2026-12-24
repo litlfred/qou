@@ -56,11 +56,17 @@ it is **not written**.
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import (acos, exp, fabs, im, log, mp, mpc, mpf, nint, nstr, pi, polylog,
-                    polyroots, re)
+from mpmath import (acos, exp, fabs, im, log, mp, mpc, mpf, nint, nstr, pi, polylog, re)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -68,6 +74,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 def phi_branch_point():
@@ -77,14 +84,13 @@ def phi_branch_point():
     point, so the root separation near it grows like sqrt|delta phi|. A phi_0
     given to 25 digits leaves the two roots ~1e-12 apart, not ~1e-25 -- which is
     exactly what G4 measures, and why the constant is computed here."""
-    u0 = [re(r) for r in polyroots([1, -6, 7, 6, -31], maxsteps=400, extraprec=400)
+    u0 = [re(r) for r in certified_poly_roots([1, -6, 7, 6, -31])
           if fabs(im(r)) < mpf(10) ** -30 and mpf(-2) < re(r) < mpf(2)][0]
     return acos(u0 / 2)
 
 
 def roots_x(x):
-    return list(polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                          maxsteps=500, extraprec=1000))
+    return list(certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x]))
 
 
 def sum_log_cont(phis, f):
@@ -223,7 +229,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:86]}")
     print(f"\nwitness -> {dest}")

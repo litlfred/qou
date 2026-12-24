@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:chiral-quark-b3-slots-and-jarlskog-cp",
+  "kind": "theorem",
+  "title": "Non-commuting three-strand chiral quark half-slots on $V_{(2,1)}$, odd-winding commutator positivity breaking the shared-word determinant-square lock, orthogonal Jarlskog vanishing, and Bring $R[\\zeta_5]$ plaquette holonomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chiral-quark-b3-slots-and-jarlskog-cp"
+  ],
+  "cites": [
+    "references/garside1969",
+    "references/cabibbo1963",
+    "references/kobayashi-maskawa1973",
+    "references/jarlskog1985",
+    "references/bring1786"
+  ],
+  "tags": [
+    "eightfold-way",
+    "ckm-matrix",
+    "jarlskog-invariant",
+    "cp-violation",
+    "brings-surface",
+    "garside"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.bring_zeta5_ring_and_357_plaquette_nonzero_jarlskog",
+  "text": "chiral-quark-b3-slots-and-jarlskog-cp.md",
+  "provenance": "authored"
+}

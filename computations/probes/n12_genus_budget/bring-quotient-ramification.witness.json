@@ -1,0 +1,226 @@
+{
+ "n_subgroups": 156,
+ "special_points_by_stabiliser_order": {
+  "5": 24,
+  "4": 30,
+  "2": 60
+ },
+ "quotients": [
+  {
+   "order": 4,
+   "genus": 0,
+   "ram_total": 14,
+   "profile": {
+    "1": 14
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 5,
+   "genus": 0,
+   "ram_total": 16,
+   "profile": {
+    "4": 4
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 6,
+   "genus": 0,
+   "ram_total": 18,
+   "profile": {
+    "1": 18
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 8,
+   "genus": 0,
+   "ram_total": 22,
+   "profile": {
+    "1": 16,
+    "3": 2
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 10,
+   "genus": 0,
+   "ram_total": 26,
+   "profile": {
+    "1": 10,
+    "4": 4
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 12,
+   "genus": 0,
+   "ram_total": 30,
+   "profile": {
+    "1": 30
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 20,
+   "genus": 0,
+   "ram_total": 46,
+   "profile": {
+    "3": 10,
+    "4": 4
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 24,
+   "genus": 0,
+   "ram_total": 54,
+   "profile": {
+    "1": 36,
+    "3": 6
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 60,
+   "genus": 0,
+   "ram_total": 126,
+   "profile": {
+    "1": 30,
+    "4": 24
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 120,
+   "genus": 0,
+   "ram_total": 246,
+   "profile": {
+    "1": 60,
+    "3": 30,
+    "4": 24
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 2,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "1": 6
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 4,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "1": 6
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 4,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "3": 2
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 6,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "1": 6
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 12,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "1": 6
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 2,
+   "genus": 2,
+   "ram_total": 2,
+   "profile": {
+    "1": 2
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 3,
+   "genus": 2,
+   "ram_total": 0,
+   "profile": {},
+   "singleton_coeffs": []
+  },
+  {
+   "order": 1,
+   "genus": 4,
+   "ram_total": 0,
+   "profile": {},
+   "singleton_coeffs": []
+  }
+ ],
+ "genus1": [
+  {
+   "order": 2,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "1": 6
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 4,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "1": 6
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 4,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "3": 2
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 6,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "1": 6
+   },
+   "singleton_coeffs": []
+  },
+  {
+   "order": 12,
+   "genus": 1,
+   "ram_total": 6,
+   "profile": {
+    "1": 6
+   },
+   "singleton_coeffs": []
+  }
+ ],
+ "profile_123_found": false,
+ "prediction_confirmed": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact character theory of S5 on the Bring curve; reads no q0"
+}

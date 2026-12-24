@@ -33,6 +33,16 @@ msgstr "Generación por madejas y correspondencia de partículas"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
+msgid "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence"
+msgstr "Diccionario de partículas mediante nudos primos y correspondencia de Schur–Weyl"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder"
+msgstr "Portadores electrodébiles, compuestos bariónicos ligeros y la escalera de trenzas leptónicas"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
 msgid "Borromean Baryons and Reidemeister Invariance"
 msgstr "Bariones borromeos e invariancia de Reidemeister"
 
@@ -48,18 +58,28 @@ msgstr "Paralelismo estructural leptón–mesón"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
-msgstr "El sector electrodébil y de Higgs como triplete de enlaces tóricos de torsión par"
+msgid "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content"
+msgstr "Involución de espín, enlaces tóricos que conmutan a distancia y contenido electrodébil de Hoefsmit"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Confined particles and shells"
-msgstr "Partículas confinadas y capas"
+msgid "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents"
+msgstr "Asignación electrodébil de carga y espín, obstrucciones de ranura e idempotentes del vacío"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Atom and isotope knots"
-msgstr "Nudos de átomos e isótopos"
+msgid "Confined Particles, Collision Gaps, and Dirichlet Separation"
+msgstr "Partículas confinadas, brechas de colisión y separación de Dirichlet"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals"
+msgstr "La categoría de confinamiento, átomos vestidos por capas y $q$-normales de pares de fotones"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Atom and isotope words"
+msgstr "Palabras de átomos e isótopos"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
@@ -70,3 +90,25 @@ msgstr "Capas mágicas y el acoplamiento $\\\\kappa$"
 msgctxt "title"
 msgid "Categorical neutron and meson"
 msgstr "Neutrón y mesón categóricos"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Задачи: Hecke elements and normal form of the proton and neutron"
+msgstr "Задачи: elementos de Hecke y forma normal del protón y del neutrón"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Notes et remarques: quarks, hadrons and binding knots"
+msgstr "Notes et remarques: quarks, hadrones y nudos de ligadura"
+
+#~ msgctxt "title"
+#~ msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
+#~ msgstr "El sector electrodébil y de Higgs como triplete de enlaces tóricos de torsión par"
+
+#~ msgctxt "title"
+#~ msgid "Confined particles and shells"
+#~ msgstr "Partículas confinadas y capas"
+
+#~ msgctxt "title"
+#~ msgid "Atom and isotope knots"
+#~ msgstr "Nudos de átomos e isótopos"

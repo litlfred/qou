@@ -4,8 +4,8 @@ export default definition({
   label: "def:collatz-contact-boundary",
   title: "Orbit $[2]_q$-contact average and heuristic contact locus",
   lean: {
-    ref: "qou:QOU.BringsSurface.collatz_contact_boundary",
-    validation: "not_checked",
+    ref: "qou:QOU.Core.collatz_contact_boundary",
+    validation: "leanok",
   },
   uses: [
     "conj:q-collatz",

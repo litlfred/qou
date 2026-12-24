@@ -1,29 +1,26 @@
-import HeckeTemperleyLieb.HeckeCarrierInstancesAndFormalDischarge
+import HeckeTemperleyLieb.HeckeLimEquivTower
 import HeckeTemperleyLieb.HeckeTowerWitness
 import QOU.MassTheory.HeckeSectorRep
 
 /-!
-# The three infinite-strand σ-form Hecke presentations are one algebra
+# The infinite-strand σ-form Hecke presentations are one algebra
 
-The corpus presents the infinite-strand Hecke algebra `H_∞` three times, each as a `RingQuot`
-of `FreeAlgebra R ℕ` with the braid and far-commutation relations:
+The infinite-strand Hecke algebra `H_∞` is the colimit `HeckeLim R q qi` of the canonical
+presentation C (`QOU.SchurWeyl.Hecke R q qi n` along the inclusions), and the corpus also
+presents it by generators and relations, as a `RingQuot` of `FreeAlgebra R ℕ`:
 
 | model | file | quadratic relation |
 |---|---|---|
-| `HeckeInf R q qi` (I) | `HeckeTemperleyLieb/HeckeCarrierInstancesAndFormalDischarge.lean` | `σ² = (q − qi)·σ + q·qi` |
 | `HeckeTower R h` (W) | `HeckeTemperleyLieb/HeckeTowerWitness.lean` | `σ² = h·σ + 1` |
 | `HeckeSectorRep.Hecke q qi` (S) | `QOU/MassTheory/HeckeSectorRep.lean` | `σ² = (q − qi)·σ + 1` |
 
-This file proves that they are the same `R`-algebra, generator for generator (`σ_i ↦ σ_i`):
-
+* `HeckeLimEquivTower.heckeLimEquivTower : HeckeLim R q qi ≃ₐ[R] HeckeTower R (q − qi)` when
+  `q·qi = 1` (C's colimit is W).
 * `sectorEquivTower : HeckeSectorRep.Hecke q qi ≃ₐ[R] HeckeTower R (q − qi)`, with no hypothesis.
-* `heckeInfEquivTower : HeckeInf R q qi ≃ₐ[R] HeckeTower R (q − qi)` when `q·qi = 1`.
-* `heckeInfEquivSector : HeckeInf R q qi ≃ₐ[R] HeckeSectorRep.Hecke q qi` when `q·qi = 1`.
+* `toTower`: the finite two-parameter algebra into W, `σ_i ↦ σ_i`, at `q·qi = 1`.
 
-With `HeckeCarrierInstancesAndFormalDischarge.heckeToInf` (finite `SchurWeyl.Hecke R q qi n` into
-`HeckeInf`) and `HeckeModelsBridge.toInfinite` (finite into `S`), every ℕ-indexed σ-form
-presentation now has an explicit map from the finite two-parameter algebra `SchurWeyl.Hecke`:
-`toTower` below is the one into `W`.
+A third copy, the two-parameter `HeckeInf R q qi` (I) with its equivalences to W and S, is in the
+Recycle Bin (owner card 2026-12-15 14:48Z, bean `qou-img9` plan step 5).
 
 Everything is over an arbitrary `CommRing R`; the only hypothesis is the named `q·qi = 1`.
 No axiom, no `sorry`.
@@ -31,7 +28,6 @@ No axiom, no `sorry`.
 
 namespace QOU.Hecke.InfinitePresentationsEquiv
 
-open HeckeTemperleyLieb.HeckeCarrierInstancesAndFormalDischarge
 open QOU.MathlibExt.HeckeTowerWitness
 
 variable {R : Type*} [CommRing R]
@@ -105,12 +101,6 @@ theorem sector_hom_ext {A : Type*} [Ring A] [Algebra R A] {q qi : R}
     {f g : Hecke q qi →ₐ[R] A} (w : ∀ i, f (gen q qi i) = g (gen q qi i)) : f = g :=
   RingQuot.ringQuot_ext' R f g (FreeAlgebra.hom_ext (funext fun m => w m))
 
-theorem heckeInf_hom_ext {A : Type*} [Ring A] [Algebra R A] {q qi : R}
-    {f g : HeckeInf R q qi →ₐ[R] A} (w : ∀ i, f (HeckeInf.σ R q qi i) = g (HeckeInf.σ R q qi i)) :
-    f = g :=
-  RingQuot.ringQuot_ext' (s := HeckeInfRel R q qi) R f g
-    (FreeAlgebra.hom_ext (funext fun m => w m))
-
 /-! ## Relations of the sector generators, in the shape the other two lifts ask for -/
 
 open QOU.MassTheory.HeckeSectorRep in
@@ -147,53 +137,16 @@ theorem sectorEquivTower_gen (q qi : R) (i : ℕ) :
     sectorEquivTower q qi (gen q qi i) = twGen (q - qi) i := by
   simp [sectorEquivTower]
 
-/-! ## I ≃ W and I ≃ S, at `q·qi = 1` -/
-
-theorem twGen_quad_of (q qi : R) (hqq : q * qi = 1) (i : ℕ) :
-    twGen (q - qi) i * twGen (q - qi) i = (q - qi) • twGen (q - qi) i + (q * qi) • 1 := by
-  rw [hqq, one_smul]; exact twGen_quad _ i
-
-theorem sigma_quad_of (q qi : R) (hqq : q * qi = 1) (i : ℕ) :
-    HeckeInf.σ R q qi i * HeckeInf.σ R q qi i = (q - qi) • HeckeInf.σ R q qi i + 1 := by
-  rw [HeckeInf.sigma_quadratic, hqq, one_smul]
-
-/-- **The infinite two-parameter algebra is the tower at `h = q − qi`** when `q·qi = 1`,
-with `σ_i ↦ σ_i`. -/
-noncomputable def heckeInfEquivTower (q qi : R) (hqq : q * qi = 1) :
-    HeckeInf R q qi ≃ₐ[R] HeckeTower R (q - qi) :=
-  AlgEquiv.ofAlgHom
-    (HeckeInf.lift R q qi (twGen (q - qi)) (twGen_quad_of q qi hqq)
-      (fun i => (twGen_braid _ i).symm)
-      (fun i j hij => (twGen_far _ j i hij).symm))
-    (towerLift (q - qi) (HeckeInf.σ R q qi) (sigma_quad_of q qi hqq)
-      (fun m => (HeckeInf.sigma_braid R q qi m).symm)
-      (fun m k hk => (HeckeInf.sigma_far R q qi k m hk).symm))
-    (tower_hom_ext fun m => by simp)
-    (heckeInf_hom_ext fun i => by simp)
-
-@[simp]
-theorem heckeInfEquivTower_sigma (q qi : R) (hqq : q * qi = 1) (i : ℕ) :
-    heckeInfEquivTower q qi hqq (HeckeInf.σ R q qi i) = twGen (q - qi) i := by
-  simp [heckeInfEquivTower]
-
-/-- **The infinite two-parameter algebra is the sector algebra** when `q·qi = 1`. -/
-noncomputable def heckeInfEquivSector (q qi : R) (hqq : q * qi = 1) :
-    HeckeInf R q qi ≃ₐ[R] QOU.MassTheory.HeckeSectorRep.Hecke q qi :=
-  (heckeInfEquivTower q qi hqq).trans (sectorEquivTower q qi).symm
-
-@[simp]
-theorem heckeInfEquivSector_sigma (q qi : R) (hqq : q * qi = 1) (i : ℕ) :
-    heckeInfEquivSector q qi hqq (HeckeInf.σ R q qi i) =
-      QOU.MassTheory.HeckeSectorRep.gen q qi i := by
-  rw [heckeInfEquivSector, AlgEquiv.trans_apply, heckeInfEquivTower_sigma,
-    AlgEquiv.symm_apply_eq, sectorEquivTower_gen]
-
 /-! ## The finite two-parameter algebra maps into the tower -/
 
-/-- `SchurWeyl.Hecke R q qi n → HeckeTower R (q − qi)` at `q·qi = 1`, `σ_i ↦ σ_i`: the composite
-of `heckeToInf` with `heckeInfEquivTower`. -/
+/-- `SchurWeyl.Hecke R q qi n → HeckeTower R (q − qi)` at `q·qi = 1`, `σ_i ↦ σ_i`: level `n` of the
+colimit equivalence `HeckeLimEquivTower.heckeLimEquivTower`. -/
 noncomputable def toTower (q qi : R) (hqq : q * qi = 1) (n : ℕ) :
     QOU.SchurWeyl.Hecke R q qi n →ₐ[R] HeckeTower R (q - qi) :=
-  (heckeInfEquivTower q qi hqq).toAlgHom.comp (heckeToInf R q qi n)
+  QOU.SchurWeyl.HeckeLimEquivTower.levelToTower hqq n
+
+theorem toTower_σ (q qi : R) (hqq : q * qi = 1) (n : ℕ) (i : Fin n) :
+    toTower q qi hqq n (QOU.SchurWeyl.Hecke.σ R q qi n i) = twGen (q - qi) (i : ℕ) :=
+  QOU.SchurWeyl.HeckeLimEquivTower.levelToTower_σ hqq n i
 
 end QOU.Hecke.InfinitePresentationsEquiv

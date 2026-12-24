@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 import time
 from pathlib import Path
@@ -284,11 +285,11 @@ def main():
     me = frac_from_decimal(M_E_STR)
     E0 = me / (Q * (Q - 1))
     ctrl = controls()
-    print("controls:", json.dumps(ctrl, indent=1))
+    print("controls:", json.dumps(ctrl, indent=1, default=_mpf_strict_json_default))
     if not (ctrl["C1_tr1_and_trsigma"] and ctrl["C2_hecke_braid"] and ctrl["C3_pass"]
             and ctrl["C4_cyclic"] and ctrl["C5_delta_conjugation"]):
         print("CONTROL FAILURE: run void")
-        (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps({"controls": ctrl, "void": True}, indent=1))
+        (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps({"controls": ctrl, "void": True}, indent=1, default=_mpf_strict_json_default))
         return 1
     nuclides = [(1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He")]
     pfac, nfac = Q / TWO_Q, QI / TWO_Q
@@ -331,7 +332,9 @@ def main():
            "convention": "D, z = q^3/(q^2+1)", "prereg": "PREREGISTRATION.md (07d046c795)",
            "E0_MeV": to_dec(E0, 20), "controls": ctrl, "results": results,
            "elapsed_s": round(time.time() - t0, 1)}
-    (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps(wit, indent=1))
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(wit, script_path=__file__, engine=wit.get("engine") or "python")
+    (HERE / "nucleus-link-jones.witness.json").write_text(json.dumps(wit, indent=1, default=_mpf_strict_json_default))
     print("done", round(time.time() - t0, 1), "s")
     return 0
 

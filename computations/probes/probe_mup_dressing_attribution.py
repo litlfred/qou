@@ -50,18 +50,18 @@ import mpmath as mp
 import sympy as sp
 
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+set_compute_dps(80)
 
 HERE = Path(__file__).parent
 
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
-from codata_constants import M_E_MEV  # noqa: E402
+from codata_constants import M_E_MEV, M_MU_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from knot_volumes import VOL_4_1_MPF  # noqa: E402
 from m_p_substrate_identity_50dps import F_Bor  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-M_P = mp.mpf("938.27208816")
-M_MU = mp.mpf("105.6583755")
+M_P = +M_P_MEV_VALIDATION
+M_MU = +M_MU_MEV_VALIDATION
 ORD17_WITNESS = HERE.parent / "qbeta" / "qbeta-bar-split-ord17.witness.json"
 
 
@@ -95,11 +95,11 @@ def main() -> int:
     # proton-data + fitted tower.
     q0_mu = _q_muon_explicit()                         # muon pin, explicit
     m_e = mp.mpf(M_E_MEV)
-    q0_p = mp.findroot(lambda q: m_p_pure(q, m_e) - M_P, q0_mu)  # proton pin
+    q0_p = mp.findroot(lambda q: m_p_pure(q, m_e) - M_P, q0_mu)  # measured-inverse: proton pin to CODATA m_p
 
     # --- 1. the F-pin: F_Bor(q) = (m_p + 12 m_e) / (2 m_mu) ---
     target_F = (M_P + 12 * m_e) / (2 * M_MU)
-    q0_F = mp.findroot(lambda q: F_Bor(q) - target_F, q0_mu)
+    q0_F = mp.findroot(lambda q: F_Bor(q) - target_F, q0_mu)  # measured-inverse: CODATA m_p, m_e, m_mu
 
     ppb = lambda a, b: (a / b - 1) * mp.mpf(10) ** 9
     d_mu_ppb = ppb(q0_F, q0_mu)
@@ -143,7 +143,9 @@ def main() -> int:
     # --- 5. Kashaev-subleading naturality ---
     # (3/2)·log N·(2π/N) / Vol(4_1) = |delta*|  → solve for N
     target = abs(delta_star) * VOL_4_1_MPF / (2 * mp.pi) / mp.mpf("1.5")
-    N_k = mp.findroot(lambda N: mp.log(N) / N - target, mp.mpf(10) ** 8)
+    # log N / N = t has the closed form N = -W_{-1}(-t)/t (Lambert W, lower branch:
+    # the large root, N > e), so no root search
+    N_k = -mp.lambertw(-target, -1).real / target
     scales = {"1/hbar_q^2": 1 / hbar2, "1/u~": 1 / ut,
               "1/u~^2": 1 / ut**2, "1/hbar_q^4": 1 / hbar2**2}
 

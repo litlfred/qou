@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Nuclear.BohrWheelerSpheroidShapeFactors
 
 /-!
 # Quadrupole-deformed shell well: what is proved, what is cited, what is assumed
@@ -13,8 +14,10 @@ Everything is over a generic linearly ordered field `F`; no `ℝ`, no measured v
 
 Bohr and Wheeler give the energy of a small quadrupole distortion `α` of a charged drop as
 `(2/5)·E_s·α² − (1/5)·E_C·α²`, with `E_s`, `E_C` the spherical surface and Coulomb energies.
-The formula is cited; the algebra is proved: the drop resists deformation exactly when
-`E_C < 2·E_s` (`bwDeformationEnergy_pos_iff`). The corpus has **no derived** `E_s`, `E_C`
+The formula was cited; it is now derived from the second-order surface and Coulomb shape
+factors of `QOU.Nuclear.BohrWheelerSpheroidShapeFactors` (`bwDeformationEnergy_from_shape_factors`,
+the Coulomb half conditional on the cited layer decomposition there), and the drop resists
+deformation exactly when `E_C < 2·E_s` (`bwDeformationEnergy_pos_iff`). The corpus has **no derived** `E_s`, `E_C`
 (`bw-mass-decomposition-dictionary`: the A^{-1/3} law is an import), so §3 takes the stiffness
 as a premise, not as these coefficients.
 
@@ -68,6 +71,21 @@ theorem bwDeformationEnergy_pos_iff (Es Ec α : F) (hα : α ≠ 0) :
   · intro h
     have : 0 < 2 * Es - Ec := by linarith
     positivity
+
+/-- **The cited formula is derived.** `bwDeformationEnergy` at `α = 2b` is exactly the
+deformation energy assembled from the shape factors proved in
+`QOU.Nuclear.BohrWheelerSpheroidShapeFactors` (`5 B_s = 5 + 8b²`, `5 B_C = 5 − 4b²`;
+`BohrWheelerSpheroid.deformation_energy_b2`). -/
+theorem bwDeformationEnergy_from_shape_factors (Es Ec b : F) :
+    5 * bwDeformationEnergy Es Ec (2 * b)
+      = (Es * (5 + 8 * b ^ 2) + Ec * (5 - 4 * b ^ 2)) - 5 * (Es + Ec) := by
+  unfold bwDeformationEnergy; ring
+
+/-- The same energy as the ring-level stiffness law: `5 E(2b) = 4 (2E_s − E_C) b²`. -/
+theorem bwDeformationEnergy_two_mul (Es Ec b : F) :
+    5 * bwDeformationEnergy Es Ec (2 * b) = 4 * (2 * Es - Ec) * b ^ 2 := by
+  rw [bwDeformationEnergy_from_shape_factors,
+    QOU.Nuclear.BohrWheelerSpheroid.deformation_energy_b2]
 
 /-! ### §2 Axial splitting -/
 

@@ -135,23 +135,23 @@ This is where the deletion condition is spent: a `J`-word that is not ambient-re
 two-letter deletion, and the result is again a `J`-word, so a minimal-length `J`-word is reduced. -/
 theorem exists_reducedWord_of_mem_parabolic {J : Set B} {v : W} (hv : v ∈ parabolic cs J) :
     ∃ p : List B, (∀ l ∈ p, l ∈ J) ∧ cs.IsReduced p ∧ π p = v := by
-  classical
-  have hne : ∃ n, ∃ p : List B, (∀ l ∈ p, l ∈ J) ∧ π p = v ∧ p.length = n := by
-    obtain ⟨p, hp, hpv⟩ := exists_word_of_mem_parabolic cs hv
-    exact ⟨p.length, p, hp, hpv, rfl⟩
-  set n := Nat.find hne with hn
-  obtain ⟨p, hp, hpv, hplen⟩ := Nat.find_spec hne
-  refine ⟨p, hp, ?_, hpv⟩
-  by_contra hnr
-  obtain ⟨a, b, hab, hb, heq⟩ := exists_deletion cs p hnr
-  set p' := (p.eraseIdx b).eraseIdx a with hp'
-  have hsub : p' <+ p := ((p.eraseIdx b).eraseIdx_sublist a).trans (p.eraseIdx_sublist b)
-  have hlb : (p.eraseIdx b).length = p.length - 1 := List.length_eraseIdx_of_lt hb
-  have ha2 : a < (p.eraseIdx b).length := by omega
-  have hla : p'.length = (p.eraseIdx b).length - 1 := List.length_eraseIdx_of_lt ha2
-  have hlt : p'.length < n := by omega
-  exact absurd (Nat.find_min' hne
-    ⟨p', fun l hl => hp l (hsub.mem hl), by rw [← heq]; exact hpv, rfl⟩) (by omega)
+  obtain ⟨p₀, hp₀, hp₀v⟩ := exists_word_of_mem_parabolic cs hv
+  suffices H : ∀ n : ℕ, ∀ p : List B, p.length = n → (∀ l ∈ p, l ∈ J) → π p = v →
+      ∃ q : List B, (∀ l ∈ q, l ∈ J) ∧ cs.IsReduced q ∧ π q = v from
+    H p₀.length p₀ rfl hp₀ hp₀v
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro p hplen hp hpv
+  by_cases hnr : cs.IsReduced p
+  · exact ⟨p, hp, hnr, hpv⟩
+  · obtain ⟨a, b, hab, hb, heq⟩ := exists_deletion cs p hnr
+    set p' := (p.eraseIdx b).eraseIdx a
+    have hsub : p' <+ p := ((p.eraseIdx b).eraseIdx_sublist a).trans (p.eraseIdx_sublist b)
+    have hlb : (p.eraseIdx b).length = p.length - 1 := List.length_eraseIdx_of_lt hb
+    have ha2 : a < (p.eraseIdx b).length := by omega
+    have hla : p'.length = (p.eraseIdx b).length - 1 := List.length_eraseIdx_of_lt ha2
+    exact ih p'.length (by omega) p' rfl (fun l hl => hp l (hsub.mem hl)) (heq.symm.trans hpv)
 
 /-! ## From two spellings to the order of `s i · s j` -/
 

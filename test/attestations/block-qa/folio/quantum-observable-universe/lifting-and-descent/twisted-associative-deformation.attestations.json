@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/twisted-associative-deformation",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/twisted-associative-deformation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T00:44:54.000Z",
+        "reviewed_sha": "39d47e390ed39e7422fa6c75e6b9e535a63abb81",
+        "field_hash": {
+          "md": "0da3aa5715fc",
+          "ts": "85413562b5d2"
+        },
+        "result": "pass",
+        "evidence": "Matches SheafDeformation, SheafDeformation.Iso, TwistedData, TwistedDeformation, TwistedGaugeEquiv and TwistedData.Rel clause by clause, including the order of factors; inhabited by SheafDeformation.series."
+      }
+    ]
+  }
+}

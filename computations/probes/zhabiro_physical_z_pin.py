@@ -16,7 +16,7 @@ witnesses (no Hecke recompute):
 
   physical z_i = |V̂_i^full| = the additive Wedderburn traced volume per
   generator (`def:algebraic-quantum-volume`), the argument of the dilog in
-  `conj:mass-endomorphism-tower`.
+  `ident:mass-endomorphism-tower`.
 
 Sources (exact, 50 dps):
   - q₀                         terms-2-3-atom-per-gen-mpfr-50dps.witness.json
@@ -26,7 +26,7 @@ Two evaluators are compared at each physical z_i:
   - Φ_q(z)   = ∏_{k≥1} (1 − q^{−k} z)^{−1}          (compact-q-dilog — SUPERSEDED
                `brane-legacy` tower mode; the −737 MeV isospin pathology)
   - −Li₂^q(−z) = Σ_{n≥1} (−1)^{n+1} z^n /(n·[n]_q)   (symmetric — the
-               PRODUCTION `li2q` tower mode in conj:mass-endomorphism-tower)
+               PRODUCTION `li2q` tower mode in ident:mass-endomorphism-tower)
   with [n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹).
 
 Verdict
@@ -42,6 +42,13 @@ across all six probed families (docs/audits/2026-06-17-refuted-ansatz-lemmas.md)
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -206,7 +213,7 @@ def main() -> None:
         ),
     }
     print()
-    print("cross_checks:", json.dumps(cross, indent=2))
+    print("cross_checks:", json.dumps(cross, indent=2, default=_mpf_strict_json_default))
 
     # Assertions (bean qou-srvu). This witness had NO `assertions` key while
     # setting `allPassed`, so every consumer that reads `assertions` saw an
@@ -265,7 +272,7 @@ def main() -> None:
         "computation": "zhabiro-physical-z-pin",
         "scriptFile": self_path.name,
         "scriptHash": script_hash,
-        "contentBlock": "conj:mass-endomorphism-tower",
+        "contentBlock": "ident:mass-endomorphism-tower",
         "description": (
             "Pins the physical brane-tower variable z = |V̂_i^full| (additive "
             "Wedderburn traced volume per generator) from production witnesses "
@@ -310,7 +317,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nwrote {out}")
 
 

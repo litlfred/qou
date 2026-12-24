@@ -12,10 +12,25 @@
   ],
   "label": "sec:yang-mills-framing-intro",
   "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
+    "papers/quantum-observable-universe/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
+  ],
   "cites": [
     "references/jaffe2006",
     "references/leitner2026"
   ],
+  "tags": [
+    "yang-mills",
+    "mass-gap",
+    "quantum-pressure",
+    "rung-3a"
+  ],
   "text": "yang-mills-framing-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

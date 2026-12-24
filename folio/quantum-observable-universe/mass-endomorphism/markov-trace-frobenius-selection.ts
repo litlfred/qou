@@ -7,6 +7,9 @@ export default proposition({
   uses: [
     "lem:feynman-eigenbasis-decomposition",
     "prop:convention-d-kills-antisymmetriser",
+    "prop:markov-trace-hecke-functional",
+    "prop:y-lambda-closed-form-wenzl-bridge",
+    "thm:hecke-radical-is-tl-kernel",
   ],
   defines: [],
   tags: [
@@ -61,5 +64,6 @@ export default proposition({
       date: "2026-05-29",
       body: "The degenerate Schur–Weyl candidate τ_SW was purged per owner decision A' (PR #1422). An earlier 2026-05-11 escalation framed the from-scratch result as a τ_M / τ_SW conflation; it is read instead as a different braid's τ_M.",
     },
+    { kind: "note", date: "2026-12-23", body: "The three framing facts are proved in Lean in their own blocks, which the text now links: markov_trace_hecke_functional_whole and markov_unique (existence, uniqueness), the weight formula of prop:y-lambda-closed-form-wenzl-bridge, and hecke_radical_is_tl_kernel." },
   ],
 });

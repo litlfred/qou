@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/colour-braid-commuting-singlet",
+    "path": "folio/quantum-observable-universe/braids-and-knots/colour-braid-commuting-singlet"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9c8e2a699743",
+          "ts": "ee43a7bca5f1",
+          "lean": "957a9f396854",
+          "lean_statement": "1953a90ec546"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:51:48.938Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.Braiding.ColourRelabel.braid_commuting_fixes_singlet (lean/BraidKnotOctonion/ColourRelabel.lean:65): Field K, q!=0, q^2+1!=0, K-linear Phi on T3 K commuting with R12 q and R23 q (Jimbo braiding, JimboGl3Singlet.lean:47-54) => Phi(eps q) = Phi(eps q)(0,1,2) * eps q, exactly the main claim; the 'in particular' q^2=1 is swap_braid_commuting_imp (same file :97) via swap01_eps_proportional. Sorry-free; cone R12_eps/R23_eps/singlet_unique are concrete fin_cases computations. Narrative proof explains the mechanism (both braidings act by -q^-1; joint eigenspace is the singlet line).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "a6a485eca6bb",
+          "ts": "37c6696e8cf9",
+          "lean": "d4f985fd9ed5",
+          "lean_statement": "5aa90bcc0fba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:commring-wording-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_tree": "d4daecbe33c67f4ebed93869ccdc37510b05b922",
+        "evidence": "braid_commuting_fixes_singlet: [CommRing K], IsUnit q, IsUnit (q^2+1), Phi K-linear commuting with R12 and R23, conclusion Phi(eps) = Phi(eps)(0,1,2) * eps. swap_braid_commuting_imp gives the last claim, q^2 = 1, under the same hypotheses. The narrative step 'the common -q^{-1} tensors are the multiples of eps' is singlet_unique, proved for units q and q^2+1.",
+        "notes": "Re-review after 'field' became 'commutative ring' and 'nonzero' became 'unit'. Same agent that made the wording change, so not an independent review. Lean compiled with no error on 2026-12-23."
+      }
+    ]
+  }
+}

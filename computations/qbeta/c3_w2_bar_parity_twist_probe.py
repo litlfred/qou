@@ -54,6 +54,13 @@ against a reconstructed `f_+/f_-` is deliberately NOT reported as evidence.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import subprocess
@@ -68,8 +75,12 @@ N = 30
 
 
 def main() -> None:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     t0 = time.perf_counter()
-    mp.mp.dps = DPS
     q = mp.mpf(Q_STR)
     res: dict = {}
     checks: list = []
@@ -239,7 +250,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"  witness -> {out.name}   ({witness['durationMs']} ms)")
     raise SystemExit(0 if passed else 1)
 

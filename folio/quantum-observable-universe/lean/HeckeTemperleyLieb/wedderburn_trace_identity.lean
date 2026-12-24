@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Ring.Basic
 import HeckeTemperleyLieb.QIntegerCanonical
 
 /-!
@@ -19,7 +19,7 @@ infrastructure". The genuine identities the corpus needs are:
 
 * **Markov-trace normalization** (the restated `prop:wedderburn-trace-identity`):
   `Σ_λ d_λ · y_λ(q) = 1` — `QOU.BraidsAndKnots.plancherel_via_recipe`
-  (`mass-theory/y-lambda-recipe-from-partition.lean`). `d_λ = f^λ` is the *ordinary* SYT dimension;
+  (`mass-archimedean-realisation/y-lambda-recipe-from-partition.lean`). `d_λ = f^λ` is the *ordinary* SYT dimension;
   `y_λ` the Markov weight.
 * **Vector-space count** (q-independent): `Σ_λ d_λ² = n! = dim H_n` — `RegularRepBlockTrace.sumSq_dim_eq`.
 * **Poincaré / major index** (the genuine `q`-identity for `[n]_q!`):
@@ -49,12 +49,12 @@ open scoped BigOperators
 -- had. They are related by `qIntBal_eq_twist` — `[k]^bal_q = q^-(k-1)·[k]^geo_{q²}` —
 -- so a geometric site is CORRECT when its variable means q²; that is why the
 -- fix is to name the convention, never to convert one to the other.
-abbrev qIntGeo {R : Type*} [Field R] (q : R) (k : ℕ) : R :=
+abbrev qIntGeo {R : Type*} [CommRing R] (q : R) (k : ℕ) : R :=
   QOU.QInteger.qIntGeo q k
 
 /-- The `q`-factorial `[n]_q! = [1]_q · [2]_q · … · [n]_q` — the Hecke-level scale (computed
     directly as this product, **not** as `Σ_λ dim_q²`, which is a different `q`-polynomial). -/
-def qFactorial {R : Type*} [Field R] (q : R) (n : ℕ) : R :=
+def qFactorial {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
   ∏ k ∈ Finset.range n, qIntGeo q (k + 1)
 
 end QOU.BraidKnot

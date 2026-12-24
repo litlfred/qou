@@ -102,7 +102,7 @@
       "Q_pow_r_at_q0": "1.72025175121384485372937276144",
       "r_C_at_q0": "2.59951553640017695890186155174",
       "corpus_N_eff_at_q0": "2.59951553640017695890186155174",
-      "abs_difference": "1.0691e-50",
+      "abs_difference": "9.7994e-60",
       "nearest_integer": 3,
       "distance_to_nearest_integer": "0.4004844635998230411",
       "pass": true

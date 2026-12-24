@@ -51,7 +51,6 @@ Archimedean field arithmetic (division on `ℝ`), so `ℝ` per §7c.
 -- Ref: [leitner2026] docs/audits/2026-08-01-bring-embedding-magnitude.md
 -/
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta.SLeakMagnitudeTaylorRatio
@@ -68,7 +67,7 @@ theorem cofactor_is_normalized_deviation
     (hL : L ≠ 0) (hqp : qp - qstar ≠ 0) :
     S qp / (L * (qp - qstar)) = g qp := by
   rw [hS qp]
-  field_simp
+  exact mul_div_cancel_left₀ (g qp) (mul_ne_zero hL hqp)
 
 /-- **Exact ratio factorization (slope cancels, cofactor exact).** For a function
 with the simple-zero factorization `S(q) = L·(q − q*)·g(q)` (`L ≠ 0`), and anchors
@@ -83,10 +82,9 @@ Route-A probe evaluates order-by-order in the Taylor truncation of `g`. -/
 theorem exact_ratio_factorization
     {S g : ℝ → ℝ} {L qstar qm qp : ℝ}
     (hS : ∀ q, S q = L * (q - qstar) * g q)
-    (hL : L ≠ 0) (hqm : qm - qstar ≠ 0) (hgm : g qm ≠ 0) :
+    (hL : L ≠ 0) (_hqm : qm - qstar ≠ 0) (_hgm : g qm ≠ 0) :
     S qp / S qm = (qp - qstar) / (qm - qstar) * (g qp / g qm) := by
-  rw [hS qp, hS qm]
-  field_simp
+  rw [hS qp, hS qm, mul_assoc L, mul_assoc L, mul_div_mul_left _ _ hL, div_mul_div_comm]
 
 /-- **The leading offset-ratio error is exactly the cofactor deviation.** The error
 of approximating the exact ratio `S(qp)/S(qm)` by the *leading* anchor-offset ratio
@@ -114,7 +112,7 @@ theorem linear_model_relative_error
     (hS : ∀ q, S q = L * (q - qstar) * g q)
     (hL : L ≠ 0) (hqp : qp - qstar ≠ 0) (hg1 : g qstar = 1) :
     (S qp - L * (qp - qstar)) / (L * (qp - qstar)) = g qp - g qstar := by
-  rw [hg1, hS qp]
-  field_simp
+  have hne : L * (qp - qstar) ≠ 0 := mul_ne_zero hL hqp
+  rw [hg1, hS qp, sub_div, mul_div_cancel_left₀ _ hne, div_self hne]
 
 end QOU.QBeta.SLeakMagnitudeTaylorRatio

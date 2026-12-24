@@ -10,6 +10,6 @@ m_{[3,2]} &= d_{S_3\times S_2} - d_{S_4}, & m_{[2^2,1]} &= d_{F_{20}} - d_{S_5},
 m_{[3,1^2]} &= d_{S_3} - d_{S_3\times S_2} - d_{S_4} + d_{S_5}. &&&&
 \end{aligned}
 $$
-*So the typed Laplace spectrum of $\mathcal{B}$ is determined by the untyped spectra of six sphere orbifolds and one torus orbifold $\mathcal{B}/A_4$. The 19 rows are pairwise distinct, so $S_5$ contains no Sunada pair (item 1 of [the isospectrality question](#conj:bring-isospectrality-question)).*
+*So the typed Laplace spectrum of $\mathcal{B}$ is determined by the untyped spectra of six sphere orbifolds and one torus orbifold $\mathcal{B}/A_4$. The 19 rows are pairwise distinct, so $S_5$ contains no Sunada pair (item 1 of [the isospectrality question](#rem:bring-isospectrality-question)).*
 4. *(One quotient suffices up to translation.) Every type has a vector fixed by $\langle(01)(23)\rangle$ and by $C_3$, so every harmonic of $\mathcal{B}$ is a sum of $S_5$-translates of lifts from the genus-2 quotient $\mathcal{B}/\langle(01)(23)\rangle$. No sphere or torus quotient has this property.*
 5. *(Cellular harmonics.) The harmonic $1$-cochains of the Bring map form $2\cdot[2,1^3]$, and its vertex functions form $[5] + [4,1] + [2,1^3] + [3,2] + 2\,[2^2,1] + [3,1^2]$.*

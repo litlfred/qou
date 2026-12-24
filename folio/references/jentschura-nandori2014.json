@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jentschura-nandori2014",
+  "type": "article-journal",
+  "title": "Attempts at a determination of the fine-structure constant from first principles: A brief historical overview",
+  "author": [
+    {
+      "family": "Jentschura",
+      "given": "U. D."
+    },
+    {
+      "family": "Nándori",
+      "given": "I."
+    }
+  ],
+  "container-title": "The European Physical Journal H",
+  "volume": "39",
+  "issue": "5",
+  "page": "591-613",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1140/epjh/e2014-50044-7",
+  "URL": "https://arxiv.org/abs/1411.4673",
+  "note": "Fields verified 2026-12-18 against arXiv:1411.4673v1 and the INSPIRE record. Survey of failed first-principles alpha determinations; cited as prior art and caution."
+}

@@ -22,6 +22,32 @@ n in range and each ℓ:
 Output: full-twist-root-of-unity-probe.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
@@ -115,12 +141,18 @@ def main() -> int:
                     inv_sum_dim += d
                     inv_sum_dim_sq += d * d
             # Ratio of |S_n|: invariant fraction of the regular rep.
-            ratio_Sn = (inv_sum_dim_sq / per_n["Sn_order_factorial"]
-                        if per_n["Sn_order_factorial"] else 0)
+            from decimal import Decimal, localcontext
+            with localcontext() as _ctx:
+                _ctx.prec = 30
+                ratio_Sn = (
+                    Decimal(inv_sum_dim_sq) / Decimal(per_n["Sn_order_factorial"])
+                    if per_n["Sn_order_factorial"] else Decimal(0)
+                )
+                ratio_Sn_str = str(+ratio_Sn)
             per_n["by_root_of_unity"][ell] = {
                 "invariant_sum_dim": inv_sum_dim,
                 "invariant_sum_dim_sq": inv_sum_dim_sq,
-                "ratio_in_Sn": ratio_Sn,
+                "ratio_in_Sn": ratio_Sn_str,
                 "invariant_blocks": inv_lambdas,
             }
             lam_summary = ", ".join(
@@ -129,7 +161,7 @@ def main() -> int:
             )
             if len(inv_lambdas) > 6:
                 lam_summary += ", ..."
-            print(f"  {ell:>4}{inv_sum_dim_sq:>14}{ratio_Sn:>14.4f}  "
+            print(f"  {ell:>4}{inv_sum_dim_sq:>14}{float(ratio_Sn):>14.4f}  "
                   f"{lam_summary}")
         findings[n] = per_n
 
@@ -171,7 +203,7 @@ def main() -> int:
     ])
     w.add_data("findings_by_n", findings)
     w.add_data("magic_n2_realising_ell", realising_ell)
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"\n  Witness: {out}")
     return 0
 

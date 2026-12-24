@@ -45,6 +45,7 @@ Run: python3 -u computations/probes/qbeta_5two_n3_cable_arbitration_probe.py \\
 from __future__ import annotations
 
 import itertools
+import json
 import sys
 import time
 from pathlib import Path
@@ -54,14 +55,14 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP, q_at, q_muon_at  # noqa: E402
 from qou_substrate.witness import q0_comparison  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 import qbeta_5two_colored_tower_barodd_qstar_probe as tower  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 BRAID_5_2 = [1, 1, 1, 2, -1, 2]     # B₃, writhe 4 (canonical, #3892)
 BRAID_4_1 = [1, -2, 1, -2]          # B₃, writhe 0
@@ -372,7 +373,12 @@ def main() -> int:
     # ---- [C] CERTIFIED N=3 categorical q*-test via the validated cable ----
     # zero-framed definitional J'_3(q) = fr(q)^w · cable_raw(q), fr = q^4
     # (calibrated exactly); bar-odd datum B(q) = [J'(q) − J'(1/q)]/2.
-    Q_STAR = mp.mpf("1.10997859303152")
+    _qstar_wit = json.loads(
+        (Path(__file__).resolve().parent.parent / "qbeta" / "qbeta-magnitude-taylor-qstar.witness.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    Q_STAR = mp.mpf(str(_qstar_wit["data"]["magnitude_taylor_qstar_readout"]["q_star"]))
     print("\n[C] CERTIFIED N=3 categorical q*-test (validated cable, w=4 framing):")
 
     def J3_def(word, k, w, q):
@@ -400,8 +406,8 @@ def main() -> int:
     # mu-vs-p comparison whose muon leg is a retired literal compares live proton
     # against yesterday's muon, which is the failure it exists to measure.
     # Exception E1 of the 2026-08-30 ruling: both pins are read here on purpose.
-    q_mu = q_muon_at(50)
-    q_pr = Q_MP
+    q_mu = q_muon_at(85)
+    q_pr = q_at(85)
     B_mu = mp.re((J3_def(BRAID_5_2, 3, 4, q_mu) - J3_def(BRAID_5_2, 3, 4, 1 / q_mu)) / 2)
     B_pr = mp.re((J3_def(BRAID_5_2, 3, 4, q_pr) - J3_def(BRAID_5_2, 3, 4, 1 / q_pr)) / 2)
     rel_slope = float(abs(B_mu - B_pr) / abs(B_mu) / (q_mu - q_pr))

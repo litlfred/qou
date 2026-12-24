@@ -2,7 +2,7 @@
 every $b$ with $L(b) \le 1$. Then no kernel element of $L$ separates $\varphi$ from
 $\psi$ --- for every $k$ with $L(k) = 0$ one has $\varphi(k) = \psi(k)$.*
 
-This is the contrapositive of the obstruction, and it is worth stating separately
+This is the contrapositive of [the obstruction](#prop:gram-degeneracy-blocks-connes), and it is worth stating separately
 because it converts a negative result into an instruction. Finiteness of the distance
 is not something one may hope for and then check; it is equivalent to the seminorm
 having no separating kernel. A construction that wants a finite distance must

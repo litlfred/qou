@@ -48,13 +48,17 @@
    "block_id": "equ-f12-22",
    "block_iri": "library/arxiv-1004.1435v1/blocks/equ-f12-22",
    "claim_id": "arxiv-1004.1435v1#equation:22",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/LatticeGreen/FaceCentredCubic.lean:fcc_green",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/Heun/LatticeSquares.lean:sq_fcc",
+    "folio/quantum-observable-universe/lean/QOU/MathlibExt/Heun/LatticeSquares.lean:sq_fcc_as_printed_false"
+   ],
+   "needs_lean_proof": false,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "Not stated: Mathlib has no Heun functions.",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+   "lean_note": "Proved for every complex z with |z| < 1, and as an identity of power series over every commutative Q-algebra, in the corrected form F(-3, 0; 1/2, 1, 1, 1/2; z): the printed last parameter 1 fails at z^3. Equations (20), (21), (23) of the same section (simple cubic, body-centred cubic, diamond) are proved beside it; (21) needs 2F1(1/4, 1/4; 1), not the printed 2F1(1/4, -1/4; 1).",
+   "lean_updated": "2026-12-23 qou-fccg (session_01Qmmkt7PMZNBmBucEeLrTrE)"
   },
   {
    "kind": "display",
@@ -82,15 +86,16 @@
    "block_id": "dis-f12-p4-watson",
    "block_iri": "library/arxiv-1004.1435v1/blocks/dis-f12-p4-watson",
    "claim_id": "arxiv-1004.1435v1#display:p4-watson",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean:WatsonFCC"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean:WatsonFCC",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/WatsonFCC/WatsonFCC.lean:watsonFCC"
    ],
-   "needs_lean_proof": true,
+   "needs_lean_proof": false,
    "cited_for": "F8",
    "added_by": "F12 ingest (session_01EucfRqbTahMRmJVKhaFcEe), 2026-11-30",
-   "lean_note": "Named hypothesis, corrected form (v1 misprints the prefactor).",
-   "lean_updated": "2026-11-30 F12b (session_01EucfRqbTahMRmJVKhaFcEe)"
+   "lean_note": "The f.c.c. value is proved, in the corrected form (v1 misprints the prefactor); the other three lattices are not formalised.",
+   "lean_updated": "2026-12-22"
   }
  ]
 }

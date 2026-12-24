@@ -44,7 +44,7 @@ four rows do not share one:
     ³He Z2N1  n = 3A =  9   w = 4Z = 8
     ⁴He Z2N2  n = 3A = 12   w = 4Z = 8
 
-`n(K) = 3(Z+N)` is the **braid index** of the atom (`atom-knot.md`), i.e. the
+`n(K) = 3(Z+N)` is the **braid index** of the atom (`atom-word.md`), i.e. the
 lowest level of the substrate tower. Under the owner ruling — states are
 Gröbner–Shirshov normal forms and the observable is the trace at the lowest
 level — these canonical words **are** the states, so comparing `w` across
@@ -105,14 +105,16 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 def crossing_counts(Z, N):
     from mass_at_3A_proper import atom_braid_word_3A
+    from q_parameter import HA
+    h = float(HA)
     c = Counter()
     for (_, d, _) in atom_braid_word_3A(Z, N):
-        d = round(float(d), 4)
+        d = float(d)
         if abs(d) < 1e-9:
             c["sig"] += 1
-        elif abs(d + 0.1045) < 1e-3:
+        elif abs(d + h / 2) < 1e-3:
             c["avg"] += 1
-        elif abs(d + 0.2091) < 1e-3:
+        elif abs(d + h) < 1e-3:
             c["inv"] += 1
     return c["sig"], c["avg"], c["inv"]
 

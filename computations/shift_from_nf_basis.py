@@ -35,7 +35,7 @@ operator-selection LP for cross-partition cancellation Δ_cross, use
 the Gram-inverse to translate.
 
 Reference blocks:
-  - prop:atom-knot-mass-derivation
+  - prop:atom-word-mass-derivation
   - prop:operator-selection-lp
 """
 from __future__ import annotations

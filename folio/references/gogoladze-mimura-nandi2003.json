@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gogoladze-mimura-nandi2003",
+  "type": "article-journal",
+  "title": "Unification of gauge, Higgs and matter in extra dimensions",
+  "author": [
+    {
+      "family": "Gogoladze",
+      "given": "Ilia"
+    },
+    {
+      "family": "Mimura",
+      "given": "Yukihiro"
+    },
+    {
+      "family": "Nandi",
+      "given": "S."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://doi.org/10.1016/S0370-2693(03)00564-1",
+  "DOI": "10.1016/S0370-2693(03)00564-1",
+  "note": "arXiv:hep-ph/0302176. Title, authors and arXiv id from the arXiv abstract page opened in the gauge-Higgs prior-art search (R3-gaugehiggs, 2026-12-18); journal volume and pages not verified there, so omitted. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

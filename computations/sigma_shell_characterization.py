@@ -28,6 +28,32 @@ queries, maximal-weight search) must run over λ ⊢ 3·A_magic.
 Historical ``shell_shadow_price(A_magic)`` signature is preserved by
 mapping internally to k = 3·A_magic.
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import sys
 import math
 import json
@@ -37,16 +63,18 @@ from datetime import datetime, timezone
 import mpmath
 
 sys.path.insert(0, str(Path(__file__).parent))
-from mass_endomorphism import q0 as q0_f, qi0 as qi_f, z_mark, HA as h
+import _path_bridge  # noqa: E402, F401
+from q_parameter import q_at  # noqa: E402
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "tools" / "qou-substrate" / "python"))
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
-mpmath.mp.dps = 50
-q0 = mpmath.mpf(str(q0_f))
-qi = 1 / q0
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+with mpmath.workdps(max(_WORK_DPS, mpmath.mp.dps)):
+    q0 = q_at(max(_WORK_DPS, mpmath.mp.dps))
+    qi = 1 / q0
 
 
 def q_int_mp(k):
@@ -241,7 +269,7 @@ def shell_contribution(atom_Z, atom_N, A_magic):
     }
 
 
-if __name__ == "__main__":
+def _run_main() -> None:
     print("σ_SHELL CHARACTERIZATION (3 approaches)")
     print("=" * 80)
     print(f"q_0 = {q0}, precision = {mpmath.mp.dps} digits")
@@ -289,15 +317,21 @@ if __name__ == "__main__":
             y_data = shadow_price_at_partition(p, k)
             if y_data is None:
                 continue
-            y_abs = float(y_data["shadow_price_abs"])
-            if 1e-4 < y_abs < 1e0:
-                candidates.append((p, y_abs, float(y_data["wedderburn_weight"])))
+            y_abs = y_data["shadow_price_abs"]
+            if mpmath.mpf("1e-4") < y_abs < mpmath.mpf(1):
+                candidates.append((p, y_abs, y_data["wedderburn_weight"]))
         candidates.sort(key=lambda x: -x[1])
         print(f"  {'partition':>25} {'|y|':>14} {'w_λ':>14}")
         for p, y, w in candidates[:8]:
-            print(f"  {str(p):>25} {y:>14.4e} {w:>14.4e}")
-        enum_data[A_m] = [{"partition": str(p), "y_abs": y, "w_lam": w}
-                           for p, y, w in candidates[:15]]
+            print(f"  {str(p):>25} {float(y):>14.4e} {float(w):>14.4e}")
+        enum_data[A_m] = [
+            {
+                "partition": str(p),
+                "y_abs": mpmath.nstr(y, 50),
+                "w_lam": mpmath.nstr(w, 50),
+            }
+            for p, y, w in candidates[:15]
+        ]
 
     # σ_shell parameters
     params = shell_sigma_parameters()
@@ -337,7 +371,12 @@ if __name__ == "__main__":
         "magic_numbers": MAGIC,
     }
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "sigma-shell-characterization", witness, script_path=__file__, engine="mpmath",
-    ).save()
+    ))
     print(f"Witness: {out}")
+
+
+if __name__ == "__main__":
+    with mpmath.workdps(max(_WORK_DPS, mpmath.mp.dps)):
+        _run_main()

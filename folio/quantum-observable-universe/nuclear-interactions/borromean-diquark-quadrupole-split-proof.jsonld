@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/prop-neutron-proton-isospin-two-row-em-bridge"
   ],
   "leanRef": "qou:QOU.Nuclear.BorromeanDiquarkQuadrupoleSplit.borromean_diquark_quadrupole_split_package",
+  "leanVerified": true,
   "text": "borromean-diquark-quadrupole-split-proof.md",
   "provenance": "authored"
 }

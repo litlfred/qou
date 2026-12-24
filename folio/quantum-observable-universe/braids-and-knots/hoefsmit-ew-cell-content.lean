@@ -35,10 +35,12 @@
     so it is not stated here as a theorem;
   * that the six patterns are the W±, Z±, H± carriers. That is a naming,
     recorded in `rem:hoefsmit-ew-cell-content-context`; its physical
-    content is `conj:electroweak-higgs-torus-link-triplet`.
+    content is `ident:electroweak-higgs-torus-link-triplet`.
 
-  The pattern multiplicities (4,2,1,3,3,1,2,4), 20 in total, are recorded
-  from an enumeration of the 76 standard tableaux of size 6, not derived.
+  * among the standard tableaux with six cells, the eight sign patterns of the
+    axial distances at 1, 3, 5 occur 4, 2, 1, 3, 3, 1, 2, 4 times, and exactly
+    20 tableaux have no admissible swap at 1, 3, 5 (`tableau_multiplicities`,
+    from the recursion in `HeckeTemperleyLieb/DominoPatternCount.lean`).
 
   The idempotent algebra is imported from
   `QOU.Conjectures.WeakSpectralCompleteness` (`joint_*` lemmas).
@@ -53,6 +55,8 @@
 import Mathlib.Algebra.Algebra.Basic
 import QOU.Core.WeakSpectralCompleteness
 import BraidKnotOctonion.BraidClosure
+import BraidKnotOctonion.SchenstedPartitionShape
+import HeckeTemperleyLieb.DominoPatternCount
 
 namespace QOU.BraidsAndKnots
 
@@ -80,10 +84,8 @@ inductive PurePattern where
   | aaa  -- (alt, alt, alt): fully broken, multiplicity 4
   deriving DecidableEq
 
-/-- Tableau-multiplicity per pure pattern, RECORDED from an enumeration
-    of the 76 standard tableaux of size 6 (the tableau and eigenvalue-class
-    routines in `computations/probes/ew_interface_knot_probe.py`). Not
-    derived here; the generating function is open. -/
+/-- Tableau multiplicity per pure pattern; `tableau_multiplicities` proves
+    that these are the numbers of standard tableaux with six cells. -/
 def purePatternMultiplicity : PurePattern → ℕ
   | .sss => 4
   | .ass => 2
@@ -94,7 +96,7 @@ def purePatternMultiplicity : PurePattern → ℕ
   | .saa => 2
   | .aaa => 4
 
-/-- The recorded multiplicities sum to the 20 pure tableaux. -/
+/-- The multiplicities sum to the 20 pure tableaux. -/
 theorem totalPureMultiplicity :
     purePatternMultiplicity .sss
     + purePatternMultiplicity .ass
@@ -233,6 +235,104 @@ end Closure
 
 /-! ### The eight pure-pattern projectors -/
 
+section Tableaux
+
+open QOU.Mathlib QOU.Mathlib.DominoPattern QOU.SchurWeyl.TableauCells
+
+/-- The standard tableaux with six cells, of any shape. -/
+abbrev SYT6 : Type :=
+  Σ μ : {μ : YoungDiagram // μ.cells.card = 6}, StandardYoungTableau μ.1
+
+/-- The axial distances at `1`, `3`, `5`. -/
+noncomputable def dist135 (x : SYT6) : ℤ × ℤ × ℤ :=
+  (axialDist x.2 1, axialDist x.2 3, axialDist x.2 5)
+
+/-- The axial distances of a pattern: `1` for sym (same row), `-1` for alt (same column). -/
+def PurePattern.signs : PurePattern → ℤ × ℤ × ℤ
+  | .sss => (1, 1, 1)
+  | .ass => (-1, 1, 1)
+  | .sas => (1, -1, 1)
+  | .ssa => (1, 1, -1)
+  | .aas => (-1, -1, 1)
+  | .asa => (-1, 1, -1)
+  | .saa => (1, -1, -1)
+  | .aaa => (-1, -1, -1)
+
+theorem card_dist135 (d : ℤ × ℤ × ℤ) :
+    Nat.card {x : SYT6 // dist135 x = d} = DominoPattern.multiplicity d := by
+  have hsum : ∑ p : Nat.Partition 6, card [d.2.2, d.2.1, d.1] (partitionShape p) =
+      DominoPattern.multiplicity d := by
+    unfold DominoPattern.multiplicity
+    exact sum_card [d.2.2, d.2.1, d.1] rfl (fun p => partitionShape_card p) lists_six
+  rw [← hsum]
+  haveI : Fintype {μ : YoungDiagram // μ.cells.card = 6} :=
+    Fintype.ofEquiv _ (partitionShapeEquiv 6)
+  let e : {x : SYT6 // dist135 x = d} ≃ Σ μ : {μ : YoungDiagram // μ.cells.card = 6},
+      {T : StandardYoungTableau μ.1 // HasPattern [d.2.2, d.2.1, d.1] T} :=
+    { toFun := fun x => ⟨x.1.1, x.1.2, by
+        obtain ⟨x, rfl⟩ := x; exact ⟨rfl, rfl, rfl, trivial⟩⟩
+      invFun := fun y => ⟨⟨y.1, y.2.1⟩, by
+        obtain ⟨h5, h3, h1, -⟩ := y.2.2
+        exact Prod.ext h1 (Prod.ext h3 h5)⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  rw [Nat.card_congr e, Nat.card_sigma, ← (partitionShapeEquiv 6).sum_comp]
+  rfl
+
+/-- **The tableau multiplicities.** -/
+theorem tableau_multiplicities (p : PurePattern) :
+    Nat.card {x : SYT6 // dist135 x = p.signs} = purePatternMultiplicity p := by
+  rw [card_dist135]
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := multiplicity_six
+  cases p
+  exacts [h1, h2, h3, h4, h5, h6, h7, h8]
+
+/-- `σ₁, σ₃, σ₅` all act diagonally on the seminormal vector of the tableau. -/
+def IsPure (x : SYT6) : Prop :=
+  ¬ SwapAdmissible x.2 1 ∧ ¬ SwapAdmissible x.2 3 ∧ ¬ SwapAdmissible x.2 5
+
+theorem isPure_iff (x : SYT6) : IsPure x ↔ ∃ p : PurePattern, dist135 x = p.signs := by
+  obtain ⟨⟨μ, hμ⟩, T⟩ := x
+  replace hμ : μ.cells.card = 6 := hμ
+  have h : ∀ k, 1 ≤ k → k ≤ 5 → (¬ SwapAdmissible T k ↔ axialDist T k = 1 ∨ axialDist T k = -1) :=
+    fun k h1 h2 => not_swapAdmissible_iff T ⟨h1, by rw [hμ]; omega⟩ ⟨by omega, by rw [hμ]; omega⟩
+  simp only [IsPure, h 1 (by omega) (by omega), h 3 (by omega) (by omega),
+    h 5 (by omega) (by omega), dist135]
+  constructor
+  · rintro ⟨h1 | h1, h3 | h3, h5 | h5⟩ <;> rw [h1, h3, h5]
+    exacts [⟨.sss, rfl⟩, ⟨.ssa, rfl⟩, ⟨.sas, rfl⟩, ⟨.saa, rfl⟩, ⟨.ass, rfl⟩, ⟨.asa, rfl⟩,
+      ⟨.aas, rfl⟩, ⟨.aaa, rfl⟩]
+  · rintro ⟨p, hp⟩
+    obtain ⟨h1, h2⟩ := Prod.ext_iff.mp hp
+    obtain ⟨h2, h3⟩ := Prod.ext_iff.mp h2
+    simp only at h1 h2 h3
+    rw [h1, h2, h3]
+    cases p <;> decide
+
+instance : Fintype PurePattern :=
+  ⟨{.sss, .ass, .sas, .ssa, .aas, .asa, .saa, .aaa}, fun p => by cases p <;> decide⟩
+
+theorem signs_injective : Function.Injective PurePattern.signs := by decide
+
+/-- **Exactly `20` tableaux.** -/
+theorem card_isPure : Nat.card {x : SYT6 // IsPure x} = 20 := by
+  have e : {x : SYT6 // IsPure x} ≃ Σ p : PurePattern, {x : SYT6 // dist135 x = p.signs} :=
+    { toFun := fun x => ⟨((isPure_iff x.1).mp x.2).choose, x.1,
+        ((isPure_iff x.1).mp x.2).choose_spec⟩
+      invFun := fun y => ⟨y.2.1, (isPure_iff _).mpr ⟨y.1, y.2.2⟩⟩
+      left_inv := fun _ => rfl
+      right_inv := fun ⟨p, x, hx⟩ => by
+        have hp : ((isPure_iff x).mp ((isPure_iff _).mpr ⟨p, hx⟩)).choose = p :=
+          signs_injective (((isPure_iff x).mp ((isPure_iff _).mpr ⟨p, hx⟩)).choose_spec.symm.trans hx)
+        refine Sigma.ext hp ?_
+        congr! }
+  haveI : ∀ p : PurePattern, Finite {x : SYT6 // dist135 x = p.signs} := fun p =>
+    Nat.finite_of_card_ne_zero (by rw [tableau_multiplicities]; cases p <;> decide)
+  rw [Nat.card_congr e, Nat.card_sigma, Finset.sum_congr rfl fun p _ => tableau_multiplicities p]
+  decide
+
+end Tableaux
+
 section Projectors
 
 variable {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
@@ -294,8 +394,8 @@ theorem ewPhysicalProjectors_decompose_of_hecke (h : HeckeScalars R)
 
 /-- **Hoefsmit cell content of `(σ₁, σ₃, σ₅)` in `H₆(q)`.** Disjoint
     strand pairs covering `{1,…,6}`, a complete orthogonal family of eight
-    pure-pattern idempotents, the six-pattern decomposition, and the closure
-    invariants of `σ⁴, σ⁶, σ⁸` on one strand pair. -/
+    pure-pattern idempotents, the six-pattern decomposition, the closure
+    invariants of `σ⁴, σ⁶, σ⁸` on one strand pair, and the tableau multiplicities. -/
 theorem hoefsmit_ew_cell_content (h : HeckeScalars R) {s₁ s₃ s₅ : A}
     (h₁ : IsHeckeGen h s₁) (h₃ : IsHeckeGen h s₃) (h₅ : IsHeckeGen h s₅) :
     (Disjoint (strandPair 1) (strandPair 3) ∧
@@ -306,10 +406,14 @@ theorem hoefsmit_ew_cell_content (h : HeckeScalars R) {s₁ s₃ s₅ : A}
     EWPhysicalProjectorsDecompose h s₁ s₃ s₅ ∧
     (∀ k ∈ ({2, 3, 4} : Finset ℕ),
       QOU.Knot.BraidClosure.components (sigmaOnePow (2 * k)) = 2 ∧
-        QOU.BraidKnot.BraidWord.writhe (sigmaOnePow (2 * k)) = 2 * k) :=
+        QOU.BraidKnot.BraidWord.writhe (sigmaOnePow (2 * k)) = 2 * k) ∧
+    ((∀ x : SYT6, IsPure x ↔ ∃ p : PurePattern, dist135 x = p.signs) ∧
+      Nat.card {x : SYT6 // IsPure x} = 20 ∧
+      ∀ p : PurePattern,
+        Nat.card {x : SYT6 // dist135 x = p.signs} = purePatternMultiplicity p) :=
   ⟨carrier_strand_pairs_disjoint, patternsPairwiseOrthogonal_of_hecke h h₁ h₃ h₅,
     ewPhysicalProjectors_decompose_of_hecke h h₁ h₃ h₅,
-    carrier_powers_closure_invariants⟩
+    carrier_powers_closure_invariants, isPure_iff, card_isPure, tableau_multiplicities⟩
 
 end Projectors
 

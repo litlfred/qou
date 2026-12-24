@@ -28,7 +28,6 @@ open QOU.Archimedean
 def IsPalindromic (xs : List ℕ) : Prop :=
   xs = xs.reverse
 
-open Classical in
 /-- The word-length histogram of an H₃(q) NF element.
 
     Basis elements by word length:
@@ -38,7 +37,7 @@ open Classical in
     - Length 3: σ₀σ₁σ₀ (slot 5)
 
     The histogram counts nonzero coefficients at each length. -/
-noncomputable def h3_histogram (x : Fin 6 → R_q) : List ℕ :=
+noncomputable def h3_histogram [DecidableEq R_q] (x : Fin 6 → R_q) : List ℕ :=
   let count_at := fun (slots : List (Fin 6)) =>
     slots.filter (fun i => decide (x i ≠ 0)) |>.length
   -- Full histogram over all word lengths 0..3.

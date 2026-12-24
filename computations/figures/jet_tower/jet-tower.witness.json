@@ -1,0 +1,55 @@
+{
+ "$schema": "qou-figure-witness/v1",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "illustrative q = 3/2 only; q0 is not read",
+ "figure": "fig:jet-tower",
+ "generator": "computations/figures/jet_tower/jet_tower.py",
+ "q": "3/2",
+ "illustrative": "q = 3/2 is illustrative (owner card 2026-12-15); q0 is not used",
+ "checks": {
+  "truncation_prefix": true,
+  "jackson_flow_levelwise": true
+ },
+ "levels": [
+  {
+   "N": 4,
+   "coefficients": [
+    "1",
+    "1",
+    "2/5",
+    "8/95",
+    "64/6175"
+   ]
+  },
+  {
+   "N": 3,
+   "coefficients": [
+    "1",
+    "1",
+    "2/5",
+    "8/95"
+   ]
+  },
+  {
+   "N": 2,
+   "coefficients": [
+    "1",
+    "1",
+    "2/5"
+   ]
+  },
+  {
+   "N": 1,
+   "coefficients": [
+    "1",
+    "1"
+   ]
+  },
+  {
+   "N": 0,
+   "coefficients": [
+    "1"
+   ]
+  }
+ ]
+}

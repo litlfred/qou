@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -21,13 +22,14 @@ def c3_habiro(q: mp.mpf) -> mp.mpf:
     return base * (1 + rung1 + rung2)
 
 def main():
-    set_compute_dps(60)
-    q_p = q_at(60)
-    q_m = q_muon_at(60)
+    set_compute_dps(85)
+    q_p = q_at(85)
+    q_m = q_muon_at(85)
     
-    Q_N2 = mp.mpf("0.782334410277840137760143636388")
+    _casc_wit = json.loads((HERE.parent / "mn-delta-pn-qbeta-habiro-cascade-probe.witness.json").read_text(encoding="utf-8"))
+    Q_N2 = mp.mpf(str(_casc_wit["data"]["Q_beta_N2_MeV"]))
     Q_N3_CAL = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
-    C3_TARGET = __import__("qbeta_utils").c3_proton_extracted(60)
+    C3_TARGET = __import__("qbeta_utils").c3_proton_extracted(85)
     
     c3_rung_factor_cal = Q_N3_CAL / Q_N2 - 1
     

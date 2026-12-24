@@ -1,0 +1,9 @@
+{
+ "bound": "k . grad eps <= 8 t |k|^2 for |k_i| <= pi, so m_k(k) >= m_b wherever m_k(k) > 0",
+ "m_k_over_m_b_lower_bound": 1,
+ "N1_m_k_over_m_lower_bound": 1,
+ "N2_m_b_over_m": "1.011833205",
+ "N2_m_k_over_m_lower_bound": "1.011833205",
+ "corpus_dos_mass_same_filling": "2.437 (docs/audits/2026-12-06-asymmetry-volume-deficit-is-dos-mass.md)",
+ "needed_m_star_over_m": "0.90"
+}

@@ -42,7 +42,8 @@ from lr_coefficients import partitions_of       # noqa: E402
 from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
 DPS = 50
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(60, mp.mp.dps))
 
 
 def _seminormal_mats_shim(lam, q_str, dps):

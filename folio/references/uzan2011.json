@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "uzan2011",
+  "type": "article",
+  "title": "Varying constants, gravitation and cosmology",
+  "author": [
+    {
+      "family": "Uzan",
+      "given": "Jean-Philippe"
+    }
+  ],
+  "container-title": "Living Reviews in Relativity",
+  "volume": "14",
+  "page": "2",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.12942/lrr-2011-2",
+  "number": "arXiv:1009.5514",
+  "URL": "https://arxiv.org/abs/1009.5514",
+  "note": "ACCESS: search result listing 2026-12-22 (title, journal, DOI, arXiv id); paper not opened; light ingest, nothing placed in library/. Review of varying-constant searches (quasar absorption, atomic clocks, Oklo). Cited for conj:substrate-parameter-locality."
+}

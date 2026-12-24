@@ -15,6 +15,7 @@
   "title": "Existence of quantum universes",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/ex-rigid-monoidal-vect"
   ],
   "proofs": [
@@ -24,7 +25,7 @@
     "existence",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.QuantumUniverse.exists_instance",
+  "leanRef": "qou:QOU.QuantumUniverse.exists_with_nontrivial",
   "text": "quantum-universe-exists.md",
   "leanSource": "quantum-universe-exists.lean",
   "provenance": "authored"

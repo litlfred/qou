@@ -25,8 +25,11 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (  # noqa: E402 — canonical PDG registry
     M_PI_PM_MEV_VALIDATION,
@@ -34,6 +37,8 @@ from codata_constants import (  # noqa: E402 — canonical PDG registry
 )
 from hecke_characters import build_seminormal_matrices, partitions_of  # noqa: E402
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
+
+PDG_SIG = {"π±": 8, "K±": 6, "η": 6, "η'": 5, "φ": 7, "D±": 6}
 
 
 def meson_braid_word(n_extra):
@@ -86,22 +91,21 @@ def full_markov_trace(word, q_val):
     for part_list in partitions_of(3):
         shape = tuple(part_list)
         chi = _chi_block(word, q_mpf, shape)
-        y = y_lambda_wenzl_bridge_numeric(list(shape), q_mpf, dps=50)
+        y = y_lambda_wenzl_bridge_numeric(list(shape), q_mpf, dps=85)
         total += y * chi
     return total
 
 
 def main():
-    set_compute_dps()
-    set_compute_dps()
+    set_compute_dps(85)
     q = Q_MP
 
-    m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))  # MeV, PDG (codata_constants)
+    m_pi = mp.mpf(fmt_datum(M_PI_PM_MEV_VALIDATION, 8))  # MeV, PDG (codata_constants)
 
     # PDG meson masses for comparison (carried as mpf — no float64 in witness)
     pdg = {
-        "π±": mp.mpf(str(M_PI_PM_MEV_VALIDATION)),
-        "K±": mp.mpf(str(M_K_PM_MEV_VALIDATION)),
+        "π±": mp.mpf(fmt_datum(M_PI_PM_MEV_VALIDATION, 8)),
+        "K±": mp.mpf(fmt_datum(M_K_PM_MEV_VALIDATION, 6)),
         "η": mp.mpf("547.862"),
         "η'": mp.mpf("957.78"),
         "φ": mp.mpf("1019.461"),
@@ -159,7 +163,7 @@ def main():
             "tr_M": fmt(tr),
             "ratio_to_pion": fmt(ratio),
             "m_pred_MeV": fmt(m_pred),
-            "m_PDG_MeV": fmt(pdg_val) if pdg_val is not None else None,
+            "m_PDG_MeV": fmt_datum(pdg_val, PDG_SIG[pdg_key]) if pdg_val is not None else None,
         })
 
     print()
@@ -220,7 +224,7 @@ def main():
         # equality test on a formatted number does not.
         "m_pred_MeV": next(r["m_pred_MeV"] for r in results
                            if r["pdg_key"] == "K±"),
-        "m_PDG_MeV": fmt(pdg["K±"]),
+        "m_PDG_MeV": fmt_datum(pdg["K±"], PDG_SIG["K±"]),
         "note": "structural ratio from character growth, not a fit; there is "
                 "no independent expected value for the prediction itself",
         "has_independent_expected_value": False,

@@ -54,24 +54,25 @@ theorem betti1_eq_two_holomorphic (g : ℕ) :
     betti1 g = 2 * holomorphicOneFormCount g := rfl
 
 
-/-! ## Over a generic field, with the half-turn as a symbol
+/-! ## Over a commutative ring, with the half-turn as a symbol
 
 Gauss–Bonnet makes `Area = −2π·χ` linear in `π`, so every statement below is
-polynomial in one symbol `p` standing for `π` (`p ≠ 0`), over any field of
-characteristic zero.  `π` is a magnitude here (an area), not an angle, so it is
+polynomial in one symbol `p` standing for `π` (`p` and `2` units where they are divided by), over any
+commutative ring.  `π` is a magnitude here (an area), not an angle, so it is
 carried as a ring symbol; its real value enters only in
 `QOU.Transcendental.MassTheory.PhotonIRZeroModeReal`, which keeps the original
 `ℝ` names (transcendental-boundary strangler, bean `qou-dk7p`). -/
 
 section Generic
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K]
 
 /-- Area `4p(g−1) = −2p·χ` with `p` standing for `π`. -/
 def areaP (p : K) (g : ℕ) : K := 4 * p * ((g : K) - 1)
 
 /-- Photon IR zero-mode shift `b₁/Area`, with `p` for `π`. -/
-def photonZeroModeShiftP (p : K) (g : ℕ) : K := (betti1 g : K) / areaP p g
+noncomputable def photonZeroModeShiftP (p : K) (g : ℕ) : K :=
+  (betti1 g : K) * Ring.inverse (areaP p g)
 
 /-- **Gauss–Bonnet**, in `p`: `Area = −2p·χ`. -/
 theorem areaP_eq_neg_two_p_chi (p : K) (g : ℕ) :
@@ -82,32 +83,33 @@ theorem areaP_eq_neg_two_p_chi (p : K) (g : ℕ) :
 
 /-- The shift is `2g / (4p(g−1))`. -/
 theorem photonZeroModeShiftP_eq (p : K) (g : ℕ) :
-    photonZeroModeShiftP p g = 2 * (g : K) / (4 * p * ((g : K) - 1)) := by
+    photonZeroModeShiftP p g = 2 * (g : K) * Ring.inverse (4 * p * ((g : K) - 1)) := by
   unfold photonZeroModeShiftP betti1 areaP
   push_cast
-  ring
+  rfl
 
 /-- At `g = 4` the shift is `2/(3p)`. -/
-theorem photonZeroModeShiftP_at_g4 {p : K} (hp : p ≠ 0) :
-    photonZeroModeShiftP p 4 = 2 / (3 * p) := by
-  rw [photonZeroModeShiftP_eq]
+theorem photonZeroModeShiftP_at_g4 (h2 : IsUnit (2 : K)) (p : K) :
+    photonZeroModeShiftP p 4 = 2 * Ring.inverse (3 * p) := by
+  have h : (4 : K) * p * (((4 : ℕ) : K) - 1) = 2 ^ 2 * (3 * p) := by push_cast; ring
+  rw [photonZeroModeShiftP_eq, h, Ring.mul_inverse_rev (2 ^ 2 : K)]
   push_cast
-  field_simp
-  ring
+  linear_combination 2 * Ring.inverse (3 * p) * Ring.mul_inverse_cancel _ (h2.pow 2)
 
 /-- Naive `M × S¹` shift `(2g+1)/(8p²(g−1))`. -/
-def naiveCrossS1ShiftP (p : K) (g : ℕ) : K :=
-  (2 * (g : K) + 1) / (8 * p ^ 2 * ((g : K) - 1))
+noncomputable def naiveCrossS1ShiftP (p : K) (g : ℕ) : K :=
+  (2 * (g : K) + 1) * Ring.inverse (8 * p ^ 2 * ((g : K) - 1))
 
 /-- Surface minus naive at `g = 4`: `(16p − 9)/(24p²)`. -/
-theorem surface_minus_naive_g4_P {p : K} (hp : p ≠ 0) :
+theorem surface_minus_naive_g4_P (h2 : IsUnit (2 : K)) {p : K} (hp : IsUnit p) :
     photonZeroModeShiftP p 4 - naiveCrossS1ShiftP p 4
-      = (16 * p - 9) / (24 * p ^ 2) := by
-  rw [photonZeroModeShiftP_at_g4 hp]
-  unfold naiveCrossS1ShiftP
+      = (16 * p - 9) * Ring.inverse (24 * p ^ 2) := by
+  have h1 : (8 : K) * p ^ 2 * (((4 : ℕ) : K) - 1) = 24 * p ^ 2 := by push_cast; ring
+  have h3 : (24 : K) * p ^ 2 = 2 ^ 3 * p * (3 * p) := by ring
+  rw [photonZeroModeShiftP_at_g4 h2 p, naiveCrossS1ShiftP, h1, h3, Ring.mul_inverse_rev (2 ^ 3 * p)]
   push_cast
-  field_simp
-  ring
+  linear_combination
+    -2 * Ring.inverse (3 * p) * Ring.mul_inverse_cancel _ ((h2.pow 3).mul hp)
 
 /-- Self-energy denominator `p·b₁`. -/
 def selfEnergyDenominatorP (p : K) (g : ℕ) : K := p * (betti1 g : K)
@@ -127,14 +129,13 @@ theorem selfEnergyDenominatorP_count_is_real (p : K) (g : ℕ) :
 
 /-- **The product is `p`-free**: `b₁² / (4(g−1))`.  This holds for every
 nonzero value of the symbol, so it does not depend on what `π` is. -/
-theorem photon_selfEnergy_betti_product_P {p : K} (hp : p ≠ 0) (g : ℕ)
-    (hg : (g : K) ≠ 1) :
+theorem photon_selfEnergy_betti_product_P {p : K} (hp : IsUnit p) (g : ℕ) :
     photonZeroModeShiftP p g * selfEnergyDenominatorP p g
-      = (betti1 g : K) ^ 2 / (4 * ((g : K) - 1)) := by
-  unfold photonZeroModeShiftP selfEnergyDenominatorP areaP betti1
-  have hg1 : (g : K) - 1 ≠ 0 := sub_ne_zero.mpr hg
-  push_cast
-  field_simp
+      = (betti1 g : K) ^ 2 * Ring.inverse (4 * ((g : K) - 1)) := by
+  unfold photonZeroModeShiftP selfEnergyDenominatorP areaP
+  rw [mul_right_comm 4 p, Ring.mul_inverse_rev _ p]
+  linear_combination (betti1 g : K) ^ 2 * Ring.inverse (4 * ((g : K) - 1)) *
+    Ring.mul_inverse_cancel _ hp
 
 end Generic
 

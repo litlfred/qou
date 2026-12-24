@@ -13,8 +13,8 @@ z = s - s⁻¹ (s = √q) is the elliptic curve
 
 with Weierstrass coefficients expressible in q.  The discriminant
 Δ(q) < 0 at the substrate parameter, giving one real component.
-The curve degenerates at q = 1 (classical limit) and acquires a
-cusp at q = 1/φ² (golden ratio threshold).
+At q = 1/φ² (golden ratio threshold) r vanishes and the curve is
+y² = x³ + x, smooth with j = 1728; Δ(q) < 0 for every q > 0.
 
 LaTeX label: `prop:descartes-elliptic-curve`
 

@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jackson1999",
+  "type": "book",
+  "title": "Classical Electrodynamics",
+  "author": [
+    { "family": "Jackson", "given": "J. D." }
+  ],
+  "edition": "3",
+  "publisher": "Wiley",
+  "publisher-place": "New York",
+  "ISBN": "978-0-471-30932-1",
+  "issued": { "date-parts": [[1999]] },
+  "note": "Section 3.6: expansion of 1/|x - x'| in spherical harmonics, giving the potential 4 pi R sigma_l /(2l+1) of an l-pole surface layer on a sphere; Section 1.11 and Newton's shell theorem for the uniform ball. The cited premise of coulombJet15 in QOU/Nuclear/BohrWheelerSpheroidShapeFactors.lean. Light ingest: citation only."
+}

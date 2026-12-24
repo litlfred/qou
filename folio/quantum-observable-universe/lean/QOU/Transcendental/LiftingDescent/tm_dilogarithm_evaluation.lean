@@ -25,8 +25,8 @@ The `.md` displays a chain of **two** equalities.
   multiplicative-integral norm to that integral — is the genuine open
   analytic input (Yekutieli multiplicative integration evaluated in the
   Briggs–Klein chart). It is carried as the field
-  `chart_eval` of the class `TmDivisorChartInputs`, and
-  `tm_divisor_chart_evaluation` returns that field. There is no `sorry`;
+  `chart_eval` of the class `TmDivisorChartInputs`, which the main theorem
+  uses directly. There is no `sorry`;
   the input is a hypothesis.
 
 The main theorem chains that hypothesis with the definitional integral
@@ -46,7 +46,7 @@ Archimedean step: T3 `tm_dilogarithm_evaluation` (T3: an integral or measure ste
 namespace QOU.LiftingDescent
 
 /-! `MI` is `opaque`, deliberately.  An earlier revision *defined* it as the
-very integral that `tm_divisor_chart_evaluation` claims it equals, which made
+very integral that the field `TmDivisorChartInputs.chart_eval` states it equals, which made
 that "open analytic input" a `rfl` tautology — the Briggs-Klein chart
 evaluation was assumed by definition rather than stated.  (It also created a
 forward reference, since the definition mentioned `z`/`lnq` before either was
@@ -85,23 +85,9 @@ class TmDivisorChartInputs : Prop where
   /-- Open analytic input — Briggs–Klein chart evaluation. -/
   chart_eval : ∀ i : ℕ, MI i = ∫ t in (0 : ℝ)..(z i), lnq (1 + t) / t
 
-/-- **Open analytic input — Briggs–Klein chart evaluation.**  In the
-    spectral coordinates of the Briggs–Klein chart at `E_i`, the
-    multiplicative-integral norm evaluates to the q-dilogarithm
-    integral at `z_i`.  Needs Yekutieli multiplicative integration
-    evaluated for a connection on `E_i`. The corpus has the discrete layer
-    (`YekutieliIntegration`), the continuum Stokes theorem
-    only as the class `NonAbelianStokes`, and the abstract `∇_q`
-    (`CategoricalQConnection.nabla_q`), but no explicit connection on `E_i`
-    whose integral is computed.
-
-    Not derived here: this returns the class field
-    `TmDivisorChartInputs.chart_eval` as it is, so the content is carried
-    by that hypothesis. A derivation is pending (§3b placeholder). -/
--- Ref: [yekutieli2015] https://doi.org/10.1142/9537
-theorem tm_divisor_chart_evaluation [ctx : TmDivisorChartInputs] :
-    ∀ i : ℕ, MI i = ∫ t in (0 : ℝ)..(z i), lnq (1 + t) / t :=
-  ctx.chart_eval
+-- `tm_divisor_chart_evaluation` restated the hypothesis `TmDivisorChartInputs.chart_eval` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `TmDivisorChartInputs.chart_eval`.
 
 /-- **Exceptional-divisor summand = symmetric q-dilogarithm**
     ([`conj:topological-mass-dilogarithm`]).
@@ -111,7 +97,7 @@ Conditional on `TmDivisorChartInputs`, which carries the first equality;
 the second is the definition of `negLi2q`. -/
 theorem tm_dilogarithm_evaluation [TmDivisorChartInputs] : ∀ i : ℕ, MI i = negLi2q (z i) :=
   fun i =>
-    (tm_divisor_chart_evaluation i).trans
+    (TmDivisorChartInputs.chart_eval i).trans
       (negLi2q_integral_representation (z i)).symm
 
 end QOU.LiftingDescent

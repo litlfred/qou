@@ -18,7 +18,7 @@ class was inhabited by `Unit` and zero (bean `qou-z9ws`).
 
 1. The content block's `lean.ref` is `qou:QOU.BraidKnot.mass_formula_regime_switching`, and per AGENTS.md §0a
    resolution checks the **sibling first** — so the block already resolves to
-   [`mass-theory/mass-formula-regime-switching.lean`](../../mass-theory/mass-formula-regime-switching.lean),
+   [`mass-archimedean-realisation/mass-formula-regime-switching.lean`](../../mass-archimedean-realisation/mass-formula-regime-switching.lean),
    never to this file.
 2. That sibling carries the real formalisation: `bindingSW`, `bindingBW`, `bindingBWShell`, `regimeSwitchedBinding`, `deuteron_regime`, `tritium_regime`.
 3. **Nothing imports this module** and nothing else in `content/` names the

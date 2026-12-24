@@ -1,0 +1,63 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d66fe15e87ee",
+          "ts": "07639d5b44d1",
+          "lean": "33133f06ee0f",
+          "lean_statement": "59af7cffa0b8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:54:34.012Z",
+        "reviewed_sha": "a7c29649eb5e61dc4075c7a001f72c2202f5ebe9",
+        "severity": "minor",
+        "evidence": "(1) .md defines c_rho = q^-1 + a_rho for all rho, but hoefsmitData uses cR x = if x = 1 then 0 else q^-1 + aR x; by the stated formula c_1 = q + q^-1, not 0, yet the proof lists 'c_{+-1} = 0' among the scalar identities. Harmless for the statement (the coupling term is absent at rho = +-1) but the proof is inconsistent with its own formula. (2) The Lean proves gen_sq/gen_braid/gen_comm and ratData over RatFunc Q; it does not build the algebra map from H_m(q) nor the trace. The step 'the operators define a representation of H_m(q)' (via the Hecke presentation) is unproved in Lean and not marked. The identification with chi_lambda is correctly cited to hoefsmit1974 and flagged in the .ts status. a_rho = (q-q^-1)/(1-q^-2rho) matches aR = h q^{2x}(q^{2x}-1)^-1; rho = cont(i+1)-cont(i) and the a_1 = q sign convention match.",
+        "notes": "Fix proof sentence 'The scalars satisfy a_1 = q, ..., c_{+-1} = 0, ...' to say 'with c_1 set to 0 (the formula gives c_{-1} = 0 automatically; c_1 is never used, since s_iT is then not standard)'; and add to Conclusion 'Since H_m(q) is presented by these relations, ...' marking it as standard rather than formalised. Diagonal-similarity remark is correct (the product c_rho c_{-rho} = a_rho a_{-rho} + 1 is checked in Lean c_mul; the rescaling may need constants in an extension of Q(q), which does not affect traces). Lean SeminormalRationalField docstring still names the stale label conj:knot-indexed-convolution-grid-hoefsmit. Compilation not rechecked: Mathlib oleans absent; QOU oleans present, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "6c30c31168ca",
+          "ts": "07639d5b44d1",
+          "lean": "257b6cad457c",
+          "lean_statement": "59af7cffa0b8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:55:42.340Z",
+        "reviewed_sha": "a7c29649eb5e61dc4075c7a001f72c2202f5ebe9",
+        "evidence": "Prior points fixed: c_1=0 in statement and proof matches cR (SeminormalGeneral.lean:612) and c_one; aR matches (q-q^-1)/(1-q^{-2rho}); 'standard presentation' step marked in Conclusion; SeminormalRationalField docstring now names prop:knot-indexed-convolution-grid-hoefsmit. Irreducibility cited to hoefsmit1974 clearly. Scalar identities, ratData, qpow2_ne_one, hd, gen_sq/gen_braid/gen_comm and the all-fillings-then-restrict method match the prose.",
+        "notes": "Remaining gap: the three-term identity yb and the braid computation need rho+rho' != 0 (Lean IsStd.rho_add_ne_zero, hypothesis hxy of aR_yb), but the prose proves only rho != 0, so a_{rho+rho'} is not shown to be defined. Fix: after 'so rho != 0.' add 'Likewise i and i+2 never lie on the same diagonal, so rho + rho' != 0 for the axial distances rho, rho' of the pairs (i, i+1) and (i+1, i+2).' and say the three-term identity holds 'for rho, rho', rho + rho' all nonzero'."
+      },
+      {
+        "field_hash": {
+          "md": "6c30c31168ca",
+          "ts": "07639d5b44d1",
+          "lean": "257b6cad457c",
+          "lean_statement": "59af7cffa0b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:56:25.877Z",
+        "reviewed_sha": "a7c29649eb5e61dc4075c7a001f72c2202f5ebe9",
+        "evidence": "Proof now states rho+rho' != 0 (i and i+2 never share a diagonal), matching IsStd.rho_add_ne_zero used in gen_braid; rho != 0 matches IsStd.rho_ne_zero. a_rho, c_rho match aR/cR (SeminormalGeneral.lean ~609); scalar identities match hoefsmitData fields (a_one, a_add_neg, c_mul, c_one, c_neg_one, yb via aR_yb); invertibility of q^{2rho}-1 in Q(q) matches qpow2_ne_one/X_zpow_ne_one in SeminormalRationalField.lean; all-fillings-then-restrict method matches bigGen_*_at + gen_pull.",
+        "notes": "Prior warn gap (rho+rho' != 0) closed. Hoefsmit irreducibility/identification, diagonal rescaling, and the standard presentation of H_m(q) remain cited/marked, not formalised; the trace-in-Q(q) step is immediate. e-weight fields of SeminormalData (gen_wt_gen) are unused here and rightly omitted."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:56:25.877Z"
+}

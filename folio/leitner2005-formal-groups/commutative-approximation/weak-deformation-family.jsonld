@@ -16,6 +16,7 @@
   "uses": [
     "papers/leitner2005-formal-groups/blocks/prop-skew-poisson-from-group",
     "papers/leitner2005-formal-groups/blocks/def-weak-deformation",
+    "papers/leitner2005-formal-groups/blocks/def-weak-deformation-data",
     "papers/leitner2005-formal-groups/blocks/prop-ug-first-order",
     "papers/leitner2005-formal-groups/blocks/prop-dist-presentation"
   ],
@@ -29,6 +30,7 @@
     "weak-deformation",
     "commutative-approximation"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistWeakFamily.weak_deformation_family",
   "text": "weak-deformation-family.md",
   "provenance": "authored"
 }

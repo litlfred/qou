@@ -29,29 +29,33 @@ import numpy as np
 from scipy.sparse.linalg import LinearOperator, eigsh
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _precision import set_compute_dps
 from probe_4_li6_rectangular_python import build_seminormal_fast
 from mass_at_3A_proper import atom_braid_word_3A
-from q_parameter import Q as q0
+from q_parameter import q_at
+
+set_compute_dps(85)
+q0 = q_at(85)
 
 
 def apply_T_w(v, sigmas, word):
     out = v.copy()
     for (c, d, g) in reversed(word):
-        out = c * (sigmas[g] @ out) + d * out
+        out = float(c) * (sigmas[g] @ out) + float(d) * out
     return out
 
 
 def apply_T_w_T(v, sigmas_T, word):
     out = v.copy()
     for (c, d, g) in word:
-        out = c * (sigmas_T[g] @ out) + d * out
+        out = float(c) * (sigmas_T[g] @ out) + float(d) * out
     return out
 
 
 def main():
-    h = float(q0) - 1.0 / float(q0)
-    word = atom_braid_word_3A(2, 2)  # ⁴He
-    print(f"⁴He T_w: {len(word)} crossings on B_12, h = {h:.10f}")
+    h = q0 - 1 / q0
+    word = atom_braid_word_3A(2, 2, q=q0)  # ⁴He
+    print(f"⁴He T_w: {len(word)} crossings on B_12, h = {float(h):.10f}")
 
     shape = (4, 4, 4)
     print(f"\nBuilding seminormal for λ = {shape} …")

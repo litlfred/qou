@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 import time
 from pathlib import Path
@@ -152,8 +153,8 @@ def main():
         out["p1_relaxed"][f"K{n}_mod3_bare"] = L(n, "1" * n, bs, cells)
         out["p1_relaxed"][f"K{n}_mod3_cells_{('pn' * 3)[:n]}"] = L(n, ("pn" * 3)[:n], bs, cells)
     out["seconds"] = str(round(time.time() - t0))
-    (HERE / "bond_types_qilp.out.json").write_text(json.dumps(out, indent=1) + "\n")
-    lines = [f"{sec}: {json.dumps(v)}" for sec, v in out.items()]
+    (HERE / "bond_types_qilp.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+    lines = [f"{sec}: {json.dumps(v, default=_mpf_strict_json_default)}" for sec, v in out.items()]
     (HERE / "bond_types_qilp.out.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

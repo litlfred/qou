@@ -335,7 +335,7 @@ def main():
             "³He (B_3 braids); ³H (B_5 braid) deferred to Rust."
         ),
         "design_spec": "prop:joint-tower-sdp-confinement",
-        "consumed_by": "prop:atom-knot-mass-derivation",
+        "consumed_by": "prop:atom-word-mass-derivation",
         "phase": "3b",
         "q_0_numeric": q_0_NUMERIC,
         "registry": REGISTRY_PHASE_3B,

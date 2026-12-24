@@ -64,6 +64,25 @@ import sys
 from collections import Counter
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "scripts", "lib"))
+import block_qa_store  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+
+def _records(pattern: str | None) -> list[tuple[str, dict | None]]:
+    """(id, record) to scan. No pattern: every block's QA record from the
+    attestation store plus derived report (story C4; the in-tree sidecars are
+    leaving main), id `<block>.qa.json` as before. A pattern: those files."""
+    if pattern is None:
+        return [(f"{br}.qa.json", rec) for br, rec in block_qa_store.iter_blocks("folio", Path(REPO))]
+    out: list[tuple[str, dict | None]] = []
+    for path in sorted(glob.glob(pattern, recursive=True)):
+        try:
+            with open(path) as fh:
+                out.append((os.path.relpath(path, REPO), json.load(fh)))
+        except (OSError, json.JSONDecodeError):
+            out.append((os.path.relpath(path, REPO), None))
+    return out
 
 SIGNATURES: list[tuple[str, re.Pattern[str], str]] = [
     (
@@ -150,8 +169,8 @@ def run_selftest() -> int:
     return 0
 
 
-def _scan(pattern: str, strict: bool, json_out: str | None, quiet: bool = False) -> int:
-    matched_paths = sorted(glob.glob(pattern, recursive=True))
+def _scan(pattern: str | None, strict: bool, json_out: str | None, quiet: bool = False) -> int:
+    matched_paths = _records(pattern)
     if not matched_paths:
         if not quiet:
             print(
@@ -168,12 +187,8 @@ def _scan(pattern: str, strict: bool, json_out: str | None, quiet: bool = False)
     blocks: set[str] = set()
     unresolvable = 0
 
-    for qa_path in matched_paths:
-        rel = os.path.relpath(qa_path, REPO)
-        try:
-            with open(qa_path) as fh:
-                sidecar = json.load(fh)
-        except (OSError, json.JSONDecodeError):
+    for rel, sidecar in matched_paths:
+        if sidecar is None:
             continue
         for crit, entries in (sidecar.get("criteria") or {}).items():
             if not isinstance(entries, list) or not entries:
@@ -246,13 +261,13 @@ def main() -> int:
                     help="run positive, negative, and empty-glob self-tests")
     ap.add_argument("--json", dest="json_out",
                     help="write the full finding list to this path")
-    ap.add_argument("--glob", default="folio/**/*.qa.json")
+    ap.add_argument("--glob", default=None)
     args = ap.parse_args()
 
     if args.self_test:
         return run_selftest()
 
-    pattern = os.path.join(REPO, args.glob)
+    pattern = None if args.glob is None else os.path.join(REPO, args.glob)
     return _scan(pattern, strict=args.strict, json_out=args.json_out)
 
 

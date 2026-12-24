@@ -31,7 +31,7 @@ output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.sc
 Every session must run from a **prioritized work-plan** maintained
 as **beans** — the [`beans`](https://github.com/hmans/beans) CLI
 flat-file issue tracker (data under `beans/defs/`; install via
-[`scripts/install-beans.sh`](../../scripts/install-beans.sh)). See
+[`cat-harness-tools/scripts/install-beans.sh`](https://github.com/litlfred/cat-harness-tools/blob/main/scripts/install-beans.sh)). See
 [`.claude/skills/local/todo-manager.md`](todo-manager.md)
 and [`.claude/skills/local/bean-coordination.md`](bean-coordination.md).
 The plan is the agent's source of truth for "what next" — not the
@@ -47,10 +47,10 @@ user's last message, not the most recently mentioned file.
 > `state:mount`. Note `branch-store.ts push` has no `--dry-run`: an unknown
 > flag is ignored and the push happens. There is **no read-only
 > fallback** (owner, 2026-11-15). By hand:
-> `./scripts/mount-platform-lite.sh && bun folio-assistant/cat-harness-tools/scripts/state-mount.ts`.
+> `bash .github/mount-from-lock.sh && bun install && bun cat-harness-tools/scripts/state-mount.ts`.
 > The `beans` CLI works on the mount unchanged, because `.beans.yml` still says
 > `path: beans/defs`. **A bean edit is no longer a commit in your PR.** Push it
-> back with `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push
+> back with `bun cat-harness-tools/scripts/branch-store.ts push
 > --id beans`. That is a splice with `expect`; it never forces, and two writers
 > of one file get `conflict`, so re-read and retry. The CLI never pushes, so an
 > edit you have not pushed is lost when the container goes. If the mount
@@ -265,12 +265,13 @@ user's last message, not the most recently mentioned file.
       The QA pipeline depends on `*.qa.json` sidecars and
       `computations/*.witness.json` files staying
       in sync with the source they audit. Sidecars are stale
-      when `source_hashes.{md,ts,lean}` or
+      when `criteria.<crit>[-1].field_hash.{md,ts,lean}` (not the
+      top-level `source_hashes`, which can lag behind current entries) or
       `criteria.<crit>[-1].reviewer.script_hash` (both 12-char
       SHA-256 prefixes) drift from the current file contents;
       refresh by deleting the stale `criteria.<crit>` entry from
       the `.qa.json` and running
-      `bun run folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts <path> --only <crit>`
+      `bun run cat-harness-tools/pipeline/qa-sweep.ts <path> --only <crit>`
       (path corrected 2026-11-15: `content/pipeline/` no longer exists in the
       platform. It takes ONE path per call — extra paths are ignored silently.
       At platform pin `b61e856` it does not load at all: the pinned

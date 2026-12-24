@@ -45,6 +45,24 @@ open CombinatorialMapQuotient MapGenusNonneg
 
 set_option linter.unusedSectionVars false
 
+private def decSameCycle {α : Type*} [Fintype α] [DecidableEq α] (σ : Perm α) :
+    DecidableRel (Perm.SameCycle.setoid σ).r := fun x y =>
+  decidable_of_iff (∃ n ∈ Finset.range (Fintype.card α + 1), (σ ^ n) x = y)
+    ⟨fun ⟨n, _, hn⟩ => ⟨(n : ℤ), by simpa using hn⟩,
+     fun h => by
+       obtain ⟨k, rfl⟩ := h.exists_nat_pow_eq
+       have hpos : 0 < Function.minimalPeriod σ x :=
+         Function.minimalPeriod_pos_of_mem_periodicPts (σ.injective.mem_periodicPts x)
+       have hle : Function.minimalPeriod σ x ≤ Fintype.card α := Function.minimalPeriod_le_card
+       refine ⟨k % Function.minimalPeriod σ x,
+         Finset.mem_range.mpr (lt_of_lt_of_le (Nat.mod_lt k hpos) (Nat.le_succ_of_le hle)), ?_⟩
+       simpa only [Perm.coe_pow] using
+         (Function.isPeriodicPt_minimalPeriod (⇑σ) x).iterate_mod_apply k⟩
+
+private def decOrbitRel (G X : Type*) [Group G] [Fintype G] [MulAction G X] [DecidableEq X] :
+    DecidableRel (MulAction.orbitRel G X).r := fun a b =>
+  decidable_of_iff (∃ g : G, g • b = a) Iff.rfl
+
 section Quotient
 
 variable {G D : Type*} [Group G] [MulAction G D]
@@ -78,7 +96,8 @@ theorem orbits_quot_eq_one [Fintype D] [DecidableEq D] [Nonempty D]
     | trans u v w _ _ ih1 ih2 => exact Relation.EqvGen.trans _ _ _ ih1 ih2
   unfold orbits
   rw [Nat.card_eq_one_iff_unique]
-  refine ⟨⟨fun p q => ?_⟩, ⟨Quotient.mk _ (Quotient.mk'' (Classical.arbitrary D))⟩⟩
+  obtain ⟨d₀⟩ := ‹Nonempty D›
+  refine ⟨⟨fun p q => ?_⟩, ⟨Quotient.mk _ (Quotient.mk'' d₀)⟩⟩
   induction p using Quotient.inductionOn with
   | h p =>
   induction q using Quotient.inductionOn with
@@ -90,7 +109,7 @@ theorem orbits_quot_eq_one [Fintype D] [DecidableEq D] [Nonempty D]
 
 /-- **`hY` from the map.** The orbit counts of the cells of a connected map, under an action free
 on edges, satisfy `|V/G| − |E/G| + |F/G| = 2 − 2h` with `h : ℕ`. -/
-theorem quotient_genus [Fintype D] [DecidableEq D] [Nonempty D]
+theorem quotient_genus [Fintype G] [Fintype D] [DecidableEq D] [Nonempty D]
     {σ α : Perm D} (hσ : Equivariant σ G) (hα : Equivariant α G)
     (hinv : α * α = 1) (hfix : ∀ x, α x ≠ x)
     (hfree : letI := cycleAction hα; ∀ (g : G) (e : Cycles α), g • e = e → g = 1)
@@ -100,8 +119,9 @@ theorem quotient_genus [Fintype D] [DecidableEq D] [Nonempty D]
       - (letI := cycleAction hα; Nat.card (orbitRel.Quotient G (Cycles α)) : ℕ)
       + (letI := cycleAction (hσ.mul hα);
           Nat.card (orbitRel.Quotient G (Cycles (σ * α))) : ℕ) = 2 - 2 * h := by
-  classical
-  letI : Fintype (orbitRel.Quotient G D) := Fintype.ofFinite _
+  letI : DecidableRel (orbitRel G D).r := decOrbitRel G D
+  letI : Fintype (orbitRel.Quotient G D) := Quotient.fintype _
+  letI : DecidableEq (orbitRel.Quotient G D) := Quotient.decidableEq
   rw [card_cycleOrbits_eq hσ, card_cycleOrbits_eq hα, card_cycleOrbits_eq (hσ.mul hα),
     quotPerm_mul]
   have hinv' := quotPerm_involutive hα hinv
@@ -141,7 +161,45 @@ theorem chi_eq_neg_six_of_equivariant_map
       (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) = -6 ∨
       (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) = -8) :
     (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) = -6 := by
-  classical
+  letI : DecidableRel (Perm.SameCycle.setoid σ).r := decSameCycle σ
+  letI : DecidableRel (Perm.SameCycle.setoid α).r := decSameCycle α
+  letI : DecidableRel (Perm.SameCycle.setoid (σ * α)).r := decSameCycle (σ * α)
+  letI : DecidableEq (Cycles σ) := Quotient.decidableEq
+  letI : DecidableEq (Cycles α) := Quotient.decidableEq
+  letI : DecidableEq (Cycles (σ * α)) := Quotient.decidableEq
+  letI : Fintype (Cycles σ) := Quotient.fintype _
+  letI : Fintype (Cycles α) := Quotient.fintype _
+  letI : Fintype (Cycles (σ * α)) := Quotient.fintype _
+  letI iVA := cycleAction (G := GA) hσA
+  letI iEA := cycleAction (G := GA) hαA
+  letI iFA := cycleAction (G := GA) (hσA.mul hαA)
+  letI iVS := cycleAction (G := GS) hσS
+  letI iES := cycleAction (G := GS) hαS
+  letI iFS := cycleAction (G := GS) (hσS.mul hαS)
+  letI : DecidableRel (orbitRel GA (Cycles σ)).r := decOrbitRel GA (Cycles σ)
+  letI : DecidableRel (orbitRel GA (Cycles α)).r := decOrbitRel GA (Cycles α)
+  letI : DecidableRel (orbitRel GA (Cycles (σ * α))).r := decOrbitRel GA (Cycles (σ * α))
+  letI : DecidableRel (orbitRel GS (Cycles σ)).r := decOrbitRel GS (Cycles σ)
+  letI : DecidableRel (orbitRel GS (Cycles α)).r := decOrbitRel GS (Cycles α)
+  letI : DecidableRel (orbitRel GS (Cycles (σ * α))).r := decOrbitRel GS (Cycles (σ * α))
+  letI : Fintype (orbitRel.Quotient GA (Cycles σ)) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient GA (Cycles α)) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient GA (Cycles (σ * α))) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient GS (Cycles σ)) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient GS (Cycles α)) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient GS (Cycles (σ * α))) := Quotient.fintype _
+  letI : ∀ v : Cycles σ, Fintype (stabilizer GA v) := fun v =>
+    @Subtype.fintype GA (fun g => g ∈ stabilizer GA v) (fun g => decidable_of_iff (g • v = v) Iff.rfl) _
+  letI : ∀ e : Cycles α, Fintype (stabilizer GA e) := fun e =>
+    @Subtype.fintype GA (fun g => g ∈ stabilizer GA e) (fun g => decidable_of_iff (g • e = e) Iff.rfl) _
+  letI : ∀ f : Cycles (σ * α), Fintype (stabilizer GA f) := fun f =>
+    @Subtype.fintype GA (fun g => g ∈ stabilizer GA f) (fun g => decidable_of_iff (g • f = f) Iff.rfl) _
+  letI : ∀ v : Cycles σ, Fintype (stabilizer GS v) := fun v =>
+    @Subtype.fintype GS (fun g => g ∈ stabilizer GS v) (fun g => decidable_of_iff (g • v = v) Iff.rfl) _
+  letI : ∀ e : Cycles α, Fintype (stabilizer GS e) := fun e =>
+    @Subtype.fintype GS (fun g => g ∈ stabilizer GS e) (fun g => decidable_of_iff (g • e = e) Iff.rfl) _
+  letI : ∀ f : Cycles (σ * α), Fintype (stabilizer GS f) := fun f =>
+    @Subtype.fintype GS (fun g => g ∈ stabilizer GS f) (fun g => decidable_of_iff (g • f = f) Iff.rfl) _
   obtain ⟨g, hg⟩ := exists_genus_nonneg σ α hinv hfix hconn
   obtain ⟨hA, hYA⟩ := quotient_genus hσA hαA hinv hfix hEA hconn
   obtain ⟨hS, hYS⟩ := quotient_genus hσS hαS hinv hfix hES hconn

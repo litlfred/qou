@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L788",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L788",
+      "ref": "docs/coordination/owner-rulings.md#L987",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L987",
       "quote": "Chirality bit χ … 2 is a normalisation → [2]_q as part of probabolity like reading? … of two choices gives a preferences, prefences is what cooreponds to dlex sign. … two braid steps to define something that closes to loop (like neutrino)"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 788"
+      "note": "from owner-rulings.md line 987"
     }
   ],
   "summary": "The q-walk's preference (drift q − q⁻¹, bar-odd) is read as a candidate for the open chirality bit χ, as a conjecture only",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L788",
+  "targetLabel": "docs/coordination/owner-rulings.md#L987",
   "tags": {
     "roles": [
       "adjudicator",

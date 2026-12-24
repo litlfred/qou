@@ -1,7 +1,7 @@
 {
-  "audit": "Phase A.1 \u2014 Full Schur-Weyl Markov decomposition",
-  "generated": "2026-05-02T06:36:54.848922+00:00",
-  "q_0": "1.1099785955541805",
+  "audit": "Phase A.1 — Full Schur-Weyl Markov decomposition",
+  "generated": "2026-12-16T00:09:33.212930+00:00",
+  "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "atoms": [
     {
       "atom": "D",
@@ -12,7 +12,7 @@
       "p_n": 11,
       "n_partitions_used": 11,
       "n_skipped": 0,
-      "abs_value_at_q0": "0.0051265414130566064663149994189592974485465220262891",
+      "abs_value_at_q0": "0.005126539577324327042313160110073156126749947071518777405386922218474230324999356933526",
       "length_distribution": {
         "1": 1,
         "2": 3,
@@ -21,7 +21,7 @@
         "5": 1,
         "6": 1
       },
-      "time_seconds": 0.002395153045654297
+      "time_seconds": "0.0110172"
     },
     {
       "atom": "3He",
@@ -32,7 +32,7 @@
       "p_n": 30,
       "n_partitions_used": 30,
       "n_skipped": 0,
-      "abs_value_at_q0": "0.00037683897942726386359325881305672117951263196735737",
+      "abs_value_at_q0": "0.0003768387418147560771369560811070446622177771316898013233743316576392789572932220484319",
       "length_distribution": {
         "1": 1,
         "2": 4,
@@ -44,7 +44,7 @@
         "8": 1,
         "9": 1
       },
-      "time_seconds": 0.02577376365661621
+      "time_seconds": "0.108721"
     },
     {
       "atom": "3H",
@@ -55,7 +55,7 @@
       "p_n": 30,
       "n_partitions_used": 30,
       "n_skipped": 0,
-      "abs_value_at_q0": "0.00030975402666632226146794867558339182558611676632362",
+      "abs_value_at_q0": "0.0003097538355886508473767688166609577813275486918970406891358572546688267676035987811488",
       "length_distribution": {
         "1": 1,
         "2": 4,
@@ -67,7 +67,7 @@
         "8": 1,
         "9": 1
       },
-      "time_seconds": 0.026443004608154297
+      "time_seconds": "0.109981"
     },
     {
       "atom": "4He",
@@ -78,7 +78,7 @@
       "p_n": 77,
       "n_partitions_used": 77,
       "n_skipped": 0,
-      "abs_value_at_q0": "0.000027725932551948972197174714531858201934708560678983",
+      "abs_value_at_q0": "0.00002772590676161154420909591268391602270346214947611804767630590590650819025093638284426",
       "length_distribution": {
         "1": 1,
         "2": 6,
@@ -93,8 +93,18 @@
         "11": 1,
         "12": 1
       },
-      "time_seconds": 29.722352266311646
+      "time_seconds": "8.56521"
     }
   ],
-  "interpretation": "Sums Plancherel weight \u00d7 q-Hecke character over ALL partitions of 3A (not just length-\u2264-2). Compared with the prior length-\u2264-2 Schur path; the difference is the contribution from length-3+ partitions that the 2-variable Schur formula was forcing to zero."
+  "interpretation": "Sums Plancherel weight × q-Hecke Hoefsmit character in 85-dps mpmath over ALL partitions of 3A (not just length-<=2), capturing the contribution from length-3+ partitions across D, 3He, 3H, and 4He.",
+  "scriptFile": "audit_2026_05_02_phase_a1_full_schur_weyl.py",
+  "durationMs": 0,
+  "scriptHash": "9e92e868a209",
+  "scriptCommitSha": "40d79b315779c55cb5627142e4c0d548f5a4acdf",
+  "commitSha": "40d79b315779c55cb5627142e4c0d548f5a4acdf",
+  "engine": "mpmath",
+  "computedAt": "2026-12-16T00:09:33.956728+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

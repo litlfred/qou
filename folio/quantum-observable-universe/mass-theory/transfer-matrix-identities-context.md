@@ -1,4 +1,4 @@
-## Corollaries
+**Corollaries**
 
 **Nuclear binding from mixed crossings only.**
 Identity (i) means that adjacent $pp$ and $nn$ crossings

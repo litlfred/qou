@@ -36,8 +36,8 @@ lives in the probe.
 -- Ref: [leitner2026] `def:crossing-energy`,
 --      `prop:antiparticle-crossing-reversal`, beans `qou-fi93` / `qou-hjs8`
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
 
 namespace QOU.Observations.CrossingEnergyBarSplit
@@ -76,65 +76,29 @@ theorem mirror_swaps_ring (np nm : R) (q : Rˣ) :
   unfold crossingEnergyR crossingEnergyBarR
   ring
 
-end CommRingUnits
-
-variable {K : Type*} [Field K]
-
-/-- The crossing energy of a braid with `np` positive and `nm` negative
-crossings: `def:crossing-energy` weights `L₊` by `q` and `L₋` by `−q⁻¹`, and
-SUMS them.  The sum, rather than a product, is what makes this inhomogeneous
-in `q` and hence not bar-even. -/
-def crossingEnergy (np nm q : K) : K := np * q - nm * q⁻¹
-
-/-- The bar involution `q ↦ q⁻¹` applied to the crossing energy. -/
-def crossingEnergyBar (np nm q : K) : K := np * q⁻¹ - nm * q
-
-/-- `crossingEnergyBar` really is `crossingEnergy` at `q⁻¹` — stated so the
-name is not taken on trust. -/
-theorem crossingEnergyBar_eq (np nm q : K) :
-    crossingEnergyBar np nm q = crossingEnergy np nm q⁻¹ := by
-  unfold crossingEnergyBar crossingEnergy
-  rw [inv_inv]
-
-/-- **The bar-EVEN part carries the WRITHE.** -/
-theorem bar_even_eq_writhe (np nm q : K) :
-    crossingEnergy np nm q + crossingEnergyBar np nm q
-      = (np - nm) * (q + q⁻¹) := by
-  unfold crossingEnergy crossingEnergyBar
-  ring
-
-/-- **The bar-ODD part carries the CROSSING NUMBER.** -/
-theorem bar_odd_eq_crossing_number (np nm q : K) :
-    crossingEnergy np nm q - crossingEnergyBar np nm q
-      = (np + nm) * (q - q⁻¹) := by
-  unfold crossingEnergy crossingEnergyBar
-  ring
-
-/-- **The mirror swaps `n₊` and `n₋`** (`prop:antiparticle-crossing-reversal`
-item 2: negate, then `q ↔ q⁻¹`).  So the writhe is negated and the crossing
-number is preserved: the bar-ODD part is the mirror-invariant one. -/
-theorem mirror_swaps (np nm q : K) :
-    -crossingEnergyBar np nm q = crossingEnergy nm np q := by
-  unfold crossingEnergy crossingEnergyBar
-  ring
-
-/-- **A ratio of two bar-ODD quantities is bar-EVEN.**  This is the mechanism:
-`[n]_q`'s numerator and denominator are each bar-odd, so the bar acts on the
-ratio as `(−f)/(−g) = f/g` and the bar-odd content cancels.  Stated
-abstractly — `fb`/`gb` are the barred values, and the hypotheses say each is
-the negation of its unbarred partner — so it applies to any such ratio, not
-only to `[n]_q`. -/
-theorem bar_odd_ratio_is_bar_even {f g fb gb : K}
+/-- **A ratio of two bar-ODD quantities is bar-EVEN** (cross-multiplied and unit-denominator forms
+over `[CommRing R]`). `[n]_q`'s numerator and denominator are each bar-odd, so the bar acts on the
+ratio as `(-f) * (-g)⁻¹ = f * g⁻¹` and the bar-odd content cancels. -/
+theorem bar_odd_ratio_is_bar_even {f fb : R} {g gb : Rˣ}
     (hf : fb = -f) (hg : gb = -g) :
-    fb / gb = f / g := by
-  rw [hf, hg, neg_div_neg_eq]
+    fb * (↑gb⁻¹ : R) = f * (↑g⁻¹ : R) := by
+  subst hf hg
+  have hneg : (↑((-g)⁻¹ : Rˣ) : R) = -(↑g⁻¹ : R) := by
+    symm
+    apply Units.eq_inv_of_mul_eq_one_left
+    calc (↑(-g : Rˣ) : R) * -(↑g⁻¹ : R) = (-(g : R)) * -(↑g⁻¹ : R) := rfl
+      _ = (g : R) * (↑g⁻¹ : R) := by ring
+      _ = 1 := g.mul_inv
+  change -f * (↑((-g)⁻¹ : Rˣ) : R) = f * (↑g⁻¹ : R)
+  rw [hneg]
+  ring
 
-/-- The q-integer's numerator and denominator, related by the identity that
-makes the constructive candidate explicit: `qⁿ − q⁻ⁿ = [n]_q · (q − q⁻¹)`.
-Stated for an arbitrary `num`, so it is the *algebra* of not-dividing rather
-than a claim about any particular `n`. -/
-theorem undivided_eq (num q : K) (h : q - q⁻¹ ≠ 0) :
-    (num / (q - q⁻¹)) * (q - q⁻¹) = num :=
-  div_mul_cancel₀ num h
+/-- The q-integer's numerator and denominator, related over `[CommRing R]` by the unit-step
+identity `qⁿ − q⁻ⁿ = [n]_q · (q − q⁻¹)` for any unit step `h : Rˣ` (`h = q − q⁻¹`). -/
+theorem undivided_eq (num : R) (h : Rˣ) :
+    (num * (↑h⁻¹ : R)) * (h : R) = num := by
+  rw [mul_assoc, h.inv_mul, mul_one]
+
+end CommRingUnits
 
 end QOU.Observations.CrossingEnergyBarSplit

@@ -2,7 +2,7 @@
 """
 split-bound-volume — cut a bound journal issue into per-paper documents.
 
-`library-relevance-rank.py` flags documents whose section list carries
+It is for a document whose section list carries
 three or more Introduction/References headings. Two things produce that
 and they want opposite handling: a **thesis** is one coherent work whose
 chapters each have their own furniture and must be left alone, while a

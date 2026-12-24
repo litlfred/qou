@@ -89,7 +89,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _COMP = os.path.abspath(os.path.join(_HERE, ".."))
@@ -252,12 +252,12 @@ def main() -> int:
 
     # convenience roll-ups for the witness
     rows = [
-        {"A": 2, "target_rho": 1.0, "C_A_2_cap": 1.0,
-         "classical_A!/2!": 1.0, "graded_q0_ratio": 1.0},
-        {"A": 3, "target_rho": float(T3), "C_A_2_cap": float(cap3),
-         "classical_A!/2!": float(rho_cl_3), "graded_q0_ratio": float(rho_grad_3)},
-        {"A": 4, "target_rho": float(T4), "C_A_2_cap": float(cap4),
-         "classical_A!/2!": float(rho_cl_4), "graded_q0_ratio": float(rho_grad_4)},
+        {"A": 2, "target_rho": 1, "C_A_2_cap": 1,
+         "classical_A!/2!": 1, "graded_q0_ratio": 1},
+        {"A": 3, "target_rho": fmt(T3), "C_A_2_cap": int(cap3),
+         "classical_A!/2!": int(rho_cl_3), "graded_q0_ratio": fmt(rho_grad_3)},
+        {"A": 4, "target_rho": fmt(T4), "C_A_2_cap": int(cap4),
+         "classical_A!/2!": int(rho_cl_4), "graded_q0_ratio": fmt(rho_grad_4)},
     ]
 
     all_passed = all(a["passed"] for a in assertions)

@@ -7,12 +7,12 @@ export default chapter({
     section({
       title: "The basis of $\\mathfrak{sp}_2$",
       label: "sec:sp2-basis",
-      blocks: ["sp2-commutator-table"],
+      blocks: ["fl-hp1-introduction", "sp2-commutator-table", "fl-hp1-kappa", "fl-bruhat-quatrisson-hp1", "fl-bruhat-quatrisson-hp1-proof"],
     }),
     section({
       title: "The Bruhat quatrisson structure in coordinates",
       label: "sec:hp1-coordinates",
-      blocks: ["hp1-radial-factor"],
+      blocks: ["fl-hp1-coset-representative", "hp1-radial-factor", "fl-hp1-rank"],
     }),
   ],
 });

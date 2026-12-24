@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b99736f3ef2a",
+          "ts": "ae1e1acf149b",
+          "lean": "77a7b34c0aec",
+          "lean_statement": "a90fe53d7b64"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "gtt-pnle-1215",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:40:39.907Z",
+        "reviewed_sha": "f7e1bed2e22b32b997f56c1bd897f0205e8b34cf",
+        "evidence": "GenerationTwistTrace.lean: (1) hecke_char_factor (any CommRing, q*qi=1), twist_eigen; (2) trace_step (tr: A->+K, K-linear, h arbitrary; statement is the h=q-q^-1 specialisation); (3) trace_twist_step (pair map) + twist_step_trace_det (trace h^2+2=q^2+qi^2, det 1). Proof narrative = same argument (Hecke factorisation, sigma^k(h sigma+1)x with Algebra.commutes, k=0,1 substitution). No measured value.",
+        "notes": "Items all matched. Trailing prose flags: (a) 'the ratio of consecutive generations tends to q^2' is false as stated when the q^2-mode coefficient vanishes (then q^-2; the Lean docstring says 'q^2 (or q^-2)'). Fix: 'tends to q^2 whenever the q^2 component is nonzero'. (b) 'A per-generation factor much larger than q^2 cannot come from such a weight' and the Burau sentence are unproved and not marked; the proof's closing line marks only the ratio remark. Fix: extend it to 'The closing remarks (ratios, per-generation factor, Burau) are not part of the Lean statement.' (c) 'convention-D Markov trace among them' assumes that trace is K-linear and additive; add a cite or link."
+      },
+      {
+        "field_hash": {
+          "md": "6b5e2d9620f5",
+          "ts": "ae1e1acf149b",
+          "lean": "77a7b34c0aec",
+          "lean_statement": "a90fe53d7b64"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "gtt-pnle-1215",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:46:33.487Z",
+        "reviewed_sha": "856f5f9037cbfccde703e2e485b60b848aa8bdb3",
+        "evidence": "1↔hecke_char_factor (CommRing, q*qi=1), twist_eigen; 2↔trace_step (tr:A→+K, K-linear via algebraMap, k:ℕ, x:A); 3↔trace_twist_step, twist_step_trace_det (trace h²+2=q²+qi², det 1)",
+        "notes": "No mismatches. Lean's trace_step takes general h; statement specialises h=q−q⁻¹ (harmless). Closing remarks (Markov-trace example, q² limit when q² component nonzero, Burau) explicitly marked outside Lean in proof's last line. No measured values."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:46:33.487Z"
+}

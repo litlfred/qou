@@ -12,9 +12,11 @@
   ],
   "label": "rem:observable-mtc-remark",
   "kind": "remark",
-  "title": "Semisimplicity, simple objects and modularity at $q = \\zeta_N$",
+  "title": "Semisimplicity, simple objects and modularity at $q = e^{i\\pi/N}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observable-mtc"
+    "papers/quantum-observable-universe/blocks/def-observable-mtc",
+    "papers/quantum-observable-universe/blocks/prop-observable-mtc-modular",
+    "papers/quantum-observable-universe/blocks/prop-truncated-category-every-root"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-observable-mtc",
   "cites": [

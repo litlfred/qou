@@ -38,6 +38,14 @@ Run: python3 -u computations/alpha_em_b2_tau_w_freedom_probe.py 2>&1 | tee /tmp/
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -54,7 +62,7 @@ set_compute_dps()
 SHAPE = (4, 1)
 DIM = 4
 TAU0_IM = mp.mpf("0.186676")
-ALPHA_EM = mp.mpf("1") / mp.mpf("137.035999084")
+ALPHA_EM = mp.mpf("1") / _ALPHA_EM_INV
 
 
 def _q0():

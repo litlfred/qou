@@ -8,4 +8,4 @@ The idea is to split the inverse pivot along the blocks of $H_{n+1}$, where it i
 $$
   E_n(e_\mu\,\alpha^{-1}) = \sum_\lambda \Delta_{\mu\lambda}^{-1}\,w_{\mu\lambda}\,e_\mu = \Bigl(\sum_\lambda \frac{y_\lambda}{y_\mu}\,\Delta_{\mu\lambda}^{-1}\Bigr) e_\mu ,
 $$
-which is the Kron reduction of the star of the Bratteli graph at $\mu$. The steps are checked in Lean as `pivot_on_block`, `block_pivot_inverse`, `expect_central_commutes`, `blockCentreScalar_of_endBlock`, `edge_weight_exists`, `star_formula` and `edge_weight_mul_markov`.
+which is the Kron reduction of the star of the Bratteli graph at $\mu$.

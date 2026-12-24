@@ -6,7 +6,7 @@ export default proposition({
     ref: "qou:QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_complete",
   },
   title:
-    "Bar-parity obstruction of the $\\mathfrak{Q}_\\beta$ cumulant ladder at $z_D = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation",
+    "Bar-parity obstruction of the $\\mathfrak{Q}_\\beta$ cumulant ladder at $z = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation",
   uses: [
     "def:bar-involution",
     "def:quantum-planck-constant",
@@ -35,6 +35,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): the symmetric parameter was written \"$z_C(s) := s/(1 + s^2)$\" (5 occurrences, lines 3 and 27), renamed $z_{\\mathrm{sym}}$ in prose because the subscript C is the excised \"Convention C\" label (owner ruling 2026-11-24, qou-xu3c). Same expression; no mathematical change." },
     {
       kind: "note",
       date: "2026-12-02",

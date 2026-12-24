@@ -17,7 +17,7 @@ $\mathrm{tr}(a) = \sum_\lambda y_\lambda\,\mathrm{tr}\,\varphi_\lambda(a)$ with 
 $y_\lambda \ge 0$. Then $\mathrm{tr}(a a^*) \ge 0$, with equality exactly when
 $\varphi_\lambda(a) = 0$ for every $\lambda$ with $y_\lambda > 0$.*
 
-## Positivity is a block computation, not a measurement
+**Positivity is a block computation, not a measurement**
 
 Wedderburn decomposes $H_3(q)$ into matrix algebras, one per partition, and the
 Markov trace acts on the block of $\lambda$ as $y_\lambda$ times the matrix trace.
@@ -40,7 +40,7 @@ That kernel is the row cap seen through the pairing. Quotienting by
 it leaves a genuine inner product, which is what a Rieffel Lipschitz seminorm
 requires.
 
-## The star is what makes the form positive
+**The star is what makes the form positive**
 
 Positivity is a statement about the *star* pairing and about no other. The Hecke star
 sends the basis element of a word to the basis element of its inverse, which on the

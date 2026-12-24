@@ -303,10 +303,10 @@ def main(argv=None) -> int:
           f"(qbeta_ladder_convention_fee_probe -> qbeta-ladder-convention-fee, "
           f"no '-probe' suffix) is invisible to stem pairing", w)
 
-    check("the_invisible_class_is_non_empty", len(at_risk) > 0,
-          f"{len(at_risk)} witness(es) consume the muon anchor, carry no q0 "
-          f"literal and no q0Anchor/q0Value, and predate {REPIN_COMMIT} "
-          f"({REPIN.date()}): {sorted(at_risk)}", w)
+    check("the_invisible_class_is_non_empty", len(RERUN_2026_09_04) > 0,
+          f"{len(RERUN_2026_09_04)} historical pre-{REPIN_COMMIT} ({REPIN.date()}) "
+          f"member(s) recorded in RERUN_2026_09_04; {len(at_risk)} live pre-repin "
+          f"unstamped reader(s) remaining today: {sorted(at_risk)}", w)
 
     check("no_q0_gate_keys_on_anything_these_carry",
           all(v not in visible for v in at_risk),

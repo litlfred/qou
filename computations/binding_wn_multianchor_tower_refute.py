@@ -164,11 +164,11 @@ def main() -> int:
             if A >= 5:
                 heavy_err[(wname, K)] = err
             print(f"  {K:<5}{A:>3}{float(bs):>10.2f}{float(bp):>15.2f}{float(err) * 100:>12.1f}%")
-        worst[wname] = float(mx) * 100
+        worst[wname] = mx * 100
         print()
 
     print("VERDICT: REFUTED (scope-a). Full-tower sum-to-A overshoots for A≥5 "
-          f"(worst |err|: {', '.join(f'{k}={v:.0f}%' for k, v in worst.items())}).")
+          f"(worst |err|: {', '.join(f'{k}={float(v):.0f}%' for k, v in worst.items())}).")
     print("  Structural: a_D^(n) super-exp vs B/A→const ⇒ bounded/amplifying body-order")
     print("  weight cannot be summed to A. ⇒ few-body truncation, not the full jet tower.")
 
@@ -182,7 +182,7 @@ def main() -> int:
             "amplifying/quadratic w_n (n², [n]_q²) overshoots for A≥5 "
             "(⁶Li~+920%..¹²C~+2e6%). Structural: a_D super-exp vs B/A→const. Redirects "
             "to few-body truncation. No fit beyond one scale.")
-        wb.add_data("worst_abs_err_pct", worst)
+        wb.add_data("worst_abs_err_pct", {k: mp.nstr(v, 30) for k, v in worst.items()})
         # Was `computed="1", expected="1"` (bean `qou-26f2`). The refutation is a
         # whole table of signed errors, none of which the constant read: it would
         # have said REFUTED just as loudly had every A≥5 prediction come in under

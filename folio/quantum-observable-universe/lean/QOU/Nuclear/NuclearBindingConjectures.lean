@@ -203,28 +203,27 @@ end Preformation
 Each is a `Prop`-valued or data class with no instance (§3b-cond). -/
 
 /-- **Conjecture (no instance): uniform-sphere FCC charge geometry** (`conj:uniform-sphere-fcc-charge`).
-The protons of a nucleus of mass number `A` are spread uniformly over a ball whose volume is `A`
+The protons of a nucleus of mass number `A ≥ 1` are spread uniformly over a ball whose volume is `A`
 FCC Wigner–Seitz cells of nearest-neighbour distance `ℓ` (cell volume `ℓ³/√2`); `κ` stands for
 the ball-volume factor `4π/3` (a label; no transcendental is evaluated here). The Coulomb energy
 is the `Z(Z − 1)` uniform-sphere law `E_C·R = (3/5)·Z(Z − 1)` in units of `αħc`, stated cleared of
-its denominator: `5·E_C·R = 3·Z(Z − 1)`. -/
-class UniformSphereFccCharge (K : Type*) [CommRing K] where
-  κ : K
-  ℓ : K
-  r0 : K
-  sqrt2 : K
+its denominator: `5·E_C·R = 3·Z(Z − 1)`. The lengths, the radius `R` and the energy `coulomb` are
+parameters, so an instance is a claim about them, not a choice of them. The laws are asked for
+`A ≥ 1` only: at `A = 0` the radius is zero and no energy satisfies them
+(`UniformSphereVersusSites.no_law_at_zero`). -/
+class UniformSphereFccCharge (K : Type*) [CommRing K] (κ ℓ r0 sqrt2 : K) (R : ℕ → K)
+    (coulomb : ℕ → ℕ → K) : Prop where
   sqrt2_sq : sqrt2 * sqrt2 = 2
   fcc_cell : κ * r0 ^ 3 * sqrt2 = ℓ ^ 3
-  R : ℕ → K
-  radius_cube : ∀ A : ℕ, R A ^ 3 = r0 ^ 3 * A
-  coulomb : ℕ → ℕ → K
-  coulomb_eq : ∀ Z A : ℕ, 5 * (coulomb Z A * R A) = 3 * ((Z : K) * ((Z : K) - 1))
+  radius_cube : ∀ A : ℕ, 1 ≤ A → R A ^ 3 = r0 ^ 3 * A
+  coulomb_eq : ∀ Z A : ℕ, 1 ≤ A → 5 * (coulomb Z A * R A) = 3 * ((Z : K) * ((Z : K) - 1))
 
 /-- Under the conjecture, the one pp pair of ³He has `E_C · R = 6/5` (units `αħc`), that is
 `5·E_C·R = 6`. -/
-theorem UniformSphereFccCharge.he3 {K : Type*} [CommRing K] [h : UniformSphereFccCharge K] :
-    5 * (h.coulomb 2 3 * h.R 3) = 6 := by
-  rw [h.coulomb_eq]; push_cast; norm_num
+theorem UniformSphereFccCharge.he3 {K : Type*} [CommRing K] {κ ℓ r0 sqrt2 : K} {R : ℕ → K}
+    {coulomb : ℕ → ℕ → K} (h : UniformSphereFccCharge K κ ℓ r0 sqrt2 R coulomb) :
+    5 * (coulomb 2 3 * R 3) = 6 := by
+  rw [h.coulomb_eq 2 3 (by norm_num)]; push_cast; norm_num
 
 /-- **Conjecture (no instance): the α-cluster formation probability is at most one**
 (`conj:alpha-preformation-unity`, restated as a bound by the owner, 2026-12-04). The width of an
@@ -293,7 +292,7 @@ theorem tower_unit_over_U1 {K : Type*} [CommRing K] (q me u1 uf : K) (hq : IsUni
   apply (hq.mul hq1).mul_right_cancel
   linear_combination (q ^ 4 + 1) * h1 - hf
 
-/-- **Conjecture (no instance): the colour-fidelity bond premise** (`conj:colour-fidelity-bond-premise`).
+/-- **Conjecture (no instance): the colour-fidelity bond premise** (`ident:colour-fidelity-bond-premise`).
 In cell G every bond is the same piece, so the binding is piece-local: `B(A) = (A − 1)·b`. -/
 class ColourFidelityBondPremise (K : Type*) [CommRing K] where
   b : K

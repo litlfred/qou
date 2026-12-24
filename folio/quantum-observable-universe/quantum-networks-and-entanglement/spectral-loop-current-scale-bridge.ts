@@ -20,6 +20,7 @@ export default proposition({
     "current-rerouting",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): with no Lean" },
     {
       kind: "status",
       date: "2026-12-01",

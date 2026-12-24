@@ -5,9 +5,9 @@ published headline's SIGN.
 
 Bean `qou-54g5`, blockers (A) sign convention and (B) no producer reaches N=5.
 
-# Ref: folio/quantum-observable-universe/mass-theory/q-beta-categorical-precision-ladder.md
-# Ref: folio/quantum-observable-universe/mass-theory/q-beta-categorical-precision-ladder-table2-data.md
-# Ref: folio/quantum-observable-universe/mass-theory/q-beta-categorical-precision-ladder-table3-data.md
+# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.md
+# Ref: folio/quantum-observable-universe/observations/q-beta-categorical-precision-ladder-table2-data.md
+# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder-table3-data.md
 
 EVERYTHING HERE IS CONVENTION C (z = sqrt(q)/(q+1)), the frame the block was
 written in.  The D-frame ladder does not exist (bean `qou-cds1`); nothing here
@@ -119,6 +119,13 @@ mpmath end to end; no float64; no mpf(str(<float64>)).
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import sys as _sys
 import pathlib as _pl
@@ -131,8 +138,13 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import (  # noqa: E402
-    M_E_MEV, Q_NEUTRON_MEV, q_at, q_muon_at,
+    M_E_MEV, q_at, q_muon_at,
 )
+# This probe reproduces figures recorded against the AME-2020-derived decay
+# energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
+# 2022 since the owner ruling of 2026-12-22.
+from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
 
 set_compute_dps()
 
@@ -409,7 +421,7 @@ def main() -> int:
           "674.83 ppm vs 73.79 ppm -- a different N=1 rung, so the declared "
           "producer is not table 2's generator and never was")
     check("declared_producer_carries_no_c5",
-          "c_5" not in json.dumps(d))
+          "c_5" not in json.dumps(d, default=_mpf_strict_json_default))
 
     # ---- which c_5 -----------------------------------------------------
     c_live = coefficients(q_pr, "live", "live")

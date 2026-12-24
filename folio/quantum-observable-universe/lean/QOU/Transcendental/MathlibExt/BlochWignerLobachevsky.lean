@@ -1,4 +1,7 @@
+import BraidKnotOctonion.IdealTetrahedronShape
+import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.RegularTetAnglesSum
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.LobPi
+import QOU.Core.FiveTwoSaddleCubic
 
 /-!
 # The general Bloch–Wigner `D` via Lobachevsky — reaching `5₂`
@@ -106,7 +109,12 @@ case the corpus already trusts.
 The earlier steps of this file are a chain of modules under `BlochWignerLobachevsky/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T1 blochWigner_eq_vol_div_three
+This file is split into a chain under `BlochWignerLobachevsky/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 tetAngles_sum_eq_pi
 -/
 
 namespace BlochWignerLobachevsky
@@ -131,41 +139,8 @@ noncomputable def tetAngle₃ (z : ℂ) : ℝ := (1 - 1 / z).arg
 /-- The three Möbius images have **positive imaginary part** whenever `z` does:
 the upper half plane is preserved. This is what makes them genuine angles. -/
 theorem tet_im_pos (z : ℂ) (hz : 0 < z.im) :
-    0 < (1 / (1 - z)).im ∧ 0 < (1 - 1 / z).im := by
-  have hz0 : z ≠ 0 := by
-    intro h; rw [h] at hz; simp at hz
-  have h1z : (1 : ℂ) - z ≠ 0 := by
-    intro h
-    have h' : ((1 : ℂ) - z).im = 0 := by rw [h]; simp
-    simp only [Complex.sub_im, Complex.one_im, zero_sub, neg_eq_zero] at h'
-    exact absurd h' (ne_of_gt hz)
-  have hnz : 0 < Complex.normSq z := Complex.normSq_pos.mpr hz0
-  have hn1z : 0 < Complex.normSq (1 - z) := Complex.normSq_pos.mpr h1z
-  constructor
-  · rw [one_div, Complex.inv_im]
-    have him : ((1 : ℂ) - z).im = -z.im := by simp
-    rw [him, show - -z.im / Complex.normSq (1 - z)
-        = z.im / Complex.normSq (1 - z) by ring]
-    exact div_pos hz hn1z
-  · have him : ((1 : ℂ) - 1 / z).im = -(1 / z).im := by simp
-    rw [him, one_div, Complex.inv_im,
-      show -(-z.im / Complex.normSq z) = z.im / Complex.normSq z by ring]
-    exact div_pos hz hnz
-
-/-- For `Im w > 0` the argument lies in the **open** interval `(0, π)`. -/
-theorem arg_mem_Ioo_of_im_pos (w : ℂ) (hw : 0 < w.im) :
-    0 < w.arg ∧ w.arg < Real.pi := by
-  constructor
-  · rcases lt_or_eq_of_le (Complex.arg_nonneg_iff.mpr hw.le) with h | h
-    · exact h
-    · exfalso
-      have := Complex.arg_eq_zero_iff.mp h.symm
-      exact absurd this.2 (ne_of_gt hw)
-  · rcases lt_or_eq_of_le (Complex.arg_le_pi w) with h | h
-    · exact h
-    · exfalso
-      have := Complex.arg_eq_pi_iff.mp h
-      exact absurd this.2 (ne_of_gt hw)
+    0 < (1 / (1 - z)).im ∧ 0 < (1 - 1 / z).im :=
+  QOU.MathlibExt.mobius_im_pos z hz
 
 /-! **The three angles multiply their shapes to `−1`:**
 `z · (1/(1−z)) · (1 − 1/z) = −1`. Pure algebra, and the source of the `π`; it is
@@ -347,27 +322,15 @@ theorem BlochWigner_lob_real_eq_zero (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
       linarith
     exact Complex.arg_ofReal_of_neg hneg
 
-/-- The **regular** ideal tetrahedron `z = e^{iπ/3}` has all three angles equal
-to `π/3` — the degenerate case where the general formula must reproduce the
-corpus's figure-8 value. Recorded as the angle statement, which is what
-`tetAngles_sum_eq_pi` constrains; the exact identity `D(e^{iπ/3}) = Cl₂(π/3)`
-follows from the Clausen duplication formula `Cl_2_duplication` above. -/
-theorem regular_tet_angles_sum :
-    Real.pi / 3 + Real.pi / 3 + Real.pi / 3 = Real.pi := by ring
-
 /-! ## Part 4 — the `5₂` shape
 
 `5₂`'s saddle cubic is `y³ − 2y² + 3y − 1`; the Landen substitution
 `z = y/(y−1)` carries its roots to those of `z³ − z² + 1`. Both are stated as
 algebraic identities over a generic `CommRing` (§7c). -/
 
-/-- The `5₂` saddle cubic. -/
-def fiveTwoSaddleCubic {R : Type*} [CommRing R] (y : R) : R :=
-  y ^ 3 - 2 * y ^ 2 + 3 * y - 1
-
-/-- The `5₂` shape cubic, the Landen image of the saddle cubic. -/
-def fiveTwoShapeCubic {R : Type*} [CommRing R] (z : R) : R :=
-  z ^ 3 - z ^ 2 + 1
+/-! The two cubics are defined over a generic `CommRing` in
+`QOU.Core.FiveTwoSaddleCubic` and kept here by `export`. -/
+export QOU.Core.FiveTwoSaddleCubic (fiveTwoSaddleCubic fiveTwoShapeCubic)
 
 /-! **The Landen substitution `z = y/(y−1)` carries the saddle cubic to the
 shape cubic**: if `y ≠ 1` is a root of `fiveTwoSaddleCubic`, then `z = y/(y−1)` is a

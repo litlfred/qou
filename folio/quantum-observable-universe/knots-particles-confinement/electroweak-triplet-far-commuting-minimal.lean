@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.ParticleInteractions.electroweak_triplet_far_commuting_minimal — `thm:ew-triplet-far-commuting-minimal`
 
 The **physics-free** mathematical core of the electroweak selection principle
-(C1 of `conj:electroweak-higgs-torus-link-triplet`). Two elementary facts,
+(C1 of `ident:electroweak-higgs-torus-link-triplet`). Two elementary facts,
 both Lean-proved sorry-free:
 
 * **Far-commuting minimality.** Three pairwise *far-commuting* braid

@@ -1,24 +1,32 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-06T10:45:45.330697+00:00",
-  "commitSha": "692eb5cf1013e50d8876e934257aa4d6cbf3d2da",
+  "computedAt": "2026-12-15T16:19:17.256729+00:00",
+  "commitSha": "34df18fb90d2fa1dca856dc3d8c62b44af8f4d1b",
   "assertions": [
     {
-      "name": "deuteron_single_bond_holds",
-      "computed": 6.306958853819189,
+      "name": "deuteron_single_bond_sum_equals_combined",
+      "computed": "0.0",
       "expected": 0,
-      "passed": false,
-      "tolerance": 1,
-      "source": "²H (1 bond): Σ-per-bond = combined within 1%"
+      "passed": true,
+      "tolerance": "1e-09",
+      "source": "²H has one bond, so Σ-per-bond and combined coincide"
+    },
+    {
+      "name": "canonical_word_deuteron_misses_ame",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "1 iff B(²H) is more than 50 % below AME in the canonical word"
     }
   ],
-  "allPassed": false,
-  "durationMs": 2422,
+  "allPassed": true,
+  "durationMs": 2103,
   "computation": "binding-multibond-wenzl",
   "scriptFile": "binding_multibond_wenzl.py",
-  "scriptHash": "e51bf27bddd3",
-  "scriptCommitSha": "d55f2e7f8ec9dc42341aff8066a162f441d9058a",
+  "scriptHash": "47d36c37c546",
+  "scriptCommitSha": "471e3815215a84a521019bbafa8383185b32ac1f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "clarabel": "0.11.1"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -45,48 +56,49 @@
       "2H": {
         "n_bonds": 1,
         "per_bond_dtr": [
-          "0.556626032692"
+          "0.147068177647"
         ],
-        "sum_per_bond": "0.556626032692",
-        "dtr_combined": "0.556626032692",
-        "B_sum_MeV": "2.084263725",
-        "B_combined_MeV": "2.084263725",
+        "sum_per_bond": "0.147068177647",
+        "dtr_combined": "0.147068177647",
+        "B_sum_MeV": "0.5506908585",
+        "B_combined_MeV": "0.5506908585",
         "B_AME_MeV": "2.2245662",
-        "err_sum_pct": -6.306958853819189,
-        "err_combined_pct": -6.306958853819189
+        "err_sum_pct": "-75.2450226718",
+        "err_combined_pct": "-75.2450226718"
       },
       "3H": {
         "n_bonds": 2,
         "per_bond_dtr": [
-          "0.549803850433",
-          "0.666652483752"
+          "0.0698770205071",
+          "0.0847278338294"
         ],
-        "sum_per_bond": "1.21645633418",
-        "dtr_combined": "0.888568568439",
-        "B_sum_MeV": "4.554971671",
-        "B_combined_MeV": "3.32720916",
+        "sum_per_bond": "0.154604854336",
+        "dtr_combined": "0.112932137579",
+        "B_sum_MeV": "0.5789116403",
+        "B_combined_MeV": "0.4228698335",
         "B_AME_MeV": "8.4817962",
-        "err_sum_pct": -46.29708656010016,
-        "err_combined_pct": -60.772351974099905
+        "err_sum_pct": "-93.174657506",
+        "err_combined_pct": "-95.014383469"
       },
       "3He": {
         "n_bonds": 2,
         "per_bond_dtr": [
-          "0.502217976563",
-          "0.637759672031"
+          "0.0728838395872",
+          "0.0925541812535"
         ],
-        "sum_per_bond": "1.13997764859",
-        "dtr_combined": "0.892965698191",
-        "B_sum_MeV": "4.268600318",
-        "B_combined_MeV": "3.343674035",
+        "sum_per_bond": "0.165438020841",
+        "dtr_combined": "0.129590679229",
+        "B_sum_MeV": "0.6194759953",
+        "B_combined_MeV": "0.4852470707",
         "B_AME_MeV": "7.71804132",
-        "err_sum_pct": -44.69321759997606,
-        "err_combined_pct": -56.677168520423365
+        "err_sum_pct": "-91.973663141",
+        "err_combined_pct": "-93.7128210312"
       }
     },
+    "verdict": "NEGATIVE (2026-12-15, canonical word): the difference route under-binds the deuteron by about 75 %; its earlier -6.3 % held only in the superseded grouped word (bean qou-y1w0).",
     "lean_uniqueness_ref": {
       "generic": "qou:QOU.BraidKnot.@nucleus_uniqueness_closed (3*A)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   }

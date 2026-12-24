@@ -6,7 +6,7 @@ the electron knot is the trefoil 3_1 = T(2,3) = σ₀σ₁σ₀, a (2,3) TORUS k
 hence Seifert-fibered, hence NON-hyperbolic.  Its hyperbolic volume is 0
 (Gromov norm of a torus-knot complement = 0; KVC's convention sends the
 Kashaev limit of a non-hyperbolic knot to 0 — see
-content/.../mass-theory/kashaev-volume-conjecture.md, line "with the
+content/.../mass-archimedean-realisation/kashaev-volume-conjecture.md, line "with the
 convention that the right-hand side vanishes when K is not hyperbolic").
 
 Yet its ALGEBRAIC quantum volume — the Markov trace tr_M / Jones polynomial —
@@ -46,14 +46,19 @@ convention-robust; only the numeric evaluation depends on q₀.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import subprocess
 from datetime import datetime, timezone
-from decimal import Decimal, getcontext
+from decimal import Decimal, localcontext
 from pathlib import Path
-
-getcontext().prec = 60
 
 # PROTON-pinned substrate modulus — q₀ ≈ 1.10997858275138080759…
 #
@@ -92,6 +97,12 @@ def _sci(d: Decimal, n: int = 30) -> str:
 
 
 def compute() -> dict:
+    with localcontext() as _ctx:
+        _ctx.prec = max(60, _ctx.prec)
+        return _compute()
+
+
+def _compute() -> dict:
     q = Q0
     h = q - 1 / q                      # h = q − q⁻¹
     rootq = q.sqrt()
@@ -131,6 +142,12 @@ def compute() -> dict:
 
 
 def main() -> None:
+    with localcontext() as _ctx:
+        _ctx.prec = max(60, _ctx.prec)
+        return _main()
+
+
+def _main() -> None:
     started = datetime.now(timezone.utc)
     data = compute()
 
@@ -228,7 +245,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"allPassed={all_passed}")
     print(f"  tr_M(trefoil)@q0 = {data['trM_trefoil_at_q0']}  (|.|={data['abs_trM_trefoil_at_q0']})")
     print(f"  Jones(3_1)@q0    = {data['jones_trefoil_at_q0']}")

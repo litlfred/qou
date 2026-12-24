@@ -1,37 +1,35 @@
 Evaluating the continuant recurrence at $q_0 \approx 1.1100$ for $n = 0, 1, \ldots, 9$ yields coefficients. Their recurrence residuals are strictly bounded by $10^{-12}$.
 
-## Full normal form table
+**Full normal form table**
 
 See Table.
 
-Odd-$n$ torus knots $T_{2,n}$ with $n \leq 7$ exhaust the embeddable fermion spectrum on Bring's surface. The even-$n$ entries do not represent torus knots. They demonstrate the monotone growth of the net coefficient.
+Odd-$n$ torus knots $T_{2,n}$ with $n \leq 7$ exhaust the embeddable fermion spectrum on Bring's surface. The even-$n$ entries do not represent torus knots. The trace column is the convention-D Markov trace $\mathrm{tr}_M(\sigma_0^n) = a_n + z_D b_n$, $z_D = q^3/(q^2+1) \approx 0.6127$, which is $y_{(2)} q^n + y_{(1,1)}(-q^{-1})^n$ ([the continuant recurrence](#prop:lepton-continuant-recurrence)). It increases along odd $n$ and along even $n$ separately; the sign of the $(-q^{-1})^n$ term makes consecutive values alternate.
 
-## Lepton decay differences
-
-$$
-  \Delta\mathrm{net}(\tau \to e)
-  = \mathrm{net}(T_{2,7}) - \mathrm{net}(T_{2,3})
-  = 1.936 - 1.253
-  = +0.683
-$$
+**Lepton decay differences**
 
 $$
-  \Delta\mathrm{net}(\tau \to \mu)
-  = \mathrm{net}(T_{2,7}) - \mathrm{net}(T_{2,5})
-  = 1.936 - 1.560
-  = +0.376
+  \mathrm{tr}_M(T_{2,7}) - \mathrm{tr}_M(T_{2,3})
+  = 1.443 - 0.849
+  = +0.595
 $$
 
-The normal form difference ratio $\Delta(\tau \to e) / \Delta(\tau \to \mu) \approx 1.816$ reflects the crossing count difference. The $\tau \to e$ decay releases $4$ crossings. The $\tau \to \mu$ decay releases $2$ crossings. This ratio does not directly determine the physical branching ratio. The matrix element factorises through the weak vertex trace.
+$$
+  \mathrm{tr}_M(T_{2,7}) - \mathrm{tr}_M(T_{2,5})
+  = 1.443 - 1.121
+  = +0.322
+$$
 
-## Mass-ratio indicators
+The ratio of the two differences is $\approx 1.848$. The $\tau \to e$ step removes $4$ crossings and the $\tau \to \mu$ step removes $2$. This ratio does not directly determine the physical branching ratio. The matrix element factorises through the weak vertex trace.
+
+**Mass-ratio indicators**
 
 $$
-  \frac{\mathrm{net}(\mu)}{\mathrm{net}(e)}
-  = \frac{1.560}{1.253} = 1.245
+  \frac{\mathrm{tr}_M(T_{2,5})}{\mathrm{tr}_M(T_{2,3})}
+  = \frac{1.121}{0.849} = 1.322
   \qquad
-  \frac{\mathrm{net}(\tau)}{\mathrm{net}(e)}
-  = \frac{1.936}{1.253} = 1.545
+  \frac{\mathrm{tr}_M(T_{2,7})}{\mathrm{tr}_M(T_{2,3})}
+  = \frac{1.443}{0.849} = 1.701
 $$
 
-These values are not the physical mass ratios $m_\mu / m_e \approx 206.8$ and $m_\tau / m_e \approx 3477$. The net coefficients parameterise the topological complexity of the torus knot. Deriving the physical mass requires evaluating the full Seiberg–Witten integral over the jet bundle prolongation.
+These values are not the physical mass ratios $m_\mu / m_e \approx 206.8$ and $m_\tau / m_e \approx 3477$. The traces measure the closed torus knots at the level of the Hecke algebra; deriving the physical mass requires evaluating the full Seiberg–Witten integral over the jet bundle prolongation.
