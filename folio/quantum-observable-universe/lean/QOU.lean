@@ -9997,7 +9997,7 @@ import QOU.BraidsAndKnots.GenBraid.Tile
 import QOU.BraidsAndKnots.GenBraid.BandWord
 import QOU.BraidsAndKnots.GenBraid.BandIsotopy
 import QOU.BraidsAndKnots.GenBraid.BandSurface
-import QOU.BraidsAndKnots.GenBraid.ThreeStrandGenus
+import QOU.BraidsAndKnots.GenBraid.TwistKnotGenus
 import BraidKnotOctonion.FigureEightClosure
 import BraidKnotOctonion.FigureEightKashaev
 import HeckeTemperleyLieb.BorromeanColouredJones
