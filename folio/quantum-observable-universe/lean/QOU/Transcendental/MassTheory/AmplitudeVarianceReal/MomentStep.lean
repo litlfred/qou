@@ -15,13 +15,12 @@ namespace QOU.Archimedean.AmplitudeVarianceReal
 
 open MeasureTheory Real
 
-/-- The unnormalised even moment `∫ a²ᵏ e^{−S(a)} da`. -/
-noncomputable def rawMoment (T u v : ℝ) (k : ℕ) : ℝ := ∫ a : ℝ, a ^ (2 * k) * exp (-action T u v a)
-
 /-- **The moment equations hold for the integral.** Integration by parts of `a²ᵏ⁺¹ e^{−S}`. -/
 theorem moment_step {T u v : ℝ} (hT : 0 < T) (hu : 0 ≤ u) (hv : 0 ≤ v) (k : ℕ) :
-    T * rawMoment T u v (k + 1) = (1 + 2 * k) * rawMoment T u v k
-      - u * rawMoment T u v (k + 2) - v * rawMoment T u v (k + 3) := by
+    T * ∫ a : ℝ, a ^ (2 * (k + 1)) * exp (-action T u v a) =
+      (1 + 2 * k) * (∫ a : ℝ, a ^ (2 * k) * exp (-action T u v a))
+        - u * (∫ a : ℝ, a ^ (2 * (k + 2)) * exp (-action T u v a))
+        - v * ∫ a : ℝ, a ^ (2 * (k + 3)) * exp (-action T u v a) := by
   have hi := integrable_moment hT hu hv
   have hd : ∀ a : ℝ, HasDerivAt (fun a => a ^ (2 * k + 1) * exp (-action T u v a))
       ((1 + 2 * k) * (a ^ (2 * k) * exp (-action T u v a))
@@ -50,7 +49,6 @@ theorem moment_step {T u v : ℝ} (hT : 0 < T) (hu : 0 ≤ u) (hv : 0 ≤ v) (k 
   simp only [Pi.sub_def] at h₀₁ h₀₂
   rw [integral_sub h₀₂ h₃, integral_sub h₀₁ h₂, integral_sub h₀ h₁,
     integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul] at h
-  unfold rawMoment
   linarith
 
 end QOU.Archimedean.AmplitudeVarianceReal

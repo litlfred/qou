@@ -72,6 +72,9 @@ scalar. So the line of the two-loop term is not the photon of the Lamb shift tak
 something removes the component normal to the contact space, or the line is another field. Neither is
 derived.
 
+The photon polarization of PR #18640 (the pair of eigenlines of the photon element on the two-dimensional
+block) does not decide this: it has no momentum and no space dimension, so it counts no transverse modes.
+
 Items 3 and 4 give a choice to the owner. The 2026-12-18 electroweak ruling chose `h²` over `(1 − q⁻¹)²`
 because the law is invariant under `q ↦ q⁻¹`. If the same requirement, with smoothness at `q = 1`, is
 put on the two-loop term, the conjecture's `c` fails it and the odd polynomial must be subtracted. The thermal
