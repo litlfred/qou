@@ -1,7 +1,9 @@
 In the archimedean realisation ([$\mathbb{C}$-quantum observable universe](#ex:c-quantum-observable-universe)), the banding sheaf specializes to $\mathcal{B} = \mathcal{O}_M^{\times}$, the sheaf of invertible holomorphic functions on $M$.
 
-When $M$ is a closed surface (for example :refterm[Bring's surface]{#brings-surface}), this band carries no obstruction. The exponential sequence $0 \to \mathbb{Z} \to \mathcal{O}_M \to \mathcal{O}_M^{\times} \to 1$ gives the exact segment
-$$
-  H^2(M, \mathcal{O}_M) \longrightarrow H^2(M, \mathcal{O}_M^{\times}) \longrightarrow H^3(M, \mathbb{Z}),
-$$
-and both outer groups vanish: $H^3(M, \mathbb{Z})$ because $M$ has real dimension two, and $H^2(M, \mathcal{O}_M)$ because smooth functions form a fine sheaf and because, for holomorphic functions, it is the Dolbeault group $H^{0,2}_{\bar\partial}(M)$ of a complex curve. A Čech class on a covering that is acyclic for the band then vanishes as well, by Leray's comparison \cite[Ch. III, Ex. 4.11]{hartshorne-1977}. A non-vanishing obstruction on a surface requires another band, such as $\mathbb{Z}$ or $\mathbb{Z}/2$.
+When $M$ is a closed surface (for example :refterm[Bring's surface]{#brings-surface}), this band carries no obstruction. To see this, triangulate $M$ so finely that the open star of each vertex lies in a coordinate disc, and let $c_{ijk}$ be a Čech $2$-cocycle of nowhere-zero holomorphic functions on the covering by open stars $U_i$. Two facts about a surface make $c$ a coboundary.
+
+*There is no integral obstruction.* The non-empty intersections of stars are contractible, so $c_{ijk} = e^{\ell_{ijk}}$ with $\ell_{ijk}$ holomorphic on the triple intersection, and we may choose $\ell$ alternating in its indices. In general the coboundary of $\ell$ is an integral $3$-cocycle times $2\pi i$. Here no four distinct stars meet, so $\ell$ is itself a cocycle.
+
+*The additive cocycle is a coboundary.* Let $\rho_m$ be a smooth partition of unity subordinate to the $U_m$. The smooth functions $s_{ij} = \sum_m \rho_m\, \ell_{mij}$ satisfy $s_{ij} + s_{jk} - s_{ik} = \ell_{ijk}$, but they need not be holomorphic. Since $\ell$ is holomorphic, the forms $\bar\partial s_{ij}$ are a cocycle too, and the same averaging gives $\bar\partial s_{ij} = t_j - t_i$ with $t_i = \sum_m \rho_m\, \bar\partial s_{mi}$. In a coordinate disc the equation $\bar\partial u_i = t_i$ has a solution on any compact part of $U_i$: cut $t_i$ off outside that part and take the convolution with the Cauchy kernel $1/(\pi z)$. So $s_{ij} + u_i - u_j$ is holomorphic and still has coboundary $\ell$.
+
+The functions $e^{s_{ij} + u_i - u_j}$ then have coboundary $c$ on a covering by slightly smaller sets, and the class of $c$ vanishes. A non-vanishing obstruction on a surface requires another band, such as $\mathbb{Z}$ or $\mathbb{Z}/2$.
