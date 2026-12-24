@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-cemetery-group",
     "papers/quantum-observable-universe/blocks/def-exceptional-divisor"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-crystal-graph-realization",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-crystal-reduction-readings",
   "cites": [
     "references/kashiwara1991",
     "references/khovanovlauda2009",

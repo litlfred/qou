@@ -184,7 +184,10 @@ def main(argv=None):
                "the root-of-unity probabilities, #3681) is framing-free for ALL blocks; the q0^{f*c} "
                "residual is an amplitude-ordering artifact, not the physical observable. No fit.",
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates keystone framing phase observable at canonical proton anchor q_at()",
+    })
     print(f"\nwitness → {out.name}")
     return 0
 

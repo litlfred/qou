@@ -187,7 +187,8 @@ generic `p` avoids it.
 
 *Half planes.* The cocycle that is extended is the one of the series with `|q| < 1`, so `F` is compared
 with it on `Im τ > 0`. The source also evaluates its solutions for `|q| > 1`, by the convention
-`(x; q⁻¹)_∞ = 1/(qx; q)_∞` of §3.2; that comparison on `Im τ < 0` is not part of this statement. -/
+`(x; q⁻¹)_∞ = 1/(qx; q)_∞` of §3.2; that comparison on `Im τ < 0` is not part of this
+statement. It is `modular_both`, in `GaroufalidisWheelerTheoremOneFourBothHalfPlanes.lean`. -/
 def IsModularOffResonant (Z : Set (Param n)) : Prop :=
   ∀ γ, ∀ p ∉ Z, ∃ S : Finset ℂ, ∃ F : ℂ → ℂ → Fin (n + 1) → Fin (n + 1) → ℂ,
     (∀ z τ, BothLoci γ z p τ → τ ∉ Resonant p → z ∉ latticeTranslates S τ →

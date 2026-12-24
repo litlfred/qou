@@ -40,3 +40,22 @@ What stays a premise: that the step pairs `ħ` with itself and not with its conj
 ## Literature
 
 The argument uses only the augmentation ideal of a Laurent polynomial ring and its involution, which is standard algebra. The searches for a quantum-group derivation of the split are recorded in the companion note; no source was found.
+
+## Gap #9 structural obstructions & Pathway A contrast (2026-12-24, `QOU.Nuclear.NPSecondOrderObstructions`)
+
+Extending the classification above, five exact algebraic obstructions (proved in pure `[CommRing R]` / `[IsStrictOrderedRing R]` in `QOU/Nuclear/NPSecondOrderObstructions.lean`, 20 theorems, zero `sorry`) block every natural QOU-native bar-even $O((q-1)^2)$ closure of the single-scale R2 $T^3$ cell (`1.276089 MeV` vs CODATA `1.29333251 MeV`, `-1.333%`, `-45,376.5σ`):
+
+| Candidate mechanism (zero fitted parameters, 65-dps) | Algebraic order / `m` | $\Delta m_{np}$ (MeV) | Rel. err | $Q_\beta$ (MeV) | Exact obstruction |
+|---|---|---:|---:|---:|---|
+| Wired R2 cell (`q²[2]_q (t/3) / (1 - ħ_q²)`) | `m = 0` (`5 u²`) | 1.276089 | −1.333% | 0.765090 | Baseline (`-45,376.5σ`) |
+| Borromean cube powers `V^{3k}` (`W_n` or pure `(2,1)`) | `O(h⁴)` for ALL `k` | 1.276089 (`k=1`), 1.268670 (`k=2`) | −1.333%, −1.907% | 0.765090 | `borromean_V3_pow_trWn_fourth_order_flat` (`h⁴ ∣ T_k - 2`) |
+| Integer-`m` Laurent shifts `m = 1` / `m = 2` (`T²`, `1 + m([2]_q - 2)`) | `m ∈ ℤ` (`5 + 2m ∈ {7, 9}`) | 1.2886–1.2900 / 1.3036–1.3039 | −0.26% / +0.82% | 0.7789 / 0.7929 | `integer_m_forbidden_open_interval` (`m_eff = 1.395 ∉ ℤ`, avoids `(7, 9)`) |
+| Quantum-dimension denominator `3 / [3]_q` | `1 - (4/3) ℓ²` | 1.257765 | −2.750% | 0.746766 | `qdim3_denom_decreases_cell` (`3 < [3]_q = 3 + h²`, wrong sign) |
+| `[3]_q / 3` numerator (`I = 3/2` $\Delta$ odd channel) | `1 + (4/3) ℓ²` | 1.294680 | +0.104% | 0.783681 | `delta_odd_carries_qInt3` (excluded by `option4_Lp_T35_no_isospin_leakage`) |
+| $U_q(\mathfrak{sl}_2)$ Casimir `j = 1/2` (`C_q(1/2)/C_1(1/2)`) | `≤ u² / 12` | 1.277245 | −1.244% | 0.766246 | `casimir_spin_half_le_one_twelfth` (`14.8×` too small) |
+| $U_q(\mathfrak{sl}_2)$ Casimir `j = 1` (`cas_R(1) = [2]_q/2`) | `1 + (1/2) ℓ²` | 1.283042 | −0.796% | 0.772043 | `casimir_spin_one_exact` (`2.5×` too small) |
+| Option-4 Gram trace ratio `(q² + q⁻²)/2` | `m = 2` (`1 + 2 ℓ²`) | 1.303976 | +0.823% | 0.792977 | `option4_gram_trace_m2_identity` (overshoots) |
+| Full-twist `T_{3,3}` / bar-symmetrized `sym T_{3,3}` | `+2u` / `m = 6` | 1.649436 / 1.364850 | +27.5% / +5.53% | 1.138 / 0.854 | `torus_T33_first_order_shift` / `sym_T33_m6_identity` |
+
+**Physical conclusion.** Together with `QOU.Nuclear.ScoredSplitExcludesCorrections` (no EM Cottingham subtraction inside the R2 cell), this closes the R2 $T^3$ second-order search: no pure `q`-deformation inside the single-scale R2 cell reproduces CODATA `1.29333251 MeV` to sub-`0.1%`. By contrast, the two-sector **Pathway A** decomposition already on `main` (`computations/eightfold_way/cottingham-inelastic-polarizability.witness.json` + `QOU.StandardModel.Branch2Option4TypeBBridge`, linking Type-B $|\chi_{(3,1)}(P_1)| = (q^2-1)^4 = \det G_{I=1/2}(L_+ T_{3,5}) = \theta_W \theta_L h^4$ QCD splitting `2.7207 MeV` minus zero-parameter Reeb-dipole Cottingham EM + inelastic polarizability + Breit–Darwin `-1.4273 MeV`) yields $\Delta m_{np} = 1.293368\;\mathrm{MeV}$ (`+35.4 eV`, `+0.0027%`, `+93σ`) and $Q_\beta = 0.782369\;\mathrm{MeV}$ (`+0.0045%`).
+

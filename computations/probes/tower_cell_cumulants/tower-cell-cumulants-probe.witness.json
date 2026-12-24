@@ -1,0 +1,125 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-24T07:25:23.151988+00:00",
+  "commitSha": "ace6167de83c2d4a92a590398916d689a68badd2",
+  "assertions": [
+    {
+      "name": "P1: Moebius expansion exact (residual < 1e-40)",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md prediction 1"
+    },
+    {
+      "name": "P2: tower three- and four-nucleon cells exceed 0.1 MeV in both signs",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md prediction 2"
+    },
+    {
+      "name": "P3: paper-sign ppnn cell is positive like the data",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md prediction 3"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 195,
+  "computation": "tower-cell-cumulants-probe",
+  "scriptFile": "tower_cell_cumulants_probe.py",
+  "scriptHash": "5815b0df7d27",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 60,
+    "guard_digits": 25,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/tower_cell_cumulants/tower_cell_cumulants_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/tower_cell_cumulants/tower_cell_cumulants_probe.py"
+  },
+  "description": "Moebius cell terms of the braid-tower binding over nucleon subsets, A <= 4, both signs; preregistered, exploration only.",
+  "parameters": {
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281"
+  },
+  "data": {
+    "cells": {
+      "script_sign": {
+        "pn": {
+          "tower_MeV": "1.09340101730601609809233832019884445231578957410645007365419",
+          "data_MeV": "2.22460000000000000000000000000000000000000000000000000000000"
+        },
+        "pp": {
+          "tower_MeV": "0.970132892896350299768354134009865987212572672561886866253723",
+          "data_MeV": "0.0"
+        },
+        "nn": {
+          "tower_MeV": "1.18682839570721101340830795202056944103027150054589106607437",
+          "data_MeV": "0.0"
+        },
+        "ppn": {
+          "tower_MeV": "-0.671805916790380196911601424725182750383455548667355282361360",
+          "data_MeV": "3.26890000000000000000000000000000000000000000000000000000000"
+        },
+        "pnn": {
+          "tower_MeV": "-0.594382221498910718513788126513000205776853583780499339365517",
+          "data_MeV": "4.03270000000000000000000000000000000000000000000000000000000"
+        },
+        "ppnn": {
+          "tower_MeV": "0.759338746677282111071002993735741155022245233191699317899347",
+          "data_MeV": "4.79430000000000000000000000000000000000000000000000000000000"
+        },
+        "B_4He_MeV": "4.75752782792632598576623925808518848020762943782956830139047",
+        "exactness_residual": "1.93033409605051084430210706505188336322814234296298356019490e-85"
+      },
+      "paper_sign": {
+        "pn": {
+          "tower_MeV": "0.536026284586953347081362785574077335093648578474859178635061",
+          "data_MeV": "2.22460000000000000000000000000000000000000000000000000000000"
+        },
+        "pp": {
+          "tower_MeV": "0.458747612637959636506370210466924149753631949604563157945013",
+          "data_MeV": "0.0"
+        },
+        "nn": {
+          "tower_MeV": "0.604437748833795162305445862950678646621818677248502498205033",
+          "data_MeV": "0.0"
+        },
+        "ppn": {
+          "tower_MeV": "-0.392835878153585322440806987341745244180723432591990431725146",
+          "data_MeV": "3.26890000000000000000000000000000000000000000000000000000000"
+        },
+        "pnn": {
+          "tower_MeV": "-0.333470743204000182231542804403901699143173646604698164564991",
+          "data_MeV": "4.03270000000000000000000000000000000000000000000000000000000"
+        },
+        "ppnn": {
+          "tower_MeV": "0.487229502340417292258131111080630797734854785434149824904781",
+          "data_MeV": "4.79430000000000000000000000000000000000000000000000000000000"
+        },
+        "B_4He_MeV": "2.24190675944481447005069874330324904783710556779327500301480",
+        "exactness_residual": "3.21722349341751807383684510841980560538023723827163926699150e-86"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

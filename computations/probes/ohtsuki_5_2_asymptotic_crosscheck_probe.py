@@ -51,7 +51,8 @@ T200 = mp.mpc("1.0567234007", "-0.0885918466")
 
 def main() -> int:
     import snappy
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     M = snappy.Manifold("5_2").high_precision()
     vol = mp.mpf(str(M.volume()))
     cv = M.complex_volume()
@@ -67,7 +68,7 @@ def main() -> int:
     print(f"B  2 pi Im varsigma = {mp.nstr(2 * mp.pi * VS_.imag, 15)}, SnapPy CS = {mp.nstr(cs, 15)}, diff mod pi^2 {mp.nstr(d, 3)}: {b_ok}")
 
     def table(N, conj):
-        mp.mp.dps = 60
+        set_compute_dps(max(60, mp.mp.dps))
         Kn = kashaev_52(N, 60)
         if conj:
             Kn = mp.conj(Kn)

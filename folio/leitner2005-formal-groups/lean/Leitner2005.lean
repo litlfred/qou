@@ -1,6 +1,8 @@
 import Leitner2005.Algebra.Lie.OrderedBiderivation
 import Leitner2005.Algebra.Lie.OrderedSymbol
 import Leitner2005.Algebra.Lie.SkewedPoisson
+import Leitner2005.HAdic.AssociatorNormalised
+import Leitner2005.HAdic.ConstantDeformation
 import Leitner2005.RingTheory.FormalGroup.CartierDuality
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
@@ -8,11 +10,15 @@ import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
 import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCounterexample
 import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
+import Leitner2005.RingTheory.GroebnerShirshov.LeadingMonomialCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
-import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
 import Leitner2005.RingTheory.GroebnerShirshov.OrderedBasis
+import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
 import Leitner2005.RingTheory.GroebnerShirshov.PBW
 import Leitner2005.RingTheory.GroebnerShirshov.PBWUniversal
+import Leitner2005.RingTheory.GroebnerShirshov.RingNormalForms
+import Leitner2005.RingTheory.GroebnerShirshov.UEATensorUnits
+import Leitner2005.RingTheory.GroebnerShirshov.UEAUnits
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.BiderivationRigidity
 import Leitner2005.Thesis.ChangeOfBasis
@@ -40,8 +46,8 @@ import Leitner2005.Thesis.Items
 import Leitner2005.Thesis.LazardCommutativity
 import Leitner2005.Thesis.LazardTheorem
 import Leitner2005.Thesis.Multiplicative
-import Leitner2005.Thesis.Pending
 import Leitner2005.Thesis.PBWFreeness
+import Leitner2005.Thesis.Pending
 import Leitner2005.Thesis.SkewPoissonIntegration
 import Leitner2005.Thesis.Transport
 
@@ -73,7 +79,12 @@ General results:
   Gröbner–Shirshov, and PBW, for any ordered basis (Prop. 3.2.1, Cor. 3.2.2);
 * `Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms` (`GroebnerShirshov`, imports `UGB`):
   over a field, `A = I ⊕ O(I)` and the leading-monomial criterion for a Gröbner basis
-  (Props. 3.1.5, 3.1.6).
+  (Props. 3.1.5, 3.1.6);
+* `Leitner2005.RingTheory.GroebnerShirshov.RingNormalForms` (`GroebnerShirshov.RingNormalForms`):
+  over any commutative ring, `A = I ⊕ O(I)` exactly when `I` has monic leading elements
+  (Prop. 3.1.5);
+* `Leitner2005.RingTheory.GroebnerShirshov.LeadingMonomialCriterion` (`GroebnerShirshov`): the
+  leading-monomial criterion over any commutative ring, for unital sets (Prop. 3.1.6).
 
 Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the preprint's
 `Leitner2005`, `Leitner2005.DistPresentation`):

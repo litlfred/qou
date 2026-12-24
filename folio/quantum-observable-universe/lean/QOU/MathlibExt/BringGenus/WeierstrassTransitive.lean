@@ -58,8 +58,8 @@ theorem HasPoint.comp {k F : Type*} [Field k] [Field F] [Algebra k F] {ν : F �
 transitively** (Braden and Disney-Hogg, Proposition 3.3). The points are listed in
 `IsBring.weierstrass_points`, and the automorphism group is `S₅` by `IsBring.autEquivPerm`.
 
-Cited result: s40879-023-00706-0#proposition:3.3 (part; missing: that the meromorphic functions on
-the Riemann surface of Bring's curve are this function field) -/
+Cited result: s40879-023-00706-0#proposition:3.3 (part; missing: the statement for
+the Riemann surface, which is `RiemannSurfaceField.bring_weierstrass`) -/
 theorem IsBring.weierstrass_transitive {k : Type*} [Field k] [IsAlgClosed k] {F : Type*} [Field F]
     [Algebra k F] {z : Fin 5 → F} (h : IsBring k z) (h30 : (30 : k) ≠ 0) {α β γ : k}
     (hR : IsRoots 1 α β γ) {ν ν' : F → ℤ} (hν : ν ∈ curvePoints k F) (hν' : ν' ∈ curvePoints k F)

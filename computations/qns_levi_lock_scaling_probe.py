@@ -112,7 +112,10 @@ def main() -> None:
                f"beta_fit={beta:.5f}: the corpus lock formula implies branch B on the "
                "ladder; positive lock at fixed q is consistent with branch-A reading "
                "at fixed q. Tension flagged, conj:levi-degeneracy NOT resolved.")
-    w.save()
+    w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "ladder scaling of C_L = Gamma/(pi*nu_q) along eps = q - 1 -> 0; does not evaluate at q0",
+    })
     print("Saved witness: qns-levi-lock-scaling-probe.witness.json")
 
 

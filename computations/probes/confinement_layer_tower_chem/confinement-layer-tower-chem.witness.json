@@ -1,31 +1,31 @@
 {
   "engine": "sympy exact Z/Q + mpmath (80 dps)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-23T20:59:37.459147+00:00",
-  "commitSha": "684b35e3fdc8a64b593c25feb515ad2b2e769676",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T12:56:30.191724+00:00",
+  "commitSha": "37039c5d96e09afda967ab0a3982f8ba7f6633d6",
   "assertions": [
     {
       "name": "q0_at_80_matches_Q_MP_to_65dps",
-      "computed": "7.7371835785001558254693266916894429350432517045353158698039047552322722685262247e-72",
+      "computed": "7.73718357850015582546932669168944293504325170453531586980390e-72",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-65",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-65",
       "source": "qou_substrate.constants.q_at(80) vs Q_MP"
     },
     {
       "name": "m_e_CAL1_matches_substrate_str",
-      "computed": "2.7296404146547896671913968017449690848875691762721274465503326496435902766293486e-72",
+      "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "codata_constants.M_E_MEV vs qou_substrate.constants.M_E_MEV_STR"
     },
     {
       "name": "mp_qou_matches_codata_proton_anchor",
-      "computed": "0.0000000000028517875211288858512709942541554941966446339590975591703741293205610028839712607",
+      "computed": "0.00000000000285178752112888585127099425415549419664463395909755917037414",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.000000001",
+      "tolerance": "0.00000000100000000000000000000000000000000000000000000000000000000000",
       "source": "Proton anchor identity m_p(q0) vs CODATA-2022 m_p"
     },
     {
@@ -33,7 +33,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "hierarchical_confinement_of_adiabatic_ratio_lt_one across L_0..L_4"
     },
     {
@@ -41,7 +41,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "neutron_star_electron_capture_threshold at E_{F,e}^* = m_n - m_p"
     },
     {
@@ -49,7 +49,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "ConfinementLayerTower.noble_gas_magic_closures_eq"
     },
     {
@@ -57,7 +57,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "parr_pearson_hardness_eq_shadow_jump & two_mul_mulliken_eq_neg_shadow_sum"
     },
     {
@@ -65,7 +65,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "ConfinementLayerTower.{ker_A_H2O_iff, ker_A_CH4_iff, ker_A_NH3_iff, ker_A_gluc_iff}"
     },
     {
@@ -73,7 +73,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "Pottier Algorithm 3.2.2 vs exhaustive Z^4 kernel box scan"
     },
     {
@@ -81,7 +81,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "Sturmfels (1996) Prop. 4.11: C(A) subseteq UGB(I_A) subseteq G(A)"
     },
     {
@@ -89,23 +89,23 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "Sturmfels-Thomas test-set optimality & reduced_cost_fiber_invariance"
     },
     {
       "name": "birch_toric_equilibrium_fiber_conservation_70dps",
-      "computed": "8.4337583545844185794788592410160152061679691058948060400622104200865154327758077e-80",
+      "computed": "8.43375835458441857947885924101601520616796910589480604006221e-80",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "Birch's theorem: A_CHO x^* = b on positive orthant"
     },
     {
       "name": "birch_toric_equilibrium_satisfies_all_graver_binomials_70dps",
-      "computed": "8.4741541118632258787358873935636477397766609447865017305667790176234149158726026e-80",
+      "computed": "8.47415411186322587873588739356364773977666094478650173056678e-80",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "Detailed-balance toric ideal x^{nu_+} = K_eq x^{nu_-} across all G(A_CHO)"
     },
     {
@@ -113,31 +113,30 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "Strict convexity of Legendre potential Phi(y) => global uniqueness of x^*"
     }
   ],
   "allPassed": true,
-  "durationMs": 59932,
+  "durationMs": 17203,
   "computation": "confinement-layer-tower-chem",
   "scriptFile": "confinement_layer_tower_chem_probe.py",
-  "scriptHash": "09d00860466c",
-  "scriptCommitSha": "684b35e3fdc8a64b593c25feb515ad2b2e769676",
+  "scriptHash": "a555316476e5",
+  "scriptCommitSha": "37039c5d96e09afda967ab0a3982f8ba7f6633d6",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

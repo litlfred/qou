@@ -53,11 +53,47 @@ def pi_response(R, a, e, PT, I1, J1):
     idx = [(i, 2 * j + 1) for i in range(I1 + 1) for j in range(J1 + 1)]
     n = len(idx)
     mono = [{k: F(1)} for k in idx]
-    Hm = [padd(h1_apply(R, a, m), sc(pmul(W, m), -e)) for m in mono]
-    A = [{c: C3L._g(ii(pmul(pmul(S2, mono[r]), Hm[c]), a)) for c in range(r, n)} for r in range(n)]
-    b = [C3L._g(ii(pmul(pmul(S2, mono[r]), PT), a)) for r in range(n)]
-    L, D = C3L.ldl(A, [dict() for _ in range(n)], n, F(0))
-    y = C3L.ldl_solve(L, D, n, b)
+    S2_Hm = [pmul(S2, padd(h1_apply(R, a, m), sc(pmul(W, m), -e))) for m in mono]
+    S2_PT = pmul(S2, PT)
+    max_p = max(
+        max((p for Q in S2_Hm for (p, _) in Q), default=0),
+        max((p for (p, _) in S2_PT), default=0),
+    ) + I1
+    max_q = max(
+        max((q for Q in S2_Hm for (_, q) in Q), default=0),
+        max((q for (_, q) in S2_PT), default=0),
+    ) + (2 * J1 + 1)
+    xi_m = [DB.xi_moment(p, a) for p in range(max_p + 1)]
+    eta_m = [DB.eta_moment(q) for q in range(max_q + 1)]
+    S2_Hm_items = [[(p, q, v) for (p, q), v in Q.items() if v] for Q in S2_Hm]
+    S2_PT_items = [(p, q, v) for (p, q), v in S2_PT.items() if v]
+    try:
+        A_exact = [
+            {
+                c: sum(v * xi_m[p + ir] * eta_m[q + jr] for p, q, v in S2_Hm_items[c])
+                for c in range(r, n)
+            }
+            for r, (ir, jr) in enumerate(idx)
+        ]
+        b_exact = [
+            sum(v * xi_m[p + ir] * eta_m[q + jr] for p, q, v in S2_PT_items)
+            for (ir, jr) in idx
+        ]
+        y = DB._arb_linear_solve(A_exact, b_exact)
+    except ImportError:
+        A = [
+            {
+                c: C3L._g(sum(v * xi_m[p + ir] * eta_m[q + jr] for p, q, v in S2_Hm_items[c]))
+                for c in range(r, n)
+            }
+            for r, (ir, jr) in enumerate(idx)
+        ]
+        b = [
+            C3L._g(sum(v * xi_m[p + ir] * eta_m[q + jr] for p, q, v in S2_PT_items))
+            for (ir, jr) in idx
+        ]
+        L, D = C3L.ldl(A, [dict() for _ in range(n)], n, F(0))
+        y = C3L.ldl_solve(L, D, n, b)
     return {k: F(round(v * 2 ** 80), 2 ** 80) for k, v in zip(idx, y)}
 
 
@@ -116,15 +152,37 @@ def certify(R, beta, I_=13, J_=6, I1=13, J1=6, pool=None):
 
 
 if __name__ == "__main__":
+    import os
+    from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-9f1c / qou-3f7a)
     t0 = time.time()
-    from multiprocessing import Pool
-    with Pool(4) as pool:
-        if len(sys.argv) > 1:
-            print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=pool), indent=1), time.time() - t0)
-            sys.exit(0)
-        rows = [certify(R, b, pool=pool) for R, b in C5.POINTS]
+    if len(sys.argv) > 1:
+        workers = min(4, os.cpu_count() or 1)
+        if workers <= 1:
+            print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=None), indent=1), time.time() - t0)
+        else:
+            from multiprocessing import Pool
+            with Pool(workers) as pool:
+                print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=pool), indent=1), time.time() - t0)
+        sys.exit(0)
+    workers = min(len(C5.POINTS), os.cpu_count() or 1)
+    if workers <= 1:
+        rows = [certify(R, b, pool=None) for R, b in C5.POINTS]
+    else:
+        from multiprocessing import Pool
+        with Pool(workers) as pool:
+            rows = pool.starmap(certify, C5.POINTS)
     out = {"computation": "h2plus-certified-c5-nonadiabatic", "issue": 14736, "arithmetic": "exact rationals",
            "mu": "M/2 (CAL-2)", "cited": ["Hardy inequality", "hydrogen spectrum (m = 1 states have n >= 2)", "Temple inequality"],
            "points": rows, "durationMs": int(1000 * (time.time() - t0))}
-    (HERE / "h2plus-certified-c5-nonadiabatic.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+    (HERE / "h2plus-certified-c5-nonadiabatic.witness.json").write_text(
+        json.dumps(
+            q0_stamped(
+                out,
+                "independent",
+                reason="reads no value of q0: exact rational H2+ C5.3b nonadiabatic mass-correction intervals in atomic units",
+            ),
+            indent=2,
+        )
+        + "\n"
+    )
     print(json.dumps(out, indent=1))
