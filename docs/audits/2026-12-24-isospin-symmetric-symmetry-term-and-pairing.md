@@ -14,13 +14,15 @@ wired, no predicted value changes, no parameter is chosen, and no measured value
 3. **One state gives both the size and the slope of the bond energy** (section "The canted state"). It is the lowest state in
    which every site has one isospin direction. Its bond coefficient is 6.4, 7.4 and 7.8 MeV at `A` = 40, 100 and 208. With the
    derived kinetic `D²`, and nothing else, binding is 0.60 %, beta 22.2 % and alpha 18.4 %, against production's
-   0.54, 12.0 and 17.9. No term in it is chosen; the choice of state is an assumed rule.
+   0.54, 12.0 and 17.9. **But this sum takes bonds and motion from two states that exclude each other** (section "Bonds and motion
+   from one state"). In any one state tried, the bulk coefficient is 8 to 11 MeV, not 23.
 4. **The kinetic linear part is still a premise.** Filling levels gives `D²` only. It becomes `D² + 2D` if the pairing
    field turns rigidly in isospin space, which needs strong pairing.
 5. **The pairing strength is not derived, and the bond cannot supply it.** The isospin-1 bond gives `G·A = 0.20 MeV`; the
    odd-even gap would need 13.2 MeV. The cost of sharing a site, 410 MeV for this pair, enters the same average with
    the opposite sign, so the total is repulsive. Between the valence orbits of a finite nucleus the bond does better, but is still
-   14 to 16 times too weak at `A` = 208.
+   14 to 16 times too weak at `A` = 208. With the triangles, tetrahedra and octahedra that a pair completes with its surroundings
+   it reaches 40 to 43 % of production's value, with no new constant, as long as the cost of sharing a site is left out.
 
 ## Effect on each printed error
 
@@ -81,13 +83,33 @@ Preregistered (`PREREGISTRATION-3-canted.md`). R1, R3 and R4 held. **R2 failed:*
 **Assumed, not derived:** that the nucleus is in the lowest product state; that the isospin-symmetric lifts of the bond counts are
 the operators; and `D² → D(D+2)`, which is exact for pairs only when all sites are in contact. Hinges are left out.
 
-**The kinetic linear part in this state.** The staggered direction breaks isospin symmetry strongly, as the pair field does in
-Neergård's papers. By the same argument the leading correction is half of `dE/dT` for the whole energy, so the row with `D² + 2D`
-is the consistent one, although it scores worse here. That is an argument on paper. The kinetic `D²` itself comes from filling separate
-proton and neutron levels, which is not this state. Bonds and kinetic energy are not yet taken from one state.
-
 **With the evaluation thread's other derived terms** (its run and preregistration): binding, beta and alpha go from 0.432, 29.5 and 47.6 to
 0.411, 28.7 and 45.1, and to 0.341, 25.0 and 43.5 with the linear part. What is missing there grows with `A`.
+
+## Bonds and motion from one state
+
+If each site has one isospin direction, a hop carries the overlap of the two directions: 1 inside a layer, `x = (N − Z)/A` between layers
+(Lean, `overlap_across`). The energy of motion is then even in `x` and never above its value at `x = 0` (Lean, `motion_never_raises`). So in the
+tilted state motion lowers the energy as `N − Z` grows, while `a_kin D²/A` raises it. The two cannot be added.
+
+Mean-field energies on the infinite lattice, with the hop `t = ħ²/(4md²)` and bulk bond weights (`computations/probes/kinetic_in_canted_state/`,
+preregistered; K1 to K3 held). Coefficients are for `x²`, per nucleon, in MeV, from `x` = 0 and 0.2:
+
+| State | Motion | Bonds | Total | Energy at `x = 0` |
+|---|---|---|---|---|
+| Uniform mixture, levels filled | 4.8 | 6.1 | 11.0 | −17.2 |
+| Tilted, one direction per site, free to move | −1.9 | 9.8 | 8.0 | −12.0 |
+| Packed, one nucleon held on each site | 0 | 9.9 | 9.9 | not comparable |
+| Recipe scored above: `a_kin` + tilted bonds | 13.1 | 9.9 | 23.1 | none |
+
+- Of the two states free to move, the uniform one is lower, and no partial alternation is better. So the rule "lowest state with one direction
+  per site" does not hold once nucleons move freely. The bonds would then also lose 2.7 MeV per nucleon at `N = Z` against production.
+- The cost of two nucleons on one site is left out of the first two rows. Without correlation the uniform state has 6/16 pairs sharing
+  a site per nucleon, at 319 MeV or more each, so over 100 MeV per nucleon. That rules it out as it stands. That leaves the packed state, where motion vanishes (`PackedNetworkNoTransfer`), and a coefficient of 9.9.
+- On the lattice the uniform state gives 4.8 for motion, not 13.1, because the band is narrow and heavy near a quarter filling.
+
+So the errors near 0.6 % for binding are not evidence for the tilted state plus `a_kin`. The low coefficient of every consistent state is the real gap:
+the present premises give less than half of the bulk symmetry energy that the scored recipe has.
 
 ## Pairing between the orbits of a finite nucleus
 
@@ -101,8 +123,24 @@ a degenerate shell by about `λ/2`:
 | Neutrons 126 to 184 | 0.044 | 0.706 | 0.063 |
 
 This is 4.7 (protons) and 3.2 (neutrons) times the uniform-matter figure, and still far too small. The cost of sharing a site is
-left out, and in first order it only lowers these values. So a derived pairing force needs a new attraction. The orbits in
+left out, and in first order it only lowers these values. The orbits in
 each shell are an input. Coupling to other shells is not included.
+
+**With the surroundings.** Two like nucleons on neighbouring sites also complete triangles, tetrahedra and octahedra with the nucleons around
+them. Averaged over those, the attraction between neighbours is
+
+    b_like/[2] + w_face/2 + w_tet/8 + w_oct/2 = 5.23 MeV
+
+in place of 0.89, and second neighbours attract by `w_oct/4 = 1.26` MeV. Preregistered in `PREREGISTRATION-2-background.md`, not blind; P3 to P5 held.
+
+| `λ/2` (MeV) | Bond | + triangles, tetrahedra | + octahedra | Production | Site-sharing cost, first order |
+|---|---|---|---|---|---|
+| Protons | 0.049 | 0.149 | 0.306 | 0.706 | 12.7 |
+| Neutrons | 0.044 | 0.134 | 0.281 | 0.706 | 13.6 |
+
+So the attraction that was missing is largely in the model already. What prevents its use is the cost of sharing a site, some 40 times larger in first
+order. A cost that large keeps the two nucleons apart, so first order is not the right treatment. Whether the attraction survives once they
+avoid each other is open. The surroundings are taken as full and random, which overstates the effect at the surface.
 
 ## A surface factor for the kinetic part: the sign depends on two premises
 
@@ -155,11 +193,10 @@ spacing. The bond between neighbours, `v = b_like/[2]`, averaged over the Fermi 
 - `a_kin` rests on the spacing, gap 1.
 - Hinges and octahedra carry no isospin dependence here.
 
-## What would derive the pairing strength
+## What is needed next
 
-Not the bond, and not the packed network (`2026-12-23-packed-network-asymmetry-pairing.md`: zero). What remains is an
-attraction between nucleons on different sites that does not cancel over the Fermi surface, that is, one longer in range than
-one spacing or acting between levels of a finite nucleus rather than plane waves. Neither is in the model today.
+A treatment of two nucleons that attract as above and cannot share a site, first for one pair, then for the symmetry energy. Both gaps
+wait on it: it decides whether nucleons move, and with that the kinetic part and the pairing.
 
 ## Lean (new, no `sorry`)
 
@@ -167,6 +204,7 @@ one spacing or acting between levels of a finite nucleus rather than plane waves
 |---|---|
 | `IsospinSectorBondCount.lean` | `pair_ratio`, `quartet_ratio` (integers), `pair_ratio_ring`, `linear_twice_quadratic` (any commutative ring) |
 | `CantedIsospinTetrahedron.lean` | `two_mul_gaps`, `singlet_canted` (any commutative ring), `singlet_le` (ordered commutative ring) |
+| `CantedHopOverlap.lean` | `overlap_across`, `overlap_within`, `cross_sq` (any commutative ring), `motion_never_raises` (ordered commutative ring) |
 | `IsovectorPairingIsospin.lean` | `invariant_comm`, `pairing_energy`, `isospin_shape` (any commutative ring) |
 
 Not in Lean: that the ballot count is the multiplicity of isospin `T`; that averages at fixed `T` are ratios of these counts;

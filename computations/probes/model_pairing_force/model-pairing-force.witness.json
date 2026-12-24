@@ -6,6 +6,8 @@
     "hw_MeV": 7.295644451579211,
     "b_fm": 2.385010201203242,
     "v_MeV": 0.8928885463043931,
+    "neighbour_all_cells_MeV": 5.233848650623083,
+    "second_neighbour_MeV": 1.2633266965640706,
     "production_MeV": 0.7057989149905087
   },
   "norm_error": 1.2145839889399213e-13,
@@ -64,7 +66,14 @@
       "largest_eigenvalue_MeV": 0.09815517450862787,
       "gap_bound_MeV": 0.04907758725431394,
       "over_production": 0.06953480121880594,
-      "uniform_matter_MeV": 0.010544361001887534
+      "uniform_matter_MeV": 0.010544361001887534,
+      "gap_bound_by_force_MeV": {
+        "bond": 0.04907758725431389,
+        "bond, triangles, tetrahedra": 0.1488008912356222,
+        "all cells": 0.3061297642122175
+      },
+      "all_cells_over_production": 0.43373510175534086,
+      "site_sharing_cost_MeV": 12.69278444202853
     },
     "neutrons 126-184": {
       "pair_matrix_MeV": [
@@ -135,18 +144,28 @@
       "largest_eigenvalue_MeV": 0.08834182283696611,
       "gap_bound_MeV": 0.044170911418483054,
       "over_production": 0.06258285537188314,
-      "uniform_matter_MeV": 0.013899384957033568
+      "uniform_matter_MeV": 0.013899384957033568,
+      "gap_bound_by_force_MeV": {
+        "bond": 0.044170911418483026,
+        "bond, triangles, tetrahedra": 0.13392408538140316,
+        "all cells": 0.28053127715289694
+      },
+      "all_cells_over_production": 0.39746629131141326,
+      "site_sharing_cost_MeV": 13.64090402416459
     }
   },
   "predictions": {
     "P1": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
     "P2": true
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-24T04:14:39.741948+00:00",
+  "computedAt": "2026-12-24T04:31:32.018530+00:00",
   "scriptFile": "probe.py",
-  "scriptHash": "47645970a66f",
-  "commitSha": "129f57f66c4629270b47a88f61848d54118c1577"
+  "scriptHash": "f63fe7e1f19f",
+  "commitSha": "87f52158466d010eeae13d04610f51f4e113b965"
 }

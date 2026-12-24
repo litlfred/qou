@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pair matrix of the model's own isospin-1 bond between valence orbits (bean qou-r6r0).
 
-Diagnostic only; see PREREGISTRATION.md. Quadrature in double precision.
+Diagnostic only; see PREREGISTRATION.md and PREREGISTRATION-2-background.md. Quadrature in double precision.
 
 Usage: python3 probe.py
 """
@@ -74,6 +74,17 @@ def main() -> int:
 
     t, wt = np.polynomial.legendre.leggauss(60)
     rs, wr = 6 * B * (t + 1), wt * 6 * B
+    # PREREGISTRATION-2: cells completed with the surrounding nucleons; w_oct = w_tet^2 / b_pair
+    octa = w["w_tet"] ** 2 / w["b_pair"] / 4
+    cells = v + w["w_face"] / 2 + w["w_tet"] / 8
+    cost = 410.0  # MeV, isospin-1 pair on one site (2026-12-23-hop-size-and-on-site-cost.md)
+    volume = D**3 / np.sqrt(2)
+    # strength of a force spread over the sphere of radius r that holds `count` neighbours
+    levels = {
+        "bond": [(v, 12, D)],
+        "bond, triangles, tetrahedra": [(cells, 12, D)],
+        "all cells": [(cells + 2 * octa, 12, D), (octa, 6, np.sqrt(2) * D)],
+    }
     out, worst = {}, 0.0
     for name, orbits in SHELLS.items():
         for o in {(n, l, 0) for n, l, _ in orbits}:
@@ -91,14 +102,30 @@ def main() -> int:
             "over_production": lam / 2 / production,
             "uniform_matter_MeV": w["GA_from_bond"] / A * pairs / 2,
         }
+
+        def matrix(r: float) -> np.ndarray:
+            return np.array([[s[i] * s[k] * density(a, b, r) for k, b in enumerate(orbits)]
+                             for i, a in enumerate(orbits)]) / (4 * np.pi * r**2)
+
+        base = {}
+        for label, shells in levels.items():
+            total = sum(volume * u * count * matrix(r) for u, count, r in shells)
+            base[label] = float(np.linalg.eigvalsh(total)[-1]) / 2
+        contact = float(np.linalg.eigvalsh(volume * cost * matrix(D / 1000))[-1]) / 2
+        out[name]["gap_bound_by_force_MeV"] = base
+        out[name]["all_cells_over_production"] = base["all cells"] / production
+        out[name]["site_sharing_cost_MeV"] = contact
     assert worst < 1e-4, worst
     res = {
         "status": "diagnostic, nothing wired",
-        "inputs": {"d_fm": D, "r0_fm": R0, "hw_MeV": HW, "b_fm": B, "v_MeV": v, "production_MeV": production},
+        "inputs": {"d_fm": D, "r0_fm": R0, "hw_MeV": HW, "b_fm": B, "v_MeV": v, "neighbour_all_cells_MeV": cells + 2 * octa, "second_neighbour_MeV": octa, "production_MeV": production},
         "norm_error": worst,
         "shells": out,
         "predictions": {
             "P1": all(x["over_production"] < 0.5 for x in out.values()),
+            "P3": all(x["all_cells_over_production"] > 0.25 for x in out.values()),
+            "P4": all(x["all_cells_over_production"] < 1 for x in out.values()),
+            "P5": all(x["site_sharing_cost_MeV"] > x["gap_bound_by_force_MeV"]["all cells"] for x in out.values()),
             "P2": all(x["gap_bound_MeV"] > 3 * x["uniform_matter_MeV"] for x in out.values()),
         },
     }
