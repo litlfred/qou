@@ -2,13 +2,13 @@
 # qou-8hcq
 $schema: bean/1.0.0
 title: 'Owner review: four content proposals in docs/audits/2026-09-07-substrate-branch-and-the-q-eq-1-interface.md section 7'
-status: todo
+status: completed
 type: task
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-10-04T15:10:18Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-24T07:55:00Z
 parent: qou-ddmn
 ---
 
@@ -29,3 +29,7 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Owner review: four content proposals in docs/audits/2026-09-07-substrate-branch-and-the-q-eq-1-interface.md section 7. Status todo; last recorded section before today: "2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+## 2026-12-24 — all four proposals settled
+
+Checked against main. Two still stood and were corrected by PR #18639, merged 2026-12-24 (owner card tap 01:29:21Z, "Correct both"): the coefficients of the Descartes curve are expressible in the square root of q, and the heat-death sentence agrees with the lepton words and the leading mass ratio. The golden-point proposal was moot: the page takes the positive root, where nothing vanishes, and the audit later marks that proposal as badly framed. The lift remark is already visible in the paper: `bar-t-duality-substrate-proof.md` works in z = s - 1/s, which s -> -1/s leaves unchanged.
