@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T17:29:26.709539+00:00",
-  "commitSha": "720e0c994550cb2fc1fb5d85cdc2b9e8ff34f68b",
+  "computedAt": "2026-12-24T19:03:36.035935+00:00",
+  "commitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
   "assertions": [
     {
       "name": "data_loaded",
@@ -69,11 +69,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 55234,
+  "durationMs": 6537,
   "computation": "binding-via-interface-knot",
   "scriptFile": "binding_via_interface_knot.py",
-  "scriptHash": "80038e7122f1",
-  "scriptCommitSha": "720e0c994550cb2fc1fb5d85cdc2b9e8ff34f68b",
+  "scriptHash": "b368362ccd13",
+  "scriptCommitSha": "b798f4eb459dc2e2f6eecd3cc89fd5408485c28a",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -95,15 +95,15 @@
     ],
     "reproduce": "python3 -u computations/binding_via_interface_knot.py"
   },
-  "description": "Categorical binding energy via interface-knot Δ_I^K + Hecke-product constituent vacuum (both in same H_{3A}(q)). Unified Derivation D4 (Arm2B) zero-fit evaluation: state-keyed H_2(q) isospin projectors (mu_-, mu_+), canonical -Li_2^q(-|V|) (ident:mass-endomorphism-tower), N21 energy unit U = m_e / f, N44 edge shares + #18666 FCC simplicial cell excess, and N47 FCC point-site Coulomb subtraction (derived alpha_EM). The per-generator tables are kept as sample arguments.",
+  "description": "Categorical binding energy via interface-knot Δ_I^K + Hecke-product constituent vacuum (both in same H_{3A}(q)). Unified Derivation D4 higher-cell state-keyed zero-fit evaluation: H_2(q) edges/hinges (mu_-, mu_+), minimal H_3(q) Pauli faces, per-pair minimal TL_4(q) tets & TL_6(q) octs, canonical -Li_2^q(-|V|) (ident:mass-endomorphism-tower), N21 energy unit U = m_e / f, N44 edge shares + #18666 FCC simplicial cell excess, and N47 FCC point-site Coulomb subtraction (derived alpha_EM). The per-generator tables are kept as sample arguments.",
   "parameters": {
     "m_e_CAL1_MeV": "0.51099895069",
     "f_N21": "0.113544918148185595554565771953799465666118182197320743208480",
     "U_N21_MeV": "4.50041233922159085333376241058496979800089090706835226057868",
-    "a_vol_bulk_MeV": "16.6248813464820671412208552740609211526082915790924585756614",
+    "a_vol_bulk_MeV": "16.2360033255907587124392913852217213416922575888119698751809",
     "Q_beta_comparison_only_MeV": "0.78233355931",
     "MeV_scale_factor": "U_N21=m_e/f_N21",
-    "MeV_scale_note": "Primary B_MeV_* fields use Derivation D4 Arm2B (state-keyed H_2(q) projectors + canonical -Li_2^q(-|V|) + N21 U = m_e / f + N44 shares + #18666 FCC simplicial cell excess minus N47 FCC point-site Coulomb), unified identically with binding-block-multiplicative.witness.json. Superseded per-generator, pre-recovery 1D-chain Q_beta, and PR #18632 content-keyed FCC values are kept for comparison.",
+    "MeV_scale_note": "Primary B_MeV_* fields use Derivation D4 higher-cell state-keyed projectors (H_2 edges/hinges + minimal H_3 Pauli faces + per-pair minimal TL_4 tets & TL_6 octs + canonical -Li_2^q(-|V|) + N21 U = m_e / f + N44 shares + #18666 FCC simplicial excess minus N47 FCC point-site Coulomb), unified identically with binding-block-multiplicative.witness.json. Superseded per-generator, pre-recovery 1D-chain Q_beta, and PR #18632 content-keyed FCC values are kept for comparison.",
     "q0_50dps": "1.1099785827513808075916690956107688798744991218736",
     "z_markov_50dps": "0.61268803714646525159582986394589924802630839154506"
   },
@@ -208,6 +208,7 @@
         "simplicial_counts": {
           "mixed_tri": 0,
           "balanced_tet": 0,
+          "total_tet": 0,
           "balanced_hinge": 0,
           "oct": 0
         },
@@ -340,6 +341,7 @@
         "simplicial_counts": {
           "mixed_tri": 1,
           "balanced_tet": 0,
+          "total_tet": 0,
           "balanced_hinge": 0,
           "oct": 0
         },
@@ -472,6 +474,7 @@
         "simplicial_counts": {
           "mixed_tri": 1,
           "balanced_tet": 0,
+          "total_tet": 0,
           "balanced_hinge": 0,
           "oct": 0
         },
