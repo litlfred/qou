@@ -8,7 +8,7 @@ tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T04:05:00Z
-updated_at: 2026-12-24T05:13:17Z
+updated_at: 2026-12-24T05:43:49Z
 parent: qou-stm0
 ---
 
@@ -37,3 +37,8 @@ Claimed by 'Derive electric charge from braid writhe'. Base-ring entries first, 
 
 ## 2026-12-24 05:13Z electric charge thread
 litlfred/qou#18716 (lower bound, root families and constant extensions over commutative rings) and #18721 (Frobenius counts, action on an integral closure, no base field) are with the merge steward. 5 of 22 pre-transcription files are drained: RecipRoots, TwistedNoDec, NoDec, ChartTower, GaloisAction. The other 17, of which 15 have a field, wait on a card in that thread about permanent exceptions; each field entry in base-ring-exceptions.json gives a counterexample over a ring, or the reason the field is forced. Next: the 4 per-theorem units in Transcendental/WeilRH (CurveRH 1, PowerSumsRe 3), by a finite power-sum argument in place of the limit.
+
+
+
+## 2026-12-24 05:43Z
+The 4 WeilRH per-theorem units are drained in litlfred/qou#18730, which is with the merge steward. The point-count criterion is proved in MathlibExt with Bernoulli's inequality and an explicit threshold. A fully finite proof is impossible, because the absolute value is archimedean. So norm_le_of_powerSum_re_le stays in Transcendental/WeilRH/PowerSumsRe with an explicit threshold, as the module's single archimedean step, and its debt is 0. What remains is only the 17 exceptions waiting on the card.
