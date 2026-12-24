@@ -343,6 +343,7 @@ import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2ConjugateStar
+import QOU.StandardModel.RankTwoColourJunction.BlockBraidAlgebra
 import QOU.Transcendental.CompactQuantumMetrics.OqSU2PeterWeylL2
 import QOU.Transcendental.Nuclear.LatticeBandMoments
 import CompactQuantumMetrics.PosSemidefTraceZero
