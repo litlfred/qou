@@ -2,14 +2,14 @@
 # qou-x2ob
 $schema: bean/1.0.0
 title: 'Formalise in Lean the vanishing of H^2(M, O_M^x) on a closed surface (prop:yekutieli-lifting)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T16:45:00Z
-updated_at: 2026-12-23T00:26:00Z
+updated_at: 2026-12-24T07:27:34Z
 parent: qou-pcit
 ---
 
@@ -44,3 +44,5 @@ Open: the holomorphic band, triangulability of closed surfaces, and the comparis
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20, issue #17720, DR-1917): `CechBand.smooth_class_eq_one` for nowhere-zero smooth functions. The open items listed above stay open.
+
+2026-12-24 07:30Z: thread "Clear stalled milestone items, part 2" CLAIMS the holomorphic band: a Cech 2-cocycle of nowhere-zero holomorphic functions on a Riemann surface becomes trivial after shrinking the cover, from the inhomogeneous Cauchy-Riemann equation with compact support (Cauchy-Pompeiu) and the smooth band.

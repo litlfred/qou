@@ -9,7 +9,7 @@ tags:
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-24T01:01:34Z
+updated_at: 2026-12-24T07:27:34Z
 parent: qou-5vkl
 ---
 
@@ -43,3 +43,5 @@ Claimed by thread "Clear stalled milestone items, part 2": correct the statement
 Statement corrected: QOU.HyperbolicVolume.Neumann.NeumannTheorem1, with the volume = quotientVolume, the complex length from the cusp holonomies, and Chern-Simons as a relation on special singular frame fields (Meyerhoff, Yoshida). PROVED: Riemann's bilinear relation for triangulated surfaces and Neumann Lemma 3.2 over a commutative ring, Lemmas 2.1, 2.2, 3.1, Prop 2.3, and the real part (3.6) (Surgery.volume). MISSING, exactly ChernSimonsPart: Yoshida's analyticity theorem and Dupont's theorem on the Bloch group (rationality of alpha). A second reader other than the author is still wanted. Old statement in fsh-guts/retired-lean/transcendental.
 
 2026-12-24: PR 18590 (issue 18578), head fedc75c292, is with the merge steward: 14 ratchets with no new crossing, KG check pass. The algebra is in QOU/Core/NeumannGluingEquations over a commutative ring. OPEN: `ChernSimonsPart` (Yoshida's analyticity theorem, Dupont's rationality theorem, Meyerhoff's special singular frame fields) and an independent second reading of the statement.
+
+2026-12-24: PR 18590 MERGED (merge commit 200b083762). This bean stays open for `ChernSimonsPart` and an independent second reading of the statement.

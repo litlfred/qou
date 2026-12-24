@@ -68,3 +68,7 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24, last: with sharing forbidden for the pair itself, the cell attraction gives a gap only in T2g (0.27 MeV, uniform matter); the direction-independent pair gets none (computations/probes/model_pairing_force/exclusion.py). Both this bean and qou-o16c now wait on whether nucleons can move: more sites than nucleons, or a smaller sharing cost.
 
 2026-12-24, finer spacing: at r0 = 1.172 fm motion costs 16.0 to 20.4 MeV per nucleon against 15.4 from all bonds, at every spacing tried; coefficient 7.4 MeV and no gap at the mode spacing 1.414 fm (docs/audits/2026-12-24-finer-spacing.md). Open choice: bond energies are net (motion included), or an attraction of 16 MeV or more per nucleon is missing.
+
+2026-12-24, owner ruling 07:09:53Z: bond energies are net, so they do not give the pair attraction that pairing needs; no pairing strength derived.
+
+2026-12-24: net bonds mean 3.50 MeV more attraction per pair; lambda/2 at A=208 is 0.50 (p), 0.45 (n) against 0.706 if sharing a site is free; with sharing forbidden the A1g pair still has no gap, T2g 1.9 MeV.
