@@ -624,6 +624,9 @@ import MathlibExt.TripleChains
 import MathlibExt.StereographicCaps
 import MathlibExt.SingularSphere
 import QOU.Transcendental.MathlibExt.AnalyticIntegral
+import MathlibExt.FaddeevNotPole
+import QOU.Transcendental.MathlibExt.LatticeRecursion
+import MathlibExt.StripRecursion
 import QOU.Transcendental.MathlibExt.ArnoldSphere.CarriedFlow
 import QOU.Transcendental.MathlibExt.ArnoldSphere.ClosedManifold
 import QOU.Transcendental.MathlibExt.KhesinCorrected
@@ -8441,6 +8444,11 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
 import QOU.Transcendental.MathlibExt.FaddeevExtensionBound
 import QOU.Transcendental.MathlibExt.FaddeevIntegral
+import QOU.Transcendental.MathlibExt.FaddeevStateKernel
+import QOU.Transcendental.MathlibExt.DoublePoleLineShift
+import QOU.Transcendental.MathlibExt.FaddeevStateShift
+import QOU.Transcendental.MathlibExt.FaddeevStateEquation
+import QOU.Transcendental.MathlibExt.FaddeevStateExtension
 import QOU.Transcendental.MathlibExt.GromovSeminorm
 import QOU.Transcendental.MathlibExt.GromovSeminorm.Located
 import QOU.Transcendental.MathlibExt.GromovSeminorm.PushLe
@@ -9422,6 +9430,9 @@ import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightReduction
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerStatePole
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerStateSeries
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerStateTheorem
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.AverageModular
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.CocycleEq
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular.ConnectionFormula
