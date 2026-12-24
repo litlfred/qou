@@ -352,7 +352,7 @@ end NormalForm
 
 section Field
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- A pair of maps of `K²` is irreducible when the two have no common eigenvector. -/
 def IrreduciblePair (A B : (K × K) ≃ₗ[K] (K × K)) : Prop :=
@@ -410,19 +410,21 @@ theorem det_eq_of_apply (A : (K × K) →ₗ[K] (K × K)) (a b c d : K)
   exact h.symm
 
 /-- A map of determinant one that has the eigenvalue `m` on `v` acts by `m⁻¹` modulo `v`. -/
-theorem exists_smul_of_det_eq_one (A : (K × K) ≃ₗ[K] (K × K))
-    (hA : LinearMap.det (A : (K × K) →ₗ[K] (K × K)) = 1) {m : K} (hm : m ≠ 0) {v : K × K}
-    (hv : v ≠ 0) (h : A v = m • v) (w : K × K) : ∃ c : K, A w = m⁻¹ • w + c • v := by
+theorem exists_smul_of_det_eq_one (hK : IsField K) (A : (K × K) ≃ₗ[K] (K × K))
+    (hA : LinearMap.det (A : (K × K) →ₗ[K] (K × K)) = 1) (m : Kˣ) {v : K × K}
+    (hv : v ≠ 0) (h : A v = (m : K) • v) (w : K × K) :
+    ∃ c : K, A w = (↑m⁻¹ : K) • w + c • v := by
+  letI := hK.toField
   let e := Module.Basis.finTwoProd K
   have h1 := Module.Basis.det_comp e (A : (K × K) →ₗ[K] (K × K)) ![v, w]
-  have h2 : (⇑(A : (K × K) →ₗ[K] (K × K)) ∘ ![v, w]) = ![m • v, A w] := by
+  have h2 : (⇑(A : (K × K) →ₗ[K] (K × K)) ∘ ![v, w]) = ![(m : K) • v, A w] := by
     funext i; fin_cases i <;> simp [h]
-  have key : e.det ![v, A w - m⁻¹ • w] = 0 := by
+  have key : e.det ![v, A w - (↑m⁻¹ : K) • w] = 0 := by
     rw [h2, hA, one_mul] at h1
-    have a1 := alternating_two e.det v (A w) m 0 0 1
-    have a4 : e.det ![v, A w - m⁻¹ • w] = e.det ![v, A w] - m⁻¹ * e.det ![v, w] := by
-      have h := e.det.map_update_add ![v, w] 1 (A w) (-m⁻¹ • w)
-      have h' := e.det.map_update_smul ![v, w] 1 (-m⁻¹) w
+    have a1 := alternating_two e.det v (A w) (m : K) 0 0 1
+    have a4 : e.det ![v, A w - (↑m⁻¹ : K) • w] = e.det ![v, A w] - (↑m⁻¹ : K) * e.det ![v, w] := by
+      have h := e.det.map_update_add ![v, w] 1 (A w) (-(↑m⁻¹ : K) • w)
+      have h' := e.det.map_update_smul ![v, w] 1 (-(↑m⁻¹ : K)) w
       have e' : ∀ q : K × K, Function.update ![v, w] 1 q = ![v, q] := by
         intro q; funext i; fin_cases i <;> rfl
       rw [e', e', e'] at h
@@ -430,10 +432,10 @@ theorem exists_smul_of_det_eq_one (A : (K × K) ≃ₗ[K] (K × K))
       rw [sub_eq_add_neg, ← neg_smul, h, h']
       ring
     simp only [zero_smul, add_zero, one_smul, zero_add, mul_one, mul_zero, sub_zero] at a1
-    rw [a4, ← h1, a1, ← mul_assoc, inv_mul_cancel₀ hm, one_mul, sub_self]
-  have dep : ¬ LinearIndependent K ![v, A w - m⁻¹ • w] := by
+    rw [a4, ← h1, a1, ← mul_assoc, m.inv_mul, one_mul, sub_self]
+  have dep : ¬ LinearIndependent K ![v, A w - (↑m⁻¹ : K) • w] := by
     intro hi
-    have hs : Submodule.span K (Set.range ![v, A w - m⁻¹ • w]) = ⊤ :=
+    have hs : Submodule.span K (Set.range ![v, A w - (↑m⁻¹ : K) • w]) = ⊤ :=
       hi.span_eq_top_of_card_eq_finrank' (by simp)
     have := (Module.Basis.is_basis_iff_det e).1 ⟨hi, hs⟩
     rw [key] at this
@@ -446,12 +448,13 @@ theorem exists_smul_of_det_eq_one (A : (K × K) ≃ₗ[K] (K × K))
 /-- **The form of Riley.** Over a field, an irreducible pair of maps of determinant one, in which
 `a` has the eigenvalue `m` on `v` and `b` is conjugate to `a`, is conjugate to a pair in normal
 form, by a map that takes `(1, 0)` to a multiple of `v`. Here `m² ≠ 1`. -/
-theorem exists_normalForm (A B g : (K × K) ≃ₗ[K] (K × K)) (hB : B = g * A * g⁻¹)
+theorem exists_normalForm (hK : IsField K) (A B g : (K × K) ≃ₗ[K] (K × K)) (hB : B = g * A * g⁻¹)
     (hA : LinearMap.det (A : (K × K) →ₗ[K] (K × K)) = 1)
     (m : Kˣ) (hm : (m : K) ^ 2 ≠ 1) (hirr : IrreduciblePair A B) {v : K × K} (hv : v ≠ 0)
     (h : A v = (m : K) • v) :
     ∃ (e : (K × K) ≃ₗ[K] (K × K)) (z c : K), c ≠ 0 ∧ e (1, 0) = c • v ∧
       A = e * upMap m * e⁻¹ ∧ B = e * loMap m z * e⁻¹ := by
+  letI := hK.toField
   have hm0 : (m : K) ≠ 0 := m.ne_zero
   have hB1 : LinearMap.det (B : (K × K) →ₗ[K] (K × K)) = 1 := by
     have : (B : (K × K) →ₗ[K] (K × K)) = (g : (K × K) →ₗ[K] (K × K)) ∘ₗ
@@ -463,31 +466,31 @@ theorem exists_normalForm (A B g : (K × K) ≃ₗ[K] (K × K)) (hB : B = g * A 
     rw [hB, LinearEquiv.mul_apply, LinearEquiv.mul_apply, ← LinearEquiv.mul_apply g⁻¹,
       inv_mul_cancel, LinearEquiv.coe_one, id, h, map_smul]
   -- an eigenvector of `b` with the eigenvalue `m⁻¹`
-  obtain ⟨u, hu, hBu⟩ : ∃ u : K × K, u ≠ 0 ∧ B u = (m : K)⁻¹ • u := by
+  obtain ⟨u, hu, hBu⟩ : ∃ u : K × K, u ≠ 0 ∧ B u = (↑m⁻¹ : K) • u := by
     obtain ⟨w, hw⟩ : ∃ w : K × K, ∀ t : K, t • g v ≠ w := by
       by_contra hcon
       push_neg at hcon
       have : Module.finrank K (K × K) ≤ 1 := finrank_le_one (g v) hcon
       simp at this
-    obtain ⟨c, hc⟩ := exists_smul_of_det_eq_one B hB1 hm0 hgv hBg w
-    have hd : (m : K) - (m : K)⁻¹ ≠ 0 := by
+    obtain ⟨c, hc⟩ := exists_smul_of_det_eq_one hK B hB1 m hgv hBg w
+    have hd : (m : K) - (↑m⁻¹ : K) ≠ 0 := by
       intro h0
       apply hm
-      linear_combination (m : K) * h0 + mul_inv_cancel₀ hm0
-    refine ⟨w + (-c / ((m : K) - (m : K)⁻¹)) • g v, ?_, ?_⟩
+      linear_combination (m : K) * h0 + m.mul_inv
+    refine ⟨w + (-c / ((m : K) - (↑m⁻¹ : K))) • g v, ?_, ?_⟩
     · intro h0
-      apply hw (c / ((m : K) - (m : K)⁻¹))
+      apply hw (c / ((m : K) - (↑m⁻¹ : K)))
       rw [neg_div, neg_smul] at h0
       exact (eq_of_sub_eq_zero (by rw [sub_eq_add_neg]; exact h0)).symm
     · rw [map_add, hc, map_smul, hBg]
-      have : c = (c / ((m : K) - (m : K)⁻¹)) * ((m : K) - (m : K)⁻¹) :=
+      have : c = (c / ((m : K) - (↑m⁻¹ : K))) * ((m : K) - (↑m⁻¹ : K)) :=
         (div_mul_cancel₀ c hd).symm
-      set r := c / ((m : K) - (m : K)⁻¹) with hr
+      set r := c / ((m : K) - (↑m⁻¹ : K)) with hr
       rw [neg_div, ← hr, this]
       module
-  obtain ⟨c, hc⟩ := exists_smul_of_det_eq_one A hA hm0 hv h u
-  have hBu' : B u = ((m : K)⁻¹) • u := hBu
-  obtain ⟨z₀, hz⟩ := exists_smul_of_det_eq_one B hB1 (inv_ne_zero hm0) hu hBu' v
+  obtain ⟨c, hc⟩ := exists_smul_of_det_eq_one hK A hA m hv h u
+  have hBu' : B u = ((↑m⁻¹ : K)) • u := hBu
+  obtain ⟨z₀, hz⟩ := exists_smul_of_det_eq_one hK B hB1 m⁻¹ hu hBu' v
   rw [inv_inv] at hz
   have hc0 : c ≠ 0 := by
     rintro rfl
@@ -513,16 +516,16 @@ theorem exists_normalForm (A B g : (K × K) ≃ₗ[K] (K × K)) (hB : B = g * A 
   · rw [eq_mul_inv_iff_mul_eq]
     refine LinearEquiv.ext fun x => ?_
     rw [LinearEquiv.mul_apply, LinearEquiv.mul_apply, he, he, upMap_apply, map_add, map_smul,
-      map_smul, map_smul, h, hc, Units.val_inv_eq_inv_val]
+      map_smul, map_smul, h, hc]
     module
   · rw [eq_mul_inv_iff_mul_eq]
     refine LinearEquiv.ext fun x => ?_
     rw [LinearEquiv.mul_apply, LinearEquiv.mul_apply, he, he, loMap_apply, map_add, map_smul,
-      map_smul, map_smul, hz, hBu, Units.val_inv_eq_inv_val]
+      map_smul, map_smul, hz, hBu]
     module
 
 /-- The pair in normal form with `z ≠ 0` and `h_p(m, 1 - z) = 0` is irreducible, for `m² ≠ 1`. -/
-theorem irreduciblePair_normalForm (p : ℤ) (m : Kˣ) (hm : (m : K) ^ 2 ≠ 1) (z : K) (hz : z ≠ 0)
+theorem irreduciblePair_normalForm [IsDomain K] (p : ℤ) (m : Kˣ) (hm : (m : K) ^ 2 ≠ 1) (z : K) (hz : z ≠ 0)
     (hR : rileyH p ((m : K) ^ 2 + (↑m⁻¹ : K) ^ 2) (1 - z) = 0) :
     IrreduciblePair (upMap m) (loMap m z) := by
   have hmi : (m : K) * ↑m⁻¹ = 1 := m.mul_inv
@@ -564,12 +567,13 @@ Theorem 2.2 of Takata). Let `K` be a field, `p` an integer, and `l`, `m` in `K` 
 if and only if there are a representation `ρ` of the group of `K_p` on `K²`, irreducible and of
 determinant one, and a nonzero vector `v` with `ρ(a) v = m v` and `ρ(λ) v = l v`, for the meridian
 `a` and the longitude `λ`. -/
-theorem aPolynomial_eq_zero_iff (p : ℤ) (l : K) (m : Kˣ) (hm : (m : K) ^ 4 ≠ 1) (hl : l ≠ 1) :
+theorem aPolynomial_eq_zero_iff (hK : IsField K) (p : ℤ) (l : K) (m : Kˣ) (hm : (m : K) ^ 4 ≠ 1) (hl : l ≠ 1) :
     hosteShanahan l (m : K) p = 0 ↔
       ∃ ρ : TwistKnotGroup p →* ((K × K) ≃ₗ[K] (K × K)),
         (∀ g, LinearMap.det (ρ g : (K × K) →ₗ[K] (K × K)) = 1) ∧
         IrreduciblePair (ρ (merA p)) (ρ (merB p)) ∧
         ∃ v : K × K, v ≠ 0 ∧ ρ (merA p) v = (m : K) • v ∧ ρ (longitude p) v = l • v := by
+  letI := hK.toField
   have hm2 : (m : K) ^ 2 ≠ 1 := fun h => hm (by linear_combination ((m : K) ^ 2 + 1) * h)
   have hm0 : (m : K) ≠ 0 := m.ne_zero
   have hrel : ∀ (Γ : Type _) [Group Γ] (f : TwistKnotGroup p →* Γ),
@@ -649,7 +653,7 @@ theorem aPolynomial_eq_zero_iff (p : ℤ) (l : K) (m : Kˣ) (hm : (m : K) ^ 4 �
         exact hm (by linear_combination hx)
   · rintro ⟨ρ, hdet, hirr, v, hv, ha, hlam⟩
     have hr := hrel _ ρ
-    obtain ⟨e, z, c, hc, he, hA, hB⟩ := exists_normalForm (ρ (merA p)) (ρ (merB p))
+    obtain ⟨e, z, c, hc, he, hA, hB⟩ := exists_normalForm hK (ρ (merA p)) (ρ (merB p))
       ((wordW (ρ (merA p)) (ρ (merB p)) ^ (-p))⁻¹)
       ((eq_inv_mul_of_mul_eq hr.symm).trans (by group))
       (hdet _) m hm2 hirr hv ha
