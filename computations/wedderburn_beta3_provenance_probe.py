@@ -87,11 +87,12 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
 
-mp.mp.dps = 50
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at, q_muon_at  # noqa: E402  (proton pin: standing directive)
 
-from q_parameter import q_at  # noqa: E402  (proton pin: standing directive)
+set_compute_dps(85)
 
-Q = q_at(50)
+Q = q_at(85)
 QI = mp.mpf(1) / Q
 
 # ---- published / recorded constants, as literal strings ----------------
@@ -99,7 +100,7 @@ PUB_HA2 = mp.mpf("0.043707282")          # h_A^2, published in the formula
 REC_BETA3 = mp.mpf("0.0499")             # witness `beta3`
 REC_BETA2 = mp.mpf("-6.087415")          # witness `beta2`
 REC_VOL_B3 = mp.mpf("7.327724753417752")  # witness `Vol_B3`
-Q_MUON = mp.mpf("1.10997859555733471")    # ideal/CAL-2 pin, for contrast only
+Q_MUON = q_muon_at(85)                    # ideal/CAL-2 pin, for contrast only
 Q_ROUNDED = mp.mpf("1.10998")             # q0 as the witness records it
 
 

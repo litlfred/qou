@@ -1,6 +1,6 @@
 Evaluating the constructions of [the row2 coulson bent and bcs alpha preformation theorem](#thm:row2-coulson-bent-and-bcs-alpha-preformation) at the proton-pinned [aether parameter](#def:aether-parameter) $q_0 \approx 1.10997858$ yields two parameter-free empirical comparisons.
 
-## Row-$2$ hydride and alkene equilibrium bond angles
+**Row-$2$ hydride and alkene equilibrium bond angles**
 
 Because row-$2$ central atoms ($\mathrm{C}, \mathrm{N}, \mathrm{O}$) have $N_{\mathrm{inner}\text{-}p}(2) = 0$, the $2s$ and $2p$ shells occupy the same radial zone \cite{kutzelnigg1984} and mix across the three-letter lone-pair braid word with the bar-odd skein-cube amplitude $\delta s_A(q_0) = \tfrac{1}{2}(q_0 - q_0^{-1})^3 \approx 4.5686 \times 10^{-3}$, amplified relative to the step cube $\tfrac{1}{2}(q_0 - 1)^3 \approx 6.6511 \times 10^{-4}$ by $(1 + q_0^{-1})^3 \approx 6.8689$. Weighting $\delta s_A(q_0)$ by the heterotypic edge fraction $E_{\mathrm{het}} / E(K_N)$ of the valence simplex ($0$ for $\mathrm{CH_4}$ and $\mathrm{CO_2}$, $3/6 = 1/2$ for $\mathrm{NH_3}$, $4/6 = 2/3$ for $\mathrm{H_2O}$ in the $3 : 4$ ratio, and $\sigma + \pi$ weight $(3/2)(2/3) = 1$ on $K_3$ for $\mathrm{C_2H_4}$) shifts the bonding $s$-character under Coulson directionality \cite{bent1961} while leaving Kutzelnigg-gated row-$3$--$5$ hydrides ($N_{\mathrm{inner}\text{-}p}(n) \ge 1$) strictly invariant:
 
@@ -15,7 +15,7 @@ Because row-$2$ central atoms ($\mathrm{C}, \mathrm{N}, \mathrm{O}$) have $N_{\m
 | $\mathrm{H_2Se}$ | row $4$ ($n = 4$) | gated ($0$) | $90.8309^\circ$ | $90.8309^\circ$ | $90.9200^\circ$ | $-0.0891^\circ$ |
 | $\mathrm{H_2Te}$ | row $5$ ($n = 5$) | gated ($0$) | $90.4127^\circ$ | $90.4127^\circ$ | $90.2500^\circ$ | $+0.1627^\circ$ |
 
-## BCS Kramers actinide $\alpha$-preformation across $24.2$ orders of magnitude
+**BCS Kramers actinide $\alpha$-preformation across $24.2$ orders of magnitude**
 
 For heavy $\alpha$-emitters above $Z = 82, N = 126$, the $\omega$-independent spin--orbit splittings of the $(2f_{7/2}, 1h_{9/2})$ proton doublet and $(2g_{9/2}, 1i_{11/2})$ neutron doublet anchored to the Thomas--Dirac scale $2 C = E_{\mathrm{TD}}(q_0) \approx 0.4537\;\mathrm{MeV}$ give $(\Delta E_p, \Delta E_n) = (\tfrac{27}{26}, \tfrac{33}{26})\,E_{\mathrm{TD}} \approx (0.4712, 0.5759)\;\mathrm{MeV}$ at integer spin--orbit ratio $\mathcal{C}_1 = (C : D = 26 : 10)$ and $(\tfrac{7}{6}, \tfrac{77}{54})\,E_{\mathrm{TD}} \approx (0.5293, 0.6469)\;\mathrm{MeV}$ at $\mathcal{C}_2 = (C : D = 27 : 10)$, while the Kramers pairing gap $\Delta_{\mathrm{pair}}(A; q_0) = \tfrac{3}{2} w_{\mathrm{tet}}(q_0) / \sqrt{A} \approx 5.0896 / \sqrt{A}\;\mathrm{MeV}$ ($\approx 0.330$--$0.351\;\mathrm{MeV}$) smooths the sharp single-subshell closure kink at $N = 136$ (${}^{222}\mathrm{Rn}$) via the BCS pair-condensation sum $S_\alpha^{\mathrm{BCS}}(Z, N) = \min(1, S_p^{\mathrm{BCS}} S_n^{\mathrm{BCS}} / \bar{S}_{\mathrm{ref}})$ \cite{bardeen-cooper-schrieffer1957} while reducing to $S_\alpha^{\mathrm{BCS}}({}^{210}\mathrm{Po}) = 1 / 20 = 0.0500$ at closed magic $N = 126$ \cite{mayer1949}. Combined with Fröman prolate quadrupole WKB tunneling \cite{froman1957,gamow1928} at AME2020 \cite{ame2020} $Q_\alpha$:
 

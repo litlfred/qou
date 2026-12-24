@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ExpBranchEqOne
 
 /-!
-# `FiveTwoSaddleSumRule`, step 2 of 6: `branch_data_of_cubic`
+# `FiveTwoSaddleSumRule`, step 2 of 4: `branch_data_of_cubic`
 
 Split from `QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoSaddleSumRule.lean`.

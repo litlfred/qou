@@ -110,11 +110,12 @@ import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from substrate import codata_constants as C  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps(60)
+set_compute_dps(85)
 
 ME = mp.mpf(str(C.M_E_MEV))
 QCOD = mp.mpf(str(C.Q_BETA_MEV))
@@ -242,9 +243,11 @@ def main() -> int:
           "(any K with K(0)=1 meeting both rows is strongly non-monotonic on the "
           "scale of delta, with nothing in the arc motivating it)")
 
+    _qcod_anchor_str = str(anchors[0]["Q_codata_MeV"])
+    _qcod_sig = 8 if _qcod_anchor_str.startswith("0.7823334") else 11
     w.add_data("precondition", {
         "anchors_share_Q_codata": True,
-        "Q_codata_MeV": anchors[0]["Q_codata_MeV"],
+        "Q_codata_MeV": fmt_datum(mp.mpf(_qcod_anchor_str), _qcod_sig),
         "why": "otherwise the slope is a confound between two experimental "
                "values rather than a q-derivative",
     })

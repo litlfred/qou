@@ -63,18 +63,12 @@ from mpmath import mp  # noqa: E402
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
-from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR, q_at, q_muon_at  # noqa: E402
 
 # The literal as it appears in the warning, carried as a STRING and converted
 # after set_compute_dps() -- a module-level mp.mpf of a 17-digit literal is
 # evaluated at import-time dps and truncates (module_const_precision_audit).
 LITERAL_STR = "0.44930482320583087"
-
-# The muon anchor, CODATA-2022 derivation, per the AGENTS.md q0 section. Carried
-# explicitly because the whole point is that TWO anchors are in play; taking it
-# from a helper that resolves "the" anchor would beg the question.
-Q_MUON_STR = ("1.1099785956427390466817951293800017527000655610290115569740"
-              "45769999095")
 
 
 def q_int(q: mp.mpf, n: int) -> mp.mpf:
@@ -95,10 +89,11 @@ def z_N(q: mp.mpf, N: int) -> mp.mpf:
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     literal = mp.mpf(LITERAL_STR)
-    qp = mp.mpf(Q_50_DIGIT_STR)
-    qm = mp.mpf(Q_MUON_STR)
+    qp = q_at(85)
+    qm = q_muon_at(85)
+    q_muon_str = fmt(qm)
 
     b = WitnessBuilder("z3-muon-pin-vs-hq-misidentification")
     b.set_description(
@@ -120,7 +115,7 @@ def main() -> int:
     )
     b.add_parameter("literal_under_test", LITERAL_STR)
     b.add_parameter("q0_proton_50dps", Q_50_DIGIT_STR)
-    b.add_parameter("q0_muon_derived", Q_MUON_STR)
+    b.add_parameter("q0_muon_derived", q_muon_str)
 
     cands = {
         "z_3_at_muon": z_N(qm, 3),

@@ -24,7 +24,6 @@ and `Dᵢᵐᵒᵖ` is again a division ring (`MulOpposite.instDivisionRing`), s
 block is semisimple by `MatrixSemisimple.instIsSemisimpleRing_matrix`. -/
 instance instIsSemisimpleRing_mulOpposite {R : Type u} [Ring R] [IsSemisimpleRing R] :
     IsSemisimpleRing Rᵐᵒᵖ := by
-  classical
   obtain ⟨n, D, d, _, _, ⟨e⟩⟩ :=
     IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing R
   have chain : Rᵐᵒᵖ ≃+* Π i, Matrix (Fin (d i)) (Fin (d i)) (D i)ᵐᵒᵖ :=

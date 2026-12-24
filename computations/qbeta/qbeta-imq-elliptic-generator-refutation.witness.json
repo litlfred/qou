@@ -104,13 +104,13 @@
     "does_not_refute": "conj:im-q-physical-role. Its chirality role is untouched and Im(q) may be physical for other reasons; what is settled is that it cannot supply the elliptic generator.",
     "scope": "Scope-(b) for the exclusions, scope-(a) for the tower measurement. Nothing derived, proposed, wired or readmitted; no convention adjudicated."
   },
-  "gitCommit": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "gitCommit": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "durationMs": 0,
   "scriptFile": "qbeta_imq_elliptic_generator_refutation_probe.py",
-  "scriptHash": "1e91ed7b87b0",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
-  "computedAt": "2026-12-06T04:49:59.248695+00:00",
+  "scriptHash": "05250a172c75",
+  "scriptCommitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
+  "commitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
+  "computedAt": "2026-12-23T08:17:56.749916+00:00",
   "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561"

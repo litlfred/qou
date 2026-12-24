@@ -1,6 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut.VolBorromeanMemLevelCut
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
-import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume.TendstoLogBorromeanKashaevVol
 
 /-!
 # `BorromeanLevelCut`, step 7 of 7: `abs_two_pi_log_borromean_sub_vol_le`

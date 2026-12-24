@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:observability-q-independent",
+  proofs: ["prf:observability-q-independent-sketch"],
   renamedFrom: ["thm:observability-q-independent"],
   authorNotes: [
     { kind: "note", date: "2026-12-08", body: "Open; tracked by bean qou-naj0 (prove or refute)." },

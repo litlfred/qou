@@ -13,6 +13,15 @@ export default proposition({
     ref: "qou:QOU.EightfoldWay.LinkingDoesNotFixCharge.charge_not_function_of_linkSum",
   },
   tags: ["appendix", "standard-model", "chirality", "linking-number"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_writhe_gluon_freezeout_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-writhe-gluon-freezeout.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

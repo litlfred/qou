@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.SeminormalCharBranching
 import BraidKnotOctonion.WenzlMarkovTraceInstance
 import HeckeTemperleyLieb.HeckeColimitFamilyTrace
 
@@ -241,14 +242,33 @@ theorem sum_addable_ocneanuWeight {q : K} (hq0 : q ≠ 0)
     Polynomial.eval_zero] at h
   exact sub_eq_zero.mp h
 
+/-- **The corner identity for the Ocneanu weights, at every `z`**: for a removable corner `c` of
+`ν`, `Σ_{s addable} w_{ν+s} · a(axialDistance c s) = z · w_ν`. This is the Markov condition, block
+by block. -/
+theorem ocneanuWeight_markov_corner {q : K} (hq0 : q ≠ 0)
+    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) (ν : YoungDiagram) {c : ℕ × ℕ}
+    (hc : IsCornerCell ν c) :
+    (∑ s : {s : ℕ × ℕ // IsAddableCell ν s}, ocneanuWeight q z (addCell ν s.1 s.2)
+        * Seminormal.seminormalParam q (axialDistance c s.1))
+      = z * ocneanuWeight q z ν := by
+  set P : Polynomial K := (∑ s : {s : ℕ × ℕ // IsAddableCell ν s}, wPoly q (addCell ν s.1 s.2)
+      * C (Seminormal.seminormalParam q (axialDistance c s.1))) - X * wPoly q ν with hPdef
+  have hP : P = 0 := eq_zero_of_eval_wenzlZ hq0 hgen P fun r hr => by
+    have hB := levelBracket_ne_zero_of_gen hgen hr
+    simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
+      Polynomial.eval_X, wPoly_eval, ocneanuWeight_wenzlZ q hq0 hB]
+    rw [wenzlWeight_markov_corner q hq0 hgen hr ν hc, wenzlZ, sub_self]
+  have h := congrArg (Polynomial.eval z) hP
+  simp only [hPdef, Polynomial.eval_sub, Polynomial.eval_finset_sum, eval_mul, eval_C,
+    Polynomial.eval_X, wPoly_eval, Polynomial.eval_zero] at h
+  exact sub_eq_zero.mp h
+
 namespace SeminormalRep
 
 open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
-/-- **The representation-level Markov condition at every `z`.** For each `y` both sides are
-linear in the weight with `z`-free coefficients (the block traces), so their difference is one
-polynomial in `z`; `markov_wenzlWeight` makes it vanish on the lattice. -/
-theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+/-- The matrix-entry form of the corner identity, the step the End statement reads off. -/
+private theorem markov_ocneanuWeight_entries (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) {m : ℕ} (y : Hecke K q q⁻¹ m) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
         ocneanuWeight q z L.1
@@ -271,6 +291,23 @@ theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.Not
     Polynomial.eval_X, wPoly_eval, Polynomial.eval_zero] at h
   exact sub_eq_zero.mp h
 
+/-- **The representation-level Markov condition at every `z`.** For each `y` both sides are
+linear in the weight with `z`-free coefficients (the block traces), so their difference is one
+polynomial in `z`; `markov_wenzlWeight` makes it vanish on the lattice. -/
+theorem markov_ocneanuWeight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) {m : ℕ} (y : Hecke K q q⁻¹ m) :
+    ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
+        ocneanuWeight q z L.1
+          * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau L.1 → K)
+              (seminormalRepEnd q hq0 hq2 (m + 1) L.2
+                (heckeIncl K q q⁻¹ m y * Hecke.σ K q q⁻¹ (m + 1) (Fin.last m)))
+      = z * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
+          ocneanuWeight q z ν.1 * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
+            (seminormalRepEnd q hq0 hq2 m ν.2 y) := by
+  simp only [trace_seminormalRepEnd_heckeIncl_mul_last]
+  simp only [trace_seminormalRepEnd]
+  exact markov_ocneanuWeight_entries q hq0 hq2 hgen z y
+
 /-- **The Ocneanu Markov trace on the Hecke tower, at every `z`.** -/
 noncomputable def ocneanuMarkovTraceEveryZ (q : K) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q)
@@ -279,7 +316,7 @@ noncomputable def ocneanuMarkovTraceEveryZ (q : K) (hq0 : q ≠ 0)
   markovTraceOfWeight q hq0 hq2 (ocneanuWeight q z) z
     (sum_dim_ocneanuWeight_eq_one hq0 hgen z)
     (sum_addable_ocneanuWeight hq0 hgen z)
-    (fun _ y => markov_ocneanuWeight q hq0 hq2 hgen z y)
+    (fun _ y => markov_ocneanuWeight_entries q hq0 hq2 hgen z y)
 
 theorem ocneanuMarkovTraceEveryZ_tr (q : K) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q)

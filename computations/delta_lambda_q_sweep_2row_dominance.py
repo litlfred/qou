@@ -26,6 +26,32 @@ Markov traces.
 Output: `delta-lambda-q-sweep-2row.witness.json`.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -86,7 +112,7 @@ def main() -> int:
     from wedderburn_jones_markov import global_wedderburn_sum_q_hecke_seminormal
 
     # Test points: small q-1 values approaching 1 + the substrate q_0
-    q_values = [1.001, 1.01, 1.05, 1.10, Q0_FLOAT]
+    q_values = [1 + 1e-3, 1.01, 1.05, 1.10, Q0_FLOAT]
 
     # Deuteron only (n=6, fast).
     Z, N = 1, 1
@@ -190,7 +216,7 @@ def main() -> int:
         "prop:rho-k-h3a-refinement",
         "prop:categorical-mass-markov",
     ])
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"\n  Witness: {out}")
     return 0
 

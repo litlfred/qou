@@ -297,6 +297,18 @@ def detect_resume_cache(path: Path, src: str, tree: ast.AST) -> list[str]:
     return ev
 
 
+# Script verdicts live in the results tree, like block verdicts
+# (cat-harness-tools `pipeline/qa-paths.ts` `scriptQaPath`), which qou ignores
+# and `qa:publish` carries to the `qa-reports` branch. The old
+# `<script dir>/script-qa/` copies are in the Recycle Bin (bean qou-l5j4).
+SCRIPT_QA_RESULTS = ROOT / "test" / "results" / "script-qa"
+
+
+def _script_qa_path(script: Path) -> Path:
+    rel = script.relative_to(ROOT)
+    return SCRIPT_QA_RESULTS / rel.parent / f"{rel.stem}.script-qa.json"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--strict", action="store_true",
@@ -394,9 +406,7 @@ def main() -> int:
         ours = {(f["script"], f["criterion"]) for f in findings}
         CRITS = {"self-check-not-gated", "resume-cache-unvalidated"}
         n_pruned = 0
-        for side in sorted((ROOT / "computations").rglob("*.script-qa.json")):
-            if ("_deprecated" in side.parts or "fsh-guts" in side.parts):
-                continue
+        for side in sorted(SCRIPT_QA_RESULTS.rglob("*.script-qa.json")):
             try:
                 doc = json.loads(side.read_text())
             except json.JSONDecodeError:
@@ -416,8 +426,8 @@ def main() -> int:
         n_side = 0
         for f in findings:
             sp = ROOT / f["script"]
-            side = sp.parent / "script-qa" / f"{sp.stem}.script-qa.json"
-            side.parent.mkdir(exist_ok=True)
+            side = _script_qa_path(sp)
+            side.parent.mkdir(parents=True, exist_ok=True)
             doc = json.loads(side.read_text()) if side.exists() else {
                 "$schema": "script-qa/v1", "script_path": f["script"],
                 "language": "python", "source_hash": f["source_hash"],

@@ -38,7 +38,6 @@ theorem delta_eq {m r : ℕ} {s : Finset (ℕ × ℕ)} (hs : s.card = (stair m).
     (N s : ℤ) - N (stair m) - r * m =
       ∑ a ∈ s.filter (fun c => m < val c), ((val a : ℤ) - m) +
         ∑ b ∈ stair m \ s, ((m : ℤ) - val b) := by
-  classical
   set f : ℕ × ℕ → ℤ := fun c => (val c : ℤ) - m with hf
   have hNs : (N s : ℤ) - m * s.card = ∑ a ∈ s, f a := by
     rw [N, Nat.cast_sum, sum_sub_distrib, sum_const, nsmul_eq_mul]; ring
@@ -101,7 +100,6 @@ theorem mem_shapes_iff {n : ℕ} {s : Finset (ℕ × ℕ)} :
 theorem card_powersetCard_filter_superset {U P : Finset (ℕ × ℕ)} (hP : P ⊆ U) (k : ℕ) :
     ((U.powersetCard k).filter (fun R => P ⊆ R)).card =
       if P.card ≤ k then (U.card - P.card).choose (k - P.card) else 0 := by
-  classical
   split_ifs with hk
   · rw [← card_sdiff_of_subset hP, ← card_powersetCard]
     refine card_nbij' (fun R => R \ P) (fun R => R ∪ P) ?_ ?_ ?_ ?_
@@ -134,7 +132,6 @@ theorem card_powersetCard_filter_superset {U P : Finset (ℕ × ℕ)} (hP : P �
 /-- Subsets of `U` of size `k` avoiding a fixed `P ⊆ U`. -/
 theorem card_powersetCard_filter_disjoint {U P : Finset (ℕ × ℕ)} (hP : P ⊆ U) (k : ℕ) :
     ((U.powersetCard k).filter (fun R => Disjoint P R)).card = (U.card - P.card).choose k := by
-  classical
   rw [← card_sdiff_of_subset hP, ← card_powersetCard]
   congr 1
   ext R
@@ -274,13 +271,11 @@ theorem mem_caseB {m r : ℕ} {p : (ℕ × ℕ) × Finset (ℕ × ℕ)} :
 
 /-- The defining set of the `δ = 1` count. -/
 noncomputable def nearMin (m r : ℕ) : Finset (Finset (ℕ × ℕ)) := by
-  classical
   exact (shapes ((stair m).card + r)).filter (fun s => N s = N (stair m) + r * m + 1)
 
 theorem mem_nearMin {m r : ℕ} {s : Finset (ℕ × ℕ)} :
     s ∈ nearMin m r ↔ s.card = (stair m).card + r ∧ IsLowerSet (s : Set (ℕ × ℕ)) ∧
       N s = N (stair m) + r * m + 1 := by
-  classical
   simp [nearMin, mem_shapes_iff, and_assoc]
 
 theorem shapeA_mem {m r : ℕ} (hr : 1 ≤ r) {p : (ℕ × ℕ) × Finset (ℕ × ℕ)} (hp : p ∈ caseA m r) :
@@ -410,7 +405,6 @@ theorem shapeB_injOn {m r : ℕ} (hm : 1 ≤ m) : Set.InjOn (shapeB m) (caseB m 
 /-- **Classification of the shapes one cell above the minimum.** -/
 theorem nearMin_classify {m r : ℕ} {s : Finset (ℕ × ℕ)} (hs : s ∈ nearMin m r) :
     (∃ p ∈ caseA m r, shapeA m p = s) ∨ (∃ p ∈ caseB m r, shapeB m p = s) := by
-  classical
   obtain ⟨hcard, hlow, hN⟩ := mem_nearMin.1 hs
   have hd := delta_eq hcard
   set X := s.filter (fun c => m < val c) with hX
@@ -516,7 +510,6 @@ theorem nearMin_classify {m r : ℕ} {s : Finset (ℕ × ℕ)} (hs : s ∈ nearM
 /-- `nearMin m r` is the disjoint union of the two families. -/
 theorem card_nearMin {m r : ℕ} (hm : 1 ≤ m) (hr : 1 ≤ r) :
     (nearMin m r).card = (caseA m r).card + (caseB m r).card := by
-  classical
   have heq : nearMin m r = (caseA m r).image (shapeA m) ∪ (caseB m r).image (shapeB m) := by
     ext s
     simp only [mem_union, mem_image]
@@ -564,7 +557,6 @@ theorem coeff_sum_expand_eq_card {ι : Type*} (I : Finset ι) (Nf : ι → ℕ) 
     (hmon : ∀ i ∈ I, (g i).Monic) (hdeg : ∀ i ∈ I, (g i).natDegree = M - Nf i) :
     (∑ i ∈ I, X ^ Nf i * expand ℤ 2 (g i)).coeff (2 * M - Nmin - 1) =
       ((I.filter (fun i => Nf i = Nmin + 1)).card : ℤ) := by
-  classical
   rw [finset_sum_coeff, card_eq_sum_ones, Nat.cast_sum, sum_filter]
   refine sum_congr rfl (fun i hi => ?_)
   have h1 := hM i hi
@@ -599,7 +591,6 @@ theorem coeff_sum_sym_qHook_of_eq (k r : ℕ) (hr : 1 ≤ r) (hr' : r ≤ k + 2)
           (N (stair (k + 1)) + r * (k + 1)) - 1) =
       ((2 * (if 2 ≤ r then (k + 1).choose (r - 2) else 0) +
         (k + 1) * (if 3 ≤ r then k.choose (r - 3) else 0) + (k + 1) * k.choose (r + 1) : ℕ) : ℤ) := by
-  classical
   set n := (stair (k + 1)).card + r with hn
   have key : ∀ s ∈ shapes n, (g s).Monic ∧ (g s).natDegree = n * (n - 1) / 2 - N s ∧
       N s ≤ n * (n - 1) / 2 := by

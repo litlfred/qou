@@ -14,6 +14,7 @@ export default conjecture({
     "QOU-axioms",
     "open-problem",
   ],
+  foreshadows: ["def:standard-part-functor"],
   uses: ["conj:classical-limit-stpart", "rem:fibre-functor-rigidity"],
   cites: ["robinson1966", "ehrlich2012"],
   authorNotes: [

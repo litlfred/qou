@@ -57,9 +57,7 @@ OUT_DPS = 85
 
 
 def _configure_precision() -> int:
-    set_compute_dps(WORK_DPS)
-    mp.mp.dps = max(int(mp.mp.dps), WORK_DPS)
-    return int(mp.mp.dps)
+    return int(set_compute_dps(max(int(mp.mp.dps), WORK_DPS)))
 
 
 def _fact_int(n: int) -> int:

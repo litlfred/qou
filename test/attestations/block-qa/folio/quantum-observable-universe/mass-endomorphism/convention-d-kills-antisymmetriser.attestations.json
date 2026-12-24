@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/convention-d-kills-antisymmetriser",
-    "path": "folio/quantum-observable-universe/mass-theory/convention-d-kills-antisymmetriser"
+    "id": "folio/quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/convention-d-kills-antisymmetriser"
   },
   "criteria": {
     "trap-negation-contrast": [
@@ -177,6 +177,63 @@
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
         "evidence": "Body prose is speakable.",
         "notes": "The boilerplate 'Archimedean specialisation' banner carries a four-item noun chain ('real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation'); corpus-wide stock text, not this block's drafting."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "12341d0dad8d",
+          "ts": "f401ce87eeb1",
+          "lean": "502ac7746163",
+          "lean_statement": "47269941ad9a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:30.850Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "antisym_vanishes_iff_two_roots: over an ordered field, q>0, from the three Hoefsmit normalisation equations, y_(1^3)=0 iff z=q or z(q^2+1)=q^3, and z=q forces (1,0,0); the uniqueness clause is conventionD_unique_nontrivial in the same file."
+      },
+      {
+        "field_hash": {
+          "md": "f73ad55907ce",
+          "ts": "f401ce87eeb1",
+          "lean": "502ac7746163",
+          "lean_statement": "47269941ad9a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-10",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T19:04:45.750Z",
+        "reviewed_sha": "73dc78b893424ec92e7d94c411735d0a09072c3a",
+        "notes": "Independent re-review after the rewording (reviewer did not author). Statement unchanged; the only md change is in the trivial-branch paragraph ('no nucleon-pair structure' -> 'no mixed-symmetry (2,1) block survives'), consistent with y_(2,1) = 0 there. QOU.QBeta.TemperleyLiebTower.antisym_vanishes_iff_two_roots (ordered field, q > 0, the three Hoefsmit normalisations): y_(1^3) = 0 iff z = q or z(q^2+1) = q^3, and z = q forces (1,0,0): matches the boxed statement and its first-root clause. 'Unique non-trivial' follows from the iff. Not compiled (Lean unchanged by this PR); read carefully."
+      },
+      {
+        "field_hash": {
+          "md": "eb788af1d36a",
+          "ts": "f5c0f27a37f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:independent-review-2026-12-10 at 2026-12-10T19:04:45.750Z (md hash f73ad55907ce) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:independent-review-2026-12-10",
+          "reviewed_at": "2026-12-10T19:04:45.750Z",
+          "md": "f73ad55907ce"
+        }
       }
     ]
   }

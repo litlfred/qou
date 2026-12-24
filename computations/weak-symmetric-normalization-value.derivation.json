@@ -1,0 +1,46 @@
+{
+  "target": "N_sym(q) = (q^4 + q^6 + q^8)/3 = q^4(1 + q^2 + q^4)/3",
+  "target_value": "(q^4 + q^6 + q^8)/3 = q^4·(1 + q^2 + q^4)/3",
+  "target_tolerance": 0.0,
+  "content_block": "conj:weak-symmetric-normalization",
+  "description": "Chain for the polynomial factorisation the conjecture states as unconditional algebra, and its value at the proton-pinned q₀. The chain does NOT derive the conjecture itself: that the symmetric average N_sym is the weak normalisation stays conjectural, and nothing here promotes it.",
+  "steps": [
+    {
+      "name": "Symmetric average of the three exponents",
+      "operation": "N_sym(q) := (q^4 + q^6 + q^8)/3, the average stated in the conjecture block.",
+      "inputs": [
+        "Hecke.Energy"
+      ],
+      "output_name": "n_sym",
+      "output_value": "N_sym(q) := (q^4 + q^6 + q^8)/3",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "leitner2026",
+      "notes": "Definition as stated in conj:weak-symmetric-normalization; its physical reading is the open conjecture."
+    },
+    {
+      "name": "Factor out q^4",
+      "operation": "q^4 + q^6 + q^8 = q^4(1 + q^2 + q^4), polynomial identity in ℤ[q].",
+      "inputs": [
+        "n_sym"
+      ],
+      "output_name": "factored",
+      "output_value": "N_sym(q) = q^4(1 + q^2 + q^4)/3",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "leitner2026"
+    },
+    {
+      "name": "Exact check and evaluation at q₀",
+      "operation": "sympy confirms the factorisation exactly; mpmath (70 dps) evaluates both forms at the proton-pinned q₀ and records their agreement.",
+      "inputs": [
+        "factored"
+      ],
+      "output_name": "check",
+      "output_value": "symbolic_factorisation_exact and factored_form_agrees_at_q0 pass",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/weak_symmetric_normalization_value.py"
+    }
+  ]
+}

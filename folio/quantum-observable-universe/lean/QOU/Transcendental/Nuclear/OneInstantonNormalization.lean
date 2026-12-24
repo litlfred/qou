@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.BarOddLadderShape
+import QOU.Transcendental.Nuclear.BarOddLadderShape.HasDerivAtSAtQstar
 
 set_option autoImplicit false
 
@@ -47,6 +48,9 @@ anchor-dependence lives in the exponent. Verified `lean`-direct (exit 0), sorry-
 
 -- Ref: [garoufalidis-gu-marino2021] https://doi.org/10.1007/s00220-021-04076-0 (Stokes = rotated 3d-index; discontinuity)
 -- Ref: [leitner2026] docs/audits/2026-07-25-aomega-normalization-one-instanton-map.md
+
+Archimedean step: T3 `numerator_hasDerivAt_at_zero`. The remaining 2 statement(s) of this file are one per module in the `OneInstantonNormalization/` chain; import `QOU.Transcendental.Nuclear.OneInstantonNormalization.HasDerivAtSAtQstarOneInstanton` for all of them.
+
 -/
 
 namespace QOU.QBeta.OneInstantonNormalization
@@ -65,39 +69,5 @@ theorem numerator_hasDerivAt_at_zero {M Z : ℝ → ℝ} {qstar M' Z' : ℝ}
   have h := hM.mul hZ
   rwa [hZ0, mul_zero, zero_add] at h
 
-/-- **The one-instanton Im form realizes a `BarOddLadderShape`.** Given the
-one-instanton structure — a differentiable amplitude `M` (the smooth
-`𝒜_K·e^{−Re𝔙/πℏ}·prefactor`), an Im-phase factor `Z` with a simple zero at `q*`
-(`Z(q*) = 0`, slope `Z′`), a positive combined numerator slope `M(q*)·Z′ > 0`, and the
-positive ladder lever `u` — the categorical meridian numerator `A = M·Z` and its lever
-`S = A/u³` inhabit `BarOddLadderShape` with `A′ = M(q*)·Z′`. This is the geometric
-realization `BarOddLadderShape` names as open, *conditional on* the one-instanton
-structure holding for the actual `𝔙_q` (not proved here). -/
-theorem barOddLadderShape_of_oneInstanton
-    {M Z u : ℝ → ℝ} {qstar M' Z' : ℝ}
-    (hM : HasDerivAt M M' qstar) (hZ : HasDerivAt Z Z' qstar) (hZ0 : Z qstar = 0)
-    (hslope : 0 < M qstar * Z') (hu : ∀ q, 0 < u q) :
-    BarOddLadderShape (fun q => M q * Z q / u q ^ 3) (fun q => M q * Z q) u qstar
-      (M qstar * Z') where
-  ladder := fun _ => rfl
-  u_pos := hu
-  zero_at_qstar := by simp [hZ0]
-  deriv_at_qstar := numerator_hasDerivAt_at_zero hM hZ hZ0
-  slope_pos := hslope
-
-/-- **Consequence: the geometric `S`-slope at `q*` is `M(q*)·Z′ / u(q*)³`, exact.**
-Chaining the realization into `BarOddLadderShape.hasDerivAt_S_at_qstar`: the
-one-instanton lever slope at `q*` is the pure static lever with the amplitude
-log-derivative dropping out — the committed exactness, now with the numerator slope
-given geometrically as amplitude × phase-slope. The open magnitude check is
-`M(q*)·Z′ = A′ ≈ +2.37`. -/
-theorem hasDerivAt_S_at_qstar_oneInstanton
-    {M Z u : ℝ → ℝ} {qstar M' Z' u' : ℝ}
-    (hM : HasDerivAt M M' qstar) (hZ : HasDerivAt Z Z' qstar) (hZ0 : Z qstar = 0)
-    (hslope : 0 < M qstar * Z') (hu : ∀ q, 0 < u q) (hu' : HasDerivAt u u' qstar) :
-    HasDerivAt (fun q => M q * Z q / u q ^ 3) (M qstar * Z' / u qstar ^ 3) qstar := by
-  have hinst : BarOddLadderShape (fun q => M q * Z q / u q ^ 3) (fun q => M q * Z q) u
-      qstar (M qstar * Z') := barOddLadderShape_of_oneInstanton hM hZ hZ0 hslope hu
-  exact hinst.hasDerivAt_S_at_qstar hu'
 
 end QOU.QBeta.OneInstantonNormalization

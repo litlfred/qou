@@ -1,0 +1,38 @@
+{
+ "K0": {
+  "f": 1,
+  "binding_2548_median_pct": "0.5560637525",
+  "qalpha_1051_median_pct": "18.436072274",
+  "qbeta_1009_canonical_median_pct": "9.6272473926",
+  "rare_earth_Z62_70_N90_104_median_dB_MeV": 7.584448066079176,
+  "actinide_Z90_96_N140_150_median_dB_MeV": 30.139986745510896,
+  "heavy_A_ge_150_median_dB_MeV": 22.576518272791645
+ },
+ "K2": {
+  "f": 2,
+  "binding_2548_median_pct": "0.7087389991",
+  "qalpha_1051_median_pct": "17.132577480",
+  "qbeta_1009_canonical_median_pct": "9.6272473926",
+  "rare_earth_Z62_70_N90_104_median_dB_MeV": 8.857030752573905,
+  "actinide_Z90_96_N140_150_median_dB_MeV": 30.79518357117172,
+  "heavy_A_ge_150_median_dB_MeV": 22.839151350154225
+ },
+ "KS": {
+  "f": -1,
+  "binding_2548_median_pct": "0.6805142006",
+  "qalpha_1051_median_pct": "21.168614604",
+  "qbeta_1009_canonical_median_pct": "9.6272473926",
+  "rare_earth_Z62_70_N90_104_median_dB_MeV": 5.000347432836293,
+  "actinide_Z90_96_N140_150_median_dB_MeV": 28.829593094189704,
+  "heavy_A_ge_150_median_dB_MeV": 22.18093433724016
+ },
+ "K2S": {
+  "f": -2,
+  "binding_2548_median_pct": "0.7906600435",
+  "qalpha_1051_median_pct": "22.357177930",
+  "qbeta_1009_canonical_median_pct": "9.6272473926",
+  "rare_earth_Z62_70_N90_104_median_dB_MeV": 3.6968919985979483,
+  "actinide_Z90_96_N140_150_median_dB_MeV": 28.19220745358996,
+  "heavy_A_ge_150_median_dB_MeV": 21.873297785060572
+ }
+}

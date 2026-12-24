@@ -1,18 +1,28 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:bring-a4-seesaw-pmns-weinberg-lock",
+export default identification({
+  label: "ident:bring-a4-seesaw-pmns-weinberg-lock",
   title:
-    "Weinberg-locked $\\Lambda^0 K^5$ Type-I seesaw scale identification and Georgi--Jarlskog charged-lepton $U_e^\\dagger U_{\\mathrm{TBM}}$ PMNS mixing assignment",
+    "Hecke-read full-twist Majorana condensate with Type-I seesaw for $\\Lambda^0 K^5$, and Bring-$A_4$ trimaximal ($\\mathrm{TM}_2$) PMNS column",
   lean: {
     ref: "qou:QOU.StandardModel.BringA4SeesawPMNS.BringA4SeesawPMNSClass",
   },
   uses: [
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
     "prop:even-strand-generation",
-    "conj:electroweak-vev-fixed-point",
+    "ident:electroweak-vev-fixed-point",
+    "prop:hecke-relations-from-braiding",
+    "prop:markov-trace-hecke-functional",
+    "conj:majorana-condensate-scale",
   ],
-  cites: ["minkowski1977", "harrison2002", "esteban-nufit2024", "pdg2024"],
+  cites: [
+    "minkowski1977",
+    "harrison2002",
+    "albright-rodejohann2009",
+    "lam2008-horizontal-symmetry",
+    "esteban-nufit2024",
+    "pdg2024",
+  ],
   computation: {
     engine: "mpmath",
     script: "computations/standard_model/seesaw_pmns_weinberg_lock_probe.py",
@@ -33,6 +43,18 @@ export default conjecture({
       date: "2026-12-09",
       body:
         "Tracked by bean qou-w6s6: packages the zero-instance hypothesis class `QOU.StandardModel.BringA4SeesawPMNS.BringA4SeesawPMNSClass` (constructive integer consistency `bringA4SeesawPMNS_consistent` over `ℤ`, `selected = none`) in `QOU/StandardModel/BringA4SeesawPMNS.lean` and 85-dps witness `computations/standard_model/seesaw-pmns-weinberg-lock.witness.json`.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Clause 2 restated as A4 trimaximal TM2 (owner card 2026-12-18, verbatim option 'Restate as A4 trimaximal (TM2)'): A4 forces only the democratic column, not tribimaximal mixing (Lam 2008; probe computations/probes/pmns_bring_residual_symmetry/, Lean QOU/StandardModel/BringA4SeesawPMNSAudit.lean). The TBM and arm-C3 numerical predictions were moved out of the statement into the comparison remark. Old wording in fsh-guts retired-wording/2026-12-18-pmns-tm2-restatement. Follow-up: the class BringA4SeesawPMNSClass still carries the 1-2 charged-lepton parametrisation (t1, t2), which preserves the TM2 column only at t1 = 0; a TM2-only class is to be filed under qou-w6s6. Clause 1 waits on the Delta Lk = 2 derivation-or-no-go (owner card 2026-12-18, 'Try derivation or no-go first'); audit docs/audits/2026-12-18-sm-conditional-pmns.md.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Clause 1 kept as Majorana with lepton number read in the Hecke quotient H2 (owner card 2026-12-18 18:36Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMMbYNrmfBmhmaJjH5jACVkx, verbatim option 'Hecke H2, keep Majorana'). The B-L condensate is identified with the full twist Delta^2 = sigma_1^2; Lean QOU/StandardModel/BringA4SeesawPMNSAudit.lean section 6 (`hecke2_inverse_unique`, `no_framing_projector`, `full_twist_maps_nu_to_nubar`, `majorana_pairing_trace`, `majorana_pairing_trace_pos`). The M_R scale is the named premise conj:majorana-condensate-scale (Lean class `MajoranaCondensateScalePremise`, no instance; bean qou-mrsc); 'without independent scale tuning' is withdrawn and k = 14 stays a fit (owner ruling 2026-12-15). Old wording in fsh-guts retired-wording/2026-12-18-pmns-clause1-hecke-majorana.",
     },
   ],
 });

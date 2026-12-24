@@ -1,6 +1,6 @@
 import QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real.NoAdditiveSlotLaw
 import QOU.Transcendental.MassTheory.MTower.NamedChoiceAttackN18N25Real
-import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassSBounds
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace

@@ -40,6 +40,14 @@ Report:
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import sys
@@ -58,7 +66,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 M_E_MEV = "0.51099895069"
 M_P_MEV = str(M_P_MEV_VALIDATION)  # codata_constants registry (type+value preserving)
 # Fine-structure constant α^(-1) per CODATA 2022:
-INVERSE_ALPHA_CODATA = "137.035999084"
+INVERSE_ALPHA_CODATA = mp.nstr(_ALPHA_EM_INV, 12)  # "137.035999084", CODATA 2018 Cs recoil
 # Source: https://physics.nist.gov/cgi-bin/cuu/Value?alphinv
 
 

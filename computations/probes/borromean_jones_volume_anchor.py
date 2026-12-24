@@ -43,6 +43,13 @@ v6 App A).  We only ADD a numerical root-of-unity evaluation of it.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import subprocess
@@ -52,12 +59,11 @@ from pathlib import Path
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 # ── Vol(𝓑₃): 2 × ideal regular octahedron (Catalan-constant closed form) ──
 # v_oct = 4G (ideal regular octahedron); Vol(Borromean) = 2·v_oct = 8G.
-V_OCT = 4 * mp.catalan  # Vol(ideal regular octahedron) = 4G ≈ 3.663862753...
-VOL_BOR = 2 * V_OCT      # Vol(Borromean complement) = 8G ≈ 7.327724753...
+with mp.workdps(max(60, mp.mp.dps)):
+    V_OCT = 4 * mp.catalan  # Vol(ideal regular octahedron) = 4G ≈ 3.663862753...
+    VOL_BOR = 2 * V_OCT      # Vol(Borromean complement) = 8G ≈ 7.327724753...
 
 
 def eval_habiro_at_root(n: int) -> mp.mpf:
@@ -93,6 +99,11 @@ def eval_habiro_at_root(n: int) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print(f"Vol(𝓑₃) = 8G = {mp.nstr(VOL_BOR, 12)}  (2 ideal octahedra)")
     print(f"{'N':>3} {'|J_{B,N}(ζ)|':>18} {'(2π/N)log|J|':>16} {'rel.err vs Vol':>16}")
     NMAX = 40
@@ -201,7 +212,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nwitness → {out.name}")
     return 0
 

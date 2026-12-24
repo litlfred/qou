@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/truncated-category-every-root",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/truncated-category-every-root"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c1de72ca40db",
+          "ts": "4e57fb95b992"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18506",
+          "version": "v1"
+        },
+        "reviewed_tree": "4021922e41cc3ba647d5f43983b88efd7926e8c6",
+        "evidence": "free_hom_obj, hom_obj_eq_zero_root, end_obj, id_obj_last; exists_isSumOf_root, nonempty_dual_root; isSumOf_obj_tensor_root; qint_of_sq_order, qint_of_sq_eq_one",
+        "notes": "Items 1 to 3 and the ring version match the Lean statements with k = N - 2 and q = -A^2."
+      }
+    ]
+  }
+}

@@ -3,6 +3,7 @@ import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Topology.Instances.Matrix
 
 /-!
 # Rigidity comparison for representations of a split semisimple algebra
@@ -293,12 +294,27 @@ theorem conj_of_isPreconnected {S : Set X} (hS : IsPreconnected S)
   intro x hx
   obtain ⟨U₀, hU₀⟩ := h₀
   refine exists_conj_of_rank_eq o (φ x) (ψ x) fun i => ?_
-  have hidφ : ∀ y ∈ S, IsIdempotentElem (φ y (unit i (o i) (o i))) :=
-    fun y _ => (isIdempotentElem_unit o i).map (φ y)
-  have hidψ : ∀ y ∈ S, IsIdempotentElem (ψ y (unit i (o i) (o i))) :=
-    fun y _ => (isIdempotentElem_unit o i).map (ψ y)
-  rw [QOU.Mass.IdempotentTraceRigidity.rank_const_of_isPreconnected hS (hφ i) hidφ hx hx₀,
-    QOU.Mass.IdempotentTraceRigidity.rank_const_of_isPreconnected hS (hψ i) hidψ hx hx₀]
+  let L : _ ≃ₐ[ℂ] End ℂ (n → ℂ) := toLinAlgEquiv'
+  have hidφ : ∀ y ∈ S, IsIdempotentElem (L (φ y (unit i (o i) (o i)))) :=
+    fun y _ => ((isIdempotentElem_unit o i).map (φ y)).map L
+  have hidψ : ∀ y ∈ S, IsIdempotentElem (L (ψ y (unit i (o i) (o i)))) :=
+    fun y _ => ((isIdempotentElem_unit o i).map (ψ y)).map L
+  have hcφ : ContinuousOn (fun z => LinearMap.trace ℂ (n → ℂ) (L (φ z (unit i (o i) (o i))))) S := by
+    have htr : (fun z => LinearMap.trace ℂ (n → ℂ) (L (φ z (unit i (o i) (o i))))) =
+        fun z => (φ z (unit i (o i) (o i))).trace :=
+      funext fun z => trace_toLin'_eq (φ z (unit i (o i) (o i)))
+    rw [htr]
+    exact (continuous_id.matrix_trace).comp_continuousOn (hφ i)
+  have hcψ : ContinuousOn (fun z => LinearMap.trace ℂ (n → ℂ) (L (ψ z (unit i (o i) (o i))))) S := by
+    have htr : (fun z => LinearMap.trace ℂ (n → ℂ) (L (ψ z (unit i (o i) (o i))))) =
+        fun z => (ψ z (unit i (o i) (o i))).trace :=
+      funext fun z => trace_toLin'_eq (ψ z (unit i (o i) (o i)))
+    rw [htr]
+    exact (continuous_id.matrix_trace).comp_continuousOn (hψ i)
+  change finrank ℂ (LinearMap.range (L (φ x (unit i (o i) (o i))))) =
+    finrank ℂ (LinearMap.range (L (ψ x (unit i (o i) (o i)))))
+  rw [QOU.Mass.IdempotentTraceRigidity.rank_const_of_isPreconnected hS hcφ hidφ hx hx₀,
+    QOU.Mass.IdempotentTraceRigidity.rank_const_of_isPreconnected hS hcψ hidψ hx hx₀]
   exact rank_eq_of_conj o (φ x₀) (ψ x₀) U₀ hU₀ i
 
 end Rigidity

@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.11",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[BF] L. Boyle, S. Farnsworth, A new algebraic standard model of particle physics, arXv:1604.00847 [hep-th]; -. Rethinking Connes’ approach to the standard model of particle physics via non-commutative geometry, New J. Phys. 17 (2015) 023021; arXiv:1408.5367[hep-th].",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  }
+}

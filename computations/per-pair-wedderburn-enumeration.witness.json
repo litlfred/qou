@@ -1,26 +1,35 @@
 {
   "engine": "python partition enumeration",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-13T15:49:28.615574+00:00",
-  "commitSha": "e473d8c8c327178ff29fb9a94e9b7b2fdd137b96",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T06:43:53.525968+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "per-pair-wedderburn-enumeration",
   "scriptFile": "per_pair_wedderburn_enumeration.py",
-  "scriptHash": "d50a60092ad2",
-  "scriptCommitSha": "1811317c0635099d896a6f3fc5d24c18a7c679ed",
+  "scriptHash": "5f7d3b4afc61",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/per_pair_wedderburn_enumeration.py"
+    ],
+    "reproduce": "python3 -u computations/per_pair_wedderburn_enumeration.py"
   },
   "description": "Topic 4 probe: enumerate level-2 Wenzl-active partitions (≤ 3 rows) and self-conjugate-in-3×3-box partitions at level n = 3A for each mirror pair, correlate with observed mult(Φ_8). Empirical step — NOT a new closed form (per AGENTS.md Track A discipline). Connects PR #1649 observations to prop:categorical-neutrality-saturated-shells + conj:diagrammatic-double-magic-lr-fusion + prop:magic-numbers-from-q + MAG-1 audit.",
   "reference_blocks": [

@@ -106,7 +106,6 @@ of the matrix, so the determinant vanishes — and it works verbatim because
 theorem mvGenWronskian_eq_zero_of_dependent [IsDomain R] {m : ℕ} (D : Fin m → List σ)
     (f : Fin m → MvPolynomial σ R) (c : Fin m → R) (hc : c ≠ 0)
     (h : ∑ j, C (c j) * f j = 0) : mvGenWronskian D f = 0 := by
-  classical
   set v : Fin m → MvPolynomial σ R := fun j => C (c j) with hv
   have hvne : v ≠ 0 := by
     intro hzero
@@ -139,20 +138,22 @@ theorem mvGenWronskian_one_X :
 The converse asks for an operator family witnessing independence.  The linear algebra under
 it does not mention derivatives at all: a family of polynomials is independent over the base
 field exactly when some `m × m` minor of its **coefficient** matrix is non-singular.  That is
-proved here in full; what remains to reach the Wronskian converse is the bridge from
+proved here, over a domain; the direction from independence to a minor holds over any nontrivial
+commutative ring. What remains to reach the Wronskian converse is the bridge from
 coefficient functionals to differential operators, which in characteristic zero is a diagonal
 rescaling by factorials. -/
 
 section CoeffMinor
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The matrix of coefficients of `f` at the multi-indices `α`. -/
 def coeffMatrix {m : ℕ} (α : Fin m → (σ →₀ ℕ)) (f : Fin m → MvPolynomial σ K) :
     Matrix (Fin m) (Fin m) K :=
   Matrix.of fun i j => coeff (α i) (f j)
 
-/-- **An independent family has a non-singular coefficient minor.**
+/-- **An independent family has a nonzero coefficient minor**, over any nontrivial commutative
+ring.
 
 Induction on `m`, by cofactor expansion along the new row. If *every* extension of the
 inductive minor were singular, the cofactors along that row would give a fixed linear
@@ -163,7 +164,7 @@ independence.
 
 ⚠ The cofactors must not depend on `β`, which is why the expansion is along the *last* row:
 deleting it removes every entry `β` occurs in. -/
-theorem exists_coeffMatrix_det_ne_zero :
+theorem exists_coeffMatrix_det_ne_zero [Nontrivial K] :
     ∀ {m : ℕ} (f : Fin m → MvPolynomial σ K), LinearIndependent K f →
       ∃ α : Fin m → (σ →₀ ℕ), (coeffMatrix α f).det ≠ 0 := by
   intro m
@@ -216,10 +217,9 @@ theorem exists_coeffMatrix_det_ne_zero :
     exact hlast (Fintype.linearIndependent_iff.mp hf c hzero (Fin.last n))
 
 /-- A non-singular coefficient minor certifies independence. -/
-theorem linearIndependent_of_coeffMatrix_det_ne_zero {m : ℕ} (α : Fin m → (σ →₀ ℕ))
+theorem linearIndependent_of_coeffMatrix_det_ne_zero [IsDomain K] {m : ℕ} (α : Fin m → (σ →₀ ℕ))
     (f : Fin m → MvPolynomial σ K) (h : (coeffMatrix α f).det ≠ 0) :
     LinearIndependent K f := by
-  classical
   rw [Fintype.linearIndependent_iff]
   intro c hc
   have hker : coeffMatrix α f *ᵥ c = 0 := by
@@ -233,7 +233,7 @@ theorem linearIndependent_of_coeffMatrix_det_ne_zero {m : ℕ} (α : Fin m → (
   exact congrFun (Matrix.eq_zero_of_mulVec_eq_zero h hker) i
 
 /-- **Independence is exactly a non-singular coefficient minor.** -/
-theorem linearIndependent_iff_exists_coeffMatrix_det_ne_zero {m : ℕ}
+theorem linearIndependent_iff_exists_coeffMatrix_det_ne_zero [IsDomain K] {m : ℕ}
     (f : Fin m → MvPolynomial σ K) :
     LinearIndependent K f ↔ ∃ α : Fin m → (σ →₀ ℕ), (coeffMatrix α f).det ≠ 0 :=
   ⟨exists_coeffMatrix_det_ne_zero f, fun ⟨α, h⟩ =>
@@ -317,7 +317,8 @@ theorem abs_coeff_pderiv_le {g : MvPolynomial σ ℤ} {B : ℤ} (hg : ∀ m, |co
       rw [degreeOf_eq_sup]
       exact Finset.le_sup (f := fun m : σ →₀ ℕ => m j) hmem
     have hgj : γ j + 1 ≤ degreeOf j g := by
-      simpa [Finsupp.add_apply, Finsupp.single_eq_same] using hle
+      rw [Finsupp.add_apply, Finsupp.single_eq_same] at hle
+      exact hle
     have habs : |((γ j : ℤ) + 1)| = (γ j : ℤ) + 1 := abs_of_nonneg (by positivity)
     rw [habs]
     refine mul_le_mul ?_ (hg _) (abs_nonneg _) (by positivity)
@@ -330,7 +331,6 @@ above.  Same source, `coeff_pderiv`: it makes `γ ↦ γ + eⱼ` a map from `sup
 `supp(g)`, and that map is injective because addition cancels. -/
 theorem card_support_pderiv_le [DecidableEq σ] (j : σ) (g : MvPolynomial σ R) :
     (pderiv j g).support.card ≤ g.support.card := by
-  classical
   refine Finset.card_le_card_of_injOn (fun γ => γ + Finsupp.single j 1) ?_ ?_
   · intro γ hγ
     simp only [Finset.mem_coe, mem_support_iff] at hγ ⊢
@@ -416,7 +416,6 @@ degrees. A certificate with no degree bound carries no arithmetic information. -
 theorem degreeOf_mvGenWronskian_le [DecidableEq σ] {m : ℕ} (i : σ) (D : Fin m → List σ)
     (f : Fin m → MvPolynomial σ R) (d : ℕ) (hf : ∀ j, degreeOf i (f j) ≤ d) :
     degreeOf i (mvGenWronskian D f) ≤ m * d := by
-  classical
   rw [mvGenWronskian, Matrix.det_apply']
   refine le_trans (degreeOf_sum_le _ _ _) (Finset.sup_le fun s _ => ?_)
   refine le_trans (degreeOf_mul_le _ _ _) ?_
@@ -445,7 +444,6 @@ correction 10 turned out to hand over exactly what the next step was missing. -/
 theorem linearIndependent_of_mvGenWronskian_ne_zero [IsDomain R] {m : ℕ}
     (D : Fin m → List σ) (f : Fin m → MvPolynomial σ R)
     (h : mvGenWronskian D f ≠ 0) : LinearIndependent R f := by
-  classical
   rw [Fintype.linearIndependent_iff]
   intro c hc j
   by_contra hcj
@@ -529,7 +527,6 @@ theorem multiIndexOf_replicate (j : σ) (n : ℕ) :
 /-- **Every multi-index is realised by a list**, so an operator family can be built from any
 family of multi-indices. -/
 theorem exists_multiIndexOf_eq (α : σ →₀ ℕ) : ∃ l : List σ, multiIndexOf l = α := by
-  classical
   induction α using Finsupp.induction with
   | zero => exact ⟨[], rfl⟩
   | single_add a b f _ _ ih =>
@@ -562,7 +559,7 @@ end Bridge
 
 section Converse
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **An independent family has a non-zero generalized Wronskian.**
 
@@ -571,15 +568,14 @@ non-singular coefficient minor at multi-indices `α`; realise each `α i` as a l
 variables to get the operator family; then `constantCoeff` is a ring hom, so it commutes
 with the determinant, and the resulting scalar matrix is `diagonal c * coeffMatrix α f`.
 
-⚠ **Where characteristic zero enters, and why it cannot be avoided here.** The `c i` are
-positive integers — products of exponents thrown off by `coeff_pderiv`. Their product must
-be non-zero *in `K`*, which is exactly `CharZero`. Over `𝔽ₚ` the same construction can
+⚠ **Where the absence of torsion enters, and why it cannot be avoided here.** The `c i` are
+positive integers — products of exponents thrown off by `coeff_pderiv`. Multiplying the minor by
+their product must not give zero, which holds when `K` has no additive torsion. Over `𝔽ₚ` the same construction can
 produce a genuinely zero determinant from an independent family, which is the multivariate
 face of the failure that makes the univariate converse false in characteristic `p`. -/
-theorem exists_mvGenWronskian_ne_zero [CharZero K] [DecidableEq σ]
+theorem exists_mvGenWronskian_ne_zero [Nontrivial K] [NoZeroSMulDivisors ℕ K] [DecidableEq σ]
     {m : ℕ} (f : Fin m → MvPolynomial σ K) (hf : LinearIndependent K f) :
     ∃ D : Fin m → List σ, mvGenWronskian D f ≠ 0 := by
-  classical
   obtain ⟨α, hα⟩ := exists_coeffMatrix_det_ne_zero f hf
   choose D hD using fun i => exists_multiIndexOf_eq (α i)
   choose c hcpos hc using fun i => exists_coeff_pderivList (R := K) (D i) 0
@@ -595,13 +591,9 @@ theorem exists_mvGenWronskian_ne_zero [CharZero K] [DecidableEq σ]
     rw [mvGenWronskian, RingHom.map_det, RingHom.mapMatrix_apply, hmat, Matrix.det_mul,
       Matrix.det_diagonal]
   rw [hzero, map_zero] at hdet
-  have hprod : (∏ i, (c i : K)) ≠ 0 := by
-    refine Finset.prod_ne_zero_iff.mpr fun i _ => ?_
-    exact Nat.cast_ne_zero.mpr (hcpos i).ne'
-  exact hα (by
-    rcases mul_eq_zero.mp hdet.symm with h | h
-    · exact absurd h hprod
-    · exact h)
+  rw [← Nat.cast_prod, ← nsmul_eq_mul] at hdet
+  exact hα ((smul_eq_zero.mp hdet.symm).resolve_left
+    (Finset.prod_ne_zero_iff.mpr fun i _ => (hcpos i).ne'))
 
 /-! ### ⚠ The bounded-order gap, witnessed
 
@@ -632,10 +624,9 @@ theorem mvGenWronskian_pow_five_six_constantCoeff :
 
 /-- **Independence is exactly a non-vanishing generalized Wronskian**, in characteristic
 zero — the certificate Roth's lemma consumes, in both directions. -/
-theorem linearIndependent_iff_exists_mvGenWronskian_ne_zero [CharZero K] [DecidableEq σ]
+theorem linearIndependent_iff_exists_mvGenWronskian_ne_zero [IsDomain K] [CharZero K] [DecidableEq σ]
     {m : ℕ} (f : Fin m → MvPolynomial σ K) :
     LinearIndependent K f ↔ ∃ D : Fin m → List σ, mvGenWronskian D f ≠ 0 := by
-  classical
   refine ⟨exists_mvGenWronskian_ne_zero f, ?_⟩
   rintro ⟨D, hDne⟩
   rw [Fintype.linearIndependent_iff]

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-22T19:48:09.910434+00:00",
-  "commitSha": "e1bbc9d1326b7cd2e204996aa27b71078ce0d860",
+  "computedAt": "2026-12-23T12:55:42.474635+00:00",
+  "commitSha": "484fe213d0ce28024385133334fd28179a7b83d8",
   "assertions": [
     {
       "name": "R1_ruled_cell",
@@ -38,24 +38,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 44,
   "computation": "qbeta-framed-gluon",
   "scriptFile": "qbeta_framed_gluon_probe.py",
-  "scriptHash": "809478cc5c1b",
-  "scriptCommitSha": "5cb3d722c081a61f18f80569f02d33bc7fd33fdb",
+  "scriptHash": "0e90f42e6d3f",
+  "scriptCommitSha": "484fe213d0ce28024385133334fd28179a7b83d8",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

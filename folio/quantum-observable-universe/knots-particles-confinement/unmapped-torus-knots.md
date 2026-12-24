@@ -13,7 +13,7 @@ Within the Bring-surface torus-knot generator set $\mathcal{G}$ (which supplies 
 - $T_{1,0}$: :refterm[neutrino]{#neutrino-knot} $\nu$ (genus 0)
 - $T_{2,3}$: winding partner of the :refterm[up quark]{#up-quark} $\mathfrak{u}$; two-strand backup $e^-$ (primary $e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, genus 1)
 - $T_{2,5}$: winding partner of the charm quark $\mathfrak{c}$; two-strand backup $\mu^-$ (primary $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, genus 2)
-- $T_{2,7}$: winding partner of $\mathfrak{b}^{\sigma}$; two-strand backup $\tau^-$ (primary $\tau^-: \sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$, genus 3)
+- $T_{2,7}$: winding partner of $\mathfrak{b}^{\sigma}$; two-strand backup $\tau^-$ (primary $\tau^-: \sigma_0^6\sigma_1^{-1} \to T(2,6)$, genus 3)
 - $T_{3,4}$: Hopf${}^2$ color binding (genus 3, force carrier)
 
 Standard Model fermions exhaust at genus 3. Bring's surface supplies two additional genus-4 generators. Known matter particles do not require them.

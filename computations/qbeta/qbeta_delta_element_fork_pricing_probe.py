@@ -7,7 +7,7 @@ smaller one, and the D-frame trace baseline is priced across the two.
 # Ref: .beans/qou-cds1--s1-science-re-derive-the-qbeta-ck-ladder-under-d-n.md
 # Ref: .beans/qou-avt6--proved-no-typed-crossing-word-difference-has-couni.md
 # Ref: folio/quantum-observable-universe/nuclear-interactions/qbeta-counit-closed-form.md
-# Ref: folio/quantum-observable-universe/mass-theory/q-beta-c3-hopf-three-fold-markov.md
+# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c3-hopf-three-fold-markov.md
 # Ref: folio/quantum-observable-universe/mass-theory/deuteron-binding-dressing-proton-net.md
 # Ref: computations/qbeta/qbeta_d_frame_trace_baseline_probe.py
 # Ref: computations/qbeta/qbeta_phase_block_resolution_probe.py
@@ -87,6 +87,7 @@ and what each side prices at on its own.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -348,10 +349,13 @@ def main() -> int:
           f"{mp.nstr(num(chi_l[1]), 12)} - 'the phase is blind to the 2-dim "
           f"block' is a short-model statement")
 
+    _trace_base_w = json.loads(
+        (HERE / "qbeta-d-frame-trace-baseline.witness.json").read_text(encoding="utf-8")
+    )
     COMMITTED = {
-        "(3)": mp.mpf("-0.260387641790120802073285342788008683395823953848006260161245"),
-        "(2,1)": mp.mpf("-0.106814457651578049623631258921144907521837554045064212540761"),
-        "(1,1,1)": mp.mpf("-0.171538643776599505671840531694425115158778702109050313959100"),
+        "(3)": mp.mpf(str(_trace_base_w["data"]["chi_3"])),
+        "(2,1)": mp.mpf(str(_trace_base_w["data"]["chi_2_1"])),
+        "(1,1,1)": mp.mpf(str(_trace_base_w["data"]["chi_1_1_1"])),
     }
     worst = max(abs(num(chi_l[k]) - COMMITTED[LABELS[k]]) for k in range(3))
     check("calibration_long_model_reproduces_the_committed_trace_witness",

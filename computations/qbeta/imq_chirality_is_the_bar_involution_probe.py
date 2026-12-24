@@ -26,12 +26,12 @@ WHAT THE CORPUS SAYS INSTEAD, IN THREE PLACES
 The mirror (= chirality) operation on knots is the **bar involution**
 `q -> 1/q`, not conjugation:
 
-  * `mass-theory/archimedean-image-table-table1-data.md` row 4:
+  * `mass-archimedean-realisation/archimedean-image-table-table1-data.md` row 4:
       "J_Kbar(q) = J_K(q^{-1})  (mirror; matter/antimatter CPT)"
   * `mass-theory/hq-bi-filtration.md`:
       "Bar involution * : q -> q^{-1}  |  * : H_q^{(n,K)} -> H_q^{(n,K*)}
        where K* is the MIRROR KNOT"
-  * `mass-theory/knot-indexed-convolution-grid-table2-data.md`, same row.
+  * `mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md`, same row.
 
 and `braids-and-knots/knot-notation-convention.md` fixes what the mirror MEANS
 physically: it flips the sign of the writhe, and the weak isospin IS that sign.
@@ -57,7 +57,7 @@ CONSEQUENCE
 At the substrate, the role candidate (i) proposes for `arg q` is already
 carried, in full, by a real-q mechanism the corpus has developed in detail:
 the bar involution and its `P_avg` / `P_skew` split
-(`mass-theory/rem-im-q-vs-p-skew.md`, which is the conjecture's own exclusions
+(`mass-archimedean-realisation/rem-im-q-vs-p-skew.md`, which is the conjecture's own exclusions
 block).  `arg q` becomes the chirality coordinate only in a regime the
 substrate is not in.
 
@@ -102,6 +102,13 @@ NOT EXEMPT".
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -113,21 +120,25 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "substrate")]
 
-mp.mp.dps = 50
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
 
 CORPUS_CITATIONS = [
-    ("folio/quantum-observable-universe/mass-theory/archimedean-image-table-table1-data.md",
+    ("folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-image-table-table1-data.md",
      "row 4", "J_Kbar(q) = J_K(q^{-1})  (mirror; matter/antimatter CPT)"),
     ("folio/quantum-observable-universe/mass-theory/hq-bi-filtration.md",
      "bar-involution row",
      "Bar involution * : q -> q^{-1} ; * : H_q^{(n,K)} -> H_q^{(n,K*)} where K* is the mirror knot"),
-    ("folio/quantum-observable-universe/mass-theory/knot-indexed-convolution-grid-table2-data.md",
+    ("folio/quantum-observable-universe/mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md",
      "bar-involution row", "Bar involution: H_q^{(n,K)} -> H_q^{(n,K*)} ; mirror knot K*"),
 ]
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" Candidate (i): is `arg q` the chirality coordinate?  (conj:im-q-physical-role)")
     print("=" * 78)
@@ -282,7 +293,7 @@ def main() -> int:
         "assertions": assertions,
         "allPassed": ok,
     }
-    out.write_text(json.dumps(w, indent=2) + "\n")
+    atomic_write_json(out, w, indent=2, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

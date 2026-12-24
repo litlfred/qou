@@ -14,9 +14,11 @@ HERE = Path('.').resolve()
 sys.path.insert(0, str(HERE))
 import _path_bridge as _pb
 
-Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-q_data = json.load(Q_PIN.open())["derived_50_digit"]
-q0 = mpf(q_data["q"])
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It read the muon anchor's
+# definition, q-pinning-50-digit.witness.json, directly (bean qou-1c4y).
+from q_parameter import q_at  # noqa: E402
+q0 = q_at(mp.dps)
 
 def q_int(n, q):
     return (q**n - q**(-n)) / (q - 1/q)

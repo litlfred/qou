@@ -2,10 +2,17 @@
 # polynomial_q_not_applicable: EXPLORATORY probe per
 #   `production-vs-exploratory-discipline`. Tests cheap crystal-vertex
 #   weight candidates as Δ_λ closure factors for the deuteron binding
-#   energy. Reads canonical witness data ONLY (no fit, no parameter
-#   tuning).  Asserts expected-negative magnitudes when candidates are
+#   energy. Adds no fit or parameter tuning of its own, but its Δ_λ
+#   targets are CODATA-fitted (see the banner below).  Asserts expected-negative magnitudes when candidates are
 #   refuted, so CI stays green on a clean refutation.
 """
+AUDIT-ONLY INPUT (CLASS-A, bean qou-cuur). This script reads
+`delta-lambda-empirical-tabulation.witness.json`, whose Delta_lambda values
+are TARGETS solved from CODATA masses, Sum c_lambda * Delta_lambda =
+(M_CODATA - constituent) / m_e, not predictions. Everything computed here
+inherits that status: an empirical-fit diagnostic, never a production input.
+See the CLASS-A banner of `delta_lambda_empirical_tabulation.py`.
+
 Option-E Phase 2 PROBE 4 (cheap pass) — crystal-vertex weight
 candidates for Δ_λ closure at the deuteron (H_6, A=2).
 
@@ -101,9 +108,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
 
 import mpmath as mp  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps, str_at_true_precision  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 
 def load_witness(name: str) -> dict:
@@ -132,12 +139,16 @@ for entry in chi_w["by_partition"]:
         "chi_beta_D": mp.mpf(entry["chi_lambda"]),
     }
 
+def _as_mpf(val) -> mp.mpf:
+    return mp.mpf(val if isinstance(val, str) else repr(val))
+
+
 # Augment with χ^λ(w_0) + ρ_λ(w_0) diagonal max-abs from #1697
 for key, h6_block in gram_w["data"]["h6"]["blocks"].items():
     if key not in per_partition:
         raise SystemExit(f"missing partition {key} in chi-deuteron witness")
-    chi_w0 = mp.mpf(repr(h6_block["chi_lambda_w0_direct"]))
-    w0_diag = [mp.mpf(repr(h6_block["w0_matrix_at_q0_re"][i][i]))
+    chi_w0 = _as_mpf(h6_block["chi_lambda_w0_direct"])
+    w0_diag = [_as_mpf(h6_block["w0_matrix_at_q0_re"][i][i])
                for i in range(h6_block["dim"])]
     max_abs_diag = max(abs(d) for d in w0_diag)
     per_partition[key]["chi_lambda_w0"] = chi_w0
@@ -188,18 +199,19 @@ for name, (rule, desc) in candidates.items():
         s += c
         contribs.append({
             "partition": key,
-            "y_lambda": str(p["y_lambda"]),
-            "chi_beta_D": str(p["chi_beta_D"]),
-            "delta_candidate": str(delta),
-            "contribution": str(c),
+            "y_lambda": str_at_true_precision(p["y_lambda"]),
+            "chi_beta_D": str_at_true_precision(p["chi_beta_D"]),
+            "delta_candidate": str_at_true_precision(delta),
+            "contribution": fmt(c),
         })
     rel_err = abs(s - target_signed) / abs(target_signed)
     closes = (rel_err < mp.mpf("0.10"))
     results[name] = {
         "description": desc,
-        "S_candidate": str(s),
-        "rel_err_vs_target": str(rel_err),
+        "S_candidate": fmt(s),
+        "rel_err_vs_target": fmt(rel_err),
         "closes_within_10pct": bool(closes),
+        "weight_family": "markov_y_lambda_convention_D",
         "contributions": contribs,
     }
 
@@ -234,11 +246,11 @@ out = {
         "chi_deuteron_h6_witness": "chi-deuteron-h6-at-q0-50dps.witness.json",
         "empirical_target_witness": "delta-lambda-empirical-tabulation.witness.json",
     },
-    "target_signed": str(target_signed),
-    "tr_M_D_at_q0": str(tr_M_D),
+    "target_signed": str_at_true_precision(target_signed),
+    "tr_M_D_at_q0": str_at_true_precision(tr_M_D),
     "sanity_checks": {
-        "tr_M_resum_from_per_partition": str(tr_M_resum),
-        "tr_M_resum_diff": str(sanity_tr_M_diff),
+        "tr_M_resum_from_per_partition": fmt(tr_M_resum),
+        "tr_M_resum_diff": fmt(sanity_tr_M_diff),
         "resum_consistent_to_1e_30": bool(sanity_tr_M_diff < mp.mpf("1e-30")),
     },
     "candidates": results,

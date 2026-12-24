@@ -1,4 +1,4 @@
-The CAL-2 carrier of record is
+The $\mathrm{Cal}_q$ carrier of record is
 $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^{2}$, with $\hbar_q = 1 - q^{-1}$
 ([calibration inputs](#rem:calibration-inputs)). This remark states how it
 relates to the quantum-dilogarithm (Stokes) form

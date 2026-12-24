@@ -36,4 +36,8 @@ export default proposition({
     witness: "computations/toffoli-lp-stability.witness.json",
     status: "verified",
   },
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/toffoli-lp-stability-0.svg", blockIndex: 0, hash: "dc6d4f4c04b2" },
+  ],
+
 });

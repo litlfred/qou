@@ -18,7 +18,7 @@ class was inhabited by `Unit` and zero (bean `qou-z9ws`).
 
 1. The content block's `lean.ref` is `qou:QOU.BraidKnot.schur_weyl_mass_decomposition`, and per AGENTS.md §0a
    resolution checks the **sibling first** — so the block already resolves to
-   [`mass-theory/schur-weyl-mass-decomposition.lean`](../../mass-theory/schur-weyl-mass-decomposition.lean),
+   [`mass-archimedean-realisation/schur-weyl-mass-decomposition.lean`](../../mass-archimedean-realisation/schur-weyl-mass-decomposition.lean),
    never to this file.
 2. That sibling carries the real formalisation: `PartitionOfN`, `qHookProduct`, `schurAtQ`, `spechtCharacter`, `schurWeylWeight`, and (since 2026-11-22, bean `qou-xksw`) the class `SchurWeylMassDecomposition` indexed by `Nat.Partition (3 * A)`, with `card_partitions_three` and `exists_partition_with_long_row` -- these replace the 2026-09-06 refutations `not_a_eq_one_three_channels` and `not_additive_wedderburn_missing_partitions`, which were about the old free partition list.
 3. **Nothing imports this module** and nothing else in `content/` names the

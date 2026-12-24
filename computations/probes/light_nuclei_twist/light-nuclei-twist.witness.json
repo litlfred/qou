@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/light_nuclei_twist/light_nuclei_twist_probe.py",
+ "scriptFile": "computations/probes/light_nuclei_twist/light_nuclei_twist_probe.py",
  "audit_only": true,
  "free_parameters": 0,
  "q0Anchor": "proton",

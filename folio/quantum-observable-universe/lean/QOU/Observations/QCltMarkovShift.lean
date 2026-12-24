@@ -31,7 +31,7 @@ namespace QOU.Observations.QCltMarkovShift
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLCable QOU.Observations.QCltMarkovSecondMoment
 
-variable {K : Type*} [Field K] {δ ε : K}
+variable {K : Type*} [CommRing K] {δ ε : K}
 
 /-- Level `0` of the tower is spanned by `1`. -/
 theorem span_one_eq_top : Submodule.span K {(1 : TLFin K δ 0)} = ⊤ :=

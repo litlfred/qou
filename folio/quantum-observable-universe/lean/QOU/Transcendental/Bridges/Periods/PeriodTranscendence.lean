@@ -24,6 +24,9 @@ is assumed.
 Archimedean step: T2 clausenPiThird_eq
 
 No `sorry`, no axiom, no empirical input.
+
+Archimedean step: T3 `piFigureEightAlgIndepCut_iff`. The remaining 2 statement(s) of this file are one per module in the `PeriodTranscendence/` chain; import `QOU.Transcendental.Bridges.Periods.PeriodTranscendence.CdtCutIff` for all of them.
+
 -/
 
 namespace QOU.Transcendental.Bridges.Periods.PeriodTranscendence
@@ -89,47 +92,5 @@ theorem piFigureEightAlgIndepCut_iff :
   rw [PiFigureEightAlgIndepCut, algIndepCuts_iff _ h, realiseTuple_pair, pi_eq_value]
   rfl
 
-/-- **GKZ two-period, `π` and `G`: cut form ⇔ real form.** -/
-theorem piBorromeanAlgIndepCut_iff :
-    PiBorromeanAlgIndepCut ↔ AlgebraicIndependent ℚ ![Real.pi, catalanConstant] := by
-  have h : ∀ i, (![piCut, catalanCut] i).Located := fun i => by
-    fin_cases i
-    · exact piCut_located
-    · exact catalanCut_located
-  rw [PiBorromeanAlgIndepCut, algIndepCuts_iff _ h, realiseTuple_pair, pi_eq_value,
-    catalanConstant_eq_value]
-  rfl
-
-/-- **CDT, cut form ⇔ real form** (`1, π², S` linearly independent over `ℚ`). -/
-theorem cdtCut_iff :
-    CDTCut ↔ LinearIndependent ℚ ![(1 : ℝ), Real.pi ^ 2, value clausenThirdStep] := by
-  have h : ∀ i, (![piCut, clausenThirdCut] i).Located := fun i => by
-    fin_cases i
-    · exact piCut_located
-    · exact clausenThirdCut_located
-  have hx := realiseTuple_pair piCut clausenThirdCut h
-  have key : ∀ a b c : ℚ, evalR (cdtForm a b c) (realiseTuple ![piCut, clausenThirdCut] h) =
-      (a : ℝ) + b * Real.pi ^ 2 + c * value clausenThirdStep := by
-    intro a b c
-    rw [hx, pi_eq_value]
-    simp [evalR, cdtForm]
-    rfl
-  rw [Fintype.linearIndependent_iff]
-  unfold CDTCut
-  simp only [polyApart_iff _ _ h, key, Fin.sum_univ_three, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Rat.smul_def]
-  constructor
-  · intro H g hg i
-    by_contra hne
-    have : (g 0, g 1, g 2) ≠ (0, 0, 0) := by
-      intro h0
-      simp only [Prod.mk.injEq] at h0
-      fin_cases i <;> simp_all
-    exact H _ _ _ this (by linarith [hg])
-  · intro H a b c habc h0
-    have := H ![a, b, c] (by simpa using h0)
-    apply habc
-    simp only [Prod.mk.injEq]
-    exact ⟨by simpa using this 0, by simpa using this 1, by simpa using this 2⟩
 
 end QOU.Transcendental.Bridges.Periods.PeriodTranscendence

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T21:38:10.341874+00:00",
-  "commitSha": "27af67f7675177982a8952b468f76d1caa6eca36",
+  "computedAt": "2026-12-16T21:49:05.318600+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "unique_structural_pair_3_4_in_15_pair_ladder",
@@ -70,7 +70,7 @@
     },
     {
       "name": "typed_bare_vs_neutral_qbeta_decomposition_exact",
-      "computed": "2.0209626404117547129e-93",
+      "computed": "8.1744995200647465416e-94",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-85",
@@ -78,15 +78,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 39,
   "computation": "kaon-pion-selection-and-completeness",
   "scriptFile": "kaon_pion_selection_and_completeness_probe.py",
   "scriptHash": "0dd800bbbe29",
-  "scriptCommitSha": "27af67f7675177982a8952b468f76d1caa6eca36",
+  "scriptCommitSha": "d32b97786c39f5a09630b055dffccc61eb70ee24",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -562,7 +562,7 @@
           }
         ]
       },
-      "typed_bare_vs_neutral_qbeta_boundary_residual_MeV": "2.020962640411754712875001295727444208318067699773979083079841580545180950958248798692e-93"
+      "typed_bare_vs_neutral_qbeta_boundary_residual_MeV": "8.174499520064746541609560317185615458357250438493318706781944494656095475027595512982e-94"
     }
   },
   "q0Anchor": "proton",

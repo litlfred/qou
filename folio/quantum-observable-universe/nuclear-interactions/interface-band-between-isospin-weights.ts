@@ -14,7 +14,7 @@ export default proposition({
     "isospin",
     "interface",
     "impossibility",
-    "convention-d",
+    "two-row-markov-trace",
     "deuteron",
     "trace-convention",
   ],

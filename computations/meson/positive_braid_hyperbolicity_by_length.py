@@ -45,8 +45,12 @@ controls are checked against their exact known values.
 
 from __future__ import annotations
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
-_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+_COMP_ROOT = next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"
+_ni_sys.path.insert(0, str(_COMP_ROOT))
+import _path_bridge as _pb  # noqa: E402, F401
 from named_inputs import NI as _NI  # noqa: E402
+from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
 import itertools
 import warnings
@@ -88,7 +92,8 @@ MIXED_GENS = (1, -1, 2, -2)
 #: target table.  Quoted only to ask whether the mixed-sign range BRACKETS it --
 #: see the warning in the verdict about why nearest-point selection is not a
 #: result.
-PION_TARGET = 2.681392089
+_Q0_85 = q_at(85)
+PION_TARGET = float((M_PI_PM_MEV_VALIDATION / M_E_MEV) * (1 - 1 / _Q0_85) ** 2)
 
 
 def closure_volume(word):

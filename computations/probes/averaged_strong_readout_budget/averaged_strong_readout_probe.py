@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 import time
 from fractions import Fraction
@@ -250,7 +251,7 @@ def main() -> int:
             summary[label]["delta_S_mean_MeV"] = fmt(mp.fsum(dl) / len(dl), 12)
             summary[label]["frac_S_avg_below_S"] = fmt(mp.mpf(sum(1 for d in dl if d < 0)) / len(dl), 6)
 
-    print(json.dumps(summary, indent=1), flush=True)
+    print(json.dumps(summary, indent=1, default=_mpf_strict_json_default), flush=True)
     out = {
         "schema": "averaged-strong-readout/v1",
         "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md",
@@ -270,7 +271,10 @@ def main() -> int:
     }
     name = "averaged-strong-readout" + ("-ame-full" if args.ame_full else "") + (
         "" if args.max_a >= 10**6 else f"-maxA{args.max_a}") + ".witness.json"
-    (HERE / name).write_text(json.dumps(out, indent=1) + "\n")
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at mtc.q_at, the proton default"})
+    (HERE / name).write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
     print(f"wrote {name}  ({time.time()-t0:.0f}s)", flush=True)
     return 0
 

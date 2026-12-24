@@ -79,10 +79,10 @@
     "Option E -- derive a different element Delta -- is untouched and remains the only route to a parameter-free admissible sub-1 % result (qou-37j2). Commit 5f5cdebef5b showed that search is real: eps(Delta_S) and chi_(3)(Delta_L) are genuinely different elements, not an arithmetic discrepancy.",
     "The n = 3 computation is the Q_beta ladder's H_3, which is the algebra D7 names for this channel. Nothing here is claimed for general n."
   ],
-  "scriptHash": "08769c21eb8d",
-  "scriptCommitSha": "unknown",
-  "commitSha": "8dad7bd12792296976ff35a6c3e3b11c22d840ea",
+  "scriptHash": "47c36cf2bac3",
+  "scriptCommitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
+  "commitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
   "engine": "python+sympy",
-  "computedAt": "2026-09-07T17:51:28.361022+00:00",
+  "computedAt": "2026-12-23T06:47:45.949984+00:00",
   "durationMs": 0
 }

@@ -14,7 +14,7 @@ identity + boundary compatibility) as fields of an abstract
 `CrossedModuleContext`.
 
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure.md
--- Ref: [yekutieli2010] A. Yekutieli, *Nonabelian Multiplicative Integration*, 2010
+-- Ref: [yekutieli2010] A. Yekutieli, *Central Extensions of Gerbes*, Adv. Math. 225 (2010) 445–486
 -/
 
 namespace QOU.LiftingDescent

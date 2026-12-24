@@ -1,4 +1,4 @@
-**Proposition.** *Let $S_5$ act on charge vectors $y \in \mathbb{Q}^5$ by the sign-twisted relabelling $g\cdot y = \operatorname{sgn}(g)\,(y\circ g^{-1})$, the action of [the holomorphic-differential strand-charge proposition](strand-charges-are-holomorphic-differentials.md). Let $Y = (-2,-2,-2,3,3)$ be hypercharge in units of $1/6$. Then:*
+*Let $S_5$ act on charge vectors $y \in \mathbb{Q}^5$ by the sign-twisted relabelling $g\cdot y = \operatorname{sgn}(g)\,(y\circ g^{-1})$, the action of [the holomorphic-differential strand-charge proposition](strand-charges-are-holomorphic-differentials.md). Let $Y = (-2,-2,-2,3,3)$ be hypercharge in units of $1/6$. Then:*
 
 1. *Plain relabelling by the colour swap $(01)$ or the isospin swap $(34)$ fixes $Y$.*
 2. *Under the twisted action, $(01)\cdot Y = (34)\cdot Y = -Y$, and the even element $(01)(34)$ fixes $Y$: each of these three elements acts on $Y$ by its sign.*

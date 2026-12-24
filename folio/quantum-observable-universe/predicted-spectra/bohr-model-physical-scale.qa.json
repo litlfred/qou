@@ -1,0 +1,80 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e55c0f1e286c",
+          "ts": "92ab2028d314",
+          "lean": "684f2fff6ab8",
+          "lean_statement": "b696e2160cab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:46:28.618Z",
+        "reviewed_sha": "219885717d84372a9dd846b04ab0b4c8db7db045",
+        "notes": "Statement 2E_1 = -alpha^2 m c^2 and m alpha c r_1 = hbar is exactly bohr_physical_reading under BohrScaleHypotheses (kinetic 2 m tau = hbar^2, coulomb kappa = alpha hbar c, hbar unit) plus the setting's 2, tau, kappa units; hypotheses are satisfiable (e.g. K = R), non-vacuous, no value put in. Checked physically: E_n = -kappa^2/(4 tau n^2) = -alpha^2 m c^2/(2n^2), r_n = n^2 hbar/(m c alpha). The inline proof is the same linear combination the Lean uses and explains it. E_n and r_n = n^2 a_0 follow from the ladder as the proof says; a_0 = hbar/(m c alpha) is well defined because m alpha c r_1 = hbar is a unit. lean-verify exit 0."
+      },
+      {
+        "field_hash": {
+          "md": "cc4781c1d7bf",
+          "ts": "e0bce79df30f",
+          "lean": "4e27192b7d42",
+          "lean_statement": "1ad8337a9233"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:18:20.338Z",
+        "reviewed_sha": "b171fca06f00843475d8e5ba417af7a1c326978a",
+        "severity": "minor",
+        "evidence": "Core statement '2E_1 = -alpha^2 m c^2 and m alpha c r_1 = hbar' is exactly BohrModel.bohr_physical_reading under BohrScaleHypotheses (kinetic 2 m tau = hbar^2, coulomb kappa = alpha hbar c, hbar unit) with 2, tau, kappa units from the setting; the inline proof is the Lean's linear combination and cancellation of hbar^2 / hbar, and explains it; the CAL-1 / alpha_EM paragraph is outside the italics and says neither hypothesis is derived. Defects in the italic 'So ...' sentence of bohr-model-physical-scale.md: (1) 'the radii are r_n = n^2 a_0 with a_0 = hbar/(m c alpha)' divides by m c alpha in a commutative ring without saying it is a unit; neither the statement nor the proof ('The other levels and radii follow from n^2 E_n = E_1 and r_n = n^2 r_1') justifies it, and it is not in the Lean bundle. (2) 'half the Hartree energy' is a physical name inside the italic statement about ring elements m, c, alpha. Minor: the setting's item 4 already binds m as a level index, and this block rebinds m as a ring element (Lean: mass).",
+        "notes": "Fix: in the proof, after 'm alpha c r_1 = hbar', add: 'Since hbar is a unit, so is m alpha c (it divides hbar), so a_0 = hbar/(m c alpha) is defined and r_1 = a_0.' In the italic statement, change 'the ground level is E_1 = -(1/2) alpha^2 m c^2, half the Hartree energy,' to 'the ground level is E_1 = -(1/2) alpha^2 m c^2,' and add after the statement, non-italic: 'Read physically, alpha^2 m c^2 is the Hartree energy and a_0 the Bohr radius.' Optionally write the mass as m_e or mu to avoid the clash with the level index m of the setting."
+      },
+      {
+        "field_hash": {
+          "md": "821e8d088c18",
+          "ts": "e0bce79df30f",
+          "lean": "4e27192b7d42",
+          "lean_statement": "1ad8337a9233"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:29:59.200Z",
+        "reviewed_sha": "9fc2b56d460c8d7d54c2b333b591d8e97f04d7a4",
+        "severity": "minor",
+        "evidence": "bohr-model-physical-scale.md statement (italic): 'So the ground level is E_1 = -1/2 alpha^2 m c^2, the levels are E_n = -alpha^2 m c^2/(2n^2), and the radii are r_n = n^2 a_0 with a_0 = hbar/(m c alpha).' BohrModel.bohr_physical_reading proves only 2*E_1 = -alpha^2*m*c^2 and m*alpha*c*r_1 = hbar; the level-n and radius-n claims and the unit-ness of m*c*alpha are in the narrative proof but not in the Lean. The two Lean conjuncts and the narrative proof of them are correct (checked by hand).",
+        "notes": "Fix (a): end the italic statement after 'and m alpha c r_1 = hbar.' and move the 'So ...' sentence into the non-italic text after the proof as a consequence. Fix (b): add conjuncts to bohr_physical_reading (with hnu : IsUnit (n:K)): 2 * n^2 * bohrLevel n = -alpha^2*m*c^2, IsUnit (m*alpha*c), and m*alpha*c*bohrRadius n = n^2*hbar."
+      },
+      {
+        "field_hash": {
+          "md": "36d0613cb605",
+          "ts": "4c4117ea561e",
+          "lean": "24289d07b77e",
+          "lean_statement": "84789af21d41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:35:30.901Z",
+        "reviewed_sha": "97351e844de5ddb30b7c81b30a9b9f5152ed14f0",
+        "notes": "Fresh review 2026-12-15. Italic statement's five cleared claims (2E_1 = -alpha^2 m c^2, m alpha c r_1 = hbar, m alpha c a unit, 2 n^2 E_n = -alpha^2 m c^2, m alpha c r_n = n^2 hbar for n a unit) are exactly BohrModel.bohr_physical_statement under BohrScaleHypotheses (2 m tau = hbar^2, kappa = alpha hbar c, hbar unit) with 2, tau, kappa units from the setting. The closing 'So E_1 = -(1/2) alpha^2 m c^2, E_n = -alpha^2 m c^2/(2n^2), r_n = n^2 a_0' only divides those identities by the units 2, 2n^2, m alpha c. Inline proof checked by hand: m*(4 tau E_1 = -kappa^2) gives hbar^2(2E_1 + alpha^2 m c^2) = 0; m*(kappa r_1 = 2 tau) gives hbar(m alpha c r_1 - hbar) = 0; unit by isUnit_of_mul_isUnit_left; n-level via ladder and r_n = n^2 r_1 -- the Lean route. No measured value in statement or proof; physical reading (Hartree, Bohr radius, CAL-1, alpha_EM at q_0) labelled 'Read physically' and after the proof. Non-blocking nits: m rebinds the level index m of the setting's item 4; .ts status note names bohr_physical_reading while lean.ref is bohr_physical_statement."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:35:30.901Z"
+}

@@ -31,6 +31,13 @@ Output: chi-helium-4-h12-at-q0-50dps-binding.witness.json
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import sys
@@ -263,7 +270,7 @@ def main() -> int:
         "by_partition": per_partition,
     }
     out = HERE / "chi-helium-4-h12-at-q0-50dps-binding.witness.json"
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    atomic_write_json(out, payload, indent=2, ensure_ascii=False)
 
     wb = WitnessBuilder("chi-at-q0-binding-lossless-helium-4", engine="python",
                         start_time=t0)

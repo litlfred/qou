@@ -74,11 +74,11 @@ if str(HERE) not in sys.path:
 from _precision import set_compute_dps, fmt  # noqa: E402
 from char_fast import _compiled_sigmas  # noqa: E402
 from lr_coefficients import get_lr_table, partitions_of  # noqa: E402
-from q_parameter import Q as Q_FLOAT  # noqa: E402
-from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
+from q_parameter import q_at  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
+Q_MP = q_at(85)
 
 # Extract lookup: (n_outer, interface) → witness filename
 EXTRACT_FILENAMES = {
@@ -212,7 +212,7 @@ def evaluate_word_matrix_np(shape: tuple, word: list,
                             q_val: float = None) -> np.ndarray:
     """ρ_shape(W) at q_val as a NumPy complex matrix."""
     if q_val is None:
-        q_val = float(Q_FLOAT)
+        q_val = float(Q_MP)
     sigmas, dim = _compiled_sigmas(shape, "double")
     sigma_mats = [np.asarray(fn(q_val), dtype=complex) for fn in sigmas]
     M = np.eye(dim, dtype=complex)
@@ -308,7 +308,7 @@ def compute_chi_lambda_via_branching(
       Base case A=1: ρ_ξ(β_intra) at H_3 directly.
     """
     if q_val is None:
-        q_val = float(Q_FLOAT)
+        q_val = float(Q_MP)
     if rho_cache_h3 is None:
         rho_cache_h3 = {}
 
@@ -508,7 +508,7 @@ def compute_tr_m_via_branching(
     while running ~5000× faster than the markov_peel symbolic path.
     """
     if q_val is None:
-        q_val = float(Q_FLOAT)
+        q_val = float(Q_MP)
     A = Z + N
     n = 3 * A
     if A < 2:
@@ -553,7 +553,7 @@ def compute_tr_m_via_branching(
         # q=None so the transfer uses the full 50-digit Q_50_DIGIT_STR
         # rather than the ~16-digit float q_val — preserving the validated
         # default precision (the canonical production path).
-        q_arg = (None if abs(float(q_val) - float(Q_FLOAT)) < 1e-30
+        q_arg = (None if abs(float(q_val) - float(Q_MP)) < 1e-30
                  else mp.mpf(str(q_val)))
         try:
             tr_atom_mp, _tr_free, _chi, _wall = tr_m_atom_zn(
@@ -751,7 +751,7 @@ def main() -> int:
                 for f in ref_sym.free_symbols:
                     if f.name == "q":
                         q_sym = f; break
-                ref = mp.mpf(str(sp.N(ref_sym.subs(q_sym, sp.Float(str(Q_FLOAT), 50)), 50)))
+                ref = mp.mpf(str(sp.N(ref_sym.subs(q_sym, sp.Float(fmt(Q_MP, dps=55, strip_zeros=True), 50)), 50)))
                 rel = abs(tr_m - abs(ref)) / abs(ref) if abs(ref) > 0 else mp.mpf(0)
                 verdict = f"vs markov_peel rel_err={float(rel):.2e}"
             except Exception as e:  # noqa: BLE001

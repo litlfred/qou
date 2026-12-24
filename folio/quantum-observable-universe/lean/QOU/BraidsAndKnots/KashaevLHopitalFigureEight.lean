@@ -25,13 +25,16 @@ vanishes there too, and the normalised value `J` is a `0/0` quotient.
 2. **The `4₁` value** (`figureEight_cyclotomic_eq_kashaev`, any commutative ring, `q⁻¹` a
    witness): on the cyclotomic form of the coloured Jones polynomial of `4₁`,
    `J_N(4₁) = Σ_{k<N} Π_{j=1}^{k} {N+j}{N−j}`, `{m} = s^m − s^{−m}` (Habiro; Masbaum,
-   Algebr. Geom. Topol. 3 (2003); **cited, not proved here**), the condition `s^N = −1` turns each
+   Algebr. Geom. Topol. 3 (2003); proved from the diagram as `eval_cj_figureEight` in
+   `QOU/MassTheory/TwistKnotColouredJonesExamples.lean`, in another normal form), the condition `s^N = −1` turns each
    factor into `(1 − q^j)(1 − q^{−j})`, which is Kashaev's state sum
    `⟨4₁⟩_N = Σ_{k<N} Π_{j=1}^{k} |1 − ω^j|²` (`one_sub_mul_one_sub_inv_eq_normSq` on the unit
    circle).
 
-Not proved: that the cyclotomic sum is the coloured Jones polynomial of `4₁` (the cited input),
-and the Murakami–Murakami theorem for general knots. No measured value appears.
+The Murakami–Murakami theorem is proved for every braid in
+`MathlibExt/KashaevJones/KashaevInvariant.lean` (`openInv_kashaev_eq_jones`), and the quotient of
+derivatives for every braid in `MathlibExt/KashaevJones/LHopital.lean` (`kashaev_lhopital`). No
+measured value appears.
 -/
 
 set_option autoImplicit false

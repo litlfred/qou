@@ -22,5 +22,14 @@
   7501,
   4350
  ],
- "scope": "scope-(a): Frobenius/Teichmuller layer verified vs printed Example 4.3; p-adic dilog layer queued on qou-1hlh"
+ "scope": "scope-(a): Frobenius/Teichmuller layer verified vs printed Example 4.3; p-adic dilog layer queued on qou-1hlh",
+ "scriptFile": "gswz_frobenius_teichmuller_probe.py",
+ "scriptHash": "3cabcf11912a",
+ "scriptCommitSha": "unknown",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:56:32.838523+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

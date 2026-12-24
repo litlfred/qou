@@ -1,11 +1,11 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.DFinsupp
 import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Order.SupIndep
 import Mathlib.Algebra.DirectSum.Module
 
@@ -113,7 +113,7 @@ namespace PanelRankDecomposition
     Given the within-μ nesting and across-μ independence
     hypotheses, the total rank of the panel matrix is the sum
     over μ of the maximum over ν of the per-block rank.  Pure ℕ
-    arithmetic — proved unconditionally from the class fields. -/
+    arithmetic, conditional on the two class fields. -/
 theorem rank_formula
     {μIdx : Type} [Fintype μIdx]
     {νIdx : μIdx → Type} [∀ μ, Fintype (νIdx μ)]
@@ -180,7 +180,7 @@ theorem panel_7_2_total_rank :
 
 Lifts the ℕ-arithmetic `PanelRankDecomposition` to actual
 sub-spaces: the panel-image of each `(μ, ν)`-block is a
-`Submodule K V` for a finite-dimensional ambient `V`, the
+`Submodule K V` of a module `V` over a commutative ring, the
 within-μ nesting becomes a *chain* (totally ordered by ≤) of
 sub-spaces, and across-μ independence becomes `iSupIndep` of the
 per-μ joint sub-spaces.
@@ -208,7 +208,7 @@ universe u v
 
 /-- **Panel-image Submodule structure.**
 
-    A finite-dimensional ambient space `V` over a field `K`,
+    An ambient module `V` over a commutative ring `K`,
     together with a `(μ, ν)`-indexed family of sub-spaces
     `W : (μ : μIdx) → νIdx μ → Submodule K V` carrying the two
     structural hypotheses of the audit:
@@ -220,8 +220,8 @@ universe u v
 -- Ref: [mathas2004mackey] Mackey filtration on cyclotomic Hecke induction
 -- Ref: [hu-mathas2012graded] Graded induction for Specht modules
 class PanelImageStructure
-    {K : Type u} [Field K]
-    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {K : Type u} [CommRing K]
+    {V : Type v} [AddCommGroup V] [Module K V]
     (μIdx : Type) [Fintype μIdx] [DecidableEq μIdx]
     (νIdx : μIdx → Type) [∀ μ, Fintype (νIdx μ)]
     (W : (μ : μIdx) → νIdx μ → Submodule K V) where
@@ -242,8 +242,8 @@ namespace PanelImageStructure
     From the chain hypothesis (`νStar_max`), every ν-block is
     contained in the `νStar`-block, so `⨆ ν, W μ ν = W μ (νStar μ)`. -/
 theorem iSup_eq_νStar
-    {K : Type u} [Field K]
-    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {K : Type u} [CommRing K]
+    {V : Type v} [AddCommGroup V] [Module K V]
     {μIdx : Type} [Fintype μIdx] [DecidableEq μIdx]
     {νIdx : μIdx → Type} [∀ μ, Fintype (νIdx μ)]
     {W : (μ : μIdx) → νIdx μ → Submodule K V}
@@ -256,8 +256,8 @@ theorem iSup_eq_νStar
     Combines `iSup_eq_νStar` with `finrank` (no monotonicity
     needed since the supremum is literally the maximum element). -/
 theorem finrank_iSup_eq_νStar
-    {K : Type u} [Field K]
-    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {K : Type u} [CommRing K]
+    {V : Type v} [AddCommGroup V] [Module K V]
     {μIdx : Type} [Fintype μIdx] [DecidableEq μIdx]
     {νIdx : μIdx → Type} [∀ μ, Fintype (νIdx μ)]
     {W : (μ : μIdx) → νIdx μ → Submodule K V}
@@ -268,18 +268,19 @@ theorem finrank_iSup_eq_νStar
 
 /-- **finrank-monotonicity over the within-μ chain.**
 
-    Since `W μ ν ≤ W μ (νStar μ)`, finrank is monotone on
-    sub-spaces of a finite-dimensional space, so every block's
+    Since `W μ ν ≤ W μ (νStar μ)` and the larger module is finite, finrank is monotone
+    (over any nontrivial commutative ring), so every block's
     finrank is at most the `νStar`-block's. -/
 theorem finrank_blockRank_le
-    {K : Type u} [Field K]
-    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {K : Type u} [CommRing K]
+    {V : Type v} [AddCommGroup V] [Module K V]
     {μIdx : Type} [Fintype μIdx] [DecidableEq μIdx]
     {νIdx : μIdx → Type} [∀ μ, Fintype (νIdx μ)]
     {W : (μ : μIdx) → νIdx μ → Submodule K V}
-    [P : PanelImageStructure μIdx νIdx W] (μ : μIdx) (ν : νIdx μ) :
+    [P : PanelImageStructure μIdx νIdx W] [Nontrivial K]
+    [∀ μ, Module.Finite K (W μ (P.νStar μ))] (μ : μIdx) (ν : νIdx μ) :
     Module.finrank K (W μ ν) ≤ Module.finrank K (W μ (P.νStar μ)) :=
-  Submodule.finrank_mono (P.νStar_max μ ν)
+  LinearMap.finrank_le_finrank_of_injective (Submodule.inclusion_injective (P.νStar_max μ ν))
 
 /-- **Within-μ finrank equals the sup-over-ν of block finranks.**
 
@@ -288,12 +289,13 @@ theorem finrank_blockRank_le
     νStar-block's finrank, which is also the maximum of the
     individual ν-block finranks. -/
 theorem finrank_iSup_eq_finset_sup
-    {K : Type u} [Field K]
-    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {K : Type u} [CommRing K]
+    {V : Type v} [AddCommGroup V] [Module K V]
     {μIdx : Type} [Fintype μIdx] [DecidableEq μIdx]
     {νIdx : μIdx → Type} [∀ μ, Fintype (νIdx μ)]
     {W : (μ : μIdx) → νIdx μ → Submodule K V}
-    [P : PanelImageStructure μIdx νIdx W] (μ : μIdx) :
+    [P : PanelImageStructure μIdx νIdx W] [Nontrivial K]
+    [∀ μ, Module.Finite K (W μ (P.νStar μ))] (μ : μIdx) :
     Module.finrank K (⨆ ν : νIdx μ, W μ ν : Submodule K V) =
       (Finset.univ : Finset (νIdx μ)).sup
         (fun ν => Module.finrank K (W μ ν)) := by
@@ -309,8 +311,8 @@ end PanelImageStructure
 
 /-- **Finrank of an independent supremum decomposes as a sum.**
 
-    For an `iSupIndep` family of submodules in a finite-dimensional
-    space, the finrank of the joint supremum is the sum of the
+    For an `iSupIndep` family of finite free submodules of a module over a
+    nontrivial commutative ring, the finrank of the joint supremum is the sum of the
     individual finranks.
 
     Proof: `DirectSum.coeLinearMap p : (⨁ i, p i) →ₗ[K] V` has
@@ -319,13 +321,12 @@ end PanelImageStructure
     `(⨁ i, p i) ≃ₗ[K] (⨆ i, p i)`, and the conclusion follows
     from `Module.finrank_directSum`. -/
 theorem finrank_iSup_eq_sum_of_iSupIndep
-    {K : Type u} [DivisionRing K]
-    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {K : Type u} [CommRing K] [Nontrivial K]
+    {V : Type v} [AddCommGroup V] [Module K V]
     {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {p : ι → Submodule K V} (hp : iSupIndep p) :
+    {p : ι → Submodule K V} [∀ i, Module.Free K (p i)] [∀ i, Module.Finite K (p i)] (hp : iSupIndep p) :
     Module.finrank K (⨆ i, p i : Submodule K V) =
       ∑ i, Module.finrank K (p i) := by
-  classical
   -- Step 1: the canonical linear map ⨁ i, p i →ₗ V has range ⨆ i, p i
   -- and is injective (by iSupIndep).
   have hinj : Function.Injective (DirectSum.coeLinearMap p) :=
@@ -342,8 +343,9 @@ namespace PanelImageStructure
 
 /-- **Translation to ℕ-rank class.**
 
-    Given a `PanelImageStructure` over a finite-dimensional ambient
-    space, build a `PanelRankDecomposition` instance with
+    Given a `PanelImageStructure` whose per-μ joint submodules are finite and free
+    (automatic for a finite-dimensional space over a field), build a
+    `PanelRankDecomposition` instance with
     `blockRank μ ν := finrank K (W μ ν)`,
     `jointRankMu μ := finrank K (W μ (νStar μ))`, and
     `totalRank := finrank K (⨆ μ ν, W μ ν)`.
@@ -353,12 +355,13 @@ namespace PanelImageStructure
     rewriting the inner `⨆ ν` to its νStar value via
     `iSup_eq_νStar`. -/
 def toRankDecomposition
-    {K : Type u} [Field K]
-    {V : Type v} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+    {K : Type u} [CommRing K]
+    {V : Type v} [AddCommGroup V] [Module K V]
     {μIdx : Type} [Fintype μIdx] [DecidableEq μIdx]
     {νIdx : μIdx → Type} [∀ μ, Fintype (νIdx μ)]
     {W : (μ : μIdx) → νIdx μ → Submodule K V}
-    [P : PanelImageStructure μIdx νIdx W] :
+    [P : PanelImageStructure μIdx νIdx W] [Nontrivial K]
+    [∀ μ, Module.Free K (W μ (P.νStar μ))] [∀ μ, Module.Finite K (W μ (P.νStar μ))] :
     PanelRankDecomposition μIdx νIdx
       (fun μ ν => Module.finrank K (W μ ν))
       (fun μ => Module.finrank K (W μ (P.νStar μ)))

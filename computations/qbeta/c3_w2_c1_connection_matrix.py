@@ -91,6 +91,13 @@ it into multipliers is the next step. Nothing is wired to production.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import subprocess
@@ -147,7 +154,8 @@ def h_coeffs(p, T, n):
 
 
 def build(dps=DPS, ng=NG, nh=NH, qstr=Q_STR):
-    mp.mp.dps = dps
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(dps, mp.mp.dps))
     q = mp.mpf(qstr)
     p = mp.sqrt(q)
     disc = (q - 1) ** 2 - 4 * (q - 1)
@@ -408,7 +416,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=1) + "\n")
+    atomic_write_json(out, witness, indent=1, ensure_ascii=True)
     print(f"\nwrote {out}")
 
 

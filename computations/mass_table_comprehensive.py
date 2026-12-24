@@ -37,7 +37,7 @@ infrastructure:
 
   KNOT ATLAS CROSS-REFERENCE:
     Each entry carries the methodology tag from the recursive atom
-    knot atlas (prop:recursive-atom-knot-atlas) — principled-derivation,
+    knot atlas (prop:recursive-atom-atlas) — principled-derivation,
     manual-historical-volume-match, magic-A-formula, recursive-on-⁴He,
     or not-computed.
 
@@ -231,7 +231,7 @@ CODATA_MASS = {
     "4He": M_HE4_MEV_VALIDATION,
 }
 
-# Atlas methodology tags (from recursive-atom-knot-atlas.md)
+# Atlas methodology tags (from recursive-atom-atlas.md)
 ATLAS_TAG = {
     "p": "principled-derivation",
     "n": "principled-derivation",
@@ -686,7 +686,7 @@ def main() -> int:
         "1D Q-CLT and ruled-bond diagnostic columns (B_sym_1d_MeV, B_qCLT_MeV, "
         "B_ruled_MeV) are retained in each row for schema compatibility."
     )
-    builder.set_content_block("prop:recursive-atom-knot-atlas")
+    builder.set_content_block("prop:recursive-atom-atlas")
     builder.add_parameter("q_str", Q_50_DIGIT_STR)
     builder.add_parameter("work_dps", WORK_DPS)
     # dps is captured authoritatively in precisionMetadata.compute_dps;

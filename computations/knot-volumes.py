@@ -54,6 +54,20 @@ except ImportError:
 from knot_volumes import VOL_BORROMEAN_F64 as _EIGHT_CATALAN  # noqa: E402
 
 
+def _vol_5_2_closed_form() -> float:
+    """Exact Vol(5_2) = 3·D(z) where z (Im > 0) solves z³ − z² + 1 = 0 (Cardano)."""
+    import mpmath as _mp
+    with _mp.workdps(50):
+        u = -_mp.cbrt((25 - 3 * _mp.sqrt(69)) / 54)
+        v = -_mp.cbrt((25 + 3 * _mp.sqrt(69)) / 54)
+        z = _mp.mpf(1) / 3 - (u + v) / 2 + 1j * _mp.sqrt(3) / 2 * (u - v)
+        d_z = _mp.im(_mp.polylog(2, z)) + _mp.arg(1 - z) * _mp.log(abs(z))
+        return float(3 * d_z)
+
+
+_VOL_5_2_CLOSED_FORM = _vol_5_2_closed_form()
+
+
 # ── Registry: knot → expected volume ─────────────────────────────
 # Values from folio/quantum-observable-universe/lean/QOU/KnotRegistry.lean and Ch11 content blocks.
 
@@ -121,9 +135,9 @@ KNOT_REGISTRY = [
     {
         "name": "Vol(5_2) — three-twist (strange quark)",
         "manifold": "5_2",
-        "expected": 2.82812208832975,
+        "expected": _VOL_5_2_CLOSED_FORM,
         "tolerance": _tol(1e-10),
-        "source": "SnapPy census",
+        "source": "3·D(z_{5_2}) exact Bloch-Wigner closed form (z³−z²+1=0, Cardano)",
         "unit": "volume",
         "particle": "strange",
     },
@@ -188,6 +202,7 @@ MASS_ASSERTIONS = [
     },
     {
         "name": "substrate q from Vol(4_1) and m_μ/m_e",
+        # reference-literal-intentional: coarse 5-sig-fig check (tol 1e-3) on forward-derived CAL-2 output q; importing q_parameter here would falsify q0Anchor='independent'.
         "expected": 1.10997,
         "tolerance": _tol(0.001),
         "source": "QOU derivation (Ch11)",
@@ -195,7 +210,10 @@ MASS_ASSERTIONS = [
     },
     {
         "name": "ℏ_q = 1 - 1/q",
-        "expected": 0.09905,
+        # Derived from the coarse q check above, not typed: the literal was
+        # 0.09905, which is 1 - 1/q for NEITHER pin (both give 0.09908) and
+        # sat 3e-5 off the computed value inside a 1e-3 tolerance (qou-q2xx).
+        "expected": round(1 - 1 / 1.10997, 5),
         "tolerance": _tol(0.001),
         "source": "QOU definition (Ch1)",
         "unit": "dimensionless",

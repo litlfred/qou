@@ -79,11 +79,11 @@ Q_MUON_LIVE_STR = str(_q_muon_at(50))
 
 # dps 70 aligns the actual compute precision with the witness precisionMetadata
 # (compute_dps=70) so reruns reproduce the recorded values (Copilot review).
-mp.mp.dps = 70
-Q = {"muon": mp.mpf(Q_MUON_LIVE_STR),
-     "proton": mp.mpf("1.1099785827513808075916690956107688798744991218736")}
-# required arg(u) from the non-fitting branch-structure inversion (this session):
-ARG_U_REQ_DEG = {"muon": mp.mpf("82.6"), "proton": mp.mpf("135.0")}
+with mp.workdps(max(70, mp.mp.dps)):
+    Q = {"muon": mp.mpf(Q_MUON_LIVE_STR),
+         "proton": mp.mpf("1.1099785827513808075916690956107688798744991218736")}
+    # required arg(u) from the non-fitting branch-structure inversion (this session):
+    ARG_U_REQ_DEG = {"muon": mp.mpf("82.6"), "proton": mp.mpf("135.0")}
 
 
 def seminormal_sigma(q):
@@ -128,6 +128,11 @@ def theta_of(q):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" c₃ bar-odd S — q-Reeb rotation angle θ of the figure-eight operator")
     print("=" * 78)

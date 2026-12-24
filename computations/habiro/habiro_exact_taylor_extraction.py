@@ -384,6 +384,13 @@ def main():
     w.add_data("habiro_numer_at_q0", str(mp.nstr(habiro_numer, 20)))
     w.add_data("p_numer_at_q0", str(mp.nstr(p_numer, 20)))
     w.add_data("ratio", str(mp.nstr(habiro_numer / p_numer, 15)))
+    w.add_assertion(
+        "habiro_cyclotomic_expansion_equals_tr_M_numerator",
+        computed=habiro_numer,
+        expected=p_numer,
+        tolerance=mp.mpf("1e-40"),
+        source="Exact polynomial basis-change identity: sum_m a_m(u0) (u0; u0)_m == p(u0) at u0 = sqrt(q0)",
+    )
     print(f"\n  Witness: {w.save()}")
 
 

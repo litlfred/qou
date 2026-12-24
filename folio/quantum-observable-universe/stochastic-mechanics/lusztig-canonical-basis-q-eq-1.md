@@ -1,6 +1,6 @@
 **Conditional on [Kazhdan–Lusztig classical limit](#conj:kazhdan-lusztig-classical-limit).**
 
-*At the :refterm[classical limit]{#classical-limit-functor} $q = 1$, the Kashiwara crystal of $H_n(q)$ ([Crystal-limit isospin degeneracy](#conj:crystal-isospin-degeneracy), at $q \to 0$) **decategorifies** to the Lusztig canonical basis of the group algebra $\mathbb{Z}[S_n]$. The Kazhdan–Lusztig basis polynomials $\{P_{y, w}(q)\}$ are the structure constants of this decategorification. At $q = 1$, they reduce to integer multiplicities of canonical-basis elements.*
+*At the :refterm[classical limit]{#classical-limit-functor} $q = 1$, the Kashiwara crystal of $H_n(q)$ ([the crystal-graph realization](#conj:crystal-graph-realization), at $q \to 0$) **decategorifies** to the Lusztig canonical basis of the group algebra $\mathbb{Z}[S_n]$. The Kazhdan–Lusztig basis polynomials $\{P_{y, w}(q)\}$ are the structure constants of this decategorification. At $q = 1$, they reduce to integer multiplicities of canonical-basis elements.*
 
 *Combined with the $q \to 0$ Kashiwara limit and the $q \to \infty$ reverse limit ([Reverse limit $q \to \infty$](reverse-limit-q-to-infinity.md)), this completes the limit-duality picture for $H_n(q)$:*
 
@@ -16,7 +16,7 @@ $$
   \end{array}
 $$
 
-## The full limit-duality picture
+**The full limit-duality picture**
 
 | Limit | Categorical structure |
 |-------|----------------------|
@@ -27,12 +27,12 @@ $$
 
 This conjecture ties the Kashiwara limit to the bar involution via the decategorification functor: the Lusztig canonical basis at $q = 1$ is the bar-invariant Kazhdan–Lusztig basis of the group algebra. The Kashiwara crystal at $q \to 0$ is its quantum lift via canonical-basis-preserving deformation.
 
-## Connection to isospin and Type-B folding
+**Connection to isospin and Type-B folding**
 
 - The isospin $\mathbb{Z}/2$ swap acts on the Lusztig canonical basis as the sign character of the abelianised $S_n$. This provides a classical-limit picture of the canonical isospin.
 - Type-B folding provides the symmetric-crystal structure that descends to a bar-invariant Lusztig basis at $q = 1$. This closes the Cluster A (CPT) story at the decategorification level.
 
-## Diagnostics
+**Diagnostics**
 
 - **GB filtration**: KL polynomials are filtered by length $\ell(w)$, the same filtration as the Hecke algebra.
 - **Jet order**: evaluated at $q = 1$, the KL polynomials are integers (the canonical-basis multiplicities).

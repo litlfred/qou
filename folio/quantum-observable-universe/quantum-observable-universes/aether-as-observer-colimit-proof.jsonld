@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-filtered-dynamical-slice"
   ],
   "leanRef": "qou:QOU.Core.ObserverCoendColimit.aether_as_observer_colimit",
+  "leanVerified": true,
   "text": "aether-as-observer-colimit-proof.md",
   "provenance": "authored"
 }

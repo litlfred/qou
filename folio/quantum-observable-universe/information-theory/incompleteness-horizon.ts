@@ -17,11 +17,12 @@ export default remark({
   ],
   uses: [
     "prop:incompleteness-implies-horizon",
+    "prop:q-game-of-life",
+    "prop:reeb-turing-completeness-classical",
+    "prop:flw-jones-wenzl-density",
     "rem:aether-computation",
     "def:computational-horizon",
-    "def:jet-horizon",
+    "thm:geometry-of-incompleteness",
   ],
-  cites: ["goedel1931", "turing1936",
-    "hawking1975",
-  ],
+  cites: ["goedel1931", "turing1936", "toffoli1980", "bennett1973", "hawking1975"],
 });

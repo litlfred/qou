@@ -1,0 +1,15 @@
+{
+ "source": "NIST Chemistry WebBook, SRD 69: Carbon dioxide (12C16O2), Vibrational and/or electronic energy levels (Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, National Bureau of Standards, 1972, pp. 1-160)",
+ "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=B4000020&Mask=FFF",
+ "accessed": "2026-12-22 (read through a fetch service's stored copy of 2026-12-20; no PDF printed)",
+ "terms": "Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved. Added under the owner's permission of 2026-12-12 ('can add NIST data to litlfred/qou') and the owner's card of 2026-12-22 ('Use published line tables').",
+ "units": {"nu": "cm-1"},
+ "symmetry": "D_inf_h",
+ "CO2_fundamentals": {
+  "nu1_sym_str": {"selected": 1333, "rating": "C", "infrared_gas": null, "raman_gas": [1388.15, 1285.40], "comment": "Fermi resonance with 2 nu2; 1333 is the unperturbed value; the Raman pair is the Fermi dyad"},
+  "nu2_bend": {"selected": 667, "rating": "A", "infrared_gas": 667.38},
+  "nu3_anti_str": {"selected": 2349, "rating": "A", "infrared_gas": 2349.16}
+ },
+ "rating_key": {"A": "0 to 1 cm-1 uncertainty", "C": "3 to 6 cm-1 uncertainty"},
+ "note": "Read from the WebBook page as rendered text, not from a printed PDF. The three gas values agree with computations/benchmarks/normal_modes_zf3d.py (1333, 2349). Re-check against a printed page before relying on a digit (bean qou-zf3a)."
+}

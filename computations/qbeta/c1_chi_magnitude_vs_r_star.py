@@ -36,6 +36,13 @@ option-e.md line ~870, "r* ~ 1.585 != 1 is NOT supplied".)
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import subprocess
@@ -47,15 +54,12 @@ import mpmath as mp
 # Reuse the authoritative, merged connection-matrix + theta machinery.
 from c3_w2_c1_connection_invariant import build, Pmat, chi_of, theta, Q_STR, DPS
 
-# Precision must be raised BEFORE the module-scope constants below: at
-# import time mp.dps is still mpmath's default 15 (~binary64), and a
-# literal rounded there cannot be recovered by raising dps afterwards.
-# Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-mp.mp.dps = 50
-
-# The A=3 lift target (real magnitude > 1). Value from option-e.md / the A=3
-# magnitude program; ~ mu3/c3. We only COMPARE against it, never solve for it.
-R_STAR = mp.mpf("1.585")
+# Raise precision locally for the module-scope constant below so the literal
+# is never rounded at mpmath's default 15 dps (mpf_import_time_dps_audit.py).
+with mp.workdps(max(70, mp.mp.dps)):
+    # The A=3 lift target (real magnitude > 1). Value from option-e.md / the A=3
+    # magnitude program; ~ mu3/c3. We only COMPARE against it, never solve for it.
+    R_STAR = mp.mpf("1.585")
 
 
 def closed_form_chi(p, alpha, z):
@@ -68,8 +72,12 @@ def closed_form_chi(p, alpha, z):
 
 
 def main() -> None:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     t0 = time.perf_counter()
-    mp.mp.dps = DPS
 
     q = mp.mpf(Q_STR)
     p = mp.sqrt(q)
@@ -217,7 +225,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=1) + "\n")
+    atomic_write_json(out, witness, indent=1, ensure_ascii=True)
     print(f"\nwrote {out}")
 
 

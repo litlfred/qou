@@ -34,9 +34,36 @@ NO Vol_hyp.  NO census.  Pure mpmath at 50 dps.
 Output: unified-low-isotope-predictor.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from _precision import set_compute_dps  # noqa: E402 — raise dps before any mpmath value
+set_compute_dps()
 import json
 import sys
 from pathlib import Path
@@ -47,10 +74,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from experimental_constants import (M_E_MEV, M_P_MEV, M_N_MEV, Q_NEUTRON_MEV,  # noqa: over-count-3-input
                                        Q_TRITIUM_MEV)
 from light_isotope_sweep import tr_M_at_q0, FROB_N3, M_E
-from q_parameter import Q as Q_0
+from q_parameter import Q_MP as Q_0, Q_INV_MP, HA_MP
 from q_parameter import Q_50_DIGIT_STR
 from experimental_constants import _M_E_MEV as _M_E_MEV_EXACT  # noqa: E402
-from q_parameter import HA as H_VAL
 from witness_base import WitnessBuilder
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_LI6_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 
@@ -198,13 +224,6 @@ def term4_frobenius(Z, N):
     return M_E * mp.mpf("2.05")
 
 
-# This producer never raised working precision, so every mpmath value in
-# it was built at mpmath's default 15 dps and the numbers it emits are
-# HONESTLY float64 — no fake precision to detect, no constant built too
-# early, so the padding / raw-float64 / import-time gates all pass it.
-# Gate: never_raises_dps_audit.py (bean qou-j6gb). Idempotent.
-set_compute_dps()
-
 # Term 5: BW + chirality (only valid for A ≥ 3 where volume > surface)
 def term5_bw_chirality(Z, N):
     """BW formula × derivable chirality factor.
@@ -217,12 +236,12 @@ def term5_bw_chirality(Z, N):
     """
     A = Z + N
     if A < 3:
-        return 0.0  # BW invalid for A < 3 (surface dominates volume)
+        return mp.mpf(0)  # BW invalid for A < 3 (surface dominates volume)
     # BW coefficients per bw_chirality_isotopes.py (q-integer products,
     # absorbing universal Frobenius into λ_V coefficient):
     q = Q_0
-    qi = 1.0 / q
-    h = q - qi
+    qi = Q_INV_MP
+    h = HA_MP
     # q-integers
     def qi_n(n): return (q**n - qi**n) / h
     lam_V = 2 * qi_n(2) * qi_n(7) * M_E_MEV
@@ -237,8 +256,8 @@ def term5_bw_chirality(Z, N):
         pairing = -1
     else:
         pairing = 0
-    A_third = A**(1.0/3.0)
-    B_bulk = lam_V*A - lam_S*A**(2.0/3.0) - lam_C*Z*(Z-1)/A_third \
+    A_third = mp.cbrt(A)
+    B_bulk = lam_V*A - lam_S*A_third**2 - lam_C*Z*(Z-1)/A_third \
              - a_asym*(N-Z)**2/(4*A) + pairing*delta_P/mp.sqrt(A)
     # Derivable chirality factor
     # a_K = ∏_{pn}(1 + sign·h) — per chirality-dual-space-derivation
@@ -262,9 +281,9 @@ def term5_bw_chirality(Z, N):
     elif A == 4:
         a_K = (1 - h**2)**2
     elif A >= 5:
-        a_K = 1.0  # amphi limit
+        a_K = mp.mpf(1)  # amphi limit
     else:
-        a_K = 1.0
+        a_K = mp.mpf(1)
     return a_K * B_bulk + h * qi_n(2) * (lam_C * Z * (Z-1) / A_third)
 
 
@@ -326,18 +345,22 @@ def k3_plus_tail_binding(Z, N, E_0):
 
 
 # Δm_shell (σ_shell ILP-derived per sigma-shell-categorical-identification)
-SIGMA_SHELL_BARE_AT_Q0 = {
-    2:  5.889176e-3,
-    8:  7.524648e-26,
-    20: 8.949636e-117,
-    28: 6.573605e-210,
-}
+def _load_sigma_shell_bare_at_q0() -> dict[int, mp.mpf]:
+    from sigma_shell_characterization import shell_shadow_price
+    out: dict[int, mp.mpf] = {}
+    for A_magic in (2, 8, 20, 28):
+        y_abs = mp.mpf(shell_shadow_price(A_magic)["shadow_price_abs"])
+        out[A_magic] = Q_0 * y_abs
+    return out
+
+
+SIGMA_SHELL_BARE_AT_Q0 = _load_sigma_shell_bare_at_q0()
 
 
 def delta_m_shell(Z, N, E_0):
     """Σ over A_magic ≤ A of y_shell · σ_shell · E_0."""
     A = Z + N
-    total = 0.0
+    total = mp.mpf(0)
     for A_magic, y_sigma in SIGMA_SHELL_BARE_AT_Q0.items():
         if A_magic <= A:
             total += y_sigma * E_0
@@ -429,7 +452,7 @@ def main():
             "in subtractive form. Δm_shell = σ_shell ILP-derived. SINGLE "
             "β-decay calibration throughout."
         )
-        .set_content_block("prop:atom-knot-mass-derivation")
+        .set_content_block("prop:atom-word-mass-derivation")
         # PROVENANCE parameters, recorded EXACTLY (bean `qou-syit`). `Q_0` and
         # `M_E_MEV` are float64 module constants whose exact sources exist
         # (`Q_50_DIGIT_STR`, `experimental_constants._M_E_MEV`), so recording
@@ -478,7 +501,7 @@ def main():
             "subdominant), so BW formula is mathematically invalid there."
         )
     )
-    out_path = w.save()
+    out_path = _save_silent_witness(w)
     print(f"\nWitness: {out_path.name}")
 
 

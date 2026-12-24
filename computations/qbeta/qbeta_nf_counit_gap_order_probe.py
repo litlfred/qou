@@ -202,113 +202,113 @@ def main() -> int:
 
     # numerics at the proton pin — reproduce the audit's 1.00579
     import mpmath as mp
-    mp.mp.dps = 50
-    q0 = mp.mpf(str(q_at()))
-    hm = q0 - 1 / q0
+    with mp.workdps(max(50, mp.mp.dps)):
+        q0 = mp.mpf(str(q_at()))
+        hm = q0 - 1 / q0
 
-    def ev(e):
-        return mp.mpf(str(sp.N(e.subs(h, sp.Float(str(hm), 50)), 50)))
+        def ev(e):
+            return mp.mpf(str(sp.N(e.subs(h, sp.Float(str(hm), 50)), 50)))
 
-    a, b = ev(EPS_SW), ev(EPS_TYPED)
-    ratio = b / a
-    checks.append((
-        "reproduces_audit_ratio_1_00579",
-        bool(abs(ratio - mp.mpf("1.00579")) < mp.mpf("1e-5")),
-        "matches docs/audits/2026-05-11-q-beta-residual-decomposition.md §1",
-    ))
-    numeric = {
-        "q0_proton_pin": mp.nstr(q0, 30),
-        "h_at_q0": mp.nstr(hm, 30),
-        "eps_single_wrap": mp.nstr(a, 20),
-        "eps_typed": mp.nstr(b, 20),
-        "ratio_typed_over_single_wrap": mp.nstr(ratio, 20),
-        "relative_gap": mp.nstr((b - a) / a, 20),
-        "gap_closed_form": str(GAP),
-    }
+        a, b = ev(EPS_SW), ev(EPS_TYPED)
+        ratio = b / a
+        checks.append((
+            "reproduces_audit_ratio_1_00579",
+            bool(abs(ratio - mp.mpf("1.00579")) < mp.mpf("1e-5")),
+            "matches docs/audits/2026-05-11-q-beta-residual-decomposition.md §1",
+        ))
+        numeric = {
+            "q0_proton_pin": mp.nstr(q0, 30),
+            "h_at_q0": mp.nstr(hm, 30),
+            "eps_single_wrap": mp.nstr(a, 20),
+            "eps_typed": mp.nstr(b, 20),
+            "ratio_typed_over_single_wrap": mp.nstr(ratio, 20),
+            "relative_gap": mp.nstr((b - a) / a, 20),
+            "gap_closed_form": str(GAP),
+        }
 
-    # ---- what each (NF, convention) cell implies for the required N=1 factor
-    REQ = mp.mpf("0.99839767")          # bean entry (8)
-    zCv, zDv = mp.sqrt(q0) / (q0 + 1), q0**3 / (q0**2 + 1)
-    cells = {}
-    for nfn, v in (("single_wrap", SW), ("typed", TYPED)):
-        for cn, zv in (("C", zCv), ("D", zDv)):
-            a = (ep(v) - tr(v)) / 2
-            av = mp.mpf(str(sp.N(a.subs({h: sp.Float(str(hm), 50),
-                                         z: sp.Float(str(zv), 50)}), 50)))
-            cells[f"{nfn}_{cn}"] = {
-                "alpha": mp.nstr(av, 12),
-                "cos_alpha": mp.nstr(mp.cos(av), 12),
-                "unexplained_fraction_of_required_correction":
-                    mp.nstr((mp.cos(av) - REQ) / (1 - REQ), 8),
-            }
-    checks.append((
-        "all_four_cells_undercorrect",
-        all(mp.mpf(c["unexplained_fraction_of_required_correction"]) > 0
-            for c in cells.values()),
-        "every (NF, convention) cell leaves part of the required 0.160% "
-        "correction unexplained — none overshoots",
-    ))
-    checks.append((
-        "canonical_choices_are_the_worst_cell",
-        (mp.mpf(cells["typed_D"]["unexplained_fraction_of_required_correction"])
-         == max(mp.mpf(c["unexplained_fraction_of_required_correction"])
-                for c in cells.values())),
-        "typed NF (what the live mass compute uses) + convention D (the "
-        "2026-08-15 owner ruling) is the WORST of the four cells",
-    ))
-    numeric_cells = cells
+        # ---- what each (NF, convention) cell implies for the required N=1 factor
+        REQ = mp.mpf("0.99839767")          # bean entry (8)
+        zCv, zDv = mp.sqrt(q0) / (q0 + 1), q0**3 / (q0**2 + 1)
+        cells = {}
+        for nfn, v in (("single_wrap", SW), ("typed", TYPED)):
+            for cn, zv in (("C", zCv), ("D", zDv)):
+                a = (ep(v) - tr(v)) / 2
+                av = mp.mpf(str(sp.N(a.subs({h: sp.Float(str(hm), 50),
+                                             z: sp.Float(str(zv), 50)}), 50)))
+                cells[f"{nfn}_{cn}"] = {
+                    "alpha": mp.nstr(av, 12),
+                    "cos_alpha": mp.nstr(mp.cos(av), 12),
+                    "unexplained_fraction_of_required_correction":
+                        mp.nstr((mp.cos(av) - REQ) / (1 - REQ), 8),
+                }
+        checks.append((
+            "all_four_cells_undercorrect",
+            all(mp.mpf(c["unexplained_fraction_of_required_correction"]) > 0
+                for c in cells.values()),
+            "every (NF, convention) cell leaves part of the required 0.160% "
+            "correction unexplained — none overshoots",
+        ))
+        checks.append((
+            "canonical_choices_are_the_worst_cell",
+            (mp.mpf(cells["typed_D"]["unexplained_fraction_of_required_correction"])
+             == max(mp.mpf(c["unexplained_fraction_of_required_correction"])
+                    for c in cells.values())),
+            "typed NF (what the live mass compute uses) + convention D (the "
+            "2026-08-15 owner ruling) is the WORST of the four cells",
+        ))
+        numeric_cells = cells
 
-    npass = sum(1 for _, ok, _ in checks if ok)
-    for n, ok, why in checks:
-        print(f"  [{'PASS' if ok else 'FAIL'}] {n}: {why}")
-    print(f"\n{npass}/{len(checks)} assertions pass")
-    for k, v in numeric.items():
-        print(f"  {k} = {v}")
-    print("\n  cell            alpha           cos(alpha)      unexplained")
-    for k, v in numeric_cells.items():
-        print(f"  {k:<15} {v['alpha']:>14} {v['cos_alpha']:>15} "
-              f"{v['unexplained_fraction_of_required_correction']:>13}")
+        npass = sum(1 for _, ok, _ in checks if ok)
+        for n, ok, why in checks:
+            print(f"  [{'PASS' if ok else 'FAIL'}] {n}: {why}")
+        print(f"\n{npass}/{len(checks)} assertions pass")
+        for k, v in numeric.items():
+            print(f"  {k} = {v}")
+        print("\n  cell            alpha           cos(alpha)      unexplained")
+        for k, v in numeric_cells.items():
+            print(f"  {k:<15} {v['alpha']:>14} {v['cos_alpha']:>15} "
+                  f"{v['unexplained_fraction_of_required_correction']:>13}")
 
-    w = WitnessBuilder("qbeta-nf-counit-gap-order",
-                       engine="python+sympy+mpmath", output_dir=HERE,
-                       _script_path=__file__)
-    w.set_description(
-        "RETRACTION-CARRYING. The single-wrap vs typed nucleon-NF COUNIT gap is "
-        "h^3(h^4+2h^3+2h^2+2h-1)/4, leading -h^3/4, so the two NFs agree "
-        "through O(h^2). BUT alpha = (eps - tr_M)/2 and the tr_M half is NOT "
-        "insensitive: the tr_M gap is O(t) and the ALPHA gap is O(t) with "
-        "coefficient 1/8 in BOTH conventions, so the NF choice moves the phase "
-        "at FIRST order and the qou-pdix gate STANDS. This probe's first "
-        "conclusion (that the gap could not move the entry-6 test) is "
-        "RETRACTED. The sensitivity lives in the crossing-number grading: eps "
-        "sets z^k -> 1 and the L/e differences cancel; tr_M weights by z^#cr "
-        "and they survive. Separately: because the "
-        "Frobenius counit is a canonical (basis-independent) map, two "
-        "expansions of ONE element cannot give different eps, so the 1.00579 "
-        "factor is NOT a 'basis-change' as labelled in the 2026-05-11 audit "
-        "- the two NFs expand DIFFERENT ELEMENTS. That audit's own section 2 "
-        "proves the net IS the counit, which is what makes the section 1 "
-        "label a category error against it.")
-    w.set_content_block("conj:q-beta-spectral-bridge")
-    w.add_parameter("q0_anchor", "proton (physical_proton pin)")
-    w.add_data("assertions_passed", npass)
-    w.add_data("assertions_total", len(checks))
-    w.add_data("checks", [{"name": n, "pass": ok, "why": why}
-                          for n, ok, why in checks])
-    w.add_data("numeric_at_proton_pin", numeric)
-    w.add_data("nf_convention_cells_vs_required_N1", numeric_cells)
-    w.add_data("verdict", (
-        "GATE STANDS. The counit gap is O(t^3) but the ALPHA gap is O(t) with "
-        "coefficient 1/8 in both conventions, because alpha = (eps - tr_M)/2 "
-        "and tr_M weights by z^#cr where eps sets z^k -> 1. The bean was right "
-        "and this probe's first conclusion was wrong. Surviving: the exact "
-        "closed form; that the 1.00579 is NOT a basis change (eps is canonical, "
-        "so different eps => different ELEMENTS); and that the typed NF is "
-        "worse, destroying single-wrap C's t^2 match rather than repairing t^3."))
-    for n, ok, _ in checks:
-        w.add_assertion(n, "pass" if ok else "fail", "pass")
-    w.save()
-    return 0 if npass == len(checks) else 1
+        w = WitnessBuilder("qbeta-nf-counit-gap-order",
+                           engine="python+sympy+mpmath", output_dir=HERE,
+                           _script_path=__file__)
+        w.set_description(
+            "RETRACTION-CARRYING. The single-wrap vs typed nucleon-NF COUNIT gap is "
+            "h^3(h^4+2h^3+2h^2+2h-1)/4, leading -h^3/4, so the two NFs agree "
+            "through O(h^2). BUT alpha = (eps - tr_M)/2 and the tr_M half is NOT "
+            "insensitive: the tr_M gap is O(t) and the ALPHA gap is O(t) with "
+            "coefficient 1/8 in BOTH conventions, so the NF choice moves the phase "
+            "at FIRST order and the qou-pdix gate STANDS. This probe's first "
+            "conclusion (that the gap could not move the entry-6 test) is "
+            "RETRACTED. The sensitivity lives in the crossing-number grading: eps "
+            "sets z^k -> 1 and the L/e differences cancel; tr_M weights by z^#cr "
+            "and they survive. Separately: because the "
+            "Frobenius counit is a canonical (basis-independent) map, two "
+            "expansions of ONE element cannot give different eps, so the 1.00579 "
+            "factor is NOT a 'basis-change' as labelled in the 2026-05-11 audit "
+            "- the two NFs expand DIFFERENT ELEMENTS. That audit's own section 2 "
+            "proves the net IS the counit, which is what makes the section 1 "
+            "label a category error against it.")
+        w.set_content_block("conj:q-beta-spectral-bridge")
+        w.add_parameter("q0_anchor", "proton (physical_proton pin)")
+        w.add_data("assertions_passed", npass)
+        w.add_data("assertions_total", len(checks))
+        w.add_data("checks", [{"name": n, "pass": ok, "why": why}
+                              for n, ok, why in checks])
+        w.add_data("numeric_at_proton_pin", numeric)
+        w.add_data("nf_convention_cells_vs_required_N1", numeric_cells)
+        w.add_data("verdict", (
+            "GATE STANDS. The counit gap is O(t^3) but the ALPHA gap is O(t) with "
+            "coefficient 1/8 in both conventions, because alpha = (eps - tr_M)/2 "
+            "and tr_M weights by z^#cr where eps sets z^k -> 1. The bean was right "
+            "and this probe's first conclusion was wrong. Surviving: the exact "
+            "closed form; that the 1.00579 is NOT a basis change (eps is canonical, "
+            "so different eps => different ELEMENTS); and that the typed NF is "
+            "worse, destroying single-wrap C's t^2 match rather than repairing t^3."))
+        for n, ok, _ in checks:
+            w.add_assertion(n, "pass" if ok else "fail", "pass")
+        w.save()
+        return 0 if npass == len(checks) else 1
 
 
 if __name__ == "__main__":

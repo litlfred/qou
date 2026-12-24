@@ -46,7 +46,7 @@ a point, and the point is `0`.
   form `J`, every `H₁` basis / spanning tree, and every handle-exponent
   assignment**. The vanishing is gauge-*independent*, not gauge-*fixed by fiat*.
 
-* **Concrete (2-dim Hecke rep over a generic `Field`).** The generators satisfy
+* **Concrete (2-dim Hecke rep over a generic `CommRing`, `q` a unit, `q⁻¹ = Ring.inverse q`).** The generators satisfy
   the braid relation (`heckeGen_braid`) and the Hecke relation
   (`heckeGen1_hecke`), certifying the representation; the germ curvature is the
   root vector `-4E` with `Ad(σ₁) F = (-q²) • F` (`germCurvature_conj_heckeGen1`);
@@ -69,7 +69,8 @@ functions in `q`) is done by hand — it is checked here only in the sense that
 never "Lean proves the germ is the `q`-derivative".
 
 **Base ring (§7c).** The abstract layer is a generic `CommRing` acting on a
-generic `Ring`; the concrete layer is a generic `Field` (needed only for `q⁻¹`).
+generic `Ring`; the concrete layer is a generic `CommRing` with `q⁻¹` the ring inverse and
+`q` a unit (over a field, `q ≠ 0`, and `Ring.inverse q = q⁻¹` by `Ring.inverse_eq_inv`).
 No `ℝ`, no ordering, no `Real.*`, no archimedean evaluation anywhere.
 
 ## References
@@ -174,17 +175,19 @@ end Abstract
 
 section Hecke
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- `ρ(σ₁)` in the 2-dimensional Hecke representation of `B₃` (reduced Burau at
-    `t = q²`, rescaled by `-1/q`; eigenvalues `q, -q⁻¹`). -/
-def heckeGen1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, -q⁻¹; 0, -q⁻¹]
+    `t = q²`, rescaled by `-1/q`; eigenvalues `q, -q⁻¹`), with `q⁻¹ = Ring.inverse q`. -/
+noncomputable def heckeGen1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, -ri q; 0, -ri q]
 
 /-- `ρ(σ₂)` in the same representation. -/
-def heckeGen2 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 0; -q, q]
+noncomputable def heckeGen2 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-ri q, 0; -q, q]
 
 /-- The inverse of `ρ(σ₁)` (`det = -1`). -/
-def heckeGen1Inv (q : K) : Matrix (Fin 2) (Fin 2) K := !![q⁻¹, -q⁻¹; 0, -q]
+noncomputable def heckeGen1Inv (q : K) : Matrix (Fin 2) (Fin 2) K := !![ri q, -ri q; 0, -q]
 
 /-- The entrywise `q`-derivative `∂_q ρ(σ₁)`, supplied as data.
 
@@ -192,7 +195,7 @@ def heckeGen1Inv (q : K) : Matrix (Fin 2) (Fin 2) K := !![q⁻¹, -q⁻¹; 0, -q
     is the by-hand entrywise derivative of `heckeGen1` (`∂_q q = 1`,
     `∂_q (-q⁻¹) = q⁻²`, `∂_q 0 = 0`). Everything downstream of it *is* Lean
     algebra. -/
-def dHeckeGen1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![1, q⁻¹ ^ 2; 0, q⁻¹ ^ 2]
+noncomputable def dHeckeGen1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![1, ri q ^ 2; 0, ri q ^ 2]
 
 /-- The first germ `δq₁ = H - 2E`, a **constant** (`q`-independent) matrix. -/
 def germOne : Matrix (Fin 2) (Fin 2) K := !![1, -2; 0, -1]
@@ -203,35 +206,36 @@ def germTwo : Matrix (Fin 2) (Fin 2) K := !![-1, 0; 0, 1]
 /-- The germ `q`-curvature `F_q = ⁅δq₁, δq₂⁆`. -/
 def germCurvature : Matrix (Fin 2) (Fin 2) K := comm (germOne : Matrix (Fin 2) (Fin 2) K) germTwo
 
-@[simp] theorem heckeGen1_mul_inv (q : K) (hq : q ≠ 0) :
+@[simp] theorem heckeGen1_mul_inv (q : K) (hq : IsUnit q) :
     heckeGen1 q * heckeGen1Inv q = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [heckeGen1, heckeGen1Inv, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    first | ring1 | linear_combination e
 
-@[simp] theorem heckeGen1Inv_mul (q : K) (hq : q ≠ 0) :
+@[simp] theorem heckeGen1Inv_mul (q : K) (hq : IsUnit q) :
     heckeGen1Inv q * heckeGen1 q = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [heckeGen1, heckeGen1Inv, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    first | ring1 | linear_combination e
 
 /-- **Braid relation** `σ₁σ₂σ₁ = σ₂σ₁σ₂` — certifies that `heckeGen1`,
     `heckeGen2` really are a braid-group representation (not arbitrary
-    matrices). -/
+    matrices). It holds for every `q`: a polynomial identity in `q` and `q⁻¹`. -/
 theorem heckeGen_braid (q : K) :
     heckeGen1 q * heckeGen2 q * heckeGen1 q = heckeGen2 q * heckeGen1 q * heckeGen2 q := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [heckeGen1, heckeGen2, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    simp [heckeGen1, heckeGen2, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 /-- **Hecke relation** `(σ₁ - q)(σ₁ + q⁻¹) = 0` — certifies the eigenvalue pair
     `(q, -q⁻¹)`, i.e. that this is the *Hecke* quotient, not just Burau. -/
-theorem heckeGen1_hecke (q : K) (hq : q ≠ 0) :
+theorem heckeGen1_hecke (q : K) (hq : IsUnit q) :
     (heckeGen1 q - q • (1 : Matrix (Fin 2) (Fin 2) K)) *
-      (heckeGen1 q + q⁻¹ • (1 : Matrix (Fin 2) (Fin 2) K)) = 0 := by
+      (heckeGen1 q + ri q • (1 : Matrix (Fin 2) (Fin 2) K)) = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [heckeGen1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
@@ -241,12 +245,19 @@ theorem heckeGen1_hecke (q : K) (hq : q ≠ 0) :
     `q · (∂_q σ₁) · σ₁⁻¹ = !![1, -2; 0, -1]` — the `q`-dependence cancels
     exactly. This is the Lean-checked half of the germ identification; the
     `∂_q` step itself is the by-hand seam recorded in the module docstring. -/
-theorem heckeGen1_logDeriv (q : K) (hq : q ≠ 0) :
+theorem heckeGen1_logDeriv (q : K) (hq : IsUnit q) :
     q • (dHeckeGen1 q * heckeGen1Inv q) = (germOne : Matrix (Fin 2) (Fin 2) K) := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [dHeckeGen1, heckeGen1Inv, germOne] <;>
-    field_simp <;> ring
+    first
+    | ring1
+    | linear_combination e
+    | linear_combination (-(2 + q * ri q)) * e
+    | linear_combination (-(1 + q * ri q)) * e
+    | linear_combination (2 + q * ri q) * e
+    | linear_combination (1 + q * ri q) * e
 
 /-- **The germ curvature is the pure root vector `-4E`.** -/
 theorem germCurvature_eq : (germCurvature : Matrix (Fin 2) (Fin 2) K) = !![0, -4; 0, 0] := by
@@ -267,21 +278,20 @@ theorem germCurvature_sq :
     The germ `q`-curvature is an eigenvector of conjugation by the Hecke
     generator, with eigenvalue the ratio of `σ₁`'s eigenvalues,
     `q / (-q⁻¹) = -q²`. -/
-theorem germCurvature_conj_heckeGen1 (q : K) (hq : q ≠ 0) :
+theorem germCurvature_conj_heckeGen1 (q : K) (_hq : IsUnit q) :
     heckeGen1 q * germCurvature * heckeGen1Inv q
       = (-q ^ 2) • (germCurvature : Matrix (Fin 2) (Fin 2) K) := by
   rw [germCurvature_eq]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [heckeGen1, heckeGen1Inv, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp
+    simp [heckeGen1, heckeGen1Inv, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 /-- `ρ(σ₁)` as a unit of the matrix ring — the transport unit of the deuteron
     channel. -/
-def heckeUnit1 (q : K) (hq : q ≠ 0) : (Matrix (Fin 2) (Fin 2) K)ˣ :=
+noncomputable def heckeUnit1 (q : K) (hq : IsUnit q) : (Matrix (Fin 2) (Fin 2) K)ˣ :=
   ⟨heckeGen1 q, heckeGen1Inv q, heckeGen1_mul_inv q hq, heckeGen1Inv_mul q hq⟩
 
-theorem isRootVector_germCurvature (q : K) (hq : q ≠ 0) :
+theorem isRootVector_germCurvature (q : K) (hq : IsUnit q) :
     IsRootVector (K := K) (heckeUnit1 q hq) germCurvature (-q ^ 2) :=
   germCurvature_conj_heckeGen1 q hq
 
@@ -296,7 +306,7 @@ theorem isRootVector_germCurvature (q : K) (hq : q ≠ 0) :
     The `0 … 897` spread reported by the trefoil discretization probe therefore
     does not measure a physical ambiguity; the admissible sub-orbit is a single
     point, and it is `0`. -/
-theorem deuteron_transversePairing_eq_zero {n : ℕ} (q : K) (hq : q ≠ 0)
+theorem deuteron_transversePairing_eq_zero {n : ℕ} (q : K) (hq : IsUnit q)
     (J : Fin n → Fin n → K) (k : Fin n → ℕ) :
     ∑ i : Fin n, ∑ j : Fin n,
         J i j • comm (transported (heckeUnit1 q hq) germCurvature (k i))
@@ -306,7 +316,7 @@ theorem deuteron_transversePairing_eq_zero {n : ℕ} (q : K) (hq : q ≠ 0)
 /-- The genus-one trefoil specialisation with the standard Seifert intersection
     form `J = V - Vᵀ = !![0, 1; -1, 0]` and the derived handle exponents
     `(1, 2)` (the partial products before bands 2 and 3 of `σ₁³`). -/
-theorem trefoil_transversePairing_eq_zero (q : K) (hq : q ≠ 0) :
+theorem trefoil_transversePairing_eq_zero (q : K) (hq : IsUnit q) :
     (1 : K) • comm (transported (heckeUnit1 q hq) germCurvature 1)
         (transported (heckeUnit1 q hq) germCurvature 2)
       + (-1 : K) • comm (transported (heckeUnit1 q hq) germCurvature 2)
@@ -314,5 +324,23 @@ theorem trefoil_transversePairing_eq_zero (q : K) (hq : q ≠ 0) :
   transversePairing_genusOne_eq_zero _ _ _ (isRootVector_germCurvature q hq) 1 1 2
 
 end Hecke
+
+/-! ## 3. Field forms
+
+Over a field the ring inverse is `q⁻¹` and "`q` is a unit" is `q ≠ 0`. -/
+
+section HeckeField
+
+variable {K : Type*} [Field K]
+
+/-- **THE DEUTERON RESULT, field form** (`q ≠ 0`). -/
+theorem deuteron_transversePairing_eq_zero_of_ne_zero {n : ℕ} (q : K) (hq : q ≠ 0)
+    (J : Fin n → Fin n → K) (k : Fin n → ℕ) :
+    ∑ i : Fin n, ∑ j : Fin n,
+        J i j • comm (transported (heckeUnit1 q hq.isUnit) germCurvature (k i))
+          (transported (heckeUnit1 q hq.isUnit) germCurvature (k j)) = 0 :=
+  deuteron_transversePairing_eq_zero q hq.isUnit J k
+
+end HeckeField
 
 end QOU.MassTheory.GermRootVectorGauge

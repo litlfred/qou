@@ -24,6 +24,13 @@ Run:  python3 -u computations/crossing_covariant_qed_probe.py
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
@@ -38,14 +45,15 @@ sys.path.insert(0, str(COMPUTE_DIR / "substrate"))
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 70
+_WORK_DPS = 70
 
 from _precision import fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
 
-MU_P_GAP_KEV = mp.mpf("0.2288")  # comparison point only (two-term arc, PR #8549/#8554)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    MU_P_GAP_KEV = mp.mpf("0.2288")  # comparison point only (two-term arc, PR #8549/#8554)
 
 
 # --------------------------------------------------------------------------------------------
@@ -172,6 +180,11 @@ def commutant_classification():
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(Q_50_DIGIT_STR)
     one, zero = mp.mpf(1), mp.mpf(0)
     G = gens(q0, one, zero)
@@ -253,7 +266,7 @@ def main() -> int:
 
     out = {
         "schema": "witness/v1-lite",
-        "producer": "computations/crossing_covariant_qed_probe.py",
+        "scriptFile": "computations/crossing_covariant_qed_probe.py",
         "lean": "QOU.BraidsAndKnots.CrossingCovariantQED",
         "q0Anchor": "proton",
         "q0": fmt(q0, 50),
@@ -280,7 +293,7 @@ def main() -> int:
         "diagnostic_even_term_kappa_needed_NOT_ADOPTED": fmt(kappa_needed, 30),
         "checks": checks,
     }
-    (COMPUTE_DIR / "crossing-covariant-qed.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(COMPUTE_DIR / "crossing-covariant-qed.witness.json", out, indent=2, ensure_ascii=True)
     return 0 if all(checks.values()) else 1
 
 

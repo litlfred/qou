@@ -1,0 +1,235 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T14:51:12.481865+00:00",
+  "commitSha": "df9a13b2bd8c8ff5bb2945ef801bcd60d423907b",
+  "assertions": [
+    {
+      "name": "n26_borromean_exhaustion_1456_words_and_sl2_cat_map_traces",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ConstituentStrandFibreGrowthAndFatComplex.n26_borromean_minimal_pure_zero_linking_exhaustion & n26_sl2_lepton_and_borromean_traces"
+    },
+    {
+      "name": "n26_conv_d_hecke_normalization_and_artin_invariance_at_q0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ConstituentStrandFibreGrowthAndFatComplex.sl2_artin_braid_relation"
+    },
+    {
+      "name": "n46_one_level_lt_two_pow_and_kesten_catalan_sandwich",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ConstituentStrandFibreGrowthAndFatComplex.n46_one_level_lt_two_pow_iff_rank_two & n46_kesten_catalan_iff_rank_two"
+    },
+    {
+      "name": "n46_quantum_dimension_clebsch_gordan_recurrence_at_q0",
+      "computed": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ConstituentStrandFibreGrowthAndFatComplex.FibreRanks"
+    },
+    {
+      "name": "n67_homothetic_refinement_and_geometric_defect_identities",
+      "computed": "1.903965958818638412761285162930467312049978061264487698381787442944339963816673759982e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "ConstituentStrandFibreGrowthAndFatComplex.cms_fatness_homothetic_scale_invariant & geometric_cell_diam4_sub_q2n_add_two_area2"
+    },
+    {
+      "name": "n67_bernoulli_geometric_collapse_below_kuhn_uniform_floor",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ConstituentStrandFibreGrowthAndFatComplex.kuhn_simplex_uniform_cms_fatness_over_ring & geometric_product_cell_not_uniformly_fat_commRing"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "ntable-roots-n26-n46-n67",
+  "scriptFile": "ntable_roots_n26_n46_n67_probe.py",
+  "scriptHash": "b55e89dfc35d",
+  "scriptCommitSha": "df9a13b2bd8c8ff5bb2945ef801bcd60d423907b",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_roots_n26_n46_n67_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_roots_n26_n46_n67_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of three Wave-4 N-table root reductions (ConstituentStrandFibreGrowthAndFatComplex.lean) evaluated at our local ambient patch benchmark q_0 (while q(x) > 1 varies locally): (1) N26 (qou-nr26) pure-braid constituent strand rule, chiral photon connector L = sigma_0 sigma_1^{-1} of S_3 coset order 3, zero-Matrix SL(2, Z) cat-map traces (L -> 3, 4_1 -> 7, L^3 -> 18, e -> 0, mu -> 6, tau -> 10), and exhaustive 1,456-word classification of freely reduced 3-strand words of length <= 6 proving that the 4 alternating Borromean cubes are the unique nontrivial pure zero-linking words; (2) N46 (qou-nr46) Bichon fibre Clebsch-Gordan rank equivalences connecting polynomial growth, the single-level inequality rank tau(V_k) < 2^k, and Kesten co-amenability n^{2k} <= poly(k) Cat_k via exact division-free Catalan bounds; (3) N67 (qou-nr67) homothetic scale invariance and uniform 1/((k!)^2 d^k) Cheeger-Mueller-Schrader fatness of Kuhn simplices contrasted with division-free geometric-product q^Z x q^Z fatness collapse.",
+  "auditOnly": "docs/audits/2026-12-16-ntable-roots-n26-n46-n67-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "output_dps": 85,
+    "local_patch_benchmark_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "n26_pure_braid_constituent_rule_and_borromean_exhaustion": {
+      "selected": "none",
+      "total_freely_reduced_b3_words_len_1_to_6": 1456,
+      "pure_zero_linking_words_len_1_to_5": 0,
+      "pure_zero_linking_words_len_6_total": 16,
+      "pure_zero_linking_words_len_6_trivial_artin_relators": 12,
+      "pure_zero_linking_words_len_6_nontrivial_borromean_cubes": 4,
+      "photon_connector_L_perm_cycle": [
+        1,
+        2,
+        0
+      ],
+      "figure_eight_L2_perm_cycle": [
+        2,
+        0,
+        1
+      ],
+      "borromean_L3_perm_identity": [
+        0,
+        1,
+        2
+      ],
+      "sl2_cat_map_traces": {
+        "L_arnold_cat": 3,
+        "figure_eight_L2": 7,
+        "borromean_L3": 18,
+        "electron_hopf_wE": 0,
+        "muon_wMu": 6,
+        "tau_whitehead_wTau": 10
+      },
+      "conv_d_normalized_markov_traces_at_local_benchmark_q0": {
+        "selected": "none",
+        "photon_connector_L": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+        "figure_eight_L2": "0.2801956422726949814331225775762076206173359663389827024058100113436662954165318697058",
+        "borromean_L3": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+        "electron_hopf_wE": "0.6911664783584445261477195309790462066142411186780995347696930553188189330789845369877",
+        "muon_wMu": "0.5269287350581881023844389296639742539236969410230459445824395213047780741625228756613",
+        "tau_whitehead_wTau": "0.6195656517461566453050802494279103269646647246040409957936755610050199784348327807154"
+      },
+      "hecke_norm_and_artin_residual_at_q0": "0.0",
+      "scope_conclusion": "Proves over [CommRing R] without Matrix that the chiral photon connector L = sigma_0 sigma_1^{-1} has exact coset order 3 in B_3 / P_3, maps to Arnold's hyperbolic cat map [[2,1],[1,1]] (tr = 3) with 4_1 = L^2 (tr = 7) and Borromean L^3 (tr = 18) while reproducing lepton traces (0, 6, 10) and tau != mu * 4_1, and certifies across all 1,456 freely reduced 3-strand words of length <= 6 that zero pure zero-linking words exist below length 6 and the 4 alternating Borromean cubes are the unique nontrivial ones at length 6."
+    },
+    "n46_bichon_fibre_polynomial_growth_and_kesten_catalan": {
+      "selected": "none",
+      "chebyshev_fibre_ranks_k_0_to_10": {
+        "selected": "none",
+        "n_eq_2_linear_k_plus_1": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "n_eq_3_fibonacci_even": [
+          1,
+          3,
+          8,
+          21,
+          55,
+          144,
+          377,
+          987,
+          2584,
+          6765,
+          17711
+        ],
+        "n_eq_4_exponential": [
+          1,
+          4,
+          15,
+          56,
+          209,
+          780,
+          2911,
+          10864,
+          40545,
+          151316,
+          564719
+        ]
+      },
+      "one_level_k2_values": {
+        "two_pow_2": 4,
+        "rank_V2_at_n2": 3,
+        "rank_V2_at_n3": 8,
+        "rank_V2_at_n4": 15
+      },
+      "catalan_numbers_k_0_to_10": [
+        1,
+        1,
+        2,
+        5,
+        14,
+        42,
+        132,
+        429,
+        1430,
+        4862,
+        16796
+      ],
+      "kesten_ratio_n_pow_2k_over_cat_k_at_k10": {
+        "selected": "none",
+        "n_eq_2_polynomial_3_mul_121_bound": "62.43010240533460347701833769945225053584186711121695641819480828768754465348892593475",
+        "n_eq_3_exponential_blowup": "207596.1181829006906406287211240771612288640152417242200523934270064301024053346034770"
+      },
+      "quantum_dim_V2_at_local_benchmark_q0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "quantum_dim_V10_at_local_benchmark_q0": "13.55464319999504887919772110031716254050547333621518855516326204278294419715576640268",
+      "quantum_dim_clebsch_gordan_max_residual": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+      "scope_conclusion": "Proves for any non-negative Clebsch-Gordan rank sequence (n >= 2) that (exists k, d_k < 2^k) <=> n = 2 <=> PolyBounded(d), with level k = 2 (d_2 = 3 < 4 at n = 2 vs d_2 >= 8 > 4 for n >= 3) providing a single-level certificate, and proves the division-free Catalan sandwich Cat_k <= 4^k <= 3(k+1)^2 Cat_k showing Kesten co-amenability n^{2k} <= C(k+1)^m Cat_k holds iff n = 2."
+    },
+    "n67_uniform_kuhn_fatness_vs_geometric_product_collapse": {
+      "selected": "none",
+      "kuhn_4d_uniform_cms_lower_bounds": {
+        "k_1_exact_fraction": "1/4",
+        "k_1_85dps": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "k_2_exact_fraction": "1/64",
+        "k_2_85dps": "0.01562500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "k_3_exact_fraction": "1/2304",
+        "k_3_85dps": "0.0004340277777777777777777777777777777777777777777777777777777777777777777777777777777778",
+        "k_4_exact_fraction": "1/147456",
+        "k_4_85dps": "0.000006781684027777777777777777777777777777777777777777777777777777777777777777777777777778"
+      },
+      "homothetic_scale_invariance_residual": "0.0",
+      "geometric_product_exact_identity_max_residual": "1.903965958818638412761285162930467312049978061264487698381787442944339963816673759982e-96",
+      "geometric_product_2d_cms_theta_sq_at_local_benchmark_q0": {
+        "n_0_cms_theta_sq": "0.01562500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "n_10_cms_theta_sq": "0.006137510076235309276520915817855073407532251546510413390846341898234490884716382966652",
+        "n_50_cms_theta_sq": "0.000001838207622280315806295425568972508578122668768096606722246996539260664794204841117560",
+        "n_100_cms_theta_sq": "0.00000000005407047715150916639192607931821584035193722916776335519935649988393177323877795978789",
+        "n_200_cms_theta_sq": "0.00000000000000000004677786415214528875055781607675387836377520167961834159313912451523506760961511377461"
+      },
+      "bernoulli_collapse_witness_M1000_n10000_holds": true,
+      "scope_conclusion": "Proves over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] that cleared Cheeger-Mueller-Schrader simplex fatness is invariant under arbitrary nonzero homothetic mesh refinement v -> a * v, that every d-dimensional Kuhn k-face satisfies theta^2 >= 1/((k!)^2 d^k) (1/147456 for d = k = 4), and hoists the q^Z x q^Z geometric-product non-uniformity proof out of R/Filter.Tendsto into pure ordered commutative rings via (a_n^2 + b^2)^2 - (q^{2n} + 2)(a_n b)^2 = (q - 1)^4 and constructive Bernoulli growth."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

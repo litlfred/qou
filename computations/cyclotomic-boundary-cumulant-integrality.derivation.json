@@ -1,0 +1,72 @@
+{
+  "target": "Cumulant integrality test on the Habiro tail D(n): which n it excludes from being c·X^j·∏Φ_m",
+  "target_value": "after stripping (q−1)^2, D(n) fails the test for n = 6 and 8..24 (not a cyclotomic product); n = 4, 5, 7 pass, which decides nothing",
+  "target_tolerance": 0.0,
+  "content_block": "conj:cyclotomic-boundary-at-keystone",
+  "description": "Chain for the necessary-condition test the producer runs. Cumulants of a polynomial read as a signed weight are additive under products, and for Φ_m (m ≥ 2) the even cumulants are (B_{2d}/2d)·J_{2d}(m) (Billey–Swanson, Cor. 43), so a product c·X^j·∏Φ_{m_k} has 12κ₂, 120κ₄, 252κ₆, 240κ₈ all integers. A non-integral value therefore excludes the form. The test is one-sided: passing (n = 4, 5, 7) decides nothing, and nothing is claimed beyond n ≤ 24. Exact integer/Fraction arithmetic. The Lean module CyclotomicBoundaryCertified proves non-cyclotomicity by a different route (prime-order witnesses); this chain does not lean on it.",
+  "steps": [
+    {
+      "name": "Quantum dimensions and their sum",
+      "operation": "dim_q λ = [n]_q!/∏_{cells}[hook]_q with balanced [k]_q, and S(n) = Σ_{λ⊢n} dim_q λ, as Laurent polynomials in q.",
+      "inputs": [
+        "Wedderburn",
+        "Schur"
+      ],
+      "output_name": "S_n",
+      "output_value": "S(n) = Σ_{λ⊢n} dim_q λ",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "macdonald1995",
+      "notes": "Definitions as in conj:cyclotomic-boundary-at-keystone and cyclotomic_boundary_certificates.py."
+    },
+    {
+      "name": "Habiro tail",
+      "operation": "D(n) = S(n) − S(n−1) − [n−1]_q·S(n−2), cleared to P_n = q^{m}·D(n) ∈ ℤ[q] and divided by (q−1) while P(1) = 0.",
+      "inputs": [
+        "S_n"
+      ],
+      "output_name": "tail",
+      "output_value": "P_n ∈ ℤ[q], P_n(1) ≠ 0 after stripping (q−1)^k",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "leitner2026"
+    },
+    {
+      "name": "Cyclotomic cumulants",
+      "operation": "For Φ_m, m ≥ 2: κ_{2d}(Φ_m) = (B_{2d}/2d)·J_{2d}(m), J the Jordan totient; cumulants add under products and a monomial shifts only κ₁.",
+      "inputs": [
+        "tail"
+      ],
+      "output_name": "cyclo_cumulants",
+      "output_value": "κ_{2d}(∏Φ_{m_k}) = (B_{2d}/2d)·Σ J_{2d}(m_k)",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "billeyswanson2023",
+      "notes": "Billey–Swanson, Cyclotomic Generating Functions, arXiv:2305.07620v3, Cor. 43."
+    },
+    {
+      "name": "Integrality as a necessary condition",
+      "operation": "With B₂ = 1/6, B₄ = −1/30, B₆ = 1/42, B₈ = −1/30: 12κ₂, 120κ₄, 252κ₆, 240κ₈ are integers for every c·X^j·∏Φ_{m_k}. A non-integral one excludes that form.",
+      "inputs": [
+        "cyclo_cumulants"
+      ],
+      "output_name": "test",
+      "output_value": "non-integral scaled cumulant ⇒ not c·X^j·∏Φ_m",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "billeyswanson2023"
+    },
+    {
+      "name": "Exact scan n = 4..24",
+      "operation": "Self-checks the test on known cyclotomic products, then computes the scaled cumulants of each stripped P_n in exact Fractions and records which are non-integral.",
+      "inputs": [
+        "test"
+      ],
+      "output_name": "scan",
+      "output_value": "excluded: n = 6, 8..24; inconclusive: n = 4, 5, 7; (q−1) multiplicity 2 throughout",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/cyclotomic_boundary_cumulant_integrality.py; tails from cyclotomic_boundary_certificates.py."
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     "rem:mn-classical-parity-blind"
   ],
   "scope": "A = 1 only (p, n) \u2014 demonstrates q-character distinguishes.",
-  "timestamp": "2026-11-21T15:06:06.726421+00:00",
+  "timestamp": "2026-12-23T11:31:31.650601+00:00",
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
     "engine": "sympy Matrix (exact in q)"
@@ -50,11 +50,11 @@
     }
   },
   "scriptFile": "hecke_character_symbolic.py",
-  "scriptHash": "3e7f67dc12c8",
-  "scriptCommitSha": "081957058c9bfd728a6d437ea177aaaa2d73e50f",
-  "commitSha": "99dd6362611955dd8b18510fa1416590f3dbe589",
+  "scriptHash": "e17b6decbd77",
+  "scriptCommitSha": "175ecdd70df9faf8f25e1ba6dd4346f0572a2860",
+  "commitSha": "175ecdd70df9faf8f25e1ba6dd4346f0572a2860",
   "engine": "python",
-  "computedAt": "2026-11-21T15:06:06.771556+00:00",
+  "computedAt": "2026-12-23T11:31:31.690643+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

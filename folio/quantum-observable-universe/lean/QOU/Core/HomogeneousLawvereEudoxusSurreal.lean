@@ -1464,7 +1464,9 @@ noncomputable instance : LinearOrder (ConwayLaurent R) where
     · right
       have hba : a - b = -(b - a) := by ring
       exact Or.inr (hba ▸ hneg)
-  toDecidableLE := Classical.decRel _
+  toDecidableLE a b :=
+    decidable_of_iff (¬ (b - a).toLaurent.support.Nonempty ∨ 0 < leadCoeff (b - a))
+      (by rw [le_def, Pos, support_nonempty_iff, not_ne_iff, sub_eq_zero, eq_comm])
 
 instance : IsOrderedAddMonoid (ConwayLaurent R) where
   add_le_add_left a b hab c := by

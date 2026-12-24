@@ -25,7 +25,7 @@
     "spinor-curvature",
     "q-deformation"
   ],
-  "leanRef": "qou:QOU.PodlesSpinorCurvature.podles_spinor_curvature_trace",
+  "leanRef": "qou:QOU.PodlesSpinorCurvature.podles_spinor_curvature",
   "text": "podles-spinor-curvature-trace.md",
   "leanSource": "podles-spinor-curvature-trace.lean",
   "provenance": "authored"

@@ -86,15 +86,17 @@ from toffoli_nf_coordinates_and_lp_feasibility import (      # noqa: E402
     toffoli_element, decode, NF, q as qsym,
 )
 
-mp.mp.dps = 60
-
-
 def p76(qv):
     return -(qv - 1) * (qv + 1) * (qv**6 + qv**4 + 2 * qv**2 + 1) \
         / (2 * qv * (qv**2 + 1) ** 2)
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     from pyhecke.gram import gram_matrix_mp
 
     T7 = toffoli_element(decode(7))

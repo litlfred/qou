@@ -1,0 +1,14 @@
+{
+ "source": "NIST Chemistry WebBook SRD 69, GeH, Constants of diatomic molecules (Huber-Herzberg); PDF uploaded by the owner to litlfred/qou-private 197f99cbf",
+ "units": {
+  "omega_e": "cm-1",
+  "omega_e_x_e": "cm-1",
+  "r_e": "angstrom"
+ },
+ "X_state": {
+  "omega_e": "1833.77",
+  "omega_e_x_e": "37",
+  "r_e": "1.5880"
+ },
+ "note": "hand-transcribed 2026-12-14 from pdftotext of the ground-state X row; recheck against PDF. X 2Pi_r; omega_e in brackets, omega_e_x_e in parentheses on the sheet (uncertain)"
+}

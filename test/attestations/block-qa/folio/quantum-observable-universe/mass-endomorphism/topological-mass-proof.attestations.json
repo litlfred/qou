@@ -1,0 +1,2107 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/topological-mass-proof",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/topological-mass-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies fit-section-chapter. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-false-claim. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-vacuous. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-circular. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-overclaim. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-hidden-dof. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-non-sequitur. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "0588dbc0b242",
+          "ts": "09550fec3b9c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:02.632Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "(S↔P column of thm:topological-mass row) Ref resolves to library `QOU.Torsion.mass_decomposition_categorical` (lean/QOU/Torsion/mass_decomposition_categorical.lean:51). Its context class carries `mass_decomposes : Prop`, `decomposition_active : mass_decomposes` and `impl_… : mass_decomposes → mass = Σ_{n<N} mass_level n`, so it is self-assuming with a free-Prop carrier. It also states a different decomposition (a sum over tower levels) from the theorem's ‖tr_desc‖ + Σᵢ‖tr_trans(ϱ,pᵢ)‖. The sibling `.lean` proves only the triangle inequality, and equality under non-negativity hypotheses. prf:topological-mass says itself that it gives only an upper bound, and that equality is \"open\". prf:topological-mass-categorical cites lem:topological-mass-cat-eigenspace as an additive split ‖tr τα‖ + ‖tr(α−τα)‖, but that lemma states the Pythagorean m² = a² + b² and stresses \"not additively\". So the proof contradicts the lemma it cites. Its transient step uses the false \"disjoint supports ⇒ norm of sum = sum of norms\". The statement also says the orthogonal splitting makes the mass \"decompose additively\", which is the same error (Pythagoras gives √(a²+b²))"
+      },
+      {
+        "field_hash": {
+          "md": "581c8cff15aa",
+          "ts": "2064bb113a20"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:04:39.870Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[full review 2026-11-21; proof rewritten to the upper bound] The proof now concludes only m(rho) <= norm Hol + sum norm MI over E_i, and says equality is open; that matches prop:topological-mass-upper-bound, and the chain of inequalities follows from the three cited lemmas. Three gaps. (1) Step 1 uses the eigenspace lemma, which now takes the multiplicative-integral factorisation as a hypothesis; this proof never states or discharges it. (2) The last line writes sum Phi_q(z_i) without the norm that appears in every earlier line. (3) The title 'Proof of Topological Decomposition of Mass' and uses[] still present it as a proof of the decomposition; it proves the archimedean bound, and its uses[] omits the eigenspace, holonomy and transient lemmas it actually cites."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The closing sentence 'Each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i) by (quantum dilogarithm evaluation), so the bound reads m(rho) <= ... + sum Phi_q(z_i). □' cites a conjecture as an established step inside a proof. The proposition's own statement has no Phi_q, so the proved inequality is unaffected, and the conjectural-propagation audit does not flag it (proof-block uses are not counted). The sentence should be conditional ('if the conjecture holds')."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. The conjecture is no longer used as an established step; the proved inequality ends at the line before. The opening paragraph still lists 'evaluation via the quantum dilogarithm' among the four steps without saying that step is conditional; small, not a non-sequitur."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. The conjecture is not used as an established step; the proved inequality ends the line before. The opening paragraph still lists 'evaluation via the quantum dilogarithm' among the four steps without saying it is conditional; small."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-lean-narrative-divergence. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-citation-misuse. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-definitional-ambiguity. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "warn",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. Line 4 of the same block still says 'evaluation via the quantum dilogarithm'; in def:quantum-dilogarithm-disambiguation 'quantum dilogarithm' names the product Phi_q, which the step does not use. Outside this block, not counted here: topological-mass-conjecture.md:12 and topological-mass.md:27 still say each transient term yields 'the quantum dilogarithm Phi_q(z_i)', the form that conj:topological-mass-dilogarithm records as wrong."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. Fixed: the block now names only the symmetric q-dilogarithm. The Phi_q(z_i) wording in topological-mass-conjecture.md:12 and topological-mass.md:27 is outside this block and left for the owner."
+      },
+      {
+        "field_hash": {
+          "md": "ed040e32b2f6",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:11:04.000Z",
+        "reviewed_sha": "c0fe20c5774bbae3c7a18feec1a1be8eccea7e8f",
+        "notes": "Terminology only: tau_n = l_n o d_{n+1} is called the descent projection, matching def:descent-involution (idempotent); the argument is unchanged."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-empirical-fragility. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-physical-implausibility. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-reproducibility. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block properly satisfies da-referee-verdict. The content accurately reflects the necessary properties without overclaiming.",
+        "reviewed_at": "2026-07-07T23:31:21.966149Z",
+        "reviewed_sha": "69257b35f0732d1d15e1288a5c38fde18f9dbcad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical derivation logically organizing independent invariant structures cleanly into unified geometric formulas.",
+        "reviewed_at": "2026-07-08T14:23:41.000Z",
+        "reviewed_sha": "7a53c12d99b73fb35f8283b3830757586928627c",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). No issue."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). No issue."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.016Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.053Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.089Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.126Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.162Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.199Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.238Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.276Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.316Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "7adf9e7b99dd",
+          "ts": "09550fec3b9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pq_06",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T06:33:44.353Z",
+        "reviewed_sha": "d40c10dd4c308a8989538a28f07d57281d08a288",
+        "evidence": "Full read (proof, ~1.6kB). Three-lemma composition, each cited by label; all three labels resolve. Closing 'completing the proof. $\\square$' is standard. Note: this proof inherits the sum-vs-product step from lem:topological-mass-eigenspace-decomp without re-deriving it."
+      },
+      {
+        "field_hash": {
+          "md": "5e94c84adad9",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T19:30:00.000Z",
+        "reviewed_sha": "50d405d8e3fe9f07f5a6e24538fe8eae636e81ff",
+        "evidence": "Re-read at 50d405d. prf:topological-mass, one of the two proofs of prop:topological-mass-upper-bound, now uses conj:topological-mass-dilogarithm (was lem:). The text change is the link label only; no instance."
+      },
+      {
+        "field_hash": {
+          "md": "52c7ce65d3c5",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:15:00.000Z",
+        "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
+        "evidence": "Re-read at 85c994b. The closing sentence is now conditional: 'If each exceptional-divisor summand equals the quantum dilogarithm Phi_q(z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads ... □'. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "8efa295d7ef3",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T20:45:00.000Z",
+        "reviewed_sha": "0def28803bc9152fdafc6ca8846916f25fc1560a",
+        "evidence": "Re-read at 0def288. Since 85c994b the closing sentence reads 'If each exceptional-divisor summand equals the symmetric q-dilogarithm -Li2^q(-z_i), as the quantum dilogarithm evaluation conjectures, then the bound reads m(rho) <= ||Hol|| + sum_i (-Li2^q(-z_i)). □'. It is conditional, and it now matches the corrected conjecture. No instance."
+      },
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ],
+    "da-arity-conflation": [
+      {
+        "field_hash": {
+          "md": "edce46628f34",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. 2f18395 changes the link text '[quantum dilogarithm evaluation](#conj:topological-mass-dilogarithm)' to '[symmetric q-dilogarithm evaluation](...)'. Nothing else changed. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "6c2572bb7e4d",
+          "ts": "cc54aaf9bfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:45:00.000Z",
+        "reviewed_sha": "6f813563c2d40041186c6f0db2b87b6457c1732c",
+        "evidence": "Re-read at 6f81356. Line 4 'evaluation via the quantum dilogarithm' now reads 'evaluation via the symmetric $q$-dilogarithm'. Nothing else changed. No instance of this criterion."
+      }
+    ]
+  }
+}

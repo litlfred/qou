@@ -14,11 +14,9 @@ namespace QOU.Archimedean.BalancedKernelConfluence
 open MeasureTheory Filter Topology
 open QOU.MathlibExt.FrechetShohat
 
-/-- **The determinacy pin (Attack A forcing, type-carried).** Any
-probability measure on `ℝ` supported on `[0,∞)` whose moments are the
-keystone-forced factorials IS the unit Schwinger measure — conditional
-only on the classical Carleman theorem. -/
-theorem eq_schwingerMeasure_of_factorial_moments [CarlemanDeterminacyStieltjes]
+/-- **The determinacy pin.** Any probability measure on `ℝ` supported on `[0,∞)` whose moments are the
+factorials is the unit Schwinger measure. -/
+theorem eq_schwingerMeasure_of_factorial_moments
     (μ : Measure ℝ) (hprob : IsProbabilityMeasure μ)
     (hm : HasStieltjesMoments μ fun k => (k.factorial : ℝ)) :
     μ = schwingerMeasure :=

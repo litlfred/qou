@@ -2,7 +2,8 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:mi-sw-abelianisation",
-  title: "Proof sketch (not a proof; the claim is a conjecture): Abelianisation of the MI integral on exceptional divisors",
+  sketch: true,
+  title: "Abelianisation of the MI integral on exceptional divisors (not a proof; the claim is a conjecture)",
   uses: [
     "conj:mi-sw-abelianisation",
     "lem:mi-sw-abelianisation-cartan",

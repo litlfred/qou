@@ -59,13 +59,13 @@ from _precision import set_compute_dps  # noqa: E402
 
 def _as_dim(x) -> int:
     """A Specht dimension as an int, refusing anything that is not whole."""
-    v = float(x)
-    if abs(v - round(v)) > 1e-9:
+    v = mp.mpf(x)
+    if abs(v - mp.nint(v)) > mp.mpf(10) ** (-(mp.mp.dps - 10)):
         raise ValueError(
             f"dim_S_lambda is not a whole number: {v!r}. That is a finding "
             "about the character routine, not a formatting problem -- do not "
             "round it away.")
-    return int(round(v))
+    return int(mp.nint(v))
 
 
 # Upstream hash records captured before the WitnessBuilder exists;
@@ -74,12 +74,24 @@ def _as_dim(x) -> int:
 _UPSTREAM_RECORDS: list = []
 
 set_compute_dps()
-Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-q0_mpf = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
-q0_f64 = float(q0_mpf)
+# Exact-arithmetic port (issue #14781): q0 is the proton pin (owner ruling
+# 2026-11-28) read through q_parameter, and the characters come from the
+# MPFR Hoefsmit kernel at the compute precision, not the float64 one.
+# QOU_Q0_ANCHOR=muon switches the pin.
+from q_parameter import q_str  # noqa: E402
+DPS = mp.mp.dps
+Q0_STR = q_str(DPS)
+q0_mpf = mp.mpf(Q0_STR)
 h = q0_mpf - 1 / q0_mpf
-h_f64 = float(h)
-h_sq_f64 = float(h * h)
+h_sq = h * h
+
+
+def _chi(shape, word) -> mp.mpf:
+    return mp.mpf(pn.chi_lambda_braid_mpfr(shape, word, Q0_STR, DPS))
+
+
+def _s(x, n=10) -> str:
+    return mp.nstr(x, n)
 
 # Borromean braid word in B_3: (σ_1 σ_2^-1)^3 = 6 letters
 # Format for chi_lambda_braid: list of (sign, gen_1based)
@@ -104,7 +116,7 @@ PARTITIONS_3 = [
 def main() -> int:
     print("=" * 100)
     print("FIRST MULTI-BLOCK χ_λ(β_𝓑₃) MEASUREMENT (pyhecke-native tier-3)")
-    print(f"  q_0 = {q0_f64:.10f}    h = {h_f64:.10f}    h² = {h_sq_f64:.10f}")
+    print(f"  q_0 = {_s(q0_mpf, 12)}    h = {_s(h, 12)}    h² = {_s(h_sq, 12)}")
     print(f"  β_𝓑₃ = (σ_1 σ_2⁻¹)³ in B_3 (6 letters)")
     print("=" * 100)
     print(f"  {'partition λ':>14}  {'dim S_λ':>9}  {'χ_λ(β_𝓑₃) at q_0':>22}  "
@@ -113,22 +125,22 @@ def main() -> int:
 
     results = []
     for shape in PARTITIONS_3:
-        chi = pn.chi_lambda_braid(shape, BORROMEAN_WORD, q0_f64)
-        dim = pn.chi_lambda_braid(shape, [], q0_f64)  # χ_λ(id) = dim
-        chi_over_h = chi / h_f64 if abs(h_f64) > 0 else 0
-        chi_over_h2 = chi / h_sq_f64 if abs(h_sq_f64) > 0 else 0
+        chi = _chi(shape, BORROMEAN_WORD)
+        dim = _chi(shape, [])  # χ_λ(id) = dim
+        chi_over_h = chi / h
+        chi_over_h2 = chi / h_sq
         # Classify magnitude
-        if abs(chi) < 1e-12:
+        if abs(chi) < mp.mpf(10) ** (-(DPS - 10)):
             interp = "ZERO (vanishes structurally)"
-        elif abs(chi) < h_sq_f64 * 10:
-            interp = f"h²-scale (≈ {chi/h_sq_f64:+.2f} h²)"
-        elif abs(chi) < abs(h_f64) * 10:
-            interp = f"h-scale (≈ {chi/h_f64:+.2f} h)"
+        elif abs(chi) < h_sq * 10:
+            interp = f"h²-scale (≈ {_s(chi / h_sq, 3)} h²)"
+        elif abs(chi) < abs(h) * 10:
+            interp = f"h-scale (≈ {_s(chi / h, 3)} h)"
         else:
-            interp = f"O(1) (≈ {chi:+.3f})"
+            interp = f"O(1) (≈ {_s(chi, 4)})"
         partition_str = f"({','.join(map(str, shape))})"
-        print(f"  {partition_str:>14}  {dim:>9.4f}  {chi:>22.10f}  "
-              f"{chi_over_h:>14.4f}  {chi_over_h2:>14.4f}  {interp:<30}")
+        print(f"  {partition_str:>14}  {_as_dim(dim):>9d}  {_s(chi, 12):>22}  "
+              f"{_s(chi_over_h, 6):>14}  {_s(chi_over_h2, 6):>14}  {interp:<30}")
         results.append({
             "partition": shape,
             # A Specht dimension is a COUNT of standard Young tableaux, so it
@@ -143,9 +155,9 @@ def main() -> int:
             # it away: a fractional dimension would be a real finding here, and
             # silently truncating it is how it would stay hidden.
             "dim_S_lambda": _as_dim(dim),
-            "chi_lambda_borromean": float(chi),
-            "chi_over_h": float(chi_over_h),
-            "chi_over_h_sq": float(chi_over_h2),
+            "chi_lambda_borromean": mp.nstr(chi, DPS - 10),
+            "chi_over_h": mp.nstr(chi_over_h, DPS - 10),
+            "chi_over_h_sq": mp.nstr(chi_over_h2, DPS - 10),
             "magnitude_class": interp,
         })
 
@@ -154,11 +166,11 @@ def main() -> int:
 
     # KEY ANALYSIS: which partitions contribute to single-block projection?
     print("STRUCTURAL ANALYSIS — multi-block vs single-block:")
-    chi_total_abs = sum(abs(r["chi_lambda_borromean"]) for r in results)
-    print(f"  Σ_λ |χ_λ(β_𝓑₃)|  =  {chi_total_abs:.10f}")
+    chi_total_abs = mp.fsum(abs(mp.mpf(r["chi_lambda_borromean"])) for r in results)
+    print(f"  Σ_λ |χ_λ(β_𝓑₃)|  =  {_s(chi_total_abs, 12)}")
     for r in results:
-        frac = abs(r["chi_lambda_borromean"]) / chi_total_abs * 100 if chi_total_abs > 0 else 0
-        print(f"    λ = {tuple(r['partition'])}: |χ| / total = {frac:.2f}%")
+        frac = abs(mp.mpf(r["chi_lambda_borromean"])) / chi_total_abs * 100 if chi_total_abs > 0 else 0
+        print(f"    λ = {tuple(r['partition'])}: |χ| / total = {_s(frac, 4)}%")
     print()
     print("INTERPRETATION:")
     print("  Production mass formula uses ν_SDP · Vol(𝓑₃) — projects to ONE")
@@ -173,34 +185,35 @@ def main() -> int:
     print("  Σ_λ y_λ · χ_λ(β_⁴He) gives the canonical B(4He).")
 
     # Witness emit
-    w = WitnessBuilder("chi-lambda-multi-block-first-measurement", engine="python+pyhecke-native")
+    w = WitnessBuilder("chi-lambda-multi-block-first-measurement", engine="python+pyhecke-native-mpfr")
     w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_description(
         "FIRST concrete multi-block χ_λ measurement using just-wired "
-        "pyhecke_native.chi_lambda_braid (tier-3 Phase B Python wrapper). "
+        "pyhecke_native.chi_lambda_braid_mpfr (MPFR Hoefsmit kernel). "
         "Evaluates χ_λ(β_𝓑₃) for all 3 partitions of H_3(q) at q_0 on "
         "the standard positive Borromean braid (σ_1 σ_2⁻¹)³. Establishes "
         "the multi-block distribution structure that production's single-"
         "block ν_SDP projection discards. Foundation for §10.1-§10.2 of "
         "the vol-density-derivation-bug-squash audit (PR #1228)."
     )
-    w.add_parameter("q_0_f64", q0_f64)
-    w.add_parameter("h_f64", h_f64)
-    w.add_parameter("h_sq_f64", h_sq_f64)
+    w.add_parameter("q0", Q0_STR)
+    w.add_parameter("h", mp.nstr(h, DPS - 10))
+    w.add_parameter("h_sq", mp.nstr(h_sq, DPS - 10))
+    w.add_parameter("dps", DPS)
     w.add_parameter(
         "borromean_word",
         "(σ_1 σ_2^-1)^3 = [(1,1),(2,-1),(1,1),(2,-1),(1,1),(2,-1)]",
     )
     w.add_parameter("partitions_of_3_count", len(PARTITIONS_3))
     w.add_data("per_partition_chi_lambda", results)
-    w.add_data("sum_abs_chi", float(chi_total_abs))
+    w.add_data("sum_abs_chi", mp.nstr(chi_total_abs, DPS - 10))
     w.add_assertion(
         "all_partitions_returned_non_null",
         computed=len(results),
         expected=len(PARTITIONS_3),
         tolerance=0,
         unit="partitions",
-        source="pyhecke_native.chi_lambda_braid invocations",
+        source="pyhecke_native.chi_lambda_braid_mpfr invocations",
     )
     out = w.save()
     print(f"\nWitness emitted: {out.name}")

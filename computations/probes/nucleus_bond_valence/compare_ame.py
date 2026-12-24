@@ -11,6 +11,13 @@ model; the ratio is therefore the strong count against the whole measured bindin
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -26,10 +33,14 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools" / "qou-substrate" / "python"))
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
-mp.mp.dps = 40
 
 
 def main():
+    with mp.workdps(max(40, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main():
     w = json.loads((HERE / "nucleus-bond-valence.witness.json").read_text())
     b = {"alpha": mp.mpf(w["bond"]["b_alpha_MeV"]), "E0": mp.mpf(w["bond"]["b_E0_MeV"])}
     ame = json.loads((ROOT / "computations/data/ame2020.json").read_text(), parse_float=str)["entries"]
@@ -72,12 +83,12 @@ def main():
     for k, v in stats.items():
         print(k, v)
 
-    out = {"producer": "computations/probes/nucleus_bond_valence/compare_ame.py",
+    out = {"scriptFile": "computations/probes/nucleus_bond_valence/compare_ame.py",
            "comparison_only": True, "q0Anchor": "proton", "reads_AME": True,
            "preregistration": "computations/probes/nucleus_bond_valence/PREREGISTRATION.md",
            "ame_source": "computations/data/ame2020.json (experimental entries, A >= 2)",
            "named": light, "stats": stats}
-    (HERE / "nucleus-bond-valence-ame-comparison.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "nucleus-bond-valence-ame-comparison.witness.json", out, indent=1, ensure_ascii=True)
     return 0
 
 

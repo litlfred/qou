@@ -12,8 +12,7 @@ export default definition({
   ],
   examples: ["rem:holonomy-trefoil"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/braid-twist-flip-0.svg", blockIndex: 0, hash: "336b117e82c3" },
-    { mime: "image/svg+xml", url: "rendered/braid-twist-flip-1.svg", blockIndex: 1, hash: "beaff1e729c8" },
+    { mime: "image/svg+xml", url: "rendered/braid-twist-flip-0.svg", blockIndex: 0, hash: "421a039abcf6" },
   ],
 
 });

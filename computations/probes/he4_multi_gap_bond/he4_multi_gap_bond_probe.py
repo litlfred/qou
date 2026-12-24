@@ -10,6 +10,13 @@ term tr(P Q^ sigma_2 sigma_1 sigma_3 sigma_2) appears (towerTr_twoGap).
 Exact Fractions, Markov trace at z_D, proton pin and q = 1.  No float; mpmath for
 printing only.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import datetime
 import itertools
 import json
@@ -242,7 +249,7 @@ def main():
             "strong_pattern_words": [r["verts"] for r in rows if r["pattern"]],
             "weak_pattern_words": [r["verts"] for r in rows if r["pattern_weak"]],
         }
-        print(f"\n  [{chir}] {json.dumps(summary[chir])}")
+        print(f"\n  [{chir}] {json.dumps(summary[chir], default=_mpf_strict_json_default)}")
         for r in fails:
             m = r["mu"]
             print(f"   {str(r['verts']):10s} ngap={r['n_gap']} rank={r['bilinear_rank']} "
@@ -290,7 +297,7 @@ def main():
         "assertions": [{"name": n, "passed": bool(p)} for n, p in checks],
         "allPassed": all(p for _, p in checks),
     }
-    (_HERE / "he4-multi-gap-bond.witness.json").write_text(json.dumps(w, indent=1) + "\n")
+    atomic_write_json(_HERE / "he4-multi-gap-bond.witness.json", w, indent=1, ensure_ascii=True)
     return 0 if w["allPassed"] else 1
 
 

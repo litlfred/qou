@@ -19,18 +19,18 @@
     "cancellation": {
       "coherent_opp": "(y1-y2)·s",
       "observe_last_opp": "(y1+y2)·s",
-      "q0": "27749464889/25000000000",
-      "eta0": 0.10434073185903867,
-      "coherent_at_equal_weight": 0.0,
-      "observe_last_at_equal_weight": 0.20906032200042224
+      "q0": "693736614219613004744793184756730549921561951171/625000000000000000000000000000000000000000000000",
+      "eta0": "0.104340720319519512315906279973",
+      "coherent_at_equal_weight": 0,
+      "observe_last_at_equal_weight": "0.209060298795639315430846213130"
     },
     "phi2_reconciliation": {
       "Phi1": "sqrt(2) (bar-EVEN, cross-anchor swing 0)",
-      "c2": -1.0,
-      "c3_proton": -2.069342577115168,
-      "c3_muon": -2.020200235021255,
-      "Phi2_swing": 0.02374780407912021,
-      "c3_swing": 0.02374780407912021,
+      "c2": -1,
+      "c3_proton": "-2.06934257711516779401653352251",
+      "c3_muon": "-2.02020023502125508164626256443",
+      "Phi2_swing": "0.0237478040791202114050649270621",
+      "c3_swing": "0.0237478040791202114050649270621",
       "finding": "Φ₂ carries the bar-ODD part (its cross-anchor swing EQUALS the c_3 swing); Φ₁=√2 is bar-EVEN ⇒ c_2=-1. Unifies the merged cos(Φ(u)) reframe (#1887, trig avatar) with this sinh/cosh hyperbolic avatar (cheat sheet §4: cos_q↔cosh)."
     }
   },
@@ -57,11 +57,11 @@
   "allPassed": true,
   "verdict": "MECHANISM-INGREDIENTS-PROVEN. The exp(kη)=cosh±sinh grading, h=2sinhη (bar-odd), [2]_q=2coshη (bar-even), χ^(2,1)(σ_1)=h (pure sinh, growth channel), torus pure-cosh, and the coherent-vs-observe-last gap are all exact. OPEN (heavy per-λ probe): whether the ACTUAL c_3 cancellation occurs depends on the real Wenzl weights y_λ and the proton↔neutron character difference — and the cancellation is a rotation((1-dim))-vs-growth((2,1)) effect, NOT a 1-dim transpose-pair effect (both 1-dim reps are rotation channels).",
   "scriptFile": "qbeta_coherent_collapse_sinh_cosh.py",
-  "scriptHash": "8be40c4ed96c",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "scriptHash": "5e291a91b6d4",
+  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "engine": "sympy",
-  "computedAt": "2026-12-06T04:48:18.231435+00:00",
+  "computedAt": "2026-12-23T06:26:49.142736+00:00",
   "durationMs": 0,
   "engineVersion": "sympy 1.14.0",
   "q0Anchor": "proton",

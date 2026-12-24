@@ -13,7 +13,6 @@ Run:  PYTHONPATH=tools/qou-substrate/python python3 computations/probes/nucleon_
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 70
 q = sp.symbols("q", positive=True)
 qi = 1 / q
 R = sp.Rational
@@ -71,28 +70,27 @@ for lab, X in [("E(Q_pair p)", E(QpairP)), ("E(Q_pair n)", E(QpairN)),
     a, b = coords(sp.simplify(X))
     print(f"{lab:14s} a = {a}    b = {b}")
 
-q0 = mp.mpf(__import__("qou_substrate.constants", fromlist=["q_at"]).q_at())
+with mp.workdps(70):
+    q0 = mp.mpf(__import__("qou_substrate.constants", fromlist=["q_at"]).q_at())
 
+    def ev(expr):
+        return mp.mpf(sp.N(sp.together(expr).subs(q, sp.Rational(str(q0))), 80))
 
-def ev(expr):
-    return mp.mpf(sp.N(sp.together(expr).subs(q, sp.Rational(str(q0))), 80))
-
-
-rows = {
-    "(1/3) tr(V3)": V3p.trace() / 3,
-    "tr N = q^-3+q^-1+q": N.trace(),
-    "(1/3) tr((Q12+Q23)_p V3)  [#8518 conn p]": (Qadjp * V3p).trace() / 3,
-    "(1/3) tr(Q13_p V3)  [dropped pair]": (Q["13p"] * V3p).trace() / 3,
-    "(1/3) tr(E(Q_pair)_p V3)": (E(QpairP) * V3p).trace() / 3,
-    "(1/3) tr(E(Q_pair)_n V3)": (E(QpairN) * V3n).trace() / 3,
-    "(1/3) [tr(E(Q_pair)_n V3) - tr(E(Q_pair)_p V3)]": ((E(QpairN) * V3n).trace() - (E(QpairP) * V3p).trace()) / 3,
-    "(1/3) tr(E(Q12+Q23)_p V3)  [comparison]": (E(Qadjp) * V3p).trace() / 3,
-    "(1/3) tr(E(Q12+Q23)_n V3)  [comparison]": (E(Qadjn) * V3n).trace() / 3,
-    "(1/3) [tr(E(Qadj)_n V3) - tr(E(Qadj)_p V3)]  [comparison]": ((E(Qadjn) * V3n).trace() - (E(Qadjp) * V3p).trace()) / 3,
-    "(1/3) [tr(E(Qadj)_n V3) + (2/9) tr(V3) - tr(E(Qadj)_p V3)]  [#8518-style conn diff, comparison]":
-        ((E(Qadjn) * V3n).trace() + R(2, 9) * V3n.trace() - (E(Qadjp) * V3p).trace()) / 3,
-    "#8518 conn diff (n-p), recomputed": ((Qadjn * V3n).trace() + R(2, 9) * V3n.trace() - (Qadjp * V3p).trace()) / 3,
-}
-print(f"\n-- values at proton q0 = {mp.nstr(q0, 25)} (70 dps) --")
-for k, v in rows.items():
-    print(f"{mp.nstr(ev(sp.simplify(v)), 20):>28s}   {sp.factor(sp.simplify(v))}   {k}")
+    rows = {
+        "(1/3) tr(V3)": V3p.trace() / 3,
+        "tr N = q^-3+q^-1+q": N.trace(),
+        "(1/3) tr((Q12+Q23)_p V3)  [#8518 conn p]": (Qadjp * V3p).trace() / 3,
+        "(1/3) tr(Q13_p V3)  [dropped pair]": (Q["13p"] * V3p).trace() / 3,
+        "(1/3) tr(E(Q_pair)_p V3)": (E(QpairP) * V3p).trace() / 3,
+        "(1/3) tr(E(Q_pair)_n V3)": (E(QpairN) * V3n).trace() / 3,
+        "(1/3) [tr(E(Q_pair)_n V3) - tr(E(Q_pair)_p V3)]": ((E(QpairN) * V3n).trace() - (E(QpairP) * V3p).trace()) / 3,
+        "(1/3) tr(E(Q12+Q23)_p V3)  [comparison]": (E(Qadjp) * V3p).trace() / 3,
+        "(1/3) tr(E(Q12+Q23)_n V3)  [comparison]": (E(Qadjn) * V3n).trace() / 3,
+        "(1/3) [tr(E(Qadj)_n V3) - tr(E(Qadj)_p V3)]  [comparison]": ((E(Qadjn) * V3n).trace() - (E(Qadjp) * V3p).trace()) / 3,
+        "(1/3) [tr(E(Qadj)_n V3) + (2/9) tr(V3) - tr(E(Qadj)_p V3)]  [#8518-style conn diff, comparison]":
+            ((E(Qadjn) * V3n).trace() + R(2, 9) * V3n.trace() - (E(Qadjp) * V3p).trace()) / 3,
+        "#8518 conn diff (n-p), recomputed": ((Qadjn * V3n).trace() + R(2, 9) * V3n.trace() - (Qadjp * V3p).trace()) / 3,
+    }
+    print(f"\n-- values at proton q0 = {mp.nstr(q0, 25)} (70 dps) --")
+    for k, v in rows.items():
+        print(f"{mp.nstr(ev(sp.simplify(v)), 20):>28s}   {sp.factor(sp.simplify(v))}   {k}")

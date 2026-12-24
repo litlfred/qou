@@ -55,9 +55,9 @@ warnings.filterwarnings("ignore")
 import json  # noqa: E402
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps, COMPUTE_DPS  # noqa: E402
-set_compute_dps()
-DPS = COMPUTE_DPS
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+DPS = 85
 
 from codata_constants import (  # noqa: E402
     M_E_MEV, AME_B_DEUTERON_MEV_VALIDATION,
@@ -214,6 +214,7 @@ def main() -> int:
               "docs/audits/2026-07-04-deuteron-dressing-is-proton-net.md")
           .add_parameter("compute_dps", DPS)
           .add_parameter("beta_D_word_length", Lword)
+          .add_data("weight_family", "markov_y_lambda_convention_D")
           .add_data("terms", rows)
           .add_data("bar_conjugate_check", barconj)
           .add_data("bar_conjugate_max_rel_resid", barconj_max)

@@ -56,6 +56,13 @@ It gives ZERO symmetry term, not the SEMF one. Reported, not skipped past.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 import time
@@ -67,14 +74,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 40
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-TWO_Q = Q0 + 1/Q0
-B_PP = Q0**2/TWO_Q
-B_NN = Q0**-2/TWO_Q
-TOL = mp.mpf(10)**(-30)
-KS = (mp.mpf(0), mp.mpf("0.5"), mp.mpf(1), mp.mpf("1.5"),
-      mp.mpf(2), mp.mpf(3), mp.mpf(4), mp.mpf(6))
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    TWO_Q = Q0 + 1/Q0
+    B_PP = Q0**2/TWO_Q
+    B_NN = Q0**-2/TWO_Q
+    TOL = mp.mpf(10)**(-30)
+    KS = (mp.mpf(0), mp.mpf("0.5"), mp.mpf(1), mp.mpf("1.5"),
+          mp.mpf(2), mp.mpf(3), mp.mpf(4), mp.mpf(6))
 
 
 def _head_sha() -> str:
@@ -103,6 +110,11 @@ def delta_of(w):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 
@@ -221,7 +233,7 @@ def main() -> int:
                        "elapsed_s": round(time.monotonic() - t0, 3)},
     }
     out = HERE / "qbeta-bar-weight-family.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

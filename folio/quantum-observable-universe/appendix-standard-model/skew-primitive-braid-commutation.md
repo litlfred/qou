@@ -1,4 +1,4 @@
-**Proposition.** *Let $\mathbf{C}$ be a monoidal preadditive category, $X$ an object and $c\colon X\otimes X\to X\otimes X$ a crossing. Write $X^{\otimes n}$ for the right-nested tensor power and $\sigma_i$ for $c$ placed on strands $i, i+1$ of $X^{\otimes(n+2)}$ (strands numbered from $0$, so $0\le i\le n$). Let $P, l, r\colon X\to X$, and define the iterated coproduct of the skew-primitive $P$, with $\Delta P = P\otimes r + l\otimes P$, by*
+*Let $\mathbf{C}$ be a monoidal preadditive category, $X$ an object and $c\colon X\otimes X\to X\otimes X$ a crossing. Write $X^{\otimes n}$ for the right-nested tensor power and $\sigma_i$ for $c$ placed on strands $i, i+1$ of $X^{\otimes(n+2)}$ (strands numbered from $0$, so $0\le i\le n$). Let $P, l, r\colon X\to X$, and define the iterated coproduct of the skew-primitive $P$, with $\Delta P = P\otimes r + l\otimes P$, by*
 
 $$
   X^{\otimes 0} = \mathbb{1}, \qquad \Delta^{(0)}P = 0, \qquad \Delta^{(m+1)}P = P\otimes r^{\otimes m} + l\otimes \Delta^{(m)}P ,
@@ -22,4 +22,4 @@ This is only reassociation: the outer two strands carry the two-strand coproduct
 
 In the braided case, naturality of the braiding gives $\beta_{X,X}\circ(f\otimes f) = (f\otimes f)\circ\beta_{X,X}$ for every $f$, which is the grouplike condition. $\square$
 
-**Remark.** Jimbo's generators of $U_q(\mathfrak{sl}_3)$ are skew-primitive: $E_i$ with $(l, r) = (K_i, 1)$, $F_i$ with $(1, K_i^{-1})$, and the grouplike $K_i$ with $(0, K_i)$ \cite{jimbo1986}. So the proposition reduces the action on $n$ strands to the two-strand check, which is [the three-strand colour action](#prop:sm-colour-three-strand-action) at $n = 3$. This is the half of quantum Schur–Weyl duality that says the $U_q$ action commutes with the Hecke action \cite{kassel1995}. The other half, that each action generates the commutant of the other, is pending.
+**Remark.** Jimbo's generators of $U_q(\mathfrak{sl}_3)$ are skew-primitive: $E_i$ with $(l, r) = (K_i, 1)$, $F_i$ with $(1, K_i^{-1})$, and the grouplike $K_i$ with $(0, K_i)$ \cite{jimbo1986}. So the proposition reduces the action on $n$ strands to the two-strand check. This is the half of quantum Schur–Weyl duality that says the $U_q$ action commutes with the Hecke action \cite{kassel1995}. The other half, that each action generates the commutant of the other, is pending.

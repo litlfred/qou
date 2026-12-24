@@ -9,6 +9,6 @@ $$
   \mathrm{Ric}_{g_\varTheta} =  T^{(q)}.
 $$
 
-Here $\mathrm{Ric}_{g_\varTheta}$ denotes the Tanaka–Webster Ricci curvature and $T^{(q)}$ denotes a $q$-weighted stress-energy $2$-tensor on $H$. Both are coordinate-free objects. The equation is a hypothesis, not a consequence of the functional: the [$q$-weighted curvature–Levi functional](#def:q-yang-mills-levi) contains no term built from the curvature of $\varTheta$, so its variation in $L_\varTheta$ cannot place $\mathrm{Ric}_{g_\varTheta}$ on the left-hand side. The equation also carries no coupling constant ([the gravitational-coupling conjecture](#conj:gravitational-coupling-fefferman)).
+Here $\mathrm{Ric}_{g_\varTheta}$ denotes the Tanaka–Webster Ricci curvature and $T^{(q)}$ denotes a $q$-weighted stress-energy $2$-tensor on $H$. Both are coordinate-free objects. The equation is a hypothesis, not a consequence of the functional: the [$q$-weighted curvature–Levi functional](#def:q-yang-mills-levi) contains no term built from the curvature of $\varTheta$, so its variation in $L_\varTheta$ cannot place $\mathrm{Ric}_{g_\varTheta}$ on the left-hand side. The equation also carries no coupling constant.
 
 **The weight $q(p)$.** The [$q$-weighted curvature–Levi functional](#def:q-yang-mills-levi) couples the :refterm[instanton]{#categorical-instanton} energy to the :refterm[aether]{#aether} by weighting the horizontal self-dual curvature by the local Levi-form magnitude $q(p)$. Regions where $F_A^+$ overlaps the Levi form $L_\varTheta$ contribute more strongly.

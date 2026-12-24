@@ -12,7 +12,7 @@
   ],
   "label": "conj:surface-symmetry-skin-and-alpha-quartet-hypothesis",
   "kind": "conjecture",
-  "title": "Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses",
+  "title": "Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses (conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-surface-symmetry-skin-and-alpha-quartet",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",

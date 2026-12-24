@@ -2,13 +2,13 @@ import QOU.PreTranscription.T0BraidClosureMarkov
 import QOU.PreTranscription.T0FullTwist
 
 /-!
-# Stage `T0`: the Reidemeister-I curl is the ribbon twist (Conditional class, no instance)
+# Stage `T0`: the Reidemeister-I curl is the ribbon twist (Conditional class; instance for ribbon categories in `T0NegativeKinkLemma`)
 
 In a braided pivotal category with a twist `θ` (`T0FullTwist.Twist`), the partial trace of the
 crossing `β_{V,V}` over one strand is the curl `κ⁺_V = ptr_V β_{V,V} : V ⟶ V`
 (`T0BraidClosureMarkov.ptrRight`).  The ribbon identity says `κ^{±}_V = θ_V^{±1}`.  Nothing here
 proves it: it needs the compatibility of `θ` with the pivotal structure, `θ_{V*} = (θ_V)*`.
-It is stated as the **Conditional class** `CurlIsTwist` (no instance), and the Markov-II
+It is stated as the **Conditional class** `CurlIsTwist`, and the Markov-II
 consequences for the open braid are derived from it:
 
 * `ptrRight_stabilise_pos`: `ptr_V (stabilise β β_{V,V}) = β ≫ (X ◁ θ_V)`;
@@ -22,8 +22,9 @@ ribbon pivotal structure `QOU.MathlibExt.pivotalOfRibbon` (pivotor `θ ≫ drinf
 twisted braided closure (`qTrRight_eq_qTrWith_twist`).  What does not exist is the **kink lemma**:
 that the Reidemeister-I curl of that closure is `θ_V^{±1}`.  The class below is exactly that
 statement, for a given pivotal structure and twist (it fails for an arbitrary pair: both sets are
-torsors under monoidal automorphisms of `𝟭 C`, `T0PivotalTorsor`).  It is not yet proved for
-`pivotalOfRibbon`, so it stays a hypothesis.
+torsors under monoidal automorphisms of `𝟭 C`, `T0PivotalTorsor`).  For `pivotalOfRibbon` in a
+ribbon category it holds: the instance is `T0NegativeKinkLemma.curlIsTwist_ribbon` (2026-12-15),
+from `T0KinkLemma` (positive curl) and `T0NegativeKinkLemma` (negative curl).
 
 Scope (a); no ring, no `classical`, no `sorry`.
 -/
@@ -40,7 +41,8 @@ universe v u
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory C]
   [PivotalCategory C] [BraidedCategory C]
 
-/-- **Conditional class (no instance).** The positive and negative curls are `θ` and `θ⁻¹`. -/
+/-- **Conditional class.** For `pivotalOfRibbon` in a ribbon category the instance is
+`T0NegativeKinkLemma.curlIsTwist_ribbon`. The positive and negative curls are `θ` and `θ⁻¹`. -/
 class CurlIsTwist (T : Twist C) : Prop where
   curl_pos : ∀ V : C, ptrRight (β_ V V).hom = T.θ.hom.app V
   curl_neg : ∀ V : C, ptrRight (β_ V V).inv = T.θ.inv.app V

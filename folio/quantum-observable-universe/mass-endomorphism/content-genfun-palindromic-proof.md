@@ -103,7 +103,7 @@ $$
 
 The two sequences therefore agree, and $C_n(1) = I(n)$. $\blacksquare$
 
-### Remarks (not part of the proof)
+**Remarks (not part of the proof)**
 
 The two structural steps, re-indexing by a weight-preserving, exponent-negating
 involution for palindromy and the vanishing first moment for bar-evenness, hold for any

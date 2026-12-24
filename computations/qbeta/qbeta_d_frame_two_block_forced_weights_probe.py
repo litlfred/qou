@@ -48,6 +48,7 @@ Anchor: experimental (proton) pin, per the 2026-08-07 owner directive.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -64,11 +65,17 @@ from qbeta_net_trace_invariance_probe import (  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 60
 
 # From the 2026-08-29 admissible-base correction search (self-test targets).
-F_REQUIRED_TRM = mp.mpf("1.75923699054610623")
-F_REQUIRED_AUG = mp.mpf("0.88912581036021176")
+_ADMISSIBLE_BASE_W = json.loads(
+    (
+        Path(__file__).resolve().parent
+        / "qbeta-d-frame-admissible-base-correction-search.witness.json"
+    ).read_text(encoding="utf-8")
+)
+with mp.workdps(max(60, mp.dps)):
+    F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
+    F_REQUIRED_AUG = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_augmentation"]))
 
 
 def candidate_forms(qs):
@@ -93,6 +100,11 @@ def candidate_forms(qs):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
     checks = []
 

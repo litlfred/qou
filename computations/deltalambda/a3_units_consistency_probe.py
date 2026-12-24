@@ -70,14 +70,25 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 BH2 = AME_B_DEUTERON_MEV_VALIDATION         # B(²H) MeV (AME)
-BCAT = mp.mpf("0.380132118905")  # categorical deuteron, master formula m_e·|Σ y_λ χ^λ sgn f^λ|
+BCAT = mp.mpf(
+    str(
+        json.loads(
+            (
+                ROOT
+                / "computations"
+                / "binding-energy-categorical-deuteron.witness.json"
+            ).read_text(encoding="utf-8")
+        )["data"]["B_D_pred_MeV"]
+    )
+)  # categorical deuteron, master formula m_e·|Σ y_λ χ^λ sgn f^λ|
 C3_MEV = mp.mpf("0.297")         # 3-body Borromean cluster, MeV (E₀·deficit, #4364)
 MU3 = mp.mpf("0.4708")           # dimensionless 3-body simplex coefficient (AME ratio units)
 
@@ -188,7 +199,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2, default=str) + "\n")
+    atomic_write_json(out, witness)
 
     print("=== the '1.6× A=3 near-miss' is dimensionally ill-posed AND scale-ambiguous ===")
     print(f"PUN (borromean probe:188): c₃ = {mp.nstr(C3_MEV,4)} MeV  vs  μ₃ = {mp.nstr(MU3,4)} "

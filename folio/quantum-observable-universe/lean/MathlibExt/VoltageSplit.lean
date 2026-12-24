@@ -50,7 +50,6 @@ variable {G E : Type*} [Group G] [Fintype E] [DecidableEq E] {s : Sys G E} {a : 
 /-- **Split step.** -/
 theorem good_split (ha : s.τ a ≠ a) (hMab : ((s.peel a).base .M).SameCycle a (s.pb a))
     {La : List (Tag × Lift G E)} (hLa : (s.peel a).Good a La) : ∃ N, s.Good a N := by
-  classical
   have hne := pb_ne ha
   have hMeq : s.base .M = (s.peel a).base .M * swap a (s.pb a) := (peelM' ha).eq.1
   have hMs : ¬ (s.base .M).SameCycle a (s.pb a) := by
@@ -197,12 +196,21 @@ theorem good_split (ha : s.τ a ≠ a) (hMab : ((s.peel a).base .M).SameCycle a 
           · exact Or.inl h
           · exact h
         rw [hC0]
-        simp only [hit, hm_def, hmb_def, sheet_snd, true_and]
         rcases hor with h | h
-        · have h' : ¬ (s.base .M).SameCycle (s.pb a) e := fun h' => hMs (h.symm.trans h'.symm)
-          rw [decide_eq_false h', decide_eq_true h.symm]; rfl
-        · have h' : ¬ (s.base .M).SameCycle a e := fun h' => hMs (h'.trans h)
-          rw [decide_eq_true h.symm, decide_eq_false h']; rfl
+        · have h1 : s.hit .M e mb = false := by
+            simp only [hit, decide_eq_false_iff_not, not_and, hmb_def, sheet_snd]
+            exact fun _ h' => hMs (h.symm.trans h'.symm)
+          have h2 : s.hit .M e m = true := by
+            simp only [hit, decide_eq_true_eq, hm_def, sheet_snd, true_and]
+            exact h.symm
+          rw [h1, h2]; rfl
+        · have h1 : s.hit .M e mb = true := by
+            simp only [hit, decide_eq_true_eq, hmb_def, sheet_snd, true_and]
+            exact h.symm
+          have h2 : s.hit .M e m = false := by
+            simp only [hit, decide_eq_false_iff_not, not_and, hm_def, sheet_snd]
+            exact fun _ h' => hMs (h'.trans h)
+          rw [h1, h2]; rfl
       · -- `e` away from it
         have hfe : s.hit .M e = (s.peel a).hit .M e := by
           funext q
