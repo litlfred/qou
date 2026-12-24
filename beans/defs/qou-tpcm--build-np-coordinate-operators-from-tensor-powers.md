@@ -23,3 +23,5 @@ DONE WHEN: each admitted operator is constructed from the braid generator on a t
 
 ## 2026-12-24 06:35Z claimed
 Claimed by 'Close mass, binding and spectra gaps' (06:30Z refill).
+
+2026-12-24 07:20Z: PR #18750 (issue #18748). All six files were already at T3; the operators in four of them are now compressions of the braid generator genEnd on V^(tensor n) to lists of words (new file QOU/MassTheory/TensorPowerCompression.lean), coordinate lists are lemmas, and the bound-electron Markov values are traces on V^(tensor 4). NPPremiseNSuperselection and FlipSymmetryGenInverse already met the condition. Open: the merge checks.
