@@ -11,7 +11,7 @@ with the coupling `h`. The sum in `casimirRep` runs over ordered pairs, so the c
 
 *Proof.* `V` is a weight module (`exists_qwt`), `W` exists by `exists_deformation` over the field `ℂ`, and the isomorphism is `casimir_weyl`. ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
 Archimedean step: T3 `casimir_monodromy`
 -/
@@ -30,7 +30,8 @@ theorem casimir_monodromy (hx : GLRelations x) {h : ℂ} (hh : ∀ n : ℕ, 0 < 
     ∀ (W : Type) [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] (σ' : QWt (qU h) (cartanA m) (fun _ => 1) (Module.End ℂ W)) (N : ℕ),
       (∀ μ, Module.finrank ℂ (weightSpace x μ) = Module.finrank ℂ (LinearMap.range (σ'.P μ))) → (∀ j, σ'.E j ^ N = 0) →
       ∃ τ : BraidGroup m →* (Module.End ℂ W)ˣ, (∀ j, (τ (σ j) : Module.End ℂ W) = σ'.lusztigT N j) ∧
-        ∃ U : V ≃ₗ[ℂ] W, ∀ (g : BraidGroup m) v, U ((casimirRep hx (h / 2) g : Module.End ℂ V) v) = (τ g : Module.End ℂ W) (U v) := by
+        ∃ U : V ≃ₗ[ℂ] W, (∀ μ, ∀ v ∈ weightSpace x μ, σ'.P μ (U v) = U v) ∧
+          ∀ (g : BraidGroup m) v, U ((casimirRep hx (h / 2) g : Module.End ℂ V) v) = (τ g : Module.End ℂ W) (U v) := by
   have hT := finType_cartanA m
   obtain ⟨ht, hht⟩ := hT.exists_ht
   obtain ⟨ρ, hE, hF, hP⟩ := exists_qwt hx
@@ -40,13 +41,15 @@ theorem casimir_monodromy (hx : GLRelations x) {h : ℂ} (hh : ∀ n : ℕ, 0 < 
     exact ⟨W, i1, i2, i4, σ', N, fun μ => by rw [hσ, hP], hN σ' rfl⟩
   · have hq : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (QOU.Mass.KohnoAssembly.qC h) := fun n hn e => hh n hn (by
       rw [← e, QOU.Mass.KohnoAssembly.qC]; congr 2; ring)
-    obtain ⟨U, hU⟩ := casimir_weyl (κ := h) hq hx ρ hE hF σ' (fun μ => by rw [hP, hwt]) hN
+    obtain ⟨U, hUP, hU⟩ := casimir_weyl (κ := h) hq hx ρ hE hF σ' (fun μ => by rw [hP, hwt]) hN
     let f : Module.End ℂ V →* Module.End ℂ W := (U.algConj ℂ : Module.End ℂ V →ₐ[ℂ] Module.End ℂ W)
     have hf : ∀ p v, f p (U v) = U (p v) := fun p v => by
       change U (p (U.symm (U v))) = _
       rw [LinearEquiv.symm_apply_apply]
-    refine ⟨(Units.map f).comp (casimirRep hx (h / 2)), fun j => LinearMap.ext fun w => ?_, U, fun g v => (hf _ v).symm⟩
-    obtain ⟨v, rfl⟩ := U.surjective w
-    exact (hf _ v).trans (hU j v)
+    refine ⟨(Units.map f).comp (casimirRep hx (h / 2)), fun j => LinearMap.ext fun w => ?_, U, fun μ v hv => ?_, fun g v => (hf _ v).symm⟩
+    · obtain ⟨v, rfl⟩ := U.surjective w
+      exact (hf _ v).trans (hU j v)
+    · rw [← hP] at hv
+      rw [← hUP, ρ.mem_range_P.1 hv]
 
 end KZHolonomy

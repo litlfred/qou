@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/modular-branching-rule",
+    "path": "folio/quantum-observable-universe/braids-and-knots/modular-branching-rule"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "585f2bbc8bf5",
+          "ts": "d9ac2c69e37d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18576",
+          "version": "v1"
+        },
+        "reviewed_tree": "e548d9840e7e7af8cf380590072b99679d3fc259",
+        "evidence": "BraidKnotOctonion/{MurphyContents,MurphyCharacter,MurphyContentWords,MurphyDecomposition,MurphyStable,MurphyFamily,MurphyBranching}.lean; MathlibExt/ModularBranching/{Tower,Socle,Labels,Triangular}.lean; MathlibExt/MisraMiwa/{SignatureSum,ContentWords}.lean",
+        "notes": "Part 1 is branching, part 2 branching_zero, the last sentence branching_iff. Each step of the narrative proof (words, triangularity, top part and its multiplicities, uniqueness, socle, independence, cancelled sign pairs, labels) is the Lean lemma named in the author note of the statement; no field hypothesis beyond the statement."
+      }
+    ]
+  }
+}

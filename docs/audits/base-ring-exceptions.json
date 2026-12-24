@@ -26,6 +26,16 @@
    "pr": "branch claude/biane-characters-concentrate (bean qou-bia2)",
    "reason": "Hand-reviewed 2026-12-22: the file is about the basis of a Specht module on which the Jucys-Murphy elements are diagonal. Over Z the eigenvectors span only a sublattice (for S_3 and the shape (2,1) the two eigenvectors of (1 2) have index 2), and separating two content vectors divides by a difference of contents. The Wedderburn splitting it uses (SpechtWedderburnGeneral) is proved only over fields. Everything about the inclusion S_q < S_{q+1} and the powers of the last Jucys-Murphy element is over any commutative ring, in SymmetricGroupInclusion.lean and StarTranspositionWords.lean."
   },
+  "BraidKnotOctonion/HeckeCharacterBaseChange.lean": {
+   "field-class": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: one theorem of the file, blockChar_eq_character, has a field binder. It compares the ring character with the seminormal character, which is defined over a field, and is applied to the fraction field of the universal ring Z[t^±1, [k]^-1]. Every other declaration, and every result that uses it, is over a commutative ring."
+  },
+  "BraidKnotOctonion/HeckeCharacterPairQuantumIntegers.lean": {
+   "field-class": 1,
+   "pr": "qou-aq30 second half",
+   "reason": "Hand-reviewed 2026-12-23: one section has a field binder: the identity over the fraction field of the universal ring Z[t^±1, [k]^-1], where the seminormal characters are defined. The results of the file, char_parabolic and char_pair, are over a commutative ring and follow by base change."
+  },
   "BraidKnotOctonion/HeckeCharacterTableInvertible.lean": {
    "field-class": 1,
    "pr": "branch claude/hecke-character-table (bean qou-w8cg)",
@@ -330,6 +340,16 @@
    "field-class": 6,
    "pr": "qou-spg1 (Springer 2.1)",
    "reason": "The base k is a field: the hypotheses count points over the finite fields of the characteristic of k and compare unipotents by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring with n! a unit (springer_of_topCounts_ring); the clauses about irreducible representations are for a coefficient field of characteristic 0."
+  },
+  "HeckeTemperleyLieb/GarsiaProcesiFlags.lean": {
+   "field-class": 1,
+   "pr": "qou-tits (Springer 2.1, algebraic model)",
+   "reason": "Counts flags over F_q, as in StrictFlagCount.lean. The coefficient ring of the Garsia-Procesi ring is any non-zero commutative ring."
+  },
+  "HeckeTemperleyLieb/SpringerGarsiaProcesi.lean": {
+   "field-class": 6,
+   "pr": "qou-tits (Springer 2.1, algebraic model)",
+   "reason": "The base k is a field: unipotents are compared by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring (gpTop_dual), with n! a unit for the Specht module itself (gpTop_specht, springer_gp_ring); the instance of SpringerData needs that structure's algebraically closed fields."
   },
   "HeckeTemperleyLieb/SpringerDataExists.lean": {
    "field-class": 3,
@@ -1933,55 +1953,40 @@
    "pr": "branch claude/project-thread-066mo0",
    "reason": "Hand-reviewed 2026-12-23: dual bases for the trace on an algebra of operators closed under adjoints, on an inner product space. Over a ring the statement fails: the scalar matrices Z*1 in M_2(Z) are closed under transpose, but tr(1*1) = 2 is not a unit, so the trace form has no dual basis. The intertwiner itself (KohnoBCDIntertwiner) is over any commutative ring."
   },
-  "QOU/MathlibExt/WeilLowerBound/ChartTower.lean": {
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
    "field-class": 3,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
-  },
-  "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
-   "field-class": 4,
-   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K and L: they are the fraction rings of the domains A and B, so the statement already forces them to be fields."
   },
   "QOU/MathlibExt/WeilLowerBound/FrobeniusPower.lean": {
-   "field-class": 4,
+   "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
-  },
-  "QOU/MathlibExt/WeilLowerBound/GaloisAction.lean": {
-   "field-class": 2,
-   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: for k = Z/4 acting on A = B = F_2 the identity is a Frobenius for q = 4 (z = z^4), but the residue ring has 2 elements, not 4."
   },
   "QOU/MathlibExt/WeilLowerBound/Main.lean": {
    "field-class": 3,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). F: for F = k(x) x k(x) the field of constants is replaced by k x k, L(0) is not spanned by 1, and the count of rational places is 2(q + 1)."
   },
   "QOU/MathlibExt/WeilLowerBound/ProjectiveLine.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos)."
   },
   "QOU/MathlibExt/WeilLowerBound/RationalPlaces.lean": {
    "field-class": 4,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K and L: they are the fraction rings of the domains A and B, so the statement already forces them to be fields."
   },
   "QOU/MathlibExt/WeilLowerBound/Transport.lean": {
-   "field-class": 2,
+   "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). K: the fraction ring of a Dedekind domain R, so it is a field; the statements are about orders of vanishing in K at the primes of R. The hypothesis carries no extra content."
   },
   "QOU/MathlibExt/WeilLowerBound/TwistedCount.lean": {
    "field-class": 2,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
-  },
-  "QOU/MathlibExt/WeilLowerBound/TwistedSum.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The fields are forced by the other hypotheses: F is the fraction ring of the Dedekind domains R1 and R2, and k is a finite commutative ring with a place P0 of degree 1, so it is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). Without P0 the theorem has no content: over k = Z/4 every degree is 0."
   },
   "MathlibExt/BringTritangentOrbits.lean": {
    "field-class": 1,
@@ -2355,57 +2360,42 @@
   "QOU/MathlibExt/CurveRH/BringZeta.lean": {
    "field-class": 3,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: Bring's curve as such a function field."
   },
   "QOU/MathlibExt/CurveRH/ConstExtGalois.lean": {
-   "field-class": 10,
+   "field-class": 8,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: K tensor F over K(x) is Galois (IsGalois and its splitting fields are notions for field extensions), and the splitting of a place in a constant extension, which counts places of degree one."
   },
   "QOU/MathlibExt/CurveRH/Main.lean": {
    "field-class": 4,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the final statements, for a function field F over a finite field k."
   },
   "QOU/MathlibExt/CurveRH/OneField.lean": {
    "field-class": 7,
    "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k."
-  },
-  "QOU/MathlibExt/Bombieri/TwistedNoDec.lean": {
-   "field-class": 2,
-   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
-  },
-  "QOU/MathlibExt/WeilLowerBound/NoDec.lean": {
-   "field-class": 5,
-   "pr": "branch claude/project-thread-q0e601 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the same statement for F, through the Galois closure of F over k(x) and its field of constants."
   },
   "QOU/MathlibExt/CurveRH/ConstantDescent.lean": {
    "field-class": 5,
    "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the same statement compared for F over k, over a constant extension K, and for K tensor F."
   },
   "QOU/MathlibExt/CurveRH/LocalZeta.lean": {
    "field-class": 2,
    "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the zeta function of F over k as a LocalQZetaFunction."
   },
   "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
    "field-class": 6,
    "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
-  },
-  "QOU/MathlibExt/CurveRH/RecipRoots.lean": {
-   "field-class": 3,
-   "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the lower bound for a tower F in E over k(x), and the Riemann hypothesis it gives for F."
   },
   "QOU/MathlibExt/CurveRH/Statement.lean": {
    "field-class": 2,
    "pr": "branch claude/weil-algebraic-1797994361 (issue #17602, bean qou-8e6n)",
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The ring lemmas of this development are now stated over commutative rings (CurveRH/RecipRoots, first section of CurveRH/ConstExtGalois). What is left here is false over a general ring. k: over k = Z/4 every residue ring of k[X] is killed by 2, so it has rank 0 over k, N_1 = 0, and (N_1 - q - 1)^2 <= 4 g^2 q reads 25 <= 0 on the line (g = 0, q = 4); CurveRH/Statement proves that a finite commutative ring with a place of positive degree is a field (isField_of_finrank_quotient_pos, isEmpty_place_zmod_four). F: for F = k(x) x k(x) over a finite field k, N_1 = 2(q + 1), g = 0 and the constants have degree 2, and the bound at r = 1 reads 4(q + 1)^2 <= 0. This file: the definition CurveRH k F and the bound itself."
   },
   "MathlibExt/QuantumCasimir/ClassicalSimplicity.lean": {
    "field-class": 2,
@@ -2527,6 +2517,26 @@
    "pr": "branch claude/project-thread-u2h2qw (issue #18382, qou-kos1)",
    "reason": "Hand-reviewed 2026-12-23: the statement in terms of dimensions of Hom spaces. The construction is over any commutative ring in OrderTwoAlgebra.lean and TLGluedTypeD.lean."
   },
+  "BraidKnotOctonion/MurphyDecomposition.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: every module of finite length has the multiplicities of a sum of the modules D^nu. The ring statement is false: over Z the module Z/2 of H_1 is simple, and D^(1) = Z has infinite length, so Z/2 is no such sum. The multiplicities in the cell modules themselves are over a commutative ring (MurphyCharacter.lean, MurphyContentWords.lean)."
+  },
+  "BraidKnotOctonion/MurphyStable.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: one section: D^lambda is simple, and every simple submodule on fewer strands is some D^nu. The ring statement is false: over Z the module D^(1) = Z has the submodule 2Z. The extension of actions from generators is over a commutative ring. Over any ring the simple modules are those over the residue fields (MurphySimpleAnyRing.lean)."
+  },
+  "BraidKnotOctonion/MurphyFamily.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: the modules D^lambda as a system of simple modules. The ring statement is false: over Z the module D^(1) = Z is not simple. The theory of such systems (MathlibExt/ModularBranching) is over a commutative ring."
+  },
+  "BraidKnotOctonion/MurphyBranching.lean": {
+   "field-class": 1,
+   "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
+   "reason": "Hand-reviewed 2026-12-24: the only simple submodule of the restriction of D^lambda is D^mu. The ring statement is false: over Z the restriction of D^(1) = Z to H_0 = Z has no simple submodule. The uniqueness of the simple submodule for a simple module of finite length (MathlibExt/ModularBranching/Socle.lean) and the sign rule are over a commutative ring and over the integers."
+  },
   "BraidKnotOctonion/Topology/PL/Braiding/AngularComb.lean": {
    "field-class": 1,
    "pr": "#18446",
@@ -2596,6 +2606,46 @@
    "field-class": 1,
    "pr": "#18446",
    "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there; the quotient mt is defined here. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/MixedTensor/Bend.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "A step of the quantum Schur-Weyl duality for the mixed tensor space (Surjective.lean), which uses the semisimplicity over a field with q not a root of unity."
+  },
+  "BraidKnotOctonion/MixedTensor/Density.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "Semisimplicity: every family of endomorphisms of the highest-weight spaces comes from an operator that commutes with the quantum group. This is false over a ring where some [k] is not a unit."
+  },
+  "BraidKnotOctonion/MixedTensor/Frobenius.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The characters are traces on highest-weight spaces, and the formula needs that the mixed tensor space is semisimple, which holds over a field with q not a root of unity. The standard elements and the first part are over every commutative ring; the formula itself is also stated over the Laurent polynomial ring (frobenius_laurent)."
+  },
+  "BraidKnotOctonion/MixedTensor/HighestWeight.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The highest-weight spaces are shown to be nonzero with the simple modules over a field with q not a root of unity. The reversal of the letters is over every commutative ring."
+  },
+  "BraidKnotOctonion/MixedTensor/Simple.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The statement is that the modules are simple, which is a statement over a field."
+  },
+  "BraidKnotOctonion/MixedTensor/Surjective.lean": {
+   "field-class": 2,
+   "pr": "#18238",
+   "reason": "The double centralizer theorem for simple modules: over a field a nonzero vector generates a simple module. Over a ring where some [k] is not a unit the algebra need not give all operators that commute with the quantum group."
+  },
+  "BraidKnotOctonion/MixedTensor/TraceFormula.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "The trace on a summand is the sum over the highest-weight spaces, with the values of the Hecke characters (hwCharStatement_all, trace_diag_eq), which are proved over a field of characteristic 0 because the tensor power is a direct sum of simple modules only there. The definitions and the lemmas before that section are over every commutative ring."
+  },
+  "BraidKnotOctonion/MixedTensor/Transpose.lean": {
+   "field-class": 1,
+   "pr": "#18238",
+   "reason": "A step of the quantum Schur-Weyl duality for the mixed tensor space (Surjective.lean); it uses Bend.lean, which needs the semisimplicity over a field with q not a root of unity."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
