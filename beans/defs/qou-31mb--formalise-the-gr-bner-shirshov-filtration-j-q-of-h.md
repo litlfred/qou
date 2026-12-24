@@ -27,3 +27,6 @@ Branch `claude/confinement-level-of-braids`, `HeckeTemperleyLieb/UnitsInIdealFil
 - def:confinement-level is increasing (J^0 ⊆ … ⊆ J^m = H_n), while the conjectures use J^l / J^(l+1), which needs a decreasing one. In a decreasing one a braid has a class only while J^l is everything.
 - The table of the truncation bound lists level 2 for the proton and neutron; on 3 strands (2,1) is the only block of nonzero energy, so the level is 1. (At q near 1.11, 9 strands give 19, not 8.)
 Waiting for an owner card: keep the conjectures with a note, or withdraw them.
+
+## 2026-12-24 01:31Z owner card: "Restate on block energies"
+Card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2i5hX35nvvyiSG3zNtwgy9, option C. Redefine the confinement level from where the braid's energy lives among the Wedderburn blocks (proton gets level 1 on 3 strands), then restate the six conjectures on it. Lane 1 thread takes it after carrier batch 2.
