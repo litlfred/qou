@@ -2,10 +2,10 @@
 # qou-o16c
 $schema: bean/1.0.0
 title: 'GAP: binding asymmetry term is about half the textbook size in the 3D tetrahedral network'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-24T00:52:22Z
+updated_at: 2026-12-24T02:07:21Z
 parent: qou-v2om
 ---
 
@@ -45,3 +45,7 @@ Head b3988ff79f, issue #18350, owner tap 13:55:25Z covers the merge. Follow-up (
 The hop and on-site cost result is on main: docs/audits/2026-12-23-hop-size-and-on-site-cost.md, Lean `QOU/Nuclear/OnSiteCostAndHop.lean`. This bean stays open. Open work: a derivation with more sites than nucleons (or another premise for the kinetic part), the spacing d, and the pairing strength G. Not in Lean: the operator-norm step of the 288 t^2/U bound.
 
 2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.
+
+## 2026-12-24 claimed again (thread "Derive the asymmetry and pairing energy", session https://claude.ai/code/session_01Qmmkt7Esad6VGmhmBH7qnK)
+The linear part is twice the quadratic one for bonds and one-shell pairing (Lean `IsospinSectorBondCount`, `IsovectorPairingIsospin`). The underived second half of production's coefficient and kappa_ss can be replaced by the model's bonds, 4.4 to 5.0 MeV; the medians then become 1.35 / 30.4 / 16.7 percent (binding / beta / alpha), or 0.95 / 21.7 / 17.7 with the kinetic linear part, which is a premise (strong isovector pairing). Production: 0.54 / 12.0 / 17.9. Not wired.
+Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmetric-symmetry-term-and-pairing.md; probe computations/probes/isospin_symmetric_symmetry_term/. No PR yet: owner card first.
