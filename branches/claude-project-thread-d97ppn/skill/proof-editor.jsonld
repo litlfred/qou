@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/proof-editor.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-d97ppn",
+    "sha": "a43076eae5c901ba621d018797e90bfd98d33259",
+    "pr": "claude/project-thread-d97ppn",
+    "run": "51480714815"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/proof-editor",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "proof-editor",
+      "title": "Proof Editor (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `proof-editor` skill: the coordinator that runs the proof skill suite, merges the findings and delivers one action plan. Holds only qou's review records, link rule and the sync with the mass-binding algorithms appendix.",
+      "instructionsPath": "skills/local/proof-editor.md",
+      "instructionLines": 43,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
