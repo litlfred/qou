@@ -8501,6 +8501,7 @@ import BraidKnotOctonion.Topology.OneLoop.OneLoopInvariant
 import BraidKnotOctonion.Topology.OneLoop.Pivot
 import BraidKnotOctonion.MurphySimpleAnyRing
 import BraidKnotOctonion.MurphyCrystal
+import BraidKnotOctonion.MurphyBranching
 import QOU.Transcendental.Observations.BianeConcentration.MomentsConcentrate
 import QOU.Transcendental.Nuclear.WindingGFTransform.AOmegaEqTsum
 import QOU.Transcendental.Nuclear.WindingGFTransform.GfThreeTerm
