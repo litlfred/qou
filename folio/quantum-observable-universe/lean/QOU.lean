@@ -4270,6 +4270,7 @@ import QOU.StandardModel.NeutralLeptonAndElectroweakPremiseBridges
 import QOU.StandardModel.NeutralLineNotHecke
 import QOU.StandardModel.NeutralLineRibbonTwist
 import QOU.StandardModel.NeutralLineWindingCentreBlind
+import QOU.StandardModel.NeutralParticleIndependence
 import QOU.StandardModel.NeutralVLineCoev
 import QOU.StandardModel.NeutralVLineSearch
 import QOU.StandardModel.NeutrinoKnotWordRingMass
