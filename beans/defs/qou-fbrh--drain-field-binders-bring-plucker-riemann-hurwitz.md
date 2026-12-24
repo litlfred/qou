@@ -1,16 +1,15 @@
 ---
 # qou-fbrh
-$schema: bean/1.0.0
-title: 'Drain the field binders of the Bring, Plücker and Riemann–Hurwitz Lean stack (PR 18168)'
-status: todo
+title: Drain the field binders of the Bring, Plücker and Riemann–Hurwitz Lean stack (PR 18168)
+status: in-progress
 type: task
 priority: normal
 tags:
     - lean-strangler
     - base-ring
-parent: qou-brw5
 created_at: 2026-12-23T11:15:00Z
-updated_at: 2026-12-23T11:15:00Z
+updated_at: 2026-12-24T05:44:03Z
+parent: qou-brw5
 ---
 
 PR 18168 adds 68 Lean files (BringGenus, Plucker, RiemannHurwitz, BringTritangent*) with field binders: 82 base-ring crossings (67 field-class, 15 field-tactic) and 66 new post-transcription modules.
@@ -20,3 +19,8 @@ Probe 2026-12-23: every `[Field X]` replaced by `[CommRing X] [IsDomain X]` and 
 ## Done when
 
 Each file's field-class and field-tactic counts are lowered where a part can be split off over a commutative ring (for example the Hurwitz arithmetic restated over ℕ with denominators cleared, the valuation lemmas stated for a valued domain), with `--shrink` run after each, and the remaining entries in docs/audits/base-ring-exceptions.json each give the reason the statement needs a field.
+
+
+
+## 2026-12-24 05:45Z claimed
+Claimed by 'Derive electric charge from braid writhe'.
