@@ -61,3 +61,11 @@ The tetrahedra and covering facts come from SnapPy (Culler, Dunfield, Goerner, W
 To reproduce:
 
     python3 -c "import snappy; M=snappy.Manifold('Braid:[1,-2,1,-2,1,-2]'); print(M.identify(), M.volume(), M.num_tetrahedra(), set(M.tetrahedra_shapes('rect')))"
+
+## 6. Follow-up (2026-12-24): the q-analogue route is ruled out
+
+A preregistered probe is in `computations/proton_twelve/` (prereg, probe, witness and result). It asks which constant c\* would make the proton identity and the lepton relation hold together. With the CODATA 2022 ratios, **c\* = 11.999552 ± 0.000047**.
+
+- Every O(ħ_q²) deformation of 12 that was tried, namely 2[3]_q!, 2[3]_q!/q³, 2F_Bor(q) and 4[3]_q, misses c\* by between 3,700 and 65,000 σ.
+- The constant is therefore an exact integer to 37 ppm. A derivation has to count something (a group order, crossings or tetrahedra); a quantum dimension is ruled out.
+- 12 itself sits 9.5 σ above c\*. That is the known muon-side residual, so it belongs to the pole term or to the lepton relation, not to the constant.
