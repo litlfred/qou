@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "17503db3d6a2",
+          "ts": "2e5b2ba75d28",
+          "lean": "6b99794195cd",
+          "lean_statement": "48bace0b9fcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-session_0151ZZJyjnZMK9NuavehPVTU",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T04:06:48.981Z",
+        "reviewed_sha": "f3320bb83d0db1962eaf504304f8f3537e2347b7",
+        "evidence": "Re-review after PR 15767 exposition edit: 'it is load-bearing in this one place'->'here it matters'; statement unchanged. The edit is outside the statement and proof steps; the lean.ref target and the stated claim are unchanged from the prior agent pass, so narrative and Lean still agree."
+      },
+      {
+        "field_hash": {
+          "md": "49040dd6fb94",
+          "ts": "d34cdd2f0ec9",
+          "lean": "6b99794195cd",
+          "lean_statement": "48bace0b9fcf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nnct-link-rereview",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T16:00:45.883Z",
+        "reviewed_sha": "f1f88dd1c052571aeb03ba02c4e5d284e33bfdf7",
+        "notes": "Re-reviewed after qou-nnct added one prose link on a 'pending' line to the remark/conjecture that explains the gap (re-applied after merging main); statement, proof and Lean unchanged."
+      }
+    ]
+  },
+  "updated_at": "2026-12-20T16:00:45.883Z"
+}

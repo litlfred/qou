@@ -12,10 +12,9 @@
   ],
   "label": "prf:yekutieli-lifting",
   "kind": "proof",
-  "title": "Proof of categorical lifting condition in the brane tower",
+  "title": "Proof of the lifting criterion",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
-    "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
     "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition",
     "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes"
   ],

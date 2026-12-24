@@ -47,21 +47,25 @@ import sys
 from functools import lru_cache
 
 _HERE = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(_HERE), str(_HERE / "probes")]
+sys.path[:0] = [str(_HERE), str(_HERE / "probes"), str(_HERE / "substrate")]
 import _path_bridge  # noqa: E402,F401
 import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-DPS = 40
-TIE_TOL = mp.mpf("1e-25")
+DPS = 60
 SOURCE = "phi-nuc-exact-dp"
 CACHE_FILE = _HERE / "ordering-cache.json"
+
+
+def _tie_tol():
+    return mp.mpf("1e-25")
 
 
 @lru_cache(maxsize=1)
 def _kernel():
     import ground_state_ordering_argmin_sweep as G
-    mp.mp.dps = DPS
-    return G.Kernel(30)
+    set_compute_dps(DPS)
+    return G.Kernel(50)
 
 
 def _term(K, t: str, a: int, b: int):
@@ -94,6 +98,7 @@ def phi_nuc(word: list[str]):
 def ground_state(Z: int, N: int):
     """Return (word, Phi_nuc minimum, tied) for the global argmin."""
     K = _kernel()
+    tie_tol = _tie_tol()
     f = {(0, 0): mp.mpf(0)}
     choice = {}
     tie = {}
@@ -107,12 +112,12 @@ def ground_state(Z: int, N: int):
                 cands.append((_term(K, "n", a, b - 1) + f[(a, b - 1)], "n"))
             best = cands[0]
             for c in cands[1:]:
-                if c[0] < best[0] - TIE_TOL:
+                if c[0] < best[0] - tie_tol:
                     best = c
             f[(a, b)] = best[0]
             choice[(a, b)] = best[1]
             tie[(a, b)] = (len(cands) == 2
-                           and abs(cands[0][0] - cands[1][0]) < TIE_TOL)
+                           and abs(cands[0][0] - cands[1][0]) < tie_tol)
     word, tied = [], False
     a, b = Z, N
     while (a, b) != (0, 0):
@@ -130,14 +135,16 @@ def ordering(Z: int, N: int) -> list[int]:
 
 def check(max_a: int = 12) -> int:
     """DP minimum equals the exhaustive minimum for every Z + N <= max_a."""
+    _kernel()
+    tie_tol = _tie_tol()
     n = 0
     for A in range(2, max_a + 1):
         for Z in range(0, A + 1):
             word, val, _ = ground_state(Z, A - Z)
-            assert abs(phi_nuc(word) - val) < TIE_TOL, (Z, A - Z)
+            assert abs(phi_nuc(word) - val) < tie_tol, (Z, A - Z)
             m = min(phi_nuc(["p" if i in s else "n" for i in range(A)])
                     for s in map(set, itertools.combinations(range(A), Z)))
-            assert abs(m - val) < TIE_TOL, (Z, A - Z)
+            assert abs(m - val) < tie_tol, (Z, A - Z)
             n += 1
     print(f"check: DP minimum == exhaustive minimum for {n} nuclei, A <= {max_a}")
     return n

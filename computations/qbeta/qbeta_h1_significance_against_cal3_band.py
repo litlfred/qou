@@ -88,19 +88,19 @@ from qbeta_utils import c3_target_at, c3_sigma_at_q, substrate_ladder_quantities
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 60
 
-ME = mp.mpf(str(C.M_E_MEV))
-QCOD = mp.mpf(str(C.Q_BETA_MEV))
-with mp.workdps(60):
-    VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
+with mp.workdps(max(60, mp.mp.dps)):
+    ME = mp.mpf(str(C.M_E_MEV))
+    QCOD = mp.mpf(str(C.Q_BETA_MEV))
+    with mp.workdps(60):
+        VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
 
-# The band is DERIVED below; cross-checked against the shared live helper
-# qbeta_utils.c3_sigma_at_q (CODATA 2022). The older corpus quote 1.262 was the
-# CODATA-2018-era figure and is superseded (PR 12428); it is not used.
-QUOTED_SIGMA_C3 = c3_sigma_at_q(q_at(60))
-# The genericity window width, from sleak_offset_genericity_check.py.
-GENERICITY_WINDOW_WIDTH = mp.mpf("0.0491423421")
+    # The band is DERIVED below; cross-checked against the shared live helper
+    # qbeta_utils.c3_sigma_at_q (CODATA 2022). The older corpus quote 1.262 was the
+    # CODATA-2018-era figure and is superseded (PR 12428); it is not used.
+    QUOTED_SIGMA_C3 = c3_sigma_at_q(q_at(60))
+    # The genericity window width, from sleak_offset_genericity_check.py.
+    GENERICITY_WINDOW_WIDTH = mp.mpf("0.0491423421")
 
 
 def _head_sha() -> str:
@@ -124,6 +124,11 @@ def _sigma_qbeta() -> tuple[mp.mpf, str]:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q_p = q_at()
     q_m = q_muon_at()
     sigma_qb, qb_quoted = _sigma_qbeta()

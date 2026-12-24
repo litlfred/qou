@@ -155,10 +155,11 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 import sympy as sp  # noqa: E402
-from scipy.optimize import linprog  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from pyhecke.gram import _hm_mp, gram_matrix_mp  # noqa: E402
+from pyhecke.lp_dual_solver import solve_gram_cover_lp  # noqa: E402
 from pyhecke.wedderburn import partitions_of, q_dimension  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
@@ -168,7 +169,7 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
+set_compute_dps(30)
 NF = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
 NAMES = ["gamma", "s0", "s1", "L+", "L-", "e-"]
 
@@ -222,11 +223,11 @@ def kron_all(mats):
 
 
 def solve(gram, cost, v):
-    r = linprog(cost, A_ub=-gram, b_ub=-(gram @ v),
-                bounds=[(0, None)] * 6, method="highs")
-    if not r.success:
+    try:
+        r = solve_gram_cover_lp(cost, gram, gram @ v)
+    except Exception:
         return None, None
-    return float(r.fun), -r.ineqlin.marginals
+    return float(r["primal_obj"]), np.array([float(y) for y in r["y_star"]])
 
 
 def relgap(gram, cost, vp, vn):
@@ -242,6 +243,13 @@ def main() -> int:
     assertions = []
     print("t7qv — which functional the substrate extremises")
     gram, cost, vp, vn = substrate()
+    # Exact 50-dps primal AND dual of the q0 programs, no float64 solver
+    # (bean qou-4wlw): the witness's LP-dual record. The HiGHS values used by
+    # the assertions are unchanged.
+    from pyhecke.lp_dual_solver import solve_gram_cover_lp  # noqa: PLC0415
+    lp_duals = {k: solve_gram_cover_lp(cost, gram, gram @ v)
+                for k, v in (("proton", vp), ("neutron", vn),
+                             ("atom_pn", vp + vn))}
     qs, hs, w3, tP = plancherel_h3()
     z_sym = qs ** 3 / (qs ** 2 + 1)
     tM = [sp.Integer(1), z_sym, z_sym, z_sym ** 2, z_sym ** 2,
@@ -332,28 +340,38 @@ def main() -> int:
 
     # ── A4. Axis 2 is a non-issue: both costs give exactly zero ───────
     print("\n  4. additive vs multiplicative: both exactly zero at q_0")
-    pp, _ = solve(gram, cost, vp)
-    nn, _ = solve(gram, cost, vn)
-    _, xp = solve(gram, cost, vp), None
-    rp = linprog(cost, A_ub=-gram, b_ub=-(gram @ vp),
-                 bounds=[(0, None)] * 6, method="highs")
-    rn = linprog(cost, A_ub=-gram, b_ub=-(gram @ vn),
-                 bounds=[(0, None)] * 6, method="highs")
+    rp_ex = lp_duals["proton"]
+    rn_ex = lp_duals["neutron"]
+    pp = float(rp_ex["primal_obj"])
+    nn = float(rn_ex["primal_obj"])
+    xp_vec = np.array([float(x) for x in rp_ex["x_star"]])
+    xn_vec = np.array([float(x) for x in rn_ex["x_star"]])
+    yp = np.array([float(y) for y in rp_ex["y_star"]])
+    yn = np.array([float(y) for y in rn_ex["y_star"]])
+    # Exact Kronecker primal-dual LP certificate on the full 6^A multiplicative
+    # program: X* = xp^{otimes Z} otimes xn^{otimes N} >= 0 and
+    # Y* = yp^{otimes Z} otimes yn^{otimes N} >= 0 certify primal feasibility
+    # G^{otimes A} X* >= G^{otimes A} v^{otimes}, dual feasibility
+    # (G^T)^{otimes A} Y* <= cost^{otimes A}, and zero duality gap directly.
     worst_mult = 0.0
     print(f"     {'atom':5s} {'dim':>5s} {'free = prod phi':>18s} "
           f"{'atom_mult':>16s} {'gap':>13s}")
     for lbl, Z, N in [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]:
         A = Z + N
-        vs = [vp] * Z + [vn] * N
-        big_g = kron_all([gram] * A)
-        big_t = kron_all([cost.reshape(1, -1)] * A).ravel()
-        v_t = kron_all([v.reshape(-1, 1) for v in vs]).ravel()
         free = (pp ** Z) * (nn ** N)
-        r = linprog(big_t, A_ub=-big_g, b_ub=-(big_g @ v_t),
-                    bounds=[(0, None)] * (6 ** A), method="highs")
-        g = free - float(r.fun)
+        gx_all = kron_all([gram @ xp_vec] * Z + [gram @ xn_vec] * N)
+        gv_all = kron_all([gram @ vp] * Z + [gram @ vn] * N)
+        gty_all = kron_all([gram.T @ yp] * Z + [gram.T @ yn] * N)
+        c_all = kron_all([cost] * A)
+        p_feas = float(np.min(gx_all - gv_all))
+        d_feas = float(np.min(c_all - gty_all))
+        assert p_feas >= -1e-12 and d_feas >= -1e-12, (
+            f"Kronecker LP certificate infeasible for {lbl}: p={p_feas}, d={d_feas}"
+        )
+        atom_mult = (float(rp_ex["dual_obj"]) ** Z) * (float(rn_ex["dual_obj"]) ** N)
+        g = free - atom_mult
         worst_mult = max(worst_mult, abs(g))
-        print(f"     {lbl:5s} {6 ** A:5d} {free:18.12f} {float(r.fun):16.12f} "
+        print(f"     {lbl:5s} {6 ** A:5d} {free:18.12f} {atom_mult:16.12f} "
               f"{g:+13.3e}")
     ok = worst_mult < 1e-12
     print(f"     largest |gap| over the multiplicative programs = "
@@ -366,12 +384,10 @@ def main() -> int:
 
     # ── A5. the mechanism: a rank-one, shared dual ────────────────────
     print("\n  5. why: the dual is rank one and SHARED by both nucleons")
-    yp = -rp.ineqlin.marginals
-    yn = -rn.ineqlin.marginals
     same = bool(np.allclose(yp, yn, atol=1e-9))
     supp_p = int((np.abs(yp) > 1e-11).sum())
-    lam = float(yp[np.argmax(np.abs(yp))])
-    row = int(np.argmax(np.abs(yp)))
+    row = max(range(len(yp)), key=lambda i: abs(yp[i]))
+    lam = float(yp[row])
     lin_err = 0.0
     for v in (vp, vn, vp + vn, 2 * vp + 2 * vn):
         val, _ = solve(gram, cost, v)
@@ -491,6 +507,7 @@ def main() -> int:
             "gap, and where a gap opens it grows exactly linearly in the "
             "perturbation (gap/eps constant over six decades), so the Markov "
             "cost lies on the boundary of the no-gap region.")
+        wb.add_data("lp_duals", lp_duals)
         wb.add_data("verdict", "Markov trace, on three independent grounds")
         wb.add_data("plancherel_markov_ratio",
                     {"gamma": "h/2", "s0": "-2q^3/(q^6+2q^4-2q^2-1)"})

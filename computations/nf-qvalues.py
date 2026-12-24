@@ -63,8 +63,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 from hecke_division import HeckeDivision, HeckeElement
-from q_parameter import Q as q0, Q_INV as qi0, HA, LN_Q
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0, HA_MP as HA
 from experimental_constants import (
     M_E_MEV,
     Q_NEUTRON_MEV, Q_NEUTRON_MEV_ERR,
@@ -82,7 +84,7 @@ div = HeckeDivision(q_val=q0)
 
 def nf_net(elem):
     """Augmentation: Σ_w c_w  (evaluate all generators at 1)."""
-    return sum(elem.terms.values())
+    return sum(elem.terms.values(), mpmath.mpf(0))
 
 
 def build_nf(types, with_B3=False):
@@ -135,7 +137,7 @@ sep = "─" * 72
 print(SEP)
 print("NF Q-VALUE COMPUTATION — corrected Hecke σ⁻¹ = σ − (q−q⁻¹)")
 print(SEP)
-print(f"\nSubstrate:  q₀ = {q0:.10f},  h = q−q⁻¹ = {HA:.10f}")
+print(f"\nSubstrate:  q₀ = {mpmath.nstr(q0, 12)},  h = q−q⁻¹ = {mpmath.nstr(HA, 12)}")
 print("\nCrossing convention:")
 print(f"  pp → σ:          T(1,  0   ) = [[h, 1],[1,  0   ]]")
 print(f"  nn → σ⁻¹:        T(1, −h   ) = [[0, 1],[1, −h   ]]")
@@ -158,25 +160,25 @@ print()
 print("  Computing NF(neutron [u,d,d]) ...", end=" ", flush=True)
 nf_n, net_n, t_n = build_nf(['p','n','n'], with_B3=True)
 print(f"done  ({t_n:.3f}s)")
-print(f"  net(n) = Σ c_w = {net_n:+.10f}")
+print(f"  net(n) = Σ c_w = {mpmath.nstr(net_n, 12)}")
 print("  Terms:")
 for lbl, c in nf_terms_str(nf_n):
-    print(f"      {c:+.10f}  ·  {lbl}")
+    print(f"      {mpmath.nstr(c, 12)}  ·  {lbl}")
 
 print()
 print("  Computing NF(proton [u,u,d]) ...", end=" ", flush=True)
 nf_p, net_p, t_p = build_nf(['p','p','n'], with_B3=True)
 print(f"done  ({t_p:.3f}s)")
-print(f"  net(p) = Σ c_w = {net_p:+.10f}")
+print(f"  net(p) = Σ c_w = {mpmath.nstr(net_p, 12)}")
 print("  Terms:")
 for lbl, c in nf_terms_str(nf_p):
-    print(f"      {c:+.10f}  ·  {lbl}")
+    print(f"      {mpmath.nstr(c, 12)}  ·  {lbl}")
 
 delta_q = net_n - net_p          # quark-level Δ(net)
 E_q = Q_NEUTRON_MEV / delta_q   # quark-level energy scale
 
 print()
-print(f"  Δ_q = net(n) − net(p) = {delta_q:+.10f}")
+print(f"  Δ_q = net(n) − net(p) = {mpmath.nstr(delta_q, 12)}")
 print()
 print(f"  Quark-level energy scale:")
 print(f"    E_q = Q_NEUTRON / Δ_q = {mpmath.nstr(Q_NEUTRON_MEV, 12)} / ({mpmath.nstr(delta_q, 14)})")
@@ -227,22 +229,22 @@ for Z, N, name, Q_exp, Q_exp_err in ISOTOPES:
 
     print(f"    NF(parent)  ...", end=" ", flush=True)
     _, net_par, t1 = build_nf(types_par)
-    print(f"net = {net_par:+.8f}  ({t1:.3f}s)")
+    print(f"net = {mpmath.nstr(net_par, 10)}  ({t1:.3f}s)")
 
     print(f"    NF(daughter)...", end=" ", flush=True)
     _, net_dau, t2 = build_nf(types_dau)
-    print(f"net = {net_dau:+.8f}  ({t2:.3f}s)")
+    print(f"net = {mpmath.nstr(net_dau, 10)}  ({t2:.3f}s)")
 
     delta_A = net_par - net_dau
     r       = delta_A / delta_q          # suppression ratio
     Q_pred  = delta_A * E_q
-    err_pct = (Q_pred - Q_exp) / Q_exp * 100.0
+    err_pct = (Q_pred - Q_exp) / Q_exp * 100
 
-    print(f"    Δ_A   = {delta_A:+.8f}")
-    print(f"    r = Δ_A/Δ_q = {r:+.6f}")
+    print(f"    Δ_A   = {mpmath.nstr(delta_A, 10)}")
+    print(f"    r = Δ_A/Δ_q = {mpmath.nstr(r, 8)}")
     print(f"    Q_pred = Δ_A × E_q = {mpmath.nstr(Q_pred, 9)} MeV")
-    print(f"    Q_obs  = {Q_exp:.5f} ± {Q_exp_err:.5f} MeV")
-    print(f"    Error  = {err_pct:+.1f}%")
+    print(f"    Q_obs  = {mpmath.nstr(Q_exp, 7)} ± {mpmath.nstr(Q_exp_err, 5)} MeV")
+    print(f"    Error  = {mpmath.nstr(err_pct, 6)}%")
     print()
 
     iso_results.append({
@@ -264,12 +266,12 @@ print(f"  {'Decay':>14}  {'Q_pred':>9}  {'Q_obs':>9}  {'r=Δ_A/Δ_q':>10}  {'err
 print(f"  {'-'*14}  {'-'*9}  {'-'*9}  {'-'*10}  {'-'*7}")
 for r in iso_results:
     print(f"  {r['name']:>14}  {mpmath.nstr(r['Q_pred_MeV'], 9):9}  {mpmath.nstr(r['Q_exp_MeV'], 9):9}"
-          f"  {r['r_suppression']:10.4f}  {r['error_pct']:+6.1f}%")
+          f"  {mpmath.nstr(r['r_suppression'], 6):>10}  {mpmath.nstr(r['error_pct'], 6):>6}%")
 print()
 print("  Diagnosis:")
-print(f"    • Δ_q (free neutron, quark level) = {delta_q:+.6f}")
+print(f"    • Δ_q (free neutron, quark level) = {mpmath.nstr(delta_q, 8)}")
 print(f"    • For ³H:  Δ_A ≈ Δ_q → r ≈ 1 → Q_pred ≈ Q_NEUTRON = {mpmath.nstr(Q_NEUTRON_MEV, 8)} MeV")
-print(f"      But observed Q(³H) = {Q_TRITIUM_MEV:.5f} MeV — factor {Q_NEUTRON_MEV/Q_TRITIUM_MEV:.0f}× too large.")
+print(f"      But observed Q(³H) = {mpmath.nstr(Q_TRITIUM_MEV, 7)} MeV — factor {mpmath.nstr(Q_NEUTRON_MEV/Q_TRITIUM_MEV, 4)}× too large.")
 print()
 print("  Root cause:")
 print("    The nucleon-level model captures only inter-nucleon crossing type")

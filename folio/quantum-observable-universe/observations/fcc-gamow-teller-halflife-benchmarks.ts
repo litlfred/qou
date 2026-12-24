@@ -7,6 +7,7 @@ export default remark({
   interprets: "prop:fcc-gamow-teller-selection",
   uses: [
     "prop:fcc-gamow-teller-selection",
+    "prop:tensor-operator-triangle-selection",
   ],
   computation: {
     engine: "mpmath",
@@ -20,6 +21,9 @@ export default remark({
     "behrens-buhring1982",
     "ame2020",
     "mayer1949",
+    "gysbers-etal2019",
+    "xu-etal2026",
+    "zhou-wang-sun2025",
   ],
   tags: [
     "beta-decay",

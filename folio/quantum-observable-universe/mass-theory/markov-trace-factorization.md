@@ -11,7 +11,7 @@ $$
 
 Each factor $\hat{V}_i = z \cdot a_i + b_i$ is a rational function of $q$ (since $z = q^3/(q^2+1)$), with coefficients in $\mathbb{Z}[\tfrac12]$. The full trace is their product.
 
-The grouping hypothesis is essential. Letters at adjacent generators do not commute, so a word that interleaves them, such as $\sigma_1\sigma_2\sigma_1$ or the Borromean core $(\sigma_1\sigma_2^{-1})^3$, cannot be regrouped into this form, and its trace does not factor: $\mathrm{tr}_M(\sigma_1\sigma_2\sigma_1) = h z^2 + z \neq z^3$.
+The grouping hypothesis is essential. Letters at adjacent generators do not commute, so a word that interleaves them, such as the Borromean core $(\sigma_1\sigma_2^{-1})^3$, cannot in general be regrouped into this form, and its trace need not factor. Some interleaved words can be regrouped up to cyclic permutation: $\sigma_1\sigma_2\sigma_1$ is not grouped, but by cyclicity of the trace $\mathrm{tr}_M(\sigma_1\sigma_2\sigma_1) = \mathrm{tr}_M(\sigma_1^2\sigma_2)$, which is grouped, and with $\sigma_1^2 = h\sigma_1 + 1$ the trace factors as $(hz + 1)\,z = hz^2 + z$, which differs from $z^3$.
 
 **The :refterm[transfer matrix]{#transfer-matrix-operator} IS the polynomial.**
 At each crossing between nucleons $i$ and $j$, the transfer matrix

@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2604.06806v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-2604.06806v1",
+  "contains": [
+    "library/arxiv-2604.06806v1/sections/page-001",
+    "library/arxiv-2604.06806v1/sections/page-002",
+    "library/arxiv-2604.06806v1/sections/page-003",
+    "library/arxiv-2604.06806v1/sections/page-004",
+    "library/arxiv-2604.06806v1/sections/page-005",
+    "library/arxiv-2604.06806v1/sections/page-006",
+    "library/arxiv-2604.06806v1/sections/page-007",
+    "library/arxiv-2604.06806v1/sections/page-008",
+    "library/arxiv-2604.06806v1/sections/page-009",
+    "library/arxiv-2604.06806v1/sections/page-010",
+    "library/arxiv-2604.06806v1/sections/page-011",
+    "library/arxiv-2604.06806v1/sections/page-012",
+    "library/arxiv-2604.06806v1/sections/page-013",
+    "library/arxiv-2604.06806v1/sections/page-014",
+    "library/arxiv-2604.06806v1/sections/page-015",
+    "library/arxiv-2604.06806v1/sections/page-016",
+    "library/arxiv-2604.06806v1/sections/page-017",
+    "library/arxiv-2604.06806v1/sections/page-018",
+    "library/arxiv-2604.06806v1/sections/page-019",
+    "library/arxiv-2604.06806v1/sections/page-020",
+    "library/arxiv-2604.06806v1/sections/page-021"
+  ],
+  "provenance": "ingested",
+  "meta": {
+    "doc_id": "arxiv-2604.06806v1",
+    "source_file": "2604.06806v1.pdf",
+    "source_sha256": "b2ebc43f9942b01872771b5a1461afbe36d4932fc57c8b34c1ff68c769035aad",
+    "granularity": "page",
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

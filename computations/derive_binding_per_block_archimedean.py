@@ -97,25 +97,26 @@ def main() -> int:
         T_free = fabs(sum(y[l] * free[l] for l in free))
         T_atom = fabs(sum(y[l] * atom[l] for l in atom))
         dscalar = T_free - T_atom
-        row = {"AME": float(AME_B[name])}
+        row = {"AME": AME_B[name]}
         for tag, E0 in (("𝔈₀", E0_substrate), ("Qβ", E0_qbeta)):
             Bpb = E0 * dperblock
             Bsc = E0 * dscalar
-            row[f"B_perblock_{tag}"] = float(Bpb)
-            row[f"err_perblock_{tag}"] = float((Bpb - AME_B[name]) / AME_B[name])
-            row[f"B_scalar_{tag}"] = float(Bsc)
-            row[f"err_scalar_{tag}"] = float((Bsc - AME_B[name]) / AME_B[name])
+            row[f"B_perblock_{tag}"] = Bpb
+            row[f"err_perblock_{tag}"] = (Bpb - AME_B[name]) / AME_B[name]
+            row[f"B_scalar_{tag}"] = Bsc
+            row[f"err_scalar_{tag}"] = (Bsc - AME_B[name]) / AME_B[name]
         results[name] = row
         print(f"── {name}  AME={float(AME_B[name]):7.3f} MeV")
-        print(f"     per-block:  𝔈₀ {row['B_perblock_𝔈₀']:8.3f} ({row['err_perblock_𝔈₀']*100:+7.1f}%)   "
-              f"Qβ {row['B_perblock_Qβ']:8.3f} ({row['err_perblock_Qβ']*100:+7.1f}%)")
-        print(f"     scalar:     𝔈₀ {row['B_scalar_𝔈₀']:8.3f} ({row['err_scalar_𝔈₀']*100:+7.1f}%)   "
-              f"Qβ {row['B_scalar_Qβ']:8.3f} ({row['err_scalar_Qβ']*100:+7.1f}%)")
+        print(f"     per-block:  𝔈₀ {float(row['B_perblock_𝔈₀']):8.3f} ({float(row['err_perblock_𝔈₀']*100):+7.1f}%)   "
+              f"Qβ {float(row['B_perblock_Qβ']):8.3f} ({float(row['err_perblock_Qβ']*100):+7.1f}%)")
+        print(f"     scalar:     𝔈₀ {float(row['B_scalar_𝔈₀']):8.3f} ({float(row['err_scalar_𝔈₀']*100):+7.1f}%)   "
+              f"Qβ {float(row['B_scalar_Qβ']):8.3f} ({float(row['err_scalar_Qβ']*100):+7.1f}%)")
 
     # A-growth of the derived per-block binding (no fit)
     g_pb = results["4He"]["B_perblock_𝔈₀"] / results["D"]["B_perblock_𝔈₀"]
-    print(f"\nDerived per-block A-growth B(⁴He)/B(D) = {g_pb:.2f}  (AME 12.72)")
+    print(f"\nDerived per-block A-growth B(⁴He)/B(D) = {float(g_pb):.2f}  (AME 12.72)")
 
+    import mpmath as _mp
     wb = WitnessBuilder("derive-binding-per-block-archimedean", engine="mpmath")
     wb.set_description(
         "DERIVATION (0 fit): per-block archimedean realization of binding "
@@ -123,19 +124,22 @@ def main() -> int:
         "(𝔈₀=m_e/(q₀(q₀−1)) and Q_β). Observe-per-block (Σ|·|) vs scalar "
         "collapse (|Σ·|). y_λ Wenzl, χ^λ Hoefsmit. AME comparison only."
     )
-    wb.add_parameter("E0_substrate_MeV", float(E0_substrate))
-    wb.add_parameter("E0_qbeta_MeV", float(E0_qbeta))
-    wb.add_data("per_atom", results)
-    wb.add_data("derived_A_growth_perblock_E0", float(g_pb))
+    wb.add_parameter("E0_substrate_MeV", _mp.nstr(E0_substrate, 20))
+    wb.add_parameter("E0_qbeta_MeV", _mp.nstr(E0_qbeta, 20))
+    wb.add_data("per_atom", {
+        k: {rk: _mp.nstr(rv, 20) for rk, rv in row.items()}
+        for k, row in results.items()
+    })
+    wb.add_data("derived_A_growth_perblock_E0", _mp.nstr(g_pb, 20))
     # honest assertion: report whether the 0-fit derivation lands within 50%
-    worst = max(fabs(mpf(str(results[k]["err_perblock_𝔈₀"]))) for k in CHI)
+    worst = max(fabs(results[k]["err_perblock_𝔈₀"]) for k in CHI)
     wb.add_assertion(
         name="per_block_archimedean_derivation_computed_zero_fit",
         computed=str(int(worst < 1e9)),  # always true; this is a derivation record
         expected="1",
         tolerance=0,
         source=(f"0-fit per-block derivation computed for D/T/³He/⁴He; worst "
-                f"|err|(𝔈₀)={float(worst)*100:.0f}%. Recorded for comparison "
+                f"|err|(𝔈₀)={_mp.nstr(worst*100, 4)}%. Recorded for comparison "
                 "against the scalar collapse; no parameter was tuned."),
     )
     out = wb.save()

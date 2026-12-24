@@ -101,6 +101,25 @@ dimension of the `expo-milnor-clarity` QA param (below):
    as "clearly"). Over-explaining the obvious and hand-waving the hard
    part are the same defect: both waste the reader's attention.
 
+### Three exemplars: Milnor, Hatcher, Vakil (owner, 2026-12-19)
+
+The exposition audit reads every block against three authors, not one.
+Owner, verbatim: *"milnor audit = milnor + hatcher + the third person"*,
+the third being Vakil, the other exemplar already held for overviews
+([`section-overview`](section-overview.md) §Exemplars; excerpts in
+[`docs/exposition-exemplars/`](../../docs/exposition-exemplars/)).
+
+| Exemplar | What a block takes from it | Hallmarks it sharpens |
+|---|---|---|
+| **Milnor** (*Morse Theory*, *Characteristic Classes*) | Economy: short declarative sentences, no wasted words, heavy tools framed as the exact tool. | H1, H4, H6, H7 |
+| **Hatcher** (*Algebraic Topology*, Ch. 1 opening) | The problem first, in one sentence, then one guiding image or example before the formal definition ("let us look at a few preliminary examples before giving the formal definitions"). | H2, H3 |
+| **Vakil** (*The Rising Sea*, §1.1) | Motivation that names the bottleneck the new object removes, built from things the reader already knows; a forward reference states a logical dependency, never a table of contents. | H3, H5, H8 |
+
+A block passes the audit when it reads as economical as Milnor, opens on
+its problem and a concrete anchor as Hatcher does, and motivates each new
+object by the obstacle it clears as Vakil does. Short attributed quotes
+only; the books stay in qou-private (light-ingest rule, 2026-12-04).
+
 These are enforced two ways: (a) as **author guidance** here in the
 one-voice profile — write to them from the first draft; and (b) as an
 explicit **agentic-QA sidecar param**, `expo-milnor-clarity`, an
@@ -660,7 +679,7 @@ and voice across all chapters:
 
 | Element | Notation | First introduced |
 |---------|----------|-----------------|
-| Category | $\mathbf{Rep}(\mathrm{SU}(2))$ | Ch 1 |
+| Category | $\mathrm{Rep}(\mathrm{SU}(2))$ | Ch 1 |
 | Frobenius-Hopf object | $A = \mathcal{O}(\mathrm{SU}(2))$ | Ch 1 |
 | Fundamental rep | $V = V_{1/2} \cong \mathbb{C}^2$ | Ch 1 |
 | Basis | $\{e_1, e_2\}$ for $V$ | Ch 1 |

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T16:16:44Z",
+        "reviewed_sha": "35652d520658ed1642e3f55ad41439e92b9eb349",
+        "field_hash": {
+          "md": "9e5f03b7e086",
+          "ts": "23bf41d41a0a",
+          "proof_md": "49d5205ebdac"
+        },
+        "result": "pass",
+        "evidence": "PASS. Statement, narrative proof and Lean agree. The defect found at 4b8375b355 is corrected: the closure of the second strand has T_{ln}, as in the Lean. All paper-local imports and the block recompiled at this commit with default options; axioms: propext, Classical.choice, Quot.sound. DEFINITIONS (Coaction.lean): coact b T sends b_j to sum_i b_i x T_ij; coact2 b T sends b_k x b_l to sum b_i x b_j x T_ik T_jl; 'commutes' is coaction o f = (f x id_H) o coaction. These are the two coactions displayed in the statement. cupCapEnd b q has the values the text gives for E. The hypothesis hV is that every R-linear map of V commuting with the coaction is a scalar, as in the text; the Lean conclusion (commutes iff there is a unique pair) contains both directions and the uniqueness. The new sentence of the proof, that commuting with the coaction on V means Tf = fT, is commutes_coact_iff. The binary dihedral claim now says 'over the complex numbers' and is right (four summands for order 8, three for the larger groups). The rest of the proof is unchanged since the first reading, where every step was rederived."
+      }
+    ]
+  }
+}

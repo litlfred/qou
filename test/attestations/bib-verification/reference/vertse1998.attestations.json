@@ -1,0 +1,53 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "vertse1998",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 566,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-nucl-th-9802014v1/arxiv-nucl-th-9802014v1.pdf"
+        },
+        "id": "vertse1998",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-nucl-th-9802014v1. Source: https://arxiv.org/abs/nucl-th/9802014. Owner upload 2026-12-11; copy held in litlfred/qou-private library/arxiv-nucl-th-9802014v1/.",
+        "relevance": {
+          "verdict": "core",
+          "rationale": "Shell corrections for finite-depth potentials with the continuum handled through resonances. The plateau condition of Strutinsky smoothing seldom holds for such potentials, so it proposes a new recipe for E_shell and compares it with the Wigner-Kirkwood expansion; it also recalls that Strutinsky equals Wigner-Kirkwood only under the plateau condition. That is exactly the plateau test the dn2m thread runs (orders 2/4/6, widths 1.0-1.2).",
+          "keyResults": [
+            {
+              "locator": "Sec. II, eq. (8)",
+              "statement": "Plateau condition: the smoothed energy should be stationary in the smoothing width gamma; for finite-depth potentials it usually fails."
+            },
+            {
+              "locator": "Sec. II (citing earlier proofs)",
+              "statement": "Strutinsky smoothing and the Wigner-Kirkwood expansion agree when the plateau condition holds."
+            },
+            {
+              "locator": "Abstract",
+              "statement": "Generalised Strutinsky smoothing with continuum agrees with Wigner-Kirkwood for weakly bound nuclei near the proton drip line; deviations remain for extreme cases."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "aid-proof",
+              "rationale": "dn2m thread: plateau condition and the Strutinsky = Wigner-Kirkwood equivalence under it. The Gauss-Hermite curvature-corrected smoothing preserves polynomials to degree M, an algebraic averaging fact that fits Carl's divided-power averaging rule."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:40:00.000Z"
+        }
+      }
+    }
+  ]
+}

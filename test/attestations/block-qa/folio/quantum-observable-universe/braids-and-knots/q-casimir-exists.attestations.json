@@ -318,6 +318,22 @@
         "reviewed_sha": "993ab3fdbebfeb432cfc17cb9443c6cff70c132d",
         "evidence": "QOU.UqSl2.Uq.casimir_central (q-casimir-exists.lean:196): over a field k with q ≠ 0, q − q⁻¹ ≠ 0, in Uq k q = RingQuot of the free algebra on E,F,K,K' by exactly the statement's relations (KK'=K'K=1, KE=q²EK, KF=q⁻²FK, EF−FE=(K−K')/(q−q⁻¹)), qCasimir commutes with every element (induction over the free algebra). Lean's qCasimir = FE + (qK+q⁻¹K')/(q−q⁻¹)² omits the scalar −(q+q⁻¹)/(q−q⁻¹)² of the .md's C_q; a scalar is central, so the two centrality statements are equivalent. Sorry-free (lean-verify).",
         "notes": "Independent reviewer (did not author). Minor: the .ts caveat of 2026-11-15 saying the claim is 'open in Lean, bean qou-n2un' is now out of date. Bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "050c73e7b53b",
+          "ts": "e7bc61494440",
+          "lean": "3bc49dedb39e",
+          "lean_statement": "06763b345d63"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e35019222c3d3a20c8b4993c35167e13f98a745d",
+        "evidence": "qCasimir_mem_center: same ring, units and element. The narrative checks commutation with K, E and F directly; the Lean checks the same three (mem_center_of), writing the E and F computations as invariance under sigma (gap_add_shift)."
       }
     ],
     "proof-rater-strategy-clarity": [

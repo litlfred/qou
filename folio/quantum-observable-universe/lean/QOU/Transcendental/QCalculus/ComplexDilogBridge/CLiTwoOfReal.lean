@@ -1,5 +1,7 @@
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
+import QOU.Transcendental.QCalculus.ComplexDilogarithm.CLiTwoExtOneIm
 import QOU.Transcendental.MathlibExt.DilogReflection
+import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
 
 /-!
 # `ComplexDilogBridge`, step 1 of 4: `cLiTwo_ofReal`

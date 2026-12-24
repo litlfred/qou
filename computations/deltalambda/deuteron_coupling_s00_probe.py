@@ -152,12 +152,39 @@ def main() -> int:
     b = [mp.mpf(0)] + [(I[n] / n) / mp.gamma(mp.mpf(n) / 2 + 1) for n in range(1, N + 1)]
     p, qd = mp.pade(b, N // 2, N // 2)
 
-    def Bhat(xi):
-        return mp.polyval(p[::-1], xi) / mp.polyval(qd[::-1], xi)
+    import numpy as _np
+    L = N // 2
+    _C = _np.zeros((L, L), dtype=float)
+    for _i in range(1, L):
+        _C[_i, _i - 1] = 1.0
+    _qlead = float(qd[L])
+    for _i in range(L):
+        _C[_i, L - 1] = -float(qd[_i]) / _qlead
+    _qdp = [k * qd[k] for k in range(1, L + 1)]
+    _poles_xi = []
+    for _e in _np.linalg.eigvals(_C):
+        _z = mp.mpc(float(_e.real), float(_e.imag))
+        for _ in range(8):
+            _z -= mp.polyval(qd[::-1], _z) / mp.polyval(_qdp[::-1], _z)
+        _poles_xi.append(_z)
+    _c0 = p[L] / qd[L]
+    _res_xi = [mp.polyval(p[::-1], xk) / mp.polyval(_qdp[::-1], xk) for xk in _poles_xi]
+
+    def _J1_exact(z):
+        if abs(mp.im(z)) < mp.mpf("1e-35"):
+            ez2 = mp.exp(-z * z)
+            return mp.sqrt(mp.pi) + z * ez2 * (-mp.ei(z * z) - mp.pi * mp.erfi(z))
+        sgn = 1 if mp.im(z) > 0 else -1
+        ez2 = mp.exp(-z * z)
+        j0 = (ez2 * mp.e1(-z * z) + sgn * 1j * mp.pi * ez2 * mp.erfc(-sgn * 1j * z)) / 2
+        return mp.sqrt(mp.pi) + 2 * z * j0
 
     def P(x, eps):
-        return mp.quad(lambda u: mp.e ** (-u) * Bhat(x * mp.sqrt(u) * mp.e ** (1j * eps)),
-                       [0, 1, 4, 12, 40])
+        alpha = x * mp.exp(1j * eps)
+        terms = [_c0]
+        for xk, rk in zip(_poles_xi, _res_xi):
+            terms.append((rk / alpha) * _J1_exact(xk / alpha))
+        return mp.fsum(terms)
 
     def med(x, eps):
         Pp, Pm = P(x, eps), P(x, -eps)

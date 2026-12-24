@@ -32,14 +32,14 @@ import pathlib
 import sys
 
 _HERE = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(_HERE), str(_HERE.parent)]
+sys.path[:0] = [str(_HERE), str(_HERE.parent), str(_HERE.parent / "substrate")]
 import _path_bridge  # noqa: E402,F401
 import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
 import ground_state_ordering_argmin_sweep as G  # noqa: E402
 
 CACHE = _HERE.parent / "ordering-cache.json"
-TOL = mp.mpf("1e-25")
 
 
 def make_phi(K):
@@ -69,8 +69,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--exhaustive-max-a", type=int, default=16)
     args = ap.parse_args()
-    mp.mp.dps = 40
-    K = G.Kernel(30)
+    set_compute_dps(60)
+    TOL = mp.mpf("1e-25")
+    K = G.Kernel(50)
     phi = make_phi(K)
     for w in ("nppn", "npnpnpnpnppn", "pnnpnp", "pnpnpnnnn"):
         assert abs(phi(list(w)) - G.phi_from_ordering(list(w), K)) < TOL, w

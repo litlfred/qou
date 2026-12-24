@@ -146,8 +146,10 @@ def main():
                      expected=1)
     # Preserve the legacy full-path scriptFile (build() emits the basename).
     out = wb.save(extra={
-        "scriptFile":
-        "computations/probes/binding_mayer_linked_cluster_probe.py"})
+        "scriptFile": "computations/probes/binding_mayer_linked_cluster_probe.py",
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Mayer linked-cluster decomposition tested against CODATA/AME binding energies; no q0 evaluation",
+    })
     print(f"\nwitness -> {out}")
     return 0
 

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-standard-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-standard-basis",
+  "kind": "proof",
+  "title": "Proof of the standard basis theorem",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
+  ],
+  "text": "hecke-standard-basis-proof.md",
+  "provenance": "authored"
+}

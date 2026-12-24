@@ -1,11 +1,10 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
-import Mathlib.Data.Real.Basic
 
 /-!
 # QOU.MathlibExt.PlancherelRestrictionIncoherent — `d_q(λ)²` weights do not restrict from `n = 4` to `n = 3`
@@ -48,25 +47,25 @@ which is why it is easy to miss at low working precision.
 
 namespace QOU.MathlibExt.PlancherelRestriction
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Balanced `q`-integers `[2]`, `[3]`, `[4]`. -/
-def b2 (q : K) : K := q + q⁻¹
-def b3 (q : K) : K := q ^ 2 + 1 + q⁻¹ ^ 2
-def b4 (q : K) : K := q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3
+noncomputable def b2 (q : K) : K := q + Ring.inverse q
+noncomputable def b3 (q : K) : K := q ^ 2 + 1 + Ring.inverse q ^ 2
+noncomputable def b4 (q : K) : K := q ^ 3 + q + Ring.inverse q + Ring.inverse q ^ 3
 
 /-- Per-character Plancherel weights `d_q(λ)² / f^λ` on `λ ⊢ 4` (unnormalised). -/
-def w4 (q : K) : Fin 5 → K
+noncomputable def w4 (q : K) : Fin 5 → K
   | 0 => 1                          -- (4)
-  | 1 => b3 q ^ 2 / 3               -- (3,1)
-  | 2 => (b4 q / b2 q) ^ 2 / 2      -- (2,2)
-  | 3 => b3 q ^ 2 / 3               -- (2,1,1)
+  | 1 => b3 q ^ 2 * Ring.inverse 3               -- (3,1)
+  | 2 => (b4 q * Ring.inverse (b2 q)) ^ 2 * Ring.inverse 2      -- (2,2)
+  | 3 => b3 q ^ 2 * Ring.inverse 3               -- (2,1,1)
   | 4 => 1                          -- (1⁴)
 
 /-- Per-character Plancherel weights `d_q(μ)² / f^μ` on `μ ⊢ 3` (unnormalised). -/
-def w3 (q : K) : Fin 3 → K
+noncomputable def w3 (q : K) : Fin 3 → K
   | 0 => 1                          -- (3)
-  | 1 => b2 q ^ 2 / 2               -- (2,1)
+  | 1 => b2 q ^ 2 * Ring.inverse 2               -- (2,1)
   | 2 => 1                          -- (1,1,1)
 
 /-- Restriction of the `n = 4` weights to `n = 3` by the branching rule. -/
@@ -79,28 +78,38 @@ def restrict (w : Fin 5 → K) : Fin 3 → K
 def Coherent (q : K) : Prop :=
   ∃ c : K, ∀ μ, restrict (w4 q) μ = c * w3 q μ
 
-/-- **Restriction coherence holds iff `[3]_q · (q − q⁻¹)⁴ = 0`.** -/
-theorem coherent_iff [CharZero K] (q : K) (hq : q ≠ 0) (h2 : b2 q ≠ 0) :
-    Coherent q ↔ b3 q * (q - q⁻¹) ^ 4 = 0 := by
-  have h4 : b4 q / b2 q = b3 q - 1 := by
-    rw [div_eq_iff h2]; unfold b2 b3 b4; field_simp; ring
+/-- **Restriction coherence holds iff `[3]_q · (q − Ring.inverse q)⁴ = 0`.** -/
+theorem coherent_iff (q : K) (h23 : IsUnit (6 : K)) (hq : IsUnit q) (h2 : IsUnit (b2 q)) :
+    Coherent q ↔ b3 q * (q - Ring.inverse q) ^ 4 = 0 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have u2 : IsUnit (2 : K) := isUnit_of_dvd_unit ⟨3, by norm_num⟩ h23
+  have u3 : IsUnit (3 : K) := isUnit_of_dvd_unit ⟨2, by norm_num⟩ h23
+  have e2 := Ring.mul_inverse_cancel _ u2
+  have e3 := Ring.mul_inverse_cancel _ u3
+  have h4 : b4 q * Ring.inverse (b2 q) = b3 q - 1 := by
+    have hb : b4 q = (b3 q - 1) * b2 q := by
+      unfold b2 b3 b4
+      linear_combination -(q + Ring.inverse q) * e
+    rw [hb, mul_assoc, Ring.mul_inverse_cancel _ h2, mul_one]
+  have hb2 : b2 q ^ 2 = b3 q + 1 := by unfold b2 b3; linear_combination 2 * e
+  have hd : (q - Ring.inverse q) ^ 2 = b3 q - 3 := by unfold b3; linear_combination -2 * e
   have key : restrict (w4 q) 1 - restrict (w4 q) 0 * w3 q 1
-      = - (b3 q * (q - q⁻¹) ^ 4) / 6 := by
-    simp only [restrict, w4, w3, h4]
-    unfold b2 b3
-    field_simp
-    ring
+      = - (b3 q * (q - Ring.inverse q) ^ 4) * (Ring.inverse 2 * Ring.inverse 3) := by
+    rw [show (q - Ring.inverse q) ^ 4 = ((q - Ring.inverse q) ^ 2) ^ 2 by ring, hd]
+    simp only [restrict, w4, w3, h4, hb2]
+    linear_combination (-2 * b3 q ^ 2 * Ring.inverse 3) * e2
+      + (Ring.inverse 2 * (b3 q + 1 - (b3 q - 1) ^ 2)) * e3
   constructor
   · rintro ⟨c, hc⟩
     have h0 := hc 0
     have h1 := hc 1
     simp only [w3, mul_one] at h0
-    have : restrict (w4 q) 1 - restrict (w4 q) 0 * w3 q 1 = 0 := by
-      rw [h1, h0]; simp [w3]
-    rw [key] at this
-    have h6 : (6 : K) ≠ 0 := by norm_num
-    have := (div_eq_zero_iff.mp this).resolve_right h6
-    exact neg_eq_zero.mp this
+    have h := key
+    rw [h1, h0] at h
+    have hu : IsUnit (Ring.inverse (2 : K) * Ring.inverse 3) := u2.ringInverse.mul u3.ringInverse
+    have h' : -(b3 q * (q - Ring.inverse q) ^ 4) * (Ring.inverse 2 * Ring.inverse 3) = 0 := by
+      rw [← h]; ring
+    simpa using (hu.mul_left_eq_zero.mp h')
   · intro h
     refine ⟨restrict (w4 q) 0, fun μ => ?_⟩
     fin_cases μ
@@ -112,19 +121,15 @@ theorem coherent_iff [CharZero K] (q : K) (hq : q ≠ 0) (h2 : b2 q ≠ 0) :
 /-- **For real `q > 0`, the Plancherel weights are restriction-coherent only at `q = 1`.**
     So for `q > 0`, `q ≠ 1`, no trace family on `H_3 ⊂ H_4` — no Markov trace at any
     parameter — carries quantum-Plancherel weights at both levels. -/
-theorem not_coherent_of_pos_of_ne_one (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
+theorem not_coherent_of_pos_of_ne_one [LinearOrder K] [IsStrictOrderedRing K] (q : K)
+    (h23 : IsUnit (6 : K)) (hu : IsUnit q) (h2 : IsUnit (b2 q)) (hq : 0 < q) (h1 : q ≠ 1) :
     ¬ Coherent q := by
-  have hq0 : q ≠ 0 := hq.ne'
-  have h2 : b2 q ≠ 0 := by unfold b2; positivity
-  rw [coherent_iff q hq0 h2]
+  rw [coherent_iff q h23 hu h2]
   have hb3 : b3 q ≠ 0 := by unfold b3; positivity
-  have hd : q - q⁻¹ ≠ 0 := by
+  have hd : q - Ring.inverse q ≠ 0 := by
     intro h
-    have hsq : q ^ 2 = 1 := by
-      have := sub_eq_zero.mp h
-      field_simp at this
-      linarith [this]
-    have : (q - 1) * (q + 1) = 0 := by ring_nf; linarith
+    have e := Ring.mul_inverse_cancel q hu
+    have : (q - 1) * (q + 1) = 0 := by linear_combination q * h + e
     rcases mul_eq_zero.mp this with h' | h'
     · exact h1 (by linarith)
     · linarith

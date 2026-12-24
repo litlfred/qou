@@ -60,6 +60,23 @@
         "reviewed_sha": "33c4f95a28d3a5935ffa86a5907d2a8bc3158772",
         "evidence": "Only change, in the commentary after the identity: 'cited, not formalised' becomes 'cited', and one interpretive sentence is added relating the symbol identity to the q = 1 counterpart of a step in the depth-2 identification conjecture; the sentence makes no claim used by the proof. Statement and the Lean-backed symbol identity unchanged.",
         "notes": "Re-review after PR #14455 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "f2a731d65261",
+          "ts": "e50cacae7026",
+          "lean": "0782f8f7c23e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T10:59:26.000Z",
+        "reviewed_sha": "cf989dd9e83a43e6d956980a00a8af11a2d01609",
+        "evidence": "Read statement, narrative proof, li11-depth-reduction.lean, Polylog/DepthTwo.lean and the LiOneOne modules side by side.",
+        "notes": "Reviewed by the agent that wrote the block. li11_depth_reduction_full: conjunct 1 is item 1 (hasSum_liOneOne for |y|<1, |xy|<1; both partial derivatives, which are the total differential); conjunct 2 is item 2 (LiOneOne_eq over any commutative Q-algebra, geometric series mk 1); conjunct 3 is item 3 with the 2-torsion remark. Proof paragraphs follow hasDerivAt_liOneOne, log_div_of_re_pos and hasSum_liOneOne, hasDerivAt_liOneOne_fst, coeff_Li_two_subst and sum_choose_smul, arg1 to arg3 and dehnSuslin2_li11_reduction. Satisfiable: x = y = 1/2."
       }
     ],
     "proof-substantive": [
