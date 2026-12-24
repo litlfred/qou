@@ -2,13 +2,12 @@
 # qou-snrz
 $schema: bean/1.0.0
 title: 'Result-completeness drain: lifting-and-descent and climax-volume-mass'
-status: todo
+status: in-progress
 type: epic
 tags:
-    - needs-worker
     - result-completeness
 created_at: 2026-12-07T23:30:13Z
-updated_at: 2026-12-24T00:50:54Z
+updated_at: 2026-12-24T00:53:44Z
 parent: qou-lpep
 ---
 
@@ -23,3 +22,5 @@ Had no parent (orphan). Parent set to `qou-lpep` by the owner-approved 2026-11-2
 36 child beans re-measured on main 8e2a805994: 26 completed; 7 (gfdj, k6um, w5z6, k8zg, 9nkf, zbg6, p1xe) have fixes on claude/project-thread-r08moh waiting for the owner card; wuwr waits for its refreshed verdict; 9az8 and k1t9 belong to the lane 3 patch. New formalisation beans: h7tg, e4fb, x2ob.
 
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. The seven children waiting on a card are completed. Next: check wuwr (refreshed verdict), 9az8 and k1t9, then close.
+
+2026-12-24: claimed by thread "Clear the stabilization platform chores".

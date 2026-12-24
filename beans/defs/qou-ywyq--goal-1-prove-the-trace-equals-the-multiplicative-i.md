@@ -2,13 +2,12 @@
 # qou-ywyq
 $schema: bean/1.0.0
 title: 'GOAL #1: prove the trace equals the multiplicative integral (def:mass-identity)'
-status: todo
+status: in-progress
 type: epic
 priority: critical
 tags:
-    - needs-worker
 created_at: 2026-10-10T14:43:05Z
-updated_at: 2026-12-24T00:50:54Z
+updated_at: 2026-12-24T00:53:44Z
 parent: b9cj
 ---
 
@@ -66,3 +65,5 @@ Ready PR opened: https://github.com/litlfred/qou/pull/9228 (head 5978c1eb262, Re
 2026-12-12 (cont.): owner card "PR: Lean and prose". PR https://github.com/litlfred/qou/pull/13908 (head bdbaf28bff9f, issue #13907): adds prop:mass-identity-kz-every-coupling (statement + narrative proof, lean.ref exists_tendsto_massClass_all) and splits the Lean one theorem per module under KohnoWeightedAllCouplings/ (adds tendsto_siteWeight_trace_all). KG check PASS, strangler ratchets clean, result-completeness case (a) with agreement review recorded. Awaiting merge steward.
 
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. PR 13908 is merged with prop:mass-identity-kz-every-coupling. Next: compare the goal with that statement, then close or name what is missing.
+
+2026-12-24: claimed by thread "Clear the stabilization platform chores".
