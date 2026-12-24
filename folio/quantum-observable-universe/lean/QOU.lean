@@ -3609,6 +3609,9 @@ import QOU.Nuclear.AdmissibleAgreementDeterminesClass
 import QOU.Nuclear.AfreeThetaConstraint
 import QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry
 import QOU.Nuclear.AlphaClusterFccSaturationAndPeak
+import QOU.Nuclear.AlphaFormationCeiling
+import QOU.Nuclear.AlphaNormOperator
+import QOU.Nuclear.AlphaPauliWeight
 import QOU.Nuclear.AlphaPreformationBound
 import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaSeniorityPreformation
