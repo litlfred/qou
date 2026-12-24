@@ -105,8 +105,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import json  # noqa: E402
+import math  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 import qbeta_ck_sseries_exact_rational as core  # noqa: E402
@@ -123,9 +125,84 @@ import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
 # reimplemented: pade / clean_poles / mapped_series / conformal_iterate.
 import qbeta_borel_conformal_pade_probe as cpade  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()
 HERE = Path(__file__).resolve().parent
 R3 = sp.sqrt(3)
+
+_MAPPED_BINOM_CACHE: dict[int, list[list[tuple[int, int]]]] = {}
+
+
+def _fast_mapped_series(b, A0, T):
+    """Exact O(T^2) evaluation of B(A0 * 4w/(1+w)^2) to order T using the
+    exact binomial expansion (4w/(1+w)^2)^n = sum_{k>=n} (-1)^{k-n} 4^n C(k+n-1, 2n-1) w^k."""
+    table = _MAPPED_BINOM_CACHE.get(T)
+    if table is None:
+        table = [[] for _ in range(T + 1)]
+        for n in range(1, T + 1):
+            four_n = 1 << (2 * n)
+            row = table[n]
+            for k in range(n, T + 1):
+                c = math.comb(k + n - 1, 2 * n - 1) * four_n
+                if (k - n) & 1:
+                    c = -c
+                row.append((k, c))
+        _MAPPED_BINOM_CACHE[T] = table
+    d = [mp.mpf(0)] * (T + 1)
+    d[0] = b[0]
+    a_pow = mp.mpf(1)
+    nmax = min(len(b) - 1, T)
+    for n in range(1, nmax + 1):
+        a_pow *= A0
+        bn_a = b[n] * a_pow
+        if bn_a == 0:
+            continue
+        for k, c in table[n]:
+            d[k] += bn_a * c
+    return d
+
+
+def _flint_roots_of(coeffs_lowhigh):
+    """Certified complex polynomial roots via FLINT acb_poly.roots() with
+    exact man_exp() ball conversion and automatic fallback to
+    cpade.certified_poly_roots if any ball radius exceeds 10^-dps."""
+    cl = list(coeffs_lowhigh)
+    while len(cl) > 1 and abs(cl[-1]) < mp.mpf("1e-55"):
+        cl.pop()
+    if len(cl) <= 1:
+        return []
+    dps = mp.mp.dps
+    try:
+        import flint
+        old_dps = flint.ctx.dps
+        try:
+            flint.ctx.dps = dps + 40
+            poly = flint.acb_poly([flint.acb(mp.nstr(c, dps + 10)) for c in cl])
+            tol = flint.arb(10) ** (-dps - 2)
+            rts = poly.roots(tol=tol, maxprec=(dps + 120) * 4)
+            eps = mp.mpf(10) ** (-dps)
+            out = []
+            for z in rts:
+                rm, re_e = z.real.mid().man_exp()
+                im, ie_e = z.imag.mid().man_exp()
+                rrm, rre = z.real.rad().man_exp()
+                irm, ire = z.imag.rad().man_exp()
+                re_v = mp.ldexp(mp.mpf(int(rm)), int(re_e))
+                im_v = mp.ldexp(mp.mpf(int(im)), int(ie_e))
+                rad = max(mp.ldexp(mp.mpf(int(rrm)), int(rre)),
+                          mp.ldexp(mp.mpf(int(irm)), int(ire)))
+                if rad > eps:
+                    return cpade.certified_poly_roots(list(reversed(cl)))
+                t = max(rad, eps * max(1, abs(mp.mpc(re_v, im_v))))
+                if abs(re_v) <= t:
+                    re_v = mp.mpf(0)
+                if abs(im_v) <= t:
+                    im_v = mp.mpf(0)
+                out.append(+re_v if im_v == 0 else +mp.mpc(re_v, im_v))
+            return out
+        finally:
+            flint.ctx.dps = old_dps
+    except Exception:
+        return cpade.certified_poly_roots(list(reversed(cl)))
 
 GATE_TOL = mp.mpf("0.15")     # pre-stated estimator-consistency tolerance
 PARITY_TOL = mp.mpf("0.25")   # per-parity coincidence tolerance (10-term series)
@@ -288,13 +365,26 @@ def gate_to_json(g):
 
 # ---------------------------------------------------------------------------
 def load_q0():
-    """Substrate q₀ from the canonical 50-digit pinning witness — the same
-    source the D-ladder generator itself reads."""
-    w = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))
-    return mp.mpf(w["derived_50_digit"]["q"])
+    """Substrate q₀: the proton pin (owner ruling 2026-11-28), read through
+    q_parameter so QOU_Q0_ANCHOR=muon still selects muon (bean qou-1c4y). It
+    read the muon anchor's definition, q-pinning-50-digit.witness.json."""
+    from q_parameter import q_at  # noqa: E402
+    return q_at(mp.mp.dps)
 
 
 def main() -> int:
+    _orig_roots_of = cpade.roots_of
+    _orig_mapped_series = cpade.mapped_series
+    cpade.roots_of = _flint_roots_of
+    cpade.mapped_series = _fast_mapped_series
+    try:
+        return _run_main()
+    finally:
+        cpade.roots_of = _orig_roots_of
+        cpade.mapped_series = _orig_mapped_series
+
+
+def _run_main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" D-ladder Jackson q-Borel / Écalle acceleration — odd-channel locator")
@@ -354,7 +444,7 @@ def main() -> int:
         slope = root_test_slope([b[k] for k in ks_slope], ks_slope)
         g = gate_on_series(b, CONFIGS_GRID)
         arm1_rows.append({
-            "s": float(s), "root_slope": mp.nstr(slope, 6),
+            "s": fmt(s), "root_slope": mp.nstr(slope, 6),
             "rho_rt": mp.nstr(g["rho_rt"], 8),
             "rho_dlog": (mp.nstr(g["rho_dlog"], 8) if g["rho_dlog"] else None),
             "gap": (mp.nstr(g["gap"], 4) if g["gap"] is not None else None),
@@ -390,7 +480,7 @@ def main() -> int:
         slope = root_test_slope([b[k] for k in ks_slope], ks_slope)
         g = gate_on_series(b, CONFIGS_GRID)
         arm2_rows.append({
-            "t": float(t), "root_slope": mp.nstr(slope, 6),
+            "t": fmt(t), "root_slope": mp.nstr(slope, 6),
             "rho_rt": mp.nstr(g["rho_rt"], 8),
             "rho_dlog": (mp.nstr(g["rho_dlog"], 8) if g["rho_dlog"] else None),
             "gap": (mp.nstr(g["gap"], 4) if g["gap"] is not None else None),
@@ -565,8 +655,8 @@ def main() -> int:
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
     wb.add_parameter("ORD_committed", ORD)
     wb.add_parameter("KMAX", KMAX)
-    wb.add_parameter("gate_tolerance", float(GATE_TOL))
-    wb.add_parameter("parity_tolerance", float(PARITY_TOL))
+    wb.add_parameter("gate_tolerance", fmt(GATE_TOL))
+    wb.add_parameter("parity_tolerance", fmt(PARITY_TOL))
     wb.add_parameter("q0", mp.nstr(q0, 50))
     wb.add_data("arm1_borel_leroy_scan", arm1_rows)
     wb.add_data("arm1_s_star", mp.nstr(s_star, 8) if s_star is not None else None)

@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.Polylog.Basic.NormTerm
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Core.PolylogTermAlgebra
 import Mathlib.NumberTheory.LSeries.RiemannZeta
@@ -12,7 +13,7 @@ import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
-# `Basic`, step 2 of 36: `realPolylog_eq_tsum_realTerm`
+# `Basic`, step 3 of 37: `realPolylog_eq_tsum_realTerm`
 
 Split from `QOU.Transcendental.MathlibExt.Polylog.Basic` so that each module carries one archimedean step
 (owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).

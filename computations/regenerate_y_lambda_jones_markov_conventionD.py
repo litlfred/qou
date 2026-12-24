@@ -10,8 +10,8 @@ with its producer (which sits in ``_deprecated/``):
 | consumer | kind |
 |---|---|
 | ``binding_a3plus_joint_ji_combiner.py:112`` (``["tables_by_n"]``) | live producer |
-| ``mass-theory/alpha-k-derivation-procedure-proof.md`` | content block |
-| ``mass-theory/wedderburn-bratteli-recursion.lean`` | content block sibling |
+| ``mass-archimedean-realisation/alpha-k-derivation-procedure-proof.md`` | content block |
+| ``mass-archimedean-realisation/wedderburn-bratteli-recursion.lean`` | content block sibling |
 | ``mass-theory/wedderburn-bratteli-recursion-proof.md`` | content block |
 
 ## What changes
@@ -60,6 +60,13 @@ Usage:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import sys
@@ -162,11 +169,15 @@ def verify(tables, checks, q, z_D) -> list[str]:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--check", action="store_true", help="verify without writing")
     args = ap.parse_args()
 
-    mp.mp.dps = DPS
     q = mp.mpf(Q0_STR)
     tables, checks, z_D = build(q)
     for n in sorted(tables):
@@ -230,7 +241,7 @@ def main() -> int:
         },
         "computedAt": datetime.now(timezone.utc).isoformat(),
     }
-    OUT.write_text(json.dumps(doc, indent=2) + "\n")
+    atomic_write_json(OUT, doc, indent=2, ensure_ascii=True)
     print(f"\nwrote {OUT.name}")
     return 0
 

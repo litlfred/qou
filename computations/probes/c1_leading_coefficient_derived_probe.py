@@ -540,7 +540,7 @@ def main() -> int:
     for name, (Z, N) in [("D", (1, 1)), ("T", (1, 2)), ("3He", (2, 1)), ("4He", (2, 2))]:
         log(f"cross-check {name} at q = 8/7 …")
         ex = tr_M_fraction(Z, N, False, q_rat) - tr_M_fraction(Z, N, True, q_rat)
-        ta, tf, _c, _w = TR.tr_m_atom_zn(Z, N, dps=50, q=q_mp)
+        ta, tf, _c, _w = TR.tr_m_atom_zn(Z, N, dps=50, q=q_mp, max_rows=2)
         kern = tf - ta
         exm = mp.mpf(ex.numerator) / ex.denominator
         rel = abs(exm - kern) / abs(kern)

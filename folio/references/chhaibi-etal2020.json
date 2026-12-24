@@ -1,0 +1,47 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chhaibi-etal2020",
+  "library": {
+    "docId": "mod-phi-convergence-approximation-of-discrete-measures-and-2",
+    "dir": "library/mod-phi-convergence-approximation-of-discrete-measures-and-2",
+    "pdf": "library/mod-phi-convergence-approximation-of-discrete-measures-and-2/mod-phi-convergence-approximation-of-discrete-measures-and-20yc5c6q3n.pdf",
+    "stage": "candidates",
+    "pages": 84,
+    "sections": 27
+  },
+  "type": "article-journal",
+  "title": "Mod-$\\phi$ convergence: Approximation of discrete measures and harmonic analysis on the torus",
+  "author": [
+    {
+      "family": "Chhaibi",
+      "given": "Reda"
+    },
+    {
+      "family": "Delbaen",
+      "given": "Freddy"
+    },
+    {
+      "family": "Méliot",
+      "given": "Pierre-Loïc"
+    },
+    {
+      "family": "Nikeghbali",
+      "given": "Ashkan"
+    }
+  ],
+  "container-title": "Annales de l'Institut Fourier",
+  "volume": "70",
+  "issue": "3",
+  "page": "1115-1197",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "number": "arXiv:1511.03922",
+  "DOI": "10.5802/aif.3332",
+  "URL": "https://doi.org/10.5802/aif.3332",
+  "note": "PDF library/mod-phi-convergence-approximation-of-discrete-measures-and-2/ — bibliographic data read from the title page of the held published version and the journal's page on 2026-12-22."
+}

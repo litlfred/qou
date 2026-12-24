@@ -43,11 +43,14 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 
 import json  # noqa: E402
-import math  # noqa: E402
 import time  # noqa: E402
 
+import mpmath as mp  # noqa: E402
+
+from _precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+set_compute_dps()
 HERE = pathlib.Path(__file__).resolve().parent
 
 # (label, Z, N, AME-witness key, doubly_magic, note)
@@ -65,28 +68,31 @@ ISOTOPES = [
 
 
 def _E0():
-    from q_parameter import Q
+    from q_parameter import q_at
     from codata_constants import M_E_MEV
-    q0 = float(Q() if callable(Q) else Q)
-    return float(M_E_MEV) / (q0 * (q0 - 1.0))
+    q0 = q_at(mp.mp.dps)
+    return mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 
 
 def _ame():
     return json.loads((HERE.parent / "ame-2020-binding-energies.witness.json").read_text())["data"]
 
 
-def _L(Z, N, dps=30):
+def _L(Z, N, dps=None):
     from tr_m_atom_via_transfer import tr_m_atom_zn
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=dps)
-    return math.log(float(tf) / float(ta))
+    use_dps = mp.mp.dps if dps is None else dps
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=use_dps, max_rows=2)
+    return mp.log(tf / ta)
 
 
 def main() -> int:
     t0 = time.monotonic()
+    set_compute_dps()
     E0 = _E0()
     ame = _ame()
     rows = []
-    print(f"  E0={E0:.4f} MeV   chasing B_sym residual (deuteron + magic-shell)")
+    deltas = {}
+    print(f"  E0={mp.nstr(E0, 6)} MeV   chasing B_sym residual (deuteron + magic-shell)")
     for label, Z, N, key, magic, note in ISOTOPES:
         ts = time.monotonic()
         try:
@@ -95,26 +101,27 @@ def main() -> int:
             print(f"  {label:>4} A={Z+N:<2} SKIP ({type(e).__name__})", flush=True)
             continue
         B_sym = E0 * L
-        B_ame = float(ame[key])
+        B_ame = mp.mpf(str(ame[key]))
         delta_sym = B_ame / B_sym
+        deltas[label] = delta_sym
         rows.append({"label": label, "Z": Z, "N": N, "A": Z + N,
                      "doubly_magic": magic, "note": note,
-                     "L": round(L, 5), "B_sym_MeV": round(B_sym, 4),
-                     "B_AME_MeV": round(B_ame, 4),
-                     "delta_lambda_sym": round(delta_sym, 4),
-                     "B_per_A_AME": round(B_ame / (Z + N), 4)})
+                     "L": fmt(L), "B_sym_MeV": fmt(B_sym),
+                     "B_AME_MeV": fmt(B_ame),
+                     "delta_lambda_sym": fmt(delta_sym),
+                     "B_per_A_AME": fmt(B_ame / (Z + N))})
         print(f"  {label:>4} A={Z+N:<2} {'MAGIC' if magic else '     '}  "
-              f"B_sym={B_sym:6.2f}  B_AME={B_ame:6.2f}  Δ_λ^sym={delta_sym:5.2f}  "
+              f"B_sym={mp.nstr(B_sym, 5):>6}  B_AME={mp.nstr(B_ame, 5):>6}  "
+              f"Δ_λ^sym={mp.nstr(delta_sym, 4):>5}  "
               f"({time.monotonic()-ts:.1f}s)  {note}", flush=True)
 
-    by = {r["label"]: r for r in rows}
     # H1 deuteron over-binds; H2 A=3 ≈ 1; H3 ⁴He under-binding peak vs neighbors
-    h1 = "D" in by and by["D"]["delta_lambda_sym"] < 0.8
-    h2 = all(k in by and 0.8 < by[k]["delta_lambda_sym"] < 1.25 for k in ("T", "3He"))
-    he4 = by.get("4He", {}).get("delta_lambda_sym")
-    neigh = [by[k]["delta_lambda_sym"] for k in ("3He", "6Li") if k in by]
+    h1 = "D" in deltas and deltas["D"] < mp.mpf("0.8")
+    h2 = all(k in deltas and mp.mpf("0.8") < deltas[k] < mp.mpf("1.25") for k in ("T", "3He"))
+    he4 = deltas.get("4He")
+    neigh = [deltas[k] for k in ("3He", "6Li") if k in deltas]
     h3 = he4 is not None and neigh and he4 > max(neigh)  # magic = local under-binding peak
-    be8 = by.get("8Be", {}).get("delta_lambda_sym")
+    be8 = deltas.get("8Be")
 
     w = WitnessBuilder("bsym-residual-shell-structure", engine="python+mpmath", start_time=t0)
     (w.set_description(
@@ -124,15 +131,15 @@ def main() -> int:
         "≈1, (H3) doubly-magic ⁴He is a local under-binding peak (shell closure > "
         "single-knot trace), (H4) ⁸Be 2α-cluster signature. No fit; NOT wired. Full "
         "magic-number confirmation needs ¹⁶O (Z=N=8) — AME+heavier trace, follow-up.")
-     .add_parameter("E0_MeV", round(E0, 6))
+     .add_parameter("E0_MeV", fmt(E0))
      .add_data("rows", rows)
      .add_data("hypotheses", {
          "H1_deuteron_over_binds": bool(h1),
          "H2_A3_clean_near_1": bool(h2),
          "H3_4He_magic_under_binding_peak": bool(h3),
-         "H4_8Be_alpha_cluster_delta": be8,
-         "deuteron_delta": by.get("D", {}).get("delta_lambda_sym"),
-         "4He_delta": he4,
+         "H4_8Be_alpha_cluster_delta": fmt(be8) if be8 is not None else None,
+         "deuteron_delta": fmt(deltas["D"]) if "D" in deltas else None,
+         "4He_delta": fmt(he4) if he4 is not None else None,
      })
      .add_data("interpretation",
                "B_sym = generic hyperbolic binding; residual deviations are the "

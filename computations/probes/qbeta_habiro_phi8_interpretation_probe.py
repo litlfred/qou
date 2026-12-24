@@ -65,6 +65,13 @@ from __future__ import annotations
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -83,7 +90,6 @@ import sympy as sp
 
 
 # 50-dps numerical specialization for any q0 checks (per AGENTS.md compute-author)
-mp.mp.dps = 65
 
 
 def log(msg: str) -> None:
@@ -103,6 +109,11 @@ def to_jsonable(obj: Any) -> Any:
 
 
 def main() -> dict[str, Any]:
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> dict[str, Any]:
     t0 = time.time()
     u = sp.Symbol("u")
     q = sp.Symbol("q")
@@ -441,7 +452,7 @@ def main() -> dict[str, Any]:
     out["scriptFile"] = os.path.basename(__file__)
     witness_path = os.path.join(here, "qbeta-habiro-phi8-interpretation.witness.json")
     with open(witness_path, "w") as f:
-        json.dump(to_jsonable(out), f, indent=2, sort_keys=False)
+        json.dump(to_jsonable(out), f, indent=2, sort_keys=False, default=_mpf_strict_json_default)
     log(f"Witness written: {witness_path}")
     log(f"Total time: {out['durationMs']} ms")
     return out

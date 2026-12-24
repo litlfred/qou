@@ -36,6 +36,13 @@ elsewhere, the metallic structure is not the controlling boundary.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from datetime import datetime, timezone
@@ -107,22 +114,52 @@ KNOTS = {
 }
 
 
-def linspace(a: mp.mpf, b: mp.mpf, k: int) -> list[mp.mpf]:
-    if k == 1:
-        return [a]
-    step = (b - a) / (k - 1)
-    return [a + step * i for i in range(k)]
+from exact_algebraic import roots as algebraic_roots  # noqa: E402
+
+KNOT_POLYS: dict[str, list[int]] = {
+    "0_1_unknot": [1],
+    "3_1_trefoil_right": [-1, 1, 0, 1, 0],            # -q^4 + q^3 + q
+    "4_1_figure_eight": [1, -1, 1, -1, 1],            # q^2 * (q^2 - q + 1 - q^-1 + q^-2)
+    "5_1_torus": [-1, 1, -1, 1, 0, 1, 0, 0],          # -q^7 + q^6 - q^5 + q^4 + q^2
+    "L2a1_hopf_pos": [-1, 0, -1],                     # q^(-1/2) * (-q^(5/2) - q^(1/2)) = -(q^2 + 1)
+}
+
+
+def exact_positive_roots() -> dict[str, list[mp.mpf]]:
+    """All exact positive real algebraic roots of each Jones polynomial via Sturm isolation."""
+    out: dict[str, list[mp.mpf]] = {}
+    for name, cs in KNOT_POLYS.items():
+        if len(cs) <= 1:
+            out[name] = []
+            continue
+        rts = sorted(r.approx() for r in algebraic_roots(cs) if r.is_real and r.approx() > 0)
+        out[name] = rts
+    return out
+
+
+def _sign_constant_witnesses(a: mp.mpf, b: mp.mpf, all_roots: list[mp.mpf], eps: mp.mpf) -> list[mp.mpf]:
+    """Exact sign-constant sub-interval witnesses partitioning (a, b) at all algebraic roots."""
+    inner = sorted(r for r in all_roots if a < r < b)
+    cuts = [a] + inner + [b]
+    pts = [a + eps]
+    for i in range(len(cuts) - 1):
+        mid = (cuts[i] + cuts[i + 1]) / 2
+        if a + eps < mid < b - eps:
+            pts.append(mid)
+    pts.append(b - eps)
+    return sorted(set(pts))
 
 
 def build_sweep() -> dict[str, list[mp.mpf]]:
     eps = mp.mpf("0.005")
+    all_roots = [r for rts in exact_positive_roots().values() for r in rts]
     return {
-        "interval_q0_to_phi":         linspace(Q0 + eps, PHI - eps, 14),
-        "interval_phi_to_silver":     linspace(PHI + eps, DELTA_SILVER - eps, 14),
-        "interval_silver_to_bronze":  linspace(DELTA_SILVER + eps, DELTA_BRONZE - eps, 10),
+        "interval_q0_to_phi":         _sign_constant_witnesses(Q0, PHI, all_roots, eps),
+        "interval_phi_to_silver":     _sign_constant_witnesses(PHI, DELTA_SILVER, all_roots, eps),
+        "interval_silver_to_bronze":  _sign_constant_witnesses(DELTA_SILVER, DELTA_BRONZE, all_roots, eps),
         "metallic_boundaries":        [PHI, DELTA_SILVER, DELTA_BRONZE],
-        "mirror_silver_to_phi":       linspace(1 / DELTA_SILVER + eps, 1 / PHI - eps, 10),
-        "mirror_bronze_to_silver":    linspace(1 / DELTA_BRONZE + eps, 1 / DELTA_SILVER - eps, 8),
+        "mirror_silver_to_phi":       _sign_constant_witnesses(1 / DELTA_SILVER, 1 / PHI, all_roots, eps),
+        "mirror_bronze_to_silver":    _sign_constant_witnesses(1 / DELTA_BRONZE, 1 / DELTA_SILVER, all_roots, eps),
     }
 
 
@@ -281,7 +318,7 @@ def main() -> None:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nWitness: {out}", file=sys.stderr)
 
     # Human-readable summary

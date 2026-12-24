@@ -8,4 +8,4 @@ $$
 
 **Proof.** The relations follow from invariance: $\Omega_{ik} + \Omega_{jk}$ is $\Omega$ evaluated on the coproduct in slots $i, j$, which commutes with $\Omega_{ij}$. For flatness, the curvature collapses onto sums over triples of indices, and on each triple it vanishes by the relations and the Arnold relation among the forms $d\log(z_i - z_j)$. The converse reads the relations off the residues of the curvature. $\square$
 
-This is the differential side of the Drinfeld–Kohno correspondence: the Lie algebra elements $M_{ij}$ are the residues of a first-order system of differential equations, the [KZ connection](#def:kz-connection-sl2). Its monodromy turns them into braid generators. That step is proved here for two strands only ([Hecke monodromy](#conj:hecke-monodromy-step-two)).
+This is the differential side of the Drinfeld–Kohno correspondence: the Lie algebra elements $M_{ij}$ are the residues of a first-order system of differential equations, the [KZ connection](#def:kz-connection-sl2). Its monodromy turns them into braid generators. That step is proved here for two strands only.

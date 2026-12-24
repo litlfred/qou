@@ -4,7 +4,7 @@
 - $\lambda_+ > 1 > |\lambda_-|$ for all $q > 1$
 - At $q = 1$: $\lambda_+ = 1$, $\lambda_- = -1$ (degenerate)
 
-## Numerical shell energies
+**Numerical shell energies**
 
 | $n$ | $\lambda_+^n$ | $\hat{V}(n)$ | $E_n / E_1$ | Rydberg $1/n^2$ |
 |:---:|:---:|:---:|:---:|:---:|
@@ -16,7 +16,7 @@
 
 The binding energy $\mathfrak{E}_{\mathrm{bind}}(n) = E_\infty - E_n \propto 1/\lambda_+^n$ gives a geometric ladder in $n$. The last two columns show that it does not reproduce the Rydberg ratios $1/n^2$; a derived $1/n^2$ ladder is open.
 
-## Sub-shell structure from multi-electron tensor products
+**Sub-shell structure from multi-electron tensor products**
 
 For atoms with $Z$ electrons, the transfer matrix at each electron-nucleus generator is a **tensor product**:
 
@@ -36,7 +36,7 @@ The angular momentum quantum number $\ell$ counts how many electrons at shell $n
 
 The capacity per sub-shell is $2(2\ell + 1)$. The capacity per shell is $\sum_{\ell=0}^{n-1} 2(2\ell+1) = 2n^2$.
 
-## Determining shells from an arbitrary Skein polynomial
+**Determining shells from an arbitrary Skein polynomial**
 
 Given a Skein polynomial $P(q) = \prod_i \hat{V}_i(q)$ ([Skein polynomial](#prop:skein-polynomial-transfer-matrix)), extract the orbital shell structure via:
 

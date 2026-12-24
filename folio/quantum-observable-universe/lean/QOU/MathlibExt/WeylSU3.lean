@@ -32,7 +32,7 @@ SU(2) orthonormality for all `m, n` is in `WeylSU2.lean`.
 -/
 
 set_option autoImplicit false
-namespace QOU.MathlibExt.WeylSU3
+namespace WeylSU3
 
 /-- Weights of SU(3) as exponents of `(x, y)`; `e₃ = (-1,-1)`. -/
 abbrev Wt := ℤ × ℤ
@@ -109,4 +109,4 @@ theorem haar21_symW_higgsPair :
     (List.range 7).map (fun n => haar21 (symW higgsPair n)) = [1, 0, 1, 0, 1, 0, 1] := by
   decide +kernel
 
-end QOU.MathlibExt.WeylSU3
+end WeylSU3

@@ -21,5 +21,6 @@ export default remark({
     "hecke-algebra",
     "beta-decay",
   ],
-  uses: ["cor:spectral-decomposition-qvalue"],
+  uses: ["cor:spectral-decomposition-qvalue", "conj:composite-beta-fns-and-3d-benchmark-qbeta"],
+  computation: { engine: "python", status: "verified", script: "computations/spectral_decomposition_qvalue_d.py", witness: ["computations/spectral-decomposition-qvalue-d.witness.json"] },
 });

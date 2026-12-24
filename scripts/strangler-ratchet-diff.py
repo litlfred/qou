@@ -34,10 +34,12 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,11 +56,19 @@ def ratchets() -> dict:
             if g["mode"] == "strict" and g["cmd"][-1] == "--check" and g["cmd"][0] == "python3"}
 
 
-# Paths a ratchet reads. Only these are extracted for the merge base.
-TREE = ["folio/quantum-observable-universe/lean", "scripts", "docs/audits"]
+# Paths a ratchet reads. Only these are extracted for the merge base. The base
+# must hold everything a ratchet reads at head, or the ratchet sees an empty
+# base and every finding main already has reads as new on every PR: the
+# result-completeness ratchet reads every folio block (.ts/.md/.lean/.qa.json)
+# and the block-QA attestation store (2026-12-15).
+TREE = ["folio", "scripts", "docs/audits", "test/results/block-qa",
+        "test/attestations/block-qa"]
 
 FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
 COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
+# A stage finding (`post-transcription: T4`): the stage is the count, so a module
+# that moves from T4 to T3 is a drain, not a new crossing.
+STAGE = re.compile(r"^(?P<cls>[\w-]+):\s*T(?P<stage>\d+)\s*$")
 
 
 def git(*a, cwd=ROOT):
@@ -75,8 +85,11 @@ def parse(out: str) -> dict:
             continue
         _, path, rest = m.groups()
         c = COUNT.match(rest)
+        st = STAGE.match(rest.strip())
         if c:
             found[(path, c["cls"] or "count")] = int(c["new"])
+        elif st:
+            found[(path, st["cls"])] = int(st["stage"])
         else:
             # Drop a trailing "| <line>: <source>" excerpt: line numbers move
             # between base and head and must not make an old finding look new.
@@ -98,12 +111,62 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
     return parse(r.stdout + r.stderr), r.stdout
 
 
+STALE_BASE_CACHE_SECONDS = 1800
+
+
+def _prune_stale_base_caches(
+    tmp_roots: list[Path],
+    keep_name: str,
+    max_age_s: int = STALE_BASE_CACHE_SECONDS,
+    now: float | None = None,
+) -> int:
+    """Best-effort GC of stale `strangler-ratchet-base-*` archives (>30m idle)
+    before extracting a new ~587 MB base tree, preventing multi-GB $TMPDIR leaks
+    across swarm waves while leaving recently active sibling caches untouched."""
+    cutoff = (time.time() if now is None else now) - max_age_s
+    removed = 0
+    seen_roots: set[Path] = set()
+    for root in tmp_roots:
+        try:
+            resolved = root.resolve()
+        except OSError:
+            continue
+        if resolved in seen_roots:
+            continue
+        seen_roots.add(resolved)
+        try:
+            candidates = list(root.glob("strangler-ratchet-base-*"))
+        except OSError:
+            continue
+        for entry in candidates:
+            try:
+                if entry.name == keep_name or entry.is_symlink() or not entry.is_dir():
+                    continue
+                freshest = entry.stat().st_mtime
+                done_marker = entry / ".done"
+                if done_marker.exists():
+                    freshest = max(freshest, done_marker.stat().st_mtime)
+                for memo in entry.glob(".findings-*.json"):
+                    freshest = max(freshest, memo.stat().st_mtime)
+                if freshest < cutoff:
+                    shutil.rmtree(entry, ignore_errors=True)
+                    removed += 1
+            except OSError:
+                continue
+    return removed
+
+
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
-    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v2-{sha[:12]}"
+    tmp_dir = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
+    cache_name = f"strangler-ratchet-base-v4-{sha[:12]}"
+    cache = tmp_dir / cache_name
     if (cache / ".done").exists():
         return cache
-    r = subprocess.run(["git", "archive", "--format=tar", sha, *TREE], cwd=ROOT,
+    _prune_stale_base_caches([tmp_dir, Path(tempfile.gettempdir())], keep_name=cache_name)
+    # git archive fails on a path the commit does not have: pass only those it has.
+    tree = [p for p in TREE if git("cat-file", "-e", f"{sha}:{p}").returncode == 0]
+    r = subprocess.run(["git", "archive", "--format=tar", sha, *tree], cwd=ROOT,
                        capture_output=True)
     if r.returncode != 0:
         return None
@@ -119,7 +182,47 @@ def base_tree(sha: str) -> Path | None:
     return cache
 
 
-def baseline_growth(base_root: Path, rel: str) -> list[str]:
+def _baseline_key_candidates(k: str) -> list[str]:
+    if k.startswith("QOU/"):
+        return [f"folio/quantum-observable-universe/lean/{k}", k]
+    if k.startswith("lean/"):
+        return [f"folio/quantum-observable-universe/{k}", k]
+    # Paper-relative keys (e.g. local-classical-baseline.json:
+    # "<chapter>/<stem>.lean") name files under the paper folder.
+    return [k, f"folio/quantum-observable-universe/{k}"]
+
+
+def _git_renamed_from(k: str, dropped: set[str]) -> str | None:
+    """If baseline key `k` corresponds to a tracked file renamed in git history
+    from a dropped baseline key `old_k in dropped`, return `old_k`."""
+    if not dropped:
+        return None
+    for cand in _baseline_key_candidates(k):
+        if not (ROOT / cand).exists():
+            continue
+        r = git("log", "--follow", "--diff-filter=R", "--name-status", "-n", "5", "--", cand)
+        if r.returncode != 0:
+            continue
+        for line in r.stdout.splitlines():
+            parts = line.strip().split("\t")
+            if len(parts) == 3 and parts[0].startswith("R") and parts[2] == cand:
+                old_full = parts[1]
+                for old_k in sorted(dropped):
+                    if old_full in _baseline_key_candidates(old_k):
+                        return old_k
+    return None
+
+
+def _entry_growth(rel: str, k: str, hv, bv) -> list[str]:
+    if isinstance(hv, dict) and isinstance(bv, dict):
+        return [f"{rel}: {k} {c} raised {bv.get(c, 0)} -> {n}"
+                for c, n in hv.items() if isinstance(n, int) and n > bv.get(c, 0)]
+    if isinstance(hv, int) and isinstance(bv, int) and hv > bv:
+        return [f"{rel}: {k} raised {bv} -> {hv}"]
+    return []
+
+
+def baseline_growth(base_root: Path, rel: str, rename_lookup=_git_renamed_from) -> list[str]:
     head, base = ROOT / rel, base_root / rel
     if not head.exists() or not base.exists():
         return []
@@ -134,12 +237,17 @@ def baseline_growth(base_root: Path, rel: str) -> list[str]:
 
     he, be = entries(h), entries(b)
     if isinstance(he, dict) and isinstance(be, dict):
-        out = [f"{rel}: baseline gained {k}" for k in sorted(set(he) - set(be))]
+        out = []
+        dropped = set(be) - set(he)
+        for k in sorted(set(he) - set(be)):
+            old_k = rename_lookup(k, dropped)
+            if old_k is not None:
+                dropped.remove(old_k)
+                out += _entry_growth(rel, k, he[k], be[old_k])
+            else:
+                out.append(f"{rel}: baseline gained {k}")
         for k in sorted(set(he) & set(be)):
-            hv, bv = he[k], be[k]
-            if isinstance(hv, dict) and isinstance(bv, dict):
-                out += [f"{rel}: {k} {c} raised {bv.get(c, 0)} -> {n}"
-                        for c, n in hv.items() if isinstance(n, int) and n > bv.get(c, 0)]
+            out += _entry_growth(rel, k, he[k], be[k])
         return out
     if isinstance(he, list) and isinstance(be, list):
         return [f"{rel}: baseline gained {k}" for k in sorted(set(map(str, he)) - set(map(str, be)))]
@@ -153,10 +261,10 @@ def resolve_base(ref: str | None) -> str | None:
     if ref:
         r = git("rev-parse", ref)
         return r.stdout.strip() if r.returncode == 0 else None
-    git("fetch", "--quiet", "origin", "main")
+    git("fetch", "--quiet", "--no-tags", "origin", "main")
     for deepen in (None, "200", "2000"):
         if deepen:
-            git("fetch", "--quiet", f"--deepen={deepen}", "origin", "main")
+            git("fetch", "--quiet", "--no-tags", f"--deepen={deepen}", "origin", "main")
         r = git("merge-base", "HEAD", "FETCH_HEAD")
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout.strip()
@@ -170,8 +278,33 @@ def selftest() -> int:
     assert got == {("QOU/A.lean", "['analysis']"): 1, ("X/B.lean", "field-class"): 6}, got
     dp = parse("  NEW   a/Z.lean  | 67: def s := b n / n !\n  GREW  a/T.lean  (10 -> 11)\n")
     assert dp == {("a/Z.lean", ""): 1, ("a/T.lean", "count"): 11}, dp
+    sp = parse("NEW  QOU/M.lean  post-transcription: T3\n")
+    assert sp == {("QOU/M.lean", "post-transcription"): 3}, sp
+    assert _entry_growth("b.json", "QOU/N.lean", {"stage": 4}, {"stage": 4}) == []
+    assert _entry_growth("b.json", "QOU/N.lean", {"stage": 4}, {"stage": 3}) == [
+        "b.json: QOU/N.lean stage raised 3 -> 4"
+    ]
     r = ratchets()
     assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        stale_dir = tdp / "strangler-ratchet-base-v4-000000000000"
+        fresh_dir = tdp / "strangler-ratchet-base-v4-111111111111"
+        keep_dir = tdp / "strangler-ratchet-base-v4-222222222222"
+        for d in (stale_dir, fresh_dir, keep_dir):
+            d.mkdir()
+            (d / ".done").write_text("ok")
+        old_ts = 1_000_000.0
+        now_ts = 1_003_600.0
+        for p in (stale_dir, stale_dir / ".done", keep_dir, keep_dir / ".done"):
+            os.utime(p, (old_ts, old_ts))
+        for p in (fresh_dir, fresh_dir / ".done"):
+            os.utime(p, (now_ts - 300.0, now_ts - 300.0))
+        n_pruned = _prune_stale_base_caches(
+            [tdp], keep_name=keep_dir.name, max_age_s=1800, now=now_ts
+        )
+        assert n_pruned == 1 and not stale_dir.exists(), n_pruned
+        assert fresh_dir.exists() and keep_dir.exists()
     print("selftest ok")
     return 0
 

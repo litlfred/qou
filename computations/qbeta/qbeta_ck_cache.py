@@ -63,14 +63,15 @@ from mpmath import mp, mpf, cos, sqrt
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 
 
 def main(convention: str = "D") -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     wb = WitnessBuilder("qbeta-ck-cache", engine="mpmath")
 
     q = Q_MP
@@ -168,14 +169,14 @@ def main(convention: str = "D") -> int:
     print()
 
     rows.append({
-        "k": 2, "c_k": mp.nstr(c_2, 30),
+        "k": 2, "c_k": fmt_datum(c_2, 1),
         "label": "lean-proved",
         "tier": "derived",
         "q0_dependent": False,
         "structural_form": "-1 (Kashiwara f̃₁²)",
         "lean_theorem": "qou:QOU.BraidKnot.N2_factor + q_beta_categorical_precision_ladder",
-        "Q_pred_after_this_rung_MeV": mp.nstr(Q_N2, 30),
-        "err_ppb_after_this_rung": float((Q_N2 - Q_codata) / Q_codata * 1e9),
+        "Q_pred_after_this_rung_MeV": fmt(Q_N2),
+        "err_ppb_after_this_rung": fmt((Q_N2 - Q_codata) / Q_codata * mpf("1e9")),
     })
 
     # Extract c_k for k = 3..7
@@ -203,36 +204,36 @@ def main(convention: str = "D") -> int:
 
         # Find closest structural match
         best_match = None
-        best_err_pct = float("inf")
+        best_err_pct_mp = mp.inf
         for name, val in structural_candidates.get(k, []):
-            err_pct = abs(float((ck_extracted - val) / ck_extracted)) * 100 if abs(ck_extracted) > EPS_RESIDUAL else float("inf")
-            if err_pct < best_err_pct:
-                best_err_pct = err_pct
+            err_pct_mp = abs((ck_extracted - val) / ck_extracted) * 100 if abs(ck_extracted) > EPS_RESIDUAL else mp.inf
+            if err_pct_mp < best_err_pct_mp:
+                best_err_pct_mp = err_pct_mp
                 best_match = (name, val)
 
         match_str = ""
         if best_match is not None:
-            match_str = f"{best_match[0]} ({best_err_pct:.3f}% off)"
+            match_str = f"{best_match[0]} ({float(best_err_pct_mp):.3f}% off)"
 
         print(f"  c_{k} (extracted) = {mp.nstr(ck_extracted, 10):>14}  closest structural: {match_str}")
 
         rows.append({
             "k": k,
-            "c_k": mp.nstr(ck_extracted, 30),
+            "c_k": fmt(ck_extracted),
             "label": "cal-anchored",
             "tier": "cal-anchored",
             "q0_dependent": True,
             "circular": "value extracted from CAL-3 Q_codata at this q₀; reusable calibrated constant, NOT a prediction — must not count toward any 100×/1× dashboard pass",
             "lean_theorem": "(none — closing in Lean to Taylor precision at canonical q₀ would promote tier to 'derived')",
             "structural_candidates": [
-                {"name": name, "value": mp.nstr(val, 30),
-                 "err_pct": float(abs((ck_extracted - val) / ck_extracted) * 100)}
+                {"name": name, "value": fmt(val),
+                 "err_pct": fmt(abs((ck_extracted - val) / ck_extracted) * 100)}
                 for name, val in structural_candidates.get(k, [])
             ],
             "closest_structural": best_match[0] if best_match else None,
-            "closest_structural_err_pct": best_err_pct if best_match else None,
-            "Q_pred_after_this_rung_MeV": mp.nstr(Q_next, 30),
-            "err_ppb_after_this_rung": float((Q_next - Q_codata) / Q_codata * 1e9),
+            "closest_structural_err_pct": fmt(best_err_pct_mp) if best_match else None,
+            "Q_pred_after_this_rung_MeV": fmt(Q_next),
+            "err_ppb_after_this_rung": fmt((Q_next - Q_codata) / Q_codata * mpf("1e9")),
         })
         Q_prev = Q_next
 
@@ -277,9 +278,9 @@ def main(convention: str = "D") -> int:
                 "QOU.QBeta.decayLadder_zC_threeRow_ne_zero and "
                 "QOU.QBeta.eigenphase_bar_defect_of_fullBar."
                 if convention == "C" else "convention D")
-    wb.add_data("q_0", mp.nstr(q, 50))
-    wb.add_data("u_substrate", mp.nstr(u, 50))
-    wb.add_data("Q_codata", str(Q_BETA_MEV))
+    wb.add_data("q_0", fmt(q))
+    wb.add_data("u_substrate", fmt(u))
+    wb.add_data("Q_codata", fmt_datum(Q_codata, 11))
     # The extraction is only as good as sigma(Q): c_3 = (Q/Q_N2 - 1)/u^3 amplifies
     # a Q uncertainty by 1/(Q_N2 u^3) ~ 2e6 MeV^-1. State it next to the value
     # (trace PR 12428, 2026-12-06): the 30 digits below are arithmetic, not knowledge.
@@ -289,8 +290,8 @@ def main(convention: str = "D") -> int:
                 "CODATA 2022 derived (m_n - m_p) - m_e, 0.78233355931(38) MeV "
                 "(owner ruling 2026-11-20); read from codata_constants.Q_BETA_MEV. "
                 "This witness read the AME-2020 direct 0.78233341(61) until 2026-12-06.")
-    wb.add_data("Q_codata_err_MeV", str(Q_BETA_MEV_ERR))
-    wb.add_data("c3_sigma_from_Q_1sigma", mp.nstr(c3_sigma_at_q(q), 6))
+    wb.add_data("Q_codata_err_MeV", fmt_datum(Q_BETA_MEV_ERR, 2))
+    wb.add_data("c3_sigma_from_Q_1sigma", fmt(c3_sigma_at_q(q)))
     wb.add_data("c3_sigma_note",
                 "1-sigma on c_3 from sigma(Q) alone (m_e and q_0 add far less). "
                 "c_3 is not determined to better than this; any statement that c_3 "
@@ -301,15 +302,15 @@ def main(convention: str = "D") -> int:
     # calibrated to Q_codata) — provided for downstream REUSE only.
     wb.add_data("Q_beta_tiers", {
         "derived": {
-            "value_MeV": mp.nstr(Q_N2, 30),
+            "value_MeV": fmt(Q_N2),
             "rungs": "Form A · cos(α−bℏ²/2) · (1+c_2 u²), c_2 Taylor-exact",
-            "err_ppb_vs_codata": float((Q_N2 - Q_codata) / Q_codata * 1e9),
+            "err_ppb_vs_codata": fmt((Q_N2 - Q_codata) / Q_codata * mpf("1e9")),
             "use": "L2 dashboard headline; a genuine prediction (no Q_codata input beyond CAL-3 anchoring of the scale).",
         },
         "cal_anchored": {
-            "value_MeV": mp.nstr(Q_prev, 30),
+            "value_MeV": fmt(Q_prev),
             "rungs": "full ladder through c_7 (c_3+ extracted from Q_codata)",
-            "err_ppb_vs_codata": float((Q_prev - Q_codata) / Q_codata * 1e9),
+            "err_ppb_vs_codata": fmt((Q_prev - Q_codata) / Q_codata * mpf("1e9")),
             "circular": True,
             "use": ("reusable calibrated constant for downstream consumers "
                     "(m_n Path C, Δ_pn) that need full-precision Q_β; "
@@ -326,7 +327,7 @@ def main(convention: str = "D") -> int:
     })
     wb.add_assertion(
         "c2_extraction_matches_lean_proved_value",
-        computed=float(c_2), expected=-1.0, tolerance=1e-10,
+        computed=fmt_datum(c_2, 1), expected="-1", tolerance="1e-10",
         source="c_2 = -1 is Lean-proved (Kashiwara f̃₁²) AND empirically the Taylor coefficient at canonical q₀",
     )
     wb.save()

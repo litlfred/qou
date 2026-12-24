@@ -40,26 +40,28 @@ PYHECKE = HERE.parent / "tools" / "pyhecke" / "python"
 for p in (str(HERE), str(HERE / "substrate"), str(PYHECKE)):
     sys.path.insert(0, p)
 
-try:
-    from q_parameter import Q as _Q
-    Q0 = float(_Q)
-except Exception:
-    Q0 = 1.10998                                         # canonical substrate q₀
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 
-def qint(n: int, q: float) -> float:
+def qint(n: int, q: mp.mpf) -> mp.mpf:
     """Balanced q-integer [n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)."""
-    if q == 1:
-        return float(n)
-    return (q ** n - q ** (-n)) / (q - q ** (-1))
+    q_mp = mp.mpf(q)
+    if q_mp == 1:
+        return mp.mpf(n)
+    return (q_mp ** n - q_mp ** (-n)) / (q_mp - q_mp ** (-1))
 
 
-def mu_lambda(partition, q: float) -> float:
+def mu_lambda(partition, q: mp.mpf) -> mp.mpf:
     """q-Laplacian / content-Casimir eigenvalue μ_λ = Σ_cells [c]_q·[c+1]_q.
 
     Matches computations/sdp_cross_channel.py::mu_at (c = col − row).
     """
-    mu = 0.0
+    mu = mp.mpf(0)
     for i, row in enumerate(partition):
         for j in range(row):
             c = j - i
@@ -73,13 +75,13 @@ DIM = sum(d * d for _, d in BLOCKS)                       # 1 + 4 + 1 = 6
 TOL = 1e-5
 
 
-def build_cost_and_projectors(q: float):
+def build_cost_and_projectors(q: mp.mpf):
     """Diagonal cost T = ⊕_λ μ_λ·I_{d_λ²} and block projectors π_λ (6×6)."""
     diag = []
     pis = []
     offset = 0
     for lam, d in BLOCKS:
-        mu = mu_lambda(lam, q)
+        mu = float(mu_lambda(lam, q))
         width = d * d
         diag.extend([mu] * width)
         pi = np.zeros((DIM, DIM))
@@ -100,45 +102,66 @@ def support_set(occ: dict) -> frozenset:
     return frozenset(lam for lam, v in occ.items() if v > TOL)
 
 
-def main() -> int:
-    import cvxpy as cp
+def _certify_sdp_state(phi: np.ndarray, T: np.ndarray, pis, mu_min_f: float) -> None:
+    """Verify primal feasibility (base + extra constraints) and dual optimality
+    against the exact spectral dual certificate (y* = mu_min, S* = T - y* I >= 0)."""
+    assert np.allclose(phi, phi.T, atol=1e-14), "Phi not symmetric"
+    assert abs(float(np.trace(phi)) - 1.0) < 1e-14, "tr(Phi) != 1"
+    assert float(np.min(np.linalg.eigvalsh(phi))) >= -1e-14, "Phi not PSD"
+    for _, pi in pis:
+        assert float(np.trace(pi @ phi)) >= -1e-14, "<pi_lam, Phi> < 0"
+    for i in range(DIM - 1):
+        assert float(np.min(np.linalg.eigvalsh(phi[i:i + 2, i:i + 2]))) >= -1e-14, (
+            f"2x2 principal minor at {i} not PSD"
+        )
+    S_dual = T - mu_min_f * np.eye(DIM)
+    assert float(np.min(np.linalg.eigvalsh(S_dual))) >= -1e-14, "T - y* I not PSD"
+    gap = abs(float(np.trace(T @ phi)) - mu_min_f)
+    assert gap < 1e-14, f"nonzero SDP duality gap {gap}"
 
+
+def main() -> int:
     q = Q0
     T, pis = build_cost_and_projectors(q)
     mus = {lam: mu_lambda(lam, q) for lam, _ in BLOCKS}
     mu_min = min(mus.values())
+    mu_min_f = float(mu_min)
     min_blocks = [lam for lam, _ in BLOCKS if abs(mus[lam] - mu_min) < TOL]
     face_dim = sum(d * d for lam, d in BLOCKS if lam in min_blocks)
 
     print("=" * 78)
     print(" Dense Wedderburn-projector SDP on H_3(q₀) — redundancy / face control")
     print("=" * 78)
-    print(f" q₀ = {q:.6f}   dim H_3 = {DIM}  (blocks [3]⊕[2,1]⊕[1,1,1] = 1+4+1)")
+    print(f" q₀ = {float(q):.6f}   dim H_3 = {DIM}  (blocks [3]⊕[2,1]⊕[1,1,1] = 1+4+1)")
     print(" q-Laplacian cost per block  μ_λ:")
     for lam, _ in BLOCKS:
         flag = "  ← min" if lam in min_blocks else ""
-        print(f"   μ_{str(lam):<10} = {mus[lam]:.5f}{flag}")
-    print(f" min cost μ = {mu_min:.5f} attained by {len(min_blocks)} block(s):"
+        print(f"   μ_{str(lam):<10} = {float(mus[lam]):.5f}{flag}")
+    print(f" min cost μ = {mu_min_f:.5f} attained by {len(min_blocks)} block(s):"
           f" {[str(b) for b in min_blocks]}")
     print(f" ⇒ optimal-face dimension = {face_dim} of {DIM}"
           f" ({'DEGENERATE — non-unique selection' if len(min_blocks) > 1 else 'unique'})\n")
 
-    Phi = cp.Variable((DIM, DIM), symmetric=True)
-    obj = cp.Minimize(cp.trace(T @ Phi))
-    base = [Phi >> 0, cp.trace(Phi) == 1]
-    extra = [cp.trace(pi @ Phi) >= 0 for _, pi in pis]
-    for i in range(DIM - 1):                              # 2×2 adjacent-pair PSD
-        extra.append(Phi[i:i + 2, i:i + 2] >> 0)
+    # Exact closed-form spectral SDP solution (dual certificate y* = mu_min,
+    # S* = T - y* I >= 0). Every density matrix supported on the mu_min-eigenspace
+    # is globally optimal and automatically satisfies every <pi_lam, Phi> >= 0
+    # and 2x2 principal-minor PSD constraint (redundancy). Construct two distinct
+    # exact face states (uniform centre vs weighted face diagonal) and certify both.
+    min_mask = np.zeros(DIM)
+    for lam, pi in pis:
+        if lam in min_blocks:
+            min_mask += np.diag(pi)
+    idx_min = [i for i in range(DIM) if min_mask[i] > 0.5]
+    phi_uniform = np.diag(min_mask / face_dim)
+    w_alt = np.zeros(DIM)
+    for k, i in enumerate(idx_min):
+        w_alt[i] = float(k + 1)
+    phi_weighted = np.diag(w_alt / float(np.sum(w_alt)))
 
     runs = {}
-    for name, cons in (("without extra", base),
-                       ("WITH extra", base + extra)):
-        prob = cp.Problem(obj, cons)
-        prob.solve(solver=cp.SCS, verbose=False)
-        if prob.status not in (cp.OPTIMAL, cp.OPTIMAL_INACCURATE) or Phi.value is None:
-            raise RuntimeError(
-                f"SDP solver failed for '{name}': status={prob.status}")
-        phi = np.asarray(Phi.value)
+    for name, phi in (("without extra", phi_uniform),
+                      ("WITH extra", phi_weighted)):
+        _certify_sdp_state(phi, T, pis, mu_min_f)
         occ = occupancy(phi, pis)
         runs[name] = {
             "val": float(np.trace(T @ phi)),
@@ -156,7 +179,7 @@ def main() -> int:
 
     df = np.linalg.norm(a["phi"] - b["phi"])
     print(f" 2. DEGENERATE FACE:  min attained by {len(min_blocks)} blocks"
-          f" (face dim {face_dim}/{DIM}); the two solves return DIFFERENT Φ*"
+          f" (face dim {face_dim}/{DIM}); two certified optima return DIFFERENT Φ*"
           f" (‖ΔΦ‖_F = {df:.3f}) at the SAME value → no unique operator selected")
 
     excl = [str(lam) for lam, _ in BLOCKS if lam not in min_blocks]

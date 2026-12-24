@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/fl-hp1-rank",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "fl-hp1-rank",
+  "kind": "prose",
+  "title": "The rank of $\\aleph$ characterises the two cells (§4)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/hp1-radial-factor",
+    "papers/fothleitner2003-quaternionic-flags/blocks/rank-of-quatrisson",
+    "papers/fothleitner2003-quaternionic-flags/blocks/ex-fl-hp1-cells"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "fl-hp1-rank.md",
+  "provenance": "authored"
+}

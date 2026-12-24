@@ -18,8 +18,18 @@ msgstr "ديناميكا موائع الغشاء"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "$q$-deformed hydrodynamics"
-msgstr "الديناميكا المائية المشوَّهة $q$"
+msgid "$q$-deformed hydrodynamics and simplicial quantum pressure"
+msgstr "الهيدروديناميكا المشوَّهة بـ $q$ والضغط الكمومي التبسيطي"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Madelung acoustic geometry and geodesic vortex phase flow"
+msgstr "الهندسة الصوتية لمادلونغ والجريان الطوري الجيوديسي للدوّامات"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "The $q$-Navier--Stokes system and two-vortex scattering channels"
+msgstr "منظومة نافييه–ستوكس المشوَّهة بـ $q$ وقنوات تشتّت الدوّامتَين"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
@@ -38,15 +48,46 @@ msgstr "الانتظام الشامل من أجل $q > 1$"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "NS obstruction: statement and observability"
-msgstr "عائق NS: النص وقابلية الرصد"
+msgid "Levi vorticity twist and NS-regular observability"
+msgstr "التواء الدردورية لليفي وقابلية الرصد المنتظمة وفق NS"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "NS obstruction tower, specialisations, and observable MTC"
-msgstr "برج عوائق NS، والتخصيصات، وMTC القابلة للرصد"
+msgid "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting"
+msgstr "الحزمة التفاضلية لـ $\\mathbb{G}_m$، وعائق أويلر السطحي، ورفع الكوهومولوجيا الموضعية"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "Approaches and open problems"
-msgstr "المقاربات والمسائل المفتوحة"
+msgid "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows"
+msgstr "برج العوائق، وتخصيص كومر، وجريانات ريب–بلترامي"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Observable modular tensor categories and non-symmetric braiding at roots of unity"
+msgstr "الفئات الموترية النمطية القابلة للرصد والتضفير غير المتناظر عند جذور الوحدة"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality"
+msgstr "طبقات الوحدة، وانهيار ذيل الأغلفة، ومقاطع ليراي، وكونية الأسّ الحرج"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy"
+msgstr "تصادم الخُييطات المتضادة التوازي، وتشبّع انفعال بيو–سافار، وتناحي المترية المصاحبة التماسية"
+
+#~ msgctxt "title"
+#~ msgid "$q$-deformed hydrodynamics"
+#~ msgstr "الديناميكا المائية المشوَّهة $q$"
+
+#~ msgctxt "title"
+#~ msgid "NS obstruction: statement and observability"
+#~ msgstr "عائق NS: النص وقابلية الرصد"
+
+#~ msgctxt "title"
+#~ msgid "NS obstruction tower, specialisations, and observable MTC"
+#~ msgstr "برج عوائق NS، والتخصيصات، وMTC القابلة للرصد"
+
+#~ msgctxt "title"
+#~ msgid "Approaches and open problems"
+#~ msgstr "المقاربات والمسائل المفتوحة"

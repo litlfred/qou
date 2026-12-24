@@ -13,15 +13,15 @@ open Equiv Finset
 namespace KZHolonomy
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-lemma hasFDerivAt_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) {y : Fin n → ℂ}
+lemma hasFDerivAt_kzTerm (Ω : Fin n → Fin n → A) (κ : ℂ) {y : Fin n → ℂ}
     (a b : Fin n) (hab : a ≠ b → y a ≠ y b) :
-    HasFDerivAt (fun z : Fin n → ℂ => (κ * (z a - z b)⁻¹) • kzL ρ c a b)
-      ((kzCoeff' κ y a b • pairDiff a b).smulRight (kzL ρ c a b)) y := by
+    HasFDerivAt (fun z : Fin n → ℂ => (κ * (z a - z b)⁻¹) • kzLOf Ω a b)
+      ((kzCoeff' κ y a b • pairDiff a b).smulRight (kzLOf Ω a b)) y := by
   by_cases h : a = b
   · subst h
-    have h0 : (kzCoeff' κ y a a • pairDiff a a).smulRight (kzL ρ c a a) = 0 := by
+    have h0 : (kzCoeff' κ y a a • pairDiff a a).smulRight (kzLOf Ω a a) = 0 := by
       ext δ u; simp
-    have hf : (fun z : Fin n → ℂ => (κ * (z a - z a)⁻¹) • kzL ρ c a a) = fun _ => 0 :=
+    have hf : (fun z : Fin n → ℂ => (κ * (z a - z a)⁻¹) • kzLOf Ω a a) = fun _ => 0 :=
       funext fun z => ContinuousLinearMap.ext fun u => by simp
     rw [h0, hf]
     exact hasFDerivAt_const (𝕜 := ℝ) (0 : (Fin n → ℂ) →L[ℝ] A) y
@@ -32,7 +32,7 @@ lemma hasFDerivAt_kzTerm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) {y : Fin 
         ((κ * -((y a - y b) ^ 2)⁻¹) • pairDiff a b) y :=
       HasDerivAt.comp_hasFDerivAt (f := fun z : Fin n → ℂ => z a - z b)
         (h₂ := fun w : ℂ => κ * w⁻¹) y ((hasDerivAt_inv hy).const_mul κ) hg
-    have := hinv.smul_const (kzL ρ c a b)
+    have := hinv.smul_const (kzLOf Ω a b)
     rwa [mul_neg] at this
 
 end KZHolonomy

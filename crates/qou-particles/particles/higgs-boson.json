@@ -1,0 +1,55 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "higgs-boson",
+ "label": "def:higgs-boson",
+ "symbol": "H",
+ "kind": "scalar-boson",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.higgsBosonWord"
+ ],
+ "word": {
+  "strands": 2,
+  "letters": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "charge": null,
+ "antiparticle": null,
+ "generation": null,
+ "comparison": [
+  "qou.library.pdg-2024.h-mass"
+ ],
+ "dictionary": {
+  "tex": "H",
+  "name": "Higgs boson",
+  "family": "scalar",
+  "rowKind": "word",
+  "closure": "T(2,8)",
+  "components": 2,
+  "lk": 4,
+  "idStatus": "Open",
+  "ruling": {
+   "date": "2026-12-04",
+   "key": "Higgs"
+  },
+  "ladder": {
+   "lk": 4,
+   "column": "B2"
+  },
+  "block": "def:higgs-boson",
+  "lean": [
+   "QOU.StandardModel.Particles.higgsBosonWord"
+  ],
+  "order": 10
+ },
+ "labels": [
+  "scalar"
+ ]
+}

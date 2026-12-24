@@ -64,7 +64,6 @@ Output: delta-lambda-energy-scale-extensivity.witness.json
 from __future__ import annotations
 
 import json
-import math
 import sys
 import time
 from pathlib import Path
@@ -73,7 +72,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
+
+DPS = 85
 
 # Upstream hash records captured before the WitnessBuilder exists;
 # attached at construction. Owned by this module — see
@@ -88,13 +91,17 @@ CHI_CACHE = {
 }
 
 
-def _energy_scales() -> tuple[float, float, float]:
-    """(m_e, Q_β, E_0) in MeV, E_0 = m_e/(q_0(q_0−1))."""
-    from q_parameter import Q as q0
-    from experimental_constants import Q_NEUTRON_MEV as Qb
-    from codata_constants import M_E_MEV as me
-    me, q0, Qb = float(me), float(q0), float(Qb)
-    return me, Qb, me / (q0 * (q0 - 1.0))
+def _energy_scales() -> tuple[mp.mpf, mp.mpf, mp.mpf]:
+    """(m_e, Q_β, E_0) in MeV, E_0 = m_e/(q_0(q_0−1)), evaluated at 85 dps."""
+    set_compute_dps(DPS)
+    from codata_constants import M_E_MEV as me_raw
+    from experimental_constants import Q_NEUTRON_MEV as qb_raw
+    from q_parameter import q_at
+
+    me = mp.mpf(str(me_raw))
+    qb = mp.mpf(str(qb_raw))
+    q0 = q_at(DPS)
+    return me, qb, me / (q0 * (q0 - mp.mpf(1)))
 
 
 def active_set(Z: int, N: int):
@@ -107,29 +114,43 @@ def active_set(Z: int, N: int):
     bp = w.get("by_partition") or w.get("data", {}).get("by_partition")
     if any(e.get("chi_lambda") == "skipped-max-dim" for e in bp):
         return {"status": "TRUNCATED_CACHE — rerun lossless producer"}
-    valid = [(str(e["partition"]), abs(float(e["contribution"])),
-              int(e.get("dim", 0)), len(e["partition"])) for e in bp]
-    tot = sum(c for _, c, _, _ in valid)
-    valid.sort(key=lambda x: -x[1])
-    cum, top = 0.0, []
+    valid = [
+        (
+            str(e["partition"]),
+            abs(mp.mpf(str(e["contribution"]))),
+            int(e.get("dim", 0)),
+            len(e["partition"]),
+        )
+        for e in bp
+    ]
+    tot = mp.fsum(c for _, c, _, _ in valid)
+    valid.sort(key=lambda x: x[1], reverse=True)
+    cum = mp.mpf(0)
+    top = []
+    threshold = mp.mpf("0.9") * tot
     for p, c, d, r in valid:
         cum += c
-        top.append({"partition": p, "dim": d, "rows": r,
-                    "frac": round(c / tot, 4)})
-        if cum >= 0.9 * tot:
+        top.append({
+            "partition": p,
+            "dim": d,
+            "rows": r,
+            "frac": fmt(c / tot),
+        })
+        if cum >= threshold:
             break
-    fewrow = sum(c for _, c, _, r in valid if r <= 4) / tot
+    fewrow = mp.fsum(c for _, c, _, r in valid if r <= 4) / tot
     return {
         "n_partitions_total": len(bp),
         "n_in_active_90pct": len(top),
-        "tr_M_signonly": round(tot, 6),
-        "fewrow_frac_rows_le_4": round(fewrow, 5),
+        "tr_M_signonly": fmt(tot),
+        "fewrow_frac_rows_le_4": fmt(fewrow),
         "active_partitions": top,
     }
 
 
 def main() -> int:
     t0 = time.time()
+    set_compute_dps(DPS)
     me, Qb, E0 = _energy_scales()
     scale = E0 / Qb
 
@@ -137,49 +158,58 @@ def main() -> int:
     res = [r for r in bc["data"]["results"] if r.get("status") == "solved"]
 
     rows = []
+    dtr_vals: list[mp.mpf] = []
+    bame_vals: list[mp.mpf] = []
+    dl_vals: list[mp.mpf] = []
+    rk_vals: list[mp.mpf] = []
     for r in res:
-        Z, N, A = r["Z"], r["N"], r["A"]
-        ta = float(r["tr_M_atom"].strip("()").split("+")[0])
-        tf = float(r["tr_M_free"].strip("()").split("+")[0])
+        Z, N, A = int(r["Z"]), int(r["N"]), int(r["A"])
+        ta = mp.mpf(str(r["tr_M_atom"]).strip("()").split("+")[0])
+        tf = mp.mpf(str(r["tr_M_free"]).strip("()").split("+")[0])
         dtr = tf - ta
-        B_ame = float(r["B_AME_MeV"])
-        B_pred = float(r["B_MeV"])
+        B_ame = mp.mpf(str(r["B_AME_MeV"]))
+        B_pred = mp.mpf(str(r["B_MeV"]))
         dl = B_ame / B_pred
         rK = dl * Qb / E0            # residual after the energy-scale swap
         bonds = A * (A - 1) // 2     # nucleon–nucleon bond count C(A,2)
+        bonds_mp = mp.mpf(bonds)
+        dtr_vals.append(dtr)
+        bame_vals.append(B_ame)
+        dl_vals.append(dl)
+        rk_vals.append(rK)
         rows.append({
             "atom": r["atom"], "Z": Z, "N": N, "A": A,
-            "B_AME_MeV": round(B_ame, 4),
-            "B_pred_Qbeta_MeV": round(B_pred, 4),
-            "B_pred_E0_MeV": round(E0 * dtr, 4),     # the energy-scale-fixed pred
-            "Delta_tr": round(dtr, 5),
-            "Delta_lambda": round(dl, 3),
-            "r_residual": round(rK, 3),              # Δ_λ · Q_β/E_0
+            "B_AME_MeV": fmt(B_ame),
+            "B_pred_Qbeta_MeV": fmt(B_pred),
+            "B_pred_E0_MeV": fmt(E0 * dtr),
+            "Delta_tr": fmt(dtr),
+            "Delta_lambda": fmt(dl),
+            "r_residual": fmt(rK),
             "bonds_C_A_2": bonds,
-            "r_over_bonds": round(rK / bonds, 3),
-            "B_AME_per_bond": round(B_ame / bonds, 3),
-            "Delta_tr_per_bond": round(dtr / bonds, 4),
+            "r_over_bonds": fmt(rK / bonds_mp),
+            "B_AME_per_bond": fmt(B_ame / bonds_mp),
+            "Delta_tr_per_bond": fmt(dtr / bonds_mp),
             "active_set": active_set(Z, N),
         })
 
-    # Saturation + extensivity fits (log-scale growth vs A).
-    As = [r["A"] for r in rows]
-    dtrs = [r["Delta_tr"] for r in rows]
-    bames = [r["B_AME_MeV"] for r in rows]
+    # Saturation + extensivity fits (log-scale growth vs A) in 85-dps mpmath.
+    As = [mp.mpf(r["A"]) for r in rows]
 
-    def _loglin(xs, ys):
-        # slope of log(y) vs x by least squares (growth rate per nucleon)
-        lx = list(xs); ly = [math.log(v) for v in ys]
-        n = len(lx); sx = sum(lx); sy = sum(ly)
-        sxx = sum(a * a for a in lx); sxy = sum(a * b for a, b in zip(lx, ly))
-        return (n * sxy - sx * sy) / (n * sxx - sx * sx)
+    def _loglin(xs: list[mp.mpf], ys: list[mp.mpf]) -> mp.mpf:
+        ly = [mp.log(v) for v in ys]
+        n_mp = mp.mpf(len(xs))
+        sx = mp.fsum(xs)
+        sy = mp.fsum(ly)
+        sxx = mp.fsum(a * a for a in xs)
+        sxy = mp.fsum(a * b for a, b in zip(xs, ly))
+        return (n_mp * sxy - sx * sy) / (n_mp * sxx - sx * sx)
 
-    growth_dtr = _loglin(As, dtrs)      # ≈ 0 if Δtr saturates (intensive)
-    growth_bame = _loglin(As, bames)    # > 0 (extensive)
+    growth_dtr = _loglin(As, dtr_vals)      # ≈ 0 if Δtr saturates (intensive)
+    growth_bame = _loglin(As, bame_vals)    # > 0 (extensive)
 
     w = WitnessBuilder("delta-lambda-energy-scale-extensivity",
-                       engine="python", start_time=t0)
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
+                       engine="mpmath", start_time=t0)
+    w.add_upstream_records(_UPSTREAM_RECORDS)
     w.set_description(
         "Δ_λ(K) attack: splits the canonical binding residual into "
         "Δ_λ = (E_0/Q_β)·r(K). Finding 1 — the DEUTERON gap is the energy "
@@ -192,44 +222,46 @@ def main() -> int:
         "EXPLORATORY — no production rewire; points at the per-bond operator "
         "combiner (#2080) / per-nucleus volume (#2078) as the extensive fix."
     )
-    w.add_parameter("m_e_MeV", round(me, 6))
-    w.add_parameter("Q_beta_n_MeV", round(Qb, 6))
-    w.add_parameter("E_0_MeV", round(E0, 4))
-    w.add_parameter("E0_over_Qbeta", round(scale, 4))
+    w.add_parameter("m_e_MeV", fmt(me))
+    w.add_parameter("Q_beta_n_MeV", fmt(Qb))
+    w.add_parameter("E_0_MeV", fmt(E0))
+    w.add_parameter("E0_over_Qbeta", fmt(scale))
     w.add_data("rows", rows)
     w.add_data("findings", {
         "F1_energy_scale": {
-            "E0_over_Qbeta": round(scale, 4),
-            "Delta_lambda_D": round(rows[0]["Delta_lambda"], 3),
-            "r_D": round(rows[0]["r_residual"], 3),
+            "E0_over_Qbeta": fmt(scale),
+            "Delta_lambda_D": fmt(dl_vals[0]),
+            "r_D": fmt(rk_vals[0]),
             "verdict": "deuteron (1 bond) ≈ pure energy-scale: use E_0 not Q_β "
                        "(r_D≈0.89≈1, 11% residual).",
         },
         "F2_extensivity": {
-            "log_growth_per_A_Delta_tr": round(growth_dtr, 4),
-            "log_growth_per_A_B_AME": round(growth_bame, 4),
+            "log_growth_per_A_Delta_tr": fmt(growth_dtr),
+            "log_growth_per_A_B_AME": fmt(growth_bame),
             "verdict": "Δtr saturates (log-growth≈%.2f/A, intensive→1) while "
                        "B_AME is extensive (log-growth≈%.2f/A). r(K) tracks "
                        "bonds C(A,2). The single global trace difference is "
                        "intensive; binding is extensive → missing per-bond "
-                       "sum." % (growth_dtr, growth_bame),
+                       "sum." % (float(growth_dtr), float(growth_bame)),
         },
         "next": "Extensive fix = per-bond/per-interface binding (sum over "
                 "nucleon pairs), not a global Δtr. Aligns with #2080 operator "
                 "combiner + #2078 per-nucleus volume. NOT a Δ_λ scalar law "
                 "(³He≠T at A=3; ⁴He over-bound) — structural, not fitted.",
     })
-    # Assertion: the energy-scale swap makes the deuteron residual O(1).
     w.add_assertion(
         name="deuteron_residual_is_order_one_after_energy_scale",
-        computed=rows[0]["r_residual"], expected=1.0, tolerance=0.2,
+        computed=fmt(rk_vals[0]),
+        expected=fmt(mp.mpf(1)),
+        tolerance=fmt(mp.mpf("0.2")),
         source="r(D) = Δ_λ(D)·Q_β/E_0 ≈ 1 ⇒ the 1-bond deuteron gap is the "
                "energy-scale mismatch (Q_β vs E_0), not the structural Δ_λ.",
     )
-    # Assertion: Δtr saturates (near-zero log-growth) — the extensivity gap.
     w.add_assertion(
         name="Delta_tr_is_intensive_saturating",
-        computed=abs(growth_dtr), expected=0.0, tolerance=0.30,
+        computed=fmt(abs(growth_dtr)),
+        expected=fmt(mp.mpf(0)),
+        tolerance=fmt(mp.mpf("0.30")),
         source="log-growth of Δtr per nucleon ≈ 0 (saturates →1) while B_AME "
                "grows — the single trace difference cannot be extensive.",
     )
@@ -238,7 +270,7 @@ def main() -> int:
     # Console
     print("=" * 92)
     print(" Δ_λ(K) = (E_0/Q_β)·r(K)   energy-scale + extensivity decomposition")
-    print(f"  m_e={me:.4f}  Q_β={Qb:.4f}  E_0={E0:.4f} MeV   E_0/Q_β={scale:.3f}")
+    print(f"  m_e={float(me):.4f}  Q_β={float(Qb):.4f}  E_0={float(E0):.4f} MeV   E_0/Q_β={float(scale):.3f}")
     print("=" * 92)
     print(f" {'atom':>6}{'A':>3}{'B_AME':>8}{'Bpred_Qb':>9}{'Bpred_E0':>9}"
           f"{'Δtr':>8}{'Δ_λ':>8}{'r=Δλ·Qb/E0':>11}{'bonds':>6}{'r/bonds':>8}{'active':>8}")
@@ -247,23 +279,23 @@ def main() -> int:
         a = r["active_set"]
         act = (f"{a['n_in_active_90pct']}/{a['n_partitions_total']}"
                if a and "n_in_active_90pct" in a else "—")
-        print(f" {r['atom']:>6}{r['A']:>3}{r['B_AME_MeV']:>8.2f}"
-              f"{r['B_pred_Qbeta_MeV']:>9.3f}{r['B_pred_E0_MeV']:>9.3f}"
-              f"{r['Delta_tr']:>8.3f}{r['Delta_lambda']:>8.2f}"
-              f"{r['r_residual']:>11.2f}{r['bonds_C_A_2']:>6}"
-              f"{r['r_over_bonds']:>8.2f}{act:>8}")
+        print(f" {r['atom']:>6}{r['A']:>3}{float(mp.mpf(r['B_AME_MeV'])):>8.2f}"
+              f"{float(mp.mpf(r['B_pred_Qbeta_MeV'])):>9.3f}{float(mp.mpf(r['B_pred_E0_MeV'])):>9.3f}"
+              f"{float(mp.mpf(r['Delta_tr'])):>8.3f}{float(mp.mpf(r['Delta_lambda'])):>8.2f}"
+              f"{float(mp.mpf(r['r_residual'])):>11.2f}{r['bonds_C_A_2']:>6}"
+              f"{float(mp.mpf(r['r_over_bonds'])):>8.2f}{act:>8}")
     print(" " + "-" * 90)
-    print(f" F1 energy scale: r(D)={rows[0]['r_residual']:.2f}≈1 → deuteron gap "
+    print(f" F1 energy scale: r(D)={float(rk_vals[0]):.2f}≈1 → deuteron gap "
           f"is Q_β-vs-E_0 (use E_0).")
-    print(f" F2 extensivity : Δtr log-growth {growth_dtr:+.3f}/A (saturates) vs "
-          f"B_AME {growth_bame:+.3f}/A (extensive) → r(K)~bonds C(A,2).")
+    print(f" F2 extensivity : Δtr log-growth {float(growth_dtr):+.3f}/A (saturates) vs "
+          f"B_AME {float(growth_bame):+.3f}/A (extensive) → r(K)~bonds C(A,2).")
     for r in rows:
         a = r["active_set"]
         if a and "active_partitions" in a:
-            tops = ", ".join(f"{p['partition']}({p['frac']:.2f})"
+            tops = ", ".join(f"{p['partition']}({float(mp.mpf(p['frac'])):.2f})"
                              for p in a["active_partitions"][:4])
             print(f"   {r['atom']:>6} A={r['A']} active≥90%: {tops}  "
-                  f"fewrow={a['fewrow_frac_rows_le_4']:.3f}")
+                  f"fewrow={float(mp.mpf(a['fewrow_frac_rows_le_4'])):.3f}")
     print(f"\n Witness: {out}")
     return 0
 

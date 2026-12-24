@@ -13,6 +13,15 @@ export default proposition({
   ],
   cites: ["reshetikhin-turaev1990"],
   proofs: ["prf:tetrahedral-drift-sweedler-mean-and-euler-operator"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/sm_ffz_vertex_row34_mirror_probe.py",
+    witness:
+      "computations/standard_model/sm-ffz-vertex-row34-mirror.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   tags: [
     "appendix",
     "standard-model",

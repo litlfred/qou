@@ -17,7 +17,7 @@ export default definition({
   // `QOU/Torsion/YekutieliTriple.lean` — the ℝ-typed duplicate, i.e. the wrong
   // side of the §7c wall. Verified with the canonical resolver.
   lean: {
-    ref: "qou:QOU.LiftingDescent.CosimplicialCrossedGroupoid.YekutieliTriple",
+    ref: "qou:QOU.LiftingDescent.YekutieliTriple",
     validation: "not_checked",
   },
   title: "Lifting triple mapping",

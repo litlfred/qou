@@ -663,6 +663,13 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - STABLE: the `map₂` + `collectAxioms` all-local-decls sweep has a working negative control (`theorem ctlBad … := sorry` → `NONSTD ctlBad: [sorryAx]`).
 - 2026-12-04 follow-up: TritiumMirrorCoulombClosure -> StrongChargeSymmetryK3 edit re-verified: cone 42 mods (2 rebuilt) 35 s, all green, no fixes needed.
 
+## 2026-12-07 — /home/claude/qou, AetherTLCellMarkov{,JW}.lean (authoring, Markov + JW indicator)
+- **TRAP** this agent's own prompt said MEMORY.md is "419 lines"; it was 837. Quote the measured `wc -l` in the compliance line, not the prompt's figure.
+- **TRAP** `.olean.srcsha` showed `AetherJonesTrace` stale vs its source while the rest of the Aether cone matched; `lean-direct-cone.sh QOU.FluidDynamics.AetherTLCellTower -j4 -B` rebuilt the 8-module cone in 2m34s (user 35 s). Compare srcsha (`sha256sum`) per module before trusting a restored olean.
+- **TRAP** `induction hz using Submodule.span_induction` silently generalises every hypothesis mentioning the element (e.g. `hyz : y + z = x` from `Submodule.mem_sup`), leaving goals like `y + v = x`; `clear` them first.
+- **TRAP** `rw [hδ]` with `hδ : δ = q + t` fails (motive not type correct) once a `TLFin K δ n` term is in the goal; close with `congrArg (fun s => _ * s) hδ` instead.
+- **BASELINE** lean-direct on each new ~500-line file: ~2 s wall warm; strangler-ratchet-diff 3m06s, clean (note `divided-power-survey.py` lists files with `git ls-files`, so it cannot see untracked files — grep them by hand).
+
 ## 2026-12-14 — fresh container, no elan; `CalibrationLengths.lean` (Mathlib-only)
 
 - STABLE: repo at `/home/claude/qou` here (older entries say `/home/user/qou`). `scripts/setup-lean-toolchain.sh`
@@ -685,3 +692,9 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - TRAP: `Pi.single b (1 : R)` inside `•`/`+` in a lemma statement still times out typeclass search on the codomain; an `abbrev ev (b) : ι → R := Pi.single b 1` fixes it, and simp lemmas stated with `ev` still fire on `Pi.single`.
 - TRAP: to co-import two new uncommitted modules, LEAN_PATH order shadows the whole `QOU` prefix; use a `cp -al` mirror of the paper `QOU` olean dir + copy the two new oleans in (safe only because those olean names did not already exist — `cp` onto an existing hardlink writes through).
 - `LaurentPolynomial ℤ`: `T n ≠ 1` for `n ≠ 0` via `congrArg degree` + `degree_T` + `WithBot.coe_inj`; IsDomain instance is found.
+
+## 2026-12-15 — MuonBlochRelation.lean (new, untracked; branch claude/project-thread-pw8ydb), fresh container
+- BASELINE (re-measure): no elan, no `.lake`. mkdir trick + `setup-lean-toolchain.sh` 54 s, in parallel with `scripts/lean-cache-restore.sh` 6m09s (3697 mathlib / 3465 QOU; gap 91643168ca5; refresh d382db700d6, 7507 srcsha). Disk 14G used before.
+- `LEAN_NUM_THREADS=1 nice lean-direct-cone.sh QOU.MassTheory.MuonLeptonRelation QOU.MassTheory.PreArchimedeanBloch -B -j2`: 3-module cone, 13 s. Target file 2.6 s, exit 0, no edits. Std-3 axioms on all four decls. autoImplicit control still live (bare 0 / flagged 1).
+## 2026-12-13 — StrongChargeSymmetry{,K3}FromWeightMirror (branch claude/project-thread-90yzf5), container with toolchain at /tmp/lean-tc
+- BASELINE: paper olean tree ABSENT (no `folio/.../lean/.lake`), root mathlib 3697. `lean-direct-cone.sh` with PATH=/tmp/lean-tc/lean-4.24.0-linux/bin: first file 3-module cone 4 s; K3 file (NineStrandConditionalDischarge cone) 31 modules, 28 built, 144 s, -j3. Not heavy.

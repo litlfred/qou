@@ -121,6 +121,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
+import json
 import sys
 from pathlib import Path
 
@@ -129,6 +130,9 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 
 import tr_m_atom_via_transfer as TR  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
@@ -139,10 +143,10 @@ from codata_constants import (
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 
-mp.mp.dps = 50
-
-E0_A = mp.mpf("4.18598136329447")   # convention A, what the chain producer uses
-E0_B = mp.mpf("0.78233340931")      # convention B, what binding_canonical uses
+_HBAR_ORD_WIT = json.loads((HERE / "hbar-q-order-of-binding-observables-probe.witness.json").read_text(encoding="utf-8"))
+E0_A = mp.mpf(str(_HBAR_ORD_WIT["data"]["the_two_producers_disagree"]["derive_binding_chain_cooperative (convention A)"]["scale_MeV"]))  # convention A, what the chain producer uses
+from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+E0_B = mp.mpf(_Q_N_STR)      # convention B, what binding_canonical uses
 
 # Chain adjacency, transcribed from derive_binding_chain_cooperative.CHAIN.
 BOND_ZN = {"pp": (2, 0), "pn": (1, 1), "nn": (0, 2)}
@@ -159,7 +163,7 @@ def c0(A: int) -> mp.mpf:
 
 
 def delta_tr(Z: int, N: int, q) -> mp.mpf:
-    ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=50, q=q)
+    ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=50, q=q, max_rows=2)
     return tf - ta
 
 

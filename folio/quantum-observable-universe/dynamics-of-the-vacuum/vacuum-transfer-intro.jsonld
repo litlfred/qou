@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-vacuum-transfer-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:vacuum-transfer-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-difference-equation",
+    "papers/quantum-observable-universe/blocks/prop-transfer-element-identities"
+  ],
+  "text": "vacuum-transfer-intro.md",
+  "provenance": "authored"
+}

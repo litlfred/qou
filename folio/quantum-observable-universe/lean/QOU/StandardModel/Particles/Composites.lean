@@ -48,9 +48,12 @@ def downQuark : Quark := ⟨-1, Or.inr rfl, 0, true⟩
 def strangeQuark : Quark := ⟨-1, Or.inr rfl, 1, true⟩
 /-- The charm quark: weight `+1`, generation 1. -/
 def charmQuark : Quark := ⟨1, Or.inl rfl, 1, true⟩
-/-- The bottom quark: weight `−1`, generation 2. Dictionary Table 4 lists no weight-`+1` quark in
-generation 2 (the `T_{3,4}` row is a force carrier; the top-quark label is deprecated there). -/
+/-- The bottom quark: weight `−1`, generation 2. -/
 def bottomQuark : Quark := ⟨-1, Or.inr rfl, 2, true⟩
+/-- The top quark: weight `+1`, generation 2 (owner card 2026-12-14, "Add all, statuses as
+ruled"). The `T_{3,4}` row of dictionary Table 4 stays a force carrier; this declaration records
+the quark's strand weight and generation only. -/
+def topQuark : Quark := ⟨1, Or.inl rfl, 2, true⟩
 
 /-- The antiquark: same strand weight and generation, reversed crossings. -/
 def Quark.anti (x : Quark) : Quark := { x with matter := !x.matter }
@@ -108,10 +111,8 @@ def kaonPlus : Meson := ⟨true, upQuark, strangeQuark.anti, rfl, rfl⟩
 def kaonMinus : Meson := ⟨false, strangeQuark, upQuark.anti, rfl, rfl⟩
 
 theorem pionPlus_word : pionPlus.word = pionPlusWord := rfl
-/-- In this encoding the `π⁻` word is the time reversal of the `π⁺` word. Under Route A (owner
-card 2026-12-05) the antiparticle keeps the word and dualises the strand weights, so `π⁻` should be
-`σ₀²` with dual weights; moving `Meson.positive` off the crossing sign is a follow-up (audit
-`docs/audits/2026-12-05-route-a-positron-mirror-sweep.md`, item 5). -/
+/-- The `π⁻` word is the mirror of the `π⁺` word. The antiparticle is the CP image, the mirror
+word with dual strand weights (owner ruling 2026-12-07), and `Quark.anti` carries the weights. -/
 theorem pionMinus_word : pionMinus.word = crossingReversal pionPlus.word := rfl
 
 /-- The kaon and the pion have the same word; they differ in the antiquark's generation. -/

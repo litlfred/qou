@@ -25,5 +25,6 @@ export default proof({
       date: "2026-12-07",
       body: "Lean: TraceQuotGeneric.traceRadicalIdeal_eq_ker, traceQuotEquiv; MarkovQuotientCounit.wtrace_not_multiplicative, no_algHom_eq_quotTrace, singleLevelMass (sorry-free); MassTraceMarkovClass.holTrace_eq_of_markovEquiv for the class invariance. The Drinfeld–Kohno/KZ holonomy at real q0 (Kohno Thm 1.2.8, 2.2.4, Remark 1.3.14) belongs with prop:drinfeld-kohno-theorem, not in this proof.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal counterpart (moved from prose): bundle = QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov; no_algHom_eq_quotTrace; wtrace_degenerate_of_three_strands; ocneanuWeight_conventionD_eq_zero_of_three_rows" },
   ],
 });

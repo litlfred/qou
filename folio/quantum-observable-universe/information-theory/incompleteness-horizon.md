@@ -1,23 +1,23 @@
-The QOU is Turing-complete: every finite computation encodes as a braid, every braid closes to a link, and the Skein polynomial acts as the output ([Skein Turing machine](#rem:skein-turing-machine)). By Gödel's first incompleteness theorem \cite{goedel1931}, any consistent formal system expressive enough to encode its own arithmetic contains true statements that evade finite derivation. Turing's reformulation \cite{turing1936} sharpens this: decision problems exist whose halting behaviour no finite algorithm can determine.
+At the classical specialization $q = 1$, $\mathrm{Toff}_1$ is the reversible Toffoli gate \cite{toffoli1980,bennett1973} and three-dimensional steady contact Reeb flows simulate arbitrary Turing machines ([classical Reeb Turing completeness](#prop:reeb-turing-completeness-classical)), while on the unit circle $|q| = 1$ at admissible roots of unity $q^2 = e^{2\pi i / r}$ unitary braid representations achieve special-unitary density on irreducible Jones--Wenzl summands ([Freedman--Larsen--Wang summand density](#prop:flw-jones-wenzl-density)). For real $q > 0$ with $q \neq 1$, finite Hecke schedules remain algebraically invertible ([the $q$-Game of Life](#prop:q-game-of-life)) with non-vanishing rational transfer amplitudes ([aether computation](#rem:aether-computation)), though non-unitary. Whenever arithmetic is encoded into such a countable braid-program repertoire ([Skein Turing machine](#rem:skein-turing-machine)), Gödel's first incompleteness theorem \cite{goedel1931} and Turing's halting theorem \cite{turing1936} guarantee true degree-$0$ predicates that no finite derivation or terminating algorithm decides.
 
-In the QOU, Turing completeness, Gödel incompleteness, and black hole information loss are not independent. They arise as three projections of a single algebraic phenomenon: **the vanishing of degree-$0$ sections**.
+Within the QOU, Turing undecidability, Gödel incompleteness, and horizon opacity arise as three faces of a single structural mechanism: **the inaccessibility of degree-$0$ sections** ([the geometry of incompleteness](#thm:geometry-of-incompleteness)).
 
 **The triangle.**
 
 | Vertex | Statement | Algebraic form |
 |--------|-----------|---------------|
-| Turing completeness | Every computable function is a finite braid | Sections factoring through finite $\beta \in B_n$ span $\Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$ |
-| Gödel incompleteness | There exist true statements unprovable by finite derivation | $\Gamma(\mathcal{S}, A_0) \supsetneq \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$: the full section space strictly contains the computable fragment |
-| Black hole information loss | Degree-$0$ data cannot cross the horizon | $\Gamma(\mathcal{H}, A_0) = 0$: degree-$0$ sections vanish on $\mathcal{H}$ |
+| Countable braid computation | Every finite program is encoded by a finite braid word | Sections factoring through finite $\beta \in B_n$ span $\Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$ |
+| Gödel--Turing diagonalisation | Arithmetic encoding forces functions and truths outside finite derivation | $\Gamma(\mathcal{S}, A_0) \supsetneq \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$: the full section space strictly contains the computable fragment |
+| Horizon degree-$0$ opacity | Degree-$0$ answers vanish along the horizon boundary while higher jets persist | $\Gamma(\mathcal{H}_c, A_0) = 0$: inaccessible degree-$0$ data sit behind the horizon locus |
 
-These three vertices share a common mechanism: the categorical distinction between degree-$0$ data (the answer, truth value, or particle identity) and degree $\geq 1$ data (the witness, proof sketch, or thermal radiation).
+All three vertices rest on the filtration split between degree-$0$ data (the decision value, truth value, or bulk identity) and degree $\geq 1$ data (partial witnesses, bounded-order jet truncations, or boundary radiation).
 
-**Incompleteness is horizon non-emptiness.**
+**Incompleteness is computational-horizon non-emptiness.**
 
-A section $E \in \Gamma(\mathcal{S}, A_0)$ that does not factor through any finite braid ([non-computable bundles](#rem:skein-turing-machine)) constitutes a degree-$0$ truth that no finite computation can yield. It acts as a Gödelian sentence. The locus of all such sections is precisely the computational horizon $\mathcal{H}_c = V(\mathfrak{h}_c)$ ([computational horizon](#def:computational-horizon)). This horizon defines the frontier of the :refterm[polynomial observable subcategory]{#polynomial-observable-subcategory} $\mathcal{R}^{\circ}$:
+Any section $E \in \Gamma(\mathcal{S}, A_0) \setminus \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$ that does not factor through a finite braid computation acts as a Gödelian degree-$0$ datum. The locus cut out by such sections is the [computational horizon](#def:computational-horizon) $\mathcal{H}_c = V(\mathfrak{h}_c)$, bounding the :refterm[polynomial observable subcategory]{#polynomial-observable-subcategory} $\mathcal{R}^{\circ}$ along the [computational boundary](#def:computational-boundary):
 
 $$
-  \text{G\"{o}del sentence}
+  \text{G\"{o}del--Turing diagonal witness}
   \;\;\longleftrightarrow\;\;
   E \in \Gamma(\mathcal{S}, A_0) \setminus
     \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)
@@ -25,31 +25,12 @@ $$
   E\big|_{\mathcal{H}_c} = 0.
 $$
 
-A true-but-unprovable statement thus functions as a degree-$0$ section that vanishes on the :refterm[computational boundary]{#computational-boundary}. It persists in the full algebra but remains invisible to any polynomial-time observer.
+**Comparison with physical horizon opacity.**
 
-**The physical horizon as incompleteness.**
+In the physical horizon dictionary developed later in this chapter, the jet-horizon condition $\Gamma(\mathcal{H}, A_0) = 0$ mirrors $\Gamma(\mathcal{H}_c, A_0) = 0$: degree $\geq 1$ boundary evidence can propagate across the horizon surface while exact degree-$0$ interior answers remain unextractable by bounded external observers \cite{hawking1975}. Under this reading, information behind a horizon is neither algebraically destroyed nor finitely computable from outside: it occupies the semantic complement $\Gamma(\mathcal{S}, A_0) \setminus \Gamma_{\mathrm{fin}}(\mathcal{S}, A_0)$ forced whenever a countable computation system embeds arithmetic ([incompleteness implies non-empty horizon](#prop:incompleteness-implies-horizon)).
 
-The jet horizon $\mathcal{H} = V(\mathfrak{h})$ ([jet horizon](#def:jet-horizon)) enforces identical opacity for physical observers. The Bekenstein--Hawking entropy counts independent degree $\geq 1$ sections on $\mathcal{H}$ ([Hawking radiation](#rem:hawking-radiation)). It counts no degree-$0$ data, because none survives. An observer outside a black hole occupies the exact position of a Turing machine confronting a Gödelian sentence: degree $\geq 1$ evidence (witnesses, thermal radiation) leaks across the boundary, but the degree-$0$ truth (the answer, the particle identity) remains formally inaccessible.
+**Self-reference across regimes.**
 
-The information paradox \cite{hawking1975} asks whether information is lost or merely hidden. In the incompleteness framing, the answer is structural:
-
-- The information exists (the section resides in $\Gamma(\mathcal{S}, A_0)$).
-- It cannot be extracted by any finite computation from outside the horizon (it vanishes on $\mathcal{H}$ or $\mathcal{H}_c$).
-- It can be partially witnessed via degree $\geq 1$ leakage (Hawking quanta, NP witnesses).
-
-The information is neither "lost" nor "preserved" operationally. It is incomplete. The system is expressive enough to state the truth, but lacks the strength to derive it from the accessible side of the boundary.
-
-**Self-reference and the necessity of horizons.**
-
-Gödel's theorem requires self-reference: the system must encode statements about itself. The QOU meets this requirement via Turing completeness; the Skein-braid encoding empowers the universe to simulate its own dynamics. Self-reference exacts a cost: any system modeling itself must contain true-but-inaccessible states. These states form the horizon.
-
-The argument is linear:
-
-1. The QOU is Turing-complete ($q \neq 1$ suffices: [aether computation](#rem:aether-computation)).
-2. It can therefore encode self-referential statements (programs analysing their own Skein polynomials).
-3. By Gödel--Turing, degree-$0$ sections exist that no finite braid produces.
-4. These sections populate the computational horizon $\mathcal{H}_c$.
-5. The computational horizon mirrors the vanishing structure of the [jet horizon](#def:jet-horizon).
-6. Therefore, a Turing-complete universe necessarily manifests horizons.
-
-The black hole is not an accident of general relativity: it follows from any universe expressive enough to encode arithmetic. Any universe with $q \neq 1$ — where Toffoli gates carry non-zero amplitude — must host regions where degree-$0$ truth remains inaccessible.
+1. At $q = 1$ (classical reversible Toffoli and three-dimensional contact Reeb flows) and on $|q| = 1$ at admissible roots of unity $q^2 = e^{2\pi i / r}$ (unitary Jones--Wenzl summand density), countable braid programs encode universal classical or quantum arithmetic circuits, while for real $q > 0, q \neq 1$ the deformed gate schedules remain algebraically bijective on finite lattices.
+2. Any countable program repertoire $(P, e, \mathrm{eval})$ carrying an $\mathbb{N}$-embedding admits diagonal degree-$0$ functions outside $\mathrm{im}(\mathrm{eval})$.
+3. Those non-computable sections populate $\mathcal{H}_c \neq \varnothing$, while super-polynomial $3^{3n}$ skein-tree inspection furnishes an independent physical bandwidth witness of degree-$0$ inaccessibility even when formal provability is unrestricted.

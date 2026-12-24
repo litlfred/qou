@@ -50,6 +50,14 @@ from __future__ import annotations
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -76,7 +84,7 @@ def main():
     q = Q_MP
     qbra = lambda n: (q**n - q**(-n)) / (q - q**(-1))  # noqa: E731
 
-    CODATA_alpha_inv = mpf("137.035999084")
+    CODATA_alpha_inv = _ALPHA_EM_INV
     alpha_codata = 1 / CODATA_alpha_inv
     TARGET = alpha_codata / (4 * pi)            # ≈ 5.80499e-4
 
@@ -152,28 +160,31 @@ def main():
     print()
     print(f"  {'candidate':45s} {'value':>14s} {'ratio':>10s} {'log10|ratio−1|':>16s}")
     results = {}
+    ratios = {}
     for name, val in candidates.items():
         ratio = val / TARGET
         from mpmath import log10
-        log_dev = log10(abs(ratio - 1)) if abs(ratio - 1) > 1e-50 else mpf(-50)
+        log_dev = log10(abs(ratio - 1)) if abs(ratio - 1) > mpf("1e-50") else mpf(-50)
+        ratios[name] = ratio
         results[name] = {
             "value": mp.nstr(val, 14),
-            "ratio_to_target": float(ratio),
-            "log10_abs_dev": float(log_dev),
+            "ratio_to_target": mp.nstr(ratio, 30),
+            "log10_abs_dev": mp.nstr(log_dev, 30),
         }
         print(f"  {name:45s} {float(val):>14.6e} {float(ratio):>10.4f} {float(log_dev):>16.3f}")
 
     # ─── Honest read ────────────────────────────────────────────────────
-    best = min(results, key=lambda k: abs(results[k]["ratio_to_target"] - 1))
-    best_ratio = results[best]["ratio_to_target"]
+    best = min(ratios, key=lambda k: abs(ratios[k] - 1))
+    best_ratio = ratios[best]
+    best_dev_pct = (best_ratio - 1) * 100
     print()
     print(f"Best candidate: {best}")
-    print(f"  ratio = {best_ratio:.6f}  (1 ⇒ exact match)")
-    print(f"  deviation = {(best_ratio - 1) * 100:+.2f}%")
+    print(f"  ratio = {float(best_ratio):.6f}  (1 ⇒ exact match)")
+    print(f"  deviation = {float(best_dev_pct):+.2f}%")
     print()
-    if abs(best_ratio - 1) < 0.001:
+    if abs(best_ratio - 1) < mpf("0.001"):
         print("✓ DERIVED: best candidate matches within 0.1%. Pin this form.")
-    elif abs(best_ratio - 1) < 0.05:
+    elif abs(best_ratio - 1) < mpf("0.05"):
         print("~ NEAR-MATCH: best candidate within 5%. Investigate q-corrections.")
     else:
         print("✗ REFUTED so far: no candidate within 5%. The derived form is OPEN.")
@@ -191,7 +202,7 @@ def main():
     )
     wb.add_data("inputs", {
         "q0": mp.nstr(q, 30),
-        "CODATA_alpha_inv": "137.035999084",
+        "CODATA_alpha_inv": mp.nstr(CODATA_alpha_inv, 12),
         "target_alpha_over_4pi": mp.nstr(TARGET, 30),
         "g_Bring": 4,
         "chi_Bring": "-6",
@@ -200,10 +211,10 @@ def main():
     wb.add_data("candidates_vs_target", results)
     wb.add_data("best", {
         "candidate": best,
-        "ratio": float(best_ratio),
-        "deviation_percent": float((best_ratio - 1) * 100),
-        "verdict": ("DERIVED" if abs(best_ratio - 1) < 0.001
-                    else "NEAR-MATCH" if abs(best_ratio - 1) < 0.05
+        "ratio": mp.nstr(best_ratio, 30),
+        "deviation_percent": mp.nstr(best_dev_pct, 30),
+        "verdict": ("DERIVED" if abs(best_ratio - 1) < mpf("0.001")
+                    else "NEAR-MATCH" if abs(best_ratio - 1) < mpf("0.05")
                     else "REFUTED"),
     })
     wb.add_assertion(

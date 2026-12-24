@@ -144,6 +144,7 @@ def main():
                   f"({trials} residue tests)", flush=True)
             res[f"{name}_k{k}"] = {"n": n, "letters": len(word), "r_matching": match,
                                    "tests": trials}
+    res.update({"q0Anchor": "independent", "q0AnchorReason": "Markov traces at random residues q mod primes; no q0"})
     (HERE / "tl-star-modular.witness.json").write_text(json.dumps(res, indent=1) + "\n")
 
 

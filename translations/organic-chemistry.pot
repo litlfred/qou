@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.414Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -31,5 +31,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
 msgctxt "title"
-msgid "Carbon chains, benzene, and organic chain taxonomy"
+msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
+msgstr ""
+
+#: folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts
+msgctxt "title"
+msgid "Organic chain taxonomy and the four-strand confinement toolbox"
 msgstr ""

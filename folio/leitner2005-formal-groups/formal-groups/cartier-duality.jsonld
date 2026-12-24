@@ -17,6 +17,9 @@
     "papers/leitner2005-formal-groups/blocks/def-dvps",
     "papers/leitner2005-formal-groups/blocks/def-co-group-object"
   ],
+  "proofs": [
+    "papers/leitner2005-formal-groups/blocks/prf-cartier-duality"
+  ],
   "cites": [
     "references/leitner2005",
     "references/dieudonne1973"
@@ -25,7 +28,7 @@
     "cartier-duality",
     "divided-powers"
   ],
-  "leanRef": "qou:QOU.FormalGroups.cartier",
+  "leanRef": "leitner2005:FormalGroup.CartierDuality.cartierDualityEquivalence",
   "text": "cartier-duality.md",
   "provenance": "authored"
 }

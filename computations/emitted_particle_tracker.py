@@ -29,6 +29,32 @@ Exploratory; no fit.
 Run:  python3 -u computations/emitted_particle_tracker.py 2>&1 | tee /tmp/emit.log
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
@@ -48,7 +74,7 @@ def _gamma_vertices(Z, N):
     """γγ̄ pair-production vertices = non-trivial crossings (d≠0) in the atom
     word: each is a positive/negative/mixed crossing that links strands."""
     word = atom_braid_word_3A(Z, N, include_inter=True)
-    return sum(1 for (_c, d, _g) in word if abs(float(d)) > 1e-12)
+    return sum(1 for (_c, d, _g) in word if abs(mp.mpf(str(d))) > mp.mpf("1e-12"))
 
 
 def main() -> int:
@@ -64,8 +90,8 @@ def main() -> int:
     rows = []
     prev_emit = mp.mpf(0)
     for name, Z, N in SEQUENCE:
-        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0)
-        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi)
+        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, max_rows=2)
+        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, max_rows=2)
         bar_even = (ta0 + tai) / 2
         bar_odd = (ta0 - tai) / 2
         retained = E0 * bar_even
@@ -82,10 +108,10 @@ def main() -> int:
         nv = _gamma_vertices(Z, N)
         rows.append({
             "name": name, "Z": Z, "N": N, "A": Z + N, "gamma_vertices": nv,
-            "tr_q0": float(ta0), "tr_qinv": float(tai),
-            "retained_MeV": float(retained), "emitted_MeV": float(emitted),
-            "emitted_multilink_MeV": float(emitted_multilink),
-            "delta_emitted_MeV": float(d_emit),
+            "tr_q0": mp.nstr(ta0, 20), "tr_qinv": mp.nstr(tai, 20),
+            "retained_MeV": mp.nstr(retained, 20), "emitted_MeV": mp.nstr(emitted, 20),
+            "emitted_multilink_MeV": mp.nstr(emitted_multilink, 20),
+            "delta_emitted_MeV": mp.nstr(d_emit, 20),
         })
         print(f"| {name} | {Z+N} | {nv} | {float(retained):.3f} "
               f"| {float(emitted):.3f} | {float(emitted_multilink):.3f} "
@@ -108,11 +134,11 @@ def main() -> int:
             "energy in MeV, via the q-parameterised core tr_M(q⁻¹). "
             "Emitted = E₀·|bar-odd|, the Chern–Simons/decay channel that "
             "radiates as each nucleon links in. Exploratory.")
-        w.add_parameter("E0_MeV", float(E0))
-        w.add_parameter("q_0", float(q0))
+        w.add_parameter("E0_MeV", mp.nstr(E0, 20))
+        w.add_parameter("q_0", str(Q0))
         for r in rows:
             w.add_data(f"step_{r['name']}", r)
-        w.save()
+        _save_silent_witness(w)
         print("\n  witness written: emitted-particle-tracker.witness.json")
     except Exception as e:
         print(f"\n  (witness skipped: {e})")

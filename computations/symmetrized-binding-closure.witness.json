@@ -1,31 +1,26 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-20T16:13:43.967120+00:00",
-  "commitSha": "4a121127e76f8e04a03c941f92d80787356bf07d",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 6,
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T03:15:45.614668+00:00",
+  "commitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
+  "durationMs": 18,
   "computation": "symmetrized-binding-closure",
   "scriptFile": "symmetrized_binding_closure.py",
-  "scriptHash": "ead62dcaef68",
-  "scriptCommitSha": "68cf6abfe6a35ebe3fdc40a84c2740ee1f30740e",
+  "scriptHash": "0fea921a92ae",
+  "scriptCommitSha": "889311450fc04ac2274f0220e427d2f91b8508a4",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
+    "compute_dps": 95,
+    "output_dps": 85,
     "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ae1028699afd20c5"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -35,28 +30,28 @@
   },
   "description": "Task 2 — wires the block-swap symmetrization shift ΔB=scale·log(S_free/S_atom) (task 1) into the ⁴He log-ratio binding and tests closure. RESULT: the shift is O(0.3–1.5 MeV), a few %% of the O(20–26 MeV) AME gap, and sign-only points the wrong way — so the identical-nucleon symmetrization is a real but SUB-DOMINANT correction; the binding form/convention is the dominant gate, not the symmetrization. Sign-only convention (self-consistent); averaged is the slow refinement, verdict convention-robust.",
   "data": {
-    "S_atom": 1.0625544053624754,
-    "S_free": 0.6907825610797088,
+    "S_atom": "1.062554405362475288425302619815246155600777842593",
+    "S_free": "0.69078256107970878869049359587273183537671009352269",
     "rows": [
       {
         "scale": "Q_beta",
-        "scale_MeV": 0.78233355931,
-        "B_log_naive_MeV": 1.149794186964291,
-        "B_log_sym_MeV": 0.8129166598915365,
-        "symmetrization_shift_MeV": -0.3368775270727545,
-        "gap_to_AME_naive_MeV": 27.14586821303571,
-        "gap_to_AME_sym_MeV": 27.482745740108463,
-        "shift_over_gap": 0.012409900631249016
+        "scale_MeV": "0.78233355931",
+        "B_log_naive_MeV": "1.14979418696429091235010237858",
+        "B_log_sym_MeV": "0.812916659891536449610908459195",
+        "symmetrization_shift_MeV": "-0.336877527072754462739193919384",
+        "gap_to_AME_naive_MeV": "27.1458682130357090876498976214",
+        "gap_to_AME_sym_MeV": "27.4827457401084635503890915408",
+        "shift_over_gap": "0.0124099006312490166847413232311"
       },
       {
         "scale": "E_0",
-        "scale_MeV": 4.2274833556290305,
-        "B_log_naive_MeV": 6.213124478614479,
-        "B_log_sym_MeV": 4.392744767635955,
-        "symmetrization_shift_MeV": -1.8203797109785238,
-        "gap_to_AME_naive_MeV": 22.08253792138552,
-        "gap_to_AME_sym_MeV": 23.902917632364044,
-        "shift_over_gap": 0.08243525800608284
+        "scale_MeV": "4.54503176348431906147179635656",
+        "B_log_naive_MeV": "6.67982478705299193349995268573",
+        "B_log_sym_MeV": "4.72270682537417932273730924244",
+        "symmetrization_shift_MeV": "-1.95711796167881261076264344329",
+        "gap_to_AME_naive_MeV": "21.6158376129470080665000473143",
+        "gap_to_AME_sym_MeV": "23.5729555746258206772626907576",
+        "shift_over_gap": "0.0905409263671826673391709153334"
       }
     ],
     "verdict": "Symmetrization does NOT close the ⁴He gate: the shift scale·log(S_free/S_atom) is O(0.3–1.5 MeV) — only a few %% of the O(20–26 MeV) gap to AME — and (sign-only) it points the WRONG way (S_free<S_atom ⇒ negative shift, deepening the under-prediction). The binding-form / trace-convention is the dominant gap, NOT the identical-particle symmetrization. The symmetrization is a real but sub-dominant O(1 MeV) correction; the averaged-convention sign/magnitude is the slow-path refinement, but the order-of-magnitude verdict (shift ≪ gap) is convention-robust.",

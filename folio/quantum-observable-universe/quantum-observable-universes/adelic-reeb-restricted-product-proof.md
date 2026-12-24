@@ -14,4 +14,4 @@ So the global order of a termwise sum is the sum of the global orders. When the 
 
 **What the hypothesis costs.** The sum in Step 1 only makes sense because every $\ordw_v$, including the archimedean place, takes values in the same group $\Gamma$. That is a real assumption: it asks the local surreal orders to be commensurable, one coherent filtration across all places. Without it there is no global order to speak of.
 
-In Lean, `QOU.AlgebraicSubstrate` defines the global order as the finite sum `globalOrd` over the active set; Step 2 is `adelic_reeb_order_additive` and Step 3 is `adelic_reeb_squeeze_local_to_global`, both over an arbitrary linearly ordered abelian group.
+With the global order taken as the finite sum of Step 1 over the active set, Steps 2 and 3 hold over an arbitrary linearly ordered abelian group.

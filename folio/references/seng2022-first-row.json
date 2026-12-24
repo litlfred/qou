@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "seng2022-first-row",
+  "type": "article",
+  "title": "First row CKM unitarity",
+  "author": [
+    {
+      "family": "Seng",
+      "given": "Chien-Yeah"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2207.10492",
+  "note": "VERIFIED 2026-12-18 by web search (SM-conditional S2 dossier docs/audits/2026-12-18-sm-conditional-vud-ga.md): title, author and arXiv id 2207.10492 from the arXiv abstract page (FPCP 2022 proceedings); no journal reference listed. First-row CKM unitarity deficit of about minus 0.0021, about 3 sigma. Light ingest: abstract read."
+}

@@ -171,9 +171,9 @@ def main() -> int:
             "the fixed-τ MODEL is n≤4-effective. q-deformation: S(n)=S(n−1)+[n−1]_q S(n−2)+D(n), "
             "c_3=[2]_q exact, Habiro tail D(n) growing (q→1⇒D→0). Closes the classical-kernel gap "
             "modulo Identity I (keystone P1–P5). Scope-(a), no wiring.")
-        wb.add_data("S_q1_equals_telephone", [float(S(n, q1)) for n in range(1, 9)])
+        wb.add_data("S_q1_equals_telephone", [mp.nstr(S(n, q1), 20) for n in range(1, 9)])
         wb.add_data("telephone_reference", I_TELEPHONE[1:9])
-        wb.add_data("habiro_D", [float(S(n, q0) - (S(n - 1, q0) + qint(n - 1, q0) * S(n - 2, q0)))
+        wb.add_data("habiro_D", [mp.nstr(S(n, q0) - (S(n - 1, q0) + qint(n - 1, q0) * S(n - 2, q0)), 20)
                                  for n in range(2, 9)])
         wb.add_assertion(
             name="classical_kernel_derived_variable_coeff",

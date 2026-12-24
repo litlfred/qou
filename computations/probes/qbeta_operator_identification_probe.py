@@ -58,8 +58,11 @@ set_compute_dps()
 from mpmath import mp, mpf, matrix  # noqa: E402
 import json  # noqa: E402
 
-Q_PIN = COMPUTE_DIR / "q-pinning-50-digit.witness.json"
-Q_0 = mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin (bean qou-1c4y). It read the muon
+# anchor's definition, q-pinning-50-digit.witness.json, directly.
+from q_parameter import q_at  # noqa: E402
+Q_0 = q_at(mp.dps)
 
 
 def _mp(M) -> "mp.matrix":

@@ -70,6 +70,13 @@ witnesses; no muon-built cache is consulted, and
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from math import factorial
@@ -82,9 +89,13 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(REPO / "computations"))
 
-mp.dps = 60
+_WORK_DPS = 60
 
-M_E_MEV = mp.mpf("0.51099895069")
+import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    M_E_MEV = +_CODATA_M_E
 
 ATOMS = {
     "deuteron": ("chi-deuteron-h6-at-q0-50dps.witness.json", 6, "2.224566"),
@@ -109,6 +120,11 @@ def delta_lambda(lam: tuple[int, ...]) -> int:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     from qou_substrate.constants import Q_MP as Q_PROTON
     import schur_principal_mpmath as spm
 
@@ -214,7 +230,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=None)
-    o.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(o, out, indent=2, ensure_ascii=True)
     print(f"\nwrote {o.relative_to(REPO)}")
     return 0
 

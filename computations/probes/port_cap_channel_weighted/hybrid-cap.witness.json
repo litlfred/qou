@@ -231,5 +231,8 @@
    "light_A_le_16": "4.37075",
    "heavy_A_ge_40": "13.2465"
   }
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorReason": "evaluates at q_at, the proton default"
 }

@@ -35,7 +35,6 @@ import time
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -43,21 +42,41 @@ sys.path.insert(0, str(HERE))
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
-from hecke_characters import build_seminormal_matrices, partitions_of  # noqa: E402
-from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
+from hecke_characters import partitions_of  # noqa: E402
+
+
+def _hoefsmit_h3_mp(shape, q_val):
+    """Exact mpmath Hoefsmit matrices for the three H_3(q) irreps (matching build_seminormal_matrices)."""
+    q = mp.mpf(q_val)
+    qi = mp.mpf(1) / q
+    if shape == (3,):
+        return [mp.matrix([[q]]), mp.matrix([[q]])], 1
+    if shape == (1, 1, 1):
+        return [mp.matrix([[-qi]]), mp.matrix([[-qi]])], 1
+    if shape == (2, 1):
+        # Standard 2D Hoefsmit rep of H_3(q):
+        # s0 = diag(q, -1/q), s1 satisfies s0*s1*s0 = s1*s0*s1 with
+        # a11 = (q - q^-1)/(1 - q^4), a22 = (q - q^-1)/(1 - q^-4),
+        # off = sqrt(1 + a11*a22) = sqrt([3]_q) / [2]_q.
+        s0 = mp.matrix([[q, mp.mpf(0)], [mp.mpf(0), -qi]])
+        a11 = (q - qi) / (1 - q**4)
+        a22 = (q - qi) / (1 - q**(-4))
+        off = mp.sqrt(1 + a11 * a22)
+        s1 = mp.matrix([[a11, off], [off, a22]])
+        return [s0, s1], 2
+    raise ValueError(f"Unsupported shape {shape}")
 
 
 def compute_character(shape, word, q_val):
-    """Compute χ^λ(word) at given q."""
-    sigmas, dim, _ = build_seminormal_matrices(shape, q=float(q_val))
+    """Compute χ^λ(word) at given q in full mpmath precision."""
+    sigmas, dim = _hoefsmit_h3_mp(shape, q_val)
     if dim == 0:
-        return 0.0
-    sigmas_d = [s.toarray() if hasattr(s, 'toarray') else np.asarray(s) for s in sigmas]
-    prod = np.eye(dim)
-    I = np.eye(dim)
+        return mp.mpf(0)
+    prod = mp.eye(dim)
+    I = mp.eye(dim)
     for (c, d, g) in word:
-        prod = prod @ (c * sigmas_d[g] + d * I)
-    return float(np.trace(prod))
+        prod = prod * (mp.mpf(c) * sigmas[g] + mp.mpf(d) * I)
+    return sum((prod[i, i] for i in range(dim)), mp.mpf(0))
 
 
 def pion_word():
@@ -74,12 +93,10 @@ def anti_pion_word():
 
 def main():
     set_compute_dps()
-    set_compute_dps()
     q = Q_MP
-    q_f = float(q)
-    h = q_f - 1.0/q_f
-    hbar = (q_f - 1) / q_f
-    q_inv = 1.0 / q_f
+    h = q - mp.mpf(1) / q
+    hbar = (q - 1) / q
+    q_inv = mp.mpf(1) / q
 
     print("=" * 70)
     print("  Meson symmetry and bar involution exploration")
@@ -88,10 +105,10 @@ def main():
 
     # ── 1. Baryon bar involution review ─────────────────────────
     print("  1. Baryon bar involution: q ↔ q⁻¹")
-    print(f"     q₀ = {q_f:.10f}")
-    print(f"     q₀⁻¹ = {q_inv:.10f}")
-    print(f"     h(q₀) = {h:.10f}")
-    print(f"     h(q₀⁻¹) = {q_inv - q_f:.10f} = -h(q₀)")
+    print(f"     q₀ = {mp.nstr(q, 12)}")
+    print(f"     q₀⁻¹ = {mp.nstr(q_inv, 12)}")
+    print(f"     h(q₀) = {mp.nstr(h, 12)}")
+    print(f"     h(q₀⁻¹) = {mp.nstr(q_inv - q, 12)} = -h(q₀)")
     print()
     print("     Bar involution: q ↔ q⁻¹ sends h → -h")
     print("     Markov trace is EVEN in h (proved in Phase 1c)")
@@ -111,43 +128,43 @@ def main():
 
     for shape_list in partitions_of(3):
         shape = tuple(shape_list)
-        chi_pi = compute_character(shape, pi_w, q_f)
-        chi_anti = compute_character(shape, anti_pi_w, q_f)
+        chi_pi = compute_character(shape, pi_w, q)
+        chi_anti = compute_character(shape, anti_pi_w, q)
 
         # Also check at q⁻¹
         chi_pi_qinv = compute_character(shape, pi_w, q_inv)
 
         print(f"    λ = {str(list(shape)):>12s}:")
-        print(f"      χ(π⁺, q₀)  = {chi_pi:+.8f}")
-        print(f"      χ(π⁻, q₀)  = {chi_anti:+.8f}  (charge conjugate)")
-        print(f"      χ(π⁺, q⁻¹) = {chi_pi_qinv:+.8f}  (bar involution)")
-        print(f"      χ(π⁻) / χ(π⁺) = {chi_anti/chi_pi:.8f}" if abs(chi_pi) > 1e-10 else "")
-        print(f"      χ(π⁺, q⁻¹) / χ(π⁺, q₀) = {chi_pi_qinv/chi_pi:.8f}" if abs(chi_pi) > 1e-10 else "")
+        print(f"      χ(π⁺, q₀)  = {mp.nstr(chi_pi, 10)}")
+        print(f"      χ(π⁻, q₀)  = {mp.nstr(chi_anti, 10)}  (charge conjugate)")
+        print(f"      χ(π⁺, q⁻¹) = {mp.nstr(chi_pi_qinv, 10)}  (bar involution)")
+        print(f"      χ(π⁻) / χ(π⁺) = {mp.nstr(chi_anti/chi_pi, 10)}" if abs(chi_pi) > mp.mpf("1e-10") else "")
+        print(f"      χ(π⁺, q⁻¹) / χ(π⁺, q₀) = {mp.nstr(chi_pi_qinv/chi_pi, 10)}" if abs(chi_pi) > mp.mpf("1e-10") else "")
         print()
 
     # ── 3. Is charge conjugation the SAME as bar? ───────────────
     print("  3. Charge conjugation vs bar involution")
     print()
 
-    chi21_pi = compute_character((2,1), pi_w, q_f)
-    chi21_anti = compute_character((2,1), anti_pi_w, q_f)
+    chi21_pi = compute_character((2,1), pi_w, q)
+    chi21_anti = compute_character((2,1), anti_pi_w, q)
     chi21_pi_qinv = compute_character((2,1), pi_w, q_inv)
 
     print(f"    On (2,1) standard rep:")
-    print(f"      χ(π⁺, q₀)  = {chi21_pi:+.10f}")
-    print(f"      χ(π⁻, q₀)  = {chi21_anti:+.10f}")
-    print(f"      χ(π⁺, q⁻¹) = {chi21_pi_qinv:+.10f}")
+    print(f"      χ(π⁺, q₀)  = {mp.nstr(chi21_pi, 12)}")
+    print(f"      χ(π⁻, q₀)  = {mp.nstr(chi21_anti, 12)}")
+    print(f"      χ(π⁺, q⁻¹) = {mp.nstr(chi21_pi_qinv, 12)}")
     print()
 
-    if abs(chi21_anti - chi21_pi_qinv) < 1e-6:
+    if abs(chi21_anti - chi21_pi_qinv) < mp.mpf("1e-6"):
         print("    RESULT: C = bar! Charge conjugation IS the bar involution")
         print("    (anti-meson at q = meson at q⁻¹)")
-    elif abs(chi21_anti + chi21_pi) < 1e-6:
+    elif abs(chi21_anti + chi21_pi) < mp.mpf("1e-6"):
         print("    RESULT: C = negation! χ(π⁻) = -χ(π⁺)")
     else:
         print(f"    RESULT: C ≠ bar. They are DIFFERENT symmetries.")
-        print(f"    C sends χ → {chi21_anti:.8f}")
-        print(f"    bar sends χ → {chi21_pi_qinv:.8f}")
+        print(f"    C sends χ → {mp.nstr(chi21_anti, 10)}")
+        print(f"    bar sends χ → {mp.nstr(chi21_pi_qinv, 10)}")
     print()
 
     # ── 4. The meson's deformation parameter ───────────────────
@@ -177,7 +194,7 @@ def main():
         "L₋": h**2,
         "e⁻": h**3 + h,
     }
-    h_inv = q_inv - q_f  # = -h
+    h_inv = q_inv - q  # = -h
     nf_qinv = {
         "σ₁": h_inv,
         "L₊": h_inv**2 + 1,
@@ -185,7 +202,7 @@ def main():
         "e⁻": h_inv**3 + h_inv,
     }
     for basis in ["σ₁", "L₊", "L₋", "e⁻"]:
-        print(f"      {basis}: at q₀ = {nf_q[basis]:+.6f}, at q⁻¹ = {nf_qinv[basis]:+.6f}")
+        print(f"      {basis}: at q₀ = {mp.nstr(nf_q[basis], 8)}, at q⁻¹ = {mp.nstr(nf_qinv[basis], 8)}")
     print()
     print("    Under bar (q ↔ q⁻¹, h → -h):")
     print("      σ₁ → -σ₁  (ODD — changes sign)")
@@ -207,10 +224,11 @@ def main():
 
     net_even = (h**2 + 1) + h**2  # L₊ + L₋ coefficients
     net_odd = h + (h**3 + h)       # σ₁ + e⁻ coefficients
+    pi0_pi_pm_pdg = mp.mpf(135) / mp.mpf(str(_NI.M_PI_PM_MEV_VALIDATION))
 
-    print(f"    net_even = (h²+1) + h² = {net_even:.8f}")
-    print(f"    net_odd  = h + (h³+h)  = {net_odd:.8f}")
-    print(f"    ratio even/odd = {net_even/net_odd:.8f}")
+    print(f"    net_even = (h²+1) + h² = {mp.nstr(net_even, 10)}")
+    print(f"    net_odd  = h + (h³+h)  = {mp.nstr(net_odd, 10)}")
+    print(f"    ratio even/odd = {mp.nstr(net_even/net_odd, 10)}")
     print()
 
     # The pion mass involves BOTH even and odd components.
@@ -220,10 +238,10 @@ def main():
     print("    π⁺ (charged): uses both even AND odd components")
     print("    π⁰ (neutral, C = +1): bar-even component only?")
     print()
-    print(f"    If m(π⁰) ∝ net_even = {net_even:.8f}")
-    print(f"    Then m(π⁰)/m(π±) ≈ net_even/net = {net_even/(net_even+net_odd):.8f}")
-    print(f"    PDG: m(π⁰)/m(π±) = {135.0/_NI.M_PI_PM_MEV_VALIDATION:.8f}")
-    print(f"    Match: {abs(net_even/(net_even+net_odd) - 135.0/_NI.M_PI_PM_MEV_VALIDATION):.4f}")
+    print(f"    If m(π⁰) ∝ net_even = {mp.nstr(net_even, 10)}")
+    print(f"    Then m(π⁰)/m(π±) ≈ net_even/net = {mp.nstr(net_even/(net_even+net_odd), 10)}")
+    print(f"    PDG: m(π⁰)/m(π±) = {mp.nstr(pi0_pi_pm_pdg, 10)}")
+    print(f"    Match: {mp.nstr(abs(net_even/(net_even+net_odd) - pi0_pi_pm_pdg), 6)}")
     print()
 
     # ── 6. Summary: meson symmetry structure ────────────────────
@@ -251,7 +269,7 @@ def main():
     print("    braid is entirely bar-even (writhe 0, h²=0 in tr_M).")
 
     elapsed = time.time()
-    w = WitnessBuilder("meson-symmetry-bar-involution", engine="python")
+    w = WitnessBuilder("meson-symmetry-bar-involution", engine="mpmath")
     w.set_description(
         "Explores meson bar involution and symmetry structure. "
         "Key findings: (1) charge conjugation C ≠ bar involution; "
@@ -260,11 +278,11 @@ def main():
         "ratio predicts m(π⁰)/m(π±) structure."
     )
     w.set_content_block("prop:lepton-meson-torus-knot-dictionary")
-    w.add_data("bar_even_net", float(net_even))
-    w.add_data("bar_odd_net", float(net_odd))
-    w.add_data("even_odd_ratio", float(net_even/net_odd))
-    w.add_data("pi0_pi_pm_predicted", float(net_even/(net_even+net_odd)))
-    w.add_data("pi0_pi_pm_pdg", 135.0/_NI.M_PI_PM_MEV_VALIDATION)
+    w.add_data("bar_even_net", mp.nstr(net_even, 50))
+    w.add_data("bar_odd_net", mp.nstr(net_odd, 50))
+    w.add_data("even_odd_ratio", mp.nstr(net_even / net_odd, 50))
+    w.add_data("pi0_pi_pm_predicted", mp.nstr(net_even / (net_even + net_odd), 50))
+    w.add_data("pi0_pi_pm_pdg", mp.nstr(pi0_pi_pm_pdg, 15))
     # `charge_conj_neq_bar` was `computed=1, expected=1` (bean `qou-26f2`).
     # The claim — that C and bar are distinct symmetries on the meson braid —
     # is a structural statement this script does not derive, so it stays as
@@ -277,7 +295,7 @@ def main():
         "derived_here": False,
     })
     w.add_assertion("bar_even_and_odd_nets_differ",
-                    computed=bool(abs(float(net_even / net_odd) - 1.0) > 1e-9),
+                    computed=bool(abs(net_even / net_odd - 1) > mp.mpf("1e-9")),
                     expected=True,
                     source="the bar involution's even and odd sectors give "
                            "different nets (ratio != 1) — the observable "

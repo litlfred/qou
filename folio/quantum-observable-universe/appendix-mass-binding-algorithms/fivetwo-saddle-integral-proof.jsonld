@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fivetwo-saddle-integral",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fivetwo-saddle-integral",
+  "kind": "proof",
+  "title": "Proof of the real integral for the three saddle values",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-integral"
+  ],
+  "text": "fivetwo-saddle-integral-proof.md",
+  "provenance": "authored"
+}

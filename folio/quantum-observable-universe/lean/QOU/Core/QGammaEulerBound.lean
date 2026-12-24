@@ -41,10 +41,10 @@ variable (X : ExpLike K)
 
 theorem E_sum {ι : Type*} (s : Finset ι) (f : ι → K) :
     X.E (∑ i ∈ s, f i) = ∏ i ∈ s, X.E (f i) := by
-  classical
-  induction s using Finset.induction_on with
+  change X.E (s.val.map f).sum = (s.val.map fun i => X.E (f i)).prod
+  induction s.val using Multiset.induction_on with
   | empty => simp [X.E_zero]
-  | insert a s ha ih => rw [sum_insert ha, prod_insert ha, X.E_add, ih]
+  | cons a m ih => simp [X.E_add, ih]
 
 theorem mono {x y : K} (h : x ≤ y) : X.E x ≤ X.E y := by
   have h1 : X.E y = X.E x * X.E (y - x) := by rw [← X.E_add]; ring_nf

@@ -60,6 +60,13 @@ the prop:categorical-mass-markov explicit values table.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import sys
@@ -70,7 +77,7 @@ import sympy as sp
 from mpmath import mp
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from partition_utils import hook_lengths_with_cells as hook_lengths  # noqa: E402
 from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
 
@@ -88,7 +95,7 @@ from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
 # `Q0` and `z_num` are `mpf` at COMPUTE_DPS (they were float64).  `Q0` is the
 # q_parameter anchor string, i.e. the same anchor the float `Q` named before.
 with mp.workdps(COMPUTE_DPS):
-    Q0 = mp.mpf(Q_50_DIGIT_STR)
+    Q0 = Q_MP
     z_num = Q0 ** 3 / (Q0 ** 2 + 1)
 
 # Symbolic q and z for derivation
@@ -188,7 +195,7 @@ def _save_omega_disk(n: int, q_key: str, dps: int, omegas: dict):
                                                            strip_zeros=False)
                       for s, v in omegas.items()},
         }
-        _omega_disk_path(n, q_key, dps).write_text(json.dumps(payload))
+        atomic_write_json(_omega_disk_path(n, q_key, dps), payload, indent=2, ensure_ascii=True)
     except Exception:
         pass
 
@@ -517,10 +524,9 @@ def canonical_markov_trace_via_ocneanu(elem, n: int, *, q_val=None,
         return +total
 
 
-if __name__ == "__main__":
+def _run_self_check() -> None:
     import time as _time
     from hecke_characters import partitions_of
-    mp.dps = COMPUTE_DPS
     print("=" * 80)
     print("OCNEANU WEIGHTS ω_λ(q, z) — symmetric Hecke convention (mpf)")
     # Convention-D banner (bean qou-pc7l): z_num has always been q³/(q²+1).
@@ -569,3 +575,8 @@ if __name__ == "__main__":
                canonical_markov_trace_via_ocneanu({word: 1}, n))
         print(f"  {name:>24} {mp.nstr(via, 20):>26} |Δ| = "
               f"{mp.nstr(abs(via - expected), 3)}")
+
+
+if __name__ == "__main__":
+    with mp.workdps(max(COMPUTE_DPS, mp.dps)):
+        _run_self_check()

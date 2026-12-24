@@ -1,0 +1,116 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/h3-frobenius-casimir-markov-trace",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/h3-frobenius-casimir-markov-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "82a130ebb993",
+          "ts": "7d32f5e96b88",
+          "lean": "c3a2569f24df",
+          "lean_statement": "12d4d217aada"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-17T00:43:10.848Z",
+        "reviewed_sha": "0eba507a077106abc6597936dd5f1cfb3cff653b",
+        "severity": "minor",
+        "evidence": "tr_casimir_D covers item 3 under convention D; siblings cover the rest. The block-scalar fact c_lambda d_lambda is only checked (tr_casimir_blocks), not proved, and associativity of the K^6 model is not formalised; the statement does not flag either."
+      },
+      {
+        "field_hash": {
+          "md": "43bd613d5ee8",
+          "ts": "7d32f5e96b88",
+          "lean": "c3a2569f24df",
+          "lean_statement": "12d4d217aada"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-17",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-18T04:05:50.268Z",
+        "reviewed_sha": "eb91bc14719e82c5b1b1de645aa5cf69c972bc9f",
+        "evidence": "Statement now names the two cited inputs (c_lambda d_lambda scalar action; associativity of the 6-dim model)."
+      },
+      {
+        "field_hash": {
+          "md": "3bdcf0611b28",
+          "ts": "d286eb9da319",
+          "lean": "c3a2569f24df",
+          "lean_statement": "12d4d217aada"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:18:24.450Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-18 review: a label replaced by its title, 'formalised' reworded to 'proved here', a downstream-use pointer removed; the two cited inputs are still named as cited, not proved. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Statement now names the two cited inputs (c_lambda d_lambda scalar action; associativity of the 6-dim model)."
+      },
+      {
+        "field_hash": {
+          "md": "af16ea54fc11",
+          "ts": "d286eb9da319",
+          "lean": "c3a2569f24df",
+          "lean_statement": "12d4d217aada"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:45.309Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Items: Casimir coordinates and centrality (casimir_coords, casimir_central; the block scalar c_λ d_λ is stated as cited, with only its trace identity established, and the Lean proves that trace identity, tr_casimir_blocks, tau0_schur); Markov weights and their values at z₀ (markov_weights, yTriv_D, yRefl_D, ySign_D = 0); tr^z(C) and its value and offset at z₀ (tr_casimir, tr_casimir_D, tr_casimir_D_sub); inverse q-dimension sums (inv_qdim_eq_schur_sum, inv_qdim_sum_three, inv_qdim_sum_three_D); item 5 (cdimq_tautology, tr_casimir_D_ne). Hypotheses match (K a field, q ≠ 0, q² + 1 ≠ 0, q⁴ + q² + 1 ≠ 0). The two cited inputs are named in the statement.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "561ccab6b80c",
+          "ts": "347143ef8848",
+          "lean": "0c811a53904b",
+          "lean_statement": "3e8021e62982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:38:35.449Z",
+        "reviewed_sha": "eb8b172ac84336ab35ba13d15a89c64f32d38943",
+        "evidence": "Item 1 block scalars match casimir_triv, casimir_refl, casimir_sign; items 1-5 match casimir_coords, casimir_central, markov_weights, tr_casimir_D, tr_casimir_D_sub, inv_qdim_sum_three_D, cdimq_tautology; general n is heckeProduct_heckeCasimir."
+      },
+      {
+        "field_hash": {
+          "md": "71c0cc983158",
+          "ts": "c93412512746",
+          "lean": "60ec71ad310f",
+          "lean_statement": "63a51cd7caab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
+        "notes": "Read against tr_casimir_D: computation in the regular module over a commutative ring with q, q^2+1, q^4+q^2+1 units; same steps."
+      }
+    ]
+  }
+}

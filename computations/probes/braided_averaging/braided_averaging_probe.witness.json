@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/braided_averaging/braided_averaging_probe.py",
+ "scriptFile": "computations/probes/braided_averaging/braided_averaging_probe.py",
  "audit_only": true,
  "free_parameters": 0,
  "q0Anchor": "proton",

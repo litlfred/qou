@@ -1,0 +1,234 @@
+12/12/26, 3:00 PM                                                         bromine chloride
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                         NIST Chemistry WebBook, SRD 69
+
+
+
+     bromine chloride
+               Formula: BrCl
+               Molecular weight: 115.357
+               IUPAC Standard InChI: InChI=1S/BrCl/c1-2
+
+               IUPAC Standard InChIKey: CODNYICXDISAEA-UHFFFAOYSA-N
+               CAS Registry Number: 13863-41-7
+               Chemical structure:
+
+               This structure is also available as a 2d Mol file or as a computed 3d SD file
+               View 3d structure (requires JavaScript / HTML 5)
+               Other names: Bromine monochloride
+               Permanent link for this species. Use this link for bookmarking this species for future reference.
+               Information on this page:
+                    Constants of diatomic molecules
+                    References
+                    Notes
+               Other data available:
+                    Gas phase thermochemistry data
+                    Reaction thermochemistry data
+                    Henry's Law data
+                    Gas phase ion energetics data
+                   Ion clustering data
+               Data at other public NIST sites:
+                   Microwave spectra (on physics lab web site)
+                   Gas Phase Kinetics Database
+               Options:
+                   Switch to calorie-based units
+
+
+
+     Constants of diatomic molecules
+           Go To: Top, References, Notes
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13863417&Mask=1000&Units=SI                                             1/5
+12/12/26, 3:00 PM                                                             bromine chloride
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+           Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through June, 1976
+
+                           Symbols used in the table of constants
+          Symbol                                 Meaning
+          State      electronic state and / or symmetry symbol
+          Te         minimum electronic energy (cm-1)
+          ωe         vibrational constant – first term (cm-1)
+          ω ex e     vibrational constant – second term (cm-1)
+          ω ey e     vibrational constant – third term (cm-1)
+          Be         rotational constant in equilibrium position (cm-1)
+          αe         rotational constant – first term (cm-1)
+          γe         rotation-vibration interaction constant (cm-1)
+          De         centrifugal distortion constant (cm-1)
+          βe         rotational constant – first term, centrifugal force (cm-1)
+          re         internuclear distance (Å)
+          Trans.     observed transition(s) corresponding to electronic state
+          ν00        position of 0-0 band (units noted in table)
+
+                                                   Diatomic constants for 79Br35Cl
+       State          Te        ωe     ωe x e ωe y e         Be          αe         γe           De   βe      re    Trans.     ν00
+      Additional absorption bands above 65000 cm-1; no analysis.
+      ↳missing citation; missing citation
+      Six continuous emission bands between 27800 and 39200 cm-1.
+      ↳Haranath and Rao, 1957
+                             [504] 1                                                                                         61600
+                   61570                                                                                            D↔XV
+      D                      H                                                                                               H
+                   ↳missing citation; Haranath and Rao, 1957
+                                                                                                                             59362
+                   59325     519 1 H 2.9                                                                            C↔XV
+      C                                                                                                                      H
+                   ↳missing citation; Haranath and Rao, 1957
+       State          Te        ωe     ωe x e ωe y e         Be          αe         γe           De   βe      re    Trans.     ν00
+      B 3Π0+ 16879.91 222.68 2.884                      0.107704                           (1.01E-                           16735.9
+                                                                                                           2.5415   B↔XR
+             2        2      2                          34                                 7)                                5
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13863417&Mask=1000&Units=SI                                                                 2/5
+12/12/26, 3:00 PM                                                        bromine chloride
+
+                 ↳missing citation; Coxon, 1974; Hadley, Bina, et al., 1974; Wight, Ault, et al., 1975
+                                                                                                         A←XR
+      A 3Π 1 6
+                 ↳Coxon, 1974
+                            444.276 1.843        0.1524695 7.697E- -2.6E- 7.183E- 3.5E- 2.136065
+                 0                        -0.004
+                            Z       7            4         47      6      88      10 9
+                 ↳Mattraw, Pachucki, et al., 1954; Brooks and Crawford, 1955; Clyne and Coxon, 1967
+
+      X 1 Σ+     Raman sp. 10
+                 ↳Holzer, Murphy, et al., 1970
+                 Microwave sp. 11
+                 ↳Smith, Tidwell, et al., 1950
+
+
+     Notes
+      1 Normal isotopic mixture.
+      2 Deperturbed constants Coxon, 1974 allowing for the perturbation by the intersecting 0+ state arising
+        from normal atoms (interaction matrix element ~ 360 cm-1), ωeye = -0.0673. The observed vibrational
+        levels Coxon, 1974 are pushed down from their calculated positions by shifts ranging from 42 (for v=2)
+        to 135 (for v=8) cm-1.
+      3 Deperturbed value Coxon, 1974; αe not given. Experimental Bv, Dv, Hv values for 2≤v≤8 in Coxon, 1974.
+      4 RKR potential curve Coxon, 1974.
+      5 Extrapolated from the lowest observed level (v'=2); see Coxon, 1974. Clyne and Coxon, 1967 give 16695
+        cm-1 based on low-dispersion spectra.
+      6 Several bands of this system observed but not analysed.
+      7 missing note
+      8 He= -1.53E-14.
+      9 Infrared sp. 15
+      1
+        See also Wallart, 1972 [liquid BrCl] and Wight, Ault, et al., 1975 [BrCl in rare gas matrices].
+      0
+      1
+        μel ~0.57 D and values of eqQ(35,37Cl, 79,81Br).
+      1
+      1 From the heats of formation of BrCl and Br2 Stull and Prophet, 1971 and the dissociation energies of
+      2 Br2 and Cl2.
+      1
+          Electron impact appearance potential Irsa and Friedman, 1958.
+      3
+      1
+          Franck-Condon factors Coxon, 1974.
+      4
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13863417&Mask=1000&Units=SI                                           3/5
+12/12/26, 3:00 PM                                                        bromine chloride
+
+      1
+        Integrated absorption coefficients, dipole moment derivative Brooks and Crawford, 1955.
+      5
+
+
+
+     References
+           Go To: Top, Constants of diatomic molecules, Notes
+
+
+           Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Haranath and Rao, 1957
+     Haranath, P.B.V.; Rao, P.T., Emission spectra of mixed halogens. Part II: IBr and BrCl, Indian J. Phys., 1957,
+     31, 368. [all data]
+
+     Coxon, 1974
+     Coxon, J.A., Rotational vibrational analysis of the B3Π(O+)-X1Σ+ band system of 79Br35Cl and 81Br35Cl, J.
+     Mol. Spectrosc., 1974, 50, 142. [all data]
+
+     Hadley, Bina, et al., 1974
+     Hadley, S.G.; Bina, M.J.; Brabson, G.D., The a3ΠO+ → X1Σ+ system of bromine chloride, J. Phys. Chem.,
+     1974, 78, 1833. [all data]
+
+     Wight, Ault, et al., 1975
+     Wight, C.A.; Ault, B.S.; Andrews, L., Laser-induced fluorescence and resonance Raman spectra of
+     interhalogen diatomics isolated in inert matrices at 12 K, J. Mol. Spectrosc., 1975, 56, 239. [all data]
+
+     Mattraw, Pachucki, et al., 1954
+     Mattraw, H.C.; Pachucki, C.F.; Hawkins, N.J., Equilibrium constant, infrared spectrum, and thermodynamic
+     properties of bromine chloride, J. Chem. Phys., 1954, 22, 1117. [all data]
+
+     Brooks and Crawford, 1955
+     Brooks, W.V.F.; Crawford, B., Jr., Vibrational intensities. V. BrCl and ICl, J. Chem. Phys., 1955, 23, 363. [all
+     data]
+
+     Clyne and Coxon, 1967
+     Clyne, M.A.A.; Coxon, J.A., The formation and detection of some low-lying excited electronic states of BrCl
+     and other halogens, Proc. R. Soc. London A, 1967, 298, 424. [all data]
+
+     Holzer, Murphy, et al., 1970
+     Holzer, W.; Murphy, W.F.; Bernstein, H.J., Resonance Raman effect and resonance fluoroscence in halogen
+     gases, J. Chem. Phys., 1970, 52, 399. [all data]
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13863417&Mask=1000&Units=SI                                                  4/5
+12/12/26, 3:00 PM                                                        bromine chloride
+
+     Smith, Tidwell, et al., 1950
+     Smith, D.F.; Tidwell, M.; Williams, D.V.P., The microwave spectrum of BrCl, Phys. Rev., 1950, 79, 1007. [all
+     data]
+
+     Wallart, 1972
+     Wallart, F., Study of vibrational hot bands by Raman spectroscopy - application to chlorine and bromine
+     chloride, Can. J. Spectrosc., 1972, 17, 128. [all data]
+
+     Stull and Prophet, 1971
+     Stull, D.R.; Prophet, H., JANAF Thermochemical Tables. Second Edition, Office of SRD (NSRDS-NBS 37),
+     Washington, D.C., 1971, 0. [all data]
+
+     Irsa and Friedman, 1958
+     Irsa, A.P.; Friedman, L., Mass spectra of halogen fluorides, J. Inorg. Nucl. Chem., 1958, 6, 77. [all data]
+
+
+
+     Notes
+           Go To: Top, Constants of diatomic molecules, References
+
+               Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+               The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high
+               quality copy of the Database and to verify that the data contained therein have been selected on
+               the basis of sound scientific judgment. However, NIST makes no warranties to that effect, and
+               NIST shall not be liable for any damage that may result from errors or omissions in the Database.
+               Customer support for NIST Standard Reference Data products.
+
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+        Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+            Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                    Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13863417&Mask=1000&Units=SI                                              5/5
+

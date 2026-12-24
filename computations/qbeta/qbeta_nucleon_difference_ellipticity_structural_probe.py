@@ -81,10 +81,10 @@ from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 from hecke_core import build_nucleon_nf_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
-mp.mp.dps = 30
-Q0 = q_at(mp.mp.dps)
-WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
-H = Q0 - 1 / Q0
+with mp.workdps(max(30, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
+    H = Q0 - 1 / Q0
 
 
 def basis(qv):
@@ -98,7 +98,8 @@ def basis(qv):
     return out
 
 
-BAS = basis(Q0)
+with mp.workdps(max(30, mp.mp.dps)):
+    BAS = basis(Q0)
 
 
 def blk(v, bas=None):
@@ -137,6 +138,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" is Delta_L's ellipticity structural, or a word-choice artefact?")

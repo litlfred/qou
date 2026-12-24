@@ -1,150 +1,153 @@
 {
-  "allPassed": true,
-  "assertions": [],
-  "commitSha": "8b4e06d2e243db387cf4e6fcfdf6b0a31c0a18ff",
+  "engine": "exact",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T02:36:21.996487+00:00",
+  "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "durationMs": 19,
   "computation": "binding-multibody-scaling",
-  "computedAt": "2026-08-08T13:00:17.135824+00:00",
+  "scriptFile": "binding_multibody_scaling_probe.py",
+  "scriptHash": "88567df768bb",
+  "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/binding_multibody_scaling_probe.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/binding_multibody_scaling_probe.py"
+  },
+  "description": "0-fit multi-body scaling test for the missing extensive binding term. Which combinatorial count (A, C(A,2), C(A,3)) does AME B(A) track with a constant ratio? Complements the proved pairwise cap ρ_A ≤ C(A,2).",
   "contentBlock": "alg:delta-lambda-closure",
+  "parameters": {
+    "no_fit": true,
+    "cv_B_per_A_satregime": "0.147641435619577410415347661674768907534885202942508484548043",
+    "cv_B_per_pair_satregime": "0.564600551160986373714207863140961453579661900566873757607112",
+    "cv_B_per_triple_satregime": "1.28094782320940653334912357296654113465794249359340397114496",
+    "most_constant_scaling_A_ge_4": "per_A"
+  },
   "data": {
     "rows": [
       {
-        "A": 2,
-        "B_MeV": 2.224566,
-        "B_per_A": 1.112283,
-        "B_per_pair": 2.224566,
-        "B_per_triple": null,
-        "cap_ratio_B_over_B2": 1.0,
-        "exceeds_pairwise_cap": false,
         "iso": "2H",
-        "pairwise_cap_C_A_2": 1
+        "A": 2,
+        "B_MeV": "2.22456620000000000000000000000000000000000000000000000000000",
+        "B_per_A": "1.11228310000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "2.22456620000000000000000000000000000000000000000000000000000",
+        "B_per_triple": null,
+        "cap_ratio_B_over_B2": "1.00000000000000000000000000000000000000000000000000000000000",
+        "pairwise_cap_C_A_2": 1,
+        "exceeds_pairwise_cap": false
       },
       {
-        "A": 3,
-        "B_MeV": 8.481798,
-        "B_per_A": 2.827266,
-        "B_per_pair": 2.827266,
-        "B_per_triple": 8.481798,
-        "cap_ratio_B_over_B2": 3.812787752757167,
-        "exceeds_pairwise_cap": true,
         "iso": "3H",
-        "pairwise_cap_C_A_2": 3
-      },
-      {
         "A": 3,
-        "B_MeV": 7.718043,
-        "B_per_A": 2.5726809999999998,
-        "B_per_pair": 2.5726809999999998,
-        "B_per_triple": 7.718043,
-        "cap_ratio_B_over_B2": 3.469460110421539,
-        "exceeds_pairwise_cap": true,
+        "B_MeV": "8.48179620000000000000000000000000000000000000000000000000000",
+        "B_per_A": "2.82726540000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "2.82726540000000000000000000000000000000000000000000000000000",
+        "B_per_triple": "8.48179620000000000000000000000000000000000000000000000000000",
+        "cap_ratio_B_over_B2": "3.81278660082131968021450654064599201408346490205596039353650",
+        "pairwise_cap_C_A_2": 3,
+        "exceeds_pairwise_cap": true
+      },
+      {
         "iso": "3He",
-        "pairwise_cap_C_A_2": 3
+        "A": 3,
+        "B_MeV": "7.71804132000000000000000000000000000000000000000000000000000",
+        "B_per_A": "2.57268044000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "2.57268044000000000000000000000000000000000000000000000000000",
+        "B_per_triple": "7.71804132000000000000000000000000000000000000000000000000000",
+        "cap_ratio_B_over_B2": "3.46945904329572210528057110640267751977891240098856127545227",
+        "pairwise_cap_C_A_2": 3,
+        "exceeds_pairwise_cap": true
       },
       {
-        "A": 4,
-        "B_MeV": 28.295673,
-        "B_per_A": 7.07391825,
-        "B_per_pair": 4.7159455,
-        "B_per_triple": 7.07391825,
-        "cap_ratio_B_over_B2": 12.719637448383192,
-        "exceeds_pairwise_cap": true,
         "iso": "4He",
-        "pairwise_cap_C_A_2": 6
+        "A": 4,
+        "B_MeV": "28.2956624000000000000000000000000000000000000000000000000000",
+        "B_per_A": "7.07391560000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "4.71594373333333333333333333333333333333333333333333333333333",
+        "B_per_triple": "7.07391560000000000000000000000000000000000000000000000000000",
+        "cap_ratio_B_over_B2": "12.7196315398480836398575146920779431063908100374805658739218",
+        "pairwise_cap_C_A_2": 6,
+        "exceeds_pairwise_cap": true
       },
       {
-        "A": 6,
-        "B_MeV": 31.99405,
-        "B_per_A": 5.332341666666667,
-        "B_per_pair": 2.1329366666666667,
-        "B_per_triple": 1.5997025,
-        "cap_ratio_B_over_B2": 14.3821536425532,
-        "exceeds_pairwise_cap": false,
         "iso": "6Li",
-        "pairwise_cap_C_A_2": 15
+        "A": 6,
+        "B_MeV": "31.9939872000000000000000000000000000000000000000000000000000",
+        "B_per_A": "5.33233120000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "2.13293248000000000000000000000000000000000000000000000000000",
+        "B_per_triple": "1.59969936000000000000000000000000000000000000000000000000000",
+        "cap_ratio_B_over_B2": "14.3821241193002033385205618965171726514589675955698688580272",
+        "pairwise_cap_C_A_2": 15,
+        "exceeds_pairwise_cap": false
       },
       {
-        "A": 7,
-        "B_MeV": 39.2450807,
-        "B_per_A": 5.6064401,
-        "B_per_pair": 1.8688133666666669,
-        "B_per_triple": 1.1212880200000002,
-        "cap_ratio_B_over_B2": 17.641679635488455,
-        "exceeds_pairwise_cap": false,
         "iso": "7Li",
-        "pairwise_cap_C_A_2": 21
+        "A": 7,
+        "B_MeV": "39.2450807000000000000000000000000000000000000000000000000000",
+        "B_per_A": "5.60644010000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "1.86881336666666666666666666666666666666666666666666666666667",
+        "B_per_triple": "1.12128802000000000000000000000000000000000000000000000000000",
+        "cap_ratio_B_over_B2": "17.6416780494102625491657654422691489244060257680800868052387",
+        "pairwise_cap_C_A_2": 21,
+        "exceeds_pairwise_cap": false
       },
       {
-        "A": 9,
-        "B_MeV": 58.1640237,
-        "B_per_A": 6.4626693,
-        "B_per_pair": 1.615667325,
-        "B_per_triple": 0.6924288535714286,
-        "cap_ratio_B_over_B2": 26.14623423175577,
-        "exceeds_pairwise_cap": false,
         "iso": "9Be",
-        "pairwise_cap_C_A_2": 36
+        "A": 9,
+        "B_MeV": "58.1640237000000000000000000000000000000000000000000000000000",
+        "B_per_A": "6.46266930000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "1.61566732500000000000000000000000000000000000000000000000000",
+        "B_per_triple": "0.692428853571428571428571428571428571428571428571428571428571",
+        "cap_ratio_B_over_B2": "26.1462318810741617848909149118601190650114166078761782859058",
+        "pairwise_cap_C_A_2": 36,
+        "exceeds_pairwise_cap": false
       },
       {
-        "A": 12,
-        "B_MeV": 92.16173,
-        "B_per_A": 7.680144166666667,
-        "B_per_pair": 1.3963898484848485,
-        "B_per_triple": 0.4189169545454546,
-        "cap_ratio_B_over_B2": 41.42908324590056,
-        "exceeds_pairwise_cap": false,
         "iso": "12C",
-        "pairwise_cap_C_A_2": 66
+        "A": 12,
+        "B_MeV": "92.1617352000000000000000000000000000000000000000000000000000",
+        "B_per_A": "7.68014460000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "1.39638992727272727272727272727272727272727272727272727272727",
+        "B_per_triple": "0.418916978181818181818181818181818181818181818181818181818182",
+        "cap_ratio_B_over_B2": "41.4290818587462130819033391768696296833063453000409697854800",
+        "pairwise_cap_C_A_2": 66,
+        "exceeds_pairwise_cap": false
       },
       {
-        "A": 16,
-        "B_MeV": 127.61931,
-        "B_per_A": 7.976206875,
-        "B_per_pair": 1.06349425,
-        "B_per_triple": 0.227891625,
-        "cap_ratio_B_over_B2": 57.36818327709765,
-        "exceeds_pairwise_cap": false,
         "iso": "16O",
-        "pairwise_cap_C_A_2": 120
+        "A": 16,
+        "B_MeV": "127.619315200000000000000000000000000000000000000000000000000",
+        "B_per_A": "7.97620720000000000000000000000000000000000000000000000000000",
+        "B_per_pair": "1.06349429333333333333333333333333333333333333333333333333333",
+        "B_per_triple": "0.227891634285714285714285714285714285714285714285714285714286",
+        "cap_ratio_B_over_B2": "57.3681804569358286572905764728422107645077049179296170192643",
+        "pairwise_cap_C_A_2": 120,
+        "exceeds_pairwise_cap": false
       }
     ],
     "upstream_witness_hashes": [
       {
-        "commitSha": "dcd8299892b77a5c17b4be77dded017be21ef57d",
-        "computedAt": "2026-07-18T23:59:56.849702+00:00",
         "path": "ame-2020-binding-energies.witness.json",
-        "scriptCommitSha": "unknown",
-        "sha256": "804f9ce72c6230d8bea6dab0e35fba853d1b29de25b9caeb02f34f8365adb8c8",
-        "size_bytes": 3071
+        "sha256": "60e903eeb7c0a231a3f87ab3d8722e8e3cc00086fdc628a92c97594fc4dad225",
+        "size_bytes": 3860,
+        "commitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
+        "scriptCommitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
+        "computedAt": "2026-11-24T09:34:50.420433+00:00"
       }
     ]
-  },
-  "description": "0-fit multi-body scaling test for the missing extensive binding term. Which combinatorial count (A, C(A,2), C(A,3)) does AME B(A) track with a constant ratio? Complements the proved pairwise cap \u03c1_A \u2264 C(A,2).",
-  "durationMs": 6,
-  "engine": "exact",
-  "engineVersion": "python 3.11.15",
-  "environment": {
-    "clarabel": "0.11.1",
-    "mpmath": "1.4.1",
-    "numpy": "2.4.6",
-    "pyhecke_native": "0.9.0",
-    "python": "3.11.15",
-    "scipy": "1.17.1",
-    "sympy": "1.14.0"
-  },
-  "parameters": {
-    "cv_B_per_A_satregime": 0.1476410363164322,
-    "cv_B_per_pair_satregime": 0.5646005971645007,
-    "cv_B_per_triple_satregime": 1.2809476548456658,
-    "most_constant_scaling_A_ge_4": "per_A",
-    "no_fit": true
-  },
-  "precisionMetadata": {
-    "compute_dps": 70,
-    "guard_digits": 10,
-    "output_dps": 60,
-    "truncation_bound": "1e-60"
-  },
-  "scriptCommitSha": "453b2a86882884eb3f33f863e8a454dbdec2b220",
-  "scriptFile": "binding_multibody_scaling_probe.py",
-  "scriptHash": "9a7282fdc904"
+  }
 }

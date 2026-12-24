@@ -1,0 +1,135 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Fourth order vacuum polarization",
+    "version": "bind 29, nr. 17 (published 1955)",
+    "document_number": "Dan. Mat. Fys. Medd. 29, no. 17",
+    "date": "1955",
+    "publisher": "Det Kongelige Danske Videnskabernes Selskab"
+  },
+  "source": {
+    "file": "kallen-sabry1955-mfm-29-17.pdf",
+    "sha256": "5bca1382aac4b61c568296488872149da5e98d9c1a3d9da4db8b1e662a2b427d",
+    "bytes": 4890619,
+    "mtime": "2026-12-19T03:31:31Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Page 1",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "Page 2",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "Page 3",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "Page 4",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "Page 5",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "title": "Page 6",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "Page 7",
+      "page": 7
+    },
+    {
+      "level": 1,
+      "title": "Page 8",
+      "page": 8
+    },
+    {
+      "level": 1,
+      "title": "Page 9",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "Page 10",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "Page 11",
+      "page": 11
+    },
+    {
+      "level": 1,
+      "title": "Page 12",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "Page 13",
+      "page": 13
+    },
+    {
+      "level": 1,
+      "title": "Page 14",
+      "page": 14
+    },
+    {
+      "level": 1,
+      "title": "Page 15",
+      "page": 15
+    },
+    {
+      "level": 1,
+      "title": "Page 16",
+      "page": 16
+    },
+    {
+      "level": 1,
+      "title": "Page 17",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "Page 18",
+      "page": 18
+    },
+    {
+      "level": 1,
+      "title": "Page 19",
+      "page": 19
+    },
+    {
+      "level": 1,
+      "title": "Page 20",
+      "page": 20
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://gymarkiv.sdu.dk/MFM/kdvs/mfm%2020-29/MFM%2029-17.pdf"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld: no open licence found (copyright by default), so fair use only under the owner's light-ingest ruling (2026-12-04, 'Light ingest unless a particular result then snapshot'). The KG holds identity, outline and short paraphrased statements of the results the folio cites, each linked back to the source."
+  }
+}

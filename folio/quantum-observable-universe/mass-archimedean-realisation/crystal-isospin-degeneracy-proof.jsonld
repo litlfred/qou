@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-crystal-isospin-degeneracy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:crystal-isospin-degeneracy",
+  "kind": "proof",
+  "title": "Proof that the sign twist exchanges conjugate Wedderburn blocks",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy",
+    "papers/quantum-observable-universe/blocks/thm-explicit-central-idempotent-cross-checks"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.CentralIdempotentInvolution.hashMap_centralIdem",
+  "text": "crystal-isospin-degeneracy-proof.md",
+  "provenance": "authored"
+}

@@ -5,7 +5,7 @@ Uses:
     (f64 path: ~10s for ⁴He H_12; MPFR-50dps path: ~15min)
   - mpmath-direct y_λ(q_0) via wedderburn_jones_markov.y_lambda_at
     (sub-second for n=18; cached for n ≤ 21)
-  - IsotopeRecord schema for per-atom knot-operator catalogue
+  - IsotopeRecord schema for per-atom word-operator catalogue
 
 For each atom in the user-provided list:
   1. Build IsotopeRecord with knot-operator catalogue + braid word.
@@ -34,7 +34,40 @@ The witness output filename is fixed by WitnessBuilder
 (`canonical-mass-table-extended.witness.json`).
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
 
+
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -338,7 +371,7 @@ def compute_tr_m_canonical(
                 from tr_m_atom_via_transfer import tr_m_atom_zn
                 t0 = time.time()
                 tr_atom_mp, _tr_free, _chi, _wall = tr_m_atom_zn(
-                    Z, N, dps=mp.mp.dps, q=None,
+                    Z, N, dps=mp.mp.dps, q=None, max_rows=2
                 )
                 return abs(tr_atom_mp), time.time() - t0, None, "branching"
             from canonical_tr_m_via_branching import compute_tr_m_via_branching
@@ -363,7 +396,7 @@ def compute_tr_m_canonical(
     t0 = time.time()
     result = subprocess.run(
         [str(bin_path), "--dps", str(rust_dps)],
-        input=json.dumps(spec), capture_output=True, text=True,
+        input=json.dumps(spec, default=_mpf_strict_json_default), capture_output=True, text=True,
         timeout=timeout_sec,
     )
     wall = time.time() - t0
@@ -459,7 +492,7 @@ def lookup_nucleon_mass_canonical(
 
     The Borromean-tower figure is not lost — it remains in its own witness,
     which is the right place for a prediction conditional on
-    `conj:borromean-baryon-mass-formula`. It is simply no longer served as the
+    `ident:borromean-baryon-mass-formula`. It is simply no longer served as the
     canonical absolute mass. `borromean` is still accepted so existing call
     sites keep working; it is unused.
 
@@ -608,7 +641,7 @@ def main() -> int:
     #     α-cluster, light-isotope cross-reference)
     #   - m-p-borromean-verification-50dps.witness.json (m_p, m_n,
     #     m_μ at 0.25 ppm via Borromean tower; conditional on
-    #     conj:borromean-baryon-mass-formula)
+    #     ident:borromean-baryon-mass-formula)
     builder = WitnessBuilder("canonical-mass-table-extended", engine=engine_str)
     mass_table_ppb_data: dict | None = None
     borromean_data: dict | None = None
@@ -759,7 +792,7 @@ def main() -> int:
             "explicit knot-operator catalogue (intra-nucleon, inter-nucleon "
             "interfaces, closure topology). For p and n, the prediction "
             "column is the Borromean-tower nucleon mass (conditional on "
-            "conj:borromean-baryon-mass-formula, sub-ppm vs CODATA); for "
+            "ident:borromean-baryon-mass-formula, sub-ppm vs CODATA); for "
             "D and up the prediction column is the mass-table-ppb binding "
             "energy (Kashaev law / α-cluster / volume-match)."
         )
@@ -926,7 +959,7 @@ def main() -> int:
         print("  --allow-precision-downgrade if the downgrade is intended.")
         return 2
 
-    out = builder.save()
+    out = _save_silent_witness(builder)
     print()
     print(f"  Witness: {out.name}")
     return 0

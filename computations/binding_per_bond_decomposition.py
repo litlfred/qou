@@ -20,6 +20,32 @@ that, without rescaling Δtr by hand-chosen factors (cf. retracted
 PR #1383).
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -78,7 +104,7 @@ def main():
             "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
         })
 
-        wb.save()
+        _save_silent_witness(wb)
         print(f"Infra unavailable: {_IMPORT_ERR}")
         return
 
@@ -107,14 +133,14 @@ def main():
         dtr_per_bond = dtr / n_bonds if n_bonds else dtr
         results[iso] = {
             "A": A, "n_bonds": n_bonds,
-            "tr_free": str(float(tr_free)),
-            "tr_bound": str(float(tr_bound)),
-            "delta_tr": str(float(dtr)),
-            "delta_tr_per_bond": str(float(dtr_per_bond)),
-            "B_single_link_MeV": str(float(B_single)),
-            "B_AME_MeV": str(float(AME[iso])),
-            "single_link_err_pct": float((B_single - AME[iso]) / AME[iso] * 100),
-            "scale_needed_per_bond_MeV": str(float(AME[iso] / n_bonds)) if n_bonds else None,
+            "tr_free": fmt(tr_free),
+            "tr_bound": fmt(tr_bound),
+            "delta_tr": fmt(dtr),
+            "delta_tr_per_bond": fmt(dtr_per_bond),
+            "B_single_link_MeV": fmt(B_single),
+            "B_AME_MeV": fmt(AME[iso]),
+            "single_link_err_pct": fmt((B_single - AME[iso]) / AME[iso] * 100),
+            "scale_needed_per_bond_MeV": fmt(AME[iso] / n_bonds) if n_bonds else None,
         }
         print(f"  {iso} (A={A}, bonds={n_bonds}):")
         print(f"    Δtr = {float(dtr):.6f}, Δtr/bond = {float(dtr_per_bond):.6f}")
@@ -154,23 +180,20 @@ def main():
     dtr_canonical_2H = (fabs(mpf(str(_r2h["tr_M_free"])))
                         - fabs(mpf(str(_r2h["tr_M_atom"]))))
     dtr_h3a_2H = mpf(results["2H"]["delta_tr"])
-    # Exact mpf kept alongside the float: `float(...)` cut this to 17
-    # digits before it reached the witness, while every existing use of
-    # the float below is unchanged (bean qou-p77d).
     method_gap_pct_exact_mpf = fabs(dtr_canonical_2H - dtr_h3a_2H) / dtr_canonical_2H * 100
-    method_gap_pct = float(method_gap_pct_exact_mpf)
+    method_gap_pct_disp = f"{float(method_gap_pct_exact_mpf):.0f}"
 
     print()
     print(f"METHOD DISCREPANCY (²H): binding_canonical Δtr = {float(dtr_canonical_2H):.4f}"
           "  [trace convention D, computed live]")
-    print(f"  vs H_{{3A}}-direct Δtr = {float(dtr_h3a_2H):.4f}  ({method_gap_pct:.0f}% gap)")
+    print(f"  vs H_{{3A}}-direct Δtr = {float(dtr_h3a_2H):.4f}  ({method_gap_pct_disp}% gap)")
     print("The two production trace routes disagree on the deuteron Δtr.")
     print("Reconciling them is a prerequisite for A≥3 closure.")
 
     wb.set_description(
         "Per-inter-nucleon-bond decomposition of the H_{3A} binding trace "
         "for ²H/³H/³He. FINDING: the H_{3A}-direct Wedderburn trace "
-        f"disagrees with binding_canonical (Wenzl bridge) by {method_gap_pct:.0f}% "
+        f"disagrees with binding_canonical (Wenzl bridge) by {method_gap_pct_disp}% "
         "on the deuteron Δtr, with BOTH sides now read under trace convention D "
         "(the earlier +0.19% figure quoted here was convention C, excised by owner "
         "ruling 2026-08-09; bean qou-jdhm). Reconciling the two routes is the "
@@ -178,9 +201,9 @@ def main():
     )
     wb.add_data("per_bond", results)
     wb.add_data("method_discrepancy_2H", {
-        "delta_tr_binding_canonical": str(float(dtr_canonical_2H)),
-        "delta_tr_h3a_direct": str(float(dtr_h3a_2H)),
-        "gap_pct": method_gap_pct,
+        "delta_tr_binding_canonical": fmt(dtr_canonical_2H),
+        "delta_tr_h3a_direct": fmt(dtr_h3a_2H),
+        "gap_pct": fmt(method_gap_pct_exact_mpf),
         "note": "Two production trace conventions disagree; reconcile before A≥3.",
     })
     # DEMOTED (bean qou-3e5m): this compared 'method_discrepancy_recorded' to itself and
@@ -190,7 +213,7 @@ def main():
     # The assertion's `source` prose is kept alongside the value.
     wb.add_data('method_discrepancy_recorded', {'value': fmt(method_gap_pct_exact_mpf), 'source': 'Diagnostic: records the binding_canonical vs H_{3A} Δtr gap'})
 
-    wb.save()
+    _save_silent_witness(wb)
 
 
 if __name__ == "__main__":

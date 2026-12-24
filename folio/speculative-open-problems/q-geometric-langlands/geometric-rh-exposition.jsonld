@@ -14,10 +14,11 @@
   "kind": "remark",
   "title": "Castelnuovo--Severi positivity and Frobenius eigenvalues over $\\mathbb{F}_q$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
     "papers/speculative-open-problems/blocks/rem-unitary-stability",
     "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes"
   ],
-  "interprets": "papers/speculative-open-problems/blocks/thm-hasse-weil-bound",
+  "interprets": "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
   "cites": [
     "references/yekutieli2015"
   ],

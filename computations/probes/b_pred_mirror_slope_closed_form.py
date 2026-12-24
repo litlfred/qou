@@ -1,6 +1,19 @@
 #!/usr/bin/env python3
-"""b_pred_mirror_slope_closed_form.py — DERIVATION: the framework side of
-the writhe coefficient κ in closed form.
+"""b_pred_mirror_slope_closed_form.py — the framework side of the writhe
+coefficient κ in closed form, and a FRAME-CONDITIONAL NEGATIVE.
+
+2026-12-15 — RECORDED AS A NEGATIVE (owner card tap 16:14Z, "Switch both,
+record as negatives"; beans qou-t29k, qou-u8ji). The probe now builds the
+CANONICAL intra-nucleon word (the confinement core (σ₀σ₁⁻¹)³, then the quark
+pairs, then the gluons) through `pyhecke.atom.nucleon_word_letters`. In that
+word the plateau is log_q0(τ_p/τ_n) = 2.69365, about twice the measured
+mirror slope 1.33–1.37, and κ_FW = −0.67341. The agreement described below
+held ONLY in the superseded grouped word (all σ₀, then all σ₁), which was not
+chosen on structural grounds; it is kept in fsh-guts at
+retired-compute/2026-12-15-t29k-grouped-word/. The closed form itself (the
+algebra below) is unchanged; what is negative is its agreement with the
+measured slopes. The text below is the original derivation note, kept for
+provenance; its numbers are grouped-word numbers.
 
 RESULT. The isovector (mirror) slope of the canonical binding prediction,
 b_pred = d(log_{q₀} B_pred)/dT₃ — measured A-constant ≈ +1.37 in
@@ -65,9 +78,7 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from tr_m_wenzl_bridge_mpfr import tr_M_via_wenzl_bridge_mpfr  # noqa: E402
-from hecke_core import (  # noqa: E402
-    _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1,
-)
+from pyhecke.atom import nucleon_word_letters  # noqa: E402
 
 # Canonical p-n interface offset (owner ruling 2026-08-15 R3, reaffirmed
 # 2026-08-26). `-h/2` is `strict_averaged`, the COLOUR-BLIND convention: the
@@ -83,11 +94,18 @@ MIRROR_PAIRS = [(2, 4), (3, 5), (4, 5), (4, 6), (5, 7)]
 
 # Measured b_pred from kappa-writhe-side-decomposition-probe.witness.json
 # (rounded to 4 decimals there).
-MEASURED = {6: 1.326, 8: 1.365, 9: 1.369, 10: 1.371, 12: 1.372}
+MEASURED = {6: "1.326", 8: "1.365", 9: "1.369", 10: "1.371", 12: "1.372"}  # decimal strings, not float64 (qou-rlqb)
 
 
-def nucleon_word(g0, g1):
-    return [(c, d, 0) for c, d in g0] + [(c, d, 1) for c, d in g1]
+def nucleon_word(quarks):
+    """The canonical (borromean) intra-nucleon word, from the one builder.
+
+    Until 2026-12-15 this probe hand-assembled the GROUPED word (all sigma_0,
+    then all sigma_1). Owner card tap 2026-12-15 16:14Z, "Switch both, record
+    as negatives" (bean qou-t29k, qou-u8ji): the grouped version is in
+    fsh-guts at retired-compute/2026-12-15-t29k-grouped-word/.
+    """
+    return nucleon_word_letters(quarks)
 
 
 def main() -> int:
@@ -95,9 +113,9 @@ def main() -> int:
     q = Q_MP; h = q - 1 / q
     z = q**3 / (q**2 + 1); lnq = mp.log(q)
     tau_p = mp.mpf(tr_M_via_wenzl_bridge_mpfr(
-        nucleon_word(_PROTON_G0, _PROTON_G1), 3, Q_50_DIGIT_STR, dps=50))
+        nucleon_word(['u', 'u', 'd']), 3, Q_50_DIGIT_STR, dps=50))
     tau_n = mp.mpf(tr_M_via_wenzl_bridge_mpfr(
-        nucleon_word(_NEUTRON_G0, _NEUTRON_G1), 3, Q_50_DIGIT_STR, dps=50))
+        nucleon_word(['u', 'd', 'd']), 3, Q_50_DIGIT_STR, dps=50))
     plateau = mp.log(tau_p / tau_n) / lnq
     interface_only = mp.log(z / (z - h)) / lnq / 4
 
@@ -109,19 +127,21 @@ def main() -> int:
     print(f"plateau log_q0(tau_p/tau_n) = {mp.nstr(plateau, 10)}")
 
     rows = []
-    max_dev = 0.0
+    max_dev = mp.mpf(0)
+    min_dev = None
     for Z, N in MIRROR_PAIRS:
         A = Z + N; dT = N - Z
         corr = mp.log((1 - eps(N, Z)) / (1 - eps(Z, N))) / (dT * lnq)
         bp = plateau + corr
-        dev = abs(float(bp) - MEASURED[A])
+        dev = abs(bp - mp.mpf(MEASURED[A]))
         max_dev = max(max_dev, dev)
+        min_dev = dev if min_dev is None else min(min_dev, dev)
         rows.append({"A": A, "pair": f"({Z},{N})<->({N},{Z})",
                      "b_pred_closed_form": fmt(bp),
                      "eps_correction": fmt(corr),
-                     "b_pred_measured": MEASURED[A],
-                     "abs_dev": round(dev, 6)})
-        print(f"A={A:>2}: closed {float(bp):.5f}  measured {MEASURED[A]:.3f}"
+                     "b_pred_measured": str(MEASURED[A]),
+                     "abs_dev": fmt(dev)})
+        print(f"A={A:>2}: closed {float(bp):.5f}  measured {MEASURED[A]}"
               f"  (ε-corr {float(corr):+.5f})")
 
     kappa_fw = -plateau / 4
@@ -132,6 +152,9 @@ def main() -> int:
 
     b = WitnessBuilder("b-pred-mirror-slope-closed-form", output_dir=HERE)
     b.set_description(
+        "NEGATIVE since 2026-12-15 (canonical word; qou-u8ji): the "
+        "closed form gives plateau 2.69365 against measured ~1.37. "
+        "Original description (grouped-word numbers): "
         "DERIVATION (trace-level algebra on the Phase 5q closed form): "
         "the framework side of the writhe coefficient. b_pred(A) = "
         "log_q0(tau_p/tau_n) + geometrically-vanishing interface "
@@ -154,17 +177,23 @@ def main() -> int:
     b.add_data("interface_candidate_verdict",
                "REFUTED as asymptote — scope (a): appears only inside the "
                "vanishing eps correction, not the plateau")
+    b.add_data("verdict",
+               "NEGATIVE (2026-12-15, canonical word): the closed form does "
+               "not reproduce the measured mirror slopes; the plateau is "
+               "about twice the measured value. The earlier agreement held "
+               "only in the superseded grouped word (bean qou-u8ji).")
     b.add_assertion(
-        "closed_form_matches_measured_slopes",
-        computed=max_dev, expected=0.0, tolerance=1e-3,
-        unit="max |closed − measured| over A=6..12",
+        "canonical_word_misses_measured_slopes",
+        computed=1 if min_dev > mp.mpf("0.5") else 0, expected=1,
+        tolerance=0,
+        unit="1 iff min |closed − measured| over A=6..12 exceeds 0.5",
         source="kappa-writhe-side-decomposition-probe.witness.json "
                "(measured values rounded to 3-4 dp)")
     b.add_assertion(
-        "plateau_equals_pn_trace_ratio",
-        computed=plateau, expected=1.37181, tolerance=1e-4,
+        "plateau_equals_pn_trace_ratio_canonical",
+        computed=plateau, expected="2.693649885", tolerance=1e-8,
         unit="log_q0(tau_p/tau_n)",
-        source="tr_M_via_wenzl_bridge_mpfr on canonical H_3 words at 50 dps")
+        source="tr_M_via_wenzl_bridge_mpfr on the canonical H_3 words at 50 dps")
     b.save()
     return 0
 

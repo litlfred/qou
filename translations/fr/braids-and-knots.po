@@ -6,77 +6,256 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Structural Mechanics"
-msgstr "Mécanique structurelle"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:100
+msgid "a consequence of the Riemann--Roch theorem on $\\mathcal{B}$ \\cite{rosen2002} (Ch. 5, Thm. 5.9). Comparing root sets on both sides, the involution $\\alpha \\mapsto q/\\alpha$ permutes the multiset $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. Applying Step 4 to the eigenvalue $q/\\alpha_i$ gives $|q/\\alpha_i|^2 \\leq q$, i.e. $|\\alpha_i|^2 \\geq q$. Combined with Step 4 itself,"
+msgstr "conséquence du théorème de Riemann--Roch sur $\\mathcal{B}$ \\cite{rosen2002} (Ch. 5, Thm. 5.9). En comparant les ensembles de racines des deux membres, l'involution $\\alpha \\mapsto q/\\alpha$ permute le multi-ensemble $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. Appliquer l'Étape 4 à la valeur propre $q/\\alpha_i$ donne $|q/\\alpha_i|^2 \\leq q$, c'est-à-dire $|\\alpha_i|^2 \\geq q$. Joint à l'Étape 4 elle-même, cela donne"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Braids and Knots"
-msgstr "Tresses et nœuds"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:61
+msgid "and the inequality $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ becomes, after expanding the right side as $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ and cancelling,"
+msgstr "et l'inégalité $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ s'écrit, après développement du membre de droite en $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ et simplification,"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Introduction"
-msgstr "Introduction"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:68
+msgid "Choosing the sign of $rs$ to match the sign of $N_n - (q^n+1)$ gives $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. Both sides are homogeneous of degree $2$ in $(r,s)$ and depend only on $|r|$ and $|s|$, so the inequality extends from integers to all positive rational ratios $x = |r/s|$ and, by continuity, to all real $x > 0$:"
+msgstr "En choisissant le signe de $rs$ égal à celui de $N_n - (q^n+1)$, on obtient $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. Les deux membres étant homogènes de degré $2$ en $(r,s)$ et ne dépendant que de $|r|$ et $|s|$, l'inégalité s'étend des entiers à tous les rapports rationnels positifs $x = |r/s|$ puis, par continuité, à tout réel $x > 0$ :"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Categorical origin of braiding: the braid action"
-msgstr "Origine catégorique du tressage : l'action des tresses"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md:1
+msgid "Conditional on the Weil datum. Let $Z$ be the local $q$-zeta function of a smooth projective geometrically irreducible curve over $\\mathbb{F}_q$ --- concretely, assume the functional equation pairs each Frobenius eigenvalue $\\alpha_i$ with $q/\\alpha_i$, and that the Castelnuovo--Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$ gives $|\\alpha_i|^2 \\le q$. Then the eight fundamental eigenvalues of the Frobenius endomorphism satisfy"
+msgstr "Conditionnel à la donnée de Weil. Soit $Z$ la fonction $q$-zêta locale d'une courbe projective lisse géométriquement irréductible sur $\\mathbb{F}_q$ — concrètement, supposons que l'équation fonctionnelle apparie chaque valeur propre de Frobenius $\\alpha_i$ à $q/\\alpha_i$, et que l'inégalité de Castelnuovo--Severi sur $\\mathcal{B} \\times \\mathcal{B}$ fournisse $|\\alpha_i|^2 \\le q$. Alors les huit valeurs propres fondamentales de l'endomorphisme de Frobenius vérifient"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Categorical braiding: Hecke quotient and knot eigenbasis"
-msgstr "Tressage catégorique : quotient de Hecke et base propre des nœuds"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:29
+msgid "Finally, $\\Delta \\cdot \\Gamma_n$ counts the fixed points of $\\mathrm{Fr}_q^n$, which are exactly the $\\mathbb{F}_{q^n}$-rational points. Every such fixed point is transverse: the differential of Frobenius vanishes identically, so $1$ is not an eigenvalue of $d(\\mathrm{Fr}_q^n)$ at any fixed point and each fixed point carries intersection multiplicity one. Hence"
+msgstr "Enfin, $\\Delta \\cdot \\Gamma_n$ dénombre les points fixes de $\\mathrm{Fr}_q^n$, qui sont exactement les points $\\mathbb{F}_{q^n}$-rationnels. Tout point fixe de ce type est transverse : la différentielle du morphisme de Frobenius est identiquement nulle, de sorte que $1$ n'est valeur propre de $d(\\mathrm{Fr}_q^n)$ en aucun point fixe et que chaque point fixe a pour multiplicité d'intersection un. Par conséquent,"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "The Hecke quotient"
-msgstr "Le quotient de Hecke"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:43
+msgid "In particular $D'$ is orthogonal to the ample class $h + v$, so the Hodge index theorem on the surface $S$ gives $D'^2 \\leq 0$. Expanding $D = d_v h + d_h v + D'$ and using $h^2 = v^2 = 0$, $h \\cdot v = 1$:"
+msgstr "En particulier, $D'$ est orthogonale à la classe ample $h + v$, de sorte que le théorème de l'indice de Hodge sur la surface $S$ donne $D'^2 \\leq 0$. En développant $D = d_v h + d_h v + D'$ et en utilisant $h^2 = v^2 = 0$, $h \\cdot v = 1$ :"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Markov trace and normal form"
-msgstr "Trace de Markov et forme normale"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:15
+msgid "Let $\\Delta \\subset S$ be the diagonal and $\\Gamma_n \\subset S$ the graph of the $n$-th power Frobenius $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. Their intersection numbers with the fibre classes are"
+msgstr "Soient $\\Delta \\subset S$ la diagonale et $\\Gamma_n \\subset S$ le graphe de la puissance $n$-ième du morphisme de Frobenius $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. Leurs nombres d'intersection avec les classes de fibres valent"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "The knot eigenbasis"
-msgstr "La base propre des nœuds"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:7
+msgid "obtained by taking the logarithmic derivative of $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ and comparing coefficients. The proof bounds $N_n - (q^n + 1)$ by intersection theory on the self-product and then converts the point-count bound into the eigenvalue bound; this is Weil's argument \\cite{weil1948}, in the form given by \\cite{rosen2002} (Ch. 5) and \\cite{milne2013} (§27)."
+msgstr "relation obtenue en prenant la dérivée logarithmique de $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ et en identifiant les coefficients. La démonstration borne $N_n - (q^n + 1)$ par la théorie de l'intersection sur le carré cartésien de la courbe, puis convertit cette borne sur le nombre de points en la borne sur les valeurs propres ; c'est l'argument de Weil \\cite{weil1948}, sous la forme exposée dans \\cite{rosen2002} (Ch. 5) et \\cite{milne2013} (§27)."
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
-msgid "Braid group and symmetric group"
-msgstr "Groupe des tresses et groupe symétrique"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:23
+msgid "since $\\Gamma_n$ meets a vertical fibre $\\{x\\} \\times \\mathcal{B}$ in the single reduced point $(x, \\mathrm{Fr}_q^n x)$, while its scheme-theoretic intersection with a horizontal fibre $\\mathcal{B} \\times \\{c\\}$ is the fibre $(\\mathrm{Fr}_q^n)^{-1}(c)$, of degree $q^n$. The self-intersections are the standard graph formulas: the diagonal has $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$, and for a morphism $f : \\mathcal{B} \\to \\mathcal{B}$ of degree $\\deg f$ the graph satisfies $\\Gamma_f^2 = (\\deg f)(2 - 2g)$, so"
+msgstr "puisque $\\Gamma_n$ coupe une fibre verticale $\\{x\\} \\times \\mathcal{B}$ en l'unique point réduit $(x, \\mathrm{Fr}_q^n x)$, tandis que son intersection schématique avec une fibre horizontale $\\mathcal{B} \\times \\{c\\}$ est la fibre $(\\mathrm{Fr}_q^n)^{-1}(c)$, de degré $q^n$. Les auto-intersections sont données par les formules usuelles pour les graphes : la diagonale vérifie $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$, et pour un morphisme $f : \\mathcal{B} \\to \\mathcal{B}$ de degré $\\deg f$ le graphe vérifie $\\Gamma_f^2 = (\\deg f)(2 - 2g)$, d'où"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:106
+msgid "Since $g = 4$ for Bring's curve, this is the asserted bound on all eight fundamental eigenvalues. $\\square$"
+msgstr "Comme $g = 4$ pour la courbe de Bring, on obtient bien la borne annoncée sur les huit valeurs propres fondamentales. $\\square$"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:9
+msgid "Step 1: Intersection numbers on $\\mathcal{B} \\times \\mathcal{B}$. Work on the smooth projective surface $S = \\mathcal{B} \\times \\mathcal{B}$. Let $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ and $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ be the horizontal and vertical fibre classes, so that"
+msgstr "Étape 1 : nombres d'intersection sur $\\mathcal{B} \\times \\mathcal{B}$. Travaillons sur la surface projective lisse $S = \\mathcal{B} \\times \\mathcal{B}$. Soient $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ et $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ les classes des fibres horizontale et verticale, de sorte que"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:35
+msgid "Step 2: The Castelnuovo--Severi inequality from the Hodge index theorem. Let $D$ be any divisor class on $S$ and set $d_h = D \\cdot h$, $d_v = D \\cdot v$. The class $D' = D - d_v h - d_h v$ is orthogonal to both $h$ and $v$:"
+msgstr "Étape 2 : l'inégalité de Castelnuovo--Severi déduite du théorème de l'indice de Hodge. Soit $D$ une classe de diviseurs quelconque sur $S$ et posons $d_h = D \\cdot h$, $d_v = D \\cdot v$. La classe $D' = D - d_v h - d_h v$ est orthogonale à la fois à $h$ et à $v$ :"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:51
+msgid "Step 3: The point-count bound. Fix $n \\geq 1$ and apply Step 2 to $D = r\\Delta + s\\Gamma_n$ for arbitrary integers $r, s$. From Step 1,"
+msgstr "Étape 3 : la borne sur le nombre de points. Fixons $n \\geq 1$ et appliquons l'Étape 2 à $D = r\\Delta + s\\Gamma_n$ pour des entiers arbitraires $r, s$. D'après l'Étape 1,"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:81
+msgid "Step 4: From the point-count bound to $|\\alpha_i|^2 \\leq q$. By the trace formula stated at the outset, the bound of Step 3 reads $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ for all $n \\geq 1$. Consider the rational function"
+msgstr "Étape 4 : de la borne sur le nombre de points à $|\\alpha_i|^2 \\leq q$. D'après la formule des traces énoncée au début, la borne de l'Étape 3 s'écrit $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ pour tout $n \\geq 1$. Considérons la fraction rationnelle"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:94
+msgid "Step 5: The functional equation forces equality. The zeta function of a smooth projective curve satisfies the functional equation"
+msgstr "Étape 5 : l'équation fonctionnelle impose l'égalité. La fonction zêta d'une courbe projective lisse vérifie l'équation fonctionnelle"
+
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md:1
+msgid "The :defterm[local $q$-zeta function]{#local-q-zeta-function} of Bring's curve $\\mathcal{B}$ is the generating function for point counts over finite extensions:"
+msgstr "La :defterm[fonction $q$-zêta locale]{#local-q-zeta-function} de la courbe de Bring $\\mathcal{B}$ est la série génératrice des nombres de points sur les extensions finies :"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:88
+msgid "The coefficient bound forces the power series to converge absolutely on the open disc $|t|^2 < q^{-1}$, so $f$ is holomorphic there. Grouping equal eigenvalues, each distinct value $\\alpha$ among the $\\alpha_i$, occurring with multiplicity $m_\\alpha \\geq 1$, contributes a simple pole of $f$ at $t = 1/\\alpha$ with residue $-m_\\alpha/\\alpha \\neq 0$; poles at distinct locations cannot cancel. Hence no $1/\\alpha_i$ lies in the disc $|t|^2 < q^{-1}$, i.e."
+msgstr "La borne sur les coefficients impose la convergence absolue de la série entière sur le disque ouvert $|t|^2 < q^{-1}$, de sorte que $f$ y est holomorphe. En regroupant les valeurs propres égales, chaque valeur distincte $\\alpha$ parmi les $\\alpha_i$, apparaissant avec multiplicité $m_\\alpha \\geq 1$, apporte à $f$ un pôle simple en $t = 1/\\alpha$ de résidu $-m_\\alpha/\\alpha \\neq 0$ ; des pôles situés en des points distincts ne peuvent se compenser. Aucun $1/\\alpha_i$ n'appartient donc au disque $|t|^2 < q^{-1}$, c'est-à-dire"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:74
+msgid "The right side is minimized at $x^2 = q^n$, where its square equals $4g^2 q^n$. Therefore"
+msgstr "Le membre de droite atteint son minimum en $x^2 = q^n$, où son carré vaut $4g^2 q^n$. Par conséquent,"
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md:13
+msgid "The two hypotheses are the classical theorems of Weil; what is derived here is that together they force equality rather than the inequality $|\\alpha_i|^2 \\le q$ alone. They are hypotheses rather than properties of the zeta datum as such: <a0>the local $q$-zeta function</a0> records the shape of a zeta function --- a field size, eight nonvanishing eigenvalues, and a degree-$8$ characteristic polynomial factoring over them --- and that shape alone does not determine that the data arise from a curve."
+msgstr "Ces deux hypothèses sont les théorèmes classiques de Weil ; ce qui est dérivé ici est que, prises ensemble, elles imposent l'égalité et non pas seulement l'inégalité $|\\alpha_i|^2 \\le q$. Il s'agit d'hypothèses plutôt que de propriétés intrinsèques de la donnée zêta : <a0>la fonction $q$-zêta locale</a0> consigne la forme d'une fonction zêta — le cardinal d'un corps, huit valeurs propres non nulles et un polynôme caractéristique de degré $8$ se factorisant sur elles — et cette seule forme ne détermine pas que ces données proviennent d'une courbe."
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:49
+msgid "This is the Castelnuovo--Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$."
+msgstr "C'est l'inégalité de Castelnuovo--Severi sur $\\mathcal{B} \\times \\mathcal{B}$."
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
 msgid "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework"
 msgstr "Cadre $\\mathrm{SU}(2)$ et $\\mathrm{SO}(3)$"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Amphichiral cusp parity, meridian boosts, and meson fusion"
+msgstr "Parité cuspidale amphichirale, poussées méridiennes et fusion des mésons"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Arithmetic of the braid towers"
+msgstr "Arithmétique des tours de tresses"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Braid group and symmetric group"
+msgstr "Groupe des tresses et groupe symétrique"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
 msgid "Braid involutions and holonomy"
 msgstr "Involutions de tresses et holonomie"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
-msgid "The trefoil knot"
-msgstr "Le nœud de trèfle"
+msgid "Braids and Knots"
+msgstr "Tresses et nœuds"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
-msgid "Knot fundamental groups"
-msgstr "Groupes fondamentaux des nœuds"
+msgid "Categorical braiding: Hecke quotient and knot eigenbasis"
+msgstr "Tressage catégorique : quotient de Hecke et base propre des nœuds"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
-msgid "Universal enveloping algebras and quantum groups"
-msgstr "Algèbres enveloppantes universelles et groupes quantiques"
+msgid "Categorical origin of braiding: the braid action"
+msgstr "Origine catégorique du tressage : l'action des tresses"
 
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
 msgctxt "title"
-msgid "Leptons, mesons, and the Frobenius bridge"
-msgstr "Leptons, mésons et pont de Frobenius"
+msgid "Colour-tower recurrences, Kenyon chains, and Coxeter duality"
+msgstr "Récurrences des tours de couleurs, chaînes de Kenyon et dualité de Coxeter"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra"
+msgstr "Compléments sur l'algèbre de Hecke"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Compléments sur la trace de Markov: Complements on the Markov Trace"
+msgstr "Compléments sur la trace de Markov"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Compléments sur les groupes quantiques: Complements on Quantum Groups"
+msgstr "Compléments sur les groupes quantiques"
+
+#. Title of remark "rem:local-q-zeta-function-remark"
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.ts:1
+msgctxt "title"
+msgid "Frobenius eigenvalues of Bring's curve"
+msgstr "Valeurs propres de Frobenius de la courbe de Bring"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Habiro bar-invariance and figure-eight Reeb rotation"
+msgstr "Invariance barre de Habiro et rotation de Reeb du nœud en huit"
+
+#. Title of theorem "thm:hasse-weil-bound"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.ts:1
+msgctxt "title"
+msgid "Hasse--Weil bound for the fundamental eigenvalues"
+msgstr "Borne de Hasse--Weil pour les valeurs propres fondamentales"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Leptons, mesons, and the Hoefsmit Frobenius bridge"
+msgstr "Leptons, mésons et le pont de Frobenius de Hoefsmit"
+
+#. Title of definition "def:local-q-zeta-function"
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.ts:1
+msgctxt "title"
+msgid "Local $q$-zeta function of Bring's curve"
+msgstr "Fonction $q$-zêta locale de la courbe de Bring"
+
+#. Title of proof "prf:hasse-weil-bound"
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.ts:1
+msgctxt "title"
+msgid "Proof of Hasse--Weil bound for the fundamental eigenvalues"
+msgstr "Démonstration de la borne de Hasse--Weil pour les valeurs propres fondamentales"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix"
+msgstr "Algèbre enveloppante quantifiée, $q$-Casimir et $R$-matrice"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Structural Mechanics"
+msgstr "Mécanique structurelle"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Trefoil representations, root-of-unity factorisation, and closed-braid geometry"
+msgstr "Représentations du trèfle, factorisation aux racines de l'unité et géométrie des tresses fermées"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts:1
+msgctxt "title"
+msgid "Задачи: the braid group action and the trefoil operator algebra"
+msgstr "Задачи : l'action du groupe des tresses et l'algèbre d'opérateurs du trèfle"
+
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.md:1
+msgid "Weil's finite-field bound constrains the absolute values of the Frobenius eigenvalues of Bring's curve; the <a0>local $q$-zeta function</a0> packages those eigenvalues as a single generating function. Because $g = 4$ for Bring's curve, the polynomial $P(t)$ has degree $2g = 8$. The roots $\\alpha_1, \\ldots, \\alpha_8$ are the fundamental eigenvalues of the Frobenius action on the first étale cohomology. The denominator factors $(1-t)$ and $(1-qt)$ correspond to $H^0$ and $H^2$ respectively."
+msgstr "La borne de Weil sur les corps finis contraint les modules des valeurs propres de Frobenius de la courbe de Bring ; la <a0>fonction $q$-zêta locale</a0> rassemble ces valeurs propres en une unique fonction génératrice. Comme $g = 4$ pour la courbe de Bring, le polynôme $P(t)$ est de degré $2g = 8$. Les racines $\\alpha_1, \\ldots, \\alpha_8$ sont les valeurs propres fondamentales de l'action de Frobenius sur le premier groupe de cohomologie étale. Les facteurs $(1-t)$ et $(1-qt)$ du dénominateur correspondent respectivement à $H^0$ et $H^2$."
+
+#: folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md:8
+msgid "where $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ is the characteristic polynomial of the Frobenius endomorphism $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$."
+msgstr "où $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ est le polynôme caractéristique de l'endomorphisme de Frobenius $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$."
+
+#: folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md:1
+msgid "Write $\\mathcal{B}$ for Bring's curve over $\\mathbb{F}_q$, of genus $g = 4$, and let $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ denote the point count over the degree-$n$ extension. By the definition of the <a0>local $q$-zeta function</a0>, the numerator $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ encodes the point counts through"
+msgstr "Notons $\\mathcal{B}$ la courbe de Bring sur $\\mathbb{F}_q$, de genre $g = 4$, et soit $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ le nombre de points sur l'extension de degré $n$. Par définition de la <a0>fonction $q$-zêta locale</a0>, le numérateur $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ encode les nombres de points au moyen de"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Introduction"
+
+#~ msgctxt "title"
+#~ msgid "The Hecke quotient"
+#~ msgstr "Le quotient de Hecke"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace and normal form"
+#~ msgstr "Trace de Markov et forme normale"
+
+#~ msgctxt "title"
+#~ msgid "The trefoil knot"
+#~ msgstr "Le nœud de trèfle"
+
+#~ msgctxt "title"
+#~ msgid "Knot fundamental groups"
+#~ msgstr "Groupes fondamentaux des nœuds"
+
+#~ msgctxt "title"
+#~ msgid "Universal enveloping algebras and quantum groups"
+#~ msgstr "Algèbres enveloppantes universelles et groupes quantiques"
+
+#~ msgctxt "title"
+#~ msgid "Leptons, mesons, and the Frobenius bridge"
+#~ msgstr "Leptons, mésons et pont de Frobenius"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace axioms and the bar involution"
+#~ msgstr "Axiomes de la trace de Markov et involution barre"
+
+#~ msgctxt "title"
+#~ msgid "Coxeter exchange and folded-walk jet bounds"
+#~ msgstr "Échange de Coxeter et bornes de jets des marches repliées"
+
+#~ msgctxt "title"
+#~ msgid "Inductive Markov trace and Borromean character fibres"
+#~ msgstr "Trace de Markov inductive et fibres de caractères borroméennes"
+
+#~ msgctxt "title"
+#~ msgid "Hecke normal form, braid closure, and Temperley--Lieb anisotropy"
+#~ msgstr "Forme normale de Hecke, fermeture de tresse et anisotropie de Temperley–Lieb"
+
+#~ msgctxt "title"
+#~ msgid "The knot eigenbasis"
+#~ msgstr "La base propre des nœuds"

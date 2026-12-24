@@ -5,7 +5,7 @@
      (`responses_determine_mod_radical`). If products of photons span the algebra and two
      states `x, x'` give the same response `t(y·x) = t(y·x')` for every product `y` of photons,
      then `x − x'` lies in the radical `{u : ∀ y, t(y·u) = 0}`. This corrects the earlier claim
-     (audit §3, `conj:bring-isospectrality-question` item 3) that responses factor through the
+     (audit §3, `rem:bring-isospectrality-question` item 3) that responses factor through the
      cocenter `H/[H,H]`. That is true of the zero-photon response `t(x)` only.
   2. **Under convention D the sign direction is inaudible** (`sign_inaudible_D`). In the
      concrete model of `H₃(q)`, the element `e = Σ_w (−q⁻¹)^{ℓ(w)} T_w` satisfies
@@ -44,7 +44,7 @@ end Abstract
 
 section Model
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The Markov trace on the model, read from coordinates:
 `t(T_w) = 1, z, z, z², z², (hz + 1)z` on `T_e, T_0, T_1, T_01, T_10, T_010`. -/
@@ -52,8 +52,11 @@ def trM (h z : K) (X : M6 K) : K :=
   coord X 0 + z * (coord X 1 + coord X 2) + z ^ 2 * (coord X 3 + coord X 4)
     + (h * z + 1) * z * coord X 5
 
-/-- The sign direction `Σ_w (−q⁻¹)^{ℓ(w)} T_w`, as a coordinate vector. -/
-def signVec (q : K) : Fin 6 → K := ![1, -q⁻¹, -q⁻¹, q⁻¹ ^ 2, q⁻¹ ^ 2, -(q⁻¹ ^ 3)]
+/-- The sign direction `Σ_w (−q⁻¹)^{ℓ(w)} T_w`, as a coordinate vector (`q⁻¹` read as
+`Ring.inverse q`). -/
+noncomputable def signVec (q : K) : Fin 6 → K :=
+  ![1, -Ring.inverse q, -Ring.inverse q, Ring.inverse q ^ 2, Ring.inverse q ^ 2,
+    -(Ring.inverse q ^ 3)]
 
 /-- The six basis elements applied to a vector. -/
 theorem basis_apply (h : K) (v : Fin 6 → K) :
@@ -63,10 +66,11 @@ theorem basis_apply (h : K) (v : Fin 6 → K) :
   ⟨rfl, rfl, rfl⟩
 
 /-- **The sign direction is inaudible under convention D.** For `z = q³/(q²+1)` and every basis
-element `b ∈ {1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀}`, the response `t(b · e)` vanishes. -/
-theorem sign_inaudible_D {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    let h := q - q⁻¹
-    let z := q ^ 3 / (q ^ 2 + 1)
+element `b ∈ {1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀}`, the response `t(b · e)` vanishes. Over any
+commutative ring with `q` and `q² + 1` units (quotients read with `Ring.inverse`). -/
+theorem sign_inaudible_D {q : K} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    let h := q - Ring.inverse q
+    let z := q ^ 3 * Ring.inverse (q ^ 2 + 1)
     let tv := fun v : Fin 6 → K =>
       v 0 + z * (v 1 + v 2) + z ^ 2 * (v 3 + v 4) + (h * z + 1) * z * v 5
     tv (signVec q) = 0 ∧
@@ -76,12 +80,24 @@ theorem sign_inaudible_D {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     tv (heckeL1 h (heckeL0 h (signVec q))) = 0 ∧
     tv (heckeL0 h (heckeL1 h (heckeL0 h (signVec q)))) = 0 := by
   intro h z tv
+  have e := Ring.mul_inverse_cancel q hq
+  have f := Ring.mul_inverse_cancel _ hq2
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  · simp only [tv, z, h, signVec, heckeL0_apply, heckeL1_apply, Matrix.cons_val_zero,
+    simp only [tv, z, h, signVec, heckeL0_apply, heckeL1_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons,
       Matrix.tail_cons, Fin.isValue]
-    field_simp
-    ring
+  · linear_combination (Ring.inverse q ^ 3*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 2*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 2*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q*q*Ring.inverse (q ^ 2 + 1) + q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 + q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 - 2*q ^ 2*Ring.inverse (q ^ 2 + 1) - Ring.inverse (q ^ 2 + 1)) * e +
+      (q ^ 2*Ring.inverse (q ^ 2 + 1) - 1) * f
+  · linear_combination (-Ring.inverse q ^ 4*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q ^ 3*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 3*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 3*q ^ 2*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 3*Ring.inverse (q ^ 2 + 1) + Ring.inverse q ^ 2*q*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q*q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q*q ^ 2*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 - q ^ 3*Ring.inverse (q ^ 2 + 1) - q*Ring.inverse (q ^ 2 + 1) ^ 2 + q*Ring.inverse (q ^ 2 + 1)) * e +
+      (Ring.inverse q - q*Ring.inverse (q ^ 2 + 1)) * f
+  · linear_combination (-Ring.inverse q ^ 4*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q ^ 3*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 3*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 3*q ^ 2*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 3*Ring.inverse (q ^ 2 + 1) + Ring.inverse q ^ 2*q*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q*q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q*q ^ 2*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 - q ^ 3*Ring.inverse (q ^ 2 + 1) - q*Ring.inverse (q ^ 2 + 1) ^ 2 + q*Ring.inverse (q ^ 2 + 1)) * e +
+      (Ring.inverse q - q*Ring.inverse (q ^ 2 + 1)) * f
+  · linear_combination (Ring.inverse q ^ 5*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 - 3*Ring.inverse q ^ 4*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 4*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 4*q ^ 2*Ring.inverse (q ^ 2 + 1) + 3*Ring.inverse q ^ 3*q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 3*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 3*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q ^ 3*q ^ 3*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 3*q*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*q ^ 8*Ring.inverse (q ^ 2 + 1) ^ 2 - 3*Ring.inverse q ^ 2*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 2*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 4*Ring.inverse (q ^ 2 + 1) + Ring.inverse q ^ 2*q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 - 2*Ring.inverse q ^ 2*q ^ 2*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q*q ^ 3*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*q*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q*q*Ring.inverse (q ^ 2 + 1) - q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 + q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse (q ^ 2 + 1)) * e +
+      (-Ring.inverse q ^ 2 + Ring.inverse (q ^ 2 + 1)) * f
+  · linear_combination (Ring.inverse q ^ 5*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 - 3*Ring.inverse q ^ 4*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 4*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 4*q ^ 2*Ring.inverse (q ^ 2 + 1) + 3*Ring.inverse q ^ 3*q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 3*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 3*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q ^ 3*q ^ 3*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 3*q*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*q ^ 8*Ring.inverse (q ^ 2 + 1) ^ 2 - 3*Ring.inverse q ^ 2*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 2*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 4*Ring.inverse (q ^ 2 + 1) + Ring.inverse q ^ 2*q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 - 2*Ring.inverse q ^ 2*q ^ 2*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q*q ^ 3*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*q*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q*q*Ring.inverse (q ^ 2 + 1) - q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 + q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse (q ^ 2 + 1)) * e +
+      (-Ring.inverse q ^ 2 + Ring.inverse (q ^ 2 + 1)) * f
+  · linear_combination (-Ring.inverse q ^ 6*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 + 4*Ring.inverse q ^ 5*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 5*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 5*q ^ 2*Ring.inverse (q ^ 2 + 1) - 6*Ring.inverse q ^ 4*q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 4*q ^ 5*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 4*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 - 3*Ring.inverse q ^ 4*q ^ 3*Ring.inverse (q ^ 2 + 1) + Ring.inverse q ^ 4*q*Ring.inverse (q ^ 2 + 1) + 4*Ring.inverse q ^ 3*q ^ 8*Ring.inverse (q ^ 2 + 1) ^ 2 + 6*Ring.inverse q ^ 3*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 3*q ^ 4*Ring.inverse (q ^ 2 + 1) ^ 2 + 3*Ring.inverse q ^ 3*q ^ 4*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 3*q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 + 2*Ring.inverse q ^ 3*q ^ 2*Ring.inverse (q ^ 2 + 1) + Ring.inverse q ^ 3*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*q ^ 9*Ring.inverse (q ^ 2 + 1) ^ 2 - 5*Ring.inverse q ^ 2*q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q ^ 2*q ^ 5*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*q ^ 3*Ring.inverse (q ^ 2 + 1) ^ 2 - 4*Ring.inverse q ^ 2*q ^ 3*Ring.inverse (q ^ 2 + 1) - Ring.inverse q ^ 2*q*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q ^ 2*q*Ring.inverse (q ^ 2 + 1) + Ring.inverse q*q ^ 8*Ring.inverse (q ^ 2 + 1) ^ 2 + 3*Ring.inverse q*q ^ 6*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q*q ^ 4*Ring.inverse (q ^ 2 + 1) - Ring.inverse q*q ^ 2*Ring.inverse (q ^ 2 + 1) ^ 2 - Ring.inverse q*Ring.inverse (q ^ 2 + 1) ^ 2 + Ring.inverse q*Ring.inverse (q ^ 2 + 1) - q ^ 7*Ring.inverse (q ^ 2 + 1) ^ 2 - q ^ 3*Ring.inverse (q ^ 2 + 1)) * e +
+      (Ring.inverse q ^ 3 - Ring.inverse q*Ring.inverse (q ^ 2 + 1)) * f
 
 end Model
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "98e15b489ff9",
+          "ts": "70c2083651a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tau-sweep-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T05:01:05.235Z",
+        "reviewed_sha": "16199cacef47ba8c80ec4d878b3541b02f1a64b4",
+        "notes": "Lean QOU.BringsSurface.LeptonConfinementChirality: s0/s1 match rho; s0_hecke/s1_hecke/braid prove the setup relations; chi_mirror is the mirror law for every word; chi_e, chi_mu/muBar (q^5-cleared), chi_tau/tauBar (q^7-cleared, numerator = (q^2-1)(q^4+1)(q^8+1) by numTau_pos ring step) match the .md values; confinement_chirality gives chi(mu)<0<chi(mubar), chi(tau)<0<chi(taubar) for every unit q>1 in an ordered comm ring. Same direction for mu and tau as the .md states."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T05:01:05.235Z"
+}

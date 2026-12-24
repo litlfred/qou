@@ -36,7 +36,9 @@ theorem omega_eq (ω ω₀ g s t : R) (h0 : ω₀ ^ 2 = g) (h : ω ^ 2 = g + s)
 theorem curvature_inverse (ω₀ c : R) (hc : c * (2 * ω₀) = 1) : (2 * c) * ω₀ = 1 := by
   linear_combination hc
 
-theorem m_star_sq (ω₀ g : R) (h0 : ω₀ ^ 2 = g) : ω₀ ^ 2 = g := h0
+-- `m_star_sq` restated the hypothesis `h0` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch2/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `h0`.
 
 theorem g_eq (r ri : R) (h : r * ri = 1) : (r - ri) ^ 2 = r ^ 2 + ri ^ 2 - 2 := by
   linear_combination (-2) * h

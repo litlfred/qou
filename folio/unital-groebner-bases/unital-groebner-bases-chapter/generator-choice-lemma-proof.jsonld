@@ -19,6 +19,7 @@
     "papers/unital-groebner-bases/blocks/def-unital",
     "papers/unital-groebner-bases/blocks/def-s-polynomial"
   ],
+  "leanVerified": true,
   "text": "generator-choice-lemma-proof.md",
   "provenance": "authored"
 }

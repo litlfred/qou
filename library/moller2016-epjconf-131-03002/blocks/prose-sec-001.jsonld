@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/moller2016-epjconf-131-03002/blocks/prose-sec-001",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "The liquid-drop model and limits to nuclear stability",
+  "pageStart": 2,
+  "pageEnd": 3,
+  "text": "../sections/sec-001-2-the-liquid-drop-model-and-limits-to-nuclear-st.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/moller2016-epjconf-131-03002",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/moller2016-epjconf-131-03002",
+  "provenance": "ingested"
+}

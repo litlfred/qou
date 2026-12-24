@@ -1,8 +1,8 @@
 {
   "engine": "python+algebra",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-15T22:06:39.297655+00:00",
-  "commitSha": "1bd143b2d52b798673fb3105a87a69ffa2c20225",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:48:22.796258+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "exponent_is_five_times_open_chain_sites",
@@ -27,21 +27,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 1548,
   "computation": "qlommel-offset-open-chain-site-law",
   "scriptFile": "qlommel_offset_open_chain_site_law.py",
-  "scriptHash": "04d1e1e095cf",
-  "scriptCommitSha": "40cc8debbd3db9956258b38db71953e4af31606b",
+  "scriptHash": "0367609518b5",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "mpmath": "1.4.1"
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qlommel_offset_open_chain_site_law.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qlommel_offset_open_chain_site_law.py"
   },
   "description": "Derive-or-refute (pure algebra, no fit): the Δ_λ exponent offset is the OPEN-CHAIN boundary. 10A−5 = 5·(2A−1) = 5·[A nucleons + (A−1) bonds]: 5 per chain-site of an open A-chain. The slope 10/nucleon is forced (2 sites/nucleon × 5); the −5 offset is the open chain having one fewer bond (A−1) than nucleons (A) — a closed chain would give 10A. The '−3 vs crossings' was a category error (crossing COUNT σ+σ⁻¹=10A−2 ≠ q-POWER 5(2A−1)). Reduces the keystone to a SINGLE unknown: per-site q-power = 5 (Bring quintic 𝒳₅, Aut=S₅), whose confirmation needs the q-graded trace (Rust engine, out of scope). Gate-respecting; NOT wired.",
   "parameters": {
@@ -194,5 +206,7 @@
       "reduces_with": "qlommel_b_ladder_slope_derivation.py + Lean first_kind_geometric_b"
     },
     "discipline": "pure algebra; no fit; structure derived; per-site 5 still conjectural; NOT wired"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact combinatorial open-chain boundary offset count (-5) on q-Lommel sites; no numeric q0 evaluation"
 }

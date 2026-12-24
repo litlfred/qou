@@ -1,5 +1,7 @@
-At macroscopic and cosmological scales, the same graded-trace residue that generates Strutinsky shell corrections in finite nuclei governs long-wavelength curvature defects on the :refterm[aether]{#aether}. This section evaluates three large-scale observational consequences of the categorical geometry:
+The $q$ that sets nuclear shells also acts at long wavelengths. This section collects what the model says at astrophysical and cosmological scales. The claims are readings, stated as remarks, and each is paired with the data that could test it.
 
-1. **:refterm[Cosmic microwave background]{#cmb-boundary-datum} (CMB) torsion:** Non-uniformity of the $q$-torsion connection across the genus-$4$ base curve induces low-multipole angular power anomalies in the CMB temperature spectrum.
-2. **Gravitational coupling (open):** the paper does not derive Newton's constant. The quantity $G_q$ of the gravitational constant is a defined element of $\mathbb{Q}(q)$, and the coupling that would carry Newton's constant is the subject of [the gravitational-coupling conjecture](#conj:gravitational-coupling-fefferman).
-3. **Topological defects and fluid intermittency:** Cosmic-string and hopfion defect signatures in galaxy-cluster surveys connect to the high-vorticity intermittency scaling of the three-dimensional Navier–Stokes equations.
+[The CMB data](#sec:cmb-torsion-data) are the Planck, WMAP, ACT and SPT maps. A non-uniform $q$-torsion on the genus-$4$ base curve would show in them as low-multipole anomalies.
+
+Gravity is the open item. [The emergent-gravity remark](#rem:gravity-emergent) explains how the Fefferman lift gives a Lorentzian four-manifold, and [its interpretation](#rem:gravity-spectral-prefactor-interpretation) reads the dimensionless prefactor of the coupling. Newton's constant itself is not derived. [The gravitational-wave and pulsar-timing data](#sec:gravity-emergent-data) are listed for when it is.
+
+[Topological defects](#rem:topological-defects) ties cosmic-string and hopfion signatures to the $\mathrm{SO}(3)$ holonomy of the bulk bundle and to Navier–Stokes intermittency. [The survey data](#sec:topological-defects-data) are listed with it.

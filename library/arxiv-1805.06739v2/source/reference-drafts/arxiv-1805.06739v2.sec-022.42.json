@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.42",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[S18] O.C. Stoica, The standard model algebra - leptons, quarks, and gauge from the complex Cliﬀord algebra Cℓ6, Adv. Appl. Cliﬀord Algebras 28 (2018) 52; arXiv:1702.04336v3 [hep-th].",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  }
+}

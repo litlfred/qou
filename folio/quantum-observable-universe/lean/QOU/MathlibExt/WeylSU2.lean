@@ -20,7 +20,7 @@ SU(3) is a separate file.
 -/
 
 set_option autoImplicit false
-namespace QOU.MathlibExt.WeylSU2
+namespace WeylSU2
 open Finset
 
 variable (R : Type*) [CommRing R]
@@ -67,7 +67,6 @@ theorem chi_mul_denominator (n : ℕ) :
 
 theorem coeff_chi (m : ℕ) (j : ℤ) :
     chi R m j = ((range (m + 1)).filter (fun k : ℕ => (m : ℤ) - 2 * k = j)).card := by
-  classical
   unfold chi zp
   rw [Finset.card_filter]
   push_cast
@@ -125,4 +124,4 @@ theorem haar_chi_mul_chi (m n : ℕ) :
         rintro ⟨k, hk, hk2⟩; omega
       simp [e1, e2]
 
-end QOU.MathlibExt.WeylSU2
+end WeylSU2

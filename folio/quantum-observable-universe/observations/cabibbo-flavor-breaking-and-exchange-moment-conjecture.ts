@@ -1,4 +1,4 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
 /**
  * Conditional hypothesis packaging decoupled weak axial depletion, second-order Ademollo-Gatto
@@ -6,8 +6,8 @@ import { conjecture } from "../../schema/builders";
  * Formalised as `CabibboFlavorBreakingAndExchangeMomentClass` (extending `WeakAxialDepletionClass`)
  * with zero global instances.
  */
-export default conjecture({
-  label: "conj:cabibbo-flavor-breaking-and-exchange-moment",
+export default identification({
+  label: "ident:cabibbo-flavor-breaking-and-exchange-moment",
   title:
     "Decoupled $(2,1)$ axial depletion, $\\mathrm{SU}(3)_F$ Ademollo--Gatto $q$-octet Cayley Cabibbo dressing, and two-body Siegert--Miyazawa exchange magnetic moment",
   lean: {

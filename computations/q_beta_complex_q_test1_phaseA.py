@@ -28,6 +28,13 @@ Audit-only; no production wiring. Witness: q-beta-complex-q-test1-phasea.witness
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from datetime import datetime, timezone
@@ -92,7 +99,7 @@ def main() -> int:
     # Refine the real solution to match CAL-2 exactly (this gives the canonical q_0)
     def cal2_only_real(u):
         return cal2_observable(mp.mpc(u, 0)) - cal2_target
-    u_real = mp.findroot(cal2_only_real, mp.mpf("1.110"), tol=mp.mpf("1e-45"))
+    u_real = mp.findroot(cal2_only_real, mp.mpf("1.110"), tol=mp.mpf("1e-45"))  # measured-inverse: CAL-2 pin to the measured muon ratio
     print(f"=== Canonical real q_0 from CAL-2 alone ===")
     print(f"  q_0 (real, CAL-2 fit)        = {u_real}")
     print(f"  CAL-3 residual at q_0 (real) = {float(q_beta_observable(mp.mpc(u_real, 0)) - cal3_target):+.6e} MeV")
@@ -124,7 +131,7 @@ def main() -> int:
 
     for label, u_start, v_start in starting_points:
         try:
-            sol = mp.findroot(
+            sol = mp.findroot(  # measured-inverse: joint CAL-2 + CAL-3 pin to measured targets
                 lambda u, v: joint_residual(u, v),
                 (u_start, v_start),
                 tol=mp.mpf("1e-40"),
@@ -264,7 +271,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nWitness: {out}")
 
     return 0

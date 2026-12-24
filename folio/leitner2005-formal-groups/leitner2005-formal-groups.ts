@@ -12,7 +12,7 @@ import { paper, chapterRef } from "../schema/builders";
  */
 export default paper({
   title: "Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic",
-  authors: ["Frederick Carl Leitner"],
+  authors: ["Frederick Leitner"],
   affiliations: ["University of Arizona"],
   date: "2005",
   abstract:

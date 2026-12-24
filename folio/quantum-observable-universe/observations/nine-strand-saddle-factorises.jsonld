@@ -12,7 +12,7 @@
   ],
   "label": "conj:nine-strand-saddle-factorises",
   "kind": "conjecture",
-  "title": "C9-F: the nine-strand saddle factorises",
+  "title": "C9-F: the nine-strand saddle factorises (weights pinned)",
   "tags": [
     "beta-decay",
     "nine-strand",

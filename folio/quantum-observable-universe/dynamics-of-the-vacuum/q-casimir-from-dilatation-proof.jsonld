@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-casimir-from-dilatation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-casimir-from-dilatation",
+  "kind": "proof",
+  "title": "Proof that the $q$-Laplacian is determined by the dilatation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-from-dilatation"
+  ],
+  "text": "q-casimir-from-dilatation-proof.md",
+  "provenance": "authored"
+}

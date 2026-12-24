@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GB-filtration + jet-order tracker for the Iwahori-Hecke algebra.
 
-Proof-of-concept for steps 3 + 4 of the principled atom-knot derivation
+Proof-of-concept for steps 3 + 4 of the principled atom-word derivation
 pipeline.  Builds the infrastructure that the joint-tower SDP (step 2)
 will need:
 

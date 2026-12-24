@@ -87,7 +87,7 @@ from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
 from qou_substrate.constants import q_at as q_proton_at  # noqa: E402
 from syt_prefix_cache import BlockCache, build_seminormal_matrices_cached  # noqa: E402
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 import mass_at_3A_proper as m3  # noqa: E402
 from hoefsmit_mpmath import (  # noqa: E402
     chi_lambda_of_word_sparse_mp_pure,
@@ -105,7 +105,7 @@ from codata_constants import (
 )
 
 PROBE_DPS = 85
-mp.mp.dps = PROBE_DPS
+set_compute_dps(PROBE_DPS)
 _Q_PROTON_85 = q_proton_at(PROBE_DPS)
 _BLOCK_CACHE_EXACT = BlockCache(_Q_PROTON_85, _Q_PROTON_85 - mp.mpf(1) / _Q_PROTON_85)
 
@@ -463,7 +463,7 @@ def nucleon_H3_trace(nucleon, q):
 # §3  Main
 # ══════════════════════════════════════════════════════════════════════
 def main() -> int:
-    mp.mp.dps = PROBE_DPS
+    set_compute_dps(PROBE_DPS)
     q = _Q_PROTON_85
     print(f"q0 = {mp.nstr(q,14)}  (canonical 85-dps PROTON-q0, qou_substrate.constants.q_at(85))\n")
 
@@ -627,6 +627,7 @@ def main() -> int:
                 "sparse_dim891_831_chi": fmt(chi_831_arb),
                 "sparse_dim891_vs_mpfr_rel_err": fmt(rel_831),
                 "sparse_dim132_66_vs_pure_mp_rel_err": fmt(rel_66),
+                "weight_family": "markov_y_lambda_convention_D",
                 "per_partition": [
                     {"lambda": list(r["lam"]), "m": r["m"], "f": r["f"],
                      "y_lambda": fmt(r["y"]),
@@ -688,12 +689,12 @@ def main() -> int:
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     import os as _os  # noqa: E402 -- provenance stamp
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2, default=str), encoding="utf-8")
+    _atomic_write_json(out, witness)
     print(f"\n  Witness: {out.name}  (allPassed={witness['allPassed']})")
     return 0
 

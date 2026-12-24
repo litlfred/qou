@@ -67,14 +67,18 @@ try:
     import mpmath as mp
     # `mp` is the mpmath MODULE, so a bare `mp.dps` is a no-op; the
     # working precision lives on the context, `mp.mp.dps`.
-    mp.mp.dps = 60
+    _WORK_DPS = 70
     HAVE_MP = True
 except Exception:
     HAVE_MP = False
 
 try:
     from q_parameter import q_at
-    Q0 = str(q_at())
+    if HAVE_MP:
+        with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+            Q0 = str(q_at())
+    else:
+        Q0 = str(q_at())
 except Exception:
     # HARD REFUSAL, replacing a silent fallback (bean qou-9ugp, 2026-09-04).
     # This `except` bound the RETIRED self-certified muon pin A
@@ -104,6 +108,13 @@ except Exception:
 
 
 def main() -> None:
+    if HAVE_MP:
+        with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+            return _main()
+    return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("e-hartree-round23-normalization", engine="python")
     q = sp.symbols("q", positive=True)
     h = q - 1 / q

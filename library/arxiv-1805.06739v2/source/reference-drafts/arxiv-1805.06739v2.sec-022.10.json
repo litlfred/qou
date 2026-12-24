@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.10",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[BdS] A. Borel, J. de Siebenthal, Les sous-groupes ferm´es de rang maximum des groupes de Lie clos, Commentarii Mathematici Helvetici 23 (1949) 200-221.",
+  "issued": {
+    "date-parts": [
+      [
+        1949
+      ]
+    ]
+  }
+}
