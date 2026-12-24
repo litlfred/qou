@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-literature-page-wording-2026-12-24",
+  "branch": "claude/literature-page-wording-2026-12-24",
+  "pr": 18746,
+  "prClosedAt": "2026-12-24T16:43:18Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-24T08:19:59Z",
+    "commit": "085e7a3f1525154c2727d5850a6fcdb5e912b161",
+    "base": "9100bbe9060da97c339c7f17fcd81bbc2a182eb6",
+    "builder": "agent"
+  }
+}

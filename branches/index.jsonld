@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-literature-page-wording-2026-12-24/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-literature-page-wording-2026-12-24/_build-record.json"
-      },
-      "slug": "claude-literature-page-wording-2026-12-24",
-      "branch": "claude/literature-page-wording-2026-12-24",
-      "commit": "085e7a3f1525154c2727d5850a6fcdb5e912b161",
-      "builtAt": "2026-12-24T08:19:59Z",
-      "pr": 18746,
-      "title": "Literature page: the Hecke roots are eigenvalues of a crossing, not circular polarisations"
-    },
-    {
       "@id": "./claude-project-thread-pkixp2/",
       "@type": [
         "prov:Entity",
