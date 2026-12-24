@@ -1,0 +1,55 @@
+{
+ "G1_published_range": [
+  "2.41588",
+  "5.69401"
+ ],
+ "m_Delta_minus_m_p_MeV": "292.6209106",
+ "arms": {
+  "5/3 axial coupling": {
+   "g_A": "1.25450352209",
+   "F_pi_MeV": "93.667908",
+   "c4_minus_c3_per_GeV": "4.03366",
+   "measured (comparison only)": {
+    "Z_pi": "0.78375876",
+    "next_to_leading_pct": "0.85841424",
+    "leading_log_range_pct": [
+     "0.2609",
+     "0.621887"
+    ],
+    "lifetime_change_pct": "-1.40287"
+   },
+   "typed crossing": {
+    "Z_pi": "0.12944798",
+    "next_to_leading_pct": "0.1417783",
+    "leading_log_range_pct": [
+     "0.0430911",
+     "0.102713"
+    ],
+    "lifetime_change_pct": "-0.233614"
+   }
+  },
+  "shared-G axial coupling": {
+   "g_A": "1.26891479276",
+   "F_pi_MeV": "94.74393",
+   "c4_minus_c3_per_GeV": "4.12687",
+   "measured (comparison only)": {
+    "Z_pi": "0.7660573",
+    "next_to_leading_pct": "0.85697312",
+    "leading_log_range_pct": [
+     "0.259305",
+     "0.618866"
+    ],
+    "lifetime_change_pct": "-1.40601"
+   },
+   "typed crossing": {
+    "Z_pi": "0.12652435",
+    "next_to_leading_pct": "0.14154028",
+    "leading_log_range_pct": [
+     "0.0428276",
+     "0.102214"
+    ],
+    "lifetime_change_pct": "-0.234145"
+   }
+  }
+ }
+}
