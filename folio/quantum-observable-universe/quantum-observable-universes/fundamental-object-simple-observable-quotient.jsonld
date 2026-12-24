@@ -18,7 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/thm-braiding-naturality-simplicity-and-euler-divided-powers",
-    "papers/quantum-observable-universe/blocks/conj-fundamental-object-simple"
+    "papers/quantum-observable-universe/blocks/thm-fundamental-object-simple"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-fundamental-object-simple-observable-quotient"

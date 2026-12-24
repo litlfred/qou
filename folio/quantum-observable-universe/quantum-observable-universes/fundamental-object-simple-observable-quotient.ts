@@ -13,7 +13,7 @@ export default proposition({
     "def:fundamental-object",
     "def:quantum-universe",
     "thm:braiding-naturality-simplicity-and-euler-divided-powers",
-    "conj:fundamental-object-simple",
+    "thm:fundamental-object-simple",
   ],
   cites: ["reshetikhin-turaev1990"],
   proofs: ["prf:fundamental-object-simple-observable-quotient"],

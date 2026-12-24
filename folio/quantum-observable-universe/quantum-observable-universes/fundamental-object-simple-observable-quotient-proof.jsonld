@@ -19,7 +19,6 @@
     "papers/quantum-observable-universe/blocks/def-snake-identity"
   ],
   "leanRef": "qou:QOU.StandardModel.faithful_on_end_of_faithful_on_end_tensor",
-  "leanVerified": true,
   "text": "fundamental-object-simple-observable-quotient-proof.md",
   "provenance": "authored"
 }
