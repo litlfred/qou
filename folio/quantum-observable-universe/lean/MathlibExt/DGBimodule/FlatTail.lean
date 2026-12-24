@@ -73,28 +73,30 @@ theorem good_cyc_step [IsNoetherianRing R] {k : ℕ} {p g : ℤ} (h1 : Good R k 
 
 include hT in
 /-- **Cocycles in low degrees are flat.** -/
-theorem good_cocycles [IsNoetherianRing R] {m : ℕ} {a b g : ℤ} (hb : ∀ p, b < p → T.gr (p, g) = ⊥)
-    (h1 : ∀ p, Good R m (T.gr (p, g))) {q : ℤ} (h2 : ∀ p, q ≤ p → p < a → Module.Flat R (T.gr (p, g))) (hq : q ≤ a - m) :
+theorem good_cocycles [IsNoetherianRing R] {m : ℕ} {a b g : ℤ} (hb : ∀ p, b < p → T.gr (p, g) = ⊥) {q : ℤ}
+    (h1 : ∀ p, q ≤ p → Good R m (T.gr (p, g))) (h2 : ∀ p, q ≤ p → p < a → Module.Flat R (T.gr (p, g))) (hq : q ≤ a - m) :
     Good R 0 (cyc T (q, g)) := by
-  have s1 : ∀ n : ℕ, Good R m (cyc T (b + 1 - n, g)) := fun n => by
+  have s1 : ∀ n : ℕ, q ≤ b + 1 - n → Good R m (cyc T (b + 1 - n, g)) := fun n => by
     induction n with
     | zero =>
+      intro _
       have e : cyc T (b + 1 - (0 : ℕ), g) = ⊥ := by
         rw [cyc, hb _ (by push_cast; omega), bot_inf_eq]
       rw [e]; exact good_of_flat m
     | succ n ih =>
-      refine good_cyc_step hT (h1 _) ?_
+      intro hn
+      refine good_cyc_step hT (h1 _ hn) ?_
       rw [show b + 1 - ((n + 1 : ℕ) : ℤ) + 1 = b + 1 - n by push_cast; ring]
-      exact ih.succ
-  have s1' : ∀ p, Good R m (cyc T (p, g)) := fun p => by
+      exact (ih (by push_cast at hn; omega)).succ
+  have s1' : ∀ p, q ≤ p → Good R m (cyc T (p, g)) := fun p hqp => by
     by_cases hp : b < p
     · have e : cyc T (p, g) = ⊥ := by rw [cyc, hb _ hp, bot_inf_eq]
       rw [e]; exact good_of_flat m
-    · have := s1 (b + 1 - p).toNat
+    · have := s1 (b + 1 - p).toNat (by omega)
       rwa [Int.toNat_of_nonneg (by omega), show b + 1 - (b + 1 - p) = p by ring] at this
   have s2 : ∀ n : ℕ, q ≤ a - n → Good R (m - n) (cyc T (a - n, g)) := fun n => by
     induction n with
-    | zero => exact fun _ => s1' _
+    | zero => exact fun h => s1' _ h
     | succ n ih =>
       intro hn
       push_cast at hn
@@ -248,6 +250,56 @@ theorem exists_tail {f : BiCpx.Hom F Y} (hf : f.IsQuasiIso) (hY : ∀ p g, p ≤
     · have hx0 : x.1 = 0 := upGr_zero (i := (p, g)) hp hx2
       rw [hx0, map_zero, add_zero] at h1
       exact ⟨0, by rw [map_zero]; exact Prod.ext (Subtype.ext h1) (Subtype.ext hx0)⟩
+
+theorem tail_bot {i : ℤ × ℤ} (h1 : i.1 < q) : (tailCpx h F q).gr i = ⊥ := by
+  rw [eq_bot_iff]
+  rintro ⟨x, y⟩ hx
+  obtain ⟨hx1, hx2⟩ := mem_tailCpx.1 hx
+  exact (Submodule.mem_bot R).2 (Prod.ext (Subtype.ext (atGr_zero (by change i.1 + 1 ≠ q + 1; omega) hx1))
+    (Subtype.ext (upGr_zero (by omega) hx2)))
+
+theorem tail_bot_of {p g : ℤ} (h1 : F.gr (p + 1, g) = ⊥) (h2 : F.gr (p, g) = ⊥) : (tailCpx h F q).gr (p, g) = ⊥ := by
+  rw [eq_bot_iff]
+  rintro ⟨x, y⟩ hx
+  obtain ⟨hx1, hx2⟩ := mem_tailCpx.1 hx
+  have a1 : x.1 ∈ F.gr (p + 1, g) := (atGr_le F _ _ hx1).1
+  have a2 : y.1 ∈ F.gr (p, g) := upGr_le F _ _ hx2
+  rw [h1, Submodule.mem_bot] at a1
+  rw [h2, Submodule.mem_bot] at a2
+  exact (Submodule.mem_bot R).2 (Prod.ext (Subtype.ext a1) (Subtype.ext a2))
+
+theorem tail_projective {p g : ℤ} (hp : q < p) [Module.Projective R (F.gr (p, g))] :
+    Module.Projective R ((tailCpx h F q).gr (p, g)) := by
+  refine Module.Projective.of_split (R := R) (M := F.gr (p, g))
+    (((⨆ i, upGr F q i).subtype ∘ₗ LinearMap.snd R (atCpx h F (q + 1)).X (upCpx h F q).X ∘ₗ
+      ((tailCpx h F q).gr (p, g)).subtype).codRestrict _ fun x => upGr_le F q _ (mem_tailCpx.1 x.2).2)
+    ((LinearMap.inr R (atCpx h F (q + 1)).X (upCpx h F q).X ∘ₗ ((F.gr (p, g)).subtype.codRestrict (⨆ i, upGr F q i) fun x =>
+      Submodule.mem_iSup_of_mem (p, g) (mem_upGr hp x.2))).codRestrict ((tailCpx h F q).gr (p, g)) fun x =>
+        mem_tailCpx.2 ⟨zero_mem _, mem_upGr hp x.2⟩) (LinearMap.ext fun x => ?_)
+  exact Subtype.ext (Prod.ext (Subtype.ext (atGr_zero (by change p + 1 ≠ q + 1; omega) (mem_tailCpx.1 x.2).1).symm) rfl)
+
+theorem tail_flat {g : ℤ} (hF : Good R 0 (cyc F (q + 1, g))) : Good R 0 ((tailCpx h F q).gr (q, g)) := by
+  refine hF.of_retract
+    (((⨆ i, atGr F (q + 1) i).subtype ∘ₗ LinearMap.fst R (atCpx h F (q + 1)).X (upCpx h F q).X ∘ₗ
+      ((tailCpx h F q).gr (q, g)).subtype).codRestrict _ fun x => atGr_le F _ _ (mem_tailCpx.1 x.2).1)
+    ((LinearMap.inl R (atCpx h F (q + 1)).X (upCpx h F q).X ∘ₗ ((cyc F (q + 1, g)).subtype.codRestrict
+      (⨆ i, atGr F (q + 1) i) fun x => Submodule.mem_iSup_of_mem (q + 1, g) (mem_atGr rfl x.2))).codRestrict
+        ((tailCpx h F q).gr (q, g)) fun x => mem_tailCpx.2 ⟨mem_atGr rfl x.2, zero_mem _⟩) fun x => ?_
+  exact Subtype.ext (Prod.ext rfl (Subtype.ext (upGr_zero (i := (q, g)) (lt_irrefl q) (mem_tailCpx.1 x.2).2).symm))
+
+/-- The cocycles of `F` in a degree where `Y` vanishes are cocycles of the cone of `F → Y`. -/
+theorem good_cyc_of_cone {f : BiCpx.Hom F Y} {p g : ℤ} (h1 : Y.gr (p + 1, g) = ⊥)
+    (hF : Good R 0 (cyc (cone f) (p, g))) : Good R 0 (cyc F (p + 1, g)) := by
+  refine hF.of_retract ((LinearMap.inl R F.X Y.X ∘ₗ (cyc F (p + 1, g)).subtype).codRestrict (cyc (cone f) (p, g)) fun x =>
+      ⟨⟨x.2.1, zero_mem _⟩, LinearMap.mem_ker.2 (Prod.ext ?_ ?_)⟩)
+    ((LinearMap.fst R F.X Y.X ∘ₗ (cyc (cone f) (p, g)).subtype).codRestrict (cyc F (p + 1, g)) fun x =>
+      ⟨x.2.1.1, neg_eq_zero.1 (congrArg Prod.fst x.2.2)⟩) fun x => rfl
+  · change -F.d x.1 = 0
+    rw [show F.d x.1 = 0 from x.2.2, neg_zero]
+  · change f.f x.1 + Y.d 0 = 0
+    have := f.mem x.2.1
+    rw [h1, Submodule.mem_bot] at this
+    rw [map_zero, this, add_zero]
 
 end Tail
 

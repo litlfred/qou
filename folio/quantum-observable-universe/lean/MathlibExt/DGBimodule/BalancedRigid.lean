@@ -12,9 +12,8 @@ import MathlibExt.DGBimodule.DualizingOne
 
 `L` is a connected graded algebra over a commutative ring `R`, left noetherian, whose parts are projective `R`-modules. Let `X`
 be a balanced dualizing complex over `L` that is isomorphic, in the derived category of graded bimodules, to a complex `F` that
-is perfect over `R` in each degree (`IsPerfect`). Then `X` is rigid (Van den Bergh, Proposition 8.2 (2), over a field). If `R`
-is semisimple, for example a field, and the parts of `L` are finitely generated, then `F` exists for every balanced dualizing
-complex.
+is perfect over `R` in each degree (`IsPerfect`). Then `X` is rigid (Van den Bergh, Proposition 8.2 (2), over a field). Such an
+`F` exists for every balanced dualizing complex: this is proved in `BalancedPerfect.lean`.
 
 Let `I` be the injective resolution of `X`, `N = F^*` the graded dual, `P → L` a free resolution of the bimodule `L`,
 `Q = P ⊗_L N`, `Γ` the torsion part and `L^*` the graded dual of `L`. Then
@@ -88,18 +87,5 @@ theorem IsBalancedDualizing.isRigid [IsNoetherianRing L] (h : IsConn 𝓛) (hp :
   exact ⟨F, hF.bounded, flat_of_projective hF.projective, hFX, _, hP, hFX.symm.trans
     (homOuter_qiso_of h.graded h.nonneg hI.bounded hI.left hΓ (hFX.trans hI.qiso) hF hP1 hPb
       (balAug_isQuasiIso h.graded ε d1 d2 d3 d4 d5 d6) (homLeftPre_gradedDual_isQuasiIso s1 s2 s3 s4 s5))⟩
-
-/-- **Over a semisimple base ring**, for example a field, a balanced dualizing complex is isomorphic to a complex that is perfect
-in each degree. -/
-theorem IsBalancedDualizing.exists_perfect [IsSemisimpleRing R] (h : IsGradedAlg 𝓛) (hn : ∀ n < 0, 𝓛 n = ⊥)
-    (hf : ∀ n, Module.Finite R (𝓛 n)) {X : Bi 𝓛} (hX : IsBalancedDualizing h X) : ∃ F, IsPerfect F ∧ BiCpx.QIso F X := by
-  obtain ⟨⟨hfg, -, -⟩, I, hI, -, -⟩ := hX
-  obtain ⟨e, he⟩ := (IsFinCoh.of_fgLeft h hn hf hI.bounded (FGLeft.of_qiso hI.qiso hfg)).low
-  have hFX : BiCpx.QIso (trunc h.internal hn I e) X :=
-    (BiCpx.QIso.of_quasiIso _ (truncHom_isQuasiIso (hL := h.internal) (hn := hn) he)).trans hI.qiso.symm
-  refine ⟨_, IsFinCoh.isPerfect (IsFinCoh.of_fgLeft h hn hf (trunc_bounded hI.bounded) (FGLeft.of_qiso hFX.symm hfg))
-    ⟨e, fun p g hg => ?_⟩, hFX⟩
-  rw [eq_bot_iff]
-  exact fun x hx => (Submodule.mem_bot R).2 (trunc_low hg hx)
 
 end MathlibExt.DGBimodule
