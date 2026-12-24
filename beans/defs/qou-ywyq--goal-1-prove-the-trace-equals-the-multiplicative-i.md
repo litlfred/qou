@@ -5,7 +5,7 @@ status: in-progress
 type: epic
 priority: critical
 created_at: 2026-10-10T14:43:05Z
-updated_at: 2026-12-24T00:55:52Z
+updated_at: 2026-12-24T01:33:10Z
 parent: b9cj
 ---
 
@@ -72,3 +72,5 @@ Ready PR opened: https://github.com/litlfred/qou/pull/9228 (head 5978c1eb262, Re
 
 ## 2026-12-24 00:56Z platform chores (relayed)
 The theorem is proved, but its text misses the vacuum-loop factor that the definition of mass has carried since it began dividing by the vacuum loop. The correction is on a card in 'Clear the stabilization platform chores'. What remains after that is showing the integral equals the counit for the actual data, and nobody holds it.
+
+2026-12-24: text correction approved (01:25Z) and committed locally with checks passing (issue #18623, DR-2581); PR opens after #18601 merges. Left after it: integral = counit for the actual data.
