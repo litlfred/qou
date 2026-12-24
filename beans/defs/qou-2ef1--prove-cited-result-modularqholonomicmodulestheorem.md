@@ -62,3 +62,5 @@ Only the double pole at w = 0 is ever computed.
 Step 3 of the plan was done without elliptic functions: for |b| = 1 near tau = i the difference of the two sides is o(10^-k) along zeta + k(1/b - b), and two commuting three-term recurrences have no such solution (`Complex.LatticeRecursion.block_eq_zero`). The constant terms match by the logarithmic derivative of (qx;q) at x = 1 (`state_pole`) and theta'/theta under S (`thetaPrime_S`).
 Reusable: `Complex.StripRecursion.exists_extension` (strip to all zeta by a three-term recurrence), `Complex.integral_vertical_sub_eq_deriv` (line past a double pole), `Complex.Faddeev.lineState_sub`, `stateStrip_step`, `exists_state_extension`.
 The proof is over C: the statement is about analytic continuation, so no commutative-ring form applies.
+
+PR: https://github.com/litlfred/qou/pull/18665 (stacked on 18605).
