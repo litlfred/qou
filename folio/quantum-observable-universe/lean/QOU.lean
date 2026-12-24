@@ -343,6 +343,7 @@ import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2ConjugateStar
+import QOU.Core.HeckeDirectLimitAlgebra
 import QOU.Nuclear.AlphaHolePair
 import QOU.StandardModel.ConjugateSectorMass
 import QOU.StandardModel.OrderingFlipNeedsRankTwo
@@ -351,6 +352,7 @@ import QOU.StandardModel.QuarkWeightStateReading
 import QOU.StandardModel.RankTwoColourJunction.BlockBraidAlgebra
 import QOU.StandardModel.UpWordHolonomy
 import QOU.Transcendental.CompactQuantumMetrics.OqSU2PeterWeylL2
+import QOU.Transcendental.LiftingDescent.HeckeDirectLimitAlgebraGeneric
 import QOU.Transcendental.Nuclear.LatticeBandMoments
 import CompactQuantumMetrics.PosSemidefTraceZero
 import CompactQuantumMetrics.SDP
