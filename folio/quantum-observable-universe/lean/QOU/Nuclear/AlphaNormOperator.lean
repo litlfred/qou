@@ -1,5 +1,4 @@
 import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Tactic.LinearCombination
@@ -29,19 +28,30 @@ namespace QOU.Nuclear.AlphaNormOperator
 
 open MvPolynomial Finset
 
-variable {R : Type*} [CommRing R] {α ι σ : Type*}
+variable {R : Type*} [CommRing R] {α ι σ : Type*} [DecidableEq α] [DecidableEq ι] [DecidableEq σ]
 
 section Form
 
 /-- The oscillator (Bargmann–Fischer) form: monomials are orthogonal, `⟨z^d, z^d⟩ = d!`. -/
-noncomputable def form (g : MvPolynomial α R) : MvPolynomial α R →ₗ[R] R :=
-  (basisMonomials α R).constr R fun d => coeff d g * d.prod fun _ k => (k.factorial : R)
+noncomputable def form (g : MvPolynomial α R) : MvPolynomial α R →+ R where
+  toFun f := ∑ d ∈ f.support, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R))
+  map_zero' := by simp
+  map_add' p q := by
+    have h : ∀ (f : MvPolynomial α R) (s : Finset (α →₀ ℕ)), f.support ⊆ s →
+        ∑ d ∈ f.support, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R)) =
+          ∑ d ∈ s, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R)) := fun f s hs =>
+      sum_subset hs fun d _ hd => by rw [notMem_support_iff.1 hd, zero_mul]
+    rw [h _ _ support_add, h p _ subset_union_left, h q _ (subset_union_right (s₁ := p.support)),
+      ← sum_add_distrib]
+    exact sum_congr rfl fun d _ => by rw [coeff_add, add_mul]
+
+theorem form_eq_sum (g f : MvPolynomial α R) (s : Finset (α →₀ ℕ)) (hs : f.support ⊆ s) :
+    form g f = ∑ d ∈ s, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R)) :=
+  sum_subset hs fun d _ hd => by rw [notMem_support_iff.1 hd, zero_mul]
 
 theorem form_monomial (g : MvPolynomial α R) (d : α →₀ ℕ) (r : R) :
     form g (monomial d r) = r * (coeff d g * d.prod fun _ k => (k.factorial : R)) := by
-  have h : (monomial d r : MvPolynomial α R) = r • basisMonomials α R d := by
-    simp [smul_monomial]
-  rw [h, map_smul, form, Module.Basis.constr_basis, smul_eq_mul]
+  rw [form_eq_sum g _ {d} support_monomial_subset, sum_singleton, coeff_monomial, if_pos rfl]
 
 theorem form_one (g : MvPolynomial α R) : form g 1 = constantCoeff g := by
   rw [← C_1, C_apply, form_monomial]
@@ -49,7 +59,6 @@ theorem form_one (g : MvPolynomial α R) : form g 1 = constantCoeff g := by
 
 /-- Multiplication by a coordinate is adjoint to the derivative. -/
 theorem form_X_mul (g f : MvPolynomial α R) (a : α) : form g (f * X a) = form (pderiv a g) f := by
-  classical
   induction f using MvPolynomial.induction_on' with
   | add p q hp hq => rw [add_mul, map_add, map_add, hp, hq]
   | monomial d r =>
@@ -100,7 +109,6 @@ noncomputable def collapse : MvPolynomial (ι × σ) R →ₐ[R] MvPolynomial σ
 
 theorem pderiv_spread (a : ι × σ) (p : MvPolynomial σ R) :
     pderiv a (spread (ι := ι) p) = spread (pderiv a.2 p) := by
-  classical
   induction p using MvPolynomial.induction_on with
   | C r => simp [spread]
   | add p q hp hq => simp [hp, hq]
@@ -144,23 +152,30 @@ noncomputable def graded : MvPolynomial (ι × σ) R →ₐ[R] MvPolynomial ι (
 noncomputable def shells (d : ι × σ →₀ ℕ) : ι →₀ ℕ := d.mapDomain Prod.fst
 
 /-- The part of `f` in which nucleon `i` is in shell `n i`. -/
-noncomputable def part (n : ι →₀ ℕ) : MvPolynomial (ι × σ) R →ₗ[R] MvPolynomial (ι × σ) R := by
-  classical
-  exact (basisMonomials (ι × σ) R).constr R fun d => if shells d = n then monomial d 1 else 0
+noncomputable def part (n : ι →₀ ℕ) : MvPolynomial (ι × σ) R →+ MvPolynomial (ι × σ) R where
+  toFun f := ∑ d ∈ f.support, if shells d = n then monomial d (coeff d f) else 0
+  map_zero' := by simp
+  map_add' p q := by
+    have h : ∀ (f : MvPolynomial (ι × σ) R) (s : Finset (ι × σ →₀ ℕ)), f.support ⊆ s →
+        ∑ d ∈ f.support, (if shells d = n then monomial d (coeff d f) else 0) =
+          ∑ d ∈ s, if shells d = n then monomial d (coeff d f) else 0 := fun f s hs =>
+      sum_subset hs fun d _ hd => by rw [notMem_support_iff.1 hd, map_zero, ite_self]
+    rw [h _ _ support_add, h p _ subset_union_left, h q _ (subset_union_right (s₁ := p.support)),
+      ← sum_add_distrib]
+    refine sum_congr rfl fun d _ => ?_
+    rw [coeff_add, map_add]
+    split_ifs <;> simp
 
 omit [Fintype ι] in
-theorem part_monomial [DecidableEq ι] (n : ι →₀ ℕ) (d : ι × σ →₀ ℕ) (r : R) :
+theorem part_monomial (n : ι →₀ ℕ) (d : ι × σ →₀ ℕ) (r : R) :
     part n (monomial d r) = if shells d = n then monomial d r else 0 := by
-  classical
-  have h : (monomial d r : MvPolynomial (ι × σ) R) = r • basisMonomials (ι × σ) R d := by
-    simp [smul_monomial]
-  rw [h, map_smul, part, Module.Basis.constr_basis]
-  by_cases h : shells d = n <;> simp [h, smul_monomial]
+  change ∑ e ∈ (monomial d r).support, (if shells e = n then monomial e (coeff e (monomial d r)) else 0) = _
+  rw [sum_subset (support_monomial_subset (s := d) (a := r)) fun e _ he => by
+    rw [notMem_support_iff.1 he, map_zero, ite_self], sum_singleton, coeff_monomial, if_pos rfl]
 
-omit [Fintype ι] in
+omit [Fintype ι] [DecidableEq ι] [DecidableEq σ] in
 theorem graded_monomial (d : ι × σ →₀ ℕ) (r : R) :
     graded (monomial d r) = monomial (shells d) (collapse (monomial d r)) := by
-  classical
   induction d using Finsupp.induction_linear generalizing r with
   | zero => simp [graded, shells, collapse, ← C_apply, algebraMap_eq, algebraMap_apply]
   | add d e hd he =>
@@ -179,13 +194,13 @@ theorem graded_monomial (d : ι × σ →₀ ℕ) (r : R) :
 omit [Fintype ι] in
 theorem coeff_graded (n : ι →₀ ℕ) (f : MvPolynomial (ι × σ) R) :
     coeff n (graded f) = collapse (part n f) := by
-  classical
   induction f using MvPolynomial.induction_on' with
   | add p q hp hq => rw [map_add, coeff_add, hp, hq, map_add, map_add]
   | monomial d r =>
     rw [graded_monomial, coeff_monomial, part_monomial]
     split_ifs <;> simp
 
+omit [DecidableEq ι] [DecidableEq σ] in
 theorem graded_spread {N : ℕ} {p : MvPolynomial σ R} (hp : p.IsHomogeneous N) :
     graded (spread (ι := ι) p) = (∑ i, X i) ^ N * C p := by
   have h : (graded.comp (spread (ι := ι) (R := R) (σ := σ)))
@@ -208,7 +223,6 @@ theorem graded_spread {N : ℕ} {p : MvPolynomial σ R} (hp : p.IsHomogeneous N)
 
 theorem coeff_sum_pow {S : Type*} [CommRing S] (n : ι →₀ ℕ) :
     coeff n ((∑ i, X i : MvPolynomial ι S) ^ (∑ i, n i)) = Nat.multinomial univ n := by
-  classical
   rw [sum_pow_eq_sum_piAntidiag, coeff_sum, sum_eq_single (n : ι → ℕ)]
   · have h : (∏ i, X i ^ n i : MvPolynomial ι S) = monomial n 1 := by
       rw [monomial_eq]; simp [Finsupp.prod_fintype]
@@ -239,7 +253,7 @@ theorem form_part_spread (n : ι →₀ ℕ) {p : MvPolynomial σ R} (p' : MvPol
 theorem form_spread_spread {N : ℕ} {p : MvPolynomial σ R} (p' : MvPolynomial σ R)
     (hp : p.IsHomogeneous N) :
     form (spread p') (spread (ι := ι) p) = (Fintype.card ι : R) ^ N * form p' p := by
-  have h : collapse (spread (ι := ι) p) = (Fintype.card ι : R) ^ N • p := by
+  have h : collapse (spread (ι := ι) p) = (Fintype.card ι ^ N : ℕ) • p := by
     have h1 : (collapse.comp (spread (ι := ι) (R := R) (σ := σ)))
         = aeval fun s => C (Fintype.card ι : R) * X s := by
       ext1 s
@@ -253,11 +267,12 @@ theorem form_spread_spread {N : ℕ} {p : MvPolynomial σ R} (p' : MvPolynomial 
     have hd' : d.sum (fun _ k => k) = N := by
       have := hp (mem_support_iff.1 hd)
       simpa [Finsupp.weight_apply] using this
-    rw [aeval_monomial, monomial_eq, smul_eq_C_mul, ← hd']
-    simp only [Finsupp.prod, Finsupp.sum, mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum, map_pow,
+    rw [aeval_monomial, monomial_eq, nsmul_eq_mul, ← hd', Nat.cast_pow,
+      ← map_natCast (C (σ := σ) (R := R))]
+    simp only [Finsupp.prod, Finsupp.sum, mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum,
       algebraMap_eq]
     ring
-  rw [form_spread, h, map_smul, smul_eq_mul]
+  rw [form_spread, h, map_nsmul, nsmul_eq_mul, Nat.cast_pow]
 
 end Cluster
 
