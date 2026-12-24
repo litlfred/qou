@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "The Riemann hypothesis and P versus NP as algebraic-versus-transcendental dichotomies",
   "uses": [
+    "papers/speculative-open-problems/blocks/rem-lacunary-qseries-logical-bridge",
     "papers/speculative-open-problems/blocks/rem-millennium-unification"
   ],
   "cites": [

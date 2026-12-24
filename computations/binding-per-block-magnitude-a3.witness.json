@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-08T23:31:50.662603+00:00",
-  "commitSha": "fb8844fcc2738e086751aa0117d79a88e1e5239e",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:26:16.433802+00:00",
+  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "assertions": [
     {
       "name": "a3_perblock_does_not_close",
@@ -13,57 +13,64 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 89,
   "computation": "binding-per-block-magnitude-a3",
   "scriptFile": "binding_per_block_magnitude_a3_probe.py",
-  "scriptHash": "c252ca3e7121",
-  "scriptCommitSha": "cd848e8020f857e259b8d626c8fedf6f7d33f4b9",
+  "scriptHash": "a36798be45e7",
+  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 30,
+    "output_dps": 30,
+    "guard_digits": 0,
+    "truncation_bound": "1e-30",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/binding_per_block_magnitude_a3_probe.py"
+    ],
+    "reproduce": "python3 -u computations/binding_per_block_magnitude_a3_probe.py"
   },
   "data": {
     "q_0": "1.10997858275138080759166909561",
-    "E0_MeV": 4.185981363294476,
+    "E0_MeV": "4.185981363294475896945062",
     "results": {
       "d": {
-        "B_perblock_MeV": 2.30409906109532,
-        "B_scalar_MeV": 2.491365598664674,
-        "AME_MeV": 2.2245662,
-        "err_perblock": 0.03575207656005921,
-        "err_scalar": 0.11993322503267095,
+        "B_perblock_MeV": "0.1645502239773890668134917",
+        "B_scalar_MeV": "0.6155346535603540332107786",
+        "AME_MeV": "2.2245662",
+        "err_perblock": "-0.9260304215817946587458302",
+        "err_scalar": "-0.7233012649565771370567535",
         "n_strands": 6
       },
       "t": {
-        "B_perblock_MeV": 3.2524733758781292,
-        "B_scalar_MeV": 3.3653316044171513,
-        "AME_MeV": 8.4818,
-        "err_perblock": -0.6165350072062381,
-        "err_scalar": -0.6032290782125078,
+        "B_perblock_MeV": "0.2820208732316123820496495",
+        "B_scalar_MeV": "0.4727145638243383450342766",
+        "AME_MeV": "8.4818",
+        "err_perblock": "-0.966749879361501994617929",
+        "err_scalar": "-0.9442671881175766529469834",
         "n_strands": 9
       },
       "3he": {
-        "B_perblock_MeV": 3.466548817158364,
-        "B_scalar_MeV": 3.521154825311812,
-        "AME_MeV": 7.718,
-        "err_perblock": -0.5508488187149049,
-        "err_scalar": -0.5437736686561528,
+        "B_perblock_MeV": "0.3630596736389868244010334",
+        "B_scalar_MeV": "0.542429466809558008989478",
+        "AME_MeV": "7.7180",
+        "err_perblock": "-0.9529593581706417693183424",
+        "err_scalar": "-0.9297189081614980553265771",
         "n_strands": 9
       }
     },
     "chi_source": "atom-chi-rust-{d,t,3he}.witness.json (Rust kernel)",
-    "verdict": "per-block magnitude closes A=2 (+3.6%) but FAILS A=3 (T -61.7%, 3He -55.1%) — same ~-60% as all other readings. Operator-valued blockwise |.| is NOT the A>=3 closure. Negative result."
+    "verdict": "per-block magnitude: d -92.6%, T -96.7%, 3He -95.3% against AME. It FAILS A=3. Operator-valued blockwise |.| is NOT the A>=3 closure. Negative result."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -1,0 +1,239 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:07:18.755032+00:00",
+  "commitSha": "a60ab34b4af78df1aafe9c3962b8a4ef5267f82d",
+  "assertions": [
+    {
+      "name": "qou_8pl3_candidate_route_screening_and_2plus1_flavour_qdim_breaking_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan.approximate_two_plus_one_flavour_qdim_breaking"
+    },
+    {
+      "name": "qou_apma_demazure_wronskian_and_real_q_energy_plane_breit_wigner_norm_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan.offshell_counit_projection_and_breit_wigner_energy_plane_norm"
+    },
+    {
+      "name": "qou_10zv_z2_bar_parity_collision_and_laurent_bar_odd_rank_one_bound_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan.laurent_bar_degree_involution_and_odd_rank_one_bound"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 22,
+  "computation": "eightfold-n3flavour-virtualreeb-bargrade",
+  "scriptFile": "eightfold_n3flavour_virtualreeb_bargrade_probe.py",
+  "scriptHash": "f664a6528843",
+  "scriptCommitSha": "a60ab34b4af78df1aafe9c3962b8a4ef5267f82d",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_n3flavour_virtualreeb_bargrade_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_n3flavour_virtualreeb_bargrade_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Wave-9 Eightfold Way derivation gaps: candidate N_f=3 light-flavour route screening and 2+1 q-deformation flavour breaking across locally varying q(x) > 1 (qou-8pl3), transient Reeb-Demazure Wronskian and energy-plane cleared Breit-Wigner width at real q(x) > 1 (qou-apma), and Z_2 bar-parity vs rank-1 Laurent bar-shift Cartan lattice bound (qou-10zv).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_patch_scope": {
+      "q_field_nature": "q(x) > 1 is a locally varying substrate deformation field across cosmic patches (strictly real on observable patches, Im(q(x)) = 0); q_0 is solely the local ambient patch benchmark in our solar/galactic neighbourhood.",
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "work_dps": 95,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_8pl3_flavour_rank_three_route_classification": {
+      "candidate_route_screening": {
+        "H3_hook_2_1": {
+          "classical_rank": 2,
+          "hook_identity_exact": true,
+          "verdict": "scope-(b) excluded: rank 2 != 3 (Schur-Weyl row cap kills (1^3) singlet)"
+        },
+        "S3_perm_1_oplus_2_1": {
+          "classical_rank": 3,
+          "sum_chi_sq_over_order": 2,
+          "sym2_trivial_singlets": 2,
+          "verdict": "scope-(b) excluded: reducible (1 + 2), Sym^2 carries 2 singlets"
+        },
+        "H4_hook_3_1": {
+          "classical_rank": 3,
+          "hook_identity_exact": true,
+          "sum_chi_sq_eq_order": true,
+          "frobenius_schur_indicator": 1,
+          "sym2_trivial_singlets": 1,
+          "verdict": "scope-(b) excluded for exact complex SU(3): real orthogonal (FS = +1, self-dual)"
+        },
+        "Bring_H1_under_S5": {
+          "cohomology_rank_2g": 8,
+          "s5_irrep_degrees": [
+            1,
+            4,
+            5,
+            6,
+            5,
+            4,
+            1
+          ],
+          "s5_burnside_sum_sq": 120,
+          "s5_has_rank_three_irrep": false,
+          "verdict": "scope-(b) excluded under full S_5: 0 irreps of degree 3 (8 = 4 + 4)"
+        },
+        "composite_2_plus_1_isospin_plus_strange": {
+          "classical_rank_at_q1": 3,
+          "q_breaking_polynomial_exact": true,
+          "verdict": "approximate SU(3)_F carrier (exact at q -> 1, broken by O((q(x)-1)^2) for q(x) > 1)"
+        },
+        "exact_groupoid_or_gerbe_3_irrep": {
+          "premise_carrier": "FlavourRankThreeIrrepPremise",
+          "selected": "none"
+        }
+      },
+      "local_ambient_patch_q0_flavour_qdim_85dps": {
+        "exact_triple_qInt3_q0_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "composite_two_plus_one_qInt2_plus_1_q0_85dps": "3.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "flavour_breaking_gap_q3_minus_2plus1_q0_85dps": "0.03280934182539968964952735758552549387897321222937319227201837095066825213822176245639",
+        "relative_flavour_breaking_fraction_q0_85dps": "0.01077940496800386966631830923639738052701918976270175591325993744869951861814163424691",
+        "cleared_polynomial_identity_residual": "2.926047721682623954472405883661672856196889586746364572710722158662739547921249780929e-97"
+      },
+      "varying_patch_q_x_flavour_breaking_gap_85dps": {
+        "classical_q_eq_1_exact": "0",
+        "underdense_patch_46_over_43": "0.01367085462841509383808342730602859973357079543328483899231281201405552073823177296061",
+        "mild_underdense_patch_67_over_61": "0.02650283900404757809543577184013787712075185848006494899383479063665974618957182144726",
+        "local_solar_galactic_patch_q0": "0.03280934182539968964952735758552549387897321222937319227201837095066825213822176245639",
+        "overdense_cusp_44_over_37": "0.09120074675971481868287765093661899558705455511352317249123145929042734939540836346733",
+        "steep_cusp_49_over_37": "0.2445876429014085621129983276386239115732457470697168120539013297661158349835365042992"
+      },
+      "strict_flavour_breaking_increasing_with_q_x": true,
+      "all_exact": true
+    },
+    "qou_apma_transient_reeb_demazure_and_energy_plane_width": {
+      "roast_invariant_enforced": {
+        "observable_patch_Im_q": "0",
+        "width_location": "Im(s_pole) = -M * Gamma in the complex energy/s-plane of non-self-adjoint Demazure-truncated R_q(s) at real q(x) > 1"
+      },
+      "symbolic_demazure_and_breit_wigner_identities": {
+        "hecke_minimal_polynomial_exact": true,
+        "transient_wronskian_eq_minus_two_q_cp_cm": true,
+        "breit_wigner_gaussian_pair_clears_imaginary_part": true,
+        "zero_leak_closed_crystal_collapses_to_real_pole_sq": true
+      },
+      "local_ambient_patch_q0_energy_plane_breit_wigner_85dps": {
+        "benchmark_mass_sq_three_q0_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "demazure_off_diagonal_leak_h_q0_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "continuum_sink_density_inv_two_q0_85dps": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+        "energy_plane_imag_shift_M_Gamma_q0_85dps": "0.02173468428746007576913505143238428849647782717007701136982220559419076707193440675160",
+        "cleared_norm_floor_at_peak_M2_Gamma2_85dps": "0.0004723965010755639015497097536101044854043787150312078195002832180935285212385978579374",
+        "cleared_norm_at_plus_minus_h_q0_detuning_85dps": "0.04417860503359755330356904543099841425361833942853731685545108007338380889017650022188",
+        "transient_wronskian_sample_1_3_by_1_7_85dps": "-0.09575699365272010951202342752818394361377336897543490079828249647164866801098648285274",
+        "transient_wronskian_identity_residual": "0.0",
+        "real_axis_pole_eliminated_strict_positivity": true
+      },
+      "all_exact": true
+    },
+    "qou_10zv_bar_grade_flavour_cartan_rank_bound": {
+      "z2_bar_parity_obstructions": {
+        "total_boolean_maps_on_3_light_quarks": 8,
+        "injective_boolean_maps_on_3_light_quarks": 0,
+        "all_four_z2_characters_annihilate_even_sublattice_2Z_sq": true
+      },
+      "single_variable_laurent_bar_degree_structure": {
+        "order_two_involution_exact": true,
+        "bar_span_dmax_minus_dmin_is_bar_even": true,
+        "bar_shift_dmax_plus_dmin_is_bar_odd": true,
+        "two_dmax_and_two_dmin_reconstructed": true,
+        "bar_odd_linear_functional_forces_b_eq_a": true,
+        "bar_odd_eigenspace_Z_rank": 1,
+        "required_flavour_cartan_Z_rank_udsc": 3,
+        "sample_laurent_polynomials": [
+          {
+            "poly": "q^3 + q",
+            "deg_pair": [
+              3,
+              1
+            ],
+            "bar_deg_pair": [
+              -1,
+              -3
+            ],
+            "bar_even_span": 2,
+            "bar_odd_shift": 4
+          },
+          {
+            "poly": "q^2 + 1 + q^-2",
+            "deg_pair": [
+              2,
+              -2
+            ],
+            "bar_deg_pair": [
+              2,
+              -2
+            ],
+            "bar_even_span": 4,
+            "bar_odd_shift": 0
+          },
+          {
+            "poly": "q - q^-3",
+            "deg_pair": [
+              1,
+              -3
+            ],
+            "bar_deg_pair": [
+              3,
+              -1
+            ],
+            "bar_even_span": 4,
+            "bar_odd_shift": -2
+          }
+        ]
+      },
+      "cleared_six_Q_gell_mann_nishijima_udsc": {
+        "u": 4,
+        "d": -2,
+        "s": -2,
+        "c": 4
+      },
+      "premise_isolation": {
+        "premise_carrier": "BarGradeFlavourCartanPremise",
+        "conclusion": "Single-variable Laurent bar-degree supplies rank-1 bar-odd shift d_max + d_min; separating rank->=2 charge-conjugation-odd Cartan weights (2*I_3, S, C) requires an independent auxiliary strand/topological grading.",
+        "selected": "none"
+      },
+      "all_exact": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

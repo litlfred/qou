@@ -2,13 +2,14 @@
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composite_beta_error_split"))
+import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path; qou-pa02)
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
 import tetrahedral_3d_simplicial_binding as TB
 from q_parameter import q_at
 from codata_constants import M_E_MEV
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped, _mpf_strict_json_default
 import composite_beta_error_split_probe as P
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
@@ -79,6 +80,6 @@ for name, (su, sl) in CAND.items():
         errs.append(abs(mpf(rows[k]["B_pred_MeV"]) + de - bame[k]) / bame[k])
     pe[name] = mp.nstr(sum(errs) / len(errs), 6)
 for name in out["candidates"]: out["candidates"][name]["parent_binding_mean_rel_err"] = pe[name]
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(HERE, "beta-symmetry-level-neutral-akin11p6732.witness.json"),
-    dict(description="Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.", allPassed=True, checks=dict(n=len(trans) == 1009), data=out))
+    q0_stamped(dict(description="Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.", allPassed=True, checks=dict(n=len(trans) == 1009), data=out), "proton"))

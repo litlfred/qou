@@ -124,11 +124,13 @@ sys.path.insert(0, str(ROOT / "tools" / "pyhecke" / "python"))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 import scipy.sparse as sps  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV as _ME  # noqa: E402
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from pyhecke.atom import D_PN  # noqa: E402
@@ -140,7 +142,7 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
+set_compute_dps()
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 HF = float(_H)
@@ -149,8 +151,7 @@ _MEM = _ME if isinstance(_ME, mp.mpf) else mp.mpf(str(_ME))
 ALPHA = float(_qbeta_e0.order_zero_scaled(_MEM, _Q))
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
-ISO = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-       ("5He", 2, 3), ("5Li", 3, 2), ("6He", 2, 4), ("6Li", 3, 3)]
+ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "5He", "5Li", "6He", "6Li")]
 REF_4HE_DENSE = 2.4479530          # from the dense n=12 engine, pnpn
 
 
@@ -172,6 +173,7 @@ def weights(n):
 
 
 _CACHE: dict = {}
+_PAR_OPS: dict = {}
 
 
 def blocks(n):
@@ -183,22 +185,101 @@ def blocks(n):
     return _CACHE[n]
 
 
-def trM(n, word, chunk=512):
+def _compile_ops_T(S, word):
+    """Build transposed CSR ops with exact sparse fusion of consecutive intra-nucleon {3k,3k+1} runs."""
+    d = S[0].shape[0]
+    eye = sps.identity(d, format="csr")
+    op_cache: dict = {}
+
+    def get_op(c, dd, g):
+        key = (c, dd, g)
+        op = op_cache.get(key)
+        if op is None:
+            op = (c * S[g] + dd * eye).tocsr()
+            op_cache[key] = op
+        return op
+
+    fused = []
+    i = 0
+    m = len(word)
+    while i < m:
+        c, dd, g = word[i]
+        # Fuse consecutive letters lying inside a single nucleon's {3k, 3k+1} generators
+        if g % 3 in (0, 1):
+            nuc = g // 3
+            j = i + 1
+            while j < m and word[j][2] // 3 == nuc and word[j][2] % 3 in (0, 1):
+                j += 1
+            if j - i >= 2:
+                run_key = tuple(word[i:j])
+                prod = op_cache.get(run_key)
+                if prod is None:
+                    prod = get_op(*word[i])
+                    for k in range(i + 1, j):
+                        prod = (prod @ get_op(*word[k])).tocsr()
+                    op_cache[run_key] = prod
+                fused.append(prod.T.tocsr())
+                i = j
+                continue
+        fused.append(get_op(c, dd, g).T.tocsr())
+        i += 1
+    return fused
+
+
+def _eval_trM_chunk(task):
+    bi, s, e = task
+    wt, d, ops_T = _PAR_OPS[bi]
+    X = np.zeros((d, e - s))
+    X[np.arange(s, e), np.arange(e - s)] = 1.0
+    for opT in ops_T:
+        X = opT @ X
+    return wt * float(np.trace(X[s:e, :]))
+
+
+def trM(n, word, chunk=128):
     """Markov trace, row-chunked so the accumulator never goes dense-square."""
+    blks = blocks(n)
+    max_d = max(S[0].shape[0] for _, S in blks)
+    if max_d < 1024:
+        tot = 0.0
+        for wt, S in blks:
+            d = S[0].shape[0]
+            ops_T = _compile_ops_T(S, word)
+            acc = 0.0
+            for s in range(0, d, chunk):
+                e = min(s + chunk, d)
+                X = np.zeros((d, e - s))
+                X[np.arange(s, e), np.arange(e - s)] = 1.0
+                for opT in ops_T:
+                    X = opT @ X
+                acc += float(np.trace(X[s:e, :]))
+            tot += wt * acc
+        return tot
+
+    import multiprocessing as mpr
+    import os
+    from concurrent.futures import ProcessPoolExecutor
+
+    _PAR_OPS.clear()
+    tasks = []
     tot = 0.0
-    for wt, S in blocks(n):
+    for bi, (wt, S) in enumerate(blks):
         d = S[0].shape[0]
-        ops = [(c * S[g] + dd * sps.identity(d, format="csr")).tocsr()
-               for c, dd, g in word]
-        acc = 0.0
-        for s in range(0, d, chunk):
-            e = min(s + chunk, d)
-            X = np.zeros((e - s, d))
-            X[np.arange(e - s), np.arange(s, e)] = 1.0
-            for op in ops:
-                X = X @ op
-            acc += float(np.trace(X[:, s:e]))
-        tot += wt * acc
+        ops_T = _compile_ops_T(S, word)
+        if d < 256:
+            X = np.eye(d)
+            for opT in ops_T:
+                X = opT @ X
+            tot += wt * float(np.trace(X))
+        else:
+            _PAR_OPS[bi] = (wt, d, ops_T)
+            for s in range(0, d, chunk):
+                tasks.append((bi, s, min(s + chunk, d)))
+    nproc = min(4, os.cpu_count() or 1)
+    with ProcessPoolExecutor(max_workers=nproc, mp_context=mpr.get_context("fork")) as ex:
+        for val in ex.map(_eval_trM_chunk, tasks, chunksize=2):
+            tot += val
+    _PAR_OPS.clear()
     return tot
 
 
@@ -259,8 +340,23 @@ def chain_word(order, with_bonds=True):
     return w
 
 
+_SINGLE_NUC_TR: dict[str, float] = {}
+
+
+def _unbonded_trM(order):
+    """Exact Markov trace of disjoint single-nucleon blocks: tr_M(A ⊗ B) = tr_M(A) tr_M(B)."""
+    if "p" not in _SINGLE_NUC_TR:
+        _SINGLE_NUC_TR["p"] = trM(3, nucleon_word(B_P, 0, 1))
+        _SINGLE_NUC_TR["n"] = trM(3, nucleon_word(B_N, 0, 1))
+    val = 1.0
+    for ch in order:
+        val *= _SINGLE_NUC_TR[ch]
+    return val
+
+
 def L_of(n, wf, order):
-    return float(np.log(trM(n, wf(order, False)) / trM(n, wf(order, True))))
+    num = _unbonded_trM(order) if wf in (atom_word, chain_word) and n == 3 * len(order) else trM(n, wf(order, False))
+    return float(np.log(num / trM(n, wf(order, True))))
 
 
 def ame():

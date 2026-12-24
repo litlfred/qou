@@ -11,7 +11,7 @@ Two trace conventions are computed side by side (both from the SAME Hoefsmit
 characters chi_lambda and canonical Wenzl weights y_lambda):
 
   * SIGNED  tr_M(w) = sum_lambda y_lambda * chi_lambda(w)   -- the genuine CYCLIC
-                                              Markov trace (convention C / Wenzl).
+                                              Markov trace (convention D, y_lambda_at).
   * ABS     g(w)    = sum_lambda y_lambda * |chi_lambda(w)| -- the NON-cyclic
                                               perblock functional (#4364/#4378).
 
@@ -34,6 +34,13 @@ target; the 1.585x check is reported honestly with no tuning.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _sys
 from pathlib import Path as _Path
 _COMP = _Path(__file__).resolve().parent.parent
@@ -289,13 +296,13 @@ def main():
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/milnor_exact_coefficient_probe.py",
+        "scriptFile": "computations/deltalambda/milnor_exact_coefficient_probe.py",
         "computation": "milnor-exact-coefficient",
         "description": (
             "Route C of #4480: A=3..6 iterated-commutator Brunnian trace-deficit "
             "leading ORDER + leading COEFFICIENT mubar_A, in two trace conventions "
             "from the same Hoefsmit chi_lambda and canonical Wenzl y_lambda: SIGNED "
-            "tr_M=sum y_lambda chi_lambda (genuine cyclic Markov trace / conv C) and "
+            "tr_M=sum y_lambda chi_lambda (genuine cyclic Markov trace / conv D) and "
             "ABS g=sum y_lambda|chi_lambda| (non-cyclic perblock, #4364/#4378). "
             "Deficit D_A=1-trace(w_A)/trace(unlink), h=q-q^-1; w_A = left-normed band "
             "commutator, Brunnian-verified by strand-forgetting d_k->identity. Leading "
@@ -305,7 +312,7 @@ def main():
             "topological Brunnian constraint, mubar_A extracted not fit, nothing wired."),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {"free_parameters": 0, "dps": DPS,
-                       "convention_note": "SIGNED = cyclic Markov (conv C); ABS = "
+                       "convention_note": "SIGNED = cyclic Markov (conv D); ABS = "
                                           "non-cyclic perblock (#4364/#4378)."},
         "results": {"per_A": results, "bridge_1585": bridge,
                     "mubar_signed": {str(A): mp.nstr(mubar_signed[A], 16) for A in (3, 4, 5, 6)},
@@ -327,7 +334,7 @@ def main():
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     _log(f"witness -> {out}")
     return 0
 

@@ -39,6 +39,7 @@ from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
@@ -49,9 +50,12 @@ def main() -> int:
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
     cal2_target = M_MU_OVER_M_E
     cal_tau_e   = mp.mpf("3477.23")
-    hbar_q_sq = Vol_4_1 / cal2_target
-    hbar_q = mp.sqrt(hbar_q_sq)
-    q0 = mp.mpf(1) / (mp.mpf(1) - hbar_q)
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin. It was solved inline from
+    # m_mu/m_e = Vol(4_1)/hbar_q^2, the CAL-2 muon layer (bean qou-1c4y).
+    q0 = q_at(mp.mp.dps)
+    hbar_q = 1 - 1 / q0
+    hbar_q_sq = hbar_q ** 2
     qi = 1 / q0
     h = q0 - qi
     # Convention D (canonical, 2026-08-15 owner ruling): z = q^3/(q^2+1) = q^2/[2]_q.
@@ -204,12 +208,33 @@ def main() -> int:
     import os as _os, sys as _sys  # noqa: E402
     _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    _wpath = WitnessBuilder.wrap_legacy(
+    _wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "t6-lepton-h3-3channel-convention", witness,
         script_path=__file__, engine="mpmath", start_time=_T0,
-    ).save()
+    ))
     print(f"\nwitness -> {_wpath}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

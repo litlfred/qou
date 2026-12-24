@@ -71,28 +71,28 @@
       "triage": "tau-side-label"
     },
     {
-      "file": "content/quantum-observable-universe/observations/local-substrate-q-proof.md",
+      "file": "content/quantum-observable-universe/information-theory/local-substrate-q-proof.md",
       "line": 19,
       "pattern": "SnapPy",
       "text": "The numerical values are independently verified by the SnapPy witness",
       "triage": "verification-witness"
     },
     {
-      "file": "content/quantum-observable-universe/observations/local-substrate-q-proof.md",
+      "file": "content/quantum-observable-universe/information-theory/local-substrate-q-proof.md",
       "line": 26,
       "pattern": "SnapPy",
       "text": "$2.2 \\times 10^{-8}$ on $m_\\mu / m_e$ and the τ-image SnapPy",
       "triage": "tau-side-label"
     },
     {
-      "file": "content/quantum-observable-universe/observations/three-calibration-discipline.md",
+      "file": "content/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md",
       "line": 133,
       "pattern": "Mostow rigidity",
       "text": "inputs (Vol(K), hyperbolic, Mostow, …) — the",
       "triage": "tau-side-label"
     },
     {
-      "file": "content/quantum-observable-universe/observations/three-calibration-discipline.md",
+      "file": "content/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md",
       "line": 133,
       "pattern": "Vol(K) hyperbolic volume",
       "text": "inputs (Vol(K), hyperbolic, Mostow, …) — the",

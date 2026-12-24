@@ -72,6 +72,7 @@ from pathlib import Path as _Path
 
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import json  # noqa: E402
 
@@ -80,7 +81,7 @@ import mpmath as mp  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 
 def constants():
@@ -134,6 +135,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0, h, alpha, z, delta, d, e, L, L_nowr = constants()
     raw = ame()
 
@@ -233,8 +239,7 @@ def main() -> int:
     # ---- 4. where the error actually is ------------------------------------
     print("4. WHERE THE ERROR ACTUALLY IS — the strong channel, and it scales")
     print("-" * 78)
-    ISO = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
-           ("6Li", 3, 3), ("7Li", 3, 4)]
+    ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li")]
     print(f"{'iso':>5} {'A':>3} {'bonds':>6} {'B_AME':>10} {'B_sym':>10} "
           f"{'deficit':>10} {'deficit/bond':>13} {'B_AME/B_sym':>12}")
     rows = []
@@ -269,7 +274,9 @@ def main() -> int:
     print("A CONFLATION HAZARD — flagged so nobody 'notices' it later")
     print("-" * 78)
     qbeta_model = mp.mpf("0.7836")      # np-discrepancy-resolution.md
-    qbeta_codata = mp.mpf("0.7823334093099085")
+    # Registry Q_beta (CODATA 2022, cal-3-q-beta witness); was a typed
+    # CODATA-2018-era 0.7823334093099085 (bean qou-q5pf).
+    from codata_constants import Q_BETA_MEV as qbeta_codata
     print(f"  Q_beta (model, np-discrepancy-resolution)  = {fmt(qbeta_model, 6)} MeV")
     print(f"  Q_beta (CODATA)                            = "
           f"{fmt(qbeta_codata, 8)} MeV")

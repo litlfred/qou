@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-detection",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:knot-eigenbasis-detection",
+  "kind": "proposition",
+  "title": "Every tensor-tower summand is detected by a knotted braid closure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-knot-eigenbasis-detection"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "schur-weyl",
+    "tensor-tower",
+    "knot-detection"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.KnottedClosureDetection.knot_eigenbasis_detection",
+  "text": "knot-eigenbasis-detection.md",
+  "provenance": "authored"
+}

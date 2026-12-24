@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "The witnesses `csFaithfulOfGeometric` and `csFaithful_4_1/5_2/B3` were moved to the Recycle Bin (fsh-guts retired-lean/2026-12-22-stale-carriers): they used the split $\\Phi_n = (\\mathrm{vol}/2)(1/2)^n$, which is not built from Chern--Simons integrals, so the conjecture looked filled with no content. `CSEvaluationFaithful` has no instance; a real instance needs $\\Phi_n(K)$ defined from the Chern--Simons form (bean qou-s4xp). Owner card 2026-12-22, \"All three\"." },
     {
       kind: "status",
       date: "2026-12-07",
@@ -25,7 +26,7 @@ export default conjecture({
         "makes it a faithfulness claim rather than a tautology about " +
         "obstruction classes.\n\n" +
         "The real side is inherited, not introduced here: it arrives through " +
-        "`VolumeTowerDecomposition` (`prop:volume-tower-decomposition`), whose " +
+        "`VolumeTowerDecomposition` (`conj:volume-tower-decomposition`), whose " +
         "`levelContribution : ℕ → ℝ` is constrained by `Summable` and " +
         "`HasSum` against a positive real `totalVolume`. The shared file " +
         "`QOU/Archimedean/HyperbolicVolumeTranscendence.lean` supplies those " +
@@ -51,7 +52,7 @@ export default conjecture({
     "brane-tower",
   ],
   uses: [
-    "prop:volume-tower-decomposition",
+    "conj:volume-tower-decomposition",
     "prop:yekutieli-lifting",
   ],
   lean: { ref: "qou:QOU.Archimedean.CSEvaluationFaithful",

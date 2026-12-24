@@ -76,6 +76,7 @@ from nh_basis_shift import (  # noqa: E402
 )
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -258,13 +259,13 @@ def main() -> None:
             f"max∈A={maximizer_in_active}  gap={result.duality_gap:.3e}"
         )
 
-    builder.add_data("compounds", rows)
+    builder.add_data("compounds", f64_repr_strings(rows))
     builder.add_data("q0", str(q0))
     # Required-by-CLAUDE-§LP/SDP-duals top-level summary fields
     builder.add_data("lp_dual_emitted", True)
     builder.add_data(
         "lp_dual_summary",
-        [
+        f64_repr_strings([
             {
                 "label": r["label"],
                 "y0_star": r["lp_y0_star"],
@@ -277,7 +278,7 @@ def main() -> None:
                 **r.get("lp_provenance", {}),
             }
             for r in rows
-        ],
+        ]),
     )
 
     # Assertions

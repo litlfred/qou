@@ -18,11 +18,12 @@ open Real
 `QCalculus.HabiroTailFactor` over any commutative ring with `q : Rˣ`; at a
 real `q ≠ 0` they instantiate with `R := ℝ`, `q := Units.mk0 q hq`. -/
 
-/-! ## Classical dilogarithm functional equations (cited scaffold) -/
+/-! ## Classical dilogarithm functional equations -/
 
 /-- The three standard real-dilogarithm functional equations, packaged as a
-    conditional class (each field is a *cited* identity — Lewin; Zagier,
-    *The dilogarithm function* Ch. I §2; recalled in [hakimoglu-brown2025] §1.1).  `Li2` is the real dilogarithm on `(-∞, 1]`;
+    class (Lewin; Zagier, *The dilogarithm function* Ch. I §2; recalled in
+    [hakimoglu-brown2025] §1.1). They are proved, not assumed: the instance is
+    `classicalDilog` in `ClassicalDilogInstance.lean`.  `Li2` is the real dilogarithm on `(-∞, 1]`;
     each field is stated only on the domain where the classical identity holds
     (every argument in `(-∞, 1]` and every logarithm taken of a positive number),
     and is used only at the golden point `x = φ⁻¹ ∈ (0, 1)`. -/

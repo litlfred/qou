@@ -1,0 +1,203 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T13:15:54.669747+00:00",
+  "commitSha": "9c4454d8654862b406ec432471d175b5e63edb2a",
+  "assertions": [
+    {
+      "name": "symbolic_stage_t2_quantum_pressure_to_gap_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.quantum_pressure_determines_skein_and_mass_gap"
+    },
+    {
+      "name": "local_patch_q0_quantum_pressure_identities_residual_below_1e_88",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.classical_perturbation_cubic_collapse"
+    },
+    {
+      "name": "n1_zero_gap_vs_n_ge_2_temperley_lieb_pressure_excess_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.two_strand_temperley_lieb_projector_gap_from_pressure"
+    },
+    {
+      "name": "classical_q1_vanishing_and_varying_patch_q_x_strict_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.local_patch_quantum_pressure_and_gap_monotone"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 16,
+  "computation": "two-strand-quantum-pressure-mass-gap",
+  "scriptFile": "two_strand_quantum_pressure_mass_gap_probe.py",
+  "scriptHash": "7a8f1d86d69a",
+  "scriptCommitSha": "9c4454d8654862b406ec432471d175b5e63edb2a",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/gauge_groups/two_strand_quantum_pressure_mass_gap_probe.py"
+    ],
+    "reproduce": "python3 -u computations/gauge_groups/two_strand_quantum_pressure_mass_gap_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe proving that QOU's crossing-energy mass gap and n >= 2 Temperley-Lieb spectral excess follow directly from discrete Madelung quantum pressure P_press(q(x)) = (q(x) + q(x)^-1) - 2 across locally varying substrate patches q(x) > 1 (evaluated at our local ambient patch benchmark q_0 and across horizon/cusp variations), while vanishing at the classical continuum q = 1 premise assumed by Clay Yang-Mills.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "substrate_field_and_anchor_scope": {
+      "q0Anchor": "proton",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across cosmic patches, gravitational cusps (q(x) > q_0), and horizon boundaries (q(x) -> 1+); q_0 is solely our local solar/galactic ambient patch benchmark, while q = 1 is the degenerate classical continuum case assumed by the Clay Yang-Mills problem.",
+      "work_dps": 95,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "symbolic_laurent_ring_verification": {
+      "identities_checked": 12,
+      "all_symbolic_residuals_zero": true,
+      "identity_names": [
+        "z_skein_n1_c0",
+        "z_skein_n2_c1",
+        "Q_bulk_eq_hbar_mul_hbar_bar",
+        "q_mul_P_press_eq_qm1_sq",
+        "P_press_eq_q_mul_hbar_sq",
+        "hq_sq_eq_P_mul_Pp4",
+        "two_Delta_eq_q_hq_P",
+        "two_Delta_sq_eq_q2_P3_Pp4",
+        "two_Delta_eq_q2_hq_hbar_sq",
+        "pert_cubic_hq_cleared",
+        "pert_cubic_two_Delta_cleared",
+        "monotone_P_diff_factor"
+      ]
+    },
+    "local_ambient_patch_q0_benchmark_85dps": {
+      "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv_local_patch": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "hbar_q0_eq_1_minus_q0_inv": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "hbar_bar_q0_eq_1_minus_q0": "-0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "Q_bulk_q0_eq_2_minus_d": "-0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "P_press_q0_eq_d_minus_2": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "h_q0_eq_q0_minus_q0_inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "E_cross_q0_eq_half_h_q0": "0.1045301493978196577154231065648374719298787476315122776908480272294879494591249511834",
+      "two_Delta_q0_eq_q0_hq0_P0": "0.002528644662115833266292120356994694996993048328214092948215436046438420489211630049085",
+      "Delta_q0_eq_half_hq0_qm1_sq": "0.001264322331057916633146060178497347498496524164107046474107718023219210244605815024543",
+      "Delta_q0_over_hbar_q0_sq_eq_half_q0_sq_hq0": "0.1287866271000021901875274671492960604182991994495945702665466169610152903162739121751",
+      "max_95dps_algebraic_identity_residual": "3.569778220452801224456335178067240884560205295830564778707081033568542248463924732734e-96"
+    },
+    "strand_interaction_threshold_n1_vs_n_ge_2": {
+      "n1_single_strand": {
+        "braid_generators": 0,
+        "hecke_dim": 1,
+        "tl_catalan_dim": 1,
+        "z_skein_c0": "0",
+        "commutator_gap": "0"
+      },
+      "n2_two_strands_at_local_patch_q0": {
+        "braid_generators": 1,
+        "hecke_dim": 2,
+        "tl_catalan_dim": 2,
+        "z_skein_c1_eq_hq_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "hecke_sym_eigenvalue_plus_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "hecke_antisym_eigenvalue_minus_q0_inv_85dps": "-0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+        "hecke_spectral_separation_2_plus_P_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "tl_e1_nonzero_eigenvalue_2_plus_P_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "tl_e1_excess_above_classical_2_eq_P_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755"
+      },
+      "n3_three_strands_hook_representation_at_local_patch_q0": {
+        "braid_generators": 2,
+        "hecke_dim": 6,
+        "tl_catalan_dim": 5,
+        "e1_plus_e2_eigenvalue_low_1_plus_P_85dps": "1.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "e1_plus_e2_eigenvalue_high_3_plus_P_85dps": "3.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "uniform_shift_above_classical_q1_spectrum_eq_P_residual_85dps": "0.0"
+      },
+      "all_exact": true
+    },
+    "varying_local_patch_monotonicity_profile": {
+      "strict_ordering_verified": true,
+      "patches": {
+        "classical_clay_q_eq_1": {
+          "q": "1",
+          "P_press": "0",
+          "h_q": "0",
+          "Delta_q": "0",
+          "Delta_over_hbar_sq_limit": "0",
+          "tl_e1_nonzero_eigenvalue": "2"
+        },
+        "near_horizon_patch_41_over_40": {
+          "q_85dps": "1.025000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "P_press_85dps": "0.0006097560975609756097560975609756097560975609756097560975609756097560975609756097560976",
+          "h_q_85dps": "0.04939024390243902439024390243902439024390243902439024390243902439024390243902439024390",
+          "Delta_q_85dps": "0.00001543445121951219512195121951219512195121951219512195121951219512195121951219512195122",
+          "Delta_over_hbar_sq_85dps": "0.02594531250000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "tl_e1_nonzero_eigenvalue_85dps": "2.000609756097560975609756097560975609756097560975609756097560975609756097560975609756"
+        },
+        "underdense_patch_41_over_37": {
+          "q_85dps": "1.108108108108108108108108108108108108108108108108108108108108108108108108108108108108",
+          "P_press_85dps": "0.01054713249835201054713249835201054713249835201054713249835201054713249835201054713250",
+          "h_q_85dps": "0.2056690837178642056690837178642056690837178642056690837178642056690837178642056690837",
+          "Delta_q_85dps": "0.001201864623625210843939130564582648175799666116614574630929812743135624355671033858780",
+          "Delta_over_hbar_sq_85dps": "0.1262709020196237142913549049414644739699524213768187471620634513256865338676879947881",
+          "tl_e1_nonzero_eigenvalue_85dps": "2.010547132498352010547132498352010547132498352010547132498352010547132498352010547132"
+        },
+        "local_solar_galactic_patch_q0": {
+          "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "P_press_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+          "h_q_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "Delta_q_85dps": "0.001264322331057916633146060178497347498496524164107046474107718023219210244605815024543",
+          "Delta_over_hbar_sq_85dps": "0.1287866271000021901875274671492960604182991994495945702665466169610152903162739121751",
+          "tl_e1_nonzero_eigenvalue_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908"
+        },
+        "mild_gravitational_cusp_111_over_100": {
+          "q_85dps": "1.110000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "P_press_85dps": "0.01090090090090090090090090090090090090090090090090090090090090090090090090090090090090",
+          "h_q_85dps": "0.2090990990990990990990990990990990990990990990990990990990990990990990990990990990991",
+          "Delta_q_85dps": "0.001265049549549549549549549549549549549549549549549549549549549549549549549549549549550",
+          "Delta_over_hbar_sq_85dps": "0.1288155000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "tl_e1_nonzero_eigenvalue_85dps": "2.010900900900900900900900900900900900900900900900900900900900900900900900900900900901"
+        },
+        "steep_gravitational_cusp_5_over_4": {
+          "q_85dps": "1.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "P_press_85dps": "0.05000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "h_q_85dps": "0.4500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_q_85dps": "0.01406250000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_over_hbar_sq_85dps": "0.3515625000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "tl_e1_nonzero_eigenvalue_85dps": "2.050000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

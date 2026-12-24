@@ -1,0 +1,16 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lusztig1989-affine-hecke-graded",
+  "type": "article-journal",
+  "title": "Affine Hecke algebras and their graded version",
+  "author": [
+    { "family": "Lusztig", "given": "George" }
+  ],
+  "container-title": "Journal of the American Mathematical Society",
+  "volume": "2",
+  "issue": "3",
+  "page": "599-635",
+  "issued": { "date-parts": [[1989]] },
+  "DOI": "10.1090/S0894-0347-1989-0991016-9",
+  "note": "Demazure–Lusztig operators on the polynomial ring. DOI checked against the title (2026-12-18, web search). Citation only."
+}

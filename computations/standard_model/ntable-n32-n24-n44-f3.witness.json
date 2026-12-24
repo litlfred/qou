@@ -1,0 +1,202 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T11:59:26.344459+00:00",
+  "commitSha": "93823dad861badec68bb7070408c79eedacb9afc",
+  "assertions": [
+    {
+      "name": "n32_kauffman_negative_kink_ptr_eq_theta_inv",
+      "computed": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NegativeKinkAndNTableDerivations.kauffman_ptr_negative_kink & ptr_positive_kink_mul_negative_kink_eq_one"
+    },
+    {
+      "name": "n32_hecke_convention_d_kink_inversion_and_writhe_parity",
+      "computed": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NegativeKinkAndNTableDerivations.hecke_tower_positive_and_negative_kink_cleared"
+    },
+    {
+      "name": "n32_chiral_links_non_invariant_at_fixed_real_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NegativeKinkAndNTableDerivations.hopf_writhe_normalised_mirror_gap & AntiparticleCPImageMass"
+    },
+    {
+      "name": "n24_cleared_bulk_quantum_pressure_eq_neg_sq",
+      "computed": "1.653216962750682534276909324268845163751242616511695983581558019644447844575506126225e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NegativeKinkAndNTableDerivations.clearedBulkQuantumPressure_eq_neg_sq"
+    },
+    {
+      "name": "n24_kms_passivity_selects_positive_lambda_uniquely",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NegativeKinkAndNTableDerivations.n24_sign_iff_kms_ground_state_passivity"
+    },
+    {
+      "name": "n44_polynomial_certificates_quarter_lt_zD_lt_one",
+      "computed": "1.198509146801202771751897449947821201898245974731310928982311796188258118828543910269e-94",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NegativeKinkAndNTableDerivations.n44_bulk_markov_share_bounds"
+    },
+    {
+      "name": "n44_zD_strict_ordering_and_antitone_convex_envelope",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NegativeKinkAndNTableDerivations.n44_convex_interpolant_envelope_and_antitone"
+    },
+    {
+      "name": "f3_commring_identities_qTwo_sq_sub_h_sq_eq_four",
+      "computed": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NegativeKinkAndNTableDerivations.qTwo_sq_sub_hSkein_sq_eq_four & two_hop_hecke_factor_four_leading"
+    },
+    {
+      "name": "f3_all_three_zero_fit_arms_within_two_sigma_of_nufit60",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NuFIT 6.0 normal-ordering comparison boundary (selected = none)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 9,
+  "computation": "ntable-n32-n24-n44-f3",
+  "scriptFile": "ntable_n32_n24_n44_f3_probe.py",
+  "scriptHash": "abb0cd551d6d",
+  "scriptCommitSha": "93823dad861badec68bb7070408c79eedacb9afc",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_n32_n24_n44_f3_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_n32_n24_n44_f3_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of four ring-first Named-Choice and Free-Factor reductions (NegativeKinkAndNTableDerivations.lean): (1) N32 Kauffman and Convention-D Hecke negative-kink twist inversion ptr(beta^-1) = theta^-1 and writhe-normalised single-kink parity vs chiral multi-crossing CP link ratios; (2) N24 equivalence between attractive slot sign lambda > 0 and Pusz-Woronowicz KMS ground-state vacuum passivity aligned with negative bulk quantum pressure Q_bulk(q_0) = -(q_0 - 1)^2 / q_0 < 0; (3) N44 K_4 3-port unit saturation vs bulk FCC D_3 Markov edge share 1/4 < z_D(q_0) < 1 and convex crossover envelope; (4) F3 exact ring identity [2]_q^2 - h^2 = 4 and two-hop factor-4 origin ([2]_q h)^2 = 4 h^2 + h^4 against NuFIT 6.0 solar/atmospheric squared splitting ratio.",
+  "auditOnly": "docs/audits/2026-12-16-ntable-n32-n24-n44-f3-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "output_dps": 85,
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "n32_negative_kink_and_cp_obstruction": {
+      "kauffman_loop_delta": "-2.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "kauffman_ptr_positive_kink_theta": "-1.367551836951385187966724029909361000711097520772767876605907474103829544207030845487",
+      "kauffman_ptr_negative_kink_theta_inv": "-0.7312337075494336740413527810951064267639898093294822240650599657501525989913197787836",
+      "kauffman_theta_mul_theta_inv": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "kauffman_inverse_and_kink_max_residual": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "hecke_ptr_positive_kink_q_sq": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+      "hecke_ptr_negative_kink_q_inv_sq": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540300",
+      "hecke_normalised_tau_positive_kink_zD": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "hecke_normalised_tau_negative_kink_zD_bar": "0.4036277383508259361649836508162243041665508962820402043425906306452152493665376854814",
+      "hecke_kink_ratio_q_fourth": "1.517953249818345937547110182776273639620780509513155213120616413535041751830422362997",
+      "writhe_normalised_single_kink_pos": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "writhe_normalised_single_kink_neg": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hopf_writhe_normalised_mirror_gap_at_q0": "1.300447311660569032485978462245155564131060407647982728939733948094067426803964051836",
+      "electron_3strand_cp_mass_ratio_q6": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632",
+      "muon_3strand_cp_mass_ratio": "3.543292799407465188697072117055476391344445124011892866760891839860172225412282610452",
+      "scope_conclusion": "Discharges the owner-tapped N32 negative-kink lemma ptr(beta^-1) = theta^-1 (theta * theta^-1 = 1) and writhe-normalised Type-I single-kink mirror parity over any CommRing R; confirms chiral multi-crossing links (Hopf sigma_0^2, electron q^6, muon non-monomial ratio) remain non-bar-invariant at fixed real q_0 > 1, so N32's q -> q^-1 antiparticle readout remains load-bearing beyond kinks."
+    },
+    "n24_kms_ground_state_passivity_and_quantum_pressure": {
+      "bulk_quantum_pressure_Q_bulk": "-0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "cleared_bulk_quantum_pressure_q0_Q_bulk": "-0.01209528866400231608646632231409842510068317916984232933765844580368610238182700605967",
+      "cleared_identity_residual": "1.653216962750682534276909324268845163751242616511695983581558019644447844575506126225e-96",
+      "slot_weights_k1_k2_k3": [
+        "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+        "0.5054042265039308031875587032404722756603511977498093626520563142046495939809624130633"
+      ],
+      "defect_tower_sum_at_rational_fugacities": "-0.05883288593231274451411172494108163761064043692123708491335811309725241192911872886336",
+      "vacuum_excitation_energy_lambda_plus1": "0.05883288593231274451411172494108163761064043692123708491335811309725241192911872886336",
+      "vacuum_excitation_energy_lambda_minus1": "-0.05883288593231274451411172494108163761064043692123708491335811309725241192911872886336",
+      "scope_conclusion": "Proves lambda > 0 iff every non-trivial defect word has strictly positive excitation energy Delta E_lambda(W) = -M_lambda(W) > 0 above the N18 unknot vacuum (Pusz-Woronowicz KMS ground-state passivity), matching the strictly negative cleared bulk quantum pressure q_0 * Q_bulk(q_0) = -(q_0 - 1)^2 < 0."
+    },
+    "n44_k4_to_bulk_markov_edge_share_crossover": {
+      "k4_isolated_alpha_edge_share": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fcc_12_neighbour_static_port_cap": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "bulk_convention_d_markov_share_zD": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "attenuation_below_k4_one_minus_zD": "0.3873119628535347484041701360541007519736916084549352402757133148958088517152124121518",
+      "lower_bound_4q3_sub_q2_add_1": "3.238154893638776820597091606101807817994708660174071704940342970248034147297330333616",
+      "upper_bound_125_mul_q2_add_1_sub_q3": "108.0625771519223429128850604532843980173229877680289906096724315079318106654702753558",
+      "convex_interpolant_profile_quarters": [
+        "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0.9031720092866163128989574659864748120065770978862661899310716712760477870711968969620",
+        "0.8063440185732326257979149319729496240131541957725323798621433425520955741423937939241",
+        "0.7095160278598489386968723979594244360197312936587985697932150138281433612135906908861",
+        "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482"
+      ],
+      "scope_conclusion": "Both endpoints are uniquely fixed without free choices: s_{K_4} = 1 from 3-port vertex saturation on K_4 (degree 3) and z_D(q_0) = q_0^3 / (q_0^2 + 1) in (1/4, 1) from Convention-D planar ribbon contraction; N44 reduces strictly to the finite-cell multiplicity weight map alpha_A in [0, 1] with alpha_4 = 0."
+    },
+    "f3_two_hop_factor_four_derivation": {
+      "qTwo_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "hSkein_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "qTwo_sq_sub_hSkein_sq": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "higher_order_dressing_qTwo_sq_over_4": "1.010926552133130497350504833919347077442053490178376527258987699213822570092234475591",
+      "higher_order_fractional_shift_h0_sq_over_4": "0.01092655213313049735050483391934707744205349017837652725898769921382257009223447559099",
+      "nufit60_dm21_over_dm31_ratio": "0.02980501392757660167130919220055710306406685236768802228412256267409470752089136490251",
+      "nufit60_dm21_over_dm31_ratio_unc": "0.0007960363352725435789426431350817251724518782368785955515363215157565581690727255384276",
+      "selected": "none",
+      "arms": {
+        "Arm_F3A_leading_4h0_sq": {
+          "formula": "4 h_0^2 = [2]_1^2 h_0^2 (leading O(h^2) term)",
+          "m_nu2_over_m_nu3_85dps": "0.1748248341300879576080773427095532390728558428540244361438031874211611214757516094558",
+          "dm21_over_dm31_sq_ratio_85dps": "0.03056372262861276720538519371135843826205597848992205781564541061367045784826732151421",
+          "rel_pct_vs_nufit60": "2.545574053009190904049388246520367626898096054972137904828994488856956705868863771979",
+          "pull_sigma_vs_nufit60": "0.9531081276288751742126273434567487075619106627322393929555383766483470322797859822683"
+        },
+        "Arm_F3B_full_two_hop_qTwo_mul_h0_sq": {
+          "formula": "([2]_{q_0} h_0)^2 = (q_0^2 - q_0^{-2})^2 = 4 h_0^2 + h_0^4",
+          "m_nu2_over_m_nu3_85dps": "0.1767350667943762555584139173165131414642343415096445647572810255845155250912683170504",
+          "dm21_over_dm31_sq_ratio_85dps": "0.03123528383481263654093193645951152396046640697440810419370066035663289974866217503751",
+          "rel_pct_vs_nufit60": "4.798756043904079609295001766024645811284486951518779491014365121787018782894587275368",
+          "pull_sigma_vs_nufit60": "1.796739475147632629908133844156059074449073180941613934934939180493503802123425724920"
+        },
+        "Arm_F3C_doublet_mean_normalised_16_P_coll": {
+          "formula": "4 (h_0 / ([2]_{q_0}/2))^2 = 16 h_0^2 / [2]_{q_0}^2 = 16 P_{q_0}^{coll}",
+          "m_nu2_over_m_nu3_85dps": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+          "dm21_over_dm31_sq_ratio_85dps": "0.02990660004432706715691995383287188603262293072397978826402562036247505147996123008614",
+          "rel_pct_vs_nufit60": "0.3408356627422159750865740747757671561834778496144297830392309357807801991222579525789",
+          "pull_sigma_vs_nufit60": "0.1276149244062896417744255294774710660825991714605828808663799945564838614826762079113"
+        }
+      },
+      "scope_conclusion": "Over any CommRing R with q * q^-1 = 1, [2]_q^2 - h^2 = 4 forces ([2]_q h)^2 = (q^2 - q^-2)^2 = 4 h^2 + h^4, identifying F3's factor 4 as [2]_1^2 = (dim V)^2 = 4 with zero free integer choices and an exact h_0^2 / 4 = 1.0927% higher-order dressing; all three parameter-free forms (Arm_F3A +0.95 sigma, Arm_F3B +1.80 sigma, Arm_F3C +0.13 sigma) span 0.02991 .. 0.03124 within +0.13 .. +1.80 sigma of NuFIT 6.0 0.02981(80) without selection."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

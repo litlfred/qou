@@ -1,15 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-21T02:48:25.954249+00:00",
-  "commitSha": "97f6f00912e0770b3cd6270637d80dccba1efd11",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 8880,
+  "computedAt": "2026-12-16T11:59:33.927892+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "durationMs": 6022,
   "computation": "qbeta-eta-square-fibre-probe",
   "scriptFile": "qbeta_eta_square_fibre_probe.py",
-  "scriptHash": "e6d1dafefd79",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "b8e385d4c21b",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

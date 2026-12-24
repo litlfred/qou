@@ -3,14 +3,15 @@ The level constant is the labelled one-parameter fit of part 7 and is not part o
 import sys, os, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composite_beta_error_split"))
+import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path; qou-pa02)
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped, _mpf_strict_json_default
 import composite_beta_error_split_probe as P
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
-r7 = json.loads(subprocess.check_output(["git", "show", "origin/claude/su4-casimir-asymmetry-cusp-2026-12-12:computations/probes/su4_casimir_cusp_replacement/su4-casimir-cusp-replacement.witness.json"], cwd=os.path.join(HERE, "..", "..", "..")))["data"]["per_nuclide_R7"]
+r7 = json.load(open(os.path.join(HERE, "..", "su4_casimir_cusp_replacement", "su4-casimir-cusp-replacement.witness.json")))["data"]["per_nuclide_R7"]
 dB = {(r["A"], r["Z"]): mpf(r["dB_R7_MeV"]) for r in r7["rows"]}
 trans = [(A, Z) for (A, Z) in rows if rows.get((A, Z + 1)) is not None and (A, Z) in meas and (A, Z) in bame and (A, Z + 1) in bame]
 assert len(trans) == 1009 and all((k in dB) and ((k[0], k[1] + 1) in dB) for k in trans)
@@ -48,5 +49,5 @@ sg = [mpf(r["R7_signed_per_nucleon"]) for r in tab]
 out["P52_R7_band_spread_MeV"] = mp.nstr(max(sg) - min(sg), 4); out["P52"] = (max(sg) - min(sg)) > mpf("0.3")
 out["P53"] = all(mpf(r["R7_+const_err"]) > mpf(r["committed_+const_err"]) for r in tab if r["band"] in ("151-220", ">220"))
 out["P54"] = mpf(dec["R7"]["beta_MeV_per_nucleon_x_A13"]) > 0
-print(json.dumps(out, indent=1))
-atomic_write_json(os.path.join(HERE, "beta-level-anatomy.witness.json"), dict(description="Diagnostic: A-band table of the part-12 columns and the level anatomy; nothing wired.", allPassed=bool(out["identity_holds"]), checks=dict(identity=bool(out["identity_holds"])), data=out))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+atomic_write_json(os.path.join(HERE, "beta-level-anatomy.witness.json"), q0_stamped(dict(description="Diagnostic: A-band table of the part-12 columns and the level anatomy; nothing wired.", allPassed=bool(out["identity_holds"]), checks=dict(identity=bool(out["identity_holds"])), data=out), "proton"))

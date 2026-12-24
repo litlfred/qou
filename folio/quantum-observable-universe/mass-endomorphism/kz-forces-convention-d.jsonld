@@ -12,7 +12,7 @@
   ],
   "label": "rem:kz-forces-convention-d",
   "kind": "remark",
-  "title": "Conditional: if the aether connection is Knizhnik--Zamolodchikov on $\\mathbb{C}^2$, the Markov trace is convention D",
+  "title": "Conditional: if the aether connection is Knizhnik--Zamolodchikov on $\\mathbb{C}^2$, the Markov parameter is $z = q^3/(q^2+1)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-kz-connection-sl2",
     "papers/quantum-observable-universe/blocks/rem-kz-connection-sl2-remark"
@@ -26,7 +26,7 @@
   ],
   "tags": [
     "kz-connection",
-    "convention-d",
+    "two-row-markov-trace",
     "markov-trace",
     "conditional",
     "monodromy"

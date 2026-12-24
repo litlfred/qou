@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goldman-tucker1956",
+  "type": "chapter",
+  "title": "Theory of Linear Programming",
+  "author": [
+    {
+      "family": "Goldman",
+      "given": "A. J."
+    },
+    {
+      "family": "Tucker",
+      "given": "A. W."
+    }
+  ],
+  "container-title": "Linear Inequalities and Related Systems",
+  "editor": [
+    {
+      "family": "Kuhn",
+      "given": "H. W."
+    },
+    {
+      "family": "Tucker",
+      "given": "A. W."
+    }
+  ],
+  "collection-title": "Annals of Mathematics Studies",
+  "collection-number": 38,
+  "publisher": "Princeton University Press",
+  "page": "53-97",
+  "issued": {
+    "date-parts": [
+      [
+        1956
+      ]
+    ]
+  }
+}

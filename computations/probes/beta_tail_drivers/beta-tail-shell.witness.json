@@ -1,0 +1,28 @@
+{
+  "description": "Diagnostic shell ablation on the beta small-Q tail; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "n_tail": 16,
+    "tail_median_abs_shell_step": "0.48995",
+    "tail_max_abs_shell_step": "2.0871",
+    "tail_rms_shell_on": "8.95412",
+    "tail_rms_shell_off": "9.16701",
+    "all_median_on": "1.89564",
+    "all_median_off": "1.91614",
+    "all_median_change": "0.010814",
+    "tail_rows_with_nonzero_shell_step": 16,
+    "P8_confirmed": true,
+    "P9_confirmed": true
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:18.651339+00:00",
+  "scriptFile": "beta_tail_shell_probe.py",
+  "scriptHash": "f8e5f42d293a",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
+}

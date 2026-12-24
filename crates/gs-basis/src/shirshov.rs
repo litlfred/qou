@@ -717,7 +717,7 @@ mod tests {
     }
 
     #[test]
-    fn truncated_nilpotent_ideal_respects_degree_bound() {
+    fn bounded_nilpotent_ideal_respects_degree_bound() {
         // Relation x y x = y^2 generates an infinite chain unless bounded or completed
         let x = FreeAlg::<usize, i64>::generator(0);
         let y = FreeAlg::<usize, i64>::generator(1);

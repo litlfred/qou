@@ -46,15 +46,15 @@ hbond_categorical_action.py (the h² H-bond rung); hbond_vdw_sdp.py (e₊ q-dim)
 from __future__ import annotations
 
 import sys
-from math import sqrt
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import _path_bridge  # noqa: F401
+from _precision import fmt  # noqa: E402
 from witness_base import WitnessBuilder
 from mpmath import mp  # noqa: E402
-mp.dps = 50
+_WORK_DPS = 70
 
 try:
     from q_parameter import q_at
@@ -77,21 +77,27 @@ except Exception as _exc:  # pragma: no cover - fail loudly, never substitute
         ) from _exc
 
 # Non-hydrogen-bonding liquids: L_vap IS the dispersion (vdW) cohesion.
-#   name : (E_cov_kJmol, L_vap_kJmol, Z_coordination)
+#   name : (E_cov_kJmol_str, L_vap_kJmol_str, Z_coordination)
 DISPERSION_LIQUIDS = {
-    "CH4": (439.0, 8.17, 12),   # methane, close-packed
-    "Ar":  (None,  6.53, 12),   # argon — atomic, no covalent E_cov (use ~bond)
-    "N2":  (945.0, 5.57, 12),   # dinitrogen (triple bond E_cov)
+    "CH4": ("439", "8.17", 12),   # methane, close-packed
+    "Ar":  (None,  "6.53", 12),   # argon — atomic, no covalent E_cov (use ~bond)
+    "N2":  ("945", "5.57", 12),   # dinitrogen (triple bond E_cov)
 }
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("hbond-vdw-energy-ladder", engine="python")
     q = Q0
-    h = q - 1.0 / q
+    h = q - mp.mpf(1) / q
     h2, h4 = h * h, h ** 4
-    hbar_q = (q - 1.0) / q
-    e_plus_qdim = (1.0 / (sqrt(q) + 1.0 / sqrt(q)) + 1.0 / q) / (q + 1.0 / q)
+    hbar_q = (q - 1) / q
+    sq = mp.sqrt(q)
+    e_plus_qdim = (mp.mpf(1) / (sq + mp.mpf(1) / sq) + mp.mpf(1) / q) / (q + mp.mpf(1) / q)
 
     print("=" * 74)
     print("Even-power h-ladder of interaction energies — where vdW sits")
@@ -106,14 +112,16 @@ def main() -> None:
     print(f"    {'liquid':6s}{'E_cov':>7s}{'L_vap':>7s}{'Z':>3s}"
           f"{'vdW/contact':>12s}{'/E_cov':>9s}{'ratio/h⁴':>9s}")
     rows = []
-    for name, (ecov, lvap, Z) in DISPERSION_LIQUIDS.items():
+    for name, (ecov_s, lvap_s, Z) in DISPERSION_LIQUIDS.items():
+        ecov = mp.mpf(ecov_s) if ecov_s is not None else None
+        lvap = mp.mpf(lvap_s)
         per_contact = lvap / Z
-        ratio = (per_contact / ecov) if ecov else None
-        r_over_h4 = (ratio / h4) if ratio else None
+        ratio = (per_contact / ecov) if ecov is not None else None
+        r_over_h4 = (ratio / h4) if ratio is not None else None
         rows.append((name, ecov, lvap, Z, per_contact, ratio, r_over_h4))
-        ecs = f"{float(ecov):7.0f}" if ecov else f"{'—':>7s}"
-        rs = f"{float(ratio):9.5f}" if ratio else f"{'—':>9s}"
-        rh = f"{float(r_over_h4):9.2f}" if r_over_h4 else f"{'—':>9s}"
+        ecs = f"{float(ecov):7.0f}" if ecov is not None else f"{'—':>7s}"
+        rs = f"{float(ratio):9.5f}" if ratio is not None else f"{'—':>9s}"
+        rh = f"{float(r_over_h4):9.2f}" if r_over_h4 is not None else f"{'—':>9s}"
         print(f"    {name:6s}{ecs}{float(lvap):7.2f}{Z:3d}{float(per_contact):12.3f}{rs}{rh}")
     print()
     # bare e₊ (categorical) vs molecular per-contact vdW (h⁴):
@@ -141,26 +149,26 @@ def main() -> None:
         "energy (coordination Z + 1/r⁶ archimedean separation) is OPEN, not fitted."
     )
     w.set_content_block("def:van-der-waals-hopf-channel")
-    w.add_parameter("q", q)
-    w.add_data("h", h)
-    w.add_data("h_squared_hbond_rung", h2)
-    w.add_data("h_fourth_vdw_rung", h4)
-    w.add_data("hbar_q", hbar_q)
-    w.add_data("e_plus_qdim", e_plus_qdim)
-    w.add_data("archimedean_suppression_h4_over_eplus", suppression)
+    w.add_parameter("q", fmt(q))
+    w.add_data("h", fmt(h))
+    w.add_data("h_squared_hbond_rung", fmt(h2))
+    w.add_data("h_fourth_vdw_rung", fmt(h4))
+    w.add_data("hbar_q", fmt(hbar_q))
+    w.add_data("e_plus_qdim", fmt(e_plus_qdim))
+    w.add_data("archimedean_suppression_h4_over_eplus", fmt(suppression))
     for name, ecov, lvap, Z, per_contact, ratio, r_over_h4 in rows:
-        w.add_data(f"{name}_vdw_per_contact_kJmol", per_contact)
-        if ratio:
-            w.add_data(f"{name}_per_contact_over_Ecov", ratio)
-            w.add_data(f"{name}_ratio_over_h4", r_over_h4)
+        w.add_data(f"{name}_vdw_per_contact_kJmol", fmt(per_contact))
+        if ratio is not None:
+            w.add_data(f"{name}_per_contact_over_Ecov", fmt(ratio))
+            w.add_data(f"{name}_ratio_over_h4", fmt(r_over_h4))
     w.add_assertion(
         "even-power ladder: H-bond rung is h² (the verified rung)",
-        computed=bool(abs(h2 - 0.0437) < 0.001), expected=True,
+        computed=bool(abs(h2 - mp.mpf("0.0437")) < mp.mpf("0.001")), expected=True,
         source="h² = (q₀−q₀⁻¹)² ; matches measured H-bond/covalent ~0.044",
     )
     w.add_assertion(
         "CH₄ per-contact vdW is the right order h⁴ (within 5×)",
-        computed=bool(0.2 < rows[0][6] < 5.0), expected=True,
+        computed=bool(mp.mpf("0.2") < rows[0][6] < mp.mpf("5.0")), expected=True,
         source="(L_vap/Z)/E_cov for CH₄ vs h⁴ — order-of-magnitude, not fit",
     )
     w.add_data(

@@ -13,7 +13,7 @@ import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
-# `Basic`, step 10 of 36: `norm_polylog_le_of_norm_lt`
+# `Basic`, step 11 of 37: `norm_polylog_le_of_norm_lt`
 
 Split from `QOU.Transcendental.MathlibExt.Polylog.Basic` so that each module carries one archimedean step
 (owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).

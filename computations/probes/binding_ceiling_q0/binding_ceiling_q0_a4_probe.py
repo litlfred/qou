@@ -17,6 +17,13 @@ throughout, no float arithmetic. Results stream to a .jsonl checkpoint so a stop
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import itertools
 import json
 import sys
@@ -120,7 +127,7 @@ def main() -> int:
         for k, r in enumerate(pool.imap(evaluate, todo), 1):
             w = tuple(int(c) for c in r["word"].split("V")[1:])
             r["merges"], r["classical_pass"] = info[w]
-            fh.write(json.dumps(r) + "\n")
+            fh.write(json.dumps(r, default=_mpf_strict_json_default) + "\n")
             fh.flush()
             done[r["word"]] = r
             if k % 12 == 0 or r["pass_q0"]:
@@ -134,7 +141,7 @@ def main() -> int:
         s = summary.setdefault(key, {"n": 0, "pass_q0": 0})
         s["n"] += 1
         s["pass_q0"] += r["pass_q0"]
-    print(json.dumps(summary, indent=1), flush=True)
+    print(json.dumps(summary, indent=1, default=_mpf_strict_json_default), flush=True)
 
     sys.argv = [sys.argv[0], "1", str(A)]
     sys.path.insert(0, str(HERE))

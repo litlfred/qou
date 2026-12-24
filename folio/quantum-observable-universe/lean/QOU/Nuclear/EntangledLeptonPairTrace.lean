@@ -1,5 +1,5 @@
 import HeckeTemperleyLieb.MarkovTraceOnHecke
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -78,24 +78,43 @@ theorem linked_pair_minus_trace (z h : R) :
 
 section ConventionD
 
-variable {K : Type*} [Field K]
+/-- Convention-D clasp-plus scalar `λ₊ = 1 + h · z_D = (q⁴ + 1) · (q² + 1)⁻¹` over a generic
+commutative ring `R`, with units `q, u : Rˣ` where `(u : R) = q² + 1`. -/
+theorem lambdaPlus_conventionD (q u : Rˣ) (hu : (u : R) = (q : R) ^ 2 + 1) :
+    1 + ((q : R) - (↑q⁻¹ : R)) * ((q : R) ^ 3 * (↑u⁻¹ : R))
+      = ((q : R) ^ 4 + 1) * (↑u⁻¹ : R) := by
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  have hu1 : (u : R) * (↑u⁻¹ : R) = 1 := Units.mul_inv u
+  rw [hu] at hu1
+  linear_combination (-(q : R) ^ 2 * (↑u⁻¹ : R)) * hq - hu1
 
-theorem lambdaPlus_conventionD (q : K) (hq2 : q ^ 2 + 1 ≠ 0) :
-    1 + (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) = (q ^ 4 + 1) / (q ^ 2 + 1) := by
-  field_simp
-  ring
+/-- Convention-D clasp-minus scalar `λ₋ = 1 + h² − h · z_D = (q⁴ + 1) · q⁻² · (q² + 1)⁻¹`. -/
+theorem lambdaMinus_conventionD (q u : Rˣ) (hu : (u : R) = (q : R) ^ 2 + 1) :
+    1 + ((q : R) - (↑q⁻¹ : R)) ^ 2 - ((q : R) - (↑q⁻¹ : R)) * ((q : R) ^ 3 * (↑u⁻¹ : R))
+      = ((q : R) ^ 4 + 1) * ((↑q⁻¹ : R) ^ 2 * (↑u⁻¹ : R)) := by
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  have hq2 : (q : R) ^ 2 * (↑q⁻¹ : R) ^ 2 = 1 := by rw [← mul_pow, hq, one_pow]
+  have hu1 : (u : R) * (↑u⁻¹ : R) = 1 := Units.mul_inv u
+  rw [hu] at hu1
+  linear_combination
+    (((q : R) ^ 2 * (↑u⁻¹ : R) - 2 - (q : R) ^ 3 * (↑q⁻¹ : R) * (↑u⁻¹ : R)
+        - (q : R) ^ 2 * (↑u⁻¹ : R))
+      + 2 * (1 - (↑u⁻¹ : R) - (q : R) ^ 2 * (↑u⁻¹ : R))) * hq
+    + (↑u⁻¹ : R) * hq2
+    + (1 + (q : R) ^ 2 + (↑q⁻¹ : R) ^ 2 - 2 * (q : R) * (↑q⁻¹ : R)) * (-hu1)
 
-theorem lambdaMinus_conventionD (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    1 + (q - q⁻¹) ^ 2 - (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1))
-      = (q ^ 4 + 1) / (q ^ 2 * (q ^ 2 + 1)) := by
-  field_simp
-  ring
-
-theorem trefoil_trace_conventionD (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    ((q - q⁻¹) ^ 2 + 1) * (q ^ 3 / (q ^ 2 + 1)) + (q - q⁻¹)
-      = (q ^ 6 + q ^ 2 - 1) / (q * (q ^ 2 + 1)) := by
-  field_simp
-  ring
+/-- Convention-D backup trefoil trace `(h² + 1) · z_D + h = (q⁶ + q² − 1) · q⁻¹ · (q² + 1)⁻¹`. -/
+theorem trefoil_trace_conventionD (q u : Rˣ) (hu : (u : R) = (q : R) ^ 2 + 1) :
+    (((q : R) - (↑q⁻¹ : R)) ^ 2 + 1) * ((q : R) ^ 3 * (↑u⁻¹ : R)) + ((q : R) - (↑q⁻¹ : R))
+      = ((q : R) ^ 6 + (q : R) ^ 2 - 1) * ((↑q⁻¹ : R) * (↑u⁻¹ : R)) := by
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  have hu1 : (u : R) * (↑u⁻¹ : R) = 1 := Units.mul_inv u
+  rw [hu] at hu1
+  linear_combination
+    (((q : R) * (↑u⁻¹ : R)) * ((q : R) * (↑q⁻¹ : R) - 1)
+      - ((q : R) ^ 5 + (q : R) - 2 * (q : R) ^ 3) * (↑u⁻¹ : R)
+      + ((q : R) * (↑u⁻¹ : R) - 4 * (q : R) ^ 3 * (↑u⁻¹ : R))) * hq
+    + ((q : R) - (↑q⁻¹ : R)) * (-hu1)
 
 end ConventionD
 

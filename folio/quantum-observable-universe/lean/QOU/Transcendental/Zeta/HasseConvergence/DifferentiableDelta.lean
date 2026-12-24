@@ -29,7 +29,8 @@ open Finset MeasureTheory Set Filter
 /-! ## The identity for all `s ≠ 1`, by analytic continuation -/
 
 theorem differentiable_delta (n : ℕ) : Differentiable ℂ (delta n) := by
-  unfold delta
+  change Differentiable ℂ fun s : ℂ =>
+    QOU.Core.NewtonDifference.fwdDiff n fun k : ℕ => ((k : ℂ) + 1) ^ (-s)
   refine Differentiable.fun_sum fun k _ => (differentiable_const _).mul
     (differentiable_id.neg.const_cpow (Or.inl ?_))
   norm_cast

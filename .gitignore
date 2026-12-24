@@ -341,3 +341,7 @@ crates/*/target/
 # file-hygiene rule "never commit .lake/, lake-packages/, or build/"
 # (skills/local/qou-lean-rules.md; was AGENTS.md section 8 before #10342 split it).
 tools/*/target/
+
+# The search indexes: written by search-offload onto cat/qou/search-index, never committed (qou.json `search-index`).
+search-index/*
+!search-index/.gitkeep

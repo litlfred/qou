@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:garside-amphichirality-and-strong-cp-vanishing",
+  "kind": "theorem",
+  "title": "Three-strand Garside-conjugation amphichirality of $(\\sigma_0\\sigma_1^{-1})^k$, universal level-$N$ Ocneanu Markov bar-equivariance, $(q, q^{-1})$-symmetric Chebyshev trace closed forms, and chiral $T(2, 9)$ versus balanced-singlet dichotomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-garside-amphichirality-and-strong-cp-vanishing"
+  ],
+  "cites": [
+    "references/garside1969",
+    "references/kazhdan-lusztig1979",
+    "references/jones1987"
+  ],
+  "tags": [
+    "eightfold-way",
+    "color-algebra",
+    "strong-cp",
+    "garside",
+    "amphichirality",
+    "markov-trace"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.level2_and_level3_gluonZPow_bar_odd_zero",
+  "text": "garside-amphichirality-and-strong-cp-vanishing.md",
+  "provenance": "authored"
+}

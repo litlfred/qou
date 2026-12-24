@@ -1,0 +1,231 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/winding-lattice-norm-form",
+    "path": "folio/quantum-observable-universe/braids-and-knots/winding-lattice-norm-form"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] The \"§7c:\" prefix is gone from the Lean parenthesis, which now reads \"(no ordering, no $\\mathbb{R}$, $s$ entering only through $s^2 = 3$)\".",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:40.984Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "'never null', 'structurally unavailable...available' are substantive mathematical contrasts — the proposition's content (FP class)."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.027Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-rhetorical-pivot construction present."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.071Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-em-dash construction present."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.117Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-compulsive-triple construction present."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.161Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-closing-aphorism construction present."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.211Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-meta-commentary construction present."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.256Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-thesis-restatement construction present."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.302Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-performed-warmth construction present."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.348Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-superlative-inflation construction present."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "02acc3185672",
+          "ts": "d13101ef95b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:q08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T21:01:41.398Z",
+        "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
+        "evidence": "Full-context agent read (batch q08); no trap-nonspeakable-syntax construction present."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "707012ef2e76",
+          "ts": "90426b12b6bd",
+          "lean": "973e48c65b1a",
+          "lean_statement": "e34630ce9dfb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:53:25.568Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "QOU.QBeta.WindingLatticeNormForm.winding_lorentz_form (QOU/Nuclear/WindingLatticeNormForm.lean:58): '(c s m l : R) [CommRing R] (hs : s * s = 3) : (c * (2 * m + l)) ^ 2 - (c * l * s) ^ 2 = c ^ 2 * ((2 * m + l) ^ 2 - 3 * l ^ 2)' — matches the displayed ring identity. The italic statement also asserts items 1 (N(2+√3) = +1, all powers norm +1) and 2 (N(φ) = -1, N(φ^n) = (-1)^n); these are proved sorry-free in the same module (pell3_norm, goldenPow_norm, bundled in norm3_pell3_eq_one_and_normPhi_goldenPow:130) but lean.ref names only the identity. Separately, the statement's hypothesis is wrong as written: 'Let s satisfy s^2 = 3 and write ω = (1+s)/2' — with ω = e^{iπ/3} = (1 + i√3)/2 one needs ω = (1 + i s)/2; (1+√3)/2 is not the cusp shape (the Lean docstring repeats this). The identity itself is unaffected since s only records 2·Im.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "1442f4a32a4c",
+          "ts": "28dd5772fff6",
+          "lean": "ca400e84190a",
+          "lean_statement": "352b07eea0f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:braids-knots-rereview-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:20:02.866Z",
+        "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
+        "evidence": "QOU.QBeta.WindingLatticeNormForm.winding_lattice_norm_form (lean/QOU/Nuclear/WindingLatticeNormForm.lean:161): any CommRing, s*s=3: (c(2m+l))^2-(c l s)^2 = c^2((2m+l)^2-3l^2); norm3(pell3 1)=1 and all powers norm 1 [item 1]; normPhi(goldenPow 1) = -1 and normPhi(goldenPow n) = (-1)^n [item 2]. Covers every claim of the italic statement; the unitalicised remark consequences are commentary. Sorry-free, Mathlib-only.",
+        "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
+      }
+    ]
+  }
+}

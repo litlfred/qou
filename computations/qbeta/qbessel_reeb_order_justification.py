@@ -53,6 +53,13 @@ tuned prefactor. Exploratory; audit-only.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import math
 import pathlib
@@ -149,7 +156,7 @@ def deltas_for_order(free, atom, y, q, offset):
         raw += dG
         wA += yl * dG
         wB += yl * atom[lam] * dG
-        contribs.append((lam, d, float(nu), yl * dG))
+        contribs.append((lam, d, nu, yl * dG))
     return raw, wA, wB, contribs
 
 
@@ -186,7 +193,7 @@ def main():
                          "ratio_A_over_Bd": str(rA), "xanchor_A": str(xA),
                          "top_block_frac": str(topfrac),
                          "top_block": list(toplam[0]) if toplam else None,
-                         "top_block_nu": float(toplam[2]) if toplam else None}
+                         "top_block_nu": str(toplam[2]) if toplam else None}
         print(f"{name:<30}{mp.nstr(raw,5):>12}{mp.nstr(wA,5):>13}{mp.nstr(wB,5):>13}"
               f"{mp.nstr(rA,4):>9}{mp.nstr(topfrac*100,4):>8}%")
 
@@ -247,7 +254,7 @@ def main():
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python")
     out["scriptFile"] = _os.path.basename(__file__)
-    wp.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(wp, out, indent=2, ensure_ascii=False)
     print(f"\n  witness → {wp}")
     return 0
 

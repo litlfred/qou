@@ -6,7 +6,7 @@ export default definition({
   title: "Observation",
   tags: ["observation", "quantum"],
   lean: { ref: "qou:QOU.Core.Intent",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:aether-parameter",

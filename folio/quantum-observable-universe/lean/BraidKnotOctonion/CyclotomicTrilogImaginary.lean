@@ -7,8 +7,8 @@ import MathlibExt.Polylogarithm
 Algebraic polynomial identity underlying `prop:cyclotomic-trilog-imaginary-closed-form`:
 1. `bernoulli3_cleared` — cleared-denominator `[CommRing R]` factorisation
    `2 x³ − 3 x² + x = x (x − 1)(2 x − 1)`.
-2. `bernoulli3_eval` — evaluation of the third Bernoulli polynomial `B₃(x)` over any
-   characteristic-zero field `[Field K] [CharZero K]`.
+2. `two_mul_bernoulli3_eval` — evaluation of the third Bernoulli polynomial `B₃(x)` over any
+   commutative `ℚ`-algebra, as `2 B₃(x) = 2 x³ − 3 x² + x`.
 3. `imLi3ZetaPredicted_eq_bernoulli3` — algebraic identification of the predicted
    cyclotomic trilogarithm coefficient `(n − 1)(n − 2) / (3 n³)` with `(4 / 3) B₃(1 / n)`
    over `[Field K] [CharZero K]`.
@@ -31,13 +31,23 @@ theorem bernoulli3_cleared {R : Type*} [CommRing R] (x : R) :
   ring
 
 /-- Evaluation of the third Bernoulli polynomial `B₃(x) = x³ − (3/2)x² + (1/2)x` over any
-characteristic-zero field `[Field K] [CharZero K]`. -/
-theorem bernoulli3_eval {K : Type*} [Field K] [CharZero K] (x : K) :
-    Polynomial.eval x (Polynomial.map (algebraMap ℚ K) (Polynomial.bernoulli 3))
-      = x ^ 3 - 3 / 2 * x ^ 2 + 1 / 2 * x := by
-  simp [Polynomial.bernoulli, Finset.sum_range_succ, bernoulli, bernoulli'_two,
-    bernoulli'_three, Nat.choose]
-  ring
+commutative `ℚ`-algebra, with the denominator cleared. -/
+theorem two_mul_bernoulli3_eval {A : Type*} [CommRing A] [Algebra ℚ A] (x : A) :
+    2 * Polynomial.eval x (Polynomial.map (algebraMap ℚ A) (Polynomial.bernoulli 3))
+      = 2 * x ^ 3 - 3 * x ^ 2 + x := by
+  have hB : (2 : Polynomial ℚ) * Polynomial.bernoulli 3
+      = 2 * Polynomial.X ^ 3 - 3 * Polynomial.X ^ 2 + Polynomial.X := by
+    have h2 : (2 : Polynomial ℚ) = Polynomial.C 2 := rfl
+    have h3 : (3 : Polynomial ℚ) = Polynomial.C 3 := rfl
+    rw [h2, h3]
+    ext n
+    simp [Polynomial.bernoulli, Finset.sum_range_succ, bernoulli, bernoulli'_two,
+      bernoulli'_three, Nat.choose, Polynomial.coeff_X, Polynomial.coeff_X_pow,
+      Polynomial.coeff_monomial]
+    rcases n with _ | _ | _ | _ | n <;> norm_num
+    rw [if_neg (by omega), if_neg (by omega), sub_zero]
+  have := congrArg (fun p => Polynomial.eval x (Polynomial.map (algebraMap ℚ A) p)) hB
+  simpa using this
 
 /-- Algebraic relation between `imLi3ZetaPredicted` and `B₃(1/n)` over `[Field K] [CharZero K]`:
 for `n ≠ 0`, `imLi3ZetaPredicted n p = (2 / 3) * p * B₃(1 / n)`. -/
@@ -46,9 +56,13 @@ theorem imLi3ZetaPredicted_eq_bernoulli3 {K : Type*} [Field K] [CharZero K]
     imLi3ZetaPredicted n p
       = (2 / 3 : K) * p *
           Polynomial.eval (1 / n) (Polynomial.map (algebraMap ℚ K) (Polynomial.bernoulli 3)) := by
-  rw [bernoulli3_eval]
+  have h := two_mul_bernoulli3_eval (1 / n)
   unfold imLi3ZetaPredicted
-  field_simp [hn]
+  have h2 : Polynomial.eval (1 / n) (Polynomial.map (algebraMap ℚ K) (Polynomial.bernoulli 3))
+      = (2 * (1 / n) ^ 3 - 3 * (1 / n) ^ 2 + 1 / n) / 2 := by
+    rw [eq_div_iff two_ne_zero, mul_comm, h]
+  rw [h2]
+  field_simp
   ring
 
 end QOU.BraidKnot.CyclotomicTrilogImaginary

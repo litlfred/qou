@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-skew-primitive-braid-commutation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:skew-primitive-braid-commutation",
+  "kind": "proposition",
+  "title": "Skew-primitive coproducts commute with braid generators on any number of strands",
+  "cites": [
+    "references/jimbo1986",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "color",
+    "braided-monoidal"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BraidedColour.sig_comm_skewPow",
+  "text": "skew-primitive-braid-commutation.md",
+  "provenance": "authored"
+}

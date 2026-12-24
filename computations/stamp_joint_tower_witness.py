@@ -35,7 +35,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 
-from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 
 #: The Rust producer, relative to the repo root. `scriptHash` is the hash of
 #: THIS file, so an edit to the emitter shows up as witness staleness exactly
@@ -72,7 +73,7 @@ def q0_anchor_reason(q: float | None, anchor: str) -> str:
                 f"to within 1e-12 relative")
     if q is None:
         return "witness records no q_0_numeric, so no anchor can be resolved"
-    prot = float("1.1099785827513808")
+    prot = float(Q_50_DIGIT_STR)
     ppm = abs(prot - q) / prot * 1e6
     return (
         f"q_0 = {q} matches NEITHER canonical pin: it is {ppm:.0f} ppm from the "
@@ -128,7 +129,7 @@ def main(argv: list[str]) -> int:
     payload["engine"] = json.loads(path.read_text()).get("engine", "rust")
     payload["scriptFile"] = PRODUCER.name
 
-    path.write_text(json.dumps(payload, indent=2) + "\n")
+    atomic_write_json(path, payload, indent=2)
     print(f"stamped {path.name}")
     print(f"  scriptFile       {payload['scriptFile']}")
     print(f"  scriptHash       {payload['scriptHash']}")

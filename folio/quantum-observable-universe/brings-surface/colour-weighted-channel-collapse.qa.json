@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f55e52da11b8",
+          "ts": "7a14bd0bb746",
+          "lean": "e63ae9c879ce",
+          "lean_statement": "12688b1a6d08"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-brief-i",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:01:46.006Z",
+        "reviewed_sha": "e837206d947abb4b33f92d1277d751e88ab2bd2e",
+        "evidence": "Item 1 = colourWeighted_eq (W_pm,W_0 = signWeight; total = signWeight_sum); item 2 = two_smul_colourWeighted (hyps sigma - sigma^-1 = h*1, 2a = sigma+sigma^-1, sum W = 1; no division); item 3 = colourWeighted_sub_swap (X-dagger = colourWeighted with sigma, sigma^-1 swapped); item 4 = colourWeighted_comm; single-pair remark = colourWeighted_single. Hand-checked algebra of items 2-3. File verifies (EXIT 0); axioms propext, Classical.choice, Quot.sound only.",
+        "notes": "Non-blocking: in the remark, \"(W_+ - W_-)h = 0 ... for h not a zero divisor\" should say h*1 is not a zero divisor in A (or that A is free over R, as H_n is), since the equation lives in A; w = 1/2 also uses the weights summing to 1 and 2 invertible, which the remark assumes but does not restate."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T20:01:46.006Z"
+}

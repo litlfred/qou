@@ -86,7 +86,7 @@ from witness_polynomial import expose_polynomial  # noqa: F401
 
 sys.path.insert(0, str(Path(__file__).parent))
 from murnaghan_nakayama import partitions_of, dim_specht, hook_lengths
-from q_parameter import Q as _Q_CANONICAL, Q_50_DIGIT_STR
+from q_parameter import Q_50_DIGIT_STR
 
 q = sp.Symbol('q', positive=True, real=True)
 # The full-precision q₀ as an exact rational. Until 2026-11-21 this was

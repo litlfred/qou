@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "freedman-nayak-walker-wang2008-picture-tqft",
+  "type": "article",
+  "title": "On picture (2+1)-TQFTs",
+  "author": [
+    {
+      "family": "Freedman",
+      "given": "Michael"
+    },
+    {
+      "family": "Nayak",
+      "given": "Chetan"
+    },
+    {
+      "family": "Walker",
+      "given": "Kevin"
+    },
+    {
+      "family": "Wang",
+      "given": "Zhenghan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0806.1926",
+  "note": "ACCESS: light ingest. arXiv:0806.1926v2 [math.QA], 11 Jun 2008, identified from the first page; book-chapter venue not verified here. Pictorial exposition of the simplest (2+1)-TQFTs. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 9ada33321 (uploads/0806.1926v2.pdf), not committed here."
+}

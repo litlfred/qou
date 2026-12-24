@@ -85,8 +85,30 @@ def main() -> int:
     zroots = sorted(zroots, key=lambda r: (mp.re(r), mp.im(r)))
 
     def Xroots(zval):
-        p = [mp.mpf(1), zval + 1, zval**2 + zval + 1, zval**3 + zval**2 + zval + 1]
-        return mp.polyroots(p, maxsteps=400, extraprec=300)
+        a3 = mp.mpc(1)
+        a2 = mp.mpc(zval) + 1
+        a1 = mp.mpc(zval) ** 2 + mp.mpc(zval) + 1
+        a0 = mp.mpc(zval) ** 3 + mp.mpc(zval) ** 2 + mp.mpc(zval) + 1
+        orig = int(mp.mp.dps)
+        with mp.workdps(max(orig, 85) + 20):
+            A3, A2, A1, A0 = mp.mpc(a3), mp.mpc(a2), mp.mpc(a1), mp.mpc(a0)
+            B, C_, D = A2 / A3, A1 / A3, A0 / A3
+            third = mp.mpf(1) / 3
+            p_ = C_ - B * B * third
+            q_ = (2 * B * B * B) / 27 - (B * C_) * third + D
+            hq, tp = q_ / 2, p_ * third
+            s = mp.sqrt(hq * hq + tp * tp * tp)
+            cp, cm = -hq + s, -hq - s
+            W = cp if abs(cp) >= abs(cm) else cm
+            u = mp.mpc(0) if W == 0 else W ** third
+            v = mp.mpc(0) if W == 0 else -tp / u
+            om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+            om2 = mp.conj(om)
+            sh = -B * third
+            raw = [sh + u + v, sh + om * u + om2 * v, sh + om2 * u + om * v]
+            for r in raw:
+                assert abs(((A3 * r + A2) * r + A1) * r + A0) < mp.mpf("1e-70")
+        return [+mp.mpc(mp.re(r), mp.im(r)) for r in raw]
 
     # --- 4. CRUX: residue of X dz at a finite branch point (Puiseux slope finite ⇒ Res=0) ---
     import itertools

@@ -250,6 +250,7 @@ def selftest() -> int:
                                for n, (c, e) in vals.items()]}
 
     ulp = mpf(2) ** -235
+    # witness-copy-intentional: the drain-verifier's own self-test fixtures.
     cases = [
         # the ordinary good drain: same value, real digits beyond binary64
         ("gain", classify(

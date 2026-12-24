@@ -14,8 +14,10 @@
   "kind": "proof",
   "title": "Proof of the birthday-trajectory separation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-diophantine-birthday-trajectory"
+    "papers/quantum-observable-universe/blocks/thm-diophantine-birthday-trajectory",
+    "papers/quantum-observable-universe/blocks/thm-conway-gonshor-sign-expansion"
   ],
+  "leanVerified": true,
   "text": "diophantine-birthday-trajectory-proof.md",
   "provenance": "authored"
 }

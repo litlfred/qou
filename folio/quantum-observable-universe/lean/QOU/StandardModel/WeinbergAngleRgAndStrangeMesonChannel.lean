@@ -404,28 +404,35 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Ordered-Ring 1-Loop RG Threshold Obstructions (`0` `[Field]`):**
 Over any strict ordered commutative ring `R`:
-1. *Single-step minimal-SM unification obstruction:* if `127 < invAEM`,
+1. *Single-step minimal-SM unification obstruction:* if `2834000 < 23862 · invAEM`,
    `231 * invAEM < 1000 * invA2`, and `69 * invAEM - 402 * invA2 + 218 * invA3 = 0`, then
    `13 < invA3` (`α_s < 1/13`), proving without field division why naive single-step 3-coupling
    unification undershoots `α_s(M_Z) ≈ 3/25`;
 2. *Low-Sweedler 4-hop threshold obstruction (`t ∈ (0, 1)`, covering `M_U / M_Z = (q₀² - 1)⁻⁴`):*
-   if `0 < t`, `t < 1`, `127 < invAEM`, and `24 * invAEM * sinSqW = 9 * invAEM - 109 * t`, then
-   `33 < 100 * sinSqW` (`sin²θ_W > 33/100`), proving why a unit-log Sweedler threshold cannot reach
-   `sin²θ_W(M_Z) ≈ 231/1000`. -/
+   if `0 < t`, `t < 1`, `10900 ≤ 108 · invAEM`, and `24 * invAEM * sinSqW = 9 * invAEM - 109 * t`,
+   then `33 < 100 * sinSqW` (`sin²θ_W > 33/100`), proving why a unit-log Sweedler threshold cannot
+   reach `sin²θ_W(M_Z) ≈ 231/1000`.
+
+The two thresholds on `invAEM` (`α_EM⁻¹ > 2834000/23862 ≈ 118.8` and
+`α_EM⁻¹ ≥ 10900/108 ≈ 100.9`) are derived from the one-loop coefficients; they are the cases
+`s = 231/1000, k = 13` of `rg_unification_invA3_gt_of_window` and `c = 33/100` of
+`rg_weinberg_sinSq_gt_of_window`. No measured value enters the statement: the measured
+`α_EM⁻¹(M_Z) ≈ 127.9` is compared against these thresholds outside the proof (owner ruling
+2026-12-13, bean `qou-r127`). -/
 theorem sm_orderedRing_rg_threshold_obstructions
     (invAEM invA2 invA3 sinSqW t : R) :
-    (127 < invAEM →
+    (2834000 < 23862 * invAEM →
       231 * invAEM < 1000 * invA2 →
       69 * invAEM - 402 * invA2 + 218 * invA3 = 0 →
       13 < invA3) ∧
-    (0 < t → t < 1 → 127 < invAEM →
+    (0 < t → t < 1 → 10900 ≤ 108 * invAEM →
       24 * invAEM * sinSqW = 9 * invAEM - 109 * t →
       33 < 100 * sinSqW) := by
   refine ⟨fun hem hw htri => ?_, fun ht0 ht1 hem hgqw => ?_⟩
   · -- 218000 * invA3 = 402 * (1000 * invA2) - 69000 * invAEM > (402 * 231 - 69000) * invAEM
-    -- = 23862 * invAEM > 23862 * 127 = 3030474 > 2834000 = 13 * 218000
+    -- = 23862 * invAEM > 2834000 = 13 * 218000
     linarith
-  · -- 24 * invAEM * (100 * sinSqW - 33) = 108 * invAEM - 10900 * t > 108 * 127 - 10900 = 2816 > 0
+  · -- 24 * invAEM * (100 * sinSqW - 33) = 108 * invAEM - 10900 * t > 108 * invAEM - 10900 ≥ 0
     have hpos_em : 0 < invAEM := by linarith
     have h24_pos : 0 < 24 * invAEM := by linarith
     have hmul : 0 < (24 * invAEM) * (100 * sinSqW - 33) := by
@@ -434,6 +441,48 @@ theorem sm_orderedRing_rg_threshold_obstructions
       rw [hid]
       linarith
     exact sub_pos.mp (pos_of_mul_pos_right hmul h24_pos.le)
+
+/-- **Single-step unification lower bound on `α₃⁻¹`, parametric form.**
+Over any strict ordered commutative ring, if the one-loop triangle relation
+`69 α_EM⁻¹ - 402 α₂⁻¹ + 218 α₃⁻¹ = 0` holds, `s · α_EM⁻¹ < α₂⁻¹`, and
+`218 k ≤ (402 s - 69) α_EM⁻¹`, then `k < α₃⁻¹`.
+
+No number from measurement enters: `s` (a lower edge for `α₂⁻¹ / α_EM⁻¹`) and
+`k` (the bound sought on `α₃⁻¹`) are free. The first part of
+`sm_orderedRing_rg_threshold_obstructions` is the case `s = 231/1000`, `k = 13`,
+where the last hypothesis reads `2834000 < 23862 α_EM⁻¹`. -/
+theorem rg_unification_invA3_gt_of_window
+    (invAEM invA2 invA3 s k : R)
+    (hs : s * invAEM < invA2)
+    (hk : 218 * k ≤ (402 * s - 69) * invAEM)
+    (htri : 69 * invAEM - 402 * invA2 + 218 * invA3 = 0) :
+    k < invA3 := by
+  -- 218 α₃⁻¹ = 402 α₂⁻¹ - 69 α_EM⁻¹ > (402 s - 69) α_EM⁻¹ ≥ 218 k
+  linarith
+
+/-- **One-loop Weinberg-angle lower bound, parametric form.**
+Over any strict ordered commutative ring, if `0 < α_EM⁻¹`,
+`24 α_EM⁻¹ sin²θ_W = 9 α_EM⁻¹ - 109 t`, and `109 t < (9 - 24 c) α_EM⁻¹`, then
+`c < sin²θ_W`.
+
+No number from measurement enters: `c` (the bound sought on `sin²θ_W`) and the
+running length `t` are free. The second part of
+`sm_orderedRing_rg_threshold_obstructions` is the case `c = 33/100`, where the last
+hypothesis reads `10900 t < 108 α_EM⁻¹`; for `0 < t < 1` it holds as soon as
+`α_EM⁻¹ ≥ 10900 / 108 ≈ 100.9`. -/
+theorem rg_weinberg_sinSq_gt_of_window
+    (invAEM sinSqW t c : R)
+    (hem : 0 < invAEM)
+    (hc : 109 * t < (9 - 24 * c) * invAEM)
+    (hgqw : 24 * invAEM * sinSqW = 9 * invAEM - 109 * t) :
+    c < sinSqW := by
+  have h24 : 0 < 24 * invAEM := by linarith
+  have hmul : 0 < (24 * invAEM) * (sinSqW - c) := by
+    have hid : (24 * invAEM) * (sinSqW - c) = (9 - 24 * c) * invAEM - 109 * t := by
+      linear_combination hgqw
+    rw [hid]
+    linarith
+  exact sub_pos.mp (pos_of_mul_pos_right hmul h24.le)
 
 end OrderedRingThresholdObstructions
 
@@ -872,11 +921,11 @@ theorem weinberg_rg_and_strange_meson_channel_package
       10 * invA1 = 10 * invAU + 41 * t →
       6 * invA2 = 6 * invAU - 19 * t →
       3 * invAEM = 5 * invA1 + 3 * invA2 →
-      3 * invAEM = 8 * invAU + 11 * t →
-      invAEM * sinSqW = invA2 →
       6 * invAEM = 16 * invAU + 22 * t ∧
-      24 * invAEM * sinSqW = 9 * invAEM - 109 * t ∧
-      24 * invAEM * (1 - sinSqW) = 15 * invAEM + 109 * t) ∧
+      (3 * invAEM = 8 * invAU + 11 * t →
+        invAEM * sinSqW = invA2 →
+        24 * invAEM * sinSqW = 9 * invAEM - 109 * t ∧
+        24 * invAEM * (1 - sinSqW) = 15 * invAEM + 109 * t)) ∧
     (∀ n a b : ℕ, 2 ≤ n → 2 ≤ a + b →
       3 ≤ splitBundleMinDeg n a b ∧
       (splitBundleMinDeg n a b = 3 ↔ (n = 2 ∧ a = 0 ∧ b = 2))) ∧
@@ -890,9 +939,9 @@ theorem weinberg_rg_and_strange_meson_channel_package
   have hfg := formalGlide_tangent_uv_cutoff_and_gap q
   refine ⟨⟨hb.1, hb.2.1, hb.2.2.2.2.2.1, hb.2.2.2.2.2.2⟩, ?_, ?_,
     ⟨hsp.2.2.2.2.2.2.1, hsp.2.2.2.2.2.2.2.1, hsp.2.2.2.2.2.2.2.2, hfg.2.2.2.1⟩⟩
-  · intro invAU invA1 invA2 invAEM sinSqW t h1 h2 hem hem3 hsin
+  · intro invAU invA1 invA2 invAEM sinSqW t h1 h2 hem
     have hg := georgi_quinn_weinberg_cleared_running invAU invA1 invA2 invAEM sinSqW t h1 h2 hem
-    exact ⟨hg.1, (hg.2.2 hem3 hsin).1, (hg.2.2 hem3 hsin).2⟩
+    exact ⟨hg.1, hg.2.2⟩
   · intro n a b hn hrank
     have hm := minimal_nonsinglet_rankTwo_splitBundle_channel_unique q n a b hn hrank
     exact ⟨hm.1, hm.2.1⟩

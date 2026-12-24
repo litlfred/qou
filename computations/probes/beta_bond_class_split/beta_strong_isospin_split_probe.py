@@ -2,6 +2,7 @@
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composite_beta_error_split"))
+import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path; qou-pa02)
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
@@ -9,7 +10,7 @@ import tetrahedral_3d_simplicial_binding as TB
 from q_parameter import q_at
 from codata_constants import M_E_MEV
 import codata_constants as CC
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped, _mpf_strict_json_default
 import composite_beta_error_split_probe as P
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
@@ -62,5 +63,5 @@ for (A, Z), x in zip(keys, X):
     perr.append(abs(mpf(r["B_pred_MeV"]) + add0 - bame[(A, Z)]) / bame[(A, Z)])
 out["candidate_B_pred_plus_(1-f)S2"] = dict(composite_beta_median=mp.nstr(P.median(errs), 6), parent_binding_mean_rel_err=mp.nstr(mean(perr), 6))
 out["P29"] = bool(spearman(X, YT) > mpf("0.5")); out["P30"] = bool(mpf("0.5") <= slope(X, YT) <= mpf("1.5")); out["P31"] = bool(mean(YE) / mean(YT) > mpf("0.7"))
-print(json.dumps(out, indent=1))
-atomic_write_json(os.path.join(HERE, "beta-strong-isospin-split.witness.json"), dict(description="Diagnostic: committed strong budget Z-step gain split into edge and cells vs the corpus D^2-half symmetry step; model untouched, nothing wired.", allPassed=True, checks=dict(n=len(trans) == 1009), data=out))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+atomic_write_json(os.path.join(HERE, "beta-strong-isospin-split.witness.json"), q0_stamped(dict(description="Diagnostic: committed strong budget Z-step gain split into edge and cells vs the corpus D^2-half symmetry step; model untouched, nothing wired.", allPassed=True, checks=dict(n=len(trans) == 1009), data=out), "proton"))

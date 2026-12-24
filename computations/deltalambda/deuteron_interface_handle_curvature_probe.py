@@ -54,7 +54,7 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 
 # NO-FLOAT64 (AGENTS.md, owner directive 2026-08-18: "PROBES ARE NOT EXEMPT").
 # dps raised at MODULE scope, before the first mpf below is constructed.
-set_compute_dps()
+set_compute_dps(85)
 
 from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 
@@ -152,9 +152,7 @@ def h4_limit_ratio(shape):
     superficially plausible. dps is raised locally so the cancellation is
     affordable; the ratio is then stable from eps = 1e-15 to 1e-80.
     """
-    _saved = mp.mp.dps
-    try:
-        mp.mp.dps = 400
+    with mp.workdps(max(400, mp.mp.dps)):
         sig1, dim, _ = build_seminormal_matrices_mp(shape, mp.mpf(1))
         if dim == 1:
             return mp.mpf(0)
@@ -162,8 +160,6 @@ def h4_limit_ratio(shape):
         q = 1 + mp.mpf(10) ** -40
         sg, _, _ = build_seminormal_matrices_mp(shape, q)
         return fro2(comm(sg[2], sg[3]) - base) / (q - 1 / q) ** 4
-    finally:
-        mp.mp.dps = _saved
 
 
 def main() -> None:
@@ -239,6 +235,7 @@ def main() -> None:
             "handles": "A_a=ρ_λ(σ2) [interface], A_b=ρ_λ(σ3) [neutron-adjacent] — the unique non-abelian pair",
         },
         "results": {
+            "weight_family": "quantum_plancherel_dq2_over_n_factorial",
             "per_partition": rows,
             "all_Fq_traceless": bool(all_traceless),
             "all_proton_neutron_far_commute": bool(all_far_commute),

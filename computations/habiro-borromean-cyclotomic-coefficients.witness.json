@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-30T14:11:23.140264+00:00",
-  "commitSha": "6e9c05100a137786ea1b339b5c6851f6fc00dbab",
+  "computedAt": "2026-12-15T13:50:01.242802+00:00",
+  "commitSha": "3c0052b28af9ec6597fc154e94379717f0eecd0d",
   "assertions": [
     {
       "name": "habiro_cyclotomic_n_independence_no_failures",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8404,
+  "durationMs": 6335,
   "computation": "habiro-borromean-cyclotomic-coefficients",
   "scriptFile": "habiro_borromean_cyclotomic_coefficients.py",
-  "scriptHash": "504f9b6d2be2",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "a1eb33f0ba31",
+  "scriptCommitSha": "0237002adba7c33612121c21f570507cc114ae35",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -44,18 +45,6 @@
   "description": "Habiro cyclotomic coefficients C_l(q) of the Borromean rings, extracted (exact, triangular, over-determined) from the verified diagonal colored-Jones tower",
   "parameters": {
     "n_reconstructions_checked": 7
-  },
-  "data": {
-    "upstream_witness_hashes": [
-      {
-        "path": "q-pinning-50-digit.witness.json",
-        "sha256": "8849a28d8b2c648f82d15ad3ea193eedce201c429353c24f394fa18a4cc67837",
-        "size_bytes": 6238,
-        "commitSha": "c3bb19806dc879a984f8f87becd4d586c4099d38",
-        "scriptCommitSha": "d1e8e0dee29ecb44a97a453f1d0d1c73443ca1ef",
-        "computedAt": "2026-08-28T20:47:21.480123+00:00"
-      }
-    ]
   },
   "audit_only": true,
   "basis": "J_{B,n} = sum_l C_l(q) * prod_{j=1}^l {n+j}{n-j}, {a}=q^{a/2}-q^{-a/2}",
@@ -72,13 +61,15 @@
   },
   "cyclotomic_coefficients_at_q0": {
     "C_0": "1.0000000000000000000",
-    "C_1": "91.758581831243238163",
-    "C_2": "-3.0104206081939796682",
-    "C_3": "-68.668568686038324877",
-    "C_4": "-221.47977367046176310",
-    "C_5": "100.74869243381850959",
-    "C_6": "253.63020872226321532"
+    "C_1": "91.758602281739845389",
+    "C_2": "-3.0104206059784697163",
+    "C_3": "-68.668584071987408317",
+    "C_4": "-221.47987742312046009",
+    "C_5": "100.74871564890680141",
+    "C_6": "253.63033842759134300"
   },
-  "q0_used": "221995719128547809336359025876000350540013112205802311394809153999819/200000000000000000000000000000000000000000000000000000000000000000000",
-  "ck_identification": "none asserted (distinct object; see NOTE)"
+  "q0_used": "693736614219613004744793184756730549921561951171/625000000000000000000000000000000000000000000000",
+  "ck_identification": "none asserted (distinct object; see NOTE)",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

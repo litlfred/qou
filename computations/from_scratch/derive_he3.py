@@ -19,15 +19,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent))  # for experimental_constants
-from hecke_step_by_step import q, from_braid_word
-from h3_canonical_basis import normalize_to_h3_basis, display_basis_coeffs
-from wedderburn_markov import (
+import _path_bridge  # noqa: F401, E402
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from hecke_step_by_step import q, from_braid_word  # noqa: E402
+from h3_canonical_basis import normalize_to_h3_basis, display_basis_coeffs  # noqa: E402
+from wedderburn_markov import (  # noqa: E402
     markov_trace_from_basis, chi_lambda_on_basis_word, wenzl_y_lambda,
 )
 from experimental_constants import M_E_MEV  # noqa: E402
 
 
 if __name__ == "__main__":
+    set_compute_dps()
     print("=" * 78)
     print("From-scratch ³He derivation (H_3, SDP-canonical braid)")
     print("=" * 78)
@@ -51,28 +55,31 @@ if __name__ == "__main__":
     tr_M_sym, per_lam = markov_trace_from_basis(basis_coeffs)
 
     q0 = sp.Rational(11099785827513808, 10**16)
+    tr_M_q0 = mp.mpf(0)
     print("Per-λ contributions to tr_M(T_w(³He)):")
     for p, contrib in per_lam.items():
+        c_val = mp.mpf(str(contrib.subs(q, q0).evalf(30)))
+        tr_M_q0 += c_val
         # Use `_print` suffix to trigger the display-context exemption
         # in compute_no_mpf_to_float_cast — these values are for the
         # console formatter only.
-        c_q0_print = float(contrib.subs(q, q0).evalf(30))
+        c_q0_print = float(c_val)
         print(f"  λ = {p}: at q_0 = {c_q0_print:>+10.6f}")
     print()
 
-    tr_M_q0_print = float(tr_M_sym.subs(q, q0).evalf(30))
+    tr_M_q0_print = float(tr_M_q0)
     print(f"tr_M(T_w(³He)) at q_0 = {tr_M_q0_print:.6f}")
     print()
 
     # Step 3: paper formula B = m_e · ρ · tr_M
     M_E = M_E_MEV
     B_pred = M_E * rho * tr_M_q0
-    B_AME = _NI.AME2020_B_He3_MEV
+    B_AME = _NI.mpf("AME2020_B_He3_MEV")
     err = (B_pred - B_AME) / B_AME * 100
     print(f"Paper formula B = m_e · ρ · tr_M:")
-    print(f"  B_pred = {M_E} · {rho} · {tr_M_q0:.6f} = {B_pred:.6f} MeV")
-    print(f"  B_AME  = {B_AME:.6f} MeV")
-    print(f"  err = {err:+.2f}%")
+    print(f"  B_pred = {M_E} · {rho} · {tr_M_q0_print:.6f} = {float(B_pred):.6f} MeV")
+    print(f"  B_AME  = {float(B_AME):.6f} MeV")
+    print(f"  err = {float(err):+.2f}%")
     print()
 
     print("Cross-check vs existing compute (probe_sdp_canonical_paper_formula):")
@@ -80,9 +87,9 @@ if __name__ == "__main__":
     print("  Wenzl-Schur tr_M(³He) = 0.998367")
     print()
 
-    if abs(tr_M_q0 - 0.998367) < 1e-4:
+    if abs(tr_M_q0 - mp.mpf("0.998367")) < mp.mpf("1e-4"):
         print("✓ MATCHES Wenzl-Schur to 4 decimal places")
-    elif abs(tr_M_q0 - 0.985520) < 1e-4:
+    elif abs(tr_M_q0 - mp.mpf("0.985520")) < mp.mpf("1e-4"):
         print("✓ MATCHES Plancherel to 4 decimal places")
     else:
         print(f"✗ Disagrees with both — investigate")

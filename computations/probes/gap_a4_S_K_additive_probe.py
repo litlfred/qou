@@ -43,6 +43,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from closed_form_tau_M import compute_tau_M_nucleon_H3, closed_form_tau_M  # noqa: E402
@@ -65,17 +66,15 @@ from codata_constants import (  # noqa: E402
     M_HE4_MEV_VALIDATION as M_HE4_MEV,
 )
 
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
-VOL_PHASE4_Z1 = mp.mpf("12.776")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 
 LIGHT_SERIES = [
     ("p",   1, 0, M_P_MEV,   VOL_BORROMEAN_8G),
     ("n",   0, 1, m_n_derived_3input,   VOL_BORROMEAN_8G),
-    ("D",   1, 1, M_D_MEV,   VOL_PHASE4_Z1),
-    ("T",   1, 2, M_T_MEV,   VOL_PHASE4_Z1),
-    ("3He", 2, 1, M_HE3_MEV, VOL_PHASE4_Z2),
-    ("4He", 2, 2, M_HE4_MEV, VOL_PHASE4_Z2),
+    ("D",   1, 1, M_D_MEV,   atom_volume(1, 1)),
+    ("T",   1, 2, M_T_MEV,   atom_volume(1, 2)),
+    ("3He", 2, 1, M_HE3_MEV, atom_volume(2, 1)),
+    ("4He", 2, 2, M_HE4_MEV, atom_volume(2, 2)),
 ]
 
 
@@ -275,7 +274,7 @@ def main() -> int:
 
 
 
-    out_path = w.save()
+    out_path = _save_silent_witness(w)
     repo_root = COMPUTE_DIR.parent.parent
     try:
         rel = out_path.relative_to(repo_root)
@@ -283,6 +282,27 @@ def main() -> int:
         rel = out_path
     print(f"\nWrote witness: {rel}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

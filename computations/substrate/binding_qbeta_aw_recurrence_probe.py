@@ -50,6 +50,7 @@ from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent))  # computations/ — flat-namespace bridge
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import json  # noqa: E402
 import mpmath as mp  # noqa: E402
@@ -63,8 +64,8 @@ from experimental_constants import Q_NEUTRON_MEV  # noqa: E402
 from _precision import COMPUTE_DPS, OUTPUT_DPS, set_compute_dps  # noqa: E402
 
 # Base tower (always) + extension (feasibility-gated, ~10 min budget)
-ISOTOPES_BASE = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
-ISOTOPES_EXT = [("6Li", 3, 3), ("7Li", 3, 4)]
+ISOTOPES_BASE = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
+ISOTOPES_EXT = [(_lab, *_nuclide(_lab).zn) for _lab in ("6Li", "7Li")]
 TIME_BUDGET_SEC = 480.0  # leave headroom under ~10 min
 
 # Neutron-addition chains (consecutive triples A−1 → A → A+1)
@@ -103,8 +104,8 @@ def acquire(q0: mp.mpf, qi: mp.mpf, E0: mp.mpf):
         rows: dict[str, dict] = {}
         for name, Z, N in ISOTOPES_BASE:
             t0 = time.time()
-            ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=COMPUTE_DPS)
-            tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=COMPUTE_DPS)
+            ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=COMPUTE_DPS, max_rows=2)
+            tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=COMPUTE_DPS, max_rows=2)
             ta0, tf0, tai, tfi = (mp.mpf(str(x)) for x in (ta0, tf0, tai, tfi))
             rows[name] = {
                 "B_q0": E0 * mp.log(tf0 / ta0),
@@ -125,8 +126,8 @@ def acquire(q0: mp.mpf, qi: mp.mpf, E0: mp.mpf):
                 continue
             try:
                 t0 = time.time()
-                ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=COMPUTE_DPS)
-                tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=COMPUTE_DPS)
+                ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, dps=COMPUTE_DPS, max_rows=2)
+                tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=COMPUTE_DPS, max_rows=2)
                 ta0, tf0, tai, tfi = (mp.mpf(str(x)) for x in (ta0, tf0, tai, tfi))
                 rows[name] = {
                     "B_q0": E0 * mp.log(tf0 / ta0),
@@ -360,12 +361,33 @@ def main() -> int:
         "verdict": verdict,
     }
     from witness_base import WitnessBuilder  # noqa: E402
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "binding-qbeta-aw-recurrence-probe", witness,
         script_path=__file__, engine="mpmath",
-    ).save()
+    ))
     print(f"  Witness: {out}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

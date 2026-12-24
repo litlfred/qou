@@ -1,0 +1,3 @@
+R1 check (1+r)/2 == [3][4]: True ; r at q=1 = 23
+R2 pairs with ratio r_q: 0 of 3136 []
+R2 pairs with (1+ratio)/2 = [3][4]: 0 of 3136 []

@@ -1,0 +1,13 @@
+Phi  vs id                               equal    0/720  meet   96
+Delta vs id                              equal   84/720  meet  180
+s0 vs id                                 equal   92/720  meet  182
+s0Inv vs id                              equal   92/720  meet  182
+s1 vs id                                 equal   92/720  meet  182
+s1Inv vs id                              equal   92/720  meet  182
+conj_h vs L_h                            equal    0/720  meet   72
+conj_h vs id                             equal    8/720  meet  200
+conj_flipA vs L_flipA                    equal    0/720  meet   96
+conj_c0 vs L_c0                          equal   96/720  meet  300
+alpha vs alpha_*                         equal  720/720  meet  720
+distinct classes over orbit 206
+orbit union r-invariant False alpha-invariant True

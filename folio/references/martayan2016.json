@@ -1,0 +1,45 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "martayan2016",
+  "type": "article",
+  "title": "Luminous blue variables: An imaging perspective on their binarity and near environment",
+  "author": [
+    {
+      "family": "Martayan",
+      "given": "Christophe"
+    },
+    {
+      "family": "Lobel",
+      "given": "Alex"
+    },
+    {
+      "family": "Baade",
+      "given": "Dietrich"
+    },
+    {
+      "family": "Mehner",
+      "given": "Andrea"
+    },
+    {
+      "family": "Rivinius",
+      "given": "Thomas"
+    },
+    {
+      "family": "Boffin",
+      "given": "Henri M. J."
+    },
+    {
+      "family": "Girard",
+      "given": "Julien"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1601.03542",
+  "note": "ACCESS: light ingest. arXiv:1601.03542v1, A&A manuscript article12LBVn5, identified from the first page; author list truncated after seven names and journal reference not verified here. The upload was expected to be Loos-Gill but is this astronomy paper. Owner upload 2026-12-13 (conductance reviews); PDF held in litlfred/qou-private commit aef1021b4 (uploads/1601.03542v1.pdf), not committed here."
+}

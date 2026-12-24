@@ -221,11 +221,11 @@ def leptonAntiRep {K : Type*} [CommRing K] (q : Kˣ) :
     linear_combination x * hq
 
 /-- **Schur non-isomorphism of the two lepton irreps:**
-    In the semisimple regime `[2]_q = q + q⁻¹ ≠ 0` over an integral domain `K`,
+    When `[2]_q = q + q⁻¹` is not a zero divisor of the commutative ring `K`,
     every `H₂(q)`-intertwiner `V_(2) → V_(1,1)` vanishes,
     so `V_(2)` and `V_(1,1)` are non-isomorphic simple `H₂(q)`-modules. -/
-theorem leptonSym_to_anti_hom_eq_zero {K : Type*} [CommRing K] [IsDomain K]
-    (q : Kˣ) (hq2 : (q : K) + (↑q⁻¹ : K) ≠ 0)
+theorem leptonSym_to_anti_hom_eq_zero {K : Type*} [CommRing K]
+    (q : Kˣ) (hq2 : (q : K) + (↑q⁻¹ : K) ∈ nonZeroDivisors K)
     (f : H2Hom (leptonSymRep q) (leptonAntiRep q)) :
     f = 0 := by
   ext x
@@ -234,9 +234,7 @@ theorem leptonSym_to_anti_hom_eq_zero {K : Type*} [CommRing K] [IsDomain K]
   rw [f.toLinearMap.map_smul, smul_eq_mul] at hcomm
   have hsum : ((q : K) + (↑q⁻¹ : K)) * f.toLinearMap x = 0 := by
     linear_combination hcomm
-  rcases mul_eq_zero.mp hsum with hq | hfx
-  · exact absurd hq hq2
-  · exact hfx
+  exact (mem_nonZeroDivisors_iff_right.mp hq2) _ (by rw [mul_comm]; exact hsum)
 
 /-- Hoefsmit seminormal data `(a, b, c)` for the 2-dimensional standard representation
     `V_(2,1)` of `H₃(q)` over `K`:
@@ -395,13 +393,13 @@ def h2HomDirectSumEquiv {K : Type*} [CommRing K] {h : K}
     ext u <;> rfl
 
 /-- **Multiplicity One for `V_(2)` in `Res_{H₂}^{H₃}(V_(2,1))`:**
-    In the semisimple regime `[2]_q = q + q⁻¹ ≠ 0` over an integral domain `K`,
+    When `[2]_q = q + q⁻¹` is not a zero divisor of the commutative ring `K`,
     `Hom_{H₂(q)}(Res(V_(2,1)), V_(2))` is 1-dimensional (`≃ₗ[K] K`), with every
     `H₂(q)`-intertwiner determined uniquely by its value on `e₁ = (1, 0)` and
     vanishing identically on `V_(1,1) = K e₂`. -/
-def hom_restrict_leptonSym_equiv {K : Type*} [CommRing K] [IsDomain K]
+def hom_restrict_leptonSym_equiv {K : Type*} [CommRing K]
     (q : Kˣ) (P : HoefsmitStandardParams q)
-    (hq2 : (q : K) + (↑q⁻¹ : K) ≠ 0) :
+    (hq2 : (q : K) + (↑q⁻¹ : K) ∈ nonZeroDivisors K) :
     H2Hom (mesonStandardRep q P).restrict (leptonSymRep q) ≃ₗ[K] K where
   toFun f := f.toLinearMap (1, 0)
   invFun c :=
@@ -420,9 +418,7 @@ def hom_restrict_leptonSym_equiv {K : Type*} [CommRing K] [IsDomain K]
       rw [hsmul, f.toLinearMap.map_smul, smul_eq_mul, smul_eq_mul] at hc
       have hsum : ((q : K) + (↑q⁻¹ : K)) * f.toLinearMap (0, 1) = 0 := by
         linear_combination -hc
-      rcases mul_eq_zero.mp hsum with hq | hf0
-      · exact absurd hq hq2
-      · exact hf0
+      exact (mem_nonZeroDivisors_iff_right.mp hq2) _ (by rw [mul_comm]; exact hsum)
     have hdecomp : (x₁, x₂) = x₁ • ((1 : K), (0 : K)) + x₂ • ((0 : K), (1 : K)) := by
       ext <;> simp
     change f.toLinearMap (1, 0) * x₁ = f.toLinearMap (x₁, x₂)
@@ -435,13 +431,13 @@ def hom_restrict_leptonSym_equiv {K : Type*} [CommRing K] [IsDomain K]
   map_smul' _ _ := rfl
 
 /-- **Multiplicity One for `V_(1,1)` in `Res_{H₂}^{H₃}(V_(2,1))`:**
-    In the semisimple regime `[2]_q = q + q⁻¹ ≠ 0` over an integral domain `K`,
+    When `[2]_q = q + q⁻¹` is not a zero divisor of the commutative ring `K`,
     `Hom_{H₂(q)}(Res(V_(2,1)), V_(1,1))` is 1-dimensional (`≃ₗ[K] K`), with every
     `H₂(q)`-intertwiner determined uniquely by its value on `e₂ = (0, 1)` and
     vanishing identically on `V_(2) = K e₁`. -/
-def hom_restrict_leptonAnti_equiv {K : Type*} [CommRing K] [IsDomain K]
+def hom_restrict_leptonAnti_equiv {K : Type*} [CommRing K]
     (q : Kˣ) (P : HoefsmitStandardParams q)
-    (hq2 : (q : K) + (↑q⁻¹ : K) ≠ 0) :
+    (hq2 : (q : K) + (↑q⁻¹ : K) ∈ nonZeroDivisors K) :
     H2Hom (mesonStandardRep q P).restrict (leptonAntiRep q) ≃ₗ[K] K where
   toFun f := f.toLinearMap (0, 1)
   invFun c :=
@@ -460,9 +456,7 @@ def hom_restrict_leptonAnti_equiv {K : Type*} [CommRing K] [IsDomain K]
       rw [hsmul, f.toLinearMap.map_smul, smul_eq_mul, smul_eq_mul] at hc
       have hsum : ((q : K) + (↑q⁻¹ : K)) * f.toLinearMap (1, 0) = 0 := by
         linear_combination hc
-      rcases mul_eq_zero.mp hsum with hq | hf0
-      · exact absurd hq hq2
-      · exact hf0
+      exact (mem_nonZeroDivisors_iff_right.mp hq2) _ (by rw [mul_comm]; exact hsum)
     have hdecomp : (x₁, x₂) = x₁ • ((1 : K), (0 : K)) + x₂ • ((0 : K), (1 : K)) := by
       ext <;> simp
     change f.toLinearMap (0, 1) * x₂ = f.toLinearMap (x₁, x₂)
@@ -737,30 +731,30 @@ def frobeniusReciprocityEquiv {V₁ V₂ : Type*} [AddCommGroup V₁] [Module K 
 
 /-- **Frobenius Reciprocity Multiplicity One for `V_(2)` in `V_(2,1)`:**
 `Hom_{H₃}(V_(2,1), Coind_{H₂}^{H₃}(V_(2))) ≃ₗ[K] Hom_{H₂}(Res(V_(2,1)), V_(2)) ≃ₗ[K] K`
-whenever `[2]_q = q + q⁻¹ ≠ 0` over an integral domain `K`. -/
-def hom_mesonStandard_coind_leptonSym_equiv {K : Type*} [CommRing K] [IsDomain K]
+whenever `[2]_q = q + q⁻¹` is not a zero divisor of the commutative ring `K`. -/
+def hom_mesonStandard_coind_leptonSym_equiv {K : Type*} [CommRing K]
     (q : Kˣ) (P : HoefsmitStandardParams q)
-    (hq2 : (q : K) + (↑q⁻¹ : K) ≠ 0) :
+    (hq2 : (q : K) + (↑q⁻¹ : K) ∈ nonZeroDivisors K) :
     H3Hom (mesonStandardRep q P) (leptonSymRep q).coindToH3 ≃ₗ[K] K :=
   (frobeniusReciprocityEquiv (mesonStandardRep q P) (leptonSymRep q)).trans
     (hom_restrict_leptonSym_equiv q P hq2)
 
 /-- **Frobenius Reciprocity Multiplicity One for `V_(1,1)` in `V_(2,1)`:**
 `Hom_{H₃}(V_(2,1), Coind_{H₂}^{H₃}(V_(1,1))) ≃ₗ[K] Hom_{H₂}(Res(V_(2,1)), V_(1,1)) ≃ₗ[K] K`
-whenever `[2]_q = q + q⁻¹ ≠ 0` over an integral domain `K`. -/
-def hom_mesonStandard_coind_leptonAnti_equiv {K : Type*} [CommRing K] [IsDomain K]
+whenever `[2]_q = q + q⁻¹` is not a zero divisor of the commutative ring `K`. -/
+def hom_mesonStandard_coind_leptonAnti_equiv {K : Type*} [CommRing K]
     (q : Kˣ) (P : HoefsmitStandardParams q)
-    (hq2 : (q : K) + (↑q⁻¹ : K) ≠ 0) :
+    (hq2 : (q : K) + (↑q⁻¹ : K) ∈ nonZeroDivisors K) :
     H3Hom (mesonStandardRep q P) (leptonAntiRep q).coindToH3 ≃ₗ[K] K :=
   (frobeniusReciprocityEquiv (mesonStandardRep q P) (leptonAntiRep q)).trans
     (hom_restrict_leptonAnti_equiv q P hq2)
 
-/-- Over any field (or domain with `StrongRankCondition`), both Frobenius intertwiner spaces
+/-- Over any nontrivial commutative ring, when `[2]_q` is not a zero divisor, both Frobenius intertwiner spaces
 `Hom_{H₃}(V_(2,1), Coind_{H₂}^{H₃}(V_μ))` and `Hom_{H₂}(Res(V_(2,1)), V_μ)` have
 `Module.finrank K = 1` for `μ ∈ {(2), (1,1)}`. -/
-theorem finrank_frobenius_lepton_meson_eq_one {K : Type*} [CommRing K] [IsDomain K]
-    [StrongRankCondition K] (q : Kˣ) (P : HoefsmitStandardParams q)
-    (hq2 : (q : K) + (↑q⁻¹ : K) ≠ 0) :
+theorem finrank_frobenius_lepton_meson_eq_one {K : Type*} [CommRing K] [Nontrivial K]
+    (q : Kˣ) (P : HoefsmitStandardParams q)
+    (hq2 : (q : K) + (↑q⁻¹ : K) ∈ nonZeroDivisors K) :
     Module.finrank K (H3Hom (mesonStandardRep q P) (leptonSymRep q).coindToH3) = 1 ∧
     Module.finrank K (H2Hom (mesonStandardRep q P).restrict (leptonSymRep q)) = 1 ∧
     Module.finrank K (H3Hom (mesonStandardRep q P) (leptonAntiRep q).coindToH3) = 1 ∧
@@ -771,6 +765,30 @@ theorem finrank_frobenius_lepton_meson_eq_one {K : Type*} [CommRing K] [IsDomain
   · rw [LinearEquiv.finrank_eq (hom_restrict_leptonSym_equiv q P hq2), hK]
   · rw [LinearEquiv.finrank_eq (hom_mesonStandard_coind_leptonAnti_equiv q P hq2), hK]
   · rw [LinearEquiv.finrank_eq (hom_restrict_leptonAnti_equiv q P hq2), hK]
+
+
+/-- **`prop:frobenius-lepton-meson-bridge`.** For Hoefsmit parameters `P`
+(diagonal `a = a_ρ`, `c = a_{-ρ}`, off-diagonal `b` with `b² = 1 + a c`) over a
+nontrivial commutative ring in which `[2]_q` is not a zero divisor:
+1. the restriction of `V_(2,1)` to `H₂(q)` is isomorphic to `V_(2) ⊕ V_(1,1)`;
+2. `σ₂` preserves both lepton axes if and only if `b = 0`;
+3. each lepton irrep occurs once: both Frobenius intertwiner spaces
+   `Hom_{H₃}(V_(2,1), Coind V_μ) ≅ Hom_{H₂}(Res V_(2,1), V_μ)` have rank `1`. -/
+theorem frobenius_lepton_meson_bridge {K : Type*} [CommRing K] [Nontrivial K]
+    (q : Kˣ) (P : HoefsmitStandardParams q)
+    (hq2 : (q : K) + (↑q⁻¹ : K) ∈ nonZeroDivisors K) :
+    Nonempty (H2Equiv (mesonStandardRep q P).restrict
+      (H2Rep.directSum (leptonSymRep q) (leptonAntiRep q))) ∧
+    (((∀ v ∈ leptonSymSubmodule K, (mesonStandardRep q P).σ₂ v ∈ leptonSymSubmodule K) ∧
+      (∀ v ∈ leptonAntiSubmodule K, (mesonStandardRep q P).σ₂ v ∈ leptonAntiSubmodule K)) ↔
+      P.b = 0) ∧
+    Module.finrank K (H3Hom (mesonStandardRep q P) (leptonSymRep q).coindToH3) = 1 ∧
+    Module.finrank K (H2Hom (mesonStandardRep q P).restrict (leptonSymRep q)) = 1 ∧
+    Module.finrank K (H3Hom (mesonStandardRep q P) (leptonAntiRep q).coindToH3) = 1 ∧
+    Module.finrank K (H2Hom (mesonStandardRep q P).restrict (leptonAntiRep q)) = 1 :=
+  ⟨⟨mesonStandard_restrict_equiv q P⟩,
+    sigma2_preserves_H2_summands_iff_b_eq_zero P.a P.b P.c,
+    finrank_frobenius_lepton_meson_eq_one q P hq2⟩
 
 end ExplicitFrobeniusReciprocity
 

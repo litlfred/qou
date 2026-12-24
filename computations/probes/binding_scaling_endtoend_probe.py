@@ -124,6 +124,13 @@ Do NOT pipe it through `tail` -- a buffered pipe turns a partial result into a
 blank file (that trap cost a 20-minute run on 2026-09-12; bean `qou-sv7h`).
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import sys, time, json
 from pathlib import Path
 # Resolve `computations/` from THIS file, never from an absolute container path.
@@ -179,7 +186,7 @@ def _log(rec):
     rec = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "pid": os.getpid(), "host": socket.gethostname(), "boot_id": _boot_id(), **rec}
     with open(args.out, "a") as f:
-        f.write(json.dumps(rec) + "\n")
+        f.write(json.dumps(rec, default=_mpf_strict_json_default) + "\n")
         f.flush()
         os.fsync(f.fileno())
 
@@ -214,4 +221,4 @@ for Z, N, name in ISOS:
     stop.set()
     out.append(row)
     _log({"event": "done", **row})
-print(json.dumps(out, indent=1), flush=True)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default), flush=True)

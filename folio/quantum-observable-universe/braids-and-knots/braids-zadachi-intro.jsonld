@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-braids-zadachi-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:braids-zadachi-intro",
+  "kind": "prose",
+  "title": "ÐÐ°Ð´Ð°ÑÐ¸: the braid group action and the trefoil operator algebra",
+  "text": "braids-zadachi-intro.md",
+  "provenance": "authored"
+}

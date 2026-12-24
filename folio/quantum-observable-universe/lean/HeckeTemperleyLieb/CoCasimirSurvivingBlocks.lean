@@ -58,7 +58,7 @@ theorem and shows the all-`λ` sum is not a trace.
 
 * That `H_n(q)` at generic `q` is the product of matrix blocks indexed by partitions, with
   the Markov trace given by block weights (Wedderburn + Ocneanu). The corpus carries this as
-  the seminormal-basis input (Ram Thm 4.1), listed as an open assumption of the mass
+  the seminormal-basis input (Ram Thm 3.22), listed as an open assumption of the mass
   pipeline. Statement 7 needs only the weights, which are proved in
   `SchurWeyl.OcneanuWeightWenzl`.
 * `dim_q` is taken as given block data (the production hook formula). The theorems need
@@ -70,7 +70,7 @@ Generic `[Field K]` throughout (AGENTS.md §7c). No ordering, no `ℝ`. The conv
 specialisation needs `q` not a root of unity, exactly the hypothesis of the corpus theorem
 it uses.
 
--- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/mass-habiro-plancherel/frobenius-codim-universal.md
 -- Ref: [leitner2026] QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_iff
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors",
 --       Invent. Math. 92 (1988) 349–383.

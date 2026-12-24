@@ -62,10 +62,16 @@ from pathlib import Path
 import mpmath as mp
 import sympy as sp
 
-from q0_stamp import pin_value_for_anchor  # noqa: E402
-
 HERE = Path(__file__).resolve().parent
-DPS = 50
+sys.path.insert(0, str(HERE))
+import _path_bridge  # noqa: F401, E402
+
+from _precision import set_compute_dps  # noqa: E402
+from q0_stamp import pin_value_for_anchor  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+DPS = 85
+set_compute_dps(DPS)
 
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches neither
@@ -170,6 +176,11 @@ def rewrite(doc, q):
     def walk(node):
         nonlocal count
         if isinstance(node, dict):
+            for _ck, _cv in list(node.items()):
+                if (isinstance(_cv, list) and _cv
+                        and all(isinstance(_e, dict) for _e in _cv)
+                        and any(k in ("y_lambda", "y_λ") for _e in _cv for k in _e)):
+                    node["weight_family"] = "markov_y_lambda_convention_D"
             part = node.get("partition")
             lam = None
             if isinstance(part, (list, tuple)):
@@ -225,11 +236,14 @@ def verify(n_seen) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--check", action="store_true", help="verify without writing")
+    ap.add_argument("--only", nargs="*", default=None,
+                    help="restrict rewrite to specific filenames in TARGETS")
     args = ap.parse_args()
-    mp.mp.dps = DPS
+    set_compute_dps(DPS)
 
     rc = 0
-    for name in TARGETS:
+    targets = [t for t in TARGETS if (not args.only or t in set(args.only))]
+    for name in targets:
         path = HERE / name
         if not path.exists():
             print(f"  SKIP   {name} (absent)")
@@ -299,7 +313,7 @@ def main() -> int:
                     "and this producer reaches q0 via q0_stamp, not q_parameter, "
                     "so it was being stamped 'independent' on a value that is a "
                     "function of the pin."))
-            path.write_text(json.dumps(doc, indent=2) + "\n")
+            atomic_write_json(path, doc)
     if args.check:
         print("\n--check: nothing written.")
     return rc

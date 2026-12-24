@@ -46,6 +46,13 @@ and is stated as this probe's own residual rather than implied.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import os
@@ -58,11 +65,12 @@ sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
 from mpmath import mp  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
 WITNESS_OUT = HERE / "bring-monodromy-braid-lift-probe.witness.json"
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 N_CIRCLE = 4000
 N_SEGMENT = 1500
 Z_BASE_RE_STR = "2"
@@ -223,7 +231,8 @@ def word_perm(word):
 
 def build_paths():
     coeffs = [mp.mpf(c) for c in discriminant_int_coeffs()]
-    bps = list(mp.polyroots(coeffs, maxsteps=200, extraprec=300))
+    # the branch points are the roots of an integer polynomial: exact cuts (exact_algebraic, sdx8)
+    bps = all_roots_mp([int(c) for c in discriminant_int_coeffs()])
     bps.sort(key=lambda w: (mp.nstr(w.real, 20), mp.nstr(w.imag, 20)))
     sep = min(abs(bps[i] - bps[j]) for i, j in itertools.combinations(range(6), 2))
     radius = sep / 3
@@ -390,7 +399,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python")
     out["scriptFile"] = os.path.basename(__file__)
-    WITNESS_OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    atomic_write_json(WITNESS_OUT, out, indent=2, ensure_ascii=False)
     print(f"\nWrote: {WITNESS_OUT.name}")
     return 0
 

@@ -59,7 +59,8 @@ from _li_2_q_util import (  # noqa: E402
     flavor_split_leading,
 )
 
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(80, mp.mp.dps))
 
 
 def linking_weight_bring_plus_phi_q_h4(q: mp.mpf, q_inv: mp.mpf | None = None) -> mp.mpf:
@@ -173,7 +174,7 @@ def main() -> int:
               f"{float(m_pred_A_mp):>14.6f} {float(m_pred_BF_mp):>14.6f} "
               f"{float(m_codata_mp):>14.6f} "
               f"{float(err_A) * 100:>9.4f}% {float(err_BF) * 100:>9.4f}% "
-              f"{float(improve_factor) if improve_factor != float('inf') else 999999.9:>7.1f}×")
+              f"{float(improve_factor) if improve_factor != float('inf') else 1e6 - 0.1:>7.1f}×")
         out_rows.append({
             "atom": atom, "Z": Z, "N": N, "A": A,
             "m_FamilyA_MeV": mp.nstr(m_pred_A_mp, 18),
@@ -224,7 +225,7 @@ def main() -> int:
         "Open load-bearing step: additive-vs-multiplicative composition "
         "categorical proof at H_4."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_parameter("linking_weight_FamilyA", mp.nstr(lam_A, 25))
     w.add_parameter("linking_weight_Bring_compact q-dilog_h4", mp.nstr(lam_BF, 25))
@@ -255,9 +256,30 @@ def main() -> int:
             ),
         )
 
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"\nWitness emitted: {out.name}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

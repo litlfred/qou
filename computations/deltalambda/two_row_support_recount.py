@@ -52,6 +52,13 @@ carried by 10 other live files; tracked in bean qou-5wng.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from math import factorial
@@ -63,7 +70,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(REPO / "computations"))
 
-mp.dps = 65
+_WORK_DPS = 65
 
 
 def dim_irrep(lam: tuple[int, ...]) -> int:
@@ -94,6 +101,11 @@ def catalan(n: int) -> int:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     from qou_substrate.constants import Q_MP as Q_PROTON
     import schur_principal_mpmath as spm
 
@@ -212,7 +224,7 @@ def main() -> int:
         }
 
     out = Path(__file__).with_name("two-row-support-recount.json")
-    out.write_text(json.dumps(report, indent=2) + "\n")
+    atomic_write_json(out, report, indent=2, ensure_ascii=True)
     print(f"wrote {out.relative_to(REPO)}")
     return 0
 

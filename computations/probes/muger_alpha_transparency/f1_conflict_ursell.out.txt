@@ -1,0 +1,3 @@
+P1 strand conflicts (none): phi^T_3 = 0  ->  b3 = 0
+path 1-2-3: phi^T_3 = 1  ->  b3 = -1
+triangle: phi^T_3 = 2  ->  b3 = -2

@@ -308,7 +308,7 @@ def run_probe() -> tuple[dict, list[dict]]:
         cnt = _fcc_pair_dist_sq_counts(a_val, pts_fcc)
         pref = mp.mpf(2 * z_lo) / mp.mpf(a_val * (a_val - 1))
 
-        prod_split = mp.mpf(ce.mirror_displacement_mev(z_lo + 1, z_lo, a_val))
+        prod_split = mp.mpf(ce.mirror_displacement_mev(z_lo + 1, z_lo, a_val, cell="q0sq"))
         set_compute_dps(WORK_DPS)
 
         s_bare = mp.mpf(0)

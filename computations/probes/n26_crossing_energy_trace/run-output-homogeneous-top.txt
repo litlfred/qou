@@ -1,0 +1,3 @@
+H1: 150/150 homogeneous words match the product formula
+H2: product formula fails on 60/60 non-homogeneous words
+H1 True H2 True

@@ -1,0 +1,3 @@
+# Preregistration (2026-12-13, before running)
+(1) (2,2) and (3,1) highest-weight coefficients need total degree 12 (c deg 6/5, S(c) deg 6/7) -> N=12; estimated build cost ~400x the N=9 run (~10 h, Python); prediction if run: q^-8/dim_q(2,2) and q^-8/dim_q(3,1)... NOT run unless a faster equation builder exists. (pairing exponents: <lambda,2rho>=8 for both, hand-derived; dim_q(2,2)=[3][3][6]/[2], dim_q(3,1)=[4][2][6]/[2].)
+(2) First order in hbar: from w_j=q^{2(j-1)}/(1+q^2+q^4), q=e^hbar: w=(1/3-(2/3)hbar, 1/3, 1/3+(2/3)hbar)+O(hbar^2). Test: exact N=4 solve at q=1+eps, eps=1/100,1/1000: (w_j - 1/3)/hbar with hbar=ln q must tend to (-2/3,0,2/3); equivalently exact w_j equals the closed form. Falsified by mismatch with the closed form.

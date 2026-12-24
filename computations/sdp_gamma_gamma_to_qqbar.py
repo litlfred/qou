@@ -52,6 +52,32 @@ H_2 numbers here are unchanged and remain an H_2 statement about the s0 term.
 Output: sdp-gamma-gamma-to-qqbar.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -61,18 +87,17 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
 from experimental_constants import M_E_MEV
-from witness_base import WitnessBuilder
+from witness_base import WitnessBuilder, resolve_q0_anchor_payload_first
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps()
 
-VOL_FIGURE_EIGHT = mp.mpf("2.029883212819307")
-# CAL-2: m_μ/m_e from q_parameter registry (P31-triage Phase A).
-from q_parameter import MASS_RATIO_MU_E_STR as _MU_E_STR
-MASS_RATIO_MU_E  = mp.mpf(_MU_E_STR)
-HBAR_Q_SQ        = VOL_FIGURE_EIGHT / MASS_RATIO_MU_E
-HBAR_Q           = mp.sqrt(HBAR_Q_SQ)
-Q0               = mp.mpf(1) / (mp.mpf(1) - HBAR_Q)
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was solved here from
+# m_mu/m_e = Vol(4_1)/hbar_q^2 with a 16-digit Vol(4_1), the CAL-2 muon layer
+# (bean qou-1c4y).
+from q_parameter import q_at  # noqa: E402
+Q0               = q_at(mp.mp.dps)
 QI0              = mp.mpf(1) / Q0
 HA               = Q0 - QI0
 
@@ -163,12 +188,12 @@ def h2_breit_wheeler_demo():
     sym, alt = h2_psd_check(c1, c_sigma)
     tr_M = h2_markov_trace(c1, c_sigma)
     return {
-        "c_1": float(c1),
-        "c_sigma": float(c_sigma),
-        "sym_eigenvalue_at_q_0": float(sym),
-        "alt_eigenvalue_at_q_0": float(alt),
-        "psd_at_q_0": (sym >= 0) and (alt >= 0),
-        "tr_M_at_q_0": float(tr_M),
+        "c_1": fmt(c1),
+        "c_sigma": fmt(c_sigma),
+        "sym_eigenvalue_at_q_0": fmt(sym),
+        "alt_eigenvalue_at_q_0": fmt(alt),
+        "psd_at_q_0": bool((sym >= 0) and (alt >= 0)),
+        "tr_M_at_q_0": fmt(tr_M),
     }
 
 
@@ -225,11 +250,11 @@ def main():
     print("━━ H_2 demo: σ_0³ trefoil = electron γγ → e⁻e⁺")
     print("─" * 78)
     bw = h2_breit_wheeler_demo()
-    print(f"  T_w = ({bw['c_1']:.4f})·1 + ({bw['c_sigma']:.4f})·σ_0")
-    print(f"  sym eigenvalue at q_0 = {bw['sym_eigenvalue_at_q_0']:.4f}")
-    print(f"  alt eigenvalue at q_0 = {bw['alt_eigenvalue_at_q_0']:.4f}")
+    print(f"  T_w = ({mp.nstr(mp.mpf(bw['c_1']), 6)})·1 + ({mp.nstr(mp.mpf(bw['c_sigma']), 6)})·σ_0")
+    print(f"  sym eigenvalue at q_0 = {mp.nstr(mp.mpf(bw['sym_eigenvalue_at_q_0']), 6)}")
+    print(f"  alt eigenvalue at q_0 = {mp.nstr(mp.mpf(bw['alt_eigenvalue_at_q_0']), 6)}")
     print(f"  PSD at q_0?            = {bw['psd_at_q_0']}")
-    print(f"  tr_M at q_0            = {bw['tr_M_at_q_0']:.4f}")
+    print(f"  tr_M at q_0            = {mp.nstr(mp.mpf(bw['tr_M_at_q_0']), 6)}")
     print()
     print("  Interpretation: σ_0³ is NOT PSD — the alt eigenvalue above is")
     print("  negative.  That is the parity rule, not an accident of q_0:")
@@ -325,7 +350,10 @@ def main():
             "to uniquely pick the 11-crossing canonical T_w."
         )
     )
-    out_path = w.save()
+    # Stamp the pin the payload was computed at (payload first, so a
+    # QOU_Q0_ANCHOR=muon run is labelled muon).
+    _anchor, _q0v = resolve_q0_anchor_payload_first({"q0": fmt(Q0)}, __file__)
+    out_path = _save_silent_witness(w, {"q0Anchor": _anchor, "q0Value": _q0v})
     print(f"Witness: {out_path.name}")
 
 

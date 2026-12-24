@@ -21,6 +21,32 @@ root-of-unity colored Jones (RT-derived).
 
 Status: EXPLORATORY.
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import subprocess
@@ -74,12 +100,12 @@ def main():
             print(f"{N:<4} exp(2πi/{N}){'':<10} {float(abs(tr)):<14.6f} {float(mp.arg(tr)):<18.6f} {complex(tr)}")
             results.append({
                 "N": N,
-                "q_real": float(q.real),
-                "q_imag": float(q.imag),
-                "tr_M_real": float(tr.real),
-                "tr_M_imag": float(tr.imag),
-                "tr_M_magnitude": float(abs(tr)),
-                "tr_M_arg_radians": float(mp.arg(tr)),
+                "q_real": mp.nstr(q.real, 50),
+                "q_imag": mp.nstr(q.imag, 50),
+                "tr_M_real": mp.nstr(tr.real, 50),
+                "tr_M_imag": mp.nstr(tr.imag, 50),
+                "tr_M_magnitude": mp.nstr(abs(tr), 50),
+                "tr_M_arg_radians": mp.nstr(mp.arg(tr), 50),
             })
         except Exception as e:
             print(f"{N:<4} exp(2πi/{N})    FAILED: {e}")
@@ -126,8 +152,8 @@ def main():
             "N_values_tested": N_values,
         },
         "tr_M_at_q0_real": {
-            "q": float(Q_0),
-            "tr_M": float(tr_at_q0.real if hasattr(tr_at_q0, 'real') else tr_at_q0),
+            "q": mp.nstr(Q_0, 50),
+            "tr_M": mp.nstr(tr_at_q0.real if hasattr(tr_at_q0, 'real') else tr_at_q0, 50),
         },
         "tr_M_at_root_of_unity": results,
         "interpretation": (
@@ -152,9 +178,9 @@ def main():
         ),
     }
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out_path = WitnessBuilder.wrap_legacy(
+    out_path = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "rt-habiro-borromean-cross-validation", witness, script_path=__file__, engine="mpmath",
-    ).save()
+    ))
     print(f"\nWitness: {out_path.relative_to(Path.cwd())}")
 
 

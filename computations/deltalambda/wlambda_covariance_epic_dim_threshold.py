@@ -140,7 +140,10 @@ def main() -> int:
             source=("Σ dim²·ω₃=0 (closed) but Σ dim³·ω₃=cov≠0 (non-holonomic), all n≤12 — the dim²→dim³ "
                     "threshold. A1 (exact eval) and A5 (genus) both fail here; the extra dim factor is "
                     "non-shifted-symmetric. A1 eliminated (route #12). No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact combinatorial partition-dimension threshold analysis for Plancherel covariance; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

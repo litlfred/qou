@@ -59,8 +59,8 @@ but a general-`n` positivity theorem is not in the tree.
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Basic
+import Mathlib.Tactic.LinearCombination
 
 namespace QOU.MassTheory.BlockMeasure
 
@@ -114,16 +114,16 @@ noncomputable def entangledSupp (a b : A) : Finset Λ :=
 /-- If no block separates `a` from `b`, their Markov traces agree. -/
 theorem trM_eq_of_entangledSupp_empty {a b : A} (h : D.entangledSupp a b = ∅) :
     D.trM a = D.trM b := by
-  classical
   rw [D.pairing, D.pairing]
   refine sum_congr rfl fun l _ => ?_
-  have hl : D.χ l a = D.χ l b := by
-    by_contra hne
+  if hχ : D.χ l a = D.χ l b then
+    rw [hχ]
+  else
+    exfalso
     have hmem : l ∈ D.entangledSupp a b := by
-      simp [entangledSupp, hne]
+      simp [entangledSupp, hχ]
     rw [h] at hmem
-    simp at hmem
-  rw [hl]
+    exact Finset.notMem_empty l hmem
 
 /-- Character support of `x`: the blocks on which its character is nonzero.
 A lower bound for the block support (a nonzero traceless block is invisible). -/
@@ -142,20 +142,20 @@ theorem level_le_top (E : Λ → ℕ) (x : A) : D.level E x ≤ univ.sup E :=
 
 end CommRing
 
-section Field
+section Dimension
 
-variable {R : Type*} [Field R] [DecidableEq R] {A : Type*} [Ring A] {Λ : Type*} [Fintype Λ]
+variable {R : Type*} [CommRing R] [DecidableEq R] {A : Type*} [Ring A] {Λ : Type*} [Fintype Λ]
 variable (D : FrobeniusPairingData R A Λ)
 
 omit [DecidableEq R] in
 /-- **The trace is an expectation.** With every block of nonzero dimension, the
 Markov trace is the `blockMass`-weighted sum of the normalised characters. -/
-theorem trM_eq_expectation (hdim : ∀ l, (D.dim l : R) ≠ 0) (x : A) :
-    D.trM x = ∑ l, D.blockMass l * (D.χ l x / D.dim l) := by
+theorem trM_eq_expectation (hdim : ∀ l, IsUnit (D.dim l : R)) (x : A) :
+    D.trM x = ∑ l, D.blockMass l * (D.χ l x * Ring.inverse (D.dim l : R)) := by
   rw [D.pairing]
   refine sum_congr rfl fun l _ => ?_
   unfold blockMass
-  field_simp [hdim l]
+  linear_combination (-(D.y l * D.χ l x)) * Ring.mul_inverse_cancel _ (hdim l)
 
 /-- At the unit, the character support is everything: `χ_λ(1) = dim V_λ ≠ 0`. -/
 theorem charSupp_one (hdim : ∀ l, (D.dim l : R) ≠ 0) : D.charSupp 1 = univ := by
@@ -175,11 +175,11 @@ theorem level_le_level_one (hdim : ∀ l, (D.dim l : R) ≠ 0) (E : Λ → ℕ) 
   rw [D.level_one_eq_top hdim E]
   exact D.level_le_top E x
 
-end Field
+end Dimension
 
 section Ordered
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 variable {A : Type*} [Ring A] {Λ : Type*} [Fintype Λ]
 variable (D : FrobeniusPairingData R A Λ)
 
@@ -195,21 +195,25 @@ theorem blockMass_nonneg (hy : D.IsProbability) (l : Λ) : 0 ≤ D.blockMass l :
 /-- **Convexity bound.** Under a probability block measure the Markov trace is a
 convex combination of the normalised characters, hence bounded by any common
 upper bound of them. This fails for a weight family that does not sum to `1`. -/
-theorem trM_le_of_normalised_le (hy : D.IsProbability) (hdim : ∀ l, (D.dim l : R) ≠ 0)
-    {x : A} {M : R} (hM : ∀ l, D.χ l x / D.dim l ≤ M) : D.trM x ≤ M := by
-  rw [D.trM_eq_expectation hdim x]
-  calc ∑ l, D.blockMass l * (D.χ l x / D.dim l)
-      ≤ ∑ l, D.blockMass l * M :=
-        sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (hM l) (D.blockMass_nonneg hy l)
-    _ = M := by rw [← sum_mul, D.blockMass_sum_eq_one, one_mul]
+theorem trM_le_of_normalised_le (hy : D.IsProbability)
+    {x : A} {M : R} (hM : ∀ l, D.χ l x ≤ M * D.dim l) : D.trM x ≤ M := by
+  rw [D.pairing]
+  calc ∑ l, D.y l * D.χ l x
+      ≤ ∑ l, D.y l * (M * D.dim l) :=
+        sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (hM l) (hy l)
+    _ = M * ∑ l, D.blockMass l := by
+        rw [mul_sum]; exact sum_congr rfl fun l _ => by unfold blockMass; ring
+    _ = M := by rw [D.blockMass_sum_eq_one, mul_one]
 
 /-- The mirror lower bound. -/
-theorem le_trM_of_le_normalised (hy : D.IsProbability) (hdim : ∀ l, (D.dim l : R) ≠ 0)
-    {x : A} {m : R} (hm : ∀ l, m ≤ D.χ l x / D.dim l) : m ≤ D.trM x := by
-  rw [D.trM_eq_expectation hdim x]
-  calc m = ∑ l, D.blockMass l * m := by rw [← sum_mul, D.blockMass_sum_eq_one, one_mul]
-    _ ≤ ∑ l, D.blockMass l * (D.χ l x / D.dim l) :=
-        sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (hm l) (D.blockMass_nonneg hy l)
+theorem le_trM_of_le_normalised (hy : D.IsProbability)
+    {x : A} {m : R} (hm : ∀ l, m * D.dim l ≤ D.χ l x) : m ≤ D.trM x := by
+  rw [D.pairing]
+  calc m = m * ∑ l, D.blockMass l := by rw [D.blockMass_sum_eq_one, mul_one]
+    _ = ∑ l, D.y l * (m * D.dim l) := by
+        rw [mul_sum]; exact sum_congr rfl fun l _ => by unfold blockMass; ring
+    _ ≤ ∑ l, D.y l * D.χ l x :=
+        sum_le_sum fun l _ => mul_le_mul_of_nonneg_left (hm l) (hy l)
 
 end Ordered
 

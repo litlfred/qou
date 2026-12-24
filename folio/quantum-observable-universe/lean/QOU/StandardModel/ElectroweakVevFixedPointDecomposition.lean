@@ -162,40 +162,30 @@ end SymbolicCountingRules
 
 /-! ## Section 4: Cubic shape and strict monotonicity over ordered fields -/
 
-/-- The cubic shape `P(α) = c·H·α³ − H·α² + T·α − 1`. -/
+/-- The cubic shape `P(α) = −σ·c·H·α³ + σ·H·α² + T·α − 1`, with `σ = ewLoopSign`. -/
 def ewShapeCubic {R : Type*} [CommRing R] (T H c α : R) : R :=
-  c * H * α ^ 3 - H * α ^ 2 + T * α - 1
+  -(ewLoopSign * (c * H)) * α ^ 3 + ewLoopSign * H * α ^ 2 + T * α - 1
 
 theorem ewFixedPointCubicP_eq_shape {K : Type*} [Field K] [CharZero K] (p q α : K) :
     ewFixedPointCubicP p q α =
-      ewShapeCubic (ewFixedPointConstP p q) (ewHabiroNormP p q) ((hbarQ q) ^ 2) α := by
+      ewShapeCubic (ewFixedPointConstP p q) (ewHabiroNormP p q) (ewLoopContraction q) α := by
   unfold ewFixedPointCubicP ewShapeCubic
   ring
 
 /-- `ewShapeCubic T H c` is strictly increasing on `[0, 2/T]` over any strict ordered field when
-`T > 0`, `H ≥ 0`, `c ≥ 0`, and `4H < T²`. -/
+`T > 0`, `H ≥ 0`, `c ≥ 0`, and `12·c·H + 4·H·T < T³`. The bound covers both loop signs. -/
 theorem ewShapeCubic_strictMonoOn
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {T H c : K} (hT : 0 < T) (hH : 0 ≤ H) (hc : 0 ≤ c) (hHT : 4 * H < T ^ 2) :
+    {T H c : K} (hT : 0 < T) (hH : 0 ≤ H) (hc : 0 ≤ c) (hHT : 12 * c * H + 4 * H * T < T ^ 3) :
     StrictMonoOn (ewShapeCubic T H c) (Set.Icc 0 (2 / T)) := by
   intro a ha b hb hab
-  have hab4 : a + b ≤ 4 / T := by
-    have : (4 : K) / T = 2 / T + 2 / T := by ring
-    rw [this]; linarith [ha.2, hb.2]
-  have h1 : H * (a + b) ≤ H * (4 / T) := mul_le_mul_of_nonneg_left hab4 hH
-  have h2 : H * (4 / T) < T := by
-    have e : H * (4 / T) = 4 * H / T := by ring
-    rw [e, div_lt_iff₀ hT]
-    nlinarith
-  have h3 : 0 ≤ c * H * (b ^ 2 + a * b + a ^ 2) :=
-    mul_nonneg (mul_nonneg hc hH)
-      (by nlinarith [mul_nonneg ha.1 hb.1, sq_nonneg a, sq_nonneg b])
-  have hK : 0 < c * H * (b ^ 2 + a * b + a ^ 2) - H * (a + b) + T := by linarith
+  have haT : a * T ≤ 2 := (le_div_iff₀ hT).mp ha.2
+  have hbT : b * T ≤ 2 := (le_div_iff₀ hT).mp hb.2
+  have hK := ewShape_factor_pos hT hH hc hHT ha.1 hb.1 haT hbT
   have hd : ewShapeCubic T H c b - ewShapeCubic T H c a =
-      (b - a) * (c * H * (b ^ 2 + a * b + a ^ 2) - H * (a + b) + T) := by
+      (b - a) * (ewLoopSign * (H * (a + b) - c * H * (b ^ 2 + a * b + a ^ 2)) + T) := by
     unfold ewShapeCubic; ring
-  have : 0 < (b - a) * (c * H * (b ^ 2 + a * b + a ^ 2) - H * (a + b) + T) :=
-    mul_pos (by linarith) hK
+  have := mul_pos (sub_pos.mpr hab) hK
   linarith
 
 /-! ## Section 5: Symbolic decomposition of `ElectroweakVevFixedPointClassP` -/
@@ -206,8 +196,8 @@ class EwVevHypothesesP {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRin
   assembly : Nv = treeTerm + zeroMode + s * αloop * ewHabiroNormP p q * (1 - c * αloop)
   tree : treeTerm = ewDressedTreeComplexity q
   zero_mode : zeroMode = carrierRuleZeroModeP p (ewSeifertGenusSum : K)
-  sign : s = -1
-  c_loop : c = (hbarQ q) ^ 2
+  sign : s = ewLoopSign
+  c_loop : c = ewLoopContraction q
   self_consistency : αloop * Nv = 1
 
 theorem ewVevHypothesesP_imp_class {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]

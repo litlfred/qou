@@ -32,7 +32,7 @@ def main() -> int:
     print("pair       " + "".join(f"{k:>16}" for k in laws))
     for nm, z1, z2, A in P.MIR.PAIRS:
         split = P.MIR.split_ame(z1, z2, A)
-        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A))  # c = 1 on this branch
+        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A, cell="one"))  # c = 1 on this branch
         line = f"{nm:<10}"
         for k, f in laws.items():
             c = f(A) / mp.cbrt(A)

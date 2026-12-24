@@ -1,0 +1,1 @@
+Let $\psi$ be an $\mathrm{Sp}(2)$-invariant volume form on $S^4$. Then $(\mathbb{HP}^1,\psi)$ is a tetraplectic manifold. In fact, in \cite{foth2002} the construction of invariant tetraplectic structures on all quaternionic flag manifolds was given. $\bigcirc$

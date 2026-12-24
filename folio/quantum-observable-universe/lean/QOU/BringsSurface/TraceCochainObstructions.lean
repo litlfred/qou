@@ -1,8 +1,8 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -65,30 +65,52 @@ end Hecke
 
 section ConventionD
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Closed form of `2 z_D − h` with `z_D = q³/(q²+1)` and `h = q − q⁻¹`. -/
-theorem twice_zD_sub_h (q : K) (hq : 0 < q) :
-    2 * (q ^ 3 / (q ^ 2 + 1)) - (q - q⁻¹) = (q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
-  have hq0 : q ≠ 0 := hq.ne'
-  have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Closed form of `2 z_D − h` with `z_D = q³ · u⁻¹` (`u = q² + 1`) and `h = q − q⁻¹`. -/
+theorem twice_zD_sub_h (q u : Kˣ) (hu : (u : K) = (q : K) ^ 2 + 1) :
+    2 * ((q : K) ^ 3 * (↑u⁻¹ : K)) - ((q : K) - (↑q⁻¹ : K)) =
+      ((q : K) ^ 4 + 1) * (↑q⁻¹ : K) * (↑u⁻¹ : K) := by
+  calc 2 * ((q : K) ^ 3 * (↑u⁻¹ : K)) - ((q : K) - (↑q⁻¹ : K))
+      = 2 * ((q : K) ^ 3 * ((q : K) * (↑q⁻¹ : K)) * (↑u⁻¹ : K)) -
+          ((q : K) * ((q : K) * (↑q⁻¹ : K)) - (↑q⁻¹ : K)) * ((u : K) * (↑u⁻¹ : K)) := by
+        rw [q.mul_inv, u.mul_inv]
+        ring
+    _ = ((q : K) ^ 4 + 1) * (↑q⁻¹ : K) * (↑u⁻¹ : K) := by
+        rw [hu]
+        ring
 
 /-- **Edge reversal is not a sign flip for the trace.** For a linear trace with
 `tr 1 = 1`, `tr σ = z_D` and the Hecke relation at `h = q − q⁻¹`, the sum
 `tr σ + tr σ⁻¹` is strictly positive for every `q > 0`, so it is never `0`. -/
 theorem trace_add_inverse_conventionD_pos {A : Type*} [Ring A] [Algebra K A]
-    (tr : A →ₗ[K] K) (σ s : A) (q : K) (hq : 0 < q)
-    (hquad : σ * σ = (q - q⁻¹) • σ + 1) (hinv : σ * s = 1)
-    (hone : tr 1 = 1) (hz : tr σ = q ^ 3 / (q ^ 2 + 1)) :
+    (tr : A →ₗ[K] K) (σ s : A) (q u : Kˣ)
+    (hq : (0 : K) < (q : K)) (hu : (u : K) = (q : K) ^ 2 + 1)
+    (hquad : σ * σ = ((q : K) - (↑q⁻¹ : K)) • σ + 1) (hinv : σ * s = 1)
+    (hone : tr 1 = 1) (hz : tr σ = (q : K) ^ 3 * (↑u⁻¹ : K)) :
     0 < tr σ + tr s := by
-  rw [trace_inverse_eq tr σ s (q - q⁻¹) hquad hinv, hone, mul_one, hz]
-  have : q ^ 3 / (q ^ 2 + 1) + (q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹))
-      = (q ^ 4 + 1) / (q * (q ^ 2 + 1)) := by
-    rw [← twice_zD_sub_h q hq]; ring
-  rw [this]
-  positivity
+  rw [trace_inverse_eq tr σ s ((q : K) - (↑q⁻¹ : K)) hquad hinv, hone, mul_one, hz]
+  have hsum :
+      (q : K) ^ 3 * (↑u⁻¹ : K) + ((q : K) ^ 3 * (↑u⁻¹ : K) - ((q : K) - (↑q⁻¹ : K))) =
+        ((q : K) ^ 4 + 1) * (↑q⁻¹ : K) * (↑u⁻¹ : K) := by
+    rw [← twice_zD_sub_h q u hu]
+    ring
+  rw [hsum]
+  have hqinv_pos : (0 : K) < (↑q⁻¹ : K) := by
+    by_contra hle
+    push_neg at hle
+    have hnp : (q : K) * (↑q⁻¹ : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq.le hle
+    rw [q.mul_inv] at hnp
+    exact not_lt_of_ge hnp zero_lt_one
+  have hu_pos : (0 : K) < (u : K) := by rw [hu]; positivity
+  have huinv_pos : (0 : K) < (↑u⁻¹ : K) := by
+    by_contra hle
+    push_neg at hle
+    have hnp : (u : K) * (↑u⁻¹ : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu_pos.le hle
+    rw [u.mul_inv] at hnp
+    exact not_lt_of_ge hnp zero_lt_one
+  exact mul_pos (mul_pos (by positivity) hqinv_pos) huinv_pos
 
 end ConventionD
 
@@ -112,9 +134,9 @@ theorem card_smul_eq_zero_of_coboundary (d : F → E → R) (hclosed : ∀ e, �
   simp only [hconst, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at this
   exact this
 
-/-- Over a field of characteristic zero with at least one face, the only
+/-- Over an integral domain of characteristic zero with at least one face, the only
 constant coboundary is `0`. -/
-theorem const_eq_zero_of_coboundary {K : Type*} [Field K] [CharZero K]
+theorem const_eq_zero_of_coboundary {K : Type*} [CommRing K] [NoZeroDivisors K] [CharZero K]
     [Nonempty F] (d : F → E → K) (hclosed : ∀ e, ∑ f, d f e = 0)
     (α : E → K) (c : K) (hconst : ∀ f, ∑ e, d f e * α e = c) : c = 0 := by
   have h := card_smul_eq_zero_of_coboundary d hclosed α c hconst

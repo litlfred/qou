@@ -36,79 +36,98 @@ The partial-trace matrix itself is computed in the probe (it is a 2×2
 calculation); what is proved here is the scalar-iff-`q² = 1` step, which is the
 step a numerical evaluation at one `q` cannot establish.
 
-Base ring: a generic `Field K` with `(4 : K) ≠ 0`; the two hypotheses
-`q ≠ 0` and `q² + 1 ≠ 0` are exactly the denominators.  No `ℝ`.
+Base ring: a generic `[CommRing K] [Invertible (2 : K)]`; the units `q : Kˣ`
+and `u : Kˣ` witnessing `q² + 1` carry the two denominators, and `[NoZeroDivisors K]`
+supplies the zero-product converse. No `ℝ`.
 -/
 
 namespace QOU.Mass.RouteCPivotalVsCount
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Convention-D (pivotal) Markov parameter on spin-½: `q³ / (q² + 1)`. -/
-def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
+/-- Convention-D (pivotal) Markov parameter on spin-½: `q³ / (q² + 1)`, with `u : Kˣ`
+witnessing `q² + 1`. -/
+def zD (q u : Kˣ) : K := (q : K) ^ 3 * (↑u⁻¹ : K)
 
 /-- Ordinary-trace (count-shaped) Markov parameter on spin-½: `(3q − q⁻¹) / 4`. -/
-def zJ (q : K) : K := (3 * q - q⁻¹) / 4
+def zJ [Invertible (2 : K)] (q : Kˣ) : K :=
+  (3 * (q : K) - (↑q⁻¹ : K)) * ⅟(2 : K) ^ 2
 
 /-- The exact difference: a double root at `q = 1` (and at `q = −1`), so the two
 parameters share value and slope there and part at second order. -/
-theorem zJ_sub_zD (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h4 : (4 : K) ≠ 0) :
-    zJ q - zD q = -((q ^ 2 - 1) ^ 2) / (4 * q * (q ^ 2 + 1)) := by
+theorem zJ_sub_zD [Invertible (2 : K)] (q u : Kˣ) (hu : (u : K) = (q : K) ^ 2 + 1) :
+    zJ q - zD q u =
+      -((q : K) ^ 2 - 1) ^ 2 * (⅟(2 : K) ^ 2 * (↑q⁻¹ : K) * (↑u⁻¹ : K)) := by
   unfold zJ zD
-  field_simp
-  ring
+  calc (3 * (q : K) - (↑q⁻¹ : K)) * ⅟(2 : K) ^ 2 - (q : K) ^ 3 * (↑u⁻¹ : K)
+      = (3 * (q : K) * ((q : K) * (↑q⁻¹ : K)) - (↑q⁻¹ : K)) *
+          ⅟(2 : K) ^ 2 * ((u : K) * (↑u⁻¹ : K)) -
+          (q : K) ^ 3 * ((q : K) * (↑q⁻¹ : K)) * (((2 : K) * ⅟(2 : K)) ^ 2) * (↑u⁻¹ : K) := by
+        rw [q.mul_inv, u.mul_inv, mul_invOf_self]
+        ring
+    _ = -((q : K) ^ 2 - 1) ^ 2 * (⅟(2 : K) ^ 2 * (↑q⁻¹ : K) * (↑u⁻¹ : K)) := by
+        rw [hu]
+        ring
 
-/-- Both parameters are `1/2` at `q = 1`. -/
-theorem zD_one : zD (1 : K) = 1 / 2 := by
-  unfold zD; norm_num
+/-- Both parameters are `1/2` (`⅟2`) at `q = 1` (`u = 2`). -/
+theorem zD_one [Invertible (2 : K)] :
+    zD (1 : Kˣ) (unitOfInvertible (2 : K)) = ⅟(2 : K) := by
+  unfold zD
+  have h2 : (↑((unitOfInvertible (2 : K))⁻¹) : K) = ⅟(2 : K) := rfl
+  rw [Units.val_one, h2, one_pow, one_mul]
 
-theorem zJ_one (h2 : (2 : K) ≠ 0) (h4 : (4 : K) ≠ 0) : zJ (1 : K) = 1 / 2 := by
+theorem zJ_one [Invertible (2 : K)] : zJ (1 : Kˣ) = ⅟(2 : K) := by
   unfold zJ
-  rw [inv_one, div_eq_div_iff h4 h2]
-  norm_num
+  have h1 : (↑((1 : Kˣ)⁻¹) : K) = 1 := rfl
+  rw [Units.val_one, h1]
+  linear_combination ⅟(2 : K) * mul_invOf_self (2 : K)
 
 /-- The two parameters coincide iff `q² = 1`. -/
-theorem zJ_eq_zD_iff (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (h4 : (4 : K) ≠ 0) :
-    zJ q = zD q ↔ q ^ 2 = 1 := by
-  rw [← sub_eq_zero, zJ_sub_zD q hq hq2 h4]
-  have hden : (4 * q * (q ^ 2 + 1)) ≠ 0 := by
-    apply mul_ne_zero (mul_ne_zero h4 hq) hq2
+theorem zJ_eq_zD_iff [NoZeroDivisors K] [Invertible (2 : K)]
+    (q u : Kˣ) (hu : (u : K) = (q : K) ^ 2 + 1) :
+    zJ q = zD q u ↔ (q : K) ^ 2 = 1 := by
+  rw [← sub_eq_zero, zJ_sub_zD q u hu]
   constructor
   · intro h
-    have : -((q ^ 2 - 1) ^ 2) = 0 := by
-      rcases div_eq_zero_iff.mp h with h' | h'
-      · exact h'
-      · exact absurd h' hden
-    have h0 : (q ^ 2 - 1) ^ 2 = 0 := by linear_combination -this
-    exact sub_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h0)
+    have hmul := congrArg (fun x => x * (4 * (q : K) * (u : K))) h
+    simp only [zero_mul] at hmul
+    have h0 : -((q : K) ^ 2 - 1) ^ 2 = 0 := by
+      calc -((q : K) ^ 2 - 1) ^ 2
+          = -((q : K) ^ 2 - 1) ^ 2 * (((2 : K) * ⅟(2 : K)) ^ 2) *
+              ((↑q⁻¹ : K) * (q : K)) * ((↑u⁻¹ : K) * (u : K)) := by
+              rw [mul_invOf_self, q.inv_mul, u.inv_mul, one_pow, mul_one, mul_one, mul_one]
+        _ = (-((q : K) ^ 2 - 1) ^ 2 * (⅟(2 : K) ^ 2 * (↑q⁻¹ : K) * (↑u⁻¹ : K))) *
+              (4 * (q : K) * (u : K)) := by ring
+        _ = 0 := hmul
+    have hsq : ((q : K) ^ 2 - 1) ^ 2 = 0 := by linear_combination -h0
+    exact sub_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsq)
   · intro h
-    rw [h]; simp
+    rw [h]
+    ring
 
 /-- The unweighted partial trace of the R-matrix over the closed strand is
 `diag(2q − q⁻¹, q)` (computed in the probe); it is scalar iff its two diagonal
-entries agree, i.e. iff `q² = 1`.  This is the step that makes the ordinary
+entries agree, i.e. iff `q² = 1`. This is the step that makes the ordinary
 trace fail the Markov property away from `q = ±1`. -/
-theorem ordinary_partial_trace_scalar_iff (q : K) (hq : q ≠ 0) :
-    2 * q - q⁻¹ = q ↔ q ^ 2 = 1 := by
+theorem ordinary_partial_trace_scalar_iff (q : Kˣ) :
+    2 * (q : K) - (↑q⁻¹ : K) = (q : K) ↔ (q : K) ^ 2 = 1 := by
   constructor
   · intro h
-    have h' : q = q⁻¹ := by linear_combination h
-    have : q * q = 1 := by
-      calc q * q = q * q⁻¹ := by rw [← h']
-        _ = 1 := mul_inv_cancel₀ hq
-    simpa [sq] using this
+    have h' : (q : K) = (↑q⁻¹ : K) := by linear_combination h
+    calc (q : K) ^ 2 = (q : K) * (q : K) := sq (q : K)
+      _ = (q : K) * (↑q⁻¹ : K) := by rw [← h']
+      _ = 1 := q.mul_inv
   · intro h
-    have hinv : q⁻¹ = q := by
-      have : q * q = 1 := by simpa [sq] using h
-      calc q⁻¹ = q⁻¹ * (q * q) := by rw [this, mul_one]
-        _ = q := by field_simp
-    rw [hinv]; ring
+    have hinv : (↑q⁻¹ : K) = (q : K) := by
+      calc (↑q⁻¹ : K) = (↑q⁻¹ : K) * (q : K) ^ 2 := by rw [h, mul_one]
+        _ = ((↑q⁻¹ : K) * (q : K)) * (q : K) := by ring
+        _ = (q : K) := by rw [q.inv_mul, one_mul]
+    rw [hinv]
+    ring
 
-
-/-- **Agreement of `zJ` and `zD` at `q = 1` (`qou-7p7d`).**
-Over any field with `(2 : K) ≠ 0` and `(4 : K) ≠ 0`, `zJ (1 : K) = zD (1 : K)`. -/
-theorem zJ_one_eq_zD_one (h2 : (2 : K) ≠ 0) (h4 : (4 : K) ≠ 0) :
-    zJ (1 : K) = zD (1 : K) := by
-  rw [zJ_one h2 h4, zD_one]
+/-- **Agreement of `zJ` and `zD` at `q = 1` (`qou-7p7d`).** -/
+theorem zJ_one_eq_zD_one [Invertible (2 : K)] :
+    zJ (1 : Kˣ) = zD (1 : Kˣ) (unitOfInvertible (2 : K)) := by
+  rw [zJ_one, zD_one]
 
 end QOU.Mass.RouteCPivotalVsCount

@@ -99,10 +99,12 @@ _COMP = _HERE.parent
 for _p in (str(_COMP), str(_COMP / "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+from _precision import set_compute_dps  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 
 COMP = str(_COMP)
-mp.mp.dps = 60
+set_compute_dps(60)
 
 # q0 label corrected (bean qou-9ugp): the read below resolves the PROTON pin,
 # so the old convention label described one this producer no longer follows.
@@ -414,21 +416,41 @@ def main() -> int:
     )
 
     # ---- 4. STEELMAN coherence scan: hypothetical FREE m (falsification only) --
-    def bisect(f, a, b):
-        fa, fb = f(mp.mpf(a)), f(mp.mpf(b))
+    # Transcendental steelman diagnostics (targeting measured AME ratios T3, T4)
+    # are isolated on rational brackets with a proved sign change (sdx8).
+    def _bracket_root(f, a, b):
+        lo, hi = mp.mpf(a), mp.mpf(b)
+        fa, fb = f(lo), f(hi)
         if fa * fb > 0:
             return None
-        return mp.findroot(f, (mp.mpf(a), mp.mpf(b)), solver="bisect", tol=mp.mpf(10) ** -30)
+        if fa == 0:
+            return lo
+        if fb == 0:
+            return hi
+        s_lo = 1 if fa > 0 else -1
+        tol = mp.mpf(10) ** (-35)
+        while hi - lo > tol:
+            mid = (lo + hi) / 2
+            if mid == lo or mid == hi:
+                break
+            fm = f(mid)
+            if fm == 0:
+                return mid
+            if (1 if fm > 0 else -1) == s_lo:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2
 
     steelman = {}
     # WRITHE: fix rho4=T4, read rho3 (and vice versa).  det even in m => bar-even == raw.
-    mw = bisect(lambda m: b_writhe(4, m) / b_writhe(2, m) - T4, "0.30", "0.4472")
+    mw = _bracket_root(lambda m: b_writhe(4, m) / b_writhe(2, m) - T4, "0.30", "0.4472")
     if mw is not None:
         r3 = b_writhe(3, mw) / b_writhe(2, mw)
         steelman["writhe_fix_rho4"] = {
             "m": mp.nstr(mw, 8), "rho3_forced": mp.nstr(r3, 6),
             "rho3_target": mp.nstr(T3, 6), "rho3_err_pct": mp.nstr((r3 / T3 - 1) * 100, 4)}
-    mw3 = bisect(lambda m: b_writhe(3, m) / b_writhe(2, m) - T3, "0.05", "0.4472")
+    mw3 = _bracket_root(lambda m: b_writhe(3, m) / b_writhe(2, m) - T3, "0.05", "0.4472")
     if mw3 is not None:
         r4 = b_writhe(4, mw3) / b_writhe(2, mw3)
         steelman["writhe_fix_rho3"] = {
@@ -463,7 +485,8 @@ def main() -> int:
                                   <= max(iso_rho4_at_0, iso_rho4_at_1)),
         "note": "rho4 monotone in (~3,~6); cannot reach strong target 13.03"}
     # ISO bar-even: where det(I-mS) first turns negative (unphysical) and rho4 there.
-    m_neg = bisect(lambda m: det_iso(4, -m), "0.01", "0.9")  # 1-3m=0 -> m=1/3
+    # det_iso(4, -m) = (1 - 3m)(1 + m)^3 = 0 => exact rational root 1/3 (exact_algebraic, sdx8).
+    m_neg = real_root_in([3, -1], 0, 1).approx()
     steelman["iso_bareven_unphysical_at"] = {
         "m_det_neg": (mp.nstr(m_neg, 6) if m_neg else "n/a"),
         "rho4_even_just_below": mp.nstr(
@@ -478,7 +501,7 @@ def main() -> int:
     # instead of assuming it: rho4_even DOES reach T4 inside the physical window.
     r4_even = lambda m: mp.re(bar_even(b_iso, 4, m) / bar_even(b_iso, 2, m))   # noqa: E731
     r3_even = lambda m: mp.re(bar_even(b_iso, 3, m) / bar_even(b_iso, 2, m))   # noqa: E731
-    m_even = bisect(lambda m: r4_even(m) - T4, "0.01", "0.32")
+    m_even = _bracket_root(lambda m: r4_even(m) - T4, "0.01", "0.32")
     if m_even is not None:
         steelman["iso_bareven_fix_rho4"] = {
             "m": mp.nstr(m_even, 8),

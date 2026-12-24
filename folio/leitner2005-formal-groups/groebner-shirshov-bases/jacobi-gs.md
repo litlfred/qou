@@ -1,4 +1,4 @@
-**Proposition 3.2.1.** Let $\mathfrak{g}$ be a free module over $k$, a commutative ring with unity, and assume that $\mathfrak{g}$ has a skew-symmetric pairing $[\ ,\ ]\colon\mathfrak{g}\otimes\mathfrak{g}\to\mathfrak{g}$. Choose a basis $\mathfrak{g} = k\langle x_\alpha\rangle_{\alpha\in A}$ and suppose that $A$ is well ordered by $<$. Let $J$ be the two sided-ideal of $T\mathfrak{g}$
+**Proposition 3.2.1.** Let $\mathfrak{g}$ be a free module over $k$, a commutative ring with unity, and assume that $\mathfrak{g}$ has a skew-symmetric pairing ($[x,x] = 0$) $[\ ,\ ]\colon\mathfrak{g}\otimes\mathfrak{g}\to\mathfrak{g}$. Choose a basis $\mathfrak{g} = k\langle x_\alpha\rangle_{\alpha\in A}$, finite or infinite, and suppose that $A$ is well ordered by $<$. Let $J$ be the two sided-ideal of $T\mathfrak{g}$
 
 $$
 J := (xy - yx - [x, y] \mid x, y\in\mathfrak{g})

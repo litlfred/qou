@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gross-wilczek1973",
+  "type": "article-journal",
+  "title": "Ultraviolet Behavior of Non-Abelian Gauge Theories",
+  "author": [
+    {
+      "family": "Gross",
+      "given": "David J."
+    },
+    {
+      "family": "Wilczek",
+      "given": "Frank"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1973
+      ]
+    ]
+  },
+  "volume": "30",
+  "page": "1343-1346",
+  "DOI": "10.1103/PhysRevLett.30.1343",
+  "URL": "https://doi.org/10.1103/PhysRevLett.30.1343"
+}

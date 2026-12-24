@@ -57,9 +57,11 @@ from pathlib import Path
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 80
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(80, mp.mp.dps))
 
 _spec = importlib.util.spec_from_file_location(
     "route1", ROOT / "computations/probes/braid_boost_inertial_clock/braid_boost_inertial_clock_probe.py")

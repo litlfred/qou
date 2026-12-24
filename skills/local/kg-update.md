@@ -35,7 +35,7 @@ manager re-checks it on the merged tree.**
 |---|---|
 | **Who** | Every swarm sibling (coding, proof, prose, compute) before it hands a PR to the merge manager, and before each later push that touches `folio/`. The merge manager on the merged tree (train head, or the PR rebased onto `main`) before it lands. |
 | **Preconditions** | (P1) A qou checkout on the PR branch, rebased onto current `origin/main`. (P2) Root layer mounts present: `qou.json`, `cat-harness-tools/`, `folio-assistant-sci/`, `node_modules/`. If not, `bash .github/mount-from-lock.sh && bun install` (about 40 s, measured 2026-12-04). Never generate from the light platform under `folio-assistant/`: the wrapper refuses it (exit 3), because it would rewrite every node with the shared default `@context`. (P3) The block `.ts` edits for this PR are made. |
-| **Required outputs** | (O1) Every `<block>.jsonld` the branch's `.ts` changes imply is regenerated and **committed on the same branch** as the `.ts` change, in the same commit or the next one. (O2) No node carries the shared default `@context` (the wrapper refuses it). (O3) One `KG-UPDATE:` line in the PR body (sibling) or merge report (merge manager), copied from the script's output, naming the head SHA and papers checked. (O4) A preview decision in the PR body: `Preview: yes` (label `preview` added) or `Preview: no`, with one reason. |
+| **Required outputs** | (O1) Every `<block>.jsonld` the branch's `.ts` changes imply is regenerated and **committed on the same branch** as the `.ts` change, in the same commit or the next one. (O2) No node carries the shared default `@context` (the wrapper refuses it). (O3) One `KG-UPDATE:` line in the PR body (sibling) or merge report (merge manager), copied from the script's output, naming the head SHA and papers checked. (O4) A preview decision in the PR body: `Preview: yes` (label `preview` added) or `Preview: no`, with one reason. (O5) If the branch adds, removes, moves or reorders blocks or sections, every affected section opens with an overview block and its chapter thread is updated to match ([`section-overview`](section-overview.md), owner 2026-12-18). |
 | **The check that proves it** | `bash scripts/kg-update-check.sh --check` exits 0 and prints `KG-UPDATE: PASS … uncommitted-nodes=0`. It runs `scripts/gen-block-jsonld.sh --check --paper quantum-observable-universe` plus every other `folio/<p>/` paper the branch touches. This is the KG JSON-LD check, **the only red pre-merge gate** (owner, 2026-11-27, [`qou-merge-workflow`](qou-merge-workflow.md) §Fast merges). The CI mirror is [`kg-vocabulary-gate.yml`](../../.github/workflows/kg-vocabulary-gate.yml), which also self-tests by perturbing one node. |
 | **Failure** | A sibling does not hand over a PR that fails the check; it regenerates and commits. The merge manager does not land a PR or train whose merged tree fails; it sends the PR back to its thread with the failing paper and the regenerate command, and lands the rest of the train. |
 | **Cost** | About 5 s for the whole paper (4,326 nodes, measured 2026-12-04), after the one-off mount. |
@@ -91,10 +91,30 @@ on gh-pages and re-published on each push.
   docs changes. Add it with
   `gh api -X POST repos/litlfred/qou/issues/<n>/labels -f 'labels[]=preview'`
   and write `Preview: yes` or `Preview: no` with the reason in the PR body.
+- **Owner card on a content PR (qou-uipv, owner card 2026-12-11):** a PR
+  whose change the owner is asked to approve on a decision card always gets
+  the label, and the card's thread post carries the preview link,
+  `https://litlfred.github.io/qou/branches/<slug>/en/review/` (`<slug>` is
+  the branch with every character outside `[A-Za-z0-9._-]` turned into `-`),
+  as a `blastRadius.assets[]` link
+  ([`author-decision-card`](author-decision-card.md)). Wait for the preview
+  before posting the card; if its build fails, `preview-index.yml` says so
+  on the PR.
 - **Reviewer / merge manager:** if a PR changes rendered content and has no
   label and no `Preview: no` reason, add the label and ask for the preview
   link before review sign-off. The preview is review help, never a merge gate:
   only the KG JSON-LD check (and `merge:guard`) block a merge.
+- **Size:** a preview stores only the files that differ from the live site
+  (the platform's `staging-share.ts`; a worker serves the rest), and the
+  publisher refuses one that would still store over 200 MB. Full-copy
+  previews took gh-pages past GitHub Pages' 1 GB limit on 2026-12-15, and the
+  live site stopped deploying until `branches/` was deleted.
+- **Housekeeping** (`.github/workflows/preview-index.yml`, after each Site
+  publish run and each PR close): writes `branches/index.jsonld` (the list
+  the review page reads), removes a preview from gh-pages once its PR closes
+  (record left at `branches/_retired/<slug>.json`), and comments on the PR
+  when its preview build failed. All live previews:
+  <https://litlfred.github.io/qou/branches/>.
 
 ## What this skill does not cover
 

@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:dilog-pentagon-is-associator",
   title: "The pentagon coherence descends to the $q$-dilogarithm five-term relation",
   uses: ["def:q-dilogarithm", "prop:q-dilogarithm-exists"],
-  cites: ["faddeev_kashaev1994", "mcphail-snyder-reshetikhin2025"],
+  cites: ["faddeev_kashaev1994", "1172-4", "mcphail-snyder-reshetikhin2025"],
   tags: ["dilogarithm", "pentagon-identity", "associator", "monoidal", "conditional"],
   tracking: ["qou-61dc"],
   authorNotes: [

@@ -15,7 +15,6 @@
   "title": "Proof of Variational equations of the categorical action",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-variational-equations",
-    "papers/quantum-observable-universe/blocks/prop-palatini-trace-reversal",
     "papers/quantum-observable-universe/blocks/prop-positive-definite-dagger"
   ],
   "text": "variational-equations-proof.md",

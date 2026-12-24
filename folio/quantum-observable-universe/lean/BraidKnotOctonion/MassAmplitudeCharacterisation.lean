@@ -76,9 +76,11 @@ variable {K : Type*} [Field K]
 whose Jones normalisation survives positive stabilisation has `z = q³/(q²+1)`. -/
 theorem markovParam_eq_conventionD_of_stab {q z : K} (hq0 : q ≠ 0)
     (hstab : (q⁻¹) ^ 2 * (q + q⁻¹) * z = 1) :
-    z = q ^ 3 / (q ^ 2 + 1) :=
-  JonesNormalisation.z_eq_div q z hq0
-    ((JonesNormalisation.stab_pos_iff_conventionD q z hq0).mp hstab)
+    z = q ^ 3 / (q ^ 2 + 1) := by
+  rw [← Ring.inverse_eq_inv'] at hstab
+  have h := JonesNormalisation.z_eq_mul_inverse q z hq0.isUnit
+    ((JonesNormalisation.stab_pos_iff_conventionD q z hq0.isUnit).mp hstab)
+  rwa [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
 
 /-- **Every link-invariant Markov amplitude is the Ocneanu trace.**  For any Markov trace
 family `T` on the Hecke tower whose Jones normalisation is invariant under positive
@@ -99,9 +101,10 @@ identity, and the Ocneanu trace is a Markov trace family at `z_D`
 uniqueness, to exactly one. -/
 theorem stab_holds_at_conventionD {q : K} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) :
-    (q⁻¹) ^ 2 * (q + q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) = 1 :=
-  (JonesNormalisation.stab_pos_iff_conventionD q _ hq0).mpr
+    (q⁻¹) ^ 2 * (q + q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) = 1 := by
+  have h := (JonesNormalisation.stab_pos_iff_conventionD q _ hq0.isUnit).mpr
     (div_mul_cancel₀ (q ^ 3) (hq21_of_notRootOfUnity hq2))
+  rwa [Ring.inverse_eq_inv'] at h
 
 end Generic
 

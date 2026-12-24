@@ -2,6 +2,7 @@
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composite_beta_error_split"))
+import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path; qou-pa02)
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
@@ -9,7 +10,7 @@ import tetrahedral_3d_simplicial_binding as TB
 from q_parameter import q_at
 from codata_constants import M_E_MEV
 import codata_constants as CC
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped, _mpf_strict_json_default
 import composite_beta_error_split_probe as P
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
@@ -53,6 +54,6 @@ def spearman(a, b):
     n = mp.fsum((x - ma) * (y - mb) for x, y in zip(ra, rb)); d = mp.sqrt(mp.fsum((x - ma) ** 2 for x in ra) * mp.fsum((y - mb) ** 2 for y in rb))
     return n / d
 out = dict(n=len(keys), mean_obs_cells_step=mp.nstr(mean(obs), 6), mean_randommix_cells_step=mp.nstr(mean(rm), 6), spearman=mp.nstr(spearman(rm, obs), 5), slope=mp.nstr(mp.fsum(a * b for a, b in zip(rm, obs)) / mp.fsum(a * a for a in rm), 5))
-print(json.dumps(out, indent=1))
-atomic_write_json(os.path.join(HERE, "beta-cells-random-mixing.witness.json"), dict(description="Diagnostic: committed cells Z-step vs a random-mixing (charge-independent) form cref*4p(1-p); model untouched.", allPassed=True, checks=dict(n=len(keys) > 0), data=out))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+atomic_write_json(os.path.join(HERE, "beta-cells-random-mixing.witness.json"), q0_stamped(dict(description="Diagnostic: committed cells Z-step vs a random-mixing (charge-independent) form cref*4p(1-p); model untouched.", allPassed=True, checks=dict(n=len(keys) > 0), data=out), "proton"))
 sys.exit(0)

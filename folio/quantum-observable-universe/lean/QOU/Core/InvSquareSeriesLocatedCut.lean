@@ -78,3 +78,23 @@ theorem abs_catalanTerm_le (k : ℕ) :
   linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
 
 end QOU.Transcendental.InvSquareSeriesLocatedCut
+
+namespace QOU.Transcendental.GeometricSeriesLocatedCut
+
+/-- **From a geometric rate to the located cut.**
+A sequence within `C · r ^ n` of `L` (`0 ≤ r < 1`) converges to `L` as a located cut. -/
+theorem convergesTo_of_geometric_rate {C r : ℝ} {s : ℕ → ℝ} {L : ℝ}
+    (hr0 : 0 ≤ r) (hr : r < 1) (h : ∀ n : ℕ, |s n - L| ≤ C * r ^ n) :
+    QOU.Core.CutLimit.ConvergesTo s L :=
+  QOU.Core.CutLimit.convergesTo_of_geometric (K₀ := 0) hr0 hr (fun n _ => by simpa using h n)
+
+end QOU.Transcendental.GeometricSeriesLocatedCut
+
+namespace QOU.Transcendental.InvSquareRateLocatedCut
+
+/-- **An explicit rate `C / (n + 1)` gives the located cut.** The modulus is `N > C / ε`. -/
+theorem convergesTo_of_inv_rate {a : ℕ → ℝ} {L C : ℝ}
+    (h : ∀ n : ℕ, |a n - L| ≤ C / ((n : ℝ) + 1)) : QOU.Core.CutLimit.ConvergesTo a L :=
+  QOU.Core.CutLimit.convergesTo_of_rate h
+
+end QOU.Transcendental.InvSquareRateLocatedCut

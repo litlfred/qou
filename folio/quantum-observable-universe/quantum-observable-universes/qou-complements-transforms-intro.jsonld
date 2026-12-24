@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-qou-complements-transforms-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:qou-complements-transforms-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur les transformations: Complements on Integral Transforms",
+  "text": "qou-complements-transforms-intro.md",
+  "provenance": "authored"
+}

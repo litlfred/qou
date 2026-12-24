@@ -1,0 +1,71 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "07bcbf9bb58d",
+          "ts": "ce171aff72d8",
+          "lean": "33da558f8ab4",
+          "lean_statement": "98fc96d9cfad"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T23:23:47.526Z",
+        "reviewed_sha": "175428e04193e76d90a09d2b4b3951fbc9d3938e",
+        "severity": "major",
+        "evidence": "Class C. Item 4 says sigma = sigma^{-1} forces delta^2 = 4 with no hypothesis, but delta_sq_of_sigma_eq_inv and sigma_eq_inv_iff_of_reduced require algebraMap R E injective; without it the claim is false (E = 0). Items 1, 2, 3, 5 match braid_defect, quadratic_of_braid/braid_of_quadratic/stdRep_braid_iff, inverse_of_quadratic, real_disc_pos. Fix: add the faithfulness hypothesis to item 4 (owner card)."
+      },
+      {
+        "field_hash": {
+          "md": "4e0011e72c60",
+          "ts": "3eb3116d0264"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-tl-braiding-quadratic-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T22:22:49.400Z",
+        "reviewed_sha": "2f6dfb843281c0a95f7a6260f52a130070dc280e",
+        "evidence": "Lean compiles (exit 0), no sorry/axiom/native_decide; narrative proof is explanatory (passes 2,3). Fails 1: lean.ref stdRep_braid_iff states only item 2 restricted to the standard 2x2 rep, in the alpha/beta form (a^2+d*a*b+b^2=0), not the u-form u^2+du+1=0. The narrative is a 5-item proposition (general-pair braid defect, general torsion-free iff in u-form, inverse u^-1+e and (sigma-sigma^-1)^2=d^2-4, faithful/reduced sigma=sigma^-1 iff d^2=4 and +-2 over a domain, real q>1 discriminant) strictly stronger than the referenced declaration. Every item has a matching lemma in the file (braid_defect, quadratic_of_braid+braid_of_quadratic+root_of_quadratic/quadratic_of_root, inverse_of_quadratic, sigma_sub_sigmaInv+h_sq, delta_sq_of_sigma_eq_inv, sigma_eq_inv_iff_of_reduced, branch_points, real_disc_pos) but no single declaration states the narrative and item 2's general u-form iff is never stated as one theorem. Fix: add a bundled theorem matching items 1-5 (or split the block) and point lean.ref at it."
+      },
+      {
+        "field_hash": {
+          "md": "4e0011e72c60",
+          "ts": "c0be2d6d670f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer2-tl-braiding-quadratic-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:03:58.769Z",
+        "reviewed_sha": "0648ba33de00fc1ab21f99c93c2f84c21874c56c",
+        "evidence": "Statement items 1-5 match QOU.Core.TLBraidingQuadratic.tl_braiding_quadratic conjunct by conjunct: (1) braid defect identity; (2) beta*b=1 + no-torsion on e1-e2 => braid iff (alpha b)^2+delta(alpha b)+1=0, plus stdRep is a TL pair with no torsion; (3) root u, e in {e1,e2}: u unit, (u+e)(v+e)=1 both sides, sigma-sigma^-1=algebraMap(u-v), (u-v)^2=delta^2-4; (4) stdRep faithful, faithful E: sigma=sigma^-1 -> delta^2=4, reduced R: iff, domain: delta^2=4 iff delta=+-2; (5) real q>1 discriminant identity and positivity. Narrative proof explains each step (cancellation in expansion, torsion-freeness + unit beta, u+u^-1=-delta, injectivity, reducedness, factorisation). Lean compiles via lean-compile-14117b.sh exit 0, no sorry/axiom/native_decide."
+      },
+      {
+        "field_hash": {
+          "md": "4e0011e72c60",
+          "ts": "c0be2d6d670f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-tl-braiding-quadratic-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:10:47.323Z",
+        "reviewed_sha": "3cb09c43a013c01321c5a3a10f6d70ff5a92029e",
+        "evidence": "tl_braiding_quadratic states all 5 items with matching hypotheses: (1) braid defect identity verbatim; (2) beta unit as exists b with beta*b=1 and u=alpha*b, no-torsion hyp on e1-e2, iff with u^2+delta*u+1=0, plus std rep (quaternion-algebra ring-first M2) proved a TL pair with no torsion - accepted as equivalent; (3) for e in {e1,e2}: IsUnit u, any v with uv=1 gives two-sided inverse u+e/v+e, sigma-sigma^-1=algebraMap(u-v), (u-v)^2=delta^2-4 - v-quantified inverse accepted since inverses unique (inv_eq_of_quadratic); (4) std rep faithful, faithful algebra sigma=sigma^-1 -> delta^2=4, reduced+faithful iff, domain delta^2=4 iff delta=+-2; (5) real disc identity and positivity. Narrative proof explains each step and follows the Lean route (simp+module expansion, torsion cancel then unit cancel, quadratic_of_root, (u+e)(u^-1+e)=1+(u+u^-1+delta)e, injectivity, reduced square-zero, (delta-2)(delta+2)). Compiled via lcw.sh: no errors, no sorry/axiom/native_decide; #print axioms = [propext, Classical.choice, Quot.sound]."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T00:10:47.323Z"
+}

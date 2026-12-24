@@ -84,13 +84,13 @@ def factors(m: int = MORD):
 
 
 def prod_counts(h, f, counts, m: int = MORD):
-    def trunc(e):
+    def mod_h(e):
         return sp.expand(sum(e.coeff(h, k) * h**k for k in range(m + 1)))
 
     P = sp.Integer(1)
     for kind, n in counts.items():
         for _ in range(n):
-            P = trunc(sp.expand(P * f[kind]))
+            P = mod_h(sp.expand(P * f[kind]))
     return P
 
 

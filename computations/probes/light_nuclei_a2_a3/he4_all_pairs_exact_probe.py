@@ -8,6 +8,13 @@ No float in any computed quantity; mpmath only formats. AME is comparison only.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -183,6 +190,5 @@ out = {"q0Anchor": "proton", "q0AnchorReason": "exact Fractions at the proton 50
        "rulings": "owner-rulings 2026-11-22: reading A, right-hand closure (bond enters newer nucleon)",
        "order": ORDER, "E0_MeV": str(E0_MEV), "symbolic": sym, "rows": rows, "checks": checks,
        "note": "PROBE, adopts nothing. AME values are comparison fields only."}
-with open(os.path.join(HERE, "he4-all-pairs-exact.witness.json"), "w") as fh:
-    json.dump(out, fh, indent=1, ensure_ascii=False)
+atomic_write_json(os.path.join(HERE, "he4-all-pairs-exact.witness.json"), out, indent=1, ensure_ascii=False)
 log("witness written")

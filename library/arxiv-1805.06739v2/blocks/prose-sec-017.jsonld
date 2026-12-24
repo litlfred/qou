@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1805.06739v2/blocks/prose-sec-017",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Extended euclidean Jordan algebra; the 32 primitive idempotents of the fermion states",
+  "pageStart": 39,
+  "pageEnd": 40,
+  "text": "../sections/sec-017-5-extended-euclidean-jordan-algebra-the-32-primi.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1805.06739v2",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1805.06739v2",
+  "provenance": "ingested"
+}

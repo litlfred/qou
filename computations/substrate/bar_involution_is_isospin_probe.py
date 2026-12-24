@@ -67,9 +67,10 @@ import mpmath as mp  # noqa: E402
 
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(60)
 
 Q0 = Q_MP
 QI = mp.mpf(1) / Q0
@@ -98,7 +99,7 @@ def check(cond: bool, msg: str) -> None:
 
 def L(Z: int, N: int, q):
     """ln(tr_M^free / tr_M^atom) -- the argument of the log-trace binding."""
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, q=q)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, q=q, max_rows=2)
     return mp.log(tf / ta)
 
 
@@ -106,8 +107,8 @@ def part1_premise_is_wrong() -> None:
     print("=" * 74)
     print("1. THE BEAN'S PREMISE IS WRONG: tr_M(q_0^-1) already computes")
     print("=" * 74)
-    ta, tf, _, wall = tr_m_atom_zn(1, 1, q=Q0)
-    tb, tg, _, walli = tr_m_atom_zn(1, 1, q=QI)
+    ta, tf, _, wall = tr_m_atom_zn(1, 1, q=Q0, max_rows=2)
+    tb, tg, _, walli = tr_m_atom_zn(1, 1, q=QI, max_rows=2)
     print(f"  q_0    = {mp.nstr(Q0, 30)}")
     print(f"  1/q_0  = {mp.nstr(QI, 30)}")
     print(f"  tr_M(q_0)   atom={mp.nstr(ta, 24)}  free={mp.nstr(tf, 24)}"
@@ -180,8 +181,8 @@ def part3_bar_is_isospin() -> None:
         qi = mp.mpf(1) / q
         ds_all, ds_ok, worst_prod = [], [], mp.mpf(0)
         for (Z, N) in NUCLEI:
-            ta, tf, _, _ = tr_m_atom_zn(Z, N, q=q)
-            tb, tg, _, _ = tr_m_atom_zn(N, Z, q=qi)
+            ta, tf, _, _ = tr_m_atom_zn(Z, N, q=q, max_rows=2)
+            tb, tg, _, _ = tr_m_atom_zn(N, Z, q=qi, max_rows=2)
             d = mp.log(tf / ta) - mp.log(tg / tb)
             ds_all.append((d, min(abs(ta), abs(tf), abs(tb), abs(tg))))
             if min(abs(ta), abs(tf), abs(tb), abs(tg)) > COND:
@@ -266,8 +267,8 @@ def part5_extensive_intensive_split() -> None:
     def S(a, b, free):
         tot = mp.mpf(0)
         for (Z, N) in (a, b):
-            ta, tf, _, _ = tr_m_atom_zn(Z, N, q=Q0)
-            tb, tg, _, _ = tr_m_atom_zn(N, Z, q=QI)
+            ta, tf, _, _ = tr_m_atom_zn(Z, N, q=Q0, max_rows=2)
+            tb, tg, _, _ = tr_m_atom_zn(N, Z, q=QI, max_rows=2)
             tot += mp.log(abs((tf / tg) if free else (ta / tb))) / lq
         return tot
 
@@ -429,7 +430,7 @@ def part7_general_A() -> None:
     worst = mp.mpf(0)
     for (Z, N) in NUC:
         A = Z + N
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, q=Q0)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, q=Q0, max_rows=2)
         pred = (12 / _P(Q0)) * (Q0 + 1 / Q0) ** (A - 1) * Q0 ** (6 + 2 * (N - Z))
         worst = max(worst, abs((tf / ta) / pred - 1))
     print(f"  worst |ratio - 1| over {len(NUC)} nuclei, A = 2..10 : "
@@ -505,7 +506,7 @@ def part8_bond_product() -> None:
     NUC = [(1, 1), (1, 2), (2, 1), (2, 2), (1, 3), (3, 1), (2, 3), (3, 2),
            (3, 3), (1, 4), (4, 1), (4, 2), (2, 4), (3, 4), (4, 3), (5, 5)]
     for (Z, N) in NUC:
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, q=Q0)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, q=Q0, max_rows=2)
         pred = 1 / (z ** (Z - 1) * zb ** (N - 1) * (z + dif))
         worst = max(worst, abs((tf / ta) / pred - 1))
     print(f"    worst |ratio - 1| over {len(NUC)} nuclei, A = 2..10 : "

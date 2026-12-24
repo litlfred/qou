@@ -1,7 +1,7 @@
 """m_qCLT_approx — leading-order JSJ-additive heavy-isotope mass channel.
 
 Wires *channel 2* of
-`folio/quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling.md`,
+`folio/quantum-observable-universe/mass-habiro-plancherel/q-clt-jsj-mass-scaling.md`,
 which was previously announced but backed by no compute and no witness.
 
 ## The channel
@@ -86,6 +86,7 @@ the absolute mass is not yet a ppb observable).
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — substrate path bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402
 import json  # noqa: E402
 import time
@@ -194,7 +195,7 @@ def main() -> int:
     m_p, m_n = pred(1, 0), pred(0, 1)
     m_p_ame, m_n_ame = ame(1, 0), ame(0, 1)  # CODATA nucleon masses
 
-    compound = [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1)]
+    compound = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He")]
     out_rows = []
     for label, Z, N in compound:
         B_pred = pred(Z, N)

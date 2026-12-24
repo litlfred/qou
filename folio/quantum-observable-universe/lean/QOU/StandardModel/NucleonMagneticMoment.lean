@@ -18,13 +18,16 @@ Over a commutative ring in which `6` is a unit (`x / y` read as `x * Ring.invers
 * `ratio_eq` : `μ_p / μ_n = (1 + 3G)/(1 − 3G)` at `S = 1`;
 * `ratio_classical` : `G = 5/3` gives `−3/2`;
 * `G_of_ratio` : the ratio determines `G` (the Möbius map is injective);
+* `ratio_eq_q`, `G_of_ratioQ` : the same with the neutron reading `q² G`, for `1 + q²` a unit;
 * `both_close_iff` : one `G` matches a ratio target `r` and an axial target `a`
   **iff** `a = d · (r − 1)/(3(r + 1))`. The targets are variables; no measured
   value enters.
 
-The physical content — that a rank-(1,1) q-tensor operator exists whose spin-up
-nucleon matrix element is the same `G` in the magnetic and the axial channel — is
-not proved. It is the content of the conjecture class `SharedSpinIsospinElement`,
+The braid side is proved in `QOU.StandardModel.NucleonQTensorElement`: on the nucleon
+block the `(adjoint, adjoint)` component of any `q`-tensor operator is one number times
+`Z ⊗ Z`, and its spin-up neutron element is `−q²` times its spin-up proton element. The
+physical content — that the magnetic and the axial channel read the same reduced element
+`G` — is not proved. It is the content of the conjecture class `SharedSpinIsospinElement`,
 which has no instance. That class asserts exact equality of the two channels'
 elements; large-`N_c` QCD supports equality only up to a relative `1/N_c²` correction,
 so the weaker class `SharedGWithinLargeNcBand` states that band, also with no instance.
@@ -122,10 +125,15 @@ theorem both_close_iff (d r a : R) (h6 : IsUnit (6 : R)) (hr : IsUnit (r + 1)) :
     · unfold gA; rw [ha]; ring
 
 /-- **Conjecture (open, no instance).** The magnetic and axial channels read one
-spin-isospin matrix element: there is a rank-(1,1) q-tensor operator whose spin-up
-nucleon element `G` gives `μ_p = 1/6 + G/2`, `μ_n = 1/6 − G/2` and `g_A = G · d`.
-The fields are hypotheses about given values; none is a conclusion of this file. -/
+spin-isospin matrix element: the isovector parts of both are the `(adjoint, adjoint)`
+components of `q`-tensor operators with one reduced element `G`, the spin-up proton element.
+By `QOU.StandardModel.NucleonQTensorElement.neutron_up_eq` the spin-up neutron element of
+such an operator is `−q² G`, so `μ_p = 1/6 + G/2`, `μ_n = 1/6 − q² G/2` and `g_A = G · d`.
+At `q² = 1` this is the classical `μ_n = 1/6 − G/2`. The fields are hypotheses about given
+values; none is a conclusion of this file. -/
 class SharedSpinIsospinElement (R : Type*) [CommRing R] where
+  /-- The deformation parameter. -/
+  q : R
   /-- Depletion factor of the axial channel. -/
   d : R
   /-- The spin-isospin element read by the magnetic operator. -/
@@ -136,24 +144,61 @@ class SharedSpinIsospinElement (R : Type*) [CommRing R] where
   mu_p : R
   mu_n : R
   g_A : R
-  /-- Magnetic channel. -/
+  /-- Magnetic channel: the neutron reads `−q²` times the proton element. -/
   mu_p_eq : mu_p = muP 1 G_mag
-  mu_n_eq : mu_n = muN 1 G_mag
+  mu_n_eq : mu_n = muN 1 (q * q * G_mag)
   /-- Axial channel. -/
   g_A_eq : g_A = gA d G_ax
   /-- The shared-element hypothesis (SU(6)-type; the content of the conjecture). -/
   shared : G_mag = G_ax
-  nondeg : IsUnit (1 - 3 * G_mag)
+  nondeg : IsUnit (1 - 3 * q * q * G_mag)
 
-/-- Under the conjecture, the magnetic ratio fixes the axial coupling. (Over a field the old
-hypothesis `μ_p/μ_n + 1 ≠ 0` is automatic and is dropped.) -/
-theorem gA_of_ratio [c : SharedSpinIsospinElement R] (h6 : IsUnit (6 : R)) :
+/-- The magnetic ratio when the neutron reads `q² G`: `(1 + 3G)/(1 − 3q²G)`. -/
+noncomputable def ratioOfQ (q G : R) : R := (1 + 3 * G) * Ring.inverse (1 - 3 * q * q * G)
+
+theorem ratio_eq_q (q G : R) (h6 : IsUnit (6 : R)) (h : IsUnit (1 - 3 * q * q * G)) :
+    muP (1 : R) G * Ring.inverse (muN (1 : R) (q * q * G)) = ratioOfQ q G := by
+  obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
+  have eu := Ring.mul_inverse_cancel _ h
+  have hi : Ring.inverse (muN (1 : R) (q * q * G)) = 6 * Ring.inverse (1 - 3 * q * q * G) := by
+    apply inverse_eq_of_mul_eq_one
+    unfold muN
+    linear_combination Ring.inverse (1 - 3 * q * q * G) * e6
+      - 3 * q * q * G * Ring.inverse (1 - 3 * q * q * G) * e2 + eu
+  rw [hi]
+  unfold muP ratioOfQ
+  linear_combination Ring.inverse (1 - 3 * q * q * G) * e6
+    + 3 * G * Ring.inverse (1 - 3 * q * q * G) * e2
+
+/-- The ratio determines `G` when `1 + q²` is a unit: `G = (r − 1)/(3(1 + q² r))`. -/
+theorem G_of_ratioQ (q G : R) (h6 : IsUnit (6 : R)) (h : IsUnit (1 - 3 * q * q * G))
+    (hq : IsUnit (1 + q * q)) :
+    G = (ratioOfQ q G - 1) * Ring.inverse (3 * (1 + q * q * ratioOfQ q G)) := by
+  obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
+  have eu := Ring.mul_inverse_cancel _ h
+  have ew := Ring.mul_inverse_cancel _ hq
+  set ui := Ring.inverse (1 - 3 * q * q * G)
+  set w := Ring.inverse (1 + q * q)
+  set i3 := Ring.inverse (3 : R)
+  have hinv : Ring.inverse (3 * (1 + q * q * ratioOfQ q G)) = (1 - 3 * q * q * G) * w * i3 := by
+    apply inverse_eq_of_mul_eq_one
+    unfold ratioOfQ
+    linear_combination (w * ((1 - 3 * q * q * G) + q * q * (1 + 3 * G) *
+      ((1 - 3 * q * q * G) * ui))) * e3 + w * q * q * (1 + 3 * G) * eu + ew
+  rw [hinv]
+  unfold ratioOfQ
+  linear_combination (-(1 + 3 * G) * w * i3) * eu - (G * (1 + q * q) * w) * e3 - G * ew
+
+/-- Under the conjecture, the magnetic ratio `r = μ_p/μ_n` fixes the axial coupling:
+`g_A = d · (r − 1)/(3(1 + q² r))`, which is `d · (r − 1)/(3(r + 1))` at `q² = 1`. -/
+theorem gA_of_ratio [c : SharedSpinIsospinElement R] (h6 : IsUnit (6 : R))
+    (hq : IsUnit (1 + c.q * c.q)) :
     c.g_A = c.d * ((c.mu_p * Ring.inverse c.mu_n - 1) *
-      Ring.inverse (3 * (c.mu_p * Ring.inverse c.mu_n + 1))) := by
-  have hrat : c.mu_p * Ring.inverse c.mu_n = ratioOf c.G_mag := by
-    rw [c.mu_p_eq, c.mu_n_eq]; exact ratio_eq _ h6 c.nondeg
+      Ring.inverse (3 * (1 + c.q * c.q * (c.mu_p * Ring.inverse c.mu_n)))) := by
+  have hrat : c.mu_p * Ring.inverse c.mu_n = ratioOfQ c.q c.G_mag := by
+    rw [c.mu_p_eq, c.mu_n_eq]; exact ratio_eq_q _ _ h6 c.nondeg
   rw [hrat]
-  have key := G_of_ratio c.G_mag h6 c.nondeg
+  have key := G_of_ratioQ c.q c.G_mag h6 c.nondeg hq
   rw [c.g_A_eq, ← c.shared, ← key]
   unfold gA; ring
 

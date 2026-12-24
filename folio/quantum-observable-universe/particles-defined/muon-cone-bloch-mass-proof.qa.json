@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "295fc489de2d",
+          "ts": "7549b22fbda4",
+          "lean": "674102803bd9",
+          "lean_statement": "c5c84c859f9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-muon-cone",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T12:58:38.479Z",
+        "reviewed_sha": "482563ab8d0322d438b5d63fea43acaf91296b12",
+        "evidence": "The proof opens with the mechanism (G = sum p^a inverts 1-p, C = G^2 inverts (1-p)^2) and follows the Lean step for step: counting by pairs (a,b) with a+b=n matches coeff_mul plus Finset.Nat.card_antidiagonal in coeff_coneSeries; ((1-p)G)^2 = 1 matches the calc in one_sub_X_sq_mul_coneSeries via one_sub_X_mul_geomSeries (invUnitsSub_mul_sub); phi(1-p) = hbar_q and hbar_q phi(G) = 1 match hbarQ_eq_map and hbarQ_isUnit_of_map; multiplying mu_cone by hbar_q^2 matches the relation field of coneBlochMass_relation; q = p^{-1} a unit with inverse p and nonzero-ness via injectivity (Z[[p]] has no zero divisors, p != 0) match coneBlochMass_model (powers_le_nonZeroDivisors_of_noZeroDivisors X_ne_zero, IsLocalization.injective). It explains each step rather than listing Lean facts; no measured value or real limit.",
+        "notes": "Independent review at HEAD 482563a"
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T12:58:38.479Z"
+}

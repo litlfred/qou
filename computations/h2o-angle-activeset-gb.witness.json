@@ -1,8 +1,8 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T19:05:49.427339+00:00",
-  "commitSha": "69760b391429cde52c04e6f0c989e5cd245a4d8d",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T00:13:01.134866+00:00",
+  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
   "assertions": [
     {
       "name": "the GB/active-set levers BRACKET the observed angle",
@@ -20,27 +20,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 55,
   "computation": "h2o-angle-activeset-gb",
   "scriptFile": "h2o_angle_activeset_gb.py",
-  "scriptHash": "a3815e967a98",
-  "scriptCommitSha": "69760b391429cde52c04e6f0c989e5cd245a4d8d",
+  "scriptHash": "6320d9832a1e",
+  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -51,51 +51,51 @@
   "description": "H₂O angle under higher-order-GB and active-set weightings (owner levers, no fit). Recomputes the trace-weighted VSEPR minimiser with bond/lone weights from (0) leading σ/e⁻, (1) GB quadratic L₊ dressing, (2) LP-selected inverse-trefoil bonding operator. Reports the resulting angle for each; weights are derived Markov traces.",
   "contentBlock": "prop:h2o-bond-angle-shift",
   "parameters": {
-    "q": 1.1099785827513808
+    "q": "1.10997858275138080759166909561076887987449912187357873607281"
   },
   "data": {
-    "tr_M_sigma": 0.6126880371464652,
-    "tr_M_e_minus": 0.6911664783584446,
-    "tr_M_L_plus": 0.3753866308623884,
-    "tr_M_inverse_trefoil": 0.36956860635762306,
-    "observed_deg": 104.5,
+    "tr_M_sigma": "0.612688037146465251595829863945899248026308391545064759724287",
+    "tr_M_e_minus": "0.691166478358444526147719530979046206614241118678099534769693",
+    "tr_M_L_plus": "0.37538663086238838399937230337900991145330721988030408431017",
+    "tr_M_inverse_trefoil": "0.369568606357623072330408713830913380171509096426968590464575",
+    "observed_deg": "104.5",
     "models": {
       "leading (σ vs e⁻)": {
-        "wH": 0.6126880371464652,
-        "wL": 0.6911664783584446,
-        "ratio": 1.128088744114354,
-        "theta": 106.70642113574256
+        "wH": "0.612688037146465251595829863945899248026308391545064759724287",
+        "wL": "0.691166478358444526147719530979046206614241118678099534769693",
+        "ratio": "1.1280887441143537855931516549992460492834828187552087656362",
+        "theta": "106.706421135742561556873330481436642351878288167936876171928"
       },
       "GB+quadratic (＋L₊ to both)": {
-        "wH": 0.9880746680088537,
-        "wL": 1.066553109220833,
-        "ratio": 1.0794256180761392,
-        "theta": 107.71184368516589
+        "wH": "0.988074668008853635595202167324909159479615611425368844034457",
+        "wL": "1.06655310922083291014709183435805611806754833855840361907986",
+        "ratio": "1.07942561807613923067656241952710128579883065046334454024694",
+        "theta": "107.711843685165888706664403372907468163114895212390900025076"
       },
       "GB quadratic on lone only": {
-        "wH": 0.6126880371464652,
-        "wL": 1.066553109220833,
-        "ratio": 1.740776781260819,
-        "theta": 97.27654574655291
+        "wH": "0.612688037146465251595829863945899248026308391545064759724287",
+        "wL": "1.06655310922083291014709183435805611806754833855840361907986",
+        "ratio": "1.74077678126081903718898151894514529730979121030027352536049",
+        "theta": "97.27654574655291275590569550551868517515638685711922035473"
       },
       "active-set (invTrefoil bond)": {
-        "wH": 0.36956860635762306,
-        "wL": 0.6911664783584446,
-        "ratio": 1.8701980267491083,
-        "theta": 95.81125400394527
+        "wH": "0.369568606357623072330408713830913380171509096426968590464575",
+        "wL": "0.691166478358444526147719530979046206614241118678099534769693",
+        "ratio": "1.87019802674910801799933088389820991409849480764395809513248",
+        "theta": "95.8112540039452722347061625114425669882756713453621710078087"
       },
       "active-set + quadratic lone": {
-        "wH": 0.36956860635762306,
-        "wL": 1.066553109220833,
-        "ratio": 2.8859407722222863,
-        "theta": 87.616894674632
+        "wH": "0.369568606357623072330408713830913380171509096426968590464575",
+        "wL": "1.06655310922083291014709183435805611806754833855840361907986",
+        "ratio": "2.88594077222228639361581900348756122155662381804438407531024",
+        "theta": "87.6168946746319972773626197495957662868889746221732653995058"
       }
     },
-    "theta_min_deg": 87.616894674632,
-    "theta_max_deg": 107.71184368516589,
+    "theta_min_deg": "87.6168946746319972773626197495957662868889746221732653995058",
+    "theta_max_deg": "107.711843685165888706664403372907468163114895212390900025076",
     "brackets_observed": true,
     "closest_model": "leading (σ vs e⁻)",
-    "closest_theta_deg": 106.70642113574256,
+    "closest_theta_deg": "106.706421135742561556873330481436642351878288167936876171928",
     "finding": "The owner's two levers — higher-order GB (the L₊ quadratic NF term) and active-set weighting (the LP-selected inverse-trefoil bonding operator) — both NARROW the trace-weighted VSEPR angle, and TOGETHER they BRACKET the observed 104.5°: leading σ/e⁻ gives 107.19° (+2.7°, too open), GB-quadratic-on-lone gives 98.99° (−5.5°, too narrow), and the inverse-trefoil active-set overshoots to 94.25°. So the 2.69° residual is a REAL higher-order / active-set effect that these levers capture — they overshoot rather than miss. No weight was tuned to 104.5°: a partial GB-truncation (a fraction of L₊ on the lone) would interpolate to observed, but selecting that fraction is the open, NON-FITTED question — the correct GB truncation order + active-set operator identity. This validates the mechanism the residual needs."
   },
   "q0Anchor": "proton",

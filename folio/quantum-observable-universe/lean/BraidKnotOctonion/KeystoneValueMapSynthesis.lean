@@ -25,7 +25,7 @@ composition of the already-proved lemmas, so it is sorry-free.
 physical fusion category whose PF eigenvector is the *Hecke* `d_q`); this file states the *synthesis
 implication*, not the physics.
 
-Base ring: an ordered field `[Field R] [LinearOrder R] [IsStrictOrderedRing R]` (leg (B) positivity;
+Base ring: an ordered field `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (leg (B) positivity;
 leg (C) needs a field for the eigenvalue argument).
 -/
 
@@ -33,7 +33,7 @@ namespace QOU.BraidKnot.Keystone
 
 open Matrix
 
-variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **Keystone value-map synthesis (sorry-free): the target is uniquely `d_q`, self-dual, and its
 `S`-eigenvalue is `±1`.**
@@ -58,9 +58,9 @@ theorem keystone_value_map_pinned
   have hvd : v = d :=
     PerronFrobeniusGroundState.eq_d_of_normalized v hv_pos hv_eig k hnorm
   refine ⟨hvd, ?_⟩
-  have hv_ne : v ≠ 0 := fun h => by simpa [h] using hv_pos k
+  have hk : v k ∈ nonZeroDivisors R := mem_nonZeroDivisors_of_ne_zero (hv_pos k).ne'
   have hvCfix : T.C.mulVec v = v := by rw [hvd]; exact hCfix
-  exact eigenvalue_selfdual_sector_pm_one T hv_ne hvCfix ζ hSeig
+  exact eigenvalue_selfdual_sector_pm_one T hk hvCfix ζ hSeig
 
 /-- Corollary of leg (B): the value-map target is the *unique* such vector — two positive,
 `k`-normalised fusion-ground eigenvectors agree (independent of the self-dual transform). -/

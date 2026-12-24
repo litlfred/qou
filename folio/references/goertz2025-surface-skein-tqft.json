@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goertz2025-surface-skein-tqft",
+  "type": "article",
+  "title": "A construction of surface skein TQFTs and their extension to 4-dimensional 2-handlebodies",
+  "author": [
+    {
+      "family": "Goertz",
+      "given": "Leon J."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2511.19352",
+  "note": "ACCESS: light ingest. arXiv:2511.19352v2 [math.QA], 2 Dec 2025, identified from the first page; no journal venue. A (2,3,3+epsilon)-dimensional surface skein TQFT from a commutative Frobenius algebra. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 9ada33321 (uploads/2511.19352v2.pdf), not committed here."
+}

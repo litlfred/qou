@@ -34,11 +34,12 @@ within their mutual uncertainties.  The most important:
 
 - **m_n c²** has TWO competing values:
   1. CODATA-2022 direct measurement: **939.56542194(48) MeV**
-  2. AME-2020 derived from `m_p + m_e + Q_β`: **939.56542052(60) MeV**
+  2. AME-2020 derived from `m_p + m_e + Q_β`: **939.56542179(60) MeV**
 
-  These differ by 1.42 × 10⁻⁶ MeV (~1.5 ppb), within mutual σ.  The
-  repo's existing `codata_constants.M_N_MEV` is option (2) (AME-
-  derived).  This module exposes BOTH and the caller picks.
+  These differ by 1.5 × 10⁻⁷ MeV (0.16 ppb), within mutual σ.  The
+  default `M_N_MEV` is option (1) since the owner's ruling of 2026-12-22
+  ("Switch the mass too"); it was option (2) before.  Both stay exposed
+  by name.
 """
 from __future__ import annotations
 
@@ -82,9 +83,16 @@ def source_fraction(value):
     return SOURCE_DECIMALS.get(key) if key is not None else None
 
 
+#: Fixed parse width (bean qou-sdx15). The binary value of a decimal literal depends on
+#: the width it is rounded at, so parsing at `max(50, ambient dps)` made `M_E_MEV` and every
+#: constant parsed by `codata_constants` differ at ~1e-51 relative with import order. One
+#: fixed width, above any compute width (COMPUTE_DPS = 70), makes each constant a single value.
+PARSE_DPS = 100
+
+
 def _load_mpf(literal: str) -> _mp.mpf:
-    """Parse a decimal literal at ≥50 dps regardless of caller state."""
-    with _mp.workdps(max(50, _mp.mp.dps)):
+    """Parse a decimal literal at the fixed PARSE_DPS, regardless of caller state."""
+    with _mp.workdps(PARSE_DPS):
         return register_source(+_mp.mpf(literal), literal)
 
 
@@ -189,9 +197,10 @@ Present so the triple this module documents can be checked without the caller
 having to reach into two packages. It is a re-export, **not** a second copy.
 """
 
-M_P_MEV_RATIO_CONSISTENT = (
-    M_E_MEV * MASS_RATIO_P_E if MASS_RATIO_P_E is not None else None
-)
+with _mp.workdps(PARSE_DPS):
+    M_P_MEV_RATIO_CONSISTENT = (
+        +(M_E_MEV * MASS_RATIO_P_E) if MASS_RATIO_P_E is not None else None
+    )
 """Proton mass · c² (MeV) — **DERIVED, not vendored.**
 
 `M_E_MEV × (m_p/m_e)`, i.e. the proton implied by this module's 2022
@@ -225,7 +234,7 @@ M_N_MEV_AME_DERIVED = _load_mpf("939.56542179")
 
 939.56542179(60) MeV — σ ≈ 0.64 ppb.
 
-This is what `codata_constants.M_N_MEV` stores.  It is algebraically
+This was the default `M_N_MEV` until 2026-12-22.  It is algebraically
 `M_P_MEV + M_E_MEV + Q_BETA_MEV_AME` (Q_β = the AME-2020 neutron decay
 Q-value), and `assert_ame_neutron_consistent()` below enforces that — it is
 not an independent quote and must never be edited on its own.
@@ -244,10 +253,13 @@ scoring — that one *is* an independent CODATA determination.
 """
 M_N_MEV_AME_DERIVED_ERR = _load_mpf("0.00000060")
 
-M_N_MEV = M_N_MEV_AME_DERIVED
-"""Repo's de facto choice for m_n (back-compat with codata_constants).
-Switch to `M_N_MEV_CODATA_DIRECT` for direct-CODATA workflows."""
-M_N_MEV_ERR = M_N_MEV_AME_DERIVED_ERR
+M_N_MEV = M_N_MEV_CODATA_DIRECT
+"""Default neutron mass: CODATA 2022 (owner ruling 2026-12-22, replacing the
+2026-12-04 ruling that kept the AME-derived value).  `M_N_MEV - M_P_MEV -
+M_E_MEV` is then the CODATA decay energy 0.78233355931 MeV, the value the
+calibration witness `cal-3-q-beta` carries.  `M_N_MEV_AME_DERIVED` stays
+available by name."""
+M_N_MEV_ERR = M_N_MEV_CODATA_DIRECT_ERR
 
 
 # ── Muon mass + ratio ──────────────────────────────────────────────
@@ -322,7 +334,8 @@ cancellation).
 
 Role: **CAL-3 anchor** — third framework calibration input.
 
-This is what `cal-3-q-beta.witness.json` carries.  Stored at the
+`cal-3-q-beta.witness.json` carried it until 2026-11-20; it now carries the
+CODATA-2022 value and keeps this one as `Q_beta_n_MeV_ame2020`.  Stored at the
 σ-limited precision (8 sig figs after decimal).
 """
 Q_BETA_MEV_AME_ERR = _load_mpf("0.00000061")
@@ -330,7 +343,7 @@ Q_BETA_MEV_AME_ERR = _load_mpf("0.00000061")
 # Subtract at ≥50 dps (exemption 1, 2026-11-20): at import time mp.dps is
 # the default 15, so this difference across a cancellation came out as a
 # binary53 value (0.78233355930999992633… instead of 0.78233355931).
-with _mp.workdps(max(50, _mp.mp.dps)):
+with _mp.workdps(PARSE_DPS):
     Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT = +(
         M_N_MEV_CODATA_DIRECT - M_P_MEV - M_E_MEV
     )
@@ -342,8 +355,8 @@ equivalent in MeV` = 1.29333251(38) gives after subtracting m_e.
 
 **Differs from AME's 0.78233341 by 1.49 × 10⁻⁷ MeV (+191 ppb, 0.2σ
 combined)** — the CODATA-2022-vs-AME-2020 dataset difference expressed in
-Q_β. Consistent, but a different dataset; which one is CAL-3 is an owner
-call (beans qou-0e2p, qou-c1fz; `qbeta_bar_odd_qq_coefficient_leg_probe.py`).
+Q_β. Consistent, but a different dataset; the owner ruled for CODATA 2022
+on 2026-11-20 and again on 2026-12-22 (beans qou-0e2p, qou-c1fz; `qbeta_bar_odd_qq_coefficient_leg_probe.py`).
 
 (This docstring read "938.27208816 … ≈ 0.78233482931 … 1810 ppb" until
 2026-09-08 — figures on the CODATA-2018 proton that PR #4860 retired; the
@@ -353,7 +366,7 @@ code below never carried them.)
 # Subtract at ≥50 dps (exemption 1, 2026-11-20): at import time mp.dps is
 # the default 15, so this difference across a cancellation came out as a
 # binary53 value (0.78233355930999992633… instead of 0.78233355931).
-with _mp.workdps(max(50, _mp.mp.dps)):
+with _mp.workdps(PARSE_DPS):
     Q_BETA_MEV_DERIVED_FROM_AME = +(
         M_N_MEV_AME_DERIVED - M_P_MEV - M_E_MEV
     )
@@ -384,7 +397,7 @@ def summary() -> dict:
             "M_P_MEV": str(M_P_MEV),
             "M_N_MEV_CODATA_DIRECT": str(M_N_MEV_CODATA_DIRECT),
             "M_N_MEV_AME_DERIVED": str(M_N_MEV_AME_DERIVED),
-            "M_N_MEV (default = AME)": str(M_N_MEV),
+            "M_N_MEV (default = CODATA direct)": str(M_N_MEV),
             "M_MU_MEV": str(M_MU_MEV),
             "M_MU_OVER_M_E": str(M_MU_OVER_M_E),
             "M_N_MINUS_P_MEV": str(M_N_MINUS_P_MEV),
@@ -503,11 +516,11 @@ def assert_ame_neutron_consistent(tolerance_MeV=1e-8):
 def cal3_q_beta_dataset_diagnostics() -> dict:
     """Compare the two CAL-3 Q_β dataset options (AME-2020 vs CODATA-2022; bean qou-c1fz).
 
-    Option 1 (current default): ``Q_BETA_MEV_AME = 0.78233341(61)`` MeV (AME-2020).
-    Option 2 (CODATA-2022 registry): ``M_N_MINUS_P_MEV - M_E_MEV = 0.78233355931(38)`` MeV,
+    Option 1 (AME-2020): ``Q_BETA_MEV_AME = 0.78233341(61)`` MeV.
+    Option 2 (CODATA-2022 registry, the default; owner rulings 2026-11-20 and 2026-12-22): ``M_N_MINUS_P_MEV - M_E_MEV = 0.78233355931(38)`` MeV,
     identical to ``Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT = M_N_MEV_CODATA_DIRECT - M_P_MEV - M_E_MEV``.
     """
-    with _mp.workdps(max(50, _mp.mp.dps)):
+    with _mp.workdps(PARSE_DPS):
         from_mn_mp_diff = M_N_MINUS_P_MEV - M_E_MEV
         codata_internal_resid = Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT - from_mn_mp_diff
         dataset_diff_MeV = Q_BETA_MEV_DERIVED_FROM_CODATA_DIRECT - Q_BETA_MEV_AME

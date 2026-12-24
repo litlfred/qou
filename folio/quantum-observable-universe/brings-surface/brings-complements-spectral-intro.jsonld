@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-brings-complements-spectral-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:brings-complements-spectral-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur le cÃ´ne tÃ©traplectique: Complements on Bring's Cone",
+  "text": "brings-complements-spectral-intro.md",
+  "provenance": "authored"
+}

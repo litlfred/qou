@@ -17,15 +17,18 @@ msgstr "测量与观测"
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "引言"
-
-#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
-msgctxt "title"
-msgid "Bundle Structure and Observation"
-msgstr "丛结构与观测"
+msgid "State-bundle initial conditions and projective observation"
+msgstr "态丛初值条件与射影观测"
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
 msgid "Intention and the Energetic Cost of Observation"
 msgstr "意图与观测的能量代价"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "引言"
+
+#~ msgctxt "title"
+#~ msgid "Bundle Structure and Observation"
+#~ msgstr "丛结构与观测"

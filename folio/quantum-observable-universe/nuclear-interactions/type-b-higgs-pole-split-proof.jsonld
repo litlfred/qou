@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/prop-neutron-proton-isospin-two-row-em-bridge"
   ],
   "leanRef": "qou:QOU.Nuclear.TypeBHiggsPoleSplit.type_b_higgs_pole_split_package",
+  "leanVerified": true,
   "text": "type-b-higgs-pole-split-proof.md",
   "provenance": "authored"
 }

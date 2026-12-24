@@ -78,6 +78,13 @@ mpmath at 50 dps; `q_0` from `q_at` (proton pin); `m_e` / `Q_beta` from
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib as _pl
 import sys as _sys
@@ -94,9 +101,9 @@ from q_parameter import q_at                                   # noqa: E402
 from qbeta_utils import c3_proton_extracted                    # noqa: E402
 
 DPS = 50
-mp.dps = DPS   # before the module-scope mpf literals below (import-time dps ratchet)
-C3_PROTON = c3_proton_extracted(DPS)    # canonical extraction; see Caveat
-AGENTS_QUOTED_OMITTED_TERM = mp.mpf("0.577")   # ppb, as written into AGENTS.md
+with mp.workdps(max(DPS, mp.dps)):
+    C3_PROTON = c3_proton_extracted(DPS)    # canonical extraction; see Caveat
+    AGENTS_QUOTED_OMITTED_TERM = mp.mpf("0.577")   # ppb, as written into AGENTS.md
 
 results: list[tuple[str, bool, str]] = []
 
@@ -106,7 +113,11 @@ def check(name: str, ok: bool, detail: str) -> None:
 
 
 def main() -> int:
-    mp.dps = DPS
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = q_at(DPS)
     h = q - 1 / q
     hbar = (q - 1) / q
@@ -233,7 +244,7 @@ def main() -> int:
         "allPassed": all_passed,
     }
     dest = _HERE.parent / "qbeta-ck-c5-slot-and-size-mismatch.witness.json"
-    dest.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     print(f"\n  witness -> {dest.relative_to(_COMP.parent)}")
     return 0 if all_passed else 1
 

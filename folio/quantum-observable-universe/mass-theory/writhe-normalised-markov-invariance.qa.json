@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "76a55bed4634",
+          "ts": "cc429b24b1fe",
+          "lean": "c999c7cbad23",
+          "lean_statement": "02af804c36da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-y2nen6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:40:53.433Z",
+        "reviewed_sha": "2150d9334a1e8b0b3ef8756a24fd59de3ee2ba50",
+        "notes": "Independent reviewer (separate agent, read code not conclusions): statement items 1-3 match normTr_conj, normTr_stab_pos, normTr_stab_neg; twH h m = <sigma_0..sigma_{m-1}> is m+1 strands so appending twGen h m is the stabilisation; unit arithmetic ab = z, b^-1 a = z - h and sigma^-1 = sigma - h checked; isotopy step cited (Markov 1936, Birman 1974 Thm 2.3), not formalised. Lean sorry-free, axioms propext/Classical.choice/Quot.sound, hypotheses satisfiable (a = b = 1, z = 1, h = 0). Four wording warns applied before this entry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:40:53.433Z"
+}

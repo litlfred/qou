@@ -32,7 +32,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_MP as Q_ZERO, Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
@@ -49,9 +52,10 @@ def q_beta_substrate(q_0: mp.mpf, m_e_mev: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
-    set_compute_dps()
-    q_beta_pred = q_beta_substrate(Q_ZERO, M_E_MEV)
-    q_beta_codata = Q_BETA_MEV
+    set_compute_dps(85)
+    m_e_85 = mp.mpf(fmt_datum(M_E_MEV, 11))
+    q_beta_codata = mp.mpf(fmt_datum(Q_BETA_MEV, 11))
+    q_beta_pred = q_beta_substrate(Q_ZERO, m_e_85)
     abs_residual_mev = q_beta_pred - q_beta_codata
     rel_residual = abs_residual_mev / q_beta_codata
     rel_residual_ppm = rel_residual * mp.mpf("1e6")
@@ -99,9 +103,9 @@ def main() -> int:
     w.add_parameter("units", "MeV")
 
     w.add_data("q_zero", Q_50_DIGIT_STR)
-    w.add_data("m_e_MeV_input_CAL1", fmt(M_E_MEV))
+    w.add_data("m_e_MeV_input_CAL1", fmt_datum(m_e_85, 11))
     w.add_data("Q_beta_substrate_MeV", fmt(q_beta_pred))
-    w.add_data("Q_beta_codata_MeV_CAL3", fmt(q_beta_codata))
+    w.add_data("Q_beta_codata_MeV_CAL3", fmt_datum(q_beta_codata, 11))
     w.add_data("absolute_residual_MeV", fmt(abs_residual_mev))
     w.add_data("absolute_residual_keV", fmt(abs_residual_mev * mp.mpf(1000)))
     w.add_data("relative_residual", fmt(rel_residual))
@@ -133,7 +137,7 @@ def main() -> int:
         "today; that closure is the tower-summation workplan item.",
     )
 
-    w.save()
+    _save_silent_witness(w)
     print(
         f"q_beta_substrate_prediction: PASS  "
         f"Q_β_pred = {mp.nstr(q_beta_pred, 7)} MeV  "
@@ -141,6 +145,27 @@ def main() -> int:
         f"(rel {mp.nstr(rel_residual_pct, 4)}%, {mp.nstr(abs_residual_mev * 1000, 4)} keV)"
     )
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

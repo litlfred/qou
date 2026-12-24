@@ -1,0 +1,52 @@
+{
+  "target": "The Fermat quartic x⁴ + y⁴ + z⁴ = 0 (genus 3) has an automorphism subgroup of order 96 containing S₄, so S₄-symmetry does not single out the Klein quartic",
+  "target_value": "|⟨diagonal μ₄-scalings, coordinate permutations⟩ / scalars| = 96; S₄ ≅ V₄ ⋊ S₃ ⊂ it; 96 ∤ 168",
+  "target_tolerance": 0.0,
+  "description": "Chain for the exact group theory the producer checks over ℤ[i]. Scope: the producer exhibits an order-96 subgroup of Aut(F) and a copy of S₄ inside it; it does not prove |Aut(F)| = 96 (that equality is classical and is not needed). The Klein-quartic side (|Aut| = 168, S₄ as a point stabiliser of PSL(2,7)) is cited, not checked. Scope-(a): this refutes the S₄ bridge as an argument for the Bring → Klein degeneration, not the degeneration itself (bean qou-8pl1).",
+  "steps": [
+    {
+      "name": "Monomial automorphisms of the Fermat quartic",
+      "operation": "x_j ↦ s_j·x_{p(j)} with s_j ∈ μ₄ and p ∈ S₃ sends Σ x_j⁴ to Σ s_j⁴ x_{p(j)}⁴ = Σ x_j⁴. Modulo overall scalars μ₄ this group has order 4³/4 · 6 = 96. The curve is a smooth plane quartic, so its genus is (4−1)(4−2)/2 = 3.",
+      "inputs": [],
+      "output_name": "fermat_monomial_group",
+      "output_value": "G ⊂ Aut(F), |G| = 96, genus(F) = 3",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "S₄ inside G",
+      "operation": "The sign flips V₄ = {(±x, ±y, ±z)}/scalars form a Klein four-group normalised by the coordinate permutations S₃, which act on its three non-identity elements by all of S₃. A semidirect product V₄ ⋊ S₃ with faithful action on V₄ \\ {1} is S₄.",
+      "inputs": [
+        "fermat_monomial_group"
+      ],
+      "output_name": "s4_in_aut_fermat",
+      "output_value": "S₄ ≅ V₄ ⋊ S₃ ⊂ G",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Exact ℤ[i] checks",
+      "operation": "Builds G element by element and checks each preserves x⁴ + y⁴ + z⁴; |G| = 96; |⟨V₄, S₃⟩| = 24 with element-order profile {1:1, 2:9, 3:8, 4:6}; V₄ normal; S₃ induces 6 distinct permutations of V₄ \\ {1}. No floating point.",
+      "inputs": [
+        "s4_in_aut_fermat"
+      ],
+      "output_name": "checked",
+      "output_value": "all checks pass",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/s4_genus3_competitor_fermat.py; witness s4-genus3-competitor-fermat.witness.json"
+    },
+    {
+      "name": "Fermat is not Klein",
+      "operation": "The Klein quartic attains the Hurwitz bound 84(g − 1) = 168 at g = 3, so Aut(Klein) has order 168. By Lagrange a group of order 168 has no subgroup of order 96 (96 ∤ 168), so F is not isomorphic to the Klein quartic, yet both carry S₄. Cited, not checked by the producer; Klein's 1879 paper on the quartic is not in the bibliography.",
+      "inputs": [
+        "checked"
+      ],
+      "output_name": "s4_not_selecting",
+      "output_value": "two non-isomorphic genus-3 curves admit S₄",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "hurwitz1892"
+    }
+  ]
+}
