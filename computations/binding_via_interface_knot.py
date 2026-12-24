@@ -36,13 +36,17 @@ every term, with one factor per nucleon block and one per bond
 docstring of `binding_block_multiplicative.py`).  Every factor lies in
 (0, 1], so every pair product is inside the Li_2^q radius q_0.
 
-RECOVERY (2026-12-24, PR #18632).  Primary reported binding values use the
-unified canonical formulation shared with `binding_block_multiplicative.py`:
-  - Canonical `-Li_2^q(-|V|)` (`ident:mass-endomorphism-tower`),
+RECOVERY & DERIVATION D4 UPGRADE (2026-12-24, PR #18632 → Arm2B).
+Primary reported binding values use the unified zero-fit formulation shared
+with `binding_block_multiplicative.py`:
+  - State-keyed H_2(q) isospin projector traces (`V_pn = mu_-`, `V_pp = V_nn = mu_+`,
+    `QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`),
+  - Canonical `Delta_canon(V) = Li_2^q(-|V|) - Li_2^q(-1)` (`ident:mass-endomorphism-tower`),
   - Corpus N21 energy unit `U_N21 = m_e / f`, `f = q_0^2(q_0^2 - 1)/(q_0^4 + 1)`,
-  - 3D FCC nearest-neighbor contact graph `E_FCC(Z, N)` with adjacent-only T3,
-  - N47 FCC diffuse-surface Coulomb subtraction `E_C^{N47}(Z, A)` (derived `alpha_EM`).
-Both scripts agree identically on D (2.42 MeV), T (7.71 MeV), and 3He (5.98 MeV).
+  - N44 edge shares + `#18666` FCC simplicial cell excess (`face + tet + hinge + oct`),
+  - N47 FCC point-site Coulomb subtraction `E_C^{FCC}(Z, N)` (derived `alpha_EM`).
+Both scripts agree identically on D (2.653 MeV), T (9.344 MeV), and 3He (8.665 MeV),
+with T - 3He = +0.679 MeV pure Coulomb.
 
 The per-generator tables (`atom_config`, `free_config`) use normalized
 Plancherel weights on a word regrouped by generator.  They are not the
@@ -88,7 +92,9 @@ from mass_at_3A_proper import (  # noqa: E402
 )
 from _li_2_q_util import load_q_50dps, li_2_q  # noqa: E402
 from binding_block_multiplicative import (  # noqa: E402
+    fcc_bulk_a_vol_mev,
     load_block_unit_factors,
+    load_state_keyed_isospin_factors,
     n21_energy_unit_mev,
     predict_binding as fcc_predict_binding,
 )
@@ -205,31 +211,40 @@ def main() -> int:
     builder.set_description(
         "Categorical binding energy via interface-knot Δ_I^K + Hecke-"
         "product constituent vacuum (both in same H_{3A}(q)). "
-        "Unified canonical -Li_2^q(-|V|) tower (ident:mass-endomorphism-tower) "
-        "on the convention-D Markov trace of the interleaved atom word, N21 "
-        "energy unit U = m_e / f, 3D FCC contact graph with adjacent-only T3, "
-        "and N47 FCC diffuse-surface Coulomb subtraction (derived alpha_EM). "
+        "Unified Derivation D4 (Arm2B) zero-fit evaluation: state-keyed "
+        "H_2(q) isospin projectors (mu_-, mu_+), canonical -Li_2^q(-|V|) "
+        "(ident:mass-endomorphism-tower), N21 energy unit U = m_e / f, "
+        "N44 edge shares + #18666 FCC simplicial cell excess, and N47 FCC "
+        "point-site Coulomb subtraction (derived alpha_EM). "
         "The per-generator tables are kept as sample arguments."
     )
     q, q_inv, z = load_q_50dps()
     U_n21, f_n21 = n21_energy_unit_mev(q)
+    a_vol_bulk = fcc_bulk_a_vol_mev(q, q_inv, z)
+    iso_factors = load_state_keyed_isospin_factors(q)
+    bbm_factors = load_block_unit_factors(q)
+
     builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
     builder.add_parameter("f_N21", fmt(f_n21))
     builder.add_parameter("U_N21_MeV", fmt(U_n21))
+    builder.add_parameter("a_vol_bulk_MeV", fmt(a_vol_bulk))
     builder.add_parameter("Q_beta_comparison_only_MeV", fmt_datum(E_0_CALIBRATION_MEV, 11))
     builder.add_parameter("MeV_scale_factor", "U_N21=m_e/f_N21")
     builder.add_parameter(
         "MeV_scale_note",
-        "Primary B_MeV_* fields use corpus N21 U = m_e / f (~4.5004 MeV) "
-        "minus N47 FCC Coulomb E_C^{N47}(Z, A), unified identically with "
-        "binding-block-multiplicative.witness.json. Superseded per-generator "
-        "and pre-recovery 1D-chain Q_beta values are kept for comparison.",
+        "Primary B_MeV_* fields use Derivation D4 Arm2B (state-keyed H_2(q) "
+        "projectors + canonical -Li_2^q(-|V|) + N21 U = m_e / f + N44 shares + "
+        "#18666 FCC simplicial cell excess minus N47 FCC point-site Coulomb), "
+        "unified identically with binding-block-multiplicative.witness.json. "
+        "Superseded per-generator, pre-recovery 1D-chain Q_beta, and PR #18632 "
+        "content-keyed FCC values are kept for comparison.",
     )
     builder.add_parameter("q0_50dps", fmt(q, dps=50))
     builder.add_parameter("z_markov_50dps", fmt(z, dps=50))
-    print(f"q_0 = {mp.nstr(q, 8)},  z_M = {mp.nstr(z, 8)},  U_N21 = {mp.nstr(U_n21, 8)} MeV")
-
-    bbm_factors = load_block_unit_factors(q)
+    print(
+        f"q_0 = {mp.nstr(q, 8)},  z_M = {mp.nstr(z, 8)},  "
+        f"U_N21 = {mp.nstr(U_n21, 8)} MeV,  a_vol(bulk) = {mp.nstr(a_vol_bulk, 6)} MeV"
+    )
 
     # 4He H_12 character sum requires > 12 GB RAM and ~5 min CPU; skip
     # by default. Override with INCLUDE_4HE=1 on a larger host.
@@ -277,35 +292,45 @@ def main() -> int:
             interleaved_units(Z, N, q, include_inter=False), q, q_inv, z)
         chain_1d_pre = binding_from_configs(uf, ua)
 
-        # Extract the interleaved convention-D block and bond traces directly
-        # from `interleaved_block_V_hat_3A` for this nuclide and evaluate the
-        # unified canonical 3D FCC + N21 - N47 tower.
+        # Keep PR #18632 content-keyed FCC comparison record:
         r_inter = interleaved_block_V_hat_3A(Z, N, q=q, include_inter=True)
-        local_factors = dict(bbm_factors)
+        local_content_factors = dict(bbm_factors)
         for u in r_inter["blocks"]:
             if u.get("kind") == "p":
-                local_factors["v_p"] = u["trace"]
+                local_content_factors["v_p"] = u["trace"]
             elif u.get("kind") == "n":
-                local_factors["v_n"] = u["trace"]
+                local_content_factors["v_n"] = u["trace"]
         for u in r_inter["interfaces"]:
             knd = u.get("kind")
             if knd in ("pp", "nn", "pn"):
-                local_factors[f"V_{knd}_inter"] = u["trace"]
-
-        fcc_t2 = fcc_predict_binding(
-            Z, N, local_factors, q, q_inv, z,
-            include_t3=False, t3_mode="adjacent_only",
-            graph_mode="fcc_raw", canonical_sign=True,
-            energy_unit="N21", include_coulomb=True,
-        )
-        fcc_full = fcc_predict_binding(
-            Z, N, local_factors, q, q_inv, z,
+                local_content_factors[f"V_{knd}_inter"] = u["trace"]
+        pr18632_ref = fcc_predict_binding(
+            Z, N, local_content_factors, q, q_inv, z,
             include_t3=True, t3_mode="adjacent_only",
             graph_mode="fcc_raw", canonical_sign=True,
             energy_unit="N21", include_coulomb=True,
         )
-        B_dim1 = mp.mpf(fcc_t2["B_dim_with_T3"])
-        B_MeV1 = mp.mpf(fcc_t2["B_MeV_with_T3"])
+
+        # Unified Derivation D4 Arm2B evaluation (state-keyed H_2(q) isospin
+        # projectors + canonical -Li_2^q(-|V|) + N21 U + N44 + #18666 simplicial - N47 FCC):
+        local_iso = dict(iso_factors)
+        local_iso["v_p"] = local_content_factors["v_p"]
+        local_iso["v_n"] = local_content_factors["v_n"]
+
+        fcc_edges_only = fcc_predict_binding(
+            Z, N, local_iso, q, q_inv, z,
+            include_t3=False, graph_mode="fcc_simplicial_n44",
+            canonical_sign=True, energy_unit="N21",
+            include_coulomb=True, include_simplicial=False,
+        )
+        fcc_full = fcc_predict_binding(
+            Z, N, local_iso, q, q_inv, z,
+            include_t3=True, graph_mode="fcc_simplicial_n44",
+            canonical_sign=True, energy_unit="N21",
+            include_coulomb=True, include_simplicial=True,
+        )
+        B_dim1 = mp.mpf(fcc_edges_only["B_dim_with_T3"])
+        B_MeV1 = mp.mpf(fcc_edges_only["B_MeV_with_T3"])
         B_dim_full = mp.mpf(fcc_full["B_dim_with_T3"])
         B_MeV_full = mp.mpf(fcc_full["B_MeV_with_T3"])
         B_emp = B_AME[atom]
@@ -322,7 +347,12 @@ def main() -> int:
             "interleaved_atom_config": ua, "interleaved_free_config": uf,
             "superseded_per_generator": {k: fmt(v) for k, v in old.items()},
             "pre_recovery_chain_1d_Q_beta": {k: fmt(v) for k, v in chain_1d_pre.items()},
+            "pr18632_content_keyed_fcc": {
+                k: pr18632_ref[k] for k in
+                ("T2_diff", "T3_diff", "E_C_N47_MeV", "B_MeV_with_T3")
+            },
             "n_fcc_edges": fcc_full["n_interfaces"],
+            "simplicial_counts": fcc_full["simplicial_counts"],
             "B_dim_first_order": fmt(B_dim1),
             "B_MeV_first_order": fmt(B_MeV1),
             "ratio_pred_over_AME": fmt(ratio_old),
@@ -332,7 +362,7 @@ def main() -> int:
             "B_MeV_with_t3": fmt(B_MeV_full),
             "ratio_with_t3_over_AME": fmt(ratio_full),
             "T2_fcc_diff": fcc_full["T2_diff"],
-            "T3_fcc_adj_diff": fcc_full["T3_diff"],
+            "T_cell_fcc_diff": fcc_full["T_cell_diff"],
             "T3_atom_contribution": fmt(ua["t3"]),
             "T3_free_contribution": fmt(uf["t3"]),
             "T3_imag_residue_atom": ua.get("t3_imag_residue"),
@@ -341,7 +371,10 @@ def main() -> int:
             "B_pred_sign": "+" if B_MeV_full > 0 else "-",
             "canonical_status": "canonical-with-empirical-assignment",
             "T3_deferred": False,
-            "T3_method": "direct canonical -Li_2^q(-|V|) on 3D FCC adjacent pairs (all products < q_0)",
+            "T3_method": (
+                "Arm2B: state-keyed H_2(q) isospin projectors + canonical -Li_2^q(-|V|) "
+                "+ N44 shares + #18666 FCC simplicial cell excess - E_C^{FCC}"
+            ),
         }
         # mpf→fmt for the diagnostics fields
         for k in ("t1", "t2", "t3", "m_first_order", "m_with_t3", "max_pair_product"):
@@ -350,8 +383,8 @@ def main() -> int:
         print(
             f"  {atom:<6} {Z+N:>2} "
             f"E_FCC={sum(fcc_full['n_interfaces'].values()):>2} "
-            f"| B(T2-EC)={mp.nstr(B_MeV1, 5):>6} MeV (r={mp.nstr(ratio_old, 4)}) "
-            f"| B(T2+T3_adj-EC)={mp.nstr(B_MeV_full, 5):>6} MeV (r={mp.nstr(ratio_full, 4)}) "
+            f"| B(edges-EC)={mp.nstr(B_MeV1, 5):>6} MeV (r={mp.nstr(ratio_old, 4)}) "
+            f"| B(Arm2B)={mp.nstr(B_MeV_full, 5):>6} MeV (r={mp.nstr(ratio_full, 4)}) "
             f"| AME={mp.nstr(B_emp, 5)}"
         )
 
@@ -367,6 +400,11 @@ def main() -> int:
     rmin_t3, rmax_t3 = (min(t3_ratios), max(t3_ratios)) if t3_ratios else (mp.mpf(0), mp.mpf(0))
     mom_t3 = rmax_t3 / rmin_t3 if rmin_t3 > 0 else mp.inf
     signs_correct = all(r["B_pred_sign"] == "+" for r in computed.values())
+    mirror_t_he3 = (
+        mp.mpf(results["T"]["B_MeV_with_t3"]) - mp.mpf(results["3He"]["B_MeV_with_t3"])
+        if ("T" in computed and "3He" in computed)
+        else mp.mpf(0)
+    )
     builder.add_data("atoms_computed", list(computed.keys()))
     builder.add_data("atoms_failed",
                       [k for k, r in results.items() if r.get("compute_failed")])
@@ -380,6 +418,7 @@ def main() -> int:
 
     builder.add_data("max_over_min_abs_first_order", fmt(mom))
     builder.add_data("max_over_min_abs_with_t3", fmt(mom_t3))
+    builder.add_data("mirror_split_T_minus_3He_MeV", fmt(mirror_t_he3))
     builder.add_data("all_signs_correct_first_order", signs_correct)
 
     # Categorical-derivation comparison
@@ -401,21 +440,21 @@ def main() -> int:
     })
 
     if mom_t3 < mp.mpf("1.05") and signs_correct:
-        verdict = (f"PASS — max/min(T2+T3_adj) = {mp.nstr(mom_t3, 4)} < 1.05; all signs correct. "
-                   "Unified FCC interface-knot tower closes the variance.")
+        verdict = (f"PASS — max/min(Arm2B) = {mp.nstr(mom_t3, 4)} < 1.05; all signs correct. "
+                   "Unified Arm2B state-keyed FCC simplicial tower closes the variance.")
     elif mom_t3 < mp.mpf("1.5") and signs_correct:
-        verdict = (f"STRONG — max/min(T2+T3_adj) = {mp.nstr(mom_t3, 4)} < 1.5×, signs correct. "
-                   "Major improvement over tensor-product 3.96× variance + "
-                   "sign-wrong; unified identically with binding_block_multiplicative.")
+        verdict = (f"STRONG — max/min(Arm2B) = {mp.nstr(mom_t3, 4)} < 1.5×, signs correct "
+                   f"(T-3He = +{mp.nstr(mirror_t_he3, 4)} MeV pure Coulomb); "
+                   "unified identically with binding_block_multiplicative.")
     elif signs_correct:
-        verdict = (f"PARTIAL — max/min(T2+T3_adj) = {mp.nstr(mom_t3, 4)}, signs correct. "
-                   "Tower terms beyond T3 are not computed.")
+        verdict = (f"PARTIAL — max/min(Arm2B) = {mp.nstr(mom_t3, 4)}, signs correct.")
     else:
-        verdict = (f"NO IMPROVEMENT — max/min(T2+T3_adj) = {mp.nstr(mom_t3, 4)}, "
+        verdict = (f"NO IMPROVEMENT — max/min(Arm2B) = {mp.nstr(mom_t3, 4)}, "
                    f"signs_correct = {signs_correct}")
     builder.add_data("verdict", verdict)
-    print(f"\n  max/min |ratio|(T2+T3_adj) = {mp.nstr(mom_t3, 5)}  (was 3.96× under tensor-product)")
-    print(f"  All B_pred > 0:            {signs_correct}  "
+    print(f"\n  max/min |ratio|(Arm2B) = {mp.nstr(mom_t3, 5)}  (was 3.96× under tensor-product)")
+    print(f"  T - 3He (pure Coulomb) = +{mp.nstr(mirror_t_he3, 5)} MeV")
+    print(f"  All B_pred > 0:          {signs_correct}  "
           "(was False — T/³He were UNBOUND under tensor-product)")
     print(f"  Verdict: {verdict}")
 
@@ -441,17 +480,17 @@ def main() -> int:
             source="QOU.Mass.AtomTraceFactorisation.tr_atomWord",
         )
         ref = fcc_predict_binding(
-            Z, N, bbm_factors, q, q_inv, z,
-            include_t3=True, t3_mode="adjacent_only",
-            graph_mode="fcc_raw", canonical_sign=True,
-            energy_unit="N21", include_coulomb=True,
+            Z, N, iso_factors, q, q_inv, z,
+            include_t3=True, graph_mode="fcc_simplicial_n44",
+            canonical_sign=True, energy_unit="N21",
+            include_coulomb=True, include_simplicial=True,
         )
         builder.add_assertion(
             f"unified_with_block_multiplicative_{atom}",
             computed=results[atom]["B_MeV_with_t3"],
             expected=ref["B_MeV_with_T3"], tolerance="1e-50",
             unit="MeV",
-            source="binding_block_multiplicative.predict_binding (canonical FCC + N21 - N47)",
+            source="binding_block_multiplicative.predict_binding (Derivation D4 Arm2B)",
         )
 
     builder.save()

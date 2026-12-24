@@ -133,6 +133,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/simplicial-regime-topological-splice.witness.json", "§3.2c, §4 (B** + simplicial/JM_4 topological splice 0.75% med / 1.05% mean across 2,542 nuclides, conditional)"),
     ("computations/nuclear/otsuka-monopole-tensor-pf.witness.json", "§3.2c, §4 (Otsuka monopole tensor A=17-56 1.21% med & 56Fe +0.27%, conditional)"),
     ("computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Davies-Nix 1/r Coulomb + droplet skin 0.65% med binding, 19.9% med Q_beta, & heavy Q_alpha 159.4% -> 16.4%, conditional)"),
+    ("computations/binding-block-multiplicative.witness.json", "§3.2c (Derivation D4 Arm2B zero-fit state-keyed H_2(q) isospin + canonical -Li_2^q(-|V|) + N21 U + N44 + #18666 FCC simplicial 16-nuclide row, conditional)"),
     ("computations/chemistry/row2-coulson-bent.witness.json", "§3.3b, §4 (row-2 Coulson-Bent rehybridization NH3 -0.017 deg, H2O -0.041 deg, conditional)"),
     ("computations/probes/diatomic-re-conditional-rows.witness.json", "§3.3b, §4 (diatomic r_e from the one-sided shell sum, ratio and absolute Conditional rows)"),
     ("computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json", "§3.3b, §4 (Kutzelnigg row-3 H2S 92.41 deg & zero-fit Wedderburn L_vap(H2O) 39.99 kJ/mol, conditional)"),
@@ -1228,6 +1229,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     splw = loaded["computations/nuclear/simplicial-regime-topological-splice.witness.json"]["data"]
     otmp = loaded["computations/nuclear/otsuka-monopole-tensor-pf.witness.json"]["data"]
     dndq = loaded["computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json"]["data"]
+    bbm_d4 = loaded["computations/binding-block-multiplicative.witness.json"]["data"]
     r2cb = loaded["computations/chemistry/row2-coulson-bent.witness.json"]["data"]
     mlvh = loaded["computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json"]["data"]
     dre = loaded["computations/probes/diatomic-re-conditional-rows.witness.json"]["data"]
@@ -2014,6 +2016,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| **Pauli $4N$-core pair blocking + Strutinsky–Lipkin–Nogami number projection across `2,548` nuclides** ($A = 2\\dots 270$, `0` fit; combined LN+shared-HF+Pauli single-Yukawa arm `{_fmt_fixed(_m(ln_a4['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ln_a4['binding_2548_median_pct']), 4)}%`; ${{}}^{{208}}\\mathrm{{Pb}}$ neutral $Q_\\alpha = {_fmt_fixed(_m(ln_a4['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}}$ vs AME $+0.517\\;\\mathrm{{MeV}}$; Strutinsky $k^2=4$ + surface $K_4$ quartet arm `{_fmt_fixed(_m(ssaq_a4['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ssaq_a4['binding_2548_median_pct']), 4)}%`, no arm selected) | `2548` | — | — | "
         f"**`{_fmt_fixed(_m(ln_a3['binding_2548_mean_pct']), 3)}%` / `{_fmt_fixed(_m(ln_a3['binding_2548_median_pct']), 4)}%`** | "
         f"`{_fmt_ppq(_m(ln_a3['binding_2548_median_pct']) / HUNDRED)}` | {ln_cond_link}: [`thm:lipkin-nogami-shared-core-qbeta-qalpha`](folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.md) |"
+    )
+    bbm_pa = bbm_d4["per_atom"]
+    bbm_iso = bbm_d4["state_keyed_isospin_factors"]
+    bbm_n = len(bbm_d4["atoms_evaluated"])
+    bbm_med = _m(bbm_d4["median_abs_rel_err_pct_all_16_atoms"])
+    bbm_mean = _m(bbm_d4["mean_abs_rel_err_pct_all_16_atoms"])
+    bbm_t_he3 = _m(bbm_d4["mirror_split_T_minus_3He_MeV"])
+    bbm_avol = _m(bbm_iso["a_vol_bulk_MeV"])
+    binding_3d_band_rows.append(
+        f"| **Derivation D4 (`Arm2B`) zero-fit state-keyed $H_2(q)$ isospin projectors ($\\mu_-, \\mu_+$) + canonical $-\\operatorname{{Li}}_2^q(-\\lvert V\\rvert)$ + `N21` $U = m_e/f$ + `N44` edge share + FCC simplicial cell excess (`face + tet + hinge + oct`) minus `N47` FCC point-site Coulomb** (`0` fit, exact strong charge symmetry $T - {{}}^3\\mathrm{{He}} = +{_fmt_fixed(bbm_t_he3, 3)}\\;\\mathrm{{MeV}}$ pure Coulomb, automatic bulk $a_{{\\mathrm{{vol}}}} = {_fmt_fixed(bbm_avol, 3)}\\;\\mathrm{{MeV}}$; "
+        f"${{}}^4\\mathrm{{He}}$ `{_fmt_fixed(_m(bbm_pa['4He']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['4He']['rel_err_pct_T3']), 2, signed=True)}%`), "
+        f"${{}}^{{12}}\\mathrm{{C}}$ `{_fmt_fixed(_m(bbm_pa['12C']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['12C']['rel_err_pct_T3']), 2, signed=True)}%`), "
+        f"${{}}^{{16}}\\mathrm{{O}}$ `{_fmt_fixed(_m(bbm_pa['16O']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['16O']['rel_err_pct_T3']), 2, signed=True)}%`), "
+        f"${{}}^{{56}}\\mathrm{{Fe}}$ `{_fmt_fixed(_m(bbm_pa['56Fe']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['56Fe']['rel_err_pct_T3']), 2, signed=True)}%`)) | `{bbm_n}` | — | — | "
+        f"**`{_fmt_fixed(bbm_mean, 2)}%` / `{_fmt_fixed(bbm_med, 2)}%`** | "
+        f"`{_fmt_ppq(bbm_med / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`, [`docs/audits/2026-12-24-m45w-one-trace-in-every-binding-term.md`](docs/audits/2026-12-24-m45w-one-trace-in-every-binding-term.md)) |"
     )
     # Production nuclear arm (owner card 2026-12-10, "One combined arm (Recommended)"): the key table's
     # binding, Q_beta- and Q_alpha rows read these three rows, which all read PRODUCTION_NUCLEAR_ARM.
