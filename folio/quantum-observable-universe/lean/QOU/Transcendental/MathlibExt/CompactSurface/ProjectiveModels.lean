@@ -85,75 +85,6 @@ theorem kkQuartic_hom (t : ℂ) : ∀ p ∈ ({kkQuartic t} : Set (MvPolynomial (
   simp only [kkQuartic, map_add, map_mul, map_pow, eval_X, eval_C, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- Coordinates of a quartic, normalised. -/
-theorem isQuartic_of_coordinates {E : Type*} [Field E] [Algebra ℂ E] {t : ℂ}
-    (ht : KKAdmissible t) {z : Fin 3 → E}
-    (hgen : IntermediateField.adjoin ℂ (Set.range fun p : Fin 3 × Fin 3 => z p.1 / z p.2) = ⊤)
-    (htr : ∃ i l, Transcendental ℂ (z i / z l))
-    (heq : z 0 ^ 4 + z 1 ^ 4 + z 2 ^ 4 + algebraMap ℂ E t *
-      (z 0 ^ 2 * z 1 ^ 2 + z 1 ^ 2 * z 2 ^ 2 + z 2 ^ 2 * z 0 ^ 2) = 0) :
-    IsQuartic ℂ t (z 1 / z 0) (z 2 / z 0) := by
-  -- not all three coordinates are proportional
-  have hnot : ∀ (c : Fin 3 → ℂ) (u : E), ¬ ∀ i, z i = algebraMap ℂ E (c i) * u := fun c u h => by
-    obtain ⟨i, l, htr⟩ := htr
-    apply htr
-    by_cases hu : u = 0
-    · rw [h i, hu, mul_zero, zero_div]; exact isAlgebraic_zero
-    · rw [h i, h l, mul_div_mul_right _ _ hu, ← map_div₀]; exact isAlgebraic_algebraMap _
-  -- a quadratic equation over `ℂ` for the square of a function
-  have halg : ∀ (y : E) (p q : ℂ), y ^ 4 + algebraMap ℂ E p * y ^ 2 + algebraMap ℂ E q = 0 →
-      ∃ c, y = algebraMap ℂ E c := fun y p q h => by
-    have h1 : IsAlgebraic ℂ y := by
-      refine ⟨Polynomial.X ^ 4 + Polynomial.C p * Polynomial.X ^ 2 + Polynomial.C q,
-        Polynomial.Monic.ne_zero (by monicity!), ?_⟩
-      simpa only [map_add, map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C] using h
-    obtain ⟨c, hc⟩ := mem_range_of_isAlgClosed y h1
-    exact ⟨c, hc.symm⟩
-  have hz0 : z 0 ≠ 0 := fun h0 => by
-    rw [h0] at heq
-    by_cases h2 : z 2 = 0
-    · rw [h2] at heq
-      have h1 : z 1 = 0 := pow_eq_zero_iff (n := 4) (by norm_num) |>.1 (by linear_combination heq)
-      exact hnot 0 0 fun i => by fin_cases i <;> simp [h0, h1, h2]
-    · obtain ⟨c, hc⟩ := halg (z 1 / z 2) t 1 (by
-        rw [map_one]; field_simp; linear_combination heq)
-      refine hnot ![0, c, 1] (z 2) fun i => ?_
-      fin_cases i
-      · change z 0 = algebraMap ℂ E 0 * _
-        rw [h0, map_zero, zero_mul]
-      · change z 1 = algebraMap ℂ E c * _
-        rw [← hc, div_mul_cancel₀ _ h2]
-      · change z 2 = algebraMap ℂ E 1 * _
-        rw [map_one, one_mul]
-  have hrel : (z 1 / z 0) ^ 4 + (z 2 / z 0) ^ 4 + 1 + algebraMap ℂ E t *
-      ((z 1 / z 0) ^ 2 * (z 2 / z 0) ^ 2 + (z 2 / z 0) ^ 2 + (z 1 / z 0) ^ 2) = 0 := by
-    field_simp; linear_combination heq
-  refine ⟨fun h => ?_, ?_, hrel, ht.1, ht.2.1, ht.2.2⟩
-  · obtain ⟨a, ha⟩ := mem_range_of_isAlgClosed _ h
-    rw [← ha] at hrel
-    obtain ⟨b, hb⟩ := halg (z 2 / z 0) (t * (a ^ 2 + 1)) (a ^ 4 + 1 + t * a ^ 2) (by
-      simp only [map_add, map_mul, map_pow, map_one]
-      linear_combination hrel)
-    refine hnot ![1, a, b] (z 0) fun i => ?_
-    fin_cases i
-    · change z 0 = algebraMap ℂ E 1 * _
-      rw [map_one, one_mul]
-    · change z 1 = algebraMap ℂ E a * _
-      rw [ha, div_mul_cancel₀ _ hz0]
-    · change z 2 = algebraMap ℂ E b * _
-      rw [← hb, div_mul_cancel₀ _ hz0]
-  · rw [eq_top_iff, ← hgen, IntermediateField.adjoin_le_iff]
-    rintro _ ⟨⟨i, l⟩, rfl⟩
-    have hmem : ∀ i, z i / z 0 ∈ IntermediateField.adjoin ℂ {z 1 / z 0, z 2 / z 0} := fun i => by
-      fin_cases i
-      · change z 0 / z 0 ∈ _
-        rw [div_self hz0]; exact one_mem _
-      · exact IntermediateField.subset_adjoin ℂ _ (Set.mem_insert _ _)
-      · exact IntermediateField.subset_adjoin ℂ _ (Set.mem_insert_of_mem _ rfl)
-    change z i / z l ∈ _
-    rw [← div_div_div_cancel_right₀ hz0 (z i) (z l)]
-    exact div_mem (hmem i) (hmem l)
-
 variable [Algebra (Polynomial ℂ) (Mero X.X)] [Algebra (RatFunc ℂ) (Mero X.X)]
   [IsScalarTower (Polynomial ℂ) (RatFunc ℂ) (Mero X.X)] [IsScalarTower ℂ (Polynomial ℂ) (Mero X.X)]
   [IsScalarTower ℂ (RatFunc ℂ) (Mero X.X)] [FiniteDimensional (RatFunc ℂ) (Mero X.X)]
@@ -166,7 +97,7 @@ theorem isCurve_quartic_iff (hg : RiemannRoch.genus ℂ (Mero X.X) = 3) {t : ℂ
   constructor
   · rintro ⟨ht, h⟩
     obtain ⟨z, -, hgen, htr, heq⟩ := exists_coordinates h (kkQuartic_hom t)
-    refine ⟨_, _, isQuartic_of_coordinates ht hgen htr ?_⟩
+    refine ⟨_, _, KleinFourQuartic.isQuartic_of_coordinates ht.1 ht.2.1 ht.2.2 hgen htr ?_⟩
     have := heq _ rfl
     simpa only [kkQuartic, map_add, map_mul, map_pow, MvPolynomial.aeval_X,
       MvPolynomial.aeval_C] using this

@@ -31,18 +31,6 @@ variable [Algebra (Polynomial ℂ) (Mero X.X)] [Algebra (RatFunc ℂ) (Mero X.X)
   [IsScalarTower ℂ (RatFunc ℂ) (Mero X.X)] [FiniteDimensional (RatFunc ℂ) (Mero X.X)]
   [Algebra.IsSeparable (RatFunc ℂ) (Mero X.X)]
 
-/-- The coordinate is transcendental. -/
-theorem coordinate_not_const {k E : Type*} [Field k] [Field E] [Algebra k E]
-    [Algebra (Polynomial k) E] [Algebra (RatFunc k) E] [IsScalarTower (Polynomial k) (RatFunc k) E]
-    [IsScalarTower k (Polynomial k) E] :
-    algebraMap (Polynomial k) E Polynomial.X ∉ Set.range (algebraMap k E) := by
-  rintro ⟨c, hc⟩
-  rw [IsScalarTower.algebraMap_apply k (Polynomial k) E] at hc
-  have h1 : Function.Injective (algebraMap (Polynomial k) E) := by
-    rw [IsScalarTower.algebraMap_eq (Polynomial k) (RatFunc k) E]
-    exact (algebraMap (RatFunc k) E).injective.comp (IsFractionRing.injective _ _)
-  exact Polynomial.X_ne_C c (h1 hc).symm
-
 /-- **The genus of the surface is the genus of its function field.** -/
 theorem genus_eq : QOU.BringsSurface.ReyesCaroccaCorrected.genus X =
     RiemannRoch.genus ℂ (Mero X.X) := by

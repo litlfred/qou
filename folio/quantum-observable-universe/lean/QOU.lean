@@ -10027,6 +10027,7 @@ import QOU.MathlibExt.RiemannHurwitz.CoordinateDifferential
 import QOU.MathlibExt.RiemannHurwitz.PlaceOverPoint
 import QOU.MathlibExt.RiemannHurwitz.QuarticPoints
 import QOU.MathlibExt.RiemannHurwitz.SeparatingSubfield
+import QOU.MathlibExt.SequenceSpan
 import QOU.MathlibExt.RiemannHurwitz.SimpleWeights
 import QOU.Transcendental.MathlibExt.CompactSurface.CauchyTransform
 import QOU.Transcendental.MathlibExt.CompactSurface.ChartDerivative

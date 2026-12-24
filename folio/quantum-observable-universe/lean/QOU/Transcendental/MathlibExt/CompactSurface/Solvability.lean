@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import QOU.Transcendental.MathlibExt.CompactSurface.IntegralOperator
 import QOU.Transcendental.MathlibExt.CompactSurface.Correction
+import QOU.MathlibExt.SequenceSpan
 
 /-!
 # `∂̄ u = Ω` is solvable up to finitely many obstructions
@@ -22,76 +23,6 @@ open Set Filter Topology Metric Dolbeault MeasureTheory
 open scoped Manifold ContDiff
 
 namespace CompactSurface
-
-section algebra
-
-variable {E : Type*} [AddCommGroup E] [Module ℂ E]
-
-/-- In a finite-dimensional space, all but finitely many terms of a sequence are combinations of
-earlier terms. -/
-theorem finite_new [FiniteDimensional ℂ E] (b : ℕ → E) :
-    {n | b n ∉ Submodule.span ℂ (b '' Iio n)}.Finite := by
-  set S := {n | b n ∉ Submodule.span ℂ (b '' Iio n)} with hS
-  have key : ∀ n, ∀ t : Finset ℕ, (∀ m ∈ t, m ∈ S ∧ m < n) →
-      t.card ≤ Module.finrank ℂ (Submodule.span ℂ (b '' Iio n)) := by
-    intro n
-    induction n with
-    | zero =>
-      intro t ht
-      have : t = ∅ := Finset.eq_empty_of_forall_notMem fun m hm => absurd (ht m hm).2 (by omega)
-      rw [this, Finset.card_empty]; exact Nat.zero_le _
-    | succ n ih =>
-      intro t ht
-      have hle : Submodule.span ℂ (b '' Iio n) ≤ Submodule.span ℂ (b '' Iio (n + 1)) :=
-        Submodule.span_mono (image_mono (Iio_subset_Iio (Nat.le_succ n)))
-      by_cases hn : n ∈ t
-      · have h1 := ih (t.erase n) fun m hm => by
-          have h2 := ht m (Finset.mem_of_mem_erase hm)
-          exact ⟨h2.1, lt_of_le_of_ne (Nat.lt_succ_iff.1 h2.2) (Finset.ne_of_mem_erase hm)⟩
-        rw [Finset.card_erase_of_mem hn] at h1
-        have h3 : Submodule.span ℂ (b '' Iio n) < Submodule.span ℂ (b '' Iio (n + 1)) :=
-          lt_of_le_of_ne hle fun h => (ht n hn).1 (h ▸ Submodule.subset_span
-            (mem_image_of_mem b (mem_Iio.2 (Nat.lt_succ_self n))))
-        have := Submodule.finrank_lt_finrank_of_lt h3
-        omega
-      · refine (ih t fun m hm => ⟨(ht m hm).1, ?_⟩).trans (Submodule.finrank_mono hle)
-        exact lt_of_le_of_ne (Nat.lt_succ_iff.1 (ht m hm).2) fun h => hn (h ▸ hm)
-  by_contra hinf
-  obtain ⟨t, ht, hc⟩ := (show S.Infinite from hinf).exists_subset_card_eq
-    (Module.finrank ℂ E + 1)
-  have h1 := key (t.sup id + 1) t fun m hm =>
-    ⟨ht hm, Nat.lt_succ_iff.2 (Finset.le_sup (f := id) hm)⟩
-  have h2 := Submodule.finrank_le (Submodule.span ℂ (b '' Iio (t.sup id + 1)))
-  omega
-
-theorem exists_coeff {b : ℕ → E} {n : ℕ} {x : E} (h : x ∈ Submodule.span ℂ (b '' Iio n)) :
-    ∃ c : ℕ → ℂ, x = ∑ m ∈ Finset.range n, c m • b m := by
-  induction h using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨j, hj, rfl⟩ := hx
-    refine ⟨Pi.single j 1, ?_⟩
-    rw [Finset.sum_eq_single_of_mem j (Finset.mem_range.2 hj) fun m _ hm => by
-      rw [Pi.single_eq_of_ne hm, zero_smul], Pi.single_eq_same, one_smul]
-  | zero => exact ⟨0, by simp⟩
-  | add x y _ _ hx hy =>
-    obtain ⟨c, rfl⟩ := hx
-    obtain ⟨d, rfl⟩ := hy
-    exact ⟨c + d, by simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]⟩
-  | smul a x _ hx =>
-    obtain ⟨c, rfl⟩ := hx
-    exact ⟨a • c, by simp only [Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]⟩
-
-/-- The same modulo a subspace of finite codimension. -/
-theorem finite_new_mod (R : Submodule ℂ E) [FiniteDimensional ℂ (E ⧸ R)] (b : ℕ → E) :
-    {n | ¬∃ a : ℕ → ℂ, b n + ∑ m ∈ Finset.range n, a m • b m ∈ R}.Finite := by
-  refine (finite_new fun n => R.mkQ (b n)).subset fun n hn h => hn ?_
-  obtain ⟨c, hc⟩ := exists_coeff h
-  refine ⟨fun m => -c m, ?_⟩
-  rw [← Submodule.Quotient.mk_eq_zero, ← Submodule.mkQ_apply, map_add, map_sum]
-  simp only [neg_smul, map_neg, map_smul, Finset.sum_neg_distrib]
-  rw [← hc, add_neg_cancel]
-
-end algebra
 
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X] {ι : Type u} [Fintype ι]
 
@@ -172,7 +103,7 @@ theorem finite_obstruction (Ω : ℕ → ι → ℂ → ℂ) (hΩ : ∀ n, C.Com
   let b : ℕ → C(ι × B, ℂ) := fun n =>
     ⟨fun p => ψ p.1 p.2 * Ω n p.1 p.2, continuous_prod_of_discrete_left.2 (hbc n)⟩
   haveI := hfin
-  refine (finite_new_mod (LinearMap.range ((1 : C(ι × B, ℂ) →L[ℂ] C(ι × B, ℂ)) + A)) b).subset fun
+  refine (SequenceSpan.finite_new_mod (LinearMap.range ((1 : C(ι × B, ℂ) →L[ℂ] C(ι × B, ℂ)) + A)) b).subset fun
       n hn h => hn ?_
   obtain ⟨a, G, hG⟩ := h
   refine ⟨a, ?_⟩

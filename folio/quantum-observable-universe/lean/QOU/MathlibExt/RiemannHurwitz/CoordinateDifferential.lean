@@ -10,6 +10,8 @@ import QOU.MathlibExt.RiemannHurwitz.QuarticCanonical
 `ord_p (x - c) - 1` if `x` has the value `c` at `p`, and `ord_p x - 1` if `x` has a pole at `p`.
 This is the divisor of the differential `dx`.
 
+`exists_one_pole_of_point`: at every place there is a nonconstant function whose only pole is there.
+
 ## Why
 
 A Weil differential of the line has a divisor `W₀` of degree `-2`. On the line, divisors of the same
@@ -203,5 +205,40 @@ theorem coordinate_divisor : ∃ δ : Divisor (chart₁ k F) (chart₂ k F),
         have := ord_inftyPlace_X w
         rwa [RatFunc.algebraMap_X] at this
       rw [h5, h2, hKr, h9]; ring
+
+/-- At every point of a function field there is a nonconstant function whose only pole is there. -/
+theorem exists_one_pole_of_point {k E : Type*} [Field k] [IsAlgClosed k] [Field E] [Algebra k E]
+    [Algebra k[X] E] [Algebra (RatFunc k) E] [IsScalarTower k[X] (RatFunc k) E]
+    [IsScalarTower k k[X] E] [IsScalarTower k (RatFunc k) E]
+    [FiniteDimensional (RatFunc k) E] [Algebra.IsSeparable (RatFunc k) E] {ν : E → ℤ}
+    (hν : ν ∈ curvePoints k E) : ∃ f : E, f ∉ Set.range (algebraMap k E) ∧
+      ∀ ν' ∈ curvePoints k E, ν' ≠ ν → 0 ≤ ν' f := by
+  obtain ⟨p, rfl⟩ := mem_curvePoints_iff.1 hν
+  have hk := closed_of_isAlgClosed' (k := k) (F := E)
+  have h1 := finrank_L_pointDiv_large hk (placeDeg_eq_one (k := k) p) (2 * genus k E + 1) (by omega)
+  have h2 : ¬ L k E (pointDiv k E p (2 * genus k E + 1)) ≤ Submodule.span k {1} := fun h => by
+    have := (Submodule.finrank_mono h).trans (finrank_span_singleton one_ne_zero).le
+    omega
+  obtain ⟨f, hf, hf1⟩ := Set.not_subset.1 h2
+  refine ⟨f, ?_, fun ν' hν' hne => ?_⟩
+  · rintro ⟨c, rfl⟩
+    refine hf1 (Submodule.mem_span_singleton.2 ⟨c, ?_⟩)
+    rw [Algebra.smul_def, mul_one]
+  · obtain ⟨q, rfl⟩ := mem_curvePoints_iff.1 hν'
+    by_cases h0 : f = 0
+    · rw [h0]; exact (pord_zero q).ge
+    · exact ((mem_L_pointDiv h0).1 hf).2 q fun h => hne (by rw [h])
+
+/-- The coordinate is transcendental. -/
+theorem coordinate_not_const {k E : Type*} [Field k] [Field E] [Algebra k E]
+    [Algebra k[X] E] [Algebra (RatFunc k) E] [IsScalarTower k[X] (RatFunc k) E]
+    [IsScalarTower k k[X] E] :
+    algebraMap k[X] E Polynomial.X ∉ Set.range (algebraMap k E) := by
+  rintro ⟨c, hc⟩
+  rw [IsScalarTower.algebraMap_apply k k[X] E] at hc
+  have h1 : Function.Injective (algebraMap k[X] E) := by
+    rw [IsScalarTower.algebraMap_eq k[X] (RatFunc k) E]
+    exact (algebraMap (RatFunc k) E).injective.comp (IsFractionRing.injective _ _)
+  exact Polynomial.X_ne_C c (h1 hc).symm
 
 end RiemannRoch
