@@ -9984,8 +9984,13 @@ import BraidKnotOctonion.Topology.PL.Seifert.Nested
 import BraidKnotOctonion.Topology.PL.Seifert.NewColour
 import BraidKnotOctonion.Topology.PL.Seifert.OneSided
 import BraidKnotOctonion.Topology.PL.Seifert.PlanePaths
+import BraidKnotOctonion.Topology.PL.Seifert.Pieces
+import BraidKnotOctonion.Topology.PL.Seifert.PlaneCount
+import BraidKnotOctonion.Topology.PL.Seifert.PlaneCut
+import BraidKnotOctonion.Topology.PL.Seifert.PlaneHalves
 import BraidKnotOctonion.Topology.PL.Seifert.PlaneMesh
 import BraidKnotOctonion.Topology.PL.Seifert.PlaneRefine
+import BraidKnotOctonion.Topology.PL.Seifert.PlaneSection
 import BraidKnotOctonion.Topology.PL.Seifert.PlaneRegion
 import BraidKnotOctonion.Topology.PL.Seifert.SheetIndex
 import BraidKnotOctonion.Topology.PL.Seifert.Sheets
