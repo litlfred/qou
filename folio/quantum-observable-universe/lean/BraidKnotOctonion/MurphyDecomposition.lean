@@ -28,6 +28,15 @@ open QOU.BraidKnot.MurphySpanning (idealAbove idealAbove_mul_mem)
 
 variable {n : ℕ} {k : Type*} [Field k] [DecidableEq k] {q : k} [Invertible q] {S : Finset k} {N : ℕ}
 
+omit [DecidableEq k] in
+/-- Over a field different elements differ by units. -/
+instance instSeparated (S : Finset k) : Separated S := ⟨fun a _ => sep_of_field
+    (Field.toIsField k) S a⟩
+
+omit [DecidableEq k] in
+theorem len_field : len (⊤ : Submodule k k) = 1 := by
+  rw [len, Module.length_top, Module.length_eq_one]; rfl
+
 /-- The multiplicity function of a module of the Hecke algebra. -/
 noncomputable def chM (S : Finset k) (N : ℕ) (q : k) [Invertible q] (n : ℕ) (M : Type*)
     [AddCommGroup M] [Module k M] [Module (QOU.Hecke.IwahoriHecke k q n) M]
@@ -124,7 +133,7 @@ theorem exists_decomposition (m : ℕ) : ∀ (M : Type*) [AddCommGroup M] [Modul
   rcases subsingleton_or_nontrivial M with hs | hn
   · refine ⟨0, fun w => ?_, fun ν h => absurd rfl h⟩
     have : (⊤ : Submodule k M) = ⊥ := Subsingleton.elim _ _
-    simp [chM, chS, this]
+    simp [chM, chS, this, len_bot]
   · haveI : IsArtinian (QOU.Hecke.IwahoriHecke k q n) M := isArtinian_of_tower k inferInstance
     obtain ⟨L, hL⟩ := IsAtomic.exists_atom (Submodule (QOU.Hecke.IwahoriHecke k q n) M)
     haveI := isSimpleModule_iff_isAtom.2 hL

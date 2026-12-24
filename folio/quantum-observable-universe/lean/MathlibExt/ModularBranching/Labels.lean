@@ -29,50 +29,54 @@ open Module Finset
 
 universe u v
 
-variable {k : Type u} [Field k] [DecidableEq k]
+variable {R : Type u} [CommRing R] [DecidableEq R]
 
 /-- A system of labelled simple modules. -/
-structure Family (q : k) (S : Finset k) (N B : ℕ) (I : ℕ → Type) (D : ∀ n, I n → Type v)
-    [∀ n μ, AddCommGroup (D n μ)] [∀ n μ, Module k (D n μ)] (T x : ∀ n μ, ℕ → End k (D n μ)) :
+structure Family (q : R) (S : Finset R) [Separated S] (N B : ℕ) (I : ℕ → Type) (D : ∀ n, I n →
+    Type v)
+    [∀ n μ, AddCommGroup (D n μ)] [∀ n μ, Module R (D n μ)] (T x : ∀ n μ, ℕ → End R (D n μ)) :
     Prop where
   aff : ∀ n ≤ B, ∀ μ, IsAffine q n (T n μ) (x n μ)
   good : ∀ n ≤ B, ∀ μ, Good S N (x n μ) n
   simp : ∀ n ≤ B, ∀ μ, Simp n (T n μ) (x n μ) ⊤
-  label : ∀ n ≤ B, ∀ μ ν, (∃ f : D n μ ≃ₗ[k] D n ν,
+  label : ∀ n ≤ B, ∀ μ ν, (∃ f : D n μ ≃ₗ[R] D n ν,
     Eqv n (T n μ) (x n μ) (T n ν) (x n ν) f.toLinearMap) → μ = ν
   sub : ∀ n ≤ B, ∀ μ, ∀ m ≤ n, ∀ L, Simp m (T n μ) (x n μ) L →
-    ∃ ν, ∃ f : D m ν →ₗ[k] D n μ, Function.Injective f ∧
+    ∃ ν, ∃ f : D m ν →ₗ[R] D n μ, Function.Injective f ∧
       Eqv m (T m ν) (x m ν) (T n μ) (x n μ) f ∧ LinearMap.range f = L
   zero : Subsingleton (I 0)
-  unit : ∀ c ∈ S, 1 + (q - 1) * c ≠ 0
+  unit : ∀ c ∈ S, IsUnit (1 + (q - 1) * c)
 
 namespace Family
 
-variable {q : k} {S : Finset k} {N B : ℕ} {I : ℕ → Type} {D : ∀ n, I n → Type v}
-  [∀ n μ, AddCommGroup (D n μ)] [∀ n μ, Module k (D n μ)] [∀ n μ, FiniteDimensional k (D n μ)]
-  {T x : ∀ n μ, ℕ → End k (D n μ)}
+variable {q : R} {S : Finset R} [Separated S] {N B : ℕ} {I : ℕ → Type} {D : ∀ n, I n → Type v}
+  [∀ n μ, AddCommGroup (D n μ)] [∀ n μ, Module R (D n μ)] 
+  [∀ n μ, IsNoetherian R (D n μ)] [∀ n μ, IsArtinian R (D n μ)]
+  {T x : ∀ n μ, ℕ → End R (D n μ)}
 
 /-- The top part of `D n μ` for the eigenvalue `c` is `D m ν`. -/
-def IsTopOf (S : Finset k) (N : ℕ) (T x : ∀ n μ, ℕ → End k (D n μ)) (c : k) (n : ℕ) (μ : I n)
+def IsTopOf (S : Finset R) [Separated S] (N : ℕ) (T x : ∀ n μ, ℕ → End R (D n μ)) (c : R) (n : ℕ)
+    (μ : I n)
     (m : ℕ) (ν : I m) : Prop :=
-  ∃ f : D m ν →ₗ[k] D n μ, Function.Injective f ∧
+  ∃ f : D m ν →ₗ[R] D n μ, Function.Injective f ∧
     Eqv m (T m ν) (x m ν) (T n μ) (x n μ) f ∧ Top S N n (T n μ) (x n μ) c m (LinearMap.range f)
 
 /-- The multiplicity function of `D n μ`. -/
-noncomputable def mult (S : Finset k) (N : ℕ) (x : ∀ n μ, ℕ → End k (D n μ)) (n : ℕ) (μ : I n)
-    (w : ℕ → k) : ℕ := chS S N (x n μ) n w ⊤
+noncomputable def mult (S : Finset R) [Separated S] (N : ℕ) (x : ∀ n μ, ℕ → End R (D n μ)) (n : ℕ)
+    (μ : I n)
+    (w : ℕ → R) : ℕ := chS S N (x n μ) n w ⊤
 
-variable (F : Family q S N B I D T x) {c : k} {n m : ℕ}
+variable (F : Family q S N B I D T x) {c : R} {n m : ℕ}
 
 include F in
-theorem exists_isTopOf (hn : n ≤ B) (c : k) (μ : I n) : ∃ m ≤ n, ∃ ν, IsTopOf S N T x c n μ m ν :=
+theorem exists_isTopOf (hn : n ≤ B) (c : R) (μ : I n) : ∃ m ≤ n, ∃ ν, IsTopOf S N T x c n μ m ν :=
     by
   obtain ⟨m, L, -, t⟩ := exists_top (F.aff n hn μ) (F.good n hn μ) c stab_top (F.simp n hn μ).ne_bot
   obtain ⟨ν, f, hf, e, rfl⟩ := F.sub n hn μ m t.le L t.simp
   exact ⟨m, t.le, ν, f, hf, e, t⟩
 
 include F in
-theorem isTopOf_inj (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ μ' : I n} {ν : I m}
+theorem isTopOf_inj (hn : n ≤ B) (hc : Adm S q c) {μ μ' : I n} {ν : I m}
     (h : IsTopOf S N T x c n μ m ν) (h' : IsTopOf S N T x c n μ' m ν) : μ = μ' := by
   obtain ⟨f, i, e, t⟩ := h
   obtain ⟨f', i', e', t'⟩ := h'
@@ -80,8 +84,8 @@ theorem isTopOf_inj (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ μ' : I n} {
     (F.good n hn μ') hc (F.simp n hn μ) (F.simp n hn μ') i i' e e' t t')
 
 include F in
-theorem mult_isTopOf (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ : I n} {ν : I m}
-    (h : IsTopOf S N T x c n μ m ν) {w : ℕ → k} (hw : ∀ l, m ≤ l → l < n → w l = c) :
+theorem mult_isTopOf (hn : n ≤ B) (hc : Adm S q c) {μ : I n} {ν : I m}
+    (h : IsTopOf S N T x c n μ m ν) {w : ℕ → R} (hw : ∀ l, m ≤ l → l < n → w l = c) :
     mult S N x n μ w = (n - m).factorial * mult S N x m ν w := by
   obtain ⟨f, i, e, t⟩ := h
   have hG := F.good n hn μ
@@ -92,14 +96,14 @@ theorem mult_isTopOf (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ : I n} {ν 
       (LinearMap.range f).map (pr S N (x n μ) m w) := by
     ext v; constructor
     · rintro ⟨u, hu, rfl⟩
-      exact ⟨u, hu, (pr_tow (F.aff n hn μ) t.base hG (r := 0) t.le hw u hu).symm⟩
+      exact ⟨u, hu, (pr_tow (F.aff n hn μ) t.base hG hc (r := 0) t.le hw u hu).symm⟩
     · rintro ⟨u, hu, rfl⟩
-      exact ⟨u, hu, pr_tow (F.aff n hn μ) t.base hG (r := 0) t.le hw u hu⟩
+      exact ⟨u, hu, pr_tow (F.aff n hn μ) t.base hG hc (r := 0) t.le hw u hu⟩
   rw [h1]
 
 include F in
 theorem mult_isTopOf_zero (hn : n ≤ B) {μ : I n} {ν : I m}
-    (h : IsTopOf S N T x c n μ m ν) (hm : 0 < m) {w : ℕ → k}
+    (h : IsTopOf S N T x c n μ m ν) (hm : 0 < m) {w : ℕ → R}
     (hw : ∀ l, m - 1 ≤ l → l < n → w l = c) : mult S N x n μ w = 0 := by
   obtain ⟨f, i, e, t⟩ := h
   exact mult_eq_zero (F.aff n hn μ) (F.good n hn μ) (F.simp n hn μ) t hm hw
@@ -108,13 +112,13 @@ include F in
 theorem exists_mult_ne_zero (hn : n ≤ B) (μ : I n) : ∃ w, mult S N x n μ w ≠ 0 :=
   exists_chS_ne_zero (F.good n hn μ).ann (F.simp n hn μ).ne_bot
 
-omit [∀ n μ, FiniteDimensional k (D n μ)] in
-theorem mult_congr {μ : I n} {w w' : ℕ → k} (h : ∀ l < n, w l = w' l) :
+omit [∀ n μ, IsNoetherian R (D n μ)] [∀ n μ, IsArtinian R (D n μ)] in
+theorem mult_congr {μ : I n} {w w' : ℕ → R} (h : ∀ l < n, w l = w' l) :
     mult S N x n μ w = mult S N x n μ w' := chS_congr h _
 
 include F in
 /-- The level and the label of the top part are unique. -/
-theorem isTopOf_unique (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ : I n} {m' : ℕ} {ν : I m}
+theorem isTopOf_unique (hn : n ≤ B) (hc : Adm S q c) {μ : I n} {m' : ℕ} {ν : I m}
     {ν' : I m'} (h : IsTopOf S N T x c n μ m ν) (h' : IsTopOf S N T x c n μ m' ν') :
     (⟨m, ν⟩ : Σ m, I m) = ⟨m', ν'⟩ := by
   have key : ∀ {m m' : ℕ} {ν : I m} {ν' : I m'}, IsTopOf S N T x c n μ m ν →
@@ -123,7 +127,7 @@ theorem isTopOf_unique (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ : I n} {m
     by_contra hlt
     push_neg at hlt
     obtain ⟨w, hw⟩ := F.exists_mult_ne_zero (h.choose_spec.2.2.le.trans hn) ν
-    let w' : ℕ → k := fun l => if l < m then w l else c
+    let w' : ℕ → R := fun l => if l < m then w l else c
     have h1 := F.mult_isTopOf hn hc h (w := w') fun l hl _ => if_neg (by omega)
     rw [F.mult_isTopOf_zero hn h' (by omega) fun l hl _ => if_neg (by omega),
       mult_congr (w' := w) fun l hl => if_pos hl] at h1
@@ -134,10 +138,10 @@ theorem isTopOf_unique (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ : I n} {m
   have hr : LinearMap.range f ≤ LinearMap.range f' := fun v hv =>
     mem_of_scalar (F.aff n hn μ) t'.base (F.good n hn μ) hc (r := n - m)
       (by have := t.le; omega) (mem_small (F.aff n hn μ) (F.good n hn μ) hc (F.simp n hn μ) t'
-        fun l hl hl' => nil_tow (F.aff n hn μ) t.base (F.good n hn μ) (r := 0) t.le hl hl' v hv)
+        fun l hl hl' => nil_tow (F.aff n hn μ) t.base (F.good n hn μ) hc (r := 0) t.le hl hl' v hv)
       fun l hl hl' => t.base.scalar l hl hl' v hv
   have hr' := t'.simp.eq _ hr t.simp.stab t.simp.ne_bot
-  let g : D m ν ≃ₗ[k] D m ν' := (LinearEquiv.ofInjective f i).trans
+  let g : D m ν ≃ₗ[R] D m ν' := (LinearEquiv.ofInjective f i).trans
     ((LinearEquiv.ofEq _ _ hr').trans (LinearEquiv.ofInjective f' i').symm)
   have hg : ∀ v, f' (g v) = f v := fun v => by
     have := LinearEquiv.apply_symm_apply (LinearEquiv.ofInjective f' i')
@@ -151,13 +155,13 @@ variable [∀ n, Fintype (I n)] [∀ n, LinearOrder (I n)]
 
 include F in
 /-- Removing the letters `c` from a combination of multiplicity functions. -/
-theorem peel (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) (a : I n → ℤ)
+theorem peel (hn : n ≤ B) (hc : Adm S q c) (a : I n → ℤ)
     (ha : ∀ μ, a μ ≠ 0 → ∀ m' ν, IsTopOf S N T x c n μ m' ν → m ≤ m') :
-    ∃ b : I m → ℤ, (∀ w : ℕ → k, (∀ l, m ≤ l → l < n → w l = c) →
+    ∃ b : I m → ℤ, (∀ w : ℕ → R, (∀ l, m ≤ l → l < n → w l = c) →
         ∑ μ, a μ * mult S N x n μ w = (n - m).factorial * ∑ ν, b ν * mult S N x m ν w) ∧
       (∀ μ ν, IsTopOf S N T x c n μ m ν → b ν = a μ) ∧
       ∀ ν, b ν ≠ 0 → ∃ μ, IsTopOf S N T x c n μ m ν ∧ a μ ≠ 0 := by
-  have h1 : ∀ μ, ∃ β : I m → ℤ, (∀ w : ℕ → k, (∀ l, m ≤ l → l < n → w l = c) →
+  have h1 : ∀ μ, ∃ β : I m → ℤ, (∀ w : ℕ → R, (∀ l, m ≤ l → l < n → w l = c) →
         a μ * mult S N x n μ w = (n - m).factorial * ∑ ν, β ν * mult S N x m ν w) ∧
       (∀ ν, IsTopOf S N T x c n μ m ν → β ν = a μ) ∧
       ∀ ν, β ν ≠ 0 → IsTopOf S N T x c n μ m ν ∧ a μ ≠ 0 := by
@@ -196,21 +200,10 @@ theorem peel (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) (a : I n → ℤ)
   · obtain ⟨μ, -, h2⟩ := exists_ne_zero_of_sum_ne_zero h
     exact ⟨μ, b3 μ ν h2⟩
 
-omit [∀ n, Fintype (I n)] [∀ n, LinearOrder (I n)] in
-include F in
-theorem letter_mem (hn : n ≤ B) {μ : I n} {w : ℕ → k} (hw : mult S N x n μ w ≠ 0) {l : ℕ}
-    (hl : l < n) : w l ∈ S := by
-  by_contra h
-  refine hw (Submodule.finrank_eq_zero.2 ((Submodule.eq_bot_iff _).2 ?_))
-  rintro _ ⟨v, -, rfl⟩
-  have h1 := aeval_idem_apply_of_pow (pow_pr (F.good n hn μ) w v l hl) ((F.good n hn μ).ann l hl)
-  rw [idem_of_notMem S N h, map_zero] at h1
-  exact h1.symm
-
 include F in
 /-- **Independence.** The multiplicity functions of the modules `D n μ` are linearly independent. -/
 theorem independent (hn : n ≤ B) (a : I n → ℤ)
-    (h : ∀ w : ℕ → k, ∑ μ, a μ * mult S N x n μ w = 0) : a = 0 := by
+    (h : ∀ w : ℕ → R, ∑ μ, a μ * mult S N x n μ w = 0) : a = 0 := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   by_contra hne
@@ -223,7 +216,8 @@ theorem independent (hn : n ≤ B) (a : I n → ℤ)
       fun h2 => absurd (mem_univ _) h2] at h1
     exact (mul_ne_zero h0 (Nat.cast_ne_zero.2 hw₀)) h1
   set c := w₀ (n - 1) with hc'
-  have hc := F.unit c (F.letter_mem hn hw₀ (by omega))
+  have hcS := letter_mem hw₀ (n - 1) (by omega)
+  have hc : Adm S q c := ⟨F.unit c hcS, Separated.sep c hcS⟩
   obtain ⟨m₀, hm₀, ν₀, t₀⟩ := F.exists_isTopOf hn c μ₀
   have hlt : m₀ < n := by
     refine lt_of_le_of_ne hm₀ fun h1 => hw₀ (F.mult_isTopOf_zero hn t₀
@@ -247,18 +241,18 @@ include F in
 /-- **Labels.** The map `sig` gives the top parts when, for every `μ`, a combination of
 multiplicity functions with leading term `D n μ` has the leading term `D (sig μ)` after the letters
 `c` are removed, and has no words with more letters `c`. -/
-theorem isTopOf_of_leading (hn : n ≤ B) (hc : 1 + (q - 1) * c ≠ 0) (sig : I n → Σ m, I m)
+theorem isTopOf_of_leading (hn : n ≤ B) (hc : Adm S q c) (sig : I n → Σ m, I m)
     (hsig : Function.Injective sig) (hle : ∀ μ, (sig μ).1 ≤ n) (A : I n → I n → ℤ)
     (hA : ∀ μ ν, A μ ν ≠ 0 → ν ≤ μ) (A' : ∀ μ, I (sig μ).1 → ℤ) (hA' : ∀ μ, A' μ (sig μ).2 ≠ 0)
-    (h1 : ∀ μ, ∀ w : ℕ → k, (∀ l, (sig μ).1 ≤ l → l < n → w l = c) →
+    (h1 : ∀ μ, ∀ w : ℕ → R, (∀ l, (sig μ).1 ≤ l → l < n → w l = c) →
       ∑ ν, A μ ν * mult S N x n ν w =
         (n - (sig μ).1).factorial * ∑ ν, A' μ ν * mult S N x (sig μ).1 ν w)
-    (h2 : ∀ μ, 0 < (sig μ).1 → ∀ w : ℕ → k, (∀ l, (sig μ).1 - 1 ≤ l → l < n → w l = c) →
+    (h2 : ∀ μ, 0 < (sig μ).1 → ∀ w : ℕ → R, (∀ l, (sig μ).1 - 1 ≤ l → l < n → w l = c) →
       ∑ ν, A μ ν * mult S N x n ν w = 0) (μ : I n) :
     IsTopOf S N T x c n μ (sig μ).1 (sig μ).2 := by
   -- from `Σ b ν D ν = 0` on the words with a tail of letters `c` to `b = 0`
   have ind : ∀ {m : ℕ}, m ≤ n → ∀ b : I m → ℤ,
-      (∀ w : ℕ → k, (∀ l, m ≤ l → l < n → w l = c) → ∑ ν, b ν * mult S N x m ν w = 0) →
+      (∀ w : ℕ → R, (∀ l, m ≤ l → l < n → w l = c) → ∑ ν, b ν * mult S N x m ν w = 0) →
       b = 0 := fun {m} hm b hb => F.independent (hm.trans hn) b fun w => by
     rw [← hb (fun l => if l < m then w l else c) fun l hl _ => if_neg (by omega)]
     refine sum_congr rfl fun ν _ => ?_
@@ -307,21 +301,21 @@ omit [∀ n, Fintype (I n)] [∀ n, LinearOrder (I n)] in
 include F in
 /-- **Branching.** If `D (n + 1) μ` and `D n κ` have the same top part, then `D n κ` is the only
 simple submodule, for `n` strands, of the generalised `c`-eigenspace of `x n` on `D (n + 1) μ`. -/
-theorem socle_label (hn : n + 1 ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ : I (n + 1)} {κ : I n}
+theorem socle_label (hn : n + 1 ≤ B) (hc : Adm S q c) {μ : I (n + 1)} {κ : I n}
     {ν : I m} (h : IsTopOf S N T x c (n + 1) μ m ν) (h' : IsTopOf S N T x c n κ m ν) :
-    ∃ f : D n κ →ₗ[k] D (n + 1) μ, Function.Injective f ∧
+    ∃ f : D n κ →ₗ[R] D (n + 1) μ, Function.Injective f ∧
       Eqv n (T n κ) (x n κ) (T (n + 1) μ) (x (n + 1) μ) f ∧
-      (∀ v, ((x (n + 1) μ n - algebraMap k (End k (D (n + 1) μ)) c) ^ N) (f v) = 0) ∧
+      (∀ v, ((x (n + 1) μ n - algebraMap R (End R (D (n + 1) μ)) c) ^ N) (f v) = 0) ∧
       ∀ V, Simp n (T (n + 1) μ) (x (n + 1) μ) V →
-        (∀ v ∈ V, ((x (n + 1) μ n - algebraMap k (End k (D (n + 1) μ)) c) ^ N) v = 0) →
+        (∀ v ∈ V, ((x (n + 1) μ n - algebraMap R (End R (D (n + 1) μ)) c) ^ N) v = 0) →
         V = LinearMap.range f := by
   have hm : m ≤ n := h'.choose_spec.2.2.le
   obtain ⟨f₀, i₀, e₀, t₀⟩ := h
   have H := F.aff _ hn μ
   have G := F.good _ hn μ
   have M := F.simp _ hn μ
-  set y := x (n + 1) μ n - algebraMap k (End k (D (n + 1) μ)) c with hy
-  have yc : ∀ {g : End k (D (n + 1) μ)}, (∀ v, g (x (n + 1) μ n v) = x (n + 1) μ n (g v)) →
+  set y := x (n + 1) μ n - algebraMap R (End R (D (n + 1) μ)) c with hy
+  have yc : ∀ {g : End R (D (n + 1) μ)}, (∀ v, g (x (n + 1) μ n v) = x (n + 1) μ n (g v)) →
       ∀ v ∈ LinearMap.ker (y ^ N), g v ∈ LinearMap.ker (y ^ N) := by
     intro g hg v hv
     have h1 : Commute (y ^ N) g :=
@@ -334,12 +328,12 @@ theorem socle_label (hn : n + 1 ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ : I (n +
     ⟨fun j hj => yc fun v => H.Tx_far j n (by omega) (by omega) (by omega) (by omega) v,
       fun l hl => yc fun v => H.xx l (by omega) n (by omega) v⟩
   have hL : LinearMap.range f₀ ≤ LinearMap.ker (y ^ N) := fun v hv =>
-    nil_tow H t₀.base G (r := 0) t₀.le hm n.lt_succ_self v hv
+    nil_tow H t₀.base G hc (r := 0) t₀.le hm n.lt_succ_self v hv
   obtain ⟨V, hVK, hV⟩ := exists_simp sK fun h0 => t₀.simp.ne_bot (eq_bot_iff.2 (h0 ▸ hL))
   obtain ⟨κ', f, i, e, rfl⟩ := F.sub _ hn μ n n.le_succ V hV
   have hLV := (le_of_simple hc H G M t₀ hV hVK).2
   -- the top part of the submodule
-  let g : D m ν →ₗ[k] D n κ' := (LinearEquiv.ofInjective f i).symm.toLinearMap ∘ₗ
+  let g : D m ν →ₗ[R] D n κ' := (LinearEquiv.ofInjective f i).symm.toLinearMap ∘ₗ
     f₀.codRestrict (LinearMap.range f) fun v => hLV ⟨v, rfl⟩
   have hg : ∀ v, f (g v) = f₀ v := fun v => congrArg Subtype.val
     ((LinearEquiv.ofInjective f i).apply_symm_apply
@@ -367,17 +361,17 @@ theorem socle_label (hn : n + 1 ≤ B) (hc : 1 + (q - 1) * c ≠ 0) {μ : I (n +
     · rw [← chS_map i e.x w, rg]
       by_contra hne
       have hwc : ∀ l, m ≤ l → l < n → w l = c := fun l hl hl' =>
-        word_of_scalar (G.mono n.le_succ) bn.x_mem hl' (bn.scalar l hl hl') hne
+        word_of_scalar (G.mono n.le_succ) bn.x_mem hl' hc.sep (bn.scalar l hl hl') hne
       have h1 := t₀.free (fun l => if l < n then w l else c) hm0
         (by simp only [show m - 1 < n by omega, if_true]; exact hw)
-      refine hne (Submodule.finrank_eq_zero.2 ((Submodule.eq_bot_iff _).2 ?_))
+      refine hne (len_eq_zero.2 ((Submodule.eq_bot_iff _).2 ?_))
       rintro _ ⟨v, hv, rfl⟩
       have h2 := pr_eq_zero_of_chS h1 hv
-      rw [pr_tow H t₀.base G (r := 0) t₀.le (fun l hl hl' => by
+      rw [pr_tow H t₀.base G hc (r := 0) t₀.le (fun l hl hl' => by
         by_cases h3 : l < n
         · simp only [h3, if_true]; exact hwc l hl h3
         · simp only [h3, if_false]) v hv] at h2
-      rw [pr_tow (H.mono n.le_succ) bn (G.mono n.le_succ) (r := 0) hm hwc v hv, ← h2]
+      rw [pr_tow (H.mono n.le_succ) bn (G.mono n.le_succ) hc (r := 0) hm hwc v hv, ← h2]
       exact LinearMap.congr_fun (pr_congr fun l hl =>
         (if_pos (show l < n by omega)).symm) v
   obtain rfl : κ' = κ := F.isTopOf_inj (by omega) hc top' h'

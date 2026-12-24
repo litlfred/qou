@@ -5,11 +5,12 @@ import HeckeTemperleyLieb.ContentWordCount
 /-!
 # Multiplicities of cell modules in terms of bead diagrams
 
-Let `q ≠ 0` be an element of a field with quantum characteristic `e`. The eigenvalue of the
+Let `q` be a unit of a commutative ring with quantum characteristic `e`. The eigenvalue of the
 Jucys–Murphy element of place `l` at a standard tableau `s` is the quantum integer of the content of
 the box with the entry `l + 1` (`cont_eq`), and two quantum integers are equal exactly when their
 arguments agree modulo `e` (`qInt_eq_iff_cast`). So the multiplicity in `S^λ` of the word with the
-letters `[w l]` is `words W (n + 1) β w`, with `β` the bead diagram of `λ` (`chS_cellModule_words`).
+letters `[w l]` is `words W (n + 1) β w` times the length of the ring, with `β` the bead diagram of
+`λ` (`chS_cellModule_words`).
 -/
 
 set_option autoImplicit false
@@ -108,32 +109,35 @@ theorem qInt_eq_iff_cast (a b : ℤ) :
 
 end Char
 
-section Field
+section Mult
 
-variable {k : Type*} [Field k] [DecidableEq k] {q : k} [Invertible q] {S : Finset k} {N e : ℕ}
+variable [DecidableEq K] [IsNoetherianRing K] [IsArtinianRing K] {S : Finset K} [Separated S]
+  {N e : ℕ}
 
 /-- **The multiplicity of a content word in a cell module.** -/
 theorem chS_cellModule_words (he : IsQChar q e) (p : Nat.Partition (n + 1))
-    (h : Good S N (LL k q n (cellModule k q p)) (n + 1)) {W : Finset ℤ}
+    (hS : ∀ s, ∀ l < n + 1, cont K q p s l ∈ S)
+    (h : Good S N (LL K q n (cellModule K q p)) (n + 1)) {W : Finset ℤ}
     (hW : ∀ x : ℤ, x.natAbs < n + 1 → x ∈ W) (w : ℕ → ℤ) :
-    ((chS S N (LL k q n (cellModule k q p)) (n + 1) (fun l => qInt q (⅟q) (w l)) ⊤ : ℕ) : ℤ)
+    ((chS S N (LL K q n (cellModule K q p)) (n + 1) (fun l => qInt q (⅟q) (w l)) ⊤ : ℕ) : ℤ)
       = words W (n + 1) (ofDiagram (QOU.Mathlib.partitionShape p)).maya.bead
-          fun l => (w l : ZMod e) := by
+          (fun l => (w l : ZMod e)) * len (⊤ : Submodule K K) := by
   have hcard : (QOU.Mathlib.partitionShape p).cells.card = n + 1 := (shape p).2
-  rw [chS_cellModule p h, card_hasWord W (n + 1) _ hcard hW, ← Fintype.card_subtype,
+  rw [chS_cellModule p hS h, Nat.cast_mul, card_hasWord W (n + 1) _ hcard hW,
+      ← Fintype.card_subtype,
     ← Nat.card_eq_fintype_card]
-  congr 1
+  congr 2
   refine Nat.card_congr (Equiv.subtypeEquivRight fun s => ⟨fun h1 c hc => ?_, fun h1 l hl => ?_⟩)
   · have hb := mathlibEntry_bounds s hc
-    rw [← qInt_eq_iff_cast he, ← cont_eq (K := k) p s hc]
+    rw [← qInt_eq_iff_cast he, ← cont_eq (K := K) p s hc]
     exact h1 _ (by omega)
   · obtain ⟨c, hc, h2⟩ := s.bijOn.surjOn (show l + 1 ∈ Set.Icc 1 _ from ⟨by omega, by omega⟩)
     have hc' : c ∈ QOU.Mathlib.partitionShape p := (YoungDiagram.mem_cells _).1 hc
     have h3 : s.entry c.1 c.2 = l + 1 := h2
     have h4 := (qInt_eq_iff_cast he _ _).2 (h1 c hc')
-    rw [← cont_eq (K := k) p s hc', h3] at h4
+    rw [← cont_eq (K := K) p s hc', h3] at h4
     exact h4
 
-end Field
+end Mult
 
 end QOU.BraidKnot.MurphyContents

@@ -5,7 +5,7 @@ import MathlibExt.ModularBranching.Weights
 
 `IsAffine q n T x` says that `T 0, …, T (n - 2)` and `x 0, …, x (n - 1)` satisfy the relations of
 the affine Hecke algebra in its additive form: `X i = 1 + (q - 1) x i` is the usual lattice
-generator, and `q = 1` gives the degenerate affine Hecke algebra. For a subspace `V` that is stable
+generator, and `q = 1` gives the degenerate affine Hecke algebra. For a submodule `V` that is stable
 under the operators on the first `h` strands, `ext lo h V` is generated from `V` by the braid moves
 of the strand `h` over the strands `lo, …, h - 1`. It is stable for `h + 1` strands
 (`T_mem_ext`, `x_mem_ext`), and its multiplicities are bounded by inserting the letter of strand `h`
@@ -266,25 +266,26 @@ end IsAffine
 
 end ring
 
-section field
+section length
 
-variable {k M : Type*} [Field k] [DecidableEq k] [AddCommGroup M] [Module k M]
-  [FiniteDimensional k M] {S : Finset k} {N : ℕ} {q : k} {n : ℕ} {T x : ℕ → End k M}
+variable {R M : Type*} [CommRing R] [DecidableEq R] [AddCommGroup M] [Module R M]
+  [IsNoetherian R M] [IsArtinian R M] {S : Finset R} [Separated S] {N : ℕ} {q : R} {n : ℕ}
+      {T x : ℕ → End R M}
 
 /-- The multiplicities of `ext lo h V` are bounded by those of `V`, with the letter of the strand
 `h` inserted at one of the places `lo, …, h`. -/
 theorem IsAffine.chS_ext_le (H : IsAffine q n T x) (hS : ∀ l < n, Polynomial.aeval (x l)
     (ann S N) = 0)
-    {lo h : ℕ} (hh : h < n) (hlo : lo ≤ h) {V : Submodule k M}
+    {lo h : ℕ} (hh : h < n) (hlo : lo ≤ h) {V : Submodule R M}
     (hT : ∀ j, lo ≤ j → j + 1 < h → ∀ v ∈ V, T j v ∈ V) (hx : ∀ l < n, ∀ v ∈ V, x l v ∈ V)
-    (w : ℕ → k) : chS S N x n w (ext T lo h V) ≤
+    (w : ℕ → R) : chS S N x n w (ext T lo h V) ≤
       ∑ d ∈ Finset.range (h - lo + 1), chS S N x n (fun l => w (shi h d l)) V := by
   have hG : Good S N x n := ⟨fun i hi j hj => LinearMap.ext (H.xx i hi j hj), hS⟩
   have key : ∀ e, e ≤ h - lo + 1 → chS S N x n w (fil T h V e) ≤
       ∑ d ∈ Finset.range e, chS S N x n (fun l => w (shi h d l)) V := by
     intro e
     induction e with
-    | zero => intro _; simp [chS, fil]
+    | zero => intro _; simp [chS, fil, len_bot]
     | succ e ih =>
       intro he
       obtain ⟨i1, i2⟩ := H.x_mv hh hT hx (d := e) (by omega)
@@ -295,6 +296,6 @@ theorem IsAffine.chS_ext_le (H : IsAffine q n T x) (hS : ∀ l < n, Polynomial.a
         (fun l _ => sh_shi) w fun l _ => shi_sh]
   exact key _ le_rfl
 
-end field
+end length
 
 end ModularBranching
