@@ -52,7 +52,9 @@ The bond weights add up to about the net energy of nuclear matter. There is no r
 The alpha-decay work found the same shortage on its own: its well needs 184 to 191 MeV for four nucleons, against 109 MeV from the neighbour bonds
 (pull request 18682).
 
-Production takes its bonds as net and adds `2 a_kin`. The derived symmetry energy cannot be completed before this choice is made.
+**Owner's ruling (2026-12-24, 07:09:53Z): the bond energies are net.** It is a working conjecture, not a derivation. Only the change of the motion
+energy with `N − Z` may be added to the bonds, and it still has to be derived. Production already takes its bonds as net and adds `2 a_kin`; that
+coefficient is not derived here.
 
 ## Limits
 
