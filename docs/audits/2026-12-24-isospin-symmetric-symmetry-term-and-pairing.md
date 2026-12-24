@@ -22,7 +22,8 @@ wired, no predicted value changes, no parameter is chosen, and no measured value
    odd-even gap would need 13.2 MeV. The cost of sharing a site, 410 MeV for this pair, enters the same average with
    the opposite sign, so the total is repulsive. Between the valence orbits of a finite nucleus the bond does better, but is still
    14 to 16 times too weak at `A` = 208. With the triangles, tetrahedra and octahedra that a pair completes with its surroundings
-   it reaches 40 to 43 % of production's value, with no new constant, as long as the cost of sharing a site is left out.
+   it reaches 40 to 43 % of production's value, with no new constant, as long as the cost of sharing a site is left out. If a pair may never share a site, only a pair whose amplitude changes
+   sign with direction keeps a gap, 0.27 MeV in uniform matter.
 
 ## Effect on each printed error
 
@@ -139,8 +140,25 @@ in place of 0.89, and second neighbours attract by `w_oct/4 = 1.26` MeV. Preregi
 | Neutrons | 0.044 | 0.134 | 0.281 | 0.706 | 13.6 |
 
 So the attraction that was missing is largely in the model already. What prevents its use is the cost of sharing a site, some 40 times larger in first
-order. A cost that large keeps the two nucleons apart, so first order is not the right treatment. Whether the attraction survives once they
-avoid each other is open. The surroundings are taken as full and random, which overstates the effect at the surface.
+order. A cost that large keeps the two nucleons apart, so first order is not the right treatment. The surroundings are taken as full and random, which overstates the effect at the surface.
+
+**When the two never share a site** (`PREREGISTRATION-3-exclusion.md`; infinite lattice, each kind filling a quarter of its band, zero
+temperature, spin 0 and isospin 1):
+
+| Pair symmetry | Largest gap (MeV) |
+|---|---|
+| Alike in all directions, sharing allowed | 0.000 |
+| Alike in all directions, sharing forbidden | 0.000 |
+| `Eg` | 0.015 |
+| `T2g` | 0.27 |
+
+The attraction survives, but only in a pair whose amplitude changes sign with direction. Such a pair never has both nucleons on one site,
+so the cost does not touch it. In uniform matter the pair alike in all directions, the usual one in nuclei, gets no gap even when sharing is
+free. P7 held. P6 held only trivially, since both gaps are zero (below 0.01 MeV).
+
+This is not yet a pairing term for nuclei. The calculation lets nucleons of different kinds share sites. With all sharing forbidden and one
+nucleon per site, nothing moves and there is no pairing. Whether a sign-changing pair fits finite nuclei, whose even ground states
+have angular momentum 0, was not examined.
 
 ## A surface factor for the kinetic part: the sign depends on two premises
 
@@ -195,8 +213,9 @@ spacing. The bond between neighbours, `v = b_like/[2]`, averaged over the Fermi 
 
 ## What is needed next
 
-A treatment of two nucleons that attract as above and cannot share a site, first for one pair, then for the symmetry energy. Both gaps
-wait on it: it decides whether nucleons move, and with that the kinetic part and the pairing.
+Both gaps now wait on one premise: whether nucleons can move. One nucleon per site and a cost far above the hop hold every nucleon in place, and then the
+kinetic part and the pairing both vanish. The uniform state, where they do not vanish, breaks that cost. Something has to give: more sites
+than nucleons (a finer spacing), or a smaller cost of sharing.
 
 ## Lean (new, no `sorry`)
 
