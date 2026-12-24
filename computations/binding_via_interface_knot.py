@@ -29,24 +29,19 @@ satisfied by construction for the same-Hecke-algebra subtraction:
     scale — variance test uses dimensionless B_dim)
   - B(p) = B(n) = 0 by construction (no interface for single nucleon)
 
-CONVERGENCE FINDING — pair Li_2^q diverges at H_{3A>3}.
-For atoms beyond the proton/neutron (H_3 case), some per-generator
-V̂_i exceed 1 (V̂ ≈ 1.05–1.09 — within the H_{3A} Wedderburn-character
-spectrum), and pair products |V̂_i V̂_j| ≈ 1.15 exceed the Li_2^q
-convergence radius |z| < q_0 ≈ 1.1097.  The first-order tower
-T1 + T2 (descended + single-generator) is FINITE; T3 (pair) requires
-regularization.  This script:
+ONE WORD, ONE TRACE (bean qou-m45w, 2026-12-24).  The reported binding
+values read the convention-D Markov trace of the interleaved atom word in
+every term, with one factor per nucleon block and one per bond
+(`mass_at_3A_proper.interleaved_block_V_hat_3A`; the derivation is in the
+docstring of `binding_block_multiplicative.py`).  Every factor lies in
+(0, 1], so every pair product is inside the Li_2^q radius q_0.
 
-  1. Computes T1 + T2 (first-order, FINITE) and reports
-     B_dim^(1) = (T1+T2)_free − (T1+T2)_atom — categorical
-     prediction at |S| ≤ 1.
-  2. Diagnoses T3 by counting pair-product over-radius events;
-     reports `T3_divergent_pairs` and `max_pair_product` per atom.
-  3. T3 regularization (next iteration): options include (a) re-
-     deriving V̂ under a Wedderburn-weight scheme that bounds |V̂|
-     < q^{1/2}, (b) analytic continuation of Li_2^q via
-     reflection formula at |z| ≥ q, (c) restriction to non-
-     divergent pairs with a structural justification.
+The per-generator tables (`atom_config`, `free_config`) use normalized
+Plancherel weights on a word regrouped by generator.  They are not the
+values of a trace on the atom word.  They stay in the witness because
+`pentagon_reduction_li2q.py` reads them as sample arguments with
+|V_i V_j| > q_0; the binding values they gave are recorded under
+`superseded_per_generator`.
 
 Ref: prop:unified-curvature-rank-mass-formula
 Ref: ident:mass-endomorphism-tower
@@ -78,7 +73,11 @@ from codata_constants import (  # noqa: E402
     AME_B_TRITIUM_MEV_VALIDATION,
     M_E_MEV,
 )
-from mass_at_3A_proper import per_generator_V_hat_3A, E_0_CALIBRATION_MEV  # noqa: E402
+from mass_at_3A_proper import (  # noqa: E402
+    E_0_CALIBRATION_MEV,
+    interleaved_block_V_hat_3A,
+    per_generator_V_hat_3A,
+)
 from _li_2_q_util import load_q_50dps, li_2_q  # noqa: E402
 # Pentagon-reduced Li_2^q (with POST-τ Rogers log² correction).
 # Per docs/audits/2026-05-19-pentagon-reduction-li2q.md: bare pentagon
@@ -171,15 +170,31 @@ def mass_tower_first_order(
     }
 
 
+def interleaved_units(Z: int, N: int, q: mp.mpf, *, include_inter: bool) -> list[dict]:
+    """Tower units of the interleaved atom word: one trace per nucleon block, one per
+    bond (1 in the free word)."""
+    r = interleaved_block_V_hat_3A(Z, N, q=q, include_inter=include_inter)
+    return [{"full": u["trace"]} for u in r["blocks"] + r["interfaces"]]
+
+
+def binding_from_configs(rf: dict, ra: dict) -> dict:
+    """B = E_0 · (m_free − m_atom), at first order (T1 + T2) and with T3."""
+    e0 = mp.mpf(str(E_0_CALIBRATION_MEV))
+    first = rf["m_first_order"] - ra["m_first_order"]
+    full = rf["m_with_t3"] - ra["m_with_t3"]
+    return {"B_dim_first_order": first, "B_MeV_first_order": e0 * first,
+            "B_dim_with_t3": full, "B_MeV_with_t3": e0 * full}
+
+
 def main() -> int:
     set_compute_dps(85)
     builder = WitnessBuilder("binding-via-interface-knot")
     builder.set_description(
         "Categorical binding energy via interface-knot Δ_I^K + Hecke-"
         "product constituent vacuum (both in same H_{3A}(q)). "
-        "First-order (T1+T2) computation with Li_2^q tower; T3 "
-        "convergence diagnosed but deferred (pair products exceed "
-        "q_0 ≈ 1.1097 for some H_{3A>3} pairs)."
+        "Li_2^q tower T1 + T2 + T3 on the convention-D Markov trace of the "
+        "interleaved atom word, one factor per nucleon block and one per "
+        "bond. The per-generator tables are kept as sample arguments."
     )
     builder.add_parameter("Q_beta_CAL3_MeV", fmt_datum(E_0_CALIBRATION_MEV, 11))
     builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
@@ -250,12 +265,15 @@ def main() -> int:
         ra = mass_tower_first_order(vols_atom, q, q_inv, z)
         rf = mass_tower_first_order(vols_free, q, q_inv, z)
 
-        # T1+T2 binding (PR #801 baseline, kept for diff)
-        B_dim1 = rf["m_first_order"] - ra["m_first_order"]
-        B_MeV1 = mp.mpf(str(E_0_CALIBRATION_MEV)) * B_dim1
-        # T1+T2+T3 binding (with pentagon-reduced pair Li_2^q)
-        B_dim_full = rf["m_with_t3"] - ra["m_with_t3"]
-        B_MeV_full = mp.mpf(str(E_0_CALIBRATION_MEV)) * B_dim_full
+        old = binding_from_configs(rf, ra)
+
+        ua = mass_tower_first_order(
+            interleaved_units(Z, N, q, include_inter=True), q, q_inv, z)
+        uf = mass_tower_first_order(
+            interleaved_units(Z, N, q, include_inter=False), q, q_inv, z)
+        new = binding_from_configs(uf, ua)
+        B_dim1, B_MeV1 = new["B_dim_first_order"], new["B_MeV_first_order"]
+        B_dim_full, B_MeV_full = new["B_dim_with_t3"], new["B_MeV_with_t3"]
         B_emp = B_AME[atom]
         ratio_old = B_MeV1 / B_emp
         ratio_full = B_MeV_full / B_emp
@@ -263,7 +281,11 @@ def main() -> int:
         ratio_mpf[atom] = ratio_old
         results[atom] = {
             "Z": Z, "N": N, "A": Z + N, "n_strands": 3 * (Z + N),
+            # Per-generator tables (superseded for binding; sample arguments
+            # for pentagon_reduction_li2q.py).
             "atom_config": ra, "free_config": rf,
+            "interleaved_atom_config": ua, "interleaved_free_config": uf,
+            "superseded_per_generator": {k: fmt(v) for k, v in old.items()},
             # Backward-compat: T1+T2-only fields kept for downstream
             # consumers that diff'd against PR #801 baseline.
             "B_dim_first_order": fmt(B_dim1),
@@ -274,33 +296,28 @@ def main() -> int:
             # serialize -- matching this dict's own neighbours, which already
             # use str() on their mpf values.
             "ratio_pred_over_AME": fmt(ratio_old),
-            # New: T1+T2+T3 with pentagon-reduced T3 (post-τ
-            # Rogers log² correction). Per
-            # docs/audits/2026-05-19-pentagon-reduction-li2q.md the
-            # T3 contribution closes most of the magnitude gap on D
-            # and substantially improves T, ³He.
             "B_dim_with_t3": fmt(B_dim_full),
             "B_MeV_with_t3": fmt(B_MeV_full),
             "ratio_with_t3_over_AME": fmt(ratio_full),
-            "T3_atom_contribution": fmt(ra["t3"]),
-            "T3_free_contribution": fmt(rf["t3"]),
-            "T3_imag_residue_atom": ra.get("t3_imag_residue"),
-            "T3_imag_residue_free": rf.get("t3_imag_residue"),
+            "T3_atom_contribution": fmt(ua["t3"]),
+            "T3_free_contribution": fmt(uf["t3"]),
+            "T3_imag_residue_atom": ua.get("t3_imag_residue"),
+            "T3_imag_residue_free": uf.get("t3_imag_residue"),
             "B_AME_MeV": fmt_datum(B_emp, AME_SIG[atom]),
             "B_pred_sign": "+" if B_MeV_full > 0 else "-",
             "canonical_status": "canonical-with-empirical-assignment",
             "T3_deferred": False,
-            "T3_method": "pentagon-reduction-with-log2-correction",
+            "T3_method": "direct Li_2^q (all pair products inside the radius)",
         }
         # mpf→fmt for the diagnostics fields
         for k in ("t1", "t2", "t3", "m_first_order", "m_with_t3", "max_pair_product"):
-            for sub in (ra, rf):
+            for sub in (ra, rf, ua, uf):
                 sub[k] = fmt(sub[k])
         print(f"  {atom:<6} {Z+N:>2} "
-              f"T1+T2 atom={float(ra['m_first_order']):>8.4f} "
-              f"T3={float(ra['t3']):>+8.4f} "
-              f"| free={float(rf['m_first_order']):>8.4f} "
-              f"T3={float(rf['t3']):>+8.4f} "
+              f"T1+T2 atom={float(ua['m_first_order']):>8.4f} "
+              f"T3={float(ua['t3']):>+8.4f} "
+              f"| free={float(uf['m_first_order']):>8.4f} "
+              f"T3={float(uf['t3']):>+8.4f} "
               f"| B(T1+T2)={float(B_MeV1):>6.3f} MeV (r={float(ratio_old):.3f}) "
               f"B(+T3)={float(B_MeV_full):>6.3f} MeV (r={float(ratio_full):.3f}) "
               f"AME={float(B_emp):>6.3f}")
@@ -352,15 +369,9 @@ def main() -> int:
         verdict = (f"STRONG — max/min^(1) = {float(mom):.3f} < 1.5×, signs correct. "
                    "Major improvement over tensor-product 3.96× variance + "
                    "sign-wrong.")
-    elif signs_correct and mom < 3.96:
-        verdict = (f"IMPROVES — max/min^(1) = {float(mom):.3f}, signs correct. "
-                   "T3 now computed via pentagon-reduction "
-                   "(`pentagon_reduction_li2q.li_2_q_pentagon`); "
-                   "higher-order tower terms beyond T3 still pending.")
     elif signs_correct:
-        verdict = (f"SIGN-FIX — max/min^(1) = {float(mom):.3f}; signs correct "
-                   "(tensor-product was wrong-sign). T3 computed via "
-                   "pentagon-reduction; higher-order tower pending.")
+        verdict = (f"PARTIAL — max/min^(1) = {float(mom):.3f}, signs correct. "
+                   "Tower terms beyond T3 are not computed.")
     else:
         verdict = (f"NO IMPROVEMENT — max/min^(1) = {float(mom):.3f}, "
                    f"signs_correct = {signs_correct}")
@@ -378,6 +389,18 @@ def main() -> int:
         unit="B(D) MeV",
         source="AME 2020 deuteron binding",
     )
+
+    # Whole-word trace against the product of the unit factors (tr_atomWord). No target value.
+    for atom in computed:
+        Z, N = ZN[atom]
+        r = interleaved_block_V_hat_3A(Z, N, q=q)
+        builder.add_assertion(
+            f"interleaved_T1_atom_is_word_trace_{atom}",
+            computed=results[atom]["interleaved_atom_config"]["t1"],
+            expected=fmt(r["total_trace"]), tolerance="1e-40",
+            unit="convention-D trace",
+            source="QOU.Mass.AtomTraceFactorisation.tr_atomWord",
+        )
 
     builder.save()
     return 0

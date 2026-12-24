@@ -2,72 +2,55 @@
 binding_block_multiplicative.py — closed-form scaling of the
 interface-knot Δ_I^K binding-energy compute to all atoms.
 
-KEY STRUCTURAL FINDING (verified empirically on D, T, ³He at H_6, H_9):
+ONE WORD, ONE TRACE (bean qou-m45w; owner card 2026-12-24, "Interleaved everywhere")
 
-  The per-generator V̂ values at H_{3A} are A-INDEPENDENT for the
-  FREE configuration (disjoint Hecke product). Specifically:
+  Every term reads the convention-D Markov trace (z = q³/(q²+1)) of the atom word
+  with its letters in the order they are laid down. The word is A nucleon blocks
+  joined by A − 1 bond letters, and `QOU.Mass.AtomTraceFactorisation.tr_atomWord`
+  (sorry-free) gives
 
-    V_free[g] inside proton block  = (V^p_0, V^p_1) — identical across A
-    V_free[g] inside neutron block = (V^n_0, V^n_1) — identical across A
-    V_free[g] at interface         = 1.0 (identity contribution)
+      tr(W_atom) = ∏_bonds f_e · tr(w_p)^Z · tr(w_n)^N,     f_e = z + d_e,
 
-  And in the ATOM configuration with interface-knot Δ_I^K:
+  with every f_e replaced by 1 for the free word. The units of the tower are the A
+  blocks and the A − 1 bonds:
 
-    V_atom[g] inside nucleon block = same as V_free[g] (block-internal
-                                     gens unaffected by interface)
-    V_atom[g] at p-p interface     = ±|V^pp_inter| (small, ~0.1)
-    V_atom[g] at p-n interface     = 0.0 (different-flavor cancellation)
-    V_atom[g] at n-n interface     = ±|V^nn_inter|
+      T1 = tr(W),   T2 = Σ_u Li_2^q(V_u),   T3 = z² Σ_{u<v} Li_2^q(V_u V_v),
+      V_block = tr(w_p) or tr(w_n),   V_bond = f_e  (1 in the free word).
 
-  This implies block-multiplicativity:
+  HOW THE TRACE IS SHARED. No factor is assigned to a single generator inside a
+  block, because no such factor is determined:
+    - regrouping a block word by generator keeps each generator's letters and
+      changes the trace (`tr_borromean_core_interleaved_sub_grouped`:
+      tr((σ₀σ₁⁻¹)³) − tr(σ₀³σ₁⁻³) = −(2h²+1)(z²−hz−1)), so the block trace is not a
+      product of functions of the letters on each generator;
+    - σ₀σ₁σ₀ = σ₁σ₀σ₁ in H_3(q), but its σ₀-letters are σ₀² on one side and σ₀ on
+      the other, so "the trace of the letters on σ₀" is not a function of the block
+      element;
+    - any split (v^t, v^(1−t)) of a block trace v has the right product, and T3
+      depends on t. The square-root split is the case t = 1/2 and is a choice.
+  The block trace tr(w) is a function of the element of H_3(q), and the bond letter
+  occurs once, so blocks and bonds are the units.
 
-    T_1^{free}(K) = v_p^Z · v_n^N
-    T_1^{atom}(K) = 0   (at least one interface gen has V=0)
-    T_2-diff      = Σ_{interface i} [Li_2^q(1) - Li_2^q(|V^X_inter|)]
+  The derivation covers the arguments V_u. The tower functional (Li_2^q, the weight
+  z²) is the model of ident:mass-endomorphism-tower and is not derived here.
 
-  with v_p, v_n, |V^pp|, |V^nn|, |V^pn|=0 measured ONCE at H_6 (D)
-  and reused for ALL atoms.
-
-BLOCK FACTOR CORRECTION (2026-11-27, bean qou-m45w). v_p and v_n are now the
-convention-D Markov traces of the nucleon block words read in the order the
-letters are laid down: tr(w_p) = 0.629328402202921918, tr(w_n) =
-0.475133517155682213 at the proton pin (closed forms trP / trN in
-QOU/MassTheory/GammaGammaDeuteronUnbinds.lean). tr_blockProd_pn
-(BraidedBlockShiftTrace.lean, sorry-free) makes T1_free = tr(w_p)^Z · tr(w_n)^N
-exact for a Markov trace. The figures below are the SUPERSEDED grouped values:
-V^p_0 · V^p_1 is the trace of the word regrouped by generator, a different
-element of H_3(q). T2 and T3 still read the per-generator V̂ values below.
-
-SUPERSEDED CALIBRATION (D, T, ³He at H_6 and H_9, q_0 = 1.10998...):
-
-    v_p = V^p_0 · V^p_1 = 0.6714 · 1.0551 = 0.7084
-    v_n = V^n_0 · V^n_1 = 0.5517 · 1.0884 = 0.6005
-    |V^pp_inter| = |V^nn_inter| = 0.1045   (same-flavor interface)
-    |V^pn_inter| = 0.0                       (different-flavor)
-
-  Block-multiplicativity is EXACT to 4 digits across {D, T, ³He}
-  per the verified V tables in binding-via-interface-knot.witness.json.
+SUPERSEDED. Before 2026-12-24, T2 and T3 read per-generator V̂ values under
+normalized Plancherel weights, which is not a Markov trace, on a word regrouped by
+generator (|V^pp| = |V^nn| = 0.1045, V^pn = 0, T1_atom = 0). The old values are kept
+in the witness under `per_atom_superseded_per_generator`.
 
 PRECISION DISCIPLINE (per `_precision.py`):
 
   Compute at COMPUTE_DPS (default 50), serialize at OUTPUT_DPS (40),
   guard margin 10 digits. All Li_2^q evaluations use the symmetric
-  q-dilog (NOT compact q-dilog Φ_q). Block factors v_p, v_n are read from
-  the H_3-equivalent character table; this script does NOT recompute
-  H_{3A} characters, so the precision is bounded by the H_3-level
-  input.
-
-THIS SCALES TO ALL ATOMS: for any (Z, N), B_pred is computed in
-microseconds from the four structural constants above.
+  q-dilog (NOT compact q-dilog Φ_q). No H_{3A} characters are computed.
 
 CAVEATS:
-  - First-order T1 + T2 only; T3 (pair) closure pending
-  - Block factors empirically verified at A ∈ {2, 3}; structural
-    proof of A-independence (block-multiplicativity theorem) is a
-    pending categorical task
-  - Interface arrangement assumes nucleon ordering [p, p, ..., n, n, ...]
-    (Z protons followed by N neutrons); other orderings should give
-    same result by S_n invariance of the unsigned Wedderburn average
+  - T3 runs over all pairs of units, so it grows like A².
+  - This script evaluates +Li_2^q(+V); the tower as stated in
+    ident:mass-endomorphism-tower has −Li_2^q(−V), which is what
+    binding_via_interface_knot.py evaluates. Not changed here.
+  - Nucleon ordering [p, ..., p, n, ..., n].
 
 Ref: ident:mass-endomorphism-tower
 Ref: def:ew-interface-knot
@@ -187,9 +170,10 @@ def block_word_traces(q: mp.mpf | None = None) -> tuple:
     return tuple(out)
 
 
-def free_deuteron_trace(q: mp.mpf) -> mp.mpf:
-    """Convention-D trace of the whole six-strand free deuteron word (no interface
-    letter), traced directly rather than as a product of block traces."""
+def whole_word_trace(Z: int, N: int, q: mp.mpf, *, include_inter: bool) -> mp.mpf:
+    """Convention-D trace of the whole 3A-strand atom word, traced directly rather
+    than as a product of block and bond factors. The p-n bond is the averaged letter
+    σ − h/2 (``strict_averaged``), which is the one the sweep kernel carries."""
     tl_dir = str(HERE / "probes" / "light_nuclei_a2_a3")
     if tl_dir not in sys.path:
         sys.path.insert(0, tl_dir)
@@ -198,12 +182,14 @@ def free_deuteron_trace(q: mp.mpf) -> mp.mpf:
     q = mp.mpf(q)
     h = q - 1 / q
     letters = [(_letter_kind(c, d, h), g)
-               for (c, d, g) in atom_braid_word_3A(1, 1, q=q, include_inter=False)]
-    return tl.sweep_trace(tl.word_program(6, letters), tl.Ring(q, mp.mpf))[0]
+               for (c, d, g) in atom_braid_word_3A(
+                   Z, N, q=q, include_inter=include_inter, pn_convention="strict_averaged")]
+    return tl.sweep_trace(tl.word_program(3 * (Z + N), letters), tl.Ring(q, mp.mpf))[0]
 
 
 def load_block_factors_from_witness() -> dict:
-    """Load v_p, v_n, |V^pp|, |V^nn| from the interface-knot witness.
+    """Superseded per-generator factors, from the interface-knot witness. Read only
+    for the before/after record (``per_atom_superseded_per_generator``).
 
     Block-multiplicativity says these are A-independent — verified
     empirically on D, T, ³He at H_6, H_9. Reads from the D entry
@@ -248,6 +234,20 @@ def load_block_factors_from_witness() -> dict:
         "v_p_factors": (v_p_0, v_p_1),
         "v_n_factors": (v_n_0, v_n_1),
     }
+
+
+def load_block_unit_factors(q: mp.mpf | None = None) -> dict:
+    """Factors of the interleaved atom word, one per nucleon block and one per bond.
+
+    ``v_p_factors`` and ``v_n_factors`` hold the single block trace, so the tower
+    units are the blocks and the bonds (see the module docstring for why a block
+    trace is not split between its two generators).
+    """
+    f = load_interleaved_convention_d_factors(q)
+    f["v_p_factors"] = (f["v_p"],)
+    f["v_n_factors"] = (f["v_n"],)
+    f["factor_mode"] = "interleaved_convention_d:block_units"
+    return f
 
 
 def load_interleaved_convention_d_factors(
@@ -306,123 +306,72 @@ def predict_binding(Z: int, N: int, factors: dict, q: mp.mpf,
                      q_inv: mp.mpf, z: mp.mpf, *,
                      include_t3: bool = True,
                      t3_mode: str = "full_pairs") -> dict:
-    """Closed-form B_pred via block-multiplicativity + structural
-    interface arrangement.
+    """Closed-form B(Z, N) for the arrangement [p, ..., p, n, ..., n].
 
-    Arrangement [p, p, ..., n, n, ...] gives:
-      - (Z-1) p-p interfaces at gen 3k+2 for k=0..Z-2
-      - 1 p-n boundary interface at gen 3(Z-1)+2 = 3Z-1
-      - (N-1) n-n interfaces at gen 3(Z+k)+2 for k=0..N-2
+    The word has Z − 1 p-p bonds, one p-n bond (when Z, N ≥ 1) and N − 1 n-n
+    bonds. A nucleon carries the factors listed in ``v_p_factors`` or
+    ``v_n_factors``: one block trace from ``load_block_unit_factors``, or two
+    per-generator values from the superseded loaders.
 
     T1_free = v_p^Z · v_n^N
-    T1_atom = 0  (p-n interface has V=0, kills product)
-    T2_diff = Σ_{interface} [Li_2^q(1) - Li_2^q(|V^X_inter|)]
-    T3_diff = z² · Σ_{pairs (i,j) with at least one interface}
-              [Li_2^q(|V_i^free V_j^free|) - Li_2^q(|V_i^atom V_j^atom|)]
+    T1_atom = T1_free · ∏_bonds V_bond
+    T2_diff = Σ_bonds [Li_2^q(1) − Li_2^q(V_bond)]
+    T3_diff = z² · Σ_{pairs containing a bond}
+              [Li_2^q(V_i^free V_j^free) − Li_2^q(V_i^atom V_j^atom)]
 
-    Structural cancellation in T3: non-interface pairs have V_free =
-    V_atom, contribute 0 to T3_diff. The DIVERGENT pairs (where
-    |V_i V_j| ≥ q_0) live entirely in non-interface space, so they
-    cancel — T3_diff is FINITE even though T3_free and T3_atom
-    individually diverge.
+    Nucleon factors are the same in both words, so they cancel in T2 and in the
+    pairs that contain no bond.
 
-    B_dim^(2) = T1_free + T2_diff + T3_diff
-    B_MeV^(2) = E_0 · B_dim^(2),  E_0 = Q_β (CAL-3)
+    B_dim = T1_free − T1_atom + T2_diff + T3_diff
+    B_MeV = E_0 · B_dim,  E_0 = Q_β (CAL-3)
     """
-    v_p_0, v_p_1 = factors["v_p_factors"]
-    v_n_0, v_n_1 = factors["v_n_factors"]
-    v_p = factors["v_p"]
-    v_n = factors["v_n"]
-
-    T1_free = (v_p ** Z) * (v_n ** N)
-    T1_atom = mp.mpf(0)  # structural — interface zeros product
-
-    Li2q_1 = li_2_q(mp.mpf(1), q, q_inv)
-    Li2q_pp = li_2_q(factors["V_pp_inter"], q, q_inv)
-    Li2q_nn = li_2_q(factors["V_nn_inter"], q, q_inv)
-    Li2q_pn = li_2_q(factors["V_pn_inter"], q, q_inv)
-
+    v_bond = {"pp": factors["V_pp_inter"], "nn": factors["V_nn_inter"],
+              "pn": factors["V_pn_inter"]}
     n_pp = max(0, Z - 1)
     n_nn = max(0, N - 1)
     n_pn = 1 if (Z >= 1 and N >= 1) else 0
+    n_bond = {"pp": n_pp, "nn": n_nn, "pn": n_pn}
 
-    T2_diff = (n_pp * (Li2q_1 - Li2q_pp)
-               + n_nn * (Li2q_1 - Li2q_nn)
-               + n_pn * (Li2q_1 - Li2q_pn))
+    T1_free = (factors["v_p"] ** Z) * (factors["v_n"] ** N)
+    T1_atom = T1_free
+    for kind, count in n_bond.items():
+        T1_atom *= v_bond[kind] ** count
+
+    Li2q_1 = li_2_q(mp.mpf(1), q, q_inv)
+    T2_diff = sum((count * (Li2q_1 - li_2_q(v_bond[kind], q, q_inv))
+                   for kind, count in n_bond.items()), mp.mpf(0))
 
     T3_diff = mp.mpf(0)
     if include_t3 and (n_pp + n_nn + n_pn) > 0:
-        # OPTIMIZATION: Only ~7 distinct V values appear:
-        #   v_p_0, v_p_1, v_n_0, v_n_1 (4 block values)
-        #   1.0 (free interface)
-        #   |V^pp_inter|, |V^nn_inter|, |V^pn_inter|=0 (atom interfaces)
-        # So at most 7×7/2 = 28 distinct |V_i V_j| products.
-        # Cache Li_2^q for each product, then sum via integer pair-counts.
-        A = Z + N
-        # Tag each gen by (config-symbol). Symbols:
-        #   "p0", "p1": proton block gens 0, 1
-        #   "n0", "n1": neutron block gens 0, 1
-        #   "I_free_pp", "I_atom_pp": interface between two protons
-        #   "I_free_nn", "I_atom_nn": interface between two neutrons
-        #   "I_free_pn", "I_atom_pn": interface between p and n
-        flavor_of_block = ['p'] * Z + ['n'] * N
+        # Units along the word as (symbol, is_bond); few distinct products occur,
+        # so Li_2^q is cached per product and pairs are counted.
+        flavors = ["p"] * Z + ["n"] * N
+        units: list[tuple[str, bool]] = []
+        sym_v: dict[str, mp.mpf] = {}
+        for k, fl in enumerate(flavors):
+            for local, v in enumerate(factors[f"v_{fl}_factors"]):
+                units.append((f"{fl}{local}", False))
+                sym_v[f"{fl}{local}"] = v
+            if k + 1 < len(flavors):
+                nxt = flavors[k + 1]
+                units.append((fl + nxt, True))
+        sym_v.update(v_bond)
 
-        def gen_sym(g: int, config: str) -> str:
-            block, local = g // 3, g % 3
-            if local in (0, 1):
-                flav = flavor_of_block[block]
-                return f"{flav}{local}"
-            # interface
-            fl, fr = flavor_of_block[block], flavor_of_block[block + 1]
-            kind = "pp" if (fl, fr) == ('p', 'p') else (
-                   "nn" if (fl, fr) == ('n', 'n') else "pn")
-            return f"I_{config}_{kind}"
-
-        # V values per symbol
-        sym_v = {
-            "p0": v_p_0, "p1": v_p_1, "n0": v_n_0, "n1": v_n_1,
-            "I_free_pp": mp.mpf(1), "I_free_nn": mp.mpf(1),
-            "I_free_pn": mp.mpf(1),
-            "I_atom_pp": factors["V_pp_inter"],
-            "I_atom_nn": factors["V_nn_inter"],
-            "I_atom_pn": factors["V_pn_inter"],
-        }
-
-        # Memoised Li_2^q for each distinct |V_a · V_b|
-        li2_cache: dict[tuple[str, str], mp.mpf] = {}
-        def li2_for_pair(a: str, b: str) -> mp.mpf:
-            key = (a, b) if a <= b else (b, a)
-            if key not in li2_cache:
-                prod = mp.fabs(sym_v[key[0]] * sym_v[key[1]])
-                li2_cache[key] = li_2_q(prod, q, q_inv)
-            return li2_cache[key]
-
-        # Enumerate gens once with their (free_sym, atom_sym) tags
-        n_gens = 3 * A - 1
-        gen_tags = [(gen_sym(g, "free"), gen_sym(g, "atom"))
-                    for g in range(n_gens)]
-
-        # Build pair-count table: for each (free_pair, atom_pair) type,
-        # count how many pairs (i, j) with i in interface or j in interface
-        # have that pair-of-symbols.
         pair_counts: Counter = Counter()
-        for i in range(n_gens):
-            fi_f, fi_a = gen_tags[i]
-            is_i_inter = fi_f.startswith("I_")
-            for j in range(i + 1, n_gens):
-                fj_f, fj_a = gen_tags[j]
-                is_j_inter = fj_f.startswith("I_")
-                if not (is_i_inter or is_j_inter):
-                    continue  # non-interface pair cancels in T3_diff
+        for i, (a, a_bond) in enumerate(units):
+            for j in range(i + 1, len(units)):
+                b, b_bond = units[j]
+                if not (a_bond or b_bond):
+                    continue  # no bond in the pair: cancels
                 if t3_mode == "adjacent_only" and (j - i) > 1:
-                    continue  # adjacent-pair-only restriction
-                pair_counts[(tuple(sorted([fi_f, fj_f])),
-                             tuple(sorted([fi_a, fj_a])))] += 1
+                    continue
+                pair_counts[tuple(sorted([(a, a_bond), (b, b_bond)]))] += 1
 
-        for (free_pair, atom_pair), count in pair_counts.items():
-            free_term = li2_for_pair(*free_pair)
-            atom_term = li2_for_pair(*atom_pair)
-            T3_diff += count * (free_term - atom_term)
+        for ((a, a_bond), (b, b_bond)), count in pair_counts.items():
+            free = (1 if a_bond else sym_v[a]) * (1 if b_bond else sym_v[b])
+            atom = sym_v[a] * sym_v[b]
+            T3_diff += count * (li_2_q(mp.fabs(free), q, q_inv)
+                                - li_2_q(mp.fabs(atom), q, q_inv))
         T3_diff *= z * z
 
     B_dim = T1_free - T1_atom + T2_diff + T3_diff
@@ -446,11 +395,10 @@ def main() -> int:
     set_compute_dps(85)
     builder = WitnessBuilder("binding-block-multiplicative")
     builder.set_description(
-        "Closed-form B(K) via block-multiplicativity (T1_free = "
-        "v_p^Z · v_n^N) + structural interface arrangement, derived "
-        "from empirical A-independence of V̂(free) at H_6 / H_9 "
-        "(D, T, ³He). Scales to all atoms in microseconds; no "
-        "H_{3A} character sum required beyond H_6 (calibration only)."
+        "Closed-form B(K) from the convention-D Markov trace of the "
+        "interleaved atom word in every term (T1, T2, T3), with one factor "
+        "per nucleon block and one per bond (QOU.Mass.AtomTraceFactorisation."
+        "tr_atomWord). No H_{3A} character sum is computed."
     )
     builder.add_parameter("Q_beta_CAL3_MeV", fmt_datum(mp.mpf(str(E_0_CALIBRATION_MEV)), 11))
     builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
@@ -459,37 +407,35 @@ def main() -> int:
     builder.add_parameter("q0_50dps", fmt(q))
     builder.add_parameter("z_markov_50dps", fmt(z))
 
-    factors = load_block_factors_from_witness()
+    factors = load_block_unit_factors(q)
+    superseded = load_block_factors_from_witness()
     builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare AFTER the load: the call snapshots the list, so an earlier call recorded no edge (bean qou-orb6)
     builder.add_data("block_factors", {
         "v_p": fmt(factors["v_p"]),
         "v_n": fmt(factors["v_n"]),
-        "v_p_v_n_definition": (
-            "convention-D Markov trace of the interleaved nucleon block word "
-            "(tr_blockProd_pn); bean qou-m45w"),
-        "v_p_grouped_superseded": fmt(factors["v_p_grouped"]),
-        "v_n_grouped_superseded": fmt(factors["v_n_grouped"]),
         "V_pp_inter": fmt(factors["V_pp_inter"]),
         "V_nn_inter": fmt(factors["V_nn_inter"]),
         "V_pn_inter": fmt(factors["V_pn_inter"]),
-        "v_p_factors": [fmt(x) for x in factors["v_p_factors"]],
-        "v_n_factors": [fmt(x) for x in factors["v_n_factors"]],
-        "source": "binding-via-interface-knot.witness.json (H_6 D + H_9 T, 3He)",
-        "verification": (
-            "Block-multiplicativity verified EXACT to 4 digits across "
-            "{D, T, ³He} via independent H_{3A} computation."
-        ),
+        "definition": (
+            "convention-D Markov trace of the interleaved nucleon block word and of "
+            "each bond letter; one factor per block and one per bond "
+            "(QOU.Mass.AtomTraceFactorisation.tr_atomWord); bean qou-m45w"),
     })
 
     print(f"q_0 = {float(q):.6f},  z_M = {float(z):.6f}")
     print(f"Block factors: v_p={float(factors['v_p']):.6f}, "
           f"v_n={float(factors['v_n']):.6f}, "
           f"|V^pp|={float(factors['V_pp_inter']):.4f}, "
-          f"|V^nn|={float(factors['V_nn_inter']):.4f}")
+          f"|V^nn|={float(factors['V_nn_inter']):.4f}, "
+          f"|V^pn|={float(factors['V_pn_inter']):.4f}")
     print(f"\n{'atom':<6} {'Z':>3} {'N':>3} {'T1_free':>10} {'T2_diff':>10} "
           f"{'T3_diff':>10} {'B_MeV':>10} {'B_AME':>10} {'ratio':>8}")
     results = {}
+    before = {}
     for atom, (Z, N) in ZN.items():
+        r_old = predict_binding(Z, N, superseded, q, q_inv, z)
+        before[atom] = {k: r_old[k] for k in
+                        ("T1_free", "T1_atom", "T2_diff", "T3_diff", "B_MeV_with_T3")}
         r_t3 = predict_binding(Z, N, factors, q, q_inv, z, include_t3=True,
                                 t3_mode="full_pairs")
         r_no = predict_binding(Z, N, factors, q, q_inv, z, include_t3=False)
@@ -517,6 +463,13 @@ def main() -> int:
               f"{float(B_AME_val):>10.4f} {float(ratio_t3):>8.4f}")
 
     builder.add_data("per_atom", results)
+    builder.add_data("per_atom_superseded_per_generator", {
+        "note": ("Values before 2026-12-24: T2 and T3 on per-generator normalized-"
+                 "Plancherel factors of the regrouped word. Kept for comparison only."),
+        "v_p_grouped": fmt(superseded["v_p_grouped"]),
+        "v_n_grouped": fmt(superseded["v_n_grouped"]),
+        "per_atom": before,
+    })
 
     # Cross-atom variance (only atoms with AME data)
     valid = {k: r for k, r in results.items()
@@ -581,8 +534,8 @@ def main() -> int:
     print(f"  Compute time: < 1 sec total (closed-form, no character sum)")
 
     # Derived checks (bean qou-m45w), no target value: (1) the block traces equal
-    # the Lean closed forms trP, trN; (2) the six-strand free deuteron word, traced
-    # whole, equals tr(w_p)·tr(w_n), which is tr_blockProd_pn at Z = N = 1.
+    # the Lean closed forms trP, trN; (2) the free deuteron word and the triton word
+    # with its bonds, each traced whole, equal the product of their unit factors.
     x = q * q
     mP = (x**9 - 3*x**8 + 7*x**7 - 8*x**6 + 10*x**5 - 9*x**4 + 10*x**3
           - 6*x**2 + 3*x - 1)
@@ -600,11 +553,20 @@ def main() -> int:
         computed=fmt(factors["v_n"]), expected=fmt(trN), tolerance=tol,
         unit="convention-D trace", source="QOU/MassTheory/GammaGammaDeuteronUnbinds.lean trN",
     )
+    v_p, v_n = factors["v_p"], factors["v_n"]
     builder.add_assertion(
         "free_deuteron_trace_is_block_product",
-        computed=fmt(free_deuteron_trace(q)), expected=fmt(factors["v_p"] * factors["v_n"]),
+        computed=fmt(whole_word_trace(1, 1, q, include_inter=False)), expected=fmt(v_p * v_n),
         tolerance=tol, unit="convention-D trace",
         source="BraidedBlockShiftTrace.tr_blockProd_pn at Z = N = 1",
+    )
+    h = q - q_inv
+    builder.add_assertion(
+        "triton_trace_is_block_and_bond_product",
+        computed=fmt(whole_word_trace(1, 2, q, include_inter=True)),
+        expected=fmt(v_p * v_n**2 * (z - h / 2) * (z - h)),
+        tolerance=tol, unit="convention-D trace",
+        source="QOU.Mass.AtomTraceFactorisation.tr_atomWord at Z = 1, N = 2",
     )
 
     builder.save()
