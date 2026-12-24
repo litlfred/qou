@@ -254,7 +254,7 @@
    "field-tactic": 6
   },
   "BraidKnotOctonion/IdentityBWedderburn.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "BraidKnotOctonion/JMProjector.lean": {
    "field-class": 6,
@@ -616,10 +616,6 @@
   },
   "CompactQuantumMetrics/FiniteRieffelQuantumMetric.lean": {
    "field-class": 3
-  },
-  "CompactQuantumMetrics/OqSU2HaarModularEntanglement.lean": {
-   "field-class": 17,
-   "field-tactic": 20
   },
   "CompactQuantumMetrics/SDPEmptyConstraints.lean": {
    "field-class": 1
@@ -1200,10 +1196,6 @@
   },
   "QOU/BringsSurface/DominationTowers.lean": {
    "field-class": 1
-  },
-  "QOU/BringsSurface/MetallicLPIdentities.lean": {
-   "field-class": 5,
-   "field-tactic": 2
   },
   "QOU/BringsSurface/OhtsukiKappaFormal.lean": {
    "field-class": 1,
@@ -1859,10 +1851,6 @@
   "QOU/Nuclear/ColourReconnectionStokesAssembly.lean": {
    "field-class": 4,
    "field-tactic": 4
-  },
-  "QOU/Nuclear/ContinuumECatIntraNucleonEM.lean": {
-   "field-class": 30,
-   "field-tactic": 17
   },
   "QOU/Nuclear/ConventionDAdmissibleRoots.lean": {
    "field-class": 6,
