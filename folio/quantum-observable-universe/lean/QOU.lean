@@ -344,6 +344,7 @@ import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2ConjugateStar
 import QOU.Transcendental.CompactQuantumMetrics.OqSU2PeterWeylL2
+import QOU.Transcendental.Nuclear.LatticeBandMoments
 import CompactQuantumMetrics.PosSemidefTraceZero
 import CompactQuantumMetrics.SDP
 import CompactQuantumMetrics.SDPEmptyConstraints
@@ -3730,6 +3731,8 @@ import QOU.Nuclear.FccOctahedralCavities
 import QOU.Nuclear.FccOctahedralMoves
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
+import QOU.Nuclear.LatticeBandFermiLevel
+import QOU.Nuclear.PauliLadderSpacingFreedom
 import QOU.Nuclear.FiveTwoCuspShapeBarParity
 import QOU.Nuclear.FiveTwoCutAvoidance
 import QOU.Nuclear.FiveTwoCyclotomicBloch
