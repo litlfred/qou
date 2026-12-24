@@ -62,6 +62,7 @@ import BraidKnotOctonion.HeckeLimitTraceUnique
 import BraidKnotOctonion.HeckeSchurInRam
 import BraidKnotOctonion.HeckeSpecialization
 import BraidKnotOctonion.HeckeSeparable
+import BraidKnotOctonion.HeckeCharacterPairQuantumIntegers
 import BraidKnotOctonion.HeckeSplitQuantumIntegers
 import BraidKnotOctonion.MarkovTraceJucysMurphy
 import BraidKnotOctonion.MarkovTraceGramDeterminant
