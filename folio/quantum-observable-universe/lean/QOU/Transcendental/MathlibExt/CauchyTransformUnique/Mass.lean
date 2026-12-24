@@ -13,7 +13,7 @@ Archimedean step: T1 mass_eq_of_cauchyTransform
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CauchyTransformUnique
+namespace MeasureTheory.CauchyTransform
 
 open MeasureTheory Filter Topology
 
@@ -52,4 +52,4 @@ theorem mass_eq_of_cauchyTransform {P Q : Measure ℝ} [IsFiniteMeasure P] [IsFi
   have h3 : P.real Set.univ = Q.real Set.univ := by exact_mod_cast h2
   exact (measureReal_eq_measureReal_iff (measure_ne_top _ _) (measure_ne_top _ _)).1 h3
 
-end QOU.MathlibExt.CauchyTransformUnique
+end MeasureTheory.CauchyTransform

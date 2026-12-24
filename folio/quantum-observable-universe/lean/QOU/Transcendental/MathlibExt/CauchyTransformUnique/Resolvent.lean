@@ -10,7 +10,7 @@ Archimedean step: T1 norm_res_sub_le
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CauchyTransformUnique
+namespace MeasureTheory.CauchyTransform
 
 open BoundedContinuousFunction Filter Topology
 
@@ -35,4 +35,4 @@ theorem norm_res_sub_le {z w : ℂ} (hz : z.im ≠ 0) (hw : w.im ≠ 0) :
   · exact norm_inv_le hw x
   · exact norm_inv_le hz x
 
-end QOU.MathlibExt.CauchyTransformUnique
+end MeasureTheory.CauchyTransform

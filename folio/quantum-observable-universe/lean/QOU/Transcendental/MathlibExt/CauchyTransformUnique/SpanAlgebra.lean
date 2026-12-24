@@ -16,7 +16,7 @@ Archimedean step: T1 resSpan_mul_star
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CauchyTransformUnique
+namespace MeasureTheory.CauchyTransform
 
 open BoundedContinuousFunction Filter Topology
 
@@ -105,4 +105,4 @@ theorem resSpan_mul_star : (∀ g ∈ resSpan, ∀ h ∈ resSpan, g * h ∈ resS
       exact Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨_, _, rfl⟩)
     exact h hg
 
-end QOU.MathlibExt.CauchyTransformUnique
+end MeasureTheory.CauchyTransform

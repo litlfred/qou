@@ -72,15 +72,8 @@ theorem one_div_mul_prod_cells {z : ℂ} (hne : ∀ n : ℤ, z - n ≠ 0) :
   rw [← inv_div (∏ x ∈ minima μ, (z - x)), h3, mul_inv, ← prod_inv_distrib, one_div]
   congr 1
   refine prod_congr rfl fun c _ => ?_
-  have e0 := hne (content c)
-  have e1 := hne (content c + 1)
-  have e2 := hne (content c - 1)
-  push_cast at e1 e2 ⊢
-  have f0 : (content c : ℂ) - z ≠ 0 := by rw [← neg_sub]; exact neg_ne_zero.2 e0
-  have f1 : (content c : ℂ) + 1 - z ≠ 0 := by rw [← neg_sub]; exact neg_ne_zero.2 e1
-  have f2 : (content c : ℂ) - 1 - z ≠ 0 := by rw [← neg_sub]; exact neg_ne_zero.2 e2
-  rw [zpow_ofNat]
-  field_simp
-  ring
+  push_cast
+  rw [zpow_ofNat, div_div_div_eq, div_mul_eq_mul_div, inv_div]
+  congr 1 <;> ring
 
 end QOU.Observations.BianeConcentration

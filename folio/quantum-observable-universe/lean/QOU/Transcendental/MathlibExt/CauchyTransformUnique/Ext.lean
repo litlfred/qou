@@ -18,7 +18,7 @@ Archimedean step: T1 ext_of_cauchyTransform
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CauchyTransformUnique
+namespace MeasureTheory.CauchyTransform
 
 open MeasureTheory BoundedContinuousFunction Filter Topology
 
@@ -87,4 +87,4 @@ theorem ext_of_cauchyTransform {P Q : Measure ℝ} [IsFiniteMeasure P] [IsFinite
       integral_const, Measure.real, Measure.real, h0] at h1
     exact sub_left_injective h1
 
-end QOU.MathlibExt.CauchyTransformUnique
+end MeasureTheory.CauchyTransform

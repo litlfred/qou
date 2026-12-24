@@ -6,10 +6,10 @@ import Mathlib.Data.Complex.Basic
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CauchyTransformUnique
+namespace MeasureTheory.CauchyTransform
 
 theorem sub_ofReal_ne_zero {z : ℂ} (hz : z.im ≠ 0) (x : ℝ) : z - x ≠ 0 := fun h => hz (by
   have := congrArg Complex.im h
   simpa using this)
 
-end QOU.MathlibExt.CauchyTransformUnique
+end MeasureTheory.CauchyTransform

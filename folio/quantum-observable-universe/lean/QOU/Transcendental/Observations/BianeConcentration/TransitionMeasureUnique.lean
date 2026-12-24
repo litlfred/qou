@@ -26,7 +26,7 @@ theorem equation_iff_eq_transitionMeasure (μ : YoungDiagram) (m : Measure ℝ) 
       ∫ x, 1 / (z - x) ∂m) ↔ m = transitionMeasure μ := by
   constructor
   · intro h
-    refine QOU.MathlibExt.CauchyTransformUnique.ext_of_cauchyTransform fun z hz => ?_
+    refine MeasureTheory.CauchyTransform.ext_of_cauchyTransform fun z hz => ?_
     rw [← h z hz, transitionMeasure_equation μ hz]
   · rintro rfl z hz
     exact transitionMeasure_equation μ hz
