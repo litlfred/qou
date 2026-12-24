@@ -1,7 +1,7 @@
 ---
 # qou-yk17
 title: 'Yekutieli 0801.0083 Theorem 4.17: obstruction to lifting objects along a central extension of gerbes, in general'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T04:35:00Z
-updated_at: 2026-12-24T04:35:00Z
+updated_at: 2026-12-24T07:40:18Z
 parent: qou-sfms
 ---
 
@@ -22,6 +22,12 @@ assumes that the comparison isomorphisms lift on the given cover, and its class 
 
 ## Done when
 
-- [ ] Gerbes as categories fibred in groupoids over a site, with local objects
-- [ ] The class in the colimit over covers is trivial exactly when the object lifts
-- [ ] No sorry, standard axioms only, ratchets clean, merged
+- [x] Gerbes as categories fibred in groupoids over a site, with local objects
+- [x] The class in the colimit over covers is trivial exactly when the object lifts
+- [x] No sorry, standard axioms only, ratchets clean, merged
+
+## Closed
+
+Merged in https://github.com/litlfred/qou/pull/18718 (head be8f78779f, 2026-12-24 07:35Z). On main a63cb6210b the Lean files of the pull request are the same blobs as at that head, where they compiled with the axioms propext, Classical.choice, Quot.sound only. `cited-result-audit.py` on that main gives the rung "proved" for each claim:
+
+- `arxiv-0801.0083v4#theorem:4.17`: `yekutieli_theorem_4_17_opens`, `MathlibExt/FibredGerbe/Obstruction.lean`
