@@ -2701,6 +2701,9 @@
   "QOU/MassTheory/MobiusEnergy.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/MuonConditional/Fig8WadaKitano.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/NaStokesKeystone.lean": {
    "stage": 4
   },
@@ -3103,6 +3106,9 @@
   "QOU/MathlibExt/BringGenus/CanonicalMap.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/BringGenus/CurveOfModel.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/BringGenus/EqualCoordinates.lean": {
    "stage": 4
   },
@@ -3352,6 +3358,9 @@
   "QOU/MathlibExt/RiemannHurwitz/KleinCurve.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/KleinQuartic.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/Lewittes.lean": {
    "stage": 4
   },
@@ -3367,6 +3376,27 @@
   "QOU/MathlibExt/RiemannHurwitz/QuadraticOverLine.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticCanonical.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticCurves.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticDifferentials.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticFamily.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticFlexes.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticOrbit.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticSymmetricPoints.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/QuotientByGroup.lean": {
    "stage": 4
   },
@@ -3376,6 +3406,9 @@
   "QOU/MathlibExt/RiemannHurwitz/Signature.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/SymmetricFourAction.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/TransitiveCases.lean": {
    "stage": 4
   },
@@ -3383,6 +3416,9 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/TransitiveOrders.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/TransitiveQuartics.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/TransitiveSignature.lean": {

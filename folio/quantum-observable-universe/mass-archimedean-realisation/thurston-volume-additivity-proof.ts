@@ -6,6 +6,7 @@ export default proof({
   uses: [
     "prop:thurston-volume-additivity",
     "thm:kummer-bloch-wigner-identity",
+    "prop:torus-links-not-hyperbolic",
   ],
   cites: ["thurston1978", "francaviglia2003", "milnor1982", "gromov1982"],
   authorNotes: [

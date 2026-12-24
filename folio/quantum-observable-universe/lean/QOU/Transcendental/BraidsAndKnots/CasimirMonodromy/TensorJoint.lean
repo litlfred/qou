@@ -15,7 +15,7 @@ import BraidKnotOctonion.TensorWeightPair
 *Proof.* The Hecke algebra also acts by `Θ⁻¹ b Θ`. There `σ_j` acts by the KZ monodromy, which commutes with `𝔤𝔩_{k+1}` because the residues are exchanges of
 two factors (`kz_commute`). The Hecke algebra is a product of matrix algebras (`heckeWedderburnF`), so it has matrix units (`units_of_coordinates`), so `joint_monodromy` applies. ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
 Archimedean step: T3 `tensor_joint`
 -/

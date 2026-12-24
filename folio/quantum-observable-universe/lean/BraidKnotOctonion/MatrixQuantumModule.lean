@@ -14,7 +14,7 @@ from the other relations (`QPre.serre_F`). ∎
 
 Base ring: any commutative ring in which `q − q⁻¹` and the quantum integers are units.
 
--- Ref: [toledanolaredo2002] §6.
+-- Ref: [toledano-laredo2000] §6.
 -/
 
 set_option autoImplicit false
