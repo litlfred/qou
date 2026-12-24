@@ -51,7 +51,7 @@ theorem qInt_eq_canonical (q : F) (n : ℕ) :
   unfold qInt QOU.QInteger.qIntBalClSing
   split_ifs with h
   · rfl
-  · rfl
+  · exact (QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div q n).symm
 
 /-- The q-hook product of the (2,2) partition is [3]_q · [2]_q²,
     obtained from the four hook lengths {3, 2, 2, 1} of the 2×2

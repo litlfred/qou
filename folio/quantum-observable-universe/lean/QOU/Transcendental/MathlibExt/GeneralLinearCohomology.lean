@@ -1,5 +1,5 @@
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology.StarConvexSquares
+import QOU.Transcendental.MathlibExt.NumberFieldPlaces
 
 /-!
 # The cohomology of `GL_n(𝒪)` through invariant forms
@@ -63,22 +63,6 @@ section NumberField
 open NumberField
 
 variable (K : Type) [Field K] [NumberField K]
-
-/-- The archimedean places of `K`: the real ones and the complex ones. -/
-abbrev Places : Type := {w : InfinitePlace K // w.IsReal} ⊕ {w : InfinitePlace K // w.IsComplex}
-
-noncomputable instance : Fintype (Places K) := Fintype.ofFinite _
-
-/-- `ℝ` on the first summand and `ℂ` on the second. -/
-def PlaceField {α β : Type} : α ⊕ β → Type
-  | .inl _ => ℝ
-  | .inr _ => ℂ
-
-set_option synthInstance.checkSynthOrder false in
-noncomputable instance instRCLikePlaceField {α β : Type} (w : α ⊕ β) : RCLike (PlaceField w) :=
-  match w with
-  | .inl _ => inferInstanceAs (RCLike ℝ)
-  | .inr _ => inferInstanceAs (RCLike ℂ)
 
 /-- The embedding of the ring of integers at an archimedean place. -/
 noncomputable def placeMap : ∀ w : Places K, 𝓞 K →+* PlaceField w

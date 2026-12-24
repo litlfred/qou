@@ -7,10 +7,18 @@ export default proposition({
     validation: "not_checked",
   },
   title: "The Kesten gap of the fusion half-line is the quantum pressure",
-  uses: ["prop:discrete-quantum-pressure", "rem:fusion-graph-reeb-laplacian"],
+  uses: ["prop:kesten-amenability", "prop:discrete-quantum-pressure", "rem:fusion-graph-reeb-laplacian"],
   cites: ["kesten1959", "popa1994", "banica1998-quantum-subfactors"],
   tags: ["kesten", "amenability", "fusion-graph", "quantum-pressure", "fluid-dynamics"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-23",
+      body:
+        "The equivalence 'amenable iff the norm equals the dimension', and the fact that the norm is the supremum of " +
+        "the Rayleigh quotients, are now proved in prop:kesten-amenability (bean qou-kest). They replace the citation " +
+        "recorded in the note of 2026-12-13.",
+    },
     {
       kind: "note",
       date: "2026-12-13",

@@ -6,7 +6,10 @@ import Mathlib.Tactic
 # General Cyclotomic Depth-3 Orbit Sum at Every `N`
 
 Algebraic formalisation of `prop:cyclotomic-cl3-orbit-sum-general` over any
-characteristic-zero field `K` equipped with a primitive `N`-th root of unity `ζ`.
+integral domain `K` in which `2` and `N` are units, equipped with a primitive `N`-th
+root of unity `ζ`. Reciprocals are `Ring.inverse`, so in a field they are the usual ones.
+The orthogonality of characters fails with zero divisors: in `ℤ/8` the element `3` has
+order `2`, but `1 + 3 = 4 ≠ 0`.
 
 Under the cyclotomic representation of angles, the angle `2πk/N` corresponds to
 `ζ^k` and its cosine to the algebraic Chebyshev character
@@ -40,38 +43,37 @@ The archimedean `tsum` / `Real.cos` specialisation lives in
 namespace QOU.BraidKnot.CyclotomicCl3OrbitSum
 
 /-- Predicted closed-form multiplier `-((N² - 1) / N²) · zeta3` for the depth-3
-cyclotomic orbit sum over any field `K`. -/
-def cl3OrbitSumPredicted {K : Type*} [Field K] (N : ℕ) (zeta3 : K) : K :=
-  -(((N : K) ^ 2 - 1) / (N : K) ^ 2) * zeta3
+cyclotomic orbit sum over any commutative ring `K`. -/
+noncomputable def cl3OrbitSumPredicted {K : Type*} [CommRing K] (N : ℕ) (zeta3 : K) : K :=
+  -(((N : K) ^ 2 - 1) * Ring.inverse ((N : K) ^ 2)) * zeta3
 
 /-- Algebraic cosine `(z + z⁻¹) / 2` on units/roots of unity in `K`. -/
-def algCos {K : Type*} [Field K] (z : K) : K :=
-  (z + z⁻¹) / 2
+noncomputable def algCos {K : Type*} [CommRing K] (z : K) : K :=
+  (z + Ring.inverse z) * Ring.inverse 2
 
 /-- Truncated depth-3 harmonic sum `∑_{m = 1}^M 1 / m³` in `K`. -/
-def zeta3Trunc {K : Type*} [Field K] (M : ℕ) : K :=
-  ∑ m ∈ Finset.Icc 1 M, 1 / (m : K) ^ 3
+noncomputable def zeta3Trunc {K : Type*} [CommRing K] (M : ℕ) : K :=
+  ∑ m ∈ Finset.Icc 1 M, Ring.inverse ((m : K) ^ 3)
 
 /-- Truncated depth-3 cyclotomic cosine series `∑_{m = 1}^M algCos(z^m) / m³`. -/
-def cl3Trunc {K : Type*} [Field K] (z : K) (M : ℕ) : K :=
-  ∑ m ∈ Finset.Icc 1 M, algCos (z ^ m) / (m : K) ^ 3
+noncomputable def cl3Trunc {K : Type*} [CommRing K] (z : K) (M : ℕ) : K :=
+  ∑ m ∈ Finset.Icc 1 M, algCos (z ^ m) * Ring.inverse ((m : K) ^ 3)
 
 /-- **The `N = 5` closed form** (the Bring / `ζ₅` row of
 `prop:cyclotomic-cl3-orbit-sum-general`): `cl3OrbitSumPredicted 5 zeta3 = -(24/25) · zeta3`. -/
-theorem orbit_sum_at_five {K : Type*} [Field K] [CharZero K] (zeta3 : K) :
-    cl3OrbitSumPredicted 5 zeta3 = -(24 / 25) * zeta3 := by
+theorem orbit_sum_at_five {K : Type*} [CommRing K] (zeta3 : K) :
+    cl3OrbitSumPredicted 5 zeta3 = -(24 * Ring.inverse 25) * zeta3 := by
   unfold cl3OrbitSumPredicted
-  field_simp
-  ring
+  norm_num
 
 /-- Adding `(24 / 25) · zeta3` to the predicted orbit sum at `N = 5` cancels to zero. -/
-theorem orbit_sum_at_five_add_eq_zero {K : Type*} [Field K] [CharZero K] (zeta3 : K) :
-    cl3OrbitSumPredicted 5 zeta3 + (24 / 25) * zeta3 = 0 := by
+theorem orbit_sum_at_five_add_eq_zero {K : Type*} [CommRing K] (zeta3 : K) :
+    cl3OrbitSumPredicted 5 zeta3 + (24 * Ring.inverse 25) * zeta3 = 0 := by
   rw [orbit_sum_at_five zeta3]
   ring
 
 /-- Power-sum orthogonality over a primitive `N`-th root of unity `ζ : K`. -/
-theorem sum_pow_roots {K : Type*} [Field K] {N : ℕ} (_hN : 1 ≤ N) {ζ : K}
+theorem sum_pow_roots {K : Type*} [CommRing K] [IsDomain K] {N : ℕ} (_hN : 1 ≤ N) {ζ : K}
     (hζ : IsPrimitiveRoot ζ N) (m : ℕ) :
     ∑ k ∈ Finset.range N, (ζ ^ m) ^ k = if N ∣ m then (N : K) else 0 := by
   by_cases hd : N ∣ m
@@ -82,45 +84,50 @@ theorem sum_pow_roots {K : Type*} [Field K] {N : ℕ} (_hN : 1 ≤ N) {ζ : K}
   · have hz1 : ζ ^ m ≠ 1 := fun h => hd (hζ.dvd_of_pow_eq_one m h)
     have hzN : (ζ ^ m) ^ N = 1 := by
       rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
-    rw [geom_sum_eq hz1, hzN]
-    simp [hd]
+    rw [if_neg hd]
+    refine (mul_eq_zero.mp ?_).resolve_right (sub_ne_zero.mpr hz1)
+    rw [geom_sum_mul, hzN, sub_self]
 
 /-- **Algebraic cosine character sum over `N`-th roots of unity**:
 `∑_{k = 0}^{N - 1} algCos(ζ^{km}) = N` when `N ∣ m` and `0` otherwise. -/
-theorem sum_cos_roots {K : Type*} [Field K] [CharZero K] {N : ℕ} (hN : 1 ≤ N)
-    {ζ : K} (hζ : IsPrimitiveRoot ζ N) (m : ℕ) :
+theorem sum_cos_roots {K : Type*} [CommRing K] [IsDomain K] {N : ℕ} (hN : 1 ≤ N)
+    (h2 : IsUnit (2 : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ N) (m : ℕ) :
     ∑ k ∈ Finset.range N, algCos (ζ ^ (k * m)) = if N ∣ m then (N : K) else 0 := by
-  have hζinv : IsPrimitiveRoot ζ⁻¹ N := hζ.inv
-  have hterm : ∀ k : ℕ, algCos (ζ ^ (k * m)) = ((ζ ^ m) ^ k + ((ζ⁻¹) ^ m) ^ k) / 2 := by
+  have hu : IsUnit ζ := hζ.isUnit (by omega)
+  have hu1 : ζ * Ring.inverse ζ = 1 := Ring.mul_inverse_cancel _ hu
+  have hζinv : IsPrimitiveRoot (Ring.inverse ζ) N := by
+    obtain ⟨u, rfl⟩ := hu
+    rw [Ring.inverse_unit]
+    exact IsPrimitiveRoot.coe_units_iff.mpr (IsPrimitiveRoot.coe_units_iff.mp hζ).inv
+  have hterm : ∀ k : ℕ, algCos (ζ ^ (k * m)) =
+      ((ζ ^ m) ^ k + ((Ring.inverse ζ) ^ m) ^ k) * Ring.inverse 2 := by
     intro k
-    unfold algCos
-    rw [mul_comm k m, pow_mul, inv_pow, inv_pow]
-  simp_rw [hterm, add_div, Finset.sum_add_distrib, ← Finset.sum_div]
-  rw [sum_pow_roots hN hζ m, sum_pow_roots hN hζinv m]
-  split_ifs <;> ring
+    rw [algCos, mul_comm k m, ← Ring.inverse_pow, pow_mul, pow_mul]
+  simp_rw [hterm, ← Finset.sum_mul, Finset.sum_add_distrib]
+  rw [sum_pow_roots hN hζ m, sum_pow_roots hN hζinv m, ← mul_two, mul_assoc,
+    Ring.mul_inverse_cancel _ h2, mul_one]
 
 /-- Non-trivial orbit character sum over `1 ≤ k < N`. -/
-theorem sum_cos_roots_Ico {K : Type*} [Field K] [CharZero K] {N : ℕ} (hN : 1 ≤ N)
-    {ζ : K} (hζ : IsPrimitiveRoot ζ N) (m : ℕ) :
+theorem sum_cos_roots_Ico {K : Type*} [CommRing K] [IsDomain K] {N : ℕ} (hN : 1 ≤ N)
+    (h2 : IsUnit (2 : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ N) (m : ℕ) :
     ∑ k ∈ Finset.Ico 1 N, algCos (ζ ^ (k * m)) = (if N ∣ m then (N : K) else 0) - 1 := by
-  have h := sum_cos_roots hN hζ m
+  have h := sum_cos_roots hN h2 hζ m
   rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega)] at h
   have h0 : algCos (ζ ^ (0 * m)) = 1 := by
-    unfold algCos
-    simp
+    rw [zero_mul, pow_zero, algCos, Ring.inverse_one, one_add_one_eq_two]
+    exact Ring.mul_inverse_cancel _ h2
   rw [h0] at h
   linear_combination h
 
 /-- Exact finite-horizon sublattice summation of multiples of `N` inside `1 .. N·M`. -/
-theorem sum_multiples_inv_cube {K : Type*} [Field K] [CharZero K]
+theorem sum_multiples_inv_cube {K : Type*} [CommRing K]
     (N M : ℕ) (hN : 1 ≤ N) :
-    ∑ m ∈ Finset.Icc 1 (N * M), (if N ∣ m then 1 / (m : K) ^ 3 else 0)
-      = zeta3Trunc M / (N : K) ^ 3 := by
+    ∑ m ∈ Finset.Icc 1 (N * M), (if N ∣ m then Ring.inverse ((m : K) ^ 3) else 0)
+      = zeta3Trunc M * Ring.inverse ((N : K) ^ 3) := by
   unfold zeta3Trunc
   rw [← Finset.sum_filter]
-  have hN0 : (N : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
   symm
-  rw [Finset.sum_div]
+  rw [Finset.sum_mul]
   refine Finset.sum_nbij (fun j => N * j) ?_ ?_ ?_ ?_
   · intro j hj
     rw [Finset.mem_Icc] at hj
@@ -140,30 +147,31 @@ theorem sum_multiples_inv_cube {K : Type*} [Field K] [CharZero K]
       omega
     · exact Nat.le_of_mul_le_mul_left hmNM (by omega)
   · intro j _
-    push_cast
-    field_simp
+    rw [Nat.cast_mul, mul_pow, Ring.mul_inverse_rev]
 
 /-- **Exact finite-horizon `Cl₃` orbit identity**: for every `N ≥ 1`, primitive
 `N`-th root `ζ : K`, and horizon `M : ℕ`,
 `∑_{k=1}^{N-1} cl3Trunc(ζ^k, N·M) = zeta3Trunc(M) / N² - zeta3Trunc(N·M)`. -/
-theorem cl3_orbit_partial_sum {K : Type*} [Field K] [CharZero K]
-    (N M : ℕ) (hN : 1 ≤ N) {ζ : K} (hζ : IsPrimitiveRoot ζ N) :
+theorem cl3_orbit_partial_sum {K : Type*} [CommRing K] [IsDomain K]
+    (h2 : IsUnit (2 : K)) (N M : ℕ) (hN : 1 ≤ N) (hNu : IsUnit (N : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ N) :
     ∑ k ∈ Finset.Ico 1 N, cl3Trunc (ζ ^ k) (N * M)
-      = zeta3Trunc M / (N : K) ^ 2 - zeta3Trunc (N * M) := by
+      = zeta3Trunc M * Ring.inverse ((N : K) ^ 2) - zeta3Trunc (N * M) := by
   unfold cl3Trunc
   rw [Finset.sum_comm]
   have hinner : ∀ m : ℕ,
-      ∑ k ∈ Finset.Ico 1 N, algCos ((ζ ^ k) ^ m) / (m : K) ^ 3
-        = (N : K) * (if N ∣ m then 1 / (m : K) ^ 3 else 0) - 1 / (m : K) ^ 3 := by
+      ∑ k ∈ Finset.Ico 1 N, algCos ((ζ ^ k) ^ m) * Ring.inverse ((m : K) ^ 3)
+        = (N : K) * (if N ∣ m then Ring.inverse ((m : K) ^ 3) else 0) - Ring.inverse ((m : K) ^ 3) := by
     intro m
     simp_rw [← pow_mul]
-    rw [← Finset.sum_div, sum_cos_roots_Ico hN hζ m]
+    rw [← Finset.sum_mul, sum_cos_roots_Ico hN h2 hζ m]
     split_ifs <;> ring
   simp_rw [hinner, Finset.sum_sub_distrib, ← Finset.mul_sum]
   rw [sum_multiples_inv_cube N M hN]
   unfold zeta3Trunc
-  have hN0 : (N : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  field_simp
+  have e : (N : K) * Ring.inverse ((N : K) ^ 3) = Ring.inverse ((N : K) ^ 2) := by
+    rw [pow_succ (N : K) 2, Ring.mul_inverse_rev, ← mul_assoc, Ring.mul_inverse_cancel _ hNu,
+      one_mul]
+  linear_combination (∑ m ∈ Finset.Icc 1 M, Ring.inverse ((m : K) ^ 3)) * e
 
 /-- **Theorem B (`prop:cyclotomic-cl3-orbit-sum-general`) — cyclotomic orbit sum
 at every `N ≥ 1` and horizon `M`.**
@@ -172,15 +180,13 @@ For every characteristic-zero field `K`, integer `N ≥ 1`, primitive `N`-th roo
 of unity `ζ : K`, and truncation horizon `M : ℕ`, the nontrivial cyclotomic
 orbit sum plus the `[M, N·M]` harmonic tail increment equals the exact closed
 form `cl3OrbitSumPredicted N (zeta3Trunc M) = -((N² - 1) / N²) · zeta3Trunc(M)`. -/
-theorem cl3_orbit_sum {K : Type*} [Field K] [CharZero K]
-    (N M : ℕ) (hN : 1 ≤ N) {ζ : K} (hζ : IsPrimitiveRoot ζ N) :
+theorem cl3_orbit_sum {K : Type*} [CommRing K] [IsDomain K]
+    (h2 : IsUnit (2 : K)) (N M : ℕ) (hN : 1 ≤ N) (hNu : IsUnit (N : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ N) :
     (∑ k ∈ Finset.Ico 1 N, cl3Trunc (ζ ^ k) (N * M))
         + (zeta3Trunc (N * M) - zeta3Trunc M)
       = cl3OrbitSumPredicted N (zeta3Trunc M) := by
-  rw [cl3_orbit_partial_sum N M hN hζ]
+  rw [cl3_orbit_partial_sum h2 N M hN hNu hζ]
   unfold cl3OrbitSumPredicted
-  have hN0 : (N : K) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  field_simp
-  ring
+  linear_combination (zeta3Trunc M : K) * Ring.mul_inverse_cancel _ (hNu.pow 2)
 
 end QOU.BraidKnot.CyclotomicCl3OrbitSum

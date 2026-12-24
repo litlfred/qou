@@ -138,7 +138,10 @@ theorem ohtsukiOmegaSq_eq_gaussPrefactor {y : ℂ} (h : IsOhtsukiShape y) :
     ohtsukiOmegaSq y = Complex.I * (-1 / (QOU.Core.FiveTwoFormalGaussian.hessDet
       (QOU.Core.FiveTwoFormalGaussian.saddleX y) y
       * (1 - QOU.Core.FiveTwoFormalGaussian.saddleX y) * (1 - y) ^ 2)) := by
-  rw [QOU.Core.FiveTwoFormalGaussian.gaussPrefactor_eq h.1, ohtsukiOmegaSq]
+  have g := QOU.Core.FiveTwoFormalGaussian.gaussPrefactor_eq (F := ℂ) h.1
+    (isUnit_iff_ne_zero.mpr (by norm_num))
+  rw [Ring.inverse_eq_inv'] at g
+  rw [neg_div, one_div, g, ohtsukiOmegaSq]
   ring
 
 /-- Ohtsuki's printed `κ₁` is the two-loop coefficient plus `9/8`. -/
@@ -146,8 +149,12 @@ theorem kappaOne_eq_twoLoop {y : ℂ} (h : IsOhtsukiShape y) :
     (1650 * y ^ 2 - 3498 * y + 2197) / 12696 + 1
       = QOU.Core.FiveTwoFormalGaussian.twoLoop
           (QOU.Core.FiveTwoFormalGaussian.saddleX y) y + 9 / 8 := by
-  rw [QOU.Core.FiveTwoFormalGaussian.twoLoop_add_eq_kappa1 h.1,
-    (QOU.Core.FiveTwoFormalGaussian.kappa1_eq_ohtsuki h.1).2]
+  have u6 : IsUnit (6 : ℂ) := isUnit_iff_ne_zero.mpr (by norm_num)
+  have u23 : IsUnit (23 : ℂ) := isUnit_iff_ne_zero.mpr (by norm_num)
+  have g := QOU.Core.FiveTwoFormalGaussian.twoLoop_add_eq_kappa1 h.1 u6 u23
+  rw [(QOU.Core.FiveTwoFormalGaussian.kappa1_eq_ohtsuki h.1 u6 u23).2] at g
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at g
+  exact g.symm
 
 /-! ## (B) — the identity that carries the volume
 
