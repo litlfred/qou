@@ -1208,9 +1208,11 @@ import MathlibExt.AmalgamFirstLetter
 import MathlibExt.AmalgamGates
 import MathlibExt.BraidBlocks
 import MathlibExt.CrossingChains
+import MathlibExt.CrossingChainsMoves
 import MathlibExt.CrossingChainsSum
 import MathlibExt.GateChains
 import MathlibExt.LinkVolumeClass
+import MathlibExt.LinkVolumeMoves
 import MathlibExt.OrbitChains
 import MathlibExt.CrossingChainsTransfer
 import MathlibExt.ExistsMinOfFinite
@@ -1221,6 +1223,11 @@ import QOU.Transcendental.MathlibExt.LinkVolume.Located
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanBlock
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanCusps
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanExact
+import QOU.BraidsAndKnots.BraidVolume.Words
+import QOU.BraidsAndKnots.BraidVolume.NotLinear
+import QOU.Transcendental.BraidsAndKnots.BraidVolume.Step
+import QOU.Transcendental.BraidsAndKnots.BraidVolume.Values
+import QOU.Transcendental.BraidsAndKnots.BraidVolume.NotLinear
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanFree
 import QOU.Transcendental.MathlibExt.LinkVolume.IdealLowerBound
 import QOU.Transcendental.MathlibExt.LinkVolume.LeOfReps
