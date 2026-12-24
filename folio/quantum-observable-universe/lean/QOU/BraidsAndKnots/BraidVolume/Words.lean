@@ -1,4 +1,5 @@
 import MathlibExt.LinkVolumeMoves
+import Mathlib.GroupTheory.FreeGroup.Reduce
 import QOU.BraidsAndKnots.LinkCarrier
 
 /-!
@@ -100,6 +101,31 @@ theorem exists_spell {m : ℕ} (b : Braid m) : ∃ w, Valid m w ∧ spell m w = 
       obtain ⟨w, hw, h⟩ := hx
       obtain ⟨w', hw', h'⟩ := hy
       exact ⟨w ++ w', hw.append hw', by rw [spell_append, h, h']; rfl⟩
+
+/-- The reduced word of an element of the free group on the generators. -/
+def redWord {m : ℕ} (x : FreeGroup (Fin m)) : Word := x.toWord.map fun l => (l.1.val, l.2)
+
+theorem valid_redWord {m : ℕ} (x : FreeGroup (Fin m)) : Valid m (redWord x) := fun l hl => by
+  obtain ⟨a, -, rfl⟩ := List.mem_map.1 hl
+  exact a.1.2
+
+theorem spell_redWord {m : ℕ} (x : FreeGroup (Fin m)) :
+    spell m (redWord x) = PresentedGroup.mk (rels m) x := by
+  have h : ∀ L : List (Fin m × Bool), spell m (L.map fun l => (l.1.val, l.2)) =
+      PresentedGroup.mk (rels m) (FreeGroup.mk L) := fun L => by
+    induction L with
+    | nil => rfl
+    | cons l L ih =>
+      rw [List.map_cons, show FreeGroup.mk (l :: L) = FreeGroup.mk [l] * FreeGroup.mk L by
+        rw [FreeGroup.mul_mk]; rfl, map_mul, ← ih,
+        show ∀ (a : ℕ × Bool) (w : Word), a :: w = [a] ++ w from fun _ _ => rfl, spell_append]
+      congr 1
+      obtain ⟨i, b⟩ := l
+      rw [spell, List.map_singleton, List.prod_singleton, letter, dif_pos i.2]
+      cases b
+      · rw [if_neg (by simp)]; rfl
+      · rw [if_pos rfl]; rfl
+  rw [redWord, h, FreeGroup.mk_toWord]
 
 theorem spell_stab {m : ℕ} {w : Word} (hw : Valid m w) : spell (m + 1) w = stab m (spell m w) := by
   induction w with

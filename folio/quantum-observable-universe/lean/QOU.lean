@@ -1226,6 +1226,7 @@ import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanCusps
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanExact
 import QOU.BraidsAndKnots.BraidVolume.Words
 import HeckeTemperleyLieb.ClosedBraidLinearInvariant
+import QOU.Transcendental.BraidsAndKnots.BraidVolume.WordMoves
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.Step
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.TwoStrands
 import QOU.Transcendental.BraidsAndKnots.BraidVolume.Values

@@ -1,12 +1,10 @@
-import QOU.BraidsAndKnots.BraidVolume.Words
-import QOU.Transcendental.MathlibExt.LinkVolume
+import QOU.Transcendental.BraidsAndKnots.BraidVolume.WordMoves
 
 /-!
 # The simplicial volume of a braid is unchanged by the Markov moves
 
 `braidVol` is the simplicial volume of the closure of a braid. Any word of the braid can be used
-(`braidVol_markov`, first part), because words of the same braid have the same volume class. Rotating a
-word is conjugation, and joining a strand by one crossing is stabilisation, so all Markov moves keep the
+(`braidVol_markov`, first part). Rotating a word is conjugation (`linkVol_moves`), and joining a strand by one crossing is stabilisation, so all Markov moves keep the
 volume (second part).
 
 Archimedean step: T3 braidVol_markov
@@ -21,38 +19,22 @@ namespace QOU.LinkCarrier
 open MathlibExt.CrossingChains MathlibExt.LinkVolumeClass MathlibExt.LinkVolume MathlibExt.BraidBlocks
 open GromovNorm (l1 l1_nonneg)
 
-/-- The simplicial volume of the closure of a braid. The infimum is over the words of the braid, which
-all give the same number (`braidVol_markov`). -/
+/-- The simplicial volume of the closure of a braid, computed from the reduced word of any element of
+the free group over it. -/
 def braidVol (a : AnyBraid) : ℝ :=
-  ⨅ w : {w : Word // Valid a.1 w ∧ spell a.1 w = a.2}, linkVol ⟨a.1, w.1, w.2.1⟩
+  Quotient.liftOn' a.2 (fun x => linkVol ⟨a.1, redWord x, valid_redWord x⟩) fun x y h =>
+    linkVol_moves.1 _ _ _ _ _ (by rw [spell_redWord, spell_redWord]; exact Quotient.sound' h)
 
 /-- **The volume of a braid is that of any of its words, and the Markov moves keep it.** -/
 theorem braidVol_markov :
     (∀ (m : ℕ) (w : Word) (hw : Valid m w), braidVol ⟨m, spell m w⟩ = linkVol ⟨m, w, hw⟩) ∧
       ∀ a b, MarkovStep a b → braidVol a = braidVol b := by
-  have le : ∀ B B' : Block,
-      (∀ c : MathlibExt.OrbitChains.C ℝ (mer B'.N B'.w).Pts 4, IsRep B'.N B'.w c →
-        ∃ d : MathlibExt.OrbitChains.C ℝ (mer B.N B.w).Pts 4, IsRep B.N B.w d ∧ l1 d ≤ l1 c) →
-      linkVol B ≤ linkVol B' := fun B B' h => by
-    haveI : Nonempty {c : MathlibExt.OrbitChains.C ℝ (mer B'.N B'.w).Pts 4 // IsRep B'.N B'.w c} :=
-      ⟨⟨volChain ℝ B'.N B'.w, by rw [IsRep, sub_self]; exact Submodule.zero_mem _⟩⟩
-    refine le_ciInf fun c => ?_
-    obtain ⟨d, hd, hl⟩ := h c.1 c.2
-    exact (ciInf_le ⟨0, by rintro _ ⟨x, rfl⟩; exact l1_nonneg _⟩ ⟨d, hd⟩).trans hl
-  have hsame : ∀ {m : ℕ} {w w' : Word} (hw : Valid m w) (hw' : Valid m w'),
-      spell m w = spell m w' → linkVol ⟨m, w, hw⟩ = linkVol ⟨m, w', hw'⟩ := fun hw hw' h =>
-    le_antisymm (le _ _ fun c hc => exists_rep_same hw' (same_of_spell_eq ℝ hw' hw h.symm) hc)
-      (le _ _ fun c hc => exists_rep_same hw (same_of_spell_eq ℝ hw hw' h) hc)
-  have hrot : ∀ {m : ℕ} {u v : Word} (hu : Valid m u) (hv : Valid m v),
-      linkVol ⟨m, u ++ v, hu.append hv⟩ = linkVol ⟨m, v ++ u, hv.append hu⟩ := fun hu hv =>
-    le_antisymm (le _ _ fun c hc => exists_rep_rotate hv hu hc)
-      (le _ _ fun c hc => exists_rep_rotate hu hv hc)
   have hval : ∀ (m : ℕ) (w : Word) (hw : Valid m w),
       braidVol ⟨m, spell m w⟩ = linkVol ⟨m, w, hw⟩ := fun m w hw => by
-    haveI : Nonempty {w' : Word // Valid m w' ∧ spell m w' = spell m w} := ⟨⟨w, hw, rfl⟩⟩
-    have : ∀ w' : {w' : Word // Valid m w' ∧ spell m w' = spell m w},
-        linkVol ⟨m, w'.1, w'.2.1⟩ = linkVol ⟨m, w, hw⟩ := fun w' => hsame _ _ w'.2.2
-    exact (iInf_congr this).trans ciInf_const
+    have : ∀ b, spell m w = b → braidVol ⟨m, b⟩ = linkVol ⟨m, w, hw⟩ := fun b h => by
+      induction b using PresentedGroup.induction_on with
+      | _ x => exact linkVol_moves.1 _ _ _ (valid_redWord x) hw (by rw [spell_redWord, h])
+    exact this _ rfl
   have hstab : ∀ (m : ℕ) (b : Braid m) (ε : Bool),
       braidVol ⟨m + 1, stab m b * if ε then σlast m else (σlast m)⁻¹⟩ = braidVol ⟨m, b⟩ := by
     intro m b ε
@@ -69,7 +51,7 @@ theorem braidVol_markov :
     obtain ⟨v, hv, hv'⟩ := exists_spell (b * (spell m u)⁻¹)
     have h1 : b = spell m v * spell m u := by rw [hv', inv_mul_cancel_right]
     rw [mul_assoc, ← hv', h1, ← spell_append, ← spell_append, hval _ _ (hu.append hv),
-      hval _ _ (hv.append hu), hrot hu hv]
+      hval _ _ (hv.append hu), linkVol_moves.2 _ _ _ hu hv]
   | stabPos m b => simpa using hstab m b true
   | stabNeg m b => simpa using hstab m b false
 
