@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-24T14:25:28Z
+updated_at: 2026-12-24T14:54:24Z
 parent: qou-5vkl
 ---
 
@@ -189,3 +189,8 @@ The three listed separately: `qbeta_sp2_diagonal_crossing_probe` crashes on re-r
 
 - **PR #18855** (`eedceeee4d6`, MERGED): stamped 15 baseline-grandfathered producers (`-15` unstamped `q0Anchor` witnesses).
 - **PR #18834** (OPEN, Ready, `2eefe4a5a8c`): baseline made strictly shrink-only vs `main` (`1,420 -> 976`, `-444` drained, `0` added).
+
+## Progress 2026-12-24T14:54:24Z (PRs #18862 and #18865 merged)
+
+- **PR #18862** (`ee4cf50eef`, MERGED): drained 6 `Q0_INDEPENDENT_NO_REASON` + 30 `Q0_ANCHOR_MISSING` producers.
+- **PR #18865** (`dc4983e72f`, MERGED): stamped 4 NEW `q0Anchor` producers alongside restoring `nonexact-compute-audit --check` to EXIT 0.

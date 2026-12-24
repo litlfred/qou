@@ -2,13 +2,13 @@
 # qou-t04l
 $schema: bean/1.0.0
 title: Prove cited result arxiv-math-9804005v3#theorem:6.2 (no reference key) in Lean
-status: in-progress
+status: completed
 type: task
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:35Z
-updated_at: 2026-12-23T17:29:35Z
+updated_at: 2026-12-24T14:54:24Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +32,7 @@ Finding while fixing the statement: `dehom`, described as the derived tensor A â
 2026-12-24: the theorem compiles on branch claude/yekutieli-zhang-rees (MathlibExt/DGBimodule/YekutieliZhang.lean, specialize_of_balanced and specialize_of_rigid; no sorry, standard axioms). Next: block and proof text, checks, card for the pull request.
 
 2026-12-24, later: the hypothesis "perfect over R in each degree" is gone. On branch claude/balanced-rigid-any-ring (which contains claude/yekutieli-zhang-rees) every balanced dualizing complex over a left noetherian connected graded algebra with projective parts over a commutative ring is proved to be perfect in each degree, hence rigid (MathlibExt/DGBimodule/BalancedPerfect.lean). Next: independent reading, then one pull request for both, after the owner's card.
+
+## Closed 2026-12-24T14:54:24Z (post-merge bean hygiene pass #4, qou-bstl)
+
+Completed via merged PR #18766 (`3fcd14c0c1`, merged 2026-12-24T14:31:40Z, closes #18690): Theorem 6.2 of Yekutieli-Zhang (1999) proved in Lean over every commutative ring (`YekutieliZhang.lean`, `BalancedPerfect.lean`) with paper definitions/theorems landed on `origin/main`.

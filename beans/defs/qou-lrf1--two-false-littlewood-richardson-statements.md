@@ -2,12 +2,12 @@
 # qou-lrf1
 $schema: bean/1.0.0
 title: Correct two false Littlewood-Richardson statements, and settle n = 2 in the neutrality conjecture
-status: in-progress
+status: completed
 type: task
 priority: normal
 parent: qou-59vq
 created_at: 2026-12-23T08:55:00Z
-updated_at: 2026-12-23T09:50:00Z
+updated_at: 2026-12-24T14:54:24Z
 ---
 
 Left over from qou-hcl7.
@@ -30,3 +30,7 @@ The statements are corrected on main (needs the owner's card).
 Still to check: `mass-endomorphism/categorical-neutrality-saturated-shells-interpretation` says that numerical verification at k = 3..10 confirms the shell pattern at n = 8, but Phi_n is not defined in the corpus (class note, bean qou-dx7g). Also `predicted-spectra/hopf-link-non-magic`, which sorts magic and non-magic nuclei by E_infinity slots.
 
 2026-12-24: PR #18562 merged; it corrects the two pages listed under "Still to check". PR #18361 is still open.
+
+## Closed 2026-12-24T14:54:24Z (post-merge bean hygiene pass #4, qou-bstl)
+
+Completed via merged PRs #18195, #18233, #18562, and final PR #18361 (`ae665d8871`, merged 2026-12-24T14:23:25Z): all listed pages corrected and empty `ShellCondensationConjecture` retired on `origin/main`.
