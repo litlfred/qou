@@ -36,35 +36,54 @@ its binding table (audit 2026-12-17, item SH4). No rule picks between them.
 ## Why it fails
 
 * **The weights are too concentrated.** With a gap of 0.35 MeV against splittings of 1.5 and 1.8 MeV,
-  almost the whole pair sits in 2f7/2 and 2g9/2. The size of `S` comes from many orbits adding up.
-* **²¹²Po leaves no room.** Two pairs with no correlation between protons and neutrons can reach at
+  most of the open-shell occupation sits in 2f7/2 and 2g9/2. The size of `S` comes from many orbits adding up.
+* **²¹²Po leaves little room inside these shells.** Two pairs with no correlation between protons and neutrons can reach at
   most 23/143 = 0.161 at 22 quanta, for any weights (`formation_le`, `alpha_pairs_share`). The needed
   0.118 is 73 % of that limit; equal energies give 37 % and this spectrum 4 %.
 * **One gap cannot serve both.** In an exploratory scan (not preregistered) the ratio of ²¹²Po to
   ²¹⁰Po falls from 4.0 at half the gap to 0.9 at twice the gap and stays below 1 up to eight times. The
   needed ratio is 13. The ratio is highest where both values are far too small.
 
-This points to the correlation between the proton pair and the neutron pair, which the closed shell at
-N = 126 would suppress in ²¹⁰Po and allow in ²¹²Po. That is an inference from the limits above, not a
-derivation.
+So a constant gap on this spectrum, inside shells 5 and 6, is the wrong rule. The table alone does not say
+which missing part is responsible.
+
+## What the literature says about it
+
+Read through a machine summary of the two papers, not line by line.
+
+* arXiv:1004.4523 finds the same contrast from data: the formation probability of ²¹²Po is 10.7 times
+  that of ²¹⁰Po at 9 fm. It explains it by pairing over **high-lying orbits**, which neutron particles
+  (²¹²Po) reach more easily than neutron holes (²¹⁰Po). It argues that the proton-neutron interaction
+  matters little in these two nuclei, because their low orbits differ.
+* arXiv:1208.1422 also calls that interaction minor for ²¹²Po. Its `S` for ²¹²Po rises from 0.00032 in
+  a small space to 0.011 in a large one, and 0.011 gives nearly the measured width with their well.
+
+Two consequences. The proton-neutron correlation is not the first suspect. And their `S` = 0.011 is ten
+times below the 0.118 "needed" here with a flat interior, while ours is 0.006. So a large part of the
+shortfall at ²¹²Po may be in the interior speed and not in `S`. The two definitions of `S` have not
+been shown to match, so this is a lead, not a result.
 
 ## What is missing, exactly
 
-1. **The proton-neutron interaction in the open shells.** No operator for it, and no strength, is in the
-   repository for protons in shell 5 and neutrons in shell 6. It is now the first item: it is the only
-   listed part that can raise ²¹²Po past 0.161 without also raising ²¹⁰Po.
-2. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
-3. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
+1. **Pairing over orbits above shell 6.** The rule here stops at shells 5 and 6 and uses a constant gap.
+   A pairing operator whose matrix elements depend on the orbits, acting on many shells including the
+   unbound ones, is not in the repository. Its limit is a sum over `N` of `form_allowed_spread`.
+2. **The interior speed of the α.** The needed `S` assumes a flat well. A real well changes it.
+3. **The pairing strength.** `(3/2) w_tet/√A` and `3 w_tet/√A` are both readings.
+4. **Projection to a fixed particle number.** BCS mixes numbers, and at a large gap `S` passes the limit
    of a single pair (0.247 against 0.161 at six times the gap), so large-gap values are not trustworthy.
-4. **Partly filled daughter shells and deformation,** which matter from ²²²Rn upward. Left out here.
+5. **Partly filled daughter shells and deformation,** which matter from ²²²Rn upward. Left out here.
+6. **Proton-neutron interaction between shells 5 and 6.** The repository has an odd-odd pairing term
+   `6 w_tet/A`, but I found no operator between these shells. Minor for Po according to the papers above.
 
 ## Limits of this calculation
 
 The needed values assume a flat interior and rest on PR #18378, which is not merged. For ²¹⁰Po the
 neutrons leave a filled shell with 20 or 22 quanta; the single-pair normalisation is used there too.
 
-## Literature
+## Sources
 
-The BCS overlap of pairs with an α, and the finding that pairing alone falls short while proton-neutron
-correlation adds to it, are established topics (Mang; Delion; Lovas, Liotta, Insolia, Varga, Delion
-1998). Cited from memory and not re-read, so no number is taken from them and no novelty is claimed.
+* [arXiv:1004.4523](https://arxiv.org/abs/1004.4523), α decay systematics and pairing modes.
+* [arXiv:1208.1422](https://arxiv.org/abs/1208.1422), α decay in the complex-energy shell model.
+
+No novelty is claimed.
