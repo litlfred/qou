@@ -213,8 +213,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1216 | 1201 | **1201 sorry-free (98.8%)** |
-| | Conjectures (open) | 352 | 306 | **230 class-axiomatised (65.3%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1226 | 1211 | **1211 sorry-free (98.8%)** |
+| | Conjectures (open) | 351 | 306 | **231 class-axiomatised (65.8%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -663,6 +663,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.IdempotentBaseChange` | `IdempotentBaseChange.lean` |
 | `MathlibExt.IdempotentRank` | `IdempotentRank.lean` |
 | `MathlibExt.IdempotentRankAtStalk` | `IdempotentRankAtStalk.lean` |
+| `MathlibExt.IndecomposableRank` | `IndecomposableRank.lean` |
 | `MathlibExt.IndependentDet` | `IndependentDet.lean` |
 | `MathlibExt.IndiscreteChains` | `IndiscreteChains.lean` |
 | `MathlibExt.InjectionMeasurable` | `InjectionMeasurable.lean` |
