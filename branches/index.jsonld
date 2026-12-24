@@ -38,22 +38,6 @@
       "title": "The fibre rank two result over commutative rings, without citations"
     },
     {
-      "@id": "./claude-project-thread-eqj6vt/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-eqj6vt/_build-record.json"
-      },
-      "slug": "claude-project-thread-eqj6vt",
-      "branch": "claude/project-thread-eqj6vt",
-      "commit": "d54d0a704ec32fb34effe1dea1c49c9ec43c4dd6",
-      "builtAt": "2026-12-23T23:54:34Z",
-      "pr": 18384,
-      "title": "Beta decay inputs: what is proved about the step scale, the volume ratio and the \u00b3H/\u00b3He lattice step"
-    },
-    {
       "@id": "./claude-torus-genus-paper-2026-12-23/",
       "@type": [
         "prov:Entity",

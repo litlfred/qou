@@ -1,6 +1,0 @@
-{
-  "$schema": "cat-harness-payload/v1",
-  "bytes": 11111,
-  "mediaType": "text/markdown; charset=utf-8",
-  "sha256": "57c93c334931e15517e0333c347d48edf3dbf1a5cc68d18c67cefafc4ba11685"
-}
