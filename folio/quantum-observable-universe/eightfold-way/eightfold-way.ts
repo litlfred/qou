@@ -95,6 +95,8 @@ export default chapter({
         "flavoured-quantum-observable-universe",
         "schur-weyl-eightfold",
         "schur-weyl-eightfold-proof",
+        "cauchy-decomposition",
+        "cauchy-decomposition-proof",
         "borromean-decuplet-derivation",
         "borromean-decuplet-derivation-proof",
         "delta-quartet-isospin-ladder",
