@@ -3243,6 +3243,8 @@ import QOU.MassTheory.MappingTorusLetterPowers
 import QOU.MassTheory.MarkovTraceClosedForm
 import QOU.MassTheory.HadronTetrahedronVacuum
 import QOU.MassTheory.HookMinimumExact
+import QOU.MassTheory.HookMinimumCount
+import QOU.MassTheory.InvolutionStatisticDegree
 import QOU.MassTheory.PreBlochPlace
 import QOU.MassTheory.PreBlochPrincipalPlace
 import QOU.MassTheory.PreBlochSymmetry
