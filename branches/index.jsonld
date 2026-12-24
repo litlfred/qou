@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-c5oh9t/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-c5oh9t/_build-record.json"
-      },
-      "slug": "claude-project-thread-c5oh9t",
-      "branch": "claude/project-thread-c5oh9t",
-      "commit": "b8a8151af078f3e40b9f927df0a466d2ee69711c",
-      "builtAt": "2026-12-24T10:18:54Z",
-      "pr": 18822,
-      "title": "State the generic loop value as a named hypothesis and prove when the crossing is quadratic"
-    },
-    {
       "@id": "./claude-one-loop-torsion-proposition/",
       "@type": [
         "prov:Entity",
