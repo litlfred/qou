@@ -4,6 +4,7 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Complex.CauchyIntegral
+import QOU.MathlibExt.ExtendByZero
 import QOU.Transcendental.MathlibExt.Dolbeault.DzbarDzOfRealIm
 
 /-!
@@ -120,16 +121,6 @@ theorem transition_contDiffAt {e e' : OpenPartialHomeomorph X ℂ}
     filter_upwards [transition_eventually hw hx] with v hv
     exact transition h h' hv.1 hv.2
   exact (h1.contDiffAt (n := 2)).restrict_scalars ℝ
-
-/-- `φ ∘ e`, extended by `0`. -/
-noncomputable def ext (e : OpenPartialHomeomorph X ℂ) (φ : ℂ → ℂ) : X → ℂ :=
-  e.source.indicator fun x => φ (e x)
-
-theorem ext_of_mem {e : OpenPartialHomeomorph X ℂ} {φ : ℂ → ℂ} {x : X} (hx : x ∈ e.source) :
-    ext e φ x = φ (e x) := indicator_of_mem hx _
-
-theorem ext_of_notMem {e : OpenPartialHomeomorph X ℂ} {φ : ℂ → ℂ} {x : X} (hx : x ∉ e.source) :
-    ext e φ x = 0 := indicator_of_notMem hx _
 
 /-- Outside the source, `ext` vanishes on a neighbourhood. -/
 theorem ext_eventually [T2Space X] {e : OpenPartialHomeomorph X ℂ} (hb : closedBall 0 4 ⊆ e.target)

@@ -124,7 +124,7 @@ variable {χ : ℂ → ℂ} (hχ : ContDiff ℝ 2 χ) (h1 : ∀ w, ‖w‖ ≤ 2
 include hχ h1 h0
 
 theorem θ_contDiffAt (i l : ι) {w : ℂ} (hw : w ∈ (C.e i).target) :
-    ContDiffAt ℝ 1 (C.θ χ i l) w :=
+    ContDiffAt ℝ 1 (dzbar fun w => ext (C.e l) χ ((C.e i).symm w)) w :=
   dzbar_contDiffAt (ext_contDiffAt (C.md i) (C.md l) (C.ball l) hχ (by norm_num) h0 hw)
 
 theorem θ_eventually_zero (i l : ι) {w : ℂ} (hw : w ∈ (C.e i).target)

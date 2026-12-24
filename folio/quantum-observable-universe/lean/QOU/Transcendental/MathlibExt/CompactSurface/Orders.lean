@@ -160,7 +160,7 @@ theorem eventually_coordinate {e : OpenPartialHomeomorph X ℂ} {x : X} (hx : x 
     mem_nhdsWithin_of_mem_nhds (e.open_source.mem_nhds hx)] with y hy hys
   rwa [e.left_inv hys] at hy
 
-theorem neBot_punctured (x : X) : (𝓝[≠] x).NeBot :=
+theorem neBot_punctured (x : X) : Filter.NeBot (𝓝[≠] x) :=
   (tendsto_coordinate_symm (mem_chart_source ℂ x)).neBot
 
 end CompactSurface

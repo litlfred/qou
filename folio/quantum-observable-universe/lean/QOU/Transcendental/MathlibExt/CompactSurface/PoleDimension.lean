@@ -39,15 +39,17 @@ theorem isBigO_coordinate {f : X.X → ℂ} :
     filter_upwards [mem_nhdsWithin_of_mem_nhds ((chartAt ℂ P).open_source.mem_nhds hP)] with x hx
     simp only [Function.comp_apply, inChart, (chartAt ℂ P).left_inv hx]
 
-theorem order_pow_mul {g : ℂ → ℂ} {z : ℂ} (hm : MeromorphicAt g z) :
-    0 ≤ meromorphicOrderAt (fun w => (w - z) ^ n * g w) z ↔
+/-- The product of a meromorphic function with `(w - z) ^ n` has a limit at `z` exactly when the order
+is at least `-n`. -/
+theorem tendsto_pow_mul_iff {g : ℂ → ℂ} {z : ℂ} (hm : MeromorphicAt g z) :
+    (∃ c, Tendsto (fun w => (w - z) ^ n * g w) (𝓝[≠] z) (𝓝 c)) ↔
       ((-(n : ℤ) : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt g z := by
   have h1 : AnalyticAt ℂ (fun w : ℂ => (w - z) ^ n) z := (analyticAt_id.sub analyticAt_const).pow n
   have h2 : meromorphicOrderAt (fun w : ℂ => (w - z) ^ n) z = ((n : ℤ) : WithTop ℤ) :=
     (meromorphicOrderAt_eq_int_iff h1.meromorphicAt).2 ⟨fun _ => 1, analyticAt_const, one_ne_zero,
       Eventually.of_forall fun w => by rw [zpow_natCast, smul_eq_mul, mul_one]⟩
   have h3 := meromorphicOrderAt_mul h1.meromorphicAt hm
-  change 0 ≤ meromorphicOrderAt ((fun w : ℂ => (w - z) ^ n) * g) z ↔ _
+  refine (tendsto_nhds_iff_meromorphicOrderAt_nonneg (h1.meromorphicAt.mul hm)).trans ?_
   rw [h3, h2]
   induction meromorphicOrderAt g z using WithTop.recTopCoe with
   | top => simp
@@ -86,15 +88,7 @@ theorem order_of_isBigO {g : ℂ → ℂ} {z : ℂ} (hd : ∀ᶠ w in 𝓝[≠] 
     have h2 : w - z ≠ 0 := sub_ne_zero.2 hw
     change (w - z) ^ (-(n : ℤ)) * ((w - z) ^ n * g w) = g w
     rw [zpow_neg, zpow_natCast, inv_mul_cancel_left₀ (pow_ne_zero _ h2)]
-  exact ⟨hgm, (order_pow_mul hgm).1 ((tendsto_nhds_iff_meromorphicOrderAt_nonneg hGm).1 ⟨c, ht⟩)⟩
-
-theorem isBigO_of_order {g : ℂ → ℂ} {z : ℂ} (hm : MeromorphicAt g z)
-    (h : ((-(n : ℤ) : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt g z) :
-    (fun w => (w - z) ^ n * g w) =O[𝓝[≠] z] fun _ => (1 : ℂ) := by
-  have h1 : MeromorphicAt (fun w => (w - z) ^ n * g w) z :=
-    (((MeromorphicAt.id _).sub (MeromorphicAt.const _ _)).pow n).mul hm
-  obtain ⟨c, hc⟩ := (tendsto_nhds_iff_meromorphicOrderAt_nonneg h1).2 ((order_pow_mul hm).2 h)
-  exact hc.isBigO_one ℂ
+  exact ⟨hgm, (tendsto_pow_mul_iff hgm).1 ⟨c, ht⟩⟩
 
 /-- Functions with one pole are meromorphic. -/
 theorem polesAt_mem {f : X.X → ℂ} (hf : f ∈ polesAt X P n) : f ∈ merFun X.X ∧
@@ -167,8 +161,8 @@ theorem poleMap_surjective : Function.Surjective (poleMap P n) := by
           rw [h3]; exact le_top
         · rw [show ordAt (chartAt ℂ P) (regular F) P = _ from ordAt_eq_of_mk (mk_regular F) h0 P]
           exact_mod_cast hF.2.resolve_left h0
-      refine (isBigO_coordinate.2 (isBigO_of_order (g := inChart (regular F) P) hm h1)).congr'
-        ?_ (Eventually.of_forall fun _ => rfl)
+      obtain ⟨c, hc⟩ := (tendsto_pow_mul_iff (g := inChart (regular F) P) hm).2 h1
+      refine (isBigO_coordinate.2 (hc.isBigO_one ℂ)).congr' ?_ (Eventually.of_forall fun _ => rfl)
       filter_upwards [hn P] with y hy
       rw [hy]
   refine ⟨⟨f, hf⟩, Subtype.ext ?_⟩

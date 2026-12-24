@@ -79,7 +79,7 @@ theorem coordinate_analytic (x₀ : X.X) (i : Fin (n + 1)) :
 
 /-- The ratio of two coordinates near `x₀`. -/
 theorem ratio_eq (x₀ : X.X) (i l : Fin (n + 1)) :
-    ∀ᶠ y in 𝓝 x₀, F y y i / F y y l = F x₀ y i / F x₀ y l := by
+    ∀ᶠ y in nhds x₀, F y y i / F y y l = F x₀ y i / F x₀ y l := by
   filter_upwards [h1 x₀] with y hy
   obtain ⟨-, c, hc, hy⟩ := hy
   rw [hy, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, mul_div_mul_left _ _ hc]
@@ -95,7 +95,7 @@ theorem ratio_mem (i l : Fin (n + 1)) : (fun y => F y y i / F y y l) ∈ merFun 
 noncomputable def ratio (i l : Fin (n + 1)) : Mero X.X := mk ⟨_, ratio_mem h1 i l⟩
 
 theorem coordinate_ne_zero {x : X.X} {l : Fin (n + 1)} (hl : F x x l ≠ 0) :
-    ∀ᶠ y in 𝓝 x, F y y l ≠ 0 := by
+    ∀ᶠ y in nhds x, F y y l ≠ 0 := by
   have hc : ContinuousAt (fun y => F x y l) x :=
     (coordinate_mdifferentiable h1 x l).self_of_nhds.continuousAt
   filter_upwards [hc.eventually_ne hl, h1 x] with y hy hy' h0

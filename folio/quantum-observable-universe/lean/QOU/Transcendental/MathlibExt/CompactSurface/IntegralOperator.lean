@@ -52,7 +52,7 @@ end algebra
 variable {K : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K] [MeasurableSpace K]
   [BorelSpace K] (μ : Measure K) [IsFiniteMeasure μ]
 
-theorem integrable_mul (f g : C(K, ℂ)) : Integrable (fun y => f y * g y) μ :=
+theorem integrable_mul (f g : C(K, ℂ)) : MeasureTheory.Integrable (fun y => f y * g y) μ :=
   (f * g).continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 /-- Integration against `f`. -/

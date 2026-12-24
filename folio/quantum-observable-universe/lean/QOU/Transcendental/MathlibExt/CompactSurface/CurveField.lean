@@ -31,10 +31,6 @@ variable {F : X.X → X.X → Fin (n + 1) → ℂ}
   (h3 : ∀ x y, (∃ c : ℂ, F x x = c • F y y) → x = y)
 
 include h2 in
-theorem exists_coordinate_ne_zero (x : X.X) : ∃ l, F x x l ≠ 0 :=
-  Function.ne_iff.1 ((h2 x).ne_zero 0)
-
-include h2 in
 /-- **A ratio with a simple zero.** -/
 theorem exists_simple_ratio {x : X.X} {l : Fin (n + 1)} (hl : F x x l ≠ 0) :
     ∃ i, ratio h1 i l - algebraMap ℂ _ (F x x i / F x x l) ≠ 0 ∧
@@ -107,8 +103,8 @@ theorem adjoin_ratio {x₀ : X.X} {m : Fin (n + 1)} (hm : F x₀ x₀ m ≠ 0) :
   refine eq_top_of_separates K (fun ν hν ν' hν' h => ?_) fun ν hν => ?_
   · obtain ⟨x, rfl⟩ := mem_curvePoints_iff_ord.1 hν
     obtain ⟨y, rfl⟩ := mem_curvePoints_iff_ord.1 hν'
-    obtain ⟨l, hl⟩ := exists_coordinate_ne_zero h2 x
-    obtain ⟨l', hl'⟩ := exists_coordinate_ne_zero h2 y
+    obtain ⟨l, hl⟩ : ∃ l, F x x l ≠ 0 := Function.ne_iff.1 ((h2 x).ne_zero 0)
+    obtain ⟨l', hl'⟩ : ∃ l, F y y l ≠ 0 := Function.ne_iff.1 ((h2 y).ne_zero 0)
     have h4 : ∀ i, Val y (ratio h1 i l) (F x x i / F x x l) := fun i => by
       have h5 := val_ratio h1 hl i
       have h6 : ratio h1 i l - algebraMap ℂ _ (F x x i / F x x l) ∈ K :=
@@ -124,7 +120,7 @@ theorem adjoin_ratio {x₀ : X.X} {m : Fin (n + 1)} (hm : F x₀ x₀ m ≠ 0) :
     rw [h6, Pi.smul_apply, smul_eq_mul]
     field_simp
   · obtain ⟨x, rfl⟩ := mem_curvePoints_iff_ord.1 hν
-    obtain ⟨l, hl⟩ := exists_coordinate_ne_zero h2 x
+    obtain ⟨l, hl⟩ : ∃ l, F x x l ≠ 0 := Function.ne_iff.1 ((h2 x).ne_zero 0)
     obtain ⟨i, h4, h5⟩ := exists_simple_ratio h1 h2 hl
     exact ⟨_, sub_mem (hmem hl i) (K.algebraMap_mem _), h4, h5⟩
 
@@ -142,7 +138,7 @@ theorem exists_coordinates {I : Set (MvPolynomial (Fin (n + 1)) ℂ)} (h : IsCur
       ∀ p ∈ I, MvPolynomial.aeval z p = 0 := by
   obtain ⟨F, h1, h2, h3, h4⟩ := h
   obtain ⟨x⟩ := (inferInstance : Nonempty X.X)
-  obtain ⟨m, hm⟩ := exists_coordinate_ne_zero h2 x
+  obtain ⟨m, hm⟩ : ∃ l, F x x l ≠ 0 := Function.ne_iff.1 ((h2 x).ne_zero 0)
   refine ⟨fun i => ratio h1 i m, ⟨m, ratio_self h1 hm⟩, adjoin_ratio h1 h2 h3 hm, ?_,
     fun p hp => ?_⟩
   · obtain ⟨i, h5, h6⟩ := exists_simple_ratio h1 h2 hm

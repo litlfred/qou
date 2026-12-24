@@ -146,7 +146,7 @@ theorem integral_dzbar_mul_inv {G : ℂ → ℂ} (hG : ContDiff ℝ 1 G) (hc : H
     integral_add hAi (hBi.const_mul I), integral_const_mul, IA, IB]
   ring
 
-theorem locallyIntegrable_inv : LocallyIntegrable (fun w : ℂ => w⁻¹) := by
+theorem locallyIntegrable_inv : MeasureTheory.LocallyIntegrable (fun w : ℂ => w⁻¹) := by
   rw [locallyIntegrable_iff]
   intro K hK
   obtain ⟨R, hR⟩ := hK.isBounded.subset_closedBall 0
