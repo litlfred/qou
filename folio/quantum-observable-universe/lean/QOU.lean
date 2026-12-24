@@ -3498,6 +3498,7 @@ import QOU.MathlibExt.Hyperelliptic.BolzaEquation
 import QOU.MathlibExt.Hyperelliptic.CanonicalPencil
 import QOU.MathlibExt.Hyperelliptic.Rebase
 import QOU.MathlibExt.Hyperelliptic.GenusTwo
+import QOU.MathlibExt.Hyperelliptic.Classification
 import QOU.Transcendental.CurveZeta.EulerProduct
 import QOU.Transcendental.CurveZeta.EulerProductCurve
 import QOU.Transcendental.WeilRH.PowerSumsRe

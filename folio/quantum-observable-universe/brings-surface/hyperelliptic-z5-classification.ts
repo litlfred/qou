@@ -2,23 +2,18 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:hyperelliptic-z5-classification",
-  lean: { ref: "qou:BraidKnotOctonion.HyperellipticZ5.hyperelliptic_z5_classification", validation: "leanok" },
+  lean: { ref: "qou:RiemannRoch.Hyperelliptic.hyperelliptic_z5_curves", validation: "leanok" },
   title: "Minimal-genus hyperelliptic curves with faithful $\\mathbb{Z}_5$-symmetry",
   tags: ["riemann-hurwitz", "hyperelliptic", "z5", "classification", "minimal-genus"],
   uses: [
     "def:hyperelliptic-quintic",
   ],
   cites: ["bolza1887"],
-  provedIn: {
-    cite: "bolza1887",
-    locator:
-      "§6, pp. 66–69 (classification of genus-2 hyperelliptic Riemann surfaces admitting an order-5 automorphism commuting with the hyperelliptic involution: unique isomorphism class y^2 = x^5 - 1, minimal genus g = 2 since hyperellipticity requires g ≥ 2)",
-  },
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-22",
-      body: "Lean (bean 9dai): `hyperelliptic_z5_classification` proves, over any algebraically closed field where $2$ and $5$ are nonzero, that the least genus is $2$, that $y^2 = x^5 - 1$ has genus $2$ and a faithful $\\mathbb{Z}_5$-symmetry, and that every genus-2 curve $y^2 = F(x, z)$ with such a symmetry is isomorphic to it. That a hyperelliptic Riemann surface has such an equation, and its automorphisms commuting with $\\iota$ such a form, is cited.",
+      date: "2026-12-24",
+      body: "Lean, nothing cited (issue #18698, bean qou-9dai): `RiemannRoch.Hyperelliptic.hyperelliptic_z5_curves` (QOU/MathlibExt/Hyperelliptic/Classification.lean) bundles, over any algebraically closed field with $2, 5 \\neq 0$: the least genus and the model $y^2 = x^5z - z^6$ (`BraidKnotOctonion.HyperellipticZ5.hyperelliptic_z5_classification`); every function field of degree 2 over $k(x)$ with an automorphism of order 5 preserving $k(x)$ is $y^2 = G(x, 1)$ with $G$ a curve of its genus with a faithful $\\mathbb{Z}_5$-symmetry (`exists_z5`, from `exists_hyperelliptic_eq`, `genus_hyperelliptic`, `exists_mobius`, `exists_curveIso`); and every function field of genus 2 with an automorphism of order 5 is $k(x', y')$, $y'^2 = x'^5 - 1$ (`bolza_of_genus_two`). Axioms propext, Classical.choice, Quot.sound.",
     },
     {
       kind: "note",
