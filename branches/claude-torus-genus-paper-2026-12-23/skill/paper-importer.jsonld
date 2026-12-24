@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/paper-importer.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/torus-genus-paper-2026-12-23",
+    "sha": "fb7d4e4a3b1b5416093b16c6ba84dac35fa577d9",
+    "pr": "claude/torus-genus-paper-2026-12-23",
+    "run": "51477461834"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/paper-importer",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "paper-importer",
+      "title": "Paper Importer (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `paper-importer` skill: import a paper from PDF, LaTeX or arXiv as content blocks. Holds only qou's triage step, its rule on third-party PDFs, its folders and what one full import into Lean taught.",
+      "instructionsPath": "skills/local/paper-importer.md",
+      "instructionLines": 144,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
