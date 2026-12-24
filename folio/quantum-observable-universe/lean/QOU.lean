@@ -3487,6 +3487,17 @@ import QOU.MathlibExt.RiemannHurwitz.PointDivisors
 import QOU.MathlibExt.RiemannHurwitz.BringRulings
 import QOU.MathlibExt.RiemannHurwitz.BringTheta
 import QOU.MathlibExt.RiemannHurwitz.GenusFourMaximal
+import QOU.MathlibExt.BringGenus.CurveOfModel
+import QOU.MathlibExt.RiemannHurwitz.SymmetricFourAction
+import QOU.MathlibExt.RiemannHurwitz.QuarticFamily
+import QOU.MathlibExt.RiemannHurwitz.QuarticDifferentials
+import QOU.MathlibExt.RiemannHurwitz.QuarticCurves
+import QOU.MathlibExt.RiemannHurwitz.KleinQuartic
+import QOU.MathlibExt.RiemannHurwitz.QuarticCanonical
+import QOU.MathlibExt.RiemannHurwitz.QuarticFlexes
+import QOU.MathlibExt.RiemannHurwitz.QuarticSymmetricPoints
+import QOU.MathlibExt.RiemannHurwitz.QuarticOrbit
+import QOU.MathlibExt.RiemannHurwitz.TransitiveQuartics
 import QOU.MathlibExt.Hyperelliptic.Mobius
 import QOU.MathlibExt.Hyperelliptic.Equation
 import QOU.MathlibExt.Hyperelliptic.Genus
