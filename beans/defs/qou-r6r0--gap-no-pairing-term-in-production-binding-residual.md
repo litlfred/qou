@@ -66,3 +66,5 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24, later: with triangles, tetrahedra and octahedra averaged over the surroundings the neighbour attraction is 5.23 MeV and the gap bound 0.306 and 0.281 MeV, 40 to 43 percent of production, with the site-sharing cost left out. First order in that cost is repulsive by about 13 MeV. Next: treat attraction and exclusion together.
 
 2026-12-24, last: with sharing forbidden for the pair itself, the cell attraction gives a gap only in T2g (0.27 MeV, uniform matter); the direction-independent pair gets none (computations/probes/model_pairing_force/exclusion.py). Both this bean and qou-o16c now wait on whether nucleons can move: more sites than nucleons, or a smaller sharing cost.
+
+2026-12-24, finer spacing: at r0 = 1.172 fm motion costs 16.0 to 20.4 MeV per nucleon against 15.4 from all bonds, at every spacing tried; coefficient 7.4 MeV and no gap at the mode spacing 1.414 fm (docs/audits/2026-12-24-finer-spacing.md). Open choice: bond energies are net (motion included), or an attraction of 16 MeV or more per nucleon is missing.

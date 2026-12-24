@@ -53,3 +53,5 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24, later: the canted isospin state (lowest state with one isospin direction per site; Lean `CantedIsospinTetrahedron`) replaces the placement average. Bond coefficient 6.4 to 7.8 MeV; with a_kin D^2/A alone 0.60 / 22.2 / 18.4 percent. Assumes the product-state rule. Left: beta energies about 1 MeV too large, near constant in A. A Weyl surface factor on a_kin was tested and its sign is not fixed by the model.
 
 2026-12-24, correction: the canted bonds and a_kin D^2/A exclude each other (Lean `CantedHopOverlap.motion_never_raises`), so 0.60 percent is not evidence for the sum. Consistent states give a bulk coefficient of 8 to 11 MeV, against 23 for the sum. Next: a pair that attracts and cannot share a site.
+
+2026-12-24, finer spacing: at r0 = 1.172 fm motion costs 16.0 to 20.4 MeV per nucleon against 15.4 from all bonds, at every spacing tried; coefficient 7.4 MeV and no gap at the mode spacing 1.414 fm (docs/audits/2026-12-24-finer-spacing.md). Open choice: bond energies are net (motion included), or an attraction of 16 MeV or more per nucleon is missing.
