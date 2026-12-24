@@ -1,5 +1,16 @@
 # Which cell could supply the missing volume energy
 
+> **Correction, 2026-12-24 02:25Z.** The bulk deficit of 0.32 to 0.36 MeV per nucleon used below came mostly from the
+> choice of shape, not from a missing term. It used the surface energy of a ball cut from the lattice (20.476 MeV with a
+> curvature term). The binding belongs to the shape of lowest energy, whose surface energy is 18.360 MeV
+> (`computations/probes/bulk_coefficients_derived/wulff.py`). With it and the Coulomb energy at 1.172 fm the bulk
+> residual is still constant per nucleon, but only 0.09 to 0.13 MeV, and the edge term of that shape is not yet
+> derived, so it can still move. The two sides of the comparison below are therefore no longer similar: a one-site
+> weight would be 0.09 to 0.13 MeV in the bulk against 0.41 MeV in the alpha particle (a ratio of about 3.7), and the
+> edge, triangle and tetrahedron ratios grow to about 7.5. **No single cell supplies both deficits.** The probe's
+> counting and its three predictions are unchanged; its conclusion about a one-site term does not survive. The audit
+> of the alpha particle's two rules (last section) does not depend on the bulk figure, except its last paragraph.
+
 **Date:** 2026-12-24. **Scope:** exploration. Nothing is wired and no predicted value changes.
 Probe: `computations/probes/missing_volume_cell/` (preregistered before its first run; 3 of 3 predictions held).
 
@@ -66,4 +77,5 @@ term, the bonds would need share 1.130: no value of the general rule reaches it.
 **What this means for the missing 0.34 MeV.** The rule that makes the alpha particle come close, share 1 at three
 neighbours, is the same kind of rule as the bulk share 1/[2] and cap 1/4 that the counting above points at. If one
 rule fixed the share from the number of neighbours, it would have to give 1 at three neighbours and about
-1.05 / [2] in the bulk (the bulk bonds give 6.32 MeV per nucleon, and 0.34 MeV is 5.4 % of that). Nothing here derives such a rule; it is the next thing to look for.
+1.05 / [2] in the bulk (the bulk bonds give 6.32 MeV per nucleon, and 0.34 MeV is 5.4 % of that; with the corrected
+bulk residual of 0.09 to 0.13 MeV, about 1.014 to 1.021 / [2]). Nothing here derives such a rule; it is the next thing to look for.
