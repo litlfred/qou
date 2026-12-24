@@ -32,10 +32,11 @@ on it, so the hypotheses above are met for every `n`.
 
 Parallel transport and the monodromy representation of the braid group, numerical and over formal
 power series in `h`, are in `QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.RepZero` and
-`FormalHalfTurn`. Not proved: Toledano Laredo's theorem comparing that representation with
-the quantum Weyl group. Bean `qou-t3cm`.
+`FormalHalfTurn`. Toledano Laredo's theorem, which compares that representation with the quantum
+Weyl group action, is `KZHolonomy.toledano_laredo_orbit`.
 
 -- Ref: [kohno1987] Kohno, "Monodromy representations of braid groups and Yang–Baxter equations"
+-- Ref: [toledano-laredo2000] Toledano Laredo, arXiv math/0009181, Theorem 2.2.
 -/
 
 namespace QOU.BraidsAndKnots.CasimirFlatness
@@ -153,7 +154,9 @@ variable {ι R S E : Type*} [DecidableEq ι] [Fintype ι] [CommRing R] [CommRing
 def nabla (σ : S →+* E) (d : ι → E) (u : ι → ι → S) (x : ι → ι → E) (h : E) (i : ι) : E :=
   d i - h * ∑ j ∈ univ.erase i, σ (u i j) * casimirK x i j
 
-/-- **The Casimir connection is flat**, for every number of strands: `[∇_i, ∇_j] = 0`. -/
+/-- **The Casimir connection is flat**, for every number of strands: `[∇_i, ∇_j] = 0`.
+
+Cited result: arxiv-math-0009181v3#theorem:2.2 (part; missing: the simple Lie algebras other than `𝔰𝔩_n`) -/
 theorem nabla_commute {σ : S →+* E} {d : ι → E} {D : ι → Derivation R S S} {z : ι → S}
     {u : ι → ι → S} {x : ι → ι → E} {h : E}
     (hx : GLRelations x) (hu : ∀ i j, i ≠ j → u i j * (z i - z j) = 1)
