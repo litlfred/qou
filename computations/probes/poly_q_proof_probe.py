@@ -154,7 +154,7 @@ def derive_h3_plancherel_weights_at_q(q_val):
     # Solve the linear system y · M = b where M[i, j] = chi^{λ_j}(w_i)
     # and b = (1, z, z^2). Three equations, three unknowns.
     # Per gemini-code-assist PR #534 medium-priority review: use
-    # mpmath.lu_solve to honour the mp.dps = 50 precision floor
+    # mpmath.lu_solve to honour the 50+ digit precision floor
     # set at module level, rather than np.linalg.solve which
     # bottlenecks at float64 (~15 digits).
     M_mat = mp.matrix([
@@ -214,7 +214,7 @@ def main() -> int:
             rel_diff = (abs(tr_num - tr_pr546) / abs(tr_pr546)
                         if tr_pr546 != 0 else mp.mpf(0))
             max_rel_diff = max(max_rel_diff, rel_diff)
-            print(f"  {q_val:<14.6f} {tr_num:>20.10f} {tr_pr546:>22.10f} {rel_diff:>14.2e}")
+            print(f"  {mp.nstr(q_val, 8):<14} {mp.nstr(tr_num, 14):>20} {mp.nstr(tr_pr546, 14):>22} {mp.nstr(rel_diff, 4):>14}")
             # `fmt` at the recording boundary; every value here is mpf above.
             verification_data.append({
                 "q": fmt(q_val),
@@ -223,9 +223,9 @@ def main() -> int:
                 "rel_diff": fmt(rel_diff),
             })
         except Exception as exc:
-            print(f"  {q_val:<14.6f} ERROR: {type(exc).__name__}: {exc}")
+            print(f"  {mp.nstr(q_val, 8):<14} ERROR: {type(exc).__name__}: {exc}")
 
-    print(f"\n  Max relative diff across q test values: {max_rel_diff:.2e}")
+    print(f"\n  Max relative diff across q test values: {mp.nstr(max_rel_diff, 4)}")
     if max_rel_diff < 1e-6:
         print(f"  ✅ PR #546's polynomial closed form NUMERICALLY VERIFIED to ~1e-6.")
     elif max_rel_diff < 1e-2:
@@ -281,7 +281,7 @@ def main() -> int:
     # ─── (5) Summary ────────────────────────────────────────────
     print(f"\n  Summary:")
     if max_rel_diff < 1e-6:
-        print(f"    ✓ Polynomial NUMERICALLY VERIFIED ({max_rel_diff:.1e})")
+        print(f"    ✓ Polynomial NUMERICALLY VERIFIED ({mp.nstr(max_rel_diff, 3)})")
     if anti_self_reciprocal:
         print(f"    ✓ Anti-self-reciprocal q^20·p(1/q) = -p(q) — categorical Frobenius/antipode symmetry")
     print(f"    ✓ Pole order 10 + leading coefficient -1/12 — both exact")
