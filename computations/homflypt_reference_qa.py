@@ -80,7 +80,7 @@ try:
     from q_parameter import Q_50_DIGIT_STR as _Q0_STR  # noqa: E402
 except Exception:  # pragma: no cover
     try:
-        from q_parameter import Q as _Q0  # noqa: E402
+        from q_parameter import Q_MP as _Q0  # noqa: E402
         _Q0_STR = str(_Q0)
     except Exception:
         _Q0_STR = "1.1097"
@@ -140,11 +140,13 @@ _CASES = [
     ("cinquefoil 5₁ (σ₁⁵)",        5),
 ]
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-mp.mp.dps = 50
+set_compute_dps(50)
 
 TOL = mp.mpf("1e-6")
 
@@ -155,7 +157,7 @@ def main() -> int:
                     help="exit 1 if any case mismatches the reference")
     ap.add_argument("--dps", type=int, default=40)
     args = ap.parse_args()
-    mp.mp.dps = args.dps
+    set_compute_dps(args.dps)
 
     q0 = mp.mpf(_Q0_STR)
     # SU(2) point, CORRECTED exponent v = q^{N/2} = q (N=2). The old engine

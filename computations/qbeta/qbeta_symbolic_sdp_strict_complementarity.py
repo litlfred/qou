@@ -86,13 +86,15 @@ import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 import sympy as sp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lp_dual_solver import provenance, solve_operator_selection_lp  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
 # 50-dps compute floor per _precision.py discipline.
-mp.mp.dps = 60
+WORK_DPS = 60
+set_compute_dps(WORK_DPS)
 
 
 # --------------------------------------------------------------------------
@@ -363,7 +365,7 @@ def main() -> int:
     # ---- 4. Scale-invariance of the selector direction ------------------
     # "S cancels from the directions" ⇔ x*(n)/n is independent of n.
     print("[4] Scale-invariance test (does S cancel from the DIRECTION?):")
-    n_a, n_b = 0.1868936918861772, 1.0  # one CODATA-shaped, one q-rational
+    n_a, n_b = "0.1868936918861772", "1.0"  # one CODATA-shaped, one q-rational
     # Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
     # whether the Rust binary happens to be built, so the same script
     # yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
@@ -383,14 +385,14 @@ def main() -> int:
                (getattr(res_a, "x_star_str", None) or res_a.x_star)]
         _xb = [mp.mpf(str(v)) for v in
                (getattr(res_b, "x_star_str", None) or res_b.x_star)]
-        _na, _nb = mp.mpf(str(n_a)), mp.mpf(str(n_b))
+        _na, _nb = mp.mpf(n_a), mp.mpf(n_b)
         dir_a = [v / _na for v in _xa]
         dir_b = [v / _nb for v in _xb]
         dir_diff = max(mp.fabs(a - b) for a, b in zip(dir_a, dir_b))
         same_active = res_a.active_set == res_b.active_set
         scale_invariant = dir_diff < 1e-7 and same_active
-        print(f"    active_set(n_a={n_a:.4f}) = {res_a.active_set}")
-        print(f"    active_set(n_b={n_b:.4f}) = {res_b.active_set}")
+        print(f"    active_set(n_a={float(_na):.4f}) = {res_a.active_set}")
+        print(f"    active_set(n_b={float(_nb):.4f}) = {res_b.active_set}")
         print(f"    max|x*(n_a)/n_a − x*(n_b)/n_b| = {float(dir_diff):.2e}")
         print(f"    DIRECTION is scale-invariant (S-independent): "
               f"{'YES' if scale_invariant else 'NO'}")

@@ -28,7 +28,7 @@ Before you write a preregistration, fix candidate principles, write a probe, or 
 scaffold for a new research route, do a literature pass and record it:
 
 1. **Held library first, re-read for THIS question** (owner, 2026-12-04): run
-   `scripts/library-question-scan.py "<the question's key terms>"`. It ranks every held
+   `bun run folio-assistant-core/scripts/library-question-scan.ts "<the question's key terms>"`. It ranks every held
    document (titles, `library/INDEX.md` briefs, manifest narratives, candidate statements,
    reference notes) against the new question, whatever the document was first ingested for.
    Open the top hits, and record one verdict per hit (on point / background / not relevant)

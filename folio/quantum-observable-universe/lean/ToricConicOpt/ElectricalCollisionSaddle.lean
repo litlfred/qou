@@ -82,48 +82,32 @@ theorem kennelly_star_degree_ring {R : Type*} [CommRing R] (x y z : R) :
   ring
 
 /-- **Kennelly Star–Triangle R3 Exactness (`kennelly_star_triangle_r3_exact`):**
-Over any field `K`, given nonzero triangle conductances `(x, y, z)` with nonzero
-`s = x * y + y * z + z * x`, eliminating the interior star centre with legs
+Over any commutative ring `K`, given unit triangle conductances `(x, y, z)` with
+`s = x * y + y * z + z * x` a unit, eliminating the interior star centre with legs
 `g_a = s / y`, `g_b = s / z`, `g_c = s / x` recovers all three triangle conductances
 `(x, y, z)` simultaneously and agrees with `MathlibExt.Electrical.Cited.kennellyYDelta`. -/
-theorem kennelly_star_triangle_r3_exact {K : Type*} [Field K] {x y z : K}
-    (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0)
-    (hs : x * y + y * z + z * x ≠ 0) :
+theorem kennelly_star_triangle_r3_exact {K : Type*} [CommRing K] {x y z : K}
+    (hx : IsUnit x) (hy : IsUnit y) (hz : IsUnit z)
+    (hs : IsUnit (x * y + y * z + z * x)) :
     let s := x * y + y * z + z * x
-    let ga := s / y
-    let gb := s / z
-    let gc := s / x
+    let ga := s * Ring.inverse y
+    let gb := s * Ring.inverse z
+    let gc := s * Ring.inverse x
     let d := ga + gb + gc
-    ga * gb / d = x ∧ gb * gc / d = y ∧ gc * ga / d = z ∧
+    ga * gb * Ring.inverse d = x ∧ gb * gc * Ring.inverse d = y ∧ gc * ga * Ring.inverse d = z ∧
       MathlibExt.Electrical.Cited.kennellyYDelta gc ga gb = (x, y, z) := by
   intro s ga gb gc d
-  have hs' : s ≠ 0 := hs
-  have hsum : d = s ^ 2 / (x * y * z) := by
-    dsimp only [d, ga, gb, gc, s]
-    field_simp
-    ring
-  have _hd_ne : d ≠ 0 := by
-    rw [hsum]
-    exact div_ne_zero (pow_ne_zero 2 hs') (mul_ne_zero (mul_ne_zero hx hy) hz)
-  have h1 : ga * gb / d = x := by
-    rw [hsum]
-    dsimp only [ga, gb]
-    field_simp
-  have h2 : gb * gc / d = y := by
-    rw [hsum]
-    dsimp only [gb, gc]
-    field_simp
-  have h3 : gc * ga / d = z := by
-    rw [hsum]
-    dsimp only [gc, ga]
-    field_simp
-  refine ⟨h1, h2, h3, ?_⟩
-  simp only [MathlibExt.Electrical.Cited.kennellyYDelta, Prod.mk.injEq]
-  have hd_perm : gc + ga + gb = d := by
-    dsimp only [d]
-    ring
-  rw [hd_perm, mul_comm gc gb]
-  exact ⟨h1, h2, h3⟩
+  have h := MathlibExt.Electrical.Cited.kennelly_YDelta_DeltaY x y z hx hy hz
+    (by rwa [show x * y + x * z + y * z = x * y + y * z + z * x by ring])
+  simp only [MathlibExt.Electrical.Cited.kennellyDeltaY,
+    show x * y + x * z + y * z = s by simp only [s]; ring] at h
+  have h' := h
+  simp only [MathlibExt.Electrical.Cited.kennellyYDelta, Prod.mk.injEq] at h'
+  obtain ⟨h1, h2, h3⟩ := h'
+  have hd : s * Ring.inverse x + s * Ring.inverse y + s * Ring.inverse z = d := by
+    simp only [d, ga, gb, gc]; ring
+  rw [hd] at h1 h2 h3
+  exact ⟨h1, by rw [← h2]; ring, h3, h⟩
 
 /-- **Network-level Kron exactness of a degree-3 star pocket (`kron_r3_star_to_triangle_exact`):**
 On a connected Liouville network `N` over an ordered field `K`, eliminating an interior degree-3

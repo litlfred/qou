@@ -3,12 +3,15 @@
   "id": "DR-2800",
   "status": "decided",
   "kind": "ruling",
-  "title": "The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_λ of the paper's statement (`prop:chirality-writhe-ribbon-derivation`) in place of…",
-  "decides": "The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_λ of the paper's statement (`prop:chirality-writhe-ribbon-derivation`) in place of…",
-  "statement": "The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_λ of the paper's statement (`prop:chirality-writhe-ribbon-derivation`) in place of dim_q(λ)²/[n]_q!, and its output is recomputed; the old output is history.",
+  "title": "Merge the Lean proofs and note on the weak coupling premises when checks pass; the scored g_A keeps the classical 5/3",
+  "decides": "Merge the Lean proofs and note on the weak coupling premises when checks pass; the scored g_A keeps the classical 5/3",
+  "statement": "Merge the Lean proofs and note on the weak coupling premises when checks pass; the scored g_A keeps the classical 5/3.",
   "topics": [
+    "lean",
+    "merge",
     "decision-cards",
-    "nuclear"
+    "paper",
+    "swarm"
   ],
   "participants": [
     {
@@ -18,23 +21,23 @@
       "role": "decider"
     },
     {
-      "id": "agent:close-mass-gaps-thread",
-      "name": "Close mass, binding and spectra gaps thread agent",
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
       "kind": "agent",
-      "role": "recommender"
+      "role": "triager"
     }
   ],
   "options": [
     {
-      "label": "Use the paper's weights",
+      "label": "Merge proofs, keep score",
       "chosen": true
     },
     {
-      "label": "Keep it and label it",
+      "label": "Merge and switch the score",
       "chosen": false
     },
     {
-      "label": "Retire the script",
+      "label": "Hold for now",
       "chosen": false
     }
   ],
@@ -42,19 +45,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1997",
-      "url": "https://github.com/litlfred/qou/blob/c1edfed09/docs/coordination/owner-rulings.md#L1997",
-      "quote": "Use the paper's weights"
+      "ref": "docs/coordination/owner-rulings.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/3d351fd48/docs/coordination/owner-rulings.md#L17",
+      "quote": "Merge proofs, keep score"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9N3LEZUbJ21buFMD7fLPGd"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9nzHMvg7e7kg3x1z25HMXb"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-gl58"
+      "ref": "qou-wk5c"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-24-weak-coupling-premises.md`; bean qou-wk5c"
     }
   ],
   "decidedAt": "2026-12-24",
@@ -65,17 +72,24 @@
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 17"
     }
   ],
-  "summary": "The chirality script `computations/chirality_avg_content_atomic.py` takes the weights y_λ of the paper's statement (`prop:chirality-writhe-ribbon-derivation`) in place of…",
+  "summary": "Merge the Lean proofs and note on the weak coupling premises when checks pass; the scored g_A keeps the classical 5/3",
   "createdAt": "2026-12-24",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1997",
+  "targetLabel": "docs/coordination/owner-rulings.md#L17",
   "tags": {
     "roles": [
       "adjudicator",
-      "reviewer"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,8 +103,8 @@
       },
       {
         "provider": "agent",
-        "id": "close-mass-gaps-thread",
-        "displayName": "Close mass, binding and spectra gaps thread agent"
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],

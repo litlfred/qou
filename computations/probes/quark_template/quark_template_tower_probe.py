@@ -31,7 +31,8 @@ for p in ("tools/pyhecke/python", "tools/qou-substrate/python", "computations", 
     sys.path.insert(0, str(ROOT / p))
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 q, t = sp.symbols("q t", positive=True)
 h = q - 1 / q
 ORDER = 6

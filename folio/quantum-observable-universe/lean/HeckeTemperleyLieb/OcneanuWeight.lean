@@ -20,8 +20,8 @@ condition, and that is proved only at `n = 3`.
 
 This file supplies the missing ingredient's *definition*: a single closed form
 `ocneanuWeight q z μ`, one formula for every Young diagram.  That it **reproduces
-`markovWeight0/1/2` exactly** at `n = 3` is proved in `OcneanuWeightMarkov3`, which is a separate
-file because those comparisons are `ℝ`-valued (§7c below) while everything here is generic.
+`markovWeight0/1/2` exactly** at `n = 3` is proved in `OcneanuWeightMarkov3`, in a separate
+file, over any commutative ring in which the hook denominators are units.
 
 ## The formula
 
@@ -66,9 +66,7 @@ then builds `HeckeWedderburnData` with these weights.
 `ocneanuWeight` is stated over a generic `[CommRing R]`, with the hook denominator inverted by
 `Ring.inverse` (owner card 2026-12-04, "Restate with unit hypotheses"; over a field it is the
 displayed quotient, `ocneanuWeight_eq_div`): it is a rational function of `q` and `z` with
-no ordering, no `Real.sqrt`, no archimedean content — this file mentions `ℝ` nowhere.  The
-specialisation to `ℝ` is confined to `OcneanuWeightMarkov3`, and is forced only because
-`markovWeight0/1/2` are `ℝ`-valued.
+no ordering, no `Real.sqrt`, no archimedean content — this file mentions `ℝ` nowhere.
 
 References: Jones (1987) `[jones1987]`, Wenzl (1988) `[wenzl1988]`, Ram (1997) `[ram1997]`.
 

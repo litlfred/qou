@@ -164,7 +164,10 @@ def main() -> int:
                      computed=float(B1), expected=8.0, tolerance=1e-9,
                      source="photon 1/(π b₁)=1/(8π), b₁=8 ⇒ shared-wall test is D∈{8,8π}: a single "
                             "falsifiable number for Front-2's D(ζ), no fit")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates W_lambda shared-wall acceptance gate at canonical proton anchor q_at()",
+    })
     print("\n  RESULT: gate armed — shared-wall TRUE iff Front-2's genus-4 D(ζ→q₀) ∈ {8, 8π}.")
     print("          Non-unitarity bridge confirmed from merged Z(q₀)<1. No D invented; no fit.")
     return 0

@@ -10,7 +10,7 @@ export default theorem({
         "noetherian connected filtration from a balanced dualizing complex of its Rees algebra. This theorem covers algebras that are " +
         "finitely generated as modules, over every commutative ring, with $\\tilde\\omega[1]$ in place of the balanced complex. Item 4 " +
         "is an equivalence, because the definition asks for finite injective dimension and nothing else in it depends on $R$. " +
-        "Items 2 and 3 of their theorem, on the Auslander and Cohen–Macaulay conditions, are not treated.",
+        "Their theorem itself is `thm:rees-dualizing-complex`.",
     },
     {
       kind: "note",

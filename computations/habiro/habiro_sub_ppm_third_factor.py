@@ -29,7 +29,7 @@ import mpmath as mp
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from canonical_trm_reference import tr_m_proton  # noqa: E402
 
@@ -58,6 +58,7 @@ def main():
     eps = hbar_q**2
     n = 9
     p_n = 30
+    ppm_scale = mp.mpf(10) ** 6
 
     vol = vol_4_1_at(mp.mp.dps)
 
@@ -90,11 +91,12 @@ def main():
     print(f"    S₂ = {mp.nstr(S2, 20)}")
     print(f"    S₂ − 1 = {mp.nstr(S2 - 1, 15)}")
     print(f"    c₃ = (S₂−1)/ℏ² = {mp.nstr(c3, 15)}")
-    print(f"    Residual = {float(S2 - 1)*1e6:.2f} ppm")
+    print(f"    Residual = {mp.nstr((S2 - 1) * ppm_scale, 6)} ppm")
     print()
 
     # Exhaustive scan of simple algebraic expressions
     candidates = []
+    val_bound = mp.mpf("0.01")
     for a in range(-10, 11):
         for b in range(-10, 11):
             for c_denom in [1, 2, 3, 4, 6, 8, 12, 24, 30, 60, 90, 120,
@@ -102,11 +104,11 @@ def main():
                 if c_denom == 0:
                     continue
                 val = mp.mpf(a * n + b) / c_denom
-                if abs(float(val)) > 0.01:
+                if abs(val) > val_bound:
                     continue
                 pred_try = pred_2 * (1 + val * eps)
                 resid = hab_sum / pred_try - 1
-                ppm = abs(float(resid) * 1e6)
+                ppm = abs(resid) * ppm_scale
                 if ppm < 5:
                     candidates.append((f"({a}n+{b})/{c_denom}", val, ppm, resid))
 
@@ -135,7 +137,7 @@ def main():
     for name, val in special_vals:
         pred_try = pred_2 * (1 + val * eps)
         resid = hab_sum / pred_try - 1
-        ppm = abs(float(resid) * 1e6)
+        ppm = abs(resid) * ppm_scale
         candidates.append((name, val, ppm, resid))
 
     # Sort by residual
@@ -144,8 +146,8 @@ def main():
     print(f"  {'Expression':<25s} {'Value':>14s} {'Residual':>12s}")
     print(f"  {'─'*25} {'─'*14} {'─'*12}")
     for name, val, ppm, resid in candidates[:20]:
-        sign = "+" if float(resid) > 0 else "−"
-        print(f"  {name:<25s} {mp.nstr(val, 8):>14s} {sign}{ppm:>9.4g} ppm")
+        sign = "+" if resid > 0 else "−"
+        print(f"  {name:<25s} {mp.nstr(val, 8):>14s} {sign}{mp.nstr(ppm, 4):>9s} ppm")
 
     print()
 
@@ -153,12 +155,12 @@ def main():
     # 1/1260 = 1/(C(9,4)·10). Both are FITS (not derived) — report both.
     struct_val = mp.mpf(1) / 1260
     struct_pred = pred_2 * (1 + struct_val * eps)
-    struct_ppm = abs(float(hab_sum / struct_pred - 1) * 1e6)
+    struct_ppm = abs(hab_sum / struct_pred - 1) * ppm_scale
 
     if candidates:
         best_name, best_val, best_ppm, best_resid = candidates[0]
-        print(f"  Tightest fit:        {best_name} = {mp.nstr(best_val, 12)}  ({best_ppm:.4g} ppm)")
-        print(f"  Structural near-match: 1/1260 = 1/(C(9,4)·10)  ({struct_ppm:.4g} ppm)")
+        print(f"  Tightest fit:        {best_name} = {mp.nstr(best_val, 12)}  ({mp.nstr(best_ppm, 4)} ppm)")
+        print(f"  Structural near-match: 1/1260 = 1/(C(9,4)·10)  ({mp.nstr(struct_ppm, 4)} ppm)")
         print(f"  Both are numerical fits — neither is derived.")
         print()
 
@@ -198,13 +200,13 @@ def main():
                         c3_exact -= mp.mpf(c) / rel[1] * basis[i]
                 print(f"  → c₃ = {mp.nstr(c3_exact, 15)}")
                 print(f"  Observed: {mp.nstr(c3, 15)}")
-                print(f"  Match: {abs(float(c3 - c3_exact))*1e6:.4f} ppm")
+                print(f"  Match: {mp.nstr(abs(c3 - c3_exact) * ppm_scale, 6)} ppm")
                 print()
 
                 # Test the PSLQ-derived correction
                 pred_pslq = pred_2 * (1 + c3_exact * eps)
                 resid_pslq = hab_sum / pred_pslq - 1
-                print(f"  With PSLQ c₃: residual = {float(resid_pslq)*1e6:.4f} ppm")
+                print(f"  With PSLQ c₃: residual = {mp.nstr(resid_pslq * ppm_scale, 6)} ppm")
         else:
             print("  PSLQ: no relation found")
     except Exception as e:
@@ -227,7 +229,7 @@ def main():
         c4_next = (S3 - 1) / eps
         print(f"  After 3 factors (best c₃ = {best_name}):")
         print(f"    S₃ = {mp.nstr(S3, 20)}")
-        print(f"    Residual = {float(S3 - 1)*1e6:.4f} ppm")
+        print(f"    Residual = {mp.nstr((S3 - 1) * ppm_scale, 6)} ppm")
         print(f"    c₄ = (S₃−1)/ℏ² = {mp.nstr(c4_next, 12)}")
         print()
 
@@ -249,7 +251,7 @@ def main():
 
     for name, pred in stages:
         r = hab_sum / pred - 1
-        print(f"  {name:<40s} → {float(r)*1e6:>10.4g} ppm")
+        print(f"  {name:<40s} → {mp.nstr(r * ppm_scale, 4):>10s} ppm")
     print()
 
     # Witness — start_time passed to constructor (public API).
@@ -257,22 +259,22 @@ def main():
                        start_time=_t0)
     w.set_description(
         "Third correction factor search for Habiro bridge (FITTED, not "
-        f"derived). Tightest fit c₃ = {best_name} at {best_ppm:.4g} ppm; "
-        f"structural near-match 1/1260 = 1/(C(9,4)·10) at {struct_ppm:.4g} ppm. "
-        f"Ladder: 9495 → 319 → 7.8 → {best_ppm:.4g} ppm."
+        f"derived). Tightest fit c₃ = {best_name} at {mp.nstr(best_ppm, 4)} ppm; "
+        f"structural near-match 1/1260 = 1/(C(9,4)·10) at {mp.nstr(struct_ppm, 4)} ppm. "
+        f"Ladder: 9495 → 319 → 7.8 → {mp.nstr(best_ppm, 4)} ppm."
     )
     w.set_audit_only("docs/audits/2026-05-28-habiro-product-correction-7ppm.md")
     w.add_data("c3_observed", str(mp.nstr(c3, 15)))
     w.add_data("tightest_fit_candidate", best_name)
-    w.add_data("tightest_fit_residual_ppm", best_ppm)
+    w.add_data("tightest_fit_residual_ppm", fmt(best_ppm))
     w.add_data("structural_candidate", "1/1260 = 1/(C(9,4)·10)")
-    w.add_data("structural_residual_ppm", struct_ppm)
+    w.add_data("structural_residual_ppm", fmt(struct_ppm))
     w.add_data("ladder", {
-        "level_0_ppm": float((hab_sum / pred_0 - 1) * 1e6),
-        "level_1_ppm": float((hab_sum / (pred_0 * (1 + eps)) - 1) * 1e6),
-        "level_2_ppm": float((S2 - 1) * 1e6),
-        "level_3_tightest_ppm": best_ppm,
-        "level_3_structural_1260_ppm": struct_ppm,
+        "level_0_ppm": fmt((hab_sum / pred_0 - 1) * ppm_scale),
+        "level_1_ppm": fmt((hab_sum / (pred_0 * (1 + eps)) - 1) * ppm_scale),
+        "level_2_ppm": fmt((S2 - 1) * ppm_scale),
+        "level_3_tightest_ppm": fmt(best_ppm),
+        "level_3_structural_1260_ppm": fmt(struct_ppm),
     })
 
     w.add_assertion("sub_ppm",

@@ -18,7 +18,7 @@ $$
 
 *where:*
 
-**(i)** *$P(q) = \prod_{j=0}^{A-2} \hat{V}_j(q)$ is the Skein polynomial from the inductive chain construction ([transfer matrix](#prop:beta-decay-transfer-matrix)). Each chain $\hat{V}_j = z \cdot M_j[0][0] + M_j[1][0]$ (with Markov parameter $z = q^3/(q^2+1) \approx 0.612688037$ at $q_0$) is pre-reduced via the $2\!\times\!2$ matrix recurrence. This requires zero Hecke steps. It ensures $\mathcal{N}_{Z,N}$ is in Gröbner--Shirshov normal form at every inductive stage.*
+**(i)** *$P(q) = \prod_{j=0}^{A-2} \hat{V}_j(q)$ is the Skein polynomial from the inductive chain construction ([transfer matrix](#prop:beta-decay-transfer-matrix)). Each chain $\hat{V}_j = z \cdot M_j[1][0] + M_j[1][1]$ (with Markov parameter $z = q^3/(q^2+1) \approx 0.612688037$ at $q_0$) is pre-reduced via the $2\!\times\!2$ matrix recurrence. This requires zero Hecke steps. It ensures $\mathcal{N}_{Z,N}$ is in Gröbner--Shirshov normal form at every inductive stage.*
 
 *At $z = q^3/(q^2+1)$, each transfer-matrix factor $\hat{V}_j$ and hence $P(q)$ has coefficients in $\mathbb{Q}(q)$ with no half-integer powers of $q$; the numerical evaluations of $\mathcal{Q}_{\mathrm{bare}}$ are tabulated in the [interpretation](#rem:spectral-decomposition-qvalue-interpretation).*
 

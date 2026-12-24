@@ -149,29 +149,29 @@ def main() -> int:
     sgn = 1 if same else -1
 
     # D (amended: N = 90 terms at 400 dps, m = 0..5)
-    mp.mp.dps = 400
-    qq = mp.mpf(2)
-    N = 90
-    b = [mp.fsum(qq ** (-k * (n - k)) for k in range(n + 1)) for n in range(N)]
-    pinv = [mp.mpf(1)]
-    for k in range(1, N):
-        pinv.append(pinv[-1] * (1 - qq ** (-k)))
-    e = [(sgn ** n) * qq ** (-C2(n)) / pinv[n] for n in range(N)]
-    p = [mp.fsum(b[k] * e[n - k] for k in range(n + 1)) for n in range(N)]
-    pinf = mp.qp(1 / qq, 1 / qq)
-    d_ok = True
-    for m in range(6):
-        lhs = mp.fsum(p[n] * qq ** (m * n) for n in range(N))
-        rhs_v = (-1) ** m * qq ** (mp.mpf(m * (3 * m + 1)) / 2) * pinv[m] * pinf
-        ratio = lhs / rhs_v
-        good = abs(ratio / 2 - 1) < mp.mpf("1e-40")
-        print(f"D  m={m}: P(q^m) / (4.11.5) = {mp.nstr(ratio, 25)}"
-              f"  (D as printed: {abs(ratio - 1) < mp.mpf('1e-40')}; D2 factor 2: {good})")
-        d_ok &= good
-    slopes = [mp.log(abs(p[n]), 2) / n ** 2 for n in (40, 60, 80)]
-    d3 = abs(slopes[-1] + mp.mpf(1) / 6) < mp.mpf("0.02")
-    print(f"D3 log2|p_n|/n^2 at n=40,60,80: {[mp.nstr(v, 6) for v in slopes]} (-> -1/6, order 3): {d3}")
-    d_ok &= d3
+    with mp.workdps(max(400, mp.mp.dps)):
+        qq = mp.mpf(2)
+        N = 90
+        b = [mp.fsum(qq ** (-k * (n - k)) for k in range(n + 1)) for n in range(N)]
+        pinv = [mp.mpf(1)]
+        for k in range(1, N):
+            pinv.append(pinv[-1] * (1 - qq ** (-k)))
+        e = [(sgn ** n) * qq ** (-C2(n)) / pinv[n] for n in range(N)]
+        p = [mp.fsum(b[k] * e[n - k] for k in range(n + 1)) for n in range(N)]
+        pinf = mp.qp(1 / qq, 1 / qq)
+        d_ok = True
+        for m in range(6):
+            lhs = mp.fsum(p[n] * qq ** (m * n) for n in range(N))
+            rhs_v = (-1) ** m * qq ** (mp.mpf(m * (3 * m + 1)) / 2) * pinv[m] * pinf
+            ratio = lhs / rhs_v
+            good = abs(ratio / 2 - 1) < mp.mpf("1e-40")
+            print(f"D  m={m}: P(q^m) / (4.11.5) = {mp.nstr(ratio, 25)}"
+                  f"  (D as printed: {abs(ratio - 1) < mp.mpf('1e-40')}; D2 factor 2: {good})")
+            d_ok &= good
+        slopes = [mp.log(abs(p[n]), 2) / n ** 2 for n in (40, 60, 80)]
+        d3 = abs(slopes[-1] + mp.mpf(1) / 6) < mp.mpf("0.02")
+        print(f"D3 log2|p_n|/n^2 at n=40,60,80: {[mp.nstr(v, 6) for v in slopes]} (-> -1/6, order 3): {d3}")
+        d_ok &= d3
 
     # E
     c1_inf = newton_slopes([(0, 0), (1, 0), (2, -1)])     # v = -deg_x at infinity

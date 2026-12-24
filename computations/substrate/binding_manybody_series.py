@@ -105,7 +105,10 @@ def _emit_witness() -> None:
             "n4_he4_magicA_within_6pct",
             computed=1 if abs(err4) < mp.mpf("0.065") else 0, expected=1,
             source=f"n=4 2·m_e·A·Vol(L6a4): rel_err = {mp.nstr(err4, 4)} (+5.87% anchor)")
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "m_e*Vol(6_2) and 2*m_e*A*Vol(L6a4) depend only on m_e and hyperbolic knot volumes; no q0 dependence",
+        })
         print(f"  Witness: {out.name}")
 
 
