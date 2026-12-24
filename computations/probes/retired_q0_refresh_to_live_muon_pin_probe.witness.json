@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T14:47:42.578416+00:00",
-  "commitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
+  "computedAt": "2026-12-24T16:49:45.680952+00:00",
+  "commitSha": "4a61a1f577087e57d323a13730cc14b664498319",
   "assertions": [
     {
       "name": "all seven rows of hecke-log-decomposition move, so a figure-by-figure refresh would have broken the table's internal recomputability",
@@ -36,11 +36,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 74,
+  "durationMs": 44,
   "computation": "retired_q0_refresh_to_live_muon_pin_probe",
   "scriptFile": "retired_q0_refresh_to_live_muon_pin_probe.py",
-  "scriptHash": "71bd962f4aff",
-  "scriptCommitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
+  "scriptHash": "d8555172765c",
+  "scriptCommitSha": "4a61a1f577087e57d323a13730cc14b664498319",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -53,7 +53,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
