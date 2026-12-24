@@ -1,6 +1,18 @@
 {
  "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns.",
  "python": {
+  "computations/probes/shell_term_from_levels/levels.py": {
+   "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
+  },
+  "computations/probes/shell_term_from_levels/score.py": {
+   "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
+  },
+  "computations/probes/shell_term_from_levels/pn2.py": {
+   "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
+  },
+  "computations/probes/shell_term_from_levels/pn3.py": {
+   "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
+  },
   "computations/mpf_context_dps_audit.py": {
    "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
   },
@@ -833,6 +845,9 @@
   },
   "computations/probes/weaving_kashaev_root_of_unity/unit_eigen_part_probe.py": {
    "rootfind": "Slice qou-k455 batch 3 (sdx8): roots of the reconstructed trace polynomial are printed for inspection only; the exact result is the polynomial and its coefficients, which the probe reconstructs exactly"
+  },
+  "computations/probes/lamb_verma_continuum/verma_continuum_probe.py": {
+   "quadrature": "Scope (a) probe: ln k0 (Bethe logarithm) has no closed form, so its continuum moment is a quadrature; the structural facts it tests (continuation identity, threshold bound) are exact in Lean QOU/StandardModel/LambVermaContinuum.lean; nothing wired. Owner card tap 2026-12-14 20:52Z \"Admit it (exclusion line)\", PR #14383."
   }
  },
  "rust": {

@@ -2,6 +2,12 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:q-deformed-nuclear-models-comparison",
+  computation: {
+    engine: "mpmath",
+    script: "computations/q_pinning_50_digit.py",
+    witness: "computations/q-pinning-50-digit.witness.json",
+    status: "verified",
+  },
   title:
     "$q$-deformed nuclear and atomic models ($\\mathrm{SU}_q(2)$ rotor, $q$-oscillator, Elliott $\\mathrm{SU}(3)$)",
   interprets: "conj:magic-numbers-from-q",

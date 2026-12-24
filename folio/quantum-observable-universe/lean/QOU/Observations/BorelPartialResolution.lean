@@ -14,7 +14,9 @@ import Mathlib.Tactic
 
 Compiled formalisation of `prop:borel-partial-resolution`.
 
-Borel's rank theorem (`borel1974`) is quoted, not proved: it enters as the formula
+Borel's rank theorem is `KTheory.borel_rank_theorem`, and `borel_partial_resolution_kGroups`
+(`QOU.Observations.BorelPartialResolutionKGroups`) applies it to these fields. Here it
+enters as the formula
 `borelRankPredicted n r₁ r₂` (`r₂` for even `n`, `r₁ + r₂` for odd `n`) of
 `MathlibExt.BorelRank`, evaluated at the numbers of real and complex places of each field.
 What is proved here is the arithmetic of the four Bring-natural fields of Table 1: their
@@ -267,7 +269,7 @@ set_option maxSynthPendingDepth 3 in
     `ℚ(ζ₆) = ℚ(ζ₃)`: `(0, 1)`, values `1, 1`; `ℚ(ζ₅)`: `(0, 2)`, values `2, 2`;
     `ℚ(i) = ℚ(ζ₄)`: `(0, 1)`, values `1, 1`; the root field of the irreducible quintic
     `x⁵ − 5x − 1`: degree `5`, `(3, 1)`, values `1, 4`. That these values are the ranks of
-    the `K`-groups is Borel's theorem, which is cited and not proved here. The last clause is
+    the `K`-groups is Borel's theorem (`borel_partial_resolution_kGroups`). The last clause is
     `unit_ranks_table`: the unit groups, one step below Borel's range, have ranks
     `r₁ + r₂ - 1` by Dirichlet's unit theorem. -/
 theorem borel_partial_resolution_table :

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-crystal-reduction-readings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:crystal-reduction-readings",
+  "kind": "proposition",
+  "title": "Gröbner–Shirshov reduction steps and the crystal of simple Hecke modules",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
+    "papers/quantum-observable-universe/blocks/prop-restricted-partitions-crystal",
+    "papers/quantum-observable-universe/blocks/prop-basic-module-crystal-base"
+  ],
+  "cites": [
+    "references/ariki2007finite",
+    "references/kashiwara1991",
+    "references/bokut2001"
+  ],
+  "tags": [
+    "crystal-graph",
+    "kashiwara-operator",
+    "grobner-shirshov",
+    "restricted-partition"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.CrystalReduction.crystal_reduction_readings",
+  "text": "crystal-reduction-readings.md",
+  "provenance": "authored"
+}

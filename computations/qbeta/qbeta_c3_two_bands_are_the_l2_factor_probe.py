@@ -60,7 +60,8 @@ import mpmath as mp
 
 from qbeta_utils import c3_proton_extracted
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(50, mp.mp.dps))
 
 
 def main() -> int:

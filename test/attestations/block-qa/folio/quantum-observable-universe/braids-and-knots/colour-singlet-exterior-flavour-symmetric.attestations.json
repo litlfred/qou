@@ -43,6 +43,21 @@
         "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
         "evidence": "QOU.Braiding.ColourFlavourMirror.colour_singlet_exterior_flavour_symmetric (lean/QOU/BraidsAndKnots/ColourFlavourMirror.lean:124): Field K, q!=0, B1 B2 linear on K-module M: (X12, X23 act by -1 on eps_q tensor f) <-> (B1 f = q f and B2 f = q f) [item 1]; B1 f = -q^-1 f -> X12 scales by q^-2, and q^2+1!=0 -> q^-2 != -1 [item 2]. X12/X23 are Jimbo R-check tensor B, eps_q explicit with R12_eps/R23_eps proved by fin_cases. Sorry-free incl. JimboGl3Singlet.",
         "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "7c79ab2e2a5d",
+          "ts": "b7b1b8425b91"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18680",
+          "version": "v1"
+        },
+        "reviewed_tree": "0301df962b15b4dc7b6f4b93fde70c37e11990e6",
+        "evidence": "Lean hypotheses are CommRing K with q (and q^2+1 where stated) a unit; the text now has the same hypotheses",
+        "notes": "Statement and proof read against the Lean; only the ground ring changed."
       }
     ]
   }

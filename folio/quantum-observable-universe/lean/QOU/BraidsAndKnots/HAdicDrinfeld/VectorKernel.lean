@@ -31,29 +31,6 @@ section Near
 variable {k : Type*} [CommRing k] [Algebra ℚ k] {c : k} {E Φ : FreeAlgebra ℚ (Fin 2)}
   (hE : FreeAlgebra.algebraMapInv E = 1) (hΦ : FreeAlgebra.algebraMapInv Φ = 1) (s : ℚ)
 
-omit [Algebra ℚ k] in
-include hΦ in
-/-- Modulo `c` a word is not deformed. -/
-theorem deformedAt_sub_mem {R : Type*} [Ring R] [Algebra k R] [Algebra ℚ R] (n : ℕ)
-    (x b e : Fin n → R) (i : Fin n) :
-    deformedAt Φ s (c • 1) n x b e i - x i ∈ multiples R c := by
-  let π : R →ₐ[ℚ] R ⧸ multiples R c := (Ideal.Quotient.mk (multiples R c)).toRatAlgHom
-  have h0 : π (c • 1) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr ⟨1, rfl⟩
-  have h1 := map_deformedAt π Φ s (c • 1) n x b e i
-  rw [h0, deformedAt_zero hΦ] at h1
-  exact (Ideal.Quotient.eq).mp h1
-
-omit [Algebra ℚ k] in
-include hE hΦ in
-theorem crossingWord_sub_mem {R : Type*} [Ring R] [Algebra k R] [Algebra ℚ R] (n : ℕ)
-    (b e : Fin n → R) (i : Fin n) :
-    crossingWord E Φ s (c • 1) n b e i - b i ∈ multiples R c := by
-  let π : R →ₐ[ℚ] R ⧸ multiples R c := (Ideal.Quotient.mk (multiples R c)).toRatAlgHom
-  have h0 : π (c • 1) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr ⟨1, rfl⟩
-  have h1 := map_crossingWord π E Φ s (c • 1) n b e i
-  rw [h0, crossingWord_zero hE hΦ] at h1
-  exact (Ideal.Quotient.eq).mp h1
-
 variable {A : Type*} [Ring A] [Algebra k A] [Algebra ℚ A] (S : Subalgebra k A)
 
 include hE hΦ in
@@ -105,9 +82,6 @@ theorem ext1_words {V : Type u} [AddCommGroup V] [Module k V] (Q : Module.End k 
   · refine Eq.trans ?_ (map_deformedAt φ Φ s (c • 1) (n + 1) _ _ _ i).symm
     rw [h1, hs, hs]; rfl
 
-/-- The index of the strands `i`, `i + 1` counted from the other end. -/
-def flipIdx (n i : ℕ) : Fin (n + 1) := ⟨n - i, by omega⟩
-
 theorem up_words {p i : ℕ} (hi : i ≤ p) : ∀ j,
     up k N p j (vCross t N c E Φ p (flipIdx p i)) = vCross t N c E Φ (p + j) (flipIdx (p + j) i) ∧
       up k N p j (vCap t N c Φ p (flipIdx p i)) = vCap t N c Φ (p + j) (flipIdx (p + j) i)
@@ -126,33 +100,6 @@ theorem up_words {p i : ℕ} (hi : i ≤ p) : ∀ j,
 end Up
 
 /-! ## 3. The two representations -/
-
-/-- The Birman–Murakami–Wenzl relations are symmetric under the reversal of the strands. -/
-theorem isBMWRep_rev {K A : Type*} [CommRing K] [Ring A] [Algebra K A] {n : ℕ} {z r r' δ : K}
-    {t e : Fin (n + 1) → A} (H : IsBMWRep (n + 1) z r r' δ t e) :
-    IsBMWRep (n + 1) z r r' δ (fun i => t (flipIdx n i)) fun i => e (flipIdx n i) := by
-  have far {i j : Fin (n + 1)} (h : (i : ℕ) + 2 ≤ j) :
-      (flipIdx n j : ℕ) + 2 ≤ flipIdx n i := by change n - j + 2 ≤ n - i; omega
-  have near {i j : Fin (n + 1)} (h : (i : ℕ) + 1 = j) :
-      (flipIdx n j : ℕ) + 1 = flipIdx n i := by change n - j + 1 = n - i; omega
-  exact
-    { tt_far := fun i j h => (H.tt_far _ _ (far h)).symm
-      te_far := fun i j h => (H.et_far _ _ (far h)).symm
-      et_far := fun i j h => (H.te_far _ _ (far h)).symm
-      ee_far := fun i j h => (H.ee_far _ _ (far h)).symm
-      braid := fun i j h => (H.braid _ _ (near h)).symm
-      skein := fun i => H.skein _
-      te := fun i => H.te _
-      et := fun i => H.et _
-      ee := fun i => H.ee _
-      eee := fun i j h => H.eee' _ _ (near h)
-      eee' := fun i j h => H.eee _ _ (near h)
-      tte := fun i j h => H.tte' _ _ (near h)
-      tte' := fun i j h => H.tte _ _ (near h)
-      ett := fun i j h => H.ett' _ _ (near h)
-      ett' := fun i j h => H.ett _ _ (near h)
-      ete := fun i j h => H.ete' _ _ (near h)
-      ete' := fun i j h => H.ete _ _ (near h) }
 
 section Reps
 
