@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T04:30:16.617343+00:00",
-  "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+  "computedAt": "2026-12-23T14:41:52.464101+00:00",
+  "commitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "assertions": [
     {
       "name": "H₂",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 49,
   "computation": "molecular-trefoil-scan",
   "scriptFile": "molecular-trefoil-scan.py",
-  "scriptHash": "24fe20f6c0da",
-  "scriptCommitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+  "scriptHash": "b12f3dab6b9f",
+  "scriptCommitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

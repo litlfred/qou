@@ -283,7 +283,7 @@ intersected with `{0,…,m−1}` (the non-empty ones). With `f p` the cycle cont
 the restricted cycle lengths are `restrictLen f m`. A label with no point below `m` gives a
 zero entry, which doubles every `a_k` (`subsetSums_cons_zero`) and so leaves the monotonicity
 unchanged. All-levels classical reading 3 is `AllLevelsMono f n`. The character bridge is the
-same cited step as above (-- Ref: [sagan2001] Thm 2.11.2) and is not formalised. -/
+same step as above, proved in `BraidKnotOctonion/TwoRowYoungRule.lean`. -/
 
 theorem subsetSums_cons_zero (ℓ : Fin c → ℕ) (k : ℕ) :
     subsetSums (Fin.cons 0 ℓ : Fin (c + 1) → ℕ) k = 2 * subsetSums ℓ k := by

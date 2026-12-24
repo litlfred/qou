@@ -8,7 +8,7 @@ export default proposition({
     validation: "not_checked",
   },
   title:
-    "$\\mathfrak{Q}_\\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\\mathfrak{Q}_\\beta^{\\cos} = \\mathfrak{Q}_\\beta^{\\mathrm{base}} \\cdot \\cos((z-1)h/2)$ (conditional on the transfer-matrix eigenphase identification)",
+    "$\\mathfrak{Q}_\\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\\mathfrak{Q}_\\beta^{\\cos} = \\mathfrak{Q}_\\beta^{\\mathrm{base}} \\cdot \\cos((z-1)h/2)$, and half the trace of any operator with eigenphases $\\pm(z-1)h/2$ on $V_{(2,1)}$",
   uses: [
     // conj:q-beta-spectral-bridge was listed here until 2026-11-21. The
     // bridge was demoted to a conjecture that day (PR #8912), and neither
@@ -43,6 +43,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Owner card 2026-12-23 (\"Prove the no-go in Lean\"): the posited spectrum of the transfer matrix is now `conj:q-beta-transfer-eigenphase` (tracked by qou-pdix), and `prop:q-beta-eigenphase-hecke-obstruction` proves that no element of H_3(q) with coefficients rational in q has it (Lean `QOU.Transcendental.CosResummationNoGo.no_hecke_element_trace_eq`). This block states the trace identity for any operator with those eigenvalues, which is what its Lean proves; nothing in it is posited." },
     { kind: "status", date: "2026-12-22", body: "lean.ref now covers all three claims (bean qou-mybv): the contraction, half the trace equal to cos alpha derived from the posited eigenvalues e^{+-i alpha} of the characteristic polynomial, and the bar defect of alpha. The old target assumed the trace value it concluded. The spectrum stays an open input; a diagonal operator realises it (`exists_hasEigenphase`)." },
     {
       kind: "refined-framing",

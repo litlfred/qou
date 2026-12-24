@@ -41,7 +41,8 @@ BITS = int(os.environ.get("EXACT_BITS", "200"))
 PROCS = int(os.environ.get("EXACT_PROCS", "1"))
 VERBOSE = False
 gmpy2.get_context().precision = BITS
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 
 Q = mpfr(Q_50_DIGIT_STR)
 H = Q - 1 / Q
