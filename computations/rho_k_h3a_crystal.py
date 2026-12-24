@@ -100,7 +100,7 @@ from rho_k_h3a_refinement import (  # noqa: E402
     _per_partition_numeric,
     _per_partition_symbolic,
 )
-from codata_constants import M_E_MEV, M_P_MEV, M_N_MEV, M_D_MEV  # noqa: E402
+from codata_constants import M_E_MEV, M_P_MEV_VALIDATION as M_P_MEV, M_N_MEV_VALIDATION as M_N_MEV, M_D_MEV_VALIDATION as M_D_MEV  # noqa: E402  validation-only masses (qdzu)
 from experimental_constants import m_n_derived_3input  # noqa: E402
 from crystal_basis import crystal_B  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402

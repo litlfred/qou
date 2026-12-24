@@ -52,8 +52,8 @@ Four distinct uses motivate the lift:
 
 Replacing $\mathbb{R}$ with $\mathbf{No}$ appears to give up Lebesgue
 measure, Hilbert-space completions, and hyperbolic geometry. A survey
-of the QOU development shows that most of these are never used in a
-load-bearing way (see
+of the QOU development shows that most of these are never used in an
+essential way (see
 [analytic obstructions](#rem:analytic-obstructions)):
 
 - **Lebesgue measure** enters only the Möbius energy integral

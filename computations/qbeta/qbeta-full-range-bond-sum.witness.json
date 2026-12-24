@@ -129,8 +129,13 @@
     "layout_gap_pct_full_range": "-0.030373236"
   },
   "provenance": {
-    "headSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+    "headSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
     "producer": "computations/qbeta/qbeta_full_range_bond_sum_probe.py",
-    "elapsed_s": 17.484
-  }
+    "elapsed_s": 46.837
+  },
+  "engine": "python",
+  "computedAt": "2026-12-23T10:07:26.310326+00:00",
+  "scriptFile": "qbeta_full_range_bond_sum_probe.py",
+  "scriptHash": "f8f5e7f6b903",
+  "commitSha": "5fffd999ec08dfd61ee0771a977454746d235d75"
 }

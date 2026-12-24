@@ -208,5 +208,12 @@
    }
   }
  },
- "elapsed_s": 952.6
+ "elapsed_s": 1020.8,
+ "scriptFile": "nucleus_link_jones_probe.py",
+ "scriptHash": "0f12011ec049",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "7de7dc9c452bba72c0e9c76ab4a41323fc1c0c67",
+ "computedAt": "2026-12-19T16:28:58.775697+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

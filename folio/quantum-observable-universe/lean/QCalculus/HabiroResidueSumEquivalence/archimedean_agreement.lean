@@ -4,7 +4,7 @@ import Mathlib.Tactic
 # QOU.BraidKnot.HabiroResidueSumEquivalence.archimedean_agreement — conjecture carrier
 
 **§3b-cond class axiomatisation** for content block
-[`conj:gs-archimedean-agreement-trace`](../../../mass-theory/gs-archimedean-agreement-trace.md):
+[`conj:gs-archimedean-agreement-trace`](../../../mass-habiro-plancherel/gs-archimedean-agreement-trace.md):
 *Archimedean agreement: Habiro polynomial trace evaluates to GB mass*.
 
 This is a **conjecture**: the class is a primary conjecture carrier with **no
@@ -79,7 +79,7 @@ namespace QOU.BraidKnot.HabiroResidueSumEquivalence
 evaluates to the Gröbner–Shirshov mass, across all closed braids carrying both.
 
 Conjectural class — see
-[`conj:gs-archimedean-agreement-trace`](../../../mass-theory/gs-archimedean-agreement-trace.md).
+[`conj:gs-archimedean-agreement-trace`](../../../mass-habiro-plancherel/gs-archimedean-agreement-trace.md).
 
 Parameters are the caller's data:
 

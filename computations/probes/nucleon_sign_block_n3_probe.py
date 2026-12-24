@@ -31,7 +31,6 @@ set_compute_dps(DPS)
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = DPS
     q = Q_MP
     h = q - 1 / q
     cache = BlockCacheMP(q, h)

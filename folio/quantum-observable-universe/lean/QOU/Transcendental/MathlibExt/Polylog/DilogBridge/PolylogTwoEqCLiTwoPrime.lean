@@ -2,6 +2,7 @@ import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MathlibExt.Polylog.Basic.RealPolylogLeZeta
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
+import QOU.Transcendental.QCalculus.ComplexDilogarithm.CLiTwoExtOneIm
 
 /-!
 # `DilogBridge`, step 2 of 2: `polylog_two_eq_cLiTwo'`

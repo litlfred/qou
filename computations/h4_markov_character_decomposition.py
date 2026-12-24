@@ -5,7 +5,7 @@ level-4 Markov trace, derived from the COMMITTED Lean block maps.
 RELATION TO EXISTING WORK — READ THIS FIRST
 -------------------------------------------
 **These weights are not new.** `computations/h4_markov_weights_closed_form.py`
-already derives the same five closed forms, and `QOU/Machinery/H4Cyclicity.lean`
+already derives the same five closed forms, and `QOU/BraidsAndKnots/H4Cyclicity.lean`
 has since proved `trM4_cyclic` outright from the generator actions — so the
 ASCII Gram chain is **already retired**, and this file does not retire it. I
 wrote this before checking `main`; the duplication is mine, and recording it is
@@ -91,7 +91,7 @@ import sys
 import sympy as sp
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEAN = os.path.join(REPO, "folio/quantum-observable-universe/lean/QOU/Machinery")
+LEAN = os.path.join(REPO, "folio/quantum-observable-universe/lean/HeckeTemperleyLieb")
 
 q, z = sp.symbols("q z")
 V = sp.symbols("v0:24")
@@ -237,7 +237,7 @@ def main() -> int:
         "description": "Frobenius decomposition of the level-4 Markov trace over "
                        "the five H4(q) Wedderburn blocks, with characters read "
                        "off the committed Lean block maps.",
-        "producer": "computations/h4_markov_character_decomposition.py",
+        "scriptFile": "computations/h4_markov_character_decomposition.py",
         "consumes": [
             "QOU.Machinery.HeckeH4BlockMap22.blockOf22",
             "QOU.Machinery.HeckeH4BlockMap31.blockOf31",

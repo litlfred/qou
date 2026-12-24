@@ -71,6 +71,10 @@ Bean qou-edt7. Companion Lean: QOU/Mass/CumulantTurnoverLowerBound.lean.
 """
 from __future__ import annotations
 
+import pathlib as _pl
+import sys as _sys
+
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 import sys  # noqa: E402
 from math import comb  # noqa: E402
@@ -150,14 +154,9 @@ def main() -> int:
             "and does not generalise to the front"
         ),
     })
-    wb.add_assertion(
-        name="no_target_quantity_reads_q0",
-        computed="0", expected="0", tolerance="0",
-        unit="count of q0 occurrences in the target quantities computed below",
-        source=("b2, b3, b4, w(1..3), the deficit fraction and B(4)/B(2) are all "
-                "AME2020-only; q0 is read at the top of this probe solely so its "
-                "absence downstream is visible in the output rather than asserted"),
-    )
+    # Not an assertion: that no target quantity reads q0 is a fact about this source
+    # (b2, b3, b4, w(1..3), the deficit fraction and B(4)/B(2) are all AME2020-only).
+    wb.add_data("target_quantities_read_q0", False)
 
     # ---- 2. the turnover lower bound ------------------------------------
     print("\n" + "=" * 78)

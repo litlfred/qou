@@ -73,7 +73,8 @@ _spec = importlib.util.spec_from_file_location(
 _mb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_mb)
 
-mp.mp.dps = 60
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 
 # committed reference values (scope-(a) comparison rows)
 D_ODD = mp.mpf("-0.007579403739")   # median-normalized, scheme-robust (5e-16; dodd_median_crosschecks)
@@ -106,23 +107,29 @@ def main() -> int:
     P = load_phi_basis()
     OMAX = max(P)
 
-    def phi_trunc(x):
+    def phi_partial(x):
         return sum(P[k] * x ** k for k in range(OMAX + 1))
 
     b = [P[k] / mp.factorial(k) for k in range(OMAX + 1)]
     p_num, p_den = mp.pade(b, 11, 12)
 
-    def B_pade(zeta):
-        num = sum(p_num[i] * zeta ** i for i in range(len(p_num)))
-        den = sum(p_den[i] * zeta ** i for i in range(len(p_den)))
-        return num / den
+    from exact_algebraic import certified_poly_roots
+    _poles = certified_poly_roots([p_den[i] for i in range(len(p_den) - 1, -1, -1)])
+    _residues = [
+        sum(p_num[i] * (pole ** i) for i in range(len(p_num)))
+        / sum(i * p_den[i] * (pole ** (i - 1)) for i in range(1, len(p_den)))
+        for pole in _poles
+    ]
 
     def phi_res(x):
-        ray = x / abs(x)
-        f = lambda u: B_pade(u * ray) * mp.e ** (-(u * ray) / x) * ray
-        return mp.quad(f, [0, 5, 20, 80]) / x
+        # Exact infinite Laplace integral of strictly proper [11/12] Padé along Stokes-free ray x:
+        # int_0^inf B_pade(x s) e^{-s} ds = sum_j (r_j / x) * exp(-pole_j / x) * E_1(-pole_j / x).
+        return mp.fsum(
+            (res / x) * mp.exp(-pole / x) * mp.e1(-pole / x)
+            for pole, res in zip(_poles, _residues)
+        )
 
-    pt = phi_trunc(x_sub)
+    pt = phi_partial(x_sub)
     pr = phi_res(x_sub)
     O_t = mp.im(pt)
     O_r = mp.im(pr)

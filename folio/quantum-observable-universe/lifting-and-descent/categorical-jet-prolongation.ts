@@ -2,14 +2,13 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:categorical-jet-prolongation",
-  lean: { ref: "qou:QOU.LiftingDescent.jet_polynomial_no_bialgebra",
-    validation: "not_checked",
-  },
+  lean: { ref: "qou:QOU.LiftingDescent.JetProlongation.categorical_jet_prolongation" },
   title: "Jet object splitting and the failure of Hopf inheritance",
   proofs: ["prf:categorical-jet-prolongation"],
   tags: ["jet-bundle", "frobenius-hopf", "category-theory"],
   uses: ["def:categorical-jet", "lem:jet-prolongation-categorical-jet", "prop:jet-prolongation"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Lean (sibling `.lean`, no sorry): `categorical_jet_prolongation` proves the splitting in an abelian braided category with ⊗ additive and right exact (`MathlibExt/CategoryTheory/JetObject.lean`), and that neither $J^1(k[t, t^{-1}])$ nor $J^1(k[X])$ has a multiplicative comultiplication compatible with both jet sections (`JetGroupLikeNoBialgebra.lean`, over any commutative ring with 2 ≠ 0). Owner card 2026-12-22, \"Add the new example\": $k[X]$ with $X$ primitive has no normalised Haar integral (`integral_one_eq_zero_of_primitive`), so $k[t, t^{-1}]$, which has one, was added." },
     {
       kind: "refined-framing",
       date: "2026-11-23",

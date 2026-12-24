@@ -26,6 +26,6 @@
     "evidence_location": "in-paper",
     "evidence_locator": "In-paper proof in sections/sec-010-4-case-s2-is-odd-and-q2.md (p. 7-7)",
     "claim_id": "arxiv-1404.0331v1#proposition:4.2",
-    "lean_status": "doc-cited-in-lean-unlinked-claim"
+    "lean_status": "proved-here"
   }
 }

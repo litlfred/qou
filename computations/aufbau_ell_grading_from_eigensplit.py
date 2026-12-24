@@ -193,11 +193,11 @@ def main() -> int:
     w.add_data("pure_2n2_closures", PURE_2N2)
     for name, r in results.items():
         w.add_data(name.replace(" ", "_").replace("(", "").replace(")", ""), r)
-    w.add_data("crossover_threshold_a", 0.5)
+    w.add_data("crossover_threshold_a", "0.5")
     w.add_data("crossover_sign_eigensplit_2a_minus_1", crossover_sign(-2))
     w.add_data("ell_coefficient_values_hitting_noble_zero_param", a_hits_noble)
     w.add_assertion("lambda_plus_eq_q", mp.nstr(lp, 20), mp.nstr(q, 20),
-                    tolerance=1e-18, source="roots of x^2-(q-1/q)x-1")
+                    tolerance="1e-18", source="roots of x^2-(q-1/q)x-1")
     # Was add_assertion(name, -2, -2) -- `x == x`, with a source giving the very
     # formula the assertion did not evaluate. lp and lm are in scope, so compute it.
     _ell_coeff = mp.log(abs(lm / lp)) / mp.log(lp)

@@ -18,12 +18,11 @@
           "model": "claude-opus-4-7"
         },
         "fixes_applied": 0,
-        "note": "Confirmed paper is 'Formules de Picard-Lefschetz g\u00e9n\u00e9ralis\u00e9es et ramification des int\u00e9grales' by F. Pham (Bull. SMF 93, 1965, pp.333-367). morse-wall-q-moduli.lean:23 cites it for 'generalised Picard-Lefschetz formula' \u2014 paper title is verbatim the citation text. Scope match.",
+        "note": "Confirmed paper is 'Formules de Picard-Lefschetz g\u00e9n\u00e9ralis\u00e9es et ramification des int\u00e9grales' by F. Pham (Bull. SMF 93, 1965, pp.333-367). morse-wall-q-moduli.lean:23 cites it for 'generalised Picard-Lefschetz formula' \u2014 paper title is verbatim the citation text. Scope match. | UPDATE 2026-12-24: uploads/pham1965.pdf is not on main. The file is at litlfred/qou@bec33d90e2d2:uploads/pham1965.pdf (SHA-256 a3b848f1c530, the hash recorded at the relevance review); its title page matches this reference. The contents were not re-read.",
         "source": {
           "kind": "upload",
-          "file": "uploads/pham1965.pdf"
+          "file": "litlfred/qou@bec33d90e2d2:uploads/pham1965.pdf"
         },
-        "local_pdf": "uploads/pham1965.pdf",
         "relevance": {
           "verdict": "tangential",
           "rationale": "INFRA: file absent from HEAD and from the working tree; exists only on origin/claude/upload-bib-papers-2026-05-19 (intake commit 31b8a4d084). Recovered from git history. Identity confirmed from the numdam cover page and the article's own preamble (generalised Picard-Lefschetz formulas, ramification of integrals, Bull. SMF t. 93) and matches the seeded key. Citation status is NOT 'cited' in content/: the ref() entry exists (folio/schema/references.ts:5902) but grep over content/ for `\\cite{pham1965}`, `[pham1965]`, `cites: [...pham1965...]`, `Pham` and `Picard-Lefschetz` returns ZERO sites \u2014 it is a bib orphan. The 2026-05-19 verification ledger (docs/coordination/2026-05-19-bib-verification-ledger.md:58) records '1 .lean' citation, so a site existed once and has since been removed. The reason is documented and is the honest one: docs/audits/2026-05-18-d2a-categorical-thimble-resolution.md:188 concludes 'standard PL is the *wrong tool*; this is residue calculus', i.e. the corpus deliberately abandoned the Picard-Lefschetz thimble route the reference was added (line 286 of that audit) to support. So this is a reference retained for a superseded route. Scope-(a): as read, this document supplies nothing the current corpus consumes; that is not a claim that generalised Picard-Lefschetz is excluded from any future thimble treatment.",

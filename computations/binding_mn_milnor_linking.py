@@ -126,7 +126,10 @@ def main() -> int:
             source=("M_2=pairwise lk (Hopf=1); M_3=μ̄_123 (Borromean=±1 with lk=0; chain=0). "
                     "Milnor invariants realize the geometric bond-count tower; irreducible "
                     "3-body = Borromean triple linking, matching the conjecture's n=3 term."))
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact integer Milnor linking invariants on Hopf, Borromean, and chain links; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

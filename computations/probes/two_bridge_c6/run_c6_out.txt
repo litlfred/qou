@@ -1,0 +1,16 @@
+RRR 6 tets {'total': 729, 'torus_cusps': 203, 'one_cusp': 202, 'h1_Z': 18, 'geometric': 0}
+   volumes (no flat tets): []
+RRL 6 tets {'total': 729, 'torus_cusps': 9, 'one_cusp': 6, 'h1_Z': 6, 'geometric': 1}
+   volumes (no flat tets): ['5.69302109128']
+RLR 6 tets {'total': 729, 'torus_cusps': 9, 'one_cusp': 6, 'h1_Z': 6, 'geometric': 1}
+   volumes (no flat tets): ['5.69302109128']
+RLL 6 tets {'total': 729, 'torus_cusps': 203, 'one_cusp': 202, 'h1_Z': 18, 'geometric': 0}
+   volumes (no flat tets): []
+LRR 6 tets {'total': 729, 'torus_cusps': 203, 'one_cusp': 202, 'h1_Z': 18, 'geometric': 0}
+   volumes (no flat tets): []
+LRL 6 tets {'total': 729, 'torus_cusps': 9, 'one_cusp': 6, 'h1_Z': 6, 'geometric': 1}
+   volumes (no flat tets): ['5.69302109128']
+LLR 6 tets {'total': 729, 'torus_cusps': 9, 'one_cusp': 6, 'h1_Z': 6, 'geometric': 1}
+   volumes (no flat tets): ['5.69302109128']
+LLL 6 tets {'total': 729, 'torus_cusps': 203, 'one_cusp': 202, 'h1_Z': 18, 'geometric': 0}
+   volumes (no flat tets): []

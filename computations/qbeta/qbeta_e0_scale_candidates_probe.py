@@ -112,35 +112,35 @@ from qou_substrate.codata import value_str  # noqa: E402
 from qou_substrate.precision import COMPUTE_DPS, OUTPUT_DPS, fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = COMPUTE_DPS
 
-Q0 = mp.mpf(C.Q_50_DIGIT_STR)                       # proton pin, 50 digits
-M_E = mp.mpf(value_str("electron mass energy equivalent in MeV"))
-MU_E = mp.mpf(C.MASS_RATIO_MU_E_STR)                # CODATA 2022, diagnostic only
-VOL41 = 2 * mp.clsin(2, mp.pi / 3)                  # Vol(4_1) = 2 Cl_2(pi/3)
-BEST_SINGLE_SCALE_RECORDED = mp.mpf("11.119")       # decision frame §2B (diagnostic)
+with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+    Q0 = mp.mpf(C.Q_50_DIGIT_STR)                       # proton pin, 50 digits
+    M_E = mp.mpf(value_str("electron mass energy equivalent in MeV"))
+    MU_E = mp.mpf(C.MASS_RATIO_MU_E_STR)                # CODATA 2022, diagnostic only
+    VOL41 = 2 * mp.clsin(2, mp.pi / 3)                  # Vol(4_1) = 2 Cl_2(pi/3)
+    BEST_SINGLE_SCALE_RECORDED = mp.mpf("11.119")       # decision frame §2B (diagnostic)
 
-AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
-LP_DUAL_WITNESS = ROOT / "computations/e-0-lp-dual-h3.witness.json"
+    AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
+    LP_DUAL_WITNESS = ROOT / "computations/e-0-lp-dual-h3.witness.json"
 
-# --- substrate constants (rem:energy-scale-planck) ----------------------------
-C_Q = 1 / (Q0 - 1)
-HBAR_Q = (Q0 - 1) / Q0
-TWO_Q = Q0 + 1 / Q0
-THREE_Q = Q0**2 + 1 + Q0**-2
-Z_D = Q0**3 / (Q0**2 + 1)
-H_SKEIN = Q0 - 1 / Q0
+    # --- substrate constants (rem:energy-scale-planck) ----------------------------
+    C_Q = 1 / (Q0 - 1)
+    HBAR_Q = (Q0 - 1) / Q0
+    TWO_Q = Q0 + 1 / Q0
+    THREE_Q = Q0**2 + 1 + Q0**-2
+    Z_D = Q0**3 / (Q0**2 + 1)
+    H_SKEIN = Q0 - 1 / Q0
 
-# --- the closed-form bond factors (qbeta_bond_factors_derived_probe.py) --------
-B_PP = Q0**3 / (Q0**2 + 1)
-B_NN = 1 / (Q0**3 + Q0)
-B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
-         + Q0**2 - 2*Q0 + 1) / (12*Q0**5*(Q0**2 + 1)))
-L_PP, L_PN, L_NN = -mp.log(B_PP), -mp.log(B_PN), -mp.log(B_NN)
+    # --- the closed-form bond factors (qbeta_bond_factors_derived_probe.py) --------
+    B_PP = Q0**3 / (Q0**2 + 1)
+    B_NN = 1 / (Q0**3 + Q0)
+    B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
+             + Q0**2 - 2*Q0 + 1) / (12*Q0**5*(Q0**2 + 1)))
+    L_PP, L_PN, L_NN = -mp.log(B_PP), -mp.log(B_PN), -mp.log(B_NN)
 
-import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
-E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
-E0_FULL = E0 / (1 - HBAR_Q**2)
+    import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
+    E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
+    E0_FULL = E0 / (1 - HBAR_Q**2)
 
 
 def _head_sha() -> str:
@@ -253,6 +253,11 @@ def candidates():
 
 
 def main() -> int:
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

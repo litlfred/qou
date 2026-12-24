@@ -1426,7 +1426,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.md",
+  "block": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.md",
   "chapter": "observations",
   "kind": "proposition",
   "label": "prop:brane-tower-q-laplacian-decay",
@@ -1490,11 +1490,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.md",
+  "block": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.md",
   "chapter": "observations",
   "kind": "proposition",
   "label": "prop:neutron-proton-mass-splitting",
-  "lean": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "warn"
@@ -1509,7 +1509,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/crossing-energy-pair-cancellation.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-pair-cancellation.md",
   "chapter": "observations",
   "kind": "proposition",
   "label": "prop:crossing-energy-pair-cancellation",
@@ -1537,7 +1537,7 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/centered-hecke-variance-positive.md",
+  "block": "folio/quantum-observable-universe/mass-theory/centered-hecke-variance-positive.md",
   "chapter": "observations",
   "kind": "proposition",
   "label": "prop:centered-hecke-variance-positive",
@@ -1546,7 +1546,7 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/algebraic-gns-embedding.md",
+  "block": "folio/quantum-observable-universe/mass-theory/algebraic-gns-embedding.md",
   "chapter": "observations",
   "kind": "proposition",
   "label": "prop:algebraic-gns-embedding",
@@ -1621,7 +1621,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/brane-tower-q-laplacian-decay-proof.md",
+  "block": "folio/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay-proof.md",
   "chapter": "observations",
   "kind": "proof",
   "label": "prf:brane-tower-q-laplacian-decay",
@@ -1630,7 +1630,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/centered-hecke-variance-positive-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/centered-hecke-variance-positive-proof.md",
   "chapter": "observations",
   "kind": "proof",
   "label": "prf:centered-hecke-variance-positive",
@@ -1687,7 +1687,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/observations/algebraic-gns-embedding-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/algebraic-gns-embedding-proof.md",
   "chapter": "observations",
   "kind": "proof",
   "label": "prf:algebraic-gns-embedding",
@@ -9257,11 +9257,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.md",
   "chapter": "mass-endomorphism",
   "kind": "proposition",
   "label": "prop:atomic-mass-gb-nf",
-  "lean": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "stale",
   "result": "fail"
@@ -9551,7 +9551,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction-proof.md",
+  "block": "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:hadron-q-self-correction",
@@ -9590,7 +9590,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:spectral-decomposition-qvalue",
@@ -9608,17 +9608,17 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.md",
+  "block": "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:spectrahedral-phase-collapse",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/torus-hopf-stability-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:torus-hopf-stability",
@@ -9636,7 +9636,7 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection.md",
+  "block": "folio/quantum-observable-universe/mass-theory/em-coupling-projection.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:em-coupling-projection",
@@ -9692,17 +9692,17 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.md",
+  "block": "folio/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:cl2-pentagon-and-faddeev-partial",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/parity-violation-skein-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:parity-violation-skein",
@@ -9711,21 +9711,21 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:categorical-neutron-exists",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/moduli-symmetry-d4.md",
+  "block": "folio/quantum-observable-universe/mass-theory/moduli-symmetry-d4.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:moduli-symmetry-d4",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/moduli-symmetry-d4.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/moduli-symmetry-d4.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9740,7 +9740,7 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:categorical-proton-unique",
@@ -9758,7 +9758,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/moduli-symmetry-d4-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/moduli-symmetry-d4-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:moduli-symmetry-d4",
@@ -9795,7 +9795,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/rj-canonical-inner-product-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/rj-canonical-inner-product-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:rj-canonical-inner-product",
@@ -9813,11 +9813,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/torus-hopf-stability.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:torus-hopf-stability",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/torus-hopf-stability.lean",
+  "lean": "folio/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9841,7 +9841,7 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/rj-canonical-inner-product.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/rj-canonical-inner-product.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:rj-canonical-inner-product",
@@ -9850,7 +9850,7 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/knot-operator-selection-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/knot-operator-selection-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:knot-operator-selection",
@@ -9859,7 +9859,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/golden-quartet-galois-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/golden-quartet-galois-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:golden-quartet-galois",
@@ -9878,7 +9878,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/bar-apply-transfer-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/bar-apply-transfer-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:bar-apply-transfer",
@@ -9887,11 +9887,11 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:categorical-neutron-unique",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9907,11 +9907,11 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:categorical-proton-unique",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9936,11 +9936,11 @@
   "result": "warn"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/integer-stability.md",
+  "block": "folio/quantum-observable-universe/nuclear-interactions/integer-stability.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:integer-stability",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/integer-stability.lean",
+  "lean": "folio/quantum-observable-universe/nuclear-interactions/integer-stability.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9956,11 +9956,11 @@
   "result": "pass"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.md",
+  "block": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:parity-violation-skein",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -9976,7 +9976,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/weak-vertex-left-projector-proof.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/weak-vertex-left-projector-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:weak-vertex-left-projector",
@@ -9985,11 +9985,11 @@
   "result": "pass"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.md",
+  "block": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:hadron-half-life",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean",
+  "lean": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -10004,11 +10004,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.md",
+  "block": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.md",
   "chapter": "predicted-spectra",
   "kind": "corollary",
   "label": "cor:spectral-decomposition-qvalue",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "stale",
   "result": "fail"
@@ -10051,7 +10051,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:categorical-neutron-unique",
@@ -10070,7 +10070,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:categorical-neutron-exists",
@@ -10117,7 +10117,7 @@
   "result": "pass"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/gauge-conformal-invariance-proof.md",
+  "block": "folio/quantum-observable-universe/mass-theory/gauge-conformal-invariance-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:gauge-conformal-invariance",
@@ -10154,11 +10154,11 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/golden-quartet-galois.md",
+  "block": "folio/quantum-observable-universe/mass-theory/golden-quartet-galois.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:golden-quartet-galois",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/golden-quartet-galois.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/golden-quartet-galois.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -10173,17 +10173,17 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:categorical-proton-exists",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/categorical-proton-exists-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:categorical-proton-exists",
@@ -10201,7 +10201,7 @@
   "s": "unhashed"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence-proof.md",
+  "block": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence-proof.md",
   "chapter": "predicted-spectra",
   "kind": "proof",
   "label": "prf:lepton-continuant-recurrence",
@@ -10210,11 +10210,11 @@
   "result": "pass"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md",
+  "block": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:lepton-continuant-recurrence",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.lean",
+  "lean": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
@@ -10249,7 +10249,7 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/weak-vertex-left-projector.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/weak-vertex-left-projector.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:weak-vertex-left-projector",
@@ -10258,17 +10258,17 @@
   "s": "missing"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.md",
+  "block": "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:hadron-q-self-correction",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.lean",
+  "lean": "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/knot-operator-selection.md",
+  "block": "folio/quantum-observable-universe/knots-particles-confinement/knot-operator-selection.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:knot-operator-selection",
@@ -10297,21 +10297,21 @@
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/gauge-conformal-invariance.md",
+  "block": "folio/quantum-observable-universe/mass-theory/gauge-conformal-invariance.md",
   "chapter": "predicted-spectra",
   "kind": "theorem",
   "label": "thm:gauge-conformal-invariance",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/gauge-conformal-invariance.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/gauge-conformal-invariance.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"
  },
  {
-  "block": "folio/quantum-observable-universe/predicted-spectra/bar-apply-transfer.md",
+  "block": "folio/quantum-observable-universe/mass-theory/bar-apply-transfer.md",
   "chapter": "predicted-spectra",
   "kind": "proposition",
   "label": "prop:bar-apply-transfer",
-  "lean": "folio/quantum-observable-universe/predicted-spectra/bar-apply-transfer.lean",
+  "lean": "folio/quantum-observable-universe/mass-theory/bar-apply-transfer.lean",
   "criterion": "proof-narrative-lean-equiv",
   "s": "fresh",
   "result": "fail"

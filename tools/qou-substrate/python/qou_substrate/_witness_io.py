@@ -50,6 +50,56 @@ def _witness_builder_json_default(obj: Any) -> str:
         return str(obj)
 
 
+def _setdefault_provenance(out: dict, caller_file: Optional[str]) -> None:
+    """Fill the I14 provenance triple on a hand-rolled payload, never overwriting.
+
+    The I14 audit (``computations/audits/witness_provenance_audit.py``) requires
+    ``engine``, ``scriptFile`` and ``commitSha`` on every witness. A producer
+    that builds its dict by hand and writes it with ``json.dump`` gets none of
+    them, and ``q0_stamped`` is the one helper such producers already call at
+    the write site (224 of them in ``computations/``), so it is where the gap
+    closes for the whole class rather than producer by producer (bean
+    ``qou-7aum``).
+
+    ``computedAt`` is filled too. Every field is ``setdefault``: a value the producer set itself wins, so a
+    specific ``engine`` such as ``"sympy 1.14.0"`` is never downgraded. Nothing
+    numeric is touched. When the caller is not a file on disk (``<stdin>``,
+    ``<string>``) only ``engine`` is filled, because there is no script to name.
+    """
+    out.setdefault("engine", "python")
+    # computedAt as well: the accuracy scorecard
+    # (`scripts/generate-accuracy-scorecard.py --check`) refuses a witness with
+    # no usable computedAt, and hand-rolled producers never wrote one.
+    from datetime import datetime, timezone
+    out.setdefault("computedAt", datetime.now(timezone.utc).isoformat())
+    if not caller_file or caller_file.startswith("<") or not os.path.isfile(caller_file):
+        return
+    out.setdefault("scriptFile", os.path.basename(caller_file))
+    out.setdefault("scriptHash", file_content_hash(caller_file))
+    sha = _git_head_sha()
+    if sha and sha != "unknown":
+        out.setdefault("commitSha", sha)
+
+
+def _caller_under_computations(caller_file: Optional[str]) -> bool:
+    """True when ``caller_file`` is a producer script under ``computations/``.
+
+    ``atomic_write_json`` fills provenance only for such callers: a unit test,
+    a tool, or this package's own ``WitnessBuilder.save`` (which stamps its own
+    provenance) must not be named as a witness's producer.
+    """
+    if not caller_file or caller_file.startswith("<"):
+        return False
+    try:
+        p = Path(caller_file).resolve()
+        here = Path(__file__).resolve().parent
+    except OSError:
+        return False
+    if here in p.parents:
+        return False
+    return "computations" in p.parts
+
+
 def atomic_write_json(
     out_path: Union[str, Path],
     payload: Any,
@@ -72,6 +122,19 @@ def atomic_write_json(
        file in `out_path.parent`, `fsync`s it, and `os.replace`s `out_path`.
     """
     target = Path(out_path)
+    # I14 provenance (bean qou-7aum): a producer that hand-rolls its witness
+    # dict gets the provenance triple here, on a copy, with `setdefault` so
+    # its own values win. Only for `*.witness.json` dicts written by a script
+    # under computations/; caches, tests and WitnessBuilder.save are untouched.
+    if isinstance(payload, dict) and target.name.endswith(".witness.json"):
+        import sys as _sys
+        _frame = _sys._getframe(1)
+        _caller = _frame.f_code.co_filename
+        # `__main__` only: a helper module calling on another script's behalf
+        # must not be recorded as the producer.
+        if _frame.f_globals.get("__name__") == "__main__" and _caller_under_computations(_caller):
+            payload = dict(payload)
+            _setdefault_provenance(payload, _caller)
     handler = _mpf_strict_json_default if default is None else default
     serialized = (
         json.dumps(

@@ -60,6 +60,7 @@ import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
@@ -88,19 +89,17 @@ from codata_constants import (  # noqa: E402
 
 # Per-knot Vol(K) per Phase-4 SnapPy JSJ convention (T2-recommended;
 # least-bad of the three at +132 % swing).
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
-VOL_PHASE4_Z1 = mp.mpf("12.776")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 
 
 LIGHT_SERIES = [
     # (label, Z, N, m_K, vol_K)
     ("p",   1, 0, M_P_MEV,    VOL_BORROMEAN_8G),
     ("n",   0, 1, m_n_derived_3input,    VOL_BORROMEAN_8G),
-    ("D",   1, 1, M_D_MEV,    VOL_PHASE4_Z1),
-    ("T",   1, 2, M_T_MEV,    VOL_PHASE4_Z1),
-    ("3He", 2, 1, M_HE3_MEV,  VOL_PHASE4_Z2),
-    ("4He", 2, 2, M_HE4_MEV,  VOL_PHASE4_Z2),
+    ("D",   1, 1, M_D_MEV,    atom_volume(1, 1)),
+    ("T",   1, 2, M_T_MEV,    atom_volume(1, 2)),
+    ("3He", 2, 1, M_HE3_MEV,  atom_volume(2, 1)),
+    ("4He", 2, 2, M_HE4_MEV,  atom_volume(2, 2)),
 ]
 
 
@@ -155,7 +154,7 @@ def _load_chi_cache_tr_M(atom: str, n_strands: int) -> mp.mpf:
     path = COMPUTE_DIR / f"chi-{atom}-h{n_strands}-at-q0-50dps.witness.json"
     if not path.exists():
         return None
-    data = json.loads(path.read_text())
+    data = record_upstream(path, _UPSTREAM_RECORDS)
     if "tr_M_at_q0" in data:
         return mp.mpf(data["tr_M_at_q0"])
     # Per-partition; combine with y_λ from the canonical y-table.
@@ -207,7 +206,6 @@ def _verdict(rel_err: mp.mpf) -> str:
 
 def main() -> int:
     w = WitnessBuilder("gap-a4-T3-mass-pochhammer-probe", engine="mpmath")
-    w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     w.set_audit_only("docs/audits/2026-06-05-gap-a4-T3-path-b-lambda-formulation-scope.md")
     w.set_description(
         "GAP-A-4 T3 probe: test bar-symmetric q-Pochhammer "
@@ -358,6 +356,7 @@ def main() -> int:
         ),
     )
 
+    w.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     out_path = w.save()
     repo_root = COMPUTE_DIR.parent.parent
     try:

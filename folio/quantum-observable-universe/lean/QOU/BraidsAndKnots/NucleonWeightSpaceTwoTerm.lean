@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 import QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder
+import QOU.BraidsAndKnots.NucleonWeightSpaceEnd
 
 /-!
 # Two-term Cartan + pairwise electromagnetic operators on the nucleon weight spaces
@@ -699,8 +700,9 @@ theorem trace_twoTerm_with_secondOrder_eq (q c_em c_weak : R) (hq : IsUnit q)
       trace ((Kn q + c_em • (Q12n + Q23n)) * word (B₁ q) (B₂ q) w) -
         trace ((Kp q + c_em • (Q12p + Q23p)) * word (A₁ q) (A₂ q) w) := by
   simp only [Matrix.add_mul, Matrix.trace_add, Matrix.smul_mul, Matrix.trace_smul,
-    smul_eq_mul, trace_FEn_eq_EFp q hq hq2 w, trace_EFn_eq_FEp q hq hq2 w]
-  ring
+    smul_eq_mul]
+  linear_combination c_weak * trace_FEn_eq_EFp q hq hq2 w +
+    c_weak * trace_EFn_eq_FEp q hq hq2 w
 
 /-! ### 8d. Charge Traces on the Half-Twist `Δ₃` and the Borromean `V³` -/
 
@@ -925,5 +927,41 @@ theorem trace_QAdjn_borromeanVB_connected (q : R) (hq : IsUnit q) :
   grind
 
 end Charges
+
+/-! ## The arrays are the endomorphisms of `NucleonWeightSpaceEnd`
+
+Read in the standard basis of `K³`, each array is one of the two crossing operators `R₁, R₂`
+(or an inverse), with `q` a unit and `Ring.inverse q = q⁻¹`. -/
+
+section EndBridge
+
+open QOU.BraidsAndKnots.NucleonWeightSpaceEnd
+
+variable {K : Type*} [CommRing K] (q : Kˣ)
+
+/-- Coordinate evaluation of an endomorphism identity on `Fin 3 → K`. -/
+local macro "arr_eval" : tactic => `(tactic|
+  (refine LinearMap.ext fun v => funext fun a => ?_; fin_cases a <;>
+    simp [R₁, R₂, R₁Inv, R₂Inv, A₁, A₂, B₁, B₂, A₁Inv, A₂Inv, B₁Inv, B₂Inv, toLin'_apply,
+      mulVec, dotProduct, Fin.sum_univ_three, Ring.inverse_unit] <;> ring))
+
+theorem toLin'_A₁ : toLin' (A₁ (q : K)) = R₁ q := by arr_eval
+theorem toLin'_A₂ : toLin' (A₂ (q : K)) = R₂ q := by arr_eval
+theorem toLin'_B₁ : toLin' (B₁ (q : K)) = R₂ q := by arr_eval
+theorem toLin'_B₂ : toLin' (B₂ (q : K)) = R₁ q := by arr_eval
+theorem toLin'_A₁Inv : toLin' (A₁Inv (q : K)) = R₁Inv q := by arr_eval
+theorem toLin'_A₂Inv : toLin' (A₂Inv (q : K)) = R₂Inv q := by arr_eval
+theorem toLin'_B₁Inv : toLin' (B₁Inv (q : K)) = R₂Inv q := by arr_eval
+theorem toLin'_B₂Inv : toLin' (B₂Inv (q : K)) = R₁Inv q := by arr_eval
+
+theorem toLin'_borromeanV3A : toLin' (borromeanV3A (q : K)) = borromeanP q := by
+  simp only [borromeanV3A, borromeanVA, toLin'_mul, ← Module.End.mul_eq_comp, toLin'_A₁,
+    toLin'_A₂Inv, borromeanP]
+
+theorem toLin'_borromeanV3B : toLin' (borromeanV3B (q : K)) = borromeanN q := by
+  simp only [borromeanV3B, borromeanVB, toLin'_mul, ← Module.End.mul_eq_comp, toLin'_B₁,
+    toLin'_B₂Inv, borromeanN]
+
+end EndBridge
 
 end QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm

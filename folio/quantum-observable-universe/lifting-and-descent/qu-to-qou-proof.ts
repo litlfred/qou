@@ -2,8 +2,8 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:qu-to-qou",
-  title: "Proof of QU with observability and categorical lifting is a QOU",
-  uses: ["thm:qu-to-qou", "lem:unit-tangent-euler-number", "lem:riemann-hurwitz", "def:yekutieli-lifting-condition"],
+  title: "Proof of the structural properties",
+  uses: ["thm:qu-to-qou", "lem:unit-tangent-euler-number", "lem:riemann-hurwitz"],
   authorNotes: [
     { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11 (\"Split: prove, cite, remark\"): item (1) now explains the counting argument of QOU.LiftingDescent.QuToQou.descent_terminates; item (3) separates the cohomological identification from the arithmetic proved in kummer_arithmetic; items (2) and (4) cite lem:unit-tangent-euler-number and lem:riemann-hurwitz; the terminal-fibre paragraph moved to rem:qu-to-qou-terminal-fibre; the lifting criterion is now item (5). The former Poincaré–Hopf attribution to hatcher2002 was replaced by the Milnor–Stasheff citation." },
     { kind: "note", date: "2026-11-24", body: "Relocated from block prose (paper-commentary-audit drain): earlier versions of this theorem asserted a perpetual obstruction $\\kappa_n \\neq 0$ at every level of the jet-prolongation tower via a complementary-subgroup decomposition in $H^2(\\mathcal{S}, \\mathcal{B})$; that claim does not hold on closed surfaces." },

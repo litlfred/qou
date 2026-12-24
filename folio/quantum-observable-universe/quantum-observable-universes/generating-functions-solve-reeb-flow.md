@@ -4,4 +4,4 @@ The functions $\exp_q$, $\mathrm{Li}_2^q$, and the :refterm[categorical Fourier 
 2. The categorical Fourier transform diagonalises the $q$-heat equation $\partial_t u = -\Delta_q u$ across Peter–Weyl isotypic components.
 3. $\mathrm{Li}_2^q$ evaluates the volumetric expansion of the Reeb-heat flow. Under the archimedean realisation $\tau_\infty$, it produces the Bloch–Wigner dilogarithm.
 
-These three functions are the unique algebraic objects in the Habiro completion satisfying the categorical evolution equations.
+The first two are the unique algebraic objects in the Habiro completion satisfying their evolution equations. The third is not singled out in this way: its five-term relation has [independent solutions](#prop:five-term-not-rank-one).

@@ -50,9 +50,9 @@ is the external input (the exact Markov-character solve; the sympy probe). The
 choice, nothing wired; this hardens the *foundation* the D re-derivation stands
 on, it does not pick the base.
 
-Base ring (§7c): the factorisation and the root `iff` are generic
-(`CommRing` / `Field`); only the `z = 1` exclusion is archimedean (`ℝ`,
-ordering), and it lives below the wall as a separate lemma.
+Base ring (§7c): the factorisation holds over every commutative ring, the root `iff` over
+every domain, and the `z = 1` exclusion over every ordered commutative ring. The value `z_D` enters
+through its equation `(q²+1)·z_D = q³` (`IsZD`), so nothing is divided.
 
 -- Ref: [leitner2026] computations/qbeta/qbeta_admissible_functionals_bracket_probe.py
    (the exact y_(1³)(z), its two roots {q, z_D}, and z=1 excluded; 15/15)
@@ -77,43 +77,51 @@ theorem wtNumer_factor {R : Type*} [CommRing R] (q z : R) :
     wtNumer q z = (z - q) * ((q ^ 2 + 1) * z - q ^ 3) := by
   unfold wtNumer; ring
 
-/-- **Exactly two roots (domain form, denominator-free).** Over a field, the
-weight numerator vanishes iff `z = q` or `(q²+1)·z = q³` — the two admissible
-Markov parameters, before clearing the `z_D` denominator. -/
-theorem wtNumer_eq_zero_iff {R : Type*} [Field R] (q z : R) :
+/-- **Exactly two roots (denominator-free).** Over a domain, the weight numerator vanishes iff `z = q` or
+`(q²+1)·z = q³` — the two admissible Markov parameters, before solving for `z_D`. -/
+theorem wtNumer_eq_zero_iff {R : Type*} [CommRing R] [IsDomain R] (q z : R) :
     wtNumer q z = 0 ↔ z = q ∨ (q ^ 2 + 1) * z = q ^ 3 := by
   rw [wtNumer_factor, mul_eq_zero, sub_eq_zero, sub_eq_zero]
 
-/-- The **convention-D Markov parameter** `z_D = q³/(q²+1)` (Wenzl level `r = 2`). -/
-noncomputable def zD {R : Type*} [Field R] (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+/-- `zD` is a **convention-D Markov parameter** for `q` (Wenzl level `r = 2`): `(q²+1)·zD = q³`, which is
+`zD = q³/(q²+1)` without the denominator. -/
+def IsZD {R : Type*} [CommRing R] (q zD : R) : Prop := (q ^ 2 + 1) * zD = q ^ 3
 
-/-- The second admissible root is exactly `z_D` (when `q²+1 ≠ 0`):
+/-- When `q²+1` is a unit, there is a convention-D Markov parameter. -/
+theorem exists_isZD {R : Type*} [CommRing R] {q : R} (hq2 : IsUnit (q ^ 2 + 1)) : ∃ zD, IsZD q zD := by
+  obtain ⟨u, hu⟩ := hq2
+  exact ⟨↑u⁻¹ * q ^ 3, by rw [IsZD, ← hu, Units.mul_inv_cancel_left]⟩
+
+/-- The second admissible root is exactly `z_D` when `q²+1` is not a zero divisor:
 `(q²+1)·z = q³ ↔ z = z_D`. -/
-theorem second_root_eq_zD {R : Type*} [Field R] (q z : R) (hq2 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 2 + 1) * z = q ^ 3 ↔ z = zD q := by
-  rw [zD, eq_div_iff hq2, mul_comm]
+theorem second_root_eq_zD {R : Type*} [CommRing R] {q zD : R} (z : R) (hq2 : IsLeftRegular (q ^ 2 + 1))
+    (hD : IsZD q zD) : (q ^ 2 + 1) * z = q ^ 3 ↔ z = zD :=
+  ⟨fun h => hq2 (h.trans hD.symm), fun h => h ▸ hD⟩
 
 /-- **(COMPLETENESS) The `(1³)`-weight numerator has EXACTLY two roots `{q, z_D}`.**
-For `q` with `q²+1 ≠ 0`, `N(q,z) = 0 ↔ z = q ∨ z = z_D`. This is the closed
+Over a domain with `q²+1 ≠ 0`, `N(q,z) = 0 ↔ z = q ∨ z = z_D`. This is the closed
 admissible set: the base functional under convention D is one of exactly two —
 the augmentation (`z = q`) or the Markov trace at `z_D` — and no third. -/
-theorem admissible_markov_param_iff {R : Type*} [Field R] (q z : R)
-    (hq2 : q ^ 2 + 1 ≠ 0) :
-    wtNumer q z = 0 ↔ z = q ∨ z = zD q := by
-  rw [wtNumer_eq_zero_iff, second_root_eq_zD q z hq2]
+theorem admissible_markov_param_iff {R : Type*} [CommRing R] [IsDomain R] {q zD : R} (z : R)
+    (hq2 : q ^ 2 + 1 ≠ 0) (hD : IsZD q zD) :
+    wtNumer q z = 0 ↔ z = q ∨ z = zD := by
+  rw [wtNumer_eq_zero_iff, second_root_eq_zD z (isRegular_of_ne_zero hq2).left hD]
 
-/-! ### Archimedean exclusion of the coordinate-sum evaluation `z = 1` -/
+/-! ### Ordered rings: exclusion of the coordinate-sum evaluation `z = 1` -/
 
-/-- Over `ℝ` the denominator `q⁴+q²+1` and the factor `q²+1` never vanish, so the
-weight and its numerator share their roots. -/
-theorem q_sq_add_one_ne_zero (q : ℝ) : q ^ 2 + 1 ≠ 0 := by positivity
+section Ordered
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- Over an ordered commutative ring the factor `q²+1` is positive, so it never vanishes. -/
+theorem q_sq_add_one_ne_zero (q : R) : q ^ 2 + 1 ≠ 0 := by positivity
 
 /-- **`z = 1` is NOT a root on the substrate window** `1 < q` with
-`q³ − q² − 1 < 0` (i.e. `q` below the supergolden ratio `≈ 1.4656`; the substrate
+`q³ − q² − 1 < 0` (over `ℝ`: `q` below the supergolden ratio `≈ 1.4656`; the substrate
 `q₀ ≈ 1.110` is well inside). Hence the coordinate-sum functional `net = tr_M`
 at `z = 1` does **not** descend to the two-row quotient — it is neither
 admissible root. `N(q,1) = (1−q)·(q²+1−q³) < 0`. -/
-theorem one_not_root {q : ℝ} (h1 : 1 < q) (hplastic : q ^ 3 - q ^ 2 - 1 < 0) :
+theorem one_not_root {q : R} (h1 : 1 < q) (hplastic : q ^ 3 - q ^ 2 - 1 < 0) :
     wtNumer q 1 ≠ 0 := by
   have hval : wtNumer q 1 = (1 - q) * (q ^ 2 + 1 - q ^ 3) := by
     rw [wtNumer_factor]; ring
@@ -124,50 +132,47 @@ theorem one_not_root {q : ℝ} (h1 : 1 < q) (hplastic : q ^ 3 - q ^ 2 - 1 < 0) :
 
 /-- **(CAPSTONE) Convention-D base admissibility is closed at exactly two Markov
 parameters, and `z = 1` (the coordinate sum `net`) is excluded.** On the
-substrate window (`1 < q`, `q` below the supergolden ratio), the `(1³)`-weight
+substrate window (`1 < q`, `q³ < q² + 1`), the `(1³)`-weight
 numerator vanishes at exactly `z = q` and `z = z_D`, and not at `z = 1`. This is
 the Lean form of `qou-99qc`'s measured completeness — the base functional of the
 convention-D Q_β ladder is one of exactly two (augmentation `z = q`, or Markov
 trace at `z_D`), and the ansatz's coordinate-sum base is structurally excluded. -/
-theorem conventionD_base_completeness {q : ℝ} (h1 : 1 < q)
+theorem conventionD_base_completeness {q zD : R} (hD : IsZD q zD) (h1 : 1 < q)
     (hplastic : q ^ 3 - q ^ 2 - 1 < 0) :
-    (∀ z : ℝ, wtNumer q z = 0 ↔ z = q ∨ z = zD q) ∧ wtNumer q 1 ≠ 0 :=
-  ⟨fun z => admissible_markov_param_iff q z (q_sq_add_one_ne_zero q),
+    (∀ z : R, wtNumer q z = 0 ↔ z = q ∨ z = zD) ∧ wtNumer q 1 ≠ 0 :=
+  ⟨fun z => admissible_markov_param_iff z (q_sq_add_one_ne_zero q) hD,
    one_not_root h1 hplastic⟩
 
-/-- For every `q > 0` over any linearly ordered field, `z_D(q) < q` since
+/-- For every `q > 0` over an ordered commutative ring, `z_D(q) < q` since
 `q³ < q³ + q`. -/
-theorem zD_lt_q {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 0 < q) :
-    zD q < q := by
-  have hden : (0 : K) < q ^ 2 + 1 := by positivity
-  rw [zD, div_lt_iff₀ hden]
-  nlinarith
+theorem zD_lt_q {q zD : R} (hD : IsZD q zD) (hq : 0 < q) : zD < q := by
+  have hden : (0 : R) < q ^ 2 + 1 := by positivity
+  refine lt_of_mul_lt_mul_left ?_ hden.le
+  rw [hD]
+  linarith
 
 /-- **Interval characterisation of the negative `(1³)` weight (`qou-cds1`, `#6361`).**
-Over any linearly ordered field with `q > 0`, the `(1³)` weight numerator
+Over an ordered commutative ring with `q > 0`, the `(1³)` weight numerator
 `wtNumer q z = (z - q)((q² + 1)z - q³)` is strictly negative if and only if `z`
 lies strictly between the two admissible roots `z_D(q) < z < q`. Outside the
 closed interval `[z_D(q), q]` (including `z_C < 1/2 < z_D(q)` for `q > 1`),
 `wtNumer q z > 0`. -/
-theorem wtNumer_neg_iff_between_zD_and_q
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 0 < q) (z : K) :
-    wtNumer q z < 0 ↔ zD q < z ∧ z < q := by
-  have hden : (0 : K) < q ^ 2 + 1 := by positivity
-  have hlt : zD q < q := zD_lt_q hq
-  have hfac : wtNumer q z = (q ^ 2 + 1) * ((z - q) * (z - zD q)) := by
-    rw [wtNumer_factor, zD]
-    field_simp
-  rw [hfac, mul_neg_iff]
-  have hden_not_neg : ¬ (q ^ 2 + 1 < 0) := not_lt.mpr (le_of_lt hden)
-  simp only [hden, true_and, hden_not_neg, false_and, or_false]
-  rw [mul_neg_iff]
+theorem wtNumer_neg_iff_between_zD_and_q {q zD : R} (hD : IsZD q zD) (hq : 0 < q) (z : R) :
+    wtNumer q z < 0 ↔ zD < z ∧ z < q := by
+  have hden : (0 : R) < q ^ 2 + 1 := by positivity
+  have hlt : zD < q := zD_lt_q hD hq
+  have hfac : wtNumer q z = (q ^ 2 + 1) * ((z - q) * (z - zD)) := by
+    unfold IsZD at hD
+    rw [wtNumer_factor]
+    linear_combination (z - q) * hD
+  rw [hfac, ← neg_pos, ← mul_neg, mul_pos_iff_of_pos_left hden, neg_pos, mul_neg_iff]
   constructor
   · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩)
     · exfalso; linarith
     · exact ⟨by linarith, by linarith⟩
   · rintro ⟨hz1, hz2⟩
     exact Or.inr ⟨by linarith, by linarith⟩
+
+end Ordered
 
 end QOU.QBeta.AdmissibleRoots

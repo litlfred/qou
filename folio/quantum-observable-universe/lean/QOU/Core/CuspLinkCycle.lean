@@ -85,10 +85,9 @@ theorem cuspReach_edgeCorner (hwf : G.WellFormed) {pair : Fin n → Fin 4 → SL
 `φ` closes after `N` steps with trivial holonomy, and no two vertex vectors of one
 tetrahedron are proportional, the walk round the edge ends at the corner it started from. -/
 theorem edgeCorner_closed (hwf : G.WellFormed) {pair : Fin n → Fin 4 → SL2C}
-    (W : Fin n × Fin 4 → ℂ × ℂ) (ψ : Fin n × Fin 4 → ℂ) (hψ : ∀ c, ψ c ≠ 0)
-    (hpv : ∀ i k m, m ≠ k → ∃ d : ℂ, linSL (pair i k) (W (i, m)) =
-      d • W ((G.partner i k).1, G.perm i k m) ∧
-        d ^ 2 * ψ ((G.partner i k).1, G.perm i k m) = ψ (i, m))
+    (W : Fin n × Fin 4 → ℂ × ℂ)
+    (hpv : ∀ i k m, m ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair i k) (W (i, m)) =
+      d • W ((G.partner i k).1, G.perm i k m))
     (hnd : ∀ i a b (κ : ℂ), W (i, a) = κ • W (i, b) → a = b)
     {c₀ : Fin n × Fin 4} (φ : Flag n) (m : Fin 4) (hk : m ≠ φ.2.1) (hl : m ≠ φ.2.2) {h : SL2C}
     (hr : CuspReach G pair c₀ (φ.1, m) h) {N : ℕ} (hN : G.next^[N] φ = φ)
@@ -97,12 +96,8 @@ theorem edgeCorner_closed (hwf : G.WellFormed) {pair : Fin n → Fin 4 → SL2C}
   have hrN := cuspReach_edgeCorner hwf φ m hk hl hr N
   rw [hhol, mul_one] at hrN
   have hfst : (edgeCorner G φ m N).1 = φ.1 := by rw [edgeCorner_fst, hN]
-  obtain ⟨κ₁, h₁, -⟩ := cuspReach_vertex W ψ hψ hpv hrN
-  obtain ⟨κ₂, h₂, hψ₂⟩ := cuspReach_vertex W ψ hψ hpv hr
-  have hκ₂ : κ₂ ≠ 0 := by
-    rintro rfl
-    rw [zero_pow two_ne_zero, zero_mul] at hψ₂
-    exact hψ _ hψ₂
+  obtain ⟨κ₁, -, h₁⟩ := cuspReach_vertex_ne W hpv hrN
+  obtain ⟨κ₂, hκ₂, h₂⟩ := cuspReach_vertex_ne W hpv hr
   have hW : W (φ.1, (edgeCorner G φ m N).2) = (κ₁ * κ₂⁻¹) • W (φ.1, m) := by
     have e1 : linSL h (W (φ.1, (edgeCorner G φ m N).2)) = (κ₁ * κ₂⁻¹) • linSL h (W (φ.1, m)) := by
       have hc : edgeCorner G φ m N = (φ.1, (edgeCorner G φ m N).2) := Prod.ext hfst rfl

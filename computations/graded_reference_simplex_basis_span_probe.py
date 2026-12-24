@@ -101,7 +101,7 @@ import sympy as sp  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 A_MAX = 8
 PIN = (2, 3, 4)                    # the three points the simplex solve uses
@@ -127,6 +127,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = Q_MP
     print("graded_reference_simplex_basis_span_probe")
     print("=" * 78)

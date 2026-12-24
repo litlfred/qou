@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-16T02:37:14.289131+00:00",
-  "commitSha": "c144dca416188b1cee3a74b2ff8dbf6b60819f55",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T23:13:52.999737+00:00",
+  "commitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "assertions": [
     {
       "name": "lr_table_dimension_identity",
@@ -76,22 +76,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 19,
   "computation": "branching-pushforward-entangled-support",
   "scriptFile": "branching_pushforward_entangled_support_probe.py",
-  "scriptHash": "0fd22346e22f",
-  "scriptCommitSha": "8915df70373b54a4008bbd98a8e56ee3adf71d26",
+  "scriptHash": "12a84306401e",
+  "scriptCommitSha": "1cebe64309089ae0be581f23b0e3571f1db62683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -100,6 +102,7 @@
     "reproduce": "python3 -u computations/probes/branching_pushforward_entangled_support_probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0_anchor_reason": "all inputs are proton-pinned committed witnesses; no q0 arithmetic here",
   "description": "PROBE (bean qou-7dal): on committed data the convention-D Markov weights satisfy the LR weight identity Σ_λ y_λ c^λ_{μν} = y_μ y_ν (S_6 ⊃ S_3×S_3, 9 pairs, to 1e-48); the deuteron's free product characters ARE the LR pushforward of the nucleon characters; hence tr_M(free) = tr_M(p)^Z tr_M(n)^N for D/T/3He/4He; Σ y f = 1 at n=6,9,12; the y-weighted entangled support is exactly the two-row support; T and 3He deviate differently. Nothing selected, nothing fitted, nothing wired.",
   "weight_family": "markov_y_lambda_convention_D",
@@ -283,27 +286,27 @@
       "lambda": [
         6
       ],
-      "chi_free_witness": "1.5513064682004775733400041715565838634937585726284",
-      "lr_pushforward": "1.5513064682004775733400041715565838634937585726284",
-      "abs_dev": "3.9471e-50"
+      "chi_free_witness": "1.5513064682004775733400041715565838634937585726283",
+      "lr_pushforward": "1.5513064682004775733400041715565838634937585726283",
+      "abs_dev": "1.5477e-51"
     },
     {
       "lambda": [
         5,
         1
       ],
-      "chi_free_witness": "0.72222319547663343251347893677940906919180389075582",
-      "lr_pushforward": "0.72222319547663343251347893677940906919180389075584",
-      "abs_dev": "1.729e-50"
+      "chi_free_witness": "0.7222231954766334325134789367794090691918038907558",
+      "lr_pushforward": "0.7222231954766334325134789367794090691918038907558",
+      "abs_dev": "1.8852e-51"
     },
     {
       "lambda": [
         4,
         2
       ],
-      "chi_free_witness": "0.82659166702554648129002182549834801191414346754892",
-      "lr_pushforward": "0.82659166702554648129002182549834801191414346754893",
-      "abs_dev": "6.5145e-51"
+      "chi_free_witness": "0.82659166702554648129002182549834801191414346754888",
+      "lr_pushforward": "0.82659166702554648129002182549834801191414346754888",
+      "abs_dev": "4.3096e-51"
     },
     {
       "lambda": [
@@ -311,18 +314,18 @@
         1,
         1
       ],
-      "chi_free_witness": "-2.8133263317193534457867808083023876346566998957614",
+      "chi_free_witness": "-2.8133263317193534457867808083023876346566998957613",
       "lr_pushforward": "-2.8133263317193534457867808083023876346566998957613",
-      "abs_dev": "7.2423e-50"
+      "abs_dev": "7.9354e-51"
     },
     {
       "lambda": [
         3,
         3
       ],
-      "chi_free_witness": "1.6556749397493906221165470602755228062160981494215",
+      "chi_free_witness": "1.6556749397493906221165470602755228062160981494214",
       "lr_pushforward": "1.6556749397493906221165470602755228062160981494214",
-      "abs_dev": "5.0246e-50"
+      "abs_dev": "1.2258e-50"
     },
     {
       "lambda": [
@@ -330,9 +333,9 @@
         2,
         1
       ],
-      "chi_free_witness": "-0.089833625420115395706083967429905079519892136322515",
-      "lr_pushforward": "-0.089833625420115395706083967429905079519892136322513",
-      "abs_dev": "1.9192e-51"
+      "chi_free_witness": "-0.0898336254201153957060839674299050795198921363225",
+      "lr_pushforward": "-0.0898336254201153957060839674299050795198921363225",
+      "abs_dev": "2.9138e-52"
     },
     {
       "lambda": [
@@ -343,7 +346,7 @@
       ],
       "chi_free_witness": "-1.453730354789606657392900083615821011017361821925",
       "lr_pushforward": "-1.453730354789606657392900083615821011017361821925",
-      "abs_dev": "2.7371e-50"
+      "abs_dev": "2.6249e-50"
     },
     {
       "lambda": [
@@ -351,9 +354,9 @@
         2,
         2
       ],
-      "chi_free_witness": "0.77762536791912660023010658965790678908304049819181",
-      "lr_pushforward": "0.77762536791912660023010658965790678908304049819181",
-      "abs_dev": "1.2595e-51"
+      "chi_free_witness": "0.77762536791912660023010658965790678908304049819182",
+      "lr_pushforward": "0.77762536791912660023010658965790678908304049819182",
+      "abs_dev": "4.6724e-51"
     },
     {
       "lambda": [
@@ -362,9 +365,9 @@
         1,
         1
       ],
-      "chi_free_witness": "1.3081380721250292477974620795672986184204238901556",
-      "lr_pushforward": "1.3081380721250292477974620795672986184204238901556",
-      "abs_dev": "4.2968e-50"
+      "chi_free_witness": "1.3081380721250292477974620795672986184204238901557",
+      "lr_pushforward": "1.3081380721250292477974620795672986184204238901557",
+      "abs_dev": "4.4576e-50"
     },
     {
       "lambda": [
@@ -376,7 +379,7 @@
       ],
       "chi_free_witness": "1.2037696005761161990209191908483596756980843133626",
       "lr_pushforward": "1.2037696005761161990209191908483596756980843133626",
-      "abs_dev": "4.6257e-50"
+      "abs_dev": "3.077e-50"
     },
     {
       "lambda": [
@@ -387,14 +390,14 @@
         1,
         1
       ],
-      "chi_free_witness": "0.67325689637021355145356370093896784636070092139872",
-      "lr_pushforward": "0.67325689637021355145356370093896784636070092139872",
-      "abs_dev": "2.0347e-51"
+      "chi_free_witness": "0.67325689637021355145356370093896784636070092139874",
+      "lr_pushforward": "0.67325689637021355145356370093896784636070092139874",
+      "abs_dev": "1.5223e-51"
     }
   ],
-  "branching_worst_abs_dev": "7.2423e-50",
-  "tr_M_proton": "0.62932840220292191816534574677848592760021940063436",
-  "tr_M_neutron": "0.47513351715568221250609023267500579955840763470875",
+  "branching_worst_abs_dev": "4.4576e-50",
+  "tr_M_proton": "0.62932840220292191816534574677848592760021940063437",
+  "tr_M_neutron": "0.47513351715568221250609023267500579955840763470872",
   "q0_from_y_witness": "1.1099785827513808075916690956107688798744991218736",
   "z_D": "0.61268803714646525159582986394589924802630839154509",
   "h": "0.20906029879563931543084621312967494385975749526306",
@@ -413,12 +416,12 @@
         ]
       ],
       "reading3_violations_free": [],
-      "ratio_tr_atom_over_tr_free": "0.50822978937673896257799579765589360389830839091657",
+      "ratio_tr_atom_over_tr_free": "0.50822978937673896257799579765589360389830839091656",
       "bond_product_z_plus_d": "0.50822978937673896257799579765589360389830839091657",
       "bond_chain_kinds": [
         "pn"
       ],
-      "bond_product_abs_dev": "2.7965e-51",
+      "bond_product_abs_dev": "3.9774e-51",
       "Z": 1,
       "N": 1,
       "n_strands": 6,
@@ -456,14 +459,14 @@
           "y_delta": "0.000987605681785220391192201894584"
         }
       ],
-      "tr_M_atom": "0.15196833920423160759266569775106614127124096465526",
-      "tr_M_free": "0.29901501718464007670216042677098383227494947439702",
-      "weighted_deviation_sum": "-0.14704667798040846910949472901991769100370850974176",
-      "tr_p_pow_Z_tr_n_pow_N": "0.29901501718464007670216042677098383227494947439703",
-      "factorisation_abs_dev": "6.6207e-51",
+      "tr_M_atom": "0.15196833920423160759266569775106614127124096465525",
+      "tr_M_free": "0.29901501718464007670216042677098383227494947439701",
+      "weighted_deviation_sum": "-0.14704667798040846910949472901991769100370850974175",
+      "tr_p_pow_Z_tr_n_pow_N": "0.29901501718464007670216042677098383227494947439702",
+      "factorisation_abs_dev": "1.031e-50",
       "chi_witness": {
-        "computedAt": "2026-09-07T11:36:23.937707+00:00",
-        "commitSha": "6e9557d5cebd",
+        "computedAt": "2026-11-21T12:55:43.751315+00:00",
+        "commitSha": "2cf8025d65f4",
         "description": "Full H_6 chi^λ(β_K) for D (Z=1, N=1), both atom (include_inter=True) and free (include_inter=False) configs. precision=m"
       }
     },
@@ -479,13 +482,13 @@
         ]
       ],
       "reading3_violations_free": [],
-      "ratio_tr_atom_over_tr_free": "0.20513564044864976892685000166038351176091031419586",
+      "ratio_tr_atom_over_tr_free": "0.20513564044864976892685000166038351176091031419587",
       "bond_product_z_plus_d": "0.20513564044864976892685000166038351176091031419587",
       "bond_chain_kinds": [
         "pn",
         "nn"
       ],
-      "bond_product_abs_dev": "8.8347e-51",
+      "bond_product_abs_dev": "1.7588e-51",
       "Z": 1,
       "N": 2,
       "n_strands": 9,
@@ -524,14 +527,14 @@
           "y_delta": "-0.00831562955240038496391523393788"
         }
       ],
-      "tr_M_atom": "0.029144042360972065357254218791869844065838803564738",
-      "tr_M_free": "0.14207205679730479747049860425505585620688877446834",
-      "weighted_deviation_sum": "-0.1129280144363327321132443854631860121410499709036",
-      "tr_p_pow_Z_tr_n_pow_N": "0.14207205679730479747049860425505585620688877446834",
-      "factorisation_abs_dev": "6.9726e-51",
+      "tr_M_atom": "0.029144042360972065357254218791869844065838803564737",
+      "tr_M_free": "0.14207205679730479747049860425505585620688877446833",
+      "weighted_deviation_sum": "-0.11292801443633273211324438546318601214104997090359",
+      "tr_p_pow_Z_tr_n_pow_N": "0.14207205679730479747049860425505585620688877446833",
+      "factorisation_abs_dev": "1.5528e-51",
       "chi_witness": {
-        "computedAt": "2026-09-07T11:38:54.012979+00:00",
-        "commitSha": "6e9557d5cebd",
+        "computedAt": "2026-11-21T12:55:45.043868+00:00",
+        "commitSha": "2cf8025d65f4",
         "description": "Full H_9 chi^λ(β_K) for T (Z=1, N=2), both atom (include_inter=True) and free (include_inter=False) configs. precision=m"
       }
     },
@@ -547,13 +550,13 @@
         ]
       ],
       "reading3_violations_free": [],
-      "ratio_tr_atom_over_tr_free": "0.31138631207259565241288839663309982228956162859607",
+      "ratio_tr_atom_over_tr_free": "0.31138631207259565241288839663309982228956162859606",
       "bond_product_z_plus_d": "0.31138631207259565241288839663309982228956162859607",
       "bond_chain_kinds": [
         "pp",
         "pn"
       ],
-      "bond_product_abs_dev": "5.2255e-51",
+      "bond_product_abs_dev": "1.1197e-50",
       "Z": 2,
       "N": 1,
       "n_strands": 9,
@@ -592,14 +595,14 @@
           "y_delta": "-0.0115934196890538856811860062277"
         }
       ],
-      "tr_M_atom": "0.058596253654436380218956715452130256830877107284185",
-      "tr_M_free": "0.18817864299948877926347903714586689992069257358945",
+      "tr_M_atom": "0.058596253654436380218956715452130256830877107284181",
+      "tr_M_free": "0.18817864299948877926347903714586689992069257358944",
       "weighted_deviation_sum": "-0.12958238934505239904452232169373664308981546630526",
       "tr_p_pow_Z_tr_n_pow_N": "0.18817864299948877926347903714586689992069257358944",
-      "factorisation_abs_dev": "4.5982e-51",
+      "factorisation_abs_dev": "2.8952e-52",
       "chi_witness": {
-        "computedAt": "2026-09-07T11:38:55.460990+00:00",
-        "commitSha": "6e9557d5cebd",
+        "computedAt": "2026-11-21T12:55:46.252103+00:00",
+        "commitSha": "2cf8025d65f4",
         "description": "Full H_9 chi^λ(β_K) for 3He (Z=2, N=1), both atom (include_inter=True) and free (include_inter=False) configs. precision"
       }
     },
@@ -622,7 +625,7 @@
         "pn",
         "nn"
       ],
-      "bond_product_abs_dev": "6.4837e-51",
+      "bond_product_abs_dev": "9.9177e-51",
       "Z": 2,
       "N": 2,
       "n_strands": 12,
@@ -661,14 +664,14 @@
           "y_delta": "-0.0170439392633978114497344641393"
         }
       ],
-      "tr_M_atom": "0.011237417659767421564199549374410607269662696081262",
-      "tr_M_free": "0.089409980501930600382047565819885657048241375217184",
-      "weighted_deviation_sum": "-0.078172562842163178817848016445475049778578679135922",
-      "tr_p_pow_Z_tr_n_pow_N": "0.089409980501930600382047565819885657048241375217184",
-      "factorisation_abs_dev": "3.5125e-52",
+      "tr_M_atom": "0.01123741765976742156419954937441060726966269608126",
+      "tr_M_free": "0.089409980501930600382047565819885657048241375217176",
+      "weighted_deviation_sum": "-0.078172562842163178817848016445475049778578679135916",
+      "tr_p_pow_Z_tr_n_pow_N": "0.089409980501930600382047565819885657048241375217176",
+      "factorisation_abs_dev": "3.1659e-52",
       "chi_witness": {
-        "computedAt": "2026-09-07T13:10:05.078278+00:00",
-        "commitSha": "a4fcf64a10d5",
+        "computedAt": "2026-11-21T13:43:19.263772+00:00",
+        "commitSha": "dc60cf674c89",
         "description": "Full H_12 chi^λ(β_K) for 4He (Z=2, N=2), both atom (include_inter=True) and free (include_inter=False) configs. precisio"
       }
     }

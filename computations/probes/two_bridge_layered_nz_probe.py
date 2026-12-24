@@ -60,7 +60,6 @@ from nz_gluing_from_braid_monodromy_probe import (  # noqa: E402
 )
 
 set_compute_dps()
-mp.dps = 50
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -287,6 +286,46 @@ def complete_structure(tets, gl, N, erows, seed=0, tries=40):
         if not all(abs(sum(mp.arg(corner_value(cand[i], ty)) for (i, ty) in cl) - 2 * mp.pi)
                    < mp.mpf(10) ** -30 for cl in classes_corners):
             continue
+        # Polish accepted root to full working precision via analytical-Jacobian
+        # complex Newton in flint.acb so 70-dps PSLQ sees zero rootfind noise.
+        import flint
+        eq_rows = list(chosen[:N - 1]) + [hr[nt[0]][0]]
+        if len(eq_rows) < N:
+            k_extra = 1
+            while len(eq_rows) < N and k_extra < len(nt):
+                eq_rows.append(hr[nt[k_extra]][0]); k_extra += 1
+        if len(eq_rows) == N:
+            wd = max(70, mp.dps) + 20
+            out_s = wd - 5
+            with flint.ctx.workdps(wd):
+                one = flint.acb(1)
+                z_a = [flint.acb(mp.nstr(mp.re(z), wd), mp.nstr(mp.im(z), wd)) for z in cand]
+                for _ in range(8):
+                    inv_z = [one / zj for zj in z_a]
+                    inv_1mz = [one / (one - zj) for zj in z_a]
+                    F_vec, J_rows = [], []
+                    max_r = flint.arb(0)
+                    for (a_, b_, sgn) in eq_rows:
+                        P = flint.acb(sgn)
+                        for j in range(N):
+                            if a_[j]: P = P * (z_a[j] ** a_[j])
+                            if b_[j]: P = P * ((one - z_a[j]) ** b_[j])
+                        res = P - one
+                        if abs(res) > max_r:
+                            max_r = abs(res)
+                        F_vec.append([res])
+                        J_rows.append([P * (a_[j] * inv_z[j] - b_[j] * inv_1mz[j]) for j in range(N)])
+                    if max_r < flint.arb(10) ** (-(mp.dps + 8)):
+                        break
+                    try:
+                        step = flint.acb_mat(J_rows).solve(flint.acb_mat(F_vec))
+                    except ZeroDivisionError:
+                        break
+                    z_a = [flint.acb((z_a[j] - step[j, 0]).real.mid(), (z_a[j] - step[j, 0]).imag.mid()) for j in range(N)]
+                cand = [
+                    mp.mpc(mp.mpf(z.real.mid().str(out_s, radius=False)), mp.mpf(z.imag.mid().str(out_s, radius=False)))
+                    for z in z_a
+                ]
         return cand
     return None
 
@@ -361,48 +400,95 @@ def describe_fold(tets, g):
     return out
 
 
+_SEARCH_CTX = {}
+
+
+def _eval_fold_pair(idx):
+    tets = _SEARCH_CTX["tets"]
+    N = _SEARCH_CTX["N"]
+    base_gl = _SEARCH_CTX["base_gl"]
+    gb, gt = _SEARCH_CTX["pairs"][idx]
+    gl = dict(base_gl); gl.update(gb); gl.update(gt)
+    assert len(gl) == 4 * N
+    links, _ = cusp_links(tets, gl)
+    if not all(chi == 0 for (_, chi) in links.values()):
+        return (idx, 0, None)
+    if len(links) != 1:
+        return (idx, 1, None)
+    free, tors = h1_invariants(tets, gl)
+    if not (free == 1 and not tors):
+        return (idx, 2, None)
+    classes = edge_classes(tets, gl)
+    erows = edge_rows(tets, classes)
+    shapes = complete_structure(tets, gl, N, erows)
+    if shapes is None:
+        return (idx, 3, None)
+    vol = sum(bloch_wigner(z) for z in shapes)
+    nflat = sum(1 for z in shapes if abs(mp.im(z)) < mp.mpf(10) ** -25)
+    return (idx, 4, dict(
+        gl=gl, gb=gb, gt=gt,
+        shapes=[mp.nstr(z, mp.dps + 5) for z in shapes],
+        vol=mp.nstr(vol, mp.dps + 5),
+        erows=erows, classes=classes, nflat=nflat,
+    ))
+
+
 def two_bridge_search(word, label, vol_ref=None, max_solutions=200):
+    import multiprocessing as mpr
+    from concurrent.futures import ProcessPoolExecutor
+
     tets = pillowcase_layers(word)
     N = len(tets)
     base_gl = glue_layers(tets)
     bots = fold_candidates(tets, "bot")
     tops = fold_candidates(tets, "top")
     print(f"\n[{label}] word={word}: {N} tetrahedra, {len(bots)}×{len(tops)} fold candidates")
+    pairs = [(gb, gt) for gb in bots for gt in tops]
+    _SEARCH_CTX["tets"] = tets
+    _SEARCH_CTX["N"] = N
+    _SEARCH_CTX["base_gl"] = base_gl
+    _SEARCH_CTX["pairs"] = pairs
     stats = {"total": 0, "torus_cusps": 0, "one_cusp": 0, "h1_Z": 0, "geometric": 0}
     found = []
-    for gb in bots:
-        for gt in tops:
+    nproc = min(4, os.cpu_count() or 1)
+    # Process in deterministic order using a sliding window of worker futures so
+    # slow folds never stall a chunk barrier while preserving exact serial stats.
+    window = max(nproc * 3, 12)
+    with ProcessPoolExecutor(max_workers=nproc, mp_context=mpr.get_context("fork")) as ex:
+        futs = {}
+        next_submit = 0
+        while next_submit < min(window, len(pairs)):
+            futs[next_submit] = ex.submit(_eval_fold_pair, next_submit)
+            next_submit += 1
+        stop = False
+        for idx in range(len(pairs)):
+            _idx, stage, rec = futs.pop(idx).result()
+            if next_submit < len(pairs) and not stop:
+                futs[next_submit] = ex.submit(_eval_fold_pair, next_submit)
+                next_submit += 1
             stats["total"] += 1
-            gl = dict(base_gl); gl.update(gb); gl.update(gt)
-            assert len(gl) == 4 * N
-            links, cusp_of = cusp_links(tets, gl)
-            if not all(chi == 0 for (_, chi) in links.values()):
-                continue
-            stats["torus_cusps"] += 1
-            if len(links) != 1:
-                continue
-            stats["one_cusp"] += 1
-            free, tors = h1_invariants(tets, gl)
-            if not (free == 1 and not tors):
-                continue
-            stats["h1_Z"] += 1
-            classes = edge_classes(tets, gl)
-            erows = edge_rows(tets, classes)
-            shapes = complete_structure(tets, gl, N, erows)
-            if shapes is None:
-                continue
-            stats["geometric"] += 1
-            vol = sum(bloch_wigner(z) for z in shapes)
-            nflat = sum(1 for z in shapes if abs(mp.im(z)) < mp.mpf(10) ** -25)
-            found.append(dict(gl=gl, gb=gb, gt=gt, shapes=shapes, vol=vol, erows=erows, classes=classes, nflat=nflat))
-            print(f"  geometric candidate #{stats['geometric']} (flat {nflat}): Vol = {mp.nstr(vol, 25)}"
-                  + (f"  (ref {mp.nstr(vol_ref, 25)}, diff {mp.nstr(abs(vol - vol_ref), 3)})" if vol_ref else ""))
-            hit = vol_ref is not None and abs(vol - vol_ref) < mp.mpf(10) ** -25
-            if stats["geometric"] >= max_solutions or hit:
-                break
-        if stats["geometric"] >= max_solutions or (found and vol_ref is not None
-                                                  and abs(found[-1]["vol"] - vol_ref) < mp.mpf(10) ** -25):
-            break
+            if stage >= 1:
+                stats["torus_cusps"] += 1
+            if stage >= 2:
+                stats["one_cusp"] += 1
+            if stage >= 3:
+                stats["h1_Z"] += 1
+            if stage == 4:
+                stats["geometric"] += 1
+                rec["shapes"] = [mp.mpmathify(s) for s in rec["shapes"]]
+                rec["vol"] = mp.mpf(rec["vol"])
+                found.append(rec)
+                vol = rec["vol"]
+                nflat = rec["nflat"]
+                print(f"  geometric candidate #{stats['geometric']} (flat {nflat}): Vol = {mp.nstr(vol, 25)}"
+                      + (f"  (ref {mp.nstr(vol_ref, 25)}, diff {mp.nstr(abs(vol - vol_ref), 3)})" if vol_ref else ""))
+                hit = vol_ref is not None and abs(vol - vol_ref) < mp.mpf(10) ** -25
+                if stats["geometric"] >= max_solutions or hit:
+                    stop = True
+                    for f in futs.values():
+                        f.cancel()
+                    break
+    _SEARCH_CTX.clear()
     print(f"  stats: {stats}")
     return tets, found, stats
 

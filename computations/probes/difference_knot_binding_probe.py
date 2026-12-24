@@ -52,7 +52,7 @@ Ref: docs/audits/2026-06-13-9b-h1-exponent-location-refuted.md  (why the
      algebraic trace route is exhausted — motivates the geometric attack)
 Ref: computations/binding_volume_difference_probe.py
 Ref: computations/binding_link_volumes.py
-Ref: folio/quantum-observable-universe/mass-theory/conj-canonical-knot-id-sdp.md
+Ref: folio/quantum-observable-universe/mass-archimedean-realisation/conj-canonical-knot-id-sdp.md
 """
 from __future__ import annotations
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
@@ -75,6 +75,12 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+)
 
 HERE = Path(__file__).resolve().parent
 
