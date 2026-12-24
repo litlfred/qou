@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-23T11:47:36Z
-updated_at: 2026-12-23T15:47:55Z
+updated_at: 2026-12-24T03:43:06Z
 parent: qou-pcit
 ---
 The lemma that the hyperbolic volume of closures is not linear on H_n(q) was split from lem:degree-one-braid-trivial-volume, whose other clauses are proved in Lean (qou-unlk). It still cites two facts.
@@ -28,3 +28,5 @@ Filed by thread "Clear stalled milestone items, part 1", https://claude.ai/code/
 2026-12-23: the geometric half is proved in Lean. PR 18313 (with the merge steward): the space glued from the ideal tetrahedra is complete hyperbolic of finite volume, for every placed gluing that satisfies its conditions; applied to 4_1, 5_2 and the Borromean rings. Issue 18315, branch claude/ideal-tetrahedra-simplices-2026-12-23: that space is homeomorphic to Glue.Space (Glue.ofGluing D.toGluing) R 2 of PR 18275 (gluedTets_homeomorph), and the space collapsed from the figure-eight diagram is complete hyperbolic of finite volume (figureEightDiagram_isHyperbolic). Still open, so this bean stays open: the homeomorphism of that space with the knot complement (PR 18275's thread); IsHyperbolicOfFiniteVolume.of_homeomorph then gives the theorem. The collapse of the 5_2 diagram is not matched with the 3-tetrahedron gluing here. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-23: PR 18313 merged (9938928d3e, 15:06Z). Still open: the homeomorphism with the knot complement (PR 18275's thread).
+
+2026-12-24: proved in Lean with nothing cited, PR #18701 (issue #18700): QOU.LinkCarrier.volume_linear_iff. The paper text is on branch claude/closed-braid-volume-text-2026-12-24 and waits for an owner card.
