@@ -236,6 +236,41 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T00:52:04.782Z&quot;,
       &quot;reviewed_sha&quot;: &quot;c61ec1d1366f43874b19102b0aed068eedaaa459&quot;,
       &quot;evidence&quot;: &quot;TetrahedronMirrorInvariance.lean:129-139 package: qint/qfact/triSq/racahSum/sixjSq invariant under q-&gt;q^-1 for all labels over any comm ring with q a unit (md:1 field, q!=0), twist ratio = q^4, inverted by mirror, differs for q&gt;1 over ordered ring; same claims as md items 1-3&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5121aa5330c4&quot;,
+        &quot;ts&quot;: &quot;dafc45992db7&quot;,
+        &quot;lean&quot;: &quot;eed2f9326801&quot;,
+        &quot;lean_statement&quot;: &quot;5b001ca73f5c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:commring-wording-review-2026-12-24&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;26324d2e5f8e71604a8d97d214a4b042ddd9ef7b&quot;,
+      &quot;evidence&quot;: &quot;tetrahedron_mirror_invariance_package: [CommRing K], q a unit; invariance of quantum integers, factorials, squared triangle coefficients, q-Racah sum and squared 6j; twist ratio q^4, inverted by the mirror; the inequality over an ordered commutative ring with q &gt; 1. Lean divides with a total inverse; the text assumes the denominators are units, where the two agree.&quot;,
+      &quot;notes&quot;: &quot;Re-review after &#39;field&#39; became &#39;commutative ring&#39; and &#39;nonzero&#39; became &#39;unit&#39;. Same agent that made the wording change, so not an independent review.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5121aa5330c4&quot;,
+        &quot;ts&quot;: &quot;dafc45992db7&quot;,
+        &quot;lean&quot;: &quot;eed2f9326801&quot;,
+        &quot;lean_statement&quot;: &quot;5b001ca73f5c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:antigravity-w7-independent-review-2026-12-24&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-24T15:03:36.836Z&quot;,
+      &quot;evidence&quot;: &quot;Independent check of QOU.Nuclear.TetrahedronMirrorInvariance.tetrahedron_mirror_invariance_package (TetrahedronMirrorInvariance.lean:129) against tetrahedron-mirror-invariance.md: [CommRing K] with unit q : Kˣ proves qint/qfact/triSq/racahSum/sixjSq q &lt;-&gt; q^-1 invariance, twistRatio = q^4, mirror inversion, and twistRatio p^-1 != twistRatio p for p &gt; 1 over an ordered commutative ring (IsStrictOrderedRing F); paper&#39;s explicit unit hypothesis on denominator factorials matches Ring.inverse agreement. Sorry-free.&quot;,
+      &quot;notes&quot;: &quot;Independent narrative-Lean verification by Antigravity W7 (did not author PR #18787): restated commutative-ring/unit wording matches Lean theorem statements verbatim.&quot;,
+      &quot;reviewed_tree&quot;: &quot;26324d2e5f8e71604a8d97d214a4b042ddd9ef7b&quot;
     }
   ]
 }</pre></dd>

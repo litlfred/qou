@@ -26,7 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-connection-unique",
     "papers/quantum-observable-universe/blocks/def-categorical-connection",
-    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists"
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists-braided"
   ],
   "text": "categorical-connection-unique-proof.md",
   "provenance": "authored"
@@ -68,7 +69,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \omega(ab)
   \;=\; \bigl(\nabla_2(a)\,b + a\,\nabla_2(b)\bigr) - \bigl(\nabla_1(a)\,b + a\,\nabla_1(b)\bigr)
   \;=\; \omega(a)\,b + a\,\omega(b).</code></pre>
-<p>So <code class="language-math math-inline">\omega</code> lies in the <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">\mathrm{Der}\bigl(A, A \otimes \Omega^1(A)\bigr)</code> of morphisms satisfying the Leibniz rule. Conversely, adding such a derivation to a connection gives a connection, by the same additivity. The set of connections is therefore closed under the translations by <code class="language-math math-inline">\mathrm{Der}(A, A \otimes \Omega^1(A))</code>, and any two connections differ by exactly one of them, which is the affine structure in the statement. Existence of at least one connection is the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-connection-exists">existence result</a>, so the space is nonempty.</p>
+<p>So <code class="language-math math-inline">\omega</code> lies in the <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">\mathrm{Der}\bigl(A, A \otimes \Omega^1(A)\bigr)</code> of morphisms satisfying the Leibniz rule. Conversely, adding such a derivation to a connection gives a connection, by the same additivity. The set of connections is therefore closed under the translations by <code class="language-math math-inline">\mathrm{Der}(A, A \otimes \Omega^1(A))</code>, and any two connections differ by exactly one of them, which is the affine structure in the statement. At least one connection exists: for a commutative algebra by the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-connection-exists">existence result</a>, and for any algebra object whose multiplication has a kernel by the <a href="../../../../../en/quantum-observable-universe/#prop:categorical-connection-exists-braided">universal first-order calculus</a>, whose differential <code class="language-math math-inline">d</code> is a connection in the bimodule sense. So the space is nonempty.</p>
 <p><em>What the identification with <code class="language-math math-inline">\Omega^1(A) \otimes \mathrm{Ad}(A)</code> would need.</em> If <code class="language-math math-inline">\Omega^1(A)</code> is the universal first-order calculus, its universal property identifies <code class="language-math math-inline">\mathrm{Der}(A, M)</code> with the bimodule maps <code class="language-math math-inline">\Omega^1(A) \to M</code> for every bimodule <code class="language-math math-inline">M</code>; here <code class="language-math math-inline">M = A \otimes \Omega^1(A)</code>. Rewriting those bimodule maps as <code class="language-math math-inline">\Omega^1(A) \otimes \mathrm{Ad}(A)</code> needs further input, for instance that <code class="language-math math-inline">\Omega^1(A)</code> is finitely generated projective so that the hom can be written as a tensor product with a dual, and an identification of the resulting coefficient object with the adjoint object. Neither is established in this chapter, which is why the statement reads the difference as an <code class="language-math math-inline">\mathrm{Ad}(A)</code>-valued <code class="language-math math-inline">1</code>-form only where that identification is made. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
@@ -80,7 +81,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:categorical-connection-unique</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of uniqueness of categorical connections up to gauge</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-unique</li><li>papers/quantum-observable-universe/blocks/def-categorical-connection</li><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-exists</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-unique</li><li>papers/quantum-observable-universe/blocks/def-categorical-connection</li><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-exists</li><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-exists-braided</li></ul></dd>
 <dt>text</dt><dd>categorical-connection-unique-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

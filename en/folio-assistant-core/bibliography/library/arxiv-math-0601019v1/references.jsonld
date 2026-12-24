@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0601019v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:math/0601019v1 [math.CO] 1 Jan 2006",
+      "dcterms:creator": [
+        "Borodin, Alexei"
+      ],
+      "dcterms:issued": "D:20180829",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0601019",
+      "dcterms:abstract": "Periodic Schur process is a generalization of the Schur proc ess intro- duced in [OR1] (math.CO/0107056). W e compute its correlati on functions and their bulk scaling limits, and discuss several applications incl uding asymptotic analysis of uniform measures on cylindric partitions, time-dependent extensions of the discrete sine kernel, and bulk limit behavior of certain measures on p artitions introduced in [NO] (hep-th/0306238) in connection with supersymmetric g auge theories.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0601019v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0601019v1"
+    }
+  ]
+}

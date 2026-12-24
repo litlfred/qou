@@ -1951,16 +1951,16 @@
       "heading": false
     },
     {
-      "term": "mallows measure",
-      "heading": true
-    },
-    {
       "term": "frac left",
       "heading": false
     },
     {
       "term": "frac right",
       "heading": false
+    },
+    {
+      "term": "mallows measure",
+      "heading": true
     },
     {
       "term": "frac sqrt",

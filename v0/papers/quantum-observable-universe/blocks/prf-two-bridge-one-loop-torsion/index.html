@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:two-bridge-one-loop-torsion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-two-bridge-one-loop-torsion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-bridge-one-loop-torsion",
+  "kind": "proof",
+  "title": "Proof that the $1$-loop invariant of a $2$-bridge knot is the inverse adjoint torsion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-bridge-one-loop-torsion"
+  ],
+  "text": "two-bridge-one-loop-torsion-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-two-bridge-one-loop-torsion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:two-bridge-one-loop-torsion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-two-bridge-one-loop-torsion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:two-bridge-one-loop-torsion">en/quantum-observable-universe/#prf:two-bridge-one-loop-torsion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the <code class="language-math math-inline">1</code>-loop invariant of a <code class="language-math math-inline">2</code>-bridge knot is the inverse adjoint torsion.</strong> Both sides are the same derivative. The equations of the triangulation determine each segment variable from the ones before it, so they leave one free number, <code class="language-math math-inline">x_1</code>, and one closing condition. The <code class="language-math math-inline">1</code>-loop determinant and the inverse torsion both measure how fast the closing condition fails when <code class="language-math math-inline">x_1</code> moves.</p>
+<p><strong>The recursion.</strong> Eliminate from the gluing equations the shapes that a single equation determines. What remains is one equation for each segment, and it involves only <code class="language-math math-inline">x_{i-1}</code>, <code class="language-math math-inline">x_i</code> and <code class="language-math math-inline">x_{i+1}</code>. Solved for the last of these, it reads</p>
+<pre><code class="language-math math-display">  x_{i+1} = x_i + 1 - \frac{x_i}{x_{i-1}} \quad (\ell_{i+1} = \ell_i), \qquad
+  x_{i+1} = x_i + \frac{x_{i-1}(x_i - 1)^2}{x_{i-1} - x_i} \quad (\ell_{i+1} \ne \ell_i),</code></pre>
+<p>and it starts with <code class="language-math math-inline">x_2 = x_1 + 1</code> or <code class="language-math math-inline">x_2 = x_1 + (x_1 - 1)^2</code>. The equation of the last segment says that the next value vanishes, <code class="language-math math-inline">x_{n-1} = 0</code>. Now replace <code class="language-math math-inline">x_1</code> by <code class="language-math math-inline">x_1 + \varepsilon</code> with <code class="language-math math-inline">\varepsilon^2 = 0</code> and run the recursion again. The last value becomes <code class="language-math math-inline">\delta\,\varepsilon</code>, and <code class="language-math math-inline">\delta = dx_{n-1}/dx_1</code> is the number that both sides will produce.</p>
+<p><strong>The <code class="language-math math-inline">1</code>-loop determinant.</strong> The elimination above also acts on the matrix. Each eliminated shape is a unit pivot, so the determinant becomes a product of units times the determinant of a smaller matrix, the Hessian of the potential of the diagram in the variables <code class="language-math math-inline">\log x_i</code>. The Hessian is the logarithmic derivative of the segment equations. Apply it to the direction in which the recursion moves the <code class="language-math math-inline">x_i</code>: every segment equation except the last still holds, so only the last entry survives, and it is a multiple of <code class="language-math math-inline">\delta</code>. The Hessian is tridiagonal, so this one vector determines its determinant, which is <code class="language-math math-inline">\pm\,\delta</code> divided by <code class="language-math math-inline">\prod_{1&#x3C;i&#x3C;n-1}(x_i/x_{i-1} - 1)</code>. The pivots contribute the same product times <code class="language-math math-inline">\prod \zeta^f</code> for one explicit flattening. The product cancels, and the <code class="language-math math-inline">1</code>-loop determinant is <code class="language-math math-inline">\pm\,\delta \prod \zeta^f</code>.</p>
+<p><strong>Any flattening.</strong> Write the shapes of the solution as ratios of Ptolemy coordinates, one for each edge of <code class="language-math math-inline">\mathcal{T}_D</code>. In each tetrahedron <code class="language-math math-inline">\zeta, \zeta', \zeta''</code> are then proportional, up to sign, to the products over the three pairs of opposite edges. In <code class="language-math math-inline">\prod \zeta^f</code> the coordinate of an edge appears to the power that is the sum of <code class="language-math math-inline">f</code> around that edge. This sum is <code class="language-math math-inline">2</code> for every flattening, so <code class="language-math math-inline">\prod \zeta^f</code> changes at most by a sign.</p>
+<p><strong>The representation.</strong> Label the regions of <code class="language-math math-inline">D</code> by matrices, starting from the meridian <code class="language-math math-inline">\begin{pmatrix} 1 &#x26; 1 \\ 0 &#x26; 1 \end{pmatrix}</code> and a second parabolic matrix with lower left entry <code class="language-math math-inline">\pm(x_1 - 1)</code>. Each crossing determines the label of one new region. The recursion for the <code class="language-math math-inline">x_i</code> is what keeps the labels in one normal form from level to level, and <code class="language-math math-inline">x_{n-1} = 0</code> is exactly the condition that the last label agrees with the outer region. So Dehn's relations hold, which proves item 1.</p>
+<p><strong>The torsion.</strong> Moving <code class="language-math math-inline">x_1</code> also deforms these labels. All relations of the crossings hold for the deformed labels, and only the closing relation fails, by a multiple of <code class="language-math math-inline">\delta</code>. In the adjoint complex this deformation is a cochain whose coboundary is concentrated in the closing relation. The torsion compares the bases of the complex. Evaluate its determinant on the three infinitesimal conjugations, on this deformation and two others that move the starting matrices, and on the unit vectors of the remaining generators. The matrix is then block triangular, and its determinant is <code class="language-math math-inline">\pm\,\delta/2</code> times the factors that belong to the test data. Because the closed diagram is a knot, the strand that ends in the middle column is not the one that starts there, and this makes the pairing with the boundary torus nonzero where it is needed. Hence <code class="language-math math-inline">2/\tau = \pm\,\delta</code>, and the two values agree. <code class="language-math math-inline">\square</code></p>
+<p><strong>Example.</strong> For the figure-eight knot <code class="language-math math-inline">n = 3</code>, and the closing condition is <code class="language-math math-inline">x_2 = x_1 + (x_1 - 1)^2 = x_1^2 - x_1 + 1 = 0</code>. Then <code class="language-math math-inline">\delta = 2x_1 - 1 = \pm\sqrt{-3}</code>, and the <code class="language-math math-inline">1</code>-loop invariant is <code class="language-math math-inline">\pm\sqrt{-3}/2</code>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/two-bridge-one-loop-torsion-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/two-bridge-one-loop-torsion-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:two-bridge-one-loop-torsion</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the $1$-loop invariant of a $2$-bridge knot is the inverse adjoint torsion</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-two-bridge-one-loop-torsion</dd>
+<dt>text</dt><dd>two-bridge-one-loop-torsion-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

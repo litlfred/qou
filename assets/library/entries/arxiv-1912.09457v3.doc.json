@@ -633,12 +633,12 @@
           "heading": false
         },
         {
-          "term": "questions",
-          "heading": true
-        },
-        {
           "term": "nullity",
           "heading": false
+        },
+        {
+          "term": "questions",
+          "heading": true
         },
         {
           "term": "ideals",

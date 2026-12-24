@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:twisted-legendre-picard-fuchs</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twisted-legendre-picard-fuchs",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twisted-legendre-picard-fuchs",
+  "kind": "proof",
+  "title": "Proof: the twisted Legendre period satisfies Gauss's hypergeometric equation with parameters $(\\alpha, 3\\alpha - 1, 2\\alpha)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-legendre-picard-fuchs"
+  ],
+  "text": "twisted-legendre-picard-fuchs-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-twisted-legendre-picard-fuchs/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:twisted-legendre-picard-fuchs</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-twisted-legendre-picard-fuchs</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:twisted-legendre-picard-fuchs">en/quantum-observable-universe/#prf:twisted-legendre-picard-fuchs</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the twisted Legendre period satisfies Gauss's hypergeometric equation with parameters <code class="language-math math-inline">(\alpha, 3\alpha - 1, 2\alpha)</code>.</strong> A Picard--Fuchs equation for a period <code class="language-math math-inline">\int \Phi\, dx</code> is a differential operator in <code class="language-math math-inline">\lambda</code> that sends the integrand to an exact form in <code class="language-math math-inline">x</code>, because the integral of an exact form over a closed cycle is zero. So the work is to find the operator and the primitive.</p>
+<p>The integrand depends on <code class="language-math math-inline">\lambda</code> only through <code class="language-math math-inline">u = x - \lambda</code>, so <code class="language-math math-inline">\partial_\lambda \Phi = \alpha\Phi/u</code> and <code class="language-math math-inline">\partial_\lambda^2 \Phi = \alpha(\alpha + 1)\Phi/u^2</code>. In <code class="language-math math-inline">x</code> the rule is <code class="language-math math-inline">\partial_x \Phi = -\alpha (f'/f)\Phi</code>, so for a rational function <code class="language-math math-inline">h</code> the derivative <code class="language-math math-inline">\partial_x(h\Phi)</code> equals <code class="language-math math-inline">(h' - \alpha h f'/f)\Phi</code>. Try the primitive <code class="language-math math-inline">h = N/u</code> with <code class="language-math math-inline">N = \alpha x(x - 1)</code>. Because <code class="language-math math-inline">f = x(x-1)u</code>, the quotient <code class="language-math math-inline">f'/f</code> is <code class="language-math math-inline">(2x - 1)/(x(x-1)) + 1/u</code>, and every term of <code class="language-math math-inline">\partial_x(h\Phi)</code> has denominator dividing <code class="language-math math-inline">u^2</code>.</p>
+<p>Multiply both sides of the operator equation by <code class="language-math math-inline">u^2/\Phi</code>. The left side becomes the left side of the displayed polynomial identity, and the right side becomes <code class="language-math math-inline">N'u - N - \alpha^2 f'</code>. Both are polynomials in <code class="language-math math-inline">x</code> of degree at most <code class="language-math math-inline">2</code> with coefficients in <code class="language-math math-inline">\mathbb{Z}[\alpha, \lambda]</code>, and expanding them gives the same coefficients. No division by <code class="language-math math-inline">2</code>, <code class="language-math math-inline">\alpha</code> or <code class="language-math math-inline">\lambda(1-\lambda)</code> occurs, so the identity holds over every commutative ring.</p>
+<p>The Gauss parameters are read off by matching. The <code class="language-math math-inline">\Phi</code> coefficient gives <code class="language-math math-inline">ab = \alpha(3\alpha - 1)</code>. The <code class="language-math math-inline">\partial_\lambda</code> coefficient is <code class="language-math math-inline">c - (a + b + 1)\lambda</code>, and with <code class="language-math math-inline">(a, b, c) = (\alpha, 3\alpha-1, 2\alpha)</code> it equals <code class="language-math math-inline">2\alpha - 4\alpha\lambda = 2\alpha(1 - 2\lambda)</code>, as required. At <code class="language-math math-inline">\alpha = \tfrac12</code> this gives <code class="language-math math-inline">b = \tfrac32 - 1 = \tfrac12</code>, <code class="language-math math-inline">c = 1</code> and <code class="language-math math-inline">ab = \tfrac14</code>. The exponent differences are linear in <code class="language-math math-inline">\alpha</code> and follow by subtraction.</p>
+<p>All three exponent differences are <code class="language-math math-inline">\pm(1 - 2\alpha)</code>. So the Schwarz map of the family is a triangle map with three equal angles <code class="language-math math-inline">\pi|1 - 2\alpha|</code>, and at <code class="language-math math-inline">\alpha = \tfrac12</code> the angles are zero, giving the ideal triangle of <code class="language-math math-inline">\Gamma(2)</code>. This is why the twisted family interpolates the elliptic monodromy of the previous proposition. The statement is the algebraic half: that the formal integral is a period of a rank-two local system realising reduced Burau at <code class="language-math math-inline">t = e^{2\pi i \alpha}</code> is Kohno's analytic theorem <span class="cite" data-keys="kohno1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kohno1987/">Kohno 1987</a>]</span>, and it is not formalised here.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/twisted-legendre-picard-fuchs-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/twisted-legendre-picard-fuchs-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:twisted-legendre-picard-fuchs</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the twisted Legendre period satisfies Gauss's hypergeometric equation with parameters $(\alpha, 3\alpha - 1, 2\alpha)$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-twisted-legendre-picard-fuchs</dd>
+<dt>text</dt><dd>twisted-legendre-picard-fuchs-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

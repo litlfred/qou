@@ -230,12 +230,12 @@
           "heading": false
         },
         {
-          "term": "non-isometric",
-          "heading": true
-        },
-        {
           "term": "truncated tetrahedra",
           "heading": false
+        },
+        {
+          "term": "non-isometric",
+          "heading": true
         },
         {
           "term": "closed surface",

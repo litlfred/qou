@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ex:electron-pair-pressure</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-electron-pair-pressure",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:electron-pair-pressure",
+  "kind": "example",
+  "title": "Задача: the interacting pressure of an electron–positron pair",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ex-two-photon-crystal-pressure",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-interacting-quantum-pressure"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-interacting-quantum-pressure",
+  "tags": [
+    "zadachi",
+    "electron",
+    "positron",
+    "quantum-pressure",
+    "interacting",
+    "divided-powers",
+    "worked-problem"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ElectronPairPressure.volume_defect",
+  "text": "electron-pair-pressure.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/ex-electron-pair-pressure/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>ex:electron-pair-pressure</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-electron-pair-pressure</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:electron-pair-pressure">en/quantum-observable-universe/#ex:electron-pair-pressure</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example I.8.119</span> <strong>Задача: the interacting pressure of an electron–positron pair.</strong> <strong>Problem.</strong> Take the smallest network on which a charge can change the <a href="../../../../../en/quantum-observable-universe/#def:quantum-pressure">quantum pressure</a>: a region of one site <code class="language-math math-inline">x</code>, and one added site <code class="language-math math-inline">v</code>, with symmetric kernel <code class="language-math math-inline">G(x,x) = a</code>, <code class="language-math math-inline">G(v,v) = d</code>, <code class="language-math math-inline">G(x,v) = G(v,x) = c</code>. The knot states are the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> <code class="language-math math-inline">e^-</code> (charge <code class="language-math math-inline">-1</code>, traced weight <code class="language-math math-inline">w_-</code>) and the positron <code class="language-math math-inline">e^+</code> (charge <code class="language-math math-inline">+1</code>, weight <code class="language-math math-inline">w_+</code>). Compute the two-knot partition functions of <a href="../../../../../en/quantum-observable-universe/#prop:interacting-quantum-pressure">the interacting pressure</a> on <code class="language-math math-inline">\{x\}</code> and on <code class="language-math math-inline">\{x, v\}</code>, and the defect of the volume step between them.</p>
+<p><strong>Solution.</strong> <em>Step 1: pair energies.</em> A source <code class="language-math math-inline">J = (J_x, J_v)</code> has pair energy <code class="language-math math-inline">J^{\mathsf T} G J = J_x^2 a + 2J_xJ_v c + J_v^2 d</code>. Two like charges on one site have <code class="language-math math-inline">J = (\pm 2, 0)</code> or <code class="language-math math-inline">(0, \pm 2)</code> and energy <code class="language-math math-inline">4a</code> or <code class="language-math math-inline">4d</code>; a neutral pair on one site has <code class="language-math math-inline">J = 0</code> and energy <code class="language-math math-inline">0</code>; like charges split over the two sites have energy <code class="language-math math-inline">a + d + 2c</code>; opposite charges split have <code class="language-math math-inline">a + d - 2c</code>.</p>
+<p><em>Step 2: the partition functions.</em> A configuration is a multiset of two labels in <code class="language-math math-inline">\mathrm{sites} \times \{e^-, e^+\}</code>, weighted by <code class="language-math math-inline">\prod \gamma_{k(x,s)}(w_s)</code> and by the Boltzmann series <code class="language-math math-inline">\mathcal{B}</code> of its pair energy, with <code class="language-math math-inline">\mathcal{B}(0) = 1</code>. Write <code class="language-math math-inline">\Gamma = \gamma_2(w_-) + \gamma_2(w_+)</code>. On <code class="language-math math-inline">\{x\}</code> there are three configurations:</p>
+<pre><code class="language-math math-display">  Z_2(\{x\}) = \Gamma\,\mathcal{B}(4a) + w_-w_+ .</code></pre>
+<p>On <code class="language-math math-inline">\{x, v\}</code> there are ten. Using <code class="language-math math-inline">w_\pm^2 = 2\gamma_2(w_\pm)</code> for the split like pairs,</p>
+<pre><code class="language-math math-display">  Z_2(\{x, v\}) = \Gamma\bigl(\mathcal{B}(4a) + \mathcal{B}(4d) + 2\mathcal{B}(a + d + 2c)\bigr) + 2w_-w_+\bigl(1 + \mathcal{B}(a + d - 2c)\bigr).</code></pre>
+<p><em>Step 3: the volume defect.</em> For free knots the volume step is <code class="language-math math-inline">|U|^N Z(U') = |U'|^N Z(U)</code>; here <code class="language-math math-inline">N = 2</code>, <code class="language-math math-inline">|U| = 1</code>, <code class="language-math math-inline">|U'| = 2</code>, so it reads <code class="language-math math-inline">Z_2(\{x,v\}) = 4Z_2(\{x\})</code>. Subtracting,</p>
+<pre><code class="language-math math-display">  Z_2(\{x, v\}) - 4Z_2(\{x\}) = \Gamma\bigl(\mathcal{B}(4d) - 3\mathcal{B}(4a) + 2\mathcal{B}(a + d + 2c)\bigr) + 2w_-w_+\bigl(\mathcal{B}(a + d - 2c) - 1\bigr).</code></pre>
+<p>With no interaction, <code class="language-math math-inline">\mathcal{B} \equiv 1</code>, the defect is <code class="language-math math-inline">0</code>: the ideal-gas law <code class="language-math math-inline">P_qV_q = 2T_q</code>. On a homogeneous network (<code class="language-math math-inline">d = a</code>) it is <code class="language-math math-inline">2\Gamma\bigl(\mathcal{B}(2a + 2c) - \mathcal{B}(4a)\bigr) + 2w_-w_+\bigl(\mathcal{B}(2a - 2c) - 1\bigr)</code>.</p>
+<p><strong>Reading.</strong> The defect has two parts. Like charges gain from spreading out: two electrons on one site cost <code class="language-math math-inline">4a</code>, split they cost <code class="language-math math-inline">2a + 2c</code>. Opposite charges lose from spreading out: a neutral pair on one site costs nothing, split it costs <code class="language-math math-inline">2a - 2c</code>. The interacting pressure of the pair is the balance of the two, and no factorial is inverted. In the two-photon aether of <a href="../../../../../en/quantum-observable-universe/#ex:two-photon-crystal-pressure">the previous problem</a>, this pair exists only when the electron-channel coefficient <code class="language-math math-inline">\varphi_{01}^A\varphi_0^B + \varphi_1^A\varphi_{01}^B</code> is non-zero. That is the route by which the six colour weights reach the thermodynamic pressure.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/electron-pair-pressure.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/electron-pair-pressure.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>ex:electron-pair-pressure</dd>
+<dt>kind</dt><dd>example</dd>
+<dt>title</dt><dd>Задача: the interacting pressure of an electron–positron pair</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/ex-two-photon-crystal-pressure</li><li>papers/quantum-observable-universe/blocks/def-electron-knot</li><li>papers/quantum-observable-universe/blocks/def-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/prop-interacting-quantum-pressure</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-interacting-quantum-pressure</dd>
+<dt>tags</dt><dd><ul><li>zadachi</li><li>electron</li><li>positron</li><li>quantum-pressure</li><li>interacting</li><li>divided-powers</li><li>worked-problem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.ElectronPairPressure.volume_defect</dd>
+<dt>text</dt><dd>electron-pair-pressure.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

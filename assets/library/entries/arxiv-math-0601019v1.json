@@ -1,0 +1,747 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-math-0601019v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 1)",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-000-front-matter-page-1.md",
+      "narrative": null,
+      "content": "arXiv:math/0601019v1  [math.CO]  1 Jan 2006\nPERIODIC SCHUR PROCESS AND CYLINDRIC P ARTITIONS\nAlexei Borodin\nAbstract. Periodic Schur process is a generalization of the Schur proc ess intro-\nduced in [OR1] (math.CO/0107056). W e compute its correlati on functions and their\nbulk scaling limits, and discuss several applications incl uding asymptotic analysis of\nuniform measures on cylindric partitions, time-dependent extensions of the discrete\nsine kernel, and bulk limit behavior of certain measures on p artitions introduced in\n[NO] (hep-th/0306238) in connection with supersymmetric g auge theori",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 2)",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-001-front-matter-page-2.md",
+      "narrative": null,
+      "content": "2 ALEXEI BORODIN\nThe leftmost one is a schematic image of an ordinary partition — a way of rep-\nresenting a natural number as an unordered sum of natural summ ands.1 Partitions\ncan also be viewed as ways of inscribing weakly decreasing nonnegativ e integers\ninto unit intervals ﬁlling the half-line so that the total number of nonz ero entries is\nﬁnite.\nThe middle picture represents a plane partition — a way of ﬁlling the boxes of\nthe square grid in the quarter plane with nonnegative integers so th at the numbers\ndo not increase as we move to inﬁnity in the directions of the axes, an d the total",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 3)",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-002-front-matter-page-3.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 3\nThis family includes two previously obtained in [OR1] and [BO2] extension s as\nspecial cases. Such abundance of two-dimensional extensions is r ather unexpected:\nIn all previously known examples, probabilistic models yielded only one e xtension\nper model, and for most one-dimensional determinantal point proc esses no more\nthan one extension is known.\nThe second application is a computation of the correlation functions and their\nbulk scaling limits for a measure on (ordinary) partitions introduced in [NO] in\nconnection with certain supersymmetri",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 4)",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-003-front-matter-page-4.md",
+      "narrative": null,
+      "content": "4 ALEXEI BORODIN\nmapped to the space of point conﬁgurations in {1,...,N } × Z′ via\n(λ,S ) ↦→\n{\nS +λ(1)\ni −i + 1\n2\n}\ni≥1 ⊔... ⊔\n{\nS +λ(N )\ni −i + 1\n2\n}\ni≥1.\nIn other words, all points of the random point conﬁguration of the periodic Schur\nprocess are shifted by an independent integral valued random var iableS distributed\nas above. Here z is a new complex parameter.\nThe normalization constant of the S-distribution is the inverse of one of the\nJacobi theta-functions\nθ3(z;t) =\n∑\nS∈Z\nzSt\nS2\n2 =\n∏\nn≥1\n(1 −tn)\n∏\nn= 1\n2, 3\n2, 5\n2,...\n(1 +tnz)(1 +tn/z),\nsee e.g. [Er, 13.19(16)]. We assume that z ⁄= −t±",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 5)",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/sec-004-front-matter-page-5.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 5\n[BR] for other proofs. Note that the argument presented in this p aper provides an\nindependent proof of this result.\nLet us point out that Theorem A is not particularly trivial even in the s implest\ncase of the uniform measure on partitions, which arises when all spe cializationsa[k]\nandb[k] are trivial. Then one readily sees that oﬀ-diagonal values of the co rrelation\nkernel vanish, and the statement reduces to the fact that the s hift-mixed version of\nthe uniform measure on partitions is equivalent to the product of co untably many\nindependen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 6)",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/sec-005-front-matter-page-6.md",
+      "narrative": null,
+      "content": "6 ALEXEI BORODIN\nNote that the limit correlation functions are invariant with respect t o simulta-\nneous shifts of the “space variables” xi.\nThe assumption Am =Bm is crucial here; without this condition being satisﬁed\neven the integrals above may become meaningless because the deno minators would\nbe allowed to vanish on the integration contours.\nIt is rather unusual that the limit can be computed in such generality .\nBefore proceeding to cylindric partitions, let us describe in more det ail the two\nother applications of Theorems A and B mentioned earlier.\nRecall that a classical theorem proved",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 7)",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-006-front-matter-page-7.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 7\nAs for the second application, we consider a probability measure on t he set of\nall partitions given by the formula, see [NO, §6.2],\nMµ,t(λ) =\n∏\nn≥1\n(1 −tn)1−µ2\n·t|λ| ∏\n□∈λ\nh(□ )2 −µ2\nh(□ )2 , λ ∈ Y.\nHere µ ∈ iR and t ∈ (0, 1) are the parameters, the product is taken over all\nboxes of the Young diagram λ, and h(□ ) denotes the length of the hook rooted at\nthe box □ .\nOne remarkable feature of this measure is that it interpolates betw een the uni-\nform measure on partitions, which appears at µ = 0, and the (poissonized) Plancherel\nmeasure on par",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 8)",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-007-front-matter-page-8.md",
+      "narrative": null,
+      "content": "8 ALEXEI BORODIN\n4 3 3 2 1 1\n34\n1\n12245\nWe will denote by N the period of the sequences above. For any integer m, let\nm(N ) be the smallest positive integer such that m ≡m(N ) mod N .\nProposition. For any proﬁle {A[k]}N\nk=1, {B[k]}N\nk=1 as above we have\n∑\ncylindric partitions π\nof the given proﬁle\ns|π| =\n∏\nn≥1\n1\n1 −snN\n∏\np∈1,N:A[p ]=1\nq∈1,N :B[q ]=1\n1\n1 −s(p−q)(N )+(n−1)N .\nHere | · | denotes the norm (=the sum of ﬁlling numbers ) of cylindric partitions.\nWe were unable to ﬁnd this formula in the literature, although it may we ll fol-\nlow from more reﬁned results of [GK]. In the limit when the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 9)",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/sec-008-front-matter-page-9.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 9\nTheorem C. In the limit s → 1, the correlation functions of the uniform measure\non cylindric partitions with a given proﬁle {A[k],B [k]}N\nk=1 have a limit in the follow-\ning sense: Choose x1(s),...,x n(s) ∈ Z + 1\n2 such that as s → 1, N | lns| ·xk(s) →γ\nfor all k = 1,...,n and some γ ∈ R, and all pairwise distances xi −xj are inde-\npendent of s. Then for any τ1,...,τ n ∈ {1,...,N }\nlim\ns→1−\nρn(τ1,x 1(s);...,τ n,xn(s)) = det\n[\nK(γ)\nτi,τj (xi −xj)\n]n\ni,j=1\nwhere the correlation kernel has the form\nK(γ)\nσ,τ (d) =\n\n\n\n1\n2πi\n∫\nΓ κ\n(1 −ζ)B(σ,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 10)",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-009-front-matter-page-10.md",
+      "narrative": null,
+      "content": "10 ALEXEI BORODIN\nTo conclude the introduction, let us mention two circles of questions which we\ndo not discuss in this paper, but which are certainly very interesting .\nThe existence of limit correlation functions which decay fast enough when the\ndistance between the arguments grows, is a strong indication for t he existence of a\nlimit shape of the corresponding random (ordinary, plane or cylindric) partitio ns.\nSuch a decay is present in all the cases we considered. The limit densit y function\nallows one to predict what the limit shape would look like (see, for examp le, Com-\nment 3 after Th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 11)",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/sec-010-front-matter-page-11.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 11\nWe will use the term periodic Schur process for this measure.\nIt is clear that without loss of generality we may consider only the dist ribution\nofλ’s. Indeed, by making some of the specializations a[k],b [k] trivial 9 we can force\nany given µ(· ) to coincide with a neighboring λ(· ).\nThe periodic Schur process as deﬁned above is not symmetric with re spect to the\ncircular shifts λ(k) ↦→λ(k+l mod N ). This lack of symmetry can be easily repaired.\nIntroduce new specializations ~a[m],~b[m] of Λ by assigning the following values to\nthe power sums",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 12)",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/sec-011-front-matter-page-12.md",
+      "narrative": null,
+      "content": "12 ALEXEI BORODIN\nProposition 1.1. The partition function of the periodic Schur process has the form\nZ(N,t,a,b ) =\n∏\nn≥1\n1\n1 −tn exp\n\n\n∞∑\nn=1\nn\n( ∑\n1≤l<k≤N\nan[k]bn[l] + tnAnBn\n1 −tn\n)\n\n=\n∏\nn≥1\n1\n1 −snN exp\n\n\n∞∑\nn=1\nn\n1 −snN\nN∑\nk,l=1\n(\n1k>ls(k−l)n + 1k≤ls(N +k−l)n\n)\n~an[k]~bn[l]\n\n.\nRemark 1.2. The equality above can be viewed either as an identity of formal\nseries in Λ ⊗2N [t] or as a numeric equality under the assumption that |t| < 1 and\nthe series ∑\nn≥1nan[k]bn[l] are absolutely convergent for any k,l = 1,...,N .\nRemark 1.3. Here is a diﬀerent way to write the formula for the partitio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 13)",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/sec-012-front-matter-page-13.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 13\nwhere to sum over λ’s we used the well-known formula\n∑\nλ\nsλ/µ(α)sλ/ˆµ(β) = H(α;β)\n∑\nκ\nsµ/κ(β)sˆµ/κ(α),\nsee [Macd, Ex. I.5.26]. Applying the same trick to sum over µ’s we get\nZ(N,t,a,b ) = H(s~a[1];~b[N ])H(s~a[2];~b[1])...H (s~a[N ];~b[N − 1])\n×H(s2~a[1];~b[N − 1])H(s2~a[2];~b[N ])...H (s2~a[N ];~b[N − 2])\n×\n∑\nκ,ρ\ns|κ(1)|+|κ(2)|+···+|κ(N )|\n×sκ(N )/ρ(1) (s2~a[2])sκ(1)/ρ(1) (~b[N ]) · · ·sκ(N −1)/ρ(N ) (s2~a[1])sκ(N )/ρ(N ) (~b[N − 1]).\nContinuing in the same fashion after N summations we obtain\nZ(N,t,a,b ) =\n∏\nk>l\nH\n(\nsk−l~a[k];~b[l]\n)∏\nk≤l\nH",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 14)",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/sec-013-front-matter-page-14.md",
+      "narrative": null,
+      "content": "14 ALEXEI BORODIN\n2. Correlation functions\nFor any λ ∈ Y set\nL(λ) =\n{\nλi −i + 1\n2\n}\ni≥1 ⊂ Z′ = Z + 1\n2.\nBy deﬁnition, the nth dynamical correlation function of the periodic Schur process\nis the probability that the random point conﬁgurations L(λ(τk)) contain some ﬁxed\npoints xk ∈ Z′ for all k = 1,...,n :\nρn(τ1,x 1;... ;τn,xn) = 1\nZ(N,t,a,b )\n∑\n(λ,µ) :xk∈L(λ(τk )),k =1,n\nW(λ,µ ).\nSome of the time moments τk may coincide, but if ( τi,xi) = (τj,xj) for i ⁄=j then\nthe correlation function vanishes.\nIn order to compute the correlation functions it is convenient to int roduce a\nmodiﬁcation of the pe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 15)",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-014-front-matter-page-15.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 15\nProof. Follows directly from the deﬁnition of the shift-mixed process. □\nThe reason for introducing the shift-mixed process is the fact tha t this process is\ndeterminantal , i.e., its correlation functions can be written as certain determinant s.\nTo make an exact statement we need additional notation.\nFor any τ = 1,...,N set\nF (τ,ζ ) = exp\n∑\nn≥1\n(\nζn\n1 −tn\nτ∑\nk=1\nbn[k] + (tζ)n\n1 −tn\nN∑\nk=τ +1\nbn[k]\n− (t/ζ)n\n1 −tn\nτ∑\nk=1\nan[k] − (1/ζ)n\n1 −tn\nN∑\nk=τ +1\nan[k]\n)\n= exp\n∑\nn≥1\n(\n(sNζ)n\n1 −snN\nN +τ∑\nk=τ +1\n~bn[k]s−kn − (1/ζ)n\n1 −snN\nN +τ∑\nk=τ +1\n~an[k",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 16)",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/sec-015-front-matter-page-16.md",
+      "narrative": null,
+      "content": "16 ALEXEI BORODIN\nRemark 2.4. The extraction of coeﬃcients of the generating series can be per-\nformed by computing the corresponding contour integrals. Also, b oth series in\nthe formula for the kernel above sum up to one and the same analyt ic function in\ndisjoint domains:\n∏\nn≥1\n(1 −tn)3 −√yθ 3(yz;t)\nθ3(−yt− 1\n2 ;t)θ3(z;t)\n=\n\n\n\n∑\nm∈Z′\nym\n1 + (ztm)−1 , 1< |y|< |t|−1,\n− ∑\nm∈Z′\nym\n1 +ztm , |t|< |y|< 1.\nThese are special cases of Ramanujan’s summation formula for 1ψ1-series, see e.g.\n[GR, §5.2]. Indeed, the second sum equals\n∑\nm∈Z\nym+ 1\n2\n1 +ztm+ 1\n2\n=\n√y\n1 +zt\n1\n2\n∑\nm∈Z\n(−zt\n1\n2 ;t)mym\n(−",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 17)",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/sec-016-front-matter-page-17.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 17\nCorollary 2.6. The shift-mixed uniform measure on partitions is isomorphi c to\nthe product of independent Bernoulli random variables on {0, 1}Z′\n= {(xm)m∈Z′}\nwith\nProb{xm = 1} = ztm\n1 +ztm , m ∈ Z′,\nin the following sense: Pairs (λ,S ) ∈ Y × Z are in one-to-one correspondence with\nthe sequences (xm) ∈ {0, 1}Z′\nof nonzero weights via\nxm =\n{ 1, if m ∈ {S +λi −i + 1\n2 },\n0, otherwise,\nand the weight of such a sequence is equal to\nProb{λ,S } = t|λ|+ S2\n2 zS\n∏\nn= 1\n2, 3\n2,...(1 +tnz)(1 +tn/z).\nProof. Follows from the fact that for the trivial speci",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 18)",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/sec-017-front-matter-page-18.md",
+      "narrative": null,
+      "content": "18 ALEXEI BORODIN\nwhere the integration variables ζi and ηi range over circles |ζi| =αi, |ηi| =βi such\nthat\nα1 > 1\nβ1\n>α 2> 1\nβ2\n> · · ·>α n> 1\nβn\nand all the radii αi and βi are close enough to 1.\nProof. We start with the interpretation of Theorem 2.2 given in Remark 2.4 an d\nnote that\n− θ3(zζη ;t)\nθ3(z;t)θ3(−ζηt− 1\n2 ;t)\n= θ1(−z\n√\ntζη ;t)\nθ1(−z\n√\nt;t)θ1(ζη ;t) = θ1(ˆzζη ;t)\nθ1(ˆz;t)θ1(ζη ;t),\nwhere we used the notation ˆz = −z\n√\nt. The following Cauchy-type determinantal\nformula is due to Frobenius, see [R, Lemma 4.3], [F]:\ndet\n[ θ1(ˆzζiηj;t)\nθ1(ˆz;t)θ1(ζiηj;t)\n]n\ni,j=1\n= θ1(ˆz∏ n\ni=1ζiηi;t)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 19)",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/sec-018-front-matter-page-19.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 19\nwhere K =L(1 +L)−1.\nProofs of this statement can be found in [Macc, DVJ, BR]. Measures of the form\nabove are often called L-ensembles.\nInteresting examples of L-ensembles usually involve an inﬁnite set X, and thus\nthe above linear algebraic statement needs to be adjusted to the s peciﬁc situation\nat hand. Our case is of the same nature.\nLet us take X = Z′ ⊔ · · · ⊔ Z′ (total of N + 1 copies) and consider the matrix L\nwhich has the following block form corresponding to this splitting of X:\nL =\n\n\n0 0 0 ... 0 Q\n−L[1] 0 0 ... 0 0\n0 −L[2] 0 ..",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 20)",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/sec-019-front-matter-page-20.md",
+      "narrative": null,
+      "content": "20 ALEXEI BORODIN\nLet us split the sum in the right-hand side into two parts — over partit ions ρ of\nlength ≤l and>l . The second part has terms of degree at least 2( l+1) −ℓ(λ)−ℓ(ν)\nand thus can be ignored. The ﬁrst part can be rewritten using the J acobi-Trudi\nformula (see [Macd, §I (5.4)]) as:\n∑\nρ1≥ρ2≥···≥ρl≥0\ndet[hρi−i−λj +j(b)]l\ni,j=1 det[hρi−i−νj +j(a)]l\ni,j=1,\nwhere hn’s are the homogeneous symmetric functions; hn = 0 for n <0. By the\nCauchy-Binet formula the last sum is readily seen to be equal to\ndet\n[∑\nk≥−l\nhk−λi+i(b)hk−νj +j(a)\n]l\ni,j=1\n,\nand the sum inside the determinant is equal",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 21)",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/sec-020-front-matter-page-21.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 21\nFor (i) we have\n∑\nx,y∈Z′\n(K+(σ,x ;σ,y ) −K−(σ,x ;σ,y ))ζxηy = F (σ,ζ )\nF (σ,η−1)\n∑\nm∈Z′\n(ζη )m =\n∑\nm∈Z′\n(ζη )m\nwhence K+[σ,σ ] −K−[σ,σ ] = 1.\nThe formula (ii) follows from the deﬁnitions of L[σ],K±[σ,τ ], and the fact that\n(\nexp\n∑\nn≥1\n(\nan[σ + 1]ζ−n +bn[σ + 1]ζn))\nF (σ,ζ ) = F (σ + 1,ζ ).\nFinally, for (iii) we have\n∑\nx,y∈Z′\n(QK−[N,τ ])xyζxηy = −zF (N,tζ )\nF (τ,η−1)\n∑\nm∈Z′\n(tζη )m\n1 +ztm\n= − F (0,ζ )\nF (τ,η−1)\n∑\nm∈Z′\n(ζη )m\n1 + (ztm)−1 = −\n∑\nx,y∈Z′\n(K+[0,τ ])xyζxηy. □\nThe relations of Lemma 2.10 immediately imply that if we introduce a X × X\nma",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 22)",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/sec-021-front-matter-page-22.md",
+      "narrative": null,
+      "content": "22 ALEXEI BORODIN\nLemma 2.11. (i) det(1 +L(m)) = zmt− m2\n2\n(\n1 + O(1)\n)\nwhere O(1) stands for an\nelement of Ahol(1).\n(ii) All matrix elements of (1 +L(m))−1 belong to Ahol. Consequently, for any\nX ⊂ X(m) we have detL(m)\nX / det(1 +L(m)) ∈ Ahol.\nProof. (i) Since det(1 + L(m)) = ∑\nX⊂X(m) detL(m)\nX , we need to see which minors\ndetL(m)\nX yield terms of the lowest possible degree. Since\n(L[k])xy ∈ Ahol(|x −y|) and ( L[k])xx = 1 + O(1), k = 1,...,N,\nit is immediate that the only lowest degree term comes from det L(m)\nX with\nX =\n{\n−m + 1\n2,..., − 1\n2\n}\n⊔ · · · ⊔\n{\n−m + 1\n2,..., − 1\n2\n}\n(N + 1 copies",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 23)",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/sec-022-front-matter-page-23.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 23\n• The lowest degree of the weights of pairs ( λ,S ) not covered by this map goes\nto inﬁnity as m → ∞.\nSince all the weights add up to 1 in both the L(m)-ensemble and the shift-mixed\nperiodic Schur process, the existence of such a map implies that the degree ofCm −1\ngoes to inﬁnity as m → ∞, and the needed convergence of the correlation functions\nreadily follows.\nObserve that if a set X ⊂ X(m) has a nonzero weight in the L(m)-ensemble (i.e.,\ndetL(m)\nX ⁄= 0) then its intersections with all N + 1 copies of Z′(m) in X(m) must\nhave the same cardina",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 24)",
+      "pageStart": 24,
+      "pageEnd": 24,
+      "target": "../sections/sec-023-front-matter-page-24.md",
+      "narrative": null,
+      "content": "24 ALEXEI BORODIN\nwhere we used the deﬁnition of S =l−m and the fact thatℓ(λ(N )) ≤l.11 Evaluating\nthe minors of L[τ ] by Lemma 2.9 (which is applicable because ℓ(λ(τ )) ≤l) we obtain\ndet\n[\n(L[1])x(1)\ni ,x(0)\nj\n]l\ni,j=1 · · · det\n[\n(L[N ])x(N )\ni ,x(N −1)\nj\n]l\ni,j=1 = const\n×\n\n∑\nµ(1)\nsλ(0)/µ(1)(a[1])sλ(1)/µ(1) (b[1]) + O\n(\n2l −ℓ(λ(0)) −ℓ(λ(1)) + 2\n)\n\n\n×\n\n∑\nµ(2)\nsλ(1)/µ(2) (a[2])sλ(2)/µ(2) (b[2]) + O\n(\n2l −ℓ(λ(1)) −ℓ(λ(2)) + 2\n)\n\n · · ·\n×\n\n∑\nµ(N )\nsλ(N −1)/µ(N ) (a[N ])sλ(N )/µ(N ) (b[N ]) + O\n(\n2l −ℓ(λ(N−1)) −ℓ(λ(N )) + 2\n)\n\n\nwith const = 1 + O(1). To conclude the proof we need to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 25)",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "target": "../sections/sec-024-front-matter-page-25.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 25\nThe relations (i) and (iii) clearly remain unchanged when restricted to Z′(m):\nK (m)\n+ [σ,σ ] = 1 +K (m)\n− [σ,σ ], Q (m)K (m)\n− [N,τ ] = −K (m)\n+ [0,τ ].\nHence,\n(\n(1 +L(m))K (m))\nxy =L(m)\nxy + O\n(\nmin{m + 1\n2 −y, y−m − 1\n2 }\n)\n.\nMultiplying by ( 1 +L(m))−1 on the left and using Lemma 2.11(ii) we obtain\nK (m)\nxy =\n(\n(1 +L(m))−1L(m))\nxy + O\n(\nmin{m + 1\n2 −y, y−m − 1\n2 }\n)\n.\nSince min {m + 1\n2 −y, y−m − 1\n2 } → ∞ as m → ∞ for any ﬁxed y, the needed\nconvergence follows. The proof of Theorem 2.2 is complete. □\n3. Bulk scaling limit\nAs was mentioned",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 26)",
+      "pageStart": 26,
+      "pageEnd": 26,
+      "target": "../sections/sec-025-front-matter-page-26.md",
+      "narrative": null,
+      "content": "26 ALEXEI BORODIN\nComments. 1. The limit correlation functions as functions on Z⊔· · · ⊔Z (N copies)\nare invariant with respect to the simultaneous shifts of all variables .\n2. It will be clear from the proof that a slightly more general statem ent is true:\nFor several groups of variables {x(m)\nk (t)}nm\nk=1,m = 1,...,M , such that rx(m)\nk →γm,\nthe pairwise distances inside every group are independent of t, and the distances\nbetween diﬀerent groups tend to inﬁnity:\nx(m)\ni (t) −x(m)\nj (t) = x(m)\ni −x(m)\nj , min\ni,j\n⏐⏐x(m1)\ni (t) −x(m2)\nj (t)\n⏐⏐ → ∞ for m1 ⁄=m2,\nthe limit of the dynamical correla",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 27)",
+      "pageStart": 27,
+      "pageEnd": 27,
+      "target": "../sections/sec-026-front-matter-page-27.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 27\nwhere ǫ > 0 is much smaller then r, and we choose |ξ| = 1 + ǫ for σ ≤ τ and\n|ξ| = 1 −ǫ for σ >τ . The next step is to ﬁx an arbitrary ζ on the unit circle and\nto evaluate the asymptotics of the integral over ξ.\nProposition 3.2. (i) Assume that | argz|<π . Then, as t → 1, the function\nf (ξ) = −\n∏\nn≥1(1 −tn)3θ3(zξ;t)\nθ3(z;t)θ3(−ξt− 1\n2 ;t)\non the circle |ξ| = 1 ±ǫ uniformly converges to 0 on the complement to any neigh-\nborhood of the point ξ = 1 ±ǫ. On the other hand, there exists δ >0 such that for\n| arg(ξ)|<δ\nf (ξ) = 2πiξ− 1\n2\nr\ne\nln(z) ln(ξ)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 28)",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "../sections/sec-027-front-matter-page-28.md",
+      "narrative": null,
+      "content": "28 ALEXEI BORODIN\nWriting down the products for θ3’s explicitly we obtain\nθ3\n(\ne\n4π2w\nr ;e− 4π2\nr\n)\n= Π 0 ·\n∏\nn≥0\n(\n1 +e\n4π2(w−n− 1\n2 )\nr\n)(\n1 +e\n4π2 (−w−n− 1\n2 )\nr\n)\n,\nθ3\n(\ne\n4π2(v+w)\nr ;e− 4π2\nr\n)\n= Π 0 ·\n(\n1 +e\n4π2(v+w− 1\n2 )\nr\n)(\n1 +e\n4π2(−v−w− 1\n2 )\nr\n)\n×\n∏\nn≥0\n(\n1 +e\n4π2 (v+w−n− 3\n2 )\nr\n)(\n1 +e\n4π2 (−v−w−n− 3\n2 )\nr\n)\n,\nθ3\n(\n−e\n4π2(v+ 1\n2 )\nr ;e− 4π2\nr\n)\n= Π 0 ·\n(\n1 −e\n4π2v\nr\n)\n×\n∏\nn≥0\n(\n1 −e\n4π2(v−n−1)\nr\n)(\n1 −e\n4π2(−v−n−1)\nr\n)\n,\nwhere Π 0 =∏\nn≥1\n(\n1 −e− 4π2 n\nr\n)\n→ 1 as r → 0. Using the principal branch of the\nlogarithm we may assume that\nℜv = 1\n2π argξ ∈ [− 1\n2, 1\n2 ] and ℜw = 1\n2π arg",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 29)",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/sec-028-front-matter-page-29.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 29\nwhich goes to 0 as r → 0. Finally, if ℜv >0 and ℜ(v +w)> 1\n2 then the bound has\nthe form\nconst ·r−1e2π2(ℜv(1−2ℜw)+2(ℜv+ℜw− 1\n2 )−2ℜv)r−1\n= const ·r−1e−2π2(ℜv−1)(1−2ℜw)r−1\nwhich is also small as r → 0. This takes care of the ﬁrst statement (about uniform\nconvergence to 0) of Proposition 3.2(i).\nSince |ℜw| < 1\n2 , we can choose δ > 0 such that |ℜw ± δ\n2π | < 1\n2 . Then for ξ\nwith | arg(ξ)| = 2π|ℜv|< δwe have ℜ(v +w − 1\n2 )< 0, and the two factors in the\nnumerator of the approximation for f (ξ) above uniformly converge to 1 as r → 0\nwith their de",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 30)",
+      "pageStart": 30,
+      "pageEnd": 30,
+      "target": "../sections/sec-029-front-matter-page-30.md",
+      "narrative": null,
+      "content": "30 ALEXEI BORODIN\nand hence\n∑\nn≥1\n⏐⏐⏐⏐ℜAnζn(1 −ξ−n) −Anζ−n(1 −ξn)\n1 −tn\n⏐⏐⏐⏐ =\n∑\nn≥1\n⏐⏐⏐⏐ℜAn(ζ/ξ )n −An(ζ/ξ )−n\n1 −tn\n⏐⏐⏐⏐\n≤ 2ǫr−1∑\nn≥1\nt−n(1 +ǫ)n|An|\nis bounded as t → 1 because ǫr−1 → 0, and |An| = O(Rn) for a ﬁxed R < 1 as\nn → ∞. Similar arguments imply that the derivative d\ndξ\nF (σ,ζ)\nF (τ,ζξ −1) multiplied by r is\nuniformly bounded.\nLet us now look more carefully at the ratio in question when ξ is close to the\nreal line. Assume that | argξ| ≤ α with r ≪α ≪r\n1\n2 . Then, using the estimates\n|ξ±n − 1 ∓n lnξ| ≤ (n| lnξ|)2 max{1, |ξ|n} ≤ const ·n2α2(1 +ǫ)n ≪n2r(1 +ǫ)n,\n⏐⏐⏐⏐(1 −tn)−1 − 1\nnr\n⏐⏐⏐",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 31)",
+      "pageStart": 31,
+      "pageEnd": 31,
+      "target": "../sections/sec-030-front-matter-page-31.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 31\nThe integral over the second part, by virtue of the boundedness of the same\nfactors and the asymptotics of f (ξ) from Proposition 3.1(i), is bounded by (recall\nthe notation v = 1\n2πi lnξ)\nconst\nr\n∫\nv+ i ln(1±ǫ)\n2π ∈(−δ,− α\n2π ]∪[ α\n2π,δ )\n⏐⏐⏐⏐⏐\ne\n2πi ln(z)v\nr\ne\n−2π2v\nr −e\n2π2v\nr\n⏐⏐⏐⏐⏐dv.\nIntroducing a new variable ˆv = 2π2r−1v, we can rewrite this expression as\nconst\n∫\nˆv+ ir ln(1±ǫ)\n4π2 ∈(− 2π2δ\nr ,− πα\nr ]∪[ πα\nr , 2π2 δ\nr )\n⏐⏐⏐⏐⏐\ne\ni ln(z)ˆv\nπ\ne−ˆv −eˆv\n⏐⏐⏐⏐⏐dˆv,\nwhich tends to 0 as r → 0 as long as | argz|<π , ǫr → 0, and α/r → ∞.\nThe only",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 32)",
+      "pageStart": 32,
+      "pageEnd": 32,
+      "target": "../sections/sec-031-front-matter-page-32.md",
+      "narrative": null,
+      "content": "32 ALEXEI BORODIN\nfor somex0 =x0(ε) ∈ R that will be chosen later. Denote M (ε) = supx∈R−iε |g(x,ε )|.\nThe third integral can be estimated as follows:\n⏐⏐⏐⏐\n∫ +∞−iε\nx0−iǫ\neiaxg(x,ε )dx\nex −e−x\n⏐⏐⏐⏐ ≤M (ε)\n∫ +∞−iε\nx0−iǫ\neℜ(ax)dx\neℜx −e−ℜx\n=eεℜaM (ε)\n∫ +∞\nx0\neℑ(a)ydy\ney −e−y ≤eεℜaM (ε)\n∫ +∞\nx0\ndy\ne(1−|ℑa|)y − 1\n= eεℜaM (ε)\n1 − |ℑa| ln\n( e(1−|ℑa|)x0\ne(1−|ℑa|)x0 − 1\n)\n.\nIfx0(ε) → 0 as ε → 0, then the last expression is bounded by const ·M (ε)| lnx0(ε)|,\nwhich tends to 0 if x0(ε)>e− 1\nM (ε) . A similar estimate holds for the ﬁrst integral. As\nfor the second integral, using the notation M′(ε) = sup\n(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 33)",
+      "pageStart": 33,
+      "pageEnd": 33,
+      "target": "../sections/sec-032-front-matter-page-33.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 33\nthis completes the proof of part (i) of Theorem 3.1.\nIn order to prove Theorem 3.1(ii) we will use Proposition 2.1, which (alo ng with\nTheorem 3.2) implies\nρn(τ1,x 1;... ;τn,xn) = 1\n2πi\n∮\n|z|=1\ndet[K(τi,xi;τj,xj)]n\ni,j=1θ3(z;t)dz\nz .\nUsing the familiar notation w = 1\n2πi lnz = 1\n2π argz ∈ [− 1\n2, 1\n2 ] and applying the\nimaginary Jacobi transform, we obtain\nθ3(z;t) =\n(2π\nr\n)1\n2 e− 2π2 w2\nr θ3\n(\ne\n4π2w\nr ;e− 4π2\nr\n)\n(this formula was already used in the proof of Proposition 3.2 above) . The product\nformula for θ3\n(\ne\n4π2w\nr ;e− 4π2\nr\n)\nimplies t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 34)",
+      "pageStart": 34,
+      "pageEnd": 34,
+      "target": "../sections/sec-033-front-matter-page-34.md",
+      "narrative": null,
+      "content": "34 ALEXEI BORODIN\nand the formula for the partition function from Proposition 1.1.\nTheorem 3.1(ii) yields the following limit result for the local correlation f unctions\nof this measure: If x1(t),...,x n(t) ∈ Z′ are such that\nlim\nt→1\n(\nlnt−1 ·xi(t)\n)\n=γ, i = 1,...,n,\nand the pairwise distances xi −xj do not depend on t, then\nlim\nt→1\nProb\n{\n{x1(t),...,x n(t)} ⊂ {λi −i + 1\n2 }i≥1\n}\n= det[K(γ)(xi −xj)]n\ni,j=1,\nwhere\nK(γ)(d) = 1\n2πi\n∮\n|ζ=1|\n1\n1 +eγ−2ϑℜζ\ndζ\nζd+1 .\nThe formula for the limit correlation functions for µ is exactly the same.\nIn the limitϑ → 0 the measure onλ’s approaches the uniform me",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 35)",
+      "pageStart": 35,
+      "pageEnd": 35,
+      "target": "../sections/sec-034-front-matter-page-35.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 35\nFor instance, one can take Bn’s to be growing boxes Bn = {(x,t ) : |t| ≤ n, |x| ≤ n}.\nClearly, 2X = lim\n←−\n2Bn, and we equip 2 X with the projective limit topology. In other\nwords, a sequence {Xn} ⊂ 2X converges toX ⊂ X if and only if for any m ≥ 1 there\nexists M =M (m) such that for n>M we have Xn ∩ Bm =X ∩ Bm. It is easy to\nsee that the topology does not depend on the choice of Bn’s. Since projective limits\nof compact topological spaces are compact, the space 2 X is compact with respect\nto this topology.\nA random point process on X is, by de",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 36)",
+      "pageStart": 36,
+      "pageEnd": 36,
+      "target": "../sections/sec-035-front-matter-page-36.md",
+      "narrative": null,
+      "content": "36 ALEXEI BORODIN\nClearly, these inequalities are preserved under limit transitions. Hen ce, for any\nof the ﬁnite sets Bm used above there exists a unique probability measure Pm on\n2Bm such that its correlation functions coincide with the restrictions of the limit\nfunctions rn to Bm. Moreover, these measures are consistent: for m1 > m2 the\nprojection of the measure Pm1 on 2Bm1 to 2Bm2 coincides with Pm2. (Indeed, both\nthese measures have the same correlation functions rn|Bm2 .) Since 2 X = lim\n←−\n2Bm,\nwe can take P = lim\n←−\nPm. □\nObserve that all that was said above is not speciﬁc to the set X",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 37)",
+      "pageStart": 37,
+      "pageEnd": 37,
+      "target": "../sections/sec-036-front-matter-page-37.md",
+      "narrative": null,
+      "content": "PERIODIC SCHUR PROCESS AND CYLINDRIC PARTITIONS 37\nThe function TPα,β,γ (u) is meromorphic in u, and it is holomorphic and nonzero\nin a small enough neighborhood of the origin. In order to satisfy the convergence\nconditions, see Remark 2.3, we will actually have to use only the specia lizations for\nwhichTPα,β,γ (u) is holomorphic and nonzero in a disc of radius greater than 1.\nLet us call a specialization a of the algebra of symmetric functions admissible if\nH(a;u) = TPα,β,γ (u) for certain parameters ( α,β,γ ) as above, and αi,βi < 1 for\nall i ≥ 1.\nWe say that a specialization a is a union of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter (page 38)",
+      "pageStart": 38,
+      "pageEnd": 38,
+      "target": "../sections/sec-037-front-matter-page-38.md",
+      "narrative": null,
+      "content": "38 ALEXEI BORODIN\nTheorem 4.4. For any doubly inﬁnite sequences {a[k],b [k]}k∈Z of admissible spe-\ncializations of Λ and any c ∈ (0,π ), there exists a determinantal 14 point process on\nZ × Z with the correlation kernel\nKσ,τ (x −y) =\n\n\n\n1\n2πi\neic\n∫\ne−ic\n(\nH(a(σ,τ ];ζ−1)H(b(σ,τ ];ζ)\n)−1 dζ\nζx−y+1, σ ≤τ,\n− 1\n2πi\ne−ic\n∫\neic\nH(a(τ,σ ];ζ−1)H(b(τ,σ ];ζ) dζ\nζx−y+1, σ >τ,\nwhere the integrals are taken over positively oriented arch es of the unit circle.\nComments. 1. The equal time values of the kernel above are exactly those of t he\ndiscrete sine kernel on Z; for any τ ∈ Z\nKτ,τ (x −y) = 1\n2πi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-math-0601019v1/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Z with the correlation kernel",
+      "pageStart": 38,
+      "pageEnd": 62,
+      "target": "../sections/sec-038-z-z-with-the-correlation-kernel.md",
+      "narrative": null,
+      "content": "Kσ,τ (x −y) =\n\n\n\n1\n2πi\neic\n∫\ne−ic\n(\nH(a(σ,τ ];ζ−1)H(b(σ,τ ];ζ)\n)−1 dζ\nζx−y+1, σ ≤τ,\n− 1\n2πi\ne−ic\n∫\neic\nH(a(τ,σ ];ζ−1)H(b(τ,σ ];ζ) dζ\nζx−y+1, σ >τ,\nwhere the integrals are taken over positively oriented arch es of the unit circle.\nComments. 1. The equal time values of the kernel above are exactly those of t he\ndiscrete sine kernel on Z; for any τ ∈ Z\nKτ,τ (x −y) = 1\n2πi\neic\n∫\ne−ic\ndζ\nζx−y+1 = eic(x−y) −e−ic(x−y)\n2πi(x −y) = sin(c(x −y))\nπ(x −y) .\nIn this sense the kernels Kσ,τ (x −y) provide extensions of the discrete sine kernel.\n2. The point processes in questions are clearly invaria",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

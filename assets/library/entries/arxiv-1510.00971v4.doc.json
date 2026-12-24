@@ -923,11 +923,11 @@
           "heading": false
         },
         {
-          "term": "shifted copies",
+          "term": "eik",
           "heading": false
         },
         {
-          "term": "eik",
+          "term": "shifted copies",
           "heading": false
         },
         {
@@ -1337,11 +1337,11 @@
           "heading": true
         },
         {
-          "term": "periodic schr",
+          "term": "degenerate extremum",
           "heading": false
         },
         {
-          "term": "degenerate extremum",
+          "term": "periodic schr",
           "heading": false
         },
         {
@@ -1737,12 +1737,12 @@
           "heading": false
         },
         {
-          "term": "periodic operators",
-          "heading": false
-        },
-        {
           "term": "pure point",
           "heading": true
+        },
+        {
+          "term": "periodic operators",
+          "heading": false
         },
         {
           "term": "riodic elliptic",
@@ -2438,7 +2438,7 @@
           "heading": false
         },
         {
-          "term": "periodic dirac",
+          "term": "magnetic schr",
           "heading": false
         }
       ],

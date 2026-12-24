@@ -1252,10 +1252,6 @@
           "heading": false
         },
         {
-          "term": "bok",
-          "heading": false
-        },
-        {
           "term": "sqrt omega",
           "heading": false
         },
@@ -1265,6 +1261,10 @@
         },
         {
           "term": "lambda infty",
+          "heading": false
+        },
+        {
+          "term": "bok",
           "heading": false
         },
         {
@@ -2172,11 +2172,11 @@
           "heading": false
         },
         {
-          "term": "measure lambda",
+          "term": "limit-in-lln",
           "heading": false
         },
         {
-          "term": "limit-in-lln",
+          "term": "measure lambda",
           "heading": false
         },
         {
@@ -2316,12 +2316,12 @@
           "heading": false
         },
         {
-          "term": "probability",
-          "heading": true
-        },
-        {
           "term": "int dif",
           "heading": false
+        },
+        {
+          "term": "probability",
+          "heading": true
         },
         {
           "term": "epsilon right",
@@ -2459,11 +2459,11 @@
           "heading": false
         },
         {
-          "term": "grigori olshanski",
+          "term": "jack polynomials",
           "heading": false
         },
         {
-          "term": "jack polynomials",
+          "term": "grigori olshanski",
           "heading": false
         },
         {

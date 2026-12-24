@@ -234,6 +234,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-18T14:50:36.133699Z&quot;,
       &quot;reviewed_sha&quot;: &quot;57934ec3378489930e45c879f51f1afb0b0a2280&quot;,
       &quot;evidence&quot;: &quot;Diff since the last pass (0067f18f5aa -&gt; 335b8a7db81): notation only, the convolution action written act_X instead of a triangle, and &#39;whiskering on the left with A&#39; -&gt; &#39;tensoring on the left with id_A&#39;; Lean names it convActionApp, unchanged. Re-read items against QOU/Core/FunctorialQOUModelsAndNaturality.lean: item 1 observableQuotient_factorization (L381) + symmetric_braided_fibre_forces_involutive_braiding (L392, faithful F, mu intertwining braidings); item 2 tannakianEndComparison (L966, R-linear map into UniversalEnd built from mu_{A,X} and convActionApp, naturality proved inside) + matrixCoeffMap_dinatural (L1043, the wedge square under the intertwining hypothesis); item 3 monoidalAut_app_unit_eq_id (L1079), preserves_altVolume2_iff_det_eq_one (L1111); item 4 baseChange_preserves_altVolume2 (L1146) and the readout / QouUniversalInput.map clauses of the lean.ref bundle tannakian_gauge_and_baseChange_naturality. The proof explains each step (naturality chase, unit coherence, det expansion). Compiled sibling .lean (rebuilt QOU.Core.FunctorialQOUModelsAndNaturality from worktree), rc=0; #print axioms of the bundle and of prop_transcription_naturality_tannakian_comparison = propext, Classical.choice, Quot.sound. Minor: the lean.ref bundle itself omits the item-1 no-go and item 2 (separate declarations in the same module); &#39;descends across the coend&#39; is the wedge identity read through the coend&#39;s universal property.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3645b217b859&quot;,
+        &quot;ts&quot;: &quot;8cb2af934571&quot;,
+        &quot;lean&quot;: &quot;74c086330937&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:antigravity-w7-independent-review-2026-12-24&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-24T16:23:38.485Z&quot;,
+      &quot;evidence&quot;: &quot;Verified byte-for-byte that folio/quantum-observable-universe/quantum-universes/transcription-naturality-and-tannakian-comparison.md differs from prior PASS-attested main (3649c91909df) ONLY by pure symbol alpha-renaming V_0 -&gt; V_{\\mathrm f} (2026-12-18 owner ruling); zero mathematical claims, hypotheses, or Lean theorem bindings changed.&quot;,
+      &quot;notes&quot;: &quot;Independent re-attestation by Antigravity W7 after replaying prose-only V_0 -&gt; V_f rename (PR #15439) onto current origin/main.&quot;
     }
   ]
 }</pre></dd>

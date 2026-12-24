@@ -742,11 +742,11 @@
           "heading": false
         },
         {
-          "term": "markov processes",
+          "term": "ising model",
           "heading": false
         },
         {
-          "term": "ising model",
+          "term": "markov processes",
           "heading": false
         },
         {
@@ -3591,15 +3591,15 @@
       "heading": true
     },
     {
-      "term": "contact process",
-      "heading": true
-    },
-    {
       "term": "stochastic interacting",
       "heading": false
     },
     {
       "term": "continuous-time markov",
+      "heading": true
+    },
+    {
+      "term": "contact process",
       "heading": true
     },
     {

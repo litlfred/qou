@@ -12,6 +12,21 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QOU.Masbaum.P",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MasbaumHabiroExpansion.lean",
+      "line": 51
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.MasbaumHabiroExpansion",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.MasbaumHabiroExpansion/QOU.Masbaum.P",
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QCalculus.MasbaumTwist.masbaum_theorem_3_2",
      "keyword": "theorem",
      "status": "partial",
@@ -165,6 +180,11 @@
     "block": "thm-sec-003-02",
     "lean": [
      {
+      "name": "QOU.Masbaum.P",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.MasbaumHabiroExpansion/QOU.Masbaum.P"
+     },
+     {
       "name": "QCalculus.MasbaumTwist.masbaum_theorem_3_2",
       "status": "partial",
       "href": "en/lean/qou/#/m/QCalculus.MasbaumTwistCoefficients/QCalculus.MasbaumTwist.masbaum_theorem_3_2"
@@ -240,37 +260,37 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }

@@ -993,11 +993,11 @@
           "heading": false
         },
         {
-          "term": "operatorname prob",
+          "term": "tanh alpha",
           "heading": false
         },
         {
-          "term": "tanh alpha",
+          "term": "operatorname prob",
           "heading": false
         }
       ],
@@ -1081,7 +1081,7 @@
           "heading": false
         },
         {
-          "term": "nantal",
+          "term": "fredholm",
           "heading": false
         }
       ],
@@ -1161,11 +1161,11 @@
           "heading": false
         },
         {
-          "term": "prob",
+          "term": "conf",
           "heading": false
         },
         {
-          "term": "conf",
+          "term": "prob",
           "heading": false
         }
       ],

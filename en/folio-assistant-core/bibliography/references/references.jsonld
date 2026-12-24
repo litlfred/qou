@@ -439,6 +439,25 @@
       "dcterms:identifier": "https://arxiv.org/abs/quant-ph/0511096"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/aharonov-bohm1959",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Significance of electromagnetic potentials in the quantum theory",
+      "dcterms:creator": [
+        "Aharonov, Y.",
+        "Bohm, D."
+      ],
+      "dcterms:issued": "1959",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "115",
+      "bibo:issue": "3",
+      "bibo:pages": "485-491",
+      "bibo:doi": "10.1103/PhysRev.115.485",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRev.115.485"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/ahlfors1979",
       "@type": [
         "fabio:Work",
@@ -6365,6 +6384,20 @@
       "bibo:pages": "481-515",
       "bibo:doi": "10.1090/S0894-0347-00-00337-4",
       "dcterms:identifier": "https://arxiv.org/abs/math/9905032"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/borodin2007periodic-schur",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Periodic Schur process and cylindric partitions",
+      "dcterms:creator": [
+        "Borodin, Alexei"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:isPartOf": "Duke Mathematical Journal",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0601019"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/boros-moll2002",
@@ -23024,6 +23057,20 @@
       "dcterms:identifier": "https://doi.org/10.1143/PTPS.E68.464"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/inoue-kabaya2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Quandle homology and complex volume",
+      "dcterms:creator": [
+        "Inoue, Ayumu",
+        "Kabaya, Yuichi"
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:identifier": "https://arxiv.org/abs/1012.2923"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/inoue1974",
       "@type": [
         "fabio:Work",
@@ -28046,6 +28093,23 @@
       "bibo:issue": "1",
       "bibo:pages": "141-191",
       "dcterms:identifier": "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-135/issue-1/Homological-representations-of-the-Hecke-algebra/cmp/1104201923"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lawson-michelsohn1989",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Spin Geometry",
+      "dcterms:creator": [
+        "Lawson, H. Blaine",
+        "Michelsohn, Marie-Louise"
+      ],
+      "dcterms:issued": "1989",
+      "dcterms:publisher": "Princeton University Press",
+      "bibo:volume": "38",
+      "bibo:isbn": "9780691085425",
+      "dcterms:identifier": "https://press.princeton.edu/isbn/9780691085425"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lawvere1963",

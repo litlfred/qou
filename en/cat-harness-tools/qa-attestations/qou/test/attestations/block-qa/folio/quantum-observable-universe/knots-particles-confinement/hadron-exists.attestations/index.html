@@ -463,6 +463,23 @@
       &quot;reviewed_sha&quot;: &quot;6c71d6cab3887cc01bda9c463087d5cb456031d8&quot;,
       &quot;evidence&quot;: &quot;hadron_exists_stable (hadron-exists.lean): for CommRing+LinearOrder+IsStrictOrderedRing R, q*qi=1, 0&lt;q, exists LinkedHadron with constituents [leftTrefoil,leftTrefoil] (sigma_0^-3), linking negHopf (sigma_0^-2), crossingEnergy = -(2*qi) &lt; 0, each constituent -(3*qi) &lt; 0. crossingEnergy is the ring-first def:crossing-energy (q per positive letter, -qi per negative); sign derived, not assumed: crossingEnergy_neg_of_all_negative gets 0&lt;qi from q*qi=1, 0&lt;q, with crossingEnergy_of_all_negative by induction. Matches .md: ordered ring with q&gt;0, two left trefoils linked by sigma_1^-2, E=-2q^-1&lt;0, constituents -3q^-1&lt;0. Primeness is now explicitly out of the formal check: .md &#39;primeness is a cited input and is not part of the formal check, which covers the crossing energies&#39;, cited \\cite{rolfsen} (in references.ts); proof gives genus-one/additivity argument with the same citation. The .md statement does not claim the component count of the linking closure; the Lean conjunct components = constituents.length is rfl on stored data (negHopf.components := 2), an extra conjunct beyond the statement, not a claim it relies on; the proof&#39;s &#39;closure of beta has two components&#39; is the standard Hopf-link identification. Compiled with lean-verify-siblings: pass, sorry-free.&quot;,
       &quot;notes&quot;: &quot;Optional tidy-up: drop the stored-data conjunct H.linking.components = H.hadron.constituents.length from hadron_exists_stable, or label it in the docstring as stored data, so the theorem does not look as if it computes the closure.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;d2c8729268d2&quot;,
+        &quot;ts&quot;: &quot;0a9a93f25874&quot;,
+        &quot;lean&quot;: &quot;0a0c48264db7&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;5e900657f55f5fa615eac74cdd2af732042bcceb&quot;,
+      &quot;severity&quot;: &quot;info&quot;,
+      &quot;evidence&quot;: &quot;Narrative and Lean follow the same steps: energy of an all-negative word, its sign, the witness of two left-handed trefoils on the negative Hopf link with a two-component closure, and primeness of the trefoil from genus one and the plane-cut inequality g1+g2 &lt;= g (GenusSum.lean, PrimeKnots.lean).&quot;,
+      &quot;notes&quot;: &quot;Read by the session that wrote the block and the Lean proof, not by an independent reviewer.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

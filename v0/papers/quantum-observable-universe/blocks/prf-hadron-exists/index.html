@@ -24,10 +24,8 @@
   "kind": "proof",
   "title": "Proof of existence of hadrons",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-exists"
-  ],
-  "cites": [
-    "references/rolfsen"
+    "papers/quantum-observable-universe/blocks/prop-hadron-exists",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "leanRef": "qou:QOU.HadronExists.hadron_exists_stable",
   "text": "hadron-exists-proof.md",
@@ -82,14 +80,32 @@ Laurent ring and needs no ordering (with <code class="language-math math-inline"
 <code class="language-math math-inline">K_1 = K_2 = 3_1^{*}</code>, each the closure of <code class="language-math math-inline">\sigma_1^{-3} \in B_2</code>, linked by the
 negative Hopf link, with linking braid word <code class="language-math math-inline">\beta = \sigma_1^{-2} \in B_2</code>, one
 strand for each constituent; the closure of <code class="language-math math-inline">\beta</code> has two components, one for
-each trefoil. The constituents are prime, as <a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a> requires: the
-trefoil has genus one, and genus is additive under connected sum, so it is not a
-sum of two nontrivial knots <span class="cite" data-keys="rolfsen">[<a href="../../../../../en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span>.
-Both crossings of <code class="language-math math-inline">\beta</code> are negative, so</p>
+each trefoil. Both crossings of <code class="language-math math-inline">\beta</code> are negative, so</p>
 <pre><code class="language-math math-display">  \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}_p) = -2\,q^{-1} &#x3C; 0,</code></pre>
 <p>and <code class="language-math math-inline">\mathfrak{H}_p</code> satisfies the stability condition. The constituents' words
 <code class="language-math math-inline">\sigma_1^{-3}</code> are all-negative as well, so the same two steps give each of them
-energy <code class="language-math math-inline">-3\,q^{-1} &#x3C; 0</code>: counting their crossings too would not change the sign. <code class="language-math math-inline">\square</code></p>
+energy <code class="language-math math-inline">-3\,q^{-1} &#x3C; 0</code>: counting their crossings too would not change the sign.</p>
+<p><em>The constituents are prime</em>, as <a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a> requires. The trefoil <code class="language-math math-inline">T(2, 3)</code> has
+<a href="../../../../../en/quantum-observable-universe/#prop:positive-braid-genus">genus one</a>, and its mirror image <code class="language-math math-inline">3_1^{*}</code> has the same genus,
+since a reflection carries surfaces to surfaces. So it is enough that every knot <code class="language-math math-inline">K</code> of
+genus one is prime.</p>
+<p>Let <code class="language-math math-inline">K</code> be the connected sum of <code class="language-math math-inline">K_1</code> and <code class="language-math math-inline">K_2</code>: a plane meets <code class="language-math math-inline">K</code> in two points, and <code class="language-math math-inline">K_1</code>
+and <code class="language-math math-inline">K_2</code> are the two parts of <code class="language-math math-inline">K</code>, each closed by a segment in the plane. Let <code class="language-math math-inline">K</code> bound a
+connected surface <code class="language-math math-inline">S</code> of genus <code class="language-math math-inline">g</code>. After a small move of the plane it cuts <code class="language-math math-inline">S</code> in finitely
+many circles and in one arc, which joins the two points of <code class="language-math math-inline">K</code>. Each circle bounds a disc in
+the plane. Cut <code class="language-math math-inline">S</code> along the circles and close every cut with a copy of its disc, an
+innermost one first and the copies at different heights, so that they are disjoint. Each
+circle raises the Euler characteristic by two. Then cut along the arc, which raises it by one.
+Each side of the plane now has one piece that contains the arc, and these two pieces are
+bounded by knots of the types of <code class="language-math math-inline">K_1</code> and <code class="language-math math-inline">K_2</code>: the arc may be pulled to the segment in the
+plane without meeting the knot, which lies on one side. The other pieces are closed surfaces.
+There are at most as many of them as circles, because <code class="language-math math-inline">S</code> is connected, and each has Euler
+characteristic at most two. So <code class="language-math math-inline">K_1</code> and <code class="language-math math-inline">K_2</code> bound connected surfaces with
+<code class="language-math math-inline">\chi_1 + \chi_2 \geq \chi(S) + 1</code>, that is, with genera <code class="language-math math-inline">g_1 + g_2 \leq g</code>.</p>
+<p>For <code class="language-math math-inline">g = 1</code> one of the two genera is zero. A knot that bounds a disc is trivial, since the
+triangles of the disc can be removed one at a time. So one of <code class="language-math math-inline">K_1</code>, <code class="language-math math-inline">K_2</code> is trivial. The
+knot <code class="language-math math-inline">K</code> itself is not trivial, because the trivial knot has genus zero. Hence <code class="language-math math-inline">K</code> is
+prime. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -100,8 +116,7 @@ energy <code class="language-math math-inline">-3\,q^{-1} &#x3C; 0</code>: count
 <dt>label</dt><dd>prf:hadron-exists</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of existence of hadrons</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hadron-exists</dd>
-<dt>cites</dt><dd>references/rolfsen</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-hadron-exists</li><li>papers/quantum-observable-universe/blocks/prop-positive-braid-genus</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.HadronExists.hadron_exists_stable</dd>
 <dt>text</dt><dd>hadron-exists-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

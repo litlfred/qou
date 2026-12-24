@@ -340,6 +340,22 @@ DO  - 10.1007/s00453-008-9168-0
 UR  - https://arxiv.org/abs/quant-ph/0511096
 ER  - 
 
+TY  - JOUR
+ID  - aharonov-bohm1959
+AU  - Aharonov, Y.
+AU  - Bohm, D.
+TI  - Significance of electromagnetic potentials in the quantum theory
+T2  - Physical Review
+PY  - 1959
+DA  - 1959
+VL  - 115
+IS  - 3
+SP  - 485
+EP  - 491
+DO  - 10.1103/PhysRev.115.485
+UR  - https://doi.org/10.1103/PhysRev.115.485
+ER  - 
+
 TY  - BOOK
 ID  - ahlfors1979
 AU  - Ahlfors, Lars V.
@@ -4996,6 +5012,16 @@ SP  - 481
 EP  - 515
 DO  - 10.1090/S0894-0347-00-00337-4
 UR  - https://arxiv.org/abs/math/9905032
+ER  - 
+
+TY  - JOUR
+ID  - borodin2007periodic-schur
+AU  - Borodin, Alexei
+TI  - Periodic Schur process and cylindric partitions
+T2  - Duke Mathematical Journal
+PY  - 2007
+DA  - 2007
+UR  - https://arxiv.org/abs/math/0601019
 ER  - 
 
 TY  - JOUR
@@ -18079,6 +18105,16 @@ UR  - https://doi.org/10.1143/PTPS.E68.464
 ER  - 
 
 TY  - JOUR
+ID  - inoue-kabaya2010
+AU  - Inoue, Ayumu
+AU  - Kabaya, Yuichi
+TI  - Quandle homology and complex volume
+PY  - 2010
+DA  - 2010
+UR  - https://arxiv.org/abs/1012.2923
+ER  - 
+
+TY  - JOUR
 ID  - inoue1974
 AU  - Inoue, Michiko
 TI  - Lattice Green's function for the face centered cubic lattice
@@ -22000,6 +22036,19 @@ IS  - 1
 SP  - 141
 EP  - 191
 UR  - https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-135/issue-1/Homological-representations-of-the-Hecke-algebra/cmp/1104201923
+ER  - 
+
+TY  - BOOK
+ID  - lawson-michelsohn1989
+AU  - Lawson, H. Blaine
+AU  - Michelsohn, Marie-Louise
+TI  - Spin Geometry
+PY  - 1989
+DA  - 1989
+PB  - Princeton University Press
+VL  - 38
+SN  - 9780691085425
+UR  - https://press.princeton.edu/isbn/9780691085425
 ER  - 
 
 TY  - JOUR

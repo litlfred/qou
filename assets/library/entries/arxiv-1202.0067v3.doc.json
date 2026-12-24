@@ -930,12 +930,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "border-strip tableau",
-      "heading": true
-    },
-    {
       "term": "skew-partition lambda",
       "heading": false
+    },
+    {
+      "term": "border-strip tableau",
+      "heading": true
     },
     {
       "term": "border strip",

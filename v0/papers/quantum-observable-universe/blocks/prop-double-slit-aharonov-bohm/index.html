@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:double-slit-aharonov-bohm</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-double-slit-aharonov-bohm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:double-slit-aharonov-bohm",
+  "kind": "proposition",
+  "title": "The phase difference of two paths is a holonomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-double-slit-q-phase",
+    "papers/quantum-observable-universe/blocks/prop-twisted-plaquette-curvature"
+  ],
+  "cites": [
+    "references/aharonov-bohm1959"
+  ],
+  "tags": [
+    "double-slit",
+    "aharonov-bohm",
+    "holonomy",
+    "gauge-invariance",
+    "u1-twist"
+  ],
+  "leanRef": "qou:QOU.Observations.AharonovBohmHolonomy.aharonov_bohm_statement",
+  "text": "double-slit-aharonov-bohm.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-double-slit-aharonov-bohm/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:double-slit-aharonov-bohm</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-double-slit-aharonov-bohm</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:double-slit-aharonov-bohm">en/quantum-observable-universe/#prop:double-slit-aharonov-bohm</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.19.6</span> <strong>The phase difference of two paths is a holonomy.</strong> <em>Let <code class="language-math math-inline">G</code> be a commutative group, <code class="language-math math-inline">V</code> a set of vertices and <code class="language-math math-inline">U : V \times V \to G</code> an edge phase. For a path <code class="language-math math-inline">a = v_0, v_1, \dots, v_k</code> let <code class="language-math math-inline">T(a; v_1, \dots, v_k) = U(v_0, v_1)\,U(v_1, v_2)\cdots U(v_{k-1}, v_k)</code> be the transport along it. Then:</em></p>
+<ol>
+<li><em><strong>Gauge covariance.</strong></em> <em>For <code class="language-math math-inline">g : V \to G</code> and the gauge-transformed phase <code class="language-math math-inline">U^g(x, y) = g(x)\,U(x, y)\,g(y)^{-1}</code>, transport along a path from <code class="language-math math-inline">a</code> to <code class="language-math math-inline">z</code> becomes <code class="language-math math-inline">g(a)\,T\,g(z)^{-1}</code>.</em></li>
+<li><em><strong>Gauge invariance of the phase difference.</strong></em> <em>For two paths with the same ends, <code class="language-math math-inline">T_1T_2^{-1}</code> is the same for <code class="language-math math-inline">U^g</code> as for <code class="language-math math-inline">U</code>.</em></li>
+<li><em><strong>The four-cycle.</strong></em> <em>On the vertices <code class="language-math math-inline">0, 1, 2, 3</code>, let <code class="language-math math-inline">U(0,1) = h</code>, <code class="language-math math-inline">U(1,0) = h^{-1}</code> and <code class="language-math math-inline">U = 1</code> on every other pair. Then for every gauge <code class="language-math math-inline">g</code> the paths <code class="language-math math-inline">0 \to 1 \to 2</code> and <code class="language-math math-inline">0 \to 3 \to 2</code> have the same ends, and the phase difference <code class="language-math math-inline">T_1T_2^{-1}</code>, computed with <code class="language-math math-inline">U^g</code>, is <code class="language-math math-inline">h</code>.</em></li>
+</ol>
+<p><strong>Reading (not part of the statement).</strong> In the <a href="../../../../../en/quantum-observable-universe/#def:double-slit-q-phase">double-slit phase</a>, the two slit paths <code class="language-math math-inline">\gamma_1, \gamma_2</code> run from the source to the same point of the screen. With a U(1) twist on the edges of the complex the particle moves on, with <code class="language-math math-inline">U(y,x) = U(x,y)^{-1}</code>, item 2 says that the interference phase gains the holonomy of the closed loop <code class="language-math math-inline">\gamma_1\gamma_2^{-1}</code>, which in the continuum is <code class="language-math math-inline">\exp\bigl(\tfrac{ie}{\hbar}\oint_{\gamma_1 - \gamma_2} A\bigr)</code>, and that no choice of gauge can remove it. Item 3 is the Aharonov–Bohm situation <span class="cite" data-keys="aharonov-bohm1959">[<a href="../../../../../en/folio-assistant-core/bibliography/references/aharonov-bohm1959/">Aharonov and Bohm 1959</a>]</span>. The four-cycle has no face, so no curvature is defined on it and none can be asked to vanish, yet the phase difference is any <code class="language-math math-inline">h</code>. If the loop bounds a face, <a href="../../../../../en/quantum-observable-universe/#prop:twisted-plaquette-curvature">the twisted plaquette</a> shows that zero curvature on that face forces the holonomy to be <code class="language-math math-inline">1</code>; if it bounds a union of faces, the holonomy is the product of their face holonomies, since <code class="language-math math-inline">G</code> is commutative, so zero curvature on all of them again forces <code class="language-math math-inline">1</code>. So a nonzero phase with zero field needs a loop around a region the particle cannot enter, as in the experiment, where the flux is confined to a solenoid.</p>
+<p><strong>Proof.</strong> <em>Gauge covariance.</em> Along a path the factors <code class="language-math math-inline">g(v_i)^{-1}g(v_i)</code> of consecutive edges cancel, leaving <code class="language-math math-inline">g</code> at the two ends. Formally, induct on the length of the path. The empty path has transport <code class="language-math math-inline">1</code> on both sides, since <code class="language-math math-inline">g(a)\,g(a)^{-1} = 1</code>. For a path that starts with the edge <code class="language-math math-inline">a \to b</code>, the first factor <code class="language-math math-inline">g(a)\,U(a,b)\,g(b)^{-1}</code> meets the factor <code class="language-math math-inline">g(b)</code> at the start of the rest, which the induction hypothesis supplies, and the two cancel.</p>
+<p><em>Gauge invariance.</em> By item 1, <code class="language-math math-inline">T_1^g\,(T_2^g)^{-1} = g(a)\,T_1\,g(z)^{-1}\cdot g(z)\,T_2^{-1}\,g(a)^{-1}</code>. Since <code class="language-math math-inline">G</code> is commutative and both paths end at <code class="language-math math-inline">z</code>, the factors <code class="language-math math-inline">g(z)^{-1}g(z)</code> and <code class="language-math math-inline">g(a)\,g(a)^{-1}</code> cancel, leaving <code class="language-math math-inline">T_1T_2^{-1}</code>.</p>
+<p><em>The four-cycle.</em> Both paths end at <code class="language-math math-inline">2</code>. By item 2 it suffices to compute in the gauge <code class="language-math math-inline">g = 1</code>. The first path crosses the edge <code class="language-math math-inline">0 \to 1</code> and then <code class="language-math math-inline">1 \to 2</code>, so <code class="language-math math-inline">T_1 = h \cdot 1 = h</code>. The second crosses <code class="language-math math-inline">0 \to 3</code> and <code class="language-math math-inline">3 \to 2</code>, so <code class="language-math math-inline">T_2 = 1</code>. Hence <code class="language-math math-inline">T_1T_2^{-1} = h</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/measurement-observation/double-slit-aharonov-bohm.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/measurement-observation/double-slit-aharonov-bohm.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:double-slit-aharonov-bohm</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The phase difference of two paths is a holonomy</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-double-slit-q-phase</li><li>papers/quantum-observable-universe/blocks/prop-twisted-plaquette-curvature</li></ul></dd>
+<dt>cites</dt><dd>references/aharonov-bohm1959</dd>
+<dt>tags</dt><dd><ul><li>double-slit</li><li>aharonov-bohm</li><li>holonomy</li><li>gauge-invariance</li><li>u1-twist</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.AharonovBohmHolonomy.aharonov_bohm_statement</dd>
+<dt>text</dt><dd>double-slit-aharonov-bohm.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

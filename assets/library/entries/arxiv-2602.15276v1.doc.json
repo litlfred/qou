@@ -1026,8 +1026,8 @@
           "heading": false
         },
         {
-          "term": "radius",
-          "heading": true
+          "term": "geq omega",
+          "heading": false
         }
       ],
       "extract": "The solutions of the ordinary differential equation [\\[eq:radial\\]](#eq:radial){reference-type=\"eqref\" reference=\"eq:radial\"} were obtained using a shooting method combined with a fourth-order explicit Runge--Kutta method with step size $\\Delta r = 10^{-4}$. The radial coordinate $r$ was restricted to the interval $[R_{\\text{in}}, R_{\\text{out}}]$, with compacton width $R \\equiv R_{\\text{out}} - R_{\\text{in}} \\leq",

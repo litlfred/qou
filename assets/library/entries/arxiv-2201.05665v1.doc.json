@@ -523,12 +523,12 @@
       "heading": true
     },
     {
-      "term": "random matrix",
-      "heading": false
-    },
-    {
       "term": "widom work",
       "heading": true
+    },
+    {
+      "term": "random matrix",
+      "heading": false
     },
     {
       "term": "fredholm determinant",

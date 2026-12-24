@@ -255,6 +255,41 @@
       &quot;reviewed_sha&quot;: &quot;2e33aa2037e2293044a364e8b32a2177e205b09f&quot;,
       &quot;evidence&quot;: &quot;QOU.BraidsAndKnots.BraidMechanics.braid_stiffness_damping (lean/QOU/BraidsAndKnots/BraidMechanics.lean:203): Field R, q!=0: fusion 2-[2] = -q(1-q^-1)^2, 2-(q^2+q^-2) = -V(q), x^2+x^-2-2 = V(x), t^2(1-t^-2)^2 = V(t) [item 1]; Hecke (s-q)(s+q^-1) = s^2-hs-1 and bar image, gamma_c^2 = 4V [item 2]; tlOneFlip (bond matrix rows (q,-1),(-1,q^-1)) kills q^j and has interior eigenvalue [2]-(w+w^-1) [item 3]; over R: gap&gt;0, c&lt;=1 bound and response bound, dissipation fraction in [0,1), q-Hermite signs [item 4]. Sorry-free, Mathlib-only.&quot;,
       &quot;notes&quot;: &quot;Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;373cb8c459b9&quot;,
+        &quot;ts&quot;: &quot;3067a7d4c77e&quot;,
+        &quot;lean&quot;: &quot;c0902992ad25&quot;,
+        &quot;lean_statement&quot;: &quot;ebe5f51425ad&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:commring-wording-review-2026-12-24&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;26324d2e5f8e71604a8d97d214a4b042ddd9ef7b&quot;,
+      &quot;evidence&quot;: &quot;braid_stiffness_damping: [CommRing R], IsUnit q (x, t, omega units); stiffness, damping and open-chain identities in the text&#39;s order, with q^{-1} read as Ring.inverse q; the last item over the reals, as in the text.&quot;,
+      &quot;notes&quot;: &quot;Re-review after &#39;field&#39; became &#39;commutative ring&#39; and &#39;nonzero&#39; became &#39;unit&#39;. Same agent that made the wording change, so not an independent review.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;373cb8c459b9&quot;,
+        &quot;ts&quot;: &quot;3067a7d4c77e&quot;,
+        &quot;lean&quot;: &quot;c0902992ad25&quot;,
+        &quot;lean_statement&quot;: &quot;ebe5f51425ad&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:antigravity-w7-independent-review-2026-12-24&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-24T15:03:36.836Z&quot;,
+      &quot;evidence&quot;: &quot;Independent check of QOU.BraidsAndKnots.BraidMechanics.braid_stiffness_damping (BraidMechanics.lean:210) against braid-stiffness-damping.md: [CommRing R], IsUnit q (and IsUnit x, t, omega) with Ring.inverse matches &#39;commutative ring&#39; and unit hypotheses across items 1-3 (fusion/sigmaSq/JM stiffness, damped Hecke relation + bar involution + critical damping, open TL one-flip zero mode &amp; interior plane-wave eigenvalue); item 4 stays over ℝ (r &gt; 0, r != 1) matching text verbatim. Sorry-free.&quot;,
+      &quot;notes&quot;: &quot;Independent narrative-Lean verification by Antigravity W7 (did not author PR #18787): restated commutative-ring/unit wording matches Lean theorem statements verbatim.&quot;,
+      &quot;reviewed_tree&quot;: &quot;26324d2e5f8e71604a8d97d214a4b042ddd9ef7b&quot;
     }
   ]
 }</pre></dd>

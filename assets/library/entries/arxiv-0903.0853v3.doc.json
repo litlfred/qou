@@ -3531,7 +3531,7 @@
           "heading": false
         },
         {
-          "term": "whitney theorem",
+          "term": "sheaf mathbf",
           "heading": false
         }
       ],
@@ -4374,7 +4374,7 @@
           "heading": false
         },
         {
-          "term": "formestandardtriangulaireentiere",
+          "term": "solution hat",
           "heading": false
         }
       ],
@@ -5997,12 +5997,12 @@
           "heading": false
         },
         {
-          "term": "exact sequence",
-          "heading": false
-        },
-        {
           "term": "solutions",
           "heading": true
+        },
+        {
+          "term": "exact sequence",
+          "heading": false
         },
         {
           "term": "ext",

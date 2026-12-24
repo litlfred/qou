@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:categorical-connection-exists-braided</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-categorical-connection-exists-braided",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-connection-exists-braided",
+  "kind": "proof",
+  "title": "Proof of existence and universality of the universal first-order calculus",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists-braided",
+    "papers/quantum-observable-universe/blocks/def-categorical-connection"
+  ],
+  "text": "categorical-connection-exists-braided-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-categorical-connection-exists-braided/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:categorical-connection-exists-braided</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-connection-exists-braided</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-connection-exists-braided">en/quantum-observable-universe/#prf:categorical-connection-exists-braided</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of existence and universality of the universal first-order calculus.</strong> The whole argument runs inside <code class="language-math math-inline">A \otimes A</code>, where everything is a computation with <code class="language-math math-inline">\mu</code>, the unit <code class="language-math math-inline">1</code> and the unit laws; the kernel <code class="language-math math-inline">\iota \colon \Omega^1_u(A) \to A \otimes A</code> is a monomorphism, so an identity between morphisms into <code class="language-math math-inline">\Omega^1_u(A)</code> may be checked after composing with <code class="language-math math-inline">\iota</code>. In element notation (a shorthand for the corresponding composites with associators and unitors) <code class="language-math math-inline">\Omega^1_u(A)</code> consists of the sums <code class="language-math math-inline">\sum_i x_i \otimes y_i</code> with <code class="language-math math-inline">\sum_i x_i y_i = 0</code>, and <code class="language-math math-inline">d a = 1 \otimes a - a \otimes 1</code>.</p>
+<p><em><code class="language-math math-inline">d</code> lands in the kernel.</em> <code class="language-math math-inline">\mu(1 \otimes a - a \otimes 1) = a - a = 0</code> by the two unit laws, so <code class="language-math math-inline">d</code> factors through <code class="language-math math-inline">\iota</code>.</p>
+<p><em>Item 1.</em> The left action <code class="language-math math-inline">a \cdot (x \otimes y) = ax \otimes y</code> preserves the kernel because <code class="language-math math-inline">\mu(ax \otimes y) = a\,\mu(x \otimes y)</code> by associativity, and <code class="language-math math-inline">a \cdot 0 = 0</code> because <code class="language-math math-inline">\otimes</code> is additive; the right action is the mirror image. The bimodule axioms (unit laws, the two associativity laws and the middle law <code class="language-math math-inline">(a \cdot \omega) \cdot b = a \cdot (\omega \cdot b)</code>) hold on <code class="language-math math-inline">A \otimes A</code> by the unit and associativity laws of <code class="language-math math-inline">A</code>, hence on the kernel.</p>
+<p><em>Item 2.</em> Using additivity of <code class="language-math math-inline">\otimes</code> to expand,</p>
+<pre><code class="language-math math-display">a\,db + da\,b = (a \otimes b - ab \otimes 1) + (1 \otimes ab - a \otimes b) = 1 \otimes ab - ab \otimes 1 = d(ab).</code></pre>
+<p><em>A retraction.</em> The map <code class="language-math math-inline">r \colon A \otimes A \to \Omega^1_u(A)</code>, <code class="language-math math-inline">r(a \otimes b) = a\,db</code>, is <code class="language-math math-inline">a \otimes b \mapsto a \otimes b - ab \otimes 1</code> on <code class="language-math math-inline">A \otimes A</code>. On the kernel the second term vanishes, so <code class="language-math math-inline">r \circ \iota = \mathrm{id}</code>. This says that <code class="language-math math-inline">\Omega^1_u(A)</code> is generated by the image of <code class="language-math math-inline">d</code> as a left module: every <code class="language-math math-inline">\omega = \sum_i x_i \otimes y_i</code> equals <code class="language-math math-inline">\sum_i x_i\,dy_i</code>.</p>
+<p><em>Item 3, existence.</em> Let <code class="language-math math-inline">\delta \colon A \to M</code> satisfy the Leibniz rule. First <code class="language-math math-inline">\delta(1) = 0</code>: the rule at <code class="language-math math-inline">1 \cdot 1</code> reads <code class="language-math math-inline">\delta(1) = \delta(1) + \delta(1)</code>. Define <code class="language-math math-inline">\varphi(\sum_i x_i \otimes y_i) = \sum_i x_i\,\delta(y_i)</code>, the composite <code class="language-math math-inline">\iota</code>, then <code class="language-math math-inline">\mathrm{id}_A \otimes \delta</code>, then the left action of <code class="language-math math-inline">M</code>. Then <code class="language-math math-inline">\varphi(da) = 1 \cdot \delta(a) - a\,\delta(1) = \delta(a)</code>. The map <code class="language-math math-inline">\varphi</code> is left linear because the left action of <code class="language-math math-inline">M</code> is associative. It is right linear because, for <code class="language-math math-inline">\omega = \sum_i x_i \otimes y_i</code> in the kernel,</p>
+<pre><code class="language-math math-display">\varphi(\omega b) = \sum_i x_i\,\delta(y_i b) = \Bigl(\sum_i x_i y_i\Bigr)\delta(b) + \Bigl(\sum_i x_i\,\delta(y_i)\Bigr) b = \varphi(\omega)\, b,</code></pre>
+<p>by the Leibniz rule, the middle law of <code class="language-math math-inline">M</code> and <code class="language-math math-inline">\sum_i x_i y_i = 0</code>. Here the kernel condition is used.</p>
+<p><em>Item 3, uniqueness.</em> If <code class="language-math math-inline">\psi</code> is a bimodule morphism with <code class="language-math math-inline">\psi \circ d = \delta</code>, then by the retraction <code class="language-math math-inline">\psi(\omega) = \psi\bigl(\sum_i x_i\,dy_i\bigr) = \sum_i x_i\,\psi(dy_i) = \sum_i x_i\,\delta(y_i) = \varphi(\omega)</code>. Only left linearity of <code class="language-math math-inline">\psi</code> is needed.</p>
+<p><em>Item 4.</em> If <code class="language-math math-inline">d = 0</code> then <code class="language-math math-inline">r = 0</code>, and <code class="language-math math-inline">\mathrm{id} = r \circ \iota = 0</code>, so <code class="language-math math-inline">\Omega^1_u(A)</code> is a zero object.</p>
+<p>Neither a braiding nor exactness of <code class="language-math math-inline">\otimes</code> appears anywhere: the kernel is used only through its universal property and the fact that <code class="language-math math-inline">\iota</code> is a monomorphism. <code class="language-math math-inline">\blacksquare</code></p>
+<p>Lean: <code>QOU.CategoricalConnection.UniversalCalculus.universal_calculus</code>, assembled from <code>omegaBimod</code> (item 1), <code>isDerivation_d</code> (item 2), <code>ι_retraction</code> (the retraction), <code>unit_comp_eq_zero</code>, <code>lift</code> and <code>exists_universal</code> (item 3) and <code>d_eq_zero_iff</code> (item 4).</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/categorical-connection-exists-braided-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/categorical-connection-exists-braided-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:categorical-connection-exists-braided</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of existence and universality of the universal first-order calculus</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-connection-exists-braided</li><li>papers/quantum-observable-universe/blocks/def-categorical-connection</li></ul></dd>
+<dt>text</dt><dd>categorical-connection-exists-braided-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

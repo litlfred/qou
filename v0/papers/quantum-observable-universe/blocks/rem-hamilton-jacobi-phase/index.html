@@ -24,7 +24,8 @@
   "kind": "remark",
   "title": "Hamilton--Jacobi equation for the phase and classical trajectories",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-geodesic-vortices"
+    "papers/quantum-observable-universe/blocks/rem-geodesic-vortices",
+    "papers/quantum-observable-universe/blocks/prop-double-slit-aharonov-bohm"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
   "tags": [
@@ -78,7 +79,8 @@ Substituting <code class="language-math math-inline">\psi</code> into the <a hre
   +  V
   +  Q_q
   =  0,</code></pre>
-<p>where <code class="language-math math-inline">V</code> is the external potential (curvature of the <code class="language-math math-inline">\mathrm{SU}(2)</code> connection) and <code class="language-math math-inline">Q_q = -(\hbar_q^2/2)\Delta_q\sqrt{\rho}/\sqrt{\rho}</code> is the <a href="../../../../../en/quantum-observable-universe/#rem:madelung-fluid">Madelung quantum potential</a>. This constitutes the Hamilton--Jacobi equation for a classical particle in the potential <code class="language-math math-inline">V + Q_q</code>. The term <code class="language-math math-inline">Q_q</code> completely absorbs the quantum correction. The unit coefficient of <code class="language-math math-inline">\tfrac12\lVert\nabla_A S\rVert^2</code> and the prefactor <code class="language-math math-inline">\hbar_q^2/2</code> of <code class="language-math math-inline">Q_q</code> both hold in the chart <code class="language-math math-inline">t = t_P\,s</code> of the <a href="../../../../../en/quantum-observable-universe/#rem:madelung-fluid">Madelung fluid</a>, with <code class="language-math math-inline">s</code> the Reeb phase.</p>
+<p>where <code class="language-math math-inline">V</code> is the external potential (curvature of the <code class="language-math math-inline">\mathrm{SU}(2)</code> connection) and <code class="language-math math-inline">Q_q = -(\hbar_q^2/2)\Delta_q\sqrt{\rho}/\sqrt{\rho}</code> is the <a href="../../../../../en/quantum-observable-universe/#rem:madelung-fluid">Madelung quantum potential</a>. This constitutes the Hamilton--Jacobi equation for a classical particle in the potential <code class="language-math math-inline">V + Q_q</code>. The kinetic term is <code class="language-math math-inline">\frac{1}{2}\lVert\nabla_A S\rVert^2</code> with no mass because the equation is read in the chart of the <a href="../../../../../en/quantum-observable-universe/#rem:madelung-fluid">Madelung split</a>, where the mass parameter is <code class="language-math math-inline">m = 1</code>. The term <code class="language-math math-inline">Q_q</code> completely absorbs the quantum correction. The unit coefficient of <code class="language-math math-inline">\tfrac12\lVert\nabla_A S\rVert^2</code> and the prefactor <code class="language-math math-inline">\hbar_q^2/2</code> of <code class="language-math math-inline">Q_q</code> both hold in the chart <code class="language-math math-inline">t = t_P\,s</code> of the <a href="../../../../../en/quantum-observable-universe/#rem:madelung-fluid">Madelung fluid</a>, with <code class="language-math math-inline">s</code> the Reeb phase.</p>
+<p><strong>With a U(1) twist.</strong> If the particle also carries a U(1) twist, a phase on each edge of the complex it moves on (never on strands), write <code class="language-math math-inline">a</code> for its potential, with charge and units absorbed. A gauge change <code class="language-math math-inline">\psi \mapsto \exp(J\chi/\hbar_q)\,\psi</code> shifts <code class="language-math math-inline">S</code> by <code class="language-math math-inline">\chi</code> and <code class="language-math math-inline">a</code> by <code class="language-math math-inline">\nabla\chi</code>, so <code class="language-math math-inline">\nabla_A S</code> alone is not gauge invariant, but <code class="language-math math-inline">\nabla_A S - a</code> is. With the twist, <code class="language-math math-inline">\nabla_A S - a</code> takes the place of <code class="language-math math-inline">\nabla_A S</code> in the Hamilton–Jacobi equation, in the trajectories and in the fluid velocity: <code class="language-math math-inline">v = \nabla_A S - a</code>. Around a closed loop, the circulation of <code class="language-math math-inline">v</code> is the winding of the phase minus the holonomy of <code class="language-math math-inline">a</code>. On a loop that bounds no region the particle can enter, the holonomy is not fixed by the field, and it shows up as the shift of <a href="../../../../../en/quantum-observable-universe/#prop:double-slit-aharonov-bohm">the two-path phase difference</a>.</p>
 <p><strong>Classical trajectories.</strong>
 The characteristics of the Hamilton--Jacobi equation define the classical trajectories</p>
 <pre><code class="language-math math-display">  \dot{x} = \nabla_A S(x, t),
@@ -117,7 +119,7 @@ The Hamilton--Jacobi phase <code class="language-math math-inline">S</code> is s
 <dt>label</dt><dd>rem:hamilton-jacobi-phase</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Hamilton--Jacobi equation for the phase and classical trajectories</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-geodesic-vortices</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-geodesic-vortices</li><li>papers/quantum-observable-universe/blocks/prop-double-slit-aharonov-bohm</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-madelung-fluid</dd>
 <dt>tags</dt><dd><ul><li>hamilton-jacobi</li><li>phase</li><li>classical-limit</li><li>eikonal</li><li>WKB</li></ul></dd>
 <dt>text</dt><dd>hamilton-jacobi-phase.md</dd>

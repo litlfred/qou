@@ -610,15 +610,15 @@
           "heading": false
         },
         {
-          "term": "periodic isoradial",
-          "heading": false
-        },
-        {
           "term": "massive green",
           "heading": false
         },
         {
           "term": "forest model",
+          "heading": false
+        },
+        {
+          "term": "periodic isoradial",
           "heading": false
         }
       ],
@@ -1782,12 +1782,12 @@
           "heading": false
         },
         {
-          "term": "periodic case",
-          "heading": false
-        },
-        {
           "term": "asymptotics",
           "heading": true
+        },
+        {
+          "term": "periodic case",
+          "heading": false
         },
         {
           "term": "spectral curve",
@@ -2010,8 +2010,8 @@
           "heading": false
         },
         {
-          "term": "isoradial",
-          "heading": false
+          "term": "spanning",
+          "heading": true
         }
       ],
       "extract": "Theorem 12 proves an explicit, local expression for the massive Green function of an isoradial graph with the choice of weights (2). From the point of view of statistical mechanics, this feature is expected from models deﬁned on isoradial graphs that are Z-invariant. Although already present in the papers [Ken99, Ons44], the notion of Z-invariance has been fully developed by Baxter in the context of the integrable",
@@ -2106,7 +2106,7 @@
           "heading": false
         },
         {
-          "term": "conﬁguration",
+          "term": "connect",
           "heading": false
         }
       ],
@@ -2611,11 +2611,11 @@
       "heading": true
     },
     {
-      "term": "rooted spanning",
+      "term": "spanning forest",
       "heading": true
     },
     {
-      "term": "spanning forest",
+      "term": "rooted spanning",
       "heading": true
     },
     {

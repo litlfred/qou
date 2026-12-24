@@ -770,12 +770,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rays",
-          "heading": false
-        },
-        {
           "term": "tetrahedron",
           "heading": true
+        },
+        {
+          "term": "rays",
+          "heading": false
         },
         {
           "term": "polynomiality",
@@ -1249,11 +1249,11 @@
           "heading": false
         },
         {
-          "term": "both cient",
+          "term": "xep",
           "heading": false
         },
         {
-          "term": "xep",
+          "term": "both cient",
           "heading": false
         }
       ],

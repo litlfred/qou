@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1578,
+      "count": 1569,
       "unit": "open beans"
     }
   },
@@ -21027,14 +21027,14 @@
     {
       "id": "qou-4waf",
       "title": "Nolen-Schiffer: QOU breaks charge symmetry in the TOPOLOGICAL channel, not the flavour channel",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-09T10:23:06Z",
-      "updatedAt": "2026-12-22T11:24:54Z",
+      "updatedAt": "2026-12-24T17:29:00Z",
       "preview": "Branch: claude/anchor-followups-2026-08-08. From the writhe/double-count work\n(qou-6nd0, commit 0f608066).\n\n## 1. The code mis-named it. Two effects, OPPOSITE SIGNS.\n\ncoulomb_energy.py said the uniform sphere \"over-estimates ... by ~5-10 % (the\nNolen-Schiffer anomaly)\". Both halves are wrong: the over-estimate is 30.7 %,\nand it is not the NSA. Measured at A=3:\n\n    r0 = 1.2 fm geometry     E_C = 0",
       "file": "beans/defs/qou-4waf--nolen-schiffer-qou-breaks-charge-symmetry-in-the-t.md",
       "page": "qou-4waf/"
@@ -25716,7 +25716,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T03:21:09Z",
-      "updatedAt": "2026-12-24T13:18:09Z",
+      "updatedAt": "2026-12-24T14:54:24Z",
       "preview": "## Measured 2026-09-04 (branch claude/standard-model-terms-status-ftoejr)\n\n    witnesses                        3477\n      no q0Anchor key                1924  (55.3%)\n      ...and carry a q0 value         384\n    producers using wrap_legacy       282\n\nReproduce (both numbers, from the repo root):\n\n    grep -rl \"wrap_legacy\" --include=*.py computations/ | wc -l\n    python3 - <<'PY'\n    import json",
       "file": "beans/defs/qou-6irj--wrap-legacy-never-stamps-q0anchor-1924-of-3477-wit.md",
       "page": "qou-6irj/"
@@ -42141,14 +42141,14 @@
     {
       "id": "qou-brx1",
       "title": "The Riemann surface of Bring's curve exists: smooth projective curves as compact Riemann surfaces",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-24T07:25:00Z",
-      "updatedAt": "2026-12-24T07:50:00Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "The theorems of qou-rsff hold for every compact Riemann surface `X` with `IsCurve X bringEqs`. The second reader asks for the existence of such an `X`: without it nothing in Lean excludes that the theorems are empty. `WeierstrassTheory.bring_exists` in `QOU/BringsSurface/ReyesCaroccaWeierstrass.lean` is the same statement as a hypothesis.\n\nPlan:\n\n- General: the common zeros in `ℙⁿ` of `n - 1` homo",
       "file": "beans/defs/qou-brx1--riemann-surface-of-brings-curve-exists.md",
       "page": "qou-brx1/"
@@ -42253,7 +42253,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T08:40:00Z",
-      "updatedAt": "2026-12-24T13:18:09Z",
+      "updatedAt": "2026-12-24T14:54:24Z",
       "preview": "## The finding\n\nA bean left at `status: todo` after its work has landed is not a bookkeeping\nlapse. AGENTS.md §\"Agent work-plan policy\" makes the bean list the agent's\nsource of truth for \"what next\", so a stale high-priority `todo` sends the next\nagent to re-derive something the corpus already holds.\n\n**It is the corpus-grep failure one level up**, and it defeats the checklist by\nconstruction: pa",
       "file": "beans/defs/qou-bstl--open-beans-whose-work-has-already-landed.md",
       "page": "qou-bstl/"
@@ -57946,14 +57946,14 @@
     {
       "id": "qou-gw12",
       "title": "Garoufalidis-Wheeler Theorem 1.2, parts (b) and (c): the functional equations and the extension of a cocycle",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-24T07:20:00Z",
-      "updatedAt": "2026-12-24T07:50:00Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "Theorem 1.2 of `modularqholonomicmodules` was in Lean with part (a) only (`QCalculus/GaroufalidisWheelerModularCocycle.lean`).\n\n- (b) A cocycle with Omega_T = 1 gives a solution Omega_S of the 4-term equation (8a) and the 3-term equation (8b), and conversely.\n- (c) If Omega_S extends to a meromorphic function on C x C_S, then every Omega_gamma extends to C x C_gamma.\n\nProved in Lean, no `sorry`, a",
       "file": "beans/defs/qou-gw12--garoufalidis-wheeler-theorem-1-2-functional-equations-and-extension.md",
       "page": "qou-gw12/"
@@ -68884,14 +68884,14 @@
     {
       "id": "qou-kf23",
       "title": "Kauffman 1987 Lemma 2.3: the bracket state sum on a bigon, and the second Reidemeister move",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-sfms",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-24T06:09:58Z",
-      "updatedAt": "2026-12-24T06:21:44Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`1-s20-0040938387900097-main#lemma:2.3`, cited in `kauffman-crossing.md`. The bracket is the state sum on a link diagram,\nwith A, B, d in any commutative ring. The same pull request corrects three wrong locators in Lean comments (Vojta,\nIsaev-Ogievetsky, Nguyen-Tran). No scored value uses the result.\n\n## Done ",
       "file": "beans/defs/qou-kf23--kauffman-state-models-lemma-2-3.md",
       "page": "qou-kf23/"
@@ -69921,14 +69921,14 @@
     {
       "id": "qou-kpja",
       "title": "The identity that fixes q0 is not the framework's mass",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "critical",
       "parent": "qou-mfx1",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T21:10:00Z",
-      "updatedAt": "2026-12-14T23:46:36Z",
+      "updatedAt": "2026-12-20T11:20:00Z",
       "preview": "Gap 2 (structural). m_p/m_e = 2·Vol(4₁)/ħ_q²·F_Bor − 12: 12 is a fit, the 2 a reading. `ProtonTowerPoleOrder.identity_ne_tower_mass` proves no ruled-tower word has this mass near q=1 (double pole vs at most simple); muon relation fails the same bound. Every numeric row inherits q₀. Audit docs/audits/2026-12-07-proton-identity-vs-ruled-tower.md §4.\n\nDone when the tower gains a derived leading Vol/ħ",
       "file": "beans/defs/qou-kpja--the-identity-that-fixes-q0-is-not-the-framework.md",
       "page": "qou-kpja/"
@@ -72955,14 +72955,14 @@
     {
       "id": "qou-lrf1",
       "title": "Correct two false Littlewood-Richardson statements, and settle n = 2 in the neutrality conjecture",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-59vq",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T08:55:00Z",
-      "updatedAt": "2026-12-23T09:50:00Z",
+      "updatedAt": "2026-12-24T14:54:24Z",
       "preview": "Left over from qou-hcl7.\n\n- `crystal-r-matrix-sub-lemma`: corrected on main by another change (seen 2026-12-23).\n- `observations/diagrammatic-double-magic-lr-fusion-context.md`: content sums are not additive along fusion, and a product of self-conjugate partitions has other terms too: (1)(1) = (2) + (1,1), content sums 1 and -1.\n- `mass-endomorphism/categorical-neutrality-saturated-shells`: no par",
       "file": "beans/defs/qou-lrf1--two-false-littlewood-richardson-statements.md",
       "page": "qou-lrf1/"
@@ -81457,7 +81457,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-20T11:05:53Z",
-      "updatedAt": "2026-12-22T11:56:13Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "Split from qou-q0gw (2026-12-20). Quasi-spin W = N(Ω−N+1) fixes S(212Po)/S(210Po)=5 and S(214Po)/S(210Po)=8 (−0.21, −0.22 dex vs empirical 8.09, 13.14); the absolute radial-overlap constant κ is not derived. Witness computations/probes/coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json (P1); Lean QOU/Nuclear/AlphaSeniorityPreformation.lean. Derive, no fit.\n\n_2026-12-22T11:53:56Z_ — Cla",
       "file": "beans/defs/qou-o6v0--α-preformation-derive-the-radial-overlap-constant.md",
       "page": "qou-o6v0/"
@@ -86669,14 +86669,14 @@
     {
       "id": "qou-pw9z",
       "title": "α decay: barrier-side miss for 222Rn, 226Ra, 238U (S_req > 1; no preformation S ≤ 1 closes it)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-myts",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-20T11:06:00Z",
-      "updatedAt": "2026-12-22T11:56:26Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "Split from qou-q0gw (2026-12-20). Lean QOU/Nuclear/AlphaPreformationBound.lean: T = T_WKB/S ≥ T_WKB, so S_req = 1.39, 1.55, 2.54 (8Be 7.7) put the miss on the barrier side: Q, radius or deformation. Derive the barrier term (one radius law, deformation), no fit.\n\n_2026-12-22T11:54:28Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmm",
       "file": "beans/defs/qou-pw9z--α-decay-barrier-side-miss-for-222rn-226ra-238u-s.md",
       "page": "qou-pw9z/"
@@ -93328,14 +93328,14 @@
     {
       "id": "qou-rsff",
       "title": "The meromorphic functions on the Riemann surface of Bring's curve are its function field",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-24T06:45:00Z",
-      "updatedAt": "2026-12-24T07:50:00Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "Six cited results of Braden and Disney-Hogg (3.1, 3.3, 2.8, 5.10 to 5.12, 4.1, 3.4) are in Lean for the function field of Bring's curve, and are marked \"part\": the source speaks of the Riemann surface. What is missing is that the meromorphic functions on the surface are this field, and that its points are the normalised valuations of the field.\n\nPlan, for any compact connected Riemann surface with",
       "file": "beans/defs/qou-rsff--meromorphic-functions-on-an-embedded-riemann-surface.md",
       "page": "qou-rsff/"
@@ -95185,7 +95185,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T19:20:00Z",
-      "updatedAt": "2026-12-24T13:18:09Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "2451 mp.dps / prec settings in 1915 python files: a value known only to N digits. Where the quantity is algebraic, compute it exactly (sympy / python-flint exact rationals and number fields); where it is transcendental, produce a rational interval with a proved width (a cut). Largest single cluster, so drain by directory: probes, qbeta, deltalambda, substrate.\n\n_2026-12-22T20:49:11Z_ — Claimed by ",
       "file": "beans/defs/qou-sdx10--fixed-precision-evaluation-to-exact-or-interval-cuts.md",
       "page": "qou-sdx10/"
@@ -95350,7 +95350,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T19:20:00Z",
-      "updatedAt": "2026-12-24T13:18:09Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "1634 typed-in floats (4+ significant digits) in 340 python files, 243 in rust. Heaviest: computations/generate-appendix-table-v2.py (182), generate-appendix-table.py (92), all-elements-knot-table.py (90), witness_regen_classify.py (41), knot-particle-generation.py (40). Each is either an empirical input (CODATA/AME, goes to a labelled input table with its edition) or a derived value (compute it ex",
       "file": "beans/defs/qou-sdx7--typed-in-float-literals-to-named-inputs-or-exact-values.md",
       "page": "qou-sdx7/"
@@ -97723,14 +97723,14 @@
     {
       "id": "qou-t04l",
       "title": "Prove cited result arxiv-math-9804005v3#theorem:6.2 (no reference key) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:35Z",
-      "updatedAt": "2026-12-23T17:29:35Z",
+      "updatedAt": "2026-12-24T14:54:24Z",
       "preview": "Cited result `arxiv-math-9804005v3#theorem:6.2` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `QOU/Core/YekutieliZhangReesDualizing.lean`\nDeclarations: `QOU.Core.YekutieliZhangReesDualizing.YekutieliZhangThm62`\n\nStatement as ext",
       "file": "beans/defs/qou-t04l--prove-cited-result-arxiv-math-9804005v3theorem62-n.md",
       "page": "qou-t04l/"
@@ -106593,7 +106593,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-28T15:06:29Z",
-      "updatedAt": "2026-12-24T13:18:09Z",
+      "updatedAt": "2026-12-24T14:25:28Z",
       "preview": "Drained 5 of 20 PRIMARY candidates (B cleared in all 5). The other 15 are blocked: 6 on absent upstream witnesses (qou-f8rr), 2 on real producer defects (qou-ozts, qou-s7g0), 3 unmeasured timeouts (qou-m8s9), 3 UNCHANGED (nothing to drain), 1 legit-muon.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-08-28 and no main commit naming it since 2026-09-20 (owner decision ",
       "file": "beans/defs/qou-vn63--re-run-and-drain-the-genuinely-stale-b-population.md",
       "page": "qou-vn63/"
@@ -126252,13 +126252,13 @@
         "status": "in-progress",
         "epics": 33,
         "total": 1039,
-        "closed": 560,
-        "open": 479,
+        "closed": 563,
+        "open": 476,
         "inProgress": 46,
-        "todo": 432,
+        "todo": 429,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5389797882579404,
+        "share": 0.5418671799807507,
         "page": "qou-10v9/"
       },
       {
@@ -126284,13 +126284,13 @@
         "status": "in-progress",
         "epics": 28,
         "total": 855,
-        "closed": 713,
-        "open": 142,
-        "inProgress": 49,
+        "closed": 714,
+        "open": 141,
+        "inProgress": 48,
         "todo": 92,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.8339181286549707,
+        "share": 0.8350877192982457,
         "page": "qou-rtxm/"
       },
       {
@@ -126332,13 +126332,13 @@
         "status": "in-progress",
         "epics": 19,
         "total": 770,
-        "closed": 628,
-        "open": 142,
-        "inProgress": 78,
+        "closed": 633,
+        "open": 137,
+        "inProgress": 73,
         "todo": 58,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8155844155844156,
+        "share": 0.8220779220779221,
         "page": "qou-5vkl/"
       },
       {
@@ -126359,8 +126359,8 @@
       }
     ],
     "orphanOpen": 8,
-    "openTotal": 1578,
-    "coveredOpen": 1563,
+    "openTotal": 1569,
+    "coveredOpen": 1554,
     "duplicateIds": 1
   }
 }

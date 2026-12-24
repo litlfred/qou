@@ -544,11 +544,11 @@
           "heading": false
         },
         {
-          "term": "mbox boldmath",
+          "term": "frac mathrm",
           "heading": false
         },
         {
-          "term": "frac mathrm",
+          "term": "mbox boldmath",
           "heading": false
         },
         {

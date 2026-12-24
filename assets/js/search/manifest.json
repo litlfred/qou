@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "9372b4d54b6a70c4059dccf2348b5b4959e5deefc1f3323f41f4734276b78ca8",
+    "sha256": "a4e258b63f69e94faddb904c290ff11efffe6822cea4fdca19fdd82325863330",
     "entries": 14065,
-    "bytes": 60405477
+    "bytes": 76600451
   },
   "scopes": [
     {
@@ -19,31 +19,31 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 10891,
-      "bytes": 42490470
+      "bytes": 58469345
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-en-fothleitner2003-quaternionic-flags.json",
       "entries": 17,
-      "bytes": 103918
+      "bytes": 103911
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-en-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 292515
+      "bytes": 307381
     },
     {
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 483,
-      "bytes": 13814932,
+      "bytes": 14012842,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 39116346
+        "bytes": 39533462
       }
     },
     {
@@ -51,7 +51,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 27,
-      "bytes": 368367
+      "bytes": 368456
     },
     {
       "id": "doc-en-unital-groebner-bases",
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2586,
-      "bytes": 3350570,
+      "bytes": 3353811,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 10197119
+        "bytes": 10195571
       }
     },
     {
@@ -104,5 +104,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/f64ceabebf794607631b3c73bb9d286cacf7951b/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/e50af5104a4518dd19703cfc4d18753aaeffdd1c/search-index/"
 }

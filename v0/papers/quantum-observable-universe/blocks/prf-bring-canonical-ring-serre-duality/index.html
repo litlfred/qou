@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bring-canonical-ring-serre-duality</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-canonical-ring-serre-duality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-canonical-ring-serre-duality",
+  "kind": "proof",
+  "title": "Proof of the canonical ring and Serre duality of Bring's curve",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-canonical-ring-serre-duality",
+    "papers/quantum-observable-universe/blocks/prop-aether-classical-limit-canonical-ring"
+  ],
+  "text": "bring-canonical-ring-serre-duality-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bring-canonical-ring-serre-duality/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bring-canonical-ring-serre-duality</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bring-canonical-ring-serre-duality</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bring-canonical-ring-serre-duality">en/quantum-observable-universe/#prf:bring-canonical-ring-serre-duality</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the canonical ring and Serre duality of Bring's curve.</strong> <strong>Proof.</strong> The idea is to describe the curve by two charts and to compare the differentials on them. The comparison shows that <code class="language-math math-inline">\omega</code> is the restriction of <code class="language-math math-inline">\mathcal{O}(1)</code>. Sections of its powers are then forms in the coordinates, and the first cohomology is what remains of the functions on the overlap.</p>
+<p><em>Two charts are enough.</em> Each of <code class="language-math math-inline">x_0, x_1, x_2</code> is a root of <code class="language-math math-inline">\prod_{i \le 2} (T - x_i)</code>, whose lower coefficients lie in the ideal <code class="language-math math-inline">(x_3, x_4)</code>. So its cube lies in <code class="language-math math-inline">(x_3, x_4)</code>, and there is no point with <code class="language-math math-inline">x_3 = x_4 = 0</code>. The charts <code class="language-math math-inline">x_4 = 1</code> and <code class="language-math math-inline">x_3 = 1</code> cover <code class="language-math math-inline">\mathcal{B}</code>. The equations are symmetric in the coordinates, so both charts have the same coordinate ring <code class="language-math math-inline">A</code>. On the overlap <code class="language-math math-inline">u = x_3/x_4</code> is invertible.</p>
+<p><em>Differentials.</em> On the chart <code class="language-math math-inline">x_4 = 1</code> the three equations have the differentials <code class="language-math math-inline">\sum_a x_a^j\, dx_a = 0</code> for <code class="language-math math-inline">j = 0, 1, 2</code>, up to combinations of each other. This is a system with a <code class="language-math math-inline">3 \times 4</code> Vandermonde matrix. Its minors are the four products <code class="language-math math-inline">m_a = \pm V</code> of the statement, and Lagrange's identities <code class="language-math math-inline">\sum_a x_a^j m_a = 0</code> say that they solve the system. So there is a derivation of <code class="language-math math-inline">A</code> with <code class="language-math math-inline">x_a \mapsto m_a</code>. Eliminating two unknowns from the system gives <code class="language-math math-inline">m_a\, dx_b = m_b\, dx_a</code> for all <code class="language-math math-inline">a, b</code>.</p>
+<p>It remains to see that the minors have no common zero. A division with remainder produces polynomials <code class="language-math math-inline">c_a</code> with integer coefficients and</p>
+<pre><code class="language-math math-display">\sum_a c_a\, m_a = 50 .</code></pre>
+<p>Put <code class="language-math math-inline">\eta = \tfrac{1}{50} \sum_a c_a\, dx_a</code>. Then <code class="language-math math-inline">m_b\, \eta = \tfrac{1}{50} \sum_a c_a m_a\, dx_b = dx_b</code>, so <code class="language-math math-inline">\eta</code> generates the differentials. The derivation above sends <code class="language-math math-inline">\eta</code> to <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">f \eta = 0</code> only for <code class="language-math math-inline">f = 0</code>. The number <code class="language-math math-inline">50</code> is natural here: the curve becomes singular modulo <code class="language-math math-inline">2</code> and modulo <code class="language-math math-inline">5</code>.</p>
+<p><em>The transition.</em> On the chart <code class="language-math math-inline">x_3 = 1</code> let <code class="language-math math-inline">\eta'</code> be the generator given by the same formula. In the coordinates of the first chart, its functions are <code class="language-math math-inline">x_a/u</code> for <code class="language-math math-inline">a \le 2</code> and <code class="language-math math-inline">1/u</code>. The rule <code class="language-math math-inline">d(x_a/u) = u^{-2}(u\, dx_a - x_a\, du)</code> and the equations of the curve, for example</p>
+<pre><code class="language-math math-display">u\, m_0 - x_0\, m_3 = -V(x_1, x_2, 1),</code></pre>
+<p>show that every coordinate function of the second chart has the differential <code class="language-math math-inline">-u</code> times its minor there times <code class="language-math math-inline">\eta</code>. Therefore</p>
+<pre><code class="language-math math-display">\eta' = -u\, \eta .</code></pre>
+<p>Up to the sign, which we absorb in <code class="language-math math-inline">\eta'</code>, this is the rule <code class="language-math math-inline">x_3 = u\, x_4</code> for the coordinates themselves.</p>
+<p><em>Canonical ring.</em> A section of <code class="language-math math-inline">\omega^{\otimes m}</code> is thus a pair <code class="language-math math-inline">f, g \in A</code> with <code class="language-math math-inline">f = u^m g</code> on the overlap, where <code class="language-math math-inline">g</code> is read in the second chart. An element <code class="language-math math-inline">r \in R</code> of degree <code class="language-math math-inline">m</code> gives such a pair, by setting <code class="language-math math-inline">x_4 = 1</code> and <code class="language-math math-inline">x_3 = 1</code>. Conversely, multiply <code class="language-math math-inline">f</code> and <code class="language-math math-inline">g</code> by powers of <code class="language-math math-inline">x_4</code> and <code class="language-math math-inline">x_3</code> to clear denominators. This gives <code class="language-math math-inline">a, b \in R</code> with</p>
+<pre><code class="language-math math-display">x_3^p\, a = x_4^q\, b, \qquad f = a/x_4^q, \quad g = b/x_3^p .</code></pre>
+<p>The ring <code class="language-math math-inline">R</code> is free over <code class="language-math math-inline">k[x_3, x_4]</code> by <a href="../../../../../en/quantum-observable-universe/#prop:aether-classical-limit-canonical-ring">the proposition on the classical limit and the canonical ring</a>, and in the polynomial ring <code class="language-math math-inline">x_3^p f = x_4^q g</code> forces <code class="language-math math-inline">x_4^q</code> to divide <code class="language-math math-inline">f</code>. So <code class="language-math math-inline">a = x_4^q\, r</code> and <code class="language-math math-inline">b = x_3^p\, r</code> for one <code class="language-math math-inline">r \in R</code>, and <code class="language-math math-inline">r</code> is the section we want. It is unique because <code class="language-math math-inline">x_4</code> does not divide zero. The products match, so this is an isomorphism of rings.</p>
+<p><em>Serre duality.</em> Let <code class="language-math math-inline">B</code> be the ring of functions on the overlap. The products <code class="language-math math-inline">u^e x_0^i x_1^j</code>, with <code class="language-math math-inline">e \in \mathbb{Z}</code>, <code class="language-math math-inline">i \le 2</code> and <code class="language-math math-inline">j \le 1</code>, form a basis of <code class="language-math math-inline">B</code>. The sections <code class="language-math math-inline">f\eta^m</code> that extend to the first chart are spanned by the products with <code class="language-math math-inline">e \ge 0</code>. Those that extend to the second are spanned by the products with <code class="language-math math-inline">e \le m - i - j</code>, because <code class="language-math math-inline">x_0</code> and <code class="language-math math-inline">x_1</code> each lose a factor <code class="language-math math-inline">u</code> there. The first cohomology of <code class="language-math math-inline">\omega^{\otimes m}</code> is the quotient of <code class="language-math math-inline">B</code> by both spans, so the products with</p>
+<pre><code class="language-math math-display">m - i - j \;&#x3C;\; e \;&#x3C;\; 0</code></pre>
+<p>form a basis of it. For <code class="language-math math-inline">m = 1</code> only <code class="language-math math-inline">u^{-1} x_0^2 x_1</code> remains. Define the residue of <code class="language-math math-inline">f \eta</code> as the coefficient of this product in <code class="language-math math-inline">f</code>.</p>
+<p>Now take the basis <code class="language-math math-inline">y_{ij}</code> of <code class="language-math math-inline">A</code> over <code class="language-math math-inline">k[u]</code> that is dual to <code class="language-math math-inline">x_0^i x_1^j</code> for the coefficient of <code class="language-math math-inline">x_0^2 x_1</code>. It exists because this coefficient is a perfect form, and explicitly it is</p>
+<pre><code class="language-math math-display">y_{ij} = D_i E_j, \qquad D_0 = x_0^2 + (u+1)x_0 + u^2 + u + 1, \quad D_1 = x_0 + u + 1, \quad D_2 = 1,</code></pre>
+<p>with <code class="language-math math-inline">E_0 = x_1 + x_0 + u + 1</code> and <code class="language-math math-inline">E_1 = 1</code>. Under the residue of the product, <code class="language-math math-inline">u^e x_0^i x_1^j</code> is dual to <code class="language-math math-inline">u^{-1-e}\, y_{ij}</code>. The second family also spans <code class="language-math math-inline">B</code>. As <code class="language-math math-inline">y_{ij}</code> has degree <code class="language-math math-inline">3 - i - j</code>, its member <code class="language-math math-inline">u^{-1-e} y_{ij}</code> extends to the first chart exactly when <code class="language-math math-inline">e &#x3C; 0</code>, and as a section of <code class="language-math math-inline">\omega^{\otimes n}</code> to the second chart exactly when <code class="language-math math-inline">e > (1 - n) - i - j</code>. These are the complements of the two conditions for <code class="language-math math-inline">u^e x_0^i x_1^j</code> and <code class="language-math math-inline">\omega^{\otimes(1-n)}</code>. So the elements that remain in the quotient <code class="language-math math-inline">H^1(\mathcal{B}, \omega^{\otimes(1-n)})</code> and the elements that lie in the intersection <code class="language-math math-inline">H^0(\mathcal{B}, \omega^{\otimes n})</code> are indexed by the same finite set, and they are dual bases. This is the claim.</p>
+<p>For <code class="language-math math-inline">n = 0</code> the sections are <code class="language-math math-inline">H^0(\mathcal{B}, \mathcal{O}) = R_0 = k</code>. For <code class="language-math math-inline">n = 1</code> they are <code class="language-math math-inline">R_1</code>, which has the basis <code class="language-math math-inline">x_0, x_1, x_3, x_4</code>. For <code class="language-math math-inline">n &#x3C; 0</code> there are no sections, so the left side vanishes. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/bring-canonical-ring-serre-duality-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/bring-canonical-ring-serre-duality-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bring-canonical-ring-serre-duality</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the canonical ring and Serre duality of Bring's curve</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bring-canonical-ring-serre-duality</li><li>papers/quantum-observable-universe/blocks/prop-aether-classical-limit-canonical-ring</li></ul></dd>
+<dt>text</dt><dd>bring-canonical-ring-serre-duality-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

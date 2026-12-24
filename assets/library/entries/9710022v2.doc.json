@@ -1068,6 +1068,10 @@
           "heading": false
         },
         {
+          "term": "akn",
+          "heading": false
+        },
+        {
           "term": "fung",
           "heading": false
         },
@@ -1081,10 +1085,6 @@
         },
         {
           "term": "coproduct",
-          "heading": false
-        },
-        {
-          "term": "triangular",
           "heading": false
         }
       ],
@@ -2026,11 +2026,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "plancherel formula",
+          "term": "b-k",
           "heading": false
         },
         {
-          "term": "b-k",
+          "term": "plancherel formula",
           "heading": false
         },
         {

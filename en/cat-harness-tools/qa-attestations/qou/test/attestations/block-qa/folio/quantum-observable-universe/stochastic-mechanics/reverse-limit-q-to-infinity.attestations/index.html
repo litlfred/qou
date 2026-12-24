@@ -201,61 +201,6 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;voice-scholarly-default&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;cdb5c3648955&quot;,
-        &quot;ts&quot;: &quot;9835f45791a1&quot;,
-        &quot;lean&quot;: &quot;847cda8cab7e&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;one-voice-audit&quot;,
-        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
-      }
-    }
-  ],
-  &quot;voice-ai-slop&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;cdb5c3648955&quot;,
-        &quot;ts&quot;: &quot;9835f45791a1&quot;,
-        &quot;lean&quot;: &quot;847cda8cab7e&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;one-voice-audit&quot;,
-        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
-      }
-    }
-  ],
-  &quot;milnor-amalgamated-flow&quot;: [
-    {
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;notes&quot;: &quot;Connected the orphan stochastic mechanics blocks cleanly. Made the reverse crystal limits and AJ machinery arguments crisp.&quot;,
-      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.023715Z&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;milnor-editor&quot;,
-        &quot;version&quot;: &quot;v1&quot;,
-        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
-        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.023715Z&quot;
-      },
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;122187c0ee67&quot;,
-        &quot;ts&quot;: &quot;9835f45791a1&quot;,
-        &quot;lean&quot;: &quot;847cda8cab7e&quot;
-      }
-    }
-  ],
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;result&quot;: &quot;pass&quot;,
@@ -319,6 +264,158 @@
         &quot;kind&quot;: &quot;agent&quot;,
         &quot;id&quot;: &quot;agent:lane2-2026-12-23&quot;,
         &quot;agent_skill&quot;: &quot;proof-narrative-lean-equivalence&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ffedb1a2da66&quot;,
+        &quot;ts&quot;: &quot;20d6e925888c&quot;,
+        &quot;lean&quot;: &quot;de000b0283ec&quot;,
+        &quot;lean_statement&quot;: &quot;7c63c143cc92&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T18:16:06Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;50b9819a266cd487878c5fd54cb3919217d2f79d&quot;,
+      &quot;evidence&quot;: [
+        &quot;reverse-limit-q-to-infinity.md:21 says kashiwara_commute covers the Kashiwara operators (plural); the Lean (lean:31-38) proves only the f~_i case (F(n+1)); e~_i (F^{(n-1)}, with the n=0 term dropped) is not formalised. Fix: add an e~_i companion theorem or say only f~_i is formalised.&quot;,
+        &quot;reverse-limit-q-to-infinity.md:11,21 &#39;smul_mem_image (lattice)&#39;: the Lean (lean:64-68) proves only that psi(L) is stable under sigma(a); freeness on the image basis, psi(qL)=q^-1 psi(L) and the induced iso L/qL -&gt; psiL/q^-1 psiL are not formalised and not listed as unformalised. Fix: list them as narrative-only steps in &#39;What the Lean covers&#39;.&quot;,
+        &quot;reverse-limit-q-to-infinity.md:19 &#39;second member of Kashiwara&#39;s balanced triple&#39;: Kashiwara writes (V_Q, L_0, L_infty), where psi(L) = L_infty is the third member. Fix: &#39;the A_infty member L_infty = psi L(lambda) of the balanced triple (V_Q(lambda), L(lambda), psi L(lambda))&#39;.&quot;,
+        &quot;reverse-limit-q-to-infinity.lean:8 links reverse-crystal-bar-image.md, which does not exist (block file is reverse-limit-q-to-infinity.md).&quot;,
+        &quot;reverse-limit-q-to-infinity.ts authorNotes 2026-11-29 still says &#39;Kept as conjecture&#39;; stale beside the 2026-12-15 restatement (informational).&quot;
+      ],
+      &quot;notes&quot;: &quot;Math checked against Kashiwara 1991 / Lusztig 1990: bar on U_q (E,F fixed, K-&gt;K^-1, q-&gt;q^-1) and psi(u v_lambda)=bar(u) v_lambda are standard; psi preserves weights; [n]_i! is bar-invariant so F^{(n)} is, and psi carries the i-string decomposition to the i-string decomposition, so psi commutes with e~_i,f~_i; psi L is an A_infty-lattice and psi B a basis of psiL/q^-1 psiL; transported crystal axioms hold; arrow colours and weights preserved. Step mapping: fact 1 -&gt; smul_mem_image (stability only); fact 2 -&gt; weight_preserved (hK: psi K = K&#39; psi, hKK&#39;: K K&#39; = id, hc: sigma c * c = 1, i.e. c=q^n) exactly matches md:13; fact 3 -&gt; kashiwara_commute (hF = bar-invariance of divided powers, hE, hft = f~ well-defined on all string decompositions, which encodes the cited uniqueness; hdec = existence). No hypothesis restates the conclusion; hypotheses are satisfiable non-trivially (e.g. F n = id, E = 0, ft = id). Compiled with verify-lean-direct.sh, EXIT 0, 0 sorry. Axioms: kashiwara_commute [propext, Quot.sound]; weight_preserved [Quot.sound]; smul_mem_image [Quot.sound].&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;163b9e02d2c2&quot;,
+        &quot;ts&quot;: &quot;20d6e925888c&quot;,
+        &quot;lean&quot;: &quot;5db1528cd833&quot;,
+        &quot;lean_statement&quot;: &quot;cb149e5b5cd8&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T18:18:42Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;476aafb1d6e09922539348e4c2d67f87744413ec&quot;,
+      &quot;evidence&quot;: [
+        &quot;reverse-limit-q-to-infinity.md:21 and .lean:31-32 claim kashiwara_commute covers e~_i via G n = F(n-1), G 0 = 0. For the genuine e~_i the hypothesis hft (.lean:37-38) is unsatisfiable: it quantifies over all u_n in ker E, including terms with F^{(n)} u_n = 0 but F^{(n-1)} u_n != 0 (e.g. trivial sl2 module, u_1 = v, s = {1}: lhs ft(0) = 0, rhs F^{(0)} v = v). So the e~_i instance is vacuous. f~_i is fine (F^{(n)}u = 0 implies F^{(n+1)}u = 0). Fix: restrict hft and hdec to decompositions with F n (u n) != 0 for n in s (psi injective preserves this), or state only f~_i is formalised and add a separate e~_i theorem.&quot;,
+        &quot;reverse-limit-q-to-infinity.ts:27-41 authorNote 2026-11-29 still says &#39;Kept as conjecture&#39; (informational, superseded by the 2026-12-15 note).&quot;
+      ],
+      &quot;notes&quot;: &quot;Re-review after the md/lean revision. Previous findings resolved: unformalised steps (freeness, psi(qL)=q^-1 psiL, induced iso L/qL -&gt; psiL/q^-1 psiL, cited existence/uniqueness inputs) now disclosed at md:21; balanced-triple wording now &#39;L_infty member&#39; (Kashiwara 1991 (V_Q, L, psi L)); lean:8 link fixed. Mathematics checked against Kashiwara 1991 and Lusztig 1990: bar on U_q (E,F fixed, K-&gt;K^-1, q-&gt;q^-1), psi(u v_lambda) = bar(u) v_lambda, weight preservation, bar-invariance of [n]_i! and divided powers, transport of the i-string decomposition, A_0 -&gt; A_infty lattice, arrow colours i -&gt; i: all correct. weight_preserved and smul_mem_image match md:13 and md:11 exactly; no hypothesis restates a conclusion (hF/hG/hE concern F,G,E, not ft). Compiled with verify-lean-direct.sh EXIT 0, 0 sorry; axioms: kashiwara_commute [propext, Quot.sound], weight_preserved [Quot.sound], smul_mem_image [Quot.sound]. lean_statement hash = sha256 of &#39;theorem kashiwara_commute ...&#39; up to &#39;:= by&#39;, stripped.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;f192435cc43a&quot;,
+        &quot;ts&quot;: &quot;20d6e925888c&quot;,
+        &quot;lean&quot;: &quot;d34cdf99ad06&quot;,
+        &quot;lean_statement&quot;: &quot;cb149e5b5cd8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T18:19:49Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;ed1e607033a9076452428bf8d38cc68151de7133&quot;,
+      &quot;notes&quot;: &quot;Re-review after the e~_i disclosure fix. md:21 and lean:31-32 now say kashiwara_commute formalises f~_i only (G n = F(n+1)); e~_i is prose only, with the reason (non-zero-term restriction) stated. For f~_i the hypotheses are satisfiable by the genuine operator on an integrable module: hft over arbitrary finite s and u in ker E holds because F^{(n)}u = 0 implies F^{(n+1)}u = 0 and f~_i is additive across weight components; hdec is the existence of i-string decompositions; hF/hG are bar-invariance of divided powers (hG follows from hF); hE is psi E = E psi. No hypothesis mentions ft(psi v) or restates the conclusion. weight_preserved matches md:13 (K&#39; = K^{-1}, sigma c * c = 1 for c = q^n); smul_mem_image matches the stability half of md:11; freeness, psi(qL) = q^{-1} psi L and the induced isomorphism L/qL -&gt; psiL/q^{-1}psiL, plus existence of the crystal base, the bar involution of V(lambda) and string-decomposition uniqueness, are disclosed as prose-only/cited. Mathematics agrees with Kashiwara 1991 (balanced triple (V_Q, L, psi L), L_infty = bar L_0; bar on U_q: E,F fixed, K -&gt; K^{-1}, q -&gt; q^{-1}) and Lusztig 1990 (psi(u v_lambda) = bar(u) v_lambda); arrow colours i -&gt; i and weights preserved. Minor wording, non-blocking: md:15 &#39;unique decomposition&#39; is unique only up to terms with F_i^{(n)}u_n = 0 (or with u_n of weight wt v + n alpha_i), and the e~_i formula needs the convention F^{(-1)} = 0; lean:13-15 module header says &#39;any Kashiwara operator f~&#39;, which could be read as covering e~_i, though the theorem docstring excludes it. Referenced Hecke theorem evalAtInfty_comp_polyToInvPolyHomA exists. Compiled with verify-lean-direct.sh EXIT 0, 0 sorry; axioms: kashiwara_commute [propext, Quot.sound], weight_preserved [Quot.sound], smul_mem_image [Quot.sound]; temporary #print axioms removed (lean hash unchanged).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6bedf1cd931b&quot;,
+        &quot;ts&quot;: &quot;e9679bc9b662&quot;,
+        &quot;lean&quot;: &quot;d34cdf99ad06&quot;,
+        &quot;lean_statement&quot;: &quot;2b8f8e7ee978&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T09:47:47.803Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d36b46e8a643807932e222f3c68d8ec41e6a139e&quot;,
+      &quot;evidence&quot;: &quot;md:21 scopes Lean exactly: smul_mem_image (lean:67-71), weight_preserved (lean:53-63, hc σc*c=1 matches md:13 q^n/q^-n), kashiwara_commute for f~ only (lean:31-32 &#39;ẽ ... is not covered&#39; = md:21 &#39;in the prose only&#39;); freeness, psi(qL)=q^-1 psiL, L/qL iso flagged prose-only (md:21). Proof md:9-17 explains via three facts about psi, not Lean transcription. Lean non-vacuous: hypotheses are the cited inputs (string decomposition hdec/hft, semilinearity). Links resolve: conj:crystal-graph-realization (knots-particles-confinement/crystal-graph-realization.ts:4), def:bar-involution (braids-and-knots/bar-involution.ts:4), ../nuclear-interactions/c-from-color-flavor-swap.md exists, HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA exists (HeckeReverseLimitCanonical.lean:50). Minor, non-blocking: ts:40 authorNote 2026-11-29 still says &#39;Kept as conjecture&#39; though the block is now a proposition.&quot;,
+      &quot;notes&quot;: &quot;Narrative, statement and Lean agree; prose-only steps are declared; all link targets resolve.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;54b5ab6bbcf3&quot;,
+        &quot;ts&quot;: &quot;d1bc0d5e3a82&quot;,
+        &quot;lean&quot;: &quot;d34cdf99ad06&quot;,
+        &quot;lean_statement&quot;: &quot;2b8f8e7ee978&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5-lane1&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;3ddc86bed36acff17a432373c3bcebdcd27336b4&quot;,
+      &quot;evidence&quot;: &quot;lean/MathlibExt/CrystalBase.lean&quot;,
+      &quot;notes&quot;: &quot;Only the opening cross-reference changed (crystal-graph conjecture to prop:hecke-simple-modules-restricted); the statement and its match with QuantumStrings.reverse_crystal are unchanged.&quot;
+    }
+  ],
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cdb5c3648955&quot;,
+        &quot;ts&quot;: &quot;9835f45791a1&quot;,
+        &quot;lean&quot;: &quot;847cda8cab7e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;cdb5c3648955&quot;,
+        &quot;ts&quot;: &quot;9835f45791a1&quot;,
+        &quot;lean&quot;: &quot;847cda8cab7e&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Connected the orphan stochastic mechanics blocks cleanly. Made the reverse crystal limits and AJ machinery arguments crisp.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.023715Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.023715Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;122187c0ee67&quot;,
+        &quot;ts&quot;: &quot;9835f45791a1&quot;,
+        &quot;lean&quot;: &quot;847cda8cab7e&quot;
       }
     }
   ],

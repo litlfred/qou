@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DEFAULT_PREC_BITS"],"fn":["solve_operator_selection_lp","solve_operator_selection_lp_from_strings","to_f64"],"struct":["OpSelLpResult","OpSelLpStringResult"],"type":["T"]};

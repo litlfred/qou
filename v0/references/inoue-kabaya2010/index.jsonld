@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/inoue-kabaya2010",
+  "@type": [
+    "fabio:Work",
+    "bibo:Article"
+  ],
+  "dcterms:title": "Quandle homology and complex volume",
+  "dcterms:creator": [
+    "Inoue, Ayumu",
+    "Kabaya, Yuichi"
+  ],
+  "dcterms:issued": "2010",
+  "dcterms:identifier": "https://arxiv.org/abs/1012.2923"
+}

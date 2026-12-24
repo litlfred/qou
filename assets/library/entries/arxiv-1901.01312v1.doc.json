@@ -413,11 +413,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hurwitz algebras",
+          "term": "clifford algebras",
           "heading": true
         },
         {
-          "term": "clifford algebras",
+          "term": "hurwitz algebras",
           "heading": true
         },
         {
@@ -1045,11 +1045,11 @@
       "heading": true
     },
     {
-      "term": "braid generators",
+      "term": "aligned sigma",
       "heading": false
     },
     {
-      "term": "aligned sigma",
+      "term": "braid generators",
       "heading": false
     },
     {

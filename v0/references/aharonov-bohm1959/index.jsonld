@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/aharonov-bohm1959",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Significance of electromagnetic potentials in the quantum theory",
+  "dcterms:creator": [
+    "Aharonov, Y.",
+    "Bohm, D."
+  ],
+  "dcterms:issued": "1959",
+  "dcterms:isPartOf": "Physical Review",
+  "bibo:volume": "115",
+  "bibo:issue": "3",
+  "bibo:pages": "485-491",
+  "bibo:doi": "10.1103/PhysRev.115.485",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRev.115.485"
+}

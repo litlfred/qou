@@ -162,11 +162,11 @@
           "heading": false
         },
         {
-          "term": "random walk",
+          "term": "frac tau",
           "heading": false
         },
         {
-          "term": "frac tau",
+          "term": "random walk",
           "heading": false
         },
         {
@@ -467,11 +467,11 @@
       "heading": true
     },
     {
-      "term": "plancherel measure",
+      "term": "lambda sqrt",
       "heading": false
     },
     {
-      "term": "lambda sqrt",
+      "term": "plancherel measure",
       "heading": false
     },
     {

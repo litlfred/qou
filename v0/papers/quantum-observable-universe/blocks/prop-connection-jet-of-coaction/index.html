@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:connection-jet-of-coaction</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-connection-jet-of-coaction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:connection-jet-of-coaction",
+  "kind": "proposition",
+  "title": "The connection defect is the jet of the coaction defect",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-coaction-defect-composition",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-connection-jet-of-coaction"
+  ],
+  "cites": [
+    "references/woronowicz1989",
+    "references/beggs-majid2020"
+  ],
+  "tags": [
+    "coaction",
+    "connection",
+    "first-order-calculus",
+    "jet",
+    "ring-level",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2CoactionDefect.connection_jet_of_coaction",
+  "text": "connection-jet-of-coaction.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-connection-jet-of-coaction/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:connection-jet-of-coaction</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-connection-jet-of-coaction</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:connection-jet-of-coaction">en/quantum-observable-universe/#prop:connection-jet-of-coaction</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.48</span> <strong>The connection defect is the jet of the coaction defect.</strong> Let <code class="language-math math-inline">\mathbf{C}</code> be a preadditive monoidal category in which whiskering is additive, and let <code class="language-math math-inline">A</code> be an object with a unit <code class="language-math math-inline">\eta \colon \mathbf{1} \to A</code> and a counit <code class="language-math math-inline">\varepsilon \colon A \to \mathbf{1}</code>. Suppose each object <code class="language-math math-inline">X</code> under consideration carries a frame coaction <code class="language-math math-inline">\delta_X \colon X \to A \otimes X</code> satisfying the counit axiom <code class="language-math math-inline">(\varepsilon \otimes 1_X) \circ \delta_X = \lambda_X^{-1}</code>, the identification of <code class="language-math math-inline">X</code> with <code class="language-math math-inline">\mathbf{1} \otimes X</code>. Let <code class="language-math math-inline">\varpi \colon A \to L</code> be a morphism that kills the unit, <code class="language-math math-inline">\varpi \circ \eta = 0</code>. The model case is a bialgebra, so that <code class="language-math math-inline">\varepsilon \circ \eta = 1</code>, with <code class="language-math math-inline">L = \Lambda^1 = A^+/I</code> a first-order calculus and <code class="language-math math-inline">\varpi</code> the map <code class="language-math math-inline">a \mapsto [a - \eta\varepsilon(a)]</code> onto it; it kills <code class="language-math math-inline">\eta</code> because <code class="language-math math-inline">\varepsilon \circ \eta = 1</code>. The <em>jet</em> of the coaction is</p>
+<pre><code class="language-math math-display">  \nabla_X = (\varpi \otimes 1_X) \circ \delta_X \colon X \to L \otimes X .</code></pre>
+<p>For morphisms <code class="language-math math-inline">f \colon X \to Y</code> and <code class="language-math math-inline">g \colon Y \to Z</code>, with the <a href="../../../../../en/quantum-observable-universe/#lem:coaction-defect-composition">coaction defect</a> <code class="language-math math-inline">\mathrm{Def}(f) = (1_A \otimes f) \circ \delta_X - \delta_Y \circ f</code>:</p>
+<ol>
+<li><strong>Only the first-order part enters.</strong> <code class="language-math math-inline">\nabla_X = (\varpi \otimes 1_X) \circ (\delta_X - (\eta \otimes 1_X) \circ \lambda_X^{-1})</code>: the zeroth-order part <code class="language-math math-inline">\eta \otimes 1_X</code> of the coaction does not contribute.</li>
+<li><strong>The defect is first order.</strong> <code class="language-math math-inline">(\varepsilon \otimes 1_Y) \circ \mathrm{Def}(f) = 0</code>: the counit kills the coaction defect of every morphism. When <code class="language-math math-inline">\varepsilon \circ \eta = 1</code> and kernels exist, this says that the defect lies in <code class="language-math math-inline">A^+ \otimes Y</code>, with <code class="language-math math-inline">A^+ = \ker \varepsilon</code>.</li>
+<li><strong>The connection defect is the jet of the coaction defect.</strong></li>
+</ol>
+<pre><code class="language-math math-display">  (1_L \otimes f) \circ \nabla_X - \nabla_Y \circ f = (\varpi \otimes 1_Y) \circ \mathrm{Def}(f) .</code></pre>
+<p>In particular a colinear morphism commutes with the jets.
+4. <strong>Composition rule.</strong> The connection defect <code class="language-math math-inline">\mathrm{Def}_\nabla(f) = (1_L \otimes f) \circ \nabla_X - \nabla_Y \circ f</code> satisfies <code class="language-math math-inline">\mathrm{Def}_\nabla(g \circ f) = (1_L \otimes g) \circ \mathrm{Def}_\nabla(f) + \mathrm{Def}_\nabla(g) \circ f</code>.</p>
+<p>This makes precise the reading in <a href="../../../../../en/quantum-observable-universe/#rem:dirac-operator-origin">where the Dirac operator comes from</a>: the connection is the first-order jet of the frame coaction, and how a morphism fails to commute with the connection is the jet of how it fails to be colinear. Woronowicz <span class="cite" data-keys="woronowicz1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/woronowicz1989/">Woronowicz 1989</a>]</span> describes left-covariant first-order calculi as quotients <code class="language-math math-inline">A^+/I</code>, and Beggs and Majid <span class="cite" data-keys="beggs-majid2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beggs-majid2020/">Beggs and Majid 2020</a>]</span> the Maurer–Cartan form of the coproduct; the name <code class="language-math math-inline">\varpi</code> for the jet map follows their notation for that form. Items 1, 3 and 4 do not use the counit axiom, and only item 1 uses additivity of whiskering. The proposition does not claim that <code class="language-math math-inline">\nabla_X</code> satisfies a Leibniz rule; that needs the algebra structure of <code class="language-math math-inline">A</code> and of the module <code class="language-math math-inline">X</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/connection-jet-of-coaction.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/connection-jet-of-coaction.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:connection-jet-of-coaction</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The connection defect is the jet of the coaction defect</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-coaction-defect-composition</li><li>papers/quantum-observable-universe/blocks/def-quantum-universe</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-connection-jet-of-coaction</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1989</li><li>references/beggs-majid2020</li></ul></dd>
+<dt>tags</dt><dd><ul><li>coaction</li><li>connection</li><li>first-order-calculus</li><li>jet</li><li>ring-level</li><li>pre-transcription</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T2CoactionDefect.connection_jet_of_coaction</dd>
+<dt>text</dt><dd>connection-jet-of-coaction.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

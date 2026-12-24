@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:mixed-cable-recoupling-defect</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mixed-cable-recoupling-defect",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mixed-cable-recoupling-defect",
+  "kind": "proposition",
+  "title": "Recoupling through the hook cable: forced weights and the exact defect of the scalar cut",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mixed-cable-recoupling-defect"
+  ],
+  "cites": [
+    "references/kirillov-reshetikhin1989",
+    "references/kauffman-lins1994",
+    "references/temperley-lieb1971"
+  ],
+  "tags": [
+    "mass-tower",
+    "temperley-lieb",
+    "recoupling",
+    "extensivity"
+  ],
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff",
+  "text": "mixed-cable-recoupling-defect.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-mixed-cable-recoupling-defect/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:mixed-cable-recoupling-defect</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-mixed-cable-recoupling-defect</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:mixed-cable-recoupling-defect">en/quantum-observable-universe/#prop:mixed-cable-recoupling-defect</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.11.44</span> <strong>Recoupling through the hook cable: forced weights and the exact defect of the scalar cut.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">\delta \in R</code>, and write <code class="language-math math-inline">[2] = \delta</code>, <code class="language-math math-inline">[3] = \delta^2 - 1</code>. On three strands the hook shape <code class="language-math math-inline">(2,1)</code> has a multiplicity space of rank two. A piece acting on strands <code class="language-math math-inline">1, 2</code> is diagonal in one basis of it, with weights <code class="language-math math-inline">a_0, a_1</code>; a piece acting on strands <code class="language-math math-inline">2, 3</code> is diagonal in a second basis, with weights <code class="language-math math-inline">b_0, b_1</code>. The two bases are related by the recoupling matrix, with denominators cleared,</p>
+<pre><code class="language-math math-display">  F = \begin{pmatrix} -1 &#x26; [3] \\ 1 &#x26; 1 \end{pmatrix}.</code></pre>
+<ol>
+<li><em>The weights come from the Temperley–Lieb relations.</em> In any ring containing a central <code class="language-math math-inline">\delta</code> and elements <code class="language-math math-inline">e_1, e_2</code> with <code class="language-math math-inline">e_1^2 = \delta e_1</code> and <code class="language-math math-inline">e_1 e_2 e_1 = e_1</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  e_1 (\delta - e_2)\, e_1 = (\delta^2 - 1)\, e_1 .</code></pre>
+<p>So the two transition weights between the bases are <code class="language-math math-inline">1/[2]^2</code> and <code class="language-math math-inline">[3]/[2]^2</code>.
+2. <em>Recoupling squares to a scalar.</em> <code class="language-math math-inline">F^2 = [2]^2 \cdot 1</code>.
+3. <em>Glued trace and its defect.</em> With <code class="language-math math-inline">A = \mathrm{diag}(a_0, a_1)</code> and <code class="language-math math-inline">B = \mathrm{diag}(b_0, b_1)</code>,</p>
+<pre><code class="language-math math-display">  \operatorname{Tr}(A\,F B F) = a_0 (b_0 + [3]\, b_1) + a_1 ([3]\, b_0 + b_1),</code></pre>
+<pre><code class="language-math math-display">  2 \operatorname{Tr}(A\,F B F) - [2]^2 \operatorname{Tr} A \,\operatorname{Tr} B = -\bigl([2]^2 - 2\bigr)(a_0 - a_1)(b_0 - b_1).</code></pre>
+<ol start="4">
+<li><em>When the trace factorises.</em> If <code class="language-math math-inline">R</code> has no zero divisors and <code class="language-math math-inline">[2]^2 \neq 2</code>, the left side of the last identity vanishes if and only if <code class="language-math math-inline">a_0 = a_1</code> or <code class="language-math math-inline">b_0 = b_1</code>: one of the two pieces is a scalar on the multiplicity space.</li>
+<li><em>Central pieces.</em> Let <code class="language-math math-inline">\tau</code> be a trace on a ring <code class="language-math math-inline">H</code>, and <code class="language-math math-inline">E_{00}, E_{01}, E_{10}, E_{11}</code> elements with <code class="language-math math-inline">\tau(z E_{01} E_{10}) = c\,\tau(z E_{00})</code> and <code class="language-math math-inline">\tau(z E_{10} E_{01}) = c\,\tau(z E_{11})</code>. If <code class="language-math math-inline">z</code> commutes with <code class="language-math math-inline">E_{01}</code>, then <code class="language-math math-inline">c\,\tau(z E_{00}) = c\,\tau(z E_{11})</code>.</li>
+<li><em>Two crossings.</em> For <code class="language-math math-inline">\delta = q + q^{-1}</code>, a crossing on strands <code class="language-math math-inline">1, 2</code> has weights <code class="language-math math-inline">-q^{-1}, q</code>, and so does a crossing on strands <code class="language-math math-inline">2, 3</code> in its own basis. Their glued trace is <code class="language-math math-inline">-[2]^2</code>, and the defect of item 3 is <code class="language-math math-inline">-([2]^2 - 2)[2]^2</code>.</li>
+<li><em>Reaction coefficients.</em> For pieces <code class="language-math math-inline">\alpha + \beta\sigma</code> on strands <code class="language-math math-inline">1, 2</code> and <code class="language-math math-inline">\alpha' + \beta'\sigma</code> on strands <code class="language-math math-inline">2, 3</code> the defect is <code class="language-math math-inline">-([2]^2 - 2)[2]^2\,\beta\beta'</code>. With <code class="language-math math-inline">Q = [2] - 2</code> and <code class="language-math math-inline">h = q - q^{-1}</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  [2]^2 - 2 = Q(Q + 4) + 2 = h^2 + 2 .</code></pre>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/mixed-cable-recoupling-defect.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/mixed-cable-recoupling-defect.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:mixed-cable-recoupling-defect</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Recoupling through the hook cable: forced weights and the exact defect of the scalar cut</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/rem-mtower-assumed-principles</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-mixed-cable-recoupling-defect</dd>
+<dt>cites</dt><dd><ul><li>references/kirillov-reshetikhin1989</li><li>references/kauffman-lins1994</li><li>references/temperley-lieb1971</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mass-tower</li><li>temperley-lieb</li><li>recoupling</li><li>extensivity</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff</dd>
+<dt>text</dt><dd>mixed-cable-recoupling-defect.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

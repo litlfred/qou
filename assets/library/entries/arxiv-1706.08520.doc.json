@@ -1656,12 +1656,12 @@
           "heading": false
         },
         {
-          "term": "tree-level",
-          "heading": false
-        },
-        {
           "term": "operators",
           "heading": true
+        },
+        {
+          "term": "tree-level",
+          "heading": false
         },
         {
           "term": "operator basis",
@@ -2152,11 +2152,11 @@
           "heading": false
         },
         {
-          "term": "contour integrals",
+          "term": "secondary invariants",
           "heading": false
         },
         {
-          "term": "secondary invariants",
+          "term": "contour integrals",
           "heading": false
         },
         {

@@ -391,6 +391,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T15:36:30.252Z&quot;,
       &quot;reviewed_sha&quot;: &quot;41cc9b43670112ba20fd98288a4c64cacb690640&quot;,
       &quot;evidence&quot;: &quot;AlgebraicGnsEmbedding.lean:219 algebraic_gns_construction: for tr real-linear with hpos (tr(x*x)&gt;=0), hcyc (tracial) and hherm (tr(x*) = tr x), null set is a two-sided ideal, form well defined and definite, action descends, is a *-action and is faithful mod N. Statement now states (P) positivity+hermitian as hypothesis and claims exactly these, with completion/positivity source moved to rem:algebraic-gns-completion. Proof .md walks the Cauchy-Schwarz argument per clause. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;456ada14d8b3&quot;,
+        &quot;ts&quot;: &quot;6d2927cb9cdc&quot;,
+        &quot;lean&quot;: &quot;60f160dce650&quot;,
+        &quot;lean_statement&quot;: &quot;3c796f0dc95b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;bd5660a8123a489392be4903c06eb3bde5c7b15e&quot;,
+      &quot;evidence&quot;: &quot;markovLim_gns&quot;,
+      &quot;notes&quot;: &quot;Compared the statement, the narrative proof and markovLim_gns clause by clause: (P) positivity, traciality and hermitian symmetry; two-sided ideal; well-defined form, definite modulo null elements; adjoint identity; faithful action on the trace-quotient. Lean is over any linearly ordered commutative ring with q and q + 1/q units, and the paper&#39;s case is the real numbers with q &gt; 0. The narrative positivity step matches kappa_pos, act_dag and markovFamily_dag_mul. Uniqueness of the trace is markovLim_unique.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

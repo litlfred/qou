@@ -464,7 +464,7 @@
           "heading": false
         },
         {
-          "term": "bulk geometry",
+          "term": "entanglement structure",
           "heading": false
         }
       ],
@@ -1071,11 +1071,11 @@
           "heading": false
         },
         {
-          "term": "greedy entanglement",
+          "term": "triangle code",
           "heading": false
         },
         {
-          "term": "triangle code",
+          "term": "greedy entanglement",
           "heading": false
         },
         {
@@ -1203,11 +1203,11 @@
           "heading": false
         },
         {
-          "term": "assign bulk",
+          "term": "pentagon code",
           "heading": false
         },
         {
-          "term": "pentagon code",
+          "term": "assign bulk",
           "heading": false
         },
         {

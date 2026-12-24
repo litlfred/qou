@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:closed-braid-simplicial-volume</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-closed-braid-simplicial-volume",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:closed-braid-simplicial-volume",
+  "kind": "proof",
+  "title": "Proof of the invariance, additivity and first values of the simplicial volume of a closed braid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume",
+    "papers/quantum-observable-universe/blocks/thm-cusped-ideal-simplicial-norm",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+  ],
+  "text": "closed-braid-simplicial-volume-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-closed-braid-simplicial-volume/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:closed-braid-simplicial-volume</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-closed-braid-simplicial-volume</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:closed-braid-simplicial-volume">en/quantum-observable-universe/#prf:closed-braid-simplicial-volume</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the invariance, additivity and first values of the simplicial volume of a closed braid.</strong> Write <code class="language-math math-inline">c \equiv c'</code> if <code class="language-math math-inline">c - c' \in R_3 + \partial C_4</code>. If <code class="language-math math-inline">c \equiv c'</code> over the integers, then the same representatives serve for both, so the norms agree. The first part of the proof therefore compares cycles, and only the last step uses hyperbolic geometry.</p>
+<p><strong>The base points.</strong> For any points <code class="language-math math-inline">p, r \in S</code> in place of <code class="language-math math-inline">x_1</code> the cycle changes by an element of <code class="language-math math-inline">R_3 + \partial C_4</code>. To see this, add a second point to the front of each simplex and take the boundary. The simplices that keep both moving points are translated by the group from one crossing to the next, so they cancel in pairs, and since <code class="language-math math-inline">w</code> is closed nothing is left at the ends.</p>
+<p><strong>Step 1: the braid relations.</strong> Two words are <em>alike</em> if they change every colouring in the same way and their chains are equivalent, for every group and every colouring. This is compatible with putting words one after another. A letter followed by its inverse is like the empty word, and letters far apart can be exchanged, because the chains are equal term by term. For <code class="language-math math-inline">\sigma_i \sigma_{i+1} \sigma_i</code> and <code class="language-math math-inline">\sigma_{i+1} \sigma_i \sigma_{i+1}</code> let <code class="language-math math-inline">a, b, e</code> be the colours of the three strands. Take the chain of the crossing of <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>, before and after the strand <code class="language-math math-inline">e</code> has passed over both, and add the vertex <code class="language-math math-inline">e</code> to each simplex. The boundary of the difference consists of the six chains of the two words, and of terms in which <code class="language-math math-inline">p</code> or <code class="language-math math-inline">r</code> is left out. The first kind of term is moved by the group, so it cancels against its translate. The second does not depend on the place in the braid, and its four simplices cancel. So the two words are alike, and words of the same braid have equivalent cycles.</p>
+<p><strong>Step 2: conjugation.</strong> A colouring that closes <code class="language-math math-inline">uv</code> also closes <code class="language-math math-inline">vu</code>, if it is read after <code class="language-math math-inline">v</code> instead of at the top. So the groups of the two closures are the same, with the same meridians. The two cycles have the same simplices in a different order, except that the base points differ, and these do not matter.</p>
+<p><strong>Step 3: joining two braids.</strong> In the group of <code class="language-math math-inline">\overline{w\, \sigma_n^{\pm 1} w''}</code> the strands <code class="language-math math-inline">n</code> and <code class="language-math math-inline">n + 1</code> have the same meridian. The simplices of the joining crossing have a repeated vertex, so the cycle is the sum of the cycles of <code class="language-math math-inline">w</code> and <code class="language-math math-inline">w'</code>, and <code class="language-math math-inline">\lVert \cdot \rVert</code> is at most the sum. For the other inequality, map the group to the free product of <code class="language-math math-inline">\Gamma_w</code> and <code class="language-math math-inline">\Gamma_{w'}</code> with this meridian identified. This product acts on a tree, whose vertices are the translates of the two factors. For four distinct meridians there is at most one vertex of the tree from which all four are seen as distinct. Send a simplex to this vertex, or to zero if there is none. This splits each representative for the joined word into one for <code class="language-math math-inline">w</code> and one for <code class="language-math math-inline">w'</code>, with no larger total norm. This proves part 3.</p>
+<p>A single strand without crossings has the cycle <code class="language-math math-inline">0</code>. So joining it by one crossing, which is a stabilisation, does not change the norm. With Steps 1 and 2 and <a href="../../../../../en/quantum-observable-universe/#prop:markov-theorem">Markov's theorem</a>, part 1 follows.</p>
+<p><strong>Step 4: unlinks and two strands.</strong> The trivial braid has the empty chain, so its norm is <code class="language-math math-inline">0</code>. A braid on two strands is <code class="language-math math-inline">\sigma_1^{k}</code>. Since the chain of the inverse word is minus that of the word for the same colouring, let <code class="language-math math-inline">k > 0</code>. The colours of the crossings form one sequence <code class="language-math math-inline">y_0, y_1, y_2, \dots</code>, in which the <code class="language-math math-inline">j</code>-th crossing has the colours <code class="language-math math-inline">(y_j, y_{j+1})</code>. The product <code class="language-math math-inline">\zeta = y_j y_{j+1}</code> does not depend on <code class="language-math math-inline">j</code>, and <code class="language-math math-inline">y_{j+2} = \zeta^{-1} \cdot y_j</code>. Because the braid is closed, <code class="language-math math-inline">y_{j+k} = y_j</code>.</p>
+<p>Two of the four simplices of each crossing cancel with two of the next. With <code class="language-math math-inline">r = x_1 = y_0</code>, what remains is</p>
+<pre><code class="language-math math-display">z_w \;\equiv\; \sum_{j=0}^{k-1} (p,\, r,\, y_j,\, y_{j+1}) \;-\; \sum_{j=0}^{k-1} (p,\, \zeta^{-1} \!\cdot r,\, y_j,\, y_{j+1}) .</code></pre>
+<p>For <code class="language-math math-inline">u, v \in S</code> put <code class="language-math math-inline">J(u, v) = \sum_j (u, v, y_j, y_{j+1})</code>. The edges <code class="language-math math-inline">(y_j, y_{j+1})</code> form a closed path, so the boundary of <code class="language-math math-inline">\sum_j (u, v, t, y_j, y_{j+1})</code> gives <code class="language-math math-inline">J(v, t) - J(u, t) + J(u, v) \equiv 0</code>. Hence <code class="language-math math-inline">z_w \equiv -J(r, \zeta^{-1} \!\cdot r)</code>. Since <code class="language-math math-inline">\zeta</code> moves the closed path to itself, <code class="language-math math-inline">J(\zeta^{-1} \!\cdot u, \zeta^{-1} \!\cdot v) \equiv J(u, v)</code>. Together these give</p>
+<pre><code class="language-math math-display">J(r,\, \zeta^{-m} \!\cdot r) \;\equiv\; m\, J(r,\, \zeta^{-1} \!\cdot r) \qquad (m \ge 0) .</code></pre>
+<p>For <code class="language-math math-inline">m = k</code> we have <code class="language-math math-inline">\zeta^{-k} \cdot y_0 = y_{2k} = y_0</code>, so the left side is <code class="language-math math-inline">J(r, r)</code>, whose simplices have a repeated vertex. Therefore <code class="language-math math-inline">k\, z_w \equiv 0</code> over the integers, and the norm of <code class="language-math math-inline">z_w</code> over the real numbers is <code class="language-math math-inline">0</code>. This proves part 2.</p>
+<p><strong>Step 5: the Borromean rings.</strong> The group of <code class="language-math math-inline">\overline{(\sigma_1 \sigma_2^{-1})^3}</code> has a representation in <code class="language-math math-inline">\mathrm{SL}_2(\mathbb{Z}[i])</code> that sends the meridians to parabolic elements. It is conjugate to the holonomy of two regular ideal octahedra glued along their faces, so the group acts freely on <code class="language-math math-inline">\mathbb{H}^3</code>, and there are disjoint horoballs at the fixed points of the meridians outside of which <code class="language-math math-inline">\mathbb{H}^3</code> is compact modulo the group. By <a href="../../../../../en/quantum-observable-universe/#thm:cusped-ideal-simplicial-norm">the theorem on manifolds with cusps</a>, the norm of a cycle is the absolute value of its volume divided by <code class="language-math math-inline">v_3</code>. The <code class="language-math math-inline">24</code> simplices at the six crossings have the total signed volume <code class="language-math math-inline">8G</code>. This proves part 4. ∎</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/closed-braid-simplicial-volume-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/closed-braid-simplicial-volume-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:closed-braid-simplicial-volume</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the invariance, additivity and first values of the simplicial volume of a closed braid</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume</li><li>papers/quantum-observable-universe/blocks/thm-cusped-ideal-simplicial-norm</li><li>papers/quantum-observable-universe/blocks/prop-markov-theorem</li></ul></dd>
+<dt>text</dt><dd>closed-braid-simplicial-volume-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

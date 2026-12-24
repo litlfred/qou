@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["PREC"],"fn":["apply_crossing_to_vec","atom_garside_traces","atom_strands","compute_q0","crossing_coeff","generate_syt","is_identity_crossing","main","molecular_trace_with_bond","seminormal_entry","sum_log_abs","syt_content","syt_swap"]};

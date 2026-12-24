@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:tate-curve-cusp</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tate-curve-cusp",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tate-curve-cusp",
+  "kind": "proof",
+  "title": "Proof: the Tate curve over $\\mathbb{Z}[[q]]$: Eisenstein invariants, a first-order cusp, and the multiplicative group at $q = 0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tate-curve-cusp"
+  ],
+  "text": "tate-curve-cusp-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-tate-curve-cusp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:tate-curve-cusp</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-tate-curve-cusp</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:tate-curve-cusp">en/quantum-observable-universe/#prf:tate-curve-cusp</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: the Tate curve over <code class="language-math math-inline">\mathbb{Z}[[q]]</code>: Eisenstein invariants, a first-order cusp, and the multiplicative group at <code class="language-math math-inline">q = 0</code>.</strong> Item 1 is a congruence check modulo <code class="language-math math-inline">4</code> and modulo <code class="language-math math-inline">3</code>. Modulo <code class="language-math math-inline">4</code>, the expression <code class="language-math math-inline">5d^3 + 7d^5</code> is <code class="language-math math-inline">d^3(1 + 3d^2)</code>; for <code class="language-math math-inline">d</code> odd, <code class="language-math math-inline">3d^2 \equiv 3</code>, so the factor <code class="language-math math-inline">1 + 3d^2</code> is divisible by <code class="language-math math-inline">4</code>, and for <code class="language-math math-inline">d</code> even, <code class="language-math math-inline">d^3</code> is. Modulo <code class="language-math math-inline">3</code> it is <code class="language-math math-inline">2d^3 + d^5 = d^3(2 + d^2)</code>, and <code class="language-math math-inline">d^2 \equiv 1</code> whenever <code class="language-math math-inline">3 \nmid d</code>. Summing over divisors keeps divisibility, so the coefficients of <code class="language-math math-inline">a_6</code> are integers and the curve is defined over <code class="language-math math-inline">\mathbb{Z}[[q]]</code>.</p>
+<p>For item 2 use the standard invariants of a Weierstrass curve. With <code class="language-math math-inline">a_1 = 1</code> and <code class="language-math math-inline">a_2 = a_3 = 0</code> we have <code class="language-math math-inline">b_2 = 1</code>, <code class="language-math math-inline">b_4 = 2a_4</code>, <code class="language-math math-inline">b_6 = 4a_6</code> and <code class="language-math math-inline">b_8 = a_6 - a_4^2</code>, so</p>
+<pre><code class="language-math math-display">c_4 = b_2^2 - 24 b_4 = 1 - 48 a_4, \qquad c_6 = -b_2^3 + 36 b_2 b_4 - 216 b_6 = -1 + 72 a_4 - 864 a_6 .</code></pre>
+<p>Compare coefficients of <code class="language-math math-inline">q^n</code> for <code class="language-math math-inline">n \ge 1</code>. In <code class="language-math math-inline">c_4</code> it is <code class="language-math math-inline">-48 \cdot (-5\sigma_3(n)) = 240\,\sigma_3(n)</code>, so <code class="language-math math-inline">c_4 = E_4</code>. In <code class="language-math math-inline">c_6</code> it is <code class="language-math math-inline">72 \cdot (-5\sigma_3(n)) + 72\,(5\sigma_3(n) + 7\sigma_5(n)) = 504\,\sigma_5(n)</code>. The <code class="language-math math-inline">\sigma_3</code> terms cancel, which is why <code class="language-math math-inline">a_6</code> carries the combination <code class="language-math math-inline">5\sigma_3 + 7\sigma_5</code>. So <code class="language-math math-inline">c_6 = -1 + 504 \sum \sigma_5(n) q^n = -E_6</code>.</p>
+<p>For item 3, both <code class="language-math math-inline">a_4</code> and <code class="language-math math-inline">a_6</code> are divisible by <code class="language-math math-inline">q</code>, so <code class="language-math math-inline">a_4 = qA</code> and <code class="language-math math-inline">a_6 = qB</code>. Here</p>
+<pre><code class="language-math math-display">\Delta = -b_2^2 b_8 - 8 b_4^3 - 27 b_6^2 + 9 b_2 b_4 b_6 = -(a_6 - a_4^2) - 64 a_4^3 - 432 a_6^2 + 72 a_4 a_6 ,</code></pre>
+<p>whose only term linear in <code class="language-math math-inline">(a_4, a_6)</code> is <code class="language-math math-inline">-a_6</code>. Every other term carries <code class="language-math math-inline">q^2</code>, so <code class="language-math math-inline">\Delta = q(-B + qR)</code> for a power series <code class="language-math math-inline">R</code>. The constant coefficient of <code class="language-math math-inline">B</code> is the <code class="language-math math-inline">q^1</code> coefficient of <code class="language-math math-inline">a_6</code>, namely <code class="language-math math-inline">-(5 + 7)/12 = -1</code>, so the <code class="language-math math-inline">q^1</code> coefficient of <code class="language-math math-inline">\Delta</code> is <code class="language-math math-inline">1</code> and its constant coefficient is <code class="language-math math-inline">0</code>.</p>
+<p>Item 4 is the constant term: <code class="language-math math-inline">a_4</code> and <code class="language-math math-inline">a_6</code> vanish at <code class="language-math math-inline">q = 0</code>, leaving <code class="language-math math-inline">y^2 + xy = x^3</code>, whose discriminant is zero because the curve has a node at the origin.</p>
+<p>For item 5, the nodal cubic is a rational curve whose smooth locus is a copy of the multiplicative group. Substituting <code class="language-math math-inline">x = t/(1-t)^2</code>, <code class="language-math math-inline">y = t^2/(1-t)^3</code> and clearing the unit <code class="language-math math-inline">(1-t)^6</code> turns <code class="language-math math-inline">y^2 + xy = x^3</code> into a polynomial identity in <code class="language-math math-inline">t</code>. Differentiating <code class="language-math math-inline">x(t)</code> by the quotient rule gives <code class="language-math math-inline">t\,x'(t) = t(1+t)/(1-t)^3</code>, which equals <code class="language-math math-inline">2y + x</code>; so <code class="language-math math-inline">dx/(2y + x) = dt/t</code>.</p>
+<p>The last item is the algebraic half of the statement that the period of the elliptic family on its vanishing cycle is the period <code class="language-math math-inline">\oint dt/t</code> of the multiplicative group. The value <code class="language-math math-inline">2\pi i</code> of that period is analytic and is not part of the statement, and nothing here identifies the Hecke parameter with the Tate nome.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/tate-curve-cusp-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/tate-curve-cusp-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:tate-curve-cusp</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the Tate curve over $\mathbb{Z}[[q]]$: Eisenstein invariants, a first-order cusp, and the multiplicative group at $q = 0$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-tate-curve-cusp</dd>
+<dt>text</dt><dd>tate-curve-cusp-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -155,11 +155,11 @@
           "heading": false
         },
         {
-          "term": "radius rho",
+          "term": "leq rho",
           "heading": false
         },
         {
-          "term": "leq rho",
+          "term": "radius rho",
           "heading": false
         },
         {

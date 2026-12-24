@@ -446,11 +446,11 @@
           "heading": false
         },
         {
-          "term": "multip",
+          "term": "f-w",
           "heading": false
         },
         {
-          "term": "f-w",
+          "term": "multip",
           "heading": false
         }
       ],
@@ -478,11 +478,11 @@
           "heading": false
         },
         {
-          "term": "periodic",
+          "term": "divisible",
           "heading": false
         },
         {
-          "term": "divisible",
+          "term": "periodic",
           "heading": false
         },
         {
@@ -607,11 +607,11 @@
       "heading": false
     },
     {
-      "term": "periodic satellite",
+      "term": "skein polynomial",
       "heading": false
     },
     {
-      "term": "skein polynomial",
+      "term": "periodic satellite",
       "heading": false
     },
     {

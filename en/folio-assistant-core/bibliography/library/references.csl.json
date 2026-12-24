@@ -3149,6 +3149,23 @@
     "title": "Born-Oppenheimer potentials for Pi, Delta, and Phi states of the hydrogen molecule"
   },
   {
+    "id": "arxiv-math-0601019v1",
+    "type": "article-journal",
+    "title": "arXiv:math/0601019v1 [math.CO] 1 Jan 2006",
+    "author": [
+      {
+        "family": "Borodin",
+        "given": "Alexei"
+      }
+    ],
+    "issued": {
+      "raw": "D:20180829"
+    },
+    "URL": "https://arxiv.org/abs/math/0601019",
+    "abstract": "Periodic Schur process is a generalization of the Schur proc ess intro- duced in [OR1] (math.CO/0107056). W e compute its correlati on functions and their bulk scaling limits, and discuss several applications incl uding asymptotic analysis of uniform measures on cylindric partitions, time-dependent extensions of the discrete sine kernel, and bulk limit behavior of certain measures on p artitions introduced in [NO] (hep-th/0306238) in connection with supersymmetric g auge theories.",
+    "note": "arXiv:math/0601019"
+  },
+  {
     "id": "arxiv-0707.3910v1",
     "type": "article-journal",
     "title": "LANDEN TRANSFORMATIONS AND THE INTEGRATION OF RATIONAL FUNCTIONS",

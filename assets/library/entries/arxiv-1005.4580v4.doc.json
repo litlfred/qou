@@ -713,11 +713,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "regular singular",
+          "term": "monic",
           "heading": false
         },
         {
-          "term": "monic",
+          "term": "regular singular",
           "heading": false
         },
         {
@@ -1297,12 +1297,12 @@
       "heading": false
     },
     {
-      "term": "newton polytope",
-      "heading": true
-    },
-    {
       "term": "q-diﬀerence case",
       "heading": false
+    },
+    {
+      "term": "newton polytope",
+      "heading": true
     },
     {
       "term": "quasi-polynomial solutions",

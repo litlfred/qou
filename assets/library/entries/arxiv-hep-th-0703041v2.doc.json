@@ -259,11 +259,11 @@
           "heading": true
         },
         {
-          "term": "directed lines",
+          "term": "medial graph",
           "heading": false
         },
         {
-          "term": "medial graph",
+          "term": "directed lines",
           "heading": false
         }
       ],

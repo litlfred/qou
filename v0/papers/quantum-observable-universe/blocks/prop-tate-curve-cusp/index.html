@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:tate-curve-cusp</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tate-curve-cusp",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tate-curve-cusp",
+  "kind": "proposition",
+  "title": "The Tate curve over $\\mathbb{Z}[[q]]$: Eisenstein invariants, a first-order cusp, and the multiplicative group at $q = 0$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weierstrass-gauss-manin-connection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tate-curve-cusp"
+  ],
+  "leanRef": "qou:QOU.GaussManin.TateCurveCusp.cusp_invariant_differential",
+  "text": "tate-curve-cusp.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-tate-curve-cusp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:tate-curve-cusp</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-tate-curve-cusp</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:tate-curve-cusp">en/quantum-observable-universe/#prop:tate-curve-cusp</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.11.88</span> <strong>The Tate curve over <code class="language-math math-inline">\mathbb{Z}[[q]]</code>: Eisenstein invariants, a first-order cusp, and the multiplicative group at <code class="language-math math-inline">q = 0</code>.</strong> Let <code class="language-math math-inline">\sigma_k(n) = \sum_{d \mid n} d^k</code> and define, over the power-series ring <code class="language-math math-inline">\mathbb{Z}[[q]]</code>,</p>
+<pre><code class="language-math math-display">a_4 = -5 \sum_{n \ge 1} \sigma_3(n) q^n, \qquad
+a_6 = -\sum_{n \ge 1} \frac{5\sigma_3(n) + 7\sigma_5(n)}{12}\, q^n,
+\qquad E_q : y^2 + xy = x^3 + a_4 x + a_6 .</code></pre>
+<p>Then:</p>
+<ol>
+<li><code class="language-math math-inline">12 \mid 5d^3 + 7d^5</code> for every integer <code class="language-math math-inline">d</code>, so <code class="language-math math-inline">a_6</code> has integer coefficients;</li>
+<li><code class="language-math math-inline">c_4(E_q) = 1 + 240 \sum \sigma_3(n) q^n = E_4</code> and <code class="language-math math-inline">c_6(E_q) = -(1 - 504 \sum \sigma_5(n) q^n) = -E_6</code>;</li>
+<li>the discriminant has <code class="language-math math-inline">q^0</code> coefficient <code class="language-math math-inline">0</code> and <code class="language-math math-inline">q^1</code> coefficient <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">q</code> is a uniformiser of <code class="language-math math-inline">\Delta(E_q)</code>;</li>
+<li>at <code class="language-math math-inline">q = 0</code> the curve is the nodal cubic <code class="language-math math-inline">y^2 + xy = x^3</code>, with <code class="language-math math-inline">\Delta = 0</code>;</li>
+<li>over any commutative ring, for <code class="language-math math-inline">t</code> with <code class="language-math math-inline">1 - t</code> a unit, the point <code class="language-math math-inline">x = t/(1-t)^2</code>, <code class="language-math math-inline">y = t^2/(1-t)^3</code> lies on the nodal cubic, and the invariant differential <code class="language-math math-inline">dx/(2y + x)</code> pulls back to <code class="language-math math-inline">dt/t</code>, the invariant differential of the multiplicative group.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/tate-curve-cusp.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/tate-curve-cusp.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:tate-curve-cusp</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Tate curve over $\mathbb{Z}[[q]]$: Eisenstein invariants, a first-order cusp, and the multiplicative group at $q = 0$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-weierstrass-gauss-manin-connection</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-tate-curve-cusp</dd>
+<dt>leanRef</dt><dd>qou:QOU.GaussManin.TateCurveCusp.cusp_invariant_differential</dd>
+<dt>text</dt><dd>tate-curve-cusp.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

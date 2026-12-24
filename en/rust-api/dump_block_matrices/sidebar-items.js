@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["MPFR_DPS","MPFR_PREC"],"fn":["build_block_matrix","main","print_matrix","registry"]};

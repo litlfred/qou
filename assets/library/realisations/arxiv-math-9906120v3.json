@@ -4,6 +4,33 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "arxiv-math-9906120v3#lemma:3.8",
+   "kind": "lemma",
+   "number": "3.8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Transcendental.JohanssonDePoissonization.johansson_lemma_3_8",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/JohanssonDePoissonization.lean",
+      "line": 48
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidKnotOctonion.JohanssonDePoissonization",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidKnotOctonion.JohanssonDePoissonization/QOU.Transcendental.JohanssonDePoissonization.johansson_lemma_3_8",
+     "description": {
+      "layer": "L2",
+      "text": "**Johansson 2001, Lemma 3.8.** There is a constant `C` such that for all `N ≥ 1`, all `k` and all\nbounds `x`, the Plancherel probability `P_N[λ_1 ≤ x_1, …, λ_k ≤ x_k]` lies between the Poissonized\nprobability at `N + 4 √(N log N)` minus `C / N²` and the one at `N - 4 √(N log N)` plus `C / N²`. The\nPoissonized probabilities are convergent series for every real parameter."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
    "claim": "arxiv-math-9906120v3#lemma:3.9",
    "kind": "lemma",
    "number": "3.9",
@@ -231,27 +258,27 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 6,
+   "files": 7,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
-     "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }

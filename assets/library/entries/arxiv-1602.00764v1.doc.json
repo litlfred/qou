@@ -251,15 +251,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "species particles",
+          "heading": false
+        },
+        {
           "term": "bracehtipdownleft bracehtipupright",
           "heading": false
         },
         {
           "term": "bracehtipupright bracehtipupleft",
-          "heading": false
-        },
-        {
-          "term": "species particles",
           "heading": false
         },
         {

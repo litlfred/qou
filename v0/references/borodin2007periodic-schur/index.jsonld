@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/borodin2007periodic-schur",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Periodic Schur process and cylindric partitions",
+  "dcterms:creator": [
+    "Borodin, Alexei"
+  ],
+  "dcterms:issued": "2007",
+  "dcterms:isPartOf": "Duke Mathematical Journal",
+  "dcterms:identifier": "https://arxiv.org/abs/math/0601019"
+}

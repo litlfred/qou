@@ -405,6 +405,40 @@
       &quot;reviewed_sha&quot;: &quot;d50009fafca9118136a879e02183749809a8f2c4&quot;,
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;Ref does not resolve. Partial backing exists (BraidKnotOctonion.ClambdaColumn: #row-class tableaux = 1,3,8,10 for the four self-conjugate shapes), but the seminormal form is not proved to be an H_n representation, chi_lambda(sigma)=c_lambda h for all lambda of n&lt;=7 is not formalised, and the [3,1,1] pair/triple characters (6x6 matrices) are absent.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;04552af1a8a4&quot;,
+        &quot;ts&quot;: &quot;505c1ef45659&quot;,
+        &quot;lean&quot;: &quot;08663dedb694&quot;,
+        &quot;lean_statement&quot;: &quot;6135339f37fc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:skf0-thread&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-19T02:26:46.390Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a195e7e8fa06495487e1761f02c084189502ee80&quot;,
+      &quot;evidence&quot;: &quot;Bridge added: QOU.SchurWeyl.SYTBridge (toStd/ofStd mutually inverse, rho_eq_one_iff, rowCount_eq_card_rowClass, trace_sigmaOne_rowClass) joins SigmaOneTrace.rowCount to SeminormalCharacterConnector.rowClass, closing the prose-only link flagged by the independent review; sorry-free on Lean v4.24.0; rest unchanged (first_le, rho_zero_one, swap_not_std, trace_sigmaOne, trace_sigmaOne_mul, trace_sigmaOne_selfConj, ClambdaColumn.clambda_*).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;04552af1a8a4&quot;,
+        &quot;ts&quot;: &quot;505c1ef45659&quot;,
+        &quot;lean&quot;: &quot;08663dedb694&quot;,
+        &quot;lean_statement&quot;: &quot;6135339f37fc&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:skf0-independent-review&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-19T02:28:00.630Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;d0421513e61c9bb7c11d08d7a09a2f4185cd6aa0&quot;,
+      &quot;evidence&quot;: &quot;Independent review at d0421513: SYTBridge toStd/ofStd (entry = index+1, k -&gt; cellOf (k+1)) mutually inverse (ofStd_toStd, toStd_ofStd); rho_eq_one_iff matches rho=1 with sameRow12 via cell_zero and cellOf_two_coord_zero; rowCount_eq_card_rowClass (|mu|=m+2) by card_nbij&#39;; trace_sigmaOne_rowClass (self-conjugate) gives tr sigma_1 = #rowClass * (q - q^-1), so ClambdaColumn.clambda_* values enter the trace. All narrative-named declarations exist. No sorry/axiom/native_decide; axioms propext, Classical.choice, Quot.sound.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

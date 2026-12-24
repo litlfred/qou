@@ -344,12 +344,12 @@
           "heading": true
         },
         {
-          "term": "iota theta",
-          "heading": false
-        },
-        {
           "term": "symplectic geometry",
           "heading": true
+        },
+        {
+          "term": "iota theta",
+          "heading": false
         },
         {
           "term": "theta tilde",

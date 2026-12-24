@@ -242,12 +242,12 @@
           "heading": true
         },
         {
-          "term": "ensemble",
-          "heading": true
-        },
-        {
           "term": "plan",
           "heading": false
+        },
+        {
+          "term": "ensemble",
+          "heading": true
         }
       ],
       "extract": "The setting is the same as in [Jo3]. Let MN denote the set of all N × N matrices with elements in N. We deﬁne a probability measure, Pq N[·] on MN by letting each element aij in A ∈MN be geometrically distributed with parameter q ∈(0, 1), and requiring all elements to be independent. Then (2.1) Pq N[A] = (1 −q)N2qΣ(A), A ∈MN, where Σ(A) = PN i,j=1 aij. Let MN(k) denote the set of all A in MN for which Σ(A) = k. Note",
@@ -286,11 +286,11 @@
           "heading": false
         },
         {
-          "term": "poissonized plancherel",
+          "term": "charlier polynomials",
           "heading": false
         },
         {
-          "term": "charlier polynomials",
+          "term": "poissonized plancherel",
           "heading": false
         },
         {

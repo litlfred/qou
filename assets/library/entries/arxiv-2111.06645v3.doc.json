@@ -1649,12 +1649,12 @@
           "heading": false
         },
         {
-          "term": "series",
-          "heading": true
-        },
-        {
           "term": "bloch group",
           "heading": false
+        },
+        {
+          "term": "series",
+          "heading": true
         }
       ],
       "extract": "[]{#sec.perturbation label=\"sec.perturbation\"} In Section [\\[sec.Phi\\]](#sec.Phi){reference-type=\"ref\" reference=\"sec.Phi\"}, we introduced a finite set $\\mathcal P_K$ associated to a knot $K$ and the formal power series for each $\\alpha\\in\\mathbb Q$ and $\\sigma\\in\\mathcal{P}^{\\text{red}}_K=\\mathcal P_K\\smallsetminus\\{\\sigma_0\\}$, as defined by Dimofte and the first author in [@DG; @DG2] in terms of the",

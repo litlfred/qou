@@ -1323,8 +1323,8 @@
           "heading": false
         },
         {
-          "term": "analytic",
-          "heading": false
+          "term": "proof",
+          "heading": true
         }
       ],
       "extract": "We start by proving the following preparatory result: Proposition 4.24. — If ˆf ∈xC[[x]] is a generic q-Gevrey series, then its q-Borel transform belongs to H. Proof. — Let ∆be a linear analytic q-diﬀerence operator such that ∆ˆf = g ∈xC{x}. We know that ∆admits an analytic factorization (cf. [20, Prop. 5.1.4], [18, Thm. 1.2.1]): (4.11) ∆=(xσq−λ1)h1(xσq−λ2)h2...(xσq−λn)hn, λj ∈C, hj ∈C{x}, hj(0)=1. We suppose that",

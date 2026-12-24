@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["Q0_MUON","Q0_PROTON"],"struct":["Generation"]};

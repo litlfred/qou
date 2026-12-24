@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["MAXP","PREC"],"fn":["cable","jp","jw_terms"],"struct":["TlEngine"],"type":["Diagram"]};

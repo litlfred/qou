@@ -69,14 +69,15 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \mathcal{S}(\gamma_1, \gamma_2)
   =
   \mathrm{tr}\!\left(
-    \Phi \cdot (\gamma_1 \otimes \gamma_2)
+    \Phi \cdot \gamma_1 \cdot \gamma_2
   \right)
   =
   \sum_{\lambda}
   d_\lambda(q) \cdot
   \mathrm{tr}_\lambda\!\bigl(
-    \gamma_1 \cdot \beta(\tau_\lambda) \cdot \gamma_2
+    \beta(\tau_\lambda) \cdot \gamma_1 \cdot \gamma_2
   \bigr).</code></pre>
+<p>The order of the factors matters: <code class="language-math math-inline">H_3(q)</code> is not commutative, and a trace is invariant only under cyclic rotation. <code class="language-math math-inline">\mathrm{tr}_\lambda(\gamma_1\,\beta\,\gamma_2)</code> is a rotation of <code class="language-math math-inline">\mathrm{tr}_\lambda(\beta\,\gamma_2\,\gamma_1)</code>, not of <code class="language-math math-inline">\mathrm{tr}_\lambda(\beta\,\gamma_1\,\gamma_2)</code>, and the two differ in general. In the two-dimensional block <code class="language-math math-inline">(2,1)</code> at <code class="language-math math-inline">q = 2</code>, with <code class="language-math math-inline">\Phi = T_1</code>, <code class="language-math math-inline">\gamma_1 = T_2</code> and <code class="language-math math-inline">\gamma_2 = T_1T_2</code>, <code class="language-math math-inline">\mathrm{tr}(\Phi\,\gamma_1\,\gamma_2) = -1</code> while <code class="language-math math-inline">\mathrm{tr}(\gamma_1\,\Phi\,\gamma_2) = 17/4</code>.</p>
 <p>Several channels contribute at once because the sum has more than one nonzero term. The labelling of each irrep <code class="language-math math-inline">\lambda</code> by a torus knot <code class="language-math math-inline">\tau(r,s)</code> through the knot eigenbasis, which produces the words <code class="language-math math-inline">\beta(\tau_\lambda)</code>, is a modelling assignment and is not proved.</p>
 <p><strong>Multi-channel interpretation</strong></p>
 <p>For Breit--Wheeler pair production <code class="language-math math-inline">\gamma\gamma \to e^-e^+</code>, the full interaction is</p>

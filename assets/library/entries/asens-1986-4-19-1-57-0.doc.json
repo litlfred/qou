@@ -1098,15 +1098,15 @@
       "summary": null,
       "keywords": [
         {
+          "term": "lns",
+          "heading": false
+        },
+        {
           "term": "ltr",
           "heading": false
         },
         {
           "term": "en'nm",
-          "heading": false
-        },
-        {
-          "term": "ente",
           "heading": false
         }
       ],

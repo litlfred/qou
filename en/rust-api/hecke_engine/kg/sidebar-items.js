@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["ame_binding_mev","ame_nuclear_mass_mev","dec","neutron_beta_q_mev","to_f64","value_f64"]};

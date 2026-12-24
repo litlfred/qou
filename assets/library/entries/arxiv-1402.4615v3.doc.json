@@ -1363,11 +1363,11 @@
           "heading": false
         },
         {
-          "term": "partition rho",
+          "term": "rho setminus",
           "heading": false
         },
         {
-          "term": "rho setminus",
+          "term": "partition rho",
           "heading": false
         },
         {
@@ -2266,7 +2266,7 @@
           "heading": false
         },
         {
-          "term": "scaled young",
+          "term": "binom k-j",
           "heading": false
         }
       ],

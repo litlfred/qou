@@ -239,7 +239,7 @@
           "heading": false
         },
         {
-          "term": "young diagrams",
+          "term": "begin aligned",
           "heading": false
         }
       ],
@@ -338,11 +338,11 @@
           "heading": false
         },
         {
-          "term": "exp left",
+          "term": "end aligned",
           "heading": false
         },
         {
-          "term": "end aligned",
+          "term": "exp left",
           "heading": false
         },
         {
@@ -382,15 +382,15 @@
           "heading": true
         },
         {
-          "term": "skew schur",
-          "heading": false
-        },
-        {
           "term": "cauchy identity",
           "heading": false
         },
         {
           "term": "end aligned",
+          "heading": false
+        },
+        {
+          "term": "skew schur",
           "heading": false
         },
         {

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:dq-square-varying-parameter</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-dq-square-varying-parameter",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dq-square-varying-parameter",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dq-square-varying-parameter"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2DqVaryingParameter.dq_square_varying_parameter",
+  "leanVerified": true,
+  "text": "dq-square-varying-parameter-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-dq-square-varying-parameter/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:dq-square-varying-parameter</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-dq-square-varying-parameter</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:dq-square-varying-parameter">en/quantum-observable-universe/#prf:dq-square-varying-parameter</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof.</strong> The square is a computation in the ring of endomorphisms of the forms, where composition is multiplication; the only care needed is in the order of factors, since <code class="language-math math-inline">\hat q^{-1}</code> need not commute with <code class="language-math math-inline">d</code>.</p>
+<p><strong>Item 1.</strong> By definition <code class="language-math math-inline">d_q \circ d_q = T_q \circ (d \circ T_q \circ d)</code>, so it is enough to compute the middle factor. Expanding <code class="language-math math-inline">T_q = \hat q^{-1}(1 - \pi_V) + \pi_V</code> gives <code class="language-math math-inline">d \circ T_q \circ d = (d \circ \hat q^{-1}) \circ \pi_H \circ d + d \circ \pi_V \circ d</code>. In the first term, move <code class="language-math math-inline">\hat q^{-1}</code> in front of <code class="language-math math-inline">d</code>: <code class="language-math math-inline">d \circ \hat q^{-1} = \hat q^{-1} \circ d + \ell</code>. This produces <code class="language-math math-inline">\hat q^{-1} \circ d \circ (1 - \pi_V) \circ d + \ell \circ \pi_H \circ d</code>. Since <code class="language-math math-inline">d \circ d = 0</code>, the first piece is <code class="language-math math-inline">-\hat q^{-1}\, d \circ \pi_V \circ d</code>, and together with <code class="language-math math-inline">d \circ \pi_V \circ d</code> it gives <code class="language-math math-inline">(1 - \hat q^{-1})\, d \circ \pi_V \circ d</code>. Nothing else was used: in particular <code class="language-math math-inline">\pi_V</code> need not be idempotent, and the inverse <code class="language-math math-inline">\hat q</code> is not needed for this step.</p>
+<p><strong>Item 2.</strong> If <code class="language-math math-inline">\hat q^{-1}</code> commutes with <code class="language-math math-inline">d</code>, the commutator <code class="language-math math-inline">\ell</code> is <code class="language-math math-inline">0</code> and the second term of item 1 disappears.</p>
+<p><strong>Item 3.</strong> The Leibniz rule at the degree-<code class="language-math math-inline">0</code> element <code class="language-math math-inline">\hat q^{-1}</code> reads <code class="language-math math-inline">d(\hat q^{-1}\omega) = d(\hat q^{-1})\,\omega + \hat q^{-1} d\omega</code>, so <code class="language-math math-inline">\ell(\omega) = d(\hat q^{-1})\,\omega</code>: the commutator is multiplication by a <code class="language-math math-inline">1</code>-form. To compute that form, apply <code class="language-math math-inline">d</code> to <code class="language-math math-inline">\hat q\,\hat q^{-1} = 1</code>. Since <code class="language-math math-inline">d(1) = 0</code>, the Leibniz rule at <code class="language-math math-inline">\hat q</code> gives <code class="language-math math-inline">d\hat q\,\hat q^{-1} + \hat q\, d(\hat q^{-1}) = 0</code>, hence <code class="language-math math-inline">d(\hat q^{-1}) = -\hat q^{-1}\, d\hat q\, \hat q^{-1}</code> after multiplying on the left by <code class="language-math math-inline">\hat q^{-1}</code>. This is the noncommutative formula for the derivative of an inverse. Graded centrality now lets <code class="language-math math-inline">\hat q^{-1}</code> pass the <code class="language-math math-inline">1</code>-form <code class="language-math math-inline">d\hat q</code>: since <code class="language-math math-inline">\hat q</code> commutes with <code class="language-math math-inline">d\hat q</code>, so does its inverse, and the formula becomes <code class="language-math math-inline">-\hat q^{-2}\, d\hat q</code>. For the splitting, <code class="language-math math-inline">\pi_V(\hat q^{-1}\omega) = \varTheta \wedge \iota(\hat q^{-1}\omega) = \varTheta\,\hat q^{-1} \wedge \iota\omega</code> by <code class="language-math math-inline">A</code>-linearity of <code class="language-math math-inline">\iota</code>, and graded centrality moves <code class="language-math math-inline">\hat q^{-1}</code> past <code class="language-math math-inline">\varTheta</code>, giving <code class="language-math math-inline">\hat q^{-1}\pi_V(\omega)</code>. So <code class="language-math math-inline">\pi_V</code>, and with it <code class="language-math math-inline">\pi_H</code>, commutes with multiplication by <code class="language-math math-inline">\hat q^{-1}</code>.</p>
+<p><strong>Item 4.</strong> Apply item 1 to <code class="language-math math-inline">\omega</code> and substitute item 3 for <code class="language-math math-inline">\ell</code>: the middle factor becomes <code class="language-math math-inline">(1 - \hat q^{-1})\, d(\pi_V\, d\omega) + d(\hat q^{-1}) \wedge \pi_H\, d\omega</code>, and <code class="language-math math-inline">d(\hat q^{-1}) = -\hat q^{-2}\, d\hat q</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/dq-square-varying-parameter-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/dynamics-of-the-vacuum/dq-square-varying-parameter-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:dq-square-varying-parameter</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-dq-square-varying-parameter</dd>
+<dt>leanRef</dt><dd>qou:QOU.PreTranscription.T2DqVaryingParameter.dq_square_varying_parameter</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>dq-square-varying-parameter-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -593,8 +593,8 @@
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
-   "formatted": "9.6",
-   "value": "9.5856723035575947436",
+   "formatted": "12",
+   "value": "11.982523856374814535",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.qbeta_production_median_err_pct"
@@ -972,8 +972,8 @@
    "provenance": {
     "file": "computations/codata-masses.witness.json",
     "path": "data.m_n_MeV",
-    "commitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
-    "scriptHash": "fb5bb8368ab4"
+    "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
+    "scriptHash": "1972bf11d290"
    }
   },
   {
@@ -4764,8 +4764,8 @@
    "provenance": {
     "file": "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.witness.json",
     "path": "data.prop_em-coupling-bring-zero-mode.3.refreshed_at_muon_pin",
-    "commitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
-    "scriptHash": "71bd962f4aff"
+    "commitSha": "4a61a1f577087e57d323a13730cc14b664498319",
+    "scriptHash": "d8555172765c"
    }
   },
   {
@@ -4780,8 +4780,8 @@
    "provenance": {
     "file": "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.witness.json",
     "path": "data.prop_em-coupling-bring-zero-mode.5.refreshed_at_muon_pin",
-    "commitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
-    "scriptHash": "71bd962f4aff"
+    "commitSha": "4a61a1f577087e57d323a13730cc14b664498319",
+    "scriptHash": "d8555172765c"
    }
   },
   {
@@ -5285,7 +5285,12 @@
    "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 6",
    "state": "resolved",
    "usedIn": [
-    "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md"
+    "folio/quantum-observable-universe/mass-archimedean-realisation/quantum-dilog-convergence-scope.md",
+    "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.md",
+    "folio/quantum-observable-universe/observations/q-deformed-nuclear-models-comparison.md",
+    "folio/speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.md",
+    "folio/speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.md",
+    "folio/speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.md"
    ],
    "formatted": "1.10998",
    "value": "1.109978595642739046681795129380001752700065561029011556974045769999095",

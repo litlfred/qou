@@ -2807,11 +2807,11 @@
           "heading": true
         },
         {
-          "term": "vec alpha",
+          "term": "constraint alpha",
           "heading": false
         },
         {
-          "term": "constraint alpha",
+          "term": "vec alpha",
           "heading": false
         },
         {
@@ -3401,11 +3401,11 @@
           "heading": false
         },
         {
-          "term": "displaymath beq",
+          "term": "beq gamma",
           "heading": false
         },
         {
-          "term": "beq gamma",
+          "term": "displaymath beq",
           "heading": false
         },
         {

@@ -22,11 +22,12 @@
   ],
   "label": "rem:homological-shell-condensation-interpretation",
   "kind": "remark",
-  "title": "Condensation terminology, conditional categorical-neutrality, and supporting evidence",
+  "title": "Condensation terminology, the categorical-neutrality conjecture, and the state of the evidence",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-homological-shell-condensation",
     "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells",
-    "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split"
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split",
+    "papers/quantum-observable-universe/blocks/cor-hecke-length-limit-page-vanishing"
   ],
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells"
@@ -77,70 +78,58 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-homological-shell-condensation-interpretation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:homological-shell-condensation-interpretation">en/quantum-observable-universe/#rem:homological-shell-condensation-interpretation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.11.144</span> <strong>Condensation terminology, conditional categorical-neutrality, and supporting evidence.</strong> <strong>Terminology: "condensation"</strong></p>
-<p>The vanishing <code class="language-math math-inline">E_\infty^{p, >0}(n) = 0</code> dictates that every higher
-<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> residue collapses onto the diagonal. There are no
-off-diagonal jet-tower contributions at saturated <code class="language-math math-inline">n</code>. The shell
-condenses into a single graded piece. For <code class="language-math math-inline">n \notin \mathfrak{M}</code>
-the off-diagonal pieces survive. They provide the algebraic content of
-non-saturation (residual capacity to absorb crossing energy).</p>
+<p><span class="fa-block-kind">Remark II.11.152</span> <strong>Condensation terminology, the categorical-neutrality conjecture, and the state of the evidence.</strong> <strong>Terminology: "condensation"</strong></p>
+<p>The conjectured vanishing <code class="language-math math-inline">E_\infty^{p, >0}(n) = 0</code> says that every higher
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> residue collapses onto the diagonal. There would be no
+off-diagonal jet-tower contributions at saturated <code class="language-math math-inline">n</code>: the shell
+would condense into a single graded piece. For <code class="language-math math-inline">n \notin \mathfrak{M}</code>
+some off-diagonal piece is expected to survive, as the algebraic content of
+non-saturation (residual capacity to absorb crossing energy). That is a
+further expectation, which the conjecture does not state.</p>
 <p>The phenomenology this picks up is standard. At
 <code class="language-math math-inline">n \in \mathfrak{M}</code> the binding-energy curve flattens, the next
 nucleon adds nearly-zero binding, and the shell is mathematically
-"full". The homological formulation identifies this directly in the spectral sequence,
-rather than via shell-model fitting.</p>
-<p><strong>Conditional content via the categorical-neutrality conjecture</strong></p>
-<p>Conditional on
-<a href="../../../../../en/quantum-observable-universe/#conj:categorical-neutrality-saturated-shells">Categorical neutrality of saturated shells: full-twist identity action on <code class="language-math math-inline">\Phi_n</code> at magic <code class="language-math math-inline">n \geq 8</code></a>,
-the full-twist <code class="language-math math-inline">\Delta_n^2</code> acts as the identity on <code class="language-math math-inline">\Phi_n</code> at
+"full". The homological formulation looks for this in a spectral sequence,
+rather than in a shell-model fit.</p>
+<p><strong>Relation to the categorical-neutrality conjecture</strong></p>
+<p><a href="../../../../../en/quantum-observable-universe/#conj:categorical-neutrality-saturated-shells">Categorical neutrality of saturated shells: full-twist identity action on <code class="language-math math-inline">\Phi_n</code> at magic <code class="language-math math-inline">n \geq 8</code></a>
+is a second conjecture about the same levels. It says that the full twist <code class="language-math math-inline">\Delta_n^2</code> acts as the identity on <code class="language-math math-inline">\Phi_n</code> at
 <code class="language-math math-inline">n \in \mathfrak{M}</code> with <code class="language-math math-inline">n \geq 8</code>. For <code class="language-math math-inline">n \leq 14</code> this forces the
 Wedderburn support of <code class="language-math math-inline">\Phi_n</code> onto self-conjugate partitions; for larger
-<code class="language-math math-inline">n</code> self-conjugate support is a further assumption. Pairing it with Yekutieli rigidity <span class="cite" data-keys="yekutieli2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>]</span>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a>
-<code class="language-math math-inline">\hat\tau</code> inherits the corresponding self-conjugacy on
-<code class="language-math math-inline">A_n</code>, and the BB stratification becomes self-dual: the strata above
-the <code class="language-math math-inline">E_2</code> collapse line cancel pairwise. The conjectured
-<code class="language-math math-inline">E_\infty^{p, >0}(n) = 0</code> forms the algebraic-geometry crystallisation
-of this cancellation.</p>
-<p>This conditional structure justifies authoring both conjectures
-together. The categorical conjecture forms the Hecke-side
-content; the homological conjecture forms its brane-tower-side image
-under Yekutieli rigidity. For <code class="language-math math-inline">n \geq 8</code> a proof of either implies the other under
-the aether axioms.</p>
+<code class="language-math math-inline">n</code> self-conjugate support is a further assumption.</p>
+<p>The two conjectures concern different objects: <code class="language-math math-inline">\Phi_n</code> on the Hecke
+side, and the Białynicki-Birula sequence of <code class="language-math math-inline">A_n</code> on the brane-tower
+side. One would like to pass from one to the other through the
+<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent-involution">descent projection</a> <code class="language-math math-inline">\hat\tau</code> and rigidity in the sense of
+Yekutieli <span class="cite" data-keys="yekutieli2010">[<a href="../../../../../en/folio-assistant-core/bibliography/references/yekutieli2010/">Yekutieli 2010</a>]</span>. No such argument is known, and whether either
+conjecture implies the other is open.</p>
 <p><strong>Relation to the Hoefsmit / matrix-evaluation programme</strong></p>
-<p>Numerical verification at <code class="language-math math-inline">k = 3, \dots, 10</code>
-(<a href="../../../../../en/quantum-observable-universe/#conj:magic-numbers-from-q">the Wedderburn-weighted nuclear shell-structure conjecture</a>)
-empirically confirms <code class="language-math math-inline">E_\infty^{p, >0}(n) = 0</code> at <code class="language-math math-inline">n = 2, 8, 20</code> via
-direct computation of <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-descent">descent</a> residues from Hoefsmit matrices. The
-combinatorial blow-up at <code class="language-math math-inline">k \geq 12</code> blocks the matrix-evaluation
-approach. The homological framework analytically bypasses this
-barrier by replacing per-partition matrix computation with
-spectral-sequence arithmetic
-(<a href="../../../../../en/quantum-observable-universe/#rem:k12-barrier-bypass">homological bypass of the <code class="language-math math-inline">k \geq 12</code> matrix barrier</a>).</p>
+<p>The Hoefsmit programme computes characters of <code class="language-math math-inline">H_k(q)</code> from
+seminormal-form matrices at <code class="language-math math-inline">k = 3, \dots, 10</code>
+(<a href="../../../../../en/quantum-observable-universe/#conj:magic-numbers-from-q">the Wedderburn-weighted nuclear shell-structure conjecture</a>).
+It does not compute the Białynicki-Birula sequence. No entry of
+<code class="language-math math-inline">E_\infty^{p, q}(n)</code> has been computed at a magic number, so there is no
+numerical evidence for the conjecture. A proof would not need matrices at
+large <code class="language-math math-inline">n</code>
+(<a href="../../../../../en/quantum-observable-universe/#rem:k12-barrier-bypass">the homological statement and the <code class="language-math math-inline">k \geq 12</code> matrix barrier</a>).</p>
 <p><strong>Operator-level support (clarification)</strong></p>
 <p>The "Wedderburn support of <code class="language-math math-inline">\Phi_n</code> onto self-conjugate
-partitions" in §"Conditional content" above describes operator-level support.
+partitions" in the comparison with categorical neutrality above describes operator-level support.
 <code class="language-math math-inline">\Phi_n</code> has zero matrix entries on non-self-conjugate isotypical
 components, but the operator on the self-conjugate components is
 generically non-trivial. It is not the Plancherel-weighted
 character sum <code class="language-math math-inline">\sum_{\lambda = \lambda'} w_\lambda \chi^\lambda</code>,
-which vanishes identically at certain atomic-braid cycle types.
-The <code class="language-math math-inline">E_\infty^{p, >0}(n) = 0</code> collapse condition stated above is
-precisely operator-level (page collapse on the associated graded
-algebra). It remains consistent with this reading.</p>
+which vanishes identically at certain atomic-braid cycle types.</p>
 <p><strong>Discussion</strong></p>
-<p>This remains conjectural. The supporting evidence comprises:</p>
-<ol>
-<li>Numerical verification at <code class="language-math math-inline">n \in \{2, 8, 20\}</code> via the
-matrix-evaluation programme.</li>
-<li>Conditional equivalence with
-<a href="../../../../../en/quantum-observable-universe/#conj:categorical-neutrality-saturated-shells">Categorical neutrality of saturated shells: full-twist identity action on <code class="language-math math-inline">\Phi_n</code> at magic <code class="language-math math-inline">n \geq 8</code></a>
-under Yekutieli rigidity (the Hecke-side conjecture is stated
-independently).</li>
-<li>Phenomenological agreement: the seven values
-<code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code> form the only nucleon counts at
-which the experimental binding curve exhibits a discontinuous
-first-derivative drop (the empirical signature of shell closure).</li>
-</ol>
+<p>This remains conjectural, and no evidence for it is known. The
+statement also needs a precise reading before it can be tested. The
+readings that have been made precise, by fixing the algebra, the filtration and
+the cohomology, do not single out the magic numbers. For example, for
+<code class="language-math math-inline">H_n(q)</code> filtered by Coxeter length the corresponding vanishing holds
+<a href="../../../../../en/quantum-observable-universe/#cor:hecke-length-limit-page-vanishing">for every <code class="language-math math-inline">n</code></a>. A reading with
+content must fail at some <code class="language-math math-inline">n</code> that is not magic. What motivates the
+conjecture is the experimental binding curve, whose slope drops at the seven
+values <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code>.</p>
 <p>The downstream cone affects the higher-magic-number predictions
 <code class="language-math math-inline">n \in \{50, 82, 126\}</code> where matrix evaluation remains unavailable.
 Any result quoting these higher-magic-number predictions therefore
@@ -156,8 +145,8 @@ empirical claim.</p>
 <dl>
 <dt>label</dt><dd>rem:homological-shell-condensation-interpretation</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>Condensation terminology, conditional categorical-neutrality, and supporting evidence</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-homological-shell-condensation</li><li>papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells</li><li>papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split</li></ul></dd>
+<dt>title</dt><dd>Condensation terminology, the categorical-neutrality conjecture, and the state of the evidence</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-homological-shell-condensation</li><li>papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells</li><li>papers/quantum-observable-universe/blocks/prop-graded-trace-residue-split</li><li>papers/quantum-observable-universe/blocks/cor-hecke-length-limit-page-vanishing</li></ul></dd>
 <dt>foreshadows</dt><dd>papers/quantum-observable-universe/blocks/conj-categorical-neutrality-saturated-shells</dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-homological-shell-condensation</dd>
 <dt>cites</dt><dd>references/yekutieli2010</dd>

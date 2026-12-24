@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-coulomb-radius-law-h",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:coulomb-radius-law-h",
+  "kind": "conjecture",
+  "title": "Coulomb radius law H: one density, read by its second moment",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-one-nuclear-density"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "coulomb"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
+  "text": "coulomb-radius-law-h.md",
+  "provenance": "authored"
+}

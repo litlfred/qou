@@ -2816,12 +2816,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "central measures",
-          "heading": true
-        },
-        {
           "term": "proba omega",
           "heading": false
+        },
+        {
+          "term": "central measures",
+          "heading": true
         },
         {
           "term": "proba tau",

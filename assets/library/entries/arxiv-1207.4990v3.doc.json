@@ -626,11 +626,11 @@
           "heading": false
         },
         {
-          "term": "scalar toeplitz",
+          "term": "log varphi",
           "heading": false
         },
         {
-          "term": "log varphi",
+          "term": "scalar toeplitz",
           "heading": false
         },
         {
@@ -742,11 +742,11 @@
       "heading": false
     },
     {
-      "term": "times toeplitz",
+      "term": "ell theta",
       "heading": false
     },
     {
-      "term": "ell theta",
+      "term": "times toeplitz",
       "heading": false
     },
     {
@@ -758,11 +758,11 @@
       "heading": false
     },
     {
-      "term": "toeplitz theory",
+      "term": "infty left",
       "heading": false
     },
     {
-      "term": "infty left",
+      "term": "toeplitz theory",
       "heading": false
     }
   ],

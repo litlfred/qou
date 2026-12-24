@@ -895,12 +895,12 @@
           "heading": false
         },
         {
-          "term": "eiφ",
-          "heading": false
-        },
-        {
           "term": "temperley-lieb",
           "heading": true
+        },
+        {
+          "term": "eiφ",
+          "heading": false
         }
       ],
       "extract": "Following the original work in [1] we now consider systems with Hamiltonians H =− γ π sinγ N∑ j=1 (ej−e∞). (15) Here, the prefactor is chosen to ensure relativistic invariance at low energy (see the next section), and we recall that γ∈ [0,π ] is deﬁned through q =eiγ, so m∈ [−2, 2]. e∞ is a constant energy density added to cancel out extensive contributions to the ground state. Its value (as discussed below) is",
@@ -1797,11 +1797,11 @@
           "heading": false
         },
         {
-          "term": "parasitic matrix",
+          "term": "lattice virasoro",
           "heading": false
         },
         {
-          "term": "lattice virasoro",
+          "term": "parasitic matrix",
           "heading": false
         }
       ],
@@ -2224,7 +2224,7 @@
           "heading": false
         },
         {
-          "term": "det",
+          "term": "column",
           "heading": false
         }
       ],

@@ -7,24 +7,24 @@
    "claim": "arxiv-math-9804005v3#theorem:6.2",
    "kind": "theorem",
    "number": "6.2",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.Core.YekutieliZhangReesDualizing.YekutieliZhangThm62",
-     "keyword": "def",
-     "status": "stated",
+     "name": "MathlibExt.RigidDual.RingFiltration.specialize_of_balanced",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Core/YekutieliZhangReesDualizing.lean",
-      "line": 156
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/DGBimodule/YekutieliZhang.lean",
+      "line": 40
      },
      "package": "qou",
-     "module": "QOU.Core.YekutieliZhangReesDualizing",
-     "href": "en/lean/qou/#/m/QOU.Core.YekutieliZhangReesDualizing/QOU.Core.YekutieliZhangReesDualizing.YekutieliZhangThm62",
+     "module": "MathlibExt.DGBimodule.YekutieliZhang",
+     "href": "en/lean/qou/#/m/MathlibExt.DGBimodule.YekutieliZhang/MathlibExt.RigidDual.RingFiltration.specialize_of_balanced",
      "description": {
       "layer": "L2",
-      "text": "**Yekutieli–Zhang, Theorem 6.2** (named hypothesis), with its own hypotheses (on the Rees\nalgebra `Ã`), not those of Cor. 6.8."
+      "text": "**Yekutieli–Zhang, Theorem 6.2**, over a commutative ring. Let `X` be a balanced dualizing complex over the Rees algebra of `A`.\nThen `X` is rigid, and `(X at t = 1)[-1]` is a rigid dualizing complex over `A`. If `X` is Auslander, so is `(X at t = 1)[-1]`, and\nif `X` is Auslander and Macaulay for its canonical dimension on one side, so is `(X at t = 1)[-1]` on that side."
      },
      "usedBy": []
     }
@@ -362,10 +362,16 @@
    {
     "claim": "arxiv-math-9804005v3#corollary:3.6",
     "kind": "corollary",
-    "status": "none",
+    "status": "ingest-linked",
     "number": "3.6",
     "pages": "18-18",
-    "block": "cor-sec-032-02"
+    "block": "cor-sec-032-02",
+    "lean": [
+     {
+      "name": "same_of_rigid",
+      "status": "unconfirmed"
+     }
+    ]
    },
    {
     "claim": "arxiv-math-9804005v3#corollary:3.8",
@@ -594,15 +600,15 @@
    {
     "claim": "arxiv-math-9804005v3#theorem:6.2",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "6.2",
     "pages": "30-31",
     "block": "thm-sec-053-01",
     "lean": [
      {
-      "name": "QOU.Core.YekutieliZhangReesDualizing.YekutieliZhangThm62",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Core.YekutieliZhangReesDualizing/QOU.Core.YekutieliZhangReesDualizing.YekutieliZhangThm62"
+      "name": "MathlibExt.RigidDual.RingFiltration.specialize_of_balanced",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.DGBimodule.YekutieliZhang/MathlibExt.RigidDual.RingFiltration.specialize_of_balanced"
      }
     ]
    },
@@ -752,29 +758,30 @@
    }
   ],
   "tally": {
-   "stated": 1,
-   "none": 85
+   "proved": 1,
+   "ingest-linked": 1,
+   "none": 84
   },
   "notListed": {
    "remark": 6
   },
   "citedBy": {
-   "files": 5,
+   "files": 6,
    "places": [
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/quantum-observable-universes"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/quantum-observable-universes"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/122e3bef8617c18026e96e2dfc4c1394303f0d5c/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/ea4613b24eb2aa4aeb8990ab91f87249c14b9dc1/folio/quantum-observable-universe/mass-theory"
     }
    ]
   }

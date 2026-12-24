@@ -1041,15 +1041,15 @@
           "heading": false
         },
         {
-          "term": "edge kernel",
-          "heading": false
-        },
-        {
           "term": "edge singularity",
           "heading": false
         },
         {
           "term": "sambe",
+          "heading": false
+        },
+        {
+          "term": "frequency omega",
           "heading": false
         }
       ],
@@ -1209,11 +1209,11 @@
           "heading": true
         },
         {
-          "term": "airy kernel",
+          "term": "hbar omega",
           "heading": false
         },
         {
-          "term": "hbar omega",
+          "term": "airy kernel",
           "heading": false
         },
         {
@@ -1554,11 +1554,11 @@
       "heading": true
     },
     {
-      "term": "airy edge",
+      "term": "sideband kernel",
       "heading": true
     },
     {
-      "term": "sideband kernel",
+      "term": "airy edge",
       "heading": true
     },
     {

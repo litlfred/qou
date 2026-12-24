@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple-observable-quotient.att… — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-1fzygceuaaw.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1fzygceuaaw","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple-observable-quotient.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple-observable-quotient.att…</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple-observable-quotient.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple-observable-quotient&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple-observable-quotient&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ab01f55989dd&quot;,
+        &quot;ts&quot;: &quot;94b737e2d99f&quot;,
+        &quot;lean&quot;: &quot;e67c27ff8f9a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:antigravity-w7-independent-review-2026-12-24&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-24T15:16:07.527Z&quot;,
+      &quot;evidence&quot;: &quot;Independent check of QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean against fundamental-object-simple-observable-quotient.md &amp; -proof.md: all 6 items map verbatim to dj_chirality_iff &amp; dj_symmetric_point_not_chiral (1), transcribed_endo_braiding_natural / n68_transcribed_simplicity_of_chirality / transcriptionCharacter / transcription_eq_scalar_character / transcriptionCharacter_surjective (2), observational_quotient_is_scalar (3), n68_iff_transcription_faithful (4), snakeRetract_whiskerLeft / whiskerLeft_injective_of_snake / faithful_on_end_of_faithful_on_end_tensor (5), and jetTranscription / n68_jet_counterexample (6). 0 sorry, no custom axioms.&quot;,
+      &quot;notes&quot;: &quot;Independent narrative-Lean verification by Antigravity W7 (did not author PR #15443): narrative statement &amp; proof match the Lean module verbatim.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;82abb7ae2cce&quot;,
+        &quot;ts&quot;: &quot;86cb27e6c226&quot;,
+        &quot;lean&quot;: &quot;e67c27ff8f9a&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-2026-12-24b&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-24T15:32:09.229Z&quot;,
+      &quot;evidence&quot;: &quot;Item-by-item against N68ChiralityTranscribedSimplicity.lean (read, not rebuilt; no sorry/axiom in file). (1) PASS: dj_chirality_iff + dj_symmetric_point_not_chiral; proof matches (difference is (q-qi)*id; x00 coordinate on e00). (2) FAIL, three points. (2a) Missing hypotheses: Lean needs [Ring E] [Algebra R E] and EndTranscription.map_add / map_algebraMap; the narrative assumes only &#39;model of a QOU&#39;, but def:quantum-universe imposes &#39;no commutative ground ring, preadditivity, linearity&#39; on C and def:quantum-universe-model makes tau only strong monoidal, so End_C(V0) is a monoid, &#39;ring homomorphism&#39;, &#39;r.id_{V0}&#39; and the proof&#39;s &#39;tau is additive ... sends r.id to r.id&#39; are not supplied (thm:fundamental-object-simple item 2 states &#39;C and tau are R-linear&#39; explicitly; this block does not). (2b) Proof misdescribes the entry equations: they are (q-1)b=0, (q-1)c=0, (q-qi)(a-d)=0; q-1 is a factor of q-q^-1 = q^-1(q+1)(q-1), not &#39;a multiple of q-q^-1&#39;; Lean multiplies up by qi(q+1) (hfactor) and then cancels. (2c) &#39;V carries c_q&#39; is the unformalised bridge: Lean has transcribed_endo_braiding_natural (abstract D) and takes `natural` on FibEnd2 as a structure field; no Lean term builds an EndTranscription from a QOU model, and the narrative does not state tau(beta_{V0,V0}) = c_q in the basis as what the result rests on. Chirality hypothesis hchir is covered by QOU axiom 5; conclusion and surjectivity otherwise match transcriptionCharacter / transcription_eq_scalar_character / transcriptionCharacter_surjective. (3) PASS on hypotheses and conclusion (rho arbitrary function, rho(r.id)=r*d, d != 0, one-sided w; observational_quotient_is_scalar). Closing sentence about C_tau is not a Lean theorem but follows from transcription_eq_iff_character_eq + surjectivity, given (2a). (4) PASS modulo (2a): n68_iff_transcription_faithful, proof matches. (5) PASS: faithful_on_end_of_faithful_on_end_tensor; hypotheses (monoidal C, monoidal F, one zig-zag, injective on End(X(x)X)) and the round-trip formula match snakeRetract / snakeRetract_whiskerLeft. (6) FAIL: Lean proves jetTranscription is an EndTranscription (four algebraic fields) with eps != 0, t eps = t 0, not injective, for Nontrivial R and any q, qi. The narrative says it satisfies &#39;every hypothesis placed on tau in items 2 and 3&#39;, but the only hypothesis the narrative places on tau there is that it is the transcription of a QOU model with V carrying c_q (item 3 places none). No category, functor or QOU model with End(V0) = R[eps] is constructed, so the narrative reads stronger than Lean.&quot;,
+      &quot;notes&quot;: &quot;Required changes (narrative only; Lean unchanged): (i) preamble or item 2: add &#39;Suppose C and tau are R-linear&#39; and state the four conditions actually used (tau additive, multiplicative, tau(r.id)=r.id, tau(beta_{V0,V0}) = c_q in a basis of V so every tau(x) commutes with c_q); (ii) item 6: replace &#39;every hypothesis placed on tau in items 2 and 3&#39; by &#39;these four conditions&#39;, and say it is an algebraic map, not shown to arise from a model of a QOU; (iii) proof item 2: &#39;each of the form (a factor of q - q^-1: q-1, q-1, q-q^-1) times (b, c, a-d) equals zero; multiply the first two by q^-1(q+1), then cancel&#39;. Reviewer did not author the block or the Lean. .ts lean.ref names only item 4&#39;s theorem; acceptable.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;709b975fd68b&quot;,
+        &quot;ts&quot;: &quot;86cb27e6c226&quot;,
+        &quot;lean&quot;: &quot;e67c27ff8f9a&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-2026-12-24c&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-24T15:35:08.507Z&quot;,
+      &quot;evidence&quot;: &quot;Re-review of the edited text, item by item against N68ChiralityTranscribedSimplicity.lean and the imported dj_braiding_naturality_iff_entry_equations / n68_schur_simplicity_from_chiral_braiding_naturality (read, not rebuilt; no sorry or axiom in either file). Proof file sha256[:12] f70bcf7be593. Earlier findings: (2a) FIXED: &#39;C and tau are R-linear&#39; and the four conditions (i) additive, (ii) multiplicative, (iii) t(r.id)=r.id, (iv) c_q(t(x) (x) id) = (id (x) t(x)) c_q are stated and equal EndTranscription.map_add / map_mul / map_algebraMap / natural, with the same side of the tensor as tensorLeftId / idTensorRight. (2b) FIXED: the entry equations (q-1)b=0, (q-1)c=0, (q-q^-1)(a-d)=0 and the factorisation q-q^-1 = q^-1(q+1)(q-1), multiply by q^-1(q+1), then cancel, are exactly hfactor and hb0/hc0/had0. (2c) FIXED in substance: tau(beta)=c_q in a basis is a &#39;Suppose&#39;, and the text says items 2 to 4 are proved for an abstract (E,t) and that t coming from the model rests on that identification. (6) FIXED: item 6 is stated for the four conditions only, with &#39;no model of a quantum observable universe with these endomorphisms is constructed&#39;; matches jetTranscription / n68_jet_counterexample (Nontrivial R, any q). Current text: (1) PASS: dj_chirality_iff, dj_symmetric_point_not_chiral; proof matches (difference (q-qi).id; x00 coordinate on e00). (2) FAIL on one hypothesis. Lean&#39;s eq_scalar, transcriptionCharacter, transcription_eq_scalar_character, transcriptionCharacter_surjective, observational_quotient_is_scalar and n68_iff_transcription_faithful all take hchir : djBraiding q qi != djBraidingInv q qi in addition to the EndTranscription. The statement says &#39;Four properties of t are used, and nothing else about the model&#39; and &#39;Items 2 to 4 are proved for any ring E over R with a map t to the 2x2 matrices satisfying (i) to (iv)&#39;. Both sentences drop chirality (axiom 5 of def:quantum-observable-universe), which is a property of the model and is used. As written the second sentence is false: over a domain at q = 1, c_1 is the flip, E = all 2x2 matrices with t = id satisfies (i) to (iv), and t(x) is not scalar. The proof has the same gap: &#39;By item 1 and the absence of zero divisors, q - q^-1 can be cancelled&#39;, but item 1 is an equivalence and the proof never says that c_q != c_q^-1 holds (axiom 5). Everything else in item 2 matches: naturality in the first argument is endo_braiding_natural (braiding_naturality_left), transport is transcribed_endo_braiding_natural, chi(x)=a is transcriptionCharacter, surjectivity by chi(r.id)=r. Minor, not blocking: multiplicativity of chi also uses b=c=0 (map_mul&#39; rewrites with eq_scalar), which the order of the proof covers. (3) PASS on the equivalence: rho an arbitrary function with rho(r.id)=r d, d != 0, left factor w, equals observational_quotient_is_scalar; proof matches (w = 1, cancel d). Subject to the chirality hypothesis of (2). The last sentence about C_tau is not a Lean theorem; it follows from transcription_eq_iff_character_eq and surjectivity with C_tau = C modulo ker tau (def:quantum-universe-model); the proof narrative does not say so. (4) PASS: n68_iff_transcription_faithful; both directions match. Subject to the chirality hypothesis of (2). (5) PASS: faithful_on_end_of_faithful_on_end_tensor; round trip equals snakeRetract (h on the new pair, epsilon on the first two strands), slide is whisker_exchange, one zig-zag is hsnake, monoidality is map_whiskerLeft; no braiding used (omit BraidedCategory). (6) PASS: see above; proof matches (fst is a ring map fixing R; scalar matrices are natural for every q; eps != 0 by Nontrivial R).&quot;,
+      &quot;notes&quot;: &quot;Required change (narrative only, Lean unchanged): state chirality as a used hypothesis. (a) Statement preamble: &#39;Four properties of t are used, together with the chirality c_q != c_q^-1 of axiom 5, and nothing else about the model: ...&#39; and &#39;Items 2 to 4 are proved for any ring E over R with a map t to the 2x2 matrices satisfying (i) to (iv), when c_q != c_q^-1; ...&#39;. (b) Proof item 2: &#39;A model is chiral, c_q != c_q^-1, so q - q^-1 != 0 by item 1; since R has no zero divisors it can be cancelled, ...&#39;. Optional: one sentence in proof item 3 for the C_tau conclusion (tau(x)=tau(y) iff chi(x)=chi(y), chi surjective, so End in C modulo ker tau is R). Reviewer did not author the block or the Lean. .ts lean.ref names only item 4&#39;s theorem; acceptable.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;26af0517a994&quot;,
+        &quot;ts&quot;: &quot;86cb27e6c226&quot;,
+        &quot;lean&quot;: &quot;e67c27ff8f9a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-agreement-review-2026-12-24d&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-24T15:37:30.000Z&quot;,
+      &quot;evidence&quot;: &quot;Third independent re-review of the current text, item by item against N68ChiralityTranscribedSimplicity.lean and the imported dj_braiding_naturality_iff_entry_equations / n68_schur_simplicity_from_chiral_braiding_naturality (read, not rebuilt; no sorry or axiom declaration in the file). Proof file sha256[:12] 64ba8dbc4bb7. Previous finding (hchir not stated) FIXED: the preamble now reads &#39;Four properties ... are used, together with the chirality c_q != c_q^-1 required of a model, and nothing else&#39; and &#39;Items 2 to 4 are proved for any ring E over R with a map t ... satisfying (i) to (iv), when c_q != c_q^-1&#39;; proof item 2 reads &#39;A model is chiral, c_q != c_q^-1, so q - q^-1 != 0 by item 1; since R has no zero divisors it can be cancelled&#39;. This is hchir plus dj_chirality_iff.mp plus mul_eq_zero, as in n68_transcribed_simplicity_of_chirality; chirality is axiom 5 of def:quantum-observable-universe (tau(beta) != tau(beta^-1)), which is c_q != c_q^-1 under the stated identification. Preamble: R commutative without zero divisors = [CommRing R] [NoZeroDivisors R]; q in R^x = hq : q*qi = 1; &#39;C and tau R-linear&#39; and (i)-(iv) = [Ring E] [Algebra R E] and EndTranscription.map_add / map_mul / map_algebraMap / natural, same tensor side as tensorLeftId / idTensorRight; tau(beta_{V0,V0}) = c_q in a basis is a &#39;Suppose&#39; and is named as what the passage from (E,t) to the model rests on (no Lean term builds an EndTranscription from a model). (1) PASS: dj_chirality_iff, dj_symmetric_point_not_chiral; proof matches (difference (q-qi).id, x00 coordinate on e00). (2) PASS: transcriptionCharacter, transcription_eq_scalar_character, transcriptionCharacter_surjective; proof follows the Lean: braiding_naturality_left, transport by a monoidal functor (transcribed_endo_braiding_natural), entry equations (q-1)b=0, (q-1)c=0, (q-q^-1)(a-d)=0, hfactor q-q^-1 = q^-1(q+1)(q-1), cancel, chi(x)=a, surjective by chi(r.id)=r. (3) PASS: observational_quotient_is_scalar (rho arbitrary function, rho(r.id)=r d, d != 0, left factor w; proof w = id, cancel d). The closing sentence on C_tau is not a Lean theorem; the proof now derives it from tau(x)=tau(y) iff chi(x)=chi(y) (transcription_eq_iff_character_eq) and surjectivity, with C_tau = C modulo ker tau (def:quantum-universe-model). (4) PASS: n68_iff_transcription_faithful, both directions as in Lean. (5) PASS: faithful_on_end_of_faithful_on_end_tensor; round trip = snakeRetract, the snake used is (eps (x) id)(id (x) eta) = id = hsnake (supplied by def:fundamental-object), slide = whisker_exchange, monoidality = map_whiskerLeft, no braiding. (6) PASS: jetTranscription / n68_jet_counterexample (Nontrivial R, any q); stated for the four conditions only, with the explicit disclaimer that no model is constructed. Proof opens with the mechanism and connects the steps (req-narrative-proof-exposition).&quot;,
+      &quot;notes&quot;: &quot;No required change. Non-blocking: (a) proof item 2 says chi is multiplicative &#39;by conditions (i) to (iii)&#39;; Lean&#39;s map_mul&#39; also rewrites with eq_scalar (b = c = 0), which the proof has established just before, so the order covers it; &#39;By tau(x) = chi(x).id and conditions (i) to (iii)&#39; would be exact. (b) In statement item 3 the &#39;So ... holds on the observable quotient&#39; follows from item 2 (as the proof says), not from the readout equivalence. (c) Items 1 and 6 are stated in less generality than Lean (Lean item 1 needs no domain and no q*qi=1); weaker, not stronger. Reviewer did not author the block or the Lean. .ts lean.ref names only item 4&#39;s theorem; acceptable.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

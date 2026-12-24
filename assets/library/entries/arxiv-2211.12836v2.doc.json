@@ -695,6 +695,10 @@
           "heading": false
         },
         {
+          "term": "cylindric hexagonal",
+          "heading": false
+        },
+        {
           "term": "markov processes",
           "heading": false
         },
@@ -708,10 +712,6 @@
         },
         {
           "term": "time markov",
-          "heading": false
-        },
-        {
-          "term": "brownian motion",
           "heading": false
         }
       ],
@@ -1319,11 +1319,11 @@
           "heading": false
         },
         {
-          "term": "some numeric",
+          "term": "t0m",
           "heading": false
         },
         {
-          "term": "t0m",
+          "term": "some numeric",
           "heading": false
         },
         {

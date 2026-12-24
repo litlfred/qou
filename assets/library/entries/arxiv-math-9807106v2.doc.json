@@ -413,10 +413,6 @@
           "heading": true
         },
         {
-          "term": "integrable characters",
-          "heading": false
-        },
-        {
           "term": "integrable alcove",
           "heading": false
         },
@@ -438,6 +434,10 @@
         },
         {
           "term": "triality zero",
+          "heading": false
+        },
+        {
+          "term": "aﬃne weyl",
           "heading": false
         }
       ],

@@ -2274,11 +2274,11 @@
           "heading": true
         },
         {
-          "term": "schur",
+          "term": "functor",
           "heading": false
         },
         {
-          "term": "functor",
+          "term": "schur",
           "heading": false
         },
         {
@@ -3622,7 +3622,7 @@
           "heading": false
         },
         {
-          "term": "hook",
+          "term": "tableau",
           "heading": false
         }
       ],

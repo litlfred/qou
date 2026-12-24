@@ -521,12 +521,12 @@
           "heading": true
         },
         {
-          "term": "nmt",
-          "heading": false
-        },
-        {
           "term": "simulations",
           "heading": true
+        },
+        {
+          "term": "nmt",
+          "heading": false
         }
       ],
       "extract": "Simulations of microtubule bundles in neuronal axons Axons in neurons can extend vast distances limited only by the scale of the organism (78), rang- ing from millimeters to meters or longer in mammals, and varying from hundreds of nanometers to microns in diameter (79). Inside an axon, wall-to-wall MT spacings most frequently range from 20 nm to 30 nm (49). We simulated Trp networks in hexagonal bundles of MTs,",
