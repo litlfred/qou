@@ -12,9 +12,13 @@ trace on all levels at once. No measured value appears here.
 
 * `murphy T k` is the full wrap of strand `k + 1` around all strands below it (the Jucys–Murphy
   element, the relative full twist of level `k`). `murphy T 1 = σ₀²` is the meson word.
-* `tr_wrap`: for every element `x` of level `n`, wrapping one further strand multiplies the trace by
-  `w = 1 + h z`, whatever `x` is and whatever `n` is.
-* `tr_murphy`: so `tr (murphy T k) = w ^ k`.
+* `tr_wrap`: for every element `x` of level `n`, wrapping one further strand around the *last* strand
+  of `x` multiplies the trace by `w = 1 + h z`, whatever `x` is and whatever `n` is.
+* `tr_wrap_all_two`: wrapping it around *all* strands is different. Around two strands that carry
+  one crossing the trace misses `w ^ 2 z` by `h ^ 2 z (1 + h z - z ^ 2)`, so the full wrap sees what
+  is below it.
+* `tr_murphy`: with nothing on the strands below, `tr (murphy T k) = w ^ k`.
+* `loop_value`: closing the open strand of the wrap around spin `n / 2` gives `q^(n+1) + q^(-n-1)`.
 * `level_ratio_constant`: neighbouring levels always stand in the same ratio, the trace of the
   meson word.
 * `twist_ladder`: if instead the generation counts full twists on the *same* two strands, the traces
@@ -45,7 +49,8 @@ theorem murphy_mem (T : MarkovTrace R A) (k : ℕ) : murphy T k ∈ T.H k := by
   | succ k ih =>
     exact mul_mem (mul_mem (T.g_mem k) (T.H_mono (Nat.le_succ k) ih)) (T.g_mem k)
 
-/-- **One further strand, wrapped once, multiplies the trace of all strands below by `1 + h z`.** -/
+/-- **One further strand, wrapped once around the last strand of `x`, multiplies the trace by
+`1 + h z`.** -/
 theorem tr_wrap (T : MarkovTrace R A) {h : R} (n : ℕ)
     (hquad : T.g n * T.g n = h • T.g n + 1) {x : A} (hx : x ∈ T.H n) :
     T.tr (T.g n * x * T.g n) = (1 + h * T.z) * T.tr x := by
@@ -63,6 +68,40 @@ theorem tr_murphy (T : MarkovTrace R A) {h : R} (hquad : ∀ n, T.g n * T.g n = 
 /-- The meson word is level one of the tower. -/
 theorem murphy_one (T : MarkovTrace R A) : murphy T 1 = T.g 0 * T.g 0 := by
   simp [murphy]
+
+/-- **The full wrap sees what is below it.** Around two strands with one crossing, the trace is not
+`w ^ 2` times the trace of the crossing. -/
+theorem tr_wrap_all_two (T : MarkovTrace R A) {h : R} (hquad : ∀ n, T.g n * T.g n = h • T.g n + 1)
+    (hbraid : T.g 0 * T.g 1 * T.g 0 = T.g 1 * T.g 0 * T.g 1) :
+    T.tr (T.g 0 * murphy T 2) =
+      (1 + h * T.z) ^ 2 * T.tr (T.g 0) + h ^ 2 * T.z * (1 + h * T.z - T.z ^ 2) := by
+  have g0 := T.g_mem 0
+  have e0 : T.tr (T.g 0) = T.z := by
+    have := T.markov 0 1 (one_mem _)
+    rwa [one_mul, T.tr_one, mul_one] at this
+  have e1 : T.tr (T.g 0 * T.g 0) = h * T.z + 1 := by
+    rw [hquad, map_add, map_smul, e0, T.tr_one, smul_eq_mul]
+  have a : T.tr (T.g 0 * (T.g 1 * T.g 1)) = h * (T.z * T.z) + T.z := by
+    rw [hquad, mul_add, mul_one, mul_smul_comm, map_add, map_smul, T.markov 1 _ g0, e0, smul_eq_mul]
+  have b : T.tr (T.g 0 * (T.g 1 * T.g 0 * T.g 1)) = T.z * (h * (h * T.z + 1) + T.z) := by
+    have e : T.g 0 * (T.g 1 * T.g 0 * T.g 1) = T.g 0 * T.g 0 * T.g 1 * T.g 0 := by
+      rw [← hbraid]; simp only [mul_assoc]
+    have e2 : T.g 0 * (T.g 0 * T.g 0) = h • (T.g 0 * T.g 0) + T.g 0 := by
+      rw [hquad, mul_add, mul_one, mul_smul_comm, hquad]
+    rw [e, T.tr_mul_comm, ← mul_assoc, T.markov 1 _ (mul_mem g0 (mul_mem g0 g0)), e2, map_add,
+      map_smul, e1, e0, smul_eq_mul]
+  have c : murphy T 2 = h • (T.g 1 * T.g 0 * T.g 1) + T.g 1 * T.g 1 := by
+    rw [murphy, murphy_one, hquad, mul_add, add_mul, mul_one, mul_smul_comm, smul_mul_assoc]
+  rw [c, mul_add, mul_smul_comm, map_add, map_smul, a, b, e0, smul_eq_mul]
+  ring
+
+/-- **Closing the wrap.** `a = q^n`, `b = q^(-n)`. On spin `(n+1)/2` and `(n-1)/2` the open wrap
+acts by `q^n` and `q^(-n-2)`; weighted by the quantum dimensions, cleared of `q - q⁻¹`, the closed
+loop is `q^(n+1) + q^(-n-1)` times the dimension of spin `n / 2`. -/
+theorem loop_value (q qi a b : R) :
+    a * (a * q ^ 2 - b * qi ^ 2) + b * qi ^ 2 * (a - b) =
+      (a * q + b * qi) * (a * q - b * qi) := by
+  ring
 
 /-- **Every step of the tower has the same ratio.** -/
 theorem level_ratio_constant (T : MarkovTrace R A) {h : R}

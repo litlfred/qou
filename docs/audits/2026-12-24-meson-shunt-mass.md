@@ -54,12 +54,16 @@ Write `h = q - q⁻¹` and `w = 1 + h z = tr(σ_0²)`, the trace of the meson wo
 
 | Reading of "level `k`" | What it does | Exact consequence |
 |---|---|---|
-| A strand's level: it is wrapped once around all `k` strands below it (Jucys–Murphy element) | Multiplies the trace of *everything* below by `w`, whatever is there (`tr_wrap`) | `tr = w^k` (`tr_murphy`), so every step between levels has the same ratio `w` (`level_ratio_constant`) |
+| A strand's level: it is wrapped once around all `k` strands below it (Jucys–Murphy element) | With nothing else on the strands below, multiplies the trace by `w` for each strand (`tr_murphy`) | `tr = w^k`, so every step between levels has the same ratio `w` (`level_ratio_constant`). With braiding below, it does not factor: around two strands with one crossing the trace misses `w² z` by `h² z (1 + h z - z²)` (`tr_wrap_all_two`) |
 | Full twists on the same two strands, as in the lepton rule *linking number = generation* | A two-term recurrence | `M_{g+2} = (h² + 2) M_{g+1} - M_g` (`twist_ladder`) |
 | The recursive brane tower `A_{n+1} = T(A_n)`, where a level adds differentials | Nothing, for a mass read at the level below | New elements have mass zero (`tangent_level_unseen`) |
 
 **So section 0 needs one correction.** No definition says that a generation is a level, but the tower already supplies an action for
 a level. The missing statement is therefore shorter: *which level a strand of generation `g` has*. With it, nothing is free.
+
+A strand wrapped only around the *last* strand below does multiply every trace by `w` (`tr_wrap`). On a state of total spin `n/2`
+the closed full wrap takes the value `q^(n+1) + q^(-n-1)` in the framing where the open wrap acts by `q^n` and `q^(-n-2)`
+(`loop_value`), so a level is read through the spin of what lies below it. This agrees with the loop in `chain.md`, section 5a.
 
 **What it would imply.** Take the pion as level 1 and the kaon as level 2, and read the mass as the trace. At the calibrated
 `q₀` the kaon-to-pion ratio is then `w = 1.128` on the first reading and `1.157` on the second. Both tend to 1 as `q → 1`. The first has two
