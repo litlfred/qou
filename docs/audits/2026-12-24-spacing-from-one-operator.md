@@ -1,42 +1,31 @@
-# Do the postulates fix the nuclear spacing?
+# The scalar lattice operator cannot replace the choice of nuclear spacing
 
 **Date:** 2026-12-24. **Bean:** qou-djv9. **Lean:** `QOU/Nuclear/SpacingFromOneOperator.lean`. No measured value is used or compared. No content changes.
 
-**Question** (first-principles list, section 7): named choice N47 sets the spacing of two nucleons to three times the range `a` of the strand pair. Do the
-postulates fix this ratio?
+## Which operator, and what is given
 
-**Answer: no, not as they stand.** The postulates contain no distance. The paper has one place where a range and a step are tied by an
-operator, and it leaves the spacing of two sources open.
+* The nuclear spacing is **given** by named choice N47: `d = (3/2) λ_π`, with strand-pair range `a = λ_π/2`. This note does not change it.
+* The nucleon bond is `e = q - σ` (ruling of 2026-12-07). The kinetic operator is the twisted categorical Dirac operator of the frame coaction (ruling of
+  2026-12-21). **Neither is the operator of this note.**
+* The operator here is the scalar lattice Helmholtz operator `-Δ + m²`, `m² = q + q⁻¹ - 2`, along one axis, from
+  `QOU/StandardModel/LatticeGreensPoleAndCorrelationLengthN65.lean`. It is the one place found in the repository that ties a range to a lattice step.
+
+**Question.** Could that scalar operator supply the ratio `d/a`, so that N47 would no longer be a choice? **No.**
 
 ## Literature and corpus
 
-The lattice Green function and its pole are in `QOU/StandardModel/LatticeGreensPoleAndCorrelationLengthN65.lean`: with mass `m² = q + q⁻¹ - 2` per step the
-solution of `-Δ G + m² G = 0` falls by `q⁻¹` per step. The earlier tries at N47 are in
-[spacing principles](2026-12-19-spacing-principles.md). `QOU/Nuclear/SpacingRatioFree.lean` shows that one density does not fix the ratio. No new literature is
-used.
+`QOU/Nuclear/SpacingRatioFree.lean` shows that one nuclear density does not fix the ratio; the earlier tries are in
+[spacing principles](2026-12-19-spacing-principles.md). No new literature is used.
 
 ## Proved
 
-1. **The mass fixes the decay.** Two decays with the same mass per step are equal or inverse to each other, up to zero divisors
-   (`mass_fixes_decay`). So range over step is one number, set by the mass.
-2. **Every spacing is allowed.** Sources `k` steps apart see the decay `q⁻ᵏ`. It solves the same equation on the lattice of `k`-steps, with mass
-   `qᵏ + q⁻ᵏ - 2` (`sublattice_mode`, `sublattice_value`). The operator does not single out a `k`.
-3. **The attraction has no rest length.** `-g q⁻ⁿ` rises strictly with `n` (`attraction_increases`). The least energy is at the smallest separation
-   allowed, and no larger separation is a minimum (`least_at_smallest`, `no_interior_minimum`).
+1. Two decays with the same mass per step are equal or inverse to each other, up to zero divisors (`mass_fixes_decay`).
+2. Sources `k` steps apart see the decay `q⁻ᵏ`, which solves the same equation on the lattice of `k`-steps, for every `k` (`sublattice_mode`,
+   `sublattice_value`). The operator does not single out a `k`.
+3. An attraction `-g q⁻ⁿ` rises strictly with `n`, so it has no rest length (`attraction_increases`, `least_at_smallest`, `no_interior_minimum`).
 
-## What follows
+## What it does not say
 
-* With one attraction of this kind, exclusion alone decides the spacing: it is the smallest number of steps `k` between two nucleons. The
-  spacing over the range is then `k · ln q`, so the free real number in N47 becomes a whole number.
-* This needs two things the postulates do not give: that the nuclear bond is this Green function, with this mass, and the value of `k`.
-* The value 3 of N47 is not of this form for a whole `k` when `q` is algebraic: `qᵏ = e³` is impossible because `e³` is transcendental (Hermite; cited, not
-  used in the Lean file). For the calibrated `q` nothing is claimed.
-
-## Limits
-
-The operator is the one along one axis of the lattice. A repulsion or a second range could give a rest length, but
-no postulate supplies one.
-
-## Next statement needed
-
-How many steps apart must two nucleons be? That is a question about how three-strand words share sites, and needs the two-body operator.
+* Nothing about the bond `e` or the twisted Dirac operator. Whether they fix a spacing is not studied here.
+* It does not say that N47 is wrong or missing. It is a stated choice of the paper, and this route does not derive it.
+* Item 3 uses a test function. No statement says that nucleons attract each other in this way.
