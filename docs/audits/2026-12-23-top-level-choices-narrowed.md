@@ -48,3 +48,18 @@ Owner card tap 13:52:22Z 2026-12-23, option "Proofs, wording and N70". No row is
 - N69: Broué, *Higman's criterion revisited* (Casimir element and trace map; read through an extract).
 - N70: Braden and Northover, arXiv:1206.6004 (Bring's curve; no torus-knot residues found there).
 - N18, N20, N28, N34, N43: no source was found that states the results in this form.
+
+## N18 for energies read from the trace (added 2026-12-24)
+
+Owner card tap 08:08:15Z 2026-12-24, option "Add theorem and narrow N18". Lean: `QOU/PreTranscription/T2TraceEnergyRule.lean`, block `thm:trace-energy-rule`, over any commutative ring; the clause on copies of one particle is stated in the paper over a domain, and `no_additive_rule` has it with regular elements instead.
+
+| Condition on the energy | What it leaves | Lean |
+|---|---|---|
+| none beyond the axioms | every polynomial in the mass | `rule_is_polynomial`, `two_rules` |
+| additive on copies of one particle | zero | `no_additive_rule`, `no_additive_rule_electron` |
+| additive, using the logarithmic derivative | `c v`, one free `c` | `first_order_additive_rule` |
+| logarithm against logarithmic derivative | never proportional for a mass other than 1 | `log_ne_logDeriv` |
+
+Consequence, not changed in this pull request: `def:q-energy` sets the energy at rest equal to the trace, and that energy is not additive (`trace_not_additive`). `def:mass-identity` uses the derivative as its energy reading and the logarithm for binding; these are two different additive functions.
+
+Literature: Cassidy and Singer, *Galois theory of parameterized differential equations and linear differential algebraic groups* ([arXiv:math/0502396](https://arxiv.org/abs/math/0502396)), state over differential fields that the logarithmic derivative is a homomorphism from the multiplicative to the additive group and that there is no non-trivial rational homomorphism between them. Read: the section on subgroups of these groups, not the whole paper. In the corpus, `docs/audits/2026-11-28-charge-sector-log-energy.md` section 2 already notes that a linear operator applied to the logarithm is additive.
