@@ -1,15 +1,14 @@
 ---
 # qou-jmb1
-$schema: bean/1.0.0
 title: 'Drain the admitted debt of the Drinfeld–Kohno corner step: JimboEndBridge and BraidRepBlockCorner'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - strangler
     - lean-formalisation
 created_at: 2026-12-23T04:00:00Z
-updated_at: 2026-12-23T04:00:00Z
+updated_at: 2026-12-24T02:13:31Z
 parent: qou-stm0
 ---
 
@@ -21,3 +20,8 @@ Requested by the thread "Make the conjecture carriers honest statements". Admits
 ## Done when
 
 The matrix-use ratchet shows 0 for the bridge file, or the file is retired, and the per-theorem count of `BraidRepBlockCorner.lean` is 0.
+
+
+
+## 2026-12-24 02:15Z claimed
+Claimed by 'Derive electric charge from braid writhe'.
