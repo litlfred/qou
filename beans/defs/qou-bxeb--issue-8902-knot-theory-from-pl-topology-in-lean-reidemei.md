@@ -2,14 +2,14 @@
 # qou-bxeb
 $schema: bean/1.0.0
 title: 'Issue #8902: Knot theory from PL topology in Lean: Reidemeister, Alexander, Markov without citation'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-24T00:34:21Z
 parent: qou-5vkl
 ---
 
@@ -42,3 +42,5 @@ Mathlib has no braid groups (the repo supplies `MathlibExt/BraidGroup.lean`), an
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+_2026-12-24T00:34:21Z_ — Claimed by aq30b — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
