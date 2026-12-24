@@ -1382,14 +1382,8 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/Core/HiggsVacuumResidual.lean": {
-   "field-class": 3
-  },
   "QOU/Core/MarkovBondRule.lean": {
    "field-class": 1
-  },
-  "QOU/Core/NSymTraceAlgebra.lean": {
-   "field-class": 3
   },
   "QOU/Core/OctonionSU3BracketClosure.lean": {
    "field-class": 1
