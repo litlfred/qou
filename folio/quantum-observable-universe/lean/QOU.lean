@@ -5004,12 +5004,15 @@ import QOU.StandardModel.EwLoopClosedThroughEps
 import QOU.StandardModel.VevPivotalTwist
 import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
+import QOU.StandardModel.ElectroweakF6F7RunningBridge
+import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonRelativisticDiracQuenching
 import QOU.StandardModel.NucleonTwoBodyPionCloudMoments
+import QOU.StandardModel.NucleonCloudyBagRadii
 import QOU.StandardModel.CabibboTwoSectorTexture
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
@@ -12538,4 +12541,7 @@ import QOU.StandardModel.NTableRootReductionN70F18Bridge
 import QOU.StandardModel.BringCurveCPAndHeavyQuarkBridge
 import QOU.StandardModel.NTableWave4F16F6F2F19N63Closures
 import QOU.Nuclear.N44AndN69AlgebraicClosures
+import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
+import QOU.StandardModel.NTableWave5HardRootsWaveA
+import QOU.Nuclear.SuperheavyAlphaChainsAndSeparation
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge

@@ -271,13 +271,14 @@ noncomputable def ewFixedPointConstP (p q : K) : K :=
 noncomputable def ewHabiroNormP (p q : K) : K :=
   qIntBal q 2 * Ring.inverse (8 * p)
 
-/-- The vev loop sign `σ = +1`: the ev (pivotal) closure of the Higgs-doublet loop. By owner
-ruling 2026-12-19 (card `cmsg_011bkBLBMGfXd4kzKFRJBWKuBRQnrduQ8otapn65AXemrG`, "Switch to σ=+1"):
-the corpus Higgs has `y_H ≠ 0`, so the ε closure (`σ = −1`) is not hypercharge invariant
-(`VevDoubletLoopClosure.eps_closure_hypercharge`), and a pivotal twist that would restore it
-conflicts with the N13 Markov trace `+[2]` (`VevPivotalTwist`). Fallback if that conflict is
-resolved: set this to `-1` (`docs/audits/2026-12-19-vev-loop-sign-plus.md`). -/
-def ewLoopSign : K := 1
+/-- The vev loop sign `σ = -1`: the custodial `SU(2)_L × SU(2)_R` bidoublet closure
+(`QOU.StandardModel.ElectroweakVevCustodialClosure`, PR #18917). By owner ruling 2026-12-24
+22:35Z ("promote the σ = -1 custodial", superseding the 2026-12-19 `σ = +1` ruling): the
+custodial bidoublet `Φ = V_L ⊗ V_R` is hypercharge-neutral (`Y(Φ) = 0`, discharging Obstruction 1:
+`VevDoubletLoopClosure.eps_closure_hypercharge`) and preserves the untwisted N13 pivotal Markov
+trace `+[2]_q` on `V_L` (discharging Obstruction 2: `VevPivotalTwist`), yielding `σ = -1` and
+a globally unique positive fixed-point cubic root. -/
+def ewLoopSign : K := -1
 
 /-- Symbolic electroweak self-consistency relation `1 / α_v = T_EW + σ · α_v · H · (1 - h² · α_v)`
 with `h² = ewLoopContraction q` and `σ = ewLoopSign`. -/
@@ -321,10 +322,10 @@ theorem ew_vev_is_fixed_point_rootP [LinearOrder K] [IsStrictOrderedRing K]
   · unfold ewFixedPointConstP
     rw [ewBringZeroModeP_eq_inverse p h2 h3]
 
-/-- The loop sign is `±1`. The current value is `+1` (owner ruling 2026-12-19); the fallback
-`σ = −1` changes `ewLoopSign` and this proof to `Or.inr`, and nothing downstream. -/
+/-- The loop sign is `±1`. The active value is `-1` (owner ruling 2026-12-24 22:35Z, custodial
+`SU(2)_L × SU(2)_R` closure in `QOU.StandardModel.ElectroweakVevCustodialClosure`). -/
 theorem ewLoopSign_cases {K : Type*} [CommRing K] :
-    (ewLoopSign : K) = 1 ∨ (ewLoopSign : K) = -1 := Or.inl rfl
+    (ewLoopSign : K) = 1 ∨ (ewLoopSign : K) = -1 := Or.inr rfl
 
 /-- **The difference quotient of the shape cubic is positive on `[0, 2/T]`, for either loop sign.**
 Stated over an ordered commutative ring with `a·T ≤ 2`, `b·T ≤ 2` in place of `a, b ≤ 2/T`. -/
