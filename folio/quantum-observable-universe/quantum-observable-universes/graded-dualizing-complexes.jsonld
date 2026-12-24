@@ -26,7 +26,8 @@
   ],
   "defines": [
     "balanced-dualizing-complex",
-    "auslander-condition"
+    "auslander-condition",
+    "perfect-in-each-degree"
   ],
   "leanRef": "qou:QOU.QuantumObservableUniverses.BalancedDualizingComplex",
   "text": "graded-dualizing-complexes.md",

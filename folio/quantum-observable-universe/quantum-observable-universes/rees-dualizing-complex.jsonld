@@ -15,8 +15,7 @@
   "title": "The dualizing complex of a filtered algebra from that of its Rees algebra",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-graded-dualizing-complexes",
-    "papers/quantum-observable-universe/blocks/thm-balanced-dualizing-rigid",
-    "papers/quantum-observable-universe/blocks/thm-rees-rigid-dual"
+    "papers/quantum-observable-universe/blocks/thm-balanced-dualizing-rigid"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-rees-dualizing-complex"
