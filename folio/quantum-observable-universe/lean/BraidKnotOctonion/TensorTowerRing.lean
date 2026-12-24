@@ -20,7 +20,9 @@ set_option autoImplicit false
 
 namespace QOU.SchurWeyl.TwoRow
 
-open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.SemisimpleCriterion
+open QOU.BraidKnot QOU.BraidKnot.SeminormalGeneral QOU.Mathlib QOU.SchurWeyl.UniformSplitting
+open QOU.SchurWeyl.SemisimpleCriterion hiding rep rep_σ rep_qJM repAll repAll_apply repAll_bijective
+  repAll_surjective diagAlg isUnit_coupling single_elem_mem single_elem_self_mem
 open QOU.SchurWeyl.QuantumGLRing (Tensor braidEnd rhoGL rhoGL_σ raiseEnd lowerEnd weightEnd
   cartanEnd kSl2 sl2GensEnd)
 open QOU.SchurWeyl.SeparatedRing Module.SplitIsotypic
@@ -111,7 +113,7 @@ theorem comm_act {u : Module.End R (Tensor R 2 (m + 1))} (hu : u ∈ opAlg (R :=
   exact (Subalgebra.mem_centralizer_iff R).1 (hle hu) _ rfl
 
 /-- A block with more than two rows acts by zero. -/
-theorem E_eq_zero (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Partition (m + 1)}
+theorem E_eq_zero (h : QIntUnits (R := R) q (m + 1)) {lam : Nat.Partition (m + 1)}
     (hl : 2 < (partitionShape lam).colLen 0)
     (S T : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (x : Tensor R 2 (m + 1)) :
     E (wed h) (act 2 m q) lam S T x = 0 := by
@@ -157,8 +159,8 @@ def colTab {lam : Nat.Partition (m + 1)} (hl : (partitionShape lam).colLen 0 ≤
 theorem E_colTab_mem (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Partition (m + 1)}
     (hl : (partitionShape lam).colLen 0 ≤ 2)
     (T : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (x : Tensor R 2 (m + 1)) :
-    E (wed h) (act 2 m q) lam (colTab hl) T x ∈ cupSpace q m (rowB lam) :=
-  E_mem_cupSpace h (twoRows hl) T x
+    E (wed h.qIntUnits) (act 2 m q) lam (colTab hl) T x ∈ cupSpace q m (rowB lam) :=
+  E_mem_cupSpace h.qIntUnits (twoRows hl) T x
 
 /-- An operator that commutes with `U_q(sl₂)` sends `E_{S b} v` to a combination of the
 `E_{T b} v`. -/
@@ -168,42 +170,42 @@ theorem exists_coeff (h : SeparatedUpTo (R := R) q (m + 1))
     (hl : (partitionShape lam).colLen 0 ≤ 2)
     (S : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) :
     ∃ c : SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R,
-      Y (E (wed h) (act 2 m q) lam S (colTab hl) (hwVec q m (rowB lam)))
-        = ∑ T, c T • E (wed h) (act 2 m q) lam T (colTab hl) (hwVec q m (rowB lam)) := by
+      Y (E (wed h.qIntUnits) (act 2 m q) lam S (colTab hl) (hwVec q m (rowB lam)))
+        = ∑ T, c T • E (wed h.qIntUnits) (act 2 m q) lam T (colTab hl) (hwVec q m (rowB lam)) := by
   have hT := twoRows hl
   have hc := hT.card
   have hp := topProj_mem (R := R) (q := q) (m := m) (rowB lam) (rowD lam)
   -- `topProj` commutes with the matrix units
   have hcomm : ∀ (mu : Nat.Partition (m + 1)) U V (x : Tensor R 2 (m + 1)),
-      topProj q m (rowB lam) (rowD lam) (E (wed h) (act 2 m q) mu U V x)
-        = E (wed h) (act 2 m q) mu U V (topProj q m (rowB lam) (rowD lam) x) := fun mu U V x =>
-    (LinearMap.congr_fun (comm_act hp (unitA (wed h) mu U V)) x).symm
+      topProj q m (rowB lam) (rowD lam) (E (wed h.qIntUnits) (act 2 m q) mu U V x)
+        = E (wed h.qIntUnits) (act 2 m q) mu U V (topProj q m (rowB lam) (rowD lam) x) := fun mu U V x =>
+    (LinearMap.congr_fun (comm_act hp (unitA (wed h.qIntUnits) mu U V)) x).symm
   have htop : topProj q m (rowB lam) (rowD lam) (hwVec q m (rowB lam))
       = (hwVec q m (rowB lam) : Tensor R 2 (m + 1)) := by
     have := topProj_fVec (R := R) h h2 hc hc 0 (Nat.zero_le _)
     rwa [if_pos ⟨rfl, rfl⟩] at this
-  set z := Y (E (wed h) (act 2 m q) lam S (colTab hl) (hwVec q m (rowB lam))) with hz
+  set z := Y (E (wed h.qIntUnits) (act 2 m q) lam S (colTab hl) (hwVec q m (rowB lam))) with hz
   have hfix : topProj q m (rowB lam) (rowD lam) z = z := by
     rw [hz, ← Module.End.mul_apply, hY _ hp, Module.End.mul_apply, hcomm, htop]
   have hcoef : ∀ T, ∃ c : R, topProj q m (rowB lam) (rowD lam)
-      (E (wed h) (act 2 m q) lam (colTab hl) T z) = c • hwVec q m (rowB lam) := fun T => by
+      (E (wed h.qIntUnits) (act 2 m q) lam (colTab hl) T z) = c • hwVec q m (rowB lam) := fun T => by
     obtain ⟨c, hc'⟩ := topProj_cupSpace h h2 hc hT.le (E_colTab_mem h hl T z)
     exact ⟨c, by rw [hc', if_pos rfl]⟩
   choose c hcc using hcoef
   refine ⟨c, ?_⟩
-  conv_lhs => rw [← hfix, ← sum_E_diag (wed h) (act 2 m q) z, map_sum]
+  conv_lhs => rw [← hfix, ← sum_E_diag (wed h.qIntUnits) (act 2 m q) z, map_sum]
   rw [Finset.sum_eq_single lam]
   · rw [map_sum]
     refine Finset.sum_congr rfl fun T _ => ?_
-    rw [← E_E_same (wed h) (act 2 m q) lam T (colTab hl) T z, hcomm, hcc, map_smul]
+    rw [← E_E_same (wed h.qIntUnits) (act 2 m q) lam T (colTab hl) T z, hcomm, hcc, map_smul]
   · intro mu _ hmu
     rw [map_sum]
     refine Finset.sum_eq_zero fun T _ => ?_
     by_cases hm : (partitionShape mu).colLen 0 ≤ 2
     · obtain ⟨c', hc'⟩ := topProj_cupSpace h h2 hc (twoRows hm).le (E_colTab_mem h hm T z)
-      rw [← E_E_same (wed h) (act 2 m q) mu T (colTab hm) T z, hcomm, hc',
+      rw [← E_E_same (wed h.qIntUnits) (act 2 m q) mu T (colTab hm) T z, hcomm, hc',
         if_neg (fun e => hmu (eq_of_rowB_eq hm hl e)), map_zero]
-    · rw [E_eq_zero h (by omega), map_zero]
+    · rw [E_eq_zero h.qIntUnits (by omega), map_zero]
   · exact fun hn => absurd (Finset.mem_univ _) hn
 
 /-- The element of the Hecke algebra with the given entries in every block. -/
@@ -211,27 +213,27 @@ def blockElt (h : SeparatedUpTo (R := R) q (m + 1))
     (c : ∀ lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
       SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R) :
     Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m :=
-  ∑ lam, ∑ S, ∑ T, c lam S T • unitA (wed h) lam T S
+  ∑ lam, ∑ S, ∑ T, c lam S T • unitA (wed h.qIntUnits) lam T S
 
 theorem act_blockElt (h : SeparatedUpTo (R := R) q (m + 1))
     (c : ∀ lam : Nat.Partition (m + 1), SeminormalGeneral.SYT (partitionShape lam) (m + 1) →
       SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R) (lam : Nat.Partition (m + 1))
     (S U : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (x : Tensor R 2 (m + 1)) :
-    act 2 m q (blockElt h c) (E (wed h) (act 2 m q) lam S U x)
-      = ∑ T, c lam S T • E (wed h) (act 2 m q) lam T U x := by
+    act 2 m q (blockElt h c) (E (wed h.qIntUnits) (act 2 m q) lam S U x)
+      = ∑ T, c lam S T • E (wed h.qIntUnits) (act 2 m q) lam T U x := by
   have ha : ∀ y, act 2 m q (blockElt h c) y
-      = ∑ lam, ∑ S, ∑ T, c lam S T • E (wed h) (act 2 m q) lam T S y := fun y => by
+      = ∑ lam, ∑ S, ∑ T, c lam S T • E (wed h.qIntUnits) (act 2 m q) lam T S y := fun y => by
     simp only [blockElt, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
       Module.SplitIsotypic.E]
   rw [ha, Finset.sum_eq_single lam, Finset.sum_eq_single S]
   · exact Finset.sum_congr rfl fun T _ => by rw [E_E_same]
   · intro U' _ hU
     exact Finset.sum_eq_zero fun T _ => by
-      rw [E_E_of_ne (wed h) (act 2 m q) lam T U' S U hU, smul_zero]
+      rw [E_E_of_ne (wed h.qIntUnits) (act 2 m q) lam T U' S U hU, smul_zero]
   · exact fun hn => absurd (Finset.mem_univ _) hn
   · intro mu _ hmu
     exact Finset.sum_eq_zero fun U' _ => Finset.sum_eq_zero fun T _ => by
-      rw [E_E_of_ne_block (wed h) (act 2 m q) hmu, smul_zero]
+      rw [E_E_of_ne_block (wed h.qIntUnits) (act 2 m q) hmu, smul_zero]
   · exact fun hn => absurd (Finset.mem_univ _) hn
 
 /-- Agreement on the vectors `E_{S b} v` gives agreement on `E_{S b} F^k v`. -/
@@ -239,18 +241,18 @@ theorem act_eq_of_top (h : SeparatedUpTo (R := R) q (m + 1))
     {Y : Module.End R (Tensor R 2 (m + 1))} (hY : ∀ u ∈ opAlg (R := R) q m, u * Y = Y * u)
     (a : Hecke R (q : R) ((q⁻¹ : Rˣ) : R) m) {lam : Nat.Partition (m + 1)}
     (S U : SeminormalGeneral.SYT (partitionShape lam) (m + 1)) (l : ℕ)
-    (he : act 2 m q a (E (wed h) (act 2 m q) lam S U (hwVec q m l))
-      = Y (E (wed h) (act 2 m q) lam S U (hwVec q m l))) (k : ℕ) :
-    act 2 m q a (E (wed h) (act 2 m q) lam S U (fVec q m l k))
-      = Y (E (wed h) (act 2 m q) lam S U (fVec q m l k)) := by
+    (he : act 2 m q a (E (wed h.qIntUnits) (act 2 m q) lam S U (hwVec q m l))
+      = Y (E (wed h.qIntUnits) (act 2 m q) lam S U (hwVec q m l))) (k : ℕ) :
+    act 2 m q a (E (wed h.qIntUnits) (act 2 m q) lam S U (fVec q m l k))
+      = Y (E (wed h.qIntUnits) (act 2 m q) lam S U (fVec q m l k)) := by
   have hF := pow_mem (F_mem (R := R) (q := q) (m := m)) k
-  have hFE : E (wed h) (act 2 m q) lam S U (fVec q m l k)
-      = ((tens 1 q (m + 1)).F 0 ^ k) (E (wed h) (act 2 m q) lam S U (hwVec q m l)) := by
+  have hFE : E (wed h.qIntUnits) (act 2 m q) lam S U (fVec q m l k)
+      = ((tens 1 q (m + 1)).F 0 ^ k) (E (wed h.qIntUnits) (act 2 m q) lam S U (hwVec q m l)) := by
     rw [← F_pow_fVec]
-    exact LinearMap.congr_fun (comm_act hF (unitA (wed h) lam S U)) _
+    exact LinearMap.congr_fun (comm_act hF (unitA (wed h.qIntUnits) lam S U)) _
   rw [hFE]
-  have h1 := LinearMap.congr_fun (comm_act hF a) (E (wed h) (act 2 m q) lam S U (hwVec q m l))
-  have h3 := LinearMap.congr_fun (hY _ hF) (E (wed h) (act 2 m q) lam S U (hwVec q m l))
+  have h1 := LinearMap.congr_fun (comm_act hF a) (E (wed h.qIntUnits) (act 2 m q) lam S U (hwVec q m l))
+  have h3 := LinearMap.congr_fun (hY _ hF) (E (wed h.qIntUnits) (act 2 m q) lam S U (hwVec q m l))
   simp only [Module.End.mul_apply] at h1 h3
   rw [h1, ← h3, he]
 
@@ -262,8 +264,8 @@ theorem mem_range_act (h : SeparatedUpTo (R := R) q (m + 1))
       (S : SeminormalGeneral.SYT (partitionShape lam) (m + 1)),
       ∃ c : SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R,
         ∀ hl : (partitionShape lam).colLen 0 ≤ 2,
-          Y (E (wed h) (act 2 m q) lam S (colTab hl) (hwVec q m (rowB lam)))
-            = ∑ T, c T • E (wed h) (act 2 m q) lam T (colTab hl) (hwVec q m (rowB lam)) := by
+          Y (E (wed h.qIntUnits) (act 2 m q) lam S (colTab hl) (hwVec q m (rowB lam)))
+            = ∑ T, c T • E (wed h.qIntUnits) (act 2 m q) lam T (colTab hl) (hwVec q m (rowB lam)) := by
     intro lam S
     by_cases hl : (partitionShape lam).colLen 0 ≤ 2
     · obtain ⟨c, hc⟩ := exists_coeff h h2 hY hl S
@@ -271,20 +273,20 @@ theorem mem_range_act (h : SeparatedUpTo (R := R) q (m + 1))
     · exact ⟨0, fun h' => absurd h' hl⟩
   choose c hc using hex
   have key : ∀ (lam : Nat.Partition (m + 1)) S (x : Tensor R 2 (m + 1)),
-      act 2 m q (blockElt h c) (E (wed h) (act 2 m q) lam S S x)
-        = Y (E (wed h) (act 2 m q) lam S S x) := by
+      act 2 m q (blockElt h c) (E (wed h.qIntUnits) (act 2 m q) lam S S x)
+        = Y (E (wed h.qIntUnits) (act 2 m q) lam S S x) := by
     intro lam S x
     by_cases hl : (partitionShape lam).colLen 0 ≤ 2
     swap
-    · rw [E_eq_zero h (by omega), map_zero, map_zero]
-    rw [← E_E_same (wed h) (act 2 m q) lam S (colTab hl) S x]
-    exact eq_on_cupSpace (Y := act 2 m q (blockElt h c) * E (wed h) (act 2 m q) lam S (colTab hl))
-      (Z := Y * E (wed h) (act 2 m q) lam S (colTab hl)) h h2 (twoRows hl).card
+    · rw [E_eq_zero h.qIntUnits (by omega), map_zero, map_zero]
+    rw [← E_E_same (wed h.qIntUnits) (act 2 m q) lam S (colTab hl) S x]
+    exact eq_on_cupSpace (Y := act 2 m q (blockElt h c) * E (wed h.qIntUnits) (act 2 m q) lam S (colTab hl))
+      (Z := Y * E (wed h.qIntUnits) (act 2 m q) lam S (colTab hl)) h h2 (twoRows hl).card
       (fun k _ => act_eq_of_top h hY _ S _ _ (by rw [act_blockElt, hc lam S hl]) k)
       (E_colTab_mem h hl S x)
   refine ⟨blockElt h c, LinearMap.ext fun x => ?_⟩
   change act 2 m q (blockElt h c) x = Y x
-  rw [← sum_E_diag (wed h) (act 2 m q) x]
+  rw [← sum_E_diag (wed h.qIntUnits) (act 2 m q) x]
   simp only [map_sum]
   exact Finset.sum_congr rfl fun lam _ => Finset.sum_congr rfl fun S _ => key lam S x
 
