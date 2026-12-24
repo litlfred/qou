@@ -353,6 +353,7 @@ import QOU.StandardModel.RankTwoColourJunction.BlockBraidAlgebra
 import QOU.StandardModel.UpWordHolonomy
 import QOU.Core.FlavouredObservableUniverseWitness
 import QOU.PreTranscription.T2ColourWeightsNotInLorentzPlane
+import QOU.StandardModel.HalfTwistWeakDoubletNoGo
 import QOU.Transcendental.CompactQuantumMetrics.OqSU2PeterWeylL2
 import QOU.Transcendental.LiftingDescent.HeckeDirectLimitAlgebraGeneric
 import QOU.Transcendental.Nuclear.LatticeBandMoments
