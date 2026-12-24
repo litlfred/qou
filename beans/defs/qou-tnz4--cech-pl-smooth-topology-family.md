@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-23T22:21:53Z
+updated_at: 2026-12-24T01:01:34Z
 parent: qou-tnz0
 ---
 
@@ -59,3 +59,5 @@ PR 17629 is on main. The third batch, PR 17663, is with the merge steward.
 
 ## 2026-12-23 PR 18446 admitted
 18422 merged. Owner card tap 21:53Z, "Allow the 14 files": the Angular*/Sector* helper files over an ordered field are in base-ring-exceptions.json, tied to this bean; they still have to drain (restate without division). PR 18446 is with the merge steward.
+
+2026-12-24: PR 18446 merged (951b39e92f). The owner allowed the 14 helper files that assume an ordered field (card, 2026-12-23). This bean stays open until they are restated over an ordered commutative ring.
