@@ -51,6 +51,9 @@ first; a PL version and the proof that the two agree come later.
 * That a `delta` move is an ambient isotopy: proved in `PLDeltaMove.lean`
   (`DeltaEquiv.ambientIsotopic`), and as a PL ambient isotopy in `PLDeltaPoly.lean`.
 * That ambient isotopic links are Δ-equivalent (the converse; open in this PR).
+
+Archimedean step: T3 `continuous_hat`. The remaining 9 statement(s) of this file are one per module in the `PLAmbientIsotopy/` chain; import `QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel` for all of them.
+
 -/
 
 namespace QOU.MathlibExt.PL
@@ -98,16 +101,7 @@ structure OrientedReparam (φ : ℝ → ℝ) : Prop where
 
 namespace OrientedReparam
 
-theorem id : OrientedReparam id :=
-  ⟨continuous_id, strictMono_id, fun _ => rfl⟩
-
-theorem comp {φ ψ : ℝ → ℝ} (hψ : OrientedReparam ψ) (hφ : OrientedReparam φ) :
-    OrientedReparam (ψ ∘ φ) :=
-  ⟨hψ.continuous.comp hφ.continuous, hψ.strictMono.comp hφ.strictMono,
-    fun t => by simp [hφ.add_one, hψ.add_one]⟩
-
-theorem add_const (c : ℝ) : OrientedReparam (fun t => t + c) :=
-  ⟨continuous_id.add continuous_const, fun _ _ h => by simpa using h, fun t => by ring⟩
+section
 
 variable {φ : ℝ → ℝ} (h : OrientedReparam φ)
 include h
@@ -136,133 +130,8 @@ theorem surjective : Function.Surjective φ := by
   obtain ⟨hl, hr⟩ := abs_le.mp hn
   exact intermediate_value_univ (-(n : ℝ)) n h.continuous ⟨by linarith, by linarith⟩
 
-/-- The order isomorphism `ℝ ≃o ℝ` defined by an oriented reparametrization. -/
-noncomputable def toOrderIso : ℝ ≃o ℝ :=
-  StrictMono.orderIsoOfSurjective φ h.strictMono h.surjective
+end
 
-/-- **The inverse of an oriented reparametrization is one.** -/
-theorem symm : OrientedReparam h.toOrderIso.symm :=
-  ⟨h.toOrderIso.symm.continuous, h.toOrderIso.symm.strictMono, fun t => by
-    apply h.strictMono.injective
-    have e1 : ∀ s, φ (h.toOrderIso.symm s) = s := fun s => h.toOrderIso.apply_symm_apply s
-    rw [h.add_one, e1, e1]⟩
-
-lemma apply_symm (s : ℝ) : φ (h.toOrderIso.symm s) = s := h.toOrderIso.apply_symm_apply s
 
 end OrientedReparam
-
-/-- **A topological ambient isotopy** carrying the oriented link `L` onto `L'`. -/
-structure AmbientIsotopy (L L' : PolygonalLink ℝ E) where
-  /-- The homeomorphism at time `t`. -/
-  H : unitInterval → E ≃ₜ E
-  /-- Joint continuity in time and space. -/
-  continuous : Continuous fun p : unitInterval × E => H p.1 p.2
-  /-- Joint continuity of the inverses. -/
-  continuous_symm : Continuous fun p : unitInterval × E => (H p.1).symm p.2
-  /-- The isotopy starts at the identity. -/
-  start : ∀ x, H 0 x = x
-  /-- How the components correspond. -/
-  e : Fin L.k ≃ Fin L'.k
-  /-- At time `1`, each component goes onto its partner, preserving orientation. -/
-  finish : ∀ i, ∃ φ : ℝ → ℝ, OrientedReparam φ ∧
-    ∀ t, H 1 ((L.comp i).param t) = (L'.comp (e i)).param (φ t)
-
-/-- Two oriented polygonal links are **ambient isotopic**. -/
-def AmbientIsotopic (L L' : PolygonalLink ℝ E) : Prop := Nonempty (AmbientIsotopy L L')
-
-omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
-/-- The identity isotopy. -/
-def AmbientIsotopy.refl (L : PolygonalLink ℝ E) : AmbientIsotopy L L where
-  H := fun _ => Homeomorph.refl E
-  continuous := continuous_snd
-  continuous_symm := continuous_snd
-  start := fun _ => rfl
-  e := Equiv.refl _
-  finish := fun _ => ⟨id, OrientedReparam.id, fun _ => rfl⟩
-
-omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
-/-- **Every link is ambient isotopic to itself.** -/
-theorem AmbientIsotopic.refl (L : PolygonalLink ℝ E) : AmbientIsotopic L L :=
-  ⟨AmbientIsotopy.refl L⟩
-
-omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
-/-- The reversed isotopy `t ↦ H (1 - t) ∘ (H 1)⁻¹`. -/
-def AmbientIsotopy.symm {L L' : PolygonalLink ℝ E} (I : AmbientIsotopy L L') :
-    AmbientIsotopy L' L := by
-  refine { H := fun t => (I.H 1).symm.trans (I.H (unitInterval.symm t))
-           continuous := ?_
-           continuous_symm := ?_
-           start := ?_
-           e := I.e.symm
-           finish := ?_ }
-  · exact I.continuous.comp ((unitInterval.continuous_symm.comp continuous_fst).prodMk
-      ((I.H 1).symm.continuous.comp continuous_snd))
-  · exact (I.H 1).continuous.comp (I.continuous_symm.comp
-      ((unitInterval.continuous_symm.comp continuous_fst).prodMk continuous_snd))
-  · intro x
-    simp
-  · intro j
-    obtain ⟨φ, hφ, hH⟩ := I.finish (I.e.symm j)
-    rw [Equiv.apply_symm_apply] at hH
-    refine ⟨hφ.toOrderIso.symm, hφ.symm, fun t => ?_⟩
-    have := hH (hφ.toOrderIso.symm t)
-    rw [hφ.apply_symm] at this
-    simp only [Homeomorph.trans_apply, unitInterval.symm_one, I.start]
-    rw [← this, Homeomorph.symm_apply_apply]
-
-omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
-/-- **Ambient isotopy is symmetric.** Run the isotopy backwards and undo its end. -/
-theorem AmbientIsotopic.symm {L L' : PolygonalLink ℝ E} (h : AmbientIsotopic L L') :
-    AmbientIsotopic L' L :=
-  let ⟨I⟩ := h; ⟨I.symm⟩
-
-omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
-/-- Both isotopies run at once, `t ↦ J.H t ∘ I.H t`. -/
-def AmbientIsotopy.trans {L L' L'' : PolygonalLink ℝ E} (I : AmbientIsotopy L L')
-    (J : AmbientIsotopy L' L'') : AmbientIsotopy L L'' := by
-  refine { H := fun t => (I.H t).trans (J.H t)
-           continuous := ?_
-           continuous_symm := ?_
-           start := ?_
-           e := I.e.trans J.e
-           finish := ?_ }
-  · exact J.continuous.comp (continuous_fst.prodMk I.continuous)
-  · exact I.continuous_symm.comp (continuous_fst.prodMk J.continuous_symm)
-  · intro x
-    simp [I.start, J.start]
-  · intro i
-    obtain ⟨φ, hφ, hH⟩ := I.finish i
-    obtain ⟨ψ, hψ, hK⟩ := J.finish (I.e i)
-    exact ⟨ψ ∘ φ, hψ.comp hφ, fun t => by
-      simp only [Homeomorph.trans_apply, hH, hK, Equiv.trans_apply, Function.comp]⟩
-
-omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
-/-- **Ambient isotopy is transitive.** Run both isotopies at once and compose. -/
-theorem AmbientIsotopic.trans {L L' L'' : PolygonalLink ℝ E} (h : AmbientIsotopic L L')
-    (h' : AmbientIsotopic L' L'') : AmbientIsotopic L L'' :=
-  let ⟨I⟩ := h; let ⟨J⟩ := h'; ⟨I.trans J⟩
-
-omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
-/-- **The ambient isotopy of a relabelling**: `H t = id`; re-indexing a polygon only shifts its
-parameter. -/
-def AmbientIsotopy.ofRelabel {L L' : PolygonalLink ℝ E} (e : Fin L.k ≃ Fin L'.k)
-    (r : Fin L.k → ℕ) (h : ∀ i, L'.comp (e i) = (L.comp i).rotateBy (r i)) :
-    AmbientIsotopy L L' :=
-  { H := fun _ => Homeomorph.refl E
-    continuous := continuous_snd
-    continuous_symm := continuous_snd
-    start := fun _ => rfl
-    e := e
-    finish := fun i => ⟨fun t => t + -((r i : ℝ) / ((L.comp i).n + 1)),
-      OrientedReparam.add_const _, fun t => by
-        rw [h i, Polygon.param_rotateBy]
-        simp⟩ }
-
-omit [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] in
-/-- **A relabelling is an ambient isotopy**, with `H t = id`. -/
-theorem AmbientIsotopic.of_relabel {L L' : PolygonalLink ℝ E} (e : Fin L.k ≃ Fin L'.k)
-    (r : Fin L.k → ℕ) (h : ∀ i, L'.comp (e i) = (L.comp i).rotateBy (r i)) :
-    AmbientIsotopic L L' :=
-  ⟨AmbientIsotopy.ofRelabel e r h⟩
-
 end QOU.MathlibExt.PL

@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L942",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L942",
+      "ref": "docs/coordination/owner-rulings.md#L1145",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1145",
       "quote": "Yes, all of them"
     },
     {
@@ -122,14 +122,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 942"
+      "note": "from owner-rulings.md line 1145"
     }
   ],
   "summary": "cat-harness migration (epic qou-n4r9): scrap the four dormant beans `qou-9iks`, `qou-bje0`, `qou-dma0`, `qou-mp5u`; retire the `detangler-archimedean-wall` stub checker; start…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L942",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1145",
   "tags": {
     "roles": [
       "adjudicator",

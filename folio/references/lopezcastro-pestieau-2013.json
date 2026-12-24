@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lopezcastro-pestieau-2013",
+  "type": "article-journal",
+  "title": "Relation between masses of particles and the Fermi constant in the electroweak Standard Model",
+  "author": [
+    {
+      "family": "López Castro",
+      "given": "Gabriel"
+    },
+    {
+      "family": "Pestieau",
+      "given": "Jean"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1305.4208",
+  "note": "arXiv:1305.4208; authors and title VERIFIED. UNVERIFIED: journal publication (none on the arXiv page)."
+}

@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.ReDVdyMulEqZeroOfReal
 import QOU.Nuclear.FiveTwoPairConj
 
 /-!

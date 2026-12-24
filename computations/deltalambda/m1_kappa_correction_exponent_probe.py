@@ -35,7 +35,7 @@ from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  #
 import json, os, sys, time
 from mpmath import mp, mpf, log, power, nstr
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 KAPPA = mpf(128) / (225 * mp.pi ** 2)
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WINDOW = os.path.join(REPO, "computations", "deltalambda",

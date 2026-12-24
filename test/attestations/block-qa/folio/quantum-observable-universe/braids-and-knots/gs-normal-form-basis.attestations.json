@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/gs-normal-form-basis",
+    "path": "folio/quantum-observable-universe/braids-and-knots/gs-normal-form-basis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b7bf4d071577",
+          "ts": "af35a8980580",
+          "lean": "5aa19caf60ea",
+          "lean_statement": "8c9c82d9bd23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:38:26.484Z",
+        "reviewed_sha": "9fa891c038dfe5294759e5b6da93cafe2d1f6639",
+        "evidence": "Both proofs use the linear normal-form map: it differs from the identity by the ideal and kills the ideal (normalFormBasis_of_isGrobnerShirshovBasis)."
+      },
+      {
+        "field_hash": {
+          "md": "773e8f8361df",
+          "ts": "ac2ec92c40c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18672",
+          "version": "v1"
+        },
+        "reviewed_tree": "21cf219de58dda5acd68014253cf20a25757cf7d",
+        "evidence": "NFBasis.normalFormBasis_of_isGrobnerShirshovBasis",
+        "notes": "Only the closing sentence changed: it now links the full lemma."
+      }
+    ]
+  }
+}

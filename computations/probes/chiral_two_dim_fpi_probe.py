@@ -7,6 +7,7 @@ sp.N(x, 60) is used only to order and to print, never fed back into arithmetic.
 import json, os
 import sympy as sp
 from mpmath import mp
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 Q0 = sp.Rational("1.1099785827513808")  # proton pin (qou_substrate unavailable in this container)
 M_P, M_PI = sp.Rational("938.27208943"), sp.Rational("139.57039")
@@ -37,7 +38,7 @@ def main():
     out = {"rows": rows, "selected": None, "wired": False,
            "status": "reading; l4bar not derived; F <-> coordinate unproved"}
     with open(os.path.join(os.path.dirname(__file__), "chiral_two_dim_fpi_probe.out.json"), "w") as fh:
-        json.dump(out, fh, indent=1)
+        json.dump(out, fh, indent=1, default=_mpf_strict_json_default)
     for r in rows:
         print(r)
 

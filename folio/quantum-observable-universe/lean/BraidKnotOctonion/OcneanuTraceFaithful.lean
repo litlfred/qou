@@ -1,6 +1,7 @@
 import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
 import BraidKnotOctonion.HeckeWedderburnAnyChar
 import BraidKnotOctonion.JimboActionKernel
+import BraidKnotOctonion.OcneanuTraceDegenerateParameters
 
 /-!
 # QOU.SchurWeyl.OcneanuTraceFaithful — when the Ocneanu trace is faithful
@@ -254,5 +255,37 @@ theorem jimboTrace_faithful_iff (q : K) (hq0 : q ≠ 0)
 
 
 end SeminormalRep
+
+/-! ## The exact degenerate parameters
+
+The cell-factor reduction is ring-first in `OcneanuTraceDegenerateParameters`; the field enters
+only here, through `ocneanuTrace_faithful_iff`. -/
+
+namespace OcneanuDegenerate
+
+open SeminormalRep
+
+/-- **The Ocneanu trace on `H_{n+1}(q)` is faithful exactly off `2n` explicit parameters.**
+Division-free: for each `1 ≤ m ≤ n`, `z` solves neither `q(q^{2m} − 1)z = q^{2m}(q² − 1)`
+(content `−m`, the level-`m` Wenzl point) nor `q(q^{2m} − 1)z = −(q² − 1)` (content `+m`). -/
+theorem ocneanuTrace_faithful_iff_params (q : K) (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q)
+    (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1) (z : K) (n : ℕ) :
+    (∀ x : Hecke K q q⁻¹ n,
+        (∀ b, (ocneanuMarkovTraceEveryZ q hq0 hq2 hgen z).tr n (x * b) = 0) → x = 0)
+      ↔ ∀ m : ℕ, 1 ≤ m → m ≤ n →
+          q * (q ^ (2 * m) - 1) * z ≠ q ^ (2 * m) * (q ^ 2 - 1) ∧
+          q * (q ^ (2 * m) - 1) * z ≠ -(q ^ 2 - 1) := by
+  rw [ocneanuTrace_faithful_iff q hq0 hq2 hgen z n]
+  have hq21 : (q : K) ^ 2 ≠ 1 := ne_one_of_gen hgen
+  have key : ∀ ν : YoungDiagram, ocneanuWeight q z ν ≠ 0 ↔
+      ∏ c ∈ ν.cells, cellFactor q z c.1 c.2 ≠ 0 := fun ν => by
+    rw [ocneanuWeight_ne_zero_iff hgen, ocneanuNumPoly_eval]; rfl
+  simp only [key]
+  rw [prod_cellFactor_ne_zero_iff hq0 hq21 z n]
+  refine forall_congr' fun m => forall_congr' fun _ => forall_congr' fun _ => ?_
+  rw [Ne, Ne, cellFactor_col_eq_zero_iff, cellFactor_row_eq_zero_iff]
+
+end OcneanuDegenerate
 
 end QOU.SchurWeyl

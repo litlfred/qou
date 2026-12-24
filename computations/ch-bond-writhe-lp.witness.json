@@ -1,8 +1,8 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T09:19:51.430650+00:00",
-  "commitSha": "2f5868a2c69c25eb0fece57bdd8123c2a09382eb",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T16:29:06.225988+00:00",
+  "commitSha": "f6786f3e183f76242c9161d8427aa45603ad35b6",
   "assertions": [
     {
       "name": "H₂ positive binding",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 53,
   "computation": "ch-bond-writhe-lp",
   "scriptFile": "ch-bond-writhe-lp.py",
-  "scriptHash": "602a81d1f48e",
-  "scriptCommitSha": "cdb64587b885e01ca5d4b5356ca99abbe5b77481",
+  "scriptHash": "8535e39b8b7b",
+  "scriptCommitSha": "f6786f3e183f76242c9161d8427aa45603ad35b6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -53,14 +53,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -71,64 +70,64 @@
   "description": "Molecular bonds from two-level LP dual. Degree 0: minimize |tr_M|. Degree 1: minimize writhe. Selects smallest n with positive binding at minimum writhe.",
   "contentBlock": "def:molecular-braid",
   "parameters": {
-    "q": 1.1099785827513808,
-    "E_mol_eV": 6.72932460783094
+    "q": "1.10997858275138080759166909561076887987449912187357873607281",
+    "E_mol_eV": "6.72932460783094035823618319022307432400067206592415613813370"
   },
   "data": {
     "bond_H-H": {
       "n": 2,
       "writhe": -2,
       "ops": "σ₁⁻¹,σ₁⁻¹",
-      "E_eV": 3.1996273226028817
+      "E_eV": "3.19962732260287870875116669795030638481174787564658642031209"
     },
     "bond_C-H": {
       "n": 1,
       "writhe": -1,
       "ops": "σ₀⁻¹",
-      "E_eV": 0.485619458850115
+      "E_eV": "0.485619458850116413872341785397835626281050383995497081170025"
     },
     "bond_C-O": {
       "n": 1,
       "writhe": -1,
       "ops": "σ₁⁻¹",
-      "E_eV": 0.9939291075437694
+      "E_eV": "0.993929107543768165734320142366403125408766558770445832802845"
     },
     "bond_C-C": {
       "n": 1,
       "writhe": -1,
       "ops": "σ₁⁻¹",
-      "E_eV": 1.0979142048156163
+      "E_eV": "1.09791420481561316730833507237449960510436465778216679200920"
     },
     "bond_O-H": {
       "n": 1,
       "writhe": -1,
       "ops": "σ₀⁻¹",
-      "E_eV": 0.42665446188720274
+      "E_eV": "0.426654461887201501084264063178707254436751503779557961121400"
     },
     "molecules": [
       {
         "name": "H₂",
-        "pred_eV": "3.19962732260288",
+        "pred_eV": "3.19962732260287870875116669795030638481174787564658642031209",
         "obs_eV": 4.478
       },
       {
         "name": "CO",
-        "pred_eV": "2.98178732263131",
+        "pred_eV": "2.98178732263130449720296042709920937622629967631133749840853",
         "obs_eV": 11.09
       },
       {
         "name": "CO₂",
-        "pred_eV": "3.97571643017508",
+        "pred_eV": "3.97571643017507266293728056946561250163506623508178333121138",
         "obs_eV": 16.56
       },
       {
         "name": "CH₄",
-        "pred_eV": "1.94247783540046",
+        "pred_eV": "1.94247783540046565548936714159134250512420153598198832468010",
         "obs_eV": 17.9
       },
       {
         "name": "C₆H₆",
-        "pred_eV": "12.7949445964412",
+        "pred_eV": "12.7949445964412169890090663637575102036255842240124836151029",
         "obs_eV": 57.4
       }
     ]

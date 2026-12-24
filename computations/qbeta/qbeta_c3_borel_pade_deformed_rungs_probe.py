@@ -54,6 +54,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 set_compute_dps()
 
@@ -93,9 +97,9 @@ def main() -> int:
 
     x = mp.mpc(0, 1) * t
 
-    # ---- A. meridian-corrected truncated Im 𝔙_b ----
-    V_trunc = sum(KAP[n] * x ** (n + 1) for n in range(4))    # n+1 = 1..4
-    imV_trunc = mp.im(V_trunc)
+    # ---- A. meridian-corrected 4-rung partial sum Im 𝔙_b ----
+    V_partial4 = sum(KAP[n] * x ** (n + 1) for n in range(4))    # n+1 = 1..4
+    imV_partial4 = mp.im(V_partial4)
     # per-rung Im contributions (shows the even rungs now enter Im)
     contribs = [mp.im(KAP[n] * x ** (n + 1)) for n in range(4)]
     odd_only = contribs[0] + contribs[2]                      # what the u=0 form kept
@@ -103,9 +107,9 @@ def main() -> int:
     for n in range(4):
         tag = ("t·Reκ̃₁", "−t²·Imκ̃₂", "−t³·Reκ̃₃", "t⁴·Imκ̃₄")[n]
         print(f"    n={n+1}: {tag} = {mp.nstr(contribs[n], 8)}")
-    print(f"    Im 𝔙_b (all 4)      = {mp.nstr(imV_trunc, 10)}")
+    print(f"    Im 𝔙_b (all 4)      = {mp.nstr(imV_partial4, 10)}")
     print(f"    Im 𝔙_b (odd only)   = {mp.nstr(odd_only, 10)}  (the even-rung Im parts add "
-          f"{mp.nstr(imV_trunc - odd_only, 6)})")
+          f"{mp.nstr(imV_partial4 - odd_only, 6)})")
     print(f"    #3692 u=0 truncation = 0.05481   (real rungs, odd only)")
 
     # ---- Borel–Padé[2/2] on the deformed (complex) tower ----
@@ -113,22 +117,32 @@ def main() -> int:
     c = [mp.mpc(0)] + b                                       # c0=0, c1..c4 = κ̃_n/n!
     p, qd = mp.pade(c, 2, 2)
 
-    def B(xi):
-        return mp.polyval(p[::-1], xi) / mp.polyval(qd[::-1], xi)
-
-    g = mp.quad(lambda s: mp.e ** (-s) * B(x * s), [0, 5, 20, 60])
-    imV = mp.im(g)
-    print("\n[resum] Borel–Padé[2/2] + Laplace at x = i·t:")
-    print(f"    resummed 𝔙_b = {mp.nstr(g, 8)}   Im 𝔙_b = {mp.nstr(imV, 8)}")
-    print(f"    (deformed truncation Im = {mp.nstr(imV_trunc, 8)}; "
-          f"#3692 u=0 resummed Im = 0.05545)")
-    stable = abs(imV - imV_trunc) / abs(imV) < mp.mpf("0.15")
-
-    # ---- B. Borel singularities: are they off the imaginary Laplace ray? ----
     # roots of the Padé denominator q(ξ) = Σ qd[k] ξ^k
     deg = len(qd) - 1
     coeffs = [qd[deg - k] for k in range(deg + 1)]            # highest-first for polyroots
-    roots = mp.polyroots(coeffs, maxsteps=200, extraprec=200)
+    roots = poly_roots(coeffs)
+
+    # Exact partial-fraction decomposition B(ξ) = c_inf + Σ_k r_k / (ξ − ξ_k),
+    # yielding the exact infinite Laplace integral along the Stokes-free ray x = i·t:
+    #   ∫_0^∞ e^{-s} B(x s) ds = c_inf + Σ_k (r_k / x) · exp(−ξ_k / x) · E_1(−ξ_k / x).
+    c_inf = p[-1] / qd[-1] if len(p) == len(qd) else mp.mpc(0)
+    residues = [
+        sum(p[i] * (r ** i) for i in range(len(p)))
+        / sum(i * qd[i] * (r ** (i - 1)) for i in range(1, len(qd)))
+        for r in roots
+    ]
+    g = c_inf + mp.fsum(
+        (res / x) * mp.exp(-r / x) * mp.e1(-r / x)
+        for r, res in zip(roots, residues)
+    )
+    imV = mp.im(g)
+    print("\n[resum] Borel–Padé[2/2] + Laplace at x = i·t:")
+    print(f"    resummed 𝔙_b = {mp.nstr(g, 8)}   Im 𝔙_b = {mp.nstr(imV, 8)}")
+    print(f"    (deformed truncation Im = {mp.nstr(imV_partial4, 8)}; "
+          f"#3692 u=0 resummed Im = 0.05545)")
+    stable = abs(imV - imV_partial4) / abs(imV) < mp.mpf("0.15")
+
+    # ---- B. Borel singularities: are they off the imaginary Laplace ray? ----
     print("\n[B] deformed Borel singularities (Padé[2/2] denominator roots):")
     print("    ξ_pole (Borel plane) and the induced s-plane pole s = −i·ξ/t:")
     sing = []
@@ -162,8 +176,8 @@ def main() -> int:
         verdict = (
             f"MERIDIAN DEFORMATION DOES NOT reopen a resummable anchor-dependence. "
             f"Borel–Padé[2/2] on the deformed κ̃₁…κ̃₄: meridian-corrected Im 𝔙_b = "
-            f"{mp.nstr(imV, 8)} (resummed) / {mp.nstr(imV_trunc, 8)} (truncation) — the "
-            f"even-rung imaginary parts add {mp.nstr(imV_trunc - odd_only, 6)} to #3692's "
+            f"{mp.nstr(imV, 8)} (resummed) / {mp.nstr(imV_partial4, 8)} (truncation) — the "
+            f"even-rung imaginary parts add {mp.nstr(imV_partial4 - odd_only, 6)} to #3692's "
             f"odd-only value. DECISIVE (question B): the deformed Borel singularities stay "
             f"off the imaginary substrate ray (nearest s-plane pole {mp.nstr(min_s_axis_gap/PI, 5)}·π "
             f"off the +real Laplace ray), so the Borel sum stays single-valued — no Stokes "
@@ -189,7 +203,7 @@ def main() -> int:
         "the substrate meridian (merged #3691 tall-ladder), the meridian-corrected "
         "version of #3692's u=0 resummation. (A) Deformed rungs are complex, so the "
         "even rungs now feed Im 𝔙_b: meridian-corrected Im 𝔙_b (truncation "
-        f"{mp.nstr(imV_trunc, 8)}, resummed {mp.nstr(imV, 8)}) vs #3692's odd-only u=0 "
+        f"{mp.nstr(imV_partial4, 8)}, resummed {mp.nstr(imV, 8)}) vs #3692's odd-only u=0 "
         "0.05481/0.05545. (B) DECISIVE: the deformed Borel singularities stay off the "
         "imaginary substrate Laplace ray (nearest s-pole "
         f"{mp.nstr(min_s_axis_gap/PI, 5)}·π off), so the Borel sum stays single-valued — "
@@ -204,9 +218,9 @@ def main() -> int:
         for n in range(4)})
     wb.add_data("t_ln_q0", mp.nstr(t, 16))
     wb.add_data("imV_meridian_corrected", {
-        "truncation_4_rungs": mp.nstr(imV_trunc, 12),
+        "truncation_4_rungs": mp.nstr(imV_partial4, 12),
         "odd_only_part": mp.nstr(odd_only, 12),
-        "even_rung_im_contribution": mp.nstr(imV_trunc - odd_only, 12),
+        "even_rung_im_contribution": mp.nstr(imV_partial4 - odd_only, 12),
         "resummed_pade22": mp.nstr(imV, 12),
         "u0_reference_truncation": "0.05481", "u0_reference_resummed": "0.05545"})
     wb.add_data("borel_singularities_deformed", sing)

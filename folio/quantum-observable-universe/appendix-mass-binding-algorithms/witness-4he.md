@@ -1,9 +1,15 @@
-The **:defterm[Pauli witness]{#witness-4he}** records the antisymmetric channel dominance of a :refterm[nucleus]{#stable-nucleus}'s :refterm[Hecke normal form]{#hecke-normal-form}. For ${}^4\mathrm{He}$ ($Z=2$, $N=2$, $A=4$), it is the exact Gröbner normal form in $H_4(q)$ after quotient ideals $I_8 + I_9$.
+The **:defterm[Pauli witness]{#witness-4he}** of a :refterm[nucleus]{#stable-nucleus} is the pair of values that the two one-dimensional characters of $H_A(q)$ take on its nucleus element, the symmetric character $\chi_{(A)}$ ($\sigma_i \mapsto q$) and the alternating character $\chi_{(1^A)}$ ($\sigma_i \mapsto -q^{-1}$), together with their ratio $F_{\mathrm{Pauli}} = \chi_{(1^A)}/\chi_{(A)}$. The nucleus element is the product of one crossing factor per pair of strands: $\sigma$ for a proton pair, $\sigma^{-1} = \sigma - (q - q^{-1})$ for a neutron pair, and $\tfrac12(\sigma + \sigma^{-1})$ for a mixed pair.
+
+Both characters are ring maps, so they factor over the crossings. A proton pair contributes the ratio $-q^{-2}$, a neutron pair $-q^{2}$, and a mixed pair $-1$. For $Z$ protons and $N$ neutrons this gives
 
 $$
-  F_{\mathrm{Pauli}}^{(4)} \approx 0.812
+  F_{\mathrm{Pauli}} \;=\; (-1)^{\binom{A}{2}}\, q^{\,2\left(\binom{N}{2} - \binom{Z}{2}\right)} .
 $$
 
-The polynomial $\mathrm{net}(t)$ has $12$ terms in $\mathbb{Z}[t, t^{-1}]$, matching the $q$-multinomial coefficient $[2]_t^2 \cdot [3]_t = 12$. Both $Z=2$ and $N=2$ are magic, so ${}^4\mathrm{He}$ is doubly magic.
+The ratio depends only on the numbers of like pairs, in line with the writhe form of the Pauli factor. For ${}^4\mathrm{He}$ ($Z = N = 2$) the two characters agree on the nucleus element and
 
-The high Pauli factor reflects the strong antisymmetric channel dominance of the $\alpha$-particle. In the Hecke normal form, the alternating trace $\mathrm{tr}_{\mathrm{alt}}$ captures the full multi-generator correlation that the $2 \times 2$ :refterm[transfer matrix]{#transfer-matrix-operator} cannot resolve.
+$$
+  F_{\mathrm{Pauli}}^{(4)} \;=\; 1 .
+$$
+
+Under convention D the Markov weight of the alternating block vanishes for $A \ge 3$, so $\chi_{(1^A)}$ carries no weight in $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$; the Pauli witness records the alternating channel through its character alone.

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cb27abe4d709",
+          "ts": "9968afbd02fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-nuclear-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T10:27:24.748Z",
+        "reviewed_sha": "45a82a784cac39cc0209278105ef28d575505a5c",
+        "severity": "minor",
+        "evidence": "Independent review (not an author) at 45a82a784. (1) Reciprocal lattice = inRecip_iff: InRecip (2 | hx+ky+lz on every FCC site) iff 2|h-k and 2|k-l. (2) Laue sum = laueAmp over cells x basis sites, with exists_site and site_injOn giving the bijection to FCC points of [0,2N)^3; laueAmp_eq_zero_of_not_dvd (0 unless N divides every component), laueAmp_mul (N^3 F), structureFactor_eq and laueAmp_fcc (4N^3 or 0 by parity); omega primitive 2N-th root in a domain, as stated. (3) Bragg = bragg_law with exactly the block's hypotheses (equal squared lengths K, k.k' = K(1-2s^2), k'-k = nG, lam^2 K = 1, d^2|G|^2 = 1) and conclusion n^2 lam^2 = 4 d^2 s^2. (4) cubic_spacing (A g = 1 gives d^2(h^2+k^2+l^2) = A^2), fcc_sumSq_mod, fcc_sumSq_ge_three, inRecip_one_one_one. Bundled in fcc_bragg_reflection. Proof narrative hand-checked step by step (geometric sum in a domain, omega^N = -1, parity count, odd squares 1 mod 8) and explains why each step holds. QOU.Core.FccBragg builds with lean-direct-cone (ok=1), no sorry, axiom or native_decide.",
+        "notes": "Minor, non-blocking: (a) the list 3, 4, 8, 11, 12, 16, ... is illustrative; fcc_sumSq_mod is a necessary condition only (28 is a multiple of 4 but not of the form 4(a^2+b^2+c^2)), and the Lean docstring's longer list ending in '24, ...' could be read as 'every multiple of 4'. (b) laueAmp is defined as the sum over (cell, basis) pairs; the reindexing to a sum over FCC points is given by exists_site + site_injOn but not stated as one sum identity. (c) The trigonometry enters only as the hypothesis k.k' = K(1-2s^2), as the block says."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T10:27:24.748Z"
+}

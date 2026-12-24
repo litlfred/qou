@@ -48,7 +48,8 @@ set_compute_dps()
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 q = Q_MP
-me = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me = +_CODATA_M_E
 v = mp.sqrt(q)
 two_v = v + 1 / v
 three_v = v**2 + 1 + 1 / v**2

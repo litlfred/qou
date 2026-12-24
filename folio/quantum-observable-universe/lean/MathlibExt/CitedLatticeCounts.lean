@@ -70,12 +70,15 @@ theorem fcc_shell (n : ℤ) : fcc3G n - fcc3G (n - 1) = 3 * (10 * n ^ 2 + 2) :=
   fcc_shell_ring n
 
 /-- **FCC reciprocity `G(−n) = −G(n−1)`** (Conway–Sloane Thm. 2.4 for `d = 3`, with `i(n) = G(n−1)`
-because the FCC lattice is well-coordinated, Thm. 2.6). Cited result: conway-sloane1997#theorem:2.4 -/
+because the FCC lattice is well-coordinated, Thm. 2.6).
+Cited result: conway-sloane1997#theorem:2.4 (part; missing:
+lattices other than the FCC lattice) -/
 theorem fcc_reciprocity (n : ℤ) : fcc3G (-n) = -fcc3G (n - 1) :=
   fcc_reciprocity_ring n
 
 /-- **Conway–Sloane (3.7)/(3.8) for `A₃`:** `S(n) = Σₖ C(3,k)² C(n−k+2, 2) = 10n² + 2` for `n ≥ 1`.
-Cited result: conway-sloane1997#equation:3.7; arxiv-0809.5123v1#theorem:13 -/
+Cited result: conway-sloane1997#equation:3.7 (part; missing:
+dimensions other than 3); arxiv-0809.5123v1#theorem:13 -/
 theorem a3_coordinator (n : ℕ) (hn : 1 ≤ n) :
     ∑ k ∈ range 4, (Nat.choose 3 k) ^ 2 * Nat.choose (n + 2 - k) 2 = 10 * n ^ 2 + 2 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
@@ -378,7 +381,9 @@ theorem cub_count_all_unconditional (R : ℕ) :
 
 /-- **Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic
 `(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`.
-Cited result: beck-robins2015#theorem:3.8 (instantiated); conway-sloane1997#display:p2374-fcc -/
+Cited result: beck-robins2015#theorem:3.8 (part; missing:
+integral polytopes other than the cuboctahedron)
+(instantiated); conway-sloane1997#display:p2374-fcc -/
 theorem cuboctahedronEhrhart_holds : CuboctahedronEhrhart := by
   refine ⟨Polynomial.C (1 / 3 : ℚ) *
     ((2 * Polynomial.X + 1) * (5 * Polynomial.X ^ 2 + 5 * Polynomial.X + 3)), ?_, fun R => ?_⟩

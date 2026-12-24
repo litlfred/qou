@@ -1,0 +1,21 @@
+import QOU.Transcendental.MathlibExt.QGammaClassicalLimit.Defs
+
+/-!
+# `QGammaClassicalLimit`, step 1 of 18: `norm_lt`
+
+One archimedean step per module; the overview is in `QGammaClassicalLimit.lean`.
+
+Archimedean step: T1 norm_lt
+-/
+
+set_option autoImplicit false
+
+namespace MathlibExt.QGammaClassicalLimit
+
+open Filter Topology Finset MathlibExt.QEulerSeries QOU.Core.QGammaTower
+
+variable {q : ℝ}
+
+theorem norm_lt (h0 : 0 < q) (h1 : q < 1) : ‖q‖ < 1 := by rwa [Real.norm_of_nonneg h0.le]
+
+end MathlibExt.QGammaClassicalLimit

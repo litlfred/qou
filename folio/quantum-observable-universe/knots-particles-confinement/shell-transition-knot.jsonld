@@ -23,10 +23,9 @@
     "spin-orbit",
     "borromean",
     "shell-transition",
-    "crossing-number"
+    "strand-count"
   ],
   "leanRef": "qou:QOU.Core.ShellTransitionKnot",
   "text": "shell-transition-knot.md",
-  "leanSource": "shell-transition-knot.lean",
   "provenance": "authored"
 }

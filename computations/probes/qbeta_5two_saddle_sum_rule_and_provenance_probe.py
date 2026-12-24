@@ -254,7 +254,27 @@ def main() -> int:
          best_trunc > mp.mpf("1e-6"),
          f"   best over N=3..59 is {mp.nstr(best_trunc, 4)}")
 
-    y_imp = mp.findroot(lambda y: mp.re(saddle_V(y, 1)) + shift - LEGACY_V3, y3)
+    # Bracketed root in the rational interval [431/1000, 450/1000] (> saddle y3 = 0.43016...)
+    # with proved sign change (sdx8)
+    _fn_r2 = lambda y: mp.re(saddle_V(y, 1)) + shift - LEGACY_V3
+    _x0, _x1 = mp.mpf(431) / 1000, mp.mpf(450) / 1000
+    _f0, _f1 = _fn_r2(_x0), _fn_r2(_x1)
+    assert (_f0 < 0 < _f1) or (_f1 < 0 < _f0), "no proved sign change on [431/1000, 450/1000]"
+    _up = _f0 < 0
+    _tol_r2 = mp.mpf(10) ** -(mp.mp.dps - 2)
+    while _x1 - _x0 > _tol_r2:
+        _m = (_x0 + _x1) / 2
+        if _m == _x0 or _m == _x1:
+            break
+        _fm = _fn_r2(_m)
+        if _fm == 0:
+            _x0 = _x1 = _m
+            break
+        if (_fm > 0) == _up:
+            _x1 = _m
+        else:
+            _x0 = _m
+    y_imp = (_x0 + _x1) / 2
     cubic_res = abs(y_imp ** 3 - 2 * y_imp ** 2 + 3 * y_imp - 1)
     gate("R2", "the root implying legacy sigma3 is NOT a cubic root",
          cubic_res > mp.mpf("1e-6"),

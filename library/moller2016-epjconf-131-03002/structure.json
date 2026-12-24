@@ -1,0 +1,349 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "moller2016-epjconf-131-03002",
+ "source": {
+  "file": "moller2016-epjconf-131-03002.pdf",
+  "sha256": "6d861bdb855136cbdc812e93ecbf922d4aa318032cc9a4701f5fe1f694a45f61",
+  "bytes": 357889,
+  "pages": 8,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-11T20:25:42Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": null,
+  "doi": null,
+  "title": "The limits of the nuclear chart set by fission and alpha decay",
+  "authors_raw": "The limits of the nuclear chart set by fission and",
+  "title_lines": [
+   "Nobel Symposium NS160 \u2013 Chemistry and Physics of Heavy and Superheavy Elements"
+  ],
+  "abstract": "I will review how our picture of heavy-element nuclear structure has evolved through remarkably simple ideas and related models. It is well known that the Bethe-Weizs\u00e4cker semi-empirical mass model had an important role in unraveling radioactive decay and element transmutation in the heavy-element region in the 1930s. A remarkable aspect is that this model could immediately after the discovery of \ufb01ssion be generalized to explain this phenomenon through the consideration of deformation of a charged liquid drop. Bethe and Bacher already raised the possibility that shell structure (by them calculated in terms of a single-particle oscillator potential) could give rise to noticeable deviations between results of the macroscopic mass model and experiment but limited data prevented \ufb01rm conclusions. In the 1950s the single-particle models took a realistic form and also included deformation. The possibility of the existence of a relatively stable \u201cisland\u201d of superheavy elements was raised already then. But it was not until the work by Strutinsky in the mid 1960s that a quantitative model for the nuclear potential-energy emerged in the form of the macroscopic- microscopic model. Although new elements have been discovered at an almost steady pace since 1940, theory indicates that we are close to the end of this era: repulsive Coulomb effects will set the limit of observable elements to near Z = 120.",
+  "docinfo": {
+   "Title": "The limits of the nuclear chart set by fission and alpha decay",
+   "Author": "M\u00f6ller Peter",
+   "Producer": "dvips + Distiller",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20161129085030+05'30'"
+  },
+  "title_raw": "Nobel Symposium NS160 \u2013 Chemistry and Physics of Heavy and Superheavy Elements",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "The limits of the nuclear chart set by fission and alpha decay",
+   "heading": "The limits of the nuclear chart set by \ufb01ssion and alpha decay",
+   "outline": "1 Introduction",
+   "text": "Nobel Symposium NS160 \u2013 Chemistry and Physics of Heavy and Superheavy Elements",
+   "corroborated_by": [
+    "heading",
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "The liquid-drop model and limits to nuclear stability",
+   "page": 2,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Macroscopic-microscopic model and single-particle shell effects and their benchmarks",
+   "page": 3,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "Superheavy nuclei",
+   "page": 6,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 8,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "table",
+   "number": "1",
+   "title": "Calculated values of the \ufb01ssility parameter x for some sample nuclei. Z",
+   "page": 3,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Top panel: difference between experimental masses and masses calculated in a modern macroscopic liquid-drop model. These are also called \u201cexperimental\u201d shell corrections, but do depend somewhat on the theoretical macroscopic model used. Middle panel: microscopic corrections calculated by use of Stru",
+   "page": 4,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "4"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Calculated single-particle levels versus nuclear shape [7]. The higher multipole \u03f54 values are",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Comparison between masses calculated in the FRDM (1992) to measured masses that were not known when the mass table was \ufb01nalized, see text for further discussion",
+   "page": 6,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "6"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Measured \u0002-decay Q values compared to calculated ground-state to ground-state Q values. For Z = 113 different colors indicate different decay chains. The measured values may not correspond to ground-state to ground-state transitions as evidenced by the differences between Z = 113 chains",
+   "page": 7,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Calculated \ufb01ssion-barrier heights in the heavy region. See text and Ref. [35] for extensive discussions of barriers and the r-process",
+   "page": 7,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "7"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "pdf-labels"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1665,
+   "n_words": 261,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1248,
+   "n_words": 181,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-2-the-liquid-drop-model-and-limits-to-nuclear-st",
+   "number": "2",
+   "title": "The liquid-drop model and limits to nuclear stability",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 4259,
+   "n_words": 756,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-002-3-macroscopic-microscopic-model-and-single-parti",
+   "number": "3",
+   "title": "Macroscopic-microscopic model and single-particle shell effects and their benchmarks",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 6,
+   "n_chars": 9392,
+   "n_words": 1544,
+   "label_start": "3",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-003-4-superheavy-nuclei",
+   "number": "4",
+   "title": "Superheavy nuclei",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 3259,
+   "n_words": 576,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-004-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 2468,
+   "n_words": 433,
+   "label_start": "8",
+   "label_end": "8"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 5,
+  "toc_inferred_entries": 0,
+  "figure_entries": 6,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 6,
+  "chars_total": 22291,
+  "furniture_lines_stripped": 24
+ }
+}

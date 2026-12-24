@@ -113,7 +113,7 @@ def main() -> int:
              and abs(Sm - mp.mpf("0.00968298")) < mp.mpf("1e-6"))
     sign_flip = Sm > 0 > Sp
 
-    qstar = mp.findroot(S, (qp + qm) / 2)
+    qstar = mp.findroot(S, (qp + qm) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     d_mu, d_pr = qm - qstar, qp - qstar
     print(f"    q* = {mp.nstr(qstar, 25)}   d_mu = {mp.nstr(d_mu, 6)}, d_pr = {mp.nstr(d_pr, 6)}")
 

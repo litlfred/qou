@@ -184,8 +184,12 @@ def Phi_q_mpfr(z, max_k=2000):
     Adaptive truncation: stops when the next factor is within precision
     floor of 1.
     """
-    if abs(z) >= Q0:
-        return mp.inf
+    # Defined for every z off the poles z = q^k (k >= 1): the factors tend to 1
+    # because q > 1, so the product converges everywhere else. The former
+    # |z| >= q cutoff returned inf on a region where the product is finite
+    # (owner card 2026-12-23 07:12:00Z, "Extend to all z off the poles";
+    # work item qou-mece). Between q^k and q^(k+1) exactly k factors are
+    # negative, so the sign is (-1)^k.
     product = mp.mpf(1)
     qi_pow = QI0
     eps = mp.mpf(10) ** (-(mp.mp.dps + 5))

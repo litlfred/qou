@@ -8,7 +8,7 @@ export default remark({
     "def:qns-unit-layers",
     "conj:ns-obstruction-tower",
     "conj:ns-obstruction-computation",
-    "prop:q-bkm-criterion",
+    "conj:q-bkm",
     "rem:berry-vortex-moduli",
     "rem:vortex-reconnection",
     "rem:acoustic-horizon-conditions",

@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T17:02:00.300629+00:00",
-  "commitSha": "e7c8948c79b6ad63d48a8ad84a3d8b6fa11b9dc6",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:46:13.115020+00:00",
+  "commitSha": "7c64a8f696cfe2d92b7b19c53b81fbda13ea7491",
   "assertions": [
     {
       "name": "sympy_legendre_two_channel_and_all_pairs_identities_exact",
@@ -83,26 +83,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 451,
+  "durationMs": 3857,
   "computation": "np-splitting-qbeta-legendre-coulomb",
   "scriptFile": "np_splitting_qbeta_legendre_coulomb_probe.py",
-  "scriptHash": "f6989c4ee7ed",
-  "scriptCommitSha": "e7c8948c79b6ad63d48a8ad84a3d8b6fa11b9dc6",
+  "scriptHash": "921c09dafe72",
+  "scriptCommitSha": "7c64a8f696cfe2d92b7b19c53b81fbda13ea7491",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ekbatani-natura-vegh2021",
+  "library": {
+    "docId": "arxiv-2108.03616v2",
+    "dir": "library/arxiv-2108.03616v2",
+    "pdf": "library/arxiv-2108.03616v2/2108.03616v2.pdf",
+    "stage": "candidates",
+    "pages": 44,
+    "sections": 29,
+    "arxiv": "2108.03616v2"
+  },
+  "type": "article",
+  "title": "Circuit imbalance measures and linear programming",
+  "author": [
+    {
+      "family": "Ekbatani",
+      "given": "Farbod"
+    },
+    {
+      "family": "Natura",
+      "given": "Bento"
+    },
+    {
+      "family": "Végh",
+      "given": "László A."
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "number": "arXiv:2108.03616",
+  "URL": "https://arxiv.org/abs/2108.03616",
+  "note": "PDF library/arxiv-2108.03616v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

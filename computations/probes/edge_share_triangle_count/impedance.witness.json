@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/edge_share_triangle_count/impedance_probe.py",
+ "scriptFile": "computations/probes/edge_share_triangle_count/impedance_probe.py",
  "audit_only": true,
  "free_parameters": 0,
  "coulomb": "coulomb_energy.coulomb_energy_mev (corpus, labelled)",

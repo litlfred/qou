@@ -95,14 +95,15 @@ for _p in (_ROOT / "computations", _ROOT / "computations" / "substrate"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+from _precision import set_compute_dps                 # noqa: E402
 from mpmath import mp, mpf, nstr                       # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP                 # noqa: E402
 import pyhecke_native as ph                            # noqa: E402
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric as Y   # noqa: E402
 from witness_base import WitnessBuilder                # noqa: E402
 
+set_compute_dps()
 DPS = 50
-mp.dps = DPS
 P3 = [(3,), (2, 1), (1, 1, 1)]
 import named_braid_words as NBW  # noqa: E402
 WORD = NBW.legacy_proton_word("sign_gen")          # legacy all-positive sigma_1^7 sigma_2^4, censused only; canonical is canonical_word_for(1,0)
@@ -119,12 +120,18 @@ CLAIMS = {
 
 def trM(q):
     """Canonical Jones-Markov trace: sum_lambda y_lambda * chi^lambda(word)."""
-    return sum(Y(list(l), q)
-               * mp.mpmathify(ph.chi_lambda_braid_mpfr(list(l), WORD, str(q), DPS))
-               for l in P3)
+    with mp.workdps(max(DPS, mp.dps)):
+        return sum(Y(list(l), q)
+                   * mp.mpmathify(ph.chi_lambda_braid_mpfr(list(l), WORD, str(q), DPS))
+                   for l in P3)
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP
     w = WitnessBuilder("trm-proton-five-values-census", engine="python")
 

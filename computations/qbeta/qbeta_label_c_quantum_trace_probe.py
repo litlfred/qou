@@ -74,7 +74,11 @@ def exact() -> tuple[dict[str, sp.Expr], list[tuple[str, bool]]]:
 
 
 def main() -> int:
-    mp.mp.dps = 50
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     QC = mp.mpf(Q_BETA_CODATA_STR)
     vals, checks = exact()
     ok = True

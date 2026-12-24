@@ -25,8 +25,8 @@ transcribing is what lets this script also serve as a drift check on that one.
 What is checked
 ---------------
 1. **Tables parsed, not transcribed.** ``mulσ₀/₁/₂`` and ``TRM4`` are read out
-   of ``QOU/Machinery/HeckeH4StabilizationRung.lean``; the 24 basis words are
-   read out of ``wordAction`` in ``QOU/Machinery/HeckeH4AlgebraLaws.lean``.
+   of ``HeckeTemperleyLieb/HeckeH4StabilizationRung.lean``; the 24 basis words are
+   read out of ``wordAction`` in ``HeckeTemperleyLieb/HeckeH4AlgebraLaws.lean``.
 
 2. **The Hecke presentation**, re-derived from the parsed actions alone: both
    quadratics ``σᵢ² = h·σᵢ + 1``, both braid relations, and far commutation.
@@ -112,10 +112,10 @@ import sympy as sp
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
-LEAN = REPO / "folio/quantum-observable-universe/lean/QOU/Machinery"
-RUNG = LEAN / "HeckeH4StabilizationRung.lean"
-LAWS = LEAN / "HeckeH4AlgebraLaws.lean"
-GENACT = LEAN / "H4GeneratorAction.lean"
+LEAN = REPO / "folio/quantum-observable-universe/lean"
+RUNG = LEAN / "HeckeTemperleyLieb/HeckeH4StabilizationRung.lean"
+LAWS = LEAN / "HeckeTemperleyLieb/HeckeH4AlgebraLaws.lean"
+GENACT = LEAN / "QOU/BraidsAndKnots/H4GeneratorAction.lean"
 
 N = 24
 z, h = sp.symbols("z h")
@@ -405,9 +405,9 @@ def main() -> int:
         "computation": {
             "script": "computations/h4_cyclicity_generator_route_check.py",
             "sources_read": [
-                "folio/quantum-observable-universe/lean/QOU/Machinery/HeckeH4StabilizationRung.lean",
-                "folio/quantum-observable-universe/lean/QOU/Machinery/HeckeH4AlgebraLaws.lean",
-                "folio/quantum-observable-universe/lean/QOU/Machinery/H4GeneratorAction.lean",
+                "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeH4StabilizationRung.lean",
+                "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeH4AlgebraLaws.lean",
+                "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/H4GeneratorAction.lean",
             ],
             "arithmetic": "exact (sympy over Q[z,h]); no floats, no substrate anchor",
         },

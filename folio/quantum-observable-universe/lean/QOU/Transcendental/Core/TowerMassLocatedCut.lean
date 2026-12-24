@@ -1,5 +1,8 @@
-import QOU.Transcendental.Core.GeometricSeriesLocatedCut
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
 import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.SlotFMono
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassDBounds
+import QOU.Transcendental.MassTheory.MTower.ColourFidelityReal.TowerMassSBounds
 
 /-!
 # The colour-fidelity tower masses as located cuts

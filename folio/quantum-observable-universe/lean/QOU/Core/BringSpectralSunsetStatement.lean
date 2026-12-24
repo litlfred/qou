@@ -3,11 +3,12 @@ import QOU.Core.BringSpectralSunset
 /-!
 # The typed spectral sunset: the statement, with its hypothesis named
 
-`prop:bring-spectral-sunset-selection` states the selection rule `(S)` as its hypothesis: in a
+The selection rule `(S)` of `prop:bring-spectral-sunset-selection` is a hypothesis here: in a
 type-adapted eigenbasis, `C_{abc} = 0` unless `N(ρ_a, ρ_b, ρ_c) ≠ 0` and an even number of the
 three modes are reflection-odd. In Lean `(S)` is the field `TypedCut.selection`; it is derived
 from isometry invariance of the integral and Schur's lemma in `QOU/Core/BringSunsetSchur.lean`
-(`bring_selection`), which is the block's `lean.ref`. Under `(S)`, the sunset on every
+(`bring_selection`), and for the integral itself in
+`QOU/Transcendental/BringsSurface/BringSunsetIntegral.lean`, which holds the block's `lean.ref`. Under `(S)`, the sunset on every
 finite cut is the sum over allowed typed triples, the forbidden part and every forbidden
 partial sunset vanish, and the counts are those of `BringTripleSelection.lean`. Weights and triple products live in any commutative ring.
 -/

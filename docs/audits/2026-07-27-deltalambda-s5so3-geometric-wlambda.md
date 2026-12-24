@@ -1,5 +1,7 @@
 # Δ_λ A=3 magnitude — the GENUINE geometric W_λ (`d_q²/D²`) re-weight: corrects the sibling normalizer, still WALL(scope-a)
 
+> **Re-run 2026-12-19 (owner card).** Computed with convention-C Markov weights and the old `grouped` intra-nucleon word. With convention D and the canonical `borromean` word, the geometric cluster gives `c₃ = 1.353` MeV (`2.87× μ₃`) and the sibling `d_q²/[n]_q!` weight gives `c₃ = 1.503` MeV (`3.19× μ₃`), not `+14.07` and `+15.63` MeV. The declined fit is now 82 % short, not 5 %. This re-run does not separate the two causes. Bean `qou-cds5` records that under D the `r_both = 1.504 vs 1.585` proximity was a normalisation artifact.
+
 **Date:** 2026-07-27
 **Branch:** `claude/deltalambda-s5so3-geometric-wlambda-2026-07-27` · **PR #4392**
 **Axis:** Δ_λ A=3 magnitude source (Route 1, geometric) / s5-so3 keystone `W_λ` · Subgoal-2

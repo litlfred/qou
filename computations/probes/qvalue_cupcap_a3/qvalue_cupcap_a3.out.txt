@@ -1,0 +1,10 @@
+E_C(3He) site_sum: 0.59448342774 MeV
+E_C(3He) production_q0sq: 0.769583493392 MeV
+m_n - m_p - m_e (canonical_mass, scored D1, Conditional): 0.76509048514925 MeV
+over  primary  B_s(3H) 8.890903391 B_s(3He) 8.915496546 dB 0.0245932 Q_strong 0.78968364 Q[site] 0.1952 Q[prod] 0.0201001 MeV
+over  uniform  B_s(3H) 8.890305418 B_s(3He) 8.912308364 dB 0.0220029 Q_strong 0.78709343 Q[site] 0.19261 Q[prod] 0.0175099 MeV
+over  per-order dB range [-0.0354223, 0.0778842] MeV, spread 0.113306 MeV
+under primary  B_s(3H) 8.940252535 B_s(3He) 8.955498243 dB 0.0152457 Q_strong 0.78033619 Q[site] 0.185853 Q[prod] 0.0107527 MeV
+under uniform  B_s(3H) 8.938213594 B_s(3He) 8.95214871 dB 0.0139351 Q_strong 0.7790256 Q[site] 0.184542 Q[prod] 0.00944211 MeV
+under per-order dB range [-0.0248149, 0.0721846] MeV, spread 0.0969994 MeV
+Q measured (AME2020): 0.018591 MeV, comparison only

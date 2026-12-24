@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/twist_filling_horn/twist_filling_horn.py",
+ "scriptFile": "computations/probes/twist_filling_horn/twist_filling_horn.py",
  "inputs": "exact: filling polynomial, Bloch–Wigner, Q=((2c-3)^2+1)/4; no measured values",
  "pi4_over_12": "8.11742425283354",
  "proved": "Lean TwistFillingNZ.nzDeficit_twist: |4G - V - pi^2/Q| <= 2500/Q^2 for Q >= 200",
@@ -452,5 +452,9 @@
   }
  ],
  "q0Anchor": "independent",
- "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"
+ "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor",
+ "engine": "python",
+ "computedAt": "2026-12-22T16:41:44.639448+00:00",
+ "scriptHash": "f49085ee7f65",
+ "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf"
 }

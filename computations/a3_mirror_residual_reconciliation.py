@@ -53,8 +53,9 @@ M_E = mp.mpf(str(M_E_MEV))
 B_T = mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION))    # ³H (p-n-n)
 B_HE3 = mp.mpf(str(AME_B_HE3_MEV_VALIDATION))      # ³He (p-p-n)
 
-VOL_8_11 = mp.mpf("8.286316817806593")   # ³H link
-VOL_L6A4 = mp.mpf("7.327724753417752")   # ³He link
+from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402  (bean qou-q5pf)
+VOL_8_11 = +VOL_8_11_MPF   # ³H link
+VOL_L6A4 = +VOL_BORROMEAN_MPF   # ³He link
 
 
 def main() -> int:
@@ -113,23 +114,23 @@ def main() -> int:
         "same mirror-split object. Residual = the OPEN two-like-charge EM-linking "
         "invariant (owner-gated; 3.2× remaining of the split). No fit — fitting a "
         "pp-Coulomb constant is a CAL-4 violation.")
-    wb.add_data("bond_count", {"3H_err_pct": float((B_T_bc-B_T)/B_T*100),
-                               "3He_err_pct": float((B_HE3_bc-B_HE3)/B_HE3*100)})
-    wb.add_data("coulomb", {"split_AME_MeV": float(split_AME),
-                            "derived_MeV": float(E_coul_derived),
-                            "derived_fraction": float(E_coul_derived/split_AME)})
+    wb.add_data("bond_count", {"3H_err_pct": mp.nstr((B_T_bc - B_T) / B_T * 100, 30),
+                               "3He_err_pct": mp.nstr((B_HE3_bc - B_HE3) / B_HE3 * 100, 30)})
+    wb.add_data("coulomb", {"split_AME_MeV": mp.nstr(split_AME, 30),
+                            "derived_MeV": mp.nstr(E_coul_derived, 30),
+                            "derived_fraction": mp.nstr(E_coul_derived / split_AME, 30)})
     # Real numeric invariants (regression guards) — the mirror residual and the
     # derived-Coulomb fraction are the two quantities the gate verdict rests on.
     wb.add_assertion(
         name="he3_bondcount_residual_pct",
         computed=(B_HE3_bc - B_HE3) / B_HE3 * 100,
-        expected=-2.9686547, tolerance=1e-3, unit="percent",
+        expected="-2.9686547", tolerance="1e-3", unit="percent",
         source=("³He linear-chain bond-count binding residual m_e·2·Vol(L6a4) vs AME; "
                 "the −2.97% is the whole A=3 mirror residual (current best, no fit)."))
     wb.add_assertion(
         name="derived_coulomb_fraction",
         computed=E_coul_derived / split_AME,
-        expected=0.31118811, tolerance=1e-5,
+        expected="0.31118811", tolerance="1e-5",
         source=("tanh(ln q₀)·B_pp / (B_³H − B_³He): the DERIVED pp-Coulomb covers 31.1% "
                 "of the mirror split; the remaining 3.2× is the OPEN two-like-charge "
                 "EM-linking invariant (owner-gated; fit-closing is a CAL-4 violation)."))

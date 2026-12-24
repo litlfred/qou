@@ -45,7 +45,6 @@ clarabel/cvxpy dual) is the final wiring step, tracked as a follow-up.
 
 namespace QOU.BraidKnot
 
-open Matrix
 open QOU.MathlibExt.SDP
 open QOU.MathlibExt.SDPRealUniqueness
 
