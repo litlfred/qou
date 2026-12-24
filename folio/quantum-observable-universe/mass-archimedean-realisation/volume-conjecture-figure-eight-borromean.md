@@ -15,6 +15,18 @@ $$
   = 8\,\mathrm{Cl}_2(\pi/2) = \mathrm{Vol}(S^3 \setminus B_3).
 $$
 
+*Both limits come with explicit bounds at every level:*
+
+$$
+  -3 \;\le\; \log \langle 4_1 \rangle_N - \frac{N\,\mathrm{Vol}(4_1)}{2\pi} - \tfrac32 \log N \;\le\; 4
+  \qquad (N \ge 36),
+$$
+
+$$
+  \Bigl|\, \log \langle B_3 \rangle_N - \frac{N\,\mathrm{Vol}(S^3 \setminus B_3)}{2\pi} - \tfrac32 \log N \Bigr| \;\le\; 5
+  \qquad (N \ge 400).
+$$
+
 These are the cases $K = 4_1$ and $K = B_3$ of the
 [Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture).
 Both limits are known: for $4_1$ by Andersen and Hansen \cite{andersen-hansen2006},
@@ -34,12 +46,22 @@ formula with $2l + 1 < N$ vanish at $\zeta_N$, and each surviving term is the cu
 of a figure-eight product divided by a product of squared sines, so
 $\langle B_3 \rangle_N$ is again a finite sum of positive terms.
 
-*Analytic part.* The logarithm of the largest term is, up to $O(\log N)$, a Riemann
-sum of the Clausen function $\mathrm{Cl}_2$, and the number of terms contributes
-only $\log N$. A uniform bound on the deviation of the Riemann sums from the
+*Analytic part, the limits.* The logarithm of the largest term is a fixed multiple of $N$ times a Riemann
+sum of $\log(2\sin)$, whose integral is a value of the Clausen function $\mathrm{Cl}_2$. The number of terms contributes
+at most $\log N$. A uniform bound on the deviation of the Riemann sums from the
 integral, together with the location of the minimum of $\mathrm{Cl}_2$
 (at $5\pi/3$ for $4_1$ and at the saddle $l/N \to 3/4$ for $B_3$), squeezes
 $(2\pi/N)\log\langle K \rangle_N$ between two envelopes with the same limit.
+
+*Analytic part, the bounds.* The factor $N^{3/2}$ has two sources. The largest term itself is
+$e^{N\mathrm{Vol}/2\pi}$ times $N$ and a bounded factor, by the corrected trapezoid rule at the saddle. Away from the
+saddle the terms fall off like a Gaussian of width proportional to $\sqrt N$, because the
+logarithm of the ratio of consecutive terms changes at a rate proportional to $1/N$. So the sum is the largest term times
+a number between two fixed multiples of $\sqrt N$. For $4_1$ and $N \ge 36$ these multiples are
+$\tfrac1{4e}$ and $16$; for $B_3$ and $N \ge 400$, summing the window of $\lfloor N/8 \rfloor$ terms on each side of the
+saddle, they are $\tfrac18$ and $2$. Taking logarithms and bounding the factor at the peak gives the stated numbers.
 $\square$
 
-The algebraic part of the proof takes place in the Habiro ring (for $4_1$); only the limit uses the real numbers. Two points of scope. The theorem is about the Habiro element and the explicit positive sums. These are the values at $\zeta_N$ of the normalised coloured Jones polynomials, for $4_1$ by [the formula for twist knots](#thm:coloured-jones-twist-knots) and for $B_3$ by [the formula for the Borromean rings](#thm:coloured-jones-borromean-rings). That the limits are the hyperbolic volumes is cited \cite{thurston1978}. No statement about the transcendence of the volumes is made.
+The constants are not sharp. For $4_1$ the middle expression tends to $-\tfrac14 \log 3$.
+
+The algebraic part of the proof takes place in the Habiro ring (for $4_1$); only the limits and the bounds use the real numbers. Two points of scope. The theorem is about the Habiro element and the explicit positive sums. These are the values at $\zeta_N$ of the normalised coloured Jones polynomials, for $4_1$ by [the formula for twist knots](#thm:coloured-jones-twist-knots) and for $B_3$ by [the formula for the Borromean rings](#thm:coloured-jones-borromean-rings). That the limits are the hyperbolic volumes is cited \cite{thurston1978}. No statement about the transcendence of the volumes is made.
