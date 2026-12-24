@@ -29,7 +29,7 @@ $\sigma_1^{-3}$ are all-negative as well, so the same two steps give each of the
 energy $-3\,q^{-1} < 0$: counting their crossings too would not change the sign.
 
 *The constituents are prime*, as [hadron](#def:hadron) requires. The trefoil $T(2, 3)$ has
-[genus one](#prop:torus-link-t2n-genus), and its mirror image $3_1^{*}$ has the same genus,
+[genus one](#prop:positive-braid-genus), and its mirror image $3_1^{*}$ has the same genus,
 since a reflection carries surfaces to surfaces. So it is enough that every knot $K$ of
 genus one is prime.
 

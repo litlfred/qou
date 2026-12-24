@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
-    "papers/quantum-observable-universe/blocks/prop-torus-link-t2n-genus"
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-hadron-exists"
