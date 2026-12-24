@@ -5006,6 +5006,7 @@ import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
+import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
 import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonRelativisticDiracQuenching
