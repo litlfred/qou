@@ -210,6 +210,7 @@ import BraidKnotOctonion.QuantumGLHighestWeight
 import BraidKnotOctonion.HeckeLittlewoodRichardson
 import BraidKnotOctonion.HeckeParabolicCharacter
 import BraidKnotOctonion.TensorTowerLimit
+import BraidKnotOctonion.TensorPowerCauchy
 import BraidKnotOctonion.HookProductRatio
 import BraidKnotOctonion.HyperellipticZ5Uniqueness
 import BraidKnotOctonion.JucysMurphyMoments
