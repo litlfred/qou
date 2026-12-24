@@ -4992,6 +4992,7 @@ import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.VevDoubletLoopClosure
 import QOU.StandardModel.VevPivotalTwist
+import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonCovariantAxial
