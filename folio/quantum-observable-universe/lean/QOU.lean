@@ -9953,6 +9953,7 @@ import BraidKnotOctonion.Topology.PL.Seifert.NestedCones
 import BraidKnotOctonion.Topology.PL.Seifert.BandCoordinates
 import BraidKnotOctonion.Topology.PL.Seifert.Bands
 import BraidKnotOctonion.Topology.PL.Seifert.BandEdges
+import BraidKnotOctonion.Topology.PL.Seifert.Caps
 import BraidKnotOctonion.Topology.PL.Seifert.ClosedBraidSurface
 import QOU.BraidsAndKnots.GenBraid.SeifertSurface
 import QOU.BraidsAndKnots.GenBraid.TorusLinkGenus
@@ -9969,11 +9970,13 @@ import BraidKnotOctonion.Topology.PL.Seifert.Complex
 import BraidKnotOctonion.Topology.PL.Seifert.Disc
 import BraidKnotOctonion.Topology.PL.Seifert.EdgeCount
 import BraidKnotOctonion.Topology.PL.Seifert.EdgeJump
+import BraidKnotOctonion.Topology.PL.Seifert.Fans
 import BraidKnotOctonion.Topology.PL.Seifert.Folded
 import BraidKnotOctonion.Topology.PL.Seifert.FoldedOrder
 import BraidKnotOctonion.Topology.PL.Seifert.FoldedSheets
 import BraidKnotOctonion.Topology.PL.Seifert.FoldedStrands
 import BraidKnotOctonion.Topology.PL.Seifert.GeneralSurface
+import BraidKnotOctonion.Topology.PL.Seifert.Lift
 import BraidKnotOctonion.Topology.PL.Seifert.Loops
 import BraidKnotOctonion.Topology.PL.Seifert.MeetsOpen
 import BraidKnotOctonion.Topology.PL.Seifert.MoveAlong
