@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/bring-canonical-ring-serre-duality-proof",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/bring-canonical-ring-serre-duality-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "421b87fc8a7a",
+          "ts": "fcd9a1e19703"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18654",
+          "version": "v1"
+        },
+        "reviewed_tree": "ee7f21db8318c1e2e57ff314612a0ba6bd521902",
+        "evidence": "IsPoint.smooth, minor_smul, ovForm_gen, existsUnique_glue, residue_dual, im₃_x, im₃_y, CechDuality.exists_equiv",
+        "notes": "The narrative follows the Lean steps: two charts, minors generate 50, transition function -u, gluing by the regular sequence x3, x4, dual bases on the overlap, and the quotient dual to the intersection."
+      }
+    ]
+  }
+}

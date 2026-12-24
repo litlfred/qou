@@ -7,21 +7,16 @@ import QOU.StandardModel.Photon
 The six words `1, s, t, st, ts, sts` span `H_3(q)`. A linear map that agrees with `Vol` vanishes on the first five, because
 their closures are unlinks. The words `sts` and `s²t` are conjugate, so they have the same closure, and the quadratic
 relation puts `s²t` into the span of `st` and `t`. So the map vanishes on `sts` too, and it is zero
-(`eq_zero_of_conj_invariant`). The figure-eight braid has nonzero volume, so there is no such map.
+(`eq_zero_of_conj_invariant`). The Borromean rings have nonzero volume, so there is no such map. The full statement, with
+the volume of closed braids and the case of two strands, is `QOU.LinkCarrier.volume_linear_iff`.
 
 **Photon.** The photon is `def:photon`, `QOU.Photon.photon`, `γ(φ) = 𝟙 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹`.
 `photon_mem_span_support` places it in the span of its four support words, and `linearVol_photon_eq_zero` shows that "the
 volume of the photon by linearity" is zero for all colour weights, so it carries no information.
 
-Not here: the figure-eight knot complement is hyperbolic [thurston1978].
-
 Base ring: every commutative ring. Nothing archimedean is used.
 
 LaTeX label: `lem:hyperbolic-volume-not-linear`
-
-## References
-
-- [thurston1978] https://library.slmath.org/books/gt3m/
 -/
 
 namespace QOU.Photon
@@ -31,7 +26,7 @@ namespace QOU.Photon
     Applied with `M = H_n(q)`, `S` the positive permutation braids and
     `vol` any linear candidate for the hyperbolic volume, this shows the
     candidate is identically zero on `H_n(q)`; it therefore cannot equal
-    `Vol` on a hyperbolic closure such as `4₁`. -/
+    `Vol` on a closure of nonzero volume, such as the Borromean rings. -/
 -- Ref: [leitner2026] lem:hyperbolic-volume-not-linear
 theorem linearVol_eq_zero_of_mem_span {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] (vol : M →ₗ[R] R) (S : Set M)
@@ -43,8 +38,8 @@ theorem linearVol_eq_zero_of_mem_span {R M : Type*} [CommRing R]
 
 /-- **No linear volume.**  If `S` spans `M`, a linear functional that
     vanishes on `S` cannot take a nonzero value anywhere.  This is the
-    contrapositive form used in the narrative: since the figure-eight
-    element has nonzero volume, `Vol` is not linear on `H_3(q)`. -/
+    contrapositive form used in the narrative: since the volume of the
+    Borromean rings is not zero, `Vol` is not linear on `H_3(q)`. -/
 theorem no_linear_vol_of_span_top {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] (vol : M →ₗ[R] R) (S : Set M)
     (hS : Submodule.span R S = ⊤) (h : ∀ s ∈ S, vol s = 0) (x : M) :

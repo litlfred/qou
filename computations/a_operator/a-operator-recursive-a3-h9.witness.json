@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:38:06.732689+00:00",
-  "commitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
+  "computedAt": "2026-12-24T14:46:59.054248+00:00",
+  "commitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
   "assertions": [
     {
       "name": "combiner_exact_vs_seminormal_1_2",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 141,
+  "durationMs": 177,
   "computation": "a-operator-recursive-a3-h9",
   "scriptFile": "a_operator_recursive_a3_crosscheck.py",
-  "scriptHash": "ed22ede1d0af",
-  "scriptCommitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
+  "scriptHash": "c6699fdf4a2d",
+  "scriptCommitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -80,8 +80,8 @@
       "N": 2,
       "max_chi_comb_vs_young": "1.1634196e-48",
       "max_chi_comb_vs_transfer": "1.321955e-49",
-      "trM_combiner": "0.029144042360972065",
-      "trM_transfer": "0.029144042360972065",
+      "trM_combiner": "0.0291440423609720654",
+      "trM_transfer": "0.0291440423609720654",
       "rel_trM": "2.3720946e-50"
     },
     "reconstruct_³He": {
@@ -90,8 +90,8 @@
       "N": 1,
       "max_chi_comb_vs_young": "1.7447345e-48",
       "max_chi_comb_vs_transfer": "1.4402192e-49",
-      "trM_combiner": "0.0585962536544363795",
-      "trM_transfer": "0.0585962536544363795",
+      "trM_combiner": "0.0585962536544363802",
+      "trM_transfer": "0.0585962536544363802",
       "rel_trM": "2.317173e-50"
     }
   }

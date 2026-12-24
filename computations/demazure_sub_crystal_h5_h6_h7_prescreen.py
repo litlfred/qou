@@ -364,7 +364,10 @@ def main() -> int:
         ),
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "combinatorial Demazure sub-crystal pre-screen on H_5, H_6, H_7; no q0 dependence",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

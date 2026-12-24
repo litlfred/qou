@@ -162,5 +162,6 @@
   "preregistration": "computations/eightfold_way/PREREGISTRATION_condensed_flavour_w.md",
   "producer": "computations/eightfold_way/condensed_flavour_w_local_modules_probe.py",
   "q0Anchor": "independent",
+  "q0AnchorReason": "exact cyclotomic arithmetic over Q(zeta_L) with L = 8(k+2); no substrate q0 evaluation",
   "schema": "witness/v1"
 }

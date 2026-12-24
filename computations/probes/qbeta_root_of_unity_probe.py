@@ -44,8 +44,6 @@ from datetime import datetime, timezone
 
 import mpmath as mp
 
-mp.mp.dps = 60
-
 # ---------------------------------------------------------------------------
 # Substrate constants (canonical defs — qbeta_sa_qa_chain_gamma.py lines 63-67)
 # ---------------------------------------------------------------------------
@@ -53,7 +51,8 @@ import sys as _sys, pathlib as _pl  # noqa: E402
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+set_compute_dps(60)
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 Q0 = Q_MP
 H = Q0 - 1 / Q0

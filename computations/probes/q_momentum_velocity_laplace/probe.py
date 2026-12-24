@@ -80,5 +80,14 @@ for name, key in [("pi", "m_pi/m_e"), ("mu(circular)", "m_mu/m_e"), ("p(circular
     t = sp.log(sp.Rational(MEASURED[key]))/sp.log(Q)
     n = sp.floor(t + sp.Rational(1, 2))       # nearest integer (certified by sympy)
     res["P6_"+name] = (nstr(t,8), nstr(abs(t-n),4))
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
+_ROOT = _HERE.parents[2]
+if str(_ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
+from qou_substrate.witness import atomic_write_json, q0_stamped
+
+stamped = q0_stamped(res, "proton")
 print(json.dumps(res, indent=1, default=str))
-json.dump(res, open(sys.argv[1] if len(sys.argv)>1 else "q-momentum-laplace.witness.json","w"), indent=1, default=str)
+out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else (_HERE / "q-momentum-laplace.witness.json")
+atomic_write_json(out_path, stamped, indent=1)

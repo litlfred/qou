@@ -23,11 +23,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent)); sys.path.insert(0, str(HERE.parent.parent / "substrate"))
-from _precision import COMPUTE_DPS  # noqa: E402
+from _precision import COMPUTE_DPS, set_compute_dps  # noqa: E402
+set_compute_dps(COMPUTE_DPS)
 import mpmath as mp  # noqa: E402
-
-mp.mp.dps = COMPUTE_DPS
 from _li_2_q_util import load_q_50dps  # noqa: E402
+
+try:
+    import flint as _flint  # noqa: E402
+except ImportError:
+    _flint = None
 
 q, qi, _ = load_q_50dps()
 h = q - qi
@@ -108,6 +112,38 @@ def charpoly(M):
     return c
 
 
+def _flint_eigvals_certified(Mf, dps: int):
+    """Compute eigenvalues of a flint.arb_mat via high-prec acb_mat.eig(algorithm='approx')
+    and certify against exact Mf.charpoly() to < 10^-(dps - 10)."""
+    d = Mf.nrows()
+    if d == 1:
+        return [mp.mpf(Mf[0, 0].mid().str(dps + 10, radius=False))]
+    evs = _flint.acb_mat(Mf).eig(algorithm="approx")
+    if len(evs) != d:
+        return None
+    # Certify: monic prod(x - e_i) must match exact Mf.charpoly()
+    cp = _flint.acb_poly(Mf.charpoly())
+    prod_p = _flint.acb_poly([_flint.acb(1)])
+    for e_val in evs:
+        prod_p = prod_p * _flint.acb_poly([-e_val, _flint.acb(1)])
+    diff_p = prod_p - cp
+    cp_scale = max((abs(cp[k]).mid() for k in range(d + 1)), default=_flint.arb(1))
+    if cp_scale == 0:
+        cp_scale = _flint.arb(1)
+    tol_scaled = (_flint.arb(10) ** (-(dps - 12))) * cp_scale
+    for k in range(d + 1):
+        dk = abs(diff_p[k])
+        if not ((dk.mid() + dk.rad()) < tol_scaled):
+            return None
+    out = []
+    im_tol = mp.mpf(10) ** (-(dps - 10))
+    for e_val in evs:
+        re = mp.mpf(e_val.real.mid().str(dps + 10, radius=False))
+        im = mp.mpf(e_val.imag.mid().str(dps + 10, radius=False))
+        out.append(mp.mpc(re, mp.mpf(0) if abs(im) < im_tol else im))
+    return out
+
+
 def eigvals(M):
     if M.rows == 1:
         return [M[0, 0]]
@@ -145,7 +181,18 @@ def check(mats):
     return dev
 
 
+def _canon_cyclic(idx: list[int]) -> tuple[int, ...]:
+    t = tuple(idx)
+    n = len(t)
+    return min(t[r:] + t[:r] for r in range(n)) if n else t
+
+
 def main():
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main():
     shapes = list(partitions(N))
     reps = {s: rep(s) for s in shapes}
     print(f"q0 = {mp.nstr(q, 25)}; irreps of H_6: {[(s, reps[s][0].rows) for s in shapes]}")
@@ -160,21 +207,62 @@ def main():
 
     wit = json.load(open(WIT))["data"]["results"]["V^3"]["passing"]
     inv = {}
+    vmat = {}
     for s, ms in reps.items():
         inv[s] = [S - h * mp.eye(S.rows) for S in ms]       # sigma^-1 = sigma - h
+        vmat[s] = [ms[v] * inv[s][v + 1] for v in range(N - 2)]
+    dps = max(COMPUTE_DPS, mp.mp.dps)
+    guard_dps = dps + 40
+    flint_vmat = None
+    if _flint is not None:
+        old_dps = _flint.ctx.dps
+        try:
+            _flint.ctx.dps = guard_dps
+            flint_vmat = {
+                s: [
+                    _flint.arb_mat([
+                        [_flint.arb(mp.nstr(V[i, j], guard_dps)) for j in range(V.cols)]
+                        for i in range(V.rows)
+                    ])
+                    for V in vs
+                ]
+                for s, vs in vmat.items()
+            }
+        finally:
+            _flint.ctx.dps = old_dps
     print(f"\n== eigenvalue phases arg/pi of rho_lambda(K), K = bond word, all lambda |- 6 ==")
     print("  word            | #distinct phases | phases arg/pi (distinct, 10 digits; 0 and 1 = real)")
     allrows = []
+    ev_cache: dict[tuple, list] = {}
     for p in sorted(wit, key=lambda p: (p["length"], p["word"])):
         ws = p["word"]
         idx = [int(ws[i + 1]) for i in range(0, len(ws), 2)]
+        ckey = _canon_cyclic(idx)
         phases = set()
         detail = {}
         for s, ms in reps.items():
-            M = mp.eye(ms[0].rows)
-            for v in idx:
-                M = M * ms[v] * inv[s][v + 1]
-            ev = eigvals(M)
+            cache_k = (s, ckey)
+            ev = ev_cache.get(cache_k)
+            if ev is None:
+                if flint_vmat is not None:
+                    old_dps = _flint.ctx.dps
+                    try:
+                        _flint.ctx.dps = guard_dps
+                        d = ms[0].rows
+                        Mf = _flint.arb_mat([[1 if i == j else 0 for j in range(d)] for i in range(d)])
+                        for v in idx:
+                            Mf = Mf * flint_vmat[s][v]
+                        ev = _flint_eigvals_certified(Mf, dps)
+                    except Exception:
+                        ev = None
+                    finally:
+                        _flint.ctx.dps = old_dps
+                if ev is None:
+                    M = mp.eye(ms[0].rows)
+                    for v in idx:
+                        M = M * vmat[s][v]
+                    ev = eigvals(M)
+                ev_cache[cache_k] = ev
             ph = sorted(mp.nstr(mp.arg(x) / mp.pi, 10) for x in ev)
             detail[str(s)] = [(mp.nstr(abs(x), 12), mp.nstr(mp.arg(x) / mp.pi, 12)) for x in ev]
             phases.update(mp.nstr(abs(mp.arg(x) / mp.pi), 10) for x in ev)
