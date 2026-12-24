@@ -1213,6 +1213,8 @@ import QOU.Transcendental.MathlibExt.LinkVolume
 import QOU.Transcendental.MathlibExt.LinkVolume.Located
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanBlock
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanCusps
+import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanExact
+import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanFree
 import QOU.Transcendental.MathlibExt.LinkVolume.IdealLowerBound
 import QOU.Transcendental.MathlibExt.LinkVolume.LeOfReps
 import MathlibExt.GradedCommutativeSeries
@@ -6433,6 +6435,7 @@ import QOU.Transcendental.MassTheory.BringZeroModeClausenWitness
 import QOU.Transcendental.MassTheory.CatalanClausenBridge
 import QOU.Transcendental.MassTheory.CategoricalMassAtOneReal
 import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
+import QOU.Transcendental.MassTheory.CatalanConstantPos
 import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.AnalyticOnNhdReflCombo
 import QOU.Transcendental.MassTheory.ComplexDilogReflectionExt.BallHalfSubsetReflDomain
@@ -9269,6 +9272,8 @@ import QOU.Transcendental.OperatorAlgebra.HaploidQSystemIff
 import QOU.Core.HyperbolicVolume.Cancel
 import QOU.Core.HyperbolicVolume.BorromeanIndex
 import QOU.Core.HyperbolicVolume.BorromeanCompare
+import QOU.Core.HyperbolicVolume.BorromeanHolonomy
+import QOU.Core.HyperbolicVolume.ToSL2C
 import QOU.Core.HyperbolicVolume.BorromeanCusps
 import QOU.Core.HyperbolicVolume.BorromeanRep
 import QOU.Core.HyperbolicVolume.GaussianHoroballs
@@ -9419,6 +9424,7 @@ import QOU.Transcendental.HyperbolicVolume.Generators.SmulHDm
 import QOU.Transcendental.HyperbolicVolume.Generators.SmulHEqOf
 import QOU.Transcendental.HyperbolicVolume.Generators.SmulHJm
 import QOU.Transcendental.HyperbolicVolume.Generators.SmulHTm
+import QOU.Transcendental.HyperbolicVolume.Generators.PoincareExtSmulH
 import QOU.Transcendental.HyperbolicVolume.Generators.VolImageSmulH
 import QOU.Transcendental.HyperbolicVolume.Generators.VolPresComp
 import QOU.Transcendental.HyperbolicVolume.Generators.VolPresDm
