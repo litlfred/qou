@@ -9,7 +9,8 @@ A finite family `D` of ideal tetrahedra in `ℍ³` with face pairings that satis
 theorem gives two spaces: `GluedTets D`, glued from the closed ideal tetrahedra by isometries, and
 `Glue.Space (Glue.ofGluing D.toGluing) ℝ 2`, glued from standard simplices without their vertices by affine maps, which
 depends only on the combinatorics of the gluing. The two are homeomorphic, tetrahedron by tetrahedron and face by face
-(`gluedTets_homeomorph_of_edge`). If the cusps are complete as well, the combinatorial space has a complete hyperbolic structure of finite volume
+(`gluedTets_homeomorph_of_edge`). If the cusps are complete as well, the combinatorial space has a complete hyperbolic
+structure of finite volume
 (`gluedSimplices_isHyperbolic`), and so has the space that the diagram of the figure-eight knot collapses to
 (`figureEightDiagram_isHyperbolic`).
 
