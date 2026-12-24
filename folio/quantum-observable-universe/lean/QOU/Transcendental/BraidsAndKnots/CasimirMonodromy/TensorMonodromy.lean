@@ -15,7 +15,7 @@ Let `V = ℂ^{k+1}` and `q = e^{2πih}` not a root of unity. Two braid groups ac
 *Proof.* By `exists_weight_isKZJimbo` an operator `Θ` carries the KZ monodromy to Jimbo's braidings and keeps the content of the words. Jimbo's braidings commute
 with `U_q(𝔰𝔩_{k+1})`. So `tensor_joint` applies. ∎
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 -- Ref: [kohno1987] T. Kohno, Ann. Inst. Fourier 37 (1987).
 
 Archimedean step: T3 `tensor_monodromy`

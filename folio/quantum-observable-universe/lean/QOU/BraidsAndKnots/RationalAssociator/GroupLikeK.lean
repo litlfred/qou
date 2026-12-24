@@ -355,6 +355,17 @@ theorem GLK.anti {m n : ℕ} (h : m ≤ n) {Ψ : K ⊗[ℚ] F2} (hΨ : GLK K n �
 /-- **Rational group-likeness modulo `FF2 m`:** `Δ y ≡ y ⊗ y`. -/
 def GL (m : ℕ) (y : F2) : Prop := cop y - y ⊗ₜ y ∈ FF2 m
 
+/-- Group-likeness modulo total length `N` depends only on the element modulo words of length `N`. -/
+theorem GL.congr {N : ℕ} {Φ Ψ : F2} (hG : GL N Φ) (h : Φ - Ψ ∈ FF N) : GL N Ψ := by
+  unfold GL at hG ⊢
+  have e : cop Ψ - Ψ ⊗ₜ[ℚ] Ψ = cop Φ - Φ ⊗ₜ[ℚ] Φ - cop (Φ - Ψ) + (Φ - Ψ) ⊗ₜ[ℚ] Φ +
+      Ψ ⊗ₜ[ℚ] (Φ - Ψ) := by
+    rw [map_sub, TensorProduct.sub_tmul, TensorProduct.tmul_sub]; abel
+  rw [e]
+  refine add_mem (add_mem (sub_mem hG (cop_mem_FF2 h)) ?_) ?_
+  · simpa using tmul_mem_FF2 h (mem_FF_zero Φ)
+  · simpa using tmul_mem_FF2 (mem_FF_zero Ψ) h
+
 /-- Group-likeness of `1 ⊗ y` over `K` gives group-likeness of `y` over `ℚ`. -/
 theorem GL_of_GLK [Nontrivial K] {m : ℕ} {y : F2} (h : GLK K m ((1 : K) ⊗ₜ y)) : GL m y := by
   obtain ⟨π, hπ⟩ := exists_retraction (k := ℚ) (K := K)

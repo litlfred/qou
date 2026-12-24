@@ -337,7 +337,10 @@ run_lean_callouts() {
 }
 run_internal_refs() {
   local n
-  n=$(python3 scripts/internal-ref-check.py --count 2>/dev/null) || { skip internal-refs "checker failed"; return; }
+  local papers=() d
+  for d in folio/*/; do d="${d%/}"; [ -f "$d/${d##*/}.ts" ] && papers+=(--paper "$d"); done
+  n=$(bun run folio-assistant-core/scripts/prose-references.ts "${papers[@]}" --audit unlinked --json 2>/dev/null \
+    | python3 -c 'import json, sys; print(len(json.load(sys.stdin)))') || { skip internal-refs "checker failed"; return; }
   put internal-refs "$n" "unlinked Chapter/Section/Appendix references in .md"
 }
 # Owner, 2026-12-15: content blocks present structured content and never do
