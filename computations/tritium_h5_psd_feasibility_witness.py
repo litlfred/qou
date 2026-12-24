@@ -124,7 +124,10 @@ def main() -> int:
         source=f"{n_fail} of 7 H_5 Wedderburn blocks have negative min eigenvalue",
     )
     w.add_data("lean_uniqueness_ref", lean_uniqueness_ref("tritium (³H)"))
-    out_w = w.save()
+    out_w = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "H_5 PSD feasibility structure on tritium Hecke sector; no q0 evaluation",
+    })
     print(f"\n  blocks failing: {n_fail}/7   ALL PSD: {'YES' if all_psd else 'NO'}")
     print(f"  Witness: {out_w.name}")
     return 0

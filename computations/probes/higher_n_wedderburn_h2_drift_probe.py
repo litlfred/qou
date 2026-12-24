@@ -262,7 +262,10 @@ def main() -> int:
         ),
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "higher-N Wedderburn-limit h^2 coefficient drift analysis; no q0 dependence",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

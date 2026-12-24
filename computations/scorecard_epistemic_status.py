@@ -224,6 +224,39 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "proved: tr P0 + tr P1 = 1 and 4 tr P0 <= 1 for every q (equality only at q^2 = 1), so the port count holds; "
                                      "preregistered (commit df6bb889c4); edges carry half the production edge term, the flat ~34 % shortfall is the missing cell binding (qou-h1e0); "
                                      "shell term fixed per nucleus; corpus Coulomb at its default cell"),
+    # 2026-12-18 (owner tap 14:55Z "Open it and wire a row"): bean qou-h1e0.
+    "binding_two_ended_projector_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/TwoEndedProjectorShare.lean",
+                                          "class BondEnergyCountsBothEnds",
+                                          "bond share 2 tr P0 = 2/[2]^2 on every edge (the projector occupancy tr P0 at each end of the bond); "
+                                          "conditional on BondEnergyCountsBothEnds (a bond's share is the sum of its two ends' occupancies; no instance), on BondShareIsProjectorTrace and on the production spectral measure; "
+                                          "proved: the P1 + P2 end budget 3 at degree 12 is the bond budget 6 (W6), and 2u <= 1 for every q with equality only at q^2 = 1, so production's 1/2 is its classical limit; "
+                                          "preregistered (commit 8b5f0581bc); shell term fixed per nucleus; corpus Coulomb at its default cell"),
+    # 2026-12-18 owner tap 15:45Z ("Derive W4 in Lean, then wire"), bean qou-h1e0: quartet cell term + corpus Coulomb law.
+    "binding_quartet_cell_law_h": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
+                                   "class QuartetCellTerm",
+                                   "production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), "
+                                   "with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); "
+                                   "conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; "
+                                   "proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); "
+                                   "preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged"),
+    # 2026-12-18 Carl "wire in compute" 16:39Z (via thread "Wire last week's results into production"): closed-loop q-form rows.
+    "binding_quartet_loop_law_h": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
+                                   "class QuartetBondsCloseLoop",
+                                   "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (u_Q - u_b)(4 + 2 w_like) b_pair "
+                                   "with u_Q = 2/[2] (the cup-cap closed inside the quartet, loop value [2]); Coulomb at law H; "
+                                   "conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); "
+                                   "proved: (q^2+1)^2 (1 - 2 Delta) = (q - 1)^4, so the cell's 1/2 is the q = 1 value; only a complete quartet reaches the vacuum ring (QuartetSingletClosure); "
+                                   "preregistered (commit 38992a6721); production unchanged"),
+    "binding_quartet_loop_law_l2": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
+                                    "class QuartetBondsCloseLoop",
+                                    "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, "
+                                    "BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); preregistered (commit 38992a6721); production unchanged"),
+    "binding_quartet_cell_law_l2": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
+                                    "class QuartetCellTerm",
+                                    "production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, "
+                                    "with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); "
+                                    "conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; "
+                                    "same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged"),
     # 2026-12-13 (owner card "Conditional row, tr E bulk", A of "A B C"): PR 14142, issue 14141.
     # 2026-12-17 owner card "A: Inherited -> Selected": Conditional -> Selected.
     "binding_turnback_bulk_share": ("Selected", RULINGS,
@@ -448,10 +481,6 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "conditional on BorromeanDiquarkQuadrupoleSplitClass: free-neutron beta-decay Q-value "
                                     "Delta m_np - m_e = q_0^(-1/2) R_Bor^(4)(q_0) m_p - m_e = 0.790397 MeV (+1.0307% vs CODATA 2022, "
                                     "zero free parameters; instantiates NucleonSplitScale conditionally at Lambda = m_p, cutting -2.204% by 2.14x)"),
-    "m_n_em_insertion": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
-                         "class EMInsertionAddsToQ",
-                         "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
-                         "QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
@@ -513,9 +542,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                       "conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and "
                       "NeutronLifetimeWeakBridgeClass"),
     "tau_n_inner_sym3": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_inner_sharedg": ("Conditional", INNER_BOX_LEAN, "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
+                    "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes"),
     "tau_n_outer": ("Conditional", OUTER_RC_LEAN, "class OuterRadiativeDressingClass",
                     "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the "
                     "spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card "
@@ -598,6 +627,11 @@ CONJECTURES: dict[str, list[str]] = {
     # binding_turnback_bulk_share left this map on 2026-12-17 (Selected); it named: ["conj:closed-edge-carries-turnback", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_light_full_bond_share": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:strong-charge-symmetric"],
     "binding_projector_bond_share": ["conj:bond-share-is-projector-trace", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "binding_two_ended_projector_share": ["conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "binding_quartet_cell_law_h": ["conj:quartet-cell-term", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "binding_quartet_loop_law_h": ["conj:quartet-bonds-close-loop", "conj:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "binding_quartet_loop_law_l2": ["conj:quartet-bonds-close-loop", "conj:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
+    "binding_quartet_cell_law_l2": ["conj:quartet-cell-term", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
     # binding_edge_share_unknown_mechanism left this map on 2026-12-17 (Selected); it named: ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "binding_pauli_ladder_edge_share": ["conj:pauli-ladder-fermi-spacing", "conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
@@ -611,7 +645,6 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:bond-uses-one-fundamental-port", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "q_beta_free_neutron": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     "m_n": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
-    "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     "delta_m_np": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
@@ -771,6 +804,18 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "A18": ("`BondShareIsProjectorTrace`: a bond's share is tr P0 = 1/[2]^2, the trace of its j = 0 channel projector",
             "`QOU/Nuclear/ProjectorBondShare.lean`",
             "Open (Reading). Proved under it: partition of unity tr P0 + tr P1 = 1 and the port bound 4s <= 1 for every q (PR 15460)."),
+    "A19": ("`BondEnergyCountsBothEnds`: a bond's share is the sum of its two ends' occupancies",
+            "`QOU/Nuclear/TwoEndedProjectorShare.lean`",
+            "Open (Reading). Proved under it: the P1 + P2 end budget 3 is the bond budget 6 (W6); with A18 the share 2/[2]^2 <= 1/2, equality only at q^2 = 1."),
+    "A20": ("`QuartetCellTerm`: each complete spin-isospin quartet carries a cell energy of half its 6 bonds' pair energy, 2 w4 = (4 + 2 w_like) b_pair",
+            "`QOU/Nuclear/QuartetK4Share.lean`",
+            "Open (Reading, not blind). Proved: it cannot be a port share (w4_breaks_bulk_budget, quartet_reallocation_lt_w4); why the cell is exactly half the bond energy is not derived."),
+    "A21": ("`CoulombRadiusLawH` / `CoulombRadiusLawL2`: the Coulomb radius coefficient runs from q0^2 (light) to c_fcc (heavy)",
+            "`QOU/Nuclear/QuartetK4Share.lean`; `computations/probes/one_radius_law/`",
+            "Open; choosing H or L2 for production changes the Coulomb cell and is not made here. Neither is wired into production."),
+    "A22": ("`QuartetBondsCloseLoop`: inside a complete quartet a bond end sees the closed cup-cap e (tr e = 1/[2]), elsewhere P0 (tr P0 = 1/[2]^2)",
+            "`QOU/Nuclear/QuartetLoopHalf.lean`; `QOU/Nuclear/QuartetSingletClosure.lean`",
+            "Open (Reading). Proved: the increment is 1/2 exactly at q = 1; only a complete quartet reaches the vacuum ring (centre Schur step); routing through the cell's object is the remaining premise."),
     "B1": ("Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
            "`QOU/MassTheory/MTower/ChainChartFactorisation.lean`, `ChainChartRecursion.lean`",
            "Open (`const_of_deficit_zero`, `exists_deficit_ne_zero`: it cannot be derived as is). Not on a scored row."),
@@ -803,12 +848,11 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "D1": ("C3 `NucleonSplitScale` (reading R2, owner 2026-12-07): m_n − m_p = |ε|·Λ, so Q_β = |ε|·Λ − m_e", "`QOU/Nuclear/NucleonSplitScale.lean`", "Open."),
     "D2": ("Neutron offset: [2]/2 per strand, [2]⁶, loop release", "PR #12778 (passes 6–7), pass 8 merged",
            "Open: [2]⁶ is not a normalisation double count; one cause on the doubled space is being tested."),
-    "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/OneSidedVertexNormalisation.lean`",
-           "Retired on Q (owner card 2026-12-07): premise R forces exponent 0 "
-           "(`QOU/Nuclear/WeakAmplitudeWeightTrace.lean`, `premiseR_forces_exponent_zero`); "
-           "kept as a candidate rate factor (tau_n) only."),
-    "D4": ("`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β", "`QOU/Nuclear/EMInsertionNeutronMass.lean`",
-           "Open (labelled comparison column)."),
+    "D3": ("One-sided vertex `OneSidedVertexNormalised` / `TwoVertexOneSided`", "`QOU/Nuclear/ScoredSplitExcludesCorrections.lean`",
+           "Refuted on Q under D1: `one_sided_exponent_zero` forces vertex count 0; the conjecture is retired. "
+           "A factor on the decay rate (tau_n) is a different statement, not made by any block."),
+    "D4": ("`EMInsertionAddsToQ`: all-pairs charge insertion adds to Q_β", "`QOU/Nuclear/ScoredSplitExcludesCorrections.lean`",
+           "Refuted under D1 for 1 < q, q² ≤ 2: `em_insertion_excluded`; the conjecture and its comparison row are retired."),
     "D5": ("n above p: the u/d split of the nucleon word", "PR #10488, `computations/probes/np_ordering/`",
            "PR #10488 (merged): every word has equal trace on p and n (`WeightSpaceWordIsospin.word_trace_eq`); the split "
            "is the pivot q^{2T³} forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, \"Derive u/d from the J4 label\")."),
@@ -839,7 +883,6 @@ RESTS_ON: dict[str, list[str]] = {
     "delta_m_np_borromean_quadrupole": ["D7"],
     "q_beta_borromean_quadrupole": ["D7"],
     "q_beta_free_neutron": ["D1", "D2", "D5"],
-    "m_n_em_insertion": ["D1", "D4"],
     "kashaev_hbar_readout": ["D8"],
     "deuteron_counit_skein": ["C1"],
     "ruled_trace_2h": ["C2"],
@@ -851,6 +894,11 @@ RESTS_ON: dict[str, list[str]] = {
     "binding_light_full_bond_share": ["A1", "A2"],
     "binding_turnback_bulk_share": ["A1", "A2", "A7"],
     "binding_projector_bond_share": ["A2", "A18"],
+    "binding_two_ended_projector_share": ["A2", "A18", "A19"],
+    "binding_quartet_loop_law_h": ["A2", "A8", "A9", "A15", "A18", "A19", "A21", "A22"],
+    "binding_quartet_loop_law_l2": ["A2", "A8", "A9", "A15", "A18", "A19", "A21", "A22"],
+    "binding_quartet_cell_law_h": _PROD + ["A8", "A9", "A15", "A20", "A21"],
+    "binding_quartet_cell_law_l2": _PROD + ["A8", "A9", "A15", "A20", "A21"],
     "binding_edge_share_unknown_mechanism": ["A1", "A2", "A14"],
     "binding_pauli_ladder": _PROD + ["A11"],
     "binding_pauli_ladder_edge_share": ["A1", "A2", "A4", "A11", "A14"],
@@ -897,6 +945,11 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "binding_one_cell_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share the Markov parameter on edges in at most one tetrahedron and 1/2 on the others")],
     "binding_turnback_bulk_share": [("binding_one_cell_edge_share", True, "same one-cell rule with the bulk 1/2 replaced by tr E = 1/[2]")],
     "binding_projector_bond_share": [("tetrahedral_3d_simplicial", True, "production binding with the bond share 1/2 replaced by tr P0 = 1/[2]^2 on every edge")],
+    "binding_two_ended_projector_share": [("tetrahedral_3d_simplicial", True, "production binding with the bond share 1/2 replaced by 2 tr P0 = 2/[2]^2 on every edge")],
+    "binding_quartet_loop_law_h": [("tetrahedral_3d_simplicial", True, "two-ended projector share plus n_q closed-loop quartet cells, Coulomb at law H")],
+    "binding_quartet_loop_law_l2": [("tetrahedral_3d_simplicial", True, "two-ended projector share plus n_q closed-loop quartet cells, Coulomb at law L2")],
+    "binding_quartet_cell_law_h": [("tetrahedral_3d_simplicial", True, "production binding plus n_q quartet cells w4, Coulomb at law H")],
+    "binding_quartet_cell_law_l2": [("tetrahedral_3d_simplicial", True, "production binding plus n_q quartet cells w4, Coulomb at law L2")],
     "binding_light_full_bond_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share 1 (the cap3Strand occupancy) on every A<=4 edge")],
     "binding_pauli_ladder_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy")],
     "alpha_form_b": [("alpha_form_c", True, "rival zero-defect statement of Form C")],
@@ -910,8 +963,8 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
                    ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
     "tau_n_coulomb": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"), ("g_a_zero", True, "axial coupling at the base point"),
                       ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
-    "tau_n_inner_sym3": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V)")],
-    "tau_n_inner_sharedg": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V)"),
+    "tau_n_inner_sym3": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A")],
+    "tau_n_inner_sharedg": [("tau_n_outer", True, "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A"),
                     ("g_a_shared_g", True, "the shared-G axial coupling")],
     "tau_n_outer": [("tau_n_coulomb", True, "the Coulomb-phase-space lifetime divided by the outer correction"),
                     ("alpha_form_b", False, "the basis says 'the model alpha' without naming the form")],
@@ -942,7 +995,7 @@ NAMES: dict[str, str] = {
     "q_alpha_deformed_level_pairing": "alpha-decay Q-values with pairing on deformed levels",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
-    "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_light_full_bond_share": "binding with full bond share on A<=4", "binding_turnback_bulk_share": "binding with turnback bulk share", "binding_projector_bond_share": "binding with projector bond share", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
+    "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "binding_light_full_bond_share": "binding with full bond share on A<=4", "binding_turnback_bulk_share": "binding with turnback bulk share", "binding_projector_bond_share": "binding with projector bond share", "binding_two_ended_projector_share": "binding with two-ended projector share", "binding_quartet_cell_law_h": "binding with quartet cell, Coulomb law H", "binding_quartet_loop_law_h": "binding with closed-loop quartet cell, Coulomb law H", "binding_quartet_loop_law_l2": "binding with closed-loop quartet cell, Coulomb law L2", "binding_quartet_cell_law_l2": "binding with quartet cell, Coulomb law L2", "binding_edge_share_unknown_mechanism": "binding with unknown-mechanism bulk share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
     "kashaev_hbar_readout": "Kashaev hbar-derivative readout of the muon relation",
     "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",

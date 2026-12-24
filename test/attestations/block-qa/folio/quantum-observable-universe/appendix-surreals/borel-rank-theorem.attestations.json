@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/borel-rank-theorem",
+    "path": "folio/quantum-observable-universe/appendix-surreals/borel-rank-theorem"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cdd3a1522347",
+          "ts": "6aa67e0851b0",
+          "lean": "a559966f1e5b",
+          "lean_statement": "6d98d4e6b644"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "db4b9997094c54bf5f22525c9d9cc8d409f4f083",
+        "evidence": "Independent agent reviews of 2026-12-23 (three rounds, then a check of the last added sentences): the statement matches KTheory.borel_rank_theorem in hypotheses (IsNumberOrder: domain, characteristic 0, finite over Z), ranges of n, finite dimension and counts r1, r2 for R and K; the definitions are not vacuous; each paragraph of the proof follows the Lean route (Hurewicz and Milnor-Moore, stable range 2, commensurability, Siegel cutoff, Matsushima, exact invariant forms, Poincare series, lattice induction, determinant twist). No false sentence remains."
+      }
+    ]
+  }
+}

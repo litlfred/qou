@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T13:25:20.020369+00:00",
-  "commitSha": "e7023caf922cf10fef0137054dd0e6f8c0e0668e",
+  "computedAt": "2026-12-24T15:13:07.877318+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "even_k_subseries_built",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 0,
   "computation": "qbeta-dladder-parity-split-resummation",
   "scriptFile": "qbeta_dladder_parity_split_resummation_probe.py",
-  "scriptHash": "fb2f06ec51c2",
-  "scriptCommitSha": "e7023caf922cf10fef0137054dd0e6f8c0e0668e",
+  "scriptHash": "dc0ce57ad332",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -35,7 +35,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -58,5 +59,8 @@
     "odd_clean_even_drifts": true,
     "interleave_hypothesis_confirmed": false,
     "verdict": "PARTIAL — the physically-relevant half is clean. The **odd-k** subseries (bar-ODD = the S-carrier, i.e. the Q_β c₃ half) is fixed-order Borel–Leroy summable at a STABLE order s_B=0.068315 (drift 0.00346), MATCHING the independent merged log-fit divergence exponent C≈0.06; the **even-k** subseries still drifts (s_A=0.35537, drift 0.0234). NEW (this fresh-context finding): the merged combined-series 'no single Gevrey index' is **even-k-driven** — the even half's drift contaminates the combined estimator, while the physically-relevant ODD (S-carrier) half has a clean fixed order. The root-test/log-fit disagreement of the combined scan (s*≈0.20 vs C≈0.06) is thus a parity-mixing artifact; the odd half sits at ≈0.068 by BOTH estimators. Actionable for the Écalle builders (#3683/#3805): resum the odd (S-carrier) half at fixed Borel–Leroy order ≈0.068 rather than the drifting combined series; only the even half needs full acceleration. Scope-(a) measurement; no c_k wired; no fit; no tier change."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates D-ladder parity-split resummation at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

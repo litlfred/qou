@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T07:15:48.009481+00:00",
-  "commitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "computedAt": "2026-12-24T16:08:45.213786+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "j_at_q1_eq_128",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 227,
   "computation": "lever1-descartes-eq-qfamily-geometry",
   "scriptFile": "lever1_descartes_eq_qfamily_geometry.py",
-  "scriptHash": "0facce4bb221",
-  "scriptCommitSha": "4b1f1a612a3d483f07eaab8f8f6a2885af8b0a89",
+  "scriptHash": "2b82ce58e141",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,7 +55,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -86,5 +87,8 @@
       "(0.633951 + 0.931933j)"
     ],
     "verdict": "Topological Gauss–Manin monodromy of E_q lies in SL₂(ℤ) (cusps + the j=1728 elliptic CM point at s=1/φ) ⇒ integer trace ≠ τ=2.6424. (a)-baseline pinned on the explicit q-family; the open delta is the abelianised λ_SW Cartan-connection holonomy B (real, τ=2cosh θ). This supplies M's base geometry, not the abelianisation."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates j-invariant of Descartes q-family at proton-anchored q_at(dps)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

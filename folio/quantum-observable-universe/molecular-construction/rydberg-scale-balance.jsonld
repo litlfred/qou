@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/prop-rydberg-qdim-ladder-not-rydberg",
     "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
     "papers/quantum-observable-universe/blocks/rem-discrete-quantum-pressure-madelung-factor",
-    "papers/quantum-observable-universe/blocks/prop-lattice-green-function-decay"
+    "papers/quantum-observable-universe/blocks/prop-lattice-green-function-decay",
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
   ],
   "tags": [
     "hydrogen",

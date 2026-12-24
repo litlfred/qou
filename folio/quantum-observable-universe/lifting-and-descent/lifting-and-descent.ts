@@ -108,6 +108,8 @@ export default chapter({
         "quantum-gap-collapse-proof",
         "quantum-gap-collapse-serre-remark",
         "aether-classical-limit-canonical-ring",
+        "bring-canonical-ring-serre-duality",
+        "bring-canonical-ring-serre-duality-proof",
         "classical-limit-obstruction",
         "classical-limit-obstruction-remark",
         "classical-limit-obstruction-properties",
