@@ -55,3 +55,5 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24, correction: the canted bonds and a_kin D^2/A exclude each other (Lean `CantedHopOverlap.motion_never_raises`), so 0.60 percent is not evidence for the sum. Consistent states give a bulk coefficient of 8 to 11 MeV, against 23 for the sum. Next: a pair that attracts and cannot share a site.
 
 2026-12-24, finer spacing: at r0 = 1.172 fm motion costs 16.0 to 20.4 MeV per nucleon against 15.4 from all bonds, at every spacing tried; coefficient 7.4 MeV and no gap at the mode spacing 1.414 fm (docs/audits/2026-12-24-finer-spacing.md). Open choice: bond energies are net (motion included), or an attraction of 16 MeV or more per nucleon is missing.
+
+2026-12-24, owner ruling 07:09:53Z: bond energies are net (motion included). Under it the bulk symmetry coefficient is a_kin 11.67 + bonds 6.16 = 17.8 MeV against 23.3 in production; 5.5 MeV not derived. Open: how the motion energy is shared between like and unlike bonds. Note and Lean (NetBondSymmetryTerm) wait for PR 18747 to merge.
