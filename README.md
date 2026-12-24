@@ -213,8 +213,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1227 | 1212 | **1212 sorry-free (98.8%)** |
-| | Conjectures (open) | 349 | 304 | **229 class-axiomatised (65.6%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1229 | 1214 | **1214 sorry-free (98.8%)** |
+| | Conjectures (open) | 347 | 302 | **227 class-axiomatised (65.4%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -600,6 +600,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.GroupLikeQuantumPressure` | `GroupLikeQuantumPressure.lean` |
 | `MathlibExt.GroupsOrder144And252` | `GroupsOrder144And252.lean` |
 | `MathlibExt.H4VertexEnergy` | `H4VertexEnergy.lean` |
+| `MathlibExt.HaagDualityModels` | `HaagDualityModels.lean` |
+| `MathlibExt.HaagDualityRestriction` | `HaagDualityRestriction.lean` |
 | `MathlibExt.HadamardRecurrence` | `HadamardRecurrence.lean` |
 | `MathlibExt.HalfOpenSimplexCount` | `HalfOpenSimplexCount.lean` |
 | `MathlibExt.HalfPlaneNorm` | `HalfPlaneNorm.lean` |
@@ -1320,6 +1322,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FunctionField.*` | `3 files` |
 | `MathlibExt.GarsiaProcesi.*` | `4 files` |
 | `MathlibExt.HodgeTheory.*` | `1 files` |
+| `MathlibExt.Hyperbolic.*` | `3 files` |
 | `MathlibExt.KanComplex.*` | `20 files` |
 | `MathlibExt.KashaevJones.*` | `18 files` |
 | `MathlibExt.KleinIcosahedral.*` | `10 files` |
