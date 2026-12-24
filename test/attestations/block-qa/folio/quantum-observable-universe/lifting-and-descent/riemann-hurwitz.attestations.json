@@ -38,6 +38,24 @@
         "severity": "info",
         "evidence": "Items 1 to 3 match the conclusions of riemann_hurwitz: degree d > 0 with every fibre finite and weighted count d (hence onto), finite support of e_p - 1, finite homology of S and Y, and chi(S) + l(k) R_tot = d chi(Y) over a commutative Artinian ring; mult is the analytic order of pi - pi(p) in the preferred charts.",
         "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "4a16768a4b6b",
+          "ts": "984010630161",
+          "lean": "71a936c175b8",
+          "lean_statement": "9f26567168cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "806c056e25a2d6be6e2a2bda88efef9e9a10a42b",
+        "severity": "info",
+        "evidence": "The printed formula is the conclusion chi(S) + l(k) R_tot = d chi(Y) of riemann_hurwitz over a commutative Artinian ring, and over a field l(k) = 1. The proof follows the Lean lemmas named in the author note of the proof block.",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
       }
     ]
   }
