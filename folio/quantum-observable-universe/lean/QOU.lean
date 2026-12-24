@@ -1560,6 +1560,7 @@ import QOU.BringsSurface.AtomicityJetIndependence
 import QOU.BringsSurface.BarReflectionGridSelection
 import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringA5Action
+import QOU.BringsSurface.BringBraidLabellings
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
@@ -10653,6 +10654,7 @@ import QOU.BraidsAndKnots.GenBraid.DiagramConway
 import QOU.BraidsAndKnots.GenBraid.GenusFormula
 import QOU.BraidsAndKnots.GenBraid.PositiveGenus
 import QOU.BraidsAndKnots.BraidClosureSurface
+import QOU.BraidsAndKnots.BraidTubes
 import QOU.BraidsAndKnots.KashaevLinkModel
 import QOU.BraidsAndKnots.KashaevLinkTypes
 import QOU.BringsSurface.EmbeddabilityClosure
