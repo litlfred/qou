@@ -64,3 +64,5 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24, later: between valence oscillator orbits at A = 208 the bond bounds the gap at 0.049 (protons) and 0.044 MeV (neutrons) against 0.706 in production, repulsion left out (computations/probes/model_pairing_force). A new attraction has to be derived; the alpha formation factor needs the same force.
 
 2026-12-24, later: with triangles, tetrahedra and octahedra averaged over the surroundings the neighbour attraction is 5.23 MeV and the gap bound 0.306 and 0.281 MeV, 40 to 43 percent of production, with the site-sharing cost left out. First order in that cost is repulsive by about 13 MeV. Next: treat attraction and exclusion together.
+
+2026-12-24, last: with sharing forbidden for the pair itself, the cell attraction gives a gap only in T2g (0.27 MeV, uniform matter); the direction-independent pair gets none (computations/probes/model_pairing_force/exclusion.py). Both this bean and qou-o16c now wait on whether nucleons can move: more sites than nucleons, or a smaller sharing cost.
