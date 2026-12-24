@@ -71,6 +71,7 @@ import MathlibExt.Polylog.DepthTwo
 import MathlibExt.SymmetricCasimir
 import MathlibExt.BringHodgeSplitting
 import MathlibExt.ThreeSymmetric
+import MathlibExt.ThreeSymmetricSkew
 import MathlibExt.UqRankTwoFibre
 import MathlibExt.BringMirrorCohomology
 import MathlibExt.StereographicAlgebra
