@@ -37,7 +37,7 @@ fn main() {
 
     // ── Test 3: tighten_scalar / tighten_vec ───────────────────────
     println!("Test 3 — tighten_scalar / tighten_vec");
-    let xs = vec![0.5_f64, 1.0 / 3.0, -0.6666666666_f64, 0.142857142857_f64];
+    let xs = vec![0.5, 1.0 / 3.0, -2.0 / 3.0, 1.0 / 7.0];
     let qs: Vec<T> = tighten_vec(&xs, 100);
     for (x, q) in xs.iter().zip(qs.iter()) {
         let n = q.numer();

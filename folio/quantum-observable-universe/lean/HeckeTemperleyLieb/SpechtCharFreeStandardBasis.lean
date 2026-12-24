@@ -20,8 +20,8 @@ proof artifacts*) in machine-checked form without altering precompiled signature
    `[CommRing R] [Nontrivial R]`.
 
 2. **Category-2 proof artifact #2 (`SpechtStandardBasisCore.transversal_sum_eq_zero` →
-   `SpechtStandardBasis.specht_finrank_eq_numSYT`) — generalized to ANY field `[Field k]` of
-   arbitrary characteristic.**
+   `SpechtStandardBasis.specht_finrank_eq_numSYT`) — generalized to ANY commutative ring
+   `[CommRing k]`.**
    In `SpechtStandardBasisCore`, the *only* step using `[CharZero k]` in the entire Garnir
    straightening / standard-basis chain is cancelling `|H| = |S_A × S_B|` in
    `transversal_sum_eq_zero`. Because polytabloids have `ℤ`-coordinates
@@ -32,7 +32,8 @@ proof artifacts*) in machine-checked form without altering precompiled signature
    decrease and triangular-independence lemmas yields:
    * `standardBasis_charFree : Module.Basis (StandardYoungTableau μ) k (SpechtSubmodule (k := k) μ)`
    * `specht_finrank_eq_numSYT_charFree : Module.finrank k (SpechtSubmodule (k := k) μ) = numSYT μ`
-   over **every** `[Field k]` (including `𝔽_p` for `p ∣ n!`), with zero `sorry` and zero `[CharZero k]`.
+   over **every** commutative ring `k` (non-zero for the second), including `ℤ` and `𝔽_p` for
+   `p ∣ n!`, with zero `sorry` and zero `[CharZero k]`.
 
 3. **Category-1 load-bearing boundary (`SpechtIrreducible.specht_form_nondegenerate`) — proved
    FALSE without `[CharZero k]`.**
@@ -43,7 +44,7 @@ proof artifacts*) in machine-checked form without altering precompiled signature
    classification theorems is mathematically necessary (James's `D^λ = S^λ / (S^λ ∩ (S^λ)ᗮ)`).
 
 ## Base ring (§7c)
-Purely algebraic (`[CommRing R]`, `[Field k]`, `ZMod 2`); no `ℝ`, no `Real.*`, no archimedean order.
+Purely algebraic (`[CommRing R]`, `[CommRing k]`, `ZMod 2`); no `ℝ`, no `Real.*`, no archimedean order.
 -/
 
 open scoped BigOperators
@@ -118,9 +119,8 @@ theorem transversal_polytabloid_sum_apply_intCast {S : Type} [CommRing S]
 
 /-- **Characteristic-free transfer of Garnir transversal annihilation.**
 If the `ℤ`-signed transversal sum `∑_{π ∈ T} sgn(π) · (π · e_t)` vanishes over `ℚ`, then its
-underlying `ℤ`-coordinates vanish identically, so the sum vanishes over **any** field `k`
-(with no `[CharZero k]` assumption). -/
-theorem transversal_rep_sum_eq_zero_of_rat {k : Type} [Field k] {μ : YoungDiagram}
+underlying `ℤ`-coordinates vanish identically, so the sum vanishes over **any** commutative ring `k`. -/
+theorem transversal_rep_sum_eq_zero_of_rat {k : Type} [CommRing k] {μ : YoungDiagram}
     (t : Tableau μ) (T : Finset (Equiv.Perm (Fin (nOf μ))))
     (hQ : ∑ π ∈ T, (Equiv.Perm.sign π : ℤ) •
         Mtab.rep μ π (polytabloid (k := ℚ) t) = 0) :
@@ -141,11 +141,11 @@ theorem transversal_rep_sum_eq_zero_of_rat {k : Type} [Field k] {μ : YoungDiagr
   rw [transversal_polytabloid_sum_apply_intCast (S := ℚ) t T d, Int.cast_eq_zero] at hdQ
   rw [hdQ, Int.cast_zero]
 
-/-! ## 3. Characteristic-free Garnir straightening and standard-basis theorem (`[Field k]`) -/
+/-! ## 3. Characteristic-free Garnir straightening and standard-basis theorem (`[CommRing k]`) -/
 
-section ArbitraryField
+section ArbitraryRing
 
-variable {k : Type} [Field k] {μ : YoungDiagram}
+variable {k : Type} [CommRing k] {μ : YoungDiagram}
 
 /-- **Characteristic-free Garnir straightening core (column-word-minimal case).**
 Identical to `SpechtStandardBasis.straightening_step_colMax`, with `[CharZero k]` removed by
@@ -268,20 +268,20 @@ theorem standardPolytabloid_span_charFree :
       subtype_comp_standardPolytabloidS]
   exact standardPolytabloid_span_eq_specht_charFree (k := k) (μ := μ)
 
-/-- **Characteristic-free standard basis of `S^μ`** over an arbitrary field `k` (no `[CharZero k]`). -/
+/-- **Characteristic-free standard basis of `S^μ`** over an arbitrary commutative ring `k`. -/
 noncomputable def standardBasis_charFree :
     Module.Basis (StandardYoungTableau μ) k (SpechtSubmodule (k := k) μ) :=
   Module.Basis.mk standardPolytabloid_linearIndependent
     (by rw [standardPolytabloid_span_charFree])
 
 /-- **Characteristic-free standard-basis dimension theorem (Sagan Thm 2.5.2 / James Thm 8.4):**
-`dim_k S^μ = #SYT(μ)` over **every** field `k` of arbitrary characteristic `p ≥ 0`. -/
-theorem specht_finrank_eq_numSYT_charFree (μ : YoungDiagram) :
+`S^μ` is free of rank `#SYT(μ)` over **every** non-zero commutative ring `k`. -/
+theorem specht_finrank_eq_numSYT_charFree [Nontrivial k] (μ : YoungDiagram) :
     Module.finrank k (SpechtSubmodule (k := k) μ) = QOU.BraidKnot.numSYT μ := by
   rw [Module.finrank_eq_nat_card_basis (standardBasis_charFree (k := k) (μ := μ))]
   exact (QOU.BraidKnot.numSYT_eq_natCard μ).symm
 
-end ArbitraryField
+end ArbitraryRing
 
 /-! ## 4. Category-1 load-bearing witness: Gram form degenerates in prime characteristic -/
 

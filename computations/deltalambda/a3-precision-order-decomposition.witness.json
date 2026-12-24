@@ -5,7 +5,7 @@
   "description": "HOW to improve A=3 binding precision. The corpus model predicts B(\u00b3H)/B(\u00b2H)=3.8128 to 4.56%; the dominant graded baseline \u03c1_grad_G(3)=[3]_q is EXACT (87.6% of the ratio) and the derived leading Borromean cluster c\u2083=0.297 is 7.8%, so ALL the error is subleading. Order-separation: closing the 0.17377 miss by higher cluster orders needs an h\u2076 coefficient a\u2081\u224813.4 (13\u00d7 the O(1) natural size); a bounded (|a_k|\u22642) tail closes \u22640.7% of the ratio \u226a 4.56%. So the routine higher-order route is RULED OUT \u2014 precision needs a new leading-order (h\u2074) 3-body channel (the \u0394_\u03bb closure) or an anomalous fit-flag coefficient. A=3 ratio precision is \u0394_\u03bb-gated, NOT q\u2080-limited (scale cancels in the ratio). Report precision on the frame-independent physical ratio, not the \u03bc\u2083 residual (which amplifies ~8\u00d7). scope-(a); anti-fit STRICT; nothing wired; exact (mpmath).",
   "audit_only": true,
   "tier": "scope-(a) precision-route pruning (order-separation of the higher-cluster route); no fit",
-  "scriptHash": "b27b58ec2811",
+  "scriptHash": "09eb72959548",
   "result": {
     "substrate": {
       "q0": "1.109978582751380807591669095610768879874",
@@ -46,13 +46,12 @@
     "builds_on": "PR #4491 (\u03bc\u2083 frame-robustness, frame-independent ratio), #4364 (c\u2083 leading cluster), three-walls audit, Q_\u03b2 c\u2083 hypersensitivity (2026-07-12)",
     "no_fit": true
   },
-  "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0",
+  "scriptCommitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
   "scriptFile": "a3_precision_order_decomposition_probe.py",
-  "commitSha": "5d7ae1c4a2112b50f87ce2af5bbe965e9347801a",
+  "commitSha": "7b3f67ec3ae79905ef1a417db76d4bb0020d8468",
   "engine": "python",
-  "computedAt": "2026-08-29T04:17:51.345105+00:00",
+  "computedAt": "2026-12-22T22:21:29.666817+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-28T21:24:14.043780+00:00",
-  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-20T22:16:40.811701+00:00",
+  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
   "assertions": [
     {
       "name": "shape_not_length_is_right_at_A3",
@@ -22,24 +22,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "coulomb-measured-radius-comparison-probe",
   "scriptFile": "coulomb_measured_radius_comparison_probe.py",
-  "scriptHash": "ae01e40c5580",
-  "scriptCommitSha": "fd67b29fdb3f7f34e53244dd8f97746d1eb3d546",
+  "scriptHash": "edc99e46ebeb",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

@@ -28,4 +28,4 @@ $$
   \mathrm{ev}(\varphi) \;=\; \sum_{\lambda \in \Lambda} \varphi(\lambda)\,\operatorname{dim}_{\mathbf{C}}(V_\lambda).
 $$
 
-This factorisation separates two distinct pieces of data: $\mathrm{ch}$ records the integral multiplicity vector $(n_\lambda) \in \mathbb{Z}^{\Lambda}$ of constituents, whereas $\mathrm{ev}$ supplies the trace weights $\operatorname{dim}_{\mathbf{C}}(V_\lambda) \in R$ assigned by the rigid duality and balancing structure. For $\mathbf{Rep}(\mathrm{SU}(2))$, $[V_j] \mapsto [\mathrm{id}_{V_j}]$ records the spin-$j$ multiplicity while $\mathrm{ev}[\mathrm{id}_{V_j}] = 2j + 1$ recovers the representation dimension.
+This factorisation separates two distinct pieces of data: $\mathrm{ch}$ records the integral multiplicity vector $(n_\lambda) \in \mathbb{Z}^{\Lambda}$ of constituents, whereas $\mathrm{ev}$ supplies the trace weights $\operatorname{dim}_{\mathbf{C}}(V_\lambda) \in R$ assigned by the rigid duality and balancing structure. For $\mathrm{Rep}(\mathrm{SU}(2))$, $[V_j] \mapsto [\mathrm{id}_{V_j}]$ records the spin-$j$ multiplicity while $\mathrm{ev}[\mathrm{id}_{V_j}] = 2j + 1$ recovers the representation dimension.

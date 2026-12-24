@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy(exact over Q(u), Q(q))",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-24T06:52:15.669896+00:00",
-  "commitSha": "7aa29fce3837ce6f2a214bc23115915549044413",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T18:01:59.343057+00:00",
+  "commitSha": "4b8efde3ed9191301adca96753e454c137640ef6",
   "assertions": [
     {
       "name": "C_det_not_identically_zero",
@@ -65,23 +65,23 @@
   "durationMs": 0,
   "computation": "spectrahedral-phase-collapse-frame-probe",
   "scriptFile": "spectrahedral_phase_collapse_frame_probe.py",
-  "scriptHash": "6c77bfb9bf0f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "8ff74e8b5f97",
+  "scriptCommitSha": "4b8efde3ed9191301adca96753e454c137640ef6",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -115,7 +115,7 @@
   },
   "context": {
     "block": "prop:spectrahedral-phase-collapse",
-    "lean": "content/quantum-observable-universe/lean/QOU/Interactions/GramMatrixH3Symbolic.lean",
+    "lean": "folio/quantum-observable-universe/lean/QOU/Confinement/GramMatrixH3Symbolic.lean",
     "bean": "qou-zf9n",
     "scope": "(a) scope-limited per AGENTS.md: this shows the supergolden threshold is a convention-C feature and does not survive D. It does NOT exclude a phase transition in the canonical frame by some other route -- only this determinant reading of one.",
     "arithmetic": "exact over Q(u) and Q(q); no float64 anywhere"

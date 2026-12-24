@@ -2,10 +2,9 @@ Closed sub-links govern shell closure, determining both chemical reactivity and 
 
 **Visual conventions.**
 
-- **Solid trefoil** (filled): left trefoil $T_{2,3}$ (:refterm[proton]{#categorical-proton}).
-- **Outline trefoil** (unfilled): :refterm[electron]{#electron-knot}. The electron is the word $\sigma_0\sigma_1\sigma_0$, whose closure is the Hopf link; the figure draws its backup reading, the right trefoil $T_{2,3}^{\sigma}$.
-- **Circle**: unknot $K_{0_1}$ (:refterm[neutron]{#categorical-neutron}).
-- **Dashed circle**: mirror unknot $T_{1,0}^{\sigma}$ (antineutrino, see [antineutrino knot](#def:antineutrino-knot)).
+- **Borromean glyph**: the closure of $(\sigma_0\sigma_1^{-1})^3$, the Borromean rings. It is the word of both the :refterm[proton]{#categorical-proton} (strand weights $uud$) and the :refterm[neutron]{#categorical-neutron} (strand weights $udd$); the two differ in their weights, not in the braid.
+- **Hopf glyph**: the :refterm[electron]{#electron-knot}, the word $\sigma_0\sigma_1\sigma_0$, whose closure is the Hopf link.
+- **Antineutrino** (not drawn for $Z \le 4$): the unknot with framing $-1$ ([antineutrino knot](#def:antineutrino-knot)).
 - **Interlocked circles**: Hopf link $\mathcal{L}_H$ (the $\oplus$ binding operation).
 - **$\alpha$**: alpha particle $2\mathfrak{p} \oplus 2\mathfrak{n}$ (helium-4 :refterm[nucleus]{#stable-nucleus}).
 - **Bracket-star $[\cdots]^*$**: closed sub-Hopf link (splits from remaining components).
@@ -16,11 +15,11 @@ Closed sub-links govern shell closure, determining both chemical reactivity and 
 | $Z$ | Atom | $N$ | Structure | $k_\alpha$ | Shells |
 |----:|------|----:|-----------|---:|--------|
 | 1 | H | 0 | $[\mathfrak{p}] \oplus e$ | 0 | $1s^1$ |
-| 2 | He | 2 | $[\alpha] \oplus [T_{2,3} \oplus T_{2,3}]^*$ | 1 | $1s^2$ ${}^*$ |
+| 2 | He | 2 | $[\alpha] \oplus [e \oplus e]^*$ | 1 | $1s^2$ ${}^*$ |
 | 3 | Li | 4 | $[3\mathfrak{p}4\mathfrak{n}] \oplus [e \oplus e]^* \oplus e$ | 1 | $1s^2 + 2s^1$ |
-| 4 | Be | 5 | $[4\mathfrak{p}5\mathfrak{n}] \oplus [T \oplus T]^* \oplus [e \oplus e]^*$ | 2 | $1s^2 + 2s^2$ |
+| 4 | Be | 5 | $[4\mathfrak{p}5\mathfrak{n}] \oplus [e \oplus e]^* \oplus [e \oplus e]^*$ | 2 | $1s^2 + 2s^2$ |
 
-$e$ is the electron, the closure of $\sigma_0\sigma_1\sigma_0$ (the Hopf link; backup reading the trefoil $T_{2,3}$). Brackets $[\cdots]^*$ denote a closed sub-Hopf link.
+$e$ is the electron, the closure of $\sigma_0\sigma_1\sigma_0$ (the Hopf link). Brackets $[\cdots]^*$ denote a closed sub-Hopf link.
 
 **Observations.**
 

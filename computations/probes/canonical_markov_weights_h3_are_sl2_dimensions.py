@@ -140,11 +140,16 @@ def main() -> int:
     check("equivalently [4]_q = ([2]_q^2 - 2)[2]_q",
           sp.simplify(sp.cancel(qint(4) - (qint(2) ** 2 - 2) * qint(2))) == 0)
 
-    # ---- 3. the numbers match what the block quotes -------------------------
+    # ---- 3. the numbers match the independent Wenzl-Markov engine at q0 -----
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    import _path_bridge  # noqa: F401
+    from q_parameter import Q_MP as _Q0_MP
+    from wedderburn_jones_markov import y_lambda_at as _y_lambda_at
+    _y_ref = _y_lambda_at(3, _Q0_MP)
     n3 = float(sp.N(Y3.subs(q, Q0), 12))
     n21 = float(sp.N(Y21.subs(q, Q0), 12))
-    check("at q0 the values are the block's quoted 0.5054042, 0.2472979, 0",
-          abs(n3 - 0.5054042) < 5e-8 and abs(n21 - 0.2472979) < 5e-8,
+    check("at q0 the values match independent Wenzl-Markov y_lambda_at (0.5054042, 0.2472979, 0)",
+          abs(n3 - float(_y_ref[(3,)])) < 5e-8 and abs(n21 - float(_y_ref[(2, 1)])) < 5e-8,
           f"y_(3) = {n3:.10f}, y_(2,1) = {n21:.10f}, y_(1^3) = 0 exactly")
 
     # ---- 4. the pre-existing instance is a different, valid inhabitant ------

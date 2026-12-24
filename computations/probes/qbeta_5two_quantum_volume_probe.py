@@ -37,6 +37,7 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 
 from witness_base import WitnessBuilder, q0_comparison  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
@@ -69,20 +70,17 @@ def rogers_complex(z):
 
 
 def saddle(m, seed_y):
-    """Solve the 5₂ saddle (4.13) for (x,y) at meridian m (Newton on y).
-    From eq1: x = y/(m²·? ) — solve the pair jointly by 2-D Newton."""
+    """The 5₂ saddle (4.13) at meridian m: f1 = m²x − y − xy = 0 and
+    f2 = (m²y − 1)(y − 1) − m²(m²x − y) = 0.
+
+    Eliminating x (x = y/(m² − y) from f1, so m²x − y = y²/(m² − y)) leaves the cubic
+    −m²y³ + (m⁴ + 1)y² − (m⁴ + m² + 1)y + m² = 0 in y. Its roots are certified
+    (``certified_poly_roots``: disjoint inclusion discs), and the branch is the
+    root nearest ``seed_y``, the continuation of the geometric root."""
     m2 = m * m
-    def F(v):
-        x, y = v[0], v[1]
-        f1 = m2 * x - y - x * y
-        f2 = (m2 * y - 1) * (y - 1) - m2 * (m2 * x - y)
-        return mp.matrix([f1, f2])
-    # seed x from eq1 at the seed y: x(m²−y)=y ⇒ x=y/(m²−y)
-    x0 = seed_y / (m2 - seed_y)
-    sol = mp.findroot(lambda x, y: (m2 * x - y - x * y,
-                                    (m2 * y - 1) * (y - 1) - m2 * (m2 * x - y)),
-                      (x0, seed_y))
-    return mp.mpc(sol[0]), mp.mpc(sol[1])
+    ys = certified_poly_roots([-m2, m2 * m2 + 1, -(m2 * m2 + m2 + 1), m2])
+    y = min(ys, key=lambda r: abs(r - seed_y))
+    return mp.mpc(y / (m2 - y)), mp.mpc(y)
 
 
 def complex_volume(x, y):

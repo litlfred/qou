@@ -1,0 +1,44 @@
+{
+ "eps_F_MeV": "35.02305653",
+ "U1": {
+  "n": 13,
+  "mean_Delta_AME": "-1.8537616",
+  "LE": {
+   "mean_Delta": "3.0516833",
+   "miss": "6.4755871"
+  },
+  "LE_P": {
+   "mean_Delta": "1.2510684",
+   "miss": "5.6135688"
+  },
+  "LE_m": {
+   "mean_Delta": "0.05886331",
+   "miss": "4.0243305"
+  },
+  "LE_mP": {
+   "mean_Delta": "-1.7417516",
+   "miss": "3.5669078"
+  }
+ },
+ "J1_label_improves_U1": true,
+ "J2_label_worsens_U2": false
+}
+{
+ "n_pairs": 32,
+ "LE": {
+  "mean_abs_err": "9.9333583",
+  "sign_agree": 24
+ },
+ "LE_P": {
+  "mean_abs_err": "9.2593592",
+  "sign_agree": 26
+ },
+ "LE_m": {
+  "mean_abs_err": "5.51049",
+  "sign_agree": 25
+ },
+ "LE_mP": {
+  "mean_abs_err": "5.5596779",
+  "sign_agree": 24
+ }
+}

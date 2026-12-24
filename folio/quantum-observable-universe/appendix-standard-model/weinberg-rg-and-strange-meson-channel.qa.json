@@ -51,8 +51,24 @@
         "reviewed_at": "2026-12-18T16:24:56.609Z",
         "reviewed_sha": "6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365",
         "evidence": "Re-review after the Lean-only fix (uncommitted worktree diff, WeinbergAngleRgAndStrangeMesonChannel.lean:920-928,942-944). The item-2 conjunct of weinberg_rg_and_strange_meson_channel_package now reads h1 → h2 → hem → (6*invAEM = 16*invAU + 22*t ∧ (3*invAEM = 8*invAU + 11*t → invAEM*sinSqW = invA2 → 24*invAEM*sinSqW = 9*invAEM - 109*t ∧ 24*invAEM*(1-sinSqW) = 15*invAEM + 109*t)). That matches .md:12 exactly: the first identity uses the three evolution laws only, and the s_W^2 identities add the two extra hypotheses. Proved by ⟨hg.1, hg.2.2⟩ from georgi_quinn_weinberg_cleared_running (:276). Items 1, 3 and 4 are unchanged and match, as in my previous entry: the beta defs (:148-174) are the .md:3 polynomials; splitBundleMinDeg = (n-1)+2a+b; the Weyl qDimSl3U is division-free (:499); the q-integer, factorial and formal-glide identities hold over R with q in R^×. The narrative (-proof.md:1-7) explains the linear combination for item 2, the summand lower bounds forcing equality for item 3, and the q q^-1 = 1 reductions for item 4. It cites no Lean names. No measured values in the package. Non-blocking: the 'over Q, b1 = 41/10 ...' gloss at .md:10 is read as an interpretation of the cleared values, not a separate claim. Compile: module rc=0, sibling .lean rc=0; #print axioms package = [propext, Classical.choice, Quot.sound]; no sorry (the only 'sorry' match is the '0 sorry' docstring)."
+      },
+      {
+        "field_hash": {
+          "md": "22b808b8e5c1",
+          "ts": "19bd380d7d1e",
+          "lean": "bde3a2c63c30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:30.552Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Term only: x+y-xy is the multiplicative formal group; the Lean glide definition is unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
       }
     ]
   },
-  "updated_at": "2026-12-18T16:24:56.609Z"
+  "updated_at": "2026-12-22T20:13:30.552Z"
 }

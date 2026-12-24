@@ -47,7 +47,7 @@ from math import comb, factorial
 
 import mpmath as mp
 
-mp.mp.dps = 60
+_WORK_DPS = 70
 
 
 def partitions(n: int, m: int | None = None):
@@ -177,6 +177,11 @@ def check_C(n: int) -> tuple[float, float]:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _run()
+
+
+def _run() -> int:
     print("A. group-algebra inverse of the square law vs hook-formula kernel")
     okA = True
     resA = []

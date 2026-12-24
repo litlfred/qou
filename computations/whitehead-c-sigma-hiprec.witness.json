@@ -31,5 +31,14 @@
   "best_match": "2^{-3/4}",
   "best_match_digits": 20,
   "note": "Structural claim c_\u03c3=2^{-3/4} TESTED numerically here; DERIVATION from adjoint Reidemeister torsion is a separate step (see whitehead_torsion_1loop.py). NOT wired.",
-  "timestamp": "2026-08-02T09:46:12+00:00"
+  "timestamp": "2026-12-23T17:09:08+00:00",
+  "scriptFile": "whitehead_c_sigma_hiprec.py",
+  "scriptHash": "951e139c91b3",
+  "scriptCommitSha": "81aeb8821efaf47d7fa3f77e96becdd17887276a",
+  "commitSha": "81aeb8821efaf47d7fa3f77e96becdd17887276a",
+  "engine": "python",
+  "computedAt": "2026-12-23T17:09:08.622863+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

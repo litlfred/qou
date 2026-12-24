@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-24T12:08:16.163062+00:00",
-  "commitSha": "7c94ebd0bebe6071124416b4a43f81f665429ff2",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T23:47:10.007675+00:00",
+  "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
   "assertions": [
     {
       "name": "multiterm_t4_cannot_rescue_l6a4",
@@ -17,7 +17,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "Closed-form H_3(q_0) traces agree with 6-basis normal-form reduction to < 1e-75."
     }
   ],
@@ -25,23 +25,21 @@
   "durationMs": 0,
   "computation": "multiterm-cost-he3-l6a4-probe",
   "scriptFile": "multiterm_cost_he3_l6a4_probe.py",
-  "scriptHash": "be14b17714b4",
-  "scriptCommitSha": "7c94ebd0bebe6071124416b4a43f81f665429ff2",
+  "scriptHash": "cd15a174a3ef",
+  "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "56872bc54313b172"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

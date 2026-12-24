@@ -182,36 +182,36 @@ def _markov_trace_mpf(
     `pn.chi_lambdas_braid_mpfr` (MPFR at the requested dps). Returns
     `mp.mpf` at exactly `dps` significant digits.
     """
-    mp.mp.dps = max(mp.mp.dps, dps)
-    if isinstance(q, mp.mpf):
-        q_mpf = q
-        q_str = mp.nstr(q, dps + 5, strip_zeros=False)
-    elif isinstance(q, str):
-        q_mpf = mp.mpf(q)
-        q_str = q
-    else:
-        # float / int — DOC THIS AS LOSSY at the call site
-        q_mpf = mp.mpf(repr(q))
-        q_str = repr(q)
+    with mp.workdps(max(mp.mp.dps, dps)):
+        if isinstance(q, mp.mpf):
+            q_mpf = q
+            q_str = mp.nstr(q, dps + 5, strip_zeros=False)
+        elif isinstance(q, str):
+            q_mpf = mp.mpf(q)
+            q_str = q
+        else:
+            # float / int — DOC THIS AS LOSSY at the call site
+            q_mpf = mp.mpf(repr(q))
+            q_str = repr(q)
 
-    braid = braid_word_for_knot(knot_name)
-    n = n_strands_for_knot(knot_name)
-    shapes = _partitions_of(n)
+        braid = braid_word_for_knot(knot_name)
+        n = n_strands_for_knot(knot_name)
+        shapes = _partitions_of(n)
 
-    # y_λ at mpf precision
-    if convention == "wenzl":
-        y_mpf = [
-            y_lambda_wenzl_bridge_numeric(lam, q_str, dps=dps)
-            for lam in shapes
-        ]
-    else:  # q_schur
-        y_mpf = [_q_schur_y_lambda_mpf(tuple(lam), q_mpf, n) for lam in shapes]
+        # y_λ at mpf precision
+        if convention == "wenzl":
+            y_mpf = [
+                y_lambda_wenzl_bridge_numeric(lam, q_str, dps=dps)
+                for lam in shapes
+            ]
+        else:  # q_schur
+            y_mpf = [_q_schur_y_lambda_mpf(tuple(lam), q_mpf, n) for lam in shapes]
 
-    # χ_λ via MPFR-precision Rust kernel
-    chi_strs = pn.chi_lambdas_braid_mpfr(shapes, braid, q_str, dps=dps)
-    chi_mpf = [mp.mpf(s) for s in chi_strs]
+        # χ_λ via MPFR-precision Rust kernel
+        chi_strs = pn.chi_lambdas_braid_mpfr(shapes, braid, q_str, dps=dps)
+        chi_mpf = [mp.mpf(s) for s in chi_strs]
 
-    return sum(y_mpf[i] * chi_mpf[i] for i in range(len(shapes)))
+        return sum(y_mpf[i] * chi_mpf[i] for i in range(len(shapes)))
 
 
 def _markov_trace_f64(

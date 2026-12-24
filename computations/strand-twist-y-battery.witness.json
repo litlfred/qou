@@ -1,8 +1,8 @@
 {
   "engine": "python-fractions",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-08-04T10:15:41.165249+00:00",
-  "commitSha": "d7b06c6ae84d8ac92e2efcb28d5dd9e5f67e1c0b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:08:38.743988+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "survivors_count",
@@ -33,24 +33,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 17,
   "computation": "strand-twist-y-battery",
   "scriptFile": "strand_twist_y_battery.py",
   "scriptHash": "60c03656b3ae",
-  "scriptCommitSha": "3764ae3c5cd0d1d3176503834871fbc3e83f7535",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/strand_twist_y_battery.py"
+    ],
+    "reproduce": "python3 -u computations/strand_twist_y_battery.py"
   },
   "description": "EXPLORATORY strand-twist hypercharge battery (def:strand-twist-datum steps b/c, beans qou-4tul/qou-q377): helon-style candidate-space enumeration for Y = 2(T/3 - I3) against the SM first-generation spectrum, Baez-Huerta Z6 compatibility, and nucleon-doublet GMN. Candidate-space feasibility only — NOT wired, NOT a derivation; conj:sm-hypercharge-invariant stays open.",
   "data": {

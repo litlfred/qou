@@ -94,7 +94,8 @@ set_compute_dps()
 q0 = Q_MP
 qi = 1 / q0
 h = q0 - qi
-m_e = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+m_e = +_CODATA_M_E
 
 # Wenzl Schur-principal parameters (Q = q², Markov z pinned) — the CANONICAL y_λ (markov module).
 Q = q0 ** 2

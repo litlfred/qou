@@ -312,7 +312,6 @@ open Coalgebra TensorProduct
 include hΔ in
 lemma repr_comul (w : U) (M N : ι →₀ ℕ) :
     (b.tensorProduct b).repr (comul (R := R) w) (M, N) = b.repr w (M + N) := by
-  classical
   have hb : ∀ J, (b.tensorProduct b).repr (comul (R := R) (b J)) (M, N) = b.repr (b J) (M + N) := by
     intro J
     have hp : ∀ p : (ι →₀ ℕ) × (ι →₀ ℕ),
@@ -333,7 +332,6 @@ lemma repr_comul (w : U) (M N : ι →₀ ℕ) :
 include hΔ in
 /-- The counit on the basis: `ε(δx^J) = [J = 0]`. -/
 lemma counit_basis (J : ι →₀ ℕ) : counit (R := R) (b J) = if J = 0 then 1 else 0 := by
-  classical
   have h := congrArg (fun x => b.repr (TensorProduct.lid R U x) 0)
     (rTensor_counit_comul (R := R) (b J))
   simp only [hΔ, map_sum, LinearMap.rTensor_tmul, TensorProduct.lid_tmul,

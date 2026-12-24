@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from exact_cuts import cos_deg_cut, dec, div, hull, sqrt_cut  # noqa: E402
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 W = json.loads((HERE.parent / "master-atlas-80dps.witness.json").read_text())["data"]
 nuc = {(r["Z"], r["A"]): F(str(r["M_constituent_MeV"])) for r in W["nuclide_summary"]}
@@ -79,6 +80,6 @@ for k, p in PRED.items():
 extra = dict(theta_h2o_deg=dec((theta_deg, theta_deg)), cos_theta=dec(COS, 12))
 out = dict(bean="qou-zf3d", preregistration="computations/benchmarks/PREREGISTRATION_normal_modes_zf3d.md", rows=rows, extra=extra,
            blind_all_pass=all(r["passed"] for r in rows if r["blind"] and r["passed"] is not None))
-(HERE / "normal-modes-zf3d.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "normal-modes-zf3d.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
 for r in rows: print(r)
 print(extra, "BLIND PASS" if out["blind_all_pass"] else "BLIND FAIL")

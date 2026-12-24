@@ -66,8 +66,16 @@
   "verdict": "EXCLUDED, scope-(b), by a proved invariant. eps of any typed-crossing word is q^m*([2]_q/2)^c. epsNPq carries the factor (q^2-2q-1), so it vanishes at the SILVER RATIO q = 1+sqrt2, where [2]_q/2 = sqrt2 exactly. A typed-word difference vanishing there forces (1+sqrt2)^(m1-m2) = (sqrt2)^(c2-c1); absolute norms in Z[sqrt2] (|N(1+sqrt2)|=1, |N(sqrt2)|=2) force c1=c2 then m1=m2, making the difference identically zero -- which epsNPq is not. So NO difference of typed-crossing words has counit epsNPq, and the corpus's description of Delta is inconsistent with its own asserted counit. Either the prose is wrong (Delta is not such a difference, and the real element is still unexhibited) or epsNPq is wrong (and with it Q_A and the ladder phase). NOT adjudicated here. The control confirms the argument does not prove too much: chi_block_3 IS such a difference and correctly survives. Excludes ONLY this class -- colour-weighted crossings fall outside the normal form, and A=1 nucleon words carry none.",
   "witness": {
     "scriptPath": "computations/qbeta/qbeta_single_wrap_element_cannot_exist_probe.py",
-    "scriptHash": "c4b4d2806567",
-    "commitSha": "976a6bcada335aa588bf27abcc564ec3bd75c793",
-    "generatedAt": "2026-08-26T07:07:00.992616+00:00"
-  }
+    "scriptHash": "76f693c58475",
+    "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+    "generatedAt": "2026-12-22T19:01:19.666977+00:00"
+  },
+  "scriptFile": "qbeta_single_wrap_element_cannot_exist_probe.py",
+  "scriptHash": "76f693c58475",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "computedAt": "2026-12-22T19:01:19.909661+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

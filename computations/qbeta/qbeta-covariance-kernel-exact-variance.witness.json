@@ -71,8 +71,13 @@
     }
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
     "producer": "computations/qbeta/qbeta_covariance_kernel_exact_variance_probe.py",
-    "elapsed_s": 2.677
-  }
+    "elapsed_s": 2.647
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:58.414241+00:00",
+  "scriptFile": "qbeta_covariance_kernel_exact_variance_probe.py",
+  "scriptHash": "3ecfa9a93067",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

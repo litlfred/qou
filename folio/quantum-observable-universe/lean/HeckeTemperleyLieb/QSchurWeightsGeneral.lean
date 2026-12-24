@@ -11,8 +11,8 @@ are uniquely determined by Frobenius positivity + Wenzl normalisation:
 
   y_λ(q) = q^{c(λ)} / [n]_q!
 
-Proof: induction on n using Wenzl's branching rule (Theorem 5 of
-[wenzl1988]). Base case n=2 proved sorry-free in PR #1298.
+Proof: induction on n using a branching rule (compare
+Proposition 3.3 and Lemma 3.4 of [wenzl1988]). Base case n=2 proved sorry-free in PR #1298.
 
 Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors"
 Ref: [ram1991] Ram, "A Frobenius formula for the characters"
@@ -45,9 +45,10 @@ private theorem foldl_step_congr {α β : Type*} (f g : β → α → β) (l : L
     where μ = λ with one removable cell deleted, and content(cell)
     is the content (j-i) of that cell.
 
-    This is [wenzl1988] Theorem 5. The class axiomatizes it so that
-    the inductive proof can proceed formally. -/
--- Ref: [wenzl1988] Theorem 5 (branching rule for Markov weights)
+    The rule of [wenzl1988], Proposition 3.3(a), is a sum over all the boxes that
+    can be added to μ; this one-term rule is not stated there. The class axiomatizes
+    it so that the inductive proof can proceed formally. -/
+-- Ref: [wenzl1988] Proposition 3.3(a), Lemma 3.4 (branching of the Markov weights, as a sum)
 class WenzlBranching (q : ℝ) where
   weight : Partition → ℝ
   branching : ∀ (lam : Partition) (μ : Partition) (i j : ℕ),
@@ -97,7 +98,7 @@ theorem contentSum_add_cell (μ : Partition) :
   rw [htail, hfold]
   simp [cellContent, Partition.length]
 
--- Ref: [wenzl1988] Theorem 5 + induction
+-- Ref: [wenzl1988] Lemma 3.4, Theorem 3.6(a)
 -- Ref: [ram1991] Theorem 3.8
 /-- **THEOREM (q-Schur weight — base case, derived).** Conditional on the
     `WenzlBranching` data, the closed form `y_λ = q^{c(λ)} / [n]_q!` holds at
@@ -125,7 +126,7 @@ theorem qSchur_weight_base (q : ℝ) (hq : 1 < q) [W : WenzlBranching q] :
     The base case `qSchur_weight_base` is derived above; the full statement
     (the inductive step across all `λ`) is the open part of
     `prop:q-schur-y-lambda-closed-form` and is *named*, not asserted, here. -/
--- Ref: [wenzl1988] Theorem 5 + induction
+-- Ref: [wenzl1988] Lemma 3.4, Theorem 3.6(a)
 -- Ref: [ram1991] Theorem 3.8
 def qSchur_weight_closed_form (q : ℝ) [W : WenzlBranching q] : Prop :=
   ∀ lam : Partition, W.weight lam = q ^ (contentSum lam) / qFactorial q lam.size
@@ -138,7 +139,7 @@ def qSchur_weight_closed_form (q : ℝ) [W : WenzlBranching q] : Prop :=
     Stated honestly as a `Prop` over a supplied list `parts` of the
     partitions of `n` (the §3b-cond carrier; not asserted).  Follows from the
     q-analog of Burnside's identity `Σ_λ (f^λ)² q^{c(λ)} = [n]_q!`. -/
--- Ref: [wenzl1988] equation (1.5)
+-- Ref: [wenzl1988] §3 (normalisation tr(1) = 1)
 def qSchur_normalisation (q : ℝ) [W : WenzlBranching q] (parts : List Partition) : Prop :=
   (parts.map (fun lam => qDim q lam * W.weight lam)).sum = 1
 

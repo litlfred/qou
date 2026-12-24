@@ -34,7 +34,6 @@ from pathlib import Path
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 80
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 q, p0, p1, p01 = sp.symbols("q phi0 phi1 phi01")
@@ -45,6 +44,11 @@ br2 = q + 1 / q
 
 
 def main():
+    with mp.workdps(max(80, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main():
     sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
     from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin (owner directive 2026-08-07)
     q0 = sp.Rational(Q_50_DIGIT_STR)

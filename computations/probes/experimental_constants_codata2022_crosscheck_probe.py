@@ -6,7 +6,7 @@ against the primary CODATA-2022 table (`library/codata-2022/values.json` and
 `library/revmodphys97025002pdf/RevModPhys.97.025002.pdf.pdf`, [codata2022]) for
 bean qou-f0qa.
 
-Verifies at `mp.dps = 80` (zero `float64`, zero parameter fitting):
+Verifies at 80 decimal digits (zero `float64`, zero parameter fitting):
   1. Every CODATA-2022 value & 1-sigma uncertainty exported by
      `experimental_constants.py` (`M_E_MEV`, `M_P_MEV`, `M_N_MEV_CODATA_DIRECT`,
      `M_N_MINUS_P_MEV`, `MU_OVER_E`, `TAU_OVER_E`, `G_F_MEV`) matches the
@@ -190,8 +190,8 @@ def main() -> int:
         "Q_BETA_MEV_codata2022_direct": fmt(q_beta_codata_direct),
         "Q_BETA_MEV_codata2022_err": fmt(q_beta_codata_err),
         "ame_vs_codata_qbeta_z_score": fmt(z_score_ame_vs_codata),
-        "retained_deliberate_determinations": {
-            "ALPHA_EM_INV_cs_recoil_2018": fmt(_ec.ALPHA_EM_INV),
+        "alpha_em_inv": {  # ALPHA_EM_INV moved to CODATA 2022 (owner card 2026-12-22)
+            "ALPHA_EM_INV": fmt(_ec.ALPHA_EM_INV),
             "ALPHA_EM_INV_codata2022_table": table["inverse-fine-structure-constant"]["value"],
         },
     })

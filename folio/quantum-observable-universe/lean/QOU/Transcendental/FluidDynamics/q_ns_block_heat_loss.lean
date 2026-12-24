@@ -52,6 +52,8 @@ of `e`. (This paragraph is a heuristic, not a theorem.)
 
 The proofs use real analysis (`Real.exp`, limits, dominated convergence for series), so
 this file lives in `QOU/Transcendental/`. No empirical value enters any proof.
+
+The remaining 3 archimedean statement(s) of this file are one per module in the `q_ns_block_heat_loss/` chain (one archimedean step per module, per the precedent of #16146); import `QOU.Transcendental.FluidDynamics.q_ns_block_heat_loss.NoUniformLoss` for all of them.
 -/
 
 namespace QOU.FluidDynamics.QNsBlockHeatLoss
@@ -85,46 +87,5 @@ theorem nuQ_one : nuQ 1 = 0 := by simp [nuQ]
 theorem continuousAt_blockEig (n : ℕ) : ContinuousAt (fun q => blockEig q n) 1 := by
   unfold blockEig jk
   fun_prop (disch := norm_num)
-
-/-- Each mode's lost fraction tends to 0 as `q → 1`. -/
-theorem mode_tendsto (e : ℕ → ℝ) (T : ℝ) (n : ℕ) :
-    Tendsto (fun q => e n * (1 - Real.exp (-(2 * nuQ q * blockEig q n * T)))) (𝓝 1)
-      (𝓝 0) := by
-  have hν : ContinuousAt nuQ 1 := by unfold nuQ; fun_prop (disch := norm_num)
-  have h : ContinuousAt (fun q => e n * (1 - Real.exp (-(2 * nuQ q * blockEig q n * T)))) 1 := by
-    have := continuousAt_blockEig n
-    fun_prop
-  have h1 : e n * (1 - Real.exp (-(2 * nuQ 1 * blockEig 1 n * T))) = 0 := by simp [nuQ_one]
-  simpa [h1] using h.tendsto
-
-/-- **No energy loss in the limit.** -/
-theorem blockLoss_tendsto_zero {e : ℕ → ℝ} (he : ∀ n, 0 ≤ e n) (hs : Summable e) {T : ℝ}
-    (hT : 0 ≤ T) : Tendsto (blockLoss e T) (𝓝[>] 1) (𝓝 0) := by
-  have key := tendsto_tsum_of_dominated_convergence (𝓕 := 𝓝[>] (1 : ℝ))
-    (f := fun q n => e n * (1 - Real.exp (-(2 * nuQ q * blockEig q n * T))))
-    (g := fun _ => (0 : ℝ)) (bound := e) hs
-    (fun n => (mode_tendsto e T n).mono_left nhdsWithin_le_nhds) ?_
-  · simpa [blockLoss, tsum_zero] using key
-  · filter_upwards [self_mem_nhdsWithin] with q hq n
-    have hq1 : (1 : ℝ) < q := hq
-    have hx : 0 ≤ 2 * nuQ q * blockEig q n * T :=
-      mul_nonneg (mul_nonneg (by linarith [nuQ_nonneg hq1.le]) (blockEig_nonneg (by linarith) n)) hT
-    have hexp_le : Real.exp (-(2 * nuQ q * blockEig q n * T)) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (by linarith)
-    have hexp_pos := Real.exp_pos (-(2 * nuQ q * blockEig q n * T))
-    rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (he n) (by linarith))]
-    nlinarith [he n]
-
-/-- **No uniform energy loss.** On no window `(1, q₀]` is the loss bounded below by a
-`δ > 0`. So the hypothesis of `alpha_ge_one_of_anomaly` fails for the linear block flow. -/
-theorem no_uniform_loss {e : ℕ → ℝ} (he : ∀ n, 0 ≤ e n) (hs : Summable e) {T : ℝ}
-    (hT : 0 ≤ T) {q₀ δ : ℝ} (hq₀ : 1 < q₀) (hδ : 0 < δ) :
-    ¬ ∀ q ∈ Set.Ioc 1 q₀, δ ≤ blockLoss e T q := by
-  intro h
-  have hev : ∀ᶠ q in 𝓝[>] (1 : ℝ), blockLoss e T q < δ :=
-    (blockLoss_tendsto_zero he hs hT).eventually (gt_mem_nhds hδ)
-  have hwin : ∀ᶠ q in 𝓝[>] (1 : ℝ), q ∈ Set.Ioc 1 q₀ := Ioc_mem_nhdsGT hq₀
-  obtain ⟨q, hlt, hmem⟩ := (hev.and hwin).exists
-  exact absurd (h q hmem) (not_le.mpr hlt)
 
 end QOU.FluidDynamics.QNsBlockHeatLoss

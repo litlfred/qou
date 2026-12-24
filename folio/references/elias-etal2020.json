@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "elias-etal2020",
+  "type": "book",
+  "title": "Introduction to Soergel Bimodules",
+  "author": [
+    {
+      "family": "Elias",
+      "given": "Ben"
+    },
+    {
+      "family": "Makisumi",
+      "given": "Shotaro"
+    },
+    {
+      "family": "Thiel",
+      "given": "Ulrich"
+    },
+    {
+      "family": "Williamson",
+      "given": "Geordie"
+    }
+  ],
+  "collection-title": "RSME Springer Series",
+  "collection-number": "5",
+  "publisher": "Springer",
+  "publisher-place": "Cham",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-030-48826-0",
+  "URL": "https://doi.org/10.1007/978-3-030-48826-0",
+  "note": "Only the zbMATH review of this book is held (Zbl 07243231, 5 pp), at library/07243231/; the book itself is not held. Bibliographic data from that review and the publisher's page, read 2026-12-22."
+}

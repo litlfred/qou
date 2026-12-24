@@ -6,6 +6,7 @@ export default proof({
   uses: ["conj:depth-2-identification-bloch-suslin"],
   cites: ["suslin1991"],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Bean qsb4: the group defined in Step 1 was the pre-Bloch group P(F) (symbols modulo the five-term relation) under the name Bloch group. Suslin's theorem is about the kernel of {x} -> x ∧ (1-x) in it. The definition and the domain of the regulator are corrected, and the condition on the combinations is added to the scope. The conjecture is unchanged." },
     {
       kind: "note",
       date: "2026-11-24",
