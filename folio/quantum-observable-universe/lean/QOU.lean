@@ -153,6 +153,7 @@ import BraidKnotOctonion.Model.GLnClosureLift
 import BraidKnotOctonion.Model.GLnCrossCheck
 import BraidKnotOctonion.Model.GLnDatum
 import BraidKnotOctonion.Model.GLnFaithful
+import BraidKnotOctonion.Model.GLnKernelIdeal
 import BraidKnotOctonion.Model.GLnLift
 import BraidKnotOctonion.Model.GLnOSFaithful
 import BraidKnotOctonion.Model.GLnRMatrix
