@@ -7,7 +7,7 @@ import QOU.Transcendental.MathlibExt.FaddeevIntegral.HalfPlaneValueEq
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.HalfPlaneValueAdd
 
 /-!
-# `FaddeevExtensionBound`, step 4 of 5: `bound_of_strip`
+# `FaddeevExtensionBound`, step 4 of 6: `bound_of_strip`
 
 One archimedean step per module; the overview is in `FaddeevExtensionBound.lean`.
 

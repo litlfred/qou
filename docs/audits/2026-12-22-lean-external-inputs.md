@@ -47,9 +47,9 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.MassTheory.TetrahedronDimerPacking.CEGNoOverlap` | arxiv-1001.0586v3#theorem:1 | open | 1 | none |
 | `QOU.Observations.BianeConcentration.BianeTheorem1` | arxiv-math-0006111v2#theorem:1 | open | 0 | none |
 | `QOU.Observations.BianeConcentration.BianeTheorem2` | arxiv-math-0006111v2#theorem:2 | open | 0 | none |
-| `QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17` | modularqholonomicmodules#theorem:1.7 | open | 0 | none |
-| `QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17a` | modularqholonomicmodules#theorem:1.7 | open | 1 | none |
-| `QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17b` | modularqholonomicmodules#theorem:1.7 | open | 1 | none |
+| `QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17` | modularqholonomicmodules#theorem:1.7 | concluded (`QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17`, 2026-12-24) | 0 | none |
+| `QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17a` | modularqholonomicmodules#theorem:1.7 | concluded (`QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17a_holds`, 2026-12-24) | 1 | none |
+| `QOU.QCalculus.GaroufalidisWheelerFigureEight.GWTheorem17b` | modularqholonomicmodules#theorem:1.7 | concluded (`QOU.QCalculus.GaroufalidisWheelerFigureEight.gwTheorem17b`, 2026-12-24) | 1 | none |
 | `QOU.QCalculus.GaroufalidisWheelerHypergeometric.GWTheorem14` | modularqholonomicmodules#theorem:1.4 | open | 0 | none |
 | `QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15` | modularqholonomicmodules#theorem:1.5 | reduced | 0 | none |
 | `QOU.QCalculus.GaroufalidisWheelerPochhammerModule.GWTheorem15Monodromy` | modularqholonomicmodules#theorem:1.5 | concluded | 1 | none |
