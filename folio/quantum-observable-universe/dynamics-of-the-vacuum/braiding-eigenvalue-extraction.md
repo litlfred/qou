@@ -1,0 +1,7 @@
+Let $R$ be a nonzero commutative ring, let $V$ be the :refterm[fundamental object]{#fundamental-object}, and suppose that $1$ and the braiding $\beta = c_{V,V}$ form a basis of $A = \mathrm{End}(V \otimes V)$ over $R$. Over a field this says that $A$ is two-dimensional and that $\beta$ is not a scalar. Then $\beta$ satisfies a quadratic relation $\beta^2 = a\beta + b$ with $a, b \in R$, and these coefficients are unique; assume the Hecke normalisation $b = 1$. Let $q \in R$ be a root of $X^2 - aX - 1$ and call it the :refterm[aether parameter]{#aether-parameter}. Over a field such a $q$ is the same as an eigenvalue of $\beta$, a point of its spectrum. Then:
+
+1. $q$ is a unit, with inverse $q^{-1} = q - a$, so the relation reads $\beta^2 = (q - q^{-1})\beta + 1$.
+2. For $\lambda \in R$, the element $\lambda - \beta$ is invertible exactly when $(\lambda - q)(\lambda + q^{-1})$ is a unit of $R$. In particular $q$ and $-q^{-1}$ lie in the spectrum of $\beta$. Over a field they are the whole spectrum, and they coincide exactly when $q^2 = -1$.
+3. The braiding satisfies the Hecke relation $(\beta - q)(\beta + q^{-1}) = 0$ in $A$.
+
+Over a field, suppose $V \otimes V = S^2 V \oplus \Lambda^2 V$ with both summands non-zero, scalar endomorphisms and no morphisms between them. Then $\mathrm{End}(V \otimes V)$ is two-dimensional and, by the [Hecke relation for the braiding](#prop:braiding-hecke-relation), the braiding acts by scalars $\lambda_\pm$. If $\lambda_+\lambda_- = -1$ and $\lambda_+^2 \neq -1$, it is not a scalar, and the hypotheses hold with $b = 1$.

@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "3d–3d correspondence — Hecke partition functions on hyperbolic 3-manifolds ↔ 3d $\\mathcal{N}{=}2$ gauge theories",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element"
+    "papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element",
+    "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture"
   ],
   "cites": [
     "references/dimofte-gaiotto-gukov2014",

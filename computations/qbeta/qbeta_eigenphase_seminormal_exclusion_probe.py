@@ -144,10 +144,17 @@ to decide anything.  No float64.  AGENTS.md §"PROBES ARE NOT EXEMPT".
 from __future__ import annotations
 
 import itertools
+from pathlib import Path
 import sys
 
-import mpmath as mp
-import sympy as sp
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
+import mpmath as mp  # noqa: E402
+import sympy as sp  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(85)
 
 q = sp.symbols("q", positive=True)
 
@@ -238,8 +245,7 @@ def main() -> int:
     )
 
     # ---- 5. the target is not among them (numerical separation only) ----
-    mp.mp.dps = 40
-    q0 = mp.mpf("1.1099785827513808")
+    q0 = q_at(85)
     hh = q0 - 1 / q0
     zc = mp.sqrt(q0) / (1 + q0)
     target = 2 * mp.cos((zc - 1) * hh / 2)

@@ -1,13 +1,9 @@
-Because each $V_j$ is $\Delta_q$-stable, $\pi_j \Delta_q = \Delta_q \pi_j$, so the equation splits into one linear ODE on each finite-dimensional space $V_j$.
+A formal solution is pinned down one coefficient at a time: the equation expresses each coefficient through the one before it, and the initial datum fixes the first.
 
-*Existence.* The displayed formula gives a differentiable curve in $V_j$ with $\tfrac{d}{dt}\pi_j u = -\Delta_q \pi_j u$. Only the finitely many $j$ with $\pi_j u_0 \neq 0$ give a nonzero component, so $u(t)$ lies in the algebraic direct sum $V$.
+**Uniqueness of the divided-power solution.** On a divided-power series $\partial_t$ shifts the coefficients down by one, so $\partial_t u = -\Delta_q u$ says $u_{n+1} = -\Delta_q u_n$ for every $n$. If $u$ and $u'$ both solve it with $u_0 = u'_0$, then by induction $u_n = u'_n$ for all $n$: the case $n = 0$ is the initial condition, and $u_{n+1} = -\Delta_q u_n = -\Delta_q u'_n = u'_{n+1}$. Existence is [the previous proposition](#prop:q-heat-equation-exists), so the solution is exactly $u_n = (-\Delta_q)^n u_0$.
 
-*Uniqueness.* Let $u$ be any solution with $u(0) = u_0$ and fix $j$. Put $w(t) = \exp(t\,\Delta_q|_{V_j})\, \pi_j u(t)$. Then
+**Uniqueness of the ordinary solution.** For $\sum c_n t^n$ the equation reads $(n+1)\, c_{n+1} = -\Delta_q c_n$. If $c$ and $c'$ both solve it and agree at index $n$, then $(n+1)\, c_{n+1} = (n+1)\, c'_{n+1}$, and since $n + 1$ divides the unit $(n+1)!$, it is itself a unit and can be cancelled. Induction from $c_0 = c'_0 = u_0$ gives $c = c'$.
 
-$$
-  \dot w(t) \;=\; \exp(t\,\Delta_q|_{V_j})\,\bigl(\Delta_q\, \pi_j u(t) + \tfrac{d}{dt}\pi_j u(t)\bigr) \;=\; 0 ,
-$$
+**Projections commute with $\Delta_q$.** Fix $j$ and $v \in V$, and split $v = \pi_j v + (v - \pi_j v)$, with the first part in $V_j$ and the second in the sum of the other summands. Since $\Delta_q$ preserves every summand, $\Delta_q(\pi_j v)$ lies in $V_j$, where $\pi_j$ acts as the identity, and $\Delta_q(v - \pi_j v)$ lies in the other summands, which $\pi_j$ kills. So $\pi_j \Delta_q v = \pi_j \Delta_q (\pi_j v) + \pi_j \Delta_q(v - \pi_j v) = \Delta_q \pi_j v$.
 
-so $w$ is constant, equal to $w(0) = \pi_j u_0$. Hence $\pi_j u(t) = \exp(-t\,\Delta_q|_{V_j})\,\pi_j u_0$. This holds for every $j$, and $u(t)$ is determined by its projections.
-
-No semisimplicity of $\Delta_q$ is used: the matrix exponential on each $V_j$ handles a non-diagonalisable block as well.
+**The solution component by component.** Applying $\pi_j$ to $u_{n+1} = -\Delta_q u_n$ and using $\pi_j \Delta_q = \Delta_q \pi_j$ gives $\pi_j u_{n+1} = -\Delta_q(\pi_j u_n)$. So the sequence $(\pi_j u_n)_n$ solves the equation with initial datum $\pi_j u_0$, and by uniqueness it equals $\bigl((-\Delta_q)^n \pi_j u_0\bigr)_n$. Since $\pi_j u_0 \in V_j$, the powers of $\Delta_q$ here are powers of the restriction $\Delta_q|_{V_j}$, which is the displayed formula. Nothing here uses that the $V_j$ are finite-dimensional, nor that $\Delta_q$ is diagonalisable on them.

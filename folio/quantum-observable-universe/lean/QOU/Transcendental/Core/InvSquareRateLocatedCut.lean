@@ -1,4 +1,5 @@
 import QOU.Core.InvSqTelescope
+import QOU.Core.InvSquareSeriesLocatedCut
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -30,18 +31,6 @@ The other archimedean statements of this file are one per module in the `InvSqua
 set_option autoImplicit false
 namespace QOU.Transcendental.InvSquareRateLocatedCut
 open QOU.Core.CutLimit
-
-/-- **An explicit rate `C/(n+1)` gives the located cut.** The modulus is `N > C/ε`. -/
-theorem convergesTo_of_inv_rate {a : ℕ → ℝ} {L C : ℝ}
-    (h : ∀ n : ℕ, |a n - L| ≤ C / ((n : ℝ) + 1)) : ConvergesTo a L := by
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N, hN⟩ := exists_nat_gt (C / ε)
-  refine ⟨N, fun n hn => lt_of_le_of_lt (h n) ?_⟩
-  have hn1 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-  have hNn : (N : ℝ) ≤ n := by exact_mod_cast hn
-  rw [div_lt_iff₀ hn1]
-  rw [div_lt_iff₀ hε] at hN
-  nlinarith
 
 /-- The telescoping majorant sums to `2/(n+1)` from index `n` on. -/
 theorem hasSum_telescope_from (n : ℕ) :

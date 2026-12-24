@@ -25,16 +25,22 @@ Audit-only; no production wiring. E₀ = m_e/(q₀(q₀−1)) (CAL-1 + CAL-2).
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
-from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import mpmath as mp
+_REPO = Path(__file__).resolve().parent.parent
+if str(_REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
 
-from _precision import fmt  # noqa: E402
-from q_parameter import Q_MP as Q0  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
+import mpmath as mp
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from codata_constants import (  # noqa: E402
     M_E_MEV as _ME,
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -44,23 +50,22 @@ from codata_constants import (  # noqa: E402
 )
 from experimental_constants import Q_NEUTRON_MEV  # noqa: E402
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
 
 ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
 B_AME = {
-    "2H": float(AME_B_DEUTERON_MEV_VALIDATION),
-    "3H": float(AME_B_TRITIUM_MEV_VALIDATION),
-    "3He": float(AME_B_HE3_MEV_VALIDATION),
-    "4He": float(AME_B_HE4_MEV_VALIDATION),
+    "2H": AME_B_DEUTERON_MEV_VALIDATION,
+    "3H": AME_B_TRITIUM_MEV_VALIDATION,
+    "3He": AME_B_HE3_MEV_VALIDATION,
+    "4He": AME_B_HE4_MEV_VALIDATION,
 }
 
 
 def main() -> int:
-    set_compute_dps()
-    q0 = mp.mpf(str(Q0))
+    set_compute_dps(85)
+    q0 = q_at(85)
     qi = mp.mpf(1) / q0
     E0 = mp.mpf(str(_ME)) / (q0 * (q0 - 1))
-    qbeta_codata = float(Q_NEUTRON_MEV)
+    qbeta_codata = mp.mpf(str(Q_NEUTRON_MEV))
 
     print(f"\n  BAR-EVEN / BAR-ODD BINDING PROBE")
     print(f"  q₀ = {float(q0):.10f}  q₀⁻¹ = {float(qi):.10f}  E₀ = {float(E0):.4f} MeV")
@@ -71,8 +76,8 @@ def main() -> int:
 
     rows = []
     for name, Z, N in ISOTOPES:
-        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
-        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50, max_rows=2)
+        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, dps=85, max_rows=2)
+        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=85, max_rows=2)
         ta0, tf0, tai, tfi = (mp.mpf(str(x)) for x in (ta0, tf0, tai, tfi))
         B0 = E0 * mp.log(tf0 / ta0)
         Bi = E0 * mp.log(tfi / tai)
@@ -90,7 +95,7 @@ def main() -> int:
     mae_even = sum(r[8] for r in rows) / len(rows)
     mae_raw = sum(r[9] for r in rows) / len(rows)
     print(f"\n  MAE: B_even = {float(mae_even)*100:.2f}%   B(q₀) raw = {float(mae_raw)*100:.2f}%")
-    print(f"  Q_β (CODATA) = {qbeta_codata:.4f} MeV  — compare B_odd column "
+    print(f"  Q_β (CODATA) = {float(qbeta_codata):.4f} MeV  — compare B_odd column "
           f"(is the bar-odd part the decay partner?)")
 
     # bar/usual ratio structure (Askey/Rogers-Szegő tell): is tr(q⁻¹)/tr(q₀) a q-power?
@@ -108,8 +113,8 @@ def main() -> int:
     print("|---|--:|:-:|--:|")
     bar_ratio_rows = []
     for name, Z, N, *_ in rows:
-        ta0, _, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
-        tai, _, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=50, max_rows=2)
+        ta0, _, _, _ = tr_m_atom_zn(Z, N, dps=85, max_rows=2)
+        tai, _, _, _ = tr_m_atom_zn(Z, N, q=qi, dps=85, max_rows=2)
         ratio = mp.mpf(str(tai)) / mp.mpf(str(ta0))
         neg = ratio < 0
         kpow = mp.log(abs(ratio)) / mp.log(q0)
@@ -147,7 +152,7 @@ def main() -> int:
                 "of the 2026-08-15 re-pin"
             ),
         },
-        "precision_dps": 50,
+        "precision_dps": 85,
         "context": {
             "tests": "conj:binding-qbeta-complex-volume — does the principled bar-even (P_avg) binding fix the residual that the raw real-anchor B(q₀) leaves?",
             "owner_question": "are we forcing q real / dropping an imaginary part that fixes the binding error?",
@@ -167,9 +172,17 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    _payload = WitnessBuilder.wrap_legacy(
         "binding-bar-even-odd-probe", witness, script_path=__file__, engine="mpmath",
-    ).save()
+    ).build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    out = atomic_write_json(
+        Path(__file__).with_name("binding-bar-even-odd-probe.witness.json"),
+        _payload,
+    )
     print(f"\n  Witness: {out}")
     return 0
 

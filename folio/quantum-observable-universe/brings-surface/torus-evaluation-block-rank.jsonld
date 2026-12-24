@@ -22,7 +22,7 @@
     "hecke-algebra",
     "rank",
     "genus",
-    "scope-b"
+    "structural-obstruction"
   ],
   "text": "torus-evaluation-block-rank.md",
   "provenance": "authored"

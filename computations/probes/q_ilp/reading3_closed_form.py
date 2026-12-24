@@ -43,6 +43,8 @@ def passing_ks(q, kmax: int):
 
 
 def qint(x, n: int):
+    """Classical (one-sided) q-integer [n]_x = 1 + x + ... + x^{n-1}, the
+    bracket in L([n]_x) of QOU.MassTheory.QEhrhart.chapoton_segment."""
     return sum(x ** i for i in range(n))
 
 

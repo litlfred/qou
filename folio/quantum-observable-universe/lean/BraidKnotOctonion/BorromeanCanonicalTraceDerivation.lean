@@ -83,7 +83,7 @@ structure M2 (K : Type*) where
 
 namespace M2
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Matrix product. -/
 def mul (X Y : M2 K) : M2 K :=
@@ -112,101 +112,123 @@ end M2
 /-! ## The rational seminormal (2,1) representation of `H_3(q)` -/
 
 section TwoDimRep
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- `σ₀` in the rational seminormal 2-dim representation. -/
-def sn21_sigma0 (q : K) : M2 K := ⟨q, 0, 1, -q⁻¹⟩
+noncomputable def sn21_sigma0 (q : K) : M2 K := ⟨q, 0, 1, -ri q⟩
 
 /-- `σ₁` in the rational seminormal 2-dim representation. -/
-def sn21_sigma1 (q : K) : M2 K := ⟨-q⁻¹, 1, 0, q⟩
+noncomputable def sn21_sigma1 (q : K) : M2 K := ⟨-ri q, 1, 0, q⟩
 
 /-- `σ₁⁻¹` in the 2-dim representation: `[−q, 1; 0, q⁻¹]`.  Equals the
 Hecke inverse `σ₁ − h·1` entrywise: `−q⁻¹ − h = −q` and `q − h = q⁻¹`. -/
-def sn21_sigma1_inv (q : K) : M2 K := ⟨-q, 1, 0, q⁻¹⟩
+noncomputable def sn21_sigma1_inv (q : K) : M2 K := ⟨-q, 1, 0, ri q⟩
 
-/-- `σ₁ · σ₁⁻¹ = 1` (for `q ≠ 0`). -/
-theorem sn21_sigma1_mul_inv (q : K) (hq : q ≠ 0) :
+/-- `σ₁ · σ₁⁻¹ = 1` (for `q` a unit). -/
+theorem sn21_sigma1_mul_inv (q : K) (hq : IsUnit q) :
     M2.mul (sn21_sigma1 q) (sn21_sigma1_inv q) = M2.one := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma1 sn21_sigma1_inv M2.mul M2.one
-  ext <;> (try field_simp) <;> (try ring)
+  ext
+  · linear_combination e
+  · ring
+  · ring
+  · linear_combination e
 
 /-- **Braid relation** `σ₀σ₁σ₀ = σ₁σ₀σ₁` — the pair is a `B_3`
 representation. -/
-theorem sn21_braid (q : K) (hq : q ≠ 0) :
+theorem sn21_braid (q : K) (hq : IsUnit q) :
     M2.mul (M2.mul (sn21_sigma0 q) (sn21_sigma1 q)) (sn21_sigma0 q)
       = M2.mul (M2.mul (sn21_sigma1 q) (sn21_sigma0 q)) (sn21_sigma1 q) := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 sn21_sigma1 M2.mul
-  ext <;> field_simp <;> ring
+  ext
+  · linear_combination (-ri q - q) * e
+  · linear_combination e
+  · linear_combination (-1 : K) * e
+  · linear_combination (ri q + q) * e
 
 /-- **Hecke quadratic for `σ₀`**: `σ₀² = h·σ₀ + 1` entrywise, i.e. the
 pair descends to `H_3(q)`.  Stated entrywise to avoid extra algebraic
 structure on `M2`. -/
-theorem sn21_hecke_sigma0 (q : K) (hq : q ≠ 0) :
+theorem sn21_hecke_sigma0 (q : K) (hq : IsUnit q) :
     M2.mul (sn21_sigma0 q) (sn21_sigma0 q)
-      = ⟨(q - q⁻¹) * q + 1, 0, (q - q⁻¹) * 1, (q - q⁻¹) * (-q⁻¹) + 1⟩ := by
+      = ⟨(q - ri q) * q + 1, 0, (q - ri q) * 1, (q - ri q) * (-ri q) + 1⟩ := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 M2.mul
-  ext <;> (try field_simp) <;> (try ring)
+  ext
+  · linear_combination e
+  · ring
+  · ring
+  · linear_combination e
 
 /-- **Hecke quadratic for `σ₁`**. -/
-theorem sn21_hecke_sigma1 (q : K) (hq : q ≠ 0) :
+theorem sn21_hecke_sigma1 (q : K) (hq : IsUnit q) :
     M2.mul (sn21_sigma1 q) (sn21_sigma1 q)
-      = ⟨(q - q⁻¹) * (-q⁻¹) + 1, (q - q⁻¹) * 1, 0, (q - q⁻¹) * q + 1⟩ := by
+      = ⟨(q - ri q) * (-ri q) + 1, (q - ri q) * 1, 0, (q - ri q) * q + 1⟩ := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma1 M2.mul
-  ext <;> (try field_simp) <;> (try ring)
+  ext
+  · linear_combination e
+  · ring
+  · ring
+  · linear_combination e
 
 /-- Character of a single generator: `tr(σ₀) = h = q − q⁻¹` (eigenvalue
 content `{q, −q⁻¹}`).  `σ₁` is conjugate to `σ₀` (braid relation), so it
 has the same character. -/
 theorem sn21_trace_sigma0 (q : K) :
-    M2.trace (sn21_sigma0 q) = q - q⁻¹ := by
+    M2.trace (sn21_sigma0 q) = q - ri q := by
   unfold sn21_sigma0 M2.trace
   ring
 
 /-- Character of `σ₀σ₁`: `tr(σ₀·σ₁) = −1`. -/
-theorem sn21_trace_sigma0_sigma1 (q : K) (hq : q ≠ 0) :
+theorem sn21_trace_sigma0_sigma1 (q : K) (hq : IsUnit q) :
     M2.trace (M2.mul (sn21_sigma0 q) (sn21_sigma1 q)) = -1 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 sn21_sigma1 M2.mul M2.trace
-  field_simp
-  norm_num
+  linear_combination (-2 : K) * e
 
 /-- The Borromean word factor `P := σ₀·σ₁⁻¹`: trace `−1 − h²` (for
-`q ≠ 0`). -/
-theorem sn21_trace_borP (q : K) (hq : q ≠ 0) :
+`q` a unit). -/
+theorem sn21_trace_borP (q : K) (hq : IsUnit q) :
     M2.trace (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q))
-      = -1 - (q - q⁻¹)^2 := by
+      = -1 - (q - ri q)^2 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 sn21_sigma1_inv M2.mul M2.trace
-  field_simp
-  ring
+  linear_combination (-2 : K) * e
 
 /-- The Borromean word factor `P := σ₀·σ₁⁻¹` has determinant `1`. -/
-theorem sn21_det_borP (q : K) (hq : q ≠ 0) :
+theorem sn21_det_borP (q : K) (hq : IsUnit q) :
     M2.det (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q)) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold sn21_sigma0 sn21_sigma1_inv M2.mul M2.det
-  field_simp
-  ring
+  linear_combination (ri q * q + 1) * e
 
 /-- **χ^(2,1)(β_Bor) = 2 − 3h⁴ − h⁶** — the 2-dim character of the
 Borromean braid `β_Bor = (σ₀σ₁⁻¹)³`, machine-checked: with
 `P = σ₀σ₁⁻¹`, `τ = tr P = −1 − h²` and `δ = det P = 1`
 (`sn21_trace_borP`, `sn21_det_borP`), the Cayley–Hamilton cube identity
 gives `tr(P³) = τ³ − 3τ = 2 − 3h⁴ − h⁶`. -/
-theorem sn21_chi_borromean (q : K) (hq : q ≠ 0) :
+theorem sn21_chi_borromean (q : K) (hq : IsUnit q) :
     M2.trace (M2.mul
         (M2.mul (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q))
                 (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q)))
         (M2.mul (sn21_sigma0 q) (sn21_sigma1_inv q)))
-      = 2 - 3 * (q - q⁻¹)^4 - (q - q⁻¹)^6 := by
+      = 2 - 3 * (q - ri q)^4 - (q - ri q)^6 := by
   rw [M2.trace_cube, sn21_trace_borP q hq, sn21_det_borP q hq]
   ring
 
 /-- The two 1-dim characters at `β_Bor` are both `1`: `σᵢ ↦ q` sends
 `(σ₀σ₁⁻¹)³ ↦ (q·q⁻¹)³ = 1`, and `σᵢ ↦ −q⁻¹` likewise. -/
-theorem oneDim_chi_borromean (q : K) (hq : q ≠ 0) :
-    (q * q⁻¹)^3 = 1 ∧ ((-q⁻¹) * (-q⁻¹)⁻¹)^3 = 1 := by
-  constructor
-  · field_simp
-  · have hq' : (-q⁻¹ : K) ≠ 0 := by simp [hq]
-    field_simp
+theorem oneDim_chi_borromean (q : K) (hq : IsUnit q) :
+    (q * ri q)^3 = 1 ∧ ((-ri q) * ri (-ri q))^3 = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have hn : IsUnit (-ri q) := hq.ringInverse.neg
+  have e' := Ring.mul_inverse_cancel (-ri q) hn
+  exact ⟨by rw [e, one_pow], by rw [e', one_pow]⟩
 
 end TwoDimRep
 

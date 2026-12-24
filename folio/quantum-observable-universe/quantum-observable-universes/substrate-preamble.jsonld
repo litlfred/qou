@@ -36,5 +36,8 @@
     "references/dabrowski-landi-sitarz-vansuijlekom-varilly2005"
   ],
   "text": "substrate-preamble.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

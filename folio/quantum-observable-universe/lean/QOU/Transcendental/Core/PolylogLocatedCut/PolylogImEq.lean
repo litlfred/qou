@@ -7,7 +7,7 @@ import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeG
 import QOU.Transcendental.Core.InvSquareRateLocatedCut
 import QOU.Transcendental.Core.InvSquareRateLocatedCut.ConvergesToTsumOfAbsLeInvSq
 /-!
-# `PolylogLocatedCut`, step 4 of 8: `polylog_im_eq`
+# `PolylogLocatedCut`, step 7 of 11: `polylog_im_eq`
 
 Split from `QOU.Transcendental.Core.PolylogLocatedCut` so that each module carries one archimedean step
 (owner card 2026-12-11, "Core moves, then split per precedent"; precedent PR c32c2d784).

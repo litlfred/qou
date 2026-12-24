@@ -1,0 +1,1402 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/x5-z5-automorphism",
+    "path": "folio/quantum-observable-universe/brings-surface/x5-z5-automorphism"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "c9ebe84dcade",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:57.476Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:11.363Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "minor",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] Lean proves φ₅ maps 𝒳₅ into 𝒳₅ (sorry-free, over ℂ). \"Automorphism\" (an inverse) and \"order 5\" are not encoded, though both are one-liners. Proof checked: invariance via ζ₅⁵ = 1, order 5 from ζ₅ᵏx = x for all x. `lean.ref` namespace `QOU.HyperellipticQuintic` but the file declares `QOU.X5Z5`, so the ref does not resolve by name"
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "severity": "minor",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. The finding is unchanged at this head.",
+        "notes": "Carried forward from the earlier agent review: [sidecar review 2026-11-15, issue #8030] Lean proves φ₅ maps 𝒳₅ into 𝒳₅ (sorry-free, over ℂ). \"Automorphism\" (an inverse) and \"order 5\" are not encoded, though both are one-liners. Proof checked: invariance via ζ₅⁵ = 1, order 5 from ζ₅ᵏx = x for all x. `lean.ref` namespace `QOU.HyperellipticQuintic` but the file declares `QOU.X5Z5`, so the ref does not resolve by name"
+      },
+      {
+        "field_hash": {
+          "md": "c9ebe84dcade",
+          "ts": "2270ce3f4a15",
+          "lean": "d53a4f2aa996",
+          "lean_statement": "ed3c4cb344ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:35:27.747Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "evidence": "QOU.X5Z5.z5_automorphism_order_five proves phi5 preserves y^2=x^5-1, phi5^[5]=id and exact order 5 via IsPrimitiveRoot; sorry-free. Point at infinity only remarked.",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote brings-surface_seq2.md. Shortened sentences, removed conversational filler, preserved math intact. Enforced declarative style. Fixed cross-block consistency.",
+        "reviewed_at": "2026-07-07T14:26:55.135201Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.135201Z"
+        },
+        "field_hash": {
+          "md": "f1d2e269777c",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e"
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound explicit generation of the Z_5 symmetry group on the hyperelliptic quintic.",
+        "reviewed_at": "2026-07-08T09:42:55.000Z",
+        "reviewed_sha": "2a6334f2f9396c5d1edd11b572464adb585e6d0b",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.454Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no negation-contrast construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.490Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no rhetorical-pivot construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.528Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no em-dash construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.564Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no triples construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.602Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no closing-aphorism construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.648Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no meta-commentary construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.698Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no thesis-restatement construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.738Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no performed-warmth construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.776Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no superlative construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "de762b6c6484",
+          "ts": "3a0f1f9eafb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bs-b5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T12:13:25.811Z",
+        "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
+        "evidence": "Full-text read; no nonspeakable construction found in context."
+      },
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance at this head; the earlier verdict stands."
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance."
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance."
+      }
+    ],
+    "da-arity-conflation": [
+      {
+        "field_hash": {
+          "md": "7de6940d3f28",
+          "ts": "3a0f1f9eafb8",
+          "lean": "2a4a7ed1fa3e",
+          "lean_statement": "b5db48daf456"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read at b7fc183094e: adds 'with zeta_5 a primitive fifth root of unity'. No instance."
+      }
+    ]
+  }
+}

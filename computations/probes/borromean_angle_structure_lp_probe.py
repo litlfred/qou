@@ -690,6 +690,8 @@ def main() -> int:
                 "active_set": data.get("active_set"),
                 "active_names": data.get("active_basis_names"),
                 "duality_gap": data.get("duality_gap"),
+                # the source's exact certificate value, beside its double
+                "duality_gap_str": data.get("duality_gap_exact"),
             }
         else:
             sub = data.get("positive_norm_subspace_solve", {})

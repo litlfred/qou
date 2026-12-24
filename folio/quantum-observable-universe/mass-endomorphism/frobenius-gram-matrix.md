@@ -1,4 +1,4 @@
-## Gram matrix (symbolic in $q$)
+**Gram matrix (symbolic in $q$)**
 
 **Proposition.**
 *Let $h = q - q^{-1}$ and let $z = \mathrm{tr}_M(\sigma_0)$ be the Markov parameter, so that by [the three-strand Markov trace identity](#prop:corrected-markov-trace) the longest-word trace is $e := \mathrm{tr}_M(e^-) = \mathrm{tr}_M(\sigma_0\sigma_1\sigma_0) = hz^2 + z$. The $6 \times 6$ Gram matrix $G_{ij} = \mathrm{tr}_M(b_i \cdot b_j)$ over the normal-form basis $\{1, \sigma_0, \sigma_1, L_+, L_-, e^-\}$ of $H_3(q)$ is*

@@ -53,6 +53,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402 — dps must rise before module constants
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -180,8 +181,7 @@ def main() -> int:
     npade = 40
     p_num, p_den = mp.pade([mp.mpf(c) for c in reg[:npade]],
                            npade // 2, npade // 2 - 1)
-    poles = mp.polyroots([p_den[i] for i in range(len(p_den) - 1, -1, -1)],
-                         maxsteps=200, extraprec=100)
+    poles = certified_poly_roots([p_den[i] for i in range(len(p_den) - 1, -1, -1)])
     target = -q0
     best = min(poles, key=lambda p: abs(p - target))
     dev4 = abs(best - target) / abs(target)
@@ -316,7 +316,10 @@ def main() -> int:
                  f"scheme band on the regular part is {mp.nstr(band/2, 2)}. "
                  f"auditOnly." if ok else
                  "A gate failed — inspect before any claim."))
-    wb.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_PIN  # proton pin, what q_at solves (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "proton", "q0Value": _Q0_PIN,
+                 "q0AnchorReason": "reads q through qou_substrate.constants.q_at, the proton pin"}
+    wb.save(_Q0_STAMP)
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s)")
     print("  witness -> computations/probes/"
           "qbeta-5two-gbar-pole-ladder.witness.json")

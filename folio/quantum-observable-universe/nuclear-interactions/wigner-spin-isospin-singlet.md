@@ -1,0 +1,1 @@
+*Let $V = K^2 \otimes K^2$ be the spin-isospin space of one nucleon, with basis $|s, t\rangle$, $s, t \in \{0, 1\}$. The standard basis of $\Lambda^k V$ is indexed by the $k$-element subsets of these four states. Hence $\dim V = 4$, the four-nucleon totally antisymmetric space $\Lambda^4 V$ is one-dimensional, and $\Lambda^k V = 0$ for every $k > 4$.*

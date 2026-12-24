@@ -65,29 +65,27 @@ import mpmath as mp  # noqa: E402
 
 # Canonical registries (NOT hard-coded literals; per Copilot review on
 # PR #1726 to satisfy the hardcoded-literal audit).
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps, str_at_true_precision  # noqa: E402
+set_compute_dps(85)
+
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
-from experimental_constants import M_E_MEV as M_E_MEV_F  # noqa: E402
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
+    M_E_MEV,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps()
-
-# AME experimental bindings from the validation registry.
+# AME experimental bindings from the validation registry (true sig figs for fmt_datum).
 B_AME = {
     "D":   AME_B_DEUTERON_MEV_VALIDATION,
     "T":   AME_B_TRITIUM_MEV_VALIDATION,
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
-
-# Electron mass from the CAL-1 registry.
-M_E_MEV = mp.mpf(str(M_E_MEV_F))
+_AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 # Substrate q_0 (50dps) from the q_parameter registry.
 Q_0_STR = Q_50_DIGIT_STR
@@ -204,6 +202,7 @@ for atom_key, atom_data in per_atom.items():
         "sum_y_dim_abs_dtheta": str(sum_full),
         "sum_rotation_only": str(sum_rotation_only),
         "sum_growth_only": str(sum_growth_only),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": rows,
     }
 
@@ -268,28 +267,29 @@ for rho_name, rho in rho_candidates.items():
         B_exp = B_AME[atom_key]
         rel_err = abs(B_pred - B_exp) / abs(B_exp)
         per_atom_results[atom_key] = {
-            "sum_S": str(sum_S),
-            "B_pred_MeV": str(B_pred),
-            "B_AME_MeV": str(B_exp),
-            "rel_err": str(rel_err),
+            "sum_S": fmt(sum_S),
+            "B_pred_MeV": fmt(B_pred),
+            "B_AME_MeV": fmt_datum(B_exp, _AME_SIG[atom_key]),
+            "rel_err": fmt(rel_err),
             "closes_within_10pct": bool(rel_err < mp.mpf("0.10")),
         }
         Vol = VOL_K.get(atom_key, mp.mpf(0))
         B_pred_vol = rho * Vol * sum_S
         rel_err_vol = abs(B_pred_vol - B_exp) / abs(B_exp)
         per_atom_vol_results[atom_key] = {
-            "Vol_K_bind": str(Vol),
-            "B_pred_MeV": str(B_pred_vol),
-            "B_AME_MeV": str(B_exp),
-            "rel_err": str(rel_err_vol),
+            "Vol_K_bind": fmt(Vol),
+            "B_pred_MeV": fmt(B_pred_vol),
+            "B_AME_MeV": fmt_datum(B_exp, _AME_SIG[atom_key]),
+            "rel_err": fmt(rel_err_vol),
             "closes_within_10pct": bool(rel_err_vol < mp.mpf("0.10")),
         }
+    rho_val_str = fmt_datum(rho, 11) if rho_name == "rho_v1_m_e" else fmt(rho)
     results[rho_name] = {
-        "rho_value_MeV": str(rho),
+        "rho_value_MeV": rho_val_str,
         "per_atom": per_atom_results,
     }
     volume_scaled_results[rho_name] = {
-        "rho_value_MeV": str(rho),
+        "rho_value_MeV": rho_val_str,
         "per_atom": per_atom_vol_results,
     }
 
@@ -329,10 +329,10 @@ wb.add_data("inputs", {
     "chi_per_atom_witnesses": list(chi_witness_for_atom.values()),
 })
 wb.add_data("substrate_constants", {
-    "q_0": str(q_0),
-    "hbar_q": str(hbar_q),
-    "m_e_MeV": str(M_E_MEV),
-    "mu_0_MeV": str(mu_0),
+    "q_0": str_at_true_precision(q_0),
+    "hbar_q": fmt(hbar_q),
+    "m_e_MeV": fmt_datum(M_E_MEV, 11),
+    "mu_0_MeV": fmt(mu_0),
 })
 wb.add_data("rho_need_reproduced", rho_need_reproduced)
 wb.add_data("per_atom_sums", per_atom_sums)
@@ -352,9 +352,9 @@ if "3He" in volume_scaled_results["rho_v2_mu_0"]["per_atom"]:
     )
     wb.add_assertion(
         "he3_volume_scaled_mu0_rel_err_under_25pct",
-        computed=he3_vol_mu0 * 100,
-        expected=17.4,
-        tolerance=10.0,
+        computed=fmt(he3_vol_mu0 * 100),
+        expected="17.4",
+        tolerance="10.0",
         source=(
             "Best non-fit A≥3 derivation at this resolution: μ₀ · "
             "Vol(L6a4) · Σ y · dim · |Δθ| lands ³He at +17.4 % (no fit; "

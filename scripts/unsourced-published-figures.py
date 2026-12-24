@@ -49,7 +49,10 @@ PUB = re.compile(r"\d+\.\d{7,}")     # published figures worth tracing
 SRC = re.compile(r"\d+\.\d{3,}")     # sources may carry fewer digits
 SRC_GLOBS = ("computations/**/*.py", "computations/**/*.json", "qou-mass/**/*",
              "tools/**/*.py", "folio/**/lean/**/*.lean", "docs/**/*.md")
-PUB_GLOBS = ("content/**/*.md", "content/**/*.ts")
+# Content blocks moved from content/ to folio/<paper>/ (the .ts + .md pair);
+# Lean siblings and generated .jsonld nodes are not published prose.
+PUB_GLOBS = ("folio/*/**/*.md", "folio/*/**/*.ts")
+DEP_GLOBS = ("computations/_deprecated/**/*.py", "fsh-guts/**/computations/**/*.py")
 
 
 def _scan(paths, rx):
@@ -93,7 +96,7 @@ def main() -> int:
     if vals and not _sourced(f"{vals[len(vals) // 2]:.9f}", vals):
         fails.append("a real source value was reported UNSOURCED — the matcher "
                      "is broken")
-    dep = _scan(ROOT.glob("fsh-guts/deprecated/computations/**/*.py"), SRC)
+    dep = _scan([p for g in DEP_GLOBS for p in ROOT.glob(g)], SRC)
     live = _scan([p for p in ROOT.glob("computations/**/*.py")
                   if ("_deprecated" not in str(p) and "fsh-guts" not in str(p))], SRC)
     dep_only = sorted(set(dep) - set(live))
@@ -110,7 +113,8 @@ def main() -> int:
     if args.selftest:
         return 0
 
-    pub = _scan([p for g in PUB_GLOBS for p in ROOT.glob(g)], PUB)
+    pub = _scan([p for g in PUB_GLOBS for p in ROOT.glob(g)
+                 if "/lean/" not in str(p)], PUB)
     dep_pub = sorted(c for c in pub if c in dep and c not in live)
     print(f"\npublished figures with DEPRECATED-only provenance: {len(dep_pub)}")
     for c in dep_pub:

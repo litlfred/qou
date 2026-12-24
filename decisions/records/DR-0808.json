@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L118",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L118",
+      "ref": "docs/coordination/owner-rulings.md#L312",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L312",
       "quote": "Take over all of those. PRS. You have merge and repin for 12 hours … Merge what's green and ready"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 118"
+      "note": "from owner-rulings.md line 312"
     }
   ],
   "summary": "Swarm manager takes over all open PRs with merge and repin authority for 12 hours (to about 12:11Z 2026-12-07)",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L118",
+  "targetLabel": "docs/coordination/owner-rulings.md#L312",
   "tags": {
     "roles": [
       "adjudicator",

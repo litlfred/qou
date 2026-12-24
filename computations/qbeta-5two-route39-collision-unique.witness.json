@@ -1,7 +1,7 @@
 {
   "probe": "qbeta_5two_route39_collision_unique",
   "bean": "qou-glbl",
-  "dps": 70,
+  "dps": 85,
   "pairs_with_lean": [
     "QOU/QBeta/FiveTwoRootLabelling.lean (pairDisc, realRootPath)",
     "QOU/QBeta/FiveTwoRootStructure.lean (two_fifths_lt, W_nonneg_of_disc_nonneg)",
@@ -12,14 +12,14 @@
       "gate": "G1",
       "claim": "THE REDUCTION: pairDisc(phi) * t^2 * (t-1)^2 = E(t) with E(t) = t^4 - 2t^3 + 7t^2 - 6t + 1, so the zeros of pairDisc are the zeros of a QUARTIC IN t. Checked on the arc AND at five values of c OUTSIDE [-1,1] -- the identity is a consequence of `unitCubic c t = 0` alone, not of anything about the arc, and checking it only where it will be used would not have shown that",
       "arc_points": 400,
-      "worst_residual_on_arc": "1.1659186814e-70",
-      "worst_residual_off_arc": "7.47093524003e-71",
+      "worst_residual_on_arc": "1.08581292903e-85",
+      "worst_residual_off_arc": "1.1260282227e-85",
       "pass": true
     },
     {
       "gate": "G2",
       "claim": "E'(t) = 2(2t-1)(t^2 - t + 3), and t^2 - t + 3 has discriminant -11 < 0 so it is positive everywhere. Hence E is strictly DECREASING below t = 1/2 and strictly INCREASING above -- a single minimum, established by a factorisation rather than by locating roots numerically",
-      "worst_residual": "1.15912692209e-69",
+      "worst_residual": "1.02951151789e-84",
       "discriminant_of_the_quadratic_factor": -11,
       "E_at_one_half": "-0.4375",
       "pass": true
@@ -33,7 +33,7 @@
     },
     {
       "gate": "G4",
-      "claim": "\u26a0 E has TWO roots in (0,1), not one. The second is at t = 0.2192, below the arc's range -- `two_fifths_lt` (proved) gives t > 2/5 = 0.4. A uniqueness proof that did not exclude it would be proving something FALSE, and the exclusion is a lemma the tree already has rather than a numeric window",
+      "claim": "⚠ E has TWO roots in (0,1), not one. The second is at t = 0.2192, below the arc's range -- `two_fifths_lt` (proved) gives t > 2/5 = 0.4. A uniqueness proof that did not exclude it would be proving something FALSE, and the exclusion is a lemma the tree already has rather than a numeric window",
       "E_roots_in_unit_interval": [
         "0.219951567142",
         "0.780048432858"
@@ -69,5 +69,14 @@
     "trap": "E has a SECOND root in (0,1), at t = 0.2192. It is excluded by `two_fifths_lt`, which the tree already proves. A uniqueness argument that did not exclude it would be false.",
     "still_needed_in_lean": "the identity, the E' factorisation, and strict monotonicity of t in phi. All three are algebra plus signs already in the tree; none needs a numeric window.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route39_collision_unique_probe.py",
+  "scriptHash": "4304539b94bc",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "engine": "python",
+  "computedAt": "2026-12-16T02:33:30.036182+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

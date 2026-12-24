@@ -21,10 +21,10 @@ q = Q
 delta_m = _NI.M_NEUTRON_MINUS_PROTON_MEV_CODATA2022  # MeV, m_n - m_p = S_dd - S_uu
 
 # Bethe-Weizsäcker coefficients (MeV)
-a_V = 15.56
-a_S = 17.23
-a_C = 0.697
-a_A = 23.29
+a_V = 1556 / 100
+a_S = 1723 / 100
+a_C = 697 / 1000
+a_A = 2329 / 100
 
 # ── Beta-stability line ──────────────────────────────────────────
 #
@@ -115,7 +115,7 @@ print()
 print(f"  {'q':>7}  {'a_C':>7}  {'n(Fe)':>6}  {'n(Pb)':>6}  {'n(U)':>6}  {'n/p(Pb)':>8}")
 print(f"  {'─'*7}  {'─'*7}  {'─'*6}  {'─'*6}  {'─'*6}  {'─'*8}")
 
-for q_test in [1.0001, 1.01, 1.05, 1.10, q, 1.15, 1.20, 1.50, 2.0]:
+for q_test in [10001 / 10000, 1.01, 1.05, 1.10, q, 1.15, 1.20, 1.50, 2.0]:
     a_C_test = (q_test - 1/q_test) * geo_factor
     n_fe = find_stable_A_qou(26, a_C_test) - 26
     n_pb = find_stable_A_qou(82, a_C_test) - 82

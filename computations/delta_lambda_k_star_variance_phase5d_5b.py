@@ -57,8 +57,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 
-from witness_base import WitnessBuilder
+set_compute_dps(85)
+
+from witness_base import WitnessBuilder  # noqa: E402
 # Physical constants come from the registry, never from literals in this file.
 # The hardcoded-literal audit flagged this script `i9_violation` with five
 # hand-typed constants and `imported_codata_names = []`; four of the five
@@ -71,12 +74,13 @@ from codata_constants import (  # noqa: E402
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
 )
-from q_parameter import Q as Q0_FLOAT
-from hecke_characters import chi_lambda_braid, partitions_of, dim_q
-from q_mpmath import set_q, qint, qfac
-from _precision import set_compute_dps  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-set_q(Q0_FLOAT)
+from hecke_characters import chi_lambda_braid, partitions_of, dim_q  # noqa: E402
+from qou_substrate.constants import q_at as _q_proton_at  # noqa: E402 — anchor-independent 85-dps proton pin
+
+Q0_PROTON_MP = _q_proton_at(85)
+Q0_PROTON_STR = mp.nstr(Q0_PROTON_MP, 85, strip_zeros=False)
+
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 
 # Candidate knots (braid words; (p, q)-torus knot family)
@@ -119,13 +123,33 @@ def depth_k(partition: tuple) -> int:
     return len(partition) - 1
 
 
-def chi_K_at_lambda(K_word: list, lam: tuple) -> float:
-    """χ^λ(e_K): evaluate the knot's character on partition λ at q_0."""
+_CHI_CACHE: dict[tuple[tuple[int, ...], tuple[int, ...]], mp.mpf] = {}
+_DIMQ_CACHE: dict[tuple[int, ...], mp.mpf] = {}
+
+
+def _dim_q_85(lam: tuple) -> mp.mpf:
+    key = tuple(lam)
+    val = _DIMQ_CACHE.get(key)
+    if val is None:
+        val = mp.mpf(dim_q(lam, Q0_PROTON_MP))
+        _DIMQ_CACHE[key] = val
+    return val
+
+
+def chi_K_at_lambda(K_word: list, lam: tuple) -> mp.mpf:
+    """χ^λ(e_K): evaluate the knot's character on partition λ at 85-dps proton q_0."""
     if not K_word:
-        return float(dim_q(lam, Q0_PROTON))  # unknot = identity
+        return _dim_q_85(lam)  # unknot = identity
+    key = (tuple(K_word), tuple(lam))
+    cached = _CHI_CACHE.get(key)
+    if cached is not None:
+        return cached
     word_m = [(1 if s > 0 else -1, abs(s)) for s in K_word]
     try:
-        return float(chi_lambda_braid(lam, word_m, q_value=Q0_FLOAT))
+        res_str = chi_lambda_braid(
+            lam, word_m, q_value=Q0_PROTON_STR, precision="mpfr_85dps"
+        )
+        val = mp.mpf(res_str)
     except ImportError:
         # An absent dependency is an ENVIRONMENT failure, never a vanishing
         # character. Swallowing it here silently zeroes every weight, which
@@ -135,15 +159,17 @@ def chi_K_at_lambda(K_word: list, lam: tuple) -> float:
     except Exception as exc:  # genuine numerical failure at this (λ, word)
         print(f"  WARN: chi_lambda_braid failed at lam={lam}: "
               f"{type(exc).__name__}: {exc} -> treating as 0")
-        return 0.0
+        val = mp.mpf(0)
+    _CHI_CACHE[key] = val
+    return val
 
 
 def fr_weight(lam: tuple, K_word: list, n: int, k: int) -> mp.mpf:
     """w̃_λ^(K) = dim_q²(λ) · χ^λ(e_K) / Z_norm, restricted to depth-k partitions of n."""
     if depth_k(lam) != k:
         return mp.mpf(0)
-    dq2 = mp.mpf(str(dim_q(lam, Q0_PROTON))) ** 2
-    chi = mp.mpf(str(chi_K_at_lambda(K_word, lam)))
+    dq2 = _dim_q_85(lam) ** 2
+    chi = chi_K_at_lambda(K_word, lam)
     return dq2 * chi
 
 
@@ -184,7 +210,7 @@ def compute_phi_k_FR(K_atom_chis: dict, K_k_word: list, n: int, k: int) -> mp.mp
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("k-star-variance-phase5d-5b")
     builder.set_description(
         "Phase 5d.5b: variance test of K_k* candidate knots in the "
@@ -197,7 +223,7 @@ def main() -> int:
         "K_1* = 3_1 = electron, K_2* = 5_1 = muon."
     )
     builder.set_content_block("prop:depth-stratified-frobenius-reciprocity")
-    builder.add_parameter("q_0", str(Q0_FLOAT))
+    builder.add_parameter("q_0", fmt(Q0_PROTON_MP))
     builder.add_parameter("K_3_star_fixed", "6_1 (per catalog: chirality)")
 
     # Load χ^λ(β_K_atom) data from existing witnesses (PR #801 format)
@@ -235,7 +261,7 @@ def main() -> int:
     # into the witness, which is what the float64-padding audit sees.
     #
     # Recorded at the registry's own width and consumed as mpf (see ATOMS).
-    builder.add_parameter("M_E_MEV", str(M_E_MEV))
+    builder.add_parameter("M_E_MEV", fmt_datum(M_E_MEV, 11))
 
     # For each (K_1*, K_2*) pair, compute predicted B and variance
     K_candidates = ["unknot", "3_1", "5_1", "7_1", "6_1"]
@@ -268,47 +294,42 @@ def main() -> int:
                 # verbatim into the witness and `json.dump` cannot encode an mpf.
                 # The numeric ratio is kept alongside for the variance below --
                 # stringifying first would make `max`/`min` compare lexically.
-                per_atom_B[atom] = {"B_pred_MeV": str(B_pred),
-                                    "B_AME": str(b_ame),
-                                    "ratio": str(ratio),
+                per_atom_B[atom] = {"B_pred_MeV": fmt(B_pred),
+                                    "B_AME": fmt_datum(b_ame, AME_SIG[atom]),
+                                    "ratio": fmt(ratio),
                                     "ratio_numeric": ratio,
-                                    "phi_1": str(phi_1), "phi_2": str(phi_2),
-                                    "phi_3": str(phi_3)}
+                                    "phi_1": fmt(phi_1), "phi_2": fmt(phi_2),
+                                    "phi_3": fmt(phi_3)}
 
             # Variance = max(ratio) / min(ratio) across atoms
             ratios = [d.pop("ratio_numeric") for d in per_atom_B.values()]
-            valid_ratios = [r for r in ratios if abs(r) > 1e-10]
+            valid_ratios = [r for r in ratios if abs(r) > mp.mpf("1e-10")]
+            variance_mpf = None
             if len(valid_ratios) >= 2:
                 pos_ratios = [r for r in valid_ratios if r > 0]
                 if len(pos_ratios) >= 2:
-                    # float() deliberately: this is a reported diagnostic ratio
-                    # (printed at .4f, sorted, compared against float("inf")),
-                    # not a carried quantity -- mpf has no __format__ and would
-                    # break all three uses.  The precision lives in the per-atom
-                    # values above, which stay mpf.
-                    variance = float(max(pos_ratios) / min(pos_ratios))
-                else:
-                    variance = float("inf")
-            else:
-                variance = float("inf")
+                    variance_mpf = max(pos_ratios) / min(pos_ratios)
 
             results.append({
                 "K_1_star": K1_name, "K_2_star": K2_name, "K_3_star": "6_1",
                 "K_1_particle": KNOT_TO_PARTICLE.get(K1_name, ""),
                 "K_2_particle": KNOT_TO_PARTICLE.get(K2_name, ""),
-                "variance_max_min": variance,
+                "variance_max_min": fmt(variance_mpf) if variance_mpf is not None else "inf",
+                "_sort_key": variance_mpf if variance_mpf is not None else mp.inf,
                 "per_atom": per_atom_B,
             })
 
     # Sort by variance
-    results.sort(key=lambda r: r["variance_max_min"] if r["variance_max_min"] != float("inf") else 1e9)
+    results.sort(key=lambda r: r["_sort_key"])
+    for r in results:
+        r.pop("_sort_key", None)
     builder.add_data("top_30_by_variance", results[:30])
-    builder.add_data("baseline_variance_uniform_plancherel", 1.82)
+    builder.add_data("baseline_variance_uniform_plancherel", fmt_datum("1.82", 3))
 
     print(f"  {'K_1*':<8} {'K_2*':<8} {'variance':>10} {'K_1 particle':<25} {'K_2 particle':<25}")
     for r in results[:15]:
         v = r["variance_max_min"]
-        v_str = f"{v:.4f}" if v != float("inf") else "INF"
+        v_str = f"{float(v):.4f}" if v != "inf" else "INF"
         print(f"  {r['K_1_star']:<8} {r['K_2_star']:<8} {v_str:>10}  "
               f"{r['K_1_particle']:<25} {r['K_2_particle']:<25}")
 
@@ -320,7 +341,7 @@ def main() -> int:
     )
     if lepton_assignment:
         print(f"\n  ⭐ Lepton-generation assignment (K_1*=3_1=e, K_2*=5_1=μ, K_3*=6_1):")
-        print(f"     variance = {lepton_assignment['variance_max_min']:.4f}")
+        print(f"     variance = {float(lepton_assignment['variance_max_min']):.4f}")
         for atom, d in lepton_assignment['per_atom'].items():
             # float() for the console only: these three are stored as strings so
             # the mpf precision survives into the witness, and `.4f` cannot
@@ -350,7 +371,7 @@ def main() -> int:
     n_atoms_expected = len(ATOMS)
     fully_covered = sum(
         1 for r in results
-        if r["variance_max_min"] != float("inf")
+        if r["variance_max_min"] != "inf"
         and len(r["per_atom"]) == n_atoms_expected
     )
     builder.add_data("pairs_fully_covered", fully_covered)
@@ -369,7 +390,7 @@ def main() -> int:
             f"is |K_candidates|² from the declared candidate list, independent "
             f"of the sweep's own output. Goes red if an atom χ-witness is "
             f"missing (WARN + continue above) or a pair degenerates to inf. "
-            f"Best variance: {results[0]['variance_max_min']:.4f} at "
+            f"Best variance: {float(results[0]['variance_max_min']):.4f} at "
             f"K_1* = {results[0]['K_1_star']}, K_2* = {results[0]['K_2_star']}. "
             f"Baseline (uniform Plancherel): 1.82. NOTE the hypothesis under "
             f"test is NOT confirmed — the lepton-generation assignment "

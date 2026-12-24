@@ -53,6 +53,13 @@ ingredient is excluded by it.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import os
 import sys
 from fractions import Fraction
@@ -64,8 +71,9 @@ sys.path.insert(0, str(_HERE.parent))
 import _path_bridge  # noqa: F401,E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp, mpf  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(max(70, mp.dps))  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 import mass_at_3A_proper as M3A  # noqa: E402
 from q_parameter import Q_MP as Q_EXACT  # noqa: E402
@@ -681,7 +689,7 @@ def main() -> int:
 
     out = _HERE.parent / "tower-vhat-markov-parameter.witness.json"
     import json
-    out.write_text(json.dumps(payload, indent=2) + "\n")
+    atomic_write_json(out, payload, indent=2, ensure_ascii=True)
     print(f"\nwrote {out}")
     return 0 if ok else 1
 

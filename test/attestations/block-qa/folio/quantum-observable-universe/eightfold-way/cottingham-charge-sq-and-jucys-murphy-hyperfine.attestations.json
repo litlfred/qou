@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine",
+    "path": "folio/quantum-observable-universe/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3199751650a4",
+          "ts": "0a8e7fa7302c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.542282Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on QOU/EightfoldWay/CottinghamChargeSqAndJucysMurphyHyperfine.lean; lean.ref jucys_murphy_young_content_spectrum_all_irreps axioms [propext, Quot.sound]. Item 3 spectra on repSym/repAlt/repHook (incl. v+=(q+q^-1,1), v-=(0,1)) = l.619; centrality = jucys_murphy_sum_and_product_central (all x), monoid commutation = braid_jucys_murphy_commute; items 1,2,4 are the sibling theorems of the same module named in the status note (three_body_charge_polarization_identity, proton_neutron_..., cottingham_em_shift_strictly_negative (needs only k1+k2>0, weaker than md), cottingham_strong_isospin_sign_opposition, cleared_cottingham_kaplan_manohar_ratio_bridge, heavy_meson_hyperfine_gap_ordering_and_cross_ratio). H3Elem mul checked: T1*T1 = 1+hT1. Narrative proof explains each item. Suggestion only: lean.ref names item 3; a package theorem would cover all four."
+      }
+    ]
+  }
+}

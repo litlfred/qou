@@ -380,7 +380,6 @@ them accounts for at most all `n` cells. This is what turns
 `diagLen_area_bound`'s partial sum into the area constraint `... ≤ n`. -/
 theorem sum_diagLen_le_card (T : ℕ) :
     ∑ c ∈ Finset.range T, diagLen μ c ≤ μ.card := by
-  classical
   have hcard : ∑ c ∈ Finset.range T, diagLen μ c
       = ((Finset.range T).sigma fun c => diagIdx μ c).card := (Finset.card_sigma _ _).symm
   rw [hcard]
@@ -667,7 +666,6 @@ the `A_σ → n/2` limit-shape input that takes the margin from 0.094 % to 7.54 
 theorem sum_diagLen_eq_card_upper {T : ℕ} (hT : μ.rowLen 0 ≤ T) :
     ∑ c ∈ Finset.range T, diagLen μ c
       = (μ.cells.filter (fun p => p.1 ≤ p.2)).card := by
-  classical
   have hcard : ∑ c ∈ Finset.range T, diagLen μ c
       = ((Finset.range T).sigma fun c => diagIdx μ c).card := (Finset.card_sigma _ _).symm
   rw [hcard]
@@ -701,7 +699,6 @@ theorem sum_diagLen_eq_card_upper {T : ℕ} (hT : μ.rowLen 0 ≤ T) :
 theorem sum_diagLen_eq_card_lower {T : ℕ} (hT : μ.colLen 0 ≤ T) :
     ∑ r ∈ Finset.Ico 1 T, diagLen μ.transpose r
       = (μ.cells.filter (fun p => ¬ p.1 ≤ p.2)).card := by
-  classical
   have hcard : ∑ r ∈ Finset.Ico 1 T, diagLen μ.transpose r
       = ((Finset.Ico 1 T).sigma fun r => diagIdx μ.transpose r).card :=
     (Finset.card_sigma _ _).symm
@@ -738,7 +735,6 @@ theorem sum_diagLen_eq_card_lower {T : ℕ} (hT : μ.colLen 0 ≤ T) :
 theorem card_eq_sum_diagLen_add {T T' : ℕ} (hT : μ.rowLen 0 ≤ T) (hT' : μ.colLen 0 ≤ T') :
     μ.card = (∑ c ∈ Finset.range T, diagLen μ c)
       + ∑ r ∈ Finset.Ico 1 T', diagLen μ.transpose r := by
-  classical
   rw [sum_diagLen_eq_card_upper μ hT, sum_diagLen_eq_card_lower μ hT']
   exact (Finset.filter_card_add_filter_neg_card_eq_card (s := μ.cells) _).symm
 
@@ -746,7 +742,6 @@ theorem card_eq_sum_diagLen_add {T T' : ℕ} (hT : μ.rowLen 0 ≤ T) (hT' : μ.
 theorem sum_diagLen_add_transpose {T T' : ℕ} (hT : μ.rowLen 0 ≤ T) (hT' : μ.colLen 0 < T') :
     (∑ c ∈ Finset.range T, diagLen μ c) + ∑ r ∈ Finset.range T', diagLen μ.transpose r
       = μ.card + diagLen μ 0 := by
-  classical
   have hsplit : ∑ r ∈ Finset.range T', diagLen μ.transpose r
       = diagLen μ.transpose 0 + ∑ r ∈ Finset.Ico 1 T', diagLen μ.transpose r := by
     rw [Finset.range_eq_Ico]
@@ -772,7 +767,6 @@ def areaLower : ℕ := ∑ r ∈ Finset.Ico 1 (μ.colLen 0), diagLen μ.transpos
 /-- **The exact area split.** `A₊ + A₋ + D 0 = n`. -/
 theorem areaUpper_add_areaLower_add_diagLen_zero :
     areaUpper μ + areaLower μ + diagLen μ 0 = μ.card := by
-  classical
   have hup : ∑ c ∈ Finset.range (μ.rowLen 0), diagLen μ c = diagLen μ 0 + areaUpper μ := by
     rcases Nat.eq_zero_or_pos (μ.rowLen 0) with h | h
     · have h0 : diagLen μ 0 = 0 := by
@@ -836,7 +830,6 @@ theorem sum_cells_eq_sum_rows {M : Type*} [AddCommMonoid M] (f : ℕ → ℕ →
     {C : ℕ} (hC : μ.colLen 0 ≤ C) :
     ∑ p ∈ μ.cells, f p.1 p.2
       = ∑ i ∈ Finset.range C, ∑ j ∈ Finset.range (μ.rowLen i), f i j := by
-  classical
   rw [Finset.sum_sigma']
   refine Finset.sum_nbij' (fun p => (⟨p.1, p.2⟩ : Σ _ : ℕ, ℕ))
     (fun q => (q.1, q.2)) ?_ ?_ (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
@@ -855,7 +848,6 @@ theorem sum_cells_eq_sum_rows {M : Type*} [AddCommMonoid M] (f : ℕ → ℕ →
 /-- Transposing swaps the coordinates of every cell. -/
 theorem sum_cells_transpose {M : Type*} [AddCommMonoid M] (f : ℕ → ℕ → M) :
     ∑ p ∈ μ.transpose.cells, f p.1 p.2 = ∑ p ∈ μ.cells, f p.2 p.1 := by
-  classical
   refine Finset.sum_nbij' (fun p => (p.2, p.1)) (fun q => (q.2, q.1)) ?_ ?_
     (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
   · rintro ⟨i, j⟩ hp
@@ -907,7 +899,6 @@ theorem two_mul_sum_hookLen {C R : ℕ} (hC : μ.colLen 0 ≤ C) (hR : μ.rowLen
     2 * ∑ p ∈ μ.cells, hookLen μ p.1 p.2
       = (∑ i ∈ Finset.range C, μ.rowLen i * μ.rowLen i)
         + ∑ j ∈ Finset.range R, μ.colLen j * μ.colLen j := by
-  classical
   -- arm and leg totals, grouped by rows and by columns respectively
   have harm : ∑ p ∈ μ.cells, (μ.rowLen p.1 - p.2)
       = ∑ i ∈ Finset.range C, ∑ j ∈ Finset.range (μ.rowLen i), (μ.rowLen i - j) :=
@@ -970,7 +961,6 @@ theorem two_mul_sum_hookLen {C R : ℕ} (hC : μ.colLen 0 ≤ C) (hR : μ.rowLen
 private theorem two_mul_sum_snd {C : ℕ} (hC : μ.colLen 0 ≤ C) :
     2 * ∑ p ∈ μ.cells, p.2 + ∑ i ∈ Finset.range C, μ.rowLen i
       = ∑ i ∈ Finset.range C, μ.rowLen i * μ.rowLen i := by
-  classical
   have h := sum_cells_eq_sum_rows μ (fun _ j => j) hC
   rw [h, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -999,7 +989,6 @@ and this is why: it is just `∑_cells (i + j + 1)` of the final shape.
 It implies `two_mul_sum_hookLen`, since `∑ i = n(λ)` and `∑ j = n(λ')`. -/
 theorem sum_hookLen_eq_sum_coords {C R : ℕ} (hC : μ.colLen 0 ≤ C) (hR : μ.rowLen 0 ≤ R) :
     ∑ p ∈ μ.cells, hookLen μ p.1 p.2 = ∑ p ∈ μ.cells, (p.1 + p.2 + 1) := by
-  classical
   have hn : ∑ i ∈ Finset.range C, μ.rowLen i = μ.card := by
     have h := sum_cells_eq_sum_rows μ (fun _ _ => (1 : ℕ)) hC
     simp only [Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one] at h
@@ -1070,7 +1059,6 @@ theorem sum_cells_upper_eq_sum_diag {M : Type*} [AddCommMonoid M] (f : ℕ → �
     {T : ℕ} (hT : μ.rowLen 0 ≤ T) :
     ∑ p ∈ μ.cells.filter (fun p => p.1 ≤ p.2), f p.1 p.2
       = ∑ c ∈ Finset.range T, ∑ k ∈ Finset.range (diagLen μ c), f k (k + c) := by
-  classical
   rw [Finset.sum_sigma']
   refine Finset.sum_nbij' (fun p => (⟨p.2 - p.1, p.1⟩ : Σ _ : ℕ, ℕ))
     (fun q => (q.2, q.2 + q.1)) ?_ ?_ ?_ ?_ ?_
@@ -1125,7 +1113,6 @@ theorem sum_cells_lower_eq_sum_diag {M : Type*} [AddCommMonoid M] (f : ℕ → �
     {T : ℕ} (hT : μ.colLen 0 ≤ T) :
     ∑ p ∈ μ.cells.filter (fun p => ¬ p.1 ≤ p.2), f p.1 p.2
       = ∑ r ∈ Finset.Ico 1 T, ∑ k ∈ Finset.range (diagLen μ.transpose r), f (k + r) k := by
-  classical
   rw [Finset.sum_sigma']
   refine Finset.sum_nbij' (fun p => (⟨p.1 - p.2, p.2⟩ : Σ _ : ℕ, ℕ))
     (fun q => (q.2 + q.1, q.2)) ?_ ?_ ?_ ?_ ?_
@@ -1175,7 +1162,6 @@ theorem sum_hookLen_eq_diag {C R T T' : ℕ} (hC : μ.colLen 0 ≤ C) (hR : μ.r
       = (∑ c ∈ Finset.range T, (diagLen μ c * diagLen μ c + c * diagLen μ c))
         + ∑ r ∈ Finset.Ico 1 T', (diagLen μ.transpose r * diagLen μ.transpose r
             + r * diagLen μ.transpose r) := by
-  classical
   have hup : ∑ p ∈ μ.cells.filter (fun p => p.1 ≤ p.2), (p.1 + p.2 + 1)
       = ∑ c ∈ Finset.range T, (diagLen μ c * diagLen μ c + c * diagLen μ c) := by
     rw [sum_cells_upper_eq_sum_diag μ (fun i j => i + j + 1) hT]

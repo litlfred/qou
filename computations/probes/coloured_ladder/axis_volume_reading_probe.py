@@ -27,6 +27,7 @@ import math
 from collections import defaultdict
 
 import numpy as np
+import snappy
 
 checks = []
 
@@ -73,7 +74,10 @@ def rcheck(N, t):
 
 LOOP = [3, 2, 1, 1, 2, 3]
 WORDS = {"e": [1, 2, 1], "mu": [1, 1, -2], "tau": [1, 1, 1, 1, -2]}
-VOL = {"mu": 5.33348956690, "tau": 6.35459}
+VOL = {
+    k: float(snappy.Link(braid_closure=WORDS[k] + LOOP).exterior().volume())
+    for k in ("mu", "tau")
+}
 
 
 def framing(N, t):

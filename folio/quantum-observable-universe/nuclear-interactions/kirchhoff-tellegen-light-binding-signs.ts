@@ -11,4 +11,7 @@ export default remark({
   ],
   cites: ["ame2020"],
   tags: ["nuclear-binding", "dineutron", "deuteron", "triton", "three-body-force"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): \", with no Lean\" (the numerical evaluation is not machine-checked)." },
+  ],
 });

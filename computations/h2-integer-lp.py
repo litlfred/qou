@@ -360,65 +360,91 @@ print("=" * 65)
 print("§6. LP DUAL OVER STRAND ORDERINGS (prop:h2-lp-dual-binding)")
 print("=" * 65)
 
-a5 = (q0**5 + qi0**5) / (q0 + qi0)
-b5 = q0**5 - a5 * q0
-V_cov = z                    # tr_M(σ) — covalent inter-atomic crossing
-V_dressed = z * a5 + b5      # tr_M(σ⁵) — dressed intra-atomic crossing
+# §6 runs in mpmath end to end (bean qou-f7af): the orderings' Φ₁ values,
+# the LP inputs and the dual read-back are 50-digit decimals, and the f64
+# names below are float() of those, kept for the prints and the older
+# readers. Was: f64 q0 throughout, f64 t into the solver, f64 duals out.
+from q_parameter import Q_MP as _q_m, Q_INV_MP as _qi_m  # noqa: E402
+from mpmath import mpf as _mpf  # noqa: E402
 
-# Separated reference, .md literal formula:
-#   V^H = −q⁵(q − q⁻¹) + q⁻⁵   (dressed isolated atom)
-V_H_md = -(q0**5) * (q0 - qi0) + qi0**5
-Phi_H_md = float(mp.log(abs(V_H_md)))
-Phi_sep_md = 2 * Phi_H_md
-# Markov-consistent alternative: trace the isolated dressed crossing
-# with the SAME normalisation as the molecular V̂ᵢ (tr_M(σ⁵)). The .md
-# mixes the two conventions; we emit both so the discrepancy is visible.
-Phi_sep_markov = 2 * float(mp.log(abs(V_dressed)))
+with mp.workdps(70):
+    z_m = _q_m**3 / (_q_m**2 + 1)
+    a5_m = (_q_m**5 + _qi_m**5) / (_q_m + _qi_m)
+    b5_m = _q_m**5 - a5_m * _q_m
+    V_cov_m = z_m                    # tr_M(σ) — covalent inter-atomic crossing
+    V_dressed_m = z_m * a5_m + b5_m  # tr_M(σ⁵) — dressed intra-atomic crossing
+    # Separated reference, .md literal formula:
+    #   V^H = −q⁵(q − q⁻¹) + q⁻⁵   (dressed isolated atom)
+    V_H_md_m = -(_q_m**5) * (_q_m - _qi_m) + _qi_m**5
+    Phi_H_md_m = mp.log(abs(V_H_md_m))
+    Phi_sep_md_m = 2 * Phi_H_md_m
+    # Markov-consistent alternative: trace the isolated dressed crossing
+    # with the SAME normalisation as the molecular V̂ᵢ (tr_M(σ⁵)). The .md
+    # mixes the two conventions; we emit both so the discrepancy is visible.
+    Phi_sep_markov_m = 2 * mp.log(abs(V_dressed_m))
+    LN_COV_m = mp.log(abs(V_cov_m))
+    LN_DRESSED_m = mp.log(abs(V_dressed_m))
+
+V_cov = float(V_cov_m)
+V_dressed = float(V_dressed_m)
+Phi_H_md = float(Phi_H_md_m)
+Phi_sep_md = float(Phi_sep_md_m)
+Phi_sep_markov = float(Phi_sep_markov_m)
 
 strands = [("p", 1), ("e", 1), ("p", 2), ("e", 2)]
 
 def ordering_phi(perm):
-    """Φ₁(π) = Σᵢ ln|V̂ᵢ| over the 3 adjacent transfer matrices,
+    """Φ₁(π) = Σᵢ ln|V̂ᵢ| over the 3 adjacent transfer matrices (mpf),
     or None if the ordering is infeasible (p–p / e–e adjacency)."""
-    phi = 0.0
+    phi = _mpf(0)
     for (t1, i1), (t2, i2) in zip(perm, perm[1:]):
         if t1 == t2:
             return None  # no p–p / e–e transfer matrix; covalent constraint fails
-        phi += float(mp.log(abs(V_dressed if i1 == i2 else V_cov)))
+        phi += LN_DRESSED_m if i1 == i2 else LN_COV_m
     return phi
 
-orderings = []   # (name, Φ₁(π))
+orderings_m = []   # (name, Φ₁(π)) at full precision
 for perm in itertools.permutations(strands):
     phi = ordering_phi(perm)
     if phi is not None:
         name = ",".join(f"{t}{i}" for t, i in perm)
-        orderings.append((name, phi))
+        orderings_m.append((name, phi))
 
-names = [name for name, _ in orderings]
-phis = [phi for _, phi in orderings]
+names = [name for name, _ in orderings_m]
+phis_m = [phi for _, phi in orderings_m]
+phis = [float(p) for p in phis_m]
+orderings = list(zip(names, phis))
 n_ord = len(orderings)
 
-# Canonical LP route (occupancy simplex; see routing note above).
-t_vec = np.array(phis, dtype=float)
+# Canonical LP route (occupancy simplex; see routing note above), with
+# decimal-string inputs so the MPFR solver never sees a double.
+t_vec = [mp.nstr(p, 50) for p in phis_m]
+G_id = [["1" if i == j else "0" for j in range(n_ord)] for i in range(n_ord)]
 # Pinned, not `auto`: `auto` picks clarabel-MPFR or scipy-f64 by
 # whether the Rust binary happens to be built, so the same script
-# yields different numbers on different boxes. QOU_REQUIRE_CLARABEL=1
-# makes a missing binary an error rather than a changed answer.
-# Bean `qou/ftuv`.
-lp = solve_operator_selection_lp(t_vec, np.eye(n_ord), 1.0, backend="clarabel")
+# yields different numbers on different boxes. Bean `qou/ftuv`.
+lp = solve_operator_selection_lp(t_vec, G_id, "1", backend="clarabel")
 assert lp.feasible, "ordering-selection LP infeasible (should never happen)"
 
 DUAL_TOL = 1e-9
-y_cov_dual = Phi_sep_md - lp.dual_obj          # dual route (via y0* = Φ₁(π*))
-y_cov_primal = Phi_sep_md - min(phis)          # direct-enumeration primal route
-slacks = [float(s) for s in lp.y_star]         # Φ₁(π) − Φ₁(π*) ≥ 0
+with mp.workdps(70):
+    dual_obj_m = _mpf(lp.dual_obj_str) if lp.dual_obj_str else _mpf(lp.dual_obj)
+    y_cov_dual_m = Phi_sep_md_m - dual_obj_m       # dual route (via y0* = Φ₁(π*))
+    y_cov_primal_m = Phi_sep_md_m - min(phis_m)    # direct-enumeration primal route
+    slacks_m = ([_mpf(s) for s in lp.y_star_str] if lp.y_star_str
+                else [_mpf(s) for s in lp.y_star])  # Φ₁(π) − Φ₁(π*) ≥ 0
+    duality_gap_m = abs(y_cov_primal_m - y_cov_dual_m)
+    y_cov_markov_m = Phi_sep_markov_m - min(phis_m)
+y_cov_dual = float(y_cov_dual_m)
+y_cov_primal = float(y_cov_primal_m)
+slacks = [float(s) for s in slacks_m]
 # Tight constraints of the .md's dual = orderings achieving the ground
 # state (zero slack). NB the solver's own active_set is the complement
 # (indices whose x_π ≥ 0 constraint is pinned with positive price).
 active_idx = [i for i, s in enumerate(slacks) if s <= DUAL_TOL]
 active_names = [names[i] for i in active_idx]
-duality_gap = abs(y_cov_primal - y_cov_dual)
-y_cov_markov = Phi_sep_markov - min(phis)
+duality_gap = float(duality_gap_m)
+y_cov_markov = float(y_cov_markov_m)
 
 print(f"  feasible orderings: {n_ord} (of {math.factorial(4)} permutations)")
 print(f"  V̂_cov = z = {float(V_cov):.10f},  V̂_dressed = z·a₅+b₅ = {float(V_dressed):.10f}")
@@ -484,6 +510,12 @@ w.add_data("active_set", active_idx)
 w.add_data("primal_obj", float(y_cov_primal))
 w.add_data("dual_obj", float(y_cov_dual))
 w.add_data("duality_gap", float(duality_gap))
+# 50-digit companions of the six fields above (bean qou-f7af).
+w.add_data("y0_star_str", mp.nstr(y_cov_dual_m, 50))
+w.add_data("y_star_str", [mp.nstr(x, 50) for x in slacks_m])
+w.add_data("primal_obj_str", mp.nstr(y_cov_primal_m, 50))
+w.add_data("dual_obj_str", mp.nstr(y_cov_dual_m, 50))
+w.add_data("duality_gap_str", mp.nstr(duality_gap_m, 50))
 w.add_data("lp_dual_orderings", {
     "orderings": names,
     "phi1": [float(p) for p in phis],

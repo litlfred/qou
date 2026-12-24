@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/aether-coend-growth-and-tl-trace",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/aether-coend-growth-and-tl-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "61928879b01a",
+          "ts": "90fe06157840",
+          "lean": "4f9f56219caf",
+          "proof_md": "0c561627370a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot05-ihvf-b7w0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T12:48:00.000Z",
+        "reviewed_sha": "471e3815215a84a521019bbafa8383185b32ac1f",
+        "notes": "Verified 1-to-1 item-by-item equivalence between thm:aether-coend-growth-and-tl-trace (Items 1-3) and prf:aether-coend-growth-and-tl-trace against Stage-T2 QOU.BraidsAndKnots.FibreRankTwoAndE0Closure (fibre_rank_two_and_e0_closure_package, exterior_qdim_one_polynomial_factorization, ordered_q_unit_bounds, exterior_qdim_one_forces_qdim_two_ordered, axiom5a_exterior_unit_pins_convention_D_and_h3_weights, six_mul_coendRank_eq_cubic_of_two, coendRank_le_cube_of_two, four_pow_le_coendRank_of_three_le, rank_le_coendRank, polyBounded_coendRank_iff_eq_two, aether_coend_growth_discharges_rank_two, u1_strictly_exceeds_backup_e0_and_tower_pos, proton_scales_incompatible_pole_order_with_e0) over [CommRing R] and [LinearOrder R] [IsStrictOrderedRing R] with 0 sorry, 0 [Field], 0 Matrix, 0 ModuleCat, 0 classical, and 0 Real/Complex imports."
+      },
+      {
+        "field_hash": {
+          "md": "12b7a42cfb0c",
+          "ts": "90fe06157840",
+          "lean": "4f9f56219caf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:41:14.544624Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: 'Convention-D trace' renamed 'two-row Markov trace' in item 1 heading (335b8a7db81). lean/QOU/BraidsAndKnots/FibreRankTwoAndE0Closure.lean compiles (EXIT 0; FibreRankGrowthDischarge olean built in private overlay); fibre_rank_two_and_e0_closure_package :461 and polyBounded_coendRank_iff_eq_two :338 axioms propext/Classical.choice/Quot.sound. Package hypotheses are exactly the statement's (ordered domain, 1<q, 1<=a, unit inverses, three balanced q-integer relations, d_S+d_L=b_N^2, d_L b_2=b_N b_{N-1}, d_L=1, trace and three Wedderburn equations, non-negative CG ranks, polynomial bound on coendRank, s+1=n^2, (1-q_i)^3 M_1 = q_i(1+q_i)); conclusions match items 1-3 (RankNaturality n s 1 = s+1=n^2 and s-1=n). Item 1 also holds without the growth hypothesis (axiom5a_exterior_unit_pins_convention_D_and_h3_weights :218), as the statement says; the equivalence with N46 is polyBounded_coendRank_iff_eq_two. Proof .md explains the factorisation (a-q^2)(a+q^2)(aq-1)(aq+1), the sum-of-squares growth argument and the cleared scale identities."
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T12:34:25.600422+00:00",
+  "commitSha": "4ac98e297a9a76dad9114da54e4c6481c39cda1d",
+  "assertions": [
+    {
+      "name": "n50_cleared_algebraic_relations_rho_and_d_thomas",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NilssonThomasChamberAndIsotropicTotality.n50_thomas_in_seven_magic_chamber"
+    },
+    {
+      "name": "n50_d_thomas_in_both_cones_and_within_1_over_3000_of_11_over_500",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NilssonThomasChamberAndIsotropicTotality.n50_thomas_in_seven_magic_chamber"
+    },
+    {
+      "name": "n50_d_thomas_reproduces_all_seven_magic_numbers_zero_fp",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "RibbonTwistSpinOrbitShapeAndWindow.zero_fp_seven_magic_gaps_dominate_all_nonmagic_up_to_184"
+    },
+    {
+      "name": "n20_jet_skein_factorisation_and_commring_borromean_cubic_reduction",
+      "computed": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NilssonThomasChamberAndIsotropicTotality.skein_nilpotent_of_jet_nilpotent & borromean_p12_eq_depressed_cubic"
+    },
+    {
+      "name": "n20_viete_closed_form_borromean_root_exact_to_85dps",
+      "computed": "6.142359377356164205228474430982583659728510620497968511034347955464822858996287540126e-94",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Closed-form Viete root y = (4/sqrt(3)) cos((1/3) arccos(3 sqrt(3)/16)) of y^3 - 4y - 1 = 0"
+    },
+    {
+      "name": "n20_rational_sign_flip_bracket_and_positive_energy_denominator",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NilssonThomasChamberAndIsotropicTotality.borromean_markov_numerator_sign_change_and_energy_pos"
+    },
+    {
+      "name": "n64_b4_reflection_kills_s4_cross_terms_and_cleared_laplacian_identity",
+      "computed": "9.802259867636790247482559710266604068259580115600321318580919231520177485536186766113e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NilssonThomasChamberAndIsotropicTotality.b4_forces_isotropic_euclidean_symbol & cleared_imaginary_laplacian_eq_neg_sq"
+    },
+    {
+      "name": "n64_n65_quartic_anisotropy_order_and_sixth_order_sinh_remainder",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NilssonThomasChamberAndIsotropicTotality.b4_quartic_anisotropy_witness & N65 4 sinh^2(lambda/2) expansion"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "ntable-n50-n20-n64",
+  "scriptFile": "ntable_n50_n20_n64_probe.py",
+  "scriptHash": "542df2331f80",
+  "scriptCommitSha": "4ac98e297a9a76dad9114da54e4c6481c39cda1d",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_n50_n20_n64_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_n50_n20_n64_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of three Wave-2 Named-Choice reductions (NilssonThomasChamberAndIsotropicTotality.lean): (1) N50 raw-normalised Thomas spin-orbit candidate D_Thomas(q_0) = (q_0 - 1)/(4 q_0^2) inside both the Mayer-Jensen intruder cone and the 7/7 zero-false-positive magic-gap chamber (0.02014, 0.02556) with |D_Thomas(q_0) - 11/500| < 1/3000; (2) N20 Artinian jet-ring skein nilpotence h^{N+1} = q^{-(N+1)}(q+1)^{N+1}(q-1)^{N+1} and exact closed-form Viete root q_zero in (111/100, 2) of the Convention-D Borromean Markov numerator P_12(q) = q^6(y^3 - 4y - 1) contrasted with strictly positive fidelity energy denominator; (3) N64/N65 4D hypercubic B_4 signed-permutation isotropy killing b(sum k_mu)^2 and setting the leading quartic lattice artefact (a/xi)^2 / 12 = (ln q_0)^2 / 12 alongside |Q_bulk(q_0)|.",
+  "auditOnly": "docs/audits/2026-12-16-ntable-n50-n20-n64-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "output_dps": 85,
+    "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "n50_thomas_candidate_and_seven_magic_chamber": {
+      "selected": "none",
+      "rho_q1_kenyon_85dps": "1.220371714060093647035206192241378733027349814785481208309459472436701890639539561308",
+      "c_kenyon_q0_85dps": "0.06710737577110122308032156023605603475230229985213533274580148999109248600371709734840",
+      "d_thomas_raw_normalised_85dps": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206618510",
+      "d_nilsson_11_over_500": "0.02200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "d_raychev1998_u_q3_fit": "0.02194800000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "abs_diff_d_thomas_sub_11_over_500": "0.0003161323974958585071520150848354527740522722035119682846135787587042034545220661851035",
+      "bound_one_over_3000": "0.0003333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "rel_pct_vs_11_over_500": "1.436965443162993214327341294706603518419419106872583111879903448655470247827573568652",
+      "rel_pct_vs_raychev1998": "1.677293591652353322179766196625901102844323872389139259219877705049222956634163409438",
+      "exact_chamber_d_slice_lower_at_cK": "0.02013656494918218327640989209180659660789485222534423208841687304657652660740274874838",
+      "exact_chamber_d_slice_upper_at_cK": "0.02556004526198518445193541873847166179270014679907246804760435042496335017045002749032",
+      "min_twice_magic_gap_at_d_thomas": "0.7037565780018764358787969453009476219432224132971127047888833874153976919559093757469",
+      "max_twice_nonmagic_gap_at_d_thomas": "0.6144920484118930018501888849616058108470133244830648316504290723805808781378211110065",
+      "zero_fp_magic_dominance_margin": "0.08926452958998343402860806033934181109620908881404787313845431503481681381808826474041",
+      "top7_gap_closures_up_to_184": [
+        2,
+        8,
+        20,
+        28,
+        50,
+        82,
+        126
+      ],
+      "scope_conclusion": "Proves over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] that the zero-parameter raw-normalised Thomas candidate 4 q^2 D_Thomas = q - 1 (from N43 clauses (b) and (d)) together with 2 C_K = rho (q - 1) lies strictly inside both InMayerJensenIntruderCone and InZeroFPSevenMagicGapChamber, reproducing all 7 spherical magic closures [2, 8, 20, 28, 50, 82, 126] with zero false positives and |D_Thomas(q_0) - 11/500| = 3.1613e-4 < 1/3000 (+1.437%); honest scope note: this certifies window compatibility and N50->N43 reduction candidate without deriving N43's raw radial overlap independently."
+    },
+    "n20_jet_totality_and_borromean_markov_zero": {
+      "jet_factorisation_max_residual": "2.340838177346099163577924706929338284957511669397091658168577726930191638336999824743e-97",
+      "borromean_p12_and_cubic_reduction_residual": "2.996272867003006929379743624869553004745614936828277322455779490470645297071359775671e-95",
+      "borromean_omega_num_at_q0": "8.119784414161146322763042165105050784336963429067918735190257859795438025367673781840",
+      "borromean_energy_num_at_q0": "8.108126672653851051264203211075188925900721419286359452305555823993992768612351226262",
+      "borromean_channel_fidelity_x1_at_q0": "0.9999978813650094188691839712748865962429002544193626202975930351617673784926206711647",
+      "depressed_cubic_root_y_zero_closed_form": "2.114907541476755798515614060708543968123756263387176208658987111839571202959207342942",
+      "borromean_markov_root_q_zero_closed_form": "1.658753978836889654858336336104758296924521804465814901088363745925141834051974719186",
+      "p12_residual_at_q_zero": "6.142359377356164205228474430982583659728510620497968511034347955464822858996287540126e-94",
+      "omega_num_residual_at_q_zero": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-95",
+      "energy_num_at_q_zero_strictly_positive": "18.01655890996926882482161428407129824662826381110440882452834955139059012110829764934",
+      "fidelity_x1_at_q_zero_bounded": "6.730606823034100270565056929503692209296564487956567352419199526569314948951952336759e-192",
+      "neg_p12_at_111_over_100": "7.552554210480276578260079000000000000000000000000000000000000000000000000000000000000",
+      "neg_p12_at_8_over_5": "23.16082970214400000000000000000000000000000000000000000000000000000000000000000000000",
+      "neg_p12_at_83_over_50": "-0.7091758496470468307394560000000000000000000000000000000000000000000000000000000000000",
+      "neg_p12_at_2": "-1301.000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "scope_conclusion": "Proves h = q^-1(q + 1)(q - 1) so (q - 1)^{N+1} = 0 forces h^{N+1} = 0 in every Artinian jet quotient (exact t-adic slot termination without analytic convergence hypothesis), reduces the palindromic degree-12 Borromean Markov numerator P_12(q) over [CommRing R] to the depressed cubic y^3 - 4y - 1 in y = q^2 + q^-2 - 1, certifies the exact closed-form Viete root q_zero = 1.6587539788... in (8/5, 83/50) subset (111/100, 2) where omega_num vanishes, and proves the cleared fidelity energy denominator remains strictly positive for all q > 0."
+    },
+    "n64_b4_hypercubic_isotropy_and_lattice_artefact": {
+      "s4_anisotropic_test_value": "2530.000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "b4_sign_averaged_isotropic_value": "2088.000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "b4_sign_average_residual": "0.0",
+      "quartic_hypercubic_sum_k4_minus_norm4_on_test_k": "-4446.000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "lambda0_ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "correlation_length_xi_over_a_85dps": "9.583985973431364818325232867608594331248481828498427398390365935091715194783851525278",
+      "leading_4d_lattice_artefact_a_over_xi_sq_div_12": "0.0009072488263996826700228146800348744975572352113456050962425320797381884419484378722644",
+      "abs_bulk_quantum_pressure_4sinh2_half_lambda": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "second_order_expansion_lam2_mul_1_add_lam2_div_12": "0.01089686312199223525878331097153934569730757300255710819174438856957577688400254245724",
+      "sixth_order_remainder_exact": "0.000000003585130064493708667120323470191933175481575808572188037335046251346713597450315195044",
+      "sixth_order_taylor_term_lam6_div_360": "0.000000003584433128887623033261879792398117091369340993785049688582646551082439567304891405976",
+      "scope_conclusion": "Proves over [CommRing R] (with 2 regular) that while bare S_4 coordinate permutation invariance admits the 2-parameter family a sum k_mu^2 + b(sum k_mu)^2, adding per-axis reflection invariance k_mu -> -k_mu (hypercubic group B_4) forces every off-diagonal bilinear coefficient to vanish and leaves unique Euclidean c sum k_mu^2 at quadratic order, pushing anisotropy strictly to quartic order sum k_mu^4 with leading scale (a/xi)^2 / 12 = 9.0725e-4 at q_0."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

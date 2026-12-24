@@ -210,7 +210,9 @@ theorem lrCoeff_eq_zero_of_not_support {la mu nu : YoungDiagram}
 theorem card_bot : (⊥ : YoungDiagram).card = 0 := by
   simp [YoungDiagram.card]
 
-open scoped Classical in
+local instance decEqYoungDiagram : DecidableEq YoungDiagram :=
+  fun a b => decidable_of_iff (a.cells = b.cells) YoungDiagram.ext_iff.symm
+
 /-- **`c^ν_{λ ∅} = δ_{ν λ}`.** -/
 theorem lrCoeff_bot_right (la nu : YoungDiagram) :
     lrCoeff la ⊥ nu = if nu = la then 1 else 0 := by

@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.MultiTetVolumeConcave
+import QOU.Transcendental.BraidKnotOctonion.MultiTetVolumeConcave.M004VolConcaveOn
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyMaximum
 
 /-!
@@ -33,6 +34,9 @@ Archimedean (ℝ).
 
 -- Ref: [rivin1994] https://doi.org/10.2307/2118572 (volume maximisation on the
 --      angle-structure polytope)
+
+Archimedean step: T3 `tetVol_le_regular`. The remaining 3 statement(s) of this file are one per module in the `M004VolumeMaximum/` chain; import `QOU.Transcendental.BraidKnotOctonion.M004VolumeMaximum.TotalVolRegularPoint` for all of them.
+
 -/
 
 namespace QOU.Knot.M004VolumeMaximum
@@ -49,36 +53,5 @@ theorem tetVol_le_regular {p : ℝ × ℝ} (hp : p ∈ tetSimplex) :
     tetVol p ≤ tetVol ((Real.pi / 3, Real.pi / 3) : ℝ × ℝ) :=
   volChart_isMaxOn_regular hp
 
-/-- **Existence: the regular point maximises the m004 volume functional** on the
-m004 angle polytope. -/
-theorem regularPoint_isMax :
-    ∀ z ∈ m004Polytope, totalVol z ≤ totalVol regularPoint := by
-  intro z hz
-  simp only [totalVol, Fin.sum_univ_two, regularPoint, Matrix.cons_val_zero,
-    Matrix.cons_val_one]
-  exact add_le_add (tetVol_le_regular (hz.1 0)) (tetVol_le_regular (hz.1 1))
-
-/-- **Existence and uniqueness together.** A point of the m004 polytope maximises
-`totalVol` there if and only if it is the regular point. The `←` direction is
-`regularPoint_isMax`; the `→` direction is `m004Vol_maximizer_unique`, which the
-existence result makes non-vacuous. -/
-theorem isMax_iff_regular {p : Fin 2 → ℝ × ℝ} (hpK : p ∈ m004Polytope) :
-    (∀ z ∈ m004Polytope, totalVol z ≤ totalVol p) ↔ p = regularPoint := by
-  constructor
-  · intro hp
-    exact m004Vol_maximizer_unique hpK hp m004_regular_mem regularPoint_isMax
-  · rintro rfl
-    exact regularPoint_isMax
-
-/-- The maximum value is `2·Cl₂(π/3)` — twice the regular tetrahedron's
-Lobachevsky sum (`volChart_max_value`). A value of the analytic functional only;
-see the module docstring. -/
-theorem totalVol_regularPoint :
-    totalVol regularPoint = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
-  have h : tetVol ((Real.pi / 3, Real.pi / 3) : ℝ × ℝ) = ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) :=
-    volChart_max_value
-  simp only [totalVol, Fin.sum_univ_two, regularPoint, Matrix.cons_val_zero,
-    Matrix.cons_val_one, h]
-  ring
 
 end QOU.Knot.M004VolumeMaximum

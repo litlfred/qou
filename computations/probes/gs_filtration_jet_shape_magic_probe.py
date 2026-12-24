@@ -106,6 +106,8 @@ PRECISION: exact over Q. Term counts are integers; fractions are
 NO-FLOAT64 discipline is satisfied structurally.
 """
 from __future__ import annotations
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 
 import argparse
 import os
@@ -114,9 +116,9 @@ import time
 from fractions import Fraction
 from math import comb  # float64-ok: exact integer binomial coefficient
 
-sys.path[:0] = ['/home/user/qou/computations/probes',
-                '/home/user/qou/computations',
-                '/home/user/qou/computations/substrate']
+sys.path[:0] = [_os_rr.path.join(_REPO, 'computations/probes'),
+                _os_rr.path.join(_REPO, 'computations'),
+                _os_rr.path.join(_REPO, 'computations/substrate')]
 
 from symbolic_nf_q_degree_magic_probe import (  # noqa: E402
     build_atom_nf_lau, ground_state_ordering, hm_lau, lau_one,

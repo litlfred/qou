@@ -1,3 +1,4 @@
+import QOU.QuantumGroup.PodlesWeitzenbock
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -6,13 +7,11 @@ import Mathlib.Tactic.NormNum
 /-!
 # QOU.PodlesSpinorCurvature — trace and scalar part of the Podleś spinor curvature
 
-On the Podleś sphere the Weitzenböck formula reads `𝒟² = Δ^𝕊 + c(R)` with
-`c(R) = s⁻¹ · diag(q², q⁻²)`, `s = q² + q⁻²`, and the scalar curvature is
-`r = [2]_q (q⁶ + q⁻⁶) / s` with `[2]_q = q + q⁻¹`
-([mesland-rennie2024] Thm 5.5, Prop 5.6, Prop 4.3).
-
-Ring-first: `q⁻¹` and `s⁻¹` are carried as units `qi`, `si` with `q * qi = 1`
-and `s * si = 1`; no fractions appear.
+`podles_spinor_curvature` is the whole proposition over a commutative ring in which `q` and `q² + q⁻²` are invertible:
+the Weitzenböck formula `𝒟² = Δ + c(R)` with `c(R) = w · diag(q², q⁻²)`, `w = (q² + q⁻²)⁻¹`, the scalar curvature
+`r = w [2] (q⁶ + q⁻⁶)`, and the comparison of the two. The geometry is proved in `QOU.QuantumGroup.PodlesForms` and
+`QOU.QuantumGroup.PodlesWeitzenbock`; `podles_spinor_curvature_trace` is the comparison alone, with `q⁻¹` and
+`(q² + q⁻²)⁻¹` carried as named inverses `qi`, `si`.
 
 LaTeX label: `prop:podles-spinor-curvature-trace`
 -/
@@ -67,5 +66,30 @@ theorem podles_spinor_curvature_trace {R : Type*} [CommRing R]
     · ring
   · intro h
     linear_combination q ^ 2 * s * h - q ^ 2 * (q ^ 2 - qi ^ 2) * hsi + (q * qi + 1) * hq
+
+open QOU.QuantumGroup.PodlesStrongGrading QOU.QuantumGroup.PodlesSpinorDirac QOU.QuantumGroup.PodlesForms in
+/-- **The spinor curvature of the Podleś sphere.** Let `q` be a unit of a commutative ring and `w (q² + q⁻²) = 1`.
+1. `D² = Δ + c(R)` on spinors `(x, y)`, `x` of weight `1` and `y` of weight `-1`;
+2. the curvature term is `w q⁻²` on `x` and `w q²` on `y`;
+3. the scalar curvature is the constant `w [2] (q⁶ + q⁻⁶)`;
+4. the comparison of the two, `podles_spinor_curvature_trace`. -/
+theorem podles_spinor_curvature {R : Type*} [CommRing R] (q : Rˣ) (w : R)
+    (hw : w * ((q : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 2) = 1) :
+    (∀ x ∈ F q 1, ∀ y ∈ F q (-1), dirac q (dirac q (x, y)) =
+      (lapl q w 1 x + cliff q 1 (braid q (curvS q w 1 x)), lapl q w 0 y + cliff q 0 (braid q (curvS q w 0 y)))) ∧
+    (∀ x ∈ F q 1, cliff q 1 (braid q (curvS q w 1 x)) = (w * ((q⁻¹ : Rˣ) : R) ^ 2) • x) ∧
+    (∀ y ∈ F q (-1), cliff q 0 (braid q (curvS q w 0 y)) = (w * (q : R) ^ 2) • y) ∧
+    scal (R := R) q w = (w * (((q : R) + ((q⁻¹ : Rˣ) : R)) * ((q : R) ^ 6 + ((q⁻¹ : Rˣ) : R) ^ 6))) • 1 ∧
+    w * (q : R) ^ 2 + w * ((q⁻¹ : Rˣ) : R) ^ 2 = 1 ∧
+    (q : R) ^ 7 * ((q : R) ^ 2 + ((q⁻¹ : Rˣ) : R) ^ 2) *
+      (((q : R) + ((q⁻¹ : Rˣ) : R)) * ((q : R) ^ 6 + ((q⁻¹ : Rˣ) : R) ^ 6) * w - 4 * (w * (q : R) ^ 2))
+      = (discrepancy.map (Int.castRingHom R)).eval (q : R) ∧
+    (discrepancy ≠ 0 ∧ discrepancy.eval 1 = 0) ∧
+    ((q : R) = 1 → ((q⁻¹ : Rˣ) : R) = 1 → w * (q : R) ^ 2 = w * ((q⁻¹ : Rˣ) : R) ^ 2 ∧
+      4 * (w * (q : R) ^ 2) = ((q : R) + ((q⁻¹ : Rˣ) : R)) * ((q : R) ^ 6 + ((q⁻¹ : Rˣ) : R) ^ 6) * w) ∧
+    (w * (q : R) ^ 2 = w * ((q⁻¹ : Rˣ) : R) ^ 2 → (q : R) ^ 4 = 1) :=
+  ⟨fun _ hx _ hy => weitzenbock q hw hx hy, fun x hx => (curvature_term q hw x).2 hx,
+    fun y hy => (curvature_term q hw y).1 hy, scal_eq q,
+    podles_spinor_curvature_trace (q : R) ((q⁻¹ : Rˣ) : R) _ w (Units.mul_inv q) rfl ((mul_comm _ _).trans hw)⟩
 
 end QOU.PodlesSpinorCurvature

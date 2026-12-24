@@ -39,7 +39,7 @@ infrastructure).
 
 ## References
 
-- [yekutieli2010] https://doi.org/10.1142/9789814322188 — Central
+- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002 — Central
   extensions of gerbes (jet groupoid)
 - [yekutieli2008] https://doi.org/10.1112/jlms/jdn020 — Twisted
   deformation quantization

@@ -65,6 +65,7 @@ import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps, fmt  # noqa: E402
+set_compute_dps(85)
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from experimental_constants import M_E_MEV as M_E_MEV_F  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -74,8 +75,6 @@ from codata_constants import (  # noqa: E402
     AME_B_HE4_MEV_VALIDATION,
 )
 from witness_base import WitnessBuilder  # noqa: E402
-
-set_compute_dps()
 
 HERE = Path(__file__).resolve().parent
 
@@ -211,6 +210,7 @@ for atom_key in ATOMS_FOR_ASSEMBLY:
         "joint_S_mod": str(abs(joint_complex)),
         "joint_rot_mod": str(abs(joint_rot_complex)),
         "joint_grow_mod": str(abs(joint_grow_complex)),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": rows,
     }
 

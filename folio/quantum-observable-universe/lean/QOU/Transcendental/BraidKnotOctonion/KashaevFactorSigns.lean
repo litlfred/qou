@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevProdEndpoint
+import QOU.Transcendental.BraidKnotOctonion.KashaevProdEndpoint.SumLogTwoSinReflect
 
 /-!
 # QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns — where `2 sin(jπ/N)` crosses `1`

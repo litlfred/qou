@@ -190,6 +190,11 @@ jobs:
           key: lean-cache-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
           restore-keys: |
             lean-cache-${{ runner.os }}-
+      - uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2.0.2
+        if: steps.changed.outputs.files != ''
+      - name: Mount the pinned platform (the Lean scripts load its lean-env.sh)
+        if: steps.changed.outputs.files != ''
+        run: bash .github/mount-from-lock.sh
       - name: Restore olean cache (GitHub Release → orphan-branch fallback)
         if: steps.changed.outputs.files != ''
         run: |

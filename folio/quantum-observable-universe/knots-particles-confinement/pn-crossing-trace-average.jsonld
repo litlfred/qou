@@ -15,7 +15,7 @@
   "title": "The $\\mathfrak{p}\\mathfrak{n}$ weight is the trace average of one crossing",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atomic-braid",
-    "papers/quantum-observable-universe/blocks/def-atom-knot"
+    "papers/quantum-observable-universe/blocks/def-atom-word"
   ],
   "cites": [
     "references/jones1987"

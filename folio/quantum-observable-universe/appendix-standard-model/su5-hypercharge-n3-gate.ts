@@ -70,5 +70,6 @@ export default remark({
         "SU(5) row in docs/audits/2026-08-16-su-r-level-tower-gap-map.md " +
         "will be the first thing a future grep lands on.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «(the :refterm[colour fundamental]{#colour-fundamental}, read as the colour triple since 2026-12-05)»" },
   ],
 });

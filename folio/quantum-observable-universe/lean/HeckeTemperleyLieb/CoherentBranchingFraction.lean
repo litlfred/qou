@@ -1,5 +1,4 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic
 
 /-!
@@ -26,7 +25,8 @@ the deviation is `0`, with no constant and no rate.
 *Asymptotics of q-Plancherel measures*, Def–Prop 2.1; the path probability
 is `D_λ(Q)/{n!}_Q`, which depends only on the endpoint, so the process is
 central) gives coherent path weights `w_k(λ) = D_λ(Q)/{k!}_Q`. That is a
-published theorem for all `k`; it is **not** formalised here for general `k`.
+theorem for all `k`, proved in `BraidKnotOctonion/QPlancherelProcess.lean`
+(`QOU.QPlancherelProcess.feray_meliot_proposition_2_1`).
 This file proves the level `3 → 4` case (`kerov_coherence_34`,
 `kerovFraction4_eq`); `computations/probes/q_plancherel_branching_fraction_probe.py`
 checks coherence exactly over `ℚ(q)` for `k = 3..8` and constancy of `f` for
@@ -62,7 +62,7 @@ def paths (m : ℕ) : (j : ℕ) → G.V m → G.V (m + j) → ℕ
   | 0, μ, lam => if μ = lam then 1 else 0
   | j + 1, μ, Λ => ∑ lam : G.V (m + j), paths m j μ lam * G.e (m + j) lam Λ
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Coherence (down-recursion) of a weight family. -/
 def Coherent (w : ∀ k, G.V k → R) : Prop :=
@@ -73,8 +73,8 @@ def numer (w : ∀ k, G.V k → R) (m j : ℕ) (μ : G.V m) : R :=
   ∑ lam : G.V (m + j), w (m + j) lam * (paths G m j μ lam : R)
 
 /-- The branching fraction `f_μ^{(j)}`, tied by definition to path counts. -/
-def fraction (w : ∀ k, G.V k → R) (m j : ℕ) (μ : G.V m) : R :=
-  numer G w m j μ / ∑ ν : G.V m, numer G w m j ν
+noncomputable def fraction (w : ∀ k, G.V k → R) (m j : ℕ) (μ : G.V m) : R :=
+  numer G w m j μ * Ring.inverse (∑ ν : G.V m, numer G w m j ν)
 
 variable {G}
 
@@ -99,17 +99,17 @@ theorem numer_eq_of_coherent {w : ∀ k, G.V k → R} (hw : Coherent G w) (m : �
     ring
 
 theorem fraction_eq_of_coherent {w : ∀ k, G.V k → R} (hw : Coherent G w) (m j : ℕ)
-    (μ : G.V m) : fraction G w m j μ = w m μ / ∑ ν : G.V m, w m ν := by
+    (μ : G.V m) : fraction G w m j μ = w m μ * Ring.inverse (∑ ν : G.V m, w m ν) := by
   unfold fraction
   rw [numer_eq_of_coherent hw m j μ]
-  congr 1
+  congr 2
   exact Finset.sum_congr rfl fun ν _ => numer_eq_of_coherent hw m j ν
 
 theorem fraction_exact {w : ∀ k, G.V k → R} (hw : Coherent G w) (m j : ℕ) (μ : G.V m) :
     fraction G w m j μ = fraction G w m 0 μ := by
   rw [fraction_eq_of_coherent hw, fraction_eq_of_coherent hw]
 
-theorem abs_fraction_sub_eq_zero {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem abs_fraction_sub_eq_zero {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {w : ∀ k, G.V k → R} (hw : Coherent G w) (m j : ℕ) (μ : G.V m) :
     |fraction G w m j μ - fraction G w m 0 μ| = 0 := by
   rw [fraction_exact hw, sub_self, abs_zero]
@@ -151,15 +151,17 @@ theorem kerov_coherence_34 (Q : R) (μ : Fin 3) :
 `w₄(λ) = D_λ / {4!}_Q`; the factor `{4!}_Q` cancels in the ratio, so it is
 `(Σ_λ m_μ^λ D_λ) / Σ_ν Σ_λ m_ν^λ D_λ`. -/
 noncomputable def kerovFraction4 (Q : R) (μ : Fin 3) : R :=
-  (∑ lam : Fin 5, (youngEdge34 μ lam : R) * genDeg4 Q lam) /
-    ∑ ν : Fin 3, ∑ lam : Fin 5, (youngEdge34 ν lam : R) * genDeg4 Q lam
+  (∑ lam : Fin 5, (youngEdge34 μ lam : R) * genDeg4 Q lam) *
+    Ring.inverse (∑ ν : Fin 3, ∑ lam : Fin 5, (youngEdge34 ν lam : R) * genDeg4 Q lam)
 
 /-- **The level-4 branching fraction equals the level-3 one exactly**
 (`f_μ^{(4)} = D_μ / Σ_ν D_ν`), whenever `{4}_Q ≠ 0`. No constant, no rate. -/
-theorem kerovFraction4_eq (Q : R) (hQ : brace4 Q ≠ 0) (μ : Fin 3) :
-    kerovFraction4 Q μ = genDeg3 Q μ / ∑ ν : Fin 3, genDeg3 Q ν := by
+theorem kerovFraction4_eq (Q : R) (hQ : IsUnit (brace4 Q)) (μ : Fin 3) :
+    kerovFraction4 Q μ = genDeg3 Q μ * Ring.inverse (∑ ν : Fin 3, genDeg3 Q ν) := by
   unfold kerovFraction4
   simp_rw [kerov_coherence_34]
-  rw [← Finset.mul_sum, mul_div_mul_left _ _ hQ]
+  rw [← Finset.mul_sum, Ring.mul_inverse_rev]
+  linear_combination
+    genDeg3 Q μ * Ring.inverse (∑ ν : Fin 3, genDeg3 Q ν) * Ring.mul_inverse_cancel _ hQ
 
 end QOU.Archimedean.CoherentBranching

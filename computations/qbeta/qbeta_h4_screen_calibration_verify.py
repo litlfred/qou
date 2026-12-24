@@ -37,6 +37,7 @@ Witness: qbeta-h4-screen-calibration-verify.witness.json
 """
 from __future__ import annotations
 
+from fractions import Fraction
 import json
 import sys
 import time
@@ -52,20 +53,286 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 
 from qbeta_h4_route_a_gate_probe import (  # noqa: E402
-    HA, q, s, reduce_quiet, mul_terms, baryon, net, ladder_cks,
-)
-from qbeta_h4_midword_criterion_screen import (  # noqa: E402
-    build_candidates, inv,
+    q, s, ladder_cks,
 )
 
 NS = 8  # series order for the calibration algebra
 
+# Exact Laurent polynomials in Q[q, q^-1] represented as {exp: Fraction}
+_LP_ONE = {0: Fraction(1)}
+_LP_HA = {1: Fraction(1), -1: Fraction(-1)}
+_LP_NEG_HA = {1: Fraction(-1), -1: Fraction(1)}
+_LP_NEG_HALF_HA = {1: Fraction(-1, 2), -1: Fraction(1, 2)}
+
+
+def _lp_add(a, b):
+    out = dict(a)
+    for e, c in b.items():
+        nv = out.get(e, Fraction(0)) + c
+        if nv:
+            out[e] = nv
+        elif e in out:
+            del out[e]
+    return out
+
+
+def _lp_sub(a, b):
+    out = dict(a)
+    for e, c in b.items():
+        nv = out.get(e, Fraction(0)) - c
+        if nv:
+            out[e] = nv
+        elif e in out:
+            del out[e]
+    return out
+
+
+def _lp_mul(a, b):
+    out = {}
+    for e1, c1 in a.items():
+        for e2, c2 in b.items():
+            e = e1 + e2
+            nv = out.get(e, Fraction(0)) + c1 * c2
+            if nv:
+                out[e] = nv
+            elif e in out:
+                del out[e]
+    return out
+
+
+def _lp_to_sympy(lp):
+    if not lp:
+        return sp.Integer(0)
+    return sum(sp.Rational(c.numerator, c.denominator) * q**e for e, c in sorted(lp.items()))
+
+
+def _inv_lp(gen):
+    return {(gen,): _LP_ONE, (): _LP_NEG_HA}
+
+
+def _mul_terms_lp(a_terms, b_terms):
+    res = {}
+    for wa, ca in a_terms.items():
+        for wb, cb in b_terms.items():
+            w = wa + wb
+            prod = _lp_mul(ca, cb)
+            if not prod:
+                continue
+            prev = res.get(w)
+            merged = prod if prev is None else _lp_add(prev, prod)
+            if merged:
+                res[w] = merged
+            elif w in res:
+                del res[w]
+    return res
+
+
+def _reduce_lp(terms_dict, max_iterations=20000):
+    terms = {w: c for w, c in terms_dict.items() if c}
+    changed, iteration = True, 0
+    while changed and iteration < max_iterations:
+        changed = False
+        new_terms = {}
+        for word, coeff in terms.items():
+            if not coeff:
+                continue
+            reduced_this = False
+            for pos in range(len(word) - 1):
+                if word[pos] == word[pos + 1] and word[pos] >= 0:
+                    i = word[pos]
+                    w1 = word[:pos] + (i,) + word[pos + 2:]
+                    w2 = word[:pos] + word[pos + 2:]
+                    c1 = _lp_mul(coeff, _LP_HA)
+                    m1 = c1 if w1 not in new_terms else _lp_add(new_terms[w1], c1)
+                    if m1:
+                        new_terms[w1] = m1
+                    elif w1 in new_terms:
+                        del new_terms[w1]
+                    m2 = coeff if w2 not in new_terms else _lp_add(new_terms[w2], coeff)
+                    if m2:
+                        new_terms[w2] = m2
+                    elif w2 in new_terms:
+                        del new_terms[w2]
+                    reduced_this = changed = True
+                    break
+            if reduced_this:
+                continue
+            for pos in range(len(word) - 1):
+                i_gen, j_gen = word[pos], word[pos + 1]
+                if abs(i_gen - j_gen) >= 2 and i_gen > j_gen and i_gen >= 0 and j_gen >= 0:
+                    nw = word[:pos] + (j_gen, i_gen) + word[pos + 2:]
+                    mn = coeff if nw not in new_terms else _lp_add(new_terms[nw], coeff)
+                    if mn:
+                        new_terms[nw] = mn
+                    elif nw in new_terms:
+                        del new_terms[nw]
+                    reduced_this = changed = True
+                    break
+            if reduced_this:
+                continue
+            for pos in range(len(word) - 2):
+                a, b, c = word[pos], word[pos + 1], word[pos + 2]
+                if a == c and a >= 0 and b >= 0 and abs(a - b) == 1 and (b, a, b) < (a, b, a):
+                    nw = word[:pos] + (b, a, b) + word[pos + 3:]
+                    mn = coeff if nw not in new_terms else _lp_add(new_terms[nw], coeff)
+                    if mn:
+                        new_terms[nw] = mn
+                    elif nw in new_terms:
+                        del new_terms[nw]
+                    reduced_this = changed = True
+                    break
+            if not reduced_this:
+                mn = coeff if word not in new_terms else _lp_add(new_terms[word], coeff)
+                if mn:
+                    new_terms[word] = mn
+                elif word in new_terms:
+                    del new_terms[word]
+        terms = new_terms
+        iteration += 1
+    assert iteration < max_iterations, "reducer did not terminate"
+    return terms
+
+
+def _crossing_lp(type_i, type_j, gen):
+    if type_i == type_j == "u":
+        return {(gen,): _LP_ONE}
+    if type_i == type_j == "d":
+        return {(gen,): _LP_ONE, (): _LP_NEG_HA}
+    if {type_i, type_j} == {"u", "d"}:
+        return {(gen,): _LP_ONE, (): _LP_NEG_HALF_HA}
+    return {(gen,): _LP_ONE}
+
+
+def _baryon_lp(core, types):
+    elem = dict(core)
+    for i in range(len(types)):
+        for j in range(i + 1, len(types)):
+            elem = _reduce_lp(_mul_terms_lp(elem, _crossing_lp(types[i], types[j], i)))
+    return elem
+
+
+def _conj_s2_lp(terms):
+    return _reduce_lp(_mul_terms_lp(_mul_terms_lp({(2,): _LP_ONE}, terms), _inv_lp(2)))
+
+
+def _net_lp(terms):
+    acc = {}
+    for coeff in terms.values():
+        acc = _lp_add(acc, coeff)
+    return acc
+
+
+def _build_all_fast():
+    """Exact Q[q, q^-1] rebuild of H3 baseline, 6 mid-word candidates, and 3 Route-A framings."""
+    sig1_inv = _inv_lp(1)
+    unit = _reduce_lp(_mul_terms_lp({(0,): _LP_ONE}, sig1_inv))
+    b3 = _reduce_lp(_mul_terms_lp(_reduce_lp(_mul_terms_lp(unit, unit)), unit))
+    n3, p3 = _baryon_lp(b3, ["u", "d", "d"]), _baryon_lp(b3, ["u", "u", "d"])
+    dnet3_lp = _lp_sub(_net_lp(n3), _net_lp(p3))
+
+    comm12 = _reduce_lp(_mul_terms_lp(
+        _mul_terms_lp({(1,): _LP_ONE}, {(2,): _LP_ONE}),
+        _mul_terms_lp(_inv_lp(1), _inv_lp(2)),
+    ))
+    comm21i = _reduce_lp(_mul_terms_lp(
+        _mul_terms_lp({(2,): _LP_ONE}, _inv_lp(1)),
+        _mul_terms_lp(_inv_lp(2), {(1,): _LP_ONE}),
+    ))
+    core5 = _reduce_lp(_mul_terms_lp(_mul_terms_lp(_mul_terms_lp(_mul_terms_lp(
+        unit, {(2,): _LP_ONE}), unit), _inv_lp(2)), unit))
+
+    def baryon_c6(types):
+        elem = dict(b3)
+        pairs = [(0, 1), (0, 2), (1, 2)]
+        for idx, (i, j) in enumerate(pairs):
+            elem = _reduce_lp(_mul_terms_lp(elem, _crossing_lp(types[i], types[j], i)))
+            if idx == 0:
+                elem = _reduce_lp(_mul_terms_lp(elem, {(2,): _LP_ONE}))
+            elif idx == 1:
+                elem = _reduce_lp(_mul_terms_lp(elem, _inv_lp(2)))
+        return elem
+
+    core1 = _conj_s2_lp(b3)
+    e_word = {(1, 2, 1): _LP_ONE}
+    sig2 = {(2,): _LP_ONE}
+    unit4 = _reduce_lp(_mul_terms_lp(_mul_terms_lp(unit, sig2), sig1_inv))
+    b4 = _reduce_lp(_mul_terms_lp(_reduce_lp(_mul_terms_lp(unit4, unit4)), unit4))
+
+    framings_lp = {
+        "A1_brane_hopf_strand": (_baryon_lp(b3, ["u", "d", "d", "b"]),
+                                 _baryon_lp(b3, ["u", "u", "d", "b"])),
+        "A2_lepton_strand": (_reduce_lp(_mul_terms_lp(n3, e_word)),
+                             _reduce_lp(_mul_terms_lp(p3, e_word))),
+        "A3_brunnian4_core": (_baryon_lp(b4, ["u", "d", "d"]),
+                              _baryon_lp(b4, ["u", "u", "d"])),
+    }
+    cands_lp = {
+        "C1_conj_core": (_baryon_lp(core1, ["u", "d", "d"]), _baryon_lp(core1, ["u", "u", "d"])),
+        "C2_conj_baryon": (_conj_s2_lp(n3), _conj_s2_lp(p3)),
+        "C3_comm_12_append": (_reduce_lp(_mul_terms_lp(n3, comm12)), _reduce_lp(_mul_terms_lp(p3, comm12))),
+        "C4_comm_21inv_append": (_reduce_lp(_mul_terms_lp(n3, comm21i)), _reduce_lp(_mul_terms_lp(p3, comm21i))),
+        "C5_straddle_core": (_baryon_lp(core5, ["u", "d", "d"]), _baryon_lp(core5, ["u", "u", "d"])),
+        "C6_crossing_straddle": (baryon_c6(["u", "d", "d"]), baryon_c6(["u", "u", "d"])),
+    }
+    return dnet3_lp, framings_lp, cands_lp
+
+
+def _frac_ser_inv(a, order):
+    inv0 = Fraction(1) / a[0]
+    out = [Fraction(0)] * (order + 1)
+    out[0] = inv0
+    for n in range(1, order + 1):
+        acc = Fraction(0)
+        for k in range(1, n + 1):
+            if a[k]:
+                acc += a[k] * out[n - k]
+        out[n] = -acc * inv0
+    return out
+
+
+def _frac_ser_mul(a, b, order):
+    out = [Fraction(0)] * (order + 1)
+    for i, ai in enumerate(a):
+        if ai:
+            for j in range(order + 1 - i):
+                if b[j]:
+                    out[i + j] += ai * b[j]
+    return out
+
 
 def log_f_coeffs_sympy(dnet3, dnet4, order=7):
-    """Exact [s^1..s^order] of log(dnet4/dnet3) — the screen's own method."""
+    """Exact [s^1..s^order] of log(dnet4/dnet3) via exact QQ[[s]] logarithmic derivative."""
     f = sp.cancel(sp.together(dnet4) / sp.together(dnet3))
-    ser = sp.series(sp.log(f.subs(q, 1 + s)), s, 0, order + 1).removeO()
-    return [sp.simplify(ser.coeff(s, i)) for i in range(1, order + 1)]
+    num, den = sp.fraction(sp.together(f.subs(q, 1 + s)))
+    p_num = sp.Poly(sp.expand(num), s, domain="QQ")
+    p_den = sp.Poly(sp.expand(den), s, domain="QQ")
+    a = [Fraction(0)] * (order + 1)
+    b = [Fraction(0)] * (order + 1)
+    for (deg,), c in p_num.terms():
+        if deg <= order:
+            a[deg] = Fraction(int(c.p), int(c.q))
+    for (deg,), c in p_den.terms():
+        if deg <= order:
+            b[deg] = Fraction(int(c.p), int(c.q))
+    f_ser = _frac_ser_mul(a, _frac_ser_inv(b, order), order)
+    f_deriv = [Fraction(n + 1) * f_ser[n + 1] for n in range(order)] + [Fraction(0)]
+    q_ser = _frac_ser_mul(f_deriv, _frac_ser_inv(f_ser, order), order)
+    return [sp.Rational(q_ser[i - 1].numerator, q_ser[i - 1].denominator * i)
+            for i in range(1, order + 1)]
+
+
+def _laurent_eval_mp(expr):
+    """Compile a Laurent polynomial in q into a fast exact-Horner mpmath evaluator."""
+    num, den = sp.fraction(sp.together(expr))
+    p_num = sp.Poly(sp.expand(num), q, domain="QQ")
+    p_den = sp.Poly(sp.expand(den), q, domain="QQ")
+    num_c = [mp.mpf(int(c.p)) / mp.mpf(int(c.q)) for c in p_num.all_coeffs()]
+    den_c = [mp.mpf(int(c.p)) / mp.mpf(int(c.q)) for c in p_den.all_coeffs()]
+
+    def _ev(qv):
+        return mp.polyval(num_c, qv) / mp.polyval(den_c, qv)
+
+    return _ev
 
 
 def log_f_coeffs_numeric(dnet3, dnet4, order=7, radius="0.08"):
@@ -81,25 +348,31 @@ def log_f_coeffs_numeric(dnet3, dnet4, order=7, radius="0.08"):
     only s^1..s^order are compared. (The quad method is well-conditioned at
     order 8, unlike a Vandermonde fit on clustered points.)
     """
-    f3 = sp.lambdify(q, dnet3, modules="mpmath")
-    f4 = sp.lambdify(q, dnet4, modules="mpmath")
+    f3 = _laurent_eval_mp(dnet3)
+    f4 = _laurent_eval_mp(dnet4)
 
     def g(sv):
-        return mpmath.log(f4(1 + sv) / f3(1 + sv))
+        qv = 1 + sv
+        return mpmath.log(f4(qv) / f3(qv))
 
     coeffs = mpmath.taylor(g, 0, order, method="quad", radius=mp.mpf(radius))
     return [coeffs[i] for i in range(1, order + 1)]
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     t0 = time.monotonic()
-    mp.dps = 60
     print("=" * 78)
     print(" 8we6 critical-eye: screen-calibration verification (bean qou-tti3)")
     print("=" * 78)
 
-    # ── [0] rebuild H3 baseline + candidates via the screen's own builders ──
-    dnet3, cands = build_candidates()
+    # ── [0] rebuild H3 baseline + candidates via exact Q[q, q^-1] reducer ──
+    dnet3_lp, framings_lp, cands_lp = _build_all_fast()
+    dnet3 = _lp_to_sympy(dnet3_lp)
     print(f"\n[0] rebuilt H3 Delta(net) + six mid-word candidates "
           f"({time.monotonic()-t0:.1f}s)")
 
@@ -154,37 +427,19 @@ def main() -> int:
 
     # ── [3] nine published candidates: two-engine phi + cross-probe check ──
     print("\n[3] nine published candidates — sympy vs independent numeric phi:")
-    # rebuild the three Route-A framings exactly as published
-    sig1_inv = inv(1)
-    unit = reduce_quiet(mul_terms({(0,): sp.Integer(1)}, sig1_inv))
-    b3 = reduce_quiet(mul_terms(reduce_quiet(mul_terms(unit, unit)), unit))
-    elem_n3 = baryon(b3, ["u", "d", "d"])
-    elem_p3 = baryon(b3, ["u", "u", "d"])
-    e_word = {(1, 2, 1): sp.Integer(1)}
-    sig2 = {(2,): sp.Integer(1)}
-    unit4 = reduce_quiet(mul_terms(mul_terms(unit, sig2), sig1_inv))
-    b4 = reduce_quiet(mul_terms(reduce_quiet(mul_terms(unit4, unit4)), unit4))
-    framings = {
-        "A1_brane_hopf_strand": (baryon(b3, ["u", "d", "d", "b"]),
-                                 baryon(b3, ["u", "u", "d", "b"])),
-        "A2_lepton_strand": (reduce_quiet(mul_terms(elem_n3, e_word)),
-                             reduce_quiet(mul_terms(elem_p3, e_word))),
-        "A3_brunnian4_core": (baryon(b4, ["u", "d", "d"]),
-                              baryon(b4, ["u", "u", "d"])),
-    }
     # published full-ladder c2 shifts (exact, from the Route-A audit)
     published_dc2 = {"A1_brane_hopf_strand": sp.Integer(12),
                      "A2_lepton_strand": sp.Rational(13, 6),
                      "A3_brunnian4_core": sp.Integer(-40)}
 
     nine = {}
-    for name, (en, ep) in {**framings,
-                           **{k: v for k, v in cands.items()}}.items():
-        dnet4 = sp.simplify(net(en) - net(ep))
-        if sp.simplify(dnet4 - dnet3) == 0:
+    for name, (en, ep) in {**framings_lp, **cands_lp}.items():
+        dnet4_lp = _lp_sub(_net_lp(en), _net_lp(ep))
+        if dnet4_lp == dnet3_lp:
             nine[name] = {"verdict": "TRIVIAL (== Delta(net)_3)"}
             print(f"    {name:22s}: TRIVIAL")
             continue
+        dnet4 = _lp_to_sympy(dnet4_lp)
         phis_sym = log_f_coeffs_sympy(dnet3, dnet4)
         phis_num = log_f_coeffs_numeric(dnet3, dnet4)
         max_dev = max(abs(mp.mpf(str(sp.N(phis_sym[i], 50))) - phis_num[i])

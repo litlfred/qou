@@ -1,4 +1,4 @@
-## Formal scope
+**Formal scope**
 
 **What is established:**
 

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-26T07:08:47.291371+00:00",
-  "commitSha": "c163685180ca862574e36d7aedf782f27b63e9b0",
+  "computedAt": "2026-12-23T10:06:37.929334+00:00",
+  "commitSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
   "assertions": [
     {
       "name": "eta_bar_odd_in_window",
@@ -18,26 +18,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15501,
+  "durationMs": 46004,
   "computation": "qbeta-zeta4-eta-descent",
   "scriptFile": "qbeta_zeta4_eta_descent_probe.py",
-  "scriptHash": "6e981541de27",
-  "scriptCommitSha": "9d52483f519dfa887dbf3eacd70314e37ae2ee13",
+  "scriptHash": "3768d7c32fc5",
+  "scriptCommitSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b843d058d29dcec6"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

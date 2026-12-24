@@ -56,8 +56,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / p) for p in
                 ("computations", "computations/substrate", "tools/qou-substrate/python")]
 from mpmath import mp, mpf, nstr
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(max(50, mp.dps))
 ASSERTS: list[tuple[str, bool, str]] = []
 failures = []
 
@@ -69,7 +70,8 @@ def check(label, ok, detail=""):
         failures.append(label)
 
 
-M_E = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 # AME/CODATA experimental binding energies, MeV
 # Read from the registry (reference-literal ratchet): the literals 2.224566 /
 # 7.718058 / 28.295673 truncated or diverged from AME2020 at 1e-7..2e-6.

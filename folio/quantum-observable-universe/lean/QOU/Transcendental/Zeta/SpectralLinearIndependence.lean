@@ -31,7 +31,7 @@ together with its dual.
 **Mertens.** `InghamLI` cites Ingham (1942): LI implies `M(x)/√x` is unbounded above and below,
 so it refutes the `ε = 0` bound `MertensEpsZeroBound`. It does not touch the `ε`-form
 `MertensSqrtBound`, which is RH by Littlewood; `rh_li_mertens` proves the two are consistent:
-under both cited classes, RH and LI give the `ε`-form and the failure of the `ε = 0` form.
+under the cited class, RH and LI give the `ε`-form and the failure of the `ε = 0` form.
 
 **Selberg / Maass.** The spectral statements `SpectralLI` and `SimpleSpectrum` are stated for a
 sequence of spectral parameters; Mathlib has no Laplacian on the modular surface, so
@@ -133,10 +133,8 @@ class InghamLI : Prop where
   /-- LI refutes `|M(n)| = O(√n)`. -/
   not_epsZero : ZetaZerosLI → ¬ MertensEpsZeroBound
 
-/-- The `ε = 0` bound would imply RH under Littlewood: it implies the `ε`-form. -/
-theorem riemannHypothesis_of_epsZero [LittlewoodMertens] (h : MertensEpsZeroBound) :
-    RiemannHypothesis :=
-  LittlewoodMertens.equiv.mpr h.mertensSqrtBound
+/- `riemannHypothesis_of_epsZero` is proved in `QOU.Core.MertensEpsForm` (same namespace,
+re-exported through `QOU.Transcendental.Zeta.MertensForm`). -/
 
 /-! ## Selberg / Maass -/
 

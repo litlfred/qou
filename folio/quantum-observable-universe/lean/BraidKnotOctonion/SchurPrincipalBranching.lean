@@ -144,7 +144,9 @@ theorem qratio_prod_eq_rowColProd (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDi
             / (1 - Q ^ (betaR r μ j - betaR r μ s.1))) := by
     intro j hj
     rw [Finset.mem_range] at hj
-    rw [qratio_factor_upper Q hQ _ _ (betaR_lt hj ha), hνa, hνj j (by omega), Nat.sub_sub]
+    have h := qratio_factor_upper Q hQ.isUnit _ _ (betaR_lt (μ := μ) hj ha)
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+    rw [h, hνa, hνj j (by omega), Nat.sub_sub]
   -- rows below `a`: exact
   have hdown : ∀ j ∈ Finset.Ico (s.1 + 1) r,
       (Q * Q ^ betaR r μ s.1 - Q ^ betaR r μ j) / (Q ^ betaR r μ s.1 - Q ^ betaR r μ j)
@@ -152,8 +154,9 @@ theorem qratio_prod_eq_rowColProd (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDi
             / (1 - Q ^ (betaR r μ s.1 - betaR r μ j)) := by
     intro j hj
     rw [Finset.mem_Ico] at hj
-    rw [qratio_factor_lower Q hQ _ _ (le_of_lt (betaR_lt (by omega) hj.2)), hνa,
-      hνj j (by omega)]
+    have h := qratio_factor_lower Q hQ.isUnit _ _ (le_of_lt (betaR_lt (μ := μ) (show s.1 < j by omega) hj.2))
+    simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h
+    rw [h, hνa, hνj j (by omega)]
   rw [Finset.prod_congr rfl hup, Finset.prod_congr rfl hdown, Finset.prod_mul_distrib,
     Finset.prod_const, Finset.card_range, Finset.prod_div_distrib, Finset.prod_div_distrib,
     rowColProd, rowColProd]

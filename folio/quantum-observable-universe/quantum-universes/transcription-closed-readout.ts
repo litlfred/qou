@@ -8,7 +8,7 @@ export default corollary({
     ref: "qou:QOU.PreTranscription.T0ClosedDiagramGauge.closed_readout_of_monoidal_iso",
     validation: "not_checked",
   },
-  uses: ["prop:closed-diagram-observer-independence", "def:quantum-universe", "def:tannaka-dual"],
+  uses: ["prop:closed-diagram-observer-independence", "def:quantum-universe", "def:quantum-universe-model", "def:tannaka-dual"],
   proofs: ["prf:transcription-closed-readout"],
   cites: ["deligne1990", "egno2015"],
 });

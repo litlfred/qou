@@ -1,0 +1,123 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1436",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
+  "decides": "Restate the Markov tower rules on presentation C, changing the statement?",
+  "statement": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules (2)–(5) on its finite algebras and the knot factor, and is the block's `lean.ref`. The tower is not restated on the C colimit at `h = q − q⁻¹`.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Keep the text, tower stays generic",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L120",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L120",
+      "quote": "Keep the text, tower stays generic"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14774",
+      "url": "https://github.com/litlfred/qou/pull/14774"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14792",
+      "url": "https://github.com/litlfred/qou/pull/14792"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-img9"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-img9 (plan step 5); issue #14774; PR #14792"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 120"
+    }
+  ],
+  "summary": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L120",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14774",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14792",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

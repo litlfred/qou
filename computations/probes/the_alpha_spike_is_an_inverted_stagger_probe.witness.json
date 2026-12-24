@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.4.6",
-  "computedAt": "2026-09-03T09:42:50.411237+00:00",
-  "commitSha": "601760607ab0af80685f2308f2753c862fe33e76",
+  "engineVersion": "numpy 2.5.5",
+  "computedAt": "2026-12-23T16:42:09.190575+00:00",
+  "commitSha": "62854d24fb74396491f0319bd6df6237a2729aba",
   "assertions": [
     {
       "name": "A1_sparse_engine_matches_the_dense_one",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 91,
   "computation": "the_alpha_spike_is_an_inverted_stagger_probe",
   "scriptFile": "the_alpha_spike_is_an_inverted_stagger_probe.py",
-  "scriptHash": "d095fa9af960",
-  "scriptCommitSha": "afaef64ffb226da49edde573d3441266e477d531",
+  "scriptHash": "57f6aced0240",
+  "scriptCommitSha": "62854d24fb74396491f0319bd6df6237a2729aba",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,14 +66,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

@@ -54,6 +54,13 @@ string. No float64 arithmetic. `E_0 = m_e/(q(q-1)) / (1 - hbar_q^2)` per
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 import sys
@@ -69,21 +76,21 @@ sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 from qou_substrate import constants as _c  # noqa: E402
 
 DPS = 40
-mp.mp.dps = DPS
-Q0 = mp.mpf(_c.Q_50_DIGIT_STR)
-M_E = mp.mpf(str(_c._E_MEV.value))          # NIST table string, not the float
-TWO_Q = Q0 + 1/Q0
-HBAR = (Q0 - 1)/Q0
-E0 = M_E/(Q0*(Q0 - 1))/(1 - HBAR**2)
-B_PP = Q0**2/TWO_Q
-B_NN = Q0**-2/TWO_Q
-B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
-         + Q0**2 - 2*Q0 + 1)/(12*Q0**5*(Q0**2 + 1)))
-# SEMF targets (literature fit, Rohlf 1994 / Krane 1988; AME2020-era values
-# agree to ~1 MeV). TARGETS ONLY -- never searched on.
-A_V_TARGET = mp.mpf("15.75")
-A_A_TARGET = mp.mpf("23.7")
-TOL = mp.mpf(10)**(-30)
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf(_c.Q_50_DIGIT_STR)
+    M_E = mp.mpf(str(_c._E_MEV.value))          # NIST table string, not the float
+    TWO_Q = Q0 + 1/Q0
+    HBAR = (Q0 - 1)/Q0
+    E0 = M_E/(Q0*(Q0 - 1))/(1 - HBAR**2)
+    B_PP = Q0**2/TWO_Q
+    B_NN = Q0**-2/TWO_Q
+    B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
+             + Q0**2 - 2*Q0 + 1)/(12*Q0**5*(Q0**2 + 1)))
+    # SEMF targets (literature fit, Rohlf 1994 / Krane 1988; AME2020-era values
+    # agree to ~1 MeV). TARGETS ONLY -- never searched on.
+    A_V_TARGET = mp.mpf("15.75")
+    A_A_TARGET = mp.mpf("23.7")
+    TOL = mp.mpf(10)**(-30)
 
 
 def _head_sha() -> str:
@@ -104,6 +111,11 @@ def delta_of(w):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 
@@ -244,7 +256,7 @@ def main() -> int:
                        "elapsed_s": round(time.monotonic() - t0, 3)},
     }
     out = HERE / "qbeta-bond-cut-symmetry-shape.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

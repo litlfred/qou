@@ -1,8 +1,8 @@
 {
   "engine": "sympy-groebner-QQ",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-21T21:43:04.720100+00:00",
-  "commitSha": "4fe28dd3b30be3840fb228947732dfa7d244fba8",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:20:39.606996+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "irreducible_counts",
@@ -30,22 +30,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 770,
+  "durationMs": 3055,
   "computation": "dt-crossknot-sixone-connection-count",
   "scriptFile": "dt_crossknot_sixone_connection_count_groebner.py",
   "scriptHash": "b9721f766b12",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/dt_crossknot_sixone_connection_count_groebner.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/dt_crossknot_sixone_connection_count_groebner.py"
   },
   "description": "Counts irreducible boundary-parabolic PSL(2,C) representations of 4_1, 5_2 and 6_1 by Groebner basis over QQ on SnapPy's Ptolemy variety, imposing SnapPy's own non-zero condition. Closes the 6_1 residual that dt_crossknot_connection_count_certified_probe.py left open for want of bundled Magma data or ptolemy-DB egress: 6_1 = 4 irreducible + 1 abelian = 5 connections. Gated on reproducing the certified 4_1 = 2 and 5_2 = 3, and on the three trace-field discriminants -3 / -23 / 257. Records that dropping the non-zero condition yields a spurious zero-coordinate point and the wrong answer 5 irreducible. Supplies R1's INPUT, not a test of R1. Scope-(a); nothing wired. Beans qou-btvl/qou-rtec/qou-dr8m.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",

@@ -7,7 +7,7 @@ export default remark({
   interprets: "thm:nearest-neighbor-complex-cayley-su3",
   uses: [
     "thm:nearest-neighbor-complex-cayley-su3",
-    "conj:strong-cp-nearest-neighbor-su3-coupling",
+    "ident:strong-cp-nearest-neighbor-su3-coupling",
   ],
   computation: {
     engine: "mpmath",

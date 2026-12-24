@@ -12,12 +12,27 @@
   ],
   "label": "sec:collatz-intro",
   "kind": "prose",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-lacunary-qseries-logical-bridge",
+    "papers/quantum-observable-universe/blocks/prop-q-syracuse-lift",
+    "papers/quantum-observable-universe/blocks/prop-laurent-bounded-window",
+    "papers/quantum-observable-universe/blocks/prop-balanced-holonomy-exclusion"
+  ],
   "cites": [
     "references/collatz1937",
     "references/lagarias2010",
     "references/hicksmullenyucaszavislak2008",
     "references/leitner2026"
   ],
+  "tags": [
+    "collatz",
+    "laurent-polynomial",
+    "syracuse",
+    "rung-1a"
+  ],
   "text": "collatz-section-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

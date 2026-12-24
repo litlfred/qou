@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.344Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -51,20 +51,20 @@ msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Non-Archimedean models"
+msgid "Non-Archimedean models, formal groups, and Witt-vector lifting"
 msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Lifting via Formal Groups and Witt Vectors"
+msgid "Finite-field Jones invariants, Mostow confinement, and the Archimedean wall"
 msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Finite fields and Jones polynomials"
+msgid "Задачи: geometric, $p$-adic and finite-field realisations"
 msgstr ""
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Mostow confinement and the Archimedean wall"
+msgid "Notes et remarques: aether geometry and the spatial realisation"
 msgstr ""

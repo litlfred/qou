@@ -1,3 +1,4 @@
+import MathlibExt.BinaryIcosahedralSL
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.ZMod.Defs
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -27,7 +28,8 @@ Four facts behind the Bring / SU(2) / braid picture
    `SL(2, 𝔽₅)`, which has 120 elements (`generates`, `card_SL`). Since
    `SL(2, 𝔽₅) ≅ 2I` and `2I / ±1 ≅ A₅`, this is the chain
    `B₃ ↠ 2I ⊂ SU(2)`, `2I ↠ A₅ ⊂ S₅ = Aut(Bring)`. The isomorphism
-   `SL(2, 𝔽₅) ≅ 2I` is classical and is cited, not proved here.
+   `2I ≅ SL(2, 𝔽₅)` is `BinaryIcosahedral.twoIEquivSL`, for the group `2I` of unit
+   quaternions over any commutative ring with one half and a golden ratio.
 4. **The parameter Klein group.** On `ℂ`, conjugation `q ↦ q̄` and inversion
    in the unit circle `q ↦ q̄⁻¹` compose, in either order, to bar `q ↦ q⁻¹`
    (`inversion_comp_conj`, `conj_comp_inversion`); inversion fixes exactly

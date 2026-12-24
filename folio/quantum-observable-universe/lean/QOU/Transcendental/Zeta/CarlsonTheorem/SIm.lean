@@ -12,8 +12,11 @@ Archimedean step: T1 S_im
 open Complex Filter Topology Set Asymptotics Bornology
 namespace QOU.Transcendental.Zeta.CarlsonTheorem
 
+/-- `sinPi w = sin (π w)`. -/
+noncomputable abbrev sinPi (w : ℂ) : ℂ := sin (↑Real.pi * w)
+
 /-- `S w = sin (π w)`. -/
-noncomputable def S (w : ℂ) : ℂ := sin (↑Real.pi * w)
+noncomputable abbrev S (w : ℂ) : ℂ := sin (↑Real.pi * w)
 
 theorem S_im (w : ℂ) : (↑Real.pi * w).im = Real.pi * w.im := by simp
 

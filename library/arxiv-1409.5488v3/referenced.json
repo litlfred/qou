@@ -1,0 +1,60 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Connecting the Hadron Mass Scale to the Fundamental Mass Scale of Quantum Chromodynamics",
+    "version": "v3",
+    "document_number": "arXiv:1409.5488v3",
+    "date": "2015-10-20",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1409.5488v3.pdf",
+    "sha256": "f42f3b24cd17eb1f822ab9791f5003d6f05be856db5e7e0340ad26ea22c533af",
+    "bytes": 497746,
+    "mtime": "2026-12-18T15:43:53Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "I Introduction",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "II The Effective Charge g1(Q2)",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "III Conclusions",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgments",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 10
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1409.5488"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (read on the abs page 2026-12-18) lets arXiv distribute, not this folio. Owner fair-use ruling 2026-12-04: no full paper in the KG, only short statements of results the folio cites, with links back to the source. PDF held in litlfred/qou-private, not in public qou."
+  }
+}

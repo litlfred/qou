@@ -9,7 +9,6 @@ each dictionary entry now carries the $A_2$ quantum numbers $(I_3, Y)$
 from the hexagonal weight lattice.
 
 ```tex
-\begin{center}
 \begin{tabular}{l l c c l}
 \hline
 Particle & Braid & $I_3$ & $Y$ & Status \\
@@ -35,7 +34,6 @@ $\Omega^-$    & symmetric $(sss)$ & $0$ & $-2$ & decuplet \\
 $r, g, b$ & $G_2$ stabilizer (\S\ref{sec:color-algebra}) & --- & --- & passes the Sym$^2$ gate (complex type, proved) \\
 \hline
 \end{tabular}
-\end{center}
 ```
 
 **Epistemic tiers.**
@@ -45,8 +43,9 @@ weight, so no writhe difference produces it.  The hypercharge $Y$ column is *ope
 (candidate: ribbon twist; battery: Gell-Mann--Nishijima consistency).
 The quark flavor assignments are *conditional on $N = 3$*
 (the central open problem of this chapter).  The color assignments
-follow from the octonionic $G_2$ route but remain at the
-discrete-skeleton level pending the continuous $G_2$ completion.
+follow from the octonionic $G_2$ route but only
+at the level of its discrete skeleton; the continuous $G_2$ completion is
+not constructed.
 
 **What the $(I_3, Y)$ columns are.**  They are
 the standard $\mathrm{SU}(3)_{\mathrm{f}}$ flavour assignments, imported from the

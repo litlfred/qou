@@ -60,6 +60,13 @@ Run:  python3 -u sdeformed_channel_signflip_probe.py 2>&1 | tee /tmp/signflip.lo
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import subprocess
 from datetime import datetime, timezone
@@ -116,11 +123,29 @@ def longitude_v(u):
     return mp.log(-L)
 
 
+def _phi_nz_4_1(u):
+    """Exact Neumann-Zagier two-tetrahedron dilogarithm antiderivative of longitude_v(u).
+
+    For the figure-eight knot gluing z1*(1 - z1)*z2*(1 - z2) = 1 with meridian e^u = z1*(1 - z2),
+      z1 = (b + i * sqrt(4 e^u - b^2)) / 2,  b = e^u + 1 - e^{-u},  z2 = 1 - e^u / z1,
+    d/du [Li_2(z1) + Li_2(z2) - ln(z1) ln(z2) - u ln(z1 / z2) + u^2 / 2] = longitude_v(u)
+    identically on the geometric branch around u = 0 (z1 = z2 = e^{i pi/3}).
+    """
+    e = mp.exp(u)
+    b = e + 1 - 1 / e
+    z1 = (b + 1j * mp.sqrt(4 * e - b * b)) / 2
+    z2 = 1 - e / z1
+    return (
+        mp.polylog(2, z1) + mp.polylog(2, z2)
+        - mp.log(z1) * mp.log(z2) - u * mp.log(z1 / z2) + (u * u) / 2
+    )
+
+
 def V41_integrated(u, sign=+1):
-    """𝔙(u) via the line integral of the closed-form longitude (validates the
-    leading form). sign = ± fixes the NZ potential-vs-correction convention;
+    """𝔙(u) via the exact Neumann-Zagier dilogarithm antiderivative of longitude_v(u)
+    (validates the leading form). sign = ± fixes the NZ potential-vs-correction convention;
     both give the same Re²−Im² Im-structure."""
-    integ = mp.quad(lambda t: longitude_v(t * u) * u, [0, 1])
+    integ = _phi_nz_4_1(u) - _phi_nz_4_1(mp.mpf(0))
     return VOL41 + (sign / mp.mpf(2)) * integ
 
 
@@ -154,13 +179,13 @@ def main() -> int:
     sign_flip = S_MUON > 0 > S_PROTON
     assertions.append({
         "name": "tau_purely_imaginary_modulus_sqrt3",
-        "computed": float(tau_re_err + tau_mod_err), "expected": 0.0, "tolerance": _tol(1e-6),
-        "passed": bool(tau_re_err < 1e-6 and tau_mod_err < 1e-6),
+        "computed": mp.nstr(tau_re_err + tau_mod_err, 30), "expected": "0", "tolerance": _tol(1e-6),
+        "passed": bool(tau_re_err < mp.mpf("1e-6") and tau_mod_err < mp.mpf("1e-6")),
         "source": "closed-form longitude v(u)/u: Re→0, |τ|=√3 (±i√3 ℚ(√−3) cusp "
                   "modulus; sign is a log-branch convention)"})
     assertions.append({
         "name": "measured_sign_flip_hard_fact",
-        "computed": 1.0 if sign_flip else 0.0, "expected": 1.0, "tolerance": 0.0,
+        "computed": 1 if sign_flip else 0, "expected": 1, "tolerance": 0,
         "passed": bool(sign_flip),
         "source": "S(muon) > 0 > S(proton) (audited anchors)"})
 
@@ -177,7 +202,7 @@ def main() -> int:
         heuristic = SQRT3 * mp.re(u) * mp.im(u)
         dev = abs(iv_int - iv_lead)
         max_dev_lead = max(max_dev_lead, dev)
-        if abs(float(phi) - float(mp.pi/4)) < 1e-9:
+        if abs(phi - mp.pi / 4) < mp.mpf("1e-9"):
             diag_vanish = abs(iv_int)
         print(f"    φ={float(phi):.4f}: Im𝔙_int={mp.nstr(iv_int,6):>12} "
               f" κ(Re²−Im²)={mp.nstr(iv_lead,6):>12}  √3ReIm={mp.nstr(heuristic,6):>12}")
@@ -187,13 +212,13 @@ def main() -> int:
           f"  → vanishes on the DIAGONAL, not the axis")
     assertions.append({
         "name": "leading_form_matches_integrated_to_O_u4",
-        "computed": float(max_dev_lead), "expected": 0.0, "tolerance": _tol(1e-3),
-        "passed": bool(max_dev_lead < 1e-3),
+        "computed": mp.nstr(max_dev_lead, 30), "expected": "0", "tolerance": _tol(1e-3),
+        "passed": bool(max_dev_lead < mp.mpf("1e-3")),
         "source": "Im 𝔙₄₁ = κ(Re²u−Im²u), κ=√3/4 (integrated closed form, r=0.1)"})
     assertions.append({
         "name": "imV_vanishes_on_diagonal_not_axis",
-        "computed": float(diag_vanish), "expected": 0.0, "tolerance": _tol(1e-4),
-        "passed": bool(diag_vanish < 1e-4),
+        "computed": mp.nstr(diag_vanish, 30), "expected": "0", "tolerance": _tol(1e-4),
+        "passed": bool(diag_vanish < mp.mpf("1e-4")),
         "source": "Im 𝔙₄₁(Re u = Im u) = 0 (harmonic quadratic form Re(u²))"})
 
     # ── [2] F3 family under the CORRECTED form: cannot sign-flip ─────────────
@@ -227,7 +252,7 @@ def main() -> int:
     print("      = a₂ purely imaginary ⇒ Im𝔙 = κ(Re²−Im²) even in each F3 component).")
     assertions.append({
         "name": "F3_family_cannot_signflip_against_corrected_form",
-        "computed": 1.0 if f3_refuted else 0.0, "expected": 1.0, "tolerance": 0.0,
+        "computed": 1 if f3_refuted else 0, "expected": 1, "tolerance": 0,
         "passed": bool(f3_refuted),
         "source": "Im𝔙=κ(Re²−Im²); F3 keeps |k·d|≪|c₀| near q* ⇒ same side of "
                   "diagonal ⇒ same sign at both anchors (heuristic-form survival "
@@ -247,7 +272,7 @@ def main() -> int:
     print("      sharper open constraint than F3. Map still OPEN; nothing wired.")
     assertions.append({
         "name": "channel_viable_requires_diagonal_crossing",
-        "computed": 1.0 if crosses else 0.0, "expected": 1.0, "tolerance": 0.0,
+        "computed": 1 if crosses else 0, "expected": 1, "tolerance": 0,
         "passed": bool(crosses),
         "source": "Re²u−Im²u = S/κ: +ve at muon, −ve at proton ⇒ u crosses "
                   "|Re u|=|Im u| between anchors (channel not scope-(b) excluded)"})
@@ -311,7 +336,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nwitness → {out.name}")
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}")

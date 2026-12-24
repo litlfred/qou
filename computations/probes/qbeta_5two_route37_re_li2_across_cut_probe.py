@@ -66,11 +66,18 @@ it to DISAGREE, so the split cannot be silently deleted.
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import (arg, cos, exp, fabs, im, log, mp, mpc, mpf, nstr, pi,
-                    polylog, polyroots, quad, re, sin, sqrt)
+from mpmath import (arg, cos, exp, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog, quad,
+                    re, sin, sqrt)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -78,6 +85,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
@@ -124,8 +132,7 @@ def in_inv_domain(w):
 def roots_at(ph):
     """The three y-roots of the deformed curve at x = exp(i*phi)."""
     x = exp(mpc(0, 1) * ph)
-    return polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                     maxsteps=200, extraprec=200)
+    return certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x])
 
 
 def main() -> int:
@@ -136,8 +143,7 @@ def main() -> int:
     # `Ypair.2` is the most negative of them; `x = -1`, so `x*y = -Ypair.2 > 1` is
     # the point ON the cut where the transport needs continuity. Built from the
     # cubic rather than typed in, so it is the same number the rest of the lane uses.
-    endpoint_roots = sorted(re(r) for r in polyroots([1, 2, -1, -1],
-                                                     maxsteps=200, extraprec=200))
+    endpoint_roots = sorted(re(r) for r in certified_poly_roots([1, 2, -1, -1]))
     w0 = -endpoint_roots[0]               # 2.2469796 = 1 + 2*cos(2*pi/7)
     y_real_pi = endpoint_roots[2]         # 0.8019377 = 2*cos(pi/7) - 1, Route 36 G6
 
@@ -460,7 +466,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']:>3}  pass={g['pass']}  {g['claim'][:80]}")
     print(f"\nwitness -> {dest}")

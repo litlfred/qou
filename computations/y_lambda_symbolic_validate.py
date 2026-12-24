@@ -39,6 +39,13 @@ current run are preserved.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 from q_parameter import Q_50_DIGIT_STR
@@ -488,7 +495,7 @@ def main(ns: list[int] | None = None) -> int:
         }
         existing["computedAt"] = datetime.now(timezone.utc).isoformat()
         existing["summary_by_n"] = summary_by_n
-        out_path.write_text(json.dumps(existing, indent=2))
+        atomic_write_json(out_path, existing, indent=2, ensure_ascii=True)
 
     print(f"\n{'='*70}")
     print(f"OVERALL: "

@@ -47,6 +47,7 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Ring.NonZeroDivisors
 
 namespace ZBarParity
 
@@ -260,13 +261,16 @@ theorem fixed_eval_two_mul_kills_bar_odd {S : Type*} [CommRing S]
     `a = e + o` (`σ e = e`, `σ o = −o`), every bar-compatible evaluation `φ`
     into a target where `2` is regular satisfies `φ(a) = φ(e)`: the q=1
     shadow of a kernel coefficient is carried entirely by its bar-even part.
-    (Stated over a `Field` target with `(2 : S) ≠ 0` for the cancellation.) -/
-theorem shadow_carried_by_even_part {S : Type*} [Field S]
+    (Stated over any commutative target in which `2` is a non-zero-divisor, the exact
+    hypothesis the cancellation `2 · φ o = 0 ⇒ φ o = 0` uses; over a field this is
+    `(2 : S) ≠ 0`, via `mem_nonZeroDivisors_of_ne_zero`.) -/
+theorem shadow_carried_by_even_part {S : Type*} [CommRing S]
     (φ : R →+* S) (hcomm : φ.comp σ = φ) (a e o : R)
     (hsplit : a = e + o) (_he : σ e = e) (ho : σ o = -o)
-    (h2 : (2 : S) ≠ 0) : φ a = φ e := by
+    (h2 : (2 : S) ∈ nonZeroDivisors S) : φ a = φ e := by
   have hkill := fixed_eval_two_mul_kills_bar_odd σ φ hcomm o ho
-  have hzero : φ o = 0 := (mul_eq_zero.mp hkill).resolve_left h2
+  have hzero : φ o = 0 :=
+    (mem_nonZeroDivisors_iff_right.mp h2) _ (by rw [mul_comm]; exact hkill)
   rw [hsplit, map_add, hzero, add_zero]
 
 /-! ## §6. The 4₁ cyclotomic (Habiro) basis is bar-invariant

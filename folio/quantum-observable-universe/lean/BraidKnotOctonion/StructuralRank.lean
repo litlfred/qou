@@ -113,7 +113,7 @@ namespace PanelRankDecomposition
     Given the within-μ nesting and across-μ independence
     hypotheses, the total rank of the panel matrix is the sum
     over μ of the maximum over ν of the per-block rank.  Pure ℕ
-    arithmetic — proved unconditionally from the class fields. -/
+    arithmetic, conditional on the two class fields. -/
 theorem rank_formula
     {μIdx : Type} [Fintype μIdx]
     {νIdx : μIdx → Type} [∀ μ, Fintype (νIdx μ)]
@@ -325,7 +325,6 @@ theorem finrank_iSup_eq_sum_of_iSupIndep
     {p : ι → Submodule K V} (hp : iSupIndep p) :
     Module.finrank K (⨆ i, p i : Submodule K V) =
       ∑ i, Module.finrank K (p i) := by
-  classical
   -- Step 1: the canonical linear map ⨁ i, p i →ₗ V has range ⨆ i, p i
   -- and is injective (by iSupIndep).
   have hinj : Function.Injective (DirectSum.coeLinearMap p) :=

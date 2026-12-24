@@ -15,21 +15,23 @@ $$
 $$
 
 > **Scope.** The decomposition is quantum Schur--Weyl duality at $N = 3$
-> ([Proposition](#prop:schur-weyl-eightfold)), cited \cite{jimbo1986}, and the
+> ([Proposition](#prop:schur-weyl-eightfold)), and the
 > weight table below follows from it by the subtraction count in the proof.
-> What is machine-checked about the weights starts from that table: the eight
+> The table is checked by counting: the weights of the $27$ words of length three
+> are those of the decuplet, twice the octet table, and one $(0,0)$. It is
+> then proved that the eight
 > octet weights have exactly one collision, at the origin, while the ten
 > decuplet weights are distinct; any function of the weight therefore takes
 > equal values on $\Lambda$ and $\Sigma^0$; and isospin is not a function of
 > the weight. The diquark-projector identities of the last section are
-> machine-checked separately, on an explicit two-dimensional model of
+> proved separately, on an explicit two-dimensional model of
 > $S^{(2,1)}$.
 
 The two octets are one flavour irrep counted with the multiplicity
 $\dim S^{(2,1)} = 2$ of its Hecke partner, not two different multiplets.  The
 octet is the subject here.
 
-## The eight states
+**The eight states**
 
 Writing the weight as $(2I_3, Y)$ keeps every entry an integer.
 
@@ -49,7 +51,7 @@ $(0,0)$.  They are separated only by isospin, $I = 1$ against $I = 0$.  The
 octet's eight states therefore occupy seven lattice points: six on the hexagon
 and two stacked at the centre.
 
-## The degeneracy is a constraint
+**The degeneracy is a constraint**
 
 Every other eightfold relation this chapter examines --- [Gell-Mann--Okubo](#rem:meson-mass-splitting),
 [the decuplet equal-spacing rule](#rem:decuplet-equal-spacing) and
@@ -72,7 +74,7 @@ $\mathfrak{m}_{\Sigma^0} \approx 1192.6$ MeV --- a $77$ MeV gap, about $7\%$,
 about nine times the $0.8\%$ Coleman--Glashow residual.
 The class is excluded outright.
 
-This is a scope-(b) structural exclusion, and the invariant justifying it is
+This is a structural exclusion, and the invariant justifying it is
 proved rather than asserted: non-injectivity of the weight map on the octet.
 The obligation it creates falls on every framework, this one included --- a
 label beyond $(2I_3, Y)$ must be supplied.  Physically that label is isospin,
@@ -82,7 +84,7 @@ which is demonstrably not a function of the weight
 equal-spacing rule runs on $Y$ alone while Gell-Mann--Okubo needs the isospin
 Casimir as well.
 
-## Two twos, kept apart, and the diquark projector split
+**Two twos, kept apart, and the diquark projector split**
 
 The multiplicity $\dim S^{(2,1)} = 2$ and the $\Lambda$/$\Sigma^0$ degeneracy
 are distinct phenomena: the first counts copies of the eight-dimensional
@@ -99,8 +101,9 @@ $$
   \qquad
   P_\Lambda + P_{\Sigma^0} = 1_{S^{(2,1)}},
 $$
-whose traces match the $3 \times 3$ baryon weight-space sub-projectors on
-$\sigma_1$ and $\sigma_2$.  On the
+whose traces against $\sigma_1$ and $\sigma_2$ are those of the same two
+projectors on the three-dimensional space of words of content $uud$, with its
+symmetric part $S^{(3)}$ removed.  On the
 commuting Jucys--Murphy twists $J_2 = \sigma_1^2$ and $J_3 = \sigma_2\sigma_1^2
 \sigma_2$ ($[J_2, J_3] = 0$), $\mathrm{tr}(P_{\Sigma^0} J_2) = q^2$ and
 $\mathrm{tr}(P_\Lambda J_2) = q^{-2}$; on a single Borromean step,
@@ -119,7 +122,7 @@ under-predicting the observed $76.959\;\mathrm{MeV}$ ($6.90\%$) gap at
 $31.53\;\mathrm{MeV}$ ($-59.0\%$), whereas the single-crossing ratio $q_0 =
 1.10998$ over-predicts at $122.70\;\mathrm{MeV}$ ($+59.4\%$).
 
-## What the framework supplies
+**What the framework supplies**
 
 The decomposition above, and everything drawn from it, is conditional on
 $N = 3$.  The framework's single-fibre construction gives $\dim V = 2$, at

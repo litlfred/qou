@@ -1,5 +1,7 @@
 import QOU.Transcendental.Zeta.WeilPositivity.WeilPositivityOfRH
 import QOU.Transcendental.Zeta.WeilPositivity
+import QOU.Transcendental.Zeta.WeilPositivity.RhOfWeilPositivity
+import QOU.Transcendental.Zeta.WeilPositivity.ExistsUniqueWeilSum
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.MellinTransform
@@ -21,8 +23,8 @@ namespace QOU.Transcendental.Zeta.Weil
 open Complex ComplexConjugate
 open scoped ComplexOrder
 
-/-- **Weil's criterion:** under the cited converse, RH is equivalent to Weil positivity. -/
-theorem rh_iff_weilPositivity [WeilCriterion] : RiemannHypothesis ↔ WeilPositivity :=
-  ⟨weilPositivity_of_RH, WeilCriterion.rh_of_positivity⟩
+/-- **Weil's criterion:** the Riemann hypothesis is equivalent to Weil positivity. -/
+theorem rh_iff_weilPositivity : RiemannHypothesis ↔ WeilPositivity :=
+  ⟨weilPositivity_of_RH, rh_of_weilPositivity⟩
 
 end QOU.Transcendental.Zeta.Weil

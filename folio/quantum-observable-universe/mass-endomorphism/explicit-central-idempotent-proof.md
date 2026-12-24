@@ -1,4 +1,4 @@
-**Proof.** The proposition has two parts: the diagonal action of the Jucys–Murphy elements, and the formula for $e_\lambda$ with its cross-checks. The first is the input, the second is the [cross-checks theorem](#thm:explicit-central-idempotent-cross-checks) applied to it.
+The proposition has two parts: the diagonal action of the Jucys–Murphy elements, and the formula for $e_\lambda$ with its cross-checks. The first is the input, the second is the [cross-checks theorem](#thm:explicit-central-idempotent-cross-checks) applied to it.
 
 The Jucys–Murphy elements $J_1 = 1$, $J_{k+1} = \sigma_k J_k \sigma_k$ commute pairwise, and on the Hoefsmit seminormal basis $J_k v_T = q^{2(j(k) - i(k))} v_T$, where $(i(k), j(k))$ is the box of $T$ holding $k$. This is the diagonal action stated.
 

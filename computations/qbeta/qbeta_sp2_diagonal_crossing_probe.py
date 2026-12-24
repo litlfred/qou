@@ -72,7 +72,7 @@ def main() -> int:
     print("=" * 78)
 
     q_pr, q_mu = q_at(50), q_muon_at(50)
-    qstar = mp.findroot(S_emp, (q_pr + q_mu) / 2)
+    qstar = mp.findroot(S_emp, (q_pr + q_mu) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     ln_qstar = mp.log(qstar)
 
     print(f"\n  q*(proton) = {mp.nstr(q_pr, 18)}")

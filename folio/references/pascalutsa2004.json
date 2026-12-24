@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pascalutsa2004",
+  "type": "article-journal",
+  "title": "A derivative of the Gerasimov–Drell–Hearn sum rule",
+  "author": [
+    {
+      "family": "Pascalutsa",
+      "given": "Vladimir"
+    },
+    {
+      "family": "Holstein",
+      "given": "Barry R."
+    },
+    {
+      "family": "Vanderhaeghen",
+      "given": "Marc"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "600",
+  "page": "239-247",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2004.09.006",
+  "URL": "https://arxiv.org/abs/hep-ph/0407313"
+}

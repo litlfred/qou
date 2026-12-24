@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-deformed-level-pairing-shell",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:deformed-level-pairing-shell",
+  "kind": "conjecture",
+  "title": "Shell and pairing energy on the $\\Delta N \\le 2$ deformed oscillator levels",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/quantum-observable-universe/blocks/def-q-angular-momentum"
+  ],
+  "cites": [
+    "references/nilsson1955",
+    "references/strutinsky1967",
+    "references/bohr-mottelson-pines1958"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "shell-structure",
+    "pairing",
+    "deformation",
+    "alpha-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShell",
+  "text": "deformed-level-pairing-shell-conjecture.md",
+  "provenance": "authored"
+}

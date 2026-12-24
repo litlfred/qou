@@ -1,3 +1,5 @@
-Because binding energy $\mathfrak{E}_{\mathrm{bind}} = \operatorname{Re}\mathfrak{V}$ and decay endpoint $\mathfrak{Q}_\beta = \operatorname{Im}\mathfrak{V}$ are the real and imaginary parts of a single complex volume $\mathfrak{V}$, local maxima of nuclear binding at closed magic shells coincide with sharp discontinuities in $\beta$-decay $Q$-values and half-lives.
+Binding is $\operatorname{Re}\mathfrak{V}$ and the decay endpoint is $\operatorname{Im}\mathfrak{V}$ of one complex volume, so a closed shell should leave a mark on both. This section looks for that mark.
 
-This section examines the complex-volume signature of magic shells: the anomalous longevity of ${}^{14}\mathrm{C}$ relative to the maximal-braid ${}^{14}\mathrm{N}$ ground state, the Markov trace-ratio observable across verification nuclei, and the diagrammatic Littlewood–Richardson fusion rules that enforce channel exclusion in doubly magic ${}^{40}\mathrm{Ca}$.
+[The ${}^{14}\mathrm{N}$/${}^{14}\mathrm{C}$ example](#ex:nitrogen-14-threading) compares two nuclei that share a braid skeleton but decay very differently, and finds the difference in how the strands thread. [The trace-ratio remark](#rem:trace-ratio-interpretation) tabulates parent-to-daughter trace ratios for the six verification nuclei.
+
+[The $\Delta I$ bound](#conj:double-magic-delta-i-bound) restricts the shell indices of doubly magic isotopes. It is an empirical statement, compared with the known doubly magic nuclei in a [table](#tbl:double-magic-delta-i-bound-table1-data).

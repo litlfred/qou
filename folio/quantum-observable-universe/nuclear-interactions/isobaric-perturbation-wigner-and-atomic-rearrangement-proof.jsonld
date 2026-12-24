@@ -23,6 +23,7 @@
     "papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing"
   ],
   "leanRef": "qou:QOU.Nuclear.IsobaricPerturbationWignerAndAtomicRearrangement.isobaric_perturbation_wigner_and_atomic_rearrangement_package",
+  "leanVerified": true,
   "text": "isobaric-perturbation-wigner-and-atomic-rearrangement-proof.md",
   "provenance": "authored"
 }

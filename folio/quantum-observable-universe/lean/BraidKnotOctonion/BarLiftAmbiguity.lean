@@ -73,54 +73,61 @@ the factor 27 rather than dividing by it, so nothing here needs `27 ≠ 0`.
 --      `QOU/Braiding/SkeinNormalisation.lean`,
 --      `QOU/BringsSurface/ColourCurveBarVsBranch.lean`
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 namespace QOU.BringsSurface.BarLiftAmbiguity
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- The shared object.  `= SkeinNormalisation.sJ = ColourCurveBarVsBranch.zOf`. -/
-def z (u : K) : K := u - u⁻¹
+/-- The shared object `u - u⁻¹` for unit `u : Kˣ`. -/
+def z (u : Kˣ) : K := (u : K) - (↑u⁻¹ : K)
 
 /-- The skein arc's lift of the bar: `u ↦ u⁻¹`. -/
-def invLift (u : K) : K := u⁻¹
+def invLift (u : Kˣ) : Kˣ := u⁻¹
 
 /-- The colour-curve arc's lift (`ColourCurveBarVsBranch.barLift`): `u ↦ −u⁻¹`. -/
-def ndt5Lift (u : K) : K := -u⁻¹
+def ndt5Lift (u : Kˣ) : Kˣ := -u⁻¹
 
 /-- The branch swap: the other square root of the same `q`. -/
-def branchSwap (u : K) : K := -u
+def branchSwap (u : Kˣ) : Kˣ := -u
 
 /-! ### Both lifts are lifts -/
 
-theorem invLift_sq (u : K) : (invLift u) ^ 2 = (u ^ 2)⁻¹ := by
-  simp only [invLift, inv_pow]
+theorem invLift_sq (u : Kˣ) : ((invLift u : Kˣ) : K) ^ 2 = (↑((u ^ 2)⁻¹) : K) := by
+  simp only [invLift, mul_inv_rev, sq, Units.val_mul]
 
-theorem ndt5Lift_sq (u : K) : (ndt5Lift u) ^ 2 = (u ^ 2)⁻¹ := by
-  simp only [ndt5Lift, neg_sq, inv_pow]
+theorem ndt5Lift_sq (u : Kˣ) : ((ndt5Lift u : Kˣ) : K) ^ 2 = (↑((u ^ 2)⁻¹) : K) := by
+  simp only [ndt5Lift, Units.val_neg, mul_inv_rev, sq, Units.val_mul]
+  ring
 
 /-- **The two lifts differ by exactly the branch swap** — the map `qou-ndt5`
-asks about.  So the ambiguity in the lift *is* the branch ambiguity. -/
-theorem lifts_differ_by_branch (u : K) : ndt5Lift u = branchSwap (invLift u) := by
-  simp only [ndt5Lift, branchSwap, invLift]
+asks about. So the ambiguity in the lift *is* the branch ambiguity. -/
+theorem lifts_differ_by_branch (u : Kˣ) : ndt5Lift u = branchSwap (invLift u) := rfl
 
 /-! ### The same object, opposite parity -/
 
 /-- Under the skein lift `u ↦ u⁻¹`, the shared object is **bar-ODD**. -/
-theorem z_invLift_odd (u : K) : z (invLift u) = -z u := by
+theorem z_invLift_odd (u : Kˣ) : z (invLift u) = -z u := by
   simp only [z, invLift, inv_inv]
   ring
 
 /-- Under the colour-curve lift `u ↦ −u⁻¹`, the same object is **bar-EVEN**. -/
-theorem z_ndt5Lift_even (u : K) : z (ndt5Lift u) = z u := by
-  simp only [z, ndt5Lift, inv_neg, inv_inv]
+theorem z_ndt5Lift_even (u : Kˣ) : z (ndt5Lift u) = z u := by
+  have hneg : (↑((-u⁻¹ : Kˣ)⁻¹) : K) = -(u : K) := by
+    symm
+    apply Units.eq_inv_of_mul_eq_one_left
+    simp only [Units.val_neg, neg_mul_neg, u.inv_mul]
+  simp only [z, ndt5Lift, Units.val_neg, hneg]
   ring
 
-/-- **The parity of `z` is not determined by the bar on `q`.**  Both lifts
+/-- **The parity of `z` is not determined by the bar on `q`.** Both lifts
 square to `q⁻¹`, and they disagree wherever `z u ≠ 0`. -/
-theorem z_parity_not_determined (h2 : (2 : K) ≠ 0) {u : K} (hz : z u ≠ 0) :
+theorem z_parity_not_determined [NoZeroDivisors K] (h2 : (2 : K) ≠ 0)
+    {u : Kˣ} (hz : z u ≠ 0) :
     z (invLift u) ≠ z (ndt5Lift u) := by
   rw [z_invLift_odd, z_ndt5Lift_even]
   intro h
@@ -132,19 +139,18 @@ theorem z_parity_not_determined (h2 : (2 : K) ≠ 0) {u : K} (hz : z u ≠ 0) :
 /-! ### The colour curve inherits it -/
 
 /-- The colour curve, carrying its 27 rather than dividing by it, so that
-nothing below needs `27 ≠ 0`.  `27·r(x)` in the corpus's normalisation. -/
+nothing below needs `27 ≠ 0`. `27·r(x)` in the corpus's normalisation. -/
 def colourCurve27 (x : K) : K := 5 * (4 * x ^ 3 + 3 * x ^ 2 + 3 * x + 4)
 
 /-- Under the colour-curve arc's lift, `r` is **exactly** bar-invariant —
-zero defect, not a small one.  (This is `ColourCurveBarVsBranch`'s result,
-restated here so the two lifts stand side by side.) -/
-theorem colourCurve27_ndt5Lift_invariant (u : K) :
+zero defect, not a small one. -/
+theorem colourCurve27_ndt5Lift_invariant (u : Kˣ) :
     colourCurve27 (z (ndt5Lift u)) = colourCurve27 (z u) := by
   rw [z_ndt5Lift_even]
 
 /-- Under the skein arc's lift, `r` has defect `10·z·(4z² + 3)` — the *same*
 formula `qou-fi93` and `qou-ndt5` record as the "bar defect". -/
-theorem colourCurve27_invLift_defect (u : K) :
+theorem colourCurve27_invLift_defect (u : Kˣ) :
     colourCurve27 (z u) - colourCurve27 (z (invLift u))
       = 10 * z u * (4 * (z u) ^ 2 + 3) := by
   rw [z_invLift_odd]
@@ -153,8 +159,8 @@ theorem colourCurve27_invLift_defect (u : K) :
 
 /-- The defect vanishes exactly where the shared object does, so the two lifts
 agree only on the fixed locus `z = 0` (`u² = 1`). -/
-theorem invLift_defect_ne_zero (h2 : (2 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
-    {u : K} (hz : z u ≠ 0) (h3 : 4 * (z u) ^ 2 + 3 ≠ 0) :
+theorem invLift_defect_ne_zero [NoZeroDivisors K] (h2 : (2 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
+    {u : Kˣ} (hz : z u ≠ 0) (h3 : 4 * (z u) ^ 2 + 3 ≠ 0) :
     colourCurve27 (z u) - colourCurve27 (z (invLift u)) ≠ 0 := by
   rw [colourCurve27_invLift_defect]
   have h10 : (10 : K) ≠ 0 := by

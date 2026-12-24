@@ -1,4 +1,4 @@
-**Proposition.** Over the three-strand words of the corpus, with linking sum
+Over the three-strand words of the corpus, with linking sum
 $\mathrm{linkSum} = 2\,\mathrm{lk}$:
 
 1. the leptons $e = \sigma_1\sigma_2\sigma_1$, $\mu = \sigma_1^2\sigma_2^{-1}$,

@@ -6,4 +6,8 @@ export default conjecture({
   uses: ["def:categorical-reeb"],
   tracking: ["qou-n2un"],
   tags: ["existence", "reeb", "derivation"],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/categorical-reeb-exists-0.svg", blockIndex: 0, hash: "01f437f5b6ef" },
+  ],
+
 });

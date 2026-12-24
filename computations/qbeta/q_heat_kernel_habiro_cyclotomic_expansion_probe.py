@@ -32,7 +32,6 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 DPS = 80
 set_compute_dps(DPS)
-mp.mp.dps = DPS
 
 Q0_STR = Q_50_DIGIT_STR
 Q0 = mp.mpf(Q0_STR)
@@ -104,7 +103,6 @@ def frac_to_mpf(f: Fraction) -> mp.mpf:
 def main() -> int:
     t0 = time.time()
     set_compute_dps(DPS)
-    mp.mp.dps = DPS
 
     N_MAX = 30
     C_mat = qpoch_in_eps_coeffs(N_MAX)

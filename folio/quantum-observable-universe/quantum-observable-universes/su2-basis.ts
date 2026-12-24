@@ -8,8 +8,8 @@ export default definition({
   tags: ["lie-algebra", "su2"],
   uses: [],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/su2-basis-0.svg", blockIndex: 0, hash: "d74c2c41b2de" },
-    { mime: "image/svg+xml", url: "rendered/su2-basis-1.svg", blockIndex: 1, hash: "3fa357112497" },
+    { mime: "image/svg+xml", url: "rendered/su2-basis-0.svg", blockIndex: 0, hash: "4986d9e208c8" },
+    { mime: "image/svg+xml", url: "rendered/su2-basis-1.svg", blockIndex: 1, hash: "9cac7d4923fd" },
   ],
 
 });

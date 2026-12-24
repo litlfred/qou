@@ -72,6 +72,13 @@ not an approximation.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import os
@@ -289,7 +296,7 @@ def main() -> int:
         "allPassed": bool(ok),
     }
     out = Path(__file__).with_name("gamma-gamma-aggregator-convexity.witness.json")
-    out.write_text(json.dumps(w, indent=1) + "\n")
+    atomic_write_json(out, w, indent=1, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(_ROOT)}")
     print(f"  wall {time.time() - t0:.1f}s")
     return 0 if ok else 1
