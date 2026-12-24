@@ -9808,6 +9808,10 @@ import MathlibExt.QuantumSL2.HalfTwist
 import MathlibExt.QuantumSL2.SimpleEnd
 import MathlibExt.QuantumSL2.KauffmanCrossing
 import MathlibExt.QuantumSL2.KauffmanSquare
+import MathlibExt.QuantumSL2.StrandPower
+import MathlibExt.QuantumSL2.StrandTower
+import MathlibExt.QuantumSL2.TensorTower
+import MathlibExt.QuantumSL2.NonPlanar
 import MathlibExt.LinkDiagram.CycleParity
 import MathlibExt.LinkDiagram.PlaneParity
 import MathlibExt.LinkDiagram.CycleRank
