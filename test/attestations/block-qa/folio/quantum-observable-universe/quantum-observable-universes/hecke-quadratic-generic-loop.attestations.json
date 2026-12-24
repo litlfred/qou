@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/hecke-quadratic-generic-loop",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/hecke-quadratic-generic-loop"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "81f049b71f2e",
+          "ts": "6ed59f31a05d",
+          "lean": "3a5b6b84e636",
+          "lean_statement": "b020440710bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_tree": "8a12c7f9b85f6a2ecadd0768c979c919462010b4",
+        "evidence": "PASS. Second reading, of the difference to the texts in hecke-quadratic-generic-loop-verdict-2026-12-24.json; that reading (statement, four proof steps, Lean closure compiled at e956bfca77, axioms propext, Classical.choice, Quot.sound) stands. The proof differs from the one read there in one sentence of the Setup only, checked by restoring it and comparing the hash; the Lean block is unchanged. The new sentence is right: in rank one the snake identities make w after d the identity, so T(B) = B and (2) gives B = B^-1. The title and the sentence after item 2 now carry p^4 != 1 and agree with the Lean. The operator example is right: for delta = 2, E^2 = 2E gives (i(id - E))^2 = -id; dB = -i d, so the second root is -s^-1 = -i and the quadratic is (B - i)(B + i); T(B) = B^-1 and B != B^-1 hold as well. The text claims it for operators only. The sentence in bridge-a-factorizable-action.md is right. OPTIONAL: say that the example also slides past the volume form, B^-1 = T(B), since that is why it bears on the theorem."
+      }
+    ]
+  }
+}
