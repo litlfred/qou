@@ -7,4 +7,4 @@ Let $X$ be a complex of graded $\tilde A$-bimodules. Invert the action of $t$ on
 3. If $X$ is a rigid dualizing complex over $\tilde A$ and Macaulay on the left, then $X'$ is Macaulay on the left, and the same holds on the right.
 4. Every balanced dualizing complex over $\tilde A$ is a rigid dualizing complex, so items 1 to 3 hold for it.
 
-For a field $R$ item 4 is a theorem of \cite{yekutieli-zhang1999-auslander-dualizing}; its first part goes back to Van den Bergh. No finiteness of $A$ over $R$ is assumed. When $A$ is finitely generated as an $R$-module, [the dual of the Rees algebra](#thm:rees-rigid-dual) gives the complex explicitly.
+For a field $R$ item 4 is a theorem of \cite{yekutieli-zhang1999-auslander-dualizing}; that a balanced dualizing complex is rigid goes back to Van den Bergh. No finiteness of $A$ over $R$ is assumed. When $A$ is finitely generated as an $R$-module, [the dual of the Rees algebra](#thm:rees-rigid-dual) gives the complex explicitly.
