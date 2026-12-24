@@ -65,17 +65,22 @@ The needed values rest on the assault-time correction of pull request #18378, wh
 
 ## The factor 1/20 at N = 126
 
-The paper and the scored arm set `S(²¹⁰Po) = 1/20 = 1/((2·9/2+1)(2·1/2+1))` for the pairs h9/2² and
+The older half-life rows of ACCURACY.md §3.4 set `S(²¹⁰Po) = 1/20 = 1/((2·9/2+1)(2·1/2+1))` for the pairs h9/2² and
 p1/2². The normalised overlap of exactly that configuration with the α channel is
 `21/121 · (5/11 · 1/252)/(63/256) · (1/3 · 297/1792)/(63/256) = 320/1120581`, about 1/3500. So 1/20 is
 175 times larger than the overlap it is named after. It counts substates and is not a formation
 probability in this geometry. This was computed after the probes and was not preregistered. No value
 in the paper is changed here.
 
+**Correction, 2026-12-24.** The first version of this note said that the scored production arm also uses
+1/20, 27/26 and 33/26. It does not: since the ruling of 2026-12-22 (N51, N54) it reads its level
+spacings from its own spectrum and has no special case at N = 126.
+
 ## What is still missing for `S`
 
 1. **Level energies of the open orbits,** which set the weights of the pair. The scored arm uses the
-   chosen ratios 27/26 and 33/26. A derivation needs the spin-orbit and `l²` terms.
+   splittings `9(C − 2D)ħω₀` and `11(C − 2D)ħω₀` of its own spectrum (ruling 2026-12-22); the older
+   half-life rows use the chosen ratios 27/26 and 33/26. Neither has been tried in this overlap here.
 2. **The pairing strength** `G = 3 w_tet/√A`, which is a reading (bean qou-h0v1).
 3. **The proton-neutron correlation** across N = 126. At most 0.79 powers of ten at ²¹²Po.
 4. **Several α groups:** beyond ²¹⁴Po the parent holds more pairs than one α. The ceiling of
@@ -88,7 +93,7 @@ in the paper is changed here.
 | Gap | Size | What is missing |
 |---|---|---|
 | Decay energy from our own binding | median 18 % (1,051 nuclei); 8.5 powers of ten per MeV at ²³⁸U | shell terms and the four-nucleon slope of the binding |
-| Chosen values 11/500, 23/20, 27/26, 33/26, A = 150, and S = 1/20 at N = 126 | first five small (2026-12-11 audit); the last untested | derivations |
+| Chosen values 1/20 (at N = 126), 27/26 and 33/26 | not isolated | only the older half-life rows still use them; the production arm dropped them on 2026-12-22 |
 | Deformation | 0.77 at ²³⁸U | why the outer nucleons sit at the poles (`conj:prolate-fcc-quadrupole-wkb`) |
 | Interior speed | 0.65 at ²³⁸U | the depth and shape of the well; the flat well is a limit |
 | Radius | — | one length (pion, CAL-3) and the touching rule |
