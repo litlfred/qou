@@ -48,58 +48,60 @@ namespace Sec
 
 open Finset
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 variable {m : ℕ}
 
 /-- A pair of strands. -/
 abbrev Pr (m : ℕ) := Fin (m + 1) × Fin (m + 1)
 
 /-- The point of strand `p` at the place `t` of the sector. -/
-def pt (A B : Fin (m + 1) → ℝ × ℝ) (p : Fin (m + 1)) (t : ℝ) : ℝ × ℝ := (1 - t) • A p + t • B p
+def pt (A B : Fin (m + 1) → 𝕜 × 𝕜) (p : Fin (m + 1)) (t : 𝕜) : 𝕜 × 𝕜 := (1 - t) • A p + t • B p
 
 /-- The difference of the first coordinates of a pair. -/
-def dd (A : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : ℝ := (A x.1).1 - (A x.2).1
+def dd (A : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : 𝕜 := (A x.1).1 - (A x.2).1
 
 /-- **The pair swaps**: its first strand is outside at the start and inside at the end. -/
-def SW (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : Prop := 0 < dd A x ∧ dd B x < 0
+def SW (A B : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : Prop := 0 < dd A x ∧ dd B x < 0
 
-noncomputable instance (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : Decidable (SW A B x) :=
+noncomputable instance (A B : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : Decidable (SW A B x) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- **The place where the pair meets.** -/
-noncomputable def mt (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : ℝ := dd A x / (dd A x - dd B x)
+noncomputable def mt (A B : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : 𝕜 := dd A x / (dd A x - dd B x)
 
 /-- **The sign of two pairs**: positive when, both swapping, the first is met first. -/
-def pq (A B : Fin (m + 1) → ℝ × ℝ) (x y : Pr m) : ℝ := dd A x * dd B y - dd B x * dd A y
+def pq (A B : Fin (m + 1) → 𝕜 × 𝕜) (x y : Pr m) : 𝕜 := dd A x * dd B y - dd B x * dd A y
 
 /-- The number of strands outside strand `p` at the place `t`. -/
-noncomputable def rk (A B : Fin (m + 1) → ℝ × ℝ) (t : ℝ) (p : Fin (m + 1)) : ℕ :=
+noncomputable def rk (A B : Fin (m + 1) → 𝕜 × 𝕜) (t : 𝕜) (p : Fin (m + 1)) : ℕ :=
   (univ.filter fun r => (pt A B p t).1 < (pt A B r t).1).card
 
 /-- **The sign of a swap**: the first strand passes over. -/
-noncomputable def ov (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : Bool :=
+noncomputable def ov (A B : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : Bool :=
   decide (0 < det2 ((A x.1).1 - (A x.2).1, (A x.1).2 - (A x.2).2)
     ((B x.1).1 - (B x.2).1, (B x.1).2 - (B x.2).2))
 
 /-- **The letter of a swap.** -/
-noncomputable def ltr (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : Option (Fin m × Bool) :=
+noncomputable def ltr (A B : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : Option (Fin m × Bool) :=
   if h : rk A B (mt A B x) x.1 < m then some (⟨_, h⟩, ov A B x) else none
 
 /-- **The swaps in the order of their meetings.** -/
-def IsEv (A B : Fin (m + 1) → ℝ × ℝ) (l : List (Pr m)) : Prop :=
+def IsEv (A B : Fin (m + 1) → 𝕜 × 𝕜) (l : List (Pr m)) : Prop :=
   l.Pairwise (fun x y => mt A B x < mt A B y) ∧ ∀ x, x ∈ l ↔ SW A B x
 
 /-- **General position**: distinct first coordinates at both ends, no two strands at the same
 point, and `pq` nonzero for pairs whose first strand is not in the other pair. -/
-structure Gen (A B : Fin (m + 1) → ℝ × ℝ) : Prop where
+structure Gen (A B : Fin (m + 1) → 𝕜 × 𝕜) : Prop where
   startA : ∀ p q : Fin (m + 1), p ≠ q → (A p).1 - (A q).1 ≠ 0
   startB : ∀ p q : Fin (m + 1), p ≠ q → (B p).1 - (B q).1 ≠ 0
   height : ∀ p q : Fin (m + 1), p ≠ q →
     det2 ((A p).1 - (A q).1, (A p).2 - (A q).2) ((B p).1 - (B q).1, (B p).2 - (B q).2) ≠ 0
   pairs : ∀ x y : Pr m, x.1 ≠ x.2 → y.1 ≠ y.2 → x.1 ≠ y.1 → x.1 ≠ y.2 → pq A B x y ≠ 0
 
-variable {A B A' B' : Fin (m + 1) → ℝ × ℝ}
+variable {A B A' B' : Fin (m + 1) → 𝕜 × 𝕜}
 
-lemma pt_fst_sub (x : Pr m) (t : ℝ) :
+lemma pt_fst_sub (x : Pr m) (t : 𝕜) :
     (pt A B x.1 t).1 - (pt A B x.2 t).1 = (1 - t) * dd A x + t * dd B x := by
   simp only [pt, dd, Prod.fst_add, Prod.smul_fst, smul_eq_mul]; ring
 
@@ -162,7 +164,7 @@ lemma lt_meet_iff {x : Pr m} (h : SW A B x) (r : Fin (m + 1)) :
   · intro hl; rw [← key] at hl; have := (pos_iff_pos_of_mul_pos hl).2 hd; linarith
 
 /-- The number of strands outside a swap where it is met, from signs. -/
-noncomputable def rkF (A B : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : ℕ :=
+noncomputable def rkF (A B : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : ℕ :=
   (univ.filter fun r => 0 < pq A B x (r, x.2)).card
 
 lemma rk_meet {x : Pr m} (h : SW A B x) : rk A B (mt A B x) x.1 = rkF A B x := by

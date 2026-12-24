@@ -61,4 +61,4 @@ Can the $c_3 = -2$ Hopf assignment be proved rigorously? A rigorous proof requir
 
 **Open question: higher orders**
 
-Once the structural identification is settled, the construction extends to higher orders where the simple Kashiwara + Jones alternation breaks down. The empirical $c_5, c_6$ remain unidentified pending a refined mathematical framing.
+Once the structural identification is settled, the construction extends to higher orders where the simple Kashiwara + Jones alternation breaks down. No derivation of the empirical $c_5, c_6$ is known.
