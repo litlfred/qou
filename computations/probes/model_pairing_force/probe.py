@@ -17,6 +17,8 @@ sys.path[:0] = [str(REPO / "computations")]
 
 import _path_bridge  # noqa: E402, F401
 import numpy as np  # noqa: E402
+from codata_constants import M_P_MEV_VALIDATION, M_PI_PM_MEV_VALIDATION  # noqa: E402
+from coulomb_energy import HBAR_C_MEV_FM  # noqa: E402
 from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
 from scipy.special import eval_genlaguerre, eval_legendre, gammaln  # noqa: E402
 
@@ -24,8 +26,8 @@ OUT = HERE / "model-pairing-force.witness.json"
 WEIGHTS = REPO / "computations/probes/isospin_symmetric_symmetry_term/isospin-symmetric-symmetry-term.witness.json"
 
 A = 208
-HBARC = 197.3269804
-M_PION, M_NUCLEON = 139.57039, 938.27208816
+HBARC = float(HBAR_C_MEV_FM)
+M_PION, M_NUCLEON = float(M_PI_PM_MEV_VALIDATION), float(M_P_MEV_VALIDATION)
 D = 1.5 * HBARC / M_PION
 R0 = (3 / (4 * np.pi * np.sqrt(2))) ** (1 / 3) * D
 HW = 1.25 * 1.5 ** (1 / 3) * HBARC**2 / (M_NUCLEON * R0**2) * A ** (-1 / 3)
@@ -53,8 +55,7 @@ def density(o1: tuple, o2: tuple, r: float, nodes: int = 160) -> float:
     top = 14 * B
     u, wu = r + (top - r) * (t + 1) / 2, wt * (top - r) / 2
     w, ww = r * t, wt * r
-    U, W = np.meshgrid(u, w, indexing="ij")
-    r1, r2 = (U + W) / 2, (U - W) / 2
+    r1, r2 = (u[:, None] + w) / 2, (u[:, None] - w) / 2
     c = np.clip((r1**2 + r2**2 - r**2) / (2 * r1 * r2), -1, 1)
 
     def pair(o: tuple) -> np.ndarray:
