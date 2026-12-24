@@ -978,6 +978,7 @@ import QCalculus.GaroufalidisWheelerPochhammerModule
 import QCalculus.GaroufalidisWheelerSlash
 import QCalculus.GaroufalidisWheelerCocycleEntries
 import QCalculus.GaussBinomSymm
+import QCalculus.CyclotomicInterpolation
 import QCalculus.HabiroColoredJones
 import QCalculus.HabiroDoubleTwist
 import QCalculus.HabiroTailCorollaries

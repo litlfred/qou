@@ -121,7 +121,6 @@ noncomputable def words (k : ℕ) : P R n k →ₗ[R] (List ℕ → R) :=
 
 theorem words_tvec (k : ℕ) (a : Fin k → Fin n) :
     words qi k (tvec k a) = sgnW qi (wordOf a) • single (wordOf a) := by
-  classical
   rw [words, LinearMap.sum_apply, Finset.sum_eq_single a]
   · rw [LinearMap.smulRight_apply, coord_tvec, if_pos rfl, one_smul]
   · intro b _ hb
@@ -130,7 +129,6 @@ theorem words_tvec (k : ℕ) (a : Fin k → Fin n) :
 
 theorem words_apply (k : ℕ) (v : P R n k) (a : Fin k → Fin n) :
     words qi k v (wordOf a) = sgnW qi (wordOf a) * coord k a v := by
-  classical
   rw [words, LinearMap.sum_apply, Finset.sum_apply, Finset.sum_eq_single a]
   · rw [LinearMap.smulRight_apply]
     show coord k a v * (sgnW qi (wordOf a) * single (wordOf a) (wordOf a)) = _
@@ -144,7 +142,6 @@ theorem words_apply (k : ℕ) (v : P R n k) (a : Fin k → Fin n) :
 
 /-- A tensor is the sum of its coordinates. -/
 theorem sum_coord (k : ℕ) (v : P R n k) : ∑ a : Fin k → Fin n, coord k a v • tvec k a = v := by
-  classical
   have h := linearMap_eq_zero_of_tvec k
     ((∑ a : Fin k → Fin n, (coord k a).smulRight (tvec (R := R) k a)) - LinearMap.id) fun b => by
       rw [LinearMap.sub_apply, LinearMap.sum_apply, Finset.sum_eq_single b, LinearMap.smulRight_apply,
@@ -426,7 +423,6 @@ theorem image_basis (h : q * qi = 1) (m : ℕ) :
       (crossing (n := n) q qi h).heckeAction m
         (QOU.BraidKnot.MurphyBasisCanonical.murphyBasis R h x.1))
       = LinearMap.range ((crossing (n := n) q qi h).heckeAction m).toLinearMap := by
-  classical
   letI := QOU.BraidKnot.MurphyBasisCanonical.invertibleSq R h
   set A := (crossing (n := n) q qi h).heckeAction m
   set b := QOU.BraidKnot.MurphyBasisCanonical.murphyBasis R h (n := m) with hb
