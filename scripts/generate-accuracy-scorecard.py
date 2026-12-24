@@ -134,6 +134,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/otsuka-monopole-tensor-pf.witness.json", "§3.2c, §4 (Otsuka monopole tensor A=17-56 1.21% med & 56Fe +0.27%, conditional)"),
     ("computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Davies-Nix 1/r Coulomb + droplet skin 0.65% med binding, 19.9% med Q_beta, & heavy Q_alpha 159.4% -> 16.4%, conditional)"),
     ("computations/binding-block-multiplicative.witness.json", "§3.2c (Derivation D4 zero-fit state-keyed H_2(q) edges/hinges + per-pair minimal TL_4/TL_6 tets/octs + canonical -Li_2^q(-|V|) + N21 U + N44 + FCC simplicial 16-nuclide row, conditional)"),
+    ("computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json", "§3.1b, §3.2c (zero-fit state-keyed H_2(q) + per-pair minimal TL_4/TL_6 FCC simplicial binding & rest mass across all 2,542 / 2,548 AME2020 nuclides: Arm A 1.81% / Arm B 1.58% / Arm C 1.48% med binding & 0.0127% rest-mass med, selected = none, conditional)"),
     ("computations/chemistry/row2-coulson-bent.witness.json", "§3.3b, §4 (row-2 Coulson-Bent rehybridization NH3 -0.017 deg, H2O -0.041 deg, conditional)"),
     ("computations/probes/diatomic-re-conditional-rows.witness.json", "§3.3b, §4 (diatomic r_e from the one-sided shell sum, ratio and absolute Conditional rows)"),
     ("computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json", "§3.3b, §4 (Kutzelnigg row-3 H2S 92.41 deg & zero-fit Wedderburn L_vap(H2O) 39.99 kJ/mol, conditional)"),
@@ -1230,6 +1231,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     otmp = loaded["computations/nuclear/otsuka-monopole-tensor-pf.witness.json"]["data"]
     dndq = loaded["computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json"]["data"]
     bbm_d4 = loaded["computations/binding-block-multiplicative.witness.json"]["data"]
+    sk2548 = loaded["computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json"]["data"]
     r2cb = loaded["computations/chemistry/row2-coulson-bent.witness.json"]["data"]
     mlvh = loaded["computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json"]["data"]
     dre = loaded["computations/probes/diatomic-re-conditional-rows.witness.json"]["data"]
@@ -1548,6 +1550,21 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"[`conj:inter-nucleon-channel-color-tube`](folio/quantum-observable-universe/knots-particles-confinement/inter-nucleon-channel-color-tube.md) "
         f"([`thm:color-tube-extensive-channel-and-spectral-pair-weight`](folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight.md); "
         f"binding `{_fmt_fixed(_m(_ct_td['binding_median_pct']), 2)}%` median; $O_h$ stars `{_fmt_fixed(_m(_ct_oh['rest_mass_t3_median_pct']), 4)}%`) |"
+    )
+    _sk_a = sk2548["arms"]["arm_A_arm2b_mirror"]
+    _sk_b = sk2548["arms"]["arm_B_tl46_tet_oct_pair"]
+    _sk_c = sk2548["arms"]["arm_C_tl46_tet_oct_hinge_pair"]
+    mass_band_rows.append(
+        f"| State-keyed $H_2(q) + \\mathrm{{TL}}_4/\\mathrm{{TL}}_6$ discrete FCC simplicial arm (`0` fit, `0` shell/pairing/kinetic/deformation/colour-tube terms, `selected = none`; "
+        f"Arm A `Arm2B+mirror` `{_fmt_fixed(_m(_sk_a['rest_mass_2542_median_pct']), 4)}%`, "
+        f"Arm B `+TL_4/TL_6 tet/oct` `{_fmt_fixed(_m(_sk_b['rest_mass_2542_median_pct']), 4)}%`, "
+        f"Arm C `+TL_4 hinge` shown; [witness](computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json)) | `{int(_sk_c['n_2542'])}` | "
+        f"`{_fmt_fixed(_m(_sk_c['rest_mass_2542_mean_pct']), 4)}%` | **`{_fmt_fixed(_m(_sk_c['rest_mass_2542_median_pct']), 4)}%`** | "
+        f"`{_fmt_ppq(_m(_sk_c['rest_mass_2542_median_pct']) / HUNDRED)}` | — | — | "
+        f"**[Conditional](folio/quantum-observable-universe/notation/glossary-estimate-status.md)** (`0` selected parameters; "
+        f"`2,548`-nuclide median `{_fmt_fixed(_m(_sk_c['rest_mass_2548_median_pct']), 4)}%`; "
+        f"binding `{_fmt_fixed(_m(_sk_c['binding_2542_median_pct']), 3)}%` med / `{_fmt_fixed(_m(_sk_c['binding_2542_mean_pct']), 3)}%` mean; "
+        f"exact mirror strong symmetry `0.0` across `37` $T=\\tfrac{{1}}{{2}}$ doublets) |"
     )
 
     cond_ledger_rows: list[str] = []
@@ -2032,6 +2049,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"${{}}^{{56}}\\mathrm{{Fe}}$ `{_fmt_fixed(_m(bbm_pa['56Fe']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['56Fe']['rel_err_pct_T3']), 2, signed=True)}%`)) | `{bbm_n}` | — | — | "
         f"**`{_fmt_fixed(bbm_mean, 2)}%` / `{_fmt_fixed(bbm_med, 2)}%`** | "
         f"`{_fmt_ppq(bbm_med / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`, [`docs/audits/2026-12-24-m45w-one-trace-in-every-binding-term.md`](docs/audits/2026-12-24-m45w-one-trace-in-every-binding-term.md)) |"
+    )
+    _sk_lm = _sk_c["landmarks"]
+    _sk_base_med = _m(sk2548["table_3_2b_baseline_2542"]["binding_2542_median_pct"])
+    binding_3d_band_rows.append(
+        f"| **Full `2,548`-nuclide ($A = 2\\dots 270$) state-keyed $H_2(q)$ + per-pair minimal $\\mathrm{{TL}}_4/\\mathrm{{TL}}_6$ discrete FCC simplicial binding** (`0` fit, `0` shell/pairing/kinetic/deformation/colour-tube terms, `0` mass cutoffs, `selected = none`, cutting `Table 3.2b` `{_fmt_fixed(_sk_base_med, 2)}%` med by `11.0x`: "
+        f"Arm A `Arm2B+mirror` `{_fmt_fixed(_m(_sk_a['binding_2542_median_pct']), 3)}%` med / `{_fmt_fixed(_m(_sk_a['binding_2542_mean_pct']), 3)}%` mean, "
+        f"Arm B `+TL_4/TL_6 tet/oct` `{_fmt_fixed(_m(_sk_b['binding_2542_median_pct']), 3)}%` / `{_fmt_fixed(_m(_sk_b['binding_2542_mean_pct']), 3)}%`, "
+        f"Arm C `+TL_4 hinge` shown; `2,548` med `{_fmt_fixed(_m(_sk_c['binding_2548_median_pct']), 3)}%`, "
+        f"`{int(_sk_c['within_5pct_2542_count'])}/{int(_sk_c['n_2542'])}` $\\le 5\\%$, `{int(_sk_c['within_10pct_2542_count'])}/{int(_sk_c['n_2542'])}` $\\le 10\\%$, P90 `{_fmt_fixed(_m(_sk_c['binding_2542_p90_pct']), 2)}%`, "
+        f"signed med `{_fmt_fixed(_m(_sk_c['binding_2542_signed_median_pct']), 3, signed=True)}%`; "
+        f"${{}}^4\\mathrm{{He}}$ `{_fmt_fixed(_m(_sk_lm['4He']['B_pred_MeV']), 2)}` (`{_fmt_fixed(_m(_sk_lm['4He']['rel_err_pct']), 2, signed=True)}%`), "
+        f"${{}}^{{16}}\\mathrm{{O}}$ `{_fmt_fixed(_m(_sk_lm['16O']['B_pred_MeV']), 2)}` (`{_fmt_fixed(_m(_sk_lm['16O']['rel_err_pct']), 2, signed=True)}%`), "
+        f"${{}}^{{56}}\\mathrm{{Fe}}$ `{_fmt_fixed(_m(_sk_lm['56Fe']['B_pred_MeV']), 2)}` (`{_fmt_fixed(_m(_sk_lm['56Fe']['rel_err_pct']), 2, signed=True)}%`), "
+        f"${{}}^{{120}}\\mathrm{{Sn}}$ `{_fmt_fixed(_m(_sk_lm['120Sn']['B_pred_MeV']), 2)}` (`{_fmt_fixed(_m(_sk_lm['120Sn']['rel_err_pct']), 2, signed=True)}%`), "
+        f"${{}}^{{208}}\\mathrm{{Pb}}$ `{_fmt_fixed(_m(_sk_lm['208Pb']['B_pred_MeV']), 2)}` (`{_fmt_fixed(_m(_sk_lm['208Pb']['rel_err_pct']), 2, signed=True)}%`), "
+        f"${{}}^{{238}}\\mathrm{{U}}$ `{_fmt_fixed(_m(_sk_lm['238U']['B_pred_MeV']), 2)}` (`{_fmt_fixed(_m(_sk_lm['238U']['rel_err_pct']), 2, signed=True)}%`); "
+        f"bare discrete two-mass `1,009` $Q_{{\\beta^-}}$ `{_fmt_fixed(_m(_sk_c['qbeta_1009_bare_two_mass_median_pct']), 1)}%` (`{int(_sk_c['qbeta_1009_bare_two_mass_exothermic_count'])}/1009` exo) & `1,051` $Q_\\alpha$ `{_fmt_fixed(_m(_sk_c['qalpha_1051_bare_two_mass_median_pct']), 1)}%` (`{int(_sk_c['qalpha_1051_bare_two_mass_exothermic_count'])}/1051` exo) — discrete lattice-step permutation noise open) | `{int(_sk_c['n_2542'])}` | — | — | "
+        f"**`{_fmt_fixed(_m(_sk_c['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_sk_c['binding_2542_median_pct']), 3)}%`** | "
+        f"`{_fmt_ppq(_m(_sk_c['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`, `QOU.Nuclear.MirrorPlacementSymmetry`, [witness](computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json)) |"
     )
     # Production nuclear arm (owner card 2026-12-10, "One combined arm (Recommended)"): the key table's
     # binding, Q_beta- and Q_alpha rows read these three rows, which all read PRODUCTION_NUCLEAR_ARM.
