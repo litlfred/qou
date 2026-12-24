@@ -106,7 +106,8 @@ theorem exists_coefficients (P : Place (chart₁ k F) (chart₂ k F)) :
 set_option maxHeartbeats 1000000 in
 /-- **On the line, divisors of the same degree are equivalent.** -/
 theorem exists_line_equiv {D D' : Divisor (chart₁ k (RatFunc k)) (chart₂ k (RatFunc k))}
-    (h : deg k D = deg k D') : ∃ s : RatFunc k, s ≠ 0 ∧ ∀ Q, dcoeff D Q + pord Q s = dcoeff D' Q := by
+    (h : deg k D = deg k D') :
+      ∃ s : RatFunc k, s ≠ 0 ∧ ∀ Q, dcoeff D Q + pord Q s = dcoeff D' Q := by
   have hg0 : genus k (RatFunc k) = 0 :=
     (genus_of_surjective (K := k) (F := RatFunc k) fun y => ⟨y, rfl⟩).1
   obtain ⟨W, hRR, -, -⟩ := riemannRoch k (RatFunc k) (closed_of_isAlgClosed' (k := k))

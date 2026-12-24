@@ -1,6 +1,15 @@
 import Mathlib.Analysis.Meromorphic.Order
 import QOU.Transcendental.MathlibExt.CompactSurface.PoleFunctions
 
+/-!
+# Orders do not depend on the coordinate
+
+`ordAt e f x` is the order of `f` at `x` in the coordinate `e`. `ordAt_comp`: it does not change
+under a change of coordinate or under a map that is holomorphic in both directions.
+
+Archimedean step: T3 ordAt_comp
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

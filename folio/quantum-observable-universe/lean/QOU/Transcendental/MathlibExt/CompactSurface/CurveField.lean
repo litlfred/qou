@@ -6,6 +6,8 @@ import QOU.Transcendental.MathlibExt.CompactSurface.CurveFunctions
 `exists_coordinates`: if `X` is the smooth projective curve with the homogeneous equations `I`,
 then there are functions `z₀, …, zₙ` on `X`, not all zero, that satisfy the equations and whose
 ratios generate the field of meromorphic functions.
+
+Archimedean step: T3 adjoin_ratio
 -/
 
 set_option autoImplicit false

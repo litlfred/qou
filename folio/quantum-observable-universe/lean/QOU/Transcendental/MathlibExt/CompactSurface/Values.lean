@@ -1,6 +1,15 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.Points
 import QOU.MathlibExt.RiemannHurwitz.PointValues
 
+/-!
+# Zeros, poles and values
+
+`finite_ord_ne_zero`: a function has finitely many zeros and poles. `hasValues`: a function
+without a pole at `x` has a value there.
+
+Archimedean step: T3 hasValues
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -66,7 +75,8 @@ theorem hasValues (x : X) : HasValues ℂ (ord x : Mero X → ℤ) := fun F hF =
     refine (tendsto_zero_iff_meromorphicOrderAt_pos
       ((f - algebraMap ℂ (merFun X) (g (chartAt ℂ x x)) : merFun X).2 x)).1 ?_
     have h4 : Tendsto (fun w => g w - g (chartAt ℂ x x)) (𝓝[≠] (chartAt ℂ x x)) (𝓝 0) := by
-      have := (hg.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := {chartAt ℂ x x}ᶜ))).sub_const (g (chartAt ℂ x x))
+      have := (hg.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds
+          (s := {chartAt ℂ x x}ᶜ))).sub_const (g (chartAt ℂ x x))
       rwa [sub_self] at this
     refine h4.congr' (hfg.mono fun w hw => ?_)
     change _ = (f : X → ℂ) _ - g (chartAt ℂ x x)

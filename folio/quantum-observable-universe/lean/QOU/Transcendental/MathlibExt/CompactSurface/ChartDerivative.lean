@@ -1,6 +1,16 @@
 import QOU.Transcendental.BringsSurface.ReyesCaroccaCorrected
 import QOU.Transcendental.MathlibExt.CompactSurface.Points
 
+/-!
+# Derivatives in different charts
+
+`change X x₀ y` is the change of coordinates from the chart at `x₀` to the chart at `y`; its
+derivative is not zero. `coeff_eq` and `deriv_coordinate` say how a 1-form and the derivative of a
+function change.
+
+Archimedean step: T3 deriv_coordinate
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

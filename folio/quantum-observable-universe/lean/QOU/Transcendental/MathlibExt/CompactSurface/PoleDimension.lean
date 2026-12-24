@@ -2,6 +2,15 @@ import QOU.Transcendental.MathlibExt.CompactSurface.Differential
 import QOU.Transcendental.MathlibExt.CompactSurface.PoleSpace
 import Mathlib.Analysis.Complex.RemovableSingularity
 
+/-!
+# `ℓ(nP)` in the function field
+
+`ell_eq`: the space of the functions that are holomorphic outside `P` with a pole of order at most
+`n` at `P` has the same dimension as `poleSpace P n` in the field of meromorphic functions.
+
+Archimedean step: T3 ell_eq
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -21,7 +30,8 @@ theorem isBigO_coordinate {f : X.X → ℂ} :
   have hPt := mem_chart_target ℂ P
   constructor
   · intro h
-    refine (h.comp_tendsto (tendsto_coordinate_symm hP)).congr' ?_ (Eventually.of_forall fun _ => rfl)
+    refine (h.comp_tendsto (tendsto_coordinate_symm hP)).congr' ?_
+        (Eventually.of_forall fun _ => rfl)
     filter_upwards [mem_nhdsWithin_of_mem_nhds ((chartAt ℂ P).open_target.mem_nhds hPt)] with w hw
     simp only [Function.comp_apply, (chartAt ℂ P).right_inv hw, inChart]
   · intro h

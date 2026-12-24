@@ -1,6 +1,15 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.FunctionField
 import QOU.MathlibExt.RiemannHurwitz.QuarticDifferentials
 
+/-!
+# Points of the surface and places of its function field
+
+`mem_curvePoints_iff_ord`: the discrete valuations of the field of meromorphic functions that are
+trivial on `ℂ` are the orders `ord x` at the points `x` of the surface.
+
+Archimedean step: T3 mem_curvePoints_iff_ord
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

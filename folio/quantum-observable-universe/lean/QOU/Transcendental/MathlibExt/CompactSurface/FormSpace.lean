@@ -1,5 +1,14 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.Differential
 
+/-!
+# Holomorphic 1-forms as functions with bounded poles
+
+`genus_eq_finrank`: the genus, defined as the dimension of the space of holomorphic 1-forms, is the
+dimension of the space of the functions `h` for which `h dF` has no poles.
+
+Archimedean step: T3 genus_eq_finrank
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

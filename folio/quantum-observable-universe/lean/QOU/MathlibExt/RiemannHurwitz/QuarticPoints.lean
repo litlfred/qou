@@ -79,10 +79,11 @@ theorem place_coordinate (hg : genus k E = 3) {y : E}
       map_mul, map_pow, map_one, hc]
     linear_combination h.rel
   · rw [minpoly_eq hg h, quarticPoly, quarticXY]
-    simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_one, map_X,
+    simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_one,
+        map_X,
       map_C, map_add, map_mul, map_pow, map_one, RatFunc.algebraMap_X, RatFunc.algebraMap_C,
       RatFunc.algebraMap_eq_C]
-  · simp only [quarticXY, eval₂_add, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C, eval₂_one,
+  · simp only [quarticXY, eval₂_add, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C,
       coe_evalRingHom, eval_add, eval_mul, eval_pow, eval_X, eval_C, eval_one]
     linear_combination hab
 

@@ -1,5 +1,14 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.Solvability
 
+/-!
+# Functions with exactly one pole exist
+
+`DiscCover.finite_gaps`: for a point `P` of a compact Riemann surface, only finitely many `n ≥ 1`
+are not the order of a pole at `P` of a function that is holomorphic outside `P`.
+
+Archimedean step: T3 finite_gaps
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -88,7 +97,8 @@ theorem finite_gaps {P : X} {o : ι} (hP : P ∈ (C.e o).source) (hP0 : C.e o P 
       DifferentiableAt ℝ (fun w => V n ((C.e i).symm w)) w ∧
         dzbar (fun w => V n ((C.e i).symm w)) w = Ω n i w := fun n i w hw hwP => by
     have hwt := hT i w hw
-    have h2 := (ext_contDiffAt (C.md i) (C.md o) (C.ball o) hχ (by norm_num) h0 hwt).differentiableAt
+    have h2 := (ext_contDiffAt (C.md i) (C.md o) (C.ball o) hχ (by norm_num) h0
+        hwt).differentiableAt
       (by norm_num)
     by_cases hs : (C.e i).symm w ∈ (C.e o).source
     · have h3 : C.e o ((C.e i).symm w) ≠ 0 := fun h => hwP (by
@@ -165,7 +175,8 @@ theorem finite_gaps {P : X} {o : ι} (hP : P ∈ (C.e o).source) (hP0 : C.e o P 
         rw [zero_pow (by have := Finset.mem_range.1 hm; omega), mul_zero]]
       simp
     · rw [hP0]
-      filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (ball_mem_nhds (0 : ℂ) one_pos)]
+      filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds
+          (ball_mem_nhds (0 : ℂ) one_pos)]
         with w hw0 hw
       have hw0' : w ≠ 0 := hw0
       have hw1 : ‖w‖ < 1 := mem_ball_zero_iff.1 hw

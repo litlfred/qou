@@ -1,5 +1,14 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.Values
 
+/-!
+# Pullback of meromorphic functions
+
+`pullEquiv φ` is the automorphism `F ↦ F ∘ φ` of the field of meromorphic functions for `φ`
+holomorphic in both directions. `ord_pull`: `ord x (F ∘ φ) = ord (φ x) F`.
+
+Archimedean step: T3 ord_pull
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

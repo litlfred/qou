@@ -2,6 +2,15 @@ import QOU.Transcendental.MathlibExt.CompactSurface.Pullback
 import QOU.Transcendental.MathlibExt.CompactSurface.PointMap
 import QOU.Transcendental.MathlibExt.CompactSurface.ChartDerivative
 
+/-!
+# Biholomorphisms and field automorphisms
+
+`exists_biholomorphism_iff`: a biholomorphism of `X` takes `P` to `Q` if and only if an
+automorphism of the field of meromorphic functions over `ℂ` takes `ord P` to `ord Q`.
+
+Archimedean step: T3 exists_biholomorphism_iff
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

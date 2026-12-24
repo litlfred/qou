@@ -4,6 +4,16 @@ import QOU.MathlibExt.FunctionFieldGenus.Valuations
 import QOU.MathlibExt.BringGenus.WeierstrassPoints
 import QOU.Transcendental.MathlibExt.CompactSurface.Orders
 
+/-!
+# The field of meromorphic functions on a Riemann surface
+
+`Mero X` is the ring of meromorphic functions modulo those that vanish outside a discrete set. For
+`X` connected it is a field, with the order `ord x` at each point. `regular F` is the
+representative that is holomorphic where the order is not negative (`regular_spec`).
+
+Archimedean step: T3 regular_spec
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -71,7 +81,8 @@ theorem mem_nullIdeal [T1Space X] [PreconnectedSpace X] {f : merFun X} {x₀ : X
   exact fun x => show x ∈ S by rw [this]; exact mem_univ x
 
 /-- The pointwise inverse. -/
-noncomputable def merInv (f : merFun X) : merFun X := ⟨fun x => ((f : X → ℂ) x)⁻¹, fun x => (f.2 x).inv⟩
+noncomputable def merInv (f : merFun X) : merFun X := ⟨fun x => ((f : X → ℂ) x)⁻¹, fun x =>
+  (f.2 x).inv⟩
 
 /-- A nonzero meromorphic function is nonzero outside a discrete set. -/
 theorem eventually_ne_zero [T1Space X] [PreconnectedSpace X] {f : merFun X}
@@ -203,7 +214,8 @@ noncomputable def regular (F : Mero X) (y : X) : ℂ :=
 theorem regular_eq {F : Mero X} {x : X} (h : ord x F < 0) : regular F x = 0 :=
   if_neg (not_le.2 h)
 
-theorem analyticAt_ext {g h : ℂ → ℂ} {z : ℂ} (hh : AnalyticAt ℂ h z) (hgh : ∀ᶠ w in 𝓝 z, g w = h w) :
+theorem analyticAt_ext {g h : ℂ → ℂ} {z : ℂ} (hh : AnalyticAt ℂ h z)
+    (hgh : ∀ᶠ w in 𝓝 z, g w = h w) :
     AnalyticAt ℂ g z := hh.congr (hgh.mono fun _ h => h.symm)
 
 /-- If the order is not negative, the function extends analytically. -/

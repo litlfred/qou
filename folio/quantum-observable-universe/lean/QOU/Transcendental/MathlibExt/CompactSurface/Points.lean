@@ -1,5 +1,15 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.MeromorphicField
 
+/-!
+# The order at a point is a discrete valuation
+
+`const_of_ord_nonneg`: a function without poles is constant. `finite_gaps`: only finitely many
+pole orders are missing at a point. `ord_mem`: `ord P` is a normalised discrete valuation, trivial
+on `ℂ`. `ord_injective`: different points have different valuations.
+
+Archimedean step: T3 ord_mem
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -119,7 +129,8 @@ theorem ord_mem (P : X) : ord P ∈ curvePoints ℂ (Mero X) := by
 theorem ord_injective : Function.Injective (ord : X → Mero X → ℤ) := fun P Q h => by
   by_contra hne
   obtain ⟨N, hN⟩ := (finite_gaps P).bddAbove
-  obtain ⟨F, h1, h2⟩ : ∃ F : Mero X, (∀ x, x ≠ P → 0 ≤ ord x F) ∧ ord P F = -(((N + 1 : ℕ) : ℤ) + 1) := by
+  obtain ⟨F, h1, h2⟩ : ∃ F : Mero X, (∀ x, x ≠ P → 0 ≤ ord x F) ∧ ord P F =
+      -(((N + 1 : ℕ) : ℤ) + 1) := by
     by_contra h
     exact absurd (hN h) (by omega)
   have h3 := h1 Q (Ne.symm hne)

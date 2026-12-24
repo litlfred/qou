@@ -1,5 +1,14 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.Values
 
+/-!
+# Functions with a bounded pole at one point
+
+`finrank_poleSpace`: `poleSpace P m` has dimension at most `m + 1`. `exists_clear`: a polynomial
+in a function with its only pole at `P` clears the poles of any function outside `P`.
+
+Archimedean step: T3 exists_clear
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

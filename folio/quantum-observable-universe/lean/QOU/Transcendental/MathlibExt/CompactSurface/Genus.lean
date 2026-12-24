@@ -2,6 +2,15 @@ import QOU.Transcendental.MathlibExt.CompactSurface.FormSpace
 import QOU.Transcendental.MathlibExt.CompactSurface.Places
 import QOU.MathlibExt.RiemannHurwitz.CoordinateDifferential
 
+/-!
+# The two genera agree
+
+`genus_eq`: the dimension of the space of holomorphic 1-forms is the genus of the field of
+meromorphic functions, defined by divisors.
+
+Archimedean step: T3 genus_eq
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
@@ -35,7 +44,8 @@ theorem coordinate_not_const {k E : Type*} [Field k] [Field E] [Algebra k E]
   exact Polynomial.X_ne_C c (h1 hc).symm
 
 /-- **The genus of the surface is the genus of its function field.** -/
-theorem genus_eq : QOU.BringsSurface.ReyesCaroccaCorrected.genus X = RiemannRoch.genus ℂ (Mero X.X) := by
+theorem genus_eq : QOU.BringsSurface.ReyesCaroccaCorrected.genus X =
+    RiemannRoch.genus ℂ (Mero X.X) := by
   have hF := coordinate_not_const (k := ℂ) (E := Mero X.X)
   obtain ⟨δ, h1, h2, h3⟩ := coordinate_divisor (k := ℂ) (F := Mero X.X)
   rw [genus_eq_finrank hF, ← h1]

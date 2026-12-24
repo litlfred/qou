@@ -6,6 +6,8 @@ import QOU.Transcendental.MathlibExt.CompactSurface.Lift
 `isCurve_of_embeds`: if the functions `z₀, …, zₙ` on `X` separate points and tangents, satisfy the
 homogeneous equations `I`, and take every solution of `I` in `ℙⁿ` as a value, then `X` is the
 smooth projective curve with the equations `I`.
+
+Archimedean step: T3 isCurve_of_embeds
 -/
 
 set_option autoImplicit false

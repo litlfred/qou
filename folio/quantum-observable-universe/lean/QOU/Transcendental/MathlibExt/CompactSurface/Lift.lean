@@ -8,6 +8,8 @@ import QOU.MathlibExt.RiemannHurwitz.QuarticPoints
 For functions `z₀, …, zₙ`, not all zero, on a compact Riemann surface, `lift z x₀` is the map
 `y ↦ (zᵢ / zⱼ)(y)`, where `zⱼ` has the smallest order at `x₀`. It is holomorphic near `x₀`, and
 `lift z x₀ y` and `lift z y y` differ by a factor.
+
+Archimedean step: T3 lift_change
 -/
 
 set_option autoImplicit false

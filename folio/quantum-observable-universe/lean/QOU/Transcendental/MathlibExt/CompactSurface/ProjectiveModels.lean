@@ -8,6 +8,8 @@ import QOU.Transcendental.MathlibExt.CompactSurface.Genus
   coordinates as in `IsBring`.
 * `isCurve_quartic_iff`: for genus 3, `X` is the quartic `𝒞_t` in `ℙ²` if and only if its function
   field is `ℂ(x, y)` with the equation of `𝒞_t`.
+
+Archimedean step: T3 isCurve_bring_iff
 -/
 
 set_option autoImplicit false

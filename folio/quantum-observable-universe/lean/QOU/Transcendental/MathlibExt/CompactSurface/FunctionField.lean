@@ -1,5 +1,15 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.PoleSpace
 
+/-!
+# The field of meromorphic functions is finite over `ℂ(x)`
+
+`exists_one_pole`: at every point there is a function with a pole there and no other pole.
+`exists_functionField`: the field of meromorphic functions on a compact Riemann surface is a finite
+separable extension of `ℂ(x)`.
+
+Archimedean step: T3 exists_functionField
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -15,7 +25,8 @@ variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X] [IsM
 
 /-- Of `d + 1` functions, some combination with coefficients in `ℂ[f]` vanishes, when `f` has only
 one pole, of order at most `d`. -/
-theorem no_succ {P : X} {d : ℕ} (hd : 1 ≤ d) {f : Mero X} (hf : f ∈ poleSpace P d) (ht : Transcendental ℂ f)
+theorem no_succ {P : X} {d : ℕ} (hd : 1 ≤ d) {f : Mero X} (hf : f ∈ poleSpace P d)
+    (ht : Transcendental ℂ f)
     (w : Fin (d + 1) → Mero X) :
     ¬∀ p : Fin (d + 1) → ℂ[X], ∑ l, aeval f (p l) * w l = 0 → ∀ l, p l = 0 := by
   intro hind

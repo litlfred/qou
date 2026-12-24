@@ -3,6 +3,16 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import QOU.Transcendental.MathlibExt.CompactSurface.IntegralOperator
 import QOU.Transcendental.MathlibExt.CompactSurface.Correction
 
+/-!
+# `∂̄ u = Ω` is solvable up to finitely many obstructions
+
+`DiscCover.finite_obstruction`: given a sequence of `(0,1)`-forms `Ω 0, Ω 1, …`, for all but
+finitely many `n` the form `Ω n` plus a combination of the earlier ones is `∂̄ u` for a function
+`u`.
+
+Archimedean step: T3 finite_obstruction
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -162,7 +172,8 @@ theorem finite_obstruction (Ω : ℕ → ι → ℂ → ℂ) (hΩ : ∀ n, C.Com
   let b : ℕ → C(ι × B, ℂ) := fun n =>
     ⟨fun p => ψ p.1 p.2 * Ω n p.1 p.2, continuous_prod_of_discrete_left.2 (hbc n)⟩
   haveI := hfin
-  refine (finite_new_mod (LinearMap.range ((1 : C(ι × B, ℂ) →L[ℂ] C(ι × B, ℂ)) + A)) b).subset fun n hn h => hn ?_
+  refine (finite_new_mod (LinearMap.range ((1 : C(ι × B, ℂ) →L[ℂ] C(ι × B, ℂ)) + A)) b).subset fun
+      n hn h => hn ?_
   obtain ⟨a, G, hG⟩ := h
   refine ⟨a, ?_⟩
   let Ω' : ι → ℂ → ℂ := fun i w => Ω n i w + ∑ m ∈ Finset.range n, a m * Ω m i w
@@ -193,7 +204,8 @@ theorem finite_obstruction (Ω : ℕ → ι → ℂ → ℂ) (hΩ : ∀ n, C.Com
       ψ i w * ∑ l, C.θ χ i l w * cauchy (g l) (C.e l ((C.e i).symm w)) = ψ i w * Ω' i w := by
     intro i w hw
     have h2 := congrArg (fun f : C(ι × B, ℂ) => f (i, ⟨w, mem_closedBall_zero_iff.2 hw⟩)) hG
-    have h3 : G (i, ⟨w, mem_closedBall_zero_iff.2 hw⟩) + A G (i, ⟨w, mem_closedBall_zero_iff.2 hw⟩) =
+    have h3 : G (i, ⟨w, mem_closedBall_zero_iff.2 hw⟩) + A G (i, ⟨w, mem_closedBall_zero_iff.2 hw⟩)
+        =
         ψ i w * Ω n i w + ∑ m ∈ Finset.range n, a m * (ψ i w * Ω m i w) := by
       refine h2.trans ?_
       simp only [ContinuousMap.add_apply, ContinuousMap.sum_apply, ContinuousMap.smul_apply,

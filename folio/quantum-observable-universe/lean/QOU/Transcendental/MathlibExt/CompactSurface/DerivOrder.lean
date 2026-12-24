@@ -2,6 +2,14 @@ import Mathlib.Analysis.Meromorphic.Order
 import Mathlib.Analysis.Calculus.Deriv.ZPow
 import Mathlib.Analysis.Complex.CauchyIntegral
 
+/-!
+# The order of the derivative of a meromorphic function
+
+`order_deriv`: if `f` has order `n ≠ 0` at `z`, then `f'` has order `n − 1` at `z`.
+
+Archimedean step: T3 order_deriv
+-/
+
 set_option autoImplicit false
 
 open Filter Topology

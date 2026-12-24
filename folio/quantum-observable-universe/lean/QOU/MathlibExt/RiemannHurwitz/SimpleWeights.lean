@@ -89,7 +89,8 @@ theorem isWeierstrass_iff_weight_ne (hg : 1 ≤ genus k F) (p : Place (chart₁ 
   have hW : IsWeierstrass k F p ↔ 2 ≤ l g := by rw [hl]; exact Iff.rfl
   have hlow := card_mul_succ_le_two_mul_sum G hG0
   rw [hGc] at hlow
-  have hdvd : 2 * (g * (g + 1) / 2) = g * (g + 1) := Nat.mul_div_cancel' (Nat.even_mul_succ_self g).two_dvd
+  have hdvd : 2 * (g * (g + 1) / 2) = g * (g + 1) := Nat.mul_div_cancel'
+      (Nat.even_mul_succ_self g).two_dvd
   rw [hW, hw]
   constructor
   · intro h h3
@@ -105,7 +106,8 @@ theorem isWeierstrass_iff_weight_ne (hg : 1 ≤ genus k F) (p : Place (chart₁ 
     by_contra h3
     push_neg at h3
     apply h
-    have h5 : ((Finset.Icc 1 g).filter fun n => ¬l n = l (n - 1)) = ∅ := Finset.card_eq_zero.1 (by omega)
+    have h5 : ((Finset.Icc 1 g).filter fun n => ¬l n = l (n - 1)) = ∅ := Finset.card_eq_zero.1
+        (by omega)
     have h6 : Finset.Icc 1 g ⊆ G := fun n hn => by
       have h7 := not_not.1 (Finset.filter_eq_empty_iff.1 h5 hn)
       rw [Finset.mem_Icc] at hn
@@ -138,7 +140,8 @@ theorem simple_iff_ncard (hg : 1 ≤ genus k F) :
     rw [← hd, hQf, deg_divEquiv, Finsupp.sum]
     exact Finset.sum_congr rfl fun p _ => by
       rw [placeDeg_eq_one, Nat.cast_one, mul_one, hfp]
-  have hset : weierstrassSet k F (genus k F) = pord '' (f.support : Set (Place (chart₁ k F) (chart₂ k F))) := by
+  have hset : weierstrassSet k F (genus k F) = pord '' (f.support : Set
+      (Place (chart₁ k F) (chart₂ k F))) := by
     ext ν
     constructor
     · rintro ⟨h1, h2⟩

@@ -4,6 +4,16 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+
+/-!
+# `1 + A` for an integral operator `A` with a continuous kernel
+
+`finite_codim`: on the continuous functions on a compact space, the range of `1 + A` has finite
+codimension. The proof approximates the kernel by kernels of finite rank; no spectral theory is
+used.
+
+Archimedean step: T3 finite_codim
+-/
 set_option autoImplicit false
 open Set Filter Topology MeasureTheory
 namespace IntegralOperator
@@ -55,7 +65,8 @@ noncomputable def pairing (f : C(K, ℂ)) : C(K, ℂ) →L[ℂ] ℂ :=
       map_smul' := fun c g => by
         simp only [ContinuousMap.smul_apply, smul_eq_mul, RingHom.id_apply]
         rw [← integral_const_mul]; congr 1; ext y; ring } (‖f‖ * μ.real univ) fun g => by
-    refine (norm_integral_le_of_norm_le_const (C := ‖f‖ * ‖g‖) (Eventually.of_forall fun y => ?_)).trans
+    refine (norm_integral_le_of_norm_le_const (C := ‖f‖ * ‖g‖)
+        (Eventually.of_forall fun y => ?_)).trans
       (le_of_eq (by ring))
     rw [norm_mul]
     exact mul_le_mul (f.norm_coe_le_norm y) (g.norm_coe_le_norm y) (norm_nonneg _) (norm_nonneg _)
@@ -65,7 +76,8 @@ theorem pairing_apply (f g : C(K, ℂ)) : pairing μ f g = ∫ y, f y * g y ∂�
 theorem norm_pairing_le (f g : C(K, ℂ)) : ‖pairing μ f g‖ ≤ ‖f‖ * μ.real univ * ‖g‖ :=
   by
     rw [pairing_apply]
-    refine (norm_integral_le_of_norm_le_const (C := ‖f‖ * ‖g‖) (Eventually.of_forall fun y => ?_)).trans
+    refine (norm_integral_le_of_norm_le_const (C := ‖f‖ * ‖g‖)
+        (Eventually.of_forall fun y => ?_)).trans
       (le_of_eq (by ring))
     rw [norm_mul]
     exact mul_le_mul (f.norm_coe_le_norm y) (g.norm_coe_le_norm y) (norm_nonneg _) (norm_nonneg _)
@@ -91,7 +103,8 @@ theorem finite_codim (Φ : C(K, C(K, ℂ))) :
   let A : C(K, ℂ) →L[ℂ] C(K, ℂ) := LinearMap.mkContinuous
     { toFun := fun g => ⟨fun x => pairing μ (Φ x) g, hcont g⟩
       map_add' := fun g h => ContinuousMap.ext fun x => (pairing μ (Φ x)).map_add g h
-      map_smul' := fun c g => ContinuousMap.ext fun x => (pairing μ (Φ x)).map_smul c g } (‖Φ‖ * m) fun g => by
+      map_smul' := fun c g => ContinuousMap.ext fun x => (pairing μ (Φ x)).map_smul c g } (‖Φ‖ * m)
+          fun g => by
     refine (ContinuousMap.norm_le _ (by positivity)).2 fun x => ?_
     refine (norm_pairing_le μ (Φ x) g).trans ?_
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (Φ.norm_coe_le_norm x) hm0)

@@ -2,6 +2,15 @@ import QOU.Transcendental.MathlibExt.CompactSurface.ChartDerivative
 import QOU.Transcendental.MathlibExt.CompactSurface.DerivOrder
 import QOU.Transcendental.MathlibExt.CompactSurface.Values
 
+/-!
+# The quotient of a holomorphic 1-form by `dF`
+
+For a function `F` that is not constant, `quotMap F` sends a holomorphic 1-form `η` to the
+meromorphic function `η / dF`. `quotMap_injective`: it is injective.
+
+Archimedean step: T3 quotMap_injective
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -130,7 +139,8 @@ theorem quotMap_injective {F : Mero X.X} (hF : F ∉ Set.range (algebraMap ℂ (
     Function.Injective (quotMap F) := by
   refine (injective_iff_map_eq_zero _).2 fun η hη => Subtype.ext (funext fun x => ?_)
   have h1 : (⟨quot F η.1, quot_mem F η.2⟩ : merFun X.X) ∈ nullIdeal X.X := mk_eq_zero.1 hη
-  have h2 := (eventually_coordinate (mem_chart_source ℂ x) (p := fun y => quot F η.1 y = 0)).2 (h1 x)
+  have h2 := (eventually_coordinate (mem_chart_source ℂ x) (p := fun y => quot F η.1 y = 0)).2
+      (h1 x)
   have h3 : ∀ᶠ w in 𝓝[≠] (chartAt ℂ x x), coeff X η.1 x w = 0 := by
     filter_upwards [h2, quot_eventually F η.1 x, dF_ne_zero hF x] with w h4 h5 h6
     rw [h4] at h5

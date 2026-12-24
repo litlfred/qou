@@ -8,6 +8,8 @@ import QOU.MathlibExt.RiemannHurwitz.TransitiveQuartics
 
 `weight_eq`: the weight of a point of `X`, defined by the dimensions `ℓ(nP)`, is the weight of the
 place `ord P` of the field of meromorphic functions.
+
+Archimedean step: T3 weight_eq
 -/
 
 set_option autoImplicit false

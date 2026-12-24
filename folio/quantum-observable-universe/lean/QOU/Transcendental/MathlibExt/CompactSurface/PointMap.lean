@@ -3,6 +3,15 @@ import QOU.Transcendental.MathlibExt.CompactSurface.DerivOrder
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
+/-!
+# A field automorphism gives a holomorphic map of the surface
+
+If `ord y H = ord x (σ H)` for all `H`, with `y = φ x`, then `φ` is continuous
+(`continuous_pointMap`) and holomorphic (`mdifferentiable_pointMap`).
+
+Archimedean step: T3 mdifferentiable_pointMap
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 

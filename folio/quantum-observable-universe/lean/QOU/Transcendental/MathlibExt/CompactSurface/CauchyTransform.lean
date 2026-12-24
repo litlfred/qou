@@ -5,6 +5,16 @@ import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import QOU.Transcendental.MathlibExt.Dolbeault.DzbarDzOfRealIm
+
+/-!
+# The Cauchy transform on the plane
+
+`dzbar_cauchy`: for `g` of class `C¹` with compact support, `cauchy g z = π⁻¹ ∫ g(w) / (z − w)`
+solves `∂̄ u = g`. `cauchy_differentiableAt`: it is holomorphic outside the unit disc if `g`
+vanishes there.
+
+Archimedean step: T3 dzbar_cauchy
+-/
 set_option autoImplicit false
 open Complex MeasureTheory Set Filter Topology
 open scoped Real
@@ -215,7 +225,8 @@ theorem cauchy_eq {g : ℂ → ℂ} (h1 : ∀ w, 1 < ‖w‖ → g w = 0) (z : �
     rw [h1 w (by simpa using hw), mul_zero]]
 
 /-- The Cauchy transform is holomorphic outside the support. -/
-theorem cauchy_differentiableAt {g : ℂ → ℂ} (hg : ContinuousOn g (Metric.closedBall 0 1)) (h1 : ∀ w, 1 < ‖w‖ → g w = 0)
+theorem cauchy_differentiableAt {g : ℂ → ℂ} (hg : ContinuousOn g (Metric.closedBall 0 1))
+    (h1 : ∀ w, 1 < ‖w‖ → g w = 0)
     {z : ℂ} (hz : 1 < ‖z‖) : DifferentiableAt ℂ (cauchy g) z := by
   have e : cauchy g = fun z => (π : ℂ)⁻¹ * ∫ w in Metric.closedBall 0 1, (z - w)⁻¹ * g w :=
     funext (cauchy_eq h1)

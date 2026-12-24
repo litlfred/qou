@@ -8,6 +8,8 @@ import QOU.Transcendental.MathlibExt.CompactSurface.ProjectiveModels
 `reyesCaroccaThm2`: let `X` be a compact Riemann surface of genus at least 3. All Weierstrass
 points of `X` have weight 1 and the automorphisms of `X` permute them transitively if and only if
 `X` is Bring's curve, of genus 4, or one of the quartics `𝒞_t`, of genus 3, with `t ≠ 0, 3`.
+
+Archimedean step: T3 reyesCaroccaThm2
 -/
 
 set_option autoImplicit false

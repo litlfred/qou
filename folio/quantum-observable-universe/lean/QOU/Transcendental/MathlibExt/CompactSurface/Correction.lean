@@ -1,6 +1,16 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.CauchyTransform
 import QOU.Transcendental.MathlibExt.CompactSurface.DiscCover
 
+/-!
+# Solving `∂̄ u = Ω` up to an integral operator
+
+A `(0,1)`-form is a family `Ω i` on the discs of a cover, with the rule `Compat`. `exists_dbar`:
+from Cauchy transforms in the discs one gets a function whose `∂̄` differs from the form by an
+error with a continuous kernel.
+
+Archimedean step: T3 exists_dbar
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -156,7 +166,8 @@ theorem error_contDiffAt {g : ℂ → ℂ} (hg : ContinuousOn g (closedBall 0 1)
       exact cauchy_differentiableAt hg hg0 hv
     exact ContDiffAt.comp (g := cauchy g) (f := fun w => C.e l ((C.e i).symm w)) w
       ((h3.contDiffAt (n := 1)).restrict_scalars ℝ)
-      ((transition_contDiffAt (C.md i) (C.md l) hw hs).of_le (show (1 : WithTop ℕ∞) ≤ 2 by norm_num))
+      ((transition_contDiffAt (C.md i) (C.md l) hw hs).of_le
+          (show (1 : WithTop ℕ∞) ≤ 2 by norm_num))
 
 /-- **Correction of the local solutions.** If `g` solves the integral equation, the Cauchy
 transforms of the `g i` glue to a function `u` with `∂̄u = Ω`. -/

@@ -6,6 +6,16 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Complex.CauchyIntegral
 import QOU.Transcendental.MathlibExt.Dolbeault.DzbarDzOfRealIm
 
+/-!
+# Finite covers of a compact Riemann surface by coordinate discs
+
+`exists_discCover`: a compact Riemann surface has a finite cover by discs of radius `1/2`, each
+contained in a coordinate disc of radius `4`, and one of the discs has its centre at a given point.
+`ext e φ` extends a function on a coordinate disc by zero.
+
+Archimedean step: T3 exists_discCover
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -36,7 +46,8 @@ theorem exists_disc (p : X) : ∃ e : OpenPartialHomeomorph X ℂ, e.MDifferenti
   obtain ⟨r, hr, hb⟩ := Metric.isOpen_iff.1 c.open_target (c p) (mem_chart_target ℂ p)
   set ρ : ℝ := r / 5 with hρ
   have hρ0 : (ρ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (by positivity)
-  let a : ℂ ≃ₜ ℂ := (Homeomorph.subRight (c p)).trans (Homeomorph.mulRight₀ (ρ : ℂ)⁻¹ (inv_ne_zero hρ0))
+  let a : ℂ ≃ₜ ℂ := (Homeomorph.subRight (c p)).trans (Homeomorph.mulRight₀ (ρ : ℂ)⁻¹
+      (inv_ne_zero hρ0))
   have ha : ∀ z, a z = (z - c p) * (ρ : ℂ)⁻¹ := fun z => rfl
   have ha' : ∀ w, a.symm w = w * ρ + c p := fun w => by
     
