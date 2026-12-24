@@ -4390,6 +4390,7 @@ import QOU.Observations.QCltMarkovTopWindowCumulant
 import QOU.Observations.QCltTouchardRiordanMarkovTower
 import QOU.Observations.RitzCombinationGroupoid
 import QOU.Observations.RydbergContentLadder
+import QOU.Observations.RydbergNuclearCharge
 import QOU.Observations.RydbergPressureGreen
 import QOU.Observations.RydbergScaleDegrees
 import QOU.Observations.SDPRegimeSwitch
