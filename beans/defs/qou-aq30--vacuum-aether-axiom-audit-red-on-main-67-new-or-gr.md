@@ -24,3 +24,7 @@ Restated over a commutative ring, on branch claude/project-thread-6o5ijh: unique
 ## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 First half landed: PR #18559 merged 2026-12-24 (restatements in ExactJetRemainders, KestenFusionGap, BaryonPressureLadder, DECNavierStokes, FuchsianFormal, GLnResidues, CupChangeOfGenerators; 138 entries in docs/audits/vacuum-aether-exceptions.json; DR-2535). Second half and the script change: PR #18579 (thread 'Prove cited formal-group results in Lean'), which also carries the three late entries of this range. Close this bean when #18579 merges and `python3 scripts/vacuum-aether-axiom-audit.py --check` is clean.
+
+## 2026-12-24 (thread 'Prove cited formal-group results in Lean')
+
+PR #18579 merged 07:31Z. On main a63cb6210b `--check` still reports 8 findings, all from pull requests merged since the count: Fig8WadaKitano.lean, GaugeTheory.lean, and six .md blocks. I take these; the bean closes when they have landed.
