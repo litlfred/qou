@@ -23,5 +23,3 @@ $$
 *the limiting ratio of the deep-tower mass to the Plancherel-weighted character residue.*
 
 **Scope.** $G_q$ is a dimensionless spectral invariant of the curvature-rank tail. It carries no $[\mathrm{length}]^3[\mathrm{mass}]^{-1}[\mathrm{time}]^{-2}$ content, and no derivation, dimensional bridge, or comparison against a measured gravitational coupling is offered here or elsewhere in this corpus. Whether it bears any relation to Newton's constant is open.
-
-**Archimedean specialisation.** What follows operates on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs: real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. The generic categorical and $q$-deformation identities it draws on remain valid over an abstract coefficient ring. Only their archimedean realisation is specialised here.

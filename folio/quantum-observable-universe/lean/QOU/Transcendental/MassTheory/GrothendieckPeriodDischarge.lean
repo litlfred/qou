@@ -2,9 +2,11 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import QOU.Core.GrothendieckPeriodConjecture
 import QOU.Core.GrothendieckPeriodDischargeAlgebra
+import QOU.Transcendental.MathlibExt.HermiteLindemann.Pi
 
 /-!
 # `QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge` — Conditional GPC Discharge & Unconditional Special Cases (`(SC2)` & `(SC4)`)
@@ -24,13 +26,13 @@ to `[Field K]` rational-function inversion and the archimedean carriers `ℝ` an
    and $Q(0) \ne 0$, or whenever $V \ne 0$ and $P(1) \ne 0$):
    - **`unconditional_cds1_transcendental_iff`**: `IsAlgebraic ℚ V ↔ IsAlgebraic ℚ q₀` and
      **`Transcendental ℚ V ↔ Transcendental ℚ q₀`** (using `IsAlgebraic.restrictScalars ℚ` over
-     `Algebra.adjoin ℚ {V}` — **zero GPC hypothesis**!).
+     `algebraicClosure ℚ K` — **zero GPC hypothesis**!).
 2. **`(SC2)` Unconditional Pure Tate Collapses (`ℚ(1), ℚ(2), ℚ(3)`), `Algebra.trdeg = 1`, Baker Prime-Log Independence & Cosine Exclusion**:
    - **`unconditional_tate_triple_dependencies`** (zero hypotheses!): proves $5 A_0 - \pi^2 = 0$,
      $6 \zeta_2 - \pi^2 = 0$, $125 S_3 - 4 \pi^3 = 0$, pairwise/triple algebraic dependence, and
      $$\mathbb{Q}[\pi, \tfrac{\pi^2}{5}, \tfrac{\pi^2}{6}, \tfrac{4\pi^3}{125}] = \mathbb{Q}[\pi].$$
-   - **`unconditional_tate_collapses_and_trdeg_one`**: given `(hpi : Transcendental ℚ Real.pi)`,
-     transfers transcendence unconditionally to Bring's $A_0 = \pi^2/5$, $\zeta(2) = \pi^2/6$, and
+   - **`unconditional_tate_collapses_and_trdeg_one`**: from Lindemann's theorem
+     `Real.transcendental_pi`, transfers transcendence to Bring's $A_0 = \pi^2/5$, $\zeta(2) = \pi^2/6$, and
      Jonquière's $S_3(2\pi/5) = 4\pi^3/125$, instantiates `GrothendieckPeriodConjecture ℝ (tateMotiveWitness Real.pi)`,
      and proves **`Algebra.trdeg ℚ ℚ[π, π²/5, π²/6, 4π³/125] = 1`**.
    - **`baker_prime_logs_linearIndependent`**: proves unconditionally (`0 sorry`) that $\{\ln p_i\}$
@@ -76,38 +78,15 @@ theorem isAlgebraic_vol_of_isAlgebraic_q0
       2 * (V / (1 - q₀⁻¹) ^ 2) * (Polynomial.aeval q₀ P / Polynomial.aeval q₀ Q) - 12)
     (hq0_alg : IsAlgebraic ℚ q₀) :
     IsAlgebraic ℚ V := by
-  have hq0_sub1_ne : (q₀ - 1 : K) ≠ 0 := sub_ne_zero.mpr hq0_ne1
-  have h1sub_ne : (1 - q₀⁻¹ : K) ≠ 0 := by
-    intro hsub
-    have hinv1 : q₀⁻¹ = 1 := (sub_eq_zero.mp hsub).symm
-    exact hq0_ne1 (inv_eq_one.mp hinv1)
-  have hsq_ne : ((1 - q₀⁻¹ : K) ^ 2) ≠ 0 := pow_ne_zero 2 h1sub_ne
-  have h2_ne : (2 : K) ≠ 0 := by
-    rw [← map_ofNat (algebraMap ℚ K) 2, ← map_zero (algebraMap ℚ K)]
-    exact (algebraMap ℚ K).injective.ne (by norm_num)
-  have hV_eq : V =
-      ((algebraMap ℚ K r_p + algebraMap ℚ K 12) * (1 - q₀⁻¹) ^ 2 * Polynomial.aeval q₀ Q) *
-        (algebraMap ℚ K 2 * Polynomial.aeval q₀ P)⁻¹ := by
-    have h12 : (12 : K) = algebraMap ℚ K 12 := (map_ofNat (algebraMap ℚ K) 12).symm
-    have h2 : (2 : K) = algebraMap ℚ K 2 := (map_ofNat (algebraMap ℚ K) 2).symm
-    have hpin' : algebraMap ℚ K r_p + 12 =
-        2 * (V / (1 - q₀⁻¹) ^ 2) * (Polynomial.aeval q₀ P / Polynomial.aeval q₀ Q) := by
-      linear_combination hpin
-    rw [← h12, ← h2, hpin']
-    field_simp [hq0_ne0, hq0_sub1_ne, hsq_ne, hP, hQ, h2_ne]
-  rw [hV_eq]
-  have halg_rp12 : IsAlgebraic ℚ (algebraMap ℚ K r_p + algebraMap ℚ K 12) :=
-    (isAlgebraic_algebraMap r_p).add (isAlgebraic_algebraMap 12)
-  have halg_1sub : IsAlgebraic ℚ ((1 - q₀⁻¹ : K) ^ 2) := by
-    have h1 : IsAlgebraic ℚ (1 : K) := by
-      rw [← map_one (algebraMap ℚ K)]
-      exact isAlgebraic_algebraMap 1
-    have hd : IsAlgebraic ℚ (1 - q₀⁻¹ : K) := h1.sub hq0_alg.inv
-    simpa [sq] using hd.mul hd
-  have halg_Q : IsAlgebraic ℚ (Polynomial.aeval q₀ Q) := isAlgebraic_aeval Q hq0_alg
-  have halg_2P_inv : IsAlgebraic ℚ ((algebraMap ℚ K 2 * Polynomial.aeval q₀ P)⁻¹) :=
-    ((isAlgebraic_algebraMap 2).mul (isAlgebraic_aeval P hq0_alg)).inv
-  exact ((halg_rp12.mul halg_1sub).mul halg_Q).mul halg_2P_inv
+  haveI : CharZero K := algebraRat.charZero K
+  have h1 : q₀ - 1 ≠ 0 := sub_ne_zero.2 hq0_ne1
+  have hV : V = (algebraMap ℚ K r_p + 12) * (1 - q₀⁻¹) ^ 2 * aeval q₀ Q * (2 * aeval q₀ P)⁻¹ := by
+    rw [hpin]; field_simp; ring
+  have hn : ∀ n : ℕ, IsAlgebraic ℚ (n : K) := isAlgebraic_nat
+  rw [hV]
+  exact ((((isAlgebraic_algebraMap r_p).add (hn 12)).mul
+    ((isAlgebraic_one.sub hq0_alg.inv).pow 2)).mul (isAlgebraic_aeval Q hq0_alg)).mul
+    ((hn 2).mul (isAlgebraic_aeval P hq0_alg)).inv
 
 section FieldProtonPinLock
 variable {K : Type*} [Field K] [Algebra ℚ K]
@@ -133,7 +112,7 @@ variable {K : Type*} [Field K] [Algebra ℚ K]
 /-- **`(SC4a)` Reverse direction (`V ∈ ℚ̄ ⟹ q₀ ∈ ℚ̄`, `0 sorry`, zero GPC):**
 Along the rational proton-pin equation, whenever the cleared polynomial
 `C (algebraMap ℚ K (r_p + 12)) * (X - 1)^2 * Q_K - C (2 * V) * X^2 * P_K` is nonzero in `K[X]`,
-`IsAlgebraic ℚ V → IsAlgebraic ℚ q₀` via `IsAlgebraic.restrictScalars ℚ` over `Algebra.adjoin ℚ {V}`. -/
+`IsAlgebraic ℚ V → IsAlgebraic ℚ q₀` via `IsAlgebraic.restrictScalars ℚ` over `algebraicClosure ℚ K`. -/
 theorem isAlgebraic_q0_of_isAlgebraic_vol
     {r_p : ℚ} {P Q : Polynomial ℚ} {q₀ V : K}
     (hq0_ne0 : q₀ ≠ 0) (hq0_ne1 : q₀ ≠ 1)
@@ -145,63 +124,23 @@ theorem isAlgebraic_q0_of_isAlgebraic_vol
       2 * (V / (1 - q₀⁻¹) ^ 2) * (Polynomial.aeval q₀ P / Polynomial.aeval q₀ Q) - 12)
     (hV_alg : IsAlgebraic ℚ V) :
     IsAlgebraic ℚ q₀ := by
-  let S : Subalgebra ℚ K := Algebra.adjoin ℚ ({V} : Set K)
-  have hVi : IsIntegral ℚ V := isAlgebraic_iff_isIntegral.mp hV_alg
-  have hSint : Algebra.IsIntegral ℚ S := by
-    apply Algebra.IsIntegral.adjoin
-    intro x hx
-    rw [Set.mem_singleton_iff.mp hx]
-    exact hVi
-  haveI : Algebra.IsAlgebraic ℚ S :=
-    ⟨fun x => isAlgebraic_iff_isIntegral.mpr (hSint.isIntegral x)⟩
-  let vS : S := ⟨V, Algebra.self_mem_adjoin_singleton ℚ V⟩
-  let Ψ : Polynomial S :=
-    Polynomial.C (algebraMap ℚ S (r_p + 12)) * (X - 1) ^ 2 * Q.map (algebraMap ℚ S) -
-      Polynomial.C (2 * vS) * X ^ 2 * P.map (algebraMap ℚ S)
-  have hmap_Ψ : Ψ.map S.val.toRingHom =
-      Polynomial.C (algebraMap ℚ K (r_p + 12)) * (X - 1) ^ 2 * Q.map (algebraMap ℚ K) -
-        Polynomial.C (2 * V) * X ^ 2 * P.map (algebraMap ℚ K) := by
-    have hmapP : (P.map (algebraMap ℚ S)).map S.val.toRingHom = P.map (algebraMap ℚ K) := by
-      rw [Polynomial.map_map]
-      rfl
-    have hmapQ : (Q.map (algebraMap ℚ S)).map S.val.toRingHom = Q.map (algebraMap ℚ K) := by
-      rw [Polynomial.map_map]
-      rfl
-    have hmapC1 : S.val.toRingHom (algebraMap ℚ S (r_p + 12)) = algebraMap ℚ K (r_p + 12) := rfl
-    have hmapC2 : S.val.toRingHom (2 * vS) = 2 * V := by
-      rw [map_mul, map_ofNat]
-      rfl
-    simp only [Ψ, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
-      Polynomial.map_C, Polynomial.map_X, Polynomial.map_one, hmapP, hmapQ, hmapC1, hmapC2]
-  have hΨ_ne : Ψ ≠ 0 := by
-    intro h0
-    apply hnondeg
-    rw [← hmap_Ψ, h0, Polynomial.map_zero]
-  have hq0_sub1_ne : (q₀ - 1 : K) ≠ 0 := sub_ne_zero.mpr hq0_ne1
-  have h1sub_ne : (1 - q₀⁻¹ : K) ≠ 0 := by
-    intro hsub
-    exact hq0_ne1 (inv_eq_one.mp (sub_eq_zero.mp hsub).symm)
-  have hsq_ne : ((1 - q₀⁻¹ : K) ^ 2) ≠ 0 := pow_ne_zero 2 h1sub_ne
-  have hΨ_eval : Polynomial.aeval q₀ Ψ = 0 := by
-    have haeval_eq : Polynomial.aeval q₀ Ψ = Polynomial.eval q₀ (Ψ.map S.val.toRingHom) := by
-      rw [Polynomial.aeval_def, Polynomial.eval_map]
-      rfl
-    rw [haeval_eq, hmap_Ψ]
-    simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
-      Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one]
-    have hevalP : Polynomial.eval q₀ (P.map (algebraMap ℚ K)) = Polynomial.aeval q₀ P := by
-      rw [Polynomial.eval_map, ← Polynomial.aeval_def]
-    have hevalQ : Polynomial.eval q₀ (Q.map (algebraMap ℚ K)) = Polynomial.aeval q₀ Q := by
-      rw [Polynomial.eval_map, ← Polynomial.aeval_def]
-    rw [hevalP, hevalQ, map_add, map_ofNat (algebraMap ℚ K) 12]
-    have hpin' : algebraMap ℚ K r_p + 12 =
-        2 * (V / (1 - q₀⁻¹) ^ 2) * (Polynomial.aeval q₀ P / Polynomial.aeval q₀ Q) := by
-      linear_combination hpin
-    rw [hpin']
-    field_simp [hq0_ne0, hq0_sub1_ne, hsq_ne, hQ]
-    ring
-  have hq0_S : IsAlgebraic S q₀ := ⟨Ψ, hΨ_ne, hΨ_eval⟩
-  exact hq0_S.restrictScalars ℚ
+  let S := algebraicClosure ℚ K
+  let v : S := ⟨V, mem_algebraicClosure_iff.2 hV_alg⟩
+  let Ψ : S[X] := C (algebraMap ℚ S (r_p + 12)) * (X - 1) ^ 2 * Q.map (algebraMap ℚ S) -
+    C (2 * v) * X ^ 2 * P.map (algebraMap ℚ S)
+  have hΨ : Ψ.map (algebraMap S K) = C (algebraMap ℚ K (r_p + 12)) * (X - 1) ^ 2 *
+      Q.map (algebraMap ℚ K) - C (2 * V) * X ^ 2 * P.map (algebraMap ℚ K) := by
+    simp only [Ψ, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, map_C, map_X,
+      Polynomial.map_one, Polynomial.map_map, ← IsScalarTower.algebraMap_eq,
+      ← IsScalarTower.algebraMap_apply]
+    rfl
+  have h1 : q₀ - 1 ≠ 0 := sub_ne_zero.2 hq0_ne1
+  refine IsAlgebraic.restrictScalars ℚ (S := S) ⟨Ψ, fun h => hnondeg (by rw [← hΨ, h, Polynomial.map_zero]), ?_⟩
+  rw [aeval_def, ← eval_map, hΨ]
+  simp only [eval_sub, eval_mul, eval_pow, eval_C, eval_X, eval_one, eval_map, ← aeval_def]
+  rw [map_add, map_ofNat (algebraMap ℚ K) 12, hpin]
+  field_simp
+  ring
 
 
 end FieldProtonPinLock
@@ -215,22 +154,12 @@ theorem protonPinPoly_ne_zero_of_eval_zero
     {r_p : ℚ} (P Q : Polynomial ℚ) (V : K)
     (hrp : r_p + 12 ≠ 0) (hQ0 : Q.eval 0 ≠ 0) :
     Polynomial.C (algebraMap ℚ K (r_p + 12)) * (X - 1) ^ 2 * Q.map (algebraMap ℚ K) -
-      Polynomial.C (2 * V) * X ^ 2 * P.map (algebraMap ℚ K) ≠ 0 := by
-  intro h0
-  have hev := congrArg (Polynomial.eval (0 : K)) h0
-  have h0map : (0 : K) = algebraMap ℚ K 0 := (map_zero (algebraMap ℚ K)).symm
-  simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
-    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_zero] at hev
-  have hevQ0 : Polynomial.eval (0 : K) (Q.map (algebraMap ℚ K)) = algebraMap ℚ K (Q.eval 0) := by
-    rw [h0map, Polynomial.eval_map, Polynomial.eval₂_at_apply]
-  rw [hevQ0] at hev
-  have hprod_ne : (r_p + 12) * Q.eval 0 ≠ 0 := mul_ne_zero hrp hQ0
-  have hmap_ne : algebraMap ℚ K ((r_p + 12) * Q.eval 0) ≠ 0 := by
-    rw [← map_zero (algebraMap ℚ K)]
-    exact (algebraMap ℚ K).injective.ne hprod_ne
-  apply hmap_ne
-  rw [map_mul]
-  linear_combination hev
+      Polynomial.C (2 * V) * X ^ 2 * P.map (algebraMap ℚ K) ≠ 0 := fun h => by
+  haveI : CharZero K := algebraRat.charZero K
+  have := congrArg (eval (algebraMap ℚ K 0)) h
+  simp only [eval_sub, eval_mul, eval_C, eval_pow, eval_X, eval_one, eval_map, eval₂_at_apply] at this
+  have hr : (r_p : K) + 12 ≠ 0 := by exact_mod_cast hrp
+  simp [hr, hQ0] at this
 
 
 end FieldProtonPinLock
@@ -244,25 +173,11 @@ theorem protonPinPoly_ne_zero_of_eval_one
     (r_p : ℚ) {P : Polynomial ℚ} (Q : Polynomial ℚ) {V : K}
     (hV0 : V ≠ 0) (hP1 : P.eval 1 ≠ 0) :
     Polynomial.C (algebraMap ℚ K (r_p + 12)) * (X - 1) ^ 2 * Q.map (algebraMap ℚ K) -
-      Polynomial.C (2 * V) * X ^ 2 * P.map (algebraMap ℚ K) ≠ 0 := by
-  intro h0
-  have hev := congrArg (Polynomial.eval (1 : K)) h0
-  have h1map : (1 : K) = algebraMap ℚ K 1 := (map_one (algebraMap ℚ K)).symm
-  simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
-    Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_zero] at hev
-  have hevP1 : Polynomial.eval (1 : K) (P.map (algebraMap ℚ K)) = algebraMap ℚ K (P.eval 1) := by
-    rw [h1map, Polynomial.eval_map, Polynomial.eval₂_at_apply]
-  rw [hevP1] at hev
-  have h2_ne : (2 : K) ≠ 0 := by
-    rw [← map_ofNat (algebraMap ℚ K) 2, ← map_zero (algebraMap ℚ K)]
-    exact (algebraMap ℚ K).injective.ne (by norm_num)
-  have hP1_ne : algebraMap ℚ K (P.eval 1) ≠ 0 := by
-    rw [← map_zero (algebraMap ℚ K)]
-    exact (algebraMap ℚ K).injective.ne hP1
-  have hrhs_ne : 2 * V * algebraMap ℚ K (P.eval 1) ≠ 0 :=
-    mul_ne_zero (mul_ne_zero h2_ne hV0) hP1_ne
-  apply hrhs_ne
-  linear_combination -hev
+      Polynomial.C (2 * V) * X ^ 2 * P.map (algebraMap ℚ K) ≠ 0 := fun h => by
+  haveI : CharZero K := algebraRat.charZero K
+  have := congrArg (eval (algebraMap ℚ K 1)) h
+  simp only [eval_sub, eval_mul, eval_C, eval_pow, eval_X, eval_one, eval_map, eval₂_at_apply] at this
+  simp [hV0, hP1] at this
 
 
 end FieldProtonPinLock
@@ -424,18 +339,18 @@ theorem unconditional_tate_triple_dependencies :
 
 
 /-- **`(SC2b)` Pure Tate Transcendence Transfer & `Algebra.trdeg = 1` from Lindemann (`0 sorry`):**
-Given `hpi : Transcendental ℚ Real.pi`, Bring's $A_0 = \pi^2/5$, Euler's $\zeta(2) = \pi^2/6$, and
+Since `π` is transcendental (`Real.transcendental_pi`), Bring's $A_0 = \pi^2/5$, Euler's $\zeta(2) = \pi^2/6$, and
 Jonquière's $S_3(2\pi/5) = 4\pi^3/125$ are all transcendental over $\mathbb{Q}$, `tateMotiveWitness Real.pi`
 satisfies `GrothendieckPeriodConjecture ℝ`, and the joint $\mathbb{Q}$-algebra
 $\mathbb{Q}[\pi, \pi^2/5, \pi^2/6, 4\pi^3/125]$ has exact transcendence degree $1 = \dim \mathbb{G}_m$. -/
-theorem unconditional_tate_collapses_and_trdeg_one
-    (hpi : Transcendental ℚ Real.pi) :
+theorem unconditional_tate_collapses_and_trdeg_one :
     Transcendental ℚ (Real.pi ^ 2 / 5) ∧
     Transcendental ℚ (Real.pi ^ 2 / 6) ∧
     Transcendental ℚ (4 * Real.pi ^ 3 / 125) ∧
     GrothendieckPeriodConjecture ℝ (tateMotiveWitness Real.pi) ∧
     Algebra.trdeg ℚ ↥(Algebra.adjoin ℚ
       ({Real.pi, Real.pi ^ 2 / 5, Real.pi ^ 2 / 6, 4 * Real.pi ^ 3 / 125} : Set ℝ)) = 1 := by
+  have hpi := Real.transcendental_pi
   have hA0 : Transcendental ℚ (Real.pi ^ 2 / 5) := by
     intro halg
     apply hpi

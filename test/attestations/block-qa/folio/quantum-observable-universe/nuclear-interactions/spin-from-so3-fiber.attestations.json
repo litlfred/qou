@@ -7,18 +7,6 @@
     "path": "folio/quantum-observable-universe/nuclear-interactions/spin-from-so3-fiber"
   },
   "criteria": {
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
-        "reviewed_at": "2026-08-08T08:22:35.606Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-sweep",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -31,6 +19,86 @@
           "agent_skill": "local/qa-agent-drain-heuristic",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "37f3a4caacb5",
+          "ts": "c08e21b425bb",
+          "lean": "1551951cc3eb"
+        },
+        "result": "pass",
+        "evidence": "neg_one_conj and equivariant_zero_of_central_sign match steps 1 and 4, steps 2 and 3 are argued in the text; familyA_linking_weight_closed_form matches the identity.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: K contains the complex numbers.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "a2833a849aa2",
+          "ts": "548818fb49b5",
+          "lean": "1551951cc3eb",
+          "lean_statement": "25d56e69704b"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:47:02.175Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "evidence": "Lean is sorry-free and non-vacuous, but two gaps are not disclosed. (1) Missing hypothesis: statement spin-from-so3-fiber.md:1 claims 'no non-zero SU(2)-equivariant map' for any K, and md:3 says 'phi = 0 because (K^3)^{\\otimes k} has no 2-torsion' without assuming char K != 2. Lean spin-from-so3-fiber.lean:175 takes 'h2 : forall m : M, m + m = 0 -> m = 0' as an explicit hypothesis. Proof md:9 only gives char 0 as an example ('such as a vector space over a field of characteristic 0'). The statement needs char K != 2 (or K = C). (2) Steps 2 and 3 (z acts as identity on tensor powers, z acts as -1 on K^2) are not formalised, and neg_one_conj (lean:165) is never connected to hypothesis hM of equivariant_zero_of_central_sign. The proof md does not say these steps are prose-only. Side note: the .ts caveat dated 2026-06-01 still says 'core conjecture unaffected (spin = SO(3) lift)', which contradicts the negative result.",
+        "notes": "Step1 -> neg_one_conj ((-1)*x*(-1)=x, any Ring; lean:165-166). Step2 -> no Lean (prose only). Step3 -> no Lean, enters as hypothesis hN. Step4 -> equivariant_zero_of_central_sign (lean:171-183): hphi at n, rewrite with hN, hM and map_neg, get phi n + phi n = 0, then h2. Matches the narrative exactly. Hypotheses hM, hN, hphi, h2 are structural and do not restate the conclusion. Axioms: neg_one_conj [propext]; equivariant_zero_of_central_sign [propext, Quot.sound]. verify-lean-direct EXIT 0, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "ebb1f74cd424",
+          "ts": "0f9ced8d41b4",
+          "lean": "1551951cc3eb",
+          "lean_statement": "25d56e69704b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:47:58.954Z",
+        "reviewed_sha": "5b123dac225f4fecc647f31547482dedc90e65fc",
+        "notes": "Step1 (z=-1 conj trivial) -> neg_one_conj (lean:165); Step4 (equivariant map zero) -> equivariant_zero_of_central_sign (lean:171), char 0 in statement discharges h2 (no 2-torsion); Steps 2-3 disclosed as prose, entering Lean as hypotheses hM/hN (proof.md 'What the Lean covers'). Statement now has char 0. .ts caveat (2026-06-01) prefixed 'Superseded 2026-12-15', no longer contradicts. No measured values. verify-lean-direct EXIT 0."
+      },
+      {
+        "field_hash": {
+          "md": "e867578e5618",
+          "ts": "0cd4a656cf06",
+          "lean": "be9b3871c6f1",
+          "lean_statement": "e451e655aa59"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "16215fb626386c0509789fe6f0ce7edc1903a65a",
+        "notes": "Read against equivariant_zero_of_central_sign: a map between modules on which the central element acts by -1 and by 1 is zero when the target has no 2-torsion; the narrative adds that K contains the complex numbers, so 2 is a unit."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
         }
       }
     ],
@@ -640,6 +708,25 @@
         "reviewed_at": "2026-08-22T06:11:07.288Z",
         "reviewed_sha": "9656d9788d295d928ae07cf66db20cfa5f112f89",
         "evidence": "Full read (conjecture, ~1.5kB). Recomputed the Family A identity: (3q^2+4+3q^-2)/4 = 5/2 + (3/4)h^2 with h^2 = q^2-2+q^-2 - exact, confirmed. The body already carries the 2026-06-01 audit's correction (the 'S_3 sees only l<=1' premise is gone and the caveat's own closing sentence about the missing functor appears in the text), so the honesty pass reached this .md. The block-final Wigner SU(4) line is a forward cross-reference to conj:wigner-su4-from-spin-isospin, which is the bookkeeping false-positive class, not an aphorism. All ten categories clean."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "37f3a4caacb5",
+          "ts": "c08e21b425bb",
+          "lean": "1551951cc3eb"
+        },
+        "result": "pass",
+        "evidence": "neg_one_conj and equivariant_zero_of_central_sign match steps 1 and 4, steps 2 and 3 are argued in the text; familyA_linking_weight_closed_form matches the identity.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled. The reviewer failed one older statement; its replacement was applied verbatim after the review: K contains the complex numbers.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

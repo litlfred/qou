@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L741",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L741",
+      "ref": "docs/coordination/owner-rulings.md#L939",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L939",
       "quote": "B C"
     }
   ],
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 741"
+      "note": "from owner-rulings.md line 939"
     }
   ],
   "summary": "Production binding takes the corpus Coulomb, and the strong-part deficit, asymmetry, pairing and shell terms are opened as derivation work",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L741",
+  "targetLabel": "docs/coordination/owner-rulings.md#L939",
   "tags": {
     "roles": [
       "adjudicator",

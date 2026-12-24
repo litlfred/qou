@@ -10,10 +10,12 @@ Discipline (all of it bought by earlier failures, see qou-wlaf/qou-9ohz):
   * stdout captured as well as stderr; traceback checked, not exit code
   * volatile keys masked or we measure the clock, not the corpus
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import ast, json, os, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("/home/user/qou")
+ROOT = Path(_REPO)
 COMP = ROOT / "computations"
 SHA = subprocess.check_output(["git","rev-parse","origin/main"],cwd=ROOT,text=True).strip()
 TARGET = {"atom_braid_word_3A", "per_generator_V_hat_3A"}

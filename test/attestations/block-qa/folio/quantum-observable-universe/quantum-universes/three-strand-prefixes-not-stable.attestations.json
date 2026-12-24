@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/three-strand-prefixes-not-stable",
+    "path": "folio/quantum-observable-universe/quantum-universes/three-strand-prefixes-not-stable"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "167d3921a1ae",
+          "ts": "95a361e697b5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18316",
+          "version": "v1"
+        },
+        "reviewed_tree": "eae74a119fc6f0899855b5d8c940753f8af82808",
+        "evidence": "Read each part of the text against QOU.PreTranscription.T1TraceMonoid, T1TraceCausalSite, T1PositiveBraidPrefixes and MathlibExt.CategoryTheory.Sites.FiniteJoinTopology",
+        "notes": "Statement and proof match the Lean statements part by part"
+      },
+      {
+        "field_hash": {
+          "md": "167d3921a1ae",
+          "ts": "2ed7c2d30f6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18316",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb6aed80bf60d62bd8cd93410a06b5f273f96fc6",
+        "evidence": "Compared statement and proof with QOU.PreTranscription.TraceMonoid.three_strand_prefixes part by part; same steps, no missing hypothesis.",
+        "notes": "Read by the author of the change."
+      }
+    ]
+  }
+}

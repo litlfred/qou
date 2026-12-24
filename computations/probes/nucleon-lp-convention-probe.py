@@ -40,7 +40,6 @@ from qou_substrate import q_at, set_compute_dps  # noqa: E402
 
 WORK_DPS = 85
 set_compute_dps(WORK_DPS)
-mp.dps = WORK_DPS
 
 ZERO = mp.mpf(0)
 ONE = mp.mpf(1)

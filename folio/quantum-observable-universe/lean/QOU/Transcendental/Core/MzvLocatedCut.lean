@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.PSeriesLocatedCut
 import QOU.Transcendental.MathlibExt.MultipleZetaReal
+import QOU.Transcendental.MathlibExt.MultipleZetaReal.MzvTwoTwo
 
 /-!
 # Multiple zeta values `ζ(s₁, …, s_k)` as located cuts

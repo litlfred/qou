@@ -1,0 +1,92 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1308",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
+  "decides": "Retire N67 as derived given N64?",
+  "statement": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64 (PR 14191); count 18, six roots.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1282",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1282"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "N-table thread"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1282"
+    }
+  ],
+  "summary": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1282",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

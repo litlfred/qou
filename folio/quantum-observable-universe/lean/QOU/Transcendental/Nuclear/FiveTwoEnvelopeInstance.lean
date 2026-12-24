@@ -52,12 +52,13 @@ straight from the root structure, while `logSumB`'s come through the conjugacy
 Past the discriminant flip they are two distinct reals — each its own conjugate,
 neither the other's. So `hA` survives the collision and `hB` does not.
 
-## What is NOT here
+## The two hypotheses that need more than a pointwise argument
 
-`heⱼ` for the pair — it needs `k = 0`, and Route 36 G13 shows no term-by-term
-bound on the four `arg`s reaches it (they sum to 11.857 > 2π). And `hcont` at
-`φ = π` (Route 36 G11) — `envelopeS_total` wants continuity on the **closed**
-interval, the `Li₂` argument sits on the cut there, and nothing has discharged it.
+* `heⱼ` for the pair needs `k = 0`, and no term-by-term bound on the four `arg`s
+  reaches it (they sum to 11.857 > 2π, Route 36 G13). It is proved in
+  `FiveTwoEnvelopeInstance/HeYpair` and `HeYpairReal`.
+* `hcont` on the **closed** interval: at `φ = π` the `Li₂` argument sits on the
+  cut. It is proved in `FiveTwoEnvelopeInstance/ContinuousOnEnvelopeSConcrete`.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.

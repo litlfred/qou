@@ -1,24 +1,21 @@
-import HeckeTemperleyLieb.BurnsideSpan
+import HeckeTemperleyLieb.HoefsmitRep
 import HeckeTemperleyLieb.HeckeDim3
+import HeckeTemperleyLieb.HeckeElementModel
 
 /-!
 # QOU.SchurWeyl.HeckeDim3Indep — the six T_w words are linearly independent (SW-7, dim ≥ 6)
 
-Lower bound `dim_ℝ H_3(q) ≥ 6`: the six words `{1,σ₀,σ₁,σ₀σ₁,σ₁σ₀,σ₀σ₁σ₀}` are
-linearly independent over `ℝ` (`q ≠ 0`), proved by applying the three irreducible
-representations `rhoTriv, rhoSign, seminormalRep21` to a linear relation and
-solving the resulting `6×6` system.  Combined with `HeckeDim3.span_sixWords_eq_top`
-(dim ≤ 6) this gives `dim H_3(q) = 6` and, since the three reps then jointly
-biject, the Wedderburn isomorphism `H_3(q) ≅ ℝ × ℝ × M₂(ℝ)` (R2-inst at n=3).
+The six words `{1,σ₀,σ₁,σ₀σ₁,σ₁σ₀,σ₀σ₁σ₀}` of `H_3(q)` are linearly independent over every
+commutative ring `R` in which `q` is a unit (`sixFamily_indep`, `sixWords_indep`).  The general
+`T_w` basis `heckeBasis` makes `H_3(q)` free of rank six, `HeckeDim3.span_sixWords_eq_top` says that
+the six words span it, and a surjective endomorphism of a finite module is injective.
 
-The solving is factored into a **component core** `sixCoeffs_zero`, whose
-hypotheses are the three representation images of `Σ cᵢ wᵢ` being zero.  This is
-exactly what is available both from a genuine linear relation `Σ cᵢ wᵢ = 0`
-(⇒ `sixWords_indep`) and from `ρ (Σ cᵢ wᵢ) = 0` for the product map
-`ρ = (rhoTriv, rhoSign, seminormalRep21)` (⇒ injectivity of `ρ`, used for the
-Wedderburn iso).  Factoring avoids re-deriving the `6×6` solve.
+The **component core** `sixCoeffs_zero` is the finer statement behind the Wedderburn isomorphism
+`H_3(q) ≅ R × R × M₂(R)`: when `q² + 1` and `q⁴ + q² + 1` are units as well, a combination of the
+six words that vanishes in each of the three representations `rhoTriv, rhoSign, seminormalRep21`
+has zero coefficients.
 
-Base ring `ℝ` (seminormal rep is archimedean, §7c).
+The inverse of `q` is an explicit `qi` with `q·qi = 1`.
 -/
 
 namespace QOU.SchurWeyl
@@ -27,30 +24,30 @@ open Hecke Matrix
 
 section Indep
 
-variable (q : ℝ)
+variable {R : Type*} [CommRing R] (q qi : R)
 
-local notation3 "t₀" => σ ℝ q q⁻¹ 2 0
-local notation3 "t₁" => σ ℝ q q⁻¹ 2 1
+local notation3 "t₀" => σ R q qi 2 0
+local notation3 "t₁" => σ R q qi 2 1
 
 /-- **Component core.** Given that the three representations `rhoTriv, rhoSign,
 seminormalRep21` each send `c₁·1 + c₂σ₀ + c₃σ₁ + c₄σ₀σ₁ + c₅σ₁σ₀ + c₆σ₀σ₁σ₀`
-to zero, all six coefficients vanish (`q ≠ 0`).  This is the `6×6` solve; both the
-linear-independence statement and the injectivity of the product representation
-reduce to it. -/
-theorem sixCoeffs_zero (hq : q ≠ 0)
-    (c₁ c₂ c₃ c₄ c₅ c₆ : ℝ)
-    (hT : rhoTriv ℝ q q⁻¹ 2
-        (c₁ • (1 : Hecke ℝ q q⁻¹ 2) + c₂ • t₀ + c₃ • t₁ + c₄ • (t₀ * t₁)
+to zero, all six coefficients vanish, over any commutative ring in which `q`, `q² + 1` and
+`q⁴ + q² + 1` are units (`[2]` and `[3]` up to powers of `q`).  This is the `6×6` solve behind
+the injectivity of the product representation. -/
+theorem sixCoeffs_zero (hq : q * qi = 1) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1))
+    (c₁ c₂ c₃ c₄ c₅ c₆ : R)
+    (hT : rhoTriv R q qi 2
+        (c₁ • (1 : Hecke R q qi 2) + c₂ • t₀ + c₃ • t₁ + c₄ • (t₀ * t₁)
           + c₅ • (t₁ * t₀) + c₆ • (t₀ * t₁ * t₀)) = 0)
-    (hS : rhoSign ℝ q q⁻¹ 2
-        (c₁ • (1 : Hecke ℝ q q⁻¹ 2) + c₂ • t₀ + c₃ • t₁ + c₄ • (t₀ * t₁)
+    (hS : rhoSign R q qi 2
+        (c₁ • (1 : Hecke R q qi 2) + c₂ • t₀ + c₃ • t₁ + c₄ • (t₀ * t₁)
           + c₅ • (t₁ * t₀) + c₆ • (t₀ * t₁ * t₀)) = 0)
-    (hM : seminormalRep21 q hq
-        (c₁ • (1 : Hecke ℝ q q⁻¹ 2) + c₂ • t₀ + c₃ • t₁ + c₄ • (t₀ * t₁)
+    (hM : seminormalRep21 q qi hq h2
+        (c₁ • (1 : Hecke R q qi 2) + c₂ • t₀ + c₃ • t₁ + c₄ • (t₀ * t₁)
           + c₅ • (t₁ * t₀) + c₆ • (t₀ * t₁ * t₀)) = 0) :
     c₁ = 0 ∧ c₂ = 0 ∧ c₃ = 0 ∧ c₄ = 0 ∧ c₅ = 0 ∧ c₆ = 0 := by
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  -- Trivial and sign representations (algebra homs to ℝ).
+  -- Trivial and sign representations (algebra homs to `R`).
   have et := hT
   have es := hS
   simp only [map_add, map_smul, map_mul, map_one, rhoTriv_σ, rhoSign_σ,
@@ -59,6 +56,9 @@ theorem sixCoeffs_zero (hq : q ≠ 0)
   have hm := hM
   simp only [map_add, map_smul, map_mul, map_one, seminormalRep21_σ0,
     seminormalRep21_σ1] at hm
+  replace hm := congrArg LinearMap.toMatrixAlgEquiv' hm
+  simp only [map_add, map_smul, map_mul, map_one, map_zero, T0, T1,
+    LinearMap.toMatrixAlgEquiv'_toLinAlgEquiv'] at hm
   have m01 := congrFun (congrFun hm 0) 1
   have m10 := congrFun (congrFun hm 1) 0
   have m00 := congrFun (congrFun hm 0) 0
@@ -68,86 +68,112 @@ theorem sixCoeffs_zero (hq : q ≠ 0)
     Matrix.of_apply, Matrix.zero_apply, smul_eq_mul,
     Fin.reduceEq, reduceIte, mul_zero, zero_mul, add_zero, zero_add,
     mul_one] at m01 m10 m00 m11
-  -- Clean facts from the off-diagonal `M₂` entries.
-  have hqi_ne : q + q⁻¹ ≠ 0 := by
-    intro hh
-    have h2 : q * q + 1 = 0 := by
-      have hc := congrArg (· * q) hh
-      simp only [zero_mul, add_mul, inv_mul_cancel₀ hq] at hc; linarith [hc]
-    nlinarith [mul_self_nonneg q, h2]
-  have hK : (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
-  -- `m10 = K·(c₃ - c₄q⁻¹ + c₅q - c₆) = 0`, so the bracket vanishes.
-  have hD : c₃ - c₄ * q⁻¹ + c₅ * q - c₆ = 0 := by
-    have hfac : (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
-        * (c₃ - c₄ * q⁻¹ + c₅ * q - c₆) = 0 := by
-      linear_combination m10 + c₆ * ((q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2) * hqi
-    rcases mul_eq_zero.mp hfac with h | h
-    · exact absurd h hK
-    · exact h
+  clear hT hS hM hm
+  have hv := Ring.mul_inverse_cancel _ h2
+  have hqu : IsUnit q := isUnit_of_mul_eq_one _ _ hq
+  have hs : IsUnit (q + qi) := by
+    refine isUnit_of_mul_eq_one _ (q * Ring.inverse (q ^ 2 + 1)) ?_
+    linear_combination hv + Ring.inverse (q ^ 2 + 1) * hq
+  generalize Ring.inverse (q ^ 2 + 1) = v at *
+  -- `m10 = K·(c₃ - c₄q⁻¹ + c₅q - c₆) = 0` with `K` a unit, so the bracket vanishes.
+  have hD : c₃ - c₄ * qi + c₅ * q - c₆ = 0 := by
+    have hfac : (q ^ 4 + q ^ 2 + 1) * (c₃ - c₄ * qi + c₅ * q - c₆) = 0 := by
+      have h : (q ^ 4 + q ^ 2 + 1) * v ^ 2 * (c₃ - c₄ * qi + c₅ * q - c₆) = 0 := by
+        linear_combination m10 + c₆ * ((q ^ 4 + q ^ 2 + 1) * v ^ 2) * hq
+      linear_combination (q ^ 2 + 1) ^ 2 * h
+        - (q ^ 4 + q ^ 2 + 1) * (c₃ - c₄ * qi + c₅ * q - c₆) * ((q ^ 2 + 1) * v + 1) * hv
+    exact h3.mul_right_eq_zero.mp hfac
   -- `m01` with `q·q⁻¹ = 1`.
-  have hC : c₃ + c₄ * q - c₅ * q⁻¹ - c₆ = 0 := by linear_combination m01 + c₆ * hqi
+  have hC : c₃ + c₄ * q - c₅ * qi - c₆ = 0 := by linear_combination m01 + c₆ * hq
   -- Off-diagonals ⇒ `c₄ = c₅`.
   have h45 : c₄ = c₅ := by
-    have hfac : (c₄ - c₅) * (q + q⁻¹) = 0 := by linear_combination hC - hD
-    rcases mul_eq_zero.mp hfac with h | h
-    · linarith [h]
-    · exact absurd h hqi_ne
-  -- Eliminate `c₅` (= c₄) throughout.
+    have hfac : (q + qi) * (c₄ - c₅) = 0 := by linear_combination hC - hD
+    exact sub_eq_zero.mp (hs.mul_right_eq_zero.mp hfac)
   subst c₅
-  have h36 : c₃ = c₆ - c₄ * (q - q⁻¹) := by linear_combination hC
-  -- Nonzero denominators / factors.
-  have hq3q : q ^ 3 + q ≠ 0 := by
-    have : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
-    rw [this]; exact mul_ne_zero hq (by positivity)
-  have hnum : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  have hq21 : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  -- `et - m00` cancels c₁,c₂ (both carry `c₁ + c₂ q`); factor out `q⁴+q²+1 ≠ 0`.
+  have h36 : c₃ = c₆ - c₄ * (q - qi) := by linear_combination hC
+  -- `et - m00` cancels `c₁, c₂` (both carry `c₁ + c₂ q`).
   have hPz : c₃ + q * (c₄ + c₄) + q ^ 2 * c₆ = 0 := by
-    have h1 : (q ^ 4 + q ^ 2 + 1) * (c₃ + q * (c₄ + c₄) + q ^ 2 * c₆) = 0 := by
-      linear_combination (norm := (field_simp; ring)) (q ^ 3 + q) * et - (q ^ 3 + q) * m00
-    exact (mul_eq_zero.mp h1).resolve_left hnum
-  -- `es - m11` cancels c₁,c₂ (both carry `c₁ - c₂ q⁻¹`); clear q⁻¹ (×q³(q²+1), hqi).
+    refine h3.mul_right_eq_zero.mp ?_
+    linear_combination q * (q ^ 2 + 1) * (et - m00)
+      - (c₃ + 2 * q * c₄ + q ^ 2 * c₆) * (q * qi * hv + hq)
+  -- `es - m11` cancels `c₁, c₂` (both carry `c₁ - c₂ q⁻¹`).
   have hQz : c₃ * q ^ 2 - q * (c₄ + c₄) + c₆ = 0 := by
-    have h1 : (q ^ 4 + q ^ 2 + 1) * (c₃ * q ^ 2 - q * (c₄ + c₄) + c₆) = 0 := by
-      linear_combination (norm := (field_simp; ring)) q ^ 3 * (q ^ 2 + 1) * m11 - q ^ 3 * (q ^ 2 + 1) * es
-    exact (mul_eq_zero.mp h1).resolve_left hnum
-  -- c₃ + c₆ = 0.
+    refine h3.mul_right_eq_zero.mp ?_
+    linear_combination q ^ 3 * (q ^ 2 + 1) * (m11 - es)
+      - q ^ 2 * (c₃ - 2 * qi * c₄ + qi ^ 2 * c₆) * ((q ^ 2 + 1) * hq + q ^ 4 * hv)
+      - (q ^ 4 + q ^ 2 + 1) * (c₆ * (q * qi + 1) - 2 * c₄ * q) * hq
   have hS' : c₃ + c₆ = 0 := by
-    have hR : (1 + q ^ 2) * (c₃ + c₆) = 0 := by linear_combination hPz + hQz
-    exact (mul_eq_zero.mp hR).resolve_left (by positivity)
-  -- q⁻¹-free relations, then `c₆·(q²+1)² = 0`.
+    refine h2.mul_right_eq_zero.mp ?_
+    linear_combination hPz + hQz
+  -- `q⁻¹`-free relations with determinant `(q² + 1)²`.
   have hU : 2 * q * c₄ + c₆ * (q ^ 2 - 1) = 0 := by linear_combination hPz - hS'
   have hTt : c₄ * (q ^ 2 - 1) - 2 * c₆ * q = 0 := by
-    linear_combination q * h36 - q * hS' + c₄ * hqi
+    linear_combination q * h36 - q * hS' + c₄ * hq
   have hc6 : c₆ = 0 := by
-    have hV : c₆ * (q ^ 2 + 1) ^ 2 = 0 := by
-      linear_combination (q ^ 2 - 1) * hU - 2 * q * hTt
-    exact (mul_eq_zero.mp hV).resolve_right (by positivity)
+    refine (h2.pow 2).mul_right_eq_zero.mp ?_
+    linear_combination (q ^ 2 - 1) * hU - 2 * q * hTt
   have hc4 : c₄ = 0 := by
-    have : 2 * q * c₄ = 0 := by linear_combination hU - (q ^ 2 - 1) * hc6
-    have h2q : (2 : ℝ) * q ≠ 0 := by simp [hq]
-    exact (mul_eq_zero.mp this).resolve_left h2q
+    refine (h2.pow 2).mul_right_eq_zero.mp ?_
+    linear_combination (q ^ 2 - 1) * hTt + 2 * q * hU
   have hc3 : c₃ = 0 := by linear_combination hS' - hc6
-  -- c₁, c₂ from et, es with c₃ = c₄ = c₆ = 0.
+  subst hc3 hc4 hc6
   have hc2 : c₂ = 0 := by
-    have h2 : c₂ * (q + q⁻¹) = 0 := by
-      linear_combination et - es
-        - hc3 * (q - -q⁻¹) - hc4 * (q * q - -q⁻¹ * -q⁻¹) - hc4 * (q * q - -q⁻¹ * -q⁻¹)
-        - hc6 * (q * q * q - -q⁻¹ * -q⁻¹ * -q⁻¹)
-    exact (mul_eq_zero.mp h2).resolve_right hqi_ne
-  have hc1 : c₁ = 0 := by
-    linear_combination et - hc2 * q - hc3 * q - hc4 * (q * q) - hc4 * (q * q) - hc6 * (q * q * q)
-  exact ⟨hc1, hc2, hc3, hc4, hc4, hc6⟩
+    refine hs.mul_right_eq_zero.mp ?_
+    linear_combination et - es
+  subst hc2
+  exact ⟨by linear_combination et, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **The six words `{1,σ₀,σ₁,σ₀σ₁,σ₁σ₀,σ₀σ₁σ₀}` are linearly independent over `ℝ`**
-(`q ≠ 0`), so `dim_ℝ H_3(q) ≥ 6`. -/
-theorem sixWords_indep (hq : q ≠ 0)
-    (c₁ c₂ c₃ c₄ c₅ c₆ : ℝ)
-    (h : c₁ • (1 : Hecke ℝ q q⁻¹ 2) + c₂ • t₀ + c₃ • t₁ + c₄ • (t₀ * t₁)
+/-- The six reduced words `{T_w : w ∈ S_3}` as an indexed family `Fin 6 → H_3(q)`. -/
+noncomputable def sixFamily : Fin 6 → Hecke R q qi 2 :=
+  ![1, t₀, t₁, t₀ * t₁, t₁ * t₀, t₀ * t₁ * t₀]
+
+theorem sixFamily_span : ⊤ ≤ Submodule.span R (Set.range (sixFamily q qi)) := by
+  rw [← HeckeDim3.span_sixWords_eq_top (q := q) (qi := qi)]
+  apply Submodule.span_mono
+  intro x hx
+  simp only [HeckeDim3.sixWords, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact ⟨0, by simp [sixFamily]⟩
+  · exact ⟨1, by simp [sixFamily]⟩
+  · exact ⟨2, by simp [sixFamily]⟩
+  · exact ⟨3, by simp [sixFamily]⟩
+  · exact ⟨4, by simp [sixFamily]⟩
+  · exact ⟨5, by simp [sixFamily]⟩
+
+variable {q qi} in
+/-- **A basis of `H_3(q)` indexed by `Fin 6`**: the general `T_w` basis over any commutative ring
+(`heckeBasis`), with the six permutations numbered. -/
+noncomputable def permBasis (hq : q * qi = 1) : Module.Basis (Fin 6) R (Hecke R q qi 2) :=
+  (QOU.HeckeAlgebra.HeckeElementModel.heckeBasis q
+      (⟨qi, q, by rw [mul_comm]; exact hq, hq⟩ : Rˣ) 2).reindex
+    (Fintype.equivFinOfCardEq (by simp [Fintype.card_perm, Nat.factorial]))
+
+variable {q qi} in
+/-- The six words are linearly independent over any commutative ring in which `q` is a unit.
+`H_3(q)` is free of rank six, the six words span it, and a surjective endomorphism of a finite
+module is injective. -/
+theorem sixFamily_indep (hq : q * qi = 1) : LinearIndependent R (sixFamily q qi) := by
+  set b := permBasis hq
+  have hf : ⇑(b.constr R (sixFamily q qi)) ∘ b = sixFamily q qi := by
+    funext i; simp
+  have hsurj : Function.Surjective (b.constr R (sixFamily q qi)) := by
+    rw [← LinearMap.range_eq_top, Module.Basis.constr_range]
+    exact top_le_iff.mp (sixFamily_span q qi)
+  haveI : Module.Finite R (Hecke R q qi 2) := Module.Finite.of_basis b
+  have hinj := OrzechProperty.injective_of_surjective_endomorphism _ hsurj
+  rw [← hf]
+  exact b.linearIndependent.map' _ (LinearMap.ker_eq_bot.mpr hinj)
+
+/-- **The six words `{1,σ₀,σ₁,σ₀σ₁,σ₁σ₀,σ₀σ₁σ₀}` are linearly independent** over any
+commutative ring in which `q` is a unit. -/
+theorem sixWords_indep (hq : q * qi = 1)
+    (c₁ c₂ c₃ c₄ c₅ c₆ : R)
+    (h : c₁ • (1 : Hecke R q qi 2) + c₂ • t₀ + c₃ • t₁ + c₄ • (t₀ * t₁)
         + c₅ • (t₁ * t₀) + c₆ • (t₀ * t₁ * t₀) = 0) :
-    c₁ = 0 ∧ c₂ = 0 ∧ c₃ = 0 ∧ c₄ = 0 ∧ c₅ = 0 ∧ c₆ = 0 :=
-  sixCoeffs_zero q hq c₁ c₂ c₃ c₄ c₅ c₆
-    (by rw [h, map_zero]) (by rw [h, map_zero]) (by rw [h, map_zero])
+    c₁ = 0 ∧ c₂ = 0 ∧ c₃ = 0 ∧ c₄ = 0 ∧ c₅ = 0 ∧ c₆ = 0 := by
+  have key := Fintype.linearIndependent_iff.mp (sixFamily_indep hq) ![c₁, c₂, c₃, c₄, c₅, c₆]
+    (by simpa [sixFamily, Fin.sum_univ_six] using h)
+  exact ⟨key 0, key 1, key 2, key 3, key 4, key 5⟩
 
 end Indep
 

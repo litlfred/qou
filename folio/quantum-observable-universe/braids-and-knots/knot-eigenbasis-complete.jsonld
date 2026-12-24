@@ -30,7 +30,7 @@
     "knot-invariant",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.Braiding.two_strand_decomposition",
+  "leanRef": "qou:QOU.SchurWeyl.TwoRow.tensor_tower_decomposition",
   "text": "knot-eigenbasis-complete.md",
   "leanSource": "knot-eigenbasis-complete.lean",
   "provenance": "authored"

@@ -60,7 +60,7 @@ mp.mp.dps = max(mp.mp.dps, 80)
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from per_irrep_pole_atom import ATOMS, ATOM_ALIASES, parts_of  # noqa: E402
-from q_parameter import Q as Q_0_FLOAT, Q_50_DIGIT_STR, q_at  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, q_at  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n  # noqa: E402
 from tr_m_wenzl_bridge_mpfr import (  # noqa: E402
     anchor_of_q0,

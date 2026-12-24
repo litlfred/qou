@@ -44,15 +44,15 @@ def structural(max_A: int = 8) -> None:
 
 
 def numerical(atoms=(("D", 1, 1), ("3He", 2, 1), ("4He", 2, 2)), dps: int = 40) -> None:
-    mp.mp.dps = dps
-    print(f"\nNUMERICAL support (nonzero χ^λ at q₀, dps={dps}):")
-    for lbl, Z, N in atoms:
-        n = 3 * (Z + N)
-        chi = chi_all_lambda_any(atom_braid_word_3A(Z, N), n, dps=dps)
-        nz = sum(1 for v in chi.values() if abs(v) > mp.mpf("1e-30"))
-        p3a = len(partitions_of(n))
-        flag = "= p(3A)" if nz == p3a else f"≠ p(3A)={p3a}"
-        print(f"  {lbl:<4} n={n:<3} nonzero χ^λ = {nz:>4}  ({flag})")
+    with mp.workdps(max(dps, mp.mp.dps)):
+        print(f"\nNUMERICAL support (nonzero χ^λ at q₀, dps={dps}):")
+        for lbl, Z, N in atoms:
+            n = 3 * (Z + N)
+            chi = chi_all_lambda_any(atom_braid_word_3A(Z, N), n, dps=dps)
+            nz = sum(1 for v in chi.values() if abs(v) > mp.mpf("1e-30"))
+            p3a = len(partitions_of(n))
+            flag = "= p(3A)" if nz == p3a else f"≠ p(3A)={p3a}"
+            print(f"  {lbl:<4} n={n:<3} nonzero χ^λ = {nz:>4}  ({flag})")
 
 
 def row_tail(atoms=(("D", 1, 1), ("3He", 2, 1), ("4He", 2, 2)), dps: int = 40) -> None:
@@ -125,27 +125,27 @@ def row_tail(atoms=(("D", 1, 1), ("3He", 2, 1), ("4He", 2, 2)), dps: int = 40) -
     def ymp(v):
         return mp.mpc(v) if isinstance(v, complex) else mp.mpf(str(v))
 
-    mp.mp.dps = dps
-    print(f"\nROW-TAIL (>r-row contribution to |tr_M|, dps={dps}):")
-    print(f"  {'atom':<5} {'≤2 miss':>10} {'≤3 miss':>10} {'≤4 miss':>10}   free ≤3 miss")
-    for lbl, Z, N in atoms:
-        n = 3 * (Z + N)
-        # Full-precision q0, NOT float(Q0): the cast dropped the pin at digit 17
-        # (1.1099785827513808 against 1.109978582751380807591669...), feeding a
-        # float64 into a computation rather than a display. NO-FLOAT64 applies to
-        # probes exactly as to producers.
-        y = y_lambda_at(n, Q0)
-        chA = chi_all_lambda_any(atom_braid_word_3A(Z, N, include_inter=True), n, dps=dps)
-        chF = chi_all_lambda_any(atom_braid_word_3A(Z, N, include_inter=False), n, dps=dps)
+    with mp.workdps(max(dps, mp.mp.dps)):
+        print(f"\nROW-TAIL (>r-row contribution to |tr_M|, dps={dps}):")
+        print(f"  {'atom':<5} {'≤2 miss':>10} {'≤3 miss':>10} {'≤4 miss':>10}   free ≤3 miss")
+        for lbl, Z, N in atoms:
+            n = 3 * (Z + N)
+            # Full-precision q0, NOT float(Q0): the cast dropped the pin at digit 17
+            # (1.1099785827513808 against 1.109978582751380807591669...), feeding a
+            # float64 into a computation rather than a display. NO-FLOAT64 applies to
+            # probes exactly as to producers.
+            y = y_lambda_at(n, Q0)
+            chA = chi_all_lambda_any(atom_braid_word_3A(Z, N, include_inter=True), n, dps=dps)
+            chF = chi_all_lambda_any(atom_braid_word_3A(Z, N, include_inter=False), n, dps=dps)
 
-        def tr(ch, mr=99):
-            return sum(ymp(y[l]) * ch[l] for l in ch if len(l) <= mr)
+            def tr(ch, mr=99):
+                return sum(ymp(y[l]) * ch[l] for l in ch if len(l) <= mr)
 
-        Af = abs(tr(chA))
-        miss = [float(abs(tr(chA) - tr(chA, mr)) / Af) for mr in (2, 3, 4)]
-        free_miss3 = float(abs(tr(chF) - tr(chF, 3)) / abs(tr(chF)))
-        print(f"  {lbl:<5} {miss[0]:>10.3e} {miss[1]:>10.3e} {miss[2]:>10.3e}"
-              f"   {free_miss3:.3e}")
+            Af = abs(tr(chA))
+            miss = [float(abs(tr(chA) - tr(chA, mr)) / Af) for mr in (2, 3, 4)]
+            free_miss3 = float(abs(tr(chF) - tr(chF, 3)) / abs(tr(chF)))
+            print(f"  {lbl:<5} {miss[0]:>10.3e} {miss[1]:>10.3e} {miss[2]:>10.3e}"
+                  f"   {free_miss3:.3e}")
 
 
 def main() -> int:

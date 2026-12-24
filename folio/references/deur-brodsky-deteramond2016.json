@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "deur-brodsky-deteramond2016",
+  "library": {
+    "docId": "arxiv-1604.08082v5",
+    "dir": "library/arxiv-1604.08082v5",
+    "pdf": "library/arxiv-1604.08082v5/1604.08082v5.pdf",
+    "stage": "candidates",
+    "pages": 195,
+    "sections": 122,
+    "arxiv": "1604.08082v5"
+  },
   "type": "article-journal",
   "title": "The QCD Running Coupling",
   "author": [
@@ -29,5 +38,5 @@
   "page": "1",
   "DOI": "10.1016/j.ppnp.2016.04.003",
   "URL": "https://doi.org/10.1016/j.ppnp.2016.04.003",
-  "note": "arXiv:1604.08082"
+  "note": "arXiv:1604.08082 PDF library/arxiv-1604.08082v5/."
 }

@@ -132,6 +132,13 @@ def _occurrences(obj, key: str, out: list) -> None:
                 if key == "active_set" and _genuinely_empty_active_set(obj):
                     # A real empty answer counts as populated (see above).
                     out.append(["<empty by result: max y* <= 1e-9>"])
+                elif obj.get("feasible") is False and _is_empty(v):
+                    # An infeasible LP has no optimum, so its primal and dual
+                    # values are absent by result, not placeholders. Measured
+                    # 2026-12-22 (bean `qou-lpio`): the last null-dual witness,
+                    # `probes/frobenius-repose`, has `feasible: false` on every
+                    # one of its per-nucleus blocks.
+                    out.append(["<null by result: feasible is false>"])
                 else:
                     out.append(v)
             _occurrences(v, key, out)

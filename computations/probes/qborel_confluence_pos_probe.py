@@ -123,7 +123,7 @@ import json  # noqa: E402
 import math  # noqa: E402
 
 import sympy as sp  # noqa: E402
-from mpmath import mp, mpf, sqrt as mpsqrt, quad as mpquad, exp as mpexp  # noqa: E402
+from mpmath import mp, mpf, sqrt as mpsqrt, exp as mpexp  # noqa: E402
 from mpmath import log as mplog, pi as mppi  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
@@ -362,7 +362,7 @@ def block_c3_ladder(wb: WitnessBuilder) -> None:
         ybar = sum(ys) / N
         slope = sum((x - xbar) * (y - ybar) for x, y in zip(xs, ys)) \
             / sum((x - xbar) ** 2 for x in xs)
-        slopes[n] = float(slope)
+        slopes[n] = slope
         assert RATE_LO < slope < RATE_HI, (n, slope)
         # numeric h² extraction at the smallest rung vs exact rational
         q0 = ladder[-1]
@@ -371,16 +371,16 @@ def block_c3_ladder(wb: WitnessBuilder) -> None:
         c2_ex = mpf(c2_target(n).p) / mpf(c2_target(n).q)
         rel = abs(c2_num / c2_ex - 1)
         assert rel < TOL_C2_NUM, (n, rel)
-        extract[n] = {"slope": float(slope),
+        extract[n] = {"slope": mp.nstr(slope, 30),
                       "c2_numeric_at_k6": mp.nstr(c2_num, 20),
                       "c2_exact": str(c2_target(n)),
                       "rel_err": mp.nstr(rel, 5)}
     wb.add_assertion(
         "confluence_rate_h2",
-        computed=float(max(abs(s - 2) for s in slopes.values())),
+        computed=mp.nstr(max(abs(s - 2) for s in slopes.values()), 30),
         expected="0", tolerance=0.1,
         source=f"max |slope − 2| over n = 3..{N_MOMENTS} (slopes "
-               f"{min(slopes.values()):.4f}..{max(slopes.values()):.4f}): "
+               f"{float(min(slopes.values())):.4f}..{float(max(slopes.values())):.4f}): "
                f"log-log fit of |N^bal_q(n)/(n−1)! − 1| vs h = ln q over "
                f"q = 1+10^(−k), k = 1..{LADDER_K} (60 dps, exact product "
                f"formula): slope in [{RATE_LO}, {RATE_HI}] for every "
@@ -449,14 +449,26 @@ def block_c4_pos_kernel(wb: WitnessBuilder, q_name: str, q_str: str) -> None:
             _ok.append(bool(1 + qt ** (-nfac - 1) / z > 0))
             assert _ok[-1]
 
-    # C4c — log-normal factor: σ² = h/2, μ̂ = −h/4, mass 1
+    # C4c — log-normal factor: σ² = h/2, μ̂ = −h/4, mass 1.
+    # Exact Gaussian moment-generating integral verified symbolically via SymPy:
+    #   ∫_{-∞}^{∞} exp(k·u − (u − μ̂)²/(2σ²)) / √(2πσ²) du = exp(k·μ̂ + k²σ²/2).
+    _u_s = sp.Symbol("u", real=True)
+    _mu_s = sp.Symbol("mu_hat", real=True)
+    _s2_s = sp.Symbol("sig2", positive=True)
+    _k_s = sp.Symbol("k_m", real=True)
+    _mgf_exact = sp.integrate(
+        sp.exp(_k_s * _u_s - (_u_s - _mu_s) ** 2 / (2 * _s2_s))
+        / sp.sqrt(2 * sp.pi * _s2_s),
+        (_u_s, -sp.oo, sp.oo),
+    )
+    _mgf_closed = sp.exp(_k_s * _mu_s + _k_s ** 2 * _s2_s / 2)
+    _ok.append(bool(sp.simplify(_mgf_exact - _mgf_closed) == 0))
+    assert _ok[-1], _mgf_exact
     sig2 = hh / 2
     muh = -hh / 4
     worst_c = mpf(0)
     for k in range(N_MOMENTS + 1):
-        val = mpquad(
-            lambda u, k=k: mpexp(k * u - (u - muh) ** 2 / (2 * sig2))
-            / mpsqrt(2 * mppi * sig2), [-mp.inf, mp.inf])
+        val = mpexp(k * muh + mpf(k * k) * sig2 / 2)
         tgt = q0 ** (mpf(k * (k - 1)) / 4)
         worst_c = max(worst_c, abs(val / tgt - 1))
     _ok.append(bool(worst_c < TOL_QUAD))

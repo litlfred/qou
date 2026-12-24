@@ -14,6 +14,7 @@ export default conjecture({
     "axiom-relaxation",
     "open-problem",
   ],
+  foreshadows: ["def:standard-part-functor"],
   uses: ["conj:archimedean-stpart"],
   cites: ["robinson1966"],
   authorNotes: [

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "connes-moscovici2006",
+  "type": "article",
+  "title": "Type III and spectral triples",
+  "author": [
+    {
+      "family": "Connes",
+      "given": "Alain"
+    },
+    {
+      "family": "Moscovici",
+      "given": "Henri"
+    }
+  ],
+  "number": "arXiv:math/0609703",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0609703",
+  "note": "Fields verified 2026-12-18 against arXiv:math/0609703v2 (2006-10-24). Published-version data (a Vieweg proceedings volume) not verified here, so cited as the arXiv preprint."
+}

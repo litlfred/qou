@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-07T21:08:38.519305+00:00",
-  "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
+  "computedAt": "2026-12-19T12:01:48.297771+00:00",
+  "commitSha": "ea9b76a1343b539bae060ea985b4134a6b07c537",
   "assertions": [
     {
       "name": "m_p_matches_codata_within_1ppm",
-      "computed": "0.00000285178752112888585127099425415549419704629813279175715970843",
+      "computed": "0.00000285178752112888585127099425415549419704687448489309118604395",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000",
@@ -15,7 +15,7 @@
     },
     {
       "name": "m_n_matches_codata_within_10ppb",
-      "computed": "18352.1832901210962869565097130156759391248939822223164936160",
+      "computed": "18352.1832901210962869565097130156759391248939826762144779168",
       "expected": "0.0",
       "passed": false,
       "tolerance": "10.0000000000000000000000000000000000000000000000000000000000",
@@ -45,8 +45,8 @@
   "durationMs": 4,
   "computation": "m-p-substrate-identity-50dps",
   "scriptFile": "m_p_substrate_identity_50dps.py",
-  "scriptHash": "37d5192ac2ff",
-  "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
+  "scriptHash": "40ef70a067f8",
+  "scriptCommitSha": "0369aab288f316e459bb02c84382d84e459142ce",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -62,7 +62,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -98,7 +98,7 @@
       "m_n_MeV": "939.5481788631634971547335",
       "m_n_residual_ppm": "-18.3521832901",
       "Delta_m_pn_MeV": "1.27608943583924979079345",
-      "Delta_m_pn_ppb": "-13332282.322935043",
+      "Delta_m_pn_ppb": "-13332282.32293504259515572",
       "Q_beta_N3_MeV": "0.7650904851492497907934503",
       "derivation": "m_n = m_p + Q_β(scored D1 = A, |eps_flavour(V^3)|*E0, C1-C3 conditional) + m_e"
     },
@@ -189,11 +189,11 @@
     "upstream_witness_hashes": [
       {
         "path": "q-beta-operator-valued-N3.witness.json",
-        "sha256": "ccc915ce5b98f6c6f827c319097234d025a79efa521e9fdb18206bc8a847001d",
-        "size_bytes": 5678,
-        "commitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "scriptCommitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "computedAt": "2026-08-21T16:24:01.734853+00:00"
+        "sha256": "a65ee97c3a62454a7d308d533dd2c611078a53d0a18da0190bf89201aee03dbb",
+        "size_bytes": 6577,
+        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "computedAt": "2026-12-16T08:02:04.137282+00:00"
       }
     ]
   },
