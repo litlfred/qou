@@ -63,3 +63,5 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24: with bonds and cells at the neighbour distance (the model counting) the bulk symmetry coefficient is 16.9 MeV, replacing 15.9 and 20.2; 6.4 MeV of production not derived.
 
 2026-12-24, after the owner asked for derivation from first principles (07:39:36Z): NOT DERIVED. 15.9, 16.9, 20.2 and 32.6 MeV differ only by the rule for which nucleons share a bond; no operator fixes it. No more variants. Next link: the pair operator on spin, isospin and position from the postulates (docs/audits/2026-12-24-symmetry-term-assumptions.md, on the branch, waits for PR 18747).
+
+2026-12-24: w_like/w_pn = 0.788 averages over all six-strand flavour states (20 pn, 15 pp); only 8 and 4 of them are two nucleons (isospin doublets). On those the ratio is 4.41 and the isospin 0 weight is negative. The pair word has no spin and no position. Probe pair_word_two_nucleon_states (branch, waits for PR 18747).
