@@ -22,7 +22,7 @@ namespace QOU.Nuclear.AlphaNormOperator
 
 open MvPolynomial Finset
 
-variable {R : Type*} [CommRing R] {ι σ : Type*} [Fintype ι] [DecidableEq ι]
+variable {R : Type*} [CommRing R] {ι σ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq σ]
 
 /-- The multidegrees with `N` quanta that avoid the filled shells. -/
 def allowed (m : ι → ℕ) (N : ℕ) : Finset (ι → ℕ) :=
@@ -37,7 +37,7 @@ def weight (m : ι → ℕ) (N : ℕ) : ℕ := ∑ n ∈ allowed m N, Nat.multin
 
 /-- The part of a state that avoids the filled shells. -/
 noncomputable def allowedPart (m : ι → ℕ) (N : ℕ) :
-    MvPolynomial (ι × σ) R →ₗ[R] MvPolynomial (ι × σ) R :=
+    MvPolynomial (ι × σ) R →+ MvPolynomial (ι × σ) R :=
   ∑ n ∈ allowed m N, part (Finsupp.equivFunOnFinite.symm n)
 
 /-- **The norm operator of the cluster channel.** The allowed part of a cluster state with `N` quanta
@@ -45,7 +45,7 @@ has weight `weight m N` times that of the relative motion. -/
 theorem form_allowed_spread (m : ι → ℕ) {N : ℕ} {p : MvPolynomial σ R} (p' : MvPolynomial σ R)
     (hp : p.IsHomogeneous N) :
     form (spread p') (allowedPart m N (spread (ι := ι) p)) = weight m N * form p' p := by
-  rw [allowedPart, LinearMap.sum_apply, map_sum, weight, Nat.cast_sum, sum_mul]
+  rw [allowedPart, AddMonoidHom.finset_sum_apply, map_sum, weight, Nat.cast_sum, sum_mul]
   refine sum_congr rfl fun n hn => ?_
   have hN : N = ∑ i, (Finsupp.equivFunOnFinite.symm n) i := by
     simpa using (mem_allowed.1 hn).1.symm
@@ -137,7 +137,7 @@ theorem card_mul_weight_le (m : ι → ℕ) (N : ℕ) :
 
 /-- The shells open to the two protons and the two neutrons outside a daughter with at least 70
 protons and 112 neutrons in filled shells. -/
-def alphaShells : Fin 4 → ℕ := ![5, 5, 6, 6]
+def alphaShells (i : Fin 4) : ℕ := if i.val < 2 then 5 else 6
 
 theorem weight_alpha_eq_zero {N : ℕ} (h : N < 22) : weight alphaShells N = 0 :=
   weight_eq_zero (by simpa [alphaShells, Fin.sum_univ_four] using h)
@@ -149,8 +149,8 @@ theorem weight_alpha :
   rw [h22] at h
   have hs := Nat.multinomial_spec univ alphaShells
   rw [h22, ← h] at hs
-  rw [← hs]
-  simp only [alphaShells, Fin.prod_univ_four, Matrix.cons_val]
+  rw [← hs, Fin.prod_univ_four, show alphaShells 0 = 5 from rfl, show alphaShells 1 = 5 from rfl,
+    show alphaShells 2 = 6 from rfl, show alphaShells 3 = 6 from rfl]
   ring
 
 /-- At 22 quanta less than one part in 116 of the α survives. -/

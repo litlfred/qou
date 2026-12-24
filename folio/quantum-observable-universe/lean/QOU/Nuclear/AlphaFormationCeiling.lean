@@ -24,24 +24,15 @@ open MvPolynomial Finset
 
 section Form
 
-variable {R : Type*} [CommRing R] {α : Type*}
-
-theorem form_eq_sum (g f : MvPolynomial α R) (s : Finset (α →₀ ℕ)) (hs : f.support ⊆ s) :
-    form g f = ∑ d ∈ s, coeff d f * (coeff d g * d.prod fun _ k => (k.factorial : R)) := by
-  conv_lhs => rw [f.as_sum]
-  rw [map_sum, sum_congr rfl fun d _ => form_monomial g d _]
-  refine sum_subset hs fun d _ hd => ?_
-  rw [notMem_support_iff.1 hd, zero_mul]
+variable {R : Type*} [CommRing R] {α : Type*} [DecidableEq α]
 
 theorem form_comm (g f : MvPolynomial α R) : form g f = form f g := by
-  classical
   rw [form_eq_sum g f _ subset_union_left, form_eq_sum f g _ (subset_union_right (s₁ := f.support))]
   exact sum_congr rfl fun d _ => by ring
 
 /-- Cauchy–Schwarz for the oscillator form. -/
 theorem form_sq_le [LinearOrder R] [IsStrictOrderedRing R] (g f : MvPolynomial α R) :
     form g f ^ 2 ≤ form g g * form f f := by
-  classical
   have hw : ∀ d : α →₀ ℕ, 0 ≤ d.prod fun _ k => (k.factorial : R) := fun d =>
     prod_nonneg fun _ _ => Nat.cast_nonneg _
   rw [form_eq_sum g f _ (subset_union_right (s₁ := g.support)),
@@ -56,12 +47,11 @@ end Form
 
 section Allowed
 
-variable {R : Type*} [CommRing R] {ι σ : Type*} [Fintype ι] [DecidableEq ι]
+variable {R : Type*} [CommRing R] {ι σ : Type*} [Fintype ι] [DecidableEq ι] [DecidableEq σ]
 
 omit [Fintype ι] in
 theorem coeff_part (n : ι →₀ ℕ) (f : MvPolynomial (ι × σ) R) (d : ι × σ →₀ ℕ) :
     coeff d (part n f) = if shells d = n then coeff d f else 0 := by
-  classical
   induction f using MvPolynomial.induction_on' with
   | add p q hp hq => rw [map_add, coeff_add, hp, hq, coeff_add]; split_ifs <;> simp
   | monomial e r =>
@@ -72,8 +62,7 @@ theorem coeff_part (n : ι →₀ ℕ) (f : MvPolynomial (ι × σ) R) (d : ι �
 
 theorem coeff_allowedPart (m : ι → ℕ) (N : ℕ) (f : MvPolynomial (ι × σ) R) (d : ι × σ →₀ ℕ) :
     coeff d (allowedPart m N f) = if ⇑(shells d) ∈ allowed m N then coeff d f else 0 := by
-  classical
-  rw [allowedPart, LinearMap.sum_apply, coeff_sum]
+  rw [allowedPart, AddMonoidHom.finset_sum_apply, coeff_sum]
   simp only [coeff_part]
   have h : ∀ n : ι → ℕ, shells d = Finsupp.equivFunOnFinite.symm n ↔ n = ⇑(shells d) := fun n =>
     ⟨fun h => by rw [h]; rfl, fun h => by subst h; ext; rfl⟩
@@ -88,7 +77,6 @@ theorem allowedPart_idem (m : ι → ℕ) (N : ℕ) (f : MvPolynomial (ι × σ)
 
 theorem form_allowedPart (m : ι → ℕ) (N : ℕ) (g f : MvPolynomial (ι × σ) R) :
     form (allowedPart m N g) f = form g (allowedPart m N f) := by
-  classical
   have hs : (allowedPart m N f).support ⊆ f.support := fun d hd => by
     rw [mem_support_iff, coeff_allowedPart] at hd
     rw [mem_support_iff]
@@ -125,14 +113,13 @@ end Allowed
 
 section Radial
 
-variable {R : Type*} [CommRing R] {α : Type*}
+variable {R : Type*} [CommRing R] {α : Type*} [DecidableEq α]
 
 /-- `z · z` for the three coordinates `e s`. -/
 noncomputable def dot (e : Fin 3 → α) : MvPolynomial α R := ∑ s, X (e s) * X (e s)
 
 theorem pderiv_dot {e : Fin 3 → α} (he : e.Injective) (s : Fin 3) :
     pderiv (e s) (dot (R := R) e) = 2 * X (e s) := by
-  classical
   rw [dot, map_sum, sum_eq_single s]
   · rw [Derivation.leibniz, pderiv_X_self, smul_eq_mul, mul_one, two_mul]
   · intro t _ ht
@@ -140,6 +127,7 @@ theorem pderiv_dot {e : Fin 3 → α} (he : e.Injective) (s : Fin 3) :
     simp
   · simp
 
+omit [DecidableEq α] in
 theorem pderiv_natCast (a : α) (n : ℕ) : pderiv a (n : MvPolynomial α R) = 0 := by
   rw [← map_natCast (C (σ := α) (R := R)), pderiv_C]
 
