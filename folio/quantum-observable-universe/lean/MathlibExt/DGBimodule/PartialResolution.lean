@@ -6,7 +6,6 @@ import MathlibExt.DGBimodule.FreeCover
 
 * `exists_partial_resolution`: a bounded complex `Y` of graded bimodules receives a quasi-isomorphism from a bounded complex `F`
   whose terms are projective over `R` in all cohomological degrees above a given one.
-* `exists_tail`: the terms of `F` below a degree where `Y` vanishes can be replaced by the module of cocycles.
 -/
 
 set_option autoImplicit false

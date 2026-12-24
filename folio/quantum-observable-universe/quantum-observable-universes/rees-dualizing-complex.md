@@ -5,6 +5,6 @@ Let $X$ be a complex of graded $\tilde A$-bimodules. Invert the action of $t$ on
 1. If $X$ is a rigid dualizing complex over $\tilde A$, then $X'$ is a rigid dualizing complex over $A$.
 2. If moreover $X$ satisfies the Auslander condition, then so does $X'$.
 3. If $X$ is a rigid dualizing complex over $\tilde A$ and Macaulay on the left, then $X'$ is Macaulay on the left, and the same holds on the right.
-4. If $X$ is a balanced dualizing complex over $\tilde A$ that is perfect over $R$ in each degree, then $X$ is rigid, so items 1 to 3 hold for $X$. If $R$ is a field, or a semisimple ring, then every balanced dualizing complex over $\tilde A$ is perfect over $R$ in each degree.
+4. Every balanced dualizing complex over $\tilde A$ is a rigid dualizing complex, so items 1 to 3 hold for it.
 
 For a field $R$ item 4 is a theorem of \cite{yekutieli-zhang1999-auslander-dualizing}; its first part goes back to Van den Bergh. No finiteness of $A$ over $R$ is assumed. When $A$ is finitely generated as an $R$-module, [the dual of the Rees algebra](#thm:rees-rigid-dual) gives the complex explicitly.

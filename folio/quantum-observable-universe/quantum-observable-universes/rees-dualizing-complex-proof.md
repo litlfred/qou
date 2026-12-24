@@ -58,4 +58,4 @@ It follows that $\psi \mapsto \Phi$ induces an isomorphism from the cohomology o
 
 Hence $H^c$ is quasi-isomorphic to $\mathrm{Hom}_{L^e}(P, F \otimes_R F)_{(1)}$ as a complex of $A$-bimodules, and this is $X_{(1)}$ in the derived category because $X$ is rigid. This proves $H \simeq X_{(1)}[1]$.
 
-**Item 4.** The Rees algebra is graded in degrees $n \ge 0$, its part of degree $0$ is $R$, and its parts are finitely generated and projective over $R$. So [a balanced dualizing complex that is perfect over $R$ in each degree is rigid](#thm:balanced-dualizing-rigid), and over a semisimple ring every balanced dualizing complex is perfect in this sense. Items 1 to 3 apply to it. $\square$
+**Item 4.** The Rees algebra is graded in degrees $n \ge 0$, its part of degree $0$ is $R$, and its parts are projective over $R$. So [a balanced dualizing complex over it is rigid](#thm:balanced-dualizing-rigid), and items 1 to 3 apply. $\square$

@@ -95,10 +95,10 @@ theorem IsBalancedDualizing.exists_perfect [IsNoetherianRing L] (h : IsConn 𝓛
   · haveI := f5' p g hpq
     exact Or.inl (tail_projective hpq)
 
-/-- **A balanced dualizing complex is rigid**, over every commutative base ring. -/
-theorem IsBalancedDualizing.rigid [IsNoetherianRing L] (h : IsConn 𝓛) (hp : ∀ n, Module.Projective R (𝓛 n)) {X : Bi 𝓛}
-    (hX : IsBalancedDualizing h.graded X) : IsRigid h.graded X := by
+/-- **A balanced dualizing complex is a rigid dualizing complex**, over every commutative base ring. -/
+theorem IsBalancedDualizing.isRigidDualizing [IsNoetherianRing L] (h : IsConn 𝓛) (hp : ∀ n, Module.Projective R (𝓛 n)) {X : Bi 𝓛}
+    (hX : IsBalancedDualizing h.graded X) : IsRigidDualizing h.graded X := by
   obtain ⟨F, hF, hFX⟩ := hX.exists_perfect h hp
-  exact hX.isRigid h hp hF hFX
+  exact ⟨hX.1, hX.isRigid h hp hF hFX⟩
 
 end MathlibExt.DGBimodule

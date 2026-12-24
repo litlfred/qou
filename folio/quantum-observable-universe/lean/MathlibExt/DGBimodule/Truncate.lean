@@ -11,7 +11,6 @@ import MathlibExt.DGBimodule.Balanced
 * `truncHom_isQuasiIso`: the inclusion is a quasi-isomorphism if the cohomology of `I` is zero in internal degrees below `e`.
 * `IsFinCoh.of_fgLeft`: a bounded complex with finitely generated cohomology has finite cohomology in each degree, if the
   parts of `L` are finitely generated.
-* `IsFinCoh.isPerfect`: over a semisimple base ring, for example a field, such a complex is perfect in each degree.
 -/
 
 set_option autoImplicit false
@@ -120,14 +119,6 @@ structure IsFinCoh (F : Bi 𝓛) : Prop where
   bounded : F.Bounded
   finite : ∀ i, ∃ V : Submodule R F.X, Module.Finite R V ∧ ∀ z ∈ F.gr i, F.d z = 0 → ∃ v ∈ V, ∃ w, z = v + F.d w
   low : ∃ e : ℤ, ∀ (p g : ℤ), g < e → ∀ z ∈ F.gr (p, g), F.d z = 0 → ∃ w, z = F.d w
-
-/-- **Over a semisimple ring** a complex with finite cohomology, zero in small internal degrees, is perfect in each degree. -/
-theorem IsFinCoh.isPerfect [IsSemisimpleRing R] {F : Bi 𝓛} (hF : IsFinCoh F)
-    (he : ∃ e : ℤ, ∀ (p g : ℤ), g < e → F.gr (p, g) = ⊥) : IsPerfect F := by
-  obtain ⟨s, q, h1, -, -, h4⟩ := exists_contraction F
-  refine ⟨hF.bounded, he, fun i => projective_of_semisimple _, s, h1, fun i => ?_⟩
-  obtain ⟨V, hV, h⟩ := hF.finite i
-  exact ⟨V.map q, inferInstance, h4 i V h⟩
 
 /-- **Finitely generated cohomology is finite in each degree.** -/
 theorem IsFinCoh.of_fgLeft (h : IsGradedAlg 𝓛) (hn : ∀ n < 0, 𝓛 n = ⊥) (hf : ∀ n, Module.Finite R (𝓛 n)) {X : Bi 𝓛}

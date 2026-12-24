@@ -21,9 +21,7 @@ projective steps, and its Rees algebra is noetherian on both sides.
 1. A rigid dualizing complex `X` over the Rees algebra gives the rigid dualizing complex `specialize _ X` over `A`.
 2. The Auslander condition passes from `X` to it.
 3. The Macaulay condition passes too, on each side.
-4. A balanced dualizing complex over the Rees algebra that is isomorphic to a complex that is perfect over `R` in each degree
-   is rigid, so all of this applies to it. If `R` is semisimple, for example a field, this holds for every balanced dualizing
-   complex. -/
+4. Every balanced dualizing complex over the Rees algebra is a rigid dualizing complex, so all of this applies to it. -/
 theorem rees_dualizing_complex (R A : Type u) [CommRing R] [Ring A] [Algebra R A] (Φ : RingFiltration R A) (hΦ : Φ.IsConnected)
     [IsNoetherianRing Φ.Rees] [IsNoetherianRing Φ.Reesᵐᵒᵖ] (X : Bi Φ.reesGr) :
     (IsRigidDualizing rees_graded X →
@@ -31,11 +29,8 @@ theorem rees_dualizing_complex (R A : Type u) [CommRing R] [Ring A] [Algebra R A
         (X.IsAuslander → (specialize hΦ.exhaustive X).IsAuslander) ∧
         (X.IsMacaulayLeft → (specialize hΦ.exhaustive X).IsMacaulayLeft) ∧
         (X.swap.IsMacaulayLeft → (specialize hΦ.exhaustive X).swap.IsMacaulayLeft)) ∧
-    (IsBalancedDualizing rees_graded X →
-      ((∃ F, IsPerfect F ∧ BiCpx.QIso F X) → IsRigidDualizing rees_graded X) ∧
-        (IsSemisimpleRing R → ∃ F, IsPerfect F ∧ BiCpx.QIso F X)) :=
+    (IsBalancedDualizing rees_graded X → IsRigidDualizing rees_graded X) :=
   ⟨fun hX => ⟨(specialize_of_rigid hΦ hX).1, (specialize_of_rigid hΦ hX).2, specialize_isMacaulay hΦ.exhaustive hΦ.finite hX⟩,
-    fun hX => ⟨fun ⟨_, hF, hFX⟩ => ⟨hX.1, hX.isRigid hΦ.rees hΦ.rees_projective hF hFX⟩,
-      fun _ => hX.exists_perfect rees_graded (fun _ hn => reesGr_neg hn) (reesGr_finite hΦ.finite)⟩⟩
+    fun hX => hX.isRigidDualizing hΦ.rees hΦ.rees_projective⟩
 
 end QOU.QuantumObservableUniverses

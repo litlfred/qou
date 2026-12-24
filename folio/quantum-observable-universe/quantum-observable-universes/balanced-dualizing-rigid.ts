@@ -10,15 +10,17 @@ export default theorem({
         "(2), quoted by Yekutieli and Zhang 1999 as Proposition 4.8. The proof here does not use local duality or local cohomology " +
         "over the enveloping algebra, and it does not need the enveloping algebra to be noetherian. It uses only that $L$ is " +
         "noetherian on the left; the condition on $\\Gamma^{\\mathrm{op}} I$ is not used. The source works over a field. Over a " +
-        "commutative ring the proof needs that the double dual of $X$ is $X$, which is the reason for the hypothesis in item 1. " +
-        "The graded dual $L^*$ need not be injective there, and the proof does not use that it is.",
+        "commutative ring the proof needs that the double dual of $X$ is $X$, which follows from the first part: $X$ is perfect over " +
+        "$R$ in each degree. The graded dual $L^*$ need not be injective there, and the proof does not use that it is.",
     },
     {
       kind: "note",
       date: "2026-12-24",
       body:
-        "In Lean: `IsBalancedDualizing.isRigid` and, for item 2, `IsBalancedDualizing.exists_perfect` in `MathlibExt/DGBimodule/BalancedRigid.lean`. The chain of isomorphisms is " +
-        "`homOuter_qiso_of`.",
+        "In Lean: `IsBalancedDualizing.exists_perfect` in `MathlibExt/DGBimodule/BalancedPerfect.lean` is the first part, and " +
+        "`IsBalancedDualizing.isRigid` in `BalancedRigid.lean` is rigidity for a complex that is perfect in each degree. The chain " +
+        "of isomorphisms is `homOuter_qiso_of`. The base ring has finite injective dimension over itself: `extend_of_repBase` and " +
+        "`exists_good`.",
     },
   ],
   label: "thm:balanced-dualizing-rigid",

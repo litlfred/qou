@@ -1371,6 +1371,15 @@ import MathlibExt.DGBimodule.BiDual
 import MathlibExt.DGBimodule.DualUnique
 import MathlibExt.DGBimodule.ReesAuslander
 import MathlibExt.DGBimodule.BalancedRigid
+import MathlibExt.DGBimodule.SyzygyFlat
+import MathlibExt.DGBimodule.FiniteHomotopy
+import MathlibExt.DGBimodule.BaseInjective
+import MathlibExt.DGBimodule.BaseRing
+import MathlibExt.DGBimodule.FreeCover
+import MathlibExt.DGBimodule.BaseParts
+import MathlibExt.DGBimodule.PartialResolution
+import MathlibExt.DGBimodule.FlatTail
+import MathlibExt.DGBimodule.BalancedPerfect
 import MathlibExt.DGBimodule.CompareLift
 import MathlibExt.DGBimodule.CompareCohomology
 import MathlibExt.DGBimodule.Descend

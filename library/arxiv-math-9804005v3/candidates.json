@@ -1836,7 +1836,7 @@
     "folio/quantum-observable-universe/lean/MathlibExt/DGBimodule/YekutieliZhang.lean:specialize_of_balanced"
    ],
    "needs_lean_proof": false,
-   "lean_note": "Proved with its three items. Also proved over a commutative ring, with length in place of dimension: for every rigid dualizing complex over the Rees algebra, and for every balanced one that is isomorphic to a complex that is perfect over the base ring in each degree, which over a field is automatic. The complex is the internal degree zero part of X with t inverted, shifted by -1, as in the proof of the source.",
+   "lean_note": "Proved with its three items. Also proved over a commutative ring, with length in place of dimension: for every rigid and for every balanced dualizing complex over the Rees algebra. The complex is the internal degree zero part of X with t inverted, shifted by -1, as in the proof of the source.",
    "lean_updated": "2026-12-24 qou-t04l (session_01Qmmkt4rWNKiWgFepCMM6CW)"
   },
   {
