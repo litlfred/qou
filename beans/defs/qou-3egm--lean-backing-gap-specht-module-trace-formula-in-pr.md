@@ -2,14 +2,14 @@
 # qou-3egm
 $schema: bean/1.0.0
 title: 'Lean backing gap: Specht-module trace formula in prop:nucleon-block-spectral-coordinates'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - needs-worker
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-24T00:50:54Z
+updated_at: 2026-12-24T01:06:03Z
 parent: qou-j79y
 ---
 
@@ -45,3 +45,5 @@ Claimed from the gap queue G-gaps-recent.tsv. Plan: the narrowing of 2026-12-19,
 Draft `/mnt/project-files/drain-d3-2026-12-22/qou-3egm/NucleonBlockBranching.lean` (no sorry, standard axioms): `branching_eq_blockTrace` proves the block formula from a cited two-row branching recursion (`TwoRowNucleonBranching`), `coup_perm` proves the coupling count is order-independent, `twoRowNucleonBranching_branchChar` shows the hypothesis is satisfiable. Owner card posted for the PR. Still open: the cited branching rule itself.
 
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: prove the cited two-row branching recursion (class TwoRowNucleonBranching in QOU/Nuclear/NucleonBlockBranching.lean), which branching_eq_blockTrace still takes as a hypothesis.
+
+2026-12-24 claim: thread "Clear stalled milestone items, part 2". Plan: prove W(J) - W(J+2) = trace on the two-row Specht module over any commutative ring with generic q (coefficients of Ram's Theorem 3.8, `HeckeTensorFrobenius.trace_diag_eq`, in two variables), then the block formula for the characters of H_{3A}(q) themselves. The Lean goes in QOU/Nuclear/NucleonBlockSpecht.lean.
