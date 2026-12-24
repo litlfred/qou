@@ -18,17 +18,15 @@ open TruncatedRegions
 variable {K : Fin 4 → ℝ × ℂ × ℝ} {w c : Fin 4 → Fin 4 → ℝ}
 
 /-- The reflection in the plane orthogonal to `N`, for `Bf N N = -1`. -/
-noncomputable def refl (N : ℝ × ℂ × ℝ) : ℝ × ℂ × ℝ →ₗ[ℝ] ℝ × ℂ × ℝ where
-  toFun Y := Y + (2 * Bf N Y) • N
-  map_add' X Y := by
-    have : Bf N (X + Y) = Bf N X + Bf N Y := by
-      simp only [Bf, Prod.fst_add, Prod.snd_add, Complex.add_re, Complex.add_im]; ring
-    rw [this]; module
-  map_smul' r X := by
-    have : Bf N (r • X) = r * Bf N X := by
-      simp only [Bf, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Complex.smul_re, Complex.smul_im]
-      ring
-    rw [this, RingHom.id_apply]; module
+noncomputable def refl (N Y : ℝ × ℂ × ℝ) : ℝ × ℂ × ℝ := Y + (2 * Bf N Y) • N
+
+theorem refl_add (N X Y : ℝ × ℂ × ℝ) : refl N (X + Y) = refl N X + refl N Y := by
+  have : Bf N (X + Y) = Bf N X + Bf N Y := by
+    simp only [Bf, Prod.fst_add, Prod.snd_add, Complex.add_re, Complex.add_im]; ring
+  rw [refl, refl, refl, this]; module
+
+theorem refl_smul (N : ℝ × ℂ × ℝ) (r : ℝ) (X : ℝ × ℂ × ℝ) : refl N (r • X) = r • refl N X := by
+  rw [refl, refl, Bf_smul_right]; module
 
 theorem refl_apply (N Y : ℝ × ℂ × ℝ) : refl N Y = Y + (2 * Bf N Y) • N := rfl
 

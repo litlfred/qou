@@ -21,6 +21,12 @@ open TruncatedRegions
 
 variable {K : Fin 4 → ℝ × ℂ × ℝ} {w : Fin 4 → Fin 4 → ℝ} {s c r : Fin 4 → Fin 4 → ℝ}
 
+/-- The reflection as a linear map. -/
+noncomputable def reflL (N : ℝ × ℂ × ℝ) : ℝ × ℂ × ℝ →ₗ[ℝ] ℝ × ℂ × ℝ where
+  toFun := refl N
+  map_add' := refl_add N
+  map_smul' := refl_smul N
+
 theorem vol_prism_halves (hw₁ : ∀ Y, Y = ∑ i, lin (w i) Y • K i)
     (hw : ∀ i j, lin (w i) (K j) = if j = i then 1 else 0)
     (h₁ : ∀ i, Bf (K i) (K i) = -1) (h₂ : ∀ i j, i ≠ j → Bf (K i) (K j) = c i j)
@@ -63,15 +69,17 @@ theorem vol_prism_halves (hw₁ : ∀ Y, Y = ∑ i, lin (w i) Y • K i)
     split_ifs
     · ring
     · rw [hr]; ring
-  have key := vol_preimage_lorentz (A := refl (K i)) (B := refl (K i)) (Bf_refl (h₁ i))
+  have key := vol_preimage_lorentz (A := reflL (K i)) (B := reflL (K i)) (Bf_refl (h₁ i))
     (refl_refl (h₁ i)) (p₀ := ⟨0, 1, one_pos⟩) (snd_pos_of_Bf_pos (p := ⟨0, 1, one_pos⟩) (by
         have := Bf_refl (h₁ i) (liftH ⟨0, 1, one_pos⟩) (liftH ⟨0, 1, one_pos⟩)
         have e : ∀ X : ℝ × ℂ × ℝ, Bf X X = Q X := fun X => by simp only [Bf, Q_eq]; ring
         rw [e, e] at this
+        show 0 < Q (refl (K i) _)
         rw [this, Q_liftH]; norm_num) (by
         have := Bf_add_smul (liftH ⟨0, 1, one_pos⟩) (liftH ⟨0, 1, one_pos⟩) (K i)
           (2 * Bf (K i) (liftH ⟨0, 1, one_pos⟩)) 0
         rw [zero_smul, add_zero] at this
+        show 0 < Bf (refl (K i) _) _
         rw [refl_apply, this]
         have h := Bf_liftH_pos ⟨0, 1, one_pos⟩ ⟨0, 1, one_pos⟩
         nlinarith [sq_nonneg (Bf (K i) (liftH ⟨0, 1, one_pos⟩))]))
