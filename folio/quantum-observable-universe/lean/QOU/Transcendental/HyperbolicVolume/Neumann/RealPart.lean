@@ -12,9 +12,10 @@ lengths of the added geodesics, and `c = (c', c'')` a complex solution of `(∗)
 where `D` is the Bloch–Wigner dilogarithm, `R` the Rogers dilogarithm, and `α₀` depends on `c` only. If
 `c` is real, `α₀ = 0`.
 
-The source has `α₀ = (π²/2) Σ Im (c' c̄'')`. For real `c` this is also `0`. For other `c` the sign is the
-opposite of the one here: the source replaces `Re (c̄' log(1 − z))` by `Re (c' log(1 − z))`, and the
-difference of the two sums is a constant but not `0`.
+The source has `α₀ = −(i/4) π² cᵗ J c̄ = (π²/2) Σ Im (c' c̄'')`, which is also `0` for real `c`. For other `c`
+it has the opposite sign to the constant here. The two agree if the sum in (3.4) is read with the
+complex conjugate of `c`; the sum with `c` itself differs from it by a constant (`sum_im_eq`). Theorem 1
+uses only that `α₀` is a constant that vanishes for real `c`.
 
 -- Ref: [neumann-cspaper] Neumann, *Combinatorics of triangulations and the Chern–Simons invariant for
 --   hyperbolic 3-manifolds*, §3, equations (3.4)–(3.6).
