@@ -1,15 +1,14 @@
 ---
 # qou-9wqx
-$schema: bean/1.0.0
 title: Drain the transcendental per-theorem units admitted from origin/main
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - transcendental
     - strangler
 created_at: 2026-12-11T20:19:06Z
-updated_at: 2026-12-14T23:39:15Z
+updated_at: 2026-12-24T06:31:42Z
 parent: qou-tnz0
 ---
 
@@ -60,3 +59,8 @@ Modules (current debt, path under folio/quantum-observable-universe/lean/):
 - QOU/Transcendental/Zeta/KloostermanSelbergDual.lean: 2 (baseline 0)
 - QOU/Transcendental/Zeta/SpectralLinearIndependence.lean: 1 (baseline 0)
 - QOU/Transcendental/Zeta/WeilPositivity.lean: 5 (baseline 0)
+
+
+
+## 2026-12-24 06:35Z claimed
+Claimed by 'Prove cited formal-group results in Lean' (06:30Z refill).

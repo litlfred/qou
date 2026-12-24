@@ -1,16 +1,14 @@
 ---
 # qou-tnz3
-$schema: bean/1.0.0
-title: 'Hecke / TL / Young family to Core (no archimedean step)'
-status: todo
+title: Hecke / TL / Young family to Core (no archimedean step)
+status: in-progress
 type: task
 priority: high
 tags:
     - transcendental
     - strangler
-
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T18:56:46Z
+updated_at: 2026-12-24T06:31:44Z
 parent: qou-tnz0
 ---
 
@@ -27,3 +25,8 @@ Kernel bounds, convention D and the C/D separation moved to QOU/Core/MarkovConve
 ## 2026-12-22 (thread "Prove Bragg spacing for crystals")
 
 PR #17477 (issue #17475): KZTwoStrandHecke split into one-step Transcendental modules, debt 8 -> 0. Owner card 2026-12-22 "Open it and merge". Handed to merge steward.
+
+
+
+## 2026-12-24 06:35Z claimed
+Claimed by 'Work the backlog, lane 2 of 3' (06:30Z refill).

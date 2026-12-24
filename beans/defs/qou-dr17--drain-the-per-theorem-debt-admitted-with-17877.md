@@ -1,15 +1,14 @@
 ---
 # qou-dr17
-$schema: bean/1.0.0
-title: 'Drain the 130 units of per-theorem strangler debt admitted with PR 17877'
-status: todo
+title: Drain the 130 units of per-theorem strangler debt admitted with PR 17877
+status: in-progress
 type: task
 priority: normal
 tags:
     - transcendental
     - strangler
 created_at: 2026-12-23T04:00:00Z
-updated_at: 2026-12-23T04:00:00Z
+updated_at: 2026-12-24T06:31:42Z
 parent: qou-tnz0
 ---
 
@@ -29,3 +28,8 @@ Way: general algebraic lemmas go to `QOU/Core`; an analytic theorem gets its own
 ## Done when
 
 `transcendental-per-theorem-audit.py --check` lists none of these files as grown, with the baseline not raised.
+
+
+
+## 2026-12-24 06:35Z claimed
+Claimed by 'Work the backlog, lane 3 of 3' (06:30Z refill).

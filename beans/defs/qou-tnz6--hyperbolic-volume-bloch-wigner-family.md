@@ -1,16 +1,14 @@
 ---
 # qou-tnz6
-$schema: bean/1.0.0
-title: 'Hyperbolic volume / Bloch–Wigner family'
-status: todo
+title: Hyperbolic volume / Bloch–Wigner family
+status: in-progress
 type: task
 priority: high
 tags:
     - transcendental
     - strangler
-
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-20T00:00:00Z
+updated_at: 2026-12-24T06:31:43Z
 parent: qou-tnz0
 ---
 
@@ -64,3 +62,8 @@ mixed (algebraic decls to split out): 31
 P5 (#14934) made the family's target volumes unconditional. The shape field and gluing parts are already ring-first in Core (IdealGluingCycles, TetHolonomy, TetTileGroup, RileyPoincareWords).
 
 - 2026-12-20: slice 2 in PR #16108 (head 6369275): `fiveTwoSaddleCubic`/`fiveTwoShapeCubic` to Core/FiveTwoSaddleCubic; MilnorVassilievGrading ℕ bookkeeping + open class to new Core/MilnorVassilievDegree; HyperbolicSurfaceLaw kernel-sign lemmas restated over a strictly ordered ring in new Core/WeightedKernelSign. Old names kept by `export`. Strangler clean, KG PASS. Slice 1 is #16101. Remaining mixed-module items are mostly ℝ/ℂ-typed (upper half space, measurable sets, ℂ Möbius facts) and need an ordered-ring or generic-field restatement before they can move.
+
+
+
+## 2026-12-24 06:35Z claimed
+Claimed by 'Prove the smearing step for simplicial volume' (06:30Z refill).
