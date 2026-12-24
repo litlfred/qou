@@ -3600,6 +3600,7 @@ import QOU.MassTheory.HahnExtonSecondOrder
 import QOU.MassTheory.HeckeBranchingLittlewoodRichardson
 import QOU.MassTheory.HeliumBrunnianDeficitMeasured
 import QOU.MassTheory.HodgeWeilRealStructure
+import QOU.MassTheory.HoefsmitPairingPlacement
 import QOU.MassTheory.HopfLinkComplexVolume
 import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.InteractionFactorAlgebraicCore
