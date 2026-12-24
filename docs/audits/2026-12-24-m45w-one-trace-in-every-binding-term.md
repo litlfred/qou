@@ -88,3 +88,75 @@ The disjoint-block and single-bond laws are the defining property of the Ocneanu
 trace: V. F. R. Jones, *Hecke algebra representations of braid groups and link
 polynomials*, Ann. of Math. 126 (1987), 335–388,
 https://doi.org/10.2307/1971403.
+
+## Recovery addendum (2026-12-24, PR #18632)
+
+Three exact, zero-fit corpus-aligned fixes resolve the functional mismatch,
+scale mismatch, and 1D-chain `A²` pair-sum blow-up noted above, while leaving
+every interleaved block and bond trace unchanged:
+
+1. **Canonical tower functional (`ident:mass-endomorphism-tower`).** Both
+   `binding_block_multiplicative.py` and `binding_via_interface_knot.py` now
+   evaluate the same canonical functional `F(x) = -Li_2^q(-|x|)` at 85 dps.
+2. **Corpus N21 energy unit.** Both scripts replace the comparison-only
+   `Q_β` multiplier (`0.782334 MeV`) with the corpus N21 unit
+   `U_N21 = m_e / f`, `f = q_0²(q_0² - 1)/(q_0⁴ + 1)`, giving
+   `U_N21 = 4.500412 MeV` from CAL-1 `m_e` and `q_0`.
+3. **3D FCC contact graph + adjacent-only T3 minus N47 Coulomb.** The 1D chain
+   with all-pairs `T3` (which grew as `O(A²)`) is replaced by the exact 3D FCC
+   nearest-neighbor contact graph `E_FCC(Z, N)` (tetrahedral-centered ball,
+   4-chromatic proton assignment) with adjacent nucleon-block/bond pairs per
+   contact edge,
+   `B_MeV = U_N21 · (T2_FCC + T3_FCC,adj) - E_C^{N47}(Z, A)`,
+   where `E_C^{N47}(Z, A)` uses the N47 FCC diffuse-surface form with derived
+   `α_EM` (`coulomb_energy.alpha_em_hbar_c_mev_fm`) and CAL-3 `λ̄_π = ℏc/m_π`.
+
+### Exact 16-nuclide recovery table (MeV, zero fitting)
+
+`binding_block_multiplicative.py` (`B_MeV_with_T3`, 85-dps compute). Across all
+16 nuclides (`D`–`56Fe`), median relative error drops from `48.96%` (old
+per-generator) / `53.44%` (1D chain `#18632`) to **`19.91%`**, and mean relative
+error drops from `112.92%` / `50.94%` to **`20.33%`** (eliminating the `A²`
+blow-up completely; medium `6 ≤ A ≤ 14` ratio spread `max/min = 1.126`).
+
+| Nuclide | `E_FCC` | Old per-gen | 1D chain (`#18632`) | Recovered (`FCC + N21 - N47`) | Measured (AME) | Rel. err |
+|---|---:|---:|---:|---:|---:|---:|
+| D | 1 | 3.047 | 1.093 | 2.422 | 2.225 | +8.86% |
+| T | 3 | 7.561 | 2.779 | 7.715 | 8.482 | -9.04% |
+| 3He | 3 | 7.552 | 2.485 | 5.981 | 7.718 | -22.51% |
+| 4He | 6 | 14.046 | 4.758 | 13.748 | 28.296 | -51.41% |
+| 6Li | 11 | 32.895 | 10.791 | 24.530 | 31.994 | -23.33% |
+| 7Li | 14 | 45.304 | 14.926 | 32.773 | 39.245 | -16.49% |
+| 9Be | 21 | 75.825 | 24.566 | 47.993 | 58.165 | -17.49% |
+| 10B | 25 | 93.883 | 29.992 | 54.427 | 64.751 | -15.94% |
+| 12C | 32 | 135.990 | 43.136 | 68.777 | 92.162 | -25.37% |
+| 14N | 39 | 185.834 | 58.637 | 82.763 | 104.660 | -20.92% |
+| 16O | 48 | 243.415 | 76.494 | 101.224 | 127.619 | -20.68% |
+| 20Ne | 62 | 381.788 | 119.280 | 127.531 | 160.645 | -20.61% |
+| 24Mg | 78 | 551.106 | 171.493 | 157.436 | 198.257 | -20.59% |
+| 28Si | 96 | 751.371 | 233.132 | 191.037 | 236.537 | -19.24% |
+| 40Ca | 147 | 1537.842 | 474.610 | 278.258 | 342.052 | -18.65% |
+| 56Fe | 222 | 3022.320 | 933.088 | 422.987 | 492.254 | -14.07% |
+
+`binding_via_interface_knot.py` is unified bit-for-bit with
+`binding_block_multiplicative.py` (verified to `1e-50` by witness assertions):
+`D = 2.422 MeV`, `T = 7.715 MeV`, `3He = 5.981 MeV` (`max/min = 1.405`).
+
+### Three isolated remaining theoretical gaps (un-fitted)
+
+1. **`4He` 3-/4-body `K_4` cell excess (`13.748` vs `28.296 MeV`, `-51.41%`).**
+   Pairwise contact bonds alone supply `6` edges on the `K_4` tetrahedron and
+   underbind `4He` by roughly a factor of two, consistent with the
+   `tower_cell_cumulants` finding that the pairwise tower does not supply
+   three- and four-nucleon cell terms.
+2. **Inverted `b_nn > b_pn > b_pp` bond ordering in the interleaved word.**
+   The convention-D bond traces satisfy `V_nn = 0.4036 < V_pn = 0.5082 < V_pp = 0.6127`,
+   giving larger strong curvature per `n-n` edge than per `p-n` or `p-p` edge
+   (which pushes `3He` lower relative to `T` beyond the N47 Coulomb shift).
+3. **`N44` edge-share relation to `1/[2]_q`.** Because `-Li_2^q(-|V|)` is
+   already suppressed by roughly `1/[2]_q` relative to `+Li_2^q(+|V|)`,
+   multiplying raw FCC edges by `N44` shares `s_k = z q^{-k_cell/2}`
+   double-damps heavy nuclei (`56Fe = 171.98 MeV`, median `58.12%`). Deriving
+   the exact relation between the canonical alternating sign and `N44`
+   edge-share damping remains open.
+
