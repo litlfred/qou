@@ -6,6 +6,54 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-c5oh9t/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-c5oh9t/_build-record.json"
+      },
+      "slug": "claude-project-thread-c5oh9t",
+      "branch": "claude/project-thread-c5oh9t",
+      "commit": "ac412bd79a795f3195b976780b339d182296c0ea",
+      "builtAt": "2026-12-24T09:00:20Z",
+      "pr": 18822,
+      "title": "State the generic loop value as a named hypothesis and prove when the crossing is quadratic"
+    },
+    {
+      "@id": "./claude-one-loop-torsion-proposition/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-one-loop-torsion-proposition/_build-record.json"
+      },
+      "slug": "claude-one-loop-torsion-proposition",
+      "branch": "claude/one-loop-torsion-proposition",
+      "commit": "e9b949604a94a509c0eca48758c9943818972b50",
+      "builtAt": "2026-12-24T08:36:38Z",
+      "pr": 18798,
+      "title": "Add the proved 1-loop theorem for 2-bridge knots to the paper"
+    },
+    {
+      "@id": "./claude-literature-page-wording-2026-12-24/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-literature-page-wording-2026-12-24/_build-record.json"
+      },
+      "slug": "claude-literature-page-wording-2026-12-24",
+      "branch": "claude/literature-page-wording-2026-12-24",
+      "commit": "085e7a3f1525154c2727d5850a6fcdb5e912b161",
+      "builtAt": "2026-12-24T08:19:59Z",
+      "pr": 18746,
+      "title": "Literature page: the Hecke roots are eigenvalues of a crossing, not circular polarisations"
+    },
+    {
       "@id": "./claude-homological-shell-evidence/",
       "@type": [
         "prov:Entity",
