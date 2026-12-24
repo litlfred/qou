@@ -2,11 +2,11 @@
 # qou-vkjx
 $schema: bean/1.0.0
 title: Riemann hypothesis for curves over finite fields from the point-count bound, and the Weil zeta instance (Lean)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-22T23:02:37Z
-updated_at: 2026-12-22T23:49:47Z
+updated_at: 2026-12-24T00:50:26Z
 parent: qou-pcit
 blocking:
     - qou-8e6n
@@ -30,3 +30,5 @@ Sorry-free on the standard axioms; see W-README.md there. curveRH_of_oneField: t
 
 ## 2026-12-22 23:5xZ
 OneFieldLowerBound is now proved from the lower-bound thread's lowerBound (G1-G11): W9 oneFieldLowerBound, curveRH (every function field over a finite field), isWeilZeta, IsBring.isWeilZeta. One hypothesis remains, PlacesDecidable (equality of places decidable), kept as a hypothesis by the local-classical rule. Axioms propext, Classical.choice, Quot.sound; no sorry. In the project folder only; port needs an owner card.
+
+2026-12-24: closed after a reread of its conditions on main 6dec31ca1a8 (thread "Clear the stabilization platform chores"); no sorry, axiom or native_decide in the files named (text scan). CurveRH/Main.lean: oneFieldLowerBound, curveRH, isWeilZeta with no bound as a hypothesis; thm:hasse-weil-bound now refers to RiemannRoch.IsBring.hasse_weil_bound.

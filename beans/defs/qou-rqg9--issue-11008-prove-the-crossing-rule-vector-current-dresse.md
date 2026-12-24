@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-15T04:20:00Z
+updated_at: 2026-12-24T00:52:22Z
 parent: qou-5vkl
 ---
 
@@ -40,3 +40,5 @@ Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). 
 The rule 'dress the magnetic current once, leave the axial current' is extra data: the two operators are proportional, so no linear dressing moves one and not the other (`QOU/StandardModel/CrossingDressing.lean`, `LinearMap.map_fixes_smul_iff`). The one-crossing shifts 4h^2 q^{-2}/[3] and 4h^2 q^2/[3], and the second commutator as the sum of the two opposite one-crossing shifts, are proved. The rule itself is not derived; the bean stays open. Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.
 
 2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.
+
+2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.

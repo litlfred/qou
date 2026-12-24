@@ -5,7 +5,7 @@ title: 'GAP: binding asymmetry term is about half the textbook size in the 3D te
 status: todo
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-23T22:18:00Z
+updated_at: 2026-12-24T00:52:22Z
 parent: qou-v2om
 ---
 
@@ -43,3 +43,5 @@ Head b3988ff79f, issue #18350, owner tap 13:55:25Z covers the merge. Follow-up (
 
 ## 2026-12-23 PR 18416 merged (3499993eea), claim released
 The hop and on-site cost result is on main: docs/audits/2026-12-23-hop-size-and-on-site-cost.md, Lean `QOU/Nuclear/OnSiteCostAndHop.lean`. This bean stays open. Open work: a derivation with more sites than nucleons (or another premise for the kinetic part), the spacing d, and the pairing strength G. Not in Lean: the operator-norm step of the 288 t^2/U bound.
+
+2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.

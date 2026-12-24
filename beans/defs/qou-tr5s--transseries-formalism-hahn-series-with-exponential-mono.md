@@ -2,13 +2,14 @@
 # qou-tr5s
 $schema: bean/1.0.0
 title: 'Transseries formalism: Hahn series with exponential monomials, for formal error tracking and the polylog/dilog asymptotics'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
+    - needs-worker
     - constructive
 created_at: 2026-11-28T20:05:00Z
-updated_at: 2026-12-22T10:41:24Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-dk7p
 ---
 
@@ -85,3 +86,5 @@ QOU/Observations/TransseriesDerivation.lean: grading derivations gradDeriv (χ :
 ## 2026-12-22 12:40Z stage 2 merged
 
 PR #17185 merged (TransseriesDerivation.lean: Écalle dotted/undotted alien derivations per Sauzin (139), bridge equation with σ in the coefficients).
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next, optional: add logarithm monomials, needed for the second-order term. If nobody needs them, close this item.

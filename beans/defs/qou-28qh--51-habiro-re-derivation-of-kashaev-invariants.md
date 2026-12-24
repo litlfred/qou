@@ -2,13 +2,14 @@
 # qou-28qh
 $schema: bean/1.0.0
 title: 5.1 Habiro re-derivation of Kashaev invariants
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
+    - needs-worker
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-12-22T10:51:50Z
+updated_at: 2026-12-24T00:50:53Z
 parent: qou-dk7p
 ---
 
@@ -85,3 +86,5 @@ Axioms: propext, Classical.choice, Quot.sound. Strangler clean; KG PASS. No PR y
 ## 2026-12-22 13:37Z P6.2b merged
 
 PR #17256 merged (MasbaumTwistCoefficient.lean).
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: list which statements of the Habiro re-derivation still have no Lean after PRs 9664, 9684, 10938 and 17256, then prove the next one or restate the item.

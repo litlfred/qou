@@ -2,11 +2,11 @@
 # qou-6fmd
 $schema: bean/1.0.0
 title: 'Vacuum ring contains a unit square root of q (conj:vacuum-ring-sqrt-q)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-12T13:51:15Z
-updated_at: 2026-12-23T16:38:15Z
+updated_at: 2026-12-24T00:52:22Z
 parent: b9cj
 ---
 
@@ -35,3 +35,5 @@ Issue #18447, branch claude/half-twist-root (on top of claude/algebraic-podles, 
 
 ## 2026-12-23T16:38:15Z — ready, waits for the owner's card
 Branch claude/half-twist-root @ 61c3495e1b: thm:vacuum-ring-sqrt-q and thm:fundamental-object-simple, read independently, all merge checks pass. The braiding r c_q is a hypothesis, not a consequence of the axioms: the existence witness (V a sum of two weight lines, loop value -2) lacks it.
+
+2026-12-24: closed. The conjecture is now thm:vacuum-ring-sqrt-q on main with Lean vacuum_ring_square_root (MathlibExt/QuantumSL2/HalfTwist.lean), under the stated hypothesis that the braiding is r c_q in a basis.

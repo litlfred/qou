@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-22T11:22:37Z
+updated_at: 2026-12-24T00:52:22Z
 parent: qou-5vkl
 ---
 
@@ -53,3 +53,5 @@ Claimed on the relay of litlfred's "Keep pushing. Keep chipping away" (12:34Z). 
 The 12 is still a fitted input, and this is now a theorem about the attempts: a mass rule that is natural in the volume readout and vanishes at the zero readout forces the 12 term to be 0 (`QOU/MassTheory/ProtonConstantNoGo.lean`: `offset_eq_zero_of_rule`, `twelve_eq_zero_of_rule`). Every constant is equally consistent with the other premises (`existsUnique_offset`). A derivation therefore needs a premise that does not vanish with the volume. Not derived; the bean stays open. Branch claude/project-thread-e5cdx0-twelve, head ea294f81c5; owner card posted for the PR.
 
 2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.
+
+2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.

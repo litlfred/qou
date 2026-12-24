@@ -2,11 +2,11 @@
 # qou-hd2t
 $schema: bean/1.0.0
 title: Formalise the combinatorial Hodge Laplacian traces (Tr Delta_0 = 2E, Tr Delta_2 = 3F, 3F + 4N_alpha) for rem:equatorial-polar-simplicial-hodge-trace-reading
-status: in-progress
+status: completed
 type: task
 priority: low
 created_at: 2026-12-18T15:34:47Z
-updated_at: 2026-12-22T15:30:00Z
+updated_at: 2026-12-24T00:50:26Z
 parent: qou-rtxm
 ---
 
@@ -20,3 +20,5 @@ parent: qou-rtxm
 2026-12-22 (thread "Prove cited descent and Bring results in Lean", session_01Qmmkt5SFscHwDpFEuB2awc): claimed (round-5 lane R5-N2, second half).
 
 2026-12-22 (same thread): Lean redone for the actual operators on branch claude/project-thread-o8iu95 (c5ee325e2a): `QOU/FluidDynamics/SimplicialHodgeLaplacian.lean` defines the signed coboundary of a finite simplicial complex over any commutative ring, proves dd = 0, adjointness, the diagonal entries and Tr Delta_0 = 2 f_1, Tr Delta_{k+1} = (k+2) f_{k+1} + (k+3) f_{k+2} (so 3F + 4N and the hollow 3F). It supersedes claude/qou-hd2t-hodge-traces (b9952371ae), whose definitions were the counts themselves. Remark cites it. Waits for the owner card.
+
+2026-12-24: closed after a reread of its conditions on main 6dec31ca1a8 (thread "Clear the stabilization platform chores"); no sorry, axiom or native_decide in the files named (text scan). MathlibExt/SimplicialHodgeLaplacian.lean: trace_laplacian_zero, trace_laplacian_succ, trace_laplacian_two and trace_laplacian_two_hollow. Whether the remark cites them was not checked.

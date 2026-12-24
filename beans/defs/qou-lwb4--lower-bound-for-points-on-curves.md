@@ -2,12 +2,12 @@
 # qou-lwb4
 $schema: bean/1.0.0
 title: Prove in Lean the lower bound for rational points on curves over finite fields (Weil plan, package 4)
-status: in-progress
+status: completed
 type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T22:42:00Z
-updated_at: 2026-12-23T00:00:33Z
+updated_at: 2026-12-24T00:50:26Z
 parent: qou-8e6n
 ---
 
@@ -26,3 +26,5 @@ Files go to the project folder as G*.lean; R*, Z* and C* are not edited. The twi
 ## 2026-12-23 — proved (session_01Qmmkt9Hvw5479z7icGKYB6)
 
 G1–G11 compile in the project folder (weil-riemann-roch/G-README.md). RiemannRoch.lowerBound: N(F) ≥ q + 1 − ([F:k(x)] − 1)((2g_E+1)q₀ − 1) for F between k(x) and a Galois E with k closed in E, a rational place, #k = q₀², (g_E+1)² < q₀. Sorry-free on the standard axioms, no classical. Extra hypotheses vs W7's OneFieldLowerBound: DecidableEq on the places of E's two charts (from bombieri_twisted). Ported as QOU.MathlibExt.WeilLowerBound.* on branch claude/project-thread-xmx2lj (commit afb2efaad0, on top of claude/project-thread-q0e601); base-ring, pre-transcription and KG checks pass. No PR: waits for the owner's card.
+
+2026-12-24: closed after a reread of its conditions on main 6dec31ca1a8 (thread "Clear the stabilization platform chores"); no sorry, axiom or native_decide in the files named (text scan). QOU/MathlibExt/WeilLowerBound: lowerBound (Main.lean) and lowerBound_nd without decidable places (NoDec.lean); CurveRH/Main.lean uses it.

@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T20:16:54Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-pcit
 ---
 
@@ -153,3 +153,5 @@ Side task: PR #17812 (quasi-zeros) is held. An independent review found that UGB
 - Follow-up: the files that still bind a number field (reduction theory, de Rham) are restated in later pull requests, which remove their base-ring entries.
 
 **2026-12-23, 15:28Z.** All parts are on main (18085, 18088, 18099, 18131, 18164, 18173, 18237, 18239, 18246, 18295). The final theorem is in PR 18398 (QOU/MathlibExt/BorelRankTheorem.lean): 1,319 files compile, standard axioms only, ratchets, KG check and preflight clean; handed to the merge steward. Open: a decision card on adding the theorem with an explanatory proof to the paper (prop:borel-partial-resolution still cites borel1974). Session: https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. BorelRankTheorem.lean is on main (PR 18398). Next: the paper text is PR 18444, open; close when it merges.

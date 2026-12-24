@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-07T18:26:48Z
-updated_at: 2026-12-19T16:45:00Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-v2om
 ---
 
@@ -57,3 +57,5 @@ The colour-diagonal bond count is only part of the T = 0 pair-exchange sum Q0 = 
 Lean IsospinExchangePairCount.lean plus a preregistered isobar-cusp test. H1 holds: in 30 odd-A chains straddling N = Z, median cusp/curvature is 1.10, and 22/30 chains are nearest T(T+1). So the missing |T_z| piece has the isospin-exchange shape that the colour-diagonal bond count cannot produce. Still open: derive the strength g_A of the T = 0 pair term.
 
 ## 2026-12-22 PR #17486 (issue #17484): exists_highestWeight, ring-first.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. HELD for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so nothing is opened or merged without a card. The strength of the isospin term is not derived.

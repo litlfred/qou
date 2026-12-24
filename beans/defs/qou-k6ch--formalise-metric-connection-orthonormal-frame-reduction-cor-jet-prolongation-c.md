@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T20:56:29Z
-updated_at: 2026-12-22T22:15:00Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-rtxm
 ---
 
@@ -31,3 +31,5 @@ The locator is verified and recorded as provedIn on the block, and a Lean theore
 2026-12-22: draft PR #17438 (issue #17437) opened after the owner card "Open PR, correct the metric". Merging needs its own card.
 
 2026-12-22: Lean part merged in PR #17438 at 21:45Z (d2e1eaf5480d): `metricConnectionEquiv`, `jet_prolongation_frameConnection`, `jetSplitting`. Still open: the locator in Kobayashi-Nomizu, not verified because the book is not available.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: only the Kobayashi-Nomizu locator, which needs the book.

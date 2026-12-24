@@ -2,11 +2,11 @@
 # qou-kt3x
 $schema: bean/1.0.0
 title: 'Zeta function of a curve over a finite field: rationality, functional equation, point counts (Lean)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-22T22:31:07Z
-updated_at: 2026-12-22T22:54:56Z
+updated_at: 2026-12-24T00:50:26Z
 parent: qou-pcit
 blocking:
     - qou-8e6n
@@ -28,3 +28,5 @@ Z0–Z10 in weil-riemann-roch/ (statements: Z-README.md), sorry-free, axioms pro
 
 ## 2026-12-22 — handed over
 The classical tactic is removed from Z0–Z10 (DecidableEq hypotheses where needed, owner card 2026-12-05). Handed to the thread "Prove Weil's bound for curves in Lean" for the port into qou, on one owner card with R*, B*, RH* and C*. Close this item when that PR merges.
+
+2026-12-24: closed after a reread of its conditions on main 6dec31ca1a8 (thread "Clear the stabilization platform chores"); no sorry, axiom or native_decide in the files named (text scan). QOU/MathlibExt/CurveZeta (13 files) is on main and is used by CurveRH/Main.lean; port done as its last note asked.

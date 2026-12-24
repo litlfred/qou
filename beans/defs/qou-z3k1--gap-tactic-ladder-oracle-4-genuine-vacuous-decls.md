@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-08T00:05:00Z
-updated_at: 2026-12-22T22:20:48Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-6qbv
 ---
 
@@ -325,3 +325,5 @@ The 2026-12-19 patch was lost, so both were rewritten; both files compile. Patch
 2026-12-22: the strangelet and Borel fixes are in PR #17495 (issue #17494); waits on the owner's merge card. Items 1 and 2-bis stay open.
 
 2026-12-22: PR #17495 is on main, so items 4 and 5 are done. Items 1 and 2-bis stay open.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: items 1 and 2-bis.

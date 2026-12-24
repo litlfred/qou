@@ -2,11 +2,12 @@
 # qou-s1ty
 $schema: bean/1.0.0
 title: Bring's curve as a genus-4 function field over F_q in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
+tags:
 created_at: 2026-12-22T23:26:27Z
-updated_at: 2026-12-22T23:49:48Z
+updated_at: 2026-12-24T00:52:22Z
 parent: qou-pcit
 blocking:
     - qou-8e6n
@@ -25,3 +26,7 @@ Proved, no sorry, standard axioms: for every field k with 10 nonzero there is a 
 
 ## 2026-12-22 23:5xZ
 K12-K14: genus over subconstants; K(s) has genus 0; characteristic 5 gives k(s), characteristic 2 gives k(omega)(s); IsBring.genus_eq_four_iff: genus 4 iff 10 nonzero. IsWeilZeta for Bring's curve now needs only PlacesDecidable (W9).
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. BringGenus and CurveRH/BringZeta are on main and OneFieldLowerBound is a theorem (CurveRH/Main.lean). Next: check that the genus-4 statement itself (K1-K14 in weil-riemann-roch) was ported; if so, close this item.
+
+2026-12-24: checked: QOU/MathlibExt/BringGenus/Genus.lean proves IsBring.genus_eq (genus 4, constants k) on main, so all three conditions are met. Closed.

@@ -2,14 +2,15 @@
 # qou-6ldx
 $schema: bean/1.0.0
 title: 'Settle conj:three-strand-port-cap: Three-strand port cap of the production binding'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
+    - needs-worker
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-22T12:20:00Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-dtrs
 ---
 
@@ -49,3 +50,5 @@ Also tracks GitHub issue https://github.com/litlfred/qou/issues/12963 (#12963: C
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/17112 (#17112: Port cap edge rule: prove min(c_u, c_v) is attained), linked 2026-12-22 when the owner chose "File all of them".
 
 2026-12-22 DONE (claim 11:40Z): VacuumRingFreshStrand.lean on branch claude/port-cap-trace-forest-7rv0kw. fresh_bond: d·τ(x·g e u) = τ(x); forest_trace: d^k τ(x P_k) = τ(x) for every k; star_trace, fourth_bond: no saturation at the 4th bond. Proves for all k what the star probe found for k <= 4. Saturation of the vacuum-ring trace can only come from strand cycles. Sorry-free, strangler diff clean. PR waits for the owner's card.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: conj:three-strand-port-cap is still a conjecture; what is missing is why the budget is b = 3 (class SaturatedBudgetPlacement). Proving or retiring it changes the binding input, so it needs an owner card.

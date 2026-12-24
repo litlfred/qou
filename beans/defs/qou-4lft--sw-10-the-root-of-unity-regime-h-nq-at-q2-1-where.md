@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T13:43:42Z
-updated_at: 2026-12-22T22:20:48Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-59vq
 ---
 
@@ -140,3 +140,5 @@ The steps named above (3.14, spanning, cellular datum, Gram form, sandwich rule)
 2026-12-22: MurphyCellularSimple is in PR #17495 (issue #17494), now over a commutative ring whose nonzero Gram entries are units. Waits on the owner's merge card. Which partitions have a nonzero Gram form stays open.
 
 2026-12-22: PR #17495 is on main, so the classification of simple modules at any invertible q is done. Still open: which partitions have a nonzero Gram form (Dipper-James, e-restricted).
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: which partitions have a nonzero Gram form (Dipper-James, e-restricted).

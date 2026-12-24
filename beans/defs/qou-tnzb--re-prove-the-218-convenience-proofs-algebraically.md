@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T18:44:00Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-tnz0
 ---
 
@@ -33,3 +33,5 @@ Owner tapped "Open it, merge when checks pass". `QPochZEndpoint.lean` repointed 
 
 ## 2026-12-22 PR #17592 merged (4923c3d3ca)
 Seven statements re-proved algebraically are on main. The remaining convenience rows of the triage stay open.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: the remaining convenience proofs in the triage.

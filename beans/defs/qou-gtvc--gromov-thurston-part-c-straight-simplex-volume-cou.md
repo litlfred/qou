@@ -1,13 +1,13 @@
 ---
 $schema: bean/1.0.0
 title: 'Gromov–Thurston part (c): straight-simplex volume counting, Σ aσ vol(str σ) = Vol(M) and Vol(M) ≤ v‖M‖'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - lean
 created_at: 2026-12-23T09:15:00Z
-updated_at: 2026-12-23T09:15:00Z
+updated_at: 2026-12-24T00:50:26Z
 parent: qou-volg
 ---
 Part (c) of the Gromov–Thurston split, which removes the `CoverMultiplicativeVolume` hypothesis from qou-volg.
@@ -35,3 +35,5 @@ Stacks on these PRs:
 - #18170, the fundamental class.
 
 Part (d), smearing (‖M‖ ≤ Vol/v₃), is a separate sibling thread.
+
+2026-12-24: closed after a reread of its conditions on main 6dec31ca1a8 (thread "Clear the stabilization platform chores"); no sorry, axiom or native_decide in the files named (text scan). prop:straight-volume-fundamental-cycle is on main with its proof and refers to MathlibExt.StraightDegree.Geom.Quot.exists_fundamental_volume.

@@ -2,11 +2,13 @@
 # qou-p3lm
 $schema: bean/1.0.0
 title: 'Drain a–h mass-theory: 5 cited results lacking provedIn, proof or Lean'
-status: in-progress
+status: todo
 type: task
 priority: normal
+tags:
+    - needs-worker
 created_at: 2026-12-07T23:30:26Z
-updated_at: 2026-12-22T11:20:19Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-lpep
 ---
 
@@ -27,3 +29,5 @@ Done when: each block above leaves the baseline (result-completeness-ratchet --u
 - frakD-energy-decomposition: has Lean (FrakD.even_add_odd); needs only a narrative proof (even/odd split).
 - closed-braid-connected-sum (birman1974), connected-sum-multiplicativity (lickorish1997, jones1987): classical; need verified locators before provedIn, else Lean on braid-closure types (beans yhwl, 7vxl).
 - Waiting on the owner's card (thread 'Drain mass-theory proofs, blocks a–h') before any content PR. Restored Lean cache lacks the newer QOU/Transcendental modules; a cone build is needed for any Lean edit there.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: the cited results listed above still need a checked locator, a narrative proof or Lean. Paper text needs a card.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T04:14:19Z
-updated_at: 2026-12-22T22:28:58Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-59vq
 ---
 
@@ -142,3 +142,5 @@ Now at lane2-next 963eed5939. HeckeMurnaghanNakayama.lean (murnaghan_nakayama), 
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). `murnaghan_nakayama` (HeckeMurnaghanNakayama.lean) and `table_bijective` (HeckeCharacterTable.lean) are on main. Kept open for the cyclotomic case H_{m,n}(q,u) only.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: the cyclotomic case only.

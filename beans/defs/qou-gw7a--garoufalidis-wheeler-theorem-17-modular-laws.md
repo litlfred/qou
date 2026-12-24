@@ -10,7 +10,7 @@ tags:
     - cited-results
 
 created_at: 2026-12-22T20:12:00Z
-updated_at: 2026-12-22T20:26:04Z
+updated_at: 2026-12-24T00:50:54Z
 parent: qou-dk7p
 ---
 
@@ -38,3 +38,5 @@ Branch `claude/gw-theorem14-monodromy-modular`, head 8222aa1798 (contains `claud
 - 2026-12-22T23:15Z PR #17615 merged; PR #17686 brought up to date (62c8dbce07), 14 ratchets clean, handed to the steward.
 
 - 2026-12-22T23:52Z PR #17686 merged. Left here: combine `connection_formula` (draft PR #17717) with `cocycles_eq_of_connection`; whoever lands second does it.
+
+2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. PRs 17686 and 17717 are both merged, so the block is gone. Next: apply cocycles_eq_of_connection to connection_formula.
