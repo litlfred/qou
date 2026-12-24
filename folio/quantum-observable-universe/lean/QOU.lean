@@ -7900,6 +7900,7 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoLogbConst
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoTerm
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
+import QOU.Transcendental.MathlibExt.FaddeevExtensionBound
 import QOU.Transcendental.MathlibExt.FaddeevIntegral
 import QOU.Transcendental.MathlibExt.GromovSeminorm
 import QOU.Transcendental.MathlibExt.GromovSeminorm.Located
