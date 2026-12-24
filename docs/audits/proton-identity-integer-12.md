@@ -80,3 +80,31 @@ Integer invariants, from SnapPy 3.3.2:
 | Borromean braid with its axis `otet12_00009` (proton) | 4 | 12 | Z⁴ | 48 |
 
 Only two values are fixed: the constant is 12 for the proton and 0 for the muon. Many simple combinations of these invariants give that pair, for example N_tet·(cusps − 1)/3. Picking one would be a fit to two numbers, which the calibration rule forbids. So the counting route needs a structural derivation of the assembly law, m_p = dim V_(2,1)·(m_μ F_Bor − |S₃| m_e): a reason why a three-strand Hecke trace carries a vacuum of |S₃| electron masses while the figure-eight term carries none. An enumeration cannot supply that reason. That derivation is the open item that remains.
+
+## 8. Toward a structural derivation: one obstruction and one candidate premise
+
+Facts used (SnapPy 3.3.2, Rolfsen, Kassel–Turaev):
+- The figure-eight knot is the closure of the 3-braid (σ₁σ₂⁻¹)², with 1 component (`m004`).
+- The Borromean rings are the closure of the pure 3-braid (σ₁σ₂⁻¹)³, with 3 components (`L6a4`).
+- Both have braid index 3.
+- β_Bor lies in the pure braid group P₃ = ker(B₃ → S₃), as `borromean-pure-braid-uniqueness-and-neutron-orientation` records.
+
+**Obstruction 1 (strand-count readings).** A vacuum term that depends on the word only through its braid index n, or through the algebra H_n(q) it lives in, cannot separate the two words. Such terms include |S_n| = n!, dim H_n = n!, [n]_q! and n. Both braid indices are 3, so any such term gives the muon's minimal braid the same value as the proton's. The lepton relation has no constant, and it misses by only 211 ppb (§3). So strand-count readings are ruled out, whatever the q-dependence.
+
+**Obstruction 2 (q-deformed readings).** By §6, the constant is q-independent to 37 ppm. The vacuum therefore cannot be a trace evaluated in H_3(q) at generic q. It has to depend on β only through a q = 1 shadow, that is, through the image of β in S₃.
+
+**Candidate premise (the regular character of the permutation).** The q = 1 shadow of β is its permutation π_β ∈ S₃. Take the character of the regular representation of S_n at that permutation:
+
+    κ(β) = χ_reg(π_β) = n! if π_β = 1 (the closure has n components), and 0 otherwise.
+
+- It is an exact, q-independent integer.
+- For β_Bor, which is pure, κ = |S₃| = 6, and dim V_(2,1) · κ = 12.
+- For the figure-eight, every braid presentation on n ≥ 2 strands has a one-component closure. So π_β is an n-cycle, never 1, and κ = 0 in every presentation. The muon gets no constant, as the lepton relation requires.
+- On these two words it is the |S₃| reading of the assembly law, together with a rule for which words get it, and that rule now comes from the algebra rather than from "has a braid axis".
+
+**What is still missing, stated exactly.**
+1. *A derivation that the electron vacuum of a closed braid is m_e · χ_reg(π_β).* That is, the vacuum is the regular trace of the classical (q = 1) image of the braid, while the volume term carries the q-dressed Markov trace. Nothing in the present premises produces a regular-representation trace in the mass functional. This is the open premise.
+2. *Markov invariance.* κ is not invariant under Markov stabilisation. Stabilising the Borromean braid to four strands makes π_β a non-identity permutation and gives κ = 0. So κ must be evaluated at the braid index, or replaced by a link invariant that agrees with it there; for example n! · [the closure has n = braid-index components]. A derivation has to say which one, and why.
+3. *No second test.* κ is fixed by the same two words that define the gap. It becomes a prediction only on a third particle word that is a closed braid: zero for any knot, and n! for a pure braid on n strands at its braid index.
+
+Until premise 1 is derived, κ is a stated hypothesis, and the 12 stays Selected. Putting κ into the paper needs an owner card.
