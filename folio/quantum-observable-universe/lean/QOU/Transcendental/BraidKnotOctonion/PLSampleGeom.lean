@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.Core.PLSampleTimes
 import QOU.Core.PLSampleGeneric
+import QOU.Core.PLSampleInjective
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip.IsSimpleExistsParamSep
 import BraidKnotOctonion.PLInscribed
@@ -30,7 +31,7 @@ angle bound at every vertex.
 * `IsSample.piece` — each sampled edge lies on one edge of `Q`.
 * `IsSample.edge_param` — points of a sampled edge are `Q.param` of the matching times.
 * `IsSample.edge_len` — `‖edge‖ ≤ (n + 1) · Lm · gap`.
-* `IsSample.injective` — the sampled vertices are distinct.
+* `IsSampleN.injective`: the sampled vertices are distinct (algebra, in `QOU.Core.PLSampleInjective`).
 * `IsSample.sep` — non-adjacent sampled edges are `c γ` apart.
 * `IsSample.angle` — a uniform angle bound `c / ((n + 1) Lm)` at every sampled vertex.
 
@@ -81,32 +82,6 @@ lemma edge_len (hm : 2 ≤ m) {Lm : ℝ} (hL : ∀ i, ‖Q.v (Q.next i) - Q.v i�
         mul_le_mul_of_nonneg_left (hL i) (sub_nonneg.mpr hab)
     _ = (Q.n + 1) * Lm * ((b - a) * invN Q.n) := by
         linear_combination (-(b - a) * Lm) * mul_invN (𝕜 := ℝ) Q.n
-
-/-- **The sampled vertices are distinct.** -/
-lemma injective (hQ : Q.IsSimple) (hm : 2 ≤ m) : Function.Injective (Q.sampled hm σ).v := by
-  obtain ⟨c, hc0, hc⟩ := hQ.exists_param_lower
-  intro k l hkl
-  have h : Q.param (σ k) = Q.param (σ l) := hkl
-  have hk := hS.mem k
-  have hl := hS.mem l
-  have h1 := hc (σ k) (σ l) hk.1 hk.2.le hl.1 hl.2.le
-  rw [h, sub_self, norm_zero] at h1
-  have hlt : |σ k - σ l| < 1 := by rw [abs_lt]; constructor <;> linarith
-  have hmin : min |σ k - σ l| (1 - |σ k - σ l|) ≤ 0 := by
-    by_contra hne
-    push_neg at hne
-    have := mul_pos hc0 hne
-    linarith
-  have h0 : |σ k - σ l| ≤ 0 := by
-    rcases min_le_iff.mp hmin with h | h
-    · exact h
-    · linarith
-  exact hS.mono.injective (sub_eq_zero.mp (abs_nonpos_iff.mp h0))
-
-lemma mem_edge_time (hm : 2 ≤ m) {k : Fin (m + 1)} {a : E} (ha : a ∈ (Q.sampled hm σ).edge k) :
-    ∃ x, σ k ≤ x ∧ x ≤ snext σ k ∧ a = Q.param x :=
-  QOU.Core.PLParamGeneric.mem_edge_time Q hS hm ha
-
 
 end IsSample
 end Polygon
