@@ -39,6 +39,14 @@ braid part is that it adds up when braids that keep the labels are stacked.
 - the neutrality of `udd`, or in its place the neutral lepton of `prop:neutral-lepton-fixes-charges`;
 - the unit `e`, and its sign (convention N37).
 
+The neutrality of `udd` is not consistent with every choice of volume forms. With the two
+separate volume forms `Λ²V ≅ 𝟙` and `Λ³W ≅ 𝟙` of the present definitions, the proton has charge
+`t` and the neutron `−t` (`QOU/EightfoldWay/ChargeVersusVolumeForms.lean`, draft #18831). So under
+those forms the hypothesis holds only when `e = 0`, up to `3`-torsion. With one joint form
+`Λ²V ⊗ (Λ³W)* ≅ 𝟙` a neutral neutron is allowed but not forced: the proton is `h + 3y` and the
+neutron `−h + 3y` (`JointVolumeForm.lean`, same draft). Which forms the definitions use is the
+author's choice; this result needs one that allows a neutral `udd`.
+
 A reading that is not additive under stacking is not covered. The Milnor triple linking number of
 the closure is not excluded: on pure braids it is not a homomorphism.
 
