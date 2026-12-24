@@ -4176,10 +4176,13 @@ import QOU.QuantumGroup.CayleyBranchCuts
 import QOU.QuantumGroup.FormalProjectiveCayleyTower
 import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.GreitherPareigisDegreeThree
+import QOU.QuantumGroup.PodlesFields
+import QOU.QuantumGroup.PodlesForms
 import QOU.QuantumGroup.PodlesSpinorDirac
 import QOU.QuantumGroup.PodlesSpinorModule
 import QOU.QuantumGroup.PodlesSpinorQReeb
 import QOU.QuantumGroup.PodlesStrongGrading
+import QOU.QuantumGroup.PodlesWeitzenbock
 import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
