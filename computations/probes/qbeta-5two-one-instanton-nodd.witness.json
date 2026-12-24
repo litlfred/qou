@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T16:25:50.859729+00:00",
-  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
+  "computedAt": "2026-12-24T16:33:18.244601+00:00",
+  "commitSha": "da045aaee81a81e157df77604239fcbdb1a2e725",
   "assertions": [
     {
       "name": "one_instanton_nodd_has_zero_crossing",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 21,
   "computation": "qbeta-5two-one-instanton-nodd",
   "scriptFile": "qbeta_5two_one_instanton_nodd_probe.py",
-  "scriptHash": "9bade1109224",
-  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
+  "scriptHash": "676cf36485a0",
+  "scriptCommitSha": "da045aaee81a81e157df77604239fcbdb1a2e725",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -67,7 +67,7 @@
     "A_prime_qstar": "2.3716",
     "slope_gap_orders": "4.278"
   },
-  "q0Anchor": "muon",
-  "q0AnchorReason": "evaluates 5_2 one-instanton n-odd zero location relative to muon anchor Q0=1.10997858...",
-  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates 5_2 one-instanton n-odd zero location relative to canonical proton anchor Q0=1.10997858275138...",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
