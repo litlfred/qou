@@ -223,6 +223,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/ntable-tier2-n12-boson-swap-audit.witness.json", "§3.1a, §3.3a, §4 (T(2,8) bar-grading separation into B in A_- and H in A_+ blocking spin-1 Z <-> spin-0 H swap, strict two-row Plancherel & Ocneanu monotonicity across 2n in {2,4,6,8}, & 3! = 6 carrier permutation Z <-> H falsification certificate)"),
     ("computations/standard_model/ntable-n46-torus-weight-sl3-modular.witness.json", "§3.1a, §4 (intrinsic KMS/Reeb modular clock U_* = E^-T E Cayley-Hamilton symmetrized span & [Temperley-Lieb Process x KMS Clock] CSCO completeness 2n^2 - (2 + n(n+1)) = (n-2)(n+1) <= 0 <=> n = 2, Vandermonde det q^-4(q^2-1)^3(q^2+1) > 0, all-strand sum (k+1) dim Mult_k(m) = 2^m, Reeb neutral-vector obstruction at n = 3, & SL_3(Z[q,q^-1]) companion independence witness)"),
     ("computations/standard_model/ntable-tier2-n26-borromean-orientation.witness.json", "§3.1a, §3.3a, §4 (exhaustive 1,457-word length-<=6 B_3 pure-braid zero-linking uniqueness of the four single-conjugacy-class chiral Borromean cubes V_gamma^3, reduced Burau trace defect -(t - 1)^4(t^2 + t + 1)t^-3, & P(q) = -q^6 t(q, q^-1) Galois weight-sector neutron-proton sign bridge across 1 < q <= 6/5, conditional)"),
+    ("computations/standard_model/np-two-sector-pathway-a.witness.json", "§3.1a, §3.4a, §4, §5.1 (two-sector Pathway A1 Delta m_np = 1.293368 MeV +35.37 eV / 487.5x collapse over R2, m_n +0.038 ppm, Q_beta +45.22 ppm, structurally eliminating A2/A3/B1/B2, 85-dps flint.arb certified, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1225,6 +1226,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     tfk2 = loaded["computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json"]["data"]
     mtbd = loaded["computations/probes/muon-type-b-discharge-verify.witness.json"]["data"]
     cott = loaded["computations/eightfold_way/cottingham-inelastic-polarizability.witness.json"]["data"]
+    npa = loaded["computations/standard_model/np-two-sector-pathway-a.witness.json"]["data"]
     dtct = loaded["computations/nuclear/deuteron-triton-coupled-tensor.witness.json"]["data"]
     fm3n = loaded["computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json"]["data"]
     ubst = loaded["computations/nuclear/unified-bstarstar-joint.witness.json"]["data"]
@@ -2316,18 +2318,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dm31_exp = mp.sqrt(_m(spwl["comparison_boundary_inputs"]["nufit60_dm31_sq_no_ev2"]))
     dm31_unc = _m(spwl["comparison_boundary_inputs"]["nufit60_dm31_sq_no_unc_ev2"]) / (mpf(2) * dm31_exp)
     dm31_pull = (dm31_sqrt - dm31_exp) / dm31_unc
+    npa_obs = npa["pathway_A1_certified_observables"]
+    npa_dm = _m(npa_obs["dm_np_pred_MeV"])
+    npa_dm_rel = _m(npa_obs["dm_np_rel_pct"]) / HUNDRED
+    npa_dm_pull = (npa_dm - bq_dm_exp) / bq_dm_sexp
+    npa_ev = _m(npa_obs["dm_np_err_eV"])
+    npa_mn = _m(npa_obs["m_n_pred_MeV"])
+    npa_mn_ppm = _m(npa_obs["m_n_rel_ppm"])
+    npa_fac = _m(npa_obs["accuracy_improvement_factor_vs_R2"])
     elem_rows.extend([
         (
-            f"| Inelastic Cottingham + Breit–Darwin split $\\Delta m_{{np}}$ | `{_fmt_mev_11sig(ct_dm)} MeV` | "
+            f"| Two-sector Pathway A1 split $\\Delta m_{{np}}$ (Type-B + Walker–Loud $\\mathrm{{SU}}(6)$ + Reeb Foldy–Darwin) | `{_fmt_mev_11sig(npa_dm)} MeV` | "
             f"`{_fmt_mev_11sig(bq_dm_exp)} ± {_fmt_sci(bq_dm_sexp, 2)} MeV` | "
-            f"`{_fmt_sci(_m(ct_a1['dm_np_sigma_pred_MeV']), 3)} MeV` | `{_fmt_rel_human(ct_dm_rel)}` | `{_fmt_ppq(ct_dm_rel)}` | "
-            f"`{_fmt_fixed(ct_dm_pull, 1, signed=True)}σ` | No | "
-            f"**[Selected]({gl_rel})** (the pathway shown is the closest of the five computed); stated as conditional on [`conj:cottingham-np-split`](folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.md), "
-            f"[`ident:type-b-higgs-pole-split`](folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md): "
-            f"unit-exact Walker–Loud once-subtracted $\\mathrm{{SU}}(6)$ Cottingham + Reeb Foldy–Darwin recoil closes $\\Delta m_{{np}}$ to "
-            f"**`{_fmt_fixed(ct_ev, 1, signed=True)} eV`** ($m_n = {_fmt_mev_11sig(_m(ct_a1['m_n_pred_MeV']))}\\;\\mathrm{{MeV}}$, "
-            f"`{_fmt_fixed(_m(ct_a1['m_n_rel_ppm']), 3, signed=True)} ppm`; Borromean $4\\bar\\lambda_p$ pathway `{_fmt_fixed(_m(ct_b1['dm_np_pred_MeV']), 6)} MeV`, "
-            f"`{_fmt_fixed(_m(ct_b1['dm_np_err_keV']), 2, signed=True)} keV`, zero free parameters); agreement {_ag(None, ct_dm_pull)} |"
+            f"`{_fmt_sci(_m(ct_a1['dm_np_sigma_pred_MeV']), 3)} MeV` | `{_fmt_rel_human(npa_dm_rel)}` | `{_fmt_ppq(npa_dm_rel)}` | "
+            f"`{_fmt_fixed(npa_dm_pull, 1, signed=True)}σ` | No | "
+            f"**[Conditional]({gl_rel})** on [`conj:cottingham-np-split`](folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.md) and "
+            f"[`ident:type-b-higgs-pole-split`](folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md) "
+            f"(`QOU.StandardModel.NPTwoSectorPathwayA`, `np-two-sector-pathway-a.witness.json`, `flint.arb` certified, `0` free parameters): "
+            f"structurally eliminates `A2` ($3q_0^2 = 3.696 < 4$ violates Sachs lock $\\Lambda_D^2 r_p^2 = 12$), `A3` (magnetic $G_M^2$ double-counting), and Borromean `B1`/`B2` ($< 4m_e$, wrong sign under Cottingham EM), "
+            f"cutting the scored R2 residual **`{_fmt_fixed(npa_fac, 1)}x`** (`-1.333% -> +0.00274%`, **`{_fmt_fixed(npa_ev, 2, signed=True)} eV`**, "
+            f"$m_n = {_fmt_mev_11sig(npa_mn)}\\;\\mathrm{{MeV}}$, **`{_fmt_fixed(npa_mn_ppm, 3, signed=True)} ppm`**; companion row leaving scored $\\Delta m_{{np}}$ and $m_n$ unchanged); "
+            f"agreement {_ag(None, npa_dm_pull)} |"
         ),
         (
             f"| Higgs boson mass $m_H$ ($U_q(\\mathfrak{{su}}_2)$ spin-1 Plancherel + 1L/2L Degrassi) | `{_fmt_fixed(mh_mid, 4)} GeV` | "
@@ -3525,18 +3536,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     dckm_un_pull = _m(ck_un["pdg_2024_comparisons"]["delta_CKM_deg"]["z_score_sigma"])
     cb_sum = cbhq["table34a_six_benchmark_qbeta_upgrade"]["summary"]
     cb_med = _m(cb_sum["median_abs_rel_err_3D_sylvester_watson_vs_gs_pct"]) / HUNDRED
-    ct_qb = _m(ct_a1["q_beta_pred_MeV"])
-    ct_qb_rel = _m(ct_a1["q_beta_rel_pct"]) / HUNDRED
-    ct_qb_pull = (ct_qb - bq_qb_exp) / bq_qb_sexp
+    npa_qb = _m(npa_obs["q_beta_pred_MeV"])
+    npa_qb_rel = _m(npa_obs["q_beta_rel_pct"]) / HUNDRED
+    npa_qb_pull = (npa_qb - bq_qb_exp) / bq_qb_sexp
     beta_bench_rows.extend([
         (
-            f"| Inelastic Cottingham + Breit–Darwin free neutron $Q_{{\\beta^-}}(n)$ | "
-            f"$\\Delta m_{{np}}^{{\\mathrm{{A1}}}}(q_0) - m_e$ (Walker–Loud $\\mathrm{{SU}}(6)$ Cottingham + Reeb Foldy–Darwin) | "
-            f"`{_fmt_fixed(ct_qb, 6)} MeV` | `{_fmt_fixed(bq_qb_exp, 6)} ± {_fmt_sci(bq_qb_sexp, 2)} MeV` | "
-            f"**`{_fmt_rel_human(ct_qb_rel)}`** | `{_fmt_ppq(ct_qb_rel)}` | `{_fmt_fixed(ct_qb_pull, 1, signed=True)}σ` | "
-            f"**[Selected]({gl_rel})** (the pathway shown is the closest of the five computed); stated as conditional on [`conj:cottingham-np-split`](folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.md), "
-            f"[`ident:type-b-higgs-pole-split`](folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md): "
-            f"matches free-neutron $Q_{{\\beta^-}}$ to **`+35.4 eV` (`+45.22 ppm`)** (`0` free parameters); agreement {_ag(None, ct_qb_pull)} |"
+            f"| Two-sector Pathway A1 free neutron $Q_{{\\beta^-}}(n)$ | "
+            f"$\\Delta m_{{np}}^{{\\mathrm{{A1}}}}(q_0) - m_e$ (Type-B $(3,1)$ + Walker–Loud $\\mathrm{{SU}}(6)$ + Reeb $96 q_0^2$ Foldy–Darwin) | "
+            f"`{_fmt_fixed(npa_qb, 6)} MeV` | `{_fmt_fixed(bq_qb_exp, 6)} ± {_fmt_sci(bq_qb_sexp, 2)} MeV` | "
+            f"**`{_fmt_rel_human(npa_qb_rel)}`** | `{_fmt_ppq(npa_qb_rel)}` | `{_fmt_fixed(npa_qb_pull, 1, signed=True)}σ` | "
+            f"**[Conditional]({gl_rel})** on [`conj:cottingham-np-split`](folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.md) and "
+            f"[`ident:type-b-higgs-pole-split`](folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.md) "
+            f"(`QOU.StandardModel.NPTwoSectorPathwayA`, `np-two-sector-pathway-a.witness.json`, `0` free parameters): "
+            f"structurally eliminates `A2`/`A3`/`B1`/`B2` and cuts scored R2 $Q_{{\\beta^-}}$ residual **`{_fmt_fixed(npa_fac, 1)}x`** to **`{_fmt_fixed(npa_ev, 2, signed=True)} eV` (`+45.22 ppm`)**; "
+            f"agreement {_ag(None, npa_qb_pull)} |"
         ),
         (
             f"| Superallowed $0^+ \\to 0^+$ $\\mathcal{{F}}t^\\star$ ($3\\times 3$ skew-Cayley + Sirlin box) | "
