@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 2137,
+  "total_pages": 2136,
   "outputs": [
     {
       "slug": "introduction",
@@ -304,7 +304,7 @@
       "title": "Physical Observations",
       "pages": [
         1769,
-        1832
+        1831
       ],
       "path": "observations.pdf"
     },
@@ -312,8 +312,8 @@
       "slug": "appendix-knot-periodic-table",
       "title": "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas",
       "pages": [
-        1833,
-        1849
+        1832,
+        1848
       ],
       "path": "appendix-knot-periodic-table.pdf"
     },
@@ -321,8 +321,8 @@
       "slug": "appendix-mass-binding-algorithms",
       "title": "Computational, Dual-Certificate, and Transfer-Matrix Algorithms",
       "pages": [
-        1850,
-        1895
+        1849,
+        1894
       ],
       "path": "appendix-mass-binding-algorithms.pdf"
     },
@@ -330,8 +330,8 @@
       "slug": "appendix-standard-model",
       "title": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
       "pages": [
-        1896,
-        1963
+        1895,
+        1962
       ],
       "path": "appendix-standard-model.pdf"
     },
@@ -339,8 +339,8 @@
       "slug": "appendix-surreals",
       "title": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "pages": [
-        1964,
-        2042
+        1963,
+        2041
       ],
       "path": "appendix-surreals.pdf"
     },
@@ -348,8 +348,8 @@
       "slug": "appendix-formalisation-notes",
       "title": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
       "pages": [
-        2043,
-        2052
+        2042,
+        2051
       ],
       "path": "appendix-formalisation-notes.pdf"
     },
@@ -357,8 +357,8 @@
       "slug": "notation",
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
-        2053,
-        2073
+        2052,
+        2072
       ],
       "path": "notation.pdf"
     },
@@ -366,8 +366,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        2074,
-        2080
+        2073,
+        2079
       ],
       "path": "glossary.pdf"
     },
@@ -375,8 +375,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, and per-volume notation indices",
       "pages": [
-        2081,
-        2091
+        2080,
+        2090
       ],
       "path": "index-of-definitions.pdf"
     },
@@ -384,8 +384,8 @@
       "slug": "appendix-classical-results",
       "title": "Classical Results Used by Reference",
       "pages": [
-        2092,
-        2137
+        2091,
+        2136
       ],
       "path": "appendix-classical-results.pdf"
     },
