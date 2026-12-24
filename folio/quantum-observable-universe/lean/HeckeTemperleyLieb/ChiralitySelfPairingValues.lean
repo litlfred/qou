@@ -26,7 +26,8 @@ relation. The trace enters only through linearity, `τ(xy) = τ(yx)`, `τ(1) = 1
 `τ(s₁) = τ(s₂) = z` and `τ(s₁s₂) = z²`, which are the values of the Ocneanu trace with parameter
 `z`. `tracedHecke3_of_family` checks them for every Markov trace family on the Hecke tower, and
 `SeminormalRep.ocneanuMarkovTraceEveryZ` constructs such a family for every `z` over a field in
-which `q` is not a root of unity, so the hypotheses are met with `z` free. The inverse of `sᵢ` is `sᵢ - h`. Everything is over an arbitrary commutative ring.
+which `q` is not a root of unity, so the hypotheses are met with `z` free. The inverse of `sᵢ`
+is `sᵢ - h`. Everything is over an arbitrary commutative ring.
 -/
 
 set_option autoImplicit false
@@ -141,6 +142,25 @@ theorem trefoil_reverse_sub (H : TracedHecke3 h z s₁ s₂ τ) :
       3 * (z - 1) * h + h ^ 2 * (3 + 4 * z * h + h ^ 2 + z * h ^ 3) := by
   rw [trefoil_reverse H]
   ring
+
+/-- **Values of the self-pairing** (`prop:chirality-self-pairing-values`): `1` for the inverse;
+for the mirror, `1` on `σ₁³` and one common value on `σ₁³σ₂` and `(σ₁σ₂⁻¹)²`; for the reversal,
+the two stated polynomials, the second differing from `1 - h²` by the stated multiple of `h²`. -/
+theorem chirality_self_pairing_values (H : TracedHecke3 h z s₁ s₂ τ) :
+    (∀ β : Aˣ, τ (β * (β⁻¹ : Aˣ)) = 1) ∧
+    τ (s₁ ^ 3 * (s₁ - h • 1) ^ 3) = 1 ∧
+    τ (s₁ ^ 3 * s₂ * ((s₁ - h • 1) ^ 3 * (s₂ - h • 1))) =
+      z ^ 2 - z * h * (1 + h ^ 2) ^ 2 - (1 - z ^ 2) * h ^ 2 * (2 + h ^ 2) ∧
+    τ ((s₁ * (s₂ - h • 1)) ^ 2 * ((s₁ - h • 1) * s₂) ^ 2) =
+      z ^ 2 - z * h * (1 + h ^ 2) ^ 2 - (1 - z ^ 2) * h ^ 2 * (2 + h ^ 2) ∧
+    τ (s₁ ^ 3 * s₁ ^ 3) = 1 + 3 * z * h + 3 * h ^ 2 + 4 * z * h ^ 3 + h ^ 4 + z * h ^ 5 ∧
+    τ ((s₁ * (s₂ - h • 1)) ^ 2 * ((s₂ - h • 1) * s₁) ^ 2) =
+      1 + (1 + z * h - z ^ 2) * h ^ 2 * (1 + h ^ 2) ^ 2 ∧
+    τ ((s₁ * (s₂ - h • 1)) ^ 2 * ((s₂ - h • 1) * s₁) ^ 2) - (1 - h ^ 2) =
+      h ^ 2 * (1 + (1 + z * h - z ^ 2) * (1 + h ^ 2) ^ 2) :=
+  ⟨fun β => (selfPairing_inverse τ β).trans H.tr_one, trefoil_mirror_two H,
+    trefoil_mirror_three H, figureEight_mirror H, trefoil_reverse H, figureEight_reverse H,
+    figureEight_reverse_sub H⟩
 
 /-! ### The Markov traces of the Hecke tower satisfy the hypotheses -/
 

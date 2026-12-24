@@ -79,4 +79,19 @@ theorem birthdayPart_ne_of_stabilise (S : Finset (StandardTwoRowTableau (n + 1))
   · omega
   · exact h0 h
 
+/-- **The birthday grading of a tableau sum** (`prop:tableau-birthday-grading`): it has the
+single degree `n - 1`; two graded sums agree exactly when the sums agree and the degrees agree or
+the sums vanish; and a nonzero sum on `k + 1` and on `k + 2` boxes gives different gradings. -/
+theorem tableau_birthday_grading (S : Finset (StandardTwoRowTableau n))
+    (w : StandardTwoRowTableau n → A) :
+    (∀ α, birthdayPart S w α = if α = n - 1 then ∑ t ∈ S, w t else 0) ∧
+    (∀ (S' : Finset (StandardTwoRowTableau m)) (w' : StandardTwoRowTableau m → A),
+      birthdayPart S w = birthdayPart S' w' ↔
+        ∑ t ∈ S, w t = ∑ t ∈ S', w' t ∧ (n - 1 = m - 1 ∨ ∑ t ∈ S, w t = 0)) ∧
+    (∀ (k : ℕ) (T : Finset (StandardTwoRowTableau (k + 1))) (v : StandardTwoRowTableau (k + 1) → A)
+      (T' : Finset (StandardTwoRowTableau (k + 2))) (v' : StandardTwoRowTableau (k + 2) → A),
+      ∑ t ∈ T, v t ≠ 0 → birthdayPart T v ≠ birthdayPart T' v') :=
+  ⟨birthdayPart_eq S w, birthdayPart_eq_iff S w, fun _ T v T' v' h =>
+    birthdayPart_ne_of_stabilise T v T' v' h⟩
+
 end QOU.AppendixSurreals
