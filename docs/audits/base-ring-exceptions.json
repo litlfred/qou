@@ -2709,6 +2709,43 @@
    "field-class": 2,
    "pr": "#18670 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 07:32Z",
    "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringPoints.lean": {
+   "field-class": 2,
+   "field-tactic": 4,
+   "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CanonicalEmbedding.lean": {
+   "field-class": 6,
+   "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CoordinateDifferential.lean": {
+   "field-class": 7,
+   "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field (stuck instance problem)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOverPoint.lean": {
+   "field-class": 2,
+   "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticPoints.lean": {
+   "field-class": 7,
+   "field-tactic": 5,
+   "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize HDiv k k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/SeparatingSubfield.lean": {
+   "field-class": 4,
+   "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/SimpleWeights.lean": {
+   "field-class": 2,
+   "pr": "#18830 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-24 08:05Z",
+   "reason": "Hand-reviewed 2026-12-24: function-field theory of a curve: the function field of the curve, its places, the genus and the algebraically closed constant field are field-bound in substance. Probe over [CommRing] [IsDomain]: does not compile, first: failed to synthesize Field k."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
