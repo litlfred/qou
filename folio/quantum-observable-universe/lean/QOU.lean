@@ -1106,6 +1106,8 @@ import MathlibExt.GridNonabelianStokes
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.HadamardRecurrence
 import MathlibExt.H4VertexEnergy
+import MathlibExt.HaagDualityModels
+import MathlibExt.HaagDualityRestriction
 import MathlibExt.HigherKGroup
 import MathlibExt.HalfOpenSimplexCount
 import MathlibExt.HbarQCanonical
