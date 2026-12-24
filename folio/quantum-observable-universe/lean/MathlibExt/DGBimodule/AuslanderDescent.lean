@@ -175,4 +175,47 @@ theorem IsDehom.auslanderLeft (h : IsDehom hS hT I Y δ) [IsNoetherianRing S] [I
 
 end Main
 
+section Shift
+
+variable {R S T : Type u} {G : Type v} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Algebra R T] [AddCommGroup G]
+  [DecidableEq G] {𝒮 : G → Submodule R S} {𝒯 : G → Submodule R T} {X I : BiCpx 𝒮 𝒯}
+
+/-- **The Auslander condition does not depend on a shift.** -/
+theorem AuslanderLeft.shift (h : AuslanderLeft I) (n : ℤ) : AuslanderLeft (I.shift n) := by
+  intro M hM q W hW p hpq g θ hθ1 hθ2 hθ3
+  let W' : Submodule T (M.X →ₗ[S] I.X) := W
+  let θ' : W' →ₗ[T] I.X := θ
+  have hd : ∀ {ψ : M.X →ₗ[S] I.X} {m : M.X} {x : I.X}, x = I.d (ψ m) → x = eps (R := R) n • I.d ((eps (R := R) n • ψ) m) :=
+    fun hx => by rw [LinearMap.smul_apply, map_smul, smul_smul, eps_mul_self, one_smul]; exact hx
+  have hdeg : ∀ {ψ : M.X →ₗ[S] I.X} {r : ℤ} {k : G}, MapDegree M I ψ r k → MapDegree M I (eps (R := R) n • ψ) r k :=
+    fun hψ l m hm => Submodule.smul_mem _ _ (hψ l m hm)
+  have hq : ∀ r : ℤ, r + n - 1 = r - 1 + n := fun r => by ring
+  have hW' : IsExtSubmodule M I (q + n) W' :=
+    { cocycle := fun φ hφ m => (BiCpx.shift_d_eq_zero (X := I) n _).1 (hW.cocycle φ hφ m)
+      graded := hW.graded
+      coboundary := fun k ψ hψ φ hφ => hW.coboundary k (eps (R := R) n • ψ) (by
+        rw [hq] at hψ; exact hdeg hψ) φ fun m => hd (hφ m) }
+  obtain ⟨η, h1, h2, h3⟩ := h M hM (q + n) W' hW' (p + n) (by omega) g θ' hθ1 (fun k ψ hψ φ hφ =>
+      hθ2 k (eps (R := R) n • ψ) (by rw [hq] at hψ; exact hdeg hψ) φ fun m => hd (hφ m))
+    fun φ => (BiCpx.shift_d_eq_zero (X := I) n _).1 (hθ3 φ)
+  let η' : W' →ₗ[T] I.X := eps (R := R) n • η
+  refine ⟨η', fun k φ hφ => ?_, fun k ψ hψ φ hφ => ?_, fun φ => ?_⟩
+  · have := h1 k φ hφ
+    rw [hq] at this
+    exact Submodule.smul_mem _ _ this
+  · have : η φ = 0 := h2 k (eps (R := R) n • ψ) (by rw [hq]; exact hdeg hψ) φ fun m => by
+      refine (hφ m).trans ?_
+      change eps (R := R) n • I.d (ψ m) = I.d (eps (R := R) n • ψ m)
+      rw [map_smul]
+    change eps (R := R) n • η φ = 0
+    rw [this, smul_zero]
+  · change θ' φ = eps (R := R) n • I.d (eps (R := R) n • η φ)
+    rw [map_smul, smul_smul, eps_mul_self, one_smul]; exact h3 φ
+
+theorem BiCpx.IsAuslander.shift (h : X.IsAuslander) (n : ℤ) : (X.shift n).IsAuslander := by
+  obtain ⟨I, hI, h1, h2⟩ := h
+  exact ⟨I.shift n, hI.shift n, h1.shift n, h2.shift n⟩
+
+end Shift
+
 end MathlibExt.DGBimodule
