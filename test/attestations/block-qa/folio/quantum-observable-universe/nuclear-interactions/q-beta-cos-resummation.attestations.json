@@ -57,6 +57,22 @@
     ],
     "proof-narrative-lean-equiv": [
       {
+        "field_hash": {
+          "md": "fdc4d037b331",
+          "ts": "561ea033a240",
+          "lean": "f2577965deae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f5",
+          "version": "claude-opus-5-5"
+        },
+        "reviewed_at": "2026-12-23T02:17:06.000Z",
+        "reviewed_sha": "b7b8dc177b089d4b0bb6c9b257c156b1df6aa41c",
+        "evidence": "Re-read after the 2026-12-23 restatement. The block now states three things its Lean proves: the factor is a contraction; for any operator with eigenvalues e^{+-i alpha} on V_(2,1), half the trace is cos alpha (derived from the characteristic polynomial, as q_beta_cos_resummation_full does, with the spectrum as the hypothesis of the implication rather than a posit); and the bar defect of alpha. Whether the transfer matrix has that spectrum is moved to conj:q-beta-transfer-eigenphase, and prop:q-beta-eigenphase-hecke-obstruction rules out every H_3(q) element with rational coefficients. Narrative proof matches. No measured value enters the proof."
+      },
+      {
         "result": "pass",
         "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
         "reviewed_at": "2026-07-08T00:54:12.000Z",
