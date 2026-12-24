@@ -1,24 +1,24 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T17:05:56.497686+00:00",
-  "commitSha": "0fd19fe9ce28242c7e9646684992d0b5a59b3c85",
+  "computedAt": "2026-12-24T01:43:03.558037+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
   "assertions": [
     {
-      "name": "L1b_He3_matches_PR1874_value",
-      "computed": "-0.181508485638378144864052642986994610627929711526221105288392",
-      "expected": -0.1815,
+      "name": "L1b_He3_on_closure_volume",
+      "computed": "14.543049646913896388480723624796275007009314138223",
+      "expected": "14.5430",
       "passed": true,
-      "tolerance": "0.002",
-      "source": "Sanity check: this probe re-derives L1b(³He) from the Phase-4 formula and should reproduce PR #1874's -18.15 % rel_err verdict to better than 0.2 %."
+      "tolerance": "2e-3",
+      "source": "L1b(³He) relative error on the closure volume (bean qou-a3lh). PR #1874 recorded -18.15 % on 12.554, which is not a volume."
     }
   ],
   "allPassed": true,
-  "durationMs": 194,
+  "durationMs": 314,
   "computation": "gap-a4-He3-residual-probe",
   "scriptFile": "gap_a4_He3_residual_probe.py",
-  "scriptHash": "8fcbc8caf607",
-  "scriptCommitSha": "0fd19fe9ce28242c7e9646684992d0b5a59b3c85",
+  "scriptHash": "5246e87156de",
+  "scriptCommitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,10 +31,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -42,14 +40,14 @@
     ],
     "reproduce": "python3 -u computations/probes/gap_a4_He3_residual_probe.py"
   },
-  "description": "GAP-A-4 §4 direction 3 probe: investigate the L1b ³He -18.15 % NEAR-MATCH (the only sub-25 % row in PR #1874's 6×3 grid).  Tests ~15 closed-form substrate quantities against the residual_ratio λ_emp/L1b = 1.2218 to see if a clean structural factor explains the gap.  No fitting; each candidate is a fixed closed-form expression at q₀.",
+  "description": "GAP-A-4 §4 direction 3 probe: investigate the L1b ³He residual (PR #1874 recorded -18.15 % on 12.554, not a volume; bean qou-a3lh).  Tests ~15 closed-form substrate quantities against the residual_ratio λ_emp/L1b to see if a clean structural factor explains the gap.  No fitting; each candidate is a fixed closed-form expression at q₀.",
   "auditOnly": "docs/audits/2026-06-05-gap-a4-L1-retrospective.md",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
-    "A_phase4_He3": "209.1494559624230723171644160918657403353562881551848196996321752570822",
-    "L1b_He3": "3.517683447378032163385125302667474796150730374254934443214011083150903",
-    "lambda_emp_He3": "4.297764100977431436452241046556585013037635485459620457829706242409226",
-    "residual_ratio": "1.221759764705617909872057527030492395612576540262708429680533775236312"
+    "A_phase4_He3": "557.9955775232835242140157433473808262517781064075148942672466701188236",
+    "L1b_He3": "25.03829722055937755625957256806685967119616669422337051701589458139444",
+    "lambda_emp_He3": "1.610899906346936334661513281174953811931154293173325303947561283584517",
+    "residual_ratio": "0.06433743845105403759420513875823348033666305839572762465065612551100634"
   },
   "data": {
     "discipline": "EXPLORATORY",
@@ -59,117 +57,117 @@
       {
         "label": "tr_M(³He)",
         "value_at_q0": "0.05859625365443638021895671545213025683087710728418197367457747457214474",
-        "relative_error": "-0.9520394636104626483873726478596699936448452588699147968515562008274246",
-        "verdict": "REFUTED"
+        "relative_error": "-0.08923552032593550951493360988830225757319620353673523647405215310418746",
+        "verdict": "NEAR-MATCH (<25%)"
       },
       {
         "label": "q_0",
         "value_at_q0": "1.1099785827513808075916690956107688798744991218736",
-        "relative_error": "-0.09149194889485552294802808202774185135054508548876742444950119920138856",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "16.25245221871583658551632539889912663408111663950526980512328330302947",
+        "verdict": "REFUTED"
       },
       {
         "label": "q_0**2",
         "value_at_q0": "1.232052454166763931269804513535636184849681422917047006490809682648046",
-        "relative_error": "0.008424478983907312686196165786054083155242101387341435259919324282398612",
-        "verdict": "NEAR-MATCH (<5%)"
+        "relative_error": "18.14985246271611963517052120274162004366893640521412273691659662346381",
+        "verdict": "REFUTED"
       },
       {
         "label": "q_0**(1/2)",
         "value_at_q0": "1.053555211059857464170468698670719182583882973170479216536858035881007",
-        "relative_error": "-0.1376739998360391296153021020956056549498291313571072628439230108410596",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "15.37546095126821314573791145881193246557892757893534848527398805665708",
+        "verdict": "REFUTED"
       },
       {
         "label": "[2]_q",
         "value_at_q0": "2.010896866707122299752491978091862815889240748484136921744785303658322",
-        "relative_error": "0.6459020216561529811332724064241928837134019988755486635994637482841049",
+        "relative_error": "30.25546983405239783093751848217154350394540904486203312823140193545597",
         "verdict": "REFUTED"
       },
       {
         "label": "[3]_q",
         "value_at_q0": "3.043706208532521989402019335677388309768213960713522216242847344641826",
-        "relative_error": "1.491247703893654326962282004925780143521351029723634633045597174475742",
+        "relative_error": "46.30847670984105019843650049511134616426765628883277615652845594527707",
         "verdict": "REFUTED"
       },
       {
         "label": "[4]_q",
         "value_at_q0": "4.109682411207941161760568789096330243364328078586423592371013617194224",
-        "relative_error": "2.363740180294909307872915789301868782409542807598821109861227265740414",
+        "relative_error": "62.87699775045384022009712702424924906985465261003118047523527663157882",
         "verdict": "REFUTED"
       },
       {
         "label": "[3]_q/[2]_q",
         "value_at_q0": "1.513606321102206743756652746426993184041050018155623935819559131590465",
-        "relative_error": "0.2388739299062684722208691801781015496704678048279578041147941758214824",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "22.52605819477429620880255541964025805418450365422070172126906410337065",
+        "verdict": "REFUTED"
       },
       {
         "label": "[4]_q/[3]_q",
         "value_at_q0": "1.350223093045949352715974084090101560157297571180270102308414672435203",
-        "relative_error": "0.1051461441532121370264907061143924459293181908588169664228696794988864",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "19.98658456962283215684391529731258086629586224150168218654281614051718",
+        "verdict": "REFUTED"
       },
       {
         "label": "sqrt([3]_q/[2]_q)",
         "value_at_q0": "1.230287088895192276843306809502616483202493094886415049653449259583459",
-        "relative_error": "0.006979542489377213430668941112582107758404633570315347615888872744664087",
-        "verdict": "NEAR-MATCH (<5%)"
+        "relative_error": "18.12241330265514377702707310419538054832893417145802571075098959701413",
+        "verdict": "REFUTED"
       },
       {
         "label": "(q^(1/2) + q^(-1/2))/2",
         "value_at_q0": "1.001361181930266645253910118995815881267052542545348686740335048504816",
-        "relative_error": "-0.180394369778952522831678281283009575641342942896729580330369888357557",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "14.56420656523451294493025478725595968858912560937137448357519082023838",
+        "verdict": "REFUTED"
       },
       {
         "label": "(q^(1/2) + q^(-1/2))/[2]_q",
         "value_at_q0": "0.9959348970193708162672731910013275197581340659000561119453797965339286",
-        "relative_error": "-0.1848357379330292682112101747274735938221925310795110564767584938233532",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "14.47986554946615932647369600155400350747283279424781891028257414419228",
+        "verdict": "REFUTED"
       },
       {
         "label": "linking_weight/2",
         "value_at_q0": "1.266389828199695746025757250879020616163080235267570831091067754240685",
-        "relative_error": "0.03652932825532310450284917147379322749201542220558534923104998344369994",
-        "verdict": "NEAR-MATCH (<5%)"
+        "relative_error": "18.68355997205463087297377813876628918747653537559022693278864575379728",
+        "verdict": "REFUTED"
       },
       {
         "label": "(linking_weight/[2]_q)^(1/2)",
         "value_at_q0": "1.122286673371774448433743954486149259165198538004051583238813121476351",
-        "relative_error": "-0.08141788116406945801589789426426147758059573075130707923951488741481646",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "16.44375748228733020475445939348870575275976965904337778879947214330672",
+        "verdict": "REFUTED"
       },
       {
         "label": "6/5  (Catalan-like rational)",
         "value_at_q0": "1.2",
-        "relative_error": "-0.01781018276605377383686317158439353275351565383146532634606998705315463",
-        "verdict": "NEAR-MATCH (<5%)"
+        "relative_error": "17.65165957629667566617686834975553000841117696586818439126855783345639",
+        "verdict": "REFUTED"
       },
       {
         "label": "[3]_q^(1/4)·q_0^(1/2)",
         "value_at_q0": "1.391579371026234674403992893813603120579853944066174035262229875204505",
-        "relative_error": "0.1389959067456560660916429654908671948355376305940137539879775334786906",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "20.62938725148197887417305981078565673691899307635260319952376914804095",
+        "verdict": "REFUTED"
       },
       {
         "label": "m_n / m_p",
         "value_at_q0": "1.001378419463362380409414668652636103810785397199811918527697859541775",
-        "relative_error": "-0.1803802610043851359886102899639225531546746136901087444340189804281938",
-        "verdict": "NEAR-MATCH (<25%)"
+        "relative_error": "14.56447448906721027784237204205700122389175339682997228930652873351874",
+        "verdict": "REFUTED"
       },
       {
         "label": "VOL(³He)/VOL(𝓑₃) · ℏ_q²",
-        "value_at_q0": "0.01681899401167956317830467124104375111680008392692335837935956889138512",
-        "relative_error": "-0.9862337961213413448353068045970122089278462640440877557001213169673164",
+        "value_at_q0": "0.04487185603099982026261482311682927477060550872893460117707403599017415",
+        "relative_error": "-0.3025545139609970514699433334704023984369759938686965889783736093992795",
         "verdict": "REFUTED"
       }
     ],
     "best_candidate": {
-      "label": "sqrt([3]_q/[2]_q)",
-      "relative_error": "0.006979542489377213430668941112582107758404633570315347615888872744664087"
+      "label": "tr_M(³He)",
+      "relative_error": "-0.08923552032593550951493360988830225757319620353673523647405215310418746"
     },
-    "synthesis_verdict": "The ³He L1b residual 1.221760 is within 5 % of 'sqrt([3]_q/[2]_q)' but not exact (rel_err +0.70%).  **Filed as NUMEROLOGY**: a non-exact near-match is by definition suggestive but not derivative.  The 'fix as numerology unless derivable' discipline requires (a) cross-isotope closure under a derived per-(Z, N) exponent rule and (b) categorical identification of the factor before this can be promoted to a structural lead.  Until both, this is a coincidence and direction 3 doesn't close productively at the single-atom layer."
+    "synthesis_verdict": "No tested substrate quantity matches the ³He L1b residual 0.064337 to better than 5 %. Closest match: 'tr_M(³He)' at rel_err -8.92%.  §4 direction 3 closes as a clean negative: the L1b ³He NEAR-MATCH is NOT a single-factor substrate residual; it's either a coincidence at this single atom or a sum of competing factors that don't decompose cleanly.  Productive direction shifts to §4 direction 2 (additive S(K) sub-leading) or §4 direction 4 (re-examine Vol(K) convention)."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -322,72 +322,12 @@ noncomputable def baselineDecomposition
     exact hasSum_ite_eq 0 vol
   baseline_dominant := by simpa using hvol
 
-/-- Non-collapsing geometric tower decomposition:
-    `Φ_n(K) = (vol / 2) · (1 / 2)^n > 0` for every level `n : ℕ`, with
-    `∑_{n=0}^∞ Φ_n(K) = (vol / 2) · (1 - 1/2)⁻¹ = vol`.
-
-    Resolves bean `qou-1vu3`: unlike `baselineDecomposition` (which sets
-    `Φ_n = 0` for `n ≥ 1` and is therefore incompatible with
-    `CSEvaluationFaithful` over any perpetually obstructed tower), every
-    level contribution of `geometricDecomposition` is strictly positive, so
-    `CSEvaluationFaithful` is inhabited for `Vol(4₁)`, `Vol(5₂)`, and
-    `Vol(𝓑₃)` over any `YekutieliLiftingCondition ℝ`. -/
--- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
-noncomputable def geometricDecomposition
-    (tower : QOU.Torsion.RecursiveBraneTower) (vol : ℝ) (hvol : 0 < vol) :
-    VolumeTowerDecomposition where
-  tower := tower
-  totalVolume := vol
-  totalVolume_pos := hvol
-  levelContribution := fun n => (vol / 2) * (1 / 2 : ℝ) ^ n
-  summable := by
-    have hgeo : Summable (fun n : ℕ => (vol / 2) * (1 / 2 : ℝ) ^ n) :=
-      ((hasSum_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
-        (by norm_num : (1 / 2 : ℝ) < 1)).mul_left (vol / 2)).summable
-    refine hgeo.congr (fun n => ?_)
-    exact (abs_of_nonneg (by positivity)).symm
-  sum_eq := by
-    have hgeo :=
-      (hasSum_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
-        (by norm_num : (1 / 2 : ℝ) < 1)).mul_left (vol / 2)
-    convert hgeo using 1
-    ring
-  baseline_dominant := by
-    linarith
-
-/-- Every level contribution of `geometricDecomposition` is strictly positive. -/
-theorem geometricDecomposition_level_pos
-    (tower : QOU.Torsion.RecursiveBraneTower) (vol : ℝ) (hvol : 0 < vol) (n : ℕ) :
-    0 < (geometricDecomposition tower vol hvol).levelContribution n := by
-  change 0 < (vol / 2) * (1 / 2 : ℝ) ^ n
-  positivity
-
-/-- Every level contribution of `geometricDecomposition` is non-zero. -/
-theorem geometricDecomposition_level_ne_zero
-    (tower : QOU.Torsion.RecursiveBraneTower) (vol : ℝ) (hvol : 0 < vol) (n : ℕ) :
-    (geometricDecomposition tower vol hvol).levelContribution n ≠ 0 :=
-  ne_of_gt (geometricDecomposition_level_pos tower vol hvol n)
-
-/-- Tower decomposition for Vol(4₁) (non-collapsing geometric refinement). -/
--- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
-noncomputable def volumeTowerDecomp_4_1
-    (tower : QOU.Torsion.RecursiveBraneTower) :
-    VolumeTowerDecomposition :=
-  geometricDecomposition tower vol_4_1 vol_4_1_pos
-
-/-- Tower decomposition for Vol(5₂) (non-collapsing geometric refinement). -/
--- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
-noncomputable def volumeTowerDecomp_5_2
-    (tower : QOU.Torsion.RecursiveBraneTower) :
-    VolumeTowerDecomposition :=
-  geometricDecomposition tower vol_5_2 vol_5_2_pos
-
-/-- Tower decomposition for Vol(𝓑₃) (non-collapsing geometric refinement). -/
--- Ref: [turaev2010] Turaev, "Quantum Invariants of Knots and 3-Manifolds," de Gruyter 2010
-noncomputable def volumeTowerDecomp_B3
-    (tower : QOU.Torsion.RecursiveBraneTower) :
-    VolumeTowerDecomposition :=
-  geometricDecomposition tower vol_B3 vol_B3_pos
+/- The made-up split `geometricDecomposition` (Φ_n = (vol/2)(1/2)^n), the three
+   decompositions `volumeTowerDecomp_4_1/5_2/B3` built from it, and the `CSEvaluationFaithful`
+   witnesses `csFaithfulOfGeometric`, `csFaithful_4_1/5_2/B3` were moved to the Recycle Bin
+   (fsh-guts retired-lean/2026-12-22-stale-carriers; owner card 2026-12-22, "All three"):
+   the split was not built from Chern–Simons integrals, so it filled the conjecture with no
+   content. `CSEvaluationFaithful` has no instance: the honest open state (bean qou-s4xp). -/
 
 /-- **CS evaluation faithfulness.**
     If the Yekutieli obstruction class κ_n is non-trivial, then
@@ -406,31 +346,6 @@ structure CSEvaluationFaithful where
   faithful : ∀ (n : ℕ),
     Nonempty (ylc.obstructionClass n) →
     vtd.levelContribution n ≠ 0
-
-/-- Concrete `CSEvaluationFaithful` witness built from `geometricDecomposition`
-    for any positive volume `vol > 0` and any `YekutieliLiftingCondition ℝ`. -/
-noncomputable def csFaithfulOfGeometric
-    (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) (vol : ℝ) (hvol : 0 < vol) :
-    CSEvaluationFaithful where
-  ylc := ylc
-  vtd := geometricDecomposition ylc.tower vol hvol
-  tower_eq := rfl
-  faithful := fun n _ => geometricDecomposition_level_ne_zero ylc.tower vol hvol n
-
-/-- Concrete `CSEvaluationFaithful` witnesses for `Vol(4₁)`, `Vol(5₂)`, and
-    `Vol(𝓑₃)` using the non-collapsing canonical decompositions
-    `volumeTowerDecomp_4_1`, `volumeTowerDecomp_5_2`, and `volumeTowerDecomp_B3`. -/
-noncomputable def csFaithful_4_1
-    (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
-  csFaithfulOfGeometric ylc vol_4_1 vol_4_1_pos
-
-noncomputable def csFaithful_5_2
-    (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
-  csFaithfulOfGeometric ylc vol_5_2 vol_5_2_pos
-
-noncomputable def csFaithful_B3
-    (ylc : QOU.Torsion.YekutieliLiftingCondition ℝ) : CSEvaluationFaithful :=
-  csFaithfulOfGeometric ylc vol_B3 vol_B3_pos
 
 /-- **Conjecture (Algebraic independence of QOU hyperbolic volumes).**
 

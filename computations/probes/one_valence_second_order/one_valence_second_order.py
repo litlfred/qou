@@ -36,6 +36,7 @@ from one_valence_route_z import (  # noqa: E402  exact rational kernel
     C_coeff, CORE_1s, L_LETTER, mul, integrate, observed, radial, slater, CODATA,
 )
 from sympy.physics.wigner import wigner_3j  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 mpm.mp.dps = 80
 WITNESS = HERE / "one-valence-second-order.witness.json"
@@ -431,7 +432,7 @@ def main():
                 ip1 = -to_mpf(Fr(-Z * Z, 2 * n * n) + Z * C)
                 d2 = mpm.mpf(w["delta_E2"][f"{n}{L_LETTER[l]}"]["value"])
                 ip2 = ip1 - d2
-                ipo = (limit - obs[val]) / hartree_cm
+                ipo = to_mpf(limit - obs[val]) / hartree_cm
                 zion = Z - 2
                 rows.append({
                     "level": f"{n}{L_LETTER[l]}", "IP_obs": s(ipo, 10),
@@ -446,7 +447,7 @@ def main():
             w["comparison"].append({"spectrum": name, "Z": Z, "levels": rows})
     print(json.dumps(w, indent=1))
     if "--write" in sys.argv:
-        WITNESS.write_text(json.dumps(w, indent=1) + "\n")
+        WITNESS.write_text(json.dumps(q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1) + "\n")
 
 
 if __name__ == "__main__":

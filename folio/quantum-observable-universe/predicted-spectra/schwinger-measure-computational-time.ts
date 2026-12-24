@@ -45,6 +45,7 @@ export default conjecture({
     "prop:em-coupling-fixed-point",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Bean qou-mfs1. The archimedean leg no longer assumes a classical theorem: Prokhorov selection, moment passage, the Fréchet–Shohat theorem and the determinacy of {k!} are proved in Lean (`BalancedKernelConfluence.balanced_kernel_tendsto_schwinger`, `BalancedMomentConfluence.balanced_kernel_tendsto_schwinger_of_confluence`). The 2026-08-01 note below that calls them instance-free classes is superseded on this point." },
     {
       kind: "caveat",
       date: "2026-11-28",

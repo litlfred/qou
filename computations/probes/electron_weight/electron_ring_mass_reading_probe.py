@@ -19,9 +19,10 @@ import mpmath as mp
 ROOT = Path(__file__).resolve().parents[3]
 for p in ("computations/substrate", "computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 
-mp.mp.dps = 30
+set_compute_dps(max(30, mp.mp.dps))
 q0 = Q_MP
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 ME_MEV = +_CODATA_M_E   # comparison only

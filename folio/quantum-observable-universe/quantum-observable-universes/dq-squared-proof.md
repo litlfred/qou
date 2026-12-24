@@ -15,4 +15,16 @@ The first term vanishes because $d^2 = 0$. In the last, $L$ commutes past $e$ (t
 
 *Converse.* Suppose $q \neq 1$ and $d_q^2\alpha = 0$, so $ab\,(d\varTheta \wedge \mathcal{L}_\xi\alpha) = 0$. The coefficient is nonzero: $a = q^{-1}$ is a unit, and $b = 1 - q^{-1} = 0$ would give $q^{-1} = 1$, hence $q = 1$. In a domain a product of nonzero elements is nonzero, and since the forms have no $R$-torsion, a nonzero scalar can annihilate only the zero form. Therefore $d\varTheta \wedge \mathcal{L}_\xi\alpha = 0$, and the injectivity hypothesis gives $\mathcal{L}_\xi\alpha = 0$.
 
-*When the injectivity holds.* By the Lefschetz property of the symplectic form $d\varTheta$ on the horizontal distribution $H$ \cite{huybrechts2005-complex-geometry}, wedging with $d\varTheta$ is injective on horizontal forms of degree less than $\tfrac12 \operatorname{rank} H$, so the converse applies whenever $\mathcal{L}_\xi\alpha$ is such a form. In higher degrees it can fail: on $\mathbb{R}^3$ with $\varTheta = dz - y\,dx$ and $\alpha = z\,dx$, one has $\mathcal{L}_\xi\alpha = dx \neq 0$ but $d\varTheta \wedge dx = dx \wedge dy \wedge dx = 0$. $\square$
+*Injectivity in low degree.* This is the Lefschetz property of a symplectic form \cite{huybrechts2005-complex-geometry}, and it follows from one commutator. Write $\omega = \sum_i e_i \wedge f_i$ for $d\varTheta$ in the given frame, and let $\Lambda$ be the operator that contracts a horizontal form with each dual pair $e_i^*, f_i^*$ and adds the results. It lowers the degree by two. Contraction is an antiderivation, so moving $\Lambda$ past $\omega$ leaves one copy of the form for each $i$, less the operator $\sum_i (e_i \wedge \iota_{e_i^*} + f_i \wedge \iota_{f_i^*})$, which only counts the degree. Hence, for $\beta$ of degree $k$,
+
+$$
+  \Lambda(\omega \wedge \beta) = \omega \wedge \Lambda\beta + (n - k)\,\beta ,
+  \qquad
+  \Lambda(\omega^{j} \wedge \beta) = \omega^{j} \wedge \Lambda\beta + j\,(n - k - j + 1)\;\omega^{j-1} \wedge \beta ,
+$$
+
+the second formula by applying the first $j$ times.
+
+The claim is that $\omega^j \wedge \beta = 0$ forces $\beta = 0$ whenever $k + j \le n$. The case $j = 0$ is trivial, and the proof is by induction on $k$, and for each $k$ on $j$. Suppose $\omega^j \wedge \beta = 0$ with $j \ge 1$. The left side of the second formula is zero, and wedging the right side with $\omega$ removes its last term, so $\omega^{j+1} \wedge \Lambda\beta = 0$. The form $\Lambda\beta$ has degree $k - 2$, and $(k-2) + (j+1) \le n$, so $\Lambda\beta = 0$ by induction on the degree; for $k < 2$ it is zero already. What remains is $j\,(n-k-j+1)\;\omega^{j-1} \wedge \beta = 0$. The coefficient is a positive integer, so it can be cancelled over $\mathbb{Q}$, and induction on $j$ gives $\beta = 0$. The case $j = 1$ is the injectivity stated: a form of degree $k < n$ has too few factors to absorb $\omega$.
+
+The bound on the degree cannot be dropped: on $\mathbb{R}^3$ with $\varTheta = dz - y\,dx$ and $\alpha = z\,dx$, one has $n = 1$ and $\mathcal{L}_\xi\alpha = dx \neq 0$, but $d\varTheta \wedge dx = dx \wedge dy \wedge dx = 0$. $\square$

@@ -25,6 +25,7 @@ export default proposition({
     "fcc-lattice",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Item 3 and the cancelled kinetic cube law over any commutative ring in which $2$, respectively $3$, is not a zero divisor, where they were over an integral domain of characteristic zero. Owner 2026-12-23: 'If a proof is over a field, reprove COMMRING r'." },
     {
       kind: "status",
       date: "2026-12-08",

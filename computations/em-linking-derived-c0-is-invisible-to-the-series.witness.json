@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-15T19:58:56.278308+00:00",
-  "commitSha": "6109ea1793d3bd7dfe1aef4e1c2365f29a6074f2",
+  "computedAt": "2026-12-22T17:55:53.811286+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "invertibility_test_is_vacuous_min_kappa_already_exceeds_one",
@@ -69,11 +69,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 3,
   "computation": "em-linking-derived-c0-is-invisible-to-the-series",
   "scriptFile": "em_linking_derived_c0_is_invisible_to_the_series_probe.py",
-  "scriptHash": "a6545c816915",
-  "scriptCommitSha": "547b78208f6bb667ec8b3580f16390a74dbb9ce4",
+  "scriptHash": "5ea91cc9b7b8",
+  "scriptCommitSha": "a574ae159901881acad83aadea5fbdbe653e87d8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -82,14 +82,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "24ca776b0ad05497"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -223,11 +223,11 @@
   "upstream_witness_hashes": [
     {
       "path": "em-linking-mirror-series.witness.json",
-      "sha256": "23ff1a347a0b112fea54e7712a47b0e8dd702d52abd577615f3c4e0421ac7b02",
-      "size_bytes": 10833,
-      "commitSha": "f8dae9f5eb2a3b3dcc28b8cde7a0acbee1479679",
-      "scriptCommitSha": "4f8a97edee323aa204716d5fceeee47bedf576d2",
-      "computedAt": "2026-08-24T14:40:43.555797+00:00"
+      "sha256": "d7a13606eae6c4e7eb67655d201621d95dac92f39c268d226b905784393915fa",
+      "size_bytes": 10856,
+      "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+      "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+      "computedAt": "2026-12-16T02:34:33.572542+00:00"
     },
     {
       "path": "binding-link-volumes.witness.json",

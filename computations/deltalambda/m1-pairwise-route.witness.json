@@ -153,5 +153,10 @@
  ],
  "passed": 2,
  "total": 2,
- "ms": 1751
+ "ms": 1977,
+ "engine": "python",
+ "computedAt": "2026-12-22T18:35:57.110439+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_pairwise_route.py",
+ "scriptHash": "ad5c02483e57",
+ "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }

@@ -20,8 +20,8 @@ substitutes `Λ(2a) = 2Λ(a) + 2Λ(a + π/2)` to reduce the value to `Λ(a)/2`.
 Those are H4-4's inputs; both fall out of Clausen lemmas already in the tree.
 
 Milnor's general multiplication identity `Λ(nθ) = n Σ_{k mod n} Λ(θ + kπ/n)` is
-NOT proved here -- only the `n = 2` case below, which is what the volume proof
-uses. The general case is left open (`qou-w3eg`). -/
+not proved here -- only the `n = 2` case below, which is what the volume proof
+uses. The general case is `LobachevskyMultiplication.Lob_intCast_mul`. -/
 
 /-- **`Λ` has period `π`** -- Milnor's Appendix, Lemma 1. Immediate from `Cl₂`'s
 `2π`-periodicity, since `Λ(t) = Cl₂(2t)/2` doubles the argument. -/

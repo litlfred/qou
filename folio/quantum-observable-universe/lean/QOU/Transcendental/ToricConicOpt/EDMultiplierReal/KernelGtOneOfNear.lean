@@ -31,6 +31,6 @@ theorem kernel_gt_one_of_near {n : ℕ} (hn : 1 ≤ n) {γ : ℝ}
     nlinarith [mul_le_mul hcos hcos h0 (le_trans h0 hcos)]
   have hp : (Real.cos (γ / 2) ^ 2) ^ n ≤ overlap n γ := by
     unfold overlap; rw [pow_mul]
-  exact kernel_lower_gt_one_of_near hn hnear hc2 hp
+  exact kernel_lower_gt_one_of_near hn (by ring) hnear hc2 hp
 
 end QOU.Optimization.EDMultiplier

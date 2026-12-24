@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 IE = {
@@ -57,5 +58,6 @@ o3_control = {s: dict(IE=IE[z][1], period_max=False if z not in [max(range(a, b 
 out = dict(bean="qou-zf2c", preregistration="computations/benchmarks/PREREGISTRATION_noble_ie_zf2c.md",
            O1=o1, O1_pass=all(r["local_max"] for r in o1), O2=o2, O2_pass=all(r["passed"] for r in o2),
            O3_unscored=dict(runner_up_per_period=o3, closed_d=o3_control))
-(HERE / "noble-ie-zf2c.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "noble-ie-zf2c.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+    reason="reads no value of q0: ordinal test on shell closures, integers only"), indent=2) + "\n")
 print(json.dumps(out, indent=1))

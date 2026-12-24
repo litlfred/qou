@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1800",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The three-complex-readings result goes to main as a PR with the ring-first Lean lemma (the bar involution is the star at a unitary point, `QOU/MassTheory/BarIsStarOnUnitary.lean`)…",
+  "decides": "The three-complex-readings result goes to main as a PR with the ring-first Lean lemma (the bar involution is the star at a unitary point, `QOU/MassTheory/BarIsStarOnUnitary.lean`)…",
+  "statement": "The three-complex-readings result goes to main as a PR with the ring-first Lean lemma (the bar involution is the star at a unitary point, `QOU/MassTheory/BarIsStarOnUnitary.lean`) and the audit note `docs/audits/2026-12-15-three-complex-readings.md` only; `conj:binding-qbeta-complex-volume` keeps its difference form for now.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "mass",
+    "conjectures",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "PR: lemma and audit only",
+      "chosen": true
+    },
+    {
+      "label": "PR plus restate on the log",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1386",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1386",
+      "quote": "PR: lemma and audit only"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-t1n8"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-t1n8"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1386"
+    }
+  ],
+  "summary": "The three-complex-readings result goes to main as a PR with the ring-first Lean lemma (the bar involution is the star at a unitary point, `QOU/MassTheory/BarIsStarOnUnitary.lean`)…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1386",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

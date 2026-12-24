@@ -5,25 +5,30 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-discrete-vortex-spectrum",
+  "@id": "papers/quantum-observable-universe/blocks/prop-discrete-vortex-spectrum",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:discrete-vortex-spectrum",
-  "kind": "conjecture",
-  "title": "Discrete vortex mode spectrum",
+  "label": "prop:discrete-vortex-spectrum",
+  "kind": "proposition",
+  "title": "Discrete intensity levels of a vortex",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-vortex-intensity-modes",
-    "papers/quantum-observable-universe/blocks/prop-vortex-filament-q-laplacian"
+    "papers/quantum-observable-universe/blocks/def-vortex-q-rotor"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-discrete-vortex-spectrum"
+  ],
+  "cites": [
+    "references/kassel1995"
   ],
   "tags": [
     "vortex",
     "quantization",
-    "spectral"
+    "spectral",
+    "q-rotor"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.discrete_vortex_classical_limit",
+  "leanRef": "qou:QOU.FluidDynamics.VortexRotorSpectrum.discrete_vortex_spectrum",
   "text": "discrete-vortex-spectrum.md",
-  "leanSource": "discrete-vortex-spectrum.lean",
   "provenance": "authored"
 }

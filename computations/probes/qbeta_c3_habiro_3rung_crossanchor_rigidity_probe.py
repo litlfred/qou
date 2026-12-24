@@ -111,15 +111,15 @@ def main() -> int:
     c3_m = c3_habiro_3rung(q_m)
 
     # Errors vs the anchor-specific empirical c_3.
-    err_p_pct = float((c3_p - EMPIRICAL_C3_PROTON) / abs(EMPIRICAL_C3_PROTON) * 100)
-    err_m_pct = float((c3_m - EMPIRICAL_C3_MUON) / abs(EMPIRICAL_C3_MUON) * 100)
+    err_p_pct = (c3_p - EMPIRICAL_C3_PROTON) / abs(EMPIRICAL_C3_PROTON) * 100
+    err_m_pct = (c3_m - EMPIRICAL_C3_MUON) / abs(EMPIRICAL_C3_MUON) * 100
 
     # Swings.
     formula_swing = c3_p - c3_m
-    formula_swing_pct = float(formula_swing / abs(c3_p) * 100)
+    formula_swing_pct = formula_swing / abs(c3_p) * 100
     empirical_swing = EMPIRICAL_C3_PROTON - EMPIRICAL_C3_MUON
-    empirical_swing_pct = float(empirical_swing / abs(EMPIRICAL_C3_PROTON) * 100)
-    swing_ratio = formula_swing_pct / empirical_swing_pct if empirical_swing_pct else float("inf")
+    empirical_swing_pct = empirical_swing / abs(EMPIRICAL_C3_PROTON) * 100
+    swing_ratio = formula_swing_pct / empirical_swing_pct if empirical_swing_pct else mp.inf
 
     print("=" * 78)
     print(" c_3 [3]_q/25 3-rung — cross-anchor rigidity (falsification) test")
@@ -128,16 +128,16 @@ def main() -> int:
     print()
     print(f"  PROTON anchor  q = {fmt(q_p)[:24]}")
     print(f"    formula c_3    = {fmt(c3_p)[:22]}   empirical = {EMPIRICAL_C3_PROTON}")
-    print(f"    err vs empir.  = {err_p_pct:+.4f}%")
+    print(f"    err vs empir.  = {float(err_p_pct):+.4f}%")
     print()
     print(f"  MUON anchor    q = {fmt(q_m)[:24]}")
     print(f"    formula c_3    = {fmt(c3_m)[:22]}   empirical = {EMPIRICAL_C3_MUON}")
-    print(f"    err vs empir.  = {err_m_pct:+.4f}%")
+    print(f"    err vs empir.  = {float(err_m_pct):+.4f}%")
     print()
     print("─" * 78)
-    print(f"  formula swing  = {fmt(formula_swing)[:22]} ({formula_swing_pct:+.6f}%)")
-    print(f"  empirical swing= {fmt(empirical_swing)} ({empirical_swing_pct:+.4f}%)")
-    print(f"  swing ratio (formula/empirical) = {swing_ratio:.3e}")
+    print(f"  formula swing  = {fmt(formula_swing)[:22]} ({float(formula_swing_pct):+.6f}%)")
+    print(f"  empirical swing= {fmt(empirical_swing)} ({float(empirical_swing_pct):+.4f}%)")
+    print(f"  swing ratio (formula/empirical) = {float(swing_ratio):.3e}")
     print()
     print("=" * 78)
     print(" VERDICT")
@@ -145,12 +145,12 @@ def main() -> int:
 
     # The formula TRACKS the empirical swing iff its swing is within ~2x of
     # empirical (i.e. it reproduces empirical c_3 at BOTH anchors).
-    tracks = (abs(swing_ratio - 1.0) < MAX_SWING_RATIO_DEVIATION
+    tracks = (abs(swing_ratio - 1) < MAX_SWING_RATIO_DEVIATION
               and abs(err_m_pct) < MAX_ERR_PCT)
     # Magnitude-only mismatch factor (how many × bigger the empirical swing is
     # than the formula swing); guard the formula-swing-rounds-to-0 case.
-    if formula_swing_pct == 0.0:
-        mismatch_factor = float("inf")
+    if formula_swing_pct == 0:
+        mismatch_factor = mp.inf
     else:
         mismatch_factor = abs(empirical_swing_pct / formula_swing_pct)
     if tracks:
@@ -158,9 +158,9 @@ def main() -> int:
         print("  anchors. The [3]_q/25 closure has real cross-anchor rigidity.")
     else:
         print("  PROTON-ANCHOR NEAR-MATCH (as predicted). The real-q formula is")
-        print(f"  RIGID (swing {formula_swing_pct:+.2e}%) while empirical c_3 swings")
-        print(f"  {empirical_swing_pct:+.2f}% — a {mismatch_factor:.1e}× mismatch. At the muon")
-        print(f"  anchor the formula misses empirical c_3 by {err_m_pct:+.2f}%.")
+        print(f"  RIGID (swing {float(formula_swing_pct):+.2e}%) while empirical c_3 swings")
+        print(f"  {float(empirical_swing_pct):+.2f}% — a {float(mismatch_factor):.1e}× mismatch. At the muon")
+        print(f"  anchor the formula misses empirical c_3 by {float(err_m_pct):+.2f}%.")
         print()
         print("  INTERPRETATION (consistent with AGENTS.md §Im(q) fibre-vs-observable):")
         print("  empirical c_3 has dc_3/dq ~ 4.6e6 near the anchor — NO smooth real-q")
@@ -187,18 +187,18 @@ def main() -> int:
     wb.add_data("c3_formula_muon", fmt(c3_m))
     wb.add_data("c3_empirical_proton", str(EMPIRICAL_C3_PROTON))
     wb.add_data("c3_empirical_muon", str(EMPIRICAL_C3_MUON))
-    wb.add_data("err_proton_pct", err_p_pct)
-    wb.add_data("err_muon_pct", err_m_pct)
-    wb.add_data("formula_swing_pct", formula_swing_pct)
-    wb.add_data("empirical_swing_pct", empirical_swing_pct)
-    wb.add_data("swing_ratio_formula_over_empirical", swing_ratio)
-    wb.add_data("mismatch_factor_empirical_over_formula", mismatch_factor)
+    wb.add_data("err_proton_pct", mp.nstr(err_p_pct, 30))
+    wb.add_data("err_muon_pct", mp.nstr(err_m_pct, 30))
+    wb.add_data("formula_swing_pct", mp.nstr(formula_swing_pct, 30))
+    wb.add_data("empirical_swing_pct", mp.nstr(empirical_swing_pct, 30))
+    wb.add_data("swing_ratio_formula_over_empirical", mp.nstr(swing_ratio, 30))
+    wb.add_data("mismatch_factor_empirical_over_formula", mp.nstr(mismatch_factor, 30))
     wb.add_data("tracks_across_anchors", tracks)
     wb.add_data("interpretation", (
-        f"The real-q 3-rung [3]_q/25 c_3 closure swings {formula_swing_pct:+.2e}% "
-        f"across the two anchors while empirical c_3 swings {empirical_swing_pct:+.2f}% "
-        f"(ratio {swing_ratio:.2e}). The formula is RIGID; it reproduces empirical "
-        f"c_3 only at the proton anchor (miss {err_m_pct:+.2f}% at muon). This "
+        f"The real-q 3-rung [3]_q/25 c_3 closure swings {float(formula_swing_pct):+.2e}% "
+        f"across the two anchors while empirical c_3 swings {float(empirical_swing_pct):+.2f}% "
+        f"(ratio {float(swing_ratio):.2e}). The formula is RIGID; it reproduces empirical "
+        f"c_3 only at the proton anchor (miss {float(err_m_pct):+.2f}% at muon). This "
         "CONFIRMS [3]_q/25 is a proton-anchor NEAR-MATCH, not a real-q fibre "
         "element — consistent with the known impossibility of a real-q c_3=f(q) "
         "matching multiple anchors (AGENTS.md). The genuine Habiro element, if it "

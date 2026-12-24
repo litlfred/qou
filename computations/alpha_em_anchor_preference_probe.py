@@ -95,7 +95,7 @@ def main() -> int:
     )
     wb.set_content_block("prop:em-coupling-bring-zero-mode")
 
-    q_alpha = mp.findroot(lambda q: alpha_inv(q) - CODATA, Q_PROTON)
+    q_alpha = mp.findroot(lambda q: alpha_inv(q) - CODATA, Q_PROTON)  # measured-inverse: target is CODATA 1/alpha (the q0 the measured value implies)
 
     def dppb(q):
         return (q - q_alpha) / q_alpha * mp.mpf(10) ** 9

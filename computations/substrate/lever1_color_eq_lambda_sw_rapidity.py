@@ -30,8 +30,15 @@ d/dq f = (df/ds)/(2s).
 """
 import json
 import os
+import sys
+from pathlib import Path
 import sympy as sp
 import mpmath as mp
+
+_COMP_DIR = str(Path(__file__).resolve().parent.parent)
+if _COMP_DIR not in sys.path:
+    sys.path.insert(0, _COMP_DIR)
+from exact_algebraic import certified_real_root  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()  # q₀ is READ from the canonical source, never typed here. It was a hardcoded
@@ -72,18 +79,22 @@ def AB(qq):
     sv = mp.sqrt(qq); return f_a(sv), f_b(sv)
 
 def real_root(qq):
+    # For A = p(q) > 0, f'(x) = 3x^2 + A > 0 everywhere; unique real root in [-2, 0]
+    # isolated with certified sign change and nonzero derivative (exact_algebraic, sdx8).
     A, B = AB(qq)
-    rts = mp.polyroots([1, 0, A, B])
-    reals = [mp.re(r) for r in rts if abs(mp.im(r)) < mp.mpf("1e-20")]
-    return max(reals)
+    return certified_real_root([1, 0, A, B], -2, 0)
 
 def period(qq, kind):
-    A, B = AB(qq); e1 = real_root(qq)
-    if kind == "omega":
-        g = lambda x: 1/mp.sqrt(x**3 + A*x + B)
-    else:
-        g = lambda x: x/mp.sqrt(x**3 + A*x + B)
-    return 2*mp.quad(g, [e1, mp.inf])
+    if kind != "omega":
+        raise ValueError(f"unsupported period kind: {kind!r}")
+    A, B = AB(qq)
+    e1 = real_root(qq)
+    # Exact factoring x^3 + A*x + B = (x - e1)(x - e2)(x - e3);
+    # 2 * int_{e1}^inf dx / sqrt((x - e1)(x - e2)(x - e3)) = 4 * R_F(0, e1 - e2, e1 - e3) (DLMF 19.25.1).
+    disc = mp.sqrt(mp.mpc(-3 * e1 * e1 - 4 * A))
+    e2 = (-e1 + disc) / 2
+    e3 = (-e1 - disc) / 2
+    return mp.re(4 * mp.elliprf(0, e1 - e2, e1 - e3))
 
 # ---- validate N via the 2nd-order Picard-Fuchs ODE on the (convergent) first-kind
 # period omega=∮dx/y.  varpi=∮x dx/y is 2nd-kind (divergent naive integral), so we
@@ -120,7 +131,7 @@ theta_spec = abs(mp.quad(integrand_s, [mp.mpf(1), S0]))
 tau_binding = 3*(3*Q0**4 + 8*Q0**2 + 3)/(4*Q0*(Q0 + 1)**2)
 theta_binding = mp.acosh(tau_binding/2)
 theta_torus = 2*mp.log(Q0)
-def rel(x, y): return float(abs(x - y)/abs(y))
+def rel(x, y): return abs(x - y) / abs(y)
 
 results = {
     "q0": mp.nstr(Q0, 16), "p_q0": mp.nstr(f_a(S0), 12), "r_q0": mp.nstr(f_b(S0), 12),
@@ -136,16 +147,16 @@ results = {
     "tau_binding_target": mp.nstr(tau_binding, 12),
     "tau_from_theta_spec": mp.nstr(2*mp.cosh(theta_spec), 12),
     "tau_from_theta_spec_x2": mp.nstr(2*mp.cosh(2*theta_spec), 12),
-    "rel_theta_spec_vs_binding": rel(theta_spec, theta_binding),
-    "rel_theta_spec_x2_vs_binding": rel(2*theta_spec, theta_binding),
-    "rel_theta_spec_vs_torus": rel(theta_spec, theta_torus),
+    "rel_theta_spec_vs_binding": mp.nstr(rel(theta_spec, theta_binding), 30),
+    "rel_theta_spec_x2_vs_binding": mp.nstr(rel(2*theta_spec, theta_binding), 30),
+    "rel_theta_spec_vs_torus": mp.nstr(rel(theta_spec, theta_torus), 30),
 }
 assertions = {
     "N_trace_free_sl2": trace_free,
     "N_validated_by_PF_ode": N_validated,
     "connection_hyperbolic_on_path": hyperbolic,
-    "theta_spec_raw_matches_binding_1pct": bool(rel(theta_spec, theta_binding) < 0.01),
-    "theta_spec_x2_matches_binding_1pct": bool(rel(2*theta_spec, theta_binding) < 0.01),
+    "theta_spec_raw_matches_binding_1pct": bool(rel(theta_spec, theta_binding) < mp.mpf("0.01")),
+    "theta_spec_x2_matches_binding_1pct": bool(rel(2*theta_spec, theta_binding) < mp.mpf("0.01")),
 }
 solid = trace_free and N_validated
 hit = assertions["theta_spec_raw_matches_binding_1pct"] or assertions["theta_spec_x2_matches_binding_1pct"]
@@ -189,6 +200,8 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 # Flat `assertions` payload → stamp (not wrap_legacy) preserves it.
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = os.path.basename(__file__)
+witness["q0Anchor"] = "proton"
+witness["q0Value"] = str(Q0)
 out = os.path.join(os.path.dirname(__file__), "lever1-color-eq-lambda-sw-rapidity.witness.json")
 with open(out, "w", encoding="utf-8") as f:
     json.dump(witness, f, indent=2, default=str)

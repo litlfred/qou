@@ -21,6 +21,7 @@ is an integer-square-root cut with remainder below 10^-30.
 Usage: python3 one_valence_route_z.py [--write]
 """
 import csv, json, math, pathlib, re, sys
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from decimal import Decimal, ROUND_HALF_EVEN
 from fractions import Fraction as Fr
 from functools import lru_cache
@@ -256,7 +257,8 @@ def main():
         )
     print(json.dumps(w, indent=1, ensure_ascii=False))
     if "--write" in sys.argv:
-        WITNESS.write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")
+        WITNESS.write_text(json.dumps(q0_stamped(w, "independent",
+            reason="reads no value of q0: exact hydrogenic 1/Z Coulomb perturbation coefficients and CODATA/NIST comparison"), indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

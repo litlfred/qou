@@ -2,6 +2,7 @@
 level nl, (2J+1)-weighted centroid, exact rational. Gate G1 checks it against
 the alpha^2 term of the exact Dirac energy, expanded symbolically."""
 import json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from fractions import Fraction as F
 import sympy as sp
 
@@ -36,4 +37,5 @@ if __name__ == "__main__":
             ok &= a == b
             out["rows"].append({"n": n, "l": l, "R0": str(a), "dirac_check": str(b), "equal": a == b})
     out["G1"] = "holds" if ok else "fails"
-    print(json.dumps(out, indent=1))
+    print(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: exact rational Dirac alpha^2 Z^4 centroid coefficients"), indent=1))

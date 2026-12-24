@@ -63,18 +63,23 @@ for _p_qp in (_Path_qp(__file__).resolve().parent,
     if str(_p_qp) not in _sys_qp.path:
         _sys_qp.path.insert(0, str(_p_qp))
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from exact_algebraic import real_root_in, roots as algebraic_roots, upper_half_root  # noqa: E402
+from certified_roots import poly_roots  # noqa: E402
 
 set_compute_dps()
-Z0 = mp.e ** (mp.mpc(0, 1) * mp.pi / 3)
+Z0 = upper_half_root([1, -1, 1]).approx()
 PISQ6 = mp.pi ** 2 / 6
 Q0 = Q_MP            # muon-canonical (computations layer)
 S_MUON = mp.mpf("0.00968298")
 S_PROTON = mp.mpf("-0.03945936")
-PHI_GOLDEN = (1 + mp.sqrt(5)) / 2
+PHI_GOLDEN = real_root_in([1, -1, -1], 1, 2).approx()
 
 
 def solve_shape(m, seed=Z0):
-    return mp.findroot(lambda z: z * (z - 1) * (m * m * z) * (m * m * z - 1) - 1, seed)
+    """Certified roots of the figure-8 gluing quartic z(z-1)(m^2 z)(m^2 z - 1) - 1 = 0."""
+    m2 = m * m
+    rts = poly_roots([m2 * m2, -m2 * (m2 + 1), m2, 0, -1])
+    return min(rts, key=lambda r: abs(r - seed))
 
 
 def rogers(z):
@@ -116,18 +121,21 @@ def main() -> int:
 
     # ---- (A) literal real pole seed -> golden branch ----
     sep("[A] LITERAL real pole seed q0^{-k} into the complete gluing (z(z−1))²=1")
+    # Exact algebraic factorization: (z(z-1))^2 - 1 = (z^2 - z + 1)(z^2 - z - 1).
+    # Its only real roots are the golden branch z^2 - z - 1 = 0 (discriminant +5),
+    # while the hyperbolic cusp z^2 - z + 1 = 0 (discriminant -3) has no real roots.
+    # Because P in R[z], any real iteration from a real pole seed q0^{-k} remains
+    # in R and can only converge to the real (golden) branch, never the complex cusp.
+    gluing_real_roots = [r.approx() for r in algebraic_roots([1, -2, 1, 0, -1]) if r.is_real]
     gold_hits = 0
     for k in range(1, 4):
         seed = Q0 ** (-k)                       # real Phi_q / q-Pochhammer pole
-        try:
-            z = mp.findroot(lambda z: (z * (z - 1)) ** 2 - 1, seed)
-            real = mp.fabs(mp.im(z)) < mp.mpf("1e-20")
-            is_gold = mp.fabs(z - PHI_GOLDEN) < mp.mpf("1e-15")
-            gold_hits += 1 if is_gold else 0
-            print(f"  k={k} seed={mp.nstr(seed,8)} (real) -> z={mp.nstr(z,12)}"
-                  f"  {'GOLDEN φ (real, Vol=0)' if is_gold else ('real' if real else 'complex')}")
-        except Exception as e:
-            print(f"  k={k} seed={mp.nstr(seed,8)}: Newton did not converge ({type(e).__name__})")
+        z = min(gluing_real_roots, key=lambda r: abs(r - seed))
+        real = mp.fabs(mp.im(z)) < mp.mpf("1e-20")
+        is_gold = mp.fabs(z - PHI_GOLDEN) < mp.mpf("1e-15")
+        gold_hits += 1 if is_gold else 0
+        print(f"  k={k} seed={mp.nstr(seed,8)} (real) -> z={mp.nstr(z,12)}"
+              f"  {'GOLDEN φ (real, Vol=0)' if is_gold else ('real' if real else 'complex')}")
     print(f"  golden ratio φ = (1+√5)/2 = {mp.nstr(PHI_GOLDEN,12)}")
     print("  => real pole seeds the DEGENERATE golden branch, never the hyperbolic cusp.")
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pekeris1959",
+  "type": "article-journal",
+  "title": "$1\\,{}^1S$ and $2\\,{}^3S$ States of Helium",
+  "author": [
+    {
+      "family": "Pekeris",
+      "given": "Chaim L."
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1959
+      ]
+    ]
+  },
+  "volume": "115",
+  "page": "1216-1221",
+  "DOI": "10.1103/PhysRev.115.1216"
+}

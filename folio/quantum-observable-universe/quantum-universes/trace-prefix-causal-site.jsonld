@@ -35,7 +35,7 @@
     "sheaf",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T0PrefixCausalSite.PrefixPresheaf.isJoinSheaf_iff",
+  "leanRef": "qou:QOU.PreTranscription.TraceMonoid.trace_prefix_causal_site",
   "text": "trace-prefix-causal-site.md",
   "provenance": "authored"
 }

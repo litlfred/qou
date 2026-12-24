@@ -8,9 +8,9 @@ on certain PBW bases* (arXiv:1606.01978, library `arxiv-1606.01978v2`), stated a
 they are statements about integers.
 
 Lusztig data are tuples of natural numbers indexed by the positive roots in the convex order of a
-reduced word for `w₀`.  The quantum group `U_q(𝔤)`, the crystal `B(∞)` and PBW bases are not in
-Mathlib, so the parts of the paper that speak about them are recorded here only through their
-integer shadows: the rank-2 transition maps and the rank-2 bracketing rules.  Those are exactly the
+reduced word for `w₀`.  This file does not use the quantum group `U_q(𝔤)`, the crystal `B(∞)` or PBW
+bases; they are in `MathlibExt/PBWCrystal/`.  The parts of the paper that speak about
+them are recorded here only through their integer shadows: the rank-2 transition maps and the rank-2 bracketing rules.  Those are exactly the
 inputs that SST's Theorem 4.5 glues together, and they are what `computations/pbw_crystal_bracketing.py`
 runs.
 
@@ -18,13 +18,13 @@ runs.
 
 | claim node | statement | status |
 |---|---|---|
-| `arxiv-1606.01978v2#lemma:2.16` (Lusztig), type `A₂` | the transition map between the two `A₂` words is `(a,b,c) ↦ (b+c−m, m, a+b−m)`, `m = min(a,c)` | involution proved (`moveA2_involutive`); weight preserved (`moveA2_weight`) |
-| `arxiv-1606.01978v2#lemma:2.17` (Berenstein–Zelevinsky), type `B₂` | the transition map between the two `B₂` words | weight preserved (`moveB2_weight`) |
+| `arxiv-1606.01978v2#lemma:2.16` (Lusztig), type `A₂` | the transition map between the two `A₂` words is `(a,b,c) ↦ (b+c−m, m, a+b−m)`, `m = min(a,c)` | **proved in rank two**, for `sl₂ × sl₂` and `sl₃` (`QuantumWeight.PBWCrystal.lemma_2_16_1`, `lemma_2_16_2` in `MathlibExt/PBWCrystal/RankTwo.lean`); a braid move inside a longer word: `PBWCrystal/BraidMove.lean`, for any algebra with Lusztig's automorphisms, and `PBWCrystal/LusztigAction.lean`, which constructs these in types A to F (`move_two`, `move_three`, `move_four`). That the classes of the PBW monomials are `B(∞)`, and so the full lemma for a reduced word of the longest element, is proved in types A to F (`lemma_2_16_two`, `lemma_2_16_three` in `PBWCrystal/Saito.lean`). Here: involution (`moveA2_involutive`), weight (`moveA2_weight`) |
+| `arxiv-1606.01978v2#lemma:2.17` (Berenstein–Zelevinsky), type `B₂` | the transition map between the two `B₂` words | **proved in rank two** (`QuantumWeight.PBWCrystal.lemma_2_17`, same file); a braid move inside a longer word: `PBWCrystal/BraidMove.lean`, for any algebra with Lusztig's automorphisms, and `PBWCrystal/LusztigAction.lean`, which constructs these in types A to F (`move_two`, `move_three`, `move_four`). The full lemma for a reduced word of the longest element is proved in types B, C and F (`lemma_2_17_four` in `PBWCrystal/Saito.lean`). Here: weight (`moveB2_weight`) |
 | `arxiv-1606.01978v2#lemma:4.19` | `A₂`, word `(1,2,1)`: `f₂` by the bracketing `)^{c₁₂} (^{c₁} )^{c₂}` | **proved** (`lemma_4_19`) |
 | `arxiv-1606.01978v2#lemma:4.20` | `B₂`, word `(1,2,1,2)`, `α₂` short: `f₂` by the bracketing `)^{c₁₂} (^{2c₁} )^{2c₁₂₂} (^{c₁₂} )^{c₂}` | **proved** (`lemma_4_20`) |
-| `arxiv-1606.01978v2#theorem:4.5` | simply braided words: `fᵢ` is a bracketing rule glued from rank-2 pieces | rank-2 cases are `lemma_4_19`, `lemma_4_20`; ranks ≥ 3 checked exactly by computation (types `A₂–A₄`, `B₂–B₄`), not stated in Lean (no `B(∞)` in Mathlib) |
-| `arxiv-1606.01978v2#theorem:2.12` (Saito) | `B_i + qL(∞) = B(∞)` | not stated (no `U_q` in Mathlib); its `A₂` instance is computed exactly in `computations/pbw_a2_transition_q0.py` |
-| `arxiv-1606.01978v2#theorem:2.5` (Papi) | reduced words of `w₀` ↔ convex orders on `Φ⁺` | not stated; the root sequences used are recomputed and checked in the Python module |
+| `arxiv-1606.01978v2#theorem:4.5` | simply braided words: `fᵢ` is a bracketing rule glued from rank-2 pieces | **proved in types A to F** (`QuantumWeight.PBWCrystal.Bracketing.theorem_4_5` in `MathlibExt/PBWCrystal/SimplyBraided.lean`; rank 2 in `PBWCrystal/Bracketing.lean`), on top of Saito's theorem. Also checked exactly by computation (types `A₂–A₄`, `B₂–B₄`). Not proved: `G₂`; there the operator `f̃₂` has a closed rule on the word `(1,2,1,2,1,2)` (`G2.f1_lead` in `PBWCrystal/TypeG2Left.lean`) |
+| `arxiv-1606.01978v2#theorem:2.12` (Saito) | `B_i + qL(∞) = B(∞)` | **proved in types A to F** (`QuantumWeight.PBWCrystal.Lusztig.saito` in `MathlibExt/PBWCrystal/Saito.lean`; `saito_typeA`, `saito_typeD`, `saito_typeE` in `PBWCrystal/SaitoADE.lean`; `saito_typeB`, `saito_typeC`, `saito_typeF` in `PBWCrystal/SaitoBCF.lean`), over a commutative ring, and for the rank-two types `A₁ × A₁`, `A₂`, `B₂` (`PBWCrystal/RankTwo.lean`). **Also proved in type `G₂`**, for both reduced words of the longest element (`QuantumWeight.PBWCrystal.G2.saito` in `PBWCrystal/TypeG2Star.lean`), with the hypothesis that `q − q⁻¹` is a unit. The two words have the same classes through an involution of the labels, for which no closed formula is given. The `A₂` instance is also computed exactly in `computations/pbw_a2_transition_q0.py` |
+| `arxiv-1606.01978v2#theorem:2.5` (Papi) | reduced words of `w₀` ↔ convex orders on `Φ⁺` | **proved** for every finite reduced crystallographic root system (`MathlibExt.RootSystem.Papi.papi` in `MathlibExt/RootSystem/Papi.lean`). The root sequences used here are also recomputed and checked in the Python module |
 
 ## How `lemma_4_19` and `lemma_4_20` are stated
 
@@ -45,7 +45,8 @@ def moveA2 (x : ℕ × ℕ × ℕ) : ℕ × ℕ × ℕ :=
   (x.2.1 + x.2.2 - min x.1 x.2.2, min x.1 x.2.2, x.1 + x.2.1 - min x.1 x.2.2)
 
 /-- The `A₂` transition map is an involution (the two words play symmetric roles).
-Cited result: arxiv-1606.01978v2#lemma:2.16 -/
+Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
+that the map relates the Lusztig data of the two words) -/
 theorem moveA2_involutive (x : ℕ × ℕ × ℕ) : moveA2 (moveA2 x) = x := by
   obtain ⟨a, b, c⟩ := x
   simp only [moveA2, Prod.mk.injEq]
@@ -58,7 +59,8 @@ theorem moveA2_involutive (x : ℕ × ℕ × ℕ) : moveA2 (moveA2 x) = x := by
     rw [this]; omega
 
 /-- The transition map preserves the weight: the `α`-content `a + b` and the `α'`-content `b + c`.
-Cited result: arxiv-1606.01978v2#lemma:2.16 -/
+Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
+that the map relates the Lusztig data of the two words) -/
 theorem moveA2_weight (a b c : ℕ) :
     let y := moveA2 (a, b, c)
     y.2.1 + y.2.2 = a + b ∧ y.1 + y.2.1 = b + c := by
@@ -109,7 +111,8 @@ def moveB2 (c : ℤ × ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ × ℤ :=
   (c12 + 2 * c122 + c2 - p2, p2 - p1, 2 * p1 - p2, c1 + c12 + c122 - p1)
 
 /-- The `B₂` transition map preserves the weight `x α₁ + y α₂`.
-Cited result: arxiv-1606.01978v2#lemma:2.17 -/
+Cited result: arxiv-1606.01978v2#lemma:2.17 (part; missing:
+that the map relates the Lusztig data of the two words) -/
 theorem moveB2_weight (c1 c12 c122 c2 : ℤ) :
     let d := moveB2 (c1, c12, c122, c2)
     d.2.1 + d.2.2.1 + d.2.2.2 = c1 + c12 + c122 ∧

@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:09:01.758288+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T22:16:04.204159+00:00",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
   "assertions": [
     {
       "name": "nf_parse_matches_witness_numerics",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1062,
+  "durationMs": 1984,
   "computation": "qbeta-hoefsmit-stage-b-per-block-ck-probe",
   "scriptFile": "qbeta_hoefsmit_stage_b_per_block_ck_probe.py",
   "scriptHash": "3fa254f6edfe",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -74,7 +74,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
+    "python": "3.13.18",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -82,7 +82,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -276,8 +276,8 @@
     },
     "codata_c3_and_saturation": {
       "proton": {
-        "c3_hat": "-2.070770026890535069970004",
-        "c3_target_at_ref": "-2.070770026890535069970004",
+        "c3_hat": "-1.760454858332441137299412",
+        "c3_target_at_ref": "-1.760454858332441137299412",
         "rel_diff_vs_ref": "0.0",
         "residual_after_c3": "0.0",
         "sequential_peel_c4_to_c8": {
@@ -289,8 +289,8 @@
         }
       },
       "muon": {
-        "c3_hat": "-2.021287760786858032313766",
-        "c3_target_at_ref": "-2.021287760786858032313766",
+        "c3_hat": "-1.710972779731951766977741",
+        "c3_target_at_ref": "-1.710972779731951766977741",
         "rel_diff_vs_ref": "0.0",
         "residual_after_c3": "0.0",
         "sequential_peel_c4_to_c8": {

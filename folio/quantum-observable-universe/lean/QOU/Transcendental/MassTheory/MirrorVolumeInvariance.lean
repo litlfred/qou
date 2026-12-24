@@ -4,9 +4,9 @@ import QOU.Transcendental.MassTheory.BlochRigidity.Instance.BlochDConj
 /-!
 # The mirror has the same hyperbolic volume
 
-Bean qou-b2bb, follow-up "Vol(mirror) lemma for `bare_mass_invariance`". The narrative of
+Bean qou-b2bb, follow-up "Vol(mirror) lemma for `crossing_count_mirror`". The narrative of
 `thm:antiparticle-crossing-reversal` says the mirror preserves the knot type's hyperbolic
-volume; `bare_mass_invariance` proves only that it preserves the crossing count. This file
+volume; `crossing_count_mirror` proves only that it preserves the crossing count. This file
 supplies the volume statement at the level of an ideal triangulation.
 
 For an ideal triangulation with shapes `z_k` (upper half plane), the volume is `Σ D(z_k)`, with

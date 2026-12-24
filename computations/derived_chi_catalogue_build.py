@@ -366,23 +366,32 @@ def derive_h3_knot(
 
 
 
-REFRESH_MAX_N = 12
+# Largest strand count for the Geck–Pfeiffer route. Its cost grows with word length
+# (bean qou-mtx9): ⁵Li (n = 15) had not finished after hours. Larger atoms use the
+# window transfer, which agrees with it on every shape of D, T, ³He and ⁴He.
+GP_MAX_N = 12
 
 
 def refresh_atom_cells(cat: DerivedChiCatalogue, put) -> int:
     """Re-derive the Phase 3 atom cells present in `cat` on the canonical
     production word; returns how many stored cells were NOT on it."""
     import pyhecke_native as ph
+    from chi_window_transfer import chi_laurents_window
     from derived_chi_catalogue_sweep import (
         PRODUCTION_ISOTOPES,
         derive_cell,
         production_braid_word_to_rust,
     )
 
-    derivation_ref = (
+    gp_ref = (
         "pyhecke_native.chi_lambdas_via_gp (Geck-Pfeiffer + Hecke characters, "
         "one batched reduction) on atom_braid_word_3A from "
         "computations/mass_at_3A_proper.py"
+    )
+    window_ref = (
+        "chi_window_transfer.chi_laurents_window (exact Bratteli transfer over Q "
+        "at q = 2^64 and 2^128, coefficients read as digits) on "
+        "atom_braid_word_3A from computations/mass_at_3A_proper.py"
     )
     present = {c.atom for c in cat.cells}
     n_stale = 0
@@ -394,17 +403,15 @@ def refresh_atom_cells(cat: DerivedChiCatalogue, put) -> int:
         stale = sum(1 for c in cat.cells
                     if c.atom == label and c.braid_word != pretty)
         n_stale += stale
-        if n > REFRESH_MAX_N:
-            # ⁵Li (n = 15): one batched GP reduction on the canonical word had
-            # not finished after 10 min on a 4-core box (the GP cliff,
-            # qou-mtx9), against 6.9 s for ⁴He. Its cells stay as they are, on
-            # the old word, and the consumer's guard refuses them (#12735).
-            print(f"  atom {label}: n = {n} > {REFRESH_MAX_N}, NOT re-derived; "
-                  f"{stale} cell(s) off the canonical word stay refused", flush=True)
-            continue
         parts = [tuple(p) for p in ph.partitions_of(n)]
         t1 = time.monotonic()
-        laurents = ph.chi_lambdas_via_gp([list(p) for p in parts], n, word)
+        derivation_ref = window_ref if n > GP_MAX_N else gp_ref
+        if n > GP_MAX_N:
+            # Degrees in q; the Geck–Pfeiffer route counts them in q^(1/2).
+            by_shape = chi_laurents_window(word, n)
+            laurents = [[(2 * d, c) for d, c in by_shape[lam]] for lam in parts]
+        else:
+            laurents = ph.chi_lambdas_via_gp([list(p) for p in parts], n, word)
         print(f"  atom {label}: {len(parts)} cells re-derived on the canonical "
               f"word in {time.monotonic() - t1:.1f} s", flush=True)
         for lam, lau in zip(parts, laurents):

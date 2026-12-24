@@ -50,6 +50,7 @@ set_compute_dps()
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from qbeta_utils import substrate_ladder_quantities  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 
 
 def utilde(q):
@@ -94,7 +95,9 @@ def defect_1_glyph_collision():
 
     # KC22's q*: recomputed from the polynomial rather than quoted, so the two
     # numbers are independently derived.
-    q_star_Qb = mp.findroot(deg12, mpf("1.49"))
+    # The unique real root of the integer degree-12 polynomial in [7/5, 8/5],
+    # selected exactly (CRootOf isolating interval), not by a Newton seed.
+    q_star_Qb = real_root_in(POLY, "7/5", "8/5").approx()
     h_star_Qb = q_star_Qb - 1 / q_star_Qb
     # ρ is DERIVED from the recomputed root, not quoted: the registry's KC22
     # claim is precisely `ρ = ũ(q*_ρ)`, so deriving it here tests that identity

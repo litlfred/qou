@@ -43,5 +43,14 @@
    "gamma_exponent": 2
   }
  },
- "scope": "scope-(a): cyclic-quantum-dilog unit machinery (the eps_m realization, R = c^2) implemented and verified vs CGZ printed Theorem 7.4 over 6 finite-field cases; 5-adic eps_m on the GSWZ 5_2 symbols is the next increment"
+ "scope": "scope-(a): cyclic-quantum-dilog unit machinery (the eps_m realization, R = c^2) implemented and verified vs CGZ printed Theorem 7.4 over 6 finite-field cases; 5-adic eps_m on the GSWZ 5_2 symbols is the next increment",
+ "scriptFile": "cgz_cyclic_qdilog_unit_probe.py",
+ "scriptHash": "6ec352501415",
+ "scriptCommitSha": "unknown",
+ "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:55:41.164548+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -119,6 +119,7 @@ theorem w_three (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight_rowLens_three _ _ hq2, markovWeight0, zD]
+  simp only [Ring.inverse_eq_inv']
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (-(q ^ 2 + 1)⁻¹*(q^12*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹
       + 3*q^10*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^10*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹
@@ -141,6 +142,7 @@ theorem w_twoOne (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight_rowLens_twoOne _ _ hq2, markovWeight2, zD]
+  simp only [Ring.inverse_eq_inv']
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (-q^2*(q^6*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^4*(q ^ 2
       + 1)⁻¹^3*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2 + 1)⁻¹^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + q^4*(q ^ 2
@@ -156,6 +158,7 @@ theorem w_oneCubed (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   rw [ocneanuWeight_rowLens_oneCubed _ _ hq2, markovWeight1, zD]
+  simp only [Ring.inverse_eq_inv']
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (q^6*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹*(q^2*(q ^ 2
       + 1)⁻¹ - 1)) * (mul_inv_cancel₀ hp)

@@ -9,11 +9,7 @@ NF has alternating $\sigma_0, \sigma_1$ signs and dominant $L_+$
 (Hopf link) content.  This is the NF signature of the figure-eight
 knot $4_1$, whose braid word is $(\sigma_0\sigma_1^{-1})^2$. This
 identification rests on a comparison of eigenvalue structure, not on a
-proof that the closures are isotopic. (The word
-$\sigma_0\sigma_1^{-1}\sigma_0^{-1}\sigma_1$ given here before closes
-to the unknot: by cyclicity and $\sigma_1\sigma_0\sigma_1^{-1} =
-\sigma_0^{-1}\sigma_1\sigma_0$ its trace equals
-$\mathrm{tr}_M(\sigma_0^{-1}\sigma_1)$.)
+proof that the closures are isotopic.
 
 For $A \geq 4$: the composition of four or more nucleon NFs
 produces identity-dominated NF with small Hopf corrections — the

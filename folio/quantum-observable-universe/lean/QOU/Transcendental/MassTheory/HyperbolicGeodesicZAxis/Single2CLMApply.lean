@@ -1,6 +1,7 @@
 import QOU.Transcendental.MassTheory.HyperbolicMetric
 import QOU.Transcendental.MassTheory.HyperbolicMetric.DHEqZeroHeight
 import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine
+import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine.DHHorizTranslation
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!

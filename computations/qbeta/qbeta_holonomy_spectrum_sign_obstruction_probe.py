@@ -71,19 +71,19 @@ import _path_bridge  # noqa: E402, F401
 from q_parameter import q_at  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
-Q0 = q_at(mp.mp.dps)
-H = Q0 - 1 / Q0
-HBAR_Q = (Q0 - 1) / Q0
-B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
-U = B_SUB * HBAR_Q ** 2
-Z_C = mp.sqrt(Q0) / (1 + Q0)
-Z_D = Q0 ** 3 / (Q0 ** 2 + 1)
+with mp.workdps(max(70, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    H = Q0 - 1 / Q0
+    HBAR_Q = (Q0 - 1) / Q0
+    B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
+    U = B_SUB * HBAR_Q ** 2
+    Z_C = mp.sqrt(Q0) / (1 + Q0)
+    Z_D = Q0 ** 3 / (Q0 ** 2 + 1)
 
-ME = mp.mpf(str(C.M_E_MEV))
-QB = mp.mpf(str(C.Q_BETA_MEV))
-QA = ME * mp.fabs(Q0 ** 2 - 2 * Q0 - 1) * (Q0 + 1) / (2 * Q0 ** 3)
+    ME = mp.mpf(str(C.M_E_MEV))
+    QB = mp.mpf(str(C.Q_BETA_MEV))
+    QA = ME * mp.fabs(Q0 ** 2 - 2 * Q0 - 1) * (Q0 + 1) / (2 * Q0 ** 3)
 
 
 def theta_of(z):
@@ -99,6 +99,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" route 5: a real-spectrum holonomy is on the wrong side of 1")

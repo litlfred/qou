@@ -35,4 +35,4 @@ $$
 It couples the color curvature to the contact geometry. At the six branch points (where color sheets merge), $\lVert F_A^+\rVert$ is maximal and $q \to \infty$ (deep-quantum regime). Away from the defects, $q \to 1$ (classicality).
 
 **Summary.**
-The $4$-tuple $(\mathbf{C}, \varTheta, G, \mathcal{S})$, with $G = \mathrm{SU}(2)$, constitutes a Descartes universe ($\chi(\mathcal{S}) = -6$) ([Bring's surface](#ex:brings-surface)). Every QOU structure—contact form, Reeb field, Levi form, aether parameter, $q$-deformed operators—is determined by the spacetime coordinate $z = x_0/x_1$ and the color coordinates $(x_2, x_3, x_4)$.
+The contact form $\varTheta$, the gauge group $G = \mathrm{SU}(2)$ and the state bundle $\mathcal{S}$ make Bring's surface a Descartes universe ($\chi(\mathcal{S}) = -6$) ([Bring's surface](#ex:brings-surface)). Every QOU structure—contact form, Reeb field, Levi form, aether parameter, $q$-deformed operators—is determined by the spacetime coordinate $z = x_0/x_1$ and the color coordinates $(x_2, x_3, x_4)$.
