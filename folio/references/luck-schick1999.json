@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "luck-schick1999",
+  "type": "article-journal",
+  "title": "L²-torsion of hyperbolic manifolds of finite volume",
+  "author": [
+    {
+      "family": "Lück",
+      "given": "W."
+    },
+    {
+      "family": "Schick",
+      "given": "T."
+    }
+  ],
+  "container-title": "Geometric and Functional Analysis",
+  "volume": "9",
+  "issue": "3",
+  "page": "518-567",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "DOI": "10.1007/s000390050095"
+}

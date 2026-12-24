@@ -27,10 +27,12 @@ from pathlib import Path
 import mpmath as mp
 from mpmath import mpf
 
-mp.mp.dps = 60
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "computations"), str(ROOT / "computations" / "substrate")]
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+sys.path[:0] = [str(ROOT / "computations"), str(ROOT / "computations" / "substrate"), str(ROOT / "tools" / "qou-substrate" / "python")]
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+
+set_compute_dps()
 
 
 def codata_values_file() -> Path:
@@ -79,7 +81,7 @@ def codata(key: str) -> tuple[mpf, mpf]:
 
 def main() -> int:
     # Proton pin, read at 50 digits; it was a typed 30-digit copy.
-    q = mpf(Q_50_DIGIT_STR)
+    q = Q_MP
     qi = 1 / q
     h = q - qi
     hbar = 1 - qi

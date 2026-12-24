@@ -1,0 +1,68 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "garciaberro-etal2012",
+  "library": {
+    "docId": "arxiv-1202.0461v1",
+    "dir": "library/arxiv-1202.0461v1",
+    "pdf": "library/arxiv-1202.0461v1/1202.0461v1.pdf",
+    "stage": "candidates",
+    "pages": 6,
+    "sections": 5,
+    "arxiv": "1202.0461v1"
+  },
+  "type": "article-journal",
+  "title": "Double degenerate mergers as progenitors of high-field magnetic white dwarfs",
+  "author": [
+    {
+      "family": "García-Berro",
+      "given": "E."
+    },
+    {
+      "family": "Lorén-Aguilar",
+      "given": "P."
+    },
+    {
+      "family": "Aznar-Siguán",
+      "given": "G."
+    },
+    {
+      "family": "Torres",
+      "given": "S."
+    },
+    {
+      "family": "Camacho",
+      "given": "J."
+    },
+    {
+      "family": "Althaus",
+      "given": "L. G."
+    },
+    {
+      "family": "Córsco",
+      "given": "A. H."
+    },
+    {
+      "family": "Külebi",
+      "given": "B."
+    },
+    {
+      "family": "Isern",
+      "given": "J."
+    }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "volume": "749",
+  "issue": "1",
+  "page": "25",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "number": "arXiv:1202.0461",
+  "DOI": "10.1088/0004-637X/749/1/25",
+  "URL": "https://arxiv.org/abs/1202.0461",
+  "note": "PDF library/arxiv-1202.0461v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal volume, page and year from the INSPIRE record."
+}

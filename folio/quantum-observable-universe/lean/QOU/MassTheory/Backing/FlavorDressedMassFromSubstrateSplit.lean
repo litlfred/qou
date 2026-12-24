@@ -4,13 +4,13 @@ import QOU.EightfoldWay.DressedMassFromSubstrateSplit
 # Backing: dressed-quark mass splitting from the aether split
 (`prop:flavor-dressed-mass-from-aether-split`)
 
-Conditional on `conj:flavor-split-aether-mass` (the hypothesis class
+Conditional on `ident:flavor-split-aether-mass` (the hypothesis class
 `FlavorSplitSubstrateMass`, which carries only the conjectured nucleon split and `q > 1`)
 and on the nucleon form of the pair Skein formula (`PairSkeinNucleonSplit`, itself derived
 from the pair Skein formula by `pairSkeinNucleonSplit_of_nucleonMassD`): both displays of
 the proposition, the second in the factored form `(M_N/3) ħ_q² h_q [2]_q κ⁻¹`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/flavor-dressed-mass-from-substrate-split.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.md
 -/
 
 namespace QOU.MassTheory.Backing.FlavorDressedMassFromSubstrateSplit

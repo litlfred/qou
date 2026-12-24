@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-mass-complements-habiro-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:mass-complements-habiro-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur l'anneau de Habiro: Complements on the Habiro Ring",
+  "text": "mass-complements-habiro-intro.md",
+  "provenance": "authored"
+}

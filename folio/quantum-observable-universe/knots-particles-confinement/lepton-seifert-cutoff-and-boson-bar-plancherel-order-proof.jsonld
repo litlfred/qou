@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+  "kind": "proof",
+  "title": "Three-strand Seifert cycle induction, Chebyshev--Adams semigroup injectivity at $x = 3$, bar-involution eigenspace intersection, and Laurent step positivity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "leanRef": "qou:QOU.StandardModel.LeptonLadderSeifertRibbonGenusCutoffN5.n5_charged_lepton_cutoff_at_g_eq_3_iff",
+  "leanVerified": true,
+  "text": "lepton-seifert-cutoff-and-boson-bar-plancherel-order-proof.md",
+  "provenance": "authored"
+}

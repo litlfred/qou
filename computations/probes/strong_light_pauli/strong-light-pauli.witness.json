@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-07T15:45:01.565442+00:00",
-  "commitSha": "561293aeffb8470d000db2b0aed2276cb34bb9fa",
+  "computedAt": "2026-12-16T21:41:11.635186+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "base_ground_state_mean",
@@ -13,24 +13,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 27,
   "computation": "strong-light-pauli",
   "scriptFile": "probe.py",
   "scriptHash": "9887932c1ad1",
-  "scriptCommitSha": "216ceb936de09674b7edaa2097473c0fdb3dae4c",
+  "scriptCommitSha": "cc4a3050b9ec22ff9118b16a9b8f5d4d7d0e49aa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -39,12 +42,13 @@
     "reproduce": "python3 -u computations/probes/strong_light_pauli/probe.py"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "evaluator proton pin",
   "weight_family": "markov_y_lambda_convention_D",
   "description": "PROBE scope (a): derived Pauli ladder (eps_F at the FCC core, Yukawa fold g(A)) subtracted from the strong ground-state base and the p_pref row; nothing wired.",
   "id": "strong-light-pauli",
   "prereg": "PREREGISTRATION.md",
-  "eps_F_fcc_MeV": "35.01963902",
+  "eps_F_fcc_MeV": "35.02305653",
   "n": 2542,
   "variants": {
     "G": {
@@ -67,40 +71,40 @@
       }
     },
     "G+L": {
-      "mean_abs_pct": "6.53725",
-      "median_abs_pct": "6.29277",
-      "weighted_abs_pct": "6.45153",
+      "mean_abs_pct": "6.5375",
+      "median_abs_pct": "6.29299",
+      "weighted_abs_pct": "6.45187",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "3.6576",
-        "A_17_to_56": "1.2161",
-        "A_57_to_150": "-5.4029",
-        "A_151_plus": "-7.0304"
+        "A_2_to_16": "3.6554",
+        "A_17_to_56": "1.2157",
+        "A_57_to_150": "-5.4032",
+        "A_151_plus": "-7.0308"
       },
-      "far_light_mean_abs_pct": "23.091",
+      "far_light_mean_abs_pct": "23.089",
       "O16_pct": "20.226",
       "residual_projection_MeV_diagnostic_only": {
-        "vol": "1.8845",
-        "surf": "-5.3329",
-        "asym": "-3.3919",
+        "vol": "1.8846",
+        "surf": "-5.333",
+        "asym": "-3.391",
         "coul": "-0.052583"
       }
     },
     "P+L": {
-      "mean_abs_pct": "7.21041",
-      "median_abs_pct": "7.30591",
-      "weighted_abs_pct": "7.47373",
+      "mean_abs_pct": "7.21071",
+      "median_abs_pct": "7.30622",
+      "weighted_abs_pct": "7.47408",
       "signed_mean_pct_by_band": {
-        "A_2_to_16": "-7.8689",
-        "A_17_to_56": "-2.2823",
-        "A_57_to_150": "-6.3208",
-        "A_151_plus": "-8.1852"
+        "A_2_to_16": "-7.8711",
+        "A_17_to_56": "-2.2827",
+        "A_57_to_150": "-6.3211",
+        "A_151_plus": "-8.1856"
       },
-      "far_light_mean_abs_pct": "12.052",
+      "far_light_mean_abs_pct": "12.05",
       "O16_pct": "20.226",
       "residual_projection_MeV_diagnostic_only": {
         "vol": "1.5006",
-        "surf": "-3.7938",
-        "asym": "-1.3829",
+        "surf": "-3.7939",
+        "asym": "-1.382",
         "coul": "-0.028663"
       }
     },
@@ -131,6 +135,5 @@
     "P4_asym_within_4": true,
     "P5_O16_unchanged": true
   },
-  "light_pass": true,
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "light_pass": true
 }

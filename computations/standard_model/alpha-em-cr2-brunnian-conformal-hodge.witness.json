@@ -1,0 +1,187 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T11:45:25.739833+00:00",
+  "commitSha": "ff76a7c039daaf85017ca39f04d22f3ff4e5afad",
+  "assertions": [
+    {
+      "name": "brunnian_proper_sublinks_4_1_vs_borromean_B3",
+      "computed": "0|6",
+      "expected": "0|6",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.proper_nonempty_sublinks_counts_and_general"
+    },
+    {
+      "name": "undeformed_q1_two_copy_borromean_zero_point_counterterm",
+      "computed": "-12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "-12",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.brunnian_q1_zero_point_and_proton_assembly"
+    },
+    {
+      "name": "gate1_falsified_q0_offset_formula_residual_85dps",
+      "computed": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.gate1_q_dependent_offset_falsification"
+    },
+    {
+      "name": "conformal_hodge_2d_1form_area_12pi_cancellation_residual_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.conformal_hodge_one_form_area_cancellation"
+    },
+    {
+      "name": "bring54_60x60_hodge_1_laplacian_ker_b1_vs_t0_trace_dim_C1",
+      "computed": "8|60",
+      "expected": "8|60",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.bring_54_quadrisection_euler_and_noncommutativity"
+    },
+    {
+      "name": "dodziuk_patodi_double_scaled_premise_uninstantiated_no_fit",
+      "computed": "none",
+      "expected": "none",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.DodziukPatodiDoubleScaledBridgePremise"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "alpha-em-cr2-brunnian-conformal-hodge",
+  "scriptFile": "alpha_em_cr2_brunnian_conformal_hodge_probe.py",
+  "scriptHash": "8a02300c977a",
+  "scriptCommitSha": "ff76a7c039daaf85017ca39f04d22f3ff4e5afad",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/alpha_em_cr2_brunnian_conformal_hodge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/alpha_em_cr2_brunnian_conformal_hodge_probe.py"
+  },
+  "description": "95/85-dps mpmath + DomainMatrix + symbolic probe for CR-2 (Closes #15391): Brunnian proper-sublink cluster count (0 on 4_1 vs 6 unlinks on B_3), undeformed q=1 zero-point -2 F_Bor(1) = -12, Gate-1 quantitative falsification of q_0-evaluated (-12 h^2)/(4 hbar_{q_0}^2) = -3(q_0 + 1)^2 = -13.3561346... (-738.57 ppm miss on m_p/m_e), conformal (d,p)=(2,1) cancellation of Area_hyp(Sigma_4) = 12*pi giving mu_1 = 1/(8*pi), and explicit 60x60 Bring {5,4} combinatorial Hodge 1-Laplacian verifying dim ker(Delta_1^(0)) = 8 = b_1(Sigma_4) vs fixed-mesh t->0+ trace 60.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "probe": "alpha-em-cr2-brunnian-conformal-hodge",
+    "target": "CR-2 (Closes #15391): Gate-1 Fixed CR-B Brunnian q=1 Zero-Point -12 (with -3(q_0+1)^2 Falsification) and CR-C Conformal (d,p)=(2,1) Hodge Area(Sigma_4) Cancellation",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.lean",
+    "work_dps": 95,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_field_note": "q(x) > 1 is a locally varying substrate deformation field across cosmic and gravitational patches; q_0 is solely our local ambient patch benchmark.",
+    "local_ambient_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "all_invariants_exact": true,
+    "part_a_cr_b_brunnian_zero_point_and_gate1_falsification": {
+      "all_exact": true,
+      "proper_sublinks_4_1_count": 0,
+      "proper_sublinks_borromean_B3_count": 6,
+      "proper_sublinks_B3_by_cardinality": {
+        "1": 3,
+        "2": 3
+      },
+      "f_bor_at_q1_85dps": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "two_copy_q1_zero_point_counterterm_85dps": "-12.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "muon_prediction_m_mu_over_m_e_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "muon_prediction_codata_offset_ppb_85dps": "211.2058644586770057185850133093863443135857218496173818651713242098419240527665363975",
+      "proton_anchor_at_minus12_residual_85dps": "3.835229269763848869606071839833027846074387119140194972743397747802425980251340512859e-93",
+      "falsified_q0_offset_neg3_q0_plus_1_sq_85dps": "-13.35602885900857663935942811427152183379603899999247182088674621959264587003927727182",
+      "falsified_offset_formula_residual_85dps": "1.498136433501503464689871812434776502372807468414138661227889745235322648535679887836e-95",
+      "falsified_offset_shift_from_minus12_85dps": "-1.356028859008576639359428114271521833796038999992471820886746219592645870039277271825",
+      "falsified_m_p_over_m_e_85dps": "1834.796644566991423360640571885728478166203961000007528179113253780407354129960722728",
+      "falsified_m_p_over_m_e_error_ppm_85dps": "-738.5163982461324738144885626439134923230492458416897896802432012083900750471543712719"
+    },
+    "part_b_cr_c_conformal_hodge_and_bring54_laplacian": {
+      "all_exact": true,
+      "conformal_exponents_d2_p012": {
+        "0": 2,
+        "1": 0,
+        "2": -2
+      },
+      "bring_hyperbolic_area_12pi_85dps": "37.69911184307751886155172059935403461036603279250126985169933510769379687543450798354",
+      "seeley_dewitt_a0_1_over_4pi_85dps": "0.07957747154594766788444188168625718101722982287022822437383367202944839881711326754506",
+      "one_loop_mu1_1_over_8pi_85dps": "0.03978873577297383394222094084312859050861491143511411218691683601472419940855663377253",
+      "max_conformal_area_cancellation_residual_85dps": "0.0",
+      "bring54_VEF": [
+        30,
+        60,
+        24
+      ],
+      "cochain_d1_mul_d0_eq_zero": true,
+      "rank_d0": 29,
+      "rank_d1": 23,
+      "rank_hodge_1_laplacian_60x60": 52,
+      "dim_ker_hodge_1_laplacian_b1": 8,
+      "fixed_mesh_t0_heat_trace_dim_C1": 60,
+      "trace_hodge_1_laplacian": 240,
+      "subdivision_levels_N0_to_N4": [
+        {
+          "level_N": 0,
+          "V_N": 30,
+          "E_N": 60,
+          "F_N": 24,
+          "chi_N": -6
+        },
+        {
+          "level_N": 1,
+          "V_N": 114,
+          "E_N": 240,
+          "F_N": 120,
+          "chi_N": -6
+        },
+        {
+          "level_N": 2,
+          "V_N": 474,
+          "E_N": 960,
+          "F_N": 480,
+          "chi_N": -6
+        },
+        {
+          "level_N": 3,
+          "V_N": 1914,
+          "E_N": 3840,
+          "F_N": 1920,
+          "chi_N": -6
+        },
+        {
+          "level_N": 4,
+          "V_N": 7674,
+          "E_N": 15360,
+          "F_N": 7680,
+          "chi_N": -6
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

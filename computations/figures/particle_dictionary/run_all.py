@@ -1,4 +1,4 @@
-"""Regenerate everything from particle-dictionary.json, or with --check fail if any generated file is stale.
+"""Regenerate everything from crates/qou-particles/catalogue.json (the one source), or with --check fail if any generated file is stale.
 Order: check_dictionary (claims; writes dictionary.witness.json), then the annex grid, the ladder, the
 simulator presets and tiles, and the Lean checks."""
 import os, subprocess, sys, hashlib

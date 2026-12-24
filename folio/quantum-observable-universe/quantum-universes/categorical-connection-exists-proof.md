@@ -9,4 +9,4 @@ $1 \otimes ab - ab \otimes 1 = (a \otimes 1)(1 \otimes b - b \otimes 1) + (1 \ot
 
 *Item 2.* Given a derivation $\delta \colon A \to M$, the $R$-bilinear map $(x, y) \mapsto x\,\delta(y)$ induces an $A$-linear map $A \otimes_R A \to M$; it sends $1 \otimes a - a \otimes 1$ to $\delta(a) - a\,\delta(1) = \delta(a)$, and it kills $I^2$ by the Leibniz rule for $\delta$. It descends to $\varphi \colon \Omega^1(A) \to M$ with $\varphi(da) = \delta(a)$, which is existence. Uniqueness follows from item 3: two $A$-linear maps that agree on every $da$ agree on the span of the $da$, which is all of $\Omega^1(A)$. $\blacksquare$
 
-Lean: `QOU.CategoricalConnection.exists_kaehler_universal`, from Mathlib's `KaehlerDifferential.D` (item 1), `Derivation.liftKaehlerDifferential` with `liftKaehlerDifferential_comp` and `liftKaehlerDifferential_unique` (item 2), and `KaehlerDifferential.span_range_derivation` (item 3).
+The three items are the standard universal property of Kähler differentials.

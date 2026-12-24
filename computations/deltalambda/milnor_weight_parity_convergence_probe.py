@@ -137,7 +137,11 @@ def main() -> int:
     wb.add_assertion("deficit_bar_even", computed=str(bool(bar_even)), expected="True")
     wb.add_assertion("all_weight_orders_exceed_deficit", computed=str(bool(all_weight_subleading)), expected="True")
     wb.add_assertion("all_signs_equal_convergence", computed=str(bool(all_signs_equal)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact symbolic sympy parity check of Milnor deficit sign (-1)^{A-1} vs weight bar-sign (-1)^{n-1}; no numeric q0 evaluation",
+    })
 
     print("=== Milnor deficit sign vs weight bar-parity: convergence, NOT derivation ===")
     print(f"A. Borromean deficit h⁴(3+h²)/(h²+4): leading power = {lead_pow} (=h⁴=h^2(A-1)); "

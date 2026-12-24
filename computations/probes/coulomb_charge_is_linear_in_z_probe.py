@@ -2,6 +2,16 @@
 """
 Probe — QOU DOES derive Coulomb. It is Q = 2Z, linear in charge, and that is the gap.
 
+⚠ **Superseded premise (note added 2026-12-15, bean qou-ontj).**  The split
+this probe quotes below, E_cross = ½(n₊+n₋)(q+q⁻¹) + Q·(q−q⁻¹), does not
+reconstruct E_cross = n₊q − n₋q⁻¹ when n₋ > 0
+(docs/audits/2026-08-08-convention-slip-class-sweep-force-channels.md §3).
+`coulomb-charge.md` now states the corrected split: the writhe ½(n₊−n₋)
+multiplies (q+q⁻¹) (symmetric, strong) and the crossing count ½(n₊+n₋)
+multiplies (q−q⁻¹) (antisymmetric, Coulomb), so Q = ½(n₊−n₋) is the
+coefficient of the strong channel.  The ratio tanh(ln q) below holds only for
+n₋ = 0.  Exploratory; no production compute uses this split.
+
 ## RETRACTION FIRST
 
 `collective_term_shape_degeneracy_probe.py` (mine, same branch) states that the
@@ -138,6 +148,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _Path, _bridge
 
 import sys
@@ -147,8 +158,7 @@ from q_parameter import Q_50_DIGIT_STR as Q50
 from _precision import set_compute_dps  # noqa: E402
 
 A_COULOMB = "0.697"
-CASES = [("4He", 2, 2), ("12C", 6, 6), ("40Ca", 20, 20),
-         ("56Fe", 26, 30), ("90Zr", 40, 50), ("208Pb", 82, 126)]
+CASES = [(_lab, *_nuclide(_lab).zn) for _lab in ("4He", "12C", "40Ca", "56Fe", "90Zr", "208Pb")]
 
 
 def main() -> int:

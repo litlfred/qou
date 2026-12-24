@@ -5,13 +5,26 @@ RationalStateIntegralCuspTorsionBringHomologyGoldenDilogCostinTransseriesBridge
 Beans: qou-fadm, qou-fiaf, qou-fkmt, qou-hrq0, qou-i3uy
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import hashlib
 import json
 from pathlib import Path
 from mpmath import mp
 
-mp.dps = 80
+if str(Path(__file__).resolve().parent.parent) not in _qou_sys.path:
+    _qou_sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
+
+set_compute_dps(max(80, mp.dps))
 
 
 def verify_rational_state_integral() -> dict:
@@ -123,9 +136,9 @@ def verify_golden_dilog_quartic_vs_classical() -> dict:
     diff_classical = mp.fabs(lhs_classical - rhs_classical)
     assert diff_classical < mp.mpf("1e-70")
 
-    # Root r_0 of r^4 - 3r^3 + 4r^2 - 2r + 1 = 0 in the upper half-plane:
-    # Note: (r^2 - (3/2)r + 1)^2 - (1/4)(r - 1)^2 + ...; find exact roots via polyroots
-    roots = mp.polyroots([1, -3, 4, -2, 1])
+    # Root r_0 of r^4 - 3r^3 + 4r^2 - 2r + 1 = 0 in the upper half-plane
+    # (exact algebraic roots over Q via exact_algebraic, sdx8).
+    roots = all_roots_mp([1, -3, 4, -2, 1])
     target_pi_sq_100 = (mp.pi ** 2) / 100
     matched_root = None
     min_err = mp.mpf("1")
@@ -202,6 +215,8 @@ def main() -> None:
         "scriptHash": script_sha256,
         "dps": int(mp.dps),
         "mpmathDps": int(mp.dps),
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure dilogarithm/state-integral/Bring-homology identities; no substrate q_0",
         "precisionDps": int(mp.dps),
         "allPassed": all_passed,
         "allAssertionsPassed": all_passed,
@@ -215,7 +230,7 @@ def main() -> None:
     }
 
     out_path = Path(args.out)
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(out_path, payload, indent=2, ensure_ascii=True)
     print(f"Wrote witness to {out_path} (allPassed={all_passed}, dps={mp.dps})")
 
 

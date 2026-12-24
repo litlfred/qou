@@ -35,7 +35,7 @@ $H_2(q) \subset H_n(q)$, so its trace in $H_n$ for any $n \geq 2$
 coincides with the trace in $H_2$ — no stabilisation factor enters
 because no new crossing is adjoined.
 
-## Taylor expansion at $q = 1 + \varepsilon$
+**Taylor expansion at $q = 1 + \varepsilon$**
 
 Split off the polynomial part by division:
 

@@ -65,6 +65,35 @@ theorem defect_change_of_lift (hcent : ∀ x : G', π x = 1 → ∀ y : G', x * 
         rw [mul_assoc (β a b * β b c), hci a c]
         simp only [mul_assoc]
 
+/-- **The defect class obstructs the lift.** For lifts `ξ` of `g`, the defect is the
+    coboundary of a band-valued cochain exactly when some other lifts `ξ'` of `g` have
+    trivial defect, i.e. glue to a cocycle upstairs. So the class of the defect in
+    `H²` vanishes if and only if `g` lifts. -/
+-- Ref: [leitner2026] lifting-and-descent/quantum-characteristic-classes-exists-proof.md
+theorem defect_coboundary_iff_lift (hcent : ∀ x : G', π x = 1 → ∀ y : G', x * y = y * x)
+    {g : I → I → G} (ξ : I → I → G') (hξ : ∀ a b, π (ξ a b) = g a b) :
+    (∃ β : I → I → G', (∀ a b, π (β a b) = 1) ∧
+        ∀ a b c, defect ξ a b c = β a b * β b c * (β a c)⁻¹) ↔
+      ∃ ξ' : I → I → G', (∀ a b, π (ξ' a b) = g a b) ∧ ∀ a b c, defect ξ' a b c = 1 := by
+  constructor
+  · rintro ⟨β, hβ, hd⟩
+    refine ⟨fun x y => (β x y)⁻¹ * ξ x y, fun a b => by simp [map_mul, map_inv, hβ, hξ],
+      fun a b c => ?_⟩
+    have hsplit : ξ = fun x y => β x y * ((β x y)⁻¹ * ξ x y) := by
+      funext x y; group
+    have h := defect_change_of_lift π hcent (fun x y => (β x y)⁻¹ * ξ x y) β hβ a b c
+    rw [← hsplit, hd a b c] at h
+    exact (mul_eq_left.mp h.symm)
+  · rintro ⟨ξ', hξ', hd'⟩
+    refine ⟨fun x y => ξ x y * (ξ' x y)⁻¹, fun a b => by simp [map_mul, map_inv, hξ, hξ'],
+      fun a b c => ?_⟩
+    have hsplit : ξ = fun x y => ξ x y * (ξ' x y)⁻¹ * ξ' x y := by
+      funext x y; group
+    have h := defect_change_of_lift π hcent ξ' (fun x y => ξ x y * (ξ' x y)⁻¹)
+      (fun a b => by simp [map_mul, map_inv, hξ, hξ']) a b c
+    rw [← hsplit, hd' a b c, mul_one] at h
+    exact h
+
 end QuantumCharClasses
 
 end QOU

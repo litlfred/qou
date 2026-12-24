@@ -142,8 +142,8 @@ def main() -> int:
 
     # Nucleon H₃ traces from the transfer path (A=1 ⇒ no interfaces ⇒
     # tr_atom = tr_free = tr_nucleon). Same engine as binding_canonical.
-    tr_p, tr_p_free, _, _ = tr_m_atom_zn(1, 0, dps=50)
-    tr_n, tr_n_free, _, _ = tr_m_atom_zn(0, 1, dps=50)
+    tr_p, tr_p_free, _, _ = tr_m_atom_zn(1, 0, dps=50, max_rows=2)
+    tr_n, tr_n_free, _, _ = tr_m_atom_zn(0, 1, dps=50, max_rows=2)
     assert abs(tr_p - tr_p_free) < mp.mpf("1e-45")
     assert abs(tr_n - tr_n_free) < mp.mpf("1e-45")
     print(f"tr_p = {mp.nstr(tr_p, 30)}")
@@ -168,12 +168,12 @@ def main() -> int:
         B_pred = qb * tr_free * (1 - prod_f)
 
         # independent cross-check vs the transfer path (full H_{3A} trace)
-        tr_a_tr, tr_f_tr, _, _ = tr_m_atom_zn(Z, N, dps=50)
+        tr_a_tr, tr_f_tr, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         B_pred_transfer = qb * (tr_f_tr - tr_a_tr)
         rel_vs_transfer = abs(B_pred - B_pred_transfer) / abs(B_pred_transfer)
         w.add_assertion(
             name=f"closed_form_B_matches_transfer_{name}",
-            computed=float(rel_vs_transfer), expected=0.0, tolerance=1e-18,
+            computed=rel_vs_transfer, expected=0, tolerance=1e-18,
             source="B from the closed form vs B from the independent "
                    "transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ "
                    "in the canonical word vs 50-digit δ(q₀) here)",
@@ -220,7 +220,7 @@ def main() -> int:
         sum_err = abs(total - B_pred)
         w.add_assertion(
             name=f"expansion_sums_exactly_to_B_pred_{name}",
-            computed=float(sum_err), expected=0.0, tolerance=1e-40,
+            computed=sum_err, expected=0, tolerance=1e-40,
             source="finite inclusion–exclusion identity "
                    "1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps",
         )

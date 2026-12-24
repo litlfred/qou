@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-leaves-are-cells-corrected-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fl-leaves-are-cells-corrected-scope",
+  "kind": "remark",
+  "title": "What the corrected Theorem 5.7 does not say",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells-corrected",
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-bruhat-quatrisson-flag"
+  ],
+  "interprets": "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells-corrected",
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "fl-leaves-are-cells-corrected-scope.md",
+  "provenance": "authored"
+}

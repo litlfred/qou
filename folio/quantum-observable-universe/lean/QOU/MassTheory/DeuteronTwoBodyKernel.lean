@@ -35,7 +35,7 @@ The `bring_color_weighted` convention (owner ruling R3) fixes
   `t = ½ − δ(q)/4`,  `δ(q) = (q−1)²(1−q⁻⁴)/3`
 
 — the *bar-symmetric* weight `½`, split by the leading flavour asymmetry
-`δ = Δm/M_N` conjectured in `conj:flavor-split-aether-mass`.
+`δ = Δm/M_N` conjectured in `ident:flavor-split-aether-mass`.
 
 Per the transcendental boundary ruling (`qou-dk7p`), this algebraic module works
 over an arbitrary ordered field `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`
@@ -68,7 +68,7 @@ proved here is a **scope-(a) scope-limited negative**:
 ## References
 
 - [jones1987] https://doi.org/10.2307/1971403
-- [leitner2026] conj:flavor-split-aether-mass (leading `δ(q)`)
+- [leitner2026] ident:flavor-split-aether-mass (leading `δ(q)`)
 - [leitner2026] `QOU.QBeta.WritheNormalisation` (writhe factor, sorry-free)
 - docs/audits/2026-08-25-low-isotope-binding-error-staleness-vs-gap.md §6 GAP-1
 - computations/mass_binding_dashboard.py `_bond_type_L` (production form)
@@ -93,7 +93,7 @@ def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 def hq (q : K) : K := QStep.stepTwo q q⁻¹
 
 /-- Leading flavour split `δ(q) = (q−1)²·(1 − q⁻⁴)/3`
-(`conj:flavor-split-aether-mass`, `_li_2_q_util.flavor_split_leading`). -/
+(`ident:flavor-split-aether-mass`, `_li_2_q_util.flavor_split_leading`). -/
 def flavorDelta (q : K) : K := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 
 /-- Interface factor of the p–n bond at colour weight `t`:

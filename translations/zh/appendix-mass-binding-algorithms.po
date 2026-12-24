@@ -42,5 +42,14 @@ msgstr "壳层结构与重原子转移矩阵示例"
 
 #: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
 msgctxt "title"
-msgid "Exact $5_2$ trace-field and Habiro star identities"
-msgstr "精确的 $5_2$ 迹域与叶广星恒等式"
+msgid "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum"
+msgstr "精确 $5_2$ 迹域、鞍点求和规则与手征谱"
+
+#: folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts
+msgctxt "title"
+msgid "Unimodular Stokes matrices, level-seven transport, and collision-height certificates"
+msgstr "幺模 Stokes 矩阵、七阶输运与碰撞高度证书"
+
+#~ msgctxt "title"
+#~ msgid "Exact $5_2$ trace-field and Habiro star identities"
+#~ msgstr "精确的 $5_2$ 迹域与叶广星恒等式"

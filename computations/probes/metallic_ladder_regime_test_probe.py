@@ -116,6 +116,7 @@ growth-rate conclusions are f64 on well-separated quantities.
 """
 from __future__ import annotations
 
+import json
 import math
 import sys
 import warnings
@@ -135,6 +136,7 @@ import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.optimize import linprog  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from pyhecke.gram import _hm_mp, gram_matrix_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
@@ -144,8 +146,8 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
-H_Q0 = float(q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps))
+set_compute_dps(85)
+H_Q0 = q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps)
 
 
 def delta_n(n: int) -> float:
@@ -222,12 +224,12 @@ def main() -> int:
     # ── A1. 1 < q < phi is exactly h < 1 ──────────────────────────────
     phi = (1 + mp.sqrt(5)) / 2
     h_phi = phi - 1 / phi
-    ok = abs(float(h_phi) - 1.0) < 1e-30 and H_Q0 < 1.0
+    ok = bool(abs(h_phi - 1) < mp.mpf("1e-30") and H_Q0 < 1)
     print("\n  1. the constraint, translated")
     print(f"     phi = {mp.nstr(phi, 20)}   1/phi = phi - 1")
     print(f"     h(phi) = phi - 1/phi = {mp.nstr(h_phi, 20)}")
     print(f"     h strictly increasing (dh/dq = 1 + 1/q^2 > 0)")
-    print(f"     => 1 < q < phi  <=>  0 < h < 1;   h(q_0) = {H_Q0:.10f}")
+    print(f"     => 1 < q < phi  <=>  0 < h < 1;   h(q_0) = {mp.nstr(H_Q0, 11)}")
     print("\n     the metallic ladder delta_n = (n + sqrt(n^2+4))/2:")
     for n in range(1, 5):
         print(f"        delta_{n} = {delta_n(n):.15f}   h = {n}"
@@ -235,7 +237,7 @@ def main() -> int:
     print(f"\n  A1  1 < q_0 < phi is exactly 0 < h < 1 .................. "
           f"{'PASS' if ok else 'FAIL'}")
     assertions.append(("golden_bound_is_h_below_one", ok,
-                       f"h(phi) = {mp.nstr(h_phi, 12)}; h(q_0) = {H_Q0:.10f}"))
+                       f"h(phi) = {mp.nstr(h_phi, 12)}; h(q_0) = {mp.nstr(H_Q0, 11)}"))
 
     # ── A2. The Gram signature is constant across every rung ──────────
     print("\n  2. Gram signature across the rungs (the SDP cone's shape)")
@@ -294,9 +296,10 @@ def main() -> int:
                        f"obj peak {p_obj[0]}, trM_free peak {p_trm[0]}"))
 
     # ── A4. q_c is far outside the patch, so K is always entangled ────
-    q_c = 3.458099300032797192042069
+    _qc_wit = json.loads((COMP / "k-versus-selected-operator.witness.json").read_text(encoding="utf-8"))
+    q_c = float(_qc_wit["data"]["q_c"])
     h_c = q_c - 1 / q_c
-    ok = h_c > 3.0 and H_Q0 < 1.0
+    ok = bool(h_c > 3.0 and H_Q0 < 1)
     print("\n  4. what the bound DOES secure")
     print(f"     q_c = {q_c:.15f}   h(q_c) = {h_c:.6f}")
     print(f"     the bound is h < 1, so q_c sits {h_c:.2f}x beyond it,")
@@ -363,7 +366,7 @@ def main() -> int:
                 "count. See metallic_silver_coincidence_weighting_probe.py. "
                 "No fit; no B_AME; nothing wired.")
             wb.add_data("h_of_phi", "1")
-            wb.add_data("h_of_q0", f"{H_Q0:.12f}")
+            wb.add_data("h_of_q0", mp.nstr(H_Q0, 50))
             wb.add_data("metallic_ladder",
                         {str(n): f"{delta_n(n):.15f}" for n in range(1, 5)})
             wb.add_data("gram_signatures_seen", [list(u) for u in uniq])

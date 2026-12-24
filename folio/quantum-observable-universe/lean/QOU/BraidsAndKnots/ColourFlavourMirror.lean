@@ -18,33 +18,35 @@ A q-antisymmetric flavour part instead gives eigenvalue `q⁻²`, not `−1`
 (`singlet_antisym_eigen`). No numerical input enters.
 
 Flavour is an arbitrary `K`-module with two linear braid operators; colour states are
-`M`-valued colour tensors `Fin 3 → Fin 3 → Fin 3 → M`.
+`M`-valued colour tensors `Fin 3 → Fin 3 → Fin 3 → M`. `K` is any commutative ring and `q` a
+unit, with `q⁻¹ = Ring.inverse q` (`qou-lean-rules` §7c); over a field `Ring.inverse = (·)⁻¹`
+(`Ring.inverse_eq_inv'`) and `IsUnit q ↔ q ≠ 0`.
 -/
 
 namespace QOU.Braiding.ColourFlavourMirror
 
 open QOU.Braiding.JimboGl3Singlet
 
-variable {K : Type*} [Field K] {M : Type*} [AddCommGroup M] [Module K M]
+variable {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M]
 
 /-- Colour ⊗ flavour states on three strands. -/
 abbrev St (M : Type*) := Fin 3 → Fin 3 → Fin 3 → M
 
 /-- Jimbo's braiding on `M`-valued colour 2-tensors. -/
-def RM (q : K) (v : Fin 3 → Fin 3 → M) : Fin 3 → Fin 3 → M := fun a b =>
-  if a = b then q • v a a else v b a + (if b < a then (q - q⁻¹) • v a b else 0)
+noncomputable def RM (q : K) (v : Fin 3 → Fin 3 → M) : Fin 3 → Fin 3 → M := fun a b =>
+  if a = b then q • v a a else v b a + (if b < a then (q - Ring.inverse q) • v a b else 0)
 
 /-- Colour braiding on strands 1, 2. -/
-def RM12 (q : K) (w : St M) : St M := fun a b c => RM q (fun x y => w x y c) a b
+noncomputable def RM12 (q : K) (w : St M) : St M := fun a b c => RM q (fun x y => w x y c) a b
 
 /-- Colour braiding on strands 2, 3. -/
-def RM23 (q : K) (w : St M) : St M := fun a b c => RM q (fun x y => w a x y) b c
+noncomputable def RM23 (q : K) (w : St M) : St M := fun a b c => RM q (fun x y => w a x y) b c
 
 /-- Tensor strand braid `X₁₂ = Ř₁₂ ⊗ B₁`. -/
-def X12 (q : K) (B : M →ₗ[K] M) (w : St M) : St M := fun a b c => B (RM12 q w a b c)
+noncomputable def X12 (q : K) (B : M →ₗ[K] M) (w : St M) : St M := fun a b c => B (RM12 q w a b c)
 
 /-- Tensor strand braid `X₂₃ = Ř₂₃ ⊗ B₂`. -/
-def X23 (q : K) (B : M →ₗ[K] M) (w : St M) : St M := fun a b c => B (RM23 q w a b c)
+noncomputable def X23 (q : K) (B : M →ₗ[K] M) (w : St M) : St M := fun a b c => B (RM23 q w a b c)
 
 /-- Pure state `ε ⊗ f`. -/
 def pure (e : T3 K) (f : M) : St M := fun a b c => e a b c • f
@@ -66,35 +68,35 @@ theorem pure_eps_inj (q : K) {g h : M} (H : pure (eps q) g = pure (eps q) h) : g
   have := congrFun (congrFun (congrFun H 0) 1) 2
   simpa [pure, eps_012] using this
 
-theorem X12_singlet (q : K) (hq : q ≠ 0) (B : M →ₗ[K] M) (f : M) :
-    X12 q B (pure (eps q) f) = pure (eps q) ((-q⁻¹) • B f) := by
+theorem X12_singlet (q : K) (hq : IsUnit q) (B : M →ₗ[K] M) (f : M) :
+    X12 q B (pure (eps q) f) = pure (eps q) ((-Ring.inverse q) • B f) := by
   funext a b c
   simp only [X12, RM12_pure, R12_eps q hq, pure, map_smul, smul_smul]
   rw [mul_comm]
 
-theorem X23_singlet (q : K) (hq : q ≠ 0) (B : M →ₗ[K] M) (f : M) :
-    X23 q B (pure (eps q) f) = pure (eps q) ((-q⁻¹) • B f) := by
+theorem X23_singlet (q : K) (hq : IsUnit q) (B : M →ₗ[K] M) (f : M) :
+    X23 q B (pure (eps q) f) = pure (eps q) ((-Ring.inverse q) • B f) := by
   funext a b c
   simp only [X23, RM23_pure, R23_eps q hq, pure, map_smul, smul_smul]
   rw [mul_comm]
 
 /-- One generator: `X (ε ⊗ f) = −(ε ⊗ f)` iff `B f = q f`. -/
-theorem neg_one_iff (q : K) (hq : q ≠ 0) (B : M →ₗ[K] M) (f : M) :
-    pure (eps q) ((-q⁻¹) • B f) = pure (eps q) (-f) ↔ B f = q • f := by
+theorem neg_one_iff (q : K) (hq : IsUnit q) (B : M →ₗ[K] M) (f : M) :
+    pure (eps q) ((-Ring.inverse q) • B f) = pure (eps q) (-f) ↔ B f = q • f := by
   constructor
   · intro H
     have h1 := pure_eps_inj q H
-    have h2 : q • ((-q⁻¹) • B f) = q • (-f) := by rw [h1]
+    have h2 : q • ((-Ring.inverse q) • B f) = q • (-f) := by rw [h1]
     rw [smul_smul, smul_neg] at h2
-    simp only [mul_neg, mul_inv_cancel₀ hq, neg_smul, one_smul, neg_inj] at h2
+    simp only [mul_neg, Ring.mul_inverse_cancel q hq, neg_smul, one_smul, neg_inj] at h2
     exact h2
   · intro H
     rw [H, smul_smul]
-    simp [inv_mul_cancel₀ hq]
+    simp [Ring.inverse_mul_cancel q hq]
 
 /-- **Colour-singlet slice of quantum skew Howe duality.** The state `ε_q ⊗ f` is
 q-exterior (`X₁₂ = X₂₃ = −1` on it) iff its flavour part is totally q-symmetric. -/
-theorem singlet_exterior_iff (q : K) (hq : q ≠ 0) (B₁ B₂ : M →ₗ[K] M) (f : M) :
+theorem singlet_exterior_iff (q : K) (hq : IsUnit q) (B₁ B₂ : M →ₗ[K] M) (f : M) :
     (X12 q B₁ (pure (eps q) f) = -pure (eps q) f ∧ X23 q B₂ (pure (eps q) f) = -pure (eps q) f)
       ↔ (B₁ f = q • f ∧ B₂ f = q • f) := by
   have hneg : -pure (eps q) f = pure (eps q) (-f) := by
@@ -102,18 +104,18 @@ theorem singlet_exterior_iff (q : K) (hq : q ≠ 0) (B₁ B₂ : M →ₗ[K] M) 
   rw [X12_singlet q hq, X23_singlet q hq, hneg, neg_one_iff q hq, neg_one_iff q hq]
 
 /-- A q-antisymmetric flavour part (`B f = −q⁻¹ f`) gives the eigenvalue `q⁻²`. -/
-theorem singlet_antisym_eigen (q : K) (hq : q ≠ 0) (B : M →ₗ[K] M) (f : M)
-    (hf : B f = (-q⁻¹) • f) :
-    X12 q B (pure (eps q) f) = pure (eps q) ((q⁻¹ ^ 2) • f) := by
+theorem singlet_antisym_eigen (q : K) (hq : IsUnit q) (B : M →ₗ[K] M) (f : M)
+    (hf : B f = (-Ring.inverse q) • f) :
+    X12 q B (pure (eps q) f) = pure (eps q) ((Ring.inverse q ^ 2) • f) := by
   rw [X12_singlet q hq, hf, smul_smul]
   congr 2
   ring
 
 /-- And `q⁻² ≠ −1` when `q² + 1 ≠ 0`, so such a state is not q-exterior. -/
-theorem inv_sq_ne_neg_one (q : K) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) : q⁻¹ ^ 2 ≠ -1 := by
+theorem inv_sq_ne_neg_one (q : K) (hq : IsUnit q) (h : q ^ 2 + 1 ≠ 0) : Ring.inverse q ^ 2 ≠ -1 := by
   intro H
   apply h
-  have : q ^ 2 * q⁻¹ ^ 2 = 1 := by rw [← mul_pow, mul_inv_cancel₀ hq, one_pow]
+  have : q ^ 2 * Ring.inverse q ^ 2 = 1 := by rw [← mul_pow, Ring.mul_inverse_cancel q hq, one_pow]
   rw [H] at this
   linear_combination -this
 
@@ -121,12 +123,12 @@ theorem inv_sq_ne_neg_one (q : K) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) : q⁻¹ 
 `ε_q ⊗ f` is `q`-exterior exactly when `f` is a `q`-eigenvector of both `B₁` and `B₂`; and if
 `B₁ f = −q⁻¹ f`, then `X₁` scales `ε_q ⊗ f` by `q⁻²`, which differs from `−1` when
 `q² + 1 ≠ 0`. -/
-theorem colour_singlet_exterior_flavour_symmetric (q : K) (hq : q ≠ 0) (B₁ B₂ : M →ₗ[K] M)
+theorem colour_singlet_exterior_flavour_symmetric (q : K) (hq : IsUnit q) (B₁ B₂ : M →ₗ[K] M)
     (f : M) :
     ((X12 q B₁ (pure (eps q) f) = -pure (eps q) f ∧ X23 q B₂ (pure (eps q) f) = -pure (eps q) f)
       ↔ (B₁ f = q • f ∧ B₂ f = q • f)) ∧
-    (B₁ f = (-q⁻¹) • f → X12 q B₁ (pure (eps q) f) = pure (eps q) ((q⁻¹ ^ 2) • f)) ∧
-    (q ^ 2 + 1 ≠ 0 → q⁻¹ ^ 2 ≠ -1) :=
+    (B₁ f = (-Ring.inverse q) • f → X12 q B₁ (pure (eps q) f) = pure (eps q) ((Ring.inverse q ^ 2) • f)) ∧
+    (q ^ 2 + 1 ≠ 0 → Ring.inverse q ^ 2 ≠ -1) :=
   ⟨singlet_exterior_iff q hq B₁ B₂ f, singlet_antisym_eigen q hq B₁ f,
     inv_sq_ne_neg_one q hq⟩
 

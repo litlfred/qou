@@ -67,8 +67,7 @@ import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import partitions_of, standard_young_tableaux  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = 300
+set_compute_dps(max(300, mp.mp.dps))
 _PTS = [mp.mpf(3) ** -13, mp.mpf(3) ** -15, mp.mpf(3) ** -17]
 _ZERO = mp.mpf(10) ** -250
 INF = None

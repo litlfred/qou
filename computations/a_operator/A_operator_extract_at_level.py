@@ -98,6 +98,32 @@ operator-valued combiner falls back to markov_peel (see
 approach is the long-term path.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 
 # Path bridge (subdirectory refactor — Phase 5, 2026-06-02).
@@ -123,13 +149,16 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps, fmt  # noqa: E402
 from char_fast import _compiled_sigmas, chi_lambda_fast  # noqa: E402
 from lr_coefficients import get_lr_table, partitions_of  # noqa: E402
-from q_parameter import Q as Q_FLOAT  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from canonical_braid_crossings import d_for_ctype  # noqa: E402
 
-Q0 = float(Q_FLOAT)
-H = Q0 - 1.0 / Q0   # h = q − q⁻¹ at q_0
+set_compute_dps(85)
+Q0_MP = q_at(85)
+Q0 = float(Q0_MP)
+H = float(Q0_MP - 1 / Q0_MP)   # h = q − q⁻¹ at q_0
 
 # Interface coefficients, DERIVED from the canonical classifier rather than
 # typed here. The comment above this table used to say it followed "the standard
@@ -465,7 +494,7 @@ def main() -> int:
         .add_parameter("K_inner", K_i)
         .add_parameter("K_block", K_b)
         .add_parameter("K_total", K_i * K_b)
-        .add_parameter("q_0", Q0)
+        .add_parameter("q_0", fmt(Q0_MP, strip_zeros=True))
         .add_data("n_partitions", len(parts_outer))
         .add_data("n_consistent", n_consistent)
         .add_data("n_underdetermined", n_underdet)
@@ -499,7 +528,7 @@ def main() -> int:
                 "deuteron cannot arise. Closes that bean's surviving item.",
         })
     )
-    out = builder.save()
+    out = _save_silent_witness(builder)
     print(f"  Witness: {out.name}")
     return 0
 

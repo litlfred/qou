@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e244bc0fb987",
+          "ts": "ba3bf51f017a",
+          "lean": "fe45117b768d",
+          "lean_statement": "6a603a04e085"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-y2nen6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:51:13.616Z",
+        "reviewed_sha": "b13279c67b9bd2b68f561848a7318c31e37a9fb1",
+        "notes": "Independent reviewer (separate agent): items 1-3 match garside_mul_gen, halfTwist_mul_eq_fold_mul, halfTwist_sq_commute, halfTwist_isUnit, fold_fixed_iff_commute; Delta = Q_n...Q_1 matches garsideList, theta = i.rev; item 3 assumes q invertible as the Lean does; proof checked by hand and explains the argument. Warns (title indexing, base case) applied before this entry. Lean sorry-free, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:51:13.616Z"
+}

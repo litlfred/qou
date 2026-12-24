@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wick-wightman-wigner1952",
+  "type": "article",
+  "title": "The intrinsic parity of elementary particles",
+  "author": [
+    {
+      "family": "Wick",
+      "given": "G. C."
+    },
+    {
+      "family": "Wightman",
+      "given": "A. S."
+    },
+    {
+      "family": "Wigner",
+      "given": "E. P."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "88",
+  "page": "101",
+  "issued": {
+    "date-parts": [
+      [
+        1952
+      ]
+    ]
+  },
+  "note": "Origin of superselection rules. Cited for premise N (a definite-charge functional factors through one weight sector). Read via B. Roberts' LSE lecture notes; the paper itself not opened; UNVERIFIED: issue and DOI."
+}

@@ -41,12 +41,12 @@ ordered-commutative-ring formalization (`0 ℝ/ℂ`, `0 [Field]`, `0 field_simp`
      cleared `B_eff = 1 + 3 g_A^{(0)}(q)²` (`mirrorHalf_su4_casimir_three`) over every `[CommRing R]`.
    - Formalizes the Mayer–Jensen open-subshell single-particle degeneracy product
      `mayerJensenDegProd(2 j_n, 2 j_p) = (2 j_n + 1)(2 j_p + 1)` and pair factor
-     `S_MJ(j_n, j_p) = 1 / ((2 j_n + 1)(2 j_p + 1))` (`1/48` on `¹³⁷Cs`, `1/12` on `⁹⁰Sr`,
-     `1/32` on `⁶⁰Co`, `1/100` on `²¹⁰Bi`).
+     `S_MJ(j_n, j_p) = 1 / ((2 j_n + 1)(2 j_p + 1))` (`1/96` on `¹³⁷Cs`, `1/12` on `⁹⁰Sr`,
+     `1/48` on `⁶⁰Co`, `1/100` on `²¹⁰Bi`).
 
 4. **§4 — `§3b-cond` Hypothesis Classes (`0` Global Instances + Constructive `trivialModel`s):**
    - `BetaTransferMatrixPerQuarkScaleClass`: formalizes over any strict linearly ordered
-     `[CommRing K]` the conditional per-quark scale hypothesis `3 c = ħ_q m_e` behind the six
+     `[CommRing K]` the conditional step scale hypothesis `3 c = ħ_q m_e` behind the six
      `Table 3.4a` monotone transfer-matrix skein shift rows.
    - `FccGamowTellerSelectionClass`: formalizes over any strict linearly ordered `[CommRing K]`
      the conditional cleared-denominator composite `β`-decay half-life bridge coupled to the
@@ -154,7 +154,10 @@ inductive BetaSelectionSector : Type
   | firstForbiddenNonUnique : BetaSelectionSector
   deriving DecidableEq, Repr
 
-/-- Classifies a `β⁻` transition `(Z, N) → (Z + 1, N - 1)` by its `Λ_FCC` shell and belt jumps. -/
+/-- Classifies a `β⁻` transition `(Z, N) → (Z + 1, N - 1)` by its `Λ_FCC` shell and belt jumps.
+The only inputs are the counts `(Z, N)`, with shells filled in order, so the grade describes the
+transition of the last neutron to the first open proton shell. A decay that fills a higher proton
+shell, or converts a neutron from a lower shell, is outside its scope. -/
 def classifyBetaTransition (Z N : ℕ) : BetaSelectionGrade :=
   let dn := deltaNOsc Z N
   let db := deltaBelt Z N
@@ -456,18 +459,18 @@ def mayerJensenPairFactorQ (twoJn twoJp : ℕ) : ℚ :=
 1. Over any strict linearly ordered `[CommRing K]`, any element `sMJ : K` clearing the degeneracy
    product `((2 j_n + 1)(2 j_p + 1) : K) * sMJ = 1` satisfies `0 < sMJ ∧ sMJ ≤ 1`;
 2. Over `ℚ`:
-   - `¹³⁷Cs (1h_{11/2} → 2d_{3/2})`: `S_MJ(11/2, 3/2) = 1 / 48`,
+   - `¹³⁷Cs (1h_{11/2} → 1g_{7/2})`: `S_MJ(11/2, 7/2) = 1 / 96`,
    - `⁹⁰Sr (2d_{5/2} → 2p_{1/2})`: `S_MJ(5/2, 1/2) = 1 / 12`,
-   - `⁶⁰Co (1f_{7/2} → 2p_{3/2})`: `S_MJ(7/2, 3/2) = 1 / 32`,
+   - `⁶⁰Co (1f_{5/2} → 1f_{7/2})`: `S_MJ(5/2, 7/2) = 1 / 48`,
    - `²¹⁰Bi (2g_{9/2} → 1h_{9/2})`: `S_MJ(9/2, 9/2) = 1 / 100`. -/
 theorem mayerJensenPairFactor_bounds_and_benchmarks :
     (∀ {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
       (twoJn twoJp : ℕ) (sMJ : K),
       ((mayerJensenDegProd twoJn twoJp : ℕ) : K) * sMJ = 1 →
       0 < sMJ ∧ sMJ ≤ 1) ∧
-    mayerJensenPairFactorQ 11 3 = 1 / 48 ∧
+    mayerJensenPairFactorQ 11 7 = 1 / 96 ∧
     mayerJensenPairFactorQ 5 1 = 1 / 12 ∧
-    mayerJensenPairFactorQ 7 3 = 1 / 32 ∧
+    mayerJensenPairFactorQ 5 7 = 1 / 48 ∧
     mayerJensenPairFactorQ 9 9 = 1 / 100 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro K _ _ _ twoJn twoJp sMJ hs
@@ -566,9 +569,9 @@ theorem fcc_gamow_teller_selection_package :
         (twoJn twoJp : ℕ) (sMJ : K),
         ((mayerJensenDegProd twoJn twoJp : ℕ) : K) * sMJ = 1 →
         0 < sMJ ∧ sMJ ≤ 1) ∧
-      mayerJensenPairFactorQ 11 3 = 1 / 48 ∧
+      mayerJensenPairFactorQ 11 7 = 1 / 96 ∧
       mayerJensenPairFactorQ 5 1 = 1 / 12 ∧
-      mayerJensenPairFactorQ 7 3 = 1 / 32 ∧
+      mayerJensenPairFactorQ 5 7 = 1 / 48 ∧
       mayerJensenPairFactorQ 9 9 = 1 / 100) := by
   refine ⟨⟨fccBeltMagicClosure_table, fccShellParity_selection_rule,
       mirror_doublet_is_superallowed, table34a_benchmarks_selection_grades⟩,
@@ -611,15 +614,17 @@ def ewBareTreeUnit {R : Type*} [CommRing R] (q : Rˣ) : R :=
   (q : R) * qFourUnit q * qSixUnit q * qEightUnit q
 
 /-- Division-free cleared Bring–Schwinger electroweak VEV fixed-point cubic over `[CommRing R]`:
-`8 p · ewFixedPointCubicP(p, q, α_v) = ħ_q² [2]_q α_v³ - [2]_q α_v² + (4 p N_bare [2]_q + 8) α_v - 8 p`. -/
+`8 p · ewFixedPointCubicP(p, q, α_v) = h² [2]_q α_v³ - [2]_q α_v² + (4 p N_bare [2]_q + 8) α_v - 8 p`,
+with loop contraction `h² = (q - q⁻¹)²` (owner ruling 2026-12-18; formerly `ħ_q²`). -/
 def ewClearedFixedPointCubicUnit {R : Type*} [CommRing R] (p : R) (q : Rˣ) (α_v : R) : R :=
-  (hbarQUnit q) ^ 2 * qTwoUnit q * α_v ^ 3 - qTwoUnit q * α_v ^ 2 +
+  (hSkeinUnit q) ^ 2 * qTwoUnit q * α_v ^ 3 - qTwoUnit q * α_v ^ 2 +
     (4 * p * ewBareTreeUnit q * qTwoUnit q + 8) * α_v - 8 * p
 
 /-- **`§3b-cond` Hypothesis Class for the `Table 3.4a` Transfer-Matrix Per-Quark Scale (`0` instances):**
 `LogFormUniqueness` fixes the monotone transfer-matrix beta-decay `Q`-value functional up to an
 overall energy constant `stepScale`. This conditional class posits over any strict linearly ordered
-`[CommRing K]` the three-valence-quark partition `3 · stepScale = ħ_q · m_e` (`c = ħ_q m_e / 3`)
+`[CommRing K]` `3 · stepScale = ħ_q · m_e` (`c = ħ_q m_e / 3`; the three steps are the crossings of the electron
+word `σ₀σ₁σ₀`, see `QOU.Nuclear.BetaStepScale`, and the factor `ħ_q` is the conjecture)
 behind `Q_bare = |log_q(P_dau / P_par)| · ħ_q m_e / 3`. -/
 class BetaTransferMatrixPerQuarkScaleClass
     (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -774,7 +779,7 @@ def trivialModelFccGamowTellerSelection :
       FccGamowTellerSelectionClass ℚ p q α_v m_e m_p bEff phaseSpace hbar ln2 t_half gamma_beta := by
   let q : ℚˣ := Units.mk0 2 (by norm_num)
   let α_v : ℚ := 1 / 1000000
-  let numP : ℚ := (hbarQUnit q) ^ 2 * qTwoUnit q * α_v ^ 3 - qTwoUnit q * α_v ^ 2 + 8 * α_v
+  let numP : ℚ := (hSkeinUnit q) ^ 2 * qTwoUnit q * α_v ^ 3 - qTwoUnit q * α_v ^ 2 + 8 * α_v
   let denP : ℚ := 8 - 4 * ewBareTreeUnit q * qTwoUnit q * α_v
   let p : ℚ := numP / denP
   let lhsFac : ℚ := α_v ^ 4 * 1 ^ 5 * (qTwoUnit q) ^ 2 * 2 * 1
@@ -785,13 +790,13 @@ def trivialModelFccGamowTellerSelection :
   refine
     { period_pos := by
         dsimp only [p, numP, denP, α_v, q]
-        unfold hbarQUnit qTwoUnit ewBareTreeUnit qFourUnit qSixUnit qEightUnit
+        unfold hSkeinUnit qTwoUnit ewBareTreeUnit qFourUnit qSixUnit qEightUnit
         norm_num
       q_pos := by dsimp only [q]; norm_num
       alpha_v_pos := by dsimp only [α_v]; norm_num
       ew_fixed_point_cubic := by
         dsimp only [p, numP, denP, α_v, q]
-        unfold ewClearedFixedPointCubicUnit hbarQUnit qTwoUnit ewBareTreeUnit
+        unfold ewClearedFixedPointCubicUnit hSkeinUnit qTwoUnit ewBareTreeUnit
           qFourUnit qSixUnit qEightUnit
         norm_num
       me_pos := one_pos
@@ -802,12 +807,12 @@ def trivialModelFccGamowTellerSelection :
       ln2_pos := one_pos
       composite_halflife_cleared_law := by
         dsimp only [t_half, lhsFac, rhsVal, p, numP, denP, α_v, q]
-        unfold cabibboCayleyDen hSkeinUnit hbarQUnit qTwoUnit ewBareTreeUnit
+        unfold cabibboCayleyDen hSkeinUnit qTwoUnit ewBareTreeUnit
           qFourUnit qSixUnit qEightUnit
         norm_num
       width_halflife_ln2 := by
         dsimp only [gamma_beta, t_half, lhsFac, rhsVal, p, numP, denP, α_v, q]
-        unfold cabibboCayleyDen hSkeinUnit hbarQUnit qTwoUnit ewBareTreeUnit
+        unfold cabibboCayleyDen hSkeinUnit qTwoUnit ewBareTreeUnit
           qFourUnit qSixUnit qEightUnit
         norm_num }
 

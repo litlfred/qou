@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-30T09:42:02.505029+00:00",
-  "commitSha": "a4140cde96558b97a449d7e38e120ed536b93857",
+  "computedAt": "2026-12-24T13:35:55.559753+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "phi0_normalization_not_constant_across_orders",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 2312,
   "computation": "phi0-normalization-disproof",
   "scriptFile": "phi0_normalization_disproof.py",
-  "scriptHash": "602690de5d31",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "3b823e265bb2",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,14 +27,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -52,5 +51,7 @@
     "N_at_h2": "-64.0",
     "N_at_h4": "7.9175257732",
     "constant_N_exists": "False"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Q_8 crossed-module multiplicative-integral trace test at generic small h values; does not evaluate at q0"
 }

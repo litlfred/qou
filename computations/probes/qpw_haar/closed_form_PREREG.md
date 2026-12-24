@@ -1,0 +1,3 @@
+# Preregistration (2026-12-13, before running): closed-form Haar weight for general (a,b)
+Candidate (not a theorem): for the highest-weight coefficient c = u_11^a S(u_33)^b of the SU(3) block (a,b), h(c S(c)) = q^{-2(a+b)} / dim_q(a,b), dim_q(a,b) = [a+1][b+1][a+b+2]/[2], [n]=(q^n-q^-n)/(q-q^-1).
+Probe `closed_form_probe.py` evaluates this exactly (Fractions) and compares to every value recorded in the audit doc: (q;a,b;value) = (2;1,0;1/21) (2;2,0;1/357) (2;3,0;1/5797) (2;1,1;1/425) (2;2,1;1/7161) (3;1,0;1/91) (3;2,1;1/671671) (5;1,0;1/651). Prediction: all 8 match. Also prints formula values for untested (a,b) as predictions for the pending (2,2) and (3,1) runs at q=2. Falsified by any mismatch. The formula is only tested at b<=1 and a<=3.

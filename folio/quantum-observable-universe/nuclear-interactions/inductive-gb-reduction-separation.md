@@ -1,4 +1,4 @@
-This remark explains when the no-splitting hypothesis of [Inductive Gröbner--Shirshov reduction](#prop:inductive-gb-reduction) holds. It is not formalised.
+This remark explains when the no-splitting hypothesis of [Inductive Gröbner--Shirshov reduction](#prop:inductive-gb-reduction) holds.
 
 Suppose the supports are separated: the generators used by $\mathcal{N}_{\le k}$, the generator $\sigma_g$ and the generators used by $\mathfrak{N}_{k+1}$ form three disjoint sets, and $\sigma_g$ separates the other two. Take one term $T_u$ of $\mathcal{N}_{\le k}$, one term ($1$ or $\sigma_g$) of $C$, and one term $T_v$ of $\mathfrak{N}_{k+1}$. In the Hecke algebra $T_x T_s = T_{xs}$ whenever $\ell(xs) = \ell(x) + 1$, and the splitting $T_xT_s = h_{\mathrm{A}}T_x + T_{xs}$ happens only when the length drops \cite{humphreys1990}. A generator that does not occur in a reduced word for $x$ always lengthens it. Here $s_g$ does not occur in $u$, and none of the generators of $v$ occurs in $u s_g$, so the lengths add at every multiplication and
 

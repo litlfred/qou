@@ -130,7 +130,11 @@ def line(c="-", n=78):
 
 
 def main() -> int:
-    mp.mp.dps = max(mp.mp.dps, 60)
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print("Is the n=3 body-order term FORCED by the n=2 and n=4 anchors?")
     print("bean qou-hh9q · proton q₀ pin · mpmath end-to-end")
@@ -380,8 +384,8 @@ def main() -> int:
         from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
         print(f"\n   {'iso':>5} {'E_multilink (MeV)':>20}")
         for (Z, N, nm) in ((1, 1, "2H"), (1, 2, "3H"), (2, 1, "3He"), (2, 2, "4He")):
-            ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
-            tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=mp.mpf(1) / Q0, dps=50)
+            ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
+            tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=mp.mpf(1) / Q0, dps=50, max_rows=2)
             eml = alpha * abs(((tf - ta) - (tfi - tai)) / 2)
             print(f"   {nm:>5} {mp.nstr(eml, 10):>20}"
                   + ("   ← must be 0 for an n=3 term" if nm == "2H" else ""))

@@ -22,7 +22,7 @@ strand with reversed crossing orientation. So the quark "letters" are single cro
   isospin" returned **0 seeds** (multi-word query; uninformative). Separate queries:
   - "hypercharge": `conj:sm-hypercharge-invariant`, `rem:su5-hypercharge-n3-gate`,
     `rem:flavor-charge-assignments`, `def:strand-twist-datum`;
-  - "electroweak": `conj:electroweak-higgs-torus-link-triplet`,
+  - "electroweak": `ident:electroweak-higgs-torus-link-triplet`,
     `thm:ew-triplet-charge-spin-from-involution`, `prop:electroweak-triplet-bring-embedding`;
   - "Weinberg": `conj:weinberg-angle-categorical`, `conj:staircase-ew-residual`;
   - "weak isospin": library only (Furey 2018).

@@ -32,11 +32,10 @@ variable {R S : Type*} [CommRing R] [Nontrivial R] [CommRing S] [LinearOrder S]
 /-- **Product perturbation.** -/
 theorem abv_prod_one_add_sub_one_le {ι : Type*} (s : Finset ι) (y : ι → R) :
     abv (∏ i ∈ s, (1 + y i) - 1) ≤ ∏ i ∈ s, (1 + abv (y i)) - 1 := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih =>
-    rw [prod_insert ha, prod_insert ha]
+  | cons a s ha ih =>
+    rw [prod_cons, prod_cons]
     set P := ∏ i ∈ s, (1 + y i)
     set Q := ∏ i ∈ s, (1 + abv (y i))
     have hP : abv P ≤ Q := by

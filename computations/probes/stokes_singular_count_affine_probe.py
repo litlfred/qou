@@ -49,11 +49,15 @@ import _path_bridge  # noqa: E402, F401
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 
-mp.mp.dps = 50
 NUCLEI = [(1, 1), (2, 2), (3, 3), (4, 4), (6, 6), (8, 8)]   # the six N = Z the corpus measures on
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps if hasattr(mp, 'mp') else mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     checks: list[tuple[str, bool]] = []
 
     # ---- 1. the premises, from the production word ---------------------------

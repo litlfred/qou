@@ -160,7 +160,7 @@ def find_root_k(q: mpf, ansatz_fn, target: mpf,
         if f is None:
             prev_k, prev_f = None, None
             continue
-        if prev_f is not None and float(prev_f) * float(f) < 0:
+        if prev_f is not None and prev_f * f < 0:
             brackets.append((prev_k, k_t))
         prev_k, prev_f = k_t, f
 
@@ -168,7 +168,7 @@ def find_root_k(q: mpf, ansatz_fn, target: mpf,
         # 3. Bisect within each bracket; pick the root closest to target
         results = []
         for k_lo_b, k_hi_b in brackets:
-            lo, hi = mpf(k_lo_b), mpf(k_hi_b)
+            lo, hi = mpf(str(k_lo_b)), mpf(str(k_hi_b))
             f_lo = ansatz_fn(q, lo) - target
             f_hi = ansatz_fn(q, hi) - target
             for _ in range(200):
@@ -180,26 +180,26 @@ def find_root_k(q: mpf, ansatz_fn, target: mpf,
                 if abs(f_mid) < tol:
                     lo = hi = mid
                     break
-                if float(f_lo) * float(f_mid) < 0:
+                if f_lo * f_mid < 0:
                     hi, f_hi = mid, f_mid
                 else:
                     lo, f_lo = mid, f_mid
             mid = (lo + hi) / 2
             try:
                 v_mid = ansatz_fn(q, mid)
-                results.append((float(abs(v_mid - target)), float(mid), v_mid))
+                results.append((abs(v_mid - target), mid, v_mid))
             except (ZeroDivisionError, ValueError, OverflowError):
                 continue
         if results:
-            results.sort()
+            results.sort(key=lambda t: t[0])
             return results[0][1], results[0][2]
 
     # 4. No sign-change bracket found — global best on the fine grid
-    valid = [(float(abs(f)), k_t, ansatz_fn(q, k_t))
+    valid = [(abs(f), mpf(str(k_t)), ansatz_fn(q, mpf(str(k_t))))
              for k_t, f in samples if f is not None]
     if not valid:
-        return float('nan'), mpf('nan')
-    valid.sort()
+        return mp.nan, mp.nan
+    valid.sort(key=lambda t: t[0])
     return valid[0][1], valid[0][2]
 
 
@@ -213,8 +213,8 @@ def main():
     print("=" * 76)
     print()
     print(f"  q_0           = {mp.nstr(q, 20)}")
-    print(f"  PDG target    = {float(M_D_OVER_M_U_PDG):.4f} ± "
-          f"{float(M_D_OVER_M_U_PDG_ERR):.4f}")
+    print(f"  PDG target    = {mp.nstr(M_D_OVER_M_U_PDG, 6)} ± "
+          f"{mp.nstr(M_D_OVER_M_U_PDG_ERR, 4)}")
     print()
 
     results = []
@@ -223,30 +223,29 @@ def main():
     print(f"  {'-'*26}  {'-'*14}  {'-'*12}  {'-'*14}")
     for name, fn in ANSATZ_FORMS.items():
         best_k, best_val = find_root_k(q, fn, M_D_OVER_M_U_PDG)
-        residual_pct = float(
+        residual_pct = (
             (best_val - M_D_OVER_M_U_PDG) / M_D_OVER_M_U_PDG * 100
-        ) if not mp.isnan(best_val) else float('nan')
-        print(f"  {name:<26}  {best_k:>+14.4f}  {float(best_val):>12.5f}  "
-              f"{residual_pct:>+13.4f}%")
+        ) if not mp.isnan(best_val) else mp.nan
+        print(f"  {name:<26}  {mp.nstr(best_k, 8):>14}  {mp.nstr(best_val, 8):>12}  "
+              f"{mp.nstr(residual_pct, 6):>13}%")
         results.append({
             "ansatz": name,
-            "best_k_ud": best_k,
-            "best_value_at_k": mp.nstr(best_val, 20),
-            "pdg_residual_pct": residual_pct,
-            "matches_pdg_within_sigma": (
-                abs(residual_pct / 100 * float(M_D_OVER_M_U_PDG))
-                < float(M_D_OVER_M_U_PDG_ERR)
+            "best_k_ud": mp.nstr(best_k, 30) if not mp.isnan(best_k) else "nan",
+            "best_value_at_k": mp.nstr(best_val, 30) if not mp.isnan(best_val) else "nan",
+            "pdg_residual_pct": mp.nstr(residual_pct, 25) if not mp.isnan(residual_pct) else "nan",
+            "matches_pdg_within_sigma": bool(
+                not mp.isnan(best_val) and abs(best_val - M_D_OVER_M_U_PDG) < M_D_OVER_M_U_PDG_ERR
             ),
         })
     print()
 
     matches = [r for r in results
-               if r["matches_pdg_within_sigma"] and not mp.isnan(mpf(r["best_value_at_k"]))]
-    print(f"  Forms matching PDG within 1σ ({float(M_D_OVER_M_U_PDG_ERR):.3f}): "
+               if r["matches_pdg_within_sigma"] and r["best_value_at_k"] != "nan"]
+    print(f"  Forms matching PDG within 1σ ({mp.nstr(M_D_OVER_M_U_PDG_ERR, 4)}): "
           f"{len(matches)}")
     for r in matches:
-        print(f"    - {r['ansatz']:<26}  k_ud = {r['best_k_ud']:+.4f}  "
-              f"residual = {r['pdg_residual_pct']:+.4f}%")
+        print(f"    - {r['ansatz']:<26}  k_ud = {mp.nstr(mpf(r['best_k_ud']), 8)}  "
+              f"residual = {mp.nstr(mpf(r['pdg_residual_pct']), 6)}%")
     print()
     print("  DISCIPLINE: any matching form is a SHAPE HINT, not a derivation.")
     print("  Step 2 (categorical derivation, NOT THIS PROBE) must identify")

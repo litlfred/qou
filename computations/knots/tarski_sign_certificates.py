@@ -24,9 +24,11 @@ float enters any decision):
 6. stops at the first depth k at which floor(<4_1>_N) = n is certified:
    Bernstein forms of f - n and n + 1 - f on the window are positive.
 
-It writes ``QOU/Core/TarskiSignKashaevGen.lean`` (sorry-free, any ordered
-field) and prints a table of N, deg Psi_N, d, k, n. The table is also written
-as a witness JSON next to this script.
+It writes ``QOU/Core/TarskiSignKashaevGen.lean`` (sorry-free, over any
+strictly ordered commutative ring: every dyadic window end p/2^j is stated as
+``p < 2^j * c``, so no division occurs; bean qou-tsd2) and prints a table of
+N, deg Psi_N, d, k, n. The table is also written as a witness JSON next to
+this script.
 
 Usage:  python3 -u computations/knots/tarski_sign_certificates.py [N ...]
 """
@@ -164,20 +166,6 @@ def in_window(st: State, r) -> bool:
 # Lean emission
 # --------------------------------------------------------------------------
 
-def lean_q(q) -> str:
-    q = sp.Rational(q)
-    if q.q == 1:
-        return f"({q.p} : K)" if q.p < 0 else f"{q.p}"
-    return f"({q.p} / {q.q} : K)"
-
-
-def lean_qK(q) -> str:
-    q = sp.Rational(q)
-    if q.q == 1:
-        return f"({q.p} : K)"
-    return f"({q.p} / {q.q} : K)"
-
-
 def lean_poly(f: sp.Expr, var: str = "x") -> str:
     p = sp.Poly(f, x)
     terms = []
@@ -205,50 +193,67 @@ def lean_list(cs) -> str:
     return "[" + ", ".join(items) + "]"
 
 
-def exclusion_block(name, P, s, kind, a, b, cert, hyp_lo, hyp_hi, conclude_lt):
-    """Lean `have` deciding one sign by excluding [a, b] (or a half-line)."""
+def lo_hyp(q, var: str = "c") -> str:
+    """`q < var`, scaled by the dyadic denominator of q: `(p : K) < 2^j * var`."""
+    q = sp.Rational(q)
+    return f"({q.p} : K) < {var}" if q.q == 1 else f"({q.p} : K) < {q.q} * {var}"
+
+
+def hi_hyp(q, var: str = "c") -> str:
+    """`var < q`, scaled by the dyadic denominator of q: `2^j * var < (p : K)`."""
+    q = sp.Rational(q)
+    return f"{var} < ({q.p} : K)" if q.q == 1 else f"{q.q} * {var} < ({q.p} : K)"
+
+
+def scaled(a, b):
+    """Common dyadic denominator D of a, b and the integer ends D*a, D*b."""
+    a, b = sp.Rational(a), sp.Rational(b)
+    D = sp.ilcm(a.q, b.q)
+    return int(D), int(a * D), int(b * D)
+
+
+def scaled_cert(cert, D):
+    """Integer Bernstein coefficients on the scaled window [D a, D b].
+
+    If f = sum c_i (x - a)^i (b - x)^(n-i), then with y = D x,
+    sum c_i (y - D a)^i (D b - y)^(n-i) = D^n f(x): the same coefficients, so
+    after clearing their common denominator L the certificate reads
+    `bernstein (D a) (D b) n (L c) (D x) = (L D^n) * f(x)`, all integers.
+    """
     n, cs = cert
-    sgn = "" if s > 0 else "-"
-    pexpr = lean_poly(P)
-    rhs = f"{sgn}({pexpr})" if s < 0 else pexpr
-    lines = []
-    if conclude_lt:  # c < m, excluded [m, hi] or [m, inf)
-        m = a
-        if kind == "bern":
-            lines.append(f"  have {name} : c < {lean_qK(m)} := lt_of_excluded (p := fun x => {pexpr}) (b := {lean_qK(b)}) hc {hyp_hi}.le (fun x hx0 hx1 => by")
-            lines.append(f"    have h := bernstein_pos (a := {lean_qK(a)}) (b := {lean_qK(b)}) (n := {n}) (c := coeffs {lean_list(cs)}) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])")
-            lines.append(f"    have e : bernstein {lean_qK(a)} {lean_qK(b)} {n} (coeffs {lean_list(cs)}) x = {rhs} := by simp [bernstein, coeffs, sum_range_succ]; ring")
-        else:
-            lines.append(f"  have {name} : c < {lean_qK(m)} := lt_of_excluded_up (p := fun x => {pexpr}) hc (fun x hx0 => by")
-            lines.append(f"    have h := taylorUp_pos (m := {lean_qK(m)}) (n := {n}) (c := coeffs {lean_list(cs)}) hx0 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs])")
-            lines.append(f"    have e : taylorUp {lean_qK(m)} {n} (coeffs {lean_list(cs)}) x = {rhs} := by simp [taylorUp, coeffs, sum_range_succ]; ring")
-    else:  # m < c, excluded [lo, m] or (-inf, m]
-        m = b
-        if kind == "bern":
-            lines.append(f"  have {name} : {lean_qK(m)} < c := lt_of_excluded' (p := fun x => {pexpr}) (a := {lean_qK(a)}) hc {hyp_lo}.le (fun x hx0 hx1 => by")
-            lines.append(f"    have h := bernstein_pos (a := {lean_qK(a)}) (b := {lean_qK(b)}) (n := {n}) (c := coeffs {lean_list(cs)}) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])")
-            lines.append(f"    have e : bernstein {lean_qK(a)} {lean_qK(b)} {n} (coeffs {lean_list(cs)}) x = {rhs} := by simp [bernstein, coeffs, sum_range_succ]; ring")
-        else:
-            lines.append(f"  have {name} : {lean_qK(m)} < c := lt_of_excluded_down (p := fun x => {pexpr}) hc (fun x hx0 => by")
-            lines.append(f"    have h := taylorDown_pos (m := {lean_qK(m)}) (n := {n}) (c := coeffs {lean_list(cs)}) hx0 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs])")
-            lines.append(f"    have e : taylorDown {lean_qK(m)} {n} (coeffs {lean_list(cs)}) x = {rhs} := by simp [taylorDown, coeffs, sum_range_succ]; ring")
-    lines.append("    intro h'; simp only at h'; rw [e] at h; linarith)")
-    return lines
+    L = sp.ilcm(*[sp.Rational(c).q for c in cs]) if cs else 1
+    return n, [int(sp.Rational(c) * L) for c in cs], int(L) * int(D) ** n
 
 
-def sign_theorem(tag, k, psi_lean, lo, hi, concl, blk):
-    """Wrap one exclusion `have` as a standalone lemma (bounded heartbeats)."""
-    lower_used = concl.endswith("< c")
-    lo_name = "hlo" if lower_used else "_hlo"
-    hi_name = "_hhi" if lower_used else "hhi"
-    first = blk[0]
-    i = first.index(":= ")
-    body = ["  exact " + first[i + 3:]] + blk[1:]
-    head = [f"/-- Sign {k} after the embedding window: `{concl}`, given `{lo} < c < {hi}`. -/",
-            f"theorem kashaev_{tag}_sign{k} {{K : Type*}} [Field K] [LinearOrder K] [IsStrictOrderedRing K]",
-            f"    {{c : K}} (hc : {psi_lean} = 0) ({lo_name} : {lean_qK(lo)} < c) ({hi_name} : c < {lean_qK(hi)}) :",
-            f"    {concl} := by"]
-    return head + body + [""]
+def dx(D) -> str:
+    return "c" if D == 1 else f"{D} * c"
+
+
+def sign_theorem(tag, k, psi_lean, lo, hi, v, plus, cert, s):
+    """One sign after the embedding window, as a standalone lemma over a
+    strictly ordered commutative ring: every window end is scaled by its dyadic
+    denominator, so no division occurs."""
+    a, b = (lo, v) if plus else (v, hi)
+    D, A, B = scaled(a, b)
+    n, cs, M = scaled_cert(cert, D)
+    concl = lo_hyp(v) if plus else hi_hyp(v)
+    lo_name, hi_name = ("hlo", "_hhi") if plus else ("_hlo", "hhi")
+    used = "hlo" if plus else "hhi"
+    lst = lean_list(cs)
+    return [
+        f"/-- Sign {k} after the embedding window: `{concl}`, given `{lo} < c < {hi}`. -/",
+        f"theorem kashaev_{tag}_sign{k} {{K : Type*}} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]",
+        f"    {{c : K}} (hc : {psi_lean} = 0) ({lo_name} : {lo_hyp(lo)}) ({hi_name} : {hi_hyp(hi)}) :",
+        f"    {concl} := by",
+        "  by_contra hcon",
+        "  rw [not_lt] at hcon",
+        f"  have hx0 : ({A} : K) ≤ {dx(D)} := by linarith [{used}, hcon]",
+        f"  have hx1 : {dx(D)} ≤ ({B} : K) := by linarith [{used}, hcon]",
+        f"  have h := bernstein_pos (a := ({A} : K)) (b := ({B} : K)) (n := {n}) (c := coeffs {lst}) (x := {dx(D)}) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])",
+        f"  have e : bernstein ({A} : K) ({B} : K) {n} (coeffs {lst}) ({dx(D)}) = ({s * M} : K) * ({psi_lean}) := by simp [bernstein, coeffs, sum_range_succ]; ring",
+        "  rw [e, hc, mul_zero] at h",
+        "  exact lt_irrefl 0 h",
+        ""]
 
 
 # From this level on the value is proved stepwise: every Dickson value, partial
@@ -370,16 +375,14 @@ def process(N: int) -> dict:
             s = 1 if P.eval(v) > 0 else -1
             cert = bernstein_cert(sp.expand(s * Pexpr), cur_lo, v)
             assert cert, (N, "exclusion", cur_lo, v)
-            blk = exclusion_block(name, Pexpr, s, "bern", cur_lo, v, cert, "hlo", "hhi", False)
-            sign_thms += sign_theorem(tag, k, psi_lean, cur_lo, cur_hi, f"{lean_qK(v)} < c", blk)
+            sign_thms += sign_theorem(tag, k, psi_lean, cur_lo, cur_hi, v, True, cert, s)
             steps.append(f"  have {name} := kashaev_{tag}_sign{k} hc {hyp_lo} {hyp_hi}")
             hyp_lo, cur_lo = name, v
         else:  # c < v (c irrational): exclude [v, cur_hi]
             s = 1 if P.eval(v) > 0 else -1
             cert = bernstein_cert(sp.expand(s * Pexpr), v, cur_hi)
             assert cert, (N, "exclusion", v, cur_hi)
-            blk = exclusion_block(name, Pexpr, s, "bern", v, cur_hi, cert, "hlo", "hhi", True)
-            sign_thms += sign_theorem(tag, k, psi_lean, cur_lo, cur_hi, f"c < {lean_qK(v)}", blk)
+            sign_thms += sign_theorem(tag, k, psi_lean, cur_lo, cur_hi, v, False, cert, s)
             steps.append(f"  have {name} := kashaev_{tag}_sign{k} hc {hyp_lo} {hyp_hi}")
             hyp_hi, cur_hi = name, v
         st = st.step(plus)
@@ -392,22 +395,27 @@ def process(N: int) -> dict:
     lean += sign_thms
     fl = lean_poly(f, 'c')
     lean.append(f"/-- On the decision window `{cur_lo} < c < {cur_hi}`, `{n_floor} < r_{N}(c) < {n_floor + 1}`. -/")
-    lean.append(f"theorem kashaev_{tag}_window {{K : Type*}} [Field K] [LinearOrder K] [IsStrictOrderedRing K]")
-    lean.append(f"    {{c : K}} (hlo : {lean_qK(cur_lo)} < c) (hhi : c < {lean_qK(cur_hi)}) :")
+    lean.append(f"theorem kashaev_{tag}_window {{K : Type*}} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]")
+    lean.append(f"    {{c : K}} (hlo : {lo_hyp(cur_lo)}) (hhi : {hi_hyp(cur_hi)}) :")
     lean.append(f"    ({n_floor} : K) < {fl} ∧ {fl} < {n_floor + 1} := by")
+    D, A, B = scaled(cur_lo, cur_hi)
+    lean.append(f"  have hx0 : ({A} : K) ≤ {dx(D)} := by linarith")
+    lean.append(f"  have hx1 : {dx(D)} ≤ ({B} : K) := by linarith")
     for which, cert, rhs in (("lo", lo_c, f"{fl} - {n_floor}"),
                              ("hi", hi_c, f"{n_floor + 1} - ({fl})")):
-        n, cs = cert
-        lean.append(f"  have b{which} := bernstein_pos (a := {lean_qK(cur_lo)}) (b := {lean_qK(cur_hi)}) (n := {n}) (c := coeffs {lean_list(cs)}) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])")
-        lean.append(f"  have e{which} : bernstein {lean_qK(cur_lo)} {lean_qK(cur_hi)} {n} (coeffs {lean_list(cs)}) c = {rhs} := by simp [bernstein, coeffs, sum_range_succ]; ring")
+        n, cs, M = scaled_cert(cert, D)
+        lst = lean_list(cs)
+        lean.append(f"  have b{which} := bernstein_pos (a := ({A} : K)) (b := ({B} : K)) (n := {n}) (c := coeffs {lst}) (x := {dx(D)}) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])")
+        lean.append(f"  have e{which} : bernstein ({A} : K) ({B} : K) {n} (coeffs {lst}) ({dx(D)}) = ({M} : K) * ({rhs}) := by simp [bernstein, coeffs, sum_range_succ]; ring")
         lean.append(f"  rw [e{which}] at b{which}")
+        lean.append(f"  have p{which} := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < {M})).mp b{which}")
     lean.append("  constructor <;> linarith")
     lean.append("")
     lean.append(f"/-- **`{n_floor} < ⟨4₁⟩_{N} < {n_floor + 1}`.** Embedding: the Gonshor window after")
     lean.append(f"{d} signs, `{emb_lo} < c < {emb_hi}`, which holds only the largest root of `Ψ_{N}`.")
     lean.append(f"Decided after {k} more sign(s) (decision depth {d + k}); signs `{''.join(signs)}`. -/")
-    lean.append(f"theorem kashaev_{tag}_floor {{K : Type*}} [Field K] [LinearOrder K] [IsStrictOrderedRing K]")
-    lean.append(f"    {{c : K}} (hc : {psi_lean} = 0) (hlo : {lean_qK(emb_lo)} < c) (hhi : c < {lean_qK(emb_hi)}) :")
+    lean.append(f"theorem kashaev_{tag}_floor {{K : Type*}} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]")
+    lean.append(f"    {{c : K}} (hc : {psi_lean} = 0) (hlo : {lo_hyp(emb_lo)}) (hhi : {hi_hyp(emb_hi)}) :")
     lean.append(f"    ({n_floor} : K) < kashaevFigureEight c {N} ∧ kashaevFigureEight c {N} < {n_floor + 1} := by")
     lean += steps
     lean.append(f"  rw [{val_name} c hc]")
@@ -428,13 +436,16 @@ arithmetic and is re-checked here by Lean.
 
 For each `N` listed: `kashaev_N*_value` reduces `⟨4₁⟩_N` modulo the minimal
 polynomial `Ψ_N` of `c = ζ_N + ζ_N⁻¹` (any commutative ring), and
-`kashaev_N*_floor` decides `n < ⟨4₁⟩_N < n + 1` over any ordered field.
+`kashaev_N*_floor` decides `n < ⟨4₁⟩_N < n + 1` over any strictly ordered
+commutative ring.
 
 The embedding `ζ_N = e^{2πi/N}` enters only as the hypothesis that `c` lies in
 the first Gonshor window holding no other root of `Ψ_N` (the *embedding
-depth*). Every later sign is one exclusion certificate (`lt_of_excluded`,
-`lt_of_excluded'` with `bernstein_pos`), and the floor is two Bernstein
-certificates on the final window (the *decision depth*). No cosine, no `π`, no
+depth*). Every later sign is one exclusion certificate (`bernstein_pos` on
+the window with no root), and the floor is two Bernstein certificates on the
+final window (the *decision depth*). A window end `p/2^j` is stated as
+`p < 2^j * c` and each certificate is evaluated at `2^k * c`, scaled to
+integer ends, so no division occurs and no field is needed. No cosine, no `π`, no
 `Coev`. The kashaev_chain theorem compares consecutive levels, which live in
 different fields, through their integer floors.
 
@@ -479,7 +490,7 @@ def main(argv):
                 return f"(h{v} : {lean_poly(sp.sympify(i['psi']), 'c' + v)} = 0)"
             lo, hi = i["embedding_window"]
             return (f"(h{v} : {lean_poly(sp.sympify(i['psi']), 'c' + v)} = 0) "
-                    f"(h{v}lo : {lean_qK(sp.Rational(lo))} < c{v}) (h{v}hi : c{v} < {lean_qK(sp.Rational(hi))})")
+                    f"(h{v}lo : {lo_hyp(sp.Rational(lo), 'c' + v)}) (h{v}hi : {hi_hyp(sp.Rational(hi), 'c' + v)})")
         def upper(i, v):
             if i["deg_psi"] == 1:
                 return f"by norm_num [kashaev_N{i['N']}_value c{v} h{v}]"
@@ -490,7 +501,7 @@ def main(argv):
             return f"(kashaev_N{i['N']}_floor h{v} h{v}lo h{v}hi).1.le"
         Na, Nb = a["N"], b["N"]
         body.append(f"/-- `⟨4₁⟩_{Na} < ⟨4₁⟩_{Nb}`, through the integer separator `{a['floor'] + 1}`. -/")
-        body.append(f"theorem kashaev_chain_{Na}_{Nb} {{K : Type*}} [Field K] [LinearOrder K] [IsStrictOrderedRing K]")
+        body.append(f"theorem kashaev_chain_{Na}_{Nb} {{K : Type*}} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]")
         body.append(f"    {{ca cb : K}} {hyps(a, 'a')} {hyps(b, 'b')} :")
         body.append(f"    kashaevFigureEight ca {Na} < kashaevFigureEight cb {Nb} := by")
         body.append(f"  have u : kashaevFigureEight ca {Na} < {a['floor'] + 1} := {upper(a, 'a')}")

@@ -14,12 +14,17 @@ Verifies:
    for equidistant family in R^r with Gram matrix (d^2/2)*(I + J) > 0, n + 1 <= r + 1
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import hashlib
 import itertools
 import pathlib
 from mpmath import mp
-
-mp.dps = 80
 
 
 def apply_swap(perm, i, j):
@@ -153,4 +158,5 @@ def run_checks():
 
 if __name__ == "__main__":
     import json
-    print(json.dumps(run_checks(), indent=2))
+    with mp.workdps(max(80, mp.dps)):
+        print(json.dumps(run_checks(), indent=2, default=_mpf_strict_json_default))

@@ -1,27 +1,32 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-30T12:29:40.585324+00:00",
-  "commitSha": "68811c6bed14a6a40b587b2d80faaef652d5d57b",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-23T08:18:02.508256+00:00",
+  "commitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "durationMs": 0,
   "computation": "tier-1-hyperbolic-3braid-pslq",
   "scriptFile": "tier_1_hyperbolic_3braid_pslq.py",
-  "scriptHash": "c4d547723d27",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "2696cb4298e9",
+  "scriptCommitSha": "7e8c9df04a52fd4aa77fff5061d250e80bc40e7a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 100,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 40,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/tier_1_hyperbolic_3braid_pslq.py"
+    ],
+    "reproduce": "python3 -u computations/tier_1_hyperbolic_3braid_pslq.py"
   },
   "description": "Tier-1 PSLQ extension over hyperbolic 3-braid knots (Birman-Hilden through 8 crossings) for BringHyperbolicDecomposition. Extends the Tier-0 negative result with 6 additional knot volumes.",
   "contentBlock": "conj:bring-hyperbolic-knot-bloch-decomposition",

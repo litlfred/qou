@@ -1,0 +1,40 @@
+{
+  "eps": "-(q - 1)*(q + 1)*(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/(3*q**7)",
+  "S1": {
+    "nnpp": "0·ε",
+    "npnp": "-2·ε",
+    "nppn": "0·ε",
+    "pnnp": "0·ε",
+    "pnpn": "2·ε",
+    "ppnn": "0·ε"
+  },
+  "S2": {
+    "nnpp": "True",
+    "npnp": "True",
+    "nppn": "True",
+    "pnnp": "True",
+    "pnpn": "True",
+    "ppnn": "True"
+  },
+  "S3": {
+    "nnpp": "zero operator for all 24 orders",
+    "npnp": "zero operator for all 24 orders",
+    "nppn": "zero operator for all 24 orders",
+    "pnnp": "zero operator for all 24 orders",
+    "pnpn": "zero operator for all 24 orders",
+    "ppnn": "zero operator for all 24 orders"
+  },
+  "S4": {
+    "value": "(q**2 + 1)*(q**8 - q**6 + q**4 - q**2 + 1)*(q**40 - 11*q**38 + 54*q**36 - 166*q**34 + 383*q**32 - 730*q**30 + 1193*q**28 - 1716*q**26 + 2209*q**24 - 2560*q**22 + 2690*q**20 - 2560*q**18 + 2209*q**16 - 1716*q**14 + 1193*q**12 - 730*q**10 + 383*q**8 - 166*q**6 + 54*q**4 - 11*q**2 + 1)/q**25",
+    "depends_on_labels": false,
+    "V3_commutes_with_K3": true
+  },
+  "S5": {
+    "nnpp": "True",
+    "npnp": "True",
+    "nppn": "True",
+    "pnnp": "True",
+    "pnpn": "True",
+    "ppnn": "True"
+  }
+}

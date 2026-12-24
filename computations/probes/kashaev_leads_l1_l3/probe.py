@@ -1,9 +1,9 @@
 """Probe for PREREGISTRATION.md (leads L1-L3, carrier = prefactor-stripped log). mpmath only."""
 from mpmath import mp, mpf, cos, pi, log, clsin, nstr, sqrt, exp
 
-from qou_substrate.precision import COMPUTE_DPS
+from qou_substrate.precision import set_compute_dps
 
-mp.workdps(COMPUTE_DPS).__enter__()  # project precision; holds for the whole run
+set_compute_dps()  # project precision; holds for the whole run
 
 
 def kashaev(n):

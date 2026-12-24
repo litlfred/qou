@@ -58,19 +58,31 @@ embeddings.
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+from exact_algebraic import certified_poly_roots  # noqa: E402
 import json
 import pathlib
 
-from mpmath import (arg, conj, exp, fabs, im, log, mp, mpf, nstr, pi, polylog,
-                    polyroots, pslq, re)
+from mpmath import (arg, conj, exp, fabs, im, log, mp, mpf, nstr, pi, polylog, pslq, re)
 
 
 def main() -> int:
-    mp.dps = 120
+    with mp.workdps(max(120, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     TOL = mpf(10) ** -95
     gates = []
 
-    rts = polyroots([1, -2, 3, -1], maxsteps=2000, extraprec=6000)
+    rts = certified_poly_roots([1, -2, 3, -1])
     y3 = [r for r in rts if fabs(im(r)) < mpf(10) ** -90][0].real
     y1 = [r for r in rts if im(r) > mpf(10) ** -90][0]
     L, th = log(y3), arg(y1)
@@ -83,6 +95,7 @@ def main() -> int:
     p3 = pslq([polylog(2, y3), pi ** 2, L ** 2], maxcoeff=10 ** 8, maxsteps=10 ** 5, tol=TOL)
     gates.append({
         "gate": "G1",
+        "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
         "claim": "the identity is IRREDUCIBLY a sum over embeddings: at the real root alone, "
                  "L(y_3) is not a rational multiple of pi^2 (PSLQ to coeff 1e10 at 120 dps "
                  "finds nothing), and Li2(y_3) is not in the Q-span of {pi^2, L^2}. So no "
@@ -100,6 +113,7 @@ def main() -> int:
                  maxcoeff=10 ** 8, maxsteps=10 ** 5, tol=TOL)
     gates.append({
         "gate": "G2",
+        "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
         "claim": "with GENUINE Rogers L on principal branches the trace is pi^2/2 - (2/3) pi th "
                  "-- PSLQ gives [6,-3,4] on {tr, pi^2, pi*th}, and adding L^2, th^2 leaves their "
                  "coefficients ZERO. Already a simplification: the Li2 form needs four terms, "
@@ -121,6 +135,7 @@ def main() -> int:
     rel3 = pslq([tm2, pi ** 2], maxcoeff=10 ** 10, maxsteps=10 ** 6, tol=mpf(10) ** -100)
     gates.append({
         "gate": "G3",
+        "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
         "claim": "at m = -2 the trace is EXACTLY pi^2/2, to 120 dps (difference 0.0), and PSLQ "
                  "returns [-2,1]. Unique in m: the trace moves by (2/3) pi th per unit step, so "
                  "no other integer works. One clean equation where the Li2 form needed four terms",
@@ -224,7 +239,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:84]}")
     print(f"\nwitness -> {dest}")

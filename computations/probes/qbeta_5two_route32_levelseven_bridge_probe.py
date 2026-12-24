@@ -35,11 +35,17 @@ paper only, and sitting directly on this bridge.
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import (cos, exp, fabs, findroot, im, log, mp, mpc, mpf, nstr, pi, polylog,
-                    polyroots, re)
+from mpmath import (cos, exp, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog, re)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -47,12 +53,12 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots, real_root_in  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
 def roots_at(x):
-    return list(polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                          maxsteps=900, extraprec=2500))
+    return list(certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x]))
 
 
 def V(x, y):
@@ -106,9 +112,9 @@ def main() -> int:
     })
 
     # ---- G3: at x = -1 the cubic is level-7, and w = -y ----------------------
-    rs = [re(r) for r in polyroots([1, 2, -1, -1])]
+    rs = [re(r) for r in certified_poly_roots([1, 2, -1, -1])]
     ws = sorted([-r for r in rs], reverse=True)
-    ws_direct = sorted([re(r) for r in polyroots([1, -2, -1, 1])], reverse=True)
+    ws_direct = sorted([re(r) for r in certified_poly_roots([1, -2, -1, 1])], reverse=True)
     worst_w = max(fabs(a - b) for a, b in zip(ws, ws_direct))
     rs_curve = sorted([re(r) for r in roots_at(mpf(-1))])
     worst_c = max(fabs(a - b) for a, b in zip(sorted(rs), rs_curve))
@@ -246,7 +252,7 @@ def main() -> int:
         z = mpc(v, 0)
         return re(polylog(2, z) + log(z) * log(1 - z) / 2)
 
-    xr = findroot(lambda t: t ** 3 - 2 * t ** 2 - t + 1, mpf("0.55"))
+    xr = real_root_in([1, -2, -1, 1], 0, 1).approx()
     ws = [1 / (1 - xr), xr, (xr - 1) / xr]
     six = ws + [-w for w in ws]
     rows9, worst9 = [], mpf(0)
@@ -326,7 +332,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:84]}")
     print(f"\nwitness -> {dest}")

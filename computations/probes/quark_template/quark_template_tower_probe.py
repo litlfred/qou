@@ -10,6 +10,13 @@ series in t = q - 1 is reported with the sign of every partial sum at q0.
 
 No ranking, no Q_beta / CODATA / mass input. Exact arithmetic for verdicts; mpmath 60 dps for values.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
@@ -24,7 +31,8 @@ for p in ("tools/pyhecke/python", "tools/qou-substrate/python", "computations", 
     sys.path.insert(0, str(ROOT / p))
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 q, t = sp.symbols("q t", positive=True)
 h = q - 1 / q
 ORDER = 6
@@ -219,8 +227,8 @@ def main():
     checks["C4_joint_SplusAVG_reproduces_corpus_4_of_8"] = bool(ok4)
     out["tertiary_joint_k0"] = joint
     out["checks"] = checks
-    print(json.dumps(checks))
-    (HERE / "results.json").write_text(json.dumps(ser(out), indent=1) + "\n")
+    print(json.dumps(checks, default=_mpf_strict_json_default))
+    atomic_write_json(HERE / "results.json", ser(out), indent=1, ensure_ascii=True)
     sys.exit(0 if all(checks.values()) else 1)
 
 

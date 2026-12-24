@@ -33,7 +33,7 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from witness_base import WitnessBuilder, record_upstream  # noqa: E402
+from witness_base import WitnessBuilder, record_upstream, resolve_q0_anchor_payload_first  # noqa: E402
 
 # Upstream hash records captured before the WitnessBuilder exists;
 # attached at construction. Owned by this module — see
@@ -43,8 +43,11 @@ _UPSTREAM_RECORDS: list = []
 mp.mp.dps = 100
 
 # ── Substrate ─────────────────────────────────────────────────
-Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-Q = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It read the muon anchor's
+# definition, q-pinning-50-digit.witness.json, directly (bean qou-1c4y).
+from q_parameter import q_at  # noqa: E402
+Q = q_at(mp.mp.dps)
 H = Q - mp.mpf(1) / Q
 HBAR_Q = (Q - mp.mpf(1)) / Q
 G = mp.catalan
@@ -188,11 +191,9 @@ def probe_3_vol_B3_vs_8G():
     out["difference"] = mp.nstr(VOL_B3_LIT - eight_G, 15)
     out["relative_diff_ppm"] = float((VOL_B3_LIT - eight_G)/eight_G * mp.mpf("1e6"))
 
-    # Compute Lobachevsky function at π/4 from definition
-    # Λ(θ) = -∫_0^θ ln(2 sin t) dt
-    # For θ = π/4:
-    from mpmath import quad, log, sin, pi
-    lobachevsky_pi_4 = -quad(lambda t: log(2*sin(t)), [mp.mpf(0), pi/4])
+    # Exact Clausen closed form for Lobachevsky function Λ(θ) = Cl_2(2θ)/2 (qou-sdx9).
+    # For θ = π/4: Λ(π/4) = Cl_2(π/2)/2.
+    lobachevsky_pi_4 = mp.clsin(2, mp.pi / 2) / 2
     out["Lobachevsky_pi_4"] = mp.nstr(lobachevsky_pi_4, 25)
     out["Catalan_G"] = mp.nstr(G, 25)
     out["Lobachevsky_vs_Catalan_relation"] = (
@@ -227,7 +228,7 @@ def main() -> int:
         "the h²·G correction, Skein S(B) for proton/neutron, strange "
         "baryon extensions, and Vol(B_3) = 8G identity."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 100)
 
     print("=" * 70)
@@ -254,8 +255,7 @@ def main() -> int:
     for k, v in p3.items():
         print(f"  {k}: {v}")
 
-    _lobachevsky_diff = float(abs(VOL_B3_LIT - 16 * (-mp.quad(
-        lambda t: mp.log(2*mp.sin(t)), [mp.mpf(0), mp.pi/4]))))
+    _lobachevsky_diff = float(abs(VOL_B3_LIT - 16 * (mp.clsin(2, mp.pi / 2) / 2)))
     w.add_assertion(
         "probe_3_lobachevsky_matches_Vol_B3_within_1e-25",
         computed=_lobachevsky_diff,
@@ -265,7 +265,10 @@ def main() -> int:
         source="Vol(B_3) = 16 · Λ(π/4) (Thurston / standard ideal-tetrahedron decomposition)",
     )
 
-    out = w.save()
+    # Stamp the pin the payload was computed at (payload first, so a
+    # QOU_Q0_ANCHOR=muon run is labelled muon).
+    _anchor, _q0v = resolve_q0_anchor_payload_first({"q0": mp.nstr(Q, 50)}, __file__)
+    out = w.save({"q0Anchor": _anchor, "q0Value": _q0v})
     print(f"\nWitness emitted: {out.name}")
     return 0
 

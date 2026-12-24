@@ -235,7 +235,7 @@ def main():
         for e in ("1e-3", "1e-4", "1e-5", "1e-6"):
             eta = mp.mpf(e)
             q = mp.exp(eta)
-            ta, tf, _chi, _w = TR.tr_m_atom_zn(1, 1, dps=args.dps, q=q)
+            ta, tf, _chi, _w = TR.tr_m_atom_zn(1, 1, dps=args.dps, q=q, max_rows=2)
             d = abs(tf) - abs(ta)
             last = (d - c0d) / ((q - 1) / q)
             print(f"    {e:<8}{mp.nstr(d, 14):>20}{mp.nstr(last, 12):>20}")
@@ -258,7 +258,7 @@ def main():
             shares = shares + (("⁴He", 2, 2, C0["⁴He"], "4.88 %"),)
         for nm, Z, N, c0f, said in shares:
             ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=args.dps,
-                                               q=mp.mpf(str(_Q50)))
+                                               q=mp.mpf(str(_Q50)), max_rows=2)
             d = abs(tf) - abs(ta)
             f0 = mp.mpf(c0f.numerator) / c0f.denominator
             print(f"    {nm:<6}{mp.nstr(d, 14):>20}{str(c0f):>10}"

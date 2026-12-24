@@ -3,9 +3,10 @@ configuration (rows = periods, columns = groups).  A
 **knot-centric periodic table** reorganizes by the underlying
 knot topology: nuclear Borromean shell structure and the electron
 level words $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$.  Under this reorganization shell
-structure and magic numbers become *emergent*: they
-follow from the Borromean crossing count rather than being read
-off an empirical table.
+structure and magic numbers follow from one threshold, the level
+$N = 3$ from which the highest-$j$ sub-level is lowered.
+[The shell-transition conjecture](#conj:shell-transition-knot) reads that threshold as the number of strands of
+the Borromean baryon.
 
 **Organizing principles.**
 
@@ -42,7 +43,7 @@ See [Table 1](#tbl:knot-centric-table-table1-data).
 
 Rows 1--3 close at pure HO shell boundaries.  Rows 4--7
 are magic shells created by spin-orbit coupling
-($\mathcal{B}_3$ crossing number $= 3$): the highest-$j$
+(threshold $N = 3$, conjecturally the strand count of $\mathcal{B}_3$): the highest-$j$
 sub-level drops into the previous HO shell, creating a
 new stability pair.  Elements in these rows are
 **magic-receptive** — they fill the spin-orbit-split
@@ -95,7 +96,7 @@ Markov non-degeneracy
 Each element displays:
 
 - **Symbol** and atomic number
-- **Nuclear knot**: $Z\mathcal{B}_3 \oplus N\mathcal{B}_3$
+- **Nuclear word**: $Z\mathcal{B}_3 \oplus N\mathcal{B}_3$
   with $k_\alpha$ sub-links highlighted
 - **:refterm[Electron knot]{#electron-knot}**: the level word $e_n = \sigma_0\sigma_1\sigma_0\sigma_2\cdots\sigma_n$
   of the outermost occupied shell, whose writhe $n + 2$ gives the shell $n$

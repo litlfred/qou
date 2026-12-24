@@ -74,6 +74,8 @@ pillars closing Wave-7 Accuracy & Derivation-Gap Task `qou-w7a3`:
 -- Ref: [kaplan-manohar1986] D. B. Kaplan and A. V. Manohar, Phys. Rev. Lett. 56 (1986) 2004
 -/
 
+universe u
+
 namespace QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
 
 /-! ## §1. Dimension-5 Weinberg-Operator 1-Loop RG & Two-Way Seesaw Cancellation -/
@@ -638,5 +640,103 @@ theorem weinberg_dim5_rg_and_chiral_quark_ratio_package {R : Type*} [CommRing R]
   obtain ⟨h5re, h5im, _, _⟩ :=
     skewCayley_vub_cleared_interference_and_bring_z5 a_u c_u a_d c_d c_phi s_phi
   exact ⟨h1, h2, ⟨h3u, h3d, h3s⟩, h4, h5a, h5re, h5im⟩
+
+/-- **The full statement of `thm:weinberg-dim5-rg-and-chiral-ckm-alpha`.** The ring package
+`weinberg_dim5_rg_and_chiral_quark_ratio_package` together with the clauses it leaves out: the
+`ε_EM = 1` reductions of item 3 (including `M_{K^+}² − M_{π^+}² = B(m_s − m_d)`), the `(0, 1)` and
+Bring `ℤ₅` specialisations of item 5, and, over every strict ordered commutative ring, the
+positivity of item 1 and the strict `m_u ≠ 0`, `0 < m_u < m_d < m_s` chain of item 4. -/
+theorem weinberg_dim5_rg_and_chiral_quark_ratio_statement {R : Type u} [CommRing R]
+    (g1_sq g2_sq g3_sq lam_H yt_sq yb_sq yc_sq ytau_sq : R)
+    (B m_u m_d m_s d_em eps_em Q_sq S : R)
+    (w12 w23 z12 z23 : Cpx R)
+    (a_u c_u a_d c_d c_phi s_phi : R) :
+    -- items 1–5 over the commutative ring (the package)
+    ((15 * weinbergDim5Alpha g2_sq lam_H yt_sq yb_sq ytau_sq =
+        cleared20TopGamma g1_sq g2_sq g3_sq yt_sq
+          + 160 * g3_sq + 17 * g1_sq + 60 * lam_H + 90 * yb_sq + 30 * ytau_sq ∧
+      15 * weinbergDim5Gamma3 g2_sq lam_H yt_sq yb_sq ytau_sq =
+        cleared20TopGamma g1_sq g2_sq g3_sq yt_sq
+          + 160 * g3_sq + 17 * g1_sq + 60 * lam_H + 90 * yb_sq - 15 * ytau_sq) ∧
+    (2 * cleared4TauGamma g1_sq g2_sq yt_sq yb_sq ytau_sq
+        - 4 * weinbergDim5Gamma3 g2_sq lam_H yt_sq yb_sq ytau_sq =
+        24 * ytau_sq - 16 * lam_H - 6 * g2_sq - 18 * g1_sq ∧
+      2 * cleared20CharmGamma g1_sq g2_sq g3_sq yt_sq yb_sq yc_sq ytau_sq
+        - 20 * weinbergDim5Gamma3 g2_sq lam_H yt_sq yb_sq ytau_sq =
+        180 * yc_sq + 60 * ytau_sq - 320 * g3_sq - 80 * lam_H - 30 * g2_sq - 34 * g1_sq) ∧
+    (let mpi0_sq := B * (m_u + m_d)
+     let mpip_sq := B * (m_u + m_d) + d_em
+     let mkp_sq := B * (m_u + m_s) + eps_em * d_em
+     let mk0_sq := B * (m_d + m_s)
+     mkp_sq - mk0_sq + (1 + eps_em) * mpi0_sq - eps_em * mpip_sq = 2 * B * m_u ∧
+     mk0_sq - mkp_sq + (1 - eps_em) * mpi0_sq + eps_em * mpip_sq = 2 * B * m_d ∧
+     mk0_sq + mkp_sq + (eps_em - 1) * mpi0_sq - eps_em * mpip_sq = 2 * B * m_s) ∧
+    ((4 * Q_sq * (m_d ^ 2 - m_u ^ 2) - (4 * m_s ^ 2 - (m_u + m_d) ^ 2) =
+        -((4 * Q_sq - 1) * m_u ^ 2 - 2 * m_u * m_d
+          + (4 * m_s ^ 2 - (4 * Q_sq + 1) * m_d ^ 2))) ∧
+      (2 * m_s = S * (m_u + m_d) →
+        4 * Q_sq * (m_d ^ 2 - m_u ^ 2) - (4 * m_s ^ 2 - (m_u + m_d) ^ 2) =
+          (m_u + m_d) * ((4 * Q_sq - S ^ 2 + 1) * m_d - (4 * Q_sq + S ^ 2 - 1) * m_u))) ∧
+    ((let Nu := skewCayleyNumer w12 w23
+      let Nd := skewCayleyNumer z12 z23
+      let Du := skewCayleyDenom w12 w23
+      let Dd := skewCayleyDenom z12 z23
+      let Vc := Mat3C.mul (Mat3C.dagger Nu) Nd
+      Mat3C.mul (Mat3C.dagger Vc) Vc = Mat3C.scaleR (Du ^ 2 * Dd ^ 2) Mat3C.id3 ∧
+      Mat3C.mul Vc (Mat3C.dagger Vc) = Mat3C.scaleR (Du ^ 2 * Dd ^ 2) Mat3C.id3 ∧
+      (Mat3C.det Vc).re = Du ^ 3 * Dd ^ 3 ∧
+      (Mat3C.det Vc).im = 0) ∧
+     (let vub_c := (Mat3C.mul (Mat3C.dagger (skewCayleyNumer ⟨0, a_u⟩ ⟨c_u * c_phi, -(c_u * s_phi)⟩))
+        (skewCayleyNumer ⟨a_d, 0⟩ ⟨c_d, 0⟩)).a02
+      vub_c.re = 2 * a_d * c_d * (1 - a_u ^ 2 + c_u ^ 2 * (c_phi ^ 2 + s_phi ^ 2))
+        + 2 * a_u * c_u * s_phi * (1 + a_d ^ 2 - c_d ^ 2) ∧
+      vub_c.im = -4 * a_u * c_d + 2 * a_u * c_u * c_phi * (1 + a_d ^ 2 - c_d ^ 2)))) ∧
+    -- item 3 at ε_EM = 1
+    (eps_em = 1 →
+      let mpi0_sq := B * (m_u + m_d)
+      let mpip_sq := B * (m_u + m_d) + d_em
+      let mkp_sq := B * (m_u + m_s) + eps_em * d_em
+      let mk0_sq := B * (m_d + m_s)
+      mkp_sq - mk0_sq + 2 * mpi0_sq - mpip_sq = 2 * B * m_u ∧
+      mk0_sq - mkp_sq + mpip_sq = 2 * B * m_d ∧
+      mk0_sq + mkp_sq - mpip_sq = 2 * B * m_s ∧
+      mkp_sq - mpip_sq = B * (m_s - m_d)) ∧
+    -- item 5 at (c_φ, s_φ) = (0, 1) and on the Bring ℤ₅ pentagon
+    (let vub_c := (Mat3C.mul (Mat3C.dagger (skewCayleyNumer ⟨0, a_u⟩ ⟨c_u * c_phi, -(c_u * s_phi)⟩))
+        (skewCayleyNumer ⟨a_d, 0⟩ ⟨c_d, 0⟩)).a02
+     (c_phi = 0 ∧ s_phi = 1 →
+        vub_c.re = 2 * a_d * c_d * (1 - a_u ^ 2 + c_u ^ 2)
+          + 2 * a_u * c_u * (1 + a_d ^ 2 - c_d ^ 2) ∧
+        vub_c.im = -4 * a_u * c_d) ∧
+     (4 * c_phi ^ 2 + 2 * c_phi - 1 = 0 ∧ c_phi ^ 2 + s_phi ^ 2 = 1 →
+        4 * s_phi ^ 2 = 3 + 2 * c_phi ∧
+        vub_c.re = 2 * a_d * c_d * (1 - a_u ^ 2 + c_u ^ 2)
+          + 2 * a_u * c_u * s_phi * (1 + a_d ^ 2 - c_d ^ 2))) ∧
+    -- items 1 and 4 over every strict ordered commutative ring
+    (∀ (K : Type u) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+        (g2_sq lam_H yt_sq yb_sq ytau_sq : K),
+      (3 * g2_sq < 4 * lam_H + 6 * yt_sq → 0 ≤ yb_sq → 0 ≤ ytau_sq →
+        0 < weinbergDim5Alpha g2_sq lam_H yt_sq yb_sq ytau_sq) ∧
+      (3 * g2_sq + ytau_sq < 4 * lam_H + 6 * yt_sq → 0 ≤ yb_sq →
+        0 < weinbergDim5Gamma3 g2_sq lam_H yt_sq yb_sq ytau_sq)) ∧
+    (∀ (K : Type u) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+        (Q_sq S m_u m_d m_s : K),
+      ((4 * Q_sq * (m_d ^ 2 - m_u ^ 2) = 4 * m_s ^ 2 - (m_u + m_d) ^ 2 →
+        0 ≤ m_u → 0 < m_d → 0 < Q_sq → m_u + m_d < 2 * m_s →
+        4 * m_s ^ 2 < (4 * Q_sq + 1) * m_d ^ 2 →
+        m_u ≠ 0 ∧ 0 < m_u ∧ m_u < m_d)) ∧
+      (((4 * Q_sq + S ^ 2 - 1) * m_u = (4 * Q_sq - S ^ 2 + 1) * m_d →
+        2 * m_s = S * (m_u + m_d) →
+        0 < m_d → 1 < S ^ 2 → S ^ 2 < 4 * Q_sq + 1 → 2 ≤ S →
+        0 < m_u ∧ m_u < m_d ∧ m_d < m_s ∧ m_u ≠ 0))) := by
+  refine ⟨weinberg_dim5_rg_and_chiral_quark_ratio_package g1_sq g2_sq g3_sq lam_H yt_sq yb_sq
+      yc_sq ytau_sq B m_u m_d m_s d_em eps_em Q_sq S w12 w23 z12 z23 a_u c_u a_d c_d c_phi s_phi,
+    fun he => (weinberg_dashen_chiral_quark_extraction B m_u m_d m_s d_em eps_em
+      (B * (m_u + m_d)) (B * (m_u + m_d) + d_em)
+      (B * (m_u + m_s) + eps_em * d_em) (B * (m_d + m_s)) rfl rfl rfl rfl).2.2.2.2 he,
+    (skewCayley_vub_cleared_interference_and_bring_z5 a_u c_u a_d c_d c_phi s_phi).2.2,
+    fun K _ _ _ g2 lam yt yb yta => weinberg_dim5_alpha_and_gamma3_pos g2 lam yt yb yta,
+    fun K _ _ _ Q S' mu md ms => kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain
+      Q S' mu md ms⟩
 
 end QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio

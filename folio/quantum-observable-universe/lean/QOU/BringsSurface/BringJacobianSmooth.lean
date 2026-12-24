@@ -66,9 +66,8 @@ theorem two_values_of_minors (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (x : Fin 
     · exact Or.inr (sub_eq_zero.1 h)
 
 /-- With values in `{a, 0}` and `Σ xᵢ = 0`, every coordinate is `0` when `2, 3, 5 ≠ 0`. -/
-theorem eq_zero_of_two_values_zero (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
+theorem eq_zero_of_two_values_zero [DecidableEq K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
     (x : Fin 5 → K) (a : K) (hx : ∀ i, x i = a ∨ x i = 0) (hs : ∑ i, x i = 0) : x = 0 := by
-  classical
   have hsum : ∑ i, x i = ((univ.filter (fun i => x i = a)).card : K) * a := by
     have : ∀ i, x i = if x i = a then a else 0 := by
       intro i; rcases hx i with h | h
@@ -109,7 +108,7 @@ theorem eq_zero_of_two_values_zero (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5
 
 /-- **No singular point.** Over a field with `2, 3, 5 ≠ 0`, a vector with `p₁ = p₂ = 0` at which
 every `3 × 3` Jacobian minor vanishes is zero. -/
-theorem eq_zero_of_minors (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
+theorem eq_zero_of_minors [DecidableEq K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h5 : (5 : K) ≠ 0)
     (x : Fin 5 → K) (hp1 : ∑ i, x i = 0) (hp2 : ∑ i, x i ^ 2 = 0)
     (hm : ∀ i j k, jacMinor x i j k = 0) : x = 0 := by
   obtain ⟨a, b, hab⟩ := two_values_of_minors h2 h3 x hm

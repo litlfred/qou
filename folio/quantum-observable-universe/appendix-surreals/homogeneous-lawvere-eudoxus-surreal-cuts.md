@@ -22,7 +22,7 @@ $$
 
 3. ***Conway-graded surreal separation versus classical $O(1)$ Eudoxus collapse.*** *Equip the Laurent polynomial ring $R[\omega, \omega^{-1}]$ ($\omega = T$, $\varepsilon = T^{-1}$, $\omega \varepsilon = 1$) with the lexicographic order determined by the highest nonzero $\omega$-grade $\operatorname{ord}_\omega$. Then $R[\omega, \omega^{-1}]$ is a strict ordered commutative ring satisfying $\operatorname{ord}_\omega(u v) = \operatorname{ord}_\omega(u) + \operatorname{ord}_\omega(v)$ for $u, v \neq 0$, $0 < \varepsilon < r < \omega$ for every $r > 0$ in $R$, and exact lexicographic comparison on three-grade surreal jets $c_1 \omega + c_0 + c_{-1} \varepsilon$. For every $x \in R[\omega, \omega^{-1}]$, the unquotiented homogeneous cuts $C(x, 1)$ and $C(x + \varepsilon, 1)$—coinciding with $E(n \mapsto n x)$ and $E\bigl(n \mapsto n(x + \varepsilon)\bigr)$—are distinct, separated by the probe $(x + \varepsilon, 1)$, whereas the classical $O(1)$ Eudoxus equivalence relation $f \sim_{O(1)} g \iff \exists B \in \mathbb{N},\; \forall n \ge 1,\; \lvert f(n) - g(n) \rvert \le B$ satisfies $(n \mapsto n(x + \varepsilon)) \sim_{O(1)} (n \mapsto n x)$ and $(n \mapsto n \varepsilon) \sim_{O(1)} 0$.*
 
-## Why unquotiented defect cuts preserve surreal infinitesimals while restoring arithmetic
+**Why unquotiented defect cuts preserve surreal infinitesimals while restoring arithmetic**
 
 Comparing [staged rational Lawvere cuts](#thm:staged-surreal-lawvere-cuts), Stern–Brocot paths, and Eudoxus slopes over a common ordered ring $R$ isolates the role of each structure:
 

@@ -50,8 +50,6 @@ from math import comb, lgamma
 
 from mpmath import mp, mpf, log
 
-mp.dps = 60
-
 M_MAX = 200
 # Q0 is bound BELOW, after the path bridge -- it is read from the anchor now
 # rather than frozen as a literal, and q_parameter is not importable until the
@@ -75,7 +73,8 @@ from witness_base import WitnessBuilder  # noqa: E402
 # arithmetic and the witness stamp on the same pin, and follows the next CODATA
 # revision automatically. Bean qou-3f7a.
 from q_parameter import q_at  # noqa: E402
-Q0 = mpf(str(q_at(mp.dps)))
+with mp.workdps(max(60, mp.dps)):
+    Q0 = mpf(str(q_at(mp.dps)))
 
 import time as _time  # noqa: E402
 _T0 = _time.monotonic()
@@ -109,6 +108,11 @@ def window_stats(vals, lo, hi):
 
 
 def main():
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main():
     q = Q0
     logq = log(q)
     b = c1_coeffs(q, M_MAX)
@@ -292,14 +296,35 @@ def main():
                           "(C1 = binding module is the standing keystone conjecture)",
         },
     }
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "theta_jet_gb_grading_probe",
         witness,
         script_path=__file__,
         engine="python+mpmath",
         start_time=_T0,
-    ).save()
+    ))
     print(f"witness written: {out}")
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

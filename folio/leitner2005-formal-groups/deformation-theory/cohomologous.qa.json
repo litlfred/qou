@@ -4,22 +4,22 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "1e0380215c6f",
-          "ts": "84c740f6f4d7"
+          "md": "78857a6c9b7f",
+          "ts": "75d98fc80b63",
+          "lean": "83a836d64c72",
+          "lean_statement": "9f7a46a9dbae"
         },
-        "result": "fail",
+        "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:drain-narrative-lean-2026-12-12",
+          "id": "agent:lane2-2026-12-22",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-12T01:11:39.276Z",
-        "reviewed_sha": "b0b87560ef53e9f7686efd80a5369d657d8fd5d1",
-        "severity": "major",
-        "evidence": "Class B, the Lean proof is sorry (first review). lean.ref prop_2_2_5 (Leitner2005/Thesis/Pending.lean:28-33) states the md's iff (½{ , } integrates to order n iff π_< does; Invertible 2) but its proof is 'sorry' (file header: 'formalised but not proved; #print axioms shows sorryAx'), and the .ts says validation: stub. The md block carries a narrative proof (erratum E2.9: transport along f = id − λφ). So the statement agrees but the block claims a proof the Lean does not give.",
-        "notes": "Fix: prove prop_2_2_5 in Lean (needs the inverse of f mod λ^{n+1} and the transported coefficient maps, per the file header), or demote the block to a conjecture with a bean until then."
+        "reviewed_at": "2026-12-22T13:10:36.470Z",
+        "reviewed_sha": "67ff304bd1015601e826c1a87d73e16492c542e0",
+        "evidence": "Lean prop_2_2_5: for an alternating bracket and 2 invertible, half the KKS bracket is the first coefficient of a deformation of order n iff the skewed bracket is, every n in N or infinity. The statement asks a Q-algebra and a finite dimensional Lie algebra, a special case. The written proof is the Lean one: transport along 1 - lambda phi, comparison after applying 1 - lambda phi, truncation, and the converse with -phi."
       }
     ]
   },
-  "updated_at": "2026-12-12T01:11:39.276Z"
+  "updated_at": "2026-12-22T13:10:36.470Z"
 }

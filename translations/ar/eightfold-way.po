@@ -18,13 +18,8 @@ msgstr "نظام الجذور $A_2$ انطلاقًا من الضفر ثلاثي 
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "$q$-Deformation and the hyperbolic weight lattice"
-msgstr "التشويه $q$ وشبكة الأوزان الزائدية"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
-msgid "Flavor representations and charge assignments"
-msgstr "تمثيلات النكهة وإسناد الشحنات"
+msgid "$q$-Deformed Weight Lattice and Flavor Charge Assignments"
+msgstr "شبكة الأوزان المشوَّهة بـ $q$ وإسنادات شحنة النكهة"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
@@ -33,20 +28,40 @@ msgstr "ثُماني الميزونات عبر التفكيك الموتري"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Baryon multiplets and the Borromean decuplet"
-msgstr "مضاعفات الباريونات والعشاري البوروميّ"
-
-#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
-msgctxt "title"
 msgid "Color algebra from octonionic stabilization"
 msgstr "جبر اللون انطلاقًا من الاستقرار الأوكتونيوني"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "The knot–particle–force dictionary"
-msgstr "قاموس العقدة–الجسيم–القوة"
+msgid "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet"
+msgstr "ثنوية شور–فايل الكمومية، والعُشاري البورومي، وثُماني الباريونات"
 
 #: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
 msgctxt "title"
-msgid "Open problems in flavor and gauge structure"
-msgstr "مسائل مفتوحة في بنية النكهة والبنية المعيارية"
+msgid "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing"
+msgstr "العزوم المغناطيسية المكوِّنة، والاقتران المحوري، ومزج التساعي الحلقي"
+
+#: folio/quantum-observable-universe/eightfold-way/eightfold-way.ts
+msgctxt "title"
+msgid "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems"
+msgstr "قاموس النكهة–القوة، وإغلاق الاستقطابية، والمسائل البنيوية المفتوحة"
+
+#~ msgctxt "title"
+#~ msgid "$q$-Deformation and the hyperbolic weight lattice"
+#~ msgstr "التشويه $q$ وشبكة الأوزان الزائدية"
+
+#~ msgctxt "title"
+#~ msgid "Flavor representations and charge assignments"
+#~ msgstr "تمثيلات النكهة وإسناد الشحنات"
+
+#~ msgctxt "title"
+#~ msgid "Baryon multiplets and the Borromean decuplet"
+#~ msgstr "مضاعفات الباريونات والعشاري البوروميّ"
+
+#~ msgctxt "title"
+#~ msgid "The knot–particle–force dictionary"
+#~ msgstr "قاموس العقدة–الجسيم–القوة"
+
+#~ msgctxt "title"
+#~ msgid "Open problems in flavor and gauge structure"
+#~ msgstr "مسائل مفتوحة في بنية النكهة والبنية المعيارية"

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.410Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -42,6 +42,26 @@ msgstr ""
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
 msgid "Mass predictions: methodology and validation"
+msgstr ""
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry"
+msgstr ""
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles"
+msgstr ""
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations"
+msgstr ""
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts"
 msgstr ""
 
 #: folio/quantum-observable-universe/observations/observations.ts
@@ -91,7 +111,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Strangelet Stability and Deconfinement"
+msgid "Strangelet crossing energy and Hopf-diquark deconfinement"
+msgstr ""
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Colour-flavour-locked equation of state and neutron-star signatures"
 msgstr ""
 
 #: folio/quantum-observable-universe/observations/observations.ts
@@ -121,12 +146,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
+msgid "Markov-trace GNS subfactor and centred Hecke variance"
 msgstr ""
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Transcendence Falsifiability Signatures"
+msgid "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures"
 msgstr ""
 
 #: folio/quantum-observable-universe/observations/observations.ts

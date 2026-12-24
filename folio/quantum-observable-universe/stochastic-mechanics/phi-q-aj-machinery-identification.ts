@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "speculative-open-problems:conj:quantum-langlands-dual",
+    "thm:bar-involution-cosymmetry-folding",
     "conj:dim-master-pentagon",
     "rem:dilog-saddle-regime",
   ],

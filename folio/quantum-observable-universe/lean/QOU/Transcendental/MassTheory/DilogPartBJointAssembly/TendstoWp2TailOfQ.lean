@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.DilogPartBWP1Capstone
 import QOU.Transcendental.MassTheory.DilogPartBEulerTail
+import QOU.Transcendental.MassTheory.DilogPartBEulerTail.EulerTailAsymptotic
 
 /-!
 # `DilogPartBJointAssembly`, step 1 of 2: `tendsto_wp2_tail_of_q`

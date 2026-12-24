@@ -14,15 +14,15 @@
   "kind": "definition",
   "title": "Hecke normal form in $H_n(q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
+    "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
   ],
   "cites": [
     "references/bokut2001",
     "references/kimlee2018",
     "references/bergman1978",
     "references/hermann1926",
-    "references/shirshov1962",
-    "references/dipper-james1986"
+    "references/shirshov1962"
   ],
   "tags": [
     "hecke-algebra",
@@ -33,7 +33,7 @@
   "defines": [
     "hecke-normal-form"
   ],
-  "leanRef": "qou:QOU.Braiding.HeckeNormalForm",
+  "leanRef": "qou:HeckeNormalForm",
   "text": "hecke-normal-form.md",
   "leanSource": "hecke-normal-form.lean",
   "provenance": "authored"

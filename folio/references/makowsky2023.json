@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "makowsky2023",
+  "type": "article",
+  "title": "How I got to like graph polynomials",
+  "author": [
+    {
+      "family": "Makowsky",
+      "given": "Johann A."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2309.02933",
+  "note": "ACCESS: light ingest. arXiv:2309.02933v1 [math.CO], 6 Sep 2023, identified from the first page; written for Boris Zilber's 75th birthday; publication venue not verified here. Survey of graph polynomials, finite model theory and algorithmics. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 4c6a3f552 (uploads/2309.02933v1.pdf), not committed here."
+}

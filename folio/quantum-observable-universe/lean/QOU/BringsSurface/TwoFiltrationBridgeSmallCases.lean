@@ -15,12 +15,12 @@ restricted to partitions of size at most 4.
 
 namespace QOU.AlgebraicSubstrate.TwoFiltrationBridgeSmallCases
 
-open Classical
-
 /-- Abstract context for `prop:two-filtration-bridge-small-cases`. -/
 class TwoFiltrationBridgeSmallCasesContext where
   /-- Partition index type. -/
   PartitionIdx : Type
+  /-- Decidable equality on partition indices. -/
+  [decEq : DecidableEq PartitionIdx]
   /-- Conjugate-partition involution. -/
   conj : PartitionIdx → PartitionIdx
   /-- Depth assigned by the bridge map. -/
@@ -29,6 +29,8 @@ class TwoFiltrationBridgeSmallCasesContext where
   size : PartitionIdx → ℕ
   /-- Chiral/self-conjugate splitting: the depth is 2 for self-conjugate and 3 for chiral. -/
   depth_formula : ∀ lam : PartitionIdx, depth lam = if conj lam = lam then 2 else 3
+
+attribute [instance] TwoFiltrationBridgeSmallCasesContext.decEq
 
 /-- **Proposition (`prop:two-filtration-bridge-small-cases`).**
     The bridge map sends self-conjugate cells to depth 2 and

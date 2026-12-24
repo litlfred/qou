@@ -6,10 +6,10 @@ export default conjecture({
     "Two-filtration bridge map in full generality: bar-class determines iterated-integral depth (self-conj $\\to$ 2, chiral pair $\\to$ 3) for all partitions",
   lean: {
     ref: "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general",
-    validation: "not_checked",
+    validation: "leanok",
   },
-  uses: ["prop:cyclotomic-cl3-orbit-sum-general", "prop:cellular-depth-filtration"],
-  cites: ["bloch2000"],
+  uses: [ "prop:cellular-depth-filtration"],
+  cites: ["bloch2000", "neumann2004"],
   tags: [
     "two-filtration-bridge",
     "general-partitions",

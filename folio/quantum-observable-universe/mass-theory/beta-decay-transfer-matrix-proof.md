@@ -1,4 +1,4 @@
-*Proof.* The crossing matrix $T(c, d)$ depends on $d$ only through the term $d\,\mathbb{I}$: from the definition,
+The crossing matrix $T(c, d)$ depends on $d$ only through the term $d\,\mathbb{I}$: from the definition,
 
 $$
   T(c, d) = c\begin{pmatrix} q - q^{-1} & 1 \\ 1 & 0 \end{pmatrix} + d\,\mathbb{I}.

@@ -13,6 +13,7 @@ export default proposition({
     { mime: "image/svg+xml", url: "rendered/q-jacobiator-0.svg", blockIndex: 0, hash: "1aac21e2c547" },
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "The Darboux witness is over any commutative ring with q ≠ 1 a unit, where it was over an integral domain: the Jacobiator is nonzero exactly when p(1 − p) ≠ 0, p = q⁻¹ (darboux_jac_ne_zero_iff). Owner 2026-12-23: 'If a proof is over a field, reprove COMMRING r'." },
     {
       kind: "note",
       date: "2026-12-08",
@@ -23,5 +24,6 @@ export default proposition({
       date: "2026-11-29",
       body: "(Resolved 2026-12-07: QOU.QJacobiator.q_jacobiator now proves the Jacobiator formula for horizontal fields, and not_leibniz the Leibniz conclusion; the Darboux example is cited \\cite{geiges2008}; Lean statement pending.) The Lean declaration jacobiator_nonzero proves that $-q^{-1}(1 - q^{-1})\\,c \\neq 0$ for $q \\neq 1$ and $c \\neq 0$ in a domain; the Jacobiator formula for horizontal vector fields, the non-degeneracy of the Levi form and the conclusion that the bracket is not Leibniz are not formalised.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «This extension is cited; its Lean statement is pending.»" },
   ],
 });

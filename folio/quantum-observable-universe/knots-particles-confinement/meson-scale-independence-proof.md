@@ -1,4 +1,4 @@
-**Proof.** A ratio does not change when numerator and denominator are multiplied by the same factor. So any condition that speaks only of ratios is blind to a common rescaling of all the masses, and rescaling moves $m_\pi$.
+A ratio does not change when numerator and denominator are multiplied by the same factor. So any condition that speaks only of ratios is blind to a common rescaling of all the masses, and rescaling moves $m_\pi$.
 
 *Ratio conditions without division.* A condition $m_i/m_j = a/b$ is the same as the relation $b\, m_i = a\, m_j$, which needs no division and makes sense over any commutative ring.
 

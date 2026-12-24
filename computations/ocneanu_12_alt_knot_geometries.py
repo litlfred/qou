@@ -28,6 +28,14 @@ the 54 ppb baseline.
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_MU_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import sys
@@ -74,7 +82,8 @@ def main() -> int:
     qfact_3 = qfact(3, q)
     trM = abs(trM_borromean_closed(q))
     F_Bor = trM * qfact_3 / q ** 3
-    m_e = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e = +_CODATA_M_E
     m_mu = mp.mpf(M_MU_MEV_VALIDATION)
     m_p = mp.mpf(M_P_MEV_VALIDATION)
     k_required = (2 * m_mu * F_Bor - m_p) / m_e
@@ -82,7 +91,7 @@ def main() -> int:
 
     print(f"[Setup] residual target = {mp.nstr(residual_target, 12)}\n")
 
-    alpha_em = mp.mpf(1) / mp.mpf("137.035999084")
+    alpha_em = mp.mpf(1) / _ALPHA_EM_INV
     h = q - 1 / q
     h2 = h * h
 

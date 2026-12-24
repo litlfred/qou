@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/a3_connected_channel/a3_connected_channel_forward.py",
+ "scriptFile": "computations/probes/a3_connected_channel/a3_connected_channel_forward.py",
  "audit_only": true,
  "free_parameters": 0,
  "q0Anchor": "proton",

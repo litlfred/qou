@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "benizri-troost2025",
+  "library": {
+    "docId": "arxiv-2502.02662v1",
+    "dir": "library/arxiv-2502.02662v1",
+    "pdf": "library/arxiv-2502.02662v1/2502.02662v1.pdf",
+    "stage": "candidates",
+    "pages": 34,
+    "sections": 27,
+    "arxiv": "2502.02662v1"
+  },
+  "type": "article",
+  "title": "The String Dual to Two-dimensional Yang-Mills Theory Revisited",
+  "author": [
+    {
+      "family": "Benizri",
+      "given": "Lior"
+    },
+    {
+      "family": "Troost",
+      "given": "Jan"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "number": "arXiv:2502.02662",
+  "URL": "https://arxiv.org/abs/2502.02662",
+  "note": "PDF library/arxiv-2502.02662v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

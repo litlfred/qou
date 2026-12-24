@@ -2,7 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:nuclear-chamber-graver-enumeration",
-  title: "Graver and Gröbner-fan enumeration of the cluster chamber, its reduced Gröbner basis, and shell confluence",
+  title: "Graver and Gröbner-fan enumeration of the cluster matrix",
   tracking: ["qou-tduc"],
   uses: ["prop:nuclear-chamber-groebner-basis"],
   cites: ["graver1975", "conti-traverso1991", "sturmfels-thomas1997"],
@@ -16,6 +16,7 @@ export default conjecture({
   },
   tags: ["toric-ideal", "groebner-fan", "graver-basis", "nuclear-binding"],
   authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Lean fill (bean qou-tduc): the reduced-Gröbner-basis clause and shell confluence are proved (ToricConicOpt/NuclearChamberReducedGB.lean) and returned to prop:nuclear-chamber-groebner-basis as items 4 and 5. The Graver, circuit, universal Gröbner and fan counts stay conjectural." },
     {
       kind: "status",
       date: "2026-12-11",

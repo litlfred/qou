@@ -1,0 +1,54 @@
+== numeric y_λ at q₀ (50 digits)
+PASS  n= 2  shapes 2->2  0.011s -> 0.0003s
+PASS  n= 3  shapes 3->2  0.000s -> 0.0003s
+PASS  n= 4  shapes 5->3  0.001s -> 0.0007s
+PASS  n= 5  shapes 7->3  0.002s -> 0.0007s
+PASS  n= 6  shapes 11->4  0.003s -> 0.0011s
+PASS  n= 7  shapes 15->4  0.004s -> 0.0015s
+PASS  n= 8  shapes 22->5  0.007s -> 0.0021s
+PASS  n= 9  shapes 30->5  0.010s -> 0.0019s
+PASS  n=10  shapes 42->6  0.016s -> 0.0030s
+PASS  n=11  shapes 56->6  0.023s -> 0.0028s
+PASS  n=12  shapes 77->7  0.035s -> 0.0035s
+PASS  n=13  shapes 101->7  0.048s -> 0.0042s
+PASS  n=14  shapes 135->8  0.072s -> 0.0048s
+PASS  n=15  shapes 176->8  0.101s -> 0.0050s
+PASS  n=16  shapes 231->9  0.137s -> 0.0070s
+PASS  n=17  shapes 297->9  0.197s -> 0.0065s
+PASS  n=18  shapes 385->10  0.267s -> 0.0078s
+PASS  n=19  shapes 490->10  0.397s -> 0.0080s
+PASS  n=20  shapes 627->11  0.464s -> 0.0092s
+PASS  n=21  shapes 792->11  0.595s -> 0.0093s
+PASS  n=22  shapes 1002->12  0.836s -> 0.0112s
+PASS  n=23  shapes 1255->12  1.143s -> 0.0125s
+PASS  n=24  shapes 1575->13  1.465s -> 0.0129s
+PASS  n=25  shapes 1958->13  1.857s -> 0.0135s
+PASS  n=26  shapes 2436->14  2.520s -> 0.0145s
+PASS  n=27  shapes 3010->14  3.194s -> 0.0251s
+PASS  n=28  shapes 3718->15  4.146s -> 0.0264s
+PASS  n=29  shapes 4565->15  5.543s -> 0.0179s
+PASS  n=30  shapes 5604->16  7.386s -> 0.0206s
+== exact y_λ at q = 6/5
+PASS  exact n= 2  
+PASS  exact n= 3  
+PASS  exact n= 4  
+PASS  exact n= 5  
+PASS  exact n= 6  
+PASS  exact n= 7  
+PASS  exact n= 8  
+PASS  exact n= 9  
+PASS  exact n=10  
+PASS  exact n=11  
+PASS  exact n=12  
+PASS  exact n=13  
+PASS  exact n=14  
+== tr_M through tr_m_atom_zn
+PASS  D    tr_M(atom), tr_M(free)  0.18s -> 0.007s  tr_M(atom)=0.15196833920423160759
+PASS  T    tr_M(atom), tr_M(free)  0.07s -> 0.014s  tr_M(atom)=0.029144042360972065357
+PASS  3He  tr_M(atom), tr_M(free)  0.08s -> 0.014s  tr_M(atom)=0.058596253654436380219
+PASS  4He  tr_M(atom), tr_M(free)  0.36s -> 0.023s  tr_M(atom)=0.011237417659767421564
+PASS  6Li  tr_M(atom), tr_M(free)  4.96s -> 0.051s  tr_M(atom)=0.00083095963489042603458
+PASS  7Li  tr_M(atom), tr_M(free)  16.54s -> 0.071s  tr_M(atom)=0.00015935900152832697815
+PASS  10B  tr_M(atom), tr_M(free)  307.38s -> 0.223s  tr_M(atom)=4.5436695461234803956e-6
+
+ALL PASS

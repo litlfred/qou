@@ -1,0 +1,22 @@
+b_pair 2.2782802  r 0.78809744  V10/w_pn 1.0706342  R1 s_u 0.53531709  R2 s_u 1.0706342
+2H   n_t=1    prod B=1.1391401 AME=2.2245662
+   R0_production                    edge=   1.1391401 B=   1.1391401 err=  -48.793 %
+   R1_channel_weight_share_half     edge=   1.2196023 B=   1.2196023 err=  -45.176 %
+   R2_contact_fraction_share_one    edge=   2.4392047 B=   2.4392047 err=   9.6486 %
+   R3_share_one_unpolarised         edge=   2.2782802 B=   2.2782802 err=   2.4146 %
+3H   n_t=3/2  prod B=5.9563823 AME=8.4817962
+   R0_production                    edge=   3.1760336 B=   5.9563823 err=  -29.775 %
+   R1_channel_weight_share_half     edge=   3.1760336 B=   5.9563823 err=  -29.775 %
+   R2_contact_fraction_share_one    edge=   6.3520672 B=   9.1324158 err=   7.6708 %
+   R3_share_one_unpolarised         edge=   6.3520672 B=   9.1324158 err=   7.6708 %
+3He  n_t=3/2  prod B=5.1867988 AME=7.7180413
+   R0_production                    edge=   3.1760336 B=   5.1867988 err=  -32.796 %
+   R1_channel_weight_share_half     edge=   3.1760336 B=   5.1867988 err=  -32.796 %
+   R2_contact_fraction_share_one    edge=   6.3520672 B=   8.3628324 err=   8.3543 %
+   R3_share_one_unpolarised         edge=   6.3520672 B=   8.3628324 err=   8.3543 %
+4He  n_t=3    prod B=20.167308 AME=28.295662
+   R0_production                    edge=   6.3520672 B=   20.167308 err=  -28.727 %
+   R1_channel_weight_share_half     edge=   6.3520672 B=   20.167308 err=  -28.727 %
+   R2_contact_fraction_share_one    edge=   12.704134 B=   26.519375 err=  -6.2776 %
+   R3_share_one_unpolarised         edge=   12.704134 B=   26.519375 err=  -6.2776 %
+light full-bond share (cap3Strand): mean |err| 6.1793 % vs production 35.023 %

@@ -29,6 +29,13 @@ Strict calibration, anti-fit & terminology discipline (`2026-11-28`):
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import argparse
 import json
 import os
@@ -50,70 +57,176 @@ from mpmath import mp, mpf, log  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import ka_b4_pauli_wigner_saturation_probe as _ka_b4  # noqa: E402
 from ka_b4_pauli_wigner_saturation_probe import (  # noqa: E402
     build_anchor_scales,
     make_model_evaluators,
 )
 
+try:
+    import flint as _flint
+    _HAS_FLINT_ARB = hasattr(_flint, "arb")
+except Exception:
+    _flint = None
+    _HAS_FLINT_ARB = False
+
 WORK_DPS = 125
-mp.dps = WORK_DPS
 
 MAGIC_NUMBERS = [2, 8, 20, 28, 50, 82, 126]
+
+
+def _compute_strutinsky_table_arb(q: mpf, max_occ: int = 172) -> list[mpf]:
+    """Certified flint.arb evaluation of ka_b4.compute_strutinsky_table (exact mpmath fallback)."""
+    dps = mp.dps
+    if not _HAS_FLINT_ARB:
+        return _ka_b4.compute_strutinsky_table(q, max_occ=max_occ)
+    old_prec = _flint.ctx.prec
+    try:
+        _flint.ctx.prec = max(480, int(dps * 3.33) + 80)
+        arb = _flint.arb
+        q_a = arb(mp.nstr(q, dps + 15))
+        eta = q_a - arb(1)
+        levels: list[tuple[object, int]] = []
+        for n_sh in range(11):
+            l2_mean = arb(n_sh * (n_sh + 3)) / arb(2)
+            for ell in range(n_sh % 2, n_sh + 1, 2):
+                j2_list = [2 * ell + 1] if ell == 0 else [2 * ell + 1, 2 * ell - 1]
+                for tj2 in j2_list:
+                    ls_eig = (
+                        arb(ell) / arb(2)
+                        if tj2 == 2 * ell + 1
+                        else -arb(ell + 1) / arb(2)
+                    )
+                    shift = (-eta / arb(4)) * (arb(ell * (ell + 1)) - l2_mean) - eta * ls_eig
+                    levels.append((arb(n_sh) + arb(3) / arb(2) + shift, tj2 + 1))
+        levels.sort(key=lambda r: r[0].mid())
+
+        inv_sqrt_pi = arb(1) / arb.pi().sqrt()
+        c_half = arb(1) / arb(2)
+        c_7_8 = arb(7) / arb(8)
+        c_1_4 = arb(1) / arb(4)
+        c_3_16 = arb(3) / arb(16)
+        c_3_4 = arb(3) / arb(4)
+        c_15_8 = arb(15) / arb(8)
+        c_5_2 = arb(5) / arb(2)
+        c_18 = arb(18)
+        tol = arb(10) ** (-112)
+        cert_tol = arb(10) ** (-(dps + 4))
+
+        def n4_occ(x):
+            if x > c_18:
+                return arb(0)
+            if x < -c_18:
+                return arb(1)
+            x2 = x * x
+            return c_half * x.erfc() + (-x2).exp() * inv_sqrt_pi * (
+                -c_7_8 * x + c_1_4 * (x2 * x)
+            )
+
+        def m4_mom(x):
+            if abs(x) > c_18:
+                return arb(0)
+            x2 = x * x
+            return -(-x2).exp() * inv_sqrt_pi * (
+                c_3_16 - c_3_4 * x2 + c_1_4 * (x2 * x2)
+            )
+
+        strut_du: list[mpf] = [mpf(0)] * (max_occ + 1)
+        lam = arb(3) / arb(2)
+        for k_occ in range(3, max_occ + 1):
+            rem = k_occ
+            u_quant = arb(0)
+            for e_i, deg in levels:
+                take = deg if rem >= deg else rem
+                u_quant += arb(take) * e_i
+                rem -= take
+                if rem == 0:
+                    break
+            for _ in range(45):
+                f_val = -arb(k_occ)
+                fp_val = arb(0)
+                lam_mid = arb(lam.mid())
+                for e_i, deg in levels:
+                    x = e_i - lam_mid
+                    if x > c_18:
+                        continue
+                    if x < -c_18:
+                        f_val += arb(deg)
+                        continue
+                    x2 = x * x
+                    ex = (-x2).exp() * inv_sqrt_pi
+                    f_val += arb(deg) * (c_half * x.erfc() + ex * (-c_7_8 * x + c_1_4 * (x2 * x)))
+                    fp_val += arb(deg) * ex * (c_15_8 - c_5_2 * x2 + c_half * (x2 * x2))
+                step = f_val / fp_val
+                lam = lam_mid - step
+                if abs(step) < tol:
+                    break
+            u_smooth = arb(0)
+            for e_i, deg in levels:
+                x = e_i - lam
+                u_smooth += arb(deg) * (e_i * n4_occ(x) + m4_mom(x))
+            val = -(u_quant - u_smooth)
+            if not val.is_finite() or val.rad() > cert_tol * max(arb(1), abs(val.mid())):
+                return _ka_b4.compute_strutinsky_table(q, max_occ=max_occ)
+            strut_du[k_occ] = mpf(val.mid().str(dps + 15, radius=False))
+        return strut_du
+    finally:
+        _flint.ctx.prec = old_prec
 
 
 def verify_transfer_matrix_groebner(q0: mpf, max_k: int = 238) -> dict:
     """Verify QOU.Nuclear.TransferMatrixGroebnerAndValleyDemand.tmCompanion_pow_eq &
     hecke_pow_eq_tm_nf at 125 dps across all 0 <= k <= 238."""
-    mp.dps = WORK_DPS
-    h0 = q0 - mpf(1) / q0
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        h0 = q0 - mpf(1) / q0
 
-    a_seq = [mpf(0)]
-    b_seq = [mpf(1)]
-    for _ in range(max_k + 1):
-        a_next = h0 * a_seq[-1] + b_seq[-1]
-        b_next = a_seq[-1]
-        a_seq.append(a_next)
-        b_seq.append(b_next)
+        a_seq = [mpf(0)]
+        b_seq = [mpf(1)]
+        for _ in range(max_k + 1):
+            a_next = h0 * a_seq[-1] + b_seq[-1]
+            b_next = a_seq[-1]
+            a_seq.append(a_next)
+            b_seq.append(b_next)
 
-    def mat_mul(m1, m2):
-        return (
-            (m1[0][0] * m2[0][0] + m1[0][1] * m2[1][0], m1[0][0] * m2[0][1] + m1[0][1] * m2[1][1]),
-            (m1[1][0] * m2[0][0] + m1[1][1] * m2[1][0], m1[1][0] * m2[0][1] + m1[1][1] * m2[1][1]),
-        )
+        def mat_mul(m1, m2):
+            return (
+                (m1[0][0] * m2[0][0] + m1[0][1] * m2[1][0], m1[0][0] * m2[0][1] + m1[0][1] * m2[1][1]),
+                (m1[1][0] * m2[0][0] + m1[1][1] * m2[1][0], m1[1][0] * m2[0][1] + m1[1][1] * m2[1][1]),
+            )
 
-    m_pow = ((mpf(1), mpf(0)), (mpf(0), mpf(1)))
-    m_step = ((h0, mpf(1)), (mpf(1), mpf(0)))
-    max_mat_err = mpf(0)
-    max_cassini_err = mpf(0)
-    max_eig_err = mpf(0)
-    q_pow = mpf(1)
-    for k in range(max_k + 1):
-        err00 = abs(m_pow[0][0] - a_seq[k + 1])
-        err01 = abs(m_pow[0][1] - a_seq[k])
-        err10 = abs(m_pow[1][0] - a_seq[k])
-        err11 = abs(m_pow[1][1] - b_seq[k])
-        max_mat_err = max(max_mat_err, err00, err01, err10, err11)
-        cassini = a_seq[k + 1] * b_seq[k] - a_seq[k] * a_seq[k] - (mpf(-1) ** k)
-        max_cassini_err = max(max_cassini_err, abs(cassini))
-        eig_nf = a_seq[k] * q0 + b_seq[k]
-        max_eig_err = max(max_eig_err, abs(q_pow - eig_nf) / q_pow)
-        m_pow = mat_mul(m_pow, m_step)
-        q_pow *= q0
+        m_pow = ((mpf(1), mpf(0)), (mpf(0), mpf(1)))
+        m_step = ((h0, mpf(1)), (mpf(1), mpf(0)))
+        max_mat_err = mpf(0)
+        max_cassini_err = mpf(0)
+        max_eig_err = mpf(0)
+        q_pow = mpf(1)
+        for k in range(max_k + 1):
+            err00 = abs(m_pow[0][0] - a_seq[k + 1])
+            err01 = abs(m_pow[0][1] - a_seq[k])
+            err10 = abs(m_pow[1][0] - a_seq[k])
+            err11 = abs(m_pow[1][1] - b_seq[k])
+            max_mat_err = max(max_mat_err, err00, err01, err10, err11)
+            cassini = a_seq[k + 1] * b_seq[k] - a_seq[k] * a_seq[k] - (mpf(-1) ** k)
+            max_cassini_err = max(max_cassini_err, abs(cassini))
+            eig_nf = a_seq[k] * q0 + b_seq[k]
+            max_eig_err = max(max_eig_err, abs(q_pow - eig_nf) / q_pow)
+            m_pow = mat_mul(m_pow, m_step)
+            q_pow *= q0
 
-    assert max_mat_err < mpf(10) ** (-115)
-    assert max_cassini_err < mpf(10) ** (-95)
-    assert max_eig_err < mpf(10) ** (-115)
+        assert max_mat_err < mpf(10) ** (-115)
+        assert max_cassini_err < mpf(10) ** (-95)
+        assert max_eig_err < mpf(10) ** (-115)
 
-    return {
-        "max_k_verified": max_k,
-        "h0_50dps": mp.nstr(h0, 50),
-        "a_12_50dps": mp.nstr(a_seq[12], 50),
-        "b_12_50dps": mp.nstr(b_seq[12], 50),
-        "a_238_50dps": mp.nstr(a_seq[238], 50),
-        "max_companion_matrix_abs_err": mp.nstr(max_mat_err, 15),
-        "max_cassini_det_abs_err": mp.nstr(max_cassini_err, 15),
-        "max_hecke_eigenvalue_rel_err": mp.nstr(max_eig_err, 15),
-    }
+        return {
+            "max_k_verified": max_k,
+            "h0_50dps": mp.nstr(h0, 50),
+            "a_12_50dps": mp.nstr(a_seq[12], 50),
+            "b_12_50dps": mp.nstr(b_seq[12], 50),
+            "a_238_50dps": mp.nstr(a_seq[238], 50),
+            "max_companion_matrix_abs_err": mp.nstr(max_mat_err, 15),
+            "max_cassini_det_abs_err": mp.nstr(max_cassini_err, 15),
+            "max_hecke_eigenvalue_rel_err": mp.nstr(max_eig_err, 15),
+        }
 
 
 def load_ame2020_exact() -> list[dict]:
@@ -123,10 +236,22 @@ def load_ame2020_exact() -> list[dict]:
 
 
 def run_probe() -> dict:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _run_probe_impl()
+
+
+def _run_probe_impl() -> dict:
     q0 = q_at(WORK_DPS)
-    sc = build_anchor_scales(q0)
-    mp.dps = WORK_DPS
+    _orig_strut = _ka_b4.compute_strutinsky_table
+    _ka_b4.compute_strutinsky_table = _compute_strutinsky_table_arb
+    try:
+        sc = build_anchor_scales(q0)
+    finally:
+        _ka_b4.compute_strutinsky_table = _orig_strut
+    # Cross-check flint.arb Strutinsky against ka_b4 reference on small occupancies
+    _ref_small = _orig_strut(q0, max_occ=6)
+    for _k_chk in range(3, 7):
+        assert abs(sc["strut_du"][_k_chk] - _ref_small[_k_chk]) < mpf(10) ** (-115)
     evs = make_model_evaluators(sc)
 
     me_mev = mpf(_codata.codata("electron mass energy equivalent in MeV").value_str)
@@ -138,6 +263,39 @@ def run_probe() -> dict:
     c_coul = sc["c_coul_coeff_MeV"]
 
     t3_base = evs["T3_ruled_valence_cap_pair"]
+    b_s4_ref = evs["S4_welded_hankel_net_fcc_fermi_pair"]
+    b_s5_ref = evs["S5_welded_hankel_net_nilsson_strutinsky"]
+
+    # Precompute exact WORK_DPS fractional powers once for 0 <= k <= 300 (avoids >2e5 repeated x**(k/3) calls)
+    max_a = 300
+    one_third = mpf(1) / mpf(3)
+    two_thirds = mpf(2) / mpf(3)
+    a_inv_1_3 = [mpf(0)] + [mpf(1) / (mpf(a) ** one_third) for a in range(1, max_a + 1)]
+    a_pow_2_3 = [mpf(0)] + [mpf(a) ** two_thirds for a in range(1, max_a + 1)]
+    a_inv_2_3 = [mpf(0)] + [mpf(1) / a_pow_2_3[a] for a in range(1, max_a + 1)]
+    k_mul_2k_2_3 = [mpf(0)] + [mpf(k) * (mpf(2 * k) ** two_thirds) for k in range(1, max_a + 1)]
+
+    phi1 = sc["phi1_wenzl_MeV"]
+    phi2 = sc["phi2_wenzl_MeV"]
+    b4_rest = sc["b4_hankel_strong_restored_MeV"]
+    eps_f = sc["eps_fermi_MeV"]
+    hw00 = sc["hw00_pion_MeV"]
+    strut_du = sc["strut_du"]
+    three_fifths_eps = (mpf(3) / mpf(5)) * eps_f
+    m_face_tab = [mpf(0)] + [
+        max(mpf(0), (mpf(3) / mpf(2)) * mpf(a) - mpf(3) * a_pow_2_3[a])
+        for a in range(1, max_a + 1)
+    ]
+    pair_tab = [mpf(0)] + [
+        phi1 / mp.sqrt(mpf(a) / mpf(4)) if a > 4 else mpf(0)
+        for a in range(1, max_a + 1)
+    ]
+    hw_tab = [mpf(0)] + [hw00 * a_inv_1_3[a] for a in range(1, max_a + 1)]
+    # Precompute per-A constant factor: (A/4)*b4_rest + m_face(A)*phi2, divided by A^2
+    w_iso_scale = [mpf(0)] + [
+        mpf(4) * ((mpf(a) / mpf(4)) * b4_rest + m_face_tab[a] * phi2) / mpf(a * a)
+        for a in range(1, max_a + 1)
+    ]
 
     def b_t3_wigner_coulomb(z: int, n: int) -> mpf:
         a = z + n
@@ -145,11 +303,44 @@ def run_probe() -> dict:
             return mpf(0)
         d_abs = abs(n - z)
         cas_tt = mpf(d_abs * (d_abs + 2)) / mpf(4)
-        ec = c_coul * mpf(z * (z - 1)) / (mpf(a) ** (mpf(1) / mpf(3))) if z >= 2 else mpf(0)
+        ec = c_coul * mpf(z * (z - 1)) * a_inv_1_3[a] if z >= 2 else mpf(0)
         return t3_base(z, n) - kappa_fulltwist * cas_tt - ec
 
-    b_s4 = evs["S4_welded_hankel_net_fcc_fermi_pair"]
-    b_s5 = evs["S5_welded_hankel_net_nilsson_strutinsky"]
+    s4_cache: dict[tuple[int, int], mpf] = {}
+
+    def b_s4(z: int, n: int) -> mpf:
+        key = (z, n)
+        cached = s4_cache.get(key)
+        if cached is not None:
+            return cached
+        a = z + n
+        if a <= 3:
+            res = b_s4_ref(z, n)
+        else:
+            e_strong = w_iso_scale[a] * mpf(z * n)
+            dt_p = three_fifths_eps * ((k_mul_2k_2_3[z] + k_mul_2k_2_3[n]) * a_inv_2_3[a] - mpf(a))
+            if (z & 1) == 0 and (n & 1) == 0:
+                pair = pair_tab[a]
+            elif (z & 1) == 1 and (n & 1) == 1:
+                pair = -pair_tab[a]
+            else:
+                pair = mpf(0)
+            ec = c_coul * mpf(z * (z - 1)) * a_inv_1_3[a] if z >= 2 else mpf(0)
+            res = e_strong - dt_p + pair - ec
+        s4_cache[key] = res
+        return res
+
+    def b_s5(z: int, n: int) -> mpf:
+        a = z + n
+        base = b_s4(z, n)
+        if a > 4 and z <= 172 and n <= 172:
+            return base + (strut_du[z] + strut_du[n]) * hw_tab[a]
+        return base
+
+    # Exact cross-check of table-accelerated evaluators against ka_b4 reference
+    for _zc, _nc in ((2, 2), (6, 6), (26, 30), (82, 126), (92, 146)):
+        assert abs(b_s4(_zc, _nc) - b_s4_ref(_zc, _nc)) < mpf(10) ** (-115)
+        assert abs(b_s5(_zc, _nc) - b_s5_ref(_zc, _nc)) < mpf(10) ** (-115)
 
     arms = {
         "T3_ruled_wigner_coulomb": b_t3_wigner_coulomb,
@@ -366,8 +557,8 @@ def main() -> int:
             witness, script_path=str(here), engine="mpmath", q0_anchor="proton"
         )
         out_path = here.with_suffix(".witness.json")
-        out_path.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(data, indent=2))
+        atomic_write_json(out_path, witness, indent=2, ensure_ascii=True)
+    print(json.dumps(data, indent=2, default=_mpf_strict_json_default))
     return 0
 
 

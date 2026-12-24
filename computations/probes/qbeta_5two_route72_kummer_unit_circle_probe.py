@@ -37,11 +37,21 @@ Kummer for GENERAL z is also now proved (KummerRadial, via a radial reduction
 that uses THIS file's result as its basepoint). The 5_2 VOLUME is NOT.
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
 from mpmath import (arg, clsin, cos, exp, fabs, im, log, mp, mpc, mpf, nstr, pi,
-                    polylog, polyroots, sin)
+                    polylog, sin)
+
+_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 
 def lam(t):
@@ -55,7 +65,11 @@ def lobsum(z):
 
 
 def main() -> int:
-    mp.dps = 60
+    with mp.workdps(60):
+        return _main_impl()
+
+
+def _main_impl() -> int:
     tol = mpf(10) ** -45
     gates = []
     thetas = [mpf(1) / 4, mpf(1), pi / 3, pi / 2, mpf(5) / 2, pi - mpf(1) / 8]
@@ -120,7 +134,7 @@ def main() -> int:
     })
 
     # ---- G4: scope -- the 5_2 shape is NOT on the unit circle ---------------
-    y1 = [r for r in polyroots([1, -2, 3, -1], maxsteps=2000, extraprec=6000)
+    y1 = [r for r in all_roots_mp([1, -2, 3, -1])
           if im(r) > mpf(10) ** -40][0]
     _, (b1, b2, b3) = lobsum(y1)
     iso_fail = max(fabs(b2 - b3), fabs(abs(y1) - 1))
@@ -170,7 +184,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:70]}")
     print(f"\nwitness -> {dest}")

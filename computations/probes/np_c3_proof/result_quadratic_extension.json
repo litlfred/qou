@@ -1,0 +1,52 @@
+{
+  "G1_eps_over_h_in_k": true,
+  "G1_mrw_over_h": "(q**2 + 1)/q**3",
+  "G1_mrw_over_h_bar_invariant": false,
+  "G1_different_f'(q)=h": true,
+  "G2_m_odd": "-(q - 1)*(q + 1)*(q**2 + 1)*(q**4 + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(2*q**6)",
+  "G2_m_odd_equals_-[4][3]h/2": true,
+  "cells": {
+    "G0 wired": {
+      "classical_value": "2",
+      "ell_coeff": "2",
+      "ell2_coeff": "3/2",
+      "np_MeV_at_q0": "1.276089436",
+      "vs_CODATA_%_(comparison)": "-1.33319"
+    },
+    "G2 Galois-odd electron unit": {
+      "classical_value": "2/3",
+      "ell_coeff": "0",
+      "ell2_coeff": "-11/6",
+      "np_MeV_at_q0": "0.3330126387",
+      "vs_CODATA_%_(comparison)": "-74.2516"
+    },
+    "G3 Galois-symmetrised cell": {
+      "classical_value": "2",
+      "ell_coeff": "0",
+      "ell2_coeff": "7/2",
+      "np_MeV_at_q0": "1.059346260",
+      "vs_CODATA_%_(comparison)": "-18.0917"
+    },
+    "G4 half weights in eps": {
+      "classical_value": "1",
+      "ell_coeff": "2",
+      "ell2_coeff": "11/8",
+      "np_MeV_at_q0": "0.6371774036",
+      "vs_CODATA_%_(comparison)": "-50.7337"
+    },
+    "G5 half weights everywhere": {
+      "classical_value": "2",
+      "ell_coeff": "1",
+      "ell2_coeff": "9/8",
+      "np_MeV_at_q0": "1.144978850",
+      "vs_CODATA_%_(comparison)": "-11.4706"
+    },
+    "G6 framing a = q^-1": {
+      "classical_value": "2",
+      "ell_coeff": "1",
+      "ell2_coeff": "3/2",
+      "np_MeV_at_q0": "1.149652305",
+      "vs_CODATA_%_(comparison)": "-11.1093"
+    }
+  }
+}

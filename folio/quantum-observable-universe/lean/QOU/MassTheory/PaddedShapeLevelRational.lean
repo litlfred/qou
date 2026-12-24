@@ -37,15 +37,129 @@ Together: `qDim q (μ[n]) = ∏_{i<K} [n−i]_q / D` — numerator a fixed windo
 by `K` — "polynomial in the level", the q-dimension face of Deligne interpolation
 \cite{deligne2007-st}.
 
-Ground ring: `ℝ`, matching the canonical `QPartitionCombinatorics` infrastructure this
-file consumes (its nonvanishing lemmas live at `1 < q`); the telescope itself is
-ordering-free and would state over any field — kept here to avoid duplicating the
-q-bracket stack (§7c note).
+Ground ring: the combinatorics needs only a commutative product. The core (§Core below) is
+stated for an arbitrary weight `f : ℕ → M` on hook lengths, `M` a commutative monoid, and
+`hookWeight_level` is the identity cleared of denominators:
+`[n]! · D = (∏_{i<K} f(n−i)) · H(μ[n])`. With `f` the quantum integers of the vacuum ring it
+holds there with no division. The statements about `qDim` stay over `ℝ` only because `qDim` is
+defined by division and `1 < q` is what makes the brackets non-zero.
 -/
 
 namespace QOU.Mass.PaddedShapeLevelRational
 
 open QOU.MathlibExt.QPartitionCombinatorics
+
+/-- Leg count of column `j` (0-indexed) in `μ`: the number of parts exceeding `j` —
+exactly the `legLen` filter of `Partition.hookLength`. -/
+def legCount (mu : Partition) (j : ℕ) : ℕ := (mu.filter (· > j)).length
+
+/-- Legs vanish beyond a column bound: if every part of `μ` is `≤ B` and `B ≤ j`,
+column `j` has no legs. -/
+theorem legCount_eq_zero {B j : ℕ} (hj : B ≤ j) :
+    ∀ mu : Partition, (∀ p ∈ mu, p ≤ B) → legCount mu j = 0 := by
+  intro mu
+  induction mu with
+  | nil => intro _; rfl
+  | cons p l ih =>
+    intro hB
+    have hp : ¬(p > j) := by
+      have := hB p List.mem_cons_self
+      omega
+    simp only [legCount, List.filter_cons]
+    rw [if_neg (by simpa using hp)]
+    exact ih fun p' hp' => hB p' (List.mem_cons_of_mem _ hp')
+
+/-- **Prepending a first row leaves lower-row hooks unchanged** — definitionally:
+`get?` and `drop` on a cons reduce structurally, and legs only count rows below. -/
+theorem hookLength_cons_succ (r : ℕ) (mu : Partition) (i j : ℕ) :
+    Partition.hookLength (r :: mu) (i + 1) j = Partition.hookLength mu i j := rfl
+
+/-- Row-0 hook of the padded shape at column `j < r`:
+`arm + leg + 1 = (r − j − 1) + leg_j(μ) + 1`. -/
+theorem hookLength_cons_zero (r : ℕ) (mu : Partition) (j : ℕ) (hj : j < r) :
+    Partition.hookLength (r :: mu) 0 j = (r - j - 1) + legCount mu j + 1 := by
+  show (if j < r then (r - j - 1) + (mu.filter (· > j)).length + 1 else 0) = _
+  rw [if_pos hj]
+  rfl
+
+/-! ## Core — hook products of an arbitrary weight -/
+
+section Core
+
+variable {M : Type*} [CommMonoid M]
+
+/-- `f(1) f(2) ⋯ f(N)`: the factorial of the weight `f`. -/
+def weightFactorial (f : ℕ → M) (N : ℕ) : M := ∏ j ∈ Finset.range N, f (j + 1)
+
+/-- The product of `f` over the hook lengths of `λ`. -/
+def hookWeight (f : ℕ → M) (lam : Partition) : M :=
+  ∏ i ∈ Finset.range lam.length,
+    ∏ j ∈ Finset.range ((lam[i]?).getD 0), f (Partition.hookLength lam i j)
+
+/-- The last `k` factors of a factorial form a window sliding with `n`. -/
+theorem weightFactorial_telescope (f : ℕ → M) (n : ℕ) :
+    ∀ k : ℕ, k ≤ n →
+      weightFactorial f n = weightFactorial f (n - k) * ∏ i ∈ Finset.range k, f (n - i) := by
+  intro k
+  induction k with
+  | zero => intro _; simp
+  | succ k ih =>
+    intro h
+    rw [ih (Nat.le_of_succ_le h), Finset.prod_range_succ,
+      show n - k = n - (k + 1) + 1 from by omega, weightFactorial, Finset.prod_range_succ,
+      ← weightFactorial, mul_assoc, mul_comm (∏ i ∈ Finset.range k, f (n - i))]
+
+/-- The descending product is the factorial. -/
+theorem prod_desc_eq_weightFactorial (f : ℕ → M) (T : ℕ) :
+    (∏ j ∈ Finset.range T, f (T - j)) = weightFactorial f T := by
+  rw [weightFactorial, ← Finset.prod_range_reflect]
+  refine Finset.prod_congr rfl fun j hj => ?_
+  have hjT : j < T := Finset.mem_range.mp hj
+  congr 1
+  omega
+
+/-- **The hook split for any weight.** For `μ` with all parts `≤ B` and first row `B + t`, the
+hook product of `(B+t) :: μ` is the product over the first `B` columns of row 0, times the
+factorial of `t`, times the hook product of `μ`. The first row is written `B + t` so that no
+subtraction in `ℕ` is needed, and `μ` need not be sorted. -/
+theorem hookWeight_cons_split (f : ℕ → M) (mu : Partition) (B t : ℕ)
+    (hB : ∀ p ∈ mu, p ≤ B) :
+    hookWeight f ((B + t) :: mu) =
+      ((∏ j ∈ Finset.range B, f (Partition.hookLength ((B + t) :: mu) 0 j)) *
+        weightFactorial f t) * hookWeight f mu := by
+  unfold hookWeight
+  have hlen : Partition.length ((B + t) :: mu) = mu.length + 1 := rfl
+  rw [hlen, Finset.prod_range_succ', mul_comm]
+  congr 1
+  show (∏ j ∈ Finset.range (B + t), f (Partition.hookLength ((B + t) :: mu) 0 j)) = _
+  rw [Finset.prod_range_add]
+  congr 1
+  rw [← prod_desc_eq_weightFactorial f t]
+  refine Finset.prod_congr rfl fun k hk => ?_
+  have hk' : k < t := Finset.mem_range.mp hk
+  rw [hookLength_cons_zero (B + t) mu (B + k) (by omega),
+    legCount_eq_zero (by omega : B ≤ B + k) mu hB]
+  congr 1
+  omega
+
+/-- **Level-rationality with denominators cleared.** For `λ = (B+t) :: μ` of size `n` and
+`K = |μ| + B`, the factorial of `n` times the level-independent factor equals the window
+`∏_{i<K} f(n−i)` times the hook product of `λ`. -/
+theorem hookWeight_level (f : ℕ → M) (mu : Partition) (B t : ℕ) (hB : ∀ p ∈ mu, p ≤ B) :
+    weightFactorial f (Partition.size ((B + t) :: mu)) *
+        ((∏ j ∈ Finset.range B, f (Partition.hookLength ((B + t) :: mu) 0 j)) *
+          hookWeight f mu) =
+      (∏ i ∈ Finset.range (mu.sum + B), f (Partition.size ((B + t) :: mu) - i)) *
+        hookWeight f ((B + t) :: mu) := by
+  have hsize : Partition.size ((B + t) :: mu) = (B + t) + mu.sum := by simp [Partition.size]
+  rw [hookWeight_cons_split f mu B t hB,
+    weightFactorial_telescope f _ (mu.sum + B) (by rw [hsize]; omega),
+    show Partition.size ((B + t) :: mu) - (mu.sum + B) = t by rw [hsize]; omega]
+  ac_rfl
+
+end Core
+
+/-! ## The q-dimension over `ℝ` -/
 
 /-- The hook product `∏_{x ∈ λ} [h_x]_q` — the denominator fold of `qDim`, named. -/
 noncomputable def hookProd (q : ℝ) (lam : Partition) : ℝ :=
@@ -60,21 +174,24 @@ noncomputable def hookProd (q : ℝ) (lam : Partition) : ℝ :=
 theorem qDim_eq_fact_div_hookProd (q : ℝ) (lam : Partition) :
     qDim q lam = qFactorial q lam.size / hookProd q lam := rfl
 
+/-- `[N]_q!` as a range product of brackets. -/
+theorem qFactorial_eq_prod_range (q : ℝ) (N : ℕ) :
+    qFactorial q N = ∏ j ∈ Finset.range N, qBracket q (j + 1) := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [qFactorial_succ, ih, Finset.prod_range_succ]
+    ring
+
 /-- **q-factorial telescope**: `[n]_q! = [n−k]_q! · ∏_{i<k} [n−i]_q` for `k ≤ n`.
 The algebraic heart of padded-shape level-rationality: the last `k` brackets of the
 q-factorial form a fixed-size window sliding with `n`. -/
 theorem qFactorial_telescope (q : ℝ) (n : ℕ) :
     ∀ k : ℕ, k ≤ n →
       qFactorial q n = qFactorial q (n - k) * ∏ i ∈ Finset.range k, qBracket q (n - i) := by
-  intro k
-  induction k with
-  | zero => intro _; simp
-  | succ k ih =>
-    intro h
-    have hk : k ≤ n := Nat.le_of_succ_le h
-    rw [ih hk, Finset.prod_range_succ,
-      show n - k = n - (k + 1) + 1 from by omega, qFactorial_succ]
-    ring
+  intro k h
+  rw [qFactorial_eq_prod_range q n, qFactorial_eq_prod_range q (n - k)]
+  exact weightFactorial_telescope (qBracket q) n k h
 
 /-- Division-free form of the telescope, for downstream `rw` without nonzero
 hypotheses. -/
@@ -124,39 +241,6 @@ padded shape `(B + t) :: μ` with all parts of `μ` bounded by `B`. Structure:
   `hookProd` fold into `Finset.prod` form where the range splits
   (`Finset.prod_range_succ'`, `Finset.prod_range_add`) apply. -/
 
-/-- Leg count of column `j` (0-indexed) in `μ`: the number of parts exceeding `j` —
-exactly the `legLen` filter of `Partition.hookLength`. -/
-def legCount (mu : Partition) (j : ℕ) : ℕ := (mu.filter (· > j)).length
-
-/-- Legs vanish beyond a column bound: if every part of `μ` is `≤ B` and `B ≤ j`,
-column `j` has no legs. -/
-theorem legCount_eq_zero {B j : ℕ} (hj : B ≤ j) :
-    ∀ mu : Partition, (∀ p ∈ mu, p ≤ B) → legCount mu j = 0 := by
-  intro mu
-  induction mu with
-  | nil => intro _; rfl
-  | cons p l ih =>
-    intro hB
-    have hp : ¬(p > j) := by
-      have := hB p List.mem_cons_self
-      omega
-    simp only [legCount, List.filter_cons]
-    rw [if_neg (by simpa using hp)]
-    exact ih fun p' hp' => hB p' (List.mem_cons_of_mem _ hp')
-
-/-- **Prepending a first row leaves lower-row hooks unchanged** — definitionally:
-`get?` and `drop` on a cons reduce structurally, and legs only count rows below. -/
-theorem hookLength_cons_succ (r : ℕ) (mu : Partition) (i j : ℕ) :
-    Partition.hookLength (r :: mu) (i + 1) j = Partition.hookLength mu i j := rfl
-
-/-- Row-0 hook of the padded shape at column `j < r`:
-`arm + leg + 1 = (r − j − 1) + leg_j(μ) + 1`. -/
-theorem hookLength_cons_zero (r : ℕ) (mu : Partition) (j : ℕ) (hj : j < r) :
-    Partition.hookLength (r :: mu) 0 j = (r - j - 1) + legCount mu j + 1 := by
-  show (if j < r then (r - j - 1) + (mu.filter (· > j)).length + 1 else 0) = _
-  rw [if_pos hj]
-  rfl
-
 /-- Fold-to-product bridge: the multiplicative `List.range` fold is a `Finset.prod`. -/
 theorem foldl_mul_eq_prod (f : ℕ → ℝ) :
     ∀ (N : ℕ) (a : ℝ),
@@ -185,24 +269,12 @@ theorem hookProd_eq_prod (q : ℝ) (lam : Partition) :
   rw [foldl_mul_eq_prod (fun j => qBracket q (Partition.hookLength lam i j))
       ((lam[i]?).getD 0) 1, one_mul]
 
-/-- `[N]_q!` as a range product of brackets. -/
-theorem qFactorial_eq_prod_range (q : ℝ) (N : ℕ) :
-    qFactorial q N = ∏ j ∈ Finset.range N, qBracket q (j + 1) := by
-  induction N with
-  | zero => simp
-  | succ N ih =>
-    rw [qFactorial_succ, ih, Finset.prod_range_succ]
-    ring
-
 /-- The descending bracket product is the q-factorial:
 `∏_{j<T} [T−j]_q = [T]_q!`. -/
 theorem prod_desc_eq_qFactorial (q : ℝ) (T : ℕ) :
     (∏ j ∈ Finset.range T, qBracket q (T - j)) = qFactorial q T := by
-  rw [qFactorial_eq_prod_range, ← Finset.prod_range_reflect]
-  refine Finset.prod_congr rfl fun j hj => ?_
-  have hjT : j < T := Finset.mem_range.mp hj
-  congr 1
-  omega
+  rw [qFactorial_eq_prod_range]
+  exact prod_desc_eq_weightFactorial (qBracket q) T
 
 /-- **The general hook split** (the §10 probe's 99/99 fact, proved for every shape):
 for `μ` with all parts `≤ B` and first row `B + t`,
@@ -217,24 +289,8 @@ theorem hookProd_cons_split (q : ℝ) (mu : Partition) (B t : ℕ)
     hookProd q ((B + t) :: mu) =
       ((∏ j ∈ Finset.range B, qBracket q (Partition.hookLength ((B + t) :: mu) 0 j)) *
         qFactorial q t) * hookProd q mu := by
-  rw [hookProd_eq_prod q ((B + t) :: mu), hookProd_eq_prod q mu]
-  have hlen : Partition.length ((B + t) :: mu) = mu.length + 1 := rfl
-  rw [hlen, Finset.prod_range_succ', mul_comm]
-  congr 1
-  -- row 0: split the column range at B; the tail is the descending q-factorial
-  show (∏ j ∈ Finset.range (B + t),
-      qBracket q (Partition.hookLength ((B + t) :: mu) 0 j)) = _
-  rw [Finset.prod_range_add]
-  have h2 : (∏ k ∈ Finset.range t,
-      qBracket q (Partition.hookLength ((B + t) :: mu) 0 (B + k))) = qFactorial q t := by
-    rw [← prod_desc_eq_qFactorial q t]
-    refine Finset.prod_congr rfl fun k hk => ?_
-    have hk' : k < t := Finset.mem_range.mp hk
-    rw [hookLength_cons_zero (B + t) mu (B + k) (by omega),
-      legCount_eq_zero (by omega : B ≤ B + k) mu hB]
-    congr 1
-    omega
-  rw [h2]
+  rw [hookProd_eq_prod q ((B + t) :: mu), hookProd_eq_prod q mu, qFactorial_eq_prod_range]
+  exact hookWeight_cons_split (qBracket q) mu B t hB
 
 /-- **Unconditional level-rationality of the padded q-dimension**: for every `μ` with
 parts `≤ B` and first row `B + t` (i.e. `μ[n]` at level `n = |μ| + B + t`),

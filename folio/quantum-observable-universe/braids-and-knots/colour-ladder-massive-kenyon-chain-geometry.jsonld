@@ -14,7 +14,9 @@
   "kind": "remark",
   "title": "The massive Kenyon chain over the reals: hyperbolic angles and strip geometry",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain"
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-hyperbolic-right-triangle",
+    "papers/quantum-observable-universe/blocks/prop-colour-ladder-green-function-unique"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
   "cites": [

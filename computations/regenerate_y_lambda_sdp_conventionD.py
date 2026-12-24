@@ -52,6 +52,13 @@ Usage:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import sys
@@ -101,10 +108,14 @@ def y_lambda(q, n: int, lam: tuple[int, ...]):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--check", action="store_true", help="verify without writing")
     args = ap.parse_args()
-    mp.mp.dps = DPS
 
     doc = json.loads(TARGET.read_text())
     tables = doc["tables_by_n"]
@@ -168,6 +179,7 @@ def main() -> int:
         "listed in descending lexicographic partition order; the pairing is "
         "verified by tr(1) = Σ dim_λ y_λ = 1 before rewriting."
     )
+    doc["q0Anchor"] = "muon"
     doc["markov_convention"] = "D"
     doc["markov_parameter_symbolic"] = "q**3/(q**2 + 1)"
     doc["scriptFile"] = f"computations/{Path(__file__).name}"
@@ -176,7 +188,7 @@ def main() -> int:
     if args.check:
         print("\n--check: nothing written.")
     else:
-        TARGET.write_text(json.dumps(doc, indent=2) + "\n")
+        atomic_write_json(TARGET, doc, indent=2, ensure_ascii=True)
         print(f"\nwrote {TARGET.name}")
     return 0
 

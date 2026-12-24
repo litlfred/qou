@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-fcc-simplicial-dihedral-closure-and-geometric-ratios",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:fcc-simplicial-dihedral-closure-and-geometric-ratios",
+  "kind": "theorem",
+  "title": "Five-class $D_3$ face-centred cubic half-twist dihedral edge shares, strict link-closure monotonicity, and cleared boundary-excess decomposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fcc-simplicial-dihedral-closure-and-geometric-ratios"
+  ],
+  "cites": [
+    "references/hafstad-teller1938",
+    "references/ikeda-takigawa-horiuchi1968",
+    "references/cook-dallacasa1987",
+    "references/ame2020"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "fcc-lattice",
+    "alpha-clustering",
+    "dihedral-angle",
+    "yukawa-potential"
+  ],
+  "leanRef": "qou:QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.tfcg_five_dihedral_classes_explicit",
+  "text": "fcc-simplicial-dihedral-closure-and-geometric-ratios.md",
+  "provenance": "authored"
+}
