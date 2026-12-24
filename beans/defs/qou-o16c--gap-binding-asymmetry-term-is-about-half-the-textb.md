@@ -51,3 +51,5 @@ The linear part is twice the quadratic one for bonds and one-shell pairing (Lean
 Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmetric-symmetry-term-and-pairing.md; probe computations/probes/isospin_symmetric_symmetry_term/. No PR yet: owner card first.
 
 2026-12-24, later: the canted isospin state (lowest state with one isospin direction per site; Lean `CantedIsospinTetrahedron`) replaces the placement average. Bond coefficient 6.4 to 7.8 MeV; with a_kin D^2/A alone 0.60 / 22.2 / 18.4 percent. Assumes the product-state rule. Left: beta energies about 1 MeV too large, near constant in A. A Weyl surface factor on a_kin was tested and its sign is not fixed by the model.
+
+2026-12-24, correction: the canted bonds and a_kin D^2/A exclude each other (Lean `CantedHopOverlap.motion_never_raises`), so 0.60 percent is not evidence for the sum. Consistent states give a bulk coefficient of 8 to 11 MeV, against 23 for the sum. Next: a pair that attracts and cannot share a site.
