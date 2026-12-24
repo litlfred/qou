@@ -1,0 +1,165 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1609.05557v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1609.05557v1#proposition:1",
+   "kind": "proposition",
+   "number": "1",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Polylog.Gangl.Prop1",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog/GanglWeightFour.lean",
+      "line": 107
+     },
+     "package": "qou",
+     "module": "MathlibExt.Polylog.GanglWeightFour",
+     "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglWeightFour/MathlibExt.Polylog.Gangl.Prop1",
+     "description": {
+      "layer": "L2",
+      "text": "**Gangl, Proposition 1**, with part (b) corrected.\n`I_{1,1,1} = -Li_{1,1,1}` and with `Li₃(y/(y - 1))`; the printed form fails)"
+     },
+     "usedBy": [
+      {
+       "label": "conj:gb-depth-period-correspondence",
+       "title": "GS-depth $\\\\leftrightarrow$ Goncharov period-depth correspondence",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/gb-depth-period-correspondence.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:gb-depth-period-correspondence"
+      }
+     ]
+    }
+   ],
+   "section": "§3",
+   "excerpt": {
+    "text": "Paraphrase: Li_{2,1} and Li_{1,1,1} reduce to Li_3 terms modulo products.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1609.05557v1#theorem:17",
+   "kind": "theorem",
+   "number": "17",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Polylog.Gangl.Thm17",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog/GanglWeightFour.lean",
+      "line": 699
+     },
+     "package": "qou",
+     "module": "MathlibExt.Polylog.GanglWeightFour",
+     "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglWeightFour/MathlibExt.Polylog.Gangl.Thm17",
+     "description": {
+      "layer": "L2",
+      "text": "**Gangl, Theorem 17**: Goncharov's conjecture holds for `V₀`. There is a combination of at most `122`\nvalues of `Li₄` with the symbol of `I_{3,1}(V₀(x, y), z)` modulo products."
+     },
+     "usedBy": [
+      {
+       "label": "conj:gb-depth-period-correspondence",
+       "title": "GS-depth $\\\\leftrightarrow$ Goncharov period-depth correspondence",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/gb-depth-period-correspondence.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:gb-depth-period-correspondence"
+      }
+     ]
+    }
+   ],
+   "excerpt": {
+    "text": "Paraphrase: a symbol-level identity writing Goncharov's I_{3,1}(V(x,y),z) combination through Li_4 terms (the paper states 122 are needed).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1609.05557v1#proposition:1",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "1",
+    "lean": [
+     {
+      "name": "MathlibExt.Polylog.Gangl.Prop1",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglWeightFour/MathlibExt.Polylog.Gangl.Prop1"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1609.05557v1#theorem:17",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "17",
+    "lean": [
+     {
+      "name": "MathlibExt.Polylog.Gangl.Thm17",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/MathlibExt.Polylog.GanglWeightFour/MathlibExt.Polylog.Gangl.Thm17"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "stated": 2
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 8,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/61d65a6b7457559383efbe9d9379e65db3171822/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/61d65a6b7457559383efbe9d9379e65db3171822/folio/quantum-observable-universe/appendix-formalisation-notes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/61d65a6b7457559383efbe9d9379e65db3171822/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/61d65a6b7457559383efbe9d9379e65db3171822/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/61d65a6b7457559383efbe9d9379e65db3171822/folio/quantum-observable-universe/mass-archimedean-realisation"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Multiple polylogarithms in weight 4",
+  "reference": "gangl2016-weight4",
+  "authors": [
+   "Herbert Gangl"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1609.05557"
+ }
+}

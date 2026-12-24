@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:maximal-torus-kms-csco-and-sl3-modular</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-maximal-torus-kms-csco-and-sl3-modular",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:maximal-torus-kms-csco-and-sl3-modular",
+  "kind": "theorem",
+  "title": "Intrinsic KMS modular clock $U_* = E^{-\\mathsf{T}} E$ Cayley--Hamilton span, joint Temperley--Lieb process-times-clock CSCO rank-two completeness, Reeb spinor neutral-vector obstruction at $n = 3$, and division-free $\\mathrm{SL}_3(\\mathbb{Z}[q, q^{-1}])$ companion independence",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/thm-borromean-character-fibre"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-maximal-torus-kms-csco-and-sl3-modular"
+  ],
+  "cites": [
+    "references/temperley-lieb1971",
+    "references/woronowicz1987",
+    "references/bichon2003",
+    "references/bichon-derijdt-vaes2006",
+    "references/etingof-gelaki-nikshych-ostrik2015-tensor-categories"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "fibre-functor",
+    "kms-modular-operator",
+    "quantum-automorphism",
+    "csco-completeness"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.csco_process_times_clock_complete_iff_rank_two",
+  "text": "maximal-torus-kms-csco-and-sl3-modular.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-maximal-torus-kms-csco-and-sl3-modular/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:maximal-torus-kms-csco-and-sl3-modular</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-maximal-torus-kms-csco-and-sl3-modular</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:maximal-torus-kms-csco-and-sl3-modular">en/quantum-observable-universe/#thm:maximal-torus-kms-csco-and-sl3-modular</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Intrinsic KMS modular clock <code class="language-math math-inline">U_* = E^{-\mathsf{T}} E</code> Cayley--Hamilton span, joint Temperley--Lieb process-times-clock CSCO rank-two completeness, Reeb spinor neutral-vector obstruction at <code class="language-math math-inline">n = 3</code>, and division-free <code class="language-math math-inline">\mathrm{SL}_3(\mathbb{Z}[q, q^{-1}])</code> companion independence.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q \in R^\times</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>) and Temperley--Lieb loop scalar <code class="language-math math-inline">\delta := -(q + q^{-1}) \in R</code> (<a href="../../../../../en/quantum-observable-universe/#def:bar-involution">bar involution</a>, <a href="../../../../../en/quantum-observable-universe/#thm:borromean-character-fibre">Borromean character fibre</a>):</p>
+<ol>
+<li><em>Intrinsic KMS modular clock span and joint process-times-clock CSCO rank-two selection.</em> Every invertible rigid duality form <code class="language-math math-inline">E \in \mathrm{GL}_n(R)</code> (<code class="language-math math-inline">n \ge 2</code>) on <code class="language-math math-inline">\tau(V_1) \cong R^n</code> defines the modular operator <code class="language-math math-inline">M_E := E^{-1} E^{\mathsf{T}}</code> and intrinsic KMS clock <code class="language-math math-inline">U_* := E^{-\mathsf{T}} E = M_E^{-1}</code> satisfying <code class="language-math math-inline">U_*^{\mathsf{T}} E U_* = E</code> identically <span class="cite" data-keys="woronowicz1987 bichon2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1987/">Woronowicz 1987</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>. By degree-<code class="language-math math-inline">n</code> Cayley--Hamilton reduction, every two-strand tick <code class="language-math math-inline">(U_* \otimes U_*)^m = U_*^m \otimes U_*^m</code> (<code class="language-math math-inline">m \in \mathbb{N}</code>) lies in the <code class="language-math math-inline">R</code>-span of the <code class="language-math math-inline">\tfrac{1}{2}n(n + 1)</code> symmetrized tensor operators <code class="language-math math-inline">\{U_*^i \otimes U_*^i\} \cup \{U_*^i \otimes U_*^j + U_*^j \otimes U_*^i : 0 \le i &#x3C; j &#x3C; n\}</code> (and at <code class="language-math math-inline">n = 3</code> with <code class="language-math math-inline">\mathrm{Tr}(M_E) = -s</code>, <code class="language-math math-inline">W := U_* \otimes U_*</code> satisfies the degree-five palindromic relation <code class="language-math math-inline">W^5 = (s^2 + s - 1)W^4 + (s^3 + 2s^2 - 1)W^3 - (s^3 + 2s^2 - 1)W^2 - (s^2 + s - 1)W + I_9</code>). Combining <code class="language-math math-inline">\mathrm{TL}_2(\delta)</code> with <code class="language-math math-inline">R[U_* \otimes U_*]</code> inside <code class="language-math math-inline">\mathrm{End}_R(R^n \otimes R^n)</code> of rank <code class="language-math math-inline">n^2</code> leaves cleared rank deficit</li>
+</ol>
+<pre><code class="language-math math-display">  2 n^2 - \bigl(2 + n(n + 1)\bigr) \;=\; (n - 2)(n + 1),</code></pre>
+<p>which satisfies <code class="language-math math-inline">(n - 2)(n + 1) \le 0</code> for <code class="language-math math-inline">n \ge 2</code> if and only if <code class="language-math math-inline">n = 2</code> <span class="cite" data-keys="temperley-lieb1971">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/temperley-lieb1971/">Temperley and Lieb 1971</a>]</span>. At <code class="language-math math-inline">n = 2</code> on <code class="language-math math-inline">E_{\mathrm{std}} = \bigl(\begin{smallmatrix} 0 &#x26; 1 \\ -q^{-1} &#x26; 0 \end{smallmatrix}\bigr)</code>, the triplet Krylov--Vandermonde determinant equals <code class="language-math math-inline">\det V_3(q) = q^{-4}(q^2 - 1)^3(q^2 + 1) > 0</code> over any strict linearly ordered ring with <code class="language-math math-inline">q > 1</code>, the all-strand Gelfand--Tsetlin-times-clock sum satisfies <code class="language-math math-inline">\sum_{k=0}^m (k + 1)\dim\mathrm{Mult}_k(m) = 2^m</code> for every <code class="language-math math-inline">m \in \mathbb{N}</code>, and <code class="language-math math-inline">\det(U_* - I_2) = (q + 1)^2 q^{-1} > 0</code> excludes any nonzero Reeb-neutral vector on <code class="language-math math-inline">\tau(V_1)</code>.</p>
+<ol start="2">
+<li><em>Division-free <code class="language-math math-inline">\mathrm{SL}_3(\mathbb{Z}[q, q^{-1}])</code> companion independence witness and <code class="language-math math-inline">n = 3</code> Reeb neutral vector.</em> Over <code class="language-math math-inline">R</code>, the unimodular companion form and its division-free inverse</li>
+</ol>
+<pre><code class="language-math math-display">  E \;=\; \begin{pmatrix} 0 &#x26; 1 &#x26; 0 \\ 0 &#x26; 0 &#x26; 1 \\ 1 &#x26; 0 &#x26; q + q^{-1} \end{pmatrix},
+  \qquad
+  E^{-1} \;=\; \begin{pmatrix} 0 &#x26; -(q + q^{-1}) &#x26; 1 \\ 1 &#x26; 0 &#x26; 0 \\ 0 &#x26; 1 &#x26; 0 \end{pmatrix}</code></pre>
+<p>satisfy <code class="language-math math-inline">\det(E) = 1</code>, <code class="language-math math-inline">\mathrm{Tr}(E^{-1} E^{\mathsf{T}}) = -(q + q^{-1})</code>, planar snake rigidity, quadratic Hecke and chirality relations for <code class="language-math math-inline">\beta_E = q\,\mathrm{id} + e</code>, three-strand Temperley--Lieb and Yang--Baxter equations on <code class="language-math math-inline">(R^3)^{\otimes 3}</code>, Fibonacci simple-dimension growth <code class="language-math math-inline">d_{k+2} = 3 d_{k+1} - d_k = F_{2k+2}</code> <span class="cite" data-keys="bichon-derijdt-vaes2006 etingof-gelaki-nikshych-ostrik2015-tensor-categories">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bichon-derijdt-vaes2006/">Bichon et al. 2006</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/etingof-gelaki-nikshych-ostrik2015-tensor-categories/">Etingof et al. 2015</a>]</span>, and modular characteristic factorization <code class="language-math math-inline">\det(x I_3 - M_E) = (x - 1)\bigl(x^2 + (q + q^{-1} + 1)x + 1\bigr)</code> with nonzero Reeb-neutral fundamental vector <code class="language-math math-inline">v_0 = (1, 1, 1)^{\mathsf{T}}</code> satisfying <code class="language-math math-inline">U_* v_0 = v_0</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:maximal-torus-kms-csco-and-sl3-modular</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Intrinsic KMS modular clock $U_* = E^{-\mathsf{T}} E$ Cayley--Hamilton span, joint Temperley--Lieb process-times-clock CSCO rank-two completeness, Reeb spinor neutral-vector obstruction at $n = 3$, and division-free $\mathrm{SL}_3(\mathbb{Z}[q, q^{-1}])$ companion independence</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li><li>papers/quantum-observable-universe/blocks/thm-borromean-character-fibre</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-maximal-torus-kms-csco-and-sl3-modular</dd>
+<dt>cites</dt><dd><ul><li>references/temperley-lieb1971</li><li>references/woronowicz1987</li><li>references/bichon2003</li><li>references/bichon-derijdt-vaes2006</li><li>references/etingof-gelaki-nikshych-ostrik2015-tensor-categories</li></ul></dd>
+<dt>tags</dt><dd><ul><li>temperley-lieb</li><li>fibre-functor</li><li>kms-modular-operator</li><li>quantum-automorphism</li><li>csco-completeness</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.csco_process_times_clock_complete_iff_rank_two</dd>
+<dt>text</dt><dd>maximal-torus-kms-csco-and-sl3-modular.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
