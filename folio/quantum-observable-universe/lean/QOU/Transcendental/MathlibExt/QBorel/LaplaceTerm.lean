@@ -3,9 +3,9 @@ Copyright (c) 2026 Quantum Observable Universe Authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Quantum Observable Universe Formalization Team
 -/
-import QOU.Transcendental.MathlibExt.QBorel.EvenTerm
+import MathlibExt.QBorel.ThetaExponents
+import QOU.Transcendental.MathlibExt.QBorel.Defs
 import QOU.Transcendental.MathlibExt.QBorel.InverseProduct
-import QOU.Transcendental.MathlibExt.QBorel.OddTerm
 import QOU.Transcendental.MathlibExt.QBorel.PhiSummable
 import QOU.Transcendental.MathlibExt.QBorel.ThetaShift
 
@@ -36,6 +36,41 @@ theorem laplaceTerm_eq {q l x : ℂ} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hl : l 
             * phiTerm (q ^ 2) q (q ^ 2 / x) m
           + ∑' m : ℕ, jacobiThetaTerm (l ^ 2 * (q ^ 4)⁻¹ * x⁻¹) (q ^ 2) (n - m)
             * (-1 * q ^ 2 * l⁻¹ * (1 - q)⁻¹ * phiTerm (q ^ 2) (q ^ 3) (q ^ 3 / x) m)) := by
+  -- the even power `2 m` of the Euler series in the term `n`
+  have even_term : ∀ m : ℕ, q ^ tri (n - 1) * q ^ tri (n - 1) * (-1 * l * q⁻¹) ^ n * (l * x⁻¹) ^ n
+        * eulerTerm q (q ^ 2 * l⁻¹ * (q ^ n)⁻¹) (2 * m)
+      = jacobiThetaTerm (l ^ 2 * (q ^ 3)⁻¹ * x⁻¹) (q ^ 2) (n - m)
+        * phiTerm (q ^ 2) q (q ^ 2 / x) m := by
+    intro m
+    have h := congrArg Units.val (even_monomial (Units.mk0 q hq0) (Units.mk0 l hl) (Units.mk0 x hx) n m)
+    simp only [Units.val_mul, Units.val_zpow_eq_zpow_val, Units.val_inv_eq_inv_val, Units.val_mk0,
+      Units.val_neg, Units.val_one] at h
+    have h' : q ^ tri (n - 1) * q ^ tri (n - 1) * (-1 * l * q⁻¹) ^ n * (l * x⁻¹) ^ n
+          * ((-1) ^ (2 * m) * q ^ QOU.Core.QRothe.tri (2 * m) * (q ^ 2 * l⁻¹ * (q ^ n)⁻¹) ^ (2 * m))
+        = (-1) ^ (n - m) * (q ^ 2) ^ tri (n - m) * (l ^ 2 * (q ^ 3)⁻¹ * x⁻¹) ^ (n - m)
+          * ((-1) ^ m * (q ^ 2) ^ QOU.Core.QRothe.tri m * (q ^ 2 * x⁻¹) ^ m) := by
+      exact_mod_cast h
+    rw [eulerTerm, Ring.inverse_eq_inv', qPoch_two_mul, phiTerm, jacobiThetaTerm, ← mul_assoc, h']
+    simp only [div_eq_mul_inv, mul_inv]
+    ring
+  -- the odd power `2 m + 1`
+  have odd_term : ∀ m : ℕ, q ^ tri (n - 1) * q ^ tri (n - 1) * (-1 * l * q⁻¹) ^ n * (l * x⁻¹) ^ n
+        * eulerTerm q (q ^ 2 * l⁻¹ * (q ^ n)⁻¹) (2 * m + 1)
+      = jacobiThetaTerm (l ^ 2 * (q ^ 4)⁻¹ * x⁻¹) (q ^ 2) (n - m)
+        * (-1 * q ^ 2 * l⁻¹ * (1 - q)⁻¹ * phiTerm (q ^ 2) (q ^ 3) (q ^ 3 / x) m) := by
+    intro m
+    have h := congrArg Units.val (odd_monomial (Units.mk0 q hq0) (Units.mk0 l hl) (Units.mk0 x hx) n m)
+    simp only [Units.val_mul, Units.val_zpow_eq_zpow_val, Units.val_inv_eq_inv_val, Units.val_mk0,
+      Units.val_neg, Units.val_one] at h
+    have h' : q ^ tri (n - 1) * q ^ tri (n - 1) * (-1 * l * q⁻¹) ^ n * (l * x⁻¹) ^ n
+          * ((-1) ^ (2 * m + 1) * q ^ QOU.Core.QRothe.tri (2 * m + 1)
+            * (q ^ 2 * l⁻¹ * (q ^ n)⁻¹) ^ (2 * m + 1))
+        = (-1) ^ (n - m) * (q ^ 2) ^ tri (n - m) * (l ^ 2 * (q ^ 4)⁻¹ * x⁻¹) ^ (n - m)
+          * (-1 * q ^ 2 * l⁻¹ * ((-1) ^ m * (q ^ 2) ^ QOU.Core.QRothe.tri m * (q ^ 3 * x⁻¹) ^ m)) := by
+      exact_mod_cast h
+    rw [eulerTerm, Ring.inverse_eq_inv', qPoch_two_mul_add_one, phiTerm, jacobiThetaTerm, ← mul_assoc, h']
+    simp only [div_eq_mul_inv, mul_inv]
+    ring
   have hn := zpow_ne_zero n hq0
   have hz : l * q ^ n / q ≠ 0 := div_ne_zero (mul_ne_zero hl hn) hq0
   have hz' : ∀ k : ℤ, l * q ^ n / q ≠ q ^ k := fun k hk => by
@@ -50,7 +85,7 @@ theorem laplaceTerm_eq {q l x : ℂ} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hl : l 
     congr 1; ring
   have e3 : q / (l * q ^ n / q) = q ^ 2 * l⁻¹ * (q ^ n)⁻¹ := by
     field_simp
-  simp only [← even_term hq0 hl hx, ← odd_term hq0 hl hx] at h0 h1 ⊢
+  simp only [← even_term, ← odd_term] at h0 h1 ⊢
   have hG : q ^ tri (n - 1) * q ^ tri (n - 1) * (-1 * l * q⁻¹) ^ n * (l * x⁻¹) ^ n ≠ 0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero (zpow_ne_zero _ hq0) (zpow_ne_zero _ hq0))
       (zpow_ne_zero _ (mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr one_ne_zero) hl) (inv_ne_zero hq0))))
