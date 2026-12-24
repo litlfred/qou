@@ -16,10 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-podles-spinor-curvature-trace"
   ],
-  "cites": [
-    "references/mesland-rennie2024"
-  ],
-  "leanRef": "qou:QOU.PodlesSpinorCurvature.podles_spinor_curvature_trace",
+  "leanRef": "qou:QOU.PodlesSpinorCurvature.podles_spinor_curvature",
   "text": "podles-spinor-curvature-trace-proof.md",
   "provenance": "authored"
 }

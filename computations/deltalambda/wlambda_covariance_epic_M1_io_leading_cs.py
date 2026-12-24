@@ -45,7 +45,8 @@ from pathlib import Path as _Path_cfc
 _sys_cfc.path.insert(0, str(_Path_cfc(__file__).resolve().parent.parent))
 from closed_form_cuts import u_hat_named  # noqa: E402
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mp.mp.dps))
 
 
 def Omega_of_2cos(t):

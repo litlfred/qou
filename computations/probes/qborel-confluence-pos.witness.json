@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T04:38:36.088280+00:00",
-  "commitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
+  "computedAt": "2026-12-23T14:42:32.486065+00:00",
+  "commitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "assertions": [
     {
       "name": "theta_measure_mechanism",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21251,
+  "durationMs": 35771,
   "computation": "qborel-confluence-pos",
   "scriptFile": "qborel_confluence_pos_probe.py",
-  "scriptHash": "854998bbdc54",
-  "scriptCommitSha": "c4e4bff27a44fb5a36dba8b16708a1e3ef6c76d4",
+  "scriptHash": "0526fe08c656",
+  "scriptCommitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -187,11 +187,11 @@
     "upstream_witness_hashes": [
       {
         "path": "q-pinning-50-digit.witness.json",
-        "sha256": "2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247",
+        "sha256": "d61e8b48f11dffdf3c79a78f0f5f9ef8b375ae4b7b6103bfadbf483ef9ddb3ea",
         "size_bytes": 6301,
-        "commitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-        "scriptCommitSha": "e8c751c5542f24bba3130e96c7d0a895719c6ae1",
-        "computedAt": "2026-11-24T09:08:52.109433+00:00"
+        "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+        "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+        "computedAt": "2026-12-22T23:47:59.702747+00:00"
       }
     ]
   },

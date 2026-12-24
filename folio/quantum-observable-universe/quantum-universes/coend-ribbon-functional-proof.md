@@ -1,7 +1,9 @@
 The coend is a module of formal matrix coefficients. A functional on it is a rule that reads one number off every matrix coefficient, and this is the same as an operator on every $\tau(X)$. The same holds for functionals on $A_\tau \otimes A_\tau$ and operators on $\tau(X) \otimes \tau(Y)$. Under this dictionary convolution is composition. Each identity in the proposition is then a statement about operators, where it is an axiom of $\mathbf{C}$ or follows from one.
 
 **The coend.** For $\psi \in \tau(X)^{*}$ and $x \in \tau(X)$ write $t_X(\psi, x) = \iota_X(\psi \otimes x)$. These elements span $A_\tau$. They are bilinear in $(\psi, x)$, and the only further relations are
-$$t_X(\psi \circ \tau(f), x) = t_Y(\psi, \tau(f) x) \qquad \text{for } f \colon X \to Y . \tag{1}$$
+$$
+t_X(\psi \circ \tau(f), x) = t_Y(\psi, \tau(f) x) \qquad \text{for } f \colon X \to Y . \tag{1}
+$$
 So a linear map out of $A_\tau$ is a family of bilinear maps that respects (1). Choose a finite dual basis $e_i \in \tau(X)$, $e^i \in \tau(X)^{*}$, so that $x = \sum_i e^i(x)\, e_i$; it exists because $\tau(X)$ is finitely generated and projective. Define
 $$t_X(\psi, x)\, t_Y(\varphi, y) = t_{X \otimes Y}(\psi \otimes \varphi,\, x \otimes y), \qquad \Delta\, t_X(\psi, x) = \sum_i t_X(\psi, e_i) \otimes t_X(e^i, x), \qquad \varepsilon\, t_X(\psi, x) = \psi(x) .$$
 All three respect (1): the product because $\tau$ is monoidal, the coproduct because $\sum_i \tau(f) e_i \otimes e^i = \sum_j f_j \otimes f^j \circ \tau(f)$ for a dual basis $f_j$, $f^j$ of $\tau(Y)$. The product is associative by (1) for the associator, and the unit is $t_{\mathbf{1}}(1, 1)$ by (1) for the unit constraints. Coassociativity and the counit laws are the expansion $x = \sum e^i(x) e_i$. That $\Delta$ is multiplicative holds because the products $e_i \otimes f_j$, $e^i \otimes f^j$ form a dual basis of $\tau(X \otimes Y)$, and $\Delta$ does not depend on the dual basis. So $A_\tau$ is a bialgebra, and $\delta_X(x) = \sum_i e_i \otimes t_X(e^i, x)$ is a coaction.
@@ -11,7 +13,9 @@ $$S\, t_X(\psi, x) = t_{X^{*}}(\langle \cdot, x \rangle,\, \psi) .$$
 It respects (1), because $\tau(f^{*})$ is the transpose of $\tau(f)$. In $\sum_i S\, t_X(\psi, e_i)\, t_X(e^i, x)$ the functionals add up to the evaluation $\mathrm{ev}$, so the sum is $t_{X^{*} \otimes X}(\mathrm{ev}, \psi \otimes x)$. By (1) for the morphism $\mathrm{ev} \colon X^{*} \otimes X \to \mathbf{1}$ this is $t_{\mathbf{1}}(1, \psi(x)) = \psi(x) \cdot 1$. In $\sum_i t_X(\psi, e_i)\, S\, t_X(e^i, x)$ the vectors add up to the coevaluation, and (1) for $\mathbf{1} \to X \otimes X^{*}$ gives $\psi(x) \cdot 1$ again. So $S$ is an antipode.
 
 **Item 1.** Let $\varphi$ be a functional and put $\varphi_X = (\mathrm{id} \otimes \varphi) \circ \delta_X$. By the definition of $\delta_X$,
-$$\psi(\varphi_X x) = \varphi(t_X(\psi, x)) . \tag{2}$$
+$$
+\psi(\varphi_X x) = \varphi(t_X(\psi, x)) . \tag{2}
+$$
 Read from right to left, (2) says that the family $(\varphi_X)$ determines $\varphi$. Read from left to right, any family of operators defines a bilinear family of numbers, and this family respects (1) exactly when the operators commute with all $\tau(f)$. So functionals are natural endomorphisms of $\tau$. By the formula for $\Delta$, $(\varphi * \varphi')(t_X(\psi, x)) = \sum_i \varphi(t_X(\psi, e_i))\, \varphi'(t_X(e^i, x)) = \psi(\varphi_X \varphi'_X x)$, so convolution is composition, and $\varepsilon$ is the identity.
 
 On $a = t_X(\psi, x)$ the two sides of cocentrality are $\varphi(a_{(1)}) a_{(2)} = t_X(\psi \circ \varphi_X, x)$ and $a_{(1)} \varphi(a_{(2)}) = t_X(\psi, \varphi_X x)$. The first is $\psi \otimes \mathrm{id}$ applied to $(\varphi_X \otimes \mathrm{id})\, \delta_X(x)$, the second is $\psi \otimes \mathrm{id}$ applied to $\delta_X(\varphi_X x)$. They agree for all $\psi$ and $x$ exactly when $\varphi_X$ is a comodule map.

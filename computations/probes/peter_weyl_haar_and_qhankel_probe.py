@@ -175,7 +175,11 @@ def qbessel_lattice_exact(p: mpf, t: mpf, k: int) -> mpf:
 
 
 def run_probe() -> dict[str, object]:
-    mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.dps)):
+        return _run_probe()
+
+
+def _run_probe() -> dict[str, object]:
     q0 = q_at(WORK_DPS)
     x = q0 * q0
     y = 1 / x
