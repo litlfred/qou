@@ -34,7 +34,7 @@ equivariant (`exists_equivariant`).
 
 namespace QOU.BringsSurface.BringBraidLabellings
 
-open QOU.BringsSurface.HurwitzBoundAndTriangleGroups QOU.MathlibExt.EquivariantTubeHom
+open QOU.BringsSurface.HurwitzBoundAndTriangleGroups MathlibExt.EquivariantTubeHom
   QOU.MathlibExt.Braid QOU.BraidsAndKnots.BraidTubes
 
 /-! ### The surface group of Bring's surface -/

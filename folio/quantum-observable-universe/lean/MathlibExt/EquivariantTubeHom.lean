@@ -26,7 +26,7 @@ It is used for the braid labellings of Bring's surface, in
 `QOU.BringsSurface.BringBraidLabellings`.
 -/
 
-namespace QOU.MathlibExt.EquivariantTubeHom
+namespace MathlibExt.EquivariantTubeHom
 
 variable {D W B I : Type*} [Group D] [Group W] [Group B]
 
@@ -119,4 +119,4 @@ theorem exists_equivariant (K : Subgroup D) [K.Normal] (Φ : D →* Wr (B ⧸ Z)
 
 end
 
-end QOU.MathlibExt.EquivariantTubeHom
+end MathlibExt.EquivariantTubeHom
