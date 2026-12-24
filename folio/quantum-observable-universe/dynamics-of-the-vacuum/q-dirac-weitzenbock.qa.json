@@ -1,0 +1,59 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f9f1589c489c",
+          "ts": "d6e1beb1d94a",
+          "lean": "893b728bae9f",
+          "lean_statement": "4a1bb74a7b43"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:28:07.628Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Items 1-2 match q_dirac_weitzenbock (Weitzenböck identity, oddness of D, evenness of F). Item 3 (flat case: F^q=0 for constant q with (1-q^-1) dπVd=0; at q=1 T=1, d_q=d, square is Hodge Laplacian) is NOT in the referenced Lean: the bundled theorem has three conjuncts and none states it (it follows from dq_sq_const, but no conjunct says so). Overclaim in the remark: F^q is presented in the shape 'Laplacian plus a term of order zero', but ℓ∘π_H∘d = -q̂^{-2}dq̂∧π_H dω is first order in ω and dπVd is in general second order. Add item 3 to the bundle and qualify the order-zero analogy."
+      },
+      {
+        "field_hash": {
+          "md": "3c2adf74c115",
+          "ts": "d6e1beb1d94a",
+          "lean": "093e02cefbf7",
+          "lean_statement": "6f3e76533159"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:29:57.973Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Both earlier concerns resolved: q_dirac_weitzenbock now bundles flat case (dirac_q_flat: hc, hflat -> D^2 = d_q delta + delta d_q) and q=1 (dirac_q_one: dq 1 = d, (d+delta)^2 = d delta + delta d); remark now says curvature is not order zero in general. Items 1-2 match Lean exactly (gamma anticommutes with d_q and delta; F = d_q^2 commutes). Lean compiles. Residual: (a) item 3's 'F^q = 0' is not itself a bundle conjunct (only D^2 = Delta; F=0 follows by cancellation against conjunct 1 with ell=0); (b) remark 'its degree-zero part is Delta^q and its degree-two part is F^q' needs delta to lower degree by one, which the statement never assumes (delta is any endomorphism with delta^2=0). State the degree of delta or soften."
+      },
+      {
+        "field_hash": {
+          "md": "0c31808102ca",
+          "ts": "d6e1beb1d94a",
+          "lean": "5dcad5194187",
+          "lean_statement": "dd7eefe9f6c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-dirac-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T14:30:59.735Z",
+        "reviewed_sha": "118b90f7a607312075461187b97ce72f7d8967f8",
+        "evidence": "Lean q_dirac_weitzenbock (compiles) bundles all three items: D^2 = (d_q delta + delta d_q) + T((1-qi) d piV d + l(1-piV) d) from delta^2=0 and d^2=0; oddness of D and evenness of d_q^2 for gamma anticommuting with d_q and delta; flat case now proves d_q*d_q = 0 AND D^2 = Delta under [d,qi]=0 and (1-qi) d piV d = 0; q=1 gives d_q=d and (d+delta)^2 = d delta + delta d. Proof steps match the Lean lemmas. Remark's degree claim is now conditioned on delta lowering degree (it also tacitly needs T_q to preserve degree; remark-level, not in Lean)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-11T14:30:59.735Z"
+}
