@@ -3600,6 +3600,7 @@ import QOU.MassTheory.HahnExtonSecondOrder
 import QOU.MassTheory.HeckeBranchingLittlewoodRichardson
 import QOU.MassTheory.HeliumBrunnianDeficitMeasured
 import QOU.MassTheory.HodgeWeilRealStructure
+import QOU.MassTheory.HoefsmitPairingPlacement
 import QOU.MassTheory.HopfLinkComplexVolume
 import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.InteractionFactorAlgebraicCore
@@ -12532,4 +12533,9 @@ import QOU.StandardModel.NTableCrossRowEquivalences
 import QOU.StandardModel.BringCurvePMNSClosure
 import QOU.StandardModel.NeutronLifetimePathwayAClosure
 import QOU.Nuclear.SuperheavyMagicAndChargeRadii
+import QOU.StandardModel.MuonLeptonRadiativeBridge
+import QOU.StandardModel.NTableRootReductionN70F18Bridge
+import QOU.StandardModel.BringCurveCPAndHeavyQuarkBridge
+import QOU.StandardModel.NTableWave4F16F6F2F19N63Closures
+import QOU.Nuclear.N44AndN69AlgebraicClosures
 import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
