@@ -21,12 +21,21 @@ export default theorem({
     "negative-control",
   ],
   lean: {
-    ref: "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.trefoil_flat_solution",
+    ref: "qou:QOU.MassTheory.Backing.GluingEquationsDoNotDetectHyperbolicity.flat_solution_not_hyperbolic",
     validation: "leanok",
   },
-  uses: ["thm:flat-tetrahedron-zero-volume"],
+  uses: ["thm:flat-tetrahedron-zero-volume", "prop:torus-links-not-hyperbolic"],
   proofs: ["prf:gluing-equations-do-not-detect-hyperbolicity"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-23",
+      body:
+        "The two cited facts are no longer inputs: the glued space of the explicit face pairing is proved not hyperbolic in " +
+        "Lean (`flatGluing_not_hyperbolic`), without identifying it. SnapPy gives this triangulation and its own two-tetrahedron " +
+        "triangulation of the trefoil complement the same isomorphism signature, cPcbbbadu; that is the source of the " +
+        "remark that it triangulates the trefoil complement, which the proof does not use.",
+    },
     {
       kind: "note",
       date: "2026-09-07",
@@ -44,5 +53,5 @@ export default theorem({
         "needs $\\operatorname{Im} z_i > 0$), not a gratuitous $\\mathbb{R}$.",
     },
   ],
-  cites: ["thurston1978", "neumann-zagier1985", "martelli2016"],
+  cites: ["neumann-zagier1985", "martelli2016"],
 });

@@ -19,7 +19,7 @@ multiplicities as `V`.
 
 The sum in the connection runs over ordered pairs, so `h` is half of the variable for which the sum runs over positive roots, and `q = e^{2πi(2h)}`.
 
--- Ref: [toledanolaredo2002] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
+-- Ref: [toledano-laredo2000] Toledano Laredo, Duke Math. J. 112 (2002), Theorem 7.1.
 
 Archimedean step: T3 `casimir_quantumWeyl`
 -/
@@ -48,7 +48,8 @@ end Rep
 
 theorem casimir_quantumWeyl (hx : GLRelations x) (σ' : QWt qO (cartanA m) (fun _ => 1) (Module.End ℂ⟦X⟧ W))
     (hwt : ∀ μ, Module.finrank ℂ (weightSpace x μ) = Module.finrank ℂ⟦X⟧ (LinearMap.range (σ'.P μ))) {N : ℕ} (hN : ∀ j, σ'.E j ^ N = 0) :
-    ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, ∀ (j : Fin m) z, U (formalAct (casimirFormal hx (σ j) : (Module.End ℂ V)⟦X⟧) z) = σ'.lusztigT N j (U z) := by
+    ∃ U : (ℂ⟦X⟧ ⊗[ℂ] V) ≃ₗ[ℂ⟦X⟧] W, (∀ μ, ∀ v ∈ weightSpace x μ, σ'.P μ (U (1 ⊗ₜ[ℂ] v)) = U (1 ⊗ₜ[ℂ] v)) ∧
+      ∀ (j : Fin m) z, U (formalAct (casimirFormal hx (σ j) : (Module.End ℂ V)⟦X⟧) z) = σ'.lusztigT N j (U z) := by
   let b := Module.finBasis ℂ V
   let c : Module.Basis (Fin (Module.finrank ℂ V)) ℂ⟦X⟧ W := Module.finBasisOfFinrankEq ℂ⟦X⟧ W (finrank_eq_of_weights hx σ' hwt)
   let e : Module.End ℂ⟦X⟧ W ≃ₐ[ℂ⟦X⟧] Module.End ℂ⟦X⟧ (Fin (Module.finrank ℂ V) → ℂ⟦X⟧) := c.equivFun.algConj ℂ⟦X⟧
@@ -64,7 +65,7 @@ theorem casimir_quantumWeyl (hx : GLRelations x) (σ' : QWt qO (cartanA m) (fun 
     rw [← b.equivFun.injective.eq_iff, map_smul, LinearEquiv.apply_symm_apply,
       show cartanH (fun a c => coordV b (x a c)) i = coordV b (cartanH x i) from (map_sub (coordV b) _ _).symm]
     rfl
-  obtain ⟨U, hU⟩ := formal_weyl (N := N) hx' ρ hE hF (hq ▸ τ) (fun μ => by
+  obtain ⟨U, hUP, hU⟩ := formal_weyl (N := N) hx' ρ hE hF (hq ▸ τ) (fun μ => by
     rw [hP, e3]
     refine (congrArg (fun S : Submodule ℂ (Fin (Module.finrank ℂ V) → ℂ) => Module.finrank ℂ S) (hws μ)).trans ?_
     rw [LinearEquiv.finrank_map_eq, hwt]
@@ -79,7 +80,16 @@ theorem casimir_quantumWeyl (hx : GLRelations x) (σ' : QWt qO (cartanA m) (fun 
   have a1 : ∀ z, c.equivFun (U' z) = U.1 (coordT b z) := fun z => c.equivFun.apply_symm_apply _
   have a2 : ∀ (T : Module.End ℂ⟦X⟧ W) w, c.equivFun (T w) = e T (c.equivFun w) := fun T w =>
     congrArg (fun w => c.equivFun (T w)) (c.equivFun.symm_apply_apply w).symm
-  refine ⟨U', fun j z => c.equivFun.injective ?_⟩
+  refine ⟨U', fun μ v hv => c.equivFun.injective ?_, fun j z => c.equivFun.injective ?_⟩
+  · have h1 : ρ.P μ (b.equivFun v) = b.equivFun v := ρ.mem_range_P.1 (by rw [hP]; exact (hws μ).ge ⟨v, hv, rfl⟩)
+    have h2 : mapEnd (PowerSeries.C (R := ℂ)) (ρ.P μ) (coordT b (1 ⊗ₜ[ℂ] v)) = coordT b (1 ⊗ₜ[ℂ] v) := by
+      have h3 : coordT b (1 ⊗ₜ[ℂ] v) = fun i => PowerSeries.C (R := ℂ) (b.equivFun v i) := funext fun i => by
+        simp [coordT, Algebra.smul_def]
+      rw [h3, mapEnd_apply, h1]
+    have h4 := LinearMap.congr_fun (hUP μ) (coordT b (1 ⊗ₜ[ℂ] v))
+    rw [e3] at h4
+    rw [a2, a1]
+    refine Eq.trans h4.symm (congrArg U.1 h2)
   rw [a1, a2, a1, ← hT, formalAct, coordT_actB]
   refine Eq.trans ?_ (LinearMap.congr_fun (hU j) (coordT b z))
   refine congrArg (fun f => U.1 (expand f (coordT b z))) (funext fun n => ?_)
