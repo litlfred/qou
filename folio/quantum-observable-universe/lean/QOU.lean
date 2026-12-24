@@ -1440,6 +1440,18 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.QuasiBialgebra
 import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.Sl2HeckeAndMassTrace
 import QOU.BraidsAndKnots.HAdicDrinfeld.StrandReverse
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.BaseChange
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.CobarHomotopy
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.EnvelopePowers
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.FaceWeights
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.LevelCalculus
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.PolynomialInverse
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.TheoremA
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.Tower
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.Twist
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.UniquenessStep
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.WeightInverse
+import QOU.BraidsAndKnots.HAdicDrinfeld.TheoremA.WeightedEnvelope
 import QOU.BraidsAndKnots.HAdicDrinfeld.TowerBase
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorConjugacy
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorKernel
@@ -2092,6 +2104,7 @@ import QOU.Chemistry.CoulsonBentRow2Hybridization
 import QOU.Confinement.AtomWord
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
 import QOU.Confinement.AtomicityFormInvariance
+import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.AtomicityBridgeFromSelfDuality
 import QOU.Confinement.AtomicityFromSelfDuality
 import QOU.Confinement.AtomicityGroupRank
@@ -3044,6 +3057,7 @@ import QOU.EightfoldWay.FanoOctonionRestrictionSeibergWittenDiscAndBringSpan
 import QOU.EightfoldWay.FermiPairWedge
 import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
+import QOU.EightfoldWay.ConductorSevenModular
 import QOU.EightfoldWay.FlavourLevelSelection
 import QOU.EightfoldWay.FlavourEvenPartLevel
 import QOU.EightfoldWay.FlavourLevelFourConformal
@@ -3552,6 +3566,7 @@ import QOU.MassTheory.FiveTwoOffset.Signs
 import QOU.MassTheory.FiveTwoTriangulationDifference
 import QOU.MassTheory.FlipSymmetryFirstOrder
 import QOU.MassTheory.FlipSymmetryGenInverse
+import QOU.MassTheory.TensorPowerCompression
 import QOU.MassTheory.FormCTwoLoopChannelShare
 import QOU.MassTheory.FormCTwoLoopHodgeChannels
 import QOU.MassTheory.FormCTwoLoopPaths
@@ -4114,6 +4129,7 @@ import QOU.Nuclear.CompleteStructureExclusion
 import QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade
 import QOU.Nuclear.ConfinementBlockDecomposition
 import QOU.Nuclear.ContactDependentBudgetConjecture
+import QOU.Nuclear.ContactWeightWenzlTrace
 import QOU.Nuclear.CoshHolonomyAndGPMTBaseBridge
 import QOU.Nuclear.CoulombBarrierArc
 import QOU.Nuclear.CoulombBlockSize
@@ -4980,6 +4996,7 @@ import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonBraidStatistics
+import QOU.StandardModel.NucleonRelativisticDiracQuenching
 import QOU.StandardModel.CabibboTwoSectorTexture
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
@@ -12455,7 +12472,16 @@ import QOU.Core.PlaneSpeciesCount
 import QOU.Core.AmplitudeVariance
 import QOU.Core.FirstCoupling
 import QOU.Core.TwoLoopCubicWindow
+import QOU.StandardModel.Option4FermiDensityOfStates
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.MathlibExt.ExtendByZero
 import QOU.MathlibExt.SequenceSpan
+import QOU.Core.NonAbelianSquareHolonomy
+import QOU.Core.ClassicalRankTypeD
+import QOU.Nuclear.NPSecondOrderObstructions
+import QOU.Core.ProtonMassSpectralActionBridge
+import QOU.StandardModel.JointVolumeCartanF8Bridge
+import QOU.StandardModel.LowQ2HadronicF3Box
+import QOU.StandardModel.BringCurveCKMHierarchy
+import QOU.StandardModel.YukawaGenerationSplittingBridge
