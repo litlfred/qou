@@ -59,6 +59,9 @@ structure HopfHaarData (C : Type u) [CategoryTheory.Category.{v} C]
     comul ≫ (obj ◁ haarIntegral) ≫ (ρ_ obj).hom = haarIntegral ≫ unit
   haar_right_invariant :
     comul ≫ (haarIntegral ▷ obj) ≫ (λ_ obj).hom = haarIntegral ≫ unit
+  /-- Normalisability: the Haar integral of the unit, `c = ∫_A ∘ η ∈ End(𝟙)`, is invertible.
+  Rescaling by `c⁻¹` then gives a normalised integral (owner card 2026-12-13). -/
+  haar_normalisable : CategoryTheory.IsIso (unit ≫ haarIntegral)
 
 namespace HopfHaarData
 
@@ -120,6 +123,12 @@ structure RingFreeQuantumUniverse where
   aetherCoaction :
     @CategoryTheory.NatTrans C catInst C catInst (𝟭 C)
       (@CategoryTheory.MonoidalCategory.tensorLeft C catInst monInst hopfHaar.obj)
+  /-- Coassociativity of the frame coaction, `(Δ ⊗ X) ∘ δ_X = (A ⊗ δ_X) ∘ δ_X`. -/
+  coaction_coassoc : ∀ X : C, aetherCoaction.app X ≫ (hopfHaar.obj ◁ aetherCoaction.app X) =
+    aetherCoaction.app X ≫ (hopfHaar.comul ▷ X) ≫ (α_ hopfHaar.obj hopfHaar.obj X).hom
+  /-- Counit law of the frame coaction, `λ_X ∘ (ε ⊗ X) ∘ δ_X = 𝟙`. -/
+  coaction_counit : ∀ X : C,
+    aetherCoaction.app X ≫ (hopfHaar.counit ▷ X) ≫ (λ_ X).hom = 𝟙 X
 
 namespace RingFreeQuantumUniverse
 

@@ -1,0 +1,115 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/photons-cannot-hear-tl-kernel",
+    "path": "folio/quantum-observable-universe/particles-defined/photons-cannot-hear-tl-kernel"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b91e2ca13ad9",
+          "ts": "d876a18234b2",
+          "lean": "e81306582e84",
+          "lean_statement": "8ddc7fc85818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:30:29.851Z",
+        "reviewed_sha": "9e6a1470b6a624f1fb72edb56546d1dfc4693b06",
+        "evidence": "Hypotheses match (qi with q*qi=1, h=q-qi, z*(q+qi)=q^2, Markov values 1,z,z,z^2,z^2,((q-qi)z+1)z identical); items 1-3 are a_mul_antisym/b_mul_antisym/adjoin_mul_antisym, trace_antisym_eq_zero/photons_cannot_hear_antisym, trace_factors_through_TL, and the converse is marked cited. Minor: the identification H_3(q)/(e) = TL_3 in item 3 is standard but neither proved in Lean nor explicitly cited there; Lean proves t(xey)=0 for x,y in adjoin{a,b}."
+      },
+      {
+        "field_hash": {
+          "md": "7ea05600dc43",
+          "ts": "d876a18234b2",
+          "lean": "e81306582e84",
+          "lean_statement": "8ddc7fc85818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:35:58.501Z",
+        "reviewed_sha": "8fb364ada425c7f8bf4aebf93c9b36623d42a61e",
+        "evidence": "Re-review at 8fb364ada. Hypotheses match Lean exactly (q*qi=1, h=q-qi via HeckeH3Rel quad/braid, z*(q+qi)=q^2, Markov values 1,z,z,z^2,z^2,((q-qi)z+1)z, cyclicity for item 3). Item 1 = a_mul_antisym/b_mul_antisym/adjoin_mul_antisym; item 2 = trace_antisym_eq_zero/photons_cannot_hear_antisym; item 3 = trace_factors_through_TL (t(xey)=0, x,y in adjoin{a,b}). The H_3/(e)=TL_3 identification and the non-degeneracy converse are now explicitly cited (jones1985, goodman-delaharpe-jones1989). Proof explains the mechanism: 1-q^{-1}h=q^{-2} coefficient matching, braid then sigma_0^2 reduction (Lean h3), z[2]_q=q^2 as the vanishing condition (checked numerically at q=2), cyclicity reduction to item 2. Minor: 'vanishes on the two-sided ideal' is the linear extension of the Lean x e y statement within the generated subalgebra."
+      },
+      {
+        "field_hash": {
+          "md": "839f5508a505",
+          "ts": "b4402ff87734",
+          "lean": "71441a1cbc91",
+          "lean_statement": "e0f8a61414f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:15:00.641Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Only changes (lines 11, 17): 'cited, not proved here' became 'cited' for H_3(q)/(e) = TL_3 and for the converse (non-degeneracy); 'Lean statement pending' moved to .ts. Both stay marked as cited; items 1-3 proved by QOU.PhotonInaudibleTL.trace_factors_through_TL (lean/QOU/StandardModel/PhotonInaudibleTL.lean) are unchanged. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e93decece443",
+          "ts": "072275aa3820"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.493154Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on QOU/StandardModel/PhotonInaudibleTL.lean; trace_factors_through_TL axioms [propext, Classical.choice, Quot.sound]. Hypotheses of md (R-algebra, HeckeH3Rel (q-qi), q*qi=1, t R-linear via hsmul, t(1)=1, t(σi)=z, t(σ0σ1)=t(σ1σ0)=z^2, t(σ0σ1σ0)=(hz+1)z, z(q+qi)=q^2, cyclic t) = Lean args exactly; items 1-3 = a_mul_antisym/b_mul_antisym/adjoin_mul_antisym, trace_antisym_eq_zero/photons_cannot_hear_antisym, trace_factors_through_TL (x,y in adjoin). TL_3 identification and converse are marked cited, not claimed by Lean. Inline proof explains mechanism (second eigenvalue, 1-q^-1 h = q^-2, braid swap, cyclicity)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "b91e2ca13ad9",
+          "ts": "d876a18234b2",
+          "lean": "e81306582e84",
+          "lean_statement": "8ddc7fc85818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:30:34.103Z",
+        "reviewed_sha": "9e6a1470b6a624f1fb72edb56546d1dfc4693b06",
+        "evidence": "No sorry, axioms only propext/Classical.choice/Quot.sound; hypotheses are satisfied by the Ocneanu trace on H_3(q) over Q(q) at z=q^2/[2]_q, so not vacuous, and the proofs are real ring/module computations over any commutative ring."
+      },
+      {
+        "field_hash": {
+          "md": "7ea05600dc43",
+          "ts": "d876a18234b2",
+          "lean": "e81306582e84",
+          "lean_statement": "8ddc7fc85818"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T17:36:03.127Z",
+        "reviewed_sha": "8fb364ada425c7f8bf4aebf93c9b36623d42a61e",
+        "evidence": "No sorry; axioms propext/Classical.choice/Quot.sound only. Hypotheses satisfiable non-trivially (Ocneanu/Jones trace on H_3(q) at z=q^2/[2]_q; t(aba)=(hz+1)z follows from cyclicity and sigma_0^2 relation). Proofs are genuine module/ring computations (linear_combination with explicit certificates, adjoin_induction), no definitional laundering."
+      }
+    ]
+  }
+}

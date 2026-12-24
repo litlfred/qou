@@ -20,7 +20,9 @@ there, and `[N]⁻¹ J(β)` is a `0/0`. This file closes that gap with a limit.
   in a punctured neighbourhood of `σ₀ = e^{πi/(2N)}`. Each one fails only on a finite set of
   roots of unity.
 * `tendsto_braidJonesRT_whitehead`: for every braid `p` Markov-equivalent to `β`, the normalised
-  invariant `[N]⁻¹ J(p)(σ)` tends to `whiteheadLinkKashaev N` as `σ → σ₀`, `σ ≠ σ₀`.
+  invariant `[N]⁻¹ J(p)(σ)` tends to `whiteheadLinkKashaev N` as `σ → σ₀`, `σ ≠ σ₀`, through the
+  generic points. `braidJonesRT` takes genericity as an argument instead of a case split on it
+  (equality in `ℂ` is not decidable), and the closing example shows the approach is not vacuous.
 * `whiteheadBraid_volume_conjecture`: with the limit above as the value at the Kashaev point,
   `(2π/N) log ‖·‖ → Vol(W) = Vol(Borromean)/2`.
 
@@ -42,8 +44,7 @@ proves the limit exists and computes it.
 namespace QOU.Knot.FigureEightVolume
 
 open Filter Topology Complex
-open QOU.Mass.QuantumSl2
-open QOU.Mass.QuantumSl2.MarkovTrace
+open QOU.Mass.QuantumSl2.Alg
 open QOU.IwahoriHecke.BraidGroup (BraidGroupN)
 open QOU.Torsion.MassTraceMarkovClass (artinTower)
 open QOU.MathlibExt.MarkovMoves
@@ -155,20 +156,24 @@ theorem eventually_braidGeneric (m : ℕ) (σ₀ : ℂ) : ∀ᶠ σ in 𝓝[≠]
 
 /-! ### The normalised RT invariant and its limit at the Kashaev point -/
 
-open Classical in
-/-- `[N]⁻¹ J(p)` at `σ` (`q = σ²`, `N = m + 1`): the writhe-normalised quantum trace of the braid
-`p`, divided by `[N]`, the value on the one-strand unknot. Defined as `0` where the construction
-is not available. -/
-noncomputable def braidJonesRT (m : ℕ) (p : Tot BraidGroupN) (σ : ℂ) : ℂ :=
-  if h : BraidGeneric m σ then
-    (qint (σ ^ 2) (m + 1))⁻¹ * normalise artinFraming (thetaU σ h.1 m)⁻¹ 1
-      (qtrace σ h.1 m h.2.1 (hint_le σ m h.2.2)) p
-  else 0
+/-- `[N]⁻¹ J(p)` at a generic `σ` (`q = σ²`, `N = m + 1`): the writhe-normalised quantum trace of
+the braid `p`, divided by `[N]`, the value on the one-strand unknot. It takes the genericity
+`BraidGeneric m σ` as an argument rather than splitting on it: equality in `ℂ` is not decidable,
+so a case split would be a classical choice, and only generic points are ever used. -/
+noncomputable def braidJonesRT (m : ℕ) (p : Tot BraidGroupN) (σ : ℂ) (h : BraidGeneric m σ) : ℂ :=
+  (qint (σ ^ 2) (m + 1))⁻¹ * normalise artinFraming (thetaU (sigma_mul_inv h.1) m)⁻¹ 1
+    (qtrace (sigma_mul_inv h.1) m (isUnit_sq_sub h.2.1) (isUnit_qfact h.2.1 h.2.2)) p
+
+/-- The generic points, on which `braidJonesRT m p` is a function. -/
+abbrev GenericPt (m : ℕ) := {σ : ℂ // BraidGeneric m σ}
+
+/-- The punctured neighbourhood of `σ₀` seen through the generic points. -/
+def genericNhds (m : ℕ) (σ₀ : ℂ) : Filter (GenericPt m) := (𝓝[≠] σ₀).comap Subtype.val
 
 theorem braidJonesRT_eq_vdv {m : ℕ} {p : Tot BraidGroupN}
     (hp : MarkovEquiv artinTower ⟨2, whiteheadWord⟩ p) {σ : ℂ} (h : BraidGeneric m σ) :
-    braidJonesRT m p σ = vdvWhiteheadLinkJones (σ ^ 2) (m + 1) := by
-  rw [braidJonesRT, dif_pos h,
+    braidJonesRT m p σ h = vdvWhiteheadLinkJones (σ ^ 2) (m + 1) := by
+  rw [braidJonesRT,
     vdvWhiteheadLinkJones_eq_jones_of_markovEquiv σ h.1 m h.2.1 h.2.2 hp]
 
 /-- The Kashaev point in the braid variable: `σ₀ = e^{πi/(2N)}`, so `q = σ₀² = e^{πi/N}`. -/
@@ -187,17 +192,19 @@ theorem kashaevSigma_sq {N : ℕ} (hN : 1 ≤ N) :
 tends to `e^{πi/(2N)}` through the points where the construction is defined. -/
 theorem tendsto_braidJonesRT_whitehead {N : ℕ} (hN : 1 ≤ N) {p : Tot BraidGroupN}
     (hp : MarkovEquiv artinTower ⟨2, whiteheadWord⟩ p) :
-    Tendsto (braidJonesRT (N - 1) p) (𝓝[≠] kashaevSigma N) (𝓝 (whiteheadLinkKashaev N)) := by
+    Tendsto (fun σ : GenericPt (N - 1) => braidJonesRT (N - 1) p σ σ.2)
+      (genericNhds (N - 1) (kashaevSigma N)) (𝓝 (whiteheadLinkKashaev N)) := by
   have hm : N - 1 + 1 = N := by omega
   have hs0 : Complex.exp (((Real.pi / N : ℝ) : ℂ) * I) ≠ 0 := Complex.exp_ne_zero _
   have hvdv := tendsto_vdvWhiteheadLinkJones (N := N) hs0 fun i h1 h2 => kashaev_pow_ne_one h1 h2
   rw [vdvWhiteheadLinkJones_at_kashaev_point hN, ← kashaevSigma_sq hN] at hvdv
   have hsq : Tendsto (fun σ : ℂ => σ ^ 2) (𝓝 (kashaevSigma N)) (𝓝 (kashaevSigma N ^ 2)) :=
     (continuous_pow 2).tendsto _
-  have hcomp := (hvdv.comp hsq).mono_left (nhdsWithin_le_nhds (s := {kashaevSigma N}ᶜ))
-  refine hcomp.congr' ?_
-  filter_upwards [eventually_braidGeneric (N - 1) (kashaevSigma N)] with σ hσ
-  rw [Function.comp_apply, braidJonesRT_eq_vdv hp hσ, hm]
+  have hcomp := ((hvdv.comp hsq).mono_left (nhdsWithin_le_nhds (s := {kashaevSigma N}ᶜ))).comp
+    (Filter.tendsto_comap : Tendsto (Subtype.val : GenericPt (N - 1) → ℂ)
+      (genericNhds (N - 1) (kashaevSigma N)) (𝓝[≠] kashaevSigma N))
+  refine hcomp.congr fun σ => ?_
+  rw [Function.comp_apply, Function.comp_apply, braidJonesRT_eq_vdv hp σ.2, hm]
 
 /-- **The volume conjecture for the coloured Jones of the Whitehead braid closure.** For every
 braid `p` Markov-equivalent to the Whitehead braid, the normalised invariant `[N]⁻¹ J_N(p)` has
@@ -206,13 +213,19 @@ theorem whiteheadBraid_volume_conjecture {p : Tot BraidGroupN}
     (hp : MarkovEquiv artinTower ⟨2, whiteheadWord⟩ p) :
     ∃ K : ℕ → ℂ,
       (∀ N, 1 ≤ N →
-        Tendsto (braidJonesRT (N - 1) p) (𝓝[≠] kashaevSigma N) (𝓝 (K N))) ∧
+        Tendsto (fun σ : GenericPt (N - 1) => braidJonesRT (N - 1) p σ σ.2)
+          (genericNhds (N - 1) (kashaevSigma N)) (𝓝 (K N))) ∧
       Tendsto (fun N : ℕ => (2 * Real.pi / N) * Real.log ‖K N‖) atTop
         (𝓝 (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) :=
   ⟨whiteheadLinkKashaev, fun _ hN => tendsto_braidJonesRT_whitehead hN hp,
     whiteheadLink_volume_conjecture⟩
 
-/-- The punctured neighbourhood is non-trivial, so the limit is not vacuous. -/
-example (N : ℕ) : (𝓝[≠] kashaevSigma N).NeBot := NormedField.nhdsNE_neBot _
+/-- **The generic approach is not vacuous**: every punctured neighbourhood of `σ₀` contains a
+generic point, because the generic hypotheses hold on a punctured neighbourhood. -/
+example (m : ℕ) (σ₀ : ℂ) : (genericNhds m σ₀).NeBot := by
+  refine Filter.comap_neBot fun t ht => ?_
+  haveI : (𝓝[≠] σ₀).NeBot := NormedField.nhdsNE_neBot _
+  obtain ⟨σ, hσt, hσg⟩ := Filter.nonempty_of_mem (Filter.inter_mem ht (eventually_braidGeneric m σ₀))
+  exact ⟨⟨σ, hσg⟩, hσt⟩
 
 end QOU.Knot.FigureEightVolume

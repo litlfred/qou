@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction"
   ],
+  "proofSketch": true,
   "text": "frobenius-self-duality-forces-lp-dual-extraction-proof.md",
   "provenance": "authored"
 }

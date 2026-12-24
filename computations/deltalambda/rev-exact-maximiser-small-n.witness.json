@@ -1,6 +1,6 @@
 {
  "schema": "qou-witness/v1",
- "computedAt": "2026-11-20T15:16:12.809343+00:00",
+ "computedAt": "2026-12-19T06:31:29.491610+00:00",
  "computation": "rev_exact_maximiser_small_n_probe.py",
  "bean": "qou-hok7",
  "anchor": "physical_proton",
@@ -591,7 +591,7 @@
     }
    ],
    "staircase_is_argmax": false,
-   "elapsed_sec": 0.06
+   "elapsed_sec": 0.04
   },
   {
    "k": 9,
@@ -736,7 +736,7 @@
     }
    ],
    "staircase_is_argmax": false,
-   "elapsed_sec": 0.4
+   "elapsed_sec": 0.27
   },
   {
    "k": 10,
@@ -859,7 +859,7 @@
     }
    ],
    "staircase_is_argmax": false,
-   "elapsed_sec": 2.06
+   "elapsed_sec": 1.28
   }
  ],
  "heuristic_comparison": [
@@ -1277,5 +1277,9 @@
    "detail": "H - H_min over k: k=7: 2, k=8: 2, k=9: 2, k=10: 5 \u2014 an integer at every k, as the sum-of-squares form forces.  A boundary layer of fixed size would hold it constant and e_k would already be at its limit; it is not, which is why e_k is still at 0.34971 here against 2.4393 at k = 88.  The deviation grows \u2014 slowly \u2014 and identifying that growth law is what e_inf now needs"
   }
  ],
- "verdict": "M_n is exact, not a lower bound, for every triangular n up to T_10, and where it overlaps the published table the heuristic search had in fact found the maximum.  The exact maximiser is a unit perturbation of the staircase \u2014 every gap in {1,2,3}, the 3s strictly above the 1s \u2014 so the deviation is a two-sided boundary layer on an otherwise unchanged all-2 bulk.  That is why e_k converges: the two layers are bounded and, as k grows, independent."
+ "verdict": "M_n is exact, not a lower bound, for every triangular n up to T_10, and where it overlaps the published table the heuristic search had in fact found the maximum.  The exact maximiser is a unit perturbation of the staircase \u2014 every gap in {1,2,3}, the 3s strictly above the 1s \u2014 so the deviation is a two-sided boundary layer on an otherwise unchanged all-2 bulk.  That is why e_k converges: the two layers are bounded and, as k grows, independent.",
+ "engine": "python",
+ "scriptFile": "rev_exact_maximiser_small_n_probe.py",
+ "scriptHash": "8530ad547fd5",
+ "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

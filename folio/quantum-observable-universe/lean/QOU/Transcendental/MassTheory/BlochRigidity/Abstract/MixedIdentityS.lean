@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.BlochRigidity.Abstract.GammaSOfRealRe
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
+import QOU.Transcendental.MassTheory.BlochRigidity.Derivative.GammaNormSqEqMulIm
 import QOU.Core.BlochRigidityAlgebra
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic

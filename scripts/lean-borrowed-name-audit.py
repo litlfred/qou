@@ -466,7 +466,7 @@ def main(argv: list[str]) -> int:
         keep = [f for f in findings if f["severity"] in ("CRITICAL", "major")]
         json.dump({
             "schema": "lean-borrowed-name/v1",
-            "producer": "scripts/lean-borrowed-name-audit.py",
+            "scriptFile": "scripts/lean-borrowed-name-audit.py",
             "counts": {"critical": len(crit), "major": len(major),
                        "advisory_not_persisted": len(adv), "total": len(findings)},
             "note": ("High-recall candidate generator. A CRITICAL is a candidate, "

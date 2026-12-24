@@ -23,6 +23,10 @@ loop evaluates to `Σ_{a,b} capE(a,b)·cupX(b,a) = -(q + q⁻¹)`, so every loop
 removed by diagram composition is paid for by exactly the scalar `δ` that
 `TLCat` charges.
 
+The sign is Kauffman's. The vacuum loop value of the aether is `d = q + q⁻¹ = −δ`: it is the
+loop closed by the sign-twisted cup `−X` (`loop_val_twisted`), and `Uᵢ ↦ −Uᵢ` carries the
+relations at loop `δ` to the relations at loop `d` (`tl_sign_twist`).
+
 ## Main statements
 
 * `rho_comp` — for `d1.comp d2 = some (e, L)`,
@@ -309,9 +313,31 @@ theorem Wt_swap (q : K) (hq : IsUnit q) {T n i : ℕ} (π : ℕ → ℕ) (hI : I
   simp only [Finset.mul_sum, Finset.sum_mul]
   exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
 
-/-- `∑ X[a,b] E[a,b]` is the loop value `−(q + q⁻¹)`. -/
+/-- `∑ X[a,b] E[a,b]` is the Kauffman loop value `−(q + q⁻¹)`; the vacuum loop `q + q⁻¹` is
+the loop of the twisted cup `−X` (`loop_val_twisted`). -/
 theorem loop_val (q : K) : ∑ a, ∑ b, cupX q a b * capE q a b = -(q + Ring.inverse q) := by
   simp [Fin.sum_univ_two, capE, cupX]; ring
+
+/-- **The sign-twisted cup closes the vacuum loop `q + q⁻¹`.** Replacing the cup `X` by `−X`
+(equivalently `Uᵢ` by `−Uᵢ`) turns the Kauffman loop value `−(q + q⁻¹)` of `loop_val` into the
+vacuum loop value `d = q + q⁻¹` of the aether, the root sum of `t² − d t + 1`. The two
+conventions describe the same Temperley–Lieb category (`tl_sign_twist`). -/
+theorem loop_val_twisted (q : K) :
+    ∑ a, ∑ b, (-cupX q a b) * capE q a b = q + Ring.inverse q := by
+  simp only [neg_mul, Finset.sum_neg_distrib, loop_val, neg_neg]
+
+/-- **Sign twist of the Temperley–Lieb relations.** In any ring, if `u, v` satisfy
+`u² = δ u`, `u v u = u` and `v u v = v`, then `−u, −v` satisfy the same relations with loop
+`−δ`. So the generators `Uᵢ` at loop `δ = −(q + q⁻¹)` and the twisted generators `−Uᵢ` at loop
+`d = q + q⁻¹` present the same algebra, and `TLCat K δ` is the Kauffman-signed form of the
+vacuum loop `d`. -/
+theorem tl_sign_twist {A : Type*} [Ring A] {u v δ : A}
+    (hu : u * u = δ * u) (huv : u * v * u = u) (hvu : v * u * v = v) :
+    (-u) * (-u) = (-δ) * (-u) ∧ (-u) * (-v) * (-u) = -u ∧ (-v) * (-u) * (-v) = -v := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [neg_mul_neg, neg_mul_neg, hu]
+  · rw [neg_mul_neg, mul_neg, huv]
+  · rw [neg_mul_neg, mul_neg, hvu]
 
 /-- **Stacking `Uᵢ` under a cap at `i, i+1`, on weights**: the cup of `Uᵢ` and the cap close
 one loop, worth `∑ X[a,b] E[a,b] = −(q + q⁻¹)`, and every other arc is untouched. -/

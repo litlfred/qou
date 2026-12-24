@@ -12,7 +12,7 @@ export default chapter({
     section({
       title: "Multiplicative actions",
       label: "sec:fl-multiplicative",
-      blocks: ["fl-multiplicative-action", "fl-kappa-multiplicative", "fl-action-multiplicative", "fl-action-multiplicative-proof", "fl-embeddings", "fl-embeddings-respect", "fl-embeddings-respect-proof"],
+      blocks: ["fl-multiplicative-action", "fl-kappa-multiplicative", "fl-kappa-multiplicative-proof", "fl-action-multiplicative", "fl-action-multiplicative-proof", "fl-embeddings", "fl-embeddings-respect", "fl-embeddings-respect-proof"],
     }),
     section({
       title: "Tetraplectic leaves and Bruhat cells",

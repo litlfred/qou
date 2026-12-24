@@ -31,7 +31,7 @@ discharging four cited-proof beans under Epic `qou-pcit`:
      `q^{n(n-1)/2} ≤ ∏_{k=1}^n [k]_q^{geom} ≤ T_n(q)` for `q ≥ 0`, proves strict positivity of
      all Jacobi coefficients and Flajolet–Viennot Hankel determinant products
      `∏_{k=1}^{n-1} ([k]_q^{geom})^{n-k} > 0` for `q > 0`, and proves super-exponential growth
-     `(q^M)^n ≤ T_n(q)` (`n ≥ 2M + 1`) ruling out any finite moment-generating function for `q > 1`
+     `(q^M)^n ≤ T_n(q)` (`n ≥ 2M + 1`) for `q > 1` (the finite-MGF exclusion uses the quadratic bound and is argued on paper, not here)
      (`q_gaussian_obstruction_and_touchard_hankel_positivity`).
 
 2. **Bean `qou-hqpv` — `prop:wedderburn-trace-identity` (`provedIn wenzl1988`, §2–§3, Thm. 3.4):**
@@ -298,7 +298,7 @@ Thms. 1–2; Simon 1998):
    `q^{n(n-1)/2} ≤ ∏_{k=1}^n [k]_q^{geom} ≤ T_n(q)` holds unconditionally for all `n ∈ ℕ`;
 4. For `1 < q`, the 2-particle `q`-Fock inner product fails positivity (`qFockTwoParticleNorm q 1 (-1) < 0`),
    and `T_n(q)` dominates every geometric growth rate `(q^M)^n` once `2 M + 1 ≤ n`
-   (precluding any finite moment-generating function). -/
+   (the finite-MGF exclusion is argued on paper from the quadratic bound, not here). -/
 theorem q_gaussian_obstruction_and_touchard_hankel_positivity {R : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q : R) :
     (touchardEvenMoment q 0 = 1 ∧

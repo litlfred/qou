@@ -1,0 +1,32 @@
+"""zf2a: H-like ionization energies, Z=1..20, Dirac+reduced mass vs NIST. Scope (a)."""
+import csv, json, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
+from mpmath import mp, mpf, sqrt
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
+AINV = mpf("137.035999177"); EH = mpf("27.211386245981"); ME_U = mpf("5.485799090441e-4")
+A = [1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35,40,39,40]
+alpha = 1/AINV
+nist = {}
+with open("computations/data/nist-ground-levels/neutral-ground-levels.tsv") as f:
+    for r in csv.reader(f, delimiter="\t"):
+        r = [c.strip('"') for c in r]
+        if len(r) > 10 and r[4] == "H" and r[0].isdigit():
+            nist[int(r[0])] = mpf(r[10])
+rows = []
+for Z in range(1, 21):
+    mu = 1/(1 + ME_U/A[Z-1])
+    nr = mpf(Z)**2/2*mu*EH
+    dr = (1 - sqrt(1 - (Z*alpha)**2))/alpha**2*mu*EH
+    o = nist[Z]
+    rows.append(dict(Z=Z, A=A[Z-1], nist_eV=str(o), nr_eV=mp.nstr(nr, 12), dirac_eV=mp.nstr(dr, 12),
+                     nr_err_pct=float((nr-o)/o*100), dirac_err_pct=float((dr-o)/o*100)))
+p1 = all(abs(r["dirac_err_pct"]) < 0.05 for r in rows)
+p2a = all(abs(r["nr_err_pct"]) > 0.1 for r in rows if r["Z"] >= 10)
+ratio = rows[19]["nr_err_pct"]/rows[9]["nr_err_pct"]
+p2 = p2a and 3.6 <= ratio <= 4.4
+out = dict(rows=rows, P1=p1, P2_all_gt_0p1=p2a, P2_ratio_Z20_Z10=ratio, P2=p2,
+           max_abs_dirac_err_pct=max(abs(r["dirac_err_pct"]) for r in rows))
+json.dump(out, open("computations/probes/hlike_ie_ladder.out.json", "w"), indent=1)
+for r in rows: print(r["Z"], r["nist_eV"], r["nr_err_pct"], r["dirac_err_pct"])
+print({k: v for k, v in out.items() if k != "rows"})

@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness"
   ],
   "leanRef": "qou:QOU.Archimedean.PhotonIRZeroMode.photonZeroModeShiftP_eq",
+  "proofSketch": true,
   "text": "photon-ir-zero-mode-bring-proof.md",
   "provenance": "authored"
 }

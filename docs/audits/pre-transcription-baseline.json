@@ -1681,6 +1681,9 @@
   "QOU/EightfoldWay/TraceSplitting.lean": {
    "stage": 4
   },
+  "QOU/EightfoldWay/UqSl3ConcreteInstance.lean": {
+   "stage": 3
+  },
   "QOU/EightfoldWay/WeylInvarianceQDeformation.lean": {
    "stage": 4
   },
@@ -3235,7 +3238,19 @@
   "QOU/MassTheory/tau_leptonic_universality.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/Antipode.lean": {
+   "stage": 3
+  },
+  "QOU/MathlibExt/Comodule.lean": {
+   "stage": 3
+  },
   "QOU/MathlibExt/ConformalEOMRank.lean": {
+   "stage": 3
+  },
+  "QOU/MathlibExt/ConvolutionDual.lean": {
+   "stage": 3
+  },
+  "QOU/MathlibExt/EndComodule.lean": {
    "stage": 3
   },
   "QOU/MathlibExt/MolienDiagonal.lean": {
@@ -4379,6 +4394,18 @@
    "stage": 4
   },
   "QOU/Variational/PairingGaugeFluctuationMassless.lean": {
+   "stage": 3
+  },
+  "QOU/VariationalBicomplex/CoactionBicommutant.lean": {
+   "stage": 3
+  },
+  "QOU/VariationalBicomplex/EndComoduleAction.lean": {
+   "stage": 3
+  },
+  "QOU/VariationalBicomplex/PointDerivationLeibniz.lean": {
+   "stage": 3
+  },
+  "QOU/VariationalBicomplex/WeylAveraging.lean": {
    "stage": 3
   }
  }

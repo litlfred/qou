@@ -38,4 +38,4 @@ $$
   \mu_4 \;:=\; M(4) - 4M(3) + 6M(2),
 $$
 
-$\mu_4$ measures only the departure of $M(4)$ from the two-point binomial extrapolation, not an irreducible physical four-body potential. The external Tjon-line literature therefore motivates tracking departures from two-point extrapolation, without deriving the simplex baseline or licensing a four-body force interpretation of $\mu_4$.
+$\mu_4$ measures only the departure of $M(4)$ from the two-point binomial extrapolation, not an irreducible physical four-body potential. The external Tjon-line literature therefore motivates tracking departures from two-point extrapolation, without deriving the simplex baseline or supporting a four-body force interpretation of $\mu_4$.

@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "branco-emmanuel-costa-simoes2010",
+  "type": "article-journal",
+  "title": "Nearest-neighbour interaction from an Abelian symmetry and deviations from Hermiticity",
+  "author": [
+    {
+      "family": "Branco",
+      "given": "G. C."
+    },
+    {
+      "family": "Emmanuel-Costa",
+      "given": "D."
+    },
+    {
+      "family": "Simões",
+      "given": "C."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "page": "62-67",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2010.05.009",
+  "URL": "https://arxiv.org/abs/1001.5065",
+  "note": "Metadata verified 2026-12-18 by web fetch (arXiv 1001.5065 and CERN record 1236534; volume not verified, left out). Added as prior art for conj:common-scale-skew-cayley-ckm-texture (docs/audits/2026-12-18-sm-conditional-ckm.md); owner tap 2026-12-18 'Open both PRs'."
+}

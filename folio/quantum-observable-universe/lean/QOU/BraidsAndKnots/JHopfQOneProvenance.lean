@@ -26,7 +26,9 @@ are captured:
    the `(δ)^{n−1}` prefactor in Jones's normalization
    `V_{β̂}(t) = (−(√t+1/√t))^{n−1}(√t)^e · \barπ_t(β)`. At `q = 1`,
    `δ = −2` (`loopValue_one`). The `−2` lives entirely in this loop factor; the
-   trace part `\barπ_1(σ₁²) = 1` contributes nothing.
+   trace part `\barπ_1(σ₁²) = 1` contributes nothing. The sign is Jones–Kauffman's: the
+   vacuum loop of the aether is `d = q + q⁻¹ = −δ` (classically `d = 2`), the loop of the
+   sign-twisted cup (`TLRectFibre.loop_val_twisted`).
 
 2. `classicalJonesAtOne c = δ(1)^{c−1} = (−2)^{c−1}` is the classical
    value at `t = 1` for a `c`-component link (`classicalJonesAtOne_eq`).

@@ -163,39 +163,4 @@ canonical basis or a Khovanov–Rozansky spectral sequence.
 Tables 2 and 3 above are computed
 at the muon-anchored $q_0$, using the half-argument phase parameter $z = \sqrt{q}/(q+1)$, with $c_4 = c_3 b^4$ and
 $c_5 = -(b^2 + 1/2)$. This evaluation computes the
-boxed five-rung product directly, whereas an earlier three-rung calculation
-stopped at $N=3$, carried no $c_5$, and recorded
-$\varepsilon_{N=1} = 674.83$ ppm against the $+73.80$ ppm of the $N=1$ row,
-because its first rung is $\cos(\alpha_{N=1})$ rather than the boxed
-$\cos(\alpha - b\hbar_q^2/2)$.
-
-**As previously published, for the record.** The $\varepsilon_Q$ column read
-$+1677.5$, $+73.79$, $+1.24$ ppm, then $+6.02$, $-0.57$ ppb and, at $N=5$,
-$\sim 0$ ppb in table 2 and $+0.04$ ppb in table 3; the headline residual was
-quoted as $-0.0066$ ppm.
-
-*The sign.* The published headline was negative. It cannot be: $\mathfrak{Q}_\beta^A$
-sits 1677 ppm above CODATA \cite{codata2018} and every live rung factor is below 1, so the ladder
-descends to CODATA from above and a negative residual requires overshooting
-zero. Over both documented pins and all four documented $(c_4, c_5)$
-assignments the most negative fifth-rung residual is $+6.50$ ppb. This is a
-scope-limited negative about the boxed ladder under those assignments, not a
-proved invariant.
-
-*The input epoch.* The published $\varepsilon_Q$ column sits 7.133 ppb below the
-recomputed one. A change of inputs shifts $\mathfrak{Q}_\beta^A / \mathfrak{Q}_\beta^{\mathrm{CODATA}}$
-by one relative amount and moves every rung by it, so the $N=3$ row calibrates
-the whole column; applied to the recomputed column that single offset then
-reproduces the published $N=2$ row (to its three significant figures) and the
-published $N=4$ row (to $-0.572$ against $-0.57$) — the latter only with the
-*retired* $c_4 = b^2 + 1/2$, so the published $N=4$ number predated the $c_4$
-supersession that its own label column already carried. The cause of the 7.133
-ppb offset is not identified: it is not the stored $Q_{\mathrm{AME}}$
-(0.78233355931 against the present 0.7823334093099085, a 191.7 ppb gap in the
-wrong direction), and not the CODATA-2018 to 2022 $m_e$ move (1.35 ppb).
-
-*The headline's magnitude.* Under that same offset the published-epoch fifth-rung
-residual lies in $[-0.63, +0.63]$ ppb across all four assignments, so $-6.6$ ppb
-is unreachable at the published epoch as well as at the present one. The
-published magnitude has no reproducible provenance in this ladder, and the
-recomputed value replaces it rather than being reconciled with it.
+boxed five-rung product directly.

@@ -1,0 +1,417 @@
+{
+ "T1_character_H0K": {
+  "H0K_is": "V_4 x sign",
+  "chi_V4_transposition": 2,
+  "chi_V4_x_sign_transposition": -2,
+  "cubic_discriminant": "-200",
+  "fibre_points_per_root": 2,
+  "fixed_points_of_transposition": 6,
+  "method": "canonical embedding => V_4 x chi; chi fixed by Eichler trace of (12)",
+  "restriction_A4": "1 + 3",
+  "restriction_A5": "4-dim irreducible (sign trivial on A_5): no 3-dim summand",
+  "restriction_S4_point_stabiliser": "sign + (3 x sign) = sign + rotation rep of the octahedral group",
+  "resultant_x4x5_elim": "36*(4*a**3 + 3*a**2*y + 2*a*y**2 + y**3)**2",
+  "riemann_hurwitz_check": "2g-2 = 6 = 2(2h-2) + 6",
+  "three_cycle_acts_freely": true,
+  "trace_three_cycle_on_H0K": 1,
+  "trace_transposition_on_H0K": "-2"
+ },
+ "T2_T3_S4_3_standard": {
+  "TBM_present": true,
+  "ckm_patterns": [
+   {
+    "moduli_sq": [
+     [
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "pairs": [
+     "((3, 1), (3, 1))",
+     "((4,), (4,))"
+    ]
+   },
+   {
+    "moduli_sq": [
+     [
+      "1/9",
+      "4/9",
+      "4/9"
+     ],
+     [
+      "4/9",
+      "1/9",
+      "4/9"
+     ],
+     [
+      "4/9",
+      "4/9",
+      "1/9"
+     ]
+    ],
+    "pairs": [
+     "((3, 1), (3, 1))"
+    ]
+   },
+   {
+    "moduli_sq": [
+     [
+      "1/3",
+      "1/3",
+      "1/3"
+     ],
+     [
+      "1/3",
+      "1/3 - sqrt(3)/6",
+      "sqrt(3)/6 + 1/3"
+     ],
+     [
+      "1/3",
+      "sqrt(3)/6 + 1/3",
+      "1/3 - sqrt(3)/6"
+     ]
+    ],
+    "pairs": [
+     "((3, 1), (4,))",
+     "((4,), (3, 1))"
+    ]
+   },
+   {
+    "moduli_sq": [
+     [
+      "0",
+      "1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/4",
+      "1/4"
+     ],
+     [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    ],
+    "pairs": [
+     "((4,), (4,))"
+    ]
+   }
+  ],
+  "cyclic_element_types": [
+   "(3, 1)",
+   "(4,)"
+  ],
+  "n_distinct_ckm_patterns": 4,
+  "n_distinct_pmns_patterns": 4,
+  "n_klein_with_distinct_characters": 4,
+  "n_nondegenerate_cyclic_elements": 14,
+  "pmns_patterns": [
+   {
+    "G_e_types": [
+     "(3, 1)"
+    ],
+    "moduli_sq": [
+     [
+      "0",
+      "1/3",
+      "2/3"
+     ],
+     [
+      "1/2",
+      "1/3",
+      "1/6"
+     ],
+     [
+      "1/2",
+      "1/3",
+      "1/6"
+     ]
+    ]
+   },
+   {
+    "G_e_types": [
+     "(3, 1)"
+    ],
+    "moduli_sq": [
+     [
+      "1/3",
+      "1/3",
+      "1/3"
+     ],
+     [
+      "1/3",
+      "1/3",
+      "1/3"
+     ],
+     [
+      "1/3",
+      "1/3",
+      "1/3"
+     ]
+    ]
+   },
+   {
+    "G_e_types": [
+     "(4,)"
+    ],
+    "moduli_sq": [
+     [
+      "0",
+      "1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/4",
+      "1/4"
+     ],
+     [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    ]
+   },
+   {
+    "G_e_types": [
+     "(4,)"
+    ],
+    "moduli_sq": [
+     [
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "0"
+     ]
+    ]
+   }
+  ]
+ },
+ "T2_T3_S4_3prime_std_x_sign": {
+  "TBM_present": true,
+  "ckm_patterns": [
+   {
+    "moduli_sq": [
+     [
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "pairs": [
+     "((3, 1), (3, 1))",
+     "((4,), (4,))"
+    ]
+   },
+   {
+    "moduli_sq": [
+     [
+      "1/9",
+      "4/9",
+      "4/9"
+     ],
+     [
+      "4/9",
+      "1/9",
+      "4/9"
+     ],
+     [
+      "4/9",
+      "4/9",
+      "1/9"
+     ]
+    ],
+    "pairs": [
+     "((3, 1), (3, 1))"
+    ]
+   },
+   {
+    "moduli_sq": [
+     [
+      "1/3",
+      "1/3",
+      "1/3"
+     ],
+     [
+      "1/3",
+      "1/3 - sqrt(3)/6",
+      "sqrt(3)/6 + 1/3"
+     ],
+     [
+      "1/3",
+      "sqrt(3)/6 + 1/3",
+      "1/3 - sqrt(3)/6"
+     ]
+    ],
+    "pairs": [
+     "((3, 1), (4,))",
+     "((4,), (3, 1))"
+    ]
+   },
+   {
+    "moduli_sq": [
+     [
+      "0",
+      "1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/4",
+      "1/4"
+     ],
+     [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    ],
+    "pairs": [
+     "((4,), (4,))"
+    ]
+   }
+  ],
+  "cyclic_element_types": [
+   "(3, 1)",
+   "(4,)"
+  ],
+  "n_distinct_ckm_patterns": 4,
+  "n_distinct_pmns_patterns": 4,
+  "n_klein_with_distinct_characters": 4,
+  "n_nondegenerate_cyclic_elements": 14,
+  "pmns_patterns": [
+   {
+    "G_e_types": [
+     "(3, 1)"
+    ],
+    "moduli_sq": [
+     [
+      "0",
+      "1/3",
+      "2/3"
+     ],
+     [
+      "1/2",
+      "1/3",
+      "1/6"
+     ],
+     [
+      "1/2",
+      "1/3",
+      "1/6"
+     ]
+    ]
+   },
+   {
+    "G_e_types": [
+     "(3, 1)"
+    ],
+    "moduli_sq": [
+     [
+      "1/3",
+      "1/3",
+      "1/3"
+     ],
+     [
+      "1/3",
+      "1/3",
+      "1/3"
+     ],
+     [
+      "1/3",
+      "1/3",
+      "1/3"
+     ]
+    ]
+   },
+   {
+    "G_e_types": [
+     "(4,)"
+    ],
+    "moduli_sq": [
+     [
+      "0",
+      "1/2",
+      "1/2"
+     ],
+     [
+      "1/2",
+      "1/4",
+      "1/4"
+     ],
+     [
+      "1/2",
+      "1/4",
+      "1/4"
+     ]
+    ]
+   },
+   {
+    "G_e_types": [
+     "(4,)"
+    ],
+    "moduli_sq": [
+     [
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "0"
+     ],
+     [
+      "1/2",
+      "1/2",
+      "0"
+     ]
+    ]
+   }
+  ]
+ },
+ "T4_georgi_jarlskog": {
+  "d_over_e_series": "3 - 8*epsilon**2/3",
+  "det_equal_exact": true,
+  "mu_over_s_equals_3_solutions_eps_positive": "[]",
+  "mu_over_s_equals_d_over_e_exactly": true,
+  "mu_over_s_exact": "(sqrt(4*epsilon**2 + 9) + 3)/(sqrt(4*epsilon**2 + 1) + 1)",
+  "mu_over_s_series": "3 - 8*epsilon**2/3",
+  "trace_ratio_exact": "-3"
+ },
+ "measured_inputs": "none",
+ "preregistration": "docs/audits/2026-12-13-flavour-texture-derivation-preregistration.md",
+ "selected": "none"
+}

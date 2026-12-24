@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:lepton-mass-rule-loop-form",
-  title: "The lepton mass rule in the vacuum ring: $\\hbar^2$ is the loop's departure from −2",
+  title: "The lepton mass rule in the vacuum ring: $\\hbar^2$ is the loop's departure from 2",
   lean: { ref: "qou:QOU.MassTheory.MuonRelation.relation_iff_loop" },
   uses: [
     "cor:vacuum-ring",
@@ -13,6 +13,7 @@ export default proposition({
   tags: ["muon", "vacuum-ring", "cup-cap", "bloch-group", "pre-archimedean", "ring-first"],
   proofs: ["prf:lepton-mass-rule-loop-form"],
   authorNotes: [
+    { kind: "note", date: "2026-12-18", body: "Loop-value convention changed to d = q + q^{-1} (owner tap 2026-12-18 23:21Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMYYFwCFxy5F6XQAvLppCdJa, \"Yes, all four, one PR each\"): the quadratic is now t^2 - d t + 1 and the classical branch point is d = 2. Earlier notes use the old Kauffman sign d = -(q + q^{-1})." },
     {
       kind: "status",
       date: "2026-12-15",

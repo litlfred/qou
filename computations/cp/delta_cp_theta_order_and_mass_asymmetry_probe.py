@@ -24,7 +24,7 @@ Sources, all quoted rather than paraphrased:
       -- a SUM of degree-(+-1) terms.
 
   prop:antiparticle-crossing-reversal  item 2
-      content/.../predicted-spectra/antiparticle-crossing-reversal.md
+      content/.../knots-particles-confinement/antiparticle-crossing-reversal.md
       E_cross(H^sigma) = -E_cross(H) |_{q <-> q^-1}
       -- this FIXES the mirror; nothing is guessed.
 

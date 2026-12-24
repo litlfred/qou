@@ -76,17 +76,17 @@ theorem reducedWeight_add_neg (q : R) (ρ : ℤ) (hq : q ≠ 0)
   set x := q ^ (2 * ρ) with hxdef
   have hx0 : x ≠ 0 := zpow_ne_zero _ hq
   clear_value x
-  have hxinv : x⁻¹ ≠ 1 := fun h => hx (inv_eq_one.mp h)
-  have h2 : (1 : R) - x⁻¹ ≠ 0 := sub_ne_zero.mpr (Ne.symm hxinv)
   have hx1 : x - 1 ≠ 0 := sub_ne_zero.mpr hx
-  have A : (1 - x⁻¹)⁻¹ = x / (x - 1) := by
-    have hnum : 1 - x⁻¹ = (x - 1) / x := by field_simp
-    rw [hnum, inv_div]
-  have B : (1 - x)⁻¹ = -(1 / (x - 1)) := by
-    rw [show (1 : R) - x = -(x - 1) by ring, ← neg_inv, one_div]
+  have e0 : x * x⁻¹ = 1 := mul_inv_cancel₀ hx0
+  have hA : (1 - x⁻¹) * (x * (x - 1)⁻¹) = 1 := by
+    have e1 : (x - 1) * (x - 1)⁻¹ = 1 := mul_inv_cancel₀ hx1
+    linear_combination e1 - (x - 1)⁻¹ * e0
+  have A : (1 - x⁻¹)⁻¹ = x * (x - 1)⁻¹ := inv_eq_of_mul_eq_one_right hA
+  have B : (1 - x)⁻¹ = -(x - 1)⁻¹ := by
+    rw [show (1 : R) - x = -(x - 1) by ring, inv_neg]
+  have e1 : (x - 1) * (x - 1)⁻¹ = 1 := mul_inv_cancel₀ hx1
   rw [A, B]
-  field_simp
-  ring
+  linear_combination e1
 
 /-- **Integer content `c_λ = 1` — the two-tableau base case.** When the SYT set is
     a single swap-pair `{a, b}` with `ρ(b) = −ρ(a)` (one off-diagonal box pair, the

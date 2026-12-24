@@ -22,7 +22,9 @@ export default chapter({
       label: "sec:qou-definition",
       blocks: [
         "qou-definition-intro",
+        "quantum-observable-universes-chapter-thread",
         "quantum-observable-universe",
+        "observability-duality-degree-one-remark",
         "braiding-induced-ordering",
         "braiding-induced-ordering-proof",
         "crossing-application-chains",
@@ -65,6 +67,7 @@ export default chapter({
           label: "sec:aether-parameter",
           renamedFrom: ["sec:substrate-parameter"],
           blocks: [
+        "aether-parameter-intro",
             "q-integers-over-vacuum-ring",
             "aether-horizontal-vertical-operator",
             "aether-horizontal-vertical-operator-proof",
@@ -80,7 +83,6 @@ export default chapter({
             "spin-labels-proof",
             "spin-labels-su2",
             "su2-clebsch-gordan",
-            "sym2-adjoint-traceless-spin-two",
             "spin-half-representation",
           ],
         }),
@@ -168,6 +170,16 @@ export default chapter({
         "hilbert-series-vertex-weight",
         "fundamental-object-simple",
         "q-chiral-root-of-vacuum-loop",
+        "vacuum-loop-extension",
+        "vacuum-loop-extension-proof",
+        "tl-braiding-quadratic",
+        "tl-braiding-quadratic-proof",
+        "component-chirality-gluing",
+        "component-chirality-gluing-proof",
+        "causal-chirality-sheaf",
+        "causal-chirality-sheaf-proof",
+        "chirality-pullback",
+        "chirality-pullback-proof",
         "q-gaussian-obstruction-at-q0",
         "q-gaussian-obstruction-at-q0-proof",
         "substrate-line-bundle",
@@ -336,6 +348,7 @@ export default chapter({
       title: "Uniqueness of the Dirac operator",
       label: "sec:categorical-dirac-operator",
       blocks: [
+        "categorical-dirac-operator-intro",
         "categorical-dirac-operator-unique",
         "rieffel-metric-quotient-faithfulness",
       ],
@@ -345,6 +358,7 @@ export default chapter({
       title: "Uniqueness of the Lagrangian",
       label: "sec:categorical-lagrangian",
       blocks: [
+        "categorical-lagrangian-intro",
         "categorical-lagrangian-unique",
         "categorical-lagrangian-unique-proof",
       ],
@@ -465,7 +479,7 @@ export default chapter({
 
     // ── Non-vanishing of d_q^2 ────────────────────────────────────────
     section({
-      title: "Non-vanishing of $d_q^2$ and jet prolongation",
+      title: "Non-vanishing of $d_q^2$",
       label: "sec:dq-squared",
       blocks: [
         "dq-squared-intro",
@@ -538,7 +552,7 @@ export default chapter({
     // Detangler P2 split (2026-05-23): the 19-block
     // sec:q-special-functions was split into exp+log + dilog.
     section({
-      title: "$q$-Exponential and $q$-logarithm",
+      title: "Jackson $q$-Bessel contiguity",
       label: "sec:q-special-functions-exp-log",
       blocks: [
         "intro-q-special-functions",
@@ -563,7 +577,6 @@ export default chapter({
         "pre-archimedean-five-two-bloch-class",
         "five-two-triangulation-classes-agree",
         "pre-archimedean-pretzel-237-bloch-class",
-        "archimedean-realisation-volume-compatibility",
       ],
     }),
 
@@ -632,6 +645,7 @@ export default chapter({
       title: "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs",
       label: "sec:qou-zadachi",
       blocks: [
+        "qou-zadachi-intro",
         "frobenius-su2",
         "dagger-su2",
         "su2-volume-from-rigidity",
@@ -658,6 +672,7 @@ export default chapter({
       title: "Compléments sur le flot de Reeb: Complements on the Reeb Flow",
       label: "sec:qou-complements-axioms",
       blocks: [
+        "qou-complements-axioms-intro",
         "quantum-observable-universe-remark",
         "qou-axioms-physical-reading",
         "braiding-induced-ordering-interpretation",
@@ -680,6 +695,8 @@ export default chapter({
         "commutative-qou-remark",
         "heisenberg-commutator",
         "frobenius-hopf-substrate-remark",
+        "hecke-action-bring-cone",
+        "hecke-action-bring-cone-proof",
         "brings-coordinate-ring-remark",
         "substrate-parameter-planck-remark",
         "substrate-line-bundle-base-not-fibre",
@@ -690,6 +707,7 @@ export default chapter({
       title: "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator",
       label: "sec:qou-complements-calculus",
       blocks: [
+        "qou-complements-calculus-intro",
         "categorical-reeb-derivation-remark",
         "reeb-flow-bridge",
         "reeb-contact-universal-computer",
@@ -719,6 +737,7 @@ export default chapter({
       title: "Compléments sur les transformations: Complements on Integral Transforms",
       label: "sec:qou-complements-transforms",
       blocks: [
+        "qou-complements-transforms-intro",
         "brings-geometric-connection",
         "complex-substrate-interpretation",
         "categorical-instanton-remark",
@@ -751,6 +770,7 @@ export default chapter({
       title: "Compléments sur le dilogarithme: Complements on the q-Dilogarithm",
       label: "sec:qou-complements-dilogarithm",
       blocks: [
+        "qou-complements-dilogarithm-intro",
         "q-logarithm-properties",
         "q-dilogarithm-properties",
         "q-dilog-three-contexts",

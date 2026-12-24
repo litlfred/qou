@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-birthday-axioms-do-not-pin-the-birthday",
     "papers/quantum-observable-universe/blocks/thm-hyperreal-limit-transfer"
   ],
+  "leanVerified": true,
   "text": "birthday-axioms-do-not-pin-the-birthday-proof.md",
   "provenance": "authored"
 }

@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\\beta(3) = \\pi^3/32$ as a corollary",
   lean: {
-    ref: "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.beta_3_from_jonquiere",
+    ref: "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum",
     validation: "not_checked",
   },
   computation: {
@@ -16,6 +16,8 @@ export default proposition({
     status: "verified",
   },
   cites: ["bloch2000", "zagier1986"],
+  proofs: ["prf:cyclotomic-l-value-decomposition"],
+  tracking: ["qou-u7cl"],
   tags: [
     "dirichlet-l-value",
     "catalan-beta",
@@ -36,6 +38,11 @@ export default proposition({
     "quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "Proof: `prf:cyclotomic-l-value-decomposition`. Lean scope: `lean.ref` is `twisted_char_sum_eq_inv_mul_gaussSum`, the finite Gauss-sum step only; the analytic step (termwise summation against $m^{-n}$, parity split, orthogonality inversion) is not yet formalised, bean `qou-u7cl`. `beta_3_from_jonquiere` checks only the arithmetic of the $\\beta(3)$ corollary.",
+    },
     {
       kind: "note",
       date: "2026-08-07",

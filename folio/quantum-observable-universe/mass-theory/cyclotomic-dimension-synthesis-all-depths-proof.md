@@ -56,7 +56,11 @@ Beilinson's conjecture asserts the regulator image saturates the
 Borel rank.  Combined with the upper bound: dimensions are exactly
 as stated.
 
-**Depth-2 case is theorem-level (no Beilinson)**
+**Depth-2 case (corrected 2026-12-18)**
+
+The text below overstated the depth-2 case. Bloch–Suslin and Borel give the rank of the regulator lattice, a statement about vectors in $\mathbb{R}^{(K-1)/2}$; they do not give the $\mathbb{Q}$-linear independence of the individual values $\mathrm{Cl}_2(2\pi j/K)$, which is open. The proved part is the upper bound, :ref[prop:cyclotomic-dimension-upper-bound].
+
+**Former text**
 
 For $n = 2$: Bloch–Suslin
 proves the regulator image is precisely $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$

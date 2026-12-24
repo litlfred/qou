@@ -21,7 +21,7 @@ dominant (`isCornerCell_cornerOf`, `eraseCorner_cornerOf`).
 `finrank_hwSpace_le_numSYT`: for every dominant `μ`,
 `dim HW_μ ≤ #SYT(rowDiagram μ)`, by induction on the length, from
 * the branching bound `finrank_hwSpace_succ_le` (`QuantumGLHWBranching`),
-* dominance `le_of_mem_hwSpace` (non-dominant terms vanish),
+* dominance `le_of_mem_hwSpaceOf` (non-dominant terms vanish),
 * the weight-sum constraint `hwSpace_eq_bot_of_sum_ne`, and
 * the SYT branching rule `numStandardYoungTableaux_branching`.
 
@@ -37,7 +37,7 @@ Any field; `q` not a root of unity (used only through dominance).
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.IwahoriHecke.TensorEmbedGL Matrix QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion
+open QOU.IwahoriHecke.TensorEmbedGL QOU.SchurWeyl.QuantumGLRing QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion
 
 section Diagram
 
@@ -165,25 +165,25 @@ theorem sum_content {n : ℕ} (a : Fin n → Fin d) : ∑ y, content a y = n := 
 
 /-- A highest-weight space of the wrong total weight is zero. -/
 theorem hwSpace_eq_bot_of_sum_ne (q : K) (m : ℕ) (μ : Fin d → ℕ) (h : ∑ y, μ y ≠ m + 1) :
-    hwSpace q m μ = ⊥ := by
+    hwSpaceOf q q⁻¹ m μ = ⊥ := by
   rw [Submodule.eq_bot_iff]
   rintro v ⟨hv, -⟩
   funext a
   have := congrFun hv a
-  rw [weightProj_mulVec_apply, if_neg] at this
+  rw [weightEnd_apply, if_neg] at this
   · exact this.symm
   · intro hc; apply h; rw [← hc, sum_content]
 
 theorem isDom_of_ne_bot (q : K) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) (μ : Fin d → ℕ)
-    (h : hwSpace q m μ ≠ ⊥) : IsDom μ := by
+    (h : hwSpaceOf q q⁻¹ m μ ≠ ⊥) : IsDom μ := by
   obtain ⟨v, hv, hv0⟩ := (Submodule.ne_bot_iff _).mp h
-  exact fun i j hij => le_of_mem_hwSpace q hq hq2 hgen m μ hv hv0 hij
+  exact fun i j hij => le_of_mem_hwSpaceOf q hq hq2 hgen m μ hv hv0 hij
 
 /-- On one site a highest-weight space has dimension at most `1`. -/
 theorem finrank_hwSpace_zero_le_one (q : K) (μ : Fin d → ℕ) :
-    Module.finrank K (hwSpace q 0 μ) ≤ 1 := by
-  by_cases hb : hwSpace q 0 μ = ⊥
+    Module.finrank K (hwSpaceOf q q⁻¹ 0 μ) ≤ 1 := by
+  by_cases hb : hwSpaceOf q q⁻¹ 0 μ = ⊥
   · rw [hb, finrank_bot]; exact Nat.zero_le _
   obtain ⟨v, hv, hv0⟩ := (Submodule.ne_bot_iff _).mp hb
   obtain ⟨a, ha⟩ : ∃ a, v a ≠ 0 := by
@@ -191,12 +191,12 @@ theorem finrank_hwSpace_zero_le_one (q : K) (μ : Fin d → ℕ) :
   have hca : content a = μ := by
     by_contra hc
     have := congrFun hv.1 a
-    rw [weightProj_mulVec_apply, if_neg hc] at this
+    rw [weightEnd_apply, if_neg hc] at this
     exact ha this.symm
-  have hsupp : ∀ w ∈ hwSpace q 0 μ, ∀ b, b ≠ a → w b = 0 := by
+  have hsupp : ∀ w ∈ hwSpaceOf q q⁻¹ 0 μ, ∀ b, b ≠ a → w b = 0 := by
     intro w hw b hba
     have := congrFun hw.1 b
-    rw [weightProj_mulVec_apply, if_neg] at this
+    rw [weightEnd_apply, if_neg] at this
     · exact this.symm
     · intro hcb
       apply hba
@@ -209,7 +209,7 @@ theorem finrank_hwSpace_zero_le_one (q : K) (μ : Fin d → ℕ) :
       by_contra hne
       rw [if_neg (Ne.symm hne)] at h1
       exact absurd h1 (by norm_num)
-  let f : hwSpace q 0 μ →ₗ[K] K :=
+  let f : hwSpaceOf q q⁻¹ 0 μ →ₗ[K] K :=
     { toFun := fun w => w.1 a
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
@@ -229,8 +229,8 @@ theorem sum_finrank_hwSpace_sub_le_numSYT (q : K) (hq : q ≠ 0) (hq2 : q - q⁻
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) (μ : Fin d → ℕ) (hμ : IsDom μ)
     (hsum : ∑ y, μ y = m + 2)
     (ih : ∀ (ν : Fin d → ℕ) (hν : IsDom ν),
-      Module.finrank K (hwSpace q m ν) ≤ numStandardYoungTableaux (rowDiagram ν hν)) :
-    ∑ x : Fin d, Module.finrank K (hwSpace q m (μ - Pi.single x 1))
+      Module.finrank K (hwSpaceOf q q⁻¹ m ν) ≤ numStandardYoungTableaux (rowDiagram ν hν)) :
+    ∑ x : Fin d, Module.finrank K (hwSpaceOf q q⁻¹ m (μ - Pi.single x 1))
       ≤ numStandardYoungTableaux (rowDiagram μ hμ) := by
   classical
   set D := rowDiagram μ hμ
@@ -239,7 +239,7 @@ theorem sum_finrank_hwSpace_sub_le_numSYT (q : K) (hq : q ≠ 0) (hq2 : q - q⁻
   let good : Finset (Fin d) :=
     Finset.univ.filter fun x => 0 < μ x ∧ IsDom (μ - Pi.single x 1)
   -- each term of the branching bound
-  have hterm : ∀ x : Fin d, Module.finrank K (hwSpace q m (μ - Pi.single x 1))
+  have hterm : ∀ x : Fin d, Module.finrank K (hwSpaceOf q q⁻¹ m (μ - Pi.single x 1))
       ≤ if x ∈ good then F (cornerOf μ x) else 0 := by
     intro x
     by_cases hgx : x ∈ good
@@ -252,7 +252,7 @@ theorem sum_finrank_hwSpace_sub_le_numSYT (q : K) (hq : q ≠ 0) (hq2 : q - q⁻
       rw [this]
       exact ih _ hd
     · rw [if_neg hgx]
-      have hz : hwSpace q m (μ - Pi.single x 1) = ⊥ := by
+      have hz : hwSpaceOf q q⁻¹ m (μ - Pi.single x 1) = ⊥ := by
         by_contra hne
         have hd := isDom_of_ne_bot q hq hq2 hgen m _ hne
         have hx : 0 < μ x := by
@@ -297,7 +297,7 @@ theorem sum_finrank_hwSpace_sub_le_numSYT (q : K) (hq : q ≠ 0) (hq2 : q - q⁻
 theorem finrank_hwSpace_le_numSYT (q : K) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) :
     ∀ (m : ℕ) (μ : Fin d → ℕ) (hμ : IsDom μ),
-      Module.finrank K (hwSpace q m μ) ≤ numStandardYoungTableaux (rowDiagram μ hμ) := by
+      Module.finrank K (hwSpaceOf q q⁻¹ m μ) ≤ numStandardYoungTableaux (rowDiagram μ hμ) := by
   classical
   intro m
   induction m with
@@ -306,7 +306,7 @@ theorem finrank_hwSpace_le_numSYT (q : K) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0
       exact (finrank_hwSpace_zero_le_one q μ).trans (numStandardYoungTableaux_pos _)
   | succ m ih =>
       intro μ hμ
-      by_cases hb : hwSpace q (m + 1) μ = ⊥
+      by_cases hb : hwSpaceOf q q⁻¹ (m + 1) μ = ⊥
       · rw [hb, finrank_bot]; exact Nat.zero_le _
       have hsum : ∑ y, μ y = m + 2 := by
         by_contra hc; exact hb (hwSpace_eq_bot_of_sum_ne q (m + 1) μ hc)
@@ -387,7 +387,7 @@ one in `finrank_range_jimbo`. -/
 theorem sum_sq_finrank_hwSpace_le (q : L) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) :
     ∑ μ ∈ Finset.univ.image (fun a : Fin (m + 1) → Fin d => content a),
-        Module.finrank L (hwSpace q m μ) ^ 2
+        Module.finrank L (hwSpaceOf q q⁻¹ m μ) ^ 2
       ≤ ∑ lam : JimboGL.RowCapIdx d m,
           Fintype.card (StandardYoungTableau (partitionShape lam.1)) ^ 2 := by
   classical
@@ -401,7 +401,7 @@ theorem sum_sq_finrank_hwSpace_le (q : L) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0
     if h : IsDom μ.1 then
       Fintype.card (StandardYoungTableau (partitionShape (toRowCap m μ.1 h (hsumS _ μ.2)).1)) ^ 2
     else 0
-  have hterm : ∀ μ : S, Module.finrank L (hwSpace q m μ.1) ^ 2 ≤ g μ := by
+  have hterm : ∀ μ : S, Module.finrank L (hwSpaceOf q q⁻¹ m μ.1) ^ 2 ≤ g μ := by
     intro μ
     by_cases h : IsDom μ.1
     · simp only [g, dif_pos h]
@@ -409,7 +409,7 @@ theorem sum_sq_finrank_hwSpace_le (q : L) (hq : q ≠ 0) (hq2 : q - q⁻¹ ≠ 0
         ← QOU.Mathlib.numStandardYoungTableaux_eq_natCard]
       exact Nat.pow_le_pow_left (finrank_hwSpace_le_numSYT q hq hq2 hgen m μ.1 h) 2
     · simp only [g, dif_neg h]
-      have : hwSpace q m μ.1 = ⊥ := by
+      have : hwSpaceOf q q⁻¹ m μ.1 = ⊥ := by
         by_contra hne; exact h (isDom_of_ne_bot q hq hq2 hgen m _ hne)
       rw [this, finrank_bot]; simp
   rw [← Finset.sum_coe_sort S]
@@ -450,7 +450,7 @@ def occWeights (d m : ℕ) : Finset (Fin d → ℕ) :=
 /-- **`(★)`** for the G3.4 double-centraliser argument (#7864), in its agreed interface. -/
 theorem hstar_occWeights {d : ℕ} {L : Type*} [Field L] (q : L) (hq : q ≠ 0)
     (hq2 : q - q⁻¹ ≠ 0) (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) :
-    ∑ μ ∈ occWeights d m, Module.finrank L (hwSpace q m μ) ^ 2
+    ∑ μ ∈ occWeights d m, Module.finrank L (hwSpaceOf q q⁻¹ m μ) ^ 2
       ≤ ∑ lam : JimboGL.RowCapIdx d m,
           Fintype.card (StandardYoungTableau (partitionShape lam.1)) ^ 2 :=
   sum_sq_finrank_hwSpace_le q hq hq2 hgen m

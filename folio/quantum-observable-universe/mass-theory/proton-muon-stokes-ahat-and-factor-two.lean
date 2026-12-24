@@ -20,8 +20,11 @@ open QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 
 /-- Bundled theorem statement for `prop:proton-muon-stokes-ahat-and-factor-two`:
 1. Step-carrier factorization $q\,(1 - q^{-1})^2 = q + q^{-1} - 2$ over any `[CommRing R]` and
-   proton–muon tension relation $(m_{\mu,\mathrm{pred}} - m_{\mu,\mathrm{exp}})/m_{\mu,\mathrm{exp}} =
-   (12 - k_{\mathrm{req}})/(2\,m_{\mu,\mathrm{exp}}\,F_{\mathrm{Bor}}(q))$ over any `[Field F]`.
+   generic-offset proton–muon residual $2\,(m_{\mu,\mathrm{pred}} - m_{\mu,\mathrm{exp}})\,F_{\mathrm{Bor}}(q)
+   = k_{\mathrm{sub}} - k_{\mathrm{req}}$ and its relative form
+   $(m_{\mu,\mathrm{pred}} - m_{\mu,\mathrm{exp}})/m_{\mu,\mathrm{exp}} =
+   (k_{\mathrm{sub}} - k_{\mathrm{req}})/(2\,m_{\mu,\mathrm{exp}}\,F_{\mathrm{Bor}}(q))$ over any `[Field F]`,
+   for the proton functional `massProtonWithSub q v kSub` with an arbitrary offset `kSub`.
 2. All-orders formal series identity $(q(X)\,\hbar_q(X)^2)\,\widehat{A}(X)^2 = X^2$ in `PowerSeries ℚ`
    together with low-order Bernoulli coefficients $1, 0, -1/12, 0, 1/240, 0, -1/6048$.
 3. Exact finite-graph site-versus-bond factor-$2$ handshaking $\sum_{u,v} w(u,v) = 2\sum_{u<v} w(u,v)$
@@ -33,13 +36,14 @@ theorem proton_muon_stokes_ahat_and_factor_two_bridge
     {R : Type*} [CommRing R] (qU : Rˣ)
     {V : Type*} [Fintype V] [LinearOrder V] (w : V → V → R)
     (hloop : ∀ v : V, w v v = 0) (hsym : ∀ u v : V, w u v = w v u)
-    {F : Type*} [Field F] {q v mpRatio mmuExp kReq : F}
+    {F : Type*} [Field F] {q v kSub mpRatio mmuExp kReq : F}
     (hq : q ≠ 0) (h1 : 1 + q ≠ 0) (h2 : 1 + q + q ^ 2 ≠ 0)
-    (hp : massProton q v = mpRatio)
+    (hp : massProtonWithSub q v kSub = mpRatio)
     (hreq : 2 * mmuExp * fBor q - kReq = mpRatio)
     (h2f : (2 : F) ≠ 0) (hmu : mmuExp ≠ 0) (hf : fBor q ≠ 0) :
     ((qU : R) * (hbarQUnit qU) ^ 2 = symmChordUnit qU ∧
-      (massMuon q v - mmuExp) / mmuExp = (12 - kReq) / (2 * mmuExp * fBor q)) ∧
+      2 * (massMuon q v - mmuExp) * fBor q = kSub - kReq ∧
+      (massMuon q v - mmuExp) / mmuExp = (kSub - kReq) / (2 * mmuExp * fBor q)) ∧
     ((qSeries * hbarQSeries ^ 2) * ahatSqSeries = PowerSeries.X ^ 2 ∧
       PowerSeries.coeff 2 ahatSqSeries = -(1 / 12) ∧
       PowerSeries.coeff 4 ahatSqSeries = 1 / 240 ∧
@@ -52,8 +56,10 @@ theorem proton_muon_stokes_ahat_and_factor_two_bridge
 
 /-- **Full statement** of `prop:proton-muon-stokes-ahat-and-factor-two`, every clause of the
 four items in one conjunction:
-1. `h_q = (q + 1) ħ_q` and `q ħ_q² = q + q⁻¹ - 2` for a unit `q` of a commutative ring, and the
-   relative muon residual `(m_μ - r_μ)/r_μ = (12 - k_req)/(2 r_μ F_Bor(q))` over a field;
+1. `h_q = (q + 1) ħ_q` and `q ħ_q² = q + q⁻¹ - 2` for a unit `q` of a commutative ring, and, for
+   the proton functional `m_p = 2 m_μ F_Bor(q) - k_sub` with an arbitrary offset `k_sub`
+   (`massProtonWithSub`), the muon residual `2 (m_μ - r_μ) F_Bor(q) = k_sub - k_req` and its
+   relative form `(m_μ - r_μ)/r_μ = (k_sub - k_req)/(2 r_μ F_Bor(q))` over a field;
 2. `(q(X) ħ_q(X)²) Â(X)² = X²` in `ℚ[[X]]`, the coefficients `1, -1/12, 1/240, -1/6048` of
    `Â(X)²`, and the divided-power cleared-denominator identity through degree `8`;
 3. `Σ_{u,v} w(u,v) = 2 Σ_{u<v} w(u,v)`, its constant-load form `|V| d = 2 Σ_{u<v} w(u,v)`, and the
@@ -67,14 +73,15 @@ theorem proton_muon_stokes_ahat_and_factor_two
     {V : Type*} [Fintype V] [LinearOrder V] (w : V → V → R) (d : R)
     (hloop : ∀ v : V, w v v = 0) (hsym : ∀ u v : V, w u v = w v u)
     (hreg : ∀ u : V, (∑ v : V, w u v) = d)
-    {F : Type*} [Field F] {q v mpRatio mmuExp kReq : F}
+    {F : Type*} [Field F] {q v kSub mpRatio mmuExp kReq : F}
     (hq : q ≠ 0) (h1 : 1 + q ≠ 0) (h2 : 1 + q + q ^ 2 ≠ 0)
-    (hp : massProton q v = mpRatio)
+    (hp : massProtonWithSub q v kSub = mpRatio)
     (hreq : 2 * mmuExp * fBor q - kReq = mpRatio)
     (h2f : (2 : F) ≠ 0) (h3f : (3 : F) ≠ 0) (hmu : mmuExp ≠ 0) (hf : fBor q ≠ 0) :
     (heckeStepUnit qU = ((qU : R) + 1) * hbarQUnit qU ∧
       (qU : R) * (hbarQUnit qU) ^ 2 = symmChordUnit qU ∧
-      (massMuon q v - mmuExp) / mmuExp = (12 - kReq) / (2 * mmuExp * fBor q)) ∧
+      2 * (massMuon q v - mmuExp) * fBor q = kSub - kReq ∧
+      (massMuon q v - mmuExp) / mmuExp = (kSub - kReq) / (2 * mmuExp * fBor q)) ∧
     ((qSeries * hbarQSeries ^ 2) * ahatSqSeries = PowerSeries.X ^ 2 ∧
       PowerSeries.coeff 0 ahatSqSeries = 1 ∧
       PowerSeries.coeff 2 ahatSqSeries = -(1 / 12) ∧
@@ -96,7 +103,8 @@ theorem proton_muon_stokes_ahat_and_factor_two
       plancherelTrivIwahori (1 : F) = 1 / 6) := by
   obtain ⟨hc0, _, hc2, _, hc4, _, hc6⟩ := coeff_ahatSqSeries_low
   exact ⟨⟨heckeStepUnit_eq_q_add_one_mul_hbarQUnit qU, q_mul_hbarQUnit_sq_eq_symmChordUnit qU,
-      muon_rel_error_eq_twelve_sub_kReq_div hp hreq h2f hmu hf⟩,
+      two_mul_muon_residual_mul_fBor_eq_kSub_sub_kReq hp hreq,
+      muon_rel_error_eq_kSub_sub_kReq_div hp hreq h2f hmu hf⟩,
     ⟨q_mul_hbarQ_sq_mul_ahatSqSeries_eq_X_sq, hc0, hc2, hc4, hc6,
       ahat_divided_power_cleared_denom_order8 hγ⟩,
     ⟨siteIncidentSum_eq_two_mul_unorderedBondSum w hloop hsym,

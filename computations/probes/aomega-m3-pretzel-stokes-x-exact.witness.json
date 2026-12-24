@@ -17,7 +17,11 @@
    "passed": true
   },
   {
-   "label": "G4 region data in Z[X, 1/X]",
+   "label": "G4 region I, II, IV data in Z[X, 1/X]",
+   "passed": true
+  },
+  {
+   "label": "G5 GZ matrix (complex <-> real) antisymmetric, entries in {0, +-1, +-sigma}, |.| at x=1 = GZ",
    "passed": true
   }
  ],
@@ -173,7 +177,13 @@
     "p": "sigma",
     "at_x1": "2"
    }
-  ]
+  ],
+  "GZ_M_c_from_real": {
+   "-1.80": "X + 1/X",
+   "-0.445": "-X - 1/X",
+   "0.755": "-1",
+   "1.247": "X + 1/X"
+  }
  },
  "computation": "aomega-m3-pretzel-stokes-x-exact",
  "scriptFile": "aomega_m3_pretzel_stokes_x_exact_probe.py",

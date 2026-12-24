@@ -23,8 +23,7 @@ That picture carries two flaws:
    framing flux. Without a global cancellation mechanism, the
    accumulated flux at the :refterm[descent]{#descent} limit diverges.
 2. **Finite observable mass.** The categorical mass identity is finite:
-   $\mathfrak{m}(\varrho) \in \mathbb{R}$ for every observed
-   hadron. Finite observable mass remains incompatible with
+   $\mathfrak{m}(\varrho) \in \mathbb{R}$ for every observed colour-neutral state. Finite observable mass remains incompatible with
    unbounded framing flux.
 
 The only consistent reconciliation requires global topological

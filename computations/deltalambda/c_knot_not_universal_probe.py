@@ -132,7 +132,7 @@ def main() -> int:
     this = Path(__file__).resolve()
     witness = {
         "schema": "witness/v1",
-        "producer": str(this.relative_to(ROOT)),
+        "scriptFile": str(this.relative_to(ROOT)),
         "computation": "c-knot-not-universal",
         "description": (
             "Formalize-first prune of the C_knot attack: the deuteron binding deficit C_knot is NOT a "

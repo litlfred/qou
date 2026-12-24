@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T20:28:02.857273+00:00",
-  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T04:38:17.340205+00:00",
+  "commitSha": "2f7d6356623cb46bdcc499c5a348e95f9d16dea5",
   "assertions": [
     {
       "name": "linearity_gate",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 7,
+  "durationMs": 4,
   "computation": "mu3-frechet-perblock",
   "scriptFile": "mu3_frechet_perblock_probe.py",
-  "scriptHash": "ed125b0e9a3f",
-  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "scriptHash": "a7452ae93083",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,15 +24,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

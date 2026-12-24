@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-18T14:25:45.728980Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "main-equivalence.md:5 Erratum E1.3 says the thesis gives no proof (natural isos not written); no prf block, no lean.ref, cites[leitner2005] but no provedIn and leitner2005 itself does not prove it. Theorem kind with no proof -> needs owner rule 2026-12-11 (1): restate as conjecture + tracking bean (or owner keeps theorem with an explicit decision). Not a small fix; not edited."
+      },
+      {
+        "field_hash": {
+          "md": "6cd44734336c",
+          "ts": "3add31f33ffd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:30.047687Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "conj:main-equivalence: kind conjecture, tracking qou-ese5 + qou-y5ov (both exist on cat/cat-harness/beans; qou-ese5 updated 2026-12-18 for the restatement), cites leitner2005. md states the thesis numbering and why it is a conjecture (erratum E1.3). Dependents read conditionally or only cite: commutative-approximation-intro.md now 'This gives the two functors of our main result (Conjecture 1.0.1, Theorem 1.0.1 of the thesis); that their composites are naturally isomorphic ... is not written'; integration-proof E6.22, errata-list E1.3/E6.22 and references/leitner2005.json anchors point at conj:main-equivalence; intro-coordinates.ts uses updated; no remaining thm:main-equivalence reference except the drain-only baseline key. Abstract makes no equivalence claim. No Lean (conjecture)."
       }
     ]
   }

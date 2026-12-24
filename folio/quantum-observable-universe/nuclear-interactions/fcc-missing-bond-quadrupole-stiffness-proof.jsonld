@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-bohr-wheeler-quadrupole-shape-factors"
   ],
   "leanRef": "qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form",
+  "leanVerified": true,
   "text": "fcc-missing-bond-quadrupole-stiffness-proof.md",
   "provenance": "authored"
 }

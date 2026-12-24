@@ -57,7 +57,8 @@ braiding chirality (`prop:suq2-kirchhoff-gyrator-right-hand-rule`):
 
 4. **§4 Non-Abelian Temperley–Lieb Cycle-Rank Loop Amplification:**
    * Graph cycle rank `β₁(V, E, c) = E + c - V` evaluates to `0, 1, 3` on `K₂, K₃, K₄`
-     (`d, t, ⁴He`), and the Temperley–Lieb loop factor `(-[2]_q)^{β₁}` satisfies `[2]_q > 2` for
+     (`d, t, ⁴He`), and the Temperley–Lieb loop factor `(-[2]_q)^{β₁}` (Kauffman sign; the vacuum loop is
+     `d = [2]_q`, so the factor is `(-d)^{β₁}`) satisfies `[2]_q > 2` for
      all `q > 0, q ≠ 1` (`twoQ_gt_two_of_pos_ne_one`) and strict tetrahedral super-additivity
      `[2]_q³ > 1 + 3([2]_q - 1)` and `[2]_q³ > 8` (`skein_cycle_weight_super_additive`).
 

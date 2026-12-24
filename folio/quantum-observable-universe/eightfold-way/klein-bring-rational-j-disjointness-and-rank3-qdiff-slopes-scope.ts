@@ -14,6 +14,7 @@ export default remark({
     "klein1884ikosaeder",
     "tate1974",
     "ramis-sauloy-zhang2013",
+    "garoufalidis-le-2005",
   ],
   tags: [
     "eightfold-way",

@@ -14,7 +14,11 @@
   "kind": "proof",
   "title": "Proof of Two-sided aether bound on the dressed-quark splitting",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-flavor-mass-splitting-bound"
+    "papers/quantum-observable-universe/blocks/thm-flavor-mass-splitting-bound",
+    "papers/quantum-observable-universe/blocks/prop-flavor-dressed-mass-from-aether-split",
+    "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula",
+    "papers/quantum-observable-universe/blocks/ident-flavor-split-aether-mass",
+    "papers/quantum-observable-universe/blocks/prop-terminal-resolution"
   ],
   "text": "flavor-mass-splitting-bound-proof.md",
   "provenance": "authored"

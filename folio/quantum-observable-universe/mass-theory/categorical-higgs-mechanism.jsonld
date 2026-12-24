@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "Categorical Higgs mechanism: Goldstone-eating as topological linking",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical"
+    "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "tags": [
     "tier:S",

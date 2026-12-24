@@ -304,7 +304,7 @@ The QOU framework admits **exactly three** external calibration
 inputs, per
 [`prop:three-calibration-inputs`](../../../folio/quantum-observable-universe/braids-and-knots/three-calibration-inputs.md)
 and
-[`prop:three-calibration-discipline`](../../../folio/quantum-observable-universe/observations/three-calibration-discipline.md):
+[`prop:three-calibration-discipline`](../../../folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md):
 
 | ID | Quantity | DOF of $H^1 = 2W$ | Source |
 |----|----------|-------------------|--------|

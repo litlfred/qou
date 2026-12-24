@@ -14,7 +14,7 @@
   "kind": "prose",
   "title": "Overview",
   "uses": [
-    "papers/leitner2005-formal-groups/blocks/thm-main-equivalence"
+    "papers/leitner2005-formal-groups/blocks/conj-main-equivalence"
   ],
   "cites": [
     "references/leitner2005"

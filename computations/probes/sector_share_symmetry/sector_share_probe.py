@@ -96,4 +96,6 @@ add = {"frac_SSE_removed_r0_by_pauli_fixed": mp.nstr(gain(r0, PA) / sst0, 6),
 print(json.dumps(add, indent=1, default=_mpf_strict_json_default))
 w = json.load(open(os.path.join(here, "sector-share-symmetry.witness.json")))
 w["addendum_post_hoc"] = add
+from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+_WB_prov.stamp_staleness_metadata(w, script_path=__file__, engine=w.get("engine") or "python")
 json.dump(w, open(os.path.join(here, "sector-share-symmetry.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

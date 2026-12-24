@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 32588,
-  "literal": 1883
+  "type": 31843,
+  "literal": 1866
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -358,26 +358,8 @@
   "lean/BraidKnotOctonion/QuantumGLCartanProj.lean": {
    "type": 6
   },
-  "lean/BraidKnotOctonion/QuantumGLCommutant.lean": {
-   "type": 33
-  },
-  "lean/BraidKnotOctonion/QuantumGLDominance.lean": {
-   "type": 6
-  },
   "lean/BraidKnotOctonion/QuantumGLGenericField.lean": {
-   "type": 52
-  },
-  "lean/BraidKnotOctonion/QuantumGLHWBound.lean": {
-   "type": 1
-  },
-  "lean/BraidKnotOctonion/QuantumGLHWBranching.lean": {
-   "type": 1
-  },
-  "lean/BraidKnotOctonion/QuantumGLHWDensity.lean": {
-   "type": 1
-  },
-  "lean/BraidKnotOctonion/QuantumGLHWDim.lean": {
-   "type": 1
+   "type": 9
   },
   "lean/BraidKnotOctonion/QuantumGLHWRestrict.lean": {
    "type": 5
@@ -392,107 +374,19 @@
    "type": 1
   },
   "lean/BraidKnotOctonion/QuantumGLIsotypic.lean": {
-   "type": 30
+   "type": 3
   },
   "lean/BraidKnotOctonion/QuantumGLJantzen.lean": {
    "type": 26
   },
   "lean/BraidKnotOctonion/QuantumGLSl2Pair.lean": {
-   "type": 39
+   "type": 20
   },
   "lean/BraidKnotOctonion/QuantumGLWeights.lean": {
    "type": 21
   },
-  "lean/BraidKnotOctonion/QuantumSl2Belt.lean": {
-   "type": 9
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BeltBraid.lean": {
-   "type": 26
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BeltTensor.lean": {
-   "type": 63
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BraidAction.lean": {
-   "type": 61
-  },
-  "lean/BraidKnotOctonion/QuantumSl2CGGeneral.lean": {
-   "type": 12
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Clasp.lean": {
-   "type": 7
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ClaspDeltaF.lean": {
-   "type": 31
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ClaspFlip.lean": {
-   "type": 4
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ClaspModuleMap.lean": {
-   "type": 45
-  },
-  "lean/BraidKnotOctonion/QuantumSl2CrossingSymmetry.lean": {
-   "type": 29
-  },
-  "lean/BraidKnotOctonion/QuantumSl2CupCap.lean": {
-   "type": 4
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Decomposition.lean": {
-   "type": 8
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Flype.lean": {
-   "type": 6
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Fundamental.lean": {
-   "type": 57,
-   "literal": 17
-  },
-  "lean/BraidKnotOctonion/QuantumSl2HalfTurn.lean": {
-   "type": 9
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Hexagon.lean": {
-   "type": 50
-  },
-  "lean/BraidKnotOctonion/QuantumSl2HighestWeight.lean": {
-   "type": 16
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Irrep.lean": {
-   "type": 18
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Irreps.lean": {
-   "type": 7
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Loop.lean": {
-   "type": 2
-  },
-  "lean/BraidKnotOctonion/QuantumSl2LoopLemma.lean": {
-   "type": 6
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Markov.lean": {
-   "type": 12
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MarkovTrace.lean": {
-   "type": 33
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MirrorClasp.lean": {
-   "type": 39
-  },
-  "lean/BraidKnotOctonion/QuantumSl2MirrorConj.lean": {
-   "type": 17
-  },
-  "lean/BraidKnotOctonion/QuantumSl2PlanarMoves.lean": {
-   "type": 6
-  },
-  "lean/BraidKnotOctonion/QuantumSl2RMatrix.lean": {
-   "type": 25
-  },
   "lean/BraidKnotOctonion/QuantumSl2RMatrixRing.lean": {
    "type": 16
-  },
-  "lean/BraidKnotOctonion/QuantumSl2TwistClaspTrace.lean": {
-   "type": 3
-  },
-  "lean/BraidKnotOctonion/QuantumSl2ZhengFormula.lean": {
-   "type": 3
   },
   "lean/BraidKnotOctonion/QuantumTrace.lean": {
    "type": 12
@@ -1487,7 +1381,7 @@
    "literal": 1
   },
   "lean/QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
-   "type": 211,
+   "type": 209,
    "literal": 2
   },
   "lean/QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
@@ -2395,7 +2289,7 @@
    "type": 15
   },
   "lean/QOU/MassTheory/ColouredJonesResidue.lean": {
-   "type": 21
+   "type": 8
   },
   "lean/QOU/MassTheory/CouplerChartCancellation.lean": {
    "type": 12
@@ -3013,9 +2907,6 @@
   "lean/QOU/Nuclear/TensorCouplingCannotUnbindSinglet.lean": {
    "type": 20,
    "literal": 6
-  },
-  "lean/QOU/Nuclear/TermCompleteness.lean": {
-   "type": 5
   },
   "lean/QOU/Nuclear/TermCompletenessClebschGordan.lean": {
    "type": 207,

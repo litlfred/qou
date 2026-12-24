@@ -1,4 +1,4 @@
-*Let $K_\ell$ denote the generation-$m$ lepton carrier (:refterm[electron]{#electron-knot} $m=1$, muon $m=2$, tau $m=3$, indexed on the two-strand odd-winding torus-knot tower $T(2,2m+1)$ alongside the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$). The identified mass-tower branching factor is*
+*Let $K_\ell$ denote the generation-$m$ lepton carrier (:refterm[electron]{#electron-knot} $m=1$, muon $m=2$, tau $m=3$, indexed on the two-strand odd-winding torus-knot tower $T(2,2m+1)$ alongside the primary three-strand link ladder $T(2,2), T(2,4), T(2,6)$). The identified mass-tower branching factor is*
 
 $$
   \xi_m \;=\; \frac{[2m-1]_q \cdot [m]_q}{[2m]_q}.

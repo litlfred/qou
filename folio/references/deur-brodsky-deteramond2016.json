@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deur-brodsky-deteramond2016",
+  "type": "article-journal",
+  "title": "The QCD Running Coupling",
+  "author": [
+    {
+      "family": "Deur",
+      "given": "A."
+    },
+    {
+      "family": "Brodsky",
+      "given": "S. J."
+    },
+    {
+      "family": "de Teramond",
+      "given": "G. F."
+    }
+  ],
+  "container-title": "Progress in Particle and Nuclear Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "volume": "90",
+  "page": "1",
+  "DOI": "10.1016/j.ppnp.2016.04.003",
+  "URL": "https://doi.org/10.1016/j.ppnp.2016.04.003",
+  "note": "arXiv:1604.08082"
+}

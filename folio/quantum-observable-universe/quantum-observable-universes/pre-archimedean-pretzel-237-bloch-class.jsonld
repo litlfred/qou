@@ -12,7 +12,7 @@
   ],
   "label": "prop:pre-archimedean-pretzel-237-bloch-class",
   "kind": "proposition",
-  "title": "The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class up to $6$-torsion",
+  "title": "The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class minus a reflection element",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pre-archimedean-five-two-bloch-class",
     "papers/quantum-observable-universe/blocks/prop-pre-archimedean-figure-eight-bloch-class"
@@ -20,7 +20,8 @@
   "cites": [
     "references/suslin1991",
     "references/zagier-dilogarithm",
-    "references/garoufalidis-zagier-2024"
+    "references/garoufalidis-zagier-2024",
+    "references/dupont-sah1982"
   ],
   "tags": [
     "bloch-group",

@@ -7,6 +7,5 @@ export default remark({
   uses: [
     "prop:plancherel-weight-boundedness",
     "conj:plancherel-term-7-formulation",
-    "rem:mass-formula-validation",
   ],
 });

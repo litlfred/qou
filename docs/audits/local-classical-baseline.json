@@ -3,9 +3,9 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 601,
-  "open": 89,
-  "constant": 64
+  "tactic": 547,
+  "open": 88,
+  "constant": 61
  },
  "files": {
   "appendix-standard-model/sm-hypercharge-invariant.lean": {
@@ -14,10 +14,10 @@
   "brings-surface/brings-is-qou.lean": {
    "tactic": 1
   },
-  "information-theory/q-exponential-taylor.lean": {
+  "mechanics-of-the-aether/q-exponential-taylor.lean": {
    "open": 1
   },
-  "information-theory/q-heat-kernel-peter-weyl.lean": {
+  "mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean": {
    "open": 1
   },
   "knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.lean": {
@@ -56,9 +56,6 @@
   "lean/BraidKnotOctonion/HeckeMurphyYoung.lean": {
    "tactic": 5
   },
-  "lean/BraidKnotOctonion/HeckeProductInjective.lean": {
-   "tactic": 1
-  },
   "lean/BraidKnotOctonion/HeckeSchurOrthogonality.lean": {
    "tactic": 3
   },
@@ -68,9 +65,6 @@
   },
   "lean/BraidKnotOctonion/HeckeWedderburnAnyChar.lean": {
    "tactic": 5
-  },
-  "lean/BraidKnotOctonion/HeckeWedderburnGeneral.lean": {
-   "tactic": 4
   },
   "lean/BraidKnotOctonion/IdentityBWedderburn.lean": {
    "open": 1
@@ -154,9 +148,6 @@
   "lean/BraidKnotOctonion/QuantumGLCartanProj.lean": {
    "tactic": 1
   },
-  "lean/BraidKnotOctonion/QuantumGLCommutant.lean": {
-   "tactic": 3
-  },
   "lean/BraidKnotOctonion/QuantumGLDominance.lean": {
    "tactic": 1
   },
@@ -167,9 +158,6 @@
    "tactic": 4
   },
   "lean/BraidKnotOctonion/QuantumGLHWBranching.lean": {
-   "tactic": 1
-  },
-  "lean/BraidKnotOctonion/QuantumGLHWDensity.lean": {
    "tactic": 1
   },
   "lean/BraidKnotOctonion/QuantumGLHWDim.lean": {
@@ -196,12 +184,6 @@
   },
   "lean/BraidKnotOctonion/QuantumGLWeights.lean": {
    "tactic": 2
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BraidAction.lean": {
-   "tactic": 8
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Decomposition.lean": {
-   "tactic": 1
   },
   "lean/BraidKnotOctonion/QuantumTrace.lean": {
    "tactic": 4
@@ -295,7 +277,6 @@
    "open": 1
   },
   "lean/HeckeTemperleyLieb/DiagonalSeparation.lean": {
-   "tactic": 1,
    "constant": 1
   },
   "lean/HeckeTemperleyLieb/ExplicitCentralIdempotentHecke.lean": {
@@ -319,9 +300,6 @@
   "lean/HeckeTemperleyLieb/HeckeTraceReversal.lean": {
    "tactic": 1
   },
-  "lean/HeckeTemperleyLieb/HoefsmitRepGeneral.lean": {
-   "tactic": 1
-  },
   "lean/HeckeTemperleyLieb/IwahoriHecke/Hoefsmit.lean": {
    "open": 1
   },
@@ -330,9 +308,6 @@
    "open": 1
   },
   "lean/HeckeTemperleyLieb/JonesWordsIndependent.lean": {
-   "tactic": 2
-  },
-  "lean/HeckeTemperleyLieb/JucysMurphy.lean": {
    "tactic": 2
   },
   "lean/HeckeTemperleyLieb/LinkDiagramBraidMarkov.lean": {
@@ -345,7 +320,6 @@
    "constant": 2
   },
   "lean/HeckeTemperleyLieb/OVBaseSeminormalVector.lean": {
-   "tactic": 7,
    "open": 2
   },
   "lean/HeckeTemperleyLieb/OcneanuWeightAddCell.lean": {
@@ -355,7 +329,6 @@
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/PiBlockSeparation.lean": {
-   "tactic": 2,
    "constant": 1
   },
   "lean/HeckeTemperleyLieb/QHookDimensionDiagram.lean": {
@@ -363,12 +336,6 @@
   },
   "lean/HeckeTemperleyLieb/QIntegerCanonical.lean": {
    "open": 3
-  },
-  "lean/HeckeTemperleyLieb/QJucysMurphy.lean": {
-   "tactic": 2
-  },
-  "lean/HeckeTemperleyLieb/QJucysMurphyEigen.lean": {
-   "tactic": 3
   },
   "lean/HeckeTemperleyLieb/RTL/Injective.lean": {
    "tactic": 1
@@ -380,23 +347,11 @@
    "open": 1,
    "constant": 4
   },
-  "lean/HeckeTemperleyLieb/SeminormalBlockEquality.lean": {
-   "tactic": 2
-  },
-  "lean/HeckeTemperleyLieb/SeminormalBlockTrace.lean": {
-   "tactic": 3
-  },
   "lean/HeckeTemperleyLieb/SeminormalCharBranching.lean": {
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/SeminormalCharacterConnector.lean": {
    "open": 1
-  },
-  "lean/HeckeTemperleyLieb/SeminormalCornerTrace.lean": {
-   "tactic": 1
-  },
-  "lean/HeckeTemperleyLieb/SeminormalInequivalence.lean": {
-   "tactic": 12
   },
   "lean/HeckeTemperleyLieb/SeminormalRep.lean": {
    "constant": 1
@@ -773,9 +728,6 @@
   "lean/QOU/Transcendental/BraidKnotOctonion/TwistFillingNZ.lean": {
    "constant": 2
   },
-  "lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
-   "open": 1
-  },
   "lean/QOU/Transcendental/HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
    "constant": 2
   },
@@ -810,9 +762,6 @@
    "constant": 1
   },
   "lean/QOU/Transcendental/MathlibExt/CechChernGoodCoverLift.lean": {
-   "constant": 3
-  },
-  "lean/QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean": {
    "constant": 3
   },
   "lean/QOU/Transcendental/MathlibExt/ConstructiveRRAndHodgeRealisations.lean": {

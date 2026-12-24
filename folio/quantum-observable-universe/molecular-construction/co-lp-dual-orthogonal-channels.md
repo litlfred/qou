@@ -1,4 +1,4 @@
-This remark records the derivation behind [LP dual for $CO$: covalent active-set $2$ ($+$ dative $=$ triple)](#prop:co-lp-dual-binding): why the multiple bond decomposes into orthogonal channels, why a single-chain model fails, and how the active-set cardinality reproduces the bond order.
+Behind the [LP dual for $CO$: covalent active-set $2$ ($+$ dative $=$ triple)](#prop:co-lp-dual-binding) are three facts: the multiple bond decomposes into orthogonal channels, a single-chain model cannot hold them, and the active-set cardinality reproduces the bond order.
 
 **Orthogonal channels, not one chain**
 

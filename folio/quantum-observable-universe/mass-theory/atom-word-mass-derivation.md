@@ -14,4 +14,4 @@ $$
 
 The statement carries one condition the display above leaves implicit: that the certificate under discussion is one the pipeline actually emitted. A mass-derivation certificate is a tuple of numbers that records no provenance — a tuple with a negative $B_{\mathrm{pred}}$ is still a well-formed tuple. Stated for *every* certificate, the :refterm[mass identity]{#mass-identity} is false, so the identity is asserted only for pipeline-derived certificates, and that condition is taken as a hypothesis. The ten AME-validated \cite{ame2020} atoms below are proved to satisfy the identity directly, without the conditional hypotheses.
 
-One hypothesis in the formal statement is free rather than load-bearing: the Yekutieli condition is the mere existence of a braid element, which the mass identity does not mention.
+One hypothesis in the formal statement is not used: the Yekutieli condition is the mere existence of a braid element, which the mass identity does not mention.

@@ -17,6 +17,7 @@
     "geometric-langlands",
     "proof-sketch"
   ],
+  "proofSketch": true,
   "text": "q-oper-hecke-proof.md",
   "provenance": "authored"
 }

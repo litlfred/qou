@@ -1,22 +1,13 @@
-Using the spherical parametrisation of the
-[exceptional divisor](#def:exceptional-divisor), the
-$\mathrm{U}(1)$ action is $\psi \mapsto \psi + \alpha$, leaving $\phi$
-fixed.  Quotienting by $\psi$ identifies orbits with $\phi \in [0,\pi]$;
-the two fixed points $\phi = 0, \pi$ (the poles) collapse the $\psi$
-fibre to a point, while over $\phi \in (0, \pi)$ the fibre is
-isomorphic to $S^1$ with phase coordinate $\psi$.
-$\mathrm{U}(1)$-equivariant observables therefore descend to sections
-of the associated phase-$S^1$ bundle over $(0, \pi)$, which in the
-commutative limit is trivialisable to give a single global phase
-coordinate $\varphi \in S^1$.
+Identify the [exceptional divisor](#def:exceptional-divisor) $\mathcal{S}_p\cong\mathbb{P}^1(\mathbb{C})$ with the round sphere $S^2=\{(w,z)\in\mathbb{C}\times\mathbb{R}:|w|^2+z^2=1\}$, so that the polar rotation by $u\in\mathrm{U}(1)$ is $(w,z)\mapsto(uw,z)$. In the spherical parametrisation, $z=\cos\phi$ and $w=\sin\phi\,e^{i\psi}$, and the rotation is $\psi\mapsto\psi+\alpha$ for $u=e^{i\alpha}$.
 
-**Scope of the claim.**  The statement does *not* say the geometric
-fibre $\mathcal{S}_p$ itself collapses --- it remains
-$\mathbb{P}^1(\mathbb{C}) \cong S^2$.  What collapses is the
-observable algebra: the $\mathrm{U}(1)$-invariant observables reduce to
-functions on the orbit space $[0, \pi]$, and the equivariant observables
-of non-zero weight reduce, over the interior $(0, \pi)$, to sections of
-the free $\mathrm{U}(1)$-bundle whose fibre is the phase circle $S^1$
-(these vanish at the two polar fixed points).  The physical
-interpretation of this phase circle as the single $\mathrm{U}(1)$ phase
-tube is taken up in the chapter on nuclear interactions and binding. $\square$
+*Step 1: the height is a complete orbit invariant.* The rotation does not change $z$. Conversely, if $(w,z)$ and $(w',z)$ lie on $S^2$ then $|w|=|w'|=\sqrt{1-z^2}$; if $w\ne0$ put $u=w'/w$, which has $|u|=1$ and $uw=w'$, and if $w=0$ then $w'=0$ and $u=1$ works. So two points lie in one orbit if and only if they have the same height.
+
+*Step 2: the orbit space.* The height map $S^2\to\mathbb{R}$ has image $[-1,1]$: every $z$ with $|z|\le1$ is the height of $(\sqrt{1-z^2},z)$. By Step 1 it induces a bijection $S^2/\mathrm{U}(1)\to[-1,1]$, which is continuous because the height is. A continuous bijection from a compact space ($S^2/\mathrm{U}(1)$ is the image of the compact $S^2$) to a Hausdorff space is a homeomorphism. Composing with $z=\cos\phi$, a homeomorphism $[0,\pi]\to[-1,1]$, gives $\mathcal{S}_p/\mathrm{U}(1)\cong[0,\pi]$.
+
+*Step 3: fixed points and freeness.* The point $(w,z)$ is fixed by every $u$ if and only if $uw=w$ for all $u$, that is, $w=0$, that is, $z=\pm1$: the two poles $\phi=0,\pi$. Over the interior $|z|<1$ we have $w\ne0$, and $uw=w$ forces $u=1$, so the action there is free.
+
+*Step 4: the interior is a trivial circle bundle with one phase.* On $S^2\setminus\{\text{poles}\}$ the map $(w,z)\mapsto\bigl(w/|w|,\,z\bigr)$ is a homeomorphism onto $S^1\times(-1,1)$, with inverse $(e^{i\psi},z)\mapsto(\sqrt{1-z^2}\,e^{i\psi},z)$, and it intertwines the rotation with $u\cdot(e^{i\psi},z)=(ue^{i\psi},z)$. So over $(0,\pi)$ the orbit map is the product bundle with fibre the phase circle, and the single phase $\varphi=\psi=\arg w$ is a global coordinate on the fibre.
+
+*Step 5: the observables.* A continuous $\mathrm{U}(1)$-invariant function is constant on orbits, so by Step 2 it is a continuous function of $\phi\in[0,\pi]$. A continuous function of weight $k\ne0$, $f(uw,z)=u^kf(w,z)$, vanishes at a pole, since there $f=u^kf$ for every $u$. Over the interior, Step 4 gives $f(w,z)=e^{ik\psi}g(z)$ with $g(z)=f(\sqrt{1-z^2},z)$, a section of the trivial phase bundle. So the equivariant observable algebra reduces to functions on the orbit space $[0,\pi]$ together with, in each weight, sections of the free $\mathrm{U}(1)$-bundle over $(0,\pi)$ in the one phase $\varphi$.
+
+**Scope of the claim.** The geometric fibre $\mathcal{S}_p$ itself does not collapse; it remains $\mathbb{P}^1(\mathbb{C})\cong S^2$. What collapses is the observable algebra, as in Step 5. Steps 1 to 3 are the Lean theorem `QOU.U1Reduction.u1EquivariantReduction` (orbits are the level sets of the height, the image is $[-1,1]$, the fixed points are the poles, the action is free over the interior). The physical interpretation of the phase circle as the single $\mathrm{U}(1)$ phase tube is taken up in the chapter on nuclear interactions and binding. $\square$

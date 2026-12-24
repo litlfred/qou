@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared"
   ],
   "leanRef": "qou:QOU.Core.CategoricalDqSquared.categorical_dq_squared",
+  "leanVerified": true,
   "text": "categorical-dq-squared-proof.md",
   "provenance": "authored"
 }

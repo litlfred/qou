@@ -693,7 +693,6 @@ exactly the shape `pair_comm` consumes. `qJMInv` has the same recursion as
 theorem qJM_sum_comm_sigma (hqi : q * qi = 1) (i : Fin n) (hi1 : (i : ℕ) + 1 < n) :
     σ K q qi n i * (∑ k ∈ Finset.range (n + 1), qJM K q qi n k)
       = (∑ k ∈ Finset.range (n + 1), qJM K q qi n k) * σ K q qi n i := by
-  classical
   set s := σ K q qi n i with hs
   set P : Finset ℕ := {(i : ℕ), (i : ℕ) + 1} with hP
   have hsub : P ⊆ Finset.range (n + 1) := by
@@ -783,7 +782,6 @@ theorem sum_comm_of_rows (i : Fin n) (F : ℕ → Hecke K q qi n)
     (hhigh : ∀ k, (i : ℕ) + 2 ≤ k → k ≤ n → σ K q qi n i * F k = F k * σ K q qi n i) :
     σ K q qi n i * (∑ k ∈ Finset.range (n + 1), F k)
       = (∑ k ∈ Finset.range (n + 1), F k) * σ K q qi n i := by
-  classical
   set P : Finset ℕ := {(i : ℕ), (i : ℕ) + 1} with hP
   have hsub : P ⊆ Finset.range (n + 1) := by
     intro x hx

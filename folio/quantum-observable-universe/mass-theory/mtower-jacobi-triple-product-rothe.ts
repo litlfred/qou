@@ -7,7 +7,7 @@ export default theorem({
     ref: "qou:QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe.mtower_jacobi_triple_product_rothe",
     validation: "validated",
   },
-  uses: ["prop:mtower-q-base", "prop:mtower-radial-trace-log"],
+  uses: ["prop:mtower-radial-trace-log", "rem:mtower-q-base-product-form"],
   cites: ["andrews1976", "gasper-rahman-2004", "garoufalidis-wheeler-modular"],
   tags: ["mass-tower", "q-dilogarithm", "jacobi-triple-product", "rothe-identity"],
   authorNotes: [

@@ -137,6 +137,8 @@ def main():
                "exact": True, "measured_values_used": False, "results": res,
                "q0Anchor": "independent", "q0AnchorReason": "exact symbolic h-adic series in sympy; no q0 is read"}
     path = Path(__file__).with_name("hadic-lepton-trace-mzv.witness.json")
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(witness, script_path=__file__, engine=witness.get("engine") or "python")
     path.write_text(json.dumps(witness, indent=2) + "\n")
     print(json.dumps(res, indent=2))
 

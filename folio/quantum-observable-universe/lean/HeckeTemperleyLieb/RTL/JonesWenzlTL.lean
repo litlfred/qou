@@ -5,7 +5,8 @@ The corpus proves the TL relations for the cup–cap operators
 `HeckeTemperleyLieb.FramedTangleRT.temperleyLiebOp 𝕜 A m i` on `TensorSpace 𝕜 2 (m + 2)`, for all m:
 `temperleyLiebOp_sq`, `_adjacent_right`, `_adjacent_left` and `_commute`, with loop value
 `kauffmanLoop 𝕜 A = −(A² + A⁻²)`. F20 checked the gauge: with A² = q this is the library ρ's
-U = cupX·capE, with loop −(q + q⁻¹).
+U = cupX·capE, with loop −(q + q⁻¹). This is Kauffman's sign; the vacuum loop `d = q + q⁻¹` is
+its negative, the loop of the sign-twisted cup (`TLRectFibre.loop_val_twisted`, `TLRectFibre.tl_sign_twist`).
 
 Here (sorry-free, standard axioms):
 * `eTL A m k`: generator k ∈ {1, …, m + 2} is `temperleyLiebOp 𝕜 A (m + 1) ⟨k − 1, _⟩`; outside that
@@ -61,7 +62,8 @@ theorem jw_TL (hΔ : ∀ j ≤ m + 2, IsUnit (Δ (kauffmanLoop 𝕜 A) j)) :
       (∀ k, k + 1 ≤ m + 2 → JWSand (kauffmanLoop 𝕜 A) (eTL A m) k) :=
   jw (tlRel_TL A m) hΔ
 
-/-- Over ℝ with A² = q: the loop is −(q + q⁻¹). -/
+/-- Over ℝ with A² = q: the Kauffman loop is −(q + q⁻¹), the negative of the vacuum loop
+`d = q + q⁻¹` (`TLRectFibre.loop_val_twisted`). -/
 theorem kauffmanLoop_eq (A : ℝˣ) : kauffmanLoop ℝ A =
     -(((A : ℝ) ^ 2) + ((A : ℝ) ^ 2)⁻¹) := by
   simp [kauffmanLoop, aVal, aInv, inv_pow]

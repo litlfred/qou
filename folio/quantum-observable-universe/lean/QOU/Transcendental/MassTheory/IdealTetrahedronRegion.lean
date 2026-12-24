@@ -55,6 +55,7 @@
 -/
 
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
+import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure.IntegralIoiHemisphereStrictMono
 
 namespace QOU.Archimedean.HyperbolicVolume
 

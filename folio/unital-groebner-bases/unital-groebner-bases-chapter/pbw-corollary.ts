@@ -8,11 +8,16 @@ export default corollary({
   meta: {
     paperNumber: "9",
     paperLocation: "§2, p. 9",
-    formalStatus: "none",
+    formalStatus: "proved",
   },
-  uses: ["thm:ugb-main", "thm:buchberger"],
+  uses: ["thm:ugb-main"],
   proofs: ["prf:pbw"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "**Formal status: proved (finite basis).** `lean.ref` `Leitner2005.Thesis.cor_3_2_2_pbw` is an alias of `GroebnerShirshov.lie_normalFormBasis_sorted` (`Leitner2005/RingTheory/GroebnerShirshov/LiePBW.lean`, which forwards to `QOU.GrobnerShirshov.Splay.lie_pbw`); compiled 2026-12-18 with `lean` 4.24.0, `#print axioms`: propext, Classical.choice, Quot.sound. It proves, for a Lie algebra over a nontrivial commutative ring with a finite basis of at least two elements, that the sorted words are a $k$-basis of $k\\langle G\\rangle/(xy - yx - [x,y])$: Jacobi gives trivial compositions (`LieConstants.jacobiCondition`, `lie_isGrobnerShirshovBasis`) and the Composition-Diamond lemma gives the basis (`SplayData.normalFormBasis`). The narrative proof follows that route and does not use conj:buchberger-converse. Not formalised: the last step, that a bijection of bases gives $U\\mathfrak{g} \\cong S\\mathfrak{g}$ (elementary), the identification of the quotient with Mathlib's `UniversalEnvelopingAlgebra`, and infinite bases. The caveats of 2026-11-28 and 2026-12-04 below are superseded by this note.",
+    },
     {
       kind: "note",
       date: "2026-11-28",

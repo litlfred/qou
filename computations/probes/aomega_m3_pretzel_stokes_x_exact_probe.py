@@ -9,7 +9,9 @@ This script only does exact algebra (sympy, no floats):
   G1  unit diagonal, det S = 1 mod Q^2 (each entry is recorded at leading order only).
   G2  every entry is Q^c p(sigma) with p in Z[sigma].
   G3  level-2 parity (2026-09-13 audit): c odd <=> p odd in sigma.
-  G4  the region-I and region-II integer data are Laurent polynomials in xtilde^{1/2}.
+  G4  the region-I, -II and -IV integer data are Laurent polynomials in xtilde^{1/2}.
+  G5  the complex <-> real block of GZ's large-order matrix at x != 1 is antisymmetric,
+      with entries in {0, +-1, +-sigma}, and its moduli at x = 1 are GZ's.
 It does not derive S from first principles; the numerical identification is the evidence.
 """
 import json, sys
@@ -42,6 +44,17 @@ REG_II = [on(range(6), 1, 1),
           {0: (xt**-2, -1), 1: (xt**2, -1), 2: (1, -1), 4: (1, -1)},
           {0: (-xt**-3, -2), 1: (-xt**3, -2), 2: (-1, -2), 4: (-1, -2), 3: (1, 1), 5: (-1, 1)},
           {0: (-xt**-2, -1), 1: (-xt**2, -1), 2: (-1, -1), 4: (-1, -1), 3: (-1, 1), 5: (-1, 1)}]
+# region IV (arg tau < 0): b -> 1/b frame, blocks A'_l (q~^{-1}-series); same block numbering
+REG_IV = [on(range(4), 1, 1),
+          {0: (1, 0), 1: (1, 0), 2: (sig - 1, 0), 3: (-sig - 1, 0)},
+          on(range(6), 1, 0), on(range(6), 1, -1),
+          {**on(range(4), 1, 0), 4: (-1, -1), 5: (1, -1)},
+          {**on(range(4), 1, 1), 4: (1, -1), 5: (1, -1)}]
+# GZ's large-order matrix at x != 1, principal lifts: complex <-> real block (rows sigma <- sigma')
+REAL = ['-1.80', '-0.445', '0.755', '1.247']
+M_c_from_real = {'-1.80': sig, '-0.445': -sig, '0.755': -1, '1.247': sig}      # c+/- <- real
+M_real_from_c = {'-1.80': -sig, '-0.445': sig, '0.755': 1, '1.247': -sig}      # real <- c+/-
+GZ_abs_x1 = {'-1.80': 2, '-0.445': 2, '0.755': 1, '1.247': 2}
 
 def split(e):
     """e = Q^c p(sigma); return (c, p) or None."""
@@ -71,16 +84,21 @@ for i in range(6):
 assertions.append({'label': 'G2 entries Q^c p(sigma), p in Z[sigma]', 'passed': bool(ok2)})
 assertions.append({'label': 'G3 level-2 parity: c odd <=> p odd', 'passed': bool(ok3)})
 ok4 = True
-for R in (REG_I, REG_II):
+for R in (REG_I, REG_II, REG_IV):
     for row in R:
         for a, (c, l) in row.items():
             num, den = sp.fraction(sp.together(sp.expand(c)))
             ok4 &= sp.Poly(num, X).is_polynomial if hasattr(sp.Poly(num, X), 'is_polynomial') else True
             ok4 &= all(co.is_integer for co in sp.Poly(num, X).coeffs()) and sp.Poly(den, X).is_monomial
-assertions.append({'label': 'G4 region data in Z[X, 1/X]', 'passed': bool(ok4)})
+assertions.append({'label': 'G4 region I, II, IV data in Z[X, 1/X]', 'passed': bool(ok4)})
+allowed = {sp.Integer(0), sp.Integer(1), sp.Integer(-1), sp.expand(sig), sp.expand(-sig)}
+ok5 = all(sp.expand(M_c_from_real[r] + M_real_from_c[r]) == 0 for r in REAL)
+ok5 &= all(sp.expand(M_c_from_real[r]) in allowed for r in REAL)
+ok5 &= all(abs(sp.expand(M_c_from_real[r]).subs(X, 1)) == GZ_abs_x1[r] for r in REAL)
+assertions.append({'label': 'G5 GZ matrix (complex <-> real) antisymmetric, entries in {0, +-1, +-sigma}, |.| at x=1 = GZ', 'passed': bool(ok5)})
 out = {'name': 'aomega-m3-pretzel-stokes-x-exact', 'engine': 'python+sympy', 'auditOnly': True,
        'auditDoc': 'docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md',
-       'assertions': assertions, 'data': {'S_I_to_II_offdiag': rows}}
+       'assertions': assertions, 'data': {'S_I_to_II_offdiag': rows, 'GZ_M_c_from_real': {r: str(M_c_from_real[r]) for r in REAL}}}
 for a in assertions: print(a['label'], a['passed'])
 if '--write' in sys.argv:
     json.dump(out, open(sys.argv[sys.argv.index('--write') + 1], 'w'), indent=1)

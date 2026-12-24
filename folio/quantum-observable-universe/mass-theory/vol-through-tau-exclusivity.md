@@ -1,4 +1,4 @@
-This remark records the reading of [the factorisation of the volume through $\tau$](#prop:vol-through-tau) as the *only* archimedean route. It is not proved.
+[The factorisation of the volume through $\tau$](#prop:vol-through-tau) can be read as the *only* archimedean route. It is not proved.
 
 **Identification.**
 On the :refterm[algebraic quantum volume]{#algebraic-quantum-volume}, $\tau_{\mathrm{arch}}$ coincides with $\mathcal{R}_{\mathrm{top}} = \pi_\infty \circ \chi_{\mathrm{top}}$. The fibre functor $\tau$ is the exclusive bridge to the laboratory continuum. The realization functor defines its canonical computation rule.

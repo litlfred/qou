@@ -4,7 +4,7 @@ $$
   q^{*} \approx 1.10997859303152\ldots,
 $$
 
-the point where $c_3 = -\mathrm{Vol}(4_1)$ exactly — the pure bar-even aether point with vanishing decay projection ($\varepsilon = \mathrm{Im}(q) = 0$ in the reading of the interpreted conjecture's candidate (iii)). It lies $\approx 80.3\%$ of the way from the :refterm[proton]{#categorical-proton} anchor toward the muon anchor under the half-argument phase evaluation; see the parameter-sensitivity note below.
+the point where $c_3 = -\mathrm{Vol}(4_1)$ exactly — the pure bar-even aether point with vanishing decay projection ($\varepsilon = \mathrm{Im}(q) = 0$ in the reading of the interpreted conjecture's candidate (iii)). It lies $\approx 79.7\%$ of the way from the :refterm[proton]{#categorical-proton} anchor toward the muon anchor under the half-argument phase evaluation; see the parameter-sensitivity note below.
 
 $q^{*}$ is independent of both mass-sector pins — it uses neither $m_\mathfrak{p}$ nor $m_\mu$ — but it is **not** an independent *third determination of $q_0$*. Such a claim would be circular: $q^{*}$ is defined above as the root of $S(q) = c_3(q) + \mathrm{Vol}(4_1)$, so locating it presupposes $c_3^{\mathrm{even}} = -\mathrm{Vol}(4_1)$. It is a determination of $q_0$ *conditional on* that hypothesis, which is precisely the hypothesis an independent determination would have to avoid.
 
@@ -27,9 +27,9 @@ with only $z$ changed yields:
 The anchor interval is only $1.281 \times 10^{-8}$ wide, and substituting $z = q^3/(q^2+1)$ displaces
 $q^{*}$ by $2.55 \times 10^{-4}$.
 
-Two consequences follow. First, **the $80.3\%$ placement is specific to $z = 1/(\sqrt{q} + 1/\sqrt{q})$** and does not carry over to $z = q^3/(q^2+1)$, where re-deriving the $c_3$ ladder is separate work. Second, **the skeptical conclusion of this
+Two consequences follow. First, **the $79.7\%$ placement is specific to $z = 1/(\sqrt{q} + 1/\sqrt{q})$** and does not carry over to $z = q^3/(q^2+1)$, where re-deriving the $c_3$ ladder is separate work. Second, **the skeptical conclusion of this
 remark is unaffected, and is strengthened:** the
-$80.3\%$ is a reading of $\mathrm{Vol}(4_1)$'s own value rather than independent evidence, and
+$79.7\%$ is a reading of $\mathrm{Vol}(4_1)$'s own value rather than independent evidence, and
 at $z = q^3/(q^2+1)$ the root falls outside the anchor interval altogether. The exclusion argument is likewise untouched: its root-monotonicity and
 root-uniqueness statements concern an abstract $\Phi$ assumed strictly
 monotone on the anchor interval without reference to $z$ or $\alpha$, and the numerical

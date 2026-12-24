@@ -10,19 +10,19 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "48b1ae35f58a",
-          "ts": "c51bbbdb93fb"
+          "md": "723269fe8880",
+          "ts": "1b1877c89bba"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:agreement-review-pretzel-237",
+          "id": "agent:agreement-review-pretzel-237-exact",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-18T14:38:46.015Z",
-        "reviewed_sha": "a36d7b9fe68df71cd2bc30f29abb8a1bced52b87",
-        "evidence": "Statement matches QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement at a36d7b9f: nontrivial commutative ring ([CommRing F] [Nontrivial F] [DecidableEq F]; DecidableEq is a formal artefact); eps^3+eps^2-1=0 is the 5_2 unit (epsUnit, inverse eps+eps^2). pretzelClass w := 2*cls(-w) + cls(w^2), as in the md. Item 1, first sentence: bundle conjunct (forall w, w=(1+w)^2(1-w) -> w^3+w^2-1=0); second sentence: pretzel_saddle_cubic_neg (w = -((1+w)^2(1-w)) -> w^3+w^2-2w-1=0), proved in the same file outside the bundle. Item 2: pretzelClass eps in BlochGroup F (= ker deltaP into ExteriorAlgebra Z (Additive F^x), i.e. delta vanishes in Lambda^2_Z F^x, no 2-torsion quotient), via two_smul_cls_mem_blochGroup_of_pow with sign -1 (the narrative's 2*delta[-eps]=0) and cls_mem_blochGroup_of_pow with 1-eps^2=eps^3. Item 3: 6*(pretzelClass eps + 6*cls eps)=0 from eleven five-term relations r0..r10 (eleven, as the md says; r1 is the md's worked example at (-eps^-1,-eps)); second sentence is six_smul_pretzelClass_add_fiveTwo with fiveTwoClass y = shapeClass ![y,y,y] = 3[y] = 6[eps] (fiveTwoClass_eq_six_smul). The analytic exponentiation step and the archimedean remark are stated in the md as outside the proved statement. Narrative proof explains the mechanism (all shapes are +-powers of eps; why the coefficient 2 on [-eps]) rather than listing Lean facts. Reviewer ran lean on PretzelBlochClass.lean: exit 0, no sorry, axioms propext, Classical.choice, Quot.sound for both declarations.",
-        "notes": "Minor, non-blocking: the minus-sign sentence of item 1 is pretzel_saddle_cubic_neg, not a conjunct of the bundle; the .ts lean.ref names only the bundle."
+        "reviewed_at": "2026-12-18T20:46:18.000Z",
+        "reviewed_sha": "9c269b1dbb77756c128078c107b0ae50da685480",
+        "evidence": "Statement matches QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement (five conjuncts) at 9c269b1d: [CommRing F] [Nontrivial F] [DecidableEq F], eps^3+eps^2-1=0, pretzelClass w := 2*cls(-w)+cls(w^2). Item 1: conjuncts 1-2 (pretzel_saddle_cubic, pretzel_saddle_cubic_neg). Item 2: pretzelClass_mem_blochGroup (exact in Lambda^2_Z F^x). Item 3: six_smul_pretzelClass_add, eleven five-term relations r0..r10 with weights 13,8,5,-3,18,-3,-10,5,-5,52,-26; md example r1 at (-eps^-1,-eps) checked; second sentence six_smul_pretzelClass_add_fiveTwo via fiveTwoClass_eq_six_smul (3[y]=6[eps]). Item 4: pretzelClass_add_eq_neg_refl / conjunct 5 (after one_sub_eps: 1-eps=eps^5), using the SAME relations r0..r10 (diffed byte-identical to item 3's) with weights 3,2,1,-1,4,-1,-2,1,-1,11,-6, as the md now says; md's relation at (x,y)=(eps^2,eps^5) is r10 (x'=(eps+eps^2)^2=eps^-2, y'=(eps+eps^2)^5=eps^-5), reading [eps^2]+[eps^3]+[eps^2]=2[eps^5]; item-3 weights minus 6x item-4 weights = (-5,-4,-1,3,-6,3,2,-1,1,-14,10), a combination equal to -6([eps]+[eps^5]), as the md states. Second sentence: pretzelClass_add_fiveTwo_eq_neg_refl. Narrative explains the mechanism (all shapes are +-powers of eps; why coefficient 2 on [-eps]; how item 3 follows from item 4). Reviewer ran lean on PretzelBlochClass.lean (unchanged since 96f831fe3): exit 0, no sorry, axioms propext, Classical.choice, Quot.sound for all three printed declarations.",
+        "notes": "Earlier FAIL at 96f831fe3 (md said 'a second choice of eleven relations' though Lean reuses r0..r10) fixed in 9c269b1db. Minor: the minus-sign sentence of item 1 is a bundle conjunct proved by pretzel_saddle_cubic_neg."
       }
     ]
   }

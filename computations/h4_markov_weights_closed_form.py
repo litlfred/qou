@@ -143,15 +143,13 @@ WORDS = {
 # qou_substrate.constants rather than transcribed.
 XCHECK_SOURCE = "alpha-k-jones-markov-h4.witness.json"
 #
-# This is the convention-**C** Markov parameter, z = 1/(√q + 1/√q), and it is
-# deliberately still C: the cross-check REPRODUCES a C-era artifact, so it must
-# be evaluated at the z that artifact used.  It is an input being quoted, not a
-# convention this computation adopts -- exactly as with the anchor above.
-#
-# Do NOT reuse it outside the cross-check.  Until 2026-09-06 the canonical-pin
-# arm [3b] did, which put convention-C weights into the witness field a reader
-# takes as canonical; see CANONICAL_Z below and bean qou-fq0f.
-XCHECK_Z = "0.49932033403359827"
+# The Markov parameter the artifact records (substrate.markov_z): convention D,
+# z = q^3/(q^2+1), at the proton pin. The artifact was regenerated in D on
+# 2026-12-16; until then it was a convention-C record and this constant was
+# the C value 0.49932033403359827. The C-era record survives only in git
+# history. This is an input being quoted from the artifact, transcribed so a
+# re-pin or convention move of the artifact fails this check loudly.
+XCHECK_Z = "0.612688037146465251595829863945899248026308391545064759724287"
 
 #: Production convention **D**, z = q³/(q²+1), for any evaluation of these
 #: weights that is not reproducing a historical artifact.
@@ -192,12 +190,17 @@ def CANONICAL_Z(q_expr):
 # two orders above the observed floor and four below the smallest real defect.
 XCHECK_MAX_REL = 1e-12
 XCHECK_WEIGHTS = {
-    "(4,)": "0.22752693019306408",
-    "(3,1)": "0.18786885614150228",
-    "(2,2)": "0.06947330464150198",
-    "(2,1,1)": "0.02358747319685989",
-    "(1,1,1,1)": "-0.0008425274911545449",
+    "(4,)": "0.319262584545939951022328486461194073063239930519957987443065",
+    "(3,1)": "0.186141641957990852165230216779278202597111267229851375208992",
+    "(2,2)": "0.0611562447900437462409904316004856595727131338952439434649801",
+    "(2,1,1)": "5.09148670787317910545733013609231101698574625567392002263492e-87",
+    "(1,1,1,1)": "-1.18734681897363598981601924374448567928484573298882726220924e-87",
 }
+# Under D the (2,1,1) and (1,1,1,1) weights are algebraic zeros (Wenzl row cap,
+# asserted in [3b]); the artifact records them as ~1e-87 round-off, so a
+# relative difference is meaningless there. Compare those two absolutely.
+XCHECK_ABS_ZERO = {"(2,1,1)", "(1,1,1,1)"}
+XCHECK_MAX_ABS = 1e-50
 DIMS = {"(4,)": 1, "(3,1)": 3, "(2,2)": 2, "(2,1,1)": 3, "(1,1,1,1)": 1}
 
 
@@ -353,9 +356,12 @@ def main():
     xres = {}
     worst = 0.0
     for name, published in XCHECK_WEIGHTS.items():
-        mine = NUM(cf0[name], 25)
-        diff = abs(NUM(mine - sympify(published), 25))
-        rel = float(diff / abs(NUM(sympify(published), 25)))
+        mine = NUM(cf0[name], 60)
+        diff = abs(NUM(mine - sympify(published), 60))
+        if name in XCHECK_ABS_ZERO:
+            rel = 0.0 if float(diff) <= XCHECK_MAX_ABS else float("inf")
+        else:
+            rel = float(diff / abs(NUM(sympify(published), 60)))
         worst = max(worst, rel)
         xres[name] = {"closed_form": str(mine), "published_float": published,
                       "relative_difference": f"{rel:.3e}"}

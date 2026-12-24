@@ -203,7 +203,7 @@ def main() -> int:
     print(f"odd(d2) | Delta at {odd_divides}; odd(d2) > |Delta| for all {last_small + 1} <= n <= {N}")
     path = Path(__file__).with_name("cyclotomic-boundary-q1-expansion.witness.json")
     path.write_text(json.dumps({
-        "producer": Path(__file__).name,
+        "scriptFile": Path(__file__).name,
         "block": "conj:cyclotomic-boundary-at-keystone",
         "q0Anchor": "independent",
         "q0AnchorReason": "exact rational expansion of D(n) at q = 1; no substrate q0 is read",

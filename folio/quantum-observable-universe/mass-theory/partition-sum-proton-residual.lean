@@ -44,17 +44,17 @@ noncomputable def invDimPartitionSum (_n : ℕ) : ℚ := 0
     identity) and −11.99955·m_e at the muon pin (issue #8118).  Kept only so
     that existing references still elaborate; no theorem here uses it.
 
-    NOTE: this open-gap value does NOT equal `protonCodata −
-    protonTowerResidualMeV`; the Frobenius-residual claim below is stated
-    against the manuscript-witnessed residual `protonTowerResidualMeV`
-    (1.2779 MeV) directly, not against `protonCodata − protonTowerMass`. -/
+    NOTE: this open-gap value does NOT equal the CODATA proton mass minus
+    the witnessed residual 1.2779 MeV (prose). The Frobenius statement below
+    is purely algebraic and uses neither. -/
 def protonTowerMass : ℝ := 938.7228
 
-/-- The manuscript-witnessed proton tower residual `Δm_p`, in MeV
-    (`conj:partition-sum-proton-residual`, value `1.2779 MeV`).  This is the
-    residual the Frobenius co-Casimir trace `m_e·(2 + 1/[2]_q)` is claimed to
-    reproduce (to 0.14 %). -/
-def protonTowerResidualMeV : ℝ := 1.2779
+/- The decimal `protonTowerResidualMeV := 1.2779` (the measured comparison
+   value) is retired from Lean (owner card 2026-12-11, "Algebraic part in Lean,
+   rest prose"; copy in fsh-guts `retired-lean/q0-measured-comparisons-2026-12-11/`).
+   The comparison now lives in the block prose: at the substrate value the
+   Frobenius trace gives `m_e·(2 + 1/[2]_q) ≈ 1.2761 MeV` against the witnessed
+   residual 1.2779 MeV, a 0.14 % gap. -/
 
 /-- The CODATA proton mass, in MeV.  CODATA 2022: 938.27208943 MeV. -/
 def protonCodata : ℝ := 938.27208943  -- :leanval[m_p_MeV]{precision=11}
@@ -66,64 +66,54 @@ def protonCodata : ℝ := 938.27208943  -- :leanval[m_p_MeV]{precision=11}
     theorem on the concrete value. -/
 def electronMass : ℝ := 0.51099895  -- :leanval[m_e_MeV]{precision=8}
 
-/-- The substrate parameter q_0 ≈ 1.10998 (witness-pinned). -/
-def qSubstrate : ℝ := 1.10998
+/- The decimal `qSubstrate := 1.10998` is retired (owner card 2026-12-11,
+   same bin). Everything below takes the substrate parameter `q` as an
+   argument; the single home of the substrate value is `QSubstrate.q_0`. -/
 
-/-- The q-integer [2]_q = q + q⁻¹, evaluated at q = q_0.
-    1.10998 + 1/1.10998 ≈ 2.01092. -/
-noncomputable def qInt2 : ℝ := qSubstrate + 1 / qSubstrate
+/-- The q-integer `[2]_q = q + q⁻¹`. -/
+noncomputable def qInt2 (q : ℝ) : ℝ := q + 1 / q
 
-/-- **Bridge to the canonical balanced bracket at the substrate anchor.**
-
-Unlike the generic shorthand sites, this one is pinned at a *numeral*, so the
-`q − q⁻¹ ≠ 0` side condition of `qIntBal_two` is not carried as a hypothesis —
-it is discharged by `norm_num` at `q₀ = 1.10998` (where `q₀² ≈ 1.232 ≠ 1`).  The
-equation is therefore unconditional, which is what one wants of a site whose
-whole purpose is a numeric evaluation. -/
-theorem qInt2_eq_canonical : qInt2 = QOU.QInteger.qIntBal qSubstrate 2 := by
-  have hne : qSubstrate - qSubstrate⁻¹ ≠ 0 := by
-    rw [qSubstrate]; norm_num
+/-- **Bridge to the canonical balanced bracket.** For any `q` with
+`q − q⁻¹ ≠ 0`, the shorthand `qInt2 q` is the canonical balanced bracket
+`[2]_q`. -/
+theorem qInt2_eq_canonical (q : ℝ) (hne : q - q⁻¹ ≠ 0) :
+    qInt2 q = QOU.QInteger.qIntBal q 2 := by
   rw [QOU.QInteger.qIntBal_two _ hne, qInt2, one_div]
 
-/-- The Markov trace of the Frobenius co-Casimir of H_n(q):
-      tr_M(C_Frob) = Σ_{λ ⊢ n} 1/dim_q(λ).
-    For n = 3 this equals 2 + 1/[2]_q. -/
-noncomputable def frobeniusCoCasimirTraceN3 : ℝ :=
-  2 + 1 / qInt2
+/-- The Markov trace of the Frobenius co-Casimir of H_3(q):
+      tr_M(C_Frob) = Σ_{λ ⊢ 3} 1/dim_q(λ) = 2 + 1/[2]_q. -/
+noncomputable def frobeniusCoCasimirTraceN3 (q : ℝ) : ℝ :=
+  2 + 1 / qInt2 q
 
-/-- **Proton tower residual = m_e · tr_M(C_Frob).**
+/-- **Proton tower residual, algebraic part: `m · tr_M(C_Frob)` in closed form.**
 
-    The manuscript-witnessed proton tower residual `Δm_p = 1.2779 MeV`
-    equals the Markov trace of the Frobenius co-Casimir of `H_3(q)`:
+    For every `q > 0` and every mass scale `m`,
 
-      Δm_p = m_e · (2 + 1/[2]_q).
+      m · (2 + 1/[2]_q) = m · (2 + q/(q² + 1)),
 
-    At q = 1: reduces to m_e · 5/2 (the classical limit).
-    At q_0 = 1.11: the Frobenius trace evaluates to 1.2761 MeV, matching the
-    witnessed residual 1.2779 MeV to 0.14 %.
+    and at the classical point `q = 1` this is `(5/2)·m`.
 
-    **Derived sorry-free.**  With all constants concrete numerals, the bound
-    `|Δm_p − m_e·(2 + 1/[2]_q)| ≤ m_e·(4/1000)` is a decidable numerical
-    inequality discharged by `norm_num` — the previous `sorry` masked a
-    *false* statement (it subtracted the open-gap `protonTowerMass = 938.7228`,
-    giving residual ≈ −0.45 MeV, not +1.2779 MeV; corrected here to use the
-    witnessed residual directly).
+    This is the part of `conj:partition-sum-proton-residual` that Lean can
+    state without measured values (owner card 2026-12-11, "Algebraic part in
+    Lean, rest prose"). The comparison with the measured proton is prose only:
+    with `m = m_e` at the substrate value the trace gives ≈ 1.2761 MeV against
+    the witnessed residual 1.2779 MeV (0.14 %). That match is the conjecture;
+    it is not asserted here.
 
     Ref: [leitner2026] §Frobenius derivation in
     `conj:partition-sum-proton-residual`;
     `computations/frobenius_partition_sum.py`. -/
-theorem proton_tower_residual_frobenius :
-    ∃ (ε : ℝ), abs ε ≤ electronMass * (4 / 1000) ∧
-      protonTowerResidualMeV =
-        electronMass * frobeniusCoCasimirTraceN3 + ε := by
-  -- The witnessed |ε| ≈ 0.00179 MeV fits within m_e · 4/1000 ≈ 0.00204 MeV.
-  refine ⟨protonTowerResidualMeV - electronMass * frobeniusCoCasimirTraceN3,
-    ?_, by ring⟩
-  -- ε = Δm_p − m_e·(2 + 1/[2]_q); show |ε| ≤ m_e·4/1000.
-  unfold protonTowerResidualMeV electronMass frobeniusCoCasimirTraceN3
-    qInt2 qSubstrate
-  rw [abs_le]
-  constructor <;> norm_num
+theorem proton_tower_residual_frobenius (q m : ℝ) (hq : 0 < q) :
+    m * frobeniusCoCasimirTraceN3 q = m * (2 + q / (q ^ 2 + 1)) ∧
+      m * frobeniusCoCasimirTraceN3 1 = m * (5 / 2) := by
+  refine ⟨?_, ?_⟩
+  · have hq0 : q ≠ 0 := ne_of_gt hq
+    have hs : q ^ 2 + 1 ≠ 0 := by positivity
+    unfold frobeniusCoCasimirTraceN3 qInt2
+    congr 2
+    field_simp
+  · unfold frobeniusCoCasimirTraceN3 qInt2
+    norm_num
 
 /-- The CODATA neutron mass, in MeV.  CODATA 2022: 939.56542194 MeV. -/
 def neutronCodata : ℝ := 939.56542194
@@ -137,7 +127,7 @@ def neutronTowerMass : ℝ := 411.227
 /-! ### Witness-bound axioms.
 
 The opaque constants above are pinned to numerical intervals derived
-from the high-precision witness files at $q_0 = 1.10998$:
+from the high-precision witness files at the substrate value:
 
   * `electronMass_witness`   — CODATA 2022 electron rest energy
                                (0.51099895 MeV ± 1 keV interval)

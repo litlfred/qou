@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations"
   ],
   "leanRef": "qou:QOU.EightfoldWay.specht21_odd_winding_positivity_and_local_patch_monotonicity",
+  "leanVerified": true,
   "text": "chiral-quark-b3-slots-and-jarlskog-cp-proof.md",
   "provenance": "authored"
 }

@@ -38,7 +38,7 @@
     "q-difference",
     "newton-polygon"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.split_tate_and_colour_curve_disjoint_from_negative_rational_j",
+  "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement",
   "text": "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md",
   "provenance": "authored"
 }

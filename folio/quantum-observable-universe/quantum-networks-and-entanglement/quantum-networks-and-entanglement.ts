@@ -20,6 +20,7 @@ export default chapter({
       label: "sec:electrical-networks-kron",
       blocks: [
         "quantum-networks-intro",
+        "quantum-networks-and-entanglement-chapter-thread",
         "electrical-networks-kron-intro",
         "electrical-network",
         "vacuum-network-principles",
@@ -114,10 +115,9 @@ export default chapter({
       title: "Notes et remarques: Kron reductions and Huygens $q$-geodesics",
       label: "sec:quantum-networks-complements",
       blocks: [
+        "quantum-networks-complements-intro",
         "facet-stellar-area-split-reading",
         "electrical-network-bridge",
-        "tetrahedral-electrical-stokes-binding-benchmark",
-        "tetrahedron-loop-routing-numerical-comparison",
         "huygens-q-geodesic-caustic-and-belt-folding-remark",
         "pachner-2-3-regge-cocycle-and-aw3-remark",
       ],

@@ -22,6 +22,7 @@ export default chapter({
       label: "sec:jet-prolongation",
       blocks: [
         "jet-prolongation-intro",
+        "lifting-and-descent-chapter-thread",
         "jet-prolongation",
         "jet-prolongation-categorical-jet",
         "jet-prolongation-categorical-jet-proof",
@@ -237,6 +238,7 @@ export default chapter({
       title: "Задачи: descent and lifting for $\\mathrm{SU}(2)$",
       label: "sec:lifting-zadachi",
       blocks: [
+        "lifting-zadachi-intro",
         "jet-prolongation-su2",
         "recursive-brane-tower-su2",
         "brane-tower-levels",
@@ -257,6 +259,7 @@ export default chapter({
       title: "Notes et remarques: the brane tower and the direct limit algebra",
       label: "sec:lifting-complements",
       blocks: [
+        "lifting-complements-intro",
         "prolongation-categorical",
         "arc-space-brane-tower",
         "reeb-primes-as-orbits",

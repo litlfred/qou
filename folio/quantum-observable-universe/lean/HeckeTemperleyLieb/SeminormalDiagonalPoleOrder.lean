@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -41,19 +41,22 @@ variable {K : Type*} [Field K]
 theorem diag_pos_axial {q : K} (hq : q ≠ 0) (m : ℕ) (hd : 1 - q ^ (2 * (m + 1)) ≠ 0) :
     (q - q⁻¹) / (1 - q ^ (2 * (m + 1))) =
       q⁻¹ * ((q ^ 2 - 1) / (1 - q ^ (2 * (m + 1)))) := by
-  field_simp
+  simp only [div_eq_mul_inv]
+  linear_combination (-(q * (1 - q ^ (2 * (m + 1)))⁻¹)) * (mul_inv_cancel₀ hq)
 
 /-- Negative axial distance `ρ = -(m + 1)`: the diagonal entry has a factor
 `q^{2m+1}`. -/
 theorem diag_neg_axial {q : K} (hq : q ≠ 0) (m : ℕ) (hd : q ^ (2 * (m + 1)) - 1 ≠ 0) :
     (q - q⁻¹) / (1 - (q ^ (2 * (m + 1)))⁻¹) =
       q ^ (2 * m + 1) * ((q ^ 2 - 1) / (q ^ (2 * (m + 1)) - 1)) := by
-  have hq2 : q ^ (2 * (m + 1)) ≠ 0 := pow_ne_zero _ hq
-  have h1 : 1 - (q ^ (2 * (m + 1)))⁻¹ = (q ^ (2 * (m + 1)) - 1) / q ^ (2 * (m + 1)) := by
-    field_simp
-  rw [h1, div_div_eq_mul_div]
-  field_simp
-  ring
+  set x := q ^ (2 * (m + 1)) with hx
+  have hx0 : x ≠ 0 := pow_ne_zero _ hq
+  have e0 : x * x⁻¹ = 1 := mul_inv_cancel₀ hx0
+  have e1 : (x - 1) * (x - 1)⁻¹ = 1 := mul_inv_cancel₀ hd
+  have hA : (1 - x⁻¹) * (x * (x - 1)⁻¹) = 1 := by
+    linear_combination e1 - (x - 1)⁻¹ * e0
+  rw [div_eq_mul_inv, inv_eq_of_mul_eq_one_right hA, div_eq_mul_inv, hx]
+  linear_combination (-((q ^ (2 * (m + 1)) - 1)⁻¹ * q ^ (2 * m + 1))) * (mul_inv_cancel₀ hq)
 
 /-- The unit factors' numerator and denominators are nonzero at `q = 0`. -/
 theorem unit_factors_at_zero (m : ℕ) :

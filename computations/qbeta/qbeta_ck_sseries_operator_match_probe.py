@@ -35,10 +35,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 import json  # noqa: E402
 import sympy as sp  # noqa: E402
 import mpmath as mp  # noqa: E402
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()  # repo COMPUTE_DPS (was a hard 60, leaving no guard over the 60-digit output)
 HERE = Path(__file__).resolve().parent
 
 

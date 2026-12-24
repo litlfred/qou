@@ -1,4 +1,5 @@
 import QOU.Core.CategoricalFoundations
+import MathlibExt.VacuumAlgebra
 import QOU.Core.FreeFinRigid
 import Mathlib.CategoryTheory.Action.Monoidal
 import Mathlib.CategoryTheory.Action.Limits
@@ -626,6 +627,80 @@ lemma frobenius_symmetric_A (f : A (R := R) ⟶ A) :
   exact fh_inj (trace_sym_lin f.hom.hom)
 
 
+/-! ### The coform and the vacuum algebra (condition 3(b)) -/
+
+/-- the coform `η = e₁ ⊗ e₀ − e₀ ⊗ e₁`, adjoint to the determinant -/
+noncomputable def coformL : R →ₗ[R] F2 R ⊗[R] F2 R :=
+  LinearMap.toSpanSingleton R _ (e 1 ⊗ₜ[R] e 0 - e 0 ⊗ₜ[R] e 1)
+
+@[simp] lemma coformL_apply (r : R) : coformL r = r • (e 1 ⊗ₜ[R] e 0 - e 0 ⊗ₜ[R] e 1) := rfl
+
+@[simp] lemma detL_tmul' (x y : F2 R) : detL (x ⊗ₜ[R] y) = x 0 * y 1 - x 1 * y 0 := rfl
+
+set_option synthInstance.maxHeartbeats 200000 in
+lemma coform_snake_left_lin :
+    (TensorProduct.rid R (F2 R)).toLinearMap ∘ₗ (detL (R := R)).lTensor (F2 R) ∘ₗ
+      (TensorProduct.assoc R (F2 R) (F2 R) (F2 R)).toLinearMap ∘ₗ coformL.rTensor (F2 R) ∘ₗ
+      (TensorProduct.lid R (F2 R)).symm.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext; intro x
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, coformL_apply, TensorProduct.smul_tmul',
+    TensorProduct.sub_tmul, map_sub, map_smul, TensorProduct.assoc_tmul, LinearMap.lTensor_tmul,
+    TensorProduct.rid_tmul, detL_tmul', LinearMap.id_apply, one_smul]
+  ext i; fin_cases i <;> simp [e]
+
+set_option synthInstance.maxHeartbeats 200000 in
+lemma coform_snake_right_lin :
+    (TensorProduct.lid R (F2 R)).toLinearMap ∘ₗ (detL (R := R)).rTensor (F2 R) ∘ₗ
+      (TensorProduct.assoc R (F2 R) (F2 R) (F2 R)).symm.toLinearMap ∘ₗ coformL.lTensor (F2 R) ∘ₗ
+      (TensorProduct.rid R (F2 R)).symm.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext; intro x
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    TensorProduct.rid_symm_apply, LinearMap.lTensor_tmul, coformL_apply, TensorProduct.tmul_smul,
+    TensorProduct.tmul_sub, map_sub, map_smul, TensorProduct.assoc_symm_tmul,
+    LinearMap.rTensor_tmul, TensorProduct.lid_tmul, detL_tmul', LinearMap.id_apply, one_smul]
+  ext i; fin_cases i <;> simp [e]
+
+/-- the coform as a morphism `𝟙 ⟶ V ⊗ V` (the action on `V` is trivial) -/
+noncomputable def coformA : 𝟙_ (Cat R) ⟶ Vf ⊗ Vf :=
+  homMk (fh (X := (𝟙_ (Cat R)).V) (Y := (Vf ⊗ Vf).V) coformL) (by
+    change _ = _ ≫ (Vf.ρ g0 ⊗ₘ Vf.ρ g0)
+    rw [one_ρ_g0, Vf_ρ_g0, fh_tensorHom, fh_comp, Category.id_comp]
+    exact fh_inj (by rw [TensorProduct.map_id]; rfl))
+
+lemma coformA_snake_left :
+    (λ_ (Vf (R := R))).inv ≫ coformA ▷ Vf ≫ (α_ _ _ _).hom ≫
+      Vf ◁ (detA ≫ (Iso.refl (𝟙_ (Cat R))).hom) ≫ (ρ_ (Vf (R := R))).hom = 𝟙 Vf := by
+  simp only [Iso.refl_hom, Category.comp_id]
+  apply Action.Hom.ext
+  simp only [Action.comp_hom, Action.id_hom, Action.whiskerLeft_hom, Action.whiskerRight_hom,
+    Action.associator_hom_hom, Action.leftUnitor_inv_hom, Action.rightUnitor_hom_hom, homMk_hom,
+    coformA, detA]
+  simp only [assoc_hom_eq, leftUnitor_inv_eq, rightUnitor_hom_eq, fh_comp, fh_whiskerLeft,
+    fh_whiskerRight]
+  exact fh_inj (coform_snake_left_lin (R := R))
+
+lemma coformA_snake_right :
+    (ρ_ (Vf (R := R))).inv ≫ Vf ◁ coformA ≫ (α_ _ _ _).inv ≫
+      (detA ≫ (Iso.refl (𝟙_ (Cat R))).hom) ▷ Vf ≫ (λ_ (Vf (R := R))).hom = 𝟙 Vf := by
+  simp only [Iso.refl_hom, Category.comp_id]
+  apply Action.Hom.ext
+  simp only [Action.comp_hom, Action.id_hom, Action.whiskerLeft_hom, Action.whiskerRight_hom,
+    Action.associator_inv_hom, Action.leftUnitor_hom_hom, Action.rightUnitor_inv_hom, homMk_hom,
+    coformA, detA]
+  simp only [assoc_inv_eq, leftUnitor_hom_eq, rightUnitor_inv_eq, fh_comp, fh_whiskerLeft,
+    fh_whiskerRight]
+  exact fh_inj (coform_snake_right_lin (R := R))
+
+/-- the transcribed coform is the determinant coform of `R²` -/
+lemma transcribedCoform_eq :
+    MathlibExt.VacuumAlgebra.transcribedCoform
+        (Action.forget (FreeFinModuleCat R) G ⋙ (isFreeFin R).ι) (coformA (R := R)) =
+      MathlibExt.VacuumAlgebra.detCoform R := by
+  change coformL (R := R) (1 : R) = _
+  rw [coformL_apply, one_smul]
+  rfl
+
 /-- `End(𝟙) ≅ R` in `Rep_R(ℤ/2)`. -/
 def unitEndEquivZ2 : R ≃+* CategoryTheory.End (𝟙_ (Cat R)) where
   toFun r := r • 𝟙 (𝟙_ (Cat R))
@@ -649,7 +724,7 @@ def unitEndEquivZ2 : R ≃+* CategoryTheory.End (𝟙_ (Cat R)) where
 /-- **The `ℤ/2` quantum observable universe.**  `C = Rep_R(ℤ/2)` on free finite
 `R`-modules, `A = Fun(ℤ/2, R)` with the Haar sum as Frobenius form,
 `Ad(A) = ` the sign line, `V = 𝟙 ⊕ 𝟙`, `Λ²V = 𝟙` via the determinant. -/
-noncomputable def z2QOU [Nontrivial R] (h2 : IsUnit (2 : R)) :
+noncomputable def z2QOU [Nontrivial R] [IsNoetherianRing R] (h2 : IsUnit (2 : R)) :
     QOU.QuantumObservableUniverse.{w + 1, w, w} R where
   C := Cat R
   frobHopf := frobHopfA
@@ -676,9 +751,18 @@ noncomputable def z2QOU [Nontrivial R] (h2 : IsUnit (2 : R)) :
     show 𝟙 Vf = (1 : R) • 𝟙 Vf
     rw [one_smul]
   exteriorSquare_antisym := detA_antisym
+  coform := coformA
+  coform_snake_left := coformA_snake_left
+  coform_snake_right := coformA_snake_right
+  vacuumNoetherian := by
+    change MathlibExt.VacuumAlgebra.IsNoetherianAlg (MathlibExt.VacuumAlgebra.Vac R
+      (MathlibExt.VacuumAlgebra.transcribedCoform
+        (Action.forget (FreeFinModuleCat R) G ⋙ (isFreeFin R).ι) (coformA (R := R))))
+    rw [transcribedCoform_eq]
+    exact MathlibExt.VacuumAlgebra.isNoetherianAlg_det R
 
 /-- Companion `SemisimpleBlockData` witness for `z2QOU` (`qou-ig2d`). -/
-noncomputable def z2SemisimpleBlockData [Nontrivial R] (h2 : IsUnit (2 : R)) :
+noncomputable def z2SemisimpleBlockData [Nontrivial R] [IsNoetherianRing R] (h2 : IsUnit (2 : R)) :
     QOU.SemisimpleBlockData (z2QOU (R := R) h2).toQuantumUniverse :=
   letI := (z2QOU (R := R) h2).catInst
   letI := (z2QOU (R := R) h2).preInst
@@ -692,7 +776,7 @@ noncomputable def z2SemisimpleBlockData [Nontrivial R] (h2 : IsUnit (2 : R)) :
     dimQ := fun _ => 1
     dimQ_isUnit := fun _ => isUnit_one }
 
-theorem nonempty_qou_z2 [Nontrivial R] (h2 : IsUnit (2 : R)) :
+theorem nonempty_qou_z2 [Nontrivial R] [IsNoetherianRing R] (h2 : IsUnit (2 : R)) :
     Nonempty (QOU.QuantumObservableUniverse.{w + 1, w, w} R) := ⟨z2QOU h2⟩
 
 end QOU.Z2Witness

@@ -23,7 +23,9 @@
     "papers/quantum-observable-universe/blocks/prf-transcription-fibre-rank-two"
   ],
   "cites": [
-    "references/bichon2003"
+    "references/bichon2003",
+    "references/zhang1998",
+    "references/stephenson-zhang1997"
   ],
   "tags": [
     "fibre-functor",

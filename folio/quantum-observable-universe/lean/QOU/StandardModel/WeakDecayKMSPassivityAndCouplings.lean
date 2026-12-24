@@ -324,7 +324,10 @@ theorem proton_groundState_exact_stability {R : Type*} [CommRing R] [LinearOrder
 /-- **`§3b-cond` Weak Axial & Unitary Cayley Cabibbo Hypothesis Class (`0` global instances):**
 Encodes the `(2,1)` reflection-block axial depletion hypothesis (`3 gANum = 5 ([2]_q^2 - 1)`,
 `gADen = [2]_q^2`) and cleared-denominator Cayley collision-channel assignment
-(`([2]_q^2 + 4 h_A^2) vUdSqVal = [2]_q^2`, `([2]_q^2 + 4 h_A^2) vUsSqVal = 4 h_A^2`). -/
+(`([2]_q^2 + 4 h_A^2) vUdSqVal = [2]_q^2`, `([2]_q^2 + 4 h_A^2) vUsSqVal = 4 h_A^2`).
+The Cabibbo fields describe the two-generation `2 × 2` block at leading order only; the class makes
+no three-generation claim. (Read as the first row of a unitary `3 × 3` matrix they would force
+`V_ub = 0` and `J_CP = 0`: `WeakAxialCabibboCayleyStructure.cabibbo_cayley_three_generation`.) -/
 class WeakAxialAndCabibboCayleyClass (R : Type*) [CommRing R]
     (q : Rˣ) (gANum gADen vUdSqVal vUsSqVal : R) : Prop where
   axial_num_depletion : 3 * gANum = 5 * ((qTwoUnit q) ^ 2 - 1)

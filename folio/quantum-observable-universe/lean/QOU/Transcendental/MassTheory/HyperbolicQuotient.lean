@@ -83,6 +83,7 @@
   -- Ref: [ratcliffe] §8 (fundamental domains and the volume of a quotient)
 -/
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
+import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure.IntegralIoiHemisphereStrictMono
 import QOU.Core.HorizontalTranslationGroup
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 

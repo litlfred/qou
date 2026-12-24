@@ -176,7 +176,7 @@ theorem deficitA3_eq_closed_form (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1
   have e := Ring.mul_inverse_cancel q hq
   have hb : IsUnit (q + ri q) := by
     rw [show q + ri q = (q ^ 2 + 1) * ri q by linear_combination (-q) * e]
-    exact h2.mul hq.ring_inverse
+    exact h2.mul hq.ringInverse
   have eb := Ring.mul_inverse_cancel _ hb
   have hrw : QStep.stepTwo q (ri q) ^ 2 + 4 = (q + ri q) ^ 2 := by
     simp only [QStep.stepTwo]; linear_combination (-4) * e

@@ -46,5 +46,8 @@
       "detail": "the framework sits in the configuration where A is nonzero and B is zero -- so its width is a reciprocal real energy, not an imaginary one"
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "scriptFile": "imq_decay_width_mechanism_probe.py",
+  "scriptHash": "22e915ecebd8",
+  "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

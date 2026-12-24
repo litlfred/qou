@@ -24,4 +24,12 @@ $$
 
 The second relation is the Morgan–Voyce continuant. This three-term recurrence features a positive sign on $b_{n-1}$. It contrasts with the Chebyshev polynomials of the second kind $U_n(\cos\varTheta)$, which follow $b_{n+1} = 2\cos\varTheta \cdot b_n - b_{n-1}$.
 
-The net coefficient is the sum of all normal form terms. It is $\mathrm{net}(T_{2,n}) = a_n + b_n$.
+The two characters of $H_2(q)$, $\chi_{(2)}(\sigma_0) = q$ and $\chi_{(1,1)}(\sigma_0) = -q^{-1}$, read the normal form off as
+
+$$
+  a_n + q\, b_n = q^n,
+  \qquad
+  a_n - q^{-1} b_n = (-q^{-1})^n.
+$$
+
+These follow from the recurrence because $q$ and $-q^{-1}$ are the two roots of $s^2 = h s + 1$. The Markov trace of the closure is $\mathrm{tr}_M(T_{2,n}) = a_n + z\, b_n = y_{(2)}\, q^n + y_{(1,1)} (-q^{-1})^n$, where $z = y_{(2)} q - y_{(1,1)} q^{-1}$ and $y_{(2)} + y_{(1,1)} = 1$.

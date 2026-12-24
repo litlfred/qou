@@ -64,7 +64,7 @@ from codata_constants import M_E_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps(30)
+set_compute_dps()  # repo COMPUTE_DPS (was a hard 30, below the output precision)
 q0 = mp.mpf(str(Q0))
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 H = q0 - 1 / q0

@@ -99,80 +99,6 @@ theorem jmStep_diag_of_isUnit (hq : IsUnit q) {d : ℤ} (hd0 : d ≠ 0)
   linear_combination seminormalParam q d * hcancel + rzpow q (2 * (c + d)) * hprod
 
 end Ring
-
-/-- **The weighted cancellation behind the JM eigenvalue.**  Weighting the two seminormal
-parameters of a size-`2` orbit by the `q^{2·content}` of their own cells makes them cancel:
-
-  `a(d)·q^{2c} + a(-d)·q^{2(c+d)} = 0`.
-
-This is exactly the off-diagonal of `S · D · S` on that orbit, so it is what keeps the conjugate
-of a diagonal matrix diagonal — the inductive step of Ram's Theorem 4.1. -/
-theorem seminormalParam_weighted_cancel {K : Type*} [Field K] (q : K) (hq : q ≠ 0) {d : ℤ}
-    (hd : q ^ (2 * d) ≠ 1) (c : ℤ) :
-    seminormalParam q d * q ^ (2 * c) + seminormalParam q (-d) * q ^ (2 * (c + d)) = 0 := by
-  have h := seminormalParam_weighted_cancel_of_isUnit q (isUnit_iff_ne_zero.mpr hq)
-    (by rw [GenericParameter.rzpow_eq_zpow, isUnit_iff_ne_zero, sub_ne_zero]; exact Ne.symm hd) c
-  simpa only [GenericParameter.rzpow_eq_zpow] using h
-
-/-- **Size-`1` orbit: the scalar squares to the content shift.**  At axial distance `±1` the
-generator acts by the scalar `a(±1)` (`q` resp. `-q⁻¹`), and its square is `q^{2d}` — exactly the
-factor by which `q^{2·content}` changes when the content moves by `d`.  This is the inadmissible
-branch of the inductive step. -/
-theorem seminormalParam_sq_of_one {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) :
-    seminormalParam q 1 ^ 2 = q ^ (2 * (1 : ℤ)) := by
-  rw [seminormalParam_one q hq (QOU.SchurWeyl.GenericParameter.sq_ne_one hq2)]
-  norm_num [← zpow_natCast]
-
-theorem seminormalParam_sq_of_neg_one {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) :
-    seminormalParam q (-1) ^ 2 = q ^ (2 * (-1 : ℤ)) := by
-  have h := seminormalParam_sq_mul_of_isUnit q (isUnit_iff_ne_zero.mpr hq)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) (Or.inr rfl) 0
-  simpa only [GenericParameter.rzpow_eq_zpow, mul_zero, zpow_zero, mul_one, zero_add] using h
-
-/-- The inadmissible branch in one statement: for `d = ±1`, `a(d)² · q^{2c} = q^{2(c+d)}`. -/
-theorem seminormalParam_sq_mul {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) {d : ℤ}
-    (hd : d = 1 ∨ d = -1) (c : ℤ) :
-    seminormalParam q d ^ 2 * q ^ (2 * c) = q ^ (2 * (c + d)) := by
-  have hcd : q ^ (2 * (c + d)) = q ^ (2 * c) * q ^ (2 * d) := by
-    rw [show (2 * (c + d) : ℤ) = 2 * c + 2 * d by ring, zpow_add₀ hq]
-  rcases hd with rfl | rfl
-  · rw [hcd, seminormalParam_sq_of_one q hq hq2]; ring
-  · rw [hcd, seminormalParam_sq_of_neg_one q hq hq2]; ring
-
-/-! ## The full entry-level inductive step
-
-Both entries of `S · D · S` on a size-`2` orbit reduce to the *same* cancellation. Writing
-`c` for the content seen by `D` at `T` and `c + d` for the one at `s·T`:
-
-* the **off-diagonal** is `offDiag(d) · (a(d)q^{2c} + a(-d)q^{2(c+d)})`, which is `0`;
-* the **diagonal** is `a(d)²q^{2c} + offDiag(-d)offDiag(d)·q^{2(c+d)}`, and using
-  `offDiag_mul_neg` (`offDiag(d)offDiag(-d) = 1 + a(d)a(-d)`) it collapses to
-  `a(d)·(a(d)q^{2c} + a(-d)q^{2(c+d)}) + q^{2(c+d)} = q^{2(c+d)}`.
-
-So one identity governs the whole step — which is why the induction closes.
--/
-
-open SeminormalRep in
-/-- **Off-diagonal entry of the step vanishes.** -/
-theorem jmStep_offDiag {K : Type*} [Field K] (q : K) (hq : q ≠ 0) {d : ℤ} (hd : q ^ (2 * d) ≠ 1) (c : ℤ) :
-    offDiag q d * q ^ (2 * c) * seminormalParam q d
-      + seminormalParam q (-d) * q ^ (2 * (c + d)) * offDiag q d = 0 := by
-  have hcancel := seminormalParam_weighted_cancel q hq hd c
-  linear_combination offDiag q d * hcancel
-
-open SeminormalRep in
-/-- **Diagonal entry of the step is the shifted content.**  `a(d)²q^{2c}` plus the
-off-diagonal round trip equals `q^{2(c+d)}` exactly. -/
-theorem jmStep_diag {K : Type*} [Field K] (q : K) (hq : q ≠ 0) {d : ℤ} (hd0 : d ≠ 0) (hd : q ^ (2 * d) ≠ 1)
-    (c : ℤ) :
-    seminormalParam q d ^ 2 * q ^ (2 * c)
-        + offDiag q (-d) * offDiag q d * q ^ (2 * (c + d))
-      = q ^ (2 * (c + d)) := by
-  have hcancel := seminormalParam_weighted_cancel q hq hd c
-  have hprod : offDiag q d * offDiag q (-d)
-      = 1 + seminormalParam q d * seminormalParam q (-d) := offDiag_mul_neg q hd0
-  linear_combination seminormalParam q d * hcancel + q ^ (2 * (c + d)) * hprod
-
 end Seminormal
 
 /-! ## The diagonal of JM eigenvalues, and the base case -/
@@ -233,7 +159,6 @@ theorem cellContent_succ' (T : StandardYoungTableau μ) (k : ℕ) :
 theorem genMat_conj_jmDiagValR_of_isUnit (hq0 : IsUnit q) (hq2 : GenericParameter.GenericUnits q)
     (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) :
     genMat q k hk hkn * jmDiagValR q k * genMat q k hk hkn = jmDiagValR q (k + 1) := by
-  classical
   have hkI : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
   have hkI' : k + 1 ∈ Set.Icc 1 μ.cells.card := ⟨by omega, hkn⟩
   ext T' T
@@ -348,100 +273,12 @@ theorem seminormalRepOf_qJMInv (qi : K) (hqi : q * qi = 1) (hq2 : GenericParamet
     _ = jmDiagValInvR q (k + 1) := by rw [h2, one_mul]
 
 end Ring
-
-/-- **The `q`-JM eigenvalue matrix at value `v`**: diagonal, with `q^{2·content}` read off the
-cell holding `v` in each tableau. -/
-noncomputable def jmDiagVal {K : Type*} [Field K] (q : K) (v : ℕ) :
-    Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
-  Matrix.diagonal (fun T => q ^ (2 * cellContent (cellOf T v)))
-
-@[simp] theorem jmDiagVal_diag {K : Type*} [Field K] (q : K) (v : ℕ) (T : StandardYoungTableau μ) :
-    jmDiagVal (μ := μ) q v T T = q ^ (2 * cellContent (cellOf T v)) := by
-  simp [jmDiagVal]
-
-theorem jmDiagVal_of_ne {K : Type*} [Field K] (q : K) (v : ℕ) {T' T : StandardYoungTableau μ} (h : T' ≠ T) :
-    jmDiagVal (μ := μ) q v T' T = 0 := by
-  simp [jmDiagVal, Matrix.diagonal_apply_ne _ h]
-
-/-- **Base case.**  Value `1` sits at `(0,0)` in every standard tableau
-(`TableauCells.cellOf_one`), whose content is `0`, so the eigenvalue matrix is the identity —
-matching `ρ(L₀) = ρ(1) = 1`. -/
-theorem jmDiagVal_one {K : Type*} [Field K] (q : K) (hcard : 0 < μ.cells.card) :
-    jmDiagVal (μ := μ) q 1 = 1 := by
-  unfold jmDiagVal
-  rw [← Matrix.diagonal_one]
-  congr 1
-  funext T
-  rw [cellOf_one T hcard]
-  norm_num [cellContent]
-
 /-- The content advances by the axial distance: `content(cell of k+1) = content(cell of k) + d`.
 Immediate from the definition of `axialDist` as a content difference. -/
 theorem cellContent_succ (T : StandardYoungTableau μ) (k : ℕ) :
     cellContent (cellOf T (k + 1)) = cellContent (cellOf T k) + axialDist T k := by
   unfold axialDist axialDistance
   ring
-
-/-- **The inductive step, as a matrix identity.**  Conjugating the eigenvalue matrix at value
-`k` by the generator matrix `genMat q k` gives the eigenvalue matrix at value `k+1`.
-
-Every entry reduces to `Seminormal.jmStep_diag` / `jmStep_offDiag` (size-`2` orbits) or
-`Seminormal.seminormalParam_sq_mul` (size-`1` orbits). -/
-theorem genMat_conj_jmDiagVal {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
-    (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) :
-    genMat q k hk hkn * jmDiagVal q k * genMat q k hk hkn = jmDiagVal q (k + 1) := by
-  have e : ∀ v, jmDiagVal (μ := μ) q v = jmDiagValR q v := fun v => by
-    simp only [jmDiagVal, jmDiagValR, GenericParameter.rzpow_eq_zpow]
-  rw [e, e]
-  exact genMat_conj_jmDiagValR_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn
-
-/-- **Ram (1997) Thm 4.1, for this construction.**  The `q`-Jucys–Murphy element `L_k` acts on
-the seminormal representation as the diagonal matrix reading `q^{2·content}` at the cell holding
-value `k+1`.
-
-Induction on `k`: the base is `L₀ = 1` with value `1` at the corner (`jmDiagVal_one`), and the
-step is the conjugation identity `genMat_conj_jmDiagVal`, since `L_{k+1} = σ_k L_k σ_k`. -/
-theorem seminormalRep_qJM {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) :
-    ∀ k : ℕ, k ≤ n →
-      seminormalRep q hq0 hq2 n hN (qJM K q q⁻¹ n k) = jmDiagVal q (k + 1) := fun k hk => by
-  have e : ∀ v, jmDiagVal (μ := μ) q v = jmDiagValR q v := fun v => by
-    simp only [jmDiagVal, jmDiagValR, GenericParameter.rzpow_eq_zpow]
-  rw [e]
-  exact seminormalRepOf_qJM q q⁻¹ _ _ n hN k hk
-
-/-- The inverse eigenvalue matrix: diagonal with `q^{-2·content}`. -/
-noncomputable def jmDiagValInv {K : Type*} [Field K] (q : K) (v : ℕ) :
-    Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
-  Matrix.diagonal (fun T => q ^ (-(2 * cellContent (cellOf T v))))
-
-theorem jmDiagVal_mul_inv {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (v : ℕ) :
-    jmDiagVal (μ := μ) q v * jmDiagValInv q v = 1 := by
-  rw [jmDiagVal, jmDiagValInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1
-  funext T
-  rw [← zpow_add₀ hq0]
-  simp
-
-theorem jmDiagValInv_mul {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (v : ℕ) :
-    jmDiagValInv (μ := μ) q v * jmDiagVal q v = 1 := by
-  rw [jmDiagVal, jmDiagValInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1
-  funext T
-  rw [← zpow_add₀ hq0]
-  simp
-
-/-- **The inverse Murphy element acts by the inverse eigenvalue.**  Derived from the two-sided
-inverse `qJM · qJMInv = 1 = qJMInv · qJM` plus uniqueness of inverses, so it needs no second
-induction. -/
-theorem seminormalRep_qJMInv {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) (k : ℕ) (hk : k ≤ n) :
-    seminormalRep q hq0 hq2 n hN (qJMInv K q q⁻¹ n k) = jmDiagValInv q (k + 1) := by
-  have h := seminormalRepOf_qJMInv q q⁻¹ (mul_inv_cancel₀ hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN k hk
-  simpa only [jmDiagValInv, jmDiagValInvR, GenericParameter.rzpow_eq_zpow] using h
-
 
 /-! ## From the per-element eigenvalues to the block scalar
 
@@ -456,7 +293,6 @@ over the cells, and in particular is independent of `T`. -/
 theorem sum_cellOf_range {M : Type*} [AddCommMonoid M] (T : StandardYoungTableau μ) {n : ℕ}
     (hN : μ.cells.card = n + 1) (f : ℕ × ℕ → M) :
     ∑ k ∈ Finset.range (n + 1), f (cellOf T (k + 1)) = ∑ c ∈ μ.cells, f c := by
-  classical
   refine Finset.sum_nbij' (fun k => cellOf T (k + 1)) (fun c => T.entry c.1 c.2 - 1)
     (fun k hk => ?_) (fun c hc => ?_) (fun k hk => ?_) (fun c hc => ?_) (fun k _ => rfl)
   · rw [Finset.mem_range] at hk
@@ -483,7 +319,6 @@ theorem seminormalRepOf_barSymJMSum {K : Type*} [CommRing K] (q qi : K) (hqi : q
     seminormalRepOf q qi hqi hq2 n hN (barSymJMSum K q qi n)
       = (∑ c ∈ μ.cells, (rzpow q (2 * cellContent c) + rzpow q (-(2 * cellContent c))))
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
   rw [barSymJMSum, map_sum]
   have hterm : ∀ k ∈ Finset.range (n + 1),
       seminormalRepOf q qi hqi hq2 n hN (qJM K q qi n k + qJMInv K q qi n k)
@@ -504,19 +339,6 @@ theorem seminormalRepOf_barSymJMSum {K : Type*} [CommRing K] (q qi : K) (hqi : q
     exact sum_cellOf_range T hN
       (fun c => rzpow q (2 * cellContent c) + rzpow q (-(2 * cellContent c)))
   · simp only [Matrix.diagonal_apply_ne _ h, if_neg h, mul_zero, Finset.sum_const_zero]
-
-/-- **The bar-symmetrised Murphy sum acts by the cell-content scalar.**  Each `L_k + L_k⁻¹`
-contributes `q^{2c} + q^{−2c}` at the cell holding the value `k+1`; summing over `k = 0,…,n` sweeps
-every cell of `μ` once (`sum_cellOf_range`), so the resulting diagonal is *constant* — i.e. a
-scalar matrix, with the scalar `Σ_{c∈μ} (q^{2c} + q^{−2c})`. -/
-theorem seminormalRep_barSymJMSum {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) :
-    seminormalRep q hq0 hq2 n hN (barSymJMSum K q q⁻¹ n)
-      = (∑ c ∈ μ.cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c))))
-          • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  have h := seminormalRepOf_barSymJMSum q q⁻¹ (mul_inv_cancel₀ hq0)
-    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
-  simpa only [GenericParameter.rzpow_eq_zpow] using h
 end SeminormalRep
 
 /-! ## The block eigenvalue, packaged on `Fin (dLambda lam)`
@@ -526,36 +348,6 @@ was missing**.  See `barSymJMSum_block_eigenvalue_zero_false` below: at `N = 0` 
 not merely unproved, it is **false**, so `0 < N` is not bookkeeping. -/
 
 open QOU.Mathlib (StandardYoungTableau)
-
-/-- **Block eigenvalue of `Θ` on the irreducible `ρ_λ` — PROVED, for `0 < N`.**
-
-For every `λ ⊢ N` with `N ≥ 1` the seminormal representation `ρ_λ : H_{N-1}(q) →ₐ M_{d_λ}(ℝ)`
-sends the central bar-symmetrised Murphy sum `Θ = Σ_k (L_k + L_k⁻¹)` to the scalar matrix
-`(Σ_{c∈λ} (q^{2c} + q^{−2c}))·1 = cellContentCoshSum λ q · 1`.
-
-The two ingredients: `seminormalRep_qJM` (Ram (1997) Thm 4.1 — `L_k` is diagonal with entry
-`q^{2·content}` at the cell holding `k+1`) and `sum_cellOf_range` (summing over `k` sweeps every
-cell once, so the diagonal is constant).
-
-`q ≠ 0` with `q ^ 2 ≠ 1` says over `ℝ` exactly that `q` is not a root of unity — the genericity
-`[ram1997]` presupposes, and what `seminormalRep` takes.  It is **weaker** than the `0 < q ∧ q ≠ 1`
-the `sorry`'d version asked for: negative `q` is admitted here.
-
-Refs: [ram1997] Theorem 4.1; [hoefsmit1974]; [murphy1992]. -/
-theorem barSymJMSum_block_eigenvalue_of_pos {N : ℕ} {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
-    (hNpos : 0 < N) (lam : Partition N) :
-    ∃ ρ : Hecke K q q⁻¹ (N - 1) →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K,
-      ρ (barSymJMSum K q q⁻¹ (N - 1))
-        = cellContentCoshSum lam q • (1 : Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K) := by
-  have hcard : (shape lam).cells.card = (N - 1) + 1 := by
-    rw [card_shape]; omega
-  refine ⟨SeminormalRep.seminormalRepFin q hq0 hq2 lam (N - 1) hcard, ?_⟩
-  rw [SeminormalRep.seminormalRepFin]
-  show (Matrix.reindexAlgEquiv K K (Fintype.equivFin (SYT lam)))
-      (SeminormalRep.seminormalRep q hq0 hq2 (N - 1) hcard (barSymJMSum K q q⁻¹ (N - 1))) = _
-  rw [SeminormalRep.seminormalRep_barSymJMSum q hq0 hq2 (N - 1) hcard, map_smul, map_one,
-    cellContentCoshSum]
-
 /-- **Block eigenvalue of `Θ` on `ρ_λ` over a commutative ring**, for `0 < N`: `qi` the inverse
 of `q` and the seminormal poles units (`GenericUnits`); the scalar is
 `Σ_{c∈λ} (q^{2c} + q^{−2c})` with `rzpow`.  Over a field at `qi = q⁻¹` it is
@@ -575,6 +367,240 @@ theorem barSymJMSum_block_eigenvalue_of_pos_of_isUnit {N : ℕ} {K : Type*} [Com
   show (Matrix.reindexAlgEquiv K K (Fintype.equivFin (SYT lam)))
       (SeminormalRep.seminormalRepOf q qi hqi hq2 (N - 1) hcard (barSymJMSum K q qi (N - 1))) = _
   rw [SeminormalRep.seminormalRepOf_barSymJMSum q qi hqi hq2 (N - 1) hcard, map_smul, map_one]
+/-! ## Field forms
+
+Over a field the ring statements above specialise at `qi = q⁻¹`, where `rzpow` is `zpow` and
+`IsUnit q` is `q ≠ 0`.  These corollaries keep the field-facing names for importers. -/
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
+namespace Seminormal
+
+open GenericParameter (rzpow)
+
+
+/-- **The weighted cancellation behind the JM eigenvalue.**  Weighting the two seminormal
+parameters of a size-`2` orbit by the `q^{2·content}` of their own cells makes them cancel:
+
+  `a(d)·q^{2c} + a(-d)·q^{2(c+d)} = 0`.
+
+This is exactly the off-diagonal of `S · D · S` on that orbit, so it is what keeps the conjugate
+of a diagonal matrix diagonal — the inductive step of Ram's Theorem 4.1. -/
+theorem seminormalParam_weighted_cancel (q : K) (hq : q ≠ 0) {d : ℤ}
+    (hd : q ^ (2 * d) ≠ 1) (c : ℤ) :
+    seminormalParam q d * q ^ (2 * c) + seminormalParam q (-d) * q ^ (2 * (c + d)) = 0 := by
+  have h := seminormalParam_weighted_cancel_of_isUnit q (isUnit_iff_ne_zero.mpr hq)
+    (by rw [GenericParameter.rzpow_eq_zpow, isUnit_iff_ne_zero, sub_ne_zero]; exact Ne.symm hd) c
+  simpa only [GenericParameter.rzpow_eq_zpow] using h
+
+/-- **Size-`1` orbit: the scalar squares to the content shift.**  At axial distance `±1` the
+generator acts by the scalar `a(±1)` (`q` resp. `-q⁻¹`), and its square is `q^{2d}` — exactly the
+factor by which `q^{2·content}` changes when the content moves by `d`.  This is the inadmissible
+branch of the inductive step. -/
+theorem seminormalParam_sq_of_one (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) :
+    seminormalParam q 1 ^ 2 = q ^ (2 * (1 : ℤ)) := by
+  rw [seminormalParam_one q hq (QOU.SchurWeyl.GenericParameter.sq_ne_one hq2)]
+  norm_num [← zpow_natCast]
+
+theorem seminormalParam_sq_of_neg_one (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) :
+    seminormalParam q (-1) ^ 2 = q ^ (2 * (-1 : ℤ)) := by
+  have h := seminormalParam_sq_mul_of_isUnit q (isUnit_iff_ne_zero.mpr hq)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) (Or.inr rfl) 0
+  simpa only [GenericParameter.rzpow_eq_zpow, mul_zero, zpow_zero, mul_one, zero_add] using h
+
+/-- The inadmissible branch in one statement: for `d = ±1`, `a(d)² · q^{2c} = q^{2(c+d)}`. -/
+theorem seminormalParam_sq_mul (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) {d : ℤ}
+    (hd : d = 1 ∨ d = -1) (c : ℤ) :
+    seminormalParam q d ^ 2 * q ^ (2 * c) = q ^ (2 * (c + d)) := by
+  have hcd : q ^ (2 * (c + d)) = q ^ (2 * c) * q ^ (2 * d) := by
+    rw [show (2 * (c + d) : ℤ) = 2 * c + 2 * d by ring, zpow_add₀ hq]
+  rcases hd with rfl | rfl
+  · rw [hcd, seminormalParam_sq_of_one q hq hq2]; ring
+  · rw [hcd, seminormalParam_sq_of_neg_one q hq hq2]; ring
+
+/-! ## The full entry-level inductive step
+
+Both entries of `S · D · S` on a size-`2` orbit reduce to the *same* cancellation. Writing
+`c` for the content seen by `D` at `T` and `c + d` for the one at `s·T`:
+
+* the **off-diagonal** is `offDiag(d) · (a(d)q^{2c} + a(-d)q^{2(c+d)})`, which is `0`;
+* the **diagonal** is `a(d)²q^{2c} + offDiag(-d)offDiag(d)·q^{2(c+d)}`, and using
+  `offDiag_mul_neg` (`offDiag(d)offDiag(-d) = 1 + a(d)a(-d)`) it collapses to
+  `a(d)·(a(d)q^{2c} + a(-d)q^{2(c+d)}) + q^{2(c+d)} = q^{2(c+d)}`.
+
+So one identity governs the whole step — which is why the induction closes.
+-/
+
+open SeminormalRep in
+/-- **Off-diagonal entry of the step vanishes.** -/
+theorem jmStep_offDiag (q : K) (hq : q ≠ 0) {d : ℤ} (hd : q ^ (2 * d) ≠ 1) (c : ℤ) :
+    offDiag q d * q ^ (2 * c) * seminormalParam q d
+      + seminormalParam q (-d) * q ^ (2 * (c + d)) * offDiag q d = 0 := by
+  have hcancel := seminormalParam_weighted_cancel q hq hd c
+  linear_combination offDiag q d * hcancel
+
+open SeminormalRep in
+/-- **Diagonal entry of the step is the shifted content.**  `a(d)²q^{2c}` plus the
+off-diagonal round trip equals `q^{2(c+d)}` exactly. -/
+theorem jmStep_diag (q : K) (hq : q ≠ 0) {d : ℤ} (hd0 : d ≠ 0) (hd : q ^ (2 * d) ≠ 1)
+    (c : ℤ) :
+    seminormalParam q d ^ 2 * q ^ (2 * c)
+        + offDiag q (-d) * offDiag q d * q ^ (2 * (c + d))
+      = q ^ (2 * (c + d)) := by
+  have hcancel := seminormalParam_weighted_cancel q hq hd c
+  have hprod : offDiag q d * offDiag q (-d)
+      = 1 + seminormalParam q d * seminormalParam q (-d) := offDiag_mul_neg q hd0
+  linear_combination seminormalParam q d * hcancel + q ^ (2 * (c + d)) * hprod
+
+
+end Seminormal
+
+namespace SeminormalRep
+
+open QOU.Mathlib (StandardYoungTableau)
+open TableauCells Seminormal
+
+variable {μ : YoungDiagram}
+
+
+/-- **The `q`-JM eigenvalue matrix at value `v`**: diagonal, with `q^{2·content}` read off the
+cell holding `v` in each tableau. -/
+noncomputable def jmDiagVal (q : K) (v : ℕ) :
+    Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
+  Matrix.diagonal (fun T => q ^ (2 * cellContent (cellOf T v)))
+
+@[simp] theorem jmDiagVal_diag (q : K) (v : ℕ) (T : StandardYoungTableau μ) :
+    jmDiagVal (μ := μ) q v T T = q ^ (2 * cellContent (cellOf T v)) := by
+  simp [jmDiagVal]
+
+theorem jmDiagVal_of_ne (q : K) (v : ℕ) {T' T : StandardYoungTableau μ} (h : T' ≠ T) :
+    jmDiagVal (μ := μ) q v T' T = 0 := by
+  simp [jmDiagVal, Matrix.diagonal_apply_ne _ h]
+
+/-- **Base case.**  Value `1` sits at `(0,0)` in every standard tableau
+(`TableauCells.cellOf_one`), whose content is `0`, so the eigenvalue matrix is the identity —
+matching `ρ(L₀) = ρ(1) = 1`. -/
+theorem jmDiagVal_one (q : K) (hcard : 0 < μ.cells.card) :
+    jmDiagVal (μ := μ) q 1 = 1 := by
+  unfold jmDiagVal
+  rw [← Matrix.diagonal_one]
+  congr 1
+  funext T
+  rw [cellOf_one T hcard]
+  norm_num [cellContent]
+
+
+/-- **The inductive step, as a matrix identity.**  Conjugating the eigenvalue matrix at value
+`k` by the generator matrix `genMat q k` gives the eigenvalue matrix at value `k+1`.
+
+Every entry reduces to `Seminormal.jmStep_diag` / `jmStep_offDiag` (size-`2` orbits) or
+`Seminormal.seminormalParam_sq_mul` (size-`1` orbits). -/
+theorem genMat_conj_jmDiagVal (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
+    (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) :
+    genMat q k hk hkn * jmDiagVal q k * genMat q k hk hkn = jmDiagVal q (k + 1) := by
+  have e : ∀ v, jmDiagVal (μ := μ) q v = jmDiagValR q v := fun v => by
+    simp only [jmDiagVal, jmDiagValR, GenericParameter.rzpow_eq_zpow]
+  rw [e, e]
+  exact genMat_conj_jmDiagValR_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) k hk hkn
+
+/-- **Ram (1997) Thm 4.1, for this construction.**  The `q`-Jucys–Murphy element `L_k` acts on
+the seminormal representation as the diagonal matrix reading `q^{2·content}` at the cell holding
+value `k+1`.
+
+Induction on `k`: the base is `L₀ = 1` with value `1` at the corner (`jmDiagVal_one`), and the
+step is the conjugation identity `genMat_conj_jmDiagVal`, since `L_{k+1} = σ_k L_k σ_k`. -/
+theorem seminormalRep_qJM (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) :
+    ∀ k : ℕ, k ≤ n →
+      seminormalRep q hq0 hq2 n hN (qJM K q q⁻¹ n k) = jmDiagVal q (k + 1) := fun k hk => by
+  have e : ∀ v, jmDiagVal (μ := μ) q v = jmDiagValR q v := fun v => by
+    simp only [jmDiagVal, jmDiagValR, GenericParameter.rzpow_eq_zpow]
+  rw [e]
+  exact seminormalRepOf_qJM q q⁻¹ _ _ n hN k hk
+
+/-- The inverse eigenvalue matrix: diagonal with `q^{-2·content}`. -/
+noncomputable def jmDiagValInv (q : K) (v : ℕ) :
+    Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
+  Matrix.diagonal (fun T => q ^ (-(2 * cellContent (cellOf T v))))
+
+theorem jmDiagVal_mul_inv (q : K) (hq0 : q ≠ 0) (v : ℕ) :
+    jmDiagVal (μ := μ) q v * jmDiagValInv q v = 1 := by
+  rw [jmDiagVal, jmDiagValInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+  congr 1
+  funext T
+  rw [← zpow_add₀ hq0]
+  simp
+
+theorem jmDiagValInv_mul (q : K) (hq0 : q ≠ 0) (v : ℕ) :
+    jmDiagValInv (μ := μ) q v * jmDiagVal q v = 1 := by
+  rw [jmDiagVal, jmDiagValInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+  congr 1
+  funext T
+  rw [← zpow_add₀ hq0]
+  simp
+
+/-- **The inverse Murphy element acts by the inverse eigenvalue.**  Derived from the two-sided
+inverse `qJM · qJMInv = 1 = qJMInv · qJM` plus uniqueness of inverses, so it needs no second
+induction. -/
+theorem seminormalRep_qJMInv (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (k : ℕ) (hk : k ≤ n) :
+    seminormalRep q hq0 hq2 n hN (qJMInv K q q⁻¹ n k) = jmDiagValInv q (k + 1) := by
+  have h := seminormalRepOf_qJMInv q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN k hk
+  simpa only [jmDiagValInv, jmDiagValInvR, GenericParameter.rzpow_eq_zpow] using h
+
+
+
+
+/-- **The bar-symmetrised Murphy sum acts by the cell-content scalar.**  Each `L_k + L_k⁻¹`
+contributes `q^{2c} + q^{−2c}` at the cell holding the value `k+1`; summing over `k = 0,…,n` sweeps
+every cell of `μ` once (`sum_cellOf_range`), so the resulting diagonal is *constant* — i.e. a
+scalar matrix, with the scalar `Σ_{c∈μ} (q^{2c} + q^{−2c})`. -/
+theorem seminormalRep_barSymJMSum (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) :
+    seminormalRep q hq0 hq2 n hN (barSymJMSum K q q⁻¹ n)
+      = (∑ c ∈ μ.cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c))))
+          • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
+  have h := seminormalRepOf_barSymJMSum q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
+  simpa only [GenericParameter.rzpow_eq_zpow] using h
+
+end SeminormalRep
+
+
+/-- **Block eigenvalue of `Θ` on the irreducible `ρ_λ` — PROVED, for `0 < N`.**
+
+For every `λ ⊢ N` with `N ≥ 1` the seminormal representation `ρ_λ : H_{N-1}(q) →ₐ M_{d_λ}(ℝ)`
+sends the central bar-symmetrised Murphy sum `Θ = Σ_k (L_k + L_k⁻¹)` to the scalar matrix
+`(Σ_{c∈λ} (q^{2c} + q^{−2c}))·1 = cellContentCoshSum λ q · 1`.
+
+The two ingredients: `seminormalRep_qJM` (Ram (1997) Thm 4.1 — `L_k` is diagonal with entry
+`q^{2·content}` at the cell holding `k+1`) and `sum_cellOf_range` (summing over `k` sweeps every
+cell once, so the diagonal is constant).
+
+`q ≠ 0` with `q ^ 2 ≠ 1` says over `ℝ` exactly that `q` is not a root of unity — the genericity
+`[ram1997]` presupposes, and what `seminormalRep` takes.  It is **weaker** than the `0 < q ∧ q ≠ 1`
+the `sorry`'d version asked for: negative `q` is admitted here.
+
+Refs: [ram1997] Theorem 4.1; [hoefsmit1974]; [murphy1992]. -/
+theorem barSymJMSum_block_eigenvalue_of_pos {N : ℕ} (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q)
+    (hNpos : 0 < N) (lam : Partition N) :
+    ∃ ρ : Hecke K q q⁻¹ (N - 1) →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K,
+      ρ (barSymJMSum K q q⁻¹ (N - 1))
+        = cellContentCoshSum lam q • (1 : Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K) := by
+  have hcard : (shape lam).cells.card = (N - 1) + 1 := by
+    rw [card_shape]; omega
+  refine ⟨SeminormalRep.seminormalRepFin q hq0 hq2 lam (N - 1) hcard, ?_⟩
+  rw [SeminormalRep.seminormalRepFin]
+  show (Matrix.reindexAlgEquiv K K (Fintype.equivFin (SYT lam)))
+      (SeminormalRep.seminormalRep q hq0 hq2 (N - 1) hcard (barSymJMSum K q q⁻¹ (N - 1))) = _
+  rw [SeminormalRep.seminormalRep_barSymJMSum q hq0 hq2 (N - 1) hcard, map_smul, map_one,
+    cellContentCoshSum]
+
+
 
 /-- **The `N = 0` case is false — recorded, not silently excluded.**
 
@@ -592,7 +618,7 @@ characteristic assumption.  It is the one place in the general-field tranche (be
 `qou-j377`) where the migration is not a pure retyping.  The mismatch is a **normalisation** one — `Θ` counts
 `k = 0,…,n` (that is `n+1 = N` Murphy elements, one per cell, correct for `N ≥ 1`), and at `N = 0`
 the `ℕ`-truncated `N - 1 = 0` makes the range one term long against zero cells. -/
-theorem barSymJMSum_block_eigenvalue_zero_false {K : Type*} [Field K]
+theorem barSymJMSum_block_eigenvalue_zero_false
     (h2 : (2 : K) ≠ 0) (q : K) (lam : Partition 0) :
     ¬ ∃ ρ : Hecke K q q⁻¹ (0 - 1) →ₐ[K] Matrix (Fin (dLambda lam)) (Fin (dLambda lam)) K,
       ρ (barSymJMSum K q q⁻¹ (0 - 1))
@@ -609,5 +635,8 @@ theorem barSymJMSum_block_eigenvalue_zero_false {K : Type*} [Field K]
   have hentry := congrFun (congrFun hρ ⟨0, hd⟩) ⟨0, hd⟩
   simp [Matrix.add_apply] at hentry
   exact h2 (by linear_combination hentry)
+
+
+end FieldForm
 
 end QOU.SchurWeyl
