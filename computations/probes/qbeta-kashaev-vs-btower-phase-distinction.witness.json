@@ -3,23 +3,23 @@
   "description": "The \u0127\u21942\u03c0i/N wall is load-bearing: the Kashaev deformed fluctuation tower does not reproduce the b-tower phase law term-by-term (cannot term-by-term confirm #3923's 4\u2081 odd-phase null), but agrees qualitatively (weak odd phase). scope-(a).",
   "audit_only": true,
   "tier": "numerical (cross-frame phase comparison)",
-  "computedAt": "2026-08-23T09:39:48.450284+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-23T04:02:29.839006+00:00",
+  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_kashaev_vs_btower_phase_distinction_probe.py",
-  "scriptHash": "bbf2e0f5ded4",
+  "scriptHash": "d1c134002ec7",
   "assertions": [
     {
       "name": "btower_phase_law_not_reproduced_in_kashaev_frame",
       "passed": true,
-      "computed": "arg(\u03ba_1^K)=0.0003127292396892896 vs law -0.0332",
+      "computed": "arg(\u03ba_1^K)=0.00031273 vs law -0.0332",
       "source": "the Kashaev deformed fluctuation tower does NOT carry the b-tower phase \u2212n\u00b7arctan(t/\u03c0); the two towers relate by resummation, not term-by-term \u2014 the \u0127\u21942\u03c0i/N wall is load-bearing (b-tower amplitudes and Kashaev-frame numbers are NOT interchangeable)"
     },
     {
       "name": "kashaev_tower_weak_odd_phase_consistent_with_3923_null",
       "passed": true,
-      "computed": "max |arg(\u03ba_n^K)| = 0.01210934467421251 < arctan(t/\u03c0) = 0.0332",
+      "computed": "max |arg(\u03ba_n^K)| = 0.012109 < arctan(t/\u03c0) = 0.0332",
       "source": "the Kashaev deformed tower's per-rung phase stays below the single-step kinematic magnitude \u2014 both frames agree the deformed 4\u2081 tower carries only weak odd phase (qualitative cross-frame consistency with #3923's odd-phase null, NOT a term-by-term confirmation)"
     }
   ],
@@ -29,11 +29,11 @@
     "arctan_t_over_pi": "0.03320047878",
     "kashaev_saddle": "(0.83366629 + 0.0095761037j)",
     "arg_kappa_kashaev": [
-      0.00031273,
-      0.00156454,
-      0.00351024,
-      0.00692195,
-      0.01210934
+      "0.000312729239689289593908532378837",
+      "0.00156453616939147649071790849577",
+      "0.00351023702759865776125636963041",
+      "0.00692195327847986230745729371144",
+      "0.012109344674212509180566643432"
     ],
     "btower_law_predicts": [
       "-0.0332005",
@@ -49,5 +49,9 @@
     "btower_null_source": "qbeta-g3-aomega-sharpened-amplitude (#3923; 4\u2081 odd-phase null, r\u0303 real)",
     "engine": "qbeta_phib_saddle_fluctuation_complex_meridian_probe (Kashaev Wick fluctuation)",
     "conclusion": "4\u2081 lane complete (#3923); open frontier = 5\u2082-class (#3892/#3902)"
-  }
+  },
+  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

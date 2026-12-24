@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T00:42:52.128257+00:00",
-  "commitSha": "8c062ae7269528dc829214939da5027fd85bb3f2",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T11:30:24.951624+00:00",
+  "commitSha": "7411057e3ee7449acb4c70390f230a88ed75a916",
   "assertions": [
     {
       "name": "closed_form_ratio_hardcodes_canonical_ordering",
@@ -138,11 +138,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "canonical-ordering-dof",
   "scriptFile": "canonical_ordering_dof_probe.py",
-  "scriptHash": "c4f9c668b703",
-  "scriptCommitSha": "8c062ae7269528dc829214939da5027fd85bb3f2",
+  "scriptHash": "026ffbae2174",
+  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -150,14 +150,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -191,13 +192,13 @@
     },
     "certification": {
       "worst_rel_vs_production_strict_averaged": "0.0",
-      "worst_rel_vs_production_bring_color_weighted": "0.0"
+      "worst_rel_vs_production_bring_color_weighted": "1.81114e-71"
     },
     "factorisation": {
       "n_orderings_checked": 3140,
       "block_count_identity": true,
-      "worst_rel_multiset_form": "3.62227e-71",
-      "worst_rel_block_form": "5.43341e-71"
+      "worst_rel_multiset_form": "5.43341e-71",
+      "worst_rel_block_form": "7.24454e-71"
     },
     "candidate1_extremum": {
       "verdict": "REFUTED -- canonical is a saddle, not an extremum",
@@ -232,7 +233,7 @@
               "canonical": "pppnnn",
               "argmin": "pnnnpp",
               "min_over_canonical": "0.829390908488",
-              "argmax": "nppnpn",
+              "argmax": "npnppn",
               "max_over_canonical": "1.31460295438",
               "canonical_is_min": false,
               "canonical_is_max": false,
@@ -244,9 +245,9 @@
               "N": 4,
               "n_orderings": 70,
               "canonical": "ppppnnnn",
-              "argmin": "pnnnnppp",
+              "argmin": "ppnnnnpp",
               "min_over_canonical": "0.829390908488",
-              "argmax": "npnpnppn",
+              "argmax": "npnppnpn",
               "max_over_canonical": "1.37268706462",
               "canonical_is_min": false,
               "canonical_is_max": false,
@@ -258,9 +259,9 @@
               "N": 6,
               "n_orderings": 924,
               "canonical": "ppppppnnnnnn",
-              "argmin": "pnnnnnnppppp",
+              "argmin": "pppnnnnnnppp",
               "min_over_canonical": "0.829390908488",
-              "argmax": "npnpnpnppnpn",
+              "argmax": "npnppnpnpnpn",
               "max_over_canonical": "1.49666780153",
               "canonical_is_min": false,
               "canonical_is_max": false,
@@ -272,7 +273,7 @@
               "N": 4,
               "n_orderings": 35,
               "canonical": "pppnnnn",
-              "argmin": "pnnnnpp",
+              "argmin": "ppnnnnp",
               "min_over_canonical": "0.829390908488",
               "argmax": "npnpnpn",
               "max_over_canonical": "1.37268706462",
@@ -286,9 +287,9 @@
               "N": 8,
               "n_orderings": 12870,
               "canonical": "ppppppppnnnnnnnn",
-              "argmin": "pnnnnnnnnppppppp",
+              "argmin": "pppnnnnnnnnppppp",
               "min_over_canonical": "0.829390908488",
-              "argmax": "npnpnpnpnpnpnppn",
+              "argmax": "npnppnpnpnpnpnpn",
               "max_over_canonical": "1.63184644619",
               "canonical_is_min": false,
               "canonical_is_max": false,
@@ -324,9 +325,9 @@
               "N": 3,
               "n_orderings": 20,
               "canonical": "pppnnn",
-              "argmin": "ppnnnp",
+              "argmin": "pnnnpp",
               "min_over_canonical": "0.829508262874",
-              "argmax": "nppnpn",
+              "argmax": "npnppn",
               "max_over_canonical": "1.31516106124",
               "canonical_is_min": false,
               "canonical_is_max": false,
@@ -340,7 +341,7 @@
               "canonical": "ppppnnnn",
               "argmin": "pnnnnppp",
               "min_over_canonical": "0.829508262874",
-              "argmax": "nppnpnpn",
+              "argmax": "npnpnppn",
               "max_over_canonical": "1.37365847894",
               "canonical_is_min": false,
               "canonical_is_max": false,
@@ -352,9 +353,9 @@
               "N": 6,
               "n_orderings": 924,
               "canonical": "ppppppnnnnnn",
-              "argmin": "pnnnnnnppppp",
+              "argmin": "pppppnnnnnnp",
               "min_over_canonical": "0.829508262874",
-              "argmax": "nppnpnpnpnpn",
+              "argmax": "npnpnpnpnppn",
               "max_over_canonical": "1.49857481513",
               "canonical_is_min": false,
               "canonical_is_max": false,
@@ -382,7 +383,7 @@
               "canonical": "ppppppppnnnnnnnn",
               "argmin": "pppnnnnnnnnppppp",
               "min_over_canonical": "0.829508262874",
-              "argmax": "nppnpnpnpnpnpnpn",
+              "argmax": "npnpnpnpnppnpnpn",
               "max_over_canonical": "1.63485066411",
               "canonical_is_min": false,
               "canonical_is_max": false,
@@ -472,15 +473,15 @@
           "Z": 1,
           "N": 2,
           "in_production_table": true,
-          "B_pred_MeV_production": "5.514391",
-          "B_AME_MeV": "8.481821",
+          "B_pred_MeV_production": "5.956382",
+          "B_AME_MeV": "8.481796",
           "n_reachable_multisets": 2,
           "ratio_min": "1.0",
           "ratio_max": "1.259154763",
           "dB_min_MeV": "-0.8628758",
           "dB_max_MeV": "0.0",
           "spread_MeV": "0.8628758",
-          "spread_pct_of_B_AME": "10.17323761734942"
+          "spread_pct_of_B_AME": "10.1732676028549"
         },
         {
           "atom": "3He",
@@ -517,22 +518,22 @@
           "Z": 3,
           "N": 3,
           "in_production_table": true,
-          "B_pred_MeV_production": "11.607590",
-          "B_AME_MeV": "31.994000",
+          "B_pred_MeV_production": "32.795262",
+          "B_AME_MeV": "31.993987",
           "n_reachable_multisets": 7,
           "ratio_min": "0.8295082629",
           "ratio_max": "1.315161061",
           "dB_min_MeV": "-1.0258289",
           "dB_max_MeV": "0.69992267",
           "spread_MeV": "1.7257516",
-          "spread_pct_of_B_AME": "5.3939851510173331"
+          "spread_pct_of_B_AME": "5.3939873427356383"
         },
         {
           "atom": "7Li",
           "Z": 3,
           "N": 4,
           "in_production_table": true,
-          "B_pred_MeV_production": "15.050974",
+          "B_pred_MeV_production": "37.240240",
           "B_AME_MeV": "39.244500",
           "n_reachable_multisets": 8,
           "ratio_min": "0.8295082629",
@@ -547,7 +548,7 @@
           "Z": 4,
           "N": 5,
           "in_production_table": true,
-          "B_pred_MeV_production": "19.819265",
+          "B_pred_MeV_production": "50.137143",
           "B_AME_MeV": "58.165000",
           "n_reachable_multisets": 11,
           "ratio_min": "0.8295082629",
@@ -562,7 +563,7 @@
           "Z": 6,
           "N": 6,
           "in_production_table": true,
-          "B_pred_MeV_production": "25.912465",
+          "B_pred_MeV_production": "73.153174",
           "B_AME_MeV": "92.162000",
           "n_reachable_multisets": 16,
           "ratio_min": "0.8295082629",
@@ -577,7 +578,7 @@
           "Z": 8,
           "N": 8,
           "in_production_table": true,
-          "B_pred_MeV_production": "35.449048",
+          "B_pred_MeV_production": "116.630102",
           "B_AME_MeV": "127.619000",
           "n_reachable_multisets": 22,
           "ratio_min": "0.8295082629",
@@ -592,7 +593,7 @@
           "Z": 20,
           "N": 20,
           "in_production_table": true,
-          "B_pred_MeV_production": "92.668545",
+          "B_pred_MeV_production": "300.432300",
           "B_AME_MeV": "342.052000",
           "n_reachable_multisets": 58,
           "ratio_min": "0.8295082629",
@@ -607,7 +608,7 @@
           "Z": 26,
           "N": 30,
           "in_production_table": true,
-          "B_pred_MeV_production": "135.051829",
+          "B_pred_MeV_production": "406.336481",
           "B_AME_MeV": "492.254000",
           "n_reachable_multisets": 77,
           "ratio_min": "0.8295082629",
@@ -631,15 +632,15 @@
         "ratio": "T_npn_over_pnn",
         "measured": "1.258976624909173",
         "closed_form": "1.258976624909173",
-        "rel_diff": "1.43956e-50"
+        "rel_diff": "4.92315e-17"
       },
       {
         "source": "wenzl_bridge_y_cache",
         "convention": "strict_averaged",
         "ratio": "He3_pnp_over_ppn",
-        "measured": "0.8293909084880152",
+        "measured": "0.8293909084880151",
         "closed_form": "0.8293909084880152",
-        "rel_diff": "6.83087e-51"
+        "rel_diff": "4.92315e-17"
       },
       {
         "source": "wenzl_bridge_y_closed_form",
@@ -647,15 +648,15 @@
         "ratio": "T_npn_over_pnn",
         "measured": "1.258976624909173",
         "closed_form": "1.258976624909173",
-        "rel_diff": "4.80178e-50"
+        "rel_diff": "4.92315e-17"
       },
       {
         "source": "wenzl_bridge_y_closed_form",
         "convention": "strict_averaged",
         "ratio": "He3_pnp_over_ppn",
-        "measured": "0.8293909084880152",
+        "measured": "0.8293909084880151",
         "closed_form": "0.8293909084880152",
-        "rel_diff": "8.15763e-51"
+        "rel_diff": "4.92315e-17"
       }
     ],
     "two_live_conventions": {

@@ -191,7 +191,8 @@ REF = {
 def part1(use_snappy):
     import mpmath as mp
     from _precision import COMPUTE_DPS
-    mp.mp.dps = COMPUTE_DPS
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(COMPUTE_DPS, mp.mp.dps))
     print("=" * 96)
     print("PART 1  closures of (σ₀σ₁⁻¹)^k ⊂ B₃: exact Jones polynomial, three methods vs KnotInfo")
     print("=" * 96)
@@ -246,7 +247,8 @@ def part1(use_snappy):
     print(f"  4_1   = 6 Л(π/3)        = {mp.nstr(v41, 30)}")
     print(f"  L6a4  = 16 Л(π/4) = 8 G = {mp.nstr(vbor, 30)}   (8·Catalan = {mp.nstr(8 * mp.catalan, 30)})")
     print(f"  brief values 2.029883212819307 / 7.327724753381770 agree to "
-          f"{mp.nstr(abs(v41 - mp.mpf('2.029883212819307')), 3)} / {mp.nstr(abs(vbor - mp.mpf('7.327724753381770')), 3)}")
+          f"{mp.nstr(abs(v41 - mp.mpf('2.029883212819307')), 3)} / "
+          f"{mp.nstr(abs(vbor - mp.mpf('7.327724753381770')), 3)}")  # vol-audit: quoted (brief's figure, off at digit 11)
     if use_snappy:
         import snappy
         print("  SnapPy (numerical, quad-double ManifoldHP; identification + volume, NOT an exact number):")
@@ -307,7 +309,8 @@ def cut_structure(letters, A):
 def part3(use_snappy, full_max=512, n_sample=64, seed=20261130):
     import mpmath as mp
     from _precision import COMPUTE_DPS
-    mp.mp.dps = COMPUTE_DPS
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(COMPUTE_DPS, mp.mp.dps))
     import mass_at_3A_proper as M
     from q_parameter import Q_MP as q
     hval = q - 1 / q

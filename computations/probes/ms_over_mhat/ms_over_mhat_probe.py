@@ -13,9 +13,9 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
 set_compute_dps(70)
-from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin
+from qou_substrate.constants import Q_MP  # proton pin
 
-q = mp.mpf(Q_50_DIGIT_STR)
+q = Q_MP
 qi = lambda n: (q**n - q**(-n)) / (q - 1/q)
 vol41 = 2 * mp.clsin(2, mp.pi / 3)          # Vol(4_1) = 2 Cl2(pi/3)
 hbar = 1 - 1/q

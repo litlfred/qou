@@ -181,17 +181,17 @@ def main() -> int:
 
     # ── Sub-test 1: §8 literal form swing (proton ↔ muon) ───────────────
     print("  [§8 sub-test 1 — form swing proton↔muon (< 1% ⇒ anchor-stable)]")
-    max_swing_pct = 0.0
+    max_swing_pct = mpf(0)
     swings = {}
     for k in (6, 7, 8, 9, 10):
         if cf_p[k] == 0:
-            swing_pct = 0.0
+            swing_pct = mpf(0)
         else:
-            swing_pct = float((cf_p[k] - cf_m[k]) / abs(cf_p[k]) * 100)
+            swing_pct = (cf_p[k] - cf_m[k]) / abs(cf_p[k]) * mpf(100)
         swings[k] = swing_pct
         max_swing_pct = max(max_swing_pct, abs(swing_pct))
-    form_anchor_stable = max_swing_pct < MAX_SWING_PCT
-    print(f"    max |swing| over c_6..c_10 = {max_swing_pct:.3e}%  "
+    form_anchor_stable = bool(max_swing_pct < mpf(str(MAX_SWING_PCT)))
+    print(f"    max |swing| over c_6..c_10 = {float(max_swing_pct):.3e}%  "
           f"({'STABLE' if form_anchor_stable else 'UNSTABLE'})")
     print()
 
@@ -201,12 +201,13 @@ def main() -> int:
     match_pct = {}
     pattern_breaks_at = None
     free_match = True
+    max_prod_match = mpf(str(MAX_PRODUCTION_MATCH_PCT))
     for k in (6, 7, 8, 9, 10):
         cf = cf_p[k]
         c = corr[k]
-        err_pct = float(abs((cf - c) / c) * 100) if c != 0 else float("inf")
+        err_pct = (abs((cf - c) / c) * mpf(100)) if c != 0 else mp.inf
         match_pct[k] = err_pct
-        matches = err_pct < MAX_PRODUCTION_MATCH_PCT
+        matches = bool(err_pct < max_prod_match)
         role = "APPLIED" if k in APPLIED_RUNGS else "FREE"
         if k in FREE_RUNGS:
             free_match = free_match and matches
@@ -214,7 +215,7 @@ def main() -> int:
                 pattern_breaks_at = k
         print(f"    c_{k:<3}{mp.nstr(cf, 6):>14}{mp.nstr(c, 6):>16}"
               f"{mp.nstr(raw[k], 6):>16}  {role:<8} "
-              f"{'MATCH' if matches else 'MISS'} ({err_pct:.2g}%)")
+              f"{'MATCH' if matches else 'MISS'} ({float(err_pct):.2g}%)")
     print()
 
     # ── Verdict ─────────────────────────────────────────────────────────
@@ -222,16 +223,16 @@ def main() -> int:
     print(" VERDICT")
     print("=" * 78)
     print(f"  Silver exactness: {'✓ all c_6..c_10' if silver_ok else '✗'}")
-    print(f"  Form anchor-stability (swing {max_swing_pct:.1e}% < 1%): "
+    print(f"  Form anchor-stability (swing {float(max_swing_pct):.1e}% < 1%): "
           f"{'✓ STABLE' if form_anchor_stable else '✗'}")
     print(f"  APPLIED rungs c_6/c_7 recovered by bias correction "
-          f"({match_pct[6]:.2g}%, {match_pct[7]:.2g}%) — self-consistency, NOT")
+          f"({float(match_pct[6]):.2g}%, {float(match_pct[7]):.2g}%) — self-consistency, NOT")
     print(f"    independent validation (these forms are imposed in the extraction).")
     if pattern_breaks_at is not None:
         print(f"  ★ Pell-Lucas pattern BREAKS at the first FREE rung c_{pattern_breaks_at}:")
         print(f"    closed = {mp.nstr(cf_p[pattern_breaks_at], 6)} vs bias-corrected "
               f"= {mp.nstr(corr[pattern_breaks_at], 6)} "
-              f"({match_pct[pattern_breaks_at]:.2g}% off).")
+              f"({float(match_pct[pattern_breaks_at]):.2g}% off).")
     print()
     print("  → EMPIRICAL — SILVER-ANCHORED. The closed forms are exact only at the")
     print("  silver structural anchor; the free-rung extraction (c_8+) does not")
@@ -245,8 +246,8 @@ def main() -> int:
     )
     wb.add_assertion(
         "c6_c7_applied_forms_recovered_by_bias_correction",
-        computed=(match_pct[6] < MAX_PRODUCTION_MATCH_PCT
-                  and match_pct[7] < MAX_PRODUCTION_MATCH_PCT), expected=True,
+        computed=bool(match_pct[6] < max_prod_match
+                      and match_pct[7] < max_prod_match), expected=True,
         source="The bias-corrected extraction recovers the c_6=4·b² and c_7=-8 "
                "forms that the extraction IMPOSES (self-consistency of the "
                "bias-correction method; NOT an independent validation).",
@@ -278,10 +279,11 @@ def main() -> int:
         wb.add_data(f"c{k}_bias_corrected_q0", mp.nstr(corr[k], 24))
         wb.add_data(f"c{k}_raw_q0", mp.nstr(raw[k], 24))
         wb.add_data(f"c{k}_silver_exact", str(SILVER_EXACT[k]))
-        wb.add_data(f"c{k}_match_pct_vs_corrected", match_pct[k])
+        wb.add_data(f"c{k}_match_pct_vs_corrected",
+                    mp.nstr(match_pct[k], 30) if mp.isfinite(match_pct[k]) else "inf")
         wb.add_data(f"c{k}_role", "applied" if k in APPLIED_RUNGS else "free")
-        wb.add_data(f"c{k}_form_swing_pct", swings[k])
-    wb.add_data("max_form_swing_pct", max_swing_pct)
+        wb.add_data(f"c{k}_form_swing_pct", mp.nstr(swings[k], 30))
+    wb.add_data("max_form_swing_pct", mp.nstr(max_swing_pct, 30))
     wb.add_data("form_anchor_stable", form_anchor_stable)
     wb.add_data("free_rungs_match_pattern", free_match)
     if pattern_breaks_at is not None:
@@ -298,9 +300,9 @@ def main() -> int:
     wb.add_data("verdict", (
         "EMPIRICAL — SILVER-ANCHORED. Against PR #1824's bias-corrected q₀ "
         "extraction: the c_6/c_7 forms (which the extraction IMPOSES) are "
-        f"recovered (self-consistency, {match_pct[6]:.2g}%/{match_pct[7]:.2g}%), "
+        f"recovered (self-consistency, {float(match_pct[6]):.2g}%/{float(match_pct[7]):.2g}%), "
         f"but {break_clause}. The forms are anchor-stable (swing "
-        f"{max_swing_pct:.2e}% < 1%) and EXACT only at the silver structural "
+        f"{float(max_swing_pct):.2e}% < 1%) and EXACT only at the silver structural "
         "anchor; they are not q₀ production coefficients. Stays empirical — "
         "silver-anchored, no production wire (§8). Falsification test; no fit, "
         "no production change."

@@ -36,10 +36,9 @@
    "in-paper": 6
   },
   "by_lean_status": {
-   "proved-here": 2,
-   "doc-cited-in-lean-unlinked-claim": 4
+   "doc-cited-in-lean-unlinked-claim": 6
   },
-  "needs_lean_proof": 4
+  "needs_lean_proof": 6
  },
  "candidates": [
   {
@@ -67,8 +66,8 @@
    "claim_id": "sigma12-065#theorem:1",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringHauptmodulGate.lean:hauptmodul_sextic_root",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/TrBIntegerTracePrune.lean:trace_intMatrix_eq_intCast"
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringHulekCraig.lean:dye_hulekCraig",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringHulekCraig.lean:dye_eq_zero_iff_inv"
    ],
    "needs_lean_proof": false
   },
@@ -93,11 +92,11 @@
    "block_id": "thm-sec-012-01",
    "block_iri": "library/sigma12-065/blocks/thm-sec-012-01",
    "claim_id": "sigma12-065#theorem:2",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `std_S4_fixed_is_one_dimensional`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "lemma",
@@ -120,13 +119,14 @@
    "block_id": "lem-sec-015-01",
    "block_iri": "library/sigma12-065/blocks/lem-sec-015-01",
    "claim_id": "sigma12-065#lemma:1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringHauptmodulGate.lean:hauptmodul_sextic_root",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/TrBIntegerTracePrune.lean:trace_intMatrix_eq_intCast"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSpinStructure.lean:torsion_of_fixed",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSpinStructure.lean:two_mul_torsion"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved, over any ring: if sigma has order N, fixes no nonzero vector and keeps the lattice, and 2K is fixed modulo the lattice, then K is a 2N-torsion point. For Bring's curve the points fixed by the order-5 automorphism are the 25 pairs of residues (`fixed_sub_mem_iff`, `exists_fixed`). Not proved: that sigma fixes 2K_Q modulo the lattice.",
+   "lean_updated": "2026-12-23 qou-tnz4 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
   },
   {
    "kind": "remark",
@@ -171,13 +171,13 @@
    "block_id": "cor-sec-015-03",
    "block_iri": "library/sigma12-065/blocks/cor-sec-015-03",
    "claim_id": "sigma12-065#corollary:1",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringHauptmodulGate.lean:hauptmodul_sextic_root",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/TrBIntegerTracePrune.lean:trace_intMatrix_eq_intCast"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSpinStructure.lean:integral_torsion"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved, over any ring: if K_Q and K_{psi(Q)} are 2N-torsion points and 2K_{psi(Q)} - 2K_Q is 2(g-1) times the integral modulo the lattice, the integral is a 2N(g-1)-torsion point. Not proved: the base-point formula for K_Q.",
+   "lean_updated": "2026-12-23 qou-tnz4 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
   },
   {
    "kind": "theorem",
@@ -229,13 +229,14 @@
    "block_id": "thm-sec-016-02",
    "block_iri": "library/sigma12-065/blocks/thm-sec-016-02",
    "claim_id": "sigma12-065#theorem:4",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional",
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringHauptmodulGate.lean:hauptmodul_sextic_root",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/TrBIntegerTracePrune.lean:trace_intMatrix_eq_intCast"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSpinStructure.lean:existsUnique_invariant_refinement",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSpinStructure.lean:spin_eq_zero_on_half"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the intersection form of the Riera-Rodriguez action modulo 2 has exactly one invariant quadratic refinement, already under the order-5 automorphism, and it is even. Not proved: that spin structures correspond to refinements (Johnson 1980).",
+   "lean_updated": "2026-12-23 qou-tnz4 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
   },
   {
    "kind": "remark",

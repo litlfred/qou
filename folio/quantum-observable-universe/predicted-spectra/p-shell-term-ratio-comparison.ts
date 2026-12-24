@@ -8,6 +8,7 @@ export default remark({
   cites: ["condon-shortley1935", "fock1935", "layzer1959", "sansonetti-martin2005"],
   tags: ["atomic-spectra", "term-energies", "carbon", "oxygen", "comparison", "zero-fit", "preregistered"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: (`computations/p-shell-term-ratio.witness.json`)" },
     {
       kind: "caveat",
       date: "2026-12-11",

@@ -16,7 +16,8 @@ $m_{12} = 3$, the length of the braid relation.
 
 (2) For a simply laced Coxeter matrix the Cartan matrix is
 $a_{ij} = -2\cos(\pi/m_{ij})$ for $i \neq j$ and $a_{ii} = 2$. With
-$m_{12} = 3$, $a_{12} = a_{21} = -2\cos(\pi/3) = -1$, which is the matrix stated.
+$m_{12} = 3$, $a_{12} = a_{21} = -2\cos(\pi/3) = -1$, which is the matrix stated: $\zeta = e^{i\pi/3}$
+satisfies $\zeta(1 - \zeta) = 1$, so $2\cos(\pi/3) = \zeta + \zeta^{-1} = 1$.
 
 (3) Realise the Cartan matrix by simple roots with
 $\langle \alpha_i, \alpha_j\rangle = a_{ij}$. The simple reflection
@@ -44,12 +45,14 @@ $(\lambda_1, \lambda_2) = (n_1 - n_3,\ n_2 - n_3)$, with $n_i$ counting the basi
 $e_1, e_2, e_3$ give $(1,0), (0,1), (-1,-1)$, and the formulas
 $I_3 = \tfrac12(\lambda_1 - \lambda_2)$, $Y = \tfrac13(\lambda_1 + \lambda_2)$
 send them to $(\tfrac12, \tfrac13)$, $(-\tfrac12, \tfrac13)$, $(0, -\tfrac23)$,
-the vertices of an equilateral triangle centred at the origin. The weights of
+the vertices of a triangle centred at the origin, with sides $1$, $\tfrac{\sqrt5}{2}$, $\tfrac{\sqrt5}{2}$ in these plain coordinates; rescaling $Y$ by $\tfrac{\sqrt3}{2}$, which gives the Killing-form metric on the weight plane, makes it equilateral. The weights of
 $\mathbf{3} \otimes \bar{\mathbf{3}}$ are the differences of two of these
 vertices: the six nonzero differences are the roots, a regular hexagon, and
-the three zero differences contribute $0$ three times, of which one is the
-trace (singlet) and two remain in the adjoint, giving multiplicity $2$ at the
-origin.
+the three zero differences contribute $0$ three times. The evaluation
+$e_b \otimes e_c^* \mapsto \delta_{bc} (-q)^{-b}$, with $b, c = 0, 1, 2$, commutes with $U_q(\mathfrak{sl}_3)$, and its kernel
+is the adjoint. It vanishes on the six vectors $e_b \otimes e_c^*$, $b \neq c$, so each root keeps multiplicity
+$1$. On the span of the three $e_b \otimes e_b^*$ it is a linear form with unit coefficients, so its
+kernel there is free of rank $2$: one zero weight is the singlet and two remain in the adjoint.
 
 The labelling of irreducibles by dominant weights belongs to the
 Schur--Weyl partner $U_q(\mathfrak{sl}_3)$, whose weights are the ones computed

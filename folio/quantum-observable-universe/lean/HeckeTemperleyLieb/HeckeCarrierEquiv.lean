@@ -216,12 +216,12 @@ noncomputable def carrierEquiv (q qi Q c d : K) (n : ℕ)
 
 /-! ## The specialisation: skein at `q` is Iwahori at `q²` -/
 
-/-- **`H^skein_n(q) ≃ₐ H^Iwahori_n(q²)`** over a field, for `q ≠ 0`.
+/-- **`H^skein_n(q) ≃ₐ H^Iwahori_n(q²)`** over a commutative ring, for `q * qi = 1`.
 
-    The parameter moves, not the ring: `Q = q²` and `c = q⁻¹`, both already in `K`. -/
-noncomputable def skeinIwahoriEquiv {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ) :
-    Hecke K q q⁻¹ n ≃ₐ[K] IwahoriHecke K (q ^ 2) n :=
-  carrierEquiv K q q⁻¹ (q ^ 2) q⁻¹ q n
-    (by field_simp) (by field_simp) (by field_simp)
+    The parameter moves, not the ring: `Q = q²` and `c = q⁻¹`, both already in `R`. -/
+noncomputable def skeinIwahoriEquiv {R : Type*} [CommRing R] {q qi : R} (hqi : q * qi = 1)
+    (n : ℕ) : Hecke R q qi n ≃ₐ[R] IwahoriHecke R (q ^ 2) n :=
+  carrierEquiv R q qi (q ^ 2) qi q n (by linear_combination q * hqi)
+    (by linear_combination (q * qi) * hqi) hqi
 
 end QOU.SchurWeyl

@@ -75,7 +75,7 @@ for s in range(sub.shape[0]):
     allscalar &= ok
 print("ALL W-preserving intertwiners scalar on 3(x)3 over Q(q):", allscalar)
 import os
-json.dump({"producer": "computations/eightfold/quantum_g2_braiding_on_colour_triplet_probe.py",
+json.dump({"scriptFile": "computations/eightfold/quantum_g2_braiding_on_colour_triplet_probe.py",
            "bean": "qou-cb3r", "arithmetic": "sympy DomainMatrix over QQ(q) (exact, generic q)",
            "q0Anchor": "independent",
            "q0AnchorReason": "exact sympy DomainMatrix over QQ(q) with q a free symbol; no substrate q0 is read or substituted",

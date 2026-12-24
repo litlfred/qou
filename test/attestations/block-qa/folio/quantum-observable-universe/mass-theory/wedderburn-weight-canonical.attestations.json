@@ -90,6 +90,24 @@
         "reviewed_at": "2026-12-07T20:10:27.966Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "wedderburn_weight_canonical over real q > 0: β h = -C for β = -½w̃, C = w̃h/2; w̃_μ(q) > 0 and β < 0; and a Wenzl cell-product weight on a diagram with a third row is 0 ≠ w̃_μ(q) (the content -2 factor vanishes, now proved by linear_combination rather than field_simp)."
+      },
+      {
+        "field_hash": {
+          "md": "dd57c3d67929",
+          "ts": "5e3b2bffafcd",
+          "lean": "3bc7fd1fc487",
+          "lean_statement": "cad2303210c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:30:30.565Z",
+        "reviewed_sha": "23af8071085576922f39f5b647d930b8aa1d44ff",
+        "evidence": "Only a name changed: C = w h/2 is called the trace-scaled weight, not the LP shadow price, which it is not (prop:partition-shadow-prices). The relation beta h = -C, positivity, and y = 0 on shapes with a third row are the conjuncts of QOU.MassTheory.Backing.WedderburnWeightCanonical.wedderburn_weight_canonical, unchanged.",
+        "notes": "Asked for by the independent reader of PR 17515."
       }
     ],
     "milnor-amalgamated-flow": [

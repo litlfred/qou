@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L952",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L952"
+      "ref": "docs/coordination/owner-rulings.md#L1155",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1155"
     },
     {
       "kind": "card",
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 952"
+      "note": "from owner-rulings.md line 1155"
     }
   ],
   "summary": "Keep the three `sim:knot-periodic-table` views the page cannot draw yet (magic-numbers, transfer-matrix, shell-eigenvalues) until the page can; the periodic-table rebuild adds…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L952",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1155",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jimbo-braiding-commutes-with-coproducts",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jimbo-braiding-commutes-with-coproducts",
+  "kind": "proposition",
+  "title": "On $n$ strands the Jimbo braiding commutes with the $U_q(\\mathfrak{gl}_d)$ coproducts",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colour-singlet-flavour-generator",
+    "papers/quantum-observable-universe/blocks/prop-colour-singlet-invariants"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jimbo-braiding-commutes-with-coproducts"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "braid-group",
+    "colour",
+    "hecke-algebra",
+    "quantum-group"
+  ],
+  "leanRef": "qou:QOU.Braiding.JimboCoproduct.jimbo_braiding_commutes_with_coproducts",
+  "text": "jimbo-braiding-commutes-with-coproducts.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-gromov-thurston-volume",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:gromov-thurston-volume",
+  "kind": "theorem",
+  "title": "The volume of a closed hyperbolic 3-manifold is its simplicial volume times the regular ideal tetrahedron (Gromov, Thurston)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-straight-volume-fundamental-cycle",
+    "papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gromov-thurston-volume"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/gromov1982"
+  ],
+  "tags": [
+    "simplicial-volume",
+    "hyperbolic-volume",
+    "smearing",
+    "straightening",
+    "regular-ideal-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.exists_volume_eq_mul_simplicialVolume",
+  "text": "gromov-thurston-volume.md",
+  "provenance": "authored"
+}

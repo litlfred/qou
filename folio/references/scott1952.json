@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "scott1952",
+  "type": "article-journal",
+  "title": "LXXXII. The binding energy of the Thomas-Fermi atom",
+  "author": [
+    {
+      "family": "Scott",
+      "given": "J. M. C."
+    }
+  ],
+  "container-title": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+  "volume": "43",
+  "issue": "343",
+  "page": "859-867",
+  "issued": {
+    "date-parts": [
+      [
+        1952
+      ]
+    ]
+  },
+  "DOI": "10.1080/14786440808520234",
+  "note": "The Scott correction to the Thomas-Fermi binding energy. Citation only, no full text (added 2026-12-22 for thm:isobaric-perturbation-wigner-and-atomic-rearrangement, RT-3 pass 28)."
+}

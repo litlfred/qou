@@ -1,31 +1,31 @@
 {
   "engine": "mpmath (80 dps)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-23T21:10:44.806050+00:00",
-  "commitSha": "9987cd1b81b2104791674b3ae91bb413b9235c37",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T19:38:35.851635+00:00",
+  "commitSha": "d728f3c2caa720c205be8ce712543d95f28d31ce",
   "assertions": [
     {
       "name": "q0_at_80_matches_Q_MP",
-      "computed": "7.7371835869339141800537452711683021760592669107032849756987107952944826886127401e-72",
+      "computed": "7.73718358693391418005374527116830217605926691070328497569871e-72",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-65",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-65",
       "source": "qou_substrate.constants"
     },
     {
       "name": "lean_fig8_21_trace_and_closed_form_exact",
-      "computed": "2.6355494858076308060871435128175047519274903455921268875194407562770360727424399e-81",
+      "computed": "2.63554948580763080608714351281750475192749034559212688751944e-81",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-73",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-73",
       "source": "InhomogeneousLeptonLoopResolvent.fig8_21_trace, tauFigureEight_closed_form, tauFigureEight_bar"
     },
     {
       "name": "lean_unit_ratio_gt_six_and_split_exact",
-      "computed": "2.6988026734670139454332349571251248659737501138863379328199073344276849384882585e-79",
+      "computed": "2.69880267346701394543323495712512486597375011388633793281991e-79",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "InhomogeneousLeptonLoopResolvent.unit_ratio_gt_six & half_div_tauElectron_lt_one"
     },
     {
@@ -33,15 +33,15 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "InhomogeneousLoopResolvent.carrier_ratio_of_electron_unit_alg"
     },
     {
       "name": "lean_murakami_cone_window_and_riley_unit_norm_exact",
-      "computed": "1.054219794323052322434857405127001900770996138236850755007776302510814429096976e-81",
+      "computed": "1.05421979432305232243485740512700190077099613823685075500778e-81",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-72",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-72",
       "source": "InhomogeneousLeptonLoopResolvent.reidemeisterDisc41_eq_wCoord, riley_longitude_unit_norm_identity, reidemeisterTorsionAbsSq_excess_pos"
     },
     {
@@ -49,7 +49,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "InhomogeneousLeptonLoopResolvent.universal_qed_self_energy_cancels & fig8_21_trace_neg_of_le_five_fourths"
     },
     {
@@ -57,31 +57,29 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-73",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-73",
       "source": "5_2 ideal triangulation z^3 - z^2 + 1 = 0, Vol(5_2) = 3 D(z) = 2.828122088..."
     }
   ],
   "allPassed": true,
-  "durationMs": 436,
+  "durationMs": 81,
   "computation": "w6-inhomogeneous-lepton-resolvent",
   "scriptFile": "w6_inhomogeneous_lepton_resolvent_probe.py",
-  "scriptHash": "a3d2436e22ac",
-  "scriptCommitSha": "9987cd1b81b2104791674b3ae91bb413b9235c37",
+  "scriptHash": "5f070687ae40",
+  "scriptCommitSha": "d728f3c2caa720c205be8ce712543d95f28d31ce",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -262,6 +260,6 @@
     }
   },
   "q0Anchor": "proton",
-  "q0AnchorReason": "Canonical proton pin q_0 = q_at(80) held fixed per owner gate qou-eic1; muon pin q_muon_at(80) recorded strictly as a labelled comparison datum.",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "Canonical proton pin q_0 = q_at(80) held fixed per owner gate qou-eic1; muon pin q_muon_at(80) recorded strictly as a labelled comparison datum."
 }

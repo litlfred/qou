@@ -21,7 +21,8 @@ This file proves three things, all algebraic over `ℚ`.
 3. **The descent step** (`exists_rational_lift`). Let `Φ` have constant term `1` and `d ≥ 1`.
    The extensions `Φ + x`, `x ∈ FF d`, that are associators in `U4 (d + 1)` are exactly the
    solutions of an inhomogeneous `ℚ`-linear system `assocLin x = −assocDefect Φ`
-   (`assocU4_add_iff`). If that system is solvable after base change to some field `K ⊇ ℚ`
+   (`assocU4_add_iff`). If that system is solvable after base change to some nontrivial commutative
+   `ℚ`-algebra `K`
    (the named hypothesis `SolvableOver K d E Φ`), it is solvable over `ℚ`; conversely a rational
    solution gives a `K`-solution for every `K` (`solvableOver_of_lift`).
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "furey2026nested",
+  "type": "article-journal",
+  "title": "Standard Model Symmetries and the Nested Embeddings of $\\mathbb{R}\\subset\\mathbb{C}\\subset\\mathbb{H}\\subset\\mathbb{O}$",
+  "author": [
+    {
+      "family": "Furey",
+      "given": "N."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2026.141078",
+  "URL": "https://arxiv.org/abs/2607.18450",
+  "note": "arXiv:2607.18450 (submitted 20 Jul 2026; v3 listed), report HU-EP-26/24. Journal from DOI prefix; volume/pages unverified. TeX source read 2026-12-19 (Sections Centralizers, Electroweak symmetry breaking, Lie-Jordan splitting, Extracting symmetries; outline of the rest). EWSB as B_H = L_H (x) R_H -> C (x) C, i.e. M_2(C) -> C + C, with idempotents P_{H1,2} = (1 -+ L_{e3} R_{e3})/2. HUMAN-REVIEW: unreviewed."
+}

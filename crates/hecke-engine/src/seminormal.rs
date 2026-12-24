@@ -723,7 +723,7 @@ mod tests {
         // Trivial rep V_(n): dim 1, all sigma act as q.  So
         // chi_(n)(σ_1) = q, chi_(n)(σ_1²) = q², chi_(n)(σ_1⁻¹) = 1/q
         // (since σ·σ⁻¹ = 1 and σ acts as q on the trivial rep).
-        let q = 1.10998;
+        let q = crate::gram::Q_0;
         let chi_pos = chi_lambda_braid(&[3], &[(1, 1)], q);
         assert!((chi_pos - q).abs() < 1e-10, "chi_(3)(σ₁) = q = {q}; got {chi_pos}");
         let chi_neg = chi_lambda_braid(&[3], &[(-1, 1)], q);

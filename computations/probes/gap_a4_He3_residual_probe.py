@@ -37,9 +37,10 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
+from codata_constants import M_HE3_MEV_VALIDATION, M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 from closed_form_tau_M import compute_tau_M_nucleon_H3, closed_form_tau_M  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
@@ -48,12 +49,13 @@ COMPUTE_DIR = HERE.parent
 
 Q_0_50DPS = Q_50_DIGIT_STR
 
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 M_P_MEV = mp.mpf(M_P_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
 M_N_MEV = mp.mpf(M_N_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
-M_HE3_MEV = mp.mpf("2808.39160743")
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
+M_HE3_MEV = mp.mpf(M_HE3_MEV_VALIDATION)  # CODATA 2022 helion (codata_constants registry)
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
+VOL_HE3 = atom_volume(2, 1)  # mean closure volume (bean qou-a3lh)
 
 
 def q_number_sym(n: int, q: sp.Expr) -> sp.Expr:
@@ -97,9 +99,9 @@ def main() -> int:
     w.set_audit_only("docs/audits/2026-06-05-gap-a4-L1-retrospective.md")
     w.set_description(
         "GAP-A-4 §4 direction 3 probe: investigate the L1b ³He "
-        "-18.15 % NEAR-MATCH (the only sub-25 % row in PR #1874's "
-        "6×3 grid).  Tests ~15 closed-form substrate quantities "
-        "against the residual_ratio λ_emp/L1b = 1.2218 to see if a "
+        "residual (PR #1874 recorded -18.15 % on 12.554, not a volume; "
+        "bean qou-a3lh).  Tests ~15 closed-form substrate quantities "
+        "against the residual_ratio λ_emp/L1b to see if a "
         "clean structural factor explains the gap.  No fitting; "
         "each candidate is a fixed closed-form expression at q₀."
     )
@@ -108,11 +110,11 @@ def main() -> int:
     q_sym = sp.Symbol("q", positive=True)
 
     # Compute L1b(³He) and λ_emp(³He) precisely
-    A_he3 = (VOL_PHASE4_Z2 / evaluate(q_number_sym(8, q_sym), q_0)
+    A_he3 = (VOL_HE3 / evaluate(q_number_sym(8, q_sym), q_0)
              * evaluate(q_number_sym(3, q_sym) ** 2, q_0)
              * evaluate((sp.sqrt(q_sym) + 1 / sp.sqrt(q_sym)) ** 4, q_0))
-    L1b_he3 = A_he3 * VOL_PHASE4_Z2 / VOL_BORROMEAN_8G * hbar_q_sq(q_0)
-    lambda_emp_he3 = M_HE3_MEV * hbar_q_sq(q_0) / (M_E_MEV * VOL_PHASE4_Z2)
+    L1b_he3 = A_he3 * VOL_HE3 / VOL_BORROMEAN_8G * hbar_q_sq(q_0)
+    lambda_emp_he3 = M_HE3_MEV * hbar_q_sq(q_0) / (M_E_MEV * VOL_HE3)
     residual_ratio = lambda_emp_he3 / L1b_he3
 
     tau_p_H3 = compute_tau_M_nucleon_H3("p", q_0)
@@ -126,7 +128,7 @@ def main() -> int:
     print(f"  L1b(³He)                   = {float(L1b_he3):.10f}")
     print(f"  λ_emp(³He)                 = {float(lambda_emp_he3):.10f}")
     print(f"  residual_ratio = λ_emp/L1b = {float(residual_ratio):.10f}")
-    print(f"  (matches PR #1874's -18.15 % verdict: "
+    print(f"  ("
           f"1 - 1/r = {float(1 - 1/residual_ratio):.4%})")
 
     w.add_parameter("q_0_50dps", Q_0_50DPS)
@@ -177,7 +179,7 @@ def main() -> int:
     mass_candidates_num: list[tuple[str, mp.mpf]] = [
         ("m_n / m_p",      M_N_MEV / M_P_MEV),
         ("VOL(³He)/VOL(𝓑₃) · ℏ_q²",
-                           VOL_PHASE4_Z2 / VOL_BORROMEAN_8G * hbar_q_sq(q_0)),
+                           VOL_HE3 / VOL_BORROMEAN_8G * hbar_q_sq(q_0)),
     ]
 
     results = []
@@ -287,17 +289,16 @@ def main() -> int:
     for chunk in synthesis.split(". "):
         print(f"    {chunk.strip()}")
 
-    # Sanity assertion: L1b reproduces the PR #1874 -18.15 % rel_err
+    # L1b relative error on the closure volume
     pr1874_rel_err = (L1b_he3 - lambda_emp_he3) / lambda_emp_he3
     w.add_assertion(
-        "L1b_He3_matches_PR1874_value",
-        computed=pr1874_rel_err,
-        expected=-0.1815,
-        tolerance=2e-3,
+        "L1b_He3_on_closure_volume",
+        computed=mp.nstr(pr1874_rel_err, 50),
+        expected="14.5430",
+        tolerance="2e-3",
         source=(
-            "Sanity check: this probe re-derives L1b(³He) from the "
-            "Phase-4 formula and should reproduce PR #1874's -18.15 % "
-            "rel_err verdict to better than 0.2 %."
+            "L1b(³He) relative error on the closure volume (bean qou-a3lh). "
+            "PR #1874 recorded -18.15 % on 12.554, which is not a volume."
         ),
     )
 

@@ -18,10 +18,22 @@ once, at m ~ s* f_max (s* the large-tilt crossing), and P+/N- is ~1e-161 and ~1e
 No fit; nothing wired. This measures; it proves nothing about the kernel for other n.
 """
 import sys
+from pathlib import Path as _Path
 import mpmath as mp
 from math import factorial, comb
 
-mp.mp.dps = 50
+_COMP = _Path(__file__).resolve().parents[1]
+if str(_COMP) not in sys.path:
+    sys.path.insert(0, str(_COMP))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
+
+try:
+    import flint as _flint
+except ImportError:  # pragma: no cover
+    _flint = None
 
 
 def parts(n, m=None):
@@ -66,7 +78,44 @@ def analyse(n, pts=8000, span=10**7):
     fmax = max(g)
     top = mp.log10(span * fmax)
     T = [mp.mpf(10) ** (mp.mpf(k) / pts * top) for k in range(pts + 1)]
-    vals = [a(t) for t in T]
+    if _flint is not None:
+        # Sort by f descending (L[f] = log(1 - 1/f) least negative first).
+        # Certify the sign of a(t) rigorously via 25-dps Arb interval balls;
+        # whenever 0 in s (cancellation or near a zero), fall back to full-dps mpmath a(t).
+        items_desc = sorted(g.items(), key=lambda kv: -kv[0])
+        fast_dps = 25
+        with _flint.ctx.workdps(fast_dps):
+            arb_items = [
+                (_flint.arb(c), _flint.arb(mp.nstr(L[f], fast_dps + 5)), _flint.arb(abs(c)))
+                for f, c in items_desc
+            ]
+            n_it = len(arb_items)
+            suf_abs = [None] * (n_it + 1)
+            acc_abs = _flint.arb(0)
+            suf_abs[n_it] = acc_abs
+            for idx in range(n_it - 1, -1, -1):
+                acc_abs = acc_abs + arb_items[idx][2]
+                suf_abs[idx] = acc_abs
+            vals = []
+            zero_a = _flint.arb(0)
+            tol_a = _flint.arb(10) ** (-8)
+            for t in T:
+                ta = _flint.arb(mp.nstr(t, fast_dps + 5))
+                s = zero_a
+                for idx, (ca, la, _) in enumerate(arb_items):
+                    e = (ta * la).exp()
+                    s = s + ca * e
+                    if (idx & 15) == 15 and idx + 1 < n_it:
+                        tb = suf_abs[idx + 1] * e
+                        if tb < abs(s) * tol_a:
+                            s = s + _flint.arb(0, tb)
+                            break
+                if s.is_finite() and (not (0 in s)):
+                    vals.append(mp.mpf(1) if s > zero_a else mp.mpf(-1))
+                else:
+                    vals.append(a(t))
+    else:
+        vals = [a(t) for t in T]
     zeros = [mp.findroot(a, (T[i], T[i + 1]), solver="anderson")
              for i in range(pts) if vals[i] != 0 and mp.sign(vals[i]) != mp.sign(vals[i + 1])]
     cuts = [1] + [int(mp.ceil(z)) for z in zeros]

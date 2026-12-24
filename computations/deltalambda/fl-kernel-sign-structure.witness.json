@@ -2,7 +2,7 @@
   "schema": "witness/v1",
   "computation": "fl_kernel_sign_structure",
   "description": "Structural narrowings of the \u0394_\u03bb covariance-kernel sign: FKG-on-dominance dead + transpose-parity cannot sign T\u2083 (only kills T\u2082).",
-  "generated": "2026-07-19T03:46:59.361336+00:00",
+  "generated": "2026-12-22T18:47:02.962461+00:00",
   "discipline": "scope-(a) structural narrowing; no fit; nothing wired; no c_k; L2 2/7",
   "cov_all_nonpos": true,
   "cov_values": {
@@ -524,5 +524,14 @@
     }
   },
   "narrowing_A": "f^\u03bb and \u03a3c\u00b2 are BOTH non-monotone on the dominance lattice (extremal at both extremes (k),(1^k); opposite in the middle) \u21d2 no Harris/FKG correlation inequality on dominance order can yield Cov(f,\u03a3c\u00b2) \u2264 0. Complements ruled-out \u03b2-monotonicity (Phase 1).",
-  "verdict": "Kernel still OPEN. Two structural proof-routes further eliminated: FKG-on-dominance (NARROWING A) and transpose-parity-signs-T\u2083 (NARROWING B, now Lean sorry-free). The sign is a genuine middle-vs-extremes concentration effect, order-blind and parity-blind."
+  "verdict": "Kernel still OPEN. Two structural proof-routes further eliminated: FKG-on-dominance (NARROWING A) and transpose-parity-signs-T\u2083 (NARROWING B, now Lean sorry-free). The sign is a genuine middle-vs-extremes concentration effect, order-blind and parity-blind.",
+  "scriptFile": "fl_kernel_sign_structure.py",
+  "scriptHash": "78cf3bd1d47b",
+  "scriptCommitSha": "unknown",
+  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:47:04.599194+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

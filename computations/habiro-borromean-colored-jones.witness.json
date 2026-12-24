@@ -1,9 +1,9 @@
 {
-  "engine": "python 3.11.15 / sympy 1.14.0",
+  "engine": "python 3.13.18 / sympy 1.14.0",
   "scriptFile": "computations/habiro_borromean_colored_jones.py",
-  "commitSha": "c5d9e4ab6fbf6448b6267b9375a96668306665c5",
-  "scriptHash": "dc7cd23a769a",
-  "computedAt": "2026-07-06T19:05:17.521024+00:00",
+  "commitSha": "1a5029d0b24e4a25b51bb71ff798f7e010b23af8",
+  "scriptHash": "6f7f64d19256",
+  "computedAt": "2026-12-22T17:10:31.517300+00:00",
   "description": "Habiro cyclotomic formula for the Borromean colored Jones (diagonal colors), transcribed from GL2011 (arXiv:math/0508100 v6) Appendix A; anchored by exactness at n=1, bar-symmetry n<=6 (amphichirality), Laurent polynomiality, and an independent TL_3 Kauffman-bracket cross-check at n=2",
   "computation": "habiro-borromean-colored-jones",
   "audit_only": true,
@@ -23,5 +23,9 @@
     "A4_laurent_polynomial": true
   },
   "J_B_2": "-s**6 + 3*s**4 - 2*s**2 + 4 - 2/s**2 + 3/s**4 - 1/s**6",
-  "all_ok": true
+  "all_ok": true,
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

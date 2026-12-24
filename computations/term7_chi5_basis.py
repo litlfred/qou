@@ -105,7 +105,11 @@ def dim_q(lam: tuple[int, ...], n: int, q_val: mpf, n_fac_q: mpf) -> mpf:
 
 
 def main() -> None:
-    mp.dps = 60
+    with mp.workdps(max(60, mp.dps)):
+        _main()
+
+
+def _main() -> None:
     q_0 = Q_MP
     A_values = [2, 3, 4, 5, 6]
     height = 6

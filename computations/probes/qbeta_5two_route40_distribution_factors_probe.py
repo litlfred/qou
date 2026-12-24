@@ -71,7 +71,7 @@ import json
 import pathlib
 
 import sympy as sp
-from mpmath import fabs, log, mp, mpf, nstr, pi, polylog, polyroots, quad
+from mpmath import fabs, log, mp, mpf, nstr, pi, polylog, quad
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -79,6 +79,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 X = sp.symbols('X')
@@ -108,7 +109,7 @@ def has_root_in_one_to_inf(coeffs):
     branch cut.  Equivalent to `gen_poly > 0` on `[0,1]` (it is 1 at `z=0`, and
     a real zero at `z` means `1/z >= 1` is a root), and that is how it is
     tested -- so the gate checks the equivalence, not just one side."""
-    rs = polyroots(coeffs, maxsteps=500, extraprec=1500)
+    rs = certified_poly_roots(coeffs)
     by_roots = any(fabs(r.imag) < mpf(10) ** -30 and r.real >= 1 for r in rs)
     lo = min(gen_poly(coeffs, mpf(k) / 512) for k in range(513))
     return by_roots, bool(lo <= 0)
@@ -131,7 +132,7 @@ def galois_sum_li2(coeffs):
 def direct_sum_li2(coeffs):
     """The same sum by an INDEPENDENT algorithm -- mpmath's `polylog` at each
     root (series / functional equation), not the integral representation."""
-    return sum(polylog(2, r) for r in polyroots(coeffs, maxsteps=500, extraprec=1500))
+    return sum(polylog(2, r) for r in certified_poly_roots(coeffs))
 
 
 def power_sums(coeffs, upto):
@@ -184,7 +185,7 @@ def main() -> int:
     # ---- G1: the generating-polynomial convention, and that reversing FAILS --
     ok_asis, ok_rev = True, True
     for coeffs in (P, Q, R1, R6):
-        rs = polyroots(coeffs, maxsteps=500, extraprec=1500)
+        rs = certified_poly_roots(coeffs)
         for num in (37, 113, 251):
             z = mpf(num) / 512
             prod = 1
@@ -305,7 +306,7 @@ def main() -> int:
     # ---- G6: the two reflections --------------------------------------------
     refl = {}
     for tag, coeffs, lhs in (("y-orbit: C_2 + C_3", P, None), ("c-orbit: C_1 + C_5", R1, None)):
-        rs = polyroots(coeffs, maxsteps=500, extraprec=1500)
+        rs = certified_poly_roots(coeffs)
         elem = pi ** 2 / 2 - sum(log(r) * log(1 - r) for r in rs)
         got = (galois_sum_li2(Q) + galois_sum_li2(P)) if "y-orbit" in tag \
             else (galois_sum_li2(R1) + galois_sum_li2(P5))

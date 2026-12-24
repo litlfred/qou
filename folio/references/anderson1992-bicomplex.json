@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "anderson1992-bicomplex",
+  "library": {
+    "docId": "anderson1992-variational-bicomplex",
+    "dir": "library/anderson1992-variational-bicomplex",
+    "pdf": "library/anderson1992-variational-bicomplex/Introduction_to_the_Variational_Bicomplex.pdf",
+    "stage": "sections",
+    "pages": 23,
+    "sections": 3
+  },
   "type": "chapter",
   "title": "Introduction to the variational bicomplex",
   "author": [
@@ -20,5 +28,5 @@
       ]
     ]
   },
-  "note": "Owner upload 2026-12-13; held in library/anderson1992-variational-bicomplex/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083)."
+  "note": "Owner upload 2026-12-13; held in library/anderson1992-variational-bicomplex/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083). PDF library/anderson1992-variational-bicomplex/."
 }

@@ -13,7 +13,7 @@ builds `indexRep` (`T_i ↦ Q`) and `signRep` (`T_i ↦ −1`) from the universa
 `QOU.IwahoriHecke.Balanced` rescales to the §7a generators `σ_i = qi · T_i` at
 `Q = q²`. This file composes the two.
 
-## Proved here (generic `[CommRing R]`, then an ordered field for positivity)
+## Proved here (generic `[CommRing R]`, then an ordered commutative ring for positivity)
 
 * `index_sigma`: `χ_+(σ_i) = q`. `index_negCrossing`: `χ_+(σ_i⁻¹) = qi`.
 * `sign_sigma`: `χ_−(σ_i) = −qi`. `sign_negCrossing`: `χ_−(σ_i⁻¹) = −q`.
@@ -21,7 +21,7 @@ builds `indexRep` (`T_i ↦ Q`) and `signRep` (`T_i ↦ −1`) from the universa
   one-dimensional representations of the whole algebra, not of a single letter.
 * `index_wordImage`: a braid word maps to the product of `q` over its positive letters
   and `qi` over its negative letters.
-* `wordImage_ne_neg_negCrossing`: over an ordered field with `0 < q`, no braid word's
+* `wordImage_ne_neg_negCrossing`: over an ordered commutative ring with `0 < q`, no braid word's
   image equals `−σ_j⁻¹`, the image of `σ_j` under the eigenline swap. No step is cited.
 * `sign_cannot_separate`: the sign character does not give this result. It sends every
   word of even length to a positive value, and `−σ⁻¹` to `q > 0` as well. The index
@@ -118,7 +118,7 @@ end Generic
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
   {B : Type*} {M : B → B → ℕ} {q qi : K}
 
 /-- **`−σ_j⁻¹` is the image of no braid word** (positive parameter). The index
@@ -127,9 +127,7 @@ theorem wordImage_ne_neg_negCrossing (hM : ∀ i j, M i j = M j i) (hqi : q * qi
     (hq : 0 < q) (w : List (B × Bool)) (j : B) :
     wordImage (M := M) q qi w ≠ -negCrossing q qi (sigma M q qi j) := by
   intro h
-  have hqi_pos : 0 < qi := by
-    have : qi = q⁻¹ := eq_inv_of_mul_eq_one_right hqi
-    rw [this]; exact inv_pos.mpr hq
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hqi]; exact one_pos) hq.le
   have hpos : 0 < indexChar hM (wordImage (M := M) q qi w) := by
     rw [index_wordImage hM hqi]
     apply List.prod_pos
@@ -147,9 +145,7 @@ theorem sign_cannot_separate (hM : ∀ i j, M i j = M j i) (hqi : q * qi = 1) (h
     (i j : B) :
     0 < signChar hM (wordImage (M := M) q qi [(i, true), (i, true)]) ∧
       signChar hM (-negCrossing q qi (sigma M q qi j)) > 0 := by
-  have hqi_pos : 0 < qi := by
-    have : qi = q⁻¹ := eq_inv_of_mul_eq_one_right hqi
-    rw [this]; exact inv_pos.mpr hq
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hqi]; exact one_pos) hq.le
   refine ⟨?_, ?_⟩
   · rw [sign_wordImage hM]
     simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, if_true, mul_one]

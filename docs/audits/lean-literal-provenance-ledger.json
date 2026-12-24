@@ -1,0 +1,691 @@
+{
+ "$schema": "lean-literal-provenance-ledger/v1",
+ "bean": "qou-381n",
+ "measured_on_main": "c8987eabc",
+ "method": "computations/audits/lean_literal_producer_drift_screen.py --stage2 pairs; each producer re-run from the repo root (then its own directory on failure) with PYTHONPATH=computations:computations/substrate; a pair is current when every Lean literal it shares with the stale witness also appears in the freshly written witness or the run's stdout.",
+ "environment": {
+  "python": "3.13",
+  "mpmath": "1.3.0 (1.4.1 for four_body_term_and_the_h12_collapse_probe)",
+  "pyhecke_native": "0.9.0 built from crates/pyhecke-native",
+  "snappy": "3.3.2"
+ },
+ "counts": {
+  "current": 30,
+  "too-slow-here": 1,
+  "unrunnable-here": 1,
+  "not-rewritten": 1,
+  "refuses-by-design": 1
+ },
+ "entries": [
+  {
+   "lean": "folio/quantum-observable-universe/braids-and-knots/chi-sym-alt-closed-form.lean",
+   "producer": "computations/chi_sym_alt_closed_form.py",
+   "witness": "computations/chi-sym-alt-closed-form.witness.json",
+   "lean_sha12": "3192e605c009",
+   "shared_literals": [
+    "2/4"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "2/4"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BorromeanFrobeniusReconstruction.lean",
+   "producer": "computations/borromean_chi_independent_crosscheck.py",
+   "witness": "computations/borromean-chi-independent-crosscheck.witness.json",
+   "lean_sha12": "800cf5c9f994",
+   "shared_literals": [
+    "1.5"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1.5"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/BraidKnotOctonion/PachnerPentagonBorromean.lean",
+   "producer": "computations/probes/pentagon_to_borromean_h4_probe.py",
+   "witness": "computations/probes/pentagon-to-borromean-h4-probe.witness.json",
+   "lean_sha12": "05f90c6a3cbf",
+   "shared_literals": [
+    "3/4"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "3/4"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/BraidKnotOctonion/PinRobustnessOfRatios.lean",
+   "producer": "computations/mu_p_pin_sensitivity_map.py",
+   "witness": "computations/mu-p-pin-sensitivity-map.witness.json",
+   "lean_sha12": "3126dcc5007e",
+   "shared_literals": [
+    "11.5"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "11.5"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/BraidKnotOctonion/StaircaseCornerHook.lean",
+   "producer": "computations/staircase_ew_residual_conjecture.py",
+   "witness": "computations/staircase-ew-residual-conjecture.witness.json",
+   "lean_sha12": "700518c3fab2",
+   "shared_literals": [
+    "0.13"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "0.13"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/BraidKnotOctonion/T3WritheVsDeltaLambdaSign.lean",
+   "producer": "computations/t3_writhe_vs_delta_lambda_sign.py",
+   "witness": "computations/t3-writhe-vs-delta-lambda-sign.witness.json",
+   "lean_sha12": "77794dd84ea0",
+   "shared_literals": [
+    "4/5"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "4/5"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/BraidKnotOctonion/WLambdaDefectLadderE.lean",
+   "producer": "computations/keystone_wlambda_defect_coeff_ladder.py",
+   "witness": "computations/keystone-wlambda-defect-coeff-ladder.witness.json",
+   "lean_sha12": "e4428e1a3618",
+   "shared_literals": [
+    "0.0"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "0.0"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QCalculus/HabiroEvaluationTrichotomy.lean",
+   "producer": "computations/qbeta/qbeta_habiro_evaluation_dichotomy_and_test_power.py",
+   "witness": "computations/qbeta/qbeta-habiro-evaluation-dichotomy-and-test-power.witness.json",
+   "lean_sha12": "a68d4eab6ce1",
+   "shared_literals": [
+    "1.10998"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1.10998"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ClosedFormInterfaceFactors.lean",
+   "producer": "computations/probe_9b_laurent_degree_10a5.py",
+   "witness": "computations/probe-9b-laurent-degree-10a5.witness.json",
+   "lean_sha12": "44bac5186ac9",
+   "shared_literals": [
+    "1/2"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/2"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaExponentKeystone.lean",
+   "producer": "computations/delta_lambda_exponent_from_crossings.py",
+   "witness": "computations/delta-lambda-exponent-from-crossings.witness.json",
+   "lean_sha12": "49b2af68b332",
+   "shared_literals": [
+    "0.07",
+    "1.4",
+    "1.40"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "0.07",
+    "1.4",
+    "1.40"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaWritheConstantB.lean",
+   "producer": "computations/delta_lambda_imme_triplet.py",
+   "witness": "computations/delta-lambda-imme-triplet.witness.json",
+   "lean_sha12": "26d6ea75fc0e",
+   "shared_literals": [
+    "0.9"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": -15,
+   "witness_rewritten_with_live_hash": null,
+   "present_in_fresh_output": [
+    "0.9"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "too-slow-here"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean",
+   "producer": "computations/higgs_categorical_mass_formula_attempt.py",
+   "witness": "computations/higgs-categorical-mass-formula-attempt.witness.json",
+   "lean_sha12": "f6d8d61e294b",
+   "shared_literals": [
+    "6/5",
+    "80.379"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "6/5",
+    "80.379"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HiggsCategoricalMassFormula.lean",
+   "producer": "computations/probes/six_fifths_deviation_h4_correction_probe.py",
+   "witness": "computations/probes/six-fifths-deviation-h4-correction-probe.witness.json",
+   "lean_sha12": "f6d8d61e294b",
+   "shared_literals": [
+    "171/143",
+    "6/5"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "171/143",
+    "6/5"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakVertexJonesMarkov.lean",
+   "producer": "computations/markov/weak_vertex_jones_markov_normalisation.py",
+   "witness": "computations/weak-vertex-jones-markov-normalisation.witness.json",
+   "lean_sha12": "3caad8511c29",
+   "shared_literals": [
+    "1/2",
+    "1/4",
+    "11875.44",
+    "129.405107404"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/2",
+    "1/4",
+    "11875.44",
+    "129.405107404"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakVertexSubstitutionScale.lean",
+   "producer": "computations/markov/beta_rate_skein_power_audit.py",
+   "witness": "computations/beta-rate-skein-power-audit.witness.json",
+   "lean_sha12": "0e3e375e8242",
+   "shared_literals": [
+    "1/2",
+    "11875.4418937",
+    "129.405107404",
+    "91.77"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/2",
+    "11875.4418937",
+    "129.405107404",
+    "91.77"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakVertexT35TraceClosedForm.lean",
+   "producer": "computations/markov/weak_vertex_t35_trace.py",
+   "witness": "computations/weak-vertex-t35-trace.witness.json",
+   "lean_sha12": "a00e65d4f624",
+   "shared_literals": [
+    "0.70355",
+    "0.7036",
+    "0.9063",
+    "0.96844",
+    "1.1875",
+    "1/4"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "0.70355",
+    "0.7036",
+    "0.9063",
+    "0.96844",
+    "1.1875",
+    "1/4"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/Core/MarginalRatioExtensivity.lean",
+   "producer": "computations/probes/four_body_term_and_the_h12_collapse_probe.py",
+   "witness": "computations/probes/four_body_term_and_the_h12_collapse_probe.witness.json",
+   "lean_sha12": "2cbd509f2dfb",
+   "shared_literals": [
+    "10.387277",
+    "11.12",
+    "28.295661"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "10.387277",
+    "11.12",
+    "28.295661"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean",
+   "producer": "computations/probes/classical_floor_derivation_probe.py",
+   "witness": "computations/probes/classical-floor-derivation-probe.witness.json",
+   "lean_sha12": "e03f77f6d021",
+   "shared_literals": [
+    "22.46",
+    "4.88"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "22.46",
+    "4.88"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/ClassicalTraceFloor.lean",
+   "producer": "computations/probes/hbar_q_order_of_binding_observables_probe.py",
+   "witness": "computations/probes/hbar-q-order-of-binding-observables-probe.witness.json",
+   "lean_sha12": "e03f77f6d021",
+   "shared_literals": [
+    "1/8",
+    "22.46",
+    "4.88",
+    "7/128"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/8",
+    "22.46",
+    "4.88",
+    "7/128"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/GammaGammaH6Interface.lean",
+   "producer": "computations/probes/gamma_gamma_h6_interface_branching_probe.py",
+   "witness": "computations/probes/gamma-gamma-h6-interface-branching-probe.witness.json",
+   "lean_sha12": "10f7484020bc",
+   "shared_literals": [
+    "1/12",
+    "23/20"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/12",
+    "23/20"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/LeadingOrderTraceCoefficient.lean",
+   "producer": "computations/probes/c1_leading_coefficient_derived_probe.py",
+   "witness": "computations/probes/c1-leading-coefficient-derived-probe.witness.json",
+   "lean_sha12": "4122aa685f22",
+   "shared_literals": [
+    "1/128",
+    "1/16",
+    "1/2",
+    "1/4",
+    "1/8",
+    "3/4",
+    "5/64",
+    "5/8"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/128",
+    "1/16",
+    "1/2",
+    "1/4",
+    "1/8",
+    "3/4",
+    "5/64",
+    "5/8"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/Lever1Depth2Exclusion.lean",
+   "producer": "computations/substrate/lever1_lw_depth2_recurrence_test.py",
+   "witness": "computations/substrate/lever1-lw-depth2-recurrence-test.witness.json",
+   "lean_sha12": "925f61e85fbd",
+   "shared_literals": [
+    "0.7815"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "0.7815"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/Lever1TauClosedForm.lean",
+   "producer": "computations/substrate/lever1_lambda_sw_no_shortcut.py",
+   "witness": "computations/substrate/lever1-lambda-sw-no-shortcut.witness.json",
+   "lean_sha12": "ff41fe280b7e",
+   "shared_literals": [
+    "2.6424"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "2.6424"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/PairwiseChainLeadingOrder.lean",
+   "producer": "computations/probes/c1_leading_coefficient_derived_probe.py",
+   "witness": "computations/probes/c1-leading-coefficient-derived-probe.witness.json",
+   "lean_sha12": "468c35fb7997",
+   "shared_literals": [
+    "1/16",
+    "1/64",
+    "1/8",
+    "7/128"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/16",
+    "1/64",
+    "1/8",
+    "7/128"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/DilogarithmSaddleOscillatorScaleAndStokesK4.lean",
+   "producer": "computations/probes/nuclear_binding_triangulation_stokes_probe.py",
+   "witness": "computations/probes/nuclear-binding-triangulation-stokes-probe.witness.json",
+   "lean_sha12": "6480868a8627",
+   "shared_literals": [
+    "1/2"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 1,
+   "witness_rewritten_with_live_hash": null,
+   "present_in_fresh_output": [
+    "1/2"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "unrunnable-here"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/ModularDoubleReciprocity.lean",
+   "producer": "computations/qbeta/qbeta_modular_double_reciprocity.py",
+   "witness": "computations/qbeta/qbeta-modular-double-reciprocity.witness.json",
+   "lean_sha12": "38e3a7871c39",
+   "shared_literals": [
+    "0.0",
+    "0.00187",
+    "0.10434",
+    "378.3"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "0.0",
+    "0.00187",
+    "0.10434",
+    "378.3"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/Nuclear/RouteANewtonPolygonDT.lean",
+   "producer": "computations/probes/qbeta_g3_aomega_route_a_newton_polygon.py",
+   "witness": "computations/probes/qbeta-g3-aomega-route-a-newton-polygon.witness.json",
+   "lean_sha12": "e2104caa8697",
+   "shared_literals": [
+    "1/2"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/2"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/DepthStratifiedWeightRequirements.lean",
+   "producer": "computations/probes/phi_k_weight_family_discriminator.py",
+   "witness": "computations/probes/phi-k-weight-family-discriminator.witness.json",
+   "lean_sha12": "339b54f8c7f0",
+   "shared_literals": [
+    "0.991",
+    "1.111",
+    "1.517",
+    "6/9"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 1,
+   "witness_rewritten_with_live_hash": null,
+   "present_in_fresh_output": [
+    "0.991",
+    "1.111",
+    "1.517",
+    "6/9"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/B4NonSaturatingBracket.lean",
+   "producer": "computations/deltalambda/b4_nonsaturating_mstar_diagnostic.py",
+   "witness": "computations/deltalambda/b4-nonsaturating-mstar-diagnostic.witness.json",
+   "lean_sha12": "69659f453896",
+   "shared_literals": [
+    "9.243"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "9.243"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge.lean",
+   "producer": "computations/substrate/knot_volumes.py",
+   "witness": "computations/substrate/knot-volumes.witness.json",
+   "lean_sha12": "4d61a14aafd5",
+   "shared_literals": [
+    "0.0"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": false,
+   "present_in_fresh_output": [
+    "0.0"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "not-rewritten"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/lean/ToricConicOpt/M004AngleStructure.lean",
+   "producer": "computations/probes/borromean_angle_structure_lp_probe.py",
+   "witness": "computations/probes/borromean-angle-structure-lp-probe.witness.json",
+   "lean_sha12": "a536e419236e",
+   "shared_literals": [
+    "1/2",
+    "1/3"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/2",
+    "1/3"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/mass-theory/borromean-h4-categorical-derivation.lean",
+   "producer": "computations/probes/gap_a4_T18_markov_normalization_probe.py",
+   "witness": "computations/probes/gap-a4-T18-markov-normalization-probe.witness.json",
+   "lean_sha12": "6704c58a135f",
+   "shared_literals": [
+    "1/2",
+    "1/4",
+    "3/4"
+   ],
+   "weak_signal_only": true,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "1/2",
+    "1/4",
+    "3/4"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/mass-theory/three-halves-structural-factor.lean",
+   "producer": "computations/probes/tau_amphichiral_sdp_probe.py",
+   "witness": "computations/probes/tau-amphichiral-sdp-probe.witness.json",
+   "lean_sha12": "3d5c1d7df8eb",
+   "shared_literals": [
+    "0.79",
+    "3477.23"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 0,
+   "witness_rewritten_with_live_hash": true,
+   "present_in_fresh_output": [
+    "0.79",
+    "3477.23"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "current"
+  },
+  {
+   "lean": "folio/quantum-observable-universe/stochastic-mechanics/c5-involution-leibniz-decomposition.lean",
+   "producer": "computations/qbeta/qbeta_decay_sdp_extended_ck.py",
+   "witness": "computations/qbeta/qbeta-decay-sdp-extended-ck.witness.json",
+   "lean_sha12": "6dfed0679f6c",
+   "shared_literals": [
+    "1/2",
+    "2.4",
+    "343/128",
+    "49/16",
+    "7/8"
+   ],
+   "weak_signal_only": false,
+   "producer_exit": 2,
+   "witness_rewritten_with_live_hash": null,
+   "present_in_fresh_output": [
+    "1/2",
+    "2.4",
+    "343/128",
+    "49/16",
+    "7/8"
+   ],
+   "missing_from_fresh_output": [],
+   "verdict": "refuses-by-design"
+  }
+ ]
+}
