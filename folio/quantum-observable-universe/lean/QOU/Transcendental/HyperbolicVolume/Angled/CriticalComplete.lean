@@ -22,8 +22,8 @@ namespace QOU.HyperbolicVolume.Angled
 open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Archimedean.IdealPoincare
 
 /-- **Futer–Guéritaud, Theorem 1.2.**
-Cited result: angled-survey#theorem:1.2 (part; missing: the quotient of `ℍ³` as a manifold, for
-which this states the hypotheses of Poincaré's theorem) -/
+Cited result: angled-survey#theorem:1.2 (part; missing: the complete metric itself, for which
+this states the hypotheses of Poincaré's theorem; `isHyperbolic_of_isCritical` gives the metric) -/
 theorem isCritical_iff_complete {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
     (hc : ∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j)
     (hr : NoReversedEdge G) {p : Fin n × Fin 3 → ℝ} (hp : IsAngled G Real.pi p) :
