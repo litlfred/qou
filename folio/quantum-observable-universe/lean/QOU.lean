@@ -9869,6 +9869,13 @@ import QOU.BraidsAndKnots.BraidClosureSurface
 import QOU.BraidsAndKnots.KashaevLinkModel
 import QOU.BraidsAndKnots.KashaevLinkTypes
 import QOU.BringsSurface.EmbeddabilityClosure
+import BraidKnotOctonion.FigureEightClosure
+import BraidKnotOctonion.FigureEightKashaev
+import HeckeTemperleyLieb.BorromeanColouredJones
+import HeckeTemperleyLieb.BorromeanKashaevPoint
+import QOU.Transcendental.BraidKnotOctonion.FigureEightBraidVolume
+import QOU.Transcendental.BraidKnotOctonion.BorromeanColouredJonesRoot
+import QOU.Transcendental.BraidKnotOctonion.BorromeanColouredJonesVolume
 import MathlibExt.RibbonStrandCircle
 import MathlibExt.MurphyPowerSumAlgebra
 import BraidKnotOctonion.MortonMurphyPowerSums
