@@ -21,7 +21,7 @@ Gap #5 (the `+211.206 ppb` / `+9.49σ` muon-to-electron mass ratio tension in
 `conj:muon-lepton-relation` and the `m_τ/m_e` Koide `Q = 2/3` / `Q_piv(q)` radiative bridge):
 
 1. **§1 First-Order Jet Ring `Jet R` & Exact Muon Carrier Elasticity:**
-   - `Jet R` (`CommRing (Jet R)`): first-order dual-number ring `(val, deriv)` over any `[CommRing R]`.
+   - `Jet R` (`CommRing (Jet R)`): first-order dual-number ring `(val, slope)` over any `[CommRing R]`.
    - `muon_carrier_cleared_jet_identity`: from the cleared figure-eight muon relation
      `(q - 1)² * M_μ = V * q²` with constant `V`, proves
      `(q - 1) * ((q - 1) * (q * dM_μ) + 2 * M_μ) = 0` over any `[CommRing R]`, and cancels to
@@ -34,10 +34,10 @@ Gap #5 (the `+211.206 ppb` / `+9.49σ` muon-to-electron mass ratio tension in
 2. **§2 Bring–Schwinger `1/α` Tree Monotonicity & Borromean Factor `F_Bor` Cleared Structure:**
    - `qSymPair`, `qInt9`, `qInt10`: balanced `q`-integers `[9]_q` and `[10]_q` over `[CommRing R]`
      given `(q, qi)` with `q * qi = 1`, together with their exact logarithmic derivatives.
-   - `alpha_tree_deriv_gt_self`: proves that the Bring–Schwinger tree term
+   - `alpha_tree_slope_gt_self`: proves that the Bring–Schwinger tree term
      `T_tree(q) = q * [9]_q * [10]_q` satisfies `q * dT_tree > T_tree > 0` (elasticity `E_T > 1 > 0`)
      for every `1 < q`.
-   - `borromean_qfact_poly_p`, `borromean_qfact_deriv_neg`: exact polynomial identity
+   - `borromean_qfact_poly_p`, `borromean_qfact_slope_neg`: exact polynomial identity
      `[3]_q! / q³ = (1 + p)(1 + p + p²) = 1 + 2 p + 2 p² + p³` (`p = q⁻²`) with strictly negative
      logarithmic derivative `q * d([3]_q!/q³) = -2 p (2 + 4 p + 3 p²) < 0` for all `0 < p`.
    - `borromean_trace_cleared`: denominator-free cleared numerator identity for `tr_M(V³)`.
@@ -94,13 +94,13 @@ namespace QOU.StandardModel.MuonLeptonRadiativeBridge
 section JetAndMuonElasticity
 
 /-- First-order dual-number (jet) ring `R[ε]/(ε²)` over any commutative ring `R`,
-representing a value `val` together with its first derivative `deriv`. -/
+representing a value `val` together with its first derivative `slope`. -/
 @[ext]
 structure Jet (R : Type*) where
   /-- Base value (order `0`). -/
   val : R
   /-- First-order tangent / derivative component (order `1`). -/
-  deriv : R
+  slope : R
   deriving DecidableEq, Repr
 
 namespace Jet
@@ -112,25 +112,25 @@ def const (c : R) : Jet R := ⟨c, 0⟩
 
 instance : Zero (Jet R) := ⟨⟨0, 0⟩⟩
 instance : One (Jet R) := ⟨⟨1, 0⟩⟩
-instance : Add (Jet R) := ⟨fun x y => ⟨x.val + y.val, x.deriv + y.deriv⟩⟩
-instance : Neg (Jet R) := ⟨fun x => ⟨-x.val, -x.deriv⟩⟩
-instance : Sub (Jet R) := ⟨fun x y => ⟨x.val - y.val, x.deriv - y.deriv⟩⟩
-instance : Mul (Jet R) := ⟨fun x y => ⟨x.val * y.val, x.val * y.deriv + x.deriv * y.val⟩⟩
+instance : Add (Jet R) := ⟨fun x y => ⟨x.val + y.val, x.slope + y.slope⟩⟩
+instance : Neg (Jet R) := ⟨fun x => ⟨-x.val, -x.slope⟩⟩
+instance : Sub (Jet R) := ⟨fun x y => ⟨x.val - y.val, x.slope - y.slope⟩⟩
+instance : Mul (Jet R) := ⟨fun x y => ⟨x.val * y.val, x.val * y.slope + x.slope * y.val⟩⟩
 
 @[simp] theorem zero_val : (0 : Jet R).val = 0 := rfl
-@[simp] theorem zero_deriv : (0 : Jet R).deriv = 0 := rfl
+@[simp] theorem zero_slope : (0 : Jet R).slope = 0 := rfl
 @[simp] theorem one_val : (1 : Jet R).val = 1 := rfl
-@[simp] theorem one_deriv : (1 : Jet R).deriv = 0 := rfl
+@[simp] theorem one_slope : (1 : Jet R).slope = 0 := rfl
 @[simp] theorem const_val (c : R) : (const c).val = c := rfl
-@[simp] theorem const_deriv (c : R) : (const c).deriv = 0 := rfl
+@[simp] theorem const_slope (c : R) : (const c).slope = 0 := rfl
 @[simp] theorem add_val (x y : Jet R) : (x + y).val = x.val + y.val := rfl
-@[simp] theorem add_deriv (x y : Jet R) : (x + y).deriv = x.deriv + y.deriv := rfl
+@[simp] theorem add_slope (x y : Jet R) : (x + y).slope = x.slope + y.slope := rfl
 @[simp] theorem neg_val (x : Jet R) : (-x).val = -x.val := rfl
-@[simp] theorem neg_deriv (x : Jet R) : (-x).deriv = -x.deriv := rfl
+@[simp] theorem neg_slope (x : Jet R) : (-x).slope = -x.slope := rfl
 @[simp] theorem sub_val (x y : Jet R) : (x - y).val = x.val - y.val := rfl
-@[simp] theorem sub_deriv (x y : Jet R) : (x - y).deriv = x.deriv - y.deriv := rfl
+@[simp] theorem sub_slope (x y : Jet R) : (x - y).slope = x.slope - y.slope := rfl
 @[simp] theorem mul_val (x y : Jet R) : (x * y).val = x.val * y.val := rfl
-@[simp] theorem mul_deriv (x y : Jet R) : (x * y).deriv = x.val * y.deriv + x.deriv * y.val := rfl
+@[simp] theorem mul_slope (x y : Jet R) : (x * y).slope = x.val * y.slope + x.slope * y.val := rfl
 
 instance instCommRing : CommRing (Jet R) where
   add := (· + ·)
@@ -161,8 +161,8 @@ theorem sq_val (x : Jet R) : (x ^ 2).val = x.val ^ 2 := by
   rw [sq]
   simp [sq]
 
-/-- Exact square derivative `(x²).deriv = 2 * x.val * x.deriv`. -/
-theorem sq_deriv (x : Jet R) : (x ^ 2).deriv = 2 * x.val * x.deriv := by
+/-- Exact square derivative `(x²).slope = 2 * x.val * x.slope`. -/
+theorem sq_slope (x : Jet R) : (x ^ 2).slope = 2 * x.val * x.slope := by
   rw [sq]
   simp
   ring
@@ -171,9 +171,9 @@ theorem sq_deriv (x : Jet R) : (x ^ 2).deriv = 2 * x.val * x.deriv := by
   have h : (2 : Jet R) = 1 + 1 := by norm_num
   rw [h, add_val, one_val, one_add_one_eq_two]
 
-@[simp] theorem two_deriv : (2 : Jet R).deriv = 0 := by
+@[simp] theorem two_slope : (2 : Jet R).slope = 0 := by
   have h : (2 : Jet R) = 1 + 1 := by norm_num
-  rw [h, add_deriv, one_deriv, add_zero]
+  rw [h, add_slope, one_slope, add_zero]
 
 end Jet
 
@@ -212,16 +212,16 @@ theorem muon_carrier_cleared_jet_identity {R : Type*} [CommRing R]
     have hv := congrArg Jet.val hJet
     simpa [Jet.sq_val, sq] using hv
   have hder : (q - 1) ^ 2 * dM_mu + 2 * (q - 1) * M_mu = 2 * V * q := by
-    have hd := congrArg Jet.deriv hJet
-    simp only [Jet.mul_deriv, Jet.sq_val, Jet.sq_deriv, Jet.sub_val, Jet.sub_deriv,
-      Jet.one_val, Jet.one_deriv, Jet.const_val, Jet.const_deriv] at hd
+    have hd := congrArg Jet.slope hJet
+    simp only [Jet.mul_slope, Jet.sq_val, Jet.sq_slope, Jet.sub_val, Jet.sub_slope,
+      Jet.one_val, Jet.one_slope, Jet.const_val, Jet.const_slope] at hd
     linear_combination hd
   linear_combination q * hder - 2 * hval
 
 /-- **Exact cancelled muon carrier logarithmic derivative (`1 < q`):**
 Over `[LinearOrder R] [IsStrictOrderedRing R]`, for `1 < q`, the factor `q - 1 > 0` cancels to
 `(q - 1) * (q * dM_μ) = -2 * M_μ`. -/
-theorem muon_carrier_log_deriv_cleared {R : Type*} [CommRing R] [LinearOrder R]
+theorem muon_carrier_log_slope_cleared {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] (q V M_mu dM_mu : R) (hq : 1 < q)
     (hJet : (Jet.mk q 1 - 1) ^ 2 * Jet.mk M_mu dM_mu = Jet.const V * Jet.mk q 1 ^ 2) :
     (q - 1) * (q * dM_mu) = -2 * M_mu := by
@@ -239,7 +239,7 @@ theorem muon_elasticity_cleared {R : Type*} [CommRing R] [LinearOrder R]
     (hJet : (Jet.mk q 1 - 1) ^ 2 * Jet.mk M_mu dM_mu = Jet.const V * Jet.mk q 1 ^ 2)
     (hE : E_mu * M_mu = q * dM_mu) :
     (q - 1) * E_mu = -2 := by
-  have hld := muon_carrier_log_deriv_cleared q V M_mu dM_mu hq hJet
+  have hld := muon_carrier_log_slope_cleared q V M_mu dM_mu hq hJet
   have hmul : M_mu * ((q - 1) * E_mu + 2) = 0 := by
     linear_combination hld + (q - 1) * hE
   have hzero := eq_zero_of_pos_mul_eq_zero hM hmul
@@ -368,7 +368,7 @@ theorem qSymPairLogDeriv_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictO
 /-- **Strict positivity and super-unit elasticity of the Bring–Schwinger tree `1/α` (`E_T > 1 > 0`):**
 For every `q > 1` with `q * qi = 1`, `T_tree(q) = q * [9]_q * [10]_q` satisfies
 `0 < T_tree(q) < q * d(T_tree)/dq`, proving that `1/α` moves strictly OPPOSITE to `m_μ/m_e` (`E_μ < 0`). -/
-theorem alpha_tree_deriv_gt_self {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem alpha_tree_slope_gt_self {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q qi : R) (hq : 1 < q) (hinv : q * qi = 1) :
     0 < alphaTree q qi ∧ alphaTree q qi < alphaTreeLogDeriv q qi := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
@@ -427,15 +427,15 @@ theorem borromean_qfact_poly_p {R : Type*} [CommRing R] (q qi : R) (hinv : q * q
 /-- **Strict negative elasticity of `[3]_q! / q³` for all `p = q⁻² > 0`:**
 Under `q * dp/dq = -2 * p`, the logarithmic derivative
 `q * d(1 + 2 p + 2 p² + p³)/dq = -2 p (2 + 4 p + 3 p²)` is strictly negative for all `0 < p`. -/
-theorem borromean_qfact_deriv_neg {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem borromean_qfact_slope_neg {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (p : R) (hp : 0 < p) :
     let P : Jet R := 1 + 2 * Jet.mk p (-2 * p) + 2 * Jet.mk p (-2 * p) ^ 2 + Jet.mk p (-2 * p) ^ 3
-    P.deriv = -2 * p * (2 + 4 * p + 3 * p ^ 2) ∧ P.deriv < 0 := by
+    P.slope = -2 * p * (2 + 4 * p + 3 * p ^ 2) ∧ P.slope < 0 := by
   have hder :
-      (1 + 2 * Jet.mk p (-2 * p) + 2 * Jet.mk p (-2 * p) ^ 2 + Jet.mk p (-2 * p) ^ 3).deriv =
+      (1 + 2 * Jet.mk p (-2 * p) + 2 * Jet.mk p (-2 * p) ^ 2 + Jet.mk p (-2 * p) ^ 3).slope =
         -2 * p * (2 + 4 * p + 3 * p ^ 2) := by
-    simp only [pow_succ, pow_zero, one_mul, Jet.add_deriv, Jet.mul_deriv, Jet.mul_val,
-      Jet.one_deriv, Jet.two_val, Jet.two_deriv]
+    simp only [pow_succ, pow_zero, one_mul, Jet.add_slope, Jet.mul_slope, Jet.mul_val,
+      Jet.one_slope, Jet.two_val, Jet.two_slope]
     ring
   refine ⟨hder, ?_⟩
   rw [hder]
@@ -516,9 +516,9 @@ theorem two_pin_elimination_jet {R : Type*} [CommRing R]
     (rmu drmu FB dFB rp k : R)
     (hElim : 2 * Jet.mk rmu drmu * Jet.mk FB dFB = Jet.const (rp + k)) :
     2 * (rmu * dFB + drmu * FB) = 0 := by
-  have hd := congrArg Jet.deriv hElim
-  simp only [Jet.mul_deriv, Jet.mul_val, Jet.two_val, Jet.two_deriv,
-    Jet.const_deriv] at hd
+  have hd := congrArg Jet.slope hElim
+  simp only [Jet.mul_slope, Jet.mul_val, Jet.two_val, Jet.two_slope,
+    Jet.const_slope] at hd
   linear_combination hd
 
 /-- **Route I carrier-independent cross-response (`E_F * δ_α = -E_α * δ_μ`):**
@@ -766,9 +766,9 @@ theorem koide_joint_differential_law {R : Type*} [CommRing R]
         Jet.mk N_Q dN_Q * (Jet.const se + Jet.mk smu dsmu + Jet.mk stau dstau) ^ 2) :
     let S : R := se + smu + stau
     2 * (D * stau - N_Q * S) * dstau = S ^ 2 * dN_Q - 2 * (D * smu - N_Q * S) * dsmu := by
-  have hd := congrArg Jet.deriv hJet
-  simp only [Jet.mul_deriv, Jet.add_deriv, Jet.add_val, Jet.sq_deriv, Jet.sq_val,
-    Jet.const_val, Jet.const_deriv] at hd
+  have hd := congrArg Jet.slope hJet
+  simp only [Jet.mul_slope, Jet.add_slope, Jet.add_val, Jet.sq_slope, Jet.sq_val,
+    Jet.const_val, Jet.const_slope] at hd
   dsimp only
   linear_combination hd
 
@@ -843,7 +843,7 @@ theorem nonvacuity_int_witnesses :
       (-(1 : ℤ)) * (-8 : ℤ) = -(4 : ℤ) * (-2)) ∧
     (koideClearedGeneral (1 : ℤ) 2 1 1 0 = 0 ∧
       (2 : ℤ) * (3 ^ 2 + 2) - (3 ^ 2 + 4) = 3 ^ 2) := by
-  refine ⟨⟨by ext <;> norm_num [Jet.sq_val, Jet.sq_deriv], by norm_num⟩,
+  refine ⟨⟨by ext <;> norm_num [Jet.sq_val, Jet.sq_slope], by norm_num⟩,
     ⟨by norm_num, by norm_num⟩,
     ⟨by norm_num [koideClearedGeneral], by norm_num⟩⟩
 
@@ -881,7 +881,7 @@ theorem wave17_muon_lepton_radiative_bridge_package
     ((q ^ 2 + 1) ^ 2 < 2 * (q ^ 4 + 1)) := by
   have hEmu := muon_elasticity_cleared q V M_mu dM_mu E_mu hq hM hJetMu hEmu_def
   have hEmu_neg := muon_elasticity_neg q E_mu hq hEmu
-  have hTree := alpha_tree_deriv_gt_self q qi hq hinv
+  have hTree := alpha_tree_slope_gt_self q qi hq hinv
   have hII_pos := route_II_proton_offset_forces_alpha_pos q E_mu E_alpha dqII dmu dalphaII
     hq hEa hdmu_neg hEmu hII_mu hII_a
   have hI_neg := route_I_shared_carrier_forces_alpha_neg E_F E_alpha dqI dmu dalphaI
