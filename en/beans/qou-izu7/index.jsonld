@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-izu7",
   "dcterms:title": "GAP: E_x carries three incompatible values in q-energy-terms-and-limits.md; author call needed on canonical per-crossing normalisation",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-08T13:04:47Z",
-  "dcterms:modified": "2026-11-15T13:30:00Z",
+  "dcterms:modified": "2026-12-24T00:52:22Z",
   "dcterms:isPartOf": {
     "@id": "../qou-mub3/",
     "dcterms:identifier": "qou-mub3",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-izu7--gap-e-x-carries-three-incompatible-values-in-q-ene.md"
   },
-  "dcterms:description": "## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-mub3`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed."
+  "dcterms:description": "## Parented 2026-11-15 (owner-approved bean triage)\n\nParent `(none)` → `qou-mub3`. The old parent was missing or absent, so the bean had no epic; this attaches it to the subtree its subject belongs to. No other field changed.\n\n2026-12-24: q-energy-terms-and-limits.md on main gives one rule per crossing sign and one average (checked by thread \"Close mass, binding and spectra gaps\"); the three values in the title are gone. No question left."
 }

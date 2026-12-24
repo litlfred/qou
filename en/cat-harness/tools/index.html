@@ -285,9 +285,9 @@ is <code class="language-plaintext highlighter-rouge">satisfies</code>, and it r
 to do that</em>, never <em>this skill is a tool</em>.</p>
 
 <div class="tg-grid">
-<a class="tg-stat" href="#every-tool"><b>705</b><span>Tool nodes</span></a>
-<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>114</b><span>skills satisfied</span></a>
-<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>676</b><span>invoked as a shell command</span></a>
+<a class="tg-stat" href="#every-tool"><b>714</b><span>Tool nodes</span></a>
+<a class="tg-stat" href="#does-every-satisfies-name-a-skill-that-exists"><b>117</b><span>skills satisfied</span></a>
+<a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>685</b><span>invoked as a shell command</span></a>
 <a class="tg-stat" href="#how-they-are-invoked-and-installed"><b>27</b><span>reachable over MCP</span></a>
 </div>
 
@@ -324,11 +324,11 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
     </tr>
     <tr>
       <td><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/">folio-assistant-core</a></td>
-      <td>32</td>
+      <td>36</td>
     </tr>
     <tr>
       <td><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/">folio-assistant-sci</a></td>
-      <td>30</td>
+      <td>35</td>
     </tr>
   </tbody>
 </table></div>
@@ -353,7 +353,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
-      <td>676</td>
+      <td>685</td>
     </tr>
     <tr>
       <td><span class="tg-tag tg-inproc" data-surface="inProcess">inProcess</span></td>
@@ -384,7 +384,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">none</code></td>
-      <td>691</td>
+      <td>700</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">cli</code></td>
@@ -409,7 +409,7 @@ to do that</em>, never <em>this skill is a tool</em>.</p>
 </h2>
     
 
-<p>Yes — all <strong>114</strong> skills named across <strong>705</strong> tools resolve to a
+<p>Yes — all <strong>117</strong> skills named across <strong>714</strong> tools resolve to a
 skill document in this checkout. A <code class="language-plaintext highlighter-rouge">satisfies</code> pointing at nothing would be a
 tool advertising a capability the graph cannot locate.</p>
 <h2 id="every-tool">
@@ -421,7 +421,7 @@ tool advertising a capability the graph cannot locate.</p>
 </h2>
     
 
-<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (37)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (676)</button><span><span id="tg-shown">705</span> of 705 shown</span></div>
+<div class="tg-filter" id="tg-filter" role="group" aria-label="Filter by how a tool is reached"><span>Reached as:</span><button type="button" aria-pressed="true" data-surface="">all</button><button type="button" aria-pressed="false" data-surface="action">github action (37)</button><button type="button" aria-pressed="false" data-surface="container">container (1)</button><button type="button" aria-pressed="false" data-surface="inProcess">inProcess (28)</button><button type="button" aria-pressed="false" data-surface="manual">manual (8)</button><button type="button" aria-pressed="false" data-surface="mcp">mcp (27)</button><button type="button" aria-pressed="false" data-surface="shell">cli (685)</button><span><span id="tg-shown">714</span> of 714 shown</span></div>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -1708,6 +1708,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="lean-assertion-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-assertion-audits/"><code class="language-plaintext highlighter-rouge">lean-assertion-audits</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-assertion-audits.jsonld">JSON-LD</a><br />Lean assertion audits</td>
+      <td>List and grade candidate Lean declarations that assert too much or nothing: an axiom stated for a wider domain than its subject, a class or structure with no content, a claim that ranges over what was meant to be fixed, a field that proves its own claim, a name that promises a structure the statement lacks, and a class that nothing provides. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">lean-proof-vacuity-audit</code></td>
+      <td>5 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="lean-audit"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-audit/"><code class="language-plaintext highlighter-rouge">lean-audit</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-audit.jsonld">JSON-LD</a><br />Lean vacuity audit</td>
       <td>Inspect Lean declarations chapter by chapter for proofs that type-check, are sorry-free and axiom-clean, and still carry no mathematical content — assuming what they claim, concluding something trivially true, or resting on a false premise.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
@@ -1772,6 +1780,22 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="lean-local-definition-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-local-definition-audits/"><code class="language-plaintext highlighter-rouge">lean-local-definition-audits</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-local-definition-audits.jsonld">JSON-LD</a><br />Lean local-definition audits</td>
+      <td>List and grade candidate Lean theorems that hold because of the file’s own definitions: a proof by unfolding, a definition with a literal zero factor, and a theorem named after outside mathematics that speaks only of its own file. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">lean-proof-vacuity-audit</code></td>
+      <td>4 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="lean-name-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-name-audits/"><code class="language-plaintext highlighter-rouge">lean-name-audits</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-name-audits.jsonld">JSON-LD</a><br />Lean name audits</td>
+      <td>List and grade the Lean names that the file of a content block declares again: a name that the library declares too, with whether the two agree and whether only one of them is an axiom, and a name that two blocks state differently. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">lean-proof-vacuity-audit</code></td>
+      <td>4 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="lean-regenerate-check"></a><a href="qou/lean-regenerate-check/"><code class="language-plaintext highlighter-rouge">lean-regenerate-check</code></a> · <a href="https://litlfred.github.io/qou/tools/lean-regenerate-check.jsonld">JSON-LD</a><br />Check the generated Lean is in sync</td>
       <td>Regenerate the machine-written Lean in memory with <code class="language-plaintext highlighter-rouge">scripts/gen-gluing-lean.py</code> (every knot block of <code class="language-plaintext highlighter-rouge">QOU/Knot/GeneratedGluing.lean</code>) and <code class="language-plaintext highlighter-rouge">scripts/gen-hecke-corner-column.py 3</code> (<code class="language-plaintext highlighter-rouge">BokutShiaoCornerDepth3</code> in <code class="language-plaintext highlighter-rouge">QOU/GrobnerShirshov/HeckeCompletion.lean</code>), and diff each against the committed text. Exit 0 identical, 1 drift (with a unified diff), 2 unknown when a generator cannot run — never reported as a pass. Writes nothing.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
@@ -1788,6 +1812,22 @@ tool advertising a capability the graph cannot locate.</p>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
+      <td><a id="lean-restatement-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-restatement-audits/"><code class="language-plaintext highlighter-rouge">lean-restatement-audits</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-restatement-audits.jsonld">JSON-LD</a><br />Lean restatement audits</td>
+      <td>List candidate Lean theorems that restate what they are given: a proof that hands back a hypothesis or a carrier field, a hypothesis that another file of the same directory proves, and a conclusion <code class="language-plaintext highlighter-rouge">∃ x, x = e</code>. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">lean-proof-vacuity-audit</code></td>
+      <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="lean-shape-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-shape-audits/"><code class="language-plaintext highlighter-rouge">lean-shape-audits</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-shape-audits.jsonld">JSON-LD</a><br />Lean shape audits</td>
+      <td>List candidate Lean declarations that look proved and say little: a constant definition under an axiom, a decoy hypothesis in a class or structure, a theorem that states <code class="language-plaintext highlighter-rouge">t = t</code>, and a tactic proof that only projects its own instance arguments. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">lean-proof-vacuity-audit</code></td>
+      <td>3 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
       <td><a id="lean-subkgs"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-subkgs/"><code class="language-plaintext highlighter-rouge">lean-subkgs</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-subkgs.jsonld">JSON-LD</a><br />One Lean sub-KG viewer per Lake package, derived from the folio’s declarations</td>
       <td>Reads the folio’s Lake packages from its root lakefile (each <code class="language-plaintext highlighter-rouge">[[require]]</code> with a local <code class="language-plaintext highlighter-rouge">path</code>) and joins them to the directories its instance declaration marks with graph typology <code class="language-plaintext highlighter-rouge">lean</code>, whose <code class="language-plaintext highlighter-rouge">coverage.visualiser</code> names the route (<code class="language-plaintext highlighter-rouge">en/lean/&lt;package&gt;/index.html</code>). <code class="language-plaintext highlighter-rouge">--check</code> fails, naming what to declare, when a package has no viewer; <code class="language-plaintext highlighter-rouge">--list</code> prints package, directory, route and title; otherwise it cuts each package’s sub-KG out of the mounted Lean store with <code class="language-plaintext highlighter-rouge">lean-kg-publish --from-kg</code>, with <code class="language-plaintext highlighter-rouge">--sibling</code> for every other package. A package the store does not yet hold gets a placeholder page that says so and links its source (an error with <code class="language-plaintext highlighter-rouge">--strict</code>). Replaces a hand-kept package list in a folio’s site step, so a paper that gains Lean gains its viewer.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
@@ -1801,6 +1841,30 @@ tool advertising a capability the graph cannot locate.</p>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">lean-environment-setup</code></td>
       <td>0 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="library-duplicates"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/library-duplicates/"><code class="language-plaintext highlighter-rouge">library-duplicates</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/library-duplicates.jsonld">JSON-LD</a><br />Library duplicates</td>
+      <td>Propose pairs of library documents that hold the same work, such as a preprint and its published version, by comparing their extracted text. It decides, marks and deletes nothing.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">document-intake</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="library-question-scan"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/library-question-scan/"><code class="language-plaintext highlighter-rouge">library-question-scan</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/library-question-scan.jsonld">JSON-LD</a><br />Library question scan</td>
+      <td>Rank every document the library holds, and every reference with no held copy, against a new question, by the words of their titles, briefs, narratives, candidate statements and notes. Each hit says whether the work is held in full, held by its result index only, or only cited.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">deep-document-research</code></td>
+      <td>4 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="library-uncited"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/library-uncited/"><code class="language-plaintext highlighter-rouge">library-uncited</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/library-uncited.jsonld">JSON-LD</a><br />Uncited library documents</td>
+      <td>List the held documents that no block cites, in prose, in a manifest or in a Lean file, with those that share the most of the folio’s own vocabulary first.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">paper-relevance-triage</code></td>
+      <td>4 in / 1 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>
     <tr>
@@ -5360,6 +5424,14 @@ tool advertising a capability the graph cannot locate.</p>
       <td>Update each proof object’s status in <code class="language-plaintext highlighter-rouge">proof-objects.json</code> from a Lean build log — which objects built, which carry <code class="language-plaintext highlighter-rouge">sorry</code>, which failed. Exits 1 on a manifest with no objects rather than writing an empty status.</td>
       <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
       <td><code class="language-plaintext highlighter-rouge">proof-status-tracking</code></td>
+      <td>2 in / 1 out</td>
+      <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
+    </tr>
+    <tr>
+      <td><a id="prose-references"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/prose-references/"><code class="language-plaintext highlighter-rouge">prose-references</code></a> · <a href="https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/prose-references.jsonld">JSON-LD</a><br />Prose references</td>
+      <td>List where a paper’s prose names another chapter, section or annex without a link, where a block uses a term before the block that introduces it, and, on request, which earlier blocks its prose names and its uses[] does not reach. It edits nothing and never proposes a uses[] edge.</td>
+      <td><span class="tg-tag tg-shell" data-surface="shell">cli</span></td>
+      <td><code class="language-plaintext highlighter-rouge">content-block-conventions</code></td>
       <td>2 in / 1 out</td>
       <td><a href="https://github.com/litlfred/qou/blob/cat/cat-harness/qa-reports/index.json"><code class="language-plaintext highlighter-rouge">qa-reports</code></a></td>
     </tr>

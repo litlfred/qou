@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:fusion-from-simple-fundamental-object</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-fusion-from-simple-fundamental-object",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:fusion-from-simple-fundamental-object",
+  "kind": "theorem",
+  "title": "The endomorphisms of two fundamental strands have the full quantum symmetry",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fusion-rule-semisimple",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fusion-from-simple-fundamental-object"
+  ],
+  "tags": [
+    "fusion",
+    "braiding",
+    "temperley-lieb"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.fusion_from_simple_fundamental_object",
+  "text": "fusion-from-simple-fundamental-object.md",
+  "leanSource": "fusion-from-simple-fundamental-object.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-fusion-from-simple-fundamental-object/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:fusion-from-simple-fundamental-object</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-fusion-from-simple-fundamental-object</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:fusion-from-simple-fundamental-object">en/quantum-observable-universe/#thm:fusion-from-simple-fundamental-object</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem I.3.72</span> <strong>The endomorphisms of two fundamental strands have the full quantum symmetry.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">\tau</code> be a monoidal functor from a braided category <code class="language-math math-inline">\mathbf{C}</code> to the <code class="language-math math-inline">R</code>-modules. Let <code class="language-math math-inline">V_0 \in \mathbf{C}</code>, let <code class="language-math math-inline">V = \tau(V_0)</code> be free with basis <code class="language-math math-inline">e_0, e_1</code>, and let <code class="language-math math-inline">q, r \in R^\times</code>. Suppose that <code class="language-math math-inline">\tau(\beta_{V_0,V_0}) = r\,c_q</code>, where</p>
+<pre><code class="language-math math-display">  c_q(e_i \otimes e_i) = q\, e_i \otimes e_i, \qquad c_q(e_0 \otimes e_1) = e_1 \otimes e_0, \qquad c_q(e_1 \otimes e_0) = e_0 \otimes e_1 + (q - q^{-1})\, e_1 \otimes e_0 ,</code></pre>
+<p>and that <code class="language-math math-inline">q^4 - 1</code> is not a zero divisor. Put <code class="language-math math-inline">v = e_0 \otimes e_1 - q^{-1} e_1 \otimes e_0</code>, and let <code class="language-math math-inline">E \in \operatorname{End}(V \otimes V)</code> be the map that sends <code class="language-math math-inline">e_0 \otimes e_1</code> to <code class="language-math math-inline">v</code>, <code class="language-math math-inline">e_1 \otimes e_0</code> to <code class="language-math math-inline">-q^{-1}v</code>, and <code class="language-math math-inline">e_0 \otimes e_0</code> and <code class="language-math math-inline">e_1 \otimes e_1</code> to <code class="language-math math-inline">0</code>.</p>
+<ol>
+<li>For every <code class="language-math math-inline">f \in \operatorname{End}_{\mathbf{C}}(V_0 \otimes V_0)</code> there is exactly one pair <code class="language-math math-inline">(s, t) \in R^2</code> with <code class="language-math math-inline">\tau(f) = s \cdot \mathrm{id} + t\, E</code>.</li>
+<li>Consequently <code class="language-math math-inline">\tau(f)</code> commutes with the coaction <code class="language-math math-inline">e_i \otimes e_j \mapsto \sum_{k,l} e_k \otimes e_l \otimes u_{ki}u_{lj}</code> of <code class="language-math math-inline">\mathcal{O}_{q^{-1}}(\mathrm{SU}(2))</code> on <code class="language-math math-inline">V \otimes V</code>, where <code class="language-math math-inline">u</code> is the matrix of generators, and with the coaction of <code class="language-math math-inline">H</code> for every homomorphism of algebras <code class="language-math math-inline">\mathcal{O}_{q^{-1}}(\mathrm{SU}(2)) \to H</code>.</li>
+<li>Let <code class="language-math math-inline">\mathbf{C}</code> and <code class="language-math math-inline">\tau</code> be <code class="language-math math-inline">R</code>-linear, let <code class="language-math math-inline">\tau</code> be injective on <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(V_0 \otimes V_0)</code>, and let <code class="language-math math-inline">\epsilon \colon V_0 \otimes V_0 \to \mathbf{1}</code> and <code class="language-math math-inline">\eta \colon \mathbf{1} \to V_0 \otimes V_0</code> satisfy <code class="language-math math-inline">\epsilon \circ \eta = \delta \cdot \mathrm{id}_{\mathbf{1}}</code> with <code class="language-math math-inline">\delta \in R^\times</code>. Then</li>
+</ol>
+<pre><code class="language-math math-display">  \operatorname{End}_{\mathbf{C}}(V_0 \otimes V_0) \cong R \times R</code></pre>
+<p>as <code class="language-math math-inline">R</code>-algebras, and <code class="language-math math-inline">\eta \circ \epsilon</code> corresponds to <code class="language-math math-inline">(\delta, 0)</code>.</p>
+<p>The braiding does all the work. No assumption is made on <code class="language-math math-inline">\operatorname{End}_{\mathbf{C}}(V_0)</code>. Item 2 supplies the hypothesis on the coaction in the <a href="../../../../../en/quantum-observable-universe/#prop:fusion-rule-semisimple">fusion rule with semisimplicity</a> whenever the coend <code class="language-math math-inline">H</code> there receives a homomorphism of algebras from <code class="language-math math-inline">\mathcal{O}_{q^{-1}}(\mathrm{SU}(2))</code> under which its coaction on <code class="language-math math-inline">V</code> is the image of this one. When <code class="language-math math-inline">R</code> is a domain, the condition on <code class="language-math math-inline">q</code> says that <code class="language-math math-inline">q^2 \neq 1</code> and <code class="language-math math-inline">q + q^{-1} \neq 0</code>. The first of these implies the two-strand chirality of a <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a>, that is <code class="language-math math-inline">(r\,c_q)^2 \neq \mathrm{id}</code>, and is equivalent to it when <code class="language-math math-inline">r^2 = 1</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:fusion-from-simple-fundamental-object</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The endomorphisms of two fundamental strands have the full quantum symmetry</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fusion-rule-semisimple</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fusion-from-simple-fundamental-object</dd>
+<dt>tags</dt><dd><ul><li>fusion</li><li>braiding</li><li>temperley-lieb</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumObservableUniverses.fusion_from_simple_fundamental_object</dd>
+<dt>text</dt><dd>fusion-from-simple-fundamental-object.md</dd>
+<dt>leanSource</dt><dd>fusion-from-simple-fundamental-object.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

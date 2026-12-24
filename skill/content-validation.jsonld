@@ -10,7 +10,7 @@
       "title": "Content Validation (qou overlay)",
       "description": "qou overlay of the folio-assistant-sci `content-validation` skill: validate blocks for structure, constraints and LaTeX. Holds only qou's commands, its proof-sketch rule and examples of its block kinds.",
       "instructionsPath": "skills/local/content-validation.md",
-      "instructionLines": 77,
+      "instructionLines": 74,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,

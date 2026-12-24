@@ -836,6 +836,14 @@
       "isTest": true
     },
     {
+      "module": "cat-harness-tools/schemas/formal-ref.test.ts",
+      "instance": "cat-harness-tools",
+      "name": "formal-ref.test",
+      "graphNode": "undeclared",
+      "summary": "formal-ref: a content layer hands a folio's source packages to whichever",
+      "isTest": true
+    },
+    {
       "module": "cat-harness-tools/schemas/formal-ref.ts",
       "instance": "cat-harness-tools",
       "name": "formal-ref",
@@ -1700,14 +1708,6 @@
       "reason": "a test",
       "summary": "One wrong-direction verdict for `check:partition` and `kg-detangle` — bean `j79e`.",
       "isTest": true
-    },
-    {
-      "module": "cat-harness-tools/schemas/lean-packages.ts",
-      "instance": "cat-harness-tools",
-      "name": "lean-packages",
-      "graphNode": "schema",
-      "summary": "The `lean.ref` grammar and the package registry it resolves against.",
-      "isTest": false
     },
     {
       "module": "cat-harness-tools/schemas/library-structure-families.test.ts",
@@ -3807,6 +3807,14 @@
       "name": "editor-checker",
       "graphNode": "schema",
       "summary": "`folio-editor-checker/v1`: one node per content profile, naming the code the",
+      "isTest": false
+    },
+    {
+      "module": "folio-assistant-sci/schemas/lean-packages.ts",
+      "instance": "folio-assistant-sci",
+      "name": "lean-packages",
+      "graphNode": "schema",
+      "summary": "The `lean.ref` grammar and the package registry it resolves against.",
       "isTest": false
     },
     {
@@ -15066,6 +15074,18 @@
           }
         },
         {
+          "name": "tracking",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Work items on this block — see `BlockBase.tracking` in `schemas/types.ts`."
+        },
+        {
           "name": "cites",
           "type": "z.array(z.string()).optional()",
           "optional": true,
@@ -16991,6 +17011,17 @@
           "array": false,
           "card": "0..1",
           "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "renamedFrom",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
           "links": {
             "string": "https://zod.dev/api#strings"
           }
@@ -30295,6 +30326,14 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Failure message for {@link refPattern}, in the layer's own vocabulary."
+        },
+        {
+          "name": "packages",
+          "type": "{ /** Take the folio's list, replacing any earlier one. */ configure(list: readonly unknown[]): void; /** Whether a fol…",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "The source packages a folio declares to this formalism (for the Lean"
         }
       ],
       "extendsNames": [],
@@ -54952,121 +54991,6 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "A path below the (sub-graph's) view, `/`-separated, no leading slash."
-        }
-      ],
-      "extendsNames": [],
-      "values": [],
-      "refs": [],
-      "unresolved": [],
-      "external": [],
-      "source": "typescript",
-      "exported": true
-    },
-    {
-      "id": "cat-harness-tools/schemas/lean-packages.ts#LeanPackage",
-      "name": "LeanPackage",
-      "module": "cat-harness-tools/schemas/lean-packages.ts",
-      "kind": "interface",
-      "doc": "The `lean.ref` grammar and the package registry it resolves against.",
-      "fields": [
-        {
-          "name": "name",
-          "type": "string",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          },
-          "doc": "Short-form package name used in `lean.ref` URI prefixes."
-        },
-        {
-          "name": "paperDir",
-          "type": "string",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          },
-          "doc": "Paper directory under `folio/` (where the `.ts`/`.md` siblings live)."
-        },
-        {
-          "name": "lakeRoot",
-          "type": "string",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          },
-          "doc": "Path to the paper's Lake package root, relative to repo root."
-        },
-        {
-          "name": "lib",
-          "type": "string",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          },
-          "doc": "Default `[[lean_lib]]` name (module root, e.g. \"MyPaper\")."
-        }
-      ],
-      "extendsNames": [],
-      "values": [],
-      "refs": [],
-      "unresolved": [],
-      "external": [],
-      "source": "typescript",
-      "exported": true
-    },
-    {
-      "id": "cat-harness-tools/schemas/lean-packages.ts#ParsedLeanRef",
-      "name": "ParsedLeanRef",
-      "module": "cat-harness-tools/schemas/lean-packages.ts",
-      "kind": "interface",
-      "fields": [
-        {
-          "name": "package",
-          "type": "string",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          }
-        },
-        {
-          "name": "decl",
-          "type": "string",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          }
-        },
-        {
-          "name": "module",
-          "type": "string",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          }
-        },
-        {
-          "name": "name",
-          "type": "string",
-          "optional": false,
-          "array": false,
-          "card": "1..1",
-          "links": {
-            "string": "https://zod.dev/api#strings"
-          }
         }
       ],
       "extendsNames": [],
@@ -96475,6 +96399,17 @@
           "doc": "Freeform metadata (chapter assignment, tags, etc.)."
         },
         {
+          "name": "tracking",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Ids of the work items (beans, issues) that track open work on this block."
+        },
+        {
           "name": "authorNotes",
           "type": "AuthorNote[]",
           "optional": true,
@@ -98454,6 +98389,17 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "renamedFrom",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Former labels of this section, as {@link BlockBase.renamedFrom} for a block."
         },
         {
           "name": "lead",
@@ -119960,6 +119906,121 @@
       "exported": true
     },
     {
+      "id": "folio-assistant-sci/schemas/lean-packages.ts#LeanPackage",
+      "name": "LeanPackage",
+      "module": "folio-assistant-sci/schemas/lean-packages.ts",
+      "kind": "interface",
+      "doc": "The `lean.ref` grammar and the package registry it resolves against.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Short-form package name used in `lean.ref` URI prefixes."
+        },
+        {
+          "name": "paperDir",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Paper directory under `folio/` (where the `.ts`/`.md` siblings live)."
+        },
+        {
+          "name": "lakeRoot",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Path to the paper's Lake package root, relative to repo root."
+        },
+        {
+          "name": "lib",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Default `[[lean_lib]]` name (module root, e.g. \"MyPaper\")."
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/lean-packages.ts#ParsedLeanRef",
+      "name": "ParsedLeanRef",
+      "module": "folio-assistant-sci/schemas/lean-packages.ts",
+      "kind": "interface",
+      "fields": [
+        {
+          "name": "package",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "decl",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "module",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
+      "exported": true
+    },
+    {
       "id": "folio-assistant-sci/schemas/lean-toolchain-contract.test.ts#Capability",
       "name": "Capability",
       "module": "folio-assistant-sci/schemas/lean-toolchain-contract.test.ts",
@@ -120403,6 +120464,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Ids of the work items (beans, issues) that track the work toward proving"
+        },
+        {
+          "name": "proofs",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Labels of proof blocks that sketch an argument toward the conjecture."
         }
       ],
       "extendsNames": [
@@ -120496,6 +120568,17 @@
         {
           "name": "tracking",
           "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "proofs",
+          "type": "z.array(z.string()).optional()",
           "optional": true,
           "array": true,
           "card": "0..*",

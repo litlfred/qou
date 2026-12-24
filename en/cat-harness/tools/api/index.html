@@ -124,7 +124,7 @@
 
 <link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-pinned-data" content="../../../.."></head>
 
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/tools/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-705","label":"Operations (705)"},{"href":"#mcp-tools-31","label":"MCP tools (31)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/cat-harness/tools/api/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#operations-714","label":"Operations (714)"},{"href":"#mcp-tools-31","label":"MCP tools (31)"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
   <symbol id="svg-link" viewBox="0 0 24 24">
@@ -226,10 +226,10 @@
   <li><a href="../openapi.json"><code class="language-plaintext highlighter-rouge">openapi.json</code></a> — OpenAPI 3.1.0, one operation per Tool. Open it in Swagger UI or Redoc, or generate a client from it. The paths are the Tools’ call contracts, not HTTP endpoints: each operation’s <code class="language-plaintext highlighter-rouge">x-invoke</code> says how the Tool is really reached.</li>
   <li><a href="../mcp-tools.json"><code class="language-plaintext highlighter-rouge">mcp-tools.json</code></a> — the answer an MCP server gives to <code class="language-plaintext highlighter-rouge">tools/list</code>: each tool’s name, description and input schema, read from the registrar that serves it.</li>
 </ul>
-<h2 id="operations-705">
+<h2 id="operations-714">
   
   
-    <a href="#operations-705" class="anchor-heading" aria-labelledby="operations-705"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (705)
+    <a href="#operations-714" class="anchor-heading" aria-labelledby="operations-714"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Operations (714)
   
   
 </h2>
@@ -1360,6 +1360,13 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="lean-assertion-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-assertion-audits/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lean-assertion-audits</code></a></td>
+      <td>Lean assertion audits</td>
+      <td><code class="language-plaintext highlighter-rouge">root</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">audit</code>?: Slug, <code class="language-plaintext highlighter-rouge">proved</code>?: Flag, <code class="language-plaintext highlighter-rouge">weak</code>?: Flag, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="lean-audit"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-audit/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lean-audit</code></a></td>
       <td>Lean vacuity audit</td>
       <td><code class="language-plaintext highlighter-rouge">chapter</code>?: Slug, <code class="language-plaintext highlighter-rouge">strict</code>?: Flag, <code class="language-plaintext highlighter-rouge">checkAxioms</code>?: Flag, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
@@ -1416,6 +1423,20 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="lean-local-definition-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-local-definition-audits/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lean-local-definition-audits</code></a></td>
+      <td>Lean local-definition audits</td>
+      <td><code class="language-plaintext highlighter-rouge">root</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">audit</code>?: Slug, <code class="language-plaintext highlighter-rouge">weak</code>?: Flag, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="lean-name-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-name-audits/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lean-name-audits</code></a></td>
+      <td>Lean name audits</td>
+      <td><code class="language-plaintext highlighter-rouge">root</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">audit</code>?: Slug, <code class="language-plaintext highlighter-rouge">weak</code>?: Flag, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="lean-regenerate-check"></a><a href="../qou/lean-regenerate-check/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lean-regenerate-check</code></a></td>
       <td>Check the generated Lean is in sync</td>
       <td>—</td>
@@ -1430,6 +1451,20 @@
       <td>shell</td>
     </tr>
     <tr>
+      <td><a id="lean-restatement-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-restatement-audits/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lean-restatement-audits</code></a></td>
+      <td>Lean restatement audits</td>
+      <td><code class="language-plaintext highlighter-rouge">root</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">audit</code>?: Slug, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="lean-shape-audits"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-shape-audits/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lean-shape-audits</code></a></td>
+      <td>Lean shape audits</td>
+      <td><code class="language-plaintext highlighter-rouge">root</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">audit</code>?: Slug, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">report</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
       <td><a id="lean-subkgs"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-sci/lean-subkgs/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/lean-subkgs</code></a></td>
       <td>One Lean sub-KG viewer per Lake package, derived from the folio’s declarations</td>
       <td><code class="language-plaintext highlighter-rouge">instance</code>: RepoPath, <code class="language-plaintext highlighter-rouge">lakefile</code>: RepoPath, <code class="language-plaintext highlighter-rouge">check</code>?: Flag, <code class="language-plaintext highlighter-rouge">list</code>?: Flag, <code class="language-plaintext highlighter-rouge">store</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">site</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">strict</code>?: Flag</td>
@@ -1441,6 +1476,27 @@
       <td>Lean toolchain install</td>
       <td>—</td>
       <td><code class="language-plaintext highlighter-rouge">toolchain</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="library-duplicates"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/library-duplicates/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/library-duplicates</code></a></td>
+      <td>Library duplicates</td>
+      <td><code class="language-plaintext highlighter-rouge">library</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">pairs</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="library-question-scan"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/library-question-scan/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/library-question-scan</code></a></td>
+      <td>Library question scan</td>
+      <td><code class="language-plaintext highlighter-rouge">questions</code>: RepoPath, <code class="language-plaintext highlighter-rouge">library</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">references</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">hits</code>?: Text</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="library-uncited"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/library-uncited/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/library-uncited</code></a></td>
+      <td>Uncited library documents</td>
+      <td><code class="language-plaintext highlighter-rouge">library</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">content</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">references</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">queue</code>?: Text</td>
       <td>shell</td>
     </tr>
     <tr>
@@ -4556,6 +4612,13 @@
       <td>Proof status from a Lean build</td>
       <td><code class="language-plaintext highlighter-rouge">manifest</code>?: RepoPath, <code class="language-plaintext highlighter-rouge">buildLog</code>?: RepoPath</td>
       <td><code class="language-plaintext highlighter-rouge">manifest</code>?: RepoPath</td>
+      <td>shell</td>
+    </tr>
+    <tr>
+      <td><a id="prose-references"></a><a href="https://litlfred.github.io/folio-assistant/en/cat-harness/tools/folio-assistant-core/prose-references/"><code class="language-plaintext highlighter-rouge">POST</code> <code class="language-plaintext highlighter-rouge">/tools/prose-references</code></a></td>
+      <td>Prose references</td>
+      <td><code class="language-plaintext highlighter-rouge">paper</code>: RepoPath, <code class="language-plaintext highlighter-rouge">json</code>?: Flag</td>
+      <td><code class="language-plaintext highlighter-rouge">findings</code>?: Text</td>
       <td>shell</td>
     </tr>
     <tr>

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-fst3",
   "dcterms:title": "Degree-1 symbol equals the linking numbers for every word length (Lean induction)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:medium",
   "dcterms:created": "2026-12-17T13:37:44Z",
-  "dcterms:modified": "2026-12-20T11:05:00Z",
+  "dcterms:modified": "2026-12-24T00:50:26Z",
   "dcterms:isPartOf": {
     "@id": "../qou-fst0/",
     "dcterms:identifier": "qou-fst0",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fst3--degree-one-symbol-is-linking-numbers-all-lengths.md"
   },
-  "dcterms:description": "HeckeWordTransferAllLengths.firstOrder is defined by recursion on letters. Prove for the symmetric-group descent weights that on pure words firstOrder w = sum of lk_ij times the transposition t_ij, for all L (probe T7 checks L <= 8 on three strands). Needs the invariant for non-pure prefixes: firstOrder w = sum over strand pairs of N_uv(w) times delta at perm w with u,v swapped.\n\n## 2026-12-20 claimed\nClaimed by thread \"Rank tractable gaps in the N-table top hierarchy\" (session_01Qmmkt996Mt8ZJtaucmVXuW) for the backlog drain.\n\nProved on branch claude/fst3-firstorder-linking (HeckeWordFirstOrderLinking.lean: two_mul_coef_swap, two_mul_firstOrder_pure, firstOrder_pure_eq_zero); PR waits on owner card."
+  "dcterms:description": "HeckeWordTransferAllLengths.firstOrder is defined by recursion on letters. Prove for the symmetric-group descent weights that on pure words firstOrder w = sum of lk_ij times the transposition t_ij, for all L (probe T7 checks L <= 8 on three strands). Needs the invariant for non-pure prefixes: firstOrder w = sum over strand pairs of N_uv(w) times delta at perm w with u,v swapped.\n\n## 2026-12-20 claimed\nClaimed by thread \"Rank tractable gaps in the N-table top hierarchy\" (session_01Qmmkt996Mt8ZJtaucmVXuW) for the backlog drain.\n\nProved on branch claude/fst3-firstorder-linking (HeckeWordFirstOrderLinking.lean: two_mul_coef_swap, two_mul_firstOrder_pure, firstOrder_pure_eq_zero); PR waits on owner card.\n\n2026-12-24: closed after a reread of its conditions on main 6dec31ca1a8 (thread \"Clear the stabilization platform chores\"); no sorry, axiom or native_decide in the files named (text scan). HeckeWordFirstOrderLinking.two_mul_firstOrder_pure and firstOrder_pure_eq_zero, for words of any length."
 }

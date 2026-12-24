@@ -643,7 +643,7 @@ also modified them → rebase-and-regenerate, never hand-merge.</li>
 check <code class="language-plaintext highlighter-rouge">cat .lake/packages/mathlib/lean-toolchain</code> aligns with our
 branch’s <code class="language-plaintext highlighter-rouge">lean-toolchain</code> before continuing the Lean build.</li>
   <li><strong>Schema migrations</strong>: if <code class="language-plaintext highlighter-rouge">folio/schema/</code> changed, run
-<code class="language-plaintext highlighter-rouge">cd content &amp;&amp; bun run migrate-lean-refs</code> and <code class="language-plaintext highlighter-rouge">bun run validate</code>
+<code class="language-plaintext highlighter-rouge">bun run scripts/run-validate.ts folio/quantum-observable-universe</code>
 before continuing.</li>
   <li><strong>Routine review-cycle commits</strong> (Gemini/Copilot fixes on unrelated
 PRs):  almost always Q1 = no overlap = skip with one-liner.</li>

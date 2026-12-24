@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mt40",
+  "dcterms:title": "Mathas 1999, Corollary 3.40: the Hecke algebra is split semisimple iff S = D for all shapes iff e > n",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T00:45:00Z",
+  "dcterms:modified": "2026-12-24T00:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mt40--mathas-corollary-3-40-semisimplicity-of-the-hecke-algebra.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`hecke-alg#corollary:3.40`, cited by `BraidKnotOctonion/HeckeWedderburnDecompInstance.lean`.\n\n## Done when\n\n- [ ] The form on each cell module and its radical, for the Murphy basis\n- [ ] (iii) => (ii) => (i) => (iii) over every field, q = 1 and non-squares included\n- [ ] The step from the form to the splitting over a commutative ring\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

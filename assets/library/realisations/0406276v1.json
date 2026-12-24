@@ -49,6 +49,51 @@
    }
   },
   {
+   "claim": "0406276v1#theorem:2",
+   "kind": "theorem",
+   "number": "2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.biotSavartIntegrals",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Hyp/Main/BiotSavartIntegrals.lean",
+      "line": 26
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Main.BiotSavartIntegrals",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Main.BiotSavartIntegrals/QOU.FluidDynamics.DeTurckGluck.biotSavartIntegrals",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck, Theorem 2.**\n\n(`H3.exists_infinite_energy`), and it is determined by its properties if `div V = 0`, not for all `V`\n(`H3.exists_other_operator`)."
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+      }
+     ]
+    }
+   ],
+   "pages": "7-12",
+   "section": "Magnetic fields on S3 and H3 .",
+   "sectionFile": "sections/sec-003-4-magnetic-fields-on-s3-and-h3.md",
+   "block": "thm-sec-003-01",
+   "excerpt": {
+    "text": "BIOT-SAVART INTEGRALS in S3 and H3 .",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "0406276v1#theorem:7",
    "kind": "theorem",
    "number": "7",
@@ -338,10 +383,17 @@
    {
     "claim": "0406276v1#theorem:2",
     "kind": "theorem",
-    "status": "none",
+    "status": "proved",
     "number": "2",
     "pages": "7-12",
-    "block": "thm-sec-003-01"
+    "block": "thm-sec-003-01",
+    "lean": [
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.biotSavartIntegrals",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Main.BiotSavartIntegrals/QOU.FluidDynamics.DeTurckGluck.biotSavartIntegrals"
+     }
+    ]
    },
    {
     "claim": "0406276v1#theorem:3",
@@ -454,8 +506,8 @@
    }
   ],
   "tally": {
-   "proved": 2,
-   "none": 8
+   "proved": 3,
+   "none": 7
   },
   "notListed": {
    "remark": 2
@@ -466,7 +518,7 @@
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/fluid-dynamics"
     }
    ]
   }

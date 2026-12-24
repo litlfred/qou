@@ -103,62 +103,62 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 26,
+   "files": 30,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
-     "files": 12,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "files": 14,
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-standard-model",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/appendix-standard-model"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/appendix-standard-model"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/MassTheory"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/mass-theory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-theory"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/mass-theory"
     }
    ]
   }

@@ -200,24 +200,24 @@
    "claim": "arxiv-1103.3475v3#lemma:5.4",
    "kind": "lemma",
    "number": "5.4",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Electrical.ElectricalB2.equivGl2",
-     "keyword": "def",
-     "status": "stated",
+     "name": "MathlibExt.Electrical.ElectricalB2.lemma_5_4",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieRankTwo.lean",
-      "line": 244
+      "line": 261
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieRankTwo",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieRankTwo/MathlibExt.Electrical.ElectricalB2.equivGl2",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieRankTwo/MathlibExt.Electrical.ElectricalB2.lemma_5_4",
      "description": {
       "layer": "L2",
-      "text": "**Lam–Pylyavskyy, Lemma 5.4.** The electrical Lie algebra of type `B₂` is isomorphic to `gl₂`,\nover any commutative ring in which `2` is invertible."
+      "text": "**Lam–Pylyavskyy, Lemma 5.4.** The electrical Lie algebra of type `B₂` is isomorphic to `gl₂`,\nover any commutative ring in which `2` is invertible (the paper has the real numbers), by an\nisomorphism that takes the two generators to the operators `(p, q) ↦ (p + q, q)` and\n`(p, q) ↦ (0, p)` of the paper."
      },
      "usedBy": []
     }
@@ -246,7 +246,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieRankTwo.lean",
-      "line": 427
+      "line": 498
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieRankTwo",
@@ -489,24 +489,24 @@
    "claim": "arxiv-1103.3475v3#proposition:4.9",
    "kind": "proposition",
    "number": "4.9",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Electrical.action",
-     "keyword": "def",
-     "status": "stated",
+     "name": "MathlibExt.Electrical.proposition_4_9",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieAction.lean",
-      "line": 198
+      "line": 259
      },
      "package": "qou",
      "module": "MathlibExt.Electrical.ElectricalLieAction",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieAction/MathlibExt.Electrical.action",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieAction/MathlibExt.Electrical.proposition_4_9",
      "description": {
       "layer": "L2",
-      "text": "**Lam–Pylyavskyy, Proposition 4.9.** The electrical Lie algebra on `m ≤ 2N` generators acts by\nderivations on the polynomials in the entries of a symmetric `N × N` matrix, over any commutative\nring. The paper has `N = n + 1` and `m = 2n`."
+      "text": "**Lam–Pylyavskyy, Proposition 4.9.** Over any commutative ring, the electrical Lie algebra\n`el_{2n}` acts by derivations on the polynomials in the entries `x_{pq} = x_{qp}` of a symmetric\nmatrix of size `n + 1`, and there is exactly one action with the formulas of the paper: for\n`a = i - 1`, the generator `e_{2i-1}` acts by `x_{pq} ↦ -x_{ip} x_{iq}` and the generator `e_{2i}` by\n`x_{pq} ↦ (δ_{pi} - δ_{p,i+1}) (δ_{qi} - δ_{q,i+1})`."
      },
      "usedBy": []
     }
@@ -620,24 +620,24 @@
    "claim": "arxiv-1103.3475v3#theorem:3.1",
    "kind": "theorem",
    "number": "3.1",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
-     "name": "MathlibExt.Electrical.ElectricalLie.equivSymplectic",
-     "keyword": "def",
-     "status": "stated",
+     "name": "MathlibExt.Electrical.ElectricalLie.nonempty_equiv_symplectic_iff",
+     "keyword": "theorem",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTheorem.lean",
-      "line": 337
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalLieTwo.lean",
+      "line": 155
      },
      "package": "qou",
-     "module": "MathlibExt.Electrical.ElectricalLieTheorem",
-     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieTheorem/MathlibExt.Electrical.ElectricalLie.equivSymplectic",
+     "module": "MathlibExt.Electrical.ElectricalLieTwo",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieTwo/MathlibExt.Electrical.ElectricalLie.nonempty_equiv_symplectic_iff",
      "description": {
       "layer": "L2",
-      "text": "**Lam–Pylyavskyy, Theorem 3.1.** The electrical Lie algebra `el_{2n}` is isomorphic to the\nsymplectic Lie algebra `sp_{2n}`, over any commutative ring in which `2` is invertible (the paper\nhas the real numbers)."
+      "text": "**Lam–Pylyavskyy, Theorem 3.1, with the exact condition on the base ring.** The electrical Lie\nalgebra on `2n` generators is isomorphic to `sp_{2n}` exactly when `n ≤ 1` or `2` is invertible. The\npaper has the real numbers."
      },
      "usedBy": []
     }
@@ -933,15 +933,15 @@
    {
     "claim": "arxiv-1103.3475v3#theorem:3.1",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "3.1",
     "pages": "5-6",
     "block": "thm-sec-005-01",
     "lean": [
      {
-      "name": "MathlibExt.Electrical.ElectricalLie.equivSymplectic",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieTheorem/MathlibExt.Electrical.ElectricalLie.equivSymplectic"
+      "name": "MathlibExt.Electrical.ElectricalLie.nonempty_equiv_symplectic_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieTwo/MathlibExt.Electrical.ElectricalLie.nonempty_equiv_symplectic_iff"
      }
     ]
    },
@@ -1091,15 +1091,15 @@
    {
     "claim": "arxiv-1103.3475v3#proposition:4.9",
     "kind": "proposition",
-    "status": "stated",
+    "status": "proved",
     "number": "4.9",
     "pages": "10-12",
     "block": "prop-sec-009-01",
     "lean": [
      {
-      "name": "MathlibExt.Electrical.action",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieAction/MathlibExt.Electrical.action"
+      "name": "MathlibExt.Electrical.proposition_4_9",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieAction/MathlibExt.Electrical.proposition_4_9"
      }
     ]
    },
@@ -1152,15 +1152,15 @@
    {
     "claim": "arxiv-1103.3475v3#lemma:5.4",
     "kind": "lemma",
-    "status": "stated",
+    "status": "proved",
     "number": "5.4",
     "pages": "13-14",
     "block": "lem-sec-012-01",
     "lean": [
      {
-      "name": "MathlibExt.Electrical.ElectricalB2.equivGl2",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieRankTwo/MathlibExt.Electrical.ElectricalB2.equivGl2"
+      "name": "MathlibExt.Electrical.ElectricalB2.lemma_5_4",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieRankTwo/MathlibExt.Electrical.ElectricalB2.lemma_5_4"
      }
     ]
    },
@@ -1197,22 +1197,21 @@
    {
     "claim": "arxiv-1103.3475v3#theorem:3.1",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "3.1",
     "pages": "13-14",
     "block": "thm-sec-012-01",
     "lean": [
      {
-      "name": "MathlibExt.Electrical.ElectricalLie.equivSymplectic",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieTheorem/MathlibExt.Electrical.ElectricalLie.equivSymplectic"
+      "name": "MathlibExt.Electrical.ElectricalLie.nonempty_equiv_symplectic_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.Electrical.ElectricalLieTwo/MathlibExt.Electrical.ElectricalLie.nonempty_equiv_symplectic_iff"
      }
     ]
    }
   ],
   "tally": {
-   "proved": 13,
-   "stated": 4,
+   "proved": 17,
    "ingest-linked": 1,
    "none": 3
   },
@@ -1225,27 +1224,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
      "files": 15,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/Electrical"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/quantum-networks-and-entanglement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/6dec31ca1a88699f8838d6f646789821b7612752/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     }
    ]
   }

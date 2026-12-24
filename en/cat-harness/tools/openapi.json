@@ -62,6 +62,9 @@
       "name": "content-acquisition"
     },
     {
+      "name": "content-block-conventions"
+    },
+    {
       "name": "content-graph"
     },
     {
@@ -81,6 +84,9 @@
     },
     {
       "name": "decision-audit"
+    },
+    {
+      "name": "deep-document-research"
     },
     {
       "name": "definition-clarity-audit"
@@ -234,6 +240,9 @@
     },
     {
       "name": "paper-importer"
+    },
+    {
+      "name": "paper-relevance-triage"
     },
     {
       "name": "platform-gates"
@@ -10629,6 +10638,87 @@
         ]
       }
     },
+    "/tools/lean-assertion-audits": {
+      "post": {
+        "operationId": "lean-assertion-audits",
+        "summary": "Lean assertion audits",
+        "description": "List and grade candidate Lean declarations that assert too much or nothing: an axiom stated for a wider domain than its subject, a class or structure with no content, a claim that ranges over what was meant to be fixed, a field that proves its own claim, a name that promises a structure the statement lacks, and a class that nothing provides. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.",
+        "tags": [
+          "lean-proof-vacuity-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-sci/lean-assertion-audits/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The directory to search for Lean files (default: the working directory)."
+                  },
+                  "audit": {
+                    "$ref": "#/components/schemas/Slug",
+                    "description": "Run one audit only: wide-axiom, empty-carrier, one-sided-binder, self-proved-field, structure-word or uninhabited-class."
+                  },
+                  "proved": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "In one-sided-binder, read proved theorems and constrained variables too."
+                  },
+                  "weak": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Also list the weak candidates, which are otherwise only counted."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the findings as JSON."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "The number of files read, then the count of each grade and the candidates of each audit with file and line. A reader decides; none is a verdict."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-assertion-audits.jsonld",
+        "x-invoke": {
+          "shell": "python3 folio-assistant-sci/scripts/lean-assertion-audits.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-proof-vacuity-audit"
+        ]
+      }
+    },
     "/tools/lean-audit": {
       "post": {
         "operationId": "lean-audit",
@@ -11357,6 +11447,160 @@
         }
       }
     },
+    "/tools/lean-local-definition-audits": {
+      "post": {
+        "operationId": "lean-local-definition-audits",
+        "summary": "Lean local-definition audits",
+        "description": "List and grade candidate Lean theorems that hold because of the file's own definitions: a proof by unfolding, a definition with a literal zero factor, and a theorem named after outside mathematics that speaks only of its own file. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.",
+        "tags": [
+          "lean-proof-vacuity-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-sci/lean-local-definition-audits/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The directory to search for Lean files (default: the working directory)."
+                  },
+                  "audit": {
+                    "$ref": "#/components/schemas/Slug",
+                    "description": "Run one audit only: definition-collapsed, zero-placeholder or borrowed-name."
+                  },
+                  "weak": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Also list the weak candidates, which are otherwise only counted."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the findings as JSON."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "The number of files read, then the count of each grade and the candidates of each audit with file and line. A reader decides; none is a verdict."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-local-definition-audits.jsonld",
+        "x-invoke": {
+          "shell": "python3 folio-assistant-sci/scripts/lean-local-definition-audits.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-proof-vacuity-audit"
+        ]
+      }
+    },
+    "/tools/lean-name-audits": {
+      "post": {
+        "operationId": "lean-name-audits",
+        "summary": "Lean name audits",
+        "description": "List and grade the Lean names that the file of a content block declares again: a name that the library declares too, with whether the two agree and whether only one of them is an axiom, and a name that two blocks state differently. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.",
+        "tags": [
+          "lean-proof-vacuity-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-sci/lean-name-audits/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The directory to search for Lean files (default: the working directory)."
+                  },
+                  "audit": {
+                    "$ref": "#/components/schemas/Slug",
+                    "description": "Run one audit only: block-copy or block-clash."
+                  },
+                  "weak": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Also list the weak candidates, which are otherwise only counted."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the findings as JSON."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "The number of files read, then the count of each grade and the candidates of each audit with file and line. A reader decides; none is a verdict."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-name-audits.jsonld",
+        "x-invoke": {
+          "shell": "python3 folio-assistant-sci/scripts/lean-name-audits.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-proof-vacuity-audit"
+        ]
+      }
+    },
     "/tools/lean-regenerate-check": {
       "post": {
         "operationId": "lean-regenerate-check",
@@ -11496,6 +11740,152 @@
           "limits": "Pruned links point at the community docs, built from THEIR Mathlib rather than the folio's pin; doc-gen4's search index still lists pruned declarations, whose hits 404. The rail's assets load from the platform's published site, as on every foreign-site page.",
           "cost": "Measured on qou's July render: pruned to QOU,UGB,Fred2005 34 pages / 29 MB / about 5 s; unpruned 4,193 pages / 533 MB / 347 s."
         }
+      }
+    },
+    "/tools/lean-restatement-audits": {
+      "post": {
+        "operationId": "lean-restatement-audits",
+        "summary": "Lean restatement audits",
+        "description": "List candidate Lean theorems that restate what they are given: a proof that hands back a hypothesis or a carrier field, a hypothesis that another file of the same directory proves, and a conclusion `∃ x, x = e`. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.",
+        "tags": [
+          "lean-proof-vacuity-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-sci/lean-restatement-audits/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The directory to search for Lean files (default: the working directory)."
+                  },
+                  "audit": {
+                    "$ref": "#/components/schemas/Slug",
+                    "description": "Run one audit only: self-assuming, sibling-hypothesis or vacuous-existential."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the findings as JSON."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "The number of files read, then the candidates of each audit with file and line. A reader decides; none is a verdict."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-restatement-audits.jsonld",
+        "x-invoke": {
+          "shell": "python3 folio-assistant-sci/scripts/lean-restatement-audits.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-proof-vacuity-audit"
+        ]
+      }
+    },
+    "/tools/lean-shape-audits": {
+      "post": {
+        "operationId": "lean-shape-audits",
+        "summary": "Lean shape audits",
+        "description": "List candidate Lean declarations that look proved and say little: a constant definition under an axiom, a decoy hypothesis in a class or structure, a theorem that states `t = t`, and a tactic proof that only projects its own instance arguments. Report-only: it exits 0 whatever it finds, and 2 when it read no Lean file.",
+        "tags": [
+          "lean-proof-vacuity-audit"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-sci/lean-shape-audits/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "root": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The directory to search for Lean files (default: the working directory)."
+                  },
+                  "audit": {
+                    "$ref": "#/components/schemas/Slug",
+                    "description": "Run one audit only: constant-def, decoy-hypothesis, tautology or tactic-projection."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the findings as JSON."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "report": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "The number of files read, then the candidates of each audit with file and line. A reader decides; none is a verdict."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-shape-audits.jsonld",
+        "x-invoke": {
+          "shell": "python3 folio-assistant-sci/scripts/lean-shape-audits.py"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "python3"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-proof-vacuity-audit"
+        ]
       }
     },
     "/tools/lean-subkgs": {
@@ -11644,6 +12034,247 @@
         "x-satisfies": [
           "lean-environment-setup"
         ]
+      }
+    },
+    "/tools/library-duplicates": {
+      "post": {
+        "operationId": "library-duplicates",
+        "summary": "Library duplicates",
+        "description": "Propose pairs of library documents that hold the same work, such as a preprint and its published version, by comparing their extracted text. It decides, marks and deletes nothing.",
+        "tags": [
+          "document-intake"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-core/library-duplicates/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "library": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The library directory (default: library)."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the pairs as JSON."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pairs": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "Each pair with its share of common text, or the length of its common opening. The least share is 0.15 (`--threshold` changes that)."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/library-duplicates.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-core/scripts/library-duplicates.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "document-intake"
+        ],
+        "x-selection": {
+          "when": "Documents were added to a library, or a work seems to be held twice.",
+          "limits": "Papers by one author that repeat a setup can share as much text as two copies of one work, so every pair needs a reader. A scan with no section text is not compared.",
+          "cost": "A few seconds for a thousand documents; no network and no model."
+        }
+      }
+    },
+    "/tools/library-question-scan": {
+      "post": {
+        "operationId": "library-question-scan",
+        "summary": "Library question scan",
+        "description": "Rank every document the library holds, and every reference with no held copy, against a new question, by the words of their titles, briefs, narratives, candidate statements and notes. Each hit says whether the work is held in full, held by its result index only, or only cited.",
+        "tags": [
+          "deep-document-research"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-core/library-question-scan/"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "questions": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "A file with one question a line, `label: words` allowed. In a shell, one question can be given in words instead."
+                  },
+                  "library": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The library directory (default: library)."
+                  },
+                  "references": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio's reference files (default: folio/references)."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the hits as JSON."
+                  }
+                },
+                "required": [
+                  "questions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "hits": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "For each question, the best 12 documents (`--top` changes that): score, id, kind, title and the question's words found."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/library-question-scan.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-core/scripts/library-question-scan.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "deep-document-research"
+        ],
+        "x-selection": {
+          "when": "A new question comes up and the folio already holds a library: before a search outside it, and for the plan and search steps of deep document research.",
+          "limits": "The score is closeness of topic by shared words, not relevance: open the top hits. It does not read the body of a document, so a point made only there is not found.",
+          "cost": "About a second for a thousand documents; no network and no model."
+        }
+      }
+    },
+    "/tools/library-uncited": {
+      "post": {
+        "operationId": "library-uncited",
+        "summary": "Uncited library documents",
+        "description": "List the held documents that no block cites, in prose, in a manifest or in a Lean file, with those that share the most of the folio's own vocabulary first.",
+        "tags": [
+          "paper-relevance-triage"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-core/library-uncited/"
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "library": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The library directory (default: library)."
+                  },
+                  "content": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The directory of the folio's blocks (default: folio)."
+                  },
+                  "references": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio's reference files (default: folio/references)."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print every uncited document as JSON."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "queue": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "The best 40 (`--top` changes that): score, id, title, number of extracted statements and the shared words that weigh the most."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/library-uncited.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-core/scripts/library-uncited.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "paper-relevance-triage"
+        ],
+        "x-selection": {
+          "when": "Choosing which held paper to read next, or counting the works a library holds and nothing uses.",
+          "limits": "The score is shared vocabulary, a place to start reading and not a judgement. An entry held only by its result index is not ranked.",
+          "cost": "A second for a thousand documents; no network and no model."
+        }
       }
     },
     "/tools/library-viewer": {
@@ -34824,6 +35455,83 @@
         "x-satisfies": [
           "proof-status-tracking"
         ]
+      }
+    },
+    "/tools/prose-references": {
+      "post": {
+        "operationId": "prose-references",
+        "summary": "Prose references",
+        "description": "List where a paper's prose names another chapter, section or annex without a link, where a block uses a term before the block that introduces it, and, on request, which earlier blocks its prose names and its uses[] does not reach. It edits nothing and never proposes a uses[] edge.",
+        "tags": [
+          "content-block-conventions"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-core/prose-references/"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paper": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The paper's directory, which holds its manifest under the same name."
+                  },
+                  "json": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print the findings as JSON."
+                  }
+                },
+                "required": [
+                  "paper"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "findings": {
+                      "$ref": "#/components/schemas/Text",
+                      "description": "Each finding with its file and line; for a term, also the block that introduces it. `--audit unlinked`, `forward` or `undeclared` runs one check alone, and the last runs only so; `--lookup` and `--preview` name the chapters that introduce nothing or may look ahead."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-core/tools/prose-references.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-core/scripts/prose-references.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "content-block-conventions"
+        ],
+        "x-selection": {
+          "when": "Chapters were moved or renumbered, a paper is read for whether each idea is introduced before it is used, or uses[] entries were pruned and one may be missed.",
+          "limits": "Only definition titles and defines[] slugs of two to five words are looked for, in those words, so a paraphrase or a one-word term is not seen.",
+          "cost": "A few seconds for a paper of six thousand blocks; no network and no model."
+        }
       }
     },
     "/tools/public-comment-changesets": {

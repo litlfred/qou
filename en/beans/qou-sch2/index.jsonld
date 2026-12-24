@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sch2",
+  "dcterms:title": "Prove Schlesinger 2001, Lemma 2 and Corollary 3 (q-deformed multiple polylogarithms form an algebra) in Lean over every commutative Banach ring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T23:50:00Z",
+  "dcterms:modified": "2026-12-23T23:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sch2--prove-schlesinger-lemma-2-and-corollary-3-q-polylogarithms.md"
+  },
+  "dcterms:description": "Lane R5-N1 (issue #17388). The remark `rem:q-dilog-three-contexts` cites arXiv math/0111022v1, Lemma 2 and Corollary 3; the paper\nsays only \"follows from the definition\".\n\n## Done when\n\n- [ ] Lemma 2: the linear span of the q-deformed multiple polylogarithms is a subalgebra\n- [ ] Corollary 3: the product of two Li_1\n- [ ] Wrong theorem numbers in Lean comments corrected (Mathas 3.43 -> Corollary 3.40; Vojta Lemma 1.4 -> Remark (b) after\n      Definition 1.1; Isaev-Ogievetsky Prop. 2.1 -> equation (2.3))\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

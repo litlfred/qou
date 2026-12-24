@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tlkd",
+  "dcterms:title": "Toledano Laredo math/0009181, Theorem 7.1: prove it on each Weyl orbit of weight spaces, and correct the reference key in the Lean comments",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T23:50:00Z",
+  "dcterms:modified": "2026-12-23T23:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tlkd--prove-toledano-laredo-theorem-7-1-on-each-weyl-orbit-of-weight-spaces.md"
+  },
+  "dcterms:description": "Lane R5-N1 (issue #17388).\n\nTheorem 7.1 of \"A Kohno-Drinfeld theorem for quantum Weyl groups\" (arXiv math/0009181, key `toledano-laredo2000`) compares the two braid group actions on V^mu, the sum of the weight spaces over one Weyl orbit. The Lean theorems `toledano_laredo` and `quantumWeyl_monodromy` compare them on the whole of V, which is weaker: the isomorphism is not shown to carry weight spaces to weight spaces.\n\nThe Lean comments use the key `toledanolaredo2002`, which since f5cb2ccfa0 is a different paper (\"Flat connections and quantum groups\"). This is why qou-hmwz found no match.\n\n## Done when\n\n- [ ] The isomorphism in the Lean theorems carries each weight space to the weight space of the same weight, over C[[h]] and for numerical h\n- [ ] Theorem 7.1 is stated on each Weyl orbit\n- [ ] The Lean comments cite `toledano-laredo2000`\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}
