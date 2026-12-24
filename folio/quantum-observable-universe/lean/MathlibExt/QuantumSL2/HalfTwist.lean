@@ -45,6 +45,12 @@ def fibreForm (F : C ⥤ D) [F.Monoidal] (X : C) (ε' : X ⊗ X ⟶ 𝟙_ C) : F
   μ F X X ≫ F.map ε' ≫ η F
 
 omit [BraidedCategory C] in
+/-- The image of the cup-cap `ε' ≫ η'` is the composite of the images of the form and the coform. -/
+theorem fibreForm_comp_fibreCoform (F : C ⥤ D) [F.Monoidal] (X : C) (η' : 𝟙_ C ⟶ X ⊗ X) (ε' : X ⊗ X ⟶ 𝟙_ C) :
+    fibreForm F X ε' ≫ fibreCoform F X η' = fibreEnd F X (ε' ≫ η') := by
+  simp [fibreForm, fibreCoform, fibreEnd]
+
+omit [BraidedCategory C] in
 /-- A monoidal functor preserves a snake identity. -/
 theorem fibreCoform_snake (F : C ⥤ D) [F.Monoidal] (X : C) (η' : 𝟙_ C ⟶ X ⊗ X) (ε' : X ⊗ X ⟶ 𝟙_ C)
     (h : η' ▷ X ≫ (α_ X X X).hom ≫ X ◁ ε' = (λ_ X).hom ≫ (ρ_ X).inv) :
@@ -64,6 +70,26 @@ section Matrices
 
 variable {R : Type u} [CommRing R]
 
+/-- If a vector of `V ⊗ V` with coordinates `w` slides past a third strand for `r • braiding q`, and `q² - 1` is not a zero
+divisor, then `w` is a multiple of `q e₀ ⊗ e₁ - e₁ ⊗ e₀`. -/
+theorem coform_of_slides {q r : Rˣ} (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDivisors R) {w : Fin 2 × Fin 2 → R}
+    (h : ∀ x y z k, ∑ m, ∑ n, ((r : R) * r * braidingPair q x y z m n k) * w (m, n) =
+      if x = k then w (y, z) else 0) :
+    w (0, 0) = 0 ∧ w (1, 1) = 0 ∧ w (0, 1) + (q : R) * w (1, 0) = 0 := by
+  have c2 : ∀ x : R, x * ((q : R) ^ 2 - 1) = 0 → x = 0 := fun x hx => (mul_right_mem_nonZeroDivisors_eq_zero_iff h2).1 hx
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have hr : (r : R) * ((r⁻¹ : Rˣ) : R) = 1 := r.mul_inv
+  have a1 := h 0 0 0 0
+  have a2 := h 1 0 0 1
+  have a3 := h 0 1 1 0
+  have a4 := h 1 1 1 1
+  have a6 := h 0 1 0 0
+  have a7 := h 1 0 0 0
+  simp [braidingPair, braiding_apply] at a1 a2 a3 a4 a6 a7
+  have w0 : w (0, 0) = 0 := c2 _ (by grind)
+  have w3 : w (1, 1) = 0 := c2 _ (by grind)
+  exact ⟨w0, w3, c2 _ (by grind)⟩
+
 /-- If a vector of `V ⊗ V` with coordinates `w` slides past a third strand for `r • braiding q`, a form with values `c`
 satisfies a snake identity with it, and `q² - 1` is not a zero divisor, then `r² q = 1`, and the value of the form at the
 vector is `-(q + q⁻¹)`. -/
@@ -72,25 +98,15 @@ theorem sq_mul_eq_one_of_slides {q r : Rˣ} (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDiv
     (h : ∀ x y z k, ∑ m, ∑ n, ((r : R) * r * braidingPair q x y z m n k) * w (m, n) =
       if x = k then w (y, z) else 0) :
     (r : R) ^ 2 * q = 1 ∧ ∑ x, w x * c x = -((q : R) + ((q⁻¹ : Rˣ) : R)) := by
-  have c2 : ∀ x : R, x * ((q : R) ^ 2 - 1) = 0 → x = 0 := fun x hx => (mul_right_mem_nonZeroDivisors_eq_zero_iff h2).1 hx
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
-  have hr : (r : R) * ((r⁻¹ : Rˣ) : R) = 1 := r.mul_inv
-  have a1 := h 0 0 0 0
-  have a2 := h 1 0 0 1
-  have a3 := h 0 1 1 0
-  have a4 := h 1 1 1 1
+  obtain ⟨w0, w3, w1⟩ := coform_of_slides h2 h
   have a5 := h 0 0 1 0
-  have a6 := h 0 1 0 0
-  have a7 := h 1 0 0 0
   have n0 := hw 0 0
   have n1 := hw 1 1
-  simp [braidingPair, braiding_apply] at a1 a2 a3 a4 a5 a6 a7 n0 n1
-  have w0 : w (0, 0) = 0 := c2 _ (by grind)
-  have w3 : w (1, 1) = 0 := c2 _ (by grind)
+  simp [braidingPair, braiding_apply] at a5 n0 n1
   rw [w0, zero_mul, zero_add] at n0
   rw [w3, zero_mul, add_zero] at n1
   have e : (r : R) ^ 2 * q = 1 := by linear_combination c (1, 0) * a5 - ((r : R) ^ 2 * q - 1) * n0
-  have w1 : w (0, 1) + (q : R) * w (1, 0) = 0 := c2 _ (by grind)
   refine ⟨e, ?_⟩
   rw [Fintype.sum_prod_type]
   simp only [Fin.sum_univ_two, w0, w3]
@@ -99,16 +115,16 @@ theorem sq_mul_eq_one_of_slides {q r : Rˣ} (h2 : (q : R) ^ 2 - 1 ∈ nonZeroDiv
 
 variable {Y : ModuleCat.{u} R} (b : Module.Basis (Fin 2) R Y)
 
-theorem slides_of_coform_natural {q r : Rˣ} {c : Y ⊗ Y ⟶ Y ⊗ Y} (hc : pairCoeff b c = (r : R) • braiding q)
+/-- The coordinates of a vector of `Y ⊗ Y` that slides past a third strand for an endomorphism `c` of `Y ⊗ Y`. -/
+theorem sum_pairCoeff_of_coform_natural {c : Y ⊗ Y ⟶ Y ⊗ Y}
     (g : 𝟙_ (ModuleCat.{u} R) ⟶ Y ⊗ Y) (h : g ▷ Y ≫ passThird Y c = (λ_ Y).hom ≫ (ρ_ Y).inv ≫ Y ◁ g)
     (w : Fin 2 × Fin 2 → R) (hw : g.hom (1 : R) = ∑ k, ∑ l, w (k, l) • (b k ⊗ₜ[R] b l)) (x y z k : Fin 2) :
-    ∑ m, ∑ n, ((r : R) * r * braidingPair q x y z m n k) * w (m, n) = if x = k then w (y, z) else 0 := by
+    ∑ m, ∑ n, (∑ i, pairCoeff b c (x, y) (m, i) * pairCoeff b c (i, z) (n, k)) * w (m, n) = if x = k then w (y, z) else 0 := by
   obtain ⟨P, hP⟩ : ∃ P : (Y ⊗[R] Y) ⊗[R] Y →ₗ[R] Y ⊗[R] (Y ⊗[R] Y), P = (passThird Y c).hom := ⟨_, rfl⟩
-  have p1 : ∀ i j k, P ((b i ⊗ₜ[R] b j) ⊗ₜ[R] b k) = ∑ x, ∑ y, ∑ z, ((r : R) * r * braidingPair q x y z i j k) •
-      (b x ⊗ₜ[R] (b y ⊗ₜ[R] b z)) := fun i j k => by
+  have p1 : ∀ i j k, P ((b i ⊗ₜ[R] b j) ⊗ₜ[R] b k) = ∑ x, ∑ y, ∑ z,
+      (∑ m, pairCoeff b c (x, y) (i, m) * pairCoeff b c (m, z) (j, k)) • (b x ⊗ₜ[R] (b y ⊗ₜ[R] b z)) := fun i j k => by
     rw [hP]
-    refine (passThird_tmul b c i j k).trans ?_
-    simp only [hc, Pi.smul_apply, smul_eq_mul, braidingPair, Finset.mul_sum, mul_mul_mul_comm]
+    exact passThird_tmul b c i j k
   have e1 : (g ▷ Y).hom ((1 : R) ⊗ₜ[R] b k) = ∑ m, ∑ n, w (m, n) • ((b m ⊗ₜ[R] b n) ⊗ₜ[R] b k : (Y ⊗[R] Y) ⊗[R] Y) :=
     (congrArg (fun t : Y ⊗[R] Y => (t ⊗ₜ[R] b k : (Y ⊗[R] Y) ⊗[R] Y)) hw).trans (by
       simp only [TensorProduct.sum_tmul, ← TensorProduct.smul_tmul'])
@@ -130,6 +146,13 @@ theorem slides_of_coform_natural {q r : Rˣ} {c : Y ⊗ Y ⟶ Y ⊗ Y} (hc : pai
   fin_cases x <;> fin_cases y <;> fin_cases z <;> fin_cases k <;>
     simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceEq, ↓reduceIte, add_zero, zero_add] at h2 ⊢ <;>
     linear_combination h2
+
+theorem slides_of_coform_natural {q r : Rˣ} {c : Y ⊗ Y ⟶ Y ⊗ Y} (hc : pairCoeff b c = (r : R) • braiding q)
+    (g : 𝟙_ (ModuleCat.{u} R) ⟶ Y ⊗ Y) (h : g ▷ Y ≫ passThird Y c = (λ_ Y).hom ≫ (ρ_ Y).inv ≫ Y ◁ g)
+    (w : Fin 2 × Fin 2 → R) (hw : g.hom (1 : R) = ∑ k, ∑ l, w (k, l) • (b k ⊗ₜ[R] b l)) (x y z k : Fin 2) :
+    ∑ m, ∑ n, ((r : R) * r * braidingPair q x y z m n k) * w (m, n) = if x = k then w (y, z) else 0 := by
+  rw [← sum_pairCoeff_of_coform_natural b g h w hw x y z k]
+  simp only [hc, Pi.smul_apply, smul_eq_mul, braidingPair, Finset.mul_sum, mul_mul_mul_comm]
 
 /-- A snake identity in coordinates. -/
 theorem sum_mul_of_snake (g : 𝟙_ (ModuleCat.{u} R) ⟶ Y ⊗ Y) (e : Y ⊗ Y ⟶ 𝟙_ (ModuleCat.{u} R))
@@ -153,6 +176,28 @@ theorem sum_mul_of_snake (g : 𝟙_ (ModuleCat.{u} R) ⟶ Y ⊗ Y) (e : Y ⊗ Y 
   rw [he'] at h3
   exact h3
 
+/-- The coordinates of a vector of `Y ⊗ Y`. -/
+theorem exists_coform_coord (g : 𝟙_ (ModuleCat.{u} R) ⟶ Y ⊗ Y) :
+    ∃ w : Fin 2 × Fin 2 → R, g.hom (1 : R) = ∑ k, ∑ l, w (k, l) • (b k ⊗ₜ[R] b l) := by
+  refine ⟨fun x => (b.tensorProduct b).repr (g.hom (1 : R)) x, ?_⟩
+  have h := (b.tensorProduct b).sum_repr (g.hom (1 : R))
+  rw [Fintype.sum_prod_type] at h
+  simp only [Module.Basis.tensorProduct_apply] at h
+  exact h.symm
+
+/-- The composite of a vector and a form is multiplication by the value of the form at the vector. -/
+theorem coform_comp_form (g : 𝟙_ (ModuleCat.{u} R) ⟶ Y ⊗ Y) (e : Y ⊗ Y ⟶ 𝟙_ (ModuleCat.{u} R))
+    (w : Fin 2 × Fin 2 → R) (hw : g.hom (1 : R) = ∑ k, ∑ l, w (k, l) • (b k ⊗ₜ[R] b l)) :
+    g ≫ e = (∑ x, w x * e.hom (b x.1 ⊗ₜ[R] b x.2)) • 𝟙 _ := by
+  obtain ⟨e', he'⟩ : ∃ e' : Y ⊗[R] Y →ₗ[R] R, e' = e.hom := ⟨_, rfl⟩
+  refine ModuleCat.hom_ext (LinearMap.ext_ring ?_)
+  have h6 : (g ≫ e).hom (1 : R) = e' (g.hom (1 : R)) := by rw [he']; rfl
+  have h7 : ∀ d : R, (d • 𝟙 (𝟙_ (ModuleCat.{u} R))).hom (1 : R) = d := fun d => mul_one d
+  refine h6.trans (Eq.trans ?_ (h7 _).symm)
+  rw [hw, Fintype.sum_prod_type, he']
+  simp only [map_sum, map_smul, smul_eq_mul]
+  rfl
+
 end Matrices
 
 section Transcription
@@ -167,29 +212,14 @@ theorem sq_mul_eq_one_of_snake {F : C ⥤ ModuleCat.{u} R} [F.Monoidal] {X : C} 
     (coev : 𝟙_ C ⟶ X ⊗ X) (ev : X ⊗ X ⟶ 𝟙_ C)
     (h : coev ▷ X ≫ (α_ X X X).hom ≫ X ◁ ev = (λ_ X).hom ≫ (ρ_ X).inv) :
     (r : R) ^ 2 * q = 1 ∧ ε F ≫ F.map (coev ≫ ev) ≫ η F = (-((q : R) + ((q⁻¹ : Rˣ) : R))) • 𝟙 _ := by
-  obtain ⟨w, hw⟩ : ∃ w : Fin 2 × Fin 2 → R, (fibreCoform F X coev).hom (1 : R) = ∑ k, ∑ l, w (k, l) • (b k ⊗ₜ[R] b l) := by
-    refine ⟨fun x => (b.tensorProduct b).repr ((fibreCoform F X coev).hom (1 : R)) x, ?_⟩
-    have h := (b.tensorProduct b).sum_repr ((fibreCoform F X coev).hom (1 : R))
-    rw [Fintype.sum_prod_type] at h
-    simp only [Module.Basis.tensorProduct_apply] at h
-    exact h.symm
+  obtain ⟨w, hw⟩ := exists_coform_coord b (fibreCoform F X coev)
   obtain ⟨h3, h4⟩ := sq_mul_eq_one_of_slides (c := fun x => (fibreForm F X ev).hom (b x.1 ⊗ₜ[R] b x.2)) h2
     (sum_mul_of_snake b _ _ (fibreCoform_snake F X coev ev h) w hw)
     (slides_of_coform_natural b hc _ (fibreCoform_natural F X coev) w hw)
   refine ⟨h3, ?_⟩
   have h5 : ε F ≫ F.map (coev ≫ ev) ≫ η F = fibreCoform F X coev ≫ fibreForm F X ev := by
     simp [fibreCoform, fibreForm]
-  obtain ⟨e', he'⟩ : ∃ e' : F.obj X ⊗[R] F.obj X →ₗ[R] R, e' = (fibreForm F X ev).hom := ⟨_, rfl⟩
-  rw [h5]
-  refine ModuleCat.hom_ext (LinearMap.ext_ring ?_)
-  have h6 : (fibreCoform F X coev ≫ fibreForm F X ev).hom (1 : R) = e' ((fibreCoform F X coev).hom (1 : R)) := by
-    rw [he']; rfl
-  have h7 : ((-((q : R) + ((q⁻¹ : Rˣ) : R))) • 𝟙 (𝟙_ (ModuleCat.{u} R))).hom (1 : R) = -((q : R) + ((q⁻¹ : Rˣ) : R)) :=
-    mul_one _
-  refine h6.trans (Eq.trans ?_ h7.symm)
-  rw [hw, ← h4, Fintype.sum_prod_type, he']
-  simp only [map_sum, map_smul, smul_eq_mul]
-  rfl
+  rw [h5, coform_comp_form b _ _ w hw, h4]
 
 end Transcription
 

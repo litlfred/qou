@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Genus-$4$ torus knots: $\\{T_{2,9}, T_{3,5}\\}$ are the only solutions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus"
   ],
   "tags": [
     "torus-knot",

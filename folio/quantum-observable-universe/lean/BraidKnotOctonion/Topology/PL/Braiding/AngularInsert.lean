@@ -27,10 +27,12 @@ namespace QOU.MathlibExt.PL
 
 namespace Sec
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 variable {m : ℕ}
 
 /-- A sorted list splits at a value none of its keys takes. -/
-lemma split_sorted {α : Type*} (f : α → ℝ) (t : ℝ) {l : List α}
+lemma split_sorted {α : Type*} (f : α → 𝕜) (t : 𝕜) {l : List α}
     (hl : l.Pairwise fun a b => f a < f b) (ht : ∀ a ∈ l, f a ≠ t) :
     l = l.filter (fun a => f a < t) ++ l.filter (fun a => t < f a) := by
   induction l with
@@ -51,10 +53,10 @@ lemma split_sorted {α : Type*} (f : α → ℝ) (t : ℝ) {l : List α}
       rw [List.filter_cons_of_neg (by simpa using h.le), List.filter_cons_of_pos (by simpa using h),
         h1, h2, List.nil_append]
 
-variable {A C : Fin (m + 1) → ℝ × ℝ} {t : ℝ}
+variable {A C : Fin (m + 1) → 𝕜 × 𝕜} {t : 𝕜}
 
 /-- The half-plane at the place `t` of a sector. -/
-def midH (A C : Fin (m + 1) → ℝ × ℝ) (t : ℝ) : Fin (m + 1) → ℝ × ℝ :=
+def midH (A C : Fin (m + 1) → 𝕜 × 𝕜) (t : 𝕜) : Fin (m + 1) → 𝕜 × 𝕜 :=
   fun q => (1 - t) • A q + t • C q
 
 lemma dd_midH (x : Pr m) : dd (midH A C t) x = (1 - t) * dd A x + t * dd C x := by
@@ -186,7 +188,9 @@ namespace AngRead
 
 open Sec
 
-variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → ℝ × ℝ}
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
+variable {m M : ℕ} {σ : Equiv.Perm (Fin (m + 1))} {D : Fin (m + 1) → ℕ → 𝕜 × 𝕜}
 
 lemma flatMap_range_one {α : Type*} (f : ℕ → List α) (j n : ℕ) :
     (List.range (j + 1 + n)).flatMap f = (List.range j).flatMap f ++ f j ++
@@ -200,7 +204,7 @@ lemma flatMap_range_one {α : Type*} (f : ℕ → List α) (j n : ℕ) :
       List.range_succ, List.flatMap_append]
     simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.append_assoc]
 
-variable {k₀ : ℕ} {t : ℝ} {N N' : ℕ} {c c' : ℕ → ℝ}
+variable {k₀ : ℕ} {t : 𝕜} {N N' : ℕ} {c c' : ℕ → 𝕜}
 
 /-- **A cut of the data and a cut of the data with an inserted half-plane read the same word.** -/
 theorem word_insD_cut (hk₀ : k₀ < M) (ht0 : 0 < t) (ht1 : t < 1)
