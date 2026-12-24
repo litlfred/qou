@@ -37,7 +37,7 @@ open QOU.Core.CuspVerticalFace QOU.Archimedean.IdealPoincareFaceStep
 open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 
 /-- **A face of a developed tetrahedron through its cusp is a side of the link triangle.** -/
-theorem placed_vertical_face {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+theorem placed_vertical_face {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions)
     (i : Fin n) (G' : SL2C) {m k : Fin 4} (hmk : m ≠ k) {μ : ℂ} (hμ : μ ≠ 0)
     (hm : linSL G' (D.vtx (i, m)) = (μ, 0)) :
     ∃ c N : ℝ, 0 < c ∧ 0 < N ∧ ∀ p : Fin 3 → ℝ,
@@ -54,7 +54,7 @@ theorem placed_vertical_face {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC 
         cross (shadow (linSL G' (D.vtx (i, (linkEdge m k).2))) -
             shadow (linSL G' (D.vtx (i, (linkEdge m k).1))))
           (⟨p 0, p 1⟩ - shadow (linSL G' (D.vtx (i, (linkEdge m k).1))))) := by
-  obtain ⟨-, -, hdet⟩ := D.placed_link_data hC
+  obtain ⟨-, -, hdet⟩ := D.placed_vertex_data hC
   -- `|e^{iθ}| = 1`
   have hn : ∀ x : ℝ, Complex.normSq (Complex.exp (x * Complex.I)) = 1 := fun x => by
     rw [Complex.normSq_apply, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]

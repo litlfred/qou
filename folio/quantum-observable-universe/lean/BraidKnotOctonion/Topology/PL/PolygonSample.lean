@@ -152,7 +152,7 @@ lemma param_one : Q.param 1 = Q.param 0 := by
 /-- **One insertion.** -/
 theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
     (hV : Q.vertexTimes ⊆ S) {σ : ℝ} (hσ : σ ∉ S) (hσ0 : 0 ≤ σ) (hσ1 : σ < 1) :
-    Refines (Q.sampleVerts S) (Q.sampleVerts (insert σ S)) := by
+    Refines ℝ (Q.sampleVerts S) (Q.sampleVerts (insert σ S)) := by
   set l := S.sort (· ≤ ·) with hl
   have hlt : l.Sorted (· < ·) := Finset.sort_sorted_lt S
   set l₁ := l.filter (fun x => decide (x < σ))
@@ -292,7 +292,7 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
     simp only [List.map_cons]
     set A := l₁.map Q.param
     set B := Q.param q :: r.map Q.param
-    have h1 := (Refines.refl (A ++ B)).rotate A.length
+    have h1 := (Refines.refl (𝕜 := ℝ) (A ++ B)).rotate A.length
     rw [List.rotate_append_length_eq] at h1
     have hBAne : B ++ A ≠ [] := by simp [B]
     have hc : Q.param σ ∈ openSegment ℝ ((B ++ A).getLast hBAne) ((B ++ A).head hBAne) := by
@@ -306,9 +306,9 @@ theorem refines_insert (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
 /-- **The sample list refines the vertex list**, when `S ⊆ [0, 1)` contains every vertex
 time. -/
 theorem refines_sampleVerts (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
-    (hV : Q.vertexTimes ⊆ S) : Refines (List.ofFn Q.v) (Q.sampleVerts S) := by
+    (hV : Q.vertexTimes ⊆ S) : Refines ℝ (List.ofFn Q.v) (Q.sampleVerts S) := by
   have key : ∀ T : Finset ℝ, (∀ x ∈ T, 0 ≤ x ∧ x < 1) →
-      Refines (List.ofFn Q.v) (Q.sampleVerts (Q.vertexTimes ∪ T)) := by
+      Refines ℝ (List.ofFn Q.v) (Q.sampleVerts (Q.vertexTimes ∪ T)) := by
     intro T
     induction T using Finset.induction_on with
     | empty =>
@@ -345,7 +345,7 @@ the times `fract (φ s)`, `s ∈ S`, hit every vertex time, the list `Q.param (�
 `S` refines the vertex list. It is a rotation of the sample at `fract ∘ φ '' S`. -/
 theorem refines_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {φ : ℝ → ℝ}
     (hmono : StrictMono φ) (hone : ∀ t, φ (t + 1) = φ t + 1) (hV : ∀ i, ∃ s ∈ S, Int.fract (φ s) = Q.vtime i) :
-    Refines (List.ofFn Q.v) ((S.sort (· ≤ ·)).map fun s => Q.param (φ s)) := by
+    Refines ℝ (List.ofFn Q.v) ((S.sort (· ≤ ·)).map fun s => Q.param (φ s)) := by
   set f : ℝ → ℝ := fun s => Int.fract (φ s)
   set S' := S.image f
   have hS' : ∀ x ∈ S', 0 ≤ x ∧ x < 1 := by
@@ -458,7 +458,7 @@ theorem carrier_eq_image_Icc (Q : Polygon ℝ E) : Q.carrier = Q.param '' Icc 0 
     exact image_subset_range _ _
 
 lemma ofList_eq_of_ofFn {P : Polygon ℝ E} {l : List E} (h : 3 ≤ l.length)
-    (hl : List.ofFn P.v = l) : ofList l h = P := by
+    (hl : List.ofFn P.v = l) : ofList ℝ l h = P := by
   subst hl; exact ofList_ofFn P
 
 lemma ofFn_orderEmbOfFin {α : Type*} (S : Finset ℝ) {m : ℕ} (hcard : S.card = m)
@@ -492,9 +492,9 @@ variable (L : PolygonalLink ℝ E) (m : Fin L.k)
 containing the vertex times. -/
 theorem reaches_sampleVerts (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1)
     (hV : (L.comp m).vertexTimes ⊆ S) :
-    L.Reaches m (Polygon.ofList ((L.comp m).sampleVerts S)
+    L.Reaches m (Polygon.ofList ℝ ((L.comp m).sampleVerts S)
       (by rw [Polygon.length_sampleVerts]; exact (L.comp m).three_le_card hV)) := by
-  have hm : L.comp m = Polygon.ofList (List.ofFn (L.comp m).v) (by
+  have hm : L.comp m = Polygon.ofList ℝ (List.ofFn (L.comp m).v) (by
       simp only [List.length_ofFn]; have := (L.comp m).two_le; omega) :=
     (Polygon.ofList_ofFn _).symm
   exact Reaches.of_refines L m ((L.comp m).refines_sampleVerts S hS hV) _ hm
@@ -503,10 +503,10 @@ theorem reaches_sampleVerts (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 
 reparametrization, when the reparametrized times hit every vertex time. -/
 theorem reaches_reparam (S : Finset ℝ) (hS : ∀ x ∈ S, 0 ≤ x ∧ x < 1) {φ : ℝ → ℝ}
     (hmono : StrictMono φ) (hone : ∀ t, φ (t + 1) = φ t + 1) (hV : ∀ i, ∃ s ∈ S, Int.fract (φ s) = (L.comp m).vtime i) :
-    L.Reaches m (Polygon.ofList ((S.sort (· ≤ ·)).map fun s => (L.comp m).param (φ s))
+    L.Reaches m (Polygon.ofList ℝ ((S.sort (· ≤ ·)).map fun s => (L.comp m).param (φ s))
       (by simp only [List.length_map, Finset.length_sort]
           exact (L.comp m).card_le_of_reparam S hV)) := by
-  have hm : L.comp m = Polygon.ofList (List.ofFn (L.comp m).v) (by
+  have hm : L.comp m = Polygon.ofList ℝ (List.ofFn (L.comp m).v) (by
       simp only [List.length_ofFn]; have := (L.comp m).two_le; omega) :=
     (Polygon.ofList_ofFn _).symm
   exact Reaches.of_refines L m ((L.comp m).refines_reparam S hS hmono hone hV) _ hm

@@ -1,0 +1,26 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/quantum-six-j-q-racah"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8b92e50335c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "notes": "The narrative proof follows MathlibExt.QuantumSixJ.quantum_sixJ_qRacah: one_sub_sq_zpow, poch_zpow, prod_rising, prod_falling and poch_neg_eq_zero for the symbols, pochWeight_balance for the weights, racahTerm_mul_phiDen for one term, racahSum_mul_phiDen for item 2, isUnit_phiDen_racahLower and racahSum_eq_qRacahPoly for item 1, rSum_three_term (from rSum_down_down and rSum_up_up twice) and racahSum_three_term for item 3.",
+        "reviewed_tree": "917e767004f1f582a3bf8fe2f11e268c95abdb22"
+      }
+    ]
+  }
+}

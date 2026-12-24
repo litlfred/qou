@@ -393,8 +393,11 @@ theorem torus_trace {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUni
     (q + q⁻¹) ^ (n + 1) * T.tr n (gamma q n ^ s)
       = qNum q (n + 2) * q ^ ((s : ℤ) * n) - qNum q n * q ^ ((s : ℤ) * (n - 2)) := by
   have h21 := GenericParameter.sq_add_one_ne_zero hq2
-  have h := QOU.Archimedean.RossoJonesGeneral.markov_rossoJones hq0 h21 (zσ_family hq0 n)
-    (T.tr n) (T.tr_one n) (T.tr_cyclic n) (zσ_markov T n) le_rfl s hcop
+  have h := QOU.Archimedean.RossoJonesGeneral.markov_rossoJones hq0.isUnit h21.isUnit
+    (s := zσ q n) (by rw [Ring.inverse_eq_inv]; exact zσ_family hq0 n)
+    (T.tr n) (T.tr_one n) (T.tr_cyclic n)
+    (by rw [QOU.IwahoriHecke.TensorMarkovModel.zD, Ring.inverse_eq_inv, ← div_eq_mul_inv]
+        exact zσ_markov T n) le_rfl s hcop
   rw [← gamma_eq_cox] at h
   have hI : ∑ m ∈ Ioo 0 (n + 1), (q ^ 2) ^ m = q ^ 2 * ∑ m ∈ range n, (q ^ 2) ^ m := by
     rw [mul_sum, show Ioo 0 (n + 1) = (range n).image (· + 1) from ?_,

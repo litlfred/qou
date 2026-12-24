@@ -433,7 +433,9 @@ theorem conway_three_braid_knot_cases [IsDomain R] {V D : BraidClosure → R} (h
 
 /-- **Jones 1985, Corollary 23, for closed braids.** If the Alexander polynomial of a knot at `t = i` has absolute value more
 than `3`, the knot is not the closure of a 3-braid. It holds in every normed domain with `(√t)⁴ = −1`; for the complex
-numbers `√t` is a primitive eighth root of unity. -/
+numbers `√t` is a primitive eighth root of unity.
+
+Cited result: s0273-0979-1985-15304-2#corollary:23 -/
 theorem ne_three_braid_of_norm {R : Type*} [NormedCommRing R] [NormOneClass R] [IsDomain R] {s : Rˣ} {V D : BraidClosure → R}
     (hV : IsJones s V) (hD : IsConway s D) (hs : (s : R) ^ 4 = -1) {c : BraidClosure} (hc : components c = 1)
     (h : 3 < ‖D c‖) (b : Braid 2) : c ≠ close ⟨2, b⟩ := by

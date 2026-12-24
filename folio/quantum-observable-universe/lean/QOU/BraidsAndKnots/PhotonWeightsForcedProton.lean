@@ -26,10 +26,13 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 open QOU.PhotonWeightsForced
 
-variable {R : Type*} [Field R]
+section Ring
 
-/-- **`1, V, V²` are linearly independent on the proton weight space.** -/
-theorem linearIndependent_one_V_Vsq (q : R) (hq : q ≠ 0) :
+variable {R : Type*} [CommRing R]
+
+/-- **`1, V, V²` are linearly independent on the proton weight space**, over any commutative ring in which
+`q` is a unit. -/
+theorem linearIndependent_one_V_Vsq (q : R) (hq : IsUnit q) :
     LinearIndependent R ![(1 : Matrix (Fin 3) (Fin 3) R), borromeanVA q,
       borromeanVA q * borromeanVA q] := by
   rw [Fintype.linearIndependent_iff]
@@ -38,20 +41,16 @@ theorem linearIndependent_one_V_Vsq (q : R) (hq : q ≠ 0) :
   have e01 := congrFun (congrFun hg 0) 1
   have e10 := congrFun (congrFun hg 1) 0
   simp [Fin.sum_univ_three, borromeanVA, A₁, A₂Inv] at e00 e01 e10
-  field_simp at e00 e01 e10
-  have h2 : g 2 = 0 := by
-    rcases e10 with h | h
-    · exact h
-    · exact absurd h hq
-  rw [h2] at e01 e00
+  have h2 : g 2 = 0 := by linear_combination q * e10 - g 2 * Ring.mul_inverse_cancel q hq
+  rw [h2, zero_mul, add_zero] at e01 e00
   have h1 : g 1 = 0 := by
-    simp at e01
-    rcases e01 with h | h
-    · exact absurd h hq
-    · exact h
-  rw [h1] at e00
-  have h0 : g 0 = 0 := by simpa using e00
-  intro i; fin_cases i <;> simp [h0, h1, h2]
+    linear_combination Ring.inverse q * e01 - g 1 * Ring.mul_inverse_cancel q hq
+  rw [h1, zero_mul, add_zero] at e00
+  intro i; fin_cases i <;> simp [e00, h1, h2]
+
+end Ring
+
+variable {R : Type*} [Field R]
 
 /-- **Inside the V-only ansatz, the factorisation of the proton `V³` is forced, for every `q ≠ 0`.**
 `cd = 1` is derived; `c = d = 1` is assumed. -/
@@ -70,6 +69,6 @@ theorem borromeanVA_photon_weights_forced (q : R) (hq : q ≠ 0) (c d e f : R)
     rw [borromeanV3A] at this
     rw [this, neg_smul, sub_eq_add_neg]
   exact vOnly_factorisation_forced (borromeanVA q) q hq
-    (linearIndependent_one_V_Vsq q hq) hcube c d e f (by rw [hprod]; rfl)
+    (linearIndependent_one_V_Vsq q hq.isUnit) hcube c d e f (by rw [hprod]; rfl)
 
 end QOU.BraidsAndKnots.PhotonWeightsForcedProton

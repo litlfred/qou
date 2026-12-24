@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import QOU.BraidsAndKnots.GenBraid.Linear
+import QOU.BraidsAndKnots.GenBraid.StrandEquiv
 import BraidKnotOctonion.Topology.PL.GenBraid.Refine
 
 set_option autoImplicit false
@@ -202,6 +202,126 @@ theorem deltaEquiv_insertAt_self (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : 
   · show vertN (K + 1) σ r + 3 = d * (K + 5 + 1)
     exact vertN_add σ r
 
+/-- The vertices of the braid with a new breakpoint through which the strands run straight. -/
+lemma vtx_insertAt (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1) (p : Fin n)
+    (i : Fin (K + 2)) : (B.insertAt j a ha a (Ioo_subset_Icc_self ha)).vtx p i =
+      ins j (B.vtx p) ((1 - a) • B.vtx p j.castSucc + a • B.vtx p j.succ) i := by
+  simp only [vtx, insertAt, ins]
+  split_ifs
+  · rfl
+  · ext k; fin_cases k <;> simp
+  · rfl
+
+/-- **A breakpoint through which every strand runs straight can be added**, and the closing arcs
+stay as they are. -/
+theorem strandEquiv_insertAt_self (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1)
+    (hB : B.Distinct) (hB' : (B.insertAt j a ha a (Ioo_subset_Icc_self ha)).Distinct) :
+    StrandEquiv hB hB' := by
+  refine ⟨deltaEquiv_insertAt_self B j a ha hB hB', fun r => ?_⟩
+  set B' := B.insertAt j a ha a (Ioo_subset_Icc_self ha) with hB'def
+  have hc : ∀ r, B'.closeS r = B.closeS r ∧ B'.closeT r = B.closeT r := fun r => by
+    constructor <;> simp only [closeS, closeT, hB'def, insertAt_x_last]
+  -- one new vertex on the piece `j` of every strand
+  let m : (Fin 3 → ℝ) × (Fin 3 → ℝ) → Fin 3 → ℝ := fun e => (1 - a) • e.1 + a • e.2
+  let F : Finset ((Fin 3 → ℝ) × (Fin 3 → ℝ)) :=
+    Finset.univ.image fun p : Fin n => (B.stripS (p, j), B.stripT (p, j))
+  have hF : ∀ e, e ∈ F ↔ ∃ p, (B.stripS (p, j), B.stripT (p, j)) = e := fun e => by simp [F]
+  have hL := genClosure_dedges hB 1
+  obtain ⟨L, -, h2, h3⟩ := (B.genClosure hB).exists_split m F (by
+    intro e he
+    obtain ⟨p, rfl⟩ := (hF e).1 he
+    exact ⟨by rw [hL]; exact ⟨.inl (p, j), rfl⟩,
+      ⟨1 - a, a, by linarith [ha.2], ha.1, by ring, rfl⟩⟩)
+  -- a closing arc is not a strand piece
+  have x_le : ∀ i, B.stripS i 0 ≤ B.x (Fin.last K) := fun i => B.x_le_last _
+  have x_lt : ∀ i, B.stripS i 0 < B.x (Fin.last K) := fun i =>
+    B.x_strictMono (Fin.castSucc_lt_last i.2)
+  have arc : ∀ (i : Fin n × Fin 5), (rotV (B.x (Fin.last K)) 1 0 (lvl i.1) i.2,
+      rotV (B.x (Fin.last K)) 1 0 (lvl i.1) (i.2 + 1)) ∉ F := by
+    rintro ⟨q, k⟩ h
+    obtain ⟨p, hp⟩ := (hF _).1 h
+    have h0 : 0 < lvl q := by linarith [GeomBraid.one_le_lvl q]
+    have h1 : 0 ≤ B.stripS (p, j) 0 := B.x_nonneg _
+    have h2 := x_lt (p, j)
+    have h3 : 0 < B.stripT (p, j) 0 := (B.x_nonneg j.castSucc).trans_lt (B.x_lt_succ j)
+    have e1 := congrFun (congrArg Prod.fst hp) 0
+    have e2 := congrFun (congrArg Prod.snd hp) 0
+    simp only at e1 e2
+    rw [e1] at h1 h2
+    rw [e2] at h3
+    fin_cases k <;> simp [rotV] at h1 h2 h3 <;> linarith
+  have hd : L.dedges = (B'.genClosure hB').dedges := by
+    rw [genClosure_dedges hB' 1]
+    have hs : ∀ (p : Fin n) (i : Fin (K + 1)), (B'.stripS (p, i), B'.stripT (p, i)) =
+        (ins j (B.vtx p) (m (B.stripS (p, j), B.stripT (p, j))) i.castSucc,
+          ins j (B.vtx p) (m (B.stripS (p, j), B.stripT (p, j))) i.succ) := fun p i =>
+      Prod.ext (B.vtx_insertAt j a ha p _) (B.vtx_insertAt j a ha p _)
+    have lo : ∀ (p : Fin n) (i : Fin (K + 1)) (h : i.val < j.val),
+        (B'.stripS (p, i), B'.stripT (p, i)) =
+          (B.stripS (p, ⟨i, by omega⟩), B.stripT (p, ⟨i, by omega⟩)) := fun p i h => by
+      rw [hs, ins_le _ _ (by simp; omega), ins_le _ _ (by simp; omega)]; rfl
+    have m1 : ∀ (p : Fin n) (i : Fin (K + 1)) (h : i.val = j.val),
+        (B'.stripS (p, i), B'.stripT (p, i)) =
+          (B.stripS (p, j), m (B.stripS (p, j), B.stripT (p, j))) := fun p i h => by
+      rw [hs, ins_le _ _ (by simp; omega), ins_eq _ _ (by simp; omega)]
+      refine Prod.ext ?_ rfl
+      show B.vtx p _ = B.vtx p _
+      congr 1; ext; simp [h]
+    have m2 : ∀ (p : Fin n) (i : Fin (K + 1)) (h : i.val = j.val + 1),
+        (B'.stripS (p, i), B'.stripT (p, i)) =
+          (m (B.stripS (p, j), B.stripT (p, j)), B.stripT (p, j)) := fun p i h => by
+      rw [hs, ins_eq _ _ (by simp; omega), ins_gt _ _ (by simp; omega)]
+      refine Prod.ext rfl ?_
+      show B.vtx p _ = B.vtx p _
+      congr 1; ext; simp [h]
+    have hi : ∀ (p : Fin n) (i : Fin (K + 1)) (h : j.val + 2 ≤ i.val),
+        (B'.stripS (p, i), B'.stripT (p, i)) =
+          (B.stripS (p, ⟨i - 1, by omega⟩), B.stripT (p, ⟨i - 1, by omega⟩)) := fun p i h => by
+      rw [hs, ins_gt _ _ (by simp; omega), ins_gt _ _ (by simp; omega)]
+      refine Prod.ext rfl ?_
+      show B.vtx p _ = B.vtx p _
+      congr 1; ext; simp; omega
+    have xl : B'.x (Fin.last (K + 1)) = B.x (Fin.last K) := B.insertAt_x_last j a ha a _
+    have nF : ∀ (p : Fin n) (k : Fin K), k ≠ j → (B.stripS (p, k), B.stripT (p, k)) ∉ F := by
+      intro p k hk h
+      obtain ⟨p', hp⟩ := (hF _).1 h
+      have e1 : B.x j.castSucc = B.x k.castSucc := congrFun (congrArg Prod.fst hp) 0
+      exact hk (Fin.castSucc_injective _ (B.x_strictMono.injective e1)).symm
+    ext x
+    rw [h2, hL]
+    constructor
+    · rintro (⟨⟨⟨p, k⟩ | i, rfl⟩, hx⟩ | ⟨e, he, hx⟩)
+      · rcases lt_trichotomy k.val j.val with h | h | h
+        · exact ⟨.inl (p, ⟨k, by omega⟩), lo p ⟨k, by omega⟩ h⟩
+        · exact absurd ((hF _).2 ⟨p, by rw [← Fin.ext h]; rfl⟩) hx
+        · exact ⟨.inl (p, k.succ), hi p k.succ (by simp; omega)⟩
+      · exact ⟨.inr i, by simp only [Sum.elim_inr, xl]⟩
+      · obtain ⟨p, rfl⟩ := (hF e).1 he
+        rcases hx with rfl | rfl
+        · exact ⟨.inl (p, j.castSucc), m1 p _ rfl⟩
+        · exact ⟨.inl (p, j.succ), m2 p _ rfl⟩
+    · rintro ⟨⟨p, i⟩ | i, rfl⟩
+      · rcases lt_trichotomy i.val j.val with h | h | h
+        · refine Or.inl ⟨⟨.inl (p, ⟨i, by omega⟩), (lo p i h).symm⟩, ?_⟩
+          have := nF p ⟨i, by omega⟩ (Fin.ne_of_lt h)
+          rwa [← lo p i h] at this
+        · exact Or.inr ⟨_, (hF _).2 ⟨p, rfl⟩, Or.inl (m1 p i h)⟩
+        · by_cases h' : i.val = j.val + 1
+          · exact Or.inr ⟨_, (hF _).2 ⟨p, rfl⟩, Or.inr (m2 p i h')⟩
+          · refine Or.inl ⟨⟨.inl (p, ⟨i - 1, by omega⟩), (hi p i (by omega)).symm⟩, ?_⟩
+            have := nF p ⟨i - 1, by omega⟩ (fun e => by
+              have := congrArg Fin.val e
+              simp only at this; omega)
+            rwa [← hi p i (by omega)] at this
+      · simp only [Sum.elim_inr, xl]
+        exact Or.inl ⟨⟨.inr i, rfl⟩, arc i⟩
+  have hm := arc_mem hB r
+  have k1 := h3 _ _ hm (arc (r, 1))
+  have k2 : HostEquiv L (B.closeS r) (B.closeT r) (B'.genClosure hB') (B.closeS r) (B.closeT r) :=
+    .of_dedges ((h2 _).2 (Or.inl ⟨hm, arc (r, 1)⟩)) hd
+  rw [(hc r).1, (hc r).2]
+  exact k1.trans k2
+
 /-- The new strand positions stay on the old pieces, at the same parameters for all strands, so
 **inserting a breakpoint keeps the strands apart.** -/
 theorem insertAt_distinct (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1)
@@ -248,16 +368,15 @@ theorem insertAt_distinct (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ I
       rw [e1, e1, e2, e2] at h
       exact hB _ u ⟨hu0, hu1⟩ p p' h
 
-/-- **Any convex breakpoint can be added**: `insertAt B j a c` has the closure of `B` for every
-`c ∈ [0, 1]`, by the straight-line isotopy from `c = a`. -/
-theorem deltaEquiv_insertAt (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1)
+/-- **Any convex breakpoint can be added, and the closing arcs stay as they are.** -/
+theorem strandEquiv_insertAt (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1)
     (c : ℝ) (hc : c ∈ Icc (0 : ℝ) 1) (hB : B.Distinct)
     (hB' : (B.insertAt j a ha c hc).Distinct) :
-    DeltaEquiv (B.genClosure hB) ((B.insertAt j a ha c hc).genClosure hB') := by
+    StrandEquiv hB hB' := by
   have ha' := Ioo_subset_Icc_self ha
-  refine Relation.EqvGen.trans _ _ _ (deltaEquiv_insertAt_self B j a ha hB
+  refine StrandEquiv.trans (strandEquiv_insertAt_self B j a ha hB
     (insertAt_distinct B j a ha a ha' hB)) ?_
-  refine deltaEquiv_of_linear (B.insertAt j a ha a ha') (B.insertAt j a ha c hc) rfl
+  refine strandEquiv_of_linear (Nat.succ_pos K) (B.insertAt j a ha a ha') (B.insertAt j a ha c hc) rfl
     (fun s hs => ?_) _ _
   have hcs : (1 - s) * a + s * c ∈ Icc (0 : ℝ) 1 := by
     obtain ⟨hs0, hs1⟩ := hs; obtain ⟨hc0, hc1⟩ := hc; obtain ⟨ha0, ha1⟩ := ha'
@@ -273,6 +392,13 @@ theorem deltaEquiv_insertAt (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈
   rw [e, ← distinct_iff]
   exact insertAt_distinct B j a ha _ hcs hB
 
+/-- **Any convex breakpoint can be added**: `insertAt B j a c` has the closure of `B` for every
+`c ∈ [0, 1]`, by the straight-line isotopy from `c = a`. -/
+theorem deltaEquiv_insertAt (B : GenBraid n K) (j : Fin K) (a : ℝ) (ha : a ∈ Ioo (0 : ℝ) 1)
+    (c : ℝ) (hc : c ∈ Icc (0 : ℝ) 1) (hB : B.Distinct)
+    (hB' : (B.insertAt j a ha c hc).Distinct) :
+    DeltaEquiv (B.genClosure hB) ((B.insertAt j a ha c hc).genClosure hB') :=
+  (strandEquiv_insertAt B j a ha c hc hB hB').1
 /-! ## Repeating a breakpoint -/
 
 /-- The breakpoint index map that repeats breakpoint `b` `r` times. -/
@@ -335,17 +461,17 @@ noncomputable def stutter (B : GenBraid n K) (b : ℕ) (hb : b ≤ K) (r : ℕ) 
       rw [this, B.pos_last])
     (fun p i => B.pos_fst_le p _)
 
-/-- **A breakpoint can be repeated.** -/
-theorem deltaEquiv_dup (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : ℕ) (hb : b ≤ K)
+/-- **A breakpoint can be repeated, and the closing arcs stay as they are.** -/
+theorem strandEquiv_dup (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : ℕ) (hb : b ≤ K)
     (B' : GenBraid n (K + 1)) (hB' : B'.Distinct)
     (hpos : ∀ p i, B'.pos p i = B.pos p (stutIdx b hb 1 i)) (hperm : B'.perm = B.perm) :
-    DeltaEquiv (B.genClosure hB) (B'.genClosure hB') := by
+    StrandEquiv hB hB' := by
   have ha : (1 / 2 : ℝ) ∈ Ioo (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
   by_cases hbK : b < K
   · set I := B.insertAt ⟨b, hbK⟩ (1 / 2) ha 0 ⟨le_rfl, zero_le_one⟩
     have hI := insertAt_distinct B ⟨b, hbK⟩ (1 / 2) ha 0 ⟨le_rfl, zero_le_one⟩ hB
-    refine Relation.EqvGen.trans _ _ _ (deltaEquiv_insertAt B _ _ ha _ _ hB hI)
-      (deltaEquiv_of_pos_eq _ _ ?_ hperm _ _)
+    refine StrandEquiv.trans (strandEquiv_insertAt B _ _ ha _ _ hB hI)
+      (strandEquiv_of_pos_eq (Nat.succ_pos K) _ _ ?_ hperm _ _)
     funext p i
     rw [hpos]
     simp only [I, insertAt, ins]
@@ -356,8 +482,8 @@ theorem deltaEquiv_dup (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : �
     · congr 1; ext; rw [stutIdx_val]; split_ifs <;> simp <;> omega
   · set I := B.insertAt ⟨K - 1, by omega⟩ (1 / 2) ha 1 ⟨zero_le_one, le_rfl⟩
     have hI := insertAt_distinct B ⟨K - 1, by omega⟩ (1 / 2) ha 1 ⟨zero_le_one, le_rfl⟩ hB
-    refine Relation.EqvGen.trans _ _ _ (deltaEquiv_insertAt B _ _ ha _ _ hB hI)
-      (deltaEquiv_of_pos_eq _ _ ?_ hperm _ _)
+    refine StrandEquiv.trans (strandEquiv_insertAt B _ _ ha _ _ hB hI)
+      (strandEquiv_of_pos_eq (Nat.succ_pos K) _ _ ?_ hperm _ _)
     funext p i
     rw [hpos]
     simp only [I, insertAt, ins]
@@ -367,26 +493,39 @@ theorem deltaEquiv_dup (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : �
       congr 1; ext; rw [stutIdx_val]; split_ifs <;> simp <;> omega
     · congr 1; ext; rw [stutIdx_val]; split_ifs <;> simp <;> omega
 
-/-- **A braid whose positions repeat breakpoint `b` `r` times has the closure of the braid without
-the repeats.** The breakpoints of `B'` are arbitrary. -/
-theorem deltaEquiv_stutter (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : ℕ)
+/-- **A breakpoint can be repeated.** -/
+theorem deltaEquiv_dup (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : ℕ) (hb : b ≤ K)
+    (B' : GenBraid n (K + 1)) (hB' : B'.Distinct)
+    (hpos : ∀ p i, B'.pos p i = B.pos p (stutIdx b hb 1 i)) (hperm : B'.perm = B.perm) :
+    DeltaEquiv (B.genClosure hB) (B'.genClosure hB') :=
+  (strandEquiv_dup B hB hK b hb B' hB' hpos hperm).1
+/-- **A breakpoint can be repeated `r` times, and the closing arcs stay as they are.** -/
+theorem strandEquiv_stutter (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : ℕ)
     (hb : b ≤ K) (r : ℕ) (B' : GenBraid n (K + r)) (hB' : B'.Distinct)
     (hpos : ∀ p i, B'.pos p i = B.pos p (stutIdx b hb r i)) (hperm : B'.perm = B.perm) :
-    DeltaEquiv (B.genClosure hB) (B'.genClosure hB') := by
+    StrandEquiv hB hB' := by
   induction r with
   | zero =>
-    refine deltaEquiv_of_pos_eq B B' ?_ hperm hB hB'
+    refine strandEquiv_of_pos_eq hK B B' ?_ hperm hB hB'
     funext p i
     rw [hpos]; congr 1; ext; rw [stutIdx_val]; split_ifs <;> omega
   | succ r ih =>
     have hS : (B.stutter b hb r).Distinct :=
       (distinct_iff _).2 (distinctPos_stutter B hB hK b hb r)
-    refine Relation.EqvGen.trans _ _ _ (ih _ hS (fun p i => rfl) rfl) ?_
-    refine deltaEquiv_dup (B.stutter b hb r) hS (by omega) b (by omega) B' hB' (fun p i => ?_)
+    refine StrandEquiv.trans (ih _ hS (fun p i => rfl) rfl) ?_
+    refine strandEquiv_dup (B.stutter b hb r) hS (by omega) b (by omega) B' hB' (fun p i => ?_)
       hperm
     rw [hpos]
     show B.pos p _ = B.pos p _
     congr 1; ext; simp only [stutIdx_val]; split_ifs <;> omega
+
+/-- **A braid whose positions repeat breakpoint `b` `r` times has the closure of the braid without
+the repeats.** The breakpoints of `B'` are arbitrary. -/
+theorem deltaEquiv_stutter (B : GenBraid n K) (hB : B.Distinct) (hK : 0 < K) (b : ℕ)
+    (hb : b ≤ K) (r : ℕ) (B' : GenBraid n (K + r)) (hB' : B'.Distinct)
+    (hpos : ∀ p i, B'.pos p i = B.pos p (stutIdx b hb r i)) (hperm : B'.perm = B.perm) :
+    DeltaEquiv (B.genClosure hB) (B'.genClosure hB') :=
+  (strandEquiv_stutter B hB hK b hb r B' hB' hpos hperm).1
 
 end GenBraid
 

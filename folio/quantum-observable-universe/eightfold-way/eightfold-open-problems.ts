@@ -25,10 +25,12 @@ export default remark({
   },
   uses: [
     "prop:a2-from-three-strands",
+    "prop:cauchy-decomposition",
     "prop:color-su3-from-g2",
     "prop:schur-weyl-eightfold",
     "rem:flavor-charge-assignments",
     "prop:quantum-weight-multiplicities",
+    "prop:quantum-modules-no-symmetry",
     "prop:quantum-schur-weyl-duality",
     "prop:weyl-module-dimension",
     "conj:fibre-polynomial-growth",

@@ -23,6 +23,22 @@
           "id": "agent:independent-review-a9000fb0",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4183df834cde",
+          "ts": "c1d68a11928b",
+          "lean": "c2440021d679",
+          "lean_statement": "b1a4b8883621"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2",
+        "evidence": "Statement and proof against hecke_semisimple_criterion (HeckeSplittingUniform.lean): splitting over any commutative ring in which q and the sums [k] for 2<=k<=n are units, q^2 = 1 included; both use the seminormal matrices with a_d, c_d divided by [d]. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied and the changed passages were read again against the Lean. Compiles; axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-substantive": [

@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import Mathlib.Combinatorics.Enumerative.Partition
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -68,7 +69,7 @@ omit [IsStrictOrderedRing K] in
 theorem delta_silver_inv {δ_silver : K}
     (hδs : δ_silver ^ 2 = 2 * δ_silver + 1) (hδs_pos : 0 < δ_silver) :
     δ_silver⁻¹ = δ_silver - 2 :=
-  metallicRoot_inv hδs hδs_pos
+  by simpa only [Ring.inverse_eq_inv'] using metallicRoot_inv hδs
 
 omit [IsStrictOrderedRing K] in
 /-- `δ_silver − δ_silver⁻¹ = 2`, the integer Hecke-scalar value at silver. -/
@@ -132,7 +133,8 @@ theorem silver_lp_coincidence {q δ_silver : K} (hq : 0 < q)
     (hδs : δ_silver ^ 2 = 2 * δ_silver + 1) (hδs_pos : 0 < δ_silver) :
     t1_n2 q = t2_n2 q ↔ q = δ_silver :=
   (cost_coincidence_iff_hecke_scalar_two hq).trans
-    (metallicRoot_iff_hecke_scalar hq hδs hδs_pos)
+    (by simpa only [Ring.inverse_eq_inv'] using
+      metallicRoot_iff_hecke_scalar hq.ne'.isUnit hq hδs hδs_pos)
 
 /-- The `n = 2` cost-coincidence is unique on `q > 0` over every ordered field (even when
 `δ_silver ∉ K`). -/
@@ -171,7 +173,7 @@ theorem q_gold_eq_two_sub_phi {φ : K} (hφ : φ ^ 2 = φ + 1) (hφ_pos : 0 < φ
   have hφ0 : φ ≠ 0 := ne_of_gt hφ_pos
   have hinv : φ⁻¹ = φ - 1 := by
     have h1 : φ ^ 2 = 1 * φ + 1 := by linear_combination hφ
-    simpa using metallicRoot_inv h1 hφ_pos
+    simpa only [Ring.inverse_eq_inv'] using metallicRoot_inv h1
   rw [hinv]
   linear_combination hφ
 
@@ -218,7 +220,8 @@ theorem phi_squared_between_silver_and_bronze {δ_silver φ δ_bronze : K}
 theorem hecke_scalar_integer_iff_metallic {q δ_n : K} (hq : 0 < q) (n : ℕ)
     (hδn : δ_n ^ 2 = (n : K) * δ_n + 1) (hδn_pos : 0 < δ_n) :
     q - q⁻¹ = (n : K) ↔ q = δ_n :=
-  metallicRoot_iff_hecke_scalar hq hδn hδn_pos
+  by simpa only [Ring.inverse_eq_inv'] using
+    metallicRoot_iff_hecke_scalar hq.ne'.isUnit hq hδn hδn_pos
 
 /-! ## §3b-cond conditional classes for physical predictions -/
 

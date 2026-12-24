@@ -23,7 +23,7 @@ set_option linter.unusedSectionVars false
 namespace MathlibExt.Electrical
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 namespace Network
 
@@ -73,7 +73,7 @@ theorem exists_potential_of_kvl (hN : N.Connected) [Nonempty V] (ha : Antisymm v
   refine ⟨φ, fun x y hxy => ?_⟩
   have hloop := ((WalkSum.cons hxy (hφ y)).append ((hφ x).reverse ha))
   have := hcl x _ hloop
-  linarith
+  linear_combination this
 
 end Network
 

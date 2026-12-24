@@ -16,6 +16,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
+    "prop:ideal-gluing-presentation",
     "thm:kummer-bloch-wigner-identity",
     "prop:ideal-tetrahedron-relabelling-invariance",
     "thm:ideal-tetrahedron-law-of-sines",

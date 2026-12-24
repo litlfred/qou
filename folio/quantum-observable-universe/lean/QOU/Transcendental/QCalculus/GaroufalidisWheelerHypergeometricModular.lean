@@ -57,14 +57,14 @@ theorem Mexp_modular (γ : SL(2, ℤ)) (z : ℂ) (p : Param n) {τ : ℂ} (hτ :
     | mem x hx =>
       intro z α β σ hσ
       rcases hx with rfl | rfl
-      · rw [show jfac S σ = σ by simp [jfac, S], show actT S σ = -1 / σ by simp [actT, jfac, S]]
+      · rw [show jfac S σ = σ by simp [jfac, S], show actT S σ = -1 / σ by simp [actT, nfac, jfac, S]]
         exact entry_S z α β hσ
-      · rw [show jfac T σ = 1 by simp [jfac, T], show actT T σ = σ + 1 by simp [actT, jfac, T]]
+      · rw [show jfac T σ = 1 by simp [jfac, T], show actT T σ = σ + 1 by simp [actT, nfac, jfac, T]]
         have hq : e (σ + 1) = e σ := by rw [e_add, e_one, mul_one]
         simp only [div_one, one_mul, entry, th, hq]
     | one =>
       intro z α β σ _
-      simp [jfac, actT]
+      simp [jfac, nfac, actT]
     | mul x y _ _ hx hy =>
       intro z α β σ hσ
       rw [jfac_mul x y (hj y hσ), actT_mul x y (hj y hσ), mul_comm (jfac x _), ← div_div, ← div_div, ← div_div,
@@ -75,7 +75,7 @@ theorem Mexp_modular (γ : SL(2, ℤ)) (z : ℂ) (p : Param n) {τ : ℂ} (hτ :
       have h1 : jfac x (actT x⁻¹ σ) * jfac x⁻¹ σ = 1 := by
         rw [← jfac_mul x x⁻¹ (hj _ hσ)]; simp [jfac]
       have h2 : actT x (actT x⁻¹ σ) = σ := by
-        rw [← actT_mul x x⁻¹ (hj _ hσ)]; simp [actT, jfac]
+        rw [← actT_mul x x⁻¹ (hj _ hσ)]; simp [actT, nfac, jfac]
       have hy := hj x⁻¹ hσ
       have hx' := hx (z / jfac x⁻¹ σ) (α / jfac x⁻¹ σ) (β / jfac x⁻¹ σ) _ (him x⁻¹ hσ)
       rw [h2, div_div, div_div, div_div, mul_comm (jfac x⁻¹ σ), h1, div_one, div_one,
