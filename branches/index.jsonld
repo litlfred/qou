@@ -70,22 +70,6 @@
       "title": "Seven results over a commutative ring, and reasons for the files that keep a field"
     },
     {
-      "@id": "./claude-project-thread-eqj6vt/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-eqj6vt/_build-record.json"
-      },
-      "slug": "claude-project-thread-eqj6vt",
-      "branch": "claude/project-thread-eqj6vt",
-      "commit": "482314ffb56864044901ccf77e8ffeb306c25106",
-      "builtAt": "2026-12-24T02:09:30Z",
-      "pr": 18608,
-      "title": "Lean: the Markov trace on the Hecke tower is positive"
-    },
-    {
       "@id": "./claude-homological-shell-evidence/",
       "@type": [
         "prov:Entity",
