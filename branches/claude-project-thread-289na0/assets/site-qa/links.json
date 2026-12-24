@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 71181,
+ "pages": 71250,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -91,75 +91,123 @@
    "href": "index.json"
   },
   {
-   "page": "en/beans/qou-3ir7/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-3ir7/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-3ir7/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-am97/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-3ir7/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-am97/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-3ir7/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-am97/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-3ir7/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-am97/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bn61/index.html",
+   "page": "en/beans/qou-bh01/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-bn61/index.html",
+   "page": "en/beans/qou-bh01/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-bn61/index.html",
+   "page": "en/beans/qou-bh01/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bn61/index.html",
+   "page": "en/beans/qou-bh01/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bn61/index.html",
+   "page": "en/beans/qou-bh01/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bn61/index.html",
+   "page": "en/beans/qou-bh01/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-grt2/index.html",
+   "page": "en/beans/qou-cdhk/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-grt2/index.html",
+   "page": "en/beans/qou-cdhk/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-grt2/index.html",
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cnse/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-cnse/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-cnse/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cnse/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cnse/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cnse/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-hk10/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-hk10/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-hk10/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-grt2/index.html",
+   "page": "en/beans/qou-hk10/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-grt2/index.html",
+   "page": "en/beans/qou-hk10/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-grt2/index.html",
+   "page": "en/beans/qou-hk10/index.html",
    "href": "../qou-sfms/"
   },
   {
@@ -187,156 +235,100 @@
    "href": "../qou-pcit/"
   },
   {
-   "page": "en/beans/qou-ksa1/index.html",
+   "page": "en/beans/qou-jo38/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-ksa1/index.html",
+   "page": "en/beans/qou-jo38/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-ksa1/index.html",
+   "page": "en/beans/qou-jo38/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-ksa1/index.html",
+   "page": "en/beans/qou-jo38/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-ksa1/index.html",
+   "page": "en/beans/qou-jo38/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-ksa1/index.html",
+   "page": "en/beans/qou-jo38/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mbra--prove-the-modular-branching-rule/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-mbra--prove-the-modular-branching-rule/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-mbra--prove-the-modular-branching-rule/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-mrt7/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mbra--prove-the-modular-branching-rule/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-mrt7/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mbra--prove-the-modular-branching-rule/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-mrt7/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mbra--prove-the-modular-branching-rule/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-mrt7/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mor1/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-mor1/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-mor1/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mor1/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mor1/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mor1/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mt40/index.html",
+   "page": "en/beans/qou-swr1/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-mt40/index.html",
+   "page": "en/beans/qou-swr1/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-mt40/index.html",
-   "href": "../qou-sfms/"
+   "page": "en/beans/qou-swr1/index.html",
+   "href": "../qou-lpep/"
   },
   {
-   "page": "en/beans/qou-mt40/index.html",
-   "href": "../qou-sfms/"
+   "page": "en/beans/qou-swr1/index.html",
+   "href": "../qou-lpep/"
   },
   {
-   "page": "en/beans/qou-mt40/index.html",
-   "href": "../qou-sfms/"
+   "page": "en/beans/qou-swr1/index.html",
+   "href": "../qou-lpep/"
   },
   {
-   "page": "en/beans/qou-mt40/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-sch2/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-sch2/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-sch2/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-sch2/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-sch2/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-sch2/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-tlkd/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-tlkd/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-tlkd/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-tlkd/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-tlkd/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-tlkd/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-ub28/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-ub28/index.html",
-   "href": "../assets/bean-page.js"
+   "page": "en/beans/qou-swr1/index.html",
+   "href": "../qou-lpep/"
   },
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
@@ -3321,6 +3313,10 @@
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
    "href": "qou/library/zhao-standard-2010/footnotes/"
+  },
+  {
+   "page": "en/cat-harness-tools/folio-document-footnotes/v1/qou/library/arxiv-2404.11550v3/footnotes/index.html",
+   "href": "../../../"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/cat-harness/index.html",
@@ -18176,6 +18172,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/gibbs-vertex-state.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/gravity-emergent-data.attestations/"
   },
   {
@@ -20380,6 +20380,14 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple-proof.attestations/"
   },
   {
@@ -20912,6 +20920,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-su2.attestations/"
   },
   {
@@ -21197,6 +21209,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q-criterion.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -36648,6 +36664,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/observations/gibbs-vertex-state.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/observations/gravity-emergent-data.attestations/"
   },
   {
@@ -38852,6 +38872,14 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple-proof.attestations/"
   },
   {
@@ -39384,6 +39412,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-su2.attestations/"
   },
   {
@@ -39669,6 +39701,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q-criterion.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -55120,6 +55156,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/gibbs-vertex-state.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/gravity-emergent-data.attestations/"
   },
   {
@@ -57324,6 +57364,14 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/fusion-rule-semisimple-proof.attestations/"
   },
   {
@@ -57856,6 +57904,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-quotient-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-su2.attestations/"
   },
   {
@@ -58141,6 +58193,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q-criterion.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -65437,6 +65493,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-289na0/en/cat-harness/library/"
   },
   {
+   "page": "en/cat-harness/library/qou/arxiv-2404.11550v3/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-289na0/en/cat-harness/library/qou/arxiv-2404.11550v3/"
+  },
+  {
    "page": "en/cat-harness/library/qou/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-289na0/en/cat-harness/library/qou/"
   },
@@ -65693,6 +65753,14 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-289na0/en/folio-assistant-core/bibliography/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/library/arxiv-2404.11550v3/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-289na0/en/folio-assistant-core/bibliography/library/arxiv-2404.11550v3/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/culler1986/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-289na0/en/folio-assistant-core/bibliography/references/culler1986/"
+  },
+  {
    "page": "en/folio-assistant-core/glossary/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-289na0/en/folio-assistant-core/glossary/"
   },
@@ -65843,6 +65911,14 @@
   {
    "page": "skill/math-citation.html",
    "href": "https://litlfred.github.io/qou/schema/skills/math-citation/output.schema.json"
+  },
+  {
+   "page": "v0/references/arxiv-2404.11550v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2404.11550v3"
+  },
+  {
+   "page": "v0/references/arxiv-2404.11550v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2404.11550v3/manifest.jsonld"
   },
   {
    "page": "zh/folio-assistant-core/glossary/index.html",

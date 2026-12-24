@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mrt7",
+  "dcterms:title": "Morita 2014, Theorem 7.1: connection formula of the divergent series 2phi0(0,0;-;q,x)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-24T02:35:00Z",
+  "dcterms:modified": "2026-12-24T02:35:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mrt7--morita-theorem-7-1.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-1404.2541v1#theorem:7.1`. The statement was checked by hand: Borel transform, Laplace sum, and\nthe two theta factors agree with the paper.\n\n## Done when\n\n- [ ] The q-Borel series sums to the product, and the q-Laplace sum over the spiral converges\n- [ ] The connection formula, for complex q with 0 < |q| < 1\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}
