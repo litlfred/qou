@@ -11537,6 +11537,7 @@ import BraidKnotOctonion.Topology.PL.Seifert.Bisect
 import BraidKnotOctonion.Topology.PL.Seifert.BisectSurface
 import BraidKnotOctonion.Topology.PL.Seifert.ColourCount
 import BraidKnotOctonion.Topology.PL.Seifert.ColourSystem
+import BraidKnotOctonion.Topology.PL.Seifert.Complex
 import BraidKnotOctonion.Topology.PL.Seifert.Disc
 import BraidKnotOctonion.Topology.PL.Seifert.EdgeCount
 import BraidKnotOctonion.Topology.PL.Seifert.EdgeJump
