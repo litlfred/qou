@@ -12503,3 +12503,4 @@ import QOU.StandardModel.NPTwoSectorPathwayA
 import QOU.StandardModel.BringCurveCKMClosure
 import QOU.StandardModel.NTableCrossRowEquivalences
 import QOU.StandardModel.BringCurvePMNSClosure
+import QOU.StandardModel.NeutronLifetimePathwayAClosure
