@@ -232,7 +232,7 @@ def main() -> int:
         for a in (p_atom, n_atom)
     }
 
-    def trunc_expr(atom: dict, d: int) -> sp.Expr:
+    def cyclotomic_expr(atom: dict, d: int) -> sp.Expr:
         D, coeffs = parsed_atoms[id(atom)]
         tot = sp.Integer(0)
         for m, a_m in coeffs:
@@ -244,13 +244,13 @@ def main() -> int:
     poles = []
     for d in range(2, M + 1):
         zeta = sp.exp(sp.I * 2 * sp.pi / d)
-        # Robust pole detection: build the CANCELLED truncated rationals
+        # Robust pole detection: build the CANCELLED cyclotomic rationals
         # for BOTH p and n, then check whether either simplified
         # denominator vanishes at ζ_d (Copilot review #1622 — checking the
         # raw denominator alone can misclassify when num/den share a
         # cancelable factor at ζ_d).
-        ep = trunc_expr(p_atom, d)
-        en = trunc_expr(n_atom, d)
+        ep = cyclotomic_expr(p_atom, d)
+        en = cyclotomic_expr(n_atom, d)
         den_p = sp.denom(ep)
         den_n = sp.denom(en)
         pole_p = _is_pole_at_zeta(den_p, d)
