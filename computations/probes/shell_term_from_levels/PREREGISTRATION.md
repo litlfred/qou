@@ -51,3 +51,17 @@ Fermi level.
 - P5. The cross term lowers the refitted rms.
 
 No arm is chosen by its score. A failed prediction is reported.
+
+## Addendum 1 (after the runs above, before the runs below)
+
+Seen so far: P1 fails (the law has the right size, the wrong offset), P2 fails at 28, P3 fails on two bands,
+P4 fails both ways, P5 depends on the shell term it is added to. Cause of P1: for equal bands the smooth part meets the exact
+sum *at the closures*, so the law is S = -(Ω g/2) f(1-f), zero at a closure and not mean zero.
+
+- **L4.** Test of the corrected law, free of the offset: S(closure) minus the mean of S at the two
+  neighbouring mid-bands, against Ω g / 8 averaged over the two bands. Prediction: within 30 % at 82.
+- **PN2.** The beta rule already contains part of the coupling, so adding the cross term counts it
+  twice. Replace the rule by the oscillator's own deformation gain: the best filling of the same
+  levels under a common field, S = S_spherical - Σ(e - e_spherical) + (q_p + q_n)²/(4Λ), field on a
+  grid of both signs. No strength, no beta rule. Compare with the same thing without q_p q_n.
+  Prediction: refitted rms below L1 with the beta rule (2.71 MeV), and dropping q_p q_n raises it.
