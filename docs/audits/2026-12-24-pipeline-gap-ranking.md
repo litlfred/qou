@@ -26,7 +26,7 @@ are too strongly bound, by 6 MeV at A = 120 to 160, 17 MeV at 160 to 200 and 30 
 | Rank | Gap | What it is now | What it costs |
 |---|---|---|---|
 | 1 | One nuclear radius | Two radii in one model: 1.414 fm in the Coulomb energy, 1.172 fm in the Fermi energy and level spacing. Neither choice is derived. | The heavy residual has the shape of the Coulomb term: a 3 % change of that term takes the root mean square binding error from 15.8 to 5.4 MeV. Using 1.172 fm in both places underbinds by 71 MeV on average. |
-| 2 | Volume and surface energy | A straight line through the model's own values at eight cluster sizes listed by hand. | See the section below. The 0.55 % binding figure depends on the list: with the exact volume term and the mean over all sizes it is 1.65 %. |
+| 2 | Volume and surface energy | A straight line through the model's own values at eight cluster sizes listed by hand. | See the section below. The 0.55 % binding figure depends on the list: with the derived volume, surface and curvature terms it is 1.45 %. |
 | 3 | Symmetry energy | The part in (N − Z)² is derived. The linear part and its surface factor (9/4)/q are readings. | Without the linear part the beta error goes from 12 to 21 %. A 1 % change of the whole term moves it by up to 2 points. |
 | 4 | Binding of the alpha particle | 29.10 MeV against 28.30 measured. It contains an added pairing term used for this nucleus only. | It hides other errors: with the right alpha binding and nothing else changed, the alpha error is 32.5 %, not 17.9 %. |
 | 5 | Shell term | Magic numbers are put in by hand, with set amplitudes and a skew of 4. | With every smooth term refitted, a free function of Z plus one of N still takes beta from 14.8 to 7.3 % and alpha from 13.3 to 6.4 %. This is the largest gap once the smooth terms are right. |
@@ -47,26 +47,39 @@ Fourteen of the 70 conditional rows also rest on a hypothesis that is not yet a 
 **Errors cancel now.** Ranks 1 to 4 partly hide each other. Closing one alone can make a printed error larger,
 so they have to be derived together and judged together.
 
-## First result: the volume energy, exactly
+## First result: the volume, surface and curvature energies, derived
 
 The energy of a cluster is a sum over the edges, triangles, tetrahedra, hinges and octahedra of the
-face-centred cubic lattice. In the bulk each site has 12 neighbours, so with three ports every cap is 1/4, and
-the share of an edge in two tetrahedra and two octahedra is `z q⁻² = 1/[2]` for `z = q³/(q² + 1)`. Per nucleon
-there are 2 like and 4 unlike edges, 8 triangles, 2 tetrahedra, 6 hinges and 1 octahedron. At N = Z
+face-centred cubic lattice, so its expansion for a large ball can be computed. No list of sizes is needed.
+
+**Volume.** In the bulk each site has 12 neighbours, so with three ports every cap is 1/4, and the share of an
+edge in two tetrahedra and two octahedra is `z q⁻² = 1/[2]` for `z = q³/(q² + 1)`. Per nucleon there are 2 like
+and 4 unlike edges, 8 triangles, 2 tetrahedra, 6 hinges and 1 octahedron. At N = Z
 
     a_vol = (2 b_like + 4 b_pair)/[2] + (8 w_face + 2 w_tet + 6 w_hinge + w_oct)/4 = 15.3788 MeV.
 
-The line used in production gives 14.7601 MeV, 4.0 % lower, because it leaves out the curvature term and its eight
-sizes are closed clusters. The probe reproduces the production line on its own list and counts the same cells
-in a ball. The surface term, averaged over radius windows up to 15, tends to about 20.5 MeV, against 15.93. That limit
-is numerical and not yet a closed form.
+**Surface.** Cut the lattice by a plane with normal n. The energy of a site at depth t changes only when t passes
+a value n·u, for a neighbour vector u. So the energy lost per unit area is a sum of (energy step) × (n·u), linear
+in n on each cone where the order of these values is fixed. There are 1053 cones in one sixteenth of the sphere.
+The integral of n over a spherical polygon is half the sum of its side arcs times their unit normals, so the
+mean over the sphere is a finite sum of arcs: `a_surf = 20.4762 MeV`.
 
-Replacing the line by the exact volume term and the mean surface deficit raises the median binding error to
-1.65 %. So part of the printed accuracy comes from the choice of the eight sizes. This result does not argue
-for the line. It says the missing 1 % belongs to ranks 1, 3 and 5.
+**Curvature.** At the next order in 1/R each step carries `|u|² − 3 (n·u)²`, a harmonic quadratic form. Its
+integral over a polygon is a sum over the corners: `a_curv = −4.3407 MeV`. Hence
 
-Probe, with its preregistration: `computations/probes/bulk_volume_term/`. Both predictions held (P1: the counts
-agree; P2: more than 1 % apart).
+    B(A) = 15.3788 A − 20.4762 A^(2/3) + 4.3407 A^(1/3) + O(1), averaged over the radius.
+
+**Check.** The direct count of balls up to A = 7000, averaged over radius windows, differs from this by a constant
+of about 5 MeV that does not grow with A. The production line gives 14.7601 and 15.9266 without a curvature term;
+the probe reproduces it on its own list. That line is not this expansion: its eight sizes are closed clusters.
+
+**Effect on the errors, for information.** With the derived coefficients in place of the line, and nothing else
+changed, the median binding error goes from 0.545 to 1.45 % on the bulk nuclei and the alpha error from 17.9 to
+26.7 %. Beta energies do not see these terms. So part of the printed accuracy comes from the choice of the eight
+sizes. Nuclei between A = 16 and 160 are then underbound by 7 to 16 MeV and those above 160 overbound. This is the error that
+gaps 1, 3, 4 and 5 have to explain. It is not an argument for the line.
+
+Probe, with its preregistration and results: `computations/probes/bulk_volume_term/`.
 
 ## Open pull requests that bear on a gap
 
