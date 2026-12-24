@@ -214,7 +214,7 @@ had drifted badly while this table was maintained by hand.
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
 | The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1227 | 1212 | **1212 sorry-free (98.8%)** |
-| | Conjectures (open) | 349 | 304 | **228 class-axiomatised (65.3%)** |
+| | Conjectures (open) | 349 | 304 | **229 class-axiomatised (65.6%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -494,6 +494,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.EndEntries` | `EndEntries.lean` |
 | `MathlibExt.EndMap` | `EndMap.lean` |
 | `MathlibExt.EndSemisimpleGeneral` | `EndSemisimpleGeneral.lean` |
+| `MathlibExt.EndTranspose` | `EndTranspose.lean` |
 | `MathlibExt.EquivariantBijection` | `EquivariantBijection.lean` |
 | `MathlibExt.EquivariantFormAdjoint` | `EquivariantFormAdjoint.lean` |
 | `MathlibExt.EquivariantFormD` | `EquivariantFormD.lean` |
@@ -1376,6 +1377,7 @@ by Lean modulo a single, named, axiomatised input.
 | Module | Source |
 |--------|--------|
 | `Leitner2005.Algebra.*` | `0 files` |
+| `Leitner2005.HAdic.*` | `2 files` |
 | `Leitner2005.RingTheory.*` | `0 files` |
 | `Leitner2005.Thesis.*` | `31 files` |
 
