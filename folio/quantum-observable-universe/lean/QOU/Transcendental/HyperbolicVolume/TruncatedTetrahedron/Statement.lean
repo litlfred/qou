@@ -24,7 +24,7 @@ of a truncated tetrahedron.
   the source, which it quotes. Existence is part of the statement here, so that the limit does not
   hold for want of a tetrahedron.
 
-This is a statement, not a proof.
+This file holds the statement. The proof is `sixJVolume` in `Theorem.lean`.
 
 -- Ref: [costantino2007] F. Costantino, 6j-symbols, hyperbolic structures and the volume
 --   conjecture, Definitions 3.1 and 3.2, Theorems 1.2, 2.3 and 3.9.

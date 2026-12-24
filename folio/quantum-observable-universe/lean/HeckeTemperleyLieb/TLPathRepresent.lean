@@ -80,19 +80,18 @@ variable {K : Type*} [CommRing K] {V : Type*} [Fintype V] [DecidableEq V] {A : V
   (h0 : qint δ (k + 2) = 0) (hz : (-q ^ 2) ^ (k + 2) = -1) (hℓ : IsUnit (2 * ((k : K) + 2)))
 
 include hq hδ hι h0 hz hℓ in
-/-- **A direct sum of members of the family represents the closed functions.** -/
-theorem rep {μ : V → Kˣ} (hμ : ∀ a x, A a x → w a x = ((μ x * (μ a)⁻¹ : Kˣ) : K))
-    (t : ℕ → ℕ) (ht0 : t 0 = 1) (ht : ∀ i ≤ k, t i ≤ 1)
-    (hr : ∀ n < k, rk (cutE H.symm (· = v) v H.inv H.sum n (jw δ n)) = fun _ => t (n + 1))
+/-- **A direct sum of members of the family represents a linear presheaf** when the numbers of
+summands are the ranks of the free modules of elements over the members. -/
+theorem rep_of_free (G : LinPresheaf K (TLMonObj T hε)) (t : ℕ → ℕ)
+    (hfree : ∀ l : Fin (k + 1), Nonempty (G.obj (obj T hε hU l (by omega)) ≃ₗ[K] (Fin (t l) → K)))
     {B : TLMonObj T hε}
     (hB : IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) B fun l => t l) :
-    Nonempty ((pathAlg H hε v hμ).Rep B) := by
+    ∃ e : G.obj B, ∀ X, Function.Bijective fun f : X ⟶ B => G.res f e := by
   letI := braidedCategory (T := T) (hε := hε) hq hδ hι
   letI := ribbonCategory (T := T) (hε := hε) hq hδ hι
   have hM := isModularFamily (T := T) (hε := hε) hU hq hδ hι h0 hz hℓ
   obtain ⟨i, r, hir, hs⟩ := hB
-  have hfree := fun l : Fin (k + 1) => free_elems_obj H hε v hU t ht0 ht hr l (by omega)
-  let e : ∀ l : Fin (k + 1), Fin (t l) → elems H hε v (obj T hε hU l (by omega)) := fun l a =>
+  let e : ∀ l : Fin (k + 1), Fin (t l) → G.obj (obj T hε hU l (by omega)) := fun l a =>
     (hfree l).some.symm (Pi.single a 1)
   have hsum : ∀ (l : Fin (k + 1)) (c : Fin (t l) → K),
       ∑ a, c a • e l a = (hfree l).some.symm c := fun l c => by
@@ -100,15 +99,27 @@ theorem rep {μ : V → Kˣ} (hμ : ∀ a x, A a x → w a x = ((μ x * (μ a)�
     congr 1
     funext b
     simp [Finset.sum_apply, Pi.single_apply]
-  have hb := (pathLin H hε v).bijective_of_family (fun l => (hM.simple l).2)
+  have hb := G.bijective_of_family (fun l => (hM.simple l).2)
     (fun l m hlm f => hM.hom_eq_zero hlm f) i r hir hs e fun l =>
       ⟨fun x => ⟨(hfree l).some x, by rw [hsum, LinearEquiv.symm_apply_apply]⟩,
         fun c hc => (hfree l).some.symm.map_eq_zero_iff.1 ((hsum l c).symm.trans hc)⟩
-  refine ⟨⟨(pathLin H hε v).univ r e, fun X => ?_⟩⟩
+  refine ⟨G.univ r e, fun X => ?_⟩
   obtain ⟨J, _, u, x, hux⟩ := IsModularFamily.exists_sum_of_mem_factoring (hM.dominates X)
-  exact (pathLin H hε v).bijective_of_dominated ((pathLin H hε v).univ r e)
+  exact G.bijective_of_dominated (G.univ r e)
     (J := Fin (k + 1) × J) (W := fun j => obj T hε hU j.1 (by omega)) (fun j => hb j.1)
     (fun j => x j.1 j.2) (fun j => u j.1 j.2) (by rw [Fintype.sum_prod_type]; exact hux.symm)
+
+include hq hδ hι h0 hz hℓ in
+/-- **A direct sum of members of the family represents the closed functions.** -/
+theorem rep {μ : V → Kˣ} (hμ : ∀ a x, A a x → w a x = ((μ x * (μ a)⁻¹ : Kˣ) : K))
+    (t : ℕ → ℕ) (ht0 : t 0 = 1) (ht : ∀ i ≤ k, t i ≤ 1)
+    (hr : ∀ n < k, rk (cutE H.symm (· = v) v H.inv H.sum n (jw δ n)) = fun _ => t (n + 1))
+    {B : TLMonObj T hε}
+    (hB : IsSumOf (fun l : Fin (k + 1) => obj T hε hU l (by omega)) B fun l => t l) :
+    Nonempty ((pathAlg H hε v hμ).Rep B) := by
+  obtain ⟨e, he⟩ := rep_of_free hε hU hq hδ hι h0 hz hℓ (pathLin H hε v) t
+    (fun l => free_elems_obj H hε v hU t ht0 ht hr l (by omega)) hB
+  exact ⟨⟨e, he⟩⟩
 
 include hq hδ hι h0 hz hℓ in
 /-- **The direct sum exists and is an algebra** when `k` is even and only even members occur. -/
