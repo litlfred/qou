@@ -63,6 +63,7 @@ theorem eval_smul_mem_Lev (c : k) (a b : B) (p : FreeAlgebra ℚ (Fin 2)) :
     convert this using 1
     abel
 
+omit [Algebra ℚ k] [IsScalarTower ℚ k B] in
 theorem eval_smul_sub_one {c : k} (a b : B) {p : FreeAlgebra ℚ (Fin 2)}
     (hp : FreeAlgebra.algebraMapInv p = 1) : eval (c • a) (c • b) p - 1 ∈ Lev c 1 B := by
   have := eval_smul_mem_Lev c a b p
