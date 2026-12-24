@@ -37,7 +37,7 @@ constant; at `r = 1` it vanishes by `KummerDilogHalf.kummer_unit_circle`. -/
 theorem kummer {z : ℂ} (hz : 0 < z.im) :
     BlochWigner_lob z
       = (QOU.MathlibExt.cLiTwoExt z).im + Real.log ‖z‖ * Complex.arg (1 - z) := by
-  have hz0 : z ≠ 0 := IdealTet.ne_zero_of_im_pos hz
+  have hz0 : z ≠ 0 := QOU.Core.PositiveImaginaryPart.ne_zero_of_map_pos Complex.imAddGroupHom hz
   have harg := arg_mem_Ioo_of_im_pos z hz
   set φ := Complex.arg z with hφ
   have hn : (0 : ℝ) < ‖z‖ := norm_pos_iff.mpr hz0

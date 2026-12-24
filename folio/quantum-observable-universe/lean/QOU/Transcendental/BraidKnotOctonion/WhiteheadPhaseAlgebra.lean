@@ -42,10 +42,4 @@ theorem whiteheadLinkPhase_arg_decomp {N n : ℕ} (hN : 0 < N) :
   field_simp
   ring
 
-/-- **Reflection symmetry of the Fresnel quadratic around `N/2` (`qou-t2sc`):**
-Replacing `n` by `N - n` preserves the quadratic offset `(n - N/2)²`. -/
-theorem whiteheadLinkPhase_fresnel_symm (N n : ℕ) :
-    (((N : ℝ) - (n : ℝ)) - (N : ℝ) / 2) ^ 2 = ((n : ℝ) - (N : ℝ) / 2) ^ 2 := by
-  ring
-
 end QOU.Knot.FigureEightVolume

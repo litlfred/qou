@@ -95,7 +95,7 @@ OUT_PATH = HERE / "cross-check-trM-1ppb.witness.json"
 # at A=1 and diverge ~1.8e-4 at A≥2 by the color-weighting, which is expected
 # and reported informationally via TOLERANCE_PEEL, not gated.
 # MUST precede the mpf() literals below. They are parsed at module import, and
-# `mp.dps = args.dps` in main() runs long afterwards — so without this they are
+# `set_compute_dps(args.dps)` in main() runs long afterwards — so without this they are
 # built at mpmath's default 15 dps and later PRINT their binary64 expansion:
 #     str(TOLERANCE_PPQ) -> 0.000000000000001000000000000000077705399876661079238307
 # which is what the float64-padding ratchet flags. Built at full precision the
@@ -201,7 +201,7 @@ def main() -> int:
     ap.add_argument("--dps", type=int, default=50,
                     help="mpmath working precision (default 50)")
     args = ap.parse_args()
-    mp.dps = args.dps
+    set_compute_dps(args.dps)
 
     hoef = json.loads(HOEF_PATH.read_text())
     peel = json.loads(PEEL_PATH.read_text())

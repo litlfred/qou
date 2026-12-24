@@ -1,8 +1,8 @@
 {
   "engine": "python-mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-25T10:30:36.076411+00:00",
-  "commitSha": "57db5438dc29d4a281ce50696401bea7200eb293",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T13:48:44.623908+00:00",
+  "commitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
   "assertions": [
     {
       "name": "covariance_epic_A3_transfer_bound_extension",
@@ -14,26 +14,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 76,
   "computation": "wlambda-covariance-epic-A3-transfer-bound-extension",
   "scriptFile": "wlambda_covariance_epic_A3_transfer_bound_extension.py",
-  "scriptHash": "ac5bc2479a71",
-  "scriptCommitSha": "e1c77eb76506d539dcae44cd853baad74595b396",
+  "scriptHash": "145cf15bae32",
+  "scriptCommitSha": "5c23da67b91255d7cce4331fb105d129d662a6b3",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b843d058d29dcec6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

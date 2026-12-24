@@ -26,4 +26,4 @@ A parallel construction organizes the *atomic* table rather than the nuclear she
 
 **The common distinction**
 
-In these previous models, the deformation is a free parameter fitted to the observable. The present framework fixes $q_0$ once and reads the magic numbers off the many-body Hecke trace. The reproduction of higher nuclear or atomic shells without tuning is a forward test. The homological route of [homological bypass of the $k \geq 12$ matrix barrier](#rem:k12-barrier-bypass) supplies the parameter-free prediction at $50, 82, 126$.
+In these previous models, the deformation is a free parameter fitted to the observable. The present framework fixes $q_0$ once, and whether the many-body Hecke trace at that value carries the magic numbers is a conjecture. Reproducing nuclear or atomic shells without tuning is therefore an open test. The matrix computation does not reach $50, 82, 126$, and the homological statement about them is also open ([the homological statement and the $k \geq 12$ matrix barrier](#rem:k12-barrier-bypass)).

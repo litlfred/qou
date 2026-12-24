@@ -54,7 +54,8 @@ from pathlib import Path  # noqa: E402
 
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 
 from q_parameter import Q_MP as Q0  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
