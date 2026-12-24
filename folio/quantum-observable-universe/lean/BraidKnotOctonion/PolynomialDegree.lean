@@ -14,7 +14,7 @@ import BraidKnotOctonion.GhostContent
 
 Base ring: any commutative ring.
 
--- Ref: [toledanolaredo2002] §5.
+-- Ref: [toledano-laredo2000] §5.
 -/
 
 set_option autoImplicit false

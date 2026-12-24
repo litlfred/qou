@@ -32,7 +32,8 @@ The equation (28) is `tq f(qt) + (1 − 2t) f(t) + tq⁻¹ f(q⁻¹t) = 0`. Ever
 `λ`). Cited result: modularqholonomicmodules#theorem:1.7. The clauses about `M` and `Av(M)` are
 proved in `GaroufalidisWheelerFigureEightModular`, and the formula `V⁻¹ U = M` in
 `GaroufalidisWheelerConnection`, so part (a) is proved (`GWTheorem17a_holds`); the modularity of
-the cocycle of `V` stays cited.
+the cocycle of `V` is proved with the state integral in `GaroufalidisWheelerStateTheorem`, which
+gives part (b) (`gwTheorem17b`) and the whole theorem (`gwTheorem17`).
 
 **Proved here.**
 

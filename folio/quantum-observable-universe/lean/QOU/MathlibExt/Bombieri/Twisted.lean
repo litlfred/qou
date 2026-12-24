@@ -1,4 +1,5 @@
 import QOU.MathlibExt.Bombieri.Bound
+import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
 
 /-!
 # Bombieri's bound, twisted
@@ -176,24 +177,30 @@ theorem aux_function_twisted (g : ℕ) (P₀ : HeightOneSpectrum R₁) (q₀ : �
     rw [hfh, ord_pow] at h1 ⊢
     exact le_of_one_le_mul hq₀1 h1
 
+/-- A degree sum that is at most `-a` on `S` and nonpositive elsewhere. The support of `E` is
+compared with a finite set containing it and `S`, so equality of places need not be decidable. -/
 theorem chart_sum_le_w {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra k R]
-    [DecidableEq (HeightOneSpectrum R)]
     [∀ v : HeightOneSpectrum R, FiniteDimensional k (R ⧸ v.asIdeal)]
     (E : HeightOneSpectrum R →₀ ℤ) (S : Finset (HeightOneSpectrum R)) (a : ℤ)
     (hS : ∀ v ∈ S, E v ≤ -a) (hrest : ∀ v ∉ S, E v ≤ 0) :
     (E.sum fun v n => n * (primeDeg k v : ℤ)) ≤ -a * ∑ v ∈ S, (primeDeg k v : ℤ) := by
-  rw [Finsupp.sum_of_support_subset E (Finset.subset_union_left (s₂ := S)) _ (by simp),
-    ← Finset.sum_sdiff (Finset.subset_union_right (s₁ := E.support))]
-  have h1 : ∑ v ∈ (E.support ∪ S) \ S, E v * (primeDeg k v : ℤ) ≤ 0 :=
-    Finset.sum_nonpos fun v hv =>
-      mul_nonpos_of_nonpos_of_nonneg (hrest v (Finset.mem_sdiff.1 hv).2) (by positivity)
-  have h2 : ∑ v ∈ S, E v * (primeDeg k v : ℤ) ≤ ∑ v ∈ S, -a * (primeDeg k v : ℤ) :=
-    Finset.sum_le_sum fun v hv => mul_le_mul_of_nonneg_right (hS v hv) (by positivity)
-  rw [← Finset.mul_sum] at h2
-  linarith
+  set T : Finset (HeightOneSpectrum R) :=
+    (E.support.finite_toSet.union S.finite_toSet).toFinset
+  have hET : E.support ⊆ T := fun v hv => by
+    rw [Set.Finite.mem_toFinset]; exact Or.inl hv
+  have hST : S ⊆ T := fun v hv => by
+    rw [Set.Finite.mem_toFinset]; exact Or.inr hv
+  rw [Finsupp.sum_of_support_subset E hET _ (by simp), Finset.mul_sum,
+    ← Finset.sum_indicator_subset (fun v => -a * (primeDeg k v : ℤ)) hST]
+  refine Finset.sum_le_sum fun v _ => ?_
+  by_cases hv : v ∈ S
+  · rw [Set.indicator_of_mem (Finset.mem_coe.2 hv)]
+    exact mul_le_mul_of_nonneg_right (hS v hv) (by positivity)
+  · rw [Set.indicator_of_notMem (fun h => hv (Finset.mem_coe.1 h))]
+    exact mul_nonpos_of_nonpos_of_nonneg (hrest v hv) (by positivity)
 
+/-- `chart_sum_le_w` with one more place `P` of degree one, where `E P ≤ b`. -/
 theorem chart_sum_le_w' {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra k R]
-    [DecidableEq (HeightOneSpectrum R)]
     [∀ v : HeightOneSpectrum R, FiniteDimensional k (R ⧸ v.asIdeal)]
     (E : HeightOneSpectrum R →₀ ℤ) (S : Finset (HeightOneSpectrum R)) (a b : ℤ)
     (P : HeightOneSpectrum R) (hP : P ∉ S) (hPdeg : primeDeg k P = 1) (hEP : E P ≤ b)
@@ -212,8 +219,7 @@ theorem chart_sum_le_w' {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra k
   linarith
 
 /-- Counting zeros against poles, weighted by degree. -/
-theorem count_zeros_w [DecidableEq (HeightOneSpectrum R₁)]
-    [DecidableEq (HeightOneSpectrum R₂)] (g : ℕ) (hχ : ∀ D : Divisor R₁ R₂, EulerChar k F (1 - g) D)
+theorem count_zeros_w (g : ℕ) (hχ : ∀ D : Divisor R₁ R₂, EulerChar k F (1 - g) D)
     (P₀ : HeightOneSpectrum R₁) (hP₀ : primeDeg k P₀ = 1) (a : ℤ) (M : ℕ)
     (S₁ : Finset (HeightOneSpectrum R₁)) (S₂ : Finset (HeightOneSpectrum R₂)) (hP : P₀ ∉ S₁)
     {f : F} (hf0 : f ≠ 0) (hfL : f ∈ L k F (pt R₂ P₀ M))
@@ -238,8 +244,7 @@ theorem count_zeros_w [DecidableEq (HeightOneSpectrum R₁)]
   linarith
 
 /-- **Bombieri's bound, twisted and weighted by degree.** -/
-theorem bombieri_twisted [DecidableEq (HeightOneSpectrum R₁)]
-    [DecidableEq (HeightOneSpectrum R₂)] (g : ℕ) (hχ : ∀ D : Divisor R₁ R₂, EulerChar k F (1 - g) D)
+theorem bombieri_twisted (g : ℕ) (hχ : ∀ D : Divisor R₁ R₂, EulerChar k F (1 - g) D)
     (hL0 : L k F (0 : Divisor R₁ R₂) = Submodule.span k {1}) (P₀ : HeightOneSpectrum R₁)
     (hP₀ : primeDeg k P₀ = 1) (q₀ : ℕ) (hq₀ : (g + 1) ^ 2 < q₀)
     (hfrob : ∀ a b : F, (a + b) ^ q₀ = a ^ q₀ + b ^ q₀) (τ : F →ₗ[k] F)

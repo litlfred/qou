@@ -53,7 +53,7 @@ lemma col_inj {s s' : Fin m} {j : Fin 3} (h : col s 1 = col s' j) : s = s' := by
   simp only [col, Fin.val_one] at h1
   exact Fin.ext (by omega)
 
-lemma lo_ne_hi (s : Fin m) : D.lo s ≠ D.hi s := fun e => by have := congrArg Fin.val e; simp [lo, hi] at this
+lemma lo_ne_hi (s : Fin m) : D.lo s ≠ D.hi s := fun e => (D.hgh s).ne (congrArg Fin.val e)
 
 /-- The vertices that no other band has. -/
 lemma loc_own {s s' : Fin m} {a b : Fin 8} (ha : a = 1 ∨ a = 4 ∨ a = 6 ∨ a = 7) (h : D.loc s a = D.loc s' b) : s = s' ∧ a = b := by

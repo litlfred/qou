@@ -15,10 +15,10 @@
   "title": "Proof of the period depths at the torus-knot rows",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem",
-    "papers/quantum-observable-universe/blocks/rem-b1-figure-8-row-depth-reading"
+    "papers/quantum-observable-universe/blocks/rem-b1-figure-8-row-depth-reading",
+    "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic"
   ],
   "cites": [
-    "references/thurston1978",
     "references/kashaev-tirkkonen2014",
     "references/dubois-kashaev2007"
   ],
