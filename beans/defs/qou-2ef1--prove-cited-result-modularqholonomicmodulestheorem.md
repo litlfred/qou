@@ -46,3 +46,4 @@ Remaining:
 2. Identify it with J for tau on the imaginary axis (enough, by the identity theorem): both solve (28) and its dual, so only the leading double pole has to be computed; also needs the theta'/theta law under S from `th_S`.
 3. Ratchets before a PR: one archimedean theorem per module (3 files now hold about 40), locate the series gA and gB by a rate, state the reduction without Matrix where possible, and remove one r^2 = q square root.
 
+Shared work with qou-kbp1 (thread "Derive the strong binding terms"), proposed 2026-12-24 00:40Z: this bean builds QOU/Transcendental/MathlibExt/FaddeevStateIntegral (vertical-line bounds for Complex.Faddeev.extension, locally uniform in b; analyticity of the line integral in its parameters). qou-kbp1 does the simple-pole contour shift, the factorisation (139) and the continuation in alpha, beta, z.
