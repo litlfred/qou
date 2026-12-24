@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-24T06:09:58Z
-updated_at: 2026-12-24T06:09:58Z
+updated_at: 2026-12-24T06:21:44Z
 parent: qou-sfms
 ---
 
@@ -20,6 +20,10 @@ Isaev-Ogievetsky, Nguyen-Tran). No scored value uses the result.
 
 ## Done when
 
-- [ ] The state sum is defined on diagrams, and Lemma 2.3 is proved for it
-- [ ] Three locators corrected
+- [x] The state sum is defined on diagrams, and Lemma 2.3 is proved for it
+- [x] Three locators corrected
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+## Progress 2026-12-24
+
+Proved: `KauffmanStateBracket.kauffman_lemma_2_3`. PR #18738, head 44639a3fa4, with the merge steward. Close when it merges.
