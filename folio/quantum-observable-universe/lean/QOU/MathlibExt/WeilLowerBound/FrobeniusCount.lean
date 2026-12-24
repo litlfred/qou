@@ -46,13 +46,31 @@ variable {A K L B : Type*} [CommRing A] [CommRing B] [Field K] [Field L]
   [IsIntegrallyClosed A] [IsIntegralClosure B A L] [FiniteDimensional K L] [IsGalois K L]
   [Algebra k A] [Algebra k B] [IsScalarTower k A B] [IsDomain B] [NoZeroSMulDivisors A B]
 
+variable (A K L B) in
+/-- For a Galois extension the invariants of `galAction` are `A`. -/
+theorem isInvariant_galAction :
+    letI := galAction A K L B
+    Algebra.IsInvariant A B (L ≃ₐ[K] L) := by
+  letI := galAction A K L B
+  refine ⟨fun b hb => ?_⟩
+  have hfix : algebraMap B L b ∈ Set.range (algebraMap K L) :=
+    (IsGalois.mem_range_algebraMap_iff_fixed _).2 fun σ => by
+      rw [← algebraMap_galAction A K L B σ b, hb σ]
+  obtain ⟨x, hx⟩ := hfix
+  have hint : IsIntegral A x := by
+    rw [← isIntegral_algebraMap_iff (algebraMap K L).injective, hx]
+    exact (IsIntegralClosure.isIntegral_iff (R := A) (A := B)).2 ⟨b, rfl⟩
+  obtain ⟨a, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.1 hint
+  refine ⟨a, IsIntegralClosure.algebraMap_injective B A L ?_⟩
+  rw [← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply A K L, hx]
+
 /-- The Frobenius places of an automorphism are finite in number. -/
 theorem finite_frob (Ps : Finset (Ideal A))
     (hPs : ∀ P, P ∈ Ps ↔ P.IsMaximal ∧ Nat.card (A ⧸ P) = Fintype.card k) (σ : L ≃ₐ[K] L) :
     {Q : Ideal B | Q.IsMaximal ∧ IsFrobOn (Fintype.card k) σ Q}.Finite := by
   letI := galAction A K L B
   haveI := smulCommClass_galAction A K L B
-  haveI := Algebra.isInvariant_of_isGalois A K L B
+  haveI := isInvariant_galAction A K L B
   haveI := Algebra.IsInvariant.isIntegral A B (L ≃ₐ[K] L)
   refine (Ps.finite_toSet.biUnion fun P _ => finite_primesOver (L ≃ₐ[K] L) (B := B) P).subset ?_
   rintro Q ⟨hQ, hF⟩
@@ -67,7 +85,7 @@ theorem sum_frobCount [Fintype (L ≃ₐ[K] L)] (Ps : Finset (Ideal A))
     ∑ σ : L ≃ₐ[K] L, frobCount k B (σ : L → L) = Module.finrank K L * Ps.card := by
   letI := galAction A K L B
   haveI := smulCommClass_galAction A K L B
-  haveI := Algebra.isInvariant_of_isGalois A K L B
+  haveI := isInvariant_galAction A K L B
   haveI := Algebra.IsInvariant.isIntegral A B (L ≃ₐ[K] L)
   have hWfin : {Q : Ideal B | Q.IsMaximal ∧ Q.under A ∈ Ps}.Finite := by
     refine (Ps.finite_toSet.biUnion fun P _ => finite_primesOver (L ≃ₐ[K] L) (B := B) P).subset ?_

@@ -35,7 +35,7 @@ theorem exists_places_frob (hA : ¬ (⊥ : Ideal A).IsMaximal) (Ps : Finset (Ide
       ∑ v ∈ S, primeDeg k v = frobCount k B σ := by
   letI := galAction A K L B
   haveI := smulCommClass_galAction A K L B
-  haveI := Algebra.isInvariant_of_isGalois A K L B
+  haveI := isInvariant_galAction A K L B
   haveI := Algebra.IsInvariant.isIntegral A B (L ≃ₐ[K] L)
   have hT := finite_frob k Ps hPs σ (B := B)
   have hinj : Function.Injective (HeightOneSpectrum.asIdeal (R := B)) :=

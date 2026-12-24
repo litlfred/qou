@@ -3466,9 +3466,6 @@
   "QOU/MathlibExt/WeilLowerBound/FrobeniusPower.lean": {
    "stage": 4
   },
-  "QOU/MathlibExt/WeilLowerBound/GaloisAction.lean": {
-   "stage": 4
-  },
   "QOU/MathlibExt/WeilLowerBound/Main.lean": {
    "stage": 4
   },

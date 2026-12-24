@@ -2,13 +2,12 @@ import QOU.MathlibExt.WeilLowerBound.TwistedSum
 import QOU.MathlibExt.WeilLowerBound.FrobeniusPower
 
 /-!
-# The Galois group acting on an integral closure, and Frobenius elements
+# Automorphisms acting on an integral closure, and Frobenius elements
 
-In the `AKLB` setting (`B` the integral closure of the integrally closed domain `A` in a finite
-Galois extension `L` of `K = Frac A`), the Galois group acts on `B` commuting with `A`. Whether
-`σ` is a Frobenius at a prime `Q` of `B` depends only on `σ` as a map of `L` (`isFrobAt_iff_on`),
-so the same notion serves for `Gal(L/K)` and for the Galois group of `L` over any intermediate
-field.
+`A → K → L` are commutative rings and `B` is the integral closure of `A` in `L`. The automorphisms
+of `L` over `K` act on `B` (`galAction`), commuting with `A`. Whether `σ` is a Frobenius at a prime
+`Q` of `B` depends only on `σ` as a map of `L` (`isFrobAt_iff_on`), so the same notion serves for
+`L` over `K` and over any ring between them.
 -/
 
 set_option autoImplicit false
@@ -22,27 +21,47 @@ def IsFrobOn (q : ℕ) {B L : Type*} [CommRing B] [CommRing L] [Algebra B L]
     (f : L → L) (Q : Ideal B) : Prop :=
   ∀ z : B, ∃ y : B, algebraMap B L y = f (algebraMap B L z) ∧ y - z ^ q ∈ Q
 
-variable (A K L B : Type*) [CommRing A] [CommRing B] [Field K] [Field L]
-  [Algebra A K] [Algebra B L] [IsFractionRing A K]
-  [Algebra A B] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L]
-  [IsIntegralClosure B A L] [Algebra.IsAlgebraic K L]
+variable (A K L B : Type*) [CommRing A] [CommRing B] [CommRing K] [CommRing L]
+  [Algebra A K] [Algebra B L] [Algebra A B] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
+  [IsScalarTower A B L] [IsIntegralClosure B A L]
 
-/-- The Galois action on `B`. -/
+omit [Algebra A B] [IsScalarTower A B L] in
+include A in
+/-- An automorphism of `L` over `K` carries the integral closure `B` of `A` into itself. -/
+theorem exists_algebraMap_eq (σ : L ≃ₐ[K] L) (b : B) :
+    ∃ y : B, algebraMap B L y = σ (algebraMap B L b) :=
+  (IsIntegralClosure.isIntegral_iff (A := B)).1
+    (((IsIntegralClosure.isIntegral_iff (R := A) (A := B)).2 ⟨b, rfl⟩).map
+      (σ.toAlgHom.restrictScalars A))
+
+/-- The action on `B` of the automorphisms of `L` over `K`. -/
 noncomputable abbrev galAction : MulSemiringAction (L ≃ₐ[K] L) B :=
-  IsIntegralClosure.MulSemiringAction A K L B
+  have hinj := IsIntegralClosure.algebraMap_injective B A L
+  have hs := fun (σ : L ≃ₐ[K] L) (b : B) => (exists_algebraMap_eq A K L B σ b).choose_spec
+  { smul := fun σ b => (exists_algebraMap_eq A K L B σ b).choose
+    one_smul := fun b => hinj ((hs 1 b).trans rfl)
+    mul_smul := fun σ τ b => hinj ((hs (σ * τ) b).trans
+      ((congrArg σ (hs τ b)).symm.trans (hs σ _).symm))
+    smul_zero := fun σ => hinj ((hs σ 0).trans (by rw [map_zero, map_zero]))
+    smul_add := fun σ a b => hinj ((hs σ (a + b)).trans (by
+      rw [map_add, map_add, map_add]; exact congrArg₂ (· + ·) (hs σ a).symm (hs σ b).symm))
+    smul_one := fun σ => hinj ((hs σ 1).trans (by rw [map_one, map_one]))
+    smul_mul := fun σ a b => hinj ((hs σ (a * b)).trans (by
+      rw [map_mul, map_mul, map_mul]; exact congrArg₂ (· * ·) (hs σ a).symm (hs σ b).symm)) }
 
 theorem algebraMap_galAction (σ : L ≃ₐ[K] L) (b : B) :
     letI := galAction A K L B
     algebraMap B L (σ • b) = σ (algebraMap B L b) :=
-  algebraMap_galRestrict_apply A σ b
+  (exists_algebraMap_eq A K L B σ b).choose_spec
 
 theorem smulCommClass_galAction :
     letI := galAction A K L B
     SMulCommClass (L ≃ₐ[K] L) A B := by
   letI := galAction A K L B
-  refine ⟨fun σ a b => ?_⟩
-  change (galRestrict A K L B σ) (a • b) = a • (galRestrict A K L B σ) b
-  exact map_smul _ a b
+  refine ⟨fun σ a b => IsIntegralClosure.algebraMap_injective B A L ?_⟩
+  rw [algebraMap_galAction, Algebra.smul_def, Algebra.smul_def, map_mul, map_mul, map_mul,
+    algebraMap_galAction, ← IsScalarTower.algebraMap_apply A B L,
+    IsScalarTower.algebraMap_apply A K L, AlgEquiv.commutes]
 
 variable {A K L B}
 

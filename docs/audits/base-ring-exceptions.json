@@ -1948,22 +1948,17 @@
   "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
    "field-class": 3,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K, L: K is the fraction ring of a domain, so it is a field, and L = K x K x K shows that L must be one: its automorphism group over K has order 6, not [L : K] = 3, so the sum over the group is 6 |Ps| and not [L : K] |Ps|."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K and L: they are the fraction rings of the domains A and B, so the statement already forces them to be fields."
   },
   "QOU/MathlibExt/WeilLowerBound/FrobeniusPower.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: for k = Z/4 acting on A = B = F_2 the identity is a Frobenius for q = 4 (z = z^4), but the residue ring has 2 elements, not 4."
   },
-  "QOU/MathlibExt/WeilLowerBound/GaloisAction.lean": {
-   "field-class": 2,
-   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. K, L: K is the fraction ring of a domain, so it is a field, and L = K x K x K shows that L must be one: its automorphism group over K has order 6, not [L : K] = 3, so the sum over the group is 6 |Ps| and not [L : K] |Ps|."
-  },
   "QOU/MathlibExt/WeilLowerBound/Main.lean": {
    "field-class": 3,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K, L: K is the fraction ring of a domain, so it is a field, and L = K x K x K shows that L must be one: its automorphism group over K has order 6, not [L : K] = 3, so the sum over the group is 6 |Ps| and not [L : K] |Ps|. F: for F = k(x) x k(x) the field of constants is replaced by k x k, L(0) is not spanned by 1, and the count of rational places is 2(q + 1)."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). F: for F = k(x) x k(x) the field of constants is replaced by k x k, L(0) is not spanned by 1, and the count of rational places is 2(q + 1)."
   },
   "QOU/MathlibExt/WeilLowerBound/ProjectiveLine.lean": {
    "field-class": 1,
@@ -1973,7 +1968,7 @@
   "QOU/MathlibExt/WeilLowerBound/RationalPlaces.lean": {
    "field-class": 4,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K, L: K is the fraction ring of a domain, so it is a field, and L = K x K x K shows that L must be one: its automorphism group over K has order 6, not [L : K] = 3, so the sum over the group is 6 |Ps| and not [L : K] |Ps|."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K and L: they are the fraction rings of the domains A and B, so the statement already forces them to be fields."
   },
   "QOU/MathlibExt/WeilLowerBound/Transport.lean": {
    "field-class": 1,
@@ -1983,7 +1978,7 @@
   "QOU/MathlibExt/WeilLowerBound/TwistedCount.lean": {
    "field-class": 2,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). F: for F = k(x) x k(x) the field of constants is replaced by k x k, L(0) is not spanned by 1, and the count of rational places is 2(q + 1)."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The fields are forced by the other hypotheses: F is the fraction ring of the Dedekind domains R1 and R2, and k is a finite commutative ring with a place P0 of degree 1, so it is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). Without P0 the theorem has no content: over k = Z/4 every degree is 0."
   },
   "MathlibExt/BringTritangentOrbits.lean": {
    "field-class": 1,
