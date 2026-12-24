@@ -1794,6 +1794,9 @@ import MathlibExt.AmenableCollapse.MultiMean
 import MathlibExt.AmenableCollapse.ProbPowers
 import MathlibExt.AmenableCollapse.RelativeNorm
 import MathlibExt.AmenableCollapse.SingularNorm
+import MathlibExt.Hyperbolic.Bracket
+import MathlibExt.Hyperbolic.IdealShape
+import MathlibExt.Hyperbolic.MoebiusOnePoint
 import MathlibExt.HyperbolicDihedral
 import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 import MathlibExt.BlockEmbedding
