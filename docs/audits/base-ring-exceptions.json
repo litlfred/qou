@@ -331,6 +331,16 @@
    "pr": "qou-spg1 (Springer 2.1)",
    "reason": "The base k is a field: the hypotheses count points over the finite fields of the characteristic of k and compare unipotents by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring with n! a unit (springer_of_topCounts_ring); the clauses about irreducible representations are for a coefficient field of characteristic 0."
   },
+  "HeckeTemperleyLieb/GarsiaProcesiFlags.lean": {
+   "field-class": 1,
+   "pr": "qou-tits (Springer 2.1, algebraic model)",
+   "reason": "Counts flags over F_q, as in StrictFlagCount.lean. The coefficient ring of the Garsia-Procesi ring is any non-zero commutative ring."
+  },
+  "HeckeTemperleyLieb/SpringerGarsiaProcesi.lean": {
+   "field-class": 6,
+   "pr": "qou-tits (Springer 2.1, algebraic model)",
+   "reason": "The base k is a field: unipotents are compared by ranks, which classify them only over a field (see NilpotentJordanType). The coefficient ring is any non-zero commutative ring (gpTop_dual), with n! a unit for the Specht module itself (gpTop_specht, springer_gp_ring); the instance of SpringerData needs that structure's algebraically closed fields."
+  },
   "HeckeTemperleyLieb/SpringerDataExists.lean": {
    "field-class": 3,
    "pr": "qou-spg1 (Springer 2.1)",
