@@ -198,7 +198,10 @@ def main() -> int:
         "that result is forced by the interface being a single generator used "
         "once, so it is structural rather than a property of the particular "
         "word measured.")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact topological connected-sum decomposition of canonical atom braid words; no q0 dependence",
+    })
     print("\nwitness written")
     return 0
 

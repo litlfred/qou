@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1639",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
+  "decides": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
+  "statement": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012). The merge thread merges.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open both PRs",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1530",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1530",
+      "quote": "Open math PRs for the CKM and PMNS audit results and prior art? … Open both PRs"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSd19acM3E7KtNajqMwENTV"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "branch `claude/sm-cond-pmns-2026-12-18`; S2 CKM branch"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1530"
+    }
+  ],
+  "summary": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1530",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

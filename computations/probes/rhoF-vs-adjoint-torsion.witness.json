@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T06:22:48.800581+00:00",
-  "commitSha": "c9cee1158806ca016924837e635a8d65d83c65fb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:42:10.138455+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "tau_adj_4_1_amplitude_crosscheck",
@@ -15,33 +15,32 @@
     {
       "name": "vol_5_2_geometric_shape",
       "computed": "2.82812208833078316276389880927663494277098131730064947704352",
-      "expected": "2.8281220883307831627638988092766349427709813173006",
+      "expected": "2.82812208833078316276389880927663494277098131730060000000000",
       "passed": true,
       "tolerance": "1e-12",
       "source": "Vol(5₂) = 3·|D(z)|, z root of z³-z²+1 (disc -23); SnapPy value 2.828122088330783"
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 966,
   "computation": "rhoF-vs-adjoint-torsion",
   "scriptFile": "rhoF_vs_adjoint_torsion.py",
-  "scriptHash": "d64b82de9cb9",
-  "scriptCommitSha": "615b5553363a7e159ec40fa99bb156e48be9b1c6",
+  "scriptHash": "37c4bddc6426",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "832ce4e14a00d523"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -99,5 +98,7 @@
       "scope": "a",
       "note": "TENSION (scope-(a)). τ_adj(4₁) = 1/√-3 (|τ_adj| = 1/√3 ≈ 0.5774; reciprocal convention √3 ≈ 1.7321) is a NON-INTEGER algebraic number in ℚ(√-3); √|τ_adj(4₁)| = 3^{-1/4} matches Ohtsuki's Kashaev N^{3/2} amplitude to 45 dps (independent confirmation of the value). τ_adj(5₂) is a genuinely COMPLEX algebraic number in the degree-3 disc -23 trace field. The corpus ρ_F = ν_SDP is a POSITIVE INTEGER (∈ {1,2}). The two objects differ in TYPE (integer vs algebraic non-integer) and in ROLE (ρ_F is a linear multiplier on Vol in B = ρ_F·m_e·Vol; τ_adj is the amplitude of the N^{3/2} subleading Kashaev term, NOT a Vol-multiplier). This is a scope-(a) negative: the comparison AS SET UP does not match — it does NOT refute the internal QOU integer identity ρ_F = ν_SDP (a Wedderburn-multiplicity claim), but it puts in TENSION the corpus's IDENTIFICATION of ρ_F with the 'Kashaev density prefactor', since the literature's topological density selecting the geometric flat connection (the Kashaev 2nd coefficient, PROVED = τ_adj for 2-bridge knots) is that non-integer τ_adj. Caveat: 4₁ and 5₂ are NOT confirmed QOU atoms (confirmed set 6₂/8₁₁/L6a4; 4₁ is the muon anchor), so the corpus asserts no ν_SDP for them — the compare is against the predicted allowed class ρ_F ∈ {1,2}. NO scope-(b) structural exclusion is claimed: no proved invariant forbids a normalisation/order map between an integer multiplicity and √-torsion."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "comparison of Vol(5_2) and adjoint Reidemeister torsion invariants; no q0 evaluation"
 }

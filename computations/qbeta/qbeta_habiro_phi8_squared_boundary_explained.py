@@ -116,12 +116,11 @@ def load_atomic(u: sp.Symbol) -> dict[str, dict[int, sp.Poly]]:
 
 
 def load_helium(u: sp.Symbol) -> dict[str, dict[int, sp.Poly]]:
+    """The committed ³He and ⁴He coefficient witnesses."""
     out: dict[str, dict[int, sp.Poly]] = {}
-    for label, tmpname in (("He3", "he3.json"), ("He4", "he4.json")):
-        path = Path("/tmp") / tmpname
-        if not path.exists():
-            raise FileNotFoundError(f"Cannot find helium witness for {label}: {path}")
-        log(f"Loading helium witness: {path}")
+    for label, fname in (("He3", "habiro-coefficients-helium-3.witness.json"),
+                         ("He4", "habiro-coefficients-helium-4.witness.json")):
+        path = _pb.witness_path(fname, HERE)
         d = record_upstream(path, _UPSTREAM_RECORDS)
         out[label] = parse_coeffs(d["habiro_coefficients"], u)
     return out
@@ -529,7 +528,6 @@ def main() -> int:
         engine="python+sympy",
         start_time=t0,
     )
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Pair-dependent M_first_Φ_8² categorical-mechanism probe: the "
         "first-Φ_8 boundary at M=7 is UNIVERSAL (Track 1, Wenzl annihilator "
@@ -636,6 +634,7 @@ def main() -> int:
         source="Track 3 categorical hypothesis: SECOND Wenzl annihilator at [8]_q = 0.",
     )
 
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
     log("\n  ✓ Witness saved: qbeta-habiro-phi8-squared-boundary-explained.witness.json")
     return 0

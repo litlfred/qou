@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-09T19:32:32.132824+00:00",
-  "commitSha": "4b706cee6e392099574cc34b7a52d7cc480cd0b7",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:36:56.642531+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "deuteron_trefoil_betti_one_is_2",
@@ -42,23 +42,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 2902,
   "computation": "nastokes-transverse-curvature-seifert",
   "scriptFile": "nastokes_transverse_curvature_seifert_probe.py",
-  "scriptHash": "f2f892727cb3",
-  "scriptCommitSha": "838ef79f6bc846d394cdcfb4746b86dd3cf4c367",
+  "scriptHash": "9d5527e77774",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/nastokes_transverse_curvature_seifert_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/nastokes_transverse_curvature_seifert_probe.py"
   },
   "description": "Forward Seifert-Betti magnitude of the transverse NA-Stokes surface curvature (qou-prjo geometric route), vs AME as fixed ratios. b₁ = c−s+1; deuteron trefoil anchor b₁=2; links = A−1; b₁(A)=2(A−1). Diagonal (∝b₁) undershoots 4He, off-diagonal (∝C(b₁,2)) overshoots; AME bracketed between. Additive envelope exactly linear (pairwise cap). T vs 3He splitting invisible (isospin-blind). NO CLOSURE (scope-(a)); magnitude needs the missing transport/surface-2-form data. No fit, no AME inversion, 0 free parameters.",
   "auditOnly": "docs/audits/2026-08-08-nastokes-transverse-surface-curvature-geometric-route.md",
@@ -109,5 +119,7 @@
   "caveats": [
     "AME used ONLY as comparison ratios; never inverted. The link count (A-1) and per-link b₁=2 (trefoil) are pure geometry, not fitted.",
     "The two envelopes (diagonal ∝b₁, off-diagonal ∝C(b₁,2)) bracket the true magnitude; the interpolating weight is the transport U(x,O) across the Seifert surface — the canonical surface-2-form discretization the corpus lacks (bean qou-prjo wall)."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Seifert-Betti curvature scaling vs AME nuclear binding energies; no q0 evaluation"
 }

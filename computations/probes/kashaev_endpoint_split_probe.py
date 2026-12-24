@@ -65,7 +65,7 @@ from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 from mpmath import (mp, mpf, pi, sin, log, factorial, cot, clsin,  # noqa: E402
-                    quad, diff, fabs, nstr)
+                    diff, fabs, nstr)
 
 
 def lobachevsky(t):
@@ -75,6 +75,11 @@ def lobachevsky(t):
 def logsinc(x):
     """log(sin x) - log x, the regular part of log(2 sin x)."""
     return log(sin(x)) - log(x)
+
+
+def int_logsinc(x):
+    """Exact antiderivative int_0^x log(sin t / t) dt = -Lambda(x) - x(log(2x) - 1) (qou-sdx9)."""
+    return -lobachevsky(x) - x * (log(2 * x) - 1)
 
 
 def L(N, k):
@@ -113,7 +118,7 @@ def check_clean_em():
         k = N // 2
         th = k * h
         S = sum(logsinc(mpf(j) * h) for j in range(1, k + 1))
-        em = quad(logsinc, [0, th]) / h + logsinc(th) / 2 + (h / 12) * diff(logsinc, th)
+        em = int_logsinc(th) / h + logsinc(th) / 2 + (h / 12) * diff(logsinc, th)
         d = fabs(S - em)
         vals[N] = d * N ** 3
         rows.append({"N": N, "residual": nstr(d, 10),
@@ -284,7 +289,10 @@ def main() -> int:
         "logsinc_is_even_and_vanishes_at_zero",
         computed="1" if ls_ok else "0", expected="1", tolerance="0.5",
         source="|logSinc(x)| < x^2 and logSinc(-x) = logSinc(x) at four x")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Kashaev figure-eight endpoint-singularity asymptotics at roots of unity q=exp(2*pi*i/N); no q0 dependence",
+    })
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

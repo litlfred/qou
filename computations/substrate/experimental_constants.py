@@ -111,10 +111,10 @@ M_E_MEV_ERR = _M_E_MEV_ERR   # CODATA 2022: 0.51099895069(16) MeV
 M_P_MEV     = _M_P_MEV       # CODATA 2022: 938.27208943(29) MeV
 M_P_MEV_ERR = _M_P_MEV_ERR
 
-# NOTE: the registry's default M_N_MEV is the AME-2020-derived neutron mass
-# rebuilt on the CODATA-2022 proton (939.56542179(60) MeV), alongside the
-# direct CODATA-2022 measurement M_N_MEV_CODATA_DIRECT = 939.56542194(48) MeV
-# (see codata_2022_source; both agree within 0.16 ppb = 0.31 sigma).
+# NOTE: the registry's default M_N_MEV is the CODATA-2022 neutron mass
+# 939.56542194(48) MeV, the same value as M_N_MEV_CODATA_DIRECT (owner ruling
+# 2026-12-22). Until then it was the AME-2020-derived 939.56542179(60) MeV,
+# still available as codata_2022_source.M_N_MEV_AME_DERIVED.
 M_N_MEV                   = _M_N_MEV
 M_N_MEV_ERR               = _M_N_MEV_ERR
 M_N_MEV_CODATA_DIRECT     = _M_N_MEV_CODATA_DIRECT
@@ -129,12 +129,13 @@ M_N_MEV_CODATA_DIRECT_ERR = _M_N_MEV_CODATA_DIRECT_ERR
 #   CODATA 2022 (Rev. Mod. Phys. 97, 025002, p. 47)
 #   => Q_β(CODATA direct) = 1.29333251 − 0.51099895069 = 0.78233355931(38) MeV.
 #
-# Registry 3-input decomposition (using M_N_MEV = M_N_MEV_AME_DERIVED):
+# Registry 3-input decomposition (using M_N_MEV = M_N_MEV_CODATA_DIRECT):
 #   Q_NEUTRON = m_n − m_p − m_e
-#             = 939.56542179 − 938.27208943 − 0.51099895069
-#             = 0.78233340931 MeV
+#             = 939.56542194 − 938.27208943 − 0.51099895069
+#             = 0.78233355931 MeV
 #   δQ = sqrt(δm_n² + δm_p² + δm_e²)
-#      = sqrt(6.0e-7² + 2.9e-7² + 1.6e-10²) ≈ 6.664e-7 MeV
+#      = sqrt(4.8e-7² + 2.9e-7² + 1.6e-10²) ≈ 5.608e-7 MeV
+#   (uncorrelated sum; the directly adjusted difference above has 3.8e-7 MeV)
 # Sourced from `codata_2022_source`, where `codata_table_vintage_audit.py`
 # and `experimental_constants_codata2022_crosscheck_probe.py` verify every
 # entry against the primary NIST CODATA-2022 table (bean qou-f0qa).
@@ -234,7 +235,7 @@ with _mpm.workdps(_CONST_DPS):
     # Inside the pin: at ambient dps-15 both differences below were binary64 values in an mpf
     # (measured 2026-10-05: m_n_derived_3input == mpf(float(...)) was True and it differed from
     # M_N_MEV, the value the comment below says it equals by construction).
-    Q_NEUTRON_MEV     = M_N_MEV - M_P_MEV - M_E_MEV            # 0.78233340931 MeV (AME-rebuilt M_N_MEV)
+    Q_NEUTRON_MEV     = M_N_MEV - M_P_MEV - M_E_MEV            # 0.78233355931 MeV (CODATA 2022)
     Q_NEUTRON_MEV_ERR = _mpm.sqrt(M_N_MEV_ERR**2 + M_P_MEV_ERR**2 + M_E_MEV_ERR**2)
 
 # m_n via the 3-input scheme (m_n = m_p + Q_β + m_e) — the canonical anchor
@@ -273,12 +274,14 @@ with _mpm.workdps(_CONST_DPS):
     HBAR_MEV_S  = _H_SI_EXACT / (2 * _mpm.pi) / (_E_SI_EXACT * _mpm.mpf("1e6"))
     HBAR_MEV_S_ERR = _mpm.mpf(0)  # exact by definition -- and now actually exact
 
-# noqa: P31 - DELIBERATE determination choice, not a stale edition. The
-# Cs-recoil value is retained on purpose; CODATA-2022 would be a
-# different determination, not merely newer digits.
+# CODATA 2022 adjusted value, read from the KG table (owner card 2026-12-22,
+# "Move to CODATA 2022", bean qou-tfe7). It was the CODATA-2018 Cs-recoil value
+# 137.035999084, kept until then as a deliberate choice of determination.
+from qou_substrate.codata import codata as _codata  # noqa: E402
+_ALPHA_INV_ENTRY = _codata("inverse fine-structure constant")
 with _mpm.workdps(_CONST_DPS):
-    ALPHA_EM_INV     = _mpm.mpf("137.035999084")  # noqa: P31 - CODATA 2018, Cs recoil, +/- 21e-9
-    ALPHA_EM_INV_ERR = _mpm.mpf("0.000000021")
+    ALPHA_EM_INV     = _mpm.mpf(_ALPHA_INV_ENTRY.value_str)        # CODATA 2022: 137.035999177(21)
+    ALPHA_EM_INV_ERR = _mpm.mpf(_ALPHA_INV_ENTRY.uncertainty_str)
 
 MU_OVER_E        = _M_MU_OVER_M_E      # CODATA 2022: 206.7682827(46)
 MU_OVER_E_ERR    = _M_MU_OVER_M_E_ERR

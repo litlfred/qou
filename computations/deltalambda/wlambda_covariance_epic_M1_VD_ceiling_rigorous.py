@@ -39,7 +39,7 @@ import mpmath as mp
 from mpmath import iv
 
 iv.dps = 60
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 
 def Ahat_iv(k):
@@ -55,6 +55,11 @@ def Ohat_iv(k):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     K = 999  # partial sum over odd 3..K
     print(f"# rigorous V_D < 64/(75 pi^2); mp.iv interval arithmetic (iv.dps={iv.dps}); NO float64")
 

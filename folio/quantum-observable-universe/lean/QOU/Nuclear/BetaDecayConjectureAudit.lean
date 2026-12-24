@@ -166,22 +166,32 @@ read as `Ring.inverse α_v`; this section follows them. -/
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 open QOU.StandardModel in
-/-- **The electroweak fixed point is unique** when `h² H > 0` and `H < 3h²·T_EW`: two positive
-fixed points of the Bring–Schwinger equation coincide. So `ElectroweakVevFixedPointClassP`
-names one number, not a choice among roots. (At `q = 1`, `h = 0` and the cubic drops to a
-quadratic, which can have two positive roots; the condition fails there.) Over an ordered
-commutative ring the two fixed points are taken to be units, as `1 / α_v` asks; over an ordered
-field that is automatic from `0 < α_v`. -/
-theorem ew_fixed_point_unique (p q α β : K)
-    (ha : 0 < ewLoopContraction q * ewHabiroNormP p q)
-    (hdisc : ewHabiroNormP p q ^ 2 < 3 * (ewLoopContraction q * ewHabiroNormP p q) * ewFixedPointConstP p q)
+/-- **The electroweak fixed point is unique in the window `[0, 2/T_EW]`.** Write `T = T_EW`,
+`H = ewHabiroNormP p q`, `c = h²`. When `12·c·H + 4·H·T < T³`, two nonnegative fixed points with
+`α·T ≤ 2` coincide, for either loop sign. With the ruled sign `σ = +1` (owner, 2026-12-19) the
+cubic `−c·H·α³ + H·α² + T·α − 1` has leading coefficient `−cH < 0` and a second positive root far
+outside the window (near `α ≈ 1/h`), so uniqueness holds in the window and not globally; the
+global statement `cubic_root_unique` applies only to `σ = −1`. Over an ordered commutative ring
+the fixed points are taken to be units, as `1 / α_v` asks. -/
+theorem ew_fixed_point_unique_in_window (p q α β : K)
+    (hT : 0 < ewFixedPointConstP p q) (hH : 0 ≤ ewHabiroNormP p q) (hc : 0 ≤ ewLoopContraction q)
+    (hHT : 12 * ewLoopContraction q * ewHabiroNormP p q +
+        4 * ewHabiroNormP p q * ewFixedPointConstP p q < ewFixedPointConstP p q ^ 3)
+    (hαT : α * ewFixedPointConstP p q ≤ 2) (hβT : β * ewFixedPointConstP p q ≤ 2)
     (hαu : IsUnit α) (hβu : IsUnit β)
     [hα : ElectroweakVevFixedPointClassP p q α] [hβ : ElectroweakVevFixedPointClassP p q β] :
     α = β := by
   have hpα := (ewFixedPoint_iff_cubicP p q α hαu).mp hα.fixed_point
   have hpβ := (ewFixedPoint_iff_cubicP p q β hβu).mp hβ.fixed_point
   unfold ewFixedPointCubicP at hpα hpβ
-  exact cubic_root_unique _ _ _ α β ha hdisc (by linear_combination hpα) (by linear_combination hpβ)
+  have hg := ewShape_factor_pos hT hH hc hHT hα.alpha_v_pos.le hβ.alpha_v_pos.le hαT hβT
+  have hprod : (α - β) * (ewLoopSign * (ewHabiroNormP p q * (α + β) -
+      ewLoopContraction q * ewHabiroNormP p q * (β ^ 2 + α * β + α ^ 2)) +
+        ewFixedPointConstP p q) = 0 := by
+    linear_combination hpα - hpβ
+  rcases mul_eq_zero.mp hprod with h | h
+  · exact sub_eq_zero.mp h
+  · exact absurd h hg.ne'
 
 end ElectroweakUnique
 

@@ -2,7 +2,7 @@
 """The E_0 tower factor is a ONE-PARAMETER FAMILY in L_q; the implemented value pins L_q = sqrt(hbar_q).
 
 # Ref: content/.../lean/QOU/QBeta/TowerGeometricSum.lean  (towerSum_iterated, sorry-free)
-# Ref: content/.../observations/brane-tower-q-laplacian-decay-proof.md  (Step 3, an EQUALITY)
+# Ref: content/.../fluid-dynamics/brane-tower-q-laplacian-decay-proof.md  (Step 3, an EQUALITY)
 # Ref: computations/qbeta/qbeta_e0.py                    (canonical() = tower_summed())
 # Ref: docs/audits/2026-09-12-zd-gap-anatomy-and-three-undone-migrations.md
 

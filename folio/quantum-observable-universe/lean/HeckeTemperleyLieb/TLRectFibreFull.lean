@@ -1,4 +1,4 @@
-import HeckeTemperleyLieb.TLRectFibreComodule
+import HeckeTemperleyLieb.TLRectFibreInvariants
 
 /-!
 # Fullness of the Temperley–Lieb fibre functor (milestone M8, second part)
@@ -7,10 +7,21 @@ import HeckeTemperleyLieb.TLRectFibreComodule
 `(K²)^{⊗n} → (K²)^{⊗m}` by an `O(SU_p(2))`-comodule map `ρ(d)`, `p = q⁻¹`. This file proves the
 converse, the first fundamental theorem of invariant theory for `U_q(sl₂)` (quantum Schur–Weyl
 duality in its Temperley–Lieb form): **every comodule map is a `K`-linear combination of the
-`ρ(d)`**, over any commutative ring `K` in which `q` and the quantum integers `[1], …, [n + m]` are
-units. No field, no division, no domain hypothesis.
+`ρ(d)`**, over any commutative ring `K` in which `q` is a unit. No quantum integer has to be a unit,
+so roots of unity are included.
 
-## Why it holds, in four steps
+## Why it holds
+
+**Bending** (`rhoM_full`). A comodule map `n + 1 → m` is bent into one `n → m + 1` with a cup, and
+recovered with a cap: the zigzag identity comes from `∑_b X[a,b] E[b,c] = δ_{ac}` (cup tensor against
+cap form, `zigzag`). This reduces the statement to invariant vectors, `n = 0`, which is
+`TLRectFibreInvariants.inv_full_ring`.
+
+## The same with Jones–Wenzl projectors
+
+When the quantum integers `[1], …, [N]` are units, the invariant vectors can be found with the
+Jones–Wenzl projectors (`inv_full`). This older argument is kept because it gives more: its steps
+1 and 2 show that an invariant killed by every cap is zero.
 
 1. **Points of the quantum group give equations.** A comodule map for the generating matrix
    `((α, β), (γ, δ))` of `O(SU_p(2))` stays one after any `K`-algebra map `O(SU_p(2)) → B`
@@ -25,15 +36,12 @@ units. No field, no division, no domain hypothesis.
    `0^a 1^b` (`eq_zero_of_capRel`, bubble sort). The lowering equation kills `y(0^N)`. The raising
    equation at `0^{a+1} 1^{b−1}` equals `p^{b−1} (1 + q² + ⋯ + q^{2a}) · y(0^a 1^b)`
    (`eSum_zo`): a quantum integer, a unit by hypothesis. This is the only place where genericity
-   of `q` enters (the argument, not necessarily the theorem, needs it).
+   of `q` enters.
 3. **Invariants** (`inv_full`). For an invariant `y` on `N = n + 1` strands, the Jones–Wenzl
    projector gives `Y = ρ(p_n) y`, invariant and killed by every cap (`Uᵢ p_n = 0`), hence `0`
    by step 2. So `y = ρ(1 − p_n) y`, and `1 − p_n` is in the span of the `a Uᵢ b`. Every `Uᵢ` is a
    cap followed by a cup through `N − 2` strands (`U_factor`), so `ρ(a Uᵢ b) y` is
    `ρ(a) ρ(cup)` applied to an invariant on `N − 2` strands: induction.
-4. **Bending** (`rhoM_full`). A comodule map `n + 1 → m` is bent into one `n → m + 1` with a cup,
-   and recovered with a cap: the zigzag identity comes from `∑_b X[a,b] E[b,c] = δ_{ac}` (cup
-   tensor against cap form, `zigzag`).
 
 The quantum-integer hypothesis is stated as `IsUnit (qint δ (k + 1))` for the Chebyshev numbers
 of the corpus (the hypothesis of the Jones–Wenzl projectors); at `δ = −(q + q⁻¹)` they are the
@@ -44,16 +52,17 @@ signed quantum integers, `[j+1]_δ q^j = (−1)^j (1 + q² + ⋯ + q^{2j})` (`qi
 * `rhoM_full` — every `O(SU_p(2))`-comodule map `F : (K²)^{⊗n} → (K²)^{⊗m}` is `ρ(f)` for a
   morphism `f : n → m` of `TLCat K δ`; `mem_span_rho` — `F` is in the `K`-span of the `ρ(d)`;
   `isComod_iff_exists` — the two directions together.
-* `inv_full` — the invariant case `n = 0`.
+* `inv_full` — the invariant case `n = 0` from the Jones–Wenzl projectors, for `[k]` units.
 * `eq_zero_of_inv` — the key lemma; `capRel_of_rhoU`, `inv_eqs` — where its hypotheses come from.
 * `qint_mul_pow`, `isUnit_qs`, `isUnit_qint_of_qs` — Chebyshev numbers versus quantum integers.
-* Non-vacuity: over `ℚ` at `q = 2` every `[k]` is a unit (`isUnit_qint_two`), and the theorem
-  applies (closing examples).
+* Closing examples: `q = 2` over `ℚ`, where every `[k]` is a unit (`isUnit_qint_two`), and `q = 1`
+  over `𝔽₂`, where `[2] = 0`.
+
+The diagrams `ρ(d)` are linearly independent over every commutative ring (`rhoM_injective` of M7),
+so `Hom_comod` is free with the Catalan basis.
 
 ## Not proved here
 
-* That the diagrams `ρ(d)` are linearly independent over a general ring (over a domain this is
-  `rhoF_faithful` of M7), so `Hom_comod` is free with the Catalan basis only where both apply.
 * Fullness for the coend `Coend (fundData p)` and for the corpus `coaction` of
   `MathlibExt/TannakaFibreFunctor.lean`: the statement here is for the matrix `oqMatrix p` of
   `O(SU_p(2))` only (the coend is isomorphic to it by `coendEquiv`, not used here).
@@ -77,20 +86,6 @@ open Coproduct
 universe u
 
 variable {K : Type u} [CommRing K]
-
-/-! ## Pulling the comodule property back along a point of the quantum group -/
-
-/-- **A point carries comodule maps to comodule maps.** If `φ : A → B` is a `K`-algebra map, a
-comodule map for `M` is one for `φ(M)` (entrywise): apply `φ` to the intertwining equations, using
-that `φ` is multiplicative on the ordered products `tpow` (no entries are reordered). -/
-theorem isComod_map {A B : Type*} [Ring A] [Algebra K A] [Ring B] [Algebra K B] (φ : A →ₐ[K] B)
-    {M : Fin 2 → Fin 2 → A} {n m : ℕ} {F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K)}
-    (hF : IsComod A M F) : IsComod B (fun a b => φ (M a b)) F := by
-  rw [isComod_iff] at *
-  intro w w'
-  have := congrArg φ (hF w w')
-  simp only [map_sum, map_smul, map_tpow] at this
-  exact this
 
 section Points
 
@@ -284,9 +279,6 @@ end Raising
 section Invariants
 
 variable {p : Kˣ}
-
-/-- The empty word. -/
-abbrev w0 : Fin 0 → Fin 2 := ![]
 
 /-- **An invariant vector satisfies the raising and the lowering equations.** For an
 `O(SU_p(2))`-comodule map `F : (K²)^{⊗0} = K → (K²)^{⊗N}` (an invariant vector `y = F(1)`), the
@@ -759,30 +751,27 @@ variable {q δ : K} (hq : IsUnit q) (hδ : δ = -(q + Ring.inverse q)) {p : Kˣ}
 
 include hq hδ hp in
 /-- **Fullness of the fibre functor (quantum Schur–Weyl duality for `U_q(sl₂)`, first fundamental
-theorem).** Let `q` be a unit of the commutative ring `K`, `δ = −(q + q⁻¹)`, `p = q⁻¹`, and let the
-Chebyshev numbers `[1], …, [n + m]` be units (at `δ = −(q + q⁻¹)` these are, up to sign and a power
-of `q`, the quantum integers `1 + q² + ⋯`, `qint_mul_pow`). Then every `K`-linear map
+theorem).** Let `q` be a unit of the commutative ring `K`, `δ = −(q + q⁻¹)`, `p = q⁻¹`. Then every `K`-linear map
 `F : (K²)^{⊗n} → (K²)^{⊗m}` that is an `O(SU_p(2))`-comodule map is `ρ(f)` for a morphism
 `f : n → m` of `TLCat K δ`.
 
-Proof: induction on `n`. For `n = 0` this is `inv_full`. For `n + 1`, bend the last input to
+Proof: induction on `n`. For `n = 0` this is `inv_full_ring`. For `n + 1`, bend the last input to
 the output, `F' = (F ⊗ 1) ∘ (1 ⊗ ∪) : n → m + 1`, still a comodule map; by induction `F' = ρ(f')`;
 and `F = (1 ⊗ ∩) ∘ (F' ⊗ 1) = ρ((f' ⊔ |) ≫ ∩)` by the zigzag identity. -/
-theorem rhoM_full : ∀ n m : ℕ, (∀ k < n + m, IsUnit (qint δ (k + 1))) →
-    ∀ F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K),
+theorem rhoM_full : ∀ n m : ℕ, ∀ F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K),
       IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F →
         ∃ f : obj δ n ⟶ obj δ m, rhoM q f = F := by
   intro n
   induction n with
   | zero =>
-    intro m hg F hF
-    exact inv_full hq hδ hp m (fun k hk => hg k (by omega)) F hF
+    intro m F hF
+    exact inv_full_ring hq hδ hp m F hF
   | succ n ih =>
-    intro m hg F hF
+    intro m F hF
     have hB : IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p)
         (addR F ∘ₗ rhoL q (TLRect.Cup n)) :=
       isComod_mul (isComod_rho_oqSU2 hq hp _) (isComod_addStrand hF)
-    obtain ⟨f', hf'⟩ := ih (m + 1) (fun k hk => hg k (by omega)) _ hB
+    obtain ⟨f', hf'⟩ := ih (m + 1) _ hB
     refine ⟨addMap δ f' ≫ dg (TLRect.Cap m), ?_⟩
     have h1 : rhoM q (addMap δ f') = addR (addR F ∘ₗ rhoL q (TLRect.Cup n)) := by
       rw [← hf']
@@ -793,21 +782,21 @@ include hq hδ hp in
 /-- **Fullness, span form.** Under the hypotheses of `rhoM_full`, every `O(SU_p(2))`-comodule map
 `(K²)^{⊗n} → (K²)^{⊗m}` is a `K`-linear combination of the linear maps `ρ(d)` of the Temperley–Lieb
 diagrams `d : n → m`. -/
-theorem mem_span_rho (n m : ℕ) (hg : ∀ k < n + m, IsUnit (qint δ (k + 1)))
+theorem mem_span_rho (n m : ℕ)
     (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K))
     (hF : IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F) :
     F ∈ Submodule.span K (Set.range (rhoL q : TLDiagram n m → _)) := by
-  obtain ⟨f, rfl⟩ := rhoM_full hq hδ hp n m hg F hF
+  obtain ⟨f, rfl⟩ := rhoM_full hq hδ hp n m F hF
   exact Submodule.sum_mem _ fun d _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨d, rfl⟩)
 
 include hq hδ hp in
 /-- **Fullness, iff form.** A linear map is an `O(SU_p(2))`-comodule map exactly when it is `ρ` of a
 morphism of `TLCat K δ` (one direction is M8, the other `rhoM_full`). -/
-theorem isComod_iff_exists (n m : ℕ) (hg : ∀ k < n + m, IsUnit (qint δ (k + 1)))
+theorem isComod_iff_exists (n m : ℕ)
     (F : ((Fin n → Fin 2) → K) →ₗ[K] ((Fin m → Fin 2) → K)) :
     IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F ↔
       ∃ f : obj δ n ⟶ obj δ m, rhoM q f = F :=
-  ⟨rhoM_full hq hδ hp n m hg F, fun ⟨f, hf⟩ => hf ▸ isComod_rhoM' hq hδ hp f⟩
+  ⟨rhoM_full hq hδ hp n m F, fun ⟨f, hf⟩ => hf ▸ isComod_rhoM' hq hδ hp f⟩
 
 end Full
 
@@ -827,13 +816,20 @@ example (n m : ℕ) (F : ((Fin n → Fin 2) → ℚ) →ₗ[ℚ] ((Fin m → Fin
     (hF : IsComod (QOU.AlgebraicSubstrate.OqSU2 ℚ (Units.mk0 (Ring.inverse 2) (by norm_num)))
       (oqMatrix _) F) :
     F ∈ Submodule.span ℚ (Set.range (rhoL (2 : ℚ) : TLDiagram n m → _)) :=
-  mem_span_rho (q := (2 : ℚ)) (by norm_num) rfl rfl n m (fun k _ => isUnit_qint_two k) F hF
+  mem_span_rho (q := (2 : ℚ)) (by norm_num) rfl rfl n m F hF
 
 /-- The hypothesis is met: at `q = 2` the cup `0 → 2` is an invariant, and fullness returns a
 morphism of `TLCat` whose `ρ` is it. -/
 example : ∃ f : obj (-((2 : ℚ) + Ring.inverse 2)) 0 ⟶ obj _ 2,
     rhoM (2 : ℚ) f = rhoL (2 : ℚ) (TLRect.Cup 0) :=
   rhoM_full (q := (2 : ℚ)) (by norm_num) rfl (p := Units.mk0 (Ring.inverse 2) (by norm_num)) rfl
-    0 2 (fun k _ => isUnit_qint_two k) _ (isComod_rho_oqSU2 (by norm_num) rfl _)
+    0 2 _ (isComod_rho_oqSU2 (by norm_num) rfl _)
+
+/-- Fullness where a quantum integer vanishes: over `𝔽₂` at `q = 1` the loop value `−2` is `0`, and
+every `O(SL(2))`-comodule map `(𝔽₂²)^{⊗n} → (𝔽₂²)^{⊗m}` is still a combination of diagrams. -/
+example (n m : ℕ) (F : ((Fin n → Fin 2) → ZMod 2) →ₗ[ZMod 2] ((Fin m → Fin 2) → ZMod 2))
+    (hF : IsComod (QOU.AlgebraicSubstrate.OqSU2 (ZMod 2) 1) (oqMatrix _) F) :
+    F ∈ Submodule.span (ZMod 2) (Set.range (rhoL (1 : ZMod 2) : TLDiagram n m → _)) :=
+  mem_span_rho (q := (1 : ZMod 2)) isUnit_one rfl (by simp) n m F hF
 
 end QOU.HeckeTemperleyLieb.TLRectFibre

@@ -1,0 +1,5 @@
+rho = 1.22037171406  C_K = 0.0671073757711
+chamber mu window: (1/4, 17/41) = 0.25 0.414634
+N43(d) Thomas, any common normalisation: mu = 0.5  in window: False
+N50 candidate q^-2 (q-1)/4 over C_K = 1/(2 rho q^2): mu = 0.3325436607  in window: True
+N50 value 11/500 over C_K: mu = 0.3278328164  in window: True

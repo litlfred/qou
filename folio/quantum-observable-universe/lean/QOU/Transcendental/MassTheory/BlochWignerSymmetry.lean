@@ -50,6 +50,9 @@ Archimedean (ℂ → ℝ).
 
 -- Ref: [thurston1978] ideal tetrahedra and their three shape parameters
 -- Ref: [zagier1986] the Bloch–Wigner dilogarithm
+
+Archimedean step: T3 `BlochWigner_lob_inv`. The remaining 3 statement(s) of this file are one per module in the `BlochWignerSymmetry/` chain; import `QOU.Transcendental.MassTheory.BlochWignerSymmetry.BlochWignerLobConjInv` for all of them.
+
 -/
 
 namespace QOU.Archimedean
@@ -167,51 +170,5 @@ theorem BlochWigner_lob_inv {z : ℂ} (hz : z.im ≠ 0) :
     Lob_neg, Lob_neg, Lob_neg]
   ring
 
-/-! ## And the third: conjugation
-
-`z ↦ z̄` is the *other* orientation reversal. Unlike inversion it does not
-permute the three angles at all — it negates each one where it stands — so the
-proof is one line shorter and the sign is the same. Both are needed: the `5₂`
-bridge reaches the corpus's triangulation shape `y₊` from Ohtsuki's `y₀` by
-composing them, `y₊ = conj (1/y₀)`. -/
-
-/-- `arg z̄ = −arg z` off the real axis, discharging the same branch-cut `if`. -/
-theorem arg_conj_of_im_ne_zero {z : ℂ} (hz : z.im ≠ 0) :
-    ((starRingEnd ℂ) z).arg = -z.arg := by
-  rw [Complex.arg_conj, if_neg (arg_ne_pi_of_im_ne_zero hz)]
-
-/-- **`D` is odd under conjugation**: `D(z̄) = −D(z)` for `z` off the real axis.
-
-Conjugation commutes with all three Möbius maps (`1 − z̄ = conj (1 − z)`,
-`1/(1 − z̄) = conj (1/(1 − z))`, `1 − 1/z̄ = conj (1 − 1/z)`), because they have
-*real* coefficients. So each angle is negated in place and `Λ` is odd.
-
-This is the formal content of the remark in `FiveTwoOhtsukiBridge` that the
-conjugation half of the two-cubic reconciliation is `D(z̄) = −D(z)`. -/
-theorem BlochWigner_lob_conj {z : ℂ} (hz : z.im ≠ 0) :
-    BlochWigner_lob ((starRingEnd ℂ) z) = -BlochWigner_lob z := by
-  have h1z : ((1 : ℂ) - z).im ≠ 0 := by simpa using hz
-  have h2 : ((1 : ℂ) / (1 - z)).im ≠ 0 := one_div_im_ne_zero h1z
-  have h3 : ((1 : ℂ) - 1 / z).im ≠ 0 := by simpa using one_div_im_ne_zero hz
-  have c1 : (1 : ℂ) - (starRingEnd ℂ) z = (starRingEnd ℂ) (1 - z) := by simp
-  have c2 : (1 : ℂ) / ((starRingEnd ℂ) (1 - z)) = (starRingEnd ℂ) (1 / (1 - z)) := by simp
-  have c3 : (1 : ℂ) - 1 / ((starRingEnd ℂ) z) = (starRingEnd ℂ) (1 - 1 / z) := by simp
-  unfold BlochWigner_lob tetAngle₁ tetAngle₂ tetAngle₃
-  rw [c1, c2, c3, arg_conj_of_im_ne_zero hz, arg_conj_of_im_ne_zero h2,
-    arg_conj_of_im_ne_zero h3, Lob_neg, Lob_neg, Lob_neg]
-  ring
-
-/-- **`D(conj (1/z)) = D(z)`** — the two orientation reversals compose back to
-the identity on `D`.
-
-This is the step that connects Ohtsuki's shape `y₀` (a root of `y³ − 3y² + 2y −
-1` in the *upper* half plane) to the corpus's triangulation shape `y₊` (a root
-of the reciprocal cubic `y³ − 2y² + 3y − 1`, also upper): the reciprocal drops
-into the lower half plane, and conjugation lifts it back. Measured,
-`y₊ = 0.7849201454990266… + 1.3071412786820454…i = conj (1/y₀)`, and both give
-`D = 0.9427073627769277…`. -/
-theorem BlochWigner_lob_conj_inv {z : ℂ} (hz : z.im ≠ 0) :
-    BlochWigner_lob ((starRingEnd ℂ) (1 / z)) = BlochWigner_lob z := by
-  rw [BlochWigner_lob_conj (one_div_im_ne_zero hz), BlochWigner_lob_inv hz, neg_neg]
 
 end QOU.Archimedean

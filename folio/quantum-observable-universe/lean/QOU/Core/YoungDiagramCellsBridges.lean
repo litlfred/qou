@@ -42,9 +42,9 @@ The blanket claim I had been repeating — *"eight copies, each a `rfl` bridge"*
 was wrong in both directions:
 
 * **Two copies are unreachable.** `QOU.BraidsAndKnots.cellContent`
-  (`mass-theory/y-lambda-recipe-from-partition.lean`) and
+  (`mass-archimedean-realisation/y-lambda-recipe-from-partition.lean`) and
   `QOU.BraidKnot.cellContent`
-  (`mass-theory/jucys-murphy-central-elements-qou.lean`) live in **standalone
+  (`mass-archimedean-realisation/jucys-murphy-central-elements-qou.lean`) live in **standalone
   content-block siblings**, not library modules, so nothing can import them.
   The second is additionally the clash partner from the `cdup` record — it
   shares a fully-qualified name with a library declaration — so it is

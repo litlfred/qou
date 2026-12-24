@@ -15,9 +15,10 @@
   "title": "Connection and curvature on $\\mathcal{O}(\\mathrm{SU}(2))$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-connection",
+    "papers/quantum-observable-universe/blocks/def-categorical-module-connection",
     "papers/quantum-observable-universe/blocks/ex-fiber-adjoint-su2"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-categorical-connection",
+  "interprets": "papers/quantum-observable-universe/blocks/def-categorical-module-connection",
   "cites": [
     "references/woronowicz1987-twisted-su2"
   ],

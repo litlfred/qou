@@ -27,7 +27,7 @@
     "classical",
     "link-type"
   ],
-  "leanRef": "qou:QOU.LinkCarrier.AlexanderTheorem",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.alexanderTheorem_linkTypes",
   "text": "alexander-theorem.md",
   "provenance": "authored"
 }

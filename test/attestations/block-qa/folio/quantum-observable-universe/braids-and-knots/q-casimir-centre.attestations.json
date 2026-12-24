@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/q-casimir-centre",
+    "path": "folio/quantum-observable-universe/braids-and-knots/q-casimir-centre"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1586702ba254",
+          "ts": "b38ddedf48ad",
+          "lean": "9600df83ae40",
+          "lean_statement": "d67eca8bc814"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e35019222c3d3a20c8b4993c35167e13f98a745d",
+        "evidence": "center_qCasimir states parts 1-3 over the same ring with the same condition (NonTorsion). The narrative proof follows UqSl2Center.lean: normalForm (relations, rep), toCasimir and sigma_toCasimir, center_eq (commuting with K, then E), and the central element a K^n for the converse."
+      },
+      {
+        "field_hash": {
+          "md": "1586702ba254",
+          "ts": "b38ddedf48ad",
+          "lean": "9600df83ae40",
+          "lean_statement": "d67eca8bc814"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "46b02052bbe078945d23d2dd4590feae0c1f901b",
+        "evidence": "center_qCasimir states parts 1-3 over the same ring with the same condition (NonTorsion); the proof follows UqSl2Center.lean (normalForm, toCasimir, center_eq, center_eq_iff). Independent reading: passed, 2026-12-23."
+      }
+    ]
+  }
+}

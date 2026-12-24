@@ -213,7 +213,10 @@ def main() -> int:
             source=("Odd hook-power moments characterized exactly (n<=14): non-polynomial; strictly "
                     "log-convex hence not a positive-measure moment sequence; exact transpose identity "
                     "M_1=2·Cov(n_λ,Σc²); empirically positive but positivity OPEN. No fit; no c_k."))
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact odd hook-power moment structure under Plancherel measure on S_n; no q0 dependence",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

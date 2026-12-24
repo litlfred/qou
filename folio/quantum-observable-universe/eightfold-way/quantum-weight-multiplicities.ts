@@ -4,11 +4,10 @@ export default proposition({
   label: "prop:quantum-weight-multiplicities",
   title: "Highest-weight modules of $\\mathcal{U}_q(\\mathfrak{g})$ have the weight multiplicities of $\\mathfrak{g}$",
   lean: {
-    ref: "qou:QOU.EightfoldWay.quantum_weight_multiplicities_and_uq_casimir",
+    ref: "qou:QuantumWeight.quantum_weight_multiplicities",
     validation: "leanok",
   },
-  cites: ["rosso1988", "chari1994guide"],
-  provedIn: { cite: "chari1994guide", locator: "Ch. 10, §10.1 (generic q; after Lusztig and Rosso 1988, Thm 2)" },
+  cites: ["rosso1988", "chari1994guide", "lusztig1993"],
   tags: ["drinfeld-jimbo", "highest-weight", "weight-multiplicity", "classical", "quantum-group"],
   computation: {
     engine: "python+mpmath",
@@ -20,6 +19,16 @@ export default proposition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Proved in Lean for every semisimple type and every $q$ in a field of characteristic $0$ that is not a root of unity (`QuantumWeight.quantum_weight_multiplicities`, `MathlibExt/QuantumCasimir/WeylInvariance.lean`; bean `qou-07pq`). This supersedes the note of 2026-12-22. The Cartan matrix enters through `FinType a d` (diagonal $2$, positive symmetrising integers, positive definite symmetrised form) and $a_{ij} \\leq 0$ for $i \\neq j$. Modules of type $1$ are weight modules with finitely many weights. The module $L(\\lambda)$ of $\\mathfrak{g}$ is the case $q = 1$, over any field of characteristic $0$. Axioms: propext, Classical.choice, Quot.sound.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Marked as cited, not proved in Lean (owner card, 2026-12-22): `quantum_weight_multiplicities_and_uq_casimir` takes the equality of weight multiplicities as its hypothesis `h_int_form`, so clause (iii) of the note below assumes the claim; the source is `provedIn`. Proved without that hypothesis for $\\mathfrak{sl}_{n+1}$ and $q$ transcendental over $\\mathbb{Q}$, in `MathlibExt/QuantumGenericTypeA.lean`: classification (`classification_transcendental`), complete reducibility (`isCompl_transcendental`), weight multiplicities (`finrank_transcendental`) and the tensor product rule (`tensor_rule_transcendental`). Proved for $\\mathfrak{sl}_{n+1}$ and every $q$ in a field of characteristic $0$ that is not a root of unity, algebraic $q$ included: classification (`classification_notRoot`) and weight multiplicities (`finrank_notRoot`) in `BraidKnotOctonion/QuantumWeightNotRootOfUnity.lean`, complete reducibility of tensor products of two simple modules (`tensor_reducible_notRoot`), the tensor product rule (`tensor_rule_notRoot`) in `BraidKnotOctonion/QuantumTensorRuleNotRoot.lean`, complete reducibility of every finite-dimensional weight module (`exists_isCompl_notRoot`) in `BraidKnotOctonion/QuantumReducibleNotRoot.lean`. So the whole statement is proved for $\\mathfrak{sl}_{n+1}$. For the other simply-laced types, complete reducibility follows from that of tensor products of two simple modules and the existence of the simple modules (`exists_isCompl_of_tensor`, `MathlibExt/QuantumWeightDual.lean`). Open in Lean: those two inputs for types $D$, $E$, and the types that are not simply laced (bean `qou-07pq`).",
+    },
     {
       kind: "status",
       date: "2026-12-16",

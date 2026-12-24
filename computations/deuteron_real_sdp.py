@@ -176,7 +176,10 @@ def solve_lp_with_eq(t, G, A_eq, b_eq, n_target, *, t_q=None, g_q=None):
             d_rem //= 5
             b_pow += 1
         if d_rem == 1 and a_pow <= 20 and b_pow <= 20:
-            scale = max(a_pow, b_pow)
+            # At least 40 places: an exact terminating decimal is written in full
+            # (trailing zeros are exact digits), so the string visibly carries more
+            # than the binary64 beside it (bean qou-ftuv, carve-out retired).
+            scale = max(a_pow, b_pow, 40)
             scaled = v.numerator * (2 ** (scale - a_pow)) * (5 ** (scale - b_pow))
             sign = "-" if scaled < 0 else ""
             digits = str(abs(scaled)).rjust(scale + 1, "0")

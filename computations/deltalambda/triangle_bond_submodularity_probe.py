@@ -30,9 +30,10 @@ The GAP-3 question is whether ANY pair involving the new long-range bond is
 **submodular** (Δ²g < 0) — which would open the μ₃ sign door that the adjacent
 pair closed.
 
-BASELINE CHECK. The adjacent pair reproduces #4404's committed numbers
-(c₃ = −1.769 MeV for T, −1.405 for ³He) — the kernel is driven correctly before
-any new claim is read off it.
+BASELINE CHECK. The adjacent pair reproduces the #4404 c₃ in convention D
+(T −0.3080, ³He −0.2913 MeV, as recorded by convention_systematic_audit_probe;
+see _c3_baseline_4404) — the kernel is driven correctly before any new claim
+is read off it. #4404's committed −1.769 / −1.405 were convention C (history).
 
 ORDERING CAVEAT (stated, not hidden). The band word is appended after the
 selected adjacent interfaces, i.e. the long-range bond is treated as the last
@@ -60,36 +61,42 @@ import pyhecke_native  # noqa: E402
 
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from q_parameter import Q_MP as Q0  # noqa: E402
+from q_parameter import HA_MP, Q_50_DIGIT_STR, Q_MP as Q0  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from _c3_baseline_4404 import expect_d as _expect_d, TOL as BASE_TOL  # noqa: E402
+
+EXPECT_D = _expect_d()
 
 # Canonical p-n interface offset (owner ruling 2026-08-15 R3, reaffirmed
 # 2026-08-26). `-h/2` is `strict_averaged`, the COLOUR-BLIND convention.
 from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
-set_compute_dps(30)
-q0 = mp.mpf(str(Q0))
-q0f = float(Q0)
+set_compute_dps()
+q0 = Q0
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
-H = float(q0 - 1 / q0)
+H = HA_MP
 _Y9 = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
-       for k, v in y_lambda_at(9, q0).items()}
+       for k, v in y_lambda_at(9, q0, max_rows=2).items() if v != 0}
 
 
 def perblock(word):
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, q0f)
-    return sum(_Y9[tuple(s)] * abs(mp.mpf(repr(chi)))
-               for s, chi in cp if tuple(s) in _Y9)
+    factors = [(mp.nstr(mp.mpmathify(c), 65), mp.nstr(mp.mpmathify(d), 65), int(g) + 1)
+               for (c, d, g) in word]
+    return mp.fsum(
+        y * abs(mp.mpf(pyhecke_native.chi_q_atomic_mpfr(
+            list(sh), factors, Q_50_DIGIT_STR, 60)))
+        for sh, y in _Y9.items()
+    )
 
 
 def band_word(c_pn, d_pn):
     """BKL band generator a_{7,3} carrying the p–n template to the 0↔2 bond."""
-    carry = [(1.0, 0.0, 5), (1.0, 0.0, 4), (1.0, 0.0, 3)]
+    one, zero = mp.mpf(1), mp.mpf(0)
+    carry = [(one, zero, 5), (one, zero, 4), (one, zero, 3)]
     core = [(c_pn, d_pn, 2)]
-    uncarry = [(1.0, -H, 3), (1.0, -H, 4), (1.0, -H, 5)]
+    uncarry = [(one, -H, 3), (one, -H, 4), (one, -H, 5)]
     return carry + core + uncarry
 
 
@@ -97,9 +104,10 @@ def main() -> int:
     print("=" * 78)
     print(" GAP-3: does the non-adjacent (1–3) band bond open the μ₃ sign door?")
     print("=" * 78)
-    print(f" E₀ = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}   h = {H:.6f}")
+    print(f" E₀ = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}   h = {float(H):.6f}")
 
     results, all_super, baseline_ok = {}, True, True
+    pn_ref = _pn_d(H)
     for name, (Z, N) in {"T": (1, 2), "3He": (2, 1)}.items():
         full = atom_braid_word_3A(Z, N, include_inter=True)
         free = [x for x in full if x[2] % 3 != 2]
@@ -107,12 +115,12 @@ def main() -> int:
         ga, gb = sorted(ifaces)
 
         # derive the p–n template from the isotope's own word
-        d_by_gen = {g: float(ifaces[g][1]) for g in ifaces}
-        pn_d = min((d for d in d_by_gen.values() if d != 0.0),
-                   key=lambda d: abs(abs(d) - abs(_pn_d(H))), default=_pn_d(H))
-        band = band_word(1.0, pn_d)
-        print(f"\n {name}: adjacent templates {[(g, round(d_by_gen[g],6)) for g in sorted(d_by_gen)]}"
-              f"  → p–n d = {pn_d:.6f}  (0↔2 bond is p–n)")
+        d_by_gen = {g: mp.mpmathify(ifaces[g][1]) for g in ifaces}
+        pn_d = min((d for d in d_by_gen.values() if d != 0),
+                   key=lambda d: abs(abs(d) - abs(pn_ref)), default=pn_ref)
+        band = band_word(mp.mpf(1), pn_d)
+        print(f"\n {name}: adjacent templates {[(g, round(float(d_by_gen[g]), 6)) for g in sorted(d_by_gen)]}"
+              f"  → p–n d = {float(pn_d):.6f}  (0↔2 bond is p–n)")
 
         def g_of(subset):
             w = [x for x in full if x[2] % 3 != 2 or x[2] in subset]
@@ -148,15 +156,16 @@ def main() -> int:
         print(f"      triple Ursell Δ³g = {float(tri):+.6f}   "
               f"c₄ = {float(-E0*tri):+.4f} MeV")
 
-        # baseline reproduction of #4404
-        c3_adj = float(-E0 * pairs["a·b (adjacent, #4404)"])
-        expect = -1.769 if name == "T" else -1.405
-        ok = abs(c3_adj - expect) < 0.01
+        # baseline: the #4404 adjacent pair, convention D (see _c3_baseline_4404)
+        c3_adj = -E0 * pairs["a·b (adjacent, #4404)"]
+        expect = EXPECT_D[name]
+        ok = abs(c3_adj - expect) < BASE_TOL
         baseline_ok &= ok
-        print(f"      baseline check vs #4404 ({expect:+.3f} MeV): {c3_adj:+.4f} → {ok}")
-        results[name] = {k: float(v) for k, v in pairs.items()}
-        results[name]["triple_ursell"] = float(tri)
-        results[name]["c3_adjacent_MeV"] = c3_adj
+        print(f"      baseline check vs #4404, convention D ({mp.nstr(expect, 6)} MeV): "
+              f"{float(c3_adj):+.6f} → {ok}")
+        results[name] = {k: fmt(v) for k, v in pairs.items()}
+        results[name]["triple_ursell"] = fmt(tri)
+        results[name]["c3_adjacent_MeV"] = fmt(c3_adj)
 
     print(f"\n ⇒ every measured pair SUPERmodular (Δ²g > 0): {bool(all_super)}")
     print("   The long-range band bond does NOT open the μ₃ sign door — it lands on")
@@ -179,7 +188,7 @@ def main() -> int:
         "long-range bond does NOT open the μ₃ sign door. Scope-(a) negative on a third derived "
         "operator; the door remains open in principle (the FKG epic found f^λ is not universally "
         "log-supermodular, so there is no forced invariant), but three independent tried "
-        "operators now agree. Baseline reproduces #4404's committed c₃ (−1.769 T, −1.405 ³He). "
+        "operators now agree. Baseline reproduces the #4404 adjacent-pair c₃ in convention D (the convention-C −1.769 T / −1.405 ³He is history). "
         "Ordering caveat: the band word is appended after the selected adjacent interfaces. "
         "No Δ_λ, no μ₃ fitted, nothing wired.")
     wb.set_content_block("conj:binding-manybody-eq-jet-filtration")

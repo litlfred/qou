@@ -21,7 +21,7 @@ open QOU.Core.LawvereCut QOU.Core.ArchimedeanStep QOU.Core.Seminormed
 open QOU.Core.Seminormed.SeminormedAdelicStep
 
 variable {R : Type*} [CommRing R]
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {κ : Type*}
 
 /-- The pointwise case: if the seminorm of the compact `k` is `|φ ·|` for a ring
@@ -49,7 +49,7 @@ def toSeminormed (S : AdelicStep R K) : SeminormedAdelicStep R Unit K where
 /-- **Each compact of the family is located**, in the real-place sense, as soon as its
 seminorm is `|φ ·|`: this is the one archimedean statement, and it is
 `AdelicStep.located` applied to the restriction. -/
-theorem pointwise_located (S : SeminormedAdelicStep R κ K) (k : κ) (φ : R →+* K)
+theorem pointwise_located [DenselyOrdered K] (S : SeminormedAdelicStep R κ K) (k : κ) (φ : R →+* K)
     (h : ∀ x, S.nm k x = |φ x|) : (pointwise S k φ h).realCut.Located :=
   (pointwise S k φ h).located
 
