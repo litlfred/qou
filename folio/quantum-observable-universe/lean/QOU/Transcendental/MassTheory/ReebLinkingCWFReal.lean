@@ -17,6 +17,6 @@ namespace QOU.MassTheory.ReebLinkingCWF
 
 theorem ell_eq_exchange_unit_component (z : ℝ) :
     ell z = z * (Real.sqrt (1 + z ^ 2))⁻¹ :=
-  ellOf_eq_exchange_unit_component _ z
+  (ellOf_eq_exchange_unit_component _ z).trans (by rw [ellDirectOf, Ring.inverse_eq_inv'])
 
 end QOU.MassTheory.ReebLinkingCWF

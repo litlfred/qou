@@ -332,8 +332,7 @@ theorem isPath_paperVec (n : ℕ) : IsPath (symplecticForm k n) (paperVec k n) w
 
 /-- **Lam–Pylyavskyy, Theorem 3.1.** The electrical Lie algebra `el_{2n}` is isomorphic to the
 symplectic Lie algebra `sp_{2n}`, over any commutative ring in which `2` is invertible (the paper
-has the real numbers).
-Ref: [lam-pylyavskyy2015] Theorem 3.1. Cited result: arxiv-1103.3475v3#theorem:3.1 -/
+has the real numbers). `ElectricalLie.nonempty_equiv_symplectic_iff` states it as a theorem. -/
 def ElectricalLie.equivSymplectic (h2 : IsUnit (2 : k)) (n : ℕ) :
     ElectricalLie k (2 * n) ≃ₗ⁅k⁆ Symplectic k n :=
   equivSkewAdjoint h2 (symplecticForm_isAlt n) (isPath_paperVec n)

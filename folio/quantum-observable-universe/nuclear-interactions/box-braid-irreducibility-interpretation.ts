@@ -12,7 +12,6 @@ export default remark({
     "weak-force",
     "photon",
   ],
-  cites: ["murasugi1996"],
   uses: [
     "prop:box-braid-irreducibility",
     "def:confined-particle",

@@ -32,7 +32,7 @@ end Perm
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 end Generic
 

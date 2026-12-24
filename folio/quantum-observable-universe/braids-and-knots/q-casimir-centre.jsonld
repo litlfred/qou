@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-casimir-centre",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-casimir-centre",
+  "kind": "proposition",
+  "title": "The centre of $\\mathcal{U}_q(\\mathfrak{su}(2))$ is the polynomial ring in the $q$-Casimir",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-exists",
+    "papers/quantum-observable-universe/blocks/def-q-casimir"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-casimir-centre"
+  ],
+  "tags": [
+    "casimir",
+    "centre",
+    "quantum-group",
+    "central-element"
+  ],
+  "leanRef": "qou:QOU.UqSl2.center_qCasimir",
+  "text": "q-casimir-centre.md",
+  "provenance": "authored"
+}

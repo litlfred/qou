@@ -30,7 +30,7 @@
     "root-of-unity",
     "wedderburn"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.SemisimpleCriterion.isSemisimpleRing_hecke_iff",
+  "leanRef": "qou:QOU.SchurWeyl.UniformSplitting.hecke_semisimple_criterion",
   "text": "hecke-semisimple-criterion.md",
   "provenance": "authored"
 }
