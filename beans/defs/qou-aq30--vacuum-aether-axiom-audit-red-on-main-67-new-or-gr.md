@@ -5,7 +5,7 @@ title: 'vacuum-aether axiom audit red on main: 67 new or grown over-hypothesis f
 status: in-progress
 type: task
 created_at: 2026-12-22T17:20:28Z
-updated_at: 2026-12-23T18:15:00Z
+updated_at: 2026-12-23T01:25:00Z
 parent: qou-trd0
 ---
 
@@ -20,3 +20,7 @@ Claimed by thread 'Drain the open-conjectures backlog lane': FIRST HALF, C-local
 ## 2026-12-23, second half (thread 'Prove cited formal-group results in Lean', https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o)
 
 Restated over a commutative ring, on branch claude/project-thread-6o5ijh: uniqueness of the Markov weights, characters of braids side by side, the trace identity with its weights, the splitting of the tensor powers, conjugation of the shell blocks, the three-strand Casimir, Jimbo's trace, the centre of H_n(q), the Plancherel weights, the spectral sequence and the symmetric point. The other 161 files are in `docs/audits/vacuum-aether-exceptions.json` with a reason each, and `scripts/vacuum-aether-axiom-audit.py` reads that file. After this lands, the first half adds its 138 entries and its restatements, and then `--check` is green.
+
+## 2026-12-23 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+First half landed: PR #18559 merged 2026-12-24 (restatements in ExactJetRemainders, KestenFusionGap, BaryonPressureLadder, DECNavierStokes, FuchsianFormal, GLnResidues, CupChangeOfGenerators; 138 entries in docs/audits/vacuum-aether-exceptions.json; DR-2535). Second half and the script change: PR #18579 (thread 'Prove cited formal-group results in Lean'), which also carries the three late entries of this range. Close this bean when #18579 merges and `python3 scripts/vacuum-aether-axiom-audit.py --check` is clean.
