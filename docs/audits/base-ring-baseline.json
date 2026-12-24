@@ -1461,10 +1461,6 @@
    "field-class": 7,
    "field-tactic": 5
   },
-  "QOU/FluidDynamics/DECNavierStokes.lean": {
-   "field-class": 7,
-   "field-tactic": 3
-  },
   "QOU/FluidDynamics/QArithmetic.lean": {
    "field-class": 12
   },
