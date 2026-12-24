@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under MIT license. Authors: Claude (Anthropic).
 
 # Colour-twisted Markov traces on `(R³)^⊗n`: the rank-2 twist is convention D
@@ -7,7 +7,8 @@ Released under MIT license. Authors: Claude (Anthropic).
 On `V = R³` the Jimbo `U_q(gl₃)` R-matrix `Ř` gives an action of the Hecke tower on `V^⊗n`
 (`σᵢ ↦ Ř` on factors `i, i+1`). A diagonal twist `K = diag(k₀, k₁, k₂)` gives the functional
 `x ↦ tr(K^{⊗n} x)`. This file proves, over a commutative ring `R` with `q` a unit (`q⁻¹` read as `Ring.inverse q`;
-the rank classification and the normalised functionals are over a field; no `ℝ`, no `q₀`):
+in the rank classification the nonzero entries of `K` are not zero divisors; only
+`rank_two_twist_conventionD`, about the Ocneanu weight, is over a field; no `ℝ`, no `q₀`):
 
 * `jimboR_hecke`: `Ř` satisfies the Hecke relation `(Ř − q)(Ř + q⁻¹) = 0`.
 * `twistPartialTrace_eq_diagonal`: the partial trace `P = tr₂((1 ⊗ K) Ř)` is diagonal,
@@ -23,13 +24,13 @@ the rank classification and the normalised functionals are over a field; no `ℝ
   rank 1 gives `z = q`, rank 2 (any of the three supports) gives `z_D = q³/(q²+1)`,
   rank 3 gives `z₃ = q⁵/(q⁴+q²+1) = q³/[3]_q`. Existence witnesses: `twistOne`, `twistD`,
   `twistPivotal`.
-* `rank_two_twist_conventionD`: the rank-2 parameter satisfies the convention-D pin
-  `z·(q + q⁻¹) = q²`, and composing with `ocneanuWeight_conventionD_eq_zero_of_three_rows`, the
+* `rank_two_twist_pin`, `rank_two_twist_conventionD`: the rank-2 parameter satisfies the
+  convention-D pin `z·(q + q⁻¹) = q²`, and composing with `ocneanuWeight_conventionD_eq_zero_of_three_rows`, the
   Ocneanu weight at that `z` vanishes on every shape with three or more rows.
 * Colour invariance (`invariant_twist_eq`, `invariant_twist_not_rank_two`,
   `pivotal_twist_invariant`): a diagonal `M` whose functional `tr(M·)` is invariant under the
-  adjoint action of `E₁, E₂` is `m₂·diag(q⁻⁴, q⁻², 1)`; so a nonzero invariant diagonal twist is
-  invertible, is never rank 2, and (`invariant_markov_z_ne_zD`) never gives `z_D`.
+  adjoint action of `E₁, E₂` is `m₂·diag(q⁻⁴, q⁻², 1)`; so an invariant diagonal twist with one
+  zero entry is zero, is never rank 2, and (`invariant_markov_z_ne_zD`) never gives `z_D`.
 * **The `H₃` representation on `(R³)^⊗3`** (`sig1 = Ř ⊗ 1`, `sig2 = 1 ⊗ Ř`): the braid relation
   `sig_braid` (`σ₁σ₂σ₁ = σ₂σ₁σ₂`, the Yang–Baxter equation for the Jimbo R-matrix, proved on
   vectors through the row formulas `sig1_mulVec`, `sig2_mulVec`) and the Hecke relations
@@ -47,7 +48,7 @@ the rank classification and the normalised functionals are over a field; no `ℝ
   `y_(3), y_(2,1), y_(1³)` expanding `τ₃` in the `H₃(q)` characters on `1, σ₁, σ₁σ₂` satisfy
   `y_(1³) = 0`, `[2]_q²·y_(2,1) = 1`, `y_(3) = 1 − 2·y_(2,1)` — convention D's Jones /
   Temperley–Lieb vector. The step `y_(1³) = 0` is the corpus lemma
-  `QOU.BraidsAndKnots.threeRow_eq_zero_of_jones_ocneanu` (`D ⟹ TL`).
+  `QOU.BraidsAndKnots.threeRow_eq_zero_of_regular` (`D ⟹ TL`).
   `conventionD_weights_solve_H3` shows the system is consistent, so the statement is not vacuous.
 
 **Scope.** The weight identity is proved at `n = 2` and `n = 3` only, in this form: the weights are
@@ -76,7 +77,6 @@ Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
@@ -568,309 +568,329 @@ theorem trace_twist3_sig12 (q : R) (k : Fin 3 → R) (s : R)
 
 end RingPart
 
-/-! ### Over a field: the rank classification, the normalised functionals and the weights
+/-! ### The rank classification, the normalised functionals and the weights
 
-The results below divide by `tr K` and cancel the nonzero entries of `K`, so they are
-stated over a field. -/
+The entries of the twist are cancelled, so a support is described by entries that are not zero
+divisors. The value of `z = s / tr K` is stated without a quotient (`s (q² + 1) = q³ tr K`), and
+with `Ring.inverse` when `tr K` and `q² + 1` are units. -/
 
-section FieldClassification
+section Classification
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
+
+/-- `s d = n t` with `t` and `d` units is `s / t = n / d`. -/
+theorem div_eq_of_cross {s t n d : R} (ht : IsUnit t) (hd : IsUnit d) (h : s * d = n * t) :
+    s * ri t = n * ri d := by
+  linear_combination ri t * ri d * h + n * ri d * Ring.mul_inverse_cancel t ht
+    - s * ri t * Ring.mul_inverse_cancel d hd
 
 /-! ### Classification: the rank of `K` fixes `z = s / tr K` -/
 
-/-- Common core of the rank-2 cases: `s = q·b`, `q²·a = b`, `b ≠ 0`, `tr K = a + b`. -/
-theorem zD_of_core {q a b s t : R} (h2 : q ^ 2 + 1 ≠ 0)
-    (hs : q * b = s) (hB : q ^ 2 * a = b) (hb : b ≠ 0) (ht : t = a + b) :
-    s / t = q ^ 3 / (q ^ 2 + 1) := by
-  have hden : t ≠ 0 := by
-    intro h0
-    apply mul_ne_zero hb h2
-    linear_combination q ^ 2 * h0 - q ^ 2 * ht - hB
-  rw [div_eq_div_iff hden h2]
-  linear_combination -(q ^ 2 + 1) * hs - q * hB - q ^ 3 * ht
-
-/-- Exactly two nonzero entries. -/
+/-- Exactly two nonzero entries, and those two are not zero divisors. -/
 def IsRankTwo (k : Fin 3 → R) : Prop :=
-  (k 0 = 0 ∧ k 1 ≠ 0 ∧ k 2 ≠ 0) ∨ (k 0 ≠ 0 ∧ k 1 = 0 ∧ k 2 ≠ 0) ∨
-    (k 0 ≠ 0 ∧ k 1 ≠ 0 ∧ k 2 = 0)
+  (k 0 = 0 ∧ k 1 ∈ nonZeroDivisors R ∧ k 2 ∈ nonZeroDivisors R) ∨
+    (k 0 ∈ nonZeroDivisors R ∧ k 1 = 0 ∧ k 2 ∈ nonZeroDivisors R) ∨
+    (k 0 ∈ nonZeroDivisors R ∧ k 1 ∈ nonZeroDivisors R ∧ k 2 = 0)
 
-/-- **Rank 2 ⇒ `z = z_D = q³/(q²+1)`**, for each of the three supports. -/
-theorem z_of_rank_two (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : Fin 3 → R) (s : R)
+/-- **Rank 2 ⇒ `z = z_D = q³/(q²+1)`**, for each of the three supports, as `s (q²+1) = q³ tr K`. -/
+theorem z_of_rank_two (q : R) (hq : IsUnit q) (k : Fin 3 → R) (s : R)
     (hM : twistPartialTrace q k * diagonal k = s • diagonal k) (hk : IsRankTwo k) :
-    s / ∑ a, k a = q ^ 3 / (q ^ 2 + 1) := by
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    s * (q ^ 2 + 1) = q ^ 3 * ∑ a, k a := by
+  have hqi := Ring.mul_inverse_cancel q hq
   obtain ⟨e0, e1, e2⟩ := markov_cond_explicit hM
-  simp only [Ring.inverse_eq_inv'] at e0 e1 e2
   rw [Fin.sum_univ_three]
+  have key : ∀ a b : R, q * b = s → q * a + (q - ri q) * b = s →
+      s * (q ^ 2 + 1) = q ^ 3 * (a + b) := fun a b hs A => by
+    linear_combination -(q ^ 2 + 1) * hs - q ^ 2 * A + q ^ 2 * hs - q * b * hqi
   rcases hk with ⟨z0, n1, n2⟩ | ⟨n0, z1, n2⟩ | ⟨n0, n1, z2⟩
-  · have hs : q * k 2 = s := mul_right_cancel₀ n2 (by linear_combination e2)
-    have A : q * k 1 + (q - q⁻¹) * k 2 = s := mul_right_cancel₀ n1 (by linear_combination e1)
-    exact zD_of_core (a := k 1) (b := k 2) h2 hs
-      (by linear_combination q * A - q * hs + k 2 * hqi) n2
-      (by rw [z0]; ring)
-  · have hs : q * k 2 = s := mul_right_cancel₀ n2 (by linear_combination e2)
-    have A : q * k 0 + (q - q⁻¹) * (k 1 + k 2) = s :=
-      mul_right_cancel₀ n0 (by linear_combination e0)
-    exact zD_of_core (a := k 0) (b := k 2) h2 hs
-      (by linear_combination q * A - q * hs + k 2 * hqi - (q ^ 2 - 1) * z1 + k 1 * hqi) n2
-      (by rw [z1]; ring)
-  · have A1 : q * k 1 + (q - q⁻¹) * k 2 = s := mul_right_cancel₀ n1 (by linear_combination e1)
-    have hs : q * k 1 = s := by linear_combination A1 - (q - q⁻¹) * z2
-    have A : q * k 0 + (q - q⁻¹) * (k 1 + k 2) = s :=
-      mul_right_cancel₀ n0 (by linear_combination e0)
-    exact zD_of_core (a := k 0) (b := k 1) h2 hs
-      (by linear_combination q * A - q * hs + k 1 * hqi - (q ^ 2 - 1) * z2 + k 2 * hqi) n1
-      (by rw [z2]; ring)
+  · rw [z0, zero_add]
+    exact key _ _ ((mul_cancel_right_mem_nonZeroDivisors n2).mp e2)
+      ((mul_cancel_right_mem_nonZeroDivisors n1).mp e1)
+  · rw [z1, zero_add] at e0
+    rw [z1, add_zero]
+    exact key _ _ ((mul_cancel_right_mem_nonZeroDivisors n2).mp e2)
+      ((mul_cancel_right_mem_nonZeroDivisors n0).mp e0)
+  · rw [z2, mul_zero, add_zero] at e1
+    rw [z2, add_zero] at e0 ⊢
+    exact key _ _ ((mul_cancel_right_mem_nonZeroDivisors n1).mp e1)
+      ((mul_cancel_right_mem_nonZeroDivisors n0).mp e0)
+
+/-- `z_of_rank_two` as a quotient, when `tr K` and `q² + 1` are units. -/
+theorem z_of_rank_two_div (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (k : Fin 3 → R)
+    (s : R) (hM : twistPartialTrace q k * diagonal k = s • diagonal k) (hk : IsRankTwo k)
+    (ht : IsUnit (∑ a, k a)) :
+    s * ri (∑ a, k a) = q ^ 3 * ri (q ^ 2 + 1) :=
+  div_eq_of_cross ht h2 (z_of_rank_two q hq k s hM hk)
 
 /-- **Rank 3 ⇒ `z = z₃ = q⁵/(q⁴+q²+1) = q³/[3]_q`**, and the twist is forced to be
 `k₂·(q⁻⁴, q⁻², 1)`. -/
-theorem z_of_rank_three (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (k : Fin 3 → R)
+theorem z_of_rank_three (q : R) (hq : IsUnit q) (k : Fin 3 → R)
     (s : R) (hM : twistPartialTrace q k * diagonal k = s • diagonal k)
-    (n0 : k 0 ≠ 0) (n1 : k 1 ≠ 0) (n2 : k 2 ≠ 0) :
-    q ^ 2 * k 0 = k 1 ∧ q ^ 2 * k 1 = k 2 ∧ s / ∑ a, k a = q ^ 5 / (q ^ 4 + q ^ 2 + 1) := by
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    (n0 : k 0 ∈ nonZeroDivisors R) (n1 : k 1 ∈ nonZeroDivisors R)
+    (n2 : k 2 ∈ nonZeroDivisors R) :
+    q ^ 2 * k 0 = k 1 ∧ q ^ 2 * k 1 = k 2 ∧
+      s * (q ^ 4 + q ^ 2 + 1) = q ^ 5 * ∑ a, k a := by
+  have hqi := Ring.mul_inverse_cancel q hq
   obtain ⟨e0, e1, e2⟩ := markov_cond_explicit hM
-  simp only [Ring.inverse_eq_inv'] at e0 e1 e2
-  have hs : q * k 2 = s := mul_right_cancel₀ n2 (by linear_combination e2)
-  have A1 : q * k 1 + (q - q⁻¹) * k 2 = s := mul_right_cancel₀ n1 (by linear_combination e1)
-  have A0 : q * k 0 + (q - q⁻¹) * (k 1 + k 2) = s :=
-    mul_right_cancel₀ n0 (by linear_combination e0)
+  have hs := (mul_cancel_right_mem_nonZeroDivisors n2).mp e2
+  have A1 := (mul_cancel_right_mem_nonZeroDivisors n1).mp e1
+  have A0 := (mul_cancel_right_mem_nonZeroDivisors n0).mp e0
   have B : q ^ 2 * k 1 = k 2 := by linear_combination q * A1 - q * hs + k 2 * hqi
   have C : q ^ 2 * k 0 = k 1 := by
     linear_combination q * A0 - q * hs - B + (k 1 + k 2) * hqi
   refine ⟨C, B, ?_⟩
   rw [Fin.sum_univ_three]
-  have hden : k 0 + k 1 + k 2 ≠ 0 := by
-    intro h0
-    apply mul_ne_zero n2 h3
-    linear_combination q ^ 4 * h0 - q ^ 2 * C - (q ^ 2 + 1) * B
-  rw [div_eq_div_iff hden h3]
   linear_combination -(q ^ 4 + q ^ 2 + 1) * hs - q ^ 3 * C - (q + q ^ 3) * B
 
-/-- **Rank 1 ⇒ `z = q`**, for each of the three supports. -/
+/-- **Rank 1 ⇒ `z = q`**, for each of the three supports, as `s = q tr K`. -/
 theorem z_of_rank_one (q : R) (k : Fin 3 → R) (s : R)
     (hM : twistPartialTrace q k * diagonal k = s • diagonal k)
-    (hk : (k 0 ≠ 0 ∧ k 1 = 0 ∧ k 2 = 0) ∨ (k 0 = 0 ∧ k 1 ≠ 0 ∧ k 2 = 0) ∨
-      (k 0 = 0 ∧ k 1 = 0 ∧ k 2 ≠ 0)) :
-    s / ∑ a, k a = q := by
+    (hk : (k 0 ∈ nonZeroDivisors R ∧ k 1 = 0 ∧ k 2 = 0) ∨
+      (k 0 = 0 ∧ k 1 ∈ nonZeroDivisors R ∧ k 2 = 0) ∨
+      (k 0 = 0 ∧ k 1 = 0 ∧ k 2 ∈ nonZeroDivisors R)) :
+    s = q * ∑ a, k a := by
   obtain ⟨e0, e1, e2⟩ := markov_cond_explicit hM
-  simp only [Ring.inverse_eq_inv'] at e0 e1 e2
   rw [Fin.sum_univ_three]
   rcases hk with ⟨n0, z1, z2⟩ | ⟨z0, n1, z2⟩ | ⟨z0, z1, n2⟩
-  · have hs : q * k 0 = s := mul_right_cancel₀ n0 (by rw [z1, z2] at e0; linear_combination e0)
-    rw [z1, z2, add_zero, add_zero, ← hs, mul_div_assoc, div_self n0, mul_one]
-  · have hs : q * k 1 = s := mul_right_cancel₀ n1 (by rw [z2] at e1; linear_combination e1)
-    rw [z0, z2, zero_add, add_zero, ← hs, mul_div_assoc, div_self n1, mul_one]
-  · have hs : q * k 2 = s := mul_right_cancel₀ n2 (by linear_combination e2)
-    rw [z0, z1, zero_add, zero_add, ← hs, mul_div_assoc, div_self n2, mul_one]
+  · have hs := (mul_cancel_right_mem_nonZeroDivisors n0).mp e0
+    rw [z1, z2] at hs ⊢
+    linear_combination -hs
+  · have hs := (mul_cancel_right_mem_nonZeroDivisors n1).mp e1
+    rw [z2] at hs
+    rw [z0, z2]
+    linear_combination -hs
+  · have hs := (mul_cancel_right_mem_nonZeroDivisors n2).mp e2
+    rw [z0, z1]
+    linear_combination -hs
 
 /-- The explicit twists realise the three values. -/
-theorem twistD_z (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    q / ∑ a, twistD q a = q ^ 3 / (q ^ 2 + 1) :=
-  z_of_rank_two q hq h2 _ _ (twistD_markov q hq.isUnit)
-    (Or.inr (Or.inr ⟨by simp [hq], by simp, by simp⟩))
+theorem twistD_z (q : R) (hq : IsUnit q) :
+    q * (q ^ 2 + 1) = q ^ 3 * ∑ a, twistD q a :=
+  z_of_rank_two q hq _ _ (twistD_markov q hq)
+    (Or.inr (Or.inr ⟨by simpa using (hq.ringInverse.pow 2).mem_nonZeroDivisors,
+      by simp, by simp⟩))
 
-theorem twistPivotal_z (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    q / ∑ a, twistPivotal q a = q ^ 5 / (q ^ 4 + q ^ 2 + 1) :=
-  (z_of_rank_three q hq h3 _ _ (twistPivotal_markov q hq.isUnit) (by simp [hq]) (by simp [hq])
-    (by simp)).2.2
+theorem twistPivotal_z (q : R) (hq : IsUnit q) :
+    q * (q ^ 4 + q ^ 2 + 1) = q ^ 5 * ∑ a, twistPivotal q a :=
+  (z_of_rank_three q hq _ _ (twistPivotal_markov q hq)
+    (by simpa using (hq.ringInverse.pow 4).mem_nonZeroDivisors)
+    (by simpa using (hq.ringInverse.pow 2).mem_nonZeroDivisors) (by simp)).2.2
 
-theorem twistOne_z (q : R) : q / ∑ a, twistOne q a = q :=
+theorem twistOne_z (q : R) : q = q * ∑ a, twistOne q a :=
   z_of_rank_one q _ _ (twistOne_markov q) (Or.inr (Or.inr ⟨by simp, by simp, by simp⟩))
 
 /-! ### Connection to convention D -/
 
 /-- `z_D = q³/(q²+1)` satisfies the convention-D pin `z·(q + q⁻¹) = q²`. -/
-theorem zD_mul_two (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) * (q + q⁻¹) = q ^ 2 := by
-  rw [div_eq_mul_inv]
-  linear_combination (q ^ 2 * (q ^ 2 + 1)⁻¹) * mul_inv_cancel₀ hq + q ^ 2 * mul_inv_cancel₀ h2
+theorem zD_mul_two (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    q ^ 3 * ri (q ^ 2 + 1) * (q + ri q) = q ^ 2 := by
+  linear_combination (q ^ 2 * ri (q ^ 2 + 1)) * Ring.mul_inverse_cancel q hq
+    + q ^ 2 * Ring.mul_inverse_cancel _ h2
 
-/-- `z₃ ≠ z_D` whenever `q ≠ 0`. -/
-theorem z3_ne_zD (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    q ^ 5 / (q ^ 4 + q ^ 2 + 1) ≠ q ^ 3 / (q ^ 2 + 1) := by
+/-- `z₃ ≠ z_D` whenever `q`, `q² + 1` and `q⁴ + q² + 1` are units of a nontrivial ring. -/
+theorem z3_ne_zD [Nontrivial R] (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    q ^ 5 * ri (q ^ 4 + q ^ 2 + 1) ≠ q ^ 3 * ri (q ^ 2 + 1) := by
   intro h
-  rw [div_eq_div_iff h3 h2] at h
-  have : q ^ 3 = 0 := by linear_combination -h
-  exact hq (pow_eq_zero_iff (by norm_num) |>.mp this)
+  refine (hq.pow 3).ne_zero ?_
+  linear_combination -(q ^ 4 + q ^ 2 + 1) * (q ^ 2 + 1) * h
+    + q ^ 5 * (q ^ 2 + 1) * Ring.mul_inverse_cancel _ h3
+    - q ^ 3 * (q ^ 4 + q ^ 2 + 1) * Ring.mul_inverse_cancel _ h2
 
 /-- **The rank-2 colour twist is convention D.** For every rank-2 diagonal twist satisfying the
-Markov condition, its parameter `z = s / tr K` obeys the convention-D pin `z·(q + q⁻¹) = q²`,
-and the Ocneanu weight at that `z` vanishes on every Young diagram with three or more rows
-(composition with `QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows`).
-
-Scope: this identifies the *parameter*. The weights themselves are identified at `n = 2, 3` by
-`rank_two_twist_weights_H2` / `rank_two_twist_weights_H3` below. -/
-theorem rank_two_twist_conventionD (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
+Markov condition, with `tr K` and `q² + 1` units, its parameter `z = s / tr K` obeys the
+convention-D pin `z·(q + q⁻¹) = q²`. -/
+theorem rank_two_twist_pin (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     (k : Fin 3 → R) (s : R) (hM : twistPartialTrace q k * diagonal k = s • diagonal k)
-    (hk : IsRankTwo k) :
-    (s / ∑ a, k a) * (q + q⁻¹) = q ^ 2 ∧
-      ∀ mu : YoungDiagram, 0 < mu.rowLen 2 →
-        QOU.SchurWeyl.ocneanuWeight q (s / ∑ a, k a) mu = 0 := by
-  rw [z_of_rank_two q hq h2 k s hM hk]
-  exact ⟨zD_mul_two q hq h2,
-    fun mu h => QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows q h2 mu h⟩
+    (hk : IsRankTwo k) (ht : IsUnit (∑ a, k a)) :
+    (s * ri (∑ a, k a)) * (q + ri q) = q ^ 2 := by
+  rw [z_of_rank_two_div q hq h2 k s hM hk ht, zD_mul_two q hq h2]
 
-/-- A nonzero `E₁,E₂`-invariant diagonal twist is invertible. -/
-theorem invariant_twist_invertible (q : R) (hq : q ≠ 0) (m : Fin 3 → R)
+/-- An `E₁,E₂`-invariant diagonal twist whose last entry is not a zero divisor has no
+zero-divisor entry. -/
+theorem invariant_twist_regular (q : R) (hq : IsUnit q) (m : Fin 3 → R)
     (h1 : ∀ y, trace (diagonal m * adE E₁ (K₁ q) (K₁i q) y) = 0)
-    (h2 : ∀ y, trace (diagonal m * adE E₂ (K₂ q) (K₂i q) y) = 0) (hm : m ≠ 0) :
-    ∀ a, m a ≠ 0 := by
+    (h2 : ∀ y, trace (diagonal m * adE E₂ (K₂ q) (K₂i q) y) = 0)
+    (hm : m 2 ∈ nonZeroDivisors R) :
+    ∀ a, m a ∈ nonZeroDivisors R := by
   obtain ⟨e0, e1⟩ := invariant_twist_eq q m h1 h2
-  have n2 : m 2 ≠ 0 := by
-    intro z2
-    apply hm
-    funext a
-    fin_cases a
-    · simp [e0, z2]
-    · simp [e1, z2]
-    · simpa using z2
   intro a
   fin_cases a
-  · simp [e0, hq, n2]
-  · simp [e1, hq, n2]
-  · simpa using n2
+  · simpa only [Fin.zero_eta, e0] using
+      mul_mem (hq.ringInverse.pow 4).mem_nonZeroDivisors hm
+  · simpa only [Fin.mk_one, e1] using
+      mul_mem (hq.ringInverse.pow 2).mem_nonZeroDivisors hm
+  · exact hm
+
+/-- An `E₁,E₂`-invariant diagonal twist with one zero entry is zero. -/
+theorem invariant_twist_eq_zero (q : R) (hq : IsUnit q) (m : Fin 3 → R)
+    (h1 : ∀ y, trace (diagonal m * adE E₁ (K₁ q) (K₁i q) y) = 0)
+    (h2 : ∀ y, trace (diagonal m * adE E₂ (K₂ q) (K₂i q) y) = 0) {a : Fin 3} (ha : m a = 0) :
+    m = 0 := by
+  obtain ⟨e0, e1⟩ := invariant_twist_eq q m h1 h2
+  have z2 : m 2 = 0 := by
+    fin_cases a
+    · exact ((hq.ringInverse.pow 4).mul_right_eq_zero).mp (e0.symm.trans ha)
+    · exact ((hq.ringInverse.pow 2).mul_right_eq_zero).mp (e1.symm.trans ha)
+    · exact ha
+  funext b
+  fin_cases b
+  · simp [e0, z2]
+  · simp [e1, z2]
+  · exact z2
 
 /-- **No colour-invariant twist is rank 2.** -/
-theorem invariant_twist_not_rank_two (q : R) (hq : q ≠ 0) (m : Fin 3 → R)
+theorem invariant_twist_not_rank_two [Nontrivial R] (q : R) (hq : IsUnit q) (m : Fin 3 → R)
     (h1 : ∀ y, trace (diagonal m * adE E₁ (K₁ q) (K₁i q) y) = 0)
     (h2 : ∀ y, trace (diagonal m * adE E₂ (K₂ q) (K₂i q) y) = 0) :
     ¬ IsRankTwo m := by
-  intro hk
-  have hm : m ≠ 0 := by
-    intro h0
-    rcases hk with ⟨_, n, _⟩ | ⟨n, _, _⟩ | ⟨n, _, _⟩ <;> exact n (by simp [h0])
-  have := invariant_twist_invertible q hq m h1 h2 hm
-  rcases hk with ⟨z, _, _⟩ | ⟨_, z, _⟩ | ⟨_, _, z⟩
-  · exact this 0 z
-  · exact this 1 z
-  · exact this 2 z
+  rintro (⟨z, n, _⟩ | ⟨n, z, _⟩ | ⟨n, _, z⟩) <;>
+    exact nonZeroDivisors.ne_zero n (congrFun (invariant_twist_eq_zero q hq m h1 h2 z) _)
 
-/-- **A nonzero colour-invariant Markov twist gives `z₃`, never `z_D`.** -/
-theorem invariant_markov_z_ne_zD (q : R) (hq : q ≠ 0) (h2q : q ^ 2 + 1 ≠ 0)
-    (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (m : Fin 3 → R) (s : R)
+/-- **A colour-invariant Markov twist with regular last entry gives `z₃`, never `z_D`.** -/
+theorem invariant_markov_z_ne_zD [Nontrivial R] (q : R) (hq : IsUnit q)
+    (h2q : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (q ^ 4 + q ^ 2 + 1)) (m : Fin 3 → R) (s : R)
     (h1 : ∀ y, trace (diagonal m * adE E₁ (K₁ q) (K₁i q) y) = 0)
-    (h2 : ∀ y, trace (diagonal m * adE E₂ (K₂ q) (K₂i q) y) = 0) (hm : m ≠ 0)
+    (h2 : ∀ y, trace (diagonal m * adE E₂ (K₂ q) (K₂i q) y) = 0)
+    (hm : m 2 ∈ nonZeroDivisors R) (ht : IsUnit (∑ a, m a))
     (hM : twistPartialTrace q m * diagonal m = s • diagonal m) :
-    s / ∑ a, m a = q ^ 5 / (q ^ 4 + q ^ 2 + 1) ∧ s / ∑ a, m a ≠ q ^ 3 / (q ^ 2 + 1) := by
-  have hinv := invariant_twist_invertible q hq m h1 h2 hm
-  have hz := (z_of_rank_three q hq h3 m s hM (hinv 0) (hinv 1) (hinv 2)).2.2
+    s * ri (∑ a, m a) = q ^ 5 * ri (q ^ 4 + q ^ 2 + 1) ∧
+      s * ri (∑ a, m a) ≠ q ^ 3 * ri (q ^ 2 + 1) := by
+  have hinv := invariant_twist_regular q hq m h1 h2 hm
+  have hz := div_eq_of_cross ht h3
+    (z_of_rank_three q hq m s hM (hinv 0) (hinv 1) (hinv 2)).2.2
   exact ⟨hz, hz ▸ z3_ne_zD q hq h2q h3⟩
 
-/-- A rank-2 Markov twist has `tr K ≠ 0` (otherwise `s / tr K = 0 ≠ z_D`). -/
-theorem rank_two_trace_ne_zero (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : Fin 3 → R)
-    (s : R) (hM : twistPartialTrace q k * diagonal k = s • diagonal k) (hk : IsRankTwo k) :
-    ∑ a, k a ≠ 0 := by
-  intro hc
-  have hz := z_of_rank_two q hq h2 k s hM hk
-  rw [hc, div_zero, eq_comm, div_eq_zero_iff] at hz
-  rcases hz with h | h
-  · exact hq (pow_eq_zero_iff (by norm_num) |>.mp h)
-  · exact h2 h
+/-- A rank-2 Markov twist whose Markov scalar `s` is a unit has invertible `tr K`, when `q² + 1`
+is a unit. -/
+theorem rank_two_trace_isUnit (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (k : Fin 3 → R)
+    (s : R) (hM : twistPartialTrace q k * diagonal k = s • diagonal k) (hk : IsRankTwo k)
+    (hs : IsUnit s) : IsUnit (∑ a, k a) :=
+  isUnit_of_mul_isUnit_right (z_of_rank_two q hq k s hM hk ▸ hs.mul h2)
 
 /-- The normalised twisted functional on `H₂`'s image: `τ₂(x) = tr(K^{⊗2} x)/(tr K)²`. -/
 noncomputable def tau2 (k : Fin 3 → R) (x : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R) : R :=
-  trace (diagonal (fun p : Fin 3 × Fin 3 => k p.1 * k p.2) * x) / (∑ a, k a) ^ 2
+  trace (diagonal (fun p : Fin 3 × Fin 3 => k p.1 * k p.2) * x) * ri (∑ a, k a) ^ 2
 
 /-- The normalised twisted functional on `H₃`'s image: `τ₃(x) = tr(K^{⊗3} x)/(tr K)³`. -/
 noncomputable def tau3 (k : Fin 3 → R)
     (x : Matrix ((Fin 3 × Fin 3) × Fin 3) ((Fin 3 × Fin 3) × Fin 3) R) : R :=
-  trace (twist3 k * x) / (∑ a, k a) ^ 3
+  trace (twist3 k * x) * ri (∑ a, k a) ^ 3
 
 /-- **Values of the rank-2 twisted functional on the class representatives of `H₂` and `H₃`.**
 `τ₂(1) = 1`, `τ₂(σ) = z_D`; `τ₃(1) = 1`, `τ₃(σ₁) = τ₃(σ₂) = z_D`, `τ₃(σ₁σ₂) = z_D²`, with
 `z_D = q³/(q²+1)`. -/
-theorem rank_two_twisted_values (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : Fin 3 → R)
-    (s : R) (hM : twistPartialTrace q k * diagonal k = s • diagonal k) (hk : IsRankTwo k) :
-    tau2 k 1 = 1 ∧ tau2 k (jimboR q) = q ^ 3 / (q ^ 2 + 1) ∧
-      tau3 k 1 = 1 ∧ tau3 k (sig1 q) = q ^ 3 / (q ^ 2 + 1) ∧
-      tau3 k (sig2 q) = q ^ 3 / (q ^ 2 + 1) ∧
-      tau3 k (sig1 q * sig2 q) = (q ^ 3 / (q ^ 2 + 1)) ^ 2 := by
-  have hc := rank_two_trace_ne_zero q hq h2 k s hM hk
-  have hz := z_of_rank_two q hq h2 k s hM hk
-  rw [← hz]
-  have e := mul_inv_cancel₀ hc
+theorem rank_two_twisted_values (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (k : Fin 3 → R) (s : R) (hM : twistPartialTrace q k * diagonal k = s • diagonal k)
+    (hk : IsRankTwo k) (hc : IsUnit (∑ a, k a)) :
+    tau2 k 1 = 1 ∧ tau2 k (jimboR q) = q ^ 3 * ri (q ^ 2 + 1) ∧
+      tau3 k 1 = 1 ∧ tau3 k (sig1 q) = q ^ 3 * ri (q ^ 2 + 1) ∧
+      tau3 k (sig2 q) = q ^ 3 * ri (q ^ 2 + 1) ∧
+      tau3 k (sig1 q * sig2 q) = (q ^ 3 * ri (q ^ 2 + 1)) ^ 2 := by
+  rw [← z_of_rank_two_div q hq h2 k s hM hk hc]
+  have e := Ring.mul_inverse_cancel _ hc
   set c := ∑ a, k a
-  set i := c⁻¹
+  set i := ri c
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [tau2, Matrix.mul_one, trace_twist2]; simp only [div_eq_mul_inv, ← inv_pow]; linear_combination (c * i + 1) * e
-  · rw [tau2, trace_twist2_R q k s hM]; simp only [div_eq_mul_inv, ← inv_pow]; linear_combination (s * i) * e
-  · rw [tau3, Matrix.mul_one, trace_twist3_one]; simp only [div_eq_mul_inv, ← inv_pow]; linear_combination (c ^ 2 * i ^ 2 + c * i + 1) * e
-  · rw [tau3, trace_twist3_sig1 q k s hM]; simp only [div_eq_mul_inv, ← inv_pow]; linear_combination (s * i * (c * i + 1)) * e
-  · rw [tau3, trace_twist3_sig2 q k s hM]; simp only [div_eq_mul_inv, ← inv_pow]; linear_combination (s * i * (c * i + 1)) * e
-  · rw [tau3, trace_twist3_sig12 q k s hM]; simp only [div_eq_mul_inv, ← inv_pow]; linear_combination (s ^ 2 * i ^ 2) * e
+  · rw [tau2, Matrix.mul_one, trace_twist2]; linear_combination (c * i + 1) * e
+  · rw [tau2, trace_twist2_R q k s hM]; linear_combination (s * i) * e
+  · rw [tau3, Matrix.mul_one, trace_twist3_one]
+    linear_combination (c ^ 2 * i ^ 2 + c * i + 1) * e
+  · rw [tau3, trace_twist3_sig1 q k s hM]; linear_combination (s * i * (c * i + 1)) * e
+  · rw [tau3, trace_twist3_sig2 q k s hM]; linear_combination (s * i * (c * i + 1)) * e
+  · rw [tau3, trace_twist3_sig12 q k s hM]; linear_combination (s ^ 2 * i ^ 2) * e
 
 /-- **`n = 2`: the rank-2 twist has convention D's Wedderburn weights.** If `y₂, y₁₁` expand
 `τ₂` in the `H₂(q)` characters on the class representatives `1, σ`
 (`χ^(2) = (1, q)`, `χ^(1,1) = (1, −q⁻¹)`), then `y₁₁ = 1/[2]_q²` and `y₂ = 1 − y₁₁`. -/
-theorem rank_two_twist_weights_H2 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (k : Fin 3 → R)
+theorem rank_two_twist_weights_H2 (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (k : Fin 3 → R)
     (s : R) (hM : twistPartialTrace q k * diagonal k = s • diagonal k) (hk : IsRankTwo k)
+    (hc : IsUnit (∑ a, k a))
     (y₂ y₁₁ : R) (hnorm : y₂ + y₁₁ = tau2 k 1)
-    (hsigma : q * y₂ + (-q⁻¹) * y₁₁ = tau2 k (jimboR q)) :
-    (q + q⁻¹) ^ 2 * y₁₁ = 1 ∧ y₂ = 1 - y₁₁ := by
-  obtain ⟨v1, vσ, -⟩ := rank_two_twisted_values q hq h2 k s hM hk
+    (hsigma : q * y₂ + (-ri q) * y₁₁ = tau2 k (jimboR q)) :
+    (q + ri q) ^ 2 * y₁₁ = 1 ∧ y₂ = 1 - y₁₁ := by
+  obtain ⟨v1, vσ, -⟩ := rank_two_twisted_values q hq h2 k s hM hk hc
   rw [v1] at hnorm
   rw [vσ] at hsigma
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hqi : q * ri q = 1 := Ring.mul_inverse_cancel q hq
   have hz := zD_mul_two q hq h2
   refine ⟨?_, by linear_combination hnorm⟩
   -- `(q + q⁻¹)·y₁₁ = q − z_D`, then multiply by `[2]_q` and use `z_D·[2]_q = q²`.
-  linear_combination (q + q⁻¹) * (q * hnorm - hsigma) - hz + hqi
+  linear_combination (q + ri q) * (q * hnorm - hsigma) - hz + hqi
 
 /-- **`n = 3`: the rank-2 twist has convention D's Wedderburn weights.** If `y₃, y₂₁, y₁₃` expand
 `τ₃` in the `H₃(q)` characters on the class representatives `1, σ₁, σ₁σ₂` (the table in
 `QOU.BraidsAndKnots.MarkovTraceTLUniqueness`), then `y₁₃ = 0`, `[2]_q²·y₂₁ = 1` and
 `y₃ = 1 − 2y₂₁`: the Jones / Temperley–Lieb weight vector `([4]_q/[2]_q³, 1/[2]_q², 0)`.
-The vanishing `y₁₃ = 0` is the corpus lemma `threeRow_eq_zero_of_jones_ocneanu` (`D ⟹ TL`)
+The vanishing `y₁₃ = 0` is the corpus lemma `threeRow_eq_zero_of_regular` (`D ⟹ TL`)
 applied at `z = z_D`. -/
-theorem rank_two_twist_weights_H3 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
-    (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (k : Fin 3 → R) (s : R)
+theorem rank_two_twist_weights_H3 (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : q ^ 4 + q ^ 2 + 1 ∈ nonZeroDivisors R) (k : Fin 3 → R) (s : R)
     (hM : twistPartialTrace q k * diagonal k = s • diagonal k) (hk : IsRankTwo k)
+    (hc : IsUnit (∑ a, k a))
     (y₃ y₂₁ y₁₃ : R) (hnorm : y₃ + 2 * y₂₁ + y₁₃ = tau3 k 1)
-    (hsigma : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = tau3 k (sig1 q))
-    (hsigmasigma : q ^ 2 * y₃ + (-1) * y₂₁ + q⁻¹ ^ 2 * y₁₃ = tau3 k (sig1 q * sig2 q)) :
-    y₁₃ = 0 ∧ (q + q⁻¹) ^ 2 * y₂₁ = 1 ∧ y₃ = 1 - 2 * y₂₁ := by
-  obtain ⟨-, -, v1, vσ, -, vσσ⟩ := rank_two_twisted_values q hq h2 k s hM hk
+    (hsigma : q * y₃ + (q - ri q) * y₂₁ + (-ri q) * y₁₃ = tau3 k (sig1 q))
+    (hsigmasigma : q ^ 2 * y₃ + (-1) * y₂₁ + ri q ^ 2 * y₁₃ = tau3 k (sig1 q * sig2 q)) :
+    y₁₃ = 0 ∧ (q + ri q) ^ 2 * y₂₁ = 1 ∧ y₃ = 1 - 2 * y₂₁ := by
+  obtain ⟨-, -, v1, vσ, -, vσσ⟩ := rank_two_twisted_values q hq h2 k s hM hk hc
   rw [v1] at hnorm
   rw [vσ] at hsigma
   rw [vσσ] at hsigmasigma
-  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hqi : q * ri q = 1 := Ring.mul_inverse_cancel q hq
   have hz := zD_mul_two q hq h2
-  have hb2 : q + q⁻¹ ≠ 0 := by
-    intro h0
-    apply h2
-    linear_combination q * h0 - hqi
-  have hb3 : (q + q⁻¹) ^ 2 - 1 ≠ 0 := by
-    intro h0
-    apply h3
-    linear_combination q ^ 2 * h0 - (2 * q ^ 2 + q * q⁻¹ + 1) * hqi
+  have hb3 : (q + ri q) ^ 2 - 1 ∈ nonZeroDivisors R := by
+    rw [show (q + ri q) ^ 2 - 1 = ri q ^ 2 * (q ^ 4 + q ^ 2 + 1) by
+      linear_combination (2 - (q * ri q + 1) * (q ^ 2 + 1)) * hqi]
+    exact mul_mem (hq.ringInverse.pow 2).mem_nonZeroDivisors h3
   have h13 : y₁₃ = 0 :=
-    QOU.BraidsAndKnots.threeRow_eq_zero_of_jones_ocneanu q q⁻¹ _ y₃ y₂₁ y₁₃ hqi hnorm hsigma
-      hsigmasigma hz hb2 hb3
+    QOU.BraidsAndKnots.threeRow_eq_zero_of_regular q (ri q) _ y₃ y₂₁ y₁₃ hqi hnorm hsigma
+      hsigmasigma hz hb3
   subst h13
   refine ⟨rfl, ?_, by linear_combination hnorm⟩
-  linear_combination (q + q⁻¹) * (q * hnorm - hsigma) - hz + hqi
+  linear_combination (q + ri q) * (q * hnorm - hsigma) - hz + hqi
 
 /-- **The convention-D weights do solve the `n = 3` moment equations** at `z_D`, so the
 uniqueness statement `rank_two_twist_weights_H3` is not vacuous. -/
-theorem conventionD_weights_solve_H3 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    let y₂₁ := 1 / (q + q⁻¹) ^ 2
+theorem conventionD_weights_solve_H3 (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    let y₂₁ := q ^ 2 * ri (q ^ 2 + 1) ^ 2
     let y₃ := 1 - 2 * y₂₁
-    y₃ + 2 * y₂₁ + 0 = 1 ∧
-      q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * 0 = q ^ 3 / (q ^ 2 + 1) ∧
-      q ^ 2 * y₃ + (-1) * y₂₁ + q⁻¹ ^ 2 * 0 = (q ^ 3 / (q ^ 2 + 1)) ^ 2 := by
+    (q + ri q) ^ 2 * y₂₁ = 1 ∧ y₃ + 2 * y₂₁ + 0 = 1 ∧
+      q * y₃ + (q - ri q) * y₂₁ + (-ri q) * 0 = q ^ 3 * ri (q ^ 2 + 1) ∧
+      q ^ 2 * y₃ + (-1) * y₂₁ + ri q ^ 2 * 0 = (q ^ 3 * ri (q ^ 2 + 1)) ^ 2 := by
   intro y₂₁ y₃
-  have e1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have e2 : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h2
-  have hinv : (q + q⁻¹)⁻¹ = q * (q ^ 2 + 1)⁻¹ :=
-    (eq_inv_of_mul_eq_one_left (by linear_combination (q ^ 2 + 1)⁻¹ * e1 + e2)).symm
-  have hy : y₂₁ = q ^ 2 * ((q ^ 2 + 1)⁻¹) ^ 2 := by
-    simp only [y₂₁, one_div, ← inv_pow, hinv]; ring
-  refine ⟨by ring, ?_, ?_⟩ <;> simp only [y₃, hy, div_eq_mul_inv]
-  · linear_combination (-q * ((q ^ 2 + 1)⁻¹) ^ 2) * e1 + (-q * (q ^ 2 + 1)⁻¹ - q) * e2
-  · linear_combination (-q ^ 4 * (q ^ 2 + 1)⁻¹ - q ^ 2 * (q ^ 2 + 1)⁻¹ - q ^ 2) * e2
+  have e1 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e3 : q * (q + ri q) = q ^ 2 + 1 := by linear_combination e1
+  refine ⟨?_, by ring, ?_, ?_⟩ <;> simp only [y₃, y₂₁]
+  · linear_combination ri (q ^ 2 + 1) ^ 2 * (q * (q + ri q) + q ^ 2 + 1) * e3
+      + ((q ^ 2 + 1) * ri (q ^ 2 + 1) + 1) * e2
+  · linear_combination (-q * (ri (q ^ 2 + 1)) ^ 2) * e1 + (-q * ri (q ^ 2 + 1) - q) * e2
+  · linear_combination (-q ^ 4 * ri (q ^ 2 + 1) - q ^ 2 * ri (q ^ 2 + 1) - q ^ 2) * e2
 
-end FieldClassification
+end Classification
+
+/-- **The rank-2 colour twist has no three-row weight**, over a field. The parameter
+`z = s / tr K` obeys the convention-D pin (`rank_two_twist_pin`), and the Ocneanu weight at that `z`
+vanishes on every Young diagram with three or more rows (composition with
+`QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows`, whose weight is a quotient by
+hook lengths, hence the field).
+
+Scope: this identifies the *parameter*. The weights themselves are identified at `n = 2, 3` by
+`rank_two_twist_weights_H2` / `rank_two_twist_weights_H3`. -/
+theorem rank_two_twist_conventionD {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
+    (h2 : q ^ 2 + 1 ≠ 0) (k : Fin 3 → K) (s : K)
+    (hM : twistPartialTrace q k * diagonal k = s • diagonal k)
+    (hk : IsRankTwo k) (ht : ∑ a, k a ≠ 0) :
+    (s / ∑ a, k a) * (q + q⁻¹) = q ^ 2 ∧
+      ∀ mu : YoungDiagram, 0 < mu.rowLen 2 →
+        QOU.SchurWeyl.ocneanuWeight q (s / ∑ a, k a) mu = 0 := by
+  have hz := z_of_rank_two_div q hq.isUnit h2.isUnit k s hM hk ht.isUnit
+  have hp := rank_two_twist_pin q hq.isUnit h2.isUnit k s hM hk ht.isUnit
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hz hp
+  refine ⟨hp, fun mu h => ?_⟩
+  rw [hz]
+  exact QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows q h2 mu h
 
 end QOU.Braiding.ColourTwist

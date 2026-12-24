@@ -199,7 +199,11 @@ def main():
     w.add_assertion("b_sq_identity", computed=1 if abs(float(b_sq - q3_q/q2_sq)) < 1e-30 else 0,
                      expected=1, tolerance=0,
                      source="b² = [3]_q/[2]_q² verified to machine precision")
-    print(f"\n  Witness: {w.save()}")
+    _w_out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Hoefsmit meson-decay binding amplitude at canonical proton anchor q_parameter.Q_MP",
+    })
+    print(f"\n  Witness: {_w_out}")
 
 
 if __name__ == "__main__":

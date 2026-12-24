@@ -1,15 +1,15 @@
 {
-  "engine": "numpy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T14:35:56.057363+00:00",
-  "commitSha": "52d95c1c9fa34f4a59cfb553fa38765c99eab892",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T15:48:36.107382+00:00",
+  "commitSha": "42f84fd6eb5fedcbb282546e9ed90e415bf1a93a",
   "assertions": [
     {
       "name": "tr_M_cross_validation_within_1e-6",
-      "computed": "0.00000001178227113592867347744583473375608546455080052612746868734274828119522",
+      "computed": "0.0000000117822711359286734774458347337560854645508005261274686873427",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.000001"
+      "tolerance": "0.00000100000000000000000000000000000000000000000000000000000000000"
     },
     {
       "name": "u_levels_computed_for_deuteron",
@@ -25,11 +25,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 186,
   "computation": "iterative-lp-dual-h6-deuteron",
   "scriptFile": "iterative_lp_dual_h6_deuteron.py",
-  "scriptHash": "d853d899e7c6",
-  "scriptCommitSha": "0d4e4a005e3e7a4d358ab3816a8825ea69dac169",
+  "scriptHash": "e68c5a5b66e0",
+  "scriptCommitSha": "42f84fd6eb5fedcbb282546e9ed90e415bf1a93a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -37,15 +37,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -53,15 +51,15 @@
     ],
     "reproduce": "python3 -u computations/iterative_lp_dual_h6_deuteron.py"
   },
-  "description": "Iterative LP-dual at H_6 for the deuteron β_D per term7-alpha5's prop:mass-formula-iterative-lp-dual.  Computes u^{(ℓ)*}(β_D) = m_e · Σ_λ y_λ(q_0) · c_ℓ(λ) · χ^λ(β_D) / [6]_q! for ℓ ∈ {0,…,6} with y_λ from y-lambda-mpfr-witness.json (50 dps, 11 partitions of 6) and χ^λ(β_D) computed numerically by applying the deuteron's atom_braid_word_3A(1,1) (23 crossings) to Hoefsmit seminormal matrices for each partition.  Cross-validates Σ_λ y_λ·χ^λ(β_D) against the canonical |tr_M(β_D)| from markov-peel-atomic-tr-m.witness.json (leading δ).  Reports Σ_ℓ u^{(ℓ)*}(β_D) and compares to CODATA M_D, Z·m_p+N·m_n, AME B(D).",
+  "description": "Iterative LP-dual at H_6 for the deuteron β_D per term7-alpha5's prop:mass-formula-iterative-lp-dual.  Computes u^{(ℓ)*}(β_D) = m_e · Σ_λ y_λ(q_0) · c_ℓ(λ) · χ^λ(β_D) / [6]_q! for ℓ ∈ {0,…,6} with y_λ from y-lambda-mpfr-witness.json (50 dps, 11 partitions of 6) and χ^λ(β_D) computed via exact MPFR Hoefsmit seminormal representations for each partition.  Cross-validates Σ_λ y_λ·χ^λ(β_D) against the canonical |tr_M(β_D)| from markov-peel-atomic-tr-m.witness.json (leading δ).  Reports Σ_ℓ u^{(ℓ)*}(β_D) and compares to CODATA M_D, Z·m_p+N·m_n, AME B(D).",
   "contentBlock": "prop:mass-formula-iterative-lp-dual",
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
     "h": "0.209060298795639315430846213129674943859757495263024555381696",
     "hecke_level_n": 6,
-    "M_D_codata_atomic_MeV": "1875.612945020000000061913851823192089796066284179687500000000010450071",
-    "Z_M_p_plus_N_M_n_MeV": "1877.837511220000000000000000000000000000000000000000000000000010450071",
-    "M_e_codata": "0.51099895069"
+    "M_D_codata_atomic_MeV": "1875.61294517000000000000000000000000000000000000000000000000",
+    "Z_M_p_plus_N_M_n_MeV": "1877.83751137000000000000000000000000000000000000000000000000",
+    "M_e_codata": "0.510998950690000000000000000000000000000000000000000000000000"
   },
   "data": {
     "y_lambda_at_q0": {

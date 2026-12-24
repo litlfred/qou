@@ -109,31 +109,149 @@ def theta_and_deriv(p, w, W):
     return th, dth
 
 
-def winding(p, R, W, M, weight=None):
-    """`(1/2 pi i) oint_{|w|=R} weight(w) theta'/theta dw`, trapezoid rule.
+try:
+    import flint as _flint
+    _HAS_FLINT_ACB = hasattr(_flint, "acb_poly") and hasattr(_flint, "acb")
+except ImportError:
+    _flint = None
+    _HAS_FLINT_ACB = False
 
-    With `w = R e^{i phi}`, `dw = i w dphi`, so the integral is
-    `(1/2 pi) int_0^{2pi} weight(w) w theta'(w)/theta(w) dphi`.
 
-    `theta` has real coefficients and `weight` is `1` or `w`, so the integrand
-    at `conj w` is the conjugate of the integrand at `w`. Only `phi in [0, pi]`
-    is evaluated and the rest mirrored, halving the cost.
+def _mpf_to_arb(x):
+    sign, man, exp, _bc = x._mpf_
+    if man == 0:
+        return _flint.arb(0)
+    signed_man = -int(man) if sign else int(man)
+    return _flint.arb(signed_man) * (_flint.arb(2) ** int(exp))
+
+
+def _arb_to_mpf_checked(val, dps: int, tol_arb):
+    if not bool(val.rad() < tol_arb):
+        return None
+    with mp.workdps(dps + 15):
+        mid = mp.mpf(val.str(dps + 10, radius=False))
+    return +mid
+
+
+def winding_circle(p, R, W, m_list, need_weighted=False):
+    """Evaluate `(1/2 pi i) oint_{|w|=R} theta'/theta dw` on a nested power-of-2 M-ladder
+    (and optionally the `weight(w) = w` integral at `max(m_list)`) in a single sweep.
+
+    Precomputes radial coefficients `a_n = p^(-n(n+1)/2) R^n` once per circle and
+    evaluates the Laurent-shifted polynomials `sum a_n u^{n-n_lo}` and
+    `sum n a_n u^{n-n_lo}` using certified `flint.acb_poly` ball arithmetic (with
+    automatic pure-`mpmath` fallback if flint is unavailable or ball radii exceed
+    `10^{-(dps+5)}`).
     """
-    half = M // 2
-    acc = mp.mpc(0)
+    m_max = max(m_list)
+    half = m_max // 2
+    lp = mp.log(p)
+    n0 = int(mp.nint(mp.log(R) / lp - mp.mpf(1) / 2))
+    n_lo = n0 - W
+    n_hi = n0 + W
+    # Radial coefficients a_n = p^(-n(n+1)/2) * R^n, built once by exact recurrence:
+    # a_{n+1} / a_n = R * p^{-(n+1)}
+    inv_p = mp.mpf(1) / p
+    a_lo = p ** (-mp.mpf(n_lo) * (n_lo + 1) / 2) * (R ** n_lo)
+    step_p = inv_p ** (n_lo + 1)
+    a_vals = [a_lo]
+    cur = a_lo
+    for _ in range(n_lo, n_hi):
+        cur = cur * R * step_p
+        a_vals.append(cur)
+        step_p *= inv_p
+    na_vals = [mp.mpf(n_lo + idx) * av for idx, av in enumerate(a_vals)]
+
+    if _HAS_FLINT_ACB:
+        target_dps = int(mp.mp.dps)
+        guard = max(target_dps + 40, 110)
+        old_dps = _flint.ctx.dps
+        try:
+            _flint.ctx.dps = guard
+            tol_arb = _flint.arb(10) ** (-(target_dps + 5))
+            poly_th = _flint.acb_poly([_flint.acb(_mpf_to_arb(av)) for av in a_vals])
+            poly_wdt = _flint.acb_poly([_flint.acb(_mpf_to_arb(nav)) for nav in na_vals])
+            R_arb = _mpf_to_arb(R)
+            pi_over_half = _flint.arb.pi() / half
+            vals_1_arb = []
+            vals_w_arb = [] if need_weighted else None
+            for j in range(half + 1):
+                ang = pi_over_half * j
+                u = _flint.acb(ang.cos(), ang.sin())
+                ratio = poly_wdt(u) / poly_th(u)
+                vals_1_arb.append(ratio.real)
+                if need_weighted:
+                    vals_w_arb.append((ratio * (u * R_arb)).real)
+            out_ladder = []
+            ok = True
+            for M in m_list:
+                stride = m_max // M
+                acc = (vals_1_arb[0] + vals_1_arb[half]) / 2
+                for j in range(stride, half, stride):
+                    acc = acc + vals_1_arb[j]
+                val_mp = _arb_to_mpf_checked((acc * 2) / M, target_dps, tol_arb)
+                if val_mp is None:
+                    ok = False
+                    break
+                out_ladder.append(val_mp)
+            if ok:
+                w_int = None
+                if need_weighted:
+                    acc_w = (vals_w_arb[0] + vals_w_arb[half]) / 2
+                    for j in range(1, half):
+                        acc_w = acc_w + vals_w_arb[j]
+                    w_int = _arb_to_mpf_checked((acc_w * 2) / m_max, target_dps, tol_arb)
+                    if w_int is None:
+                        ok = False
+                if ok:
+                    return out_ladder, w_int
+        finally:
+            _flint.ctx.dps = old_dps
+
+    vals_1 = []
+    vals_w = [] if need_weighted else None
     for j in range(half + 1):
-        w = R * mp.expjpi(mp.mpf(j) / half)
-        th, dth = theta_and_deriv(p, w, W)
-        val = w * dth / th
-        if weight is not None:
-            val *= weight(w)
-        acc += val if 0 < j < half else val / 2
-    return (2 * acc.real) / M
+        u = mp.expjpi(mp.mpf(j) / half)
+        th_re = mp.mpf(0)
+        th_im = mp.mpf(0)
+        wdt_re = mp.mpf(0)
+        wdt_im = mp.mpf(0)
+        u_re, u_im = u.real, u.imag
+        p_re, p_im = mp.mpf(1), mp.mpf(0)
+        for av, nav in zip(a_vals, na_vals):
+            th_re += av * p_re
+            th_im += av * p_im
+            wdt_re += nav * p_re
+            wdt_im += nav * p_im
+            p_re, p_im = p_re * u_re - p_im * u_im, p_re * u_im + p_im * u_re
+        val = mp.mpc(wdt_re, wdt_im) / mp.mpc(th_re, th_im)
+        vals_1.append(val.real)
+        if need_weighted:
+            vals_w.append((val * (R * u)).real)
+
+    out_ladder = []
+    for M in m_list:
+        stride = m_max // M
+        acc = (vals_1[0] + vals_1[half]) / 2
+        for j in range(stride, half, stride):
+            acc += vals_1[j]
+        out_ladder.append((2 * acc) / M)
+
+    if not need_weighted:
+        return out_ladder, None
+    acc_w = (vals_w[0] + vals_w[half]) / 2
+    for j in range(1, half):
+        acc_w += vals_w[j]
+    return out_ladder, (2 * acc_w) / m_max
 
 
 def main() -> None:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main() -> None:
     t0 = time.perf_counter()
-    mp.mp.dps = DPS
     q = mp.mpf(Q_STR)
     p = mp.sqrt(q)
     W = _window()
@@ -165,26 +283,26 @@ def main() -> None:
     print()
     print(f"    {'w':>26}  {'digits cancelled':>17}  {'rel.err deriv':>15}"
           f"  {'rel.err log':>13}")
-    mp.mp.dps = DPS_ID
-    W_id = _window()
-    worst_id = mp.mpf(0)
-    for ws in ["0.37", "-1.9", "0.8+0.6j", "-0.25-1.1j", "2.3j"]:
-        w = mp.mpmathify(ws)
-        th, dth = theta_and_deriv(p, w, W_id)
-        thp, dthp = theta_and_deriv(p, p * w, W_id)
-        lp = mp.log(p)
-        n0 = int(mp.nint(mp.log(abs(w)) / lp - mp.mpf(1) / 2))
-        peak = max(abs(p ** (-mp.mpf(n) * (n + 1) / 2) * w ** n)
-                   for n in range(n0 - 3, n0 + 4))
-        canc = -mp.log10(abs(th) / peak)
-        lhs, rhs = p * dthp, th + w * dth
-        e1 = abs(lhs - rhs) / max(abs(lhs), abs(rhs))
-        l2, r2 = p * dthp / thp, 1 / w + dth / th
-        e2 = abs(l2 - r2) / max(abs(l2), abs(r2))
-        worst_id = max(worst_id, e1, e2)
-        print(f"    {ws:>26}  {mp.nstr(canc, 5):>17}  {mp.nstr(e1, 6):>15}"
-              f"  {mp.nstr(e2, 6):>13}")
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS_ID, mp.mp.dps)):
+        W_id = _window()
+        worst_id_hi = mp.mpf(0)
+        for ws in ["0.37", "-1.9", "0.8+0.6j", "-0.25-1.1j", "2.3j"]:
+            w = mp.mpmathify(ws)
+            th, dth = theta_and_deriv(p, w, W_id)
+            thp, dthp = theta_and_deriv(p, p * w, W_id)
+            lp = mp.log(p)
+            n0 = int(mp.nint(mp.log(abs(w)) / lp - mp.mpf(1) / 2))
+            peak = max(abs(p ** (-mp.mpf(n) * (n + 1) / 2) * w ** n)
+                       for n in range(n0 - 3, n0 + 4))
+            canc = -mp.log10(abs(th) / peak)
+            lhs, rhs = p * dthp, th + w * dth
+            e1 = abs(lhs - rhs) / max(abs(lhs), abs(rhs))
+            l2, r2 = p * dthp / thp, 1 / w + dth / th
+            e2 = abs(l2 - r2) / max(abs(l2), abs(r2))
+            worst_id_hi = max(worst_id_hi, e1, e2)
+            print(f"    {ws:>26}  {mp.nstr(canc, 5):>17}  {mp.nstr(e1, 6):>15}"
+                  f"  {mp.nstr(e2, 6):>13}")
+    worst_id = +worst_id_hi
     res["worst_lean_identity_rel_err"] = mp.nstr(worst_id, 6)
     ok_id = worst_id < mp.mpf("1e-120")
     print()
@@ -208,12 +326,14 @@ def main() -> None:
     print()
     print(f"    {'k':>4}  " + "  ".join(f"{'M=' + str(M):>22}" for M in M_LADDER))
     counts: dict[int, mp.mpf] = {}
+    wcounts: dict[int, mp.mpf] = {}
     ladder: dict[str, list] = {}
     for k in range(-3, 4):
         R = p ** (mp.mpf(k) + mp.mpf(1) / 2)
-        row = [winding(p, R, W, M) for M in M_LADDER]
+        row, wc = winding_circle(p, R, W, M_LADDER, need_weighted=True)
         ladder[str(k)] = [mp.nstr(v, 16) for v in row]
         counts[k] = row[-1]
+        wcounts[k] = wc
         print(f"    {k:>4}  " + "  ".join(f"{mp.nstr(v, 16):>22}" for v in row))
     res["winding_by_k"] = ladder
     print()
@@ -255,9 +375,6 @@ def main() -> None:
     print("     weighting the same integral by g(w) = w gives sum over zeros of z_j")
     print()
     print(f"    {'k':>4}  {'sum z_j':>34}  {'-p^k':>22}  {'rel.err':>11}")
-    wcounts = {k: winding(p, p ** (mp.mpf(k) + mp.mpf(1) / 2), W, M_LADDER[-1],
-                          weight=lambda w: w)
-               for k in range(-3, 4)}
     worst_loc = mp.mpf(0)
     loc = {}
     for k in range(-2, 3):
@@ -285,8 +402,8 @@ def main() -> None:
     print("=" * 78)
     print("  4. WIDE sweep — |w| in (p^-4.5, p^+4.5) must hold exactly 9")
     print("=" * 78)
-    nlo = winding(p, p ** mp.mpf("-4.5"), W, M_LADDER[-1])
-    nhi = winding(p, p ** mp.mpf("4.5"), W, M_LADDER[-1])
+    nlo = winding_circle(p, p ** mp.mpf("-4.5"), W, (M_LADDER[-1],))[0][0]
+    nhi = winding_circle(p, p ** mp.mpf("4.5"), W, (M_LADDER[-1],))[0][0]
     wide = nhi - nlo
     print(f"    count = {mp.nstr(wide, 20)}     expected 9")
     print(f"    |count - 9| = {mp.nstr(abs(wide - 9), 8)}")
@@ -414,7 +531,7 @@ def main() -> None:
     import os as _os  # noqa: E402 -- provenance stamp
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
+        witness, script_path=__file__, engine=None, q0_anchor="proton", q0_value=Q_STR)
     atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"  witness -> {out.name}   ({witness['durationMs']} ms)")
     raise SystemExit(0 if passed else 1)

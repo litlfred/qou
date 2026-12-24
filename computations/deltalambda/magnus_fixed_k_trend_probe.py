@@ -68,58 +68,58 @@ def main():
     ap.add_argument("--A", type=int, nargs="+", default=[3, 4, 5])
     ap.add_argument("--dps", type=int, default=65)
     args = ap.parse_args()
-    mp.mp.dps = args.dps
-    TE._WANT_DPS = args.dps
-    q = base.Q0
-    k = args.k
+    with mp.workdps(args.dps):
+        TE._WANT_DPS = args.dps
+        q = base.Q0
+        k = args.k
 
-    print(f"[fixedk] The step k={k}→{k + 1} across A, for the TRUE Hecke element.")
-    print(f"[fixedk] y-weighted monotonicity at this step needs  |tr_{k + 1}|/|tr_{k}| < "
-          f"[n−2k+1]_q/[n−2k−1]_q.")
-    print(f"[fixedk] The ceiling FALLS toward q² = {mp.nstr(q ** 2, 6)} as n grows, so the "
-          f"protection erodes with A.  (dps={args.dps})\n")
-    print(f"  {'A':>3}{'n':>4}  {'λ_k':<10}{'λ_k+1':<10}{'dim_k':>7}{'dim_k+1':>8}"
-          f"{'|tr| ratio':>13}{'ceiling':>11}{'margin':>10}  verdict")
+        print(f"[fixedk] The step k={k}→{k + 1} across A, for the TRUE Hecke element.")
+        print(f"[fixedk] y-weighted monotonicity at this step needs  |tr_{k + 1}|/|tr_{k}| < "
+              f"[n−2k+1]_q/[n−2k−1]_q.")
+        print(f"[fixedk] The ceiling FALLS toward q² = {mp.nstr(q ** 2, 6)} as n grows, so the "
+              f"protection erodes with A.  (dps={args.dps})\n")
+        print(f"  {'A':>3}{'n':>4}  {'λ_k':<10}{'λ_k+1':<10}{'dim_k':>7}{'dim_k+1':>8}"
+              f"{'|tr| ratio':>13}{'ceiling':>11}{'margin':>10}  verdict")
 
-    rows = []
-    for A in args.A:
-        n = 3 * A
-        if k + 1 > n // 2:
-            print(f"  {A:>3}{n:>4}  (column has no k={k + 1}; ⌊n/2⌋={n // 2})")
-            continue
-        Z, N = A // 2, A - A // 2
-        word = [(t[0], t[1], int(t[2])) for t in atom_braid_word_3A(Z, N)]
-        ngen = max(g for _c, _d, g in word) + 1
-        lk, lk1 = shape(n, k), shape(n, k + 1)
+        rows = []
+        for A in args.A:
+            n = 3 * A
+            if k + 1 > n // 2:
+                print(f"  {A:>3}{n:>4}  (column has no k={k + 1}; ⌊n/2⌋={n // 2})")
+                continue
+            Z, N = A // 2, A - A // 2
+            word = [(t[0], t[1], int(t[2])) for t in atom_braid_word_3A(Z, N)]
+            ngen = max(g for _c, _d, g in word) + 1
+            lk, lk1 = shape(n, k), shape(n, k + 1)
 
-        t0 = time.time()
-        tk, _f, dk = sweep(lk, word, q, ngen, true_coeffs=True)
-        tk1, _f2, dk1 = sweep(lk1, word, q, ngen, true_coeffs=True)
-        el = time.time() - t0
+            t0 = time.time()
+            tk, _f, dk = sweep(lk, word, q, ngen, true_coeffs=True)
+            tk1, _f2, dk1 = sweep(lk1, word, q, ngen, true_coeffs=True)
+            el = time.time() - t0
 
-        if abs(tk) == 0:
-            print(f"  {A:>3}{n:>4}  |tr_k| is zero — ratio undefined")
-            continue
-        ratio = abs(tk1) / abs(tk)
-        ceil = qint(n - 2 * k + 1, q) / qint(n - 2 * k - 1, q)
-        margin = ceil / ratio
-        rows.append((A, n, ratio, ceil, margin))
-        print(f"  {A:>3}{n:>4}  {str(lk):<10}{str(lk1):<10}{dk:>7}{dk1:>8}"
-              f"{mp.nstr(ratio, 6):>13}{mp.nstr(ceil, 6):>11}{mp.nstr(margin, 5):>10}"
-              f"  {'falls ✓' if ratio < ceil else 'RISES ✗'}   ({el:.0f}s)")
+            if abs(tk) == 0:
+                print(f"  {A:>3}{n:>4}  |tr_k| is zero — ratio undefined")
+                continue
+            ratio = abs(tk1) / abs(tk)
+            ceil = qint(n - 2 * k + 1, q) / qint(n - 2 * k - 1, q)
+            margin = ceil / ratio
+            rows.append((A, n, ratio, ceil, margin))
+            print(f"  {A:>3}{n:>4}  {str(lk):<10}{str(lk1):<10}{dk:>7}{dk1:>8}"
+                  f"{mp.nstr(ratio, 6):>13}{mp.nstr(ceil, 6):>11}{mp.nstr(margin, 5):>10}"
+                  f"  {'falls ✓' if ratio < ceil else 'RISES ✗'}   ({el:.0f}s)")
 
-    if len(rows) >= 2:
-        print(f"\n  TREND at fixed k={k}→{k + 1}:")
-        print(f"    |tr| ratio :  " + "  →  ".join(mp.nstr(r[2], 6) for r in rows))
-        print(f"    ceiling    :  " + "  →  ".join(mp.nstr(r[3], 6) for r in rows))
-        print(f"    margin     :  " + "  →  ".join(mp.nstr(r[4], 5) for r in rows))
-        gr = [rows[i + 1][2] / rows[i][2] for i in range(len(rows) - 1)]
-        print(f"    trace-ratio growth per A step: "
-              + ", ".join(f"×{mp.nstr(g, 4)}" for g in gr))
-        print(f"\n  The ceiling is bounded above by [3]_q = {mp.nstr(qint(3, q), 8)} at ANY k and")
-        print(f"  falls toward q² = {mp.nstr(q ** 2, 6)} at fixed k as n grows. A trace ratio")
-        print(f"  growing while the ceiling falls is the two sides moving apart, not a near miss.")
-        print(f"\n  NOT an asymptotic claim: {len(rows)} sizes. Read it as a rate to test, not a limit.")
+        if len(rows) >= 2:
+            print(f"\n  TREND at fixed k={k}→{k + 1}:")
+            print(f"    |tr| ratio :  " + "  →  ".join(mp.nstr(r[2], 6) for r in rows))
+            print(f"    ceiling    :  " + "  →  ".join(mp.nstr(r[3], 6) for r in rows))
+            print(f"    margin     :  " + "  →  ".join(mp.nstr(r[4], 5) for r in rows))
+            gr = [rows[i + 1][2] / rows[i][2] for i in range(len(rows) - 1)]
+            print(f"    trace-ratio growth per A step: "
+                  + ", ".join(f"×{mp.nstr(g, 4)}" for g in gr))
+            print(f"\n  The ceiling is bounded above by [3]_q = {mp.nstr(qint(3, q), 8)} at ANY k and")
+            print(f"  falls toward q² = {mp.nstr(q ** 2, 6)} at fixed k as n grows. A trace ratio")
+            print(f"  growing while the ceiling falls is the two sides moving apart, not a near miss.")
+            print(f"\n  NOT an asymptotic claim: {len(rows)} sizes. Read it as a rate to test, not a limit.")
 
 
 if __name__ == "__main__":

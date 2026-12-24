@@ -228,6 +228,40 @@
         "reviewed_at": "2026-12-11T21:48:25.296Z",
         "reviewed_sha": "f99dbc70291c40904a06b309ae4c3d156d4b82bf",
         "evidence": "lean.ref MathlibExt.DerivationConnection.jet_prolongation_metric (DerivationConnection.lean:190-202) compiles, axioms propext/Quot.sound. It proves: if cA preserves g and cg preserves h then sum cA (tensor cg cA) preserves sumForm g (tensorForm h g), with DerivConnection.tensor well defined via tensorAux_balanced; this is exactly the .md proof's 'Metric compatibility' closure argument (direct sum = sum of product rules; tensor = Leibniz on g1*g2 then additivity; balancing across tensor). The statement now states the hidden hypotheses (G compact, S associated vector bundle, G-invariant fibre metric) and makes the orthonormal-frame reduction explicitly conditional ('Granting ... [kobayashi1963]'); the splitting, metric compatibility of nabla^A and Levi-Civita are argued in the narrative; tracked by bean qou-k6ch (exists). Lean covering only the algebraic core is honestly stated in the .ts status note and the module docstring. Note: Lean forms are A-bilinear; for the complex bundle read g as the real part of the Hermitian metric over real functions (equivalent for C-linear connections) - not said in the text. Old sibling .lean and notes are in fsh-guts retired-blocks/lifting-and-descent/2026-12-11-jetc/."
+      },
+      {
+        "field_hash": {
+          "md": "9fd383c96ac4",
+          "ts": "c92ff33d2fca",
+          "lean": "ff6c8670f978"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-tuple-minimal",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T14:48:30.000Z",
+        "reviewed_sha": "500ff7e99de75b6d93d7ae2f2e8ff9bb0992b519",
+        "evidence": "jet_prolongation_metric (DerivationConnection.lean:190-202): from hA and hg, sum cA (tensor cg cA) preserves sumForm g (tensorForm h g), the metric-compatibility step; DerivConnection carries a real Leibniz rule, so not vacuous. Jet splitting and the orthonormal-frame reduction are argued in prose or cited (kobayashi1963), as the statement says. G is introduced as the gauge group; S is consistently the vector bundle whose projectivisation is the state bundle.",
+        "notes": "Fresh independent review after the archimedean tuple (C, Theta, G, S) was removed and each block names only the pieces it uses (owner 2026-12-22)."
+      },
+      {
+        "field_hash": {
+          "md": "4121f6ed0811",
+          "ts": "adb7d1e2f803",
+          "lean": "e6d73b637a27",
+          "lean_statement": "2fe121ee7730"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:33:26.589Z",
+        "reviewed_sha": "bf5d7a3ab2d5c2f7a4ca34dc9e8ee7ed20fd40b7",
+        "evidence": "g is induced by one G-invariant real inner product on the typical fibre and g_M is a chosen Riemannian metric; the proof shows nabla^A preserves g because A-parallel transport acts through G; splitting, sum/tensor compatibility, skewness and gauge rule match jetSplitting, metricConnectionEquiv and jet_prolongation_frameConnection. The authorNotes disclose the differences: one trivialising open set, metric compatibility as hypotheses, any metric connection on T, Kaehler-modelled jets, gluing and the extension to P' argued only in the proof."
       }
     ],
     "proof-rater-strategy-clarity": [

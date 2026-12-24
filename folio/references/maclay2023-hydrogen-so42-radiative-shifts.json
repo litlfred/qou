@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "maclay2023-hydrogen-so42-radiative-shifts",
+  "library": {
+    "docId": "arxiv-2305.18229v1",
+    "dir": "library/arxiv-2305.18229v1",
+    "pdf": "library/arxiv-2305.18229v1/2305.18229v1.pdf",
+    "stage": "sections",
+    "pages": 68,
+    "sections": 55,
+    "arxiv": "2305.18229v1"
+  },
+  "type": "article",
+  "title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+  "author": [
+    {
+      "family": "Maclay",
+      "given": "G. Jordan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "number": "arXiv:2305.18229",
+  "note": "ACCESS: arXiv open access; ingested to library/arxiv-2305.18229v1/ (owner upload 2026-12-19). Published in Symmetry (journal details as printed in the arXiv copy; UNVERIFIED). Relevance: Sec. 8, eqs. 285-329: Bethe log as an so(4,2) double integral with no intermediate states; SU(1,1) generating function (eq. 310) and the 1S tanh^2(phi/2) series (eq. 326, 328). PDF library/arxiv-2305.18229v1/."
+}

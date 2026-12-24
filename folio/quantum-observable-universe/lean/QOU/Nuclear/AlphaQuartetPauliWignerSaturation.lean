@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Frederick Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Tactic.Positivity

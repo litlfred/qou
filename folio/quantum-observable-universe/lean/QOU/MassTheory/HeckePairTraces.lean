@@ -1,4 +1,5 @@
 import QOU.MassTheory.YoungTL6
+import QOU.Core.CyclicFunctional
 import QOU.MassTheory.PairOddWindow
 
 /-!
@@ -37,19 +38,14 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {K : Type*} [CommRing K]
 theorem trace_eq_of_intertwine {T S A B : Matrix n n K} {c : K} (hc : IsUnit c)
     (hTS : T * S = c • 1) (hST : S * T = c • 1) (h : T * A = B * T) :
     Matrix.trace A = Matrix.trace B := by
-  have h1 : Matrix.trace (S * T * A) = c * Matrix.trace A := by
-    rw [hST, Matrix.smul_mul, one_mul, Matrix.trace_smul, smul_eq_mul]
-  have h2 : Matrix.trace (S * T * A) = c * Matrix.trace B := by
-    rw [mul_assoc, h, ← mul_assoc, Matrix.trace_mul_comm, ← mul_assoc, hTS, Matrix.smul_mul,
-      one_mul, Matrix.trace_smul, smul_eq_mul]
-  exact hc.mul_left_cancel (h1.symm.trans h2)
+  exact QOU.Core.CyclicFunctional.eq_of_intertwine Matrix.trace Matrix.trace_mul_comm
+    (fun a x => by simp) (fun x y => hc.mul_left_cancel) hTS hST h
 
-omit [DecidableEq n] in
-theorem intertwine_mul {T A B A' B' : Matrix n n K} (hA : T * A = A' * T) (hB : T * B = B' * T) :
+theorem intertwine_mul {M : Type*} [Monoid M] {T A B A' B' : M} (hA : T * A = A' * T) (hB : T * B = B' * T) :
     T * (A * B) = A' * B' * T := by
   rw [← mul_assoc, hA, mul_assoc, hB, mul_assoc]
 
-theorem intertwine_pow {T A A' : Matrix n n K} (hA : T * A = A' * T) (m : ℕ) :
+theorem intertwine_pow {M : Type*} [Monoid M] {T A A' : M} (hA : T * A = A' * T) (m : ℕ) :
     T * A ^ m = A' ^ m * T := by
   induction m with
   | zero => simp

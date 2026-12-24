@@ -1,0 +1,50 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-hep-ph-9806462v1",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "380cdb30468a40af2f31f5b81f1a70af84e4ade0dbd6d017feda5363395cb873",
+    "file": "arxiv-hep-ph-9806462v1.pdf"
+  },
+  "provenance": {
+    "title": "Can the QCD running coupling have a causal analyticity structure?",
+    "authors": "Einan Gardi, Georges Grunberg, Marek Karliner",
+    "arxiv": {
+      "id": "hep-ph/9806462",
+      "version": "1",
+      "primary_class": "hep-ph",
+      "stamp_date": "1998-06-24"
+    },
+    "doi": "10.1088/1126-6708/1998/07/007"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statements in this folio's own words for the results the alpha-s work cites; no full text, no proofs. Read the source via https://arxiv.org/abs/hep-ph/9806462.",
+  "summary": {
+    "candidates": 1,
+    "by_kind": {
+      "result": 1
+    },
+    "formalization_candidates": 1
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": null,
+      "number": null,
+      "name": null,
+      "statement": "The two-loop renormalization-group equation for the coupling has an exact explicit solution in terms of the Lambert W function; its branch structure locates the Landau singularities in the complex Q^2 plane.",
+      "section_file": null,
+      "section_title": "The Lambert W function – exact explicit coupling at 2-loops",
+      "pages": "3-6",
+      "evidence_location": "in-paper",
+      "evidence_kind": "analytic-derivation",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "added_by_hand": "alpha-s ingest 2026-12-18: result the extractor missed (physics paper, no theorem environment)",
+      "fair_use": "statement in this folio's own words identifying a result the alpha-s work cites; read the source for the full statement"
+    }
+  ]
+}

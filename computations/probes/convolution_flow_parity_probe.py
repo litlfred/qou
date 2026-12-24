@@ -22,13 +22,12 @@ import mpmath as mp
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-mp.mp.dps = 60
 import composition_feasibility_a2_probe as cf  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
-Q, H = cf.Q, cf.H
-QI = 1 / Q
+with mp.workdps(max(60, mp.mp.dps)):
+    Q, H = cf.Q, cf.H
+    QI = 1 / Q
 
 
 def power_word(m):
@@ -36,6 +35,11 @@ def power_word(m):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):

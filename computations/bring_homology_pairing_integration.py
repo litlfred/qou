@@ -6,7 +6,7 @@ import mpmath as mp
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 
-# `mp` here is the mpmath MODULE, so `mp.dps = 50` only sets a stray attribute
+# `mp` here is the mpmath MODULE, so assigning `.dps` directly on `mp` only sets a stray attribute
 # on it and leaves the working context at mpmath's default 15. Precision lives
 # on the context, `mpmath.mp` — hence `mp.mp.dps` under this import alias (the
 # same form rho_k_co_casimir_extended.py uses).
@@ -135,7 +135,10 @@ def compute_bring_homology_pairing():
         source="Numerical integral of Euler class over Bring fundamental cycle perfectly matches 2/(3π)"
     )
     
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Bring's curve homology pairing and period integration; no q0 dependence",
+    })
     print(f"\nWitness emitted: {out}")
 
 if __name__ == "__main__":

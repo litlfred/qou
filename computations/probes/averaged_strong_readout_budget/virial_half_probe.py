@@ -17,6 +17,7 @@ from averaged_strong_readout_probe import (  # noqa: E402
 from ground_state_check import Cells  # noqa: E402
 from ground_state_readout import ascend  # noqa: E402
 from isobar_coulomb_probe import ols3  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 def ols(y, xs):
@@ -87,7 +88,7 @@ def main():
            "results": res,
            "rows": [{"Z": r["Z"], "N": r["N"], "S_G_MeV": fmt(r["S_G"], 12)} for r in rows],
            "wall_seconds": int(time.time() - t0)}
-    (HERE / "virial-half.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "virial-half.witness.json", out, indent=1)  # fills engine/scriptFile/commitSha (I14)
 
 
 if __name__ == "__main__":

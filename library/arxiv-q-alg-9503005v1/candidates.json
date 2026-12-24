@@ -1,0 +1,64 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-q-alg-9503005v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "a22ff1632474c55ef7181d6a2a590738860cb2fcdba87e5b4ad0be628b8b447a",
+  "file": "arxiv-q-alg-9503005v1.pdf"
+ },
+ "provenance": {
+  "title": "Heisenberg Double and Pentagon Relation",
+  "authors": null,
+  "arxiv": {
+   "id": "q-alg/9503005",
+   "version": "1",
+   "primary_class": "q-alg",
+   "stamp_date": "14 Mar 1995"
+  },
+  "doi": null
+ },
+ "disposition": "referenced kind (licence grants arXiv distribution only): result index with agent paraphrases, no text from the source. Read the source via the reference's URL. Bean qou-ou7a, 2026-12-19.",
+ "summary": {
+  "candidates": 2,
+  "by_kind": {
+   "remark": 2
+  },
+  "formalization_candidates": 0
+ },
+ "candidates": [
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "(3.5)",
+   "name": null,
+   "statement": "Paraphrase: the R-matrix of the Drinfeld double is written as a product of four Heisenberg-double S-factors.",
+   "section_file": null,
+   "section_title": "§3",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "remark",
+   "number": "(3.7)",
+   "name": null,
+   "statement": "Paraphrase: the Yang-Baxter equation for that R-matrix follows from pentagon relations of the S-factors (eqs. (1.2), (3.2), (3.8)).",
+   "section_file": null,
+   "section_title": "§3",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": false,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation).",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; no text from the source; read the source for the full statement"
+  }
+ ]
+}

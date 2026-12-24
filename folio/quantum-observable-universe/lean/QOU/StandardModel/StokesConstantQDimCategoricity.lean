@@ -124,7 +124,8 @@ theorem qIntPoly_coeff_nonneg (n k : ℕ) : 0 ≤ (qIntPoly n).coeff k := by
   rw [qIntPoly_coeff]; split <;> norm_num
 
 /-- The GGM `4₁` Stokes **descendant series** (leading terms, exact integers):
-`1 − 8q̃ − 9q̃² + 18q̃³ + 46q̃⁴`. -/
+`1 − 8q̃ − 9q̃² + 18q̃³ + 46q̃⁴`. The full series, with the same negative coefficient, is
+`(stokesPlus ℤ).m00` (`QOU.Nuclear.FourOneIndexStokes`, `stokes_ne_of_nonneg`). -/
 noncomputable def stokesDesc : Polynomial ℤ :=
   1 - C 8 * X - C 9 * X ^ 2 + C 18 * X ^ 3 + C 46 * X ^ 4
 

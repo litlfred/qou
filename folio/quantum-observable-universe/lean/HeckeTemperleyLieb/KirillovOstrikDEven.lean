@@ -33,12 +33,11 @@ namespace QOU.HeckeTemperleyLieb.KirillovOstrikDEven
 
 open QOU.HeckeTemperleyLieb.TLRootOfUnity
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
 /-- The ribbon twist `θ_j = ω^{j(j+2)}` of `f_j` (Kirby–Melvin; `ω² = ζ`). -/
 def ribbonTwist (ω : Rˣ) (j : ℕ) : R := ((ω ^ ((j : ℤ) * (j + 2)) : Rˣ) : R)
 
-omit [IsDomain R] in
 /-- `θ_j = 1` iff `4(k+2) ∣ j(j+2)`: the conformal weight `j(j+2)/(4(k+2))` is an integer. -/
 theorem ribbonTwist_eq_one_iff {ω : Rˣ} {k : ℕ} (hω : IsPrimitiveRoot ω (4 * (k + 2))) (j : ℕ) :
     ribbonTwist ω j = 1 ↔ 4 * (k + 2) ∣ j * (j + 2) := by
@@ -48,7 +47,6 @@ theorem ribbonTwist_eq_one_iff {ω : Rˣ} {k : ℕ} (hω : IsPrimitiveRoot ω (4
   rw [this]
   exact_mod_cast Int.natCast_dvd_natCast
 
-omit [IsDomain R] in
 /-- `θ_k = 1` iff `4 ∣ k`: the `D_{2n}` levels `k = 4n − 4`. -/
 theorem ribbonTwist_top_eq_one_iff {ω : Rˣ} {k : ℕ} (hω : IsPrimitiveRoot ω (4 * (k + 2))) :
     ribbonTwist ω k = 1 ↔ 4 ∣ k := by
@@ -56,7 +54,7 @@ theorem ribbonTwist_top_eq_one_iff {ω : Rˣ} {k : ℕ} (hω : IsPrimitiveRoot �
   exact Nat.mul_dvd_mul_iff_right (by omega : 0 < k + 2)
 
 /-- `(ζ − ζ⁻¹)·[m(k+2) + r] = (−1)^m (ζ − ζ⁻¹)[r]`, cleared form, via `ζ^{k+2} = −1`. -/
-theorem qDelta_mul_qInt_shift {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2)))
+theorem qDelta_mul_qInt_shift {ζ : Rˣ} (k : ℕ) (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2)))
     (n : ℕ) (m : ℕ) (r : ℤ) (hn : (n : ℤ) = m * (k + 2) + r) :
     qDelta ζ * qIntBal ζ n =
       (-1) ^ m * (((ζ ^ r : Rˣ) : R) - ((ζ ^ (-r) : Rˣ) : R)) := by
@@ -76,24 +74,24 @@ theorem qDelta_mul_qInt_shift {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 
   ring
 
 /-- **`dim f_k = [k+1] = 1`** at every level. -/
-theorem qdim_top {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) :
+theorem qdim_top {ζ : Rˣ} (k : ℕ) (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) :
     qIntBal ζ (k + 1) = 1 := by
   have h := qDelta_mul_qInt_shift k hζ (k + 1) 1 (-1) (by push_cast; ring)
-  have hne := qDelta_ne_zero k hζ
+  have hne := qDelta_regular k hζ
   have hd : qDelta ζ * qIntBal ζ (k + 1) = qDelta ζ * 1 := by
     rw [h, mul_one]
     unfold qDelta
     simp only [neg_neg, zpow_neg_one, zpow_one, pow_one]
     ring
-  exact mul_left_cancel₀ hne hd
+  exact cancel_regular hne hd
 
 /-- **Simple-current `S`-row:** `S_{k j} = [(k+1)(j+1)] = (−1)^j [j+1] = (−1)^j S_{0 j}`. -/
-theorem sMatrix_top_row {ζ : Rˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k + 2))) (j : ℕ) :
+theorem sMatrix_top_row {ζ : Rˣ} (k : ℕ) (hζ : MathlibExt.RegularRoot ζ (2 * (k + 2))) (j : ℕ) :
     qIntBal ζ ((k + 1) * (j + 1)) = (-1) ^ j * qIntBal ζ (j + 1) := by
   have h := qDelta_mul_qInt_shift k hζ ((k + 1) * (j + 1)) (j + 1) (-((j : ℤ) + 1))
     (by push_cast; ring)
-  have hne := qDelta_ne_zero k hζ
-  apply mul_left_cancel₀ hne
+  have hne := qDelta_regular k hζ
+  apply cancel_regular hne
   rw [h, mul_left_comm, qDelta_mul_qInt]
   simp only [neg_neg]
   push_cast

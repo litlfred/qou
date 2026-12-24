@@ -125,8 +125,13 @@
     "joint_R2": "0.9265690231"
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "439a4f133ba70d86a484ac5edd502af6be4ec056",
     "producer": "computations/qbeta/qbeta_chain_cannot_carry_coulomb_or_surface_probe.py",
-    "elapsed_s": 0.74
-  }
+    "elapsed_s": 1.224
+  },
+  "engine": "python",
+  "computedAt": "2026-12-23T06:37:39.203796+00:00",
+  "scriptFile": "qbeta_chain_cannot_carry_coulomb_or_surface_probe.py",
+  "scriptHash": "56d2be7e865a",
+  "commitSha": "439a4f133ba70d86a484ac5edd502af6be4ec056"
 }

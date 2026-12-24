@@ -1,5 +1,6 @@
 import QOU.Observations.QCltMarkovJonesFaithful
 import QOU.Transcendental.Observations.QCltMarkovJonesLawS
+import QOU.Transcendental.Observations.QCltMarkovJonesLawS.LawSEqJones
 
 /-!
 # Transcendental Measure-Theoretic Layer of `QCltMarkovJonesFaithful`
@@ -29,7 +30,8 @@ variable {q : ℝ} (hq : 0 < q) {δ : ℝ} (hδ : δ = q + q⁻¹)
 theorem rep_injective (n : ℕ) : Function.Injective (rep hq hδ n) := by
   rw [injective_iff_map_eq_zero]
   intro x hx
-  set T := spinMarkovTower q hq.ne' hδ (QCltMarkovJonesFaithful.delta_ne_zero hq hδ)
+  set T := spinMarkovTower (mul_inv_cancel₀ hq.ne') hδ
+    (mul_inv_cancel₀ (QCltMarkovJonesFaithful.delta_ne_zero hq hδ))
   refine nondegenerate_jones hq hδ T n x fun y => ?_
   rw [tau_eq_trM hq hδ T, map_mul, hx, zero_mul, map_zero]
 

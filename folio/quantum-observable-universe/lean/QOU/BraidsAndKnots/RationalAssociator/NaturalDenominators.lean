@@ -37,8 +37,8 @@ remove the one archimedean step of the tower (see `GeneralStep.lean`, audit §17
 That these parts form an associator modulo degree `9` (pentagon in `U(𝔱₄)`, hexagon with
 `exp(X/2)` in `U(𝔱₃)`, inversion) is checked exactly over `ℚ` by
 `computations/rational_associator/even_natural/even_associator.py`; the degrees `2`, `4` agree
-with `phi5Poly` (`ExplicitLevelFive.lean`), see `NaturalDenominatorsLink.lean`. The Lean
-pentagon/hexagon at degree `≥ 6` is the open step of `GeneralStep.lean` and is not claimed here.
+with `phi5Poly` (`ExplicitLevelFive.lean`), see `NaturalDenominatorsLink.lean`. The Lean proof
+of the four associator laws for these parts is `KZLevelTen.lean` (`assocU4_ten`, `GL_ten`).
 -/
 
 namespace QOU.BraidsAndKnots.RationalAssociator.Natural

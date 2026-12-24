@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of nucleon Borromean topology",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-nucleon-borromean-topology"
+    "papers/quantum-observable-universe/blocks/lem-nucleon-borromean-topology",
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume"
   ],
   "text": "nucleon-borromean-topology-proof.md",
   "provenance": "authored"

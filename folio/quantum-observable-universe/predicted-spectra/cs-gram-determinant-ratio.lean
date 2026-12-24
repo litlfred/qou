@@ -1,7 +1,4 @@
 import QOU.MassTheory.GramDetRatioCongruence
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Archimedean.csGramDetRatio
@@ -33,8 +30,6 @@ theorem csGramDetRatio_congr {K : Type*} [Field K]
     csGramDetRatio (Bᵀ * Gcl * B) (Bᵀ * Gq * B) = csGramDetRatio Gcl Gq := by
   unfold csGramDetRatio
   simp only [det_mul, det_transpose]
-  by_cases hG : Gq.det = 0
-  · simp [hG]
-  · field_simp
+  rw [mul_div_mul_right _ _ hB, mul_div_mul_left _ _ hB]
 
 end QOU.Archimedean

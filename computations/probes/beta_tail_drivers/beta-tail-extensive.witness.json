@@ -6,34 +6,39 @@
   },
   "data": {
     "n": 1009,
-    "spearman_A_ddb_all": "0.010667",
-    "n_under_tail": 12,
-    "spearman_A_ddb_underbound_tail": "-0.74825",
+    "spearman_A_ddb_all": "-0.30715",
+    "n_under_tail": 16,
+    "spearman_A_ddb_underbound_tail": "-0.51176",
     "bands": {
       "1-19": {
         "n": 37,
-        "mean_ddb": "-9.6836",
+        "mean_ddb": "-9.8607",
         "frac_negative": "0.9189"
       },
       "20-59": {
         "n": 180,
-        "mean_ddb": "-6.2932",
-        "frac_negative": "0.8278"
+        "mean_ddb": "-7.5766",
+        "frac_negative": "0.9056"
       },
       "60-149": {
         "n": 493,
-        "mean_ddb": "-5.5697",
-        "frac_negative": "0.929"
+        "mean_ddb": "-8.7917",
+        "frac_negative": "0.998"
       },
       "150-399": {
         "n": 299,
-        "mean_ddb": "-5.4878",
-        "frac_negative": "0.8562"
+        "mean_ddb": "-10.744",
+        "frac_negative": "1.0"
       }
     },
-    "P12_confirmed": true,
+    "P12_confirmed": false,
     "P13_confirmed": true
   },
   "q0Anchor": "independent",
-  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only"
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:16.725489+00:00",
+  "scriptFile": "beta_tail_extensive_probe.py",
+  "scriptHash": "6d2cd2a24ce5",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

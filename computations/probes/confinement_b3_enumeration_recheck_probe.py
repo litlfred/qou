@@ -73,15 +73,18 @@ import itertools
 import sys
 from pathlib import Path
 
-import numpy as np
+from mpmath import mp
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import _path_bridge  # noqa: F401, E402
 sys.path.insert(0, str(HERE.parent.parent / "tools" / "pyhecke" / "python"))
 
-from q_parameter import HA, Q as q0  # noqa: E402
-from pyhecke.gram import NF_BASIS, TR_M as CANON_TR_M, z as PG_Z  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
+
+from q_parameter import HA_MP as HA, Q_MP as q0  # noqa: E402
+from pyhecke.gram import NF_BASIS  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q0_stamp import anchor_of_value, pin_value_for_anchor  # noqa: E402
 
@@ -90,6 +93,13 @@ GENS = [0, 1, -1, -2]                      # s0, s1, s0^-1, s1^-1
 B3 = (0, -2, 0, -2, 0, -2)
 MIRROR = (-1, 1, -1, 1, -1, 1)
 NUCLEONS = (("proton", ["u", "u", "d"]), ("neutron", ["u", "d", "d"]))
+_ZERO_TOL = mp.mpf("1e-40")
+
+# Exact high-precision convention-D z and canonical trace vector [1, z, z, z^2, z^2, h*z^2 + z]
+PG_Z_MP = q0**3 / (q0**2 + 1)
+CANON_TR_M_MP = [
+    mp.mpf(1), PG_Z_MP, PG_Z_MP, PG_Z_MP**2, PG_Z_MP**2, HA * PG_Z_MP**2 + PG_Z_MP,
+]
 
 # Verbatim from `fsh-guts/deprecated/computations/confinement-lp.py` so the
 # comparison is against the same arithmetic, not a reimplementation.
@@ -99,8 +109,8 @@ def hecke_mul(t1, t2):
     r: dict = {}
     for w1, c1 in t1.items():
         for w2, c2 in t2.items():
-            r[w1 + w2] = r.get(w1 + w2, 0.0) + c1 * c2
-    return {w: c for w, c in r.items() if abs(c) > 1e-15}
+            r[w1 + w2] = r.get(w1 + w2, mp.mpf(0)) + c1 * c2
+    return {w: c for w, c in r.items() if abs(c) > _ZERO_TOL}
 
 
 def reduce_nf(terms):
@@ -109,15 +119,15 @@ def reduce_nf(terms):
         changed = False
         new: dict = {}
         for word, coeff in terms.items():
-            if abs(coeff) < 1e-15:
+            if abs(coeff) < _ZERO_TOL:
                 continue
             done = False
             for pos in range(len(word) - 1):
                 if word[pos] == word[pos + 1]:
                     i = word[pos]
                     pre, suf = word[:pos], word[pos + 2:]
-                    new[pre + (i,) + suf] = new.get(pre + (i,) + suf, 0.0) + coeff * HA
-                    new[pre + suf] = new.get(pre + suf, 0.0) + coeff
+                    new[pre + (i,) + suf] = new.get(pre + (i,) + suf, mp.mpf(0)) + coeff * HA
+                    new[pre + suf] = new.get(pre + suf, mp.mpf(0)) + coeff
                     done = changed = True
                     break
             if done:
@@ -126,45 +136,45 @@ def reduce_nf(terms):
                 a, b, c = word[pos], word[pos + 1], word[pos + 2]
                 if a == c and abs(a - b) == 1 and (b, a, b) < (a, b, a):
                     nw = word[:pos] + (b, a, b) + word[pos + 3:]
-                    new[nw] = new.get(nw, 0.0) + coeff
+                    new[nw] = new.get(nw, mp.mpf(0)) + coeff
                     done = changed = True
                     break
             if not done:
-                new[word] = new.get(word, 0.0) + coeff
-        terms = {w: c for w, c in new.items() if abs(c) > 1e-15}
+                new[word] = new.get(word, mp.mpf(0)) + coeff
+        terms = {w: c for w, c in new.items() if abs(c) > _ZERO_TOL}
     return terms
 
 
 def to_vec(t):
-    return np.array([t.get(b, 0.0) for b in NF_BASIS])
+    return [t.get(b, mp.mpf(0)) for b in NF_BASIS]
 
 
 def expand_inverse(word):
-    terms = {(): 1.0}
+    terms = {(): mp.mpf(1)}
     for g in word:
         new: dict = {}
         if g >= 0:
             for w, c in terms.items():
-                new[w + (g,)] = new.get(w + (g,), 0.0) + c
+                new[w + (g,)] = new.get(w + (g,), mp.mpf(0)) + c
         else:
             i = -g - 1
             for w, c in terms.items():
-                new[w + (i,)] = new.get(w + (i,), 0.0) + c
-                new[w] = new.get(w, 0.0) - c * HA
-        terms = {w: c for w, c in new.items() if abs(c) > 1e-15}
+                new[w + (i,)] = new.get(w + (i,), mp.mpf(0)) + c
+                new[w] = new.get(w, mp.mpf(0)) - c * HA
+        terms = {w: c for w, c in new.items() if abs(c) > _ZERO_TOL}
     return terms
 
 
 def crossing(ti, tj, gen):
     if ti == tj == "u":
-        return {(gen,): 1.0}
+        return {(gen,): mp.mpf(1)}
     if ti == tj == "d":
-        return {(gen,): 1.0, (): -HA}
-    return {(gen,): 1.0, (): -HA / 2}
+        return {(gen,): mp.mpf(1), (): -HA}
+    return {(gen,): mp.mpf(1), (): -HA / 2}
 
 
 def apply_typed_crossings(vec, types):
-    elem = {NF_BASIS[i]: vec[i] for i in range(6) if abs(vec[i]) > 1e-15}
+    elem = {NF_BASIS[i]: vec[i] for i in range(6) if abs(vec[i]) > _ZERO_TOL}
     for i in range(len(types)):
         for j in range(i + 1, len(types)):
             elem = reduce_nf(hecke_mul(elem, crossing(types[i], types[j],
@@ -173,12 +183,12 @@ def apply_typed_crossings(vec, types):
 
 
 def build_gram(trace_vec):
-    G = np.zeros((6, 6))
+    G = mp.matrix(6, 6)
     for i in range(6):
         for j in range(6):
-            v = to_vec(reduce_nf(hecke_mul({NF_BASIS[i]: 1.0},
-                                           {NF_BASIS[j]: 1.0})))
-            G[i, j] = float(v @ trace_vec)
+            v = to_vec(reduce_nf(hecke_mul({NF_BASIS[i]: mp.mpf(1)},
+                                           {NF_BASIS[j]: mp.mpf(1)})))
+            G[i, j] = sum((v[k] * trace_vec[k] for k in range(6)), mp.mpf(0))
     return G
 
 
@@ -188,18 +198,23 @@ def wstr(w):
 
 
 def gram_check():
-    stale = np.array([1.0, PG_Z, PG_Z, PG_Z ** 2, PG_Z ** 2, PG_Z ** 3])
-    canon = np.array(CANON_TR_M, dtype=float)
+    stale = [mp.mpf(1), PG_Z_MP, PG_Z_MP, PG_Z_MP ** 2, PG_Z_MP ** 2, PG_Z_MP ** 3]
+    canon = list(CANON_TR_M_MP)
     out = {}
     for label, tv in (("stale_power_rule", stale), ("canonical_TR_M", canon)):
         G = build_gram(tv)
-        ev = np.sort(np.linalg.eigvals(G).real)
+        max_asym = max(abs(G[i, j] - G[j, i]) for i in range(6) for j in range(6))
+        eig_vals, _ = mp.eig(G)
+        ev = sorted(mp.re(x) for x in eig_vals)
+        det_val = mp.det(G)
+        _, sv, _ = mp.svd_r(G)
+        rank = sum(1 for s in sv if abs(s) > mp.mpf("1e-25"))
         out[label] = {
-            "trace_vector": [repr(float(x)) for x in tv],
-            "max_abs_asymmetry": repr(float(abs(G - G.T).max())),
-            "eigenvalues": [repr(float(x)) for x in ev],
-            "det": repr(float(np.linalg.det(G))),
-            "rank": int(np.linalg.matrix_rank(G)),
+            "trace_vector": [mp.nstr(x, 25) for x in tv],
+            "max_abs_asymmetry": mp.nstr(max_asym, 25),
+            "eigenvalues": [mp.nstr(x, 25) for x in ev],
+            "det": mp.nstr(det_val, 25),
+            "rank": int(rank),
         }
     return out
 
@@ -207,30 +222,40 @@ def gram_check():
 def enumerate_words():
     b3_vec = to_vec(reduce_nf(expand_inverse(B3)))
     words = [w for L in range(1, 7) for w in itertools.product(GENS, repeat=L)]
+    # Precompute reduced NF vector for each word once (shared across proton & neutron)
+    word_vecs = [(w, to_vec(reduce_nf(expand_inverse(w)))) for w in words]
+    tol_zero = mp.mpf("1e-9")
+    tol_001 = mp.mpf("0.01")
     out = {}
     for name, types in NUCLEONS:
-        target = float(sum(apply_typed_crossings(b3_vec, types)))
+        # Linear map: sum(apply_typed_crossings(v, types)) = sum_i v[i] * w_i
+        # where w_i = sum(apply_typed_crossings(e_i, types)) — exact linearity of H_3(q).
+        col_weights = []
+        for idx in range(6):
+            e_vec = [mp.mpf(1) if k == idx else mp.mpf(0) for k in range(6)]
+            col_weights.append(sum(apply_typed_crossings(e_vec, types), mp.mpf(0)))
+        target = sum((b3_vec[k] * col_weights[k] for k in range(6)), mp.mpf(0))
         rows = []
-        for w in words:
-            v = to_vec(reduce_nf(expand_inverse(w)))
-            d = abs(float(sum(apply_typed_crossings(v, types))) - target)
+        for w, v in word_vecs:
+            net = sum((v[k] * col_weights[k] for k in range(6)), mp.mpf(0))
+            d = abs(net - target)
             rows.append((d, len(w), w))
         rows.sort(key=lambda r: r[0])
         rank = {w: i for i, (_, _, w) in enumerate(rows, 1)}
         out[name] = {
-            "target_net_from_B3": repr(target),
+            "target_net_from_B3": mp.nstr(target, 25),
             "n_words": len(rows),
-            "n_delta_le_1e-9": sum(1 for d, _, _ in rows if d <= 1e-9),
-            "n_delta_le_0.01": sum(1 for d, _, _ in rows if d <= 0.01),
+            "n_delta_le_1e-9": sum(1 for d, _, _ in rows if d <= tol_zero),
+            "n_delta_le_0.01": sum(1 for d, _, _ in rows if d <= tol_001),
             "n_odd_length_delta_le_0.01":
-                sum(1 for d, L, _ in rows if L % 2 and d <= 0.01),
+                sum(1 for d, L, _ in rows if L % 2 and d <= tol_001),
             "n_delta_le_0.01_within_original_lengths_2_4_6":
-                sum(1 for d, L, _ in rows if L in (2, 4, 6) and d <= 0.01),
+                sum(1 for d, L, _ in rows if L in (2, 4, 6) and d <= tol_001),
             "B3_rank": rank[B3],
-            "B3_delta": repr(rows[rank[B3] - 1][0]),
+            "B3_delta": mp.nstr(rows[rank[B3] - 1][0], 25),
             "mirror_rank": rank[MIRROR],
-            "mirror_delta": repr(rows[rank[MIRROR] - 1][0]),
-            "top_12": [{"rank": i, "delta": repr(d), "length": L,
+            "mirror_delta": mp.nstr(rows[rank[MIRROR] - 1][0], 25),
+            "top_12": [{"rank": i, "delta": mp.nstr(d, 25), "length": L,
                         "word": wstr(w)}
                        for i, (d, L, w) in enumerate(rows[:12], 1)],
         }
@@ -238,7 +263,7 @@ def enumerate_words():
 
 
 def main() -> int:
-    print(f"q0 = {q0:.10f}   HA = {HA:.10f}")
+    print(f"q0 = {mp.nstr(q0, 12)}   HA = {mp.nstr(HA, 12)}")
     gram = gram_check()
     for k, v in gram.items():
         print(f"\n{k}: max|G-G^T| = {v['max_abs_asymmetry']}  rank {v['rank']}")
@@ -257,7 +282,7 @@ def main() -> int:
                   f"{e['word']}")
 
     w = WitnessBuilder("confinement-b3-enumeration-recheck-probe",
-                       engine="numpy")
+                       engine="python+mpmath")
     w.set_content_block("prf:confinement-topological")
     w.set_description(
         "Live re-run of prf:confinement-topological part (iii), whose cited "
@@ -286,12 +311,12 @@ def main() -> int:
                             r["n_delta_le_0.01_within_original_lengths_2_4_6"] > 1),
                         expected="True")
     w.add_assertion("stale_trace_makes_gram_asymmetric",
-                    computed=str(float(
-                        gram["stale_power_rule"]["max_abs_asymmetry"]) > 1e-9),
+                    computed=str(mp.mpf(
+                        gram["stale_power_rule"]["max_abs_asymmetry"]) > mp.mpf("1e-9")),
                     expected="True")
     w.add_assertion("canonical_trace_gram_is_symmetric_and_rank_5",
                     computed=str(
-                        float(gram["canonical_TR_M"]["max_abs_asymmetry"]) < 1e-12
+                        mp.mpf(gram["canonical_TR_M"]["max_abs_asymmetry"]) < mp.mpf("1e-12")
                         and gram["canonical_TR_M"]["rank"] == 5),
                     expected="True")
     w.add_parameter("generators", ["s0", "s1", "s0^-1", "s1^-1"])
@@ -317,7 +342,7 @@ def main() -> int:
     # below. The witness went out labelled proton carrying the muon value, and
     # nothing could catch it: a hardcoded label cannot disagree with itself.
     # `q0_anchor_consistency_audit` scored it Q0_FLIP. Bean `qou/ftuv`.
-    anchor = anchor_of_value(q0)
+    anchor = anchor_of_value(mp.nstr(q0, 50))
     stamp = {
         "q0AnchorReason": (
             "HA = q - 1/q enters |dnet| through `crossing` and `reduce_nf`, so "

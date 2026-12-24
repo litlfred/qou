@@ -31,7 +31,7 @@ how every session tracks its work-plan and how agents hand off across sessions.
 - [`epic-continuity-and-stall-handover.md`](epic-continuity-and-stall-handover.md) — write-ahead epic checkpointing at dispatch time (`checkpoint:` / `handover:` / `triage:` / `reentry:` notes on `origin/cat/cat-harness/beans`, never mutating claimed child beans) + 5-step non-destructive stall takeover and returning-agent re-entry via `scripts/swarm-handover-snapshot.py`.
 - [`prepare-merge-auto.md`](prepare-merge-auto.md) & [`integration-watcher.md`](integration-watcher.md) §5g.6 — post-merge bean reconciliation onto `origin/cat/cat-harness/beans`.
 
-**Install the CLI:** [`scripts/install-beans.sh`](../../scripts/install-beans.sh)
+**Install the CLI:** [`cat-harness-tools/scripts/install-beans.sh`](https://github.com/litlfred/cat-harness-tools/blob/main/scripts/install-beans.sh) (the platform's copy, present once `scripts/mount-fsh-guts.sh` has run)
 (idempotent; `go install github.com/hmans/beans@latest`).
 
 ## Post-Merge Bean Closure (`origin/cat/cat-harness/beans` — MANDATORY)
@@ -40,7 +40,7 @@ Because `beans` is stored on orphan branch `origin/cat/cat-harness/beans`
 (checked out at `/private/tmp/qou-beans-latest` and symlinked from `beans/`),
 merging a PR or Merge Train onto `origin/main` does **not** automatically mark
 its beans `completed`. Every `merge-steward` landing (`Process_MergeToMain` /
-`Process_MergeTrain` in `folio-assistant/cat-harness/sdlc/skills/sdlc-core/{merge-to-main,merge-queue,merge-manager-watcher}.md`)
+`Process_MergeTrain` in `cat-harness:sdlc/skills/sdlc-core/{merge-to-main,merge-queue,merge-manager-watcher}.md`)
 MUST run:
 
 ```bash

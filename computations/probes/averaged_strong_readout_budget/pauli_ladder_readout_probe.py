@@ -19,6 +19,7 @@ import averaged_strong_readout_probe as base  # noqa: E402
 from averaged_strong_readout_probe import mp, fmt, set_compute_dps  # noqa: E402
 from isobar_coulomb_probe import ols3  # noqa: E402
 from coulomb_energy import HBAR_C_MEV_FM, R0_FM  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 BANDS = [("A_17_to_56", 17, 56), ("A_57_to_150", 57, 150), ("A_151_plus", 151, 10_000)]
 
@@ -107,7 +108,7 @@ def main():
            "q0Anchor": iso["q0Anchor"], "q0Value": iso["q0Value"],
            "eps_F_MeV": fmt(eps_f, 30), "a_kin_MeV": fmt(a_kin, 30),
            "isobar": isobar, "bands": band_out, "band_rows": brow}
-    (HERE / "pauli-ladder-readout.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "pauli-ladder-readout.witness.json", out, indent=1)  # fills engine/scriptFile/commitSha (I14)
 
 
 if __name__ == "__main__":

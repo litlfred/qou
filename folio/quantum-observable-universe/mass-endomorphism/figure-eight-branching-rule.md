@@ -27,5 +27,3 @@ in Young's lattice), and $h = q - q^{-1}$.*
 *Verified to machine precision ($< 10^{-12}$) against explicit Hoefsmit
 seminormal matrix computation for all 191 partitions at $k = 3$ through
 $k = 11$.*
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

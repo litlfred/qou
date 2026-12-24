@@ -277,7 +277,10 @@ def main() -> int:
             "the AGENTS.md correction of 2026-08-16.)"
         ),
     )
-    wb.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    wb.save(_Q0_STAMP)
     print("\n  Witness: qbeta-ck-sseries-operator-match.witness.json")
     return 0
 

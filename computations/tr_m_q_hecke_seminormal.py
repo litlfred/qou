@@ -657,7 +657,10 @@ def main() -> int:
         },
     )
 
-    out_path = builder.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    out_path = builder.save(_Q0_STAMP)
     print(f"\n  Wrote {out_path}", file=sys.stderr)
     return 0 if all_passed else 1
 

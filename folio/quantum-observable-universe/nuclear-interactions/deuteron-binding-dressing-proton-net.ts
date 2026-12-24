@@ -26,11 +26,11 @@ export default proposition({
     engine: "python+mpmath",
     script: "computations/probes/probe_d_dressing_is_proton_net.py",
     witness: "computations/probes/probe-d-dressing-is-proton-net.witness.json",
-    // "failed", not "verified": the witness's binding_candidate_subpercent
-    // assertion does not hold on the canonical (interleaved Borromean) atom
-    // word. The EXACT identities are unaffected and remain Lean-formalized —
-    // this field reports the state of the cited computation, not of the
-    // proposition. See the 2026-11-20 author note.
-    status: "failed",
+    // "verified" since 2026-12-22. It was "failed" while the witness carried the
+    // binding_candidate_subpercent assertion, which did not hold on the canonical
+    // atom word; that assertion was removed under the 2026-11-25 log-law ruling,
+    // and every remaining (exact) assertion passes. This field reports the cited
+    // computation, not the proposition.
+    status: "verified",
   },
 });

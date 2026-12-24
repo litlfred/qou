@@ -1,48 +1,45 @@
 {
   "engine": "fractions-exact",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:48:00.570866+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T04:06:50.851412+00:00",
+  "commitSha": "dc956ae79414e11136d81b8cac3c49a14613a6b7",
   "assertions": [
     {
       "name": "qstar_truncation_stable_at_quadratic_balance",
-      "computed": 0.001945744564011767,
-      "expected": 0.0,
+      "computed": "0.00194574456401176278655741551229197437942905681390746651650384",
+      "expected": "0",
       "passed": true,
       "tolerance": "0.01",
       "source": "q*(18) matches the 1−9q−28q²=0 root (−9+√193)/56 within 0.01; spread over N≥3 is O(1e-3)"
     },
     {
       "name": "qstar_is_not_a_substrate_quantity",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": "0.5",
       "source": "q* misses q₀−1, ℏ_q, ℏ_q², 1/q₀, radius all by ≫1% (locked before compute)"
     },
     {
       "name": "offset_inaccessible_at_q0_no_c3_relation",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": "0.5",
       "source": "partial sums o_N(q₀) diverge (q₀≫R, q₀>1); c_3 hook via q₀ evaluation impossible; no derived o↔c_3 relation; not wired"
     },
     {
       "name": "offset_not_bar_covariant_q1_vanishing_only_trivial",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": "0.5",
       "source": "o(0)=1≠0 ⇒ o is not f(q)−f(q⁻¹); its q=1 vanishing is not delivered by the bar-fixed-point argument (that gives the trivial vanishing of a genuine bar-odd object, a different object from the DT datum)"
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 57,
   "computation": "saddle-offset-zero-location",
   "scriptFile": "saddle_offset_zero_location_probe.py",
-  "scriptHash": "8c36fb0ba391",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "7c27a7418d25",
+  "scriptCommitSha": "dc956ae79414e11136d81b8cac3c49a14613a6b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,14 +47,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -91,60 +86,60 @@
         "27844"
       ],
       "qstar_by_order": {
-        "2": 0.08736507124017506,
-        "3": 0.08861411644505279,
-        "4": 0.08921029148960374,
-        "5": 0.08930786545345862,
-        "6": 0.08931205154466662,
-        "7": 0.08931116036461073,
-        "8": 0.08931087136253832,
-        "9": 0.08931082180464958,
-        "10": 0.08931081621112202,
-        "11": 0.08931081579137418,
-        "12": 0.08931081579435257,
-        "13": 0.08931081580209327,
-        "14": 0.08931081580387312,
-        "15": 0.08931081580414804,
-        "16": 0.08931081580418296,
-        "17": 0.08931081580418657,
-        "18": 0.08931081580418684
+        "2": "0.0873650712401750805077240543040813290949534528987094879906501",
+        "3": "0.0886141164450527953226691842845467722659076282884294613306412",
+        "4": "0.0892102914896037593141415783859140129505365863557570958803771",
+        "5": "0.0893078654534586211510439132694333189471968713055641560557577",
+        "6": "0.0893120515446666126289172339159363325839064015348741158343334",
+        "7": "0.0893111603646107212073194076744361850703963067120582096651397",
+        "8": "0.0893108713625383289056756294661194329188459610942392977420806",
+        "9": "0.0893108218046495847379207503622737198477419983116275334188202",
+        "10": "0.0893108162111220275693576849541260282129982010642558175500644",
+        "11": "0.0893108157913741911456070495762915767558865662934847016289834",
+        "12": "0.0893108157943525825484943203980166410022804575546885617706060",
+        "13": "0.0893108158020932572292768720156667348619239230170891065885254",
+        "14": "0.0893108158038731246447267049216390317882273722820026031188774",
+        "15": "0.0893108158041480325484259840982224844268610821915375857773794",
+        "16": "0.0893108158041829602862466876443844062289569971999792593033782",
+        "17": "0.0893108158041865627208940246666090322177883649967185206568830",
+        "18": "0.0893108158041868432942814698163733034743825097126169545071540"
       },
-      "qstar_final": 0.08931081580418684,
-      "q_quad_prediction": 0.08736507124017508,
+      "qstar_final": "0.0893108158041868432942814698163733034743825097126169545071540",
+      "q_quad_prediction": "0.0873650712401750805077240543040813290949534528987094879906501",
       "q_quad_closed_form": "(-9 + sqrt(193)) / 56",
-      "spread_over_N_ge_3": 0.0006979350996138278,
+      "spread_over_N_ge_3": "0.000697935099613817306248049631389560317998773246444654503692139",
       "truncation_stable": true,
-      "radius_estimate_root_test": 0.5663311701115493
+      "radius_estimate_root_test": "0.566331170111549256234790249057165366134000624946114404056599"
     },
     "Q1_substrate_candidates": {
       "q0 − 1": {
-        "value": "0.109978582751380807591669095610768879874499121873578736072814240181799",
-        "rel_err_vs_qstar": "0.1879253799252516277162743392991595853138133987904889004295888606981412",
+        "value": "0.109978582751380807591669095610768879874499121873578736072814",
+        "rel_err_vs_qstar": "0.187925379925251632742280808128161033930529653800360745732098",
         "match_1pct": false
       },
       "ℏ_q = 1 − 1/q0": {
-        "value": "0.09908171604425850783917711751890606398525837338944581930888181427717694",
-        "rel_err_vs_qstar": "0.09861456412106478386923980114170070253493041844380921292958886069814118",
+        "value": "0.0990817160442585078391771175189060639852583733894458193088818",
+        "rel_err_vs_qstar": "0.0986145641210647894479993383117877304561471440877437912249439",
         "match_1pct": false
       },
       "ℏ_q²": {
-        "value": "0.009817186454275073810569057179564252889049284575397946170427499242360122",
-        "rel_err_vs_qstar": "8.097394270768363766346896683243585248006349550550468791327076373185705",
+        "value": "0.00981718645427507381056905717956425288904928457539794617042750",
+        "rel_err_vs_qstar": "8.09739427076836371004226491164479661503666274489970188724835",
         "match_1pct": false
       },
       "1/q0": {
-        "value": "0.9009182839557414921608228824810939360147416266105541806911181857228231",
-        "rel_err_vs_qstar": "0.9008669072492990644979924641072679066928853457762007860590374583958096",
+        "value": "0.900918283955741492160822882481093936014741626610554180691118",
+        "rel_err_vs_qstar": "0.900866907249299065111536531515983217238841266264256070104905",
         "match_1pct": false
       },
       "q0": {
-        "value": "1.109978582751380807591669095610768879874499121873578736072814240181799",
-        "rel_err_vs_qstar": "0.9195382530870046720673465924219809826117218908677258265851728520418694",
+        "value": "1.10997858275138080759166909561076887987449912187357873607281",
+        "rel_err_vs_qstar": "0.919538253087004672565331938203102503407575227259107638590704",
         "match_1pct": false
       },
       "series radius R_est": {
-        "value": 0.5663311701115493,
-        "rel_err_vs_qstar": 0.8422993108668282,
+        "value": "0.566331170111549256234790249057165366134000624946114404056599",
+        "rel_err_vs_qstar": "0.842299310866828239890517961464338799892277444347770535495890",
         "match_1pct": false
       }
     },
@@ -154,33 +149,33 @@
       "reading": "q* is the DT expansion's own root (set by low-order Stokes coeffs {9,28}), NOT a substrate quantity"
     },
     "Q3_c3_hook": {
-      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+      "q0": "1.10997858275138080759166909561076887987449912187357873607281",
       "offset_at_q0_partial_sums": {
-        "2": "-43.48727596143181734387954823949473309466157193853820306618736209432014",
-        "5": "559.3802431486977521839001230689859574378965559346006632851052185089318",
-        "10": "-12829.87842380957614065860974639197811550756717356050143016930449080587",
-        "14": "47119.43160241587018655116808818320579553262749726382176804358710895363",
-        "18": "657169.4048357420550211607523309815037014121520911964761478421860898539"
+        "2": "-43.4872759614318173438795482394947330946615719385382030661874",
+        "5": "559.380243148697752183900123068985957437896555934600663285105",
+        "10": "-12829.8784238095761406586097463919781155075671735605014301693",
+        "14": "47119.4316024158701865511680881832057955326274972638217680436",
+        "18": "657169.404835742055021160752330981503701412152091196476147842"
       },
       "diverges_at_q0": true,
       "offset_q0_inaccessible": true,
-      "o0_datum": 1.0,
-      "c3_qbeta": -2.0,
-      "o0_over_c3": -0.5,
+      "o0_datum": "1",
+      "c3_qbeta": "-2",
+      "o0_over_c3": "-0.500000000000000000000000000000000000000000000000000000000000",
       "wired": false,
       "note": "offset series is q->0-anchored (R~0.57); q0>1 far outside domain — no direct evaluation, no derived c_3 relation, nothing wired"
     },
     "Q3_borel_structure": {
       "geometric_fit": {
-        "intercept": 2.381042705678179,
-        "slope": 0.46405349132245594,
-        "r2": 0.8869993086129437,
-        "implied_radius": 0.6287299219725891
+        "intercept": "2.38104270567817972198536660711284029625511858096391667924539",
+        "slope": "0.464053491322455919869235220189711989099535422415641857211710",
+        "r2": "0.886999308612943803147552741066293612382381765408260921475771",
+        "implied_radius": "0.628729921972589204885412806513799180873129496388374435873047"
       },
       "factorial_fit": {
-        "intercept": 3.4363413207105897,
-        "slope": 0.14588221115954564,
-        "r2": 0.8690908002932204
+        "intercept": "3.43634132071059024738498806545372410536790902296700670612872",
+        "slope": "0.145882211159545642673376183962277482276226294404619363899833",
+        "r2": "0.869090800293220392904709093076802492217881015621283914000685"
       },
       "geometric_wins": true,
       "borel_c3_connection_possible": false,
@@ -197,7 +192,7 @@
       "note": "q~0.08 does NOT refute a fibre-level q=1 centring — it is an archimedean-series feature (AGENTS.md Im(q) fibre/observable distinction). Lean barAntisym_const_zero is the archimedean-coefficient obstruction (o(0)=1!=0)."
     },
     "Q2_bar_covariance": {
-      "o0": 1.0,
+      "o0": "1",
       "is_bar_covariant_f_of_q_minus_f_of_qinv": false,
       "reasoning": "g(1/q)=−g(q) forces g(0)=0; o(0)=1≠0 ⇒ not bar-covariant",
       "q1_vanishing_delivered_by_fixed_point_argument": false,
@@ -213,7 +208,7 @@
       "wired_to_production": false,
       "discipline": "no fit; no c_k wired; no axiomatization; scope-(a); avoids all qou-fk19 red-flags"
     },
-    "verdict": "OFFSET-ZERO LOCATION [scope-(a), honest negative on the substrate reading]. (Q1) The zero-crossing q* is truncation-STABLE at q* = 0.08931 (spread over N>=3 = 7.0e-04), pinned by the quadratic balance 1-9q-28q^2=0 => q_quad=(-9+sqrt(193))/56=0.08737. But it is NOT a substrate quantity: it misses q0-1, hbar_q, hbar_q^2, 1/q0 and the series radius all by >>1% (closest is hbar_q at ~9.9%) — q* is set by the DT expansion's own low-order Stokes coefficients {9,28} (which encode the {3,4} datum), carrying NO independent substrate meaning. (Q3) The offset series CANNOT be evaluated at q0 (q0~1.110 >> radius R~0.57, and q0>1): the partial sums diverge, so the c_3-odd hook via direct q0 evaluation is inaccessible; the q->0 datum o(0)=1 has no clean/derived relation to Q_beta c_3=-2, and nothing is wired. (Q2) The certified o(q)=c+ - c- has o(0)=1!=0, so it is a cross-chirality difference, NOT a bar-covariant f(q)-f(q^-1); its q=1 vanishing is therefore NOT delivered by the bar-fixed-point argument. 'Origin-centred only at q=1' is recoverable ONLY as the TRIVIAL vanishing of any genuinely bar-odd object at the fixed point q=q^-1=1 (already #4577's gate applied to q itself) — a DIFFERENT object from the DT {3,4} offset, which lives at q->0 with its own root at q*~0.089. VERDICT: q~0.08 is the DT-series' own convergence-region root with no substrate meaning; the specific 'DT saddle-offset vanishes AT q=1' claim is REFUTED as an independent reading (scope-(a): a narrowing of the picture, invoking no proved invariant to exclude an ingredient). (Q3-refined, post-steering) The offset coeffs grow GEOMETRICALLY (finite radius ~0.63, geometric R^2 >= factorial R^2): the offset is on the RESUMMED (convergent Stokes-constant Z[q^±]) side of the Borel transform, whereas c_3 is a coefficient of the DIVERGENT perturbative Phi_5_2 (Fantini-Wheeler Borel domain) — opposite sides, so no direct Borel-level offset<->c_3 identity. (Q2-reconcile) The owner's 'centred at q=1' is most naturally a FIBRE-level statement (bar-fixed point of formal q, where a bar-covariant Habiro element vanishes by construction) — consistent with, but a different object from, the archimedean q->0 DT offset this probe measures; q~0.08 is an archimedean-series feature, not a refutation of a fibre-level q=1 centring. No fit; no c_k wired; scope-(a)."
+    "verdict": "OFFSET-ZERO LOCATION [scope-(a), honest negative on the substrate reading]. (Q1) The zero-crossing q* is truncation-STABLE at q* = 0.089311 (spread over N>=3 = 0.0007), pinned by the quadratic balance 1-9q-28q^2=0 => q_quad=(-9+sqrt(193))/56=0.087365. But it is NOT a substrate quantity: it misses q0-1, hbar_q, hbar_q^2, 1/q0 and the series radius all by >>1% (closest is hbar_q at ~9.9%) — q* is set by the DT expansion's own low-order Stokes coefficients {9,28} (which encode the {3,4} datum), carrying NO independent substrate meaning. (Q3) The offset series CANNOT be evaluated at q0 (q0~1.110 >> radius R~0.57, and q0>1): the partial sums diverge, so the c_3-odd hook via direct q0 evaluation is inaccessible; the q->0 datum o(0)=1 has no clean/derived relation to Q_beta c_3=-2, and nothing is wired. (Q2) The certified o(q)=c+ - c- has o(0)=1!=0, so it is a cross-chirality difference, NOT a bar-covariant f(q)-f(q^-1); its q=1 vanishing is therefore NOT delivered by the bar-fixed-point argument. 'Origin-centred only at q=1' is recoverable ONLY as the TRIVIAL vanishing of any genuinely bar-odd object at the fixed point q=q^-1=1 (already #4577's gate applied to q itself) — a DIFFERENT object from the DT {3,4} offset, which lives at q->0 with its own root at q*~0.089. VERDICT: q~0.08 is the DT-series' own convergence-region root with no substrate meaning; the specific 'DT saddle-offset vanishes AT q=1' claim is REFUTED as an independent reading (scope-(a): a narrowing of the picture, invoking no proved invariant to exclude an ingredient). (Q3-refined, post-steering) The offset coeffs grow GEOMETRICALLY (finite radius ~0.63, geometric R^2 >= factorial R^2): the offset is on the RESUMMED (convergent Stokes-constant Z[q^±]) side of the Borel transform, whereas c_3 is a coefficient of the DIVERGENT perturbative Phi_5_2 (Fantini-Wheeler Borel domain) — opposite sides, so no direct Borel-level offset<->c_3 identity. (Q2-reconcile) The owner's 'centred at q=1' is most naturally a FIBRE-level statement (bar-fixed point of formal q, where a bar-covariant Habiro element vanishes by construction) — consistent with, but a different object from, the archimedean q->0 DT offset this probe measures; q~0.08 is an archimedean-series feature, not a refutation of a fibre-level q=1 centring. No fit; no c_k wired; scope-(a)."
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

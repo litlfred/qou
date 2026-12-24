@@ -13,7 +13,6 @@ namespace QOU.Archimedean.BalancedKernelTightness
 
 open MeasureTheory Filter Topology
 open QOU.MathlibExt.FrechetShohat
-open QOU.Archimedean.BalancedKernelConfluence
 
 /-- A convergent real sequence is bounded above — the uniform-bound step
 for a family whose second moments converge (Mathlib's

@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Confinement.FigureEightVolumeBridge
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 
 /-!
 # Explicit Clausen Spelling of `FigureEightVolumeBridge` (`ℝ` Companion)

@@ -109,7 +109,7 @@ def _last_digit_unit(s: str) -> mpf:
 
 
 def main() -> int:
-    mp.dps = COMPUTE_DPS
+    set_compute_dps(COMPUTE_DPS)
     n = lambda x, d=OUT_DPS: mp.nstr(x, d)  # noqa: E731
 
     m_e = mpf(CS.M_E_MEV)

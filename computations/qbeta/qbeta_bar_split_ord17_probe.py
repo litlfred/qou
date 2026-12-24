@@ -60,7 +60,6 @@ from qbeta_ck_sseries_exact_rational import (  # noqa: E402
     ser_log1, ser_cos0, rat_series, load_net_symbolic,
 )
 
-mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
 
 
@@ -89,6 +88,11 @@ def u_adic_match(f, u_ser, kmax):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(f" 08ds — ORD={ORD} bar-split: E(u~) persistence + h^3 discriminant")

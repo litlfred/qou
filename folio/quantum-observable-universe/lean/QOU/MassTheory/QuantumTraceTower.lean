@@ -19,7 +19,7 @@ brick supplies the two **dimension-general** facts about the weighted quantum tr
 The quantum trace is `qtr D X = tr(D·X)` with `D` the μ-weight (`μ = diag(q, 1/q)`). Two models:
 the abstract Kronecker model (any index types) for multiplicativity, and the explicit
 `Fin n → Fin 2` spin-configuration model (diagonal weight) for the `[2]^n` tower, which avoids a
-reindexed Kronecker power. Everything is over a generic field (§7c); sorry-free.
+reindexed Kronecker power. Everything is over a generic commutative ring (§7c), with `q` a unit; sorry-free.
 
 Scope: this is brick 2. The Brunnian word `ρ(w_n)` as a concrete operator, the `e_{n-1}` embedding
 `qtr(e_{n-1}) = [2]^{n-1}`, and the composing induction are brick 3+ (Mathlib has no knot theory).
@@ -34,7 +34,7 @@ namespace QOU.MassTheory.QuantumTraceTower
 open Matrix
 open scoped Kronecker
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Weighted quantum trace `qtr D X = tr(D · X)`; `D` is the diagonal μ-weight. -/
 def qtr {a : Type*} [Fintype a] [DecidableEq a] (D X : Matrix a a K) : K := (D * X).trace
@@ -65,20 +65,20 @@ theorem qtr_kron_one {a b : Type*} [Fintype a] [DecidableEq a] [Fintype b] [Deci
   rw [← Matrix.one_kronecker_one (α := K), qtr_kron]
 
 /-- The diagonal μ-weight on one strand: `μ = diag(q, 1/q)` as a function `Fin 2 → K`. -/
-def muDiag (q : K) : Fin 2 → K := ![q, 1/q]
+def muDiag (q : Kˣ) : Fin 2 → K := ![(q : K), (↑q⁻¹ : K)]
 
 /-- The sum of the μ-weights over one strand is `[2] = q + 1/q`. -/
-theorem sum_muDiag (q : K) : (∑ b : Fin 2, muDiag q b) = q + 1/q := by
+theorem sum_muDiag (q : Kˣ) : (∑ b : Fin 2, muDiag q b) = (q : K) + ↑q⁻¹ := by
   rw [Fin.sum_univ_two]; simp [muDiag]
 
 /-- Diagonal quantum trace on `n` strands: `qtrDiag X = ∑_f (∏ i μ(f i))·X_{f,f}`, indexed by the
 spin configurations `f : Fin n → Fin 2`. -/
-def qtrDiag (q : K) {n : ℕ} (X : Matrix (Fin n → Fin 2) (Fin n → Fin 2) K) : K :=
+def qtrDiag (q : Kˣ) {n : ℕ} (X : Matrix (Fin n → Fin 2) (Fin n → Fin 2) K) : K :=
   ∑ f : Fin n → Fin 2, (∏ i, muDiag q (f i)) * X f f
 
 /-- **The loop tower: `qtr(1) = [2]^n`.** The free-strand factor at every `n`. -/
-theorem qtrDiag_one (q : K) (n : ℕ) :
-    qtrDiag q (1 : Matrix (Fin n → Fin 2) (Fin n → Fin 2) K) = (q + 1/q) ^ n := by
+theorem qtrDiag_one (q : Kˣ) (n : ℕ) :
+    qtrDiag q (1 : Matrix (Fin n → Fin 2) (Fin n → Fin 2) K) = ((q : K) + ↑q⁻¹) ^ n := by
   unfold qtrDiag
   simp only [Matrix.one_apply_eq, mul_one]
   have h : (∑ f : Fin n → Fin 2, ∏ i, muDiag q (f i))

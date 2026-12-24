@@ -217,15 +217,16 @@ theorem electroweak_boson_thresholds_master
     hpa_pos (sq_pos_of_pos hv_pos) hdr_pos hq_pos hh_ne (ne_of_gt inst.c_loop_pos)).1
   exact ⟨h1, h2, hsin_bounds, h4, h5, h6⟩
 
-/-- Existence of a positive root `α_v ∈ (0, 1]` for `a₃ * x³ - a₂ * x² + a₁ * x - 1 = 0` whenever
-`0 ≤ a₃`, `a₂ < 1`, and `2 < a₁`. -/
-theorem exists_pos_ew_cubic_root (a₃ a₂ a₁ : ℝ)
-    (ha3 : 0 ≤ a₃) (ha2 : a₂ < 1) (ha1 : 2 < a₁) :
-    ∃ r : ℝ, 0 < r ∧ a₃ * r ^ 3 - a₂ * r ^ 2 + a₁ * r - 1 = 0 := by
-  let f : ℝ → ℝ := fun x => a₃ * x ^ 3 - a₂ * x ^ 2 + a₁ * x - 1
+/-- Positive root of the electroweak cubic `−s·a₃ r³ + s·a₂ r² + a₁ r − 1` for either loop sign
+`s = ±1` (`ewLoopSign`; `+1` by owner ruling 2026-12-19, `−1` is the recorded fallback), when
+`0 ≤ a₃ < 1`, `0 ≤ a₂ < 1` and `a₁ > 2`: the cubic is `−1` at `0` and positive at `1`. -/
+theorem exists_pos_ew_cubic_root (s a₃ a₂ a₁ : ℝ) (hs : s = 1 ∨ s = -1)
+    (ha3 : 0 ≤ a₃) (ha3' : a₃ < 1) (ha2 : 0 ≤ a₂) (ha2' : a₂ < 1) (ha1 : 2 < a₁) :
+    ∃ r : ℝ, 0 < r ∧ -(s * a₃) * r ^ 3 + s * a₂ * r ^ 2 + a₁ * r - 1 = 0 := by
+  let f : ℝ → ℝ := fun x => -(s * a₃) * x ^ 3 + s * a₂ * x ^ 2 + a₁ * x - 1
   have hcont : Continuous f := by continuity
   have hf0 : f 0 = -1 := by simp [f]
-  have hf1 : 0 ≤ f 1 := by dsimp only [f]; linarith
+  have hf1 : 0 ≤ f 1 := by dsimp only [f]; rcases hs with rfl | rfl <;> linarith
   obtain ⟨r, hr_mem, hr_eq⟩ :=
     intermediate_value_Icc (zero_le_one' ℝ) hcont.continuousOn
       (by rw [hf0]; exact ⟨by norm_num, hf1⟩)
@@ -318,12 +319,22 @@ noncomputable def trivialModel :
     have hm3 : 16 < q * qIntBal q 4 * qIntBal q 6 * qIntBal q 8 := by nlinarith
     have hz_pos : 0 < 1 / Real.pi := div_pos zero_lt_one hπ_pos
     linarith
+  have hc94 : ewLoopContraction q = 9 / 4 := by
+    unfold ewLoopContraction; rw [Ring.inverse_eq_inv']; dsimp only [q]; norm_num
+  have ha2_small : ewHabiroNorm q < 4 / 9 := by
+    unfold ewHabiroNorm
+    have hpi2 : (2 : ℝ) ≤ Real.pi := Real.two_le_pi
+    rw [hq2_val, div_lt_iff₀ (by linarith)]
+    linarith
+  have ha3_lt1 : ewLoopContraction q * ewHabiroNorm q < 1 := by
+    rw [hc94]; linarith
   obtain ⟨α_v, hα_v_pos, hα_v_eq⟩ :=
-    exists_pos_ew_cubic_root (ewLoopContraction q * ewHabiroNorm q) (ewHabiroNorm q)
-      (ewFixedPointConst q) ha3_nonneg ha2_lt1 ha1_gt2
+    exists_pos_ew_cubic_root ewLoopSign (ewLoopContraction q * ewHabiroNorm q) (ewHabiroNorm q)
+      (ewFixedPointConst q) ewLoopSign_cases ha3_nonneg ha3_lt1 ha2_nonneg ha2_lt1 ha1_gt2
   have hew_fp : IsElectroweakVevFixedPoint q α_v := by
     rw [ewFixedPoint_iff_cubic q α_v (ne_of_gt hα_v_pos)]
-    exact hα_v_eq
+    unfold ewFixedPointCubic
+    linear_combination hα_v_eq
   refine ⟨q, delta_B3, α_em, α_v, 1, 0, 1,
     ⟨by dsimp only [q]; norm_num, hdelta_nonneg, hα_em_pos, hα_v_pos,
       zero_lt_one, zero_lt_one, zero_lt_one, hem_fp, hew_fp⟩⟩

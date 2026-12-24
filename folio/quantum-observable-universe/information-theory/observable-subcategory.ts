@@ -8,7 +8,7 @@ export default definition({
     "observable-subcategory", "bundle-category",
     "degree-zero", "frobenius-pairing",
   ],
-  lean: { ref: "qou:QOU.Core.ObservableSubcategory",
+  lean: { ref: "qou:QOU.Observable",
     validation: "leanok",
   },
   uses: [

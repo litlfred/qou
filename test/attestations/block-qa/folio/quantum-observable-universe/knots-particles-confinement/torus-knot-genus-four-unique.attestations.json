@@ -86,6 +86,23 @@
         "reviewed_at": "2026-12-09T23:27:22.674Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Fixed table header formula c = (m-1)n = min(m(n-1), (m-1)n) for m <= n and added co-located torus-knot-genus-four-unique.lean (verified exit 0, sorry-free) proving QOU.Archimedean.TorusKnotGenusFour.torus_knot_genus_four_unique_iff: K.genus = 4 <-> (2, 9) or (3, 5), crossingNumber = min(m(n-1), (m-1)n), and concrete genus-4 instances T_{2,9} (c=9) and T_{3,5} (c=10)."
+      },
+      {
+        "field_hash": {
+          "md": "02a9d8378e8b",
+          "ts": "7a1b45b3be51",
+          "lean": "a3295ad1eab8",
+          "lean_statement": "53c3256464e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "675f8a8b2c233dedd9dc860743879e4e54e00357",
+        "evidence": "Statement unchanged since the last pass; the genus formula now refers to prop:positive-braid-genus (Lean: seifertGenus_torus), which proves the formula that TorusKnot.genus uses. torus_knot_genus_four_unique_iff gives the classification and the crossing-number formula.",
+        "notes": "Diff read against the Lean theorem."
       }
     ],
     "proof-statement-integrity": [

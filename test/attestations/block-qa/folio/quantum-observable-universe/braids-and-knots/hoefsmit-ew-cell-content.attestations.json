@@ -92,6 +92,22 @@
           "reviewed_at": "2026-12-07T23:45:50.880Z",
           "md": "6ee21db81e47"
         }
+      },
+      {
+        "field_hash": {
+          "md": "18e8f478da80",
+          "ts": "dfb010d63158",
+          "lean": "572b29bc0e24",
+          "lean_statement": "dc29103294c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "60b48563ee0772344189732e0f0ee13c5a3ba32e",
+        "evidence": "Items 1-4 unchanged. Item 5 against the last conjunct: isPure_iff is the equivalence of non-exchangeable k,k+1 with axial distance 1 or -1 at k=1,3,5; card_isPure gives 20; tableau_multiplicities gives 4,2,1,3,3,1,2,4 in the order of the table (PurePattern.signs). The proof's domino recursion is card_pattern_cons."
       }
     ],
     "milnor-amalgamated-flow": [
