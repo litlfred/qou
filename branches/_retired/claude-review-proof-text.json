@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-review-proof-text",
+  "branch": "claude/review-proof-text",
+  "pr": 18477,
+  "prClosedAt": "2026-12-24T00:57:47Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T18:40:21Z",
+    "commit": "668e4585572184a78d0eb048f0125aa37eacb6c7",
+    "base": "1a80350ac26985f28745e0a540e57d189a3ca276",
+    "builder": "agent"
+  }
+}

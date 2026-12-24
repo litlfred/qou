@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-review-math-corrections",
+  "branch": "claude/review-math-corrections",
+  "pr": 18562,
+  "prClosedAt": "2026-12-24T00:57:50Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-24T00:16:46Z",
+    "commit": "f2012ff8ad0bfc5da0f94e203b2b112ddff7de79",
+    "base": "76b381009ce2bb22a63158f7cc8b06470011db08",
+    "builder": "agent"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-status-notes-prose",
+  "branch": "claude/status-notes-prose",
+  "pr": 18494,
+  "prClosedAt": "2026-12-24T00:57:53Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T20:15:12Z",
+    "commit": "0161c0b25289baf32e800e61cda7eafba77d0541",
+    "base": "eb95b7524054456ad5c638e127b8e890c63b27d6",
+    "builder": "agent"
+  }
+}
