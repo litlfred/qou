@@ -26,7 +26,7 @@
     "asymmetry",
     "r-matrix"
   ],
-  "leanRef": "qou:QOU.Braiding.skein_crossing_asymmetry",
+  "leanRef": "qou:QOU.Braiding.skein_crossing_asymmetry_ratio",
   "text": "skein-crossing-asymmetry-prop.md",
   "leanSource": "skein-crossing-asymmetry-prop.lean",
   "provenance": "authored"

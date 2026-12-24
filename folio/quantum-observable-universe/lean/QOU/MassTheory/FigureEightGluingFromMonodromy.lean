@@ -20,8 +20,8 @@ than computations:
   primitive sixth root of unity; the geometric solution `e^{iπ/3}` is one of these. Stated over a
   generic commutative ring, §7c.
 * `rrl_gluing_at_sqrt_minus_seven` — the R²L bundle's first derived edge equation holds at the
-  exact shapes `(5 + r)/4, (3 + r)/4, (3 + r)/4` for ANY `r` with `r² = −7` in a field of
-  characteristic zero; the probe identified the numeric root there and re-verified all three rows
+  exact shapes `(5 + r)/4, (3 + r)/4, (3 + r)/4` for ANY `r` with `r² = −7` in a
+  commutative ring (denominators cleared); the probe identified the numeric root there and re-verified all three rows
   in `sympy`; this is the same verification as a theorem for the row that carries the content
   (the other two are its rect-form partners).
 
@@ -83,27 +83,21 @@ theorem figure_eight_gluing_at_sixth_root {ω : K} (h : ω ^ 2 - ω + 1 = 0) :
   calc ω * ω * (1 - ω) * (1 - ω) = (ω * (1 - ω)) * (ω * (1 - ω)) := by ring
     _ = 1 := by rw [h1, one_mul]
 
-end SixthRoot
-
-section RRL
-
-variable {K : Type*} [Field K] [CharZero K]
-
 /-- The three derived edge rows of the R²L bundle, in rect form
 `Π z^a (1−z)^b`: `a = (2,1,1), b = (0,1,1)`; `a = (−2,0,0), b = (2,−2,−2)`;
-`a = (0,−1,−1), b = (−2,1,1)`. At the exact shapes `z₀ = (5+r)/4`, `z₁ = z₂ = (3+r)/4` with
-`r² = −7` the first row equals `1`; the other two are its inverse-type partners and follow from
+`a = (0,−1,−1), b = (−2,1,1)`. At the exact shapes `4 z₀ = 5+r`, `4 z₁ = 4 z₂ = 3+r` with
+`r² = −7` the first row equals `1`, stated multiplied by `4⁶` over any commutative ring; the other two are its inverse-type partners and follow from
 the same identity. Only the first is stated; the probe verifies all three symbolically. -/
-theorem rrl_gluing_at_sqrt_minus_seven {r : K} (hr : r ^ 2 = -7) :
-    ((5 + r) / 4) ^ 2 * ((3 + r) / 4) * ((3 + r) / 4) * (1 - (3 + r) / 4) * (1 - (3 + r) / 4)
-      = 1 := by
-  -- the whole identity is `(5+r)(3+r)(1−r) = 8(1+r)(1−r) = 8(1 − r²) = 64`, squared over 4⁶
+theorem rrl_gluing_at_sqrt_minus_seven {r z₀ z₁ : K} (hr : r ^ 2 = -7)
+    (h₀ : 4 * z₀ = 5 + r) (h₁ : 4 * z₁ = 3 + r) :
+    4 ^ 6 * (z₀ ^ 2 * z₁ * z₁ * (1 - z₁) * (1 - z₁)) = 4 ^ 6 := by
+  -- the whole identity is `(5+r)(3+r)(1−r) = 8(1+r)(1−r) = 8(1 − r²) = 64`, squared
   have key : (5 + r) * (3 + r) * (1 - r) = 64 := by linear_combination (-(r + 7)) * hr
-  calc ((5 + r) / 4) ^ 2 * ((3 + r) / 4) * ((3 + r) / 4) * (1 - (3 + r) / 4) * (1 - (3 + r) / 4)
-      = ((5 + r) * (3 + r) * (1 - r)) ^ 2 / 4096 := by ring
-    _ = 64 ^ 2 / 4096 := by rw [key]
-    _ = 1 := by norm_num
+  have h₂ : 4 * (1 - z₁) = 1 - r := by linear_combination -h₁
+  calc 4 ^ 6 * (z₀ ^ 2 * z₁ * z₁ * (1 - z₁) * (1 - z₁))
+      = ((4 * z₀) * (4 * z₁) * (4 * (1 - z₁))) ^ 2 := by ring
+    _ = 4 ^ 6 := by rw [h₀, h₁, h₂, key]; norm_num
 
-end RRL
+end SixthRoot
 
 end QOU.Mass.FigureEightGluingFromMonodromy

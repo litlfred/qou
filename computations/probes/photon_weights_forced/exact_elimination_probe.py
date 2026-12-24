@@ -14,6 +14,9 @@ total count of eight genuine solutions is exact except for that one numerical st
 Usage: python3 -I exact_elimination_probe.py [q]   (default q = 11/10). Bean qou-99qc.
 """
 import sys, sympy as sp, mpmath as mp
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from exact_algebraic import all_roots_mp  # noqa: E402
 q = sp.Rational(sys.argv[1]) if len(sys.argv) > 1 else sp.Rational(11, 10)
 a, b, c = sp.symbols('a b c')
 M = sp.Matrix
@@ -40,10 +43,11 @@ g = sp.gcd(r1, r2)
 print("common factor of the two c-resultants:", sp.factor(g))
 R = sp.Poly(sp.resultant(sp.Poly(sp.cancel(r1/g), b), sp.Poly(sp.cancel(r2/g), b)), a)
 print("univariate eliminant in a: degree", R.degree())
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(30, mp.mp.dps))
 for f, m in sp.factor_list(R.as_expr())[1]:
     P1 = sp.Poly(f, a)
-    rts = mp.polyroots([mp.mpf(sp.Rational(x).p)/sp.Rational(x).q for x in P1.all_coeffs()], maxsteps=200, extraprec=200)
+    rts = all_roots_mp([sp.Rational(x) for x in P1.all_coeffs()])  # exact cuts (qou-sdx0)
     print(f"  factor degree {P1.degree()} (multiplicity {m}): roots", [mp.nstr(r, 8) for r in rts])
     if P1.degree() == 6:
         print("  sextic:", P1.as_expr())
@@ -72,7 +76,7 @@ for f, m in sp.factor_list(R.as_expr())[1]:
 # Not exact: 80-digit mpmath. For each root a of the factor, find the b where both
 # c-resultants vanish, then the c that best solves all three equations. A genuine solution
 # has residual ~1e-80; a resultant artefact has residual of order 1e-2 or larger.
-mp.mp.dps = 80
+set_compute_dps(max(80, mp.mp.dps))
 r1q, r2q = sp.cancel(r1/g), sp.cancel(r2/g)
 mpc = lambda e, *v: sp.lambdify((a, b, c)[:len(v)], e, 'mpmath')(*v)
 Ef = [sp.lambdify((a, b, c), e, 'mpmath') for e in eqs]
@@ -81,8 +85,7 @@ for f, m in sp.factor_list(R.as_expr())[1]:
     if P1.degree() in (1, 6):
         continue
     worst_genuine = 0
-    for al in mp.polyroots([mp.mpf(sp.Rational(x).p)/sp.Rational(x).q
-                            for x in P1.all_coeffs()], maxsteps=400, extraprec=400):
+    for al in all_roots_mp([sp.Rational(x) for x in P1.all_coeffs()]):  # exact cuts (qou-sdx0)
         cb = [sp.lambdify(a, x, 'mpmath')(al) for x in sp.Poly(r1q, b).all_coeffs()]
         for be in mp.polyroots(cb, maxsteps=400, extraprec=400):
             if abs(mpc(r2q, al, be))/max(1, abs(be))**12 > mp.mpf(10)**-20:

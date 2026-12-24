@@ -18,7 +18,6 @@ Archimedean step: T2 logLike_real_log
 
 namespace QOU.Nuclear.NucleusFlavourTerm
 
-open Matrix
 
 /-- `Real.log` is logarithm-like. -/
 theorem logLike_real_log : LogLike (Real.log : ℝ → ℝ) :=

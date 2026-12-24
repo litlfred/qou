@@ -33,11 +33,13 @@ z_C = u/(1+u^2)). markov_peel.tr_M_atomic is exact in q with no anchor, so
 its denominator IS the D-frame D(u). Compute it per atom and read off the
 three factors, rather than fitting them.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import sys, time
 from pathlib import Path
-HERE = Path("/home/user/qou/computations").resolve()
+HERE = Path(_os_rr.path.join(_REPO, "computations")).resolve()
 for p in (HERE, HERE/"substrate", HERE/"hecke", HERE/"markov",
-          Path("/home/user/qou/tools/pyhecke/python")):
+          Path(_os_rr.path.join(_REPO, "tools/pyhecke/python"))):
     sys.path.insert(0, str(p))
 import sympy as sp
 from markov_peel import tr_M_atomic

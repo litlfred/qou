@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1615",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "decides": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "statement": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this step.",
+  "topics": [
+    "decision-cards",
+    "conjectures",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Seek covariance in vacuum ring",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1498",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1498",
+      "quote": "Seek covariance in vacuum ring"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6rugsXXLeo7mjNCHhu3p8r"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15461",
+      "url": "https://github.com/litlfred/qou/pull/15461"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-18-sm-conditional-ckm.md` §6f; Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean` §13; PR #15461"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1498"
+    }
+  ],
+  "summary": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1498",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15461",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

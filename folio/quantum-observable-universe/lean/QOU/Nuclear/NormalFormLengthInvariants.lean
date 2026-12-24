@@ -23,8 +23,8 @@ This file proves the replacement: in `H₃(q)` (generic commutative ring,
 unchanged by every Gröbner–Shirshov rewrite (quadratic `σᵢσᵢ ↦ hσᵢ + 1`,
 braid `σ₁σ₂σ₁ ↦ σ₂σ₁σ₂`) at every position (`eval_quad`, `eval_braid`). So any
 function of that vector is a function of the element, independent of rewrite
-order. This is the H₃ case of the statement bean `qou-n2un` records as open for
-`thm:groebner-shirshov-energy` ("paths are reductions of the same element").
+order. For every number of generators and real `q > 0`, `q ≠ 1`, path independence is
+`energyPathChange_completePath`, behind `thm:groebner-shirshov-energy`.
 
 The invariants defined here:
 

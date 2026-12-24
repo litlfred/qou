@@ -10,4 +10,4 @@ Let $R$ be a nontrivial commutative ring and $\delta \in R$ a loop value. Put $S
 
 So the [aether parameter](#def:aether-parameter) is not an extra datum over the loop value: it is the generic root of the loop quadratic, and the two roots $q$, $q^{-1}$ are exchanged by the mirror. Item 6 gives a pair of complementary idempotents exchanged by the mirror wherever $\delta^2 - 4$ has a square root $r$ with $2r$ invertible, which is the étale locus of [the loop-parameter lift](#prop:loop-parameter-lift).
 
-The mirror $q \mapsto q^{-1}$ is not the map that swaps the two Hecke eigenvalues $q$ and $-q^{-1}$. That map is the transpose $\sigma \mapsto (q - q^{-1}) - \sigma = -\sigma^{-1}$, an automorphism of $H_n(q)$ itself (\cite{jones1987}, Note 4.6, in another normalisation); it is formalised as `QOU.Core.HeckeTranspose.transpose_isHecke`.
+The mirror $q \mapsto q^{-1}$ is not the map that swaps the two Hecke eigenvalues $q$ and $-q^{-1}$. That map is the transpose $\sigma \mapsto (q - q^{-1}) - \sigma = -\sigma^{-1}$, an automorphism of $H_n(q)$ itself (\cite{jones1987}, Note 4.6, in another normalisation).

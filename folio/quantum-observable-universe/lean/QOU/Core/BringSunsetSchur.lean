@@ -15,9 +15,12 @@ here it is instantiated with the `S₅` multiplicity table `N = tripleMult`.
   typed triple (`allowedParity = false`).
 * `toTypedCut`: such a datum with a finite cut and weights is a `TypedCut` whose selection field is
   `bring_selection`, proved, not assumed.
-* `spectral_sunset_statement_of_schur`: the statement of the block.
+* `spectral_sunset_statement_of_schur`: the statement of the block over a commutative ring.
 
-What stays a hypothesis: the invariance of the integral (analytic: isometries preserve the area
+Both hypotheses below are proved for the integral itself in
+`QOU/Transcendental/BringsSurface/BringSunsetIntegral.lean` (bean `qou-vyjx`).
+
+What stays a hypothesis here: the invariance of the integral (analytic: isometries preserve the area
 form), and, for each of the `200` type triples with `N = 0`, that `ρ_a ⊗ ρ_b ⊗ ρ_c` has no nonzero
 invariants (the field `no_invariants`): the character formula `dim (ρ_a ⊗ ρ_b ⊗ ρ_c)^{S₅} = N`
 (`serre1977` §2.3; Mathlib's `FDRep.average_char_eq_finrank_invariants` over a field).
@@ -50,7 +53,7 @@ def toTypedCut (D : SchurTypedDatum (Fin 7) Λ R G tripleMult) (cut : Finset Λ)
   C := D.C
   selection := bring_selection D
 
-/-- **`prop:bring-spectral-sunset-selection`.** For every typed Schur datum (an invariant triple
+/-- **`prop:bring-spectral-sunset-selection`, over a commutative ring.** For every typed Schur datum (an invariant triple
 form, modes in isotypic pieces and reflection eigenvectors, and no invariants on the type triples
 with `N = 0`), the selection rule holds, and on every finite cut the sunset is the sum over
 allowed typed triples and regroups by type with every forbidden partial sunset zero; `572` typed

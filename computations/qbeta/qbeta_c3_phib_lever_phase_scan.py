@@ -110,7 +110,7 @@ def main() -> int:
         return out
 
     # ---- D1: direct cross-anchor gate ----
-    GATE = 1e-4
+    GATE = mp.mpf("1e-4")
     rows = []
     for Uname in U_laws("proton"):
         for kname in kappa_menu("proton"):
@@ -120,26 +120,33 @@ def main() -> int:
                 kap = kappa_menu(a)[kname]
                 phi = kap / sub[a]["u"] ** 3
                 cand = SQRT3_HALF * U ** 2 * mp.sin(2 * phi)
-                errs[a] = float(mp.fabs(cand / S[a] - 1))
+                errs[a] = mp.fabs(cand / S[a] - 1)
             rows.append({"U": Uname, "kappa": kname,
                          "err_muon": errs["muon"], "err_proton": errs["proton"],
                          "max_err": max(errs.values())})
     rows.sort(key=lambda r: r["max_err"])
     n_pass = sum(1 for r in rows if r["max_err"] < GATE)
-    print(f"\n[D1] {len(rows)} lever-class candidates; gate {GATE:.0e}; passes: {n_pass}")
+    print(f"\n[D1] {len(rows)} lever-class candidates; gate {float(GATE):.0e}; passes: {n_pass}")
     for r in rows[:8]:
         print(f"    |U|={r['U']:9s} κ={r['kappa']:10s}: "
-              f"err(μ) {r['err_muon']:.3e}  err(p) {r['err_proton']:.3e}")
-    wb.add_data("D1_direct_gate", {"gate": GATE, "n_candidates": len(rows),
-                                   "n_pass": n_pass, "top8": rows[:8]})
+              f"err(μ) {float(r['err_muon']):.3e}  err(p) {float(r['err_proton']):.3e}")
+    top8_ser = [{
+        "U": r["U"], "kappa": r["kappa"],
+        "err_muon": mp.nstr(r["err_muon"], 30),
+        "err_proton": mp.nstr(r["err_proton"], 30),
+        "max_err": mp.nstr(r["max_err"], 30),
+    } for r in rows[:8]]
+    wb.add_data("D1_direct_gate", {"gate": "1e-4", "n_candidates": len(rows),
+                                   "n_pass": n_pass, "top8": top8_ser})
     wb.add_assertion("d1_direct_gate_scan_completed",
-                     computed=float(n_pass), expected=0.0, tolerance=0.5,
+                     computed=str(n_pass), expected="0", tolerance="0.5",
                      source="scope-(a) if 0: this finite lever-class menu, as-is, "
                             "does not reproduce S at both anchors")
 
     # ---- D2: required-κ stability per |U| law ----
     print("\n[D2] required κ (principal branch) per anchor, per feasible |U| law:")
     d2 = []
+    n_stable = 0
     for Uname in U_laws("proton"):
         feas = all(SQRT3_HALF * U_laws(a)[Uname] ** 2 > mp.fabs(S[a]) for a in anchors)
         row = {"U": Uname, "feasible": bool(feas)}
@@ -149,20 +156,22 @@ def main() -> int:
                 U = U_laws(a)[Uname]
                 phi = mp.asin(S[a] / (SQRT3_HALF * U ** 2)) / 2
                 kreq[a] = phi * sub[a]["u"] ** 3
-            spread = float(mp.fabs(kreq["proton"] - kreq["muon"])
-                           / max(mp.fabs(kreq["muon"]), mp.mpf("1e-40")))
+            spread = (mp.fabs(kreq["proton"] - kreq["muon"])
+                      / max(mp.fabs(kreq["muon"]), mp.mpf("1e-40")))
+            if spread < mp.mpf("1e-3"):
+                n_stable += 1
             row.update({"kappa_req_muon": mp.nstr(kreq["muon"], 12),
                         "kappa_req_proton": mp.nstr(kreq["proton"], 12),
-                        "rel_spread": spread,
+                        "rel_spread": mp.nstr(spread, 30),
                         "branch_spacing_pi_u3_muon": mp.nstr(mp.pi * sub["muon"]["u"] ** 3, 8),
                         "branch_spacing_pi_u3_proton": mp.nstr(mp.pi * sub["proton"]["u"] ** 3, 8)})
             print(f"    |U|={Uname:9s}: κ_req(μ) = {mp.nstr(kreq['muon'], 8):>14s}"
                   f"  κ_req(p) = {mp.nstr(kreq['proton'], 8):>14s}"
-                  f"  spread {spread:.2e}")
+                  f"  spread {float(spread):.2e}")
         else:
             print(f"    |U|={Uname:9s}: INFEASIBLE (below the |S(proton)| floor)")
         d2.append(row)
-    stable = [r for r in d2 if r.get("feasible") and r.get("rel_spread", 1) < 1e-3]
+    stable = [r for r in d2 if r.get("feasible") and mp.mpf(r["rel_spread"]) < mp.mpf("1e-3")]
     wb.add_data("feasibility_floor_proton_u_min", mp.nstr(floor_p, 20))
     wb.add_data("D2_required_kappa", d2)
     wb.add_data("D2_note",
@@ -170,7 +179,7 @@ def main() -> int:
                 "kappa_0 + k*pi*u^3. A stable kappa_req (spread < 1e-3) would "
                 "be a candidate lead, not a derivation.")
     wb.add_assertion("d2_stability_measured",
-                     computed=float(len(stable)), expected=0.0, tolerance=100.0,
+                     computed=str(len(stable)), expected="0", tolerance="100",
                      source="measurement (informational): count of |U| laws with "
                             "anchor-stable principal-branch kappa_req")
 

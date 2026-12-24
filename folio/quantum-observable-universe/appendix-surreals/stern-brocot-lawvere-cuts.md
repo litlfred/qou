@@ -16,7 +16,7 @@ the translation $x \mapsto 1 + x$, the mediant step $x \mapsto x/(1+x)$, and the
 2. *$\mathsf{J}^2 = 1$ and $\mathsf{J}\mathsf{L}\mathsf{J} = \mathsf{R}$.*
 3. *$\mathsf{R}_q \mathsf{L}_q^{\natural} \mathsf{R}_q = \mathsf{L}_q^{\natural} \mathsf{R}_q \mathsf{L}_q^{\natural}$ and $\mathsf{L}_q \mathsf{L}_q^{\natural} = q \cdot 1$.*
 
-*Over $\mathbb{Q}$, let $w \in \{\mathsf{L}, \mathsf{R}\}^{\mathbb{N}}$ be an infinite word and let $\begin{pmatrix} a_N & b_N \\ c_N & d_N \end{pmatrix} = \mathsf{L}\,w_0 \cdots w_{N-1}$. Then $a_N d_N - b_N c_N = 1$, the brackets $b_N/d_N$ increase, the brackets $a_N/c_N$ decrease, and*
+*Over $\mathbb{Q}$, let $w \in \{\mathsf{L}, \mathsf{R}\}^{\mathbb{N}}$ be an infinite word and let $\begin{pmatrix} a_N & b_N \\ c_N & d_N \end{pmatrix} = \mathsf{L}\,w_0 \cdots w_{N-1}$. Then $a_N d_N - b_N c_N = 1$, the brackets $b_N/d_N$ are non-decreasing and the brackets $a_N/c_N$ are non-increasing in $N$ (at each step one of them is unchanged), and*
 
 $$
   \frac{a_N}{c_N} - \frac{b_N}{d_N} = \frac{1}{c_N d_N} \le \frac{1}{N+1}.

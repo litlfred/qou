@@ -265,6 +265,23 @@
         "reviewed_at": "2026-12-07T18:03:06.000Z",
         "reviewed_sha": "79b2482ff37955e88b6c184ae4be81117e537b8a",
         "evidence": "figure_eight_branching_rule now states the restated formula for (σ₀σ₁⁻¹)² with +f^{λ/[2,1]}(2h²+h⁴) and is linked. Lean proves the base characters (1, 1, −1+2h²+h⁴) from explicit seminormal matrices checked against the Hecke and braid relations; the restriction step of the narrative (ρ_λ↓H_3 = ⊕ f^{λ/μ} ρ_μ) enters as hypothesis hbranch, matching the proof's Restriction paragraph. Compiles with lean-direct, no sorry."
+      },
+      {
+        "field_hash": {
+          "md": "7df93b19f695",
+          "ts": "6ccbacfa9a3e",
+          "lean": "bccebb00b2a2"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidKnot.figure_eight_branching_rule_seminormal proves the displayed formula for the trace of (s1 s2^-1)^2 in Hoefsmit's seminormal form over any field with q != 0, q^4 != 1 and |lambda| >= 3, which includes real q > 1. fig8Trace and skewSYTCount are real definitions. I rechecked the [2,1] character h^4 + 2h^2 - 1 and the count 191.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1312,6 +1329,25 @@
         "reviewed_sha": "d2e873754174c312f1208f5b5fd99072b50c3cdd",
         "evidence": "Statement prose is standard; the bulleted a_lambda/b_lambda glosses read aloud cleanly.",
         "notes": "RIGOR (reported, not fixed - MAJOR, the braid word is wrong and every character in the block depends on it). (1) THE WORD GIVEN IS NOT THE FIGURE-EIGHT BRAID; ITS CLOSURE IS THE UNKNOT. The statement writes '4_1 = sigma_0 sigma_1^{-1} sigma_0^{-1} sigma_1', i.e. (0-indexed on 3 strands) the COMMUTATOR sigma_1 sigma_2^{-1} sigma_1^{-1} sigma_2. Cyclic permutation gives sigma_2^{-1} sigma_1^{-1} sigma_2 sigma_1, and the braid relation sigma_1^{-1} sigma_2 sigma_1 = sigma_2 sigma_1 sigma_2^{-1} reduces it to sigma_1 sigma_2^{-1}; two Markov destabilisations then give the UNKNOT. The figure-eight knot is the closure of (sigma_1 sigma_2^{-1})^2 - the word that the sibling block rem:figure-8-archimedean-illustration correctly gives. (2) THE TABULATED CHARACTER CONFIRMS IT IS THE WRONG BRAID, NOT JUST A TYPO. Building the 2-dimensional [2,1] Hoefsmit representation explicitly in sympy (A = diag(q,-1/q), B solved from B^2 = hB + I and ABA = BAB, braid relation verified): chi_{[2,1]}(sigma_1 sigma_2^{-1} sigma_1^{-1} sigma_2) = -q^2 + 1 - q^{-2} = -1 - h^2, which is EXACTLY Table 1's entry; whereas chi_{[2,1]}((sigma_1 sigma_2^{-1})^2) = q^4 - 2q^2 + 1 - 2q^{-2} + q^{-4}, which is not. (chi(sigma_1 sigma_2^{-1}) is also -1 - h^2, confirming the conjugacy.) So Table 1, the b_lambda = -f^{lambda/[2,1]} h^2 correction, and every BW assignment in Table 2 are characters of a braid whose closure is the unknot, presented as the figure-eight. The classical part is unaffected (both words map to a 3-cycle in S_3, and chi_{[2,1]}((123)) = -1). Proposed: decide which object the chapter means - if the figure-eight, recompute Table 1 with (sigma_1 sigma_2^{-1})^2 and propagate; if the commutator, stop calling it 4_1. Also index the generators from 1 (sigma_1, sigma_2), not sigma_0. (3) VERIFIED CORRECT: '191 partitions at k = 3 through k = 11' is exactly p(3)+...+p(11) = 3+5+7+11+15+22+30+42+56 = 191. (4) NO-FLOAT64 / wording: 'Verified to machine precision (< 10^{-12})' - 10^{-12} is not machine precision (~10^{-16}); state the dps or say 'to the limit of the arithmetic used'. (5) SS7c: the hypothesis 'substrate parameter q > 1' is an archimedean ordering condition on a claim that is a Laurent-polynomial identity; it can be dropped to a generic coefficient ring."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7df93b19f695",
+          "ts": "6ccbacfa9a3e",
+          "lean": "bccebb00b2a2"
+        },
+        "result": "pass",
+        "evidence": "QOU.BraidKnot.figure_eight_branching_rule_seminormal proves the displayed formula for the trace of (s1 s2^-1)^2 in Hoefsmit's seminormal form over any field with q != 0, q^4 != 1 and |lambda| >= 3, which includes real q > 1. fig8Trace and skewSYTCount are real definitions. I rechecked the [2,1] character h^4 + 2h^2 - 1 and the count 191.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

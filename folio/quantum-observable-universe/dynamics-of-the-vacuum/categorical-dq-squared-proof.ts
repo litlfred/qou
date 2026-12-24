@@ -48,7 +48,7 @@ export default proof({
   label: "prf:categorical-dq-squared",
   title: "Proof of The square of $d_q$ and its vanishing cases",
   uses: ["prop:categorical-dq-squared"],
-  lean: { ref: "qou:QOU.Core.CategoricalDqSquared.categorical_dq_squared",
+  lean: { ref: "qou:QOU.CategoricalDqSquared.categorical_dq_squared",
     validation: "leanok",
   },
   rendered: [

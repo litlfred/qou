@@ -29,7 +29,11 @@ K_MAX = 400
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = mp.mpf(str(q_at()))
     h = q - 1 / q
     t = -1 - h**2

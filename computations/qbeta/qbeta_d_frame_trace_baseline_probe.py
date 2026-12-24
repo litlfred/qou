@@ -87,7 +87,6 @@ import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402 — exact mpf, not the f64 twin
 from y_lambda_su_n import y_lambda_su_n  # noqa: E402
 from chi_general_word import chi_all_lambda_any as chi_all_lambda  # noqa: E402

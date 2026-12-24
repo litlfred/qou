@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1311",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "decides": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "statement": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named choice, a Reading, never Derived; recorded as F21 in the register, count unchanged at 18. Full ruling row in PR 14160.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1285",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1285"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "N-table thread"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1285"
+    }
+  ],
+  "summary": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1285",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

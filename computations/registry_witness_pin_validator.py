@@ -244,7 +244,7 @@ def self_test() -> int:
     """The 2026-06-22 state must be caught; the current state must pass."""
     good = {"data": {"rows": [
         {"Z": 1, "N": 0, "A": 1, "B_AME_MeV": _NI.M_P_MEV_2DP},
-        {"Z": 0, "N": 1, "A": 1, "B_AME_MeV": 939.57},
+        {"Z": 0, "N": 1, "A": 1, "B_AME_MeV": round(_NI.M_N_MEV_CODATA2018, 2)},
         {"Z": 1, "N": 1, "A": 2, "B_AME_MeV": _NI.AME2020_B_H2_MEV},
     ]}}
     bad = {"data": {"rows": [

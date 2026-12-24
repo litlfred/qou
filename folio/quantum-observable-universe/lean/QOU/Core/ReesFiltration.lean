@@ -86,4 +86,35 @@ theorem T_mem_rees (𝓕 : IdealFiltration R) : (T 1 : R[T;T⁻¹]) ∈ rees �
   rw [h, monomial_mem_rees, 𝓕.top_of_nonpos (-1) (by norm_num)]
   exact Submodule.mem_top
 
+/-- **The `𝔾ₘ`-grading.** The Rees algebra is graded by the `T`-degree: a Laurent polynomial lies
+in it exactly when each of its homogeneous components `f_k T^k` does, and the degree-`k` piece is
+`F (-k) · T^k`. So `Rees 𝓕 = ⨁_k F(-k) T^k` inside `R[T;T⁻¹]`. -/
+theorem mem_rees_iff_components (𝓕 : IdealFiltration R) (f : R[T;T⁻¹]) :
+    f ∈ rees 𝓕 ↔ ∀ k : ℤ, (T k * C (f k) : R[T;T⁻¹]) ∈ rees 𝓕 := by
+  simp only [monomial_mem_rees]
+  rfl
+
+/-- Every element of the Rees algebra is the finite sum of its homogeneous components, each in
+the Rees algebra. -/
+theorem rees_eq_sum_components (𝓕 : IdealFiltration R) {f : R[T;T⁻¹]} (hf : f ∈ rees 𝓕) :
+    f = ∑ k ∈ f.support, (T k * C (f k) : R[T;T⁻¹]) ∧
+      ∀ k, (T k * C (f k) : R[T;T⁻¹]) ∈ rees 𝓕 := by
+  refine ⟨?_, (mem_rees_iff_components 𝓕 f).mp hf⟩
+  conv_lhs => rw [← Finsupp.sum_single f]
+  simp only [Finsupp.sum, monomial_eq_single]
+
+/-- The homogeneous piece of degree `k` is `F (-k)`: the map `x ↦ x T^k` identifies `F (-k)` with
+the degree-`k` elements of the Rees algebra. -/
+theorem rees_degree_piece (𝓕 : IdealFiltration R) (k : ℤ) :
+    {x : R | (T k * C x : R[T;T⁻¹]) ∈ rees 𝓕} = 𝓕.F (-k) := by
+  ext x
+  exact monomial_mem_rees 𝓕 x k
+
+/-- Non-vacuity: the trivial filtration `F n = ⊤` is an `IdealFiltration`, and its Rees algebra
+contains a monomial of negative degree. -/
+example : (T (-3) * C (1 : ℤ) : ℤ[T;T⁻¹]) ∈ rees
+    ({ F := fun _ => ⊤, antitone := fun _ _ _ => le_rfl, top_of_nonpos := fun _ _ => rfl,
+       mul_le := fun _ _ => le_top } : IdealFiltration ℤ) := by
+  rw [monomial_mem_rees]; exact Submodule.mem_top
+
 end QOU.Core.ReesFiltration

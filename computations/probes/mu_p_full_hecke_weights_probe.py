@@ -47,7 +47,6 @@ import _path_bridge  # noqa: E402, F401
 from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps(80)
-mp.mp.dps = 80
 
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
@@ -80,6 +79,54 @@ def solve_weights() -> dict:
     eqs = [tr(I3, 1, 1) - 1, tr(A1, q, -1 / q) - z, tr(A1 * A2, q**2, 1 / q**2) - z**2]
     sol = sp.solve(eqs, [y3, y21, y111], dict=True)[0]
     return {"y3": sp.factor(sol[y3]), "y21": sp.factor(sol[y21]), "y111": sp.factor(sol[y111])}
+
+
+def _series_mul(a: list, b: list, order: int) -> list:
+    out = [sp.Integer(0)] * order
+    for i, ai in enumerate(a):
+        if ai == 0:
+            continue
+        for j in range(order - i):
+            bj = b[j]
+            if bj != 0:
+                out[i + j] += ai * bj
+    return [sp.expand(x) for x in out]
+
+
+def _eval_poly_series(expr: sp.Expr, q_ser: list, z_ser: list, order: int) -> list:
+    """Evaluate polynomial expr(q, z) exactly modulo h^order in Q[c,k1,k3][[h]]."""
+    poly_z = sp.Poly(sp.expand(expr), z)
+    q_pows = [[sp.Integer(1)] + [sp.Integer(0)] * (order - 1)]
+    max_qd = max((sp.Poly(cf, q).degree() if cf.has(q) else 0) for cf in poly_z.all_coeffs())
+    for _ in range(max_qd):
+        q_pows.append(_series_mul(q_pows[-1], q_ser, order))
+    acc = [sp.Integer(0)] * order
+    for cf_q in poly_z.all_coeffs():
+        acc = _series_mul(acc, z_ser, order)
+        if cf_q != 0:
+            pq = sp.Poly(cf_q, q)
+            for (dq,), c_int in pq.terms():
+                for i in range(order):
+                    if q_pows[dq][i] != 0:
+                        acc[i] = sp.expand(acc[i] + c_int * q_pows[dq][i])
+    return acc
+
+
+def _series_div(num_s: list, den_s: list, want: int) -> list:
+    """Exact power series quotient num_s / den_s up to degree < want, handling common h^v factors."""
+    v = 0
+    while v < len(den_s) and sp.simplify(den_s[v]) == 0:
+        assert sp.simplify(num_s[v]) == 0, "unexpected pole in h-series"
+        v += 1
+    d0 = den_s[v]
+    q_out = []
+    for k in range(want):
+        rhs = num_s[v + k] if (v + k) < len(num_s) else sp.Integer(0)
+        for j in range(k):
+            if (v + k - j) < len(den_s) and den_s[v + k - j] != 0:
+                rhs = rhs - q_out[j] * den_s[v + k - j]
+        q_out.append(sp.cancel(rhs / d0))
+    return q_out
 
 
 def main() -> int:
@@ -135,19 +182,20 @@ def main() -> int:
     s_ = q + 1 / q
     pair_su2_ok = sp.simplify(obs["pair"].subs(z, z_su2) - (s_**4 - 6 * s_**2 + 7) / (s_**4 - 5 * s_**2 + 5)) == 0
 
-    # ---- general bar-covariant family, exact truncated series --------------
+    # ---- general bar-covariant family, exact power-series arithmetic -------
     order = 9
     sh = sp.series(sp.sinh(h), h, 0, order).removeO()
     qh = sp.series(sp.exp(h), h, 0, order).removeO()
     zg = sp.expand(sh * (1 + 2 * c / h + 2 * k1 * h + 2 * k3 * h**3))
+    q_ser = [sp.expand(qh.coeff(h, i)) for i in range(order)]
+    z_ser = [sp.expand(zg.coeff(h, i)) for i in range(order)]
     gen = {}
     odd_vanish = True
     for k, v in obs.items():
         num, den = sp.fraction(sp.together(v))
-        nn = sp.expand(num.subs({z: zg, q: qh}))
-        dd = sp.expand(den.subs({z: zg, q: qh}))
-        ser = sp.series(nn / dd, h, 0, 5).removeO()
-        cs = [sp.factor(ser.coeff(h, i)) for i in range(5)]
+        nn_s = _eval_poly_series(num, q_ser, z_ser, order)
+        dd_s = _eval_poly_series(den, q_ser, z_ser, order)
+        cs = [sp.factor(x) for x in _series_div(nn_s, dd_s, 5)]
         odd_vanish &= sp.simplify(cs[1]) == 0 and sp.simplify(cs[3]) == 0
         gen[k] = (cs[0], sp.factor(cs[2]), sp.factor(cs[4] - cs[2] / 12))
         log(f"  general family {k}: done")

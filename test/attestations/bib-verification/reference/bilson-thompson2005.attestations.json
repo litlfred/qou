@@ -18,12 +18,11 @@
           "model": "claude-opus-4-7"
         },
         "fixes_applied": 0,
-        "note": "PDF verified: 'A topological model of composite preons' by Sundance O. Bilson-Thompson (arXiv:hep-ph/0503213, ADP-05-05/T615). Title matches references.ts. Bib orphan \u2014 no QOU citation. Likely candidate for citation alongside QOU's knot-particle model (braids-and-knots/ chapters); the Bilson-Thompson preon-as-braid construction parallels QOU's topological-particle approach. Decision pending. | Re-classified from `uncited`: 3 citation sites (\\cite{bilson-thompson2005,bilsonthompson2007} in breit-wheeler-vertex-literature.md + vertex-factorisation-intro.md + cites: in .ts). PDF verified.",
+        "note": "PDF verified: 'A topological model of composite preons' by Sundance O. Bilson-Thompson (arXiv:hep-ph/0503213, ADP-05-05/T615). Title matches references.ts. Bib orphan \u2014 no QOU citation. Likely candidate for citation alongside QOU's knot-particle model (braids-and-knots/ chapters); the Bilson-Thompson preon-as-braid construction parallels QOU's topological-particle approach. Decision pending. | Re-classified from `uncited`: 3 citation sites (\\cite{bilson-thompson2005,bilsonthompson2007} in breit-wheeler-vertex-literature.md + vertex-factorisation-intro.md + cites: in .ts). PDF verified. | UPDATE 2026-12-22: uploads/bilson-thompson2005.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:hep-ph/0503213v2); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/bilson-thompson2005.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/hep-ph/0503213"
         },
-        "local_pdf": "uploads/bilson-thompson2005.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "BROKEN SOURCE JOIN: the named file does not exist. The real source for this work is library/arxiv-hep-ph-0503213v2/0503213v2.pdf, which the ledger already carries as a separate unreviewed row. DUPLICATE-KEY DEFECT, the significant finding here: folio/schema/references.ts registers the same work twice, under the id in this row (references.ts:5412) and under a hyphenated variant id (references.ts:7900), with identical descriptive fields. Every substantive prose citation uses the HYPHENATED variant: eightfold-way/flavor-charge-assignments.md:37, appendix-standard-model/strand-twist-datum.md:11, appendix-standard-model/sm-gauge-truncation.md:13, appendix-standard-model/sm-hypercharge-invariant.md:11, and appendix-standard-model/sm-hypercharge-invariant.lean:30. The un-hyphenated id in this row is referenced only from one .ts cites array (mass-theory/breit-wheeler-vertex-literature.ts:20) and from no prose at all, which is why it scans as a bib orphan. The two entries should be merged onto one id; until then any citation-count or orphan audit over either id is wrong.",

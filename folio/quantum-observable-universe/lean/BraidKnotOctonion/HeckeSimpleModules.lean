@@ -256,7 +256,7 @@ theorem smul_seminormalModule (lam : Partition (n + 1)) (x : Hecke K q q⁻¹ n)
 
 open scoped Classical in
 /-- **Halverson–Ram, Theorem 2.4 (r = 1), part 1.** Each seminormal module `S^λ` is simple.
-Cited result: 9511222v1#theorem:2.4 -/
+Cited result: 9511222v1#theorem:2.4 (part; missing: r-partitions with r > 1) -/
 theorem isSimpleModule_seminormal (lam : Partition (n + 1)) :
     IsSimpleModule (Hecke K q q⁻¹ n) (SeminormalModule q hq0 hq2 n lam) :=
   haveI := nonempty_syt (partitionShape lam)
@@ -264,7 +264,7 @@ theorem isSimpleModule_seminormal (lam : Partition (n + 1)) :
 
 open scoped Classical in
 /-- **Halverson–Ram, Theorem 2.4 (r = 1), part 2.** `S^λ ≇ S^μ` for `λ ≠ μ`.
-Cited result: 9511222v1#theorem:2.4 -/
+Cited result: 9511222v1#theorem:2.4 (part; missing: r-partitions with r > 1) -/
 theorem seminormal_not_iso {lam mu : Partition (n + 1)} (h : lam ≠ mu) :
     IsEmpty (SeminormalModule q hq0 hq2 n lam ≃ₗ[Hecke K q q⁻¹ n]
       SeminormalModule q hq0 hq2 n mu) :=
@@ -274,7 +274,7 @@ theorem seminormal_not_iso {lam mu : Partition (n + 1)} (h : lam ≠ mu) :
 open scoped Classical in
 /-- **Halverson–Ram, Theorem 2.4 (r = 1), part 3.** For `q` not a root of unity, every simple
 `H_{n+1}(q)`-module is isomorphic to a seminormal module `S^λ`, `λ ⊢ n+1`.
-Cited result: 9511222v1#theorem:2.4 -/
+Cited result: 9511222v1#theorem:2.4 (part; missing: r-partitions with r > 1) -/
 theorem halverson_ram_theorem_2_4_r1 (M : Type*) [AddCommGroup M] [Module (Hecke K q q⁻¹ n) M]
     [IsSimpleModule (Hecke K q q⁻¹ n) M] :
     ∃ lam : Partition (n + 1), Nonempty (M ≃ₗ[Hecke K q q⁻¹ n] SeminormalModule q hq0 hq2 n lam) :=

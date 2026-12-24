@@ -3,12 +3,12 @@
   "description": "c4qz I-A gate: q=1 shadow of the 4_1 order-2 qZeilberger operator slotted into the c_k depth-2 kernel constraints (alpha_2 <-> c_2 = -1 identity; alpha_1 <-> -c_3 = 2 locus; slot bar-parities). Exact symbolic; kill criteria pre-stated in ledger SS4-bis (commit c9b873b6) before the run.",
   "audit_only": true,
   "tier": "structural-exact (symbolic q=1 shadow + bar-parity; no fit, no anchors)",
-  "computedAt": "2026-07-07T03:26:30.807715+00:00",
-  "commitSha": "03c155c7ba72ffab0391c2919ebe366562228d87",
+  "computedAt": "2026-12-22T16:31:26.342469+00:00",
+  "commitSha": "b2e331ad1082a8f1694f26b2a18f11885fe06b10",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_c4qz_fourone_operator_q1_shadow_probe.py",
-  "scriptHash": "05feb8eecb59",
+  "scriptHash": "76f917c5de65",
   "assertions": [
     {
       "name": "K1a_alpha2_q1_identically_minus_one",
@@ -55,5 +55,9 @@
     "kernel_constraints": "QOU/BraidKnot/QBetaCKRecursionKernelConstraints.lean",
     "pc15": "docs/audits/2026-07-03-qbeta-pc15-casoratian-bar-parity.md",
     "ea56_exclusion": "QOU/QBeta/ZBarParity.lean + qbeta-z-bar-parity-fmap-class.witness.json"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

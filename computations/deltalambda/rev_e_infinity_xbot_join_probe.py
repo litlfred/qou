@@ -55,12 +55,14 @@ if _MARK not in _TEXT:
 _NS: dict = {"__name__": "_xbot_lnatural_defs", "__file__": _SRC}
 exec(_TEXT[:_TEXT.index(_MARK)], _NS)  # noqa: S102 — deliberate; the split is asserted
 
+from substrate._precision import set_compute_dps  # noqa: E402
+
 mp = _NS["mp"]
 # The relaxation probe's working precision, restated here because a prelude run
 # through exec() is invisible to the import-time / never-raises dps audits. The
 # assert keeps the two in step: change the relaxation probe and this fails.
-assert mp.dps == 25, f"relaxation probe dps moved to {mp.dps}; update this probe"
-mp.dps = 25
+assert 25 == mp.dps, f"relaxation probe dps moved to {mp.dps}; update this probe"
+set_compute_dps(25)
 epsx, b0_of = _NS["epsx"], _NS["b0_of"]
 LNQ, LNQ_HALF, TOL, GAIN_TOL = _NS["LNQ"], _NS["LNQ_HALF"], _NS["TOL"], _NS["GAIN_TOL"]
 E_INF_7335, B_TOP_CERT = _NS["E_INF_7335"], _NS["B_TOP_CERT"]
@@ -133,7 +135,7 @@ MUS = [mp.mpf(m) for m in ("0.4", "0.3", "0.2", "0.15", "0.12", "0.05", "0.045",
                            "0.005", "0.0025", "0")]
 
 print("the e_inf join without G1 — a per-sum bottom bound by Lagrange multiplier")
-print(f"  q0 = {mp.nstr(mp.mpf(Q_50_DIGIT_STR), 20)} (proton pin);  mp.dps = {mp.dps}")
+print(f"  q0 = {mp.nstr(mp.mpf(Q_50_DIGIT_STR), 20)} (proton pin);  dps = {mp.dps}")
 print(f"  window s_t + s_b <= {CUT} (L-natural M6);  N = {NROWS} rows")
 print(flush=True)
 

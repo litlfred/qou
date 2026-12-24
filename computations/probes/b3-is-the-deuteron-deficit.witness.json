@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:44:33.297560+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T15:05:58.491502+00:00",
+  "commitSha": "e7afa59ef5604b4016142c9c7541fb089b562e87",
   "assertions": [
     {
       "name": "undershoot_is_not_consistent",
@@ -15,7 +15,7 @@
     },
     {
       "name": "semf_predicts_an_unbound_deuteron",
-      "computed": "-4.66119253869955290032625184980151416050708787632491090151546",
+      "computed": "-4.66119253869955197338180034737929929417304701997452330364513",
       "expected": "-4.66",
       "passed": true,
       "tolerance": "0.5",
@@ -24,26 +24,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 37,
   "computation": "b3-is-the-deuteron-deficit",
   "scriptFile": "b3_is_the_deuteron_deficit_probe.py",
-  "scriptHash": "11405ccf87dc",
-  "scriptCommitSha": "5c7575637073a672ffa358213868498d9c14449f",
+  "scriptHash": "88ac6a509786",
+  "scriptCommitSha": "e7afa59ef5604b4016142c9c7541fb089b562e87",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -61,8 +60,8 @@
       },
       {
         "mechanism": "q_factorial",
-        "b3_over_b2": "0.0437062085325219894020193356773883097682139607135052757850332",
-        "under_by": "14.6689187551342613590922605202909227721968987551288670329325"
+        "b3_over_b2": "0.0437062085325219894020193356773883097682139607135061090359508",
+        "under_by": "14.6689187551342613590922605202909227721968987551285873726640"
       },
       {
         "mechanism": "central_binomial",
@@ -71,9 +70,9 @@
       }
     ],
     "semf_at_low_A": {
-      "2H": "-4.66119253869955290032625184980151416050708787632491090151546",
-      "3H": "2.32450794967610552022411687150160505501759286897758470795065",
-      "4He": "22.8410067572672586252161220136779750060665055126261930765262"
+      "2H": "-4.66119253869955197338180034737929929417304701997452330364513",
+      "3H": "2.32450794967610676136498852642964012318706494135593444738288",
+      "4He": "22.8410067572672605141378156391202503624435990652235437352434"
     },
     "deuteron_deficit": {
       "isospin_average": "0.475406720000000000000000000000000000000000000000000000000000",
