@@ -21,6 +21,12 @@ is a bimodule derivation of `A ⊗ B` exactly when the **cross condition** holds
 (`isBimoduleDerivation_extendDerivation`). With `IsBimoduleDerivation.eq_of_tensorProduct` it is the
 only extension restricting to `δA` and `δB`.
 
+Scope. These are statements about two-sided (bimodule) derivations, that is, about first-order
+differential calculi on a tensor product. They are not statements about the paper's kinetic operator:
+the two-sided Leibniz rule forces a twist on the algebra itself to vanish, the twist lives on a module
+with the one-sided rule, and the operator on a particle is the main term of the frame coaction of its
+strands, whose interaction part on two groups of strands is nonzero.
+
 No `sorry`, no axiom, no empirical input.
 -/
 
