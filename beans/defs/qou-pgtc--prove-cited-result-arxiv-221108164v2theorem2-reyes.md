@@ -46,3 +46,6 @@ Check of the Klein parameter: the degree-2 contravariant of 𝒞_t is 𝒞_m wit
 
 ## 2026-12-24 01:05Z hydrogen thread (relayed)
 The corrected statement is in litlfred/qou#18580. The proof has started on a new branch from main, avoiding Remark 4.1. The function-field part is in progress: genus 3 with group S₄ gives the quartic family, which contains Klein's quartic. The step from function fields to compact Riemann surfaces is not started, and it is large.
+
+## 2026-12-24 hydrogen thread
+Proved for function fields: `RiemannRoch.weierstrass_transitive_iff` (PR 18670, issue 18485). Proved for compact Riemann surfaces: `CompactSurface.reyesCaroccaThm2`, only the three standard axioms, on branch claude/compact-surface-functions-17980785804814; its pull request follows 18670.
