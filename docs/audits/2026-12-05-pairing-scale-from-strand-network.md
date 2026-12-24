@@ -315,3 +315,15 @@ The two-nucleon s-wave state is the column [1^2], the 6, branching to (S,T) = (1
 All three are exactly symmetric under S<->T (prediction held): any S<->T-symmetric construction gives the deuteron and the like pair equal weight, so it cannot reproduce the deuteron cell (needs y_(2)-type weight) and the like-pair count (needs y_(2)) differently from the isospin-only or spin-only readings, and cannot separate the two states. Separation needs something that breaks S<->T (the Hecke strand being one doublet only, Coulomb, or a non-symmetric pair-exchange term; cf. `pairClass_even_in_t` and the linear t term needing a pair-exchange operator).
 
 Full negative table for the pair weight (prereg 13, 16, 17, 18): isospin-only deuteron 67 % (fail); spin-only like pair 208 % (fail); sl4 shares 16 %/49 % (fail); sl4 q-branching 2.2 % (fail); classical (S,T) branching 33.6 % (fail); q-branching 33.6 % (fail); product shares 75 % (fail). Only the sl2 identity y_(2) = [3]/[2]^2 (exact, either doublet) and the spin-reading deuteron cell (0.084 %) are positive, and they are not jointly consistent. No Lean class; nothing wired.
+
+## Addendum 19 — the unit eps (prereg 19, scope (a))
+
+Prereg [PREREGISTRATION_EPS.md](../../computations/probes/pairing_strand_scale/PREREGISTRATION_EPS.md) before [eps_probe.py](../../computations/probes/pairing_strand_scale/eps_probe.py). eps = b_pair*w_like/4 with b_pair = 2.27828 MeV, w_like = 0.78810 (evaluator values). Window for dim_q(27)*eps = 29.4297*eps: [12.80, 13.92] MeV (AME-band need, comparison only).
+
+| trial | eps (MeV) | dim_q(27)*eps | in window |
+|---|---|---|---|
+| E1 b_pair w_like/4 (as used) | 0.44888 | 13.210 | yes |
+| E2 b_pair w_like y_(1,1) (quantum 1/[2]^2) | 0.44403 | 13.068 | yes |
+| E3 b_pair y_(1,1) (no like weight) | 0.56341 | 16.581 | no |
+
+Result: the prediction held. The 1/4 versus quantum 1/[2]^2 choice is a 1.1 % difference that the window cannot decide (both inside; the window is 8 % wide), so the closeness of either is not evidence; the quantum form is preferred only on the consistency argument stated before the run (the level already uses dim_q). The like-pair weight w_like is needed (E3 fails by 19 %). What stays underived: why the unit is the edge energy times w_like divided by a doublet-pair count at all (b_pair and w_like are evaluator quantities owned by the binding threads), and whether the count is 4, [2]^2, or another. Nothing wired; no Lean class (PairClosure27 already takes eps as an input).
