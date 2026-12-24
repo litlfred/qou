@@ -32,3 +32,17 @@ Part (a) is proved (GWTheorem17a_holds: the monodromy and modular laws for M, Vâ
 
 ## Claimed 2026-12-23 23:50Z by the thread "Make error bounds exact and symbolic" (session https://claude.ai/code/session_01Qmmkt7aMbtG5aLD7EbsJCr)
 Part (b). Order: general lemmas first (transformation of E1 / the divisor Lambert series and of theta'/theta), then the cocycle.
+
+## State 2026-12-24 (thread "Make error bounds exact and symbolic")
+Compiled, no `sorry`, axioms propext / Classical.choice / Quot.sound. Not in a PR yet: patch at /mnt/project-files/gw17b/gw17b-wip.patch.
+- `isModular_of_S`: Theorem 1.2(c), for any cocycle with Omega_T = 1. Usable for theorem 1.4 too (qou-kbp1).
+- `det_V`: det V = -q^-1 t^-2 off the lattice. The paper prints +q^-1; with (209) as printed the sign is minus.
+- `GWTheorem17b_of_extension`: 1.7(b) follows if J(z,tau) = g00(z/tau,-1/tau) g01(z,tau) - tau^-1 g01(z/tau,-1/tau) g00(z,tau) extends analytically to C x (C minus (-inf,0]).
+
+Correction to the lane 3 note: the S-transform of the divisor Lambert series (Wigert's log terms) is not needed. The definition asks for extension across the positive real axis, which modular laws of theta and E1 do not give. The paper (5.5) gets it from the state integral of Phi_b^2.
+
+Remaining:
+1. Define the state integral on a vertical line in w/sqrt(tau) with `Complex.Faddeev.extension` squared; analytic in (z,tau) on |Re(z/b)| < Re b, then all z by the difference equation.
+2. Identify it with J for tau on the imaginary axis (enough, by the identity theorem): both solve (28) and its dual, so only the leading double pole has to be computed; also needs the theta'/theta law under S from `th_S`.
+3. Ratchets before a PR: one archimedean theorem per module (3 files now hold about 40), locate the series gA and gB by a rate, state the reduction without Matrix where possible, and remove one r^2 = q square root.
+
