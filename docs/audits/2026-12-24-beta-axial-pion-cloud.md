@@ -42,15 +42,30 @@ on g_A.
 | measured (comparison only) | 0.858 % | 0.857 % | −1.40 %, −1.41 % |
 | typed crossing (16.5 % of the measured one) | 0.142 % | 0.142 % | −0.23 % |
 
+| sum rule with the corpus vector scale (added after the first run) | 0.965 % | 0.963 % | not stated: see below |
+
 With the measured difference the two inner-box lifetimes, after the elastic factor, would move from 890.8 s to about
 878 s and from 874.2 s to about 862 s. That puts the first near the measured 878.4 s and the second further away. This is **not evidence for the
 5/3 coupling**: the leading-order term below is left out, and its size is of the same order.
+
+## A second route to the pion mass difference (added after the first run, so not pre-registered)
+
+The photon loop on a charged pion is a classical sum rule (Das, Guralnik, Mathur, Low, Young, PRL 18 (1967) 759; form as in
+[hep-ph/9806385](https://arxiv.org/abs/hep-ph/9806385), equations 3.14 to 3.17):
+`D = (3α/4π) · (F_ρ²/F²) · m_ρ² · log(m_a²/m_ρ²)`. Two premises finish it:
+
+- `F_ρ² = 2F²` (the KSRF relation, cited). With the two Weinberg sum rules this forces `m_a² = 2 m_ρ²`.
+- `m_ρ² = (2/3) m_p²`. This is written as a constituent scale in
+  `computations/eightfold_way/cottingham_and_type_b_np_split_probe.py`. No theorem or conjecture was found for it.
+
+Then **`D = (α/π) · log 2 · m_p²` = 1417 MeV²**, against 1261 MeV² measured (12 % high). The measured value was known when this
+was worked out. It is a lead, not a derivation, because both premises are assumed.
 
 ## What is still not derived
 
 | Input | Status |
 |---|---|
-| D, the pion mass difference | Not derived. The [typed-crossing audit](2026-12-01-pion-splitting-typed-crossing.md) gives 16.5 % of it, under a rule for antiquarks that no definition states. The rest needs a photon coupling to a charged two-strand word, which the model does not define. |
+| D, the pion mass difference | Not derived. The [typed-crossing audit](2026-12-01-pion-splitting-typed-crossing.md) gives 16.5 % of it, under a rule for antiquarks that no definition states. The sum-rule route above rests on two premises. A derivation inside the model needs a photon coupling to a charged two-strand word, which the model does not define. |
 | Leading-order term | Its logarithm is 0.26 to 0.62 % for a scale of 0.5 to 1 GeV, and its counterterm is unknown in the literature as well. |
 | Δ-resonance values of c3 and c4 | A cited approximation. It gives c4 − c3 = 4.0 to 4.1 per GeV; fits to pion-nucleon scattering give larger values. |
 | `4πF = m_p g_A` | A corpus relation used as a premise here, not proved here. |

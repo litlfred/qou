@@ -4,6 +4,11 @@
   "5.69401"
  ],
  "m_Delta_minus_m_p_MeV": "292.6209106",
+ "pion_mass_squared_difference_MeV2": {
+  "measured (comparison only)": "1261.157227",
+  "typed crossing": "208.296556",
+  "sum rule, added later": "1417.419859"
+ },
  "arms": {
   "5/3 axial coupling": {
    "g_A": "1.25450352209",
@@ -26,6 +31,15 @@
      "0.102713"
     ],
     "lifetime_change_pct": "-0.233614"
+   },
+   "sum rule, added later": {
+    "Z_pi": "0.88086973",
+    "next_to_leading_pct": "0.96477534",
+    "leading_log_range_pct": [
+     "0.293227",
+     "0.698941"
+    ],
+    "lifetime_change_pct": "-1.57478"
    }
   },
   "shared-G axial coupling": {
@@ -49,6 +63,15 @@
      "0.102214"
     ],
     "lifetime_change_pct": "-0.234145"
+   },
+   "sum rule, added later": {
+    "Z_pi": "0.86097499",
+    "next_to_leading_pct": "0.96315566",
+    "leading_log_range_pct": [
+     "0.291434",
+     "0.695546"
+    ],
+    "lifetime_change_pct": "-1.5783"
    }
   }
  }

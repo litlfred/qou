@@ -50,7 +50,12 @@ with mp.workdps(60):
     m_delta = M("1230.893")                         # ACCURACY.md, decuplet row (prediction)
     gap = m_delta - m_p
     dm2 = {"measured (comparison only)": m_pi**2 - M("134.9768")**2,
-           "typed crossing": M("0.0106929") * m_pi**2}
+           "typed crossing": M("0.0106929") * m_pi**2,
+           # Added after the first run (see the audit): Das et al. 1967 with F_rho^2 = 2 F^2, so
+           # m_a^2 = 2 m_rho^2, and the corpus vector scale m_rho^2 = (2/3) m_p^2.
+           "sum rule, added later": alpha / mp.pi * mp.log(2) * m_p**2}
+    sum_rule = 3 * alpha / (4 * mp.pi) * (2 * m_p**2 / 3) * 2 * mp.log(2)
+    assert abs(sum_rule - dm2["sum rule, added later"]) < M(10) ** -45
 
     # G1: published inputs reproduce the published range of equation 7.  The paper does not
     # state its m_pi; the isospin average reproduces both ends, the charged mass gives 2.36 and 5.64.
@@ -58,7 +63,8 @@ with mp.workdps(60):
     g1 = [lo_term(M("0.81"), M("1.27"), m_pi_avg, M(mu)) for mu in ("500", "1000")]
     assert [mp.nstr(x, 2) for x in g1] == ["2.4", "5.7"], g1
 
-    out = {"G1_published_range": [mp.nstr(x, 6) for x in g1], "m_Delta_minus_m_p_MeV": mp.nstr(gap, 10), "arms": {}}
+    out = {"G1_published_range": [mp.nstr(x, 6) for x in g1], "m_Delta_minus_m_p_MeV": mp.nstr(gap, 10),
+           "pion_mass_squared_difference_MeV2": {k: mp.nstr(v, 10) for k, v in dm2.items()}, "arms": {}}
     for arm, g_a in arms.items():
         f_pi = m_p * g_a / (4 * mp.pi)
         row = {"g_A": mp.nstr(g_a, 12), "F_pi_MeV": mp.nstr(f_pi, 8),
