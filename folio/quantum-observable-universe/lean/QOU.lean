@@ -954,6 +954,7 @@ import QCalculus.GGMFigureEightWronskian
 import QCalculus.GaroufalidisWheelerPochhammerModule
 import QCalculus.GaroufalidisWheelerSlash
 import QCalculus.GaussBinomSymm
+import QCalculus.CyclotomicInterpolation
 import QCalculus.HabiroColoredJones
 import QCalculus.HabiroDoubleTwist
 import QCalculus.HabiroTailCorollaries

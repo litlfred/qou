@@ -86,7 +86,6 @@ theorem exists_expansion (hq : IsUnit q) (e : Perm (Fin (n + 1))) : ∀ f : Fin 
       (∀ e', c e' ≠ 0 → BruhatLe (permCoxeterSystem n) e' e) ∧
       ∀ v : List ℕ → K, rep K q n (Tw K q n e⁻¹) v (List.ofFn f)
         = ∑ e', c e' * v (List.ofFn (f ∘ e')) := by
-  classical
   generalize hk : (permCoxeterSystem n).length e = k
   induction k using Nat.strong_induction_on generalizing e with
   | _ k ih =>
@@ -165,7 +164,6 @@ theorem exists_expansion (hq : IsUnit q) (e : Perm (Fin (n + 1))) : ∀ f : Fin 
 theorem injOn_of_zeta_ne_zero (c : Composition (n + 1)) {g : Fin (n + 1) → ℕ}
     (h : zeta (K := K) c.blocks (List.ofFn g) ≠ 0) {x y : Fin (n + 1)}
     (hxy : c.index x = c.index y) (hg : g x = g y) : x = y := by
-  classical
   rw [← rep_xComp_single K (1 : K) c, xComp, murphySum, map_sum, LinearMap.sum_apply,
     Finset.sum_apply] at h
   obtain ⟨v, hv, hv0⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
@@ -265,7 +263,6 @@ theorem dominates_of_injOn (hu : IsStandard u) (e : Perm (Fin (n + 1)))
     (he : ∀ x y, (rowComp μ.1 μ.2).index x = (rowComp μ.1 μ.2).index y →
       colWord μ u (e x) = colWord μ u (e y) → x = y) :
     Dominates (rowComp μ.1 μ.2) (D μ.2 u) e := by
-  classical
   intro i m
   set c := rowComp μ.1 μ.2 with hc
   unfold count
@@ -373,7 +370,6 @@ theorem eq_zero_of_sum_rep_zeta (hq : IsUnit q) {ι : Type*} [Fintype ι]
     (t : ι → Specht.Tableau μ.1) (ht : Function.Injective t) (hs : ∀ i, IsStandard (t i))
     (r : ι → K) (h : ∀ i, ∑ j, r j * rep K q n (hstar K q n (Tw K q n (D μ.2 (t j))))
       (zeta μ.1.rowLens) (List.ofFn (colWord μ (t i))) = 0) : ∀ i, r i = 0 := by
-  classical
   -- downward induction on the length of `d(t i)`
   have hbd : ∃ N, ∀ i, (permCoxeterSystem n).length (D μ.2 (t i)) ≤ N :=
     ⟨Finset.univ.sup fun i => (permCoxeterSystem n).length (D μ.2 (t i)), fun i =>

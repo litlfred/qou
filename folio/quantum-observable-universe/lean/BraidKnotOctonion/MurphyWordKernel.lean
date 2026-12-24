@@ -60,7 +60,6 @@ theorem isUnit_gw' (hq : IsUnit q) (w : List ℕ) : IsUnit (gw q w) := by
   | cons a l ih => exact (hq.pow _).mul ih
 
 theorem lex_trichotomy {N : ℕ} (a b : PartOf N) : a = b ∨ lexGtOn N a b ∨ lexGtOn N b a := by
-  classical
   by_cases h : ∀ r, a.1.rowLen r = b.1.rowLen r
   · left
     refine Subtype.ext (SetLike.ext fun c => ?_)
@@ -88,7 +87,7 @@ theorem sytToTableau_injective {μ : YoungDiagram} :
     exact h1.trans h2.symm
   · rw [S.zero_off _ _ hm, T.zero_off _ _ hm]
 
-open Classical in
+
 theorem sum_murphyIndex (F : MurphyIndex (n + 1) → K) :
     ∑ x, F x = ∑ p : Nat.Partition (n + 1), ∑ ST, F ⟨p, ST⟩ := by
   have e := Fintype.sum_sigma (f := fun x : Σ p : Nat.Partition (n + 1),
@@ -228,7 +227,6 @@ variable [Invertible q]
 `λ₁ ≤ d`.** -/
 theorem repr_eq_zero_of_kills {h : QOU.Hecke.IwahoriHecke K q n} (hh : Kills d h) :
     ∀ x : MurphyIndex (n + 1), (shape x.1).1.rowLen 0 ≤ d → (murphyBasis (n := n) K q).repr h x = 0 := by
-  classical
   have hq : IsUnit q := isUnit_of_invertible q
   set r := (murphyBasis (n := n) K q).repr h with hr
   suffices H : ∀ (μ : PartOf (n + 1)) (p : Nat.Partition (n + 1)), shape p = μ → μ.1.rowLen 0 ≤ d →
@@ -321,7 +319,6 @@ theorem repr_eq_zero_of_kills {h : QOU.Hecke.IwahoriHecke K q n} (hh : Kills d h
 shapes with `λ₁ > d`**, over every commutative ring in which `q` is a unit. -/
 theorem kills_iff_mem_spanMurphy (h : QOU.Hecke.IwahoriHecke K q n) :
     Kills d h ↔ h ∈ spanMurphy K q fun ν : PartOf (n + 1) => d < ν.1.rowLen 0 := by
-  classical
   refine ⟨fun hh => ?_, kills_of_mem_spanMurphy⟩
   rw [← (murphyBasis (n := n) K q).sum_repr h]
   refine Submodule.sum_mem _ fun x _ => ?_
