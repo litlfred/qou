@@ -87,6 +87,7 @@ import BraidKnotOctonion.ClassicalMarkovTrace
 import BraidKnotOctonion.HeckeFrobeniusFormula
 import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
 import BraidKnotOctonion.HeckeMapFaceSize
+import BraidKnotOctonion.HeckeMarkovGns
 import BraidKnotOctonion.HeckeMurnaghanNakayama
 import BraidKnotOctonion.BrokenRimHook
 import BraidKnotOctonion.RationalSchur
@@ -538,6 +539,7 @@ import MathlibExt.AffineSimplicialSSet
 import MathlibExt.AdicDeformation
 import MathlibExt.AdicDeformationGauge
 import MathlibExt.AdicDeformationOneParameter
+import MathlibExt.PositiveTraceGns
 import MathlibExt.PresheafLiftTwist
 import MathlibExt.FlatOfRegularComplete
 import MathlibExt.AcyclicResolution
