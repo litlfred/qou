@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:31:56Z
-updated_at: 2026-12-24T00:51:45Z
+updated_at: 2026-12-24T01:55:49Z
 parent: qou-lpep
 ---
 
@@ -22,3 +22,8 @@ Claimed by thread 'Drain observations proofs' (branch claude/project-thread-84kz
 
 ## 2026-12-24 00:52Z claimed
 Taken over 2026-12-24 by thread 'Derive the beta decay inputs' (branch claude/project-thread-eqj6vt). The earlier claim, claude/project-thread-84kz92, has been idle since 2026-12-12. HeckeMarkovGns.lean on the old branch has no sorry but is stated over ℝ. It is being restated over an ordered commutative ring, without fractions, and extended from each finite level to the whole Hecke tower, which proves hypothesis (P) of prop:algebraic-gns-embedding. The PR opens after 18384 merges. Removing (P) from the paper's statement needs an owner card.
+
+
+
+## 2026-12-24 01:55Z beta decay thread (relayed)
+Markov-trace positivity is proved in litlfred/qou#18608, which is with the merge steward. At 01:31Z litlfred approved, on a card, stating the positivity as proved in the paper. That text follows in its own PR after 18608 merges.
