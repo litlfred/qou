@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/photon-polarization",
+    "path": "folio/quantum-observable-universe/particles-defined/photon-polarization"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c7b38cef6009",
+          "ts": "3555953cff3f",
+          "lean": "3d4d7b7e3cf2",
+          "lean_statement": "57a50e8eb820"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7a308d80307fd77c8802a0f8b80eb0bda1ceefff",
+        "evidence": "Items 1-6 match photon_polarization and its parts: disc_conj/eigen_conj (1), disc_photon (2), eigenlines and no_eigenvector (3), linear_of_no_vertex (4), circular_iff/circular_exists (5), disc_vertex (6). Same hypotheses: ordered commutative ring, block relations. The narrative proof uses the same route (trace form, square of the traceless double)."
+      }
+    ]
+  }
+}
