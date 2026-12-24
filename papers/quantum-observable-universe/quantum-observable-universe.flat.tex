@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/b10e8936142e3c645e5f405526e481b160e8aaf8}{\texttt{b10e89361}})}
+\date{2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/1a6b2bf700b47d139ee27d82ea0a7292835c5534}{\texttt{1a6b2bf70}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/b10e8936142e3c645e5f405526e481b160e8aaf8}{\texttt{b10e89361}})}
+{\large 2026-12-24 (commit \href{https://github.com/litlfred/qou/commit/1a6b2bf700b47d139ee27d82ea0a7292835c5534}{\texttt{1a6b2bf70}})}
 \end{center}
 
 \vspace{0.8em}
@@ -78176,7 +78176,7 @@ under $q \leftrightarrow q^{-1}$ while $h \mapsto -h$, no odd power of $h$ occur
 
 \emph{where:}
 
-\textbf{(i)} \emph{$P(q) =\allowbreak{} \prod_{j=0}^{A-2} \hat{V}_j(q)$ is the Skein polynomial from the inductive chain construction (\hyperref[prop:beta-decay-transfer-matrix]{transfer matrix}). Each chain $\hat{V}_j =\allowbreak{} z \cdot M_j[0][0] +\allowbreak{} M_j[1][0]$ (with Markov parameter $z = q^3/(q^2+1) \approx 0.612688037$ at $q_0$) is pre-reduced via the $2\!\times\!2$ matrix recurrence. This requires zero Hecke steps. It ensures $\mathcal{N}_{Z,N}$ is in Gröbner--Shirshov normal form at every inductive stage.}
+\textbf{(i)} \emph{$P(q) =\allowbreak{} \prod_{j=0}^{A-2} \hat{V}_j(q)$ is the Skein polynomial from the inductive chain construction (\hyperref[prop:beta-decay-transfer-matrix]{transfer matrix}). Each chain $\hat{V}_j =\allowbreak{} z \cdot M_j[1][0] +\allowbreak{} M_j[1][1]$ (with Markov parameter $z = q^3/(q^2+1) \approx 0.612688037$ at $q_0$) is pre-reduced via the $2\!\times\!2$ matrix recurrence. This requires zero Hecke steps. It ensures $\mathcal{N}_{Z,N}$ is in Gröbner--Shirshov normal form at every inductive stage.}
 
 \emph{At $z = q^3/(q^2+1)$, each transfer-matrix factor $\hat{V}_j$ and hence $P(q)$ has coefficients in $\mathbb{Q}(q)$ with no half-integer powers of $q$; the numerical evaluations of $\mathcal{Q}_{\mathrm{bare}}$ are tabulated in the \hyperref[rem:spectral-decomposition-qvalue-interpretation]{interpretation}.}
 
@@ -78225,7 +78225,7 @@ The corollary is mostly bookkeeping. The bare term $\mathcal{Q}_{\mathrm{bare}}$
 \[
   \mathcal{N}_{Z,N} = \prod_j \bigl(\mathfrak{w}^+_j \sigma_j + \mathfrak{w}^0_j\bigr),
 \]
-a product of factors in distinct generators taken in increasing order. Expanding it gives words $\sigma_{j_1}\sigma_{j_2}\cdots$ with $j_1 < j_2 < \cdots$. Such a word has no square, no far-commuting pair out of order and no braid pattern $\sigma_i\sigma_{i+1}\sigma_i$, so it is already in Gröbner--Shirshov normal form. This is why no Hecke or Yang--Baxter reduction is needed, and why each chain value $\hat{V}_j =\allowbreak{} z\,M_j[0][0] +\allowbreak{} M_j[1][0]$ and their product $P(q)$ are well defined.
+a product of factors in distinct generators taken in increasing order. Expanding it gives words $\sigma_{j_1}\sigma_{j_2}\cdots$ with $j_1 < j_2 < \cdots$. Such a word has no square, no far-commuting pair out of order and no braid pattern $\sigma_i\sigma_{i+1}\sigma_i$, so it is already in Gröbner--Shirshov normal form. This is why no Hecke or Yang--Baxter reduction is needed, and why each chain value $\hat{V}_j =\allowbreak{} z\,M_j[1][0] +\allowbreak{} M_j[1][1]$ and their product $P(q)$ are well defined.
 
 \textbf{Step 2: untouched shells cancel.} In $\beta^-$ decay one neutron becomes a proton. Every chain that does not pass through the converting nucleon has the same crossing matrices in parent and daughter, so its factor $\hat{V}_j$ is the same in both. Taking the logarithm of the ratio,
 
