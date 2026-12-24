@@ -329,6 +329,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Milnor 1954 — link groups; μ̄-invariants defined mod gcd of pairwise linkings ──
   { id: "milnor1954" },
+  { id: "artin1925" },
 
   // ── Garoufalidis–Lê 2005 — colored Jones is q-holonomic (knots AND links) ──
   { id: "garoufalidis-le-2005" },
@@ -1108,6 +1109,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+  { id: "morton1999" },
 
   // ── Cromwell 1989 ─────────────────────────────────────────────
   { id: "cromwell1989" },
@@ -2467,6 +2469,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "birman-menasco-II2006" },
 
   { id: "frigerio2006" },
+
+  { id: "frigerio-moraschini2021" },
+  { id: "culler1986" },
 
   { id: "mellor-melvin2003" },
 

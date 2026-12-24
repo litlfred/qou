@@ -60,7 +60,7 @@ lemma turn_line (p b : Fin 3 → ℝ) (κ κ' : ℝ) :
 
 /-- **The triangle of a throw is not flat.** -/
 theorem frame_of_throw (h : turn p q < 0) (h1 : 0 < turn p c) (h2 : 0 < turn c q) :
-    Frame p q c := by
+    Frame ℝ p q c := by
   intro u v e
   have hv : v = 0 := by
     by_contra hv
@@ -83,7 +83,7 @@ theorem frame_of_throw (h : turn p q < 0) (h1 : 0 < turn p c) (h2 : 0 < turn c q
   · rw [sub_eq_zero.1 h'] at h; unfold turn at h; linarith
 
 /-- **The triangle of a throw meets the line of its base only in its base.** -/
-lemma Frame.line (h : Frame p q c) {κ : ℝ} (hz : p + κ • (q - p) ∈ convexHull ℝ {p, q, c}) :
+lemma Frame.line (h : Frame ℝ p q c) {κ : ℝ} (hz : p + κ • (q - p) ∈ convexHull ℝ {p, q, c}) :
     0 ≤ κ ∧ κ ≤ 1 := by
   obtain ⟨α, β, γ, h1, h2, h3, h4, h5⟩ := mem_tri.1 hz
   have := h.bary_unique (α := α) (β := β) (γ := γ) (α' := 1 - κ) (β' := κ) (γ' := 0) h4 (by ring)

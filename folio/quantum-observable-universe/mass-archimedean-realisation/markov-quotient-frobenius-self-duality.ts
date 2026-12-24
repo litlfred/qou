@@ -9,9 +9,14 @@ export default proposition({
     ref: "qou:QOU.MassTheory.MarkovQuotientFrobeniusSelfDuality.markov_quotient_frobenius_self_duality",
     validation: "not_checked",
   },
-  uses: ["thm:hecke-radical-is-tl-kernel", "prop:wedderburn-trace-identity"],
+  uses: ["thm:hecke-radical-is-tl-kernel", "prop:hecke-separable-quantum-integers"],
   proofs: ["prf:markov-quotient-frobenius-self-duality"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body: "Restated over a commutative ring (owner, 2026-12-23: \"If a proof is over a field, reprove COMMRING r\"). Item 4 no longer counts dimensions: `tlTrace_perfect` divides by the Jucys–Murphy product on the blocks with at most two rows. Axioms propext, Classical.choice, Quot.sound only.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

@@ -165,17 +165,17 @@ theorem shape52B_inv {z : R} (hz : IsShape52B z) : z⁻¹ = (z - 1) ^ 2 :=
 /-- **A-shape, bar-even:** `barEven z = z² − z + 3`. -/
 theorem shape52A_barEven {z : R} (hz : IsShape52A z) :
     barEven z = z ^ 2 - z + 3 := by
-  rw [barEven, shape52A_inv hz]; ring
+  rw [barEven, Ring.inverse_eq_inv', shape52A_inv hz]; ring
 
 /-- **A-shape, bar-odd:** `barOdd z = −z² + 3z − 3`. -/
 theorem shape52A_barOdd {z : R} (hz : IsShape52A z) :
     barOdd z = -z ^ 2 + 3 * z - 3 := by
-  rw [barOdd, shape52A_inv hz]; ring
+  rw [barOdd, Ring.inverse_eq_inv', shape52A_inv hz]; ring
 
 /-- **B-shape, bar-even:** `barEven z = z² − z + 1`. -/
 theorem shape52B_barEven {z : R} (hz : IsShape52B z) :
     barEven z = z ^ 2 - z + 1 := by
-  rw [barEven, shape52B_inv hz]; ring
+  rw [barEven, Ring.inverse_eq_inv', shape52B_inv hz]; ring
 
 /-- **The B-shape's bar-even coordinate IS `Φ₆`** — the polynomial whose
 vanishing defines the 4₁ cusp shape. An identity, not an interpretation: it is
@@ -187,7 +187,7 @@ theorem shape52B_barEven_eq_cyclotomic_six {z : R} (hz : IsShape52B z) :
 /-- **B-shape, bar-odd:** `barOdd z = −z² + 3z − 1`. -/
 theorem shape52B_barOdd {z : R} (hz : IsShape52B z) :
     barOdd z = -z ^ 2 + 3 * z - 1 := by
-  rw [barOdd, shape52B_inv hz]; ring
+  rw [barOdd, Ring.inverse_eq_inv', shape52B_inv hz]; ring
 
 /-! ### §4  Reconstruction, and the contrast with 4₁ -/
 

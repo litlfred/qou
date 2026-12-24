@@ -109,6 +109,23 @@
           "id": "agent:independent-review-afc671f0",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "145f7b40a3b4",
+          "ts": "b4fbc0b7a203",
+          "lean": "d34cdf99ad06"
+        },
+        "result": "pass",
+        "evidence": "Read against QuantumStrings.reverse_crystal: the lemma is Integrable.existsUnique_strings, the definition is IsCrystalBase, the proposition is the five conjuncts of reverse_crystal. The remark on the Hecke algebra is a direct computation outside the Lean; the interpretation paragraph is marked as a reading.",
+        "notes": "The mathematics was read independently by the spectral-unit thread (pass); this entry was recorded by the author after applying its wording fixes.",
+        "reviewed_at": "2026-12-23T10:04:07.000Z",
+        "reviewed_sha": "0015284bf3107690f88a3ba73be8ffa7e72d835a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-23",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [

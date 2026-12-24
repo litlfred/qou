@@ -371,7 +371,7 @@ elements `μ n` and `e γ`, satisfies `HeckeRelations` and is universal: every a
 involution carrying elements that satisfy the relations receives exactly one `*`-homomorphism
 from `H` matching the generators `μ n`, `n ≥ 1`, and `e γ`. (`μ 0` is a junk value that no relation
 constrains, so asking `f (μ 0) = μ' 0` would make the statement false for `H_ℚ`.) The partial result proved in `BostConnesHecke.lean`
-(`rho_mul`, `avgProj_mul_self`) is the multiplicativity of relation (f) on `ℚ[G]`.
+(`rho_mul`, `avgProj_mul_self`) is the multiplicativity of relation (f) on `R[G]`.
 
 Cited result: bost-connes1995#proposition:18 -/
 def BostConnesProp18 (H : Type) [Ring H] [StarRing H] [Algebra ℚ H] [StarModule ℚ H]

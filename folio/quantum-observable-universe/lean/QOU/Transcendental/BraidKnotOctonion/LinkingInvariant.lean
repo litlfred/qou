@@ -37,7 +37,8 @@ local notation "E3" => Fin 3 → ℝ
 variable (P Q : Polygon ℝ E3)
 
 theorem hopf_coneGen : ∀ (j i : Fin 3),
-    ConeGen (hopfQ.v j) (hopfQ.v (hopfQ.next j)) hopfO (hopfP.v i) (hopfP.v (hopfP.next i)) := by
+    ConeGen ((hopfQ ℝ).v j) ((hopfQ ℝ).v ((hopfQ ℝ).next j)) (hopfO ℝ) ((hopfP ℝ).v i)
+      ((hopfP ℝ).v ((hopfP ℝ).next i)) := by
   have r0 : finRotate 3 0 = 1 := by decide
   have r1 : finRotate 3 1 = 2 := by decide
   have r2 : finRotate 3 2 = 0 := by decide
@@ -48,16 +49,16 @@ theorem hopf_coneGen : ∀ (j i : Fin 3),
       vec3_two'] <;>
     norm_num
 
-theorem lk_hopf : lk hopfP hopfQ = 1 := by
-  rw [lk_eq_lkCone hopfP hopfQ hopf_disjoint hopfO hopf_coneGen, hopf_lkCone]
+theorem lk_hopf : lk (hopfP ℝ) (hopfQ ℝ) = 1 := by
+  rw [lk_eq_lkCone (hopfP ℝ) (hopfQ ℝ) (hopf_disjoint ℝ) (hopfO ℝ) hopf_coneGen, hopf_lkCone]
 
-theorem lkL_hopfLink : lkL hopfLink = 1 := by
-  rw [lkL, dif_pos (show hopfLink.k = 2 from rfl)]
+theorem lkL_hopfLink : lkL (hopfLink ℝ) = 1 := by
+  rw [lkL, dif_pos (show (hopfLink ℝ).k = 2 from rfl)]
   exact lk_hopf
 
 
 /-- **The Hopf link is not the unlink**: their linking numbers are `1` and `0`. -/
-theorem hopfLink_not_deltaEquiv_unlink₂ : ¬ DeltaEquiv hopfLink unlink₂ := fun h => by
+theorem hopfLink_not_deltaEquiv_unlink₂ : ¬ DeltaEquiv (hopfLink ℝ) unlink₂ := fun h => by
   have := lkL_deltaEquiv h
   rw [lkL_hopfLink, lkL_unlink₂] at this
   exact absurd this (by norm_num)

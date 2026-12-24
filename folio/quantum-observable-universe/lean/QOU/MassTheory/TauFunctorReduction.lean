@@ -176,7 +176,7 @@ Hecke tower inclusion `ι`: `τ_∞(ι x) = τ_∞(x)`. This is the consequence 
 makes `observationFrame` well-defined on the inductive-limit algebra — the
 stabilization feeds the derived frame. Sorry-free, derived (not assumed);
 `MarkovStabilization` still has no instance (general-`n` stays OPEN). -/
-theorem observationFrame_stabilizes {R Hn Hn1 : Type*} [Field R] {q : R}
+theorem observationFrame_stabilizes {R Hn Hn1 : Type*} [CommRing R] {q : Rˣ}
     [Ring Hn] [Ring Hn1] [Algebra R Hn] [Algebra R Hn1]
     {σn : ℕ → Hn} {σn1 : ℕ → Hn1}
     [HeckeBraidedPresentation R q Hn σn] [HeckeBraidedPresentation R q Hn1 σn1]

@@ -74,7 +74,7 @@ lemma tilt_three {α β γ : ℝ} (h : α + β + γ = 1) (a b x : Fin 3 → ℝ)
   funext i
   fin_cases i <;> simp [tilt] <;> ring
 
-lemma frame_of_area (h : area a b x ≠ 0) : Frame a b x := by
+lemma frame_of_area (h : area a b x ≠ 0) : Frame ℝ a b x := by
   intro u v e
   have e0 := congrFun e 0
   have e1 := congrFun e 1
@@ -121,7 +121,7 @@ theorem turn_tilt (h : a ≠ b) : ∀ᶠ t in 𝓝[>] (0 : ℝ), turn (tilt t a)
   simp [hP, turn, tilt]; ring
 
 /-- **A triangle** is not parallel to the axis after all small tilts. -/
-theorem area_tilt (h : Frame a b x) :
+theorem area_tilt (h : Frame ℝ a b x) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), area (tilt t a) (tilt t b) (tilt t x) ≠ 0 := by
   set P : Polynomial ℝ :=
     Polynomial.C ((b 0 - a 0) * (x 1 - a 1) - (b 1 - a 1) * (x 0 - a 0)) +
@@ -238,7 +238,7 @@ theorem PolygonalLink.IsBraided.tilted (hL : L.IsBraided) : ∀ᶠ t in 𝓝[>] 
 
 /-- **Markov's theorem in space.** Two closed braids are related by isotopies through closed braids
 and stabilisations if and only if they are Δ-equivalent links. -/
-theorem closedBraidEquiv_iff_deltaEquiv {B B' : ClosedBraidLink} :
+theorem closedBraidEquiv_iff_deltaEquiv {B B' : ClosedBraidLink ℝ} :
     ClosedBraidEquiv B B' ↔ DeltaEquiv B.1 B'.1 := by
   refine ⟨ClosedBraidEquiv.deltaEquiv, fun h => ?_⟩
   obtain ⟨t, ⟨h1, h2⟩, h3⟩ := ((DeltaEquiv.cls h).and (B.2.tilted.and B'.2.tilted)).exists.imp
