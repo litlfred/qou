@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-homological-shell-evidence",
+  "branch": "claude/homological-shell-evidence",
+  "pr": 18361,
+  "prClosedAt": "2026-12-24T14:23:25Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T15:19:14Z",
+    "commit": "9acb814364a9dec91494d128be3e44a2bb25f9a9",
+    "base": "8964dfeccb20e6a8742c97b664d34434868654d7",
+    "builder": "agent"
+  }
+}

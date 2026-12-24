@@ -54,22 +54,6 @@
       "title": "Literature page: the Hecke roots are eigenvalues of a crossing, not circular polarisations"
     },
     {
-      "@id": "./claude-homological-shell-evidence/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-homological-shell-evidence/_build-record.json"
-      },
-      "slug": "claude-homological-shell-evidence",
-      "branch": "claude/homological-shell-evidence",
-      "commit": "9acb814364a9dec91494d128be3e44a2bb25f9a9",
-      "builtAt": "2026-12-23T15:19:14Z",
-      "pr": 18361,
-      "title": "Remove false evidence claims about shell condensation; retire the empty Lean class"
-    },
-    {
       "@id": "./claude-project-thread-pkixp2/",
       "@type": [
         "prov:Entity",
