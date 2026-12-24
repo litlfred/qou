@@ -1,4 +1,4 @@
-*Let $K$ be a commutative ring and $q \in K$ a unit, let $V = K^3$ with basis $e_0, e_1, e_2$, and write a tensor $w \in V^{\otimes 3}$ by its coordinates $w_{abc}$ in the basis $e_a \otimes e_b \otimes e_c$. Let $T$ be the linear map of $V^{\otimes 3}$ whose coordinates are given by the following table.*
+*Let $K$ be a field and $q \in K^\times$, let $V = K^3$ with basis $e_0, e_1, e_2$, and write a tensor $w \in V^{\otimes 3}$ by its coordinates $w_{abc}$ in the basis $e_a \otimes e_b \otimes e_c$. Let $T$ be the linear map of $V^{\otimes 3}$ whose coordinates are given by the following table.*
 
 | $(a,b,c)$ | $(T w)_{abc}$ | $(a,b,c)$ | $(T w)_{abc}$ | $(a,b,c)$ | $(T w)_{abc}$ |
 |---|---|---|---|---|---|
