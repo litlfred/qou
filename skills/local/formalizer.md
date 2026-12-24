@@ -96,12 +96,9 @@ assignment before formalization can proceed.
 ### Pre-flight: rebase + lean-ref migration
 
 Before authoring or editing `.lean` siblings, the working branch must
-be on the current `lean.ref` URI shape.  If the branch was rebased
-or merged from upstream, run the idempotent migration **first**:
-
-```bash
-cd content && bun run migrate-lean-refs
-```
+be on the current `lean.ref` URI shape. No block still uses the old
+`decl:` shape, and `scripts/run-validate.ts` rejects one that does;
+rewrite it by hand as `lean: { ref: "<pkg>:<Decl>" }`.
 
 When authoring the `.ts` manifest for a new block, set
 `lean: { ref: "<pkg>:<Decl>" }` (never the legacy `decl:` / `file:`
