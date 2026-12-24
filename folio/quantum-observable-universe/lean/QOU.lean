@@ -11548,6 +11548,7 @@ import BraidKnotOctonion.Topology.PL.Seifert.GeneralSurface
 import BraidKnotOctonion.Topology.PL.Seifert.Loops
 import BraidKnotOctonion.Topology.PL.Seifert.MeetsOpen
 import BraidKnotOctonion.Topology.PL.Seifert.MoveAlong
+import BraidKnotOctonion.Topology.PL.Seifert.Nested
 import BraidKnotOctonion.Topology.PL.Seifert.NewColour
 import BraidKnotOctonion.Topology.PL.Seifert.OneSided
 import BraidKnotOctonion.Topology.PL.Seifert.PlanePaths

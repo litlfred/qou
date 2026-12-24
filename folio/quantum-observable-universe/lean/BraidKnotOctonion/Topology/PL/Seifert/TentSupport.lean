@@ -202,27 +202,136 @@ lemma exists_outside_corner {p e : Fin 3 → ℝ} (hp : p = a ∨ p = b) (h : �
   · have : τ * (N * (C.V e - α)) = N * (τ * C.V e - τ * α) := by ring
     linarith
 
+/-- **Affine functions that are not all `≤ 0` at any point of an interval have a uniform lower bound.** -/
+lemma exists_pos_of_affine {ι : Type} [DecidableEq ι] (s : Finset ι) : ∀ (α β : ι → ℝ) (l r : ℝ), l ≤ r →
+    (∀ t, l ≤ t → t ≤ r → ∃ i ∈ s, 0 < α i + β i * t) → ∃ δ > 0, ∀ t, l ≤ t → t ≤ r → ∃ i ∈ s, δ ≤ α i + β i * t := by
+  induction s using Finset.induction_on with
+  | empty => intro α β l r hlr h; obtain ⟨i, hi, -⟩ := h l le_rfl hlr; simp at hi
+  | insert j s _ ih =>
+    -- when the first function is positive on the left
+    have step : ∀ (α β : ι → ℝ) (l r : ℝ), l ≤ r → (∀ t, l ≤ t → t ≤ r → ∃ i ∈ insert j s, 0 < α i + β i * t) → 0 < α j + β j * l →
+        ∃ δ > 0, ∀ t, l ≤ t → t ≤ r → ∃ i ∈ insert j s, δ ≤ α i + β i * t := by
+      intro α β l r hlr h hl
+      by_cases hr : 0 < α j + β j * r
+      · refine ⟨min (α j + β j * l) (α j + β j * r), lt_min hl hr, fun t h1 h2 => ⟨j, Finset.mem_insert_self _ _, ?_⟩⟩
+        rcases le_total 0 (β j) with hb | hb
+        · exact (min_le_left _ _).trans (by have := mul_le_mul_of_nonneg_left h1 hb; linarith)
+        · exact (min_le_right _ _).trans (by have := mul_le_mul_of_nonpos_left h2 hb; linarith)
+      push_neg at hr
+      have hb : β j < 0 := by
+        by_contra hb
+        push_neg at hb
+        have := mul_le_mul_of_nonneg_left hlr hb; linarith
+      -- the zero of the first function
+      obtain ⟨z, hz⟩ : ∃ z, α j + β j * z = 0 := ⟨-α j / β j, by rw [mul_div_cancel₀ _ hb.ne]; ring⟩
+      have hval : ∀ t, α j + β j * t = β j * (t - z) := fun t => by linarith [mul_sub (β j) t z]
+      have hlz : l < z := by
+        rw [hval] at hl; by_contra hc; push_neg at hc
+        have := mul_nonpos_of_nonpos_of_nonneg hb.le (sub_nonneg.2 hc); linarith
+      have hzr : z ≤ r := by
+        rw [hval] at hr; by_contra hc; push_neg at hc
+        have := mul_pos_of_neg_of_neg hb (sub_neg.2 hc); linarith
+      obtain ⟨δ, hδ, h1⟩ := ih α β z r hzr fun t h1 h2 => by
+        obtain ⟨i, hi, h3⟩ := h t (hlz.le.trans h1) h2
+        rcases Finset.mem_insert.1 hi with rfl | hi
+        · rw [hval] at h3
+          have := mul_nonpos_of_nonpos_of_nonneg hb.le (sub_nonneg.2 h1); linarith
+        · exact ⟨i, hi, h3⟩
+      obtain ⟨i, hi, h2⟩ := h1 z le_rfl hzr
+      -- near the zero use the function `i`
+      set B := |β i| + 1 with hB
+      have hB0 : 0 < B := by positivity
+      set ε := δ / (2 * B) with hε
+      have hε0 : 0 < ε := by positivity
+      have hεB : ε * B = δ / 2 := by rw [hε, mul_comm 2 B, ← div_div, div_mul_eq_mul_div, div_mul_cancel₀ _ hB0.ne']
+      refine ⟨min (δ / 2) (-β j * ε), lt_min (by linarith) (mul_pos (by linarith) hε0), fun t h3 h4 => ?_⟩
+      rcases le_total z t with h5 | h5
+      · obtain ⟨k, hk, h6⟩ := h1 t h5 h4
+        exact ⟨k, Finset.mem_insert_of_mem hk, (min_le_left _ _).trans (by linarith)⟩
+      rcases le_total ε (z - t) with h6 | h6
+      · refine ⟨j, Finset.mem_insert_self _ _, (min_le_right _ _).trans ?_⟩
+        rw [hval]
+        have := mul_le_mul_of_nonneg_left h6 (by linarith : 0 ≤ -β j)
+        linarith [mul_sub (β j) t z, mul_sub (-β j) z t]
+      · refine ⟨i, Finset.mem_insert_of_mem hi, (min_le_left _ _).trans ?_⟩
+        have h7 : β i * (z - t) ≤ B * ε := by
+          have g1 : β i * (z - t) ≤ B * (z - t) := mul_le_mul_of_nonneg_right (by have := le_abs_self (β i); linarith) (sub_nonneg.2 h5)
+          exact g1.trans (mul_le_mul_of_nonneg_left h6 hB0.le)
+        linarith [mul_sub (β i) z t, mul_comm B ε]
+    intro α β l r hlr h
+    by_cases hl : 0 < α j + β j * l
+    · exact step α β l r hlr h hl
+    by_cases hr : 0 < α j + β j * r
+    · obtain ⟨δ, hδ, h1⟩ := step α (fun i => -β i) (-r) (-l) (by linarith) (fun t h1 h2 => by
+        obtain ⟨i, hi, h3⟩ := h (-t) (by linarith) (by linarith)
+        exact ⟨i, hi, by linarith [mul_neg (β i) t, neg_mul (β i) t]⟩) (by linarith [neg_mul_neg (β j) r])
+      refine ⟨δ, hδ, fun t h2 h3 => ?_⟩
+      obtain ⟨i, hi, h4⟩ := h1 (-t) (by linarith) (by linarith)
+      exact ⟨i, hi, by linarith [neg_mul_neg (β i) t]⟩
+    · push_neg at hl hr
+      have hneg : ∀ t, l ≤ t → t ≤ r → α j + β j * t ≤ 0 := fun t h1 h2 => by
+        rcases le_total 0 (β j) with hb | hb
+        · have := mul_le_mul_of_nonneg_left h2 hb; linarith
+        · have := mul_le_mul_of_nonpos_left h1 hb; linarith
+      obtain ⟨δ, hδ, h1⟩ := ih α β l r hlr fun t h1 h2 => by
+        obtain ⟨i, hi, h3⟩ := h t h1 h2
+        rcases Finset.mem_insert.1 hi with rfl | hi
+        · linarith [hneg t h1 h2]
+        · exact ⟨i, hi, h3⟩
+      exact ⟨δ, hδ, fun t h2 h3 => (h1 t h2 h3).imp fun i hi => ⟨Finset.mem_insert_of_mem hi.1, hi.2⟩⟩
+
 /-- **An edge that does not meet the triangle.** -/
 lemma exists_outside_far {p q : Fin 3 → ℝ} (h : ∀ x ∈ segment ℝ p q, x ∉ convexHull ℝ {a, b, c}) :
     ∃ N₀ : ℝ, ∀ N ≥ N₀, ∀ x ∈ segment ℝ p q, ¬C.Inside N x := by
   let θ : (Fin 3 → ℝ) → ℝ := fun x => max |C.W (x - a)| (max (-C.V (x - a)) (max (C.V (x - a) - C.A 1 x) (C.V (x - a) - C.A (-1) x)))
-  have cont : ∀ ψ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ, Continuous fun x => ψ (x - a) := fun ψ =>
-    ψ.continuous_of_finiteDimensional.comp (continuous_id.sub continuous_const)
-  have cA : ∀ σ, Continuous (C.A σ) := fun σ =>
-    continuous_const.add (continuous_const.mul ((((continuous_const.mul (cont C.U)).add (cont C.V))).sub continuous_const))
-  have hθ : Continuous θ := (cont C.W).abs.max ((cont C.V).neg.max (((cont C.V).sub (cA 1)).max ((cont C.V).sub (cA (-1)))))
-  have hcomp : IsCompact (segment ℝ p q) := by rw [← convexHull_pair]; exact (Set.toFinite _).isCompact_convexHull
-  obtain ⟨x₀, hx₀, hmin⟩ := hcomp.exists_isMinOn ⟨p, left_mem_segment ℝ p q⟩ hθ.continuousOn
-  have hpos : 0 < θ x₀ := by
-    by_contra hcon
-    push_neg at hcon
-    obtain ⟨g1, g2⟩ := max_le_iff.1 hcon
-    obtain ⟨g2, g3⟩ := max_le_iff.1 g2
-    obtain ⟨g3, g4⟩ := max_le_iff.1 g3
-    exact h x₀ hx₀ (mem_triangle (abs_nonpos_iff.1 g1) (by linarith) (by linarith) (by linarith))
-  refine ⟨max 1 (2 / θ x₀), fun N hN x hx hI => ?_⟩
+  obtain ⟨δ, hpos, hmin⟩ : ∃ δ > 0, ∀ x ∈ segment ℝ p q, δ ≤ θ x := by
+    -- on the segment `θ` is the maximum of five affine functions
+    let f : Fin 5 → (Fin 3 → ℝ) → ℝ := ![fun x => C.W (x - a), fun x => -C.W (x - a), fun x => -C.V (x - a), fun x => C.V (x - a) - C.A 1 x,
+      fun x => C.V (x - a) - C.A (-1) x]
+    have hf : ∀ i t, f i (pt p q t) = f i p + (f i q - f i p) * t := by
+      have hl : ∀ (ψ : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (t : ℝ), ψ (pt p q t - a) = ψ (p - a) + (ψ (q - a) - ψ (p - a)) * t := fun ψ t => by
+        have : pt p q t - a = (p - a) + t • ((q - a) - (p - a)) := by unfold pt; module
+        rw [this, map_add, map_smul, map_sub ψ (q - a) (p - a), smul_eq_mul]; ring
+      have hA : ∀ σ t, C.A σ (pt p q t) = C.A σ p + (C.A σ q - C.A σ p) * t := fun σ t => by unfold A; rw [hl, hl]; ring
+      intro i t
+      fin_cases i
+      · exact hl C.W t
+      · change -C.W (pt p q t - a) = -C.W (p - a) + (-C.W (q - a) - -C.W (p - a)) * t; rw [hl]; ring
+      · change -C.V (pt p q t - a) = -C.V (p - a) + (-C.V (q - a) - -C.V (p - a)) * t; rw [hl]; ring
+      · change C.V (pt p q t - a) - C.A 1 (pt p q t) = C.V (p - a) - C.A 1 p + (C.V (q - a) - C.A 1 q - (C.V (p - a) - C.A 1 p)) * t
+        rw [hl, hA]; ring
+      · change C.V (pt p q t - a) - C.A (-1) (pt p q t) = C.V (p - a) - C.A (-1) p + (C.V (q - a) - C.A (-1) q - (C.V (p - a) - C.A (-1) p)) * t
+        rw [hl, hA]; ring
+    have hθf : ∀ x, 0 < θ x → ∃ i, 0 < f i x := fun x hx => by
+      rcases lt_max_iff.1 hx with h | h
+      · exact (lt_abs.1 h).elim (fun h => ⟨0, h⟩) fun h => ⟨1, h⟩
+      rcases lt_max_iff.1 h with h | h
+      · exact ⟨2, h⟩
+      · exact (lt_max_iff.1 h).elim (fun h => ⟨3, h⟩) fun h => ⟨4, h⟩
+    have hle : ∀ x i, f i x ≤ θ x := fun x i => by
+      fin_cases i
+      exacts [(le_abs_self _).trans (le_max_left _ _), (neg_le_abs _).trans (le_max_left _ _), (le_max_left _ _).trans (le_max_right _ _),
+        ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _), ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _)]
+    have hpar : ∀ t : ℝ, 0 ≤ t → t ≤ 1 → pt p q t ∈ segment ℝ p q := fun t h0 h1 => ⟨1 - t, t, by linarith, h0, by ring, by unfold pt; module⟩
+    obtain ⟨δ, h0, h1⟩ := exists_pos_of_affine Finset.univ (fun i => f i p) (fun i => f i q - f i p) 0 1 zero_le_one fun t h0 h1 => by
+      have hx := hpar t h0 h1
+      have : 0 < θ (pt p q t) := by
+        by_contra hcon
+        push_neg at hcon
+        obtain ⟨g1, g2⟩ := max_le_iff.1 hcon
+        obtain ⟨g2, g3⟩ := max_le_iff.1 g2
+        obtain ⟨g3, g4⟩ := max_le_iff.1 g3
+        exact h _ hx (mem_triangle (abs_nonpos_iff.1 g1) (by linarith) (by linarith) (by linarith))
+      obtain ⟨i, hi⟩ := hθf _ this
+      exact ⟨i, Finset.mem_univ _, by rw [← hf]; exact hi⟩
+    refine ⟨δ, h0, fun x ⟨u, v, hu, hv, huv, e⟩ => ?_⟩
+    obtain rfl : x = pt p q v := by rw [← e, show u = 1 - v by linarith]; unfold pt; module
+    obtain ⟨i, -, hi⟩ := h1 v hv (by linarith)
+    rw [← hf] at hi
+    exact hi.trans (hle _ _)
+  refine ⟨max 1 (2 / δ), fun N hN x hx hI => ?_⟩
   have hN1 : 1 ≤ N := (le_max_left _ _).trans hN
-  have hN2 : 2 ≤ N * θ x₀ := (div_le_iff₀ hpos).1 ((le_max_right _ _).trans hN)
+  have hN2 : 2 ≤ N * δ := (div_le_iff₀ hpos).1 ((le_max_right _ _).trans hN)
   obtain ⟨b1, b2, b3, b4⟩ := hI.bounds hN1 (Or.inl rfl)
   obtain ⟨c1, c2, c3, c4⟩ := hI.bounds hN1 (Or.inr rfl)
   have hsum : C.A 1 x + C.A (-1) x = 2 := by unfold A; ring
@@ -231,7 +340,7 @@ lemma exists_outside_far {p q : Fin 3 → ℝ} (h : ∀ x ∈ segment ℝ p q, x
     simp only [θ, mul_max_of_nonneg _ _ hN0]
     refine max_lt (by linarith) (max_lt ?_ (max_lt (by linarith) (by linarith)))
     rw [mul_neg]; linarith
-  have := mul_le_mul_of_nonneg_left (isMinOn_iff.1 hmin x hx) (by linarith : (0 : ℝ) ≤ N)
+  have := mul_le_mul_of_nonneg_left (hmin x hx) (by linarith : (0 : ℝ) ≤ N)
   linarith
 
 end Coords
