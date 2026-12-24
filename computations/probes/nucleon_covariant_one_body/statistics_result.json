@@ -1,0 +1,30 @@
+[
+ {
+  "q": "1",
+  "equal, fixed": 1,
+  "equal, sign": 1,
+  "opposite, fixed": 1,
+  "opposite, sign": 1
+ },
+ {
+  "q": "3/2",
+  "equal, fixed": 0,
+  "equal, sign": 1,
+  "opposite, fixed": 1,
+  "opposite, sign": 0
+ },
+ {
+  "q": "2/3",
+  "equal, fixed": 0,
+  "equal, sign": 1,
+  "opposite, fixed": 1,
+  "opposite, sign": 0
+ },
+ {
+  "q": "11/10",
+  "equal, fixed": 0,
+  "equal, sign": 1,
+  "opposite, fixed": 1,
+  "opposite, sign": 0
+ }
+]

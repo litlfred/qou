@@ -21,9 +21,29 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 0,
-  "by_kind": {},
-  "formalization_candidates": 0
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
  },
- "candidates": []
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.3",
+   "name": "Classification of the Markov traces",
+   "statement": "Let H be the union of the Iwahori-Hecke algebras of type B_n over a commutative ring A with invertible parameters q and Q. For all z, y_1, y_2, ... in A there is a unique Markov trace on H with parameter z whose value at t_0' t_1' ... t_{k-1}' is y_k for all k >= 1.",
+   "section_file": "sections/sec-003-4-markov-traces-for-iwahori-hecke-algebras-of-ty.md",
+   "section_title": "Markov traces for Iwahori-Hecke algebras of type $B$",
+   "pages": "12-20",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  }
+ ]
 }

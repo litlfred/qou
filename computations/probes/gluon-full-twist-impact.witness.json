@@ -1,0 +1,74 @@
+{
+  "probe": "gluon_full_twist_impact",
+  "dps": 50,
+  "convention": "D",
+  "preregistered": "bean qou-hpwf, 2026-12-22",
+  "nucleon": {
+    "sigma0^2": {
+      "tr_p": "0.62932840220292191817",
+      "tr_n": "0.47513351715568221251",
+      "tr_n_minus_p": "-0.15419488504723970566"
+    },
+    "full_twist": {
+      "tr_p": "1.0378746339178682128",
+      "tr_n": "0.81584946547086955106",
+      "tr_n_minus_p": "-0.22202516844699866179"
+    }
+  },
+  "atoms": [
+    {
+      "atom": "1H",
+      "tr_sigma0sq": "1.1463376906350050736",
+      "tr_full_twist": "1.461162815599266296",
+      "rel_change": "0.27463559",
+      "sign_flip": false
+    },
+    {
+      "atom": "2H",
+      "tr_sigma0sq": "0.40439631905046434972",
+      "tr_full_twist": "1.3706118572597408615",
+      "rel_change": "2.3892788",
+      "sign_flip": false
+    },
+    {
+      "atom": "3H",
+      "tr_sigma0sq": "0.8531986064524409903",
+      "tr_full_twist": "2.6678150529297495873",
+      "rel_change": "2.1268394",
+      "sign_flip": false
+    },
+    {
+      "atom": "3He",
+      "tr_sigma0sq": "0.68718596475170863103",
+      "tr_full_twist": "3.1935353492315095328",
+      "rel_change": "3.6472651",
+      "sign_flip": false
+    },
+    {
+      "atom": "4He",
+      "tr_sigma0sq": "1.5850080263675813433",
+      "tr_full_twist": "5.9014260250795724272",
+      "rel_change": "2.7232783",
+      "sign_flip": false
+    },
+    {
+      "atom": "6Li",
+      "tr_sigma0sq": "1.1048018345124430206",
+      "tr_full_twist": "17.467087891281524886",
+      "rel_change": "14.810155",
+      "sign_flip": false
+    },
+    {
+      "atom": "7Li",
+      "tr_sigma0sq": "1.4518343524914875182",
+      "tr_full_twist": "22.613272113393315937",
+      "rel_change": "14.575656",
+      "sign_flip": false
+    }
+  ],
+  "verdict": {
+    "P1_np_trace_matches_paper": true,
+    "P2_every_A_ge_2_moves_over_10pct": true,
+    "P3_no_sign_flip": true
+  }
+}

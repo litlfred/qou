@@ -205,15 +205,16 @@ def _acceptable(lit: str, canon: str) -> bool:
     """
     if canon.startswith(lit):
         return True
-    from decimal import Decimal, ROUND_HALF_UP, getcontext
+    from decimal import Decimal, ROUND_HALF_UP, localcontext
     n_sig = len(lit.replace(".", "").lstrip("0"))
     if n_sig < 1 or n_sig > len(canon):
         return False
-    getcontext().prec = len(canon) + 10
     try:
-        rounded = Decimal(canon).quantize(
-            Decimal(1).scaleb(-(len(lit) - lit.index(".") - 1)),
-            rounding=ROUND_HALF_UP)
+        with localcontext() as ctx:
+            ctx.prec = len(canon) + 10
+            rounded = Decimal(canon).quantize(
+                Decimal(1).scaleb(-(len(lit) - lit.index(".") - 1)),
+                rounding=ROUND_HALF_UP)
     except Exception:  # noqa: BLE001
         return False
     return str(rounded) == lit

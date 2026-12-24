@@ -1,5 +1,5 @@
-import Mathlib.Geometry.Manifold.GroupLieAlgebra
-import QOU.Transcendental.MathlibExt.PrincipalBundle.SmoothSection
+import QOU.Transcendental.MathlibExt.PrincipalBundle.Connection.MDiffMulLeft
+import QOU.Transcendental.MathlibExt.PrincipalBundle.Connection.PullGauge
 
 /-!
 # Connections on a trivialised principal bundle
@@ -15,7 +15,9 @@ returns `ξ` on the vertical vector of `ξ ∈ 𝔤` and satisfies `(L_g)^* ω =
   forms to the `𝔤`-valued `1`-forms on `M`;
 * `pull_gauge`: `(g • s)^* ω = Ad_g (s^* ω) + dg · g⁻¹` for a differentiable `g : M → G`.
 
-Archimedean step: T3 existsUnique_connection
+The steps are in `PrincipalBundle/Connection/`, one analytic statement to a file.
+
+Archimedean step: T3 IsSmoothPrincipalBundle.existsUnique_connection
 -/
 
 set_option autoImplicit false
@@ -32,95 +34,10 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace G] [ChartedSpace H G] [Group G]
   [MulAction G P] {n : ℕ∞}
 
-variable (I) in
-/-- The adjoint action of `g`: the derivative of `h ↦ g h g⁻¹` at `1`. -/
-noncomputable def Ad (g : G) : GroupLieAlgebra I G →L[ℝ] GroupLieAlgebra I G :=
-  mfderiv I I (fun h : G => g * h * g⁻¹) 1
-
-variable (I) in
-/-- `ζ ↦ ζ · g⁻¹`, from the tangent space at `g` to the Lie algebra. -/
-noncomputable def divRight (g : G) : TangentSpace I g →L[ℝ] GroupLieAlgebra I G :=
-  mfderiv I I (fun h : G => h * g⁻¹) g
-
-variable (IP I) in
-/-- `ω` is a connection form for the left action of `G` on `P`. -/
-structure IsConnectionForm (ω : ∀ p : P, TangentSpace IP p →L[ℝ] GroupLieAlgebra I G) : Prop where
-  /-- `ω` returns `ξ` on the vertical vector of `ξ`. -/
-  vertical : ∀ (p : P) (ξ : GroupLieAlgebra I G),
-    ω p (mfderiv I IP (fun g : G => g • p) 1 ξ) = ξ
-  /-- `(L_g)^* ω = Ad_g ω`. -/
-  equivariant : ∀ (g : G) (p : P) (w : TangentSpace IP p),
-    ω (g • p) (mfderiv IP IP (fun q : P => g • q) p w) = Ad I g (ω p w)
-
-variable (IM) in
-/-- The form `s^* ω` on the base. -/
-noncomputable def pull (ω : ∀ p : P, TangentSpace IP p →L[ℝ] GroupLieAlgebra I G) (s : M → P)
-    (x : M) : TangentSpace IM x →L[ℝ] GroupLieAlgebra I G :=
-  (ω (s x)).comp (mfderiv IM IP s x)
-
 namespace IsSmoothPrincipalBundle
 
 variable {π : P → M} (hπ : IsSmoothPrincipalBundle (G := G) IM IP I n π) (hn : 1 ≤ n)
 include hπ hn
-
-theorem mdiff_smul : MDifferentiable (I.prod IP) IP fun z : G × P => z.1 • z.2 :=
-  hπ.contMDiff_smul.mdifferentiable (mod_cast hn)
-
-theorem mdiff_smul_left (g : G) : MDifferentiable IP IP fun q : P => g • q := fun q =>
-  (hπ.mdiff_smul hn (g, q)).comp q (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
-
-theorem mdiff_smul_right (p : P) : MDifferentiable I IP fun g : G => g • p := fun g =>
-  (hπ.mdiff_smul hn (g, p)).comp g (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
-
-omit hπ in
-theorem mdiff_mul_right [LieGroup I n G] (a : G) : MDifferentiable I I fun h : G => h * a :=
-  (contMDiff_mul_right (I := I) (n := n) (a := a)).mdifferentiable (mod_cast hn)
-
-omit hπ in
-theorem mdiff_mul_left [LieGroup I n G] (a : G) : MDifferentiable I I fun h : G => a * h :=
-  (contMDiff_mul_left (I := I) (n := n) (a := a)).mdifferentiable (mod_cast hn)
-
-/-- The value of a connection form on the derivative of `(x, g) ↦ g • s x`. -/
-theorem form_apply [LieGroup I n G] {ω : ∀ p : P, TangentSpace IP p →L[ℝ] GroupLieAlgebra I G}
-    (hω : IsConnectionForm IP I ω) {s : M → P} (hs : MDifferentiable IM IP s) (x : M) (g : G)
-    (v : TangentSpace IM x) (ζ : TangentSpace I g) :
-    ω (g • s x) (mfderiv (IM.prod I) IP (fun z : M × G => z.2 • s z.1) (x, g) (v, ζ)) =
-      Ad I g (pull IM ω s x v) + divRight I g ζ := by
-  have d : MDifferentiableAt (IM.prod I) IP (fun z : M × G => z.2 • s z.1) (x, g) :=
-    MDifferentiableAt.comp (x, g) (hπ.mdiff_smul hn (g, s x))
-      (mdifferentiableAt_snd.prodMk ((hs x).comp (x, g) mdifferentiableAt_fst))
-  have e1 : mfderiv IM IP (fun y => g • s y) x v =
-      mfderiv IP IP (fun q : P => g • q) (s x) (mfderiv IM IP s x v) :=
-    mfderiv_comp_apply (g := fun q : P => g • q) x (hπ.mdiff_smul_left hn g _) (hs x) v
-  have e2 : mfderiv I IP (fun h : G => h • s x) g ζ =
-      mfderiv I IP (fun h : G => h • (g • s x)) 1 (divRight I g ζ) := by
-    have h1 : (fun h : G => h • s x) = (fun h : G => h • (g • s x)) ∘ fun h => h * g⁻¹ :=
-      funext fun h => by simp [smul_smul]
-    rw [h1]
-    exact mfderiv_comp_apply_of_eq (g := fun h : G => h • (g • s x)) g
-      (hπ.mdiff_smul_right hn _ 1) (mdiff_mul_right hn _ g) (mul_inv_cancel g) ζ
-  rw [mfderiv_prod_eq_add_apply d]
-  refine (map_add (ω (g • s x)) _ _).trans (congrArg₂ (· + ·) ?_ ?_)
-  · exact (congrArg (ω (g • s x)) e1).trans (hω.equivariant g (s x) _)
-  · exact (congrArg (ω (g • s x)) e2).trans (hω.vertical _ _)
-
-/-- **Change of trivialisation**: `(g • s)^* ω = Ad_g (s^* ω) + dg · g⁻¹`. -/
-theorem pull_gauge [LieGroup I n G] {ω : ∀ p : P, TangentSpace IP p →L[ℝ] GroupLieAlgebra I G}
-    (hω : IsConnectionForm IP I ω) {s : M → P} (hs : MDifferentiable IM IP s) {g : M → G}
-    (hg : MDifferentiable IM I g) (x : M) (v : TangentSpace IM x) :
-    pull IM ω (fun y => g y • s y) x v =
-      Ad I (g x) (pull IM ω s x v) + divRight I (g x) (mfderiv IM I g x v) := by
-  have d : MDifferentiableAt (IM.prod I) IP (fun z : M × G => z.2 • s z.1) (x, g x) :=
-    MDifferentiableAt.comp (x, g x) (hπ.mdiff_smul hn (g x, s x))
-      (mdifferentiableAt_snd.prodMk ((hs x).comp (x, g x) mdifferentiableAt_fst))
-  rw [← hπ.form_apply hn hω hs]
-  refine congrArg (ω (g x • s x)) ?_
-  refine (mfderiv_comp_apply (g := fun z : M × G => z.2 • s z.1) (f := fun y => (y, g y)) x d
-    (mdifferentiableAt_id.prodMk (hg x)) v).trans ?_
-  refine congrArg (mfderiv (IM.prod I) IP (fun z : M × G => z.2 • s z.1) (x, g x)) ?_
-  change mfderiv IM (IM.prod I) (fun y => (id y, g y)) x v = _
-  rw [mdifferentiableAt_id.mfderiv_prod (hg x), mfderiv_id]
-  rfl
 
 /-- **Connections in a trivialisation.** For a `C^n` section `s`, every `𝔤`-valued `1`-form on `M`
 is `s^* ω` for exactly one connection form `ω`. -/

@@ -24,9 +24,9 @@
   `QOU.Knot.FiveTwoNinthPower`, where it reduces to `Re z < 2/3` via `z³ = z − 1`.
 
   What this file supplies is still the handle the route needs; only the description of
-  what follows it was wrong.  One consequence bites here: `realRoot_gt : 2/5 < realRoot`
-  is **not** strong enough for that condition (`−3(2/5)² + 6(2/5) − 2 < 0`), which is why
-  `FiveTwoNinthPower.realRoot_gt_three_sevenths` exists.
+  what follows it was wrong.  One consequence bites here: `2/5 < t` is **not**
+  strong enough for that condition (`−3(2/5)² + 6(2/5) − 2 < 0`), which is why
+  `QOU.Core.FiveTwoShapeRoot.RootData.three_lt_seven_t` exists.
 
   ═══ WHAT MAKES IT EASY ═══
 
@@ -63,39 +63,22 @@ namespace QOU.Knot.FiveTwoShapeBounds
 
 open QOU.Knot.FiveTwoVolume
 
-/-! ## §1 — Bracketing the real root -/
+/-! ## §1 — The root data
 
-/-- The defining cubic, as a standalone fact. -/
-theorem realRoot_cubic :
-    realRoot ^ 3 - 2 * realRoot ^ 2 + 3 * realRoot - 1 = 0 :=
-  realRoot_spec.2.2
+The bracket on the real root, and every inequality that follows from it, is proved in
+`QOU.Core.FiveTwoShapeRoot` over an ordered commutative ring. This is the one place where that
+data is realised in `ℝ`: `s := Real.sqrt (…)`, with `s ^ 2 = …` from `Real.sq_sqrt`. With
+`fiveTwoShape_re`/`fiveTwoShape_im`, `y₁ = (2 − t)/2 + (s/2)·i` for this data. -/
 
-theorem realRoot_pos : 0 < realRoot := realRoot_spec.1
+/-- **The bridge**: the 5₂ root data realised in `ℝ`, `t := realRoot`,
+`s := √(3t² − 4t + 8)`. -/
+noncomputable def fiveTwoRootData : QOU.Core.FiveTwoShapeRoot.RootData ℝ where
+  t := realRoot
+  s := Real.sqrt (3 * realRoot ^ 2 - 4 * realRoot + 8)
+  cubic := realRoot_spec.2.2
+  t_pos := realRoot_spec.1
+  t_lt_one := realRoot_spec.2.1
+  s_nonneg := Real.sqrt_nonneg _
+  s_sq := Real.sq_sqrt (by nlinarith [sq_nonneg (3 * realRoot - 2)])
 
-theorem realRoot_lt_one : realRoot < 1 := realRoot_spec.2.1
-
-/-- **Lower bracket** `2/5 < t`. The cubic is strictly increasing and `g(2/5) < 0`. -/
-theorem realRoot_gt : (2 / 5 : ℝ) < realRoot := by
-  by_contra h
-  push_neg at h
-  have h0 := realRoot_pos
-  nlinarith [realRoot_cubic, sq_nonneg realRoot, sq_nonneg (realRoot - 2 / 5),
-    sq_nonneg (realRoot + 2 / 5)]
-
-/-- **Upper bracket** `t < 9/20`, from `g(9/20) > 0`. -/
-theorem realRoot_lt : realRoot < (9 / 20 : ℝ) := by
-  by_contra h
-  push_neg at h
-  have h1 := realRoot_lt_one
-  nlinarith [realRoot_cubic, sq_nonneg realRoot, sq_nonneg (realRoot - 9 / 20),
-    sq_nonneg (realRoot + 9 / 20)]
-
-/-- The radicand is bracketed, which is what the `Im` bound needs. -/
-theorem radicand_bounds :
-    (34 / 5 : ℝ) < 3 * realRoot ^ 2 - 4 * realRoot + 8 ∧
-      3 * realRoot ^ 2 - 4 * realRoot + 8 < (69 / 10 : ℝ) := by
-  have hlo := realRoot_gt
-  have hhi := realRoot_lt
-  constructor <;> nlinarith [sq_nonneg realRoot, sq_nonneg (realRoot - 2 / 5),
-    sq_nonneg (realRoot - 9 / 20)]
 end QOU.Knot.FiveTwoShapeBounds

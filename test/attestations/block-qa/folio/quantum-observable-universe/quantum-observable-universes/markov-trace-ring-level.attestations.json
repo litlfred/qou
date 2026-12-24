@@ -70,6 +70,24 @@
         "reviewed_at": "2026-12-16T21:52:06.295Z",
         "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
         "notes": "Independent subagent re-review (session 5a1c37cc, #15279): restated 'Let R be a commutative ring, let q in R be a unit, and suppose 1 + q^2 is a unit' as 'Over any aether algebra R in which 1 + q^2 = q delta is a unit'; exact mathematical equivalence with HeckeTemperleyLieb.MarkovTraceRingLevel.markov_trace_ring_level preserved."
+      },
+      {
+        "field_hash": {
+          "md": "11d6c9b8fc14",
+          "ts": "2f192406de96",
+          "lean": "f820add54718",
+          "lean_statement": "7d48b25239da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pnle-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:53:28.430Z",
+        "reviewed_sha": "77c936b2792a686f84460abb5c6e99fc0425fa2e",
+        "evidence": "Reviewer independent of the author. HeckeTemperleyLieb/MarkovTraceRingLevel.lean markov_trace_ring_level: CommRing R, q*qi=1, (1+q^2)*dinv=1, every n, x y : Hecke R q qi n (= paper H_{n+1}; SchurWeyl.HeckeRel has braid, far-commutation and σ²=(q−qi)σ+q·qi = (q−q⁻¹)σ+1 relations). The functional normalizedOcneanuTrace R hqi 2 dinv n = dinv^(n+1) • Tr(K·ρ_Jimbo(x)) (ocneanuRankTrace, an R-linear map, two colours d=2) satisfies the seven conjuncts: tr(1)=1, tr(xy)=tr(yx), tr(ι x)=tr(x), tr(ι x·σ_last)=(q^3·dinv)tr(x) (z=q^3(1+q^2)⁻¹), tr(ι x·σ_last⁻¹)=(qi·dinv)tr(x), tr(ι x·(q−σ_last))=(q·dinv)tr(x), and (q·dinv)(q+qi)=1: items 1-5 exactly. Hypotheses match (aether algebra with 1+q² a unit; Lean only needs a unit q, which an aether algebra provides). Existence only, as the statement claims; uniqueness is the separate block. Non-vacuous (concrete weighted trace of the Jimbo representation). Narrative proof explains the mechanism: Jimbo R-matrix representation, colour weight K commutes with ρ, cyclicity, the curl sum Σ_b q^{2b}Ř_ab = q^3 independent of a, normalisation by (1+q²)^{n+1}, and the TL value q−z = q(1+q²)⁻¹, matching the Lean route.",
+        "notes": "Lean not rebuilt by this reviewer; the built olean srcsha matches the current MarkovTraceRingLevel.lean source hash."
       }
     ]
   }
