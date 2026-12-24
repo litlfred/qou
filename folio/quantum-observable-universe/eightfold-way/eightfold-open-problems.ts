@@ -25,6 +25,7 @@ export default remark({
   },
   uses: [
     "prop:a2-from-three-strands",
+    "prop:cauchy-decomposition",
     "prop:color-su3-from-g2",
     "prop:schur-weyl-eightfold",
     "rem:flavor-charge-assignments",
