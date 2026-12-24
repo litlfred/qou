@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "rem:np-discrepancy-resolution",
-    "conj:chirality-from-frobenius-self-pairing",
+    "prop:chirality-self-pairing-values",
     "prop:pair-graph-regime-trichotomy",
   ],
   tags: [

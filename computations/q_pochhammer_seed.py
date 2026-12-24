@@ -479,7 +479,7 @@ def newton_deep_convergence(seed) -> dict:
 
 def main() -> None:
     q0 = q_at()
-    print(f"q_0 = {mp.nstr(q0, 30)}   (mp.dps = {mp.dps})")
+    print(f"q_0 = {mp.nstr(q0, 30)}   (mp.dps: {mp.dps})")
     print(f"Δ(z) exact integer coefficients (ascending): {DELTA_COEFFS}")
     print()
 

@@ -84,8 +84,13 @@ theorem curveRH_of_galois (H : OneFieldLowerBound.{u})
   haveI : IsScalarTower K (K ⊗[k] F) (K ⊗[k] E) :=
     IsScalarTower.of_algebraMap_eq fun c => (φ.commutes c).symm
   haveI : IsScalarTower (RatFunc K) (K ⊗[k] F) (K ⊗[k] E) := by
-    refine ConstExt.tower_ratFunc (k := k) (F := F) (E := E) hXF hXE fun f => ?_
-    change φ (1 ⊗ₜ f) = 1 ⊗ₜ algebraMap F E f
+    refine ConstExt.tower_of_isLocalization (nonZeroDivisors K[X]) ?_
+    have hX : algebraMap k[X] E X = algebraMap F E (algebraMap k[X] F X) := by
+      rw [IsScalarTower.algebraMap_apply k[X] (RatFunc k) E,
+        IsScalarTower.algebraMap_apply (RatFunc k) F E,
+        ← IsScalarTower.algebraMap_apply k[X] (RatFunc k) F]
+    rw [hXF, hXE, hX]
+    change φ (1 ⊗ₜ algebraMap k[X] F X) = 1 ⊗ₜ algebraMap F E (algebraMap k[X] F X)
     simp [φ]
   haveI : IsGalois (RatFunc K) (K ⊗[k] E) := ConstExt.isGalois (k := k) (F := E) hXE
   set q₀ := Nat.card k ^ (d * r) with hq₀

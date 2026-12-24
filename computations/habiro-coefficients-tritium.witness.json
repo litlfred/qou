@@ -1,8 +1,8 @@
 {
   "engine": "sympy Poly + sequential cyclotomic division (via closed_form_tau_M closed form)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T11:06:13.428775+00:00",
-  "commitSha": "7411057e3ee7449acb4c70390f230a88ed75a916",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T12:59:00.400390+00:00",
+  "commitSha": "1c2105383d691a37f8931131f757b962f28a6423",
   "assertions": [
     {
       "name": "habiro_reconstruction_is_exact",
@@ -27,7 +27,7 @@
     },
     {
       "name": "tr_M_two_route_agreement_within_L1",
-      "computed": "1.09390650882918164491122146163e-30",
+      "computed": "7.06891296998637291814805334632445053675722574047011782246028e-69",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-15",
@@ -38,8 +38,8 @@
   "durationMs": 0,
   "computation": "habiro-coefficients-tritium",
   "scriptFile": "_habiro_coefficient_extract.py",
-  "scriptHash": "50769b976f8d",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "scriptHash": "c4fcecc25a1a",
+  "scriptCommitSha": "1c2105383d691a37f8931131f757b962f28a6423",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,7 +47,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -219,9 +219,9 @@
   "n_nonzero": 17,
   "all_integral": true,
   "reconstruction_matches": true,
-  "tr_M_at_q0": 0.029144042360972067,
-  "tr_M_at_q0_via_u_poly": 0.029144042360972067,
-  "tr_M_at_q0_rel_err": 1.0939065088291817e-30,
+  "tr_M_at_q0": "0.0291440423609720653572542187918698440658388035647378565420828",
+  "tr_M_at_q0_via_u_poly": "0.0291440423609720653572542187918698440658388035647378565420828",
+  "tr_M_at_q0_rel_err": "7.06891296998637291814805334632445053675722574047011782246028e-69",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

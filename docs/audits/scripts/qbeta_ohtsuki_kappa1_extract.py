@@ -32,9 +32,10 @@ import json
 import os
 import subprocess
 
+from fractions import Fraction
 import mpmath as mp
 
-mp.mp.dps = 120
+WORK_DPS = 120
 
 
 def _repo_root():
@@ -64,6 +65,35 @@ def _head_sha():
 
 def log_kashaev_4_1(N):
     """log of the 4₁ Kashaev invariant J_N = Σ_{k=0}^{N-1} exp(2 Σ_{j≤k} log(2 sin πj/N))."""
+    dps = mp.mp.dps
+    try:
+        from flint import arb, acb, ctx
+        old_dps = ctx.dps
+        ctx.dps = dps + 35
+        try:
+            pi2_N = 2 * arb.pi() / N
+            r = acb(pi2_N.cos(), pi2_N.sin())
+            z = acb(1)
+            P = arb(1)
+            S = arb(1)
+            one = arb(1)
+            for j in range(1, N):
+                if (j & 1023) == 0:
+                    ang = pi2_N * j
+                    z = acb(ang.cos(), ang.sin())
+                else:
+                    z = z * r
+                dr = one - z.real
+                zi = z.imag
+                P = P * (dr * dr + zi * zi)
+                S = S + P
+            res = S.log()
+            if res.rad() < arb(10) ** (-(dps + 5)):
+                return mp.mpf(res.mid().str(dps + 15, radius=False))
+        finally:
+            ctx.dps = old_dps
+    except ImportError:
+        pass
     pi = mp.pi
     logterms = [mp.mpf(0)]
     logP = mp.mpf(0)
@@ -87,21 +117,25 @@ def poly_fit_1_over_N(Ns, ys):
     return [a[j] for j in range(M)]
 
 
-def pslq_identify(x, basis, names, tol_digits=18):
-    """PSLQ x against 1 and the given real basis constants; return (coeffs, names) or None."""
-    vec = [x] + list(basis)
-    rel = mp.pslq(vec, maxcoeff=10 ** 6, maxsteps=100000)
-    if not rel or rel[0] == 0:
-        return None
-    # Reconstruct x from the relation and check residual.
-    recon = -mp.fsum(rel[i + 1] * basis[i] for i in range(len(basis))) / rel[0]
-    if abs(x - recon) < mp.mpf(10) ** (-tol_digits):
-        terms = {names[i]: int(rel[i + 1]) for i in range(len(basis)) if rel[i + 1] != 0}
-        return {"lead": int(rel[0]), "terms": terms, "recon": recon}
+def _exact_rational_multiple(x, base, tol_digits, maxcoeff):
+    """Find (p, q) with p != 0, q > 0, max(|p|, q) <= maxcoeff and
+    |x - (p/q)*base| < 10^-tol_digits via exact Legendre CF best approximant."""
+    ratio = x / base
+    scale = 10 ** max(45, tol_digits + 20)
+    cand = Fraction(int(mp.nint(ratio * scale)), scale).limit_denominator(maxcoeff)
+    p, q = cand.numerator, cand.denominator
+    if p != 0 and q > 0 and max(abs(p), q) <= maxcoeff:
+        if abs(x - mp.mpf(p) / q * base) < mp.mpf(10) ** (-tol_digits):
+            return int(p), int(q)
     return None
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     pi = mp.pi
     Vol = 2 * mp.clsin(2, pi / 3)            # Vol(4₁) = 2·Cl₂(π/3) ≈ 2.029883
 
@@ -143,31 +177,23 @@ def main():
     print(f"  naive saddle b₁ = √3π/54 = {mp.nstr(b1, 12)}  (Lean #3606; κ₁≠b₁, EM-correction)")
     print(f"  κ₁/b₁ ratio     = {mp.nstr(kappa1 / b1, 10)}")
 
-    # PSLQ κ₁ against the MINIMAL 2-term basis {√3π} first (low-height ⇒ tiny
-    # precision demand; the earlier 10-element PSLQ failed only because too many
-    # basis elements at 15 digits is under the entropy bound). Round κ₁ to its
-    # confident-digit prefix so PSLQ isn't confused by asymptotic-truncation tail.
+    # Exact Legendre CF identification of κ₁ against √3π (low-height rational
+    # multiple). Round κ₁ to its confident-digit prefix so the continued-fraction
+    # approximant isn't perturbed by the asymptotic-truncation tail.
     s3 = mp.sqrt(3)
     tol = max(8, conf_digits - 4)
     kappa1_conf = mp.mpf(mp.nstr(kappa1, min(conf_digits, 40)))
-    rel = mp.pslq([kappa1_conf, s3 * pi], tol=mp.mpf(10) ** (-tol),
-                  maxcoeff=10 ** 5, maxsteps=10 ** 5)
+    pq = _exact_rational_multiple(kappa1_conf, s3 * pi, tol, 10 ** 5)
     hit = None
-    if rel and rel[0] != 0:
-        p, q = -rel[1], rel[0]                      # κ₁ = (p/q)·√3π
+    if pq is not None:
+        p, q = pq                                   # κ₁ = (p/q)·√3π
         recon = mp.mpf(p) / q * s3 * pi
         if abs(kappa1 - recon) < mp.mpf(10) ** (-tol):
             hit = {"lead": int(q), "terms": {"√3π": int(p)}, "p": int(p), "q": int(q)}
     # Ohtsuki imaginary-coefficient form: κ_1^Oht = A/√−3 with A = κ₁·√3/(2π).
     ohtsuki_A = kappa1 * s3 / (2 * pi)
-    relA = mp.pslq([ohtsuki_A, mp.mpf(1)], tol=mp.mpf(10) ** (-tol),
-                   maxcoeff=10 ** 5, maxsteps=10 ** 5)
-    A_rational = None
-    if relA and relA[0] != 0:
-        A_num, A_den = -relA[1], relA[0]        # A = A_num / A_den
-        if A_den < 0:                           # keep the denominator positive
-            A_num, A_den = -A_num, -A_den
-        A_rational = f"{A_num}/{A_den}"
+    pqA = _exact_rational_multiple(ohtsuki_A, mp.mpf(1), tol, 10 ** 5)
+    A_rational = f"{pqA[0]}/{pqA[1]}" if pqA is not None else None
     if hit:
         print(f"\n  κ₁ IDENTIFIED (tol 1e−{tol}): κ₁ = ({hit['p']}/{hit['q']})·√3π"
               f" = 11√3π/108")

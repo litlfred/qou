@@ -28,7 +28,8 @@ spec.loader.exec_module(edge)
 from q_parameter import Q_MP  # noqa: E402  proton pin (registry)
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = 90
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(90, mp.mp.dps))
 N_STR, N = 6, 64
 MODE = sys.argv[1]
 LMAX = int(sys.argv[2]) if len(sys.argv) > 2 else 14
