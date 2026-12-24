@@ -201253,5 +201253,84 @@
       "references": [],
       "artefacts": []
     }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2586",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Pull request for the Yekutieli\u2013Zhang theorem",
+    "decides": "Pull request for the Yekutieli\u2013Zhang theorem",
+    "statement": "The proof of the Yekutieli\u2013Zhang theorem over every commutative ring, with the theorem that balanced dualizing complexes are rigid, is opened as one pull request and merged when checks pass.",
+    "topics": [
+      "pull-requests",
+      "decision-cards",
+      "lean"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2014",
+        "quote": "Open it, merge when checks pass"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEPsysWKx91Bb3anQizPab4"
+      }
+    ],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Pull request for the Yekutieli\u2013Zhang theorem",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2014",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
   }
 ]
