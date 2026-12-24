@@ -3514,6 +3514,7 @@ import QOU.MathlibExt.CurveRH.BringZeta
 import QOU.MathlibExt.Bombieri.TwistedNoDec
 import QOU.MathlibExt.WeilLowerBound.NoDec
 import QOU.Transcendental.WeilRH.HasseWeil
+import QOU.Transcendental.WeilRH.HasseWeilCurve
 import QOU.MathlibExt.CurveRH.Main
 import QOU.Transcendental.WeilRH.BringBound
 import QOU.MathlibExt.OctonionDerivations
