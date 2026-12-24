@@ -38,3 +38,5 @@ A difference between the statement and the source: Theorem 1 also says that each
 First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commutative ring with an automorphism of order 3, the invariant nearly Kähler identity on the complement of the fixed subalgebra (the existence half, on the level of Lie algebras). Nothing is proved yet.
 
 2026-12-24: first piece in PR #18575 (issue #18574, which lists the pieces that follow): MathlibExt/ThreeSymmetric.lean, Proposition 1.10 and its sources on the level of Lie algebras. Theorem 1 is not proved.
+
+2026-12-24: second piece in PR #18584, on top of #18575: MathlibExt/ThreeSymmetricSkew.lean, the real forms (skew elements of an algebra with an involution) and the patterns of SU(3)/T² and Sp(2)/U(1)Sp(1) from idempotents. Next: check the hypotheses for M₃(ℂ) and M₂(ℍ) (matrix-use ratchet: no new file may use Matrix, so this needs a basis-free form or a ruling), then G₂/SU(3) through derivations of the octonions, then uniqueness (Props 2.5, 3.2, 3.3, Cor. 4.3).
