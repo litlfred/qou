@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sikivie-susskind-voloshin-zakharov1980",
+  "type": "article-journal",
+  "title": "Isospin breaking in technicolor models",
+  "author": [
+    {
+      "family": "Sikivie",
+      "given": "P."
+    },
+    {
+      "family": "Susskind",
+      "given": "L."
+    },
+    {
+      "family": "Voloshin",
+      "given": "M. B."
+    },
+    {
+      "family": "Zakharov",
+      "given": "V. I."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": 173,
+  "page": "189-207",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "note": "Origin of custodial SU(2). Bibliographic data taken from reference [1] of Plantey-Solberg 2024 (arXiv:2407.05085v3). UNVERIFIED: DOI not recorded; the paper itself not read. ACCESS: not held; citation only (light ingest, owner 2026-12-04)."
+}

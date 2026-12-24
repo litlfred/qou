@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-2305.18229v1/blocks/prose-sec-009",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Degeneracy Groups for Schrodinger, Dirac and Klein-Gordon Equations",
+  "pageStart": 14,
+  "pageEnd": 15,
+  "text": "../sections/sec-009-degeneracy-groups-for-schrodinger-dirac-and-klei.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2305.18229v1",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2305.18229v1",
+  "provenance": "ingested"
+}

@@ -100,7 +100,11 @@ def fmt(x: mpf) -> str:
 
 
 def main() -> int:
-    mp.mp.dps = 80
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
 
     # ---- Part 1: exact identities -------------------------------------
     u, q = sp.symbols("u q", positive=True)
@@ -162,6 +166,14 @@ def main() -> int:
         kDc = qv**16 * qint(2, qv) * qint(9, qv) * qint(3, qv) * qint(5, qv) / (qint(18, qv) * qint(15, qv))
         assert abs(kD - kDc) < mpf("1e-70")
 
+    for name, residue in (
+        ("kappa_family_det_identity", id_family),
+        ("delta_T29_q2_eq_qint18_over_2_9", id_d29),
+        ("delta_T35_q2_eq_qint15_over_3_5", id_d35),
+        ("kappa_D_closed_form", id_kD),
+        ("convention_D_eigenvalue_ratio_plus_q_to_minus_2", sp.simplify(ratio + q**-2)),
+    ):
+        wb.add_assertion(name, str(residue), "0")
     wb.add_data("identities", {
         "kappa_family_det_identity": "0", "delta_T29_q2_eq_qint18_over_2_9": "0",
         "delta_T35_q2_eq_qint15_over_3_5": "0", "kappa_D_closed_form": "0",

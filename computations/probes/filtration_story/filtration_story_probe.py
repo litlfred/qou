@@ -17,6 +17,7 @@ from pathlib import Path
 
 from fractions import Fraction
 from math import isqrt
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 # ---------------------------------------------------------------- polynomials in h (dict exp->int)
 def padd(a, b, c=1):
@@ -282,7 +283,7 @@ def main():
     # MUON (CODATA 2022 m_mu/m_e), independently of the proton, so the comparison is not
     # circular. Vol(4_1) = 2.02988321281930725... enters through a rational bracket of width
     # 1e-13; the square root is bracketed with integer square roots at 40 digits.
-    ratio = Fraction("1836.152673426")
+    ratio = Fraction(_codata_value("proton-electron mass ratio"))
     mu_exp = Fraction("206.7682827")
     S = 10 ** 40
 

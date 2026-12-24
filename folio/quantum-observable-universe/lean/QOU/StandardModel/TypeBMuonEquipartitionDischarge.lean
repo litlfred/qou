@@ -8,7 +8,7 @@ import QOU.Nuclear.TypeBHiggsPoleSplit
 set_option autoImplicit false
 
 /-!
-# Unconditional Stage-`T2` `[CommRing R]` Discharge of the Type-B `(2, 1)` Boundary-Pole Muon Counterterm (`qou-w5l6`)
+# Conditional Stage-`T2` `[CommRing R]` Discharge of the Type-B `(2, 1)` Boundary-Pole Muon Counterterm (`qou-w5l6`)
 
 Self-contained Stage-`T2` (`[CommRing R]`, `0` `sorry`, `0` custom axioms, `0` coordinate-matrix
 or module/linear-map types, `0` field classes, `0` `field_simp`, `0` `classical`, `0` `ℝ`)
@@ -719,8 +719,10 @@ Under canonical Markov weight `z(q² + 1) = q³` and `ℤ/3ℤ` color-singlet va
 across the three Borromean quark strands (`dk_G = dk_R`, `dk_B = dk_R`,
 `dk_R + dk_G + dk_B + ((h * z) * tr_{M,3}(V³ - 1)) * Λ_Bor = 0`), together with the pole-corrected
 proton pin `2 * m_μ * F_Bor - (12 - dk_R) = r_{pe}` and strong/two-channel character definitions,
-`QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass` holds unconditionally (`0` global
-instances, `0` `sorry`). -/
+`QOU.Nuclear.TypeBHiggsPoleSplit.TypeBHiggsPoleSplitClass` holds (`0` global instances, `0` `sorry`).
+The result is conditional: the equipartition `hZ3_1`, `hZ3_2`, the cancellation `hCancel` with
+free `lambdaBor`, the shifted pin `hpin` (`12 - dk_R`) and the character definitions are
+hypotheses, not derived. -/
 theorem typeBHiggsPoleSplitClass_of_equipartition {R : Type*} [CommRing R]
     (q : Rˣ) (z mP mMu fBor rPe dk_R dk_G dk_B lambdaBor deltaMnpStrong emSplit deltaMnp : R)
     (hz : z * ((q : R) ^ 2 + 1) = (q : R) ^ 3)

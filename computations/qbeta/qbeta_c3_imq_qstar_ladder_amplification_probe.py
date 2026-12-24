@@ -87,7 +87,7 @@ def main() -> int:
     # Reference values at the live pins and the live registry Q_β. History:
     # the muon target was +0.00968298 at the CODATA-2018 muon pin and became
     # +0.01002290 at the CODATA-2022 pin (fca08de7d2, bean qou-iax1). The
-    # registry Q_β then moved from 0.78233341 to the CODATA-2022 0.78233355931
+    # registry Q_β then moved from the superseded 0.78233341 to the CODATA-2022 0.78233355931
     # MeV (8bebfd5ad, ruled 2026-11-20, qou-0e2p). A relative move of 1.9e-7
     # in Q_β shifts c_3 by about 1.9e-7/u^3 = +0.309 at both pins alike, so the
     # targets were −0.03945936 / +0.01002290 and are now the values below.
@@ -96,7 +96,7 @@ def main() -> int:
     repro = abs(S(qp) - mp.mpf("0.26942835")) < mp.mpf("1e-6") and abs(S(qm) - mp.mpf("0.31891043")) < mp.mpf("1e-6")
 
     # ---- 1. q* root-found ----
-    qstar = mp.findroot(S, (qp + qm) / 2)
+    qstar = mp.findroot(S, (qp + qm) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     frac = (qstar - qp) / (qm - qp)
     print("\n[1] q* (S=0, root-found — pure bar-even / ε=0 point):")
     print(f"    q* = {mp.nstr(qstar,25)}   ({mp.nstr(frac*100,5)}% muon-ward; not interpolated)")
@@ -171,7 +171,10 @@ def main() -> int:
     wb.add_assertion("qstar_is_decay_sector_not_mass_mean",
                      computed="1" if decay_sector_independent else "0", expected="1", tolerance="0.5",
                      source=f"q* at {mp.nstr(frac * 100, 5)}% muon-ward != precision-weighted mass reconciliation ~0% (proton); q* is an independent decay-sector determination of q0")
-    wb.save()
+    from qou_substrate.witness import q0_comparison  # noqa: E402
+    wb.save(q0_comparison(  # both pins read on purpose (qou-po7i)
+        muon=qm, proton=qp,
+        reason="locates q* between the proton and muon pins; S is evaluated at both"))
     print("\n  RESULT: q* full-precision; hypersensitivity = 1/u³ ladder artifact (smooth prefactor 2.37);")
     print("          q* limited by experimental Q_β. Underlying decay projection is SMOOTH.")
     return 0

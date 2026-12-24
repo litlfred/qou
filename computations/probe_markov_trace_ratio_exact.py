@@ -2,7 +2,7 @@
 """Probe — `prop:markov-trace-ratio-exact` (I1: proved-in-Lean, no probe).
 
 Claim (content block
-`folio/quantum-observable-universe/mass-theory/markov-trace-ratio-exact.md`,
+`folio/quantum-observable-universe/mass-archimedean-realisation/markov-trace-ratio-exact.md`,
 Lean `qou:QOU.BraidsKnots.markov_trace_ratio_exact`):
 
 For braids β₁, β₂ ∈ B_n on a FIXED strand count n, with the Jones
@@ -63,8 +63,8 @@ from qou_substrate import WitnessBuilder  # noqa: E402
 from qou_substrate.precision import COMPUTE_DPS, OUTPUT_DPS  # noqa: E402
 
 # 50-dps compute floor + guard digits.
-mp.mp.dps = COMPUTE_DPS + 15
-TOL = mp.mpf("1e-25")  # the compute-author 50-dps cross-check bar
+with mp.workdps(max(COMPUTE_DPS + 15, mp.mp.dps)):
+    TOL = mp.mpf("1e-25")  # the compute-author 50-dps cross-check bar
 
 
 def _sqrt(q):
@@ -101,6 +101,11 @@ def markov_z_h(q):
 
 
 def main() -> int:
+    with mp.workdps(max(COMPUTE_DPS + 15, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(Q_50_DIGIT_STR)
     z, h = markov_z_h(q0)
 

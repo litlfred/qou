@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T04:12:24.679938+00:00",
-  "commitSha": "92ad0c0c9c60eb0dd4c9c8c8088182a0b2d27ceb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T07:37:52.994984+00:00",
+  "commitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "assertions": [
     {
       "name": "binding vanishes at eps=0 (decoupled = separated atoms): |B(0)| ~ 0",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 104,
   "computation": "e-hartree-mechanism-b-probe",
   "scriptFile": "e_hartree_mechanism_b_probe.py",
-  "scriptHash": "45fb8125944f",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "e4f48e85733b",
+  "scriptCommitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,14 +39,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -57,10 +55,10 @@
   "description": "conj:e-hartree Mechanism B probe (item 1): tests the single remaining gap — is the separated-atom point a SMOOTH facet of the binding LP (dual y_cov ~ eps^2, no linear term, alpha^2 Hartree scaling structural) or a KINK (constraint activation, generic O(eps) term)?  Faithful to h2-molecular-binding.py: interpolate every inter-atomic (covalent-channel) crossing toward identity by eps in [0,1] ((c,d)->(eps*c, 1+eps(d-1))), so eps=0 = two separated atoms, eps=1 = molecule; B(eps)=Phi_1(H2;eps)-Phi_1(2H).  Extract the leading power p in B~A*eps^p via log-log slope + B/eps, B/eps^2 ratios at q_0 (60 dps); also test whether the LP-optimal strand ordering is stable as eps->0 (ordering change = kink signature).  p~2 ⇒ Mechanism B holds; p~1 ⇒ fails as stated.  Archimedean numerical answer, not a symbolic proof; does not supply the m_e c^2 transport; no experimental comparison.",
   "contentBlock": "conj:e-hartree-categorical-derivation",
   "data": {
-    "q0": "1.1099785827513808",
-    "phi_separated": "-2.62134489967441488536959849705089069874485800914354863518647",
-    "phi_full": "-2.74981762655563661385050952060189846034294572230764255474814",
-    "binding_full": "-0.128472726881221728480911023551007761598087713164093919561675",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+    "phi_separated": "-2.621344899674415865816836784066089145104897131332822356450294814275155",
+    "phi_full": "-2.749817626555636893257095816480366170471031393079890880976744291999451",
+    "binding_full": "-0.1284727268812210274402590324142770253661342617470685245264494777242959",
     "ordering_separated": [
       0,
       1,
@@ -73,38 +71,38 @@
       1,
       2
     ],
-    "leading_power_p": "1.00000076437217768996177001392025019246607895789372546266582",
-    "B_over_eps_1e7": "-10.3419344083774334718892020635806997665463094235737162859925",
-    "B_over_eps2_1e7": "-103419344.083774334718892020635806997665463094235737162859925",
+    "leading_power_p": "1.000000764372177689962160241082439184236450209401678859260533115656372",
+    "B_over_eps_1e7": "-10.34193440837743707338987917894021802132292983890244331245461384041932",
+    "B_over_eps2_1e7": "-103419344.0837743707338987917894021802132292983890244331245461384041932",
     "active_set_stable": false,
     "grid": [
       {
         "eps": "0.1",
-        "B": "-1.33809747641291255892327512133808922461251560140969787339849"
+        "B": "-1.338097476412913266869046348012778730870111254188872714490952986746243"
       },
       {
         "eps": "0.01",
-        "B": "-0.10550620989694371610068190931818609388986903976839865644577"
+        "B": "-0.1055062098969437539420336073541041816938900846397174662998465520316997"
       },
       {
         "eps": "0.001",
-        "B": "-0.0103622192060879239697927492948871286552102287201064829028183"
+        "B": "-0.01036221920608792758874521702808120667033532841379428535368444022998771"
       },
       {
         "eps": "0.0001",
-        "B": "-0.00103439554610458805194082120084672531799527113159250535551122"
+        "B": "-0.001034395546104588412264480825246874119401955946567642821811363511280277"
       },
       {
         "eps": "0.00001",
-        "B": "-0.000103421346375706064273095900525925834672614063227116217119807"
+        "B": "-0.0001034213463757061002898221937082176572164752102777901727632363178093721"
       },
       {
         "eps": "0.000001",
-        "B": "-0.0000103419526105287645731101936243516915833396190150300623966248"
+        "B": "-0.0000103419526105287681746265020692345641007086571157555957816076830913549"
       },
       {
         "eps": "0.0000001",
-        "B": "-0.00000103419344083774334718892020635806997665463094235737162859925"
+        "B": "-0.000001034193440837743707338987917894021802132292983890244331245461384041932"
       }
     ],
     "finding": "Mechanism B verdict: LINEAR — Mechanism B FAILS as stated (kink; binding has an O(alpha) term).  Leading power p=1.0; B/eps=-10.34, B/eps^2=-1.034e+8 at eps=1e-7; active-set stable as eps->0: False.  This is the archimedean LP-functional answer to the single remaining e-hartree gap; the m_e c^2 unit transport is unaffected."

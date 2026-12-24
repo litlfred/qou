@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/helicity-asymptotic-linking",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-asymptotic-linking"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0c157575535c",
+          "ts": "c9f74582334d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T02:22:30.013Z",
+        "reviewed_sha": "4d8182dd5c581e9313b7737ef51ca5acb69f8ba7",
+        "notes": "Read against MathlibExt.AsymptoticLinking.asymptotic_linking 2026-12-23: same field class, set D, flow, chord closure in unit time, Gauss integral, L1 limit along atTop x atTop, helicity for every C1 potential; existence of flow and potential included. Lean's loops are parametrised on [0, S+1]."
+      }
+    ]
+  }
+}

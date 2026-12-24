@@ -5,7 +5,7 @@ import HeckeTemperleyLieb.HeckeH2AlgebraInstance
 # QOU.Observations.centered_hecke_variance_positive
 
 **Canonical declaration** for content block
-[`prop:centered-hecke-variance-positive`](../../../quantum-observable-universe/observations/centered-hecke-variance-positive.md): *the centred Hecke generator has strictly positive variance*.
+[`prop:centered-hecke-variance-positive`](../../../quantum-observable-universe/mass-theory/centered-hecke-variance-positive.md): *the centred Hecke generator has strictly positive variance*.
 
 ## Base ring (§7c)
 

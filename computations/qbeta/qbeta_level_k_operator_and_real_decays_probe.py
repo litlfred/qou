@@ -118,23 +118,23 @@ from hecke_core import build_nucleon_nf_mp  # noqa: E402
 from pyhecke.gram import NF_NAMES, build_atom_nf  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
-mp.mp.dps = 30
-Q0 = q_at(mp.mp.dps)
-H = Q0 - 1 / Q0
-HB = (Q0 - 1) / Q0
-B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
-U = B_SUB * HB ** 2
-Z_C = mp.sqrt(Q0) / (1 + Q0)
-TH_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
+with mp.workdps(max(30, mp.mp.dps)):
+    Q0 = q_at(mp.mp.dps)
+    H = Q0 - 1 / Q0
+    HB = (Q0 - 1) / Q0
+    B_SUB = mp.sqrt((H ** 2 + 3) / (H ** 2 + 4))
+    U = B_SUB * HB ** 2
+    Z_C = mp.sqrt(Q0) / (1 + Q0)
+    TH_REQ = mp.fabs((Z_C - 1) * H / 2 - U / 2)
 
-WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
-_G = build_seminormal_matrices_mp((2, 1), Q0)[0]
-BAS = []
-for _w in WORDS:
-    _M = mp.eye(2)
-    for _i in _w:
-        _M = _M * _G[_i]
-    BAS.append(_M)
+    WORDS = [[], [0], [1], [0, 1], [1, 0], [0, 1, 0]]
+    _G = build_seminormal_matrices_mp((2, 1), Q0)[0]
+    BAS = []
+    for _w in WORDS:
+        _M = mp.eye(2)
+        for _i in _w:
+            _M = _M * _G[_i]
+        BAS.append(_M)
 
 ATOMS = [("protium", 1, 0), ("deuterium", 1, 1), ("tritium", 1, 2), ("he3", 2, 1),
          ("he4", 2, 2), ("li6", 3, 3), ("li7", 3, 4), ("be9", 4, 5), ("b11", 5, 6),
@@ -170,6 +170,11 @@ def _head_sha() -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(" Step 25: real decays, the level-k question, and the phase")

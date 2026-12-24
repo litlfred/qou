@@ -55,7 +55,8 @@ theorem haar_moment {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) {haar : (ℝ → ℝ
 noncomputable def towerSum (q x : ℝ) : ℝ :=
   (q - q⁻¹) * ∑' m : ℕ, Real.log (1 + x * q⁻¹ ^ (2 * m + 1))
 
-/-- Cited result: arxiv-math-0311245v7#equation:51 (Fock–Goncharov 2009, eqs. (51)–(52)). -/
+/-- Cited result: arxiv-math-0311245v7#equation:51 (part; missing:
+eq. 53, the logarithm, and the asymptotics in eq. 54) (Fock–Goncharov 2009, eqs. (51)–(52)). -/
 theorem towerSum_symm_qdiff {q x : ℝ} (hq : 1 < q) (hx : 0 ≤ x) :
     towerSum q (q * x) - towerSum q (x / q) = (q - q⁻¹) * Real.log (1 + x) := by
   have hq0 : q ≠ 0 := by positivity

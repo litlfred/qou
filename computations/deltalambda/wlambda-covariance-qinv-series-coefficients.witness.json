@@ -1,8 +1,8 @@
 {
   "engine": "python-mpmath-50dps",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T21:34:27.495952+00:00",
-  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T14:50:47.726264+00:00",
+  "commitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
   "assertions": [
     {
       "name": "qinv_series_coefficients",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 33,
   "computation": "wlambda-covariance-qinv-series-coefficients",
   "scriptFile": "wlambda_covariance_qinv_series_coefficients.py",
-  "scriptHash": "8cb6c96cddf4",
-  "scriptCommitSha": "5e5d68afb918a5097a8760dd953624ab357dd5bf",
+  "scriptHash": "6b9e7035d764",
+  "scriptCommitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,7 +26,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -35,10 +35,9 @@
   },
   "invocation": {
     "argv": [
-      "computations/deltalambda/wlambda_covariance_qinv_series_coefficients.py",
-      "26"
+      "computations/deltalambda/wlambda_covariance_qinv_series_coefficients.py"
     ],
-    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_qinv_series_coefficients.py 26"
+    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_qinv_series_coefficients.py"
   },
   "description": "a_m = [sigma](e-Q)^m for the Q^{-1} series of the covariance kernel. a_1 = -[sigma]Q < 0 with [sigma]Q = I(n-3)/n! (Frobenius-Schur square-root count; exact check). Measured for n = 3..26: a_m < 0 for all m >= 1 except n = 18, 26 (one sign change at m ~ s* f_max); positive mass / negative mass ~1e-161 (n=18), ~1e-66 (n=26). Measurement only; no fit.",
   "data": {
@@ -329,14 +328,14 @@
         "f_max": "2474843571200",
         "a1_sign": -1,
         "zeros": [
-          "3.53e+14"
+          "3.52e+14"
         ],
         "zero_over_fmax": [
-          "142.5"
+          "142.4"
         ],
-        "P_plus": "2.4468e-53",
+        "P_plus": "2.453e-53",
         "N_minus": "1.30120559565e+13",
-        "ratio": "1.88e-66",
+        "ratio": "1.89e-66",
         "kernel_eq_minus_N_plus_P": true
       }
     ]

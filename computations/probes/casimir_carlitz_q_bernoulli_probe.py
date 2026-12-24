@@ -128,7 +128,7 @@ def main() -> int:
     # either form lifts the DOUBLE's binary expansion and caps this whole
     # probe at ~17 digits.  Read the pin as the SOURCE STRING and build the
     # mpf here, i.e. AFTER `set_compute_dps()`.  Do NOT substitute the
-    # module-level `Q_MP`: `q_parameter` builds it at `mp.dps = 50`, so it is
+    # module-level `Q_MP`: `q_parameter` builds it at 50-digit precision, so it is
     # a 50-digit cap, which is BELOW `OUTPUT_DPS = 60`.  Measured against the
     # exact 50-digit decimal in `Fraction` arithmetic, `mpf(Q_50_DIGIT_STR)`
     # built at dps 70 sits 4.594e-72 from it and `Q_MP` sits 2.015e-50.
@@ -270,11 +270,11 @@ def main() -> int:
     print("─── Carlitz Casimir-prefactor candidates ───")
     print(f"  {'form':<35} {'value':<20} {'rel residue':<12}")
     for c in candidates:
-        print(f"  {c['form']:<35} {c['casimir_candidate']:<20.6e} {c['rel_residue_vs_pi_sq_720']:<12.4e}")
+        print(f"  {c['form']:<35} {mp.nstr(c['casimir_candidate'], 7):<20} {mp.nstr(c['rel_residue_vs_pi_sq_720'], 5):<12}")
     print()
     print(f"BEST MATCH: {best['form']}")
-    print(f"  value: {best['casimir_candidate']:.6e}")
-    print(f"  rel residue: {best['rel_residue_vs_pi_sq_720']:.4e}")
+    print(f"  value: {mp.nstr(best['casimir_candidate'], 7)}")
+    print(f"  rel residue: {mp.nstr(best['rel_residue_vs_pi_sq_720'], 5)}")
     print()
     if best["rel_residue_vs_pi_sq_720"] < 0.01:
         print("→ MATCH! Carlitz q-zeta route closes sub-problem 3.")

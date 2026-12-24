@@ -25,6 +25,7 @@
     "references/forster1981",
     "references/ahlfors1979"
   ],
+  "leanRef": "qou:QOU.Transcendental.Brings.SWPeriodResidueSum.sw_period_residue_sum",
   "text": "sw-period-residue-sum.md",
   "leanSource": "sw-period-residue-sum.lean",
   "provenance": "authored"

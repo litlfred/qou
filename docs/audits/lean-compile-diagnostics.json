@@ -1632,7 +1632,7 @@
       "lean_sha": "d7358ac15271",
       "checked_at": "2026-06-13T03:15:39.384Z"
     },
-    "content/quantum-observable-universe/observations/brane-tower-q-laplacian-decay.lean": {
+    "content/quantum-observable-universe/fluid-dynamics/brane-tower-q-laplacian-decay.lean": {
       "errors": [],
       "lean_sha": "b29fb3a175af",
       "checked_at": "2026-06-13T03:15:39.386Z"
@@ -1687,7 +1687,7 @@
       "lean_sha": "c9313586cda0",
       "checked_at": "2026-06-13T03:15:39.405Z"
     },
-    "content/quantum-observable-universe/observations/double-slit-q-phase.lean": {
+    "content/quantum-observable-universe/measurement-observation/double-slit-q-phase.lean": {
       "errors": [],
       "lean_sha": "3333882a6715",
       "checked_at": "2026-06-13T03:15:39.406Z"
@@ -1752,7 +1752,7 @@
       "lean_sha": "c5b84d3cd97c",
       "checked_at": "2026-06-13T03:15:39.435Z"
     },
-    "content/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean": {
+    "content/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean": {
       "errors": [],
       "lean_sha": "e6c48146648e",
       "checked_at": "2026-06-13T03:15:39.435Z"
@@ -2347,7 +2347,7 @@
       "lean_sha": "871076a197b0",
       "checked_at": "2026-06-13T03:15:39.668Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/bar-apply-transfer.lean": {
+    "content/quantum-observable-universe/mass-theory/bar-apply-transfer.lean": {
       "errors": [],
       "lean_sha": "17c9ab683169",
       "checked_at": "2026-06-13T03:15:39.679Z"
@@ -2397,27 +2397,27 @@
       "lean_sha": "bd83915cb58a",
       "checked_at": "2026-06-13T03:15:39.709Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean": {
+    "content/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean": {
       "errors": [],
       "lean_sha": "3d4829755e87",
       "checked_at": "2026-06-13T03:15:39.709Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean": {
+    "content/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean": {
       "errors": [],
       "lean_sha": "82267127a6e8",
       "checked_at": "2026-06-13T03:15:39.711Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/categorical-proton-exists.lean": {
+    "content/quantum-observable-universe/particles-defined/categorical-proton-exists.lean": {
       "errors": [],
       "lean_sha": "eea0a1ad4abb",
       "checked_at": "2026-06-13T03:15:39.712Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean": {
+    "content/quantum-observable-universe/particles-defined/categorical-proton-unique.lean": {
       "errors": [],
       "lean_sha": "364ab9d8b28a",
       "checked_at": "2026-06-13T03:15:39.715Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.lean": {
+    "content/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.lean": {
       "errors": [],
       "lean_sha": "43fb9bbfdac7",
       "checked_at": "2026-06-13T03:15:39.726Z"
@@ -2457,7 +2457,7 @@
       "lean_sha": "f6ffeb7586b6",
       "checked_at": "2026-06-13T03:15:39.755Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/golden-quartet-galois.lean": {
+    "content/quantum-observable-universe/mass-theory/golden-quartet-galois.lean": {
       "errors": [],
       "lean_sha": "b0eef5a5f8f0",
       "checked_at": "2026-06-13T03:15:39.755Z"
@@ -2467,12 +2467,12 @@
       "lean_sha": "7078f8502e33",
       "checked_at": "2026-06-13T03:15:39.758Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/hadron-half-life.lean": {
+    "content/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean": {
       "errors": [],
       "lean_sha": "9794d9f33007",
       "checked_at": "2026-06-13T03:15:39.763Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.lean": {
+    "content/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.lean": {
       "errors": [],
       "lean_sha": "4bec3f13e54c",
       "checked_at": "2026-06-13T03:15:39.765Z"
@@ -2487,17 +2487,17 @@
       "lean_sha": "9e8cf268612b",
       "checked_at": "2026-06-13T03:15:39.767Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/integer-stability.lean": {
+    "content/quantum-observable-universe/nuclear-interactions/integer-stability.lean": {
       "errors": [],
       "lean_sha": "31a74aef2798",
       "checked_at": "2026-06-13T03:15:39.768Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/knot-operator-selection.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/knot-operator-selection.lean": {
       "errors": [],
       "lean_sha": "7339d96ac479",
       "checked_at": "2026-06-13T03:15:39.771Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.lean": {
+    "content/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.lean": {
       "errors": [],
       "lean_sha": "d6fc6b6c94b6",
       "checked_at": "2026-06-13T03:15:39.771Z"
@@ -2512,7 +2512,7 @@
       "lean_sha": "2b720a876aa6",
       "checked_at": "2026-06-13T03:15:39.773Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/moduli-symmetry-d4.lean": {
+    "content/quantum-observable-universe/mass-theory/moduli-symmetry-d4.lean": {
       "errors": [],
       "lean_sha": "10bb4b4cd067",
       "checked_at": "2026-06-13T03:15:39.774Z"
@@ -2532,7 +2532,7 @@
       "lean_sha": "de1b586729a3",
       "checked_at": "2026-06-13T03:15:39.774Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean": {
+    "content/quantum-observable-universe/particles-defined/parity-violation-skein.lean": {
       "errors": [],
       "lean_sha": "bb2dbdee56ac",
       "checked_at": "2026-06-13T03:15:39.776Z"
@@ -2592,7 +2592,7 @@
       "lean_sha": "251cdd282678",
       "checked_at": "2026-06-13T03:15:39.795Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.lean": {
+    "content/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.lean": {
       "errors": [],
       "lean_sha": "928e5b3a4cbc",
       "checked_at": "2026-06-13T03:15:39.797Z"
@@ -2607,7 +2607,7 @@
       "lean_sha": "c672b07953f3",
       "checked_at": "2026-06-13T03:15:39.798Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/torus-hopf-stability.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability.lean": {
       "errors": [],
       "lean_sha": "756a4a0abe37",
       "checked_at": "2026-06-13T03:15:39.806Z"
@@ -3832,7 +3832,7 @@
       "lean_sha": "ab4cb2a3350c",
       "checked_at": "2026-06-13T03:15:38.437Z"
     },
-    "content/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean": {
       "errors": [],
       "lean_sha": "06a845f0f0eb",
       "checked_at": "2026-06-13T03:15:38.456Z"
@@ -5397,12 +5397,12 @@
       "lean_sha": "3d58dbac08ad",
       "checked_at": "2026-06-13T03:15:39.655Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/gauge-conformal-invariance.lean": {
+    "content/quantum-observable-universe/mass-theory/gauge-conformal-invariance.lean": {
       "errors": [],
       "lean_sha": "75d446394f02",
       "checked_at": "2026-06-13T03:15:39.745Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean": {
+    "content/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean": {
       "errors": [],
       "lean_sha": "6c9bea87e8ee",
       "checked_at": "2026-06-13T03:15:39.795Z"

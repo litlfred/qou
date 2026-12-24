@@ -11,7 +11,7 @@ is a **spin-isospin Young-symmetry (Pauli) projection** — i.e. Δ_λ is a
 multiplicity / dimension coming from the Wigner SU(4) = SU(2)_S × SU(2)_I action
 on each nucleon's 4-dim internal space (the corpus already carries this angle:
 `particle-interactions/wigner-su4-from-spin-isospin.md`,
-`mass-theory/schur-weyl-mass-decomposition.ts`). PR #2461 calls it "NOVEL" and
+`mass-archimedean-realisation/schur-weyl-mass-decomposition.ts`). PR #2461 calls it "NOVEL" and
 "untested".
 
 It is **neither novel nor untested** in its decisive instance. The
@@ -61,7 +61,8 @@ from codata_constants import AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 
 HERE = Path(__file__).parent
 
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 AME_B = {"tritium": AME_B_TRITIUM_MEV_VALIDATION, "helium-3": mp.mpf("7.7180")}
 CHI = {
     "tritium": "chi-tritium-h9-at-q0-50dps.witness.json",

@@ -12,10 +12,11 @@
   ],
   "label": "prf:habiro-tail-archimedean-action",
   "kind": "proof",
-  "title": "Proof of the archimedean Habiro-tail action of _1$",
+  "title": "Proof of the archimedean Habiro-tail action of $4_1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-habiro-tail-archimedean-action"
   ],
+  "leanVerified": true,
   "text": "habiro-tail-archimedean-action-proof.md",
   "provenance": "authored"
 }

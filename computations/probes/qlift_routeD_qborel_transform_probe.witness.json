@@ -1,7 +1,7 @@
 {
   "description": "Route D: formal q-Borel transform (RSZ Def 2.3.3 theta kernel + (q;q)_n variant, both directions) applied to the C1 kernel [m+1]_q b_{m+1} = b_m + b_{m-1}, compared to GGM eq-49 up to diagonal gauge via the complete invariant I_m = C_m A_{m-1}/(B_m B_{m-1})",
   "computation": "mpmath dps=50; V1 transformed-kernel identities on the proved solution b_n = I_q(n)/[n]_q!; V2 invariance of I_m (= -[m]_q) across all four presentations; V3 mismatch Delta_m vs GGM; V4 residual-operator identity Cm_res * y_{m-1}",
-  "generated": "2026-08-23T09:40:05+00:00",
+  "generated": "2026-12-22T19:00:20+00:00",
   "parameters": {
     "dps": 70,
     "tol_kill": "1e-40",
@@ -113,5 +113,14 @@
     "rsz_source": "library/arxiv-0903.0853v3/0903.0853v3.pdf Def 2.3.3 p.23 + 1.2.1 (kernel choices)",
     "ggm_source": "library/arxiv-2012.00062v3/2012.00062v3.pdf p.14 (eq 49)",
     "discipline": "formalize-first (all identities derived by hand in the audit doc before running); scope-(a)/(b) per AGENTS.md; no AME data; anti-fit"
-  }
+  },
+  "scriptFile": "qlift_routeD_qborel_transform_probe.py",
+  "scriptHash": "22a2f7ecbc42",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:20.857226+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

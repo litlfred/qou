@@ -18,12 +18,11 @@
           "model": "claude-opus-4-7"
         },
         "fixes_applied": 0,
-        "note": "Confirmed paper is 'Graded Induction for Specht Modules' by Hu & Mathas (arXiv:1008.1462). StructuralRank.lean:84 cites it for 'graded induction for Specht modules' \u2014 title is the citation text, exact match. (Bib key has '2012' but arXiv is 2010-08; the paper was published 2012 \u2014 version mismatch is acceptable.)",
+        "note": "Confirmed paper is 'Graded Induction for Specht Modules' by Hu & Mathas (arXiv:1008.1462). StructuralRank.lean:84 cites it for 'graded induction for Specht modules' \u2014 title is the citation text, exact match. (Bib key has '2012' but arXiv is 2010-08; the paper was published 2012 \u2014 version mismatch is acceptable.) | UPDATE 2026-12-22: uploads/hu-mathas2012graded.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:1008.1462v1); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/hu-mathas2012graded.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1008.1462"
         },
-        "local_pdf": "uploads/hu-mathas2012graded.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "FILE ABSENT. The path recorded in the ledger's source/local_pdf fields does not exist in this checkout: `ls uploads/` has 294 entries with no match, and `git ls-files uploads` shows no such blob, so the PDF was never committed despite an existing ledger row asserting the document was confirmed. I cannot verify identity from front matter and decline to inherit that claim. CORPUS-SIDE AUDIT (which I could do): exactly two citation sites, both Lean docstrings \u2014 folio/quantum-observable-universe/lean/QOU/BraidKnot/StructuralRank.lean:87 and :221, on the classes PanelRankDecomposition and PanelImageStructure. Both are honestly scoped: the docstring at :78-85 says the within-mu nesting is 'Not explicitly stated in the published literature for the fitting-matrix / column-rank shape used here, but mechanically a corollary of those filtration results'. That is the correct register for an indicative citation and does not over-claim. No key-spelling variants found.",

@@ -6,8 +6,12 @@ $$
 $$
 of $\nabla$ along the half-turn exchanging the strands $j$ and $j+1$, each multiplied by $s$ and by the swap $P_{j,j+1}$, and inverted for a negative letter. Let $K = \mathrm{diag}(1, q^2)$ and let $w(\beta)$ be the writhe of the braid $\beta$ spelled by $\ell$.
 
-Then, for **every** $\kappa \in \mathbb{C}$ with $1 + q^2 \neq 0$, including every $\kappa$ for which $q$ is a root of unity, the mass of the braid class of $\beta$ is the limit
+Then, for **every** $\kappa \in \mathbb{C}$ with $1 + q^2 \neq 0$, including every $\kappa$ for which $q$ is a root of unity, the framing-corrected Jones--Markov trace of $\beta$ is the limit
 $$
-  \mathfrak{m}([\beta]) \;=\; \lim_{N \to \infty} \, q^{-n - 2 w(\beta)} \, \mathrm{Tr}\bigl( K^{\otimes n} \, M_N(\ell) \bigr),
+  (1 + q^2)^{n} \, q^{-n - 2 w(\beta)} \textstyle\int_A \rho(\beta) \;=\; \displaystyle\lim_{N \to \infty} \, q^{-n - 2 w(\beta)} \, \mathrm{Tr}\bigl( K^{\otimes n} \, M_N(\ell) \bigr),
 $$
-and every braid is spelled by some signed word, so every braid class is covered. Before the framing correction, the same argument gives, for every $\kappa \in \mathbb{C}$ and every diagonal $D$ that acts by a scalar on each weight space of $V^{\otimes n}$, $\mathrm{Tr}(D \cdot \rho_{\mathrm{KZ}}(h)) = \mathrm{Tr}(D \cdot \rho_{\mathrm{Jimbo}}(h))$ for every $h$ in the Hecke algebra $H_n(q)$.
+and every braid is spelled by some signed word, so every braid class is covered. The [mass](#def:mass-identity) of the braid class of $\beta$ is this limit divided by the loop value $[2] = (1 + q^2)\, q^{-1}$ once for each of the $c(\hat\beta)$ components of the closure $\hat\beta$:
+$$
+  \mathfrak{m}([\beta]) \;=\; [2]^{-c(\hat\beta)} \lim_{N \to \infty} \, q^{-n - 2 w(\beta)} \, \mathrm{Tr}\bigl( K^{\otimes n} \, M_N(\ell) \bigr).
+$$
+Before the framing correction, the same argument gives, for every $\kappa \in \mathbb{C}$ and every diagonal $D$ that acts by a scalar on each weight space of $V^{\otimes n}$, $\mathrm{Tr}(D \cdot \rho_{\mathrm{KZ}}(h)) = \mathrm{Tr}(D \cdot \rho_{\mathrm{Jimbo}}(h))$ for every $h$ in the Hecke algebra $H_n(q)$.

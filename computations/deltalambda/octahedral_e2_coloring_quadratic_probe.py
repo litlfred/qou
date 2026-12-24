@@ -153,7 +153,11 @@ def main() -> int:
     wb.add_assertion("octahedral_constraint_holds", computed=str(bool(constraint_holds)), expected="True")
     wb.add_assertion("e1_bar_odd", computed=str(bool(e1_bar_odd)), expected="True")
     wb.add_assertion("e2_bar_even", computed=str(bool(e2_bar_even)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact symbolic sympy octahedral e_2 chi-coloring quadratic form; no numeric q0 evaluation",
+    })
 
     print("=== Octahedral e₂ (where g₂ lives) — 2509.02354 construction ===")
     print(f"A. octahedral constraint ζ⁰_r+ζ⁰_l−(ζ⁰_t+ζ⁰_b) = {constraint}  (holds: {constraint_holds}) "

@@ -34,6 +34,7 @@ hits = [(mp.nstr(k,10), v) for k, v in vals if abs(k-TARGET) < mpf("1e-3")]
 chance = len(vals)*mpf("2e-3")/pi
 out = {"q0": mp.nstr(q,20), "n_complex_distinct_phases": len(vals),
        "phases": [[mp.nstr(k,10), v] for k, v in vals],
-       "hits_within_1e-3": hits, "chance_expectation": mp.nstr(chance, 4)}
+       "hits_within_1e-3": hits, "chance_expectation": mp.nstr(chance, 4),
+       "q0Anchor": "proton", "q0Value": C.Q_50_DIGIT_STR}
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 (pathlib.Path(__file__).parent/"word-scan.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))

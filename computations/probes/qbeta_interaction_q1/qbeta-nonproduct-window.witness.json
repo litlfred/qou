@@ -26,5 +26,10 @@
       "Q_then_MeV": "1.88918273245",
       "cross_term_needed": "0.361731828250706"
     }
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-23T00:45:36.263810+00:00",
+  "scriptFile": "nonproduct_window_probe.py",
+  "scriptHash": "c0b49988445c",
+  "commitSha": "682fb420169f2cefd87a7d1216767731278df208"
 }

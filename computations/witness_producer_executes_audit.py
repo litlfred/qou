@@ -148,14 +148,26 @@ def is_prose(ref: str) -> bool:
     return "/" not in ref and Path(ref).suffix == "" and " " in ref
 
 
-def resolve(ref: str) -> Path | None:
+def resolve(ref: str, wdir: Path | None = None) -> Path | None:
     """Resolve a producer reference to a file, trying the usual spellings.
 
     Searches the whole repo, not just `computations/`: producers are also
     Rust (`tools/hecke-engine/**/*.rs`) and Lean (`content/**/*.lean`).
+
+    A bare name is first tried in the witness's own directory (`wdir`). Many
+    probe folders hold a generic `probe.py` next to their witness; such a name
+    is ambiguous repo-wide, so without this step the producer sitting beside
+    the witness was reported PRODUCER_NOT_FOUND (measured 2026-12-20: 20 of
+    the 21 reported missing had their producer in the same folder or a
+    sibling probe folder, qou-cdvx).
     """
-    ref = ref.strip().lstrip("./")
-    for cand in (ROOT / ref, HERE / ref, HERE / Path(ref).name):
+    ref = ref.strip()
+    # A recorded command line ("x_probe.py --paired") names the script first.
+    if " " in ref and ref.split()[0].endswith((".py", ".rs", ".lean")):
+        ref = ref.split()[0]
+    ref = ref.lstrip("./")
+    local = (wdir / ref, wdir / Path(ref).name) if wdir is not None else ()
+    for cand in (*local, ROOT / ref, HERE / ref, HERE / Path(ref).name):
         if cand.is_file():
             return cand
     name = Path(ref).name
@@ -222,7 +234,7 @@ def static_verdict(wpath: Path) -> tuple[str, str, Path | None]:
         return "NO_PRODUCER_FIELD", "", None
     if is_prose(ref):
         return "PRODUCER_FIELD_IS_PROSE", ref, None
-    path = resolve(ref)
+    path = resolve(ref, wpath.parent)
     if path is None:
         return "PRODUCER_NOT_FOUND", ref, None
     if path.suffix != ".py":

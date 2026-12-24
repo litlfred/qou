@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:10:21.672246+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T07:34:14.723495+00:00",
+  "commitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "assertions": [
     {
       "name": "alien_datum_closed_form_verified_and_q_stationary",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 16,
   "computation": "lever1-bridge-alien-datum",
   "scriptFile": "lever1_bridge_alien_datum_probe.py",
-  "scriptHash": "4ee464cd108d",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "8231188ddf6a",
+  "scriptCommitSha": "7fcedd12a0460c1b2895f1d64b8730f04c813467",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -43,20 +41,20 @@
   },
   "description": "Lever-1 (z2bn) W5: the Bridge-equation / alien-derivative datum of the classical binding period at its level-1/2 Borel singularity, in closed form (derived from proved involution asymptotics + the Laguerre generating identity BEFORE measurement): omega0=1/sqrt2, second-level action A2=1/4, branch exponent gamma=3/2, Stokes constant A_omega=4*sqrt2*e^(-3/8)~3.8884; local model B(xi) ~ A_omega*(1-sqrt2*xi)^(3/2)*exp(1/(4(1-sqrt2*xi))). Verified against exact I(n) to n=400 with 3-point extrapolation (all components <2-5%). q-rigidity: the deformation of the datum is bar-even and O((q-1)^2) (measured exponent ~2) — the alien datum is stationary at the classical point, the derived form of the external dialog's '(q-1)^2 in A_omega(q)' claim. Co-equational scope: the q=1 EGF is entire, so the resurgence is coefficient-plane; the literal ODE Bridge form does not apply verbatim. No fit; no wiring; binding only. Scope-(a) with derived-exact leading forms.",
   "data": {
-    "omega0": 0.7071067811865476,
+    "omega0": "0.707106781186547524400844362104849039284835937688474036588340",
     "Kc_measured_vs_pred": [
-      0.3106909557238364,
-      0.3106965603769277
+      "0.310690955723836450629040919750073556796185403766730459858114",
+      "0.310696560376927744870908891228809194554745303580147508639491"
     ],
-    "sqrtn_coeff_measured": 0.9998914038466147,
-    "A2_derived": 0.25,
-    "npower_measured": -1.5015667113194857,
-    "gamma_derived": 1.5,
+    "sqrtn_coeff_measured": "0.999891403846614710097536995923800644218077106983002096566574",
+    "A2_derived": "0.25",
+    "npower_measured": "-1.50156671131948574957785028095474035449891274293363175448820",
+    "gamma_derived": "1.5",
     "A_omega_measured_vs_pred": [
-      3.9044775263850813,
-      3.8878952773592643
+      "3.90447752638508138541883008622405156185619196482847981115968",
+      "3.88789527735926429343590815005979530903503783831833930967707"
     ],
-    "q_rigidity_scaling_exponent": 1.9562863182771724,
+    "q_rigidity_scaling_exponent": "1.95628631827717240209372625290601805095684349119245576055089",
     "q_rigidity_bar_even_exact": true
   }
 }

@@ -4,7 +4,7 @@
   "description": "The Ocneanu parameter of the categorical trace on V^(tensor n) is z = q^N/[N]_q, so the fibre dimension determines the trace. At N = 2 this is z*[2]_q = q^2, i.e. convention D; the parameter quoted for convention C corresponds to no integer N.",
   "computation": {
     "script": "computations/ocneanu_param_from_fibre_dimension.py",
-    "lean": "content/quantum-observable-universe/lean/QOU/BraidsAndKnots/FibreDimensionForcesTL.lean",
+    "lean": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/FibreDimensionForcesTL.lean",
     "bean": "qou-n1dj"
   },
   "q0": {
@@ -131,7 +131,13 @@
   ],
   "all_pass": true,
   "verdict": "convention D",
-  "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808",
-  "q0AnchorReason": "recovered by transcription from this witness's own payload (key(s): q0.value). No producer was re-run and no number changed; the pin was always recorded, under a non-canonical key."
+  "scriptFile": "ocneanu_param_from_fibre_dimension.py",
+  "scriptHash": "379c3b2ad939",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:54:53.732163+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

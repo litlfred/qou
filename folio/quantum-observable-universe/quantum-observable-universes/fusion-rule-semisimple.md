@@ -1,8 +1,8 @@
-Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) over an integral domain $R$, with distinguished [fundamental object](#def:fundamental-object) $V_{\mathrm f} \in \mathbf{C}$ and transcribed image $V = \tau(V_{\mathrm f})$, volume form $\epsilon$ and coform $\eta$. Write $\delta = \epsilon \circ \eta \in \operatorname{End}(\mathbf 1) = R$ for the loop value and
+Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) over a commutative ring $R$, with distinguished [fundamental object](#def:fundamental-object) $V_{\mathrm f} \in \mathbf{C}$ and transcribed image $V = \tau(V_{\mathrm f})$, volume form $\epsilon$ and coform $\eta$. Write $\delta = \epsilon \circ \eta \in \operatorname{End}(\mathbf 1) = R$ for the loop value and
 $$
   e = \eta \circ \epsilon \in \operatorname{End}_{\mathbf C}(V_{\mathrm f} \otimes V_{\mathrm f})
 $$
-for the cup–cap. Assume that $\delta$ and the next two Chebyshev values $\delta^2 - 1$ and $\delta^3 - 2\delta$ are units, that the transcription $\tau$ is faithful on $\operatorname{End}(V_{\mathrm f} \otimes V_{\mathrm f})$, and that every transcribed endomorphism, acting on $\tau(V_{\mathrm f} \otimes V_{\mathrm f}) = V \otimes V$, commutes with the coaction of the coend Hopf algebra $H$ of the transcription $\tau$. Then
+for the cup–cap. Assume that $\delta = -(q + q^{-1})$ for a unit $q \in R$, that $\delta$ is a unit, that the transcription $\tau$ is faithful on $\operatorname{End}(V_{\mathrm f} \otimes V_{\mathrm f})$, and that every transcribed endomorphism, acting on $\tau(V_{\mathrm f} \otimes V_{\mathrm f}) = V \otimes V$, commutes with the coaction of the coend Hopf algebra $H$ of the transcription $\tau$. Then
 $$
   \operatorname{End}_{\mathbf C}(V_{\mathrm f} \otimes V_{\mathrm f}) \;\cong\; R \times R
 $$
