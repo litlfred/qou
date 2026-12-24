@@ -59,3 +59,5 @@ Branch claude/project-thread-tlhozq; audit docs/audits/2026-12-24-isospin-symmet
 2026-12-24, owner ruling 07:09:53Z: bond energies are net (motion included). Under it the bulk symmetry coefficient is a_kin 11.67 + bonds 6.16 = 17.8 MeV against 23.3 in production; 5.5 MeV not derived. Open: how the motion energy is shared between like and unlike bonds. Note and Lean (NetBondSymmetryTerm) wait for PR 18747 to merge.
 
 2026-12-24: share of motion in the bonds. Inside the nucleus it is equal per pair at N = Z; with the bond law to first order the bulk symmetry coefficient is 20.2 MeV (bonds act on pairs alike in space only) or 15.9 (on all pairs), against 23.4 in production. Open: which pairs a bond acts on. The isolated-pair rule (22.3) is not used, its motion is 2 to 3 times too large.
+
+2026-12-24: with bonds and cells at the neighbour distance (the model counting) the bulk symmetry coefficient is 16.9 MeV, replacing 15.9 and 20.2; 6.4 MeV of production not derived.
