@@ -16,7 +16,7 @@ of order `r⁻¹` there, not `r^(-1/2)`. That configuration is part of `CaseD`.
 
 Archimedean step: T2 single_term_cases   asymptotics of single-term `6j` symbols
 
-Cited result: arxiv-math-0305113v3#theorem:9.0.6 (part; missing: (a) positive volume, (b) flat tetrahedra)
+Cited result: arxiv-math-0305113v3#theorem:9.0.6 (part; missing: (b) flat tetrahedra; (a) is in `OscillatingCase`)
 -- Ref: [arxiv-math-0305113v3] Taylor, Woodward, Theorem 9.0.6
 -/
 
