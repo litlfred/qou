@@ -2611,17 +2611,17 @@
   },
   "QOU/MathlibExt/BringGenus/SymmetricFive.lean": {
    "field-class": 8,
-   "pr": "branch claude/descartes-classification-2026-12-24 (bean qou-bqt0); entry proposed, waits for the owner's card",
+   "pr": "#18775 (bean qou-bqt0; owner card 2026-12-24 07:18:59Z)",
    "reason": "Function field of a curve of genus 4 over an algebraically closed field of characteristic zero: the curve is given by its function field, and the theorem says when two function fields are isomorphic; it rests on card_le_of_genus_four, which is field-bound. The part for any base field (existsUnique_equivariant) needs only 30 invertible."
   },
   "QOU/MathlibExt/RiemannHurwitz/EqualGenus.lean": {
    "field-class": 3,
-   "pr": "branch claude/descartes-classification-2026-12-24 (bean qou-bqt0); entry proposed, waits for the owner's card",
+   "pr": "#18775 (bean qou-bqt0; owner card 2026-12-24 07:18:59Z)",
    "reason": "Function field of a curve of genus 4 over an algebraically closed field of characteristic zero: the genus and the Riemann-Hurwitz formula for a map of curves are statements about function fields."
   },
   "QOU/BringsSurface/DescartesTheorem.lean": {
    "field-class": 3,
-   "pr": "branch claude/descartes-classification-2026-12-24 (bean qou-bqt0); entry proposed, waits for the owner's card",
+   "pr": "#18775 (bean qou-bqt0; owner card 2026-12-24 07:18:59Z)",
    "reason": "Function field of a curve of genus 4 over an algebraically closed field of characteristic zero: a base curve is a function field with an action of S5."
   }
  },
