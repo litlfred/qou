@@ -16,7 +16,7 @@ noncomputable section
 
 namespace MathlibExt.DGBimodule
 
-universe u v
+universe u v w
 
 variable {R S T : Type u} {G : Type v} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Algebra R T] [AddCommGroup G]
   [DecidableEq G] {𝒮 : G → Submodule R S} {𝒯 : G → Submodule R T}
@@ -112,11 +112,11 @@ end Fr
 
 section Free
 
-variable {I : Type} (c : I → ℤ) (γ : I → G)
+variable {I : Type w} (c : I → ℤ) (γ : I → G)
 
 variable (R S T) in
 /-- The free module with basis `I`. -/
-abbrev FrI (I : Type) : Type u := I →₀ Fr R S T
+abbrev FrI (I : Type w) : Type (max w u) := I →₀ Fr R S T
 
 variable (R S T) in
 /-- The basis element `i`. -/
@@ -287,7 +287,27 @@ theorem freeGr_right (hT : ∀ {g h : G} {a b : T}, a ∈ 𝒯 g → b ∈ 𝒯 
 
 /-- **The complex with free underlying module**, for a basis `I` with basis elements of degree `(c i, γ i)` and given
 values `w i` of the differential. -/
-def freeCpx (hS : IsInternal 𝒮) (hT : IsInternal 𝒯) (hmS : ∀ {g h : G} {a b : S}, a ∈ 𝒮 g → b ∈ 𝒮 h → a * b ∈ 𝒮 (g + h))
+def freeCpx {I : Type} (c : I → ℤ) (γ : I → G) (hS : IsInternal 𝒮) (hT : IsInternal 𝒯) (hmS : ∀ {g h : G} {a b : S}, a ∈ 𝒮 g → b ∈ 𝒮 h → a * b ∈ 𝒮 (g + h))
+    (hmT : ∀ {g h : G} {a b : T}, a ∈ 𝒯 g → b ∈ 𝒯 h → a * b ∈ 𝒯 (g + h)) (w : I → FrI R S T I)
+    (hw : ∀ i, w i ∈ freeGr 𝒮 𝒯 c γ (c i + 1, γ i)) (hww : ∀ i, ext w (w i) = 0) : BiCpx 𝒮 𝒯 where
+  X := FrI R S T I
+  gr := freeGr 𝒮 𝒯 c γ
+  internal := freeGr_internal c γ hS hT
+  left_mem ha hx := freeGr_left c γ hmS ha hx
+  right_mem ha hx := freeGr_right c γ hmT ha hx
+  d := ext w
+  d_left := ext_left w
+  d_right := ext_right w
+  d_mem {p g x} hx := by
+    have := ext_mem (N := freeGr 𝒮 𝒯 c γ) c γ (freeGr_left c γ hmS) (freeGr_right c γ hmT) (m := w) (k := 1) (l := 0)
+      (fun i => by rw [add_zero]; exact hw i) hx
+    rwa [add_zero] at this
+  d_d z := LinearMap.congr_fun (frI_ext (f := ext w ∘ₗ ext w) (g := 0) fun i a b => by
+    rw [LinearMap.comp_apply, ext_left, ext_right, ext_bas, ext_left, ext_right, hww, smul_zero, smul_zero]; rfl) z
+
+/-- The same for a basis `I` in the universe of the algebras, for a basis with basis elements of degree `(c i, γ i)` and given
+values `w i` of the differential. -/
+def freeCpx' {I : Type u} (c : I → ℤ) (γ : I → G) (hS : IsInternal 𝒮) (hT : IsInternal 𝒯) (hmS : ∀ {g h : G} {a b : S}, a ∈ 𝒮 g → b ∈ 𝒮 h → a * b ∈ 𝒮 (g + h))
     (hmT : ∀ {g h : G} {a b : T}, a ∈ 𝒯 g → b ∈ 𝒯 h → a * b ∈ 𝒯 (g + h)) (w : I → FrI R S T I)
     (hw : ∀ i, w i ∈ freeGr 𝒮 𝒯 c γ (c i + 1, γ i)) (hww : ∀ i, ext w (w i) = 0) : BiCpx 𝒮 𝒯 where
   X := FrI R S T I
