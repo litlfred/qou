@@ -19,7 +19,8 @@ namespace CompactSurface
 
 section plane
 
-/-- Where the order is not negative, a meromorphic function tends to the value of its normal form. -/
+/-- Where the order is not negative, a meromorphic function tends to the value of its
+normal form. -/
 theorem tendsto_normalForm {g : ℂ → ℂ} {z : ℂ} (hg : MeromorphicAt g z)
     (h0 : 0 ≤ meromorphicOrderAt g z) :
     Tendsto g (𝓝[≠] z) (𝓝 (toMeromorphicNFAt g z z)) := by

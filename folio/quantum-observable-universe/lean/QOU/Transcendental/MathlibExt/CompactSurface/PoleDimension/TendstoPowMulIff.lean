@@ -18,8 +18,8 @@ namespace CompactSurface
 
 variable {X : CompactRiemannSurface} {P : X.X} {n : ℕ}
 
-/-- The product of a meromorphic function with `(w - z) ^ n` has a limit at `z` exactly when the order
-is at least `-n`. -/
+/-- The product of a meromorphic function with `(w - z) ^ n` has a limit at `z` exactly when the
+order is at least `-n`. -/
 theorem tendsto_pow_mul_iff {g : ℂ → ℂ} {z : ℂ} (hm : MeromorphicAt g z) :
     (∃ c, Tendsto (fun w => (w - z) ^ n * g w) (𝓝[≠] z) (𝓝 c)) ↔
       ((-(n : ℤ) : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt g z := by
