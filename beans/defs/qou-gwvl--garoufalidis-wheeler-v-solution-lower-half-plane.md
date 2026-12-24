@@ -43,3 +43,17 @@ What would close it: state each clause on its own domain.
 The clause for U below the axis already has this form. The equality of the cocycles then follows for every p from the common function F, as an equality of meromorphic functions.
 
 Signed for the part marked "Agrees": Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statements.
+
+## Second reader, new version, 2026-12-24
+
+I read `modular_both_solutions` in the version sha256 727c87e67f4f, with the definitions f7c25c97 (unchanged) and a9afb68c (`GaroufalidisWheelerLowerSolutions.lean`), against arXiv 2203.17029v1, Definition 1.1 and Theorem 1.4. I read the statement only, not the proof, and did not compile it.
+
+**It agrees with Theorem 1.4.** Each of the four cocycles (U and V, above and below the axis) is compared with one function F on its own domain, so the gap recorded above is closed. F has the analytic properties of Definition 1.1 on the cut plane, and the equality of the U and V cocycles is contained in the common F.
+
+Numerical check at real parameters, r = 2, gamma = S, where the domains of U and V do not meet: U and V each continue across the positive real axis (relative error below 5e-7, the accuracy of the extrapolation), and F continued in z from the V domain reaches the U cocycle (3e-10).
+
+Limits to state next to the theorem:
+- Resonant tau are excluded, as recorded in `IsModularOffResonant`.
+- For gamma = -T^k and r >= 2 the image of z is -z, so no point lies in a domain together with its image and the four comparisons are empty. Definition 1.1 asks for no extension across the real axis there.
+
+Signed: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statement.
