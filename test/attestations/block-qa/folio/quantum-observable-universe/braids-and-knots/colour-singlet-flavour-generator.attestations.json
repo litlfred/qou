@@ -42,6 +42,21 @@
         "reviewed_at": "2026-12-11T15:10:14.667Z",
         "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
         "evidence": "Lean colour_singlet_flavour_generator (lean/BraidKnotOctonion/JimboGl3Singlet.lean:251-282) over a Field K with q!=0, q^2+1!=0 matches the md hypotheses. Item 1: Hecke as R^2=(q-q^-1)R+1 (equivalent to (R-q)(R+q^-1)=0), braid on T3, comm with DE/DF/DL (:253-257; coproducts :76-84 match Delta E=E(x)K+1(x)E etc.). Item 2: DE3/DF3 kill eps, DL3 acts by q, R12/R23 act by -q^-1, singlet_unique (:259-264, proof :171-241, only needs q+q^-1!=0). Item 3: singlet_sector in any K-algebra (HopfColourTensorBraid.lean:118). Item 4: trace_word_scale for any K-linear tau and unit generators, wordEval/expSum (:134-139,171). Proof narrative follows the Lean: entrywise fin_cases checks, uniqueness order (diagonal pairs, then (a,b,a), then neighbour permutations), the K[Y] identity of singlet_sector (verified by hand, holds with q^-1 as free symbol plus q q^-1=1), induction on word length. The step 'X = -q^-1 b on the singlet sector' is a one-line reading of item 2 (R acts by a scalar on eps), stated as such. Not vacuous."
+      },
+      {
+        "field_hash": {
+          "md": "267751cf8de2",
+          "ts": "47fade0aa9a8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18680",
+          "version": "v1"
+        },
+        "reviewed_tree": "0301df962b15b4dc7b6f4b93fde70c37e11990e6",
+        "evidence": "Lean hypotheses are CommRing K with q (and q^2+1 where stated) a unit; the text now has the same hypotheses",
+        "notes": "Statement and proof read against the Lean; only the ground ring changed."
       }
     ]
   }
