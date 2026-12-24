@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 64964,
+ "pages": 64944,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -6384,6 +6384,14 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-crossing/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-fusion/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kelvin-dispersion-derivation/"
   },
   {
@@ -7060,6 +7068,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-plancherel-term-7-formulation/"
   },
   {
@@ -7085,6 +7097,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-pontryagin-dual-coxeter-character/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-positive-braid-genus/"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -7797,6 +7813,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-straight-volume-fundamental-cycle/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-strands-are-planar/"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -10872,6 +10892,10 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness/"
   },
   {
@@ -10885,6 +10909,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-positive-braid-genus/"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -19120,6 +19148,14 @@
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-crossing/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-fusion/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes/"
   },
   {
@@ -19313,6 +19349,10 @@
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks/"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-strands-are-planar/"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -20103,28 +20143,52 @@
    "href": "index.json"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-bh01/index.html",
+   "page": "en/beans/qou-am97/index.html",
    "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
+  },
+  {
+   "page": "en/beans/qou-cdhk/index.html",
+   "href": "../qou-rtxm/"
   },
   {
    "page": "en/beans/qou-cnse/index.html",
@@ -20151,100 +20215,100 @@
    "href": "../qou-rtxm/"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hk10/index.html",
+   "page": "en/beans/qou-mrt7/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
+   "page": "en/beans/qou-rs38/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
+   "page": "en/beans/qou-rs38/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-rs38/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-rs38/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-rs38/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-hvfr/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-rs38/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-jo38/index.html",
+   "page": "en/beans/qou-rv14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
+   "page": "en/beans/qou-tk22/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
+   "page": "en/beans/qou-tk22/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
-   "href": "../qou-lpep/"
+   "page": "en/beans/qou-tk22/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
-   "href": "../qou-lpep/"
+   "page": "en/beans/qou-tk22/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
-   "href": "../qou-lpep/"
+   "page": "en/beans/qou-tk22/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-swr1/index.html",
-   "href": "../qou-lpep/"
+   "page": "en/beans/qou-tk22/index.html",
+   "href": "../qou-sfms/"
   },
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
@@ -21820,6 +21884,10 @@
   },
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
+   "href": "qou/library/arxiv-2404.11550v3/footnotes/"
+  },
+  {
+   "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
    "href": "qou/library/arxiv-2404.19155v2/footnotes/"
   },
   {
@@ -23229,10 +23297,6 @@
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
    "href": "qou/library/zhao-standard-2010/footnotes/"
-  },
-  {
-   "page": "en/cat-harness-tools/folio-document-footnotes/v1/qou/library/arxiv-2404.11550v3/footnotes/index.html",
-   "href": "../../../"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/cat-harness/index.html",
@@ -27452,6 +27516,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/positive-braid-genus.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.attestations/"
   },
   {
@@ -27949,10 +28017,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -30605,6 +30669,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -40392,6 +40460,14 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -40497,6 +40573,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -40965,6 +41045,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/sqrt-q-ribbon-structure.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -45944,6 +46028,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/positive-braid-genus.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.attestations/"
   },
   {
@@ -46441,10 +46529,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -49097,6 +49181,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -58884,6 +58972,14 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -58989,6 +59085,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -59457,6 +59557,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/sqrt-q-ribbon-structure.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -64436,6 +64540,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/positive-braid-genus.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/proton-normaliser-kl-coordinate.attestations/"
   },
   {
@@ -64933,10 +65041,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/descartes-elliptic-curve.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -67589,6 +67693,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -77376,6 +77484,14 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.attestations/"
   },
   {
@@ -77481,6 +77597,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/physical-elaborations-intro.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/planar-bounds-sharp.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -77949,6 +78069,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/sqrt-q-ribbon-structure.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -90572,6 +90696,14 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-crossing/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-fusion/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kelvin-dispersion-derivation/"
   },
   {
@@ -91248,6 +91380,10 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-plancherel-term-7-formulation/"
   },
   {
@@ -91273,6 +91409,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-pontryagin-dual-coxeter-character/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-positive-braid-genus/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -91989,6 +92129,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-straight-volume-fundamental-cycle/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-strands-are-planar/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -95076,6 +95220,10 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness/"
   },
   {
@@ -95089,6 +95237,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-positive-braid-genus/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -103324,6 +103476,14 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-crossing/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-fusion/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes/"
   },
   {
@@ -103517,6 +103677,10 @@
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks/"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-strands-are-planar/"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
@@ -111328,6 +111492,14 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-crossing/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-fusion/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kelvin-dispersion-derivation/"
   },
   {
@@ -112004,6 +112176,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-plancherel-term-7-formulation/"
   },
   {
@@ -112029,6 +112205,10 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-pontryagin-dual-coxeter-character/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-positive-braid-genus/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -112741,6 +112921,10 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-straight-volume-fundamental-cycle/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-strands-are-planar/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -115816,6 +116000,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness/"
   },
   {
@@ -115829,6 +116017,10 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-positive-braid-genus/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -124060,6 +124252,14 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-crossing/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-fusion/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes/"
   },
   {
@@ -124253,6 +124453,10 @@
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks/"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-strands-are-planar/"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
@@ -131420,6 +131624,14 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-crossing/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-fusion/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kelvin-dispersion-derivation/"
   },
   {
@@ -132096,6 +132308,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-plancherel-term-7-formulation/"
   },
   {
@@ -132121,6 +132337,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-pontryagin-dual-coxeter-character/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-positive-braid-genus/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -132833,6 +133053,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-straight-volume-fundamental-cycle/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-strands-are-planar/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -135908,6 +136132,10 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness/"
   },
   {
@@ -135921,6 +136149,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-positive-braid-genus/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -144152,6 +144384,14 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-crossing/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-fusion/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes/"
   },
   {
@@ -144345,6 +144585,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks/"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-strands-are-planar/"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -151592,6 +151836,14 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-crossing/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-fusion/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kelvin-dispersion-derivation/"
   },
   {
@@ -152268,6 +152520,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-plancherel-term-7-formulation/"
   },
   {
@@ -152293,6 +152549,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-pontryagin-dual-coxeter-character/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-positive-braid-genus/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -153005,6 +153265,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-straight-volume-fundamental-cycle/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-strands-are-planar/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -156080,6 +156344,10 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness/"
   },
   {
@@ -156093,6 +156361,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-positive-braid-genus/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -164324,6 +164596,14 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-crossing/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-fusion/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes/"
   },
   {
@@ -164517,6 +164797,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks/"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-strands-are-planar/"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -171688,6 +171972,14 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-crossing/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kauffman-fusion/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-kelvin-dispersion-derivation/"
   },
   {
@@ -172364,6 +172656,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-planar-bounds-sharp/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-plancherel-term-7-formulation/"
   },
   {
@@ -172389,6 +172685,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-pontryagin-dual-coxeter-character/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-positive-braid-genus/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -173101,6 +173401,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prf-straight-volume-fundamental-cycle/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prf-strands-are-planar/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -176180,6 +176484,10 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness/"
   },
   {
@@ -176193,6 +176501,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/prop-positive-braid-genus/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -184424,6 +184736,14 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-crossing/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-kauffman-fusion/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes/"
   },
   {
@@ -184617,6 +184937,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../v0/papers/quantum-observable-universe/blocks/thm-state-integral-residue-holomorphic-blocks/"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../v0/papers/quantum-observable-universe/blocks/thm-strands-are-planar/"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
@@ -185513,10 +185837,6 @@
    "href": "https://litlfred.github.io/qou/branches/claude-aether-statements-2026-12-24/en/cat-harness/library/"
   },
   {
-   "page": "en/cat-harness/library/qou/arxiv-2404.11550v3/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-aether-statements-2026-12-24/en/cat-harness/library/qou/arxiv-2404.11550v3/"
-  },
-  {
    "page": "en/cat-harness/library/qou/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-aether-statements-2026-12-24/en/cat-harness/library/qou/"
   },
@@ -185773,10 +186093,6 @@
    "href": "https://litlfred.github.io/qou/branches/claude-aether-statements-2026-12-24/en/folio-assistant-core/bibliography/"
   },
   {
-   "page": "en/folio-assistant-core/bibliography/library/arxiv-2404.11550v3/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-aether-statements-2026-12-24/en/folio-assistant-core/bibliography/library/arxiv-2404.11550v3/"
-  },
-  {
    "page": "en/folio-assistant-core/bibliography/references/culler1986/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-aether-statements-2026-12-24/en/folio-assistant-core/bibliography/references/culler1986/"
   },
@@ -185931,14 +186247,6 @@
   {
    "page": "skill/math-citation.html",
    "href": "https://litlfred.github.io/qou/schema/skills/math-citation/output.schema.json"
-  },
-  {
-   "page": "v0/references/arxiv-2404.11550v3/index.html",
-   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2404.11550v3"
-  },
-  {
-   "page": "v0/references/arxiv-2404.11550v3/index.html",
-   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2404.11550v3/manifest.jsonld"
   },
   {
    "page": "zh/folio-assistant-core/glossary/index.html",
