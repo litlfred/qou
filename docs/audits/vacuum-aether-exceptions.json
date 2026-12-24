@@ -259,12 +259,6 @@
    "reason": "Hand-reviewed 2026-12-22: Bombieri's proof of the Hasse-Weil upper bound. Field-bound in substance: it works in the function field F over a finite field k, with Riemann-Roch spaces (finrank over k), valuations at places, and the Frobenius x -> x^q of the finite field. (reason as in base-ring-exceptions.json.)",
    "pr": "qou-aq30 first half"
   },
-  "QOU/MathlibExt/Bombieri/TwistedNoDec.lean": {
-   "field_on_ring_algebra": 2,
-   "gratuitous_post_tau_fibre": 4,
-   "reason": "Hand-reviewed 2026-12-23: the same statements as Bombieri/Twisted and WeilLowerBound/Main without DecidableEq on places, over a function field F over a finite field k. Field-bound in substance: Riemann-Roch spaces are finranks over k, places are height-one primes of Dedekind domains in the field F. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
-   "pr": "qou-aq30 first half"
-  },
   "QOU/MathlibExt/Bombieri/Vanishing.lean": {
    "field_on_ring_algebra": 2,
    "gratuitous_post_tau_fibre": 4,
@@ -472,7 +466,7 @@
    "pr": "qou-aq30 first half"
   },
   "QOU/MathlibExt/CurveRH/ConstExtGalois.lean": {
-   "field_on_ring_algebra": 10,
+   "field_on_ring_algebra": 8,
    "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field (constant field extensions, Galois closures, rational places, Bring's curve). Field-bound in substance: function fields, their constant field extensions and Galois groups are fields and field extensions; genus and place counts are finranks over the finite field k. (reason as in base-ring-exceptions.json.)",
    "pr": "qou-aq30 first half"
   },
@@ -501,12 +495,6 @@
   "QOU/MathlibExt/CurveRH/RationalPlace.lean": {
    "field_on_ring_algebra": 6,
    "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k. (reason as in base-ring-exceptions.json.)",
-   "pr": "qou-aq30 first half"
-  },
-  "QOU/MathlibExt/CurveRH/RecipRoots.lean": {
-   "field_on_ring_algebra": 3,
-   "gratuitous_post_tau_fibre": 3,
-   "reason": "Hand-reviewed 2026-12-23: the Riemann hypothesis for function fields over a finite field stated algebraically (normSq z * q = 1 and (N_r - q^r - 1)^2 <= 4 g^2 q^r), moved out of QOU/Transcendental/ so no square root is used. Field-bound in substance: function fields over a finite field k, constant field extensions and Galois closures are fields; genus and place counts are finranks over k. (reason as in base-ring-exceptions.json.) The post-transcription tokens the detector counts here are the field binders themselves (it counts [Field] and field_simp as T4) and the k-vector spaces the statements are about (Riemann-Roch spaces L(D) as Submodules, finite extensions as Modules), not wrappers around a ring identity.",
    "pr": "qou-aq30 first half"
   },
   "QOU/MathlibExt/CurveRH/Statement.lean": {
