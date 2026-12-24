@@ -30,7 +30,16 @@ def main():
         p = out["rows"]
         out["pred1"] = {a: all(abs(p[k][a]["median_signed_pct"]) <= 2 for k in ("41-60", "61-100", "101-150", "151-300")) for a in ("H4", "L4")}
         out["pred2"] = {a: p["all"][a]["mean_abs_pct"] < p["all"]["P"]["mean_abs_pct"] for a in ("H4", "L4")}
-        json.dump(out, open(os.path.join(H, "quartet-weight-rows.witness.json"), "w"), indent=1)
+        from qou_substrate.constants import q_at as _q_at_stamp
+        out["q0Anchor"] = "proton"
+        out["q0Value"] = str(_q_at_stamp(50))
+        def _str_f64(o):
+            if isinstance(o, bool): return o
+            if isinstance(o, float): return str(o)
+            if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+            if isinstance(o, list): return [_str_f64(v) for v in o]
+            return o
+        json.dump(_str_f64(out), open(os.path.join(H, "quartet-weight-rows.witness.json"), "w"), indent=1)
         for k in bands: print(k, {a: (round(v["mean_abs_pct"], 3), round(v["median_signed_pct"], 3)) for a, v in p[k].items()})
         print("pred1", out["pred1"], "pred2", out["pred2"])
 

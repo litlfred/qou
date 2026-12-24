@@ -26,7 +26,16 @@ def main():
             out[f"S_{k}_all"] = max(v) / min(v) - 1; out[f"S_{k}_A41"] = max(v41) / min(v41) - 1
         out["pred1"] = out["S_H_A41"] <= 0.3
         out["pred2"] = out["S_H_all"] < out["S_L2_all"] < out["S_P_all"]
-        json.dump(out, open(os.path.join(H, "law-h-check.witness.json"), "w"), indent=1)
+        from qou_substrate.constants import q_at as _q_at_stamp
+        out["q0Anchor"] = "proton"
+        out["q0Value"] = str(_q_at_stamp(50))
+        def _str_f64(o):
+            if isinstance(o, bool): return o
+            if isinstance(o, float): return str(o)
+            if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+            if isinstance(o, list): return [_str_f64(v) for v in o]
+            return o
+        json.dump(_str_f64(out), open(os.path.join(H, "law-h-check.witness.json"), "w"), indent=1)
         print(json.dumps(out, indent=1))
 
 

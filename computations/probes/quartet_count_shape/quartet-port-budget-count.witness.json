@@ -24,5 +24,7 @@
   "100": 24,
   "208": -25
  },
- "note": "global budget only; the per-nucleon budget is violated in the bulk (Lean w4_breaks_bulk_budget)"
+ "note": "global budget only; the per-nucleon budget is violated in the bulk (Lean w4_breaks_bulk_budget)",
+ "q0Anchor": "proton",
+ "q0Value": "1.10997858275138"
 }

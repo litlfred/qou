@@ -17,5 +17,14 @@ for k in K:
     n = len(F); F3 = [(d, r) for d, r, _ in v[:n]]; S3 = [(d, r) for d, r, _ in v[n:]]
     if len({d for d, _ in F3}) >= 2 and len({d for d, _ in S3}) >= 2: res["rank_same_size"].append(slope(S3) - slope(F3))
 out = {k: {"n": len(x), "median_dslope": median(x), "frac_pos": sum(y > 0 for y in x) / len(x)} for k, x in res.items()}
-json.dump(out, open(os.path.join(H, "ladder-kink-control.witness.json"), "w"), indent=0)
+from qou_substrate.constants import q_at as _q_at_stamp
+out["q0Anchor"] = "proton"
+out["q0Value"] = str(_q_at_stamp(50))
+def _str_f64(o):
+    if isinstance(o, bool): return o
+    if isinstance(o, float): return str(o)
+    if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+    if isinstance(o, list): return [_str_f64(v) for v in o]
+    return o
+json.dump(_str_f64(out), open(os.path.join(H, "ladder-kink-control.witness.json"), "w"), indent=0)
 print(out)

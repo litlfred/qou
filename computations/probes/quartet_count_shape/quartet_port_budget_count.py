@@ -30,5 +30,14 @@ for r in rows:
 out = {"n": n, "violations": viol, "min_slack": worst,
        "slack_at": {str(a): 6 * a - ecount[a] - 6 * (a // 4) for a in (4, 16, 40, 100, 208)},
        "note": "global budget only; the per-nucleon budget is violated in the bulk (Lean w4_breaks_bulk_budget)"}
-json.dump(out, open(os.path.join(H, "quartet-port-budget-count.witness.json"), "w"), indent=1)
+from qou_substrate.constants import q_at as _q_at_stamp
+out["q0Anchor"] = "proton"
+out["q0Value"] = str(_q_at_stamp(50))
+def _str_f64(o):
+    if isinstance(o, bool): return o
+    if isinstance(o, float): return str(o)
+    if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+    if isinstance(o, list): return [_str_f64(v) for v in o]
+    return o
+json.dump(_str_f64(out), open(os.path.join(H, "quartet-port-budget-count.witness.json"), "w"), indent=1)
 print(json.dumps(out))

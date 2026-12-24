@@ -2,120 +2,120 @@
 "all": {
 "QL-L2": {
 "n": 2542,
-"mean_abs_pct": 2.008025530621272,
-"median_signed_pct": -0.04275221963225072
+"mean_abs_pct": "2.008025530621272",
+"median_signed_pct": "-0.04275221963225072"
 },
 "CL": {
 "n": 2542,
-"mean_abs_pct": 2.6321617859915385,
-"median_signed_pct": -1.5346893798812098
+"mean_abs_pct": "2.6321617859915385",
+"median_signed_pct": "-1.5346893798812098"
 },
 "CL'": {
 "n": 2542,
-"mean_abs_pct": 2.6321617859915385,
-"median_signed_pct": -1.5346893798812098
+"mean_abs_pct": "2.6321617859915385",
+"median_signed_pct": "-1.5346893798812098"
 }
 },
 "light A<=20": {
 "QL-L2": {
 "n": 95,
-"mean_abs_pct": 13.985731754681039,
-"median_signed_pct": 5.5097135854420705
+"mean_abs_pct": "13.985731754681039",
+"median_signed_pct": "5.5097135854420705"
 },
 "CL": {
 "n": 95,
-"mean_abs_pct": 14.484348622343937,
-"median_signed_pct": -1.222786668993635
+"mean_abs_pct": "14.484348622343937",
+"median_signed_pct": "-1.222786668993635"
 },
 "CL'": {
 "n": 95,
-"mean_abs_pct": 14.484348622343937,
-"median_signed_pct": -1.222786668993635
+"mean_abs_pct": "14.484348622343937",
+"median_signed_pct": "-1.222786668993635"
 }
 },
 "light |N-Z|>=5": {
 "QL-L2": {
 "n": 25,
-"mean_abs_pct": 29.548837535313552,
-"median_signed_pct": 20.864360930924306
+"mean_abs_pct": "29.548837535313552",
+"median_signed_pct": "20.864360930924306"
 },
 "CL": {
 "n": 25,
-"mean_abs_pct": 26.79305571372324,
-"median_signed_pct": 15.221468641176063
+"mean_abs_pct": "26.79305571372324",
+"median_signed_pct": "15.221468641176063"
 },
 "CL'": {
 "n": 25,
-"mean_abs_pct": 26.79305571372324,
-"median_signed_pct": 15.221468641176063
+"mean_abs_pct": "26.79305571372324",
+"median_signed_pct": "15.221468641176063"
 }
 },
 "21-40": {
 "QL-L2": {
 "n": 155,
-"mean_abs_pct": 5.873081879942459,
-"median_signed_pct": 2.94684749084337
+"mean_abs_pct": "5.873081879942459",
+"median_signed_pct": "2.94684749084337"
 },
 "CL": {
 "n": 155,
-"mean_abs_pct": 5.954161296044051,
-"median_signed_pct": -1.222626637922956
+"mean_abs_pct": "5.954161296044051",
+"median_signed_pct": "-1.222626637922956"
 },
 "CL'": {
 "n": 155,
-"mean_abs_pct": 5.954161296044051,
-"median_signed_pct": -1.222626637922956
+"mean_abs_pct": "5.954161296044051",
+"median_signed_pct": "-1.222626637922956"
 }
 },
 "41-100": {
 "QL-L2": {
 "n": 598,
-"mean_abs_pct": 1.7462937559297484,
-"median_signed_pct": 0.533334305163975
+"mean_abs_pct": "1.7462937559297484",
+"median_signed_pct": "0.533334305163975"
 },
 "CL": {
 "n": 598,
-"mean_abs_pct": 2.4181690770985025,
-"median_signed_pct": -1.6601108851301984
+"mean_abs_pct": "2.4181690770985025",
+"median_signed_pct": "-1.6601108851301984"
 },
 "CL'": {
 "n": 598,
-"mean_abs_pct": 2.4181690770985025,
-"median_signed_pct": -1.6601108851301984
+"mean_abs_pct": "2.4181690770985025",
+"median_signed_pct": "-1.6601108851301984"
 }
 },
 "101-150": {
 "QL-L2": {
 "n": 627,
-"mean_abs_pct": 1.3000048155863413,
-"median_signed_pct": 0.039802573941992506
+"mean_abs_pct": "1.3000048155863413",
+"median_signed_pct": "0.039802573941992506"
 },
 "CL": {
 "n": 627,
-"mean_abs_pct": 1.866874432295489,
-"median_signed_pct": -1.3941868209342172
+"mean_abs_pct": "1.866874432295489",
+"median_signed_pct": "-1.3941868209342172"
 },
 "CL'": {
 "n": 627,
-"mean_abs_pct": 1.866874432295489,
-"median_signed_pct": -1.3941868209342172
+"mean_abs_pct": "1.866874432295489",
+"median_signed_pct": "-1.3941868209342172"
 }
 },
 "151-300": {
 "QL-L2": {
 "n": 1067,
-"mean_abs_pct": 0.9428697332098103,
-"median_signed_pct": -0.41487983792660726
+"mean_abs_pct": "0.9428697332098103",
+"median_signed_pct": "-0.41487983792660726"
 },
 "CL": {
 "n": 1067,
-"mean_abs_pct": 1.6639660382631796,
-"median_signed_pct": -1.5238498277196277
+"mean_abs_pct": "1.6639660382631796",
+"median_signed_pct": "-1.5238498277196277"
 },
 "CL'": {
 "n": 1067,
-"mean_abs_pct": 1.6639660382631796,
-"median_signed_pct": -1.5238498277196277
+"mean_abs_pct": "1.6639660382631796",
+"median_signed_pct": "-1.5238498277196277"
 }
 },
 "pred1_violations": [],
@@ -17918,5 +17918,7 @@
 51,
 51
 ]
-]
+],
+"q0Anchor": "proton",
+"q0Value": "1.10997858275138080759166909561"
 }

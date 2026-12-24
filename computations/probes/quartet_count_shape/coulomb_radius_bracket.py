@@ -24,7 +24,16 @@ def main():
         out["pred1_F_rises"] = out["bands"]["151-300"]["F_median"] > out["bands"]["41-60"]["F_median"]
         out["pred2_flat_level_admitted"] = max(Pm) <= min(Fm)
         out["max_P"], out["min_F"] = max(Pm), min(Fm)
-        json.dump(out, open(os.path.join(H, "coulomb-radius-bracket.witness.json"), "w"), indent=1)
+        from qou_substrate.constants import q_at as _q_at_stamp
+        out["q0Anchor"] = "proton"
+        out["q0Value"] = str(_q_at_stamp(50))
+        def _str_f64(o):
+            if isinstance(o, bool): return o
+            if isinstance(o, float): return str(o)
+            if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+            if isinstance(o, list): return [_str_f64(v) for v in o]
+            return o
+        json.dump(_str_f64(out), open(os.path.join(H, "coulomb-radius-bracket.witness.json"), "w"), indent=1)
         print(json.dumps(out, indent=1))
 
 

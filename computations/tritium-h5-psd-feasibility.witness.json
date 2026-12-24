@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T15:06:02.918248+00:00",
-  "commitSha": "e7afa59ef5604b4016142c9c7541fb089b562e87",
+  "computedAt": "2026-12-24T15:14:17.986841+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "tritium_8_11_not_psd_feasible_at_q0",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 65,
+  "durationMs": 34,
   "computation": "tritium-h5-psd-feasibility",
   "scriptFile": "tritium_h5_psd_feasibility_witness.py",
-  "scriptHash": "8c55153fcfa9",
-  "scriptCommitSha": "e7afa59ef5604b4016142c9c7541fb089b562e87",
+  "scriptHash": "e7100356f3a8",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -64,5 +64,7 @@
       "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "H_5 PSD feasibility structure on tritium Hecke sector; no q0 evaluation"
 }

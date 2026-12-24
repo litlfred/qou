@@ -27,7 +27,16 @@ def main():
         out = {g: {a: {"n": len(v), "mean_abs_pct": sum(abs(x) for x in v) / len(v), "median_signed_pct": median(v)} for a, v in E[g].items()} for g in groups}
         out["pred1"] = out["light |N-Z|>=5"]["S"]["median_signed_pct"] < 10
         out["pred2"] = out["151-300"]["S"]["median_signed_pct"] < -4
-        json.dump(out, open(os.path.join(H, "drip-symmetry.witness.json"), "w"), indent=1)
+        from qou_substrate.constants import q_at as _q_at_stamp
+        out["q0Anchor"] = "proton"
+        out["q0Value"] = str(_q_at_stamp(50))
+        def _str_f64(o):
+            if isinstance(o, bool): return o
+            if isinstance(o, float): return str(o)
+            if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+            if isinstance(o, list): return [_str_f64(v) for v in o]
+            return o
+        json.dump(_str_f64(out), open(os.path.join(H, "drip-symmetry.witness.json"), "w"), indent=1)
         for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in out[g].items()})
         print("pred1", out["pred1"], "pred2", out["pred2"])
 

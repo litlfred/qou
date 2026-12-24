@@ -55,7 +55,16 @@ def main():
         out["pred2"] = abs(p["151-300"]["LQ"]["median_signed_pct"]) <= 3
         out["pred3"] = p["all"]["LQ"]["mean_abs_pct"] < p["all"]["QL-L2"]["mean_abs_pct"]
         out["costs"] = costs
-        json.dump(out, open(os.path.join(H, "layer-quantum-ladder.witness.json"), "w"), indent=0)
+        from qou_substrate.constants import q_at as _q_at_stamp
+        out["q0Anchor"] = "proton"
+        out["q0Value"] = str(_q_at_stamp(50))
+        def _str_f64(o):
+            if isinstance(o, bool): return o
+            if isinstance(o, float): return str(o)
+            if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+            if isinstance(o, list): return [_str_f64(v) for v in o]
+            return o
+        json.dump(_str_f64(out), open(os.path.join(H, "layer-quantum-ladder.witness.json"), "w"), indent=0)
         print("hw16", out["hw16_MeV"], "hw208", out["hw208_MeV"], "Lambda", out["Lambda_MeV"], out["levels_per_label_first6"])
         for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in p[g].items()})
         print({k: out[k] for k in ("pred1", "pred2", "pred3")})

@@ -1,7 +1,8 @@
 """Blind kink test of PREREGISTRATION-ladder-kink.md."""
 import json, os, sys
 from statistics import median
-H = os.path.dirname(os.path.abspath(__file__))
+import sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", ".."))
 exec(open(os.path.join(H, "isobar_slope_diagnostic.py")).read().split("import statistics as st")[0])
 def slope(v):
     xs = [x for x, _ in v]; ys = [y for _, y in v]; mx = sum(xs) / len(xs); my = sum(ys) / len(ys)
@@ -22,5 +23,14 @@ for lo, hi in ((1, 40), (41, 100), (101, 150), (151, 300)):
     ks = [k for k in kept if lo <= k["A"] <= hi]
     if ks: out[f"band_{lo}_{hi}"] = {"n": len(ks), "median_dslope": median(k["dslope"] for k in ks), "frac_pos": sum(k["dslope"] > 0 for k in ks) / len(ks), "median_ratio": median(k["ratio"] for k in ks)}
 out["isobars"] = kept
-json.dump(out, open(os.path.join(H, "ladder-kink.witness.json"), "w"), indent=0)
+from qou_substrate.constants import q_at as _q_at_stamp
+out["q0Anchor"] = "proton"
+out["q0Value"] = str(_q_at_stamp(50))
+def _str_f64(o):
+    if isinstance(o, bool): return o
+    if isinstance(o, float): return str(o)
+    if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+    if isinstance(o, list): return [_str_f64(v) for v in o]
+    return o
+json.dump(_str_f64(out), open(os.path.join(H, "ladder-kink.witness.json"), "w"), indent=0)
 print({k: v for k, v in out.items() if k != "isobars"})

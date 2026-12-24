@@ -35,7 +35,16 @@ def main():
         ref = {"QL-H": float(Decimal("2.5823316344700507")), "QL-L2": float(Decimal("2.086974985243188"))}
         out["pred1"] = (mp.mpf(1) / 2 - Delta) / (mp.mpf(1) / 2) < mp.mpf("0.001")
         out["pred2"] = {a: abs(p["all"][a]["mean_abs_pct"] - ref[a]) <= 1 and all(abs(p[k][a]["median_signed_pct"]) <= 3 for k in ("41-60", "61-100", "101-150", "151-300")) for a in ref}
-        json.dump(out, open(os.path.join(H, "loop-half-rows.witness.json"), "w"), indent=1, default=str)
+        from qou_substrate.constants import q_at as _q_at_stamp
+        out["q0Anchor"] = "proton"
+        out["q0Value"] = str(_q_at_stamp(50))
+        def _str_f64(o):
+            if isinstance(o, bool): return o
+            if isinstance(o, float): return str(o)
+            if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+            if isinstance(o, list): return [_str_f64(v) for v in o]
+            return o
+        json.dump(_str_f64(out), open(os.path.join(H, "loop-half-rows.witness.json"), "w"), indent=1, default=str)
         for k in bands: print(k, {a: (round(v["mean_abs_pct"], 3), round(v["median_signed_pct"], 3)) for a, v in p[k].items()})
         print("Delta", out["Delta"], "dev%", out["Delta_rel_dev_from_half_pct"], "pred1", out["pred1"], "pred2", out["pred2"])
 

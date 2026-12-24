@@ -49,5 +49,14 @@ if __name__ == "__main__":
     for k in ("R_per_nq", "R_per_nqs", "R_per_nqs_all4_secondary"):
         v = [b[k] for b in out["bands"].values() if b[k] is not None]
         out[f"spread_{k}"] = max(v) / min(v) - 1
-    json.dump(out, open(os.path.join(H, "surface-quartet-shape.witness.json"), "w"), indent=1)
+    from qou_substrate.constants import q_at as _q_at_stamp
+    out["q0Anchor"] = "proton"
+    out["q0Value"] = str(_q_at_stamp(50))
+    def _str_f64(o):
+        if isinstance(o, bool): return o
+        if isinstance(o, float): return str(o)
+        if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+        if isinstance(o, list): return [_str_f64(v) for v in o]
+        return o
+    json.dump(_str_f64(out), open(os.path.join(H, "surface-quartet-shape.witness.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))

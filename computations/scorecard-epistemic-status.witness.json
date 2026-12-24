@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T15:32:52.654317+00:00",
-  "commitSha": "eac77f55b5c2f45217cf02f3acaccf292f147c31",
+  "computedAt": "2026-12-24T16:23:02.693416+00:00",
+  "commitSha": "0b632ca21ed0c6d8483f750248fd647843fd41bd",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 107,
+  "durationMs": 44,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "ff8332678187",
-  "scriptCommitSha": "eac77f55b5c2f45217cf02f3acaccf292f147c31",
+  "scriptHash": "fbdc601a5cf8",
+  "scriptCommitSha": "0b632ca21ed0c6d8483f750248fd647843fd41bd",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -2425,7 +2425,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean",
         "basis_excerpt": "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
@@ -2462,7 +2462,7 @@
           {
             "row": "tau_n_outer",
             "verified": true,
-            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V)"
+            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A"
           }
         ],
         "name": "neutron lifetime with inner box, 5/3 arm"
@@ -2473,7 +2473,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean",
         "basis_excerpt": "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0), shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, shared-G axial arm, which carries the unclosed G tension with mu_p/mu_n; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "conjectures": [
           {
             "label": "ident:electroweak-vev-fixed-point",
@@ -2510,7 +2510,7 @@
           {
             "row": "tau_n_outer",
             "verified": true,
-            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V)"
+            "note": "the outer-corrected lifetime divided by (1 + Delta_R^V), with the photon factor on g_A"
           },
           {
             "row": "g_a_shared_g",

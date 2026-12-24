@@ -132,7 +132,16 @@ def main():
         out["pred3"] = out["light |N-Z|>=5"]["CL"]["median_signed_pct"] > 10
         out["pred4"] = abs(out["all"]["CL"]["mean_abs_pct"] - float(Decimal("2.008"))) <= 1
         out["counts"] = counts
-        json.dump(out, open(os.path.join(H, "closable-cells.witness.json"), "w"), indent=0)
+        from qou_substrate.constants import q_at as _q_at_stamp
+        out["q0Anchor"] = "proton"
+        out["q0Value"] = str(_q_at_stamp(50))
+        def _str_f64(o):
+            if isinstance(o, bool): return o
+            if isinstance(o, float): return str(o)
+            if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
+            if isinstance(o, list): return [_str_f64(v) for v in o]
+            return o
+        json.dump(_str_f64(out), open(os.path.join(H, "closable-cells.witness.json"), "w"), indent=0)
         for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in out[g].items()})
         print({k: out[k] for k in ("pred1", "pred2", "pred3", "pred4")}, "viol", viol[:5])
         short = [x for x in counts if x[3] < x[2]]
