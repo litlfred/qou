@@ -11535,6 +11535,7 @@ import BraidKnotOctonion.Topology.PL.LinkDiagram.Smooth
 import BraidKnotOctonion.Topology.PL.LinkDiagram.Writhe
 import BraidKnotOctonion.Topology.PL.Seifert.ColourCount
 import BraidKnotOctonion.Topology.PL.Seifert.ColourSystem
+import BraidKnotOctonion.Topology.PL.Seifert.Disc
 import BraidKnotOctonion.Topology.PL.Seifert.EdgeCount
 import BraidKnotOctonion.Topology.PL.Seifert.EdgeJump
 import BraidKnotOctonion.Topology.PL.Seifert.Folded
@@ -11548,6 +11549,7 @@ import BraidKnotOctonion.Topology.PL.Seifert.OneSided
 import BraidKnotOctonion.Topology.PL.Seifert.PlanePaths
 import BraidKnotOctonion.Topology.PL.Seifert.SheetIndex
 import BraidKnotOctonion.Topology.PL.Seifert.Sheets
+import BraidKnotOctonion.Topology.PL.Seifert.Shelling
 import BraidKnotOctonion.Topology.PL.Seifert.SurfaceCount
 import BraidKnotOctonion.Topology.PL.Seifert.SurfaceDiagram
 import BraidKnotOctonion.Topology.PL.Seifert.TrianglePotential
