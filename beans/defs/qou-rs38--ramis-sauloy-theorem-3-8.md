@@ -23,6 +23,8 @@ convergent solution.
 
 ## Done when
 
-- [ ] The criterion and the completeness of the invariants, for every kernel with nonzero coefficients
-- [ ] The coefficients of `theta^delta` are such a kernel when they are nonzero; real q > 1 is covered
+- [x] The criterion and the completeness of the invariants, for every kernel with nonzero coefficients
+- [x] The coefficients of `theta^delta` are such a kernel when they are nonzero; real q > 1 is covered
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+2026-12-24: proved in `QOU/Transcendental/MathlibExt/QBorelLevel/`, over any normed field with a primitive root of unity of order delta, Banach spaces, standard axioms only. Waiting for the pull request after 18606.
