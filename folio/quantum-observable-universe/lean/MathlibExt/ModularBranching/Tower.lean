@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 /-!
 # The top part of a module with one repeated letter
 
-`Seed` describes a subspace `L` for `m` strands on which `x l` is a scalar `c` for `l ≥ m`, and
+`Base` describes a submodule `L` for `m` strands on which `x l` is a scalar `c` for `l ≥ m`, and
 whose words do not have the letter `c` at the last of the `m` places. From it two towers are built:
 `tow m` adds strands with the braid moves on the strands `≥ m` only, `tow 0` with all of them.
 
@@ -126,14 +126,14 @@ theorem x_mv_succ {h e : ℕ} (hh : h + 1 < n) (he : e ≤ h) {w : M}
 
 end ring
 
-section domain
+section unit
 
-variable {k M : Type*} [Field k] [AddCommGroup M] [Module k M]
-  {q : k} {n : ℕ} {T x : ℕ → End k M} {c : k} {m : ℕ} {L : Submodule k M}
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+  {q : R} {n : ℕ} {T x : ℕ → End R M} {c : R} {m : ℕ} {L : Submodule R M}
 
-variable (H : IsAffine q n T x) (B : Base n T x c m L) (hu : 1 + (q - 1) * c ≠ 0)
+variable (H : IsAffine q n T x) (B : Base n T x c m L) (hu : IsUnit (1 + (q - 1) * c))
   (hnil : ∀ r, m + r + 1 ≤ n → ∃ p, ∀ v ∈ tow T m m L (r + 1),
-    ((x (m + r) - algebraMap k (End k M) c) ^ p) v = 0)
+    ((x (m + r) - algebraMap R (End R M) c) ^ p) v = 0)
 
 include H B hu hnil in
 theorem tow_indep_ker {r : ℕ} (hr : m + r < n) :
@@ -187,7 +187,7 @@ theorem tow_indep_ker {r : ℕ} (hr : m + r < n) :
       intro w hw h0
       have a1 : ∀ e ≤ r, w (e + 1) ∈ tow T m m L r := fun e he =>
         i2 _ (hw _) (sub_eq_zero.1 (h0 (e + 1) (by omega)))
-      have a2 := (smul_eq_zero.1 (h0 0 (by omega))).resolve_left hu
+      have a2 := hu.smul_eq_zero.1 (h0 0 (by omega))
       let w' : ℕ → M := fun e => if e ≤ r then w (e + 1) else 0
       have a3 := i1 w' (fun e => by
         by_cases he : e ≤ r
@@ -212,7 +212,7 @@ theorem tow_indep_ker {r : ℕ} (hr : m + r < n) :
       | succ e => exact h0 e (by omega)
     have n5 : ∀ p : ℕ, ∀ w : ℕ → M, (∀ d, w d ∈ V) →
         ∑ d ∈ range (r + 1 + 1), mv T (h + 1) d (w d) = 0 →
-        (∀ e ≤ r, ((x h - algebraMap k (End k M) c) ^ p) (w (e + 1)) = 0) → ∀ d ≤ r + 1, w d = 0 :=
+        (∀ e ≤ r, ((x h - algebraMap R (End R M) c) ^ p) (w (e + 1)) = 0) → ∀ d ≤ r + 1, w d = 0 :=
             by
       intro p
       induction p with
@@ -239,22 +239,28 @@ theorem tow_indep_ker {r : ℕ} (hr : m + r < n) :
     · intro e he
       rw [a2 e (Nat.le_of_lt_succ (Finset.mem_range.1 he)), map_zero]
 
-end domain
+end unit
 
 section mult
 
-variable {k M : Type*} [Field k] [DecidableEq k] [AddCommGroup M] [Module k M]
-  [FiniteDimensional k M] {S : Finset k} {N : ℕ} {q : k} {n : ℕ} {T x : ℕ → End k M} {c : k}
-  {m : ℕ} {L : Submodule k M}
+variable {R M : Type*} [CommRing R] [DecidableEq R] [AddCommGroup M] [Module R M]
+  [IsNoetherian R M] [IsArtinian R M] {S : Finset R} [Separated S] {N : ℕ} {q : R} {n : ℕ}
+      {T x : ℕ → End R M} {c : R}
+  {m : ℕ} {L : Submodule R M}
 
-variable (H : IsAffine q n T x) (B : Base n T x c m L) (hG : Good S N x n)
-  (hu : 1 + (q - 1) * c ≠ 0)
+/-- The conditions on the eigenvalue `c`: `1 + (q - 1) c` is a unit, and `c` differs from the other
+elements of `S` by units. Over a field only `1 + (q - 1) c ≠ 0` is needed. -/
+structure Adm (S : Finset R) (q c : R) : Prop where
+  unit : IsUnit (1 + (q - 1) * c)
+  sep : Sep S c
 
-include H B hG in
-theorem words_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → k} (hw : chS S N x n w (tow T m m L r) ≠ 0) :
+variable (H : IsAffine q n T x) (B : Base n T x c m L) (hG : Good S N x n) (hu : Adm S q c)
+
+include H B hG hu in
+theorem words_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → R} (hw : chS S N x n w (tow T m m L r) ≠ 0) :
     ∀ l, m ≤ l → l < n → w l = c := by
   induction r generalizing w with
-  | zero => exact fun l hl hl' => word_of_scalar hG B.x_mem hl' (B.scalar l hl hl') hw
+  | zero => exact fun l hl hl' => word_of_scalar hG B.x_mem hl' hu.sep (B.scalar l hl hl') hw
   | succ r ih =>
     obtain ⟨p1, p2, -⟩ := tow_props H B (Or.inl rfl) (r := r) (by omega)
     have h1 := H.chS_ext_le hG.ann (lo := m) (h := m + r) (by omega) (by omega) p1 p2 w
@@ -265,15 +271,15 @@ theorem words_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → k} (hw : chS S N x n
       (by have := Finset.mem_range.1 hd; unfold sh; split_ifs <;> omega) (sh_lt (by omega) hl')
     simpa only [shi_sh] using h3
 
-include H B hG in
+include H B hG hu in
 theorem nil_tow {r : ℕ} (hr : m + r ≤ n) {l : ℕ} (hl : m ≤ l) (hl' : l < n) :
-    ∀ v ∈ tow T m m L r, ((x l - algebraMap k (End k M) c) ^ N) v = 0 := by
+    ∀ v ∈ tow T m m L r, ((x l - algebraMap R (End R M) c) ^ N) v = 0 := by
   intro v hv
-  rw [← idem_eq_self_of_words hG hl' (fun w hw => words_tow H B hG hr hw l hl hl') hv]
+  rw [← idem_eq_self_of_words hG hl' (fun w hw => words_tow H B hG hu hr hw l hl hl') hv]
   exact pow_aeval_idem (hG.ann l hl') c v
 
-omit [FiniteDimensional k M] in
-theorem pr_trunc {n' : ℕ} (hn : m ≤ n') {w : ℕ → k} {v : M}
+omit [IsNoetherian R M] [IsArtinian R M] in
+theorem pr_trunc {n' : ℕ} (hn : m ≤ n') {w : ℕ → R} {v : M}
     (hv : ∀ l, m ≤ l → l < n' → Polynomial.aeval (x l) (idem S N (w l)) v = v) :
     pr S N x n' w v = pr S N x m w v := by
   induction n', hn using Nat.le_induction with
@@ -282,28 +288,28 @@ theorem pr_trunc {n' : ℕ} (hn : m ≤ n') {w : ℕ → k} {v : M}
     rw [pr, Module.End.mul_apply, hv n' hn n'.lt_succ_self]
     exact ih fun l hl hl' => hv l hl (hl'.trans n'.lt_succ_self)
 
-include H B hG in
-theorem pr_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → k} (hw : ∀ l, m ≤ l → l < n → w l = c) :
+include H B hG hu in
+theorem pr_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → R} (hw : ∀ l, m ≤ l → l < n → w l = c) :
     ∀ v ∈ tow T m m L r, pr S N x n w v = pr S N x m w v := fun v hv =>
   pr_trunc (by omega) fun l hl hl' => by
     rw [hw l hl hl']
-    exact idem_eq_self_of_words hG hl' (fun w hw => words_tow H B hG hr hw l hl hl') hv
+    exact idem_eq_self_of_words hG hl' (fun w hw => words_tow H B hG hu hr hw l hl hl') hv
 
 include H B hG hu in
-theorem le_chS_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → k} (hw : ∀ l, m ≤ l → l < n → w l = c) :
+theorem le_chS_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → R} (hw : ∀ l, m ≤ l → l < n → w l = c) :
     r.factorial * chS S N x n w L ≤ chS S N x n w (tow T m m L r) := by
   induction r with
   | zero => simp [tow]
   | succ r ih =>
     have hnil : ∀ r, m + r + 1 ≤ n → ∃ p, ∀ v ∈ tow T m m L (r + 1),
-        ((x (m + r) - algebraMap k (End k M) c) ^ p) v = 0 := fun r hr =>
-      ⟨N, nil_tow H B hG (r := r + 1) (by omega) (by omega) (by omega)⟩
-    have h1 := (tow_indep_ker H B hu hnil (r := r) (by omega)).1
+        ((x (m + r) - algebraMap R (End R M) c) ^ p) v = 0 := fun r hr =>
+      ⟨N, nil_tow H B hG hu (r := r + 1) (by omega) (by omega) (by omega)⟩
+    have h1 := (tow_indep_ker H B hu.unit hnil (r := r) (by omega)).1
     set P := (tow T m m L r).map (pr S N x n w) with hP
     obtain ⟨p1, p2, -⟩ := tow_props H B (Or.inl rfl) (r := r) (by omega)
     have hPV : P ≤ tow T m m L r := by
       rintro _ ⟨v, hv, rfl⟩; exact pr_mem p2 w hv
-    let Φ : (Fin (r + 1) → P) →ₗ[k] M :=
+    let Φ : (Fin (r + 1) → P) →ₗ[R] M :=
       ∑ d : Fin (r + 1), (mv T (m + r) d ∘ₗ P.subtype) ∘ₗ LinearMap.proj d
     have hΦ : ∀ f, Φ f = ∑ d : Fin (r + 1), mv T (m + r) d (f d) := fun f => by
       simp [Φ, LinearMap.sum_apply]
@@ -328,19 +334,17 @@ theorem le_chS_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → k} (hw : ∀ l, m �
       have hd := d.2
       have h4 : mv T (m + r) d v ∈ tow T m m L (r + 1) := mv_mem_ext (by omega) hv
       refine ⟨_, h4, ?_⟩
-      rw [pr_tow H B hG hr hw _ h4, ← hfv, pr_tow H B hG (by omega) hw v hv]
+      rw [pr_tow H B hG hu hr hw _ h4, ← hfv, pr_tow H B hG hu (by omega) hw v hv]
       exact (map_pr (f := mv T (m + r) d) (fun l hl u =>
         (H.x_mv_out (by omega) (by omega) (by omega) (Or.inr (by omega)) u).symm) w v).symm
-    have h5 := Submodule.finrank_mono hr'
-    rw [LinearMap.finrank_range_of_inj inj, Module.finrank_pi_fintype] at h5
-    simp only [sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h5
+    have h5 := mul_len_le Φ inj hr'
     rw [Nat.factorial_succ, mul_assoc]
     exact (Nat.mul_le_mul_left _ (ih (by omega))).trans h5
 
-variable (hL : ∀ w : ℕ → k, 0 < m → w (m - 1) = c → chS S N x n w L = 0)
+variable (hL : ∀ w : ℕ → R, 0 < m → w (m - 1) = c → chS S N x n w L = 0)
 
 include H B hG hL in
-theorem chS_tow_eq_zero {r : ℕ} (hr : m + r ≤ n) (hm : 0 < m) {w : ℕ → k}
+theorem chS_tow_eq_zero {r : ℕ} (hr : m + r ≤ n) (hm : 0 < m) {w : ℕ → R}
     (hw : ∀ l, m - 1 ≤ l → l < m + r → w l = c) : chS S N x n w (tow T 0 m L r) = 0 := by
   induction r generalizing w with
   | zero => exact hL w hm (hw _ le_rfl (by omega))
@@ -351,7 +355,7 @@ theorem chS_tow_eq_zero {r : ℕ} (hr : m + r ≤ n) (hm : 0 < m) {w : ℕ → k
     exact hw _ (by unfold shi; split_ifs <;> omega) (by unfold shi; split_ifs <;> omega)
 
 include H B hG hL in
-theorem chS_tow_le {r : ℕ} (hr : m + r ≤ n) {w : ℕ → k} (hw : ∀ l, m ≤ l → l < n → w l = c) :
+theorem chS_tow_le {r : ℕ} (hr : m + r ≤ n) {w : ℕ → R} (hw : ∀ l, m ≤ l → l < n → w l = c) :
     chS S N x n w (tow T 0 m L r) ≤ r.factorial * chS S N x n w L := by
   induction r with
   | zero => simp [tow]
@@ -374,8 +378,8 @@ theorem chS_tow_le {r : ℕ} (hr : m + r ≤ n) {w : ℕ → k} (hw : ∀ l, m �
         hw _ (by unfold shi; split_ifs <;> omega) (by unfold shi; split_ifs <;> omega)
 
 include H B hG hu hL in
-/-- A stable subspace between the towers whose words end with `c` is the small tower. -/
-theorem eq_small {r : ℕ} (hr : m + r ≤ n) {V : Submodule k M} (h1 : tow T m m L r ≤ V)
+/-- A stable submodule between the towers whose words end with `c` is the small tower. -/
+theorem eq_small {r : ℕ} (hr : m + r ≤ n) {V : Submodule R M} (h1 : tow T m m L r ≤ V)
     (h2 : V ≤ tow T 0 m L r)
     (hw : ∀ w, chS S N x n w V ≠ 0 → ∀ l, m ≤ l → l < n → w l = c) : V = tow T m m L r := by
   obtain ⟨-, p2, -⟩ := tow_props H B (Or.inl rfl) (r := r) hr
@@ -388,7 +392,7 @@ theorem eq_small {r : ℕ} (hr : m + r ≤ n) {V : Submodule k M} (h1 : tow T m 
 include H B hG hu hL in
 /-- **Multiplicities.** A word that ends with `c` at all places `≥ m` has `r!` times its
 multiplicity in `L`. -/
-theorem chS_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → k} (hw : ∀ l, m ≤ l → l < n → w l = c) :
+theorem chS_tow {r : ℕ} (hr : m + r ≤ n) {w : ℕ → R} (hw : ∀ l, m ≤ l → l < n → w l = c) :
     chS S N x n w (tow T 0 m L r) = r.factorial * chS S N x n w L :=
   le_antisymm (chS_tow_le H B hG hL hr hw)
     ((le_chS_tow H B hG hu hr hw).trans (chS_mono (tow_le_tow T L r)))
@@ -401,9 +405,9 @@ theorem mem_of_scalar {r : ℕ} (hr : m + r ≤ n) {v : M} (hv : v ∈ tow T m m
   | zero => exact hv
   | succ r ih =>
     have hnil : ∀ r, m + r + 1 ≤ n → ∃ p, ∀ v ∈ tow T m m L (r + 1),
-        ((x (m + r) - algebraMap k (End k M) c) ^ p) v = 0 := fun r hr =>
-      ⟨N, nil_tow H B hG (r := r + 1) (by omega) (by omega) (by omega)⟩
-    exact ih (by omega) ((tow_indep_ker H B hu hnil (r := r) (by omega)).2 v hv
+        ((x (m + r) - algebraMap R (End R M) c) ^ p) v = 0 := fun r hr =>
+      ⟨N, nil_tow H B hG hu (r := r + 1) (by omega) (by omega) (by omega)⟩
+    exact ih (by omega) ((tow_indep_ker H B hu.unit hnil (r := r) (by omega)).2 v hv
       (hc _ (by omega) (by omega)))
 
 end mult

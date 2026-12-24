@@ -40,9 +40,8 @@ variable {k : Type u} [Field k] [DecidableEq k] {q : k} [Invertible q] {e B N : 
 
 theorem mult_level_zero (μ : Idx q 0) (w : ℕ → k) :
     Family.mult (Sm q B) N (Xm q) 0 μ w = 1 := by
-  show Module.finrank k ((⊤ : Submodule k k).map (1 : Module.End k k)) = 1
-  rw [show (1 : Module.End k k) = LinearMap.id from rfl, Submodule.map_id, finrank_top,
-    Module.finrank_self]
+  show len ((⊤ : Submodule k k).map (1 : Module.End k k)) = 1
+  rw [show (1 : Module.End k k) = LinearMap.id from rfl, Submodule.map_id, len_field]
 
 /-- `β` is at least the bead diagram of `ν`. -/
 def Le (l : Rows) (β : ℤ → Bool) : Prop := l.maya.bead = β ∨ LowerB l.maya.bead β
@@ -89,7 +88,10 @@ theorem exists_expands_words {n : ℕ} (hn : n ≤ B) (β : ℤ → Bool) :
       obtain ⟨d, h2, h3, h4⟩ := cell_decomposition p hG
       refine ⟨fun ν => d ν.1, fun z => ?_, fun ν hν => ?_, fun ν hν => ?_⟩
       · dsimp only
-        rw [← chS_cellModule_words he p hG (fun x hx => hW x (by omega)) z]
+        have h0 := chS_cellModule_words he p (fun s _ hl => cont_mem hn p s hl) hG
+          (fun x hx => hW x (by omega)) z
+        rw [len_field, Nat.cast_one, mul_one] at h0
+        rw [← h0]
         have h5 := h2 fun l => qInt q (⅟q) (z l)
         rw [show chS (Sm q B) N (LL k q n (cellModule k q p)) (n + 1)
           (fun l => qInt q (⅟q) (z l)) ⊤ = _ from h5, Nat.cast_sum]
@@ -186,7 +188,7 @@ theorem bead_eq_of_card {l : Rows} (hl : l.card ≤ B) {x : ℤ} (hx : B < x.nat
 
 omit hW in
 /-- A word with the letters `c = [z₀]` at the end comes from a word of integers of residue `i`. -/
-theorem expands_apply {n m : ℕ} (hn : n ≤ B) {z₀ : ℤ} (hz₀ : qInt q (⅟q) z₀ ∈ Sm q B)
+theorem expands_apply {n m : ℕ} {z₀ : ℤ} (hz₀ : qInt q (⅟q) z₀ ∈ Sm q B)
     {w : ℕ → k} (hw : ∀ l, m ≤ l → l < n → w l = qInt q (⅟q) z₀) :
     (∃ z : ℕ → ℤ, (∀ l < n, w l = qInt q (⅟q) (z l)) ∧
       ∀ l, m ≤ l → l < n → (z l : ZMod e) = z₀) ∨
@@ -200,9 +202,9 @@ theorem expands_apply {n m : ℕ} (hn : n ≤ B) {z₀ : ℤ} (hz₀ : qInt q (�
   · push_neg at h
     obtain ⟨l, h1, h2⟩ := h
     refine .inr ⟨fun μ => ?_, fun hm ν => ?_⟩
-    · by_contra h3; exact h2 (F.letter_mem hn h3 h1)
+    · by_contra h3; exact h2 (letter_mem h3 l h1)
     · by_contra h3
-      refine h2 (F.letter_mem (hm.trans hn) h3 ?_)
+      refine h2 (letter_mem h3 l ?_)
       by_contra h4
       exact h2 (by rw [hw l (not_lt.1 h4) h1]; exact hz₀)
 
@@ -238,7 +240,7 @@ theorem exists_sig {n : ℕ} (hn : n ≤ B) {z₀ : ℤ} (hz₀ : qInt q (⅟q) 
     fun h0 w hw => ?_⟩
   · dsimp only at hw ⊢
     rw [Nat.add_sub_cancel_left]
-    rcases expands_apply he hN hn hz₀ hw with ⟨z, z1, z2⟩ | ⟨z1, z2⟩
+    rcases expands_apply he hN hz₀ hw with ⟨z, z1, z2⟩ | ⟨z1, z2⟩
     · have h8 := h5 m (fun l => (z l : ZMod e)) z2
       have h9 := a1 z
       have h10 := b1 z
@@ -250,7 +252,7 @@ theorem exists_sig {n : ℕ} (hn : n ≤ B) {z₀ : ℤ} (hz₀ : qInt q (⅟q) 
         rw [Family.mult_congr fun l hl => (z1 l (by omega)).symm]
     · simp only [z1, z2 (Nat.le_add_right _ _), Nat.cast_zero, mul_zero, Finset.sum_const_zero]
   · dsimp only at h0 hw ⊢
-    rcases expands_apply he hN hn hz₀ hw with ⟨z, z1, z2⟩ | ⟨z1, -⟩
+    rcases expands_apply he hN hz₀ hw with ⟨z, z1, z2⟩ | ⟨z1, -⟩
     · have h8 := h6 (m - 1) (fun l => (z l : ZMod e)) fun l h8 h9 => z2 l h8 (by omega)
       rw [show m - 1 + (a + 1) = m + a by omega] at h8
       have h9 := a1 z
@@ -268,7 +270,7 @@ theorem isTopOf {n : ℕ} (hn : n ≤ B) {z₀ : ℤ} (hz₀ : qInt q (⅟q) z�
     Family.IsTopOf (Sm q B) N (Tm q) (Xm q) (qInt q (⅟q) z₀) n μ m κ := by
   have F := isFamily (q := q) hN
   choose σ s1 s2 s3 A A' s4 s5 s6 s7 using fun μ => exists_sig he hN hn hz₀ (n := n) μ
-  have h1 := F.isTopOf_of_leading hn (unit_Sm _ hz₀) σ (fun μ μ' hμ => ?_) s1 A s4 A' s5 s6 s7 μ
+  have h1 := F.isTopOf_of_leading hn (adm_Sm _ hz₀) σ (fun μ μ' hμ => ?_) s1 A s4 A' s5 s6 s7 μ
   · obtain ⟨-, h3⟩ := h.unique_left he.ne_one h0 (s2 μ) (s3 μ)
     have h4 : (⟨m, κ⟩ : Σ m, Idx q m) = σ μ := by
       have h5 : m = (σ μ).1 := by rw [← card_rowsOf κ, h3, card_rowsOf]
@@ -307,7 +309,7 @@ theorem branching {n : ℕ} {z : ℤ} {κ : Idx q n} {μ : Idx q (n + 1)}
   obtain ⟨⟨m, ν⟩, h1, h2, h3, -⟩ := exists_sig he hN (show n ≤ B by omega) hz κ
   have t := isTopOf he hN (show n ≤ B by omega) hz h2 h3
   have t' := isTopOf he hN (show n + 1 ≤ B by omega) hz (h2.succ h) h3
-  obtain ⟨f, f1, f2, f3, f4⟩ := F.socle_label (show n + 1 ≤ B by omega) (unit_Sm _ hz) t' t
+  obtain ⟨f, f1, f2, f3, f4⟩ := F.socle_label (show n + 1 ≤ B by omega) (adm_Sm _ hz) t' t
   have key : ∀ v, v ∈ (Xm q (n + 1) μ n).maxGenEigenspace (qInt q (⅟q) z) ↔
       ((Xm q (n + 1) μ n - algebraMap k (Module.End k (Dm q (n + 1) μ)) (qInt q (⅟q) z)) ^ N) v
         = 0 := fun v => by
@@ -335,7 +337,7 @@ theorem branching_zero {n : ℕ} {z : ℤ} {μ : Idx q (n + 1)}
   refine (Submodule.eq_bot_iff _).2 fun v hv => ?_
   obtain ⟨m, hm⟩ := (Module.End.mem_maxGenEigenspace _ _ _).1 hv
   rw [← Algebra.algebraMap_eq_smul_one] at hm
-  refine eq_zero_of_word (F.good (n + 1) (by omega) μ) (fun w hw => ?_) hm
+  refine eq_zero_of_word (F.good (n + 1) (by omega) μ) (adm_Sm _ hz).sep (fun w hw => ?_) hm
   refine F.mult_isTopOf_zero (by omega) t (Nat.succ_pos n) fun l h1 h2 => ?_
   rw [show l = n by omega, hw]
 

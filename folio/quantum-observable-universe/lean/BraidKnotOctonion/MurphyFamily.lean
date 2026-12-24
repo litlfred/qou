@@ -148,6 +148,9 @@ theorem unit_Sm {B : ℕ} : ∀ c ∈ Sm q B, 1 + (q - 1) * c ≠ 0 := by
   obtain ⟨z, -, rfl⟩ := Finset.mem_image.1 hc
   exact (isUnit_one_add_mul_qInt (invOf_mul_self q) z).ne_zero
 
+theorem adm_Sm {B : ℕ} (c : k) (hc : c ∈ Sm q B) : Adm (Sm q B) q c :=
+  ⟨(unit_Sm c hc).isUnit, Separated.sep c hc⟩
+
 omit [DecidableEq k] in
 /-- A line is the image of the module at level `0`. -/
 theorem exists_line {M : Type*} [AddCommGroup M] [Module k M] {T x : ℕ → Module.End k M}
@@ -197,7 +200,7 @@ theorem isFamily {B N : ℕ} (hN : ∀ n < B, ∀ (p : Nat.Partition (n + 1)) s,
         obtain ⟨ν, h1, h2⟩ := exists_simpleHead_of_simp (M := simpleHead k q μ.1) (by omega) hL
         exact ⟨⟨ν, h1⟩, h2⟩
   zero := inferInstanceAs (Subsingleton Unit)
-  unit := unit_Sm
+  unit := fun c hc => (unit_Sm c hc).isUnit
 
 end Mod
 

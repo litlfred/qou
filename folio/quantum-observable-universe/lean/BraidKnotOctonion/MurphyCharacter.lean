@@ -9,8 +9,10 @@ import MathlibExt.ModularBranching.Words
 Let `q` be a unit of a commutative ring. The additive Jucys–Murphy element of place `l` acts on the
 basis vector `T_{d(s)}^* z_λ` of the cell module `S^λ` by the quantum integer of the content of the
 entry `l` in the standard tableau `s`, up to basis vectors `T_{d(u)}^* z_λ` with `d(u)` shorter than
-`d(s)` (`jm_cellBasis`). Over a field the multiplicity of a word of eigenvalues in `S^λ` is
-therefore the number of the standard tableaux with this content word (`chS_cellModule`).
+`d(s)` (`jm_cellBasis`). Over an Artinian ring in which
+different contents differ by units, a field for example, the multiplicity of a word of eigenvalues
+in `S^λ` is therefore the length of the ring times the number of the standard tableaux with this
+content word (`chS_cellModule`).
 
 -- Ref: [mathas1999] A. Mathas, Iwahori–Hecke algebras and Schur algebras of the symmetric group,
 --   Theorem 3.32
@@ -237,29 +239,32 @@ theorem jm_cellBasis (p : Nat.Partition (n + 1))
     rw [dS, e]; omega
   · rw [cellBasis_eq, dS, e]
 
-/-! ### Multiplicities over a field -/
+/-! ### Multiplicities -/
 
-section Field
+section Mult
 
-variable {k : Type*} [Field k] [DecidableEq k] {q : k} [Invertible q] {S : Finset k} {N : ℕ}
+variable [DecidableEq K] {S : Finset K} {N : ℕ}
 
 /-- The Jucys–Murphy elements act on `S^λ` with eigenvalues the contents of `λ`. -/
-theorem good_cellModule (p : Nat.Partition (n + 1)) (hS : ∀ s, ∀ l < n + 1, cont k q p s l ∈ S)
+theorem good_cellModule (p : Nat.Partition (n + 1)) (hS : ∀ s, ∀ l < n + 1, cont K q p s l ∈ S)
     (hN : ∀ s, (permCoxeterSystem n).length (dS p s) < N) :
-    Good S N (LL k q n (cellModule k q p)) (n + 1) where
-  comm i hi j hj := LinearMap.ext ((isAffine (cellModule k q p)).xx i hi j hj)
-  ann l hl := ann_triangular (cellBasis k q p) (fun s => (permCoxeterSystem n).length (dS p s))
-    (fun s => cont k q p s l) (fun s => jm_cellBasis p s hl) (fun s => hS s l hl) hN
+    Good S N (LL K q n (cellModule K q p)) (n + 1) where
+  comm i hi j hj := LinearMap.ext ((isAffine (cellModule K q p)).xx i hi j hj)
+  ann l hl := ann_triangular (cellBasis K q p) (fun s => (permCoxeterSystem n).length (dS p s))
+    (fun s => cont K q p s l) (fun s => jm_cellBasis p s hl) (fun s => hS s l hl) hN
 
 /-- **The multiplicity of a word in `S^λ` is the number of standard tableaux with this content
-word**, at every unit `q` of a field. -/
-theorem chS_cellModule (p : Nat.Partition (n + 1))
-    (h : Good S N (LL k q n (cellModule k q p)) (n + 1)) (w : ℕ → k) :
-    chS S N (LL k q n (cellModule k q p)) (n + 1) w ⊤
-      = (Finset.univ.filter fun s => ∀ l < n + 1, cont k q p s l = w l).card :=
-  chS_triangular h (cellBasis k q p) (fun s => (permCoxeterSystem n).length (dS p s))
-    (cont k q p) (fun s _ hl => jm_cellBasis p s hl) w
+word**, times the length of the ring, which is `1` over a field. The contents have to lie in a set
+whose elements differ by units. -/
+theorem chS_cellModule [IsNoetherianRing K] [IsArtinianRing K] [Separated S]
+    (p : Nat.Partition (n + 1)) (hS : ∀ s, ∀ l < n + 1, cont K q p s l ∈ S)
+    (h : Good S N (LL K q n (cellModule K q p)) (n + 1)) (w : ℕ → K) :
+    chS S N (LL K q n (cellModule K q p)) (n + 1) w ⊤
+      = (Finset.univ.filter fun s => ∀ l < n + 1, cont K q p s l = w l).card
+        * len (⊤ : Submodule K K) :=
+  chS_triangular h (cellBasis K q p) (fun s => (permCoxeterSystem n).length (dS p s))
+    (cont K q p) hS (fun s _ hl => jm_cellBasis p s hl) w
 
-end Field
+end Mult
 
 end QOU.BraidKnot.MurphyContents
