@@ -10,7 +10,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:40:00Z
-updated_at: 2026-12-24T01:44:14Z
+updated_at: 2026-12-24T02:40:17Z
 parent: qou-pcit
 ---
 
@@ -49,3 +49,5 @@ https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE ; the knot-layer thread,
 2026-12-24: the paper text on exact genera is merged (#18560, 00:54Z). Left: genus exactly 1 for the twist knot 5_2 (the braid surface gives 2). Taken next by "Clear stalled milestone items, part 1", https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-24, plan for the genus of 5_2, not proved yet: surfaces with one disc per strand and one band per band generator (chi = strands - bands), for all braids written in band generators. 5_2 = closure of s1^2 (s1 s2 s1^-1) s2, 3 discs, 4 bands. Plan: /mnt/project-files/seifert-genus/band-surface-plan.md
+
+2026-12-24: PROVED in Lean, PR #18688 (issue #18661, Lean only): every twist knot has genus exactly 1 (twistKnot_genus), 4_1 and 5_2 included, inside two two-parameter families with Conway polynomial, components and genus. The last open item of this bean; complete it when the PR merges. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
