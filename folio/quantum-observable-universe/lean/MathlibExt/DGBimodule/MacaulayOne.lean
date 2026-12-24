@@ -19,12 +19,12 @@ namespace MathlibExt.DGBimodule
 
 universe u v
 
-variable {k S T A B : Type u} [Field k] [Ring S] [Algebra k S] [Ring T] [Algebra k T] [Ring A] [Algebra k A]
-  [Ring B] [Algebra k B] {𝒮 : ℤ → Submodule k S} {𝒯 : ℤ → Submodule k T} {𝒜 : Unit → Submodule k A}
-  {ℬ : Unit → Submodule k B} {s : S} {t : T} {πS : S →ₐ[k] A} {πT : T →ₐ[k] B}
-  {hS : IsPointOne 𝒮 s πS} {hT : IsPointOne 𝒯 t πT} {I : BiCpx 𝒮 𝒯} {Y : BiCpx 𝒜 ℬ} {δ : I.X →ₗ[k] Y.X} {C : GrMod 𝒮}
+variable {R S T A B : Type u} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Algebra R T] [Ring A] [Algebra R A]
+  [Ring B] [Algebra R B] {𝒮 : ℤ → Submodule R S} {𝒯 : ℤ → Submodule R T} {𝒜 : Unit → Submodule R A}
+  {ℬ : Unit → Submodule R B} {s : S} {t : T} {πS : S →ₐ[R] A} {πT : T →ₐ[R] B}
+  {hS : IsPointOne 𝒮 s πS} {hT : IsPointOne 𝒯 t πT} {I : BiCpx 𝒮 𝒯} {Y : BiCpx 𝒜 ℬ} {δ : I.X →ₗ[R] Y.X} {C : GrMod 𝒮}
 
-theorem IsGradedAlg.pow_mem {𝓛 : ℤ → Submodule k S} (h : IsGradedAlg 𝓛) {g : ℤ} {a : S} (ha : a ∈ 𝓛 g) (n : ℕ) :
+theorem IsGradedAlg.pow_mem {𝓛 : ℤ → Submodule R S} (h : IsGradedAlg 𝓛) {g : ℤ} {a : S} (ha : a ∈ 𝓛 g) (n : ℕ) :
     a ^ n ∈ 𝓛 (n * g) := by
   induction n with
   | zero => rw [pow_zero, Nat.cast_zero, zero_mul]; exact h.one_mem
@@ -71,7 +71,7 @@ variable (h : IsDehom hS hT I Y δ) [IsNoetherianRing S] [Module.Finite S C.X] (
 
 section Ext
 
-variable {M : GrMod 𝒜} {π : C.X →ₗ[k] M.X} (hπ : Function.Surjective π) (hl : ∀ (u : S) c, π (u • c) = πS u • π c)
+variable {M : GrMod 𝒜} {π : C.X →ₗ[R] M.X} (hπ : Function.Surjective π) (hl : ∀ (u : S) c, π (u • c) = πS u • π c)
   (hk : ∀ c, π c = 0 → ∃ c', c = s • c' - c')
 include h hI hb hst hd hπ hl hk
 
@@ -134,11 +134,11 @@ section Main
 omit [Module.Finite S C.X] in
 include h hI hb hst hd in
 /-- **The Macaulay condition at `s = 1`, `t = 1`**, with the constant lowered by one. -/
-theorem IsDehom.macaulay (hf : ∀ n, Module.Finite k (𝒮 n)) {c : ℤ}
+theorem IsDehom.macaulay (hf : ∀ n, Module.Finite R (𝒮 n)) {c : ℤ}
     (hMac : ∀ M : GrMod 𝒮, Module.Finite S M.X → Nontrivial M.X →
-      ∃ j : ℤ, IsLeast {q | ¬ ExtZero M I q} j ∧ GKdim k S M.X = (((c - j : ℤ) : ℝ) : EReal))
+      ∃ j : ℤ, IsLeast {q | ¬ ExtZero M I q} j ∧ ∃ d : ℕ, (d : ℤ) = c - j ∧ HasGKdim R S M.X d)
     (M : GrMod 𝒜) (hM : Module.Finite A M.X) (hM' : Nontrivial M.X) :
-    ∃ j : ℤ, IsLeast {q | ¬ ExtZero M Y q} j ∧ GKdim k A M.X = (((c - 1 - j : ℤ) : ℝ) : EReal) := by
+    ∃ j : ℤ, IsLeast {q | ¬ ExtZero M Y q} j ∧ ∃ d : ℕ, (d : ℤ) = c - 1 - j ∧ HasGKdim R A M.X d := by
   obtain ⟨C, hC, π, hπ, hl, hk, h0, hneg⟩ := exists_graded_lift hS M.X
   have hCn : ∀ n < 0, C.gr n = ⊥ := fun n hn => hneg n (hS.nonneg n hn)
   have hs : ∀ c : C.X, s • c = 0 → c = 0 := fun c hc => eq_zero_of_proj C.internal fun g => by
@@ -151,24 +151,10 @@ theorem IsDehom.macaulay (hf : ∀ n, Module.Finite k (𝒮 n)) {c : ℤ}
     by_contra hcon
     rw [not_nontrivial_iff_subsingleton] at hcon
     exact not_subsingleton M.X hπ.subsingleton
-  obtain ⟨j, ⟨hj1, hj2⟩, hj3⟩ := hMac C hC inferInstance
-  have r1 := GKdim_le_add_one hS hf hCn hs
-  have r2 := rate_le_of_GKdim hS hf hCn hs hj3.le
-  have r3 := GKdim_coker_le hS hf hCn hs
-  have r4 := GKdim_pointOne hS hf hCn hπ hl h0
-  have r5 : (rate fun n => Module.finrank k (C.gr n)) = (((c - 1 - j : ℤ) : ℝ) : EReal) := by
-    refine le_antisymm (r2.trans (le_of_eq (by congr 1; push_cast; ring))) ?_
-    rw [hj3] at r1
-    generalize hx : (rate fun n => Module.finrank k (C.gr n)) = x at r1 r2
-    lift x to ℝ using ⟨ne_top_of_le_ne_top (EReal.coe_ne_top _) r2, fun e => by
-      have := rate_nonneg fun n => Module.finrank k (C.gr n)
-      rw [hx, e] at this
-      exact absurd this (not_le.2 EReal.bot_lt_zero)⟩
-    rw [← EReal.coe_one, ← EReal.coe_add, EReal.coe_le_coe_iff] at r1
-    rw [EReal.coe_le_coe_iff]
-    push_cast at r1 ⊢
-    linarith
-  refine ⟨j, ⟨fun hz => hj1 ?_, fun q hq => ?_⟩, r4.trans r5⟩
+  obtain ⟨j, ⟨hj1, hj2⟩, D, hj3, hD⟩ := hMac C hC inferInstance
+  obtain ⟨d, rfl, r1⟩ := rates_of_hasGKdim hS hf hCn hs hD
+  push_cast at hj3
+  refine ⟨j, ⟨fun hz => hj1 ?_, fun q hq => ?_⟩, d, by omega, (hasGKdim_pointOne hS hf hCn hπ hl h0 d).2 r1⟩
   · refine extZero_of_pointOne h hI hb hst hd hπ hl hk hs ?_ hz
     by_contra hcon
     have hn : Nontrivial (C.coker hS).X := by
@@ -176,10 +162,9 @@ theorem IsDehom.macaulay (hf : ∀ n, Module.Finite k (𝒮 n)) {c : ℤ}
       rw [not_nontrivial_iff_subsingleton] at hsub
       exact hcon fun g φ _ _ => ⟨0, fun _ _ _ => zero_mem _, fun m => by
         rw [Subsingleton.elim m 0, map_zero, map_zero, map_zero]⟩
-    obtain ⟨j', ⟨-, hj2'⟩, hj3'⟩ := hMac (C.coker hS) inferInstance hn
+    obtain ⟨j', ⟨-, hj2'⟩, d', hj3', hD'⟩ := hMac (C.coker hS) inferInstance hn
     have h1 : j' ≤ j := hj2' hcon
-    rw [hj3', r5] at r3
-    have h2 : c - j' ≤ c - 1 - j := by exact_mod_cast EReal.coe_le_coe_iff.1 r3
+    have h2 := le_of_hasGKdim_coker hS hf hCn hs r1.1 hD'
     omega
   · exact hj2 fun hz => hq (extZero_pointOne h hI hb hst hd hπ hl hk hz)
 
@@ -208,19 +193,19 @@ theorem ExtZero.shift_iff {R S T : Type u} {G : Type v} [CommRing R] [Ring S] [A
       rw [map_smul, smul_smul, eps_mul_self, one_smul]; exact h4 m
 
 omit [IsNoetherianRing S] in
-theorem BiCpx.IsMacaulayLeft.shift {G : Type v} [AddCommGroup G] [DecidableEq G] {𝒮 : G → Submodule k S}
-    {𝒯 : G → Submodule k T} {X : BiCpx 𝒮 𝒯} (h : X.IsMacaulayLeft) (n : ℤ) : (X.shift n).IsMacaulayLeft := by
+theorem BiCpx.IsMacaulayLeft.shift {G : Type v} [AddCommGroup G] [DecidableEq G] {𝒮 : G → Submodule R S}
+    {𝒯 : G → Submodule R T} {X : BiCpx 𝒮 𝒯} (h : X.IsMacaulayLeft) (n : ℤ) : (X.shift n).IsMacaulayLeft := by
   obtain ⟨I, hI, c, hc⟩ := h
   refine ⟨I.shift n, hI.shift n, c - n, fun M hM hM' => ?_⟩
-  obtain ⟨j, ⟨h1, h2⟩, h3⟩ := hc M hM hM'
-  refine ⟨j - n, ⟨fun hz => h1 ?_, fun q hq => ?_⟩, by rw [h3]; congr 2; ring⟩
+  obtain ⟨j, ⟨h1, h2⟩, d, h3, h4⟩ := hc M hM hM'
+  refine ⟨j - n, ⟨fun hz => h1 ?_, fun q hq => ?_⟩, d, by omega, h4⟩
   · have := (ExtZero.shift_iff M I n (j - n)).1 hz
     rwa [sub_add_cancel] at this
   · have := h2 fun hz => hq ((ExtZero.shift_iff M I n q).2 hz)
     omega
 
 /-- **A Macaulay dualizing complex on whose cohomology `s` and `t` act in the same way is Macaulay at `s = 1`, `t = 1`.** -/
-theorem BiCpx.IsMacaulayLeft.dehom [IsNoetherianRing T] {X : BiCpx 𝒮 𝒯} (hf : ∀ n, Module.Finite k (𝒮 n))
+theorem BiCpx.IsMacaulayLeft.dehom [IsNoetherianRing T] {X : BiCpx 𝒮 𝒯} (hf : ∀ n, Module.Finite R (𝒮 n))
     (hA : ∀ a, a ∈ 𝒜 ()) (hB : ∀ b, b ∈ ℬ ()) (hM : X.IsMacaulayLeft) (hX : X.IsDualizing) (hst : Same X s t) :
     (DGBimodule.dehom (𝒜 := 𝒜) (ℬ := ℬ) X hS hT).IsMacaulayLeft := by
   obtain ⟨-, -, J, hJ, hl, -⟩ := hX
@@ -232,7 +217,7 @@ theorem BiCpx.IsMacaulayLeft.dehom [IsNoetherianRing T] {X : BiCpx 𝒮 𝒯} (h
     hI'.swap.injectiveLeft hB hI.right⟩, c - 1, hI'.macaulay hI.left hI.bounded hsI dl hf hc⟩
 
 /-- The same for the other action. -/
-theorem BiCpx.IsMacaulayLeft.dehom_swap [IsNoetherianRing T] {X : BiCpx 𝒮 𝒯} (hf : ∀ n, Module.Finite k (𝒯 n))
+theorem BiCpx.IsMacaulayLeft.dehom_swap [IsNoetherianRing T] {X : BiCpx 𝒮 𝒯} (hf : ∀ n, Module.Finite R (𝒯 n))
     (hA : ∀ a, a ∈ 𝒜 ()) (hB : ∀ b, b ∈ ℬ ()) (hM : X.swap.IsMacaulayLeft) (hX : X.IsDualizing) (hst : Same X s t) :
     (DGBimodule.dehom (𝒜 := 𝒜) (ℬ := ℬ) X hS hT).swap.IsMacaulayLeft := by
   obtain ⟨-, -, J, hJ, -, hr⟩ := hX
@@ -256,32 +241,26 @@ open DGBimodule
 
 universe u
 
-variable {k A : Type u} [Field k] [Ring A] [Algebra k A] {Φ : RingFiltration k A}
+variable {R A : Type u} [CommRing R] [Ring A] [Algebra R A] {Φ : RingFiltration R A}
 
-theorem reesGr_finite (hf : ∀ n, Module.Finite k (Φ.F n)) (n : ℤ) : Module.Finite k (Φ.reesGr n) := by
+theorem reesGr_finite (hf : ∀ n, Module.Finite R (Φ.F n)) (n : ℤ) : Module.Finite R (Φ.reesGr n) := by
   obtain hn | hn := lt_or_ge n 0
   · rw [reesGr_neg hn]; infer_instance
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     haveI := hf n
-    let f : Φ.reesGr n →ₗ[k] Φ.F n :=
-      { toFun := fun x => ⟨Φ.cf x.1 n, Φ.cf_mem x.1 n⟩
-        map_add' := fun x y => Subtype.ext (Φ.cf_add _ _ n), map_smul' := fun r x => Subtype.ext (Φ.cf_smul r _ n) }
-    refine Module.Finite.of_injective f ((injective_iff_map_eq_zero f).2 fun x hx => Subtype.ext (ext_cf fun m => ?_))
-    rw [ZeroMemClass.coe_zero, cf_zero]
-    by_cases hm : (m : ℤ) = n
-    · obtain rfl : m = n := by exact_mod_cast hm
-      exact congrArg Subtype.val hx
-    · exact x.2 m hm
+    refine Module.Finite.of_surjective ((Φ.monₗ n).codRestrict (Φ.reesGr n) fun a => mem_reesGr_iff.2 ⟨a, rfl⟩) fun x => ?_
+    obtain ⟨a, ha⟩ := mem_reesGr_iff.1 x.2
+    exact ⟨a, Subtype.ext ha.symm⟩
 
 /-- **The Macaulay condition for `(X at t = 1)[-1]`**, on each side. -/
 theorem specialize_isMacaulay [IsNoetherianRing Φ.Rees] [IsNoetherianRing Φ.Reesᵐᵒᵖ] (hΦ : ∀ a : A, ∃ n, a ∈ Φ.F n)
-    (hf : ∀ n, Module.Finite k (Φ.F n)) {X : Bi Φ.reesGr} (hX : IsRigidDualizing rees_graded X) :
+    (hf : ∀ n, Module.Finite R (Φ.F n)) {X : Bi Φ.reesGr} (hX : IsRigidDualizing rees_graded X) :
     (X.IsMacaulayLeft → (specialize hΦ X).IsMacaulayLeft) ∧
       (X.swap.IsMacaulayLeft → (specialize hΦ X).swap.IsMacaulayLeft) := by
   have hf' := reesGr_finite hf
-  have hfo : ∀ n, Module.Finite k (opGr Φ.reesGr n) := fun n => by
+  have hfo : ∀ n, Module.Finite R (opGr Φ.reesGr n) := fun n => by
     haveI := hf' n
-    have : opGr Φ.reesGr n = (Φ.reesGr n).map (opLinearEquiv k (M := Φ.Rees)).toLinearMap := by
+    have : opGr Φ.reesGr n = (Φ.reesGr n).map (opLinearEquiv R (M := Φ.Rees)).toLinearMap := by
       ext x; exact ⟨fun hx => ⟨unop x, hx, rfl⟩, by rintro ⟨y, hy, rfl⟩; exact hy⟩
     rw [this]; infer_instance
   exact ⟨fun h => (h.dehom hf' (fun _ => Submodule.mem_top) (fun _ => Submodule.mem_top) hX.1 (same_T hX)).shift (-1),

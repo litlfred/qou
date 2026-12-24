@@ -1,11 +1,12 @@
 import MathlibExt.DGBimodule.Balanced
+import MathlibExt.DGBimodule.EvQuasiIso
 import MathlibExt.DGBimodule.Macaulay
 
 /-!
 # Dualizing complexes of graded bimodules
 
 Content block `def:graded-dualizing-complexes`. The other notions of the block are `BiCpx.IsDualizing`, `IsRigid`,
-`IsRigidDualizing`, `BiCpx.IsAuslander` and `BiCpx.IsMacaulayLeft` in `MathlibExt/DGBimodule/`.
+`IsRigidDualizing`, `BiCpx.IsAuslander`, `BiCpx.IsMacaulayLeft` and `IsPerfect` in `MathlibExt/DGBimodule/`.
 -/
 
 set_option autoImplicit false

@@ -1,4 +1,4 @@
-import Mathlib.Order.Filter.AtTopBot.Finite
+import MathlibExt.DGBimodule.Large
 import MathlibExt.DGBimodule.TensorFamily
 
 /-!
@@ -49,7 +49,6 @@ theorem wt_dlt_int {Y : BiCpx 𝒮 𝒯} {g b : ℤ} {y : Y.X} (hy : y ∈ Y.int
 /-- An element is the sum of its components. -/
 theorem exists_sum_wt {Y : BiCpx 𝒮 𝒯} (y : Y.X) :
     ∃ F : Finset ℤ, ∀ F' : Finset ℤ, F ⊆ F' → ∑ b ∈ F', wt Y (dlt R) b y = y := by
-  classical
   refine induction Y.internal (p := fun y => ∃ F : Finset ℤ, ∀ F' : Finset ℤ, F ⊆ F' → ∑ b ∈ F', wt Y (dlt R) b y = y)
     ⟨∅, fun F' _ => by simp⟩ ?_ (fun i y hy => ⟨{i.2}, fun F' hF => ?_⟩) y
   · rintro x y ⟨F, hF⟩ ⟨F', hF'⟩
@@ -75,7 +74,6 @@ def comp2 (X : BiCpx 𝒮 𝒯') (Y : BiCpx 𝒮' 𝒯) (b : ℤ) : TenX X Y →
 
 theorem exists_sum_comp2 (z : TenX X Y) :
     ∃ F : Finset ℤ, ∀ F' : Finset ℤ, F ⊆ F' → ∑ b ∈ F', comp2 X Y b z = z := by
-  classical
   refine ten_induction (p := fun z => ∃ F : Finset ℤ, ∀ F' : Finset ℤ, F ⊆ F' → ∑ b ∈ F', comp2 X Y b z = z)
     ⟨∅, fun F' _ => by simp⟩ (fun x y => ?_) ?_ z
   · obtain ⟨F, hF⟩ := exists_sum_wt y
@@ -131,11 +129,10 @@ theorem exists_pow_of_normT [Module.Flat R X₁.X] [Module.Flat R Y.X] (n : ℤ)
   rw [← hF F subset_rfl, map_sum]
   exact Finset.sum_eq_zero fun b hb => hl b l (le_trans (Finset.le_sup hb) hl')
 
-open Filter in
 /-- **Every element lifts, after a twist.** The maps `ρ` and `ρ'` compare `κ n` with `κ (n + 1)`. -/
 theorem exists_normT {ρ : X₁.X →ₗ[R] X₁.X} {ρ' : Y₁.X →ₗ[R] Y₁.X} (hρ : ∀ n x, ρ (κ n x) = κ (n + 1) x)
     (hρ' : ∀ n y, ρ' (κ' n y) = κ' (n + 1) y) (g k p : ℤ) {u : TenX X₁ Y₁} (hu : u ∈ tenGr X₁ Y₁ (p, ())) :
-    ∀ᶠ j : ℕ in atTop, ∀ᶠ n : ℤ in atTop, ∃ z ∈ tenGr X Y (p, g + 2 * n), ∀ k', normT κ κ' (dlt R) n (k' + n) z =
+    Large fun j n => ∃ z ∈ tenGr X Y (p, g + 2 * n), ∀ k', normT κ κ' (dlt R) n (k' + n) z =
       if k' = k then tmap (ρ ^ j) (ρ' ^ j) u else 0 := by
   have hpow : ∀ (j : ℕ) n x, (ρ ^ j) (κ (n - j) x) = κ n x := fun j => by
     induction j with
@@ -149,13 +146,12 @@ theorem exists_normT {ρ : X₁.X →ₗ[R] X₁.X} {ρ' : Y₁.X →ₗ[R] Y₁
     | succ j ih =>
       intro n x
       rw [pow_succ, Module.End.mul_apply, hρ', Nat.cast_succ, show n - (j + 1 : ℤ) + 1 = n - j by ring, ih]
-  refine Submodule.span_induction (p := fun u _ => ∀ᶠ j : ℕ in atTop, ∀ᶠ n : ℤ in atTop, ∃ z ∈ tenGr X Y (p, g + 2 * n),
+  refine Submodule.span_induction (p := fun u _ => Large fun j n => ∃ z ∈ tenGr X Y (p, g + 2 * n),
     ∀ k', normT κ κ' (dlt R) n (k' + n) z = if k' = k then tmap (ρ ^ j) (ρ' ^ j) u else 0) ?_ ?_ ?_ ?_ hu
   · rintro _ ⟨a, c, hac, x₁, hx₁, y₁, hy₁, rfl⟩
     obtain ⟨N₁, h1⟩ := hκ.surj a.1 x₁ hx₁
     obtain ⟨N₂, h2⟩ := hκ'.surj c.1 y₁ hy₁
-    filter_upwards [eventually_ge_atTop (|N₁ - (g - k)| + |N₂ - k|).toNat] with j hj
-    filter_upwards [eventually_ge_atTop (|N₁| + |N₂| + j)] with n hn
+    refine ⟨(|N₁ - (g - k)| + |N₂ - k|).toNat, fun j hj => ⟨|N₁| + |N₂| + j, fun n hn => ?_⟩⟩
     have b1 := le_abs_self (N₁ - (g - k)); have b2 := le_abs_self (N₂ - k)
     have b3 := abs_nonneg (N₁ - (g - k)); have b4 := abs_nonneg (N₂ - k)
     have b5 := le_abs_self N₁; have b6 := le_abs_self N₂; have b7 := abs_nonneg N₁; have b8 := abs_nonneg N₂
@@ -171,19 +167,15 @@ theorem exists_normT {ρ : X₁.X →ₗ[R] X₁.X} {ρ' : Y₁.X →ₗ[R] Y₁
       have hy'' : κ' (n - j) y = y₁ := hy'
       rw [← hpow j n x, hx', ← hpow' j n y, hy'']
     · rw [if_neg (by change ¬ k + n = k' + n; omega), if_neg h, map_zero, tn_zero]
-  · filter_upwards with j
-    filter_upwards with n
-    exact ⟨0, zero_mem _, fun k' => by rw [map_zero, map_zero, ite_self]⟩
+  · exact Large.of_forall fun j n => ⟨0, zero_mem _, fun k' => by rw [map_zero, map_zero, ite_self]⟩
   · intro u v _ _ hu hv
-    filter_upwards [hu, hv] with j hu hv
-    filter_upwards [hu, hv] with n ⟨z, hz, h⟩ ⟨z', hz', h'⟩
+    refine (hu.and hv).mono fun j n ⟨⟨z, hz, h⟩, ⟨z', hz', h'⟩⟩ => ?_
     refine ⟨z + z', add_mem hz hz', fun k' => ?_⟩
     rw [map_add, h, h', map_add]; split_ifs
     · rfl
     · exact add_zero 0
   · intro r u _ hu
-    filter_upwards [hu] with j hu
-    filter_upwards [hu] with n ⟨z, hz, h⟩
+    refine hu.mono fun j n ⟨z, hz, h⟩ => ?_
     refine ⟨r • z, Submodule.smul_mem _ r hz, fun k' => ?_⟩
     rw [map_smul, h, map_smul]; split_ifs
     · rfl

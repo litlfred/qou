@@ -145,7 +145,6 @@ theorem exists_pow_of_famT [Module.Flat R X₁.X] [Module.Flat R Y.X] (h𝒮 : I
   refine (congrArg (fun z : TenX X Y => a • b • z) h4).trans ?_
   rw [smul_zero, smul_zero]
 
-open Filter in
 include hκ hκ' in
 /-- **A family of finite support comes from a map**, after a twist. -/
 theorem exists_lift_fam (h𝒮 : IsInternal 𝒮) (h𝒜 : IsInternal 𝒜) (he : IsBasis P e c γ) (h𝒯 : IsInternal 𝒯)
@@ -153,24 +152,18 @@ theorem exists_lift_fam (h𝒮 : IsInternal 𝒮) (h𝒜 : IsInternal 𝒜) (he 
     {ρ' σ' : Y₁.X →ₗ[R] Y₁.X} (hρ : IsTwist κ ρ σ) (hρ' : IsTwist κ' ρ' σ') {m : ℤ} {Ψ : ℤ → P.X →ₗ[R] TenX X₁ Y₁}
     (h1 : IsFam (M := ten X₁ Y₁ h𝒜) πS πT Ψ) (h2 : FamDeg (M := ten X₁ Y₁ h𝒜) Ψ m) (h3 : FamLow (M := ten X₁ Y₁ h𝒜) Ψ)
     (h4 : FamHigh (M := ten X₁ Y₁ h𝒜) Ψ) :
-    ∀ᶠ j : ℕ in atTop, ∀ᶠ n : ℤ in atTop, ∃ ψ : P.X →ₗ[R] TenX X Y, Bilin (X := P) (Y := ten X Y h𝒮) ψ ∧
+    Large fun j n => ∃ ψ : P.X →ₗ[R] TenX X Y, Bilin (X := P) (Y := ten X Y h𝒮) ψ ∧
       Bideg (X := P) (Y := ten X Y h𝒮) ψ m (2 * n) ∧
       famT κ κ' (dlt R) n ψ = fun k => tmap (ρ ^ j) (ρ' ^ j) ∘ₗ Ψ k := by
-  classical
   obtain ⟨F, hF⟩ := exists_finset_basis (gr := (ten X₁ Y₁ h𝒜).gr) hfin (ten_bounded hX hY h𝒜) m
   choose K hK using fun i => h3 (e i)
   choose K' hK' using fun i => h4 (e i)
-  have key : ∀ᶠ j : ℕ in atTop, ∀ i ∈ F, ∀ k ∈ Finset.Icc (K i) (K' i), ∀ᶠ n : ℤ in atTop,
+  have key : Large fun j n => ∀ i ∈ F, ∀ k ∈ Finset.Icc (K i) (K' i),
       ∃ z ∈ tenGr X Y (c i + m, γ i + 2 * n), ∀ k', normT κ κ' (dlt R) n (k' + n) z =
         if k' = k then tmap (ρ ^ j) (ρ' ^ j) (Ψ k (e i)) else 0 :=
-    (Filter.eventually_all_finset F).2 fun i _ => (Filter.eventually_all_finset _).2 fun k _ =>
+    Large.all_finset F fun i _ => Large.all_finset _ fun k _ =>
       exists_normT hκ hκ' hρ.kap hρ'.kap (γ i) k (c i + m) (h2 k _ _ _ (he.mem i))
-  filter_upwards [key] with j hj
-  have key2 : ∀ᶠ n : ℤ in atTop, ∀ i ∈ F, ∀ k ∈ Finset.Icc (K i) (K' i),
-      ∃ z ∈ tenGr X Y (c i + m, γ i + 2 * n), ∀ k', normT κ κ' (dlt R) n (k' + n) z =
-        if k' = k then tmap (ρ ^ j) (ρ' ^ j) (Ψ k (e i)) else 0 :=
-    (Filter.eventually_all_finset F).2 fun i hi => (Filter.eventually_all_finset _).2 fun k hk => hj i hi k hk
-  filter_upwards [key2] with n hn
+  refine key.mono fun j n hn => ?_
   have h5 : ∀ i, ∃ z ∈ tenGr X Y (c i + m, γ i + 2 * n), ∀ k', normT κ κ' (dlt R) n (k' + n) z =
       tmap (ρ ^ j) (ρ' ^ j) (Ψ k' (e i)) := fun i => by
     by_cases hi : i ∈ F

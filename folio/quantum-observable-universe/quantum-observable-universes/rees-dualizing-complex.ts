@@ -6,8 +6,8 @@ export default theorem({
       kind: "note",
       date: "2026-12-24",
       body:
-        "Item 4 is Yekutieli and Zhang 1999, Theorem 6.2; its first part corrects Van den Bergh's Theorem 8.6, which leaves out " +
-        "the shift. Items 1 and 2 are over a commutative ring, and item 3 does not assume the Auslander condition; the source " +
+        "Item 4 over a field is Yekutieli and Zhang 1999, Theorem 6.2; its first part corrects Van den Bergh's Theorem 8.6, which leaves out " +
+        "the shift. Here $R$ is any commutative ring, with length in place of dimension, and item 3 does not assume the Auslander condition; the source " +
         "assumes it. For $R \\to A$ finite the rigid complex $\\tilde\\omega[1]$ of `thm:rees-rigid-dual` is an example. Over a ring " +
         "that is not a field, the existence of $X$ restricts $R$: for $A = R$ it forces $R$ to have finite injective dimension over " +
         "itself.",
@@ -25,7 +25,8 @@ export default theorem({
       date: "2026-12-24",
       body:
         "In Lean: the complex $X'$ is `RingFiltration.specialize`; items 1 and 2 are `specialize_isRigidDualizing` and " +
-        "`specialize_isAuslander`, item 3 is `specialize_isMacaulay`, item 4 is `specialize_of_balanced`. The files are in " +
+        "`specialize_isAuslander`, item 3 is `specialize_isMacaulay`, item 4 is `specialize_of_balanced_perfect` and " +
+        "`specialize_of_balanced`. The files are in " +
         "`MathlibExt/DGBimodule/`.",
     },
   ],
@@ -35,7 +36,7 @@ export default theorem({
   lean: { ref: "qou:QOU.QuantumObservableUniverses.rees_dualizing_complex",
     validation: "not_checked",
   },
-  uses: ["def:graded-dualizing-complexes", "thm:balanced-dualizing-rigid", "thm:rees-rigid-dual"],
+  uses: ["def:graded-dualizing-complexes", "thm:balanced-dualizing-rigid"],
   cites: ["yekutieli-zhang1999-auslander-dualizing"],
   tags: ["dualizing-complex", "rees-algebra", "filtration"],
 });

@@ -23,16 +23,13 @@ variable {R S T : Type u} {G : Type v} [CommRing R] [Ring S] [Algebra R S] [Ring
 /-- The homogeneous parts of finitely many elements: finitely many elements that span the given ones. -/
 theorem exists_parts (X : BiCpx 𝒮 𝒯) (E : Finset X.X) : ∃ E' : Finset X.X,
     (∀ c ∈ E', ∃ x ∈ E, ∃ i, c = proj X.internal i x) ∧ ∀ x ∈ E, x ∈ Submodule.span S (E' : Set X.X) := by
-  classical
   choose s hs using exists_sum X.internal
-  refine ⟨E.biUnion fun x => (s x).image fun i => proj X.internal i x, fun c hc => ?_, fun x hx => ?_⟩
-  · simp only [Finset.mem_biUnion, Finset.mem_image] at hc
-    obtain ⟨x, hx, i, -, rfl⟩ := hc
+  obtain ⟨E', hE'⟩ := exists_finset_image₂ E s fun x i => proj X.internal i x
+  refine ⟨E', fun c hc => ?_, fun x hx => ?_⟩
+  · obtain ⟨x, hx, i, -, rfl⟩ := (hE' c).1 hc
     exact ⟨x, hx, i, rfl⟩
   · rw [hs x]
-    refine Submodule.sum_mem _ fun i hi => Submodule.subset_span ?_
-    simp only [Finset.coe_biUnion, Set.mem_iUnion, Finset.coe_image, Set.mem_image]
-    exact ⟨x, hx, i, hi, rfl⟩
+    exact Submodule.sum_mem _ fun i hi => Submodule.subset_span ((hE' _).2 ⟨x, hx, i, hi, rfl⟩)
 
 /-- The span of homogeneous elements contains the homogeneous parts of its elements. -/
 theorem span_proj (hS : IsInternal 𝒮) {E : Set X.X} (hE : ∀ c ∈ E, ∃ i, c ∈ X.gr i) {x : X.X}
@@ -100,8 +97,8 @@ theorem exists_subOK (hS : IsInternal 𝒮) [IsNoetherianRing S] {n : ℤ} (hn :
       have h1 : X.d (w x) = x := hw x hx
       have h2 : cohProj X q x - x = 0 := (hEU x hx).2
       rw [h1]; exact sub_eq_zero.1 h2
-    classical
-    obtain ⟨W, a1, a2⟩ := exists_parts X (E.image fun x => cohProj X (q - 1) (w x))
+    obtain ⟨E₁, hE₁⟩ := exists_finset_image (fun x => cohProj X (q - 1) (w x)) E
+    obtain ⟨W, a1, a2⟩ := exists_parts X E₁
     have hpc : ∀ (i : ℤ × G) (x : X.X), i.1 ≠ q - 1 → proj X.internal i (cohProj X (q - 1) x) = 0 := fun i x hi => by
       refine LinearMap.congr_fun (hom_ext X.internal (f := proj X.internal i ∘ₗ cohProj X (q - 1)) (g := 0) fun j y hy => ?_) x
       rw [LinearMap.comp_apply, LinearMap.zero_apply]
@@ -113,7 +110,7 @@ theorem exists_subOK (hS : IsInternal 𝒮) [IsNoetherianRing S] {n : ℤ} (hn :
       obtain ⟨x, -, i, rfl⟩ := a1 c hc; exact ⟨i, proj_mem _ _ _⟩
     have hWd : ∀ c ∈ W, X.d c ∈ K := fun c hc => by
       obtain ⟨x, hx, i, rfl⟩ := a1 c hc
-      obtain ⟨x, hxE, rfl⟩ := Finset.mem_image.1 hx
+      obtain ⟨x, hxE, rfl⟩ := hE₁.subset (Finset.mem_coe.2 hx)
       have := X.proj_d (i.1 + 1) i.2 (cohProj X (q - 1) (w x))
       rw [add_sub_cancel_right, hw x hxE] at this
       rw [show i = (i.1, i.2) from rfl, ← this]
@@ -123,7 +120,7 @@ theorem exists_subOK (hS : IsInternal 𝒮) [IsNoetherianRing S] {n : ℤ} (hn :
       suffices H : Submodule.span S _ ≤ LinearMap.ker cp from H hv
       refine Submodule.span_le.2 fun c hc => LinearMap.mem_ker.2 ?_
       obtain ⟨x, hx, i, rfl⟩ := a1 c hc
-      obtain ⟨x, hxE, rfl⟩ := Finset.mem_image.1 hx
+      obtain ⟨x, hxE, rfl⟩ := hE₁.subset (Finset.mem_coe.2 hx)
       by_cases hi : i.1 = q - 1
       · exact cohProj_ne (g := i.2) (by rw [hi]; exact Ne.symm hp) (proj_mem X.internal i _)
       · rw [hpc i _ hi, map_zero]
@@ -157,7 +154,7 @@ theorem exists_subOK (hS : IsInternal 𝒮) [IsNoetherianRing S] {n : ℤ} (hn :
           exact LinearMap.mem_ker.2 (sub_eq_zero.2 (cohProj_same hxg))⟩
         rw [← hE] at hU
         have : Submodule.span S (E : Set X.X) ≤ (K ⊔ Submodule.span S (W : Set X.X)).map dS :=
-          Submodule.span_le.2 fun x hx => ⟨_, Submodule.mem_sup_right (a2 _ (Finset.mem_image_of_mem _ hx)), hw x hx⟩
+          Submodule.span_le.2 fun x hx => ⟨_, Submodule.mem_sup_right (a2 _ (Finset.mem_coe.1 (hE₁.superset (Set.mem_image_of_mem _ hx)))), hw x hx⟩
         obtain ⟨v, hv, e⟩ := this hU
         exact ⟨v, hv, e.symm⟩
       · obtain ⟨w, hw, e⟩ := hK.bound p g (by push_cast at hq; omega) _ hxK hxg hxd

@@ -1,4 +1,4 @@
-import MathlibExt.DGBimodule.HomAllField
+import MathlibExt.DGBimodule.HomAllPost
 import MathlibExt.DGBimodule.DualCpx
 import MathlibExt.DGBimodule.RigidSame
 
@@ -7,8 +7,7 @@ import MathlibExt.DGBimodule.RigidSame
 
 `P` is a bounded above complex of bimodules with projective terms. The tensor products `P ⊗ N` are over `L`.
 
-* `homLeftBal_isQuasiIso`: over a field, a quasi-isomorphism `Y → Y'` induces a quasi-isomorphism
-  `Hom_L (P ⊗ N, Y) → Hom_L (P ⊗ N, Y')`.
+* `homLeftBal_isQuasiIso`: if `Hom (N, Y) → Hom (N, Y')` is a quasi-isomorphism, so is `Hom_L (P ⊗ N, Y) → Hom_L (P ⊗ N, Y')`.
 * `outerBal`: the map from the complex of bimodule maps `P → F ⊗ F` to `Hom_L (P ⊗ F^*, F)`.
 * `outerBal_isQuasiIso`: it is a quasi-isomorphism if `F ⊗ F → Hom (F^*, F)` is one.
 -/
@@ -23,15 +22,13 @@ namespace MathlibExt.DGBimodule
 
 universe u v
 
-section Field
+variable {R L : Type u} {G : Type v} [CommRing R] [Ring L] [Algebra R L] [AddCommGroup G] [DecidableEq G]
+  {𝓛 : G → Submodule R L} {P N Y Y' : Bi 𝓛} (hL : IsInternal 𝓛)
 
-variable {k L : Type u} {G : Type v} [Field k] [Ring L] [Algebra k L] [AddCommGroup G] [DecidableEq G]
-  {𝓛 : G → Submodule k L} {P N Y Y' : Bi 𝓛} (hL : IsInternal 𝓛)
-
-/-- **`Hom_L (P ⊗ N, -)` preserves quasi-isomorphisms** over a field. -/
-theorem homLeftBal_isQuasiIso (hP : Projective P) (hb : P.BoundedAbove) {f : BiCpx.Hom Y Y'} (hf : f.IsQuasiIso) :
+/-- **`Hom_L (P ⊗ N, Y) → Hom_L (P ⊗ N, Y')` is a quasi-isomorphism** if `Hom (N, Y) → Hom (N, Y')` is one. -/
+theorem homLeftBal_isQuasiIso (hP : Projective P) (hb : P.BoundedAbove) {f : BiCpx.Hom Y Y'}
+    (hθ : (homAllPost hL N f).IsQuasiIso) :
     (homLeftPost hL (balTen P N hL) f).IsQuasiIso := by
-  have hθ := homAllPost_isQuasiIso hL N hf
   refine BiCpx.Hom.isQuasiIso_of_homogeneous _ (fun i ψ hψ hd => ?_) fun i ψ hψ hd hz => ?_
   · obtain ⟨φ, a1, a2, a3, χ, b1, b2⟩ := bal_surj hL hP hb hθ (hl_isMap (m := i.1) (k := i.2) hL hψ)
       ((hl_cocycle (m := i.1) (k := i.2) hL hψ).1 hd)
@@ -39,7 +36,7 @@ theorem homLeftBal_isQuasiIso (hP : Projective P) (hb : P.BoundedAbove) {f : BiC
     have h1 := hlMk_mem hL (mem_hlGr c1)
     refine ⟨hlMk hL ψ₀ (mem_hlGr c1), (hl_cocycle hL h1).2 ((cur_cocycle hL a2 fun p n => (c2 p n).symm).1 a3), ?_⟩
     obtain ⟨w, hw⟩ := (hl_coboundary (m := i.1) (k := i.2) hL (sub_mem hψ ((homLeftPost hL _ f).mem h1))).2 ⟨χ, b1, fun x =>
-      LinearMap.congr_fun (bt_ext (f := hlVal ψ - f.f ∘ₗ ψ₀) (g := Y'.d ∘ₗ χ + (eps i.1 : k) • χ ∘ₗ (balTen P N hL).d)
+      LinearMap.congr_fun (bt_ext (f := hlVal ψ - f.f ∘ₗ ψ₀) (g := Y'.d ∘ₗ χ + (eps i.1 : R) • χ ∘ₗ (balTen P N hL).d)
         fun p n => sub_eq_of_eq_add' ((b2 p n).trans (congrArg (· + _) (congrArg f.f (c2 p n).symm)))) x⟩
     exact ⟨w, sub_eq_iff_eq_add'.1 hw⟩
   · obtain ⟨χ, a1, a2⟩ := (hl_coboundary (m := i.1) (k := i.2) hL ((homLeftPost hL _ f).mem hψ)).1 hz
@@ -48,14 +45,11 @@ theorem homLeftBal_isQuasiIso (hP : Projective P) (hb : P.BoundedAbove) {f : BiC
       ((hl_cocycle (m := i.1) (k := i.2) hL hψ).1 hd)) a1 fun p n => (congrArg f.f (b3 p n)).trans (a2 _)
     obtain ⟨ω, d1, d2⟩ := exists_unc hL c1 c2
     refine (hl_coboundary (m := i.1) (k := i.2) hL hψ).2 ⟨ω, d1, fun x =>
-      LinearMap.congr_fun (bt_ext (f := hlVal ψ) (g := Y.d ∘ₗ ω + (eps i.1 : k) • ω ∘ₗ (balTen P N hL).d) fun p n => ?_) x⟩
+      LinearMap.congr_fun (bt_ext (f := hlVal ψ) (g := Y.d ∘ₗ ω + (eps i.1 : R) • ω ∘ₗ (balTen P N hL).d) fun p n => ?_) x⟩
     refine (b3 p n).symm.trans ((congrArg (fun z => haVal z n) (c3 p)).trans ?_)
     exact cur_coboundary hL c2 (fun p n => (d2 p n).symm) p n
 
-end Field
-
-variable {R L : Type u} {G : Type v} [CommRing R] [Ring L] [Algebra R L] [AddCommGroup G] [DecidableEq G]
-  {𝓛 : G → Submodule R L} {P F : Bi 𝓛} {hL : IsInternal 𝓛}
+variable {P F : Bi 𝓛} {hL : IsInternal 𝓛}
 
 theorem homVal_outer (Φ : (homOuter P F hL).X) : OuterLinear P F (homVal Φ) := by
   refine induction (homOuter P F hL).internal (p := fun Φ => OuterLinear P F (homVal Φ)) ?_ ?_ (fun i Φ h => h.1) Φ

@@ -108,7 +108,6 @@ theorem inGr_internal (hS : IsInternal 𝒮) (hT : IsInternal 𝒯) : IsInternal
 theorem inGr_induction {g : ℤ} {N : Type*} [AddCommGroup N] [Module R N] {f : FrI R S T I →ₗ[R] N} {K : Submodule R N}
     (h : ∀ i p q, p + q + γ i = g → ∀ a ∈ 𝒮 p, ∀ b ∈ 𝒯 q, f (a • b • bas R S T i) ∈ K) {z : FrI R S T I}
     (hz : z ∈ inGr 𝒮 𝒯 γ g) : f z ∈ K := by
-  classical
   have e : z = z.sum fun i x => Finsupp.single i x := (Finsupp.sum_single z).symm
   rw [e, Finsupp.sum, map_sum]
   refine Submodule.sum_mem _ fun i _ => ?_
@@ -144,7 +143,6 @@ variable {n : ℕ} {γ : Fin n → ℤ} {K : Submodule R (FrI R S T (Fin n))}
 theorem IsSummand.exists_generators [IsNoetherianRing S] (hS : IsGradedAlg 𝒮) (hS0 : ∀ n < 0, 𝒮 n = ⊥) (hT : IsConn 𝒯)
     (hK : IsSummand 𝒮 𝒯 γ K) : ∃ (m : ℕ) (δ : Fin m → ℤ) (f : Fin m → FrI R S T (Fin n)),
       (∀ i, f i ∈ K ∧ f i ∈ inGr 𝒮 𝒯 γ (δ i)) ∧ ∀ x ∈ K, ∃ y : FrI R S T (Fin m), ext f y = x := by
-  classical
   obtain ⟨e, he, he'⟩ := hT.exists_aug
   obtain ⟨ρ, h1, h2, h3, h4⟩ := hK.retr
   have hint := inGr_internal γ hS.internal hT.graded.internal
@@ -197,8 +195,8 @@ theorem IsSummand.exists_generators [IsNoetherianRing S] (hS : IsGradedAlg 𝒮)
     have := proj_comm hint hint ρ h2 g x
     rw [h4 x hx] at this; rw [← this]; exact h3 _
   obtain ⟨t, htH, ht⟩ := (Submodule.fg_span_iff_fg_span_finset_subset (R := S) (ε '' H)).1 (IsNoetherian.noetherian _)
-  obtain ⟨t', ht'H, ht'⟩ : ∃ t' : Finset (FrI R S T (Fin n)), (t' : Set _) ⊆ H ∧ t'.image ε = t :=
-    Finset.subset_set_image_iff.1 htH
+  obtain ⟨t', ht'H, ht'⟩ : ∃ t' : Finset (FrI R S T (Fin n)), (t' : Set _) ⊆ H ∧ ε '' t' = t :=
+    exists_finset_preimage htH
   let f : Fin t'.card → FrI R S T (Fin n) := fun i => (t'.equivFin.symm i).1
   have hfH : ∀ i, f i ∈ H := fun i => ht'H (t'.equivFin.symm i).2
   choose hfK δ hδ using hfH
@@ -229,7 +227,7 @@ theorem IsSummand.exists_generators [IsNoetherianRing S] (hS : IsGradedAlg 𝒮)
       obtain ⟨y, hy, h⟩ := h6; exact ⟨y, hy, congrArg ι h⟩
     refine Submodule.span_induction (p := fun v _ => ∃ y ∈ D, v = ε y) ?_ ⟨0, zero_mem _, (map_zero _).symm⟩ ?_ ?_ h5
     · intro v hv
-      obtain ⟨z, hz, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hv)
+      obtain ⟨z, hz, rfl⟩ := hv
       refine ⟨z, ⟨bas R S T (t'.equivFin ⟨z, hz⟩), ?_⟩, rfl⟩
       rw [ext_bas]; simp only [f, Equiv.symm_apply_apply]
     · rintro _ _ _ _ ⟨y, hy, rfl⟩ ⟨y', hy', rfl⟩; exact ⟨y + y', add_mem hy hy', (map_add _ _ _).symm⟩

@@ -5,12 +5,13 @@ import MathlibExt.DGBimodule.Balanced
 /-!
 # Truncation in small internal degrees
 
-`L` is an algebra over a field, graded in degrees `≥ 0`.
+`L` is an algebra over a commutative ring, graded in degrees `≥ 0`.
 
 * `trunc I e`: the subcomplex of the complex of bimodules `I` of internal degrees at least `e`.
 * `truncHom_isQuasiIso`: the inclusion is a quasi-isomorphism if the cohomology of `I` is zero in internal degrees below `e`.
 * `IsFinCoh.of_fgLeft`: a bounded complex with finitely generated cohomology has finite cohomology in each degree, if the
-  parts of `L` are finite-dimensional.
+  parts of `L` are finitely generated.
+* `IsFinCoh.isPerfect`: over a semisimple base ring, for example a field, such a complex is perfect in each degree.
 -/
 
 set_option autoImplicit false
@@ -23,10 +24,10 @@ namespace MathlibExt.DGBimodule
 
 universe u
 
-variable {k L : Type u} [Field k] [Ring L] [Algebra k L] {𝓛 : ℤ → Submodule k L}
+variable {R L : Type u} [CommRing R] [Ring L] [Algebra R L] {𝓛 : ℤ → Submodule R L}
 
 /-- The part of degree `i` of the truncation. -/
-def truncGr (I : Bi 𝓛) (e : ℤ) (i : ℤ × ℤ) : Submodule k I.X := if e ≤ i.2 then I.gr i else ⊥
+def truncGr (I : Bi 𝓛) (e : ℤ) (i : ℤ × ℤ) : Submodule R I.X := if e ≤ i.2 then I.gr i else ⊥
 
 theorem truncGr_le (I : Bi 𝓛) (e : ℤ) (i : ℤ × ℤ) : truncGr I e i ≤ I.gr i := by
   rw [truncGr]; split_ifs
@@ -37,7 +38,7 @@ theorem mem_truncGr {I : Bi 𝓛} {e : ℤ} {i : ℤ × ℤ} (h : e ≤ i.2) {x 
   rw [truncGr, if_pos h]; exact hx
 
 theorem truncGr_zero {I : Bi 𝓛} {e : ℤ} {i : ℤ × ℤ} (h : ¬ e ≤ i.2) {x : I.X} (hx : x ∈ truncGr I e i) : x = 0 := by
-  rw [truncGr, if_neg h] at hx; exact (Submodule.mem_bot k).1 hx
+  rw [truncGr, if_neg h] at hx; exact (Submodule.mem_bot R).1 hx
 
 /-- **The subcomplex of internal degrees at least `e`.** -/
 def trunc (hL : IsInternal 𝓛) (hn : ∀ n < 0, 𝓛 n = ⊥) (I : Bi 𝓛) (e : ℤ) : Bi 𝓛 :=
@@ -84,7 +85,7 @@ theorem trunc_bounded (hb : I.Bounded) : (trunc hL hn I e).Bounded := by
   intro x hx
   have h1 := truncGr_le I e (p, g) hx
   rw [hn p g hp, Submodule.mem_bot] at h1
-  exact (Submodule.mem_bot k).2 (Subtype.ext h1)
+  exact (Submodule.mem_bot R).2 (Subtype.ext h1)
 
 theorem truncHom_isQuasiIso (h : ∀ (p g : ℤ), g < e → ∀ z ∈ I.gr (p, g), I.d z = 0 → ∃ w, z = I.d w) :
     (truncHom hL hn I e).IsQuasiIso := by
@@ -98,31 +99,46 @@ theorem truncHom_isQuasiIso (h : ∀ (p g : ℤ), g < e → ∀ z ∈ I.gr (p, g
       exact ⟨⟨w, Submodule.mem_iSup_of_mem (i.1 - 1, i.2) (mem_truncGr (i := (i.1 - 1, i.2)) he hw)⟩, Subtype.ext e1⟩
     · exact ⟨0, by rw [map_zero]; exact trunc_low (p := i.1) (g := i.2) (by omega) hx⟩
 
-/-- Every element of the graded dual of a truncation is torsion. -/
-theorem dual_torsion (n : (dualCpx (trunc hL hn I e) hL).X) :
-    n ∈ torsion 𝓛 (dualCpx (trunc hL hn I e) hL).X := by
-  refine induction (dualCpx (trunc hL hn I e) hL).internal (p := fun n => n ∈ torsion 𝓛 (dualCpx (trunc hL hn I e) hL).X)
+/-- Every element of the graded dual of a complex that is zero in small internal degrees is torsion. -/
+theorem dual_torsion {F : Bi 𝓛} (he : ∀ (p g : ℤ), g < e → F.gr (p, g) = ⊥) (n : (dualCpx F hL).X) :
+    n ∈ torsion 𝓛 (dualCpx F hL).X := by
+  refine induction (dualCpx F hL).internal (p := fun n => n ∈ torsion 𝓛 (dualCpx F hL).X)
     (zero_mem _) (fun x y hx hy => add_mem hx hy) (fun i n hi => ?_) n
   refine ⟨-e - i.2 + 1, fun m hm a ha => ?_⟩
-  have h1 := (dualCpx (trunc hL hn I e) hL).left_mem (p := i.1) (h := i.2) ha hi
-  refine dv_injective (LinearMap.ext fun x => ?_)
-  refine (LinearMap.congr_fun (hom_ext (trunc hL hn I e).internal (f := dv (a • n)) (g := 0) fun j x hx => ?_) x).trans
-    (LinearMap.congr_fun (map_zero dv) x).symm
+  have h1 := (dualCpx F hL).left_mem (p := i.1) (h := i.2) ha hi
+  refine dv_injective ((hom_ext F.internal fun j x hx => ?_).trans (map_zero dv).symm)
+  rw [LinearMap.zero_apply]
   by_cases hj : j = -(i.1, m + i.2)
-  · have : j.2 = -(m + i.2) := congrArg Prod.snd hj
-    rw [trunc_low (p := j.1) (g := j.2) (by omega) hx, map_zero, map_zero]
+  · have hx : x ∈ F.gr (j.1, j.2) := hx
+    have : j.2 = -(m + i.2) := congrArg Prod.snd hj
+    rw [he _ _ (by omega), Submodule.mem_bot] at hx
+    rw [hx, map_zero]
   · exact dv_eq_zero h1 hj hx
 
+/-- Bounded, with cohomology that is finitely generated over the base ring in each degree and zero in small internal degrees. -/
+structure IsFinCoh (F : Bi 𝓛) : Prop where
+  bounded : F.Bounded
+  finite : ∀ i, ∃ V : Submodule R F.X, Module.Finite R V ∧ ∀ z ∈ F.gr i, F.d z = 0 → ∃ v ∈ V, ∃ w, z = v + F.d w
+  low : ∃ e : ℤ, ∀ (p g : ℤ), g < e → ∀ z ∈ F.gr (p, g), F.d z = 0 → ∃ w, z = F.d w
+
+/-- **Over a semisimple ring** a complex with finite cohomology, zero in small internal degrees, is perfect in each degree. -/
+theorem IsFinCoh.isPerfect [IsSemisimpleRing R] {F : Bi 𝓛} (hF : IsFinCoh F)
+    (he : ∃ e : ℤ, ∀ (p g : ℤ), g < e → F.gr (p, g) = ⊥) : IsPerfect F := by
+  obtain ⟨s, q, h1, -, -, h4⟩ := exists_contraction F
+  refine ⟨hF.bounded, he, fun i => projective_of_semisimple _, s, h1, fun i => ?_⟩
+  obtain ⟨V, hV, h⟩ := hF.finite i
+  exact ⟨V.map q, inferInstance, h4 i V h⟩
+
 /-- **Finitely generated cohomology is finite in each degree.** -/
-theorem IsFinCoh.of_fgLeft (h : IsGradedAlg 𝓛) (hn : ∀ n < 0, 𝓛 n = ⊥) (hf : ∀ n, Module.Finite k (𝓛 n)) {X : Bi 𝓛}
+theorem IsFinCoh.of_fgLeft (h : IsGradedAlg 𝓛) (hn : ∀ n < 0, 𝓛 n = ⊥) (hf : ∀ n, Module.Finite R (𝓛 n)) {X : Bi 𝓛}
     (hb : X.Bounded) (hX : X.FGLeft) : IsFinCoh X := by
   obtain ⟨s, hs, hX⟩ := hX
   obtain ⟨E, hE1, hE2⟩ := exists_parts X s
   have hE : ∀ c : E, ∃ i, c.1 ∈ X.gr i := fun c => by
     obtain ⟨x, -, i, e⟩ := hE1 c.1 c.2; exact ⟨i, e ▸ proj_mem _ _ _⟩
   choose deg hdeg using hE
-  let ev : E → L →ₗ[k] X.X := fun c => (Algebra.lsmul k k X.X (A := L)).toLinearMap.flip c.1
-  let V : ℤ → Submodule k X.X := fun g => ⨆ c : E, (𝓛 (g - (deg c).2)).map (ev c)
+  let ev : E → L →ₗ[R] X.X := fun c => (Algebra.lsmul R R X.X (A := L)).toLinearMap.flip c.1
+  let V : ℤ → Submodule R X.X := fun g => ⨆ c : E, (𝓛 (g - (deg c).2)).map (ev c)
   have h1 : ∀ (i : ℤ × ℤ) (c : E) (a : L), proj X.internal i (a • c.1) ∈ V i.2 := fun i c a => by
     refine induction h.internal (p := fun a => proj X.internal i (a • c.1) ∈ V i.2) ?_ ?_ (fun g a ha => ?_) a
     · simp only [zero_smul, map_zero]; exact zero_mem _

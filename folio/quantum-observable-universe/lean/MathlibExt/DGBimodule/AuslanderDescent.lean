@@ -29,7 +29,6 @@ variable {R S T A B : Type u} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Alge
 theorem IsDehom.auslanderLeft (h : IsDehom hS hT I Y δ) [IsNoetherianRing S] [IsNoetherianRing T] (h𝒜 : IsGradedAlg 𝒜)
     (hA : ∀ a, a ∈ 𝒜 ()) (hB : ∀ b, b ∈ ℬ ()) (hI : I.InjectiveLeft) (hb : I.Bounded) (hfg : I.swap.FGLeft)
     (hst : Same I s t) (hd : I.DualLeft) (hAus : AuslanderLeft I) : AuslanderLeft Y := by
-  classical
   intro M hM q W hW p hpq g₀ θ hθ1 hθ2 hθ3
   haveI : IsNoetherianRing A := isNoetherianRing_of_surjective S A πS.toRingHom hS.surjective
   haveI : IsNoetherianRing B := isNoetherianRing_of_surjective T B πT.toRingHom hT.surjective

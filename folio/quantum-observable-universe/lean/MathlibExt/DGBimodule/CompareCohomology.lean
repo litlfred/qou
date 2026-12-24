@@ -153,8 +153,8 @@ theorem lift {m : ℤ} {Ψ : ℤ → P.X →ₗ[R] (ten X₁ Y₁ h𝒜).X}
       Bideg (X := P) (Y := ten X Y hS.graded.internal) ψ m (2 * n) ∧
       famT κ κ' (dlt R) n ψ = fun k => tmap (ρ ^ j) (ρ' ^ j) ∘ₗ Ψ k := by
   obtain ⟨j, hj⟩ := (exists_lift_fam H.left H.right hS.graded.internal h𝒜 H.basis hT.graded.internal H.finite H.bX₁ H.bY₁
-    H.twist H.twist' h1 h2 h3 h4).exists
-  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 hj
+    H.twist H.twist' h1 h2 h3 h4)
+  obtain ⟨N, hN⟩ := hj j le_rfl
   exact ⟨j, N, hN⟩
 
 /-- A cocycle of finite support comes from a cocycle, up to a coboundary of finite support. -/

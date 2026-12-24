@@ -46,14 +46,13 @@ def GrMod.pi {R S : Type u} {G : Type v} [CommRing R] [Ring S] [Algebra R S] [Ad
 theorem exists_finite_lift {B V V' : Type*} [Ring B] [AddCommGroup V] [Module B V] [AddCommGroup V'] [Module B V']
     (f : V →ₗ[B] V') (W : Submodule B V) (h : (W.map f).FG) :
     ∃ s : Finset V, (s : Set V) ⊆ W ∧ ∀ x ∈ W, ∃ y ∈ Submodule.span B (s : Set V), f x = f y := by
-  classical
   obtain ⟨t, ht⟩ := h
-  obtain ⟨s, hs, rfl⟩ := Finset.subset_set_image_iff.1 (show (t : Set V') ⊆ f '' W from fun x hx => by
+  obtain ⟨s, hs, hst⟩ := exists_finset_preimage (show (t : Set V') ⊆ f '' W from fun x hx => by
     have : x ∈ W.map f := ht ▸ Submodule.subset_span hx
     exact this)
   refine ⟨s, hs, fun x hx => ?_⟩
   have h1 := Submodule.mem_map_of_mem (f := f) hx
-  rw [← ht, Finset.coe_image, ← Submodule.map_span] at h1
+  rw [← ht, ← hst, ← Submodule.map_span] at h1
   obtain ⟨y, hy, e⟩ := h1
   exact ⟨y, hy, e.symm⟩
 
@@ -74,7 +73,6 @@ theorem exists_finite_ext [IsNoetherianRing A] [IsNoetherianRing B] (h : IsGrade
       ∃ s : Finset (M.X →ₗ[A] Y.X), (s : Set (M.X →ₗ[A] Y.X)) ⊆ W ∧
         ∀ φ ∈ W, ∃ φ' ∈ Submodule.span B (s : Set (M.X →ₗ[A] Y.X)),
         ∃ ψ : M.X →ₗ[A] Y.X, (∀ m, ψ m ∈ Y.gr (q - 1, ())) ∧ ∀ m, φ m = φ' m + Y.d (ψ m) := by
-  classical
   induction n with
   | zero =>
     intro M _ q hq W h1 _
@@ -93,13 +91,14 @@ theorem exists_finite_ext [IsNoetherianRing A] [IsNoetherianRing B] (h : IsGrade
     let Z : Submodule B Q := (LinearMap.ker dB).map π
     have hZ : Z.FG := by
       obtain ⟨g, g1, g2⟩ := hfg
-      refine ⟨g.image π, le_antisymm (Submodule.span_le.2 fun x hx => ?_) ?_⟩
-      · obtain ⟨y, hy, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hx)
+      obtain ⟨g', hg'⟩ := exists_finset_image π g
+      refine ⟨g', le_antisymm (Submodule.span_le.2 fun x hx => ?_) ?_⟩
+      · obtain ⟨y, hy, rfl⟩ := hg'.subset hx
         exact Submodule.mem_map_of_mem (LinearMap.mem_ker.2 (g1 y hy))
       · rintro _ ⟨z, hz, rfl⟩
         obtain ⟨y, hy, w, rfl⟩ := g2 z hz
         have e : π (Y.d w) = 0 := (Submodule.Quotient.mk_eq_zero _).2 ⟨w, rfl⟩
-        rw [Finset.coe_image, ← Submodule.map_span]
+        rw [hg', ← Submodule.map_span]
         exact ⟨y, hy, by rw [map_add, show π (Y.swap.d w) = 0 from e, add_zero]⟩
     haveI : IsNoetherian B Z := isNoetherian_of_fg_of_noetherian Z hZ
     let ev : (M.X →ₗ[A] Y.X) →ₗ[B] Fin k → Q :=
@@ -149,10 +148,12 @@ theorem exists_finite_ext [IsNoetherianRing A] [IsNoetherianRing B] (h : IsGrade
         exact ⟨0, zero_mem _, dA ∘ₗ χ', fun u => hd' (c1 u), fun u => Y.d_d _, fun x => by
           rw [hρ, ← c2]; rfl⟩)
     choose! σ e1 ψ e2 e3 e4 using fun ρ (hρ : ρ ∈ s') => d1 hρ
-    refine ⟨s₁ ∪ s'.image σ, fun φ hφ => ?_, fun φ hφ => ?_⟩
-    · obtain hφ | hφ := Finset.mem_union.1 (Finset.mem_coe.1 hφ)
+    obtain ⟨s₂, hs₂⟩ := exists_finset_image σ s'
+    obtain ⟨s₃, hs₃⟩ := exists_finset_union s₁ s₂
+    refine ⟨s₃, fun φ hφ => ?_, fun φ hφ => ?_⟩
+    · obtain hφ | hφ := hs₃.subset hφ
       · exact a1 hφ
-      · obtain ⟨ρ, hρ, rfl⟩ := Finset.mem_image.1 hφ
+      · obtain ⟨ρ, hρ, rfl⟩ := hs₂.subset hφ
         exact e1 ρ hρ
     · obtain ⟨φ₁, f1, f2⟩ := a2 φ hφ
       have hφ₂ : φ - φ₁ ∈ W := sub_mem hφ (Submodule.span_le.2 a1 f1)
@@ -172,13 +173,13 @@ theorem exists_finite_ext [IsNoetherianRing A] [IsNoetherianRing B] (h : IsGrade
           rw [Fintype.linearCombination_apply_single, one_smul, y2])
         exact LinearMap.congr_fun this u
       obtain ⟨ρ', g1, χ, g2, g3⟩ := d2 (η ∘ₗ j) ⟨_, hφ₂, η, η1, η2, fun x => rfl⟩
-      have key : ∃ σ' ∈ Submodule.span B ((s'.image σ : Finset _) : Set (M.X →ₗ[A] Y.X)),
+      have key : ∃ σ' ∈ Submodule.span B (s₂ : Set (M.X →ₗ[A] Y.X)),
           ∃ ψ' : (Fin k → A) →ₗ[A] Y.X, (∀ u, ψ' u ∈ Y.gr (q - 1, ())) ∧ (∀ u, Y.d (ψ' u) = σ' (p u)) ∧
             ∀ x, ρ' x = ψ' (j x) := by
-        refine Submodule.span_induction (p := fun ρ' _ => ∃ σ' ∈ Submodule.span B ((s'.image σ : Finset _) :
+        refine Submodule.span_induction (p := fun ρ' _ => ∃ σ' ∈ Submodule.span B (s₂ :
           Set (M.X →ₗ[A] Y.X)), ∃ ψ' : (Fin k → A) →ₗ[A] Y.X, (∀ u, ψ' u ∈ Y.gr (q - 1, ())) ∧
             (∀ u, Y.d (ψ' u) = σ' (p u)) ∧ ∀ x, ρ' x = ψ' (j x)) (fun ρ hρ => ?_) ?_ ?_ ?_ g1
-        · exact ⟨σ ρ, Submodule.subset_span (Finset.mem_coe.2 (Finset.mem_image_of_mem _ hρ)), ψ ρ, e2 ρ hρ, e3 ρ hρ, e4 ρ hρ⟩
+        · exact ⟨σ ρ, Submodule.subset_span (hs₂.superset (Set.mem_image_of_mem _ hρ)), ψ ρ, e2 ρ hρ, e3 ρ hρ, e4 ρ hρ⟩
         · exact ⟨0, zero_mem _, 0, fun u => zero_mem _, fun u => map_zero _, fun x => rfl⟩
         · rintro _ _ _ _ ⟨σ, b1, ψ, b2, b3, b4⟩ ⟨σ', b1', ψ', b2', b3', b4'⟩
           exact ⟨σ + σ', add_mem b1 b1', ψ + ψ', fun u => add_mem (b2 u) (b2' u), fun u => by
@@ -202,8 +203,8 @@ theorem exists_finite_ext [IsNoetherianRing A] [IsNoetherianRing B] (h : IsGrade
         have : (p.quotKerEquivOfSurjective hp).symm (p u) = Submodule.Quotient.mk u := by
           rw [LinearEquiv.symm_apply_eq]; rfl
         rw [this]; rfl
-      refine ⟨φ₁ + σ', add_mem (Submodule.span_mono (by rw [Finset.coe_union]; exact Set.subset_union_left) f1)
-        (Submodule.span_mono (by rw [Finset.coe_union]; exact Set.subset_union_right) k1), ω, fun m => ?_, fun m => ?_⟩
+      refine ⟨φ₁ + σ', add_mem (Submodule.span_mono (hs₃ ▸ Set.subset_union_left) f1)
+        (Submodule.span_mono (hs₃ ▸ Set.subset_union_right) k1), ω, fun m => ?_, fun m => ?_⟩
       · obtain ⟨u, rfl⟩ := hp m
         rw [hωp]
         exact sub_mem (sub_mem (η1 u) (k2 u)) (hd' (c1 u))

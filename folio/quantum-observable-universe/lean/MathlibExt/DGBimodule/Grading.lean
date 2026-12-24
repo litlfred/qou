@@ -1,4 +1,5 @@
 import MathlibExt.DGBimodule.Basic
+import MathlibExt.DGBimodule.FinsetSet
 import Mathlib.Algebra.DirectSum.Decomposition
 
 /-!

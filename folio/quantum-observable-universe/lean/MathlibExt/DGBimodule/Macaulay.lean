@@ -1,14 +1,13 @@
 import MathlibExt.DGBimodule.Basic
+import MathlibExt.DGBimodule.Rate
 import Mathlib.Algebra.Algebra.Operations
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.Order.LiminfLimsup
-import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.RingTheory.Length
 
 /-!
 # Gelfand–Kirillov dimension and the Macaulay condition
 
-`k` is a field here, since the dimension of a vector space is used.
+The base `R` is any commutative ring. The size of an `R`-module is its length, which over a field is the dimension. The
+Gelfand–Kirillov dimension is compared with natural numbers `d` only, and this needs no logarithm.
 -/
 
 set_option autoImplicit false
@@ -19,26 +18,31 @@ namespace MathlibExt.DGBimodule
 
 universe u v
 
-/-- The dimension of `V^n W`, for subspaces `V` of an algebra `S` and `W` of an `S`-module `M`. -/
-def growth {k S M : Type u} [Field k] [Ring S] [Algebra k S] [AddCommGroup M] [Module k M] [Module S M]
-    [IsScalarTower k S M] (V : Submodule k S) (W : Submodule k M) (n : ℕ) : ℕ :=
-  Module.finrank k (Submodule.map₂ (Algebra.lsmul k k M).toLinearMap (V ^ n) W)
+/-- `V^n W`. -/
+abbrev span₂ {R S M : Type u} [CommRing R] [Ring S] [Algebra R S] [AddCommGroup M] [Module R M] [Module S M]
+    [IsScalarTower R S M] (V : Submodule R S) (W : Submodule R M) : Submodule R M :=
+  Submodule.map₂ (Algebra.lsmul R R M).toLinearMap V W
 
-/-- **Gelfand–Kirillov dimension** of an `S`-module: the supremum, over finite-dimensional subspaces `V` of `S` containing
-`1` and `W` of `M`, of `limsup log (dim V^n W) / log n`. -/
-def GKdim (k S M : Type u) [Field k] [Ring S] [Algebra k S] [AddCommGroup M] [Module k M] [Module S M]
-    [IsScalarTower k S M] : EReal :=
-  ⨆ (V : Submodule k S) (W : Submodule k M) (_ : 1 ∈ V) (_ : Module.Finite k V) (_ : Module.Finite k W),
-    Filter.limsup (fun n : ℕ => ((Real.log (growth V W n) / Real.log n : ℝ) : EReal)) Filter.atTop
+/-- The length of `V^n W`, for submodules `V` of an algebra `S` and `W` of an `S`-module `M`. -/
+def growth {R S M : Type u} [CommRing R] [Ring S] [Algebra R S] [AddCommGroup M] [Module R M] [Module S M]
+    [IsScalarTower R S M] (V : Submodule R S) (W : Submodule R M) (n : ℕ) : ℕ∞ :=
+  Module.length R (span₂ (V ^ n) W)
 
-variable {k S T : Type u} {G : Type v} [Field k] [Ring S] [Algebra k S] [Ring T] [Algebra k T] [AddCommGroup G]
-  [DecidableEq G] {𝒮 : G → Submodule k S} {𝒯 : G → Submodule k T}
+/-- **The Gelfand–Kirillov dimension of the `S`-module `M` is `d`**: the supremum, over finitely generated submodules `V` of
+`S` containing `1` and `W` of `M`, of `limsup log (length V^n W) / log n`, is `d`. -/
+def HasGKdim (R S M : Type u) [CommRing R] [Ring S] [Algebra R S] [AddCommGroup M] [Module R M] [Module S M]
+    [IsScalarTower R S M] (d : ℕ) : Prop :=
+  (∀ (V : Submodule R S) (W : Submodule R M), 1 ∈ V → V.FG → W.FG → UpperRate (growth V W) d) ∧
+    ∀ m : ℕ, ∃ (V : Submodule R S) (W : Submodule R M), 1 ∈ V ∧ V.FG ∧ W.FG ∧ LowerAt (growth V W) d m
+
+variable {R S T : Type u} {G : Type v} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Algebra R T] [AddCommGroup G]
+  [DecidableEq G] {𝒮 : G → Submodule R S} {𝒯 : G → Submodule R T}
 
 /-- **Macaulay condition for Gelfand–Kirillov dimension** (Yekutieli–Zhang, Definition 2.24), for modules over `S`: there is
 an integer `c` with `GKdim M = c - j (M)` for every nonzero finitely generated graded module `M`, where `j (M)` is the
 least `q` with `Ext^q_S (M, X) ≠ 0`. -/
 def BiCpx.IsMacaulayLeft (X : BiCpx 𝒮 𝒯) : Prop :=
   ∃ I, X.IsInjectiveResolution I ∧ ∃ c : ℤ, ∀ M : GrMod 𝒮, Module.Finite S M.X → Nontrivial M.X →
-    ∃ j : ℤ, IsLeast {q | ¬ ExtZero M I q} j ∧ GKdim k S M.X = (((c - j : ℤ) : ℝ) : EReal)
+    ∃ j : ℤ, IsLeast {q | ¬ ExtZero M I q} j ∧ ∃ d : ℕ, (d : ℤ) = c - j ∧ HasGKdim R S M.X d
 
 end MathlibExt.DGBimodule

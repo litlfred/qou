@@ -81,7 +81,7 @@ theorem cone_exact {ρ : BiCpx.Hom X Y} (h : ρ.IsQuasiIso) : (cone ρ).Exact :=
   refine Prod.ext ?_ ?_
   · change X.d w = -X.d (-w + x'); rw [map_add, map_neg, hx', add_zero, neg_neg]
   · change y = ρ.f (-w + x') + Y.d z
-    rw [map_add, map_neg, add_assoc, ← hz']; abel
+    rw [map_add, map_neg, add_assoc, ← hz']; abel1
 
 theorem cone_sgn (ρ : BiCpx.Hom X Y) (x : X.X) (y : Y.X) : (cone ρ).sgn (x, y) = (-X.sgn x, Y.sgn y) := by
   refine LinearMap.congr_fun (hom_ext (cone ρ).internal (f := (cone ρ).sgn) (g := (-X.sgn).prodMap Y.sgn) fun i z hz => ?_)
@@ -121,7 +121,7 @@ theorem hom_inj (hS : IsInternal 𝒮) (hT : IsInternal 𝒯) (hP : Projective P
       rw [cone_d, eps_pred, hd, p3, map_neg]
       refine Prod.ext ?_ ?_
       · change -((eps m : R) • φ (P.d x)) = -(eps m : R) • φ (P.d x); rw [neg_smul]
-      · change _ = -(eps m : R) • -ψ (P.d x); rw [smul_neg, neg_smul, neg_neg]; abel)
+      · change _ = -(eps m : R) • -ψ (P.d x); rw [smul_neg, neg_smul, neg_neg]; dsimp only; abel1)
   refine ⟨-(LinearMap.fst R Y.X Y'.X ∘ₗ η), ?_, ?_, fun x => ?_⟩
   · exact ⟨fun a x => by
       change -(η (a • x)).1 = a • -(η x).1; rw [e1.left, smul_neg]; rfl, fun a x => by

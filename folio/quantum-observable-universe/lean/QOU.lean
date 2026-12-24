@@ -1308,6 +1308,8 @@ import MathlibExt.RigidDual.InducedExt
 import MathlibExt.RigidDual.DualDimension
 import MathlibExt.RigidDual.LineDimension
 import MathlibExt.DGBimodule.Basic
+import MathlibExt.DGBimodule.FinsetSet
+import MathlibExt.DGBimodule.Large
 import MathlibExt.DGBimodule.Grading
 import MathlibExt.DGBimodule.OfFamily
 import MathlibExt.DGBimodule.Regular
@@ -1346,12 +1348,13 @@ import MathlibExt.DGBimodule.FreeResolution
 import MathlibExt.DGBimodule.RightContraction
 import MathlibExt.DGBimodule.HomAll
 import MathlibExt.DGBimodule.Contraction
-import MathlibExt.DGBimodule.HomAllField
+import MathlibExt.DGBimodule.HomAllPost
 import MathlibExt.DGBimodule.DualCpx
 import MathlibExt.DGBimodule.EvQuasiIso
 import MathlibExt.DGBimodule.Truncate
 import MathlibExt.DGBimodule.TorsionHom
 import MathlibExt.DGBimodule.Macaulay
+import MathlibExt.DGBimodule.Rate
 import MathlibExt.DGBimodule.Growth
 import MathlibExt.DGBimodule.GradedGrowth
 import MathlibExt.DGBimodule.TorsionInjective

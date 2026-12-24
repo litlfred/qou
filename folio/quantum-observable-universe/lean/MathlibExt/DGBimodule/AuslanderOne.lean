@@ -133,7 +133,6 @@ theorem exists_primitive (hT : IsInternal 𝒯) (hA : AuslanderLeft I) [Module.F
     (hrel : ∀ c : J → T, ∑ j, c j • Φ j ∈ cobound C I q hT → ∑ j, c j • x j = 0) :
     ∃ z : J → I.X, (∀ j, z j ∈ I.gr (p - 1, g j + G)) ∧ (∀ j, I.d (z j) = x j) ∧
       ∀ c : J → T, ∑ j, c j • Φ j ∈ cobound C I q hT → ∑ j, c j • z j = 0 := by
-  classical
   let Z := cobound C I q hT
   let W : Submodule T (C.X →ₗ[S] I.X) := Submodule.span T (Set.range Φ) ⊔ Z
   have hΦW : ∀ j, Φ j ∈ W := fun j => Submodule.mem_sup_left (Submodule.subset_span ⟨j, rfl⟩)
@@ -173,8 +172,10 @@ theorem exists_primitive (hT : IsInternal 𝒯) (hA : AuslanderLeft I) [Module.F
       coboundary := fun h ψ hψ φ hφ => hZW (hom_mem h ψ hψ φ hφ) }
   obtain ⟨θ, hθ⟩ := exists_linear_of_generators W Z Φ hW x hrel
   have hθΦ : ∀ j, θ ⟨Φ j, hΦW j⟩ = x j := fun j => by
-    rw [hθ _ (Pi.single j 1) (by simp [Pi.single_apply])]
-    simp [Pi.single_apply]
+    have h1 : ∀ {V : Type u} [AddCommGroup V] [Module T V] (v : J → V), ∑ i, (Finsupp.single j (1 : T)) i • v i = v j :=
+      fun v => (Finset.sum_eq_single j (fun i _ hi => by rw [Finsupp.single_eq_of_ne hi, zero_smul])
+        fun h => (h (Finset.mem_univ j)).elim).trans (by rw [Finsupp.single_eq_same, one_smul])
+    rw [hθ _ (Finsupp.single j (1 : T)) (by rw [h1, sub_self]; exact zero_mem _), h1]
   obtain ⟨η, h1, h2, h3⟩ := hA C inferInstance q W hWext p hpq G θ (fun e φ hφ => by
       obtain ⟨c, hc⟩ := hW φ.1 φ.2
       obtain ⟨Ψ, k1, k2⟩ := component hT hΦ c hc e
@@ -240,7 +241,6 @@ theorem IsDehom.exists_lift_relations (h : IsDehom hS hT I Y δ) [IsNoetherianRi
     (hK : ∀ c ∈ K, ∀ e : ℤ, ∑ j, πT (proj hT.graded.internal (e - g j) (c j)) • y j = 0) :
     ∃ G : ℤ, ∃ x : J → I.X, (∀ j, x j ∈ I.gr (p, g j + G)) ∧ (∀ j, I.d (x j) = 0) ∧
       (∀ j, kapR s t δ G (x j) = y j) ∧ ∀ c ∈ K, ∑ j, c j • x j = 0 := by
-  classical
   have h' := h.swap
   choose N₀ hN₀ using fun j => h'.kap_surj (hy j)
   obtain ⟨N, hN⟩ : ∃ N : ℤ, ∀ j, N₀ j ≤ N ∧ N₀ j ≤ g j + N := by
@@ -323,8 +323,11 @@ theorem IsDehom.exists_lift_relations (h : IsDehom hS hT I Y δ) [IsNoetherianRi
   · have := I.right_mem (hT.pow_mem k) (I.left_mem (hS.pow_mem k) (x1 j))
     rwa [show (k : ℤ) + (k + (g j + 2 * N)) = g j + (2 * N + 2 * k) by ring] at this
   · rw [I.d_right, I.d_left]
-    refine hk _ (Submodule.mem_sup_right ⟨Pi.single j 1, ?_⟩)
-    rw [hD]; simp [Pi.single_apply]
+    refine hk _ (Submodule.mem_sup_right ⟨Finsupp.single j (1 : T), ?_⟩)
+    rw [hD]
+    refine (Finset.sum_eq_single j (fun i _ hi => ?_) fun h => (h (Finset.mem_univ j)).elim).trans ?_
+    · rw [Finsupp.single_eq_of_ne hi, zero_smul]
+    · rw [Finsupp.single_eq_same, one_smul]
   · exact (h'.kap_st (2 * N) k (x j)).trans (x2 j)
   · rw [← hk _ (Submodule.mem_sup_left (Submodule.mem_map_of_mem hc)), hL, Finset.smul_sum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_

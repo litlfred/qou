@@ -183,13 +183,11 @@ def freeGr (j : ℤ × G) : Submodule R (FrI R S T I) where
 omit [DecidableEq G] in
 theorem single_mem_freeGr {i : I} {j : ℤ × G} {x : Fr R S T} (hx : x ∈ cellGr 𝒮 𝒯 c γ i j) :
     Finsupp.single i x ∈ freeGr 𝒮 𝒯 c γ j := fun k => by
-  classical
-  rw [Finsupp.single_apply]; split_ifs with h
-  · subst h; exact hx
-  · exact zero_mem _
+  obtain rfl | h := eq_or_ne k i
+  · rw [Finsupp.single_eq_same]; exact hx
+  · rw [Finsupp.single_eq_of_ne h]; exact zero_mem _
 
 theorem freeGr_internal (hS : IsInternal 𝒮) (hT : IsInternal 𝒯) : IsInternal (freeGr (I := I) 𝒮 𝒯 c γ) := by
-  classical
   let q : ℤ × G → I → Fr R S T →ₗ[R] Fr R S T := fun j i => if c i = j.1 then proj (frGr_internal hS hT) (j.2 - γ i) else 0
   let π : ℤ × G → FrI R S T I →ₗ[R] FrI R S T I := fun j => Finsupp.lsum R fun i => Finsupp.lsingle i ∘ₗ q j i
   have hπ : ∀ j f i, π j f i = q j i (f i) := fun j f i => by
@@ -198,9 +196,9 @@ theorem freeGr_internal (hS : IsInternal 𝒮) (hT : IsInternal 𝒯) : IsIntern
     change (Finsupp.lsum R (fun i => Finsupp.lsingle i ∘ₗ q j i) (Finsupp.single k x)) i = q j i (Finsupp.single k x i)
     rw [Finsupp.lsum_single]
     change Finsupp.single k (q j k x) i = _
-    rw [Finsupp.single_apply, Finsupp.single_apply]; split_ifs with h
-    · subst h; rfl
-    · exact (map_zero _).symm
+    obtain rfl | h := eq_or_ne i k
+    · rw [Finsupp.single_eq_same, Finsupp.single_eq_same]
+    · rw [Finsupp.single_eq_of_ne h, Finsupp.single_eq_of_ne h, map_zero]
   refine isInternal_of_proj ?_ π (fun j f hf => Finsupp.ext fun i => ?_) fun j k hjk f hf => Finsupp.ext fun i => ?_
   · rw [eq_top_iff]
     rintro f -

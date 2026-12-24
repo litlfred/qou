@@ -244,13 +244,17 @@ def balAug (hg : IsGradedAlg 𝓛) (ε : BiCpx.Hom P (reg hg)) : BiCpx.Hom (balT
 theorem balAug_bt (hg : IsGradedAlg 𝓛) (ε : BiCpx.Hom P (reg hg)) (p : P.X) (n : N.X) :
     (balAug hg ε).f (bt hg.internal p n) = (show L from ε.f p) • n := rfl
 
-/-- **`ε ⊗ 1 : P ⊗ N → N` is a quasi-isomorphism** if there are `e ∈ P` with `ε e = 1` and a right linear map `η` with
-`p - e (ε p) = d η p + η d p`. -/
-theorem balAug_isQuasiIso (hg : IsGradedAlg 𝓛) (ε : BiCpx.Hom P (reg hg)) {e : P.X} (he : e ∈ P.gr (0, 0)) (hed : P.d e = 0)
+/-- **`ε ⊗ 1 : P ⊗ N → N` has a homotopy inverse over the base ring** if there are `e ∈ P` with `ε e = 1` and a right linear map
+`η` with `p - e (ε p) = d η p + η d p`. The inverse is `n ↦ e ⊗ n`, and the homotopy is `η ⊗ 1`. -/
+theorem balAug_homotopy (hg : IsGradedAlg 𝓛) (ε : BiCpx.Hom P (reg hg)) {e : P.X} (he : e ∈ P.gr (0, 0)) (hed : P.d e = 0)
     (he1 : ε.f e = (1 : L)) {η : P.X →ₗ[R] P.X} (h1 : ∀ (b : Lᵐᵒᵖ) p, η (b • p) = b • η p)
     (h2 : ∀ (p : ℤ) (g : G), ∀ x ∈ P.gr (p, g), η x ∈ P.gr (p - 1, g))
     (h : ∀ p, p - op (show L from ε.f p) • e = P.d (η p) + η (P.d p)) :
-    (balAug (N := N) hg ε).IsQuasiIso := by
+    ∃ (σ : N.X →ₗ[R] (balTen P N hg.internal).X) (H : (balTen P N hg.internal).X →ₗ[R] (balTen P N hg.internal).X),
+      (∀ i, ∀ n ∈ N.gr i, σ n ∈ (balTen P N hg.internal).gr i) ∧ (∀ n, (balTen P N hg.internal).d (σ n) = σ (N.d n)) ∧
+      (∀ n, (balAug (N := N) hg ε).f (σ n) = n) ∧
+      (∀ p g, ∀ x ∈ (balTen P N hg.internal).gr (p, g), H x ∈ (balTen P N hg.internal).gr (p - 1, g)) ∧
+      ∀ z, z = σ ((balAug (N := N) hg ε).f z) + (balTen P N hg.internal).d (H z) + H ((balTen P N hg.internal).d z) := by
   have hL := hg.internal
   let Q := balTen P N hL
   let H : Q.X →ₗ[R] Q.X := btLift hL (LinearMap.mk₂ R (fun p n => bt hL (η p) n) (fun _ _ _ => by beta_reduce; rw [map_add, add_bt])
@@ -282,13 +286,28 @@ theorem balAug_isQuasiIso (hg : IsGradedAlg 𝓛) (ε : BiCpx.Hom P (reg hg)) {e
       refine h3.trans ?_
       beta_reduce
       rw [add_bt, add_bt, h4]; abel) z
-  refine ⟨fun n hn => ⟨s n, by rw [hsd, hn, map_zero], 0, ?_⟩, fun z hz ⟨w, hw⟩ => ⟨s w + H z, ?_⟩⟩
-  · rw [map_zero, add_zero, hs, balAug_bt, he1]; exact (one_smul L n).symm
-  · rw [map_add]
-    refine (key z).trans ?_
-    rw [hw]
-    change s (N.d w) + Q.d (H z) + H (Q.d z) = Q.d (s w) + Q.d (H z)
-    have hz : Q.d z = 0 := hz
-    rw [hz, map_zero, add_zero, hsd]
+  refine ⟨s, H, fun i n hn => ?_, hsd, fun n => ?_, fun p g x hx => ?_, key⟩
+  · have := bt_mem (hL := hL) (i := (0, 0)) (j := i) rfl he hn
+    rwa [show ((0, 0) : ℤ × G) + i = i from zero_add i] at this
+  · rw [hs, balAug_bt, he1]; exact one_smul L n
+  · refine balTen_induction (K := Q.gr (p - 1, g)) (f := H) (fun a b hab x hx n hn => ?_) hx
+    have := bt_mem (hL := hL) rfl (h2 a.1 a.2 x hx) hn
+    rwa [show ((a.1 - 1, a.2) : ℤ × G) + b = (p - 1, g) from by
+      rw [Prod.ext_iff] at hab ⊢
+      have e1 : a.1 + b.1 = p := hab.1
+      exact ⟨by change a.1 - 1 + b.1 = p - 1; omega, hab.2⟩] at this
+
+/-- **`ε ⊗ 1 : P ⊗ N → N` is a quasi-isomorphism**, under the same conditions. -/
+theorem balAug_isQuasiIso (hg : IsGradedAlg 𝓛) (ε : BiCpx.Hom P (reg hg)) {e : P.X} (he : e ∈ P.gr (0, 0)) (hed : P.d e = 0)
+    (he1 : ε.f e = (1 : L)) {η : P.X →ₗ[R] P.X} (h1 : ∀ (b : Lᵐᵒᵖ) p, η (b • p) = b • η p)
+    (h2 : ∀ (p : ℤ) (g : G), ∀ x ∈ P.gr (p, g), η x ∈ P.gr (p - 1, g))
+    (h : ∀ p, p - op (show L from ε.f p) • e = P.d (η p) + η (P.d p)) :
+    (balAug (N := N) hg ε).IsQuasiIso := by
+  obtain ⟨s, H, -, hsd, hs1, -, key⟩ := balAug_homotopy (N := N) hg ε he hed he1 h1 h2 h
+  refine ⟨fun n hn => ⟨s n, by rw [hsd, hn, map_zero], 0, by rw [map_zero, add_zero, hs1]⟩, fun z hz ⟨w, hw⟩ =>
+    ⟨s w + H z, ?_⟩⟩
+  have := key z
+  rw [hw, hz, map_zero, add_zero, ← hsd, ← map_add] at this
+  exact this
 
 end MathlibExt.DGBimodule

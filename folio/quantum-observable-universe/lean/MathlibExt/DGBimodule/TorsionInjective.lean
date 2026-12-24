@@ -7,7 +7,7 @@ import Mathlib.Order.Zorn
 /-!
 # The torsion part of a graded injective module is injective
 
-`L` is a left noetherian algebra over a field, graded in degrees `≥ 0`.
+`L` is a left noetherian algebra over a commutative ring, graded in degrees `≥ 0`.
 
 * `exists_torsion_complement`: a graded module `D` has a graded submodule `W` that meets the torsion part in `0` and such
   that `D / W` is torsion.
@@ -24,9 +24,9 @@ namespace MathlibExt.DGBimodule
 
 universe u
 
-variable {k L : Type u} [Field k] [Ring L] [Algebra k L] {𝓛 : ℤ → Submodule k L}
+variable {R L : Type u} [CommRing R] [Ring L] [Algebra R L] {𝓛 : ℤ → Submodule R L}
 
-theorem torsion_smul (h : IsGradedAlg 𝓛) {M : Type u} [AddCommGroup M] [Module k M] [Module L M] [IsScalarTower k L M] (a : L)
+theorem torsion_smul (h : IsGradedAlg 𝓛) {M : Type u} [AddCommGroup M] [Module R M] [Module L M] [IsScalarTower R L M] (a : L)
     {x : M} (hx : x ∈ torsion 𝓛 M) : a • x ∈ torsion 𝓛 M := by
   refine induction h.internal (p := fun a => a • x ∈ torsion 𝓛 M) ?_ ?_ (fun g a ha => ?_) a
   · simp only [zero_smul]; exact zero_mem _
@@ -35,7 +35,7 @@ theorem torsion_smul (h : IsGradedAlg 𝓛) {M : Type u} [AddCommGroup M] [Modul
     exact ⟨n - g, fun m hm b hb => by rw [smul_smul]; exact hn (m + g) (by omega) _ (h.mul_mem hb ha)⟩
 
 /-- The torsion part of a graded module, as a submodule. -/
-def torsL (h : IsGradedAlg 𝓛) (M : Type u) [AddCommGroup M] [Module k M] [Module L M] [IsScalarTower k L M] :
+def torsL (h : IsGradedAlg 𝓛) (M : Type u) [AddCommGroup M] [Module R M] [Module L M] [IsScalarTower R L M] :
     Submodule L M where
   carrier := torsion 𝓛 M
   add_mem' := add_mem
@@ -83,15 +83,15 @@ theorem exists_torsion_complement [IsNoetherianRing L] (h : IsGradedAlg 𝓛) (h
   have key : ∀ m, d ≤ m → ∀ a ∈ 𝓛 m, a • x ∈ T ⊔ W → a • x ∈ W := fun m hm a ha hax => by
     have h1 : a ∈ Submodule.span L (E : Set L) := by
       rw [← hspan]; exact Submodule.subset_span ⟨⟨m, ha⟩, hax⟩
-    let ev : L →ₗ[k] D.X := (Algebra.lsmul k k D.X (A := L)).toLinearMap.flip x
-    exact GrMod.homogeneous_span h.internal (GrMod.reg h) (P := (W.restrictScalars k).comap ev)
+    let ev : L →ₗ[R] D.X := (Algebra.lsmul R R D.X (A := L)).toLinearMap.flip x
+    exact GrMod.homogeneous_span h.internal (GrMod.reg h) (P := (W.restrictScalars R).comap ev)
       (E := (E : Set L)) (deg := deg) (fun c hc => hdeg c hc) (n := m) (fun (c : L) hc a ha => by
         change (a * c) • x ∈ W
         rw [mul_smul]
         exact hν c hc _ (by have := hd c hc; omega) a ha) ha h1
   -- add the elements `a x` with `a` of degree at least `d`
-  let ev : L →ₗ[k] D.X := (Algebra.lsmul k k D.X (A := L)).toLinearMap.flip x
-  let Q : ℤ → Submodule k D.X := fun j => if d ≤ j - g then (𝓛 (j - g)).map ev else ⊥
+  let ev : L →ₗ[R] D.X := (Algebra.lsmul R R D.X (A := L)).toLinearMap.flip x
+  let Q : ℤ → Submodule R D.X := fun j => if d ≤ j - g then (𝓛 (j - g)).map ev else ⊥
   have hQ1 : ∀ j, d ≤ j - g → Q j = (𝓛 (j - g)).map ev := fun j hj => if_pos hj
   have hQ0 : ∀ j, ¬ d ≤ j - g → Q j = ⊥ := fun j hj => if_neg hj
   have hQs : ∀ i, ∀ b ∈ 𝓛 i, ∀ j, ∀ z ∈ Q j, b • z ∈ Q (i + j) := fun i b hb j z hz => by
@@ -204,12 +204,12 @@ theorem gammaLeft_injectiveLeft [IsNoetherianRing L] (h : IsGradedAlg 𝓛) (hn 
   refine ⟨{ toFun := fun n => (⟨ρ (ψ n), h4 n⟩ : (gammaLeft h I).X)
             map_add' := fun x y => Subtype.ext (by simp only [map_add]; rfl)
             map_smul' := fun a x => Subtype.ext (by simp only [map_smul]; rfl) }, fun g n hn => h3 g n hn, fun m => ?_⟩
-  refine LinearMap.congr_fun (hom_ext M.internal (R := k) (N := (gammaLeft h I).X)
-    (f := LinearMap.restrictScalars k
+  refine LinearMap.congr_fun (hom_ext M.internal (R := R) (N := (gammaLeft h I).X)
+    (f := LinearMap.restrictScalars R
       ({ toFun := fun m => (⟨ρ (ψ (i m)), h4 (i m)⟩ : (gammaLeft h I).X)
          map_add' := fun x y => Subtype.ext (by simp only [map_add]; rfl)
          map_smul' := fun a x => Subtype.ext (by simp only [map_smul]; rfl) } : M.X →ₗ[L] (gammaLeft h I).X))
-    (g := φ.restrictScalars k) fun g m hm => Subtype.ext ?_) m
+    (g := φ.restrictScalars R) fun g m hm => Subtype.ext ?_) m
   change ρ (ψ (i m)) = (φ m).1
   have h5 := hφ g m hm
   rw [h2]
@@ -222,6 +222,6 @@ theorem gammaLeft_bounded {h : IsGradedAlg 𝓛} {I : Bi 𝓛} (hb : I.Bounded) 
   intro x hx
   have h1 : x.1 ∈ I.gr (p, g) := hx.1
   rw [hn p g hp, Submodule.mem_bot] at h1
-  exact (Submodule.mem_bot k).2 (Subtype.ext h1)
+  exact (Submodule.mem_bot R).2 (Subtype.ext h1)
 
 end MathlibExt.DGBimodule

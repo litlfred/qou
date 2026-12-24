@@ -41,19 +41,16 @@ theorem proj_smul (X : BiCpx 𝒮 𝒯) {g : G} {a : S} (ha : a ∈ 𝒮 g) (p :
 /-- A finitely generated graded module has finitely many homogeneous generators. -/
 theorem exists_generators (C : BiCpx 𝒮 𝒯) [h : Module.Finite S C.X] :
     ∃ E : Finset C.X, (∀ c ∈ E, ∃ i, c ∈ C.gr i) ∧ Submodule.span S (E : Set C.X) = ⊤ := by
-  classical
   obtain ⟨E, hE⟩ := h.1
   choose s hs using exists_sum C.internal
-  refine ⟨E.biUnion fun x => (s x).image fun i => proj C.internal i x, fun c hc => ?_, ?_⟩
-  · simp only [Finset.mem_biUnion, Finset.mem_image] at hc
-    obtain ⟨x, -, i, -, rfl⟩ := hc
+  obtain ⟨E', hE'⟩ := exists_finset_image₂ E s fun x i => proj C.internal i x
+  refine ⟨E', fun c hc => ?_, ?_⟩
+  · obtain ⟨x, -, i, -, rfl⟩ := (hE' c).1 hc
     exact ⟨i, proj_mem _ _ _⟩
   · rw [eq_top_iff, ← hE, Submodule.span_le]
     intro x hx
     rw [SetLike.mem_coe, hs x]
-    refine Submodule.sum_mem _ fun i hi => Submodule.subset_span ?_
-    simp only [Finset.coe_biUnion, Set.mem_iUnion, Finset.coe_image, Set.mem_image]
-    exact ⟨x, hx, i, hi, rfl⟩
+    exact Submodule.sum_mem _ fun i hi => Submodule.subset_span ((hE' _).2 ⟨x, hx, i, hi, rfl⟩)
 
 end Graded
 

@@ -27,31 +27,32 @@ variable {R S T : Type u} {G : Type v} [CommRing R] [Ring S] [Algebra R S] [Ring
 
 /-- Finite generation of the cohomology is invariant under isomorphism in the derived category. -/
 theorem FGLeft.of_qiso {X Y : BiCpx 𝒮 𝒯} (h : BiCpx.QIso X Y) (hX : X.FGLeft) : Y.FGLeft := by
-  classical
   refine (h.iff (p := fun X => X.FGLeft) fun X Y ρ hρ => ⟨?_, ?_⟩).1 hX
   · rintro ⟨g, h1, h2⟩
-    refine ⟨g.image ρ.f, fun y hy => ?_, fun y hy => ?_⟩
-    · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hy
+    obtain ⟨g', hg'⟩ := exists_finset_image ρ.f g
+    refine ⟨g', fun y hy => ?_, fun y hy => ?_⟩
+    · obtain ⟨x, hx, rfl⟩ := hg'.subset (Finset.mem_coe.2 hy)
       rw [← ρ.comm, h1 x hx, map_zero]
     · obtain ⟨x, hx, z, rfl⟩ := hρ.surj y hy
       obtain ⟨v, hv, w, rfl⟩ := h2 x hx
       let ρS : X.X →ₗ[S] Y.X := { toFun := ρ.f, map_add' := map_add ρ.f, map_smul' := ρ.left }
       refine ⟨ρ.f v, ?_, ρ.f w + z, by rw [map_add, map_add, ρ.comm, add_assoc]⟩
-      rw [Finset.coe_image]
+      rw [hg']
       have := Submodule.mem_map_of_mem (f := ρS) hv
       rwa [Submodule.map_span] at this
   · rintro ⟨g, h1, h2⟩
     choose! f a b using fun y hy => hρ.surj y (h1 y hy)
-    refine ⟨g.image f, fun x hx => ?_, fun x hx => ?_⟩
-    · obtain ⟨y, hy, rfl⟩ := Finset.mem_image.1 hx
+    obtain ⟨g', hg'⟩ := exists_finset_image f g
+    refine ⟨g', fun x hx => ?_, fun x hx => ?_⟩
+    · obtain ⟨y, hy, rfl⟩ := hg'.subset (Finset.mem_coe.2 hx)
       exact a y hy
     · obtain ⟨v, hv, w, hw⟩ := h2 (ρ.f x) (by rw [← ρ.comm, hx, map_zero])
-      have : ∃ u ∈ Submodule.span S ((g.image f : Finset X.X) : Set X.X), X.d u = 0 ∧ ∃ z, v = ρ.f u + Y.d z := by
-        refine Submodule.span_induction (p := fun v _ => ∃ u ∈ Submodule.span S ((g.image f : Finset X.X) : Set X.X),
+      have : ∃ u ∈ Submodule.span S (g' : Set X.X), X.d u = 0 ∧ ∃ z, v = ρ.f u + Y.d z := by
+        refine Submodule.span_induction (p := fun v _ => ∃ u ∈ Submodule.span S (g' : Set X.X),
           X.d u = 0 ∧ ∃ z, v = ρ.f u + Y.d z) (fun y hy => ?_) ⟨0, zero_mem _, map_zero _, 0, by
             rw [map_zero, map_zero, add_zero]⟩ ?_ ?_ hv
         · obtain ⟨z, hz⟩ := b y hy
-          exact ⟨f y, Submodule.subset_span (Finset.mem_coe.2 (Finset.mem_image_of_mem _ hy)), a y hy, z, hz⟩
+          exact ⟨f y, Submodule.subset_span (hg'.superset (Set.mem_image_of_mem _ hy)), a y hy, z, hz⟩
         · rintro _ _ _ _ ⟨u, c1, c2, z, rfl⟩ ⟨u', c1', c2', z', rfl⟩
           exact ⟨u + u', add_mem c1 c1', by rw [map_add, c2, c2', add_zero], z + z', by rw [map_add, map_add]; abel⟩
         · rintro r _ _ ⟨u, c1, c2, z, rfl⟩
@@ -72,13 +73,13 @@ variable {R S T A B : Type u} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Alge
 
 /-- **Finitely generated cohomology at `s = 1`, `t = 1`.** -/
 theorem IsDehom.fgLeft (h : IsDehom hS hT X Y δ) (hst : Same X s t) (hX : X.FGLeft) : Y.FGLeft := by
-  classical
   obtain ⟨g, hg, hgen⟩ := hX
   let κ := kap s t δ 0
-  let P : Submodule A Y.X := Submodule.span A ((g.image κ : Finset Y.X) : Set Y.X)
+  obtain ⟨g', hg'⟩ := exists_finset_image κ g
+  let P : Submodule A Y.X := Submodule.span A (g' : Set Y.X)
   have hP : ∀ x ∈ Submodule.span S (g : Set X.X), κ x ∈ P := fun x hx => by
     refine Submodule.span_induction (p := fun x _ => κ x ∈ P) (fun x hx => Submodule.subset_span
-      (Finset.mem_coe.2 (Finset.mem_image_of_mem _ hx))) (by simp only [map_zero]; exact zero_mem _)
+      (hg'.superset (Set.mem_image_of_mem _ hx))) (by simp only [map_zero]; exact zero_mem _)
       (fun x y _ _ hx hy => by simp only [map_add]; exact add_mem hx hy) (fun a x _ hx => ?_) hx
     change kap s t δ 0 (a • x) ∈ P
     rw [h.kap_left]; exact P.smul_mem _ hx
@@ -96,8 +97,8 @@ theorem IsDehom.fgLeft (h : IsDehom hS hT X Y δ) (hst : Same X s t) (hX : X.FGL
       rw [pow_zero, one_smul]
     rw [← h.st_eq n (v + X.d u), hw, map_add, smul_smul, ← pow_add, ← two_mul, ← h1, map_add, map_add, h.d, ← add_assoc]
     exact congrArg (· + _) (congrArg (κ v + ·) (h.kap_d 0 u))
-  refine ⟨g.image κ, fun y hy => ?_, fun y hy => ?_⟩
-  · obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hy
+  refine ⟨g', fun y hy => ?_, fun y hy => ?_⟩
+  · obtain ⟨x, hx, rfl⟩ := hg'.subset (Finset.mem_coe.2 hy)
     change Y.d (kap s t δ 0 x) = 0
     rw [← h.kap_d, hg x hx, map_zero]
   · choose a ha b hb using fun i => key i _ (proj_mem Y.internal i y) (BiCpx.proj_cocycle hy i)
