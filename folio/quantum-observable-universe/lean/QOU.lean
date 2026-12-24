@@ -4796,6 +4796,7 @@ import QOU.StandardModel.ElectroweakVacuumHom
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.StandardModel.ElectroweakVevGaps
 import QOU.StandardModel.EvenLeptonLadderS5Equivariance
+import QOU.StandardModel.FewNucleonPionMECAndF20
 import QOU.StandardModel.ExtensivitySpinOrbitClassAndDiracG2
 import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.StandardModel.FlavourResidualS4Patterns
@@ -12501,4 +12502,5 @@ import QOU.Nuclear.RelativisticMeanFieldMagicNumbers
 import QOU.StandardModel.NPTwoSectorPathwayA
 import QOU.StandardModel.BringCurveCKMClosure
 import QOU.StandardModel.NTableCrossRowEquivalences
+import QOU.StandardModel.BringCurvePMNSClosure
 import QOU.StandardModel.NeutronLifetimePathwayAClosure
