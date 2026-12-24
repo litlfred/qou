@@ -8,7 +8,7 @@ tags:
     - needs-worker
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-12-24T01:36:17Z
+updated_at: 2026-12-24T01:51:25Z
 parent: qou-dk7p
 ---
 
@@ -92,3 +92,8 @@ PR #17256 merged (MasbaumTwistCoefficient.lean).
 ## 2026-12-24, backlog lane 2 (evening)
 
 2026-12-24 01:50Z lane 2 (evening). List of what still has no Lean after PRs 9664, 9684, 10938, 17256 and the twist-knot and Borromean results (PR 18525, PR 18582): only P6.2c, Habiro's theorem for every knot. Plan, no universal invariant needed: (1) after a change of basis the R-matrix state sum of a braid whose permutation is one cycle is a Laurent polynomial in z = q^2 and y = z^N, so all divided differences of N -> J(N) at the nodes z^1, z^2, ... are integral; (2) at a primitive r-th root of unity J(r-s) = J(r+s), from the scalar action on the (r+s)-dimensional module read at the label s; (3) (1) and (2) give P(z^{-N}) = J(N) modulo every Phi_d^e, by divisibility by Phi_{d 2^a} for all large a and 2-adic separation; (4) interpolation at the nodes z^{±1},...,z^{±n} gives the coefficients in Z[z^{±1}].
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+2026-12-24 02:40Z lane 2. Algebraic half of P6.2c proved, local branch lane2-hecke-kernel commit 925c729d30, issue #18653: exists_cyclotomic_expansion_iff (QCalculus/CyclotomicInterpolation.lean). J has a cyclotomic expansion in u_N = z^N + z^-N iff (1) it interpolates integrally in z^N and (2) Phi_r | J(r-N) - J(N). Key lemma cyclotomic_pow_dvd (QCalculus/CyclotomicTwoAdic.lean). Standard axioms only. STILL OPEN: (1) and (2) for the coloured Jones polynomial of every knot, from the state sum. Backup /mnt/project-files/lane2-bundle-2026-12-22/habiro/.

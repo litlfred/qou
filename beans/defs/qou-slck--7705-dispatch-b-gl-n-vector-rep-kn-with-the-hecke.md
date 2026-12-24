@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-worker
 created_at: 2026-10-12T18:13:10Z
-updated_at: 2026-12-24T01:30:06Z
+updated_at: 2026-12-24T01:51:26Z
 parent: qou-59vq
 ---
 
@@ -62,3 +62,8 @@ Claimed. Target: over any commutative ring with q invertible, the kernel of H_r(
 ## 2026-12-24, backlog lane 2 (evening)
 
 Proved in Lean, not merged yet: over any commutative ring with q*qi = 1 and n <= m, the kernel of H_{m+1}(q) on (R^n)^{⊗(m+1)} is the two-sided ideal of the q-antisymmetriser of the first n+1 strands (GLnKernelIdeal.ker_heckeAction), and the image is free with a basis of Murphy elements (image_basis). Axioms propext, Classical.choice, Quot.sound. Issue #18622. Next: independent reading, then a Lean-only pull request after PR 18582 merges.
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+2026-12-24 02:40Z: classical tactic removed from the four files (local-classical ratchet stays flat); commit 925c729d30 on lane2-hecke-kernel.
