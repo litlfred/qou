@@ -81,6 +81,14 @@ Preregistered (`PREREGISTRATION-3-canted.md`). R1, R3 and R4 held. **R2 failed:*
 **Assumed, not derived:** that the nucleus is in the lowest product state; that the isospin-symmetric lifts of the bond counts are
 the operators; and `D² → D(D+2)`, which is exact for pairs only when all sites are in contact. Hinges are left out.
 
+**The kinetic linear part in this state.** The staggered direction breaks isospin symmetry strongly, as the pair field does in
+Neergård's papers. By the same argument the leading correction is half of `dE/dT` for the whole energy, so the row with `D² + 2D`
+is the consistent one, although it scores worse here. That is an argument on paper. The kinetic `D²` itself comes from filling separate
+proton and neutron levels, which is not this state. Bonds and kinetic energy are not yet taken from one state.
+
+**With the evaluation thread's other derived terms** (its run and preregistration): binding, beta and alpha go from 0.432, 29.5 and 47.6 to
+0.411, 28.7 and 45.1, and to 0.341, 25.0 and 43.5 with the linear part. What is missing there grows with `A`.
+
 ## Pairing between the orbits of a finite nucleus
 
 The isospin-1 bond as a force, `−v Ω (12/(4πd²)) δ(r − d)`, was evaluated between pairs in oscillator orbits at `A` = 208
@@ -142,8 +150,8 @@ spacing. The bond between neighbours, `v = b_like/[2]`, averaged over the Fermi 
 
 - In the averaged term, the dependence on `N − Z` follows the average over placements while the size at `N = Z` stays that of the ordered
   placement. The ordered placement alone makes the beta step too large (`2026-12-07-beta-average-vs-arranged.md`).
-- The kinetic linear part (point 4). With the pairing strength found here it has no support inside the
-  model, so without that premise the row to read is "Kinetic `D²` + bonds".
+- The kinetic linear part (point 4). With the pairing strength found here, pairing does not support it. For
+  the averaged term the row to read is then "Kinetic `D²` + bonds"; for the canted state see that section.
 - `a_kin` rests on the spacing, gap 1.
 - Hinges and octahedra carry no isospin dependence here.
 
