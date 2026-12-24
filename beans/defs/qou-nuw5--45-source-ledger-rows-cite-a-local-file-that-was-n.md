@@ -2,13 +2,13 @@
 # qou-nuw5
 $schema: bean/1.0.0
 title: 45 source-ledger rows cite a local file that was never committed (43 'verified-clean') — re-fetch or downgrade
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T16:00:20Z
-updated_at: 2026-12-24T00:50:00Z
+updated_at: 2026-12-24T01:36:00Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +32,5 @@ PR #17310 merged: the 36 arXiv rows are re-pointed. Left: the 4 non-arXiv and 13
 Claimed by thread "Drain the exposition backlog lane": the 17 rows left after PR #17310.
 
 All 17 files found, and two more for `fixed` and `partial` rows: five on the unmerged intake branch, fourteen in qou-private. Rows re-pointed on branch `claude/source-ledger-last-rows` (PR closes issue #17308). Close this item when it merges.
+
+PR #18593 merged. No row that claims a check cites a file that cannot be found. Completed.
