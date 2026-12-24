@@ -1,0 +1,12 @@
+# Retired to the Recycle Bin: retired-blocks/mass-habiro-plancherel/2026-12-24-gs-trace-conjectures
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-24 | `folio/quantum-observable-universe/mass-habiro-plancherel/gs-graded-markov-trace-existence.jsonld` | 841da2775b4 | Replaced by prop:graded-trace-block-sum and prop:graded-trace-residue-vanishing once the confinement level is read from the block terms of the trace | Restate on block energies; Go ahead, merge on pass | kept |
+| 2026-12-24 | `folio/quantum-observable-universe/mass-habiro-plancherel/gs-graded-markov-trace-existence.md` | 841da2775b4 | Replaced by prop:graded-trace-block-sum and prop:graded-trace-residue-vanishing once the confinement level is read from the block terms of the trace | Restate on block energies; Go ahead, merge on pass | kept |
+| 2026-12-24 | `folio/quantum-observable-universe/mass-habiro-plancherel/gs-graded-markov-trace-existence.ts` | 841da2775b4 | Replaced by prop:graded-trace-block-sum and prop:graded-trace-residue-vanishing once the confinement level is read from the block terms of the trace | Restate on block energies; Go ahead, merge on pass | kept |
+| 2026-12-24 | `folio/quantum-observable-universe/mass-habiro-plancherel/gs-spectral-sum-finite.jsonld` | 841da2775b4 | Replaced by prop:graded-trace-block-sum and prop:graded-trace-residue-vanishing once the confinement level is read from the block terms of the trace | Restate on block energies; Go ahead, merge on pass | kept |
+| 2026-12-24 | `folio/quantum-observable-universe/mass-habiro-plancherel/gs-spectral-sum-finite.md` | 841da2775b4 | Replaced by prop:graded-trace-block-sum and prop:graded-trace-residue-vanishing once the confinement level is read from the block terms of the trace | Restate on block energies; Go ahead, merge on pass | kept |
+| 2026-12-24 | `folio/quantum-observable-universe/mass-habiro-plancherel/gs-spectral-sum-finite.ts` | 841da2775b4 | Replaced by prop:graded-trace-block-sum and prop:graded-trace-residue-vanishing once the confinement level is read from the block terms of the trace | Restate on block energies; Go ahead, merge on pass | kept |
