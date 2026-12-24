@@ -44,3 +44,26 @@ pipeline note (the port cap and the half share per contact) rather than at a new
 Neither reading is derived. A one-site term would need an operator acting on one strand with no partner; the
 remaining 0.07 MeV per nucleon between the two figures would then be a surface or Coulomb part. No weight is fitted
 or proposed here.
+
+## The alpha particle's two special rules (pipeline items 6 and 3)
+
+Read from `computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py` on main; numbers at q₀, weights
+from the production witness (b_pair 2.2783, b_like 1.7955, w_face 2.7803, w_tet 3.3931 MeV).
+
+**Item 6, the added (3/4) w_tet.** It is `kramers_scale / 2` with `kramers_scale = 3 w_tet / 2` (line 1011). It
+is not a rule for this nucleus alone: it is the light-nucleus pairing term `kramers_scale / √A` (line 793), which
+every even-even light nucleus gets, evaluated at A = 4. The bulk pairing is `3 w_tet / √A` (line 1079), twice as
+large: at A = 4 it would give 5.09 MeV instead of 2.54. So item 6 reduces to gap 6 of the pipeline note (the pairing
+strength), plus one more unexplained factor: why the light pairing is half the bulk pairing.
+
+**Item 3, share 1 when both ends have at most 3 neighbours.** In the alpha particle every bond lies in one
+tetrahedron and no octahedron, so the general rule gives share z q^(−1/2) = 0.5815 (with z = q³/(q² + 1); in the
+bulk z q^(−2) = 1/[2] = 0.4973 exactly). With that share the six bonds give 7.39 MeV instead of 12.70, and the bare
+tetrahedron is 21.90 MeV instead of 27.22. The special rule is therefore worth 5.32 MeV, more than three times the
+whole alpha deficit. For the bare tetrahedron with the exact pair Coulomb energy to reach 28.30 MeV with no pairing
+term, the bonds would need share 1.130: no value of the general rule reaches it.
+
+**What this means for the missing 0.34 MeV.** The rule that makes the alpha particle come close, share 1 at three
+neighbours, is the same kind of rule as the bulk share 1/[2] and cap 1/4 that the counting above points at. If one
+rule fixed the share from the number of neighbours, it would have to give 1 at three neighbours and about
+1.07 / [2] in the bulk. Nothing here derives such a rule; it is the next thing to look for.
