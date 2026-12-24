@@ -77,17 +77,21 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:hecke-radical-is-tl-kernel">en/quantum-observable-universe/#thm:hecke-radical-is-tl-kernel</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Theorem</span> <strong>The trace radical of the Hecke algebra is the Temperley--Lieb kernel, up to the involution <code class="language-math math-inline">\sigma_i \mapsto -\sigma_i^{-1}</code>.</strong> Let <code class="language-math math-inline">K</code> be a field of characteristic zero, let <code class="language-math math-inline">q \in K</code> be nonzero and not a root of
-unity, and let <code class="language-math math-inline">\delta = q + q^{-1}</code>. Let <code class="language-math math-inline">H_n(q)</code> be the Hecke algebra on generators
-<code class="language-math math-inline">\sigma_1, \dots, \sigma_n</code> with <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code>, let
+<p><span class="fa-block-kind">Theorem</span> <strong>The trace radical of the Hecke algebra is the Temperley--Lieb kernel, up to the involution <code class="language-math math-inline">\sigma_i \mapsto -\sigma_i^{-1}</code>.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code> a unit such that <code class="language-math math-inline">\delta = q + q^{-1}</code> is also a
+unit. Let <code class="language-math math-inline">n \geq 0</code>, and suppose that the sums <code class="language-math math-inline">1 + q^2 + q^4 + \cdots + q^{2(k-1)}</code> with
+<code class="language-math math-inline">3 \leq k \leq n + 2</code> are not zero divisors in <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">H_n(q)</code> be the Hecke algebra over <code class="language-math math-inline">R</code> on
+generators <code class="language-math math-inline">\sigma_1, \dots, \sigma_n</code> with <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code>, let
 <code class="language-math math-inline">\mathrm{rad} \subseteq H_n(q)</code> be the radical of the Markov trace at
 <code class="language-math math-inline">z = q^3/(q^2+1)</code>, and let <code class="language-math math-inline">\pi \colon H_n(q) \to TL_{n+1}(\delta)</code> be the quotient map
 with <code class="language-math math-inline">\pi(q\sigma_i + 1) = q\,e_i</code>. Let <code class="language-math math-inline">\theta</code> be the algebra involution of <code class="language-math math-inline">H_n(q)</code>
 with <code class="language-math math-inline">\theta(\sigma_i) = -\sigma_i^{-1} = (q - q^{-1}) - \sigma_i</code>. Then</p>
 <pre><code class="language-math math-display">  \ker \pi \;=\; \theta(\mathrm{rad}),</code></pre>
-<p>and <code class="language-math math-inline">H_n(q)/\mathrm{rad} \cong TL_{n+1}(\delta)</code> as <code class="language-math math-inline">K</code>-algebras, with
+<p>and <code class="language-math math-inline">H_n(q)/\mathrm{rad} \cong TL_{n+1}(\delta)</code> as <code class="language-math math-inline">R</code>-algebras, with
 <code class="language-math math-inline">\sigma_i + \mathrm{rad} \mapsto q - e_i</code>. The inclusion
-<code class="language-math math-inline">\ker \pi \subseteq \mathrm{rad}</code> fails for <code class="language-math math-inline">n = 2</code>.</p>
+<code class="language-math math-inline">\ker \pi \subseteq \mathrm{rad}</code> fails for <code class="language-math math-inline">n = 2</code> when <code class="language-math math-inline">R \neq 0</code>.</p>
+<p>Over a field the condition says that the sums are not zero. For <code class="language-math math-inline">q^2 \neq 1</code> this means
+<code class="language-math math-inline">q^{2k} \neq 1</code> for <code class="language-math math-inline">2 \leq k \leq n + 2</code>, so it holds for every <code class="language-math math-inline">n</code> when <code class="language-math math-inline">q</code> is not a root of
+unity.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 

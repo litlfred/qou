@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:q-exponential-taylor-regimes</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-exponential-taylor-regimes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-exponential-taylor-regimes",
+  "kind": "proof",
+  "title": "Proof of the convergence of the $q$-exponential series",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-taylor-regimes"
+  ],
+  "text": "q-exponential-taylor-regimes-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-q-exponential-taylor-regimes/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:q-exponential-taylor-regimes</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-exponential-taylor-regimes</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-exponential-taylor-regimes">en/quantum-observable-universe/#prf:q-exponential-taylor-regimes</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the convergence of the <code class="language-math math-inline">q</code>-exponential series.</strong> Off the unit circle the size of <code class="language-math math-inline">[n]_q</code> decides everything, and the ratio of two consecutive terms is enough. On the unit
+circle <code class="language-math math-inline">[n]_q</code> comes back near <code class="language-math math-inline">0</code> again and again, and the product <code class="language-math math-inline">[n]_q!</code> of many such factors is hard to estimate
+directly. The way out is to take a logarithm: the logarithm of the series has simple coefficients, with one small factor
+each, and it has the same radius.</p>
+<p><em>Items 1 and 2, the radius.</em> The quotient of the coefficients of <code class="language-math math-inline">x^{n+1}</code> and <code class="language-math math-inline">x^n</code> is <code class="language-math math-inline">1/[n+1]_q</code>, and
+<code class="language-math math-inline">(1 - q)[n]_q = 1 - q^n</code>. For <code class="language-math math-inline">\lvert q \rvert > 1</code> this gives
+<code class="language-math math-inline">\lvert [n]_q \rvert \geq (\lvert q \rvert^n - 1)/\lvert 1 - q \rvert \to \infty</code>, so the radius is infinite. For
+<code class="language-math math-inline">\lvert q \rvert &#x3C; 1</code> it gives <code class="language-math math-inline">[n]_q \to (1-q)^{-1}</code>, so the radius is <code class="language-math math-inline">\lvert 1 - q \rvert^{-1}</code>.</p>
+<p><em>Item 1, the order.</em> Take an integer <code class="language-math math-inline">m > 1/\varepsilon</code>. For <code class="language-math math-inline">\lvert x \rvert \geq 1</code> put <code class="language-math math-inline">y = \lvert x \rvert^{1/m}</code>. One term of
+the exponential series gives</p>
+<pre><code class="language-math math-display">  \lvert x \rvert^n = y^{mn} \leq (mn)!\; e^{y} \leq (mn)!\; e^{\lvert x \rvert^\varepsilon},</code></pre>
+<p>and for <code class="language-math math-inline">\lvert x \rvert \leq 1</code> the outer inequality is clear. So the sum is at most <code class="language-math math-inline">C e^{\lvert x \rvert^\varepsilon}</code> with
+<code class="language-math math-inline">C = \sum_n (mn)! / \lvert [n]_q! \rvert</code>. This <code class="language-math math-inline">C</code> is finite: the quotient of consecutive terms is at most
+<code class="language-math math-inline">(m(n+1))^m / \lvert [n+1]_q \rvert</code>, a polynomial over an exponentially growing sequence.</p>
+<p><em>Item 2, the asymptotics.</em> Let <code class="language-math math-inline">P_n = (1-q) \cdots (1-q^n) = (1-q)^n [n]_q!</code>. The product <code class="language-math math-inline">(q;q)_\infty</code> converges absolutely
+and has no zero factor, so it is not <code class="language-math math-inline">0</code>. The <code class="language-math math-inline">P_n</code> are bounded, for example by
+<code class="language-math math-inline">B = \prod_{k \geq 1} (1 + \lvert q \rvert^k)</code>, and
+<code class="language-math math-inline">\lvert P_n - P_{n+1} \rvert = \lvert P_n \rvert\, \lvert q \rvert^{n+1} \leq B \lvert q \rvert^{n+1}</code>. Summing the geometric series,
+<code class="language-math math-inline">\lvert P_n - (q;q)_\infty \rvert \leq B \lvert q \rvert^{n+1} / (1 - \lvert q \rvert)</code>.</p>
+<p><em>Item 3.</em> As <code class="language-math math-inline">1/[n]_q! = (1-q)^n / P_n</code>, the identity <code class="language-math math-inline">\exp_q(x) = C((1-q)x)</code> holds with the series <code class="language-math math-inline">C</code> below, and rescaling <code class="language-math math-inline">x</code> divides the
+radius by <code class="language-math math-inline">\lvert 1 - q \rvert</code>. So it is enough to show that</p>
+<pre><code class="language-math math-display">  C(x) = \sum_{n \geq 0} \frac{x^n}{P_n} \qquad\text{and}\qquad L(x) = \sum_{n \geq 1} \frac{x^n}{1 - q^n}</code></pre>
+<p>have the same radius, since that of <code class="language-math math-inline">L</code> is <code class="language-math math-inline">\liminf \lvert 1 - q^n \rvert^{1/n}</code> by the root formula. Three identities of formal
+power series are used.</p>
+<ul>
+<li><code class="language-math math-inline">(1 - x)\, C(x) = C(qx)</code>, because <code class="language-math math-inline">(1 - q^n)/P_n = 1/P_{n-1}</code>.</li>
+<li><code class="language-math math-inline">C(x)\, D(x) = 1</code> for <code class="language-math math-inline">D(x) = \sum_n (-1)^n q^{\binom n2} x^n / P_n</code>. In the same way <code class="language-math math-inline">D(x) = (1-x)\, D(qx)</code>, so
+<code class="language-math math-inline">F = C D</code> satisfies <code class="language-math math-inline">F(qx) = F(x)</code>. Its coefficients satisfy <code class="language-math math-inline">(q^n - 1) F_n = 0</code>, so <code class="language-math math-inline">F</code> is its constant term <code class="language-math math-inline">1</code>.</li>
+<li><code class="language-math math-inline">x\, C'(x) = L(x)\, C(x)</code>. Let <code class="language-math math-inline">W = x\, C'(x)\, D(x)</code>. Applying <code class="language-math math-inline">x\,\frac{d}{dx}</code> to the first identity and multiplying by
+<code class="language-math math-inline">D(qx) = D(x)/(1-x)</code> gives <code class="language-math math-inline">W(qx) = W(x) - x/(1-x)</code>. So <code class="language-math math-inline">(1 - q^n) W_n = 1</code> for <code class="language-math math-inline">n \geq 1</code>, and <code class="language-math math-inline">W_0 = 0</code>; that is
+<code class="language-math math-inline">W = L</code>. Multiply by <code class="language-math math-inline">C</code>.</li>
+</ul>
+<p>Now let <code class="language-math math-inline">a_n = 1/\lvert P_n \rvert</code> and <code class="language-math math-inline">b_n = 1/\lvert 1 - q^n \rvert</code>. As <code class="language-math math-inline">\lvert q \rvert = 1</code>, the coefficients of <code class="language-math math-inline">D</code> also have
+absolute values <code class="language-math math-inline">a_n</code>. This is the point at which the unit circle is used.</p>
+<p><em>The radius of <code class="language-math math-inline">L</code> is at least that of <code class="language-math math-inline">C</code>.</em> Let <code class="language-math math-inline">r &#x3C; r'</code> be smaller than the radius of <code class="language-math math-inline">C</code>, so that <code class="language-math math-inline">a_n r'^n</code> is bounded.
+Then <code class="language-math math-inline">\sum_n n\, a_n r^n</code> converges and <code class="language-math math-inline">a_n r^n</code> is bounded. The coefficients of <code class="language-math math-inline">L = (x C')\, D</code> satisfy
+<code class="language-math math-inline">b_n r^n \leq \sum_{k+j=n} (k\, a_k r^k)(a_j r^j)</code>, which is bounded.</p>
+<p><em>The radius of <code class="language-math math-inline">C</code> is at least that of <code class="language-math math-inline">L</code>.</em> Let <code class="language-math math-inline">r</code> be smaller than the radius of <code class="language-math math-inline">L</code>, so that <code class="language-math math-inline">K = \sum_n b_n r^n</code> is
+finite. From <code class="language-math math-inline">x C' = L C</code>, the numbers <code class="language-math math-inline">A_n = a_n r^n</code> satisfy</p>
+<pre><code class="language-math math-display">  n\, A_n \leq \sum_{k=1}^{n} b_k r^k\, A_{n-k} \leq K \max_{j &#x3C; n} A_j .</code></pre>
+<p>For <code class="language-math math-inline">n \geq K</code> this gives <code class="language-math math-inline">A_n \leq \max_{j&#x3C;n} A_j</code>. So <code class="language-math math-inline">(A_n)</code> is bounded.</p>
+<p><em>The bound.</em> <code class="language-math math-inline">\lvert 1 - q^n \rvert \leq 2</code> and <code class="language-math math-inline">2^{1/n} \to 1</code>, so the lower limit is at most <code class="language-math math-inline">1</code>.</p>
+<p><em>Item 4.</em> Let <code class="language-math math-inline">\lVert t \rVert</code> be the distance from <code class="language-math math-inline">t</code> to the nearest integer. As
+<code class="language-math math-inline">\lvert 1 - e^{2\pi i t} \rvert = 2\, \lvert \sin \pi t \rvert</code>, it lies between <code class="language-math math-inline">4 \lVert t \rVert</code> and <code class="language-math math-inline">2\pi \lVert t \rVert</code>. If <code class="language-math math-inline">\theta</code> is
+Diophantine, then <code class="language-math math-inline">4c\, n^{-\tau} \leq \lvert 1 - q^n \rvert \leq 2</code>, and the <code class="language-math math-inline">n</code>-th roots of both bounds tend to <code class="language-math math-inline">1</code>.</p>
+<p>For the second part let <code class="language-math math-inline">U_N</code> be the set of the <code class="language-math math-inline">\theta</code> with <code class="language-math math-inline">\lVert n\theta \rVert &#x3C; (N+1)^{-n}</code> for some <code class="language-math math-inline">n > N</code>. It is open, and it
+contains every rational number <code class="language-math math-inline">p/d</code>: take <code class="language-math math-inline">n = d(N+1)</code>. So <code class="language-math math-inline">U_N</code> is open and dense, and by Baire's theorem the
+intersection of all <code class="language-math math-inline">U_N</code> with the irrational numbers, a dense <code class="language-math math-inline">G_\delta</code> set, is dense. For <code class="language-math math-inline">\theta</code> in it and every <code class="language-math math-inline">N</code> there is
+<code class="language-math math-inline">n > N</code> with <code class="language-math math-inline">\lvert 1 - q^n \rvert^{1/n} \leq (2\pi)^{1/n}/(N+1) \leq 2\pi/(N+1)</code>. So the lower limit is <code class="language-math math-inline">0</code>.</p>
+<p><em>Item 5.</em> Reversing the order of summation, <code class="language-math math-inline">[n+1]_q = q^n [n+1]_{q^{-1}}</code>. The product over <code class="language-math math-inline">n</code> is the first formula. As
+<code class="language-math math-inline">q \to \infty</code>, <code class="language-math math-inline">[n]_{q^{-1}}! \to [n]_0! = 1</code>. At <code class="language-math math-inline">q = 1</code>, <code class="language-math math-inline">[n]_1 = n</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor-regimes-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor-regimes-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:q-exponential-taylor-regimes</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the convergence of the $q$-exponential series</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-q-exponential-taylor-regimes</dd>
+<dt>text</dt><dd>q-exponential-taylor-regimes-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -22,9 +22,10 @@
   ],
   "label": "rem:fivetwo-bar-odd-arithmetic-home",
   "kind": "remark",
-  "title": "The bar-odd channel of $5_2$ is confined to the $\\sqrt{-23}$ line, and chirality is why the question is asked on $5_2$ rather than $4_1$",
+  "title": "The bar-odd channel of $5_2$ is confined to $\\mathbb{Q}(\\xi_3)\\cdot\\sqrt{-23}$, and chirality is why the question is asked on $5_2$ rather than $4_1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
     "papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
@@ -71,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-fivetwo-bar-odd-arithmetic-home</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:fivetwo-bar-odd-arithmetic-home">en/quantum-observable-universe/#rem:fivetwo-bar-odd-arithmetic-home</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark B.13</span> <strong>The bar-odd channel of <code class="language-math math-inline">5_2</code> is confined to the <code class="language-math math-inline">\sqrt{-23}</code> line, and chirality is why the question is asked on <code class="language-math math-inline">5_2</code> rather than <code class="language-math math-inline">4_1</code>.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a> <code class="language-math math-inline">q \mapsto q^{-1}</code> acts on the three embeddings of the <code class="language-math math-inline">5_2</code>
+<p><span class="fa-block-kind">Remark B.14</span> <strong>The bar-odd channel of <code class="language-math math-inline">5_2</code> is confined to <code class="language-math math-inline">\mathbb{Q}(\xi_3)\cdot\sqrt{-23}</code>, and chirality is why the question is asked on <code class="language-math math-inline">5_2</code> rather than <code class="language-math math-inline">4_1</code>.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-bar-involution">bar involution</a> <code class="language-math math-inline">q \mapsto q^{-1}</code> acts on the three embeddings of the <code class="language-math math-inline">5_2</code>
 trace field by exchanging the complex-conjugate pair <code class="language-math math-inline">\xi_1 \leftrightarrow
 \bar{\xi_1}</code> and fixing the real embedding <code class="language-math math-inline">\xi_3</code>. That single observation
 fixes where a bar-odd datum can live, and it is stated separately from the
@@ -82,27 +83,29 @@ coefficient, a period. The two combinations</p>
 <pre><code class="language-math math-display">P^{\mathrm{even}} = P(\xi_1) + P(\bar{\xi_1}), \qquad
 P^{\mathrm{odd}} = P(\xi_1) - P(\bar{\xi_1})</code></pre>
 <p>behave differently under the bar. The even combination is real and is what a
-Galois trace over the conjugate pair sees; the odd combination is purely
-imaginary and lies on the <code class="language-math math-inline">\sqrt{-23}</code> axis of <code class="language-math math-inline">K \otimes \mathbb{C}</code>, since
-<code class="language-math math-inline">\sqrt{-23}</code> generates the quadratic resolvent that <code class="language-math math-inline">A_3</code> fixes.</p>
-<p><strong>The bar-even channel is the
-one a symmetric pairing can reach; the bar-odd channel is confined to a single
-line, and that line is determined by the discriminant of the trace field.</strong></p>
+Galois trace over the conjugate pair sees. The odd combination is purely
+imaginary. When <code class="language-math math-inline">P</code> is a polynomial with rational coefficients evaluated at the
+embedding, <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-cubic-field">the arithmetic of the cubic field</a>
+says more. By its item 5,</p>
+<pre><code class="language-math math-display">P^{\mathrm{odd}} \;\in\; \mathbb{Q}(\xi_3)\cdot\sqrt{-23},</code></pre>
+<p>a space of dimension <code class="language-math math-inline">3</code> over <code class="language-math math-inline">\mathbb{Q}</code>. By its item 6, <code class="language-math math-inline">P^{\mathrm{odd}}</code> is
+never a non-zero rational multiple of <code class="language-math math-inline">\sqrt{-23}</code> itself. For example
+<code class="language-math math-inline">\xi_1 - \bar{\xi_1} = z\sqrt{-23}</code> with <code class="language-math math-inline">z \in \mathbb{Q}(\xi_3)</code> irrational.</p>
+<p><strong>The bar-even channel is the one a symmetric pairing can reach. The bar-odd
+channel is confined to <code class="language-math math-inline">\mathbb{Q}(\xi_3)\cdot\sqrt{-23}</code>, and both factors are
+read off from the trace field: its real embedding and its discriminant.</strong></p>
 <p><strong>Why <code class="language-math math-inline">5_2</code> rather than <code class="language-math math-inline">4_1</code></strong></p>
 <p>For an amphichiral knot the mirror is the knot itself, so the Jones polynomial
 satisfies <code class="language-math math-inline">J_{K^{*}}(q) = J_K(q^{-1}) = J_K(q)</code> and the bar-odd part vanishes
 identically. The figure-eight <code class="language-math math-inline">4_1</code> is amphichiral; its bar-odd channel is
 empty for a structural reason.</p>
 <p><code class="language-math math-inline">5_2</code> is chiral. Its bar-odd channel is not forced to vanish, which is why it is
-the knot the odd-channel question has to be asked on. The trace-field degree
-tracks the same distinction: <code class="language-math math-inline">4_1</code> has the quadratic <code class="language-math math-inline">\mathbb{Q}(\sqrt{-3})</code> and
-<code class="language-math math-inline">5_2</code> the cubic of discriminant <code class="language-math math-inline">-23</code>, with a genuine complex-conjugate pair to
-separate.</p>
+the knot the odd-channel question has to be asked on.</p>
 <p><strong>What is and is not settled</strong></p>
-<p>Settled: the <em>location</em>. Any bar-odd datum assembled from the conjugate pair
-lies on the <code class="language-math math-inline">\sqrt{-23}</code> line. This is a consequence of the field structure
-alone and needs no analytic input.</p>
-<p>Not settled: the <em>value</em>. Locating the line does not evaluate anything on it,
+<p>Settled: the <em>location</em>. A bar-odd datum with rational coefficients assembled
+from the conjugate pair lies in <code class="language-math math-inline">\mathbb{Q}(\xi_3)\cdot\sqrt{-23}</code>. This is a
+consequence of the field structure alone and needs no analytic input.</p>
+<p>Not settled: the <em>value</em>. Locating the space does not evaluate anything in it,
 and no bar-odd action value is asserted here or in the propositions this remark
 interprets. The sum rule
 (<a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-saddle-sum-rule">The <code class="language-math math-inline">5_2</code> saddle sum rule</a>) is symmetric in
@@ -111,8 +114,8 @@ leaves the odd one open.</p>
 <p><strong>Alexander layer versus geometric layer</strong></p>
 <p>The bar-odd channel's arithmetic home is not <code class="language-math math-inline">\mathbb{Q}(\sqrt{-7})</code>, the
 field one would infer from <code class="language-math math-inline">\det(5_2) = 7</code>. That is the Alexander layer, not
-the geometric one, and it cannot be a subfield of a cubic. The line is
-<code class="language-math math-inline">\sqrt{-23}</code>, already visible in the <code class="language-math math-inline">\sigma</code>-pair data.</p>
+the geometric one, and it is not a subfield of the trace field or of its splitting field. The
+quadratic field of the geometric layer is <code class="language-math math-inline">\mathbb{Q}(\sqrt{-23})</code>.</p>
 <p>The lesson generalises to a question to ask of any such claim: <em>which layer of
 the knot is this field attached to?</em> Abelian invariants — the
 determinant, the Alexander polynomial, the branched cover — carry one field;
@@ -127,8 +130,8 @@ coincide for no general reason.</p>
 <dl>
 <dt>label</dt><dd>rem:fivetwo-bar-odd-arithmetic-home</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>The bar-odd channel of $5_2$ is confined to the $\sqrt{-23}$ line, and chirality is why the question is asked on $5_2$ rather than $4_1$</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule</li></ul></dd>
+<dt>title</dt><dd>The bar-odd channel of $5_2$ is confined to $\mathbb{Q}(\xi_3)\cdot\sqrt{-23}$, and chirality is why the question is asked on $5_2$ rather than $4_1$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-saddle-sum-rule</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field</dd>
 <dt>tags</dt><dd><ul><li>five-two</li><li>bar-odd</li><li>bar-involution</li><li>chirality</li><li>amphichiral</li><li>trace-field</li></ul></dd>
 <dt>text</dt><dd>fivetwo-bar-odd-arithmetic-home.md</dd>

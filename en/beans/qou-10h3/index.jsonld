@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-10h3",
   "dcterms:title": "Prove cited result bost-connes1995#proposition:18 (no reference key) in Lean",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-23T17:29:35Z",
-  "dcterms:modified": "2026-12-23T17:34:13Z",
+  "dcterms:modified": "2026-12-23T21:56:29Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-10h3--prove-cited-result-bost-connes1995proposition18-no.md"
   },
-  "dcterms:description": "Cited result `bost-connes1995#proposition:18` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `MathlibExt/BostConnesCited.lean`\nDeclarations: `BostConnes.BostConnesProp18`\n\nStatement as extracted (may be garbled by PDF extraction): \n\n## Done when\n- [ ] A theorem with no `sorry` or axiom states the result, over a commutative ring where the result allows it (owner rule 2026-12-23), and carries `Cited result: bost-connes1995#proposition:18` in its doc comment.\n- [ ] `cited-result-audit.py` reports it as **proved**.\n\nNo empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.\n\n\n## 2026-12-23 lane 3\nAlready proved on main; only the doc-comment link was on the statement def. Branch claude/lane3-cited-links-1798047062 moves the link onto the proving theorem (cited-result-audit: proved). Complete when that merges."
+  "dcterms:description": "Cited result `bost-connes1995#proposition:18` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `MathlibExt/BostConnesCited.lean`\nDeclarations: `BostConnes.BostConnesProp18`\n\nStatement as extracted (may be garbled by PDF extraction): \n\n## Done when\n- [ ] A theorem with no `sorry` or axiom states the result, over a commutative ring where the result allows it (owner rule 2026-12-23), and carries `Cited result: bost-connes1995#proposition:18` in its doc comment.\n- [ ] `cited-result-audit.py` reports it as **proved**.\n\nNo empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-12-22/round5/cited-34-unproved.tsv. Filed by lane 3 (session https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW) at the request of the lane 1 thread.\n\n\n## 2026-12-23 lane 3\nAlready proved on main; only the doc-comment link was on the statement def. Branch claude/lane3-cited-links-1798047062 moves the link onto the proving theorem (cited-result-audit: proved). Complete when that merges.\n\n\n2026-12-23 lane 3: PR 18488 (branch claude/lane3-cited-links-1798047062) merged."
 }

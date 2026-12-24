@@ -4,6 +4,55 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "arxiv-hep-th-9310164v2#example:3.5",
+   "kind": "example",
+   "number": "3.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidsAndKnots.BarrettWestburyBorel.example_3_5",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/BarrettWestburyBorel.lean",
+      "line": 545
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.BarrettWestburyBorel",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.BarrettWestburyBorel/QOU.BraidsAndKnots.BarrettWestburyBorel.example_3_5",
+     "description": {
+      "layer": "L2",
+      "text": "**Barrett–Westbury, Example 3.5**, over any commutative ring `F` with `4r ≠ 0`, for a root `s`\nof `Φ_{2r}`, `r > 1`. The algebra `B` on `X`, `K` with `K X = s X K`, `K^{4r} = 1`, `X^r = 0` is a\nfinitely generated module and a Hopf algebra with the stated `Δ`, `ε`, `γ`. The element `w = K²`\nsatisfies conditions (1)–(4) of a spherical Hopf algebra. The trace condition (5) fails."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "12-12",
+   "section": "Page 12",
+   "sectionFile": "sections/page-012.md",
+   "block": "ex-page-012-04",
+   "excerpt": {
+    "text": "This is an example of a ﬁnite dimensional Hopf algebra over C which satisﬁes all the conditions for a spherical Hopf algebra except that the left and right traces are distinct. This example is the quantised enveloping algebra of the Borel subalgebra of SL2(C).",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-hep-th-9310164v2/example-3-5.png",
+    "page": 12,
+    "width": 955,
+    "height": 277,
+    "truncated": false,
+    "context": [
+     5,
+     0
+    ],
+    "marked": true
+   }
+  },
+  {
    "claim": "arxiv-hep-th-9310164v2#proposition:3.6",
    "kind": "proposition",
    "number": "3.6",
@@ -141,10 +190,17 @@
    {
     "claim": "arxiv-hep-th-9310164v2#example:3.5",
     "kind": "example",
-    "status": "none",
+    "status": "proved",
     "number": "3.5",
     "pages": "12-12",
-    "block": "ex-page-012-04"
+    "block": "ex-page-012-04",
+    "lean": [
+     {
+      "name": "QOU.BraidsAndKnots.BarrettWestburyBorel.example_3_5",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.BarrettWestburyBorel/QOU.BraidsAndKnots.BarrettWestburyBorel.example_3_5"
+     }
+    ]
    },
    {
     "claim": "arxiv-hep-th-9310164v2#proposition:3.6",
@@ -184,9 +240,9 @@
    }
   ],
   "tally": {
-   "proved": 1,
+   "proved": 2,
    "paper-cited": 8,
-   "none": 3
+   "none": 2
   },
   "notListed": {
    "remark": 4
@@ -197,17 +253,17 @@
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/notation"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/notation"
     }
    ]
   }

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wl21",
+  "dcterms:title": "Prove Wenzl 1988, Lemma 2.1 (i)-(vi) in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T23:07:48Z",
+  "dcterms:modified": "2026-12-23T23:07:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wl21--prove-wenzl-lemma-2-1.md"
+  },
+  "dcterms:description": "Lane R5-N1 (issue #17388). `BraidKnotOctonion/WenzlPath/Corollary.lean` cites Lemma 2.1 on the coefficients a_d(q); the parts it\nuses are proved there, the full statement is not.\n\n## Done when\n\n- [ ] (i), (ii), (iii), (vi) over a commutative ring\n- [ ] (iv) over an ordered field, (v) for q on the unit circle\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

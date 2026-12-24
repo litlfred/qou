@@ -81,15 +81,21 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  E(\epsilon_1, \epsilon_2, \epsilon_3) \;:=\; e^{\epsilon_1}(\sigma_1)\, e^{\epsilon_2}(\sigma_3)\, e^{\epsilon_3}(\sigma_5).</code></pre>
 <p><em>Then:</em></p>
 <ol>
-<li><em>(Disjoint strand pairs.) The strand pairs <code class="language-math math-inline">\{1,2\}, \{3,4\}, \{5,6\}</code> on which <code class="language-math math-inline">\sigma_1, \sigma_3, \sigma_5</code> act are pairwise disjoint and their union is <code class="language-math math-inline">\{1, \dots, 6\}</code>.</em></li>
-<li><em>(Pure-pattern idempotents.) The eight elements <code class="language-math math-inline">E(\epsilon_1, \epsilon_2, \epsilon_3)</code> are idempotent and pairwise orthogonal, and their sum is <code class="language-math math-inline">1</code>.</em></li>
-<li><em>(Six-pattern decomposition.) The six patterns other than <code class="language-math math-inline">(s,s,s)</code> and <code class="language-math math-inline">(a,a,a)</code> satisfy</em>
+<li>
+<p><em>(Disjoint strand pairs.) The strand pairs <code class="language-math math-inline">\{1,2\}, \{3,4\}, \{5,6\}</code> on which <code class="language-math math-inline">\sigma_1, \sigma_3, \sigma_5</code> act are pairwise disjoint and their union is <code class="language-math math-inline">\{1, \dots, 6\}</code>.</em></p>
+</li>
+<li>
+<p><em>(Pure-pattern idempotents.) The eight elements <code class="language-math math-inline">E(\epsilon_1, \epsilon_2, \epsilon_3)</code> are idempotent and pairwise orthogonal, and their sum is <code class="language-math math-inline">1</code>.</em></p>
+</li>
+<li>
+<p><em>(Six-pattern decomposition.) The six patterns other than <code class="language-math math-inline">(s,s,s)</code> and <code class="language-math math-inline">(a,a,a)</code> satisfy</em></p>
 <pre><code class="language-math math-display">  \sum_{(\epsilon_1, \epsilon_2, \epsilon_3) \neq (s,s,s),\,(a,a,a)} E(\epsilon_1, \epsilon_2, \epsilon_3) \;=\; 1 - E(s,s,s) - E(a,a,a).</code></pre>
 </li>
-<li><em>(Closure invariants of the carrier powers.) For <code class="language-math math-inline">k = 2, 3, 4</code>, the word <code class="language-math math-inline">\sigma^{2k}</code> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_2</code> of a single strand pair induces the identity permutation of the strand endpoints, so its closure has two components, and its writhe is <code class="language-math math-inline">2k</code>.</em></li>
-</ol>
-<p><strong>Computed tableau multiplicities</strong></p>
-<p>Enumerating the <code class="language-math math-inline">76</code> standard Young tableaux of size <code class="language-math math-inline">6</code> and classifying each of <code class="language-math math-inline">\sigma_1, \sigma_3, \sigma_5</code> on the Hoefsmit seminormal basis vector as sym, alt or mixed gives exactly <code class="language-math math-inline">20</code> tableaux on which all three act diagonally. Their sym/alt patterns occur with multiplicities</p>
+<li>
+<p><em>(Closure invariants of the carrier powers.) For <code class="language-math math-inline">k = 2, 3, 4</code>, the word <code class="language-math math-inline">\sigma^{2k}</code> in the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> <code class="language-math math-inline">B_2</code> of a single strand pair induces the identity permutation of the strand endpoints, so its closure has two components, and its writhe is <code class="language-math math-inline">2k</code>.</em></p>
+</li>
+<li>
+<p><em>(Tableau multiplicities.) For a standard tableau <code class="language-math math-inline">T</code> with six cells and <code class="language-math math-inline">k \in \{1, 3, 5\}</code>, let <code class="language-math math-inline">d_k = c(T, k{+}1) - c(T, k)</code> be the axial distance of <a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">the seminormal form</a>. The entries <code class="language-math math-inline">k</code> and <code class="language-math math-inline">k+1</code> of <code class="language-math math-inline">T</code> cannot be exchanged exactly when <code class="language-math math-inline">d_k = 1</code> (same row) or <code class="language-math math-inline">d_k = -1</code> (same column). This holds for all three <code class="language-math math-inline">k</code> for exactly <code class="language-math math-inline">20</code> tableaux <code class="language-math math-inline">T</code>. Writing <code class="language-math math-inline">s</code> for <code class="language-math math-inline">d_k = 1</code> and <code class="language-math math-inline">a</code> for <code class="language-math math-inline">d_k = -1</code>, the patterns of <code class="language-math math-inline">(d_1, d_3, d_5)</code> occur with multiplicities</em></p>
 <table>
 <thead>
 <tr>
@@ -116,7 +122,9 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 </tbody>
 </table>
-<p>These counts are computed (by enumerating standard tableaux and eigenvalue classes); they are not derived in closed form.</p>
+</li>
+</ol>
+<p>In the seminormal form <code class="language-math math-inline">\sigma_k</code> acts on the basis vector <code class="language-math math-inline">v_T</code> of such a tableau by the scalar <code class="language-math math-inline">q</code> when <code class="language-math math-inline">d_k = 1</code> and by <code class="language-math math-inline">-q^{-1}</code> when <code class="language-math math-inline">d_k = -1</code>. So item 5 counts the basis vectors on which all three elements act diagonally, by the pure pattern <code class="language-math math-inline">E(\epsilon_1, \epsilon_2, \epsilon_3)</code> that fixes them.</p>
 <p>The naming of the six patterns and of the carrier powers <code class="language-math math-inline">\sigma_1^4, \sigma_3^6, \sigma_5^8</code> as the electroweak carriers <code class="language-math math-inline">W, Z, H</code>, together with the minimality of <code class="language-math math-inline">n = 6</code>, the interface-knot refinement, the dimension-collapse resolution, the Plancherel-weight special case and the <code class="language-math math-inline">N_v</code> implication, is collected in
 <a href="../../../../../en/quantum-observable-universe/#rem:hoefsmit-ew-cell-content-context">the Hoefsmit cell-content context</a>.</p>
 </div>

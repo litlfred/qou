@@ -3068,6 +3068,22 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/generalised-markov-traces-and-jucys-murphy-element"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/artin1925",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Theorie der Zöpfe",
+      "dcterms:creator": [
+        "Artin, Emil"
+      ],
+      "dcterms:issued": "1925",
+      "dcterms:isPartOf": "Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg",
+      "bibo:volume": "4",
+      "bibo:pages": "47-72",
+      "bibo:doi": "10.1007/BF02950718"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/artin1964-gamma-function",
       "@type": [
         "fabio:Work",

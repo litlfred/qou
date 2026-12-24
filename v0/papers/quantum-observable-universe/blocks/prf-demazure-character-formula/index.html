@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:demazure-character-formula</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-demazure-character-formula",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:demazure-character-formula",
+  "kind": "proof",
+  "title": "Proof of Demazure's character formula by standard products of minors",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-demazure-character-formula"
+  ],
+  "cites": [
+    "references/fulton1997"
+  ],
+  "text": "demazure-character-formula-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-demazure-character-formula/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:demazure-character-formula</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-demazure-character-formula</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:demazure-character-formula">en/quantum-observable-universe/#prf:demazure-character-formula</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Demazure's character formula by standard products of minors.</strong> The coordinate of <code class="language-math math-inline">b \cdot e_w</code> at <code class="language-math math-inline">e_T</code> is a product of minors,</p>
+<pre><code class="language-math math-display">  p_T(b\,w) = \prod_{j=1}^{r} p_{C_j}(b\,w), \qquad p_C(g) = \det\bigl(g_{c,\,l}\bigr)_{c \in C,\; l \leq \lvert C \rvert} ,</code></pre>
+<p>where <code class="language-math math-inline">b\,w</code> is the matrix with the columns <code class="language-math math-inline">b e_{w(1)}, \dots, b e_{w(n)}</code>. So the formula is a statement on the functions <code class="language-math math-inline">p_T</code> on the <em>cell</em> of <code class="language-math math-inline">w</code>, the set of the
+<code class="language-math math-inline">b\,w</code> with <code class="language-math math-inline">b</code> upper triangular without zeros on the diagonal: those with <code class="language-math math-inline">T \in B_w</code> are a basis of the span of all of them. Independence can be read off from one leading
+minor at a time. Spanning is harder: a relation that holds for all matrices expresses <code class="language-math math-inline">p_T</code> by products that need not be standard below <code class="language-math math-inline">w</code>. The proof starts from the case where the cells of all permutations are
+allowed and cuts down to <code class="language-math math-inline">w</code> one column length at a time; independence is what makes each cut exact.</p>
+<p>For subsets <code class="language-math math-inline">D</code>, <code class="language-math math-inline">C</code> of <code class="language-math math-inline">\{1, \dots, n\}</code> write <code class="language-math math-inline">D \preceq C</code> if, for every <code class="language-math math-inline">m</code>, <code class="language-math math-inline">D</code> has at least as many elements below <code class="language-math math-inline">m</code> as <code class="language-math math-inline">C</code>. For sets of equal size this means that the <code class="language-math math-inline">i</code>-th smallest
+element of <code class="language-math math-inline">D</code> is at most that of <code class="language-math math-inline">C</code> for all <code class="language-math math-inline">i</code>. Two facts are used throughout.</p>
+<ul>
+<li><em>(a)</em> On the cell of <code class="language-math math-inline">\tau</code> let <code class="language-math math-inline">C = \tau(\{1, \dots, k\})</code>. Then <code class="language-math math-inline">p_C</code> has no zero there, and a minor <code class="language-math math-inline">p_D</code> with <code class="language-math math-inline">\lvert D \rvert = k</code> that is not zero there has
+<code class="language-math math-inline">D \preceq C</code>. Indeed, a nonzero term of the determinant matches each element of <code class="language-math math-inline">D</code> to an element of <code class="language-math math-inline">C</code> that is at least as large.</li>
+<li><em>(b)</em> <code class="language-math math-inline">u \leq v</code> in the Bruhat order exactly when <code class="language-math math-inline">u(\{1,\dots,k\}) \preceq v(\{1,\dots,k\})</code> for all <code class="language-math math-inline">k</code>.</li>
+</ul>
+<p><strong>Step 1: smaller cells.</strong> <em>Over an infinite domain, let <code class="language-math math-inline">F</code> be a combination of products <code class="language-math math-inline">p_T</code> of the given sizes. If <code class="language-math math-inline">F</code> is zero on the cell of <code class="language-math math-inline">w</code>, it is zero on the cell of every
+<code class="language-math math-inline">u \leq w</code>.</em> The products <code class="language-math math-inline">p_T</code> change by one common factor when a multiple of an earlier column is added to a scaled later one. Use induction along <code class="language-math math-inline">w = s_i u > u</code>. The columns
+<code class="language-math math-inline">b e_i</code> and <code class="language-math math-inline">b e_{i+1}</code> stand in this order in <code class="language-math math-inline">b\,u</code>. Replace <code class="language-math math-inline">b e_i</code> by <code class="language-math math-inline">b e_i + t\, b e_{i+1}</code>. For <code class="language-math math-inline">t \neq 0</code> subtract this new column from <code class="language-math math-inline">t</code> times the later column <code class="language-math math-inline">b e_{i+1}</code>, which leaves <code class="language-math math-inline">-b e_i</code> in
+the later place. This is a column operation of the allowed kind, and the result is a point of the cell of <code class="language-math math-inline">w</code>, so <code class="language-math math-inline">F</code> is zero
+at it. As <code class="language-math math-inline">F</code> is a polynomial in <code class="language-math math-inline">t</code>, it is zero at <code class="language-math math-inline">t = 0</code> too. So <code class="language-math math-inline">F</code> is zero on the cell of <code class="language-math math-inline">u</code>. The same column operation shows that for each upper triangular <code class="language-math math-inline">b</code> the function <code class="language-math math-inline">g \mapsto F(b\, s_i\, g)</code> is zero on the
+cell of <code class="language-math math-inline">u</code>. This function is again a combination of products <code class="language-math math-inline">p_T</code> of the given sizes, because by the Cauchy–Binet formula a minor <code class="language-math math-inline">p_C(a g)</code> is a combination of the minors <code class="language-math math-inline">p_D(g)</code> with <code class="language-math math-inline">\lvert D \rvert = \lvert C \rvert</code>.
+By induction both functions are zero on the cells below <code class="language-math math-inline">u</code>. By the lifting property of the Bruhat order, a permutation below <code class="language-math math-inline">w</code> is either below <code class="language-math math-inline">u</code> or <code class="language-math math-inline">s_i</code> times one below <code class="language-math math-inline">u</code>.</p>
+<p><strong>Step 2: independence.</strong> <em>Let <code class="language-math math-inline">Z \subseteq S_n</code>. Over an infinite domain, the <code class="language-math math-inline">p_T</code> with <code class="language-math math-inline">T \in \bigcup_{\tau \in Z} B_\tau</code> are linearly independent on the cells of <code class="language-math math-inline">Z</code>.</em> Take a relation and, among the
+sequences with a nonzero coefficient, one whose first set <code class="language-math math-inline">C</code> is lowest. By Step 1 the relation holds on the cells of the <code class="language-math math-inline">\tau</code> that lie below an element of <code class="language-math math-inline">Z</code> and have
+<code class="language-math math-inline">\tau(\{1,\dots,k_1\}) = C</code>. By (a) only sequences with first set <code class="language-math math-inline">C</code> survive there, and the common factor <code class="language-math math-inline">p_C</code> has no zero. What is left is a relation for the sizes <code class="language-math math-inline">k_2, \dots, k_r</code>, so all
+its coefficients are zero by induction, a contradiction.</p>
+<p><strong>Step 3: all matrices.</strong> <em>Over <code class="language-math math-inline">\mathbb{Z}</code>, every <code class="language-math math-inline">p_T</code> has a nonzero integer multiple that is a combination of the <code class="language-math math-inline">p_S</code> with <code class="language-math math-inline">S \in B_{w_0}</code>, as functions of all matrices.</em> Order the sizes so that they
+decrease. If <code class="language-math math-inline">C_j \not\preceq C_{j+1}</code> for neighbours, there is an <code class="language-math math-inline">m</code> such that <code class="language-math math-inline">C_{j+1}</code> has more elements below <code class="language-math math-inline">m</code> than <code class="language-math math-inline">C_j</code>. Choose the rows of <code class="language-math math-inline">C_j</code> that are at least <code class="language-math math-inline">m</code> and the rows of <code class="language-math math-inline">C_{j+1}</code>
+below <code class="language-math math-inline">m</code>. These are more than <code class="language-math math-inline">\lvert C_j \rvert</code> rows. The alternating sum of <code class="language-math math-inline">p_{C_j}\, p_{C_{j+1}}</code> over all permutations of the chosen rows is an alternating form in more than <code class="language-math math-inline">\lvert C_j \rvert</code> vectors of
+length <code class="language-math math-inline">\lvert C_j \rvert</code>, so it is zero <span class="cite" data-keys="fulton1997">[<a href="../../../../../en/folio-assistant-core/bibliography/references/fulton1997/">Fulton 1997</a>, §8.1]</span>. The permutations that keep both sets of rows give a positive multiple of <code class="language-math math-inline">p_{C_j}\, p_{C_{j+1}}</code>. In all other terms <code class="language-math math-inline">C_j</code> loses an element
+<code class="language-math math-inline">\geq m</code> and gains only elements <code class="language-math math-inline">&#x3C; m</code>, so the binary number <code class="language-math math-inline">\lvert C_j \rvert_2 = \sum_{c \in C_j} 2^c</code> drops, and <code class="language-math math-inline">C_1, \dots, C_{j-1}</code> do not change. So the sequence <code class="language-math math-inline">(\lvert C_1 \rvert_2, \lvert C_2 \rvert_2, \dots)</code> drops in the
+lexicographic order, which has no infinite descent here. By induction a multiple of <code class="language-math math-inline">p_T</code> is a combination of products <code class="language-math math-inline">p_S</code> with <code class="language-math math-inline">C_1 \preceq C_2 \preceq \cdots</code>. These <code class="language-math math-inline">S</code> are the
+semistandard tableaux of the shape, and by <a href="../../../../../en/quantum-observable-universe/#prop:demazure-standard-columns">the count at <code class="language-math math-inline">x = 1</code></a> there are <code class="language-math math-inline">\lvert B_{w_0} \rvert</code> of them, a number that does not depend on the order of the sizes. Now take the
+<code class="language-math math-inline">\lvert B_{w_0} \rvert</code> products from <code class="language-math math-inline">B_{w_0}</code>, together with <code class="language-math math-inline">p_T</code>. These are <code class="language-math math-inline">\lvert B_{w_0} \rvert + 1</code> elements of a space spanned, up to multiples, by <code class="language-math math-inline">\lvert B_{w_0} \rvert</code> elements, so they satisfy a relation. By
+Step 2 the coefficient of <code class="language-math math-inline">p_T</code> in it is not zero.</p>
+<p><strong>Step 4: cutting down.</strong> Say that the sizes <code class="language-math math-inline">k_1, \dots, k_r</code> are <em>good</em> on a set <code class="language-math math-inline">Y</code> of permutations if on the cells of <code class="language-math math-inline">Y</code> every <code class="language-math math-inline">p_T</code> has a nonzero integer multiple that is a combination of the <code class="language-math math-inline">p_S</code>,
+<code class="language-math math-inline">S \in \bigcup_{\tau \in Y} B_\tau</code>. By Step 1 this property passes to the set of all permutations below an element of <code class="language-math math-inline">Y</code>. <em>Let <code class="language-math math-inline">Y</code> contain with each permutation all smaller ones, let <code class="language-math math-inline">k, k_1, \dots, k_r</code> be good on <code class="language-math math-inline">Y</code>, and let <code class="language-math math-inline">\lvert C \rvert = k</code>. Then <code class="language-math math-inline">k_1, \dots, k_r</code> are good on
+<code class="language-math math-inline">Y_C = \{v \in Y : v(\{1,\dots,k\}) = C\}</code>.</em> For a proof, write</p>
+<pre><code class="language-math math-display">  m\; p_C\, p_T = \sum_{S} c_S\, p_S \qquad \text{on the cells of } Y .</code></pre>
+<p>Look first at the <code class="language-math math-inline">v \in Y</code> with <code class="language-math math-inline">v(\{1,\dots,k\}) \prec C</code>. By (a) the left side is zero there, and so are the terms whose first set <code class="language-math math-inline">D</code> does not satisfy <code class="language-math math-inline">D \prec C</code>. The terms with <code class="language-math math-inline">D \prec C</code> are standard below such
+<code class="language-math math-inline">v</code>, so <code class="language-math math-inline">c_S = 0</code> for them by Step 2. On the cells of <code class="language-math math-inline">Y_C</code> the terms with <code class="language-math math-inline">D \not\preceq C</code> are zero as well. So only terms with first set <code class="language-math math-inline">C</code> are left, and <code class="language-math math-inline">p_C</code> cancels.</p>
+<p>Start with the sizes <code class="language-math math-inline">1, 2, \dots, n, k_1, \dots, k_r</code>, which are good on <code class="language-math math-inline">S_n</code> by Step 3, and cut with <code class="language-math math-inline">C = w(\{1\})</code>, then <code class="language-math math-inline">C = w(\{1,2\})</code>, and so on up to <code class="language-math math-inline">n</code>, passing to all smaller permutations before each cut. What
+remains are the sizes <code class="language-math math-inline">k_1, \dots, k_r</code> and a set that contains <code class="language-math math-inline">w</code>. By (b) all its elements are below <code class="language-math math-inline">w</code>. So <em>on the cell of <code class="language-math math-inline">w</code> every <code class="language-math math-inline">p_T</code> has a nonzero integer multiple that is a
+combination of the <code class="language-math math-inline">p_S</code> with <code class="language-math math-inline">S \in B_w</code>.</em></p>
+<p><strong>Step 5: from <code class="language-math math-inline">\mathbb{Z}</code> to <code class="language-math math-inline">R</code>.</strong> Let <code class="language-math math-inline">b</code> be the generic matrix. A function that is zero on the cell over an infinite domain is zero as a polynomial in the <code class="language-math math-inline">b_{il}</code>. Let <code class="language-math math-inline">L \subseteq \mathbb{Z}^{B_w}</code> be spanned by the vectors
+<code class="language-math math-inline">(\text{coefficient of } b^m \text{ in } p_S(b\,w))_{S \in B_w}</code>, one for each monomial <code class="language-math math-inline">b^m</code>. If <code class="language-math math-inline">L</code> were not everything, there would be a prime <code class="language-math math-inline">p</code> and a nonzero linear form <code class="language-math math-inline">\mathbb{Z}^{B_w} \to \mathbb{F}_p</code> that is zero on <code class="language-math math-inline">L</code>.
+It would be a linear relation of the <code class="language-math math-inline">p_S</code>, <code class="language-math math-inline">S \in B_w</code>, over <code class="language-math math-inline">\mathbb{F}_p</code>, hence over the infinite domain <code class="language-math math-inline">\mathbb{F}_p[t]</code>, against Step 2. So <code class="language-math math-inline">L = \mathbb{Z}^{B_w}</code>, and there are integral linear forms <code class="language-math math-inline">\lambda_S</code> on polynomials, each using
+finitely many coefficients, with <code class="language-math math-inline">\lambda_S(p_{S'}) = \delta_{S S'}</code> for <code class="language-math math-inline">S, S' \in B_w</code>. Apply <code class="language-math math-inline">\lambda_S</code> to <code class="language-math math-inline">m\, p_T = \sum_S c_S\, p_S</code>: every <code class="language-math math-inline">c_S</code> is <code class="language-math math-inline">m\, \lambda_S(p_T)</code>. Hence</p>
+<pre><code class="language-math math-display">  p_T(b\,w) = \sum_{S \in B_w} a_{T S}\; p_S(b\,w), \qquad a_{T S} = \lambda_S(p_T) \in \mathbb{Z} .</code></pre>
+<p>This identity of integral polynomials holds over <code class="language-math math-inline">R</code>. It says that the coordinate at <code class="language-math math-inline">e_T</code> of a vector of <code class="language-math math-inline">V_w</code> is the combination of its coordinates in <code class="language-math math-inline">B_w</code> with the coefficients <code class="language-math math-inline">a_{TS}</code>, so a vector of <code class="language-math math-inline">V_w</code> with zero coordinates in <code class="language-math math-inline">B_w</code> is zero.
+The forms <code class="language-math math-inline">\lambda_S</code> give vectors of <code class="language-math math-inline">V_w</code> whose coordinates in <code class="language-math math-inline">B_w</code> are the unit vectors. This is item 1.</p>
+<p><strong>Step 6: weights.</strong> Every term of <code class="language-math math-inline">p_T(b\,w)</code> has degree <code class="language-math math-inline">\lvert \{j : i \in C_j\} \rvert</code> in the variables of row <code class="language-math math-inline">i</code>. So a coefficient vector of <code class="language-math math-inline">b \cdot e_w</code> involves only <code class="language-math math-inline">e_T</code> of one weight, and <code class="language-math math-inline">V_w</code> contains the weight
+components of its elements. By item 1 the part of weight <code class="language-math math-inline">x^\nu</code> is isomorphic to the functions on the <code class="language-math math-inline">T \in B_w</code> with <code class="language-math math-inline">x^T = x^\nu</code>. Their number is the coefficient of <code class="language-math math-inline">x^\nu</code> in <code class="language-math math-inline">\sum_{T \in B_w} x^T</code>, which is
+<code class="language-math math-inline">\pi_w(\prod_j x_1 \cdots x_{k_j})</code> by <a href="../../../../../en/quantum-observable-universe/#prop:demazure-standard-columns">the formula for standard column sequences</a>. This is item 2.</p>
+<p><strong>Step 7: orbits.</strong> A linear form on <code class="language-math math-inline">M</code> is zero on all coefficients of <code class="language-math math-inline">b \cdot e_w</code> exactly when it takes <code class="language-math math-inline">b \cdot e_w</code> to the zero polynomial. Over an infinite domain this means that it is zero at all upper triangular <code class="language-math math-inline">b</code> without
+zeros on the diagonal: multiply by <code class="language-math math-inline">\prod_i b_{ii}</code> to include the others. This is item 3. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/demazure-character-formula-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/demazure-character-formula-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:demazure-character-formula</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Demazure's character formula by standard products of minors</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-demazure-character-formula</dd>
+<dt>cites</dt><dd>references/fulton1997</dd>
+<dt>text</dt><dd>demazure-character-formula-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

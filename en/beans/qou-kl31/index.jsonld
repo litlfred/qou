@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kl31",
+  "dcterms:title": "Kim-Lee 2018, Proposition 3.1: the Groebner-Shirshov basis of the Temperley-Lieb algebra",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-23T22:35:20Z",
+  "dcterms:modified": "2026-12-23T22:35:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kl31--kim-lee-2018-proposition-3-1-temperley-lieb-groebner.md"
+  },
+  "dcterms:description": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"). Claim id `fd58d8e182edda805fed0946606c5ab82f81#proposition:3.1`, cited in `HeckeTemperleyLieb/TemperleyLiebNormalForm.lean`.\n\nMain has the basis of Jones normal forms over every commutative ring (`TLRectBridge.linearIndependent_elt`) and their number.\n\n## Done when\n- [ ] The four families of relations define TL, the words without a leading word of them are a basis and are the products of descending runs of the source, and their number is the Catalan number; over every commutative ring, with the claim id, no sorry."
+}

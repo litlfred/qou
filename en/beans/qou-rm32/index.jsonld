@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rm32",
+  "dcterms:title": "Prove Ram 1997, Theorems 3.22 and 3.23 (seminormal representations of the Hecke algebra) in Lean over every commutative ring",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-23T23:07:48Z",
+  "dcterms:modified": "2026-12-23T23:07:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rm32--prove-ram-seminormal-theorems.md"
+  },
+  "dcterms:description": "Lane R5-N1 (issue #17388). About twenty Lean files cite \"Ram 1997, Theorem 4.1\" for the eigenvalue q^{2c} of the Jucys-Murphy\nelements on the seminormal basis. In the paper (arXiv math/9511223) (4.1) is a list of relations of the Weyl group of type B; the\nstatements are (3.20) and Theorems 3.22 and 3.23.\n\n## Done when\n\n- [ ] Theorem 3.22 with the eigenvalues (3.20), and Theorem 3.23 with the seminormal basis\n- [ ] The wrong locator is corrected in the Lean comments\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

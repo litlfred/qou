@@ -4,6 +4,51 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "0406276v1#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.FluidDynamics.DeTurckGluck.linkingIntegrals",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/DeTurckGluckS3H3/Linking/LinkingIntegrals.lean",
+      "line": 24
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.LinkingIntegrals",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.LinkingIntegrals/QOU.FluidDynamics.DeTurckGluck.linkingIntegrals",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck–Gluck, Theorem 1.**"
+     },
+     "usedBy": [
+      {
+       "label": "rem:helicity-physical",
+       "title": "Helicity as quantised topological charge",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/fluid-dynamics/helicity-physical.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:helicity-physical"
+      }
+     ]
+    }
+   ],
+   "pages": "2-4",
+   "section": "Linking integrals in S3 and H3 .",
+   "sectionFile": "sections/sec-000-1-linking-integrals-in-s3-and-h3.md",
+   "block": "thm-sec-000-01",
+   "excerpt": {
+    "text": "LINKING INTEGRALS in S3 and H3 .",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "0406276v1#theorem:7",
    "kind": "theorem",
    "number": "7",
@@ -278,10 +323,17 @@
    {
     "claim": "0406276v1#theorem:1",
     "kind": "theorem",
-    "status": "none",
+    "status": "proved",
     "number": "1",
     "pages": "2-4",
-    "block": "thm-sec-000-01"
+    "block": "thm-sec-000-01",
+    "lean": [
+     {
+      "name": "QOU.FluidDynamics.DeTurckGluck.linkingIntegrals",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.LinkingIntegrals/QOU.FluidDynamics.DeTurckGluck.linkingIntegrals"
+     }
+    ]
    },
    {
     "claim": "0406276v1#theorem:2",
@@ -402,8 +454,8 @@
    }
   ],
   "tally": {
-   "proved": 1,
-   "none": 9
+   "proved": 2,
+   "none": 8
   },
   "notListed": {
    "remark": 2
@@ -414,7 +466,7 @@
     {
      "path": "folio/quantum-observable-universe/fluid-dynamics",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/fluid-dynamics"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/fluid-dynamics"
     }
    ]
   }

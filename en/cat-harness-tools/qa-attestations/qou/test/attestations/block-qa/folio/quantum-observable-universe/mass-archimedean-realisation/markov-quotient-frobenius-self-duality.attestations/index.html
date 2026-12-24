@@ -218,6 +218,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T21:03:20.868Z&quot;,
       &quot;reviewed_sha&quot;: &quot;ea7bd5d59e6d2db88a38d8b39c66b5a609c05644&quot;,
       &quot;evidence&quot;: &quot;Statement .md:1-8 (K field char 0, q nonzero not a root of unity, H_{n+1}(q) on generators sigma_1..sigma_n, tau at z=q^3/(q^2+1); items 1-4) matches markov-quotient-frobenius-self-duality.lean:115 markov_quotient_frobenius_self_duality, a 5-conjunct theorem: radical iff vanishing on blocks with rowLen 2 = 0 (at most two rows), H/rad ≃ₐ TLFin K (q+q^-1) n, tlTrace symmetric, non-degenerate, ∃! a with f = tau(a·-). Hecke indexing shift is explained: statement names H_{n+1} as the algebra on n generators, Lean docstring line 108 says Hecke K q q⁻¹ n = H_{n+1}(q), TLFin n = TL_{n+1} (TemperleyLiebAlgebra.lean:311). tau is wtrace (MarkovTraceInstance.lean:79, ocneanuWeight at z=q^3/(q^2+1) times block traces); the proof .md ties this to the Markov trace via prop:wedderburn-trace-identity. Items 1-3 cite TraceQuotGeneric/JimboKernelGeneric/TraceQuotFrobeniusGram, item 4 is new (obsEquiv via finrank dual). Proof .md explains each item. Compiled after rebase onto 08e06d9628 against a 45-module cone rebuilt from main sources (main changed SeminormalRep, GenericParameter, PiBlockSeparation); #print axioms: propext, Classical.choice, Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;068032436411&quot;,
+        &quot;ts&quot;: &quot;56780a3b8107&quot;,
+        &quot;lean&quot;: &quot;38eb43fe7c8a&quot;,
+        &quot;lean_statement&quot;: &quot;c976cb214028&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2&quot;,
+      &quot;evidence&quot;: &quot;Items 1 to 4 against the Lean: Frobenius form of the Markov quotient over commutative rings; kernel inside the radical holds with no condition. Independent reading 2026-12-23 by the thread &#39;Fix the unit behind the linear spectral measure&#39; passed; its fixes are applied and the changed passages were read again against the Lean.&quot;
     }
   ]
 }</pre></dd>

@@ -2,7 +2,80 @@
  "$schema": "library-realisation/v1",
  "id": "ram1991-frobenius-formula",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "ram1991-frobenius-formula#theorem:3.8",
+   "kind": "theorem",
+   "number": "3.8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.HeckeTensorFrobenius.trace_diag_eq",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeTensorFrobenius.lean",
+      "line": 395
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.HeckeTensorFrobenius",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeTensorFrobenius/QOU.SchurWeyl.HeckeTensorFrobenius.trace_diag_eq",
+     "description": {
+      "layer": "L2",
+      "text": "**Ram 1991, Theorem 3.8.** Let `H_{n+1}(q)` act on `V^{⊗(n+1)}`, `V = R^N`, by the Jimbo\nbraiding, and let `D = diag(x_1, …, x_N)^{⊗(n+1)}`. For every `h` in `H_{n+1}(q)`,\n`tr(D h) = ∑_{λ ⊢ n+1} χ^λ(h) s_λ(x_1, …, x_N)`.\nRef: [ram1991-frobenius-formula] Theorem 3.8."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "9-9",
+   "section": "Page 9",
+   "sectionFile": "sections/page-009.md",
+   "block": "thm-page-009-01",
+   "excerpt": {
+    "text": "For any heH,, tr(Dh) = x x*(h)s,(x) ,",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "ram1991-frobenius-formula#theorem:4.14",
+   "kind": "theorem",
+   "number": "4.14",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.HeckeFrobenius.frobenius_formula_blocks",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeFrobeniusFormula.lean",
+      "line": 531
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.HeckeFrobeniusFormula",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeFrobeniusFormula/QOU.SchurWeyl.HeckeFrobenius.frobenius_formula_blocks",
+     "description": {
+      "layer": "L2",
+      "text": "**The Frobenius formula for the characters of the Hecke algebra** (Ram 1991, Thm. 4.14): on\nblocks with `m_1, …, m_ℓ` consecutive generators, that is with `μ_i = m_i + 1` strands,\n`∑_{λ ⊢ n+1} χ^λ(γ_μ) s_λ(x) = ∏_i q̃_{μ_i}(x)`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "15-15",
+   "section": "Page 15",
+   "sectionFile": "sections/page-015.md",
+   "block": "thm-page-015-01",
+   "excerpt": {
+    "text": "For each ut f, 4.064) = Y x7(T,)s09 » def",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -48,10 +121,17 @@
    {
     "claim": "ram1991-frobenius-formula#theorem:3.8",
     "kind": "theorem",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "3.8",
     "pages": "9-9",
-    "block": "thm-page-009-01"
+    "block": "thm-page-009-01",
+    "lean": [
+     {
+      "name": "QOU.SchurWeyl.HeckeTensorFrobenius.trace_diag_eq",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeTensorFrobenius/QOU.SchurWeyl.HeckeTensorFrobenius.trace_diag_eq"
+     }
+    ]
    },
    {
     "claim": "ram1991-frobenius-formula#theorem:4.1",
@@ -88,10 +168,17 @@
    {
     "claim": "ram1991-frobenius-formula#theorem:4.14",
     "kind": "theorem",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "4.14",
     "pages": "15-15",
-    "block": "thm-page-015-01"
+    "block": "thm-page-015-01",
+    "lean": [
+     {
+      "name": "QOU.SchurWeyl.HeckeFrobenius.frobenius_formula_blocks",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeFrobeniusFormula/QOU.SchurWeyl.HeckeFrobenius.frobenius_formula_blocks"
+     }
+    ]
    },
    {
     "claim": "ram1991-frobenius-formula#theorem:5.1",
@@ -167,7 +254,8 @@
    }
   ],
   "tally": {
-   "paper-cited": 20
+   "proved": 2,
+   "paper-cited": 18
   },
   "notListed": {
    "remark": 5
@@ -178,37 +266,37 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

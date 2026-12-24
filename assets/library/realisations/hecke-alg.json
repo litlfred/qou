@@ -4,6 +4,114 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "hecke-alg#corollary:2.3",
+   "kind": "corollary",
+   "number": "2.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CellularAlgebra.CellularBasis.corollary_2_3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CellularAlgebra.lean",
+      "line": 418
+     },
+     "package": "qou",
+     "module": "MathlibExt.CellularAlgebra",
+     "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.corollary_2_3",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas (1999), Corollary 2.3.** In a cellular algebra over a commutative ring:\n\n1. `a c_{st} ≡ Σ_u r_u c_{ut}` modulo `A^{>λ}`, with coefficients that do not depend on `t`;\n2. `A^λ` and `A^{>λ}` are two-sided ideals;\n3. if `x ∈ A^λ`, `a ∈ A^μ` and not `μ ≥ λ`, then `a x` and `x a` lie in `A^{>μ}`;\n4. for `s`, `t` in `T λ` there is `r` with `c_{us} c_{tv} ≡ r c_{uv}` modulo `A^{>λ}` for all\n   `u`, `v`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "15-15",
+   "section": "Page 15",
+   "sectionFile": "sections/page-015.md",
+   "block": "cor-page-015-01",
+   "excerpt": {
+    "text": "Let X be an element of A.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "hecke-alg#corollary:3.4",
+   "kind": "corollary",
+   "number": "3.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.MathasPermutationModule.corollary_3_4",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/MathasPermutationModule.lean",
+      "line": 198
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.MathasPermutationModule",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.corollary_3_4",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas (1999), Corollary 3.4.** Let `c` be a composition of `n + 1`. The right ideal\n`M^c = m_c H` is free with basis `{m_c T_{d(t)}}`, `t` a row standard `c`-tableau. If `t` is row\nstandard and `s = t s_i`, then `m_c T_{d(t)} T_i` is\n\n* `q m_c T_{d(t)}` if `s` is not row standard;\n* `m_c T_{d(s)}` if `s` is row standard and `ℓ(d(s)) > ℓ(d(t))`;\n* `q m_c T_{d(s)} + (q - 1) m_c T_{d(t)}` if `s` is row standard and `ℓ(d(s)) < ℓ(d(t))`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "24-24",
+   "section": "Page 24",
+   "sectionFile": "sections/page-024.md",
+   "block": "cor-page-024-01",
+   "excerpt": {
+    "text": "Let yt be a composition of n. Then M\" is a free R-module with basis { myTyy | t a row standard y-tableau}. Moreover, if t is row standard and s = ts;, for some 1 <i<n, then",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "hecke-alg#corollary:3.8",
+   "kind": "corollary",
+   "number": "3.8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.CompositionCorollary38.corollary_3_8",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CompositionCorollary38.lean",
+      "line": 78
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.CompositionCorollary38",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.CompositionCorollary38/QOU.BraidKnot.CompositionCorollary38.corollary_3_8",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas' Corollary 3.8, for any composition `c`.** Let `r`, `g`, `t` be row-standard\n`c`-tableaux (given by their permutations) with `r ▷ g`, and `t = w g` with\n`ℓ(t) = ℓ(w) + ℓ(g)`. Then `m_c T_{d(r)} T_w` is an `R`-combination of the `m_c T_{d(s)}`\nwith `s` row standard and `s ▷ t`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "25-25",
+   "section": "Page 25",
+   "sectionFile": "sections/page-025.md",
+   "block": "cor-page-025-02",
+   "excerpt": {
+    "text": "Suppose that rT, g and t are row standard \\-tableaur such that 7 > g and d(t) = d(g)w for some w € Gy with &(d(t)) = E(d(g)) + €(w). Then there exist rs € R such that my Ty7)Tw = do, 7sMpTas) and where rs #0 only ifs > t.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "hecke-alg#lemma:3.12",
    "kind": "lemma",
    "number": "3.12",
@@ -49,6 +157,42 @@
    }
   },
   {
+   "claim": "hecke-alg#lemma:3.14",
+   "kind": "lemma",
+   "number": "3.14",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.MurphyLemma314.lemma_3_14",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/MurphyLemma314.lean",
+      "line": 212
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.MurphyLemma314",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.MurphyLemma314/QOU.BraidKnot.MurphyLemma314.lemma_3_14",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas' Lemma 3.14.** Let `λ` be a partition of `n + 1` and `s`, `t` row-standard\n`λ`-tableaux. Then `m_{st}` is an `R`-combination of standard `m_{uv}` whose shape `ν` either\n(i) is lexicographically greater than `λ`, or (ii) is `λ` itself, with `u ⊵ s` and `v ⊵ t`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "27-27",
+   "section": "Page 27",
+   "sectionFile": "sections/page-027.md",
+   "block": "lem-page-027-03",
+   "excerpt": {
+    "text": "Let X be a partition of n and suppose that s and t are row standard A-tableauz, Then ms, can be written as a linear combination of elements My, where uand 0 are standard j-tableau for some partition js of n such that either (i) p>, or (ii) ph=A andubs andve t.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "hecke-alg#lemma:3.2",
    "kind": "lemma",
    "number": "3.2",
@@ -80,6 +224,114 @@
    "block": "lem-page-023-02",
    "excerpt": {
     "text": "Suppose that pt is a composition of n and let w be an element of Gy.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "hecke-alg#lemma:3.9",
+   "kind": "lemma",
+   "number": "3.9",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.MurphyLemma39.lemma_3_9",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/MurphyLemma39.lean",
+      "line": 109
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.MurphyLemma39",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.MurphyLemma39/QOU.BraidKnot.MurphyLemma39.lemma_3_9",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas' Lemma 3.9.** Let `c` be a composition of `n + 1` and `λ` the partition obtained\nby reordering its parts. Then every `X · x_c · Y`, and in particular every\n`m_{st} = T_{d(s)}^* x_c T_{d(t)}` for row-standard `c`-tableaux `s`, `t`, is an\n`R`-combination of the `m_{uv}` with `u`, `v` row-standard `λ`-tableaux."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "25-25",
+   "section": "Page 25",
+   "sectionFile": "sections/page-025.md",
+   "block": "lem-page-025-03",
+   "excerpt": {
+    "text": "Let ps be a composition of n and let X be the partition obtained from yt by reordering its parts. Suppose that s and t are row standard jt-tableaux. Then",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "hecke-alg#proposition:2.7",
+   "kind": "proposition",
+   "number": "2.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CellularAlgebra.CellularBasis.proposition_2_7",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CellularAlgebra.lean",
+      "line": 504
+     },
+     "package": "qou",
+     "module": "MathlibExt.CellularAlgebra",
+     "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.proposition_2_7",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas (1999), Proposition 2.7.** Let `x`, `y` be elements of the cell module `C^λ` of a\ncellular algebra over a commutative ring. Then (i) `⟨x, y⟩ = ⟨y, x⟩`; (ii) `⟨x a, y⟩ = ⟨x, y a*⟩`\nfor all `a` in the algebra; (iii) `x c_{uv} = ⟨x, c_u⟩ c_v` for all `u`, `v` in `T λ`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "16-16",
+   "section": "Page 16",
+   "sectionFile": "sections/page-016.md",
+   "block": "prop-page-016-01",
+   "excerpt": {
+    "text": "Suppose that \\ € A and let x,y €C*. Then",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "hecke-alg#proposition:2.9",
+   "kind": "proposition",
+   "number": "2.9",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CellularAlgebra.CellularBasis.proposition_2_9_field",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CellularAlgebra.lean",
+      "line": 848
+     },
+     "package": "qou",
+     "module": "MathlibExt.CellularAlgebra",
+     "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.proposition_2_9_field",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas (1999), Proposition 2.9.** Suppose that `R` is a field and that\n`D^λ = C^λ / rad C^λ` is not zero. Then (i) the right `A`-module `D^λ` is absolutely irreducible:\nit is irreducible, and `L ⊗ D^λ` is irreducible for every field `L` over `R`; (ii) the Jacobson\nradical of `C^λ` is `rad C^λ`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "16-16",
+   "section": "Page 16",
+   "sectionFile": "sections/page-016.md",
+   "block": "prop-page-016-02",
+   "excerpt": {
+    "text": "Suppose that R is a field and let X be any element of A such that D #0.",
     "truncated": false,
     "layer": "L1"
    }
@@ -125,6 +377,115 @@
    "block": "prop-page-030-02",
    "excerpt": {
     "text": "Suppose that is a partition of n. Then the Specht module S* is a free R-module with basis {m, | t € Std(d) }.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "hecke-alg#proposition:3.3",
+   "kind": "proposition",
+   "number": "3.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.MathasPermutationModule.proposition_3_3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/MathasPermutationModule.lean",
+      "line": 101
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.MathasPermutationModule",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.proposition_3_3",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas (1999), Proposition 3.3.** Let `c` be a composition of `n + 1` with Young subgroup\n`S_c`. The `d` for which the tableau `t^c d` is row standard are a complete set of\nrepresentatives of the cosets of `S_c`: every permutation `u` lies in the coset of exactly one of\nthem. If `w ∈ S_c` and `d` is one of them, then `ℓ(wd) = ℓ(w) + ℓ(d)` and `T_{wd} = T_w T_d`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "23-23",
+   "section": "Page 23",
+   "sectionFile": "sections/page-023.md",
+   "block": "prop-page-023-03",
+   "excerpt": {
+    "text": "Suppose that pis a composition of n and let DY, ={deG, | td is row standard}.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "hecke-alg#proposition:3.7",
+   "kind": "proposition",
+   "number": "3.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.CompositionDominanceBruhat.dominates_iff_bruhatLe",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/CompositionDominanceBruhat.lean",
+      "line": 188
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.CompositionDominanceBruhat",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.CompositionDominanceBruhat/QOU.BraidKnot.CompositionDominanceBruhat.dominates_iff_bruhatLe",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas' Proposition 3.7 (Dipper–James), for any composition.** Let `c` be a composition\nof `n + 1` and let `s`, `t` be row-standard `c`-tableaux, given by their permutations\n`d(s)`, `d(t)`. Then `s ⊵ t` if and only if `d(s) ≤ d(t)` in the Bruhat order."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Dipper—James",
+   "pages": "25-25",
+   "section": "Page 25",
+   "sectionFile": "sections/page-025.md",
+   "block": "prop-page-025-01",
+   "excerpt": {
+    "text": "Let js be a composition of n and suppose that s and t are row standard jt-tableaur. Then § & t if and only if d(s) & d(t).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "hecke-alg#theorem:1.11",
+   "kind": "theorem",
+   "number": "1.11",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.MathasPermutationModule.theorem_1_11",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/MathasPermutationModule.lean",
+      "line": 73
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.MathasPermutationModule",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.theorem_1_11",
+     "description": {
+      "layer": "L2",
+      "text": "**Mathas (1999), Theorem 1.11.** The Iwahori–Hecke algebra `H` of the symmetric group on\n`n + 1` letters, over any commutative ring and for any `q`, is free with basis `{T_w}`, where\n`T_w` is the product of the generators along any reduced expression of `w`. For a simple\nreflection `s = s_i`, `T_w T_s = T_{ws}` if `ℓ(ws) > ℓ(w)` and\n`T_w T_s = q T_{ws} + (q - 1) T_w` otherwise."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "9-9",
+   "section": "Page 9",
+   "sectionFile": "sections/page-009.md",
+   "block": "thm-page-009-01",
+   "excerpt": {
+    "text": "The Iwahori-Hecke algebra 4 = Hp q(Gn) is free as an R- module with basis {Ty | wv € Gn }. Moreover, the multiplication in # is determined by the formulae",
     "truncated": false,
     "layer": "L1"
    }
@@ -191,22 +552,15 @@
    {
     "claim": "hecke-alg#theorem:1.11",
     "kind": "theorem",
-    "status": "ingest-linked",
+    "status": "proved",
     "number": "1.11",
     "pages": "9-9",
     "block": "thm-page-009-01",
     "lean": [
      {
-      "name": "basisTw",
-      "status": "unconfirmed"
-     },
-     {
-      "name": "Tw_mul_T_of_lt",
-      "status": "unconfirmed"
-     },
-     {
-      "name": "Tw_mul_T_of_gt",
-      "status": "unconfirmed"
+      "name": "QOU.BraidKnot.MathasPermutationModule.theorem_1_11",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.theorem_1_11"
      }
     ]
    },
@@ -253,26 +607,47 @@
    {
     "claim": "hecke-alg#corollary:2.3",
     "kind": "corollary",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "2.3",
     "pages": "15-15",
-    "block": "cor-page-015-01"
+    "block": "cor-page-015-01",
+    "lean": [
+     {
+      "name": "MathlibExt.CellularAlgebra.CellularBasis.corollary_2_3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.corollary_2_3"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#proposition:2.7",
     "kind": "proposition",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "2.7",
     "pages": "16-16",
-    "block": "prop-page-016-01"
+    "block": "prop-page-016-01",
+    "lean": [
+     {
+      "name": "MathlibExt.CellularAlgebra.CellularBasis.proposition_2_7",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.proposition_2_7"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#proposition:2.9",
     "kind": "proposition",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "2.9",
     "pages": "16-16",
-    "block": "prop-page-016-02"
+    "block": "prop-page-016-02",
+    "lean": [
+     {
+      "name": "MathlibExt.CellularAlgebra.CellularBasis.proposition_2_9_field",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CellularAlgebra/MathlibExt.CellularAlgebra.CellularBasis.proposition_2_9_field"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#proposition:2.10",
@@ -396,26 +771,47 @@
    {
     "claim": "hecke-alg#proposition:3.3",
     "kind": "proposition",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "3.3",
     "pages": "23-23",
-    "block": "prop-page-023-03"
+    "block": "prop-page-023-03",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.MathasPermutationModule.proposition_3_3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.proposition_3_3"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#corollary:3.4",
     "kind": "corollary",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "3.4",
     "pages": "24-24",
-    "block": "cor-page-024-01"
+    "block": "cor-page-024-01",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.MathasPermutationModule.corollary_3_4",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.corollary_3_4"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#theorem:1.11",
     "kind": "theorem",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "1.11",
     "pages": "24-24",
-    "block": "thm-page-024-02"
+    "block": "thm-page-024-02",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.MathasPermutationModule.theorem_1_11",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.theorem_1_11"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#example:3.6",
@@ -428,60 +824,62 @@
    {
     "claim": "hecke-alg#proposition:3.7",
     "kind": "proposition",
-    "status": "ingest-linked",
+    "status": "proved",
     "number": "3.7",
     "pages": "25-25",
     "block": "prop-page-025-01",
     "lean": [
      {
-      "name": "dominates_iff_bruhatLe",
-      "status": "unconfirmed"
-     },
-     {
-      "name": "dominance_iff_bruhatLe",
-      "status": "unconfirmed"
+      "name": "QOU.BraidKnot.CompositionDominanceBruhat.dominates_iff_bruhatLe",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.CompositionDominanceBruhat/QOU.BraidKnot.CompositionDominanceBruhat.dominates_iff_bruhatLe"
      }
     ]
    },
    {
     "claim": "hecke-alg#corollary:3.8",
     "kind": "corollary",
-    "status": "ingest-linked",
+    "status": "proved",
     "number": "3.8",
     "pages": "25-25",
     "block": "cor-page-025-02",
     "lean": [
      {
-      "name": "corollary_3_8",
-      "status": "unconfirmed"
-     },
-     {
-      "name": "corollary_3_8",
-      "status": "unconfirmed"
+      "name": "QOU.BraidKnot.CompositionCorollary38.corollary_3_8",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.CompositionCorollary38/QOU.BraidKnot.CompositionCorollary38.corollary_3_8"
      }
     ]
    },
    {
     "claim": "hecke-alg#lemma:3.9",
     "kind": "lemma",
-    "status": "ingest-linked",
+    "status": "proved",
     "number": "3.9",
     "pages": "25-25",
     "block": "lem-page-025-03",
     "lean": [
      {
-      "name": "lemma_3_9",
-      "status": "unconfirmed"
+      "name": "QOU.BraidKnot.MurphyLemma39.lemma_3_9",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MurphyLemma39/QOU.BraidKnot.MurphyLemma39.lemma_3_9"
      }
     ]
    },
    {
     "claim": "hecke-alg#proposition:3.3",
     "kind": "proposition",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "3.3",
     "pages": "26-26",
-    "block": "prop-page-026-01"
+    "block": "prop-page-026-01",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.MathasPermutationModule.proposition_3_3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.proposition_3_3"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#example:3.10",
@@ -525,14 +923,15 @@
    {
     "claim": "hecke-alg#lemma:3.14",
     "kind": "lemma",
-    "status": "ingest-linked",
+    "status": "proved",
     "number": "3.14",
     "pages": "27-27",
     "block": "lem-page-027-03",
     "lean": [
      {
-      "name": "lemma_3_14",
-      "status": "unconfirmed"
+      "name": "QOU.BraidKnot.MurphyLemma314.lemma_3_14",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MurphyLemma314/QOU.BraidKnot.MurphyLemma314.lemma_3_14"
      }
     ]
    },
@@ -657,10 +1056,17 @@
    {
     "claim": "hecke-alg#corollary:3.4",
     "kind": "corollary",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "3.4",
     "pages": "32-32",
-    "block": "cor-page-032-03"
+    "block": "cor-page-032-03",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.MathasPermutationModule.corollary_3_4",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.corollary_3_4"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#lemma:3.27",
@@ -809,10 +1215,17 @@
    {
     "claim": "hecke-alg#proposition:3.3",
     "kind": "proposition",
-    "status": "paper-cited",
+    "status": "proved",
     "number": "3.3",
     "pages": "42-42",
-    "block": "prop-page-042-02"
+    "block": "prop-page-042-02",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.MathasPermutationModule.proposition_3_3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.MathasPermutationModule/QOU.BraidKnot.MathasPermutationModule.proposition_3_3"
+     }
+    ]
    },
    {
     "claim": "hecke-alg#example:4.6",
@@ -1262,70 +1675,79 @@
    }
   ],
   "tally": {
-   "proved": 3,
+   "proved": 17,
    "stated": 2,
-   "ingest-linked": 5,
-   "paper-cited": 106,
+   "paper-cited": 97,
    "none": 15
   },
   "notListed": {},
   "citedBy": {
-   "files": 58,
+   "files": 62,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 24,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "files": 26,
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 17,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/knots-particles-confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/knots-particles-confinement"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/QOU/MassTheory/MTower"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/MassTheory/MTower"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/mass-theory"
     }
    ]
   }

@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-hyperbolic-knot-shape-fields"
   ],
   "cites": [
-    "references/thurston1978",
+    "references/martelli2016",
     "references/neumann-zagier1985"
   ],
   "text": "hyperbolic-knot-shape-fields-proof.md",

@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1649,
+      "count": 1632,
       "unit": "open beans"
     }
   },
@@ -11159,14 +11159,14 @@
     {
       "id": "qou-10h3",
       "title": "Prove cited result bost-connes1995#proposition:18 (no reference key) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:35Z",
-      "updatedAt": "2026-12-23T17:34:13Z",
+      "updatedAt": "2026-12-23T21:56:29Z",
       "preview": "Cited result `bost-connes1995#proposition:18` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `MathlibExt/BostConnesCited.lean`\nDeclarations: `BostConnes.BostConnesProp18`\n\nStatement as extracted (may be garbled by PDF extraction)",
       "file": "beans/defs/qou-10h3--prove-cited-result-bost-connes1995proposition18-no.md",
       "page": "qou-10h3/"
@@ -11356,14 +11356,14 @@
     {
       "id": "qou-12wd",
       "title": "Link Theorem 2 of leitnerpawloski2004 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:11Z",
+      "updatedAt": "2026-12-23T21:56:32Z",
       "preview": "**1418 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 122 are in the companion papers.\n\nBlocks that cite it: only through their Lean or the companion papers.\n\nThe count is an upper bound on reach. It does not say that eac",
       "file": "beans/defs/qou-12wd--link-theorem-2-of-leitnerpawloski2004-to-the-lean.md",
       "page": "qou-12wd/"
@@ -12747,7 +12747,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T06:45:00Z",
-      "updatedAt": "2026-12-23T21:20:25Z",
+      "updatedAt": "2026-12-23T22:20:08Z",
       "preview": "library/arxiv-2411.03801v2#theorem:1.1 (lean_status doc-cited-in-lean-unlinked-claim). GY prove\ntau(T_D) = +-omega(D) (their Thm 4.1) for an open diagram D of a hyperbolic 2-bridge knot with twist\nregions, and combine it with Ohtsuki-Takata 2015 Thm 1.1 (omega^2(D) = +-T(K)/(2 sqrt(-1)), T the\nadjoint twisted Reidemeister torsion; folio/references/ohtsuki-takata-2015.json). Both are needed,\nso not",
       "file": "beans/defs/qou-1lt2--prove-1-loop-equals-torsion-for-two-bridge-knots.md",
       "page": "qou-1lt2/"
@@ -19396,14 +19396,14 @@
     {
       "id": "qou-4bko",
       "title": "Link Theorem 8 of leitnerpawloski2004 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:13Z",
+      "updatedAt": "2026-12-23T21:56:33Z",
       "preview": "**18 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 55 are in the companion papers.\n\nBlocks that cite it: only through their Lean or the companion papers.\n\nThe count is an upper bound on reach. It does not say that each p",
       "file": "beans/defs/qou-4bko--link-theorem-8-of-leitnerpawloski2004-to-the-lean.md",
       "page": "qou-4bko/"
@@ -20488,7 +20488,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T19:26:29Z",
+      "updatedAt": "2026-12-23T22:51:15Z",
       "preview": "**8 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `prop:q-cell-fcc-deficit-closed-form`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `arxiv-math-0611399v4",
       "file": "beans/defs/qou-4q59--state-theorem-1-2-of-costantino2007-in-lean-as-a-c.md",
       "page": "qou-4q59/"
@@ -21702,14 +21702,14 @@
     {
       "id": "qou-53w5",
       "title": "State Proposition 1 of gangl2016-weight4 in Lean as a cited result",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T18:22:55Z",
+      "updatedAt": "2026-12-23T21:49:36Z",
       "preview": "**17 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 1 are in the companion papers.\n\nBlocks that cite it: `conj:gb-depth-period-correspondence`.\n\nThe count is an upper bound on reach. It does not say that each proof uses t",
       "file": "beans/defs/qou-53w5--state-proposition-1-of-gangl2016-weight4-in-lean-a.md",
       "page": "qou-53w5/"
@@ -27560,14 +27560,14 @@
     {
       "id": "qou-79yp",
       "title": "Link Corollary 3.2.2 of leitner2005 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:11Z",
+      "updatedAt": "2026-12-23T21:56:33Z",
       "preview": "**253 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 42 are in the companion papers.\n\nBlocks that cite it: only through their Lean or the companion papers.\n\nThe count is an upper bound on reach. It does not say that each ",
       "file": "beans/defs/qou-79yp--link-corollary-3-2-2-of-leitner2005-to-the-lean-th.md",
       "page": "qou-79yp/"
@@ -33612,14 +33612,14 @@
     {
       "id": "qou-9edb",
       "title": "Prove cited result arxiv-1302.6298v3#theorem:5 (kuniba-okado-yamada2013) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:18Z",
-      "updatedAt": "2026-12-23T17:34:13Z",
+      "updatedAt": "2026-12-23T21:56:29Z",
       "preview": "Cited result `arxiv-1302.6298v3#theorem:5` (kuniba-okado-yamada2013) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `MathlibExt/Tetrahedron/KunibaOkadoTriad.lean`\nDeclarations: `MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi`\n\nStatement as extrac",
       "file": "beans/defs/qou-9edb--prove-cited-result-arxiv-13026298v3theorem5-kuniba.md",
       "page": "qou-9edb/"
@@ -40515,14 +40515,14 @@
     {
       "id": "qou-bbc7",
       "title": "Prove cited result afst-2007-6-16-3-665-0#proposition:1.3 (vanderput-reversat2007) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:19Z",
-      "updatedAt": "2026-12-23T17:36:18Z",
+      "updatedAt": "2026-12-23T21:56:30Z",
       "preview": "Cited result `afst-2007-6-16-3-665-0#proposition:1.3` (vanderput-reversat2007) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean`\nDeclarations: `VanDerPutReversat.Prop1_3_part2`, `VanDer",
       "file": "beans/defs/qou-bbc7--prove-cited-result-afst-2007-6-16-3-665-0propositi.md",
       "page": "qou-bbc7/"
@@ -41299,14 +41299,14 @@
     {
       "id": "qou-bick",
       "title": "Prove cited result arxiv-math-9906120v3#lemma:3.9 (johansson2001) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:17Z",
-      "updatedAt": "2026-12-23T17:34:14Z",
+      "updatedAt": "2026-12-23T21:56:30Z",
       "preview": "Cited result `arxiv-math-9906120v3#lemma:3.9` (johansson2001) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `QOU/Transcendental/BraidKnotOctonion/JohanssonBesselEdge.lean`\nDeclarations: `QOU.BraidsAndKnots.JohanssonBesselEdge.JohanssonLemma39`\n\nSt",
       "file": "beans/defs/qou-bick--prove-cited-result-arxiv-math-9906120v3lemma39-joh.md",
       "page": "qou-bick/"
@@ -42694,14 +42694,14 @@
     {
       "id": "qou-byrs",
       "title": "Prove cited result arxiv-1811.05376v4#theorem:2 (andersen-mistegard2020) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:20Z",
-      "updatedAt": "2026-12-23T17:34:14Z",
+      "updatedAt": "2026-12-23T21:56:30Z",
       "preview": "Cited result `arxiv-1811.05376v4#theorem:2` (andersen-mistegard2020) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `QOU/Transcendental/MassTheory/AndersenMistegardBorel/KappaSq.lean`\nDeclarations: `QOU.Mass.AndersenMistegard.AndersenMistegardThm2`",
       "file": "beans/defs/qou-byrs--prove-cited-result-arxiv-181105376v4theorem2-ander.md",
       "page": "qou-byrs/"
@@ -43589,7 +43589,7 @@
       "blockedBy": [],
       "createdAt": "2026-12-23T20:28:22Z",
       "updatedAt": "2026-12-23T20:28:22Z",
-      "preview": "Issue #18512. Item 7 of eightfold-open-problems cites the Cauchy decomposition. PROVED in Lean for every n and all modules over a commutative ring with n! a unit (BraidKnotOctonion/TensorPowerCauchy.lean), with ranks (WeylModuleSeparatedRing.lean) and the splitting of H_n(q) for every unit q with [2],...,[n] units (HeckeSemisimpleCriterion.lean, condition on q^2-1 dropped). On branch local/cauchy,",
+      "preview": "Issue #18512. Item 7 of eightfold-open-problems cites the Cauchy decomposition. PROVED in Lean for every n and all modules over a commutative ring with n! a unit (BraidKnotOctonion/TensorPowerCauchy.lean), with ranks (WeylModuleSeparatedRing.lean) and the splitting of H_n(q) for every unit q with [2],...,[n] units (HeckeSplittingUniform.lean, condition on q^2-1 dropped). On branch local/cauchy, st",
       "file": "beans/defs/qou-cauc--prove-the-cauchy-decomposition.md",
       "page": "qou-cauc--prove-the-cauchy-decomposition/"
     },
@@ -45197,7 +45197,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:44Z",
-      "updatedAt": "2026-12-23T17:58:44Z",
+      "updatedAt": "2026-12-23T22:29:57Z",
       "preview": "From the TOOLS migration analysis (2026-10-04), story T10. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.\n\n| T10 | Upstream generic Lean audits to `folio-assistant-sci` (`folio/pipeline` Lean audits; `scripts/lean-*` vacuity/axiom/orphan; lean-axiom-guard; lean-content-siblings) | each one exists in sci, takes the root as a parameter, and reproduces qou's current outpu",
       "file": "beans/defs/qou-co63--tools-t10.md",
       "page": "qou-co63/"
@@ -45552,14 +45552,14 @@
     {
       "id": "qou-cruc",
       "title": "Prove cited result s0273-0979-1985-15304-2#theorem:12 (no reference key) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:36Z",
-      "updatedAt": "2026-12-23T17:34:14Z",
+      "updatedAt": "2026-12-23T21:56:31Z",
       "preview": "Cited result `s0273-0979-1985-15304-2#theorem:12` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `HeckeTemperleyLieb/JonesClosedBraid.lean`\nDeclarations: `QOU.LinkCarrier.IsJones`\n\nStatement as extracted (may be garbled by PDF ex",
       "file": "beans/defs/qou-cruc--prove-cited-result-s0273-0979-1985-15304-2theorem1.md",
       "page": "qou-cruc/"
@@ -45567,14 +45567,14 @@
     {
       "id": "qou-crvz",
       "title": "Link Theorem 1 of garoufalidis-le-2005 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:12Z",
+      "updatedAt": "2026-12-23T21:56:34Z",
       "preview": "**35 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `conj:q-beta-c-k-recursion-from-habiro-q-difference`, `prop:coloured-jones-q-holonomic`.\n\nThe count is an upper bound on reach. It does not say that each p",
       "file": "beans/defs/qou-crvz--link-theorem-1-of-garoufalidis-le-2005-to-the-lean.md",
       "page": "qou-crvz/"
@@ -45709,7 +45709,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T19:26:29Z",
+      "updatedAt": "2026-12-23T22:51:16Z",
       "preview": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `rem:bring-first-eigenvalue-cuts`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `arxiv-2302.02540v3#lemma",
       "file": "beans/defs/qou-ctit--state-lemma-9-2-of-fortierbourque2023-in-lean-as-a.md",
       "page": "qou-ctit/"
@@ -50147,14 +50147,14 @@
     {
       "id": "qou-eaqv",
       "title": "Prove cited result arxiv-1208.1586v4#equation:2.40 (no reference key) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:20Z",
-      "updatedAt": "2026-12-23T17:34:13Z",
+      "updatedAt": "2026-12-23T21:56:31Z",
       "preview": "Cited result `arxiv-1208.1586v4#equation:2.40` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `MathlibExt/Tetrahedron/KunibaOkadoTriad.lean`\nDeclarations: `MathlibExt.Tetrahedron.KunibaOkado.KOQuantumTetrahedron`\n\nStatement as ex",
       "file": "beans/defs/qou-eaqv--prove-cited-result-arxiv-12081586v4equation240-no.md",
       "page": "qou-eaqv/"
@@ -50282,14 +50282,14 @@
     {
       "id": "qou-ecfh",
       "title": "Link Proposition 6.2.13 of leitner2005 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:11Z",
+      "updatedAt": "2026-12-23T21:56:34Z",
       "preview": "**109 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 56 are in the companion papers.\n\nBlocks that cite it: `prop:skew-poisson-integration`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the r",
       "file": "beans/defs/qou-ecfh--link-proposition-6-2-13-of-leitner2005-to-the-lean.md",
       "page": "qou-ecfh/"
@@ -51694,14 +51694,14 @@
     {
       "id": "qou-evb4",
       "title": "State Proposition 2.5 of futer-gueritaud-angled in Lean as a cited result",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T21:14:56Z",
+      "updatedAt": "2026-12-23T22:51:15Z",
       "preview": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `conj:shared-denominator-cusp-holonomy`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `angled-survey#prop",
       "file": "beans/defs/qou-evb4--state-proposition-2-5-of-futer-gueritaud-angled-in.md",
       "page": "qou-evb4/"
@@ -53745,6 +53745,21 @@
       "page": "qou-flwd/"
     },
     {
+      "id": "qou-fm21",
+      "title": "Prove Féray-Méliot 2012, Definition-Proposition 2.1 (the q-Plancherel process) in Lean over every commutative ring",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T23:03:42Z",
+      "updatedAt": "2026-12-23T23:03:42Z",
+      "preview": "Lane R5-N1 (issue #17388). `HeckeTemperleyLieb/CoherentBranchingFraction.lean` cites arXiv 1001.2180v2, Definition-Proposition 2.1,\nfor every level and proves only the step from level 3 to level 4.\n\n## Done when\n\n- [ ] The transition weights of the process sum to one at every Young diagram\n- [ ] The law after n steps is the q-Plancherel measure\n- [ ] The weights are nonnegative for q > 0\n- [ ] No ",
+      "file": "beans/defs/qou-fm21--prove-feray-meliot-q-plancherel-process.md",
+      "page": "qou-fm21/"
+    },
+    {
       "id": "qou-fm7s",
       "title": "NS vector 1: geometric depletion (Constantin–Fefferman) mapped to the QOU direction/Levi field",
       "status": "todo",
@@ -53908,6 +53923,21 @@
       "preview": "Found 2026-10-10 while verifying `QOU/BraidKnot/PenaltyFamilyCeiling.lean` (bean\n`qou-as81`, PR #7579).\n\n## The finding\n\n`scripts/lean-library-sweep.py --only-exact QOU.BraidKnot.PenaltyFamilyCeiling\n--jobs 2` returns a **different verdict on repeated runs with no source change**,\nand when it reports `UNVERIFIED` it names a **different package each time** —\nevery one of which is present on disk in",
       "file": "beans/defs/qou-fo7l--lean-library-sweeps-unverified-verdict-is-non-dete.md",
       "page": "qou-fo7l/"
+    },
+    {
+      "id": "qou-fock--prove-the-misra-miwa-crystal-base",
+      "title": "Prove that the crystal of restricted partitions is the crystal of the basic representation",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T22:19:45Z",
+      "updatedAt": "2026-12-23T22:19:45Z",
+      "preview": "Issue #18549. PROVED in Lean: MathlibExt/MisraMiwa/{SignString,SignCrystal,FockSpace}.lean. For every e != 1 and every commutative ring the partitions are a crystal base of the Fock space of level one (fock_isCrystalBase) with the signature rule (fock_fT); the crystal base theorem holds for general sign systems (SignSystem.isCrystalBase). Remaining: the submodule generated by the empty partition h",
+      "file": "beans/defs/qou-fock--prove-the-misra-miwa-crystal-base.md",
+      "page": "qou-fock--prove-the-misra-miwa-crystal-base/"
     },
     {
       "id": "qou-foh0",
@@ -57404,14 +57434,14 @@
     {
       "id": "qou-grph",
       "title": "qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-29T16:10:00Z",
-      "updatedAt": "2026-12-23T17:16:39Z",
+      "updatedAt": "2026-12-23T22:29:57Z",
       "preview": "Found while draining `qou-g7z6`. Running `qa-sweep` over the\n`mass-endomorphism` chapter moved the detangler family the WRONG way —\n279 stale occurrences before, **1,134** after — while everything else\nimproved by 1,742. The regression is not a regression; it is a detector\nthat cannot report these criteria fresh under any circumstances.\n\n## The mechanism, confirmed end to end\n\n1. Nine criteria dec",
       "file": "beans/defs/qou-grph--qa-staleness-never-computes-the-graph-hash.md",
       "page": "qou-grph/"
@@ -61909,14 +61939,14 @@
     {
       "id": "qou-i94k",
       "title": "Link Lemma 3.12 of mathas1999 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:13Z",
+      "updatedAt": "2026-12-23T21:56:34Z",
       "preview": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `prf:murphy-basis`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `hecke-alg#lemma:3.12` in `library/hecke",
       "file": "beans/defs/qou-i94k--link-lemma-3-12-of-mathas1999-to-the-lean-that-car.md",
       "page": "qou-i94k/"
@@ -65803,6 +65833,21 @@
       "page": "qou-jl0w/"
     },
     {
+      "id": "qou-jl29",
+      "title": "Prove Jing-Liu 2021, Theorems 2.9 and 4.1 and Corollary 4.2 in Lean over every commutative ring",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T22:45:45Z",
+      "updatedAt": "2026-12-23T22:45:45Z",
+      "preview": "Lane R5-N1 (issue #17388). The block `prop:q-hecke-seminormal-character-closure` cites arXiv 2104.06067v1: the\ndeterminant form of the Murnaghan-Nakayama rule (Thm. 4.1), its combinatorial form (Cor. 4.2) and the closed form of the hook\ncharacters (Thm. 2.9).\n\n## Done when\n\n- [ ] Ring of symmetric functions with its Schur basis and Hall form, over a commutative ring\n- [ ] Theorem 4.1 and Corollary",
+      "file": "beans/defs/qou-jl29--prove-jing-liu-hecke-characters.md",
+      "page": "qou-jl29/"
+    },
+    {
       "id": "qou-jl7r",
       "title": "Settle conj:g-action-on-aether: Categorical $G = \\mathrm{SU}(2)_L \\times \\mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether",
       "status": "todo",
@@ -68524,14 +68569,14 @@
     {
       "id": "qou-kf7p",
       "title": "Link Proposition 5.2.2 of leitner2005 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:11Z",
+      "updatedAt": "2026-12-23T21:56:35Z",
       "preview": "**2074 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 102 are in the companion papers.\n\nBlocks that cite it: `prop:jet-prolongation`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.",
       "file": "beans/defs/qou-kf7p--link-proposition-5-2-2-of-leitner2005-to-the-lean.md",
       "page": "qou-kf7p/"
@@ -69049,6 +69094,21 @@
       "page": "qou-kkog/"
     },
     {
+      "id": "qou-kl31",
+      "title": "Kim-Lee 2018, Proposition 3.1: the Groebner-Shirshov basis of the Temperley-Lieb algebra",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T22:35:20Z",
+      "updatedAt": "2026-12-23T22:35:20Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"). Claim id `fd58d8e182edda805fed0946606c5ab82f81#proposition:3.1`, cited in `HeckeTemperleyLieb/TemperleyLiebNormalForm.lean`.\n\nMain has the basis of Jones normal forms over every commutative ring (`TLRectBridge.linearIndependent_elt`) and their number.\n\n## Done when\n- [ ] The four families of relations define TL, the words witho",
+      "file": "beans/defs/qou-kl31--kim-lee-2018-proposition-3-1-temperley-lieb-groebner.md",
+      "page": "qou-kl31/"
+    },
+    {
       "id": "qou-kl39",
       "title": "GAP: lepton number has no state->L map, so Y = B - L cannot be assembled",
       "status": "completed",
@@ -69231,7 +69291,7 @@
     {
       "id": "qou-kmm1",
       "title": "Prove Murakami–Murakami 2001, Theorem 4.9 in Lean (Kashaev's invariant is the coloured Jones polynomial at a root of unity)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -69893,6 +69953,21 @@
       "page": "qou-kumy/"
     },
     {
+      "id": "qou-kvb11dobu",
+      "title": "Transition measure: Kerov's formula agrees with Biane's equation (1.1)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T23:10:59Z",
+      "updatedAt": "2026-12-23T23:10:59Z",
+      "preview": "Issue #18566. Biane math/0006111 eq. (1.1) defines the transition measure by an integral equation; Lean used Kerov's product formula with no proof that they agree.\n\nPROVED 2026-12-23 23:20Z (lane 2, branch lane2-biane, bundle lane2-bundle-2026-12-22/biane.bundle): boundary of the rotated diagram (mem_iff_add_lt_boundary, any ordered commutative ring with floor), Kerov's weights solve (1.1), unique",
+      "file": "beans/defs/qou-kvb11dobu--transition-measure-kerovs-formula-agrees-with-bian.md",
+      "page": "qou-kvb11dobu/"
+    },
+    {
       "id": "qou-kvgn",
       "title": "Merge sweep 2026-09-07: rebase-merge every non-draft open PR whose mergeable_state is clean, verify replay per PR, report the table",
       "status": "scrapped",
@@ -70195,14 +70270,14 @@
     {
       "id": "qou-kzrg",
       "title": "State Theorem A of dgkmsv2009 in Lean as a cited result",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:43:31Z",
+      "updatedAt": "2026-12-23T22:55:30Z",
       "preview": "**121 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `prop:brunnian-property-of-borromean`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `deturck-melvin-glu",
       "file": "beans/defs/qou-kzrg--state-theorem-a-of-dgkmsv2009-in-lean-as-a-cited-r.md",
       "page": "qou-kzrg/"
@@ -75301,7 +75376,7 @@
     {
       "id": "qou-ml82",
       "title": "Link Remark 1.3 of yekutieli2014-descent to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -75498,6 +75573,21 @@
       "preview": "Tracking bean for the conjecture block conj:cemetery-group-emergence in the knots-particles-confinement chapter of the QOU paper (block status on main 2026-12-22: -). The owner's three-way rule (2026-12-07) asks every conjecture to carry a tracking bean; this one was filed 2026-12-22 when the owner chose \"File all of them\". Settle it: prove it (narrative proof plus non-vacuous Lean), refute it, or",
       "file": "beans/defs/qou-mmes--settle-conjcemetery-group-emergence-cemetery-group.md",
       "page": "qou-mmes/"
+    },
+    {
+      "id": "qou-mmlm",
+      "title": "Murakami-Murakami 2001: Lemmas 4.5, 4.7, 4.8, A.1 and Proposition 4.2, in the cited form",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T22:30:38Z",
+      "updatedAt": "2026-12-23T22:30:38Z",
+      "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"). qou-kmm1 proved Theorem 4.9 and its ingredients; these five statements are cited in the same files and had no Lean theorem with their claim id.\n\n## Done when\n- [ ] Each of the five is a theorem with its claim id, no sorry, standard axioms.\n\n## Notes\n- Lemma 4.5 prints the constant `s^(N^2-1)`; it is `s^((N^2-1)/2)` (N = 2: `s^(",
+      "file": "beans/defs/qou-mmlm--murakami-murakami-2001-lemmas-4-5-4-7-4-8-a-1.md",
+      "page": "qou-mmlm/"
     },
     {
       "id": "qou-mmpc",
@@ -76038,7 +76128,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T20:29:10Z",
-      "updatedAt": "2026-12-23T21:06:08Z",
+      "updatedAt": "2026-12-23T22:08:00Z",
       "preview": "Claims: `arxiv-math-0102098v1#theorem:3.9` and `#theorem:4.1`, cited in `lean/QOU/BraidsAndKnots/NucleonIdempotentModifiedTrace.lean`. No bean named them, and the citation audit counts them as not stated.\n\n2026-12-23, claimed by \"Prove cited information and knot results in Lean\" (lane R5-N7, https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).\n\nTheorem 3.9: psi_n(P_m) - psi_0(P_m) = (s^m - s^",
       "file": "beans/defs/qou-mrph--prove-morton-2001-theorem-3-9-murphy-power-sums.md",
       "page": "qou-mrph/"
@@ -80458,14 +80548,14 @@
     {
       "id": "qou-o16c",
       "title": "GAP: binding asymmetry term is about half the textbook size in the 3D tetrahedral network",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:21Z",
-      "updatedAt": "2026-12-23T14:10:00Z",
+      "updatedAt": "2026-12-23T22:18:00Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-o16c--gap-binding-asymmetry-term-is-about-half-the-textb.md",
       "page": "qou-o16c/"
@@ -81637,14 +81727,14 @@
     {
       "id": "qou-ofs4",
       "title": "State Theorem 1.2 of futer-gueritaud-angled in Lean as a cited result",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T21:14:56Z",
+      "updatedAt": "2026-12-23T22:51:15Z",
       "preview": "**17 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `rem:vol41-from-connector`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `angled-survey#theorem:1.2` in ",
       "file": "beans/defs/qou-ofs4--state-theorem-1-2-of-futer-gueritaud-angled-in-lea.md",
       "page": "qou-ofs4/"
@@ -82861,7 +82951,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-10-04T16:35:45Z",
-      "updatedAt": "2026-12-23T18:05:44Z",
+      "updatedAt": "2026-12-23T22:29:57Z",
       "preview": "From the TOOLS migration analysis (2026-10-04), story T12. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.\n\n| T12 | Upstream library/bib/uses tooling to `folio-assistant-core`, and beans/QA/SDLC hooks to `cat-harness` | same output-parity rule as T10 | L | — |\n\nOwner hard rule: no math or physics content is changed. Done-when must include the content-parity check.\n\n\n## ",
       "file": "beans/defs/qou-oumk--tools-t12.md",
       "page": "qou-oumk/"
@@ -85794,14 +85884,14 @@
     {
       "id": "qou-pta7",
       "title": "Prove cited result s0273-0979-1985-15304-2#corollary:23 (no reference key) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:36Z",
-      "updatedAt": "2026-12-23T17:34:15Z",
+      "updatedAt": "2026-12-23T21:56:31Z",
       "preview": "Cited result `s0273-0979-1985-15304-2#corollary:23` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `HeckeTemperleyLieb/JonesThreeBraidKnot.lean`\nDeclarations: `QOU.LinkCarrier.burau₀`\n\nStatement as extracted (may be garbled by PD",
       "file": "beans/defs/qou-pta7--prove-cited-result-s0273-0979-1985-15304-2corollar.md",
       "page": "qou-pta7/"
@@ -86613,14 +86703,14 @@
     {
       "id": "qou-q0qn",
       "title": "State Theorem 9.0.6 of taylor-woodward2005 in Lean as a cited result",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:43:31Z",
+      "updatedAt": "2026-12-23T22:53:27Z",
       "preview": "**8 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `prop:q-cell-fcc-deficit-closed-form`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `arxiv-math-0305113v3",
       "file": "beans/defs/qou-q0qn--state-theorem-9-0-6-of-taylor-woodward2005-in-lean.md",
       "page": "qou-q0qn/"
@@ -89676,14 +89766,14 @@
     {
       "id": "qou-qt30",
       "title": "State Theorem 2 of deturck-gluck2008 in Lean as a cited result",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T19:33:17Z",
+      "updatedAt": "2026-12-23T22:26:58Z",
       "preview": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `rem:helicity-physical`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `0406276v1#theorem:2` in `library/0",
       "file": "beans/defs/qou-qt30--state-theorem-2-of-deturck-gluck2008-in-lean-as-a.md",
       "page": "qou-qt30/"
@@ -90769,14 +90859,14 @@
     {
       "id": "qou-r6r0",
       "title": "GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)",
-      "status": "in-progress",
+      "status": "todo",
       "type": "task",
       "priority": "",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T06:50:22Z",
-      "updatedAt": "2026-12-23T14:10:00Z",
+      "updatedAt": "2026-12-23T22:18:00Z",
       "preview": "Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda ch",
       "file": "beans/defs/qou-r6r0--gap-no-pairing-term-in-production-binding-residual.md",
       "page": "qou-r6r0/"
@@ -92152,14 +92242,14 @@
     {
       "id": "qou-rkgx",
       "title": "Prove cited result arxiv-1107.5588v2#equation:49 (no reference key) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:19Z",
-      "updatedAt": "2026-12-23T17:34:14Z",
+      "updatedAt": "2026-12-23T21:56:32Z",
       "preview": "Cited result `arxiv-1107.5588v2#equation:49` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `MathlibExt/Electrical/CitedStarTriangle.lean`\nDeclarations: `MathlibExt.Electrical.Cited.gk49`\n\nStatement as extracted (may be garbled b",
       "file": "beans/defs/qou-rkgx--prove-cited-result-arxiv-11075588v2equation49-no-r.md",
       "page": "qou-rkgx/"
@@ -92268,6 +92358,21 @@
       "preview": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/8010 (no bean was named in it).\nMerged PRs that reference it: #8011, #8038, #9237.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\n`bash scripts/precision-gates.sh --changed` was red on 11 gat",
       "file": "beans/defs/qou-rlqb--issue-8010-precision-gates-11-red-ratchets-on-main.md",
       "page": "qou-rlqb/"
+    },
+    {
+      "id": "qou-rm32",
+      "title": "Prove Ram 1997, Theorems 3.22 and 3.23 (seminormal representations of the Hecke algebra) in Lean over every commutative ring",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T23:07:48Z",
+      "updatedAt": "2026-12-23T23:07:48Z",
+      "preview": "Lane R5-N1 (issue #17388). About twenty Lean files cite \"Ram 1997, Theorem 4.1\" for the eigenvalue q^{2c} of the Jucys-Murphy\nelements on the seminormal basis. In the paper (arXiv math/9511223) (4.1) is a list of relations of the Weyl group of type B; the\nstatements are (3.20) and Theorems 3.22 and 3.23.\n\n## Done when\n\n- [ ] Theorem 3.22 with the eigenvalues (3.20), and Theorem 3.23 with the semin",
+      "file": "beans/defs/qou-rm32--prove-ram-seminormal-theorems.md",
+      "page": "qou-rm32/"
     },
     {
       "id": "qou-rm42",
@@ -94934,7 +95039,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-14T23:34:08Z",
-      "updatedAt": "2026-12-23T18:20:46Z",
+      "updatedAt": "2026-12-23T21:31:12Z",
       "preview": "Swarm work item (handover document) for the milestone-backlog drain. Rule: parent milestone qou-swrm.\n\n**Goal.** Owner, 2026-12-14 23:29Z, verbatim: \"drain mileston backlogs on idle siblgins\". Drain the open beans of the work-plan milestones (qou has no GitHub milestones; the milestones are beans) in independent batches, a few sibling threads at a time.\n\n**Manager.** Project thread \"Drain the mile",
       "file": "beans/defs/qou-sfms--swarm-drain-the-milestone-backlogs-2026-12-14.md",
       "page": "qou-sfms/"
@@ -97102,7 +97207,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T18:40:00Z",
-      "updatedAt": "2026-12-23T19:42:46Z",
+      "updatedAt": "2026-12-23T22:47:38Z",
       "preview": "Result-completeness drain vol3, 2026-12-11. thm:embeddability-closure now states only the genus bound g(K) <= 4, provedIn seifert1935 for g(T_{p,q}) = (p-1)(q-1)/2, with the twist-knot genus (4_1, 5_2 have genus 1) and the invariance of components under Hopf linking / colour-tube threading argued in prf:embeddability-closure. The Lean sibling embeddability-closure.lean stores the genus as a struct",
       "file": "beans/defs/qou-t0no--formalise-seifert-genus-torus-twist-knots.md",
       "page": "qou-t0no/"
@@ -99004,6 +99109,21 @@
       "page": "qou-tihc/"
     },
     {
+      "id": "qou-tilt--prove-the-tilting-module-description",
+      "title": "Prove that tilting modules of U_q(sl_2) are the summands of tensor powers",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-pcit",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T21:34:03Z",
+      "updatedAt": "2026-12-23T21:34:03Z",
+      "preview": "Issue #18520. Item 2 of root-of-unity-mtc-truncation cites the description of the truncated category by tilting modules. PROVED in Lean: MathlibExt/TiltingSl2/{SplitExtension,DividedPowers,Twist,WeylModules,Filtration,TensorFiltration,Tilting,Summand}.lean (tilting implies summand of a sum of tensor powers over every commutative ring; the converse when finitely generated projective modules are fre",
+      "file": "beans/defs/qou-tilt--prove-the-tilting-module-description.md",
+      "page": "qou-tilt--prove-the-tilting-module-description/"
+    },
+    {
       "id": "qou-tits",
       "title": "Prove cited result arxiv-1909.06744v1#theorem:2.1 (shoji2019) in Lean",
       "status": "todo",
@@ -99598,7 +99718,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T20:40:00Z",
-      "updatedAt": "2026-12-23T16:54:23Z",
+      "updatedAt": "2026-12-23T22:21:53Z",
       "preview": "85 modules; nerves, cochains, PL moves to Core; single T3: Čech ≅ singular on a good cover.\n\nRules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other threads' open PRs.\n\n## 2026-12-19 claim\nClaimed by thread \"Drain strangler umbrella shards\". Starting with a census of transcendental-boundary crossings in the Čech/PL/smooth modules.\n\n## 2026-12-22 claim released\nReset in-progre",
       "file": "beans/defs/qou-tnz4--cech-pl-smooth-topology-family.md",
       "page": "qou-tnz4/"
@@ -101821,14 +101941,14 @@
     {
       "id": "qou-uasp",
       "title": "State Theorem 17 of gangl2016-weight4 in Lean as a cited result",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T18:22:56Z",
+      "updatedAt": "2026-12-23T21:49:36Z",
       "preview": "**17 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 1 are in the companion papers.\n\nBlocks that cite it: `conj:gb-depth-period-correspondence`.\n\nThe count is an upper bound on reach. It does not say that each proof uses t",
       "file": "beans/defs/qou-uasp--state-theorem-17-of-gangl2016-weight4-in-lean-as-a.md",
       "page": "qou-uasp/"
@@ -104902,14 +105022,14 @@
     {
       "id": "qou-vdil",
       "title": "Link Definition 4.1.1 of leitner2005 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:13Z",
+      "updatedAt": "2026-12-23T21:56:35Z",
       "preview": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 65 are in the companion papers.\n\nBlocks that cite it: `def:witt-vector-lift`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nCla",
       "file": "beans/defs/qou-vdil--link-definition-4-1-1-of-leitner2005-to-the-lean-t.md",
       "page": "qou-vdil/"
@@ -106014,6 +106134,21 @@
       "preview": "## 2026-09-05 — three `≅` sites fixed, one docstring un-contradicted, and a systemic QA blind spot found by accident\n\nFollow-on from `qou-oots` / PR #6806, which reported these defects and did not fix them.\n\n### Fixed: the bare Schur–Weyl isomorphism (3 sites)\n\n`q`-Schur–Weyl `H_n(q) → End_{U_q sl_N}(V^{⊗n})` is an isomorphism **only when `N ≥ n`**. Below that it is a surjection whose kernel is th",
       "file": "beans/defs/qou-voa6--qou-swiso-the-bare-schur-weyl-iso-is-a-surjection.md",
       "page": "qou-voa6/"
+    },
+    {
+      "id": "qou-volborocr9",
+      "title": "Sums for 4_1 and the Borromean rings are the coloured Jones invariants",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T21:30:38Z",
+      "updatedAt": "2026-12-23T22:52:30Z",
+      "preview": "Issue #18523. The sums <4_1>_N and <B_3>_N of thm:volume-conjecture-figure-eight-borromean are the coloured Jones / Kashaev invariants at zeta_N, proved in Lean.\n\n## Done when\n- [ ] 4_1: closed braid (s1 s2^-1)^2, every colour, commutative ring; Kashaev's invariant; volume limit\n- [ ] B_3: coloured Jones from cables (Habiro 7.1), value at zeta_N, volume limit\n- [ ] B_3: cable definition = R-matrix",
+      "file": "beans/defs/qou-volborocr9--sums-for-4-1-and-the-borromean-rings-are-the-colou.md",
+      "page": "qou-volborocr9/"
     },
     {
       "id": "qou-volg--prove-additivity-of-hyperbolic-volume-and-vol-s3",
@@ -108861,6 +108996,21 @@
       "page": "qou-wkgp/"
     },
     {
+      "id": "qou-wl21",
+      "title": "Prove Wenzl 1988, Lemma 2.1 (i)-(vi) in Lean",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T23:07:48Z",
+      "updatedAt": "2026-12-23T23:07:48Z",
+      "preview": "Lane R5-N1 (issue #17388). `BraidKnotOctonion/WenzlPath/Corollary.lean` cites Lemma 2.1 on the coefficients a_d(q); the parts it\nuses are proved there, the full statement is not.\n\n## Done when\n\n- [ ] (i), (ii), (iii), (vi) over a commutative ring\n- [ ] (iv) over an ordered field, (v) for q on the unit circle\n- [ ] No sorry, standard axioms only, ratchets clean, merged",
+      "file": "beans/defs/qou-wl21--prove-wenzl-lemma-2-1.md",
+      "page": "qou-wl21/"
+    },
+    {
       "id": "qou-wl2x",
       "title": "MATHLIB GAP: Deligne Weil II + étale cohomology (needed for Katz monodromy / Kowalski independence)",
       "status": "todo",
@@ -109816,14 +109966,14 @@
     {
       "id": "qou-wvf3",
       "title": "State Theorem 1 of deturck-gluck2008 in Lean as a cited result",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T19:42:46Z",
+      "updatedAt": "2026-12-23T22:26:58Z",
       "preview": "**1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.\n\nBlocks that cite it: `rem:helicity-physical`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim: `0406276v1#theorem:1` in `library/0",
       "file": "beans/defs/qou-wvf3--state-theorem-1-of-deturck-gluck2008-in-lean-as-a.md",
       "page": "qou-wvf3/"
@@ -110080,7 +110230,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T21:20:00Z",
-      "updatedAt": "2026-12-23T21:20:00Z",
+      "updatedAt": "2026-12-23T22:30:38Z",
       "preview": "Claimed by R5-N1 (thread \"Prove cited quantum-group results in Lean\"), 2026-12-23.\n\nWhat main already has: `ocneanuWeight`, its corner identity over a ring (`ocneanuWeight_markov_corner_ring`), and uniqueness of the Markov trace at every z over a field.\n\n## Done when\n- [ ] Proposition 3.3(a): a trace is a Markov trace with tr(e_n) = eta if and only if its weights satisfy the sum over the extension",
       "file": "beans/defs/qou-wz34--wenzl-1988-markov-weights.md",
       "page": "qou-wz34/"
@@ -112364,14 +112514,14 @@
     {
       "id": "qou-xt6u",
       "title": "Prove cited result s0273-0979-1985-15304-2#theorem:15 (no reference key) in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:37Z",
-      "updatedAt": "2026-12-23T17:34:15Z",
+      "updatedAt": "2026-12-23T21:56:32Z",
       "preview": "Cited result `s0273-0979-1985-15304-2#theorem:15` (no reference key) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `HeckeTemperleyLieb/MarkovTraceAtOne.lean`, `QOU/BraidsAndKnots/LinkCarrierComponents.lean`\nDeclarations: `QOU.SchurWeyl.MarkovTrace",
       "file": "beans/defs/qou-xt6u--prove-cited-result-s0273-0979-1985-15304-2theorem1.md",
       "page": "qou-xt6u/"
@@ -115746,6 +115896,21 @@
       "page": "qou-ywj9/"
     },
     {
+      "id": "qou-ywrz",
+      "title": "Futer–Guéritaud: connect the complete-metric hypotheses to the quotient manifold, and construct the incomplete metrics",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-23T22:51:27Z",
+      "updatedAt": "2026-12-23T22:53:27Z",
+      "preview": "Follow-up to qou-ofs4 and qou-evb4 (PR 18518). In the Lean, \"complete metric\" means the hypotheses of Poincaré's polyhedron theorem, not the quotient hyperbolic manifold, and the incomplete metrics are not constructed. Done when: the quotient manifold is built from those hypotheses (Poincaré's theorem) and shown complete, or the gap is stated as a named cited step with a tracking bean. Lean only; ",
+      "file": "beans/defs/qou-ywrz--futerguéritaud-connect-the-complete-metric-hypoth.md",
+      "page": "qou-ywrz/"
+    },
+    {
       "id": "qou-ywsk",
       "title": "Phase 4: Move brings-surface blocks to eightfold-way",
       "status": "scrapped",
@@ -116322,14 +116487,14 @@
     {
       "id": "qou-z4dt",
       "title": "Link Proposition 3.20 of mathas1999 to the Lean that carries it, after a second reader compares them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:43:31Z",
-      "updatedAt": "2026-12-23T17:49:12Z",
+      "updatedAt": "2026-12-23T21:56:35Z",
       "preview": "**19 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 2 are in the companion papers.\n\nBlocks that cite it: `prop:murphy-basis`.\n\nThe count is an upper bound on reach. It does not say that each proof uses the result.\n\nClaim:",
       "file": "beans/defs/qou-z4dt--link-proposition-3-20-of-mathas1999-to-the-lean-th.md",
       "page": "qou-z4dt/"
@@ -125390,8 +125555,8 @@
         "total": 1039,
         "closed": 556,
         "open": 483,
-        "inProgress": 48,
-        "todo": 434,
+        "inProgress": 46,
+        "todo": 436,
         "draft": 1,
         "unclassified": 0,
         "share": 0.5351299326275265,
@@ -125419,14 +125584,14 @@
         "file": "beans/defs/qou-rtxm--lean-mathlib-foundations.md",
         "status": "in-progress",
         "epics": 28,
-        "total": 850,
+        "total": 852,
         "closed": 687,
-        "open": 163,
-        "inProgress": 64,
+        "open": 165,
+        "inProgress": 66,
         "todo": 98,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.808235294117647,
+        "share": 0.8063380281690141,
         "page": "qou-rtxm/"
       },
       {
@@ -125467,14 +125632,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 19,
-        "total": 725,
-        "closed": 557,
-        "open": 168,
-        "inProgress": 94,
-        "todo": 68,
+        "total": 732,
+        "closed": 585,
+        "open": 147,
+        "inProgress": 75,
+        "todo": 66,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.7682758620689655,
+        "share": 0.7991803278688525,
         "page": "qou-5vkl/"
       },
       {
@@ -125494,9 +125659,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 10,
-    "openTotal": 1649,
-    "coveredOpen": 1632,
+    "orphanOpen": 12,
+    "openTotal": 1632,
+    "coveredOpen": 1613,
     "duplicateIds": 1
   }
 }

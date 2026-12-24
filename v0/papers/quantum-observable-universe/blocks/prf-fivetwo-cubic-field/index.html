@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fivetwo-cubic-field</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fivetwo-cubic-field",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fivetwo-cubic-field",
+  "kind": "proof",
+  "title": "Proof of the arithmetic of the $5_2$ cubic field",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field"
+  ],
+  "text": "fivetwo-cubic-field-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-fivetwo-cubic-field/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fivetwo-cubic-field</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-fivetwo-cubic-field</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:fivetwo-cubic-field">en/quantum-observable-universe/#prf:fivetwo-cubic-field</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the arithmetic of the <code class="language-math math-inline">5_2</code> cubic field.</strong> Every item of <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-cubic-field">the proposition</a> except item 2 follows from three facts in <a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-trace-field">the trace-field proposition</a>: <code class="language-math math-inline">f</code> is irreducible over <code class="language-math math-inline">\mathbb{Q}</code>, the square of the difference product of its roots is <code class="language-math math-inline">-23</code>, and neither <code class="language-math math-inline">-23</code> nor <code class="language-math math-inline">161 = (-7)(-23)</code> is a rational square. Item 2 uses in addition that <code class="language-math math-inline">f</code> has only one real root.</p>
+<p><strong>Item 1.</strong> Since <code class="language-math math-inline">f</code> is irreducible of degree <code class="language-math math-inline">3</code>, the powers <code class="language-math math-inline">1, \xi, \xi^2</code> are a basis of <code class="language-math math-inline">K</code> over <code class="language-math math-inline">\mathbb{Q}</code>. The three embeddings of <code class="language-math math-inline">K</code> in an algebraic closure send <code class="language-math math-inline">\xi</code> to three distinct roots <code class="language-math math-inline">y_1, y_2, y_3</code> of <code class="language-math math-inline">f</code>, and the discriminant of the basis is the square of the Vandermonde determinant,</p>
+<pre><code class="language-math math-display">  \mathrm{disc}(1, \xi, \xi^2) \;=\; \bigl((y_1-y_2)(y_1-y_3)(y_2-y_3)\bigr)^2 \;=\; -23 .</code></pre>
+<p>Let <code class="language-math math-inline">\omega_1, \omega_2, \omega_3</code> be a basis of the ring of integers <code class="language-math math-inline">\mathcal{O}_K</code> over <code class="language-math math-inline">\mathbb{Z}</code>. Because <code class="language-math math-inline">f</code> is monic with integer coefficients, <code class="language-math math-inline">1, \xi, \xi^2</code> lie in <code class="language-math math-inline">\mathcal{O}_K</code>, so they are integer combinations of the <code class="language-math math-inline">\omega_i</code>; let <code class="language-math math-inline">P</code> be the matrix of coefficients. Changing the basis multiplies the discriminant by <code class="language-math math-inline">\det(P)^2</code>, so <code class="language-math math-inline">-23 = \det(P)^2\, d_K</code>. The integer <code class="language-math math-inline">-23</code> is squarefree, so <code class="language-math math-inline">\det P = \pm 1</code>. Then <code class="language-math math-inline">d_K = -23</code>, and <code class="language-math math-inline">P</code> is invertible over <code class="language-math math-inline">\mathbb{Z}</code>, so <code class="language-math math-inline">1, \xi, \xi^2</code> span <code class="language-math math-inline">\mathcal{O}_K</code>. That is <code class="language-math math-inline">\mathcal{O}_K = \mathbb{Z}[\xi]</code>.</p>
+<p><strong>Item 2.</strong> Let <code class="language-math math-inline">r_1</code> and <code class="language-math math-inline">r_2</code> be the numbers of real and complex places, so that <code class="language-math math-inline">r_1 + 2r_2 = 3</code> and <code class="language-math math-inline">r_1</code> is odd. A real embedding of <code class="language-math math-inline">K</code> is determined by the image of <code class="language-math math-inline">\xi</code>, which is a real root of <code class="language-math math-inline">f</code>. There is only one: if <code class="language-math math-inline">f(x) = f(y) = 0</code> with <code class="language-math math-inline">x, y</code> real, then</p>
+<pre><code class="language-math math-display">  0 \;=\; f(x) - f(y) \;=\; (x-y)\bigl(x^2 + xy + y^2 - 2(x+y) + 3\bigr),</code></pre>
+<p>and with <code class="language-math math-inline">s = x+y</code> the second factor is <code class="language-math math-inline">\tfrac34 s^2 - 2s + 3 + \tfrac14(x-y)^2</code>. The quadratic <code class="language-math math-inline">\tfrac34 s^2 - 2s + 3</code> has discriminant <code class="language-math math-inline">4 - 9 &#x3C; 0</code>, so the factor is positive and <code class="language-math math-inline">x = y</code>. Hence <code class="language-math math-inline">r_1 = 1</code> and <code class="language-math math-inline">r_2 = 1</code>. The degree of a subfield of <code class="language-math math-inline">K</code> divides <code class="language-math math-inline">3</code>, so no subfield has degree <code class="language-math math-inline">2</code>.</p>
+<p><strong>Item 3.</strong> Put <code class="language-math math-inline">\delta = (y_1-y_2)(y_1-y_3)(y_2-y_3) \in L</code>, so <code class="language-math math-inline">\delta^2 = -23</code>. Since <code class="language-math math-inline">-23</code> is not a rational square, <code class="language-math math-inline">\mathbb{Q}(\delta)</code> has degree <code class="language-math math-inline">2</code>. The degree of <code class="language-math math-inline">L</code> is divisible by <code class="language-math math-inline">2</code>, and by <code class="language-math math-inline">3</code> because <code class="language-math math-inline">L</code> contains a root of the irreducible cubic <code class="language-math math-inline">f</code>. So <code class="language-math math-inline">[L:\mathbb{Q}]</code> is at least <code class="language-math math-inline">6</code>. On the other hand <code class="language-math math-inline">L</code> is Galois over <code class="language-math math-inline">\mathbb{Q}</code>, and its Galois group acts faithfully on the three roots that generate <code class="language-math math-inline">L</code>, so it has at most <code class="language-math math-inline">3! = 6</code> elements. Hence <code class="language-math math-inline">[L:\mathbb{Q}] = 6</code>, and the faithful action is the whole symmetric group.</p>
+<p><strong>Item 4.</strong> Let <code class="language-math math-inline">E \subset L</code> have degree <code class="language-math math-inline">2</code> and let <code class="language-math math-inline">M = E\cdot\mathbb{Q}(\delta)</code> be the compositum. Its degree is at most <code class="language-math math-inline">4</code>, is a multiple of <code class="language-math math-inline">[E:\mathbb{Q}] = 2</code>, and divides <code class="language-math math-inline">[L:\mathbb{Q}] = 6</code>. The only possibility is <code class="language-math math-inline">2</code>, so <code class="language-math math-inline">E = M = \mathbb{Q}(\delta)</code>.</p>
+<p>Suppose <code class="language-math math-inline">x \in L</code> and <code class="language-math math-inline">x^2 = -7</code>. Since <code class="language-math math-inline">-7 &#x3C; 0</code> is not a rational square, <code class="language-math math-inline">\mathbb{Q}(x)</code> has degree <code class="language-math math-inline">2</code>, so <code class="language-math math-inline">x \in \mathbb{Q}(\delta)</code> and <code class="language-math math-inline">x = a + b\delta</code> with <code class="language-math math-inline">a, b \in \mathbb{Q}</code>. Squaring gives <code class="language-math math-inline">-7 = a^2 - 23b^2 + 2ab\,\delta</code>. As <code class="language-math math-inline">\delta</code> is irrational, <code class="language-math math-inline">ab = 0</code>. If <code class="language-math math-inline">b = 0</code>, then <code class="language-math math-inline">-7 = a^2</code>, which is impossible. If <code class="language-math math-inline">a = 0</code>, then <code class="language-math math-inline">-7 = -23b^2</code>, so <code class="language-math math-inline">161 = (23b)^2</code> is a rational square, which it is not.</p>
+<p><strong>Item 5.</strong> Let <code class="language-math math-inline">F \subset L</code> be the field of elements fixed by <code class="language-math math-inline">\sigma</code>. It contains <code class="language-math math-inline">\mathbb{Q}(y)</code>, which has degree <code class="language-math math-inline">3</code>, so <code class="language-math math-inline">[F:\mathbb{Q}]</code> is a multiple of <code class="language-math math-inline">3</code> that divides <code class="language-math math-inline">6</code>. It is not <code class="language-math math-inline">6</code>, because <code class="language-math math-inline">\sigma</code> moves <code class="language-math math-inline">\delta</code>. So <code class="language-math math-inline">[F : \mathbb{Q}] = 3</code> and <code class="language-math math-inline">F = \mathbb{Q}(y)</code>. Since <code class="language-math math-inline">\sigma(\delta) = -\delta</code>, an element <code class="language-math math-inline">x</code> satisfies <code class="language-math math-inline">\sigma(x) = -x</code> exactly when <code class="language-math math-inline">\sigma</code> fixes <code class="language-math math-inline">x/\delta</code>, that is, when <code class="language-math math-inline">x/\delta \in \mathbb{Q}(y)</code>.</p>
+<p><strong>Item 6.</strong> If <code class="language-math math-inline">y_1 = y_2</code> the difference is <code class="language-math math-inline">0</code>. Otherwise let <code class="language-math math-inline">y_3</code> be the third root. By item 3 there is an automorphism <code class="language-math math-inline">\tau</code> of <code class="language-math math-inline">L</code> with <code class="language-math math-inline">y_1 \mapsto y_2 \mapsto y_3 \mapsto y_1</code>. It satisfies <code class="language-math math-inline">\tau^3 = 1</code> and <code class="language-math math-inline">\tau(\delta) = \pm\delta</code>, so <code class="language-math math-inline">\tau(\delta) = \delta</code>. Suppose <code class="language-math math-inline">P(y_1) - P(y_2) = c\,\delta</code> with <code class="language-math math-inline">c \in \mathbb{Q}</code>. Applying <code class="language-math math-inline">\tau</code> and <code class="language-math math-inline">\tau^2</code> gives <code class="language-math math-inline">P(y_2) - P(y_3) = c\,\delta</code> and <code class="language-math math-inline">P(y_3) - P(y_1) = c\,\delta</code>. The three left sides add up to <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">3c\,\delta = 0</code> and <code class="language-math math-inline">c = 0</code>. <code class="language-math math-inline">\square</code></p>
+<p>The arguments for these items are general. Item 1 holds for every monic irreducible <code class="language-math math-inline">f \in \mathbb{Z}[X]</code> whose power-basis discriminant is squarefree. Item 3, the first sentence of item 4, and items 5 and 6 hold for every irreducible cubic over <code class="language-math math-inline">\mathbb{Q}</code> whose discriminant <code class="language-math math-inline">d</code> is not a square, with <code class="language-math math-inline">\sqrt{d}</code> in place of <code class="language-math math-inline">\sqrt{-23}</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-cubic-field-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-cubic-field-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fivetwo-cubic-field</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the arithmetic of the $5_2$ cubic field</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fivetwo-cubic-field</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field</li></ul></dd>
+<dt>text</dt><dd>fivetwo-cubic-field-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

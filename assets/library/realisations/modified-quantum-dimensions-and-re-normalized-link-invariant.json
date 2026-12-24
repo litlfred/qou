@@ -2,29 +2,261 @@
  "$schema": "library-realisation/v1",
  "id": "modified-quantum-dimensions-and-re-normalized-link-invariant",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#corollary:17",
+   "kind": "corollary",
+   "number": "17",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.RibbonGraph.dim_eq_zero_and_proportional",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/ModifiedTrace/GeerPatureauTuraev.lean",
+      "line": 255
+     },
+     "package": "qou",
+     "module": "MathlibExt.ModifiedTrace.GeerPatureauTuraev",
+     "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.dim_eq_zero_and_proportional",
+     "description": {
+      "layer": "L2",
+      "text": "**Corollary 17.** If `dim J = 0`, then `dim V = 0` for all `V ∈ A(J)`, and `F(L) = 0` for all closed\ngraphs with an edge coloured in `I(J)`. If `dim J` is not a zero divisor, then `F'` is proportional\nto `F`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "10-13",
+   "section": "Properties of dJ and F'",
+   "sectionFile": "sections/sec-004-5-properties-of-dj-and-f.md",
+   "excerpt": {
+    "text": "The following hold: (1) if dimC(J) = 0, then dimC(V ) = 0 for all V ∈A(J) and F(L) = 0 for all L in LA; (2) if dimC(J)̸ = 0, then F ′ is proportional to F. The following two propositions show that F ′ has behavior similar to the functor F.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:1",
+   "kind": "lemma",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.RibbonGraph.isAmbidextrous_criteria",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/ModifiedTrace/GeerPatureauTuraev.lean",
+      "line": 133
+     },
+     "package": "qou",
+     "module": "MathlibExt.ModifiedTrace.GeerPatureauTuraev",
+     "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.isAmbidextrous_criteria",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 1.** An object `J` is ambidextrous if the braiding of `J` with itself commutes with every\nendomorphism of `J ⊗ J`. A simple object `J` is ambidextrous if its dimension is cancellable, which over\na domain means `dim J ≠ 0`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-6",
+   "section": "The invariant F' of closed ribbon graphs",
+   "sectionFile": "sections/sec-002-3-the-invariant-f-of-closed-ribbon-graphs.md",
+   "excerpt": {
+    "text": "We have two examples of ambidextrous elements. (1) If J is an object of C such that the braiding cJ,J commutes with any element of End(J ⊗J), then J is ambidextrous. (2) If J is a simple object of C such that dimC(J)̸ = 0, then J is ambidextrous.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:11",
+   "kind": "lemma",
+   "number": "11",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.RibbonGraph.exists_eq_modDim",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/ModifiedTrace/GeerPatureauTuraev.lean",
+      "line": 209
+     },
+     "package": "qou",
+     "module": "MathlibExt.ModifiedTrace.GeerPatureauTuraev",
+     "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.exists_eq_modDim",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 11.** Let `J ∈ A(J)`, and let `d` be a function on `A(J)` such that `d(V) ⟨T_V⟩` does not\ndepend on the edge that is cut. Then `d = d_J` for some `d₀`. This `d₀` is `d(J)`, and it is not zero\nunless `d` is zero. The paper takes `d₀ ≠ 0`, so it leaves out the case `d = 0`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "10-13",
+   "section": "Properties of dJ and F'",
+   "sectionFile": "sections/sec-004-5-properties-of-dj-and-f.md",
+   "excerpt": {
+    "text": "Let J ∈Ob(C) be a simple ambidextrous object such that J ∈A(J). Suppose that d : A(J) →F is a function such that the construction of Theorem 3 with dJ replaced by d yields a well-deﬁned invariant for all L ∈LA(J). Then d = dJ for an appropriate choice of d0.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:16",
+   "kind": "lemma",
+   "number": "16",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.RibbonGraph.dimScalar_eq_modDim",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/ModifiedTrace/GeerPatureauTuraev.lean",
+      "line": 233
+     },
+     "package": "qou",
+     "module": "MathlibExt.ModifiedTrace.GeerPatureauTuraev",
+     "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.dimScalar_eq_modDim",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 16.** `dim V = d₀⁻¹ dim J · d_J(V)` for every `V ∈ A(J)`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "10-13",
+   "section": "Properties of dJ and F'",
+   "sectionFile": "sections/sec-004-5-properties-of-dj-and-f.md",
+   "excerpt": {
+    "text": "For any V ∈A(J), dimC(V ) = d−1 dimC(J) dJ(V ).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:2",
+   "kind": "lemma",
+   "number": "2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.RibbonGraph.sPrime_mul_bracket_closure",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/ModifiedTrace/GeerPatureauTuraev.lean",
+      "line": 144
+     },
+     "package": "qou",
+     "module": "MathlibExt.ModifiedTrace.GeerPatureauTuraev",
+     "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.sPrime_mul_bracket_closure",
+     "description": {
+      "layer": "L2",
+      "text": "**Lemma 2.** Let `U`, `V`, `W` be simple and `W` ambidextrous. For every ribbon graph `T` with two\ninputs and two outputs coloured `U`, `V`,\n`S'(U,W) S'(W,V) ⟨T closed at V⟩ = S'(V,W) S'(W,U) ⟨T closed at U⟩`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-6",
+   "section": "The invariant F' of closed ribbon graphs",
+   "sectionFile": "sections/sec-002-3-the-invariant-f-of-closed-ribbon-graphs.md",
+   "excerpt": {
+    "text": "For all simple objects U, V , W of C such that W is ambidextrous and for any C-colored ribbon graph T with two inputs and two outputs colored by U, V ,",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#theorem:3",
+   "kind": "theorem",
+   "number": "3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.RibbonGraph.existsUnique_renormalized",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/ModifiedTrace/GeerPatureauTuraev.lean",
+      "line": 167
+     },
+     "package": "qou",
+     "module": "MathlibExt.ModifiedTrace.GeerPatureauTuraev",
+     "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.existsUnique_renormalized",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 3.** Let `L` be a closed ribbon graph with an edge coloured `V ∈ A(J)`, and let `T_V` be\nthe graph that cutting this edge gives. Then `F'(L) = d_J(V) ⟨T_V⟩` does not depend on the edge that is\ncut and is an isotopy invariant of `L`: there is exactly one function `F'` on isotopy classes with this\nvalue for every cut."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-6",
+   "section": "The invariant F' of closed ribbon graphs",
+   "sectionFile": "sections/sec-002-3-the-invariant-f-of-closed-ribbon-graphs.md",
+   "excerpt": {
+    "text": "Let L ∈LA(J) and V be the color of an edge of L belonging to A(J). Cutting this edge, we obtain a colored (1, 1)-ribbon graph TV whose closure is L. Then F ′(L) = dJ(V )⟨TV ⟩∈F is independent of the choice of the edge to be cut and yields a well-deﬁned invariant of L.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:1",
     "kind": "lemma",
-    "status": "none",
+    "status": "proved",
     "number": "1",
-    "pages": "4-6"
+    "pages": "4-6",
+    "lean": [
+     {
+      "name": "MathlibExt.RibbonGraph.isAmbidextrous_criteria",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.isAmbidextrous_criteria"
+     }
+    ]
    },
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:2",
     "kind": "lemma",
-    "status": "none",
+    "status": "proved",
     "number": "2",
-    "pages": "4-6"
+    "pages": "4-6",
+    "lean": [
+     {
+      "name": "MathlibExt.RibbonGraph.sPrime_mul_bracket_closure",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.sPrime_mul_bracket_closure"
+     }
+    ]
    },
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#theorem:3",
     "kind": "theorem",
-    "status": "none",
+    "status": "proved",
     "number": "3",
-    "pages": "4-6"
+    "pages": "4-6",
+    "lean": [
+     {
+      "name": "MathlibExt.RibbonGraph.existsUnique_renormalized",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.existsUnique_renormalized"
+     }
+    ]
    },
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#definition:4",
@@ -78,9 +310,16 @@
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:11",
     "kind": "lemma",
-    "status": "none",
+    "status": "proved",
     "number": "11",
-    "pages": "10-13"
+    "pages": "10-13",
+    "lean": [
+     {
+      "name": "MathlibExt.RibbonGraph.exists_eq_modDim",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.exists_eq_modDim"
+     }
+    ]
    },
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:12",
@@ -113,23 +352,44 @@
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:2",
     "kind": "lemma",
-    "status": "none",
+    "status": "proved",
     "number": "2",
-    "pages": "10-13"
+    "pages": "10-13",
+    "lean": [
+     {
+      "name": "MathlibExt.RibbonGraph.sPrime_mul_bracket_closure",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.sPrime_mul_bracket_closure"
+     }
+    ]
    },
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:16",
     "kind": "lemma",
-    "status": "none",
+    "status": "proved",
     "number": "16",
-    "pages": "10-13"
+    "pages": "10-13",
+    "lean": [
+     {
+      "name": "MathlibExt.RibbonGraph.dimScalar_eq_modDim",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.dimScalar_eq_modDim"
+     }
+    ]
    },
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#corollary:17",
     "kind": "corollary",
-    "status": "none",
+    "status": "proved",
     "number": "17",
-    "pages": "10-13"
+    "pages": "10-13",
+    "lean": [
+     {
+      "name": "MathlibExt.RibbonGraph.dim_eq_zero_and_proportional",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.ModifiedTrace.GeerPatureauTuraev/MathlibExt.RibbonGraph.dim_eq_zero_and_proportional"
+     }
+    ]
    },
    {
     "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#proposition:18",
@@ -245,7 +505,8 @@
    }
   ],
   "tally": {
-   "none": 34
+   "proved": 7,
+   "none": 27
   },
   "notListed": {
    "remark": 3
@@ -256,27 +517,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/notation"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/notation"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/nuclear-interactions"
     },
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/observations"
     }
    ]
   }

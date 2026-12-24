@@ -2,7 +2,57 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-0809.5123v1",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-0809.5123v1#theorem:13",
+   "kind": "theorem",
+   "number": "13",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.RootLatticeA.coordinator",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/RootLatticeGrowthA.lean",
+      "line": 286
+     },
+     "package": "qou",
+     "module": "MathlibExt.RootLatticeGrowthA",
+     "href": "en/lean/qou/#/m/MathlibExt.RootLatticeGrowthA/MathlibExt.RootLatticeA.coordinator",
+     "description": {
+      "layer": "L2",
+      "text": "**The coordinator polynomial of `A_n`**: the generating function of the spheres is\n`(∑ₖ C(n, k)² xᵏ) / (1 - x)ⁿ`, for every `n`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-10",
+   "section": "The Lattice An",
+   "sectionFile": "sections/sec-002-3-the-lattice-an.md",
+   "block": "thm-sec-002-02",
+   "excerpt": {
+    "text": "The coordinator polynomial for the growth series of the lattice An generated",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-0809.5123v1/theorem-13.png",
+    "page": 2,
+    "width": 977,
+    "height": 251,
+    "truncated": false,
+    "context": [
+     2,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -120,14 +170,15 @@
    {
     "claim": "arxiv-0809.5123v1#theorem:13",
     "kind": "theorem",
-    "status": "ingest-linked",
+    "status": "proved",
     "number": "13",
     "pages": "4-10",
     "block": "thm-sec-002-02",
     "lean": [
      {
-      "name": "coordinator",
-      "status": "unconfirmed"
+      "name": "MathlibExt.RootLatticeA.coordinator",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.RootLatticeGrowthA/MathlibExt.RootLatticeA.coordinator"
      }
     ]
    },
@@ -173,7 +224,7 @@
    }
   ],
   "tally": {
-   "ingest-linked": 1,
+   "proved": 1,
    "none": 19
   },
   "notListed": {
@@ -185,7 +236,7 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/eb95b7524054456ad5c638e127b8e890c63b27d6/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/b3d820c75929c2f33b9d6a18c134e36d2267cd7a/folio/quantum-observable-universe/lean/MathlibExt"
     }
    ]
   }
