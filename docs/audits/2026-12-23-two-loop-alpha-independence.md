@@ -132,8 +132,35 @@ and `T` is its value without interaction.
 neither contains a term `Δ`. So `Δ` must multiply the vertex through something that scales the area or the
 number of modes of the plane, not through a shift of the weight.
 
-**Next step if the definition is kept.** Derive `(N+2) u = H`. That is a first-order statement and is needed
-before the second order can be tested.
+### The first coupling: not derived, reduced to one number (2026-12-24)
+
+The first condition is `(N+2) u = H = [2]/(8π)`. It is **not derived**. What was tested:
+
+1. **The factor 8 can come from the definition.** Take `N = b₁ = 8`, one component for each harmonic one-form. Then
+   `(N+2) u = H` says `N (N+2) u = [2]/π`, with no mode count left (`total_coupling_iff`). *Why:* `α` is an average over
+   the `N` components, and the average carries the `1/N`. For any quartic vertex `V₄`, the mean first-order coefficient is
+   `Δ²V₄/(2N)`, with `Δ` the Laplacian in the amplitudes (by hand, not in Lean). So the condition reads
+   `Δ²V₄ = 2 [2]/π`: a statement about the whole vertex, not about one mode. The July audits found `1/b₁` as a
+   count but no reason to divide by it; here the definition divides by it.
+2. **What is left is `[2]/π`.** Nothing here derives it. It is the same open `1/π` that the 2026-07-25 audit isolates. The
+   vertex must also weaken like `1/(N(N+2))` as modes are added, which is a condition and not a consequence.
+3. **A local vertex gives an area, not a mode count.** Take `V₄ = ¼ λ ∫ |A|⁴` over the surface, on harmonic one-forms. At each
+   point the three pairings add up to `2B²`, where `B` is the sum of the squared lengths of the forms (`contact_contraction`).
+   *Why:* the Hodge star preserves the harmonic forms, so they have no preferred direction at any point. The
+   coefficient is `2λ ∫B² / b₁`. Since `∫B = b₁` and `(∫B)² ≤ Area · ∫B²`, it is at least `2λ b₁/Area`, that is, `2λ`
+   times the zero-mode term `2/(3π)`. At genus 4 the area `12π` does supply a `1/π`, so a local vertex is not excluded there. It needs
+   `λ κ = 3[2]/32`, where `κ = Area ∫B²/b₁² ≥ 1` is not known.
+4. **One local coupling cannot serve every genus**, if `H` is read as `[2]/(π b₁)`. It would need `2 g λ < [2]` at every
+   genus `g ≥ 2`, which fails for large `g` (`contact_not_universal`). This uses the genus as a test only; the paper needs `g = 4`.
+
+**The two readings of `8π` matter here.** The Lean file `BringSchwingerNormalizationDerivation` reads it as `π b₁`. The audit
+[`2026-07-18-alpha-em-gauss-bonnet-measure.md`](2026-07-18-alpha-em-gauss-bonnet-measure.md) reads `1/(8π)` as a number that does not depend on the
+genus. Items 1 and 4 use the first reading. Under the second, item 1 gives no explanation of the 8, and item 4
+does not apply. The two agree only at genus 4, and nothing proved so far chooses between them.
+
+**Verdict.** The definition explains the 8 under the first reading, if `N = b₁`. It explains neither `[2]` nor `1/π`. So the first
+test of the definition is not passed, and not failed either. What would pass it is a derivation of
+`N (N+2) u = [2]/π`: one closed strand, of value `[2]`, for the whole vertex, per period `π`.
 
 ## Lean
 
@@ -158,6 +185,7 @@ Directory `QOU/Transcendental/MassTheory/FormCTwoLoopIndependence/`, and
 | proposal: expansion of `1/α` to second and third order | `AmplitudeVariance.second_order`, `third_order` (over commutative rings) |
 | proposal: the series exists; its second order is unique | `moment_isMomentSystem`, `second_order_unique` |
 | proposal: the conjecture's shape from two couplings | `two_loop_shape` |
+| proposal, first coupling | `FirstCoupling.total_coupling_iff`, `contact_contraction`, `sq_sum_le_area`, `contact_not_universal` (over commutative or ordered rings) |
 | proposal, one real mode: moment equations, window | `AmplitudeVarianceReal.moment_step`, `variance_window` |
 
 ## Literature and earlier audits

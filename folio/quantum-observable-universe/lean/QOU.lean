@@ -6569,6 +6569,7 @@ import QOU.Transcendental.MassTheory.FormCDefectNoSecondOrderGerm
 import QOU.Transcendental.MassTheory.FormCMasslessBoseLine
 import QOU.Core.PlaneSpeciesCount
 import QOU.Core.AmplitudeVariance
+import QOU.Core.FirstCoupling
 import QOU.Core.TwoLoopCubicWindow
 import QOU.Transcendental.MassTheory.AmplitudeVarianceReal
 import QOU.Transcendental.MassTheory.FormCTwoLoopIndependence
