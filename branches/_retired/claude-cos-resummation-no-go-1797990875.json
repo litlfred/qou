@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-cos-resummation-no-go-1797990875",
+  "branch": "claude/cos-resummation-no-go-1797990875",
+  "pr": 17935,
+  "prClosedAt": "2026-12-24T07:24:11Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-23T04:03:36Z",
+    "commit": "9b713ec3545bda8b3522e72c339236386202f88b",
+    "base": "bf165c071f185428786ca0f19a9a39bc14b7c0cf",
+    "builder": "agent"
+  }
+}
