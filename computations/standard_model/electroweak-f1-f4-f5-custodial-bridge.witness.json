@@ -1,0 +1,354 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T22:28:51.407360+00:00",
+  "commitSha": "47825b8fd4a3f1ba551ce167784e6f1a9d2d7fbe",
+  "assertions": [
+    {
+      "name": "sympy_custodial_bidoublet_dim_split_1",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.custodial_bidoublet_dim_split_1"
+    },
+    {
+      "name": "sympy_custodial_bidoublet_dim_split_2",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.custodial_bidoublet_dim_split_2"
+    },
+    {
+      "name": "sympy_four_q3_sub_three_q2_sq",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.four_q3_sub_three_q2_sq"
+    },
+    {
+      "name": "sympy_q3_sq_h2_expansion",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.q3_sq_h2_expansion"
+    },
+    {
+      "name": "sympy_q4_eq_q2_mul_two_add_h_sq",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.q4_eq_q2_mul_two_add_h_sq"
+    },
+    {
+      "name": "sympy_f5_tF_sq_h2_poly",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.f5_tF_sq_h2_poly"
+    },
+    {
+      "name": "sympy_f5_tQ_sq_h2_poly",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.f5_tQ_sq_h2_poly"
+    },
+    {
+      "name": "sympy_f5_q4_quartic_excess",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.f5_q4_quartic_excess"
+    },
+    {
+      "name": "sympy_f1_prefactor_hecke_sym",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.f1_prefactor_hecke_sym"
+    },
+    {
+      "name": "sympy_f1_bar_even_odd_decomp",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.f1_bar_even_odd_decomp"
+    },
+    {
+      "name": "sympy_master_f1_f4_f5_unification_1",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.master_f1_f4_f5_unification_1"
+    },
+    {
+      "name": "sympy_master_f1_f4_f5_unification_2",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.master_f1_f4_f5_unification_2"
+    },
+    {
+      "name": "custodial_vev_root_certified_85dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakVevCustodialClosure.ewCubic_minus_unique_root_global"
+    },
+    {
+      "name": "f4_custodial_channel_means_strict_order",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.custodial_channel_means_strict_order"
+    },
+    {
+      "name": "f5_five_partitions_of_four_strict_order",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.five_partitions_of_four_strict_order"
+    },
+    {
+      "name": "f5_q4_exceeds_five_halves_linear_strictly",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.f5_q4_exceeds_five_halves_linear"
+    },
+    {
+      "name": "f1_exponent_ladder_strict_mono",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ElectroweakF1F4F5CustodialBridge.f1_exponent_ladder_strict_mono"
+    },
+    {
+      "name": "master_f1_f4_f5_unification_tF_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.master_f1_f4_f5_custodial_unification"
+    },
+    {
+      "name": "master_f1_f4_f5_unification_q3_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.master_f1_f4_f5_custodial_unification"
+    },
+    {
+      "name": "f1_bar_conjugate_product_sp8_sq_85dps",
+      "computed": "7.49068216750751732344935906217e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.f1_bar_conjugate_identities"
+    },
+    {
+      "name": "f1_bar_ratio_full_twist_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.f1_bar_conjugate_identities"
+    },
+    {
+      "name": "f4_bidoublet_mean_split_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.custodial_bidoublet_mean_split"
+    },
+    {
+      "name": "f4_four_q3_sub_three_q2_sq_85dps",
+      "computed": "2.06719985220192701861682727682e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.four_q3_sub_three_q2_sq"
+    },
+    {
+      "name": "f4_bring_goldstone_excess_6pi_identity_85dps",
+      "computed": "3.70577943267300091890273572302e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.f4_bring_goldstone_excess_cleared"
+    },
+    {
+      "name": "f5_q4_quartic_excess_identity_85dps",
+      "computed": "5.45263027970108719543369397800e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.f5_q4_quartic_excess_identity"
+    },
+    {
+      "name": "f5_gqw_shift_G_to_F_85dps",
+      "computed": "1.32586537388743897937030891603e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.f5_gqw_exact_shifts"
+    },
+    {
+      "name": "f5_gqw_shift_F_to_Q_85dps",
+      "computed": "1.60589728475159635001317588537e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ElectroweakF1F4F5CustodialBridge.f5_gqw_exact_shifts"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 114,
+  "computation": "electroweak-f1-f4-f5-custodial-bridge",
+  "scriptFile": "electroweak_f1_f4_f5_custodial_bridge_probe.py",
+  "scriptHash": "7fa0d37aba71",
+  "scriptCommitSha": "47825b8fd4a3f1ba551ce167784e6f1a9d2d7fbe",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 60,
+    "guard_digits": 45,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/electroweak_f1_f4_f5_custodial_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/electroweak_f1_f4_f5_custodial_bridge_probe.py"
+  },
+  "description": "85-dps certified flint.arb + SymPy witness unifying open electroweak free factors F1 (N_v^tree bar-even/odd decomposition), F4 (custodial Goldstone triplet V_1 subset Phi = V_0 + V_1 & zero-fit Bring-Goldstone / Schwinger 1-loop m_H arms), and F5 (complete 5-partition 4D U_q(sl_2) classification & SO(3)_V bosonic selection of t_F = [2]_q^2 = dim_q(Phi), c = 1) with zero fitted parameters.",
+  "parameters": {
+    "work_dps": 100,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ElectroweakF1F4F5CustodialBridge",
+    "substrate_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_q_minus_qinv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "qInt2": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qInt3": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "qInt4": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+      "dim_Phi_qInt2_sq": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "v_weak_custodial_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+      "v_weak_exp_comparison_GeV": "246.219650794137378047576568972"
+    },
+    "f1_tree_custodial_decomposition_85dps": {
+      "N_v_tree": "262.1001638206669531779374082812828721072645236803336190114713014168223738333388874288",
+      "N_v_bar_even_muPhi_q468": "237.4173729027957577318675336459148471931605795754116591933640831408686660462094186390",
+      "N_v_bar_odd_chiral_shift": "24.68279091787119544606987463536802491410394410492195981810721827595370778712946878979",
+      "N_v_tree_mirror_qinv": "212.7345819849245622857976590105468222790566354704896993752568648649149582590799498492",
+      "bar_even_fraction": "0.905826877182879029066107411071",
+      "bar_odd_fraction": "0.0941731228171209709338925889291",
+      "N_v_k0": "236.130829813833993037469121460",
+      "N_v_k2": "290.925568376568639744188863573",
+      "classical_W_D4_order": "192",
+      "classical_W_C4_order": "384"
+    },
+    "f4_higgs_custodial_channels_85dps": {
+      "lambda_Pl": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
+      "channels_tree": {
+        "V0_singlet_GeV": "123.109821799679493856790167200",
+        "VL_doublet_GeV": "123.780577458923837157097217265",
+        "Phi_bidoublet_GeV": "124.454987685674097234673418617",
+        "V1_Goldstone_triplet_GeV": "124.9033763143389650273011690892112902729368439634445604127210931448851850860055951496",
+        "V1_tree_rel_err_pct": "-0.236919876726066",
+        "V1_tree_pull_sigma": "-2.69657896055486"
+      },
+      "zero_fit_1loop_arms_selected_none": {
+        "bring_goldstone_excess_h2_over_6pi": "0.00231868637725201585926865072161",
+        "mH_bring_goldstone_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+        "mH_bring_goldstone_rel_err_pct": "-0.00560058189152964",
+        "mH_bring_goldstone_pull_sigma": "-0.0637448048017738",
+        "mH_bring_goldstone_sqrt_GeV": "125.192653088325482843609687345",
+        "mH_schwinger_em_GeV": "125.1935043079856253961425432583594220971808297432030522095585565173298178636329336206",
+        "mH_schwinger_em_rel_err_pct": "-0.00518825240764745",
+        "mH_schwinger_em_pull_sigma": "-0.0590517455852237",
+        "bring_goldstone_error_collapse_vs_tree": "42.3027252015"
+      }
+    },
+    "f5_weinberg_period_5_partitions_85dps": {
+      "p1111_bosonic_c0_tG": {
+        "t": "4.00000000000000000000000000000",
+        "sin2_W_A_PDG": "0.233018564398350410183064871188",
+        "pull_sigma_A_PDG": "44.9641099588"
+      },
+      "p211_fermionic_c1_4": {
+        "t": "4.01089686670712229975249197809",
+        "sin2_W_A_PDG": "0.232631776203691149127067645162",
+        "pull_sigma_A_PDG": "35.2944050923"
+      },
+      "p22_fermionic_c1_2": {
+        "t": "4.02179373341424459950498395618",
+        "sin2_W_A_PDG": "0.232244988009031888071070419137",
+        "pull_sigma_A_PDG": "25.6247002258"
+      },
+      "p31_bosonic_Phi_c1_tF": {
+        "t": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "sin2_W_A_PDG": "0.2314671968403122755179651756047121796088817458383247734533406548674796599999823398027",
+        "pull_sigma_A_PDG": "6.17992100781",
+        "sin2_W_A_mesonic_ref": "0.231117473385418332535248841929",
+        "pull_sigma_A_mesonic_ref": "-2.56316536454",
+        "accuracy_gain_vs_tG": "7.27583894713",
+        "accuracy_gain_vs_tQ": "8.47362025296"
+      },
+      "p4_fermionic_V3_2_c5_2_tQ": {
+        "t": "4.109682411207941161760568789096330243364328078586383017434899865758604171429066764179",
+        "sin2_W_A_PDG": "0.2291253478474619233691341483551320438661702003872850580494342608473530704834375798498",
+        "pull_sigma_A_PDG": "-52.3663038135",
+        "quartic_excess_4q4sq_sub_lin": "0.0137055847587021633355196548903"
+      }
+    },
+    "comparison_boundary": {
+      "codata2022_m_p_mev": "938.27208943",
+      "pdg2024_G_F_gev_inv2": "1.1663787e-5",
+      "pdg2024_G_F_unc_gev_inv2": "0.0000006e-5",
+      "pdg2024_m_H_gev": "125.20",
+      "pdg2024_m_H_unc_gev": "0.11",
+      "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+      "pdg2024_sin2_theta_W_unc": "0.00004",
+      "pdg2024_alpha_em_inv_MZ": "127.951",
+      "codata2022_alpha_em_inv_0": "137.035999177",
+      "qou_mesonic_alpha_em_inv_MZ_ref": "127.64"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
