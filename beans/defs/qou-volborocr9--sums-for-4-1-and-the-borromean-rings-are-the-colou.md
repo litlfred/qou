@@ -1,12 +1,11 @@
 ---
 # qou-volborocr9
-$schema: bean/1.0.0
 title: Sums for 4_1 and the Borromean rings are the coloured Jones invariants
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T21:30:38Z
-updated_at: 2026-12-24T00:33:00Z
+updated_at: 2026-12-24T08:15:46Z
 ---
 
 Issue #18523. The sums <4_1>_N and <B_3>_N of thm:volume-conjecture-figure-eight-borromean are the coloured Jones / Kashaev invariants at zeta_N, proved in Lean.
@@ -30,3 +29,8 @@ Issue #18523. The sums <4_1>_N and <B_3>_N of thm:volume-conjecture-figure-eight
 ## 2026-12-24, backlog lane 2 (evening)
 
 2026-12-24 00:18Z PR 18525 merged. Rest (cables = R-matrix, theorem block, two paragraphs) is PR 18582.
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+Done: PR #18582 merged 2026-12-24 07:22Z (40f3fdaa99): thm:coloured-jones-borromean-rings, colouredJones_borromean, kashaev_borromean; issue #18523 closed.

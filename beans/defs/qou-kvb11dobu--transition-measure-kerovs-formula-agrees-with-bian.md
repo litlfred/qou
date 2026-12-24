@@ -1,12 +1,11 @@
 ---
 # qou-kvb11dobu
-$schema: bean/1.0.0
 title: 'Transition measure: Kerov''s formula agrees with Biane''s equation (1.1)'
-status: in-progress
+status: completed
 type: task
 priority: high
 created_at: 2026-12-23T23:10:59Z
-updated_at: 2026-12-24T00:33:01Z
+updated_at: 2026-12-24T08:15:46Z
 ---
 
 Issue #18566. Biane math/0006111 eq. (1.1) defines the transition measure by an integral equation; Lean used Kerov's product formula with no proof that they agree.
@@ -19,3 +18,8 @@ Open: independent reading, PR.
 ## 2026-12-24, backlog lane 2 (evening)
 
 2026-12-24 independent reading passed; now for all finite measures; PR 18582.
+
+
+## 2026-12-24, backlog lane 2 (evening)
+
+Done: PR #18582 merged 2026-12-24 07:22Z (40f3fdaa99): equation_iff_eq_transitionMeasure, ext_of_cauchyTransform; issue #18566 closed.
