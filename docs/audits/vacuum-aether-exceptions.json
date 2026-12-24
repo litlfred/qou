@@ -200,6 +200,11 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): Garoufalidis-Le Theorem 1 with K a field and s not a root of unity: q-holonomicity is a nonzero linear recurrence with coefficients in K[q^n], and the proof divides by q-integers [N]. The integral form over a domain is ColouredJonesIntegralHolonomic.",
    "pr": "qou-aq30 first half"
   },
+  "QOU/MassTheory/ElectronPionRelations.lean": {
+   "chiral_q_on_bar_even": 1,
+   "reason": "Hand-reviewed 2026-12-24 (statement): h_sq says h^2 + 2 = delta^2 - 2 for h = q - q^-1 and delta = q + q^-1. It is the identity that translates h, which is not in the vacuum ring, into delta, so it has to name q. The relation in h alone is pion_sq, which has no q.",
+   "pr": "qou-aq30 second half"
+  },
   "QOU/MassTheory/FlipSymmetryGenInverse.lean": {
    "gratuitous_post_tau_fibre": 9,
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over any commutative ring with q^2 = h q + 1; the module tokens are the strand space St n -> R on which the Hecke generator and its inverse letter act.",
@@ -1347,6 +1352,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): a section introduction that names the definition and links it. No result is stated from the axioms here; each block of the section states its own hypotheses."
   },
+  "folio/quantum-observable-universe/eightfold-way/baryon-multiplets-intro.md": {
+   "overbundled_qou_axiom": 1,
+   "reason": "Hand-reviewed 2026-12-24 (whole text): a section introduction that states no result. It names the axiom system because the section is conditional on it; the statements it points to carry their own hypotheses.",
+   "pr": "qou-aq30 second half"
+  },
   "folio/quantum-observable-universe/eightfold-way/meson-octet-decomposition.md": {
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
@@ -1537,6 +1547,11 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the sentence names the classical example of an affine algebraic group over a field; the quantum case that follows is over a commutative ring R."
   },
+  "folio/quantum-observable-universe/quantum-observable-universes/fibre-polynomial-growth.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the statement is over R; one sentence says that no field is needed and the other says what the cited paper proves.",
+   "pr": "qou-aq30 second half"
+  },
   "folio/quantum-observable-universe/quantum-observable-universes/intro-heisenberg-commutator.md": {
    "overbundled_qou_axiom": 1,
    "pr": "qou-aq30 second half",
@@ -1556,6 +1571,11 @@
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): part 4 is over a commutative ring; one sentence translates its unit hypothesis to a field, and the remark compares it with the classification over a field."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the definition is over a commutative ring; the sentence relates condition 3(b) to the cited classification of Artin-Schelter regular algebras, which is over a field.",
+   "pr": "qou-aq30 second half"
   },
   "folio/quantum-observable-universe/quantum-observable-universes/quantum-volume-form.md": {
    "field_on_ring_algebra": 1,
@@ -1591,6 +1611,11 @@
    "field_on_ring_algebra": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the statement is over a commutative ring; the sentence cites the corresponding theorem in the literature, which is over a field."
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-24 (every sentence that names a field): the statement is over a nonzero commutative Noetherian ring; one sentence gives a field as an example of a local ring and the other says what the cited paper proves.",
+   "pr": "qou-aq30 second half"
   },
   "folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.md": {
    "overbundled_qou_axiom": 1,
