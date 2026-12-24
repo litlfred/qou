@@ -187,8 +187,6 @@ export default chapter({
         "np-split-galois-pairing",
         "np-bound-electron-linking",
         "weak-amplitude-weight-trace",
-        "em-insertion-adds-to-qbeta",
-        "one-sided-vertex-normalisation",
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
         "muon-lepton-relation",

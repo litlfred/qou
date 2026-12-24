@@ -10747,6 +10747,13 @@ import QOU.Transcendental.StandardModel.FormBVersusCSTowerClassicalLimit.DetGqOn
 import QOU.Transcendental.StandardModel.FormBVersusCSTowerClassicalLimit.KappaOne
 import QOU.Transcendental.StandardModel.KoideQVersionReal
 import QOU.Transcendental.StandardModel.NeutronInnerRadiativeBox
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.ClassInhabited
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.DressedRate
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.EmissionIntegral
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.EmissionUnbounded
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.NoNonnegDressing
+import QOU.Transcendental.StandardModel.NeutronOuterDressingEndpoint.SoftFactor
 import QOU.Transcendental.StandardModel.NeutronOuterRadiativeCorrection
 import QOU.Transcendental.StandardModel.NeutronPhaseSpaceIntegral
 import QOU.Transcendental.StandardModel.OneLoopEdgeLattice
@@ -12179,3 +12186,5 @@ import QOU.Core.BetaRatePrefactor
 import QOU.Core.FormCQDilogBridge
 import QOU.StandardModel.Option4WeakVertex
 import QOU.StandardModel.Sector5QEDRunning
+import QOU.Nuclear.NeutronRadiativeSplitFreedom
+import QOU.Nuclear.ScoredSplitExcludesCorrections
