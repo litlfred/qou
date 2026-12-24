@@ -12263,4 +12263,5 @@ import QOU.Core.PlaneSpeciesCount
 import QOU.Core.AmplitudeVariance
 import QOU.Core.FirstCoupling
 import QOU.Core.TwoLoopCubicWindow
+import QOU.StandardModel.Option4FermiDensityOfStates
 import QOU.Nuclear.HigherCellStateKeyedProjectors
