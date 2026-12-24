@@ -16,7 +16,7 @@ a tensor of `m+1` polynomials in `n+1` variables.
 
 Base ring: any commutative ring.
 
--- Ref: [toledanolaredo2002] Prop. 3.3.
+-- Ref: [toledano-laredo2000] Prop. 3.3.
 -/
 
 set_option autoImplicit false

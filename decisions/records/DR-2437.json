@@ -1,0 +1,95 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2437",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open the PR with the root-of-unity case of the quantum 6j identities and merge it when checks pass",
+  "decides": "Open the PR with the root-of-unity case of the quantum 6j identities and merge it when checks pass?",
+  "statement": "Open one PR that adds the proposition that the pentagon identity and orthogonality of the quantum 6j symbols hold when [r] = 0 and [1], ..., [r-1] are units, with sums over the colours up to r - 2, over every commutative ring. It comes with its written proof, its Lean proof, and one sentence in the block of the generic identities that points to it. No number in the paper changes.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:quantum-group-lane",
+      "name": "Quantum-group results thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSFFD2jmZsZjzsYzg6XtsVQ",
+      "quote": "Open it, merge when checks pass"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-q6j3"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Open it, I review first",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ],
+  "summary": "Open the PR with the root-of-unity case of the quantum 6j identities and merge it when checks pass",
+  "createdAt": "2026-12-23",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "quantum-group-lane",
+        "displayName": "Quantum-group results thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
