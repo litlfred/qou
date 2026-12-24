@@ -1953,55 +1953,40 @@
    "pr": "branch claude/project-thread-066mo0",
    "reason": "Hand-reviewed 2026-12-23: dual bases for the trace on an algebra of operators closed under adjoints, on an inner product space. Over a ring the statement fails: the scalar matrices Z*1 in M_2(Z) are closed under transpose, but tr(1*1) = 2 is not a unit, so the trace form has no dual basis. The intertwiner itself (KohnoBCDIntertwiner) is over any commutative ring."
   },
-  "QOU/MathlibExt/WeilLowerBound/ChartTower.lean": {
+  "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
    "field-class": 3,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
-  },
-  "QOU/MathlibExt/WeilLowerBound/FrobeniusCount.lean": {
-   "field-class": 4,
-   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K and L: they are the fraction rings of the domains A and B, so the statement already forces them to be fields."
   },
   "QOU/MathlibExt/WeilLowerBound/FrobeniusPower.lean": {
-   "field-class": 4,
+   "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
-  },
-  "QOU/MathlibExt/WeilLowerBound/GaloisAction.lean": {
-   "field-class": 2,
-   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: for k = Z/4 acting on A = B = F_2 the identity is a Frobenius for q = 4 (z = z^4), but the residue ring has 2 elements, not 4."
   },
   "QOU/MathlibExt/WeilLowerBound/Main.lean": {
    "field-class": 3,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). F: for F = k(x) x k(x) the field of constants is replaced by k x k, L(0) is not spanned by 1, and the count of rational places is 2(q + 1)."
   },
   "QOU/MathlibExt/WeilLowerBound/ProjectiveLine.lean": {
    "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos)."
   },
   "QOU/MathlibExt/WeilLowerBound/RationalPlaces.lean": {
    "field-class": 4,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field), and the action on an integral closure for commutative rings (GaloisAction, no field). What is left here is false over a general ring. k: over k = Z/4 no prime has positive degree over k and span{X - c} is not maximal in k[X], so the line has 0 rational places, not q + 1 = 5; a finite commutative ring with a place of positive degree is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). K and L: they are the fraction rings of the domains A and B, so the statement already forces them to be fields."
   },
   "QOU/MathlibExt/WeilLowerBound/Transport.lean": {
-   "field-class": 2,
+   "field-class": 1,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The counting theorem is stated for a finite group acting on a commutative ring (TwistedSum, no field). K: the fraction ring of a Dedekind domain R, so it is a field; the statements are about orders of vanishing in K at the primes of R. The hypothesis carries no extra content."
   },
   "QOU/MathlibExt/WeilLowerBound/TwistedCount.lean": {
    "field-class": 2,
    "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
-  },
-  "QOU/MathlibExt/WeilLowerBound/TwistedSum.lean": {
-   "field-class": 1,
-   "pr": "branch claude/project-thread-xmx2lj-lower, on claude/project-thread-q0e601 (issue #17602, bean qou-lwb4)",
-   "reason": "Hand-reviewed 2026-12-22: the lower bound on rational places of a function field over a finite field (Bombieri's Galois-closure argument). Field-bound in substance: Galois groups of finite field extensions, fraction fields of Dedekind charts, and residue fields that are finite fields."
+   "reason": "Hand-reviewed 2026-12-24 (bean qou-wbd3). The fields are forced by the other hypotheses: F is the fraction ring of the Dedekind domains R1 and R2, and k is a finite commutative ring with a place P0 of degree 1, so it is a field (CurveRH/Statement, isField_of_finrank_quotient_pos). Without P0 the theorem has no content: over k = Z/4 every degree is 0."
   },
   "MathlibExt/BringTritangentOrbits.lean": {
    "field-class": 1,
