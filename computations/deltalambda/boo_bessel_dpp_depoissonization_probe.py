@@ -5,7 +5,7 @@ Bean ``qou-g0n2`` (*A1b DPP kernel: Cov_Planch(N_v, ω₃) via BOO discrete-Bess
 kernel*, Deliverables 1b & 2), building on ``wlambda_covariance_epic_A1b_dpp_maya_representation.py``
 and ``HeckeTemperleyLieb/DeterminantalMayaBesselDepoissonization.lean``.
 
-Mathematical content verified here (`mp.dps = 85`, exact ``Fraction``, zero ``float64``):
+Mathematical content verified here (85 dps, exact ``Fraction``, zero ``float64``):
 
 1. **Connected 4-Point Maya Wick Reduction (`85 dps` vs Poissonized Plancherel):**
    Encode a partition ``λ`` by its Maya descent set ``D(λ) = {λ_i − i : i ≥ 1} ⊂ Z`` with
@@ -57,11 +57,16 @@ from fractions import Fraction as F
 from math import comb, factorial
 from pathlib import Path
 
-import mpmath as mp
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps  # noqa: E402
+
+import flint  # noqa: E402
+import mpmath as mp  # noqa: E402
 
 COMPUTE_DPS = 95
 OUTPUT_DPS = 85
-mp.mp.dps = COMPUTE_DPS
+set_compute_dps(COMPUTE_DPS)
 
 
 # ---------------------------------------------------------------------------
@@ -224,15 +229,17 @@ def _connected_wick_disjoint(K: dict, a: int, b: int, c: int, d: int):
     return det_b * det_d - tr_prod
 
 
-def wick_hook_moments_and_covariances(K: dict, grid_half: int, v_max: int, zero_val):
-    """Compute E[N_v] and Cov(N_v, N_w) (1 <= v, w <= v_max) over any CommRing scalar type."""
+def _wick_fast_grid(G: list[list], grid_half: int, v_max: int, zero_val, one_val):
+    """Flat-indexed 4-point connected Wick evaluation over any CommRing (arb, acb, fmpq_series, etc.)."""
+    off = grid_half
     ph_mean: dict[tuple[int, int], object] = {}
     e_nv: dict[int, object] = {}
     for v in range(1, v_max + 1):
         acc = zero_val
         for a in range(-grid_half, grid_half - v + 1):
             b = a + v
-            val = K[(b, b)] * (1 - K[(a, a)]) + K[(a, b)] * K[(b, a)]
+            ga, gb = G[a + off], G[b + off]
+            val = gb[b + off] * (one_val - ga[a + off]) + ga[b + off] * gb[a + off]
             ph_mean[(a, b)] = val
             acc = acc + val
         e_nv[v] = acc
@@ -245,33 +252,121 @@ def wick_hook_moments_and_covariances(K: dict, grid_half: int, v_max: int, zero_
             tot = zero_val
             for a in range(a_lo, a_hi + 1):
                 b = a + v
+                ai, bi = a + off, b + off
+                ga, gb = G[ai], G[bi]
+                kaa, kab, kba, kbb = ga[ai], ga[bi], gb[ai], gb[bi]
+                aa11 = one_val - kaa
                 mab = ph_mean[(a, b)]
                 for c in range(c_lo, c_hi + 1):
                     d = c + w
+                    ci, di = c + off, d + off
                     mcd = ph_mean[(c, d)]
                     if a == c and b == d:
-                        term = mab * (1 - mab)
+                        term = mab * (one_val - mab)
                     elif b == c or a == d:
-                        # Pauli exclusion: (1 - m_x)*m_x == 0 identically!
                         term = -(mab * mcd)
                     elif a == c:
-                        # {a, b, d} pairwise distinct: E[(1 - m_a) m_b m_d] = det2(b,d) - det3(a,b,d)
-                        term = (_det2_val(K, b, d) - _det3_val(K, a, b, d)) - mab * mcd
-                    elif b == d:
-                        # {a, c, b} pairwise distinct: E[(1 - m_a)(1 - m_c) m_b]
-                        e_prod = (
-                            K[(b, b)]
-                            - _det2_val(K, a, b)
-                            - _det2_val(K, c, b)
-                            + _det3_val(K, a, c, b)
+                        gc, gd = G[ci], G[di]
+                        kdd, kbd, kdb = gd[di], gb[di], gd[bi]
+                        det2 = kbb * kdd - kbd * kdb
+                        det3 = (
+                            kaa * kbb * kdd
+                            + kab * kbd * gd[ai]
+                            + ga[di] * kba * kdb
+                            - ga[di] * kbb * gd[ai]
+                            - kab * kba * kdd
+                            - kaa * kbd * kdb
                         )
-                        term = e_prod - mab * mcd
+                        term = (det2 - det3) - mab * mcd
+                    elif b == d:
+                        gc = G[ci]
+                        kcc, kac, kca, kcb, kbc = gc[ci], ga[ci], gc[ai], gc[bi], gb[ci]
+                        det2_ab = kaa * kbb - kab * kba
+                        det2_cb = kcc * kbb - kcb * kbc
+                        det3 = (
+                            kaa * kcc * kbb
+                            + kac * kcb * kba
+                            + kab * kca * kbc
+                            - kab * kcc * kba
+                            - kac * kca * kbb
+                            - kaa * kcb * kbc
+                        )
+                        term = (kbb - det2_ab - det2_cb + det3) - mab * mcd
                     else:
-                        term = _connected_wick_disjoint(K, a, b, c, d)
+                        gc, gd = G[ci], G[di]
+                        kcc, kcd, kdc, kdd = gc[ci], gc[di], gd[ci], gd[di]
+                        b00, b01 = -ga[ci], -ga[di]
+                        b10, b11 = gb[ci], gb[di]
+                        d00, d01 = -gc[ai], -gc[bi]
+                        d10, d11 = gd[ai], gd[bi]
+                        det_b = b00 * b11 - b01 * b10
+                        det_d = d00 * d11 - d01 * d10
+                        ac11 = one_val - kcc
+                        m00 = kbb * b00 + kab * b10
+                        m01 = kbb * b01 + kab * b11
+                        m10 = -kba * b00 + aa11 * b10
+                        m11 = -kba * b01 + aa11 * b11
+                        n00 = kdd * d00 + kcd * d10
+                        n01 = kdd * d01 + kcd * d11
+                        n10 = -kdc * d00 + ac11 * d10
+                        n11 = -kdc * d01 + ac11 * d11
+                        term = det_b * det_d - ((m00 * n00 + m01 * n10) + (m10 * n01 + m11 * n11))
                     tot = tot + term
             cov_nv[(v, w)] = tot
             cov_nv[(w, v)] = tot
     return e_nv, cov_nv
+
+
+def wick_hook_moments_and_covariances(K: dict, grid_half: int, v_max: int, zero_val):
+    """Compute E[N_v] and Cov(N_v, N_w) (1 <= v, w <= v_max) over any CommRing scalar type."""
+    xs = range(-grid_half, grid_half + 1)
+    if isinstance(zero_val, mp.mpf):
+        work_dps = max(COMPUTE_DPS, mp.mp.dps) + 20
+        with flint.ctx.workdps(work_dps):
+            G = [[flint.arb(mp.nstr(K[(x, y)], work_dps)) for y in xs] for x in xs]
+            e_f, c_f = _wick_fast_grid(G, grid_half, v_max, flint.arb(0), flint.arb(1))
+            out_s = work_dps - 8
+            e_nv = {k: mp.mpf(v.mid().str(out_s, radius=False)) for k, v in e_f.items()}
+            cov_nv = {k: mp.mpf(v.mid().str(out_s, radius=False)) for k, v in c_f.items()}
+            return e_nv, cov_nv
+    if isinstance(zero_val, mp.mpc):
+        work_dps = max(COMPUTE_DPS, mp.mp.dps) + 20
+        with flint.ctx.workdps(work_dps):
+            G = [
+                [flint.acb(mp.nstr(mp.re(K[(x, y)]), work_dps), mp.nstr(mp.im(K[(x, y)]), work_dps)) for y in xs]
+                for x in xs
+            ]
+            e_f, c_f = _wick_fast_grid(G, grid_half, v_max, flint.acb(0), flint.acb(1))
+            out_s = work_dps - 8
+            def _to_mpc(z):
+                return mp.mpc(
+                    mp.mpf(z.real.mid().str(out_s, radius=False)),
+                    mp.mpf(z.imag.mid().str(out_s, radius=False)),
+                )
+            e_nv = {k: _to_mpc(v) for k, v in e_f.items()}
+            cov_nv = {k: _to_mpc(v) for k, v in c_f.items()}
+            return e_nv, cov_nv
+    if hasattr(zero_val, "deg") and hasattr(zero_val, "c"):
+        poly_cls = type(zero_val)
+        deg = zero_val.deg
+        old_cap = flint.ctx.cap
+        flint.ctx.cap = deg + 1
+        try:
+            G = [
+                [flint.fmpq_series([flint.fmpq(c.numerator, c.denominator) for c in K[(x, y)].c]) for y in xs]
+                for x in xs
+            ]
+            e_f, c_f = _wick_fast_grid(G, grid_half, v_max, flint.fmpq_series([]), flint.fmpq_series([1]))
+            def _to_tpq(s):
+                return poly_cls([F(int(s[i].p), int(s[i].q)) for i in range(deg + 1)], deg)
+            e_nv = {k: _to_tpq(v) for k, v in e_f.items()}
+            cov_nv = {k: _to_tpq(v) for k, v in c_f.items()}
+            return e_nv, cov_nv
+        finally:
+            flint.ctx.cap = old_cap
+
+    G = [[K[(x, y)] for y in xs] for x in xs]
+    return _wick_fast_grid(G, grid_half, v_max, zero_val, 1)
 
 
 # ---------------------------------------------------------------------------
@@ -518,7 +613,7 @@ def sign_str(vals: list) -> str:
 
 
 def main() -> int:
-    print("BOO Discrete-Bessel 4-Point Maya Wick & Exact Depoissonization Probe (mp.dps = 85)")
+    print("BOO Discrete-Bessel 4-Point Maya Wick & Exact Depoissonization Probe (85 dps)")
     part_tab = partition_plancherel_table(20)
 
     # -----------------------------------------------------------------------

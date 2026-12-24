@@ -53,6 +53,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 import mpmath
 from mpmath import mp, mpf, pslq, pi as mp_pi
+from _precision import set_compute_dps  # noqa: E402
 
 
 # ── Tier-1 basis values (re-used at the same precision) ────────
@@ -95,7 +96,7 @@ def _tier1_basis() -> tuple[mpf, ...]:
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 80
+set_compute_dps(max(80, mp.dps))
 
 # CORRECTED 2026-08-30 (bean qou-ckbv). This table was labelled
 # "Literature values (KnotInfo, ~15 dps)". It was not 15 dps and it was
@@ -179,7 +180,7 @@ def main() -> int:
     # Working arithmetic precision is 80 dps; PSLQ tolerance is capped by
     # the serialized 50-digit precision of the fallback census table when
     # SnapPy high_precision(bits=300) is unavailable.
-    mp.dps = 80
+    set_compute_dps(max(80, mp.dps))
 
     target = mpmath.mpf(2) / (mpmath.mpf(3) * mp_pi)
     tier1 = _tier1_basis()
@@ -200,6 +201,7 @@ def main() -> int:
         if tier2_source.startswith("snappy.high_precision")
         else mpf("1e-47")
     )
+    # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
     relation = pslq(list(basis), tol=pslq_tol, maxcoeff=10**4)
 
     has_snappy = False

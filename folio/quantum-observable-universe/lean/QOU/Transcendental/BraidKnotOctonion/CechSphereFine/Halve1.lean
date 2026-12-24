@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSphereFine.Halve0
 import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes
+import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes.HemiCoreBijective
 
 /-!
 # `CechSphereFine`, step 16 of 18: `halve1`

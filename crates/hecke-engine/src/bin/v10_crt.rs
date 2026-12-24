@@ -292,7 +292,7 @@ fn strip_tree(tree: &mut Tree) -> (LP, LP) {
 // Build + evaluate
 // ════════════════════════════════════════════════════════════════
 
-fn build_and_eval(z: usize, n: usize, threshold: usize) -> (f64, f64, f64, f64) {
+fn build_and_eval(z: usize, n: usize, threshold: usize) -> (rug::Float, rug::Float, rug::Float, usize) {
     let a = z + n;
     let h = ha();
     let mut types = vec![b'p'; z];
@@ -337,7 +337,7 @@ fn build_and_eval(z: usize, n: usize, threshold: usize) -> (f64, f64, f64, f64) 
     }
     // Final strip with logging
     {
-        let hp = P / 2;
+        let _hp = P / 2;
         for _ in 0..500 {
             let mut any = false;
             let words: Vec<W> = tree.keys().rev().cloned().collect();
@@ -391,49 +391,42 @@ fn build_and_eval(z: usize, n: usize, threshold: usize) -> (f64, f64, f64, f64) 
     }
 
     // Evaluate: split even/odd powers, compute mod P
-    let (alt_e, alt_o) = acc_alt.eval_split();
-    let (net_e, net_o) = acc_net.eval_split();
+    let (_alt_e, _alt_o) = acc_alt.eval_split();
+    let (_net_e, _net_o) = acc_net.eval_split();
 
-    // f_pauli = |tr_alt(q₀) / net(q₀)|
-    // tr_alt(q₀) = alt_even + √q₀ · alt_odd
-    // net(q₀) = net_even + √q₀ · net_odd
-    //
-    // In mod P: we can't compute √q₀, but we can compute the ratio
-    // IF both have the same √q₀ structure. Check if odd parts are zero.
-    //
-    // For the float evaluation: use the mod-p residues as signed integers
-    // and compute the ratio directly. Since we have the EXACT polynomial
-    // coefficients (no BigInt overflow for single u64 prime), the evaluation
-    // is just polynomial evaluation at a float point.
-
-    // Actually: just evaluate the polynomial at t₀ = √q₀ as a float
-    // using the exact mod-p coefficients interpreted as signed integers.
-    // Certificate anchor. Read from `gram::Q_0` (PROTON pin since
-    // 2026-08-15) instead of a local literal — this copy is why the
-    // 2026-08-15 re-pin did not reach the emitted certificates.
-    let q0: f64 = hecke_engine::gram::Q_0;
+    // Evaluate the exact mod-p polynomial at t₀ = √q₀ in 256-bit MPFR
+    // using the solved PROTON pin from qou_constants::q0::proton.
+    use rug::ops::Pow;
+    use rug::Float;
+    const PREC: u32 = 256;
+    let q0 = qou_constants::q0::proton(PREC);
     let t0 = q0.sqrt();
     let half_p = P / 2;
-    let divisor = 2.0_f64.powi(pn_count as i32);
+    let divisor = Float::with_val(PREC, 2u32).pow(pn_count);
 
-    // Evaluate mod-p polynomial at t₀ as float.
-    // For correct sign recovery: the TRUE coefficient c satisfies
-    // c ≡ v (mod P). Since |c| < P for A ≤ 12 (coefficients small),
-    // we can safely interpret v > P/2 as negative.
-    // For A > 12: coefficients can exceed P, making sign recovery wrong.
-    // In that case, use the Pauli accumulator's per-length data.
-    let eval_float = |lp: &LP| -> f64 {
-        lp.t.iter().map(|(&k, &v)| {
-            let c = if v > half_p { -((P - v) as f64) } else { v as f64 };
-            c * t0.powi(k)
-        }).sum::<f64>() / divisor
+    let eval_mpfr = |lp: &LP| -> Float {
+        let mut acc = Float::with_val(PREC, 0);
+        for (&k, &v) in &lp.t {
+            let c = if v > half_p {
+                -Float::with_val(PREC, P - v)
+            } else {
+                Float::with_val(PREC, v)
+            };
+            acc += c * Float::with_val(PREC, (&t0).pow(k));
+        }
+        acc / &divisor
     };
 
-    let tr_alt_f = eval_float(&acc_alt);
-    let net_f = eval_float(&acc_net);
-    let f_pauli = if net_f.abs() > 1e-30 { (tr_alt_f / net_f).abs() } else { 0.0 };
+    let tr_alt_f = eval_mpfr(&acc_alt);
+    let net_f = eval_mpfr(&acc_net);
+    let eps = Float::with_val(PREC, 10u32).pow(-30i32);
+    let f_pauli = if net_f.clone().abs() > eps {
+        Float::with_val(PREC, &tr_alt_f / &net_f).abs()
+    } else {
+        Float::with_val(PREC, 0)
+    };
 
-    (f_pauli, tr_alt_f, net_f, tree.len() as f64)
+    (f_pauli, tr_alt_f, net_f, tree.len())
 }
 
 fn sym(z: usize) -> &'static str {
@@ -457,9 +450,12 @@ fn main() {
     let t0 = Instant::now();
     let (fp, ta, nt, nw) = build_and_eval(z, n, threshold);
     let elapsed = t0.elapsed().as_secs_f64();
+    let fp_out = fp.to_f64();
+    let ta_out = ta.to_f64();
+    let nt_out = nt.to_f64();
 
-    eprintln!("  f_pauli = {:.10}", fp);
-    eprintln!("  tr_alt = {:.6e}, net = {:.6e}", ta, nt);
+    eprintln!("  f_pauli = {:.10}", fp_out);
+    eprintln!("  tr_alt = {:.6e}, net = {:.6e}", ta_out, nt_out);
     eprintln!("  {} words, {:.2}s", nw, elapsed);
 
     // Write certificate
@@ -482,9 +478,9 @@ fn main() {
         },
         "engine": { "name": "hecke-crt", "version": "0.10.1" },
         "generation": hecke_engine::provenance::Generation::capture(hecke_engine::gram::Q_0),
-        "f_pauli_f64": fp,
-        "tr_alt_f64": ta,
-        "net_f64": nt,
+        "f_pauli_f64": fp_out,
+        "tr_alt_f64": ta_out,
+        "net_f64": nt_out,
         "elapsed_seconds": elapsed,
     });
     let fname = format!("certificate-{}{}.json", a, sym(z));

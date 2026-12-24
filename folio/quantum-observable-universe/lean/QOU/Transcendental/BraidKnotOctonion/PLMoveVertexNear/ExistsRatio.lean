@@ -1,10 +1,10 @@
-import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear.ContinuousRatioPt
+import QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear
 import BraidKnotOctonion.PLMoveVertex
 import QOU.Transcendental.BraidKnotOctonion.PLStability
 import QOU.Core.PL.VertexFunction
 
 /-!
-# `PLMoveVertexNear`, step 11 of 12: `exists_ratio`
+# `PLMoveVertexNear`, step 2 of 3: `exists_ratio`
 
 Split from `QOU.Transcendental.BraidKnotOctonion.PLMoveVertexNear` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which
@@ -22,9 +22,9 @@ variable {X : Type*} [TopologicalSpace X] {x₀ : X}
 
 /-- **Choosing the buffer ratio.** For small `r` the corner triangle at `v` misses the path
 `b … a` and any compact family of segments avoiding `v`. -/
-theorem exists_ratio {N : ℕ} {V : Fin (N + 3) → E} (hP : (polyOf V).IsSimple)
+theorem exists_ratio {N : ℕ} {V : Fin (N + 3) → E} (hP : (polyOf ℝ V).IsSimple)
     {J : Type*} [Finite J] (s t : J → E) (hR : ∀ j, V (Fin.last (N + 2)) ∉ segment ℝ (s j) (t j)) :
-    ∃ r, 0 < r ∧ r < 1 ∧
+    ∃ r : ℝ, 0 < r ∧ r < 1 ∧
       (∀ k : Fin (N + 1), segment ℝ (V k.castSucc.castSucc) (V k.succ.castSucc) ∩
         convexHull ℝ {ratioPt r (V (Fin.last (N + 2))) (V (iA N)),
           ratioPt r (V (Fin.last (N + 2))) (V 0), V (Fin.last (N + 2))} = ∅) ∧
@@ -34,8 +34,8 @@ theorem exists_ratio {N : ℕ} {V : Fin (N + 3) → E} (hP : (polyOf V).IsSimple
   set v := V (Fin.last (N + 2))
   have hq : Continuous fun r : ℝ => ratioPt r v (V (iA N)) := by simp only [ratioPt]; fun_prop
   have hp : Continuous fun r : ℝ => ratioPt r v (V 0) := by simp only [ratioPt]; fun_prop
-  have base : ∀ S : Set E, v ∉ S → S ∩ convexHull ℝ {ratioPt 0 v (V (iA N)),
-      ratioPt 0 v (V 0), v} = ∅ := by
+  have base : ∀ S : Set E, v ∉ S → S ∩ convexHull ℝ {ratioPt (0 : ℝ) v (V (iA N)),
+      ratioPt (0 : ℝ) v (V 0), v} = ∅ := by
     intro S hS
     simp only [ratioPt, zero_smul, add_zero, mem_singleton_iff, insert_eq_of_mem,
       convexHull_singleton]

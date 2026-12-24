@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-exceptional-algebras-level-k",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exceptional-algebras-level-k",
+  "kind": "proposition",
+  "title": "The algebras of type $E_6$ and $E_8$ at levels $10$ and $28$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-separable-algebras-level-k",
+    "papers/quantum-observable-universe/blocks/prop-type-d-algebra-level-k"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-exceptional-algebras-level-k"
+  ],
+  "cites": [
+    "references/kirillov-ostrik2002"
+  ],
+  "tags": [
+    "ade",
+    "fusion-category",
+    "separable-algebra",
+    "temperley-lieb",
+    "braided-category"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.TLPathPresheaf.comm_separable_eight",
+  "text": "exceptional-algebras-level-k.md",
+  "provenance": "authored"
+}

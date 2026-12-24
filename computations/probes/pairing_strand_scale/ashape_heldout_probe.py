@@ -53,7 +53,16 @@ for i in range(nb):
 sc = [b for b in fb if b["A"] is not None]
 def omega_s(a):
     t = mp.mpf(a)/2
-    k = mp.findroot(lambda k: k*(k+1)*(k+2)/3 - t, mp.mpf(3))
+    lo, hi = mp.mpf(0), mp.mpf(1)
+    while hi*(hi+1)*(hi+2)/3 < t:
+        hi *= 2
+    for _ in range(120):
+        mid = (lo + hi)/2
+        if mid*(mid+1)*(mid+2)/3 < t:
+            lo = mid
+        else:
+            hi = mid
+    k = (lo + hi)/2
     return (k+1)*(k+2)/2
 n_ = lambda k: (q**k - q**-k)/(q-1/q)
 dq27 = n_(3)**2*n_(6)/n_(2)

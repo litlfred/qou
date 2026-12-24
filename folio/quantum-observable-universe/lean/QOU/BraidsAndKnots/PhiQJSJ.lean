@@ -1,5 +1,6 @@
 import MathlibExt.PhiQPiece
 import QOU.Transcendental.BraidKnotOctonion.Kashaev
+import QOU.Transcendental.BraidKnotOctonion.Kashaev.KvcBorromeanOfAnchors
 import Mathlib.Tactic.Linarith
 
 /-!

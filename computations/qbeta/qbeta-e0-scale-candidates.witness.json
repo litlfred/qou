@@ -393,20 +393,20 @@
   },
   "verdict": "scope (a): the residual's varying part is bond-factor content by the Lean scale-invariance; its constant part is a sample mean of the shape defect and is not a derivation target at fixed law. No candidate selected.",
   "provenance": {
-    "headSha": "9df38bc4548fb05ed626e51e2605446a04caf161",
+    "headSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
     "producer": "computations/qbeta/qbeta_e0_scale_candidates_probe.py",
-    "lean": "content/quantum-observable-universe/lean/QOU/Hecke/BindingScaleCandidates.lean",
-    "elapsed_s": 0.285
+    "lean": "folio/quantum-observable-universe/lean/QOU/Hecke/BindingScaleCandidates.lean",
+    "elapsed_s": 0.535
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "scriptFile": "qbeta_e0_scale_candidates_probe.py",
-  "scriptHash": "27d44fc32457",
-  "scriptCommitSha": "unknown",
-  "commitSha": "9df38bc4548fb05ed626e51e2605446a04caf161",
+  "scriptHash": "42f01db1f15f",
+  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
+  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
   "engine": "mpmath",
-  "computedAt": "2026-09-08T08:17:35.951881+00:00",
+  "computedAt": "2026-12-23T06:50:40.262407+00:00",
   "durationMs": 0,
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

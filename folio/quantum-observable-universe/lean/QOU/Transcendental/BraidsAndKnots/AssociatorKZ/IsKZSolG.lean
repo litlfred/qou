@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
+import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic.KzHasDerivAt
 import Mathlib.Analysis.ODE.Gronwall
 
 /-!

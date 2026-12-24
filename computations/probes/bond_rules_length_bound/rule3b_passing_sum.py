@@ -29,6 +29,11 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+_ROOT = HERE.parents[2]
+if str(_ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 A = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 KMAX = int(sys.argv[2]) if len(sys.argv) > 2 else (4 if A == 2 else 1)
 sys.argv = [sys.argv[0], str(A)]

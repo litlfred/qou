@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Genus behaviour of the generation moves and the genus-$4$ spectral filter",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-embeddability-closure"
+    "papers/quantum-observable-universe/blocks/thm-embeddability-closure",
+    "papers/quantum-observable-universe/blocks/def-localized-knot"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-embeddability-closure",
   "cites": [

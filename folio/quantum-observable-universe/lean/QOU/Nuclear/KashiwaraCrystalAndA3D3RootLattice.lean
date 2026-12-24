@@ -546,8 +546,8 @@ section ConditionalCoulombBridge
 Green function satisfies the Watson normalisation `I = 4G`, is constant on the twelve nearest
 neighbours (octahedral symmetry), and satisfies the twelve-neighbour discrete Poisson equation at the
 origin (Watson 1939; Joyce, "On the exact evaluation of the face-centred cubic lattice Green
-function"). They are classical theorems about the actual Green function; they are carried as a class
-only because the Green function as a convergent lattice sum is not yet formalised here. -/
+function"). They are theorems about the actual Green function, proved in
+`QOU.Transcendental.Nuclear.FccLatticeGreen`. The class keeps this module free of analysis. -/
 class FccLatticeGreen {R : Type*} [CommRing R] (G_comb I_fcc : (Fin 3 → ℤ) → R) : Prop where
   watson_comb_four_norm : ∀ v, I_fcc v = 4 * G_comb v
   fcc_oh_nn_symm : ∀ e ∈ fccNearestNeighbors, G_comb e = G_comb ![1, 1, 0]

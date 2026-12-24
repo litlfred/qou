@@ -264,6 +264,12 @@ jobs:
         # bpmn-node: Task_Staleness (processes/tools/compute-qa.bpmn); gate `q0-value-drift`, strict.
         run: python3 scripts/compute-qa.py --gate q0-value-drift
 
+      - name: Cell-term expansion complete and current (warn)
+        # Möbius cell-term catalogue (computations/cell_expansion/): identities,
+        # invariants read back from committed outputs, Lean census, paper labels.
+        # bpmn-node: Task_Staleness (processes/tools/compute-qa.bpmn); gate `cell-expansion`, warn.
+        run: python3 scripts/compute-qa.py --gate cell-expansion
+
       - name: No-free-parameter certificate (strict)
         # Every number entering a predicted observable must be traceable to a
         # tagged calibration input, a proved/derived constant, or pure

@@ -62,7 +62,8 @@ import _path_bridge  # noqa: E402, F401
 
 import surface_exponent_is_dimension_probe as sx  # noqa: E402  (#6780's exact least squares)
 
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(50, mp.mp.dps))
 TOL = mp.mpf(10) ** (-40)
 ROOT = Path(__file__).resolve().parents[2]
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"

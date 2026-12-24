@@ -2,6 +2,12 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-23", body: "Owner, 2026-12-23, card \"Restate the lifting proposition so that every part is proved?\": \"Split it into two theorems\". The last paragraph speaks of a central extension of gerbes instead of the gerbes of the brane tower; the statement is unchanged." },
+    {
+      kind: "status",
+      date: "2026-12-20",
+      body: "Restated at the Čech level (owner card 2026-12-20, option \"Restate at the Čech level\"). The statement is now exactly `QOU.QuantumCharClasses.defect_is_band_cocycle`: for a homomorphism with central kernel and lifts of a $G$-valued cocycle, the defect is band-valued, is a Čech 2-cocycle, and is a band-valued coboundary exactly when some lifts satisfy the cocycle identity. The gerbe form for the brane tower is the cited remark `rem:quantum-characteristic-classes-gerbe`. The caveats below concern the superseded gerbe-level statement and `QuantumCharClasses.exists`.",
+    },
     {
       kind: "status",
       date: "2026-12-15",
@@ -36,7 +42,7 @@ export default proposition({
   label: "prop:quantum-characteristic-classes-exists",
   title: "Existence of quantum characteristic classes",
   lean: { ref: "qou:QOU.QuantumCharClasses.defect_is_band_cocycle",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:quantum-characteristic-classes"],
   proofs: ["prf:quantum-characteristic-classes-exists"],

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L493",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L493",
+      "ref": "docs/coordination/owner-rulings.md#L690",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L690",
       "quote": "watch siblings for cross-fertilzation opprotnuieis"
     }
   ],
@@ -85,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 493"
+      "note": "from owner-rulings.md line 690"
     }
   ],
   "summary": "Watch sibling PRs for cross-fertilisation with the mass-formula work",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L493",
+  "targetLabel": "docs/coordination/owner-rulings.md#L690",
   "tags": {
     "roles": [
       "adjudicator",

@@ -54,7 +54,6 @@ from mpmath import mp, mpf  # noqa: E402
 from qou_substrate.constants import Q_MP, q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 80
 
 
 def fmt50(x: mpf) -> str:
@@ -148,8 +147,7 @@ def nu_depth_one_full_enum(n: int) -> Fraction:
 
 
 def main() -> int:
-    with mp.workdps(80):
-        mp.dps = 80
+    with mp.workdps(max(80, mp.dps)):
         q0 = q_at(80)
         qi0 = mpf(1) / q0
         h0 = q0 - qi0

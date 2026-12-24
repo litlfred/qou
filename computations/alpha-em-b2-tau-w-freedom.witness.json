@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:38.151212+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:27.729702+00:00",
+  "commitSha": "c5745ea44a53d4cd4bf4da1b1fd644371d80fcc2",
   "assertions": [
     {
       "name": "c_convention_dependent",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 13,
   "computation": "alpha-em-b2-tau-w-freedom",
   "scriptFile": "alpha_em_b2_tau_w_freedom_probe.py",
   "scriptHash": "c50710849eba",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptCommitSha": "7c9b14e2b33e411f2964c304a6cb3446ecd76446",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,7 +26,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -57,7 +57,7 @@
       "vs Hodge physical Im(τ₀)·M_S": "3.834390243"
     },
     "c_spread_max_over_min": "357.44864",
-    "sibling_route_c": "0.01072710828",
+    "sibling_route_c": "0.01072710827",
     "verdict": "ADVERSARIAL VERDICT: the τ-identification scalar c is CONVENTION-DEPENDENT — NOT a convention-free prediction. The transported Markov Gram is exactly ∝ M_S (Schur, residual 3.44e-70), so the FORM is forced; but the scalar c ranges over {det:1, raw:0.7158, trace:1.0, Markov-scaled:0.09206, vs-Hodge-physical:3.834, sibling:~1.47α_EM} — a max/min spread of 357.4. The two intrinsic scales (Markov trace w_(4,1); polarisation Im(τ₀)) live in different unit systems (algebra-trace vs geometric-period) and NOTHING in the representation theory bridges them. So τ=W FORCES THE FORM but NOT THE MAGNITUDE: the 1/(8π) scale is carried by a free scalar until a physical functor τ supplies the dimensional bridge — which is precisely the unconstructed input. The #4209 end-to-end closure is a FORM-CONSISTENCY result, not a magnitude derivation. STRICT: no instance; 1/(8π) phase-4; nothing wired; this is an interpretation constraint, not a new claim."
   },
   "caveats": [

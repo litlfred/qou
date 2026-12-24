@@ -2,6 +2,7 @@ import QOU.Transcendental.MathlibExt.LiouvilleThird.ExistsCleanRadius
 import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
 
 /-!
 # `LiouvilleThird`, step 3 of 4: `norm_exp_two_pi_I_mul`

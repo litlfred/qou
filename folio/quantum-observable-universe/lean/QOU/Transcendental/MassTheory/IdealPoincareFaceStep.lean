@@ -47,7 +47,7 @@ namespace PlacedIdealGluing
 /-- **The face step.** For a placed ideal gluing satisfying the Poincaré conditions, the face
 pairing `pair i k` carries the outer side of face `k` of tetrahedron `i` onto the inner side
 of the partner face. -/
-theorem faceStep_of_conditions {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+theorem faceStep_of_conditions {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.EdgeConditions)
     (i : Fin n) (k : Fin 4) {p : Fin 3 → ℝ} (hp : p ∈ upperHalf) :
     0 < (pullSL (tetForms
         ((Complex.exp (D.t (D.partner i k).1 * Complex.I)).re,

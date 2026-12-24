@@ -2,16 +2,21 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:coend-ribbon-functional",
+  proofs: ["prf:coend-ribbon-functional"],
   title: "The ribbon twist as a cocentral functional on the coend",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.coend_ribbon_functional_complete",
+    ref: "qou:QOU.CoendRibbon.coend_ribbon_functional",
     validation: "leanok",
   },
   tags: ["coend", "co-ribbon", "reconstruction", "twist", "framing", "post-transcription"],
   uses: ["def:quantum-universe", "def:quantum-universe-model", "prop:full-twist-twists", "prop:self-dual-loop-sign"],
   cites: ["majid1995", "lyubashenko1995", "kassel1995"],
-  provedIn: { cite: "majid1995", locator: "Ch. 9 (Representation theory, pp. 436-526: reconstruction of a dual-quasitriangular Hopf algebra from a braided fibre functor); Ch. 10 (braided groups, the coend in the category itself). Section numbers unverified." },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Proved from the category and the functor alone (bean `qou-pcit`): `MathlibExt/FibreCoend*.lean` construct the coend of a strong monoidal functor to finitely generated projective modules as a dual-quasitriangular Hopf algebra; `QOU.CoendRibbon.universal_form` has the axioms of the form r, `QOU.CoendRibbon.coend_ribbon_functional` items 1-3, `QOU.CoendRibbon.twist_functional_pairing` item 4. Axioms: propext, Classical.choice, Quot.sound. Corrected in item 4: the element w through which the twist acts satisfies Delta(w) = R21 R (w x w), so it is the inverse of Kassel's ribbon element v, and the pivotal element is u w = u v^-1; the former text had the twist act by v itself. The note of 2026-12-16 below describes an earlier version that took the Hopf algebra as given.",
+    },
     {
       kind: "status",
       date: "2026-12-16",

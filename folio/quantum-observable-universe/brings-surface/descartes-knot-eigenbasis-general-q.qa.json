@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f57cd1d034e0",
+          "ts": "ef5721ce168f",
+          "lean": "c6eda3a2ca74",
+          "lean_statement": "cd05338214de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:43:39.841Z",
+        "reviewed_sha": "53163c5c76545b4c1e93fc64f15fc589ceeb9744",
+        "evidence": "knot_eigenbasis_general states each clause of parts 1 and 2 over a field of characteristic 0, q not a root of unity."
+      },
+      {
+        "field_hash": {
+          "md": "e3d28c0f44ad",
+          "ts": "ef5721ce168f",
+          "lean": "c6eda3a2ca74",
+          "lean_statement": "cd05338214de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:27:13.199Z",
+        "reviewed_sha": "26f11e1f27f4243029d6026b9762bdd596636714",
+        "evidence": "Characteristic-p comment moved from statement to proof; the statement's two items are knot_eigenbasis_general."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:27:13.199Z"
+}

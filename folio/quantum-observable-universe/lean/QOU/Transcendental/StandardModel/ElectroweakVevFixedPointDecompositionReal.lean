@@ -1,8 +1,10 @@
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal.EwFixedPointCubicEqShape
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
+import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal.UnifiedGaugeFixedPointCubicAndPiFreeRatio
 
 /-!
 # Real (`p = Real.pi`) & IVT Companion for `ElectroweakVevFixedPointDecomposition`
@@ -10,6 +12,13 @@ import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
 Archimedean (`ℝ`) zero-mode specializations, intermediate-value root existence/uniqueness
 (`ewShapeCubic_existsUnique_root`, `ew_vev_unique_in_window`), and `EwVevHypotheses` on `ℝ`,
 split behind the `QOU/Transcendental/` boundary (`epic qou-dk7p`).
+
+This file is split into a chain under `ElectroweakVevFixedPointDecompositionReal/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 carrierRule_ew
 -/
 
 set_option autoImplicit false
@@ -57,32 +66,6 @@ theorem no_single_zero_mode_rule :
       surfaceRuleZeroMode 4 ≠ ewBringZeroMode :=
   ⟨carrierRule_em_ne, surfaceRule_ew_ne⟩
 
-theorem loop_sign_both_imp (T G q c α : ℝ) (hα : α ≠ 0) (hH : habiroNorm q ≠ 0)
-    (hm : IsUnifiedBringFixedPoint (-1) T G q c α)
-    (hp : IsUnifiedBringFixedPoint 1 T G q c α) : c * α = 1 := by
-  unfold IsUnifiedBringFixedPoint at hm hp
-  have h0 : 2 * α * habiroNorm q * (1 - c * α) = 0 := by linear_combination hm - hp
-  have h2 : (2 : ℝ) * α * habiroNorm q ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (by norm_num) hα) hH
-  rcases mul_eq_zero.mp h0 with h | h
-  · exact absurd h h2
-  · linarith
-
-theorem ewFixedPointCubic_eq_shape (q α : ℝ) :
-    ewFixedPointCubic q α =
-      ewShapeCubic (ewFixedPointConst q) (ewHabiroNorm q) (ewLoopContraction q) α := by
-  have hh : ewHabiroNorm q = ewHabiroNormP Real.pi q := by
-    unfold ewHabiroNorm ewHabiroNormP
-    rw [Ring.inverse_eq_inv', div_eq_mul_inv]
-  have hc : ewFixedPointConst q = ewFixedPointConstP Real.pi q := by
-    unfold ewFixedPointConst ewFixedPointConstP
-    rw [ewBringZeroMode_eq_one_div_pi, (show ewBringZeroModeP Real.pi = 1 / Real.pi by rw [ewBringZeroModeP_eq_inverse _ (isUnit_iff_ne_zero.mpr two_ne_zero) (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', one_div])]
-  have hcub : ewFixedPointCubic q α = ewFixedPointCubicP Real.pi q α := by
-    unfold ewFixedPointCubic ewFixedPointCubicP
-    rw [hc, hh]
-  rw [hcub, hc, hh]
-  exact ewFixedPointCubicP_eq_shape Real.pi q α
-
 /-- **Existence and uniqueness (IVT on `ℝ`).** Under `T > 0`, `H ≥ 0`, `c ≥ 0`,
 `12·c·H + 4·H·T < T³`, the cubic `ewShapeCubic T H c` has a unique root in `(0, 2/T)`, for either
 loop sign. -/
@@ -129,21 +112,6 @@ theorem ewShapeCubic_existsUnique_root {T H c : ℝ} (hT : 0 < T) (hH : 0 ≤ H)
   rintro β ⟨hβ, hPβ⟩
   have hmono := ewShapeCubic_strictMonoOn hT hH hc hHT
   exact hmono.injOn ⟨hβ.1.le, hβ.2.le⟩ ⟨hα.1.le, hα.2.le⟩ (hPβ.trans hPα.symm)
-
-theorem ew_vev_unique_in_window (q α_v : ℝ) [inst : ElectroweakVevFixedPointClass q α_v]
-    (hT : 0 < ewFixedPointConst q)
-    (hHT : 12 * ewLoopContraction q * ewHabiroNorm q + 4 * ewHabiroNorm q * ewFixedPointConst q <
-      (ewFixedPointConst q) ^ 3)
-    (hH : 0 ≤ ewHabiroNorm q) (hwin : α_v < 2 / ewFixedPointConst q) (β : ℝ)
-    (hβ : β ∈ Set.Ioo 0 (2 / ewFixedPointConst q)) (hPβ : ewFixedPointCubic q β = 0) :
-    β = α_v := by
-  have hroot := (ew_vev_is_fixed_point_root q α_v).1
-  rw [ewFixedPointCubic_eq_shape] at hroot hPβ
-  obtain ⟨γ, _, huniq⟩ :=
-    ewShapeCubic_existsUnique_root hT hH (ewLoopContraction_nonneg q) hHT
-  have e1 := huniq β ⟨hβ, hPβ⟩
-  have e2 := huniq α_v ⟨⟨inst.alpha_v_pos, hwin⟩, hroot⟩
-  rw [e1, e2]
 
 /-- Six named hypotheses (`§3b-cond`, NO instance) on `ℝ`. -/
 class EwVevHypotheses (q Nv treeTerm zeroMode s c αloop : ℝ) : Prop where

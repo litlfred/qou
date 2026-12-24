@@ -32,9 +32,13 @@ for p in (str(_COMP), str(_COMP / "substrate")):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 import _path_bridge  # noqa: F401, E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
+
+set_compute_dps()
 
 # Upstream hash records captured before the WitnessBuilder exists;
 # attached at construction. Owned by this module — see
@@ -61,12 +65,14 @@ def main() -> int:
     ame = record_upstream(AME, _UPSTREAM_RECORDS)
     data = ame.get("data", ame)
 
-    def getB(key: str) -> float | None:
+    def getB(key: str) -> mp.mpf | None:
         v = data.get(key)
         if v is None:
             v = ame.get(key)
+        if v is None:
+            return None
         try:
-            return float(v)
+            return mp.mpf(str(v))
         except (TypeError, ValueError):
             return None
 
@@ -84,7 +90,7 @@ def main() -> int:
             "B_per_triple": (B / comb(A, 3)) if A >= 3 else None,
             "cap_ratio_B_over_B2": B / B2,
             "pairwise_cap_C_A_2": comb(A, 2),
-            "exceeds_pairwise_cap": (B / B2) > comb(A, 2),
+            "exceeds_pairwise_cap": bool((B / B2) > comb(A, 2)),
         }
         rows.append(row)
 
@@ -94,14 +100,29 @@ def main() -> int:
         vals = [v for v in vals if v is not None]
         if len(vals) < 2:
             return None
-        m = sum(vals) / len(vals)
-        var = sum((x - m) ** 2 for x in vals) / len(vals)
-        return (var ** 0.5) / m if m else None
+        m = sum(vals, mp.mpf(0)) / len(vals)
+        var = sum(((x - m) ** 2 for x in vals), mp.mpf(0)) / len(vals)
+        return mp.sqrt(var) / m if m else None
 
     sat = [r for r in rows if r["A"] >= 4]
     cv_perA = cv([r["B_per_A"] for r in sat])
     cv_perpair = cv([r["B_per_pair"] for r in sat])
     cv_pertriple = cv([r["B_per_triple"] for r in sat])
+
+    rows_json = [
+        {
+            "iso": r["iso"],
+            "A": r["A"],
+            "B_MeV": fmt(r["B_MeV"]),
+            "B_per_A": fmt(r["B_per_A"]),
+            "B_per_pair": fmt(r["B_per_pair"]) if r["B_per_pair"] is not None else None,
+            "B_per_triple": fmt(r["B_per_triple"]) if r["B_per_triple"] is not None else None,
+            "cap_ratio_B_over_B2": fmt(r["cap_ratio_B_over_B2"]),
+            "pairwise_cap_C_A_2": r["pairwise_cap_C_A_2"],
+            "exceeds_pairwise_cap": r["exceeds_pairwise_cap"],
+        }
+        for r in rows
+    ]
 
     w = WitnessBuilder("binding-multibody-scaling", engine="exact")
     w.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
@@ -112,15 +133,15 @@ def main() -> int:
     )
     w.set_content_block("alg:delta-lambda-closure")
     w.add_parameter("no_fit", True)
-    w.add_parameter("cv_B_per_A_satregime", cv_perA)
-    w.add_parameter("cv_B_per_pair_satregime", cv_perpair)
-    w.add_parameter("cv_B_per_triple_satregime", cv_pertriple)
+    w.add_parameter("cv_B_per_A_satregime", fmt(cv_perA) if cv_perA is not None else None)
+    w.add_parameter("cv_B_per_pair_satregime", fmt(cv_perpair) if cv_perpair is not None else None)
+    w.add_parameter("cv_B_per_triple_satregime", fmt(cv_pertriple) if cv_pertriple is not None else None)
     best = min(
         [("per_A", cv_perA), ("per_pair", cv_perpair), ("per_triple", cv_pertriple)],
-        key=lambda kv: (kv[1] if kv[1] is not None else 9e9),
+        key=lambda kv: (kv[1] if kv[1] is not None else mp.mpf("9e9")),
     )
     w.add_parameter("most_constant_scaling_A_ge_4", best[0])
-    w.add_data("rows", rows)
+    w.add_data("rows", rows_json)
     built = w.build()
     built.pop("allPassed", None)
     built.pop("assertions", None)
@@ -129,14 +150,14 @@ def main() -> int:
     print(f"{'iso':<5}{'A':>3}{'B(MeV)':>10}{'B/A':>8}{'B/C(A,2)':>10}"
           f"{'B/C(A,3)':>10}{'B/B2':>8}{'C(A,2)':>8}  cap?")
     for r in rows:
-        pp = f"{r['B_per_pair']:.2f}" if r['B_per_pair'] is not None else "—"
-        pt = f"{r['B_per_triple']:.2f}" if r['B_per_triple'] is not None else "—"
-        print(f"{r['iso']:<5}{r['A']:>3}{r['B_MeV']:>10.3f}{r['B_per_A']:>8.2f}"
-              f"{pp:>10}{pt:>10}{r['cap_ratio_B_over_B2']:>8.2f}"
+        pp = f"{float(r['B_per_pair']):.2f}" if r['B_per_pair'] is not None else "—"
+        pt = f"{float(r['B_per_triple']):.2f}" if r['B_per_triple'] is not None else "—"
+        print(f"{r['iso']:<5}{r['A']:>3}{float(r['B_MeV']):>10.3f}{float(r['B_per_A']):>8.2f}"
+              f"{pp:>10}{pt:>10}{float(r['cap_ratio_B_over_B2']):>8.2f}"
               f"{r['pairwise_cap_C_A_2']:>8}  {'EXCEEDS' if r['exceeds_pairwise_cap'] else 'within'}")
     print()
-    print(f"  CV (A≥4, smaller=more constant): B/A={cv_perA:.3f}  "
-          f"B/C(A,2)={cv_perpair:.3f}  B/C(A,3)={cv_pertriple:.3f}")
+    print(f"  CV (A≥4, smaller=more constant): B/A={float(cv_perA):.3f}  "
+          f"B/C(A,2)={float(cv_perpair):.3f}  B/C(A,3)={float(cv_pertriple):.3f}")
     print(f"  most-constant scaling (A≥4): {best[0]}")
     return 0
 

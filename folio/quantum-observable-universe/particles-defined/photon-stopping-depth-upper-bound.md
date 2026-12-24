@@ -24,4 +24,4 @@ $$
 
 where the last equality is the staircase count: the terms pair up as $1, 1, 2, 2, 3, 3, \dots$. Because $1 \in F_1$, the powers increase, $F_1^{a} \subseteq F_1^{b}$ for $a \le b$, so shorter runs fit in the same power. $F_1^{\lfloor n^2/4\rfloor}$ is a submodule that contains a spanning set, so it is all of $H_n(q)$. $\square$
 
-The argument uses no field, no basis theorem and no condition on $q$ beyond invertibility. Spanning by the normal-form words is all it needs. The lower bound of [the bounds proposition](#prop:photon-filtration-depth-bounds) is $\lceil n(n-1)/4\rceil$, so [the stopping-depth conjecture](#conj:photon-stopping-depth) is now the statement that no smaller power fills $H_n(q)$.
+The argument uses no field, no basis theorem and no condition on $q$ beyond invertibility. Spanning by the normal-form words is all it needs. [The exact value](#prop:photon-stopping-depth) shows that no smaller power fills $H_n(q)$ when $R \ne 0$.

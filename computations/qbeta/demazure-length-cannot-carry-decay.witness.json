@@ -78,5 +78,9 @@
       "detail": "L = 598.002698 sits 0.002698 from 598, inside the PDG bottle band (0.005455) and far inside the beam-bottle spread (0.08729). One coincidence in five samples; the other four are not near integers."
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "computedAt": "2026-12-23T06:42:05.931132+00:00",
+  "scriptFile": "demazure_length_cannot_carry_decay_probe.py",
+  "scriptHash": "781880edccaa",
+  "commitSha": "7269f5dee1480df4d4a0e6c4e7bf6a9e14943df9"
 }

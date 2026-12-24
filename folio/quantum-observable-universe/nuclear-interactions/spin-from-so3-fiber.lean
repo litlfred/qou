@@ -1,6 +1,8 @@
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Tactic.Abel
 
 /-!
 # QOU.BraidsAndKnots.SpinFromSo3Fiber — the D10 conjecture carrier
@@ -84,11 +86,10 @@ archimedean: there is no ordering, no `Real.sqrt`, no `Real.log`, no `Real.exp` 
 content is one rational-function identity and two equations, and `field_simp; ring`
 discharges the identity over any field.
 
-Both the class and the identity are therefore generic over `{R : Type*} [Field R]`, which
-is strictly more general and clears the wall. The identity additionally needs
-`[CharZero R]`, and that requirement is real rather than incidental: `field_simp` cannot
-clear the `4⁻¹` without knowing `4 ≠ 0`, so the closed form is false in characteristic 2.
-That is a genuine mathematical hypothesis the `ℝ` statement was hiding. The refutability witness instantiates at `ℚ`.
+Both the class and the identity are generic over a commutative ring (2026-12-23, bean qou-aq30):
+the identity is stated multiplied through by `4`, so it needs no division and holds in every
+characteristic, and the class asks for `4 · levelCoeff 2 = -3`. The refutability witness
+instantiates at `ℚ`.
 
 **The flag had been invisible, which is the part worth recording.** It did not appear when
 this carrier was merged; it appeared when the sidecar was refreshed. The earlier verdict
@@ -101,17 +102,16 @@ indistinguishable from a clean one.
 namespace QOU.BraidsAndKnots
 
 /-- **The Family A linking weight, in closed form.** The block states
-`(3q² + 4 + 3q⁻²)/4 = 5/2 + (3/4)h²` with `h = q - q⁻¹`, and that it *terminates* at `h²`.
+`(3q² + 4 + 3q⁻²)/4 = 5/2 + (3/4)h²` with `h = q - q⁻¹`, and that it *terminates* at `h²`. Here it is
+multiplied through by `4`, over any commutative ring with `q·qi = 1`.
 
 This is an identity, not a conjecture, so it is a **theorem** rather than a class field —
 the part of the block that can be discharged is discharged. It is what makes "Family A
 terminates at `h²`" a statement about the truncation rather than about the algebra. -/
-theorem familyA_linking_weight_closed_form {R : Type*} [Field R] [CharZero R]
-    (q : R) (hq : q ≠ 0) :
-    (3 * q ^ 2 + 4 + 3 * q⁻¹ ^ 2) / 4
-      = 5 / 2 + (3 / 4) * (q - q⁻¹) ^ 2 := by
-  field_simp
-  ring
+theorem familyA_linking_weight_closed_form {R : Type*} [CommRing R]
+    (q qi : R) (hqi : q * qi = 1) :
+    3 * q ^ 2 + 4 + 3 * qi ^ 2 = 10 + 3 * (q - qi) ^ 2 := by
+  linear_combination 6 * hqi
 
 /-- **CONJECTURE (D10).** Spin `SU(2)_S` as the continuous `SO(3)` lift on the three colour
 sheets, via the `S₅ → A₅ ≅ I ⊂ SO(3)` icosahedral embedding on Bring's quintic.
@@ -125,14 +125,14 @@ is false for maps that do not take the block's values (see the refutability theo
 are genuinely conditional on it.
 
 -- Ref: [leitner2026] conj:spin-from-so3-fiber -/
-class SpinFromSo3Fiber {R : Type*} [Field R] (levelCoeff : ℕ → R) : Prop where
+class SpinFromSo3Fiber {R : Type*} [CommRing R] (levelCoeff : ℕ → R) : Prop where
   /-- The Borromean Markov trace's exact closed form has **`h² = 0`** — the `ℓ = 1` level
   contributes nothing, which is why the `S₃`-truncated Family A weight (ending at `h²`)
   cannot see the structure. -/
   h_squared_vanishes : levelCoeff 1 = 0
   /-- The **first non-trivial** coefficient is `h⁴ = −3/4`, supplied by `ℓ = 2`. This is the
   load-bearing `h⁴` closure gap the block names. -/
-  h_fourth_eq : levelCoeff 2 = -3 / 4
+  h_fourth_eq : 4 * levelCoeff 2 = -3
 
 /-- The class is **refutable**, which the previous `holds : Prop` carrier was not: the
 constant-zero map satisfies `h_squared_vanishes` and fails `h_fourth_eq`.
@@ -145,5 +145,39 @@ theorem spinFromSo3Fiber_refutable :
   intro hc
   have h := hc.h_fourth_eq
   norm_num at h
+
+
+/-! ## Spin one half is not produced by the SO(3) frame action (2026-12-15)
+
+Owner card tap 17:28:44Z 2026-12-15, option "Frame definition, record
+negative": the three colour sheets are an orthonormal frame of the vector
+representation `K^3` of `SO(3)`, pulled back to `SU(2)` through the adjoint
+action on trace-zero `2 × 2` matrices.  The central element `-1 ∈ SU(2)`
+conjugates every matrix to itself (`neg_one_conj`), so it acts as the
+identity on `K^3` and on every tensor power.  On spin one half it acts as
+`-1`.  An equivariant map from a space where `z` acts as `-1` to a space
+where `z` acts as `1`, in a module without `2`-torsion, is zero
+(`equivariant_zero_of_central_sign`). -/
+
+/-- Conjugation by `-1` is the identity, in any ring. -/
+theorem neg_one_conj {S : Type*} [Ring S] (x : S) : (-1 : S) * x * (-1) = x := by
+  simp
+
+/-- **No spin one half in the frame representation.** If `zM` acts as the
+    identity on `M`, `zN` acts as `-1` on `N`, `M` has no `2`-torsion, and
+    `φ : N → M` intertwines them, then `φ = 0`. -/
+theorem equivariant_zero_of_central_sign {R M N : Type*} [CommRing R]
+    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    (zM : M →ₗ[R] M) (zN : N →ₗ[R] N) (hM : ∀ m, zM m = m) (hN : ∀ n, zN n = -n)
+    (φ : N →ₗ[R] M) (hφ : ∀ n, φ (zN n) = zM (φ n))
+    (h2 : ∀ m : M, m + m = 0 → m = 0) : φ = 0 := by
+  ext n
+  have h := hφ n
+  rw [hN, hM, map_neg] at h
+  have hh : φ n + φ n = 0 := by
+    calc φ n + φ n = φ n + -φ n := by rw [h]
+      _ = 0 := add_neg_cancel _
+  rw [LinearMap.zero_apply]
+  exact h2 _ hh
 
 end QOU.BraidsAndKnots

@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "be376c6f2336",
+          "ts": "165668482085",
+          "lean": "9b13402e3ed4",
+          "lean_statement": "c84305876482"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:16:05.890Z",
+        "reviewed_sha": "5a90f8489ace1c74ee4cb9b74887a50fc132286d",
+        "evidence": "Read against the Lean: IsLimitTrace / existsUnique_limitTrace; deltaQ, ker_deltaQ_of_field, deltaQ_surjective, existsUnique_trace_eq_of_field. Hypotheses and conclusions agree."
+      },
+      {
+        "field_hash": {
+          "md": "01d20a75afff",
+          "ts": "165668482085",
+          "lean": "ef34f99e9d00",
+          "lean_statement": "c84305876482"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:55:58.842Z",
+        "reviewed_sha": "09e732563f8c85f2e33c38a3d495bea1eb3775ea",
+        "evidence": "delta_q onto, kernel the commutators, unique weights over a commutative ring with q and all 1-q^m units: deltaQ_surjective, ker_deltaQ, existsUnique_trace_eq."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:55:58.842Z"
+}

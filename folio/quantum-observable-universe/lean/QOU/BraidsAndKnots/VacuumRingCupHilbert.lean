@@ -12,8 +12,9 @@ The **vacuum ring** is the quadratic algebra with one relation, the cup:
 `A_E = R⟨x₁, …, xₙ⟩ / (Σ E_ij x_i x_j)`.
 For invertible `E` it is Koszul and Artin–Schelter regular of global dimension two
 (Zhang, *Non-Noetherian regular rings of dimension 2*, Proc. AMS 126 (1998) 1645–1653;
-Dubois-Violette–Launer), so its Hilbert series is `1/(1 − n t + t²)`. Koszulity is **not** proved
-here: the Hilbert-series identity is the named hypothesis `CupHilbert`, with no instance.
+Dubois-Violette–Launer), so its Hilbert series is `1/(1 − n t + t²)`. The Hilbert-series identity is the named hypothesis `CupHilbert`; an instance is
+`QOU.BraidsAndKnots.CupAlgebraHilbertInstance.cupHilbert`, for a cup with an off-diagonal unit
+leading term `x_a x_b` (`a ≠ b`) under some admissible order.
 
 Given it, the graded ranks of the vacuum ring obey the same Chebyshev recurrence as the fibre
 ranks `rank τ(V_k)` (`cupHilbert_eq_fibreRanks`), so finite Gelfand–Kirillov dimension of the

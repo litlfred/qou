@@ -56,35 +56,39 @@ modulus.  Route 6's conclusion stands; its stated reason does not.
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 import sys as _sys
 
-from mpmath import (arg, binomial, fabs, im, log, mp, mpc, mpf, nstr, pi,
-                    polylog, polyroots, re)
+from mpmath import (arg, fabs, im, log, mp, mpc, mpf, nstr, pi,
+                    polylog, re)
 
 _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import roots as exact_roots  # noqa: E402
 
 set_compute_dps(85)
 DPS_REPORT = 25
 
 
 def roots_of(coeffs):
-    rs = list(polyroots(coeffs, maxsteps=300, extraprec=600))
-    cplx = sorted([r for r in rs if abs(im(r)) > mpf(10) ** -40], key=lambda z: -im(z))
-    real = [r for r in rs if abs(im(r)) <= mpf(10) ** -40]
+    # Exact algebraic roots over Q (exact_algebraic, sdx8)
+    rs = exact_roots(coeffs, multiplicity=True)
+    real = [r for r in rs if r.is_real]
+    cplx = [r for r in rs if not r.is_real]
     if len(cplx) != 2 or len(real) != 1:
         return None
-    return [cplx[0], cplx[1], mpc(re(real[0]))]
+    up = [r for r in cplx if r.isolating_region()[0][1] > 0][0].approx()
+    return [up, up.conjugate(), mpc(real[0].approx())]
 
 
 def cubic_pq(p, q):
-    """y^p - (1-y)^q as descending coefficients of a cubic."""
-    c = [mpf(0)] * 4
+    """y^p - (1-y)^q as descending integer coefficients of a cubic."""
+    c = [0] * 4
     c[3 - p] += 1
     for k in range(q + 1):
-        c[3 - k] -= binomial(q, k) * (-1) ** k
+        c[3 - k] -= math.comb(q, k) * (-1) ** k
     return c
 
 
@@ -137,7 +141,7 @@ def reachable(Y, window=4, w3=2, tol=mpf(10) ** -25, constrained=True):
 
 def main():
     gates = []
-    Y = roots_of([mpf(1), mpf(-2), mpf(3), mpf(-1)])
+    Y = roots_of([1, -2, 3, -1])
     y1, _y2, y3 = Y
     theta = arg(y1)
 

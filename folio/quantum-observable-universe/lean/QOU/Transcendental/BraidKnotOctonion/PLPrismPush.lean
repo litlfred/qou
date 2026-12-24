@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
+import QOU.Transcendental.BraidKnotOctonion.PLPolyPush.IsPLPushPolySet
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaEquivAmbientIsotopic
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
-import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal.ClosureCompEqStrandPoly
+import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal.StrandPolyDeltaEquivUnknot
 
 /-!
-# `BraidClosureUnknotReal`, step 11 of 12: `closureComp_deltaEquiv_unknot`
+# `BraidClosureUnknotReal`, step 3 of 4: `closureComp_deltaEquiv_unknot`
 
 Split from `QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file

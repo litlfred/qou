@@ -131,43 +131,36 @@ theorem eigenvector_pow_four_fixed {v : ι → R}
 
 end SelfDualSTransform
 
-/-- **Eigenvalue narrowing: `ζ⁴ = 1`.**  Over a **field**, any eigenvalue `ζ` of `S` on a **nonzero**
-vector `v` is a 4th root of unity.  So the eigenfunctions the framework needs are not an arbitrary
+/-- **Eigenvalue narrowing: `ζ⁴ = 1`.**  Any eigenvalue `ζ` of `S` on a vector `v` with an entry that is
+not a zero divisor (over a field: any nonzero `v`) is a 4th root of unity.  So the eigenfunctions the framework needs are not an arbitrary
 orthogonal family: their eigenvalues are the four charge-conjugation phases (as ordinary self-dual
 Fourier forces `iⁿ` on Hermite functions).  On the self-dual (`C`-fixed) sector this tightens to
 `ζ = ±1`, and the PF-positive `+1` ground state is `d_q` (input (A)+(B), Ocneanu/Wenzl). -/
-theorem eigenvalue_pow_four_eq_one {ι R : Type*} [Fintype ι] [DecidableEq ι] [Field R]
-    (T : SelfDualSTransform ι R) {v : ι → R} (hv : v ≠ 0)
+theorem eigenvalue_pow_four_eq_one {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
+    (T : SelfDualSTransform ι R) {v : ι → R} {i : ι} (hi : v i ∈ nonZeroDivisors R)
     (ζ : R) (heig : T.S.mulVec v = ζ • v) : ζ ^ 4 = 1 := by
   have hfix : ζ ^ 4 • v = v := T.eigenvector_pow_four_fixed ζ heig
-  obtain ⟨i, hi⟩ := Function.ne_iff.mp hv
-  rw [Pi.zero_apply] at hi
   have hcomp : ζ ^ 4 * v i = v i := by
     have := congrFun hfix i; simpa [Pi.smul_apply, smul_eq_mul] using this
   have hz : (ζ ^ 4 - 1) * v i = 0 := by rw [sub_mul, one_mul, hcomp, sub_self]
-  rcases mul_eq_zero.mp hz with h | h
-  · exact sub_eq_zero.mp h
-  · exact absurd h hi
+  exact sub_eq_zero.mp ((mul_right_mem_nonZeroDivisors_eq_zero_iff hi).mp hz)
 
-/-- **Self-dual sector: eigenvalues are `±1`.**  Over a field, a nonzero eigenvector `w` that also
-lies in the `C = +1` (self-dual) sector — `C w = w` — has `ζ² = 1`, i.e. `ζ = ±1`.  This is the
+/-- **Self-dual sector: eigenvalues square to `1`.**  An eigenvector `w` with an entry that is not a
+zero divisor that also lies in the `C = +1` (self-dual) sector — `C w = w` — has `ζ² = 1`, i.e. `ζ = ±1` when there are no
+zero divisors.  This is the
 tightening of the global `ζ⁴ = 1` on the sector where the vacuum row lives
 (`vacuumRow_conj_invariant`): the real symmetric `S²` acts as `+1` there, so the PF-positive ground
 eigenvalue is `+1` and its eigenvector is `d_q` (input (A)+(B), Ocneanu/Wenzl — cited, not proved). -/
-theorem eigenvalue_selfdual_sector_pm_one {ι R : Type*} [Fintype ι] [DecidableEq ι] [Field R]
-    (T : SelfDualSTransform ι R) {w : ι → R} (hw0 : w ≠ 0) (hw : T.C.mulVec w = w)
+theorem eigenvalue_selfdual_sector_pm_one {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
+    (T : SelfDualSTransform ι R) {w : ι → R} {i : ι} (hi : w i ∈ nonZeroDivisors R) (hw : T.C.mulVec w = w)
     (ζ : R) (heig : T.S.mulVec w = ζ • w) : ζ ^ 2 = 1 := by
   have hsq : (T.S * T.S).mulVec w = ζ ^ 2 • w := by
     rw [← Matrix.mulVec_mulVec, heig, Matrix.mulVec_smul, heig, smul_smul, sq]
   have heq : ζ ^ 2 • w = w := hsq.symm.trans (T.conjFixed_sSq_fixed w hw)
-  obtain ⟨i, hi⟩ := Function.ne_iff.mp hw0
-  rw [Pi.zero_apply] at hi
   have hcomp : ζ ^ 2 * w i = w i := by
     have := congrFun heq i; simpa [Pi.smul_apply, smul_eq_mul] using this
   have hz : (ζ ^ 2 - 1) * w i = 0 := by rw [sub_mul, one_mul, hcomp, sub_self]
-  rcases mul_eq_zero.mp hz with h | h
-  · exact sub_eq_zero.mp h
-  · exact absurd h hi
+  exact sub_eq_zero.mp ((mul_right_mem_nonZeroDivisors_eq_zero_iff hi).mp hz)
 
 /-! ## The vacuum row lives in the self-dual sector -/
 
@@ -176,10 +169,10 @@ theorem eigenvalue_selfdual_sector_pm_one {ι R : Type*} [Fintype ι] [Decidable
 transpose involution `λ ↦ λ′`.  So the value-map target lives in the `C = +1` (self-dual) sector,
 where `S² = +1` and the real symmetric `S` has eigenvalues `±1` — the sector in which the PF-positive
 `+1` ground state is `d_q`.  (Restates, at the vacuum row, the sector the narrowing selects.) -/
-theorem vacuumRow_conj_invariant {ι R : Type*} [Field R]
-    (d : ι → R) (D : R) (conj : ι → ι)
+theorem vacuumRow_conj_invariant {ι R : Type*} [CommRing R]
+    (d : ι → R) (D : Rˣ) (conj : ι → ι)
     (d_conj : ∀ lam, d (conj lam) = d lam) (lam : ι) :
-    (fun μ => d μ / D) (conj lam) = (fun μ => d μ / D) lam := by
+    (fun μ => d μ * (↑D⁻¹ : R)) (conj lam) = (fun μ => d μ * (↑D⁻¹ : R)) lam := by
   simp only [d_conj]
 
 end QOU.BraidKnot.Keystone

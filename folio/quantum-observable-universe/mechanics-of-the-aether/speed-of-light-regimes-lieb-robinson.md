@@ -1,6 +1,6 @@
 The speed of light $c_q = 1/(q-1)$
 ([speed of light](#def:information-speed-of-light)) is a derived,
-$q$-dependent quantity. Here we give the $q$-connection
+$q$-dependent quantity. This remark gives the $q$-connection
 decomposition that produces it, its regime behaviour, the
 Lieb--Robinson decay of the causal cone, and its place among the
 information-theoretic speed limits.
