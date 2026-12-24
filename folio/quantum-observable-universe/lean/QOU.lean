@@ -1125,6 +1125,10 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.VectorLevelTen
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorLoop
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorSpan
 import QOU.BraidsAndKnots.HAdicDrinfeld.VectorWords
+import QOU.BraidsAndKnots.HAdicDrinfeld.HalfUnit
+import QOU.BraidsAndKnots.HAdicDrinfeld.EnvelopeAlgebra
+import QOU.BraidsAndKnots.HAdicDrinfeld.BraidCharacters
+import QOU.BraidsAndKnots.HAdicDrinfeld.BMWRepMaps
 import QOU.BraidsAndKnots.HAdicDrinfeld.WeightForm
 import QOU.BraidsAndKnots.HAdicDrinfeld.WeightWords
 import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
