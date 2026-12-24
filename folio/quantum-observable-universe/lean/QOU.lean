@@ -2765,6 +2765,7 @@ import QOU.GrobnerShirshov.BlockSplayPBW
 import QOU.GrobnerShirshov.ElectricalTL
 import QOU.GrobnerShirshov.FilteredSplayPBW
 import QOU.GrobnerShirshov.FlagPanelQuadratic
+import QOU.GrobnerShirshov.HeckeCommRing
 import QOU.GrobnerShirshov.HomogeneousGrading
 import QOU.GrobnerShirshov.Flatness
 import QOU.GrobnerShirshov.LiePBW
