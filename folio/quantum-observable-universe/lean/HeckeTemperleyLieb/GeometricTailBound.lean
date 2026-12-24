@@ -45,40 +45,44 @@ order.
 
 ## What is proved
 
-Pure algebra over an ordered field, with no substrate constant in it. The physics
+Pure algebra over an ordered commutative ring in which `1 - x` is a unit, with no substrate constant in it. The physics
 enters only as the hypothesis `K > 1` in `summing_cannot_close`, which says the
 outstanding gap exceeds the entire tail — a measured fact, stated as a hypothesis
 rather than smuggled in.
 -/
 
 import Mathlib.Tactic
+import QOU.Core.RingInverse
 
 namespace QOU.Hecke.GeometricTailBound
 
 /-- **The whole tail of a geometric series past its second term.**
-`(1-x)⁻¹ - (1+x) = x²/(1-x)`, for any `x ≠ 1`. -/
-theorem tail_eq {x : ℝ} (hx : x ≠ 1) :
-    (1 - x)⁻¹ - (1 + x) = x ^ 2 / (1 - x) := by
-  have h : (1 : ℝ) - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hx)
-  field_simp
-  ring
+`(1-x)⁻¹ - (1+x) = x²/(1-x)`, over any commutative ring in which `1 - x` is a unit. -/
+theorem tail_eq {R : Type*} [CommRing R] {x : R} (hx : IsUnit (1 - x)) :
+    Ring.inverse (1 - x) - (1 + x) = x ^ 2 * Ring.inverse (1 - x) := by
+  linear_combination (1 + x) * Ring.mul_inverse_cancel _ hx
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {x : R}
 
 /-- The tail is positive when `0 < x < 1`, so summing always moves in the same
 direction — it just cannot move far. -/
-theorem tail_pos {x : ℝ} (h0 : 0 < x) (h1 : x < 1) :
-    0 < (1 - x)⁻¹ - (1 + x) := by
-  have hpos : (0 : ℝ) < 1 - x := by linarith
-  rw [tail_eq (ne_of_lt h1)]
-  exact div_pos (pow_pos h0 2) hpos
+theorem tail_pos (h0 : 0 < x) (h1 : x < 1) (hx : IsUnit (1 - x)) :
+    0 < Ring.inverse (1 - x) - (1 + x) := by
+  rw [tail_eq hx]
+  exact mul_pos (pow_pos h0 2)
+    (QOU.Core.RingInverse.inverse_pos_of_pos (sub_pos.mpr h1) hx)
 
-/-- A crude but useful bound: for `0 ≤ x ≤ 1/2` the entire tail is at most
+/-- A crude but useful bound: for `2x ≤ 1` the entire tail is at most
 `2x²`. So "all the terms" is second order in a quantity already small. -/
-theorem tail_le {x : ℝ} (_h0 : 0 ≤ x) (h1 : x ≤ 1/2) :
-    (1 - x)⁻¹ - (1 + x) ≤ 2 * x ^ 2 := by
-  have hlt : x < 1 := by linarith
-  have hpos : (0 : ℝ) < 1 - x := by linarith
-  rw [tail_eq (ne_of_lt hlt), div_le_iff₀ hpos]
-  nlinarith [mul_nonneg (sq_nonneg x) (by linarith : (0:ℝ) ≤ 1 - 2 * x)]
+theorem tail_le (h1 : 2 * x ≤ 1) (hx : IsUnit (1 - x)) :
+    Ring.inverse (1 - x) - (1 + x) ≤ 2 * x ^ 2 := by
+  have hpos : 0 < 1 - x := by linarith
+  have hi := QOU.Core.RingInverse.inverse_pos_of_pos hpos hx
+  have h2 : Ring.inverse (1 - x) ≤ 2 := by
+    have := mul_nonneg hi.le (show 0 ≤ 2 * (1 - x) - 1 by linarith)
+    linear_combination this + 2 * Ring.mul_inverse_cancel _ hx
+  rw [tail_eq hx, mul_comm]
+  exact mul_le_mul_of_nonneg_right h2 (sq_nonneg x)
 
 /-- **Summing every remaining term cannot reach a target that the tail
 undershoots.**
@@ -88,29 +92,20 @@ then even the full geometric sum `(1-x)⁻¹` falls short of `C`.
 
 This is the honest content of "we should use all the terms": one may, and it is
 still not enough. At `x = ℏ_q³` the measured `K` is `323`. -/
-theorem summing_cannot_close {x C K : ℝ} (h0 : 0 < x) (h1 : x < 1) (hK : 1 < K)
-    (hgap : C - (1 + x) = K * (x ^ 2 / (1 - x))) :
-    (1 - x)⁻¹ < C := by
-  have hpos : (0 : ℝ) < 1 - x := by linarith
-  have htail : (0 : ℝ) < x ^ 2 / (1 - x) := div_pos (pow_pos h0 2) hpos
-  -- Rewrite the full sum as `(1+x)` plus the whole tail, and `C` as `(1+x)`
-  -- plus `K` copies of that same tail.  With `K > 1` the comparison is then
-  -- one subtraction, with no division left in it.
-  have hinv : (1 - x)⁻¹ = (1 + x) + x ^ 2 / (1 - x) := by
-    have h := tail_eq (x := x) (ne_of_lt h1)
-    linarith
-  have hC : C = (1 + x) + K * (x ^ 2 / (1 - x)) := by linarith
-  have hstrict : x ^ 2 / (1 - x) < K * (x ^ 2 / (1 - x)) := by
-    nlinarith [mul_pos (sub_pos.mpr hK) htail]
-  rw [hinv, hC]
+theorem summing_cannot_close {C K : R} (h0 : 0 < x) (h1 : x < 1) (hx : IsUnit (1 - x))
+    (hK : 1 < K) (hgap : C - (1 + x) = K * (x ^ 2 * Ring.inverse (1 - x))) :
+    Ring.inverse (1 - x) < C := by
+  have htail := tail_pos h0 h1 hx
+  rw [← tail_eq hx] at hgap
+  have := mul_pos (sub_pos.mpr hK) htail
   linarith
 
 /-- Contrapositive form, which is how the measurement is actually used: if the
 full sum DOES reach the target, the gap was at most the tail. -/
-theorem gap_le_tail_of_summing_closes {x C : ℝ} (_h0 : 0 < x) (h1 : x < 1)
-    (hreach : C ≤ (1 - x)⁻¹) :
-    C - (1 + x) ≤ x ^ 2 / (1 - x) := by
-  rw [← tail_eq (ne_of_lt h1)]
-  linarith
+theorem gap_le_tail_of_summing_closes {C : R} (hx : IsUnit (1 - x))
+    (hreach : C ≤ Ring.inverse (1 - x)) :
+    C - (1 + x) ≤ x ^ 2 * Ring.inverse (1 - x) := by
+  rw [← tail_eq hx]
+  exact sub_le_sub_right hreach _
 
 end QOU.Hecke.GeometricTailBound
