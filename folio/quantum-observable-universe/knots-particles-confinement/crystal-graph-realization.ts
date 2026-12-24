@@ -9,6 +9,7 @@ export default conjecture({
     "prop:hecke-simple-modules-restricted",
     "prop:restricted-partitions-crystal",
     "prop:basic-module-crystal-base",
+    "prop:modular-branching-rule",
   ],
   cites: [
     "ariki2007finite",
@@ -27,6 +28,7 @@ export default conjecture({
     "audit-flag-13a",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "Issue #18576: the modular branching of the simple modules now points at prop:modular-branching-rule, proved in Lean. No step of the background paragraph is only cited except the graded (KLR) form. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Issue #18549: the identification of the graph with B(Lambda_0) now points at prop:basic-module-crystal-base, proved in Lean. Only the modular branching stays cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "Issue #18503: the good-node graph on the labels and its connectedness now point at prop:restricted-partitions-crystal, proved in Lean. The identification with B(Lambda_0) and the modular branching stay cited. The conjecture itself is unchanged." },
     { kind: "status", date: "2026-12-23", body: "The labels of the simple modules now point at prop:hecke-simple-modules-restricted, proved in Lean; the crystal operators on them stay cited. The conjecture itself is unchanged." },
