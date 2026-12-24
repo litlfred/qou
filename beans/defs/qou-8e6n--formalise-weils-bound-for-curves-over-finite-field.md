@@ -76,3 +76,5 @@ QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 
   power sums ⇒ ‖αᵢ‖² ≤ q given N_r = q^r + 1 − Σαᵢ^r and two-sided bounds for even r. Siblings:
   constant field extensions done (C1–C8, bean qou-cfe3); zeta (Z*) and Galois lower bound (G*)
   in progress. Plan and file map: project folder weil-riemann-roch/PLAN.md.
+
+- 2026-12-24 03:15Z (session_01Qmmkt7CddvgCYLFbNcztr4, thread "Prove all temporarily approved results"): the block's written proof still went through intersection theory and the Hodge index theorem (cited) and kept provedIn weil1948. Branch claude/hasse-weil-every-curve-1798080900 (a94e141bb5, issue #18689): statement for every curve over F_q, proof text replaced by Bombieri's proof as the Lean does it, provedIn removed, new Lean RiemannRoch.hasse_weil / hasse_weil_curve (standard axioms). Owner card out before the PR.
