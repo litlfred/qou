@@ -65,5 +65,15 @@
     "lyman_ratio": "0.84378254407947136763",
     "ln_k0_shift": "0.005556630208",
     "lyman_ratio_rel_dev": "3.857076085e-5"
-  }
+  },
+  "scriptFile": "verma_continuum_probe.py",
+  "scriptHash": "7d7d975bf412",
+  "scriptCommitSha": "1c5049c5f3bb5fa4857154fb5a5880b58071971c",
+  "commitSha": "1c5049c5f3bb5fa4857154fb5a5880b58071971c",
+  "engine": "mpmath",
+  "computedAt": "2026-12-24T14:39:20.075032+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.3.0",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
