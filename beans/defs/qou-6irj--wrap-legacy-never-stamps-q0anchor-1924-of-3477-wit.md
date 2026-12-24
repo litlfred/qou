@@ -170,3 +170,13 @@ PR #17570 is on main. 24 witnesses declare their q0 anchor. Still open: the live
 
 ## 2026-12-24 07:40Z claimed
 Claimed by 'Drain the exposition backlog lane' (refill after litlfred asked why threads sit idle). Any PR that changes a printed or predicted number must be marked needs-owner-merge.
+
+## 2026-12-24: measured again, 18 labelled (PR #18834, issue in the PR)
+On 31ec8cde0e: 1,055 of 4,697 stored results have no q0Anchor key and 26 of those contain a q0 value (75 before). `wrap_legacy` already stamps through `build()`; no code change was needed there. 18 are labelled from their own recorded value or from their script; no number moved.
+
+Left, with reasons:
+- computed at an older muon value, need a re-run first: `ksel2id-sw-identification`, `ksel2id-u1-promotion` (1.10997859555733...), `qbeta-decay-sdp-full-ck-derivation`
+- solve q0 from the CODATA-2018 mass ratio: `probe-mup-dressing-attribution`, `probe-trace-convention-production-impact`
+- no single pin: `delta-lambda-q-sweep-2row` (sweep), `q-beta-complex-q-test1-phasea-v2` (complex q), `qbeta-sp2-diagonal-crossing` (profile between the pins)
+
+The three listed separately: `qbeta_sp2_diagonal_crossing_probe` crashes on re-run (not re-run here); `charge_symmetry_bond_probe` also crashes, but its stored result already has the proton label; `knot-operator-census-group-actions` computes at a typed 1.10998 and stays unlabelled.
