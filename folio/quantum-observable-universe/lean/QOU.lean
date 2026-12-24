@@ -3513,6 +3513,7 @@ import QOU.MathlibExt.CurveRH.OneField
 import QOU.MathlibExt.CurveRH.BringZeta
 import QOU.MathlibExt.Bombieri.TwistedNoDec
 import QOU.MathlibExt.WeilLowerBound.NoDec
+import QOU.MathlibExt.CurveRH.HasseWeil
 import QOU.MathlibExt.CurveRH.Main
 import QOU.Transcendental.WeilRH.BringBound
 import QOU.MathlibExt.OctonionDerivations
