@@ -24,9 +24,9 @@ Plan, for any compact connected Riemann surface with a holomorphic embedding in 
 Claimed by "Prove cited information and knot results in Lean" (lane R5-N7), session https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H.
 
 ## Done when
-- [ ] The general theorem and the case of Bring's curve in Lean without `sorry` or new axioms.
-- [ ] The six results stated for the Riemann surface.
-- [ ] An agent other than the author reads the statements against the source and signs here.
+- [x] The general theorem and the case of Bring's curve in Lean without `sorry` or new axioms.
+- [x] The six results stated for the Riemann surface.
+- [x] An agent other than the author reads the statements against the source and signs here.
 - [ ] Merged.
 
 ## Second reader, 2026-12-24
@@ -53,3 +53,7 @@ I read the statements in `SurfaceFunctionField.lean` (69dfb457153b), `BringOrbit
    - 2.8 and 5.11 are right.
 
 Reader: Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o. Not the author of the statements.
+
+## Author, 2026-12-24
+
+The reader's five points are done: `IsCanonical.isPrincipal_sub`, the labels of 4.1 and 5.12, the docstrings, the existence of the surface (qou-brx1). GitHub issue: https://github.com/litlfred/qou/issues/18743. Branch `claude/meromorphic-functions-bring-surface-g0novz`, built on #18715, not pushed: five files on fields of functions need entries in the base-ring and pre-transcription lists, and the owner has a card for that.
