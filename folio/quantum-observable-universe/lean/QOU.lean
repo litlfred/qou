@@ -593,7 +593,9 @@ import MathlibExt.BoundedOrderWronskian
 import MathlibExt.BranchLocusSymmetry
 import MathlibExt.CategoricalPolyJets
 import MathlibExt.CauchyBinet
+import MathlibExt.BrickTiling
 import MathlibExt.CechGermBand
+import MathlibExt.ClosedSwelling
 import MathlibExt.ContMDiffChart
 import MathlibExt.ManifoldRestrictScalars
 import MathlibExt.CechGermClass
@@ -6918,6 +6920,7 @@ import QOU.Transcendental.InformationTheory.ToffoliHadamard.ThreeWireCompiler
 import QOU.Transcendental.InformationTheory.ToffoliHadamard.Universality
 import QOU.Transcendental.InformationTheory.ToffoliHadamard.WireOperators
 import QOU.Transcendental.LiftingDescent.CechH2HolomorphicBand
+import QOU.Transcendental.LiftingDescent.CechH2HolomorphicBand.Additive
 import QOU.Transcendental.LiftingDescent.CechH2HolomorphicBand.Compact
 import QOU.Transcendental.LiftingDescent.CechH2SmoothBand
 import QOU.Transcendental.MathlibExt.Dbar.AddSub
@@ -6930,6 +6933,9 @@ import QOU.Transcendental.MathlibExt.Dbar.InChart
 import QOU.Transcendental.MathlibExt.Dbar.KernelIntegrable
 import QOU.Transcendental.MathlibExt.Dbar.RightSide
 import QOU.Transcendental.MathlibExt.Dbar.Solve
+import QOU.Transcendental.MathlibExt.SurfaceCover.LocalLogs
+import QOU.Transcendental.MathlibExt.SurfaceCover.OrderThree
+import QOU.Transcendental.MathlibExt.SurfaceCover.PlaneCover
 import QOU.Transcendental.LiftingDescent.CechH2SmoothBand.ContMDiffAtOfExpEq
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.HasSumNegTwoZetaTwo

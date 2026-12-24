@@ -9,8 +9,8 @@ groups whose sections over `V` are the functions `V → A` that are regular at e
 `class_eq_one` restates `exists_primitive` for it: on a cover of dimension two with a partition of
 unity, and with lifts along `e : E → A` on triple intersections, every class in
 `Ȟ²(U, germPresheaf 𝓖)` is trivial. This is the form in which `yekutieli_gerbe_tower_lift_iff` uses
-the band of a gerbe. `pull_class_eq_one_of_primitive` is the step from functions to classes, on a
-cover whose members may have been shrunk.
+the band of a gerbe. `exists_value` and `pull_class_eq_one_of_value` are the steps from classes to
+functions and back, on any refinement.
 
 ## References
 - [yekutieli2010] Theorem 4.17
@@ -62,15 +62,12 @@ end Presheaf
 
 variable {X I A : Type} [TopologicalSpace X] [LinearOrder I] {U : I → Opens X} [AddCommGroup A]
 
-/-- **A cocycle with a regular primitive after shrinking has trivial class there.** The hypothesis
-`hprim` is about functions; the conclusion is about the class of the pullback to `V`. -/
-theorem pull_class_eq_one_of_primitive (𝓖 : GermClass X A) {V : I → Opens X} (f : ∀ i, V i ⟶ U i)
-    (hprim : ∀ W : I → I → I → X → A,
-      (∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → 𝓖.At (W i j k) x) →
-      (∀ x, IsCocycle (fun s => ∀ i ∈ s, x ∈ U i) fun i j k => W i j k x) →
-      ∃ g : I → I → X → A, (∀ i j x, x ∈ V i → x ∈ V j → 𝓖.At (g i j) x) ∧
-        ∀ i j k x, x ∈ V i → x ∈ V j → x ∈ V k → W i j k x = g i j x + g j k x - g i k x)
-    (c : CechGerbe.TwoCocycle U (germPresheaf 𝓖)) : (c.pull id f).class = 1 := by
+/-- The values of a 2-cocycle are regular functions that satisfy the cocycle identity. -/
+theorem exists_value (𝓖 : GermClass X A) (c : CechGerbe.TwoCocycle U (germPresheaf 𝓖)) :
+    ∃ W : I → I → I → X → A, (∀ (i j k : I) (x : X) {T : Opens X} (a : T ⟶ U i) (b : T ⟶ U j)
+        (d : T ⟶ U k) (h : x ∈ T), W i j k x = val 𝓖 (c.ev i j k a b d) ⟨x, h⟩) ∧
+      (∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → 𝓖.At (W i j k) x) ∧
+      ∀ x, IsCocycle (fun s => ∀ i ∈ s, x ∈ U i) fun i j k => W i j k x := by
   have h : ∀ (i j k : I) (x : X), ∃ z : A, ∀ {T : Opens X} (a : T ⟶ U i) (b : T ⟶ U j)
       (d : T ⟶ U k) (h : x ∈ T), z = val 𝓖 (c.ev i j k a b d) ⟨x, h⟩ := by
     intro i j k x
@@ -84,35 +81,57 @@ theorem pull_class_eq_one_of_primitive (𝓖 : GermClass X A) {V : I → Opens X
           (homOfLE (inf_le_left.trans inf_le_right)) (homOfLE inf_le_right))
     · exact ⟨0, fun a b d h => absurd ⟨⟨leOfHom a h, leOfHom b h⟩, leOfHom d h⟩ hx⟩
   choose W hW using h
-  obtain ⟨g, hg, hgW⟩ : ∃ g : I → I → X → A, (∀ i j x, x ∈ V i → x ∈ V j → 𝓖.At (g i j) x) ∧
-      ∀ i j k x, x ∈ V i → x ∈ V j → x ∈ V k → W i j k x = g i j x + g j k x - g i k x := by
-    refine hprim W (fun i j k x hi hj hk => ?_) (fun x i j k l hQ => ?_)
-    · have hx : x ∈ U i ⊓ U j ⊓ U k := ⟨⟨hi, hj⟩, hk⟩
-      let a : U i ⊓ U j ⊓ U k ⟶ U i := homOfLE (inf_le_left.trans inf_le_left)
-      let b : U i ⊓ U j ⊓ U k ⟶ U j := homOfLE (inf_le_left.trans inf_le_right)
-      let d : U i ⊓ U j ⊓ U k ⟶ U k := homOfLE inf_le_right
-      obtain ⟨F, hF, hF'⟩ := (c.ev i j k a b d : 𝓖.sections _).2 ⟨x, hx⟩
-      refine 𝓖.congr hF ?_
-      filter_upwards [(U i ⊓ U j ⊓ U k).isOpen.mem_nhds hx] with y hy
-      exact (hF' ⟨y, hy⟩).trans (hW i j k y a b d hy).symm
-    · have hx : x ∈ U i ⊓ U j ⊓ (U k ⊓ U l) :=
-        ⟨⟨hQ i (by simp), hQ j (by simp)⟩, hQ k (by simp), hQ l (by simp)⟩
-      let a : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U i := homOfLE (inf_le_left.trans inf_le_left)
-      let b : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U j := homOfLE (inf_le_left.trans inf_le_right)
-      let d : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U k := homOfLE (inf_le_right.trans inf_le_left)
-      let f' : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U l := homOfLE (inf_le_right.trans inf_le_right)
-      have h := congrArg (fun g => val 𝓖 g ⟨x, hx⟩) (c.cocycle i j k l a b d f')
-      dsimp only
-      rw [hW i j k x a b d hx, hW i k l x a d f' hx, hW j k l x b d f' hx, hW i j l x a b f' hx]
-      exact h
+  refine ⟨W, hW, fun i j k x hi hj hk => ?_, fun x i j k l hQ => ?_⟩
+  · have hx : x ∈ U i ⊓ U j ⊓ U k := ⟨⟨hi, hj⟩, hk⟩
+    let a : U i ⊓ U j ⊓ U k ⟶ U i := homOfLE (inf_le_left.trans inf_le_left)
+    let b : U i ⊓ U j ⊓ U k ⟶ U j := homOfLE (inf_le_left.trans inf_le_right)
+    let d : U i ⊓ U j ⊓ U k ⟶ U k := homOfLE inf_le_right
+    obtain ⟨F, hF, hF'⟩ := (c.ev i j k a b d : 𝓖.sections _).2 ⟨x, hx⟩
+    refine 𝓖.congr hF ?_
+    filter_upwards [(U i ⊓ U j ⊓ U k).isOpen.mem_nhds hx] with y hy
+    exact (hF' ⟨y, hy⟩).trans (hW i j k y a b d hy).symm
+  · have hx : x ∈ U i ⊓ U j ⊓ (U k ⊓ U l) :=
+      ⟨⟨hQ i (by simp), hQ j (by simp)⟩, hQ k (by simp), hQ l (by simp)⟩
+    let a : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U i := homOfLE (inf_le_left.trans inf_le_left)
+    let b : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U j := homOfLE (inf_le_left.trans inf_le_right)
+    let d : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U k := homOfLE (inf_le_right.trans inf_le_left)
+    let f : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U l := homOfLE (inf_le_right.trans inf_le_right)
+    have h := congrArg (fun g => val 𝓖 g ⟨x, hx⟩) (c.cocycle i j k l a b d f)
+    dsimp only
+    rw [hW i j k x a b d hx, hW i k l x a d f hx, hW j k l x b d f hx, hW i j l x a b f hx]
+    exact h
+
+omit [LinearOrder I] in
+/-- **A cocycle with a regular primitive on a refinement has trivial class there.** The hypothesis
+is about functions; the conclusion is about the class of the pullback. -/
+theorem pull_class_eq_one_of_value (𝓖 : GermClass X A) {J : Type} {V : J → Opens X} (r : J → I)
+    (f : ∀ j, V j ⟶ U (r j)) (c : CechGerbe.TwoCocycle U (germPresheaf 𝓖))
+    {W : I → I → I → X → A} (hW : ∀ (i j k : I) (x : X) {T : Opens X} (a : T ⟶ U i) (b : T ⟶ U j)
+      (d : T ⟶ U k) (h : x ∈ T), W i j k x = val 𝓖 (c.ev i j k a b d) ⟨x, h⟩)
+    {g : J → J → X → A} (hg : ∀ i j x, x ∈ V i → x ∈ V j → 𝓖.At (g i j) x)
+    (hgW : ∀ i j k x, x ∈ V i → x ∈ V j → x ∈ V k →
+      W (r i) (r j) (r k) x = g i j x + g j k x - g i k x) :
+    (c.pull r f).class = 1 := by
   rw [CechGerbe.TwoCocycle.class_eq_one_iff (germPresheaf_comm 𝓖)]
   refine ⟨{ ev := fun i j T a b => (⟨fun x => .ofAdd (g i j x), fun x =>
               ⟨g i j, hg i j x (leOfHom a x.2) (leOfHom b x.2), fun _ => rfl⟩⟩ : 𝓖.sections T)
             ev_precomp := fun i j T T' φ a b => rfl }, fun i j k T a b d => ?_⟩
   refine Subtype.ext (funext fun x => ?_)
   have h := hgW i j k x (leOfHom a x.2) (leOfHom b x.2) (leOfHom d x.2)
-  rw [hW i j k x (a ≫ f i) (b ≫ f j) (d ≫ f k) x.2, sub_eq_add_neg] at h
+  rw [hW _ _ _ x (a ≫ f i) (b ≫ f j) (d ≫ f k) x.2, sub_eq_add_neg] at h
   exact congrArg Multiplicative.ofAdd h
+
+/-- The same for a cover whose members are shrunk, with the primitive given for all cocycles. -/
+theorem pull_class_eq_one_of_primitive (𝓖 : GermClass X A) {V : I → Opens X} (f : ∀ i, V i ⟶ U i)
+    (hprim : ∀ W : I → I → I → X → A,
+      (∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → 𝓖.At (W i j k) x) →
+      (∀ x, IsCocycle (fun s => ∀ i ∈ s, x ∈ U i) fun i j k => W i j k x) →
+      ∃ g : I → I → X → A, (∀ i j x, x ∈ V i → x ∈ V j → 𝓖.At (g i j) x) ∧
+        ∀ i j k x, x ∈ V i → x ∈ V j → x ∈ V k → W i j k x = g i j x + g j k x - g i k x)
+    (c : CechGerbe.TwoCocycle U (germPresheaf 𝓖)) : (c.pull id f).class = 1 := by
+  obtain ⟨W, hW, hWr, hWc⟩ := exists_value 𝓖 c
+  obtain ⟨g, hg, hgW⟩ := hprim W hWr hWc
+  exact pull_class_eq_one_of_value 𝓖 id f c hW hg hgW
 
 variable {X I E A : Type} [TopologicalSpace X] [LinearOrder I] {U : I → Opens X}
   [AddCommGroup E] [AddCommGroup A] [Module ℝ E]
