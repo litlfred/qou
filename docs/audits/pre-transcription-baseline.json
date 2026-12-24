@@ -3309,6 +3309,9 @@
   "QOU/MathlibExt/RiemannHurwitz/BringOrbitsAndQuotients.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringPoints.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringQuotients.lean": {
    "stage": 4
   },
@@ -3316,6 +3319,12 @@
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/BringTheta.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CanonicalEmbedding.lean": {
+   "stage": 4
+  },
+  "QOU/MathlibExt/RiemannHurwitz/CoordinateDifferential.lean": {
    "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/CyclicCover.lean": {
@@ -3378,6 +3387,9 @@
   "QOU/MathlibExt/RiemannHurwitz/PlaceOrbits.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/PlaceOverPoint.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/PointDivisors.lean": {
    "stage": 4
   },
@@ -3405,6 +3417,9 @@
   "QOU/MathlibExt/RiemannHurwitz/QuarticOrbit.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/QuarticPoints.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/QuarticSymmetricPoints.lean": {
    "stage": 4
   },
@@ -3414,8 +3429,14 @@
   "QOU/MathlibExt/RiemannHurwitz/RamifiedOrders.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/SeparatingSubfield.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/Signature.lean": {
    "stage": 2
+  },
+  "QOU/MathlibExt/RiemannHurwitz/SimpleWeights.lean": {
+   "stage": 4
   },
   "QOU/MathlibExt/RiemannHurwitz/SymmetricFourAction.lean": {
    "stage": 4
@@ -3488,6 +3509,9 @@
   },
   "QOU/MathlibExt/RiemannRoch/WeilDifferential.lean": {
    "stage": 4
+  },
+  "QOU/MathlibExt/SequenceSpan.lean": {
+   "stage": 3
   },
   "QOU/MathlibExt/Stepanov/LevelSet.lean": {
    "stage": 4
