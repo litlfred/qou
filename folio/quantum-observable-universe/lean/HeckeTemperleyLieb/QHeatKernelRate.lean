@@ -43,7 +43,7 @@ it does not fix `d = |Λ|` or the recursion coefficients `a_j = e_j({(q−1)μ_�
 not touch `c₃`. Under the bean's guard, fixing any of those by matching a measured value
 would be a fit.
 
-Refs: [ram1997] Theorem 4.1; [murphy1992]; [hoefsmit1974].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974].
 -/
 
 namespace QOU.SchurWeyl.HeatKernelRate

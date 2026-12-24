@@ -23,7 +23,7 @@ restriction to the corner that `QOU.Core.KZClusterResidues` left open; the restr
 representation `g ↦ θ(g)·e` and the identification of the restricted residues are not proved
 here.
 
-Archimedean step: T1 kzBraidRepBlock_comm_innerSym
+Archimedean step: T3 kzBraidRepBlock_comm_innerSym
 -/
 
 set_option autoImplicit false
@@ -33,11 +33,9 @@ open Set
 namespace KZHolonomy
 open QOU.MathlibExt.Braid
 
-variable {m : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-
 /-- **The spin-`j` KZ braid representation commutes with the symmetriser of every block.** -/
-theorem kzBraidRepBlock_comm_innerSym {bl : ℕ} (ρ : Equiv.Perm (Fin (m + 1) × Fin bl) →* A)
-    (c κ : ℂ) (g : BraidGroup m) :
+theorem kzBraidRepBlock_comm_innerSym {m bl : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
+    [CompleteSpace A] (ρ : Equiv.Perm (Fin (m + 1) × Fin bl) →* A) (c κ : ℂ) (g : BraidGroup m) :
     Commute (General.innerSym ρ) (kzBraidRepBlock ρ c κ g : A) := by
   have hΩu : ∀ a b, Commute (General.innerSym ρ)
       (General.blockSum (fun x y => ρ (Equiv.swap x y) - algebraMap ℂ A c) a b) :=

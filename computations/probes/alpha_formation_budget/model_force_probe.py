@@ -55,24 +55,23 @@ def evaluate(source: str) -> tuple[dict[str, mp.mpf], dict]:
 
 
 def main() -> int:
-    mp.mp.dps = DPS
-    needed = mp.mpf("0.0689339")  # 212Po, bond-edge.witness.json
-    bond, bond_rows = evaluate("model-pairing-force-input.json")
-    cell, cell_rows = evaluate("cell-pairing-force-input.json")
-    checks = {"L1_lowest_above_95_percent": bond["lowest"] > mp.mpf("0.95"),
-              "L2_212_below_0.0061": bond["212Po"] < mp.mpf("0.0061"),
-              "L3_ratio_above_1.6": bond["212Po"] / bond["210Po"] > mp.mpf("1.6"),
-              "L4_5_below_needed": bond["212Po"] < needed / 5,
-              "N1_212_above_bond": cell["212Po"] > bond["212Po"], "N2_5_below_needed": cell["212Po"] < needed / 5,
-              "N3_ratio_below_1": cell["212Po"] < cell["210Po"]}
-    out = {"id": "alpha-formation-model-force", "bean": "qou-o6v0",
-           "prereg": ["PREREGISTRATION-model-force.md", "PREREGISTRATION-cell-force.md"],
-           "bond": bond_rows, "all_cells_conditional": cell_rows, "checks": {k: bool(v) for k, v in checks.items()}}
-    (_HERE / "model-force.witness.json").write_text(
-        json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(out, indent=1))
-    return 0
-
+    with mp.workdps(DPS):
+        needed = mp.mpf("0.0689339")  # 212Po, bond-edge.witness.json
+        bond, bond_rows = evaluate("model-pairing-force-input.json")
+        cell, cell_rows = evaluate("cell-pairing-force-input.json")
+        checks = {"L1_lowest_above_95_percent": bond["lowest"] > mp.mpf("0.95"),
+                  "L2_212_below_0.0061": bond["212Po"] < mp.mpf("0.0061"),
+                  "L3_ratio_above_1.6": bond["212Po"] / bond["210Po"] > mp.mpf("1.6"),
+                  "L4_5_below_needed": bond["212Po"] < needed / 5,
+                  "N1_212_above_bond": cell["212Po"] > bond["212Po"], "N2_5_below_needed": cell["212Po"] < needed / 5,
+                  "N3_ratio_below_1": cell["212Po"] < cell["210Po"]}
+        out = {"id": "alpha-formation-model-force", "bean": "qou-o6v0",
+               "prereg": ["PREREGISTRATION-model-force.md", "PREREGISTRATION-cell-force.md"],
+               "bond": bond_rows, "all_cells_conditional": cell_rows, "checks": {k: bool(v) for k, v in checks.items()}}
+        (_HERE / "model-force.witness.json").write_text(
+            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(out, indent=1))
+        return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())

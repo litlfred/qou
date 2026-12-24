@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T15:44:20.051134+00:00",
-  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T12:16:15.046549+00:00",
+  "commitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "assertions": [
     {
       "name": "habiro_expansion_reconstructs_input_polynomial",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27724,
+  "durationMs": 33637,
   "computation": "qbeta-habiro-phi8-squared-from-z-squared-probe",
   "scriptFile": "qbeta_habiro_phi8_squared_from_z_squared_probe.py",
-  "scriptHash": "a3e67c7ee5b9",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "bd8a8aabae0f",
+  "scriptCommitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -504,11 +501,11 @@
     "verdict_short": "FROM_POCHHAMMER_BOUNDARY",
     "verdict": "FROM-POCHHAMMER-BOUNDARY: z(q)^k ALONE carries NO cyclotomic content in its Habiro sum (Σ a_m·(u;u)_m = u^k, a monomial — the entire cyclotomic structure of z(q)^k is in the DENOMINATOR Φ_4(u)^k, which is cleared by to_u_polynomial). Φ_8 enters the Habiro sum mechanically only via (u;u)_m for m ≥ 8 (where 1−u^8 = Φ_1·Φ_2·Φ_4·Φ_8). The OBSERVED Φ_8² in Δa_m factorizations comes from the interaction of the actual tr_M(X)−tr_M(Y) Habiro coefficients with (u;u)_m factors at m ≥ 8, NOT from z(q)² itself.",
     "numerical_q0": {
-      "q_0": 1.1099785827513808,
-      "u_0": 1.0535552110598574,
-      "z_at_q0": 0.6126880371464652,
-      "z_sq_at_q0": 0.3753866308623884,
-      "phi8_at_u0": 2.232052454166764
+      "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
+      "u_0": "1.05355521105985746417046869867071918258388297317046912502625",
+      "z_at_q0": "0.612688037146465251595829863945899248026308391545064759724287",
+      "z_sq_at_q0": "0.375386630862388383999372303379009911453307219880304084310170",
+      "phi8_at_u0": "2.23205245416676393126980451353563618484968142291699980148329"
     },
     "habiro_reconstruction": {
       "checked": 4,
@@ -552,15 +549,15 @@
       ],
       "agreeing": 7
     },
-    "elapsed_seconds": 27.724186897277832,
+    "elapsed_seconds": 33.647050619125366,
     "upstream_witness_hashes": [
       {
         "path": "habiro-coefficients-atomic.witness.json",
-        "sha256": "f90b522202bb819694495ebc16fc44c0f09a71d73bb4be69401e153c0f28cdaf",
-        "size_bytes": 23838,
-        "commitSha": "5c84911450ce9a1f2f4f5d1a58329b06ecdc9bf8",
-        "scriptCommitSha": "bc6e912e5ee26d8cfb3cbdf48205f8303a7ed06e",
-        "computedAt": "2026-11-24T17:54:14.130246+00:00"
+        "sha256": "cc364274823777f53260159cbe57a481fc3396e0f0664c4da1a9f78b39c9f935",
+        "size_bytes": 23871,
+        "commitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+        "scriptCommitSha": "0085cad0657e556537364fa323c0aa467ce3d02f",
+        "computedAt": "2026-12-23T03:12:26.706913+00:00"
       },
       {
         "path": "habiro-coefficients-helium-3.witness.json",

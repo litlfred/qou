@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:34:04.988506+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T12:09:50.229465+00:00",
+  "commitSha": "595ba100fa029d9b1ce82253e54df6c42832e4b4",
   "assertions": [
     {
       "name": "production_link_is_linear_chain",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 236,
   "computation": "binding-production-link-milnor",
   "scriptFile": "binding_production_link_milnor.py",
-  "scriptHash": "0e74f1ca17e4",
-  "scriptCommitSha": "dbc65a678cf8b21463d6a31d681545fbade4c8df",
+  "scriptHash": "1278bd412896",
+  "scriptCommitSha": "595ba100fa029d9b1ce82253e54df6c42832e4b4",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -60,5 +58,7 @@
       "9Be": 0,
       "12C": 0
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer count of inter-nucleon braid crossings A-1 and Milnor invariant M_3=0; no q0 dependence"
 }

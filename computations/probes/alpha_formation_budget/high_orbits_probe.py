@@ -63,60 +63,59 @@ def num(x: Fraction) -> mp.mpf:
 
 
 def main() -> int:
-    mp.mp.dps = DPS
-    for (s, l), v in DIRECT.items():
-        assert brackets(s)[l] == v, (s, l)
-    assert weight(22) == Fraction(factorial(22), factorial(5) ** 2 * factorial(6) ** 2 * 4**22)
-    hw, c_so, d_ll, w_tet = arm_scale()
+    with mp.workdps(DPS):
+        for (s, l), v in DIRECT.items():
+            assert brackets(s)[l] == v, (s, l)
+        assert weight(22) == Fraction(factorial(22), factorial(5) ** 2 * factorial(6) ** 2 * 4**22)
+        hw, c_so, d_ll, w_tet = arm_scale()
 
-    def amplitudes(count: int, mass: int, cutoff: int, first: int) -> dict[int, mp.mpf]:
-        """f_s = F_s/√P_s for the shells first..cutoff."""
-        orbits = [(n, l, up) for n in range(cutoff + 1) for l in range(n % 2, n + 1, 2)
-                  for up in (True, False) if up or l > 0]
-        lev = [(twice_nilsson_centroid(mp.mpf(1), c_so, d_ll, o) / 2 * hw / mp.cbrt(mass),
-                o[1] + 1 if o[2] else o[1]) for o in orbits]
-        gap = mp.mpf(3) / 2 * w_tet / mp.sqrt(mass)
-        mu, _, _ = solve_bcs_fermi_pair_amplitude(lev, count, gap)
-        amp = dict.fromkeys(range(first, cutoff + 1), mp.mpf(0))
-        for (n, l, _), (e, om) in zip(orbits, lev):
-            if n in amp:
-                uv = gap / (2 * mp.sqrt((e - mu) ** 2 + gap**2))
-                amp[n] += mp.sqrt(om * mp.mpf(om) / (2 * l + 1) * num(brackets(n)[l])) * uv
-        return {s: v / mp.sqrt(num(Fraction(comb(2 * s, s), 4**s))) for s, v in amp.items()}
+        def amplitudes(count: int, mass: int, cutoff: int, first: int) -> dict[int, mp.mpf]:
+            """f_s = F_s/√P_s for the shells first..cutoff."""
+            orbits = [(n, l, up) for n in range(cutoff + 1) for l in range(n % 2, n + 1, 2)
+                      for up in (True, False) if up or l > 0]
+            lev = [(twice_nilsson_centroid(mp.mpf(1), c_so, d_ll, o) / 2 * hw / mp.cbrt(mass),
+                    o[1] + 1 if o[2] else o[1]) for o in orbits]
+            gap = mp.mpf(3) / 2 * w_tet / mp.sqrt(mass)
+            mu, _, _ = solve_bcs_fermi_pair_amplitude(lev, count, gap)
+            amp = dict.fromkeys(range(first, cutoff + 1), mp.mpf(0))
+            for (n, l, _), (e, om) in zip(orbits, lev):
+                if n in amp:
+                    uv = gap / (2 * mp.sqrt((e - mu) ** 2 + gap**2))
+                    amp[n] += mp.sqrt(om * mp.mpf(om) / (2 * l + 1) * num(brackets(n)[l])) * uv
+            return {s: v / mp.sqrt(num(Fraction(comb(2 * s, s), 4**s))) for s, v in amp.items()}
 
-    def formation(neutrons: int, cutoff: int) -> tuple[mp.mpf, dict[int, mp.mpf]]:
-        f, g = amplitudes(84, 84 + neutrons, cutoff, 5), amplitudes(neutrons, 84 + neutrons, cutoff, 6)
-        t: dict[int, mp.mpf] = {}
-        for a, x in f.items():
-            for b, y in g.items():
-                n = 2 * (a + b)
-                m = Fraction(factorial(n), factorial(a) ** 2 * factorial(b) ** 2 * 4**n)
-                sh = Fraction(n + 1, (2 * a + 1) * (2 * b + 1))
-                t[n] = t.get(n, mp.mpf(0)) + mp.sqrt(num(m * sh)) * x * y
-        part = {n: v * v / num(weight(n)) for n, v in t.items()}
-        return mp.fsum(part.values()), part
+        def formation(neutrons: int, cutoff: int) -> tuple[mp.mpf, dict[int, mp.mpf]]:
+            f, g = amplitudes(84, 84 + neutrons, cutoff, 5), amplitudes(neutrons, 84 + neutrons, cutoff, 6)
+            t: dict[int, mp.mpf] = {}
+            for a, x in f.items():
+                for b, y in g.items():
+                    n = 2 * (a + b)
+                    m = Fraction(factorial(n), factorial(a) ** 2 * factorial(b) ** 2 * 4**n)
+                    sh = Fraction(n + 1, (2 * a + 1) * (2 * b + 1))
+                    t[n] = t.get(n, mp.mpf(0)) + mp.sqrt(num(m * sh)) * x * y
+            part = {n: v * v / num(weight(n)) for n, v in t.items()}
+            return mp.fsum(part.values()), part
 
-    rows, val = {}, {}
-    for k, (nn, need) in NEEDED.items():
-        rows[k] = {"needed": need, "S_by_cutoff": {}}
-        for cut in CUTOFFS:
-            val[k, cut], part = formation(nn, cut)
-            rows[k]["S_by_cutoff"][cut] = mp.nstr(val[k, cut], 8)
-        rows[k]["by_quanta_at_last_cutoff"] = {n: mp.nstr(v, 5) for n, v in sorted(part.items())}
-    old = json.loads((_HERE / "arm-levels.witness.json").read_text(encoding="utf-8"))
-    first, last = val["212Po", CUTOFFS[0]], val["212Po", CUTOFFS[-1]]
-    ref = mp.mpf(old["part_p5_n6_212Po"])
-    checks = {"H1_agrees_within_10_percent": abs(first / ref - 1) < mp.mpf("0.1"),
-              "H2_rises_by_less_than_2": last / first < 2,
-              "H3_more_than_5_below_needed": last < mp.mpf("0.118") / 5}
-    out = {"id": "alpha-formation-high-orbits", "bean": "qou-o6v0", "prereg": "PREREGISTRATION-high-orbits.md",
-           "earlier_part_p5_n6_212Po": old["part_p5_n6_212Po"], "rows": rows, "rise_212Po": mp.nstr(last / first, 8),
-           "checks": {k: bool(v) for k, v in checks.items()}}
-    (_HERE / "high-orbits.witness.json").write_text(
-        json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(out, indent=1))
-    return 0
-
+        rows, val = {}, {}
+        for k, (nn, need) in NEEDED.items():
+            rows[k] = {"needed": need, "S_by_cutoff": {}}
+            for cut in CUTOFFS:
+                val[k, cut], part = formation(nn, cut)
+                rows[k]["S_by_cutoff"][cut] = mp.nstr(val[k, cut], 8)
+            rows[k]["by_quanta_at_last_cutoff"] = {n: mp.nstr(v, 5) for n, v in sorted(part.items())}
+        old = json.loads((_HERE / "arm-levels.witness.json").read_text(encoding="utf-8"))
+        first, last = val["212Po", CUTOFFS[0]], val["212Po", CUTOFFS[-1]]
+        ref = mp.mpf(old["part_p5_n6_212Po"])
+        checks = {"H1_agrees_within_10_percent": abs(first / ref - 1) < mp.mpf("0.1"),
+                  "H2_rises_by_less_than_2": last / first < 2,
+                  "H3_more_than_5_below_needed": last < mp.mpf("0.118") / 5}
+        out = {"id": "alpha-formation-high-orbits", "bean": "qou-o6v0", "prereg": "PREREGISTRATION-high-orbits.md",
+               "earlier_part_p5_n6_212Po": old["part_p5_n6_212Po"], "rows": rows, "rise_212Po": mp.nstr(last / first, 8),
+               "checks": {k: bool(v) for k, v in checks.items()}}
+        (_HERE / "high-orbits.witness.json").write_text(
+            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(out, indent=1))
+        return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())

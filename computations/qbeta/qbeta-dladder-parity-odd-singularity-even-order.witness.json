@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-18T08:32:31.299804+00:00",
-  "commitSha": "65867c79f12cec6b20633709fcbcaa32e4129b9d",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T13:25:11.010458+00:00",
+  "commitSha": "e7023caf922cf10fef0137054dd0e6f8c0e0668e",
   "assertions": [
     {
       "name": "odd_half_transformed",
@@ -21,18 +21,27 @@
   "durationMs": 0,
   "computation": "qbeta-dladder-parity-odd-singularity-even-order",
   "scriptFile": "qbeta_dladder_parity_odd_singularity_even_order_probe.py",
-  "scriptHash": "6ad6eece7f4f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d116c967c716",
+  "scriptCommitSha": "e7023caf922cf10fef0137054dd0e6f8c0e0668e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_dladder_parity_odd_singularity_even_order_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_dladder_parity_odd_singularity_even_order_probe.py"
   },
   "description": "Odd (S-carrier) half Borel–Leroy(0.068) singularity location + even-half Gevrey-order determination (single higher order vs index-less).",
   "auditOnly": "docs/audits/2026-07-17-dladder-odd-singularity-even-order.md",

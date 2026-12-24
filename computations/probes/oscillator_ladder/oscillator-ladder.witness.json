@@ -74,8 +74,8 @@
   "q0Anchor": "proton",
   "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own",
   "engine": "python",
-  "computedAt": "2026-12-22T18:02:30.437413+00:00",
+  "computedAt": "2026-12-23T06:52:26.639902+00:00",
   "scriptFile": "oscillator_ladder_probe.py",
-  "scriptHash": "a3c6f0f6c60d",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3"
+  "scriptHash": "80433abe194b",
+  "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d"
 }

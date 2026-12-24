@@ -1,0 +1,138 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-24T01:43:04.285148+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "assertions": [
+    {
+      "name": "superseded_numbers_reproduce_the_accepted_closure",
+      "computed": "0.025062700197188247301",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.03",
+      "unit": "rel_err",
+      "source": "2026-05-19-delta-lambda-phase4-z4N-closure.md"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 10,
+  "computation": "a3lh-amplitude-closure",
+  "scriptFile": "amplitude_closure_probe.py",
+  "scriptHash": "cc8b0a7992f2",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 60,
+    "output_dps": 60,
+    "guard_digits": 0,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/a3lh_true_volume/amplitude_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/a3lh_true_volume/amplitude_closure_probe.py"
+  },
+  "description": "A(K) against its recorded targets, on the superseded numbers and on two true volumes. Audit of a comparison, not a prediction.",
+  "data": {
+    "superseded": {
+      "per_atom": {
+        "D": {
+          "volume": "12.776",
+          "A": "22.97545166231561320646626157236481699498",
+          "target": "22.9594",
+          "rel_err": "0.00069913248236509693051"
+        },
+        "T": {
+          "volume": "12.776",
+          "A": "369.6128382157325952990458863515595938499",
+          "target": "366.3269",
+          "rel_err": "0.0089699615718436055311"
+        },
+        "3He": {
+          "volume": "12.554",
+          "A": "209.1494559624230723171644160918657403354",
+          "target": "210.9708",
+          "rel_err": "-0.0086331569941287025637"
+        },
+        "4He": {
+          "volume": "12.554",
+          "A": "3364.648720109485022614701650417603427433",
+          "target": "3451.1437",
+          "rel_err": "-0.025062700197188247301"
+        }
+      },
+      "worst_rel_err": "0.025062700197188247301",
+      "within_3_percent": true
+    },
+    "branch_mean": {
+      "per_atom": {
+        "D": {
+          "volume": "22.78065455612850717807183018698510800313",
+          "A": "40.96711236617411223856209531435928644279",
+          "target": "22.9594",
+          "rel_err": "0.78432852627569153543"
+        },
+        "T": {
+          "volume": "34.84880229250381010450083388959381661729",
+          "A": "1008.184464914782556368410829554054409284",
+          "target": "366.3269",
+          "rel_err": "1.7521442321456124472"
+        },
+        "3He": {
+          "volume": "33.49316137588171142971465667136150739209",
+          "A": "557.9955775232835242140157433473808262518",
+          "target": "210.9708",
+          "rel_err": "1.6448948267877996586"
+        },
+        "4He": {
+          "volume": "45.56130911225701435614366037397021600625",
+          "A": "12211.07219938411507272034910039201002765",
+          "target": "3451.1437",
+          "rel_err": "2.5382682556464151501"
+        }
+      },
+      "worst_rel_err": "2.5382682556464151501",
+      "within_3_percent": false
+    },
+    "core": {
+      "per_atom": {
+        "D": {
+          "volume": "14.65544950683550424087365623891814577239",
+          "A": "26.35532026720462740158464612596490421545",
+          "target": "22.9594",
+          "rel_err": "0.14790980022146168461"
+        },
+        "T": {
+          "volume": "21.98317426025325636131048435837721865858",
+          "A": "635.978665570072316728329657667376855174",
+          "target": "366.3269",
+          "rel_err": "0.73609599942038741007"
+        },
+        "3He": {
+          "volume": "21.98317426025325636131048435837721865858",
+          "A": "366.2393609095993978636225906241480733732",
+          "target": "210.9708",
+          "rel_err": "0.73597180704438433121"
+        },
+        "4He": {
+          "volume": "29.31089901367100848174731247783629154477",
+          "A": "7855.733539239009529280647200518199074469",
+          "target": "3451.1437",
+          "rel_err": "1.2762696144002956264"
+        }
+      },
+      "worst_rel_err": "1.2762696144002956264",
+      "within_3_percent": false
+    },
+    "verdict": "A(K) meets its 3 % acceptance bound only on the superseded numbers, which are not volumes. On both true volumes it fails. The amplitude has no support as computed; no other use of the volume is tested here."
+  }
+}

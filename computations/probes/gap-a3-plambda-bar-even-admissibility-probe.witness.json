@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T03:08:22.664777+00:00",
-  "commitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-24T01:41:22.509903+00:00",
+  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
   "assertions": [
     {
       "name": "row_count_channels_bar_inadmissible",
@@ -22,10 +22,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 110,
+  "durationMs": 40,
   "computation": "gap-a3-plambda-bar-even-admissibility-probe",
   "scriptFile": "gap_a3_plambda_bar_even_admissibility_probe.py",
-  "scriptHash": "08f222ac39c4",
+  "scriptHash": "d4c6075a3327",
   "scriptCommitSha": "fc915defe81b98ad1580b730f44a95c923c9d014",
   "precisionMetadata": {
     "compute_dps": 70,
@@ -34,11 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -51,9 +52,9 @@
   "auditOnly": "docs/audits/2026-06-20-gap-a3-plambda-bar-even-admissibility.md",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
-    "A_D_at_q0": "22.975451662315613206466261572364816994981714298291",
+    "A_D_at_q0": "40.967112366174112238562095314359286442785276731854",
     "tr_M_beta_D": "0.1519683392042316075926656977510661412712409646552478719212028954008668",
-    "target_after_A_factored": "-0.1894734417382284989104672294731036662590919611610931919935792110238943"
+    "target_after_A_factored": "-0.1062617707354849150887583640328235318424834928858442908637016760354276"
   },
   "data": {
     "discipline": "EXPLORATORY",
@@ -482,11 +483,11 @@
     "upstream_witness_hashes": [
       {
         "path": "y-lambda-at-q0.witness.json",
-        "sha256": "0bef1ba9a702fb5d7f1ed92bc20209ccf98b139e5b3181fbf27b616220901564",
-        "size_bytes": 48464,
-        "commitSha": "14f16b7d05582cbc533dfa96bbf9a624c728ae5d",
-        "scriptCommitSha": "268feaabe20efb85124ba6cc162a937676269fec",
-        "computedAt": "2026-09-06T06:52:46.418345+00:00"
+        "sha256": "3df672015f3ad4eae047acd6cc9acc5d2aa3350fd82b7189db647aae4cbd14c0",
+        "size_bytes": 48429,
+        "commitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "scriptCommitSha": "cb4619eb86fa41efcb3277c6ec5e960fa35c4be4",
+        "computedAt": "2026-12-23T00:41:26.634322+00:00"
       },
       {
         "path": "chi-deuteron-h6-at-q0-50dps.witness.json",
