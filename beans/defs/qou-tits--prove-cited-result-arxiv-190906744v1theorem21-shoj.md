@@ -1,14 +1,14 @@
 ---
 # qou-tits
-$schema: bean/1.0.0
 title: Prove cited result arxiv-1909.06744v1#theorem:2.1 (shoji2019) in Lean
 status: todo
 type: task
+priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-23T17:43:32Z
+updated_at: 2026-12-24T01:02:33Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +29,8 @@ No empirical values in the proof. List: /mnt/project-files/milestone-drain-2026-
 
 ## Finding 2026-12-23 (lane R5-N1): statement to correct
 `SpringerThm21 S` is a claim about an arbitrary `SpringerData S`, whose spaces `H` and action are free. For such S the claim can fail, so no theorem `forall S, SpringerThm21 S` exists. It becomes provable only when `H^i(B_x)` is defined (l-adic cohomology of the Springer fibre is not in Mathlib). What can be proved from the present definitions: clause (iv) implies (ii) and (iii), by the classification of unipotent classes and of the Specht modules. Not claimed.
+
+
+
+## 2026-12-24 01:02Z Saito PBW thread (relayed)
+litlfred/qou#18604 is with the merge steward. It proves that clause (iv) of Springer's theorem implies (ii) and (iii), and that every clause holds for the Garsia-Procesi rings with no hypothesis. Shoji's Theorem 2.1 is about étale cohomology and stays CITED; do not count it as proved. Remaining: identify these rings with the cohomology of the Springer fibres (De Concini-Procesi, Tanisaki).
