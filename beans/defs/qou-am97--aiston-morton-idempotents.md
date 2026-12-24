@@ -19,7 +19,9 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 
 ## Done when
 
-- [ ] 4.7: the Young symmetrisers of distinct diagrams are orthogonal, each is a quasi-idempotent
-- [ ] 5.5, 5.6, 5.7: eigenvalues of the full curl, of each Murphy element (sandwiched) and of their sum; the sum determines the diagram
-- [ ] 6.2: the image on the tensor power is a multiple of a projection onto one copy of V_lambda
+- [x] 4.7: the Young symmetrisers of distinct diagrams are orthogonal, each is a quasi-idempotent
+- [x] 5.5, 5.6, 5.7: eigenvalues of the full curl, of each Murphy element (sandwiched) and of their sum; the sum determines the diagram
+- [x] 6.2: the image on the tensor power is a multiple of a projection onto one copy of V_lambda
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+
+2026-12-24: all five results proved in `HeckeTemperleyLieb/AistonMorton/`, standard axioms only. Waiting for the pull request after 18606.
