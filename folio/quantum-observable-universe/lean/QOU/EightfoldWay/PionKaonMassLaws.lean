@@ -20,7 +20,8 @@ electromagnetic shift `d`, and `2 m_s = ρ (m_u + m_d)` for the strange ratio.
 
 **1. The word.** `P = σ₀²` is the word of `π⁺` and of `K⁺`.
 * `word_add_inv`: `P + P⁻¹ = δ² - 2` is a scalar of the vacuum ring, `δ = q + q⁻¹`.
-* `word_part`: a linear functional that agrees on `P` and `P⁻¹` has `2 f(P) = (δ² - 2) f(1)`.
+* `word_part`: a functional that is linear on scalars and agrees on `P` and `P⁻¹` has
+  `2 f(P) = (δ² - 2) f(1)`.
 * `reading_eq`: a reading that does not see the generation agrees on `K⁺` and `π⁺`.
 
 **2. The form `B (m_a + m_b)`.**
@@ -69,12 +70,13 @@ theorem word_add_inv (s t : A) (q qi : R) (hq : q * qi = 1) (hs : s * s = (q - q
   rw [e, hs, c]
   module
 
-/-- **The word part of a mass that does not separate `π⁺` from `π⁻` lies in the vacuum ring.** -/
-theorem word_part (f : A →ₗ[R] R) (s t : A) (q qi : R) (hq : q * qi = 1)
-    (hs : s * s = (q - qi) • s + 1) (ht : t = s - (q - qi) • (1 : A))
+/-- **The word part of a mass that does not separate `π⁺` from `π⁻` lies in the vacuum ring.**
+Only additivity of `f`, and linearity on the multiples of `1`, are used. -/
+theorem word_part (f : A →+ R) (hf1 : ∀ r : R, f (r • (1 : A)) = r * f 1) (s t : A)
+    (q qi : R) (hq : q * qi = 1) (hs : s * s = (q - qi) • s + 1) (ht : t = s - (q - qi) • (1 : A))
     (hf : f (t * t) = f (s * s)) : 2 * f (s * s) = ((q + qi) ^ 2 - 2) * f 1 := by
   have h := congrArg f (word_add_inv s t q qi hq hs ht)
-  rw [map_add, hf, map_smul, smul_eq_mul] at h
+  rw [map_add, hf, hf1] at h
   linear_combination h
 
 open QOU.StandardModel.Particles in
