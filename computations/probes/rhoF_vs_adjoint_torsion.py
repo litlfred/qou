@@ -61,7 +61,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: E402, F401  (Phase 6 substrate-subdir bridge)
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60  # ≥ 50 dps per AGENTS.md precision discipline
 
 
 def bloch_wigner(z: mp.mpc) -> mp.mpf:
@@ -74,6 +73,11 @@ def fmt(x, n: int = 50) -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     builder = (
         WitnessBuilder("rhoF-vs-adjoint-torsion", engine="python")
         .set_description(
@@ -306,7 +310,10 @@ def main() -> int:
         "note": verdict,
     })
 
-    out_path = builder.save()
+    out_path = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "comparison of Vol(5_2) and adjoint Reidemeister torsion invariants; no q0 evaluation",
+    })
     print(f"\nWitness: {out_path}")
     print("\nVERDICT:", verdict)
     return 0

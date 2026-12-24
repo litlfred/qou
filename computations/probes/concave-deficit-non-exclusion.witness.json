@@ -2,7 +2,7 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "Reads no q0. Checks 1-3 are exact rational identities over AME2020 binding energies; check 4 evaluates one hand-chosen exponential member. No substrate quantity enters, so neither the convention-C/D question nor the q0 pin can move the payload. The witness carries no q0 field.",
   "schema": "witness/v1",
-  "computedAt": "2026-09-04T10:52:48.190519+00:00",
+  "computedAt": "2026-12-22T18:55:43.506548+00:00",
   "description": "The linear-minus-concave-deficit class Phi = c*x - a*psi(x), psi concave -- the class qou-zy94 proposed to exclude -- cannot be excluded by three points, because membership follows from the convexity the same points establish. Shown two ways: exactly, via det3 = 0 for every data-derived psi over an open ray of c; and by an explicit member with INCREASING local exponent, which refutes the proposed monotone-exponent route directly.",
   "q0_pin": "not applicable -- consumes no framework quantity",
   "free_parameters": 0,
@@ -140,9 +140,10 @@
     "probes/aggregator-convexity-divided-difference.witness.json"
   ],
   "source": "AME2020 total nuclear binding energies",
-  "scriptHash": "2f9a9d86d0d4",
-  "scriptCommitSha": "unknown",
-  "commitSha": "0e6de6f2dbe3760c92889355390abc46e5390f52",
+  "scriptFile": "concave_deficit_non_exclusion_probe.py",
+  "scriptHash": "a6ea2eddfa6d",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
   "engine": "python",
   "durationMs": 0
 }

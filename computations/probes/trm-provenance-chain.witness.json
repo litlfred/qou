@@ -1,15 +1,100 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T21:39:27.036146+00:00",
-  "commitSha": "c63b508f6a65bb7c71e62c779929de6b246f3016",
-  "assertions": [],
+  "computedAt": "2026-12-22T17:31:21.089871+00:00",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "assertions": [
+    {
+      "name": "schema/deuteron",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "schema/tritium",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "schema/helium-3",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "copy/deuteron",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "copy/tritium",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "copy/helium-3",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "selfconsistent/deuteron",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "selfconsistent/tritium",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "selfconsistent/helium-3",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "current/deuteron",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "current/tritium",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "current/helium-3",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "vanishing/default",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "vanishing/ideal",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "trm-provenance-chain",
   "scriptFile": "trm_provenance_chain_probe.py",
-  "scriptHash": "4ca08db91c43",
-  "scriptCommitSha": "619bf86767da7208e60bc834c992620ead90a557",
+  "scriptHash": "2f9448e639de",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -21,11 +106,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.3",
-    "pyhecke_native_build": "515e4065be9006d2"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -68,32 +150,32 @@
     {
       "check": "selfconsistent/deuteron",
       "pass": true,
-      "detail": "|sum y*chi - tr_M|/|tr_M| = 4.1972e-50"
+      "detail": "|sum y*chi - tr_M|/|tr_M| = 0.0"
     },
     {
       "check": "selfconsistent/tritium",
       "pass": true,
-      "detail": "|sum y*chi - tr_M|/|tr_M| = 3.56722e-51"
+      "detail": "|sum y*chi - tr_M|/|tr_M| = 0.0"
     },
     {
       "check": "selfconsistent/helium-3",
       "pass": true,
-      "detail": "|sum y*chi - tr_M|/|tr_M| = 9.82407e-51"
+      "detail": "|sum y*chi - tr_M|/|tr_M| = 0.0"
     },
     {
       "check": "current/deuteron",
       "pass": true,
-      "detail": "max |y_chi - y_default| = 3.22401e-51 at (6,) (n=6)"
+      "detail": "max |y_chi - y_default| = 2.18824e-72 at (4, 1, 1) (n=6)"
     },
     {
       "check": "current/tritium",
       "pass": true,
-      "detail": "max |y_chi - y_default| = 3.18693e-52 at (8, 1) (n=9)"
+      "detail": "max |y_chi - y_default| = 5.27409e-73 at (7, 1, 1) (n=9)"
     },
     {
       "check": "current/helium-3",
       "pass": true,
-      "detail": "max |y_chi - y_default| = 3.18693e-52 at (8, 1) (n=9)"
+      "detail": "max |y_chi - y_default| = 5.27409e-73 at (7, 1, 1) (n=9)"
     },
     {
       "check": "vanishing/default",

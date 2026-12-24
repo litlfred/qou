@@ -67,9 +67,18 @@ import os
 import subprocess
 import sys
 
-import mpmath as mp
+from pathlib import Path as _Path
 
-mp.mp.dps = 60
+_COMP = _Path(__file__).resolve().parent.parent
+if str(_COMP) not in sys.path:
+    sys.path.insert(0, str(_COMP))
+import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import certified_poly_roots  # noqa: E402
+
+import mpmath as mp  # noqa: E402
+
+set_compute_dps(60)
 
 # ---------------------------------------------------------------------------
 # reference strings from origin/main qbeta-even-borel-singularity.witness.json
@@ -161,7 +170,7 @@ def roots_of(coeffs_lowhigh):
         cl.pop()
     if len(cl) <= 1:
         return []
-    return mp.polyroots(list(reversed(cl)), maxsteps=500, extraprec=200)
+    return certified_poly_roots(list(reversed(cl)))
 
 
 def clean_poles(p, q, max_abs, doublet_tol=mp.mpf("1e-5")):

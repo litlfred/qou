@@ -14,5 +14,12 @@
  "B1_pass": false,
  "B2_pass": false,
  "B3_pass": false,
- "any_pass": false
+ "any_pass": false,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-24T15:04:01.000741+00:00",
+ "scriptFile": "stbranch_probe.py",
+ "scriptHash": "37ff2d194ad4",
+ "commitSha": "b0726072995cbf332c101148173ffa0ac594b196"
 }

@@ -15,7 +15,8 @@
   "title": "Highest-weight modules of $\\mathcal{U}_q(\\mathfrak{g})$ have the weight multiplicities of $\\mathfrak{g}$",
   "cites": [
     "references/rosso1988",
-    "references/chari1994guide"
+    "references/chari1994guide",
+    "references/lusztig1993"
   ],
   "tags": [
     "drinfeld-jimbo",
@@ -24,7 +25,7 @@
     "classical",
     "quantum-group"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.quantum_weight_multiplicities_and_uq_casimir",
+  "leanRef": "qou:QuantumWeight.quantum_weight_multiplicities",
   "text": "quantum-weight-multiplicities.md",
   "provenance": "authored"
 }

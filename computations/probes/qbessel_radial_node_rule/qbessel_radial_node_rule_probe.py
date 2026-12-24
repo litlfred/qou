@@ -18,6 +18,8 @@ import coulomb_nodeless_shape_probe as D10  # noqa: E402
 from coulomb_shape_factor_qbessel_probe import hahn_exton_on_lattice, shell_f  # noqa: E402
 from coulomb_energy import alpha_em_hbar_c_mev_fm, nuclear_radius_fm  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 set_compute_dps(40)
 
 P = D10.P_STEP
@@ -108,14 +110,14 @@ def main():
     print("kappa4", mp.nstr(k4, 8), "Helm range", mp.nstr(lo, 5), mp.nstr(hi, 5), "sigma/R0", sig, "ratio to law H", ratio)
     checks = {"N0": bool(n0), "N1_node_beats_ball": bool(mean["node"] < mean["ball"]),
               "N2_sigma_within_15pct": bool(ratio is not None and abs(ratio - 1) <= mp.mpf("0.15"))}
-    print(json.dumps(checks))
+    print(json.dumps(checks, default=_mpf_strict_json_default))
     out = {"N0_overlap": mp.nstr(s, 6), "f": {str(Z): {k: mp.nstr(v, 12) for k, v in d.items()} for Z, d in fz.items()},
            "mirrors": {k: {kk: mp.nstr(vv, 8) for kk, vv in v.items()} for k, v in mirrors.items()},
            "mean_abs_err_pct": {k: mp.nstr(v, 6) for k, v in mean.items()},
            "kappa4_Z20": mp.nstr(k4, 12), "sigma_over_R0": None if sig is None else mp.nstr(sig, 10),
            "sigma_ratio_to_lawH": None if ratio is None else mp.nstr(ratio, 8), "checks": checks}
     (HERE / "qbessel-radial-node-rule.witness.json").write_text(json.dumps(
-        {"id": "qbessel-radial-node-rule", "prereg": "PREREGISTRATION.md", "data": out}, indent=1) + "\n")
+        q0_stamped({"id": "qbessel-radial-node-rule", "prereg": "PREREGISTRATION.md", "data": out}, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

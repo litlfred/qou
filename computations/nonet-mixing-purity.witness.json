@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-14T19:06:12.707968+00:00",
-  "commitSha": "469875559f03ffb2a89758568b988f991c81cb68",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:40:02.369534+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "vector_nonet_is_near_ideal",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 1814,
   "computation": "nonet-mixing-purity",
   "scriptFile": "nonet_mixing_purity.py",
-  "scriptHash": "3e8cc1edeab0",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "a2f5c6a054a7",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,10 +45,19 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nonet_mixing_purity.py"
+    ],
+    "reproduce": "python3 -u computations/nonet_mixing_purity.py"
   },
   "description": "COMPARATOR (not a derivation): convention-free singlet-octet mixing purity of the pseudoscalar and vector meson nonets, from PDG central values. Scores whether the nonet mixing angle is a content-bearing derivation target. It is: the first-order octet ansatz constrains it not at all (NonetMixingUnconstrained.lean, sorry-free), unlike GMO and decuplet equal spacing, which are identities of the ansatz and hence content-free as targets. Two nonets with IDENTICAL SU(3) content sit at nearly opposite extremes: the vector nonet is ideally mixed to ~0.5 percentage points, the pseudoscalar nonet is ~50 pp away. No SU(3)-symmetric statement distinguishes them. Nothing fitted; nothing wired; PDG values are comparators only. The framework cannot currently attempt this -- the singlet is unavailable at dim V = 2 (RowCapObstruction.lean) -- so this scores the TARGET, not prospects.",
   "contentBlock": "rem:vector-meson-nonet",
@@ -83,5 +92,7 @@
     },
     "convention_note": "Reported as quark content, not as a mixing angle. Angle conventions differ across the literature (theta_V ~ 39 deg and ~50.8 deg are the same physics under complementary definitions); the ss-bar probability of the heavy state is convention-independent, with ideal mixing exactly 1. The determinant fixes only the SQUARE of the off-diagonal, so both sign branches are computed and the rejected one is recorded rather than silently dropped.",
     "honest_scope": "Comparator only. This does NOT claim the framework derives the mixing, and it is not evidence for the framework. It establishes that a derivation WOULD be evidence -- which is exactly what the GMO and equal-spacing null results establish is NOT true of those two."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact SU(3) singlet-octet mixing angle arithmetic from PDG meson masses; no q0 dependence"
 }

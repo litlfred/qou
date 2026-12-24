@@ -120,7 +120,7 @@ def main() -> int:
     # old `mpf(Q)` was a round-trip capping every candidate at ~17 digits.
     # Read the pin as the SOURCE STRING and build the mpf here, i.e. AFTER
     # `set_compute_dps()`.  Do NOT substitute the module-level `Q_MP`:
-    # `q_parameter` builds it at `mp.dps = 50`, so it is a 50-digit cap,
+    # `q_parameter` builds it at 50-digit precision, so it is a 50-digit cap,
     # BELOW `OUTPUT_DPS = 60`.  Measured against the exact 50-digit decimal
     # in `Fraction` arithmetic, `mpf(Q_50_DIGIT_STR)` built at dps 70 sits
     # 4.594e-72 from it and `Q_MP` sits 2.015e-50.
@@ -325,18 +325,18 @@ def main() -> int:
     print()
     print("─── Best geometry-multiplied (× π²/6) ───")
     print(f"  form: {best_geom['form']}")
-    print(f"  value: {best_geom['casimir_candidate']:.6e}")
-    print(f"  rel residue: {best_geom['rel_residue_vs_pi_sq_720']:.4e}")
+    print(f"  value: {mp.nstr(best_geom['casimir_candidate'], 7)}")
+    print(f"  rel residue: {mp.nstr(best_geom['rel_residue_vs_pi_sq_720'], 5)}")
     print()
     print("─── Best direct ───")
     print(f"  form: {best_direct['form']}")
-    print(f"  value: {best_direct['value']:.6e}")
-    print(f"  rel residue: {best_direct['rel_residue_vs_pi_sq_720']:.4e}")
+    print(f"  value: {mp.nstr(best_direct['value'], 7)}")
+    print(f"  rel residue: {mp.nstr(best_direct['rel_residue_vs_pi_sq_720'], 5)}")
     print()
     if n_sub_one_pct > 0:
         print(f"→ {n_sub_one_pct} MATCH(ES) within 1% — investigate:")
         for m in sub_one_pct:
-            print(f"    {m['form']}: rel residue {m['rel_residue_vs_pi_sq_720']:.4e}")
+            print(f"    {m['form']}: rel residue {mp.nstr(m['rel_residue_vs_pi_sq_720'], 5)}")
     else:
         print("→ NULL RESULT: no Φ_q / Markov / extended q-zeta candidate within 1%.")
     return 0

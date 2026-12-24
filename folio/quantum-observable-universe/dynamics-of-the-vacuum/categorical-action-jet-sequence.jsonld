@@ -22,7 +22,7 @@
     "jet",
     "additivity"
   ],
-  "leanRef": "qou:QOU.DynamicsOfTheVacuum.ActionJet.trace_blockTri",
+  "leanRef": "qou:QOU.DynamicsOfTheVacuum.ActionJet.categorical_action_jet_sequence",
   "text": "categorical-action-jet-sequence.md",
   "leanSource": "categorical-action-jet-sequence.lean",
   "provenance": "authored"

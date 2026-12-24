@@ -1,0 +1,139 @@
+{
+ "description": "Quark crossing vs gl5 Lambda^2 braiding; exact sympy; scope (a)",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact rational algebra at q = 2 and q = 3/2; never reads q0",
+ "runs": [
+  {
+   "q": "2",
+   "sectors": {
+    "e1+e2+e4+e5": {
+     "dim_S": 6,
+     "S_invariant": true,
+     "B_on_S_roots": [
+      "-1",
+      "1/16",
+      "4"
+     ],
+     "dim_QQ": 4,
+     "QQ_invariant": false
+    },
+    "e1+e1+e4+e5": {
+     "dim_S": 2,
+     "S_invariant": true,
+     "B_on_S_roots": [
+      "-1",
+      "4"
+     ],
+     "dim_QQ": 2,
+     "QQ_invariant": true,
+     "B_on_QQ_roots": [
+      "-1",
+      "4"
+     ]
+    },
+    "e1+e2+e4+e4": {
+     "dim_S": 2,
+     "S_invariant": true,
+     "B_on_S_roots": [
+      "-1",
+      "4"
+     ],
+     "dim_QQ": 2,
+     "QQ_invariant": true,
+     "B_on_QQ_roots": [
+      "-1",
+      "4"
+     ]
+    },
+    "e1+e1+e4+e4": {
+     "dim_S": 1,
+     "S_invariant": true,
+     "B_on_S_roots": [
+      "4"
+     ],
+     "dim_QQ": 1,
+     "QQ_invariant": true,
+     "B_on_QQ_roots": [
+      "4"
+     ]
+    }
+   },
+   "pooled_S_roots": [
+    "-1",
+    "1/16",
+    "4"
+   ],
+   "T4_control_roots": [
+    "-1",
+    "1/4",
+    "4"
+   ]
+  },
+  {
+   "q": "3/2",
+   "sectors": {
+    "e1+e2+e4+e5": {
+     "dim_S": 6,
+     "S_invariant": true,
+     "B_on_S_roots": [
+      "-1",
+      "16/81",
+      "9/4"
+     ],
+     "dim_QQ": 4,
+     "QQ_invariant": false
+    },
+    "e1+e1+e4+e5": {
+     "dim_S": 2,
+     "S_invariant": true,
+     "B_on_S_roots": [
+      "-1",
+      "9/4"
+     ],
+     "dim_QQ": 2,
+     "QQ_invariant": true,
+     "B_on_QQ_roots": [
+      "-1",
+      "9/4"
+     ]
+    },
+    "e1+e2+e4+e4": {
+     "dim_S": 2,
+     "S_invariant": true,
+     "B_on_S_roots": [
+      "-1",
+      "9/4"
+     ],
+     "dim_QQ": 2,
+     "QQ_invariant": true,
+     "B_on_QQ_roots": [
+      "-1",
+      "9/4"
+     ]
+    },
+    "e1+e1+e4+e4": {
+     "dim_S": 1,
+     "S_invariant": true,
+     "B_on_S_roots": [
+      "9/4"
+     ],
+     "dim_QQ": 1,
+     "QQ_invariant": true,
+     "B_on_QQ_roots": [
+      "9/4"
+     ]
+    }
+   },
+   "pooled_S_roots": [
+    "-1",
+    "16/81",
+    "9/4"
+   ],
+   "T4_control_roots": [
+    "-1",
+    "4/9",
+    "9/4"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.TendstoInnerRightZero
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
+import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection.RogersLDerivSymm
 import MathlibExt.FiveTwoFiveTermArguments
 import MathlibExt.FiveTwoRogersExtend
 import QOU.Core.PolylogArgumentAlgebra

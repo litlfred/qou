@@ -69,6 +69,10 @@ _QOU_SUB_PY = str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate
 if _QOU_SUB_PY not in sys.path:
     sys.path.insert(0, _QOU_SUB_PY)
 from qou_substrate.witness import atomic_write_json  # noqa: E402
+# computations/ on sys.path; the bridge adds every cluster subdir, so the
+# registry `codata_constants` (computations/substrate/) resolves in --selftest.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
 
 # Numeric strings only.  An exponent form is excluded on purpose: `mp.nstr`
 # switches to it below its own threshold and the reconstruction would then

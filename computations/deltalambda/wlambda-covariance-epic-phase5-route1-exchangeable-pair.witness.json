@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-24T20:53:29.251446+00:00",
-  "commitSha": "0cf9463ff2e8024f48dcc649fd194c94fe5713d3",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:36:16.483537+00:00",
+  "commitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "assertions": [
     {
       "name": "covariance_epic_phase5_route1_exchangeable_pair",
@@ -14,21 +14,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 111,
   "computation": "wlambda-covariance-epic-phase5-route1-exchangeable-pair",
   "scriptFile": "wlambda_covariance_epic_phase5_route1_exchangeable_pair.py",
-  "scriptHash": "d2a4d071dcf7",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "a4dadb2abf8f",
+  "scriptCommitSha": "d2eb6d182e8a7f14546bc185fa84d5ab8776b6a1",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/wlambda_covariance_epic_phase5_route1_exchangeable_pair.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_epic_phase5_route1_exchangeable_pair.py"
   },
   "description": "Phase 5 of the covariance-kernel proof epic (qou-x631): the Fulman-analogue Stein exchangeable pair for the 3-cycle. Built the Plancherel-reversible down-up chain on partitions of n (down: remove corner, prob dim μ/dim λ; up: add box, prob dim λ*/(n dim μ)); reversibility verified. The content-power central characters ω_j=Σc^j−E_P[Σc^j] are eigenfunctions for j=1 (Σc, transposition, Fulman's object, τ₁=2/n) and j=2 (Σc²=ω₃, 3-cycle, OUR object, τ₃=3/n) — the direct k=2 analogue of Fulman's k=1; j≥3 mix (not needed). So E[ω₃(λ*)|λ]=(1−3/n)ω₃(λ), the exact hypothesis of Fulman's Stein bound. Reversibility + eigenfunction give the EXACT identity E_P[Δf·ω₃]=−τ₃·Cov_P(f,ω₃)=−(3/n)cov(n)/n! (Δf=f(λ*)−f(λ)), verified n≤9. Hence the kernel is reformulated LOCALLY: cov(n)≤0 ⇔ E_P[(f(λ*)−f(λ))ω₃(λ)]≥0 (correlation of the one-step dimension increment with the content-spread). Does NOT yet close the sign (needs the explicit increment evaluation or a joint Stein CLT with effective Berry–Esseen error — genuine further work, not in the literature for the 3-cycle×dimension covariance). scope-(a); no fit; nothing wired; no c_k; L2 2/7.",
   "data": {
@@ -40,5 +52,7 @@
     "local_identity": "E_P[(f(lam*)-f(lam)) omega3] = -(3/n) cov(n)/n!",
     "local_identity_verified": true,
     "local_reformulation": "cov(n)<=0  <=>  E_P[Df*omega3] >= 0"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Stein exchangeable-pair Plancherel covariance check on S_n partitions; no q0 dependence"
 }

@@ -17,14 +17,7 @@ $$
 
 where $\hat y_\lambda$ are the $q$-deformed Jones--Markov weights. The classical Wedderburn--Artin values are heavily deformed.
 
-These weights depend on the loop parameter $z$:
-
-| Parameter evaluation | $\hat y_{\mathrm{sym}}$ | $\hat y_{\mathrm{std}}$ | $\hat y_{\mathrm{alt}}$ |
-|:---|---:|---:|---:|
-| Markov parameter $z = q^{3}/(q^{2}+1)$ | $0.5054$ | $0.4946$ | $0$ |
-| Auxiliary parameter $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ | $0.42$ | $0.56$ | $0.02$ |
-
-At $z = q^3/(q^2+1)$ the alternating weight $\hat y_{\mathrm{alt}}$ is **identically zero** rather than merely small. The $Z = 1\text{--}10$ numerical table below was evaluated at $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ ($q = 111/100$) and has not yet been regenerated at $z = q^3/(q^2+1)$; both rows above are shown so the tabulated channel weights are explicit.
+At the Markov parameter $z = q^{3}/(q^{2}+1)$ and $q = 111/100$ the weights are $\hat y_{\mathrm{sym}} \approx 0.5054$, $\hat y_{\mathrm{std}} \approx 0.4946$ and $\hat y_{\mathrm{alt}} = 0$. The alternating weight is **identically zero** rather than merely small, so $\mathrm{tr}_M^{\mathrm{full}} = \hat y_{\mathrm{sym}}\,\mathrm{tr}_{\mathrm{sym}} + \hat y_{\mathrm{std}}\,\mathrm{tr}_{\mathrm{std}}$.
 
 **Mass decomposition**
 

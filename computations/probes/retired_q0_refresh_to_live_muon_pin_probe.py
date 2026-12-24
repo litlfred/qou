@@ -76,9 +76,11 @@ sys.path.insert(0, str(COMP))
 sys.path.insert(0, str(COMP / "substrate"))
 import _path_bridge  # noqa: F401,E402
 
+from decimal import Decimal, ROUND_HALF_EVEN  # noqa: E402
 import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()
 
 # reference-literal-intentional: the RETIRED pin is this probe's SUBJECT, not
 # an input — the whole point is to measure it against the live muon pin below.
@@ -164,7 +166,10 @@ PUBLISHED = {
 
 
 def fmt(v, dp):
-    return mp.nstr(v, 12) if dp is None else f"{mp.mpf(v):.{dp}f}"
+    if dp is None:
+        return mp.nstr(v, 12)
+    d = Decimal(mp.nstr(mp.mpf(v), dp + 30))
+    return str(d.quantize(Decimal(1).scaleb(-dp), rounding=ROUND_HALF_EVEN))
 
 
 def main() -> int:

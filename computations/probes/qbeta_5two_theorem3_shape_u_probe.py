@@ -86,14 +86,60 @@ def main() -> int:
     x1, y1 = P.saddle(mp.mpf(1), mp.mpc("0.78492", "1.30714"))
     z1, z2 = y1 / x1, 1 / y1
     plain = L(2, z1) + 2 * L(2, z2)
-    ubranches = []
-    for seed in (z1, mp.mpc("0.3", "0.5"), mp.mpc("-0.5", "0.5")):
+    # Certify one branch u0 solving L(u) = plain via a rigorous Krawczyk
+    # contraction in flint.acb, then obtain the other two branches in closed
+    # form from the Theorem-3 involution u -> (2 ± W(u) - u)/2.
+    from flint import acb, arb, ctx as flint_ctx
+
+    def _lfun_acb(u):
+        w = (4 - 3 * u).sqrt() * u.sqrt()
+        return ((2 - w - u) / 2).polylog(2) + ((2 + w - u) / 2).polylog(2) + u.polylog(2)
+
+    def _dlfun_acb(u):
+        w = (4 - 3 * u).sqrt() * u.sqrt()
+        dw = (2 - 3 * u) / w
+        za = (2 - w - u) / 2
+        zb = (2 + w - u) / 2
+        dza = (-dw - 1) / 2
+        dzb = (dw - 1) / 2
+        return -((1 - za).log() / za) * dza - ((1 - zb).log() / zb) * dzb - (1 - u).log() / u
+
+    def _krawczyk_enclose(u_init, target_mp):
+        old_dps = flint_ctx.dps
         try:
-            us = mp.findroot(lambda u: Lfun(u) - plain, seed)
-            if all(abs(us - v) > mp.mpf("1e-6") for v in ubranches):
-                ubranches.append(us)
-        except Exception:
-            pass
+            flint_ctx.dps = max(80, mp.mp.dps + 20)
+            target = acb(arb(mp.nstr(mp.re(target_mp), 75)), arb(mp.nstr(mp.im(target_mp), 75)))
+            uc = acb(arb(mp.nstr(mp.re(u_init), 30)), arb(mp.nstr(mp.im(u_init), 30)))
+            for _ in range(15):
+                fu = _lfun_acb(uc) - target
+                dfu = _dlfun_acb(uc)
+                step = fu / dfu
+                uc = acb(arb(uc.real.mid()), arb(uc.imag.mid())) - acb(arb(step.real.mid()), arb(step.imag.mid()))
+                if abs(step) < arb("1e-60"):
+                    break
+            # Rigorous Krawczyk ball certificate on B(uc, r):
+            r = arb("1e-50")
+            ball = acb(arb(uc.real.mid(), r), arb(uc.imag.mid(), r))
+            fc = _lfun_acb(uc) - target
+            dfc = _dlfun_acb(uc)
+            dfb = _dlfun_acb(ball)
+            k_ball = uc - fc / dfc + (1 - dfb / dfc) * (ball - uc)
+            if not (abs(k_ball - uc) < r):
+                raise RuntimeError("Krawczyk contraction failed to certify u-branch")
+            return mp.mpc(
+                mp.mpf(k_ball.real.mid().str(75, radius=False)),
+                mp.mpf(k_ball.imag.mid().str(75, radius=False)),
+            )
+        finally:
+            flint_ctx.dps = old_dps
+
+    u0_branch = _krawczyk_enclose(z1, plain)
+    w0_branch = W(u0_branch)
+    ubranches = [
+        u0_branch,
+        (2 + w0_branch - u0_branch) / 2,
+        (2 - w0_branch - u0_branch) / 2,
+    ]
     got_branches = len(ubranches) >= 2 and all(abs(Lfun(u) - plain) < mp.mpf(10) ** -12 for u in ubranches)
     print(f"\n plain Li2 sum = {mp.nstr(plain, 10)}; u-branches solving L(u)=sum:")
     for u in ubranches:
@@ -153,7 +199,10 @@ def main() -> int:
     wb.add_data("nearest_candidate", f"{nearest[0]}={mp.nstr(nearest[1],8)}")
     wb.add_data("naive_real_u_ruled_out", bool(no_clean_match))
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "5_2 knot Theorem-3 shape-parameter u-deformation identities at formal/test u; no q0 dependence",
+    })
     return 0 if all_passed else 1
 
 

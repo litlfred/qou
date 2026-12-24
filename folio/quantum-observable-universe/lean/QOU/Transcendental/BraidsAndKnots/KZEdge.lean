@@ -3,6 +3,7 @@ import QOU.Transcendental.BraidsAndKnots.FuchsianParam
 import QOU.Transcendental.BraidsAndKnots.FuchsianParam.ExistsIsUnitHpar
 import QOU.Transcendental.BraidsAndKnots.Flat2D
 import QOU.Transcendental.BraidsAndKnots.KZCorner
+import QOU.Transcendental.BraidsAndKnots.KZCorner.CornerEqOne
 import QOU.Transcendental.BraidsAndKnots.KZHexagon
 
 /-!

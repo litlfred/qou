@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-10T17:36:22.044172+00:00",
-  "commitSha": "56e9680162560f9e3c8639adba2ffda1ade01318",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:11:55.647579+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "tr_M_wenzl_finite_nonzero",
@@ -10,30 +10,41 @@
       "expected": true,
       "passed": true,
       "tolerance": 0,
-      "source": "Boolean check: math.isfinite(trM_wenzl) AND |trM| > 1e-12 \u2014 guards against silent NaN/Inf or zero returns from the common-infra evaluator. Robust against the 'tolerance wider than |computed \u2212 expected|' vacuous-pass pitfall."
+      "source": "Boolean check: math.isfinite(trM_wenzl) AND |trM| > 1e-12 — guards against silent NaN/Inf or zero returns from the common-infra evaluator. Robust against the 'tolerance wider than |computed − expected|' vacuous-pass pitfall."
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 85,
   "computation": "c-alpha-alpha-categorical-via-jones-markov",
   "scriptFile": "c_alpha_alpha_categorical_via_jones_markov.py",
-  "scriptHash": "1c6d35c7ba33",
-  "scriptCommitSha": "90140791dd7b29a05f48b107248b74875214d63c",
+  "scriptHash": "dff4098f833e",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
-    "sympy": "1.12",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
-  "description": "Phase B-4 c_\u03b1\u03b1 probe (EXPLORATORY \u2014 NEGATIVE result). Tests whether the substrate-canonical Markov-trace value m_e\u00b7|tr_M(T_w(7\u00b2_1), q_0)| could replace the literature c_\u03b1\u03b1 = m_e\u00b7Vol(7\u00b2_1) \u2248 2.43 MeV in alpha_cluster_recursion.py. Result: bare Markov-trace value is ~22.7\u00d7 smaller than the literature; the substitution does NOT work. Mirrors the proton-mass case (|tr_M(\ud835\udcd1\u2083)| << m_p) \u2014 bare |tr_M| is not the substrate-pure binding-scale derivation; VolDensity chain (Vol/\u210f_q\u00b2 \u00d7 linking_weight) is. This probe does NOT propose changing alpha_cluster_recursion.py.",
+  "invocation": {
+    "argv": [
+      "computations/c_alpha_alpha_categorical_via_jones_markov.py"
+    ],
+    "reproduce": "python3 -u computations/c_alpha_alpha_categorical_via_jones_markov.py"
+  },
+  "description": "Phase B-4 c_αα probe (EXPLORATORY — NEGATIVE result). Tests whether the substrate-canonical Markov-trace value m_e·|tr_M(T_w(7²_1), q_0)| could replace the literature c_αα = m_e·Vol(7²_1) ≈ 2.43 MeV in alpha_cluster_recursion.py. Result: bare Markov-trace value is ~22.7× smaller than the literature; the substitution does NOT work. Mirrors the proton-mass case (|tr_M(𝓑₃)| << m_p) — bare |tr_M| is not the substrate-pure binding-scale derivation; VolDensity chain (Vol/ℏ_q² × linking_weight) is. This probe does NOT propose changing alpha_cluster_recursion.py.",
   "auditOnly": "docs/audits/2026-05-25-track-b-r5-full-sdp-extension-design.md",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",
@@ -73,7 +84,7 @@
         2
       ]
     ],
-    "evaluator_precision": "mp.mpf at 50 dps (L1 floor) via markov_trace_for_knot mpf default; mpf used throughout c_\u03b1\u03b1 arithmetic"
+    "evaluator_precision": "mp.mpf at 50 dps (L1 floor) via markov_trace_for_knot mpf default; mpf used throughout c_αα arithmetic"
   },
   "data": {
     "tr_M_wenzl": "0.3395503606441175557982435",
@@ -87,13 +98,13 @@
     "rel_err_qschur": "-0.9610077442520690984492032",
     "vol_7_sq_1": "4.749499981874438508498087",
     "wall_seconds": {
-      "wenzl_jm": 0.001912704999995185,
-      "q_schur": 0.0004917789992759936,
-      "total": 0.0024044839992711786
+      "wenzl_jm": 0.003913509000994964,
+      "q_schur": 0.000307498999973177,
+      "total": 0.0042210080009681405
     },
     "lean_uniqueness_ref": {
       "helium4": "qou:QOU.BraidKnot.helium4_uniqueness_closed",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },

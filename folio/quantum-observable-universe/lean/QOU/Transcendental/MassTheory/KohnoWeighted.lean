@@ -41,6 +41,9 @@ rigidity step (`conj_of_eq_at_zero`) takes operator families continuous on every
 reaches the coordinate rigidity theorem through `LinearMap.toMatrixAlgEquiv'`.
 
 Scope: every complex coupling `κ` with `q = e^{2πiκ}` not a root of unity, every weight `w`.
+
+Archimedean step: T3 `commute_kzForm`. The remaining 6 statement(s) of this file are one per module in the `KohnoWeighted/` chain; import `QOU.Transcendental.MassTheory.KohnoWeighted.BraidTraceEqKz` for all of them.
+
 -/
 
 namespace QOU.Mass.KohnoWeighted
@@ -215,74 +218,6 @@ theorem WP_kzBraidRep (κ c : ℂ) (b : BraidGroup m) :
 
 end Perm
 
-theorem WP_kzHeckeC (c κ : ℂ) (x : Hecke ℂ (qC κ) (qC κ)⁻¹ m) : WP (kzEnd m c κ x) :=
-  hecke_mem (kzEnd m c κ) (wpSub (m + 1)) (fun j => by
-    simp only [kzEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
-    rw [kzHeckeC_σ, map_smul]
-    exact (wpSub (m + 1)).smul_mem (WP_kzBraidRep κ c (σ j)) _) x
-
-theorem WP_jimboRep (q : ℂ) (hq : q ≠ 0) (x : Hecke ℂ q q⁻¹ m) : WP (jimboEnd q hq m x) :=
-  hecke_mem (jimboEnd q hq m) (wpSub (m + 1)) (fun j => by
-    simp only [jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
-    rw [jimboRep_σ]; exact WP_strandBraid q q⁻¹ j) x
-
-/-- **On each weight space the KZ and Jimbo representations have the same trace**, at every
-complex coupling with `q` not a root of unity. -/
-theorem trace_res_kz_eq_jimbo (c κ : ℂ) (hκ : GenericParameter.NotRootOfUnity (qC κ)) (k : ℕ)
-    (x : Hecke ℂ (qC κ) (qC κ)⁻¹ m) :
-    LinearMap.trace ℂ _ (res k (kzEnd m c κ x)) =
-      LinearMap.trace ℂ _ (res k (jimboEnd (qC κ) (qC_ne_zero κ) m x)) := by
-  obtain ⟨U, hU⟩ := conj_of_eq_at_zero (n := m) (M := Wt (m + 1) k)
-    (fun κ => resHom k (kzEnd m c κ) (WP_kzHeckeC c κ))
-    (fun κ => resHom k (jimboEnd (qC κ) (qC_ne_zero κ) m) (WP_jimboRep _ _))
-    (fun j v => by
-      simp only [resHom_apply, kzEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
-      exact continuous_res_apply k (continuous_kzHeckeC_σ c j) v)
-    (fun j v => by
-      simp only [resHom_apply, jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
-      exact continuous_res_apply k (continuous_jimboRepC_σ j) v)
-    (fun j => by simp only [resHom_apply, kzEnd, jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, kzHeckeC_zero_σ c j]) hκ
-  exact trace_eq_of_conj U (hU x)
-
-/-- **The weighted-trace identity.** For every complex coupling `κ` with `q = e^{2πiκ}` not a
-root of unity, every `h ∈ H_{m+1}(q)` and every operator `D` acting by a scalar `f(k)` on each
-weight space, `Tr(D · KZ(h)) = Tr(D · Jimbo(h))`. -/
-theorem weighted_trace_kz_eq_jimbo (c κ : ℂ) (hκ : GenericParameter.NotRootOfUnity (qC κ))
-    (f : ℕ → ℂ) (x : Hecke ℂ (qC κ) (qC κ)⁻¹ m) :
-    LinearMap.trace ℂ _ (wdiag f * kzEnd m c κ x) =
-      LinearMap.trace ℂ _ (wdiag f * jimboEnd (qC κ) (qC_ne_zero κ) m x) := by
-  rw [trace_diag_mul, trace_diag_mul]
-  exact Finset.sum_congr rfl fun k _ => by rw [trace_res_kz_eq_jimbo c κ hκ k x]
-
-/-! ## Matching the mass identity of `MassTraceMarkov` -/
-
-/-- **The site-weighted trace of the KZ holonomy is that of Jimbo's R-matrix action.** -/
-theorem siteWeight_trace_kz_eq_jimbo (c κ : ℂ) (hκ : GenericParameter.NotRootOfUnity (qC κ))
-    (w : Fin 2 → ℂ) (x : Hecke ℂ (qC κ) (qC κ)⁻¹ m) :
-    LinearMap.trace ℂ _ (toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight w) * kzEnd m c κ x) =
-      LinearMap.trace ℂ _
-        (toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight w) * jimboEnd (qC κ) (qC_ne_zero κ) m x) := by
-  rw [siteWeight_eq_diag_cnt (N := m + 1)]
-  exact weighted_trace_kz_eq_jimbo c κ hκ (fun k => w 0 ^ (m + 1 - k) * w 1 ^ k) x
-
-open QOU.IwahoriHecke.Balanced QOU.IwahoriHecke.BraidGroup in
-/-- **The mass identity on the KZ side.** The normalised Markov trace of a braid `β`
-(`braidTrace`, the left side of `MassTraceMarkov.braidTrace_wordBraid`) is the site-weighted
-trace of the continuous KZ holonomy representation on `β`'s image in `H_{m+1}(q)`:
-`tr_M(β) = wi^{m+1} · Tr(K^{⊗(m+1)} · KZ(x_β))`. -/
-theorem braidTrace_eq_kz (c κ : ℂ) (hκ : GenericParameter.NotRootOfUnity (qC κ))
-    (w : Fin 2 → ℂ) (wi : ℂ) (β : BraidGroupN m) :
-    braidTrace (qC κ) (qC κ)⁻¹ (mul_inv_cancel₀ (qC_ne_zero κ)) w wi β =
-      wi ^ (m + 1) * LinearMap.trace ℂ _ (toEnd (QOU.IwahoriHecke.QuantumTrace.siteWeight w) *
-        kzEnd m c κ ((JimboActionKernel.skeinCoxAEquiv (qC κ) (qC_ne_zero κ) m).symm
-          ((heckeRep (coxA m) (mul_inv_cancel₀ (qC_ne_zero κ)) coxA_symm β :
-            (BalancedHecke (coxA m) (qC κ))ˣ) : BalancedHecke (coxA m) (qC κ)))) := by
-  rw [siteWeight_trace_kz_eq_jimbo c κ hκ]
-  simp only [jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
-  rw [← map_mul, trace_toEnd, jimboRep_eq_jimbo, JimboActionKernel.jimbo_apply,
-    AlgEquiv.apply_symm_apply, braidTrace, QOU.IwahoriHecke.MarkovNormalized.markovTr,
-    QOU.IwahoriHecke.QuantumTrace.qTrace]
 
 end Main
-
 end QOU.Mass.KohnoWeighted

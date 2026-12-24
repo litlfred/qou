@@ -2,7 +2,7 @@ import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Fin
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -16,8 +16,8 @@ import Mathlib.Tactic.Ring
    (`CellDiracDuality.tet_self_dual`). The fold of `prop:high-energy-impact-folding-rebound`
    (hinge `v₁v₂`, spine `v₀v₃`) is the case `e = {1,2}`.
 2. **The window element of `Mat(n)` under the trace `t · tr`** (`window_eq`). The dual basis of
-   the matrix units `E_ij` for the pairing `(x, y) ↦ t · tr(xy)` is `t⁻¹ E_ji`, and
-   `∑ E_ij (t⁻¹ E_ji) = (n / t) · 1`. For a semisimple algebra `⊕_λ Mat(d_λ)` with trace
+   the matrix units `E_ij` for the pairing `(x, y) ↦ t · tr(xy)` is `u E_ji`, and
+   `∑ E_ij (u E_ji) = (n / t) · 1`. For a semisimple algebra `⊕_λ Mat(d_λ)` with trace
    `∑ t_λ tr_λ`, this element is `(d_λ / t_λ) · 1` on block `λ`; it is a scalar exactly when the
    ratios agree (`window_scalar_iff`), i.e. when `t_λ ∝ d_λ`.
 
@@ -97,14 +97,14 @@ theorem fold_hinge_spine_opposite : ({1, 2} : Finset (Fin 4))ᶜ = {0, 3} := by 
 
 /-! ## 2. The window element -/
 
-variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
+variable {K : Type*} [CommRing K] {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Matrix unit `E_ij`. -/
 def unit (i j : n) : Matrix n n K := Matrix.of fun a b => if a = i ∧ b = j then 1 else 0
 
-/-- **Window element of `Mat(n)` for the trace `t · tr`.** -/
-theorem window_eq (t : K) :
-    ∑ i : n, ∑ j : n, unit i j * (t⁻¹ • unit j i) = ((Fintype.card n : K) * t⁻¹) • (1 : Matrix n n K) := by
+/-- **Window element of `Mat(n)` for the trace `t · tr`**, with `u = t⁻¹`. -/
+theorem window_eq (u : K) :
+    ∑ i : n, ∑ j : n, unit i j * (u • unit j i) = ((Fintype.card n : K) * u) • (1 : Matrix n n K) := by
   ext a b
   simp only [Matrix.sum_apply, Matrix.mul_apply, Matrix.smul_apply, unit, Matrix.of_apply,
     Matrix.one_apply, smul_eq_mul]
@@ -119,22 +119,20 @@ theorem window_eq (t : K) :
     simp [hab]
 
 /-- **The window is a scalar across blocks iff the trace weights are proportional to the block
-dimensions.** For nonzero `d λ` and `t λ`, the ratios `d λ / t λ` all agree iff some `k` has
-`t λ = k · d λ` for all `λ`. -/
-theorem window_scalar_iff {ι : Type*} [Nonempty ι] (d t : ι → K) (hd : ∀ l, d l ≠ 0)
-    (ht : ∀ l, t l ≠ 0) :
-    (∀ l m, d l / t l = d m / t m) ↔ ∃ k : K, ∀ l, t l = k * d l := by
+dimensions.** The ratios `d λ / t λ` all agree, in the cross-multiplied form
+`d λ · t μ = d μ · t λ`, iff some `k` has `t λ = k · d λ` for all `λ`; one block dimension has to
+be a unit. -/
+theorem window_scalar_iff {ι : Type*} (d t : ι → K) {l₀ : ι} (hd : IsUnit (d l₀)) :
+    (∀ l m, d l * t m = d m * t l) ↔ ∃ k : K, ∀ l, t l = k * d l := by
   constructor
   · intro h
-    obtain ⟨l₀⟩ := ‹Nonempty ι›
-    refine ⟨t l₀ / d l₀, fun l => ?_⟩
-    have := h l l₀
-    rw [div_eq_div_iff (ht l) (ht l₀)] at this
-    rw [div_mul_eq_mul_div, eq_div_iff (hd l₀)]
-    calc t l * d l₀ = d l₀ * t l := mul_comm _ _
-      _ = t l₀ * d l := by rw [← this]; ring
+    obtain ⟨u, hu⟩ := hd
+    refine ⟨t l₀ * ↑u⁻¹, fun l => ?_⟩
+    have h1 := h l l₀
+    rw [← hu] at h1
+    linear_combination -(↑u⁻¹ : K) * h1 - t l * u.mul_inv
   · rintro ⟨k, hk⟩ l m
-    rw [hk l, hk m, div_eq_div_iff (by rw [← hk l]; exact ht l) (by rw [← hk m]; exact ht m)]
+    rw [hk l, hk m]
     ring
 
 

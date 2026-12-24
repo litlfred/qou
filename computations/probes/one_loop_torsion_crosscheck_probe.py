@@ -86,9 +86,9 @@ def check_ab():
     t = sp.symbols("t")
     z = (1 + sp.sqrt(-3)) / 2
     coeff = sp.nsimplify(sp.simplify((z * z + 2 * z + 2 * z - 4) / (z * z)))
-    quad = sp.expand(t**2 - coeff * t + 1)
-    A = sp.simplify(quad - (t**2 - 5 * t + 1)) == 0
-    tau = t * (t - 1) * quad
+    quad_poly = sp.expand(t**2 - coeff * t + 1)
+    A = sp.simplify(quad_poly - (t**2 - 5 * t + 1)) == 0
+    tau = t * (t - 1) * quad_poly
     d1 = sp.simplify(sp.diff(tau, t).subs(t, 1))
     B = sp.Abs(d1) == 3 and sp.simplify(tau.subs(t, 1)) == 0
     return A, B, coeff, d1

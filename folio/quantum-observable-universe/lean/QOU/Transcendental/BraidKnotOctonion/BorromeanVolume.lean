@@ -42,6 +42,7 @@
 -/
 
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 import QOU.Transcendental.BraidKnotOctonion.CatalanValueBounds
 
 namespace QOU.Knot.FigureEightVolume

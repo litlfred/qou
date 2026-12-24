@@ -34,6 +34,7 @@ _ARGV = sys.argv[1:]
 sys.argv = sys.argv[:1]  # the imported probe chain parses sys.argv
 
 import _path_bridge  # noqa: F401,E402
+from _precision import set_compute_dps  # noqa: E402
 from closed_form_cuts import li2q_pochhammer  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -42,7 +43,7 @@ import f10j_c_block_engine as BE  # noqa: E402
 from flint import arb, ctx  # noqa: E402
 
 mp, F2C = P.mp, P.F2C
-mp.mp.dps = 90
+set_compute_dps(90)
 ctx.prec = 900
 K_T1 = int(os.environ.get("QOU_KMAX_T1", 20))
 K_T2 = int(os.environ.get("QOU_KMAX_T2", 6))
@@ -76,6 +77,17 @@ def row(section, name, value, check, passed, source):
 
 def s(v, d=30):
     return mp.nstr(v, d)
+
+
+_KA_W = None
+_KA_H = None
+
+
+def _ka_rhat_worker(task):
+    T, nm, pieces, k = task
+    a = BE.rhat_nucleus([_KA_W[y] for y in pieces], T, k, _KA_H)
+    assert a.rad() < arb(10) ** -40, a
+    return (T, nm, k), a.mid().str(60, radius=False)
 
 
 def main():
@@ -148,13 +160,16 @@ def main():
     import f12i_molien_plancherel_probe as MO  # noqa: E402  (prints its own checks on import)
     good = True
     for n in range(1, 8):
-        good &= all(sp.simplify(MO.molien(l) - MO.plancherel(l)) == 0 for l in MO.parts(n))
-        good &= sp.simplify(sum(MO.molien(l) for l in MO.parts(n)) - 1) == 0
-        good &= sp.simplify(MO.molien((n,)) - 1 / MO.PS(n)) == 0
+        good &= all(sp.cancel(MO.molien(l) - MO.plancherel(l)) == 0 for l in MO.parts(n))
+        good &= sp.cancel(sum(MO.molien(l) for l in MO.parts(n)) - 1) == 0
+        good &= sp.cancel(MO.molien((n,)) - 1 / MO.PS(n)) == 0
     row("Mo", "molien_eq_tau0_plancherel", "m_lam = mu_lam, Sum = 1, m_(n) = 1/P_(S_n)(q^2), n <= 7", "sympy exact",
         good and MO.fail == 0, "F12i #10592; owner 'Extend Molien to the slot'; Lean molien_onerow_three")
 
     # ---------------- Ka: kappa_k cluster ratios ----------------
+    import multiprocessing as mpr
+    from concurrent.futures import ProcessPoolExecutor
+
     E = BE.E
     E.set_q(mp.nstr(q, 250))
     H = E.Q() - 1 / E.Q()
@@ -167,12 +182,30 @@ def main():
 
     KM = max(K_T1, K_T2)
     R = {Y: [tomp(BE.rhat_single(W[Y], k, H)) for k in range(1, KM + 1)] for Y in W}
+
+    global _KA_W, _KA_H
+    _KA_W, _KA_H = W, H
+    ka_tasks = [
+        (T, nm, pieces, k)
+        for T, KT in (("T1", K_T1), ("T2", K_T2))
+        for nm, pieces in NUC.items()
+        for k in range(1, KT + 1)
+    ]
+    # Heavy k values first so workers finish evenly
+    ka_tasks_sorted = sorted(ka_tasks, key=lambda x: (len(x[2]), x[0] == "T2", x[3]), reverse=True)
+    nproc = min(4, os.cpu_count() or 1)
+    rw_map = {}
+    with ProcessPoolExecutor(max_workers=nproc, mp_context=mpr.get_context("fork")) as ex:
+        for key_res, val_str in ex.map(_ka_rhat_worker, ka_tasks_sorted):
+            rw_map[key_res] = mp.mpf(val_str)
+    _KA_W, _KA_H = None, None
+
     kap = {}
     for T, KT in (("T1", K_T1), ("T2", K_T2)):
         for nm, pieces in NUC.items():
             ks = []
             for k in range(1, KT + 1):
-                RW = tomp(BE.rhat_nucleus([W[y] for y in pieces], T, k, H))
+                RW = rw_map[(T, nm, k)]
                 ks.append(mp.fprod(R[y][k - 1] for y in pieces) / RW)
             kap[(T, nm)] = ks
             nbind = sum(1 for x in ks if x < 1)

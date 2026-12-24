@@ -10,6 +10,34 @@ is fitted below (the reference Coulomb radius, the strong scale `s`, the residua
 the fit exists only to measure how much error a piece of that shape could carry. None of these
 coefficients is a model term or a proposal for one.
 
+> **Note, 2026-12-22 (re-run on current main).** The saved result was refreshed. The probe no longer
+> reproduces production: `reproduces_production_B_pred` is now `false`, with a largest difference of
+> 336.18 MeV (it was `5.0e-7 MeV`), because the production table `mass-table-comprehensive.witness.json`
+> has changed since this audit and the probe still evaluates the strong part of 2026-12-04. Read every
+> statement below about production `B_pred` as a statement about that older formula. The binding, derived
+> `Q_α` and precision rows come out exactly as before. The nucleon rows moved:
+>
+> | Quantity | 2026-12-04 | 2026-12-22 |
+> |---|---|---|
+> | Neutron mass error `δm_n` | −0.4569 MeV | −0.0172 MeV |
+> | Share of the rest-mass error carried by the neutron mass | 1.06 % | 0.0015 % |
+> | Share of the composite `Q_β⁻` error carried by the nucleon split (scorecard column) | 0.76 % | 0.0011 % |
+> | Median `Q_β⁻` error (scorecard column) | 59.9 % | 59.6 % |
+> | Median `Q_β⁻` error (production column) | 176 % | 165 % |
+>
+> The conclusion that the weak vertex is not where the composite β error lives is stronger than before.
+>
+> **Update, 2026-12-23 (`qou-rpl3`).** The probe was updated to import the current production binding
+> pieces (`strong_contact_budget_pieces` with mirror rule, default site-sum `coulomb_energy_mev`, and
+> Richardson-extrapolated `ShellTerm`), restoring `reproduces_production_B_pred = true` (`max_abs_diff
+> = 4.9993e-7 MeV` across all 2,542 nuclides). Key refreshed production-column numbers: binding error
+> **15.92 % mean / 16.32 % median** (shell off: 15.70 %); site-sum Coulomb is **0.967–1.008×** textbook
+> reference at ²⁰⁸Pb (carrying **0.1–1.0 %** of squared error vs **99.0–99.9 %** strong+shell); diagnostic
+> strong scale `s_best = 1.132` (mean 2.36 %); residual RMS **200.0 MeV** (98.5 % volume-shaped);
+> composite `Q_β⁻` (`Bp`) median **189.6 %** (nucleon split share `2.85e-6`); derived `Q_α` (`Bp`)
+> median **126.5 %** with `dB(⁴He) = −8.13 MeV` (⁴He share **34.0 %**, parent–daughter difference
+> **66.0 %**). All precision rows (`m_μ`, `m_τ/m_e`, `α_EM` Form B) and `B_3d_beta` rows are unchanged.
+
 ## Method
 
 Each scored error is split into five source classes:

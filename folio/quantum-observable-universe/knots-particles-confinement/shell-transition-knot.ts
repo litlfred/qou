@@ -2,6 +2,8 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: QOU.Conjectures.three_mul_shellClosure, shellClosure_eq_stabilityPairs_iff, spinOrbit_criterion_iff. Former wording: and the range of the criterion are proved in Lean." },
+    { kind: "refined-framing", date: "2026-12-22", body: "Restated on the owner's card (2026-12-22, \"Restate it honestly\"). Three is the number of strands of the Borromean braid; its crossing number is six (`borromeanClosedBraid_crossings`). The threshold $N = 3$ is an assumption, since the criterion $3N(N+1) > 2(N+1)$ holds from $N = 1$ on. Lean proves the closures given the threshold; the link between threshold and strand count is not formalised. This supersedes the 2026-11-24 and 2026-11-28 notes below where they describe the `BorromeanQuark` carrier and the free `correctedClosure` field, which are gone." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FIT / EMPIRICAL-IN-STATEMENT. Its own criterion 3N(N+1) > 2(N+1) at q = 1 holds for every N ≥ 1, not from N = 3; the text then substitutes \"the empirical threshold N ≥ 3\". The target set is the measured magic numbers (Mayer–Jensen 1949). Lean `correctedClosure` is a free field, so a lookup table satisfies it (the file says so).", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",
@@ -21,7 +23,7 @@ export default conjecture({
     "spin-orbit",
     "borromean",
     "shell-transition",
-    "crossing-number",
+    "strand-count",
   ],
   lean: { ref: "qou:QOU.Core.ShellTransitionKnot",
     validation: "not_checked",

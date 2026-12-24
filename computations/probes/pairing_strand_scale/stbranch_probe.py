@@ -1,10 +1,13 @@
-import sys, json
-sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
+import os, sys, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.witness import q0_stamped
 import mpmath as mp
 q = mp.mpf("1.1099785827513808"); n = lambda k: (q**k-q**-k)/(q-1/q)
 y11 = q**2/(q**2+1)**2; y2 = 1-y11
-e = mp.mpf("2.953"); AMEW = json.load(open("/home/user/qou/computations/ame-2020-binding-energies.witness.json"))
+e = mp.mpf("2.953"); AMEW = json.load(open(os.path.join(REPO, "computations", "ame-2020-binding-energies.witness.json")))
 ames = AMEW["data"]["B_deuteron_MeV"]; ame = mp.mpf(str(ames))  # read from the corpus AME witness, not a literal
 rel = lambda a,b: abs(a-b)/b
 r = {}
@@ -20,4 +23,4 @@ c2 = rel(e*d10/s, ame) < 0.01 and rel(d01/s, y2) < 0.02
 c3 = rel(e*w10, ame) < 0.01 and rel(w01, y2) < 0.02
 r["B1_pass"], r["B2_pass"], r["B3_pass"] = bool(c1), bool(c2), bool(c3)
 r["any_pass"] = bool(c1 or c2 or c3)
-print(json.dumps(r, indent=1)); json.dump(r, open("stbranch.witness.json","w"), indent=1)
+print(json.dumps(r, indent=1)); json.dump(q0_stamped(r, "proton"), open(os.path.join(HERE, "stbranch.witness.json"), "w"), indent=1)

@@ -5,9 +5,9 @@
     "docId": "xi",
     "dir": "library/xi",
     "pdf": "library/xi/xi.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 1,
-    "sections": 1
+    "sections": 2
   },
   "type": "article",
   "title": "Cellular algebras",

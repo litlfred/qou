@@ -68,10 +68,13 @@ sys.path.insert(0, str(HERE.parent))
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 80
-
 
 def main() -> int:
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = sp.Symbol('q', positive=True)
     h = q - 1 / q
     G = sp.Symbol('G', positive=True)

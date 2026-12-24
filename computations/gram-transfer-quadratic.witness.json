@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:45:33.962055+00:00",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "computedAt": "2026-12-22T10:59:01.469033+00:00",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
   "assertions": [
     {
       "name": "exact_transfer_matches_dense_gram",
       "computed": 1.823938603454636e-14,
       "expected": 0.0,
       "passed": true,
-      "tolerance": "0.0000000100000000000000000000000000000000000000000000000000047587312",
+      "tolerance": "1e-08",
       "unit": "max rel diff per-λ ‖ρ_λ(W)‖_F² transfer(50dps) vs dense einsum (float64) over n∈[6, 9, 9, 12]",
       "source": "doubled-Bratteli transfer ≡ dense ρ(W)·ρ(W)^T of gram_norm_binding_probe; agreement at the float64 floor of the dense reference (the transfer carries 50 dps)."
     },
@@ -33,16 +33,18 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 75930,
+  "durationMs": 94538,
   "computation": "gram-transfer-quadratic",
   "scriptFile": "gram_transfer_quadratic.py",
-  "scriptHash": "41b30f4d6559",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "b863fd648a5a",
+  "scriptCommitSha": "380f1ed938eaf680febda6988b10e72d831d36ba",
   "precisionMetadata": {
     "compute_dps": 50,
-    "output_dps": 60,
-    "guard_digits": -10,
-    "truncation_bound": "1e-60"
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
@@ -50,8 +52,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -291,10 +295,10 @@
             1,
             1
           ],
-          "dense_wall_sec": "0.11"
+          "dense_wall_sec": "0.70"
         },
         "hutchinson_crosscheck": null,
-        "wall_sec": 0.014
+        "wall_sec": 0.016
       },
       {
         "iso": "3H",
@@ -884,10 +888,10 @@
             1,
             1
           ],
-          "dense_wall_sec": "0.15"
+          "dense_wall_sec": "0.18"
         },
         "hutchinson_crosscheck": null,
-        "wall_sec": 0.084
+        "wall_sec": 0.103
       },
       {
         "iso": "3He",
@@ -1470,7 +1474,7 @@
           "worst_lambda": [
             9
           ],
-          "dense_wall_sec": "0.16"
+          "dense_wall_sec": "0.15"
         },
         "hutchinson_crosscheck": {
           "n": 9,
@@ -1482,9 +1486,9 @@
           "samples": 120,
           "exact_dim": 0,
           "mode": "fully-stochastic",
-          "hutch_wall_sec": "0.21"
+          "hutch_wall_sec": "0.23"
         },
-        "wall_sec": 0.08
+        "wall_sec": 0.11
       },
       {
         "iso": "4He",
@@ -3088,7 +3092,7 @@
             1,
             1
           ],
-          "dense_wall_sec": "65.44"
+          "dense_wall_sec": "80.86"
         },
         "hutchinson_crosscheck": {
           "n": 12,
@@ -3100,9 +3104,9 @@
           "samples": 120,
           "exact_dim": 0,
           "mode": "fully-stochastic",
-          "hutch_wall_sec": "7.84"
+          "hutch_wall_sec": "9.48"
         },
-        "wall_sec": 0.338
+        "wall_sec": 0.669
       }
     ],
     "dense_validated_n": [
@@ -3122,7 +3126,7 @@
         "samples": 120,
         "exact_dim": 0,
         "mode": "fully-stochastic",
-        "hutch_wall_sec": "0.21"
+        "hutch_wall_sec": "0.23"
       },
       {
         "n": 12,
@@ -3134,7 +3138,7 @@
         "samples": 120,
         "exact_dim": 0,
         "mode": "fully-stochastic",
-        "hutch_wall_sec": "7.84"
+        "hutch_wall_sec": "9.48"
       }
     ],
     "hutchinson_validated_n": [
