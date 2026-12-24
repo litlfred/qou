@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/drinfeld-kohno-theorem"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0dda906e21b7",
+          "ts": "7349c8247e17",
+          "lean": "9f824c42e30b",
+          "lean_statement": "b3fa26fb7bf2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "820820f58bad8621e4bc2736b1f6a7cbb755a244",
+        "notes": "Read against KZHolonomy.Cabling.drinfeld_kohno clause by clause: any finite-dimensional sl2-module V (given by e, f, h on C^D), the Casimir residues at every pair of points, q = e^(2 pi i kappa) = e^(pi i lambda) with kappa = lambda/2 not a root of unity, one U_q-module on the space V with the same weight spaces for all n, and the conjugacy of the monodromy of every sigma_j to the exchange times the R-matrix. Flatness is KZHolonomy.kz_isFlatOn_region. Review by the session that wrote the Lean, not an independent one."
+      }
+    ]
+  }
+}

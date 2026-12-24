@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mesland-rennie2024",
+  "type": "article",
+  "title": "Curvature and Weitzenböck formula for the Podleś quantum sphere",
+  "author": [
+    {
+      "family": "Mesland",
+      "given": "Bram"
+    },
+    {
+      "family": "Rennie",
+      "given": "Adam"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2406.18483",
+  "note": "ACCESS: full read. arXiv:2406.18483v1 [math.QA], 2024, read from the owner's upload of 2026-12-14 (PDF not committed here); journal venue not verified. Used: Thm 5.5 (D^2 = Delta^S + c∘σ(R^S)), Prop 5.6 (spinor curvature diag(q^2, q^-2)/(q^2+q^-2)), Prop 4.3 (scalar curvature r), Rem 5.8."
+}

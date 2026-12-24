@@ -83,10 +83,14 @@ for _d in (_COMP, _COMP / "substrate", _COMP / "hecke", _COMP / "habiro"):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from q_parameter import q_at  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -105,17 +109,14 @@ from chi_free_via_lr import chi_free_lr, load_nucleon_chi  # noqa: E402
 # LR-path validation, not a consumer of it.
 from chi_free_via_frobenius import chi_free_frobenius  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
-
-q0 = q_at(80)
-M_E = mp.mpf(str(M_E_MEV))
+q0 = q_at(85)
+M_E = mp.mpf(fmt_datum(M_E_MEV, 11))
 
 B_AME = {
-    "D":   mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
-    "T":   mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
-    "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
-    "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION)),
+    "D":   mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)),
+    "T":   mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+    "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+    "4He": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
     "5Li": mp.mpf(str(AME_B_LI5_MEV_VALIDATION)),
     "6Li": mp.mpf(str(AME_B_LI6_MEV_VALIDATION)),
 }
@@ -130,7 +131,7 @@ LARGE_A_ATOM_WITNESS = {
     "5Li": "chi-lithium-5-h15-at-q0-50dps-matrix-m.witness.json",
     "6Li": "chi-lithium-6-h18-at-q0-50dps-matrix-m.witness.json",
 }
-LARGE_A_ZN = {"5Li": (3, 2), "6Li": (3, 3)}
+LARGE_A_ZN = {_lab: _nuclide(_lab).zn for _lab in ("5Li", "6Li")}
 HE4_FREE_WITNESS = "chi-helium-4-free-h12-at-q0-50dps.witness.json"
 A_OF = {"D": 2, "T": 3, "3He": 3, "4He": 4, "5Li": 5, "6Li": 6}
 ATOMS = ["D", "T", "3He", "4He", "5Li", "6Li"]
@@ -642,7 +643,7 @@ def main() -> int:
     wb.add_assertion(
         "me_S_A_req_internal_identity_T",
         computed=fmt(me_S["T"] * res["T"]["A_req"]),
-        expected=fmt(B_AME["T"]), tolerance="1e-40",
+        expected=fmt_datum(B_AME["T"], 8), tolerance="1e-40",
         source="m_e·S × 𝒜 = B_AME, the defining identity, checked at T. "
                "Replaces `erratum_T_me_S_matches_A_column`, which compared "
                "this convention-D m_e·S(T) against the 2026-07-13 audit's "

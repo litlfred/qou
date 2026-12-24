@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "czakon2005",
+  "type": "article-journal",
+  "title": "The Four-Loop QCD Beta-Function and Anomalous Dimensions",
+  "author": [
+    {
+      "family": "Czakon",
+      "given": "M."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "710",
+  "page": "485-498",
+  "DOI": "10.1016/j.nuclphysb.2005.01.012",
+  "URL": "https://doi.org/10.1016/j.nuclphysb.2005.01.012",
+  "note": "arXiv:hep-ph/0411261"
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit",
+    "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/reeb-hodge-continuum-maxwell-limit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "60b255a7bd81",
+          "ts": "f4cede263260",
+          "lean": "229d9a74c457",
+          "lean_statement": "edd27e881ea4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-C-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:02.245Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "Class B (narrow but real): items 1, 3, 4 and the continuity + Poynting parts of item 2 match reeb_hodge_continuum_maxwell_limit (reeb-hodge-continuum-maxwell-limit.lean) in the stated generality (CommRing R, DiscreteCellComplex with d1*d0=0, d2*d1=0, star2ᵀ=star2; Field K with ε0,μ0,γ,a,q ≠ 0 and μ0*ε0 = γ^2/a^2; defs reebStar*/poly4/reebDiscreteLap3D checked in CartanMaxwellContinuumLimit.lean:466-521; no sorry). But the .md item 2 asserts the discrete curl identity 'for every H ∈ C^2(F)', while the lean.ref conjunct is only the instance H = star2 B: 'dotProduct E_field (X.d1.transpose.mulVec (star2.mulVec B)) - dotProduct (X.d1.mulVec E_field) (star2.mulVec B) = 0'. The general lemma discrete_ibp_curl (CartanMaxwellContinuumLimit.lean:434, '(H : F → R)') exists but is not what the referenced theorem states. Narrative proof is explanatory and correct. Fix: in clause 2 of the package, state '∀ H : F → R, dotProduct E_field (X.d1.transpose.mulVec H) - dotProduct (X.d1.mulVec E_field) H = 0' (proof: fun H => X.discrete_ibp_curl E_field H)."
+      },
+      {
+        "field_hash": {
+          "md": "60b255a7bd81",
+          "ts": "f4cede263260",
+          "lean": "ad347d094c8e",
+          "lean_statement": "a5ad81b3d892"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-R1-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:28:01.240Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "evidence": "Sibling reeb-hodge-continuum-maxwell-limit.lean reeb_hodge_continuum_maxwell_limit: 4 conjuncts = items 1-4. DiscreteCellComplex carries only d1*d0=0, d2*d1=0 (the .md hypotheses). Item 2 needs 'star2.transpose = star2' and the Faraday/Ampere hypotheses as in .md; item 3 'a ^ 2 * poly4SecondDeriv c2 c3 c4 x + 2 * c4 * a ^ 4'; item 4 over Field with nonzero ε0 μ0 γ a q and 'μ0 * ε0 = γ ^ 2 / a ^ 2', reebStar*/reebDiscreteLap3D defined as the .md cell ratios and difference quotient. lean-verify exit 0, sorry-free. Narrative prf derives each item (d∘d=0, transpose adjointness, odd-power cancellation). Minor: prf has no opening mechanism paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "9ab72e3b2b6c",
+          "ts": "7cabec18b090",
+          "lean": "ad347d094c8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:22:03.000Z",
+        "reviewed_sha": "6446cd406f70d5b2efdb0d4383fefaf92b025f61",
+        "agreement": "agree",
+        "evidence": "QOU.QuantumNetworks.reeb_hodge_continuum_maxwell_limit (sibling .lean) is a 4-conjunct package, one per item, over the same scope as the .md (CommRing R, DiscreteCellComplex with only d1*d0=0, d2*d1=0; Field K with eps0,mu0,gamma,a,q != 0). Item 1: B:=d1 A, E_field:=-d0 phi - A_dot, B_dot:=d1 A_dot; d2 B=0, d1 E_field+B_dot=0; gauge phi-chi_dot, A+d0 chi, A_dot+d0 chi_dot leaves B and E_field fixed (discrete_gauss_magnetic_and_faraday, discrete_gauge_invariance). Item 2: hyps star2^T=star2, d1 E+B_dot=0, d1^T(star2 B)-star1 E_dot=J; conclusions d0^T(star1 E_dot)+d0^T J=0, 'forall H : F -> R' curl IBP (the 2026-12-07 H=star2 B narrowing is fixed), Poynting identity exactly as displayed. Item 3: poly4 second difference = a^2 poly4SecondDeriv + 2 c4 a^4 over CommRing. Item 4: reebStar1Parallel/Transverse defined as eps0*a^2/(a/q), eps0*(a^2/q)/a; = q eps0 a, q^-1 eps0 a, ratio q^2, ratio 1 at q=1; under mu0 eps0=gamma^2/a^2 star2par/star1perp=(a/gamma)^2/a^2, star2perp/star1perp=q^2(a/gamma)^2/a^2; reebDiscreteLap3D - reebContinuumLap3D = 2(cx4+cy4+q^2 cz4)a^2 on poly4Sep3D. q=1/cubic reduction is the immediate specialisation. Narrative proof follows the Lean step for step (associativity + d1d0=d2d1=0; transpose of d1d0=0, adjointness, substitution with star2 symmetry; binomial cancellation; field_simp + item 3 per coordinate). New closing paragraph: its one mathematical claim (U_AB -> g_A U_AB g_B^-1, a -> g a leaves the quantum pressure unchanged) is part (b) of prop:twisted-discrete-quantum-pressure, proved by conjunct 2 of QOU.FluidDynamics.TwistedQuantumPressure.twisted_quantum_pressure (tqp kappa (gaugeU g U) (g*a) A = tqp kappa U a A, g : V -> K^x); citation accurate. No sorry/admit/axiom in the sibling .lean, CartanMaxwellContinuumLimit.lean or TwistedQuantumPressure.lean (grep).",
+        "notes": "Independent reviewer (did not author). Minor, not blocking, both in the new closing paragraph: (1) 'couples to it' / 'the multiplicative form ... of the gauge transformation' identifies item 1's additive gauge (A, chi) with the multiplicative twist gauge (U, g) via the Peierls/exponential reading; no Lean states that bridge (the ring-first Lean has no exponential), so it reads as interpretation, not a proved claim. (2) 'one unit U_e per edge': in the cited prop U : V x V -> K is indexed by vertex pairs and need not be a unit; 'one element U_AB per edge' would match it. Statement .md never defines star2,par/star2,perp (only the proof does); exposition only."
+      }
+    ]
+  }
+}

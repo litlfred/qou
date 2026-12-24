@@ -46,23 +46,13 @@ from pathlib import Path
 from mpmath import mp
 
 # ── q parameter (canonical source) ───────────────────────────
-# `mp` here is the mpmath CONTEXT (`from mpmath import mp`), so `mp.dps`
-# is the correct spelling. Raised before the fallback below: that branch
-# reconstructs q0 from a 16-digit literal and binds module-level q0/qi0/HA
-# used throughout, so at the default 15 dps the whole module would run
-# off a 53-bit q0 whenever q_parameter is unavailable.
-mp.dps = 50
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 
-try:
-    from q_parameter import Q as q0, Q_INV as qi0, HA
-except ImportError:
-    # Fallback: derive from CODATA (Vol(4₁)/m_μ/m_e)
-    _V = mp.mpf("2.029883212819307"); _R = mp.mpf("206.768283")  # noqa: P31 — display-only q_0 reconstruction in __main__ block; live value from q_parameter.Q
-    _h = mp.sqrt(_V / _R); q0 = mp.mpf(1) / (mp.mpf(1) - _h)
-    qi0 = mp.mpf(1) / q0; HA = q0 - qi0
+from q_parameter import Q_MP as q0, Q_INV_MP as qi0, HA_MP as HA  # noqa: E402
 
 # ── Hecke algebra H₃(q) engine ──────────────────────────────
-# Elements are dicts: {word_tuple: float_coefficient}
+# Elements are dicts: {word_tuple: mpf_coefficient}
 # word = tuple of generator indices (0 or 1)
 # Empty tuple = identity 𝟏
 
@@ -70,14 +60,16 @@ NF_BASIS = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
 NF_NAMES = ["γ", "σ₀", "σ₁", "L₊", "L₋", "e⁻"]
 NF_LATEX = [r"\gamma", r"\sigma_0", r"\sigma_1", r"L_+", r"L_-", r"e^-"]
 
+_ZERO_TOL = mp.mpf("1e-40")
+
 def hecke_mul(terms1, terms2):
     """Multiply two H₃(q) elements (concatenate words)."""
     result = {}
     for w1, c1 in terms1.items():
         for w2, c2 in terms2.items():
             w = w1 + w2
-            result[w] = result.get(w, 0.0) + c1 * c2
-    return {w: c for w, c in result.items() if abs(c) > 1e-15}
+            result[w] = result.get(w, mp.mpf(0)) + c1 * c2
+    return {w: c for w, c in result.items() if abs(c) > _ZERO_TOL}
 
 
 def reduce_nf(terms):
@@ -87,7 +79,7 @@ def reduce_nf(terms):
         changed = False
         new_terms = {}
         for word, coeff in terms.items():
-            if abs(coeff) < 1e-15:
+            if abs(coeff) < _ZERO_TOL:
                 continue
             done = False
 
@@ -98,8 +90,8 @@ def reduce_nf(terms):
                     pre, suf = word[:pos], word[pos + 2:]
                     w1 = pre + (i,) + suf
                     w2 = pre + suf
-                    new_terms[w1] = new_terms.get(w1, 0.0) + coeff * HA
-                    new_terms[w2] = new_terms.get(w2, 0.0) + coeff
+                    new_terms[w1] = new_terms.get(w1, mp.mpf(0)) + coeff * HA
+                    new_terms[w2] = new_terms.get(w2, mp.mpf(0)) + coeff
                     done = changed = True
                     break
 
@@ -117,30 +109,30 @@ def reduce_nf(terms):
                     old_trip = (a, b, a)
                     if new_trip < old_trip:
                         nw = word[:pos] + new_trip + word[pos + 3:]
-                        new_terms[nw] = new_terms.get(nw, 0.0) + coeff
+                        new_terms[nw] = new_terms.get(nw, mp.mpf(0)) + coeff
                         done = changed = True
                         break
 
             if not done:
-                new_terms[word] = new_terms.get(word, 0.0) + coeff
+                new_terms[word] = new_terms.get(word, mp.mpf(0)) + coeff
 
-        terms = {w: c for w, c in new_terms.items() if abs(c) > 1e-15}
+        terms = {w: c for w, c in new_terms.items() if abs(c) > _ZERO_TOL}
 
     return terms
 
 
 def to_nf_vector(terms):
     """Extract NF coefficients as a 6-element list."""
-    return [terms.get(b, 0.0) for b in NF_BASIS]
+    return [terms.get(b, mp.mpf(0)) for b in NF_BASIS]
 
 
 def nf_net(vec):
-    return sum(vec)
+    return sum(vec, mp.mpf(0))
 
 
 def basis_element(idx):
     """Return H₃(q) element for the idx-th NF basis element."""
-    return {NF_BASIS[idx]: 1.0}
+    return {NF_BASIS[idx]: mp.mpf(1)}
 
 
 # ── Knot operators as braid words ────────────────────────────
@@ -173,7 +165,7 @@ KNOT_PHYS = {
 def apply_operator(K1_idx, op_word, K2_idx):
     """Compute NF(b_{K1} · β(T) · b_{K2}) in H₃(q)."""
     elem1 = basis_element(K1_idx)
-    op = {op_word: 1.0} if op_word else {(): 1.0}
+    op = {op_word: mp.mpf(1)} if op_word else {(): mp.mpf(1)}
     elem2 = basis_element(K2_idx)
 
     product = hecke_mul(hecke_mul(elem1, op), elem2)
@@ -188,7 +180,7 @@ def apply_operator(K1_idx, op_word, K2_idx):
 if __name__ == "__main__":
     print("=" * 72)
     print("  KNOT OPERATOR ACTION TABLE")
-    print(f"  q₀ = {q0:.10f},  HA = q−q⁻¹ = {HA:.10f}")
+    print(f"  q₀ = {mp.nstr(q0, 12)},  HA = q−q⁻¹ = {mp.nstr(HA, 12)}")
     print("=" * 72)
 
     results = {}
@@ -218,17 +210,17 @@ if __name__ == "__main__":
                 pair_name = f"{NF_NAMES[i]}·{NF_NAMES[j]}"
                 line = f"  {pair_name:12s}"
                 for v in vec:
-                    line += f" | {v:>8.3f}"
-                line += f" | {net:>8.3f}"
+                    line += f" | {mp.nstr(v, 5):>8s}"
+                line += f" | {mp.nstr(net, 5):>8s}"
                 print(line)
 
                 op_results[f"{NF_NAMES[i]}*{NF_NAMES[j]}"] = {
-                    "nf": vec,
-                    "net": net,
-                    "has_electron": abs(vec[5]) > 1e-10,
-                    "has_negative": any(v < -1e-10 for v in vec),
-                    "demand": [NF_NAMES[k] for k in range(6) if vec[k] < -1e-10],
-                    "supply": [NF_NAMES[k] for k in range(6) if vec[k] > 1e-10],
+                    "nf": [mp.nstr(v, 25) for v in vec],
+                    "net": mp.nstr(net, 25),
+                    "has_electron": abs(vec[5]) > mp.mpf("1e-10"),
+                    "has_negative": any(v < -mp.mpf("1e-10") for v in vec),
+                    "demand": [NF_NAMES[k] for k in range(6) if vec[k] < -mp.mpf("1e-10")],
+                    "supply": [NF_NAMES[k] for k in range(6) if vec[k] > mp.mpf("1e-10")],
                 }
 
         results[op_name] = op_results
@@ -242,14 +234,14 @@ if __name__ == "__main__":
         pairs_with_e = []
         for pair_key, data in results[op_name].items():
             if data["has_electron"]:
-                pairs_with_e.append((pair_key, data["nf"][5]))
+                pairs_with_e.append((pair_key, mp.mpf(data["nf"][5])))
         print(f"\n  {op_name} ({KNOT_PHYS[op_name]}):")
         if not pairs_with_e:
             print("    No pairs produce e⁻ channel")
         else:
             print(f"    {len(pairs_with_e)} / 36 pairs produce e⁻:")
             for pk, ev in sorted(pairs_with_e, key=lambda x: -abs(x[1]))[:10]:
-                print(f"      {pk:12s}  e⁻ coeff = {ev:+.6f}")
+                print(f"      {pk:12s}  e⁻ coeff = {mp.nstr(ev, 8)}")
             if len(pairs_with_e) > 10:
                 print(f"      ... and {len(pairs_with_e) - 10} more")
 
@@ -262,15 +254,15 @@ if __name__ == "__main__":
         pairs_with_demand = []
         for pair_key, data in results[op_name].items():
             if data["has_negative"]:
-                pairs_with_demand.append((pair_key, data["demand"], data["nf"]))
+                pairs_with_demand.append((pair_key, data["demand"], [mp.mpf(x) for x in data["nf"]]))
         print(f"\n  {op_name} ({KNOT_PHYS[op_name]}):")
         if not pairs_with_demand:
             print("    No pairs have negative coefficients (no demand)")
         else:
             print(f"    {len(pairs_with_demand)} / 36 pairs have demand:")
             for pk, dem, nf in pairs_with_demand[:8]:
-                neg_str = ", ".join(f"{NF_NAMES[k]}={nf[k]:+.3f}"
-                                   for k in range(6) if nf[k] < -1e-10)
+                neg_str = ", ".join(f"{NF_NAMES[k]}={mp.nstr(nf[k], 5)}"
+                                   for k in range(6) if nf[k] < -mp.mpf("1e-10"))
                 print(f"      {pk:12s}  demand: [{neg_str}]")
             if len(pairs_with_demand) > 8:
                 print(f"      ... and {len(pairs_with_demand) - 8} more")
@@ -294,11 +286,11 @@ if __name__ == "__main__":
         # Compute σ₀ · T · σ₀ (single-crossing term; not a photon under def:photon)
         vec = apply_operator(1, op_word, 1)
         net = nf_net(vec)
-        has_e = "YES" if abs(vec[5]) > 1e-10 else "no"
+        has_e = "YES" if abs(vec[5]) > mp.mpf("1e-10") else "no"
         line = f"  {op_name:10s}"
         for v in vec:
-            line += f" | {v:>8.3f}"
-        line += f" | {net:>8.3f} | {has_e:>4s}"
+            line += f" | {mp.nstr(v, 5):>8s}"
+        line += f" | {mp.nstr(net, 5):>8s} | {has_e:>4s}"
         print(line)
 
     # ── Write witness ─────────────────────────────────────────
@@ -310,7 +302,7 @@ if __name__ == "__main__":
             "Demonstrates multi-channel pair production and demand profiles."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "parameters": {"q0": q0, "HA": HA},
+        "parameters": {"q0": mp.nstr(q0, 50), "HA": mp.nstr(HA, 25)},
         "nf_basis": NF_NAMES,
         "operators": list(KNOT_OPERATORS.keys()),
         "results": results,
@@ -320,5 +312,5 @@ if __name__ == "__main__":
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__)  # scriptHash/scriptCommitSha
     witness["scriptFile"] = Path(__file__).name
     out_path = Path(__file__).with_suffix(".witness.json")
-    out_path.write_text(json.dumps(witness, indent=2, default=float))
+    out_path.write_text(json.dumps(witness, indent=2, default=str))
     print(f"\n  Witness written to {out_path.name}")

@@ -45,17 +45,18 @@ def main() -> int:
     from qou_substrate.constants import q_at, q_muon_at
     from qbeta_utils import substrate_ladder_quantities, c3_target_at
     from substrate import codata_constants as C
-    # The Φ_b evaluator module sets mp.mp.dps = 35 at IMPORT time, and the
-    # substrate-regime module was validated at dps = 40 (its 10/10 battery).
-    # Import them here (after set_compute_dps()) and then re-pin dps to the
-    # validated substrate value so the contour quadrature matches the regime
-    # the b-map was checked in. (Gotcha: importing these before this line
-    # would silently drop dps to 35.)
+    # The Φ_b evaluator module sets working precision to 35 at import time, and
+    # the substrate-regime module was validated at 40 dps (its 10/10 battery).
+    # Import them first, then enter a scoped 40-dps workdps context so the
+    # contour quadrature matches the validated regime without mutating global dps.
     from phi_b_evaluator import phi_b  # noqa: E402  (validated contour evaluator)
     from phi_b_substrate_regime import b_substrate  # noqa: E402  (substrate b-map)
 
-    mp.mp.dps = 40  # validated substrate-regime working precision (arg b = +π/4)
+    with mp.workdps(40):
+        return _main(q_at, q_muon_at, substrate_ladder_quantities, c3_target_at, C, phi_b, b_substrate)
 
+
+def _main(q_at, q_muon_at, substrate_ladder_quantities, c3_target_at, C, phi_b, b_substrate) -> int:
     me = mp.mpf(str(C.M_E_MEV))
     Qcod = mp.mpf(str(C.Q_BETA_MEV))
     Vol41 = 2 * mp.clsin(2, mp.pi / 3)
@@ -149,7 +150,10 @@ def main() -> int:
     ]
     # Consumed sibling reference (cited, NOT recomputed): #3826's exact-integer
     # 3d-index engine reports the substrate tetrahedron index I_Δ(0,0)(e^{-t}).
-    consumed_3826_I_Delta_0_0 = mp.mpf("0.192278982353")
+    import json as _json_c3
+    from pathlib import Path as _Path_c3
+    _tet_wit = _json_c3.loads((_Path_c3(__file__).resolve().parents[1] / "probes" / "qbeta-g3-tetrahedron-index-exact.witness.json").read_text(encoding="utf-8"))
+    consumed_3826_I_Delta_0_0 = mp.mpf(str(_tet_wit["data"]["substrate"]["I_delta_00"]))
 
     # The ONLY fit-free datum computable here with in-repo infra is the LOCAL
     # scale-invariant quasi-period readout qpRatio (proved solution-independent

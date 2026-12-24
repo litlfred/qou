@@ -114,7 +114,7 @@ def main() -> None:
         "schema": "witness/v1-informal",
         "description": "charm_mass_tower_probe: continuant-ratio tower_law vs "
                        "observed charm/light hierarchy (derive-then-check).",
-        "producer": "computations/charm_mass_tower_probe.py",
+        "scriptFile": "computations/charm_mass_tower_probe.py",
         "consumes": ["conj:complex-mass-constituent-functional"],
         "precision": {
             "engine": "mpmath",

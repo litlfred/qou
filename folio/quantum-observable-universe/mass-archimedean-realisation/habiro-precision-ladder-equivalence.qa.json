@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ac3b934cb01a",
+          "ts": "2d3b7b586d0e",
+          "lean": "21f152165534",
+          "lean_statement": "0f9657b36a30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:18:40.879Z",
+        "reviewed_sha": "44cdbd8e820887bdc3f820e2cbd098c80c4e92f4",
+        "notes": "Commentary sentence: hbar_q := q - q^{-1} renamed h and 'universal aether Planck quantum' renamed 'skein step' (owner card 2026-12-22). The statement's formal content and the Lean are unchanged."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:18:40.879Z"
+}

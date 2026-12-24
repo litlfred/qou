@@ -13,6 +13,10 @@
   "label": "prop:chirality-writhe-ribbon-derivation",
   "kind": "proposition",
   "title": "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-chirality-self-pairing-values"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-chirality-writhe-ribbon-derivation"
   ],
@@ -29,7 +33,7 @@
     "derivation",
     "term-5"
   ],
-  "leanRef": "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
+  "leanRef": "qou:QOU.SchurWeyl.JucysMurphySpectrum.ribbon_framed_trace_remainder",
   "text": "chirality-writhe-ribbon-derivation.md",
   "provenance": "authored"
 }

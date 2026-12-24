@@ -19,6 +19,13 @@ reduced mod p, and the Jordan expansion reproduces direct M^m for m = 2,4,5.
 No float anywhere.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, sys
 from math import comb
 from pathlib import Path
@@ -160,6 +167,8 @@ if __name__ == "__main__":
             r = analyse(N, p, z); r.update({"N": N, "p": p, "w": z})
             if not r["split"]:
                 continue
-            print(json.dumps(r), flush=True); res["rows"].append(r); got += 1
+            print(json.dumps(r, default=_mpf_strict_json_default), flush=True); res["rows"].append(r); got += 1
             if got == 2: break
-    (HERE / f"jordan-structure-N{sys.argv[1]}-{sys.argv[2]}.result.json").write_text(json.dumps(res, indent=1))
+    res["q0Anchor"] = "independent"
+    res["q0AnchorReason"] = "root-of-unity transfer-matrix Jordan block structure; no real substrate q_0"
+    atomic_write_json(HERE / f"jordan-structure-N{sys.argv[1]}-{sys.argv[2]}.result.json", res, indent=1, ensure_ascii=True)

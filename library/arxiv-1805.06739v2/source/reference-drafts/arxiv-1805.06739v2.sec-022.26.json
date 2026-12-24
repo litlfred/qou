@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.26",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "H. Freudenthal, Lie groups in the foundation of geometry, Adv. Math. 1 (1964) 145-190.",
+  "issued": {
+    "date-parts": [
+      [
+        1964
+      ]
+    ]
+  }
+}

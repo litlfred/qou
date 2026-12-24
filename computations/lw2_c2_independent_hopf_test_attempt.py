@@ -42,6 +42,13 @@ Output: lw2-c2-independent-hopf-test-attempt.witness.json
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -76,7 +83,11 @@ def _git_head() -> str:
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = q_at(COMPUTE_DPS)
     q = q0
     qi = 1 / q
@@ -305,7 +316,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
     print("=" * 78)
     print(" lw(2) c=2 INDEPENDENT-object test attempt (Hopf link σ₁²)")

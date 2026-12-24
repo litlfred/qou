@@ -91,8 +91,8 @@ def main():
     tr_M_qi = meson_braid_trace(1 / q0)  # bar-dual
 
     print(f"Meson braid M₊ = (σ₁σ₂)²σ₂σ₁ on V_(2,1):")
-    print(f"  tr(M₊; q₀) = {float(tr_M_q0):.10f}  (near-antiparallel)")
-    print(f"  tr(M₊; q₀⁻¹) = {float(tr_M_qi):.10f}  (bar-dual)")
+    print(f"  tr(M₊; q₀) = {mp.nstr(tr_M_q0, 12)}  (near-antiparallel)")
+    print(f"  tr(M₊; q₀⁻¹) = {mp.nstr(tr_M_qi, 12)}  (bar-dual)")
     print()
 
     # === 2. Duality spectral approach ===
@@ -118,9 +118,9 @@ def main():
     tr_product = product[0, 0] + product[1, 1]
 
     print(f"Inverse meson M₋ on V_(2,1):")
-    print(f"  tr(M₋) = {float(tr_M_minus):.10f}")
-    print(f"  det(M₋) = {float(det_M_minus):.10f}")
-    print(f"  tr(M₊·M₋) = {float(tr_product):.10f} (should be 2 if M₋=M₊⁻¹)")
+    print(f"  tr(M₋) = {mp.nstr(tr_M_minus, 12)}")
+    print(f"  det(M₋) = {mp.nstr(det_M_minus, 12)}")
+    print(f"  tr(M₊·M₋) = {mp.nstr(tr_product, 12)} (should be 2 if M₋=M₊⁻¹)")
     print()
 
     # === 3. Spectral ladder on the DUAL ===
@@ -130,15 +130,15 @@ def main():
     tr_sq = M_sq[0, 0] + M_sq[1, 1]
     det_sq = M_sq[0, 0] * M_sq[1, 1] - M_sq[0, 1] * M_sq[1, 0]
     print(f"Meson squared M₊²:")
-    print(f"  tr(M₊²) = {float(tr_sq):.10f}")
-    print(f"  det(M₊²) = {float(det_sq):.10f}")
+    print(f"  tr(M₊²) = {mp.nstr(tr_sq, 12)}")
+    print(f"  det(M₊²) = {mp.nstr(det_sq, 12)}")
 
     # M₊² has eigenvalues λ², where λ are eigenvalues of M₊
     # If M₊ eigenvalues are e^{±iθ}, then M₊² has e^{±2iθ}
     # tr(M₊) = 2cos(θ) = -1.044 → cos(θ) = -0.522 → θ ≈ 2.12
     # tr(M₊²) = 2cos(2θ) = 2(2cos²θ-1) = 2(2×0.272-1) = 2(-0.455) = -0.910
     # That matches!
-    print(f"  Expected: 2(2cos²θ-1) = {float(2*(2*(tr_M_q0/2)**2-1)):.10f}")
+    print(f"  Expected: 2(2cos²θ-1) = {mp.nstr(2*(2*(tr_M_q0/2)**2-1), 12)}")
     print()
 
     # === 4. KEY IDEA: The mass ratio involves σ₁ⁿ (quark braids), ===
@@ -158,9 +158,9 @@ def main():
     # FULL trace to (2,1)-character-only?
     # R_block = full_ratio × (9/5)² / base
     R_block = markov_ratio * seifert_sq / base
-    print(f"Full Markov ratio |tr₅/tr₃| = {float(markov_ratio):.15f}")
-    print(f"Full × (9/5)² = {float(markov_ratio * seifert_sq):.10f}")
-    print(f"R_block = full×(9/5)²/base = {float(R_block):.15f}")
+    print(f"Full Markov ratio |tr₅/tr₃| = {mp.nstr(markov_ratio, 17)}")
+    print(f"Full × (9/5)² = {mp.nstr(markov_ratio * seifert_sq, 12)}")
+    print(f"R_block = full×(9/5)²/base = {mp.nstr(R_block, 17)}")
     print()
 
     # The actual mass ratio uses a DIFFERENT decomposition:
@@ -170,26 +170,26 @@ def main():
 
     from mpmath import log
     # If m_K/m_π = χ₂₁(σ₁⁵) × (9/5)^x, what is x?
-    x_exact = float(log(target / chi5) / log(mpf(9) / 5))
-    print(f"Exact Seifert exponent: (9/5)^x with x = {x_exact:.10f}")
-    print(f"x - 2 = {x_exact - 2:.10e}")
-    print(f"x = 2 + {x_exact - 2:.6e}")
+    x_exact = log(target / chi5) / log(mpf(9) / 5)
+    print(f"Exact Seifert exponent: (9/5)^x with x = {mp.nstr(x_exact, 12)}")
+    print(f"x - 2 = {mp.nstr(x_exact - 2, 12)}")
+    print(f"x = 2 + {mp.nstr(x_exact - 2, 8)}")
     print()
 
     # The deviation δx = x - 2 from the integer exponent:
     delta_x = x_exact - 2
     # Can δx be expressed in terms of u?
-    print(f"δx / u = {delta_x / float(u):.6f}")
-    print(f"δx / u² = {delta_x / float(u ** 2):.6f}")
-    print(f"δx / h² = {delta_x / float(h ** 2):.6f}")
-    print(f"δx / ℏ² = {delta_x / float(hbar ** 2):.6f}")
+    print(f"δx / u = {mp.nstr(delta_x / u, 8)}")
+    print(f"δx / u² = {mp.nstr(delta_x / (u ** 2), 8)}")
+    print(f"δx / h² = {mp.nstr(delta_x / (h ** 2), 8)}")
+    print(f"δx / ℏ² = {mp.nstr(delta_x / (hbar ** 2), 8)}")
     print()
 
     # Check: does δx = c × h² for some rational c?
-    c_h2 = delta_x / float(h ** 2)
-    print(f"If δx = c·h²: c = {c_h2:.10f}")
-    print(f"  c ≈ 1/600 = {1/600:.10f}")
-    print(f"  c ≈ 1/(4·[3]_q!) = {1/(4*float((q0**3-q0**(-3))/h*(q0**2-q0**(-2))/h)):.10f}")
+    c_h2 = delta_x / (h ** 2)
+    print(f"If δx = c·h²: c = {mp.nstr(c_h2, 12)}")
+    print(f"  c ≈ 1/600 = {mp.nstr(mpf(1) / 600, 12)}")
+    print(f"  c ≈ 1/(4·[3]_q!) = {mp.nstr(1 / (4 * ((q0**3-q0**(-3))/h * (q0**2-q0**(-2))/h)), 12)}")
     print()
 
     # === 5. ALTERNATIVE: R as a function of the full Wedderburn sum ===
@@ -197,8 +197,8 @@ def main():
     # Sum_full(5)/Sum_full(3) vs chi_21(5)/chi_21(3)
 
     # Define correction C = (R_exact - 1)
-    C = float(R_exact - 1)
-    print(f"=== CORRECTION C = R-1 = {C:.15e} ===")
+    C = R_exact - 1
+    print(f"=== CORRECTION C = R-1 = {mp.nstr(C, 17)} ===")
     print()
 
     # Test: C = (sym+antisym contribution to tr₅) / base
@@ -207,10 +207,10 @@ def main():
     y3 = q0 ** 3 / qf3
     y111 = qi_val ** 3 / qf3
 
-    sym5 = float(y3 * q0 ** 5)
-    antisym5 = float(y111 * (-qi_val) ** 5)
-    sym3 = float(y3 * q0 ** 3)
-    antisym3 = float(y111 * (-qi_val) ** 3)
+    sym5 = y3 * q0 ** 5
+    antisym5 = y111 * (-qi_val) ** 5
+    sym3 = y3 * q0 ** 3
+    antisym3 = y111 * (-qi_val) ** 3
 
     # The (3)+(1,1,1) block ratio minus the (2,1)-only ratio
     # full_ratio = (std + sym + antisym)/(std3 + sym3 + antisym3)
@@ -218,27 +218,27 @@ def main():
     # This comparison is hard because normalizations differ.
 
     # Instead: is C proportional to the ANTISYMMETRIC block contribution?
-    print(f"Antisymmetric block at n=5: y₁₁₁·(-q⁻⁵) = {antisym5:.10e}")
-    print(f"Antisymmetric block at n=3: y₁₁₁·(-q⁻³) = {antisym3:.10e}")
-    print(f"C / |antisym5| = {C / abs(antisym5):.10f}")
-    print(f"C / (sym5 + antisym5) = {C / (sym5 + antisym5):.10e}")
+    print(f"Antisymmetric block at n=5: y₁₁₁·(-q⁻⁵) = {mp.nstr(antisym5, 12)}")
+    print(f"Antisymmetric block at n=3: y₁₁₁·(-q⁻³) = {mp.nstr(antisym3, 12)}")
+    print(f"C / |antisym5| = {mp.nstr(C / fabs(antisym5), 12)}")
+    print(f"C / (sym5 + antisym5) = {mp.nstr(C / (sym5 + antisym5), 12)}")
     print()
 
     # Test: C = y₃ × h² × something?
-    print(f"y₃ = {float(y3):.10f}")
-    print(f"y₁₁₁ = {float(y111):.10f}")
-    print(f"C / y₃ = {C / float(y3):.10e}")
-    print(f"C / y₁₁₁ = {C / float(y111):.10e}")
-    print(f"C / (y₃·h²) = {C / float(y3 * h ** 2):.10f}")
-    print(f"C / (y₁₁₁·h²) = {C / float(y111 * h ** 2):.10f}")
+    print(f"y₃ = {mp.nstr(y3, 12)}")
+    print(f"y₁₁₁ = {mp.nstr(y111, 12)}")
+    print(f"C / y₃ = {mp.nstr(C / y3, 12)}")
+    print(f"C / y₁₁₁ = {mp.nstr(C / y111, 12)}")
+    print(f"C / (y₃·h²) = {mp.nstr(C / (y3 * h ** 2), 12)}")
+    print(f"C / (y₁₁₁·h²) = {mp.nstr(C / (y111 * h ** 2), 12)}")
 
     wb.set_description(
         "Meson Habiro expansion + duality analysis. "
-        f"Seifert exponent x = {x_exact:.6f} (deviation δx = {delta_x:.6e} from 2). "
+        f"Seifert exponent x = {mp.nstr(x_exact, 8)} (deviation δx = {mp.nstr(delta_x, 7)} from 2). "
         "Correction C = R-1 analyzed via Wedderburn block decomposition."
     )
-    wb.add_data("seifert_exponent", {"x": x_exact, "delta_x": delta_x})
-    wb.add_data("correction", {"C": C, "four_u_sq": float(4 * u ** 2)})
+    wb.add_data("seifert_exponent", {"x": mp.nstr(x_exact, 25), "delta_x": mp.nstr(delta_x, 25)})
+    wb.add_data("correction", {"C": mp.nstr(C, 25), "four_u_sq": mp.nstr(4 * u ** 2, 25)})
     wb.add_assertion("R_near_1", computed=fabs(R_exact - 1), expected=0,
                      tolerance=0.001, source="R = target/base ≈ 1")
     wb.save()

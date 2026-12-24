@@ -6,7 +6,12 @@ data:*
 1. *an antisymmetrisation $\pi_3 \colon W \otimes W \otimes W \twoheadrightarrow \Lambda^3 W$,
    an epimorphism;*
 2. *a flavour volume constraint, an isomorphism $\varepsilon_3 \colon \Lambda^3 W \cong \mathbf{1}$;*
-3. *non-self-duality: $\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0$.*
+3. *(generator observability, the quadratic case of condition 3(b) for $W$) for every non-degenerate coform
+   $\eta_W \colon \mathbf{1} \to W \otimes W$, the vacuum algebra $R\langle \tau(W)\rangle/(\tau(\eta_W))$ is Noetherian;*
+4. *(colour vacuum ring, the colour case of condition 3(b)) with $w = \tau(\varepsilon_3^{-1}) \in \tau(W)^{\otimes 3}$ the
+   transcribed volume form, the :defterm[colour vacuum ring]{#colour-vacuum-ring}
+   $R\langle \tau(W)\rangle/(\partial_1 w, \dots, \partial_n w)$, the derivation-quotient algebra of $w$
+   \cite{dubois-violette2007-multilinear}, is Noetherian and Koszul.*
 
 *Condition (iii) of the definition of a quantum observable universe, $\Lambda^2 V \cong \mathbf{1}$,
 is kept unchanged for the fundamental $V$.*
@@ -21,25 +26,27 @@ is kept unchanged for the fundamental $V$.*
 
 **Why each clause is there.** At the level of a fibre of dimension $n$, the volume constraint
 $\Lambda^3 W \cong \mathbf{1}$ is consistent only with $n = 3$ under the classical count, as $\Lambda^2 V \cong \mathbf{1}$ is
-with $\dim V = 2$ (for $V$ the rank is carried by :refterm[N46]{#named-choice-n46}, for $W$ by the datum :refterm[N34]{#named-choice-n34}); the two constraints cannot hold on one fibre, so $V$ and $W$ are different
+with $\dim V = 2$ (for $V$ the rank is carried by the [Noetherian vacuum algebra](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}), for $W$ by clause 4, as explained below); the two constraints cannot hold on one fibre, so $V$ and $W$ are different
 objects. The constraint alone is not enough: inside the fibre's own category the spin-$1$
 object $\mathrm{Sym}^2 V$ is, at $q = 1$, three-dimensional with $\Lambda^3 \cong \mathbf{1}$, but it is
-self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Clause 3 excludes it, and since
+self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Non-self-duality, derived below from clause 3, excludes it, and since
 every $\mathrm{SU}(2)$ irrep is self-dual, it excludes every object of the single-fibre
 category. So the datum asks for
 genuinely new structure, which is the content of the $N = 3$ problem.
 
-**A model of clause 3.** The octonionic colour triple realises clause 3 at the level of linear
+**Non-self-duality from clause 3.** Clause 4 fixes $\mathrm{rank}_R\,\tau(W) = 3$. A non-degenerate coform $\eta_W$ would make $R\langle \tau(W)\rangle/(\tau(\eta_W))$ a cup algebra $R\langle x_1, x_2, x_3\rangle/(\sum E_{ij} x_i x_j)$, and over every non-zero commutative ring a cup algebra on three or more generators is neither left nor right Noetherian, whatever the coefficients: an isotropic flag, found over the algebraic closure of a residue field and pulled back, separates an infinite ascending chain of one-sided ideals \cite{zhang1998}. So clause 3 holds only when $W$ carries no non-degenerate coform, and for the simple object $W$ every non-zero morphism $\mathbf{1} \to W \otimes W$ is one: $\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0$. The spin-one object $\mathrm{Sym}^2 V$ satisfies clauses 1, 2 and 4 and is self-dual, so clause 4 alone does not give non-self-duality; clause 3 excludes it. The same clause read on $V$ is condition 3(b) itself, which holds at rank two, so clause 3 is the one observability condition applied to both generators.
+
+**A model of non-self-duality.** The octonionic colour triple realises non-self-duality at the level of linear
 algebra: the stabilizer $\mathfrak{su}(3) \subset \mathrm{Der}(\mathbb{O})$ of a unit imaginary
 leaves no nonzero bilinear pairing $\mathbf{3} \otimes \mathbf{3} \to \mathbf{1}$ invariant.
 One object $W$ serves both roles: it is read as the colour fundamental and as the carrier of the light flavour weights, and the two readings are not separated. With antisymmetric matter strands, three quarks on $W$ span only $\Lambda^3 W$, a single state; the decuplet as a colour singlet in $\mathrm{Sym}^3 F \otimes \Lambda^3 C$ \cite{greenberg1964} needs a separate flavour triple $F$, so the multiplet statements here count colour monomials on $W$ and an exact flavour object stays Open. Flavour $\mathrm{SU}(3)$ is approximate.
 
-**Clause 3 from a central phase.** Clause 3 can be traded for a reason. Let $z$ be a
+**Non-self-duality from a central phase.** Non-self-duality also follows from a reason of another kind. Let $z$ be a
 monoidal natural automorphism of the identity functor that acts on $W$ by a scalar $\omega$.
 Naturality on $\pi_3$ followed by $\varepsilon_3$ forces $(\omega^3 - 1)\cdot \mathrm{id}_{\mathbf{1}} = 0$,
 so the volume form fixes the phase to be a cube root of unity; it is not chosen. On a morphism
 $\mathbf{1} \to W \otimes W$ the same naturality gives $f = \omega^2 f$, so if $1 - \omega^2$ acts
-without torsion on $\mathrm{Hom}(\mathbf{1}, W \otimes W)$, clause 3 holds. For the fundamental $V$
+without torsion on $\mathrm{Hom}(\mathbf{1}, W \otimes W)$, non-self-duality holds. For the fundamental $V$
 the degree-2 volume form forces $\omega^2 = 1$, so a central phase never separates $V$ from its
 dual; degree 3 is the first degree whose volume form admits a separating phase. This is a
 reduction of the datum (the phase is the $N$-ality of $\mathrm{SU}(3)$), not a derivation of $W$:
@@ -91,3 +98,5 @@ $$
 (c^2 t)^3 = 1 ,
 $$
 so the twist fixes the braiding scalar only up to a cube root of unity. That ambiguity is the $\mathbb{Z}/3$ phase above, and no field of the structure chooses the root. The Drinfeld–Jimbo normalisation is the choice $c^2 t = 1$.
+
+**Rank three from the colour vacuum ring.** Clause 4 fixes $\mathrm{rank}_R\,\tau(W) = 3$ without the classical exterior count. Write $n$ for the rank and $a_k$ for the rank of the degree-$k$ part of the colour vacuum ring, which has $n$ generators and $n$ quadratic relations. Degree $k + 2$ is $\tau(W) \otimes A_{k+1}$ modulo the image of the relations tensored with $A_k$, so $a_{k+2} \ge n\,a_{k+1} - n\,a_k$, the count of Golod and Shafarevich. For $n \ge 4$ this forces $a_{k+1} \ge 2 a_k$, hence $a_k \ge 2^k$. A connected graded Noetherian algebra has subexponential growth \cite{stephenson-zhang1997}, so $n \le 3$. Koszulity gives the minimal resolution $0 \to A \otimes w \to A \otimes R \to A \otimes \tau(W) \to A \to R \to 0$ of the trivial module \cite{dubois-violette2007-multilinear} \cite{artin-tate-vandenbergh1991}, whose Euler characteristic in each degree is the Hilbert series $1/((1-t)(1 - (n-1)t + t^2))$. At $n = 1$ the ring vanishes in degree two, and at $n = 2$ its ranks run $1, 2, 2, 1, 0, 0, 1$, so a zero degree is followed by a non-zero one, which is impossible for an algebra generated in degree one; Dubois-Violette makes this observation \cite{dubois-violette2007-multilinear}. So $n = 3$, and the ranks $a_k = \binom{k+2}{2}$ are those of a polynomial ring in three variables. Conversely, the antisymmetric form $\varepsilon$ on $R^3$ is nondegenerate, cyclic and 3-regular over every commutative ring, and its derivation-quotient algebra is the polynomial ring, which is Noetherian and Koszul, so clause 4 is satisfiable at rank three. The same holds for the $q$-antisymmetric form $w_q = \sum_\sigma (-q)^{\ell(\sigma)} x_{\sigma(1)} x_{\sigma(2)} x_{\sigma(3)}$ whenever $q$ is a unit: it is nondegenerate, twisted cyclic with twist $\mathrm{diag}(q^2, 1, q^{-2})$, and 3-regular, and its derivation-quotient algebra is quantum three-space $x_j x_k = q\,x_k x_j$ ($j < k$), an iterated Ore extension with a PBW basis, hence Noetherian and Koszul.

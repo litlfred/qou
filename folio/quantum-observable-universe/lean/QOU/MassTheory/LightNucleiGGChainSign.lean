@@ -1,10 +1,10 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -48,39 +48,49 @@ open List
 
 section Chain
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Products over a list of pairs `(t, b)`: block traces and bond factors. -/
-def trProd (l : List (K × K)) : K := (l.map Prod.fst).prod
-def bondProd (l : List (K × K)) : K := (l.map Prod.snd).prod
-def muProd (l : List (K × K)) : K := (l.map (fun p => p.2 / p.1)).prod
+/-- Products over a list of pairs `(t, b) : Kˣ × K`: block traces (`t : Kˣ`) and bond factors (`b : K`). -/
+def trProdUnit (l : List (Kˣ × K)) : Kˣ := (l.map Prod.fst).prod
+def trProd (l : List (Kˣ × K)) : K := (l.map (fun p => (p.1 : K))).prod
+def bondProd (l : List (Kˣ × K)) : K := (l.map Prod.snd).prod
+def muProd (l : List (Kˣ × K)) : K := (l.map (fun p => p.2 * ((p.1⁻¹ : Kˣ) : K))).prod
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem bondProd_eq (l : List (K × K)) (hl : ∀ p ∈ l, p.1 ≠ 0) :
+theorem trProdUnit_val (l : List (Kˣ × K)) : ((trProdUnit l : Kˣ) : K) = trProd l := by
+  induction l with
+  | nil => simp [trProdUnit, trProd]
+  | cons p l ih =>
+    unfold trProdUnit trProd at ih ⊢
+    simp only [List.map_cons, List.prod_cons, Units.val_mul, ih]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem bondProd_eq (l : List (Kˣ × K)) :
     bondProd l = trProd l * muProd l := by
   induction l with
   | nil => simp [bondProd, trProd, muProd]
   | cons p l ih =>
-    have hp : p.1 ≠ 0 := hl p (by simp)
-    have hr : ∀ r ∈ l, r.1 ≠ 0 := fun r hr => hl r (List.mem_cons_of_mem _ hr)
-    simp only [bondProd, trProd, muProd, List.map_cons, List.prod_cons] at ih ⊢
-    rw [ih hr]
-    field_simp
+    have htr : trProd (p :: l) = (p.1 : K) * trProd l := by simp [trProd]
+    have hbd : bondProd (p :: l) = p.2 * bondProd l := by simp [bondProd]
+    have hmu : muProd (p :: l) = (p.2 * ((p.1⁻¹ : Kˣ) : K)) * muProd l := by simp [muProd]
+    rw [hbd, htr, hmu, ih]
+    calc p.2 * (trProd l * muProd l)
+        = (p.2 * ((p.1 : K) * ((p.1⁻¹ : Kˣ) : K))) * (trProd l * muProd l) := by
+            rw [p.1.mul_inv, mul_one]
+      _ = (p.1 : K) * trProd l * (p.2 * ((p.1⁻¹ : Kˣ) : K) * muProd l) := by ring
 
-/-- **Ratio law.** `tr W_chain / tr W_free = ∏ μ_j`; the first nucleon cancels. -/
-theorem chain_ratio (t₀ : K) (l : List (K × K)) (h₀ : t₀ ≠ 0) (hl : ∀ p ∈ l, p.1 ≠ 0) :
-    (t₀ * bondProd l) / (t₀ * trProd l) = muProd l := by
-  have htr : trProd l ≠ 0 := by
-    unfold trProd
-    induction l with
-    | nil => simp
-    | cons p l ih =>
-      simp only [List.map_cons, List.prod_cons]
-      exact mul_ne_zero (hl p (by simp)) (ih fun r hr => hl r (List.mem_cons_of_mem _ hr))
-  rw [bondProd_eq l hl]
-  field_simp
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- **Ratio law.** `(t₀ · tr W_chain) · (t₀ · tr W_free)⁻¹ = ∏ μ_j`; the first nucleon cancels. -/
+theorem chain_ratio (t₀ : Kˣ) (l : List (Kˣ × K)) :
+    ((t₀ : K) * bondProd l) * (↑(t₀ * trProdUnit l)⁻¹ : K) = muProd l := by
+  rw [bondProd_eq l, mul_inv_rev, Units.val_mul, ← trProdUnit_val]
+  calc ((t₀ : K) * (((trProdUnit l : Kˣ) : K) * muProd l)) *
+        ((↑(trProdUnit l)⁻¹ : K) * (↑t₀⁻¹ : K))
+      = muProd l * ((t₀ : K) * (↑t₀⁻¹ : K)) *
+          (((trProdUnit l : Kˣ) : K) * (↑(trProdUnit l)⁻¹ : K)) := by ring
+    _ = muProd l := by rw [t₀.mul_inv, (trProdUnit l).mul_inv, mul_one, mul_one]
 
-theorem trProd_pos (l : List (K × K)) (hl : ∀ p ∈ l, 0 < p.1) : 0 < trProd l := by
+theorem trProd_pos (l : List (Kˣ × K)) (hl : ∀ p ∈ l, 0 < (p.1 : K)) : 0 < trProd l := by
   induction l with
   | nil => simp [trProd]
   | cons p l ih =>
@@ -88,30 +98,30 @@ theorem trProd_pos (l : List (K × K)) (hl : ∀ p ∈ l, 0 < p.1) : 0 < trProd 
     exact mul_pos (hl p (by simp)) (ih fun r hr => hl r (List.mem_cons_of_mem _ hr))
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem trProd_cons (p : K × K) (l : List (K × K)) : trProd (p :: l) = p.1 * trProd l := by
+theorem trProd_cons (p : Kˣ × K) (l : List (Kˣ × K)) : trProd (p :: l) = (p.1 : K) * trProd l := by
   simp [trProd]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem bondProd_cons (p : K × K) (l : List (K × K)) : bondProd (p :: l) = p.2 * bondProd l := by
+theorem bondProd_cons (p : Kˣ × K) (l : List (Kˣ × K)) : bondProd (p :: l) = p.2 * bondProd l := by
   simp [bondProd]
 
-theorem trProd_lt_bondProd (p : K × K) (l : List (K × K))
-    (hl : ∀ r ∈ p :: l, 0 < r.1 ∧ r.1 < r.2) : trProd (p :: l) < bondProd (p :: l) := by
+theorem trProd_lt_bondProd (p : Kˣ × K) (l : List (Kˣ × K))
+    (hl : ∀ r ∈ p :: l, 0 < (r.1 : K) ∧ (r.1 : K) < r.2) : trProd (p :: l) < bondProd (p :: l) := by
   induction l generalizing p with
   | nil => simpa [trProd, bondProd] using (hl p (by simp)).2
   | cons r l ih =>
     have hp := hl p (by simp)
-    have hrest : ∀ s ∈ r :: l, 0 < s.1 ∧ s.1 < s.2 := fun s hs => hl s (List.mem_cons_of_mem _ hs)
+    have hrest : ∀ s ∈ r :: l, 0 < (s.1 : K) ∧ (s.1 : K) < s.2 := fun s hs => hl s (List.mem_cons_of_mem _ hs)
     have hlt := ih r hrest
     have hT : 0 < trProd (r :: l) := trProd_pos _ fun s hs => (hrest s hs).1
     rw [trProd_cons p, bondProd_cons p]
-    calc p.1 * trProd (r :: l) < p.2 * trProd (r :: l) := mul_lt_mul_of_pos_right hp.2 hT
+    calc (p.1 : K) * trProd (r :: l) < p.2 * trProd (r :: l) := mul_lt_mul_of_pos_right hp.2 hT
       _ < p.2 * bondProd (r :: l) := mul_lt_mul_of_pos_left hlt (lt_trans hp.1 hp.2)
 
 /-- **Every chain with at least one bond is heavier than its free word** when each bond
     factor exceeds its block trace. -/
-theorem chain_gt_free (t₀ : K) (l : List (K × K)) (hne : l ≠ [])
-    (h₀ : 0 < t₀) (hl : ∀ p ∈ l, 0 < p.1 ∧ p.1 < p.2) :
+theorem chain_gt_free (t₀ : K) (l : List (Kˣ × K)) (hne : l ≠ [])
+    (h₀ : 0 < t₀) (hl : ∀ p ∈ l, 0 < (p.1 : K) ∧ (p.1 : K) < p.2) :
     t₀ * trProd l < t₀ * bondProd l := by
   apply mul_lt_mul_of_pos_left _ h₀
   cases l with
@@ -119,8 +129,8 @@ theorem chain_gt_free (t₀ : K) (l : List (K × K)) (hne : l ≠ [])
   | cons p l => exact trProd_lt_bondProd p l hl
 
 /-- `B_diff = E₀ (tr W_free − tr W_chain) < 0`: the chain unbinds. -/
-theorem chain_unbinds (E₀ t₀ : K) (l : List (K × K)) (hne : l ≠ []) (hE : 0 < E₀)
-    (h₀ : 0 < t₀) (hl : ∀ p ∈ l, 0 < p.1 ∧ p.1 < p.2) :
+theorem chain_unbinds (E₀ t₀ : K) (l : List (Kˣ × K)) (hne : l ≠ []) (hE : 0 < E₀)
+    (h₀ : 0 < t₀) (hl : ∀ p ∈ l, 0 < (p.1 : K) ∧ (p.1 : K) < p.2) :
     E₀ * (t₀ * trProd l - t₀ * bondProd l) < 0 :=
   mul_neg_of_pos_of_neg hE (sub_neg.mpr (chain_gt_free t₀ l hne h₀ hl))
 
@@ -130,7 +140,7 @@ end Chain
 
 section ClosedForms
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Denominator polynomial of `tr p` (in `q`). -/
 def Dp (q : K) : K := q^18 - 3*q^16 + 7*q^14 - 8*q^12 + 10*q^10 - 9*q^8 + 10*q^6 - 6*q^4 + 3*q^2 - 1
@@ -151,7 +161,16 @@ theorem Dn_y (q : K) : Dn q = let y := q^2 - 1;
     1 + 3*y + 3*y^2 + 4*y^3 + 6*y^4 + 7*y^5 + 4*y^6 + y^7 := by
   simp only [Dn]; ring
 
-variable [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 < q)
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+private theorem unit_inv_pos_cf {u : Kˣ} (hu : 0 < (u : K)) : 0 < (↑u⁻¹ : K) := by
+  by_contra hle
+  push_neg at hle
+  have h1 : (u : K) * (↑u⁻¹ : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu.le hle
+  rw [u.mul_inv] at h1
+  linarith [zero_lt_one (α := K)]
+
+variable {q : K} (hq : 1 < q)
 include hq
 
 theorem y_pos : 0 < q^2 - 1 := by nlinarith
@@ -163,41 +182,41 @@ theorem Pp_pos : 0 < Pp q := by
 theorem Dn_pos : 0 < Dn q := by
   rw [Dn_y]; have := y_pos hq; positivity
 
-/-- `tr p = (q⁴+1) Dp / (4 q⁹ (q²+1)²)` and `tr n = (q⁴+1) Dn / (4 q⁹)` are positive. -/
-theorem trace_closed_forms_positive :
-    0 < (q^4 + 1) * Dp q / (4 * q^9 * (q^2 + 1)^2) ∧ 0 < (q^4 + 1) * Dn q / (4 * q^9) := by
+/-- `tr p` and `tr n` closed forms are positive for unit denominators `u₁ = 4 q⁹ (q²+1)²` and `u₂ = 4 q⁹`. -/
+theorem trace_closed_forms_positive (u₁ u₂ : Kˣ)
+    (hu₁ : (u₁ : K) = 4 * q^9 * (q^2 + 1)^2) (hu₂ : (u₂ : K) = 4 * q^9) :
+    0 < (q^4 + 1) * Dp q * (↑u₁⁻¹ : K) ∧ 0 < (q^4 + 1) * Dn q * (↑u₂⁻¹ : K) := by
   have hq0 : 0 < q := by linarith
-  have := Dp_pos hq; have := Dn_pos hq
-  constructor <;> positivity
+  have hDp := Dp_pos hq
+  have hDn := Dn_pos hq
+  have hu₁_pos : 0 < (↑u₁⁻¹ : K) := unit_inv_pos_cf (by rw [hu₁]; positivity)
+  have hu₂_pos : 0 < (↑u₂⁻¹ : K) := unit_inv_pos_cf (by rw [hu₂]; positivity)
+  exact ⟨mul_pos (by positivity) hu₁_pos, mul_pos (by positivity) hu₂_pos⟩
 
-/-- `μ_p − 1 = (q²−1)⁴ (q⁴+q²+1) Pp / (q² (q²+1) Dp) > 0` for `q > 1`. -/
-theorem mu_p_sub_one_pos :
-    0 < (q^2 - 1)^4 * (q^4 + q^2 + 1) * Pp q / (q^2 * (q^2 + 1) * Dp q) := by
+/-- `μ_p − 1 = (q²−1)⁴ (q⁴+q²+1) Pp · (q² (q²+1) Dp)⁻¹ > 0` for `q > 1`. -/
+theorem mu_p_sub_one_pos (u : Kˣ) (hu : (u : K) = q^2 * (q^2 + 1) * Dp q) :
+    0 < (q^2 - 1)^4 * (q^4 + q^2 + 1) * Pp q * (↑u⁻¹ : K) := by
+  have hq0 : 0 < q := by linarith
   have := y_pos hq; have := Pp_pos hq; have := Dp_pos hq
-  positivity
+  have hu_pos : 0 < (↑u⁻¹ : K) := unit_inv_pos_cf (by rw [hu]; positivity)
+  exact mul_pos (by positivity) hu_pos
 
-/-- `μ_n − 1 = (q²−1)⁵ (q⁴+q²+1)(q⁴−q²+1) / (q² (q²+1) Dn) > 0` for `q > 1`. -/
-theorem mu_n_sub_one_pos :
-    0 < (q^2 - 1)^5 * (q^4 + q^2 + 1) * (q^4 - q^2 + 1) / (q^2 * (q^2 + 1) * Dn q) := by
+/-- `μ_n − 1 = (q²−1)⁵ (q⁴+q²+1)(q⁴−q²+1) · (q² (q²+1) Dn)⁻¹ > 0` for `q > 1`. -/
+theorem mu_n_sub_one_pos (u : Kˣ) (hu : (u : K) = q^2 * (q^2 + 1) * Dn q) :
+    0 < (q^2 - 1)^5 * (q^4 + q^2 + 1) * (q^4 - q^2 + 1) * (↑u⁻¹ : K) := by
+  have hq0 : 0 < q := by linarith
   have hy := y_pos hq; have := Dn_pos hq
   have h4 : 0 < q^4 - q^2 + 1 := by nlinarith [sq_nonneg (q^2 - 1)]
-  positivity
+  have hu_pos : 0 < (↑u⁻¹ : K) := unit_inv_pos_cf (by rw [hu]; positivity)
+  exact mul_pos (by positivity) hu_pos
 
 end ClosedForms
-
-/-! ## One sign change gives one crossing (all-pairs bonds at A = 3)
-
-With all three pairs bonded, `ratio − 1` is a positive factor times a polynomial `P(y)`,
-`y = q² − 1`. In every order and transport variant, `P`'s coefficients change sign exactly once:
-negative up to some degree, nonnegative after. The lemma below shows such a polynomial
-crosses zero at most once on `y > 0`, from below. The coefficients come from the exact ℚ(q)
-computation (`light_nuclei_a3_all_pairs_probe.py`), not from Lean. -/
 
 section SingleCrossing
 
 open Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Low-degree part `∑_{i<m} a i · y^i` (the negated coefficients). -/
 def lowPart (a : ℕ → K) (m : ℕ) (y : K) : K := ∑ i ∈ Finset.range m, a i * y ^ i
@@ -234,17 +253,27 @@ theorem highPart_scale (b : ℕ → K) (m d : ℕ) (hb : ∀ j, 0 ≤ b j)
   have hp : 0 ≤ b j * y ^ j := mul_nonneg (hb j) (pow_nonneg hy.le j)
   nlinarith
 
-/-- **Single crossing.** If `P = highPart − lowPart` with nonnegative coefficient families and a
-positive constant term in `lowPart`, then once `P(y) ≥ 0` at some `y > 0`, `P > 0` at every larger
-`y`. So `P` has at most one positive root, and it changes sign there from negative to
-positive. -/
+/-- **Single crossing** over `[CommRing K]` when `y` is a positive unit `(uy : Kˣ)`. -/
 theorem single_crossing (a b : ℕ → K) (m d : ℕ) (ha : ∀ i, 0 ≤ a i) (h0 : 0 < a 0) (hm : 0 < m)
-    (hb : ∀ j, 0 ≤ b j) {y y' : K} (hy : 0 < y) (hyy : y < y')
+    (hb : ∀ j, 0 ≤ b j) {y y' : K} {uy : Kˣ} (huy : (uy : K) = y)
+    (hy : 0 < y) (hyy : y < y')
     (hP : lowPart a m y ≤ highPart b m d y) :
     lowPart a m y' < highPart b m d y' := by
-  set t := y' / y with ht_def
-  have ht : 1 < t := (one_lt_div hy).mpr hyy
-  have hy' : y' = y * t := by rw [ht_def]; field_simp
+  have huy_inv_pos : 0 < (↑uy⁻¹ : K) := by
+    by_contra hle
+    push_neg at hle
+    have h1 : (uy : K) * (↑uy⁻¹ : K) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (by rw [huy]; exact hy.le) hle
+    rw [uy.mul_inv] at h1
+    linarith [zero_lt_one (α := K)]
+  set t : K := y' * (↑uy⁻¹ : K) with ht_def
+  have ht : 1 < t := by
+    calc (1 : K) = y * (↑uy⁻¹ : K) := by rw [← huy, uy.mul_inv]
+      _ < y' * (↑uy⁻¹ : K) := mul_lt_mul_of_pos_right hyy huy_inv_pos
+  have hy' : y' = y * t := by
+    rw [ht_def, ← huy]
+    calc y' = y' * ((uy : K) * (↑uy⁻¹ : K)) := by rw [uy.mul_inv, mul_one]
+      _ = (uy : K) * (y' * (↑uy⁻¹ : K)) := by ring
   have htm : 0 < t ^ m := pow_pos (by linarith) m
   rw [hy']
   calc lowPart a m (y * t) < t ^ m * lowPart a m y := lowPart_scale a m ha h0 hm hy ht

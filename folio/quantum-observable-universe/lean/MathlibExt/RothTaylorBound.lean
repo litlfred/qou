@@ -238,7 +238,6 @@ theorem seminorm_translateMatrix_le_prod {R : Type*} [CommRing R] {f : R → ℝ
     (hG0 : ∀ h, 0 ≤ G h) (hG1 : ∀ h, G h ≤ 1) (hγ : ∀ h, f (γ h) ≤ G h) :
     ∀ (N : ℕ) (n : Fin m →₀ ℕ), (n.sum fun _ e => e) = N → ∀ i : Fin m →₀ ℕ,
       f (translateMatrix γ i n) ≤ 2 ^ N * ∏ h, (G h) ^ (n h - i h) := by
-  classical
   intro N
   induction N with
   | zero =>
@@ -380,7 +379,6 @@ theorem seminorm_coeff_translate_add_le_prod {f : R → ℝ} (hf : SubmultSemino
     f (coeff i (translate (fun j => α j + γ j) P))
       ≤ ∑ n ∈ (translate α P).support, f (coeff n (translate α P))
           * (2 ^ (n.sum fun _ e => e) * ∏ h, (G h) ^ (n h - i h)) := by
-  classical
   rw [coeff_translate_add]
   refine le_trans (hf.sum_le _ _) (Finset.sum_le_sum (fun n _ => ?_))
   exact le_trans (hf.mul_le _ _)
@@ -415,7 +413,6 @@ theorem seminorm_coeff_translate_le {f : R → ℝ} (hf : SubmultSeminorm f)
     {H : ℝ} (hH : ∀ k, f (coeff k P) ≤ H) (n : Fin m →₀ ℕ) :
     f (coeff n (translate α P))
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)) := by
-  classical
   have hH0 : 0 ≤ H := le_trans (hf.nonneg _) (hH 0)
   have hB0 : (0:ℝ) ≤ 2 * B := by linarith
   have hB1' : (1:ℝ) ≤ 2 * B := by linarith
@@ -469,7 +466,6 @@ theorem seminorm_coeff_translate_add_le_index {f : R → ℝ} (hf : SubmultSemin
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ)
         * ((((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)))
             * ((2 : ℝ) ^ (∑ h, r h) * S)) := by
-  classical
   have hH0 : 0 ≤ H := le_trans (hf.nonneg _) (hH 0)
   have hB0 : (0:ℝ) ≤ 2 * B := by linarith
   have hdegT : ∀ h, degreeOf h (translate α P) ≤ r h := by

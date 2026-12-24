@@ -46,6 +46,7 @@ for _p in (
 warnings.filterwarnings("ignore")
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 import qbeta_e0 as _qbeta_e0  # noqa: E402
 from _li_2_q_util import li_2_q  # noqa: E402
@@ -63,31 +64,9 @@ OUT_DPS: int = 85
 set_compute_dps(WORK_DPS)
 mp.mp.dps = WORK_DPS
 
-ISO_SPECS: list[tuple[str, int, int]] = [
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("6Li", 3, 3),
-    ("7Li", 3, 4),
-    ("12C", 6, 6),
-    ("16O", 8, 8),
-    ("56Fe", 26, 30),
-]
+ISO_SPECS: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "12C", "16O", "56Fe")]
 
-TEN_NUCLIDE_BENCHMARK_SPECS: list[tuple[str, int, int]] = [
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("12C", 6, 6),
-    ("16O", 8, 8),
-    ("40Ca", 20, 20),
-    ("56Fe", 26, 30),
-    ("120Sn", 50, 70),
-    ("208Pb", 82, 126),
-    ("238U", 92, 146),
-]
+TEN_NUCLIDE_BENCHMARK_SPECS: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "12C", "16O", "40Ca", "56Fe", "120Sn", "208Pb", "238U")]
 
 # Dynamic AME2020 lookup via codata_constants (zero hardcoded truncated strings).
 with mp.workdps(WORK_DPS):

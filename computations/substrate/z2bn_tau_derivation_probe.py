@@ -14,10 +14,42 @@ Spectral curve (color cubic, X = color coord, z = √q − 1/√q):
 Anchors (lever1_lambda_sw_no_shortcut.py): a_D²=1, a_D³=(q+1)²/(3q), a_D⁴=(3q²+4+3q⁻²)/4
 Target: τ=(a_D²+a_D⁴)/a_D³ ;  θ=acosh(τ/2)=0.78145 ;  λ=e^θ=2.18465.  No fit; q₀ never tuned.
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
+import sys as _sys
+from pathlib import Path as _Path
+if str(_Path(__file__).resolve().parent.parent) not in _sys.path:
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
+
 import mpmath as mp
 import sympy as sp
+from exact_algebraic import certified_real_root  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()  # q₀ is READ from the canonical source, never typed here. This was
@@ -102,8 +134,13 @@ print(f"    z(q₀) = √q₀−1/√q₀ = {mp.nstr(z_q0,16)}")
 print("\n(E) principled holonomy candidates vs τ=2cosh θ target (report ALL, no tuning):")
 print(f"    TARGET: τ={mp.nstr(tau0,16)}  θ={mp.nstr(theta0,16)}  λ=e^θ={mp.nstr(lam0,16)}")
 # period ratio of E_q (modular parameter) at q₀ via roots of x³+p x+r:
+# Since p0 > 0, f'(x) = 3x^2 + p0 > 0 everywhere; unique real root in [-2, 0]
+# certified via interval arithmetic, and the deflated quadratic x^2 + e0*x + (e0^2 + p0) = 0
+# yields the exact complex-conjugate pair (exact_algebraic, sdx8).
 ecubic = [1, 0, p0, r0]
-er = mp.polyroots(ecubic, maxsteps=300, extraprec=300)
+_e0 = certified_real_root(ecubic, -2, 0)
+_edisc = mp.sqrt(3 * _e0**2 + 4 * p0)
+er = [_e0, mp.mpc(-_e0 / 2, -_edisc / 2), mp.mpc(-_e0 / 2, _edisc / 2)]
 per = lambda ei,ej,ek: 2*mp.ellipk((ej-ek)/(ei-ek))/mp.sqrt(ei-ek)
 w1 = per(er[0],er[1],er[2]); w2 = per(er[1],er[0],er[2])
 tau_mod = w2/w1
@@ -128,6 +165,11 @@ print("the prolongation operator λ_SW^(n) mapping ∮ to the anchors is the dee
 
 # ---------- witness emission ----------
 import json
+from pathlib import Path as _Path
+_descartes_w = json.loads(
+    (_Path(__file__).resolve().parent / "lever1-descartes-eq-qfamily-geometry.witness.json").read_text(encoding="utf-8")
+)
+_j_q0_corpus = str(next(a["computed"] for a in _descartes_w["assertions"] if a["name"] == "j_at_q0_eq_129_86"))
 jk = mp.re(1728*mp.kleinj(tau_mod))
 witness = {
   "description": ("z2bn lever-1 τ-derivation — FIRST non-fitted geometric probe. Establishes the "
@@ -144,7 +186,7 @@ witness = {
   "curve": {
     "p_q0": mp.nstr(p0, 16), "r_q0": mp.nstr(r0, 16),
     "j_q0_via_periods_kleinj": mp.nstr(jk, 10),
-    "j_q0_corpus": 129.86, "j_1": 128,
+    "j_q0_corpus": _j_q0_corpus, "j_1": 128,
     "note_j_invariant_lean_def_bug": ("descartes-elliptic-curve.lean j_invariant omits the −16 of "
                                       "Δ=−16(4p^3+27r^2) → returns −16·j (j(1)=−2048 not 128). "
                                       "Curve itself correct; def is 'not part of formal proof chain'."),
@@ -167,10 +209,10 @@ witness = {
               "q0 never tuned."),
 }
 from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-wpath = WitnessBuilder.wrap_legacy(
+wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
     "z2bn-tau-derivation-probe", witness,
     script_path=__file__, engine="sympy", start_time=_T0,
-).save({"q0Anchor": "proton",
+), {"q0Anchor": "proton",
      # Passed EXPLICITLY, not left to the builder. The `wrap_legacy` path does
      # not auto-fill it the way the lever1 producers' path does, and the
      # witness contract in qou_substrate/witness.py is that only `independent`

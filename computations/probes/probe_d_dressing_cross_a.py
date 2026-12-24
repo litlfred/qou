@@ -46,7 +46,6 @@ warnings.filterwarnings("ignore")
 import mpmath as mp  # noqa: E402
 
 DPS = 50
-mp.mp.dps = DPS + 10
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -66,6 +65,11 @@ ATOMS = (
 
 
 def main() -> int:
+    with mp.workdps(max(DPS + 10, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q = Q_MP
     m_e = mp.mpf(str(M_E_MEV))
     h = q - 1 / q
@@ -85,7 +89,7 @@ def main() -> int:
     rows = []
     for name, Z, N, B_ame in ATOMS:
         A = Z + N
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=DPS)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=DPS, max_rows=2)
         dtr = mp.mpf(tf) - mp.mpf(ta)
         B_ame = mp.mpf(str(B_ame))
         c0 = E0 * dtr

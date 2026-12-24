@@ -43,24 +43,28 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
-from codata_constants import AME_B_HE4_MEV_VALIDATION
-from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402  (AME registry)
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 
-set_compute_dps()
+from codata_constants import (  # noqa: E402  (AME/CODATA registry)
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV,
+)
+
 HERE = Path(__file__).parent
-
-# CAL-1 electron mass (CODATA, the binding energy scale ρ).
-M_E_MEV = mp.mpf("0.51099895069")
 
 # AME2020 binding energies (MeV) for the four light isotopes whose
 # χ^λ caches exist. These are the *targets*, never inputs to Vol_λ.
 AME_B = {
     "deuteron": AME_B_DEUTERON_MEV_VALIDATION,
-    "tritium": mp.mpf("8.4818"),
-    "helium-3": mp.mpf("7.7180"),
+    "tritium": AME_B_TRITIUM_MEV_VALIDATION,
+    "helium-3": AME_B_HE3_MEV_VALIDATION,
     "helium-4": AME_B_HE4_MEV_VALIDATION,
 }
+_ISO_SIG = {"deuteron": 8, "tritium": 8, "helium-3": 9, "helium-4": 9}
 CHI_CACHE = {
     "deuteron": "chi-deuteron-h6-at-q0-50dps.witness.json",
     "tritium": "chi-tritium-h9-at-q0-50dps.witness.json",
@@ -165,6 +169,7 @@ def load_blocks(fname: str):
 
 
 def main() -> int:
+    set_compute_dps(85)
     isotopes = {}
     for atom, fname in CHI_CACHE.items():
         if not (HERE / fname).exists():
@@ -201,12 +206,13 @@ def main() -> int:
         for atom, (blocks, n, B) in isotopes.items():
             B_pred = M_E_MEV * scale * S[atom]
             err = (B_pred - B) / B
-            per[atom] = {"B_pred_MeV": str(B_pred), "B_AME_MeV": str(B),
+            per[atom] = {"B_pred_MeV": fmt(B_pred),
+                         "B_AME_MeV": fmt_datum(B, _ISO_SIG[atom]),
                          "rel_err": float(err)}
             worst = max(worst, abs(err))
         closes_all = worst <= TOL
         any_rule_closes_all = any_rule_closes_all or closes_all
-        results[rule_name] = {"kind": kind, "global_scale": str(scale),
+        results[rule_name] = {"kind": kind, "global_scale": fmt(scale),
                               "worst_rel_err": float(worst),
                               "closes_all_within_5pct": bool(closes_all),
                               "per_isotope": per}

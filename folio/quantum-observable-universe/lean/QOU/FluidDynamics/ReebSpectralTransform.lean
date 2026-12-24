@@ -19,9 +19,9 @@ Generic commutative ring `R` with `q * qi = 1`; no division, no measured value.
   in `p`.
 * **Duality.** Inverting the weight (`q ↔ qi`, Tait/Kron inversion) exchanges the symbols
   (`symbol_dual`).
-* **Conjecture class** `BackscatterLengthIsUnitLength`: the unit step of the lattice is the reduced
-  Compton length of CAL-1. Open: no instance. Units erratum (2026-12-12, `docs/audits/diatomic/UNITS.md`):
-  the scored rule used `ħc/E_h = λ_C/α²`, not `λ_C`; `compton` is data, so no theorem changes.
+* **Conjecture class** `BackscatterLengthIsUnitLength`: the unit step of the lattice is a unit
+  length carried as data; the scored rule uses the Hartree length `ħc/E_h = ƛ_C/α²`, not the
+  Compton length `ƛ_C` (`docs/audits/diatomic/UNITS.md`). Open: no instance.
 -/
 
 set_option autoImplicit false
@@ -159,7 +159,7 @@ theorem forward_response_eq (q : R) [ForwardHitResponse R q] :
     _ = oneSided q * ((1 - X) * (1 - C q * X) * ForwardHitResponse.resp (q := q)) := by ring
     _ = oneSided q := by rw [h1, mul_one]
 
-/-! ### Item 3: Compton unit in the causal frame -/
+/-! ### Item 3: length unit in the causal frame (Hartree length; the `Compton` names are historical) -/
 
 /-- With `cinv = c_q⁻¹ = q − 1` and `hq = ħ_q = 1 − qi`, the q-frame reduced Compton length
 `ħ_q / (m c_q)` has numerator `ħ_q · c_q⁻¹ = q (1 − qi)² = q + qi − 2 = |Q|`, i.e. the unit step
@@ -212,7 +212,7 @@ theorem ratio_to_unit_shell {q : R} [StepRatioRule R q] (p : ℕ) :
   rwa [profile_unit] at this
 
 /-- Reading R-C sits on top of the ratio rule only for absolute lengths: with it the unit is
-`|Q|` times the ordinary Compton length. Ratios do not use it. -/
+`|Q|` times the ordinary unit (the Hartree length, not the Compton length). Ratios do not use it. -/
 theorem absolute_needs_unit {q qi : R} [StepRatioRule R q] [QFrameUnitReading R q qi]
     (h : StepRatioRule.U (q := q) = QFrameUnitReading.step (q := q) (qi := qi)) (p : ℕ) :
     StepRatioRule.len (q := q) p

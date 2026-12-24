@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal
+import QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal.Cl3OrbitSumReal
 
 /-!
 # Cl₃(2π/5) + Cl₃(4π/5) = −(12/25)·ζ(3) for the real series
@@ -40,7 +41,7 @@ theorem cl3_zeta5_half_orbit :
   rw [show Finset.Ico 1 5 = ({1, 2, 3, 4} : Finset ℕ) from by decide] at h
   rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide),
     Finset.sum_insert (by decide), Finset.sum_singleton] at h
-  unfold cl3OrbitSumPredicted at h
+  rw [cl3OrbitSumPredicted, Ring.inverse_eq_inv'] at h
   push_cast at h h4 h3 ⊢
   rw [h4, h3] at h
   norm_num at h ⊢

@@ -1,8 +1,8 @@
 {
   "engine": "sympy-free exact + mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T11:22:53.174225+00:00",
-  "commitSha": "cfd5362382e0e03fa2d1cf969e0bb614ff179a62",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T00:14:53.560618+00:00",
+  "commitSha": "549a905e67b03352e855c53359d5df35427fb12d",
   "assertions": [
     {
       "name": "star_exact_to_32",
@@ -22,7 +22,7 @@
     },
     {
       "name": "numeric_path_reaches_residue",
-      "computed": "0.297424948495391756371985538889269118715781485583949329987179",
+      "computed": "0.297424948495391756371985538889269118715781485583949329986804",
       "expected": 0.0,
       "passed": true,
       "tolerance": 1.0,
@@ -33,8 +33,8 @@
   "durationMs": 0,
   "computation": "qbeta-habiro-tail-util",
   "scriptFile": "qbeta_habiro_tail_util.py",
-  "scriptHash": "ad3988f0fd61",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "8975a4e14512",
+  "scriptCommitSha": "549a905e67b03352e855c53359d5df35427fb12d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -62,5 +60,8 @@
   "data": {
     "identity": "C_n(a)(qbar;qbar)_n^2 a^-(5n^2+7n) = (-1)^n (qt;qt)_n^2 sum_k qt^{k(n+1)} [n,k]_qt",
     "wiring_scope": "compute-infra only; no physics wired; consumers adopt on next touch (W9-family probes)"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through qou_substrate.constants.q_at, the proton pin"
 }

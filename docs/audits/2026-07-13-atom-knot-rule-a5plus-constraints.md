@@ -188,6 +188,18 @@ of `q` running past `q^{2713/2}`. **Not a monomial.** The ratio test fails, so
 the anchor non-confirmation is real and **C9 stands as written** — on this
 evidence rather than on the two floats.
 
+**Update 2026-12-21: the ratio has changed, the conclusion has not.** The current
+`atom-nf-symbolic-D.witness.json` (computed 2026-12-19) gives 51 numerator terms
+over 13, in integer powers of $q$, with denominator
+$192\,q^{18}(q^2+1)^3(q^6-q^5+2q^4-2q^3+2q^2-2q+1)$. The degree-6 factor is
+the numerator of $J(6_2)$; $(q^2+1)^3$ is a power of $[2]=q+q^{-1}$ up to a
+monomial and comes from the trace. The discriminator is divisibility, not
+"is the ratio a monomial": read at $t = q^{\pm 1}$ or $q^{\pm 2}$, the numerator of
+$J(6_2)$ is irreducible over $\mathbb{Q}$, coprime to $q$, $q\pm1$ and $q^2+1$, and
+does not divide the trace. No normalisation built from those factors can repair
+the identification. Measured by
+`computations/probes/r5full_anchor_gate_divisibility_probe.py` (4/4).
+
 ### The convention scoping, and why it does not rescue the comparison
 
 `tr_M(²H) ≈ 0.388` is the **convention-C** value; convention D is canonical

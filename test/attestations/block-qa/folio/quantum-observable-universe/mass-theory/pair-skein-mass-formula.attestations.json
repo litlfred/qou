@@ -212,6 +212,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "343e9ed2e2bd",
+          "ts": "0e29b386d926",
+          "lean": "dd8968314d1d",
+          "lean_statement": "0f35dd818b68"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:34:23.999Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Backing.PairSkeinMassFormula.pair_skein_mass_formula proves over any CommRing (q, q^2+1 units) in H2(q) with sigma^2 = h sigma + 1 and tr(a+b sigma)=a+zb at z=q^3/(q^2+1): sigma*(sigma-h)=1, tr(mu_a sigma + mu_b sigma^-1) = (q^3 mu_a + q^-1 mu_b)/(q^2+1), the exchange difference (q-q^-1)(mu_a-mu_b), and the q=1 mean; m_N is a definition. Sorry-free."
       }
     ],
     "proof-rater-strategy-clarity": [

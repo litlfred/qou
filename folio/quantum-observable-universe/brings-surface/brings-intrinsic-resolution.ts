@@ -15,6 +15,7 @@ export default remark({
       date: "2026-12-11",
       body: "Moved out of `prop:brings-smoothness-resolution` (item 2 and its proof) by the result-completeness drain (owner standing rule 2026-12-11, rule 3). The Lean `bring_intrinsic_resolution` is only a ring identity and does not prove it.",
     },
+    { kind: "note", date: "2026-12-14", body: "This argument is not in Lean; the Lean proves only the smoothness of S (moved from prose)." },
   ],
   tags: ["brings-surface", "branch-point", "resolution", "color"],
 });

@@ -18,6 +18,13 @@ Scope-(a): this certifies the VALUE-MAP continuation is polynomial evaluation; i
 does NOT derive loc_matches (the gauge = categorical identification). No fit;
 nothing wired; L2 unchanged (2/7).
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import hashlib
 import json
 import subprocess
@@ -35,14 +42,14 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+import mpmath as mp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 # Substrate modulus q₀ (muon-pinned; computations/ layer canonical, from
-# q-pinning-50-digit.witness.json). High-precision decimal string, evaluated as float
-# for the numeric table (the structural facts below are exact integers/rationals).
+# q-pinning-50-digit.witness.json). Evaluated at 70-dps mpmath for the numeric
+# table (the structural facts below are exact integers/rationals).
 Q0_STR = Q_50_DIGIT_STR
-q0 = float(Q0_STR)
-t0 = q0 + 1.0 / q0  # fold parameter t = q + q⁻¹
+_WORK_DPS = 70
 
 
 def qi_poly(n):
@@ -63,7 +70,7 @@ def qi_poly(n):
 
 
 def evalp(poly, t):
-    return sum(c * t ** p for p, c in poly.items())
+    return sum((mp.mpf(c) * (t ** p) for p, c in poly.items()), mp.mpf(0))
 
 
 # The four physical n=5 block quantum dimensions as qi-polynomials in t.
@@ -73,11 +80,6 @@ blocks = {
     "(3,2) [5] (muon)": qi_poly(5),
     "(3,1,1) [5]+1 (electron)": {**qi_poly(5), 0: qi_poly(5).get(0, 0) + 1},
 }
-
-# golden root t = φ = (1+√5)/2 (exact via Fraction is impossible for √5; use the
-# defining relation φ² = φ+1 to get qi(φ) exactly as a+bφ — but for the numeric
-# root table we use the float φ).
-phi = (1.0 + 5.0 ** 0.5) / 2.0
 
 assertions = []
 
@@ -123,7 +125,7 @@ for p, c in qi_poly(5).items():
 split = {p: c for p, c in split.items() if c != 0}
 assertions.append({
     "name": "electron_muon_split_is_plus_one",
-    "computed": json.dumps(split),
+    "computed": json.dumps(split, default=_mpf_strict_json_default),
     "expected": '{"0": 1}',
     "passed": split == {0: 1},
     "tolerance": 0,
@@ -135,41 +137,52 @@ muon_poly = qi_poly(5)
 expected_muon = {4: 1, 2: -3, 0: 1}
 assertions.append({
     "name": "muon_block_unfolds_to_quartic",
-    "computed": json.dumps({str(k): v for k, v in sorted(muon_poly.items())}),
-    "expected": json.dumps({str(k): v for k, v in sorted(expected_muon.items())}),
+    "computed": json.dumps({str(k): v for k, v in sorted(muon_poly.items())}, default=_mpf_strict_json_default),
+    "expected": json.dumps({str(k): v for k, v in sorted(expected_muon.items())}, default=_mpf_strict_json_default),
     "passed": muon_poly == expected_muon,
     "tolerance": 0,
     "source": "d((3,2))(t) = t⁴−3t²+1 (qi_five); Lean muon_unfolds_generic.",
 })
 
 # --- Numeric q₀ continuation table (the 'shown' continuation) -------------------
-dq0 = {name: evalp(poly, t0) for name, poly in blocks.items()}
-D2 = sum(v * v for v in dq0.values())
-table = {}
-for name, poly in blocks.items():
-    root_val = evalp(poly, phi)
-    q0_val = dq0[name]
-    table[name] = {
-        "root_d_q(phi)": round(root_val, 6),
-        "q0_d_q(t0)": round(q0_val, 6),
-        "W_lambda(q0)": round(q0_val * q0_val / D2, 8),
-    }
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    q0 = mp.mpf(Q0_STR)
+    t0 = q0 + 1 / q0  # fold parameter t = q + q⁻¹
+    phi = (1 + mp.sqrt(5)) / 2
+    dq0 = {name: evalp(poly, t0) for name, poly in blocks.items()}
+    D2 = sum((v * v for v in dq0.values()), mp.mpf(0))
+    table = {}
+    for name, poly in blocks.items():
+        a_phi, b_phi = reduce_golden(poly)
+        root_val = int(a_phi) if b_phi == 0 else mp.nstr(a_phi + b_phi * phi, 50)
+        q0_val = dq0[name]
+        table[name] = {
+            "root_d_q(phi)": root_val,
+            "q0_d_q(t0)": mp.nstr(q0_val, 50),
+            "W_lambda(q0)": mp.nstr(q0_val * q0_val / D2, 50),
+        }
+    t0_str = mp.nstr(t0, 50)
+    D2_str = mp.nstr(D2, 50)
 
-# Sanity: the growing 4-class ratios ≈ (1, 4.11, 5.22, 6.22).
-growing = [dq0[k] for k in blocks]
-assertions.append({
-    "name": "q0_continuation_gives_growing_4class",
-    "computed": ", ".join(f"{v:.3f}" for v in growing),
-    "expected": "1.000, 4.110, 5.220, 6.220 (approx)",
-    "passed": (abs(growing[0] - 1) < 1e-6 and abs(growing[1] - 4.110) < 1e-2
-               and abs(growing[2] - 5.220) < 1e-2 and abs(growing[3] - 6.220) < 1e-2),
-    # Exact decimal string, not the bare float `1e-2`: a raw float64 in a
-    # witness trips the raw-float64 ratchet, and a tolerance is a SPECIFICATION
-    # constant rather than a computed value, so it has an exact decimal form.
-    # Bean qou-3f7a.
-    "tolerance": "0.01",
-    "source": "value-map qi polynomials evaluated at t₀=q₀+q₀⁻¹; unfolds the bounded root (1,φ,0,1).",
-})
+    # Sanity: the growing 4-class ratios ≈ (1, 4.11, 5.22, 6.22).
+    growing = [dq0[k] for k in blocks]
+    assertions.append({
+        "name": "q0_continuation_gives_growing_4class",
+        "computed": ", ".join(f"{float(v):.3f}" for v in growing),
+        "expected": "1.000, 4.110, 5.220, 6.220 (approx)",
+        "passed": bool(
+            abs(growing[0] - 1) < mp.mpf("1e-6")
+            and abs(growing[1] - mp.mpf("4.110")) < mp.mpf("1e-2")
+            and abs(growing[2] - mp.mpf("5.220")) < mp.mpf("1e-2")
+            and abs(growing[3] - mp.mpf("6.220")) < mp.mpf("1e-2")
+        ),
+        # Exact decimal string, not the bare float `1e-2`: a raw float64 in a
+        # witness trips the raw-float64 ratchet, and a tolerance is a SPECIFICATION
+        # constant rather than a computed value, so it has an exact decimal form.
+        # Bean qou-3f7a.
+        "tolerance": "0.01",
+        "source": "value-map qi polynomials evaluated at t₀=q₀+q₀⁻¹; unfolds the bounded root (1,φ,0,1).",
+    })
 
 all_passed = all(a["passed"] for a in assertions)
 
@@ -199,7 +212,7 @@ witness = {
     "scriptFile": "computations/probes/wlambda_q0_continuation.py",
     "scriptHash": script_hash,
     "scriptCommitSha": git("log", "-1", "--format=%H", "--", "computations/probes/wlambda_q0_continuation.py"),
-    "precisionMetadata": {"note": "structural facts exact (ℤ[φ] / ℤ[t]); numeric table float64"},
+    "precisionMetadata": {"note": "structural facts exact (ℤ[φ] / ℤ[t]); numeric table 70-dps mpmath"},
     "environment": {"python": "3.11"},
     "description": (
         "The archimedean q₀-continuation of the W_λ value map is polynomial evaluation of the "
@@ -207,7 +220,7 @@ witness = {
         "unfold (t⁴−3t²+1 generically) and the growing 4-class (1,[4],[5],[5]+1). Lean certificate: "
         "KeystoneWLambdaContinuation.lean. Scope-(a); does NOT derive loc_matches; no fit; nothing wired."
     ),
-    "data": {"q0": Q0_STR, "t0": t0, "D2_q0": D2, "table": table},
+    "data": {"q0": Q0_STR, "t0": t0_str, "D2_q0": D2_str, "table": table},
 }
 
 out = script_path.parent / "wlambda-q0-continuation.witness.json"
@@ -220,7 +233,7 @@ import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
     witness, script_path=__file__, engine=None, q0_anchor=None)
-out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 print(f"wrote {out}  (allPassed={all_passed}, {len(assertions)} assertions)")
 for name, row in table.items():
-    print(f"  {name:28} root={row['root_d_q(phi)']:>9}  q0={row['q0_d_q(t0)']:>9}  W={row['W_lambda(q0)']}")
+    print(f"  {name:28} root={str(row['root_d_q(phi)']):>9}  q0={row['q0_d_q(t0)'][:12]:>12}  W={row['W_lambda(q0)'][:14]}")

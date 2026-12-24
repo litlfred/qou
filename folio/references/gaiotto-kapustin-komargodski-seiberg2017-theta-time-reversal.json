@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gaiotto-kapustin-komargodski-seiberg2017-theta-time-reversal",
+  "type": "article-journal",
+  "title": "Theta, time reversal, and temperature",
+  "author": [
+    {
+      "family": "Gaiotto",
+      "given": "Davide"
+    },
+    {
+      "family": "Kapustin",
+      "given": "Anton"
+    },
+    {
+      "family": "Komargodski",
+      "given": "Zohar"
+    },
+    {
+      "family": "Seiberg",
+      "given": "Nathan"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "volume": "2017",
+  "issue": "05",
+  "page": "091",
+  "DOI": "10.1007/JHEP05(2017)091",
+  "URL": "https://arxiv.org/abs/1703.00501",
+  "note": "arXiv:1703.00501. ACCESS: arXiv open page; arXiv licence non-exclusive distribution 1.0 (not an open licence), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/1703.00501 (curl) and the arXiv API: title, authors, year, arXiv number and DOI as shown on the arXiv page; volume, issue and article number read from the DOI string. Depth: abstract only (v3). Verdict: SU(N) gauge theory is T-invariant at theta = 0 and theta = pi; at pi there is a mixed 't Hooft anomaly between time reversal and the centre symmetry, so the theta = pi vacuum cannot be trivially gapped, while theta = 0 is. Distinguishes the two T-invariant values, which bears on ColourSingletFramingPhase and theta in {0, pi}. Not used by QOU; nothing wired."
+}

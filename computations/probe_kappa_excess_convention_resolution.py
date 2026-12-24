@@ -41,9 +41,11 @@ _SUB = _P(__file__).resolve().parent / "substrate"
 if str(_SUB) not in sys.path:
     sys.path.insert(0, str(_SUB))
 import mpmath as mp  # noqa: E402
-from _precision import fmt, COMPUTE_DPS  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = COMPUTE_DPS
+set_compute_dps(85)
 
 
 def _ser(o):
@@ -70,7 +72,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from codata_constants import M_E_MEV
 
-Q0 = mp.mpf("1.1099785827513808")
+Q0 = q_at(85)
 Q0_PIN = "proton (experimental layer), m_p/m_e"
 M_E_MEV = M_E_MEV
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
@@ -129,20 +131,25 @@ def main() -> None:
         "combining the resolved index (shell-independent kappa) with C1 gives "
         "the same magic-shell contribution at every shell",
     )
+    _kappa_ref = abs(float(
+        json.loads(
+            (Path(__file__).resolve().parent / "kappa-shell8-excess-convention.witness.json").read_text(encoding="utf-8")
+        )["data"]["kappa_closed_MeV"]
+    ))
     check(
         "prediction_is_a_single_number",
-        abs(abs(k) - 1.0704241) < 1e-6,
+        abs(abs(k) - _kappa_ref) < 1e-6,
         "the 224x undetermined band collapses to |kappa| MeV per single-magic "
         "mirror pair, at every shell",
     )
 
-    print(f"kappa (shell-independent) = {k:.7f} MeV/excess   [q0 pin: {Q0_PIN}]\n")
+    print(f"kappa (shell-independent) = {float(k):.7f} MeV/excess   [q0 pin: {Q0_PIN}]\n")
     print(f"{'Z':>4s} {'N':>4s} {'A':>4s} {'shell':>6s} {'excess':>7s} {'kappa term MeV':>15s}")
     print("-" * 46)
     for r in rows:
         print(
             f"{r['Z']:4d} {r['N']:4d} {r['A']:4d} {r['shell']:6d} "
-            f"{r['excess_C1']:7d} {r['kappa_term_MeV']:15.5f}"
+            f"{r['excess_C1']:7d} {float(r['kappa_term_MeV']):15.5f}"
         )
     print()
     for a in assertions:
@@ -176,7 +183,7 @@ def main() -> None:
             "single_magic_mirror_pairs": rows,
             "prediction": (
                 "At every single-magic mirror pair (m, m-1) / (m-1, m), the "
-                f"magic-shell coupling contributes -+{abs(k):.7f} MeV, "
+                f"magic-shell coupling contributes -+{float(abs(k)):.7f} MeV, "
                 "independent of the shell."
             ),
             "still_blocked": (
@@ -201,7 +208,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2)
     print(f"\nwitness -> {out.name}  (allPassed={witness_raw['allPassed']})")
 
 

@@ -21,6 +21,13 @@ is a template-consistent identification (not a bare fit).  Audit-only; NO wiring
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from datetime import datetime, timezone
@@ -72,8 +79,7 @@ def neville_1overN(Ns, vals):
     return T[m - 1][0]
 
 
-if __name__ == "__main__":
-    mp.mp.dps = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+def _run_main() -> None:
     VOL41 = 2 * mp.im(mp.polylog(2, mp.exp(mp.pi * 1j / 3)))   # Vol(4_1)=2·Im Li₂(e^{iπ/3})
     A = VOL41 / (2 * mp.pi)
     print(f"figure-eight c_σ calibration — mpmath dps={mp.mp.dps}")
@@ -124,5 +130,11 @@ if __name__ == "__main__":
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(wit, indent=2))
+    atomic_write_json(out, wit, indent=2, ensure_ascii=True)
     print(f"\n  Witness: {out}")
+
+
+if __name__ == "__main__":
+    _dps = int(sys.argv[1]) if len(sys.argv) > 1 else 60
+    with mp.workdps(max(_dps, mp.mp.dps)):
+        _run_main()

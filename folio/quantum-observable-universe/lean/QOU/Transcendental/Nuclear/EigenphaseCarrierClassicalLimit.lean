@@ -54,6 +54,9 @@ The `t`-series coefficients (`tr M = 2 − t²/4 + O(t³)` identically for both
 conventions, first differing at `t³` — `1/4` vs `5/4`) are **measurements** and
 live in the witness. So does the consequence that the bean's acceptance-test
 part 1, read on the trace, is convention-blind through `t²`.
+
+Archimedean step: T3 `carrier_trace_at_classical_point`. The remaining 3 statement(s) of this file are one per module in the `EigenphaseCarrierClassicalLimit/` chain; import `QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit.CarrierGapIsThree` for all of them.
+
 -/
 
 namespace QOU.QBeta
@@ -68,26 +71,5 @@ coefficient is `z(1) − 1 = −1/2` in both conventions, so `tr M(1) = 2 cos 0`
 theorem carrier_trace_at_classical_point : 2 * Real.cos 0 = 2 := by
   rw [Real.cos_zero]; norm_num
 
-/-- What `Δ_L` supplies instead: its classical eigenphase is exactly `2π/3`, and
-`2 cos (2π/3) = −1` — the `S₃` three-cycle's character. -/
-theorem two_cos_two_pi_div_three : 2 * Real.cos (2 * Real.pi / 3) = -1 := by
-  have h : 2 * Real.pi / 3 = Real.pi - Real.pi / 3 := by ring
-  rw [h, Real.cos_pi_sub, Real.cos_pi_div_three]
-  norm_num
-
-/-- **`Δ_L` is not a carrier**, and fails at order zero. A carrier needs
-`tr M(1) = 2`; the corpus's only elliptic operator — the only one clearing
-TIER-0 `D0` — gives `−1`. -/
-theorem delta_L_is_not_a_carrier :
-    2 * Real.cos (2 * Real.pi / 3) ≠ 2 * Real.cos 0 := by
-  rw [two_cos_two_pi_div_three, carrier_trace_at_classical_point]
-  norm_num
-
-/-- The gap is exactly `3`, the distance between the identity's character and a
-three-cycle's in `χ^{(2,1)}` — so the exclusion is a character-table fact. -/
-theorem carrier_gap_is_three :
-    2 * Real.cos 0 - 2 * Real.cos (2 * Real.pi / 3) = 3 := by
-  rw [two_cos_two_pi_div_three, carrier_trace_at_classical_point]
-  norm_num
 
 end QOU.QBeta

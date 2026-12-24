@@ -1,4 +1,4 @@
-**Proof.** A [depth-one transseries](#def:depth-one-transseries) has well-ordered support, so a non-zero one has a least exponent in the support, its leading exponent, and a leading coefficient there. All three statements follow from looking only at that position: in each case the terms that come later cannot reach back and change what happens at the leading exponent.
+A [depth-one transseries](#def:depth-one-transseries) has well-ordered support, so a non-zero one has a least exponent in the support, its leading exponent, and a leading coefficient there. All three statements follow from looking only at that position: in each case the terms that come later cannot reach back and change what happens at the leading exponent.
 
 *Item 1.* The order on transseries is the lexicographic order on Hahn series: $x < y$ when, at the first exponent where their coefficients differ, the coefficient of $x$ is smaller \cite{ecalle1981, costin2020}. Comparing $x$ with $0$, the first exponent where they differ is the leading exponent of $x$, so $x > 0$ exactly when the leading coefficient of $x$ is positive. The statement is the unwinding of the definition of the order.
 

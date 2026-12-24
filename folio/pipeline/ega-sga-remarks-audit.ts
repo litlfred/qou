@@ -12,13 +12,18 @@
  *      references at 0).
  *   2. Worked Instantiations (`sec:<chapter>-zadachi`): pure-math sink `ex:*`
  *      blocks under authentic Russian Cyrillic headings:
- *        `Задачи: Worked Problems`  or  `Задачи: Worked Problems on <Topic>`
+ *        `Задачи: <description of what the problems cover>` (owner, 2026-12-14:
+ *        never a bare `Worked Problems`)
  *      (NEVER Latin `"Zadachi:"`).
  *   3. EGA/SGA Commentary (`sec:<chapter>-complements`): pure-math sink `rem:*`
  *      blocks under authentic accented French headings:
- *        - single section (`<= 35` blocks): `Notes et remarques: Notes and Remarks`
+ *        - single section (`<= 35` blocks): `Notes et remarques: <description>`
+ *          (never a bare `Notes and Remarks`)
  *        - sub-split (`> 35` blocks, each leaf `<= 35`):
  *          `Compléments sur <sujet français accentué>: <locale translation>`
+ *
+ * Order (owner, 2026-12-14): in EVERY chapter the French and Russian sections
+ * are the last sections; no body section may follow them.
  *
  * Scope (`FRANCO_RUSSIAN_MATH_SCOPE`):
  *   - 10 full pure-mathematics chapters/annexes: Chs 1, 2, 3, 4, 5, 6, 7, 10, 11, App D.
@@ -138,7 +143,7 @@ export type TerminalKind = "body" | "zadachi" | "complements";
 export interface HeaderClassification {
   terminalKind: TerminalKind;
   violation?: {
-    criterion: "latin-zadachi-header" | "unaccented-complements-header" | "malformed-bilingual-header";
+    criterion: "latin-zadachi-header" | "unaccented-complements-header" | "malformed-bilingual-header" | "generic-bilingual-subtitle";
     message: string;
   };
 }
@@ -184,6 +189,7 @@ export function classifySectionHeader(title: string, label = ""): HeaderClassifi
         },
       };
     }
+    if (isGenericSubtitle(t)) return { terminalKind: "zadachi", violation: genericSubtitle(t, l) };
     return { terminalKind: "zadachi" };
   }
 
@@ -207,10 +213,31 @@ export function classifySectionHeader(title: string, label = ""): HeaderClassifi
         },
       };
     }
+    if (isGenericSubtitle(t)) return { terminalKind: "complements", violation: genericSubtitle(t, l) };
     return { terminalKind: "complements" };
   }
 
   return { terminalKind: "body" };
+}
+
+/**
+ * Owner, 2026-12-14: a French or Russian section title is
+ * "<foreign tag>: <description of what this section covers>". A bare
+ * translation of the tag ("Worked Problems", "Notes and Remarks") says
+ * nothing about the section, so it is not a description.
+ */
+const GENERIC_SUBTITLE_RE = /^(?:worked\s+problems|problems|exercises|notes\s+and\s+remarks|notes|remarks|complements)\.?$/i;
+
+export function isGenericSubtitle(title: string): boolean {
+  const i = title.indexOf(":");
+  return i >= 0 && GENERIC_SUBTITLE_RE.test(title.slice(i + 1).trim());
+}
+
+function genericSubtitle(t: string, l: string): HeaderClassification["violation"] {
+  return {
+    criterion: "generic-bilingual-subtitle",
+    message: `Section "${t}" (${l || "no-label"}) needs "<foreign tag>: <description of what the section covers>", not a translation of the tag (owner, 2026-12-14).`,
+  };
 }
 
 const DEICTIC_OPENER_RE =
@@ -453,9 +480,9 @@ export async function runAudit(paperDir = DEFAULT_PAPER_DIR): Promise<FullAuditR
       if (sn.blocks.length === 0 && !sn.isLeaf) continue;
       // In partial-slice chapters (e.g. Ch 12 where excluded physical-face / open-problems
       // may precede or follow), only check ordering among in-scope + terminal sections
-      const inScopeSec =
-        sn.terminalKind !== "body" || isSectionInScope(chDirName, sn.label, sn.parentLabel);
-      if (!inScopeSec) continue;
+      // Owner, 2026-12-14: the French and Russian sections are always the last
+      // sections of every chapter, so every body section counts here, in scope
+      // or not (the causal-cone section once followed them in lifting-and-descent).
       const stage = sn.terminalKind === "body" ? 0 : sn.terminalKind === "zadachi" ? 1 : 2;
       if (stage < maxStageSeen) {
         violations.push({

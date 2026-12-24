@@ -78,12 +78,14 @@ probe that could would have to be built on an object D does not annihilate.
 Measurement only.  Nothing is fitted, nothing is wired, AME is never used.
 """
 from __future__ import annotations
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 
 import os, sys, math, time, warnings
 from pathlib import Path
 
-for _p in ("/home/user/qou/computations", "/home/user/qou/computations/substrate",
-           "/home/user/qou/computations/hecke", "/home/user/qou/computations/deltalambda"):
+for _p in (_os_rr.path.join(_REPO, "computations"), _os_rr.path.join(_REPO, "computations/substrate"),
+           _os_rr.path.join(_REPO, "computations/hecke"), _os_rr.path.join(_REPO, "computations/deltalambda")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent),
@@ -92,6 +94,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent),
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 from collections import Counter  # noqa: E402
 from schur_principal_mpmath import (  # noqa: E402
     partitions_of, _f_lambda, schur_principal_mpmath, _wenzl_constants)
@@ -108,7 +111,8 @@ Q0 = Q_MP
 
 # Convention C's pole, kept ONLY to show the live level function is regular where C had
 # one. It bounds no sweep and enters no result. Under D, Q^r = Q^2 is entire.
-_U_STAR_C = mp.findroot(lambda u: -u**6 - u**4 + u**3 + u**2 + 1, mp.mpf("1.13"))
+# Unique real root of u^6 + u^4 - u^3 - u^2 - 1 = 0 in [1, 2], isolated over Q (exact_algebraic, sdx8).
+_U_STAR_C = real_root_in([1, 0, 1, -1, -1, 0, -1], 1, 2).approx()
 Q_STAR_C = _U_STAR_C ** 2
 
 # Null tolerance, chosen once and justified rather than fitted: the convention-C values

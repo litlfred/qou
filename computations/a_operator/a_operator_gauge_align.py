@@ -168,7 +168,7 @@ def range_basis_and_restricted_gens(lam: tuple[int, ...], q_str: str,
                                     dps: int) -> dict:
     """Per (ξ,ν): orthonormal basis Q of range(Π_{ξν}) and restricted inner /
     block generators. Returns a dict keyed (ξ,ν) with verified diagnostics."""
-    mp.mp.dps = dps + 10
+    set_compute_dps(max(dps + 10, mp.mp.dps))
     q = mp.mpf(q_str)
     mats, dim = aoa.exact_seminormal_matrices(lam, q_str, dps)
     if dim == 0:
@@ -257,7 +257,7 @@ def verify_isotypic_multiplicity_structure(dps: int = 50) -> dict:
     of multiplicity c** — which must equal the LR coefficient c^λ_{ξν}.
     """
     from lr_coefficients import get_lr_table
-    mp.mp.dps = dps + 10   # set precision floor before any mp.sqrt/pi/e constants
+    set_compute_dps(max(dps + 10, mp.mp.dps))   # set precision floor before any mp.sqrt/pi/e constants
     q = aoa.q0_mp(dps)
     q_str = mp.nstr(q, dps)
     lr = get_lr_table(3, 3)

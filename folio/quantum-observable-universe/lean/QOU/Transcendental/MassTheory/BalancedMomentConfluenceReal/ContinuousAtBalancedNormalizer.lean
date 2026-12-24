@@ -19,8 +19,8 @@ open QOU.MathlibExt.FrechetShohat
 /-- Continuity of `w ↦ balancedNormalizer w n` away from `0`. -/
 theorem continuousAt_balancedNormalizer {v : ℝ} (hv : v ≠ 0) (n : ℕ) :
     ContinuousAt (fun w : ℝ => balancedNormalizer w n) v := by
-  simp only [balancedNormalizer]
-  exact ((continuous_pow _).continuousAt.inv₀ (pow_ne_zero _ hv)).mul
+  simp only [balancedNormalizer, Ring.inverse_eq_inv']
+  exact ((continuousAt_inv₀ hv).pow _).mul
     ((continuous_qfact _).comp (continuous_pow 2)).continuousAt
 
 end QOU.Archimedean.BalancedMomentConfluence

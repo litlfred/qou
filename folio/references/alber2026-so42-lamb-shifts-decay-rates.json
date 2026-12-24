@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "alber2026-so42-lamb-shifts-decay-rates",
+  "library": {
+    "docId": "arxiv-2604.06806v1",
+    "dir": "library/arxiv-2604.06806v1",
+    "pdf": "library/arxiv-2604.06806v1/2604.06806v1.pdf",
+    "stage": "sections",
+    "pages": 21,
+    "sections": 21,
+    "arxiv": "2604.06806v1"
+  },
+  "type": "article",
+  "title": "Perturbative hydrogenic Lamb shifts and radiative decay rates -- an so(4,2)-based algebraic approach",
+  "author": [
+    {
+      "family": "Alber",
+      "given": "Gernot"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2604.06806",
+  "note": "ACCESS: arXiv open access; ingested to library/arxiv-2604.06806v1/ (owner upload 2026-12-19). Relevance: eqs. 23-37: integral representation for every (N,L); SU(1,1) matrix element as a Jacobi polynomial P^{(0,-1-2L)}_{N+L} (eq. 29); Table II gives gamma(N,0) = 2.98413, 2.81177, 2.76767, 2.74965. PDF library/arxiv-2604.06806v1/."
+}

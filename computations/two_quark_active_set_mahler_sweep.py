@@ -42,6 +42,13 @@ Output: PNG + witness JSON.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import math
 import sys
@@ -75,7 +82,13 @@ def delta_n(n: int) -> mp.mpf:
 PHI = delta_n(1)
 DELTA_SILVER = delta_n(2)
 DELTA_BRONZE = delta_n(3)
-Q0 = mp.mpf("1.1099785955541805")
+# The live proton pin, exactly. The literal that stood here, 1.1099785955541805,
+# was a float64 rendering of the retired CODATA-2018 muon pin and matched no
+# documented anchor (q0 drift audit: STALE).
+sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+
+Q0 = mp.mpf(Q_50_DIGIT_STR)
 
 
 # ── Markov-trace and Gram closed forms at n=2 ──────────────────────────
@@ -399,17 +412,32 @@ def main() -> None:
             "point shadow.",
         ],
     }
+    # Precision tier (issue #14781): the LP is solved in double precision
+    # (HiGHS / clarabel), so every LP number here is a float64 shadow.
+    # classify_production_reach.py (2026-12-15) finds no production reader.
+    witness["precision_tier"] = "float64"
+    witness["deprecated"] = {
+        "reason": "float64 LP (HiGHS/clarabel double precision) and a "
+                  "limit_denominator Mahler proxy; an exact algebraic LP "
+                  "(sympy or QSOpt-Ex) was never built. Do not quote an LP "
+                  "value from this witness as a value.",
+        "not_production": "computations/classify_production_reach.py "
+                          "(2026-12-15): NOT-PRODUCTION, no reader.",
+        "issue": "#14781",
+    }
     out_json = HERE / "two-quark-active-set-mahler-sweep.witness.json"
     # Provenance stamp (bean qou-4un2): this producer writes its
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    # scriptFile a downstream pass had added. q0 IS in this producer's cone
+    # (the sweep starts at Q0 and the anchors record it), so the anchor is
+    # resolved from the payload rather than declared independent.
     import os as _os  # noqa: E402 -- provenance stamp
     from qou_substrate.witness import WitnessBuilder as _WB
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
-    out_json.write_text(json.dumps(witness, indent=2) + "\n")
+        witness, script_path=__file__, engine=None, q0_anchor=None)
+    atomic_write_json(out_json, witness, indent=2, ensure_ascii=True)
     print(f"Saved witness: {out_json}", file=sys.stderr)
 
     print(f"\nActive-set transitions found: {len(transitions)}")

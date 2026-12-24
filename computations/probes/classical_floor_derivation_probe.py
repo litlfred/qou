@@ -106,8 +106,6 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 import tr_m_atom_via_transfer as TR  # noqa: E402
 
-mp.mp.dps = 60
-
 # (Z, N) covering A = 2 .. 20. Cycle counting is a permutation product, so the
 # cost is linear in the word length — none of the Hecke machinery is touched.
 ISOTOPES = [(1, 1), (1, 2), (2, 1), (2, 2), (3, 2), (2, 3), (3, 3), (3, 4),
@@ -150,7 +148,7 @@ def richardson_trace_limits(Z: int, N: int) -> tuple[mp.mpf, mp.mpf]:
     rows = []
     for e in ["1e-5", "1e-6"]:
         q = mp.exp(mp.mpf(e))
-        ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=60, q=q)
+        ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=60, q=q, max_rows=2)
         rows.append((ta, tf, (q - 1) / q))
     (a1, f1, h1), (a2, f2, h2) = rows
     rich = lambda v1, v2: (v2 * h1 - v1 * h2) / (h1 - h2)  # noqa: E731
@@ -158,6 +156,11 @@ def richardson_trace_limits(Z: int, N: int) -> tuple[mp.mpf, mp.mpf]:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = Q_MP
     w = WitnessBuilder("classical-floor-derivation-probe")
     w.set_description(
@@ -282,7 +285,7 @@ def main() -> int:
     contamination = []
     for name, (Z, N) in TRACE_ISOTOPES:
         A = Z + N
-        ta, tf, _c, _w2 = TR.tr_m_atom_zn(Z, N, dps=60, q=q0)
+        ta, tf, _c, _w2 = TR.tr_m_atom_zn(Z, N, dps=60, q=q0, max_rows=2)
         dtr = tf - ta
         contamination.append({
             "isotope": name, "A": A,

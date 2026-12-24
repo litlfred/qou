@@ -1,14 +1,14 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:trace-ratio-observable",
+  interprets: "prop:trace-ratio-observable",
   label: "rem:trace-ratio-interpretation",
-  title: "Trace ratio computational results and the half-life formula",
+  title: "Trace ratio computational results, and why the ratio is not a matrix element",
   tags: [
     "markov-trace",
     "half-life",
     "matrix-element",
     "interpretation",
   ],
-  uses: ["conj:trace-ratio-observable"],
+  uses: ["prop:trace-ratio-observable", "def:hadron-half-life"],
 });

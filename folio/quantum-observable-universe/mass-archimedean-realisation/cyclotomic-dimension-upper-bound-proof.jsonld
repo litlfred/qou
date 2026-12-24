@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cyclotomic-dimension-upper-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cyclotomic-dimension-upper-bound",
+  "kind": "proof",
+  "title": "Upper bound for the cyclotomic dimension count",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-dimension-upper-bound",
+    "papers/quantum-observable-universe/blocks/prop-jonquiere-cyclotomic-tate-rationality",
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-orbit-sum-all-depths"
+  ],
+  "cites": [
+    "references/lewin1981"
+  ],
+  "text": "cyclotomic-dimension-upper-bound-proof.md",
+  "provenance": "authored"
+}

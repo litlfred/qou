@@ -123,7 +123,7 @@
         "prop:gravity-trace-equation-dim3"
       ]
     },
-    "conj:mass-endomorphism-tower": {
+    "ident:mass-endomorphism-tower": {
       "derived": [
         "rem:mass-endomorphism-tower-phi-q-history"
       ],
@@ -462,13 +462,13 @@
         "def:quantum-volume"
       ]
     },
-    "def:recursive-atom-knot-atlas": {
+    "def:recursive-atom-atlas": {
       "derived": [
-        "rem:recursive-atom-knot-atlas-registry"
+        "rem:recursive-atom-atlas-registry"
       ],
       "declared": [],
       "effective": [
-        "rem:recursive-atom-knot-atlas-registry"
+        "rem:recursive-atom-atlas-registry"
       ]
     },
     "def:reeb-thermal-circle": {
@@ -687,11 +687,11 @@
     },
     "prf:categorical-dq-squared": {
       "derived": [
-        "conj:categorical-dq-squared-curvature"
+        "prop:categorical-dq-squared-curvature"
       ],
       "declared": [],
       "effective": [
-        "conj:categorical-dq-squared-curvature"
+        "prop:categorical-dq-squared-curvature"
       ]
     },
     "prf:categorical-laplace-exists": {
@@ -854,7 +854,7 @@
         "tbl:alpha-shift-torus-knot-table-data"
       ]
     },
-    "conj:b1-torus-knot-rows-theorem": {
+    "prop:b1-torus-knot-rows-theorem": {
       "derived": [
         "tbl:b1-torus-knot-rows-theorem-table-data"
       ],
@@ -919,7 +919,7 @@
         "rem:brane-boundary-chirality-interface"
       ]
     },
-    "prop:bring-residue-resolvent": {
+    "conj:bring-residue-resolvent": {
       "derived": [
         "rem:bring-residue-resolvent-context"
       ],
@@ -930,11 +930,11 @@
     },
     "prop:categorical-dq-squared": {
       "derived": [
-        "conj:categorical-dq-squared-curvature"
+        "prop:categorical-dq-squared-curvature"
       ],
       "declared": [],
       "effective": [
-        "conj:categorical-dq-squared-curvature"
+        "prop:categorical-dq-squared-curvature"
       ]
     },
     "prop:categorical-lichnerowicz": {
@@ -1222,11 +1222,11 @@
     },
     "prop:phi-q-tower-algebraic-stratification": {
       "derived": [
-        "conj:mass-endomorphism-tower"
+        "ident:mass-endomorphism-tower"
       ],
       "declared": [],
       "effective": [
-        "conj:mass-endomorphism-tower"
+        "ident:mass-endomorphism-tower"
       ]
     },
     "prop:pre-archimedean-figure-eight-bloch-class": {
@@ -1263,15 +1263,6 @@
       "declared": [],
       "effective": [
         "rem:q-beta-categorical-precision-ladder-context"
-      ]
-    },
-    "prop:q-beta-cos-resummation": {
-      "derived": [
-        "rem:q-beta-cos-resummation-comparison"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-cos-resummation-comparison"
       ]
     },
     "prop:q-beta-over-e0-classical-vanishing": {
@@ -1456,7 +1447,7 @@
         "conj:bond-share-is-contact-count",
         "conj:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
-        "conj:electroweak-vev-fixed-point",
+        "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "conj:linear-spectral-measure",
         "conj:muon-lepton-relation",
@@ -1479,7 +1470,7 @@
         "conj:bond-share-is-contact-count",
         "conj:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
-        "conj:electroweak-vev-fixed-point",
+        "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "conj:linear-spectral-measure",
         "conj:muon-lepton-relation",
@@ -1850,7 +1841,7 @@
         "tbl:calculus-up-to-epsilon-table-data"
       ]
     },
-    "rem:calibration-cohomology-alignment-sketch": {
+    "prf:calibration-cohomology-alignment-sketch": {
       "derived": [
         "rem:equivariant-hodge-moduli-calibration-reading"
       ],
@@ -2340,7 +2331,6 @@
         "tbl:mass-formula-validation-table2-data",
         "tbl:mass-formula-validation-table3-data",
         "tbl:mass-formula-validation-table4-data",
-        "tbl:mass-formula-validation-table5-data",
         "tbl:mass-formula-validation-table6-data",
         "tbl:mass-formula-validation-table7-data",
         "tbl:mass-formula-validation-table8-data",
@@ -2352,7 +2342,6 @@
         "tbl:mass-formula-validation-table2-data",
         "tbl:mass-formula-validation-table3-data",
         "tbl:mass-formula-validation-table4-data",
-        "tbl:mass-formula-validation-table5-data",
         "tbl:mass-formula-validation-table6-data",
         "tbl:mass-formula-validation-table7-data",
         "tbl:mass-formula-validation-table8-data",
@@ -2422,7 +2411,7 @@
         "tbl:non-commutative-probability-dictionary-table-data"
       ]
     },
-    "rem:nuclear-knot-classification-argument": {
+    "rem:nuclear-word-classification-argument": {
       "derived": [
         "rem:epistemic-status-of-calibrations"
       ],
@@ -3007,7 +2996,7 @@
     },
     "sec:introduction-named-choices": {
       "derived": [
-        "conj:electroweak-higgs-torus-link-triplet",
+        "ident:electroweak-higgs-torus-link-triplet",
         "conj:one-sided-vertex-normalisation",
         "def:annular-particle-label",
         "def:antineutrino-knot",
@@ -3041,7 +3030,7 @@
       ],
       "declared": [],
       "effective": [
-        "conj:electroweak-higgs-torus-link-triplet",
+        "ident:electroweak-higgs-torus-link-triplet",
         "conj:one-sided-vertex-normalisation",
         "def:annular-particle-label",
         "def:antineutrino-knot",

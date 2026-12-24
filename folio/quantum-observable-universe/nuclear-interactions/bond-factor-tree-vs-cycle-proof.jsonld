@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bond-factor-tree-vs-cycle",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bond-factor-tree-vs-cycle",
+  "kind": "proof",
+  "title": "Proof that tree bonds share one trace factor and cycle bonds do not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bond-factor-tree-vs-cycle"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondFactorTreeVsCycle.bond_factor_tree_vs_cycle_statement",
+  "text": "bond-factor-tree-vs-cycle-proof.md",
+  "provenance": "authored"
+}

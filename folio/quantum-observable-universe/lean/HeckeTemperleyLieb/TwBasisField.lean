@@ -4,30 +4,24 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
-# QOU.Hecke.TwBasisField — over a field, the `T_w` ARE a basis
+# QOU.Hecke.TwBasisField — the `T_w` are a basis, over any commutative ring
 
 The end of the type-`A` route (bean `qou-twwf`).  Two independent halves meet:
 
 * `QOU.Hecke.HeckeDimension.exists_spanning_finset` — `H_n(q)` is spanned by at
-  most `(n+1)!` elements, so `dim_K H_n(q) ≤ (n+1)!`;
+  most `(n+1)!` elements;
 * `QOU.Hecke.TwBasis.orbitMap_surjective` — the action on `T_1` is onto the free
-  module of rank `(n+1)!`, so `dim_K H_n(q) ≥ (n+1)!`.
+  module of rank `(n+1)!`.
 
-Equal finite dimension turns the surjection into an isomorphism, which is
+By Orzech's theorem (a surjection from a submodule of a finitely generated module onto the
+module is injective, over every commutative ring) the surjection is an isomorphism, which is
 exactly the hypothesis `QOU.Hecke.TwBasis.basisTw` was left carrying.
 
-## What is proved
+## What is proved, over any commutative ring, e.g. `ℤ[q, q⁻¹]`
 
-* `finrank_eq_factorial` — `dim_K H_n(q) = (n+1)!`.
 * `orbitMap_injective` — the hypothesis of `basisTw`, discharged.
 * `basisTwOfField` — **the `T_w` are a basis of `H_n(q)`**, unconditionally.
-
-## Over any commutative ring
-Only the dimension count (`finrank_*`) uses a field.  The basis itself does not:
-`orbitMap_injective` replaces the dimension squeeze by Orzech's theorem (Mathlib
-`OrzechProperty`, true for every commutative ring: a surjection from a submodule of a
-finitely generated module onto the module is injective), so `basisTwOfField` holds over
-any commutative ring, e.g. `ℤ[q, q⁻¹]`.
+* `finrank_eq_factorial` — hence `rank_K H_n(q) = (n+1)!`.
 
 Matsumoto's theorem is never used; see `QOU.Hecke.TwIndependent` for why the
 choice of reduced word does not matter.
@@ -36,44 +30,6 @@ choice of reduced word does not matter.
 namespace QOU.Hecke.TwBasis
 
 open QOU.Hecke.IwahoriHecke
-
-section FieldDim
-
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
-
-instance instFiniteIwahoriHecke : Module.Finite K (QOU.Hecke.IwahoriHecke K q n) := by
-  obtain ⟨s, _, hspan⟩ := exists_spanning_finset K q n
-  exact ⟨⟨s, hspan⟩⟩
-
-theorem finrank_le_factorial :
-    Module.finrank K (QOU.Hecke.IwahoriHecke K q n) ≤ Nat.factorial (n + 1) := by
-  obtain ⟨s, hcard, hspan⟩ := exists_spanning_finset K q n
-  calc Module.finrank K (QOU.Hecke.IwahoriHecke K q n)
-      = Module.finrank K (Submodule.span K (s : Set (QOU.Hecke.IwahoriHecke K q n))) := by
-        rw [hspan, finrank_top]
-    _ ≤ s.card := finrank_span_finset_le_card s
-    _ ≤ Nat.factorial (n + 1) := hcard
-
-theorem finrank_finsupp_perm :
-    Module.finrank K (Equiv.Perm (Fin (n + 1)) →₀ K) = Nat.factorial (n + 1) := by
-  rw [Module.finrank_finsupp_self, Fintype.card_perm, Fintype.card_fin]
-
-theorem factorial_le_finrank :
-    Nat.factorial (n + 1) ≤ Module.finrank K (QOU.Hecke.IwahoriHecke K q n) := by
-  have hrange : LinearMap.range (orbitMap K q n) = ⊤ :=
-    LinearMap.range_eq_top.mpr (orbitMap_surjective K q n)
-  calc Nat.factorial (n + 1)
-      = Module.finrank K (Equiv.Perm (Fin (n + 1)) →₀ K) :=
-        (finrank_finsupp_perm K n).symm
-    _ = Module.finrank K (LinearMap.range (orbitMap K q n)) := by rw [hrange, finrank_top]
-    _ ≤ Module.finrank K (QOU.Hecke.IwahoriHecke K q n) := LinearMap.finrank_range_le _
-
-/-- **`dim_K H_n(q) = (n+1)!`.** -/
-theorem finrank_eq_factorial :
-    Module.finrank K (QOU.Hecke.IwahoriHecke K q n) = Nat.factorial (n + 1) :=
-  le_antisymm (finrank_le_factorial K q n) (factorial_le_finrank K q n)
-
-end FieldDim
 
 section CommRingBasis
 
@@ -111,6 +67,17 @@ noncomputable def basisTwOfField :
 
 @[simp] theorem coe_basisTwOfField : ⇑(basisTwOfField K q n) = Tw K q n :=
   coe_basisTw K q n _
+
+instance instFiniteIwahoriHecke : Module.Finite K (QOU.Hecke.IwahoriHecke K q n) :=
+  .of_basis (basisTwOfField K q n)
+
+instance instFreeIwahoriHecke : Module.Free K (QOU.Hecke.IwahoriHecke K q n) :=
+  .of_basis (basisTwOfField K q n)
+
+/-- **`rank_K H_n(q) = (n+1)!`** over any nontrivial commutative ring: count the basis. -/
+theorem finrank_eq_factorial [Nontrivial K] :
+    Module.finrank K (QOU.Hecke.IwahoriHecke K q n) = Nat.factorial (n + 1) := by
+  rw [Module.finrank_eq_card_basis (basisTwOfField K q n), Fintype.card_perm, Fintype.card_fin]
 
 end CommRingBasis
 

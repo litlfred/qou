@@ -51,65 +51,94 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
+import mpmath as mp
 
 _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 import _path_bridge  # noqa: F401
-from witness_base import WitnessBuilder
-from q_parameter import Q as q0, HA as h
-from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
+from _precision import fmt, set_compute_dps  # noqa: E402
 
-UNIT_TOL = 1e-9
-LEADING_DEG = 107.19   # trace-weighted VSEPR leading angle (on main)
-OBSERVED_DEG = _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK
+DPS = 85
+set_compute_dps(DPS)
+
+from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+q0 = q_at(DPS)
+h = q0 - mp.mpf(1) / q0
+
+UNIT_TOL = mp.mpf("1e-60")
+LEADING_DEG_STR = "107.19"   # trace-weighted VSEPR leading angle (on main)
+OBSERVED_DEG_STR = str(_NI.ANGLE_H2O_HOH_DEG_TEXTBOOK)
+LEADING_DEG = mp.mpf(LEADING_DEG_STR)
+OBSERVED_DEG = mp.mpf(OBSERVED_DEG_STR)
 
 
-def _phases(M):
-    ev = np.linalg.eigvals(M)
-    mod = np.abs(ev)
-    is_rot = bool(np.all(np.abs(mod - 1.0) < UNIT_TOL))
-    return ev, mod, is_rot
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
+def _clamp_pm1(x: mp.mpf) -> mp.mpf:
+    one = mp.mpf(1)
+    if x > one:
+        return one
+    if x < -one:
+        return -one
+    return x
+
+
+def _phases_2x2(M: mp.matrix):
+    """Exact quadratic eigenvalues and unit-modulus check for a 2x2 mp.matrix."""
+    tr = M[0, 0] + M[1, 1]
+    det = M[0, 0] * M[1, 1] - M[0, 1] * M[1, 0]
+    disc = tr * tr - mp.mpf(4) * det
+    root = mp.sqrt(mp.mpc(disc))
+    half = mp.mpf(1) / 2
+    ev = [(mp.mpc(tr) + root) * half, (mp.mpc(tr) - root) * half]
+    mod = [abs(z_ev) for z_ev in ev]
+    is_rot = bool(all(abs(m - mp.mpf(1)) < UNIT_TOL for m in mod))
+    return ev, mod, is_rot, mp.re(tr)
 
 
 def main() -> None:
     # Witness built up front so durationMs covers the compute (per review).
-    w = WitnessBuilder("h2o-angle-knot-correction", engine="python")
-    sigmas, dim, _ = _cached_seminormal((2, 1), Q0_PROTON)   # V_(2,1), dim 2
+    w = WitnessBuilder("h2o-angle-knot-correction", engine="mpmath")
+    sigmas, dim, _ = build_seminormal_matrices_mp((2, 1), q0)   # V_(2,1), dim 2
     s1, s2 = sigmas[0], sigmas[1]
-    I = np.eye(dim)
+    I = mp.eye(dim)
     s2inv = s2 - h * I                              # σ⁻¹ = σ − h (σ²=hσ+1)
 
     # figure-eight knot operator M_{4₁} = (σ₁σ₂⁻¹)²
-    M41 = np.linalg.matrix_power(s1 @ s2inv, 2)
-    ev41, mod41, rot41 = _phases(M41)
-    tr41 = float(np.trace(M41).real)
-    theta41 = float(np.degrees(np.arccos(np.clip(tr41 / 2, -1, 1))))
+    step = s1 * s2inv
+    M41 = step * step
+    ev41, mod41, rot41, tr41 = _phases_2x2(M41)
+    theta41 = mp.degrees(mp.acos(_clamp_pm1(tr41 / 2)))
 
     # leading bond (σ) and lone (e⁻ = σ₁σ₂σ₁) operators on V_(2,1)
     bond = s1
-    lone = s1 @ s2 @ s1
-    evb, modb, rotb = _phases(bond)
-    evl, modl, rotl = _phases(lone)
-    trl = float(np.trace(lone).real)
-    theta_lone = float(np.degrees(np.arccos(np.clip(trl / 2, -1, 1)))) if rotl else None
+    lone = s1 * s2 * s1
+    evb, modb, rotb, _ = _phases_2x2(bond)
+    evl, modl, rotl, trl = _phases_2x2(lone)
+    theta_lone = mp.degrees(mp.acos(_clamp_pm1(trl / 2))) if rotl else None
 
     residual = LEADING_DEG - OBSERVED_DEG
+    residual_str = "2.69"
 
     print("=" * 70)
     print("H₂O bond-angle knot-hierarchy correction — Reeb rotation")
     print("=" * 70)
-    print(f"  q₀={q0:.6f}  h={h:.6f}  dim V_(2,1)={dim}")
-    print(f"  leading (first knot) ≈ {LEADING_DEG}°  observed {OBSERVED_DEG}°  "
-          f"residual {residual:.2f}°")
-    print(f"  θ_4₁ (figure-eight Reeb rotation) = {theta41:.3f}°  "
+    print(f"  q₀={float(q0):.6f}  h={float(h):.6f}  dim V_(2,1)={dim}")
+    print(f"  leading (first knot) ≈ {LEADING_DEG_STR}°  observed {OBSERVED_DEG_STR}°  "
+          f"residual {float(residual):.2f}°")
+    print(f"  θ_4₁ (figure-eight Reeb rotation) = {float(theta41):.3f}°  "
           f"(rotation channel: {rot41})")
-    print(f"  bond σ  |λ|={np.round(modb,4)}  rotation={rotb}  "
+    print(f"  bond σ  |λ|={[round(float(m), 4) for m in modb]}  rotation={rotb}  "
           f"(growth → no Reeb phase)")
-    print(f"  lone e⁻ |λ|={np.round(modl,4)}  rotation={rotl}")
-    print(f"  → θ_4₁ ({theta41:.1f}°) is the lepton-mixing rotation, NOT the "
-          f"{residual:.1f}° correction; correction = bond↔lone Reeb-phase Δ "
+    print(f"  lone e⁻ |λ|={[round(float(m), 4) for m in modl]}  rotation={rotl}")
+    print(f"  → θ_4₁ ({float(theta41):.1f}°) is the lepton-mixing rotation, NOT the "
+          f"{float(residual):.1f}° correction; correction = bond↔lone Reeb-phase Δ "
           f"at the alternating level (H₄⁺, Rust-kernel-blocked here).")
 
     w.set_description(
@@ -122,19 +151,19 @@ def main() -> None:
         "missing Rust kernel). No fitting. Owner's knot-hierarchy direction."
     )
     w.set_content_block("prop:h2o-bond-angle-shift")
-    w.add_parameter("q", float(q0))
-    w.add_parameter("h", float(h))
-    w.add_data("leading_angle_deg", LEADING_DEG)
-    w.add_data("observed_angle_deg", OBSERVED_DEG)
-    w.add_data("residual_deg", residual)
-    w.add_data("theta_4_1_reeb_rotation_deg", theta41)
-    w.add_data("theta_4_1_eigenvalues_real", [float(x.real) for x in ev41])
-    w.add_data("theta_4_1_eigenvalues_imag", [float(x.imag) for x in ev41])
+    w.add_parameter("q", _fmt(q0))
+    w.add_parameter("h", _fmt(h))
+    w.add_data("leading_angle_deg", LEADING_DEG_STR)
+    w.add_data("observed_angle_deg", OBSERVED_DEG_STR)
+    w.add_data("residual_deg", residual_str)
+    w.add_data("theta_4_1_reeb_rotation_deg", _fmt(theta41))
+    w.add_data("theta_4_1_eigenvalues_real", [_fmt(mp.re(x)) for x in ev41])
+    w.add_data("theta_4_1_eigenvalues_imag", [_fmt(mp.im(x)) for x in ev41])
     w.add_data("bond_sigma_is_rotation_channel", rotb)
-    w.add_data("bond_sigma_abs_eigs", [float(x) for x in modb])
+    w.add_data("bond_sigma_abs_eigs", [_fmt(x) for x in modb])
     w.add_data("lone_e_minus_is_rotation_channel", rotl)
-    w.add_data("lone_e_minus_abs_eigs", [float(x) for x in modl])
-    w.add_data("theta_e_minus_lone_reeb_deg", theta_lone)  # = 90° exactly (eigs ±1)
+    w.add_data("lone_e_minus_abs_eigs", [_fmt(x) for x in modl])
+    w.add_data("theta_e_minus_lone_reeb_deg", _fmt(theta_lone) if theta_lone is not None else None)
     w.add_assertion(
         "figure-eight knot operator is a Reeb rotation (unit-modulus eigs)",
         computed=rot41, expected=True,
@@ -148,8 +177,8 @@ def main() -> None:
     )
     w.add_data(
         "finding",
-        f"θ_4₁ = {theta41:.2f}° (figure-eight Reeb rotation, lepton-mixing) is "
-        f"NOT the {residual:.2f}° bond-angle residual and no clean ratio "
+        f"θ_4₁ = {float(theta41):.2f}° (figure-eight Reeb rotation, lepton-mixing) is "
+        f"NOT the {float(residual):.2f}° bond-angle residual and no clean ratio "
         "yields it without fitting. The bond σ is growth (|λ|≠1, no phase); "
         "the rotation channel opens only for alternating sub-braids, so the "
         "angular correction is the bond↔lone Reeb-PHASE DIFFERENCE at the 4₁ "

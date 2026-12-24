@@ -1,6 +1,6 @@
 The Lagrangian endomorphism $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$ of the :refterm[categorical action]{#categorical-action} decomposes over the irreducible representations of $H_n(q)$. This decomposition and the Frobenius self-duality $A \cong A^\vee$ determine the specific knot operators that mediate any interaction and their corresponding weights.
 
-## Channel decomposition
+**Channel decomposition**
 
 Let $\{\tau(r_i, s_i)\}_{i=1}^{6}$ be the embeddable torus knots on $\Sigma_4$ and $\gamma_1, \gamma_2 \in H_3(q)$ two incoming particle states. For $q$ not a root of unity, $H_r(q)$ is semisimple, so by Wedderburn's theorem an endomorphism $\Phi$ that commutes with the central idempotents $e_\lambda$ splits into its isotypic pieces, $\Phi = \sum_{\lambda \vdash r} \Phi_\lambda$ with $\Phi_\lambda = e_\lambda \Phi e_\lambda$. The quantum dimension $d_\lambda(q)$ enters through the trace, not through $\Phi$: the Markov trace weights block $\lambda$ by $d_\lambda(q)$ ([RJ inner product](#prop:rj-canonical-inner-product)), so the :refterm[categorical action]{#categorical-action} of two photons reads
 
@@ -20,9 +20,9 @@ $$
 
 The order of the factors matters: $H_3(q)$ is not commutative, and a trace is invariant only under cyclic rotation. $\mathrm{tr}_\lambda(\gamma_1\,\beta\,\gamma_2)$ is a rotation of $\mathrm{tr}_\lambda(\beta\,\gamma_2\,\gamma_1)$, not of $\mathrm{tr}_\lambda(\beta\,\gamma_1\,\gamma_2)$, and the two differ in general. In the two-dimensional block $(2,1)$ at $q = 2$, with $\Phi = T_1$, $\gamma_1 = T_2$ and $\gamma_2 = T_1T_2$, $\mathrm{tr}(\Phi\,\gamma_1\,\gamma_2) = -1$ while $\mathrm{tr}(\gamma_1\,\Phi\,\gamma_2) = 17/4$.
 
-Several channels contribute at once because the sum has more than one nonzero term. The labelling of each irrep $\lambda$ by a torus knot $\tau(r,s)$ through the knot eigenbasis, which produces the words $\beta(\tau_\lambda)$, is a modelling assignment and is not proved. None of this is formalised in Lean.
+Several channels contribute at once because the sum has more than one nonzero term. The labelling of each irrep $\lambda$ by a torus knot $\tau(r,s)$ through the knot eigenbasis, which produces the words $\beta(\tau_\lambda)$, is a modelling assignment and is not proved.
 
-## Multi-channel interpretation
+**Multi-channel interpretation**
 
 For Breit--Wheeler pair production $\gamma\gamma \to e^-e^+$, the full interaction is
 

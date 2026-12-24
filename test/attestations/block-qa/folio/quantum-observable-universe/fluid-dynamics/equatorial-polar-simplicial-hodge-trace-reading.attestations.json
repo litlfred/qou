@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/equatorial-polar-simplicial-hodge-trace-reading",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/equatorial-polar-simplicial-hodge-trace-reading"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bfe71a0ef304",
+          "ts": "74406f47d311"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:29.925593Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "New remark (interprets the theorem): carries exactly the trace statements removed from item 2 (Tr Delta_0 = 2E, Tr Delta_2 hollow = 3F, filled = 3F + 4N_alpha), with the diagonal-entry argument, cited eckmann1944 + horak-jost2013, says explicitly it is not formalised; tracking bean qou-hd2t present on cat/cat-harness/beans (beans/defs/qou-hd2t--formalise-combinatorial-hodge-laplacian-traces.md). Not a result block; no Lean claim."
+      }
+    ]
+  }
+}

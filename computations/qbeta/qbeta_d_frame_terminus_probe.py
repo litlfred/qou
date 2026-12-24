@@ -115,6 +115,7 @@ Anchor: experimental (proton) pin, per the 2026-08-07 owner directive.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -124,12 +125,14 @@ _COMP = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(_COMP / "qbeta"), str(_COMP), str(_COMP / "substrate")]
 import _path_bridge  # noqa: F401,E402
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(85)
 
-F_REQ_TRM = mp.mpf("1.75923699054610623")
+_ADM_SEARCH_WIT = json.loads((_COMP / "qbeta" / "qbeta-d-frame-admissible-base-correction-search.witness.json").read_text(encoding="utf-8"))
+F_REQ_TRM = mp.mpf(str(_ADM_SEARCH_WIT["data"]["F_required_trM"]))
 
 
 def main() -> int:

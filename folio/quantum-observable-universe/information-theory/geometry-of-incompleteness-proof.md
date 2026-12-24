@@ -1,4 +1,4 @@
-**Proof.** A degree-$0$ datum is inaccessible when it is formally unprovable or
+A degree-$0$ datum is inaccessible when it is formally unprovable or
 physically intractable. The theorem gives one witness of each kind, and either
 alone shows that inaccessible data exist. The proof checks that each witness
 meets the definition and says what each rests on.

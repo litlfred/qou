@@ -95,6 +95,13 @@ No float64 enters any serialized value.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from fractions import Fraction
@@ -108,7 +115,6 @@ sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(_ROOT / "computations"))
 sys.path.insert(0, str(_ROOT / "computations" / "substrate"))
 
-mp.mp.dps = 65
 
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from schur_principal_mpmath import (  # noqa: E402
@@ -125,7 +131,8 @@ two_q = q + 1 / q              # [2]_q
 zD_sym = q**3 / (q**2 + 1)     # convention D Markov parameter
 
 # q₀ as an exact sympy Float at working precision, for evaluation only.
-Q0_SP = sp.Float(str(Q0), 60)
+with mp.workdps(max(65, mp.mp.dps)):
+    Q0_SP = sp.Float(str(Q0), 60)
 
 
 def at0(e: sp.Expr) -> mp.mpf:
@@ -193,6 +200,11 @@ def zero(e: sp.Expr) -> bool:
 
 
 def main() -> int:
+    with mp.workdps(max(65, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     res: dict = {"checks": {}}
     ok = True
 
@@ -352,7 +364,7 @@ def main() -> int:
     print(f"\nverdict: {res['verdict']}")
     out = Path(__file__).with_name(
         "qbeta-ladder-phase-from-wedderburn-weights.json")
-    out.write_text(json.dumps(res, indent=2) + "\n")
+    atomic_write_json(out, res, indent=2, ensure_ascii=True)
     print(f"wrote {out.name}")
     return 0 if ok else 1
 

@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1283",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
+  "decides": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
+  "statement": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as post-transcription T3; its ring-level half stays at T2 in `ConformalEOM.lean`.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "transcendental"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Admit as post-transcription T3",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1253",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1253",
+      "quote": "Admit as post-transcription T3"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuXqes89r2EoUsFJQpZ42hw5"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14083",
+      "url": "https://github.com/litlfred/qou/pull/14083"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14083"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1253"
+    }
+  ],
+  "summary": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1253",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14083",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

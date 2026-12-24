@@ -70,10 +70,12 @@ from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # CODATA-2022
 
-mp.mp.dps = 80
-
-
 def main() -> int:
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     Q0 = Q_MP
     h = Q0 - 1 / Q0
     h2 = h * h
@@ -189,7 +191,7 @@ def main() -> int:
         "KLR canonical-basis). Tests three composition rules — additive, "
         "multiplicative, bring-only — at q_0 against CODATA m_p, m_n."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_parameter("q_0", mp.nstr(Q0, 50))
     w.add_parameter("z_1", mp.nstr(z1, 30))

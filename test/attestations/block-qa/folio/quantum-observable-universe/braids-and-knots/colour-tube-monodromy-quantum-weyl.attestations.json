@@ -1,0 +1,26 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/colour-tube-monodromy-quantum-weyl",
+    "path": "folio/quantum-observable-universe/braids-and-knots/colour-tube-monodromy-quantum-weyl"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a4514d247672"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "07b580128d203abc0d916e3c23fe624e38c68dfb",
+        "notes": "The narrative proof follows the Lean route of KZHolonomy.quantumWeyl_monodromy: duality of gl_k and gl_n on polynomials, Drinfeld-Kohno for the KZ connection, cancellation of summands, existence of the quantum module by a lattice, intertwiner over convergent series, removal of the denominator. The sheet map and conjugacy of loops are prose only, and are named in the author note."
+      }
+    ]
+  }
+}

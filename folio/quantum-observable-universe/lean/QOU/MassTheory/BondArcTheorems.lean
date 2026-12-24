@@ -9,8 +9,8 @@ identities are proved here, so that they hold for every input rather than for
 the ones that were tried. Section 6 lists what is left, and why each is a
 measurement rather than a theorem.
 
-Every statement is over a generic `CommRing` (AGENTS.md §7c) except the two
-positivity results in §2, which need an ordered field and say so.
+Every statement is over a generic `CommRing` (AGENTS.md §7c); the two
+positivity results in §2 additionally carry a strict ring order.
 
 Companion probes:
 `ursell_alternation_sign_identity`, `pair_layer_isospin_parity`,
@@ -20,7 +20,7 @@ Companion probes:
 Beans `qou-rwhv`, `qou-1pig`, `qou-vudb`, `qou-dhsn`, `qou-nial`.
 -/
 import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Order.Field.Defs
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -71,9 +71,9 @@ theorem corpusB3_closed (f₁₂ f₁₃ f₂₃ : R) :
 The classical statement is `(-1)^{n-1} φᵀ_n ≥ 0` for a non-negative pair
 potential, i.e. Mayer variable `g ∈ (-1, 0)`. The probe verified it by sampling
 at `n = 2, 3, 4, 5`; the two orders the arc actually uses are proved here.
-These need an order, so they are stated over a `LinearOrderedField`. -/
+These need an order, so they are stated over a strictly ordered `CommRing`. -/
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 omit [IsStrictOrderedRing K] in
 /-- **`φᵀ₂ ≤ 0`.** This is what settles the OCR'd exponent: the reading

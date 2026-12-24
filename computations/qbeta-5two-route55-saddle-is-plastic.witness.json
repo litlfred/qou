@@ -4,15 +4,15 @@
     "qou-xblo",
     "qou-0yqu"
   ],
-  "dps": 60,
+  "dps": 85,
   "follows": "Route 54 (the unconditional one-variable pentagon)",
   "lean": "QOU/QBeta/FiveTwoComplexPentagon.lean -- saddle_to_plastic, plastic_of_saddle, saddle_of_plastic, pentagon_arg_reciprocal",
   "gates": [
     {
       "gate": "G1",
       "claim": "THE NEGATIVE THAT MATTERS. The anharmonic map y -> 1 - 1/y carries the 5_2 saddle cubic ONTO X^3-X+1 (roots = negated plastic numbers), and it does so as an identity of RATIONAL FUNCTIONS -- checked at generic points where the cubic does not vanish, so it is not a modular coincidence. Routes 41/47/48 closed their alphabets under 1-z and 1/z, which generate that group, so every relation Route 54's pentagon produces at (y_3,y_1) was ALREADY inside them. Route 54's theorem does not add rank; it explains the plastic tower of Routes 40-48",
-      "max_residual_at_roots": "1.5557538e-61",
-      "max_residual_generic": "3.1115076e-60",
+      "max_residual_at_roots": "8.0430587e-87",
+      "max_residual_generic": "6.434447e-86",
       "plastic_neg_roots": [
         "-1.32471795724474603",
         "(0.662358978622373013 + 0.562279512062301244j)",
@@ -31,16 +31,16 @@
       "gate": "G3",
       "claim": "the two composite arguments are exceptional, all four facts exact and verified symbolically by Groebner reduction against a+b+c=2, ab+ac+bc=3, abc=1: a_5 = 1/a_3 (equivalent to the cubic itself), 1-a_3 = conj(a_3), and |a_3|^2 = y_3. So L(a_3)+L(a_5) is elementary by inversion and the degree-6 elements CANCEL out of the relation, leaving only the degree-3 orbit -- which is why the degree-6 field does not rescue the rank either",
       "a3": "(0.5 + 0.4244522458439190943334516j)",
-      "a5_minus_inv_a3": "7.7787691e-62",
-      "re_a3_minus_half": "3.8893845e-62",
-      "abs_a3_sq_minus_y3": "3.8893845e-62",
+      "a5_minus_inv_a3": "0.0",
+      "re_a3_minus_half": "0.0",
+      "abs_a3_sq_minus_y3": "4.0215294e-87",
       "minpoly_a3": "X^6 - 3X^5 + 5X^4 - 5X^3 + 5X^2 - 3X + 1  (palindromic)",
       "pass": true
     },
     {
       "gate": "G4",
       "claim": "the relation Route 54 proves, written out at (y_3,y_1): L(y_3)+L(y_1)+L(a_4) = pi^2/2 - [L(a_3)+L(1/a_3)], with a_4 minus a plastic number and the bracket elementary. Route 47's closed form for the y-orbit sum is re-verified alongside it at 60 dps, unchanged",
-      "pentagon_minus_pi_sq_over_2": "6.4145373e-61",
+      "pentagon_minus_pi_sq_over_2": "6.6324761e-86",
       "L_y3_plus_L_y1_plus_L_a4": "(2.750551190054811811606153 + 0.6625608876641954953468716j)",
       "pi_sq_over_2_minus_inversion": "(2.750551190054811811606153 + 0.6625608876641954953468716j)",
       "sum_L_over_y_cubic": "2.777534425978115064062537",
@@ -61,11 +61,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route55_saddle_is_plastic_probe.py",
-  "scriptHash": "b9a1dd0bd8c2",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
-  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "scriptHash": "0c0e3836801d",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "engine": "python",
-  "computedAt": "2026-12-04T19:30:28.648706+00:00",
+  "computedAt": "2026-12-16T01:01:02.445488+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

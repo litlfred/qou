@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3caf0953e7fc",
+          "ts": "5cd800a1448d",
+          "lean": "6b848fff5323"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ntable-monograph-wiring-w8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T06:42:58.412Z",
+        "reviewed_sha": "fc19cf4337f42e11eb14f6aa2639ce7774a07ed4",
+        "notes": "Clause-by-clause equivalence verified against QOU/StandardModel/LeptonLadderSeifertRibbonGenusCutoffN5.lean and BosonLadderWeinbergBarGradingAndPlancherelN12.lean: Item 1 matches stabilised_charged_lepton_b3_seifert_invariants, unbounded_bring_subsaturation_and_fermion_boson_genus_shift, adamsChebyshevV_comp, adamsCablingComposite_iff_factorizable, and n5_charged_lepton_cutoff_at_g_eq_3_iff; Item 2 matches t28_bar_grading_separates_b_and_h_and_blocks_sector_swap, plancherelTwoP_laurent_schur_identity, plancherelTwoP_steps_and_strict_monotonicity_2_4_6_8, ocneanuTwoRowCleared_partition_and_strict_monotonicity, unique_monotone_carrier_permutation_4_6_8, inverted_wz_permutations_violate_weinberg_universally, and zh_swap_falsification_certificate."
+      }
+    ]
+  }
+}

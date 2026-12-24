@@ -41,13 +41,19 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent))
 
-from experimental_constants import M_E_MEV, Q_TRITIUM_MEV
+import mpmath as mp
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+from codata_2022_source import M_E_MEV as M_E_MEV_MPF  # noqa: E402
+from experimental_constants import Q_TRITIUM_MEV
 from witness_base import WitnessBuilder
+from qou_substrate.witness import _check_raw_float64, atomic_write_json  # noqa: E402
 
 
-# Knot volumes from canonical knot_volumes module (mpmath 50dps).
+# Knot volumes from canonical knot_volumes module (mpmath >= 85 dps).
 # See PR #781 knot-vol propagation.
-from knot_volumes import CATALAN_G, VOL_BORROMEAN, VOL_7_SQ_1  # noqa: E402
+from knot_volumes import vol_at  # noqa: E402
+
+set_compute_dps(85)
 
 
 def main():
@@ -65,10 +71,13 @@ def main():
     print("=" * 90)
     print("(A) c_αα from pure topology + m_e")
     print("=" * 90)
-    c_alpha_topo = M_E_MEV * VOL_7_SQ_1
-    print(f"  m_e             = {M_E_MEV} MeV                    [calibration]")
-    print(f"  Vol(7²_1)       = {VOL_7_SQ_1:.10f}      [SnapPy topological invariant]")
-    print(f"  c_αα = m_e·Vol  = {c_alpha_topo:.6f} MeV")
+    set_compute_dps(85)
+    m_e_mpf = mp.mpf(str(M_E_MEV_MPF))
+    vol_7_sq_1 = vol_at("7^2_1", dps=85)
+    c_alpha_topo = m_e_mpf * vol_7_sq_1
+    print(f"  m_e             = {float(m_e_mpf)} MeV                    [calibration]")
+    print(f"  Vol(7²_1)       = {float(vol_7_sq_1):.10f}      [SnapPy topological invariant]")
+    print(f"  c_αα = m_e·Vol  = {float(c_alpha_topo):.6f} MeV")
     print()
     print("  Inputs: m_e (allowed), Vol(7²_1) (pure topology).")
     print("  No AME input.  No β-chain.")
@@ -146,7 +155,7 @@ def main():
     print("VERDICT")
     print("=" * 90)
     print()
-    print("  Route (A) topological: c_αα_topo = {:.4f} MeV".format(c_alpha_topo))
+    print("  Route (A) topological: c_αα_topo = {:.4f} MeV".format(float(c_alpha_topo)))
     print("    uses only m_e + Vol(7²_1).  Zero extra AME input.")
     print("    VALID under the three-constant calibration rule.")
     print()
@@ -176,12 +185,13 @@ def main():
     print("  structure without reference to ¹²C AME data.  That")
     print("  derivation is NOT present in the current content blocks.")
 
-    # Save
-    w.add_parameter("m_e_MeV", M_E_MEV)
-    w.add_parameter("Vol_7_sq_1", VOL_7_SQ_1)
-    w.add_parameter("Q_beta_tritium_MeV", Q_TRITIUM_MEV)
+    # Save (descriptive audit witness — no falsifiable pass/fail assertion)
+    q_tritium_mpf = mp.mpf(str(Q_TRITIUM_MEV))
+    w.add_parameter("m_e_MeV", fmt_datum(m_e_mpf, 11))
+    w.add_parameter("Vol_7_sq_1", fmt(vol_7_sq_1))
+    w.add_parameter("Q_beta_tritium_MeV", fmt_datum(q_tritium_mpf, 8))
     w.add_data("route_A_topological", {
-        "c_alpha_MeV": c_alpha_topo,
+        "c_alpha_MeV": fmt(c_alpha_topo),
         "formula": "m_e · Vol(7²_1)",
         "inputs_used": ["m_e (calibration)", "Vol(7²_1) (SnapPy topology)"],
         "ame_inputs": [],
@@ -202,7 +212,18 @@ def main():
             "from ¹²C AME, the derivation is implicitly AME-fitted."
         ),
     })
-    w.save()
+    _out_path = w._output_dir / f"{w.name}.witness.json"
+    _payload = w.build()
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = (
+        "Computes c_alpha_topo = m_e * Vol(7^2_1) and audits codebase presence of "
+        "non-magic beta-chain predictors; reads no q_0 value."
+    )
+    _payload.pop("q0Value", None)
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-*Let $K$ be a field and $q \in K^\times$, let $V = K^3$ with basis $e_0, e_1, e_2$, and write a tensor $w \in V^{\otimes 3}$ by its coordinates $w_{abc}$ in the basis $e_a \otimes e_b \otimes e_c$. Let $T$ be the linear map of $V^{\otimes 3}$ whose coordinates are given by the following table.*
+*Let $K$ be a commutative ring and $q \in K^\times$, let $V = K^3$ with basis $e_0, e_1, e_2$, and write a tensor $w \in V^{\otimes 3}$ by its coordinates $w_{abc}$ in the basis $e_a \otimes e_b \otimes e_c$. Let $T$ be the linear map of $V^{\otimes 3}$ whose coordinates are given by the following table.*
 
 | $(a,b,c)$ | $(T w)_{abc}$ | $(a,b,c)$ | $(T w)_{abc}$ | $(a,b,c)$ | $(T w)_{abc}$ |
 |---|---|---|---|---|---|
@@ -18,4 +18,4 @@
 2. *$T\,\varepsilon_q = \varepsilon_q$;*
 3. *$T$ is a scalar multiple of the bare colour relabelling $s$ only if $q^2 = 1$.*
 
-*The map $T$ is the candidate for the action of Lusztig's quantum Weyl element exchanging colours $0$ and $1$; that identification is [a conjecture](#conj:quantum-weyl-colour-swap-is-lusztig).*
+*The map $T$ is the action of Lusztig's quantum Weyl element exchanging colours $0$ and $1$; that identification is proved in [the Lusztig identification](#prop:quantum-weyl-colour-swap-is-lusztig), with the divided powers of Lusztig's integral form over $\mathbb{Z}[q, q^{-1}]$ specialised to $K$.*

@@ -9,8 +9,8 @@ simple root `α₀` of `U_q(gl₃)` (colours `0 ↔ 1`), written out entry by en
 corrected swap `e₀ ↦ −q e₁, e₁ ↦ e₀, e₂ ↦ e₂`. The table below was produced by the exact probe
 `computations/braiding/quantum_weyl_colour_swap_probe.py` from Lusztig's formula
 `T v = Σ_{a−b+c=−n} (−1)^b q^{b−ac} E^{(a)} F^{(b)} E^{(c)} v` (\cite{lusztig1993}, 5.2.1)
-with the coproduct of `JimboGl3Singlet`. That identification is the probe's; what this file
-proves is about `Tw` as defined here:
+with the coproduct of `JimboGl3Singlet`. That identification is proved in
+`QuantumWeylColourSwapLusztig.Tw_eq_lusztig`; this file proves, about `Tw` as defined here:
 
 * `Tw` commutes with both Jimbo braidings (`Tw_R12`, `Tw_R23`);
 * `Tw` fixes the colour singlet exactly (`Tw_eps`), for every `q`;
@@ -24,7 +24,7 @@ namespace QOU.Braiding.QuantumWeylColourSwap
 
 open QOU.Braiding.JimboGl3Singlet QOU.Braiding.ColourRelabel
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Lusztig's quantum Weyl element for the colour swap `0 ↔ 1`, acting on `V^{⊗3}`. -/
 def Tw (q : K) (w : T3 K) : T3 K := fun a b c =>
@@ -57,20 +57,23 @@ def Tw (q : K) (w : T3 K) : T3 K := fun a b c =>
   else if a = 2 ∧ b = 2 ∧ c = 2 then w 2 2 2
   else 0
 
-/-- The quantum Weyl swap fixes the colour singlet, for every `q ≠ 0`. -/
-theorem Tw_eps (q : K) (hq : q ≠ 0) : Tw q (eps q) = eps q := by
+/-- The quantum Weyl swap fixes the colour singlet, for every unit `q`. -/
+theorem Tw_eps (q : K) (hq : IsUnit q) : Tw q (eps q) = eps q := by
   funext a b c
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [Tw, eps] <;> field_simp <;> ring
+  have hi := Ring.mul_inverse_cancel q hq
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [Tw, eps] <;> grind
 
 /-- The quantum Weyl swap commutes with the braiding on the first two factors. -/
-theorem Tw_R12 (q : K) (hq : q ≠ 0) (w : T3 K) : R12 q (Tw q w) = Tw q (R12 q w) := by
+theorem Tw_R12 (q : K) (hq : IsUnit q) (w : T3 K) : R12 q (Tw q w) = Tw q (R12 q w) := by
   funext a b c
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [Tw, R12, R] <;> field_simp <;> ring
+  have hi := Ring.mul_inverse_cancel q hq
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [Tw, R12, R] <;> grind
 
 /-- The quantum Weyl swap commutes with the braiding on the last two factors. -/
-theorem Tw_R23 (q : K) (hq : q ≠ 0) (w : T3 K) : R23 q (Tw q w) = Tw q (R23 q w) := by
+theorem Tw_R23 (q : K) (hq : IsUnit q) (w : T3 K) : R23 q (Tw q w) = Tw q (R23 q w) := by
   funext a b c
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [Tw, R23, R] <;> field_simp <;> ring
+  have hi := Ring.mul_inverse_cancel q hq
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [Tw, R23, R] <;> grind
 
 /-- `Tw` is not a scalar multiple of the bare colour relabelling unless `q² = 1`. -/
 theorem Tw_not_swap (q : K) (c : K) (H : ∀ w, Tw q w = fun a b d => c * swapT w a b d) :
@@ -80,5 +83,14 @@ theorem Tw_not_swap (q : K) (c : K) (H : ∀ w, Tw q w = fun a b d => c * swapT 
   have h := congrFun (congrFun (congrFun (H e) 0) 1) 0
   simp [Tw, swapT, sw, e] at h
   linear_combination -h
+
+/-- The three claims of `prop:quantum-weyl-colour-swap` together: for a unit `q`, `Tw q`
+commutes with both Jimbo braidings, fixes the colour singlet, and is a scalar multiple of
+the bare colour relabelling only if `q² = 1`. -/
+theorem quantum_weyl_colour_swap (q : K) (hq : IsUnit q) :
+    (∀ w : T3 K, R12 q (Tw q w) = Tw q (R12 q w) ∧ R23 q (Tw q w) = Tw q (R23 q w)) ∧
+    Tw q (eps q) = eps q ∧
+    (∀ c : K, (∀ w, Tw q w = fun a b d => c * swapT w a b d) → q ^ 2 = 1) :=
+  ⟨fun w => ⟨Tw_R12 q hq w, Tw_R23 q hq w⟩, Tw_eps q hq, fun c H => Tw_not_swap q c H⟩
 
 end QOU.Braiding.QuantumWeylColourSwap

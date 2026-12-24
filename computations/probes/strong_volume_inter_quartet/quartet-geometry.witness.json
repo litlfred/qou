@@ -1528,5 +1528,9 @@
   }
  ],
  "q0Anchor": "independent",
- "q0AnchorReason": "geometry of the quartet cells; reads no q0 anchor"
+ "q0AnchorReason": "geometry of the quartet cells; reads no q0 anchor",
+ "engine": "python",
+ "scriptFile": "quartet_geometry_probe.py",
+ "scriptHash": "20a4afa5619f",
+ "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
 }

@@ -2,6 +2,8 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-16", body: "Completed Brief D split (owner approval 2026-12-16, Question 2 Option 1): external Freedman–Larsen–Wang summand density extracted to cited prop:flw-jones-wenzl-density; retired co-located 4-opaque quantum-computational-universality.lean shim to fsh-guts in favour of QOU.QuantumComputationalUniversality.QuantumComputationalUniversality; removed residual SU(2^n) prose line and unsupported k ~ c^2 scaling, leaving the open QOU real-q_0 -> root-of-unity descent/lifting bridge." },
+    { kind: "status", date: "2026-12-15", body: "Item 2 restated (owner card \"All six as proposed\", 2026-12-15; issue #14952; answers the audit verdict FALSE of 2026-11-28): density is on the irreducible Jones–Wenzl summands, Freedman–Larsen–Wang 2002 Thm 0.1 (r ≥ 5, r ≠ 6, 10, n ≥ 3; or r = 10, n ≥ 5), not on SU(2^n). Items 1, 3 and 4 are unchanged and remain the conjecture. Superseded wording in fsh-guts retired-content/2026-12-15-t2-restatements/." },
     {
       kind: "deprecated",
       date: "2026-11-28",
@@ -22,17 +24,19 @@ export default conjecture({
     "hecke-algebra",
     "path-integral",
   ],
+  tracking: ["qou-91qi"],
   lean: {
-    ref: "qou:QOU.InformationTheory.QuantumComputationalUniversality",
-    validation: "not_checked",
+    ref: "qou:QOU.QuantumComputationalUniversality.QuantumComputationalUniversality",
+    validation: "leanok",
   },
   uses: [
     "prop:reeb-turing-completeness-classical",
+    "prop:flw-jones-wenzl-density",
     "rem:toffoli-q-and",
-    "rem:jet-planck-steps",
     "rem:complex-aether-interpretation",
   ],
   cites: [
     "freedman2003",
+    "freedman-larsen-wang2002",
   ],
 });

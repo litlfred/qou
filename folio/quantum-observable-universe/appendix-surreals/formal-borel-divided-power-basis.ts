@@ -14,6 +14,7 @@ export default theorem({
   ],
   lean: {
     ref: "qou:QOU.AppendixSurreals.formal_borel_divided_power_basis",
+    validation: "leanok",
   },
   uses: [
     "thm:divided-power-exp-log",

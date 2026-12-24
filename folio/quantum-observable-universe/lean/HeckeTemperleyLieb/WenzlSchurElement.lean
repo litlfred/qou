@@ -125,14 +125,14 @@ noncomputable def wenzlNormalisation (n : ℕ) (Q X : ℝ) : ℝ :=
 
       y_λ = Q^{n(λ)} · (1 − Q)^n / (1 − X)^n
               · ∏_x (1 − X·Q^{c(x)}) / (1 − Q^{h(x)}). -/
--- Ref: [wenzl1988] Theorem 2.1
+-- Ref: [wenzl1988] (3.5), (3.6) and Theorem 3.6(a) (weights of the Markov trace)
 noncomputable def jonesMarkovCoeff (Q X : ℝ) (lam : Partition) : ℝ :=
   schurElement Q X lam / wenzlNormalisation lam.size Q X
 
 /-- **Connection theorem** — y_λ is well-defined for `Q ≠ 1`,
     `X ≠ 1`, since the denominator `Z_n = ((1−X)/(1−Q))^n` is then
     nonzero. -/
--- Ref: [wenzl1988] Theorem 2.1
+-- Ref: [wenzl1988] (3.5), (3.6) and Theorem 3.6(a) (weights of the Markov trace)
 theorem wenzlNormalisation_ne_zero {n : ℕ} {Q X : ℝ}
     (hQ : Q ≠ 1) (hX : X ≠ 1) :
     wenzlNormalisation n Q X ≠ 0 := by
@@ -291,7 +291,7 @@ quantum dimension `∏ [N + c(x)]/[h(x)]` vanishes at `c(x) = -N`, i.e.
 at `X = Q^{+N}`, giving at most `N` **rows**.  So this file uses the
 *conjugate* convention.
 
-That collides with `mass-theory/hecke-radical-is-temperley-lieb.md`,
+That collides with `mass-endomorphism/hecke-radical-is-temperley-lieb.md`,
 which states the survivors are the **two-row** shapes `(n-k,k)` and
 tabulates them for `n = 2..7`.  The Catalan dimension counts there are
 unaffected (`dim λ = dim λ'`), so nothing numerical is wrong — but the

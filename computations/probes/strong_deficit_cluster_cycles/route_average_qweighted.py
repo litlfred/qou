@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 
 import mpmath as mp
@@ -63,7 +64,7 @@ def main():
                 summ[f"{tag} {arm}"] = {"c3": {k: n(v) for k, v in c3.items()}, "c4": {k: n(v) for k, v in c4.items()},
                                         "c3bar": n(cb3), "c4bar": n(cb4)}
                 print("coef", tag, arm, "c3bar", n(cb3), "c4bar", n(cb4), flush=True)
-    (HERE / "route_average_qweighted.out.json").write_text(json.dumps({"nuclei": res, "summary": summ}, indent=1) + "\n")
+    (HERE / "route_average_qweighted.out.json").write_text(json.dumps({"nuclei": res, "summary": summ}, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

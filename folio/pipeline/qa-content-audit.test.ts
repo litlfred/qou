@@ -27,6 +27,12 @@ describe("owner 2026-12-01: content-QA criteria", () => {
     expect(cls(scanBlock("Per the owner ruling of 2026-11-21, see PR #10641.", {}))).toEqual(["Q4", "Q4", "Q4"]);
     expect(cls(scanBlock("The ruled Molien measure is used.", {}))).toEqual([]);
   });
+  it("Q4 tells a bean id from a block label that starts like one", () => {
+    expect(cls(scanBlock("Tracked as bean qou-xjkq.", {}))).toEqual(["Q4"]);
+    expect(cls(scanBlock("Open in qou-xjkq.", {}))).toEqual(["Q4"]);
+    expect(cls(scanBlock("By [flat exhaustion](#prop:qou-flat-d4-operator-exhaustion).", {}))).toEqual([]);
+    expect(cls(scanBlock("See prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27.", {}))).toEqual([]);
+  });
   it("Q5 flags an undefined specialist term in an introduction, once", () => {
     expect(cls(scanBlock("The Hecke algebra and the Hecke trace.", { intro: true }))).toEqual(["Q5"]);
     expect(cls(scanBlock("The :refterm[Hecke algebra]{#hecke} and the Hecke trace.", { intro: true }))).toEqual([]);
@@ -35,6 +41,15 @@ describe("owner 2026-12-01: content-QA criteria", () => {
   it("Q5 leaves index blocks alone: a reference list is not an introduction (bean qou-wwb2)", () => {
     expect(isIndexBlock('introduction({ label: "prose:definition-index", meta: { position: "opening", indexType: "definitions" } })')).toBe(true);
     expect(isIndexBlock('introduction({ label: "prose:braids-intro", meta: { position: "opening" } })')).toBe(false);
+  });
+  it("Q5: Kron is not Kronheimer, and a plain-words gloss where the term stands explains it (owner default 3, 2026-12-14)", () => {
+    expect(cls(scanBlock("By the theorem of Kronheimer and Mrowka, every knot is detected.", { intro: true }))).toEqual([]);
+    expect(cls(scanBlock("Kron reduction and its towers.", { intro: true }))).toEqual(["Q5"]);
+    expect(cls(scanBlock("Kron reduction (the Schur complement that eliminates interior vertices) and towers.", { intro: true }))).toEqual([]);
+    expect(cls(scanBlock("its cohomological scope ($H^2(\\Sigma, \\cdot) = 0$ on a one-dimensional curve)", { intro: true }))).toEqual([]);
+    expect(cls(scanBlock("the Geer–Patureau-Mirand–Turaev (GPMT) dimensions", { intro: true }))).toEqual(["Q5"]);
+    expect(cls(scanBlock("the Ocneanu–Jones ribbon trace (cited premise, former N13)", { intro: true }))).toEqual(["Q5"]);
+    expect(cls(scanBlock("the Hecke algebra ($H_n(q)$)", { intro: true }))).toEqual(["Q5"]);
   });
   it("inline and fenced code are not prose", () => {
     expect(cls(scanBlock("`not proved here`\n```\nspeculative\n```", {}))).toEqual([]);

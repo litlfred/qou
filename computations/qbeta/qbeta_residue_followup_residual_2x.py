@@ -32,12 +32,13 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 RESIDUE_A = mp.mpf("1.804e-15")
-Q_PROTON_50 = mp.mpf("1.10997858275138080759166909561")
-Q_MUON_50 = mp.mpf("1.1099785955541805752815940796095093779932822799587")
+Q_PROTON_50 = q_at(85)
+Q_MUON_50 = q_muon_at(85)
 
 
 def h_q(q: mp.mpf) -> mp.mpf:

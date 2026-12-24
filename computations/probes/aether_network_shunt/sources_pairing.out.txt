@@ -1,0 +1,6 @@
+q = 2 failures: 0
+q = 3 failures: 0
+q = 5/2 failures: 0
+q = 2 TL trace of 1 = PASS
+q = 3 TL trace of 1 = PASS
+symbolic difference: 0

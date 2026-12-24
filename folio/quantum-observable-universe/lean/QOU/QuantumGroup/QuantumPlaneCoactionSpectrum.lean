@@ -1,0 +1,940 @@
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under CC BY 4.0 as described in the repository LICENSE.
+-/
+import CompactQuantumMetrics.OqSU2LittleQJacobiBasis
+import CompactQuantumMetrics.OqSU2PBW
+import QOU.QuantumGroup.QuantumPlaneFrobenius
+
+/-!
+# The `SU_q(2)` coaction on the quantum plane: matrix coefficients and the Casimir spectrum
+
+Thread "Derive q-Askey spectrum on the quantum plane" (2026-12-18), brief 3 of the Noetherian
+vacuum-ring siblings (PR #15560: at `n = 2` the vacuum ring is the quantum plane
+`x y = q y x`).
+
+## Results (over a commutative ring `R`, `q : Rˣ`; ring-first, no division)
+
+* `coact_rel`, `coact`: `x ↦ α ⊗ x + β ⊗ y`, `y ↦ γ ⊗ x + δ ⊗ y` respects `x y = q y x`, so it
+  is an algebra map `QPlane R q → O_q(SU(2)) ⊗ QPlane R q` (the quantum plane is an
+  `O_q(SU(2))`-comodule algebra).
+* `coact_monomial`: `coact (x^a y^b) = Σ_{j ≤ a+b} mc a b j ⊗ x^{a+b-j} y^j`. The row
+  `mc a b` (the degree `k = a + b` matrix coefficients) is built by the recursion `newRow`.
+* `mc_isRow`: every row of every degree `k` satisfies the **ladder** (`IsRow`):
+  - `X₋ t_j = [j+1] t_{j+1}`,
+  - `X₊ t_{j+1} = q^{j+1} q^{-(n+1)} [n+1] t_j` when `k = j + n + 1`, and `X₊ t_0 = 0`,
+  - the twist `K` (the right torus translation of `field_leibniz`) acts by `q^j q^{-n}` and its
+    inverse by `q^{-j} q^n` when `k = j + n`.
+  Here `[m] = q^{m-1} + q^{m-3} + ⋯ + q^{1-m}` is the symmetric quantum integer `sym`.
+* `IsRow.lap`: `L t_j = [j+1] q^{j+1} q^{-n} [n] · t_j` for `L = X₊ X₋`, `k = j + n`.
+* `IsRow.casimirOp`: **the Casimir is diagonal by degree.** With
+  `Ω = (q − q⁻¹)² q⁻¹ · K⁻¹ L + q K + q⁻¹ K⁻¹`, every degree-`k` matrix coefficient satisfies
+  `Ω t = (q^{k+1} + q^{-k-1}) t`. Dividing by `(q − q⁻¹)²` (not done here: ring-first) gives
+  the usual `U_q(sl₂)` Casimir `q⁻¹K⁻¹L + (qK + q⁻¹K⁻¹)/(q − q⁻¹)²` with eigenvalue
+  `(q^{k+1} + q^{-k-1})/(q − q⁻¹)²` on spin `k/2`.
+* `lap_mc_middle`: the zero-weight middle coefficient `t = mc l l l` of degree `2l` satisfies
+  `L t = lam l · t`, with `lam l = [l]_{q⁻²}[l+1]_{q²}` the little q-Jacobi eigenvalue of
+  `OqSU2LittleQJacobiBasis`.
+* `mc_one_one_one`, `mc_middle_two_eq_jacobiPoly`: at degree 2 the middle coefficient is
+  `1 + (q + q⁻¹) ζ`, and `q · t = p_1(ζ)`, the little q-Jacobi polynomial `jacobiPoly 1`.
+* `mc_mem_W`, `mc_middle_mem`: the two torus weights of the PBW monomials. The `j`-th
+  coefficient of `x^a y^b` has weight `(a − j, j − b)`, so the middle coefficient of `x^l y^l`
+  is a polynomial in `ζ = βγ`, for every `l`.
+* `ev_injective`, `mc_middle_eq_smul_jacobiPoly`: over a domain with `q²` not a root of unity,
+  `b · mc l l l = c · p_l(ζ)` with `b ≠ 0`. Over a field the degree-`2l` zero-weight matrix
+  coefficient is a scalar multiple of the little q-Jacobi polynomial `p_l(ζ)`, every `l`.
+* Degrees `k ≤ 3`: `mc_deg1`, `mc_deg2` (all rows) and `mc_deg3_row` (the row of `x²y`)
+  list the coefficients explicitly.
+
+## Not established here
+
+* The value of the scalar `c` (Koornwinder's normalisation of the matrix coefficient;
+  Vaksman–Soibelman 1988; Koornwinder 1989; Masuda et al. 1991).
+* The `q`-Krawtchouk polynomials (Clebsch–Gordan / matrix elements at group-like points): cited,
+  not formalised.
+
+Everything is algebraic. No empirical value enters any proof.
+-/
+
+namespace QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
+
+open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2 Finset
+open QOU.QuantumGroup.QuantumPlaneFrobenius (QPlane gen gen_rel)
+
+/-! ## Symmetric quantum integers -/
+
+section Sym
+
+variable {S : Type*} [CommRing S]
+
+/-- `[0] = 0`, `[m + 1] = q⁻ᵐ + q [m]`: the symmetric quantum integer
+`[m] = q^{m-1} + q^{m-3} + ⋯ + q^{1-m}`, with `qi` standing for `q⁻¹`. -/
+def sym (q qi : S) : ℕ → S
+  | 0 => 0
+  | m + 1 => qi ^ m + q * sym q qi m
+
+@[simp] theorem sym_zero (q qi : S) : sym q qi 0 = 0 := rfl
+
+theorem sym_succ (q qi : S) (m : ℕ) : sym q qi (m + 1) = qi ^ m + q * sym q qi m := rfl
+
+@[simp] theorem sym_one (q qi : S) : sym q qi 1 = 1 := by simp [sym]
+
+variable {q qi : S} (h : q * qi = 1)
+include h
+
+omit h in
+/-- The other recursion: `[m + 1] = qᵐ + q⁻¹ [m]`. -/
+theorem sym_succ' (m : ℕ) : sym q qi (m + 1) = q ^ m + qi * sym q qi m := by
+  induction m with
+  | zero => simp [sym]
+  | succ m ih =>
+    rw [sym_succ q qi (m + 1), sym_succ q qi m]
+    rw [sym_succ] at ih
+    linear_combination q * ih
+
+omit h in
+/-- `(q − q⁻¹) [m] = qᵐ − q⁻ᵐ`. -/
+theorem sub_mul_sym (m : ℕ) : (q - qi) * sym q qi m = q ^ m - qi ^ m := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [sym_succ, pow_succ, pow_succ]
+    linear_combination q * ih
+
+/-- The Casimir identity `(q − q⁻¹)² [a] [b] + q^a q^{-b} + q^{-a} q^b = q^{a+b} + q^{-a-b}`. -/
+theorem casimir_scalar (a b : ℕ) :
+    (q - qi) ^ 2 * (sym q qi a * sym q qi b) + q ^ a * qi ^ b + qi ^ a * q ^ b =
+      q ^ (a + b) + qi ^ (a + b) := by
+  have ha := sub_mul_sym (q := q) (qi := qi) a
+  have hb := sub_mul_sym (q := q) (qi := qi) b
+  have hab : (q * qi) ^ (a + b) = 1 := by rw [h, one_pow]
+  calc (q - qi) ^ 2 * (sym q qi a * sym q qi b) + q ^ a * qi ^ b + qi ^ a * q ^ b
+      = ((q - qi) * sym q qi a) * ((q - qi) * sym q qi b) + q ^ a * qi ^ b + qi ^ a * q ^ b := by
+        ring
+    _ = (q ^ a - qi ^ a) * (q ^ b - qi ^ b) + q ^ a * qi ^ b + qi ^ a * q ^ b := by rw [ha, hb]
+    _ = q ^ (a + b) + qi ^ (a + b) := by rw [pow_add, pow_add]; ring
+
+/-- `[m+1] = q⁻ᵐ · [m+1]_{q²}` (the `jk` geometric sum of `OqSU2BudgetLittleQJacobi`). -/
+theorem sym_eq_jk (m : ℕ) : sym q qi (m + 1) = qi ^ m * jk (q * q) (m + 1) := by
+  induction m with
+  | zero => simp [sym]
+  | succ m ih =>
+    rw [sym_succ, ih, jk_succ' (q * q) (m + 1), pow_succ]
+    linear_combination (-(q * qi ^ m * jk (q * q) (m + 1))) * h
+
+/-- `[m+1] = qᵐ · [m+1]_{q⁻²}`. -/
+theorem sym_eq_jk' (m : ℕ) : sym q qi (m + 1) = q ^ m * jk (qi * qi) (m + 1) := by
+  induction m with
+  | zero => simp [sym]
+  | succ m ih =>
+    rw [sym_succ' (m + 1), ih, jk_succ' (qi * qi) (m + 1), pow_succ]
+    linear_combination (-(q ^ m * qi * jk (qi * qi) (m + 1))) * h
+
+end Sym
+
+variable {R : Type*} [CommRing R] (q : Rˣ)
+
+local notation "qi" => (((q⁻¹ : Rˣ) : R))
+
+local notation "O" => OqSU2 R q
+
+theorem q_mul_qi' : (q : R) * qi = 1 := by simp
+
+theorem qq (a : ℕ) : (q : R) ^ a * qi ^ a = 1 := by rw [← mul_pow, q_mul_qi', one_pow]
+
+/-- The twist `K` of `field_leibniz`: `(α, β, γ, δ) ↦ (q⁻¹α, qβ, q⁻¹γ, qδ)`. -/
+noncomputable abbrev K : O →ₐ[R] O := torusScaleAlgHom q q⁻¹ q⁻¹⁻¹
+
+/-- Its inverse `K⁻¹ : (α, β, γ, δ) ↦ (qα, q⁻¹β, qγ, q⁻¹δ)`. -/
+noncomputable abbrev Kinv : O →ₐ[R] O := torusScaleAlgHom q q q⁻¹
+
+theorem Kinv_generators :
+    Kinv q (α q) = (q : R) • α q ∧ Kinv q (β q) = qi • β q ∧
+    Kinv q (γ q) = (q : R) • γ q ∧ Kinv q (δ q) = qi • δ q := by
+  simp [torusScaleAlgHom]
+
+/-! ## Rows of matrix coefficients and their ladder -/
+
+/-- A pair `(u, v)` that behaves like a row `(α, β)` or `(γ, δ)` of the fundamental matrix. -/
+structure IsPair (u v : O) : Prop where
+  minus_u : fieldMinus q u = v
+  minus_v : fieldMinus q v = 0
+  plus_u : fieldPlus q u = 0
+  plus_v : fieldPlus q v = u
+  K_u : K q u = qi • u
+  K_v : K q v = (q : R) • v
+  Kinv_u : Kinv q u = (q : R) • u
+  Kinv_v : Kinv q v = qi • v
+
+theorem isPair_alpha_beta : IsPair q (α q) (β q) := by
+  obtain ⟨m1, m2, -, -⟩ := fieldMinus_generators (R := R) q
+  obtain ⟨p1, p2, -, -⟩ := fieldPlus_generators (R := R) q
+  obtain ⟨k1, k2, -, -⟩ := field_twist_generators (R := R) q
+  obtain ⟨i1, i2, -, -⟩ := Kinv_generators q
+  exact ⟨m1, m2, p1, p2, k1, k2, i1, i2⟩
+
+theorem isPair_gamma_delta : IsPair q (γ q) (δ q) := by
+  obtain ⟨-, -, m3, m4⟩ := fieldMinus_generators (R := R) q
+  obtain ⟨-, -, p3, p4⟩ := fieldPlus_generators (R := R) q
+  obtain ⟨-, -, k3, k4⟩ := field_twist_generators (R := R) q
+  obtain ⟨-, -, i3, i4⟩ := Kinv_generators q
+  exact ⟨m3, m4, p3, p4, k3, k4, i3, i4⟩
+
+/-- The **ladder** satisfied by a row `t_0, …, t_k` of degree-`k` matrix coefficients. -/
+structure IsRow (k : ℕ) (c : ℕ → O) : Prop where
+  vanish : ∀ j, k < j → c j = 0
+  minus : ∀ j, fieldMinus q (c j) = sym (q : R) qi (j + 1) • c (j + 1)
+  plus_zero : fieldPlus q (c 0) = 0
+  plus : ∀ j n, k = j + n + 1 →
+    fieldPlus q (c (j + 1)) = ((q : R) ^ (j + 1) * qi ^ (n + 1) * sym (q : R) qi (n + 1)) • c j
+  wt : ∀ j n, k = j + n → K q (c j) = ((q : R) ^ j * qi ^ n) • c j
+  wtInv : ∀ j n, k = j + n → Kinv q (c j) = (qi ^ j * (q : R) ^ n) • c j
+
+/-- The degree-0 row `(1, 0, 0, …)`. -/
+def baseRow : ℕ → O := fun j => if j = 0 then 1 else 0
+
+theorem isRow_base : IsRow q 0 (baseRow q) := by
+  refine ⟨fun j hj => by simp [baseRow, Nat.pos_iff_ne_zero.mp hj], fun j => ?_, ?_,
+    fun j n h => by omega, fun j n h => ?_, fun j n h => ?_⟩
+  · rcases j with _ | j <;> simp [baseRow, fieldMinus_one]
+  · simp [baseRow, fieldPlus_one]
+  · obtain ⟨rfl, rfl⟩ : j = 0 ∧ n = 0 := by omega
+    simp [baseRow]
+  · obtain ⟨rfl, rfl⟩ : j = 0 ∧ n = 0 := by omega
+    simp [baseRow]
+
+/-- Right multiplication of a row by the linear form `u x + v y` (in the basis `x^{k-j} y^j`,
+using `y^j x = q^{-j} x y^j`). -/
+noncomputable def newRow (c : ℕ → O) (u v : O) : ℕ → O
+  | 0 => c 0 * u
+  | j + 1 => qi ^ (j + 1) • (c (j + 1) * u) + c j * v
+
+theorem newRow_zero (c : ℕ → O) (u v : O) : newRow q c u v 0 = c 0 * u := rfl
+
+theorem newRow_succ (c : ℕ → O) (u v : O) (j : ℕ) :
+    newRow q c u v (j + 1) = qi ^ (j + 1) • (c (j + 1) * u) + c j * v := rfl
+
+section Ladder
+
+variable {q}
+
+theorem fieldMinus_mul (a b : O) :
+    fieldMinus q (a * b) = fieldMinus q a * K q b + a * fieldMinus q b := field_leibniz q 0 0 1 a b
+
+theorem fieldPlus_mul (a b : O) :
+    fieldPlus q (a * b) = fieldPlus q a * K q b + a * fieldPlus q b := field_leibniz q 0 1 0 a b
+
+/-- **The ladder is preserved by `newRow`.** -/
+theorem IsRow.newRow {k : ℕ} {c : ℕ → O} (hc : IsRow q k c) {u v : O} (hp : IsPair q u v) :
+    IsRow q (k + 1) (newRow q c u v) := by
+  have hq := q_mul_qi' q
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · -- vanishing
+    intro j hj
+    obtain ⟨j, rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
+    rw [newRow_succ, hc.vanish (j + 1) (by omega), hc.vanish j (by omega)]
+    simp
+  · -- lowering
+    intro j
+    cases j with
+    | zero =>
+      rw [newRow_zero, fieldMinus_mul, hc.minus, hp.K_u, hp.minus_u, newRow_succ]
+      simp only [smul_mul_assoc, mul_smul_comm, smul_add, smul_smul]
+      match_scalars <;> simp [sym]
+    | succ j =>
+      rw [newRow_succ, map_add, map_smul, fieldMinus_mul, fieldMinus_mul, hc.minus, hc.minus,
+        hp.K_u, hp.K_v, hp.minus_u, hp.minus_v, newRow_succ]
+      simp only [smul_mul_assoc, mul_smul_comm, smul_add, smul_smul, mul_zero, add_zero]
+      rw [sym_succ (q : R) qi (j + 1)]
+      match_scalars <;> ring
+  · -- raising kills the top of the row
+    rw [newRow_zero, fieldPlus_mul, hc.plus_zero, hp.plus_u]
+    simp
+  · -- raising
+    intro j n hk
+    cases j with
+    | zero =>
+      rw [newRow_succ, map_add, map_smul, fieldPlus_mul, fieldPlus_mul, hp.plus_u, hp.plus_v,
+        hp.K_u, hp.K_v, hc.plus_zero, newRow_zero]
+      rcases n with _ | n
+      · rw [hc.vanish 1 (by omega)]
+        simp
+      · rw [hc.plus 0 n (by omega), sym_succ' (n + 1)]
+        simp only [smul_mul_assoc, mul_smul_comm, smul_add, smul_smul, mul_zero, add_zero,
+          zero_mul, zero_add]
+        match_scalars
+        linear_combination -(qq q (n + 2))
+    | succ j =>
+      rw [newRow_succ, map_add, map_smul, fieldPlus_mul, fieldPlus_mul, hp.plus_u, hp.plus_v,
+        hp.K_u, hp.K_v, newRow_succ]
+      rcases n with _ | n
+      · -- top of the new row: `c (j + 2) = 0`
+        rw [hc.vanish (j + 1 + 1) (by omega), hc.plus j 0 (by omega)]
+        simp only [smul_mul_assoc, mul_smul_comm, smul_add, smul_smul, mul_zero, add_zero,
+          zero_mul, zero_add, smul_zero, map_zero, sym_one]
+        match_scalars <;>
+          first | ring1 | linear_combination -(qq q (j + 2))
+      · rw [hc.plus (j + 1) n (by omega), hc.plus j (n + 1) (by omega), sym_succ' (n + 1)]
+        simp only [smul_mul_assoc, mul_smul_comm, smul_add, smul_smul, mul_zero, add_zero]
+        match_scalars
+        · linear_combination -(qq q (j + n + 3))
+        · ring
+  · -- weight of `K`
+    intro j n hk
+    cases j with
+    | zero =>
+      rw [newRow_zero, map_mul, hc.wt 0 k (by omega), hp.K_u]
+      obtain rfl : n = k + 1 := by omega
+      simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
+      match_scalars
+      ring
+    | succ j =>
+      rw [newRow_succ, map_add, map_smul, map_mul, map_mul, hp.K_u, hp.K_v]
+      rcases n with _ | n
+      · rw [hc.vanish (j + 1) (by omega), hc.wt j 0 (by omega)]
+        simp only [smul_mul_assoc, mul_smul_comm, smul_smul, zero_mul, smul_zero, map_zero,
+          zero_add, smul_add]
+        match_scalars
+        ring
+      · rw [hc.wt (j + 1) n (by omega), hc.wt j (n + 1) (by omega)]
+        simp only [smul_mul_assoc, mul_smul_comm, smul_smul, smul_add]
+        match_scalars <;> ring
+  · -- weight of `K⁻¹`
+    intro j n hk
+    cases j with
+    | zero =>
+      rw [newRow_zero, map_mul, hc.wtInv 0 k (by omega), hp.Kinv_u]
+      obtain rfl : n = k + 1 := by omega
+      simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
+      match_scalars
+      ring
+    | succ j =>
+      rw [newRow_succ, map_add, map_smul, map_mul, map_mul, hp.Kinv_u, hp.Kinv_v]
+      rcases n with _ | n
+      · rw [hc.vanish (j + 1) (by omega), hc.wtInv j 0 (by omega)]
+        simp only [smul_mul_assoc, mul_smul_comm, smul_smul, zero_mul, smul_zero, map_zero,
+          zero_add, smul_add]
+        match_scalars
+        ring
+      · rw [hc.wtInv (j + 1) n (by omega), hc.wtInv j (n + 1) (by omega)]
+        simp only [smul_mul_assoc, mul_smul_comm, smul_smul, smul_add]
+        match_scalars <;> ring
+
+/-- **Every degree-`k` row.** `mc a b` is the row of `coact (x^a y^b)`, degree `k = a + b`. -/
+noncomputable def mcX : ℕ → ℕ → O
+  | 0 => baseRow q
+  | a + 1 => QuantumPlaneCoactionSpectrum.newRow q (mcX a) (α q) (β q)
+
+/-- The row of matrix coefficients of `x^a y^b` (see `coact_monomial`). -/
+noncomputable def mc (a : ℕ) : ℕ → ℕ → O
+  | 0 => mcX (q := q) a
+  | b + 1 => QuantumPlaneCoactionSpectrum.newRow q (mc a b) (γ q) (δ q)
+
+theorem mcX_isRow (a : ℕ) : IsRow q a (mcX (q := q) a) := by
+  induction a with
+  | zero => exact isRow_base q
+  | succ a ih => exact ih.newRow (isPair_alpha_beta q)
+
+/-- **The ladder holds in every degree and every row.** -/
+theorem mc_isRow (a b : ℕ) : IsRow q (a + b) (mc (q := q) a b) := by
+  induction b with
+  | zero => exact mcX_isRow a
+  | succ b ih => exact ih.newRow (isPair_gamma_delta q)
+
+/-! ## The Casimir is diagonal by degree -/
+
+/-- `L t_j = [j+1] q^{j+1} q^{-n} [n] · t_j` on a degree-`k` row, `k = j + n`. -/
+theorem IsRow.lap {k : ℕ} {c : ℕ → O} (hc : IsRow q k c) (j n : ℕ) (hk : k = j + n) :
+    lap q (c j) =
+      (sym (q : R) qi (j + 1) * ((q : R) ^ (j + 1) * qi ^ n * sym (q : R) qi n)) • c j := by
+  rw [lap_apply, hc.minus, map_smul]
+  rcases n with _ | n
+  · rw [hc.vanish (j + 1) (by omega)]
+    simp
+  · rw [hc.plus j n (by omega), smul_smul]
+
+/-- The `U_q(sl₂)` Casimir, cleared of the denominator `(q − q⁻¹)²`:
+`Ω = (q − q⁻¹)² q⁻¹ · K⁻¹ L + q K + q⁻¹ K⁻¹`. -/
+noncomputable def casimirOp (t : O) : O :=
+  (((q : R) - qi) ^ 2 * qi) • Kinv q (lap q t) + (q : R) • K q t + qi • Kinv q t
+
+/-- **The Casimir is diagonal by degree.** On every degree-`k` matrix coefficient,
+`Ω t = (q^{k+1} + q^{-k-1}) t`. -/
+theorem IsRow.casimirOp {k : ℕ} {c : ℕ → O} (hc : IsRow q k c) (j : ℕ) (hj : j ≤ k) :
+    casimirOp (q := q) (c j) = ((q : R) ^ (k + 1) + qi ^ (k + 1)) • c j := by
+  obtain ⟨n, rfl⟩ : ∃ n, k = j + n := ⟨k - j, by omega⟩
+  have hq := q_mul_qi' q
+  simp only [QuantumPlaneCoactionSpectrum.casimirOp]
+  rw [hc.lap j n rfl, map_smul, hc.wtInv j n rfl, hc.wt j n rfl]
+  simp only [smul_smul, ← add_smul]
+  congr 1
+  have hcs := casimir_scalar hq (j + 1) n
+  rw [show j + 1 + n = j + n + 1 by omega] at hcs
+  linear_combination hcs + (((q : R) - qi) ^ 2 * (sym (q : R) qi (j + 1) * sym (q : R) qi n)) *
+    qq q (j + n + 1)
+
+/-- The zero-weight middle coefficient `mc l l l` of degree `2l` is an eigenvector of
+`L = X₊X₋` with the little q-Jacobi eigenvalue `lam l = [l]_{q⁻²} [l+1]_{q²}`. -/
+theorem lap_mc_middle (l : ℕ) :
+    lap q (mc (q := q) l l l) =
+      (jk (qi * qi) l * jk ((q : R) * q) (l + 1)) • mc (q := q) l l l := by
+  rw [(mc_isRow l l).lap l l rfl]
+  congr 1
+  have hq := q_mul_qi' q
+  rcases l with _ | m
+  · simp
+  · rw [sym_eq_jk hq (m + 1), sym_eq_jk' hq m]
+    linear_combination (jk (qi * qi) (m + 1) * jk ((q : R) * q) (m + 1 + 1)) *
+      qq q (2 * m + 2)
+
+
+/-! ## Degree 2: the middle coefficient is the little q-Jacobi polynomial `p₁(ζ)` -/
+
+/-- The degree-1 rows are the fundamental matrix: `(α, β)` and `(γ, δ)`. -/
+theorem mc_deg1 :
+    (mc (q := q) 1 0 0 = α q ∧ mc (q := q) 1 0 1 = β q) ∧
+      (mc (q := q) 0 1 0 = γ q ∧ mc (q := q) 0 1 1 = δ q) := by
+  simp [mc, mcX, newRow, baseRow]
+
+/-- The degree-2 rows: `x² ↦ (α², (1 + q⁻²) αβ, β²)`, `xy ↦ (αγ, αδ + q⁻¹βγ, βδ)`,
+`y² ↦ (γ², (1 + q⁻²) γδ, δ²)`, in the basis `(x², xy, y²)`. -/
+theorem mc_deg2 :
+    (mc (q := q) 2 0 0 = α q * α q ∧ mc (q := q) 2 0 1 = qi • (β q * α q) + α q * β q ∧
+      mc (q := q) 2 0 2 = β q * β q) ∧
+    (mc (q := q) 1 1 0 = α q * γ q ∧ mc (q := q) 1 1 1 = qi • (β q * γ q) + α q * δ q ∧
+      mc (q := q) 1 1 2 = β q * δ q) ∧
+    (mc (q := q) 0 2 0 = γ q * γ q ∧ mc (q := q) 0 2 1 = qi • (δ q * γ q) + γ q * δ q ∧
+      mc (q := q) 0 2 2 = δ q * δ q) := by
+  simp [mc, mcX, newRow, baseRow]
+
+/-- The zero-weight degree-2 coefficient: `t₁₁ = 1 + (q + q⁻¹) ζ`. -/
+theorem mc_one_one_one : mc (q := q) 1 1 1 = 1 + ((q : R) + qi) • zetaB q := by
+  rw [mc_deg2.2.1.2.1, alpha_delta]
+  unfold zetaB
+  module
+
+/-- The degree-3 row of `x²y`: `(α²γ, q⁻²·βαγ + q⁻¹ αβγ + α²δ, q⁻¹ β²γ + q⁻¹·βαδ + αβδ, β²δ)`
+(unnormalised products, read off from the recursion). -/
+theorem mc_deg3_row :
+    mc (q := q) 2 1 0 = α q * α q * γ q ∧
+    mc (q := q) 2 1 1 = qi • ((qi • (β q * α q) + α q * β q) * γ q) + α q * α q * δ q ∧
+    mc (q := q) 2 1 2 = (qi * qi) • (β q * β q * γ q) + (qi • (β q * α q) + α q * β q) * δ q ∧
+    mc (q := q) 2 1 3 = β q * β q * δ q := by
+  simp [mc, mcX, newRow, baseRow, pow_succ, smul_smul]
+
+end Ladder
+
+/-! ## The coaction on the quantum plane
+
+Ring-first form, with no tensor product: take any `R`-algebra `B`, an algebra map
+`φ : O_q(SU(2)) → B`, and `x, y ∈ B` with `x y = q y x` that commute with the image of `φ`.
+The classical coaction is the case `B = O_q(SU(2)) ⊗ O_q(ℂ²)`, `φ g = g ⊗ 1`, `x = 1 ⊗ x`,
+`y = 1 ⊗ y`. -/
+
+section Coaction
+
+local notation "P" => QPlane R (q : R)
+
+/-- `x` and `y` of the quantum plane `x y = q y x`. -/
+noncomputable abbrev px : P := gen (q : R) 0
+noncomputable abbrev py : P := gen (q : R) 1
+
+theorem px_py : px q * py q = (q : R) • (py q * px q) := gen_rel (q : R)
+
+variable {B : Type*} [Ring B] [Algebra R B] (ψ : OqSU2 R q →ₐ[R] B) {x y : B}
+
+/-- `y x = q⁻¹ x y`. -/
+theorem yx_of (hxy : x * y = (q : R) • (y * x)) : y * x = qi • (x * y) := by
+  have h : qi * (q : R) = 1 := by simp
+  rw [hxy, smul_smul, h, one_smul]
+
+/-- `yʲ x = q⁻ʲ x yʲ`. -/
+theorem y_pow_x (hxy : x * y = (q : R) • (y * x)) (j : ℕ) :
+    y ^ j * x = qi ^ j • (x * y ^ j) := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [pow_succ, mul_assoc, yx_of q hxy, mul_smul_comm, ← mul_assoc, ih, smul_mul_assoc,
+      smul_smul, mul_assoc, ← pow_succ, pow_succ qi j, mul_comm qi (qi ^ j)]
+
+/-- The image of `x`: `α x + β y`. -/
+noncomputable def cU (x y : B) : B := ψ (α q) * x + ψ (β q) * y
+
+/-- The image of `y`: `γ x + δ y`. -/
+noncomputable def cV (x y : B) : B := ψ (γ q) * x + ψ (δ q) * y
+
+theorem pull (a b : O) (m m' : B) (hc : Commute (ψ b) m) :
+    ψ a * m * (ψ b * m') = ψ (a * b) * (m * m') := by
+  rw [mul_assoc, ← mul_assoc m, ← hc.eq, mul_assoc, ← mul_assoc, ← map_mul]
+
+variable (hxy : x * y = (q : R) • (y * x)) (hx : ∀ g, Commute (ψ g) x)
+  (hy : ∀ g, Commute (ψ g) y)
+include hxy hx hy
+
+/-- **The coaction respects the quantum-plane relation**: `U V = q V U`. -/
+theorem coact_rel : cU q ψ x y * cV q ψ x y = (q : R) • (cV q ψ x y * cU q ψ x y) := by
+  have hq : (q : R) * qi = 1 := q_mul_qi' q
+  have hdr : δ q * α q = 1 + qi • (β q * γ q) := by
+    rw [← rel_det_right q]; abel
+  have hdl : α q * δ q = 1 + (q : R) • (β q * γ q) := by
+    rw [← rel_det_left q]; abel
+  simp only [cU, cV, mul_add, add_mul]
+  rw [pull q ψ _ _ _ _ (hx _), pull q ψ _ _ _ _ (hx _), pull q ψ _ _ _ _ (hy _),
+    pull q ψ _ _ _ _ (hy _), pull q ψ _ _ _ _ (hx _), pull q ψ _ _ _ _ (hx _),
+    pull q ψ _ _ _ _ (hy _), pull q ψ _ _ _ _ (hy _)]
+  rw [hxy, rel_ag, rel_bd, ← rel_bg, hdr, hdl]
+  simp only [map_add, map_smul, map_one, add_mul, one_mul, smul_mul_assoc, mul_smul_comm,
+    smul_add, smul_smul]
+  linear_combination (norm := module) hq.symm • (ψ (β q * γ q) * (y * x))
+
+/-- **The quantum plane coacts**: `x ↦ U`, `y ↦ V` as an algebra map `O_q(ℂ²) → B`. -/
+noncomputable def coact : P →ₐ[R] B :=
+  RingQuot.liftAlgHom R ⟨FreeAlgebra.lift R
+    (fun i : Fin 2 => if i = 0 then cU q ψ x y else cV q ψ x y),
+    fun a b h => by
+      cases h
+      simp only [map_mul, map_smul, FreeAlgebra.lift_ι_apply, if_pos rfl,
+        show ((1 : Fin 2) = 0) = False from by decide, if_false]
+      exact coact_rel q ψ hxy hx hy⟩
+
+theorem coact_px : coact q ψ hxy hx hy (px q) = cU q ψ x y := by
+  simp [coact, px, QuantumPlaneFrobenius.gen]
+
+theorem coact_py : coact q ψ hxy hx hy (py q) = cV q ψ x y := by
+  simp [coact, py, QuantumPlaneFrobenius.gen]
+
+omit hxy hx hy in
+/-- `Σ_{j ≤ k} ψ(c_j) x^{k-j} y^j`. -/
+noncomputable def rowSum (x y : B) (c : ℕ → O) (k : ℕ) : B :=
+  ∑ j ∈ range (k + 1), ψ (c j) * (x ^ (k - j) * y ^ j)
+
+/-- Right multiplication by `u x + v y` is `newRow`. -/
+theorem rowSum_mul {c : ℕ → O} {k : ℕ} (hv : ∀ j, k < j → c j = 0) (u v : O) :
+    rowSum q ψ x y c k * (ψ u * x + ψ v * y) = rowSum q ψ x y (newRow q c u v) (k + 1) := by
+  have hcm : ∀ (g : O) (a b : ℕ), Commute (ψ g) (x ^ a * y ^ b) := fun g a b =>
+    ((hx g).pow_right a).mul_right ((hy g).pow_right b)
+  unfold rowSum
+  rw [sum_mul]
+  simp only [mul_add, sum_add_distrib]
+  -- the `x` part
+  have hX : ∀ j ∈ range (k + 1), ψ (c j) * (x ^ (k - j) * y ^ j) * (ψ u * x) =
+      ψ (qi ^ j • (c j * u)) * (x ^ (k + 1 - j) * y ^ j) := by
+    intro j hj
+    have hjk : k + 1 - j = k - j + 1 := by have := mem_range.mp hj; omega
+    rw [pull q ψ _ _ _ _ (hcm u _ _), mul_assoc (x ^ (k - j)), y_pow_x q hxy, mul_smul_comm,
+      ← mul_assoc, ← pow_succ, hjk, map_smul, mul_smul_comm, smul_mul_assoc]
+  rw [sum_congr rfl hX]
+  -- the `y` part
+  have hY : ∀ j ∈ range (k + 1), ψ (c j) * (x ^ (k - j) * y ^ j) * (ψ v * y) =
+      ψ (c j * v) * (x ^ (k + 1 - (j + 1)) * y ^ (j + 1)) := by
+    intro j _
+    rw [pull q ψ _ _ _ _ (hcm v _ _), mul_assoc (x ^ (k - j)), ← pow_succ, Nat.add_sub_add_right]
+  rw [sum_congr rfl hY]
+  rw [sum_range_succ' _ (k + 1)]
+  simp only [newRow_succ, newRow_zero, map_add, add_mul, sum_add_distrib]
+  rw [Finset.sum_range_succ' (fun j => ψ (qi ^ j • (c j * u)) * (x ^ (k + 1 - j) * y ^ j)),
+    Finset.sum_range_succ (fun j => ψ (qi ^ (j + 1) • (c (j + 1) * u)) *
+      (x ^ (k + 1 - (j + 1)) * y ^ (j + 1))) k, hv (k + 1) (by omega)]
+  simp only [zero_mul, smul_zero, map_zero, add_zero, pow_zero, one_smul]
+  abel
+
+omit hxy hx hy in
+theorem rowSum_base : rowSum q ψ x y (baseRow q) 0 = 1 := by
+  simp [rowSum, baseRow]
+
+/-- **The matrix coefficients of the coaction.**
+`coact (x^a y^b) = Σ_{j ≤ a+b} ψ(mc a b j) x^{a+b-j} y^j`. -/
+theorem coact_monomial (a b : ℕ) :
+    coact q ψ hxy hx hy (px q ^ a * py q ^ b) = rowSum q ψ x y (mc (q := q) a b) (a + b) := by
+  induction b with
+  | zero =>
+    rw [pow_zero, mul_one, add_zero]
+    induction a with
+    | zero => rw [pow_zero, map_one]; exact (rowSum_base q ψ).symm
+    | succ a ih =>
+      rw [pow_succ, map_mul, ih, coact_px, cU]
+      exact rowSum_mul q ψ hxy hx hy (mcX_isRow a).vanish _ _
+  | succ b ih =>
+    rw [pow_succ, ← mul_assoc, map_mul, ih, coact_py, cV, ← add_assoc]
+    exact rowSum_mul q ψ hxy hx hy (mc_isRow a b).vanish _ _
+
+end Coaction
+
+/-! ## The two torus weights: the middle coefficient lies in `R[ζ]`
+
+`W e₁ e₂` is the span of the PBW monomials `α^n β^s γ^t` (`n ≥ 0`) and `δ^{-n} β^s γ^t`
+(`n < 0`) with `n = e₁` and `s − t = e₂`. Right multiplication by `α, β, γ, δ` shifts the
+weight by `(1,0), (0,1), (0,−1), (−1,0)`. The row of `x^a y^b` has its `j`-th entry in
+`W (a − j) (j − b)`, so the middle entry of `x^l y^l` lies in `W 0 0`, which is spanned by
+`β^s γ^s = ζ^s`. -/
+
+section Weight
+
+open Polynomial
+
+/-- `InW q e₁ e₂ x`: `x` is an `R`-combination of PBW monomials of weight `(e₁, e₂)`. -/
+inductive InW (q : Rˣ) (e₁ e₂ : ℤ) : OqSU2 R q → Prop
+  | zero : InW q e₁ e₂ 0
+  | add {x y : OqSU2 R q} : InW q e₁ e₂ x → InW q e₁ e₂ y → InW q e₁ e₂ (x + y)
+  | smul (r : R) {x : OqSU2 R q} : InW q e₁ e₂ x → InW q e₁ e₂ (r • x)
+  | mono (i : MonoIdx) : i.1 = e₁ → (i.2.1 : ℤ) - i.2.2 = e₂ → InW q e₁ e₂ (pbwMono q i)
+
+theorem monoA_mem_W (n s t : ℕ) : InW q n ((s : ℤ) - t) (monoA q n s t) := by
+  have h := InW.mono (q := q) ((n : ℤ), s, t) rfl rfl
+  rwa [pbwMono_nat] at h
+
+theorem monoD_mem_W (n s t : ℕ) : InW q (-(n : ℤ)) ((s : ℤ) - t) (monoD q n s t) := by
+  have h := InW.mono (q := q) (-(n : ℤ), s, t) rfl rfl
+  rwa [pbwMono_neg_nat] at h
+
+theorem mem_W_of_eq {e₁ e₂ f₁ f₂ : ℤ} {x : O} (hx : InW q e₁ e₂ x) (h₁ : e₁ = f₁)
+    (h₂ : e₂ = f₂) : InW q f₁ f₂ x := by
+  subst h₁; subst h₂; exact hx
+
+/-- Right multiplication by `g` shifts weights once it shifts every monomial. -/
+theorem mul_mem_W_of {g : O} {d₁ d₂ : ℤ}
+    (hA : ∀ n s t : ℕ, InW q ((n : ℤ) + d₁) ((s : ℤ) - t + d₂) (monoA q n s t * g))
+    (hD : ∀ n s t : ℕ, InW q (-(n : ℤ) + d₁) ((s : ℤ) - t + d₂) (monoD q n s t * g))
+    {e₁ e₂ : ℤ} {x : O} (hx : InW q e₁ e₂ x) : InW q (e₁ + d₁) (e₂ + d₂) (x * g) := by
+  induction hx with
+  | zero => rw [zero_mul]; exact InW.zero
+  | add _ _ ihx ihy => rw [add_mul]; exact InW.add ihx ihy
+  | smul r _ ih => rw [smul_mul_assoc]; exact InW.smul r ih
+  | mono i ha hst =>
+    obtain ⟨a, s, t⟩ := i
+    simp only at ha hst
+    subst ha; subst hst
+    rcases le_or_gt 0 a with h0 | h0
+    · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le h0
+      rw [pbwMono_nat]; exact hA n s t
+    · obtain ⟨n, hn⟩ := Int.exists_eq_neg_ofNat h0.le
+      subst hn
+      rw [pbwMono_neg_nat]; exact hD n s t
+
+theorem monoY_mul_beta (s t : ℕ) : monoY q s t * β q = monoY (R := R) q (s + 1) t := by
+  have h := skew_pow_left (gamma_beta_skew (R := R) q) t
+  rw [one_pow, one_smul] at h
+  simp only [monoY]
+  rw [mul_assoc, h, ← mul_assoc, ← pow_succ]
+
+theorem monoY_mul_gamma (s t : ℕ) : monoY q s t * γ q = monoY (R := R) q s (t + 1) := by
+  simp only [monoY]
+  rw [mul_assoc, ← pow_succ]
+
+theorem monoY_mul_alpha (s t : ℕ) :
+    monoY q s t * α q = (qi ^ t * qi ^ s) • (α q * monoY (R := R) q s t) := by
+  simp only [monoY]
+  rw [mul_assoc, skew_pow_left (gamma_alpha_skew (R := R) q) t, mul_smul_comm,
+    ← mul_assoc, skew_pow_left (beta_alpha_skew (R := R) q) s, smul_mul_assoc, smul_smul,
+    mul_assoc]
+
+theorem monoY_mul_delta (s t : ℕ) :
+    monoY q s t * δ q = (((q : R)) ^ t * (q : R) ^ s) • (δ q * monoY (R := R) q s t) := by
+  simp only [monoY]
+  rw [mul_assoc, skew_pow_left (rel_gd (R := R) q) t, mul_smul_comm,
+    ← mul_assoc, skew_pow_left (rel_bd (R := R) q) s, smul_mul_assoc, smul_smul,
+    mul_assoc]
+
+theorem mul_beta_mem {e₁ e₂ : ℤ} {x : O} (hx : InW q e₁ e₂ x) :
+    InW q e₁ (e₂ + 1) (x * β q) := by
+  have := mul_mem_W_of (g := β q) (d₁ := 0) (d₂ := 1) q
+    (fun n s t => by
+      rw [monoA, mul_assoc, monoY_mul_beta, ← monoA]
+      exact mem_W_of_eq q (monoA_mem_W q n (s + 1) t) (by omega) (by omega))
+    (fun n s t => by
+      rw [monoD, mul_assoc, monoY_mul_beta, ← monoD]
+      exact mem_W_of_eq q (monoD_mem_W q n (s + 1) t) (by omega) (by omega)) hx
+  simpa using this
+
+theorem mul_gamma_mem {e₁ e₂ : ℤ} {x : O} (hx : InW q e₁ e₂ x) :
+    InW q e₁ (e₂ - 1) (x * γ q) := by
+  have := mul_mem_W_of (g := γ q) (d₁ := 0) (d₂ := -1) q
+    (fun n s t => by
+      rw [monoA, mul_assoc, monoY_mul_gamma, ← monoA]
+      exact mem_W_of_eq q (monoA_mem_W q n s (t + 1)) (by omega) (by omega))
+    (fun n s t => by
+      rw [monoD, mul_assoc, monoY_mul_gamma, ← monoD]
+      exact mem_W_of_eq q (monoD_mem_W q n s (t + 1)) (by omega) (by omega)) hx
+  simpa [sub_eq_add_neg] using this
+
+theorem mul_alpha_mem {e₁ e₂ : ℤ} {x : O} (hx : InW q e₁ e₂ x) :
+    InW q (e₁ + 1) e₂ (x * α q) := by
+  have := mul_mem_W_of (g := α q) (d₁ := 1) (d₂ := 0) q
+    (fun n s t => by
+      rw [monoA, mul_assoc, monoY_mul_alpha, mul_smul_comm, ← mul_assoc, ← pow_succ, ← monoA]
+      exact InW.smul _
+        (mem_W_of_eq q (monoA_mem_W q (n + 1) s t) (by omega) (by omega)))
+    (fun n s t => by
+      rw [monoD, mul_assoc, monoY_mul_alpha, mul_smul_comm]
+      refine InW.smul _ ?_
+      rcases n with _ | m
+      · rw [pow_zero, one_mul, ← monoA_zero, alpha_mul_monoA]
+        exact mem_W_of_eq q (monoA_mem_W q 1 s t) (by omega) (by omega)
+      · have hdr : δ q * α q = 1 + qi • (β (R := R) q * γ q) := by
+          rw [← rel_det_right q]; abel
+        rw [← mul_assoc, pow_succ, mul_assoc (δ q ^ m), hdr, mul_add, mul_one, add_mul,
+          mul_smul_comm, smul_mul_assoc, mul_assoc, betaGamma_mul_monoY, ← monoD, ← monoD]
+        refine InW.add ?_ (InW.smul _ ?_)
+        · exact mem_W_of_eq q (monoD_mem_W q m s t) (by omega) (by omega)
+        · exact mem_W_of_eq q (monoD_mem_W q m (s + 1) (t + 1)) (by omega)
+            (by omega)) hx
+  simpa using this
+
+theorem mul_delta_mem {e₁ e₂ : ℤ} {x : O} (hx : InW q e₁ e₂ x) :
+    InW q (e₁ - 1) e₂ (x * δ q) := by
+  have := mul_mem_W_of (g := δ q) (d₁ := -1) (d₂ := 0) q
+    (fun n s t => by
+      rw [monoA, mul_assoc, monoY_mul_delta, mul_smul_comm]
+      refine InW.smul _ ?_
+      rcases n with _ | m
+      · rw [pow_zero, one_mul, ← monoD_zero, delta_mul_monoD]
+        exact mem_W_of_eq q (monoD_mem_W q 1 s t) (by omega) (by omega)
+      · have hdl : α q * δ q = 1 + (q : R) • (β (R := R) q * γ q) := by
+          rw [← rel_det_left q]; abel
+        rw [← mul_assoc, pow_succ, mul_assoc (α q ^ m), hdl, mul_add, mul_one, add_mul,
+          mul_smul_comm, smul_mul_assoc, mul_assoc, betaGamma_mul_monoY, ← monoA, ← monoA]
+        refine InW.add ?_ (InW.smul _ ?_)
+        · exact mem_W_of_eq q (monoA_mem_W q m s t) (by omega) (by omega)
+        · exact mem_W_of_eq q (monoA_mem_W q m (s + 1) (t + 1)) (by omega)
+            (by omega))
+    (fun n s t => by
+      rw [monoD, mul_assoc, monoY_mul_delta, mul_smul_comm, ← mul_assoc, ← pow_succ, ← monoD]
+      exact InW.smul _
+        (mem_W_of_eq q (monoD_mem_W q (n + 1) s t) (by omega) (by omega))) hx
+  simpa [sub_eq_add_neg] using this
+
+/-- **Weights of the rows.** The `j`-th coefficient of `x^a y^b` has weight `(a − j, j − b)`. -/
+theorem mcX_mem_W (a j : ℕ) : InW q ((a : ℤ) - j) (j : ℤ) (mcX (q := q) a j) := by
+  induction a generalizing j with
+  | zero =>
+    rcases j with _ | j
+    · simp only [mcX, baseRow]
+      rw [← pbwMono_zero q]
+      exact InW.mono (0, 0, 0) rfl rfl
+    · simpa [mcX, baseRow] using (InW.zero : InW q (-1 + -(j : ℤ)) ((j : ℤ) + 1) 0)
+  | succ a ih =>
+    rcases j with _ | j
+    · simp only [mcX, newRow_zero]
+      exact mem_W_of_eq q (mul_alpha_mem q (ih 0)) (by omega) (by simp)
+    · simp only [mcX, newRow_succ]
+      refine InW.add (InW.smul _ ?_) ?_
+      · exact mem_W_of_eq q (mul_alpha_mem q (ih (j + 1))) (by omega) rfl
+      · exact mem_W_of_eq q (mul_beta_mem q (ih j)) (by omega) (by omega)
+
+theorem mc_mem_W (a b j : ℕ) : InW q ((a : ℤ) - j) ((j : ℤ) - b) (mc (q := q) a b j) := by
+  induction b generalizing j with
+  | zero => simpa [mc] using mcX_mem_W q a j
+  | succ b ih =>
+    rcases j with _ | j
+    · simp only [mc, newRow_zero]
+      exact mem_W_of_eq q (mul_gamma_mem q (ih 0)) rfl (by omega)
+    · simp only [mc, newRow_succ]
+      refine InW.add (InW.smul _ ?_) ?_
+      · exact mem_W_of_eq q (mul_gamma_mem q (ih (j + 1))) rfl (by omega)
+      · exact mem_W_of_eq q (mul_delta_mem q (ih j)) (by omega) (by omega)
+
+theorem monoY_diag (s : ℕ) : monoY q s s = zetaB (R := R) q ^ s := by
+  rw [monoY, zetaB, Commute.mul_pow (show Commute (β (R := R) q) (γ q) from rel_bg q) s]
+/-- The weight-`(0,0)` combinations are the polynomials in `ζ`. -/
+theorem W_zero_le {x : O} (hx : InW q 0 0 x) : ∃ P : R[X], Polynomial.aeval (zetaB q) P = x := by
+  induction hx with
+  | zero => exact ⟨0, map_zero _⟩
+  | add _ _ ihx ihy =>
+    obtain ⟨P, hP⟩ := ihx; obtain ⟨Q, hQ⟩ := ihy
+    exact ⟨P + Q, by rw [map_add, hP, hQ]⟩
+  | smul r _ ih =>
+    obtain ⟨P, hP⟩ := ih
+    exact ⟨r • P, by rw [map_smul, hP]⟩
+  | mono i ha hst =>
+    obtain ⟨a, s, t⟩ := i
+    simp only at ha hst
+    subst ha
+    obtain rfl : s = t := by omega
+    refine ⟨X ^ s, ?_⟩
+    rw [map_pow, aeval_X, ← monoY_diag, ← monoA_zero]
+    simpa using (pbwMono_nat q 0 s s).symm
+
+/-- **The middle coefficient is a polynomial in `ζ`, for every `l`.** -/
+theorem mc_middle_mem (l : ℕ) :
+    ∃ P : R[X], Polynomial.aeval (zetaB q) P = mc (q := q) l l l := by
+  exact W_zero_le q (mem_W_of_eq q (mc_mem_W q l l l) (by omega) (by omega))
+
+end Weight
+
+/-! ## The counit of the rows
+
+The counit `ε` (`α, δ ↦ 1`, `β, γ ↦ 0`) of `O_q(SU(2))` picks out the identity: the `j`-th
+coefficient of `x^a y^b` has counit `1` if `j = b` and `0` otherwise. In particular the middle
+coefficient has counit `1`, which fixes the normalisation of the little q-Jacobi polynomial. -/
+
+section Counit
+
+open Polynomial
+
+private theorem cα : counit q (α q) = 1 := by simp [counit, diagCharAlgHom]
+private theorem cβ : counit q (β q) = 0 := by simp [counit, diagCharAlgHom]
+private theorem cγ : counit q (γ q) = 0 := by simp [counit, diagCharAlgHom]
+private theorem cδ : counit q (δ q) = 1 := by simp [counit, diagCharAlgHom]
+
+theorem counit_mcX (a j : ℕ) :
+    counit q (mcX (q := q) a j) = if j = 0 then 1 else 0 := by
+  induction a generalizing j with
+  | zero => rcases j with _ | j <;> simp [mcX, baseRow]
+  | succ a ih =>
+    rcases j with _ | j
+    · simp [mcX, newRow_zero, ih, cα, cβ]
+    · simp [mcX, newRow_succ, ih, cα, cβ]
+
+theorem counit_mc (a b j : ℕ) :
+    counit q (mc (q := q) a b j) = if j = b then 1 else 0 := by
+  induction b generalizing j with
+  | zero => simpa [mc] using counit_mcX q a j
+  | succ b ih =>
+    rcases j with _ | j
+    · simp [mc, newRow_zero, cγ]
+    · simp [mc, newRow_succ, ih, cγ, cδ]
+
+theorem counit_mc_middle (l : ℕ) : counit q (mc (q := q) l l l) = 1 := by
+  simp [counit_mc]
+
+/-- `ε(P(ζ)) = P(0)`. -/
+theorem counit_aeval_zetaB (P : R[X]) : counit q (aeval (zetaB q) P) = P.coeff 0 := by
+  rw [← aeval_algHom_apply, coeff_zero_eq_eval_zero]
+  simp [zetaB, cβ]
+
+end Counit
+
+section Field
+
+open Polynomial
+
+variable {K : Type*} [CommRing K] [IsDomain K] (q : Kˣ)
+
+/-- **Degree 2 is the little q-Jacobi polynomial.** `q · t₁₁ = p₁(ζ)`, where
+`p₁ = jacobiPoly 1` is the first little q-Jacobi eigenpolynomial of `OqSU2LittleQJacobiBasis`. -/
+theorem mc_middle_two_eq_jacobiPoly :
+    (q : K) • mc (q := q) 1 1 1 = ev q (jacobiPoly q 1) := by
+  rw [mc_one_one_one]
+  simp only [jacobiPoly, range_one, prod_singleton, lam_zero, map_zero, sub_zero, aeval_X,
+    pow_one]
+  rw [← pow_one (X : K[X]), Lp_X_pow, lapX, pow_zero, pow_one, map_add, map_mul, map_mul,
+    ev, aeval_C, aeval_C, aeval_X, map_one, mul_one]
+  simp only [subd, lam, jk, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
+  simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, pow_zero, pow_one,
+    zero_add, one_mul]
+  have hq : (q : K) * (((q⁻¹ : Kˣ) : K)) = 1 := by simp
+  rw [smul_add, smul_smul, mul_add, hq]
+  module
+
+omit [IsDomain K] in
+/-- `ev : K[X] → O_q(SU(2))`, `X ↦ ζ`, is injective: the `ζ^n = β^n γ^n` are PBW monomials. -/
+theorem ev_injective : Function.Injective (ev q) := by
+  rw [injective_iff_map_eq_zero]
+  intro P hP
+  have hli : LinearIndependent K (fun n : ℕ => zetaB q ^ n) := by
+    have h := (pbwMono_linearIndependent (R := K) q).comp (fun n : ℕ => ((0 : ℤ), n, n))
+      (fun a b h => by simpa using congrArg (fun i : MonoIdx => i.2.1) h)
+    convert h using 1
+    funext n
+    simp only [Function.comp_apply]
+    rw [← monoY_diag, ← monoA_zero]
+    simpa using (pbwMono_nat q 0 n n).symm
+  have hsum : ∑ n ∈ P.support, P.coeff n • zetaB q ^ n = 0 := by
+    rw [← hP, ev, aeval_eq_sum_range' (n := P.natDegree + 1)]
+    · apply Finset.sum_subset
+      · intro n hn
+        exact mem_range.mpr (Nat.lt_succ_of_le (le_natDegree_of_mem_supp n hn))
+      · intro n _ hn
+        rw [notMem_support_iff.mp hn, zero_smul]
+    · exact Nat.lt_succ_self _
+  ext n
+  by_cases hn : n ∈ P.support
+  · exact (linearIndependent_iff'.mp hli) P.support (fun n => P.coeff n) hsum n hn
+  · simpa using notMem_support_iff.mp hn
+
+variable {q} in
+/-- An `L`-eigenpolynomial with eigenvalue `lam l` and zero `X^l` coefficient vanishes. -/
+theorem eq_zero_of_eigen (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) {l : ℕ} {P : K[X]}
+    (hL : Lp q P = lam q l • P) (hc : P.coeff l = 0) : P = 0 := by
+  suffices h : ∀ m, P ∈ degreeLT K m → P = 0 from
+    h (P.natDegree + 1) (mem_degreeLT.mpr ((degree_le_natDegree).trans_lt
+      (by exact_mod_cast Nat.lt_succ_self _)))
+  intro m
+  induction m with
+  | zero => exact eq_zero_of_mem_degreeLT_zero
+  | succ m ih =>
+    intro hP
+    apply ih
+    have hcm : P.coeff m = 0 := by
+      have h := (Lp_sub_coeff q m (lam q l) hP).2
+      rw [hL, sub_self, coeff_zero] at h
+      rcases lt_trichotomy m l with hml | rfl | hml
+      · exact (mul_eq_zero.mp h.symm).resolve_left
+          (sub_ne_zero.mpr (lam_injective_of_not_root q hp hml).symm)
+      · exact hc
+      · exact (mul_eq_zero.mp h.symm).resolve_left
+          (sub_ne_zero.mpr (lam_injective_of_not_root q hp hml))
+    rw [mem_degreeLT, degree_lt_iff_coeff_zero] at hP ⊢
+    intro k hk
+    rcases eq_or_lt_of_le hk with h | h
+    · rw [← Nat.cast_inj (R := WithBot ℕ)] at h
+      have : k = m := by exact_mod_cast h.symm
+      rw [this, hcm]
+    · exact hP k (by exact_mod_cast h)
+
+variable {q} in
+/-- **The degree-`2l` middle coefficient is the little q-Jacobi polynomial.** For `q²` not a
+root of unity, `b · mc l l l = c · p_l(ζ)` with `b`, the leading coefficient of `p_l`, nonzero:
+over a field, `mc l l l` is a scalar multiple of `p_l(ζ)`, for every `l`. -/
+theorem mc_middle_eq_smul_jacobiPoly (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (l : ℕ) :
+    (jacobiPoly q l).coeff l ≠ 0 ∧ ∃ c : K,
+      (jacobiPoly q l).coeff l • mc (q := q) l l l = c • ev q (jacobiPoly q l) := by
+  obtain ⟨P, hP⟩ := mc_middle_mem q l
+  have hev : ev q P = mc (q := q) l l l := hP
+  have hL : Lp q P = lam q l • P := by
+    apply ev_injective q
+    rw [ev_Lp, hev, lap_mc_middle, map_smul, hev]
+    rfl
+  refine ⟨coeff_jacobiPoly_ne_zero q hp l, P.coeff l, ?_⟩
+  have hQ : (jacobiPoly q l).coeff l • P - P.coeff l • jacobiPoly q l = 0 := by
+    apply eq_zero_of_eigen hp (l := l)
+    · rw [map_sub, map_smul, map_smul, Lp_jacobiPoly, hL, smul_sub, smul_comm (lam q l),
+        smul_comm (lam q l)]
+    · rw [coeff_sub, coeff_smul, coeff_smul, smul_eq_mul, smul_eq_mul, mul_comm, sub_self]
+  rw [← hev, ← map_smul, sub_eq_zero.mp hQ, map_smul]
+
+/-- **The scalar.** Over a domain with `q²` not a root of unity, `p_l(0) ≠ 0` and
+`p_l(0) · t^l_{ll} = p_l(ζ)`: the middle coefficient is the little q-Jacobi polynomial normalised
+to value `1` at `ζ = 0`, i.e. the scalar in front of `p_l(ζ)` is `1 / p_l(0)`. -/
+theorem mc_middle_normalised (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (l : ℕ) :
+    (jacobiPoly q l).coeff 0 ≠ 0 ∧
+      (jacobiPoly q l).coeff 0 • mc (q := q) l l l = ev q (jacobiPoly q l) := by
+  obtain ⟨P, hP⟩ := mc_middle_mem q l
+  have hev : ev q P = mc (q := q) l l l := hP
+  have hP0 : P.coeff 0 = 1 := by
+    rw [← counit_aeval_zetaB, ← counit_mc_middle q l, ← hev]; rfl
+  have hL : Lp q P = lam q l • P := by
+    apply ev_injective q
+    rw [ev_Lp, hev, lap_mc_middle, map_smul, hev]
+    rfl
+  have hlead := coeff_jacobiPoly_ne_zero q hp l
+  have hQ : (jacobiPoly q l).coeff l • P - P.coeff l • jacobiPoly q l = 0 := by
+    apply eq_zero_of_eigen hp (l := l)
+    · rw [map_sub, map_smul, map_smul, Lp_jacobiPoly, hL, smul_sub, smul_comm (lam q l),
+        smul_comm (lam q l)]
+    · rw [coeff_sub, coeff_smul, coeff_smul, smul_eq_mul, smul_eq_mul, mul_comm, sub_self]
+  have hQ' := sub_eq_zero.mp hQ
+  -- constant terms: lead = P_l · p(0)
+  have h0 : (jacobiPoly q l).coeff l = P.coeff l * (jacobiPoly q l).coeff 0 := by
+    have := congrArg (fun f : K[X] => f.coeff 0) hQ'
+    simpa [coeff_smul, hP0] using this
+  have hpoly : (jacobiPoly q l).coeff 0 • P = jacobiPoly q l := by
+    apply smul_right_injective K[X] hlead
+    simp only
+    rw [smul_comm, hQ', smul_smul, h0, mul_comm]
+  refine ⟨fun h0' => hlead (by rw [h0, h0', mul_zero]), ?_⟩
+  rw [← hev, ← map_smul, hpoly]
+
+end Field
+
+end QOU.QuantumGroup.QuantumPlaneCoactionSpectrum
