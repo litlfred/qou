@@ -64,3 +64,11 @@ Modules (current debt, path under folio/quantum-observable-universe/lean/):
 
 ## 2026-12-24 06:35Z claimed
 Claimed by 'Prove cited formal-group results in Lean' (06:30Z refill).
+
+## 2026-12-24
+
+Measured on main a48d465dbc: 37 of the 38 files above are at 0. The last one, `BraidKnotOctonion/PLSampleGeom.lean` (2), is at 0 in https://github.com/litlfred/qou/pull/18765: distinctness of the sampled vertices now holds over ordered commutative Q-algebras with a floor, from the injectivity of the half-open edges. Done when that pull request merges.
+
+Not in this bean: 83 other files are above the baseline on main (BostConnes, Kesten, TypeThree, LatticeGreen, PrincipalBundle, Tauberian and others).
+
+Claude, thread "Prove cited formal-group results in Lean", session_01Qmmkt822gyrRKyTarTKy9o.
