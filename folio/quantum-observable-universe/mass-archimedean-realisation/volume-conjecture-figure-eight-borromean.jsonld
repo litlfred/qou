@@ -15,15 +15,17 @@
   "title": "The volume conjecture for the figure-eight knot and the Borromean rings",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",
-    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+    "papers/quantum-observable-universe/blocks/def-habiro-ring",
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots",
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-borromean-rings"
   ],
   "cites": [
     "references/kashaev1997",
     "references/murakami-murakami2001",
     "references/andersen-hansen2006",
-    "references/habiro2008",
     "references/garoufalidis-le-2011",
-    "references/vanderveen2008"
+    "references/vanderveen2008",
+    "references/thurston1978"
   ],
   "tags": [
     "volume-conjecture",

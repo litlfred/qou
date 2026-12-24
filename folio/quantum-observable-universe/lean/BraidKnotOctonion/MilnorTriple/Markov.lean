@@ -7,6 +7,8 @@ set_option autoImplicit false
 /-!
 # The triple linking number is unchanged by the Markov moves
 
+* `TransferBy` : a correspondence of the components of two closures that keeps the linking numbers
+  and the triple values. `transferBy_conj` and `transferBy_stab` name it for the Markov moves.
 * `Transfer` : two braids whose closures have corresponding components, with the same linking
   numbers and the same triple values over every commutative ring.
 * `transfer_of_markovEquiv` : Markov equivalent braids are related in this way.
@@ -24,12 +26,17 @@ universe u
 
 variable {m : ℕ}
 
+/-- The correspondence `e` of components keeps the linking numbers and the triple values over every
+commutative ring. -/
+def TransferBy {m n : ℕ} (b : Braid m) (c : Braid n) (e : Comp b ≃ Comp c) : Prop :=
+  (∀ I J, I ≠ J → lk c (e I) (e J) = lk b I J) ∧
+    ∀ (R : Type u) [CommRing R] (T : Fin 3 → Comp b), Function.Injective T → ∀ r : R,
+      IsTriple c (e ∘ T) r ↔ IsTriple b T r
+
 /-- The components of two closures correspond, and carry the same linking numbers and the same
 triple values over every commutative ring. -/
 def Transfer {m n : ℕ} (b : Braid m) (c : Braid n) : Prop :=
-  ∃ e : Comp b ≃ Comp c, (∀ I J, I ≠ J → lk c (e I) (e J) = lk b I J) ∧
-    ∀ (R : Type u) [CommRing R] (T : Fin 3 → Comp b), Function.Injective T → ∀ r : R,
-      IsTriple c (e ∘ T) r ↔ IsTriple b T r
+  ∃ e : Comp b ≃ Comp c, TransferBy.{u} b c e
 
 theorem Transfer.refl (b : Braid m) : Transfer.{u} b b :=
   ⟨Equiv.refl _, fun _ _ _ => rfl, fun _ _ _ _ _ => Iff.rfl⟩
@@ -59,8 +66,8 @@ is unique. -/
 theorem transfer_of {n : ℕ} {b : Braid m} {c : Braid n} (e : Comp b ≃ Comp c)
     (h1 : ∀ I J, I ≠ J → lk c (e I) (e J) = lk b I J)
     (h2 : ∀ (R : Type u) [CommRing R] (T : Fin 3 → Comp b), Function.Injective T → ∀ r : R,
-      IsTriple b T r → IsTriple c (e ∘ T) r) : Transfer.{u} b c := by
-  refine ⟨e, h1, fun R _ T hT r => ⟨fun h => ?_, h2 R T hT r⟩⟩
+      IsTriple b T r → IsTriple c (e ∘ T) r) : TransferBy.{u} b c e := by
+  refine ⟨h1, fun R _ T hT r => ⟨fun h => ?_, h2 R T hT r⟩⟩
   have hT' : Function.Injective (e ∘ T) := e.injective.comp hT
   obtain ⟨t, ht, -⟩ := id h
   have h3 := (exists_labelling_iff c hT').1 ⟨t, ht⟩
@@ -96,7 +103,7 @@ def conjComp (g b : Braid m) : Comp b ≃ Comp (g * b * g⁻¹) :=
 theorem conjComp_comp (g b : Braid m) (p : Fin (m + 1)) :
     conjComp g b (comp b p) = comp (g * b * g⁻¹) (perm m g p) := rfl
 
-theorem transfer_conj (g b : Braid m) : Transfer.{u} b (g * b * g⁻¹) := by
+theorem transferBy_conj (g b : Braid m) : TransferBy.{u} b (g * b * g⁻¹) (conjComp g b) := by
   refine transfer_of (conjComp g b) (fun I J _ => ?_) fun R _ T hT r => ?_
   · have hc : ∀ p, conjComp g b ((Rack.trivialRack (Comp b)).braidCol g (comp b) p) =
         comp (g * b * g⁻¹) p := by
@@ -128,6 +135,8 @@ theorem transfer_conj (g b : Braid m) : Transfer.{u} b (g * b * g⁻¹) := by
     · rw [← Rack.Cocycle.col_eq (tripleCocycle (R := R) (i := 0) (j := 1) (k := 2)
         (by decide) (by decide) (by decide)), Rack.Cocycle.total_conj]
       rw [Rack.Cocycle.col_eq]; exact ht.closed
+
+theorem transfer_conj (g b : Braid m) : Transfer.{u} b (g * b * g⁻¹) := ⟨_, transferBy_conj g b⟩
 
 /-! ### Stabilisation -/
 
@@ -305,7 +314,7 @@ theorem stabComp_names (p : Fin (m + 2)) :
   · rw [snoc_last, stabComp_comp, comp_new b hl]
   · rw [snoc_castSucc, stabComp_comp]
 
-theorem transfer_stab : Transfer.{u} b (stab m b * l) := by
+theorem transferBy_stab : TransferBy.{u} b (stab m b * l) (stabComp b hl) := by
   refine transfer_of (stabComp b hl) (fun I J hIJ => ?_) fun R _ T hT r => ?_
   · rw [lk_of_names (stabComp b hl) I J _ (stabComp_names b hl)]
     refine (col_total_stab (lkCocycle I J) b (comp b) rfl ?_ ?_ hl).2
@@ -340,6 +349,8 @@ theorem transfer_stab : Transfer.{u} b (stab m b * l) := by
     · obtain ⟨q, e1, -⟩ := h5 p
       rw [e1] at hp ⊢; exact ht.zero q hp
     · rwa [Rack.Cocycle.col_eq] at h3
+
+theorem transfer_stab : Transfer.{u} b (stab m b * l) := ⟨_, transferBy_stab b hl⟩
 
 end StabComp
 

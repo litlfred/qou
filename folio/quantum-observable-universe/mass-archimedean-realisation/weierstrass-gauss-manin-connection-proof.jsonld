@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-weierstrass-gauss-manin-connection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weierstrass-gauss-manin-connection",
+  "kind": "proof",
+  "title": "Proof: the algebraic Gauss--Manin connection of a Weierstrass family is traceless",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weierstrass-gauss-manin-connection"
+  ],
+  "text": "weierstrass-gauss-manin-connection-proof.md",
+  "provenance": "authored"
+}

@@ -26,11 +26,11 @@ namespace IsNormVal
 variable {k K : Type*} [Field k] [Field K] [Algebra k K] {ν : K → ℤ} (h : IsNormVal ν)
 
 /-- `ν` is trivial on the constants. -/
-def TrivialOn (ν : K → ℤ) (k : Type*) [Field k] [Algebra k K] : Prop :=
+def TrivialOn (ν : K → ℤ) (k : Type*) [CommRing k] [IsDomain k] [Algebra k K] : Prop :=
   ∀ c : k, c ≠ 0 → ν (algebraMap k K c) = 0
 
 /-- The residue field of `ν` is `k`. -/
-def ResidueIs (ν : K → ℤ) (k : Type*) [Field k] [Algebra k K] : Prop :=
+def ResidueIs (ν : K → ℤ) (k : Type*) [CommRing k] [IsDomain k] [Algebra k K] : Prop :=
   ∀ u : K, (u = 0 ∨ 0 ≤ ν u) → ∃ c : k, u - algebraMap k K c = 0 ∨ 1 ≤ ν (u - algebraMap k K c)
 
 /-- `D` lowers the value of integral elements by at most `B`. -/

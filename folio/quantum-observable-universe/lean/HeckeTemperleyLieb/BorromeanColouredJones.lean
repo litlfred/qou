@@ -13,8 +13,9 @@ The colour `N = d + 1` of a zero-framed strand is the Chebyshev polynomial `S_d(
 * `bor_chebyshevS`: the bracket of the Borromean rings with colour `N` on each component is the bracket of the unknot with
   colour `N`, times `borJones A N = Σ_{i<N} (-1)^i [N+i choose 2i+1]² (a - a⁻¹)^{4i} [i]!² ∏_{j=1}^{i} [N+j][N-j]`.
 
-So `borJones` is the coloured Jones polynomial of the closure of `(σ₁σ₂⁻¹)³`, normalised to be `1` on the unknot. That this
-closure is the Borromean rings is cited ([rolfsen]).
+So `borJones` is the coloured Jones polynomial of the closure of `(σ₁σ₂⁻¹)³`, normalised to be `1` on the unknot. The
+polynomial of this braid defined by the R-matrix of quantum `sl₂` is the same (`colouredJones_borromean`). That the closure is the
+Borromean rings is cited ([rolfsen]).
 
 -- Ref: [habiro2000] §§5, 7; [habiro2008]
 -/

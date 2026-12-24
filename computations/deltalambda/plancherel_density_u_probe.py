@@ -57,10 +57,11 @@ import os  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from y_lambda_su_n import (  # noqa: E402
     y_lambda_su_n_symbolic, partitions_of, f_lambda, q_int_sym)
 
-mp.mp.dps = 70
+set_compute_dps(70)
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent
 q = sp.Symbol("q", positive=True)

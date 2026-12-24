@@ -73,7 +73,6 @@ import tetrahedral_3d_electrical_stokes_binding_table_probe as t3d  # noqa: E402
 WORK_DPS = 85
 OUT_DPS = 60
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 MASS_TABLE = _ROOT / "computations" / "mass-table-comprehensive.witness.json"
 AME_JSON = _ROOT / "computations" / "data" / "ame2020.json"
@@ -113,17 +112,86 @@ def _form_b_alpha_inv(q0: mp.mpf) -> mp.mpf:
 
 def _qhankel_shape_factor_85dps(q0: mp.mpf) -> mp.mpf:
     """Evaluate primary l=0 (nu=1/2, step=q0) Jackson-lattice q-Hankel Coulomb shape factor f at 85 dps."""
-    spec = importlib.util.spec_from_file_location("qbessel_shape", QBESSEL_PROBE)
-    assert spec is not None and spec.loader is not None
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    with mp.workdps(WORK_DPS + 15):
+    import flint  # noqa: PLC0415
+
+    target_dps = WORK_DPS + 15
+    with mp.workdps(target_dps):
         step_str = mp.nstr(q0, WORK_DPS + 10)
+        p_mp = mp.mpf(1) / mp.mpf(step_str)
         tail = mp.mpf(10) ** (-50)
-        f_val, _e_val, _rms_val, _rng = mod.f_qbessel(
-            mp.mpf(1) / mp.mpf(2), step_str, tail=tail
-        )
-        return +f_val
+        log10_step = mp.log10(mp.mpf(step_str))
+
+        qp_cache = [0, None]
+        he_cache: dict[int, mp.mpf] = {}
+
+        def _qp_half(req_dps: int) -> flint.arb:
+            if qp_cache[0] < req_dps:
+                flint.ctx.dps = req_dps + 25
+                p_a = flint.arb(1) / flint.arb(step_str)
+                q_a = p_a * p_a
+                a_a = q_a ** (flint.arb(3) / 2)
+                num = flint.arb(1)
+                den = flint.arb(1)
+                qm = flint.arb(1)
+                tol_a = flint.arb(10) ** (-(req_dps + 20))
+                while True:
+                    qm_next = qm * q_a
+                    num *= (1 - a_a * qm)
+                    den *= (1 - qm_next)
+                    if qm_next < tol_a:
+                        break
+                    qm = qm_next
+                qp_cache[0] = req_dps
+                qp_cache[1] = num / den
+            return qp_cache[1]
+
+        def _he_half(k: int) -> mp.mpf:
+            hit = he_cache.get(k)
+            if hit is not None:
+                return hit
+            extra = int(mp.ceil(k * k * log10_step)) + 30 if k < 0 else 30
+            wd = target_dps + extra
+            pref = _qp_half(wd)
+            flint.ctx.dps = wd + 25
+            p_a = flint.arb(1) / flint.arb(step_str)
+            q_a = p_a * p_a
+            x_a = p_a ** k
+            x2_a = x_a * x_a
+            a_a = q_a ** (flint.arb(3) / 2)
+            s_a = flint.arb(0)
+            t_a = flint.arb(1)
+            qk = flint.arb(1)
+            tiny = flint.arb(10) ** (-(wd - 10))
+            while True:
+                s_a += t_a
+                qprev = qk
+                qk = qk * q_a
+                t_next = -qk * x2_a / ((1 - a_a * qprev) * (1 - qk)) * t_a
+                if abs(t_next) <= abs(t_a) / 2 and abs(t_next) < tiny * max(abs(s_a), tiny):
+                    s_a += t_next
+                    break
+                t_a = t_next
+            val = x_a.sqrt() * pref * s_a
+            res = mp.mpf(val.mid().str(target_dps + 15, radius=False))
+            he_cache[k] = res
+            return res
+
+        kmin, small = -1, 0
+        while small < 4:
+            kmin -= 1
+            r = p_mp ** kmin
+            small = small + 1 if r * r * _he_half(kmin) ** 2 < tail ** 2 else 0
+        kmax = int(mp.ceil(2 * mp.log(tail) / (3 * mp.log(p_mp)))) + 5
+        pairs = sorted((p_mp ** k, (p_mp ** (2 * k)) * _he_half(k) ** 2) for k in range(kmin, kmax + 1))
+        tot = mp.fsum(w for _, w in pairs)
+        pairs = [(r, w / tot) for r, w in pairs]
+        e_val = mp.mpf(0)
+        inner = mp.mpf(0)
+        for r, w in pairs:
+            e_val += w / r * (w / 2 + inner)
+            inner += w
+        rms = mp.sqrt(mp.fsum(w * r * r for r, w in pairs))
+        return +(e_val * rms)
 
 
 def _median(xs: list[mp.mpf]) -> mp.mpf:
@@ -323,23 +391,187 @@ def main() -> int:
         fcc_pts = t3d.build_fcc_shell_ordering(max_a_needed + 4)
         inv_d_cache: dict[int, mp.mpf] = {}
         distinct_a = sorted({z + n for z, n in needed_zn if z + n >= 2})
-        comp_by_a = {
-            a_v: t3d.precompute_complex_for_a(a_v, fcc_pts, inv_d_cache)
-            for a_v in distinct_a
-        }
+
+        _FCC_OFFSETS = (
+            (1, 1, 0), (1, -1, 0), (-1, 1, 0), (-1, -1, 0),
+            (1, 0, 1), (1, 0, -1), (-1, 0, 1), (-1, 0, -1),
+            (0, 1, 1), (0, 1, -1), (0, -1, 1), (0, -1, -1),
+        )
+        _cap_deg_cache = {d: min(one, three / mp.mpf(d)) for d in range(3, 13)}
+        _edge_val_cache: dict[tuple, mp.mpf] = {}
+        _tri_val_cache: dict[tuple, mp.mpf] = {}
+        _tet_val_cache: dict[tuple, mp.mpf] = {}
+
+        def _precompute_complex_fast(a_val: int) -> dict:
+            pts = fcc_pts[:a_val]
+            pt_idx = {p: idx for idx, p in enumerate(pts)}
+            edges: list[tuple[int, int]] = []
+            adj = [set() for _ in range(a_val)]
+            deg = [0] * a_val
+            for i, (xi, yi, zi) in enumerate(pts):
+                for dx, dy, dz in _FCC_OFFSETS:
+                    j = pt_idx.get((xi + dx, yi + dy, zi + dz))
+                    if j is not None and j > i:
+                        edges.append((i, j))
+                        adj[i].add(j)
+                        adj[j].add(i)
+                        deg[i] += 1
+                        deg[j] += 1
+            edges.sort()
+            triangles: list[tuple[int, int, int]] = []
+            for i, j in edges:
+                for k in sorted(adj[i].intersection(adj[j])):
+                    if k > j:
+                        triangles.append((i, j, k))
+            tetrahedra: list[tuple[int, int, int, int]] = []
+            for i, j, k in triangles:
+                for m in sorted(adj[i].intersection(adj[j]).intersection(adj[k])):
+                    if m > k:
+                        tetrahedra.append((i, j, k, m))
+            edge_tets: dict[tuple[int, int], list[tuple[int, int, int, int]]] = {
+                e: [] for e in edges
+            }
+            for tet in tetrahedra:
+                i0, i1, i2, i3 = tet
+                for u, v in ((i0, i1), (i0, i2), (i0, i3), (i1, i2), (i1, i3), (i2, i3)):
+                    edge_tets[(u, v)].append(tet)
+            eff = [max(3, deg[i]) for i in range(a_val)]
+            edge_key_val: dict[tuple, mp.mpf] = {}
+            g_edges = []
+            for u, v in edges:
+                key = (eff[u], eff[v]) if eff[u] <= eff[v] else (eff[v], eff[u])
+                g_edges.append((u, v, key))
+                if key not in edge_key_val:
+                    val = _edge_val_cache.get(key)
+                    if val is None:
+                        val = mp.sqrt(_cap_deg_cache[key[0]] * _cap_deg_cache[key[1]])
+                        _edge_val_cache[key] = val
+                    edge_key_val[key] = val
+            tri_key_val: dict[tuple, mp.mpf] = {}
+            g_tris = []
+            for i, j, k in triangles:
+                key = tuple(sorted((eff[i], eff[j], eff[k])))
+                g_tris.append((i, j, k, key))
+                if key not in tri_key_val:
+                    val = _tri_val_cache.get(key)
+                    if val is None:
+                        val = (_cap_deg_cache[key[0]] * _cap_deg_cache[key[1]] * _cap_deg_cache[key[2]]) ** (one / three)
+                        _tri_val_cache[key] = val
+                    tri_key_val[key] = val
+            tet_key_val: dict[tuple, mp.mpf] = {}
+            g_tets = []
+            for i, j, k, m in tetrahedra:
+                key = tuple(sorted((eff[i], eff[j], eff[k], eff[m])))
+                g_tets.append((i, j, k, m, key))
+                if key not in tet_key_val:
+                    val = _tet_val_cache.get(key)
+                    if val is None:
+                        val = (
+                            _cap_deg_cache[key[0]] * _cap_deg_cache[key[1]]
+                            * _cap_deg_cache[key[2]] * _cap_deg_cache[key[3]]
+                        ) ** (one / four)
+                        _tet_val_cache[key] = val
+                    tet_key_val[key] = val
+            g_hinges = [
+                (t1, t2, (eff[u], eff[v]) if eff[u] <= eff[v] else (eff[v], eff[u]))
+                for (u, v), tlist in edge_tets.items()
+                if len(tlist) >= 2
+                for idx1, t1 in enumerate(tlist)
+                for t2 in tlist[idx1 + 1:]
+            ]
+            p_pref = [
+                idx for idx, (x, y, z) in enumerate(pts)
+                if (x % 2, y % 2, z % 2) in ((0, 0, 0), (1, 1, 0))
+            ]
+            n_pref = [
+                idx for idx, (x, y, z) in enumerate(pts)
+                if (x % 2, y % 2, z % 2) not in ((0, 0, 0), (1, 1, 0))
+            ]
+            return {
+                "A": a_val,
+                "pts": pts,
+                "grouped": {
+                    "edges": g_edges,
+                    "tris": g_tris,
+                    "tets": g_tets,
+                    "hinges": g_hinges,
+                    "edge_val": edge_key_val,
+                    "tri_val": tri_key_val,
+                    "tet_val": tet_key_val,
+                },
+                "p_pref": p_pref,
+                "n_pref": n_pref,
+            }
+
+        comp_by_a = {a_v: _precompute_complex_fast(a_v) for a_v in distinct_a}
+        import numpy as np  # noqa: PLC0415
+
+        w_like_b = b_pair_mev * w_like_ratio
+        w_face = b_pair_mev * rho_q1
+        w_tet = b_pair_mev * (rho_q1 ** 2)
+        w_hinge = w_tet * eta_tv
+
+        def _inv_d(d2: int) -> mp.mpf:
+            val = inv_d_cache.get(d2)
+            if val is None:
+                val = mp.sqrt(two / mp.mpf(d2))
+                inv_d_cache[d2] = val
+            return val
+
+        def _eval_nuclide_3d_fast(comp: dict, z_val: int) -> dict:
+            a_val = comp["A"]
+            grp = comp["grouped"]
+            is_p = t3d.assign_wigner_isospin(comp, z_val)
+            cnt_pn: dict[tuple, int] = {}
+            cnt_like: dict[tuple, int] = {}
+            for u, v, key in grp["edges"]:
+                if is_p[u] != is_p[v]:
+                    cnt_pn[key] = cnt_pn.get(key, 0) + 1
+                else:
+                    cnt_like[key] = cnt_like.get(key, 0) + 1
+            ev = grp["edge_val"]
+            e_sum = (
+                b_pair_mev * mp.fsum(c * ev[k] for k, c in cnt_pn.items())
+                + w_like_b * mp.fsum(c * ev[k] for k, c in cnt_like.items())
+            )
+            cnt_f: dict[tuple, int] = {}
+            for i, j, k, key in grp["tris"]:
+                s = is_p[i] + is_p[j] + is_p[k]
+                if s == 1 or s == 2:
+                    cnt_f[key] = cnt_f.get(key, 0) + 1
+            f_sum = w_face * mp.fsum(c * grp["tri_val"][k] for k, c in cnt_f.items())
+            cnt_t: dict[tuple, int] = {}
+            for i, j, k, m, key in grp["tets"]:
+                if is_p[i] + is_p[j] + is_p[k] + is_p[m] == 2:
+                    cnt_t[key] = cnt_t.get(key, 0) + 1
+            t_sum = w_tet * mp.fsum(c * grp["tet_val"][k] for k, c in cnt_t.items())
+            cnt_h: dict[tuple, int] = {}
+            for t1, t2, key in grp["hinges"]:
+                if (
+                    is_p[t1[0]] + is_p[t1[1]] + is_p[t1[2]] + is_p[t1[3]] == 2
+                    and is_p[t2[0]] + is_p[t2[1]] + is_p[t2[2]] + is_p[t2[3]] == 2
+                ):
+                    cnt_h[key] = cnt_h.get(key, 0) + 1
+            h_sum = w_hinge * mp.fsum(c * ev[k] for k, c in cnt_h.items())
+            pts = comp["pts"]
+            p_arr = np.array([pts[idx] for idx in range(a_val) if is_p[idx]], dtype=np.int64)
+            np_len = len(p_arr)
+            if np_len >= 2:
+                diff = p_arr[:, None, :] - p_arr[None, :, :]
+                d2_mat = np.sum(diff * diff, axis=2)
+                iu, ju = np.triu_indices(np_len, k=1)
+                counts = np.bincount(d2_mat[iu, ju])
+                nz = np.nonzero(counts)[0]
+                coul_geom = mp.fsum(int(counts[d2]) * _inv_d(int(d2)) for d2 in nz.tolist())
+            else:
+                coul_geom = mp.mpf(0)
+            b_strong = e_sum + f_sum + t_sum + h_sum
+            return {"b_pred_beta_MeV": b_strong - e_coul_beta_mev * coul_geom}
+
         eval_3d: dict[tuple[int, int], dict] = {}
         for z_i, n_i in sorted(needed_zn):
             if z_i + n_i >= 2:
-                eval_3d[(z_i, n_i)] = t3d.eval_nuclide_3d(
-                    comp_by_a[z_i + n_i],
-                    z_i,
-                    b_pair_mev,
-                    w_like_ratio,
-                    rho_q1,
-                    eta_tv,
-                    e_coul_beta_mev,
-                    e_coul_cas_mev,
-                )
+                eval_3d[(z_i, n_i)] = _eval_nuclide_3d_fast(comp_by_a[z_i + n_i], z_i)
         w_hinge_global = b_pair_mev * (rho_q1 ** 2) * eta_tv
         q_two_q0 = q0 + one / q0
         belt_cache = {

@@ -33,8 +33,9 @@ Run:  PYTHONPATH=computations:computations/substrate python3 -u \
         computations/alpha_em_lean_vs_compute_divergence_probe.py
 """
 from mpmath import mp
+from qou_substrate.precision import set_compute_dps
 
-mp.dps = 60
+set_compute_dps()
 
 # The 50-digit pin, NOT `q_parameter.Q`. `Q` is a Python float, so seeding a
 # 60-dps computation from it would carry ~17 significant digits into a

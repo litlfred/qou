@@ -190,7 +190,7 @@ This volume covers [Particles](#chap:particles-defined), [Forces and Charges](#c
 | Notation | Where | Chapter |
 |----------|-------|---------|
 | Particle notation | [sec:particle-knot-notation](#sec:particle-knot-notation) | Particles |
-| Physics notation and partially applied slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | Particles |
+| Physics notation and bra–ket slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | Particles |
 | Failed prefix conventions and structural-reformulation evidence for the GB-filtration prefix | [rem:jet-prefix-gb-filtration-evidence](#rem:jet-prefix-gb-filtration-evidence) | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower |
 | Atlas registry — methodology, notation, braid-closure gallery, and per-element AME 2020 cross-reference | [rem:recursive-atom-atlas-registry](#rem:recursive-atom-atlas-registry) | Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas |
 | Notation and conventions | [tm-notation](#tm-notation) | Computational, Dual-Certificate, and Transfer-Matrix Algorithms |

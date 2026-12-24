@@ -18,7 +18,7 @@ representation theory alone: the **Murphy product** `Φ_n = L_0 L_1 ⋯ L_n ∈ 
 1. `seminormalRep_murphyProd_scalar` — on the seminormal block `ρ_μ` of **every** Young
    diagram `μ`, `Φ_n` acts by the scalar `q^{2 c(μ)}`, `c(μ) = Σ_{□∈μ} content(□)`.
    `heckeWedderburn_murphyProd` — the same on every Wedderburn block of `H_{n+1}(q)` (char 0).
-   Built from `QJucysMurphyEigen.seminormalRep_qJM` (Ram 1997 Thm 4.1, proved in the corpus) and
+   Built from `QJucysMurphyEigen.seminormalRep_qJM` (Ram 1997 Thm 3.22, proved in the corpus) and
    `sum_cellOf_range`.  Since the image is scalar on every Wedderburn block, `Φ_n` is central.
 2. `four_contentSum_twoRow` — for the two-row block `λ = (m, k)`, with `n = m + k` strands and
    `t = m − k = 2T` (twice the isospin of the block),
@@ -69,7 +69,7 @@ representation theory alone: the **Murphy product** `Φ_n = L_0 L_1 ⋯ L_n ∈ 
 Items 1 and 3 hold over any field with `q ≠ 0` not a root of unity (the genericity Ram 4.1
 presupposes); the Wedderburn form adds `CharZero`.  Items 2 and 4 are over `ℤ`.
 
-Refs: [ram1997] Theorem 4.1; [murphy1992]; [hoefsmit1974]; [kassel-turaev2008].
+Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974]; [kassel-turaev2008].
 -/
 
 namespace QOU.Nuclear.IsospinCasimirTwist

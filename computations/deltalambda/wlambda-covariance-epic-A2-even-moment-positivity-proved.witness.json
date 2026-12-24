@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:02:47.089864+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T17:31:08.176549+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "covariance_epic_A2_even_moment_positivity_proved",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24,
+  "durationMs": 1308,
   "computation": "wlambda-covariance-epic-A2-even-moment-positivity-proved",
   "scriptFile": "wlambda_covariance_epic_A2_even_moment_positivity_proved.py",
-  "scriptHash": "943d071be2ef",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "15df07edd9d7",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -52,5 +50,7 @@
     "even_moment_positivity_proved_n_ge_3": true,
     "certificate_type": "constant / positive-linear-past-root / perfect-square",
     "does_not_prove_A2": "ln weight concave; global argument still required"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact even hook-power moment positivity proof verification on S_n partitions; no q0 dependence"
 }

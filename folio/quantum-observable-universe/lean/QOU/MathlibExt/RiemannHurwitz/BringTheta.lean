@@ -1,3 +1,4 @@
+import QOU.MathlibExt.BringGenus.HulekCraig
 import QOU.MathlibExt.RiemannHurwitz.BringRulings
 
 /-!
@@ -23,6 +24,10 @@ exchange. The canonical class is `L + L'`.
 The uniqueness is `mem_principal_of_two`: if two invariant classes have the same double, their
 difference is killed by 2, and also by 5 up to a multiple of a fixed point.
 
+The points and the divisors have the names of the source. With `X = 2 t⁴ x² / (x + 1)` and `Y = -t³ x` the field is `k(X, Y)`, and `X`,
+`Y` satisfy the equation of Hulek and Craig (`HulekCraig.lean`). The points over `x = ∞, 0, 1, -1` are `a`, `b`, `c`, `d`. The source
+takes `L = 2d + b`, which is equivalent to `a + 2c` by the divisor of `w`.
+
 -- Ref: [braden-disney-hogg-2022] Braden, Disney-Hogg, Bring's curve: old and new, §5.3.
 -/
 
@@ -41,14 +46,21 @@ variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {E : Type*} [Field E
   [IsScalarTower k k[X] E] [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E]
   [Algebra.IsSeparable (RatFunc k) E]
 
-/-- The three points where `x` is `∞`, `0`, `1`, with the orders of `x` and `x - 1`. -/
+/-- The four points where `x` is `∞`, `0`, `1`, `-1`, with the orders of `x`, `x - 1` and `x + 1`. -/
 theorem model_points {t : E} (hm : IsBringModel k (algebraMap k[X] E X) t) {ζ : k}
-    (hζ : IsPrimitiveRoot ζ 5) : ∃ a b c : curvePoints k E, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
-      (a.1 (algebraMap k[X] E X) = -5 ∧ a.1 (algebraMap k[X] E X - 1) = -5) ∧
-      (b.1 (algebraMap k[X] E X) = 5 ∧ b.1 (algebraMap k[X] E X - 1) = 0) ∧
-      (c.1 (algebraMap k[X] E X) = 0 ∧ c.1 (algebraMap k[X] E X - 1) = 5) ∧
+    (hζ : IsPrimitiveRoot ζ 5) : ∃ a b c d : curvePoints k E,
+      (a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ a ≠ d ∧ b ≠ d ∧ c ≠ d) ∧
+      (a.1 (algebraMap k[X] E X) = -5 ∧ a.1 (algebraMap k[X] E X - 1) = -5 ∧
+        a.1 (algebraMap k[X] E X + 1) = -5) ∧
+      (b.1 (algebraMap k[X] E X) = 5 ∧ b.1 (algebraMap k[X] E X - 1) = 0 ∧
+        b.1 (algebraMap k[X] E X + 1) = 0) ∧
+      (c.1 (algebraMap k[X] E X) = 0 ∧ c.1 (algebraMap k[X] E X - 1) = 5 ∧
+        c.1 (algebraMap k[X] E X + 1) = 0) ∧
+      (d.1 (algebraMap k[X] E X) = 0 ∧ d.1 (algebraMap k[X] E X - 1) = 0 ∧
+        d.1 (algebraMap k[X] E X + 1) = 5) ∧
       ∀ ν : curvePoints k E, ν ≠ a → ν ≠ b → ν ≠ c →
-        ν.1 (algebraMap k[X] E X) = 0 ∧ ν.1 (algebraMap k[X] E X - 1) = 0 := by
+        ν.1 (algebraMap k[X] E X) = 0 ∧ ν.1 (algebraMap k[X] E X - 1) = 0 ∧
+          (ν ≠ d → ν.1 (algebraMap k[X] E X + 1) = 0) := by
   have h2 : (2 : k) ≠ 0 := by norm_num
   have h5 : (5 : k) ≠ 0 := by norm_num
   obtain ⟨hx, hx₁, hx₂, ht⟩ := hm.ne_zero h2
@@ -67,6 +79,15 @@ theorem model_points {t : E} (hm : IsBringModel k (algebraMap k[X] E X) t) {ζ :
       have h1 := pord_x_nonneg v
       have h2 := ho (Sum.inl v)
       omega
+  obtain ⟨v₂, -, hv₂, hv₂'⟩ := model_zero hm hζ h2 h5 hx₁
+    (fun v => by
+      have h1 := pord_x_neg v
+      have h2 := ho (Sum.inr v)
+      omega)
+    fun v => by
+      have h1 := pord_x_nonneg v
+      have h2 := ho (Sum.inl v)
+      omega
   have hxu : pord (Sum.inr u : Place (chart₁ k E) (chart₂ k E)) (algebraMap k[X] E X) = -5 := by
     have e := dcoeff_pdiv (k := k) (algebraMap k[X] E X) (Sum.inr u)
     change (pdiv (chart₁ k E) (chart₂ k E) (algebraMap k[X] E X)).2 u = _ at e
@@ -75,19 +96,62 @@ theorem model_points {t : E} (hm : IsBringModel k (algebraMap k[X] E X) t) {ζ :
   have ou := ho (Sum.inr u)
   have o0 := ho (Sum.inl v₀)
   have o1 := ho (Sum.inl v₁)
-  have ne : ∀ {P Q : Place (chart₁ k E) (chart₂ k E)}, pord P (algebraMap k[X] E X) ≠
-      pord Q (algebraMap k[X] E X) → toPoint P ≠ toPoint Q := fun h e =>
-    h (congrFun (congrArg Subtype.val e) _)
-  refine ⟨toPoint (Sum.inr u), toPoint (Sum.inl v₀), toPoint (Sum.inl v₁), ne (by omega),
-    ne (by omega), ne (by omega), ⟨hxu, ?_⟩, ⟨hv₀, ?_⟩, ⟨?_, hv₁⟩, ?_⟩
-  · change pord (Sum.inr u : Place (chart₁ k E) (chart₂ k E)) _ = _; omega
-  · change pord (Sum.inl v₀ : Place (chart₁ k E) (chart₂ k E)) _ = _; omega
+  have o2 := ho (Sum.inl v₂)
+  have ne : ∀ {P Q : Place (chart₁ k E) (chart₂ k E)} {f : E}, pord P f ≠ pord Q f →
+      toPoint P ≠ toPoint Q := fun h e => h (congrFun (congrArg Subtype.val e) _)
+  refine ⟨toPoint (Sum.inr u), toPoint (Sum.inl v₀), toPoint (Sum.inl v₁), toPoint (Sum.inl v₂),
+    ⟨ne (f := algebraMap k[X] E X) (by omega), ne (f := algebraMap k[X] E X) (by omega),
+      ne (f := algebraMap k[X] E X) (by omega), ne (f := algebraMap k[X] E X) (by omega),
+      ne (f := algebraMap k[X] E X) (by omega), ne (f := algebraMap k[X] E X - 1) (by omega)⟩,
+    ⟨hxu, ?_⟩, ⟨hv₀, ?_⟩, ⟨?_, hv₁, ?_⟩, ⟨?_, ?_, hv₂⟩, ?_⟩
+  · change pord (Sum.inr u : Place (chart₁ k E) (chart₂ k E)) _ = _ ∧
+      pord (Sum.inr u : Place (chart₁ k E) (chart₂ k E)) _ = _
+    omega
+  · change pord (Sum.inl v₀ : Place (chart₁ k E) (chart₂ k E)) _ = _ ∧
+      pord (Sum.inl v₀ : Place (chart₁ k E) (chart₂ k E)) _ = _
+    omega
   · change pord (Sum.inl v₁ : Place (chart₁ k E) (chart₂ k E)) _ = _; omega
+  · change pord (Sum.inl v₁ : Place (chart₁ k E) (chart₂ k E)) _ = _; omega
+  · change pord (Sum.inl v₂ : Place (chart₁ k E) (chart₂ k E)) _ = _; omega
+  · change pord (Sum.inl v₂ : Place (chart₁ k E) (chart₂ k E)) _ = _; omega
   · intro ν ha hb hc
     obtain ⟨P, rfl⟩ := toPoint_bijective.2 ν
     rcases P with v | v
-    · exact ⟨hv₀' v fun h => hb (by rw [h]), hv₁' v fun h => hc (by rw [h])⟩
+    · exact ⟨hv₀' v fun h => hb (by rw [h]), hv₁' v fun h => hc (by rw [h]),
+        fun hd => hv₂' v fun h => hd (by rw [h])⟩
     · exact (ha (by rw [huu v])).elim
+
+/-- Three functions with given values at four points and zero elsewhere, as combinations of points. -/
+theorem divisors_of_orders {P : Type*} {a b c d : P} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+    (had : a ≠ d) (hbd : b ≠ d) (hcd : c ≠ d) {f g h : P → ℤ} (ha : f a = -5 ∧ g a = -5 ∧ h a = 2)
+    (hb : f b = 5 ∧ g b = 0 ∧ h b = -2) (hc : f c = 0 ∧ g c = 0 ∧ h c = -1)
+    (hd : f d = 0 ∧ g d = 5 ∧ h d = 1)
+    (ho : ∀ ν, ν ≠ a → ν ≠ b → ν ≠ c → ν ≠ d → f ν = 0 ∧ g ν = 0 ∧ h ν = 0) (ν : P) :
+    f ν = ((5 : ℤ) • Finsupp.single b (1 : ℤ) - (5 : ℤ) • Finsupp.single a (1 : ℤ)) ν ∧
+    g ν = ((5 : ℤ) • Finsupp.single d (1 : ℤ) - (5 : ℤ) • Finsupp.single a (1 : ℤ)) ν ∧
+    h ν = ((2 : ℤ) • Finsupp.single a (1 : ℤ) + Finsupp.single d (1 : ℤ) -
+      (2 : ℤ) • Finsupp.single b (1 : ℤ) - Finsupp.single c (1 : ℤ)) ν := by
+  simp only [Finsupp.sub_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+  by_cases h1 : ν = a
+  · rw [h1, Finsupp.single_eq_same, Finsupp.single_eq_of_ne hab, Finsupp.single_eq_of_ne hac,
+      Finsupp.single_eq_of_ne had]
+    omega
+  by_cases h2 : ν = b
+  · rw [h2, Finsupp.single_eq_same, Finsupp.single_eq_of_ne hab.symm, Finsupp.single_eq_of_ne hbc,
+      Finsupp.single_eq_of_ne hbd]
+    omega
+  by_cases h3 : ν = c
+  · rw [h3, Finsupp.single_eq_same, Finsupp.single_eq_of_ne hac.symm,
+      Finsupp.single_eq_of_ne hbc.symm, Finsupp.single_eq_of_ne hcd]
+    omega
+  by_cases h4 : ν = d
+  · rw [h4, Finsupp.single_eq_same, Finsupp.single_eq_of_ne had.symm,
+      Finsupp.single_eq_of_ne hbd.symm, Finsupp.single_eq_of_ne hcd.symm]
+    omega
+  have := ho ν h1 h2 h3 h4
+  rw [Finsupp.single_eq_of_ne h1, Finsupp.single_eq_of_ne h2, Finsupp.single_eq_of_ne h3,
+    Finsupp.single_eq_of_ne h4]
+  omega
 
 /-- The divisors of the model. -/
 theorem model_divisors {t : E} (hm : IsBringModel k (algebraMap k[X] E X) t) {ζ : k}
@@ -100,11 +164,22 @@ theorem model_divisors {t : E} (hm : IsBringModel k (algebraMap k[X] E X) t) {ζ
       IsPoleDivisor (algebraMap k[X] E X * t ^ 2)
         (Finsupp.single a (1 : ℤ) + (2 : ℤ) • Finsupp.single c (1 : ℤ)) ∧
       IsCanonicalDivisor k 4 (Finsupp.single a (1 : ℤ) + (2 : ℤ) • Finsupp.single b (1 : ℤ) +
-        (3 : ℤ) • Finsupp.single c (1 : ℤ)) := by
+        (3 : ℤ) • Finsupp.single c (1 : ℤ)) ∧
+      ∃ d : curvePoints k E, (a ≠ d ∧ b ≠ d ∧ c ≠ d) ∧ ∀ ν : curvePoints k E,
+        ν.1 (algebraMap k[X] E X) = ((5 : ℤ) • Finsupp.single b (1 : ℤ) -
+          (5 : ℤ) • Finsupp.single a (1 : ℤ)) ν ∧
+        ν.1 (algebraMap k[X] E X + 1) = ((5 : ℤ) • Finsupp.single d (1 : ℤ) -
+          (5 : ℤ) • Finsupp.single a (1 : ℤ)) ν ∧
+        ν.1 t = ((2 : ℤ) • Finsupp.single a (1 : ℤ) + Finsupp.single d (1 : ℤ) -
+          (2 : ℤ) • Finsupp.single b (1 : ℤ) - Finsupp.single c (1 : ℤ)) ν := by
   have h2 : (2 : k) ≠ 0 := by norm_num
   have h5 : (5 : k) ≠ 0 := by norm_num
   obtain ⟨hx, hx₁, hx₂, ht⟩ := hm.ne_zero h2
-  obtain ⟨a, b, c, hab, hac, hbc, ⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩, ho⟩ := model_points hm hζ
+  obtain ⟨a, b, c, d, ⟨hab, hac, hbc, had, hbd, hcd⟩, ⟨a1, a2, a3⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3⟩,
+    ⟨d1, d2, d3⟩, ho'⟩ := model_points hm hζ
+  have ho : ∀ ν : curvePoints k E, ν ≠ a → ν ≠ b → ν ≠ c →
+      ν.1 (algebraMap k[X] E X) = 0 ∧ ν.1 (algebraMap k[X] E X - 1) = 0 := fun ν h1 h2 h3 =>
+    ⟨(ho' ν h1 h2 h3).1, (ho' ν h1 h2 h3).2.1⟩
   have hmo := fun ν : curvePoints k E => model_orders ν.2.1 ν.2.2.2 hm h2 hx hx₁ hx₂ ht
   have ma := hmo a
   have mb := hmo b
@@ -145,7 +220,8 @@ theorem model_divisors {t : E} (hm : IsBringModel k (algebraMap k[X] E X) t) {ζ
     rw [val, Finsupp.single_eq_of_ne h1, Finsupp.single_eq_of_ne h2, Finsupp.single_eq_of_ne h3]
     ring
   refine ⟨a, b, c, hab, hac, hbc, ⟨a1, cases (fun _ => rfl) (fun h => by omega) (fun h => by omega)
-    fun ν h1 h2 h3 h => by have := (ho ν h1 h2 h3).1; omega⟩, ?_, ?_, ?_, ?_, ?_⟩
+    fun ν h1 h2 h3 h => by have := (ho ν h1 h2 h3).1; omega⟩, ?_, ?_, ?_, ?_, ?_,
+      d, ⟨had, hbd, hcd⟩, ?_⟩
   · rw [show (5 : ℤ) • Finsupp.single b (1 : ℤ) - (5 : ℤ) • Finsupp.single a (1 : ℤ) =
       (-5 : ℤ) • Finsupp.single a (1 : ℤ) + (5 : ℤ) • Finsupp.single b (1 : ℤ) +
         (0 : ℤ) • Finsupp.single c (1 : ℤ) by module]
@@ -223,43 +299,38 @@ theorem model_divisors {t : E} (hm : IsBringModel k (algebraMap k[X] E X) t) {ζ
     have := ho ν h1 h2 h3
     have := hmo ν
     omega
+  · have ta : a.1 t = 2 := by omega
+    have tb : b.1 t = -2 := by omega
+    have tc : c.1 t = -1 := by omega
+    have td : d.1 t = 1 := by have := hmo d; omega
+    refine divisors_of_orders hab hac hbc had hbd hcd (f := fun ν => ν.1 (algebraMap k[X] E X))
+      (g := fun ν => ν.1 (algebraMap k[X] E X + 1)) (h := fun ν => ν.1 t) ⟨a1, a3, ta⟩
+      ⟨b1, b3, tb⟩ ⟨c1, c3, tc⟩ ⟨d1, d3, td⟩ fun ν h1 h2 h3 h4 => ?_
+    obtain ⟨h5, h6, h7⟩ := ho' ν h1 h2 h3
+    have h8 := h7 h4
+    have := hmo ν
+    have h9 : ν.1 t = 0 := by omega
+    exact ⟨h5, h8, h9⟩
 
 end model
 
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {E : Type*} [Field E] [Algebra k E]
   {z : Fin 5 → E}
 
-/-- **The canonical class and the invariant theta characteristic of Bring's curve.** There are three
-points `a`, `b`, `c`, the poles of two functions `t` and `w` of degree 3, and an automorphism `σ` of
-order 5 such that:
-
-* `a + 2b + 3c` is a canonical divisor, and it is equivalent to `L + L'`, with `L' = 2b + c` the
-  poles of `t` and `L = a + 2c` the poles of `w`;
-* `5 (L' - L)` is the divisor of a function;
-* `Θ = 3a + b - c` is a theta characteristic, equivalent to `3 (L' - L) + L`, and every
-  automorphism leaves its class invariant;
-* a theta characteristic with a class that `σ` leaves invariant is equivalent to `Θ`.
-
-Cited result: s40879-023-00706-0#proposition:2.8 (part; missing: that `a`, `b`, `c` are the points
-with these names in the source, and that the meromorphic functions on the Riemann surface of Bring's
-curve are this function field)
-
-Cited result: s40879-023-00706-0#theorem:5.11 (part; missing: the same two statements)
-
-Cited result: s40879-023-00706-0#proposition:5.12 (part; missing: the same two statements, and that
-`2d + b`, which is `L` in the source, is equivalent to `a + 2c`) -/
-theorem IsBring.theta (hz : IsBring k z) :
-    ∃ (σ : E ≃ₐ[k] E) (t w : E) (a b c : curvePoints k E) (A B C L L' K Θ : curvePoints k E →₀ ℤ),
-      orderOf σ = 5 ∧ σ • a = a ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
-      A = Finsupp.single a 1 ∧ B = Finsupp.single b 1 ∧ C = Finsupp.single c 1 ∧
-      L' = (2 : ℤ) • B + C ∧ L = A + (2 : ℤ) • C ∧
-      K = A + (2 : ℤ) • B + (3 : ℤ) • C ∧ Θ = (3 : ℤ) • A + B - C ∧
-      IsPoleDivisor t L' ∧ IsPoleDivisor w L ∧
-      IsCanonicalDivisor k 4 K ∧ K - (L + L') ∈ principal k E ∧
-      (5 : ℤ) • (L' - L) ∈ principal k E ∧ Θ - ((3 : ℤ) • (L' - L) + L) ∈ principal k E ∧
-      (2 : ℤ) • Θ - K ∈ principal k E ∧ (∀ τ : E ≃ₐ[k] E, move τ Θ - Θ ∈ principal k E) ∧
-      ∀ D : curvePoints k E →₀ ℤ, (2 : ℤ) • D - K ∈ principal k E →
-        move σ D - D ∈ principal k E → D - Θ ∈ principal k E := by
+/-- The invariant theta characteristic in the Kummer model `t⁵ x² (x - 1) = -(x + 1)`, `w = x t²`. The points `a`, `b`, `c`, `d` lie over
+`x = ∞, 0, 1, -1`. -/
+theorem IsBring.exists_model_theta (hz : IsBring k z) :
+    ∃ (σ : E ≃ₐ[k] E) (x t : E) (a b c d : curvePoints k E) (A B C D : curvePoints k E →₀ ℤ),
+      orderOf σ = 5 ∧ σ • a = a ∧ (a ≠ b ∧ a ≠ c ∧ b ≠ c) ∧ (a ≠ d ∧ b ≠ d ∧ c ≠ d) ∧
+      A = Finsupp.single a 1 ∧ B = Finsupp.single b 1 ∧ C = Finsupp.single c 1 ∧ D = Finsupp.single d 1 ∧
+      IsBringModel k x t ∧
+      (∀ ν : curvePoints k E, ν.1 x = ((5 : ℤ) • B - (5 : ℤ) • A) ν ∧ ν.1 (x + 1) = ((5 : ℤ) • D - (5 : ℤ) • A) ν ∧
+        ν.1 t = ((2 : ℤ) • A + D - (2 : ℤ) • B - C) ν) ∧
+      (5 : ℤ) • C - (5 : ℤ) • A ∈ principal k E ∧
+      IsCanonicalDivisor k 4 (A + (2 : ℤ) • B + (3 : ℤ) • C) ∧
+      (∀ τ : E ≃ₐ[k] E, move τ ((3 : ℤ) • A + B - C) - ((3 : ℤ) • A + B - C) ∈ principal k E) ∧
+      ∀ D : curvePoints k E →₀ ℤ, (2 : ℤ) • D - (A + (2 : ℤ) • B + (3 : ℤ) • C) ∈ principal k E →
+        move σ D - D ∈ principal k E → D - ((3 : ℤ) • A + B - C) ∈ principal k E := by
   have h2 : (2 : k) ≠ 0 := by norm_num
   have h5 : (5 : k) ≠ 0 := by norm_num
   haveI : NeZero ((5 : ℕ) : k) := ⟨by norm_num⟩
@@ -269,7 +340,7 @@ theorem IsBring.theta (hz : IsBring k z) :
     exact ⟨ζ, isRoot_cyclotomic_iff.1 hr⟩
   obtain ⟨x, t, hm, hr⟩ := hz.exists_model hζ h2 h5
   obtain ⟨_, _, _, _, _, _, _, rfl, hg, -⟩ := hm.exists_functionField hζ h2 h5
-  obtain ⟨a, b, c, hab, hac, hbc, ⟨a1, a2⟩, pb, pc, dt, dw, hK⟩ := model_divisors hm hζ
+  obtain ⟨a, b, c, hab, hac, hbc, ⟨a1, a2⟩, pb, pc, dt, dw, hK, d, hd, hdiv⟩ := model_divisors hm hζ
   obtain ⟨φ, hφ, hquot⟩ := hz.quotient_table
   obtain ⟨-, -, -, ht0⟩ := hm.ne_zero h2
   set x := algebraMap k[X] E X with hx
@@ -377,40 +448,176 @@ theorem IsBring.theta (hz : IsBring k z) :
     rw [Subgroup.mem_comap] at this
     simpa using this
   haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
-  refine ⟨φ (finRotate 5), t, w, a, b, c, A, B, C, _, _, _, _, hord, hfix, hab, hac, hbc, rfl, rfl,
-    rfl, rfl, rfl, rfl, rfl, dt, dw, hK, ?_, ?_, ?_, h2Θ, all, fun D hD hσ => ?_⟩
-  · convert zero_mem (principal k E) using 1
-    module
-  · have := sub_mem (add_mem pb pb) pc
+  refine ⟨φ (finRotate 5), x, t, a, b, c, d, A, B, C, _, hord, hfix, ⟨hab, hac, hbc⟩, hd, rfl, rfl,
+    rfl, rfl, hm, hdiv, pc, hK, all, fun D hD hσ => ?_⟩
+  refine mem_principal_of_two hord hq hfix (by norm_num) ?_ ?_
+  · rw [mem_classStabilizer, map_sub]
+    have := sub_mem hσ rot
+    convert this using 1
+    abel
+  · have := sub_mem hD h2Θ
     convert this using 1
     module
-  · have := neg_mem pb
+
+/-- **The points of the plane sextic, the canonical class and the invariant theta characteristic of Bring's curve.** The function field of
+Bring's curve is `k(X, Y)` with `X (Y⁵ + 1) + (X Y)² - X⁴ Y - 2 Y³ = 0`, the equation of Hulek and Craig. There are four points `a`, `b`,
+`c`, `d` with `div X = 3a + 2b - 4c - d` and `div Y = a - b - 3c + 3d`: the points `[0 : 0 : 1]` and `[0 : 1 : 0]` of the sextic, and the two
+points over its singular point `[1 : 0 : 0]`. Let `v₁ = Y³ - X`, `v₂ = X Y² - 1`, `v₃ = Y - X²`, `v₄ = Y (X² - Y)`, with
+`v₁ v₂ + v₃ v₄ = 0`, let `L' = 2b + c` be the poles of `v₁ / v₃`, and let `L = 2d + b` be the poles of `v₃ / v₂`, the projections to the two
+rulings of this quadric. Then:
+
+* `K = a + 2b + 3c` is a canonical divisor, and it is equivalent to `L + L'`;
+* `5 (L' - L)` is the divisor of a function;
+* `Θ = 3a + b - c` is a theta characteristic, equivalent to `3 (L' - L) + L`, and every automorphism leaves its class invariant;
+* there is an automorphism `σ` of order 5 such that every theta characteristic with a class that `σ` leaves invariant is equivalent to `Θ`.
+
+Cited result: s40879-023-00706-0#proposition:2.8 (part; missing: the statement for the Riemann surface, which is
+`RiemannSurfaceField.bring_theta`)
+
+Cited result: s40879-023-00706-0#theorem:5.11 (part; missing: the same statement)
+
+Cited result: s40879-023-00706-0#proposition:5.12 (part; missing: the same statement) -/
+theorem IsBring.theta (hz : IsBring k z) :
+    ∃ (σ : E ≃ₐ[k] E) (X Y : E) (a b c d : curvePoints k E) (A B C D L L' K Θ : curvePoints k E →₀ ℤ),
+      IntermediateField.adjoin k {X, Y} = ⊤ ∧ X * (Y ^ 5 + 1) + (X * Y) ^ 2 - X ^ 4 * Y - 2 * Y ^ 3 = 0 ∧
+      (a ≠ b ∧ a ≠ c ∧ b ≠ c) ∧ (a ≠ d ∧ b ≠ d ∧ c ≠ d) ∧
+      (A = Finsupp.single a 1 ∧ B = Finsupp.single b 1 ∧ C = Finsupp.single c 1 ∧ D = Finsupp.single d 1) ∧
+      (∀ ν : curvePoints k E, ν.1 X = ((3 : ℤ) • A + (2 : ℤ) • B - (4 : ℤ) • C - D) ν ∧
+        ν.1 Y = (A - B - (3 : ℤ) • C + (3 : ℤ) • D) ν) ∧
+      (L' = (2 : ℤ) • B + C ∧ L = (2 : ℤ) • D + B ∧ K = A + (2 : ℤ) • B + (3 : ℤ) • C ∧ Θ = (3 : ℤ) • A + B - C) ∧
+      IsPoleDivisor ((Y ^ 3 - X) / (Y - X ^ 2)) L' ∧ IsPoleDivisor ((Y - X ^ 2) / (X * Y ^ 2 - 1)) L ∧
+      IsCanonicalDivisor k 4 K ∧ K - (L + L') ∈ principal k E ∧
+      (5 : ℤ) • (L' - L) ∈ principal k E ∧ Θ - ((3 : ℤ) • (L' - L) + L) ∈ principal k E ∧
+      (2 : ℤ) • Θ - K ∈ principal k E ∧ (∀ τ : E ≃ₐ[k] E, move τ Θ - Θ ∈ principal k E) ∧
+      orderOf σ = 5 ∧ σ • a = a ∧ ∀ D : curvePoints k E →₀ ℤ, (2 : ℤ) • D - K ∈ principal k E →
+        move σ D - D ∈ principal k E → D - Θ ∈ principal k E := by
+  obtain ⟨σ, x, t, a, b, c, d, A, B, C, D, hσ, hσa, h1, h2, hA, hB, hC, hD, hm, hdiv, pc, hK, hinv, huniq⟩ := hz.exists_model_theta
+  have two : (2 : k) ≠ 0 := by norm_num
+  obtain ⟨hx, hx₁, hx₂, ht⟩ := hm.ne_zero two
+  have two' : (2 : E) ≠ 0 := by
+    have := (_root_.map_ne_zero (algebraMap k E)).2 two
+    rwa [map_ofNat] at this
+  -- the functions of the sextic
+  obtain ⟨X, hX⟩ : ∃ X, X = 2 * t ^ 4 * x ^ 2 / (x + 1) := ⟨_, rfl⟩
+  obtain ⟨Y, hY⟩ : ∃ Y, Y = -(t ^ 3 * x) := ⟨_, rfl⟩
+  have hX' : X * (x + 1) = 2 * t ^ 4 * x ^ 2 := by rw [hX, div_mul_cancel₀ _ hx₁]
+  have hg : x ^ 2 - 4 * x - 1 ≠ 0 := fun h => hm.trans
+    ⟨Polynomial.X ^ 2 - Polynomial.C 4 * Polynomial.X - Polynomial.C 1, fun h0 => by
+      have h3 := congrArg (Polynomial.eval 0) h0
+      simp at h3, by
+      have h4 : algebraMap k E 4 = 4 := map_ofNat _ 4
+      simpa [h4] using h⟩
+  obtain ⟨r1, r2⟩ := BringHulekCraig.rulings hm.rel hx₁ hX' hY
+  have hv := BringHulekCraig.sub_sq_ne_zero hm.rel hx₁ hx ht hg hX' hY
+  have e1 : (Y ^ 3 - X) / (Y - X ^ 2) = t := by rw [r1, mul_div_cancel_right₀ _ hv]
+  have hw : x * t ^ 2 ≠ 0 := mul_ne_zero hx (pow_ne_zero 2 ht)
+  have e2 : (Y - X ^ 2) / (X * Y ^ 2 - 1) = -(x * t ^ 2)⁻¹ := by
+    rw [r2, div_neg, div_mul_cancel_right₀ hv]
+  -- their orders
+  have oC : ∀ (ν : curvePoints k E) (c : k), c ≠ 0 → ν.1 (algebraMap k E c) = 0 := fun ν => ν.2.2.2
+  have oX : ∀ ν : curvePoints k E, ν.1 X = 4 * ν.1 t + 2 * ν.1 x - ν.1 (x + 1) := fun ν => by
+    have h3 := congrArg ν.1 hX'
+    have h4 : X ≠ 0 := by
+      rw [hX]; exact div_ne_zero (mul_ne_zero (mul_ne_zero two' (pow_ne_zero 4 ht)) (pow_ne_zero 2 hx)) hx₁
+    have h5 : ν.1 (2 : E) = 0 := by have := oC ν 2 two; rwa [map_ofNat] at this
+    rw [ν.2.1.mul _ _ h4 hx₁, ν.2.1.mul _ _ (mul_ne_zero two' (pow_ne_zero 4 ht)) (pow_ne_zero 2 hx),
+      ν.2.1.mul _ _ two' (pow_ne_zero 4 ht), ν.2.1.pow ht, ν.2.1.pow hx, h5] at h3
+    push_cast at h3
+    linarith
+  have oY : ∀ ν : curvePoints k E, ν.1 Y = 3 * ν.1 t + ν.1 x := fun ν => by
+    rw [hY, ν.2.1.neg (mul_ne_zero (pow_ne_zero 3 ht) hx), ν.2.1.mul _ _ (pow_ne_zero 3 ht) hx, ν.2.1.pow ht]
+    norm_num
+  have ow : ∀ ν : curvePoints k E, ν.1 (x * t ^ 2) = ν.1 x + 2 * ν.1 t := fun ν => by
+    rw [ν.2.1.mul _ _ hx (pow_ne_zero 2 ht), ν.2.1.pow ht]; norm_num
+  have oi : ∀ ν : curvePoints k E, ν.1 (-(x * t ^ 2)⁻¹) = -(ν.1 x + 2 * ν.1 t) := fun ν => by
+    have h3 := congrArg ν.1 (mul_inv_cancel₀ hw)
+    rw [ν.2.1.mul _ _ hw (inv_ne_zero hw), ν.2.1.one, ow] at h3
+    rw [ν.2.1.neg (inv_ne_zero hw)]
+    linarith
+  -- relations between the points
+  have pw : B + (2 : ℤ) • D - A - (2 : ℤ) • C ∈ principal k E := ⟨_, hw, fun ν => by
+    obtain ⟨h3, -, h5⟩ := hdiv ν
+    rw [ow, h3, h5]
+    simp only [Finsupp.sub_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    ring⟩
+  have pb : (5 : ℤ) • B - (5 : ℤ) • A ∈ principal k E := ⟨_, hx, fun ν => (hdiv ν).1⟩
+  have pd : (5 : ℤ) • D - (5 : ℤ) • A ∈ principal k E := ⟨_, hx₁, fun ν => (hdiv ν).2.1⟩
+  have pt : (2 : ℤ) • A + D - (2 : ℤ) • B - C ∈ principal k E := ⟨_, ht, fun ν => (hdiv ν).2.2⟩
+  have pX : (3 : ℤ) • A + (2 : ℤ) • B - (4 : ℤ) • C - D ∈ principal k E := by
+    have := sub_mem (add_mem ((principal k E).zsmul_mem pt 4) ((principal k E).zsmul_mem pb 2)) pd
     convert this using 1
     module
-  · refine mem_principal_of_two hord hq hfix (by norm_num) ?_ ?_
-    · rw [mem_classStabilizer, map_sub]
-      have := sub_mem hσ rot
-      convert this using 1
-      abel
-    · have := sub_mem hD h2Θ
-      convert this using 1
-      module
+  have val : ∀ (ν : curvePoints k E), 0 ≤ A ν ∧ 0 ≤ B ν ∧ 0 ≤ C ν ∧ 0 ≤ D ν ∧ (A ν = 0 ∨ B ν = 0 ∧ C ν = 0 ∧ D ν = 0) ∧
+      (B ν = 0 ∨ C ν = 0 ∧ D ν = 0) ∧ (C ν = 0 ∨ D ν = 0) := fun ν => by
+    have h3 : ∀ p : curvePoints k E, Finsupp.single p (1 : ℤ) ν = 1 ∧ ν = p ∨ Finsupp.single p (1 : ℤ) ν = 0 := fun p => by
+      by_cases h : ν = p
+      · exact .inl ⟨by rw [h, Finsupp.single_eq_same], h⟩
+      · exact .inr (Finsupp.single_eq_of_ne h)
+    have h4 : ∀ {p q : curvePoints k E}, p ≠ q →
+        Finsupp.single p (1 : ℤ) ν = 0 ∨ Finsupp.single q (1 : ℤ) ν = 0 := fun {p q} hpq => by
+      rcases h3 p with ⟨-, h⟩ | h
+      · exact .inr (Finsupp.single_eq_of_ne (h ▸ hpq))
+      · exact .inl h
+    have ha := h3 a; have hb := h3 b; have hc := h3 c; have hd := h3 d
+    have ab := h4 h1.1; have ac := h4 h1.2.1; have bc := h4 h1.2.2
+    have ad := h4 h2.1; have bd := h4 h2.2.1; have cd := h4 h2.2.2
+    rw [hA, hB, hC, hD]
+    omega
+  refine ⟨σ, X, Y, a, b, c, d, A, B, C, D, _, _, _, _, ?_, ?_, h1, h2, ⟨hA, hB, hC, hD⟩, fun ν => ?_, ⟨rfl, rfl, rfl, rfl⟩,
+    fun ν => ?_, fun ν => ?_, hK, ?_, ?_, ?_, ?_, hinv, hσ, hσa, huniq⟩
+  · rw [eq_top_iff, ← hm.gen, IntermediateField.adjoin_le_iff]
+    have hXS : X ∈ IntermediateField.adjoin k {X, Y} := IntermediateField.subset_adjoin k _ (Set.mem_insert _ _)
+    have hYS : Y ∈ IntermediateField.adjoin k {X, Y} :=
+      IntermediateField.subset_adjoin k _ (Set.mem_insert_of_mem _ rfl)
+    have htS : t ∈ IntermediateField.adjoin k {X, Y} := by
+      rw [← e1]; exact div_mem (sub_mem (pow_mem hYS 3) hXS) (sub_mem hYS (pow_mem hXS 2))
+    have hxS : x ∈ IntermediateField.adjoin k {X, Y} := by
+      have : x = -Y / t ^ 3 := eq_div_of_mul_eq (pow_ne_zero 3 ht) (by rw [hY]; ring)
+      rw [this]; exact div_mem (neg_mem hYS) (pow_mem htS 3)
+    exact Set.insert_subset hxS (Set.singleton_subset_iff.2 htS)
+  · exact BringHulekCraig.sextic_eq_zero hm.rel hx₁ hX' hY
+  · obtain ⟨h3, h4, h5⟩ := hdiv ν
+    rw [oX, oY, h3, h4, h5]
+    simp only [Finsupp.sub_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    constructor <;> ring
+  · obtain ⟨-, -, h5⟩ := hdiv ν
+    have := val ν
+    rw [e1, h5]
+    simp only [Finsupp.sub_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    omega
+  · obtain ⟨h3, -, h5⟩ := hdiv ν
+    have := val ν
+    rw [e2, oi, h3, h5]
+    simp only [Finsupp.sub_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    omega
+  · have := neg_mem pw
+    convert this using 1
+    module
+  · have := sub_mem (add_mem pb pc) ((principal k E).zsmul_mem pd 2)
+    convert this using 1
+    module
+  · have := add_mem ((principal k E).zsmul_mem pt 4) pb
+    convert this using 1
+    module
+  · have := neg_mem pc
+    convert this using 1
+    module
 
 /-- **The unique invariant theta characteristic.** On Bring's curve there is a divisor class `Θ` with
 `2 Θ` canonical that all automorphisms leave invariant. For each subgroup `H` of index at most 2 in
 the automorphism group, every theta characteristic that `H` leaves invariant is equivalent to `Θ`.
 The automorphism group is `S₅`, so `H` is the whole group or `A₅`.
 
-Cited result: s40879-023-00706-0#corollary:5.10 (part; missing: that the meromorphic functions on
-the Riemann surface of Bring's curve are this function field) -/
+Cited result: s40879-023-00706-0#corollary:5.10 (part; missing: the statement for
+the Riemann surface, which is `RiemannSurfaceField.bring_unique_theta`) -/
 theorem IsBring.unique_theta (hz : IsBring k z) :
     ∃ K Θ : curvePoints k E →₀ ℤ, IsCanonicalDivisor k 4 K ∧ (2 : ℤ) • Θ - K ∈ principal k E ∧
       (∀ τ : E ≃ₐ[k] E, move τ Θ - Θ ∈ principal k E) ∧
       ∀ H : Subgroup (E ≃ₐ[k] E), H = ⊤ ∨ H.index = 2 → ∀ D : curvePoints k E →₀ ℤ,
         (2 : ℤ) • D - K ∈ principal k E → (∀ τ ∈ H, move τ D - D ∈ principal k E) →
           D - Θ ∈ principal k E := by
-  obtain ⟨σ, _, _, _, _, _, _, _, _, _, _, K, Θ, hσ, -, -, -, -, -, -, -, -, -, -, -, -, -, hK, -, -,
-    -, h2, hinv, huniq⟩ := hz.theta
+  obtain ⟨σ, _, _, _, _, _, _, _, _, _, _, _, _, K, Θ, -, -, -, -, -, -, -, -, -, hK, -, -, -, h2, hinv,
+    hσ, -, huniq⟩ := hz.theta
   refine ⟨K, Θ, hK, h2, hinv, fun H hH D hD hτ => huniq D hD (hτ σ ?_)⟩
   rcases hH with rfl | hH
   · exact Subgroup.mem_top σ
