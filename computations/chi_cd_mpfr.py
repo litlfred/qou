@@ -44,44 +44,43 @@ def to_braid_terms(
     crossing template that is not σ / σ⁻¹ / averaged / color-weighted-pn
     so convention drift fails loudly.
     """
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
-    q = mp.mpf(Q_50_DIGIT_STR)
-    h = q - 1 / q
-    h_f = float(h)
-    terms: list[tuple[mp.mpf, list[tuple[int, int]]]] = [(mp.mpf(1), [])]
-    delta = None  # lazy — only the color-weighted branch needs it
-    for c, d, g in word:
-        cf, df = float(c), float(d)
-        if abs(cf - 1.0) > _TOL:
-            raise ValueError(
-                f"chi_cd_mpfr: unsupported crossing c={c} at gen={g} "
-                "(expected c=1 templates)"
-            )
-        if abs(df) < _TOL:
-            terms = [(co, w + [(1, g + 1)]) for co, w in terms]
-        elif abs(df + h_f) < _TOL:
-            terms = [(co, w + [(-1, g + 1)]) for co, w in terms]
-        elif abs(df + h_f / 2) < _TOL:
-            terms = [(co, w + [(0, g + 1)]) for co, w in terms]
-        else:
-            if delta is None:
-                # DE-WIRED 2026-06-29: proven leading δ, not posited subleading
-                from _li_2_q_util import flavor_split_leading
-                delta = flavor_split_leading(q)
-            expected_d = -(h * (mp.mpf("0.5") - delta / 4))
-            if abs(df - float(expected_d)) > _TOL:
+    with mp.workdps(max(mp.mp.dps, dps)):
+        q = mp.mpf(Q_50_DIGIT_STR)
+        h = q - 1 / q
+        h_f = float(h)
+        terms: list[tuple[mp.mpf, list[tuple[int, int]]]] = [(mp.mpf(1), [])]
+        delta = None  # lazy — only the color-weighted branch needs it
+        for c, d, g in word:
+            cf, df = float(c), float(d)
+            if abs(cf - 1.0) > _TOL:
                 raise ValueError(
-                    f"chi_cd_mpfr: unrecognised crossing (c={c}, d={d}) at "
-                    f"gen={g}; expected σ / σ⁻¹ / averaged / color-weighted pn"
+                    f"chi_cd_mpfr: unsupported crossing c={c} at gen={g} "
+                    "(expected c=1 templates)"
                 )
-            id_coeff = h * delta / 4
-            split: list[tuple[mp.mpf, list[tuple[int, int]]]] = []
-            for co, w in terms:
-                split.append((co, w + [(0, g + 1)]))   # sign-0 averaged branch
-                split.append((co * id_coeff, w))        # identity branch
-            terms = split
-    return terms
+            if abs(df) < _TOL:
+                terms = [(co, w + [(1, g + 1)]) for co, w in terms]
+            elif abs(df + h_f) < _TOL:
+                terms = [(co, w + [(-1, g + 1)]) for co, w in terms]
+            elif abs(df + h_f / 2) < _TOL:
+                terms = [(co, w + [(0, g + 1)]) for co, w in terms]
+            else:
+                if delta is None:
+                    # DE-WIRED 2026-06-29: proven leading δ, not posited subleading
+                    from _li_2_q_util import flavor_split_leading
+                    delta = flavor_split_leading(q)
+                expected_d = -(h * (mp.mpf("0.5") - delta / 4))
+                if abs(df - float(expected_d)) > _TOL:
+                    raise ValueError(
+                        f"chi_cd_mpfr: unrecognised crossing (c={c}, d={d}) at "
+                        f"gen={g}; expected σ / σ⁻¹ / averaged / color-weighted pn"
+                    )
+                id_coeff = h * delta / 4
+                split: list[tuple[mp.mpf, list[tuple[int, int]]]] = []
+                for co, w in terms:
+                    split.append((co, w + [(0, g + 1)]))   # sign-0 averaged branch
+                    split.append((co * id_coeff, w))        # identity branch
+                terms = split
+        return terms
 
 
 def chi_all_partitions_cd_mpfr(
@@ -97,14 +96,13 @@ def chi_all_partitions_cd_mpfr(
     mpf coefficients. Returns mpf values (caller serialises via
     `mpmath.nstr` / `str`).
     """
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
-    terms = to_braid_terms(word, dps=dps)
-    acc: dict[tuple[int, ...], mp.mpf] = {}
-    for coeff, braid in terms:
-        for shape, chi_str in _pn.chi_lambda_all_partitions_mpfr(
-            n_strands, braid, Q_50_DIGIT_STR, dps
-        ):
-            key = tuple(shape)
-            acc[key] = acc.get(key, mp.mpf(0)) + coeff * mp.mpf(chi_str)
-    return acc
+    with mp.workdps(max(mp.mp.dps, dps)):
+        terms = to_braid_terms(word, dps=dps)
+        acc: dict[tuple[int, ...], mp.mpf] = {}
+        for coeff, braid in terms:
+            for shape, chi_str in _pn.chi_lambda_all_partitions_mpfr(
+                n_strands, braid, Q_50_DIGIT_STR, dps
+            ):
+                key = tuple(shape)
+                acc[key] = acc.get(key, mp.mpf(0)) + coeff * mp.mpf(chi_str)
+        return acc

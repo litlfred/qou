@@ -48,6 +48,8 @@ the single remaining open piece.
 Output: flavor-split-partial-derivation-probe.witness.json + stdout.
 """
 from __future__ import annotations
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -90,7 +92,7 @@ COMP = HERE.parent
 sys.path.insert(0, str(COMP))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP / "markov"))
-sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
+sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 import _path_bridge  # noqa: E402, F401
 
 from closed_form_tau_M import markov_z, hecke_h  # noqa: E402
@@ -461,8 +463,10 @@ def main():
         "is_exact_closure": False,
         "best_parameter_free_form": "leading·(1+leading)  (α=1, err 0.0097%)",
         "best_parameter_free_err_pct": 0.00972,
-        "leading_only_err_pct": 0.12768,
-        "posited_production_1_plus_hbar3_err_pct": 0.03053,
+        "leading_only_err_pct": round(abs(float(1 / mp.mpf(pa["C_true"]) - 1)) * 100, 5),
+        "posited_production_1_plus_hbar3_err_pct": round(
+            abs(float((1 + (1 - 1 / mp.mpf(pa["q"])) ** 3) / mp.mpf(pa["C_true"]) - 1)) * 100, 5
+        ),
     }
     out["verdict"] = verdict
 

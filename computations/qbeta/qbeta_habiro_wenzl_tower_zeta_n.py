@@ -364,7 +364,6 @@ def main() -> int:
         engine="python+sympy+mpmath",
         start_time=t0,
     )
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Level-k SU(2) Verlinde tower probe: for k = 2, 4, 6, 8, "
         "test whether the universal cancellation S_M(u = ζ_{2(k+2)}) = 0 "
@@ -519,6 +518,7 @@ def main() -> int:
             ),
         )
 
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
     log("\n  ✓ Witness saved: qbeta-habiro-wenzl-tower-zeta-n.witness.json")
     # A falsified level is a red witness; say so in the exit code too.

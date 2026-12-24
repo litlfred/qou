@@ -29,6 +29,7 @@
     "morphisms",
     "functor"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistMorphism.morphism_to_skew_poisson",
   "text": "fg1-to-spl1.md",
   "provenance": "authored"
 }

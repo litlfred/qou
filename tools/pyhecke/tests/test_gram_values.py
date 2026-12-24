@@ -64,10 +64,11 @@ def test_z_markov_value():
     with mp.workdps(85):
         q = mp.mpf(Q_50_DIGIT_STR)
         z_ref = q ** 3 / (q ** 2 + 1)
-        assert abs(mp.mpf(repr(pyhecke_gram.z)) - z_ref) < mp.mpf("1e-15")
-    assert abs(pyhecke_gram.z - 0.6126880371464652) < 1e-14
-    # Guard the migration directly: this is NOT the convention-C value.
-    assert abs(pyhecke_gram.z - 0.4993203341836945) > 0.1
+        z_conv_c = 1 / (mp.sqrt(q) + 1 / mp.sqrt(q))
+        z_got = mp.mpf(repr(pyhecke_gram.z))
+        assert abs(z_got - z_ref) < mp.mpf("1e-15")
+        # Guard the migration directly: this is NOT the convention-C value.
+        assert abs(z_got - z_conv_c) > mp.mpf("0.1")
 
 
 def test_tr_m_weights_shape_and_start():

@@ -11,10 +11,10 @@ Constraint (G-4) of `conj:g-action-on-aether` defines the Higgs idempotent
 `e_H = ϱ_Φ ϱ_Φ^* / tr(ϱ_Φ^* ϱ_Φ)` from a vacuum morphism `ϱ_Φ : 𝟙 → A^{(H)}`.
 In `GActionOnSubstrate.lean` that datum is recorded only as a real number
 (`qDimHiggsIdempotent`). This file supplies the honest morphism-level
-statement, in an arbitrary `K`-linear category (`K` a field):
+statement, in an arbitrary `K`-linear category (`K` a commutative ring):
 
-* **(a)** Given a point `ϱ : U ⟶ X`, a copoint `ϱ* : X ⟶ U` and a scalar
-  `t ≠ 0` with `ϱ ≫ ϱ* = t • 𝟙 U`, the endomorphism
+* **(a)** Given a point `ϱ : U ⟶ X`, a copoint `ϱ* : X ⟶ U` and a unit
+  `t` of `K` with `ϱ ≫ ϱ* = t • 𝟙 U`, the endomorphism
   `e = t⁻¹ • (ϱ* ≫ ϱ) : X ⟶ X` is idempotent (`PointCopoint.proj_idem`), it
   fixes the point and the copoint, and the **residual** `r = 𝟙 X - e` is the
   complementary idempotent (`resid_idem`, `proj_comp_resid`,
@@ -24,7 +24,7 @@ statement, in an arbitrary `K`-linear category (`K` a field):
   composite `X → 𝟙 → X`, written `ϱ ϱ*` in the paper's applicative order.
 
 * **(b)** For an involution `σ` (`σ ≫ σ = 𝟙`) and a scalar `c` with
-  `c + c = 1` (i.e. `c = 1/2`, which exists iff `char K ≠ 2`), the
+  `c + c = 1` (i.e. `c = 1/2`, which exists iff `2` is a unit of `K`), the
   symmetriser `P₊ = c • (𝟙 + σ)` and antisymmetriser `P₋ = c • (𝟙 - σ)` are
   complementary orthogonal idempotents, `σ`-even and `σ`-odd, and they commute
   with every endomorphism that commutes with `σ`. In a symmetric monoidal
@@ -51,7 +51,7 @@ pivotal trace of `Rep(SU_q(2))`. No representation-theoretic identification
 `(r ⊗ r) ≫ P₊` as a graviton channel is interpretation and lives only in the
 remark `rem:higgs-vacuum-residual-graviton`.
 
-Base ring: an arbitrary field `K` (§7c: algebraic only, no archimedean input).
+Base ring: an arbitrary commutative ring `K` (§7c: algebraic only, no archimedean input).
 
 LaTeX label: `prop:higgs-vacuum-residual-idempotent`
 -/
@@ -66,12 +66,12 @@ universe v u
 
 section PointCopointSection
 
-variable (K : Type*) [Field K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
+variable (K : Type*) [CommRing K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
 
 /-- A **point / copoint pair through `U`** with invertible pairing: morphisms
 `pt : U ⟶ X` and `copt : X ⟶ U` with `pt ≫ copt = scalar • 𝟙 U`,
-`scalar ≠ 0`. For `U = 𝟙_ C` this is the vacuum datum `(ϱ_Φ, ϱ_Φ^*)` of
-Constraints (G-3)/(G-4); `scalar` is the endomorphism `ϱ_Φ^* ϱ_Φ` of the unit
+`scalar` a unit, given with its inverse: `scalarInv * scalar = 1`. For
+`U = 𝟙_ C` this is the vacuum datum `(ϱ_Φ, ϱ_Φ^*)` of Constraints (G-3)/(G-4); `scalar` is the endomorphism `ϱ_Φ^* ϱ_Φ` of the unit
 read as a scalar, which agrees with (G-3)'s `tr_F(ϱ_Φ^* ϱ_Φ)` when the trace
 normalises the unit (`tr_F (𝟙 𝟙) = 1`). -/
 structure PointCopoint (U X : C) where
@@ -81,8 +81,10 @@ structure PointCopoint (U X : C) where
   copt : X ⟶ U
   /-- The pairing scalar `t`. -/
   scalar : K
-  /-- The pairing is invertible. -/
-  scalar_ne_zero : scalar ≠ 0
+  /-- The inverse of the pairing scalar. -/
+  scalarInv : K
+  /-- The pairing is invertible: `t⁻¹ t = 1`. -/
+  scalarInv_mul : scalarInv * scalar = 1
   /-- `ϱ ≫ ϱ* = t • 𝟙 U`. -/
   pt_comp_copt : pt ≫ copt = scalar • 𝟙 U
 
@@ -96,7 +98,7 @@ variable {K} {U X : C} (P : PointCopoint K U X)
 
 /-- The normalised idempotent `e = t⁻¹ • (ϱ* ≫ ϱ) : X ⟶ X`
 (the paper's `e_H = ϱ ϱ^* / t`). -/
-def proj : X ⟶ X := P.scalar⁻¹ • (P.copt ≫ P.pt)
+def proj : X ⟶ X := P.scalarInv • (P.copt ≫ P.pt)
 
 /-- The **residual** `r = 𝟙 X - e`. -/
 def resid : X ⟶ X := 𝟙 X - P.proj
@@ -108,19 +110,19 @@ theorem pt_comp_copt_assoc {Z : C} (f : U ⟶ Z) : P.pt ≫ P.copt ≫ f = P.sca
 theorem proj_idem : P.proj ≫ P.proj = P.proj := by
   unfold proj
   rw [Linear.smul_comp, Linear.comp_smul, smul_smul, Category.assoc, P.pt_comp_copt_assoc,
-    Linear.comp_smul, smul_smul, mul_assoc, inv_mul_cancel₀ P.scalar_ne_zero, mul_one]
+    Linear.comp_smul, smul_smul, mul_assoc, P.scalarInv_mul, mul_one]
 
 /-- The idempotent fixes the point: `ϱ ≫ e = ϱ`. -/
 theorem pt_comp_proj : P.pt ≫ P.proj = P.pt := by
   unfold proj
-  rw [Linear.comp_smul, P.pt_comp_copt_assoc, smul_smul, inv_mul_cancel₀ P.scalar_ne_zero,
+  rw [Linear.comp_smul, P.pt_comp_copt_assoc, smul_smul, P.scalarInv_mul,
     one_smul]
 
 /-- The idempotent fixes the copoint: `e ≫ ϱ* = ϱ*`. -/
 theorem proj_comp_copt : P.proj ≫ P.copt = P.copt := by
   unfold proj
   rw [Linear.smul_comp, Category.assoc, P.pt_comp_copt, Linear.comp_smul, Category.comp_id,
-    smul_smul, inv_mul_cancel₀ P.scalar_ne_zero, one_smul]
+    smul_smul, P.scalarInv_mul, one_smul]
 
 /-- `e + r = 𝟙 X`. -/
 theorem proj_add_resid : P.proj + P.resid = 𝟙 X := by
@@ -168,7 +170,7 @@ dimension of the unit, whatever the dimension of `X`. -/
 
 section TraceSection
 
-variable (K : Type*) [Field K] (C : Type u) [Category.{v} C] [Preadditive C] [Linear K C]
+variable (K : Type*) [CommRing K] (C : Type u) [Category.{v} C] [Preadditive C] [Linear K C]
 
 /-- An additive, `K`-homogeneous, cyclic `K`-valued trace on endomorphisms.
 Cyclicity is required across objects: `tr (f ≫ g) = tr (g ≫ f)` for
@@ -196,6 +198,12 @@ theorem tr_sub {Y : C} (f g : Y ⟶ Y) : T.tr (f - g) = T.tr f - T.tr g := by
 
 end CyclicTrace
 
+end TraceSection
+
+section TraceIdempotentSection
+
+variable {K : Type*} [CommRing K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
+
 namespace PointCopoint
 
 variable {U X : C} (P : PointCopoint K U X) (T : CyclicTrace K C)
@@ -204,7 +212,7 @@ variable {U X : C} (P : PointCopoint K U X) (T : CyclicTrace K C)
 theorem tr_proj : T.tr P.proj = T.tr (𝟙 U) := by
   unfold proj
   rw [T.tr_smul, T.tr_comp_comm, P.pt_comp_copt, T.tr_smul, ← mul_assoc,
-    inv_mul_cancel₀ P.scalar_ne_zero, one_mul]
+    P.scalarInv_mul, one_mul]
 
 /-- **Trace of the residual.** `tr r = tr (𝟙 X) - tr (𝟙 U)`. -/
 theorem tr_resid : T.tr P.resid = T.tr (𝟙 X) - T.tr (𝟙 U) := by
@@ -227,7 +235,7 @@ theorem VacuumPairing.eq_one_of_tr_proj_eq [MonoidalCategory C] {X : C}
     (hd : T.tr P.proj = d) : d = 1 := by
   rw [← hd, VacuumPairing.tr_proj_eq_one P T h1]
 
-end TraceSection
+end TraceIdempotentSection
 
 /-! ## (b) Involutions: symmetric / antisymmetric idempotents -/
 
@@ -328,7 +336,7 @@ end Involution
 
 section Symmetric
 
-variable {K : Type*} [Field K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
+variable {K : Type*} [CommRing K] {C : Type u} [Category.{v} C] [Preadditive C] [Linear K C]
   [MonoidalCategory C] [MonoidalPreadditive C] [SymmetricCategory C]
 
 omit [Preadditive C] [MonoidalPreadditive C] in

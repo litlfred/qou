@@ -42,11 +42,13 @@
    "block_id": "thm-cited-01",
    "block_iri": "library/bovier-eckhoff-gayrard-klein2004/blocks/thm-cited-01",
    "claim_id": "bovier-eckhoff-gayrard-klein2004#theorem:3.2",
-   "lean_status": "formalized",
+   "lean_status": "stated",
    "lean_decls": [
-    "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+    "folio/quantum-observable-universe/lean/ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean:tropical_q_power_effective_resistance_sandwich"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: a finite bound for disjoint parallel channels with resistances q^(n h(e)), which gives the exponential rate. Not proved: the capacity and exit-time asymptotics of the theorem. Earlier link named a whole module, not a declaration: `ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   }
  ]
 }

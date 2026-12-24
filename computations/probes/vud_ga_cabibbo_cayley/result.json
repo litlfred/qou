@@ -72,13 +72,13 @@
   "row-1 norm with A weights forces |V_ub|^2": "1 - (|V_ud|^2+|V_us|^2) = 0"
  },
  "C_comparison": {
-  "g_A0(q0)": 1.254503522086609,
-  "|V_ud|(q0)": 0.9790596960504208,
-  "|V_us|(q0)": 0.2035733567283735,
-  "|V_us| vs PDG 0.2243 rel %": -9.240589956141987,
-  "implied g_A0 from sum rule at PDG |V_ud|": 1.2556963869251996,
-  "implied |V_ud| from sum rule at g_A FLAG 1.246": 1.0197712705600053,
-  "implied |V_ud| from sum rule at g_A PDG lambda 1.2754": 0.8966392386926094,
+  "g_A0(q0)": "1.25450352208660900207015590883",
+  "|V_ud|(q0)": "0.979059696050420813285759086406",
+  "|V_us|(q0)": "0.203573356728373498965340245855",
+  "|V_us| vs PDG 0.2243 rel %": "-9.24058995614200",
+  "implied g_A0 from sum rule at PDG |V_ud|": "1.25569638692519951077885907617",
+  "implied |V_ud| from sum rule at g_A FLAG 1.246": "1.01977127056000522910082677822",
+  "implied |V_ud| from sum rule at g_A PDG lambda 1.2754": "0.896639238692609390034628735130",
   "framework |V_ub|, J": "0, 0 (forced) vs PDG |V_ub| = 3.82e-3, J = 3.08e-5"
  }
 }

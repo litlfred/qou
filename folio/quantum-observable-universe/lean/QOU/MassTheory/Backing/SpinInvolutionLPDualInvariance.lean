@@ -23,7 +23,7 @@ The theorem: if `n (σ(β)*) = n β`, then `y₀` is an optimal dual variable fo
 `LP(σ(β)*)` iff it is one for `LP(β)`; the primal feasible sets correspond under `σ`
 with equal cost.  No strong-duality hypothesis is needed for the dual statement.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/spin-involution-lp-dual-invariance.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/spin-involution-lp-dual-invariance.md
 -/
 
 set_option linter.unusedSectionVars false

@@ -87,7 +87,7 @@ def main() -> int:
     print("   ⇒ NOT satisfied at either pin — the A≈2.05 spin/boost gap persists (open).")
 
     # IVT-trivial crossing q*
-    qstar = mp.findroot(lambda q: S(q) - geom(q), (lo + hi) / 2)
+    qstar = mp.findroot(lambda q: S(q) - geom(q), (lo + hi) / 2)  # measured-inverse: S is the empirical c3 target (CODATA Q_beta)
     frac = (qstar - lo) / (hi - lo)
     print(f"\n q₀* (S=geom, IVT crossing in the gap) = {mp.nstr(qstar,16)}")
     print(f"   = {mp.nstr(frac,5)} of the way proton→muon;  S(q*)=geom(q*)={mp.nstr(geom(qstar),8)}")

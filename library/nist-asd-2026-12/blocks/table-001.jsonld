@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "library/nist-asd-2026-12/blocks/table-001",
+  "@type": [
+    "cat-harness:Block",
+    "doco:Table"
+  ],
+  "kind": "table",
+  "label": "NIST ASD energy levels",
+  "headers": [
+    "Configuration",
+    "Term",
+    "J",
+    "Prefix",
+    "Level (cm-1)",
+    "Suffix",
+    "Uncertainty (cm-1)",
+    "Reference"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/nist-asd-2026-12/manifest.jsonld",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/nist-asd-2026-12/manifest.jsonld",
+  "provenance": "ingested"
+}

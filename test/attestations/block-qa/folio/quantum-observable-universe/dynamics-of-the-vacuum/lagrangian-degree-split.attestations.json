@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/lagrangian-degree-split",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/lagrangian-degree-split"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f469130c5bda",
+          "ts": "f1ab34c0d094",
+          "lean": "c59ba99b7436",
+          "lean_statement": "ad37c4511594"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22-universe-am",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:44:56.258Z",
+        "reviewed_sha": "4f3145b23d3c2feb1cf40efef43d8edf80d90cf3",
+        "notes": "Independent agreement review on main 63191e01e9 (the reviewer wrote neither the block nor the Lean); first review. The Lean composes left to right, so costate >> state >> D is psi* tensor D psi. reebSqTerm, reebLinearTerm and spatialZeroTerm are L_2, L_1 and L_0 of the statement, with 1 - qinv for hbar_q; lagrangian_reeb_degree_decomposition is the split and categoricalHamiltonianVel_eq the identity 2 L_2 + L_1 - L_q = L_2 - L_0, over any commutative ring, with no commutation of nabla and v. The Lean takes v to be any endomorphism, which includes v = iota_xi nabla. Non-blocking: lean.ref names only the second theorem; the split is a separate declaration that its proof uses. The import cone was rebuilt from source: no error, no sorry; both theorems use at most propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

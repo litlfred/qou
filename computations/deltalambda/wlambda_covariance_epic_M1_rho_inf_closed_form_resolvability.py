@@ -43,7 +43,12 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 40
+_SUB = pathlib.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"
+if str(_SUB) not in sys.path:
+    sys.path.insert(0, str(_SUB))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
 
 # The ladder the arc itself uses, so the calibration is of the arc's numbers and not of a
 # differently-tuned rerun.

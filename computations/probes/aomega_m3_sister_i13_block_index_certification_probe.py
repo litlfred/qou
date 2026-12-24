@@ -66,61 +66,84 @@ x, q = sp.symbols("x q")
 READ, ORDER = 3, 5          # read to q^READ from a q^ORDER computation
 
 
-# ---------------------------------------------------------------- series kernel (dict power->coeff)
-def s_trunc(expr, order=ORDER):
-    """Truncate a sympy expression polynomial in q (coeffs rational in x) to q^order."""
-    p = sp.Poly(sp.expand(expr), q)
-    return sum(sp.cancel(c) * q**int(m[0]) for m, c in zip(p.monoms(), p.coeffs()) if m[0] <= order)
+# ---------------------------------------------------------------- exact ring Q(x)[q]/(q^{ORDER+1})
+def s_add(a, b):
+    return [sp.cancel(u + v) for u, v in zip(a, b)]
+
+
+def s_scale(c, a):
+    return [sp.cancel(c * v) for v in a]
 
 
 def s_mul(a, b, order=ORDER):
-    return s_trunc(sp.expand(a * b), order)
+    out = [sp.Integer(0)] * (order + 1)
+    for i in range(order + 1):
+        if a[i] == 0:
+            continue
+        for j in range(order + 1 - i):
+            if b[j] == 0:
+                continue
+            out[i + j] += a[i] * b[j]
+    return [sp.cancel(c) for c in out]
 
 
 def s_inv(a, order=ORDER):
-    """1/a for a series with constant term a0 != 0 (rational in x)."""
-    a = sp.expand(a)
-    a0 = a.subs(q, 0)
-    assert a0 != 0
-    r = a / a0 - 1                      # nilpotent part
-    out, pw = sp.Integer(1), sp.Integer(1)
-    for k in range(1, order + 1):
-        pw = s_mul(pw, -r, order)
-        out = out + pw
-    return s_trunc(sp.expand(out / a0), order)
+    """Exact reciprocal in Q(x)[q]/(q^{order+1}) for a[0] != 0."""
+    assert a[0] != 0
+    inv0 = sp.cancel(1 / a[0])
+    out = [sp.Integer(0)] * (order + 1)
+    out[0] = inv0
+    for n in range(1, order + 1):
+        acc = sp.Integer(0)
+        for k in range(1, n + 1):
+            if a[k] != 0 and out[n - k] != 0:
+                acc += a[k] * out[n - k]
+        out[n] = sp.cancel(-inv0 * acc)
+    return out
 
 
 def poch_inf(a, shift, order=ORDER):
-    """(a q^shift; q)_inf truncated: prod_{l>=0} (1 - a q^{shift+l}), factors beyond q^order = 1.
-    shift >= 1 required for the product to be a q-series with unit constant term when a is a
-    rational function of x (shift = 0 gives the factor (1 - a), also handled)."""
-    out = sp.Integer(1)
+    """(a q^shift; q)_inf mod q^{order+1}: prod_{l>=0} (1 - a q^{shift+l}), factors beyond q^order = 1."""
+    out = [sp.Integer(1)] + [sp.Integer(0)] * order
     l = 0
     while shift + l <= order:
-        out = s_mul(out, 1 - a * q**(shift + l), order)
+        fac = [sp.Integer(0)] * (order + 1)
+        fac[0] = sp.Integer(1)
+        fac[shift + l] = -a
+        out = s_mul(out, fac, order)
         l += 1
     return out
 
 
 def poch_n(a, n, shift, order=ORDER):
-    """(a q^shift; q)_n = prod_{l=0}^{n-1} (1 - a q^{shift+l})."""
-    out = sp.Integer(1)
+    """(a q^shift; q)_n mod q^{order+1} = prod_{l=0}^{n-1} (1 - a q^{shift+l})."""
+    out = [sp.Integer(1)] + [sp.Integer(0)] * order
     for l in range(n):
-        out = s_mul(out, 1 - a * q**(shift + l), order)
+        d = shift + l
+        if d > order:
+            break
+        fac = [sp.Integer(0)] * (order + 1)
+        fac[0] = sp.Integer(1)
+        fac[d] = -a
+        out = s_mul(out, fac, order)
     return out
 
 
 def H_plus(A, a, b, z, order=ORDER):
     """H_A(a,b,z;q) = sum_n (-1)^{An} q^{A n(n+1)/2} z^n (q^{1+n}a)_inf (q^{1+n}b)_inf / (q;q)_n."""
-    tot = sp.Integer(0)
+    tot = [sp.Integer(0)] * (order + 1)
     n = 0
     while A * n * (n + 1) // 2 <= order:
-        term = sp.Integer((-1) ** (A * n)) * q**(A * n * (n + 1) // 2) * z**n
-        term = s_mul(term, s_mul(poch_inf(a, 1 + n, order), poch_inf(b, 1 + n, order), order), order)
-        term = s_mul(term, s_inv(poch_n(sp.Integer(1), n, 1, order), order), order)
-        tot = tot + term
+        qp = A * n * (n + 1) // 2
+        rem = order - qp
+        c = sp.Integer((-1) ** (A * n)) * z**n
+        prod = s_mul(poch_inf(a, 1 + n, rem), poch_inf(b, 1 + n, rem), rem)
+        invp = s_inv(poch_n(sp.Integer(1), n, 1, rem), rem)
+        term = s_scale(c, s_mul(prod, invp, rem))
+        for i, v in enumerate(term):
+            tot[i + qp] = sp.cancel(tot[i + qp] + v)
         n += 1
-    return s_trunc(tot, order)
+    return tot
 
 
 def H_minus(A, a, b, z, order=ORDER):
@@ -130,72 +153,77 @@ def H_minus(A, a, b, z, order=ORDER):
       term_n = (-1)^{An} q^{-A n(n+1)/2} z^n
                / [ (-1)^n q^{-n(n+1)/2} (q;q)_n  *  (q^{-n}a;q)_inf (q^{-n}b;q)_inf ]
     with (q^{-n}a;q)_inf = prod_{l=0}^{n} (1 - q^{l-n} a) * (qa;q)_inf  [exact rewrite, no formula guessed]."""
-    tot = sp.Integer(0)
-    # prefactor 1/((a;q)_inf (b;q)_inf) shared by all terms; write (q^{-n}a)_inf = P_n(a) (qa)_inf,
-    # P_n(a) = prod_{l=0}^{n} (1 - q^{l-n} a) = (-a)^{n} q^{-n(n+1)/2} (q/a;q)_n (1 - a)  ... exact:
-    n = 0
+    tot = [sp.Integer(0)] * (order + 1)
     inv_a_inf = s_inv(poch_inf(a, 1, order), order)
     inv_b_inf = s_inv(poch_inf(b, 1, order), order)
+    n = 0
     while (2 - A) * n * (n + 1) // 2 <= order + 2 and n <= 2 * order + 2:
-        # P_n(a) = (1 - a) * prod_{k=1}^{n} (1 - q^{-k} a) = (1-a) * (-a)^n q^{-n(n+1)/2} (q/a;q)_n
-        Pa = (1 - a) * (-a) ** n * poch_n(1 / a, n, 1, order)
-        Pb = (1 - b) * (-b) ** n * poch_n(1 / b, n, 1, order)
-        qpow = (-A * n * (n + 1) // 2) + (n * (n + 1) // 2) + 2 * (n * (n + 1) // 2)   # from the three q^{-n(n+1)/2}
-        if qpow < 0:
+        qpow = (-A * n * (n + 1) // 2) + (n * (n + 1) // 2) + 2 * (n * (n + 1) // 2)
+        if qpow < 0 or qpow > order:
             n += 1
             continue
-        term = sp.Integer((-1) ** (A * n)) * sp.Integer((-1) ** n) * q**qpow * z**n
-        term = s_mul(term, s_inv(s_mul(poch_n(sp.Integer(1), n, 1, order), s_mul(Pa, Pb, order), order), order), order)
-        tot = tot + term
+        rem = order - qpow
+        Pa = s_scale((1 - a) * (-a) ** n, poch_n(1 / a, n, 1, rem))
+        Pb = s_scale((1 - b) * (-b) ** n, poch_n(1 / b, n, 1, rem))
+        den = s_mul(poch_n(sp.Integer(1), n, 1, rem), s_mul(Pa, Pb, rem), rem)
+        c = sp.Integer((-1) ** (A * n)) * sp.Integer((-1) ** n) * z**n
+        term = s_scale(c, s_inv(den, rem))
+        for i, v in enumerate(term):
+            tot[i + qpow] = sp.cancel(tot[i + qpow] + v)
         n += 1
-    return s_mul(s_trunc(tot, order), s_mul(inv_a_inf, inv_b_inf, order), order)
+    return s_mul(tot, s_mul(inv_a_inf, inv_b_inf, order), order)
 
 
 def J_plus(xa, ya, order=ORDER):
-    tot = sp.Integer(0)
+    tot = [sp.Integer(0)] * (order + 1)
     n = 0
     while n * (n + 1) // 2 <= order:
-        t = sp.Integer((-1) ** n) * q**(n * (n + 1) // 2) * xa**n
-        t = s_mul(t, s_inv(s_mul(poch_n(sp.Integer(1), n, 1, order), poch_n(ya, n, 1, order), order), order), order)
-        tot += t
+        qp = n * (n + 1) // 2
+        rem = order - qp
+        c = sp.Integer((-1) ** n) * xa**n
+        den = s_mul(poch_n(sp.Integer(1), n, 1, rem), poch_n(ya, n, 1, rem), rem)
+        term = s_scale(c, s_inv(den, rem))
+        for i, v in enumerate(term):
+            tot[i + qp] = sp.cancel(tot[i + qp] + v)
         n += 1
     return s_mul(poch_inf(ya, 1, order), tot, order)
 
 
 def J_minus_printed(xa, ya, order=ORDER):
     """GGM (127b) as printed."""
-    tot = sp.Integer(0)
+    tot = [sp.Integer(0)] * (order + 1)
     n = 0
     while n * (n + 1) // 2 <= order:
-        t = sp.Integer((-1) ** n) * q**(n * (n + 1) // 2) * xa**n * ya**(-n)
-        t = s_mul(t, s_inv(s_mul(poch_n(sp.Integer(1), n, 1, order), poch_n(1 / ya, n, 1, order), order), order), order)
-        tot += t
+        qp = n * (n + 1) // 2
+        rem = order - qp
+        c = sp.Integer((-1) ** n) * xa**n * ya**(-n)
+        den = s_mul(poch_n(sp.Integer(1), n, 1, rem), poch_n(1 / ya, n, 1, rem), rem)
+        term = s_scale(c, s_inv(den, rem))
+        for i, v in enumerate(term):
+            tot[i + qp] = sp.cancel(tot[i + qp] + v)
         n += 1
     return s_mul(s_inv(poch_inf(ya, 0, order), order), tot, order)
 
 
 def J_minus_via_106(xa, ya, order=ORDER):
     """J_+ evaluated at q^-1 by the (106) rule, literally (same algebra as H_minus with A=1, one Pochhammer)."""
-    tot = sp.Integer(0)
+    tot = [sp.Integer(0)] * (order + 1)
     n = 0
     inv_inf = s_inv(poch_inf(ya, 0, order), order)   # (q^{-1} y; q^{-1})_inf = 1/(y;q)_inf  [(106) with u = y/q]
     while n * (n + 1) // 2 <= order:
-        # (q^-1;q^-1)_n = (-1)^n q^{-n(n+1)/2} (q;q)_n ;  (q^{-1} y; q^{-1})_n = prod_{k=1}^n (1 - q^{-k} y) = (-y)^n q^{-n(n+1)/2} (q/y;q)_n
-        t = sp.Integer((-1) ** n) * q**(-n * (n + 1) // 2) * xa**n
-        den_q = sp.Integer((-1) ** n) * q**(-n * (n + 1) // 2) * poch_n(sp.Integer(1), n, 1, order)
-        den_y = (-ya) ** n * q**(-n * (n + 1) // 2) * poch_n(1 / ya, n, 1, order)
-        # t / (den_q den_y): the q-powers combine to q^{+n(n+1)/2}
-        num = sp.Integer((-1) ** n) * xa**n * (-ya) ** (-n) * q**(n * (n + 1) // 2) * sp.Integer((-1) ** n)
-        t = s_mul(num, s_inv(s_mul(poch_n(sp.Integer(1), n, 1, order), poch_n(1 / ya, n, 1, order), order), order), order)
-        tot += t
+        qp = n * (n + 1) // 2
+        rem = order - qp
+        c = sp.Integer((-1) ** n) * xa**n * (-ya) ** (-n) * sp.Integer((-1) ** n)
+        den = s_mul(poch_n(sp.Integer(1), n, 1, rem), poch_n(1 / ya, n, 1, rem), rem)
+        term = s_scale(c, s_inv(den, rem))
+        for i, v in enumerate(term):
+            tot[i + qp] = sp.cancel(tot[i + qp] + v)
         n += 1
     return s_mul(inv_inf, tot, order)
 
 
 def coeffs(series, upto):
-    p = sp.Poly(sp.expand(series), q)
-    d = dict(zip([m[0] for m in p.monoms()], p.coeffs()))
-    return [sp.expand(sp.cancel(d.get(k, 0))) for k in range(upto + 1)]
+    return [sp.expand(sp.cancel(series[k])) if k < len(series) else sp.Integer(0) for k in range(upto + 1)]
 
 
 def bilinear(A, order=ORDER):
@@ -203,12 +231,12 @@ def bilinear(A, order=ORDER):
     sum_k H_A(args_k; q) H_A(args_k at x->1/x; q^-1),  args from (326)."""
     zk = {2: x ** (-A), 3: x ** A}   # k=2: x_k = x -> z = x^{-A};  k=3: x_k = 1/x -> z = x^{A}
     blocks = [(x, 1 / x, sp.Integer(1)), (1 / x, x ** (-2), zk[2]), (x, x**2, zk[3])]
-    tot = sp.Integer(0)
+    tot = [sp.Integer(0)] * (order + 1)
     for (a, b, z) in blocks:
         left = H_plus(A, a, b, z, order)
         right = H_minus(A, a.subs(x, 1 / x), b.subs(x, 1 / x), z.subs(x, 1 / x), order)
-        tot += s_mul(left, right, order)
-    return s_trunc(tot, order)
+        tot = s_add(tot, s_mul(left, right, order))
+    return tot
 
 
 def main():

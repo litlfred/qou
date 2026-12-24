@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-fcc-site-sum-ball-limit-conjectures",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fcc-site-sum-ball-limit-conjectures",
+  "kind": "remark",
+  "title": "The FCC site-sum limit and the nuclear charge conjectures",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit",
+    "papers/quantum-observable-universe/blocks/conj-uniform-sphere-fcc-charge",
+    "papers/quantum-observable-universe/blocks/conj-site-packed-charge"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-fcc-site-sum-ball-limit",
+  "tags": [
+    "coulomb",
+    "nuclear-radius",
+    "fcc",
+    "lattice-sum"
+  ],
+  "text": "fcc-site-sum-ball-limit-conjectures.md",
+  "provenance": "authored"
+}

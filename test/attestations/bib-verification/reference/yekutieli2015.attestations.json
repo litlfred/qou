@@ -19,12 +19,11 @@
         },
         "fixes_applied": 11,
         "fix_commit": "(this commit)",
-        "note": "Yekutieli, \"Nonabelian Multiplicative Integration on Surfaces\", World Scientific 2015. 11 bare-URL Refs upgraded with title+publisher form. No local PDF (publisher paywalled). Partial. | PDF verified: 'Nonabelian Multiplicative Integration on Surfaces' by Amnon Yekutieli, arXiv:1007.1250. Title verbatim matches references.ts.",
+        "note": "Yekutieli, \"Nonabelian Multiplicative Integration on Surfaces\", World Scientific 2015. 11 bare-URL Refs upgraded with title+publisher form. No local PDF (publisher paywalled). Partial. | PDF verified: 'Nonabelian Multiplicative Integration on Surfaces' by Amnon Yekutieli, arXiv:1007.1250. Title verbatim matches references.ts. | UPDATE 2026-12-22: uploads/yekutieli2015.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:1007.1250v4); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/yekutieli2015.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1007.1250"
         },
-        "local_pdf": "uploads/yekutieli2015.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "BROKEN SOURCE JOIN: the named file does not exist; the real source is library/arxiv-1007.1250v4/1007.1250v4.pdf, already a separate unreviewed ledger row. Identity unconfirmable here. KEY-OVERLOAD DEFECT, the largest citation-hygiene finding in this slice: this single id is cited across the Lean tree with SIX mutually incompatible DOIs (only one of which matches the registered entry; the strings are enumerated in the triage summary). The distinct-DOI sites are brings-surface/local-cohomology-group.lean:17, brings-surface/topological-charge-quantization.lean:15 and :38, quantum-observable-universes/rigid-dualizing-complex.lean:45/52/60, information-theory/mass-energy-equivalence.lean:21 and :58, mechanics-of-the-aether/quantum-entropy.lean:39 and :47, mass-theory/knot-factor-frobenius-pairing.lean:32, quantum-observable-universes/substrate-self-duality.lean:71, and mass-theory/tau-all-orders-bridge.lean:7 (bare arXiv id). One id cannot be six different works. MISCITED CLAIM: quantum-observable-universes/rigid-dualizing-complex.lean:51-52 cites this id at 'Theorem 4.2' for the full construction of a RIGID DUALIZING COMPLEX. That is not the subject of the work the id names (nonabelian multiplicative integration on surfaces); rigid dualizing complexes are a separate line of work by the same author. quantum-entropy.lean:39/47 likewise attaches a monograph-series DOI unrelated to the registered one. By contrast the nonabelian-Stokes uses are on-topic and read as load-bearing: mass-endomorphism/mass-identity-C-proof.md:4 and :19, mass-endomorphism/topological-mass-holonomy-proof.md:24, lifting-and-descent/descent-physical.md:4, mass-endomorphism/mass-identity-C.md:1.",

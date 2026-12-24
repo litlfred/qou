@@ -86,6 +86,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 
 set_compute_dps()
 
@@ -303,14 +304,21 @@ def check_level_crossings() -> dict:
     """`r_C(q)` crosses every integer level somewhere -- but not at `q0`."""
     QrC = sp.cancel(q * Z_C / (1 - Q_SUB + q * Z_C))
     rC = sp.log(QrC) / sp.log(Q_SUB)
-    f = sp.lambdify(q, rC, "mpmath")
-    # the pole: q^(3/2) - (q-1)(q+1)^2 = 0
-    pole = mp.findroot(
-        lambda x: x ** mp.mpf("1.5") - (x - 1) * (x + 1) ** 2, mp.mpf("1.27"))
+    # Substitute u = sqrt(q) > 1 so every crossing and the pole are exact algebraic
+    # numbers over Q (exact_algebraic, sdx8):
+    #   pole: q^(3/2) - (q-1)(q+1)^2 = 0  <=>  u^6 + u^4 - u^3 - u^2 - 1 = 0
+    u_sym = sp.Symbol("u", positive=True)
+    QrC_u = sp.cancel(QrC.subs(q, u_sym**2))
+    _, pole_den = sp.fraction(QrC_u)
+    u_pole = real_root_in(sp.Poly(pole_den, u_sym).all_coeffs(), 1, 2).approx()
+    pole = u_pole ** 2
     crossings = {"2": "1 (limit; both sides degenerate at q = 1)"}
-    for r, guess in [(3, "1.15"), (4, "1.22")]:
-        root = mp.findroot(lambda x: f(x) - r, mp.mpf(guess))
-        crossings[str(r)] = mp.nstr(mp.re(root), 16)
+    for r in (3, 4):
+        num_r, _ = sp.fraction(sp.cancel(QrC_u - u_sym ** (4 * r)))
+        # Divide out the trivial q = 1 (u = 1) and u = 0 factors before isolating u in (1, 2)
+        p_r = sp.Poly(sp.cancel(num_r / (u_sym**3 * (u_sym - 1))), u_sym)
+        u_root = real_root_in(p_r.all_coeffs(), 1, 2).approx()
+        crossings[str(r)] = mp.nstr(u_root ** 2, 16)
     limit_at_one = sp.limit(rC, q, 1)
     far_from_q0 = all(
         abs(Q0_MP - mp.mpf(v)) > mp.mpf("0.04")

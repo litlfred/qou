@@ -80,17 +80,24 @@ opaque InTensorSpan (_n : ℕ) (_q : ℝ)
 
 /-! ## §2  Decomposition predicates -/
 
-/-- A *non-trivial* decomposition of `n`: a list of length ≥ 2,
-    all entries ≥ 1, summing to `n`. -/
-def NonTrivialDecomposition (n : ℕ) (decomp : List ℕ) : Prop :=
-  decomp.length ≥ 2 ∧ (∀ k ∈ decomp, k ≥ 1) ∧ decomp.sum = n
+/-- A **nontrivial decomposition** of `n`: a list of at least two positive
+parts summing to `n`. -/
+def NontrivialDecomp (n : ℕ) (parts : List ℕ) : Prop :=
+  2 ≤ parts.length ∧ (∀ p ∈ parts, 1 ≤ p) ∧ parts.sum = n
+
+/-- The span predicate at substrate `q`: `ψ_n(q)` lies in the closed tensor span indexed by
+    `parts`. This is the instance of `IsAlgebraicallyPrime`'s `inSpan` that the confinement SDP
+    supplies. -/
+def tensorSpanAt (q : ℝ) (n : ℕ) (parts : List ℕ) : Prop :=
+  InTensorSpan n q (canonicalState n q) parts
 
 /-! ## §3  The algebraic-primality definition -/
 
-/-- **Definition (algebraic primality).** A natural number `n ≥ 1`
-    is **algebraically prime** at substrate `q` if and only if
-    `canonicalState n q` is *not* in the closed span of any
-    non-trivial tensor-product decomposition.
+/-- **Definition (algebraic primality).** `n` is **algebraically prime** with respect to a
+    span-membership predicate `inSpan n parts` (encoding `ψ_n(q) ∈` the closed span of the
+    product over `parts`) iff `n ≠ 0` and no nontrivial decomposition places `ψ_n` in the
+    corresponding span. At substrate `q` the predicate is `tensorSpanAt q`
+    (`isAlgebraicallyPrime_tensorSpanAt_iff`).
 
     Conventions:
     - `n = 0` is *not* prime (vacuum).
@@ -98,11 +105,19 @@ def NonTrivialDecomposition (n : ℕ) (decomp : List ℕ) : Prop :=
       exists.
     - For `n ≥ 2`, primality is non-trivial. -/
 -- Ref: [leitner2026] def:algebraic-primality
-def IsAlgebraicallyPrime (n : ℕ) (q : ℝ) : Prop :=
-  n ≥ 1 ∧
-  ∀ (decomp : List ℕ),
-    NonTrivialDecomposition n decomp →
-    ¬ InTensorSpan n q (canonicalState n q) decomp
+def IsAlgebraicallyPrime (inSpan : ℕ → List ℕ → Prop) (n : ℕ) : Prop :=
+  n ≠ 0 ∧ ∀ parts, NontrivialDecomp n parts → ¬ inSpan n parts
+
+/-- **The definition at substrate `q`.** Unfolded at `inSpan = tensorSpanAt q`, algebraic
+    primality says: `n ≥ 1`, and no non-trivial decomposition puts the canonical state
+    `ψ_n(q)` in the corresponding tensor span. -/
+-- Ref: [leitner2026] def:algebraic-primality
+theorem isAlgebraicallyPrime_tensorSpanAt_iff (n : ℕ) (q : ℝ) :
+    IsAlgebraicallyPrime (tensorSpanAt q) n ↔
+      n ≥ 1 ∧ ∀ (decomp : List ℕ), NontrivialDecomp n decomp →
+        ¬ InTensorSpan n q (canonicalState n q) decomp := by
+  unfold IsAlgebraicallyPrime tensorSpanAt
+  exact and_congr_left' (Nat.one_le_iff_ne_zero).symm
 
 /-! ## §4  Auxiliary lemma -/
 
@@ -124,7 +139,7 @@ lemma sum_ge_length_of_all_pos
 
 /-! ## §5  Vacuous primality at n = 1 -/
 
-/-- **Theorem (`prop:n-equals-1-vacuous-magic`).** For every `q : ℝ`,
+/-- **Theorem (`prop:n-equals-1-vacuous-magic`).** For every span predicate,
     the integer `n = 1` is algebraically prime — vacuously, because
     no decomposition into `k ≥ 2` parts each `≥ 1` can sum to `1`.
 
@@ -132,17 +147,13 @@ lemma sum_ge_length_of_all_pos
     with all entries ≥ 1 has sum ≥ 2 > 1, contradicting `sum = 1`.
     No SDP / Hecke / tensor-product analysis is invoked. -/
 -- Ref: [leitner2026] prop:n-equals-1-vacuous-magic
-theorem one_isAlgebraicallyPrime (q : ℝ) :
-    IsAlgebraicallyPrime 1 q := by
-  refine ⟨le_refl 1, ?_⟩
-  intro decomp h
-  obtain ⟨h_len, h_pos, h_sum⟩ := h
-  exfalso
-  -- Each entry ≥ 1, so sum ≥ length.
-  have h_bound : decomp.length ≤ decomp.sum :=
-    sum_ge_length_of_all_pos h_pos
-  -- length ≥ 2, so sum ≥ 2.
-  -- But sum = 1. Contradiction.
+theorem one_isAlgebraicallyPrime (inSpan : ℕ → List ℕ → Prop) :
+    IsAlgebraicallyPrime inSpan 1 := by
+  refine ⟨one_ne_zero, ?_⟩
+  intro parts hd _
+  obtain ⟨hlen, hpos, hsum⟩ := hd
+  -- a list whose entries are all ≥ 1 has sum ≥ its length ≥ 2, contradicting sum = 1
+  have h2 : parts.length ≤ parts.sum := sum_ge_length_of_all_pos hpos
   omega
 
 /-! ## §6  Tautological consequences of the definition -/
@@ -156,19 +167,19 @@ theorem one_isAlgebraicallyPrime (q : ℝ) :
 theorem not_prime_of_inTensorSpan
     {n : ℕ} {q : ℝ}
     {decomp : List ℕ}
-    (h_dec : NonTrivialDecomposition n decomp)
+    (h_dec : NontrivialDecomp n decomp)
     (h_in : InTensorSpan n q (canonicalState n q) decomp) :
-    ¬ IsAlgebraicallyPrime n q := by
+    ¬ IsAlgebraicallyPrime (tensorSpanAt q) n := by
   intro ⟨_, h_prime⟩
   exact h_prime decomp h_dec h_in
 
 /-- **Lemma (decomposability of n = 0).** Zero is *not* algebraically
-    prime: it fails the `n ≥ 1` clause of the definition. -/
+    prime: it fails the `n ≠ 0` clause of the definition. -/
 -- Ref: [leitner2026] def:algebraic-primality
 theorem zero_not_isAlgebraicallyPrime (q : ℝ) :
-    ¬ IsAlgebraicallyPrime 0 q := by
+    ¬ IsAlgebraicallyPrime (tensorSpanAt q) 0 := by
   intro ⟨h, _⟩
-  exact absurd h (by decide)
+  exact h rfl
 
 /-! ## §7  Per-n typeclass machinery — incremental factorisation -/
 
@@ -176,11 +187,11 @@ theorem zero_not_isAlgebraicallyPrime (q : ℝ) :
     Used to factorise the empirical-match conjecture into per-n
     propositions, each of which can be discharged independently. -/
 class IsKnownMagic (n : ℕ) (q : ℝ) : Prop where
-  is_prime : IsAlgebraicallyPrime n q
+  is_prime : IsAlgebraicallyPrime (tensorSpanAt q) n
 
 /-- Per-n assertion that `n` is *known* to be non-magic at `q`. -/
 class IsKnownNotMagic (n : ℕ) (q : ℝ) : Prop where
-  not_prime : ¬ IsAlgebraicallyPrime n q
+  not_prime : ¬ IsAlgebraicallyPrime (tensorSpanAt q) n
 
 /-- **Proved instance.** For every `q : ℝ`, `n = 1` is known to be
     magic at `q` — discharged by `one_isAlgebraicallyPrime`.
@@ -188,7 +199,7 @@ class IsKnownNotMagic (n : ℕ) (q : ℝ) : Prop where
     (vacuous primality). -/
 -- Ref: [leitner2026] prop:n-equals-1-vacuous-magic
 instance one_isKnownMagic (q : ℝ) : IsKnownMagic 1 q where
-  is_prime := one_isAlgebraicallyPrime q
+  is_prime := one_isAlgebraicallyPrime (tensorSpanAt q)
 
 /-- **Proved instance.** For every `q`, `n = 0` is known to be
     non-magic — by the `n ≥ 1` clause of the definition. -/
@@ -215,7 +226,7 @@ class MagicEqualsEmpirical where
   q_0_pos : 1 < q_0_value
   prime_iff_in_ladder :
     ∀ (n : ℕ),
-      IsAlgebraicallyPrime n q_0_value
+      IsAlgebraicallyPrime (tensorSpanAt q_0_value) n
         ↔ n ∈ empiricalMagicLadder
 
 /-- Re-export forward direction: at `n` on the empirical ladder,
@@ -224,7 +235,7 @@ class MagicEqualsEmpirical where
 theorem prime_at_empirical
     [E : MagicEqualsEmpirical]
     {n : ℕ} (hn : n ∈ empiricalMagicLadder) :
-    IsAlgebraicallyPrime n E.q_0_value :=
+    IsAlgebraicallyPrime (tensorSpanAt E.q_0_value) n :=
   (E.prime_iff_in_ladder n).mpr hn
 
 /-- Re-export reverse direction: if `n` is algebraically prime at
@@ -232,7 +243,7 @@ theorem prime_at_empirical
 -- Ref: [leitner2026] conj:algebraic-primality-equals-empirical-at-q0
 theorem empirical_of_prime
     [E : MagicEqualsEmpirical]
-    {n : ℕ} (hp : IsAlgebraicallyPrime n E.q_0_value) :
+    {n : ℕ} (hp : IsAlgebraicallyPrime (tensorSpanAt E.q_0_value) n) :
     n ∈ empiricalMagicLadder :=
   (E.prime_iff_in_ladder n).mp hp
 
@@ -284,7 +295,7 @@ theorem one_in_ladder_is_known (q : ℝ) :
     by elementary arithmetic via `sum_ge_length_of_all_pos`. -/
 -- Ref: [leitner2026] def:algebraic-primality
 lemma decomp_two_eq_oneOne (d : List ℕ)
-    (h : NonTrivialDecomposition 2 d) :
+    (h : NontrivialDecomp 2 d) :
     d = [1, 1] := by
   obtain ⟨h_len, h_pos, h_sum⟩ := h
   -- length ≥ 2 + length ≤ sum = 2 forces length = 2.
@@ -323,13 +334,13 @@ class NonTrivialBindingAtTwo (q : ℝ) : Prop where
        arithmetic, `decomp_two_eq_oneOne`).
     2. `ψ_2(q) ∉ tensor-span([1, 1])` is the typeclass axiom.
 
-    Combining: the universal-quantifier in `IsAlgebraicallyPrime 2 q`
+    Combining: the universal-quantifier in `IsAlgebraicallyPrime (tensorSpanAt q) 2`
     reduces to a single check, which the typeclass provides. -/
 -- Ref: [leitner2026] def:algebraic-primality
 -- Ref: [leitner2026] conj:algebraic-primality-equals-empirical-at-q0
 theorem two_isAlgebraicallyPrime
     (q : ℝ) [N : NonTrivialBindingAtTwo q] :
-    IsAlgebraicallyPrime 2 q := by
+    IsAlgebraicallyPrime (tensorSpanAt q) 2 := by
   refine ⟨by decide, ?_⟩
   intro decomp h_decomp h_in
   have h_eq : decomp = [1, 1] := decomp_two_eq_oneOne decomp h_decomp

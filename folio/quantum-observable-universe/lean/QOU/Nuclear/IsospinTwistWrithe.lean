@@ -53,7 +53,7 @@ exponent sum, and `Φ` is a word of `N(N−1)` letters.
   `computations/probes/isospin_twist_writhe_scaling_probe.py` carries the result through the
   #9706 energy map, as a comparison only.
 
-Refs: [murphy1992]; [ram1997] Theorem 4.1; [kassel-turaev2008] §1 (exponent sum as the
+Refs: [murphy1992]; [ram1997] (3.20), Theorem 3.22; [kassel-turaev2008] §1 (exponent sum as the
 abelianisation `B_n → ℤ`).
 -/
 

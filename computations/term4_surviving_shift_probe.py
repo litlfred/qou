@@ -15,7 +15,7 @@ from mpmath import mp
 
 import probe_term4_conventions as P
 
-mp.dps = 60
+_WORK_DPS = 60
 
 
 def surviving_shift(A: int):
@@ -36,6 +36,11 @@ def surviving_shift(A: int):
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        _main()
+
+
+def _main() -> None:
     print("A  n   surv dead  Σ_all (production)   Σ_≤2rows (C°)       shift / m_e")
     for A in range(1, 9):
         n, ns, nd, tot, surv, d = surviving_shift(A)

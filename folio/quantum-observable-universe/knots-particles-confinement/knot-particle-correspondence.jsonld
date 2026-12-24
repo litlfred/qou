@@ -16,12 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
-    "papers/quantum-observable-universe/blocks/def-localized-knot"
-  ],
-  "cites": [
-    "references/jones1987",
-    "references/jimbo1986",
-    "references/rolfsen"
+    "papers/quantum-observable-universe/blocks/def-localized-knot",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "tags": [
     "knot",

@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 import QOU.Transcendental.MassTheory.Fig8FailureRestatements
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoCLiTwoExt

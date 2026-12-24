@@ -278,8 +278,10 @@ pub fn chi_lambda_braid_mpfr_shift(
         assert_eq!(
             sh.len(),
             word.len(),
-            "chi_lambda_braid_mpfr_shift: avg_shifts has {} entries for a \
-             word of {} crossings",
+            concat!(
+                "chi_lambda_braid_mpfr_shift: avg_shifts has {} entries for a ",
+                "word of {} crossings"
+            ),
             sh.len(),
             word.len()
         );
@@ -292,8 +294,10 @@ pub fn chi_lambda_braid_mpfr_shift(
                 .map(|pp| Float::with_val(prec, pp))
                 .unwrap_or_else(|_| {
                     panic!(
-                        "chi_lambda_braid_mpfr_shift: avg_shifts[{}] = {:?} is \
-                         not a decimal number",
+                        concat!(
+                            "chi_lambda_braid_mpfr_shift: avg_shifts[{}] = {:?} is ",
+                            "not a decimal number"
+                        ),
                         i, s
                     )
                 }),
@@ -484,9 +488,11 @@ pub fn chi_q_atomic_mpfr(
         .map(|p| Float::with_val(prec, p))
         .unwrap_or_else(|e| {
             panic!(
-                "chi_q_atomic_mpfr: invalid q_str {:?}: {} \
-                 (a silent fallback to q=1 would trigger divide-by-zero \
-                 in the Hoefsmit coefficients via 1 - q^{{-2ρ}} = 0)",
+                concat!(
+                    "chi_q_atomic_mpfr: invalid q_str {:?}: {} ",
+                    "(a silent fallback to q=1 would trigger divide-by-zero ",
+                    "in the Hoefsmit coefficients via 1 - q^{{-2ρ}} = 0)"
+                ),
                 q_str, e
             )
         });
@@ -504,8 +510,10 @@ pub fn chi_q_atomic_mpfr(
         .map(|(c_str, d_str, gen)| {
             assert!(
                 (*gen != 0 && (*gen as usize) <= all_blocks.len()) || all_blocks.is_empty(),
-                "chi_q_atomic_mpfr: invalid generator index {} for n = {} \
-                 (valid range: 1..={})",
+                concat!(
+                    "chi_q_atomic_mpfr: invalid generator index {} for n = {} ",
+                    "(valid range: 1..={})"
+                ),
                 gen,
                 n,
                 all_blocks.len()
@@ -633,9 +641,11 @@ pub fn seminormal_matrices_mpfr(
         .map(|p| Float::with_val(prec, p))
         .unwrap_or_else(|e| {
             panic!(
-                "seminormal_matrices_mpfr: invalid q_str {:?}: {} \
-                 (a silent fallback to q=1 would trigger divide-by-zero \
-                 in the Hoefsmit coefficients via 1 - q^{{-2ρ}} = 0)",
+                concat!(
+                    "seminormal_matrices_mpfr: invalid q_str {:?}: {} ",
+                    "(a silent fallback to q=1 would trigger divide-by-zero ",
+                    "in the Hoefsmit coefficients via 1 - q^{{-2ρ}} = 0)"
+                ),
                 q_str, e
             )
         });
@@ -728,22 +738,23 @@ mod tests {
         // version on a reasonable q.  At λ=[3], n=3, dim=1 trivial.
         // λ=[2,1], n=3, dim=2 — two distinct generators σ_1, σ_2.
         let q_str = "1.10998";
-        let q_f64: f64 = q_str.parse().unwrap();
+        let q_f64 = q_str.parse().unwrap();
         let mats_mpfr = seminormal_matrices_mpfr(&[2, 1], q_str, 50);
         let mats_f64 = crate::seminormal::seminormal_matrices(&[2, 1], q_f64);
         assert_eq!(mats_mpfr.len(), mats_f64.len(), "same generator count");
+        let tol = Float::with_val(180, Float::parse("1e-10").unwrap());
         for (g_idx, (mm, mf)) in mats_mpfr.iter().zip(mats_f64.iter()).enumerate() {
             assert_eq!(mm.len(), mf.len(), "generator {} dim", g_idx);
             for (row_idx, (rm, rf)) in mm.iter().zip(mf.iter()).enumerate() {
                 assert_eq!(rm.len(), rf.len(), "generator {} row {} sparsity", g_idx, row_idx);
                 for (em, ef) in rm.iter().zip(rf.iter()) {
                     assert_eq!(em.0, ef.0, "column index mismatch");
-                    let mpfr_as_f64: f64 = em.1.to_f64();
+                    let diff = Float::with_val(180, &em.1 - ef.1).abs();
                     assert!(
-                        (mpfr_as_f64 - ef.1).abs() < 1e-10,
-                        "entry mismatch: f64={} vs mpfr→f64={}",
+                        diff < tol,
+                        "entry mismatch: f64={} vs mpfr={}",
                         ef.1,
-                        mpfr_as_f64
+                        em.1
                     );
                 }
             }

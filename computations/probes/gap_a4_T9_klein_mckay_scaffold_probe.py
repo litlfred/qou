@@ -238,7 +238,7 @@ def main():
     # q_0 is recorded as a parameter for downstream consumers but the
     # T9 scaffold itself does no q-deformed computation — the follow-up
     # T10/T11/T12 probes are where q_0 is actually evaluated.
-    w.add_data("q_0_recorded_for_followups", float(q_0))
+    w.add_data("q_0_recorded_for_followups", Q_0_50DPS)
 
     print(f"  q₀ = {Q_0_50DPS[:18]}...")
     print()
@@ -277,9 +277,9 @@ def main():
     )
     w.add_assertion(
         "klein_orbit_sum_matches_riemann_hurwitz_signature",
-        computed=float(sum(klein["orbits"].values())),
-        expected=62.0,
-        tolerance=0.0,
+        computed=int(sum(klein["orbits"].values())),
+        expected=62,
+        tolerance=0,
         source=(
             "Klein orbit triple 12 + 20 + 30 = 62 (NOT |A_5| = 60).  "
             "The orbits are |G|/|stab| with stabs 5, 3, 2 respectively; "

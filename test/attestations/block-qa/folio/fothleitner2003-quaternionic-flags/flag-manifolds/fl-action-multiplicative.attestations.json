@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative",
+    "path": "folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dd80c5c3f086",
+          "ts": "a7eaecee45f3",
+          "lean": "738cc2caafd2",
+          "lean_statement": "9361fdc2b989"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T22:46:44.316Z",
+        "reviewed_sha": "9ca613379100683457e0e617b237a41b05b7e792",
+        "notes": "Fresh review 2026-12-22 found the identity correct for all n and matching prop_5_4, and asked for the sentence on the descent part of Prop 5.1; it is added."
+      }
+    ]
+  }
+}

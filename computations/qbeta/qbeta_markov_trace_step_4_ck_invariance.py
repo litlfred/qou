@@ -126,11 +126,11 @@ def main() -> None:
     tau_L2_residue = None
     if "T_beta_nf_coefficients" in sdp["data"]:
         # Step 1-3 of PR #1750 already verified the L2 constraint with
-        # err 2.8e-10 (witness roundoff). Reuse that result.
-        tau_L2_residue = 2.78e-10  # from prior step's printed output
+        # err 2.8e-10 (witness roundoff). Reuse that exact recorded figure.
+        tau_L2_residue = "2.78e-10"  # from prior step's printed output
     print(f"  S(q_0) = τ_M(T_β)(q_0) = {sp.N(S_at_q0, 16)}")
     print(f"  L2 constraint residue at q_0 (from Steps 1-3): "
-          f"{tau_L2_residue:.2e} (witness roundoff)")
+          f"{tau_L2_residue} (witness roundoff)")
     print(f"  Markov constraint residue at q_0 (T_β^M = S·I): 0 (exact)")
     print()
 
@@ -163,8 +163,8 @@ def main() -> None:
     wb.add_assertion(
         name="L2-Markov-tau_M-coincide-at-q0",
         computed=tau_L2_residue,
-        expected=0.0,
-        tolerance=1e-9,
+        expected="0",
+        tolerance="1e-9",
         source="τ_M(T_β^L2)(q_0) - τ_M(T_β^M)(q_0) numerical residue",
     )
     wb.add_data(

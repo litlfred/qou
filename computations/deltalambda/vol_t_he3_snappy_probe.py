@@ -249,7 +249,7 @@ def main() -> int:
     from qou_substrate.witness import WitnessBuilder as _WB
     _prov_payload = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/vol_t_he3_snappy_probe.py",
+        "scriptFile": "computations/deltalambda/vol_t_he3_snappy_probe.py",
         "computation": "vol-t-he3-snappy",
         "description": (
             "Front-1 decision point: hyperbolic Vol(T), Vol(³He) of the actual "
