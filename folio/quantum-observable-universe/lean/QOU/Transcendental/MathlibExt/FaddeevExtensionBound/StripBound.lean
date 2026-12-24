@@ -9,7 +9,7 @@ import QOU.Transcendental.MathlibExt.FaddeevExtensionBound.FaddeevIntegralBound
 import QOU.Transcendental.MathlibExt.FaddeevExtensionBound.ExtensionEqExp
 
 /-!
-# `FaddeevExtensionBound`, step 3 of 5: `strip_bound`
+# `FaddeevExtensionBound`, step 3 of 6: `strip_bound`
 
 One archimedean step per module; the overview is in `FaddeevExtensionBound.lean`.
 

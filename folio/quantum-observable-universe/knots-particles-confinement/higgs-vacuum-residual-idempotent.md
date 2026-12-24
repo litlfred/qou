@@ -1,4 +1,4 @@
-Let $\mathbf{C}$ be a $K$-linear category over a field $K$, let $U, X$ be objects, and let
+Let $\mathbf{C}$ be a $K$-linear category over a commutative ring $K$, let $U, X$ be objects, and let
 
 $$
   \varrho \colon U \to X, \qquad \varrho^{*} \colon X \to U, \qquad
@@ -19,7 +19,7 @@ $$
 2. $r \circ r = r$, $\;e \circ r = r \circ e = 0$, $\;e + r = \mathrm{id}_X$.
 3. $r \circ \varrho = 0$ and $\varrho^{*} \circ r = 0$: the residual annihilates the vacuum.
 
-**(b) Symmetric / antisymmetric split of the two-vacuum residual.** Let $\sigma \colon Y \to Y$ satisfy $\sigma \circ \sigma = \mathrm{id}_Y$ and let $c \in K$ with $c + c = 1$ (so $\operatorname{char} K \neq 2$ and $c = \tfrac12$). Put $P_{+} = c\,(\mathrm{id}_Y + \sigma)$ and $P_{-} = c\,(\mathrm{id}_Y - \sigma)$. Then $P_\pm$ are idempotent, $P_{+} + P_{-} = \mathrm{id}_Y$, $P_{-} \circ P_{+} = 0$, $\sigma \circ P_{+} = P_{+}$, $\sigma \circ P_{-} = -P_{-}$, and $P_\pm$ commute with every endomorphism that commutes with $\sigma$.
+**(b) Symmetric / antisymmetric split of the two-vacuum residual.** Let $\sigma \colon Y \to Y$ satisfy $\sigma \circ \sigma = \mathrm{id}_Y$ and let $c \in K$ with $c + c = 1$ (so $2$ is a unit of $K$ and $c = \tfrac12$). Put $P_{+} = c\,(\mathrm{id}_Y + \sigma)$ and $P_{-} = c\,(\mathrm{id}_Y - \sigma)$. Then $P_\pm$ are idempotent, $P_{+} + P_{-} = \mathrm{id}_Y$, $P_{-} \circ P_{+} = 0$, $\sigma \circ P_{+} = P_{+}$, $\sigma \circ P_{-} = -P_{-}$, and $P_\pm$ commute with every endomorphism that commutes with $\sigma$.
 
 Now let $\mathbf{C}$ be symmetric monoidal and monoidal-preadditive, $Y = X \otimes X$, $\sigma = \beta_{X,X}$, and let $R := \mathrm{id}_{X \otimes X} - e \otimes e$ be the residual of the two-vacuum idempotent. Then:
 

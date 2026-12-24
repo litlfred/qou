@@ -14,7 +14,9 @@
   "kind": "proof",
   "title": "Proof of LR comultiplication bridge for tensor-product braids (trivial-interface, k-factor specialisation)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-lr-tensor-character-bridge"
+    "papers/quantum-observable-universe/blocks/cor-lr-tensor-character-bridge",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form",
+    "papers/quantum-observable-universe/blocks/prop-hecke-separable-quantum-integers"
   ],
   "text": "lr-tensor-character-bridge-proof.md",
   "provenance": "authored"

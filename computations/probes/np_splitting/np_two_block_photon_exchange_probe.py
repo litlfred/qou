@@ -169,15 +169,15 @@ if __name__ == "__main__":
     # Nucleon pairs at the proton pin (display only; exact rational functions evaluated at 50 digits).
     import mpmath as mp
     from qou_substrate.constants import Q_50_DIGIT_STR
-    mp.mp.dps = 50
-    q0 = sp.Rational(Q_50_DIGIT_STR)
-    tab = table(q, simp)
-    print("\n===== nucleon pairs at the proton q0 =====")
-    for name, T in tab.items():
-        if name == "1":
-            continue
-        d = {k: sp.cancel(T[k] / tab["1"][k]).subs(q, q0) for k in [(1, 1), (1, 0), (0, 1), (0, 0)]}
-        pp, pn, np_, nn = (mp.mpf(sp.N(d[k], 50)) for k in [(1, 1), (1, 0), (0, 1), (0, 0)])
-        I = pp - pn - np_ + nn
-        print(f"{name:9s} pp={mp.nstr(pp,10)} pn={mp.nstr(pn,10)} np={mp.nstr(np_,10)} nn={mp.nstr(nn,10)} "
-              f"I={mp.nstr(I,8)} (pp-nn)/I={mp.nstr((pp-nn)/I,6)} (pn-np)/I={mp.nstr((pn-np_)/I,6)}")
+    with mp.workdps(50):
+        q0 = sp.Rational(Q_50_DIGIT_STR)
+        tab = table(q, simp)
+        print("\n===== nucleon pairs at the proton q0 =====")
+        for name, T in tab.items():
+            if name == "1":
+                continue
+            d = {k: sp.cancel(T[k] / tab["1"][k]).subs(q, q0) for k in [(1, 1), (1, 0), (0, 1), (0, 0)]}
+            pp, pn, np_, nn = (mp.mpf(sp.N(d[k], 50)) for k in [(1, 1), (1, 0), (0, 1), (0, 0)])
+            I = pp - pn - np_ + nn
+            print(f"{name:9s} pp={mp.nstr(pp,10)} pn={mp.nstr(pn,10)} np={mp.nstr(np_,10)} nn={mp.nstr(nn,10)} "
+                  f"I={mp.nstr(I,8)} (pp-nn)/I={mp.nstr((pp-nn)/I,6)} (pn-np)/I={mp.nstr((pn-np_)/I,6)}")
