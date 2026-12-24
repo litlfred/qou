@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2537",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "State six results over a commutative ring in the paper",
+  "decides": "Open a pull request that says \"commutative ring\" in six results?",
+  "statement": "The colour relabelling, the maps that commute with the braidings, the quantum Weyl colour swap, the massive Kenyon chain and the two proton–muon comparison results are stated over a commutative ring with unit hypotheses, as in their Lean. Merge when checks pass.",
+  "topics": [
+    "lean",
+    "base-ring"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:strangler-debt-thread",
+      "name": "Track strangler debt and simplify proofs thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when green",
+      "chosen": true
+    },
+    {
+      "label": "Keep saying field",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPsybM6zFJqaQWWG4rBGoN1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#18078",
+      "url": "https://github.com/litlfred/qou/issues/18078"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "State six results over a commutative ring in the paper",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "strangler-debt-thread",
+        "displayName": "Track strangler debt and simplify proofs thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

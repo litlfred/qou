@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1859",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Add the Borromean rings theorem and update two sentences that said cited",
+  "decides": "Add the Borromean rings theorem and update two \"cited\" sentences?",
+  "statement": "The paper gains the theorem that the coloured Jones polynomial of the closed braid (σ₁σ₂⁻¹)³ is Habiro's sum over every commutative ring, with its proof, and two sentences that called this step cited now point to the theorems (#18523). No value in the paper changes.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add all of it",
+      "chosen": true
+    },
+    {
+      "label": "Lean only, keep text",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4vqXN5TkcbnGsPsa5HBi14"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#18523",
+      "url": "https://github.com/litlfred/qou/issues/18523"
+    }
+  ],
+  "decidedAt": "2026-12-23",
+  "raisedAt": "2026-12-23",
+  "history": [
+    {
+      "at": "2026-12-23",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Add the Borromean rings theorem and update two sentences that said cited",
+  "createdAt": "2026-12-23",
+  "priority": "medium",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
