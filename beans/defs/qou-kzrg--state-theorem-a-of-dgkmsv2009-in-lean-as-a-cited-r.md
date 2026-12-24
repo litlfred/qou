@@ -8,7 +8,7 @@ priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T23:39:00Z
+updated_at: 2026-12-24T00:00:56Z
 parent: qou-5vkl
 ---
 
@@ -51,3 +51,12 @@ Size: several thousand lines.
 
 2026-12-23, step 1 of the plan is PROVED in Lean (branch claude/pontryagin-invariant-2026-12-23): `sphDeg_mul`, `sphDeg_homotopy`, `sphDeg_expMap`, `exists_lift_homotopy`, `isPontryagin_iff`, `pontryagin_modEq` (the values of nu(g, g_L) are one residue class modulo 2 gcd(p,q,r), if there is one). Method: a homotopy of w G w^-1 lifts to a homotopy of w; no classification theorem is used.
 Improved plan for steps 2 and 3 (sketch, not checked in Lean): fix X, Y. For a loop c in the complement U lift F o c : T^2 x [0,1] -> S^2 to w with w_0 = 1; w_1 commutes with f = F_{Z(0)}, so w_1 ~ exp(2 pi (a s + b t) f). This gives a map pi_1(U) -> {(a,b,nu)} with nu(cc') = nu + nu' + 2 (product of degrees), modulo 2d. The parity of nu is then a homomorphism to Z/2, so it is a function eps a + eps' b of the linking numbers, and phi = (nu - eps a - eps' b)/2 has the properties of `IsMilnor`. So the existence of phi follows from nu and from H_1(U) = Z^2 (a loop with linking numbers 0 is a product of commutators), without the values on meridians; the same fact gives the uniqueness of mu. 2(k-k') = nu follows when only Z changes. Still open: the steps in which X or Y changes (cyclic invariance of mu, or a comparison with a standard third component).
+
+PLAN FOR THE SECOND HALF, revised 2026-12-24 (replaces steps 2b-5 of the earlier note). Step 2a is proved: exists_int_sphDeg on branch claude/triple-linking-statement-2026-12-23.
+T1. Degree of continuous periodic maps w : T3 -> S3 through C1 approximants: homotopy invariant, additive under products, additive under concatenation in u when the slices at u = 0 agree. IsPontryagin iff a continuous w exists.
+T2. Loops at b in U = S3 minus X and Y: C1 representatives constant near the ends; linking numbers add under concatenation.
+T3. F_c(s,t,u) = char(X s, Y t, c u) = w f w^-1 with w = 1 at u = 0 and w = exp(theta f) at u = 1; theta has the winding numbers given by the linking numbers of c. Sign by one explicit example (omega = exp(pi s i) a exp(pi s i) a^-1, a = exp(pi u j / 2)); no smoothing.
+T4. The commutator [w', exp(theta f)] = exp(theta F_c') exp(-theta f), so its degree is given by sphDeg_expMap and sphDeg_mul: it is 2 (a b' - a' b) up to sign. This is the composition law.
+T5. H1: any homomorphism from pi1 of the complement of disjoint C1 knots to an abelian group is a combination of linking numbers (local potentials near the knots, Cech argument on S3, no transversality). Meridians have linking number 1. Hence mu exists (z is even: hom to Z/2 vanishing on x, y) and is unique.
+T6. Changing X with Y fixed: compare Z with Z0 = x^q y^p, where mu = 0 mod d. The difference E(p,q) = q i + p j mod 2d with i, j defined mod 2; i and j are even by the cyclic symmetry of the characteristic map and the result for the third component. So nu = 2 (mu - mu').
+T7. Chain of links that change one component at a time: rotate L' off L, take embedded C1 curves with prescribed linking numbers (generic perturbation).
