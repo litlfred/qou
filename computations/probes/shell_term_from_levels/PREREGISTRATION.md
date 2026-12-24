@@ -65,3 +65,14 @@ sum *at the closures*, so the law is S = -(Ω g/2) f(1-f), zero at a closure and
   levels under a common field, S = S_spherical - Σ(e - e_spherical) + (q_p + q_n)²/(4Λ), field on a
   grid of both signs. No strength, no beta rule. Compare with the same thing without q_p q_n.
   Prediction: refitted rms below L1 with the beta rule (2.71 MeV), and dropping q_p q_n raises it.
+
+## Addendum 2 (after PN2, before PN3)
+
+Seen: the unmixed filling of PN2 is too weak (refitted rms 4.78 MeV, prediction failed), though
+dropping q_p q_n makes it worse (4.99). The field also mixes l and l ± 2 inside a major shell, which
+PN2 leaves out.
+
+- **PN3.** PN2 with that mixing: diagonalise e - δ q in each (N, m) block, q = 2n_z - n_x - n_y
+  restricted to the shell, and use 3(Λx Λy Λz)^(1/3) itself in place of its second order. Checks: q
+  has eigenvalues 3 n_z - N; δ = 0 gives back the levels. Prediction: refitted rms below 2.71 MeV,
+  and dropping the coupling raises it.
