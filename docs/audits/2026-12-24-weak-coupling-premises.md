@@ -9,6 +9,8 @@ Lean: [`NucleonCovariantAxial.lean`](../../folio/quantum-observable-universe/lea
 Exact check on the 64-dimensional spin and isospin space:
 [`verify.py`](../../computations/probes/nucleon_covariant_one_body/verify.py).
 
+The owner chose on 24 December to merge the proofs and keep the score on the classical 5/3.
+
 ## 1. The premises, before and after
 
 | Premise | Before | Now |
