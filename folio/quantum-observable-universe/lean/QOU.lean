@@ -141,6 +141,7 @@ import BraidKnotOctonion.MilnorMagnusCoefficient
 import BraidKnotOctonion.MilnorSignRepObstruction
 import BraidKnotOctonion.MilnorTriple.Borromean
 import BraidKnotOctonion.MilnorTriple.Components
+import BraidKnotOctonion.MilnorTriple.LabelledClosure
 import BraidKnotOctonion.MilnorTriple.Longitude
 import BraidKnotOctonion.MilnorTriple.Main
 import BraidKnotOctonion.MilnorTriple.Markov
