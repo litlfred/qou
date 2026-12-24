@@ -1,6 +1,5 @@
 ---
 # qou-v8t7
-$schema: bean/1.0.0
 title: 'ATTACK PLAN: prove Delta_lambda covariance kernel Cov(f,Sc2)<=0'
 status: todo
 type: feature
@@ -9,7 +8,7 @@ tags:
     - needs-worker
     - reorg-2026-10-04
 created_at: 2026-07-25T03:29:34Z
-updated_at: 2026-12-24T00:50:54Z
+updated_at: 2026-12-24T02:11:03Z
 parent: b9cj
 ---
 
@@ -57,3 +56,8 @@ Coordinator assignment; backup qou-085a. Coordinating with the zero-fit thread (
 19:20Z corpus check before any new attack: the Descartes/Laguerre zero-counting idea for M_α is already covered (docs/audits/2026-07-26-covariance-kernel-A2-nu-sign-structure.md: ν_v has 5–9 sign changes; the partial-sum Laguerre form needs first-order dominance, stronger than the concave order that fails at n = 13 per qou-ogrk). I have no fresh mechanism for the kernel. Owner card posted (thread above), recommending the h315 finite-n bound on ρ_P and V_D/V_A (40.5× headroom, docs/audits/2026-09-04-covariance-kernel-M1-k5r5-ratio-route-is-the-target.md). Literature pointers for an explicit finite-n rate: Fulman, Stein's method and Plancherel measure (arXiv math/0305423); Fulman, inductive Berry–Esseen for character ratios (math/0503227); Fulman, martingales and character ratios (math/0402409). These give rates for the transposition character ratio; whether they extend to the 3-cycle ratio with Σλ_i² is not checked.
 
 2026-12-24, reread against main 6dec31ca1a8 (thread "Clear the stabilization platform chores"): the work recorded above is on main, so nothing here waits for a pull request. Next: an explicit finite-n rate for the 3-cycle character ratio under Plancherel measure; the Fulman papers above are the starting point.
+
+
+
+## 2026-12-24 02:12Z claimed
+Claimed by 'Derive electric charge from braid writhe', after its second reading of slck.

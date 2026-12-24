@@ -9,7 +9,7 @@ tags:
     - cited-result
     - muon
 created_at: 2026-12-18T18:00:00Z
-updated_at: 2026-12-24T00:52:30Z
+updated_at: 2026-12-24T02:10:54Z
 parent: qou-sd9s
 ---
 
@@ -34,3 +34,8 @@ Blocker found: Mathlib has no basis-free block-triangular det on M x M (only det
 
 ## 2026-12-24 00:53Z claimed
 Claimed by 'Derive electric charge from braid writhe'. The general torsion theorem is on main (PR 17434). What is left is the bridge Kern.det K = LinearMap.det (Kern.toEnd K), proved without Matrix.det_apply, and its use in Fig8ExactTorsion.
+
+
+
+## 2026-12-24 02:11Z electric charge thread (relayed)
+The bridge is proved in litlfred/qou#18626, which is with the merge steward. Kern.det_toEnd gives LinearMap.det (Kern.toEnd K) = Kern.det K over any commutative ring without Matrix. Fig8WadaKitano.lean applies the Wada–Kitano identity to the figure-eight relator: T_N·τ = 1 for N = 2, 4, 6 and both lifts. Close this bean when 18626 merges. Still cited: that the presentation complex has the torsion of the knot exterior (Kitano 1996), and Park's names for the two spin structures.
