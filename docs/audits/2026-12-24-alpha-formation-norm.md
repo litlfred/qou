@@ -63,6 +63,12 @@ is included, where the old calculation was off by 10⁷.
 
 The needed values rest on the assault-time correction of pull request #18378, which is not merged.
 
+**Correction, 2026-12-24.** The ²¹⁰Po row, and the value 1/3500 in the next section, use the norm of a
+closed-shell daughter. The daughter ²⁰⁶Pb has two neutron holes, for which the norm is different, so neither
+number is the normalised formation probability of ²¹⁰Po. The proofs above are not affected: they assume filled
+shells. The level order, the pairing and the shell model itself are assumptions here, not consequences of the
+paper's postulates.
+
 ## The factor 1/20 at N = 126
 
 The older half-life rows of ACCURACY.md §3.4 set `S(²¹⁰Po) = 1/20 = 1/((2·9/2+1)(2·1/2+1))` for the pairs h9/2² and
