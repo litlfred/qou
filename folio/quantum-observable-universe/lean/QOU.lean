@@ -2445,6 +2445,7 @@ import QOU.Core.TLBraidingQuadratic
 import QOU.Core.TaitEdgeWeight
 import QOU.Core.TaitEdgeWeightTests
 import QOU.Core.ComponentChirality
+import QOU.Core.ConeQuadraticBounds
 import QOU.Core.CosetAverageInvariant
 import QOU.Core.CrushedGluing
 import QOU.Core.CrushedPaths
@@ -2453,6 +2454,7 @@ import QOU.Core.CumulantGaussianLimit
 import QOU.Core.CutLimit
 import QOU.Core.EdgeCrushing
 import QOU.Core.ExactJetRemainders
+import QOU.Core.HalfSpaceGroup
 import QOU.Core.HermitianCone
 import QOU.Core.HermitianFrame
 import QOU.Core.IdealGluingCyclesMap
@@ -5975,6 +5977,7 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Measurability
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.HelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.NotUnique
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow
 import QOU.Transcendental.FluidDynamics.FiniteRankFlow.Bkm
@@ -9638,6 +9641,15 @@ import QOU.Transcendental.MassTheory.LogHbarBounds
 import QOU.Transcendental.MassTheory.QLogTwoSided
 import QOU.Transcendental.MassTheory.QRogersPentagonExplicit
 import QOU.Transcendental.MassTheory.QSeriesTwoSided
+import CompactQuantumMetrics.OqSU2Relations
+import MathlibExt.QuantumSL2.Contraction
+import MathlibExt.QuantumSL2.SquareEnd
+import MathlibExt.QuantumSL2.NaturalEnd
+import MathlibExt.QuantumSL2.BraidedFibre
+import MathlibExt.QuantumSL2.Coaction
+import MathlibExt.QuantumSL2.FusionRule
+import MathlibExt.QuantumSL2.HalfTwist
+import MathlibExt.QuantumSL2.SimpleEnd
 import MathlibExt.LinkDiagram.CycleParity
 import MathlibExt.LinkDiagram.PlaneParity
 import MathlibExt.LinkDiagram.CycleRank
