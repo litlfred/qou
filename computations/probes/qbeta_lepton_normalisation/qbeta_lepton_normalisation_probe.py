@@ -34,8 +34,11 @@ for _p in ("computations", "computations/qbeta", "computations/substrate",
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps()
 
 
 def _load(name, rel):
@@ -48,7 +51,6 @@ def _load(name, rel):
 gg = _load("_gg", "computations/probes/qbeta_gg_lepton_pair/qbeta_gg_lepton_pair_probe.py")
 pw = _load("_pw", "computations/probes/qbeta_gg_process_word/qbeta_gg_process_word_probe.py")
 
-mp.mp.dps = 60
 Q0 = mp.mpf(Q_50_DIGIT_STR)
 D2 = Q0 + 1 / Q0
 WINDOW = (mp.mpf("0.33174"), mp.mpf("0.40872"))
@@ -83,6 +85,11 @@ def writhe(word):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     qs = sp.symbols("q", positive=True)
     ok1 = True
     for s, expect in ((+1, qs ** 2), (-1, qs ** -2)):
@@ -114,7 +121,11 @@ def main() -> int:
     wit = __import__("json").load(open(_ROOT / "computations/probes/qbeta_gg_process_word/"
                                        "qbeta-gg-process-word.witness.json"))
     n = 9
-    nuc_obs9 = lambda b: bin(b >> 6).count("1") == 1  # noqa: E731
+    all_b6 = list(range(64))
+    M_beta = pw._contracted_nucleon_beta(beta, Q0)
+    M_lep_cache: dict = {}
+    junc_cache: dict = {}
+    d2_4 = D2 ** 4
     rows, ok2, ok5 = [], True, True
     lep_inv = {}
     for r in wit["rows"]:
@@ -123,11 +134,22 @@ def main() -> int:
         lw = gg.gg_word(lv)
         W = gg.gg_word(X) + beta + pw.shift(lw, 3)
         k, _lk, _sc = gg.strand_data(W, n)
-        ok2 &= writhe(W) == 0 and k == 7
+        wr = writhe(W)
+        ok2 &= wr == 0 and k == 7
         key = r["lepton"]
         if key not in lep_inv:
-            lep_inv[key] = obs_trace(lw, 6, Q0, lambda b: True) / D2 ** 4
-        xh = Q0 ** (-2 * writhe(W)) * obs_trace(W, n, Q0, nuc_obs9) / D2 ** k
+            M_lw = pw._contracted_lepton_word(lw, all_b6, Q0)
+            M_lep_cache[key] = M_lw
+            lep_inv[key] = mp.fsum(M_lw[rr][rr] for rr in range(4)) / d2_4
+        M_lw = M_lep_cache[key]
+        jkey = r["junction"]
+        if jkey not in junc_cache:
+            junc_cache[jkey] = pw._junction_matrix_4(pw.shift(gg.gg_word(X), -1), Q0)
+        tr_val = mp.fsum(
+            aval * M_beta[(col >> 2) & 3][(row >> 2) & 3] * M_lw[col & 3][row & 3]
+            for row, col, aval in junc_cache[jkey]
+        )
+        xh = Q0 ** (-2 * wr) * tr_val / D2 ** k
         if not X:
             ok5 &= abs(xh - eps_p * lep_inv[key]) < mp.mpf("1e-40")
         rows.append({"lepton": key, "lepton_kind": r["lepton_kind"], "junction": r["junction"],

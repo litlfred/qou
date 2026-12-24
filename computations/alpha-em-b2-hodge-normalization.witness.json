@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T08:53:35.372889+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:08:36.625490+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "hodge_form_positive_definite",
@@ -28,11 +28,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 741,
   "computation": "alpha-em-b2-hodge-normalization",
   "scriptFile": "alpha_em_b2_hodge_normalization_probe.py",
-  "scriptHash": "6f6fd7fa11d7",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "0637a08c13c6",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -40,14 +40,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -81,5 +80,7 @@
   "caveats": [
     "Corrects the attack plan: item 2 (Hodge normalization) is NOT independent of sub-piece (ii) — |c| couples to the τ-equivariance. Only the SIGN of c is independently determined (positive).",
     "STRICT anti-laundering: no TauRhoHodgeLift instance registered; 1/(8π) stays phase-4; the (5,5,5,1) isogeny type is not read as a Hodge Gram (that would contradict Schur on irreducible std)."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Hodge-side normalization of Bring period matrix B2; no q0 dependence"
 }

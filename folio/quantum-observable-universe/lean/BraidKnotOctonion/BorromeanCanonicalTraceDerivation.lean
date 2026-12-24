@@ -29,7 +29,7 @@
   3. **The Markov-forced weight values.**  Any Markov trace `tr` on `H_3`
      with parameter `z` satisfies (M3) `tr(1) = 1`, (M2) `tr(σᵢ) = z` and
      `tr(σ₀σ₁) = z·tr(σ₀) = z²`; by the Wedderburn decomposition
-     (`QOU.Hecke.WedderburnDecomp`, Mathas §3.43) `tr = Σ_λ w_λ χ^λ`.
+     (`QOU.Hecke.WedderburnDecomp`, Mathas Cor. 3.40) `tr = Σ_λ w_λ χ^λ`.
      Those three values give a linear system for `(w₃, w₂₁, w₁₁₁)` whose
      determinant is nonzero for all `t = √q ≠ 0` over `ℚ`
      (`weight_system_det_ne_zero` below) — so the weights are pinned.
@@ -40,7 +40,7 @@
      than transcribed.
 
   Cited (not re-proved) inputs, per the honest-gap discipline: the
-  Wedderburn trace decomposition over the three irreps (Mathas §3.43 —
+  Wedderburn trace decomposition over the three irreps (Mathas Cor. 3.40 —
   the `QOU.Hecke.WedderburnDecomp` class axioms, §9.4 L-1/L-2 debt) and
   the M1–M3 uniqueness of the Markov trace at fixed `z` ([jones1987]; now the
   sorry-free `QOU.Hecke.markov_trace_unique`, which needs (M3) as a hypothesis —

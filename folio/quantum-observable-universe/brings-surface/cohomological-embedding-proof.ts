@@ -8,6 +8,7 @@ export default proof({
   title: "Proof of the cohomological embedding",
   uses: [
     "prop:cohomological-embedding",
+    "prop:positive-braid-genus",
     "rem:torus-evaluation-block-rank",
   ],
 });
