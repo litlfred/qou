@@ -1,0 +1,87 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0111022v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0111022v1#corollary:3",
+   "kind": "corollary",
+   "number": "3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SpecialFunctions.QPolylog.schlesinger_corollary_3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QPolylog/SchlesingerCorollary3.lean",
+      "line": 27
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.SpecialFunctions.QPolylog.SchlesingerCorollary3",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.SpecialFunctions.QPolylog.SchlesingerCorollary3/QOU.SpecialFunctions.QPolylog.schlesinger_corollary_3",
+     "description": {
+      "layer": "L2",
+      "text": "**[schlesinger2001] Corollary 3**:\n`Li₁(x; q) Li₁(y; q) = Li_{1,1}(x, y; q) + Li_{1,1}(y, x; q) + Li₂(xy; q)`, whenever the two series on\nthe left converge absolutely (then all five converge), for example for `‖q‖, ‖x‖, ‖y‖ < 1` (`summable_qTerm`)."
+     },
+     "usedBy": [
+      {
+       "label": "rem:q-dilog-three-contexts",
+       "title": "$\\\\mathrm{Li}_2^q$ in $\\\\mathbb{F}_p$, $\\\\mathbb{Q}_p$, $\\\\mathbb{C}_p$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:q-dilog-three-contexts"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-math-0111022v1#lemma:2",
+   "kind": "lemma",
+   "number": "2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SpecialFunctions.QPolylog.schlesinger_lemma_2",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QPolylog/SchlesingerLemma2.lean",
+      "line": 28
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.SpecialFunctions.QPolylog.SchlesingerLemma2",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.SpecialFunctions.QPolylog.SchlesingerLemma2/QOU.SpecialFunctions.QPolylog.schlesinger_lemma_2",
+     "description": {
+      "layer": "L2",
+      "text": "**[schlesinger2001] Lemma 2**: the linear span of the `Li_{n₁,…,n_m}(z₁,…,z_m; q)`, `n_i ≥ 1` and\n`‖z_i‖ < 1`, is an algebra (with unit, the empty polylogarithm). All\nthese series converge (`exists_hasQLi`). The paper takes\n`S = ℚ` and `A = ℂ`; it holds for every commutative ring `S` of scalars and every commutative Banach ring `A`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:q-dilog-three-contexts",
+       "title": "$\\\\mathrm{Li}_2^q$ in $\\\\mathbb{F}_p$, $\\\\mathbb{Q}_p$, $\\\\mathbb{C}_p$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:q-dilog-three-contexts"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "source": {
+  "title": "Some remarks on q-deformed multiple polylogarithms",
+  "reference": "schlesinger2001",
+  "authors": [
+   "Karl-Georg Schlesinger"
+  ],
+  "url": "https://arxiv.org/abs/math/0111022"
+ }
+}

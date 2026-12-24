@@ -1,0 +1,184 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#theorem:A",
+   "kind": "theorem",
+   "number": "A",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.TripleLinking.degrees_charMap",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Degree/DegreesCharMap.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.FluidDynamics.TripleLinking.Degree.DegreesCharMap",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.TripleLinking.Degree.DegreesCharMap/QOU.TripleLinking.degrees_charMap",
+     "description": {
+      "layer": "L2",
+      "text": "**DeTurck, Gluck, Komendarczyk, Melvin, Shonkwiler, Vela-Vick, Theorem A, first statement**: the degrees of the\ncharacteristic map `g(s, t, u) = F(X(s), Y(t), Z(u)) / ‖F(X(s), Y(t), Z(u))‖` of a three-component link in `S³` on the\ntwo-dimensional coordinate tori are the pairwise linking numbers. The tori have the cyclic orientations `(t, u)`, `(u, s)`,\n`(s, t)`; the linking numbers are computed in the stereographic projections from any points `p`, `q`, `r` off the two curves."
+     },
+     "usedBy": [
+      {
+       "label": "prop:brunnian-property-of-borromean",
+       "title": "Brunnian property of $\\\\mathcal{B}_3$: every two-component sub-link is the unlink",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/knots-particles-confinement/brunnian-property-of-borromean.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:brunnian-property-of-borromean"
+      }
+     ]
+    }
+   ],
+   "pages": "3-5",
+   "section": "Statement of results",
+   "sectionFile": "sections/sec-000-statement-of-results.md",
+   "block": "thm-sec-000-01",
+   "excerpt": {
+    "text": "The pairwise linking numbers p, q and r of the link L are equal to the degrees of its characteristic map gL on the 2-dimensional coordinate subtori of T 3, while twice Milnor’s µ-invariant for L is equal to Pontryagin’s ν-invariant for gL.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#theorem:A",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "A",
+    "pages": "3-5",
+    "block": "thm-sec-000-01",
+    "lean": [
+     {
+      "name": "QOU.TripleLinking.degrees_charMap",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.TripleLinking.Degree.DegreesCharMap/QOU.TripleLinking.degrees_charMap"
+     }
+    ]
+   },
+   {
+    "claim": "deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#theorem:B",
+    "kind": "theorem",
+    "status": "none",
+    "number": "B",
+    "pages": "3-5",
+    "block": "thm-sec-000-03"
+   },
+   {
+    "claim": "deturck-melvin-gluck-komendarczyk-shonkwiler-2008-triple-lin#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1",
+    "pages": "25-26",
+    "block": "prop-sec-007-01"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 2
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 183,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Degree",
+     "files": 26,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Degree"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegree",
+     "files": 21,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegree"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeMul",
+     "files": 21,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeMul"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginClass",
+     "files": 17,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginClass"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Homotopy",
+     "files": 16,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/Homotopy"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SolidAngle",
+     "files": 16,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SolidAngle"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeCircle",
+     "files": 16,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeCircle"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginLink",
+     "files": 13,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/PontryaginLink"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeHomotopy",
+     "files": 12,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeHomotopy"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking",
+     "files": 11,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeLift",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/SphereDegreeLift"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core/TripleLinking",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Core/TripleLinking"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LinkInvariants",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/e9b949604a94a509c0eca48758c9943818972b50/folio/quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/TripleLinking/LinkInvariants"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Triple linking numbers, ambiguous Hopf invariants and integral formulas for three-component links",
+  "reference": "dgkmsv2009",
+  "authors": [
+   "Dennis DeTurck",
+   "Herman Gluck",
+   "Rafal Komendarczyk",
+   "Paul Melvin",
+   "Clayton Shonkwiler",
+   "David Shea Vela-Vick"
+  ],
+  "issued": "2009",
+  "container": "arXiv preprint",
+  "url": "https://arxiv.org/abs/0901.1612"
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/sandbox-egress.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/one-loop-torsion-proposition",
+    "sha": "e9b949604a94a509c0eca48758c9943818972b50",
+    "pr": "claude/one-loop-torsion-proposition",
+    "run": "51538729059"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/sandbox-egress",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "sandbox-egress",
+      "title": "Sandbox egress (qou overlay)",
+      "description": "qou overlay of the \"When the environment refuses the host\" section of the folio-assistant-sci `remote-data-access` skill. Holds only the routes that were measured for qou's own sources: Lean and mathlib, SnapPy, arXiv and journal sites. Read before declaring an external resource unreachable.",
+      "instructionsPath": "skills/local/sandbox-egress.md",
+      "instructionLines": 74,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

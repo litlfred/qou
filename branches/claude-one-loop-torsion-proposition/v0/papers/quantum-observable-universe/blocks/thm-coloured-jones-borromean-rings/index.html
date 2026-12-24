@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:coloured-jones-borromean-rings</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-coloured-jones-borromean-rings",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:coloured-jones-borromean-rings",
+  "kind": "theorem",
+  "title": "The coloured Jones polynomial of the Borromean rings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots"
+  ],
+  "cites": [
+    "references/habiro2000",
+    "references/rolfsen"
+  ],
+  "tags": [
+    "coloured-jones",
+    "borromean-rings",
+    "cyclotomic",
+    "habiro",
+    "classical",
+    "knot-invariant"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean",
+  "text": "coloured-jones-borromean-rings.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-coloured-jones-borromean-rings/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:coloured-jones-borromean-rings</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-coloured-jones-borromean-rings</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:coloured-jones-borromean-rings">en/quantum-observable-universe/#thm:coloured-jones-borromean-rings</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.10.80</span> <strong>The coloured Jones polynomial of the Borromean rings.</strong> <em>Write <code class="language-math math-inline">\{k\} = q^k - q^{-k}</code>, <code class="language-math math-inline">[k] = \{k\}/\{1\}</code> and <code class="language-math math-inline">[k]! = [1][2] \cdots [k]</code>, and let <code class="language-math math-inline">J_{B_3}(N) \in \mathbb{Z}[q^{\pm 1}]</code> be the Jones polynomial of the closed braid <code class="language-math math-inline">(\sigma_1\sigma_2^{-1})^3</code> with every component coloured by the <code class="language-math math-inline">N</code>-dimensional irreducible representation, normalised to be <code class="language-math math-inline">1</code> at the unknot. For all <code class="language-math math-inline">N \ge 1</code>,</em></p>
+<pre><code class="language-math math-display">  J_{B_3}(N) \;=\; \sum_{i=0}^{N-1} (-1)^i \begin{bmatrix} N + i \\ 2i + 1 \end{bmatrix}^2 \{1\}^{4i}\, [i]!^2 \prod_{j=1}^{i} [N+j][N-j] .</code></pre>
+<p><em>The terms are Laurent polynomials with integer coefficients, so the formula holds for every invertible <code class="language-math math-inline">q</code> in every commutative ring.</em></p>
+<p>The closure of this braid is the Borromean rings <span class="cite" data-keys="rolfsen">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/rolfsen/">Knots and Links</a>]</span>. The formula is due to Habiro <span class="cite" data-keys="habiro2000">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/habiro2000/">Habiro 2000</a>]</span>, who computed it from the Kauffman bracket of cables.</p>
+<p><strong>Proof.</strong> There are two definitions of the coloured Jones polynomial. In one, every strand carries the representation <code class="language-math math-inline">V_{N-1}</code> of dimension <code class="language-math math-inline">N</code> and every crossing is an <code class="language-math math-inline">R</code>-matrix. In the other, every component is replaced by a combination of parallel strands of the ordinary Jones polynomial. The sum is easy to find from the second definition, so the proof has two halves: the cables give the sum, and the two definitions agree.</p>
+<p>Work over the field <code class="language-math math-inline">\mathbb{Q}(A)</code> with <code class="language-math math-inline">q = A^2</code>, and let <code class="language-math math-inline">\langle p, r, s \rangle</code> be the Kauffman bracket of the closed braid whose components are coloured by polynomials <code class="language-math math-inline">p, r, s</code> in <code class="language-math math-inline">z</code>, where <code class="language-math math-inline">z^n</code> stands for <code class="language-math math-inline">n</code> parallel strands.</p>
+<p><em>The sum from cables.</em> Let <code class="language-math math-inline">R_n = \prod_{i&#x3C;n} (z + q^{2i+1} + q^{-2i-1})</code>. Consider a ring coloured by <code class="language-math math-inline">z</code> around <code class="language-math math-inline">2k</code> strands. As an operator on the <code class="language-math math-inline">2k</code> strands it is annihilated by the product of the factors <code class="language-math math-inline">z + q^{2i+1} + q^{-2i-1}</code> with <code class="language-math math-inline">0 \le i \le k</code>, one for each spin that occurs in <code class="language-math math-inline">V_1^{\otimes 2k}</code>. So a ring coloured by <code class="language-math math-inline">R_n</code> around <code class="language-math math-inline">2k</code> strands is <code class="language-math math-inline">0</code> when <code class="language-math math-inline">k &#x3C; n</code>. In the Borromean rings each component is a ring around a second component, which passes through it once in each direction, so <code class="language-math math-inline">\langle R_l, R_m, R_n \rangle = 0</code> unless <code class="language-math math-inline">l = m = n</code>. In the remaining case two of the three <code class="language-math math-inline">R_n</code> can be replaced by <code class="language-math math-inline">z^n</code>, by the same vanishing. So two components are plain cables <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code> of <code class="language-math math-inline">n</code> strands. They clasp each other twice, once by the double braiding <code class="language-math math-inline">\beta^2</code> of <code class="language-math math-inline">V_1^{\otimes n} \otimes V_1^{\otimes n}</code> and once by its mirror image <code class="language-math math-inline">\beta^{-2}</code>. Between the two clasps the cable <code class="language-math math-inline">Y</code> passes through the ring <code class="language-math math-inline">R_n</code> in both directions, which makes <code class="language-math math-inline">2n</code> strands.</p>
+<p><em>The value for equal colours.</em> The ring <code class="language-math math-inline">R_n</code> around the <code class="language-math math-inline">2n</code> strands is <code class="language-math math-inline">0</code> on every summand of <code class="language-math math-inline">V_1^{\otimes 2n}</code> except <code class="language-math math-inline">V_{2n}</code>. There <code class="language-math math-inline">z</code> acts by <code class="language-math math-inline">-q^{2n+1} - q^{-2n-1}</code>, so the ring acts by</p>
+<pre><code class="language-math math-display">  \prod_{i&#x3C;n} \bigl(q^{2i+1} + q^{-2i-1} - q^{2n+1} - q^{-2n-1}\bigr) = \prod_{i&#x3C;n} \bigl(-\{n+i+1\}\{n-i\}\bigr) = (-1)^n \{1\}^{2n}\, [2n]! .</code></pre>
+<p>Turn the strands of <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code> so that each clasp becomes an operator on <code class="language-math math-inline">2n</code> strands, with the ring between the two. Such an operator is a number plus a combination of diagrams with a cup and a cap, which the ring kills. The number is a matrix entry. Let <code class="language-math math-inline">V_1</code> have the highest weight vector <code class="language-math math-inline">v_+</code> and the lowest weight vector <code class="language-math math-inline">v_-</code>. A cup or a cap joins a <code class="language-math math-inline">v_+</code> with a <code class="language-math math-inline">v_-</code>, so on <code class="language-math math-inline">v_+^{\otimes 2n}</code> only the number contributes to the diagonal entry. Turning a strand exchanges <code class="language-math math-inline">v_+</code> and <code class="language-math math-inline">v_-</code>, so this is the entry of <code class="language-math math-inline">\beta^2</code> from <code class="language-math math-inline">v_-^{\otimes n} \otimes v_+^{\otimes n}</code> to <code class="language-math math-inline">v_+^{\otimes n} \otimes v_-^{\otimes n}</code>. In the <code class="language-math math-inline">R</code>-matrix</p>
+<pre><code class="language-math math-display">  R = q^{H \otimes H/2} \sum_{k \ge 0} q^{k(k-1)/2}\, \frac{\{1\}^k}{[k]!}\, E^k \otimes F^k</code></pre>
+<p>only the term <code class="language-math math-inline">k = n</code> of the first crossing and the term <code class="language-math math-inline">k = 0</code> of the second contribute. With <code class="language-math math-inline">E^n v_-^{\otimes n} = [n]!\, v_+^{\otimes n}</code> and <code class="language-math math-inline">F^n v_+^{\otimes n} = [n]!\, v_-^{\otimes n}</code>, and the factor <code class="language-math math-inline">q^{-n^2/2}</code> from <code class="language-math math-inline">q^{H \otimes H/2}</code> at each crossing, the entry is</p>
+<pre><code class="language-math math-display">  q^{-n^2 + n(n-1)/2}\, \{1\}^n\, [n]! = \prod_{k=1}^{n} \bigl(1 - q^{-2k}\bigr) .</code></pre>
+<p>For <code class="language-math math-inline">n = 1</code> this is <code class="language-math math-inline">1 - q^{-2}</code>, as one also reads off from the bracket of two crossings. The mirror image has <code class="language-math math-inline">q^{-1}</code> in place of <code class="language-math math-inline">q</code> and gives <code class="language-math math-inline">\prod_{k \le n} (1 - q^{2k})</code>. The product of the two numbers is <code class="language-math math-inline">\prod_{k \le n} (-\{k\}^2) = (-1)^n \{1\}^{2n}\, [n]!^2</code>. The closure of the projection to <code class="language-math math-inline">V_{2n}</code> is <code class="language-math math-inline">[2n+1]</code>. Together,</p>
+<pre><code class="language-math math-display">  \langle R_n, R_n, R_n \rangle = (-1)^n \{1\}^{2n}\, [n]!^2 \cdot (-1)^n \{1\}^{2n}\, [2n]! \cdot [2n+1] = \{1\}^{4n}\, [n]!^2\, [2n+1]! .</code></pre>
+<p><em>The sum.</em> The colour of dimension <code class="language-math math-inline">N</code> is the Chebyshev polynomial <code class="language-math math-inline">S_{N-1}(z)</code>, given by <code class="language-math math-inline">S_0 = 1</code>, <code class="language-math math-inline">S_1 = z</code> and <code class="language-math math-inline">S_{d+1} = z S_d - S_{d-1}</code>, and</p>
+<pre><code class="language-math math-display">  S_{N-1} = \sum_{i=0}^{N-1} (-1)^{N-1+i} \begin{bmatrix} N + i \\ 2i + 1 \end{bmatrix} R_i .</code></pre>
+<p>Only the diagonal terms survive in <code class="language-math math-inline">\langle S_{N-1}, S_{N-1}, S_{N-1} \rangle</code>. One of the three binomial coefficients combines with <code class="language-math math-inline">[2i+1]!</code> to <code class="language-math math-inline">[N] \prod_{j \le i} [N+j][N-j]</code>. The bracket of the unknot of the same colour is <code class="language-math math-inline">(-1)^{N-1}[N]</code>, and the quotient is the sum of the theorem.</p>
+<p><em>Cables are tensor powers.</em> The crossing of two single strands in the Kauffman bracket is the braiding of <code class="language-math math-inline">V_1 \otimes V_1</code>. Both the crossing of a cable of <code class="language-math math-inline">n</code> strands with one of <code class="language-math math-inline">m</code> strands and the braiding of <code class="language-math math-inline">V_1^{\otimes n}</code> with <code class="language-math math-inline">V_1^{\otimes m}</code> are built from it by the same two rules, the hexagon identities. So they are equal. Closing a strand joins its two ends by a cup and a cap, and the product of the two is <code class="language-math math-inline">-K</code>, where <code class="language-math math-inline">K</code> is the action of the Cartan element on <code class="language-math math-inline">V_1</code>. So the bracket of the closed braid on cables of <code class="language-math math-inline">l</code>, <code class="language-math math-inline">m</code>, <code class="language-math math-inline">n</code> strands is</p>
+<pre><code class="language-math math-display">  (-1)^{l+m+n}\; T\bigl(V_1^{\otimes l}, V_1^{\otimes m}, V_1^{\otimes n}\bigr), \qquad
+  T(U, V, W) = \operatorname{tr}\bigl((K \otimes K \otimes K)\, \beta_{U,V,W}\bigr),</code></pre>
+<p>with <code class="language-math math-inline">\beta_{U,V,W}</code> the operator of the braid on <code class="language-math math-inline">U \otimes V \otimes W</code>.</p>
+<p><em>Chebyshev polynomials pick out the irreducible summands.</em> The braiding is natural, so <code class="language-math math-inline">T</code> is additive on direct sums in each of its three places. By <code class="language-math math-inline">V_d \otimes V_1 = V_{d+1} \oplus V_{d-1}</code>, the class of <code class="language-math math-inline">V_d</code> satisfies the recursion of <code class="language-math math-inline">S_d</code> with <code class="language-math math-inline">V_1</code> in place of <code class="language-math math-inline">z</code>. With the signs included,</p>
+<pre><code class="language-math math-display">  \langle S_d, S_d, S_d \rangle = (-1)^{3d}\; T(V_d, V_d, V_d) .</code></pre>
+<p>The trace <code class="language-math math-inline">T(V_d, V_d, V_d)</code> is the first definition of the coloured Jones polynomial, before dividing by <code class="language-math math-inline">[d+1]</code>. No framing correction is needed, because the braid has as many positive crossings as negative ones. The unknot has the bracket <code class="language-math math-inline">(-1)^d [d+1]</code>, so the signs cancel, and the two normalised polynomials are equal over <code class="language-math math-inline">\mathbb{Q}(A)</code>.</p>
+<p><em>Every commutative ring.</em> Both sides are elements of <code class="language-math math-inline">\mathbb{Z}[A^{\pm 1}]</code>, which embeds in <code class="language-math math-inline">\mathbb{Q}(A)</code>, so they are equal there. A ring homomorphism sends <code class="language-math math-inline">A</code> to any chosen invertible element, which gives the statement in general, roots of unity included. <code class="language-math math-inline">\square</code></p>
+<p><strong>At a root of unity.</strong> Let <code class="language-math math-inline">q = e^{\pi i/N}</code>, so that <code class="language-math math-inline">q^2 = \zeta_N</code>. Then <code class="language-math math-inline">\{N + j\} = -\{j\}</code> and <code class="language-math math-inline">\{N - j\} = \{j\}</code>, and the <code class="language-math math-inline">i</code>-th term becomes</p>
+<pre><code class="language-math math-display">  \begin{bmatrix} N + i \\ 2i + 1 \end{bmatrix}^2 \bigl(\{1\}\{2\} \cdots \{i\}\bigr)^4 .</code></pre>
+<p>For <code class="language-math math-inline">2i + 1 &#x3C; N</code> it is <code class="language-math math-inline">0</code>, because the binomial coefficient contains the factor <code class="language-math math-inline">[N] = 0</code>. For <code class="language-math math-inline">2i + 1 \ge N</code> that factor cancels, and the binomial coefficient is, up to sign, the nonzero real number</p>
+<pre><code class="language-math math-display">  \frac{\{1\} \cdots \{i\}}{\{1\} \cdots \{N-1-i\} \cdot \{1\} \cdots \{2i+1-N\}} .</code></pre>
+<p>The fourth power is positive too, because <code class="language-math math-inline">\{j\}^2 &#x3C; 0</code> for <code class="language-math math-inline">0 &#x3C; j &#x3C; N</code>. So the term is then positive. The sum of these terms is the number <code class="language-math math-inline">\langle B_3 \rangle_N</code> in <a href="../../../../../en/quantum-observable-universe/#thm:volume-conjecture-figure-eight-borromean">the volume conjecture for the figure-eight knot and the Borromean rings</a>.</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-borromean-rings.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/coloured-jones-borromean-rings.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:coloured-jones-borromean-rings</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>The coloured Jones polynomial of the Borromean rings</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots</dd>
+<dt>cites</dt><dd><ul><li>references/habiro2000</li><li>references/rolfsen</li></ul></dd>
+<dt>tags</dt><dd><ul><li>coloured-jones</li><li>borromean-rings</li><li>cyclotomic</li><li>habiro</li><li>classical</li><li>knot-invariant</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean</dd>
+<dt>text</dt><dd>coloured-jones-borromean-rings.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
