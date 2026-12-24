@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-project-thread-d97ppn",
+  "branch": "claude/project-thread-d97ppn",
+  "pr": 18600,
+  "prClosedAt": "2026-12-24T07:26:46Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-24T02:26:11Z",
+    "commit": "a43076eae5c901ba621d018797e90bfd98d33259",
+    "base": "261e207cad97b0b3c45afbc1da2b34efda2aa886",
+    "builder": "agent"
+  }
+}

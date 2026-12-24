@@ -70,38 +70,6 @@
       "title": "Seven results over a commutative ring, and reasons for the files that keep a field"
     },
     {
-      "@id": "./claude-project-thread-289na0/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-289na0/_build-record.json"
-      },
-      "slug": "claude-project-thread-289na0",
-      "branch": "claude/project-thread-289na0",
-      "commit": "807f0f2cda36e64aada2352fbaa0853161dc3c3b",
-      "builtAt": "2026-12-24T03:05:35Z",
-      "pr": 18597,
-      "title": "Pion and kaon mass laws: proofs, and the retired strange ratio removed"
-    },
-    {
-      "@id": "./claude-project-thread-d97ppn/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-d97ppn/_build-record.json"
-      },
-      "slug": "claude-project-thread-d97ppn",
-      "branch": "claude/project-thread-d97ppn",
-      "commit": "a43076eae5c901ba621d018797e90bfd98d33259",
-      "builtAt": "2026-12-24T02:26:11Z",
-      "pr": 18600,
-      "title": "Wording: the N53 cap is dropped, and \"aether parameter\" in the locality conjecture"
-    },
-    {
       "@id": "./claude-project-thread-eqj6vt/",
       "@type": [
         "prov:Entity",
