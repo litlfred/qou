@@ -140,7 +140,7 @@ spacing. The bond between neighbours, `v = b_like/[2]`, averaged over the Fermi 
 
 ## What is still a reading
 
-- The dependence on `N − Z` follows the average over placements while the size at `N = Z` stays that of the ordered
+- In the averaged term, the dependence on `N − Z` follows the average over placements while the size at `N = Z` stays that of the ordered
   placement. The ordered placement alone makes the beta step too large (`2026-12-07-beta-average-vs-arranged.md`).
 - The kinetic linear part (point 4). With the pairing strength found here it has no support inside the
   model, so without that premise the row to read is "Kinetic `D²` + bonds".
