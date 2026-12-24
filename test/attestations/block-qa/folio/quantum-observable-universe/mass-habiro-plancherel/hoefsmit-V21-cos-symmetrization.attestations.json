@@ -133,6 +133,41 @@
         },
         "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement. Paper diagonal is d2,d1 (braid-correct, checked with sympy); Lean keeps !![d1,b;b,d2], and the trace, det and Hecke quadratic it proves are invariant under the swap, as the statement and Lean docstring now say."
+      },
+      {
+        "field_hash": {
+          "md": "97d1e0e78420",
+          "ts": "ca698d1cf0e0",
+          "lean": "df664bd4a2b7",
+          "lean_statement": "5b254c932a46"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:commring-wording-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_tree": "26324d2e5f8e71604a8d97d214a4b042ddd9ef7b",
+        "evidence": "hoefsmit_V21_cos_symmetrization: [CommRing R], IsUnit q, IsUnit (q^2+1), IsUnit zeta, b^2 = d1 d2 + 1; Hecke quadratic for both matrices, trace q - q^{-1}, determinant -1, and invariance of the symmetrised character. Lean needs no hypothesis on 2 (it uses Ring.inverse); the text assumes 2 is a unit so that cos_alg has its meaning. The square root b in an extension is the Lean statement applied to that extension.",
+        "notes": "Re-review after 'field' became 'commutative ring' and 'nonzero' became 'unit'. Same agent that made the wording change, so not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "97d1e0e78420",
+          "ts": "ca698d1cf0e0",
+          "lean": "df664bd4a2b7",
+          "lean_statement": "5b254c932a46"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T15:03:36.836Z",
+        "evidence": "Independent check of HoefsmitV21CosSymmetrization.hoefsmit_V21_cos_symmetrization (HoefsmitV21CosSymmetrization.lean:220) & eigenphase_forced (:246) against hoefsmit-V21-cos-symmetrization.md & -proof.md: [CommRing R], IsUnit q, IsUnit (q^2+1), IsUnit zeta, b^2 = d1*d2+1 matches the paper's commutative ring + unit hypotheses; Hecke quadratic for sigma0/sigma1, trace q - q^-1, det -1, and zeta <-> zeta^-1 symmetry of markovSymmetrizedV21Character match verbatim (paper's '2 is a unit' guarantees Ring.inverse 2 = 1/2 for cos_alg). Sorry-free.",
+        "notes": "Independent narrative-Lean verification by Antigravity W7 (did not author PR #18787): restated commutative-ring/unit wording matches Lean theorem statements verbatim.",
+        "reviewed_tree": "26324d2e5f8e71604a8d97d214a4b042ddd9ef7b"
       }
     ],
     "proof-statement-integrity": [

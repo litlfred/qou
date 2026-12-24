@@ -2,7 +2,9 @@ import sys, json, os
 _ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../..")
 sys.path.insert(0, os.path.join(_ROOT, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import mpmath as mp
+_HERE = os.path.dirname(os.path.abspath(__file__))
 q0 = mp.mpf("1.1099785827513808"); bottle = mp.mpf("878.4"); Vpdg = mp.mpf("0.97373"); gl = mp.mpf("1.2630")
 qn = lambda k, b: (b**k - b**-k)/(b - 1/b)
 def g(arm, b):
@@ -24,13 +26,51 @@ def f0(D):
     # closed form of int_1^W0 sqrt(W^2-1) W (W0-W)^2 dW
     W0 = D/me; r = mp.sqrt(W0*W0-1)
     return W0**4*r/30 - 3*W0**2*r/20 + W0*mp.acosh(W0)/4 - 2*r/15
+_FF_CACHE = {}
 def fF(D):
-    W0 = D/me; R = mp.mpf("0.84")/mp.mpf("386.15926796")
-    gam = mp.sqrt(1-al**2)
-    def F(W):
-        p = mp.sqrt(W*W-1); y = al*W/p
-        return 2*(1+gam)*(2*p*R)**(2*gam-2)*mp.e**(mp.pi*y)*abs(mp.gamma(gam+1j*y))**2/mp.gamma(2*gam+1)**2
-    return mp.quad(lambda W: F(W)*mp.sqrt(W*W-1)*W*(W0-W)**2, [1, W0])
+    """Certified Fermi phase-space integral via substitution W = cosh(u) and
+    dyadic ball-arithmetic flint.acb.integral (with Stirling tail on [0, 2^-16])."""
+    key = mp.nstr(D, 30)
+    if key in _FF_CACHE:
+        return _FF_CACHE[key]
+    import flint
+    acb, arb, ctx = flint.acb, flint.arb, flint.ctx
+    prev = ctx.prec
+    ctx.prec = 256
+    try:
+        W0 = arb(mp.nstr(D / me, 50))
+        u0 = W0.acosh()
+        al_a = arb(mp.nstr(al, 50))
+        R_a = arb(mp.nstr(mp.mpf("0.84") / mp.mpf("386.15926796"), 50))
+        gam_a = (1 - al_a * al_a).sqrt()
+        pi_a = arb.pi()
+        pref = 2 * (1 + gam_a) * (2 * R_a) ** (2 * gam_a - 2) / ((2 * gam_a + 1).gamma() ** 2)
+        def integrand(u, analytic):
+            ch = u.cosh()
+            sh = u.sinh()
+            y = al_a * ch / sh
+            iy = acb(0, 1) * y
+            log_g = pi_a * y + (gam_a + iy).lgamma() + (gam_a - iy).lgamma()
+            return pref * (sh ** (2 * gam_a)) * ch * ((W0 - ch) ** 2) * log_g.exp()
+        u_lo = arb(1) / (1 << 16)
+        def tail_integrand(u, analytic):
+            ch = u.cosh()
+            sh = u.sinh()
+            return pref * 2 * pi_a * (al_a ** (2 * gam_a - 1)) * sh * (ch ** (2 * gam_a)) * ((W0 - ch) ** 2)
+        tot = acb.integral(tail_integrand, acb(0), acb(u_lo), rel_tol=2**-60).real
+        pts = [u_lo]
+        v = u_lo * 2
+        while v < u0:
+            pts.append(v)
+            v = v * 2
+        pts.append(u0)
+        for a, b in zip(pts[:-1], pts[1:]):
+            tot = tot + acb.integral(integrand, acb(a), acb(b), rel_tol=2**-60).real
+        val = mp.mpf(tot.str(25, radius=False))
+    finally:
+        ctx.prec = prev
+    _FF_CACHE[key] = val
+    return val
 cells = {"exp": mp.mpf("1.293332"), "one_sided": mp.mpf("1.289137"), "scored": mp.mpf("1.459343")}
 out = {"T3": {}}
 for k, D in cells.items():
@@ -46,7 +86,7 @@ def scan(arm, read, fs):
     grid = [mp.mpf("1.00001")] + [mp.mpf(1) + mp.mpf(i)/10000 for i in range(1, 2001)]
     flags = [inside(b) for b in grid]
     if not any(flags): return None
-    def edge(lo, hi):  # lo outside, hi inside (or reverse): bisect the boundary to 1e-12
+    def edge(lo, hi):  # lo outside, hi inside (or reverse): narrow the boundary to 1e-12
         in_lo = inside(lo)
         for _ in range(60):
             mid = (lo+hi)/2
@@ -72,4 +112,5 @@ for arm in tau0:
         out["T2"][f"{arm}_{read}"] = {"tau_at_bV": mp.nstr(t, 7), "rel_vs_bottle": mp.nstr((t-bottle)/bottle, 4),
             "g_A_at_bV": mp.nstr(g(arm, bv), 6), "g_A_vs_lattice": mp.nstr((g(arm, bv)-gl)/gl, 4),
             "tau_q0": mp.nstr(tau(arm, q0, read), 7)}
-print(json.dumps(out, indent=1)); json.dump(out, open("weak_one_b.witness.json", "w"), indent=1)
+print(json.dumps(out, indent=1))
+atomic_write_json(os.path.join(_HERE, "weak_one_b.witness.json"), q0_stamped(out, "proton"), indent=1)

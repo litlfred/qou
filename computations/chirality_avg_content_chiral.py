@@ -275,14 +275,12 @@ def main():
     # review #r3213243720 / #r3213426355).
     chi_precision = (
         PRECISION_MPFR_50DPS if _RUST_CHI_AVAILABLE
-        else PRECISION_F64_FALLBACK
+        else "symbolic_q"
     )
-    chi_kwargs = {"precision": "mpfr_50dps"} if _RUST_CHI_AVAILABLE else {}
     # When the MPFR kernel is selected, `chi_lambdas_braid` needs the
     # substrate parameter as a decimal string — float(Q0) would
     # truncate to ~16 digits and defeat the mpfr_50dps fidelity
     # (Copilot review r3291263540).
-    q_value_for_chi = Q_50_DIGIT_STR if _RUST_CHI_AVAILABLE else Q0
     # Batch character evaluation across partitions per case — F-A
     # of ffi-roundtrip-audit (single PyO3 crossing, rayon-parallel
     # on the Rust side).  Import here to avoid module-load reorder.
@@ -306,7 +304,17 @@ def main():
         num = mpf(0)
         den = mpf(0)
         per_lam = []
-        chi_raw_values = chi_lambdas_braid(parts, word, q_value_for_chi, **chi_kwargs)
+        if _RUST_CHI_AVAILABLE:
+            chi_raw_values = chi_lambdas_braid(
+                parts, word, Q_50_DIGIT_STR, precision="mpfr_50dps"
+            )
+        else:
+            import sympy as _sp
+            _qs = _sp.Symbol("q")
+            chi_raw_values = [
+                _sp.lambdify(_qs, chi_lambda_braid(shape, word, precision="symbolic_q"), "mpmath")(Q0)
+                for shape in parts
+            ]
         for shape, chi_raw in zip(parts, chi_raw_values):
             c_lam = content_sum(shape)
             w_lam = dim_q(shape, Q0, n_fac_q) ** 2 / n_fac_q
