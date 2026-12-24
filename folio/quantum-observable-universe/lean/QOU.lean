@@ -1381,7 +1381,6 @@ import QOU.BraidsAndKnots.geom_universality
 import QOU.BraidsAndKnots.joint_tower_sdp_confinement
 import QOU.BraidsAndKnots.knot_operator_transition
 import QOU.BraidsAndKnots.mobius_frobenius_kernel
-import QOU.BraidsAndKnots.non_self_intersection
 import QOU.BraidsAndKnots.nsi_q_deformed_kernel
 import QOU.BraidsAndKnots.skein_crossing_asymmetry
 import QOU.BraidsAndKnots.LinkCarrierLinking
