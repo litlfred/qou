@@ -185,6 +185,42 @@ theorem cocycle_eq_of_monodromy_modular (κU κV : Fin r → ℤ)
   unfold cocycle slash
   exact cocycle_eq_matrix κU κV hj hU hU' hmod hV hM
 
+/-- The entries of the slash operator: column `k` is divided by `(cτ+d)^{κ_k}`. -/
+theorem slash_entry (κ : Fin r → ℤ) (γ : SL(2, ℤ)) (F) (z : K) (u : P) (τ : K) (i k : Fin r) :
+    slash κ γ F z u τ i k =
+      F (z / jfac γ τ) ((jfac γ τ)⁻¹ • u) (actT γ τ) i k * jfac γ τ ^ (-κ k) :=
+  mul_diagonal _ _ _ _
+
+/-- **The cocycle law** (5): `Ω_{ab}(x) = Ω_a(bx) Ω_b(x)` where `U` is invertible at `bx`. -/
+theorem cocycle_mul (κ : Fin r → ℤ) (U) (a b : SL(2, ℤ)) {z : K} {u : P} {τ : K}
+    (hj : jfac b τ ≠ 0)
+    (hU : IsUnit (U (z / jfac b τ) ((jfac b τ)⁻¹ • u) (actT b τ)).det) :
+    cocycle κ U (a * b) z u τ =
+      cocycle κ U a (z / jfac b τ) ((jfac b τ)⁻¹ • u) (actT b τ) * cocycle κ U b z u τ := by
+  have hd : (diagonal fun i => jfac (a * b) τ ^ (-κ i)) =
+      (diagonal fun i => jfac a (actT b τ) ^ (-κ i)) * diagonal fun i => jfac b τ ^ (-κ i) := by
+    rw [diagonal_mul_diagonal]
+    congr 1; funext i; rw [jfac_mul a b hj, mul_zpow]
+  simp only [cocycle, slash]
+  rw [hd, actT_mul a b hj, jfac_mul a b hj, mul_comm (jfac a _), ← div_div, _root_.mul_inv_rev, ← smul_smul]
+  simp only [_root_.mul_assoc]
+  rw [nonsing_inv_mul_cancel_left _ _ hU]
+
+/-- A `2 × 2` array is invertible where `ad − bc` is not zero. -/
+theorem isUnit_det_two {a : Fin 2 → Fin 2 → K} (h : a 0 0 * a 1 1 - a 0 1 * a 1 0 ≠ 0) :
+    IsUnit (det a) := by
+  rw [det_fin_two]; exact h.isUnit
+
+/-- The cocycle is determined by `U|γ = Ω U`, read entry by entry. -/
+theorem cocycle_eq_of_entries (κ : Fin r → ℤ) (U) (γ : SL(2, ℤ)) {z : K} {u : P} {τ : K}
+    (hU : IsUnit (U z u τ).det) (F : Fin r → Fin r → K)
+    (h : ∀ i k, U (z / jfac γ τ) ((jfac γ τ)⁻¹ • u) (actT γ τ) i k * jfac γ τ ^ (-κ k) =
+      ∑ l, F i l * U z u τ l k) :
+    cocycle κ U γ z u τ = F := by
+  have e : slash κ γ U z u τ = of F * U z u τ := by
+    ext i k; rw [slash_entry, h, mul_apply]; rfl
+  rw [cocycle, e, mul_nonsing_inv_cancel_right _ _ hU]; rfl
+
 end FieldCore
 
 end QOU.QCalculus.GaroufalidisWheelerSlash

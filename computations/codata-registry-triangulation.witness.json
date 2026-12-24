@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-24T19:30:37.837476+00:00",
-  "commitSha": "7da9e893d78d34819bf2aaa589a693a6565931e4",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T16:49:48.432976+00:00",
+  "commitSha": "fbd1819a8937afa8760f330bdbaceaae4838446d",
   "assertions": [
     {
       "name": "registry_triple_consistent",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 26,
   "computation": "codata-registry-triangulation",
   "scriptFile": "codata_registry_triangulation_probe.py",
-  "scriptHash": "853b259059ed",
-  "scriptCommitSha": "ee60042ed68d267f33c8dd72c5aa96ecb1953781",
+  "scriptHash": "53c1551741e4",
+  "scriptCommitSha": "fbd1819a8937afa8760f330bdbaceaae4838446d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -53,14 +53,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b843d058d29dcec6"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -84,7 +83,7 @@
     "m_p_row_is_anchor_roundtrip": true,
     "m_p_roundtrip_residual_ppb": "0.002852",
     "m_mu_miss_now": "970.2",
-    "qbeta_miss_now": "164.0",
+    "qbeta_miss_now": "1.138e+8",
     "qbeta_target_spread_ppb_now": "190.85213",
     "historical_pre_fix": {
       "stale_m_p_MeV": "938.27208816",
@@ -97,16 +96,16 @@
       "m_mu_miss": "963.566"
     }
   },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "upstream": [
     {
       "path": "per-observable-100x-status.witness.json",
-      "sha256": "334ebf1737714619de98bc4d0c64cb1f3b9c7eef5a5a472243a46e5f12802fa1",
-      "size_bytes": 11832,
-      "commitSha": "b9b87e05051cb1a6607623dc2675a6e328778dca",
-      "scriptCommitSha": "4fe2715ad3aab1fc1b03986991d98c2bbae8ad7c",
-      "computedAt": "2026-08-22T19:24:38.835296+00:00"
+      "sha256": "db5cb38f7c7da3e4d0fb8f82a191d3f0c3ed8d7f3e1487cab3b457461f1ed981",
+      "size_bytes": 50546,
+      "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+      "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+      "computedAt": "2026-12-22T21:29:17.540068+00:00"
     }
-  ],
-  "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  ]
 }

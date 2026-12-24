@@ -282,6 +282,11 @@ theorem q_energy_classical_limit (action rot trans h_q : ℝ) (hq1 : h_q = 0) :
 /-- **Classical limit data**: the algebraic structures at q = 1 where
     the Hecke algebra degenerates to the symmetric group algebra.
 
+    Item (1), `T² = 1` at `q = 1`, is the theorem
+    `QOU.SchurWeyl.Hecke.σ_sq_eq_one_at_one` on `Hecke K 1 1 n` over any commutative ring.
+    It is not a field here: `hecke_q` is generic, so `hecke_q.q = 1` is impossible
+    (`q_not_root_of_unity 1`) and a field with that hypothesis would hold vacuously.
+
     LaTeX: `\label{prop:feynman-classical-limit}` -/
 -- Ref: [chari1994guide] Chari & Pressley, "A Guide to Quantum Groups," CUP 1994
 structure ClassicalLimitDegeneration where
@@ -292,12 +297,6 @@ structure ClassicalLimitDegeneration where
   hecke_q : PathIntegrals.GenericHeckeParameter
   /-- Consistency: same n. -/
   n_eq : hecke_q.n = n
-  /-- (1) At q = 1, T² = 1 (symmetric group relation).  The index ranges
-      over `hecke_q`'s own strand count (`= n` by `n_eq`). -/
-  symmetric_degeneration :
-    hecke_q.q = 1 →
-    ∀ (i : Fin (hecke_q.n - 1)),
-    hecke_q.T i * hecke_q.T i = 1
   /-- (2) ℏ_q = 1 - q⁻¹ → 0 as q → 1. -/
   planck_limit : ∀ (ε : ℝ), 0 < ε →
     ∃ (δ : ℝ), 0 < δ ∧ ∀ (q : ℝ),

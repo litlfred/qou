@@ -123,7 +123,10 @@ def main() -> None:
         expected=1, tolerance=0, unit="bool",
         source=("table4's positive-crossing bottom has Q_topo = +2/3 "
                 "against GMN Q = -1/3: the crossed pairing fails."))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact algebraic Gell-Mann-Nishijima quantum-number check on quark knot dictionary; no q0 dependence",
+    })
 
     for name, res in results.items():
         print(f"{name}: violations = {res['violations']}")

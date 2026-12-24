@@ -164,6 +164,7 @@ theorem rankOne_le {lam : R} {t : L → R} {s : K → R} {w : K → L → R} (ht
 def bigAlgebra (R : Type*) [Zero R] (a : K → L → ℕ) (n : K → ℕ) : Set (Idx a n → Idx a n → R) :=
   {Z | ∀ p q, p.big ≠ q.big → Z p q = 0}
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- The conditional expectation as a linear map. -/
 def condExpL (w : K → L → R) : (Idx a n → Idx a n → R) →ₗ[R] (Idx a n → Idx a n → R) where
   toFun Z := condExp w Z

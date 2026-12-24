@@ -43,6 +43,23 @@
         "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
         "evidence": "Only change, in the closing sentence after the statement: the link on 'categorical Lichnerowicz conjecture' is removed, words kept. Statement unchanged.",
         "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "624f8a4dffb2",
+          "ts": "aba51247cb76",
+          "lean": "eadff9a37c58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "99750be677d3e370f117e6b7289fd29b1062776e",
+        "severity": "info",
+        "evidence": "podles_spinor_curvature: item 1 = weitzenbock + curvature_term, item 2 = scal_eq, items 3-6 = podles_spinor_curvature_trace; the proof text follows F_mul_induction/balanced_eq_product, commutation, frame/nablaG_eq/nablaS_eq, dForm_comm/dForm_mul, curvS_eq, curvG_eq, ric_eq.",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "probe": "qbeta_5two_route5_branch_data_probe",
-  "dps": 60,
+  "dps": 70,
   "roots": {
     "y1": [
       "0.78492014549902663296",
@@ -13,8 +13,8 @@
     {
       "gate": "G1",
       "claim": "sum of principal Logs equals log P with NO 2pi i correction",
-      "worst_abs_deviation": "3.1115076e-61",
-      "worst_at_z": "0.95",
+      "worst_abs_deviation": "5.2070155e-71",
+      "worst_at_z": "0.8",
       "integer_corrections_seen": [
         0
       ],
@@ -26,7 +26,7 @@
       "lhs_re": "0.9717306814686482591277742",
       "lhs_im": "0.0",
       "rhs": "0.9717306814686482591277742",
-      "abs_difference": "7.7787691e-62",
+      "abs_difference": "9.0556791e-72",
       "pass": true
     },
     {
@@ -43,21 +43,21 @@
         {
           "root": "y1",
           "k_re": "1.0",
-          "k_im": "0.0",
+          "k_im": "1.4412561e-72",
           "k_is_integer": true,
           "k_rounded": 1
         },
         {
           "root": "y2",
           "k_re": "-1.0",
-          "k_im": "0.0",
+          "k_im": "1.4412561e-72",
           "k_is_integer": true,
           "k_rounded": -1
         },
         {
           "root": "y3",
           "k_re": "0.0",
-          "k_im": "-2.4760591e-62",
+          "k_im": "0.0",
           "k_is_integer": true,
           "k_rounded": 0
         }
@@ -85,7 +85,7 @@
       ],
       "total": "-14.8044066016340379282517364998",
       "target": "-14.8044066016340379282517364998",
-      "abs_difference": "0.0",
+      "abs_difference": "2.8978173e-70",
       "pass": true
     },
     {
@@ -95,12 +95,12 @@
         {
           "root": "y1",
           "b": -1,
-          "abs_difference": "0.0"
+          "abs_difference": "3.6222716e-71"
         },
         {
           "root": "y2",
           "b": 1,
-          "abs_difference": "0.0"
+          "abs_difference": "3.6222716e-71"
         },
         {
           "root": "y3",
@@ -108,7 +108,7 @@
           "abs_difference": "0.0"
         }
       ],
-      "worst_abs_difference": "0.0",
+      "worst_abs_difference": "3.6222716e-71",
       "pass": true,
       "consequence_if_pass": "b is not free data: V_j = 3 Li2(y_j) + Log(-y_j)^2. And Log(-z)^2 is precisely the object in the dilogarithm inversion formula Li2(z) + Li2(1/z) = -pi^2/6 - Log(-z)^2/2."
     },
@@ -133,21 +133,21 @@
       "per_root_defect": [
         {
           "root": "y1",
-          "Re_D": "0.0",
-          "Im_D": "-1.5557538194652854268e-61"
+          "Re_D": "-3.622271631530684947e-71",
+          "Im_D": "-1.8111358157653424735e-71"
         },
         {
           "root": "y2",
-          "Re_D": "0.0",
-          "Im_D": "1.5557538194652854268e-61"
+          "Re_D": "-3.622271631530684947e-71",
+          "Im_D": "1.8111358157653424735e-71"
         },
         {
           "root": "y3",
-          "Re_D": "3.1115076389305708536e-61",
+          "Re_D": "3.622271631530684947e-71",
           "Im_D": "-10.600974202627127926"
         }
       ],
-      "sum_Re_D": "3.11150763893e-61",
+      "sum_Re_D": "-3.62227163153e-71",
       "sum_Im_D": "-10.6009742026",
       "pass": true,
       "defect_is_purely_imaginary": true,
@@ -162,18 +162,18 @@
       "abs_difference": "0.0",
       "route5_A_from_closed_form": "0.9717306814686482591277742",
       "route5_A_from_integral": "0.9717306814686482591277742",
-      "route5_abs_difference": "2.3336307e-61",
+      "route5_abs_difference": "4.5278395e-71",
       "pass": true,
       "consequence_if_pass": "The Log^2 half of the sum rule is elementary and now Lean-proved, so the entire remaining content sits in the dilogarithm half. Route 5's restatement is EQUIVALENT to the sum rule given the one open link sum_j Re Li2(y_j) = -int_0^1 log P(z)/z dz (gate G2)."
     }
   ],
   "scope": "Numerical verification only. Nothing here proves the sum rule, which remains verified-to-80-dps and unproved. Scope-(a) throughout: no ingredient is structurally excluded by any gate below.",
   "scriptFile": "qbeta_5two_route5_branch_data_probe.py",
-  "scriptHash": "9b55252f891a",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "scriptHash": "a657990c3047",
+  "scriptCommitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
+  "commitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
   "engine": "python",
-  "computedAt": "2026-12-22T17:37:42.448379+00:00",
+  "computedAt": "2026-12-23T13:10:06.703886+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

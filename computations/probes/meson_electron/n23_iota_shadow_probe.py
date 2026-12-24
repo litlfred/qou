@@ -14,7 +14,8 @@ for p in [R, R/'substrate', R/'qbeta', R/'probes'/'mtower', R.parent/'tools'/'qo
     sys.path.insert(0,str(p))
 import mpmath as mp
 import f2c_gg_bond_links_probe as F2C
-mp.mp.dps=90
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(90, mp.mp.dps))
 import mtower_fusion_engine as E
 from flint import arb
 from _li_2_q_util import load_q_50dps

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/tilting-modules-tensor-powers-proof",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/tilting-modules-tensor-powers-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "894bdada843a",
+          "ts": "5ab1ddfc8671"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18520",
+          "version": "v1"
+        },
+        "reviewed_tree": "d6e2d57312097028ebde3aae1dae9b6b1a5ab6aa",
+        "evidence": "MathlibExt/TiltingSl2/Summand.lean isTilting_iff; Tilting.lean IsTilting.exists_summand, isTilting_tpow; TensorFiltration.lean HasDelta.noExt; HeckeTemperleyLieb/TiltingTemperleyLieb.lean hom_tpow_basis",
+        "notes": "The narrative follows the Lean proof: lifting the generator, the filtration of Delta(a) tensor V, the embedding with Weyl-filtered cokernel, the sorted normal form, and bending with the ballot-word argument."
+      }
+    ]
+  }
+}

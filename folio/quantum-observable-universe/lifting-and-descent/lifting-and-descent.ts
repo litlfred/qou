@@ -80,6 +80,7 @@ export default chapter({
         "unit-tangent-euler-number",
         "unit-tangent-euler-number-proof",
         "riemann-hurwitz",
+        "riemann-hurwitz-proof",
         "qu-to-qou",
         "qu-to-qou-terminal-fibre",
         "jet-tower-splitting-bring",
