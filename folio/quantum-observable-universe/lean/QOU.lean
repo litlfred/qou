@@ -434,6 +434,9 @@ import HeckeTemperleyLieb.KirillovOstrikTypeD
 import HeckeTemperleyLieb.TLGluedTypeD
 import HeckeTemperleyLieb.TLPathRepresent
 import HeckeTemperleyLieb.TLVertexBraiding
+import HeckeTemperleyLieb.TLExceptionalSix
+import HeckeTemperleyLieb.TLExceptionalEight
+import HeckeTemperleyLieb.TLExceptionalModules
 import MathlibExt.CategoryTheory.Monoidal.InternalEnd
 import HeckeTemperleyLieb.KnotFactor
 import HeckeTemperleyLieb.KnotFactorFrobeniusPairing
