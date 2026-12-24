@@ -2,6 +2,7 @@ import Leitner2005.Algebra.Lie.OrderedBiderivation
 import Leitner2005.Algebra.Lie.OrderedSymbol
 import Leitner2005.Algebra.Lie.SkewedPoisson
 import Leitner2005.HAdic.AssociatorNormalised
+import Leitner2005.HAdic.ConstantDeformation
 import Leitner2005.RingTheory.FormalGroup.CartierDuality
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws

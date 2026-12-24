@@ -185,6 +185,18 @@ structure IsTwistFamily (F : ∀ n, ((U n) ⊗[k n] (U n))ˣ) : Prop where
   isTwist : ∀ n, IsTwist (ofLie (t n) (hs n) (ht n)) (counit (k n) (L n)) (F n)
   compatible : ∀ n, (envMap2 (π n)).units (F (n + 1)) = F n
 
+variable (t) in
+/-- The three conclusions of Theorem A for the family `R`. -/
+structure ClassifiesSolutions (R : ∀ n, ((U n) ⊗[k n] (U n))ˣ) : Prop where
+  /-- There is a compatible family of solutions. -/
+  exists_solution : ∃ Φ, IsSolution π t hs ht R Φ
+  /-- Any two compatible families of solutions differ by a compatible family of twists. -/
+  unique : ∀ Φ Φ', IsSolution π t hs ht R Φ → IsSolution π t hs ht R Φ' →
+    ∃ F, IsTwistFamily π t hs ht F ∧ ∀ n, twist (comul (k n) (L n)) (F n) (Φ n) = Φ' n
+  /-- Every twist of a solution is a solution. -/
+  twist_solution : ∀ Φ F, IsSolution π t hs ht R Φ → IsTwistFamily π t hs ht F →
+    IsSolution π t hs ht R fun n => twist (comul (k n) (L n)) (F n) (Φ n)
+
 /-- **Drinfeld's Theorem A.** For every `n` let `L n` be a Lie algebra over a commutative `ℚ`-algebra `k n`, with a basis,
 and let `c n` generate a prime ideal of `k n` with `c n ^ n = 0` (`n ≥ 1`), all compatible with the transition maps. For
 `k n = K[h]/(h^n)` and `c n = h` this is a deformation of Lie algebras over the field `K`. For a compatible symmetric
@@ -202,11 +214,7 @@ theorem theoremA_tower {A : Type u} [LinearOrder A] (B : ∀ n, Module.Basis A (
     (hT : CompatibleCasimir π t) (hρ : ∀ n, ρ n (c (n + 1)) = c n) (hc : ∀ n, c n ^ n = 0)
     (hp : ∀ n, n ≠ 0 → (Ideal.span {c n}).IsPrime) {R : ∀ n, ((U n) ⊗[k n] (U n))ˣ}
     (hR : ∀ n, (R n : (U n) ⊗[k n] (U n)) = rHalf (t n) (n + 2) (c n)) :
-    (∃ Φ, IsSolution π t hs ht R Φ) ∧
-    (∀ Φ Φ', IsSolution π t hs ht R Φ → IsSolution π t hs ht R Φ' →
-      ∃ F, IsTwistFamily π t hs ht F ∧ ∀ n, twist (comul (k n) (L n)) (F n) (Φ n) = Φ' n) ∧
-    (∀ Φ F, IsSolution π t hs ht R Φ → IsTwistFamily π t hs ht F →
-      IsSolution π t hs ht R fun n => twist (comul (k n) (L n)) (F n) (Φ n)) := by
+    ClassifiesSolutions π t hs ht R := by
   have norm : ∀ Φ, IsSolution π t hs ht R Φ → ∀ n, (Φ n : T3 (k n) (U n)) - 1 ∈ Lev (c n) 1 (T3 (k n) (U n)) := by
     intro Φ h n
     rcases Nat.eq_zero_or_pos n with rfl | hn

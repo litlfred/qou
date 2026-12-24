@@ -22,9 +22,11 @@ Files: `QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/`. No `sorry`; axioms `propext
 | The units of `U(L)` and of `U(L)^{⊗3}` are scalars, for `L` with a basis over a domain | `exists_algebraMap_eq_of_mul_eq_one`, `tensor_exists_algebraMap_eq` |
 | A solution is `1` modulo `c`, when `c` generates a prime ideal and `L` has a basis | `sub_one_mem_Lev` |
 | **Theorem A**: existence, uniqueness and converse, with no hypothesis on `Φ` | `theoremA_tower` |
+| Theorem A for a Lie algebra `𝔤` over a domain `K ⊇ ℚ`, with the constant deformation `𝔤[[h]]` | `theoremA_constant` |
 
-The last three rows are in the Leitner package (`Leitner2005/RingTheory/GroebnerShirshov/UEAUnits.lean`,
-`UEATensorUnits.lean`, `Leitner2005/HAdic/AssociatorNormalised.lean`), because it holds the Poincaré–Birkhoff–Witt theorem.
+The last four rows are in the Leitner package (`Leitner2005/RingTheory/GroebnerShirshov/UEAUnits.lean`,
+`UEATensorUnits.lean`, `Leitner2005/HAdic/AssociatorNormalised.lean`,
+`Leitner2005/HAdic/ConstantDeformation.lean`), because it holds the Poincaré–Birkhoff–Witt theorem.
 In the other rows the base is any commutative ℚ-algebra, and the Lie algebra is any Lie algebra over it: no field, no
 basis and no freeness. The formal parameter is the tower `k[h]/(h^n)`, and a compatible family is an element of the completed
 algebra.
