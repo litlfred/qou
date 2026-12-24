@@ -46,3 +46,5 @@ Second reading, 2026-12-23, by "Clear stalled milestone items, part 1" (https://
 
 
 2026-12-23 22:54Z: held by "Prove cited information and knot results in Lean", half proved (reported by the volume-additivity thread).
+
+2026-12-24, lane R5-N7: case (a) is proved in PR 18612 (`oscillating_case`). Case (b) is proved too (`flat_case`), and the whole theorem is one statement, `QOU.TaylorWoodward.hyperbolic_asymptotics` (axioms: propext, Classical.choice, Quot.sound). The Airy asymptotics and the passage through the turning point are proved, not cited. Case (b) is on a local branch on top of PR 18612, with sources in the project files under round5/taylor-woodward/nu.tgz; its pull request follows when 18612 has merged. The gram determinant is used through the light-cone form of the case (a) files.
