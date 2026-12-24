@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-21T02:32:55.032759+00:00",
-  "commitSha": "ee04d3c39408535bdbc63c68618bc1285946901b",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:03:06.566392+00:00",
+  "commitSha": "573973e83654f50e4994968afa98ed1a7e393b58",
   "assertions": [
     {
       "name": "V1: strand-tracked CC block of sigma0 sigma1 sigma2 equals (h q) T+  (#8638)",
@@ -64,11 +64,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 115515,
+  "durationMs": 316862,
   "computation": "beta-pair-creation-word",
   "scriptFile": "beta_pair_creation_word_probe.py",
-  "scriptHash": "99e90960a86d",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9e4c25d83ae7",
+  "scriptCommitSha": "573973e83654f50e4994968afa98ed1a7e393b58",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -76,15 +76,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ae1028699afd20c5"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

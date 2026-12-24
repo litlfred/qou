@@ -1,8 +1,8 @@
 {
   "engine": "python-mpmath-50dps",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T14:50:47.726264+00:00",
-  "commitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
+  "computedAt": "2026-12-24T17:02:12.349488+00:00",
+  "commitSha": "4a61a1f577087e57d323a13730cc14b664498319",
   "assertions": [
     {
       "name": "qinv_series_coefficients",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 33,
+  "durationMs": 619,
   "computation": "wlambda-covariance-qinv-series-coefficients",
   "scriptFile": "wlambda_covariance_qinv_series_coefficients.py",
-  "scriptHash": "6b9e7035d764",
-  "scriptCommitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
+  "scriptHash": "e55832313f2d",
+  "scriptCommitSha": "4a61a1f577087e57d323a13730cc14b664498319",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,7 +31,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -228,14 +229,14 @@
         "f_max": "16336320",
         "a1_sign": -1,
         "zeros": [
-          "5.92e+9"
+          "5.91e+9"
         ],
         "zero_over_fmax": [
-          "362.3"
+          "361.9"
         ],
-        "P_plus": "1.467e-153",
+        "P_plus": "1.5529e-153",
         "N_minus": "56500349.4112",
-        "ratio": "2.6e-161",
+        "ratio": "2.75e-161",
         "kernel_eq_minus_N_plus_P": true
       },
       {

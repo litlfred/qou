@@ -1,8 +1,8 @@
 {
   "engine": "fractions-exact",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T03:44:21.513165+00:00",
-  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "computedAt": "2026-12-24T16:06:42.060797+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "fivetwo_offset_q0_reproduces_34_difference",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 126,
   "computation": "saddle-offset-fourone-fivetwo",
   "scriptFile": "saddle_offset_fourone_fivetwo_probe.py",
-  "scriptHash": "08c97c614220",
-  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "scriptHash": "c60b4ddec8f8",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,7 +55,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -205,5 +206,7 @@
       "discipline": "no fit; no c_k wired; no axiomatization; scope-(a)"
     },
     "verdict": "SADDLE-OFFSET PICTURE CONFIRMED AT THE DT LIMIT [scope-(a)], q=1 leg OPEN. Lifting the certified {3,4} Stokes data into a 2-D saddle vector v(q)=(c⁺,c⁻): chiral 5₂ has v(0)=(4,3) sitting OFF the classical (amphichiral) diagonal at angle 8.130° with ι-odd offset o(0) = c⁺−c⁻ = 1 — reproducing EXACTLY the ι-odd {3,4} difference (the merged distinguisher's chiralityOdd 4 3 = 1) as the SEMICLASSICAL (q→0) displacement of the saddle. Amphichiral 4₁ has v=(3,3) ON the diagonal, offset 0 — the winding is origin-centered exactly when the knot is bar-symmetric. The offset is q-DEPENDENT (o(q) = 1 −9q + …, not a constant): the saddle genuinely deforms with q — the 'winds near-but-not-on' picture, quantified. HONEST SCOPE: the 'origin-centered ONLY at q=1' leg is NOT established — the q→0-anchored certified series diverge at q=1, and o(q) is a cross-chirality DT datum (leading 1 ≠ 0), not shown to continue to 0 at the ι-fixed point q=1. That leg is a distinct, untested claim (beaned). No fit; no c_k wired; no axiomatization; nothing wired to production; scope-(a)."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "evaluates q->0 DT-limit formal series saddle offset of 4_1 and 5_2 at rational sample points; no physical q0 pin"
 }

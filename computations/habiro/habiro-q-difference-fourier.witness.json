@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T14:47:40.268056+00:00",
-  "commitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
+  "computedAt": "2026-12-24T16:50:58.029580+00:00",
+  "commitSha": "4a61a1f577087e57d323a13730cc14b664498319",
   "assertions": [
     {
       "name": "habiro_pochhammer_reproduces_witness",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4284,
+  "durationMs": 3850,
   "computation": "habiro-q-difference-fourier",
   "scriptFile": "habiro_q_difference_fourier.py",
-  "scriptHash": "760d31698eb8",
-  "scriptCommitSha": "3cfad9d2c31e46e3f03694f82d68334a302585c5",
+  "scriptHash": "9fd96278b769",
+  "scriptCommitSha": "4a61a1f577087e57d323a13730cc14b664498319",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,7 +39,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

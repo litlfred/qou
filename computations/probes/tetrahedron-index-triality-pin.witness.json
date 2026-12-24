@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T13:43:46.329179+00:00",
-  "commitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
+  "computedAt": "2026-12-24T16:24:05.138836+00:00",
+  "commitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "assertions": [
     {
       "name": "cyclic_generator_greens_all",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 47,
+  "durationMs": 59,
   "computation": "tetrahedron-index-triality-pin",
   "scriptFile": "tetrahedron_index_triality_pin.py",
-  "scriptHash": "76aa2361d3e2",
-  "scriptCommitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
+  "scriptHash": "5cdec851052e",
+  "scriptCommitSha": "dd9ea268389349ec7041b56a4843b5384f35ecb5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,7 +47,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -70,5 +71,7 @@
     ],
     "cyclic_order3_residual": "5.65979942426669522969319955680486986292658199883696136848913e-73",
     "corrects_3805_convention": "prefactor is (-q^(1/2))^m, not (+-q^?)^e"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "3d tetrahedron-index triality identity probe; no q0 parameter dependence"
 }
