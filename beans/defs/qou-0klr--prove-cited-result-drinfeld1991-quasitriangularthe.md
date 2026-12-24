@@ -31,3 +31,5 @@ The link is wrong. `FormalBridgeA.DrinfeldKohnoCited` is a comparison of the Dri
 Theorem A (Drinfeld 1991, section 1, library page-002): for a deformation algebra g over k[[h]], k a field of characteristic 0, and a symmetric invariant t, there is a Phi that makes (Ug, Delta, eps, Phi, R = e^{ht/2}) a quasitriangular quasi-Hopf algebra, and it is unique up to a twist by a symmetric g-invariant F. This is not stated in Lean. Its existence part needs a rational associator to all orders.
 
 Putting the tag on `drinfeldKohnoCited` would make the audit say "proved" falsely. To do: state Theorem A itself, then prove it; correct the tag on `DrinfeldKohnoCited`. Not claimed.
+
+2026-12-24 07:36Z: Theorem A is PR #18678, head 1046add4dd42. litlfred admitted its 12 files (card "Admit the 12 files"); all merge checks pass and it is with the merge steward (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3).
