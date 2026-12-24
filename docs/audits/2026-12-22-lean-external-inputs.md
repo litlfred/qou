@@ -22,7 +22,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity` | beck-robins2015#theorem:4.1 | open | 0 | none |
 | `MathlibExt.CitedLattice.EhrhartTheorem` | beck-robins2015#theorem:3.8 | open | 0 | none |
 | `MathlibExt.CitedLattice.WatsonFCC` | arxiv-1004.1435v1#display:p4-watson | open | 0 | none |
-| `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25` | helicity03mmj#theorem:2.5 | open for a general 3-manifold; proved on ℝ³ (`MathlibExt.AsymptoticLinking.asymptotic_linking`) and on S³ with any volume form (`MathlibExt.ArnoldSphere.arnold_sphere_paths`), 2026-12-23; on a closed 3-manifold with a given map to S³ (`MathlibExt.ArnoldSphere.arnold_closed_manifold`). As stated it leaves the linking number free and fails for some choice (`MathlibExt.KhesinAsymptoticLinking.not_forall_setup`), 2026-12-23 | 0 | none |
+| `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25` | helicity03mmj#theorem:2.5 | open for a general 3-manifold; proved on ℝ³ (`MathlibExt.AsymptoticLinking.asymptotic_linking`) and on S³ with any volume form (`MathlibExt.ArnoldSphere.arnold_sphere_paths`), 2026-12-23; on a closed 3-manifold with a given map to S³ (`MathlibExt.ArnoldSphere.arnold_closed_manifold`). As stated it leaves the linking number free and fails for some choice (`MathlibExt.KhesinAsymptoticLinking.not_forall_setup`), 2026-12-23. Corrected statement, not proved: `MathlibExt.KhesinCorrected.KhesinTheorem25Closed` | 0 | none |
 | `MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22` | helicity03mmj#theorem:2.2 | concluded | 0 | none |
 | `MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1` | cspaper#theorem:1 | open | 0 | none |
 | `MathlibExt.Tetrahedron.KunibaOkado.KOQuantumTetrahedron` | arxiv-1208.1586v4#equation:2.40 | concluded | 0 | none |
@@ -30,7 +30,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36` | arxiv-hep-th-9310164v2#proposition:3.6 | concluded | 0 | none |
 | `QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA.DrinfeldKohnoCited` | drinfeld1991-quasitriangular#theorem:A | concluded | 1 | none |
 | `QOU.BraidsAndKnots.JohanssonBesselEdge.JohanssonLemma39` | arxiv-math-9906120v3#lemma:3.9 | open | 1 | none |
-| `QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2` | arxiv-2211.08164v2#theorem:2 | open; as stated it leaves ℓ(nP) free and fails for some choice, given a genus 3 surface with an orbit of 24 points (`QOU.BringsSurface.ReyesCaroccaWeierstrass.not_reyesCaroccaThm2`), 2026-12-23 | 1 | none |
+| `QOU.BringsSurface.ReyesCaroccaWeierstrass.ReyesCaroccaThm2` | arxiv-2211.08164v2#theorem:2 | open; as stated it leaves ℓ(nP) free and fails for some choice, given a genus 3 surface with an orbit of 24 points (`QOU.BringsSurface.ReyesCaroccaWeierstrass.not_reyesCaroccaThm2`), 2026-12-23. Corrected statement, not proved: `QOU.BringsSurface.ReyesCaroccaCorrected.ReyesCaroccaThm2` | 1 | none |
 | `QOU.Core.YekutieliZhangReesDualizing.YekutieliZhangThm62` | arxiv-math-9804005v3#theorem:6.2 | open | 0 | none |
 | `QOU.Eightfold.ButruilleNK.ButruilleThm1` | arxiv-math-0612655v1#theorem:1 | open | 0 | none |
 | `QOU.FluidDynamics.DeTurckGluck.DeTurckGluckR3` | 0406276v1#theorem:7 | open | 0 | none |
