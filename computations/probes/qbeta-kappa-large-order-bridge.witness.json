@@ -3,12 +3,12 @@
   "description": "Resurgence large-order (bridge-equation) probe of the 4_1 Ohtsuki rungs kappa_5/kappa_6 past the exact-kappa_4 frontier: solve the leading one-instanton (S, beta) form on exact rung pairs with the C1-stabilized A, predict kappa_5/kappa_6 with A-spread bands, and invert the observed rungs for (A, beta) (audit item 6, G2+C3).",
   "audit_only": true,
   "tier": "structural-exact (kappa_1..kappa_4 closed forms) + numerical (leading large-order form; order-limited; hypothesis-class test, no value fit)",
-  "computedAt": "2026-12-23T06:26:50.854332+00:00",
-  "commitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "computedAt": "2026-12-23T13:10:08.237341+00:00",
+  "commitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_kappa_large_order_bridge_probe.py",
-  "scriptHash": "7bd37a6e94ef",
+  "scriptHash": "3cf49fe2dbb0",
   "assertions": [
     {
       "name": "kappa_1_4_exact_match_witness",
@@ -84,7 +84,7 @@
   ],
   "allPassed": true,
   "parameters": {
-    "compute_dps": 60,
+    "compute_dps": 70,
     "large_order_form": "kappa_n ~ (S/pi)*Gamma(n+beta)/A^(n+beta) (leading; a_1 subleading REPORTED as diagnostic, never fitted)",
     "normalization": "A in the 1/N variable (same as C1 and the predecessor ratio formula; /2pi for 2pi/N)",
     "beta_alpha_convention": "beta (large-order) = alpha (C1 Borel branch exponent); binomial-expansion identity, asserted",
@@ -324,7 +324,7 @@
     "budget_machinery": "computations/probes/qbeta_qsqrt3_borel_pslq_probe.py (C2)",
     "next": "bridge-equation arithmetic (Ecalle; Garoufalidis-Gu-Marino 4_1 Stokes structure over Q(sqrt(-3))) to generate kappa_5 exactly, or a higher-precision ladder extraction (~17+ trusted digits) to clear the PSLQ entropy wall"
   },
-  "scriptCommitSha": "03f93780e7d4ab3d981490dbc0894d6f155c4a13",
+  "scriptCommitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

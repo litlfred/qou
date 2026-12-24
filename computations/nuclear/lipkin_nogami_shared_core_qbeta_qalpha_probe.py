@@ -1221,6 +1221,12 @@ def main() -> int:
         qb_1013_two_mass_pct: list[mp.mpf] = []
         qb_1013_two_mass_kev: list[mp.mpf] = []
         qb_1013_exo = 0
+        # Binding-table reading of the same decays: Q = Q_n + B(daughter) - B(parent) + dB_e, with B this
+        # arm's own binding column. The production rows of ACCURACY.md print this one (owner card
+        # 2026-12-24, "Use the binding table").
+        qb_1013_two_mass_exo = 0
+        qb_1009_two_mass_pct: list[mp.mpf] = []
+        qb_1009_two_mass_kev: list[mp.mpf] = []
         qb_1009_pct: list[mp.mpf] = []
         qb_1009_kev: list[mp.mpf] = []
         qb_odd_pct: list[mp.mpf] = []
@@ -1239,7 +1245,11 @@ def main() -> int:
             qb_1013_two_mass_kev.append(abs(qp_2m - qe) * thousand)
             if qp > zero:
                 qb_1013_exo += 1
+            if qp_2m > zero:
+                qb_1013_two_mass_exo += 1
             if in_1009:
+                qb_1009_two_mass_pct.append(abs(qp_2m - qe) / qe * hundred)
+                qb_1009_two_mass_kev.append(abs(qp_2m - qe) * thousand)
                 qb_1009_pct.append(rp)
                 qb_1009_kev.append(ek)
                 if aa % 2 == 1:
@@ -1311,6 +1321,10 @@ def main() -> int:
             "wkb_6_emitter_mean_abs_dex": fmt(_mean(abs_dex_bcs)),
             "qbeta_1013_two_mass_subtraction_median_pct": fmt(_median(qb_1013_two_mass_pct)),
             "qbeta_1013_two_mass_subtraction_median_abs_keV": fmt(_median(qb_1013_two_mass_kev)),
+            "qbeta_1013_two_mass_subtraction_exothermic_count": qb_1013_two_mass_exo,
+            "qbeta_1009_two_mass_subtraction_median_pct": fmt(_median(qb_1009_two_mass_pct)),
+            "qbeta_1009_two_mass_subtraction_median_abs_keV": fmt(_median(qb_1009_two_mass_kev)),
+            "qbeta_1009_two_mass_subtraction_mean_abs_keV": fmt(_mean(qb_1009_two_mass_kev)),
             "qbeta_1013_unified_median_pct": fmt(_median(qb_1013_pct)),
             "qbeta_1013_unified_median_abs_keV": fmt(_median(qb_1013_kev)),
             "qbeta_1013_unified_mean_abs_keV": fmt(_mean(qb_1013_kev)),
