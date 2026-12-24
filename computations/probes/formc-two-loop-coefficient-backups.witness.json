@@ -1,25 +1,49 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-13T13:58:11.403905+00:00",
-  "commitSha": "b1ae8b16abcf8e7f0dca83f2e951ec784a833909",
-  "assertions": [],
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T17:31:57.177206+00:00",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "assertions": [
+    {
+      "name": "C_formc_solves_the_cubic",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-70"
+    },
+    {
+      "name": "B1_planar_cs_solves_the_cubic",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-70"
+    },
+    {
+      "name": "B2_zagier_L3_solves_the_cubic",
+      "computed": "2.1084395886461046449e-81",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-70"
+    }
+  ],
   "allPassed": true,
   "durationMs": 3,
   "computation": "formc-two-loop-coefficient-backups",
   "scriptFile": "formc_two_loop_coefficient_backups_probe.py",
-  "scriptHash": "3037c6634e22",
-  "scriptCommitSha": "a789dc6114998f1c5231542849bd6954cc21990b",
+  "scriptHash": "5f5c982882af",
+  "scriptCommitSha": "3a5e5c740834a1d2cb75ef06a79b5e6261b9d316",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "mpmath": "1.4.1",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -92,5 +116,7 @@
         "half_log_inv_x": "9.21034037197618273607196581874"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

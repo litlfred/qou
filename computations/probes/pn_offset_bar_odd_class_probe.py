@@ -103,8 +103,12 @@ def _f_pn(q, eps):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     _started = time.monotonic()
-    mp.dps = DPS
     # `q_parameter.Q` is a float64 and would cap every figure below at 17
     # significant digits; the 50-digit anchor is what the corpus computes at.
     q = Q_MP

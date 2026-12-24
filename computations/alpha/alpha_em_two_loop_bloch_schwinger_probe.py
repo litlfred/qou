@@ -24,6 +24,7 @@ from pathlib import Path as _Path_alpha_home  # noqa: E402
 _sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
 import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
 from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+from qou_substrate import library as _library  # noqa: E402  (CODATA 2018 control value)
 
 import sys
 from pathlib import Path
@@ -46,6 +47,7 @@ from mpmath import mpf, fabs, sqrt, log, polylog, zeta  # noqa: E402
 mp.mp.dps = max(mp.mp.dps, 80)
 
 import sympy as sp  # noqa: E402
+from exact_algebraic import schwinger_branch  # noqa: E402
 import hecke_core_symbolic as hcs  # noqa: E402
 from q_parameter import q_at, q_muon_at  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
@@ -145,12 +147,11 @@ def _qbal(n: int, qv: mpf) -> mpf:
 def _solve_two_loop_cubic(t_em: mpf, h_norm: mpf, h_hecke: mpf, c2_add: mpf) -> mpf:
     """Solve 1/alpha = T_EM + alpha * H * (1 - h^2 * alpha) + c2_add * alpha^2 for alpha > 0,
     i.e. (c2_add - H * h^2) * alpha^3 + H * alpha^2 + T_EM * alpha - 1 = 0.
+
+    Certified perturbative branch isolated via interval arithmetic (exact_algebraic, sdx8).
     """
-    c3 = c2_add - h_norm * (h_hecke ** 2)
-    return mp.findroot(
-        lambda a: c3 * (a ** 3) + h_norm * (a ** 2) + t_em * a - mpf(1),
-        mpf(1) / t_em,
-    )
+    c_eff = (h_hecke ** 2) - c2_add / h_norm
+    return schwinger_branch(t_em, h_norm, c_eff, s=1)
 
 
 def evaluate_pin(pin_name: str, qv: mpf, c22: mpf, sig22: mpf, c18: mpf, sig18: mpf) -> dict:
@@ -181,9 +182,9 @@ def evaluate_pin(pin_name: str, qv: mpf, c22: mpf, sig22: mpf, c18: mpf, sig18: 
     c2_sigma = sig22 / (a_form_b ** 2)
 
     # CS tower arms (per qou-aemx multi-arm discipline)
-    cs_trunc_expr = hcs.alpha_em_inv_sym()
+    cs_order2_expr = hcs.alpha_em_inv_sym()
     cs_exact_expr = hcs.alpha_em_inv_sym_exact()
-    cs_trunc = mpf(str(cs_trunc_expr.evalf(85, subs={hcs.q: sp.Float(qv, 85)})))
+    cs_order2 = mpf(str(cs_order2_expr.evalf(85, subs={hcs.q: sp.Float(qv, 85)})))
     cs_exact = mpf(str(cs_exact_expr.evalf(85, subs={hcs.q: sp.Float(qv, 85)})))
 
     # Weight-3 Bloch-B_3(C) trilogarithm defect Delta_B3(q) = zeta(3) - Li_3(q^-2)
@@ -253,8 +254,8 @@ def evaluate_pin(pin_name: str, qv: mpf, c22: mpf, sig22: mpf, c18: mpf, sig18: 
             "Form_A_err_codata2022_ppb": fmt((inv_form_a - c22) / c22 * (mpf(10) ** 9)),
             "Form_B_cubic_alpha_inv": fmt(inv_form_b),
             "Form_B_err_codata2022_ppb": fmt((inv_form_b - c22) / c22 * (mpf(10) ** 9)),
-            "CS_tower_order2_alpha_inv": fmt(cs_trunc),
-            "CS_tower_order2_err_codata2022_ppb": fmt((cs_trunc - c22) / c22 * (mpf(10) ** 9)),
+            "CS_tower_order2_alpha_inv": fmt(cs_order2),
+            "CS_tower_order2_err_codata2022_ppb": fmt((cs_order2 - c22) / c22 * (mpf(10) ** 9)),
             "CS_tower_all_orders_alpha_inv": fmt(cs_exact),
             "CS_tower_all_orders_err_codata2022_ppb": fmt((cs_exact - c22) / c22 * (mpf(10) ** 9)),
         },
@@ -278,7 +279,7 @@ def main() -> int:
     ae = _codata.codata("inverse fine-structure constant")
     c22 = mpf(ae.value_str)
     sig22 = mpf(ae.uncertainty_str)
-    c18 = _ALPHA_EM_INV
+    c18 = mp.mpf(_library.exact("inverse-fine-structure-constant", entry="codata-2018"))  # ALPHA_EM_INV is CODATA 2022 since 2026-12-22
     sig18 = mpf("0.000000021")
 
     sym_res = verify_symbolic_four_topology_emfermionloop()

@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions.RegionSubsetConf
 import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge.KzGaugeOfBraidConj
 import QOU.Transcendental.MathlibExt.PathLebesgue
 import QOU.Transcendental.MathlibExt.PathLebesgue.MemOfLocally
 import Mathlib.Data.Fin.Tuple.Sort

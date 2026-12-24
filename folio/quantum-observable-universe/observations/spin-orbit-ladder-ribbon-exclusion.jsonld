@@ -25,7 +25,7 @@
     "spin-orbit",
     "ribbon-twist"
   ],
-  "leanRef": "qou:QOU.MassTheory.SpinOrbitLadder.ribbon_inversion_iff",
+  "leanRef": "qou:QOU.MassTheory.SpinOrbitLadder.spin_orbit_ladder",
   "text": "spin-orbit-ladder-ribbon-exclusion.md",
   "leanSource": "spin-orbit-ladder-ribbon-exclusion.lean",
   "provenance": "authored"

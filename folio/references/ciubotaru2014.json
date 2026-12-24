@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "ciubotaru2014",
+  "library": {
+    "docId": "arxiv-1409.0902v1",
+    "dir": "library/arxiv-1409.0902v1",
+    "pdf": "library/arxiv-1409.0902v1/1409.0902v1.pdf",
+    "stage": "candidates",
+    "pages": 31,
+    "sections": 51,
+    "arxiv": "1409.0902v1"
+  },
   "type": "article",
   "title": "Cocenters and representations of affine Hecke algebra",
   "author": [
@@ -21,5 +30,5 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1409.0902",
-  "note": "arXiv:1409.0902. Held in full at library/arxiv-1409.0902v1/ (ingested 2026-11-25). Title, authors read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory. Preprint; the arXiv record carries no journal reference or DOI, and none is added here (not verified)."
+  "note": "arXiv:1409.0902. Held in full at library/arxiv-1409.0902v1/ (ingested 2026-11-25). Title, authors read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory. Preprint; the arXiv record carries no journal reference or DOI, and none is added here (not verified). PDF library/arxiv-1409.0902v1/."
 }

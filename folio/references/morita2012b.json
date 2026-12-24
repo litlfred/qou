@@ -5,9 +5,9 @@
     "docId": "arxiv-1205.1453v2",
     "dir": "library/arxiv-1205.1453v2",
     "pdf": "library/arxiv-1205.1453v2/1205.1453v2.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 12,
-    "sections": 4,
+    "sections": 7,
     "arxiv": "1205.1453v2"
   },
   "type": "article",

@@ -76,11 +76,13 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 FAILURES: list[str] = []
 CHECKS = 0
+RESULTS: list[tuple[str, bool]] = []
 
 
 def check(label: str, ok: bool, detail: str = "") -> None:
     global CHECKS
     CHECKS += 1
+    RESULTS.append((label, bool(ok)))
     print(f"  [{'ok  ' if ok else 'FAIL'}] {label}")
     if detail:
         for line in detail.splitlines():
@@ -303,6 +305,8 @@ def main() -> int:
     print(f"{CHECKS - len(FAILURES)}/{CHECKS} checks pass")
 
     w = WitnessBuilder("bring-h1-tangent-ci-route-and-v4-on-32", engine="exact-rational")
+    for label, ok in RESULTS:
+        w.add_assertion(label, ok, True)
     out = w.save(
         {
             "q0Anchor": "independent",

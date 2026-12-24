@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2021",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`prop:qou-is-ccc` introduces M₀ (the descended universe, as in `def:jet-horizon`) and the brane tower A_k, and a boundary object of an aeon is written 𝒴 instead of 𝒮 (𝒮_b), in…",
+  "decides": "`prop:qou-is-ccc` introduces M₀ (the descended universe, as in `def:jet-horizon`) and the brane tower A_k, and a boundary object of an aeon is written 𝒴 instead of 𝒮 (𝒮_b), in…",
+  "statement": "`prop:qou-is-ccc` introduces M₀ (the descended universe, as in `def:jet-horizon`) and the brane tower A_k, and a boundary object of an aeon is written 𝒴 instead of 𝒮 (𝒮_b), in `def:aeon-boundary`, `conj:aeon-boundary-inheritance`, the CMB functor, `prop:qou-is-ccc` and its proof, so 𝒮 no longer names a boundary object. 𝒴 was unused in the corpus (𝓑 is taken by Borromean rings, the Borel transform and phase boundaries). The big bang state keeps 𝒮₀, the bundle initial condition, unchanged.",
+  "topics": [
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1677",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1677"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "PR (CCC boundary notation)"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1677"
+    }
+  ],
+  "summary": "`prop:qou-is-ccc` introduces M₀ (the descended universe, as in `def:jet-horizon`) and the brane tower A_k, and a boundary object of an aeon is written 𝒴 instead of 𝒮 (𝒮_b), in…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1677",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

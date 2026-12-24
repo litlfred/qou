@@ -138,6 +138,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 WITNESS_OUT = HERE / "bring-cubic-monodromy-probe.witness.json"
 
@@ -411,7 +412,8 @@ def _segment(z_from, z_to, n):
 def numeric_monodromy(exact: dict) -> dict:
     """Six loops from a common base point; read the permutations off."""
     coeffs = [mp.mpf(c) for c in discriminant_int_coeffs()]
-    bps = list(mp.polyroots(coeffs, maxsteps=200, extraprec=300))
+    # the branch points are the roots of an integer polynomial: exact cuts (exact_algebraic, sdx8)
+    bps = all_roots_mp([int(c) for c in discriminant_int_coeffs()])
     bps.sort(key=lambda w: (mp.nstr(w.real, 20), mp.nstr(w.imag, 20)))
 
     sep_bp = min(abs(bps[i] - bps[j])

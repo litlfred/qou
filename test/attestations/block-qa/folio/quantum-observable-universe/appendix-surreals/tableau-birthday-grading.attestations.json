@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/tableau-birthday-grading",
+    "path": "folio/quantum-observable-universe/appendix-surreals/tableau-birthday-grading"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "acc3bb9eebdb",
+          "ts": "fb693ef1aa6a",
+          "lean": "1928ec3242f4",
+          "lean_statement": "e703a535a062"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane1-chirality-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb36b87087dbcd3340c2fe8baad680adf3ce61ee",
+        "evidence": "Lean QOU.AppendixSurreals.tableau_birthday_grading, items 1-3",
+        "notes": "Read statement, proof and Lean. Item 1 = birthdayPart_eq (single degree n-1); item 2 = birthdayPart_eq_iff (sums equal and degrees equal or sum zero); item 3 = birthdayPart_ne_of_stabilise (k+1 vs k+2 boxes, nonzero sum). The proof explains why: the birthday is the sign-sequence length n-1. The closing paragraph on the Jones polynomial is a reading, not part of the statement."
+      }
+    ]
+  }
+}

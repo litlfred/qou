@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T17:31:42Z",
+        "reviewed_sha": "75fc6d499fdedb01e5f14232ee9ac5697c3ad202",
+        "field_hash": {
+          "md": "23c172c46514",
+          "ts": "e07be9218cb2",
+          "proof_md": "fe5e48d804d1"
+        },
+        "result": "pass",
+        "evidence": "PASS. Text only changed since the pass at 762a74d693; the Lean is identical to the version compiled there (axioms: propext, Classical.choice, Quot.sound). Changes read: (1) the citation names Lemma 2.3 of kauffman1987, which is the lemma that gives type II invariance from AB = 1 and d = -A^2 - A^{-2}. (2) eps_01 is now written ell in the proof of item 2; the nine equations, the matrix of w, u + v = ell^2 + m^2 - 2pn and D = pn - ell m were compared with the previous version and with kauffman_certificate, and are correct. (3) The coefficient of equation (2) is kappa. (4) The first argument for item 2 now ends with the localisation at delta^2 - 4, which is correct: R embeds there when delta^2 - 4 is not a zero divisor, and a^2 - b^2 is invertible there since its square is delta^2 - 4. The text says that the second argument proves (4) over every commutative ring, as the Lean does. All other checks in the first verdict still hold."
+      }
+    ]
+  }
+}

@@ -16,10 +16,14 @@ For each, report the local minima, the metastable confined states (no
 zero-energy allowed move to a lower confined state, interior free) and the
 gaps, as in Lean QOU.Optimization.CollisionBarrier.
 
-Arithmetic.  scipy's float LP is used ONLY to guess which dual constraints are
-tight.  mu* and g* are then solved from that active set in mpmath at 40 digits
-and certified there: dual feasibility on every state, and a primal mixture on
-the active states with the same value.  If certification fails the probe stops.
+Arithmetic.  The mixture LP is solved in mpmath at 60 digits by
+pyhecke.lp_dual_solver.solve_gram_cover_lp (two-phase simplex, no float solver),
+with the row sum x = 1 written as sum x >= 1 and -sum x >= -1; then
+g* = y[sum >= 1] - y[-sum >= -1] and mu* is the rest of y.  The pair is checked
+again here from its definition: g(mu*) = min_s c(s) - mu*.chi(s), and the primal
+mixture is feasible with the same value.  The range of each multiplier over the
+optimal dual face comes from the same solver, applied to the dual restricted to
+that face.  If a check fails the probe stops.
 
 Systems as before: A = 1 (V^k in H_3, LP over k = 1..KMAX1, landscape k = 0..KMAX1)
 and the 3-particle open chain (k_i in 1..6, m_b in 1..3, reading 3 on the
@@ -42,6 +46,10 @@ import collision_tunnelling_landscape_probe as T  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 TOL = mp.mpf("1e-25")
+LP_DPS = 60
+SUPP_TOL = mp.mpf("1e-30")    # a primal weight or multiplier above this is in the support
+CERT_TOL = mp.mpf("1e-30")    # primal = dual, and feasibility, to this
+FACE_SLACK = mp.mpf("1e-35")
 
 
 def chars1(k):
@@ -63,23 +71,9 @@ def job3(s):
     return s, ch, 2 * sum(k) + 4 * sum(m)
 
 
-def _lp(states, chi, cost, obj=None, gmin=None):
-    """float LP used only to locate a dual point; returns (mu, g, primal weights)."""
-    import numpy as np  # noqa: PLC0415  (search only; everything reported is recomputed in mpmath)
-    from scipy.optimize import linprog  # noqa: PLC0415
-    nc = len(chi[states[0]])
-    A = np.array([[float(x) for x in chi[s]] + [1.0] for s in states])
-    b = np.array([float(cost[s]) for s in states])
-    c = np.zeros(nc + 1)
-    if obj is None:
-        c[-1] = -1.0
-        res = linprog(c, A_ub=A, b_ub=b, bounds=[(0, None)] * nc + [(None, None)], method="highs")
-    else:
-        i, sgn = obj
-        c[i] = sgn
-        res = linprog(c, A_ub=A, b_ub=b, bounds=[(0, None)] * nc + [(gmin, None)], method="highs")
-    assert res.status == 0, res.message
-    return res.x[:nc], res.x[nc], -res.ineqlin.marginals
+def _solve(c, G, b):
+    from pyhecke.lp_dual_solver import solve_gram_cover_lp  # noqa: PLC0415
+    return solve_gram_cover_lp(c, G, b, dps=LP_DPS)
 
 
 def dual_value(mu, states, chi, cost):
@@ -87,27 +81,61 @@ def dual_value(mu, states, chi, cost):
     return min(cost[s] - mp.fsum(m * x for m, x in zip(mu, chi[s])) for s in states)
 
 
-def certified_dual(states, chi, cost):
-    """Dual optimum, certified in mpmath: a dual-feasible (mu, g) and a primal-feasible mixture
-    whose values agree to `bound_gap`.  Also the range of each multiplier over the optimal face."""
+@mp.workdps(LP_DPS)
+def face_range(i, chi, cost, states, g):
+    """Range of mu_i over the optimal dual face {mu >= 0 : mu.chi(s) <= c(s) - g for all s}.
+
+    By LP duality, max mu_i = min sum_s x_s (c(s) - g) s.t. sum_s x_s chi_k(s) >= delta_ki,
+    x >= 0, and max(-mu_i) is the same LP with -delta_ki: two gram-cover LPs with one row per
+    constraint, not one row per state.  An infeasible primal means mu_i is unbounded."""
     nc = len(chi[states[0]])
-    muf, gf, xw = _lp(states, chi, cost)
-    mu = [mp.mpf(repr(max(0.0, float(v)))) for v in muf]
+    # c(s) - g is negative on cheap unconfined states.  FACE_SLACK keeps the face non-empty
+    # when g carries rounding in its last digits.
+    slack = [cost[s] - g + FACE_SLACK for s in states]
+    G = [[chi[s][k] for s in states] for k in range(nc)]
+
+    def value(sgn):
+        return mp.mpf(_solve(slack, G, [mp.mpf(sgn if k == i else 0) for k in range(nc)])["primal_obj"])
+
+    try:
+        hi = value(1)
+    except ValueError as exc:
+        if "infeasible" not in str(exc):
+            raise
+        hi = mp.inf
+    return -value(-1), hi
+
+
+@mp.workdps(LP_DPS)
+def certified_dual(states, chi, cost):
+    """Exact dual optimum: a dual-feasible (mu, g) and a primal-feasible mixture whose values
+    agree to CERT_TOL, evaluated at LP_DPS digits.  Also the range of each multiplier over the optimal face."""
+    nc, n = len(chi[states[0]]), len(states)
+    G = [[chi[s][i] for s in states] for i in range(nc)]
+    G += [[mp.mpf(1)] * n, [mp.mpf(-1)] * n]
+    b = [mp.mpf(0)] * nc + [mp.mpf(1), mp.mpf(-1)]
+    sol = _solve([mp.mpf(cost[s]) for s in states], G, b)
+    y = [mp.mpf(v) for v in sol["y_star"]]
+    xw = [mp.mpf(v) for v in sol["x_star"]]
+    mu, g_row = y[:nc], y[nc] - y[nc + 1]
     g = dual_value(mu, states, chi, cost)
-    act = [states[i] for i in range(len(states)) if xw[i] > 1e-12]
-    x = [mp.mpf(repr(float(xw[states.index(s)]))) for s in act]
-    tot = mp.fsum(x)
-    x = [xi / tot for xi in x]
+    act = [s for s, v in zip(states, xw) if v > SUPP_TOL]
+    x = [v for v in xw if v > SUPP_TOL]
     worst_primal = min(mp.fsum(x[j] * chi[s][i] for j, s in enumerate(act)) for i in range(nc))
     pv = mp.fsum(x[j] * cost[s] for j, s in enumerate(act))
-    supp = [i for i in range(nc) if mu[i] > mp.mpf("1e-12")]
-    face = {}
-    for i in supp:
-        lo = _lp(states, chi, cost, (i, 1.0), float(gf) - 1e-9)[0][i]
-        hi = _lp(states, chi, cost, (i, -1.0), float(gf) - 1e-9)[0][i]
-        face[i] = (lo, hi)
+    assert abs(g - g_row) < CERT_TOL and abs(pv - g) < CERT_TOL, (g, g_row, pv)
+    assert worst_primal > -CERT_TOL and abs(mp.fsum(x) - 1) < CERT_TOL
+    supp = [i for i in range(nc) if mu[i] > SUPP_TOL]
+    with Pool(min(4, len(supp))) as pool:
+        face = dict(zip(supp, pool.starmap(face_range, [(i, chi, cost, states, g) for i in supp])))
+    duals = {"lp_form": "gram-cover", "backend": sol["backend"],
+             "input_precision": sol["input_precision"],
+             "y_star": [mp.nstr(v, 30) for v in mu], "y0_star": mp.nstr(g_row, 30),
+             "active_set": supp, "primal_obj": mp.nstr(pv, 30), "dual_obj": mp.nstr(g, 30),
+             "duality_gap": mp.nstr(abs(pv - g), 5)}
     return mu, g, supp, act, x, {"primal_value": pv, "bound_gap": pv - g,
-                                 "worst_primal_constraint": worst_primal, "face": face}
+                                 "worst_primal_constraint": worst_primal, "face": face,
+                                 "lp_duals": duals}
 
 
 def analyse(label, states_lp, states, chi, cost, nbrs, names):
@@ -119,8 +147,9 @@ def analyse(label, states_lp, states, chi, cost, nbrs, names):
            "certificate": {"primal_value": mp.nstr(cert["primal_value"], 20),
                            "bound_gap": mp.nstr(cert["bound_gap"], 5),
                            "worst_primal_constraint": mp.nstr(cert["worst_primal_constraint"], 5),
-                           "multiplier_range_on_optimal_face": {names[i]: [repr(float(a)), repr(float(b))]
+                           "multiplier_range_on_optimal_face": {names[i]: [mp.nstr(a, 20), mp.nstr(b, 20)]
                                                                 for i, (a, b) in cert["face"].items()}},
+           "lp_duals": cert["lp_duals"],
            "g_star": mp.nstr(g, 20), "ilp_value": int(ilp),
            "integrality_gap": mp.nstr(ilp - g, 20),
            "lp_mixture": [[str(s), mp.nstr(w, 15)] for s, w in zip(act, x)]}
@@ -190,7 +219,7 @@ def main() -> int:
     from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
     wb = WitnessBuilder("collision-lagrangian-height-probe", engine="python", start_time=t0)
     wb.set_description(
-        "LP dual multipliers of the reading-3 constraints (certified in mpmath), used as the penalty "
+        "LP dual multipliers of the reading-3 constraints (solved exactly in mpmath), used as the penalty "
         "weight and as the Lagrangian height c - mu*.chi of the collision landscape; local minima, "
         "metastable confined states and gaps with tunnelling. A=1 (V^k in H_3) and the 3-particle "
         "open chain, convention D, proton pin. Model units. Lean: QOU.Optimization.CollisionBarrier.")
@@ -201,6 +230,11 @@ def main() -> int:
     wb.add_parameter("A3_m_range", [1, 3])
     wb.add_data("A1", res1)
     wb.add_data("A3", res3)
+    for label, r in (("A1", res1), ("A3", res3)):
+        wb.add_assertion(name=f"{label}_lp_primal_equals_dual", computed=r["certificate"]["bound_gap"],
+                         expected="0", tolerance=mp.nstr(CERT_TOL, 3), unit="crossings",
+                         source="the primal mixture is feasible and g(mu*) = min_s c(s) - mu*.chi(s) "
+                                "is dual-feasible by construction, so equal values prove both optimal")
     print(f"witness -> {wb.save()}")
     return 0
 

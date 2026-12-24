@@ -26,7 +26,7 @@
   "defines": [
     "isotope-word"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.IsotopeWord",
+  "leanRef": "qou:QOU.BraidsAndKnots.IsotopeWord.isIsotope",
   "text": "isotope-word.md",
   "leanSource": "isotope-word.lean",
   "provenance": "authored"

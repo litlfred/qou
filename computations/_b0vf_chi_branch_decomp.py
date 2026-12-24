@@ -138,7 +138,8 @@ def chi_by_branch(Z, N, q_str, dps=50, verbose=True):
 def validate(atom_label, Z, N, witness_name):
     w = json.load(open(HERE / witness_name))
     q_str = w["q_0_50dps"]
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     chi_total, n = chi_by_branch(Z, N, q_str, dps=50)
     stored = {tuple(e["partition"]): mp.mpf(e["chi_lambda"])
               for e in w["by_partition"]}
@@ -172,7 +173,8 @@ def he4_full_check():
     import time as _t
     pw = json.load(open(HERE / "chi-helium-4-h12-at-q0-50dps.witness.json"))
     q_str = pw["q_0_50dps"]
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     print(f"=== ⁴He all-77 via branch decomposition (q0={q_str[:18]}…) ===")
     t0 = _t.time()
     chi_total, n = chi_by_branch(2, 2, q_str, dps=50)

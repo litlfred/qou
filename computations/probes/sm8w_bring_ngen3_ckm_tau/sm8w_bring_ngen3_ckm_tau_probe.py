@@ -30,10 +30,11 @@ for _rel in ("computations", "computations/substrate", "tools/qou-substrate/pyth
         sys.path.insert(0, _p)
 
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 WORK_DPS = 80
 OUT_DIGITS = 50
-mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
@@ -723,8 +724,9 @@ def main() -> int:
         log("4. Satellite C_{2,7}(4_1) Alexander/Burau, H_6(q0) Markov trace, & tau/e candidates")
 
         # 80-dps Vol(5_2) = 3 * D(y_1) where y_1^3 - 2 y_1^2 + 3 y_1 - 1 = 0, Im(y_1) > 0
-        roots_5_2 = mp.polyroots([mp.mpf(1), mp.mpf(-2), mp.mpf(3), mp.mpf(-1)], maxsteps=200, extraprec=40)
-        y1_5_2 = [r for r in roots_5_2 if mp.im(r) > mp.mpf("0.1")][0]
+        # exact root selector (milestone qou-sdx0): the upper-half-plane root of the Z-cubic
+        from exact_algebraic import upper_half_root
+        y1_5_2 = upper_half_root([1, -2, 3, -1]).approx()
         cubic_5_2_res = abs(y1_5_2 ** 3 - mp.mpf(2) * y1_5_2 ** 2 + mp.mpf(3) * y1_5_2 - mp.mpf(1))
         vol_5_2 = mp.mpf(3) * bloch_wigner_d(y1_5_2)
         # witness-copy-intentional: the SnapPy literature value of Vol(5_2) to 16 digits,
@@ -796,8 +798,8 @@ def main() -> int:
             dim_l, gens_l, invs_l = hoefsmit_generators_80dps(lam, q0)
             h6_reps[lam] = (dim_l, gens_l, invs_l)
             for i_g in range(1, 6):
-                quad = (gens_l[i_g] - q0 * mp.eye(dim_l)) * (gens_l[i_g] + q0_inv * mp.eye(dim_l))
-                axiom_err += mat_inf_norm(quad)
+                quad_mat = (gens_l[i_g] - q0 * mp.eye(dim_l)) * (gens_l[i_g] + q0_inv * mp.eye(dim_l))
+                axiom_err += mat_inf_norm(quad_mat)
             for i_g in range(1, 5):
                 br = gens_l[i_g] * gens_l[i_g + 1] * gens_l[i_g] - gens_l[i_g + 1] * gens_l[i_g] * gens_l[i_g + 1]
                 axiom_err += mat_inf_norm(br)

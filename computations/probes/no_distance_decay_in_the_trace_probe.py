@@ -119,6 +119,10 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()
+
 from hecke_characters import build_seminormal_matrices  # noqa: E402
 from nucleus_real_sdp import load_cost  # noqa: E402
 from pyhecke.atom import D_PN  # noqa: E402
@@ -130,14 +134,25 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 HF = float(_H)
 DPN = float(D_PN)
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
-SATURATION = {"far p-p": 0.659916, "far p-n": 0.640829, "far n-n": 0.625186}
+def _load_saturation() -> dict[str, float]:
+    import json as _json
+    from pathlib import Path as _Path
+    w_path = _Path(__file__).resolve().parent / "pairwise_ceiling_is_overstated_probe.witness.json"
+    sat = _json.loads(w_path.read_text(encoding="utf-8"))["data"]["saturation"]
+    return {
+        "far p-p": float(sat["far p-p"]),
+        "far p-n": float(sat["far p-n (pnn)"]),
+        "far n-n": float(sat["far n-n"]),
+    }
+
+
+SATURATION = _load_saturation()
 _B9 = None
 
 
@@ -193,6 +208,11 @@ def routings(d: float):
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     print("t7qv — there is no r^(s-1) distance decay in the Markov trace")
 

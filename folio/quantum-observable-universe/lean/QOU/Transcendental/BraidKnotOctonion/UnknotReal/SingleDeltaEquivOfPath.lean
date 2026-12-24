@@ -29,7 +29,7 @@ def tri (A B C : R3) : Polygon ℝ R3 := ⟨2, le_rfl, ![A, B, C]⟩
 abbrev det01 (U W : R3) : ℝ := det01R U W
 
 theorem single_deltaEquiv_of_path {N : ℕ} (V : unitInterval → Fin (N + 3) → R3)
-    (hV : Continuous V) (hs : ∀ t, (polyOf (V t)).IsSimple) (t t' : unitInterval) :
+    (hV : Continuous V) (hs : ∀ t, (polyOf ℝ (V t)).IsSimple) (t t' : unitInterval) :
     DeltaEquiv (PolygonalLink.single _ (hs t)) (PolygonalLink.single _ (hs t')) := by
   refine PolygonalLink.deltaEquiv_of_preconnected (k := 1) (N := fun _ => N)
     (fun x _ => V x) (fun _ => hV) (fun x => ⟨PolygonalLink.single _ (hs x), rfl, fun _ => rfl⟩)

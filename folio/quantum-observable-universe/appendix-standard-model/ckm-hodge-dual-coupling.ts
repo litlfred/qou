@@ -2,7 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:ckm-hodge-dual-coupling",
-  tracking: ["qou-jyhx", "qou-cfkj", "qou-89sw"],
+  tracking: ["qou-jyhx", "qou-cfkj"],
   title: "Hodge-dual coupling: the up/down flip carries the vacuum algebra onto its orientation reversal",
   lean: {
     ref: "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise",
@@ -13,6 +13,7 @@ export default conjecture({
     "prop:bring-harmonic-types",
     "prop:hypercharge-sign-is-bring-orientation",
     "prop:transcription-fibre-rank-two",
+    "prop:ckm-fibre-is-h1-multiplicity-plane",
   ],
   cites: [
     "farkas-kra1992",
@@ -32,6 +33,11 @@ export default conjecture({
     "hodge",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Restated on owner card 2026-12-22 (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgDKFAs5q1Wfaso7UBZtYdgS), verbatim option \"Draft PR: both results\": bridge 2 is proved (prop:ckm-fibre-is-h1-multiplicity-plane, Lean `QOU/StandardModel/BringMultiplicityPlane.lean`), so the weighted-cup identification is no longer an interpretation step; bridge 1 is reworded as X = rJ, with the no-go for isometry images in rem:ckm-bridge-one-no-go. The premise itself is unchanged. Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-interpretation-step-2026-12-22 (79f7a1b0208). Beans qou-89sw, qou-cfkj; open part qou-jyhx.",
+    },
     {
       kind: "status",
       date: "2026-12-19",

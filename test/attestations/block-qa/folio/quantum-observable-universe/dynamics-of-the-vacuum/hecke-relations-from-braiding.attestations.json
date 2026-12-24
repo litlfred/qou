@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding",
-    "path": "folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding"
+    "id": "folio/quantum-observable-universe/dynamics-of-the-vacuum/hecke-relations-from-braiding",
+    "path": "folio/quantum-observable-universe/dynamics-of-the-vacuum/hecke-relations-from-braiding"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

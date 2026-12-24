@@ -135,7 +135,7 @@ def main() -> int:
     }
 
     results = {}
-    tolerance_ppm = 10.0  # 10 ppm = 1e-5 relative
+    tolerance_ppm = mpf(10)  # 10 ppm = 1e-5 relative
     any_pass = False
 
     for name, formula in conventions.items():
@@ -143,7 +143,7 @@ def main() -> int:
         print(f"  Convention: {name}")
         print("─" * 76)
         row = {"convention": name, "k_results": {}}
-        max_err_ppm = 0.0
+        max_err_ppm = mpf(0)
         passed_all = True
         for k in [2, 3, 4]:
             value = formula(k, q)
@@ -159,7 +159,7 @@ def main() -> int:
                 ok = True  # target is below precision floor — any value OK
                 ok_str = "n/a"
             else:
-                err_ppm = float(abs(value - target) / abs(target) * 1e6)
+                err_ppm = abs(value - target) / abs(target) * mpf("1e6")
                 ok = err_ppm <= tolerance_ppm
                 ok_str = "PASS" if ok else "FAIL"
                 if not ok:
@@ -168,22 +168,22 @@ def main() -> int:
                     max_err_ppm = err_ppm
             print(f"    k={k}: tr_M(p_k) = {mp.nstr(value, 14):>20}  "
                   f"target = {mp.nstr(target, 14):>14}  "
-                  f"err = {'         n/a' if err_ppm is None else f'{err_ppm:>12.2f}'} ppm  {ok_str}")
+                  f"err = {'         n/a' if err_ppm is None else f'{float(err_ppm):>12.2f}'} ppm  {ok_str}")
             row["k_results"][str(k)] = {
                 "computed": mp.nstr(value, 30),
                 "target": mp.nstr(target, 30),
-                "err_ppm": err_ppm,
+                "err_ppm": None if err_ppm is None else mp.nstr(err_ppm, 30),
                 "err_ppm_undefined_reason": (None if err_ppm is not None
                                              else "%s" % REASON_TEXT),
                 "passed": ok,
             }
         row["all_passed"] = passed_all
-        row["max_err_ppm"] = max_err_ppm
+        row["max_err_ppm"] = mp.nstr(max_err_ppm, 30)
         if passed_all:
             any_pass = True
-            print(f"    → ALL PASS (max err {max_err_ppm:.2f} ppm) — candidate Habiro element!")
+            print(f"    → ALL PASS (max err {float(max_err_ppm):.2f} ppm) — candidate Habiro element!")
         else:
-            print(f"    → FAIL (max err {max_err_ppm:.2f} ppm)")
+            print(f"    → FAIL (max err {float(max_err_ppm):.2f} ppm)")
         print()
         results[name] = row
 

@@ -68,6 +68,14 @@ theorem verticalHalfSpaceThrough_disjoint_plane (b c i : R × R) :
   rw [hpl, mul_zero] at hp
   exact lt_irrefl 0 hp
 
+/-- **The oriented half-space does not depend on the order of the ends of its edge.**
+Both factors of `sarea b c i * sarea b c (p 0, p 1)` change sign under the swap. -/
+theorem verticalHalfSpaceThrough_swap (b c i : R × R) :
+    verticalHalfSpaceThrough c b i = verticalHalfSpaceThrough b c i := by
+  ext p
+  simp only [verticalHalfSpaceThrough, Set.mem_setOf_eq, sarea_swap b c i,
+    sarea_swap b c (p 0, p 1), neg_mul_neg]
+
 end Order
 
 end QOU.Core.SignedAreaVerticalPlane
