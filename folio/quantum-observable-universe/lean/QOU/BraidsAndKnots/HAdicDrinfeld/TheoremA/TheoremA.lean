@@ -198,7 +198,8 @@ theorem exists_isAssociator (hN : 2 ≤ N) (hc : c ^ N = 0) {R : (U ⊗[k] U)ˣ}
     rwa [← assoc3_eq' (ofLie t hs ht) hc] at this
 
 /-- **Uniqueness in Theorem A, modulo `c^N`.** Two solutions for the same `R = exp(c t / 2)` differ by a twist by a
-symmetric invariant normalised `F ≡ 1` modulo `c`. -/
+symmetric invariant normalised `F ≡ 1` modulo `c`. Both are assumed `≡ 1` modulo `c`; Drinfeld derives this from the
+counit condition over a field. -/
 theorem isAssociator_unique (hN : 1 ≤ N) (hc : c ^ N = 0) {R : (U ⊗[k] U)ˣ}
     (hR : (R : U ⊗[k] U) = rHalf t N c) {Φ Φ' : (T3 k U)ˣ}
     (h : IsAssociator (ofLie t hs ht) (counit k L) R Φ)

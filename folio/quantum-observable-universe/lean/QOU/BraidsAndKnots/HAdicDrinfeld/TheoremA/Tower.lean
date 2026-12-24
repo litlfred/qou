@@ -158,9 +158,7 @@ variable {t}
 include hs ht in
 /-- **Theorem A along a tower, existence.** There is one compatible family `Φ ≡ 1` modulo `c` that, at every level,
 commutes with the iterated coproduct and satisfies the pentagon, the counit condition and both hexagons for
-`R = exp(c t / 2)`. The paper also speaks of an antipode, which this statement does not construct.
-
-Cited result: drinfeld1991-quasitriangular#theorem:A -/
+`R = exp(c t / 2)`. This is the existence half of Drinfeld's Theorem A, for any Lie algebra over a `ℚ`-algebra. -/
 theorem exists_compatible_isAssociator (hT : CompatibleCasimir π t)
     (hρ : ∀ n, ρ n (c (n + 1)) = c n) (hc : ∀ n, c n ^ n = 0) {R : ∀ n, ((U n) ⊗[k n] (U n))ˣ}
     (hR : ∀ n, (R n : (U n) ⊗[k n] (U n)) = rHalf (t n) (n + 2) (c n)) :
@@ -179,9 +177,9 @@ theorem exists_compatible_isAssociator (hT : CompatibleCasimir π t)
   exact envMap3_eval_seriesTrunc (π n) (hT n) (hρ n) (h0 n) φ
 
 /-- **Theorem A along a tower, uniqueness.** Two compatible families of solutions for the same `R = exp(c t / 2)`, both
-`≡ 1` modulo `c`, differ by a compatible family of twists by symmetric invariants `≡ 1` modulo `c`.
-
-Cited result: drinfeld1991-quasitriangular#theorem:A -/
+`≡ 1` modulo `c`, differ by a compatible family of twists by symmetric invariants `≡ 1` modulo `c`. The hypotheses `h1`, `h1'` (`Φ, Φ' ≡ 1`
+modulo `c`) are not in Drinfeld's Theorem A. There they follow from the counit condition, because the units of an
+enveloping algebra over a field are scalars; that step is not proved here. -/
 theorem compatible_isAssociator_unique (hc : ∀ n, c n ^ n = 0)
     {R : ∀ n, ((U n) ⊗[k n] (U n))ˣ}
     (hR : ∀ n, (R n : (U n) ⊗[k n] (U n)) = rHalf (t n) (n + 2) (c n))
