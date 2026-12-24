@@ -101,3 +101,21 @@ count as net binding at r0 = 1.172 fm (`docs/audits/2026-12-24-finer-spacing.md`
 
 **Result.** The share has no derivation in the model now. Both its bulk value and its value at three neighbours
 are open, and the second cannot come from the first. Deriving the share is the gap, not choosing a rule for it.
+
+## The octahedron exponent (pipeline item 2)
+
+**What is already proved.** `QOU/Nuclear/OctahedralShelling.lean` (thread "Derive the octahedral binding term",
+2026-12-07) proves a conditional result. Suppose a cell's weight is a product over its vertices, taken in any
+order, of a factor that depends on how many earlier vertices each one touches (the class `ShellingProductWeight`,
+which has no instance). Suppose also that the edge weight is b, the face weight bρ and the tetrahedron weight bρ².
+Then the octahedron's weight is forced to bρ⁴ (`shelling_oct_weight`), and the weight bρ² by dimension is excluded.
+`ACCURACY.md` row A6 records that the face and tetrahedron pattern alone does not force the exponent. The exponent
+is therefore open in exactly one place: whether weights are built vertex by vertex. The tetrahedron's ρ² is not
+derived either.
+
+**What the choice costs.** At q₀, ρ = 1.2204, so bρ⁴ = 5.053 MeV and bρ² = 3.393 MeV. In the bulk there is one
+octahedron per nucleon, with cap 1/4, so the two readings differ by 0.415 MeV per nucleon in the volume energy.
+That is 2.7 % of a_vol, and it is larger than the whole remaining bulk residual of 0.09 to 0.13 MeV per nucleon.
+A nucleus with A ≤ 5 has no octahedron, so the choice does not touch the alpha particle. The residual is a
+diagnosis and does not choose between the readings. Deriving the vertex-by-vertex rule, or ruling it out, would
+settle a term four times the size of the remaining bulk gap.
