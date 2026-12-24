@@ -12542,3 +12542,4 @@ import QOU.StandardModel.NTableWave4F16F6F2F19N63Closures
 import QOU.Nuclear.N44AndN69AlgebraicClosures
 import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
 import QOU.StandardModel.NTableWave5HardRootsWaveA
+import QOU.Nuclear.SuperheavyAlphaChainsAndSeparation
