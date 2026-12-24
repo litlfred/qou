@@ -24,7 +24,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `MathlibExt.CitedLattice.WatsonFCC` | arxiv-1004.1435v1#display:p4-watson | open | 0 | none |
 | `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25` | helicity03mmj#theorem:2.5 | open for a general 3-manifold; proved on ℝ³ (`MathlibExt.AsymptoticLinking.asymptotic_linking`) and on S³ with any volume form (`MathlibExt.ArnoldSphere.arnold_sphere_paths`), 2026-12-23; on a closed 3-manifold with a given map to S³ (`MathlibExt.ArnoldSphere.arnold_closed_manifold`). As stated it leaves the linking number free and fails for some choice (`MathlibExt.KhesinAsymptoticLinking.not_forall_setup`), 2026-12-23 | 0 | none |
 | `MathlibExt.KhesinHelicityInvariance.FormsCalculus.KhesinTheorem22` | helicity03mmj#theorem:2.2 | concluded | 0 | none |
-| `MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1` | cspaper#theorem:1 | open | 0 | none |
+| `QOU.HyperbolicVolume.Neumann.NeumannTheorem1` (was `MathlibExt.NeumannChernSimonsRogers.NeumannTheorem1`) | cspaper#theorem:1 | open; the volume half is proved (`Surgery.volume`), the Chern–Simons half is not | 0 | none |
 | `MathlibExt.Tetrahedron.KunibaOkado.KOQuantumTetrahedron` | arxiv-1208.1586v4#equation:2.40 | concluded | 0 | none |
 | `MathlibExt.Tetrahedron.KunibaOkado.KOYGammaEqPhi` | arxiv-1302.6298v3#theorem:5 | open | 0 | none |
 | `QOU.BraidsAndKnots.BarrettWestburySpherical.BarrettWestburyProp36` | arxiv-hep-th-9310164v2#proposition:3.6 | concluded | 0 | none |

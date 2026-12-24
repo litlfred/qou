@@ -1,5 +1,5 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
-import QOU.Transcendental.HyperbolicVolume.Neumann.Equations
+import QOU.Transcendental.HyperbolicVolume.Neumann.RealPart
 import QOU.Transcendental.MassTheory.IdealPoincarePolyhedron
 import QOU.Transcendental.MassTheory.ThurstonVolumeAdditivity.SumOverTiling
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial.Kummer
@@ -23,7 +23,7 @@ Every quantity is defined from the geometry:
 * the Chern–Simons invariant is `IsChernSimons Γ`, from a special singular frame field.
 
 `Surgery.volume` proves the real part of the formula, equation (3.6). So Theorem 1 follows from its
-Chern–Simons part, `neumannTheorem1_of`. For that part the source uses two theorems that are not
+Chern–Simons part, `neumannTheorem1_of` in `Neumann.OfChernSimonsPart`. For that part the source uses two theorems that are not
 proved here: Yoshida's, that `Vol + i CS + (π/2) Σ λⱼ` is an analytic function of the deformation, and
 Dupont's description of `CS` by the Bloch group, for the rationality of `α`.
 
@@ -38,6 +38,7 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Core.IdealGluingCombinatorics QOU.Core.AngledGluing QOU.Core.MobiusDivisionRing
+open QOU.Core.NeumannGluing
 open Complex Finset
 open QOU.Archimedean.IdealPoincare QOU.Archimedean.HyperbolicManifoldVolume
 open QOU.Archimedean.ThurstonVolumeAdditivity
@@ -62,7 +63,7 @@ structure Cusps (h : G.WellFormed) (ι : Type*) where
 /-- **The deformation space**: the shape parameters that satisfy the edge equations. -/
 def deformations (G : Gluing n) : Set (Fin n → ℂ) :=
   {z | (∀ i, 0 < (z i).im) ∧
-    ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → edgeSum G (logParam z) φ = 2 * Real.pi * I}
+    ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → edgeSum G (logParam z) φ = 2 * (Real.pi * I)}
 
 /-- The `a`-th ideal vertex of the `i`-th tetrahedron, as a vector in `ℂ²`. -/
 noncomputable def vertex {Γ : Subgroup SL2C} (T : IdealTiling Γ (Fin n)) (i : Fin n) (a : Fin 4) :
@@ -128,49 +129,5 @@ def ChernSimonsPart (M : Surgery B) : Prop :=
         x = a - Real.pi / 2 * ∑ j, (M'.lam j).im - (simplicialSum c' c'' M'.tiling.shape).re +
           k * Real.pi ^ 2) ∧
     ((∃ q' q'' : Fin n → ℚ, ∀ i, c' i = q' i ∧ c'' i = q'' i) → ∃ r : ℚ, a = r * Real.pi ^ 2)
-
-theorem Surgery.formula_re (M : Surgery B) {c' c'' : Fin n → ℂ}
-    (hc : IsSolution h B.l B.m c' c'') (a : ℝ) :
-    (M.formula c' c'' (alphaZero c' c'' + a * I)).re = M.vol := by
-  have := M.volume hc
-  have e : ((Real.pi : ℂ) / 2) = ((Real.pi / 2 : ℝ) : ℂ) := by push_cast; ring
-  simp only [formula, e, sub_re, add_re, ofReal_re, mul_re, I_re, I_im, re_sum,
-    ofReal_im, neg_re, neg_im] at this ⊢
-  linarith
-
-theorem Surgery.formula_im (M : Surgery B) (c' c'' : Fin n → ℂ) (b a : ℝ) :
-    (M.formula c' c'' (b + a * I)).im =
-      a - Real.pi / 2 * ∑ j, (M.lam j).im - (simplicialSum c' c'' M.tiling.shape).re := by
-  have e : ((Real.pi : ℂ) / 2) = ((Real.pi / 2 : ℝ) : ℂ) := by push_cast; ring
-  simp only [formula, e, sub_im, add_im, ofReal_re, mul_im, I_re, I_im, im_sum,
-    ofReal_im]
-  ring
-
-/-- **The Chern–Simons part is all that is missing.** -/
-theorem neumannTheorem1_of (M : Surgery B) (H : ChernSimonsPart M) : NeumannTheorem1 M := by
-  intro h0 c' c'' hc
-  obtain ⟨a, h1, h2⟩ := H h0 c' c'' hc
-  refine ⟨alphaZero c' c'' + a * I, fun M' hM x hx => ?_, fun hr => ?_, fun hq => ?_⟩
-  · obtain ⟨k, hk⟩ := h1 M' hM x hx
-    refine ⟨k, Complex.ext ?_ ?_⟩
-    · have e : ((k : ℂ) * (Real.pi ^ 2 * I)).re = 0 := by
-        rw [show (k : ℂ) * (Real.pi ^ 2 * I) = ((k * Real.pi ^ 2 : ℝ) : ℂ) * I by push_cast; ring]
-        rw [re_ofReal_mul, I_re, mul_zero]
-      rw [add_re, add_re, M'.formula_re hc, e]
-      simp
-    · have e : ((k : ℂ) * (Real.pi ^ 2 * I)).im = k * Real.pi ^ 2 := by
-        rw [show (k : ℂ) * (Real.pi ^ 2 * I) = ((k * Real.pi ^ 2 : ℝ) : ℂ) * I by push_cast; ring]
-        rw [im_ofReal_mul, I_im, mul_one]
-      rw [add_im, add_im, M'.formula_im, e, ← hk]
-      simp
-  · rw [alphaZero_of_real (fun i => (hr i).1) fun i => (hr i).2]
-    simp
-  · obtain ⟨r, hr⟩ := h2 hq
-    obtain ⟨q', q'', h3⟩ := hq
-    refine ⟨r, ?_⟩
-    rw [alphaZero_of_real (fun i => by rw [(h3 i).1, ratCast_im])
-      fun i => by rw [(h3 i).2, ratCast_im], hr]
-    push_cast
-    ring
 
 end QOU.HyperbolicVolume.Neumann

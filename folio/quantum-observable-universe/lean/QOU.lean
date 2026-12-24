@@ -2025,6 +2025,7 @@ import QOU.Core.AngledGluingCorner
 import QOU.Core.LinkFrame
 import QOU.Core.SurfacePeriods
 import QOU.Core.AngledGluingSymplectic
+import QOU.Core.NeumannGluingEquations
 import QOU.Core.GluingLanes
 import QOU.Core.GluingParity
 import QOU.Core.GluingPieces
@@ -9674,11 +9675,10 @@ import QOU.Transcendental.HyperbolicVolume.Angled.FacePairing
 import QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRoot
-import QOU.Transcendental.HyperbolicVolume.Neumann.Lengths
 import QOU.Transcendental.HyperbolicVolume.Neumann.RealPart
-import QOU.Transcendental.HyperbolicVolume.Neumann.Equations
 import QOU.Transcendental.HyperbolicVolume.Neumann.FrameField
 import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
+import QOU.Transcendental.HyperbolicVolume.Neumann.OfChernSimonsPart
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Defs
 import QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Statement
 import QOU.Transcendental.BringsSurface.TriangleSurface.Statement

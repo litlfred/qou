@@ -142,7 +142,7 @@
    "claim_id": "cspaper#lemma:2.2",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Equations.lean:eval_logParam"
+    "folio/quantum-observable-universe/lean/QOU/Core/NeumannGluingEquations.lean:eval_logTriple"
    ],
    "needs_lean_proof": false,
    "lean_updated": "2026-12-24 qou-wu04 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
@@ -170,7 +170,7 @@
    "claim_id": "cspaper#proposition:2.3",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Equations.lean:isSolution_iff"
+    "folio/quantum-observable-universe/lean/QOU/Core/NeumannGluingEquations.lean:isSolution_iff"
    ],
    "needs_lean_proof": false,
    "lean_updated": "2026-12-24 qou-wu04 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
@@ -220,7 +220,7 @@
    "claim_id": "cspaper#lemma:3.2",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Equations.lean:symplectic_row",
+    "folio/quantum-observable-universe/lean/QOU/Core/NeumannGluingEquations.lean:symplectic_row",
     "folio/quantum-observable-universe/lean/QOU/Core/AngledGluingSymplectic.lean:IsTangent.symplectic"
    ],
    "needs_lean_proof": false,
