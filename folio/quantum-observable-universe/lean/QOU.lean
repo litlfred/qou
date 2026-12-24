@@ -12194,6 +12194,7 @@ import QOU.Nuclear.ScoredSplitExcludesCorrections
 import QOU.Core.FormCModeCountAndBringRatio
 import QOU.StandardModel.Branch2Option4TypeBBridge
 import QOU.Core.ClassicalRankCommRing
+import QOU.PreTranscription.T2BraidingEigenvalue
 import QOU.Core.PlaneSpeciesCount
 import QOU.Core.AmplitudeVariance
 import QOU.Core.FirstCoupling
