@@ -1,19 +1,25 @@
 # The symmetry term when the bond energies already include motion (2026-12-24)
 
 Bean `qou-o16c`; issue #18350. Follows `2026-12-24-finer-spacing.md`. Premise: the owner's ruling of 2026-12-24, 07:09:53Z, that the nuclear bond
-energies are net. It is a working conjecture. This is a calculation on paper from numbers already in the repository, not a new test: nothing is run
+energies are net. It is a working conjecture. Nothing is run
 against data, nothing is wired, no parameter is chosen.
 
 ## Result
 
-Under the ruling, the coefficient of `(N − Z)²/A` in uniform matter is **17.8 MeV**: 11.7 from the change of motion and 6.2 from the bonds.
-Production uses `2 a_kin` = 23.3 MeV. The first half of that is the change of motion. The second half is 11.7 MeV, and the bonds supply 6.2 of it.
-So **5.5 MeV of production's coefficient has no derivation** under the ruling.
+The coefficient of `(N − Z)²/A` in uniform matter depends on how much motion each bond holds. The ruling does not say, and equal shares are not what
+the model's bond law gives.
 
-This is the row "Kinetic `D²` + bonds" of `2026-12-24-isospin-symmetric-symmetry-term-and-pairing.md`, already scored there: binding 1.35 %, beta
-30.4 %, alpha 16.7 %, against production's 0.54, 12.0 and 17.9 %. That row and this value describe one state, the uniform mixture.
+| Share of the motion in a bond | Coefficient (MeV) | Status |
+|---|---|---|
+| The same in every bond | 17.8 | assumption, not supported by the bond law |
+| **As in an isolated pair with the model's bond law** (about the square root of the strength) | **22.2 to 22.3** | **borrowed from one pair; not a derivation** |
+| In proportion to strength | 26.3 | assumption |
+| Production, `2 a_kin` | 23.4 | second half not derived |
 
-## Why the pieces are what they are
+So the part of production's coefficient without a source is 5.5 MeV with equal shares and about 1.1 MeV with the pair rule. Nothing was scored
+against data with the pair rule.
+
+## The pieces, with equal shares
 
 1. **Motion.** Filling levels separately for neutrons and protons changes the energy by `a_kin (N − Z)²/A`, `a_kin = ε_F/3` = 11.67 MeV at
    `r₀ = 1.172 fm` (`PauliKineticSymmetryShape.lean`). The energy of motion at `N = Z`, `3ε_F/5` = 21.0 MeV per nucleon, is inside the bonds and is
@@ -23,16 +29,34 @@ This is the row "Kinetic `D²` + bonds" of `2026-12-24-isospin-symmetric-symmetr
 3. **Density.** Letting the density adjust to `N − Z` changes the energy only at order `((N − Z)/A)⁴` (`relaxed_energy`). It cannot supply the
    missing part.
 
-The three statements are in `QOU/Nuclear/NetBondSymmetryTerm.lean`, over any commutative ring.
+These statements are in `QOU/Nuclear/NetBondSymmetryTerm.lean`, over any commutative ring.
 
-## Two places where a premise enters
+The equal-share value is the row "Kinetic `D²` + bonds" of `2026-12-24-isospin-symmetric-symmetry-term-and-pairing.md`: binding 1.35 %, beta 30.4 %,
+alpha 16.7 %, against production's 0.54, 12.0 and 17.9 %.
 
-- **How the motion is shared among the bonds.** Point 2 takes the same amount from every bond. If each bond gave up motion in proportion to its
-  strength, the attraction behind the bonds would be 36.4 MeV per nucleon, the bond part would be 14.6 MeV, and the total 26.3 MeV. Production lies
-  between the two rules. The ruling says that only the change of motion is added to the bonds, which is the first rule. The model does not derive
-  either.
-- **Free motion or motion on the sites.** 11.67 MeV is for free motion at this density. Hopping between the sites gives 4.8 MeV instead, and a total
-  of 11.0 MeV.
+## Do all bonds hold the same motion?
+
+**No, not in the model's bond law.** Like and unlike bonds are traces of the same braid word with different weights
+(`_k2_slot1_balls` in `computations/tetrahedral_3d_simplicial_binding.py`), at one length `d`, with one radial law `−V₀ e^{−2r/λ̄_π}` (premise B1).
+They differ in strength only. For one isolated pair the lowest state is known in closed form (Bessel functions). Its motion energy grows as
+`strength^s`, with `s` = 0.52 to 0.53 at the model's pair energies, between 1/2 for a weak and 2/3 for a strong bond. Equal shares would need `s = 0`.
+Production's value would need `s` = 0.655.
+
+If unlike bonds hold `e` more motion than like bonds, the attraction behind them has `e` more dependence on `N − Z` (`unequal_share`). To first order,
+the coefficient is `17.8 + 8.4 s`.
+
+Preregistered in `computations/probes/bond_motion_share/`, before the run; G1 to G3 held. Not blind: the limits of `s` and the value that production
+needs were known.
+
+**Why this is not yet a derivation:**
+
+- **The size is wrong.** Six isolated pairs per nucleon would move with 42 to 71 MeV, and nucleons at this density with 21.0 MeV. Only the growth
+  `s` is taken from the pair.
+- **The rule is applied to cells too.** Triangles, tetrahedra and octahedra supply most of the 6.16 MeV. For them the rule is assumed.
+- **Exclusion points the other way.** Motion in a gas of levels comes from exclusion among like nucleons. Written as a sum over pairs, it is
+  `14ε_F/15` for like and `4ε_F/15` for unlike pairs. If the bonds held that motion, `a_kin` would be counted already and only 6.2 MeV would remain.
+  The ruling, which adds the change of motion to the bonds, excludes this reading.
+- **Free motion is assumed.** Hopping between the sites gives 4.8 MeV instead of `a_kin` = 11.7.
 
 ## Earlier derivation of production's second half
 
@@ -42,7 +66,8 @@ bonds half as strong as unlike bonds on average. The model's ratio is 0.788. So 
 
 ## What would close the gap
 
-A derivation of how the motion energy is shared between like and unlike bonds. That is a statement about the pair bond itself, before any nucleus.
+The motion energy of a like and an unlike pair inside the nucleus, at this density and with exclusion, from the same bond law. That needs the two-body
+problem in the medium instead of the isolated pair.
 
 ## Literature
 
