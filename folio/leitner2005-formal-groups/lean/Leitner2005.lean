@@ -1,6 +1,8 @@
 import Leitner2005.Algebra.Lie.OrderedBiderivation
 import Leitner2005.Algebra.Lie.OrderedSymbol
 import Leitner2005.Algebra.Lie.SkewedPoisson
+import Leitner2005.HAdic.AssociatorNormalised
+import Leitner2005.HAdic.ConstantDeformation
 import Leitner2005.RingTheory.FormalGroup.CartierDuality
 import Leitner2005.RingTheory.FormalGroup.DistPowCoeff
 import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
@@ -10,11 +12,13 @@ import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LeadingMonomialCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
-import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
 import Leitner2005.RingTheory.GroebnerShirshov.OrderedBasis
+import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
 import Leitner2005.RingTheory.GroebnerShirshov.PBW
 import Leitner2005.RingTheory.GroebnerShirshov.PBWUniversal
 import Leitner2005.RingTheory.GroebnerShirshov.RingNormalForms
+import Leitner2005.RingTheory.GroebnerShirshov.UEATensorUnits
+import Leitner2005.RingTheory.GroebnerShirshov.UEAUnits
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.BiderivationRigidity
 import Leitner2005.Thesis.ChangeOfBasis
@@ -42,8 +46,8 @@ import Leitner2005.Thesis.Items
 import Leitner2005.Thesis.LazardCommutativity
 import Leitner2005.Thesis.LazardTheorem
 import Leitner2005.Thesis.Multiplicative
-import Leitner2005.Thesis.Pending
 import Leitner2005.Thesis.PBWFreeness
+import Leitner2005.Thesis.Pending
 import Leitner2005.Thesis.SkewPoissonIntegration
 import Leitner2005.Thesis.Transport
 

@@ -207,6 +207,42 @@
   "QOU/BraidsAndKnots/HAdicDrinfeld/StrandReverse.lean": {
    "stage": 3
   },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/BaseChange.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/CobarHomotopy.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/EnvelopePowers.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/FaceWeights.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/LevelCalculus.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/PolynomialInverse.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/TheoremA.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/Tower.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/Twist.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/UniquenessStep.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/WeightInverse.lean": {
+   "stage": 3
+  },
+  "QOU/BraidsAndKnots/HAdicDrinfeld/TheoremA/WeightedEnvelope.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/HAdicDrinfeld/VectorConjugacy.lean": {
    "stage": 3
   },
