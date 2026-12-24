@@ -61,6 +61,22 @@ theorem IsOp.tmap {X : BiCpx 𝒮 𝒯'} {Y : BiCpx 𝒮' 𝒯} {v : X.X →ₗ[
       rw [LinearMap.comp_apply, LinearMap.comp_apply, tmap_tn, tenD_tn, tenD_tn, map_add, tmap_tn, tmap_tn, hv.comm, hw.comm,
         hv.sgn]) z
 
+/-- A bounded tensor product. -/
+theorem ten_bounded {X : BiCpx 𝒮 𝒯'} {Y : BiCpx 𝒮' 𝒯} (hX : X.Bounded) (hY : Y.Bounded) (h : IsInternal 𝒮) : (ten X Y h).Bounded := by
+  obtain ⟨a, ha⟩ := hX
+  obtain ⟨b, hb⟩ := hY
+  refine ⟨a + b, fun p g hp => ?_⟩
+  refine (Submodule.eq_bot_iff _).2 fun z hz => (Submodule.mem_bot R).1
+    (tenGr_induction (f := LinearMap.id) (K := ⊥) (fun i j hij x hx y hy => ?_) hz)
+  have hij' : i.1 + j.1 = p := (Prod.ext_iff.1 hij).1
+  rw [LinearMap.id_apply, Submodule.mem_bot]
+  by_cases hi : a < |i.1|
+  · have hx : x ∈ X.gr (i.1, i.2) := hx
+    rw [ha i.1 i.2 hi, Submodule.mem_bot] at hx; rw [hx, zero_tn]
+  · have hy : y ∈ Y.gr (j.1, j.2) := hy
+    have : b < |j.1| := by have := abs_add_le i.1 j.1; rw [hij'] at this; omega
+    rw [hb j.1 j.2 this, Submodule.mem_bot] at hy; rw [hy, tn_zero]
+
 end Op
 
 variable {R S T A B : Type u} [CommRing R] [Ring S] [Algebra R S] [Ring T] [Algebra R T] [Ring A] [Algebra R A]
