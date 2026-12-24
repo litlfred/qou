@@ -4993,12 +4993,16 @@ import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.VevDoubletLoopClosure
+import QOU.StandardModel.EwLoopClosedThroughEps
 import QOU.StandardModel.VevPivotalTwist
+import QOU.StandardModel.ElectroweakVevCustodialClosure
+import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonRelativisticDiracQuenching
+import QOU.StandardModel.NucleonTwoBodyPionCloudMoments
 import QOU.StandardModel.CabibboTwoSectorTexture
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
@@ -12487,3 +12491,8 @@ import QOU.StandardModel.JointVolumeCartanF8Bridge
 import QOU.StandardModel.LowQ2HadronicF3Box
 import QOU.StandardModel.BringCurveCKMHierarchy
 import QOU.StandardModel.YukawaGenerationSplittingBridge
+import QOU.Nuclear.CantedIsovectorRmfBindingCollapse
+import QOU.Nuclear.RelativisticMeanFieldMagicNumbers
+import QOU.StandardModel.NPTwoSectorPathwayA
+import QOU.StandardModel.BringCurveCKMClosure
+import QOU.StandardModel.NTableCrossRowEquivalences
