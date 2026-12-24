@@ -6,6 +6,70 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-6o5ijh/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
+      },
+      "slug": "claude-project-thread-6o5ijh",
+      "branch": "claude/project-thread-6o5ijh",
+      "commit": "458bbbfe99f795c15314fe00f2131261b755b6c1",
+      "builtAt": "2026-12-24T03:19:20Z",
+      "pr": 18579,
+      "title": "Seven results over a commutative ring, and reasons for the files that keep a field"
+    },
+    {
+      "@id": "./claude-aether-statements-2026-12-24/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-aether-statements-2026-12-24/_build-record.json"
+      },
+      "slug": "claude-aether-statements-2026-12-24",
+      "branch": "claude/aether-statements-2026-12-24",
+      "commit": "bdcc1d990c6105a125fb168d066f8a380e526563",
+      "builtAt": "2026-12-24T03:10:12Z",
+      "pr": 18639,
+      "title": "Correct two statements about the aether parameter"
+    },
+    {
+      "@id": "./claude-project-thread-289na0/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-289na0/_build-record.json"
+      },
+      "slug": "claude-project-thread-289na0",
+      "branch": "claude/project-thread-289na0",
+      "commit": "807f0f2cda36e64aada2352fbaa0853161dc3c3b",
+      "builtAt": "2026-12-24T03:05:35Z",
+      "pr": 18597,
+      "title": "Pion and kaon mass laws: proofs, and the retired strange ratio removed"
+    },
+    {
+      "@id": "./claude-photon-polarization-2026-12-24/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-photon-polarization-2026-12-24/_build-record.json"
+      },
+      "slug": "claude-photon-polarization-2026-12-24",
+      "branch": "claude/photon-polarization-2026-12-24",
+      "commit": "6d8422d2b9d1d07145677fb198290cd9dbcf2c3c",
+      "builtAt": "2026-12-24T02:57:56Z",
+      "pr": 18640,
+      "title": "The polarisation of a photon: eigenlines on the two-dimensional block, proved"
+    },
+    {
       "@id": "./claude-project-thread-d97ppn/",
       "@type": [
         "prov:Entity",
@@ -20,22 +84,6 @@
       "builtAt": "2026-12-24T02:26:11Z",
       "pr": 18600,
       "title": "Wording: the N53 cap is dropped, and \"aether parameter\" in the locality conjecture"
-    },
-    {
-      "@id": "./claude-project-thread-289na0/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-289na0/_build-record.json"
-      },
-      "slug": "claude-project-thread-289na0",
-      "branch": "claude/project-thread-289na0",
-      "commit": "64f383274a752467f4f78f502a670f663ae3ad8d",
-      "builtAt": "2026-12-24T02:10:17Z",
-      "pr": 18597,
-      "title": "Pion and kaon mass laws: proofs, and the retired strange ratio removed"
     },
     {
       "@id": "./claude-project-thread-eqj6vt/",
@@ -68,22 +116,6 @@
       "builtAt": "2026-12-24T01:52:50Z",
       "pr": 18612,
       "title": "Lean proofs: Morton Theorem 4.1 and Taylor\u2013Woodward Theorem 9.0.6 (all cases but the flat tetrahedra)"
-    },
-    {
-      "@id": "./claude-project-thread-6o5ijh/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
-      },
-      "slug": "claude-project-thread-6o5ijh",
-      "branch": "claude/project-thread-6o5ijh",
-      "commit": "2557f412e2c1f2ad61a49cdf6edb8d5b5a10418d",
-      "builtAt": "2026-12-24T01:37:03Z",
-      "pr": 18579,
-      "title": "Seven results over a commutative ring, and reasons for the files that keep a field"
     },
     {
       "@id": "./claude-homological-shell-evidence/",
