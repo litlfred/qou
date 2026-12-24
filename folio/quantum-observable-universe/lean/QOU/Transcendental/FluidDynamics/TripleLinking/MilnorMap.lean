@@ -79,16 +79,11 @@ lemma IsLoopInv.mul {X Y : ℝ → S3} {r : ℤ} {D : (E3 → ℍ[ℝ]) → ℤ}
     (h : IsZeta X Y b r D ζ) (γ γ' : Path b b) : 2 * r ∣ ζ (pLoop (γ.trans γ')) - (ζ (pLoop γ) + ζ (pLoop γ') - 2 * (Q.val γ * P.val γ')) :=
   (h.mul (baseLoop_pLoop γ) (baseLoop_pLoop γ') (baseLoop_pLoop _) (lk.degs γ) (lk.degs γ') (isConcat_pLoop γ γ')).2
 
-/-- **The integer `ζ` exists and is even.** -/
-theorem exists_isLoopInv {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y : ℝ → S3} (h : KnotPair X Y) {r : ℤ} (hr : IsLink X Y r) (b : Off X Y)
-    {P Q : PathHom (Off X Y) ℤ} (lk : IsLk X Y r P Q) : ∃ ζ, IsLoopInv X Y r D b P Q ζ := by
+/-- **The integer `ζ` is even** if it is divisible by `2r` on two meridians. -/
+theorem IsLoopInv.of_zeta {D : (E3 → ℍ[ℝ]) → ℤ} {X Y : ℝ → S3} (h : KnotPair X Y) {r : ℤ} (hr : IsLink X Y r) {b : Off X Y}
+    {P Q : PathHom (Off X Y) ℤ} (lk : IsLk X Y r P Q) {ζ : (ℝ → S3) → ℤ} (hζ : IsZeta X Y b r D ζ) {c c' : Path b b} (c1 : P.val c = 0) (c2 : Q.val c = 1)
+    (c1' : P.val c' = 1) (c2' : Q.val c' = 0) (z1 : 2 * r ∣ ζ (pLoop c)) (z2 : 2 * r ∣ ζ (pLoop c')) : IsLoopInv X Y r D b P Q ζ := by
   haveI := pathConnected_off h
-  obtain ⟨⟨c, c1, c2⟩, c', c1', c2'⟩ := exists_meridians h hr lk b
-  have dx := lk.degs c
-  have dy := lk.degs c'
-  rw [c1, c2] at dx
-  rw [c1', c2'] at dy
-  obtain ⟨ζ, hζ, z1, z2⟩ := exists_zeta hD h.curves hr (baseLoop_pLoop c) dx (baseLoop_pLoop c') dy
   have zm : ∀ {n : ℤ}, 2 * r ∣ n → ((n : ℤ) : ZMod 2) = 0 := fun hn => (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).2 ((Dvd.intro _ rfl).trans hn)
   obtain ⟨F, hF⟩ := exists_pathHom (b := b) (χ := fun γ => (ζ (pLoop γ) : ZMod 2))
     (fun γ γ' => by
@@ -103,10 +98,27 @@ theorem exists_isLoopInv {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y 
   obtain ⟨α, β, hc⟩ := exists_coeff h hr lk F
   have a0 : α = 0 := by have := hc _ c; rw [hF, zm z1, c1, c2] at this; simpa using this.symm
   have b0 : β = 0 := by have := hc _ c'; rw [hF, zm z2, c1', c2'] at this; simpa using this.symm
-  refine ⟨ζ, lk, hζ, fun γ => (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).1 ?_⟩
+  refine ⟨lk, hζ, fun γ => (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).1 ?_⟩
   have := hc _ γ
   rw [hF, a0, b0, smul_zero, smul_zero, add_zero] at this
   exact this
+
+/-- **The integer `ζ` exists and is even.** -/
+theorem exists_isLoopInv {D : (E3 → ℍ[ℝ]) → ℤ} (hD : IsDegree D) {X Y : ℝ → S3} (h : KnotPair X Y) {r : ℤ} (hr : IsLink X Y r) (b : Off X Y)
+    {P Q : PathHom (Off X Y) ℤ} (lk : IsLk X Y r P Q) : ∃ ζ, IsLoopInv X Y r D b P Q ζ := by
+  obtain ⟨⟨c, c1, c2⟩, c', c1', c2'⟩ := exists_meridians h hr lk b
+  have dx := lk.degs c
+  have dy := lk.degs c'
+  rw [c1, c2] at dx
+  rw [c1', c2'] at dy
+  obtain ⟨ζ, hζ, z1, z2⟩ := exists_zeta hD h.curves hr (baseLoop_pLoop c) dx (baseLoop_pLoop c') dy
+  exact ⟨ζ, .of_zeta h hr lk hζ c1 c2 c1' c2' z1 z2⟩
+
+lemma pLoop_pathOf {X Y : ℝ → S3} {a : Off X Y} {C : ℝ → S3} (h : BaseLoop X Y a C) : pLoop (pathOf h) = C := funext fun s => by
+  have hs := fract_mem s
+  show ((pathOf h).extend (Int.fract s)).1 = C s
+  rw [eq_fract h.per.per s]
+  exact congrArg Subtype.val ((pathOf h).extend_extends' ⟨_, hs⟩)
 
 namespace Link3
 
@@ -128,11 +140,7 @@ theorem isMilnor_iff {D : (E3 → ℍ[ℝ]) → ℤ} (L : Link3) {p q r : ℤ} (
   choose κ hκ using h.even
   let zP : Path b b := pathOf L.baseLoop
   have rZ : L.Runs zP L.Z := fun s => rfl
-  have zz : ζ (pLoop zP) = ζ L.Z := congrArg ζ (funext fun s => by
-    have hs := fract_mem s
-    show (zP.extend (Int.fract s)).1 = L.Z s
-    rw [eq_fract L.hZ.periodic s]
-    exact congrArg Subtype.val (zP.extend_extends' ⟨_, hs⟩))
+  have zz : ζ (pLoop zP) = ζ L.Z := congrArg ζ (pLoop_pathOf L.baseLoop)
   let φ : Path.Homotopic.Quotient b b → Magnus (ZMod d) := Quotient.lift (fun c => ⟨Q.val c, P.val c, -(κ c : ZMod d)⟩) fun c c' hc => by
     have hc : c.Homotopic c' := hc
     have e := h.zeta.htp (baseLoop_pLoop c) (baseLoop_pLoop c') (loopHtp_pLoop hc)
