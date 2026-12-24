@@ -14,7 +14,7 @@ Archimedean step: T3 `exp_zpow_eq`. The remaining 4 statement(s) of this file ar
 
 namespace QOU.BraidKnot
 
-private theorem exp_zpow_eq (η : ℝ) (k : ℤ) :
+theorem exp_zpow_eq (η : ℝ) (k : ℤ) :
     (Real.exp η) ^ k = Real.exp ((k : ℝ) * η) := by
   cases k with
   | ofNat n =>

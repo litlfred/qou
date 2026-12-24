@@ -59,22 +59,34 @@ The four numbered items of the proposition are unchanged.
 | Block | Form | Open pull request |
 |---|---|---|
 | `casimir-epsilon-vacuum` | the bound in B | #13530, #13512 |
-| fcc cell deficit (`q-cell-fcc-deficit-closed-form`) | `sin(δ/4) = h²/(2√D)` with `D` the block's polynomial in `[3]` | #18279 |
 | `notation-collisions` | same bound as `prop:beta-eq-ln-q-dictionary` | #16074 |
 
 `casimir-first-q-correction` was already exact. `prop:flavor-dressed-mass-from-aether-split` has no remainder of
 its own: its `O(·)` is the unproved gap in the identification it assumes.
 
-## E. Not made exact in this pass
+## E. Second batch, same day
+
+| Block | Before | Now | Lean |
+|---|---|---|---|
+| `prop:q-cell-fcc-deficit-closed-form` | `δ = h²/(2√2) + O(h⁴)` | `δ = 4 arcsin(h²/(2√D([3]_q)))` | `deficit_eq_four_arcsin` |
+| `thm:strange-fusion-pair-selection-and-dashen-shift` | three `O(h⁴)` | square root and Padé in closed form; logarithm between `h⁴/(4(1+h))` and `h⁴/4` | `RadiativeRemainders`, `RadiativeLogRemainder` |
+| `rem:virtual-subword-remark` | `-(3/4)log⁴t + O(log⁶t)`, "nonzero for every `t > 0`" | `log(1 - y)`, `y = u²(u+3)/(u+4)`, `(3/4)log⁴t ≤ y ≤ -φ ≤ y/(1-y)` for `u = t + 1/t - 2 ≤ 1` | `log_connected_bounds` |
+| `thm:volume-conjecture-figure-eight-borromean` | `O(log N)` | `N·Vol/2π + (3/2)log N`, up to `[-3, 4]` (`4₁`, `N ≥ 36`) and `±5` (`B₃`, `N ≥ 400`) | `KashaevThreeHalvesBand`, `BorromeanThreeHalvesBand` |
+| `prop:fcc-site-sum-ball-limit` | unnamed `K` | `K = 442·2²⁰ + 370π` (not sharp) | `fccBall_siteSum_bound` (already there) |
+| `conj:kashaev-surreal` | order of `r_N` "not derived" | leading terms proved, `1/N` term with an explicit error | `tendsto_kashaev_constant`, `abs_kashaev_sub_oneOverN_cut` (already there) |
+
+**Correction.** The remark on virtual subwords claimed the Borromean term `φ` is nonzero for every `t > 0`. The
+Jones polynomial of the Borromean rings vanishes where `u³ + 3u² = u + 4` (`u ≈ 1.115`) and is negative beyond, so the
+logarithm does not exist there. The text now states the range `u ≤ 1`.
+
+`archimedean-remainder-exponential-decay` was listed here by mistake: the block already gives `C = ħ²/(1-ħ²)` and
+`c = -2 ln ħ`.
+
+## E2. Still estimates
 
 | Block | What is there | What is missing |
 |---|---|---|
-| `fcc-site-sum-ball-limit` | an unnamed `K` with error `K·A` | an explicit `K` from the cell-by-cell comparison; looks reachable |
-| `virtual-subword-remark` | `-(3/4)log⁴t + O(log⁶t)` | the closed form is in the text; the remainder needs a two-sided bound |
-| `strange-fusion-pair-selection-and-dashen-shift` | `O(h⁴)` for three jets | each remainder written out |
-| `kashaev-surreal` | order of `r_N` stated as not derived | an `O(1/N²)` remainder for the figure-eight sum |
-| `volume-conjecture-figure-eight-borromean` | `O(log N)` | the constant in the Riemann-sum comparison |
-| `archimedean-remainder-exponential-decay` | `C(K), c(K)` exist | constants from the spectral data |
+| `kashaev-surreal` | explicit error for the `1/N` term | a proof that it is `o(1/N)` along a choice of cut points, which would give `r_N ~ 11√3π²/(54N²)` |
 | `hoefsmit-scattering-pipeline` | `MAE(k) ≤ C₀[2]^{-2(k-3)}` | `C₀` is never fixed and the induction is a sketch; the bound itself needs a proof |
 | `jet-convergence-classical-limit` | `O(1/√k)` | stronger than the best proved `q = 1` rate the block cites (`n^{-1/4}`) |
 | `fcc-missing-bond-quadrupole-stiffness` | `O(R⁻²)` from a cited theorem | constants in the cited covariogram expansion |

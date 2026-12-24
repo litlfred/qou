@@ -75,6 +75,22 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "63c7f3228557",
+          "ts": "8d7ce94ccbca",
+          "lean": "a207ee9efbad",
+          "lean_statement": "d208d7c6d044"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2",
+        "evidence": "Radical equals the Temperley-Lieb kernel with s_3..s_{n+2} not zero divisors, against MarkovRadicalTL.lean and JonesMarkovCommRing.lean. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied and the changed passages were read again against the Lean."
       }
     ],
     "proof-substantive": [

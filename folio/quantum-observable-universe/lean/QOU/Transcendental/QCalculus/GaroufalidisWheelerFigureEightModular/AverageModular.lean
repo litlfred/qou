@@ -47,9 +47,9 @@ theorem avM21_modular (γ : SL(2, ℤ)) (z u : ℂ) {τ : ℂ} (hτ : 0 < τ.im)
     simp only [hf]
     rw [jfac_mul _ _ (hj γ), actT_mul _ _ (hj γ), div_div, div_div, mul_comm (jfac γ τ) (jfac δ _)]; ring
   have hjT : ∀ σ : ℂ, jfac T σ = 1 := fun σ => by simp [jfac, T]
-  have haT : ∀ σ : ℂ, actT T σ = σ + 1 := fun σ => by simp [actT, jfac, T]
+  have haT : ∀ σ : ℂ, actT T σ = σ + 1 := fun σ => by simp [actT, nfac, jfac, T]
   have hjS : ∀ σ : ℂ, jfac S σ = σ := fun σ => by simp [jfac, S]
-  have haS : ∀ σ : ℂ, actT S σ = -1 / σ := fun σ => by simp [actT, jfac, S]
+  have haS : ∀ σ : ℂ, actT S σ = -1 / σ := fun σ => by simp [actT, nfac, jfac, S]
   have hlaw : ∀ (δ γ : SL(2, ℤ)) (c : ℂ), c ≠ 0 → jfac δ (actT γ τ) = c →
       M21 (z / jfac γ τ / c) (u / jfac γ τ / c) (actT δ (actT γ τ)) =
         M21 (z / jfac γ τ) (u / jfac γ τ) (actT γ τ) / c → f (δ * γ) = f γ := by
@@ -70,14 +70,14 @@ theorem avM21_modular (γ : SL(2, ℤ)) (z u : ℂ) {τ : ℂ} (hτ : 0 < τ.im)
     refine hlaw _ x _ hm (by simp [jfac, hmul, S, T]; ring) ?_
     have := (M21_generators (z / jfac x τ) (u / jfac x τ) (him x)).2.1
     rwa [show actT (S * T * S) (actT x τ) = -actT x τ / (actT x τ - 1) by
-      simp [actT, jfac, hmul, S, T, sub_eq_add_neg]]
+      simp [actT, nfac, jfac, hmul, S, T, sub_eq_add_neg]]
   have h3 : ∀ x, f (T * S * T * x) = f x := by
     intro x
     have hp : actT x τ + 1 ≠ 0 := by simpa using hne x 1
     refine hlaw _ x _ hp (by simp [jfac, hmul, S, T]) ?_
     have := (M21_generators (z / jfac x τ) (u / jfac x τ) (him x)).1
     rwa [show actT (T * S * T) (actT x τ) = actT x τ / (actT x τ + 1) by
-      simp [actT, jfac, hmul, S, T]]
+      simp [actT, nfac, jfac, hmul, S, T]]
   have hST : S * S = S * T * S * (T * S * T) := by
     ext i k; fin_cases i <;> fin_cases k <;> rfl
   have hgen : Subgroup.closure {S, T} = ⊤ := SpecialLinearGroup.SL2Z_generators
@@ -90,7 +90,7 @@ theorem avM21_modular (γ : SL(2, ℤ)) (z u : ℂ) {τ : ℂ} (hτ : 0 < τ.im)
   have h := QOU.Core.CosetAverageInvariant.average_eq hgen h1 h2 h3 hST
   have e1 := havg 1
   have j1 : jfac (1 : SL(2, ℤ)) τ = 1 := by simp [jfac]
-  have a1 : actT (1 : SL(2, ℤ)) τ = τ := by simp [actT, jfac]
+  have a1 : actT (1 : SL(2, ℤ)) τ = τ := by simp [actT, nfac, jfac]
   rw [mul_one, mul_one, ← h γ, ← havg γ, j1, a1, div_one, div_one, one_mul] at e1
   rw [e1, mul_div_cancel_left₀ _ (hj γ)]
 

@@ -20,8 +20,8 @@ for which `ζ⁵ = 1` and `ζ⁻¹ = ζ⁴`. The doubled cosine on the `ζ`-clas
 
 In every commutative ring `R`, `Φ₅(ζ) = 0` forces `χ₁(ζ)` to satisfy the golden
 polynomial `χ₁(ζ)² = χ₁(ζ) + 1` and `(2 χ₁(ζ) - 1)² = 5`. Over any ordered
-field `K` equipped with a nonnegative root `s` of `s² = 5`, selecting the
-principal `2π/5` conjugate (`0 ≤ 1 + 2(ζ + ζ⁴)`) pins `χ₁(ζ) = (1 + s) / 2`
+commutative ring `K` equipped with a nonnegative root `s` of `s² = 5`, selecting the
+principal `2π/5` conjugate (`0 ≤ 1 + 2(ζ + ζ⁴)`) pins `2 χ₁(ζ) = 1 + s`
 with no free parameter. The archimedean evaluation at `Real.cos (2 * π / 5)` and
 `Real.sqrt 5` lives in
 `QOU.Transcendental.BraidKnotOctonion.IcosahedralCharacterGoldenRatioReal`.
@@ -71,15 +71,15 @@ theorem two_mul_icosahedralEll1FivefoldChar_sub_one_sq {R : Type*} [CommRing R] 
 /-- **The `ℓ = 1` icosahedral character on the principal 5-fold cyclotomic root
 equals the golden ratio `(1 + s) / 2`.**
 
-For any ordered field `K`, fifth cyclotomic root `ζ : K` on the positive
+For any ordered commutative ring `K`, fifth cyclotomic root `ζ : K` on the positive
 branch `0 ≤ 1 + 2(ζ + ζ⁴)`, and nonnegative root `s : K` of `s² = 5`,
-`1 + (ζ + ζ⁴) = (1 + s) / 2`. -/
+`2 (1 + (ζ + ζ⁴)) = 1 + s`. -/
 theorem icosahedral_ell1_fivefold_char_eq_golden
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {ζ s : K} (hζ : IsFifthCyclotomicRoot ζ)
     (hpos : 0 ≤ 1 + 2 * (ζ + ζ ^ 4))
     (hs0 : 0 ≤ s) (hs5 : s ^ 2 = 5) :
-    icosahedralEll1FivefoldChar ζ = (1 + s) / 2 := by
+    2 * icosahedralEll1FivefoldChar ζ = 1 + s := by
   have hdisc := two_mul_icosahedralEll1FivefoldChar_sub_one_sq hζ
   have hpos' : 0 ≤ 2 * icosahedralEll1FivefoldChar ζ - 1 := by
     unfold icosahedralEll1FivefoldChar twoCosFifth
