@@ -9,7 +9,7 @@ tags:
     - needs-worker
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-24T01:38:58Z
+updated_at: 2026-12-24T08:00:08Z
 parent: qou-j79y
 ---
 
@@ -49,3 +49,5 @@ Draft `/mnt/project-files/drain-d3-2026-12-22/qou-3egm/NucleonBlockBranching.lea
 2026-12-24 claim: thread "Clear stalled milestone items, part 2". Plan: prove W(J) - W(J+2) = trace on the two-row Specht module over any commutative ring with generic q (coefficients of Ram's Theorem 3.8, `HeckeTensorFrobenius.trace_diag_eq`, in two variables), then the block formula for the characters of H_{3A}(q) themselves. The Lean goes in QOU/Nuclear/NucleonBlockSpecht.lean.
 
 2026-12-24 (thread Clear stalled milestone items, part 2): PROVED, PR #18616 with the merge steward (head 47af8c5090). character_nucleus_pow over any commutative ring with generic q: the block trace is the trace on the two-row Specht module of H_{3A}(q). LEFT: the remark in nucleon-block-spectral-coordinates-proof.md still says this rests on Schur-Weyl duality; that is paper text and needs an owner card.
+
+2026-12-24: PR 18616 MERGED; paper text is PR 18769.

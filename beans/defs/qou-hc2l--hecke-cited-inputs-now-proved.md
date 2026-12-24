@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T18:50:00Z
-updated_at: 2026-12-24T05:08:19Z
+updated_at: 2026-12-24T08:00:08Z
 parent: qou-1oif
 ---
 
@@ -36,3 +36,5 @@ Thread "Clear stalled milestone items, part 2". Issue #18722, PR #18723 (Lean on
 
 ## 2026-12-24 05:08Z
 The last item is in litlfred/qou#18723 ('Clear stalled milestone items, part 2'), which is with the merge steward. Close this bean when it merges.
+
+2026-12-24: PR 18723 MERGED; paper text is PR 18769.

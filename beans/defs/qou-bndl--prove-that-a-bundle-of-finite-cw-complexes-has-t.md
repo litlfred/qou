@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-24T02:14:32Z
+updated_at: 2026-12-24T08:00:08Z
 parent: qou-pcit
 ---
 qou-e4fb was closed while part of the result stayed cited. This bean holds that part.
@@ -24,3 +24,5 @@ Register: /mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results
 
 ## 2026-12-24 claim
 Claimed by thread "Clear stalled milestone items, part 2". Already on main (PRs 18115, 18117, 18190): the product formula over a triangulated base, in singular homology. Missing: the tower's own bases, which are bundles and not triangulated. In progress: `MathlibExt.OpenInduction`, a Mayer-Vietoris induction that passes from base and fibre to the total space, and from it chi(S_n) = 2^n chi(M_0). Branch claude/brane-tower-euler-2026-12-24.
+
+2026-12-24: PR 18679 MERGED; paper text is PR 18769.

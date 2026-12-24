@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-24T07:47:22Z
+updated_at: 2026-12-24T08:00:08Z
 parent: qou-5vkl
 ---
 
@@ -58,3 +58,5 @@ litlfred/qou#18712 is with the merge steward ('Clear stalled milestone items, pa
 
 ## 2026-12-24 07:41Z closed
 Costantino Theorem 1.2 is fully proved on main through PR 18712. Issue 18536 is closed.
+
+2026-12-24: PR 18712 MERGED.

@@ -10,7 +10,7 @@ tags:
     - alpha-em
     - lean
 created_at: 2026-12-08T14:04:42Z
-updated_at: 2026-12-24T02:35:42Z
+updated_at: 2026-12-24T08:00:08Z
 parent: qou-o9iw
 ---
 
@@ -30,3 +30,5 @@ Branch `claude/kuperberg-web-face-count-2026-12-19` (d163e07c0), file `QOU/Eight
 
 ## 2026-12-24 claim, part (2)
 Thread "Clear stalled milestone items, part 2", issue #18685. PROVED in Lean over any commutative ring with generic q: the trivalent vertices as U_q(gl_d)-module maps, the bigon and square relations, that the stacked webs span the commutant on V^(tensor n) for every n and d, and the basis of six webs on three strands for d >= 3 (BraidKnotOctonion/WebSpan.lean). The PR follows once PR 18658 has merged. Open: linear independence of the non-elliptic webs for every n, which the paper does not use.
+
+2026-12-24: PR 18692 MERGED; paper text is PR 18769.

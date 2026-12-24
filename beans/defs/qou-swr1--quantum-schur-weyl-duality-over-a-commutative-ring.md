@@ -9,7 +9,7 @@ tags:
     - lean
     - commutative-ring
 created_at: 2026-12-24T01:54:34Z
-updated_at: 2026-12-24T01:54:34Z
+updated_at: 2026-12-24T08:00:08Z
 parent: qou-lpep
 ---
 
@@ -18,3 +18,5 @@ Thread "Clear stalled milestone items, part 2" (https://claude.ai/code/session_0
 PROVED over any commutative ring in which q and the 1 - q^m, m != 0, are units: the images of U_q(gl_d) and H_n(q) on tensor powers are each other's commutants (DualityRing.uImage_eq_centralizer, range_eq_centralizer); the Hecke image is free of rank the sum of (f^lambda)^2 over at most d rows; ranks 6 and 23 for d = 3 on three and four strands (WebSpaceDimensions).
 
 LEFT: the paper remark rem:kuperberg-a2-web-space-dimension-readings still cites the duality (paper text, needs an owner card). Kuperberg's basis theorem for non-elliptic webs is not proved.
+
+2026-12-24: PR 18658 MERGED; paper text is PR 18769.
