@@ -90,9 +90,9 @@ theorem exists_isCmp (hη : Bilin (X := P) (Y := P) η) (hη' : Bideg (X := P) (
     famT_isFam (kL_isNormal hS F) (kR_isNormal hS F) hA hL _ n (h1.comp hη)
   have f2 : FamDeg (M := ten (atOne hS F) (atOne hS F) hA) (famT (kL hS F) (kR hS F) (fun _ => 1) n (ψ ∘ₗ η)) (m - 1) :=
     famT_deg (kL_isNormal hS F) (kR_isNormal hS F) hA hL _ n (h2.comp hη' (by ring) rfl)
-  obtain ⟨φ, hφ⟩ := exists_descend (𝒜 := triv R A) (ℬ := opGr (triv R A)) hS hS.op f1
-  have b1 := descend_left hS hS.op f1 hφ
-  have b2 := descend_deg hS hS.op f2 hφ
+  obtain ⟨φ, hφ⟩ := exists_of_isFam (𝒜 := triv R A) (ℬ := opGr (triv R A)) hS hS.op f1
+  have b1 := ofFam_bilin hS hS.op f1 hφ
+  have b2 := ofFam_deg hS hS.op f2 hφ
   have b3 : shJ (atOne hS F) ∘ₗ φ ∈ homGr (atOne hS P) (shOne hS F) (m + 1, ()) := by
     refine (mem_homGr hA).2 ⟨⟨fun a x => ?_, fun a x => ?_⟩, fun p _ x hx => ?_⟩
     · exact (congrArg (shJ (atOne hS F)) (b1.left a x)).trans (shJ_left (atOne hS F) hA a _)
@@ -289,9 +289,9 @@ theorem IsCmpMap.surj (hC : IsCmpMap hS P F η C)
     rw [hd]; exact map_zero _
   obtain ⟨n, ψ, Θ, b1, b2, b3, b4, b5, b6⟩ := H.exists_of_fam (m' := p - 3) (m'' := p - 1) (by ring) (by ring) f1 f2 f3
   have hψ : ψ ∈ homGr P F (p - 1, 2 * n) := (mem_homGr hL).2 ⟨b1, b2⟩
-  obtain ⟨θ, hθ⟩ := exists_descend (𝒜 := triv R A) (ℬ := opGr (triv R A)) hS hS.op b4
-  have c1 := descend_left hS hS.op b4 hθ
-  have c2 := descend_deg hS hS.op b5 hθ
+  obtain ⟨θ, hθ⟩ := exists_of_isFam (𝒜 := triv R A) (ℬ := opGr (triv R A)) hS hS.op b4
+  have c1 := ofFam_bilin hS hS.op b4 hθ
+  have c2 := ofFam_deg hS hS.op b5 hθ
   have c3 : shJ (atOne hS F) ∘ₗ θ ∈ homGr (atOne hS P) (shOne hS F) (p - 1, ()) := by
     refine (mem_homGr hA).2 ⟨⟨fun a x => ?_, fun a x => ?_⟩, fun q _ x hx => ?_⟩
     · exact (congrArg (shJ (atOne hS F)) (c1.left a x)).trans (shJ_left (atOne hS F) hA a _)

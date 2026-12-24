@@ -3,7 +3,7 @@ import MathlibExt.DGBimodule.TensorFamily
 /-!
 # Maps out of a complex at `s = 1`, `t = 1`
 
-* `exists_descend`: the families of maps `P → M` are the maps from `P` at `s = 1`, `t = 1` to `M`.
+* `exists_of_isFam`: the families of maps `P → M` are the maps from `P` at `s = 1`, `t = 1` to `M`.
 * `qiso_of_map`: a map `C : Y → Z` that has the formal properties of the passage to `s = 1`, `t = 1`, and is bijective on
   cohomology up to powers of `s t`, makes `Z` isomorphic to `Y` at `s = 1`, `t = 1`, with a shift.
 -/
@@ -53,7 +53,7 @@ theorem kp_ext {N : Type*} [AddCommGroup N] [Module R N] {f g : (dehom (𝒜 := 
   LinearMap.ext <| kp_induction hS hT (by rw [map_zero, map_zero]) (fun x y hx hy => by rw [map_add, map_add, hx, hy]) h
 
 /-- **A family of maps is a map from the complex at `s = 1`, `t = 1`.** -/
-theorem exists_descend {Φ : ℤ → P.X →ₗ[R] M.X} (h : IsFam πS πT Φ) :
+theorem exists_of_isFam {Φ : ℤ → P.X →ₗ[R] M.X} (h : IsFam πS πT Φ) :
     ∃ φ : (dehom (𝒜 := 𝒜) (ℬ := ℬ) P hS hT).X →ₗ[R] M.X, ∀ k x, φ (kp 𝒜 ℬ P hS hT k x) = Φ k x := by
   have h1 : πS s = 1 := IsPointOne.map_one (hS := hS)
   have h2 : πT t = 1 := IsPointOne.map_one (hS := hT)
@@ -88,7 +88,7 @@ theorem exists_descend {Φ : ℤ → P.X →ₗ[R] M.X} (h : IsFam πS πT Φ) :
     · rw [hf' i.1 (m + 1) _ (by rwa [show 2 * (m + 1) + 1 = i.2 + 2 by omega]), hf' i.1 m x (by rw [← hm]; exact hx)]
 
 /-- The map from the complex at `s = 1`, `t = 1` is linear for both actions. -/
-theorem descend_left {Φ : ℤ → P.X →ₗ[R] M.X} (h : IsFam πS πT Φ) {φ : (dehom (𝒜 := 𝒜) (ℬ := ℬ) P hS hT).X →ₗ[R] M.X}
+theorem ofFam_bilin {Φ : ℤ → P.X →ₗ[R] M.X} (h : IsFam πS πT Φ) {φ : (dehom (𝒜 := 𝒜) (ℬ := ℬ) P hS hT).X →ₗ[R] M.X}
     (hφ : ∀ k x, φ (kp 𝒜 ℬ P hS hT k x) = Φ k x) : Bilin (X := dehom (𝒜 := 𝒜) (ℬ := ℬ) P hS hT) (Y := M) φ := by
   have hD := isDehom_dehom (𝒜 := 𝒜) (ℬ := ℬ) hS hT P
   refine ⟨fun a z => ?_, fun a z => ?_⟩
@@ -107,7 +107,7 @@ theorem descend_left {Φ : ℤ → P.X →ₗ[R] M.X} (h : IsFam πS πT Φ) {φ
     rw [show 2 * (k + n) - 2 * (n : ℤ) = 2 * k by ring] at this
     rw [kp, ← this, hφ, hφ, h.right (k + n) n u hu, add_sub_cancel_right]
 
-theorem descend_deg {Φ : ℤ → P.X →ₗ[R] M.X} {m : ℤ} (h : FamDeg Φ m) {φ : (dehom (𝒜 := 𝒜) (ℬ := ℬ) P hS hT).X →ₗ[R] M.X}
+theorem ofFam_deg {Φ : ℤ → P.X →ₗ[R] M.X} {m : ℤ} (h : FamDeg Φ m) {φ : (dehom (𝒜 := 𝒜) (ℬ := ℬ) P hS hT).X →ₗ[R] M.X}
     (hφ : ∀ k x, φ (kp 𝒜 ℬ P hS hT k x) = Φ k x) :
     ∀ p, ∀ z ∈ (dehom (𝒜 := 𝒜) (ℬ := ℬ) P hS hT).gr (p, ()), φ z ∈ M.gr (p + m, ()) := fun p z hz => by
   obtain ⟨N, hN⟩ := exists_dcls hS hT hz
