@@ -45,10 +45,12 @@ def lattice(n: int) -> tuple[np.ndarray, dict[str, list[np.ndarray]]]:
     return band, {k: [near[k]] + ([far[k]] if far[k] is not None else []) for k in near}
 
 
-def gap(band: np.ndarray, funcs: list[np.ndarray], v: list[float], exclude: bool) -> tuple[float, list[float]]:
+def gap(
+    band: np.ndarray, funcs: list[np.ndarray], v: list[float], exclude: bool, filling: float = FILLING
+) -> tuple[float, list[float]]:
     """Solve d_i = 2 v_i <f_i D / 2E> with D = c + sum d_i f_i; c makes <D / 2E> vanish when `exclude`."""
     order = np.sort(band)
-    mu = order[int(FILLING * len(band))]
+    mu = order[int(filling * len(band))]
     F = np.array(funcs)
     c, d = 0.0, np.array([5.0 if i == 0 else 0.0 for i in range(len(funcs))])
     width = (order[-1] - order[0]) / len(band) ** (1 / 3) / 8
@@ -61,8 +63,8 @@ def gap(band: np.ndarray, funcs: list[np.ndarray], v: list[float], exclude: bool
         c_new = -float(np.mean((new @ F) * w) / np.mean(w)) if exclude else 0.0
         step = max(abs(new - d).max(), abs(c_new - c))
         d, c = new, c_new
-        mu += (FILLING - filled) * 4 * HOP
-        if step < 1e-7 and abs(FILLING - filled) < 1e-7:
+        mu += (filling - filled) * 4 * HOP
+        if step < 1e-7 and abs(filling - filled) < 1e-7:
             break
     near_fermi = np.abs(band - mu) < width
     return float(np.abs(c + d @ F)[near_fermi].max()), [c, *map(float, d)]

@@ -88,8 +88,8 @@
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "engine": "python",
-  "computedAt": "2026-12-24T04:34:14.827971+00:00",
+  "computedAt": "2026-12-24T05:03:20.252848+00:00",
   "scriptFile": "exclusion.py",
-  "scriptHash": "0c386d8120ee",
-  "commitSha": "fb745763011a0ad2fe7245e9dc5424a2c3f17191"
+  "scriptHash": "fb16f42fe944",
+  "commitSha": "e89b8a08957f59101ce4cba4794176684398e32f"
 }

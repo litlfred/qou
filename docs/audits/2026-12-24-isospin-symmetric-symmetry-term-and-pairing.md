@@ -103,6 +103,8 @@ preregistered; K1 to K3 held). Coefficients are for `x²`, per nucleon, in MeV, 
 | Packed, one nucleon held on each site | 0 | 9.9 | 9.9 | not comparable |
 | Recipe scored above: `a_kin` + tilted bonds | 13.1 | 9.9 | 23.1 | none |
 
+- These energies leave out the constant `12 t = 27.7` MeV that makes a nucleon at rest have energy 0. With it the first two rows are +10.5 and
+  +15.7 MeV: neither is bound (`2026-12-24-finer-spacing.md`).
 - Of the two states free to move, the uniform one is lower, and no partial alternation is better. So the rule "lowest state with one direction
   per site" does not hold once nucleons move freely. The bonds would then also lose 2.7 MeV per nucleon at `N = Z` against production.
 - The cost of two nucleons on one site is left out of the first two rows. Without correlation the uniform state has 6/16 pairs sharing
@@ -214,8 +216,8 @@ spacing. The bond between neighbours, `v = b_like/[2]`, averaged over the Fermi 
 ## What is needed next
 
 Both gaps now wait on one premise: whether nucleons can move. One nucleon per site and a cost far above the hop hold every nucleon in place, and then the
-kinetic part and the pairing both vanish. The uniform state, where they do not vanish, breaks that cost. Something has to give: more sites
-than nucleons (a finer spacing), or a smaller cost of sharing.
+kinetic part and the pairing both vanish. The uniform state, where they do not vanish, breaks that cost. More sites than nucleons do not help:
+motion then costs more than all the bonds give (`2026-12-24-finer-spacing.md`).
 
 ## Lean (new, no `sorry`)
 
