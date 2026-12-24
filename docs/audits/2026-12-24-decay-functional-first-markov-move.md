@@ -1,7 +1,8 @@
 # What fixes the sector weights of the decay functional (2026-12-24)
 
 Bean qou-tcnr. No block, number or scored row changes. No probe was run and no measured value is used.
-Lean: `QOU/Nuclear/DecayFunctionalKink.lean`, over any commutative ring with invertible `q`, no `sorry`.
+Lean: `BraidKnotOctonion/SectorWeightKink.lean` (any number of strands) and `QOU/Nuclear/DecayFunctionalKink.lean` (the nucleon
+pair), over any commutative ring with invertible `q`, no `sorry`.
 
 ## Question
 

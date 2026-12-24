@@ -269,6 +269,7 @@ import BraidKnotOctonion.SchenstedStandardCount
 import BraidKnotOctonion.SchenstedWordOfPermSurj
 import BraidKnotOctonion.SchenstedWordSurjectivity
 import BraidKnotOctonion.SecondMomentKernelVanishes
+import BraidKnotOctonion.SectorWeightKink
 import BraidKnotOctonion.SeminormalContentCasimir
 import BraidKnotOctonion.SeminormalRangeTop
 import BraidKnotOctonion.SeminormalRestriction
