@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T11:59:27.224440+00:00",
-  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T17:20:09.109994+00:00",
+  "commitSha": "7cea68f432778a4a8c4644762ad55cb0f126052a",
   "durationMs": 0,
   "computation": "yardstick-free-phase-binding",
   "scriptFile": "yardstick_free_phase_binding_probe.py",
-  "scriptHash": "312fddb13574",
-  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "scriptHash": "c0ef68f418ed",
+  "scriptCommitSha": "7cea68f432778a4a8c4644762ad55cb0f126052a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,15 +15,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

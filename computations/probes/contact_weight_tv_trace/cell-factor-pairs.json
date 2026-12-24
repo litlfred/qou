@@ -1,0 +1,13 @@
+{
+ "n_ratios": 75,
+ "n_in_unit_interval_all_q_gt_1": 32,
+ "n_admissible_pairs": 0,
+ "pairs": [],
+ "bar_grades_all_in_4Z": [
+  -8,
+  -4,
+  0,
+  4,
+  8
+ ]
+}

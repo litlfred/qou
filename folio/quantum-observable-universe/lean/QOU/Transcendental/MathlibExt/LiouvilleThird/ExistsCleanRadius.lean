@@ -2,6 +2,7 @@ import QOU.Transcendental.MathlibExt.LiouvilleThird.FiniteInterOfLocallyIsolated
 import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
 
 /-!
 # `LiouvilleThird`, step 2 of 4: `exists_clean_radius`

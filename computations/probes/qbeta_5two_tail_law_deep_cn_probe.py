@@ -69,38 +69,78 @@ def log(msg):
     print(f"  [{time.monotonic()-T0:6.0f}s] {msg}", flush=True)
 
 
-def build_pascal(nmax):
-    """Gaussian-binomial Pascal triangle in q (integer dicts), rows 0..nmax,
-    built ONCE (the profile module rebuilds per call — O(n⁴) at depth)."""
-    rows = [[{0: 1}]]
+def build_pascal_dense(nmax):
+    """Gaussian-binomial Pascal triangle in q as dense integer lists, rows 0..nmax."""
+    rows = [[[1]]]
     for nn in range(1, nmax + 1):
         prev = rows[-1]
-        new = [{0: 1}]
+        new = [[1]]
         for kk in range(1, nn):
-            shifted = {e + kk: c for e, c in prev[kk].items()} \
-                if kk < len(prev) else {}
-            new.append(_mb.ladd(prev[kk - 1], shifted))
-        new.append({0: 1})
+            a = prev[kk - 1]
+            b = prev[kk]
+            out = [0] * max(len(a), len(b) + kk)
+            for i, c in enumerate(a):
+                out[i] = c
+            for i, c in enumerate(b):
+                out[i + kk] += c
+            new.append(out)
+        new.append([1])
         rows.append(new)
     return rows
 
 
-def c52_from_rows(n, rows):
-    """Masbaum C_{5₂,n}(a) via the prebuilt triangle (same algebra as
-    the profile module's C52)."""
-    out = {}
+def c52_from_dense_rows(n, rows):
+    """Masbaum C_{5₂,n}(a) via the prebuilt dense triangle (exact integer dict)."""
+    out: dict[int, int] = {}
+    sgn = -1 if (n % 2 == 1) else 1
     for k in range(n + 1):
         bq = rows[n][k]
-        bb = {2 * e - k * (n - k): c for e, c in bq.items()}
-        base = 3 * n * n + 5 * n + k * k - 2 * k - 3 * n * k
-        out = _mb.ladd(out, {base + e: c for e, c in bb.items()})
-    if n % 2 == 1:
-        out = {e: -c for e, c in out.items()}
+        base = 3 * n * n + 5 * n + k * k - 2 * k - 3 * n * k - k * (n - k)
+        for e, c in enumerate(bq):
+            if c:
+                exp = base + 2 * e
+                nv = out.get(exp, 0) + sgn * c
+                if nv:
+                    out[exp] = nv
+                else:
+                    out.pop(exp, None)
     return out
 
 
+def _leval_arb(poly: dict[int, int], x_mp) -> mp.mpf:
+    """Exact Horner evaluation of integer Laurent polynomial via flint.arb at DPS+40."""
+    import flint
+    if not poly:
+        return mp.mpf(0)
+    exps = sorted(poly.keys())
+    e_min, e_max = exps[0], exps[-1]
+    old_dps = flint.ctx.dps
+    flint.ctx.dps = DPS + 40
+    try:
+        x = flint.arb(mp.nstr(x_mp, DPS + 20))
+        # Dense Horner on shifted polynomial
+        acc = flint.arb(0)
+        prev_e = e_max
+        # Step down in even/unit steps using precomputed x and x^2
+        x2 = x * x
+        for e in range(e_max, e_min - 1, -1):
+            acc = acc * x
+            c = poly.get(e, 0)
+            if c:
+                acc += c
+        if e_min != 0:
+            acc *= x ** e_min
+        return mp.mpf(acc.mid().str(DPS + 20, radius=False))
+    finally:
+        flint.ctx.dps = old_dps
+
+
 def main() -> int:
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 78)
     print(f" A6.3 — deep tail law of the exact q-Borel T̂_n (n ≤ {N_MAX}, "
           f"dps {DPS})")
@@ -112,11 +152,11 @@ def main() -> int:
     qbar = ainv ** 2
 
     log(f"building the shared Pascal triangle to n = {N_MAX} ...")
-    rows = build_pascal(N_MAX)
+    rows = build_pascal_dense(N_MAX)
     log("triangle built")
 
     # ---- G1: exact regeneration vs the merged profile module ----
-    g1 = all(c52_from_rows(n, rows) == _mb.C52(n) for n in (5, 20, 43))
+    g1 = all(c52_from_dense_rows(n, rows) == _mb.C52(n) for n in (5, 20, 43))
     log(f"[G1] shared-triangle C_n == profile C52(n) exactly at "
         f"n = 5, 20, 43: {'PASS' if g1 else 'FAIL'}")
 
@@ -127,7 +167,7 @@ def main() -> int:
     for n in range(N_MAX + 1):
         if n > 0:
             poch *= (1 - qbar ** n)
-        Th.append(_mb.leval(c52_from_rows(n, rows), ainv) * poch ** 2
+        Th.append(_leval_arb(c52_from_dense_rows(n, rows), ainv) * poch ** 2
                   * a0 ** (5 * n * n + 7 * n))
         if n % 16 == 0:
             log(f"    n = {n}: |T̂_n| = {mp.nstr(abs(Th[n]), 6)}")
@@ -140,7 +180,7 @@ def main() -> int:
     for n in range(44):
         if n > 0:
             poch2 *= (1 - qbar ** n)
-        ref = _mb.leval(_mb.C52(n), ainv) * poch2 ** 2 \
+        ref = _leval_arb(_mb.C52(n), ainv) * poch2 ** 2 \
             * a0 ** (5 * n * n + 7 * n)
         g2_dev = max(g2_dev, abs(Th[n] - ref) / abs(ref))
     g2 = g2_dev < mp.mpf("1e-30")

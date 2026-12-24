@@ -247,6 +247,22 @@
         "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
         "severity": "minor",
         "notes": "lean.ref QOU.Core.fai_projector_involution_and_orbit (lean/QOU/Core/fai_projector_coadjoint_orbit.lean) states (1) for any Ring, rho*rho=rho -> (2rho-1)^2=1, and (2) for rho in M2(C) idempotent, Hermitian, trace 1: (2rho-1).trace=0 and exists u in unitaryGroup with 2rho-1 = u*diagonal![1,-1]*star u, proved via the spectral theorem through fai_projector_coadjoint_orbit_orbit (sigma(rho)=u sigma0 u*). Matches .md items 1 and 2 including the equivalent sigma0 form; the G/T identification is deferred to the conjecture block. Narrative proof follows the same trace/det/spectral/swap argument and explains it. Note (not fail): C and (2:C)^-1 are used (forced by the spectral theorem, recorded in authorNotes)."
+      },
+      {
+        "field_hash": {
+          "md": "2b9468470567",
+          "ts": "355fd6b8a6d6"
+        },
+        "result": "pass",
+        "evidence": "Statement matches fai_projector_involution_and_orbit; trace, determinant -1/4, eigenvalues and swap case are correct and follow the Lean.",
+        "notes": "Independent read by a reviewer agent that did not write the block; the reviewer's minor wording warning was applied verbatim after the review.",
+        "reviewed_at": "2026-12-22T10:41:17.000Z",
+        "reviewed_sha": "96953f3fe1cd1b85cfbce95c7dcefd56ccf2bddd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a1e78482",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -992,6 +1008,24 @@
         "reviewed_at": "2026-08-22T01:01:13.944Z",
         "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
         "evidence": "Full read of the 3-sentence lemma. Statement matches the proof exactly: sigma(rho) = rho - id_V/2 lies in Ad(A) (traceless, recomputed), (2 sigma(rho))^2 = id_V, and P(V) = G/T is the rank-1 self-adjoint projector space. None of the ten constructions present."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2b9468470567",
+          "ts": "355fd6b8a6d6"
+        },
+        "result": "pass",
+        "evidence": "Hypotheses satisfiable and conclusion derived, not assumed. Statement matches fai_projector_involution_and_orbit; trace, determinant -1/4, eigenvalues and swap case are correct and follow the Lean.",
+        "notes": "Independent read by a reviewer agent that did not write the block; the reviewer's minor wording warning was applied verbatim after the review.",
+        "reviewed_at": "2026-12-22T10:41:17.000Z",
+        "reviewed_sha": "96953f3fe1cd1b85cfbce95c7dcefd56ccf2bddd",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a1e78482",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

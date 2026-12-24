@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-09-05T17:59:18.771991+00:00",
-  "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
+  "computedAt": "2026-12-23T03:23:55.650204+00:00",
+  "commitSha": "bad7aa02886c6753d0a5a9a2e128473f0ff5be22",
   "assertions": [
     {
       "name": "W_A_is_length_gen_func_not_determinant",
@@ -58,8 +58,8 @@
   "durationMs": 0,
   "computation": "deltalambda-jet-filtration-magnitude",
   "scriptFile": "deltalambda_jet_filtration_magnitude_probe.py",
-  "scriptHash": "866ce9a15901",
-  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
+  "scriptHash": "baf410b294a2",
+  "scriptCommitSha": "bad7aa02886c6753d0a5a9a2e128473f0ff5be22",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -67,14 +67,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -103,24 +101,24 @@
     "forward_test_rows": [
       {
         "A": 2,
-        "target_rho": 1.0,
-        "C_A_2_cap": 1.0,
-        "classical_A!/2!": 1.0,
-        "graded_q0_ratio": 1.0
+        "target_rho": 1,
+        "C_A_2_cap": 1,
+        "classical_A!/2!": 1,
+        "graded_q0_ratio": 1
       },
       {
         "A": 3,
-        "target_rho": 3.8127977490622667,
-        "C_A_2_cap": 3.0,
-        "classical_A!/2!": 3.0,
-        "graded_q0_ratio": 3.342031036918145
+        "target_rho": "3.81279774906226661180053890956358142994350988520818126248614",
+        "C_A_2_cap": 3,
+        "classical_A!/2!": 3,
+        "graded_q0_ratio": "3.34203103691814473886147360914640506472418054479064700649081"
       },
       {
         "A": 4,
-        "target_rho": 13.031568643662583,
-        "C_A_2_cap": 6.0,
-        "classical_A!/2!": 12.0,
-        "graded_q0_ratio": 15.739572135410121
+        "target_rho": "13.0315686436625831774063924383656861870678600861507576982761",
+        "C_A_2_cap": 6,
+        "classical_A!/2!": 12,
+        "graded_q0_ratio": "15.7395721354101211680660535064436131444343351369469871727295"
       }
     ],
     "graded_step_A3_to_A4": {

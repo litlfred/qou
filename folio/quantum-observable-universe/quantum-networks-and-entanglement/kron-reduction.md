@@ -1,4 +1,4 @@
-Let $c$ be a connected network on $V$ ([the definition](#def:electrical-network)), and let $S \subseteq V$ be nonempty. Call the vertices of $S$ *kept*.
+Let $c$ be a connected passive network on $V$ over an ordered field $K$ ([the definition](#def:electrical-network)), and let $S \subseteq V$ be nonempty. Call the vertices of $S$ *kept*.
 
 1. *Dirichlet problem.* Every $f \colon S \to K$ has exactly one extension $h_f$ to $V$ that is harmonic off $S$, meaning $(\Delta h_f)(x) = 0$ for $x \notin S$. If $f \ge 0$ then $h_f \ge 0$, and if $f \le 1$ then $h_f \le 1$.
 2. *Kron reduction.* For distinct $a, b \in S$ put $c_S(a,b) = -(\Delta h_{\mathbf 1_b})(a)$. Then $c_S$ is a network on $S$, the *Kron reduction* of $c$ onto $S$. Its Laplacian is the response (Dirichlet-to-Neumann) map

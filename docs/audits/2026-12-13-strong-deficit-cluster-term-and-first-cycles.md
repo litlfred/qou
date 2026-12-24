@@ -359,3 +359,15 @@ against the few hundredths the bands allow), which says the averaged cell coupli
 once a nucleon sits in many triangles; (iii) the bulk cap: with averaged cells P1 stops near 7 MeV per nucleon, so the next
 question is how a nucleon carries more than three bonds (relaxing P1, e.g. a quark strand with
 two bonds, or bonds between whole alpha clusters), which the new evaluator makes cheap to test. Tested since (section on other bond types): no other bond type and no q-ILP average helps; a strand with two bonds stays additive bare, but K5 with cells has no readout. Then (two-bond strands section): K5 cells are layout-dominated (half the layouts negative); a bond between alpha clusters adds exactly one bond, which overbinds 8Be relative to two alphas. Open: a derived layout rule for two-bond strands, and why the inter-alpha term should be near zero. The layout average (next section) does not close either: K5 stays undetermined, and the inter-alpha term grows to +4.6 MeV at two bonds.
+
+## 2026-12-19: the route average is derived; the lift is removed
+
+Preregistered, `computations/probes/route_average_center/`; Lean `QOU/Nuclear/RouteAverageCentre.lean`
+(TL₃ Jones–Wenzl idempotent, killed by both generators, any algebra, sorry-free, axioms propext and
+Quot.sound only). At q = 1 the flat route average equals the centre expectation
+E_Z(c) = Σ_λ (χ_λ(c)/d_λ) p_λ of the cell algebra ℂ ⊕ M₂(ℂ) to 4e-62 on both lifts (Serre §2.6; the
+expectation preserving every block character is unique, Goodman–de la Harpe–Jones ch. 2). At q₀ neither lift
+is centre-valued, so both are non-canonical deformations; E_Z is the lift-free q-version. With E_Z cells:
+⁴He 8.5036 bonds, 25.11 MeV (−11.2 %), labelling-independent; ⁶Li 10.1989 bonds, 30.12 MeV (−5.9 %).
+Preregistered P2 ("between the lifts") holds for ⁴He and misses for ⁶Li by 0.003 bonds. The average is no
+longer a Reading; the remaining gaps (light −11 %/−6 %, triangle overshoot in the bulk) are unchanged.

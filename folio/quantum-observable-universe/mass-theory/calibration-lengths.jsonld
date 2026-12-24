@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/prop-qbeta-counit-closed-form",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],
   "proofs": [
@@ -26,8 +27,7 @@
     "length",
     "units",
     "two-row-markov-trace",
-    "classical-limit",
-    "bar-involution"
+    "classical-limit"
   ],
   "defines": [
     "width-length"

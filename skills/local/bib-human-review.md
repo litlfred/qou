@@ -1,82 +1,45 @@
 ---
 name: bib-human-review
-description: >-
-  Human-validated bibliography workflow. Flag references that have not been
-  human-reviewed against their source; drive the acquisition ladder
-  (source-in-repo → acquire-legally → physical-library); open one GitHub issue
-  per reference needing physical review (full QOU context + bibliographic data +
-  page-photo request, assigned @litlfred); hand off uploaded photos to the
-  bib-photo-ingestion watcher. Use when auditing bib human-review status,
-  ingesting an uploaded paper's results, or preparing a physical-review issue.
+description: >
+  qou overlay of the folio-assistant-core `bib-human-review` skill: have a
+  person check each reference against its source. Use when auditing the
+  review status of the bibliography, ingesting an uploaded paper's results or
+  preparing a physical-review issue. Holds only qou's status store, folders
+  and issue details.
 roles: [collaborator]
 input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
 output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
-# bib-human-review
+# Human review of the bibliography (qou overlay)
 
-Design of record: [`docs/workplans/2026-06-08-bib-human-review-workflow-design.md`](../../../docs/workplans/2026-06-08-bib-human-review-workflow-design.md).
-Status record: the attestation store's `bib-human-review` family, one file per reference at
-`test/attestations/bib-human-review/reference/<id>.attestations.json` (moved from
-`folio/schema/references.review.json` on 2026-10-05, hashes unchanged). Read and write it only through
-`folio-assistant/cat-harness/schemas/bib-attestations.ts` (`readHumanReviews` / `writeHumanReviews`).
+**Follow the core skill first:**
+[`folio-assistant-core/skills/library/cataloguing/bib-human-review.md`](../../folio-assistant-core/skills/library/cataloguing/bib-human-review.md)
+(`skill_fetch("bib-human-review")`).
+It has the audit, the ladder for acquiring a source, the issue layout, the
+hand-off and the guardrails. This file holds only what is qou's; where the two
+differ on a qou rule, this file wins. Read `content/` in the core skill as
+`folio/`.
 
-## What this skill does
+## Where things are in qou
 
-Every entry in `folio/schema/references.ts` must be **human-reviewed against its
-source**. This skill manages that status and drives unreviewed references to
-`validated`.
+| Core skill | qou |
+|---|---|
+| status file `references.review.json` | the attestation store's `bib-human-review` family, one file per reference: `test/attestations/bib-human-review/reference/<id>.attestations.json` (moved from `folio/schema/references.review.json` on 2026-10-05, hashes unchanged) |
+| reading or editing that file | only through `readHumanReviews` / `writeHumanReviews` in `cat-harness-tools/schemas/library/bib-attestations.ts` |
+| `uploads/`, for sources | `library/` |
+| assign the repository owner | assign `litlfred` |
+| the photo hand-off | [`bib-photo-ingestion-watcher`](bib-photo-ingestion-watcher.md) |
 
-## 1. Audit — find unreviewed references
+The design of record is
+[`2026-06-08-bib-human-review-workflow-design.md`](../../docs/workplans/2026-06-08-bib-human-review-workflow-design.md)
+and the issue template is
+[`bib-physical-review.md`](../../.github/ISSUE_TEMPLATE/bib-physical-review.md).
 
-- Read the human reviews (`readHumanReviews`). Any `references.ts` id whose effective status is
-  not `validated` is **flagged** (absent ⇒ `unreviewed` by default).
-- An entry is **stale** when its `entryHash` (12-char SHA-256 *prefix* of the
-  canonical-JSON-serialized `references.ts` entry) drifts — treat as `unreviewed`.
-- **Automated check** (landed): `cd content && bun run pipeline/validate-references-human-review.ts`
-  (`content/` is its own Bun package) computes each `entryHash`, reads the
-  sidecar, and flags every non-validated ref.
-  Flags: `--strict` (exit 1 — CI gate, warn → strict), `--json` (machine output),
-  `--seed` (list refs that would get a physical-review issue). Issue template:
-  [`.github/ISSUE_TEMPLATE/bib-physical-review.md`](../../../.github/ISSUE_TEMPLATE/bib-physical-review.md).
-
-## 2. Acquisition ladder (per flagged reference)
-
-1. **Source in `library/`** → identify the cited page/passage (agent-sourced; no
-   human photo) → mark `source-in-repo`; hand to ingestion (§4).
-2. **Not in repo** → acquire legally for `library/` (open-access / arXiv / author
-   copy), with author assistance if needed.
-3. **Paywalled / not digital** → open a **physical-review issue** (§3); the author
-   photographs the page(s) at a library.
-
-## 3. GitHub issue (one per ref needing physical review)
-
-Create with template `.github/ISSUE_TEMPLATE/bib-physical-review.md`. **Assign
-`@litlfred`.** Include, consistently readable:
-
-- **Bibliographic block:** title, authors, year, journal/volume/pages, DOI, ISBN,
-  **library call number**, holding library.
-- **QOU context:** the citing block(s) (`.md` + label), Lean `-- Ref:` sites, the
-  `\cite{}`/`uses[]` sites — with blob links.
-- **What to verify:** the specific theorem/section/equation relied on.
-- **Labels:** `bib-physical-review`, `needs-photo`, + chapter/domain tag.
-- **Ask:** author uploads a **photo of the relevant page(s)**.
-
-Set the ref's status to `issue-open` (source = `issue#NNN`).
-
-## 4. Hand-off to ingestion
-
-When a photo is uploaded (or an in-repo passage is identified), the
-**bib-photo-ingestion watcher** (companion integration-watcher skill, follow-up)
-runs: OCR → formalise the cited result in Lean (per-paper package / wrapper-for-
-overlap, per the ingestion backlog) → confirm the QOU usage matches the source →
-machine + agent bib validation → set status `validated`, record
-`{ by, date, source, page, entryHash }`, refresh the sidecar, post back on the
-issue.
-
-## Guardrails
-
-- Never set `validated` without a human reviewer recorded in `by`.
-- The acquisition must be **legal** (open-access / library / author copy).
-- One reference per issue; keep GitHub noise low (only genuinely-unvalidated refs
-  needing physical access get an issue).
+**The automated check does not run in qou at present.**
+`cat-harness-tools/pipeline/validate-references-human-review.ts` stops with
+"Reference registry not configured", because no qou entry point loads qou's
+references into it, as
+[`run-validate-references.ts`](../../scripts/run-validate-references.ts) does
+for the other bibliography check. Read the status with `readHumanReviews`
+until there is one.

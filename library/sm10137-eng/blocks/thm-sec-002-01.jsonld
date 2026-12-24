@@ -26,6 +26,6 @@
     "evidence_location": "elsewhere",
     "evidence_locator": "Cites external source [0,R] in sections/sec-002-3-structure-of-the-paper.md",
     "claim_id": "sm10137-eng#theorem:3",
-    "lean_status": "proved-here"
+    "lean_status": "doc-cited-in-lean-unlinked-claim"
   }
 }

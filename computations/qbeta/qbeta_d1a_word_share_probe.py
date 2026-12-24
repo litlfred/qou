@@ -25,12 +25,16 @@ Q_BETA_CODATA_STR = str(__import__("codata_constants").Q_BETA_MEV)  # comparison
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     x = sp.symbols("q", positive=True)
     P = x**12 - 3 * x**10 + 3 * x**8 - 5 * x**6 + 3 * x**4 - 3 * x**2 + 1
     hs, b3 = x - 1 / x, x**2 + 1 + x**-2
     ok = sp.simplify(-P / x**6 - (3 - hs**4 * b3)) == 0
     print(f"[{'PASS' if ok else 'FAIL'}] tr_W(V^3) = -P(q)/q^6 = 3 - h^4 [3]")
-    mp.mp.dps = 50
     q = mp.mpf(str(q_at()))
     me = mp.mpf(str(M_E_MEV))
     h, b2, br3 = q - 1 / q, q + 1 / q, q**2 + 1 + q**-2

@@ -1,0 +1,122 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1921",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open a PR that derives the turn slide on link diagrams from the Reidemeister moves and removes it from the basic moves; ask again before it merges",
+  "decides": "Open a PR that derives the turn slide on link diagrams from the Reidemeister moves and removes it from the basic moves; ask again before it merges",
+  "statement": "Open a PR that derives the turn slide on link diagrams from the Reidemeister moves and removes it from the basic moves; ask again before it merges.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Hold it",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1683",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1683",
+      "quote": "Open the pull request"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7VwShApNTeKJySPKBoXZeA"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#17462",
+      "url": "https://github.com/litlfred/qou/pull/17462"
+    },
+    {
+      "kind": "issue",
+      "ref": "#8902",
+      "url": "https://github.com/litlfred/qou/issues/8902"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-slid"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #17462; issue #8902; bean qou-slid"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1683"
+    }
+  ],
+  "summary": "Open a PR that derives the turn slide on link diagrams from the Reidemeister moves and removes it from the basic moves; ask again before it merges",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1683",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17462",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

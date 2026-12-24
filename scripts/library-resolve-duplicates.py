@@ -52,7 +52,7 @@ prettier identifier.
 
 - `structure.json` of a non-canonical copy gains `duplicate_of` and
   `duplicate_note`.
-- `summarize-library.py` and `library-relevance-rank.py` skip anything
+- `summarize-library.py` and `library-uncited (core layer)` skip anything
   carrying `duplicate_of`, exactly as they already skip a `container`.
 - The canonical copy gains `duplicate_copies` listing the others, so the
   relationship is discoverable from either end.
@@ -213,7 +213,7 @@ def main() -> int:
 
     if args.apply:
         print(f"\nmarked {marked} non-canonical copies across {len(groups)} groups")
-        print("now re-run summarize-library.py --apply and library-relevance-rank.py")
+        print("now re-run summarize-library.py --apply and library-uncited (core layer)")
     else:
         print("\ndry run — re-run with --apply")
     return 0

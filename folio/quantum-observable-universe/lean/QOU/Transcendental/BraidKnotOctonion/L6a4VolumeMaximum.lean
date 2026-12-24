@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.ConcaveOnSum
 import Mathlib.Analysis.Convex.Deriv

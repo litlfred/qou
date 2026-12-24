@@ -172,8 +172,8 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
-H_Q0 = float(q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps))
+with mp.workdps(max(30, mp.mp.dps)):
+    H_Q0 = float(q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps))
 ZERO_TOL = 1e-9
 
 
@@ -276,10 +276,22 @@ ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2),
 
 
 def main() -> int:
+    with mp.workdps(max(30, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     assertions = []
     print("t7qv — the atom LP as an n-fold IP; binding as the coupling gap")
 
     gram0, cost0, vp0, vn0 = build(q_at(mp.mp.dps))
+    # Exact 50-dps primal AND dual of the q0 programs, no float64 solver
+    # (bean qou-4wlw): the witness's LP-dual record. The HiGHS values used by
+    # the assertions are unchanged.
+    from pyhecke.lp_dual_solver import solve_gram_cover_lp  # noqa: PLC0415
+    lp_duals = {k: solve_gram_cover_lp(cost0, gram0, gram0 @ v)
+                for k, v in (("proton", vp0), ("neutron", vn0),
+                             ("atom_pn", vp0 + vn0))}
 
     # ── A1. aggregation is a relaxation, so the sign is structural ────
     print("\n  1. E_bind >= 0 is structural, not fitted")
@@ -467,6 +479,7 @@ def main() -> int:
             "E_bind = min(Z,N)*kappa exactly, kappa ~ 0.0696, and zero for "
             "pure-proton or pure-neutron systems. NEGATIVE for the L2 binding "
             "gap: this route does not repair the 4He miss.")
+        wb.add_data("lp_duals", lp_duals)
         wb.add_data("h_of_q0", f"{H_Q0:.15f}")
         wb.add_data("supports_at_q0", {"proton": list(sp_), "neutron": list(sn),
                                        "nested": True})

@@ -54,14 +54,15 @@ noncomputable def bracketFamily (z : ℂ) : ℂ := z + z⁻¹
 
 /-- The archimedean realization is the algebraic bracket of
 `QCalculus.HabiroBracket` on `ℂ`. -/
-theorem bracketFamily_eq_bracket (z : ℂ) : bracketFamily z = bracket z := rfl
+theorem bracketFamily_eq_bracket (z : ℂ) : bracketFamily z = bracket z := by
+  rw [bracketFamily, bracket, Ring.inverse_eq_inv']
 
 /-- **Galois-conjugation equivariance** — the archimedean vertical-edge
 class: on the unit circle conjugation is the bar involution, so this is
 the bar edge at every fibre at once. -/
 theorem bracketFamily_conj (z : ℂ) :
-    bracketFamily ((starRingEnd ℂ) z) = (starRingEnd ℂ) (bracketFamily z) :=
-  bracket_map (starRingEnd ℂ) z
+    bracketFamily ((starRingEnd ℂ) z) = (starRingEnd ℂ) (bracketFamily z) := by
+  simp [bracketFamily]
 
 /-- **The ζ₈ fibre value**: `[2]_{ζ₈} = √2` — the corpus Q_β ζ₈
 witness point, companion of the ζ₄ modular zero. -/

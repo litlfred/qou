@@ -4,8 +4,8 @@ import Mathlib.GroupTheory.Coxeter.Length
 /-!
 # `QOU.BraidKnot.FirstPage` — the Iwahori–Hecke multiplication is length-filtered with graded algebra the nil-Coxeter algebra
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). Companion of `GBSpectralSequenceFirstPage`, which proves `d₀ = d_B` on
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). Companion of `GBSpectralSequenceFirstPage`, which proves `d₀ = d_B` on
 `gr^p` for every algebra whose structure constants `c` satisfy `IsLengthFiltered ℓ c`, with
 `B` the algebra of `topPart ℓ c`. That file checks the hypothesis for `H₃(R, q)` from its
 explicit table. This file proves it for **every** Hecke algebra of a Coxeter group, from the
@@ -55,8 +55,8 @@ length conditions together say `ℓ(uw) = ℓ u + ℓ w`, by `ℓ((su)w) ≤ ℓ
 `PermLength.permLengthData` in `GBSpectralSequencePerm`, which does not go through a
 `CoxeterSystem` instance (none for `Equiv.Perm (Fin n)` in Mathlib at the pinned revision);
 the existence of structure constants with `IsHeckeTable` is `GBSpectralSequenceHeckeExists`,
-and for `S_{n+1}` `PermLength.permHeckeC_isHeckeTable`. **Not formalised:** `E₁ = H(E₀)`
-([weibel1994] §5.4).
+and for `S_{n+1}` `PermLength.permHeckeC_isHeckeTable`. `E₁ = H(E₀)`
+([weibel1994] §5.4) is `GBSpectralSequenceE1`.
 
 Ring-first: no field, no fraction, no `classical`; case splits are on decidable equality of
 `W` and on natural-number equalities of lengths.

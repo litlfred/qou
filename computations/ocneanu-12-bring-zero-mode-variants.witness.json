@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:44.829939+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:43:28.210146+00:00",
+  "commitSha": "b6f63337dcaf5197e282f8d09d21a7608e1949f6",
   "assertions": [
     {
       "name": "bring_variant_search_completed",
@@ -14,20 +14,20 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "ocneanu-12-bring-zero-mode-variants",
   "scriptFile": "ocneanu_12_bring_zero_mode_variants.py",
-  "scriptHash": "ff19671c7be1",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "436c2d52a11d",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -49,9 +49,9 @@
   "data": {
     "k_required": "11.99960972984508386212587",
     "residual_target": "0.0003902701549161378741312839",
-    "baseline_A_ppb": "261.139933553",
+    "baseline_A_ppb": "261.139955448",
     "best_variant_name": "(A) bare (α_em/π)/dim H_3",
-    "best_variant_ppb": "261.139933553",
+    "best_variant_ppb": "261.139955448",
     "verdict": "NO IMPROVEMENT — bare (A) at 261.14 ppb remains the tightest tested form. The Bring zero-mode template's (3q²−1)/(2q²) sinh-truncation does NOT transfer to the proton term; the structural mechanism appears to be different."
   },
   "q0Anchor": "proton",

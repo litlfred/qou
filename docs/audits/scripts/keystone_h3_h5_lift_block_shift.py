@@ -63,6 +63,7 @@ except ImportError:
              "tools/pyhecke-native/target/wheels/pyhecke_native-*.whl")
 
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 DPS = 50
 PPB_TARGET = mp.mpf("2.1e-7")  # 210 ppb muon tension (falsification reference ONLY)
@@ -73,7 +74,7 @@ BETA = [(-1, 1), (1, 2), (-1, 1), (1, 2), (-1, 1), (1, 2)]
 
 
 def main() -> int:
-    mp.mp.dps = DPS
+    set_compute_dps(DPS)
     q = q_at(DPS)
     qs = mp.nstr(q, DPS - 5)
     h = q - 1 / q          # h = q - q^{-1}

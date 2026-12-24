@@ -165,7 +165,7 @@ theorem citations_nonempty : Nonempty (PuncturedTorusBundleCitations Unit) :=
      triangulates_layered_RL := trivial
      thurston_layered_RL := fun _ T _ _ hc => (layeredRL_complete_shapes.2 T hc).symm }⟩
 
-/-! ### `τ`: zero volume under the hyperbolisation obstruction -/
+/-! ### `C0`: zero volume under the hyperbolisation obstruction -/
 
 /-- Cited result: a once-punctured-torus bundle whose monodromy has `|tr| ≤ 2` admits no
 complete hyperbolic metric, with `vol = 0` on non-hyperbolic manifolds.
@@ -174,13 +174,13 @@ def NonAnosovCitation {M : Type*} (C : PuncturedTorusBundleCitations M) : Prop :
   ∀ A : SpecialLinearGroup (Fin 2) ℤ,
     |trace (A : Matrix (Fin 2) (Fin 2) ℤ)| ≤ 2 → C.vol (C.bundle A) = 0
 
-theorem vol_bundle_τ_einv {M : Type*} (C : PuncturedTorusBundleCitations M)
-    (h : NonAnosovCitation C) : C.vol (C.bundle (ρ (τ * e⁻¹))) = 0 :=
-  h _ (by rw [trace_ρ_τ_einv]; norm_num)
+theorem vol_bundle_c0_einv {M : Type*} (C : PuncturedTorusBundleCitations M)
+    (h : NonAnosovCitation C) : C.vol (C.bundle (ρ (c0 * e⁻¹))) = 0 :=
+  h _ (by rw [trace_ρ_c0_einv]; norm_num)
 
-theorem vol_bundle_τ_muinv {M : Type*} (C : PuncturedTorusBundleCitations M)
-    (h : NonAnosovCitation C) : C.vol (C.bundle (ρ (τ * μ⁻¹))) = 0 :=
-  h _ (by rw [trace_ρ_τ_muinv]; norm_num)
+theorem vol_bundle_c0_muinv {M : Type*} (C : PuncturedTorusBundleCitations M)
+    (h : NonAnosovCitation C) : C.vol (C.bundle (ρ (c0 * μ⁻¹))) = 0 :=
+  h _ (by rw [trace_ρ_c0_muinv]; norm_num)
 
 /-- **Joint non-vacuity**: the citation bundle together with the non-Anosov citation is
 satisfiable (model: `bundle A` records whether `|tr A| > 2`). -/

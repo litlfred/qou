@@ -19,7 +19,7 @@ export default remark({
     "rem:ym-ns-gm-torsion-coupling",
     "rem:rh-kummer-padic-lim1",
     "quantum-observable-universe:def:qns-unit-layers",
-    "quantum-observable-universe:thm:q-ns-wellposedness",
+    "quantum-observable-universe:conj:q-ns-wellposedness",
     "quantum-observable-universe:conj:regularity-breakdown",
     "quantum-observable-universe:conj:qou-obstruction-reduction",
   ],

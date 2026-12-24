@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.CechSphereFine
 import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes
+import QOU.Transcendental.BraidKnotOctonion.CechSphereBoxes.HemiCoreBijective
 
 /-!
 # `CechSphereFine`, step 12 of 18: `reach_split`
@@ -29,6 +30,6 @@ theorem reach_split {κ : Type} [DecidableEq κ] {U : κ → Opens S2} {v : κ} 
       (fun x => homOfLE ((splitFam_le hA hB x).trans (hr _))) =
       (H2.pull (splitR v) (fun x => homOfLE (splitFam_le hA hB x))) ∘
         (H2.pull r (fun j => homOfLE (hr j))) :=
-    funext fun z => (H2.pull_pull' _ _ _ _ z).symm
+    funext fun z => (H2.pull_pull _ _ _ _ z).symm
   rw [e]; exact hc
 end CentralExtension.Cech

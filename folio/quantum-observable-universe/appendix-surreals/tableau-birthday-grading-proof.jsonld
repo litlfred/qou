@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-tableau-birthday-grading",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tableau-birthday-grading",
+  "kind": "proof",
+  "title": "Proof that the birthday grading of a tableau sum has one degree",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tableau-birthday-grading",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-is-surreal-construction"
+  ],
+  "leanVerified": true,
+  "text": "tableau-birthday-grading-proof.md",
+  "provenance": "authored"
+}

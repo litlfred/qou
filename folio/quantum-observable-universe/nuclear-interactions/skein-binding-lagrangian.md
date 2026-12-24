@@ -7,7 +7,7 @@ $$
 $$
 *Each term is defined as follows:*
 
-1. ***Strong Binding ($q$-CLT/JSJ volume term).** The strong force contribution evaluates from the Hecke channel traces. As established in [q-CLT mass scaling](../mass-theory/q-clt-jsj-mass-scaling.md), the Jaco--Shalen--Johannson decomposition yields an additive scaling for the strong binding:*
+1. ***Strong Binding ($q$-CLT/JSJ volume term).** The strong force contribution evaluates from the Hecke channel traces. As established in [q-CLT mass scaling](../mass-habiro-plancherel/q-clt-jsj-mass-scaling.md), the Jaco--Shalen--Johannson decomposition yields an additive scaling for the strong binding:*
    $$
      \mathcal{L}_{\mathrm{qCLT}}
      = \alpha \sum_i \ln\lvert V_i\rvert,
@@ -32,5 +32,3 @@ $$
    | $\tfrac{3}{5}$ | imported uniform-ball self-energy; the braid supplies no charge density |
 
    *No continuous parameter is tuned, but three of the six inputs are selected or imported, so this is a standard-physics estimate with one conditional framework input; the Coulomb coefficient itself is not derived. Comparison only: on the mirror pair $^3\mathrm{H}$/$^3\mathrm{He}$ it gives $\Delta E_C \approx 0.847$ MeV against the $0.764$ MeV the measured masses require ($+10.9\%$). Solving for the exponent against measured radii gives $0.43$ at $^3\mathrm{H}$ and $0.53$ at $^3\mathrm{He}$ in place of $1/3$, and the alternatives to $3/5$ bracket the :refterm[observed value]{#observed-value} ($3/5 \to 0.849$, $1/2 \to 0.707$ MeV).*
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs—real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical/$q$-deformation identities it relies upon remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

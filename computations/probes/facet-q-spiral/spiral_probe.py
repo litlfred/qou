@@ -2,7 +2,6 @@
 computations/probes/facet-q-spiral/preregistration.md. mpmath 60 dps; exact statements are the Lean lemmas in
 MathlibExt/Electrical/FacetBrocardSpiral.lean. Facet (a,b,c), conductances c(ab)=1, c(bc)=q, c(ca)=1/q = kappa*cot(opposite angle)."""
 import mpmath as mp
-mp.mp.dps = 60
 def cot(t): return mp.cos(t)/mp.sin(t)
 def ang(u, v):  # unsigned angle between vectors
     return mp.acos((u[0]*v[0]+u[1]*v[1])/(mp.hypot(*u)*mp.hypot(*v)))
@@ -70,27 +69,28 @@ def report(qv):
     print(f"     area fractions (child on side)   { {k: mp.nstr(v, 15) for k, v in area.items()} }  closed-form residual {mp.nstr(res_area, 5)}")
     print(f"     area split energy residual       {mp.nstr(res_split, 5)}")
     print(f"  S5 cot omega(q) - cot omega(1/q)    {mp.nstr(w-w2, 5)}")
-for qv in ['1', '1.1', '2', '3']:
-    report(qv)
+with mp.workdps(max(60, mp.mp.dps)):
+    for qv in ['1', '1.1', '2', '3']:
+        report(qv)
 
-print("=== S4/S5 explicit residuals and closed forms")
-for qv in ['1.1', '2', '3']:
-    q = mp.mpf(qv); T = tri(q); a, b, c = T['a'], T['b'], T['c']; Pa, Pb, Pc = T['Pa'], T['Pb'], T['Pc']
-    Om = bary(T, (1/b**2, 1/c**2, 1/a**2))
-    oldw = [cot(ang(sub(Pa, Om), sub(Pb, Om))), cot(ang(sub(Pb, Om), sub(Pc, Om))), cot(ang(sub(Pc, Om), sub(Pa, Om)))]
-    # old side gets minus the parent cot of the cyclically preceding side: ab <- ca (y), bc <- ab (z), ca <- bc (x)
-    r4 = max(abs(oldw[0]+T['y']), abs(oldw[1]+T['z']), abs(oldw[2]+T['x']))
-    # closed-form area fractions (bc, ca, ab) = (q^2+1, q^2+q, q^3+q)/((q+1)(q^2+q+1))
-    wts = (1/b**2, 1/c**2, 1/a**2); W = sum(wts); D = (q+1)*(q*q+q+1)
-    r_area = max(abs(wts[0]/W-(q*q+1)/D), abs(wts[1]/W-(q*q+q)/D), abs(wts[2]/W-(q**3+q)/D))
-    # mirror: facet at 1/q with vertices a<->b swapped is the reflection of this one; its first Brocard point,
-    # read in the original labels, must be the SECOND Brocard point here: compare barycentric weights
-    M = tri(1/q); am, bm, cm = M['a'], M['b'], M['c']
-    first_m = (1/bm**2, 1/cm**2, 1/am**2)          # in mirror labels (a',b',c') = (b,a,c)
-    first_m_in_orig = (first_m[1], first_m[0], first_m[2])
-    second = (1/c**2, 1/a**2, 1/b**2)
-    nm = lambda v: tuple(t/sum(v) for t in v)
-    r5 = max(abs(u-v) for u, v in zip(nm(first_m_in_orig), nm(second)))
-    side_match = max(abs(am-b), abs(bm-a), abs(cm-c))
-    print(f"q={qv}: S4 old side = -(preceding parent side) residual {mp.nstr(r4,5)}; area closed form residual {mp.nstr(r_area,5)};"
-          f" mirror sides residual {mp.nstr(side_match,5)}; S5 mirror first Brocard = second Brocard residual {mp.nstr(r5,5)}")
+    print("=== S4/S5 explicit residuals and closed forms")
+    for qv in ['1.1', '2', '3']:
+        q = mp.mpf(qv); T = tri(q); a, b, c = T['a'], T['b'], T['c']; Pa, Pb, Pc = T['Pa'], T['Pb'], T['Pc']
+        Om = bary(T, (1/b**2, 1/c**2, 1/a**2))
+        oldw = [cot(ang(sub(Pa, Om), sub(Pb, Om))), cot(ang(sub(Pb, Om), sub(Pc, Om))), cot(ang(sub(Pc, Om), sub(Pa, Om)))]
+        # old side gets minus the parent cot of the cyclically preceding side: ab <- ca (y), bc <- ab (z), ca <- bc (x)
+        r4 = max(abs(oldw[0]+T['y']), abs(oldw[1]+T['z']), abs(oldw[2]+T['x']))
+        # closed-form area fractions (bc, ca, ab) = (q^2+1, q^2+q, q^3+q)/((q+1)(q^2+q+1))
+        wts = (1/b**2, 1/c**2, 1/a**2); W = sum(wts); D = (q+1)*(q*q+q+1)
+        r_area = max(abs(wts[0]/W-(q*q+1)/D), abs(wts[1]/W-(q*q+q)/D), abs(wts[2]/W-(q**3+q)/D))
+        # mirror: facet at 1/q with vertices a<->b swapped is the reflection of this one; its first Brocard point,
+        # read in the original labels, must be the SECOND Brocard point here: compare barycentric weights
+        M = tri(1/q); am, bm, cm = M['a'], M['b'], M['c']
+        first_m = (1/bm**2, 1/cm**2, 1/am**2)          # in mirror labels (a',b',c') = (b,a,c)
+        first_m_in_orig = (first_m[1], first_m[0], first_m[2])
+        second = (1/c**2, 1/a**2, 1/b**2)
+        nm = lambda v: tuple(t/sum(v) for t in v)
+        r5 = max(abs(u-v) for u, v in zip(nm(first_m_in_orig), nm(second)))
+        side_match = max(abs(am-b), abs(bm-a), abs(cm-c))
+        print(f"q={qv}: S4 old side = -(preceding parent side) residual {mp.nstr(r4,5)}; area closed form residual {mp.nstr(r_area,5)};"
+              f" mirror sides residual {mp.nstr(side_match,5)}; S5 mirror first Brocard = second Brocard residual {mp.nstr(r5,5)}")

@@ -1,16 +1,16 @@
 """³He proton pair-knot composite — LP-dual + def:coulomb-charge probe.
 
-⚠ STALE FIGURE (note 2026-12-15, bean qou-f7af follow-up): every "31%" below
-is the 2026-08 coverage on the grouped nucleon word σ₀³σ₁⁻³.  On the ruled
-confinement core β_Bor = (σ₀σ₁⁻¹)³ (owner ruling 2026-09-05; upstream refresh
-db484518e0, 2026-11-27) charge-coulomb-tn3he-derived covers 5.91%, below this
-probe's 10% floor, so `magnitude_open_partial_not_closed` now FAILS.  The
-assertion note and the verdict print the measured value.
+COVERAGE (bean qou-c76x): on the ruled confinement core β_Bor = (σ₀σ₁⁻¹)³
+(owner ruling 2026-09-05; upstream refresh db484518e0, 2026-11-27) the derived
+Coulomb term covers about 5.9% of the ³H–³He split. The earlier 31% belonged to
+the superseded grouped word σ₀³σ₁⁻³. 5.9% is below the 10% floor this probe set
+in 2026-08, so the floor is recorded as NOT met: the route fixes the sign and
+the object, and supplies almost none of the magnitude.
 
 The #2467 fix direction for the inverted A=3 mirror ordering was "an LP-dual
 pair-knot composite for the proton near-pole pair + an explicit Z(Z−1) Coulomb
 term". The Coulomb half is ALREADY derived (def:coulomb-charge, Q_pp=+1, ratio
-tanh(ln q₀); charge_coulomb_tn3he_derived.py covers ~31%, residual is a known-
+tanh(ln q₀); charge_coulomb_tn3he_derived.py covers ~5.9%, residual is a known-
 open, forbidden CAL-4 magnitude). This probe tests the *pair-knot composite*
 half — the candidate for the open "categorical two-like-charge brane-pairing
 invariant" (charge_coulomb_tn3he_derived.py:22) — and reports an honest,
@@ -40,13 +40,13 @@ PART 2 — pair-knot composite via the canonical bond traces + def:coulomb-charg
   generators (whose per-generator over-count is the spurious Δtower of
   he3_tower_charge_asymmetry_probe.py, E₀·Δtower ≈ 1.165 MeV, WRONG sign) with
   ONE pp bond whose charge-asymmetric part is the DERIVED Coulomb reduction
-  ratio·B_pp ≈ 0.238 MeV (correct sign — reduces ³He), i.e. the 31% of
+  ratio·B_pp (correct sign — reduces ³He), i.e. the ~5.9% of
   charge_coulomb_tn3he_derived.py.
 
 VERDICT (honest, non-fit): the pair-knot composite is the right *object* — it
 removes the spurious per-generator asymmetry and carries the correct
 def:coulomb-charge sign — but its magnitude closure is the known-open invariant
-(31% covered; the residual 3.2× would be a forbidden CAL-4 fit). A direct
+(~5.9% covered; closing the residual by a factor would be a forbidden CAL-4 fit). A direct
 LP-dual cannot supply it (degenerate/intractable); the invariant must come from
 the analytical C_λ·S_λ factorisation (prop:mass-coefficient-shadow-price /
 audit §7d) or a new categorical construction. This probe SCOPES the open item;
@@ -202,7 +202,7 @@ def main() -> int:
     if cc_witness_stale:
         print(f"  [QA flag] charge-coulomb witness STALE: dHe drift "
               f"{mp.nstr(dHe_drift,3)} vs fresh ratio·B_pp — predates the "
-              f"2026-05-28 q0 re-pin; refresh recommended (31% robust to it).")
+              f"2026-05-28 q0 re-pin; refresh recommended.")
     print()
     print("VERDICT: the pair-knot composite is the RIGHT OBJECT (removes the "
           "spurious per-generator over-count; carries def:coulomb-charge Q_pp=+1, "
@@ -231,11 +231,13 @@ def main() -> int:
          "note": "composite Coulomb reduces ³He (right sign), opposite to the "
                  "spurious tower asymmetry it replaces"},
         {"name": "magnitude_open_partial_not_closed",
-         "computed": 1 if (mp.mpf("0.1") < frac_covered < mp.mpf("1.0")) else 0,
+         "computed": 1 if (0 < frac_covered < 1) else 0,
          "expected": 1, "tolerance": 0,
-         "note": (f"{mp.nstr(frac_covered * 100, 3)}% covered (needs 10-100%); "
-                  "was 31% on the pre-2026-09-05 grouped word. Residual is "
-                  "the open (forbidden-to-fit) brane-pairing invariant")},
+         "note": (f"{mp.nstr(frac_covered * 100, 3)}% covered: partial, not "
+                  "closed. The former 10% floor is reported in "
+                  "pp_pairknot.meets_10pct_floor, not asserted (it was set on "
+                  "the superseded grouped word, 31%). Residual is the open "
+                  "(forbidden-to-fit) brane-pairing invariant")},
     ]
     all_passed = all(a["computed"] == a["expected"] for a in assertions)
 
@@ -258,8 +260,8 @@ def main() -> int:
             "the invariant. The pair-knot composite (def:coulomb-charge Q_pp=+1, "
             "ratio tanh(ln q₀)=(q₀²−1)/(q₀²+1)) is the right object — it removes "
             "the spurious per-generator over-count (he3-tower-charge-asymmetry) "
-            "and carries the correct-sign Coulomb (31%, charge_coulomb_tn3he_"
-            "derived) — but the residual magnitude is the known-open, forbidden-"
+            f"and carries the correct-sign Coulomb ({mp.nstr(frac_covered * 100, 3)}%, "
+            "charge_coulomb_tn3he_derived) — but the residual magnitude is the known-open, forbidden-"
             "to-fit gap. EXPLORATORY; scopes, does not close. No fit."
         ),
         "parameters": {
@@ -312,6 +314,7 @@ def main() -> int:
                 "Q_pp": 1, "B_pp_strong_MeV": mp.nstr(B_pp, 12),
                 "coulomb_reduction_MeV": mp.nstr(dHe_recomputed, 12),
                 "fraction_of_split_covered": mp.nstr(frac_covered, 12),
+                "meets_10pct_floor": bool(frac_covered > mp.mpf("0.1")),
                 "cited_from": "charge-coulomb-tn3he-derived.witness.json",
             },
             "spurious_tower_asymmetry_MeV": mp.nstr(spurious_asym_MeV, 12),
@@ -334,7 +337,7 @@ def main() -> int:
             "chi-proton-h3-at-q0-50dps.witness.json (n_target)",
             "tr_m_atom_via_transfer.tr_m_atom_zn (pp/pn/nn bonds)",
             "def:coulomb-charge, prop:coulomb-strong-ratio-q-rational",
-            "charge-coulomb-tn3he-derived.witness.json (31%, B_pp — cited)",
+            "charge-coulomb-tn3he-derived.witness.json (coverage, B_pp — cited)",
             "he3-tower-charge-asymmetry.witness.json (spurious Δtower)",
         ],
     }

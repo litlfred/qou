@@ -48,11 +48,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
-PPQ = mp.mpf(10) ** 15                       # 1 = 1e-15 relative
-U_TO_MEV = mp.mpf("931.49410372")            # CODATA 2022 atomic mass unit
-U_TO_MEV_REL_ERR = mp.mpf("2.9e-10")         # rel. unc. of the eV-per-u conv.
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    PPQ = mp.mpf(10) ** 15                       # 1 = 1e-15 relative
+    U_TO_MEV = mp.mpf("931.49410372")            # CODATA 2022 atomic mass unit
+    U_TO_MEV_REL_ERR = mp.mpf("2.9e-10")         # rel. unc. of the eV-per-u conv.
 
 LOW = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li")]
 
@@ -368,6 +369,11 @@ def rescore(names=None) -> int:
 
 
 def main(argv=None) -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main(argv=argv)
+
+
+def _main(argv=None) -> int:
     if argv and argv[0] == "--decompose":
         return decompose(argv[1:] or None)
     if argv and argv[0] == "--bonds":
@@ -411,10 +417,8 @@ def main(argv=None) -> int:
         # compute floor: production trace (dps 50) vs a deliberately coarse
         # dps-30 recompute. The trace only ever RAISES global dps, so we
         # save/restore mp.mp.dps to actually exercise the coarse path.
-        _save = mp.mp.dps
-        mp.mp.dps = 30
-        L_coarse = _trace_L(Z, N, dps=30)
-        mp.mp.dps = _save
+        with mp.workdps(30):
+            L_coarse = _trace_L(Z, N, dps=30)
         d_cmp = alpha * abs(L - L_coarse)
         sig_pred = mp.sqrt(d_mp**2 + d_mn**2 + d_me**2 + d_q0**2 + d_cmp**2)
 

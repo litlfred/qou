@@ -12,7 +12,11 @@ The class encodes the data needed by downstream blocks (the crystal
 node, the Kashiwara raising/lowering operators, the highest-weight
 predicate); the `crystal_realises` field is the conjectural input.
 
-LaTeX: `\label{conj:crystal-graph-realization}`
+LaTeX: formerly `\label{conj:crystal-graph-realization}`. That conjecture is replaced by
+`prop:crystal-reduction-readings` (owner card 2026-12-24), proved in
+`BraidKnotOctonion/CrystalReductionReadings.lean` on the Misra–Miwa crystal of partitions; this
+class no longer carries it. Its field `crystal_realises` makes every node highest weight, which is
+false on `B(Λ₀)`; it stays only as abstract data that other conjectures' Lean still binds.
 
 References:
 - Brundan, J. & Kleshchev, A. (2009). Blocks of cyclotomic Hecke

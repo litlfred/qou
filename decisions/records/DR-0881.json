@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L946",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L946",
+      "ref": "docs/coordination/owner-rulings.md#L1149",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1149",
       "quote": "Open PR, Lean and refs only"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 946"
+      "note": "from owner-rulings.md line 1149"
     }
   ],
   "summary": "Open a draft PR for the mass-endomorphism and molecular-construction Lean backing with the Lean, repointed refs and QA verdicts only; the six proposed statement wording fixes wait…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L946",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1149",
   "tags": {
     "roles": [
       "adjudicator",

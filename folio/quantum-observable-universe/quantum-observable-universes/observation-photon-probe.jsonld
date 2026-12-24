@@ -12,7 +12,7 @@
   ],
   "label": "rem:observation-photon-probe",
   "kind": "remark",
-  "title": "The photon probe space",
+  "title": "The probe space $W_1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-observation",
     "papers/quantum-observable-universe/blocks/def-photon"

@@ -36,11 +36,13 @@ exists at most at `q = 1`**. The reason: the Markov trace is a product state on
 `V^{⊗N}`, crossing pair partitions weigh `1`, and the limit is the classical
 Gaussian. Audit: `docs/audits/2026-11-27-qclt-fourth-moment-classical.md`.
 
-The analytic proof that `tr_M` gives `3 v²` (the classical CLT for the Markov
-trace) is **not** in this file; it is the open hypothesis `ClassicalClt` below,
-the `q = 1` member of the class.
+**The `q = 1` member holds for the Markov trace (2026-12-22).** The definition
+`markovClassicalClt` in `QOU.Observations.QCltMarkovCumulantsAllOrders` is an
+element of `ClassicalClt` for every Markov trace on the Temperley–Lieb tower with
+`δε − ε² ≠ 0`, over any Archimedean ordered field. It is a definition and not a
+global instance, because it depends on the choice of trace.
 
-`@conjecture: primary`. No instance is provided. No empirical value enters.
+No empirical value enters.
 -/
 
 namespace QOU.Observations.QCltCut

@@ -131,7 +131,10 @@ def main() -> int:
                "bias-corrected c_k — independent Hankel-method confirmation of "
                "#1824 probe 6.c. Expected False (kernel genuinely higher-order).",
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "algebraic Hankel/least-squares C-finite recurrence test on pinned Habiro c_k sequence; no live q0 dependence",
+    })
     print(f"  Witness: {out.name}")
     return 0
 

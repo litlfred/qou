@@ -1,15 +1,15 @@
 {
   "engine": "mpmath (80 dps) + sympy Q(q) + exact Fraction/int",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T03:28:50.304151+00:00",
-  "commitSha": "bd977690b11d1138704c8c0165f609c11fb4bd38",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T01:34:39.698285+00:00",
+  "commitSha": "bb9defdae5aa1aa29144b49106494bb72d95b5fb",
   "assertions": [
     {
       "name": "q0_at_80_matches_Q_MP",
-      "computed": "7.7371835869339141800537452711683021760592669107032849756987107952944826886127401e-72",
+      "computed": "7.73718358693391418005374527116830217605926691070328497569871e-72",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-65",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-65",
       "source": "qou_substrate.constants"
     },
     {
@@ -17,39 +17,39 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "ThreeRowSpringerSYTDerivation.sRow3Derived_eq_sRow3"
     },
     {
       "name": "H4_conventionD_partition_of_unity_and_3row_vanishing",
-      "computed": "2.1084395886461046448697148102540038015419922764737015100155526050216288581939519e-81",
+      "computed": "2.10843958864610464486971481025400380154199227647370151001555e-81",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "H4GPMTModifiedDimensionCumulants.weights_h4_conventionD_twoRow_sum_eq_one"
     },
     {
       "name": "H4_GPMT_mu4_closed_form_matches_cumulant_definition",
-      "computed": "1.185997268613433862739214580767877138367370655516457099383748340324666232734098e-81",
+      "computed": "1.18599726861343386273921458076787713836737065551645709938375e-81",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "H4GPMTModifiedDimensionCumulants.mu4GPMT_H4"
     },
     {
       "name": "H4_GPMT_sign_window_mu3_pos_and_mu4_neg",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "H4GPMTModifiedDimensionCumulants.mu4GPMT_H4_neg_of_pos"
     },
     {
       "name": "Coleman_Glashow_BorromeanV3_SM_and_generic_charges_vanish",
-      "computed": "7.0161209944449234154233918124419120642132213692227909134550737320421878264608312e-82",
+      "computed": "7.01612099444492341542339181244191206421322136922279091345507e-82",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "HopfFramingAndHirzebruchDefect.coleman_glashow_borromeanV3_any_charges"
     },
     {
@@ -57,7 +57,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "USpinColemanGlashowLambdaSigma.trace_eLambda_mul_A2_eq_zD"
     },
     {
@@ -65,15 +65,15 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "OctonionColourTripletSplitting.{su3ToEndTriplet_injective,su3ToEndTriplet_comm_J6,su3ToEndTriplet_bracket}"
     },
     {
       "name": "Baez_Huerta_Z6_kernel_and_parameterized_5bar10_trace_ratio",
-      "computed": "7.8127023497855565433434944562548870665453604767356200110972704443868040368162231e-81",
+      "computed": "7.81270234978555654334349445625488706654536047673562001109727e-81",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "Su3Su2U1Z6GroupAndCommutant.{smQuotientZ6EquivSU3xU2,traceRatio_5bar_oplus_10_param}"
     },
     {
@@ -81,31 +81,29 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "HopfFramingAndHirzebruchDefect.{exists_incoherent_in_range_iff,zeroLinking_unitFraming_hirzebruchDefect_eq_two_mul_sum}"
     }
   ],
   "allPassed": true,
-  "durationMs": 93,
+  "durationMs": 206,
   "computation": "sm-eightfold-batch7-audit",
   "scriptFile": "sm_eightfold_batch7_audit_probe.py",
-  "scriptHash": "e633df82ce40",
-  "scriptCommitSha": "bd977690b11d1138704c8c0165f609c11fb4bd38",
+  "scriptHash": "605fd9449a7f",
+  "scriptCommitSha": "bb9defdae5aa1aa29144b49106494bb72d95b5fb",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

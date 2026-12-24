@@ -75,8 +75,8 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import (arg, cos, exp, fabs, findroot, im, log, mp, mpc, mpf, nint,
-                    nstr, pi, polyroots, re, sin, sqrt)
+from mpmath import (arg, cos, exp, fabs, im, log, mp, mpc, mpf, nint, nstr, pi, re,
+                    sin, sqrt)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -84,12 +84,13 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
 def real_root(c):
     """The unique root of `unitCubic c t = t^3 - 2ct^2 + (2c+1)t - 1` in (0,1)."""
-    rs = polyroots([1, -2 * c, 2 * c + 1, -1], maxsteps=200, extraprec=200)
+    rs = certified_poly_roots([1, -2 * c, 2 * c + 1, -1])
     cands = [re(r) for r in rs if fabs(im(r)) < mpf(10) ** -25 and 0 < re(r) < 1]
     assert len(cands) == 1, f"c={c}: {len(cands)} roots in (0,1)"
     return cands[0]

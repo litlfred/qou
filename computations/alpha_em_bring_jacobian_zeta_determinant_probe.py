@@ -149,7 +149,10 @@ def main():
                 "RT/state-sum handle normalization 1/𝒟² (single global count)")
     wb.add_data("b1", b1)
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Bring's curve polarized Jacobian zeta-determinant geometry; no q0 dependence",
+    })
     return 0
 
 
