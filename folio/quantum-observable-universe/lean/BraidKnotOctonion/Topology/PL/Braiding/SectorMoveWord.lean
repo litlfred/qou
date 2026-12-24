@@ -34,13 +34,15 @@ namespace Sec
 
 open Set Filter Topology Finset
 
+variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+
 variable {m : ℕ}
 
 /-- **Crossing finitely many walls of an interval one at a time**: a relation that is transitive
 through points of `[lo, hi]` off the walls, that holds on every subinterval without walls, and
 across each wall between points near it, holds between any two points of `[lo, hi]` off the
 walls. -/
-theorem chain_on {R : ℝ → ℝ → Prop} (Z : Finset ℝ) {lo hi : ℝ}
+theorem chain_on [TopologicalSpace 𝕜] [OrderTopology 𝕜] {R : 𝕜 → 𝕜 → Prop} (Z : Finset 𝕜) {lo hi : 𝕜}
     (htrans : ∀ x y w, lo ≤ y → y ≤ hi → y ∉ Z → R x y → R y w → R x w)
     (hconst : ∀ x y, lo ≤ x → x ≤ y → y ≤ hi → (∀ s ∈ Icc x y, s ∉ Z) → R x y)
     (hwall : ∀ z ∈ Z, lo < z → z < hi → ∀ᶠ x in 𝓝[<] z, ∀ᶠ y in 𝓝[>] z, R x y) :
@@ -61,7 +63,7 @@ theorem chain_on {R : ℝ → ℝ → Prop} (Z : Finset ℝ) {lo hi : ℝ}
     obtain ⟨z, hz, hmin⟩ := Finset.exists_min_image _ id (Finset.nonempty_iff_ne_empty.2 hE)
     obtain ⟨hzZ, haz, hzb⟩ := Finset.mem_filter.1 hz
     have hfin : ∀ᶠ s in 𝓝 z, s ∉ Z.erase z := by
-      have hc : IsClosed ((Z.erase z : Finset ℝ) : Set ℝ) := (Z.erase z).finite_toSet.isClosed
+      have hc : IsClosed ((Z.erase z : Finset 𝕜) : Set 𝕜) := (Z.erase z).finite_toSet.isClosed
       exact hc.compl_mem_nhds (by simp)
     have hoff : ∀ᶠ s in 𝓝[≠] z, s ∉ Z := by
       filter_upwards [nhdsWithin_le_nhds hfin, self_mem_nhdsWithin] with s h1 h2 h3
@@ -93,7 +95,7 @@ theorem chain_on {R : ℝ → ℝ → Prop} (Z : Finset ℝ) {lo hi : ℝ}
         (ih _ hlt y (by linarith) hyb.le rfl hyZ hb))
 
 /-- An affine function nonzero at `0` vanishes only at one point. -/
-lemma aff_root {a b s : ℝ} (ha : a ≠ 0) (h : (1 - s) * a + s * b = 0) : s = a / (a - b) := by
+lemma aff_root {a b s : 𝕜} (ha : a ≠ 0) (h : (1 - s) * a + s * b = 0) : s = a / (a - b) := by
   have hab : a - b ≠ 0 := by
     intro e
     have hb : b = a := by linarith
@@ -102,32 +104,32 @@ lemma aff_root {a b s : ℝ} (ha : a ≠ 0) (h : (1 - s) * a + s * b = 0) : s = 
   rw [eq_div_iff hab]; linear_combination -h
 
 /-- **Finitely many affine functions nonzero at `0` vanish at finitely many points.** -/
-lemma fin_walls {ι : Type*} [Fintype ι] (a b : ι → ℝ) (ha : ∀ i, a i ≠ 0) :
-    ∃ Z : Finset ℝ, ∀ s, s ∉ Z → ∀ i, (1 - s) * a i + s * b i ≠ 0 :=
+lemma fin_walls {ι : Type*} [Fintype ι] (a b : ι → 𝕜) (ha : ∀ i, a i ≠ 0) :
+    ∃ Z : Finset 𝕜, ∀ s, s ∉ Z → ∀ i, (1 - s) * a i + s * b i ≠ 0 :=
   ⟨univ.image fun i => a i / (a i - b i), fun s hs i h =>
     hs (Finset.mem_image.2 ⟨i, Finset.mem_univ _, (aff_root (ha i) h).symm⟩)⟩
 
 /-- The height determinant of a pair between two half-planes. -/
-def hgt (D E : Fin (m + 1) → ℝ × ℝ) (x : Pr m) : ℝ :=
+def hgt (D E : Fin (m + 1) → 𝕜 × 𝕜) (x : Pr m) : 𝕜 :=
   det2 ((D x.1).1 - (D x.2).1, (D x.1).2 - (D x.2).2) ((E x.1).1 - (E x.2).1, (E x.1).2 - (E x.2).2)
 
-variable {A C B₀ B₁ : Fin (m + 1) → ℝ × ℝ} {p : Fin (m + 1)}
+variable {A C B₀ B₁ : Fin (m + 1) → 𝕜 × 𝕜} {p : Fin (m + 1)}
 
-lemma hgt_left (s : ℝ) (x : Pr m) :
+lemma hgt_left (s : 𝕜) (x : Pr m) :
     hgt A (Bs B₀ B₁ s) x = (1 - s) * hgt A B₀ x + s * hgt A B₁ x := by
   simp only [hgt, det2, Bs, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   ring
 
-lemma hgt_right (s : ℝ) (x : Pr m) :
+lemma hgt_right (s : 𝕜) (x : Pr m) :
     hgt (Bs B₀ B₁ s) C x = (1 - s) * hgt B₀ C x + s * hgt B₁ C x := by
   simp only [hgt, det2, Bs, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
   ring
 
-lemma pq_left (s : ℝ) (x y : Pr m) :
+lemma pq_left (s : 𝕜) (x y : Pr m) :
     pq A (Bs B₀ B₁ s) x y = (1 - s) * pq A B₀ x y + s * pq A B₁ x y := by
   simp only [pq, dd_Bs]; ring
 
-lemma pq_right (s : ℝ) (x y : Pr m) :
+lemma pq_right (s : 𝕜) (x y : Pr m) :
     pq (Bs B₀ B₁ s) C x y = (1 - s) * pq B₀ C x y + s * pq B₁ C x y := by
   simp only [pq, dd_Bs]; ring
 
@@ -137,7 +139,7 @@ abbrev PP (m : ℕ) := {xy : Pr m × Pr m // xy.1.1 ≠ xy.1.2 ∧ xy.2.1 ≠ xy
 
 /-- **The move is in general position off finitely many walls.** -/
 theorem walls (h : Move A C B₀ B₁ p) :
-    ∃ Z : Finset ℝ, ∀ s, s ∉ Z → Gen A (Bs B₀ B₁ s) ∧ Gen (Bs B₀ B₁ s) C := by
+    ∃ Z : Finset 𝕜, ∀ s, s ∉ Z → Gen A (Bs B₀ B₁ s) ∧ Gen (Bs B₀ B₁ s) C := by
   obtain ⟨Z1, h1⟩ := fin_walls (ι := {x : Pr m // x.1 ≠ x.2}) (fun x => dd B₀ x.1)
     (fun x => dd B₁ x.1) fun x => h.ga0.startB _ _ x.2
   obtain ⟨Z2, h2⟩ := fin_walls (ι := {x : Pr m // x.1 ≠ x.2}) (fun x => hgt A B₀ x.1)
@@ -172,16 +174,18 @@ theorem move_word (h : Move A C B₀ B₁ p) {la lb la' lb' : List (Pr m)} (hla 
     (hlb : IsEv B₀ C lb) (hla' : IsEv A B₁ la') (hlb' : IsEv B₁ C lb') :
     WordRel (la.filterMap (ltr A B₀) ++ lb.filterMap (ltr B₀ C))
       (la'.filterMap (ltr A B₁) ++ lb'.filterMap (ltr B₁ C)) := by
+  letI : TopologicalSpace 𝕜 := Preorder.topology 𝕜
+  haveI : OrderTopology 𝕜 := ⟨rfl⟩
   obtain ⟨Z, hZ⟩ := walls h
   set Z' := Z.filter fun s => 0 < s ∧ s < 1 with hZ'
-  have genAt : ∀ s ∈ Icc (0 : ℝ) 1, s ∉ Z' → Gen A (Bs B₀ B₁ s) ∧ Gen (Bs B₀ B₁ s) C := by
+  have genAt : ∀ s ∈ Icc (0 : 𝕜) 1, s ∉ Z' → Gen A (Bs B₀ B₁ s) ∧ Gen (Bs B₀ B₁ s) C := by
     intro s hs hsZ
     rcases eq_or_lt_of_le hs.1 with e | e
     · subst e; rw [Bs_zero]; exact ⟨h.ga0, h.gb0⟩
     rcases eq_or_lt_of_le hs.2 with e' | e'
     · subst e'; rw [Bs_one]; exact ⟨h.ga1, h.gb1⟩
     exact hZ s fun hm => hsZ (Finset.mem_filter.2 ⟨hm, e, e'⟩)
-  let R : ℝ → ℝ → Prop := fun x y => ∀ la lb la' lb' : List (Pr m),
+  let R : 𝕜 → 𝕜 → Prop := fun x y => ∀ la lb la' lb' : List (Pr m),
     IsEv A (Bs B₀ B₁ x) la → IsEv (Bs B₀ B₁ x) C lb →
     IsEv A (Bs B₀ B₁ y) la' → IsEv (Bs B₀ B₁ y) C lb' →
     WordRel (la.filterMap (ltr A (Bs B₀ B₁ x)) ++ lb.filterMap (ltr (Bs B₀ B₁ x) C))
@@ -197,11 +201,15 @@ theorem move_word (h : Move A C B₀ B₁ p) {la lb la' lb' : List (Pr m)} (hla 
     · intro x y hx0 hxy hy1 hoff la lb la' lb' hla hlb hla' hlb'
       have hG : ∀ s ∈ Icc x y, Gen A (Bs B₀ B₁ s) ∧ Gen (Bs B₀ B₁ s) C := fun s hs =>
         genAt s ⟨hx0.trans hs.1, hs.2.trans hy1⟩ (hoff s hs)
-      have e1 := word_const (A := fun _ => A) (B := Bs B₀ B₁) hxy (fun _ => continuousOn_const)
-        (fun q => continuousOn_of_forall_continuousAt fun z _ => cont_Bs q z) (fun s hs => (hG s hs).1) hla hla'
-      have e2 := word_const (A := Bs B₀ B₁) (B := fun _ => C) hxy
-        (fun q => continuousOn_of_forall_continuousAt fun z _ => cont_Bs q z) (fun _ => continuousOn_const)
-        (fun s hs => (hG s hs).2) hlb hlb'
+      have kc : ∀ c : 𝕜, KeepsSign x y fun _ => c := fun c _ => Iff.rfl
+      have kd : ∀ e, KeepsSign x y fun s => dd (Bs B₀ B₁ s) e := fun e =>
+        keepsSign_affine hxy _ _ fun s => dd_Bs s e
+      have e1 := word_const (A := fun _ => A) (B := Bs B₀ B₁) hxy (fun _ => kc _) kd
+        (fun e f => keepsSign_affine hxy _ _ fun s => pq_left s e f)
+        (fun e => keepsSign_affine hxy _ _ fun s => hgt_left s e) (fun s hs => (hG s hs).1) hla hla'
+      have e2 := word_const (A := Bs B₀ B₁) (B := fun _ => C) hxy kd (fun _ => kc _)
+        (fun e f => keepsSign_affine hxy _ _ fun s => pq_right s e f)
+        (fun e => keepsSign_affine hxy _ _ fun s => hgt_right s e) (fun s hs => (hG s hs).2) hlb hlb'
       beta_reduce at e1 e2
       rw [e1, e2]; exact WordRel.refl _
     · intro z hz hz0 hz1

@@ -11,11 +11,7 @@ of `F₂`.
 *Proof.* `e'₁` multiplies `F₁₂, F₁₁₂₂₂, F₁₂₂, F₁₂₂₂, F₂` by powers of `q` when it passes them, so it vanishes on the monomials without `F₁`
 (`e0_vanish`). In the same way `e'₂` vanishes on the reversed monomials without `F₂` (`e1_vanish`). ∎
 
-*Missing for Saito's theorem in type `G₂`:* that the two bases span the same lattice and have the same classes modulo `q`; equivalently, how
-`f̃₂` acts on the first basis at `q = 0`. For `B₂` this follows from two central elements and one product formula (`TypeB2`). For `G₂` the centre
-again has two generators, of weights `4α₁+6α₂` and `2α₁+4α₂`, for six labels, so four free labels remain. Two routes are open. The invariant
-bilinear form, for which both bases are orthogonal with norms `1` modulo `q`, gives the comparison up to signs. The signs, and the rule for `f̃₂`,
-should follow from the crystal of tensor powers of the four-dimensional representation of the `sl₂` of `α₂`, spanned by `F₁, F₁₂, F₁₂₂, F₁₂₂₂`.
+That the two bases span the same lattice `L(∞)` and have the same classes modulo `q`, and so Saito's theorem in type `G₂`, is proved in `TypeG2Star` (`saito`).
 
 -- Ref: Kashiwara, Duke Math. J. 63 (1991); Lusztig, *Introduction to quantum groups*, 1.2
 -/

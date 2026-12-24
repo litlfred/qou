@@ -470,6 +470,7 @@ theorem dp_two (x : Uq q) : qInt q 2 • dp q x 2 = x * x := by
 
 theorem dp_three (x : Uq q) : qInt q 3 • dp q x 3 = x * dp q x 2 := qInt_smul_dp hu x 2
 
+omit hu in
 theorem dp_comm (x : Uq q) (n : ℕ) : dp q x n * x = x * dp q x n := by
   simpa using (dp_comm_of (q := q) (x := x) (y := x) (l := (1 : K)) (by simp) n).symm
 
@@ -491,7 +492,7 @@ theorem three_smul_x1222 : qInt q 3 • x1222 q = x2 q * x122 q - 𝐩 • (x122
     rw [← h2, mul_smul_comm]
   have a2 : x2 q * (x2 q * (x1 q * x2 q)) = qInt q 2 • (dp q (x2 q) 2 * (x1 q * x2 q)) := by
     rw [← mul_assoc, ← h2, smul_mul_assoc]
-  have a3 := dp_comm hu (x2 q) 2
+  have a3 := dp_comm (x2 q) 2
   rw [e, dp_three hu, x122, qInt_three]
   rw [qInt_two] at a1 a2
   simp only [sub_mul, mul_sub, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, mul_assoc, smul_sub, smul_add] at a1 a2 ⊢

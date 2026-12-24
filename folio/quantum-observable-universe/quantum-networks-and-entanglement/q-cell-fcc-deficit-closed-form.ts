@@ -11,6 +11,7 @@ export default proposition({
   proofs: ["prf:q-cell-fcc-deficit-closed-form"],
   tags: ["fcc-lattice", "hyperbolic-geometry", "q-tetrahedron", "closed-form"],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "2026-12-23: the expansion `δ = h²/(2√2) + O(h⁴)` is replaced by the exact `δ = 4 arcsin(h²/(2√D([3]_q)))`, `deficit_eq_four_arcsin` in `QOU/Transcendental/Nuclear/QTetFccDeficitClosedForm/DeficitArcsin.lean`, now a conjunct of `q_cell_fcc_deficit_closed_form_full`." },
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): this expansion is read off the identity and is not separately formalised." },
     {
       kind: "status",

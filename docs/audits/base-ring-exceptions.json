@@ -2558,6 +2558,76 @@
    "field-class": 1,
    "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra)",
    "reason": "Hand-reviewed 2026-12-24: the only simple submodule of the restriction of D^lambda is D^mu. The ring statement is false: over Z the restriction of D^(1) = Z to H_0 = Z has no simple submodule. The uniqueness of the simple submodule for a simple module of finite length (MathlibExt/ModularBranching/Socle.lean) and the sign rule are over a commutative ring and over the integers."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/AngularComb.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there; this file compares two words sorted by that quotient. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/AngularEvents.lean": {
+   "field-class": 2,
+   "pr": "#18446",
+   "reason": "Cuts every sector at places strictly between its swap places; the cut points are quotients, and lie in the fraction field. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/AngularInsert.lean": {
+   "field-class": 2,
+   "pr": "#18446",
+   "reason": "Inserts the half-plane (1 - t) A + t C at a place t between two swap places, which is a quotient. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/AngularMove.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "Finitely many walls of a moving vertex are roots of affine functions, that is quotients; the two sectors are compared between them. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorConst.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "A sign that never vanishes along a segment is constant: the proof divides to find the root of an affine function. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorCross.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorGroup.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorMove.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorMoveWord.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The walls are the roots a / (a - b) of affine functions. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorNear.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorRelabel.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorSplit.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorWall.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
+  },
+  "BraidKnotOctonion/Topology/PL/Braiding/SectorWord.lean": {
+   "field-class": 1,
+   "pr": "#18446",
+   "reason": "The place where two strands of a sector swap is the quotient dd A / (dd A - dd B), and the proof orders these places and evaluates the sector there; the quotient mt is defined here. Used only inside the proofs of the theorems over an ordered commutative ring (WordOverRing.lean), which pass to the ordered fraction field (bean tnz4)."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
