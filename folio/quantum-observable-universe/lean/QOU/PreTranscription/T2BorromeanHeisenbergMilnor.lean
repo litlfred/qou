@@ -1,6 +1,9 @@
 import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # N26 dual: zero-linking pure braids, the Heisenberg quotient and `μ̄(123)`
 

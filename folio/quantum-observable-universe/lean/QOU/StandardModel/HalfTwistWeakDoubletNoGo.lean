@@ -23,6 +23,9 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 namespace QOU.StandardModel.HalfTwistWeakDoubletNoGo
 
 /-- Strand labels: a weak line `V`, a colour line `W*`, or the unit object `𝟙`. -/

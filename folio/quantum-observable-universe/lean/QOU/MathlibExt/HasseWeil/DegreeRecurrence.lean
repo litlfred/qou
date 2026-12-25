@@ -62,23 +62,23 @@ theorem addX_mul {x₁ x₂ y₁ y₂ : L} (hx : x₁ ≠ x₂) :
 /-- `(X : Z)` are projective coordinates of `x(P)`. -/
 def XRel : V.Point → L → L → Prop
   | .zero, _, Z => Z = 0
-  | .some (x := x) _, X, Z => X = x * Z
+  | .some x _ _, X, Z => X = x * Z
 
 omit [DecidableEq L] in
 theorem XRel.neg {P : V.Point} {X Z : L} (h : XRel P X Z) : XRel (-P) X Z := by
   cases P with
   | zero => exact h
-  | some hP => rw [Point.neg_some]; exact h
+  | some _ _ hP => rw [Point.neg_some]; exact h
 
 omit [DecidableEq L] in
 theorem XRel.cross {P : V.Point} {X Z X' Z' : L} (h : XRel P X Z) (h' : XRel P X' Z') :
     X * Z' = X' * Z := by
   cases P with
   | zero => simp only [XRel] at h h'; simp [h, h']
-  | some hP => simp only [XRel] at h h'; rw [h, h']; ring
+  | some _ _ hP => simp only [XRel] at h h'; rw [h, h']; ring
 
 theorem minors_double {t y X Z X₁ Z₁ X₂ Z₂ : L} (hQ : V.Nonsingular t y)
-    (h : X = t * Z) (h₁ : XRel (Point.some hQ + Point.some hQ) X₁ Z₁) (h₂ : Z₂ = 0) :
+    (h : X = t * Z) (h₁ : XRel (Point.some _ _ hQ + Point.some _ _ hQ) X₁ Z₁) (h₂ : Z₂ = 0) :
     (2 * X * t * (X + t * Z) + V.b₂ * X * Z * t + V.b₄ * Z * (X + t * Z) + V.b₆ * Z ^ 2)
         * (X₁ * X₂)
       = (X₁ * Z₂ + X₂ * Z₁)
@@ -109,7 +109,7 @@ theorem minors_double {t y X Z X₁ Z₁ X₂ Z₂ : L} (hQ : V.Nonsingular t y)
     linear_combination (Z ^ 2 * Z₁ * X₂) * key
 
 theorem minors {t y : L} (hQ : V.Nonsingular t y) {P : V.Point} {X Z X₁ Z₁ X₂ Z₂ : L}
-    (h : XRel P X Z) (h₁ : XRel (P + Point.some hQ) X₁ Z₁) (h₂ : XRel (P - Point.some hQ) X₂ Z₂) :
+    (h : XRel P X Z) (h₁ : XRel (P + Point.some _ _ hQ) X₁ Z₁) (h₂ : XRel (P - Point.some _ _ hQ) X₂ Z₂) :
     let A := (X - t * Z) ^ 2
     let B := 2 * X * t * (X + t * Z) + V.b₂ * X * Z * t + V.b₄ * Z * (X + t * Z) + V.b₆ * Z ^ 2
     let C := X ^ 2 * t ^ 2 - V.b₄ * X * Z * t - V.b₆ * Z * (X + t * Z) - V.b₈ * Z ^ 2
@@ -118,8 +118,8 @@ theorem minors {t y : L} (hQ : V.Nonsingular t y) {P : V.Point} {X Z X₁ Z₁ X
   intro A B C
   cases P with
   | zero =>
-    change XRel (0 + Point.some hQ) _ _ at h₁
-    change XRel (0 - Point.some hQ) _ _ at h₂
+    change XRel (0 + Point.some _ _ hQ) _ _ at h₁
+    change XRel (0 - Point.some _ _ hQ) _ _ at h₂
     rw [zero_add] at h₁
     rw [zero_sub, Point.neg_some] at h₂
     simp only [XRel] at h h₁ h₂
@@ -136,7 +136,7 @@ theorem minors {t y : L} (hQ : V.Nonsingular t y) {P : V.Point} {X Z X₁ Z₁ X
         have h₂ : Z₂ = 0 := h₂
         refine ⟨by rw [hA, h₂]; ring, by rw [hA, h₂]; ring, ?_⟩
         exact minors_double hQ h h₁ h₂
-      · have hn : Point.some hP = -Point.some hQ := by rw [Point.neg_some]
+      · have hn : Point.some _ _ hP = -Point.some _ _ hQ := by rw [Point.neg_some]
         rw [hn, neg_add_cancel] at h₁
         have h₁ : Z₁ = 0 := h₁
         rw [hn] at h₂
@@ -189,8 +189,8 @@ omit [DecidableEq F] in
 theorem rep_minors (hφ : Function.Injective φ) {y : L}
     (hQ : (W.map (φ.comp C)).toAffine.Nonsingular (φ Polynomial.X) y)
     {P : (W.map (φ.comp C)).toAffine.Point} {X Z X₁ Z₁ X₂ Z₂ : F[X]}
-    (h : XRel P (φ X) (φ Z)) (h₁ : XRel (P + Point.some hQ) (φ X₁) (φ Z₁))
-    (h₂ : XRel (P - Point.some hQ) (φ X₂) (φ Z₂)) :
+    (h : XRel P (φ X) (φ Z)) (h₁ : XRel (P + Point.some _ _ hQ) (φ X₁) (φ Z₁))
+    (h₂ : XRel (P - Point.some _ _ hQ) (φ X₂) (φ Z₂)) :
     formA X Z * (X₁ * Z₂ + X₂ * Z₁) = Z₁ * Z₂ * formB W X Z ∧
     formA X Z * (X₁ * X₂) = Z₁ * Z₂ * formC W X Z ∧
     formB W X Z * (X₁ * X₂) = (X₁ * Z₂ + X₂ * Z₁) * formC W X Z := by
@@ -214,7 +214,7 @@ theorem rep_of_frac (hφ : Function.Injective φ) {P : (W.map (φ.comp C)).toAff
   · rw [hp', hr', map_mul, map_mul] at h
     cases P with
     | zero => exact (mul_eq_zero.1 h).resolve_left hg'
-    | some hP =>
+    | some _ _ hP =>
       simp only [XRel] at h ⊢
       apply mul_left_cancel₀ hg'
       rw [h]; ring
@@ -222,13 +222,13 @@ theorem rep_of_frac (hφ : Function.Injective φ) {P : (W.map (φ.comp C)).toAff
 theorem rep_add (hW : W.Δ ≠ 0) (hφ : Function.Injective φ) {y : L}
     (hQ : (W.map (φ.comp C)).toAffine.Nonsingular (φ Polynomial.X) y)
     {P : (W.map (φ.comp C)).toAffine.Point} (h : ∃ X Z, Rep W φ P X Z)
-    (h₂ : ∃ X Z, Rep W φ (P - Point.some hQ) X Z) :
-    ∃ X Z, Rep W φ (P + Point.some hQ) X Z := by
+    (h₂ : ∃ X Z, Rep W φ (P - Point.some _ _ hQ) X Z) :
+    ∃ X Z, Rep W φ (P + Point.some _ _ hQ) X Z := by
   obtain ⟨X, Z, hc, h⟩ := h
   obtain ⟨X₂, Z₂, hc₂, h₂⟩ := h₂
-  rcases hS : P + Point.some hQ with _ | @⟨x₃, y₃, h₃⟩
+  rcases hS : P + Point.some _ _ hQ with _ | ⟨x₃, y₃, h₃⟩
   · exact ⟨1, 0, isCoprime_one_left, by simp [XRel]⟩
-  have h₁ : XRel (P + Point.some hQ) x₃ 1 := by rw [hS]; simp [XRel]
+  have h₁ : XRel (P + Point.some _ _ hQ) x₃ 1 := by rw [hS]; simp [XRel]
   obtain ⟨e1, e2, e3⟩ := minors hQ h h₁ h₂
   simp only [map_b₂, map_b₄, map_b₆, map_b₈, RingHom.comp_apply] at e1 e2 e3
   have hA : (φ X - φ Polynomial.X * φ Z) ^ 2 = φ (formA X Z) := by simp [formA]
@@ -278,10 +278,10 @@ theorem rep_add (hW : W.Δ ≠ 0) (hφ : Function.Injective φ) {y : L}
 theorem exists_degree (hW : W.Δ ≠ 0) (hφ : Function.Injective φ) {y : L}
     (hQ : (W.map (φ.comp C)).toAffine.Nonsingular (φ Polynomial.X) y)
     (P₀ : (W.map (φ.comp C)).toAffine.Point) (h₀ : ∃ X Z, Rep W φ P₀ X Z)
-    (h₁ : ∃ X Z, Rep W φ (P₀ - Point.some hQ) X Z) :
-    ∃ d : ℤ → ℕ, (∀ n, ∃ X Z, Rep W φ (P₀ - n • Point.some hQ) X Z ∧ IsDeg X Z (d n)) ∧
+    (h₁ : ∃ X Z, Rep W φ (P₀ - Point.some _ _ hQ) X Z) :
+    ∃ d : ℤ → ℕ, (∀ n, ∃ X Z, Rep W φ (P₀ - n • Point.some _ _ hQ) X Z ∧ IsDeg X Z (d n)) ∧
       ∀ n, d (n + 1) + d (n - 1) = 2 * d n + 2 := by
-  set Q := Point.some hQ with hQdef
+  set Q := Point.some _ _ hQ with hQdef
   have em : ∀ n : ℤ, P₀ - (n - 1) • Q = (P₀ - n • Q) + Q := fun n => by rw [sub_smul]; simp; abel
   have ep : ∀ n : ℤ, P₀ - (n + 1) • Q = (P₀ - n • Q) - Q := fun n => by rw [add_smul]; simp; abel
   have down : ∀ n : ℤ, (∃ X Z, Rep W φ (P₀ - n • Q) X Z) →
