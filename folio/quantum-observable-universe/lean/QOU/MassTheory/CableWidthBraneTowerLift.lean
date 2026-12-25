@@ -169,6 +169,8 @@ If the derived width gives magnitude `0.297` at coefficient `κ₉` and a level 
 coefficient `κ★` closes (`= μ₃`), then `κ★ / κ₉ = μ₃ / 0.297 > 1` (the shared
 `E₀·h⁴` cancels).  So any closing level has a **strictly larger** `h⁴`-coefficient
 than the derived (color) level — its width is not the derived width.  This
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
 *quantifies* the missing `~1.585×` coefficient without inverting `μ₃` to set it. -/
 theorem closing_needs_larger_coefficient {E0 h κ₉ κc : ℝ}
     (hE : E0 ≠ 0) (hh : h ≠ 0)

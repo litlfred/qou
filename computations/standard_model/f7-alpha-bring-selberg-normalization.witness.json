@@ -1,0 +1,663 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:11:55.259794+00:00",
+  "commitSha": "878e4aac15af11b168706447298fd3453ab5f578",
+  "assertions": [
+    {
+      "name": "sympy_all_seven_lean_theorems_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7AlphaBringSelbergNormalizationBridge exact SymPy ring checks (7/7 theorems)"
+    },
+    {
+      "name": "tree_index_9_10_structural_identities_and_n32_bar_split",
+      "computed": "8.12141387941007751e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "F7AlphaBringSelbergNormalizationBridge.f7_tree_index_9_10_structural_identities"
+    },
+    {
+      "name": "tree_n32_bar_ordering_gt_90",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "q[9][10] > [9][10] > q^{-1}[9][10] > 90 at q_0"
+    },
+    {
+      "name": "schur_cassini_sum19_global_maximality_all_8_shifts_residual",
+      "computed": "4.46677763367554263e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "F7AlphaBringSelbergNormalizationBridge.f7_schur_cassini_sum19_global_maximality"
+    },
+    {
+      "name": "schur_cassini_sum19_all_8_gaps_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict global maximality of (9, 10) on k + m = 19 (j = 1..8) and q[9][10]-q[8][11] = q[2] > 2"
+    },
+    {
+      "name": "tree_605_candidate_census_uniqueness_and_framing_ladder",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7AlphaBringSelbergNormalizationBridge.f7_tree_framing_ladder_and_neighbor_separation (605 candidates)"
+    },
+    {
+      "name": "unified_bring_schwinger_loop_ladder_and_selberg_m1_lock",
+      "computed": "4.95691765100712739e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "F7AlphaBringSelbergNormalizationBridge.f7_unified_bring_schwinger_loop_ladder_and_prefactor_uniqueness"
+    },
+    {
+      "name": "exact_cardano_2l_and_ferrari_3l_quartic_secant_identities",
+      "computed": "4.80634800150701041e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "F7AlphaBringSelbergNormalizationBridge.f7_three_loop_quartic_convergence_and_ratio_bound"
+    },
+    {
+      "name": "three_loop_sub_1e_minus_4_ppb_convergence_and_loop_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Pure mathematical 3-loop convergence 0 < 4D_QED < D3^2 < Bring_B4 < 1e-4 ppb & 3L/2L < 1e-3"
+    },
+    {
+      "name": "sdual_instanton_dedekind_eta_modular_identity_and_cube_law",
+      "computed": "1.1613362367927864e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Dedekind eta S-dual modular identity & exact E2 = E6^3 cube law"
+    },
+    {
+      "name": "sdual_instanton_ordering_and_alpha2_shielding_algebraic_bound",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7AlphaBringSelbergNormalizationBridge.f7_nonperturbative_sdual_instanton_alpha_shielding_nogo"
+    },
+    {
+      "name": "dual_engine_mpmath_vs_flint_arb_global_agreement",
+      "computed": "1.11430311412543115e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "115-dps mpmath vs 135-dps flint.arb across all tree, loop-ladder, Cardano/Ferrari & S-dual observables"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii_below_1e_minus_100",
+      "computed": "1.19626259062990779e-123",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Rigorous python-flint Arb ball radii across all certified quantities"
+    },
+    {
+      "name": "honest_section_3b_cond_zero_fake_retirements",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7 narrowed & stratified honestly under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 174,
+  "computation": "f7-alpha-bring-selberg-normalization",
+  "scriptFile": "f7_alpha_bring_selberg_normalization_probe.py",
+  "scriptHash": "e12961e3cf5e",
+  "scriptCommitSha": "878e4aac15af11b168706447298fd3453ab5f578",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f7_alpha_bring_selberg_normalization_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f7_alpha_bring_selberg_normalization_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature, zero-iteration dual 115-dps mpmath + 135-dps python-flint (flint.arb, 85-dps output) & exact SymPy witness certifying QOU.StandardModel.F7AlphaBringSelbergNormalizationBridge: tree normalization q[9]_q[10]_q (605-candidate census, N32 bar-split, universal Schur-Cassini maximality on k+m=19), unified (1/(8 pi))^L Bring-Schwinger-Selberg loop ladder (0L/1L/2L/3L) and n=-1 Selberg-zeta lock, exact Cardano/Ferrari sub-1e-4-ppb 3-loop convergence, and non-perturbative S-dual instanton / Dedekind eta alpha-shielding budget (0 measurement-based pass/fail gates, fake_retirements = 0).",
+  "data": {
+    "protocol_metadata": {
+      "working_dps_mpmath": 115,
+      "working_dps_flint_arb": 135,
+      "output_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_assertions": 0,
+      "global_max_algebraic_residual": "4.806348001507e-108",
+      "global_max_dual_mp_vs_arb_rel_diff": "1.1143031141254e-114",
+      "global_max_flint_arb_radius": "1.1962625906299e-123"
+    },
+    "sympy_exact_verification": {
+      "total_checks": 7,
+      "total_defects": 0,
+      "per_theorem_defects": {
+        "thm1_tree_index_9_10_and_bar_split": 0,
+        "thm2_schur_cassini_sum19_maximality_all_8_shifts": 0,
+        "thm3_framing_ladder_and_neighbors": 0,
+        "thm4_unified_loop_ladder_and_selberg_m1_lock": 0,
+        "thm5_three_loop_quartic_secant_factorization": 0,
+        "thm6_sdual_instanton_cube_identity": 0,
+        "thm7_honest_premise_nonvacuity": 0
+      }
+    },
+    "part_a_tree_normalization_9_10": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "bring_genus_g": 4,
+      "bring_betti_b1": 8,
+      "bring_abs_euler": 6,
+      "index_k_2g_plus_1": 9,
+      "index_m_b1_plus_2": 10,
+      "classical_limit_9_times_10": 90,
+      "framing_exponent_b_dspace_minus_2": 1,
+      "q9_85dps": "10.36351758814481461547600523561812333604877363511273756949721832282550002549818579397",
+      "q10_85dps": "11.89427522820016978504740777238092244938011281391924746506418488888182273522552201082",
+      "tree_canonical_q_q9_q10_85dps": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+      "tree_unframed_q9_q10_85dps": "123.2665305256876380454625718757400930826289578483717529203639484505682080795247022728",
+      "tree_bar_conjugate_qi_q9_q10_85dps": "111.0530711503805320803519424591670576206678348904569028446393164637451304081939209323",
+      "n32_bar_split_gap": "25.7701377032020522276941629453",
+      "schur_cassini_sum19_shifts_j1_to_j8": [
+        {
+          "shift_j": 1,
+          "pair_k_m": [
+            8,
+            11
+          ],
+          "candidate_q_k_m": "134.591156399415820376776300891",
+          "exact_gap_q_j_jplus1": "2.23205245416676393126980451354",
+          "relative_gap_pct": "1.63134052539",
+          "schur_cassini_residual": "2.2333888168378e-114"
+        },
+        {
+          "shift_j": 2,
+          "pair_k_m": [
+            7,
+            12
+          ],
+          "candidate_q_k_m": "130.029496941064952449827171372",
+          "exact_gap_q_j_jplus1": "6.79371191251763185821893403199",
+          "relative_gap_pct": "4.96532128536",
+          "schur_cassini_residual": "2.9440125312862e-114"
+        },
+        {
+          "shift_j": 3,
+          "pair_k_m": [
+            6,
+            13
+          ],
+          "candidate_q_k_m": "122.938857638988946186867407236",
+          "exact_gap_q_j_jplus1": "13.8843512145936381211786981689",
+          "relative_gap_pct": "10.1476579382",
+          "schur_cassini_residual": "4.2637422866903e-114"
+        },
+        {
+          "shift_j": 4,
+          "pair_k_m": [
+            5,
+            14
+          ],
+          "candidate_q_k_m": "113.009333533222371479085125547",
+          "exact_gap_q_j_jplus1": "23.8138753203602128289609798573",
+          "relative_gap_pct": "17.4048507705",
+          "schur_cassini_residual": "4.4667776336755e-114"
+        },
+        {
+          "shift_j": 5,
+          "pair_k_m": [
+            4,
+            15
+          ],
+          "candidate_q_k_m": "99.8069427725698904822363312674",
+          "exact_gap_q_j_jplus1": "37.0162660810126938258097741371",
+          "relative_gap_pct": "27.0540841654",
+          "schur_cassini_residual": "4.060706939705e-114"
+        },
+        {
+          "shift_j": 6,
+          "pair_k_m": [
+            3,
+            16
+          ],
+          "candidate_q_k_m": "82.7546589133185842534312051676",
+          "exact_gap_q_j_jplus1": "54.0685499402640000546149002368",
+          "relative_gap_pct": "39.5170895298",
+          "schur_cassini_residual": "2.436424163823e-114"
+        },
+        {
+          "shift_j": 7,
+          "pair_k_m": [
+            2,
+            17
+          ],
+          "candidate_q_k_m": "61.1071912811602563537854453425",
+          "exact_gap_q_j_jplus1": "75.7160175724223279542606600619",
+          "relative_gap_pct": "55.3385775753",
+          "schur_cassini_residual": "1.624282775882e-114"
+        },
+        {
+          "shift_j": 8,
+          "pair_k_m": [
+            1,
+            18
+          ],
+          "candidate_q_k_m": "33.9184111415627748861921573942",
+          "exact_gap_q_j_jplus1": "102.90479771201980942185394801",
+          "relative_gap_pct": "75.2100455575",
+          "schur_cassini_residual": "0.0"
+        }
+      ],
+      "framing_ladder_r_minus2_to_plus2": [
+        {
+          "framing_r": -2,
+          "value_85dps": "100.0497422888156916887638111450392242049139797962113867709098584220829481978381588423",
+          "diff_from_r_plus_1": "-36.77346656476689261928229"
+        },
+        {
+          "framing_r": -1,
+          "value_85dps": "111.0530711503805320803519424591670576206678348904569028446393164637451304081939209323",
+          "diff_from_r_plus_1": "-25.77013770320205222769416"
+        },
+        {
+          "framing_r": 0,
+          "value_85dps": "123.2665305256876380454625718757400930826289578483717529203639484505682080795247022728",
+          "diff_from_r_plus_1": "-13.55667832789494626258353"
+        },
+        {
+          "framing_r": 1,
+          "value_85dps": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+          "diff_from_r_plus_1": "0.0"
+        },
+        {
+          "framing_r": 2,
+          "value_85dps": "151.8708314507957757158289585469322612514223162837284976020033959266448422781651560743",
+          "diff_from_r_plus_1": "15.04762259721319140778285"
+        }
+      ],
+      "census_605_candidates_count": 605,
+      "census_605_top10_closest_to_canonical": [
+        {
+          "rank": 1,
+          "r": 1,
+          "k": 9,
+          "m": 10,
+          "k_plus_m": 19,
+          "value_85dps": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+          "signed_diff_from_canonical": "0.0",
+          "rel_diff_pct": "0.0"
+        },
+        {
+          "rank": 2,
+          "r": 2,
+          "k": 6,
+          "m": 13,
+          "k_plus_m": 19,
+          "value_85dps": "136.4594989671987165393541434699931654885483667957915697721399836885672659833126443404",
+          "signed_diff_from_canonical": "-0.3637098863838677686919619",
+          "rel_diff_pct": "-0.265824701402"
+        },
+        {
+          "rank": 3,
+          "r": 0,
+          "k": 8,
+          "m": 12,
+          "k_plus_m": 20,
+          "value_85dps": "137.4300769956436790260049827524586740613455895026469538070743200273849579081707371873",
+          "signed_diff_from_canonical": "0.6068681420610947179588773",
+          "rel_diff_pct": "0.443541813663"
+        },
+        {
+          "rank": 4,
+          "r": -2,
+          "k": 7,
+          "m": 15,
+          "k_plus_m": 22,
+          "value_85dps": "135.4153893317903320191801473021036835466765012946339241818992589218882614273531169854",
+          "signed_diff_from_canonical": "-1.407819521792252288865958",
+          "rel_diff_pct": "-1.02893327352"
+        },
+        {
+          "rank": 5,
+          "r": 1,
+          "k": 6,
+          "m": 14,
+          "k_plus_m": 20,
+          "value_85dps": "138.2858977355426958049386124745148344367158683976228789923782919151223034055140244001",
+          "signed_diff_from_canonical": "1.462688881960111496892507",
+          "rel_diff_pct": "1.06903565135"
+        },
+        {
+          "rank": 6,
+          "r": 2,
+          "k": 4,
+          "m": 17,
+          "k_plus_m": 21,
+          "value_85dps": "138.6198375938685240289003151173159336293573478340238814743857939429973964425173545745",
+          "signed_diff_from_canonical": "1.79662874028593972085421",
+          "rel_diff_pct": "1.3131023277"
+        },
+        {
+          "rank": 7,
+          "r": 1,
+          "k": 8,
+          "m": 11,
+          "k_plus_m": 19,
+          "value_85dps": "134.5911563994158203767763008909058423100803137568303602620470967809845982557021434934",
+          "signed_diff_from_canonical": "-2.232052454166763931269805",
+          "rel_diff_pct": "-1.63134052539"
+        },
+        {
+          "rank": 8,
+          "r": 1,
+          "k": 4,
+          "m": 18,
+          "k_plus_m": 22,
+          "value_85dps": "139.3938976846000008199856196631892909880602661713461524542043474362573008188438554686",
+          "signed_diff_from_canonical": "2.570688831017416511939514",
+          "rel_diff_pct": "1.87883974697"
+        },
+        {
+          "rank": 9,
+          "r": -1,
+          "k": 7,
+          "m": 14,
+          "k_plus_m": 21,
+          "value_85dps": "133.9791535455349078837985759306105979947781752638475936477452448661257060995182110686",
+          "signed_diff_from_canonical": "-2.844055308047676424247529",
+          "rel_diff_pct": "-2.07863514668"
+        },
+        {
+          "rank": 10,
+          "r": -1,
+          "k": 8,
+          "m": 13,
+          "k_plus_m": 21,
+          "value_85dps": "139.7342975559182968225006626766049473269110503183033867588871601451572621981809609097",
+          "signed_diff_from_canonical": "2.911088702335712514454557",
+          "rel_diff_pct": "2.12762785402"
+        }
+      ]
+    },
+    "part_a_unified_bring_schwinger_selberg_loop_ladder": {
+      "zero_mode_2_over_3pi_85dps": "0.2122065907891937810251783511633524827126128609872752649968897920785290635123020467868",
+      "A0_tree_plus_zero_mode_85dps": "137.0354154443717780890712837556048309776426080407346353285272734992304113487452385885",
+      "kappa_1L_1_over_8pi_85dps": "0.03978873577297383394222094084312859050861491143511411218691683601472419940855663377253",
+      "kappa_2L_1_over_64pi2_85dps": "0.001583143494411527678810616612651994357880605854253852325712641123346455015034928768613",
+      "kappa_3L_1_over_512pi3_85dps": "0.00006299127818984275231332432165735095428332682841304311862222992620231262069237400300435",
+      "kappa_3L_4D_QED_1_over_4pi6_85dps": "0.0000002539456721913701894750580163364759354722691168533520458322328675118589154846352680661",
+      "c1_q2_over_8pi_85dps": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892",
+      "Delta_B3_q0_85dps": "0.275736886236308582822653582537284329719256560345375864786632731456698712710627178041",
+      "Delta_B4_q0_85dps": "0.2202195429334114306523466106583200348749262455234762522081750491409172217976492089917",
+      "c2_q2_DeltaB3_over_64pi2_85dps": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+      "ceff_c2_minus_c1_h2_85dps": "-0.002619160442192476350204846071513355920699878182928360467180761864333720477241510365284",
+      "selberg_m1_Z_at_1_85dps": "0.4339934823782399076937235472132485074346545902850241846575536670092719573718172076258",
+      "selberg_m1_Zprime_at_1_85dps": "-0.4028370107130031441917197831487974938630886477904730107645191583299133433229056562437",
+      "selberg_m1_lock_residual": "0.0",
+      "alpha_inv_1L_FormB_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "alpha_inv_2L_FormC_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "two_loop_shift_2L_minus_1L": "4.674484826469812838523489e-8",
+      "two_loop_shift_ppb": "0.3411136383619"
+    },
+    "part_b_three_loop_and_sdual_instanton_budget": {
+      "three_loop_channels_ferrari_85dps": [
+        {
+          "channel": "Bring_DeltaB4_over_512pi3",
+          "formula": "q2 * Delta_{B_4} / (8 pi)^3",
+          "c3_85dps": "0.00002789498134311890227391005667499104143487248725722710745580704590682678767058909861536",
+          "alpha_inv_3L_85dps": "137.0359991737066004585206247946017885903254777200319276502903035913817893276767309993",
+          "delta_A_3L_minus_2L": "1.083977364979591294688765e-11",
+          "relative_shift_ppb": "7.9101650042018e-5",
+          "ratio_3L_to_2L_shift": "0.00023189237000866",
+          "quartic_residual": "1.9264159811255e-108",
+          "secant_law_residual": "3.0862837000633e-108"
+        },
+        {
+          "channel": "Bring_DeltaB3sq_over_512pi3",
+          "formula": "q2 * Delta_{B_3}^2 / (8 pi)^3",
+          "c3_85dps": "0.000009630746518369207702723591813399825816575640773031906091513045813717423237838130658797",
+          "alpha_inv_3L_85dps": "137.0359991736995031183592617584499847802037360445748781271583013729056348795492468269",
+          "delta_A_3L_minus_2L": "3.742433488432876795083843e-12",
+          "relative_shift_ppb": "2.7309856614314e-5",
+          "ratio_3L_to_2L_shift": "8.0060875740593e-5",
+          "quartic_residual": "3.232135239631e-108",
+          "secant_law_residual": "1.1871034440654e-108"
+        },
+        {
+          "channel": "QED_4D_DeltaB4_over_4pi6",
+          "formula": "q2 * Delta_{B_4} / (4 pi)^6",
+          "c3_85dps": "0.000000112456993912632076422222419512668798786743902800076229441595652424122298800947135847",
+          "alpha_inv_3L_85dps": "137.0359991736958043847874682021567151751513551294455518319116699427779648382451538315",
+          "delta_A_3L_minus_2L": "4.369991663932050181423818e-14",
+          "relative_shift_ppb": "3.188936987567e-7",
+          "ratio_3L_to_2L_shift": "9.3486059451653e-7",
+          "quartic_residual": "4.806348001507e-108",
+          "secant_law_residual": "1.807220659217e-108"
+        }
+      ],
+      "sdual_instanton_E6_exp_minus_pi2_over_6lnq_85dps": "0.0000001423431672685508019892578856863858546895027158959501310075598701099431208428788108745",
+      "sdual_instanton_E6_ppb": "142.34316726855",
+      "sdual_cubed_E2_exp_minus_pi2_over_2lnq_85dps": "0.000000000000000000002884097082189659009341791818096972478325049398434042134582673202434442027906030662213",
+      "sdual_cubed_E2_ppb": "2.8840970821897e-12",
+      "sdual_cube_law_residual": "2.2361109489311e-115",
+      "dedekind_eta_sdual_85dps": "0.000001104586278420520842342530623614693996517667251496097473390012528152015204380269416167",
+      "dedekind_eta_direct_euler_85dps": "0.000001104586278420520842342530623614693996517667251496097473390012528152015204380269416167",
+      "dedekind_eta_modular_rel_residual": "1.1613362367928e-114",
+      "dedekind_eta_ppb": "1104.5862784205",
+      "dedekind_eta_over_E6_prefactor_sqrt_2pi_over_lnq": "7.7600231863364427756",
+      "alpha2_shielded_E6_over_A2sq_85dps": "0.000000000007579966453856071381455638395732046974893292442156072514838916727323089757975642282401",
+      "alpha2_shielded_E6_ppb": "0.00757996645386"
+    },
+    "honest_section_3b_cond_status": {
+      "F7_status": "NARROWED_AND_STRATIFIED_STILL_OPEN",
+      "premise_structure": "QOU.StandardModel.F7AlphaBringSelbergNormalizationBridge.F7BringSelbergNormalizationPremise",
+      "global_realizations_declared": 0,
+      "fake_retirements": 0,
+      "proved_unconditional_in_lean": [
+        "Tree index (9, 10) = (2 g_Bring + 1, b_1 + 2), 9*10 = 90, N32 bar-split, and q[9][10] > [9][10] > q^{-1}[9][10] > 90",
+        "Universal U_q(sl_2) Schur-Cassini identity [N][N+1] - [N-j][N+1+j] = [j][j+1] > 0 establishing (9, 10) as unique strict global maximizer on k + m = 19",
+        "Exact 5-step framing ladder ordering and 605-candidate census separation from closest neighbors q^2[6][13] and [8][12]",
+        "Unified (1/(8 pi))^L Bring-Schwinger-Selberg loop ladder (L = 0,1,2,3) and exact n = -1 Selberg-zeta log-derivative lock 4 Z_{-1}(1)(1 - q^{-2}) = (-Z'_{-1}(1)) q^{-2}",
+        "Exact 3-loop quartic-to-cubic secant law A_3 (A_3 - A_2) S(A_2, A_3) = c_3 and sub-0.0001-ppb 3-loop convergence (3L/2L = 2.319e-4)",
+        "Exact S-dual instanton cube law E_2 = E_6^3, Dedekind modular identity, and algebraic alpha-shielding no-go inequality"
+      ],
+      "remaining_minimal_open_premise": "First-principles continuum QFT / categorical-trace derivation dynamically fixing: (i) the unique tree contact normalization (r, k, m) = (+1, 9, 10) rather than an alternative framing/index pair, and (ii) the microscopic Schwinger-Selberg loop measure prefactor (1/(8 pi))^L (combining S^1 Matsubara circle 1/(2 pi) with Bring Schur-handle ratio 1/4) together with the absence of an O(1)-coupled S-dual instanton in the Thomson-limit photon readout."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "All published fine-structure constant measurements and post-hoc z-scores / instanton diagnostic ratios are strictly isolated from probe assertions and derivation inputs (#19239 §4).",
+      "sources": {
+        "CODATA_2022": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, CODATA 2022 Recommended Values of the Fundamental Physical Constants, Rev. Mod. Phys. / NIST SP 959 (2024)",
+          "method": "CODATA 2022 global least-squares adjustment",
+          "alpha_em_inv_0": {
+            "value": "137.035999177",
+            "uncertainty": "0.000000021"
+          }
+        },
+        "Fan_2023_Penning_g_minus_2": {
+          "citation": "X. Fan, T. G. Myers, B. A. D. Sukra, and G. Gabrielse, Phys. Rev. Lett. 130, 071801 (2023)",
+          "method": "Single-electron Penning-trap g/2 combined with 10th-order QED",
+          "alpha_em_inv_0": {
+            "value": "137.035999166",
+            "uncertainty": "0.000000015"
+          }
+        },
+        "Morel_2020_LKB_Rb": {
+          "citation": "L. Morel, Z. Yao, P. Clade, and S. Guellati-Khelifa, Nature 588, 61-65 (2020)",
+          "method": "87Rb atom-interferometry recoil velocity (h/m_Rb)",
+          "alpha_em_inv_0": {
+            "value": "137.035999206",
+            "uncertainty": "0.000000011"
+          }
+        },
+        "Parker_2018_Berkeley_Cs": {
+          "citation": "R. H. Parker, C. Yu, W. Zhong, B. Estey, and H. Mueller, Science 360, 191-195 (2018)",
+          "method": "133Cs atom-interferometry recoil velocity (h/m_Cs)",
+          "alpha_em_inv_0": {
+            "value": "137.035999046",
+            "uncertainty": "0.000000027"
+          }
+        }
+      },
+      "post_hoc_diagnostic_pulls": {
+        "Form_B_1L": {
+          "CODATA_2022": {
+            "diff_alpha_inv": "-5.0049087579827e-8",
+            "diff_ppb": "-0.3652258376",
+            "pull_sigma": "-2.383289885"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_alpha_inv": "-3.9049087579827e-8",
+            "diff_ppb": "-0.2849549594",
+            "pull_sigma": "-2.603272505"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_alpha_inv": "-7.9049087579827e-8",
+            "diff_ppb": "-0.5768490618",
+            "pull_sigma": "-7.186280689"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_alpha_inv": "8.0950912420173e-8",
+            "diff_ppb": "0.5907273489",
+            "pull_sigma": "2.998181941"
+          }
+        },
+        "Form_C_2L_canonical": {
+          "CODATA_2022": {
+            "diff_alpha_inv": "-3.3042393151292e-9",
+            "diff_ppb": "-0.02411219924",
+            "pull_sigma": "-0.1573447293"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_alpha_inv": "7.6957606848708e-9",
+            "diff_ppb": "0.05615867897",
+            "pull_sigma": "0.5130507123"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_alpha_inv": "-3.2304239315129e-8",
+            "diff_ppb": "-0.2357354236",
+            "pull_sigma": "-2.936749029"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_alpha_inv": "1.2769576068487e-7",
+            "diff_ppb": "0.9318409876",
+            "pull_sigma": "4.729472618"
+          }
+        },
+        "Form_C_3L_Bring_DeltaB4_over_512pi3": {
+          "CODATA_2022": {
+            "diff_alpha_inv": "-3.2933995414794e-9",
+            "diff_ppb": "-0.02403309759",
+            "pull_sigma": "-0.1568285496"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_alpha_inv": "7.7066004585206e-9",
+            "diff_ppb": "0.05623778062",
+            "pull_sigma": "0.5137733639"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_alpha_inv": "-3.2293399541479e-8",
+            "diff_ppb": "-0.2356563219",
+            "pull_sigma": "-2.935763595"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_alpha_inv": "1.2770660045852e-7",
+            "diff_ppb": "0.9319200892",
+            "pull_sigma": "4.729874091"
+          }
+        },
+        "Form_C_3L_Bring_DeltaB3sq_over_512pi3": {
+          "CODATA_2022": {
+            "diff_alpha_inv": "-3.3004968816407e-9",
+            "diff_ppb": "-0.02408488938",
+            "pull_sigma": "-0.1571665182"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_alpha_inv": "7.6995031183593e-9",
+            "diff_ppb": "0.05618598883",
+            "pull_sigma": "0.5133002079"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_alpha_inv": "-3.2300496881641e-8",
+            "diff_ppb": "-0.2357081137",
+            "pull_sigma": "-2.936408807"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_alpha_inv": "1.2769950311836e-7",
+            "diff_ppb": "0.9318682974",
+            "pull_sigma": "4.729611227"
+          }
+        },
+        "Form_C_3L_QED_4D_DeltaB4_over_4pi6": {
+          "CODATA_2022": {
+            "diff_alpha_inv": "-3.3041956152125e-9",
+            "diff_ppb": "-0.02411188035",
+            "pull_sigma": "-0.1573426483"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_alpha_inv": "7.6958043847875e-9",
+            "diff_ppb": "0.05615899787",
+            "pull_sigma": "0.5130536257"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_alpha_inv": "-3.2304195615213e-8",
+            "diff_ppb": "-0.2357351047",
+            "pull_sigma": "-2.936745056"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_alpha_inv": "1.2769580438479e-7",
+            "diff_ppb": "0.9318413065",
+            "pull_sigma": "4.729474236"
+          }
+        }
+      },
+      "post_hoc_sdual_instanton_alpha_shielding_diagnostics": {
+        "codata_2022_1sigma_ppb": "0.1532444039",
+        "form_C_2L_residual_vs_codata_2022_ppb": "-0.02411219924",
+        "form_C_2L_pull_vs_codata_2022_sigma": "-0.1573447293",
+        "E6_instanton_ppb": "142.343167269",
+        "E6_over_abs_form_C_residual_factor": "5903.367248",
+        "E6_if_O1_coupled_codata_sigma": "928.8637216",
+        "max_c_inst_for_1sigma_codata": "0.001076584193",
+        "max_c_inst_for_2sigma_codata": "0.002153168386",
+        "inverse_1sigma_shielding_ceiling": "928.8637216",
+        "dedekind_eta_ppb": "1104.58627842",
+        "dedekind_eta_over_abs_form_C_residual_factor": "45810.26672",
+        "dedekind_eta_if_O1_coupled_codata_sigma": "7208.004016",
+        "E2_cubed_instanton_ppb": "2.88409708219e-12",
+        "alpha2_shielded_E6_ppb": "0.007579966454",
+        "alpha2_shielded_E6_codata_sigma": "0.04946325127"
+      }
+    }
+  }
+}

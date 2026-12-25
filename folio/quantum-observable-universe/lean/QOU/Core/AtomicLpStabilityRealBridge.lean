@@ -20,7 +20,7 @@ without modifying `atomic_lp_stability.lean`:
 
 - Replaces the `Unit` junk-data witness (`atomic_lp_stability_of_junk_data`) with a genuine
   two-channel `H₂(q)` Wedderburn eigenchannel space `ℝ × ℝ` at every `q ≥ 1` (in particular at
-  the proton-pinned aether parameter `q_0^(p)`):
+  the proton-pinned aether deformation parameter `q_0^(p)`):
   - `normalised (x_s, x_a) := 0 ≤ x_s ∧ 0 ≤ x_a ∧ w_s * x_s + w_a * x_a = w_s * w_a * (q^2 + 1)`
     (with Convention-D channel weights `w_s > 0`, `w_a > 0`);
   - `bareVolume` = cleared Markov pairing with `[e, p] = σ₀⁻¹` (eigenvalues `+q⁻¹` and `-q` on

@@ -338,6 +338,22 @@
         "severity": "info",
         "evidence": "Item 1 is descartes_base_curve: for two function fields of genus 4 with faithful S5-actions, a unique equivariant isomorphism, and Bring coordinates permuted by S5. Item 2 is the second part of QOU.BringsSurface.DescartesTheorem.descartes: morphisms over non-constant equivariant maps, unique lifting of equivariant isomorphisms, hence each object terminal; the existence of the Bring QOU is a hypothesis in both. Lean speaks of function fields and the text of compact Riemann surfaces; the dictionary between them is named in the author note as not in Lean. The proof text follows card_le_of_genus_four, exists_fourPoint, IsFourPoint.exponents, midpoint, IsBring.autEquivPerm' and existsUnique_equivariant.",
         "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "20b53958cb7c",
+          "ts": "23d83edd5a60",
+          "lean": "5d73c6052fde"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

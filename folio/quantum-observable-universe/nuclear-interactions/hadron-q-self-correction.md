@@ -1,4 +1,4 @@
-The aether parameter $q \colon M \to k^\times$ ([aether parameter](#def:aether-parameter)) is a field, not a background constant. A hadron ([hadron](#def:hadron)) is a multi-component knot composite containing internal Hopf junctions and crossings. It perturbs the local value of $q$ through its topological linking structure. The effective aether parameter observed by a nucleus is
+The aether deformation parameter $q \colon M \to k^\times$ ([aether deformation parameter](#def:aether-parameter)) is a field, not a background constant. A hadron ([hadron](#def:hadron)) is a multi-component knot composite containing internal Hopf junctions and crossings. It perturbs the local value of $q$ through its topological linking structure. The effective aether deformation parameter observed by a nucleus is
 
 $$
   q_{\mathrm{eff}}(p, n)
@@ -8,7 +8,7 @@ $$
 
 with background value $q_0$ and hadron self-deformation $\delta q(p, n)$.
 
-Let $\mathcal{N}(Z, N) = Z\mathfrak{p} \oplus N\mathfrak{n}$ be a nucleus ([stable nucleus](#def:stable-nucleus)). The signed crossing excess, the imbalance between positive ($\mathfrak{p}$--$\mathfrak{p}$) and negative ($\mathfrak{n}$--$\mathfrak{n}$) Hopf crossings, is taken as a modelling postulate to determine the **:defterm[hadron self-deformation]{#hadron-q-self-correction}** of the aether parameter:
+Let $\mathcal{N}(Z, N) = Z\mathfrak{p} \oplus N\mathfrak{n}$ be a nucleus ([stable nucleus](#def:stable-nucleus)). The signed crossing excess, the imbalance between positive ($\mathfrak{p}$--$\mathfrak{p}$) and negative ($\mathfrak{n}$--$\mathfrak{n}$) Hopf crossings, is taken as a modelling postulate to determine the **:defterm[hadron self-deformation]{#hadron-q-self-correction}** of the aether deformation parameter:
 
 $$
   \delta q(p, n)
