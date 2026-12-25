@@ -43,11 +43,12 @@ import _path_bridge  # noqa: F401,E402 — substrate/ (witness_base) on path
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from qou_substrate.constants import Q_MP as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
-M_E_MEV = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 AME_B = {"tritium": AME_B_TRITIUM_MEV_VALIDATION, "helium-3": mp.mpf("7.7180")}
 CHI = {"tritium": "chi-tritium-h9-at-q0-50dps.witness.json",
        "helium-3": "chi-helium-3-h9-at-q0-50dps.witness.json"}
@@ -117,9 +118,9 @@ def main() -> int:
     # convenience constant naming the same anchor. Check rather than assume:
     # a witness built at a different pin must fail loudly, not silently
     # weight the variants below by the wrong q.
-    assert mp.almosteq(q0, mp.mpf(Q0_PROTON), rel_eps=mp.mpf("1e-15")), (
+    assert mp.almosteq(q0, Q0_PROTON, rel_eps=mp.mpf("1e-45")), (
         f"chi witness q0={mp.nstr(q0, 20)} is not the proton pin "
-        f"{mp.nstr(mp.mpf(Q0_PROTON), 20)}")
+        f"{mp.nstr(Q0_PROTON, 20)}")
 
     target_mev = AME_B["tritium"] - AME_B["helium-3"]          # +0.7638
     target_me = target_mev / M_E_MEV                            # +1.4947
@@ -192,7 +193,11 @@ def main() -> int:
                 f"(sign correct: {proved_sign_ok}); no enumerated magnitude variant "
                 "lands on target — consistent with the closed 18-saturation chain."),
     )
-    print(f"\nWitness: {w.save()}")
+    _w_out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates T/He-3 chirality delta_lambda diagnostic at canonical proton anchor Q_MP and chi witnesses",
+    })
+    print(f"\nWitness: {_w_out}")
     return 0
 
 

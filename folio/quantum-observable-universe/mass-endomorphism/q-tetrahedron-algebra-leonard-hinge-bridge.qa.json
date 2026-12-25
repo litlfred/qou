@@ -18,25 +18,8 @@
         "reviewed_at": "2026-12-18T23:26:04.259Z",
         "reviewed_sha": "6e76091b73f47ebaecf582871c51999e145e56bc",
         "notes": "[re-stamp 2026-12-18] Diff read: particle names in the statement prose replaced by algebraic names (block, three-strand block, calibrated q_0, standard-tableau channels) for the three-volume reorg, on Carl's tap 'Yes, reword and re-attest'. No change to hypotheses, conclusions, formulas or the Lean, so the previous pass verdict stands."
-      },
-      {
-        "field_hash": {
-          "md": "6bfb4e5edddc",
-          "ts": "2c57f7fb0b17",
-          "lean": "b904ad6ba936"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-19T03:58:28.000Z",
-        "reviewed_sha": "6009e30b60615e61539370bca9984e8fa5773797",
-        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-18T23:26:04.259Z, fresh on main's .md) was pass, so it carries.",
-        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
       }
     ]
   },
-  "updated_at": "2026-12-19T03:58:28.000Z"
+  "updated_at": "2026-12-18T23:26:04.259Z"
 }

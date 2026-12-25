@@ -74,7 +74,7 @@ theorem one_sub_tauBorromean (h : ℝ) :
     1 - tauBorromean h = h ^ 4 * (3 + h ^ 2) / (h ^ 2 + 4) := by
   unfold tauBorromean
   have hd : h ^ 2 + 4 ≠ 0 := by positivity
-  field_simp
+  rw [eq_div_iff hd, sub_mul, one_mul, div_mul_cancel₀ _ hd]
   ring
 
 /-- **A=3 order law, PROVED.**  The deficit factors as `h^(leadingOrder 3) · r(h)`

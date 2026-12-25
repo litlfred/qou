@@ -1,6 +1,5 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -43,21 +42,21 @@ structure Assembly (R : Type*) where
   wVol : Bool
   wConst : Bool
 
-section Field
+section Ring
 
-variable [Field R]
+variable [CommRing R]
 
 /-- Cartan weight on the nucleon weight space: `s·q` on the proton, `s·q⁻¹` on the neutron. -/
-def weight (s q : R) : Nucleon → R
+def weight (s : R) (q : Rˣ) : Nucleon → R
   | .p => s * q
-  | .n => s * q⁻¹
+  | .n => s * ↑q⁻¹
 
 /-- The weight a term carries: the Cartan weight if weighted, else `1`. -/
-def termWeight (w : Bool) (s q : R) (N : Nucleon) : R :=
+def termWeight (w : Bool) (s : R) (q : Rˣ) (N : Nucleon) : R :=
   if w then weight s q N else 1
 
 /-- The assembled mass. -/
-def mass (a : Assembly R) (s q : R) (N : Nucleon) : R :=
+def mass (a : Assembly R) (s : R) (q : Rˣ) (N : Nucleon) : R :=
   termWeight a.wVol s q N * a.vol - termWeight a.wConst s q N * a.const
 
 /-- Net coefficient of the Cartan-weighted terms. -/
@@ -65,51 +64,52 @@ def weightedNet (a : Assembly R) : R :=
   (if a.wVol then a.vol else 0) - (if a.wConst then a.const else 0)
 
 /-- **Split law.** Bare terms cancel; the weighted terms give `−s(q − q⁻¹)·W`. -/
-theorem split (a : Assembly R) (s q : R) :
-    mass a s q .n - mass a s q .p = -(s * (q - q⁻¹)) * weightedNet a := by
+theorem split (a : Assembly R) (s : R) (q : Rˣ) :
+    mass a s q .n - mass a s q .p = -(s * ((q : R) - ↑q⁻¹)) * weightedNet a := by
   rcases a with ⟨v, c, wv, wc⟩
   cases wv <;> cases wc <;> simp [mass, termWeight, weight, weightedNet] <;> ring
 
 /-- With no weighted term the assembly is isospin-blind. -/
-theorem bare_equal (v c s q : R) :
+theorem bare_equal (v c s : R) (q : Rˣ) :
     mass ⟨v, c, false, false⟩ s q .n = mass ⟨v, c, false, false⟩ s q .p := by
   simp [mass, termWeight]
 
 /-- Proton-normalised constant weight (`s = q⁻¹`, so the proton term stays `−const`):
 `m_n − m_p = 12(1 − q⁻²)·mₑ` when `const = 12·mₑ`. -/
-theorem split_proton_normalised (v me q : R) (hq : q ≠ 0) :
-    mass ⟨v, 12 * me, false, true⟩ q⁻¹ q .n - mass ⟨v, 12 * me, false, true⟩ q⁻¹ q .p
-      = 12 * (1 - q⁻¹ ^ 2) * me := by
-  simp [mass, termWeight, weight]
-  field_simp
-
-/-- The proton-normalised reading leaves the proton term unchanged. -/
-theorem proton_normalised_proton_unchanged (v me q : R) (hq : q ≠ 0) :
-    mass ⟨v, 12 * me, false, true⟩ q⁻¹ q .p = v - 12 * me := by
-  simp [mass, termWeight, weight, hq]
-
-/-- Symmetric constant weight (`s = 1`, the plain `K^{⊗3}` eigenvalue):
-`m_n − m_p = 12(q − q⁻¹)·mₑ` when `const = 12·mₑ`. -/
-theorem split_symmetric (v me q : R) :
-    mass ⟨v, 12 * me, false, true⟩ 1 q .n - mass ⟨v, 12 * me, false, true⟩ 1 q .p
-      = 12 * (q - q⁻¹) * me := by
+theorem split_proton_normalised (v me : R) (q : Rˣ) :
+    mass ⟨v, 12 * me, false, true⟩ (↑q⁻¹) q .n - mass ⟨v, 12 * me, false, true⟩ (↑q⁻¹) q .p
+      = 12 * (1 - (↑q⁻¹ : R) ^ 2) * me := by
   simp [mass, termWeight, weight]
   ring
 
-end Field
+/-- The proton-normalised reading leaves the proton term unchanged. -/
+theorem proton_normalised_proton_unchanged (v me : R) (q : Rˣ) :
+    mass ⟨v, 12 * me, false, true⟩ (↑q⁻¹) q .p = v - 12 * me := by
+  simp [mass, termWeight, weight]
+
+/-- Symmetric constant weight (`s = 1`, the plain `K^{⊗3}` eigenvalue):
+`m_n − m_p = 12(q − q⁻¹)·mₑ` when `const = 12·mₑ`. -/
+theorem split_symmetric (v me : R) (q : Rˣ) :
+    mass ⟨v, 12 * me, false, true⟩ 1 q .n - mass ⟨v, 12 * me, false, true⟩ 1 q .p
+      = 12 * ((q : R) - ↑q⁻¹) * me := by
+  simp [mass, termWeight, weight]
+  ring
+
+end Ring
 
 section Ordered
 
-variable [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-theorem cartan_gap_pos {s q : R} (hs : 0 < s) (hq : 1 < q) : 0 < s * (q - q⁻¹) := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hinv : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  exact mul_pos hs (by linarith)
+theorem cartan_gap_pos {s : R} {q : Rˣ} (hs : 0 < s) (hq : 1 < (q : R)) : 0 < s * ((q : R) - ↑q⁻¹) := by
+  have hq0 : 0 < (q : R) := lt_trans zero_lt_one hq
+  have hi0 : 0 < (↑q⁻¹ : R) := (pos_iff_pos_of_mul_pos (q.mul_inv ▸ zero_lt_one)).mp hq0
+  have h1 := q.mul_inv
+  exact mul_pos hs (by nlinarith)
 
 /-- **Sign criterion.** For `q > 1` and `s > 0`, the neutron is heavier exactly when the
 Cartan-weighted part of the assembly is net negative. -/
-theorem neutron_heavier_iff (a : Assembly R) {s q : R} (hs : 0 < s) (hq : 1 < q) :
+theorem neutron_heavier_iff (a : Assembly R) {s : R} {q : Rˣ} (hs : 0 < s) (hq : 1 < (q : R)) :
     mass a s q .p < mass a s q .n ↔ weightedNet a < 0 := by
   have hk := cartan_gap_pos hs hq
   have hsplit := split a s q
@@ -117,29 +117,29 @@ theorem neutron_heavier_iff (a : Assembly R) {s q : R} (hs : 0 < s) (hq : 1 < q)
   · intro h
     by_contra hW
     push_neg at hW
-    have : 0 ≤ s * (q - q⁻¹) * weightedNet a := mul_nonneg hk.le hW
+    have : 0 ≤ s * ((q : R) - ↑q⁻¹) * weightedNet a := mul_nonneg hk.le hW
     linarith
   · intro hW
-    have : s * (q - q⁻¹) * weightedNet a < 0 := mul_neg_of_pos_of_neg hk hW
+    have : s * ((q : R) - ↑q⁻¹) * weightedNet a < 0 := mul_neg_of_pos_of_neg hk hW
     linarith
 
 /-- Weighting the (positive) volume term alone makes the neutron lighter. -/
-theorem volume_weighted_neutron_lighter {v c s q : R} (hv : 0 < v) (hs : 0 < s) (hq : 1 < q) :
+theorem volume_weighted_neutron_lighter {v c s : R} {q : Rˣ} (hv : 0 < v) (hs : 0 < s) (hq : 1 < (q : R)) :
     mass ⟨v, c, true, false⟩ s q .n < mass ⟨v, c, true, false⟩ s q .p := by
   have hk := cartan_gap_pos hs hq
   have hsplit := split ⟨v, c, true, false⟩ s q
   have hW : weightedNet (⟨v, c, true, false⟩ : Assembly R) = v := by simp [weightedNet]
   rw [hW] at hsplit
-  have : 0 < s * (q - q⁻¹) * v := mul_pos hk hv
+  have : 0 < s * ((q : R) - ↑q⁻¹) * v := mul_pos hk hv
   linarith
 
 /-- Weighting the (positive) constant alone makes the neutron heavier. -/
-theorem const_weighted_neutron_heavier {v c s q : R} (hc : 0 < c) (hs : 0 < s) (hq : 1 < q) :
+theorem const_weighted_neutron_heavier {v c s : R} {q : Rˣ} (hc : 0 < c) (hs : 0 < s) (hq : 1 < (q : R)) :
     mass ⟨v, c, false, true⟩ s q .p < mass ⟨v, c, false, true⟩ s q .n :=
   (neutron_heavier_iff _ hs hq).2 (by simp [weightedNet]; exact hc)
 
 /-- Both weighted: the neutron is heavier iff the constant exceeds the volume amplitude. -/
-theorem both_weighted_neutron_heavier_iff {v c s q : R} (hs : 0 < s) (hq : 1 < q) :
+theorem both_weighted_neutron_heavier_iff {v c s : R} {q : Rˣ} (hs : 0 < s) (hq : 1 < (q : R)) :
     mass ⟨v, c, true, true⟩ s q .p < mass ⟨v, c, true, true⟩ s q .n ↔ v < c := by
   rw [neutron_heavier_iff _ hs hq]
   simp [weightedNet]

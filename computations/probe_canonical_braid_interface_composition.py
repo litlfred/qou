@@ -158,7 +158,10 @@ def main() -> int:
         ),
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure algebraic canonical-braid interface composition sweep; no q0 evaluation",
+    })
     print(f"\n  all atoms closed-form == from-word: {all_match}")
     print(f"  Witness: {out}")
     return 0

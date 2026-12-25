@@ -46,24 +46,8 @@
         "reviewed_at": "2026-12-18T18:30:16.301Z",
         "reviewed_sha": "b6276c48ba8649a7aecaf38105e45c09ee6b5dd9",
         "evidence": "Head b6276c48ba8 (main merged). Only .md change since pass agent:rev-kb-slopes-0adaa29: item 2 '(s = q^{1/2})' -> '(with q = s^2)'. Same relation between s and q with no half power; every claim about P_4 and N_12 is for all s, as in Lean (forall s : R), so the change is equivalent. Lean file unchanged since 6bd85f19; it recompiles rc=0 on the merged tree; #print axioms of the statement theorem = propext, Classical.choice, Quot.sound. All other findings carry over from the 0adaa29 review."
-      },
-      {
-        "field_hash": {
-          "md": "0e9b08e71689",
-          "ts": "be5d91265593"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-19T11:26:29.000Z",
-        "reviewed_sha": "8f8cf8e5a658685265ef4307ee9068a46cf51a3d",
-        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-19T04:14:43.000Z, fresh on main's .md) was pass, so it carries.",
-        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
       }
     ]
   },
-  "updated_at": "2026-12-19T11:26:29.000Z"
+  "updated_at": "2026-12-18T18:30:16.301Z"
 }

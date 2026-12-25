@@ -1,4 +1,4 @@
-Let $R$ be a nontrivial commutative ring, and for every $n \in \mathbb{N}$ let $T(2, n)$ denote the closure of $\sigma_1^n \in B_2$ ([flavour dictionary supplement](#rem:dictionary-flavor-layer)) with component count $c(n) := \gcd(2, n)$ and minimal Seifert surface genus $g_{\mathrm{Seifert}}(T(2, n)) := (n - 1)/2$ for odd $n \ge 1$ \cite{seifert1935}:
+Let $R$ be a nontrivial commutative ring, and for every $n \in \mathbb{N}$ let $T(2, n)$ denote the closure of $\sigma_1^n \in B_2$ ([flavour dictionary supplement](#rem:dictionary-flavor-layer)) with component count $c(n) := \gcd(2, n)$ and minimal Seifert surface genus $g_{\mathrm{Seifert}}(T(2, n)) = (n - 1)/2$ for odd $n \ge 1$ ([the genus of $T(2,n)$](#prop:torus-link-t2n-genus)):
 
 1. *Unbounded Bring genus-$4$ Seifert ceiling.* Across all $n \in \mathbb{N}$, $T(2, n)$ is a single-component non-unknot carrier ($c(n) = 1$ and $g_{\mathrm{Seifert}}(T(2, n)) \ge 1$) whose minimal Seifert genus does not exceed the genus $g(\Sigma_{\mathrm{Bring}}) = 4$ of Bring's curve \cite{bring1786, klein1884ikosaeder} if and only if $n$ lies in the four-element odd window
 

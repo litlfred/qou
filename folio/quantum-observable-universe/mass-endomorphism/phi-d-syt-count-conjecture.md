@@ -49,12 +49,10 @@ The conjecture extrapolates to the five $H_4(q)$ irreps:
 
 **Significance**
 
-If the conjecture holds at all $n$, it provides a structural prediction for the per-irrep contribution to $\mathrm{tr}_M$ as a function of purely combinatorial partition data ($f_\lambda$, $H(\lambda)$, $c(\lambda)$). Combined with the Wenzl-bridge $y_\lambda$ weights and the precision-ladder $c_k$ extraction, this closes the categorical-chain derivation at every order for arbitrary multi-baryon typed braids. For example, $B_3 \to c_k$ for the proton/neutron, $B_6 \to c_k$ for the deuteron, $B_9 \to c_k$ for tritium or ${}^3$He, and $B_{12} \to c_k$ for the $\alpha$-particle (${}^{4}$He).
+If the conjecture holds at all $n$, it provides a structural prediction for the per-irrep contribution to $\mathrm{tr}_M$ as a function of purely combinatorial partition data ($f_\lambda$, $H(\lambda)$, $c(\lambda)$). Combined with the Wenzl-bridge $y_\lambda$ weights and the precision-ladder $c_k$ extraction, this closes the categorical-chain derivation at every order for arbitrary typed braids built from three-strand blocks, for example $B_{3A} \to c_k$ for atom words of $A = 1, 2, 3, 4$ blocks.
 
 This cyclotomic structure also provides a literature bridge to Ariki-Koike cyclotomic Hecke algebras, where Specht modules decompose along $\Phi_d(q)$ factors.
 
 **Verified cases**
 
 For the three irreducibles $V_{(3)}$, $V_{(2,1)}$ and $V_{(1,1,1)}$ of $H_3(q)$, the conjectured numerator is proved to equal the proved closed-form numerator. The general statement remains conjectural.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs, physical observables, and numerical evaluation at the aether deformation parameter $q_0$. Generic categorical or $q$-deformation identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.

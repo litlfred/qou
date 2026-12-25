@@ -147,6 +147,17 @@ compares against an origin/main that is ahead of HEAD.
   `scripts/strangler-rank.py <ratchet>` (the graph-detangle skills: downstream
   counts over modules reachable from `QOU.lean`, import-cycle check, directory
   cut points), not by hand. Report the ranking method in the PR body.
+- **external-formulas (`F22`–`F30`, owner 2026-12-25):** run
+  `python3 scripts/external-formula-ratchet.py --check` (baseline
+  `docs/audits/external-formula-baseline.json`, registered in `compute-qa.py`
+  and `docs/coordination/strangler-instances.json`). Comparing predictions
+  against cited external experimental datasets (CODATA 2022, PDG 2024, AME2020,
+  NuFIT, Planck, FLAG, LIGO/NICER) on the target side is always permitted with
+  explicit citation and provenance. Adding a new probe that feeds an outside
+  continuum formula, published empirical/universal fit, or external numerical
+  input into the prediction itself fails the ratchet unless derived from QOU.
+  Drain each `F22`–`F30` dependency by replacing it with a QOU derivation and
+  shrinking `docs/audits/external-formula-baseline.json`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git

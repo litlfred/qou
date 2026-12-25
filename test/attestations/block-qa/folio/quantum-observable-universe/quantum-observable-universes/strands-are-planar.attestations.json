@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/strands-are-planar"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T18:30:01Z",
+        "reviewed_sha": "64b76987162457538cb2ce3b9adc191047657cad",
+        "field_hash": {
+          "md": "d0e28e7bb307",
+          "ts": "8bba94ac5fea",
+          "proof_md": "c47079b85d16"
+        },
+        "result": "pass",
+        "evidence": "PASS. Replaces the verdict at 898ab08de8. The three items of the text are the three parts of strands_are_planar with the new conditions: q^2 - 1, then j >= 2 with 2j <= l + 1 (items 1 and 2), and odd j >= 3 with 3j <= m + n + 2 (item 3), each not a zero divisor. TensorTower, StrandPower, StrandTower and the block compile at this commit with default options; axioms: propext, Classical.choice, Quot.sound. The four wording points of the first verdict are settled. STEP 1 is unchanged except that the cup and the cap commute with all E^(j) (needed in Step 2). STEP 2: the fact on negative weights was rederived: the second equation at j >= w + 1 gives E^(j)x_0 = 0, x_0 has weight -(w+1); then E^(j)x_1 = 0 for j >= w - 1, x_1 has weight -(w-1). No condition on q is used. The planarity induction then closes, with weight -1 at k = 0. STEP 3: the formula for F^s v, the two inductions (a-1, s+1) and (a, s-1), and the ranges 2a + s <= m and i <= a + s are right. STEP 4: s = 1 gives exactly k + 2i <= N + 2. The exchange of e_0 and e_1 with q -> q^{-1} does turn q^{-1} E K^{-1} into F: both act as Gx x e + K^{-1}y x e' in the last factor. In the induction (1) is used for the index j - 1 and gives (q^{2j} - 1)u = 0; (2) with k = 0 gives F u = 0. STEP 5: (4) follows since 2 kappa > l + 1 forces 2i <= l. ITEM 3: g = gcd(k, 2i) is odd, divides i, and 3g <= k + 2i; the case g = 1 uses q^2 - 1. GENERALITY: the bounds agree with the count of invariant vectors over finite fields in the first verdict: the first non-planar invariants are at N = 6 for q^2 of order 2, at N = 10 for q^2 of order 3, and at N = 7 for q of order 3, exactly where the hypotheses first fail. So in these cases the conditions cannot be weakened. RECOMMENDED: the text states (1) and (2) for j >= 1, but Step 4 uses (1) also for j = 0, where it reads E = E^(1); say j >= 0 for (1)."
+      }
+    ]
+  }
+}

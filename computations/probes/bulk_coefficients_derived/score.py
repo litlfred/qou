@@ -36,11 +36,12 @@ set_compute_dps(85)
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT"), arm
+assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT", "WXLTZ2"), arm
 D = json.loads((HERE / "derive.json").read_text(encoding="utf-8"), parse_float=str)
 base = "O1" if arm.startswith("O1") else "production"
 V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm.startswith("W") else None)
-SITE = arm in ("WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT")
+SITE = arm in ("WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT", "WXLTZ2")
+Z2 = arm == "WXLTZ2"  # addendum 11: Hartree Z^2 f with Slater exchange (no double self-energy removal)
 BT = HERE.parent / "bulk_terms_site_geometry"
 
 import mpmath as mp  # noqa: E402
@@ -73,7 +74,7 @@ if SITE:
     _yuk = ("    def ec_single_yukawa(z_i: int, a_i: int, r0_fm: mp.mpf) -> mp.mpf:\n"
             "        if z_i < 2 or a_i < 1:\n            return zero\n")
     edits.append((_yuk, _yuk + "        return _SITE(z_i, a_i)\n"))
-if arm in ("WXF", "WXL", "WXFL", "WXLT", "WXFLT"):
+if arm in ("WXF", "WXL", "WXFL", "WXLT", "WXFLT", "WXLTZ2"):
     # Kinetic half: kappa_k (F1) or kappa_ss. Virial half: a_kin (reading) or the L1 Wigner-exchange c_pot (addendum 7).
     # Addendum 9 ("T"): plus zero-fit delocalized chiral OPE pion-tensor stiffness a_T^U(q_0) * D^2 / A (no linear |D| cusp).
     _KK = ("mp.mpf('" + json.loads((BT / "fermi-split.json").read_text(encoding="utf-8"), parse_float=str)["Y_half"]["kappa_k"] + "')") if "F" in arm else "kappa_ss"
@@ -121,6 +122,8 @@ if SITE:
             raise ValueError(f"A = {a} beyond the site table")
         r_s = _D * mp.cbrt(3 * mp.mpf(a) / (4 * mp.pi * mp.sqrt(2)))
         ex = mp.mpf(0) if z < 2 else -_EXC * _E2 * mp.mpf(z) ** (mp.mpf(4) / 3) / r_s
+        if Z2 and z >= 2:
+            return mp.mpf(z * z) / (a * (a - 1)) * mp.mpf(_SS.S(a, _D, _SP)) + ex
         return mp.mpf(_SS.E_C(z, a, _D, _SP)) + ex
 B = D[base]
 avol = asurf = None
@@ -274,6 +277,41 @@ for b, (lo, hi) in qbands.items():
     d3["rel_abs"][b] = median(rel)
     d3["parts"][b] = {k: median(v) for k, v in parts.items()}
 out["D3"] = d3
+# Addendum 10 (D4): the Coulomb alpha step split into a Z step and an A step, per decay. Diagnostic only.
+d4 = {"per_decay": {}, "r_alpha_he4_at_ame": {}}
+he_off = H["bmap"][he] - bame[he]
+for b, (lo, hi) in qbands.items():
+    rr = []
+    for (z, n), be in bame.items():
+        a = z + n
+        dz = (z - 2, n - 2)
+        if not (lo <= a <= hi) or dz not in bame or dz not in H["parts"] or (z, n) not in H["parts"]:
+            continue
+        q_ame = bame[dz] + bame[he] - be
+        if q_ame <= 0:
+            continue
+        ep, ed = -mp.mpf(H["parts"][(z, n)]["coulomb"]), -mp.mpf(H["parts"][dz]["coulomb"])
+        fp, fd = ep / (z * (z - 1)), ed / ((z - 2) * (z - 3))
+        d4["per_decay"][f"{z},{n}"] = {"dEC": ep - ed, "Zstep": (4 * z - 6) * fp, "Astep": (z - 2) * (z - 3) * (fp - fd), "f_parent": fp}
+        rr.append(H["bmap"][dz] + H["bmap"][he] - H["bmap"][(z, n)] - q_ame - he_off)
+    if rr:
+        d4["r_alpha_he4_at_ame"][b] = median(rr)
+out["D4"] = d4
+# Addendum 12 (D5): which part's shape does the bulk underbinding follow? Diagnostic only; no k is used anywhere.
+from itertools import combinations  # noqa: E402
+_T5 = ("vol", "surf", "sym", "coulomb")
+d5 = {}
+for _basis in [(t,) for t in _T5] + list(combinations(_T5, 2)):
+    _k, _r = normal_solve([[pt[t] for _a, _d, pt in brow] for t in _basis], dvec)
+    _e = {"k": dict(zip(_basis, _k)), "band_rms_after": band_rms(_r),
+          "rms_after": mp.sqrt(mp.fsum(x * x for x in _r) / len(_r))}
+    if "coulomb" in _basis:
+        _hi = [(a, pt) for a, _d, pt in brow if a > 208]
+        _ic = _basis.index("coulomb")
+        _e["coulomb_share_gt208"] = median([_k[_ic] * pt["coulomb"] for _a, pt in _hi]) / median([d for a, d, _p in brow if a > 208])
+    d5["+".join(_basis)] = _e
+d5["rms_before"] = mp.sqrt(mp.fsum(x * x for x in dvec) / len(dvec))
+out["D5"] = d5
 
 
 def _to_json_ready(obj, digits=85):

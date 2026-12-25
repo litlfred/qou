@@ -263,7 +263,7 @@ $$
   \bigr).
 $$
 
-This expression is a difference of two scalars: by J-3, $\kappa_n = \mathrm{tr}_M^{(n+1)}(\check{R}^{(n+1)}) - \mathrm{tr}_M^{(n)}(\check{R}^{(n)})$. It vanishes whenever $\check{R}^{(n+1)} = \ell_n(\check{R}^{(n)})$, in particular for $\check{R}^{(n)} = \sigma_i^{(n)}$, since $\ell_n(\sigma_i^{(n)}) = \sigma_i^{(n+1)}$. A nonzero value therefore requires a level-$(n{+}1)$ $R$-matrix with a genuine transient component outside $\mathrm{im}\,\ell_n$; by contrast, in the Kummer filtration ([QU-to-QOU](#thm:qu-to-qou) item 3), the $n$-th-root obstruction $\chi(\mathcal{S}) \bmod n$ vanishes for $n \mid 6$ and persists for every $n \nmid 6$.
+This expression is a difference of two scalars: by J-3, $\kappa_n = \mathrm{tr}_M^{(n+1)}(\check{R}^{(n+1)}) - \mathrm{tr}_M^{(n)}(\check{R}^{(n)})$. It vanishes whenever $\check{R}^{(n+1)} = \ell_n(\check{R}^{(n)})$, in particular for $\check{R}^{(n)} = \sigma_i^{(n)}$, since $\ell_n(\sigma_i^{(n)}) = \sigma_i^{(n+1)}$. A nonzero value therefore requires a level-$(n{+}1)$ $R$-matrix with a genuine transient component outside $\mathrm{im}\,\ell_n$; by contrast, in the Kummer filtration ([structural properties of a QOU](#thm:qu-to-qou) item 3), the $n$-th-root obstruction $\chi(\mathcal{S}) \bmod n$ vanishes for $n \mid 6$ and persists for every $n \nmid 6$.
 
 **JC-5: Betti numbers across levels**
 
@@ -353,7 +353,7 @@ $$
   \qquad\text{in } H^{(n)}(q).
 $$
 
-The cosimplicial structure bridges adjacent levels: the coface map $\delta^i$ acts as jet prolongation $\ell_n$, and the codegeneracy $\sigma^j$ acts as :refterm[descent]{#descent} $\mathfrak{d}_{n+1}$. The cosimplicial identities in knot coordinates emerge as:
+Jet prolongation $\ell_n$ and :refterm[descent]{#descent} $\mathfrak{d}_{n+1}$ bridge adjacent levels. Combined with the Čech face maps $\delta^i$ and degeneracy maps $\sigma^j$ on the indices, they read in knot coordinates:
 
 $$
   \ell_n(T_{g^{(n)}_{ijk}}) =  T_{g^{(n+1)}_{\delta^i(ijk)}},

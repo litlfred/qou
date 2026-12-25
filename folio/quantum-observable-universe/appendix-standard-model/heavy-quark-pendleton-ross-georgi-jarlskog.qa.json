@@ -1,42 +1,25 @@
 {
-  "schema": "block-qa/v1",
+  "$schema": "block-qa/v1",
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "4509beddc7d8",
-          "ts": "e75b2136c6ac",
-          "lean": "d66eec4e02c1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-19T03:58:28.000Z",
-        "reviewed_sha": "6009e30b60615e61539370bca9984e8fa5773797",
-        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-09T08:12:00.000Z, fresh on main's .md) was pass, so it carries.",
-        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
-      },
-      {
-        "field_hash": {
-          "md": "4540a2bb614d",
+          "md": "76da09e2c397",
           "ts": "0fc58e498f10",
-          "lean": "472ecaebb560"
+          "lean": "472ecaebb560",
+          "lean_statement": "a0ddb3124284"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
+          "id": "agent:illustrations-thread-2026-12-22",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-19T11:26:29.000Z",
-        "reviewed_sha": "8f8cf8e5a658685265ef4307ee9068a46cf51a3d",
-        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-18T21:50:36.507Z, fresh on main's .md) was pass, so it carries.",
-        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
+        "reviewed_at": "2026-12-22T20:13:30.580Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Commentary count only: the 5-bar is three down-quark lines plus the two-line lepton doublet; formulas and Lean unchanged. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
       }
     ]
   },
-  "updated_at": "2026-12-19T11:26:29.000Z"
+  "updated_at": "2026-12-22T20:13:30.580Z"
 }

@@ -88,7 +88,7 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 
 | Item | Bean | Cheapest next step |
 |---|---|---|
-| Framework-native `W` (gerbe route) | `qou-y7vg`, `qou-8pl3` | decide whether `Out(SU(3)) = ℤ/2` obstructs every gerbe route |
+| Framework-native `W` (gerbe route) | `qou-y7vg`, `qou-8pl3` | gerbe (fibre-functor) route closed by the fusion-rule invariant (2026-09-03); `Out(SU(3)) = ℤ/2` is the duality `W ↦ W*` and fixes the real form, compact twist class `[−1]` at `q₀` ([2026-12-19 note](2026-12-19-out-su3-and-the-compact-twist.md)). Open: a fundamental object outside `V^{⊗n}` |
 | Flavour `SU(3)` = colour `SU(3)`? | `qou-cb3r` | none cheap; no object-level gate separates them (#5819) |
 | Time orientation `χ` of the Murphy mass operator (one bit; decides both signs, §5) | `qou-s9zb` | owner 2026-12-04: record both, adopt neither; derive `χ`. Sign front (#11357): at real q₀, `χ` covers ε/GMO, Λ–Σ⁰, Gm orientation and crossing; hypercharge Y and chirality sit on a second bit C (complex structure); on the unit circle `χ` and C coincide |
 | GMO deviation ≈ 6 % | `qou-8pl2` | needs a derived second-order coefficient `ε`; currently none |
@@ -135,6 +135,10 @@ at the proton pin `q₀` (data for comparison only):
 | `s<u<d` | forward | −0.0184 | −0.098 |
 | `s<u<d` | reversed | +0.0174 | +0.109 |
 | data (PDG) | | −0.068 | +0.203 |
+| Level 7, explicit data (2026-12-18): over any field with a primitive 7th root `ζ`, `T = diag(ζ², ζ, ζ⁴)` and `S = δ⁻¹(ζ^{3ab} − ζ^{−3ab})`, `δ² = −7`, satisfy `S² = T⁷ = (ST)³ = (ST⁴)⁴ = 1` (the PSL(2,7) relations, Coxeter–Moser, cited), and `(tr T − tr T⁻¹)² = −7`, so the 3 is not self-dual. Still cited, not formalised: the congruence property (Ng–Schauenburg) and the identification with the rank-3 modular category `SO(3)₅` (Rowell–Stong–Wang). Open: why flavour uses the conductor-7 category | `ConductorSevenModular.psl27_relations`, `trace_T_ne_trace_T_inv` (new) | proved (data); cited (link); open (selection) |
+| Level 7 as a braid representation and irreducible (2026-12-18): `σ₁ ↦ T`, `σ₂ ↦ STS` satisfies the braid relation with `σ₁⁷ ↦ 1` (a representation of `B₃/⟨⟨σ₁⁷⟩⟩` on the complex 3); the commutant of `⟨S, T⟩` is the scalars (Schur), so the 3 is absolutely irreducible | `ConductorSevenModular.braid_rep_level_seven`, `braid_of_modular`, `commutant_scalar` (new) | proved |
+| T6 closed from the definitions (2026-12-18; restated over `Module.End` 2026-12-19 by owner ruling): for an `R`-module `V` with bilinear form `B`, the tangent point `1 + εA` on `V[ε]` preserves the `R[ε]`-extension of `B` iff `A` is `B`-skew, so any `𝔤 ⊆ End(V)` of tangent vectors of a form-preserving `G` lies in `skewAdjointLieSubalgebra B` (which is `𝔰𝔭` when `B = J`). Remaining outside Lean: only the identification of the categorical Tannaka group with a group of `R[ε]`-points and of `Lie(G)` with dual-number tangents (definitions, Demazure–Gabriel II §4) | `AtomicityTangentForm.tangent_preserves_iff`, `selfDualToSkewAdjoint_of_tangent` (new) | proved |
+| T4 evidence at `SL₂` (diagonal torus tangent space `K·diag(1,−1)`): the matrix proof was retired to fsh-guts on 2026-12-19 (`retired-lean/confinement/`) with the restatement over `Module.End`; the general rank statement is on PR 15656 | — | retired (restate pending) |
 
 The order flips only the GMO sign; the orientation flips both. With deg-lex fixed, one bit
 `χ` decides both signs and locks them (`GMO > 0 ↔ Λ > Σ⁰`). Owner card 2026-12-04:

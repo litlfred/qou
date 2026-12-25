@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/leitner2005-formal-groups/groebner-shirshov-bases/field-normal-forms-proof",
+    "path": "folio/leitner2005-formal-groups/groebner-shirshov-bases/field-normal-forms-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fa5fcee69459",
+          "ts": "c40446b6ae1c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18683",
+          "version": "v1"
+        },
+        "reviewed_tree": "0301df962b15b4dc7b6f4b93fde70c37e11990e6",
+        "evidence": "Statement and proof read line by line against the Lean theorem named in the authorNotes",
+        "notes": "Same hypotheses and conclusions; each proof step has its Lean counterpart."
+      }
+    ]
+  }
+}

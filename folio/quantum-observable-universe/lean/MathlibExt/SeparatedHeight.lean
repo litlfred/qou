@@ -63,7 +63,6 @@ vectors — the bookkeeping that lets `coeff_mul`'s antidiagonal be evaluated. -
 theorem sumElim_eq_mapDomain_add (i : σ →₀ ℕ) (j : τ →₀ ℕ) :
     Finsupp.sumElim i j
       = Finsupp.mapDomain Sum.inl i + Finsupp.mapDomain Sum.inr j := by
-  classical
   ext x
   cases x with
   | inl a =>
@@ -101,38 +100,46 @@ theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
     coeff (Finsupp.sumElim i j)
         ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v)
       = coeff i u * coeff j v := by
-  classical
-  rw [coeff_mul, Finset.sum_eq_single
-    (Finsupp.mapDomain Sum.inl i, Finsupp.mapDomain Sum.inr j)]
-  · rw [coeff_rename_mapDomain _ Sum.inl_injective, coeff_rename_mapDomain _ Sum.inr_injective]
-  · rintro ⟨a, b⟩ hab hne
-    dsimp only
-    rcases eq_or_ne (coeff a (rename Sum.inl u : MvPolynomial (σ ⊕ τ) R)) 0 with h0 | hna
-    · rw [h0, zero_mul]
-    rcases eq_or_ne (coeff b (rename Sum.inr v : MvPolynomial (σ ⊕ τ) R)) 0 with h0 | hnb
-    · rw [h0, mul_zero]
-    exfalso
-    obtain ⟨d, hd, -⟩ := coeff_rename_ne_zero _ _ _ hna
-    obtain ⟨e, he, -⟩ := coeff_rename_ne_zero _ _ _ hnb
-    subst hd
-    subst he
-    rw [Finset.mem_antidiagonal] at hab
-    apply hne
-    have hdi : d = i := by
-      ext x
-      have hx := congrArg (fun f => f (Sum.inl x)) hab
-      simpa [Finsupp.mapDomain_apply Sum.inl_injective,
-        Finsupp.mapDomain_notin_range (f := Sum.inr) e (Sum.inl x) (by simp),
-        Finsupp.sumElim_inl] using hx
-    have hej : e = j := by
-      ext y
-      have hy := congrArg (fun f => f (Sum.inr y)) hab
-      simpa [Finsupp.mapDomain_apply Sum.inr_injective,
-        Finsupp.mapDomain_notin_range (f := Sum.inl) d (Sum.inr y) (by simp),
-        Finsupp.sumElim_inr] using hy
-    rw [hdi, hej]
-  · intro h
-    exact absurd (Finset.mem_antidiagonal.mpr (sumElim_eq_mapDomain_add i j).symm) h
+  have hexp : (rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v =
+      ∑ a ∈ u.support, ∑ b ∈ v.support,
+        monomial (Finsupp.sumElim a b) (coeff a u * coeff b v) := by
+    conv_lhs => rw [u.as_sum, v.as_sum, map_sum, map_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rw [rename_monomial, rename_monomial, monomial_mul, sumElim_eq_mapDomain_add]
+  have hsumElim_inj : ∀ {a₁ a₂ : σ →₀ ℕ} {b₁ b₂ : τ →₀ ℕ},
+      Finsupp.sumElim a₁ b₁ = Finsupp.sumElim a₂ b₂ → a₁ = a₂ ∧ b₁ = b₂ := by
+    intro a₁ a₂ b₁ b₂ h
+    constructor
+    · ext x
+      have hx := congrArg (fun f => f (Sum.inl x)) h
+      simpa [Finsupp.sumElim_inl] using hx
+    · ext y
+      have hy := congrArg (fun f => f (Sum.inr y)) h
+      simpa [Finsupp.sumElim_inr] using hy
+  rw [hexp, coeff_sum]
+  rw [Finset.sum_eq_single i]
+  · rw [coeff_sum, Finset.sum_eq_single j]
+    · exact Finsupp.single_eq_same
+    · intro b _ hbj
+      have hnot : Finsupp.sumElim i j ∉
+          (monomial (Finsupp.sumElim i b) (coeff i u * coeff b v)).support := by
+        intro hm
+        exact hbj (hsumElim_inj (Finset.mem_singleton.mp (support_monomial_subset hm)).symm).2
+      exact notMem_support_iff.mp hnot
+    · intro hj
+      simp [notMem_support_iff.mp hj]
+  · intro a _ hai
+    rw [coeff_sum]
+    exact Finset.sum_eq_zero fun b _ => by
+      have hnot : Finsupp.sumElim i j ∉
+          (monomial (Finsupp.sumElim a b) (coeff a u * coeff b v)).support := by
+        intro hm
+        exact hai (hsumElim_inj (Finset.mem_singleton.mp (support_monomial_subset hm)).symm).1
+      exact notMem_support_iff.mp hnot
+  · intro hi
+    simp [notMem_support_iff.mp hi]
 
 /-- **`H(U · V) ≤ H(U) · H(V)`**, one coefficient at a time.
 
@@ -160,7 +167,6 @@ theorem abs_coeff_le_of_mul_separated {u : MvPolynomial σ ℤ} {v : MvPolynomia
     (hv : v ≠ 0) {B : ℤ}
     (hB : ∀ n, |coeff n ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| ≤ B)
     (i : σ →₀ ℕ) : |coeff i u| ≤ B := by
-  classical
   obtain ⟨j, hj⟩ : v.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.mpr (fun h => hv (support_eq_empty.mp h))
   have hvj : coeff j v ≠ 0 := mem_support_iff.mp hj
@@ -183,7 +189,6 @@ theorem abs_coeff_le_of_mul_separated_right {u : MvPolynomial σ ℤ} {v : MvPol
     (hu : u ≠ 0) {B : ℤ}
     (hB : ∀ n, |coeff n ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| ≤ B)
     (j : τ →₀ ℕ) : |coeff j v| ≤ B := by
-  classical
   obtain ⟨i, hi⟩ : u.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.mpr (fun h => hu (support_eq_empty.mp h))
   have hui : coeff i u ≠ 0 := mem_support_iff.mp hi

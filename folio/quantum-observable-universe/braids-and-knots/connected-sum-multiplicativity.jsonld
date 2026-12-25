@@ -14,7 +14,9 @@
   "kind": "proposition",
   "title": "The normalised HOMFLY-PT and Jones polynomials are multiplicative under connected sum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum"
+    "papers/quantum-observable-universe/blocks/prop-closed-braid-connected-sum",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "cites": [
     "references/lickorish1997",
@@ -27,7 +29,7 @@
     "markov-trace",
     "classical"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.connected_sum_multiplicativity_homfly_and_jones",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.connected_sum_multiplicativity",
   "text": "connected-sum-multiplicativity.md",
   "provenance": "authored"
 }

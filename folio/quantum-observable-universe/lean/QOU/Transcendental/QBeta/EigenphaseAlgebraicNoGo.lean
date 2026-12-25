@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import QOU.QBeta.ClaspTrace
+import QOU.Transcendental.MathlibExt.HermiteLindemann
 
 /-!
 # The eigenphase `α = (z − 1)h/2`: what the clasp identity says, and why no algebraic matrix has it
@@ -13,10 +14,10 @@ and number theory; no physical reading.
   `τ(σ²) = 1 + hz`, so `(τ(σ²) − (1 + h))/2 = (z − 1)h/2`, and
   `τ(σ² − σ + σ⁻¹) = 1 + (z − 1)h` with `σ⁻¹ = σ − h`. These are rewritings of `α`; they do not
   produce the matrix `M` with `tr M = 2 cos α`, `det M = 1` that the bean asks for.
-* `no_rational_matrix_with_eigenphase`: assume the Hermite–Lindemann theorem in the special case
-  `e^{i x}` (`x ∈ ℚ`, `x ≠ 0`) is transcendental (Lindemann 1882; cited, passed as the hypothesis
-  `hHL`, since Mathlib does not yet have it). Then no rational matrix has trace `2 cos x`, so none
-  has spectrum `{e^{±ix}}` (the determinant is not even needed).
+* `no_rational_matrix_with_eigenphase`: for rational `x ≠ 0` the number `e^{i x}` is transcendental
+  (Hermite and Lindemann, [lindemann1882]; proved as `Complex.transcendental_exp`). So no
+  rational matrix has trace `2 cos x`, and none has spectrum `{e^{±ix}}` (the determinant is not
+  even needed).
 
 Archimedean step: T3 no_rational_matrix_with_eigenphase
 
@@ -34,17 +35,15 @@ namespace QOU.QBeta.EigenphaseNoGo
 
 open Complex Polynomial
 
-/-- The Hermite–Lindemann theorem in the case needed: `e^{i x}` is transcendental for rational
-`x ≠ 0`. Cited (Lindemann 1882), not proved here. -/
-def HermiteLindemannRat : Prop :=
-  ∀ x : ℚ, x ≠ 0 → Transcendental ℚ (Complex.exp ((x : ℂ) * I))
-
-/-- **No rational `2 × 2` matrix has trace `2 cos x` for rational `x ≠ 0`**,
-given Hermite–Lindemann. -/
-theorem no_rational_matrix_with_eigenphase (hHL : HermiteLindemannRat)
+/-- **No rational `2 × 2` matrix has trace `2 cos x` for rational `x ≠ 0`**:
+the trace would make `e^{ix}` a root of `w² - (tr M) w + 1`. -/
+theorem no_rational_matrix_with_eigenphase
     (M : Matrix (Fin 2) (Fin 2) ℚ) (x : ℚ) (hx : x ≠ 0)
     (htr : (M.trace : ℝ) = 2 * Real.cos x) : False := by
-  apply hHL x hx
+  have hI : IsAlgebraic ℚ I :=
+    ⟨X ^ 2 + 1, (monic_X_pow_add_C (1 : ℚ) two_ne_zero).ne_zero, by simp⟩
+  apply Complex.transcendental_exp ((isAlgebraic_algebraMap (A := ℂ) x).mul hI)
+    (mul_ne_zero (by simpa using hx) I_ne_zero)
   refine ⟨X ^ 2 - C M.trace * X + 1, ?_, ?_⟩
   · intro h0
     have := congrArg (fun p => p.coeff 2) h0

@@ -79,24 +79,8 @@
         "reviewed_at": "2026-12-19T00:11:00.890Z",
         "reviewed_sha": "3cb09c43a013c01321c5a3a10f6d70ff5a92029e",
         "evidence": "vacuum_loop_extension states all 7 items under [CommRing R][Nontrivial R], d:R, S=AdjoinRoot(X^2+C d X+1). Accepted equivalent forms: 'free of rank 2 with basis 1,q' as ExistsUnique coordinates c:Fin 2->R for every x plus basis 0=1, basis 1=q (same for S[A]/(A^2+q) over S); 'R-algebra involution' as AlgHom mirror with mirror∘mirror=id; '2 is a unit' as ∃c, 2c=1 (equivalent in a commutative ring); '2r unit, e=(r+h)/(2r)' as ∀ r u, r^2=d^2-4 → u(2r)=1 → e=u(r+h) with e^2=e, (1-e)^2=1-e, e(1-e)=0, σe=1-e, σ(1-e)=e. Neither weaker nor stronger. Narrative explains each step (unit from q(-q-d)=1, q^{-1} is a second root so the mirror exists, h^2 by substitution, coefficient comparison forcing 2b=1, idempotent via h^2=r^2, A^{-1}=-Aq^{-1}, division by monic quadratic for both bases, S nontrivial via coordinates) and matches the Lean route (linear_combination from q_sq; modByMonic remainder + not_dvd_of_natDegree_lt; coords_eq for item 4 and Nontrivial S). Compiles via lcw.sh, no sorry/axiom/native_decide; #print axioms: [propext, Classical.choice, Quot.sound]."
-      },
-      {
-        "field_hash": {
-          "md": "c6d5bb0e8e7b",
-          "ts": "c0aee1d788a7"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-19T03:58:28.000Z",
-        "reviewed_sha": "6009e30b60615e61539370bca9984e8fa5773797",
-        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-19T00:11:00.890Z, fresh on main's .md) was pass, so it carries.",
-        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
       }
     ]
   },
-  "updated_at": "2026-12-19T03:58:28.000Z"
+  "updated_at": "2026-12-19T00:11:00.890Z"
 }

@@ -173,10 +173,13 @@ def subtask_B_candidate_elements(builder, q0):
     print("=" * 78)
     print()
 
-    # Empirical c_k targets (from the c_3 q_0-stability audit)
+    # Empirical c_k targets (c_3 read live from sibling 3-rung Habiro cascade witness)
+    _c3_wit = json.loads(
+        _pb.witness_path("mn-delta-pn-qbeta-habiro-cascade-probe.witness.json", HERE).read_text()
+    )
     EMPIRICAL = {
         2: -1.0,
-        3: -2.0693,   # canonical q₀ ≈ 1.1097 (proton-pin)
+        3: float(_c3_wit["data"]["c3_habiro_3rung"]),   # canonical q₀ (proton-pin)
         4:  4.0,      # sign uncertain; rough magnitude from CAL anchor
     }
     print(f"  EMPIRICAL TARGETS at canonical q₀ = {float(q0):.6f}:")
@@ -560,7 +563,10 @@ def main() -> int:
         source="habiro_sum_mp(atom, u0) matches tr_M_at_q0 to ≤ 10 ppm "
                "via the corrected (u;u)_m Pochhammer + D(u) division.",
     )
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Habiro element probe at canonical proton anchor Q_50_DIGIT_STR",
+    })
     print(f"  ✓ Witness: qbeta-habiro-element-probe.witness.json")
     return 0
 

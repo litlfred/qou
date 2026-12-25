@@ -1,24 +1,25 @@
 {
-  "schema": "block-qa/v1",
+  "$schema": "block-qa/v1",
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "01d54a82df02",
-          "ts": "9040187ab0c8"
+          "md": "ca3ba27862d6",
+          "ts": "9040187ab0c8",
+          "lean": "ce7303926421",
+          "lean_statement": "e818a4a9660c"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
+          "id": "agent:illustrations-thread-2026-12-22",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-19T03:58:28.000Z",
-        "reviewed_sha": "6009e30b60615e61539370bca9984e8fa5773797",
-        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-18T14:43:22.504631Z, fresh on main's .md) was pass, so it carries.",
-        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
+        "reviewed_at": "2026-12-22T11:39:36.916Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "Qualifier 'at the canonical z' added to the radical-invisibility remark. No change to the formal content. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
       }
     ]
   },
-  "updated_at": "2026-12-19T03:58:28.000Z"
+  "updated_at": "2026-12-22T11:39:36.916Z"
 }

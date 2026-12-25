@@ -429,7 +429,7 @@
       "targetBlocks": [
         {
           "label": "prop:rj-canonical-inner-product",
-          "tsPath": "folio/quantum-observable-universe/predicted-spectra/rj-canonical-inner-product.ts",
+          "tsPath": "folio/quantum-observable-universe/knots-particles-confinement/rj-canonical-inner-product.ts",
           "joinKind": "lean.ref",
           "linkStatus": "authorNotes-and-evidence-ledger"
         }

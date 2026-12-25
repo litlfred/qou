@@ -90,29 +90,21 @@ structure KnotEmbedding (M : Type*) where
 structure ClassicalMobiusEnergy where
   /-- The energy value `E(γ)`. -/
   value : ℝ
-  /-- The energy is non-negative (Freedman–He–Wang). -/
-  nonneg : 0 ≤ value
-  /-- Whether the underlying knot is the unknot.  Carried as an opaque
-      `Prop` because this structure holds no isotopy-class data; it is the
-      minimum needed to *state* Freedman–He–Wang rather than assert its
-      conclusion. -/
-  isUnknot : Prop
-  /-- The energy equals 4 if and only if the knot is the unknot
-      (Freedman–He–Wang, 1994).
-
-      **This field read `value = 4 ↔ True` until 2026-08-30.** `P ↔ True`
-      is `P`, so that spelling forced `value = 4` for *every* instance —
-      machine-checked, `c.unknot_iff.mpr trivial : c.value = 4` — which is
-      not a weakened form of Freedman–He–Wang but the negation of its
-      content: it made the classical Möbius energy blind to the knot, and
-      through `CategoricalMobiusEnergy.classicalLimit` made `E_cat` blind
-      too (`E_cat = 1 + const` for every knot).  It carried no `sorry`, no
-      `axiom` and no tautological *conclusion*, so no vacuity detector saw
-      it, and a prior audit (bean `qou-u87j`) cited its presence as
-      evidence the library encoding was *stronger* than its content-block
-      sibling. -/
+  /-- The energy is at least `4` (Freedman–He–Wang). -/
+  four_le : 4 ≤ value
+  /-- Whether the curve is a round circle.  An opaque `Prop`, because this
+      structure holds no curve. -/
+  isRoundCircle : Prop
+  /-- The energy equals `4` exactly for round circles (Freedman–He–Wang).
+      It does not detect the unknot: an ellipse is unknotted and has energy
+      above `4`.  For actual curves both this and `four_le` are theorems,
+      `MobiusEnergy.IsClosedCurve.energy_eq_four_iff` and `.four_le_energy`;
+      `classicalMobiusEnergyOfCurve` builds the structure from a curve. -/
   -- Ref: [freedman1994] https://doi.org/10.2307/2946626
-  unknot_iff : value = 4 ↔ isUnknot
+  round_iff : value = 4 ↔ isRoundCircle
+
+/-- The energy is non-negative. -/
+theorem ClassicalMobiusEnergy.nonneg (c : ClassicalMobiusEnergy) : 0 ≤ c.value := by linarith [c.four_le]
 
 /-- The **O'Hara / Möbius integrand** at parameters `(s, t)`:
 
@@ -132,8 +124,8 @@ noncomputable def KnotEmbedding.oharaIntegrand {M : Type*} (k : KnotEmbedding M)
 
 /-- **The O'Hara integrand is pointwise non-negative** off the diagonal.
 
-    Derived from `chord_le_arc`, not assumed.  `ClassicalMobiusEnergy.nonneg`
-    below is a *field* — the positivity of the energy is carried as a hypothesis
+    Derived from `chord_le_arc`, not assumed.  `ClassicalMobiusEnergy.four_le`
+    below is a *field* — the lower bound is carried as a hypothesis
     there because the structure has no integrand to derive it from.  This lemma
     supplies the pointwise half of that derivation: the remaining step is that
     an integral of a non-negative function is non-negative, which needs
@@ -652,9 +644,8 @@ The mathematical statement the docstring quotes,
 `lim_{q→1} E_cat(γ) = ¼ E(γ) + const`, means a **universal** constant: the same
 for every knot. Encoded **per instance**, that content is gone.
 
-This is the same class as the incident the `ClassicalMobiusEnergy.unknot_iff`
-docstring records — *"no `sorry`, no `axiom` and no tautological conclusion, so
-no vacuity detector saw it"* — one field over, and it survived that repair. It
+No `sorry`, no `axiom` and no tautological conclusion is involved, so no vacuity
+detector sees it. It
 is recorded, not repaired: making the constant universal changes what the
 structure asserts, which is an authoring decision for the owner, not a fix an
 agent should make unasked. Bean `qou-pzsi`. -/

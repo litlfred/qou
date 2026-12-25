@@ -25,7 +25,7 @@
     "cyclotomic",
     "hecke"
   ],
-  "leanRef": "qou:QOU.Core.AlgebraicSubstrate.IsQGeneric",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.IsQGeneric",
   "text": "q-generic-ground-ring.md",
   "provenance": "authored"
 }

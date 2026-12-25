@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-12T07:37:53.818691+00:00",
-  "commitSha": "f0fcd1630a4bb894b46311c5ce836880cb4c58ec",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T17:32:16.788259+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "no_proved_sign_magnitude_hits_the3_differential",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 72,
   "computation": "probe-chirality-delta-lambda-the3-diagnostic",
   "scriptFile": "probe_chirality_delta_lambda_the3_diagnostic.py",
-  "scriptHash": "325b9bf2b3f0",
-  "scriptCommitSha": "3b95e967cd8269dd2067a7db7a6961228a698f98",
+  "scriptHash": "0ce26d58ce89",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -75,5 +74,8 @@
       }
     },
     "proved_sign_reaches_positive_diff": true
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates T/He-3 chirality delta_lambda diagnostic at canonical proton anchor Q_MP and chi witnesses",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

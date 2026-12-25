@@ -25,8 +25,8 @@ level it is `143` of `343`, and it never involves three holomorphic-type (`[2,1,
 Following the owner's rule that observations are energy-bounded cuts, the sum runs over a finite
 cut `cut : Finset Λ` of opaque eigenvalue labels. The weights `w` and the triple products `C`
 live in an arbitrary commutative ring `K`: no real number, limit or eigenvalue value appears. The
-selection rule is the structure field `selection`. Its justification (invariance of the
-integral under the isometries, and Schur's lemma) is analytic and cited, not formalised.
+selection rule is the structure field `selection`. It is proved for the triple integral on a
+surface in `QOU/Transcendental/BringsSurface/BringSunsetIntegral.lean`.
 
 * `sunset_eq_allowed`: the cut sunset equals its restriction to allowed typed triples.
 * `sunset_forbidden_zero`: the forbidden part is zero.
@@ -51,7 +51,7 @@ structure TypedCut (Λ K : Type*) [CommRing K] where
   parity : Λ → Bool
   /-- `C_{abc} = ∫ φ_a φ_b φ_c`. -/
   C : Λ → Λ → Λ → K
-  /-- **Selection rule** (cited: invariance plus Schur). -/
+  /-- **Selection rule** (proved from invariance and Schur in `BringSunsetSchur.lean`). -/
   selection : ∀ a b c,
     allowedParity (type a) (type b) (type c) (parity a) (parity b) (parity c) = false →
       C a b c = 0

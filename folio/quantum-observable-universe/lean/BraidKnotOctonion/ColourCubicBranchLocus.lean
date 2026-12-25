@@ -97,9 +97,20 @@ noncomputable def disc (z : ℂ) : ℂ :=
 /-- **Self-reciprocity.** `z⁶ · Δ(1/z) = Δ(z)` for `z ≠ 0` — the algebraic form
 of "the coefficient list reads the same backwards". -/
 theorem disc_inv_mul (z : ℂ) (hz : z ≠ 0) : z ^ 6 * disc z⁻¹ = disc z := by
+  have hzi : z * z⁻¹ = 1 := mul_inv_cancel₀ hz
+  have hzi2 : z ^ 2 * z⁻¹ ^ 2 = 1 := by rw [← mul_pow, hzi, one_pow]
+  have hzi3 : z ^ 3 * z⁻¹ ^ 3 = 1 := by rw [← mul_pow, hzi, one_pow]
+  have hzi4 : z ^ 4 * z⁻¹ ^ 4 = 1 := by rw [← mul_pow, hzi, one_pow]
+  have hzi5 : z ^ 5 * z⁻¹ ^ 5 = 1 := by rw [← mul_pow, hzi, one_pow]
+  have hzi6 : z ^ 6 * z⁻¹ ^ 6 = 1 := by rw [← mul_pow, hzi, one_pow]
   unfold disc
-  field_simp
-  ring
+  calc z ^ 6 * (16 * z⁻¹ ^ 6 + 24 * z⁻¹ ^ 5 + 35 * z⁻¹ ^ 4 + 50 * z⁻¹ ^ 3 + 35 * z⁻¹ ^ 2 + 24 * z⁻¹ + 16)
+      = 16 * (z ^ 6 * z⁻¹ ^ 6) + 24 * z * (z ^ 5 * z⁻¹ ^ 5) + 35 * z ^ 2 * (z ^ 4 * z⁻¹ ^ 4)
+        + 50 * z ^ 3 * (z ^ 3 * z⁻¹ ^ 3) + 35 * z ^ 4 * (z ^ 2 * z⁻¹ ^ 2)
+        + 24 * z ^ 5 * (z * z⁻¹) + 16 * z ^ 6 := by ring
+    _ = 16 * 1 + 24 * z * 1 + 35 * z ^ 2 * 1 + 50 * z ^ 3 * 1 + 35 * z ^ 4 * 1 + 24 * z ^ 5 * 1 + 16 * z ^ 6 := by
+        rw [hzi, hzi2, hzi3, hzi4, hzi5, hzi6]
+    _ = 16 * z ^ 6 + 24 * z ^ 5 + 35 * z ^ 4 + 50 * z ^ 3 + 35 * z ^ 2 + 24 * z + 16 := by ring
 
 /-- **The branch locus is closed under the bar involution `z ↦ 1/z`.**
 
@@ -117,9 +128,15 @@ theorem branchLocus_inv_mem {z : ℂ} (hz : z ≠ 0) (h : disc z = 0) : disc z�
 theorem w_cubic_of_palindromic (z : ℂ) (hz : z ≠ 0) :
     16 * (z + z⁻¹) ^ 3 + 24 * (z + z⁻¹) ^ 2 - 13 * (z + z⁻¹) + 2
       = disc z / z ^ 3 := by
+  have hmul : (z + z⁻¹) * z = z ^ 2 + 1 := by rw [add_mul, inv_mul_cancel₀ hz, sq]
+  rw [eq_div_iff (pow_ne_zero 3 hz)]
   unfold disc
-  field_simp
-  ring
+  calc (16 * (z + z⁻¹) ^ 3 + 24 * (z + z⁻¹) ^ 2 - 13 * (z + z⁻¹) + 2) * z ^ 3
+      = 16 * ((z + z⁻¹) * z) ^ 3 + 24 * z * ((z + z⁻¹) * z) ^ 2
+        - 13 * z ^ 2 * ((z + z⁻¹) * z) + 2 * z ^ 3 := by ring
+    _ = 16 * (z ^ 2 + 1) ^ 3 + 24 * z * (z ^ 2 + 1) ^ 2
+        - 13 * z ^ 2 * (z ^ 2 + 1) + 2 * z ^ 3 := by rw [hmul]
+    _ = 16 * z ^ 6 + 24 * z ^ 5 + 35 * z ^ 4 + 50 * z ^ 3 + 35 * z ^ 2 + 24 * z + 16 := by ring
 
 /-- The reduced cubic, over `ℝ`, whose roots are the `w`-values of the branch points. -/
 noncomputable def wCubic (w : ℝ) : ℝ := 16 * w ^ 3 + 24 * w ^ 2 - 13 * w + 2
@@ -152,7 +169,6 @@ The imaginary part is a root `s` of `s² = 4 − w²` rather than `Real.sqrt (4 
 theorem normSq_root_eq_one (w s : ℝ) (hs : s ^ 2 = 4 - w ^ 2) :
     Complex.normSq ((w / 2 : ℝ) + (s / 2 : ℝ) * Complex.I) = 1 := by
   rw [Complex.normSq_add_mul_I]
-  field_simp
   nlinarith [hs]
 
 /-- The root really is a root of `z² − wz + 1`, so the modulus computation above

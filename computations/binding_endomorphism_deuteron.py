@@ -121,7 +121,10 @@ def main():
         "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
     })
 
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "computes deuteron binding endomorphism from proton-anchored trace-convention-reconciliation witness",
+    })
 
 
 if __name__ == "__main__":

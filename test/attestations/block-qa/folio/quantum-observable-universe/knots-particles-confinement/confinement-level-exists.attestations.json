@@ -229,6 +229,23 @@
         "reviewed_at": "2026-12-08T00:38:54.041Z",
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "confinement-level-exists.lean:84-95 (confinement_level_exists): with hsum (∑ e_λ = 1, the statement's 'so that the e_λ sum to 1') and htop (every E λ ≤ Elev m, which is how def:confinement-level defines E_m as the largest listed energy), proves Tw ∈ blockFiltration m (mem_blockFiltration_top: y = ∑ y•e_λ, each term in span), a ConfinementLevel exists with level ≤ m (Nat.sInf), and uniqueness (ConfinementLevel.unique by le_antisymm on level_min). blockFiltration = span_A{e_λ | E λ ≤ Elev ℓ} matches the def's ⊕ H_n e_λ. Tw is an arbitrary element (more general than a normal form). Not vacuous; narrative proof gives the same three steps with an opening mechanism paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "c9d1dca0164a",
+          "ts": "ebbf24124838",
+          "lean": "c36727f186cc",
+          "lean_statement": "6898250e903c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5-lane1",
+          "version": "v1"
+        },
+        "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
+        "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
+        "notes": "Three parts (bound by m, least index with no term above, trace carried at or below) match the three conjuncts of confinement_level_exists."
       }
     ],
     "proof-rater-strategy-clarity": [

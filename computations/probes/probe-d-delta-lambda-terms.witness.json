@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T20:11:20.926628+00:00",
-  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T17:33:08.702256+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "wedderburn_closure",
@@ -21,11 +21,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 513,
   "computation": "probe-d-delta-lambda-terms",
   "scriptFile": "probe_d_delta_lambda_terms.py",
-  "scriptHash": "2ddd130181e7",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "9e95ad681639",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -33,15 +33,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -439,5 +437,8 @@
       ]
     ],
     "uniform_delta_magnitude": "28.646542266062997257"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates deuteron delta_lambda term decomposition from proton-anchored chi-deuteron witnesses",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

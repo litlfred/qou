@@ -4,6 +4,4 @@
 
 **The weight.** When $H_\lambda(q)$ is invertible, $w_\lambda(q)$ is the quotient of two quantities that are each bar invariant and transpose invariant by (1) and (2), so it is too. $\square$
 
-**Lean.** `QOU.SchurWeyl.PlancherelWeightBar` works over any commutative ring with the pair $u, v$. `qInt_mul_sub` is the geometric-sum identity, `qInt_swap` the reindexing, and `bar_qFact_hookProd` is (1). `hookProd_transpose` reindexes the hook product along the swap bijection using Mathlib's `hookLength_transpose`, `card_cells_transpose` gives the size, and `transpose_qFact_hookProd` is (2). `bar_involution_plancherel` states (1) and (2) together.
-
 **Worked example: $n = 3$.** The hook multisets are $\{3,2,1\}$ for $(3)$ and $(1^3)$, and $\{3,1,1\}$ for the self-conjugate $(2,1)$. Hence $w_{(3)} = w_{(1^3)} = 1/([2]_q[3]_q)$ and $w_{(2,1)} = [2]_q/[3]_q$, each visibly bar-invariant.

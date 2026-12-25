@@ -71,14 +71,16 @@ def _q0():
 
 def _crossing_counts(Z, N):
     from mass_at_3A_proper import atom_braid_word_3A
+    q0 = _q0()
+    h = q0 - mp.mpf(1) / q0
     c = Counter()
     for (_, d, _) in atom_braid_word_3A(Z, N):
-        d = round(float(d), 4)
-        if abs(d) < 1e-9:
+        d_mp = mp.mpf(str(d))
+        if abs(d_mp) < mp.mpf("1e-9"):
             c["sig"] += 1
-        elif abs(d + 0.1045) < 1e-3:
+        elif abs(d_mp + h / 2) < mp.mpf("1e-3"):
             c["avg"] += 1
-        elif abs(d + 0.2091) < 1e-3:
+        elif abs(d_mp + h) < mp.mpf("1e-3"):
             c["inv"] += 1
     return c["sig"], c["avg"], c["inv"]
 

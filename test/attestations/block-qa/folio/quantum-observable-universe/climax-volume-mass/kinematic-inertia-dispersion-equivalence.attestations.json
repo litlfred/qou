@@ -24,6 +24,24 @@
         "reviewed_at": "2026-12-08T00:05:40.439Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read .ts/.md/-proof.md; Lean sibling + lean/QOU/Core/KinematicInertiaDispersion.lean (exit 0 sorry-free). m_kin=2e2: kinematicInertia_eq_dderiv_zero; refutation: not_braidKinematicInertialEquivalence_constant; item 1: braidKinematicInertialEquivalence_iff_causalCone_restEnergy (+ kinematicInertia_eq_of_causalConeDispersion, coefficient-of-v^2 computation checked); item 2: dirac_velocity_hamiltonian_inertia_and_q1_obstruction; item 3: kinematic_eq_holonomy_iff_resolvent_susceptibility, hbar generic disclosed. Each component lemma carries exactly its item's hypotheses. Note (non-blocking): the master conjunction bundles all items' hypotheses together, and item 2's 'in particular' (m_kin=0 at q=1 via item 1) is not spelled out."
+      },
+      {
+        "field_hash": {
+          "md": "936257834f4a",
+          "ts": "782e76c85059",
+          "lean": "75a795b595a9",
+          "lean_statement": "ca8aea79b3ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:37:55.692Z",
+        "reviewed_sha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+        "evidence": "Each clause of the statement (jet formula, refutation on constant series, items 1 to 3 with the q = 1 obstruction) is a conjunct of QOU.BraidsAndKnots.kinematic_inertia_dispersion_equivalence with its own hypotheses. Compiled with lean-direct 2026-12-22, exit 0, no sorry, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Read by the agent that wrote this change, not by an independent reviewer."
       }
     ]
   }

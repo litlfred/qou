@@ -3,9 +3,9 @@ Four links recur throughout: the unknot, the Hopf link, the figure-eight knot an
 | Knot / link | Type | Braid word | $q$-invariant |
 |---|---|---|---|
 | unknot $0_1$ | trivial | $\mathbf{1}$ | $\mathrm{Vol}=0$, $J=1$ |
-| Hopf link $L2a1 = T(2,2)$ | torus | $\sigma_1^2 \in B_2$; also the closure of $\sigma_0\sigma_1\sigma_0 \in B_3$ | $\mathrm{Vol}=0$ |
-| figure-eight $4_1$ | hyperbolic | $(\sigma_1\sigma_2^{-1})^2$ | $\mathrm{Vol}\approx 2.0299$ |
-| Borromean rings $L6a4$ | hyperbolic | $(\sigma_1\sigma_2^{-1})^3$ | $\mathrm{Vol}\approx 7.328 = 8G$ |
+| Hopf link $L2a1 = T(2,2)$ | torus | $\sigma_0^2 \in B_2$; also the closure of $\sigma_0\sigma_1\sigma_0 \in B_3$ | $\mathrm{Vol}=0$ |
+| figure-eight $4_1$ | hyperbolic | $(\sigma_0\sigma_1^{-1})^2$ | $\mathrm{Vol}\approx 2.0299$ |
+| Borromean rings $L6a4$ | hyperbolic | $(\sigma_0\sigma_1^{-1})^3$ | $\mathrm{Vol}\approx 7.328 = 8G$ |
 
 Torus knots and links carry zero hyperbolic volume; hyperbolic knots carry positive volume, which the mass of [the mass chapter](#chap:mass-endomorphism) turns into a scalar via $\mathrm{Vol}(K)/\hbar_q^{2}$.
 

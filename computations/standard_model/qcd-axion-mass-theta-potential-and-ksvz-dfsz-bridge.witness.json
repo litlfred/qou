@@ -1,0 +1,536 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "0.9.0",
+  "computedAt": "2026-12-25T09:19:53.507996+00:00",
+  "commitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_8_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 8 SymPy Di Vecchia-Veneziano, Vafa-Witten curvature, barrier-DFSZ duality, 9:1 LO, 324:49 NLO & f_a-cancellation identities have defect 0"
+    },
+    {
+      "name": "exact_duality_steepness_and_324_49_residuals",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "DFSZ-barrier duality C_DFSZ^LO == b_pi, Delta V(pi)/chi2 == 2(1+z), and NLO 324/49 power ratio verified to < 1e-95 in 105-dps flint.arb"
+    },
+    {
+      "name": "stage3f_exact_9_to_1_lo_haloscope_power_ratio",
+      "computed": "9.00000000000000",
+      "expected": "9",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "At QOU Stage-3F z = m_u/m_d = 1/2, c_QCD^LO = 2 exactly, giving KSVZ/DFSZ LO signal-power ratio = 9:1 identically"
+    },
+    {
+      "name": "zero_fit_1loop_bracket_strictly_encloses_GdC2016_ma_fa",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit 1-loop chiral F_0 (5.548) < Grilli di Cortona et al. 2016 (5.70 +/- 0.07) < physical f_pi^hq (5.868 ueV * 10^12 GeV)"
+    },
+    {
+      "name": "stage3f_bracket_midpoint_ma_fa_within_0p1_sigma_of_GdC2016",
+      "computed": "5.70545961691",
+      "expected": "5.70",
+      "passed": true,
+      "tolerance": "0.07",
+      "source": "Zero-fit 1-loop ChPT geometric midpoint sqrt(f_pi^hq F_0) gives m_a f_a = 5.7055 ueV*10^12GeV (+0.08 sigma vs GdC16 5.70 +/- 0.07)"
+    },
+    {
+      "name": "doublet_bracket_midpoint_ma_fa_within_0p6_sigma_of_GdC2016",
+      "computed": "5.65973085919",
+      "expected": "5.70",
+      "passed": true,
+      "tolerance": "0.07",
+      "source": "QOU Doublet (z=0.478) geometric midpoint gives m_a f_a = 5.6597 ueV*10^12GeV (-0.58 sigma vs GdC16 5.70 +/- 0.07)"
+    },
+    {
+      "name": "dvv_smooth_barrier_positivity_all_qou_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0 < R(pi) = ((1-z)/(1+z))^2 < 1 holds strictly on all 3 QOU arms (smooth Vafa-Witten barrier, no Dashen cusp)"
+    },
+    {
+      "name": "zero_fit_1loop_bracket_strictly_encloses_PDG24_KSVZ_and_DFSZ_slopes",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU [f_pi^hq, F_0] strictly encloses BOTH PDG 2024 KSVZ (3.91) and DFSZ (1.52) x 10^-10 GeV^-1/eV slopes"
+    },
+    {
+      "name": "stage3f_midpoint_KSVZ_slope_within_0p1_pct_of_PDG24",
+      "computed": "3.908373445",
+      "expected": "3.91",
+      "passed": true,
+      "tolerance": "0.02",
+      "source": "Form C alpha + QOU Stage-3F midpoint gives KSVZ slope 3.9084 x 10^-10 GeV^-1/eV (-0.04% vs PDG 2024 3.91)"
+    },
+    {
+      "name": "stage3f_midpoint_DFSZ_slope_within_0p1_pct_of_PDG24",
+      "computed": "1.519923006",
+      "expected": "1.52",
+      "passed": true,
+      "tolerance": "0.01",
+      "source": "Form C alpha + QOU Stage-3F midpoint gives DFSZ slope 1.5199 x 10^-10 GeV^-1/eV (-0.005% vs PDG 2024 1.52)"
+    },
+    {
+      "name": "flint_vs_mpmath_and_certified_ball_radius_below_1e_minus_95",
+      "computed": "5.781225595e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous flint.arb ball radius and flint-vs-mpmath agreement both below 1e-95 at FLINT_DPS=105"
+    },
+    {
+      "name": "f29_wave8_discrete_substrate_axion_mass_and_power_cross_cert",
+      "computed": "0e-105",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certified Stage-3F LO m_a f_a (Nf=2) and 9:1 KSVZ/DFSZ power ratio against QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge witness"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 124,
+  "computation": "qcd-axion-mass-theta-potential-and-ksvz-dfsz-bridge",
+  "scriptFile": "qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py",
+  "scriptHash": "c19c4fdfaa93",
+  "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qcd_axion_mass_theta_potential_and_ksvz_dfsz_probe.py"
+  },
+  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked zero-fit witness (fitted_parameters=0, selected='none') for the QCD axion universal product m_a f_a = chi_QCD^(1/2) (zero-fit 1-loop ChPT bracket [5.548, 5.868] ueV*10^12GeV strictly enclosing Grilli di Cortona et al. 2016 5.70 +/- 0.07; geometric midpoint 5.7055 at +0.08 sigma), exact Di Vecchia-Veneziano theta-potential Vafa-Witten global minimum & Dashen cusp (Delta V(pi)^(1/4) = 101.22 MeV, barrier/chi2 = 3.00), exact DFSZ-barrier duality C_DFSZ^LO == b_pi, exact Stage-3F 9:1 LO and 324:49 NLO KSVZ-to-DFSZ haloscope signal-power ratios, Form C alpha KSVZ/DFSZ photon-coupling slopes (3.908 / 1.520 x 10^-10 GeV^-1/eV matching PDG 3.91 / 1.52 to < 0.05%), and ADMX / HAYSTAC / SN 1987A / CAST / IAXO benchmarks.",
+  "parameters": {
+    "flint_dps": 105,
+    "out_dps": 85,
+    "q0": "1.10997858275138080759166909561076887987449912187357",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "policy": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "engine": "flint.arb",
+      "lean_module": "QOU.StandardModel.QCDAxionMassThetaPotentialAndKSVZDFSZBridge",
+      "flint_working_dps": 105,
+      "output_dps": 85,
+      "numeric_quadrature_calls": 0,
+      "max_arb_ball_radius": "5.7812256e-97",
+      "flint_vs_mpmath_max_diff": "2.354481473e-104"
+    },
+    "f29_wave8_discrete_substrate_provenance": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+      "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+      "cross_cert_max_abs_diff": "0e-105",
+      "tolerance": "1e-80",
+      "status": "certified_exact_chiral_axion_substrate_continuum_law"
+    },
+    "symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "dvv_dashen_point_factorization": "0",
+        "dvv_vafa_witten_curvature_equals_chi_qcd2": "0",
+        "dvv_barrier_to_chi2_ratio_2_1_plus_z": "0",
+        "lo_dfsz_exact_2z_over_1_plus_z_collapse": "0",
+        "dfsz_dvv_barrier_duality_identity": "0",
+        "stage3f_z_half_exact_9_to_1_lo_power_ratio": "0",
+        "nlo_c1p92_exact_324_over_49_power_ratio": "0",
+        "fa_cancellation_in_photon_coupling_slope": "0"
+      }
+    },
+    "upstream_qou_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "M_p_MeV": "938.2720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "alpha_em_FormC": "0.007297352564504218535727436210638127883520202668433323316126370518316290025929104470047",
+      "f_pi_hq_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "F0_1loop_MeV": "87.90084976999620582596394243581868989621514661907241375760963570421270514831860473332",
+      "fpi_bracket_midpoint_MeV": "90.39776549980494917151389652426676636982854703097662862481049910457194595679172377160"
+    },
+    "comparison_boundary": {
+      "gdc2016_ma_fa_ueV_1e12GeV": "5.70",
+      "gdc2016_ma_fa_unc": "0.07",
+      "gdc2016_c_QCD_NLO": "1.92",
+      "gdc2016_c_QCD_NLO_unc": "0.04",
+      "pdg2024_KSVZ_slope_1e_minus_10_GeVinv_per_eV": "3.91",
+      "pdg2024_DFSZ_slope_1e_minus_10_GeVinv_per_eV": "1.52",
+      "admx_mass_low_ueV": "2.7",
+      "admx_mass_high_ueV": "4.2",
+      "haystac_mass_low_ueV": "16.96",
+      "haystac_mass_high_ueV": "24.0",
+      "sn1987a_fa_min_GeV": "400000000",
+      "cast_gagg_limit_GeVinv": "6.6e-11",
+      "iaxo_gagg_reach_GeVinv": "2.0e-12"
+    },
+    "headline_summary": {
+      "stage3F_ma_fa_fpi_hq_ueV_1e12GeV": "5.867529174832526989764903496361146252526876188598276875529836148472138594205434460775",
+      "stage3F_ma_fa_F0_1loop_ueV_1e12GeV": "5.547866652255415513772840719427312266028283512000428245743943129594493545038452307342",
+      "stage3F_ma_fa_midpoint_ueV_1e12GeV": "5.705459616909851737818855966604363136819252489085405707866502571092947330129512961990",
+      "doublet_ma_fa_midpoint_ueV_1e12GeV": "5.659730859186231610889699842788162378251515350793837274801130256436528494969521495169",
+      "stage3F_LO_power_ratio": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "NLO_324_over_49_power_ratio": "6.612244897959183673469387755102040816326530612244897959183673469387755102040816326531",
+      "stage3F_midpoint_KSVZ_slope_1e_minus_10": "3.908373444746354872374283496996768479275429303002129847236725341008935192342057402733",
+      "stage3F_midpoint_DFSZ_slope_1e_minus_10": "1.519923006290249117034443582165409964162666951167494940592059854836808130355244545507",
+      "stage3F_dvv_barrier_14_hq_MeV": "101.2203670459088113448159374222102152918858083279075148508953747440069661283103280102",
+      "SN1987A_ma_upper_bound_meV": "14.26364904227462934454713991651090784204813122271351426966625642773236832532378240497",
+      "IAXO_KSVZ_reach_meV": "5.117218270655289820021026491505013351823391074829326939657626415746513896014151360326"
+    },
+    "qcd_axion_arms": {
+      "qou_stage3F_z_half": {
+        "label": "QOU Stage-3F Bring lock (z = m_u/m_d = 1/2, m_s/m_hat = 27.1965)",
+        "z_mu_over_md_85dps": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rs_ms_over_mhat_85dps": "27.19649982580000000000000000000000000000000000000000000000000000000000000000000000000",
+        "c_QCD_LO_85dps": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "C_KSVZ_LO_85dps": "-2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "C_DFSZ_LO_85dps": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "dvv_dimensionless_barrier_b_pi_85dps": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "dvv_radicand_R_at_theta_pi_85dps": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "KSVZ_to_DFSZ_LO_power_ratio_85dps": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "KSVZ_to_DFSZ_NLO_power_ratio_85dps": "6.612244897959183673469387755102040816326530612244897959183673469387755102040816326531",
+        "arms": {
+          "fpi_hq": {
+            "label": "Zero-fit physical f_pi^hq = hbar_{q0} M_p (92.97 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.867529174832526989764903496361146252526876188598276875529836148472138594205434460775",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.915278385678114180927555734015220643017377873940081026362777567255360605811352494965",
+            "ma_fa_rel_pct_vs_GdC16": "2.939108330",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "2.393273926",
+            "dvv_barrier_fourth_root_MeV_85dps": "101.2203670459088113448159374222102152918858083279075148508953747440069661283103280102",
+            "dvv_barrier_over_chi2_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "3.958769347434270710462538240767162583276618254193256105799608835023956335647745518194",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.319589782478090236820846080255720861092206084731085368599869611674652111882581839398",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "3.800418573536899882044036711136476079945553524025525861567624481622998082221835697467",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.477940556375461065239347609886407364423270814898815612831853965075610365308491660126",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "-2.802594027",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "-2.767068660",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.39703075591",
+                "2.17315895364"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.09889491950e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.31114440787e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.44480382285",
+                "3.45962805120"
+              ],
+              "SN1987A_ma_upper_bound_meV": "14.6688229371",
+              "CAST_KSVZ_crossing_mass_eV": "0.173665081156",
+              "IAXO_KSVZ_reach_mass_meV": "5.26257821685",
+              "IAXO_DFSZ_reach_mass_meV": "13.5323439862"
+            }
+          },
+          "F0_1loop": {
+            "label": "Zero-fit 1-loop chiral F_0 (87.90 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.547866652255415513772840719427312266028283512000428245743943129594493545038452307342",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.593014489893445977030800942311471431526558118453538161566806377649712294247750465982",
+            "ma_fa_rel_pct_vs_GdC16": "-2.669006101",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "-2.173333539",
+            "dvv_barrier_fourth_root_MeV_85dps": "98.42451556377798801625721447988102585348279247496447775947567152072240548336984227724",
+            "dvv_barrier_over_chi2_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.186869674140451258294801095667011070762401696879839186069149678736884886900769935358",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.395623224713483752764933698555670356920800565626613062023049892912294962300256645119",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.019394887174833207963009051840330627931905629004645618626383691587409491424739137944",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.563098011679101803096725742382350799751296633501806629465815880061770357776287442534",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "2.797823201",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "2.835395505",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.32092063149",
+                "2.05476542676"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.39268814029e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.38669123608e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.31161110511",
+                "3.27114779024"
+              ],
+              "SN1987A_ma_upper_bound_meV": "13.8696666306",
+              "CAST_KSVZ_crossing_mass_eV": "0.164203821353",
+              "IAXO_KSVZ_reach_mass_meV": "4.97587337433",
+              "IAXO_DFSZ_reach_mass_meV": "12.7951029626"
+            }
+          },
+          "bracket_midpoint_geom": {
+            "label": "1-loop ChPT bracket geometric midpoint sqrt(f_pi^hq F_0) (90.40 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.705459616909851737818855966604363136819252489085405707866502571092947330129512961990",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.751889926176543617047860445373182012182299335598100574312109022253817729040345625395",
+            "ma_fa_rel_pct_vs_GdC16": "0.09578275280",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "0.07799452728",
+            "dvv_barrier_fourth_root_MeV_85dps": "99.81265246290859076645502570112846999222363580510496560472213888776922296063645067008",
+            "dvv_barrier_over_chi2_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.071222338277452992056545309371633832578572190627218590871588896884307492022976461180",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.357074112759150997352181769790544610859524063542406196957196298961435830674325487060",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "3.908373444746354872374283496996768479275429303002129847236725341008935192342057402733",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.519923006290249117034443582165409964162666951167494940592059854836808130355244545507",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "-0.04159987861",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "-0.005065375642",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.35844276593",
+                "2.11313319145"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.24373437170e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.34838883844e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.37727484038",
+                "3.36406817035"
+              ],
+              "SN1987A_ma_upper_bound_meV": "14.2636490423",
+              "CAST_KSVZ_crossing_mass_eV": "0.168868202932",
+              "IAXO_KSVZ_reach_mass_meV": "5.11721827066",
+              "IAXO_DFSZ_reach_mass_meV": "13.1585612674"
+            }
+          }
+        }
+      },
+      "qou_doublet_z_0p478": {
+        "label": "QOU Doublet-Dashen arm (z = 0.4779, m_s/m_hat = 25.8294)",
+        "z_mu_over_md_85dps": "0.4779225927960000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rs_ms_over_mhat_85dps": "25.82939234060000000000000000000000000000000000000000000000000000000000000000000000000",
+        "c_QCD_LO_85dps": "2.019917513327255725486718257825534974593270732605746081938567987898764422094476100058",
+        "C_KSVZ_LO_85dps": "-2.019917513327255725486718257825534974593270732605746081938567987898764422094476100058",
+        "C_DFSZ_LO_85dps": "0.6467491533394109411799484088411316920733959340609205847280986787679022445721905666089",
+        "dvv_dimensionless_barrier_b_pi_85dps": "0.6467491533394109411799484088411316920733959340609205847280986787679022445721905666089",
+        "dvv_radicand_R_at_theta_pi_85dps": "0.1247861606664230042094318773137942812578832843208095003019199264151090596693389306315",
+        "KSVZ_to_DFSZ_LO_power_ratio_85dps": "9.754287044272544280786870837683479354164445075154880268817778084365212485791791376357",
+        "KSVZ_to_DFSZ_NLO_power_ratio_85dps": "6.612244897959183673469387755102040816326530612244897959183673469387755102040816326531",
+        "arms": {
+          "fpi_hq": {
+            "label": "Zero-fit physical f_pi^hq = hbar_{q0} M_p (92.97 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.820501443836595059941668325046566799356051134703468967508919926781383833909506460936",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.869600427044030792531305924434796035772944196712988570653979261665442371657374595248",
+            "ma_fa_rel_pct_vs_GdC16": "2.114060418",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "1.721449198",
+            "dvv_barrier_fourth_root_MeV_85dps": "100.4557244078478423081759328379820537146864314822160307244727873406727295522339528949",
+            "dvv_barrier_over_chi2_85dps": "2.955845185592000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.030497854360120981115707145763231442907833453122224929691779456402498673572350515563",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.290508675549759599921991169251248160439357253859298201463820828912503775171465224213",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "3.831124701535114018347142786810425314409977309026696654432032205426801763095547332638",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.489881828374766562690555528204054288937213397954826476723568079888200685648268407137",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "-2.017271060",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "-1.981458660",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.38583367710",
+                "2.15574127550"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.14009230789e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.32173802203e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.42520893493",
+                "3.43189943622"
+              ],
+              "SN1987A_ma_upper_bound_meV": "14.5512536096",
+              "CAST_KSVZ_crossing_mass_eV": "0.172273170783",
+              "IAXO_KSVZ_reach_mass_meV": "5.22039911465",
+              "IAXO_DFSZ_reach_mass_meV": "13.4238834377"
+            }
+          },
+          "F0_1loop": {
+            "label": "Zero-fit 1-loop chiral F_0 (87.90 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.503400988302237826881054885174438472830075029357171081425244616675281056888407367184",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.549825062811242057063564827803487976179777171646166670188036119789570070325672777677",
+            "ma_fa_rel_pct_vs_GdC16": "-3.449105468",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "-2.808557310",
+            "dvv_barrier_fourth_root_MeV_85dps": "97.68099345032402386039212941456115392003038170602302134507214148453323958218822290197",
+            "dvv_barrier_over_chi2_85dps": "2.955845185592000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.262731105828522633593318586728195352530530669988161622945457928404381256598935145509",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.364866493516811039508895052405700918039278938453869021544155803431655760169068376609",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.051870271528640244633593820176405314810262918078262064032521886921946652072962535925",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.575727327816693428468619818957490955759546690363768580457091844914090364695040986193",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "3.628395691",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "3.666271567",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.31033356864",
+                "2.03829666233"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.43625928097e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.39789524368e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.29308374513",
+                "3.24492982801"
+              ],
+              "SN1987A_ma_upper_bound_meV": "13.7585024708",
+              "CAST_KSVZ_crossing_mass_eV": "0.162887742147",
+              "IAXO_KSVZ_reach_mass_meV": "4.93599218626",
+              "IAXO_DFSZ_reach_mass_meV": "12.6925513361"
+            }
+          },
+          "bracket_midpoint_geom": {
+            "label": "1-loop ChPT bracket geometric midpoint sqrt(f_pi^hq F_0) (90.40 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.659730859186231610889699842788162378251515350793837274801130256436528494969521495169",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.707473658169306995199948524275645810909288521123897081797283565926428396008952703891",
+            "ma_fa_rel_pct_vs_GdC16": "-0.7064761546",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "-0.5752734402",
+            "dvv_barrier_fourth_root_MeV_85dps": "99.05864403438268478387668965368570826219550947203097913386362653533157019995543408934",
+            "dvv_barrier_over_chi2_85dps": "2.955845185592000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.144988368591160024505313585957820999225985713827246175768800337558558726124898425350",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.327166926520784107444489507002671527993999157587557903193049596817061669641507251515",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "3.939951812480599775003858226931554619598389107418658936852531952750446684951812087343",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.532203482631344356945944866028937907621595763996145142109317981625173710814593589522",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "0.7660310097",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "0.8028606994",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.34755496647",
+                "2.09619661451"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.28610201508e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.35928337531e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.35822119133",
+                "3.33710545943"
+              ],
+              "SN1987A_ma_upper_bound_meV": "14.1493271480",
+              "CAST_KSVZ_crossing_mass_eV": "0.167514739117",
+              "IAXO_KSVZ_reach_mass_meV": "5.07620421566",
+              "IAXO_DFSZ_reach_mass_meV": "13.0530965545"
+            }
+          }
+        }
+      },
+      "qou_typeB_z_0p516": {
+        "label": "QOU Type-B Dashen arm (z = 0.5158, m_s/m_hat = 25.8632)",
+        "z_mu_over_md_85dps": "0.5158431454400000000000000000000000000000000000000000000000000000000000000000000000000",
+        "rs_ms_over_mhat_85dps": "25.86324546070000000000000000000000000000000000000000000000000000000000000000000000000",
+        "c_QCD_LO_85dps": "1.986064393282678114400564597772912432163235814117282063368367768762722598019468601991",
+        "C_KSVZ_LO_85dps": "-1.986064393282678114400564597772912432163235814117282063368367768762722598019468601991",
+        "C_DFSZ_LO_85dps": "0.6806022733839885522661020688937542345034308525493846032982988979039440686471980646752",
+        "dvv_dimensionless_barrier_b_pi_85dps": "0.6806022733839885522661020688937542345034308525493846032982988979039440686471980646752",
+        "dvv_radicand_R_at_theta_pi_85dps": "0.1020149077674763875718198083620919863142025957593268340896171003185691343845694875774",
+        "KSVZ_to_DFSZ_LO_power_ratio_85dps": "8.515298171621579136356405964457657589350259811252310135162986068320257681169392590525",
+        "KSVZ_to_DFSZ_NLO_power_ratio_85dps": "6.612244897959183673469387755102040816326530612244897959183673469387755102040816326531",
+        "arms": {
+          "fpi_hq": {
+            "label": "Zero-fit physical f_pi^hq = hbar_{q0} M_p (92.97 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.894522493077439607436183025817054442572435737558546382559135150611544152373862290359",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.945467547564323100543035289934448473434746147266710689523984144690463910011817429072",
+            "ma_fa_rel_pct_vs_GdC16": "3.412675317",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "2.778892758",
+            "dvv_barrier_fourth_root_MeV_85dps": "101.7452331789846576632210732657942356435018864888595269627618037185421439301863018488",
+            "dvv_barrier_over_chi2_85dps": "3.031686290880000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "3.913182989283167325956112773888549039960876256188267614295061525212816588015641678288",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.341004474820471330582519052613770429611162457362852050900384591165010515966180000417",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "3.783014974154619832707814915081670018091867873756806158940721203792035514866911608668",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.471172489949018823830816911420649451480170839794313506254724912585791589114910070037",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "-3.247698871",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "-3.212336188",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.40345773645",
+                "2.18315647892"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.07554509032e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.30514016608e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.45605103878",
+                "3.47554392281"
+              ],
+              "SN1987A_ma_upper_bound_meV": "14.7363062327",
+              "CAST_KSVZ_crossing_mass_eV": "0.174464019971",
+              "IAXO_KSVZ_reach_mass_meV": "5.28678848396",
+              "IAXO_DFSZ_reach_mass_meV": "13.5945989587"
+            }
+          },
+          "F0_1loop": {
+            "label": "Zero-fit 1-loop chiral F_0 (87.90 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.573389376670150573009697811494462170266196488574659116721352150000810467518771808850",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.621558948642186513214907486178076182322428192611101701471245695505730572490275670518",
+            "ma_fa_rel_pct_vs_GdC16": "-2.221239006",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "-1.808723190",
+            "dvv_barrier_fourth_root_MeV_85dps": "98.93488414266679198376710216562041829209253857268151729204887123225567696603970820631",
+            "dvv_barrier_over_chi2_85dps": "3.031686290880000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.138656675668827334585483563030687027362380650232462534681505811948666093344471514768",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.418271810190552096247053881408186195647156256119867748543876257804436563700733768247",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.000988509818753190199426959995988720566866572573677803922275090222233913072547803771",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.555939976040626240633110484442884502442670333778652479303106979530868743972657479244",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "2.327071862",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "2.364472108",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.32699747064",
+                "2.06421828766"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.36799291734e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.38034103589e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.32224557361",
+                "3.28619656643"
+              ],
+              "SN1987A_ma_upper_bound_meV": "13.9334734417",
+              "CAST_KSVZ_crossing_mass_eV": "0.164959234044",
+              "IAXO_KSVZ_reach_mass_meV": "4.99876466801",
+              "IAXO_DFSZ_reach_mass_meV": "12.8539662892"
+            }
+          },
+          "bracket_midpoint_geom": {
+            "label": "1-loop ChPT bracket geometric midpoint sqrt(f_pi^hq F_0) (90.40 MeV)",
+            "ma_fa_Nf3_ueV_1e12GeV_85dps": "5.731707341051272924780529440464041693109119931863203311720670481992785255896146257616",
+            "ma_fa_Nf2_ueV_1e12GeV_85dps": "5.781245220181542792712619590937221694907576450796679654666258364681561213409799845342",
+            "ma_fa_rel_pct_vs_GdC16": "0.5562691413",
+            "ma_fa_pull_sigma_vs_GdC16_5p70pm0p07": "0.4529620150",
+            "dvv_barrier_fourth_root_MeV_85dps": "100.3302190600193215833319966005646470304608910256360327994596449182342393784372719268",
+            "dvv_barrier_over_chi2_85dps": "3.031686290880000000000000000000000000000000000000000000000000000000000000000000000000",
+            "KSVZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "4.024341051863084536996013122417231522189821307164264692660734242792867065671068968578",
+            "DFSZ_LO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.379097111873293900718444696357040051042838450284258311933788490010917032648581572713",
+            "KSVZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "3.890475477890192475154409629517475532727515025362936563308056367618724550790148389730",
+            "DFSZ_NLO_slope_1e_minus_10_GeVinv_per_eV_85dps": "1.512962685846185962560048189256796040505144732085586441286466365185059547529502151561",
+            "KSVZ_NLO_slope_rel_pct_vs_PDG24": "-0.4993483916",
+            "DFSZ_NLO_slope_rel_pct_vs_PDG24": "-0.4629811943",
+            "benchmarks": {
+              "ADMX_fa_window_1e12GeV": [
+                "1.36469222406",
+                "2.12285457076"
+              ],
+              "ADMX_3p45ueV_DFSZ_gagg_GeVinv": "5.21972126617e-16",
+              "ADMX_3p45ueV_KSVZ_gagg_GeVinv": "1.34221403987e-15",
+              "HAYSTAC_fa_window_1e11GeV": [
+                "2.38821139210",
+                "3.37954442279"
+              ],
+              "SN1987A_ma_upper_bound_meV": "14.3292683526",
+              "CAST_KSVZ_crossing_mass_eV": "0.169645073912",
+              "IAXO_KSVZ_reach_mass_meV": "5.14075981552",
+              "IAXO_DFSZ_reach_mass_meV": "13.2190966685"
+            }
+          }
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}

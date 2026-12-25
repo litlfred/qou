@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
 
 /-!
 # Rational decimal-literal check for `QOU.Archimedean.vol_5_2`

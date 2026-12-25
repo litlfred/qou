@@ -58,5 +58,29 @@
     "note": "Neumann & Zagier, 'Volumes of hyperbolic three-manifolds', Topology 24(3) (1985) 307-332, ingested TWICE: the -co directory's source file is ...-copy-b.pdf (sha256 cf021725...), the bare stem's is the original upload (sha256 e52b539e...). Same scan of the same Pergamon reprint (26 pp each, same PII 0040-9383(85)90004-7 in the PDF docinfo, source bytes 1,764,193 vs 1,764,423); the byte difference is a re-save, not a different edition. Two grep hits across these directories are ONE source. Prefer the bare stem: it is the earlier, un-suffixed copy and the one corpus citations already resolve to. scripts/library-find-duplicates.py did not record them, and neither structure.json carried duplicate_of until this entry, so both held an INDEX.md row. Found 2026-09-27 (bean qou-8l9i) while re-measuring AGENTS.md corpus-grep path 5; adjudicated 2026-11-27 on the owner's instruction.",
     "recorded": "2026-11-27",
     "adjudicated_by": "owner (bean qou-8l9i)"
+  },
+  {
+    "doc_id": "s0894-0347-08-00618-8",
+    "prefer": "arxiv-0707.2340v2",
+    "duplicate_of": "arxiv-0707.2340v2",
+    "note": "Borcea, Brändén & Liggett, 'Negative dependence and the geometry of polynomials': s0894-0347-08-00618-8 is the published version (JAMS 22 (2009) 521-567), arxiv-0707.2340v2 the arXiv preprint. Same title and authors, read on both first pages. One work, one bibliography entry.",
+    "recorded": "2026-12-22",
+    "adjudicated_by": "agent (bean qou-4ads)"
+  },
+  {
+    "doc_id": "s00209-021-02825-4",
+    "prefer": "arxiv-1706.06168v3",
+    "duplicate_of": "arxiv-1706.06168v3",
+    "note": "Leake, 'A representation theoretic explanation of the Borcea-Brändén characterization': s00209-021-02825-4 is the published version (Math. Z. 300 (2022) 1359-1400), arxiv-1706.06168v3 the arXiv preprint. Same title and authors, read on both first pages. One work, one bibliography entry.",
+    "recorded": "2026-12-22",
+    "adjudicated_by": "agent (bean qou-4ads)"
+  },
+  {
+    "doc_id": "1-s20-s002212362200012x-main",
+    "prefer": "arxiv-2007.13108v1",
+    "duplicate_of": "arxiv-2007.13108v1",
+    "note": "Eldan & Shamir, 'Log concavity and concentration of Lipschitz functions on the Boolean hypercube': 1-s20-s002212362200012x-main is the published version (J. Funct. Anal. 282 (2022) 109392), arxiv-2007.13108v1 the arXiv preprint. Same title and authors, read on both first pages. One work, one bibliography entry.",
+    "recorded": "2026-12-22",
+    "adjudicated_by": "agent (bean qou-4ads)"
   }
 ]

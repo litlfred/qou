@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-even-twist-action-convexity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:even-twist-action-convexity",
+  "kind": "proposition",
+  "title": "The trace of an even twist is convex in the twist",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/thm-ew-triplet-far-commuting-minimal"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-even-twist-action-convexity"
+  ],
+  "tags": [
+    "electroweak",
+    "torus-link",
+    "hecke-algebra",
+    "trace",
+    "least-action",
+    "convexity",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.ParticleInteractions.EvenTwistActionConvexity.even_twist_triple_excess",
+  "text": "even-twist-action-convexity.md",
+  "leanSource": "even-twist-action-convexity.lean",
+  "provenance": "authored"
+}

@@ -19,24 +19,8 @@
         "reviewed_sha": "3f4181ac2c0d1b45e9edc31447f40e7b1815e4bc",
         "evidence": "Claims 1-4 match loop_parameter_lift exactly: hypothesis q*q - d*q + 1 = 0 over CommRing S, q*(d-q)=1, (2q-d)^2=d^2-4, IsUnit(d^2-4) gives a unique dual-number lift for every delta, and 2q-d=0 with any lift forces delta=0. The proof narrative's epsilon-coefficient (2q-d)eta - q delta, eta = q delta (2q-d)^{-1}, and the d = q + q^{-1} / branch d=2 convention all agree with the Lean; the closing interpretive sentences do not contradict it.",
         "notes": "fresh reviewer 2026-12-18"
-      },
-      {
-        "field_hash": {
-          "md": "672fcdb4f8de",
-          "ts": "c5634911dced"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-19T03:58:28.000Z",
-        "reviewed_sha": "6009e30b60615e61539370bca9984e8fa5773797",
-        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-18T23:55:43.087Z, fresh on main's .md) was pass, so it carries.",
-        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
       }
     ]
   },
-  "updated_at": "2026-12-19T03:58:28.000Z"
+  "updated_at": "2026-12-18T23:55:43.087Z"
 }

@@ -4,6 +4,7 @@ import QOU.Core.PoincareDistanceInvariant
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TilingThickThin
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.HypNbhd
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedCuspSection
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedDevStar
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedThickPart
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Connected.LocPathConnected
@@ -20,7 +21,7 @@ are glued there. This is the global step of Poincaré's polyhedron theorem for t
 
 The proof feeds `devMap_bijective_of_thick_thin`:
 
-* the local stars are `placed_tet_star`, read in the subspace `ℍ³`;
+* the local stars are `placed_dev_star`;
 * the closed walks at tetrahedron `0` form a group (`QOU.Core.TetHolonomy`) that moves the
   developed tetrahedra and their gluings (`mem_tetTile_smul`, `tetRel_smul`,
   `mem_tetTile_poincareExt`, `tetRel_poincareExt`), by isometries of `ℍ³`;
@@ -60,20 +61,7 @@ theorem placed_tet_tiling {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D
   have hβ : ∀ i k, Horiz (D.stdForms i k).β := fun i k => horiz_tetForms_β _ _ _ k
   have hRsymm : ∀ (y : ↥(upperHalf : Set (Fin 3 → ℝ))) (k k' : TetIdx D.toGluing D.pair 0),
       D.devRel y k k' → D.devRel y k' k := fun y k k' h => Relation.EqvGen.symm _ _ h
-  -- **the local stars**, in the subspace `ℍ³`
-  have star : ∀ (j : TetIdx D.toGluing D.pair 0) (x : ↥(upperHalf : Set (Fin 3 → ℝ))),
-      x ∈ D.devTile j → ∃ St : Finset (TetIdx D.toGluing D.pair 0),
-      ∃ U : Set ↥(upperHalf : Set (Fin 3 → ℝ)), IsOpen U ∧ x ∈ U ∧
-      (∀ k ∈ St, x ∈ D.devTile k) ∧ (U ⊆ ⋃ k ∈ St, D.devTile k) ∧
-      (∀ k ∈ St, ∀ k' ∈ St, ∀ y ∈ U, y ∈ D.devTile k → y ∈ D.devTile k' → D.devRel y k k') ∧
-      (∀ k ∈ St, ∀ y ∈ U, y ∈ D.devTile k → ∀ k', D.devRel y k k' → k' ∈ St) ∧
-      (∀ k ∈ St, D.devRel x j k) := by
-    intro j x hx
-    obtain ⟨St, U, hUo, hxU, h1, h2, h3, h4, h5⟩ := placed_tet_star D hC j x.1 hx
-    refine ⟨St, Subtype.val ⁻¹' U, hUo.preimage continuous_subtype_val, hxU, h1, fun y hy => ?_,
-      fun k hk k' hk' y hy => h3 k hk k' hk' y.1 hy, fun k hk y hy => h4 k hk y.1 hy, h5⟩
-    obtain ⟨k, hk, hyk⟩ := Set.mem_iUnion₂.mp (h2 hy)
-    exact Set.mem_iUnion₂.mpr ⟨k, hk, hyk⟩
+  have star := placed_dev_star D hC.toEdgeConditions
   obtain ⟨hloc, -⟩ := devMap_isLocalHomeomorph_isSeparatedMap D.devTile D.devRel hRsymm star
   refine ⟨?_, hloc.continuous, hloc.isOpenMap⟩
   -- **the closed walks act on the tiles and on `ℍ³`**
@@ -295,7 +283,7 @@ theorem placed_tet_tiling {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D
       have := le_max_right (Hc (repT c) v) 1
       linarith
   -- **the developed space is connected, and the covering step applies**
-  obtain ⟨-, hpre, hne⟩ := placed_tet_connected D hC
+  obtain ⟨-, hpre, hne⟩ := placed_tet_connected D hC.toEdgeConditions
   haveI := hpre
   haveI := hne
   have hUo : IsOpen (upperHalf : Set (Fin 3 → ℝ)) := isOpen_lt continuous_const (continuous_apply 2)

@@ -5,8 +5,9 @@ Released under Apache 2.0 license.
 import QOU.StandardModel.ElectroweakConditionalDischarge
 import QOU.Transcendental.MassTheory.AlphaEmFormCConditionalContent
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
+import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal.UnifiedGaugeFixedPointCubicAndPiFreeRatio
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
-import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal
+import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal.EwVevUniqueInWindow
 import QOU.Transcendental.StandardModel.ElectroweakVevGapsReal
 
 /-!
@@ -16,10 +17,11 @@ Split from `QOU.Transcendental.StandardModel.ElectroweakConditionalDischargeReal
 module carries one archimedean step. The overview is in that file.
 
 `MinimalElectroweakVevBridgeClass q Nv α_v` (three fields: `N_v > 0`, `α_v N_v = 1`, and the
-`SU(2)_L` self-consistency assembly) implies `EwVevReducedHypotheses`, `EwVevHypotheses`,
+`SU(2)_L` anti-screened self-consistency assembly) implies `EwVevReducedHypotheses`, `EwVevHypotheses`,
 `ElectroweakVevFixedPointClass q α_v` and `ewFixedPointCubic q α_v = 0`; `trivialModelMinimalEwBridge`
-shows the class is consistent at `q = 2`. The loop sign is not discharged: the class names the
-`SU(2)_L` loop content, which is the premise `sector_group`, closed by `rfl`.
+shows the class is consistent at `q = 2`. Under owner ruling 2026-12-24 22:35Z ("promote the σ = -1
+custodial", backed by `QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917), the active loop
+sign is `σ = -1`, matching `signRule_su2` and `EwLoopClosedThroughEps` (`ewLoopClosedThroughEps_signs`).
 
 Archimedean step: T3 minimalEwBridge_discharges_legacy_classes (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
@@ -47,16 +49,17 @@ section MinimalBridgeReduction
 Bring genus `g = bringMapBettiOne / 2 = 4` is proved (`BringMapChain`) and cubic root
 existence/uniqueness is proved, so the `EwVevReducedHypotheses` / `EwVevHypotheses` /
 `ElectroweakVevFixedPointClass` tower reduces to this 3-field kernel (`qou-rpt1` / `qou-myxi`).
-The loop sign is **not** discharged here: `su2_vev_assembly` names the `SU(2)_L` matter content
-`oneLoopB0 2 6 (1/2)` of the loop, which is the premise `sector_group` of
-`EwVevReducedHypotheses`; it is built into this statement, so the reduction closes it by `rfl`.
-Only the arithmetic `signRule (oneLoopB0 2 6 (1/2)) = -1` (`signRule_su2`) is proved. -/
+Under owner ruling 2026-12-24 22:35Z ("promote the σ = -1 custodial", backed by
+`QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917), `su2_vev_assembly` carries the
+`SU(2)_L` anti-screened loop content `oneLoopB0 2 6 (1/2)`, giving `signRule = -1` (`signRule_su2`),
+matching `ewLoopSign = -1` and `EwLoopClosedThroughEps` (`ewLoopClosedThroughEps_signs`). -/
 class MinimalElectroweakVevBridgeClass (q Nv α_v : ℝ) : Prop where
   /-- Crossing count `N_v = v / m_p` is strictly positive. -/
   Nv_pos : 0 < Nv
   /-- Loop-coupling self-consistency `α_v · N_v = 1`. -/
   duality_self_consistency : α_v * Nv = 1
-  /-- `SU(2)_L` anti-screened `k = 1` dressed-tree + Bring-map zero-mode self-consistency assembly. -/
+  /-- `SU(2)_L` anti-screened (`s = -1`, custodial bidoublet closure) `k = 1` dressed-tree +
+  Bring-map zero-mode self-consistency assembly. -/
   su2_vev_assembly :
     Nv =
       treeK q 1 +
@@ -67,9 +70,8 @@ class MinimalElectroweakVevBridgeClass (q Nv α_v : ℝ) : Prop where
 /-- **Conditional reduction (`MinimalElectroweakVevBridgeClass` ⇒ the three EW classes):**
 Under `[MinimalElectroweakVevBridgeClass q Nv α_v]`, `EwVevReducedHypotheses`, `EwVevHypotheses`,
 `ElectroweakVevFixedPointClass q α_v`, and `ewFixedPointCubic q α_v = 0` follow without `sorry`.
-The fields `sector_group` (the loop is the `SU(2)_L` loop, which fixes the sign) and `sign_rule`
-are closed by `rfl` because the class statement already contains them; the sign premise is
-carried by the class, not discharged. -/
+The fields `sector_group` (the `SU(2)_L` anti-screened loop, which fixes `s = -1`) and `sign_rule`
+are closed by `rfl` because the class statement already contains them. -/
 theorem minimalEwBridge_discharges_legacy_classes (q Nv α_v : ℝ)
     [inst : MinimalElectroweakVevBridgeClass q Nv α_v] :
     EwVevReducedHypotheses
@@ -134,9 +136,19 @@ noncomputable def trivialModelMinimalEwBridge :
     norm_num
   have hT_pos : 0 < ewFixedPointConst q := by
     unfold ewFixedPointConst; linarith
-  have hHT : 4 * ewHabiroNorm q < (ewFixedPointConst q) ^ 2 := by
-    unfold ewFixedPointConst
-    rw [hH_z']
+  have hz_pos' : 0 < ewBringZeroMode := by rw [ewBringZeroMode_eq_one_div_pi]; positivity
+  have hz_le : ewBringZeroMode ≤ 1 / 2 := by
+    rw [ewBringZeroMode_eq_one_div_pi]
+    exact one_div_le_one_div_of_le (by norm_num) Real.two_le_pi
+  have hc94 : ewLoopContraction q = 9 / 4 := by
+    unfold ewLoopContraction; rw [Ring.inverse_eq_inv']; dsimp only [q]; norm_num
+  have hT10 : 10 < ewFixedPointConst q := by unfold ewFixedPointConst; linarith
+  have hHT : 12 * ewLoopContraction q * ewHabiroNorm q +
+      4 * ewHabiroNorm q * ewFixedPointConst q < (ewFixedPointConst q) ^ 3 := by
+    rw [hc94, hH_z']
+    have hT2 : 100 < ewFixedPointConst q ^ 2 := by nlinarith
+    have hT3 : 100 * ewFixedPointConst q < ewFixedPointConst q ^ 3 := by nlinarith
+    have hzT : ewBringZeroMode * ewFixedPointConst q ≤ ewFixedPointConst q / 2 := by nlinarith
     nlinarith
   obtain ⟨α_v, ⟨hα_in, hα_root⟩, _⟩ :=
     ewShapeCubic_existsUnique_root hT_pos (le_of_lt hH_pos) (ewLoopContraction_nonneg q) hHT
@@ -152,7 +164,7 @@ noncomputable def trivialModelMinimalEwBridge :
     rw [bringMapBettiOne_eq_eight_and_genus_four.2]; norm_num
   refine ⟨q, Nv, α_v, { Nv_pos := hNv_pos, duality_self_consistency := hsc, su2_vev_assembly := ?_ }⟩
   rw [hg4, treeK_one, perCarrier_ew, signRule_su2]
-  unfold IsElectroweakVevFixedPoint ewFixedPointConst at hfp
+  unfold IsElectroweakVevFixedPoint ewFixedPointConst ewLoopSign at hfp
   dsimp only [Nv]
   linarith
 

@@ -1,0 +1,13 @@
+{
+ "centraliser_dim": 4,
+ "span_1_s0_J2_s0J2_rank": 4,
+ "centraliser_equals_span": true,
+ "J2_commutes_s0": true,
+ "classical_vanishing_part": "(c + d s0)(J2 - 1), by cl(J2) = 1 (Lean jucysMurphy_two)",
+ "eL_plus_eR_is_1": true,
+ "eL_idempotent": true,
+ "eL_eR_zero": true,
+ "Y3_eq_br2sq_times_eLXeR": true,
+ "mirror_eRXeL_nonzero": true,
+ "eLXeR_nonzero": true
+}

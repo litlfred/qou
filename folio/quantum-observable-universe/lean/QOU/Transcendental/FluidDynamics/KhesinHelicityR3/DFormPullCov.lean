@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T3 dForm_pullCov
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 /-- **Naturality of the exterior derivative** (the step that needs `D²ψ` symmetric):

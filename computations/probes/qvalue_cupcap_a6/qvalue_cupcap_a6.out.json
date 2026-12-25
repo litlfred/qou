@@ -1,0 +1,164 @@
+{
+  "dm_MeV": "0.76509048514924979079",
+  "E_C": {
+    "site_sum": {
+      "2": "0.548327337907106",
+      "3": "1.64498201372132"
+    },
+    "production_q0sq": {
+      "2": "0.610818823493678",
+      "3": "1.81175192444161"
+    }
+  },
+  "Q_measured_MeV_comparison_only": "3.5051",
+  "rows": {
+    "prism_none_over": {
+      "6He": {
+        "n_orders": 15,
+        "n_negative_ratio": 15,
+        "B_per_order_range": null,
+        "uniform": null,
+        "primary": null
+      },
+      "6Li": {
+        "n_orders": 20,
+        "n_negative_ratio": 20,
+        "B_per_order_range": null,
+        "uniform": null,
+        "primary": null
+      }
+    },
+    "prism_none_under": {
+      "6He": {
+        "n_orders": 15,
+        "n_negative_ratio": 15,
+        "B_per_order_range": null,
+        "uniform": null,
+        "primary": null
+      },
+      "6Li": {
+        "n_orders": 20,
+        "n_negative_ratio": 20,
+        "B_per_order_range": null,
+        "uniform": null,
+        "primary": null
+      }
+    },
+    "prism_positive_over": {
+      "6He": {
+        "n_orders": 15,
+        "n_negative_ratio": 0,
+        "B_per_order_range": [
+          "30.32821264",
+          "30.57528416"
+        ],
+        "uniform": "30.4431384403",
+        "primary": "30.4395821058"
+      },
+      "6Li": {
+        "n_orders": 20,
+        "n_negative_ratio": 0,
+        "B_per_order_range": [
+          "29.99176447",
+          "30.30423097"
+        ],
+        "uniform": "30.1103645493",
+        "primary": "30.1070096354"
+      },
+      "dB_s_uniform": "-0.332773890942",
+      "Q_site_sum_uniform": "-0.664338081607",
+      "Q_production_q0sq_uniform": "-0.768616506741",
+      "dB_s_primary": "-0.332572470409",
+      "Q_site_sum_primary": "-0.664136661074",
+      "Q_production_q0sq_primary": "-0.768415086208"
+    },
+    "prism_positive_under": {
+      "6He": {
+        "n_orders": 15,
+        "n_negative_ratio": 0,
+        "B_per_order_range": [
+          "27.56949462",
+          "27.69548315"
+        ],
+        "uniform": "27.632657429",
+        "primary": "27.6307080782"
+      },
+      "6Li": {
+        "n_orders": 20,
+        "n_negative_ratio": 0,
+        "B_per_order_range": [
+          "27.50095224",
+          "27.61339549"
+        ],
+        "uniform": "27.5537050365",
+        "primary": "27.5530229976"
+      },
+      "dB_s_uniform": "-0.0789523925172",
+      "Q_site_sum_uniform": "-0.410516583182",
+      "Q_production_q0sq_uniform": "-0.514795008316",
+      "dB_s_primary": "-0.0776850805054",
+      "Q_site_sum_primary": "-0.40924927117",
+      "Q_production_q0sq_primary": "-0.513527696304"
+    },
+    "prism_negative_over": {
+      "6He": {
+        "n_orders": 15,
+        "n_negative_ratio": 0,
+        "B_per_order_range": [
+          "30.20822521",
+          "30.50249243"
+        ],
+        "uniform": "30.3475609145",
+        "primary": "30.3667409379"
+      },
+      "6Li": {
+        "n_orders": 20,
+        "n_negative_ratio": 0,
+        "B_per_order_range": [
+          "29.89184232",
+          "30.24227534"
+        ],
+        "uniform": "30.0373431282",
+        "primary": "30.0541059064"
+      },
+      "dB_s_uniform": "-0.310217786309",
+      "Q_site_sum_uniform": "-0.641781976974",
+      "Q_production_q0sq_uniform": "-0.746060402108",
+      "dB_s_primary": "-0.312635031502",
+      "Q_site_sum_primary": "-0.644199222167",
+      "Q_production_q0sq_primary": "-0.7484776473"
+    },
+    "prism_negative_under": {
+      "6He": {
+        "n_orders": 15,
+        "n_negative_ratio": 0,
+        "B_per_order_range": [
+          "27.49484612",
+          "27.56667943"
+        ],
+        "uniform": "27.5210728064",
+        "primary": "27.5243583362"
+      },
+      "6Li": {
+        "n_orders": 20,
+        "n_negative_ratio": 0,
+        "B_per_order_range": [
+          "27.43254722",
+          "27.51234557"
+        ],
+        "uniform": "27.4604521662",
+        "primary": "27.4643981103"
+      },
+      "dB_s_uniform": "-0.0606206401454",
+      "Q_site_sum_uniform": "-0.39218483081",
+      "Q_production_q0sq_uniform": "-0.496463255944",
+      "dB_s_primary": "-0.0599602259569",
+      "Q_site_sum_primary": "-0.391524416622",
+      "Q_production_q0sq_primary": "-0.495802841756"
+    }
+  },
+  "bare_prism_over_L_over_ln2": "9.0",
+  "bare_prism_under_L_over_ln2": "9.0",
+  "bare_K33_over_L_over_ln2": "9.0",
+  "bare_K33_under_L_over_ln2": "9.0"
+}

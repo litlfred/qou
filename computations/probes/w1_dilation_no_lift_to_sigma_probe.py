@@ -194,19 +194,19 @@ def section5():
     print(HR)
     import mpmath as mp
     from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP
-    mp.mp.dps = 60
-    q0 = Q_MP
-    lam_val = q0**2
-    print(f'  q0 (proton pin, 50-digit)  = {mp.nstr(q0, 25)}')
-    print(f'  lambda = q0^2              = {mp.nstr(lam_val, 25)}')
-    ne1 = abs(lam_val - 1) > mp.mpf(10) ** (-40)
-    ne_root = abs(lam_val**6 - 1) > mp.mpf(10) ** (-40)
-    print(f'  lambda != 1: {ne1}    lambda^6 != 1: {ne_root}')
-    print('  lambda is real and > 1, so it is not a root of unity of any order; both the')
-    print('  strong bound (lambda = 1) and the weak one (lambda^6 = 1) exclude it.')
-    ok = bool(ne1 and ne_root)
-    print(f'  §5 VERDICT the substrate dilation is excluded: {ok}')
-    return ok
+    with mp.workdps(max(60, mp.mp.dps)):
+        q0 = Q_MP
+        lam_val = q0**2
+        print(f'  q0 (proton pin, 50-digit)  = {mp.nstr(q0, 25)}')
+        print(f'  lambda = q0^2              = {mp.nstr(lam_val, 25)}')
+        ne1 = abs(lam_val - 1) > mp.mpf(10) ** (-40)
+        ne_root = abs(lam_val**6 - 1) > mp.mpf(10) ** (-40)
+        print(f'  lambda != 1: {ne1}    lambda^6 != 1: {ne_root}')
+        print('  lambda is real and > 1, so it is not a root of unity of any order; both the')
+        print('  strong bound (lambda = 1) and the weak one (lambda^6 = 1) exclude it.')
+        ok = bool(ne1 and ne_root)
+        print(f'  §5 VERDICT the substrate dilation is excluded: {ok}')
+        return ok
 
 
 def main():

@@ -1,25 +1,26 @@
 {
-  "schema": "block-qa/v1",
+  "$schema": "block-qa/v1",
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "37b3f8f36610",
+          "md": "99e2815e85ef",
           "ts": "a37a77c82230",
-          "lean": "cacad94e7800"
+          "lean": "18c953c5d2b9",
+          "lean_statement": "f8095fe66f9f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-5:rename-review",
+          "id": "agent:author-review-lane1-2026-12-22",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-19T03:58:28.000Z",
-        "reviewed_sha": "6009e30b60615e61539370bca9984e8fa5773797",
-        "evidence": "Each of the block's .md/.ts/.lean equals its origin/main version after undoing only 'aether deformation parameter' -> 'aether parameter' (checked by exact string comparison); the latest origin/main narrative-Lean agreement verdict (2026-12-07T23:47:10.371Z, fresh on main's .md) was pass, so it carries.",
-        "notes": "Rename-only re-review for PR #13530 (aether deformation parameter)."
+        "reviewed_at": "2026-12-22T17:51:38.483Z",
+        "reviewed_sha": "acadf6bac5d5e723242a59f8dea341274bc8f0d3",
+        "evidence": "QOU.CanonicalAction.qou_canonical_action",
+        "notes": "Author's own reading: the displayed three-term expansion is qou_canonical_action with a = q^-1, b = hbar_q, X = nabla, Y = iota_xi nabla, read through the fibre functor (A finite free over a commutative ring). Only the last sentence of the statement changed (it now points at the scaling proposition). Not an independent review."
       }
     ]
   },
-  "updated_at": "2026-12-19T03:58:28.000Z"
+  "updated_at": "2026-12-22T17:51:38.483Z"
 }

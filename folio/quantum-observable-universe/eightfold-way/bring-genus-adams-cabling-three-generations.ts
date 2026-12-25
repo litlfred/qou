@@ -11,6 +11,7 @@ export default theorem({
   uses: [
     "def:aether-parameter",
     "rem:dictionary-flavor-layer",
+    "prop:torus-link-t2n-genus",
   ],
   cites: [
     "bring1786",
