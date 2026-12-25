@@ -16,15 +16,15 @@ The Markov trace with `τ 1 = 1`, `τ g = z` is `τ (a + b ε) = a + (z − q) b
 * `hecke_relation`: `g = q + ε` satisfies `(g − q)(g + q⁻¹) = 0` whenever `q · q' = 1`, `q² = −1`.
 * `markovTrace_one`, `markovTrace_g`: the trace is the Markov trace with parameter `z`.
 * `markovTrace_eps`: the nilpotent `ε` has trace `z − q`.
-* Over a field with `z ≠ q`: the pairing is non-degenerate (`markovTrace_nondegenerate`), so the
+* Over a nontrivial commutative ring with `z − q` a unit (over a field, `z ≠ q`): the pairing is non-degenerate (`markovTrace_nondegenerate`), so the
   trace radical is zero and the quotient is `H₂` itself, which is not semisimple
   (`not_isSemisimpleRing`). Hence a non-degenerate tracial trace on a non-semisimple algebra:
   the hypothesis "the descended trace kills nilpotents" of the trace route fails, and so does the
   conclusion of `WenzlTowerStep` from `H₁ = K` to `H₂`.
-* At `z = q` the trace kills `ε`, the radical is `K ε` and the quotient is `K`.
+* At `z = q` the trace kills `ε`; over a field the radical is `K ε` and the quotient is `K`.
 
-The Hecke relation, the trace values and `ε ∈ jacobson` hold over any commutative ring; only
-non-degeneracy and non-semisimplicity use a field. Prior art in the corpus:
+Everything holds over a commutative ring: non-degeneracy needs `z − q` to be a unit and
+non-semisimplicity needs the ring to be nontrivial. Prior art in the corpus:
 `TraceNondegeneracyInsufficient` (bean `qou-s7z2`, brick 4) gives the same algebra with the
 abstract functional `a + bε ↦ b`; here the functional is the Markov trace of `H₂` itself, which
 answers the ascent question of `qou-s7z2` negatively at `q² = −1`. Classically this is the
@@ -83,23 +83,24 @@ theorem eps_mem_jacobson : (ε : DualNumber R) ∈ Ring.jacobson (DualNumber R) 
 
 end Ring
 
-section Field
+section NontrivialRing
 
-variable {K : Type*} [Field K]
+/-! Over any nontrivial commutative ring, with `z − q` a unit (over a field: `z ≠ q`). -/
 
-/-- For `z ≠ q` the pairing `(y, w) ↦ τ (y w)` is non-degenerate. -/
-theorem markovTrace_nondegenerate (q z : K) (hz : z ≠ q) (y : DualNumber K) (hy : y ≠ 0) :
-    ∃ w : DualNumber K, markovTrace q z (y * w) ≠ 0 := by
-  have ht : z - q ≠ 0 := sub_ne_zero.mpr hz
+variable {K : Type*} [CommRing K]
+
+/-- If `z − q` is a unit, the pairing `(y, w) ↦ τ (y w)` is non-degenerate. -/
+theorem markovTrace_nondegenerate (q z : K) (hz : IsUnit (z - q)) (y : DualNumber K)
+    (hy : y ≠ 0) : ∃ w : DualNumber K, markovTrace q z (y * w) ≠ 0 := by
   by_cases ha : y.fst = 0
   · refine ⟨1, ?_⟩
     have hb : y.snd ≠ 0 := fun hb => hy (TrivSqZeroExt.ext (by simpa using ha) (by simpa using hb))
-    simp [markovTrace, ha, mul_ne_zero ht hb]
+    simpa [markovTrace, ha] using fun h => hb (hz.mul_right_eq_zero.mp h)
   · refine ⟨ε, ?_⟩
-    simp [markovTrace, ha, ht]
+    simpa [markovTrace, ha] using fun h => ha (hz.mul_right_eq_zero.mp h)
 
-/-- The dual numbers over a field are not semisimple. -/
-theorem not_isSemisimpleRing : ¬ IsSemisimpleRing (DualNumber K) := by
+/-- The dual numbers over a nontrivial commutative ring are not semisimple. -/
+theorem not_isSemisimpleRing [Nontrivial K] : ¬ IsSemisimpleRing (DualNumber K) := by
   intro h
   have h := h.jacobson_eq_bot
   have := eps_mem_jacobson (R := K)
@@ -107,22 +108,23 @@ theorem not_isSemisimpleRing : ¬ IsSemisimpleRing (DualNumber K) := by
   have h1 := congrArg TrivSqZeroExt.snd this
   simp at h1
 
-/-- **Counterexample.** At `q² = −1` and `z ≠ q`, the rank-two Markov trace is tracial and
-non-degenerate (so its radical is zero and the quotient is all of `H₂`), it does not kill the
-nilpotent `ε`, and `H₂` is not semisimple. -/
-theorem counterexample (q z : K) (hz : z ≠ q) :
+/-- **Counterexample.** At `q² = −1` and `z − q` a unit, the rank-two Markov trace is tracial
+and non-degenerate (so its radical is zero and the quotient is all of `H₂`), it does not kill the
+nilpotent `ε`, and `H₂` is not semisimple. Over a field the hypothesis is `z ≠ q`
+(`(sub_ne_zero.mpr h).isUnit`). -/
+theorem counterexample [Nontrivial K] (q z : K) (hz : IsUnit (z - q)) :
     (∀ x y : DualNumber K, markovTrace q z (x * y) = markovTrace q z (y * x)) ∧
     (∀ y : DualNumber K, y ≠ 0 → ∃ w, markovTrace q z (y * w) ≠ 0) ∧
     IsNilpotent (ε : DualNumber K) ∧ markovTrace q z ε ≠ 0 ∧
     ¬ IsSemisimpleRing (DualNumber K) :=
   ⟨markovTrace_cyclic q z, markovTrace_nondegenerate q z hz, eps_isNilpotent,
-    by rw [markovTrace_eps]; exact sub_ne_zero.mpr hz, not_isSemisimpleRing⟩
+    by rw [markovTrace_eps]; exact hz.ne_zero, not_isSemisimpleRing⟩
 
 /-- At `z = q` the trace kills `ε`, and `ε` pairs to zero with everything: it spans the radical. -/
 theorem eps_mem_radical_at_q (q : K) (w : DualNumber K) : markovTrace q q (ε * w) = 0 := by
   simp [markovTrace]
 
-end Field
+end NontrivialRing
 
 end QOU.QBeta.MarkovTraceRootOfUnity
 

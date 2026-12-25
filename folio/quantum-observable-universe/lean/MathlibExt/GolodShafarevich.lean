@@ -10,9 +10,11 @@ open Finsupp
 
 namespace GolodShafarevich
 
-variable (K : Type*) [Field K] (X : Type*)
+variable (K : Type*) [Field K] (X : Type*) [DecidableEq X]
 
 abbrev F := MonoidAlgebra K (FreeMonoid X)
+
+instance : DecidableEq (FreeMonoid X) := inferInstanceAs (DecidableEq (List X))
 
 /-- Degree-`k` part: spanned by words of length `k`. -/
 def D (k : ℕ) : Submodule K (F K X) :=
@@ -30,7 +32,6 @@ theorem split_eq {a a' u v : FreeMonoid X} (h : a.length = u.length) :
 theorem mul_apply_split {p q : ℕ} {f g : F K X} (hf : f ∈ D K X p) (hg : g ∈ D K X q)
     {u v : FreeMonoid X} (hu : u.length = p) :
     (f * g) (u * v) = f u * g v := by
-  classical
   rw [MonoidAlgebra.mul_apply]
   rw [Finsupp.sum, Finset.sum_eq_single u]
   · rw [Finsupp.sum, Finset.sum_eq_single v]
@@ -47,20 +48,18 @@ theorem apply_eq_zero_of_mem {p : ℕ} {f : F K X} (hf : f ∈ D K X p) {u : Fre
     (hu : u.length ≠ p) : f u = 0 := by
   by_contra h; exact hu (hf (by simpa using h))
 
-theorem sum_smul_apply {ι : Type*} (S : Finset ι) (g : ι → K) (f : ι → F K X)
+theorem sum_smul_apply {ι : Type*} [DecidableEq ι] (S : Finset ι) (g : ι → K) (f : ι → F K X)
     (u : FreeMonoid X) : (∑ i ∈ S, g i • f i) u = ∑ i ∈ S, g i * f i u := by
-  classical
   induction S using Finset.induction_on with
   | empty => rfl
   | insert a S ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha, Finsupp.add_apply, ih]; rfl
 
 /-- Products of independent families in degrees `p` and `q` are independent. -/
-theorem linearIndependent_mul {p q : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ]
+theorem linearIndependent_mul {p q : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     {b : ι → F K X} {c : κ → F K X} (hb : LinearIndependent K b) (hc : LinearIndependent K c)
     (hbD : ∀ i, b i ∈ D K X p) (hcD : ∀ j, c j ∈ D K X q) :
     LinearIndependent K (fun ij : ι × κ => b ij.1 * c ij.2) := by
-  classical
   rw [Fintype.linearIndependent_iff] at hb hc ⊢
   intro g hg
   -- coefficient at `u * v`
@@ -97,7 +96,6 @@ theorem linearIndependent_mul {p q : ℕ} {ι κ : Type*} [Fintype ι] [Fintype 
 theorem finrank_mul {p q : ℕ} (P Q : Submodule K (F K X)) [FiniteDimensional K P]
     [FiniteDimensional K Q] (hP : P ≤ D K X p) (hQ : Q ≤ D K X q) :
     Module.finrank K (P * Q : Submodule K (F K X)) = Module.finrank K P * Module.finrank K Q := by
-  classical
   set b := Module.finBasis K P
   set c := Module.finBasis K Q
   let b' : Fin _ → F K X := fun i => (b i : F K X)
@@ -127,7 +125,6 @@ theorem finrank_mul {p q : ℕ} (P Q : Submodule K (F K X)) [FiniteDimensional K
 
 theorem mul_le_D {p q : ℕ} {P Q : Submodule K (F K X)} (hP : P ≤ D K X p) (hQ : Q ≤ D K X q) :
     P * Q ≤ D K X (p + q) := by
-  classical
   rw [Submodule.mul_le]
   intro f hf g hg w hw
   have hw' := MonoidAlgebra.support_mul f g (by simpa using hw)
@@ -178,7 +175,6 @@ theorem Irel_mul_le (hR : Rel ≤ V * V) : ∀ k, Irel V Rel k * V ≤ Irel V Re
 
 theorem fd_mul (P Q : Submodule K (F K X)) [FiniteDimensional K P] [FiniteDimensional K Q] :
     FiniteDimensional K (P * Q : Submodule K (F K X)) := by
-  classical
   set b := Module.finBasis K P
   set c := Module.finBasis K Q
   let b' : Fin _ → F K X := fun i => (b i : F K X)

@@ -582,7 +582,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     )
 
     # Zero-quark-input pure-q0 threshold sensitivity cross-check:
-    # Step 3 -> 4 at m_tau(q0) and 4 -> 5 at [3]_{q0} * m_tau(q0) (~5.41 GeV), verifying 80x insensitivity
+    # Step 3 -> 4 at m_tau(q0) and 4 -> 5 at [3]_{q0} * m_tau(q0) (~5.41 GeV); the shift against the
+    # measured-threshold arm is reported in abs_shift_vs_cks_quark_thresholds (2-loop, ~2e-3)
     pure_q0_mu_34 = sc_p["m_tau_mev"]
     pure_q0_mu_45 = sc_p["q_dim_3"] * sc_p["m_tau_mev"]
     dressed_pure_q0_thresholds = _evaluate_upward_flow_arms(
@@ -771,6 +772,23 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         },
         "comparison_with_pdg_reported_not_asserted": pdg_comparison,
+        # Owner card 2026-12-25 17:27Z ("One structural arm each"): the published alpha_s(M_Z) and
+        # alpha_s(m_tau) come from ONE arm, fixed on structural grounds and not by its miss: the
+        # Type-B dressed anchor (the scale this module identifies as Lambda_MSbar^(3)(q_0), the
+        # boundary datum of the MS-bar flow) with the pure-q_0 flavour thresholds m_tau(q_0) and
+        # [3]_{q_0} m_tau(q_0), so no measured quark mass enters. The measured-threshold arms above
+        # stay as labelled comparison arms (other probes still read them).
+        "published_arm": {
+            "arm_id": "dressed_pure_q0_thresholds",
+            "ir_anchor": "arm_type_b_gluon_reflection_dressed (Lambda_MSbar^(3)(q_0))",
+            "thresholds": "pure q_0: N_f 3->4 at m_tau(q_0), 4->5 at [3]_{q_0} m_tau(q_0)",
+            "measured_inputs": "none (no PDG m_c, m_b)",
+            "structural_reason": (
+                "the only arm with no measured input; its anchor is the scale the module identifies "
+                "as Lambda_MSbar^(3)(q_0), the boundary datum of the MS-bar flow"
+            ),
+            "flow": dressed_pure_q0_thresholds,
+        },
         "comparison_boundary": COMPARISON_BOUNDARY,
     }
     return data, assertions

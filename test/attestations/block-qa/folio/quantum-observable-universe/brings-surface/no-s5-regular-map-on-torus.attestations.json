@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/no-s5-regular-map-on-torus",
+    "path": "folio/quantum-observable-universe/brings-surface/no-s5-regular-map-on-torus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9365d5d3d8d5",
+          "ts": "8bfbe33b8c27",
+          "lean": "719b1a7e37a1",
+          "lean_statement": "b5247c9e23f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Hypotheses b^2=1, b!=1, <a,b>=S5 and conclusion V-E+F!=0 match no_S5_regular_map_on_torus (hchi: vertices+faces=edges -> False). Proof route = regular_map_euler_zero_cases (interval_cases) + orderOf_ba + not_generate_236/244 with triples (b,a,(ba)^-1) and (b,ba,a^-1)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "9365d5d3d8d5",
+          "ts": "8bfbe33b8c27",
+          "lean": "719b1a7e37a1",
+          "lean_statement": "b5247c9e23f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Divisor check: V|120, 60-V|120, V<=60 gives only V=20,30,40, so (p,r)=(6,3),(4,4),(3,6); ba=b(ab)b^-1; products b*a*(ba)^-1=1 and b*ba*a^-1=b^2=1; orders and generation correct; matches the Euclidean lemma kinds 3 and 4."
+      }
+    ]
+  }
+}

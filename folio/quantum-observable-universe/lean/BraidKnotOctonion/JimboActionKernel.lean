@@ -638,13 +638,13 @@ noncomputable def jimboMarkov (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0) :
   tr_incl n x := by
     have h : (1 + q ^ 2) ≠ 0 := by rwa [add_comm]
     rw [jimboTrace_apply, jimboTrace_apply, jimbo_heckeIncl, qtr_extLast]
-    field_simp
-    ring
+    rw [pow_succ, mul_inv]
+    linear_combination (((1 + q ^ 2) ^ (n + 1))⁻¹ * qtr q (jimbo q hq n x)) * inv_mul_cancel₀ h
   tr_markov n x := by
     have h : (1 + q ^ 2) ≠ 0 := by rwa [add_comm]
     rw [jimboTrace_apply, jimboTrace_apply, map_mul, jimbo_heckeIncl, jimbo_last,
       qtr_extLast_mul_last q q⁻¹ (hqi hq)]
-    field_simp
+    rw [pow_succ, mul_inv, div_eq_mul_inv, add_comm (q ^ 2) 1]
     ring
 
 /-- **The Jimbo trace is the Ocneanu weighted seminormal trace**, by uniqueness of the
