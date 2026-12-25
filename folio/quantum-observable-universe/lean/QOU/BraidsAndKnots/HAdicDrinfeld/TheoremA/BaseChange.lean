@@ -146,9 +146,9 @@ noncomputable def envMap : SemiAlgHom ρ U U' :=
   letI : Algebra k U' := Algebra.compHom U' ρ
   { (UniversalEnvelopingAlgebra.lift k
       ({ toFun := fun x => ιU' (φ.toFun x)
-         map_add' := fun x y => by rw [φ.map_add', LieHom.map_add]
+         map_add' := fun x y => by rw [φ.map_add', map_add]
          map_smul' := fun r x => by
-          rw [φ.map_smul', LieHom.map_smul]; rfl
+          rw [φ.map_smul', map_smul]; rfl
          map_lie' := fun {x y} => by rw [φ.map_lie', LieHom.map_lie] } : L →ₗ⁅k⁆ U')).toRingHom with
     map_algebraMap' := fun r => AlgHom.commutes _ r }
 

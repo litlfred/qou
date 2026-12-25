@@ -466,7 +466,7 @@ theorem nuV_depthTwo_closed_form (n : ℕ) (hn : 6 ≤ n) :
     push_cast
     ring
   have hS := congrArg (fun z : ℤ => (z : ℝ)) (shapes_sum_closed m)
-  simp only at hS
+  (try simp only at hS)
   push_cast at hS hcast
   have hfac : (0 : ℝ) < (Nat.factorial (m + 6) : ℝ) := by
     exact_mod_cast Nat.factorial_pos (m + 6)

@@ -25,8 +25,8 @@ variable {k G H : Type u} [CommRing k] [Group G] [Group H] (α : H →* G)
 /-- The connecting homomorphisms commute with the maps in cohomology for a homomorphism of
 groups. -/
 theorem δ_res {S : ShortComplex (Rep k G)} {S' : ShortComplex (Rep k H)}
-    (τ₁ : (Action.res _ α).obj S.X₁ ⟶ S'.X₁) (τ₂ : (Action.res _ α).obj S.X₂ ⟶ S'.X₂)
-    (τ₃ : (Action.res _ α).obj S.X₃ ⟶ S'.X₃) (h₁ : τ₁ ≫ S'.f = (Action.res _ α).map S.f ≫ τ₂)
+    (τ₁ : (Rep.res α S.X₁) ⟶ S'.X₁) (τ₂ : (Rep.res α S.X₂) ⟶ S'.X₂)
+    (τ₃ : (Rep.res α S.X₃) ⟶ S'.X₃) (h₁ : τ₁ ≫ S'.f = (Action.res _ α).map S.f ≫ τ₂)
     (h₂ : τ₂ ≫ S'.g = (Action.res _ α).map S.g ≫ τ₃) (hS : S.ShortExact) (hS' : S'.ShortExact)
     (i j : ℕ) (hij : i + 1 = j) :
     δ hS i j hij ≫ map α τ₁ j = map α τ₃ i ≫ δ hS' i j hij := by
@@ -47,7 +47,7 @@ theorem δ_res {S : ShortComplex (Rep k G)} {S' : ShortComplex (Rep k H)}
 representations of `H`. -/
 structure ResMap (C : CochainComplex (Rep k G) ℕ) (C' : CochainComplex (Rep k H) ℕ) where
   /-- The map in degree `n`. -/
-  f (n : ℕ) : (Action.res _ α).obj (C.X n) ⟶ C'.X n
+  f (n : ℕ) : (Rep.res α (C.X n)) ⟶ C'.X n
   comm (n : ℕ) : f n ≫ C'.d n (n + 1) = (Action.res _ α).map (C.d n (n + 1)) ≫ f (n + 1)
 
 variable {α} {C : CochainComplex (Rep k G) ℕ} {C' : CochainComplex (Rep k H) ℕ} (φ : ResMap α C C')
@@ -55,7 +55,7 @@ variable {α} {C : CochainComplex (Rep k G) ℕ} {C' : CochainComplex (Rep k H) 
 namespace ResMap
 
 /-- The map on the cycles. -/
-noncomputable def cycles (n : ℕ) : (Action.res _ α).obj (C.cycles n) ⟶ C'.cycles n :=
+noncomputable def cycles (n : ℕ) : (Rep.res α (C.cycles n)) ⟶ C'.cycles n :=
   C'.liftCycles ((Action.res _ α).map (C.iCycles n) ≫ φ.f n) (n + 1) (by simp) (by
     rw [Category.assoc, φ.comm, ← Category.assoc, ← Functor.map_comp, C.iCycles_d]
     exact (congrArg (· ≫ φ.f (n + 1)) (show (Action.res _ α).map 0 = 0 from rfl)).trans zero_comp)
@@ -83,7 +83,7 @@ noncomputable def invariants : invariantsComplex C ⟶ invariantsComplex C' wher
   comm' i j hij := by
     obtain rfl : i + 1 = j := hij
     refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
-    exact LinearMap.congr_fun (congrArg (fun f : (Action.res _ α).obj (C.X i) ⟶ C'.X (i + 1) =>
+    exact LinearMap.congr_fun (congrArg (fun f : (Rep.res α (C.X i)) ⟶ C'.X (i + 1) =>
       f.hom.hom) (φ.comm i)) x.1
 
 theorem comp_iCycles (n : ℕ) :
@@ -189,7 +189,7 @@ theorem resolutionIso_res (hG : ∀ i j, IsZero (groupCohomology (C.X j) (i + 1)
 /-- **The comparison for augmented resolutions is natural in the group.** -/
 theorem augmentedResolutionIso_res (hG : ∀ i j, IsZero (groupCohomology (C.X j) (i + 1)))
     (hH : ∀ i j, IsZero (groupCohomology (C'.X j) (i + 1))) {B : Rep k G} {B' : Rep k H}
-    (ε : B ⟶ C.X 0) (ε' : B' ⟶ C'.X 0) (ψ : (Action.res _ α).obj B ⟶ B')
+    (ε : B ⟶ C.X 0) (ε' : B' ⟶ C'.X 0) (ψ : (Rep.res α B) ⟶ B')
     (hψ : ψ ≫ ε' = (Action.res _ α).map ε ≫ φ.f 0)
     (hε : Function.Injective ε.hom) (w : ε ≫ C.d 0 1 = 0)
     (h : ∀ x : C.X 0, (C.d 0 1).hom x = 0 → ∃ b : B, ε.hom b = x)
@@ -222,7 +222,7 @@ theorem augmentedResolutionIso_res (hG : ∀ i j, IsZero (groupCohomology (C.X j
 
 /-- A commutative square of coefficients gives a commutative square in cohomology. -/
 theorem map_square {B T : Rep k G} {B' T' : Rep k H} (i : B ⟶ T) (i' : B' ⟶ T')
-    (ψ : (Action.res _ α).obj B ⟶ B') (θ : (Action.res _ α).obj T ⟶ T')
+    (ψ : (Rep.res α B) ⟶ B') (θ : (Rep.res α T) ⟶ T')
     (h : (Action.res _ α).map i ≫ θ = ψ ≫ i') (n : ℕ) :
     map (MonoidHom.id G) i n ≫ map α θ n = map α ψ n ≫ map (MonoidHom.id H) i' n :=
   (map_comp (MonoidHom.id G) α i θ n).symm.trans
@@ -232,7 +232,7 @@ variable (k α) in
 /-- The identity as a map from the restriction of a trivial representation to the trivial
 representation. -/
 def trivialRes (V : Type u) [AddCommGroup V] [Module k V] :
-    (Action.res _ α).obj (Rep.trivial k G V) ⟶ Rep.trivial k H V where
+    (Rep.res α (Rep.trivial k G V)) ⟶ Rep.trivial k H V where
   hom := 𝟙 (ModuleCat.of k V)
   comm _ := rfl
 

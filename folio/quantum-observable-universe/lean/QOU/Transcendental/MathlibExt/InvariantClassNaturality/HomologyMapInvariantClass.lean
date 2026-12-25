@@ -21,14 +21,14 @@ namespace SmoothAction
 
 /-- The action of `g` on the coefficients. -/
 noncomputable def coeffMap :
-    (Action.res _ α).obj (coeffRep (σ.comp f)) ⟶ coeffRep (σ.comp f') where
+    (Rep.res α (coeffRep (σ.comp f))) ⟶ coeffRep (σ.comp f') where
   hom := ModuleCat.ofHom (σ g : F →ₗ[ℝ] F)
   comm γ := ModuleCat.hom_ext <| LinearMap.ext fun v => DFunLike.congr_fun
     ((map_mul σ _ _).symm.trans ((congrArg σ (h γ)).trans (map_mul σ _ _))) v
 
 /-- The action of `g` on the forms of degree `n`, as a map of representations. -/
 noncomputable def formsMap (n : ℕ) :
-    (Action.res _ α).obj (Rep.of ((A.comap f).formsρ (σ.comp f) n)) ⟶
+    (Rep.res α (Rep.of ((A.comap f).formsρ (σ.comp f) n))) ⟶
       Rep.of ((A.comap f').formsρ (σ.comp f') n) where
   hom := ModuleCat.ofHom (A.formsρ σ n g)
   comm γ := ModuleCat.hom_ext (A.forms_comm σ h n γ)

@@ -44,7 +44,7 @@ theorem passClosure_angVert_isBraided (hM : 3 ≤ M) (h : PassInjective M σ (an
     (hY : ∀ p k, k < M → 0 < (D p k).1) (hdet : ∀ k, k < M → 0 < det2 (d k) (angDirNext M d k)) :
     (passClosure M σ (angVert d D) hM h).IsBraided := by
   intro a j
-  simp only [passClosure_comp]
+  (try simp only [passClosure_comp])
   have e0 := passComp_seg M σ (angVert d D) hM (repOf σ a) j 0
   have e1 := passComp_seg M σ (angVert d D) hM (repOf σ a) j 1
   simp only [Polygon.seg, passPiece, sub_self, zero_smul, one_smul, add_zero, zero_add,

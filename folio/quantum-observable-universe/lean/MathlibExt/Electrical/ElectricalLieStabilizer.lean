@@ -48,9 +48,9 @@ variable (k) in
 def stabilizer (hm : m ≤ 2 * N) : LieSubalgebra k (ElectricalLie k m) where
   carrier := {z | ∀ p q, constantCoeff (action hm z (X s(p, q))) = 0}
   zero_mem' p q := by rw [map_zero, Derivation.zero_apply, map_zero]
-  add_mem' ha hb p q := by rw [LieHom.map_add, Derivation.add_apply, map_add, ha p q, hb p q, add_zero]
+  add_mem' ha hb p q := by rw [map_add, Derivation.add_apply, map_add, ha p q, hb p q, add_zero]
   smul_mem' c z hz p q := by
-    rw [LieHom.map_smul, Derivation.smul_apply, smul_eq_C_mul, map_mul, hz p q, mul_zero]
+    rw [map_smul, Derivation.smul_apply, smul_eq_C_mul, map_mul, hz p q, mul_zero]
   lie_mem' {a b} ha hb p q := by
     rw [LieHom.map_lie, Derivation.commutator_apply, map_sub, constantCoeff_der _ ha,
       constantCoeff_der _ hb, sub_zero]
@@ -277,9 +277,9 @@ theorem lie_one_two_notMem [Nontrivial k] (hm : 3 ≤ m) :
     { carrier := {z | ∃ c : k, f z (x i0) = c • x i0}
       zero_mem' := ⟨0, by rw [map_zero, zero_smul]; rfl⟩
       add_mem' := fun {a b} ⟨c, hc⟩ ⟨d, hd⟩ => ⟨c + d, by
-        rw [LieHom.map_add, LinearMap.add_apply, hc, hd, add_smul]⟩
+        rw [map_add, LinearMap.add_apply, hc, hd, add_smul]⟩
       smul_mem' := fun r a ⟨c, hc⟩ => ⟨r * c, by
-        rw [LieHom.map_smul, LinearMap.smul_apply, hc, mul_smul]⟩
+        rw [map_smul, LinearMap.smul_apply, hc, mul_smul]⟩
       lie_mem' := fun {a b} ⟨c, hc⟩ ⟨d, hd⟩ => ⟨0, by
         rw [LieHom.map_lie, Ring.lie_def, LinearMap.sub_apply, Module.End.mul_apply,
           Module.End.mul_apply, hc, hd, map_smul, map_smul, hc, hd, smul_smul, smul_smul, mul_comm d c,

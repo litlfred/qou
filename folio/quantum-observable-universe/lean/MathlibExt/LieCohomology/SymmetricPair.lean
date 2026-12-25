@@ -155,7 +155,7 @@ noncomputable def relCochainsEquivInvForms [LieModule.IsTrivial L M] (n : ℕ) :
       intro g y
       have e : S.onLie g y = S.onLie g (y - h.proj y) + (h.symmP g (h.proj y) : L) := by
         change _ = _ + S.onLie g (h.proj y : L)
-        rw [← LieHom.map_add, sub_add_cancel]
+        rw [← map_add, sub_add_cancel]
       rw [e, map_add, h.proj_of_mem (h.symm_K g _ (h.sub_proj_mem y)), zero_add, h.proj_coe]
     refine ⟨fun x hx v i hi => ?_, fun x hx => ?_, fun g => ?_⟩
     · refine f.map_coord_zero i ?_

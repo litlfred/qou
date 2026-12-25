@@ -178,7 +178,7 @@ theorem Positive.radical [NoZeroDivisors K] (hT : Positive T hδ n) (hε : star 
   have hhh : 0 ≤ star h * h := star_mul_self_nonneg h
   have e : h = 0 := by
     have h1 : F * (star h * h) = 0 := by
-      refine le_antisymm ?_ (by convert conjugate_nonneg hF h using 1; ring)
+      refine le_antisymm ?_ (by convert conjugate_nonneg hF h using 1; (try ring))
       have := key F (-h) hFs
       rw [star_neg] at this
       have e : F * (-h * star h) + -star h * (F * h) + -star h * -h * F = -(F * (star h * h)) := by ring

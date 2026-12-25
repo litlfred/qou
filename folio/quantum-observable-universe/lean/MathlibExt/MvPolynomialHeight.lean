@@ -48,7 +48,7 @@ namespace MvPolynomial
 variable {σ : Type*}
 
 /-- `H(1) ≤ 1`: the base case of the product induction. -/
-theorem abs_coeff_one_le (n : σ →₀ ℕ) : |coeff n (1 : MvPolynomial σ ℤ)| ≤ 1 := by
+theorem abs_coeff_one_le (n : σ →₀ ℕ) : |(1 : MvPolynomial σ ℤ).coeff n| ≤ 1 := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · have hnot : n ∉ (1 : MvPolynomial σ ℤ).support := by
@@ -67,15 +67,15 @@ survive, each bounded by `H(f)·H(g)`.
 
 ⚠ The easy direction.  See the module header. -/
 theorem abs_coeff_mul_le {f g : MvPolynomial σ ℤ} {Bf Bg : ℤ}
-    (hf : ∀ a, |coeff a f| ≤ Bf) (hg : ∀ b, |coeff b g| ≤ Bg) (n : σ →₀ ℕ) :
-    |coeff n (f * g)| ≤ (f.support.card : ℤ) * (Bf * Bg) := by
+    (hf : ∀ a, |f.coeff a| ≤ Bf) (hg : ∀ b, |g.coeff b| ≤ Bg) (n : σ →₀ ℕ) :
+    |(f * g).coeff n| ≤ (f.support.card : ℤ) * (Bf * Bg) := by
   have hBf : (0 : ℤ) ≤ Bf := le_trans (abs_nonneg _) (hf 0)
   have hBg : (0 : ℤ) ≤ Bg := le_trans (abs_nonneg _) (hg 0)
   have hterm : ∀ a : σ →₀ ℕ,
-      |coeff n (monomial a (coeff a f) * g)| ≤ Bf * Bg := by
+      |(monomial a (f.coeff a) * g).coeff n| ≤ Bf * Bg := by
     intro a
-    have hmg : monomial a (coeff a f) * g =
-        ∑ b ∈ g.support, monomial (a + b) (coeff a f * coeff b g) := by
+    have hmg : monomial a (f.coeff a) * g =
+        ∑ b ∈ g.support, monomial (a + b) (f.coeff a * g.coeff b) := by
       conv_lhs => rw [g.as_sum, Finset.mul_sum]
       exact Finset.sum_congr rfl fun b _ => monomial_mul
     rw [hmg, coeff_sum]
@@ -83,13 +83,13 @@ theorem abs_coeff_mul_le {f g : MvPolynomial σ ℤ} {Bf Bg : ℤ}
     · obtain ⟨b₀, hb₀, hadd⟩ := hex
       rw [Finset.sum_eq_single b₀]
       · rw [hadd]
-        have hcs : coeff n (monomial n (coeff a f * coeff b₀ g)) = coeff a f * coeff b₀ g :=
+        have hcs : (monomial n (f.coeff a * g.coeff b₀)).coeff n = f.coeff a * g.coeff b₀ :=
           Finsupp.single_eq_same
         rw [hcs, abs_mul]
         exact mul_le_mul (hf a) (hg b₀) (abs_nonneg _) hBf
       · intro b _ hne
         have hne' : a + b ≠ n := fun h => hne (add_left_cancel (h.trans hadd.symm))
-        have hnot : n ∉ (monomial (a + b) (coeff a f * coeff b g)).support := by
+        have hnot : n ∉ (monomial (a + b) (f.coeff a * g.coeff b)).support := by
           intro hm
           exact hne' (Finset.mem_singleton.mp (support_monomial_subset hm)).symm
         exact notMem_support_iff.mp hnot
@@ -98,11 +98,11 @@ theorem abs_coeff_mul_le {f g : MvPolynomial σ ℤ} {Bf Bg : ℤ}
       · simp [mul_nonneg hBf hBg]
       · intro b hb
         have hne' : a + b ≠ n := fun h => hex ⟨b, hb, h⟩
-        have hnot : n ∉ (monomial (a + b) (coeff a f * coeff b g)).support := by
+        have hnot : n ∉ (monomial (a + b) (f.coeff a * g.coeff b)).support := by
           intro hm
           exact hne' (Finset.mem_singleton.mp (support_monomial_subset hm)).symm
         exact notMem_support_iff.mp hnot
-  have hfg : f * g = ∑ a ∈ f.support, monomial a (coeff a f) * g := by
+  have hfg : f * g = ∑ a ∈ f.support, monomial a (f.coeff a) * g := by
     conv_lhs => rw [f.as_sum, Finset.sum_mul]
   rw [hfg, coeff_sum]
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
@@ -120,7 +120,7 @@ theorem abs_coeff_multiset_prod_le {S B : ℤ} (hS1 : 1 ≤ S) (hB0 : 0 ≤ B)
     (t : Multiset (MvPolynomial σ ℤ))
     (hS : ∀ f ∈ t, (f.support.card : ℤ) ≤ S) (hB : ∀ f ∈ t, ∀ n, |f.coeff n| ≤ B)
     (n : σ →₀ ℕ) :
-    |coeff n t.prod| ≤ (S * B) ^ Multiset.card t := by
+    |t.prod.coeff n| ≤ (S * B) ^ Multiset.card t := by
   have hSB0 : (0 : ℤ) ≤ S * B := mul_nonneg (le_trans zero_le_one hS1) hB0
   revert hS hB n
   induction t using Multiset.induction_on with
@@ -150,7 +150,7 @@ theorem abs_coeff_prod_le {ι : Type*} {S B : ℤ} (hS1 : 1 ≤ S) (hB0 : 0 ≤ 
     (s : Finset ι) (F : ι → MvPolynomial σ ℤ)
     (hS : ∀ i ∈ s, ((F i).support.card : ℤ) ≤ S) (hB : ∀ i ∈ s, ∀ n, |(F i).coeff n| ≤ B)
     (n : σ →₀ ℕ) :
-    |coeff n (∏ i ∈ s, F i)| ≤ (S * B) ^ s.card := by
+    |(∏ i ∈ s, F i).coeff n| ≤ (S * B) ^ s.card := by
   rw [Finset.prod_eq_multiset_prod]
   have hcard : Multiset.card (s.val.map F) = s.card := by
     rw [Multiset.card_map]; rfl
@@ -179,7 +179,7 @@ theorem abs_coeff_det_le {ι : Type*} [Fintype ι] [DecidableEq ι] {S B : ℤ}
     (hS : ∀ i j, ((M i j).support.card : ℤ) ≤ S)
     (hB : ∀ i j, ∀ n, |(M i j).coeff n| ≤ B)
     (n : σ →₀ ℕ) :
-    |coeff n M.det| ≤ ((Fintype.card ι).factorial : ℤ) * (S * B) ^ (Fintype.card ι) := by
+    |M.det.coeff n| ≤ ((Fintype.card ι).factorial : ℤ) * (S * B) ^ (Fintype.card ι) := by
   have hsm : ∀ (p : Equiv.Perm ι) (q : MvPolynomial σ ℤ),
       |(Equiv.Perm.sign p • q).coeff n| = |q.coeff n| := by
     intro p q

@@ -973,8 +973,8 @@ variable {X : Type} [TopologicalSpace X] {C : Cover X}
 
 theorem trans_extend_le {a b e : X} (p : Path a b) (q : Path b e) {x : ℝ} (h0 : 0 ≤ x)
     (h : x ≤ 1 / 2) : (p.trans q).extend x = p.extend (2 * x) := by
-  rw [Path.extend_extends _ ⟨h0, by linarith⟩, Path.trans_apply, dif_pos h,
-    Path.extend_extends]
+  rw [Path.extend_apply _ ⟨h0, by linarith⟩, Path.trans_apply, dif_pos h,
+    Path.extend_apply]
 
 theorem trans_extend_ge {a b e : X} (p : Path a b) (q : Path b e) {x : ℝ} (h : 1 / 2 ≤ x)
     (h1 : x ≤ 1) : (p.trans q).extend x = q.extend (2 * x - 1) := by
@@ -983,8 +983,8 @@ theorem trans_extend_ge {a b e : X} (p : Path a b) (q : Path b e) {x : ℝ} (h :
     subst this
     rw [trans_extend_le p q (by norm_num) le_rfl]
     norm_num
-  · rw [Path.extend_extends _ ⟨by linarith, h1⟩, Path.trans_apply, dif_neg hx,
-      Path.extend_extends]
+  · rw [Path.extend_apply _ ⟨by linarith, h1⟩, Path.trans_apply, dif_neg hx,
+      Path.extend_apply]
 
 theorem seg_real (P Q : ℝ) (t : I) : Path.segment P Q t = P + t * (Q - P) := by
   simp only [Path.segment_apply, AffineMap.lineMap_apply, smul_eq_mul, vsub_eq_sub, vadd_eq_add]
@@ -1152,7 +1152,7 @@ theorem fine_one {a b : X} (p : Path a b) (c : Bool) (hp : ∀ t, p t ∈ C.W c)
   subst hi0
   have h0 : (0 : ℝ) ≤ r := by simpa [u] using hr.1
   have h1 : r ≤ 1 := by simpa [u] using hr.2
-  rw [Path.extend_extends _ ⟨h0, h1⟩]
+  rw [Path.extend_apply _ ⟨h0, h1⟩]
   exact hp _
 
 theorem pathVal_one {a b : X} (p : Path a b) (c : Bool) (hp : ∀ t, p t ∈ C.W c) :
@@ -1164,7 +1164,7 @@ theorem pathVal_one {a b : X} (p : Path a b) (c : Bool) (hp : ∀ t, p t ∈ C.W
   show p.extend (Path.segment (u 1 0) (u 1 1) t) = p t
   rw [seg_real]
   simp only [u, Nat.cast_zero, Nat.cast_one, div_one, sub_zero, zero_add, mul_one]
-  exact Path.extend_extends' p t
+  exact Path.extend_apply' p t
 
 variable (C) in
 /-- The conjugated value of a path of `X` under a homomorphism `f'` on `π₁(X)`. -/
@@ -1223,7 +1223,7 @@ theorem cv_eq_pathVal (f' : FundamentalGroup X C.x₀ →* K)
   show p t = p.extend (Path.segment (u N 0) (u N N) t)
   rw [seg_real, u_zero, u_self N hN]
   simp only [sub_zero, zero_add, mul_one]
-  exact (Path.extend_extends' p t).symm
+  exact (Path.extend_apply' p t).symm
 
 end Cover
 

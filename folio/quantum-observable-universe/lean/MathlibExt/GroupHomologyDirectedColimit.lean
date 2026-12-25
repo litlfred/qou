@@ -79,24 +79,24 @@ theorem exists_lmapDomain_eq_zero (A : Type*) [AddCommGroup A] [Module k A]
 /-- The chain map of a homomorphism, as a map of finitely supported functions. -/
 theorem chainsMap_eq_lmapDomain {H : Type u} [Group H] (g : H →* G) (A : Rep k G) (n : ℕ)
     (y : (Fin n → H) →₀ A) :
-    (chainsMap g (𝟙 ((Action.res _ g).obj A))).f n y = lmapDomain A k (g ∘ ·) y := by
+    (chainsMap g (𝟙 ((Rep.res g A)))).f n y = lmapDomain A k (g ∘ ·) y := by
   induction y using Finsupp.induction_linear with
   | zero => exact (map_zero _).trans (map_zero _).symm
   | add x y hx hy => exact (map_add _ _ _).trans ((congrArg₂ _ hx hy).trans (map_add _ _ _).symm)
   | single p a =>
-    exact (chainsMap_f_single g (𝟙 ((Action.res _ g).obj A)) n p a).trans (mapDomain_single).symm
+    exact (chainsMap_f_single g (𝟙 ((Rep.res g A))) n p a).trans (mapDomain_single).symm
 
 /-- If a chain `y` on `H` becomes a cycle on `K`, its class there maps to the class of the image. -/
 theorem exists_corestrict_eq_of_push {H K : Type u} [Group H] [Group K] {κ' : H →* G} {κ : K →* G}
     {g : H →* K} (e : κ.comp g = κ') (A : Rep k G) (n : ℕ) (z : cycles A n)
     (y : (Fin n → H) →₀ A) (hy : lmapDomain A k (κ' ∘ ·) y = iCycles A n z)
-    (hd : lmapDomain A k (g ∘ ·) ((inhomogeneousChains ((Action.res _ κ').obj A)).d n
+    (hd : lmapDomain A k (g ∘ ·) ((inhomogeneousChains ((Rep.res κ' A))).d n
       ((ComplexShape.down ℕ).next n) y) = 0) :
     ∃ x, corestrict κ A n x = π A n z := by
   subst e
-  have hd' : (inhomogeneousChains ((Action.res _ κ).obj A)).d n ((ComplexShape.down ℕ).next n)
+  have hd' : (inhomogeneousChains ((Rep.res κ A))).d n ((ComplexShape.down ℕ).next n)
       (lmapDomain A k (g ∘ ·) y) = 0 := by
-    have := d_chainsMap g ((Action.res _ κ).obj A) n ((ComplexShape.down ℕ).next n) y
+    have := d_chainsMap g ((Rep.res κ A)) n ((ComplexShape.down ℕ).next n) y
     rw [chainsMap_eq_lmapDomain, chainsMap_eq_lmapDomain] at this
     exact this.trans hd
   refine ⟨π _ n (cyclesMk n _ rfl (lmapDomain A k (g ∘ ·) y) hd'), ?_⟩
@@ -124,7 +124,7 @@ theorem exists_corestrict_eq_of_colimit [Nonempty ι] (A : Rep k G)
         (DFunLike.congr_fun (hκ _ i (hi (⟨g, hg⟩, t))) (a (g t))).trans (ha _)⟩
     have hy' := (chainsMap_eq_lmapDomain (κ i) A n y).symm.trans hy
     obtain ⟨j, hij, h0⟩ := exists_lmapDomain_eq_zero (k := k) (κ := κ) A hf hinj _ i
-      ((inhomogeneousChains ((Action.res _ (κ i)).obj A)).d n ((ComplexShape.down ℕ).next n) y) (by
+      ((inhomogeneousChains ((Rep.res (κ i) A))).d n ((ComplexShape.down ℕ).next n) y) (by
         have := d_chainsMap (κ i) A n ((ComplexShape.down ℕ).next n) y
         rw [hy, chainsMap_eq_lmapDomain] at this
         refine this.symm.trans ?_

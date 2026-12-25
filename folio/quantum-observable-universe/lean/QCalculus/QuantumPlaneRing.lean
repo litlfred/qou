@@ -220,7 +220,7 @@ theorem isUnit_of_constCoeff {f : QPlane q} (hf : f (0, 0) = 1) : IsUnit f := by
     intro k n h
     obtain ⟨rfl, rfl⟩ : k = 0 ∧ n = 0 := by omega
     rw [sub_apply, hf]
-    simp [one_def, mono]
+    (try simp [one_def, mono])
   have hf' : f = 1 - (1 - f) := by abel
   refine ⟨⟨f, geom (1 - f), ?_, ?_⟩, rfl⟩
   · refine sub_eq_zero.mp (eq_zero_of_orderGE fun N => ?_)
@@ -261,13 +261,13 @@ noncomputable def expB : QPlane q := eSeries q gen_b
 noncomputable def expC : QPlane q := eSeries q fun kn => -(qmul q gen_b gen_a kn)
 
 theorem isUnit_expA : IsUnit (expA q) :=
-  isUnit_of_constCoeff (by simp [expA, eSeries, poch, qpow, mono])
+  isUnit_of_constCoeff (by (try simp [expA, eSeries, poch, qpow, mono]))
 
 theorem isUnit_expB : IsUnit (expB q) :=
-  isUnit_of_constCoeff (by simp [expB, eSeries, poch, qpow, mono])
+  isUnit_of_constCoeff (by (try simp [expB, eSeries, poch, qpow, mono]))
 
 theorem isUnit_expC : IsUnit (expC q) :=
-  isUnit_of_constCoeff (by simp [expC, eSeries, poch, qpow, mono])
+  isUnit_of_constCoeff (by (try simp [expC, eSeries, poch, qpow, mono]))
 
 /-- The pentagon identity in the ring `QPlane q`. -/
 theorem pentagon (hq : ∀ i : ℕ, IsUnit (1 - q ^ (i + 1))) :

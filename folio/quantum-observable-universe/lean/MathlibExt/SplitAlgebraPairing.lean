@@ -268,7 +268,6 @@ noncomputable def pairingEquiv (o : ∀ l, n l) :
           (pair X Y b b' l u) = u := by
         intro u
         induction u with
-        | zero => simp
         | add u v hu hv => rw [map_add, map_add, hu, hv]
         | tmul f g =>
           rw [pair_tmul, map_sum, Finset.sum_eq_single (o l)]
@@ -281,7 +280,6 @@ noncomputable def pairingEquiv (o : ∀ l, n l) :
           TensorProduct.map (h.toHom l (o l)) (h'.toHom l (o l)) (pair X Y b b' l' u) = 0 := by
         intro l' hl u
         induction u with
-        | zero => simp
         | add u v hu hv => rw [map_add, map_add, hu, hv, add_zero]
         | tmul f g =>
           rw [pair_tmul, map_sum]

@@ -190,7 +190,7 @@ theorem boxSum_succ (n : ℕ) (b : Bool) (y : Hecke K q qi n) (z : Hecke K q qi 
     refine sum_congr rfl fun c _ => sum_congr rfl fun S _ => ?_
     have hcomp := congrArg (fun M => M S S) (compress_seminormalRepOf_heckeIncl qi hqi hq n L.2 c.1 c.2
       (card_eraseCorner_of_card c.1 c.2 L.2) y)
-    simp only at hcomp
+    (try simp only at hcomp)
     have htop : cellOf (insertMax c.1 c.2 S) (n + 1 + 1) = c.1 := by
       have := cellOf_insertMax_top c.1 c.2 S
       rwa [L.2] at this

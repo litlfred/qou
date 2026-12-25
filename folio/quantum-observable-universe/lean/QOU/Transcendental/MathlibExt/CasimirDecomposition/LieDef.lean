@@ -26,7 +26,7 @@ noncomputable instance lieRingModule : LieRingModule A (smoothVectors π) where
   bracket x v := lieHom π x v
   add_lie x y v := by
     change lieHom π (x + y) v = lieHom π x v + lieHom π y v
-    rw [LieHom.map_add, LinearMap.add_apply]
+    rw [map_add, LinearMap.add_apply]
   lie_add x v w := map_add (lieHom π x) v w
   leibniz_lie x y v := by
     change lieHom π x (lieHom π y v) = lieHom π ⁅x, y⁆ v + lieHom π y (lieHom π x v)
@@ -36,7 +36,7 @@ noncomputable instance lieRingModule : LieRingModule A (smoothVectors π) where
 instance lieModule : LieModule ℝ A (smoothVectors π) where
   smul_lie c x v := by
     change lieHom π (c • x) v = c • lieHom π x v
-    rw [LieHom.map_smul, LinearMap.smul_apply]
+    rw [map_smul, LinearMap.smul_apply]
   lie_smul c x v := map_smul (lieHom π x) c v
 
 theorem lie_def (x : A) (v : smoothVectors π) : ⁅x, v⁆ = lieHom π x v := rfl

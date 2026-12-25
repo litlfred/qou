@@ -158,7 +158,7 @@ variable [Fintype I] {χ} (hχ : ∀ i j, χ i j = χ j i) (D : DualSystem χ)
 
 variable (A I) in
 /-- The span of the `u ⊗ v` with `|u| + |v| = n`. -/
-def Len2 (n : ℕ) : Submodule A ((List I →₀ A) ⊗[A] (List I →₀ A)) :=
+noncomputable def Len2 (n : ℕ) : Submodule A ((List I →₀ A) ⊗[A] (List I →₀ A)) :=
   Submodule.span A {t | ∃ u v : List I, u.length + v.length = n ∧ t = wd A u ⊗ₜ wd A v}
 
 omit [DecidableEq I] [Fintype I] in

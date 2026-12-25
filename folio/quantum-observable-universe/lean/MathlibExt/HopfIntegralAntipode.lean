@@ -47,7 +47,6 @@ theorem productMap_include_antipode (t : H ⊗[R] H) :
       TensorProduct.map (HopfAlgebra.antipode R) (HopfAlgebra.antipode R)
         (TensorProduct.comm R H H t) := by
   induction t with
-  | zero => rw [map_zero, map_zero, map_zero]
   | add a b ha hb => rw [map_add, map_add, map_add, ha, hb]
   | tmul a b =>
     rw [Algebra.TensorProduct.productMap_apply_tmul, AlgHom.comp_apply, AlgHom.comp_apply,
@@ -75,7 +74,6 @@ theorem leftIntegral_comp_antipode (I : H →ₗ[R] R)
       TensorProduct.lid R H (I.rTensor H (TensorProduct.map (HopfAlgebra.antipode R)
         (HopfAlgebra.antipode R) (TensorProduct.comm R H H t))) := fun t => by
     induction t with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul a b => simp
   have h := key (comul x)

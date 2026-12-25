@@ -185,8 +185,8 @@ theorem U_universal (B : Module.Basis A k L) {S : Type*} [Ring S] [Algebra k S] 
   have hlin : ∀ x : L, G (lin (B.repr x)) = f x := fun x => by
     induction x using basis_induction B with
     | h0 => simp
-    | hadd x y hx hy => rw [map_add, map_add, map_add, hx, hy, LieHom.map_add]
-    | hsmul c x hx => rw [map_smul, map_smul, map_smul, hx, LieHom.map_smul]
+    | hadd x y hx hy => rw [map_add, map_add, map_add, hx, hy, map_add]
+    | hsmul c x hx => rw [map_smul, map_smul, map_smul, hx, map_smul]
     | h a => rw [B.repr_self, lin_single, one_smul, hw]
   have hG : ∀ g ∈ (ideal (constants B (bracket k L))).asIdeal, G g = 0 := by
     intro g hg

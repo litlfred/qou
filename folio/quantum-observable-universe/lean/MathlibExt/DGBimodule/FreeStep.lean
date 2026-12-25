@@ -237,7 +237,7 @@ theorem IsSummand.exists_generators [IsNoetherianRing S] (hS : IsGradedAlg 𝒮)
     refine ⟨-∑ i, |γ i|, fun i => ?_⟩
     have := Finset.single_le_sum (f := fun i => |γ i|) (fun i _ => abs_nonneg _) (Finset.mem_univ i)
     have h' := neg_abs_le (γ i)
-    simp only at this
+    (try simp only at this)
     omega
   have hlow : ∀ g < g₀, ∀ x ∈ inGr 𝒮 𝒯 γ g, x = 0 := fun g hg x hx =>
     (Submodule.mem_bot R).1 (inGr_induction (f := LinearMap.id) γ (fun i p q hpq a ha b hb => by

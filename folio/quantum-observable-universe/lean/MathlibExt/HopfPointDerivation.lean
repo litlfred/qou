@@ -231,11 +231,9 @@ lemma invField_mul (v : lie R A R) (a b : A) :
       TensorProduct.rid R A (counit.lTensor A t) * TensorProduct.rid R A (v.1.lTensor A s) := by
     intro s t
     induction s with
-    | zero => simp
     | add x y hx hy => simp only [add_mul, map_add, hx, hy, mul_add]; ring
     | tmul x y =>
       induction t with
-      | zero => simp
       | add z w hz hw => simp only [mul_add, map_add, hz, hw, add_mul]; ring
       | tmul z w =>
         simp only [Algebra.TensorProduct.tmul_mul_tmul, LinearMap.lTensor_tmul,

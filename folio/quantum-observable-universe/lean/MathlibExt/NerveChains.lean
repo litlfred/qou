@@ -140,7 +140,7 @@ variable {k : Type u} [CommRing k] {G H : Type u} [Group G] [Group H]
 
 /-- The map of trivial representations over a homomorphism. -/
 noncomputable abbrev trivialMap (k : Type u) [CommRing k] (f : G →* H) :
-    Rep.trivial k G k ⟶ (Action.res _ f).obj (Rep.trivial k H k) := 𝟙 _
+    Rep.trivial k G k ⟶ (Rep.res f (Rep.trivial k H k)) := 𝟙 _
 
 theorem nerveIso_naturality (f : G →* H) :
     (SSet.chains k).map (nerveMap (SingleObj.mapHom G H f)) ≫ (nerveIso k H).hom =

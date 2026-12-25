@@ -240,13 +240,11 @@ theorem symbol_map {B : Type*} {P : Type*} [Ring B] [Algebra R B] [CommRing P] [
   have e' : φ (toFil 𝔞 A n t) = toFil 𝔞 B n (φ.toLinearMap.lTensor _ t) := by
     clear hx
     induction t with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul r x => simp
   rw [e', H'.symbol_toFil, H.symbol_toFil]
   clear e' hx
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul r x => simp [grMap, e]
 
@@ -284,7 +282,7 @@ theorem isUnit_of_sub_one_mem {x : A} (hx : x - 1 ∈ fil 𝔞 A 1) : IsUnit x :
   obtain ⟨z, hz⟩ := H.exists_lim (fun n => ∑ m ∈ Finset.range (n + 1), t ^ m) fun n => by
     dsimp only
     rw [Finset.sum_range_succ _ (n + 1), add_sub_cancel_left]
-    exact fil_pow htm (n + 1)
+    (try exact fil_pow htm (n + 1))
   have e1 : x = 1 - t := by rw [ht, sub_sub_cancel]
   refine isUnit_iff_exists.2 ⟨z, ?_, ?_⟩ <;> rw [← sub_eq_zero] <;>
     refine H.separated fun n => fil_succ_le n ?_

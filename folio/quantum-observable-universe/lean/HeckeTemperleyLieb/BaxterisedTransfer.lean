@@ -41,14 +41,12 @@ abbrev phys : B →ₐ[k] E ⊗[k] B := Algebra.TensorProduct.includeRight
 theorem ptr_mul_phys (τ : E →ₗ[k] k) (X : E ⊗[k] B) (b : B) :
     ptr τ (X * phys b) = ptr τ X * b := by
   induction X with
-  | zero => simp
   | add X Y hX hY => simp only [add_mul, map_add, hX, hY]
   | tmul x y => simp
 
 theorem ptr_phys_mul (τ : E →ₗ[k] k) (X : E ⊗[k] B) (b : B) :
     ptr τ (phys b * X) = b * ptr τ X := by
   induction X with
-  | zero => simp
   | add X Y hX hY => simp only [mul_add, map_add, hX, hY]
   | tmul x y => simp
 
@@ -56,7 +54,6 @@ theorem ptr_natural {B' : Type*} [Ring B'] [Algebra k B'] (φ : B →ₐ[k] B') 
     (X : E ⊗[k] B) :
     φ (ptr τ X) = ptr τ (Algebra.TensorProduct.map (AlgHom.id k E) φ X) := by
   induction X with
-  | zero => simp
   | add X Y hX hY => simp only [map_add, hX, hY]
   | tmul x y => simp
 
@@ -69,7 +66,6 @@ theorem comm_aux_phys (e : E →ₐ[k] B) : Comm (aux (B := B)) (phys.comp e) :=
 
 theorem cen_phys {a : B} (ha : Cen a) : Cen (phys (k := k) (E := E) a) := fun X => by
   induction X with
-  | zero => simp
   | add X Y hX hY => exact hX.add_right hY
   | tmul x y => simp [Commute, SemiconjBy, (ha y).eq]
 
@@ -103,7 +99,6 @@ theorem ptr₂_skip_mul (τ : E →ₗ[k] k) (X Y : E ⊗[k] B) :
   unfold ptr₂
   rw [LinearMap.comp_apply, ptr_mul_phys]
   induction X with
-  | zero => simp
   | add X X' hX hX' => simp only [map_add, add_mul, hX, hX']
   | tmul x b =>
     simp only [skip, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, ptr_tmul, smul_mul_assoc,
@@ -114,7 +109,6 @@ theorem ptr₂_mul_skip (τ : E →ₗ[k] k) (X Y : E ⊗[k] B) :
   unfold ptr₂
   rw [LinearMap.comp_apply, ptr_phys_mul]
   induction X with
-  | zero => simp
   | add X X' hX hX' => simp only [map_add, mul_add, hX, hX']
   | tmul x b =>
     simp only [skip, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, ptr_tmul, mul_smul_comm,
@@ -125,15 +119,12 @@ theorem ptr₂_cyclic {τ : E →ₗ[k] k} (hτ : ∀ x y, τ (x * y) = τ (y * 
     (X : E ⊗[k] (E ⊗[k] B)) :
     ptr₂ τ (two auxA auxB s * X) = ptr₂ τ (X * two auxA auxB s) := by
   induction s with
-  | zero => simp
   | add s s' hs hs' => simp only [map_add, add_mul, mul_add, hs, hs']
   | tmul x y =>
     induction X with
-    | zero => simp
     | add X X' hX hX' => simp only [map_add, add_mul, mul_add, hX, hX']
     | tmul x' Y =>
       induction Y with
-      | zero => simp
       | add Y Y' hY hY' => simp only [TensorProduct.tmul_add, map_add, add_mul, mul_add, hY, hY']
       | tmul y' b => simp [ptr₂, hτ x x', hτ y y']
 

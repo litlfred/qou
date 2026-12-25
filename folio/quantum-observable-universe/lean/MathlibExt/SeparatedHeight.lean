@@ -99,10 +99,10 @@ theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
     (i : σ →₀ ℕ) (j : τ →₀ ℕ) :
     coeff (Finsupp.sumElim i j)
         ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v)
-      = coeff i u * coeff j v := by
+      = u.coeff i * v.coeff j := by
   have hexp : (rename Sum.inl u : MvPolynomial (σ ⊕ τ) R) * rename Sum.inr v =
       ∑ a ∈ u.support, ∑ b ∈ v.support,
-        monomial (Finsupp.sumElim a b) (coeff a u * coeff b v) := by
+        monomial (Finsupp.sumElim a b) (u.coeff a * v.coeff b) := by
     conv_lhs => rw [u.as_sum, v.as_sum, map_sum, map_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Finset.mul_sum]
@@ -124,7 +124,7 @@ theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
     · exact Finsupp.single_eq_same
     · intro b _ hbj
       have hnot : Finsupp.sumElim i j ∉
-          (monomial (Finsupp.sumElim i b) (coeff i u * coeff b v)).support := by
+          (monomial (Finsupp.sumElim i b) (u.coeff i * v.coeff b)).support := by
         intro hm
         exact hbj (hsumElim_inj (Finset.mem_singleton.mp (support_monomial_subset hm)).symm).2
       exact notMem_support_iff.mp hnot
@@ -134,7 +134,7 @@ theorem coeff_sumElim_rename_mul (u : MvPolynomial σ R) (v : MvPolynomial τ R)
     rw [coeff_sum]
     exact Finset.sum_eq_zero fun b _ => by
       have hnot : Finsupp.sumElim i j ∉
-          (monomial (Finsupp.sumElim a b) (coeff a u * coeff b v)).support := by
+          (monomial (Finsupp.sumElim a b) (u.coeff a * v.coeff b)).support := by
         intro hm
         exact hai (hsumElim_inj (Finset.mem_singleton.mp (support_monomial_subset hm)).symm).1
       exact notMem_support_iff.mp hnot
@@ -165,8 +165,8 @@ product in *shared* variables, where the coefficients genuinely mix; in disjoint
 they do not mix, and the bound is free. -/
 theorem abs_coeff_le_of_mul_separated {u : MvPolynomial σ ℤ} {v : MvPolynomial τ ℤ}
     (hv : v ≠ 0) {B : ℤ}
-    (hB : ∀ n, |coeff n ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| ≤ B)
-    (i : σ →₀ ℕ) : |coeff i u| ≤ B := by
+    (hB : ∀ n, |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff n| ≤ B)
+    (i : σ →₀ ℕ) : |u.coeff i| ≤ B := by
   obtain ⟨j, hj⟩ : v.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.mpr (fun h => hv (support_eq_empty.mp h))
   have hvj : v.coeff j ≠ 0 := mem_support_iff.mp hj
@@ -187,8 +187,8 @@ it.  The induction step of Roth's lemma calls for it: it bounds *both* factors o
 separated Wronskian, not just the first. -/
 theorem abs_coeff_le_of_mul_separated_right {u : MvPolynomial σ ℤ} {v : MvPolynomial τ ℤ}
     (hu : u ≠ 0) {B : ℤ}
-    (hB : ∀ n, |coeff n ((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v)| ≤ B)
-    (j : τ →₀ ℕ) : |coeff j v| ≤ B := by
+    (hB : ∀ n, |((rename Sum.inl u : MvPolynomial (σ ⊕ τ) ℤ) * rename Sum.inr v).coeff n| ≤ B)
+    (j : τ →₀ ℕ) : |v.coeff j| ≤ B := by
   obtain ⟨i, hi⟩ : u.support.Nonempty :=
     Finset.nonempty_iff_ne_empty.mpr (fun h => hu (support_eq_empty.mp h))
   have hui : u.coeff i ≠ 0 := mem_support_iff.mp hi

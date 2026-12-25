@@ -1020,7 +1020,7 @@ theorem ker_d0_const (hconn : numComp σ τ = 1) {f : C0 σ τ K} (hf : f ∈ ke
     exact this
   refine ⟨const_of_conn hconn (fun d => f.1 (cyc σ d)) (fun u => by simp only [cyc_apply])
     (fun u => ?_) a b, hf' a⟩
-  simp only
+  (try simp only)
   rw [← hf', cyc_apply, hf']
 
 /-- The constant vector `(1, 1)`. -/

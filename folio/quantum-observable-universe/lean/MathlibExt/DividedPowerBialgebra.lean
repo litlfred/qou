@@ -46,7 +46,7 @@ lemma coeff_pow_char (f : A⟦X⟧) (n : ℕ) :
   have h1 : coeff n (f ^ p) = coeff n ((trunc (n + 1) f : A⟦X⟧) ^ p) := by
     rw [← sub_eq_zero, ← map_sub, ← sub_pow_char]
     exact X_pow_dvd_iff.mp (hdiv.trans (dvd_pow_self _ hp.out.ne_zero)) n n.lt_succ_self
-  rw [h1, ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.expand_char p,
+  rw [h1, ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.map_frobenius_expand p,
     Polynomial.coeff_map, Polynomial.coeff_expand hp.out.pos]
   split_ifs with h
   · rw [coeff_trunc, if_pos (Nat.lt_succ_of_le (Nat.div_le_self _ _))]; rfl

@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Ring.WithTop
+import Mathlib.Data.ENat.Monoid
 
 /-!
 # Polynomial growth, without logarithms

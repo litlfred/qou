@@ -146,12 +146,14 @@ theorem oddDirac_massive_sq {V₀ V₁ : C} (b : BinaryBicone V₀ V₁)
     (oddDirac b xPlus xMinus + grading b ≫ m) ≫ (oddDirac b xPlus xMinus + grading b ≫ m) =
       oddDirac b xPlus xMinus ≫ oddDirac b xPlus xMinus + m ≫ m := by
   -- transport to the ring `End b.pt`, where `f * g = g ≫ f`
-  have h := odd_mass_sq (R := End b.pt) (D := oddDirac b xPlus xMinus) (γ := grading b) (m := m)
+  have h := odd_mass_sq (R := End b.pt) (D := End.of (oddDirac b xPlus xMinus))
+    (γ := End.of (grading b)) (m := End.of m)
     (by
+      apply End.ext
       change grading b ≫ oddDirac b xPlus xMinus + oddDirac b xPlus xMinus ≫ grading b = 0
       rw [add_comm]; exact oddDirac_anticomm_grading b xPlus xMinus)
-    (grading_sq b htot) hmD.symm hmγ.symm
-  exact h
+    (End.ext (grading_sq b htot)) (End.ext hmD.symm) (End.ext hmγ.symm)
+  exact congrArg End.asHom h
 
 end Categorical
 

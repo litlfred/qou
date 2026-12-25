@@ -131,7 +131,7 @@ theorem IntSpec.jm_step {s X Y : End K V} (hs : s * s = 1) (hY : Y = s * X * s +
 variable {ι : Type*} [DecidableEq ι] (ρ : Equiv.Perm ι →* End K V)
 
 /-- `J(T,x) = Σ_{y ∈ T} (x y)`. -/
-def jm (T : Finset ι) (x : ι) : End K V := ∑ y ∈ T, ρ (Equiv.swap x y)
+noncomputable def jm (T : Finset ι) (x : ι) : End K V := ∑ y ∈ T, ρ (Equiv.swap x y)
 
 omit [FiniteDimensional K V] in
 theorem perm_mul_jm {π : Equiv.Perm ι} {T : Finset ι} (hT : ∀ y, π y ∈ T ↔ y ∈ T) (x : ι) :
@@ -182,7 +182,7 @@ theorem intSpec_jm (T : Finset ι) : ∀ x, x ∉ T → IntSpec (jm ρ T x) := b
       (jm_commute_jm ρ hx (mem_insert_self z T) (subset_insert z T)) (ih z hz)
 
 /-- `Σ_{x ≠ y ∈ T} (x y)`. -/
-def pairSum (T : Finset ι) : End K V :=
+noncomputable def pairSum (T : Finset ι) : End K V :=
   ∑ x ∈ T, ∑ y ∈ T, if x ≠ y then ρ (Equiv.swap x y) else 0
 
 omit [FiniteDimensional K V] in

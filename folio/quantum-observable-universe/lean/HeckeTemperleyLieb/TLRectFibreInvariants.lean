@@ -202,7 +202,7 @@ theorem ES_sn_zero (k l : ℕ) {n : ℕ} (y : (Fin (n + 1) → Fin 2) → K) (u 
   refine Finset.sum_congr rfl fun v _ => ?_
   have h : ∀ c : K, Finsupp.single l c = c • Finsupp.single l (1 : K) := fun c => by simp
   simp only [Fin.sum_univ_two, tpow_sn, Module.End.mul_apply, Mb_apply]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, bA_single, bB_single, one_mul]
+  (try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, bA_single, bB_single, one_mul])
   rw [h, map_smul, Finsupp.smul_apply, smul_eq_mul]
   ring
 

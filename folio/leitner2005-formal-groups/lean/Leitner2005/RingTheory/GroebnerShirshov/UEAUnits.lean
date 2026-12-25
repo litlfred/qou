@@ -85,7 +85,7 @@ theorem ctx_mem (B : Module.Basis A k L) (v w : List A) (x : L) {n : ℕ} (h : v
   have hx : (ιU x : UniversalEnvelopingAlgebra k L) = ∑ a ∈ (B.repr x).support, B.repr x a • ιU (B a) := by
     conv_lhs => rw [← B.linearCombination_repr x, Finsupp.linearCombination_apply, Finsupp.sum]
     exact (map_sum (ιU : L →ₗ⁅k⁆ UniversalEnvelopingAlgebra k L).toLinearMap _ _).trans
-      (Finset.sum_congr rfl fun a _ => LieHom.map_smul _ _ _)
+      (Finset.sum_congr rfl fun a _ => map_smul _ _ _)
   rw [hx, Finset.mul_sum, Finset.sum_mul]
   refine Submodule.sum_mem _ fun a _ => ?_
   rw [mul_smul_comm, smul_mul_assoc]

@@ -124,7 +124,7 @@ variable (S : Subgroup G) [S.Normal] (A : Rep k G)
 
 /-- The map `A → A`, `a ↦ g a`, as a map from `Res A` to its twist by conjugation. -/
 def conjHom (g : G) : resSub S A ⟶
-    (Action.res _ (MulAut.conjNormal g : MulAut S).toMonoidHom).obj (resSub S A) where
+    (Rep.res (MulAut.conjNormal g : MulAut S).toMonoidHom (resSub S A)) where
   hom := ModuleCat.ofHom (A.ρ g)
   comm s := by
     refine ModuleCat.hom_ext <| LinearMap.ext fun a => ?_
@@ -242,7 +242,7 @@ theorem corestrict_conjugate (g : G) (n : ℕ) (y : groupHomology (resSub S A) n
 
 omit [DecidableEq G] in
 /-- The map `A → A`, `a ↦ g a`, as a map from `A` to its twist by conjugation by `g`. -/
-def conjSelfHom (g : G) : A ⟶ (Action.res _ (MulAut.conj g).toMonoidHom).obj A where
+def conjSelfHom (g : G) : A ⟶ (Rep.res (MulAut.conj g).toMonoidHom A) where
   hom := ModuleCat.ofHom (A.ρ g)
   comm s := by
     refine ModuleCat.hom_ext <| LinearMap.ext fun a => ?_

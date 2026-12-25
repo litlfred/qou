@@ -199,7 +199,7 @@ variable {G' : Type u} [Group G'] (f : G →* G') (q' : G' →* Multiplicative �
 
 variable (k) in
 /-- The identity of `k[ℤ]`, from `G` acting through `q' ∘ f` to `G'` acting through `q'`. -/
-noncomputable def lineHom : rep k (q'.comp f) ⟶ (Action.res _ f).obj (rep k q') where
+noncomputable def lineHom : rep k (q'.comp f) ⟶ (Rep.res f (rep k q')) where
   hom := ModuleCat.ofHom LinearMap.id
   comm _ := rfl
 

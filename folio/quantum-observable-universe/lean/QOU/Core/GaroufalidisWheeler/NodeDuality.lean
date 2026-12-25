@@ -115,7 +115,7 @@ theorem weight [Fintype ι] [DecidableEq ι] (a b : ι → Rˣ) (q : Rˣ) (j : �
       ∏ k ∈ (univ ×ˢ range (m + n + 1)).erase (j, m), oneSubInv (b k.1 / b j * q ^ m / q ^ k.2) = nodeWeightUnit b j * (upperTermUnit a b q j m * dualTermUnit a b q j n) := by
   have h1 : ∏ k ∈ (univ ×ˢ range (m + n + 1)).erase (j, m), oneSubInv (b k.1 / b j * q ^ m / q ^ k.2) =
       ∏ i, ∏ l ∈ range (m + n + 1), if (i, l) = (j, m) then 1 else oneSubInv (b i / b j * q ^ m / q ^ l) := by
-    rw [← prod_product', ← mul_prod_erase (univ ×ˢ range (m + n + 1)) _ (show (j, m) ∈ _ by simp; omega), if_pos rfl, one_mul]
+    rw [← prod_product', ← mul_prod_erase (univ ×ˢ range (m + n + 1)) _ (show (j, m) ∈ _ by simp; (try omega)), if_pos rfl, one_mul]
     exact prod_congr rfl fun k hk => (if_neg (ne_of_mem_erase hk)).symm
   have h2 : ∀ i, (∏ l ∈ range (m + n + 1), if (i, l) = (j, m) then 1 else oneSubInv (b i / b j * q ^ m / q ^ l)) =
       (∏ l ∈ range m, oneSubInv (q * b i / b j * q ^ l)) * (if i = j then 1 else oneSubInv (b i / b j)) *

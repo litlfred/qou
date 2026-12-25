@@ -237,10 +237,10 @@ noncomputable def dualEquivOfIsSemisimpleRing [IsSemisimpleRing k] (n : ℕ) :
 
 section Naturality
 
-variable {H : Type u} [Group H] {A} {B : Rep k H} (f : G →* H) (φ : A ⟶ (Action.res _ f).obj B)
+variable {H : Type u} [Group H] {A} {B : Rep k H} (f : G →* H) (φ : A ⟶ (Rep.res f B))
 
 /-- The transpose `Hom(B, E) → Hom(A, E)` of a map `A → B` over a homomorphism `G → H`. -/
-noncomputable def dualRepMap : (Action.res _ f).obj (dualRep B E) ⟶ dualRep A E where
+noncomputable def dualRepMap : (Rep.res f (dualRep B E)) ⟶ dualRep A E where
   hom := ModuleCat.ofHom (LinearMap.lcomp k E φ.hom.hom)
   comm g := by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => LinearMap.ext fun a => ?_)

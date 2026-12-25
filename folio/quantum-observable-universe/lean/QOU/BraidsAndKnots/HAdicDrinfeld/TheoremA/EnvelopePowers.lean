@@ -150,7 +150,7 @@ variable [Algebra ℚ k]
 theorem polar_mem_powerSpan (x y : L) (n : ℕ) : polar (ιU x : U) (ιU y) n ∈ powerSpan k L := by
   rw [polar_eq_sum (k := k) _ _ (Nat.le_succ n) (Nat.succ_pos n)]
   refine Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ ?_
-  rw [← LieHom.map_smul, ← LieHom.map_add]
+  rw [← map_smul, ← map_add]
   exact pow_mem_powerSpan _ _
 
 omit [Algebra ℚ k] in
@@ -412,7 +412,7 @@ theorem eul_ad (y : L) (a : U) :
       LieRing.of_associative_ring_bracket]
   · rw [if_neg hn, mul_zero, zero_mul, sub_zero, h, map_sum]
     refine Finset.sum_eq_zero fun j _ => ?_
-    rw [map_smul, ← LieHom.map_smul, ← LieHom.map_add, eul_pow, if_neg hn, smul_zero]
+    rw [map_smul, ← map_smul, ← map_add, eul_pow, if_neg hn, smul_zero]
 
 /-- `wt` commutes with the adjoint action of `L`. -/
 theorem wt_ad (y : L) (a : U) :
@@ -428,7 +428,7 @@ theorem wt_ad (y : L) (a : U) :
   rw [← LieRing.of_associative_ring_bracket, ← LieHom.map_lie] at h'
   rw [← h', h, map_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_smul, ← LieHom.map_smul, ← LieHom.map_add, wt_pow, smul_comm]
+  rw [map_smul, ← map_smul, ← map_add, wt_pow, smul_comm]
 
 end Envelope
 

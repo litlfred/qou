@@ -519,7 +519,6 @@ theorem exists_lattice [IsPrincipalIdealRing A]
   have h1 : ∀ t, hb.equiv (((latticeRep hv).P μ).baseChange K t) = ρ.P μ (hb.equiv t) := by
     intro t
     induction t with
-    | zero => simp
     | add s t hs ht => simp only [map_add, hs, ht]
     | tmul c x =>
       rw [LinearMap.baseChange_tmul, IsBaseChange.equiv_tmul, IsBaseChange.equiv_tmul, map_smul]

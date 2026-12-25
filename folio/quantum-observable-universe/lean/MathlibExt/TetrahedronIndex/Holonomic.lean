@@ -277,6 +277,6 @@ theorem IsSolution.isQHolonomic (hf : IsSolution u f) (hΛ : ∀ k, pw u k ∈ �
       simp only [Int.abs_eq_natAbs] at hN; omega) h1
     convert h2 using 1
     ext m e
-    simp [weylMonomial, pw_zero]
+    (try simp [weylMonomial, pw_zero])
 
 end TetrahedronIndex

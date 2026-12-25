@@ -76,12 +76,12 @@ theorem deltaEquiv_passClosure_insert (hM : 3 ≤ M) (V W : Fin n → ℕ → E)
     (fun t => W ((σ ^ t) r) 1) (fun t _ => ?_) (fun t _ k hk => ?_) (fun t _ => ?_)
     (fun t _ k hk hk' => ?_) (by rw [passComp_N M σ V hM]) (by rw [passComp_N (M + 1) σ W (by omega)])
   · obtain ⟨e3, e4⟩ := divmod_mk (t := t) (show 1 < M by omega)
-    dsimp only
+    (try dsimp only)
     rw [e3, e4, Nat.add_zero, Nat.mul_div_cancel t hM0,
       Nat.mul_mod_left]
     exact hW1 _
   · obtain rfl : k = 0 := by omega
-    dsimp only
+    (try dsimp only)
     simp only [Nat.add_zero, Nat.mul_div_cancel t hM0, Nat.mul_mod_left,
       Nat.mul_div_cancel t (show 0 < M + 1 by omega)]
     exact hW0 _
@@ -89,7 +89,7 @@ theorem deltaEquiv_passClosure_insert (hM : 3 ≤ M) (V W : Fin n → ℕ → E)
     simp only [e1, e2]
   · obtain ⟨e1, e2⟩ := divmod_mk (t := t) (show k < M + 1 by omega)
     obtain ⟨e3, e4⟩ := divmod_mk (t := t) (show k - 1 < M by omega)
-    dsimp only
+    (try dsimp only)
     rw [e1, e2, e3, e4]
     exact hW2 _ k hk hk'
 

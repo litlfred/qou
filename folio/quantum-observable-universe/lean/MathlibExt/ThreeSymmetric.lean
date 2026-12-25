@@ -273,9 +273,9 @@ variable {L : Type*} [LieRing L] [LieAlgebra R L]
 /-- The subalgebra of the elements that `σ` fixes. -/
 def fixed (σ : L →ₗ⁅R⁆ L) : LieSubalgebra R L where
   carrier := {x | σ x = x}
-  add_mem' ha hb := by simp only [Set.mem_setOf_eq] at *; rw [LieHom.map_add, ha, hb]
+  add_mem' ha hb := by simp only [Set.mem_setOf_eq] at *; rw [map_add, ha, hb]
   zero_mem' := map_zero σ
-  smul_mem' c x hx := by simp only [Set.mem_setOf_eq] at *; rw [LieHom.map_smul, hx]
+  smul_mem' c x hx := by simp only [Set.mem_setOf_eq] at *; rw [map_smul, hx]
   lie_mem' ha hb := by
     simp only [Set.mem_setOf_eq] at *
     rw [LieHom.map_lie]; exact congrArg₂ _ ha hb
@@ -316,7 +316,7 @@ def proj (hσ : ∀ x, σ (σ (σ x)) = x) : L →ₗ[R] compl σ :=
     rw [mem_compl]
     change σ (σ (x - ⅟(3 : R) • (σ (σ x) + σ x + x))) + σ (x - ⅟(3 : R) • (σ (σ x) + σ x + x))
       + (x - ⅟(3 : R) • (σ (σ x) + σ x + x)) = 0
-    simp only [map_sub, LieHom.map_smul, LieHom.map_add, hσ]
+    simp only [map_sub, map_smul, map_add, hσ]
     have h : (⅟(3 : R) * 3) • (σ (σ x) + σ x + x) = σ (σ x) + σ x + x := by
       rw [invOf_mul_self, one_smul]
     rw [mul_smul] at h
@@ -327,13 +327,13 @@ theorem coe_proj (hσ : ∀ x, σ (σ (σ x)) = x) (x : L) :
 
 theorem sub_proj_mem (hσ : ∀ x, σ (σ (σ x)) = x) (x : L) : x - proj hσ x ∈ fixed σ := by
   rw [mem_fixed, coe_proj, sub_sub_cancel]
-  simp only [LieHom.map_smul, LieHom.map_add, hσ]
+  (try simp only [map_smul, map_add, hσ])
   congr 1; abel
 
 theorem proj_shift (hσ : ∀ x, σ (σ (σ x)) = x) (x : L) :
     proj hσ (σ x) = shiftCompl hσ (proj hσ x) := Subtype.ext (by
   rw [coe_shiftCompl, coe_proj, coe_proj]
-  simp only [map_sub, LieHom.map_smul, LieHom.map_add])
+  simp only [map_sub, map_smul, map_add])
 
 /-- `L` is the direct sum of the fixed subalgebra and `𝔪`. -/
 theorem isCompl (hσ : ∀ x, σ (σ (σ x)) = x) : IsCompl (fixed σ).toSubmodule (compl σ) := by

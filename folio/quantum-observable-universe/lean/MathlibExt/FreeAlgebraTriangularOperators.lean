@@ -153,7 +153,7 @@ theorem linearMap_ext_monom {M : Type*} [AddCommGroup M] [Module ℚ M]
     {f g : FreeAlgebra ℚ (Fin 2) →ₗ[ℚ] M} (h : ∀ l, f (monom l) = g (monom l)) : f = g := by
   refine LinearMap.ext fun F => ?_
   obtain ⟨F, rfl⟩ := FreeAlgebra.equivMonoidAlgebraFreeMonoid.symm.surjective F
-  induction F using Finsupp.induction_linear with
+  induction F using MonoidAlgebra.induction_linear with
   | zero => simp
   | add F G hF hG => erw [map_add, map_add, map_add, hF, hG]
   | single w r =>

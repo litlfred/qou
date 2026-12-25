@@ -40,7 +40,7 @@ section Coinvariants
 variable (S : Subgroup G)
 
 /-- The restriction of a representation of `G` to a subgroup `S`. -/
-abbrev resSub (V : Rep k G) : Rep k S := (Action.res _ S.subtype).obj V
+abbrev resSub (V : Rep k G) : Rep k S := (Rep.res S.subtype V)
 
 /-- The class in `V_S` of `g⁻¹ v`, which depends only on the coset `g S`. -/
 def cosetTranslate (V : Rep k G) (q : G ⧸ S) :
@@ -183,7 +183,7 @@ section Transfer
 variable (S : Subgroup G) [DecidableEq G] (A : Rep k G)
 
 /-- The bar resolution of `G`, restricted to `S`, as a projective resolution over `S`. -/
-abbrev resBar : ProjectiveResolution ((Action.res _ S.subtype).obj (Rep.trivial k G k)) :=
+abbrev resBar : ProjectiveResolution ((Rep.res S.subtype (Rep.trivial k G k))) :=
   (Action.res _ S.subtype).mapProjectiveResolution (barResolution k G)
 
 /-- `barMap` is homotopic to the comparison equivalence of projective resolutions. -/

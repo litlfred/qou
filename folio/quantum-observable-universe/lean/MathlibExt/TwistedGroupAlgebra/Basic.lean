@@ -254,23 +254,23 @@ instance : IsScalarTower R (TwistedGroupAlgebra F) (TwistedGroupAlgebra F) :=
     simp only [smul_eq_mul]
     induction a using induction_linear with
     | zero => simp
-    | add a a' ha ha' => simp only [smul_add, add_mul, ha, ha']
+    | add a a' ha ha' => (try simp only [smul_add, add_mul, ha, ha'])
     | of x s =>
       induction b using induction_linear with
       | zero => simp
-      | add b b' hb hb' => simp only [smul_add, mul_add, hb, hb']
+      | add b b' hb hb' => (try simp only [smul_add, mul_add, hb, hb'])
       | of y t => simp only [smul_of, of_mul_of]; congr 1; ring⟩
 
 instance : SMulCommClass R (TwistedGroupAlgebra F) (TwistedGroupAlgebra F) :=
   ⟨fun r a b => by
     simp only [smul_eq_mul]
     induction a using induction_linear with
-    | zero => simp
-    | add a a' ha ha' => simp only [smul_add, add_mul, ha, ha']
+    | zero => (try simp)
+    | add a a' ha ha' => (try simp only [smul_add, add_mul, ha, ha'])
     | of x s =>
       induction b using induction_linear with
       | zero => simp
-      | add b b' hb hb' => simp only [smul_add, mul_add, hb, hb']
+      | add b b' hb hb' => (try simp only [smul_add, mul_add, hb, hb'])
       | of y t => simp only [smul_of, of_mul_of]; congr 1; ring⟩
 
 /-- `r · 1` acts as the scalar `r`. -/
@@ -328,16 +328,16 @@ theorem assoc_iff :
     simpa using h1
   · intro h a b c
     induction a using induction_linear with
-    | zero => simp
-    | add a a' ha ha' => simp only [add_mul, ha, ha']
+    | zero => (try simp)
+    | add a a' ha ha' => (try simp only [add_mul, ha, ha'])
     | of x r =>
     induction b using induction_linear with
-    | zero => simp
-    | add b b' hb hb' => simp only [add_mul, mul_add, hb, hb']
+    | zero => (try simp)
+    | add b b' hb hb' => (try simp only [add_mul, mul_add, hb, hb'])
     | of y s =>
     induction c using induction_linear with
     | zero => simp
-    | add c c' hc hc' => simp only [mul_add, hc, hc']
+    | add c c' hc hc' => (try simp only [mul_add, hc, hc'])
     | of z t => rw [of_mul_of_mul_of, h, Units.val_one, one_smul]
 
 end Monoid
@@ -394,12 +394,12 @@ theorem comm_iff :
     exact Units.ext h1
   · intro h a b
     induction a using induction_linear with
-    | zero => simp
-    | add a a' ha ha' => simp only [add_mul, mul_add, ha, ha']
+    | zero => (try simp)
+    | add a a' ha ha' => (try simp only [add_mul, mul_add, ha, ha'])
     | of x r =>
     induction b using induction_linear with
-    | zero => simp
-    | add b b' hb hb' => simp only [add_mul, mul_add, hb, hb']
+    | zero => (try simp)
+    | add b b' hb hb' => (try simp only [add_mul, mul_add, hb, hb'])
     | of y s => simp only [of_mul_of, mul_comm y x, h x y, mul_comm r s]
 
 end Comm

@@ -124,7 +124,7 @@ theorem det_piecewise_eq_minor (e : Basis ι R M) (f : M →ₗ[R] M) (S : Finse
     rw [hl, AlternatingMap.map_perm, hr', AlternatingMap.map_perm, Equiv.Perm.sign_ofSubtype,
       Basis.det_self, Basis.det_self]
     congr
-    exact Subsingleton.elim _ _
+    (try exact Subsingleton.elim _ _)
   · have hl : ¬ Function.Injective (e ∘ Φ r) := by
       intro h; apply hr; intro a b hab
       have hab' : Φ r a = Φ r b := by simp [Φ, a.2, b.2, hab]

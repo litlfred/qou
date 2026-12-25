@@ -80,12 +80,14 @@ noncomputable def lift (φ : A →+* T) (z : T) (h : ∀ a, z * φ a = φ (σ a)
 theorem lift_C (φ : A →+* T) (z : T) (h : ∀ a, z * φ a = φ (σ a) * z) (a : A) :
     lift σ φ z h (C σ a) = φ a := by
   have := liftAdd_C_mul σ φ z a 0
-  simpa using this
+  simp at this
+  exact this
 
 theorem lift_y (φ : A →+* T) (z : T) (h : ∀ a, z * φ a = φ (σ a) * z) :
     lift σ φ z h (y σ) = z := by
   have := liftAdd_C_mul σ φ z 1 1
-  simpa using this
+  simp at this
+  exact this
 
 end OreExtension
 
@@ -373,13 +375,14 @@ theorem opZ_mul_genX {d : R} (hd : d * (E 0 0 * E 1 1 - E 0 1 * E 1 0) = 1) (i :
 theorem exists_polyMap {d : R} (hd : d * (E 0 0 * E 1 1 - E 0 1 * E 1 0) = 1) :
     ∃ φ : MvPolynomial (Fin 2) R →ₐ[R] Op (CupAlg E),
       ∀ i, φ (MvPolynomial.X i) = genX hd i := by
-  letI := Algebra.adjoinCommRingOfComm R (s := Set.range (genX hd)) (by
-    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+  haveI := Algebra.isMulCommutative_adjoin R (s := Set.range (genX hd)) (by
+    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ -
     fin_cases i <;> fin_cases j
     · rfl
     · exact genX_comm hd
     · exact (genX_comm hd).symm
     · rfl)
+  open scoped IsMulCommutative in
   let ψ : MvPolynomial (Fin 2) R →ₐ[R] Algebra.adjoin R (Set.range (genX hd)) :=
     MvPolynomial.aeval fun i => ⟨genX hd i, Algebra.subset_adjoin ⟨i, rfl⟩⟩
   refine ⟨(Algebra.adjoin R (Set.range (genX hd))).val.comp ψ, fun i => ?_⟩

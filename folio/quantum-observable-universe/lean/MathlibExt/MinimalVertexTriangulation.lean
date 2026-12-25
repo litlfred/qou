@@ -254,7 +254,7 @@ theorem affineIndependent_of_good
     refine ⟨fun v hv => ?_, ?_, ?_⟩
     · have h2 := single_le_sum (f := fun v => |W v|) (fun _ _ => abs_nonneg _) hv
       have h3 := neg_abs_le (W v)
-      dsimp only at h2
+      (try dsimp only at h2)
       rw [← mul_add]
       exact mul_pos hc (by linarith)
     · rw [sum_add_distrib, ← mul_sum (f := W), h0, mul_zero, add_zero]; exact ha.sum

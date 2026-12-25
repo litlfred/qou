@@ -55,7 +55,7 @@ theorem homologyMap_smul_right {K L : ChainComplex (ModuleCat.{u} k) ℕ} (c : k
 
 variable {H : Type u} [Group H] {A : Rep k G} {B : Rep k H} (f : G →* H)
 
-theorem map_add_right (φ ψ : A ⟶ (Action.res _ f).obj B) (n : ℕ) :
+theorem map_add_right (φ ψ : A ⟶ (Rep.res f B)) (n : ℕ) :
     groupHomology.map f (φ + ψ) n = groupHomology.map f φ n + groupHomology.map f ψ n := by
   have h : chainsMap f (φ + ψ) = chainsMap f φ + chainsMap f ψ := by
     ext n : 1
@@ -67,7 +67,7 @@ theorem map_add_right (φ ψ : A ⟶ (Action.res _ f).obj B) (n : ℕ) :
   exact (congrArg (fun F => HomologicalComplex.homologyMap F n) h).trans
     (HomologicalComplex.homologyMap_add _ _ _)
 
-theorem map_smul_right (c : k) (φ : A ⟶ (Action.res _ f).obj B) (n : ℕ) :
+theorem map_smul_right (c : k) (φ : A ⟶ (Rep.res f B)) (n : ℕ) :
     groupHomology.map f (c • φ) n = c • groupHomology.map f φ n := by
   have h : chainsMap f (c • φ) = c • chainsMap f φ := by
     ext n : 1
@@ -140,7 +140,7 @@ theorem fixedMap_smul (S : Subgroup G) (C : Rep k G) (n : ℕ) (g : G)
     ext s
     change (s : G) = g * s * g⁻¹
     rw [hg s s.2, mul_inv_cancel_right]
-  have key : ∀ (f : S →* G) (_ : S.subtype = f) (φ : Rep.trivial k S k ⟶ (Action.res _ f).obj C),
+  have key : ∀ (f : S →* G) (_ : S.subtype = f) (φ : Rep.trivial k S k ⟶ (Rep.res f C)),
       φ.hom.hom (1 : k) = (y : C) → (groupHomology.map S.subtype (fixedHom S C y) n).hom z =
         (groupHomology.map f φ n).hom z := by
     rintro _ rfl φ hφ

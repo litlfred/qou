@@ -32,8 +32,8 @@ theorem mem_of_ι (S : Subalgebra k U) (h : ∀ x : L, UniversalEnvelopingAlgebr
     a ∈ S := by
   let f : L →ₗ⁅k⁆ S :=
     { toFun := fun x => ⟨UniversalEnvelopingAlgebra.ι k x, h x⟩
-      map_add' := fun x y => Subtype.ext (LieHom.map_add (UniversalEnvelopingAlgebra.ι k) x y)
-      map_smul' := fun r x => Subtype.ext (LieHom.map_smul (UniversalEnvelopingAlgebra.ι k) r x)
+      map_add' := fun x y => Subtype.ext (map_add (UniversalEnvelopingAlgebra.ι k) x y)
+      map_smul' := fun r x => Subtype.ext (map_smul (UniversalEnvelopingAlgebra.ι k) r x)
       map_lie' := fun {x y} => Subtype.ext (LieHom.map_lie (UniversalEnvelopingAlgebra.ι k) x y) }
   have e : S.val.comp (UniversalEnvelopingAlgebra.lift k f) = AlgHom.id k U :=
     UniversalEnvelopingAlgebra.hom_ext k (LieHom.ext fun x =>

@@ -9,6 +9,7 @@ import Mathlib.RingTheory.Bialgebra.Basic
 import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Data.ENat.Monoid
 
 /-!
 # Definitions of the 2005 thesis

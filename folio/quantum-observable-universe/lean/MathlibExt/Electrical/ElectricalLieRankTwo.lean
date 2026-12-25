@@ -287,8 +287,8 @@ theorem gl2_hom_apply {S : Type*} [CommRing S] [Algebra R S] (φ : Module.End R 
           (LinearMap.inl R R R).comp (LinearMap.snd R R R)⁆ := by
     ext <;> simp [Ring.lie_def]
   conv_lhs => rw [hT]
-  rw [LieHom.map_add, LieHom.map_add, LieHom.map_add, LieHom.map_smul, LieHom.map_smul,
-    LieHom.map_smul, LieHom.map_smul, h12, h21, h22]
+  rw [map_add, map_add, map_add, map_smul, map_smul,
+    map_smul, map_smul, h12, h21, h22]
   simp
 
 /-- Lemma 5.4 needs `2` to be invertible: the electrical Lie algebra of type `B₂` over a commutative
