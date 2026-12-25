@@ -139,3 +139,23 @@ Source notes from the translators (translated as written, for the author):
 - Source: the "Slot totality" remark was wrong. Its series $\sum x^k/(k[k]_{q_0})$ has radius $q_0 > 1$, not $q_0^{-1}$, so $x = 1$ is inside the disc. The stated $\Xi_{48}(1) = 5.29\dots$ and $f(1) = 0.3497\dots$ were also wrong. Checked at 50 digits: $\Xi(1) = 51.2598977376\dots$ (series = product), $f(1) = 0.8230513145\dots$. The remark and its audit line are corrected.
 - Source: the "same bracket argument" sentence now follows the lemma, whose proof is the bracket argument, instead of the remark.
 - Translations: the changed paragraphs are retranslated. 10 of the 11 minor drifts are fixed; ar "two-strand volume constraint" already read "volume" (back-translator's paraphrase). Terms unified: es "elección nominal", fr "cofin", ar جذريات for radicals.
+
+## Addendum 2026-12-19: re-translation after main changed four source blocks
+
+While this branch was open, main edited four blocks in `quantum-observable-universes`: `categorical-action-notation-su2.md`, `q-gaussian-obstruction-at-q0.md`, `q-gaussian-obstruction-at-q0-proof.md` and `vertex-operator.md`. That removed 11 msgids and added 11. Each new segment pairs one-to-one with a removed one. Four were mechanical ($q_0 \to q$ in math). Seven were prose edits: the Heilermann clause, "this step is argued here and not formalised", "for every real $q > 1$", "possible substitutes, not established here", "real $q > 1$" and the vacuum vector $v_{\mathrm{vac}}$. All 55 new msgstrs (11 × ar, es, fr, ru, zh) were rewritten from the earlier translation of the paired segment, and the `.pot` and five `.po` entries were replaced in place.
+
+Mechanical QA, run: the token gate (math, `\cite`, `{#anchor}`, `:defterm`/`:refterm` byte-identical to the source) gave 0 failures on 55. `translation-drift.ts --check` reported 0 newly drifted. `check-translation-catalogue.ts` passed. Every msgid the extractor yields for the four blocks is present in the `.pot` and translated in all five locales.
+
+Blind round trip: a back-translator saw only the 55 target texts, with opaque ids, shuffled and with no English. An adjudicator then compared each back-translation with the English source. Result: 43 ok, 11 minor, 1 major.
+
+- ar, `q-gaussian-obstruction-at-q0-proof` Step 4 (major): the hedge "(this step is argued here and not formalised)" came back as "proven here in prose". Fixed: يُستدَلّ عليها هنا بالحجة ولم تُصَغ صوريًا.
+- ar, `categorical-action-notation-su2` (minor): "the diagonal matrix coefficients of $T$" read as "the coefficients of the diagonal matrix". Fixed: المعاملات القطرية لمصفوفة $T$.
+- ar (minor): "$q$-Gaussian" and "$q$-Fock space" were paraphrased as "with $q$". Logged, not changed.
+- ru (minor): "equivalently" read as "which is equivalent to", and "Fock-space construction" as "Fock construction". Logged, not changed.
+- zh (minor): "Hankel determinants" came back singular, and "a measure" as "the measure". Logged, not changed.
+- ar (minor): an added "So" before the moment-sequence sentence. Logged, not changed.
+- es, fr, zh (minor): "wall" came back as "boundary" or "barrier". These are the catalogue's existing renderings. Logged, not changed.
+- ru (minor): "at $p$" came back as "at the point $p$". Logged, not changed.
+- ar, ru (minor): "translation operator" came back as "shift operator". Logged, not changed.
+
+Every version of "for every real $q > 1$", "iff $-1 \le q \le 1$" and "not established here" came back intact in all five locales.
