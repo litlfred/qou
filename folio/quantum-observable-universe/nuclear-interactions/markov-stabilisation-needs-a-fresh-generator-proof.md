@@ -15,6 +15,6 @@ $$
   = -\frac{q^4 + q^2 + 1}{(q^2+1)^2},
 $$
 
-using $(q^2 - 1)(q^2 + 1) = q^4 - 1$. The numerator factors as $q^4 + q^2 + 1 = (q^2 - q + 1)(q^2 + q + 1)$, and each factor is a sum of a square and a positive constant, $q^2 \pm q + 1 = (q \pm \tfrac12)^2 + \tfrac34$. So the numerator is positive for every real $q$, and $z^2 - hz - 1 < 0$ for every $q > 0$. The equation $z^2 = hz + 1$ never holds at this $z$, and stabilisation at a repeated generator fails for every value of the aether parameter.
+using $(q^2 - 1)(q^2 + 1) = q^4 - 1$. The numerator factors as $q^4 + q^2 + 1 = (q^2 - q + 1)(q^2 + q + 1)$, and each factor is a sum of a square and a positive constant, $q^2 \pm q + 1 = (q \pm \tfrac12)^2 + \tfrac34$. So the numerator is positive for every real $q$, and $z^2 - hz - 1 < 0$ for every $q > 0$. The equation $z^2 = hz + 1$ never holds at this $z$, and stabilisation at a repeated generator fails for every value of the aether deformation parameter.
 
 **What this says about words.** The failure is a statement about the shape of the word: stabilisation may be used to peel off a generator only when that generator does not already occur in what remains. Nothing in the argument depends on which element $a\,\sigma + b\,\mathbf{1}$ is placed at the interface, because the obstruction is computed on $\sigma$ alone.

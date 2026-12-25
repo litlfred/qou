@@ -76,7 +76,14 @@ evaluated at QOU's `g_A_Bor`, `f_pi`, `f_K / f_pi`, `m_K`, `m_eta8`, `Lambda_bag
 | `QOU`-NLO `f_K`, degenerate baryon multiplet | `26.909` | `-1.87σ` |
 | `QOU`-NLO `f_K`, physical Wave-19 splittings | `16.852` | `-3.18σ` |
 
-*Current ρ (relabel note).* With `ρ = 24.0173`, `f_s(K) = 0.960028` and `f_s(η₈) = 0.979606`, smaller by factors `0.995327` and `0.997616`. If `sig_s` is a positive combination of the `f_s(M)` terms as above, each arm moves down by between `0.24 %` and `0.47 %`: `36.61–36.70`, `22.99–23.05`, `26.78–26.84`, `16.77–16.81 MeV`. The probe was not re-run.
+*Current ρ (relabel note).* With `ρ = 2[3]_{q₀}[4]_{q₀} − 1 = 24.0173`, `f_s(K) = 0.960028` and `f_s(η₈) = 0.979606`. Recomputed from this probe's witness channels (`computations/probes/retired_rho_relabel_2026_12_25/`):
+
+| QOU `SU(3)` CBM Arm (`R_Bor`), current ρ | `sig_s^QOU` (MeV) | Pull vs Lattice (`41.3 ± 7.7 MeV`) |
+| --- | --- | --- |
+| `SU(3)`-LO `f_pi`, degenerate baryon multiplet | `36.616` | `-0.61σ` |
+| `SU(3)`-LO `f_pi`, physical Wave-19 splittings | `22.999` | `-2.38σ` |
+| `QOU`-NLO `f_K`, degenerate baryon multiplet | `26.787` | `-1.88σ` |
+| `QOU`-NLO `f_K`, physical Wave-19 splittings | `16.776` | `-3.18σ` |
 
 **Honest Physics Accounting:** The degenerate `SU(3)`-LO kaon+eta cloud (`36.78 MeV`, `-0.59σ`) matches lattice QCD directly, while inserting physical Wave-19 hyperon splittings (`23.10 MeV`) or NLO `f_K > f_pi` (`16.85–26.91 MeV`) suppresses the meson-cloud-only contribution by `1.37×–2.18×`, cleanly exposing the `~14–18 MeV` OZI-violating gluonic strange-sea core contribution not captured by meson loops alone.
 

@@ -8,6 +8,7 @@ import MathlibExt.QCharacter
 # QOU.QBeta.BirkhoffAmplitudeE — CONSTRUCTING the C1 Birkhoff cross-ratio that carries the A=3 amplitude `E`; the precise next WALL is its VALUE.
 
 **Scope (read this first).**  `QOU.QBeta.A3AntiSelfAdjointLift` (merged #4611) bracketed the
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 A=3 Δ_λ magnitude lift `r* = μ₃/c₃ ≈ 1.585` to EXACTLY ONE free real DOF — the
 anti-self-adjoint off-block amplitude `E` (`E ↦ factor` a bijection: `amplitude_injective`
 + `amplitude_surjective`).  Its sibling `QOU.QBeta.StokesAmplitudeE` (#4811) proved the

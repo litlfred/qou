@@ -1,6 +1,6 @@
 The [muon relation](#conj:muon-lepton-relation) carries the factor $1/\hbar_q^{2}$, with $\hbar_q = 1 - q^{-1}$. This remark shows that the factor is what one gets by summing the squared angular momentum of the $\hbar_q$ chart over the quadrant $\mathbb{N}^2$, applied to a volume function. The quadrant is a cone that the monodromy of the electron–muon connector preserves. It also says which step is proved and which is not.
 
-**Angular momentum in the $\hbar_q$ chart.** Write $p = q^{-1}$ and let $\Delta_p F(x) = F(x) - F(px)$ be the $q$-difference of step $\hbar_q$ ([aether parameter](#def:aether-parameter)). The Jackson rotation generator $\theta_p = \Delta_p/\hbar_q$ is the $\hbar_q$-chart version of $x\,d/dx$. On a monomial it acts by the Jackson integer,
+**Angular momentum in the $\hbar_q$ chart.** Write $p = q^{-1}$ and let $\Delta_p F(x) = F(x) - F(px)$ be the $q$-difference of step $\hbar_q$ ([aether deformation parameter](#def:aether-parameter)). The Jackson rotation generator $\theta_p = \Delta_p/\hbar_q$ is the $\hbar_q$-chart version of $x\,d/dx$. On a monomial it acts by the Jackson integer,
 
 $$
   \theta_p\, x^{m} = [m]_p\, x^{m}, \qquad [m]_p = 1 + p + \cdots + p^{m-1},

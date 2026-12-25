@@ -640,11 +640,10 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightBranching.lean": {
-   "field-class": 5
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightMarkovCorner.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightTwoRowNonzero.lean": {
    "field-class": 1
@@ -678,8 +677,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QIntegerCanonical.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "HeckeTemperleyLieb/QJucysMurphy.lean": {
    "field-class": 1
@@ -751,7 +749,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SymmetrySignAmGm.lean": {
-   "field-class": 5
+   "field-class": 3
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
    "field-class": 8,
@@ -770,7 +768,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/WenzlWeightVanishing.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean": {
    "field-class": 3
@@ -1344,8 +1342,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/AdditiveConnectionMixedResidueZero.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/AltCharShiftMultiset.lean": {
    "field-class": 2
@@ -1439,8 +1436,7 @@
    "field-class": 5
   },
   "QOU/MassTheory/FourOneAPolynomialFromGluing.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
    "field-class": 2,
@@ -1538,8 +1534,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/NeutronOwnIdentity.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/NucleonSectorBurnsideCount.lean": {
    "field-class": 1
@@ -2000,8 +1995,7 @@
    "field-tactic": 1
   },
   "QOU/StandardModel/ChargeConjugationTrace.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/StandardModel/ColourBridgeObstructions.lean": {
    "field-class": 1
@@ -2009,10 +2003,6 @@
   "QOU/StandardModel/CompositeT29ThresholdInstability.lean": {
    "field-class": 4,
    "field-tactic": 29
-  },
-  "QOU/StandardModel/ElectronWordTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 3
   },
   "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
    "field-class": 14,
@@ -2032,13 +2022,6 @@
   "QOU/StandardModel/HopfFramingAndHirzebruchDefect.lean": {
    "field-class": 1
   },
-  "QOU/StandardModel/IotaEvenMass.lean": {
-   "field-class": 1
-  },
-  "QOU/StandardModel/IotaOddTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
    "field-class": 3,
    "field-tactic": 2
@@ -2052,10 +2035,6 @@
    "field-tactic": 3
   },
   "QOU/StandardModel/PhotonAssertions.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
-  "QOU/StandardModel/PhotonElectronTrace.lean": {
    "field-class": 1,
    "field-tactic": 3
   },
@@ -2082,9 +2061,6 @@
    "field-class": 1
   },
   "QOU/StandardModel/ThetaQcdFramingCp.lean": {
-   "field-class": 1
-  },
-  "QOU/StandardModel/TorusFamilyTrace.lean": {
    "field-class": 1
   },
   "ToricConicOpt/ConfinementLayerTower.lean": {

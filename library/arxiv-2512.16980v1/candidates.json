@@ -1,0 +1,68 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-2512.16980v1",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "902519c703f3aea59dab6154d7e651b066e2d332078df4a28f7ecc57a25b7704",
+    "file": "arxiv-2512.16980v1.pdf"
+  },
+  "provenance": {
+    "title": "The anomalous magnetic moment of the muon: status and perspectives",
+    "authors": "David W. Hertzog, Martin Hoferichter",
+    "document_number": "arXiv:2512.16980v1",
+    "url": "https://arxiv.org/abs/2512.16980"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "lepton",
+    "rationale": "Review after the final FNAL Muon g-2 result (124 ppb) and the second Theory Initiative White Paper: the experimental campaign, the SM prediction (which needs about a fourfold improvement), and what a sub-124-ppb experiment would need. Comparison-boundary source for QOU's muon g-2 audit (PR 15587) and the 211 ppb m_mu gap; numbers stay out of proofs."
+  },
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "result": 2
+    },
+    "formalization_candidates": 0
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "The final FNAL measurement reaches 124 ppb; the SM prediction must improve by a factor of about four to match it.",
+      "section_file": null,
+      "section_title": "Sec. 1, abstract",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "measurement",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Comparison value only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Status of the hadronic vacuum polarisation (data-driven versus lattice) and light-by-light contributions after White Paper 2.",
+      "section_file": null,
+      "section_title": "Secs. 3-4",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "measurement",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Comparison only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

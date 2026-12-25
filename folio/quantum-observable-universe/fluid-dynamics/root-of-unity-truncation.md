@@ -7,7 +7,7 @@
 and
 [Regularity breakdown at $q = 1$ and a discretely self-similar blow-up scenario](#conj:regularity-breakdown).**
 
-Let $(\mathbf{C}, A, \tau)$ be a QOU with aether parameter $q$ not a root of unity ([QOU axiom](#def:aether-parameter)). As $q \to 1$ through the roots of unity $q = e^{i\pi/\kappa}$, the representation category truncates to a finite modular tensor category; any singular behaviour in the model can arise only in the $\kappa \to \infty$ accumulation. Within this conditional anti-parallel vortex-pair model with core aspect ratio $\kappa(t)$:
+Let $(\mathbf{C}, A, \tau)$ be a QOU with aether deformation parameter $q$ not a root of unity ([QOU axiom](#def:aether-parameter)). As $q \to 1$ through the roots of unity $q = e^{i\pi/\kappa}$, the representation category truncates to a finite modular tensor category; any singular behaviour in the model can arise only in the $\kappa \to \infty$ accumulation. Within this conditional anti-parallel vortex-pair model with core aspect ratio $\kappa(t)$:
 
 $$
   \boxed{
