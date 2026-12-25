@@ -12,18 +12,19 @@ import QOU.Core.SignTwistCosets
 
 Exact group theory over the Eisenstein integers `ℤ[ω]` (`EisensteinRing ℤ`, `ω² = -1 - ω`), for
 the cover argument `4 · Vol(4₁) = Vol(N) = 2 · Vol(M_V)` (`M_V = m203`, `N = L10n46`).
-Rebases/continues PR #13533 without uncached `Mathlib.Algebra.QuadraticAlgebra` and with the
-final transfer stated basis-free over `Module.End K (Fin 2 → K)` (zero `Matrix`, zero `Field`,
-zero `ℝ`, zero baseline edits).
+Self-contained (no uncached `Mathlib.Algebra.QuadraticAlgebra`), ring-level throughout (zero
+`Matrix`, zero `Module.End`, zero `Field`, zero `ℝ`).
 
 * `EisensteinRing R`: self-contained commutative ring `R[ω]/(ω² + ω + 1)` over any `[CommRing R]`.
 * `SQ = unitary ℍ[Eis, 0, 1, −ω]`: basis-free `SL(2, ℤ[ω])` carrying the universal Riley pair.
 * `Γ₀ = Γ₁ ∩ B(1 − ω)` has index `4` in `Γ₁` (`index_four`); `τE` normalizes `Γ₀` (`conj_mem_Γ₀`);
   `±τE ∉ Γ₁` (`τE_not_mem`, via 320-element closure mod 4); `Γ₀'` has index `2` in `ΓV`
   (`index_two`) and excludes `-1` (`neg_one_not_mem_Γ₀'`).
-* `Transfer` (`pairEnd`, `ψEnd`, `det_ψEnd`, `φEnd`, `φEnd_injective`, `cover_data_end`):
-  transfers the entire cover data along any injective `ι : Eis →+* K` into
-  `(Module.End K (Fin 2 → K))ˣ` with `LinearMap.det = 1`, with zero `Matrix` uses.
+* `Transfer` (`rileyCoord`, `rileyEntry`, `rileyEntry_det`, `rileyEntry_mul`,
+  `rileyEntry_injective`, `rileyEntry_holE`): Riley's four coordinates of `u ∈ SQ`, read along
+  any ring map `ι : Eis →+* K`; they multiply as a `2 × 2` array, have determinant `nrd u = 1`,
+  determine `u` when `ι` is injective, and send Riley's meridians to `[[1, 1], [0, 1]]`,
+  `[[1, 0], [ι c, 1]]`.
 
 -- Ref: [riley1975]; [thurston1978] Ch. 4
 -/
@@ -609,6 +610,92 @@ theorem Γ₀_pm' (g : SQ) (h : g ∈ Γ₀) : g ∈ Γ₀' ∨ -g ∈ Γ₀' :=
 theorem neg_one_not_mem_Γ₀' : (-1 : SQ) ∉ Γ₀' :=
   SignTwistCosets.z_not_mem_twist neg_one_not_mem_Γ₁π
 
-/-! ## Transfer along an injective ring map `ℤ[ω] → K` -/
+/-! ## Transfer along an injective ring map `ℤ[ω] → K`
+
+Riley's coordinates of a quaternion `q ∈ ℍ[ℤ[ω], 0, 1, c]`: the four entries
+`[[re + imI, imJ + imK], [c · imJ, re]]` of its image under Riley's pair (`i ↦ e₀₀`, `j ↦ e₀₁ + c e₁₀`),
+read through a ring map `ι : ℤ[ω] → K`. Ring-level: no `Module.End`, no `Matrix`, no field. -/
+
+section Transfer
+
+variable {K : Type*} [CommRing K] (ι : Eis →+* K)
+
+theorem ι_cE_sq : ι cE ^ 2 - ι cE + 1 = 0 := by
+  rw [← map_pow, ← map_sub, ← map_one ι, ← map_add, cE_sq, map_zero]
+
+/-- Riley's coordinates of `q` over `ℤ[ω]`. -/
+def rileyCoord (q : QE) (i j : Fin 2) : Eis :=
+  if i = 0 then (if j = 0 then q.re + q.imI else q.imJ + q.imK)
+  else (if j = 0 then cE * q.imJ else q.re)
+
+/-- Riley's coordinates multiply as a `2 × 2` array: the coordinates are a ring map. -/
+theorem rileyCoord_mul (a b : QE) (i j : Fin 2) :
+    rileyCoord (a * b) i j =
+      rileyCoord a i 0 * rileyCoord b 0 j + rileyCoord a i 1 * rileyCoord b 1 j := by
+  fin_cases i <;> fin_cases j <;>
+    simp [rileyCoord, QuaternionAlgebra.re_mul, QuaternionAlgebra.imI_mul,
+      QuaternionAlgebra.imJ_mul, QuaternionAlgebra.imK_mul] <;> ring
+
+/-- The `(i, j)` Riley coordinate of `u ∈ SQ`, read in `K` along `ι`. -/
+def rileyEntry (u : SQ) (i j : Fin 2) : K := ι (rileyCoord (u : QE) i j)
+
+/-- **The Riley determinant of `u` is the reduced norm of `u`, which is `1`.** -/
+theorem rileyEntry_det (u : SQ) :
+    rileyEntry ι u 0 0 * rileyEntry ι u 1 1 - rileyEntry ι u 0 1 * rileyEntry ι u 1 0 = 1 := by
+  have h := congrArg ι (nrd_SQ u)
+  rw [nrd_apply] at h
+  simp only [rileyEntry, rileyCoord, ← map_mul, ← map_sub, ← map_one ι]
+  rw [← h]
+  congr 1
+  simp
+  ring
+
+/-- Entries of a product. -/
+theorem rileyEntry_mul (a b : SQ) (i j : Fin 2) :
+    rileyEntry ι (a * b) i j =
+      rileyEntry ι a i 0 * rileyEntry ι b 0 j + rileyEntry ι a i 1 * rileyEntry ι b 1 j := by
+  show ι (rileyCoord ((a : QE) * (b : QE)) i j) = _
+  rw [rileyCoord_mul, map_add, map_mul, map_mul]
+  rfl
+
+theorem rileyEntry_one (i j : Fin 2) : rileyEntry ι 1 i j = if i = j then 1 else 0 := by
+  fin_cases i <;> fin_cases j <;> simp [rileyEntry, rileyCoord]
+
+theorem rileyEntry_neg_one (i j : Fin 2) :
+    rileyEntry ι (-1) i j = -(if i = j then 1 else 0) := by
+  fin_cases i <;> fin_cases j <;>
+    simp [rileyEntry, rileyCoord, unitary.coe_neg, OneMemClass.coe_one]
+
+/-- The entries determine the element, when `ι` is injective. -/
+theorem rileyEntry_injective (hι : Function.Injective ι) {a b : SQ}
+    (h : ∀ i j, rileyEntry ι a i j = rileyEntry ι b i j) : a = b := by
+  have e00 := h 0 0; have e01 := h 0 1; have e10 := h 1 0; have e11 := h 1 1
+  simp only [rileyEntry, rileyCoord, Fin.isValue, if_true, one_ne_zero, if_false]
+    at e00 e01 e10 e11
+  simp only [map_add, map_mul] at e00 e01 e10 e11
+  have hu := mul_one_sub_eq (ι_cE_sq ι)
+  have hJ : ι (a : QE).imJ = ι (b : QE).imJ := by
+    linear_combination (1 - ι cE) * e10 - (ι (a : QE).imJ - ι (b : QE).imJ) * hu
+  apply Subtype.ext
+  apply QuaternionAlgebra.ext
+  · exact hι e11
+  · exact hι (by linear_combination e00 - e11)
+  · exact hι hJ
+  · exact hι (by linear_combination e01 - hJ)
+
+/-- **Riley's meridians in coordinates:** `x ↦ [[1, 1], [0, 1]]`, `y ↦ [[1, 0], [ι c, 1]]`. -/
+theorem rileyEntry_holE :
+    (rileyEntry ι (holE (PresentedGroup.of 0)) 0 0 = 1 ∧
+      rileyEntry ι (holE (PresentedGroup.of 0)) 0 1 = 1 ∧
+      rileyEntry ι (holE (PresentedGroup.of 0)) 1 0 = 0 ∧
+      rileyEntry ι (holE (PresentedGroup.of 0)) 1 1 = 1) ∧
+    (rileyEntry ι (holE (PresentedGroup.of 1)) 0 0 = 1 ∧
+      rileyEntry ι (holE (PresentedGroup.of 1)) 0 1 = 0 ∧
+      rileyEntry ι (holE (PresentedGroup.of 1)) 1 0 = ι cE ∧
+      rileyEntry ι (holE (PresentedGroup.of 1)) 1 1 = 1) := by
+  refine ⟨?_, ?_⟩ <;>
+    simp [rileyEntry, rileyCoord, coe_holE_of0, coe_holE_of1, letterQ]
+
+end Transfer
 
 end QOU.Core.RileyFigureEightCover

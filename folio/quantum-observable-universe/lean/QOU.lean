@@ -2741,7 +2741,6 @@ import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
 import QOU.Core.RileyFigureEightCover
-import QOU.Core.RileyFigureEightCoverEnd
 import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyPoincareWords
 import QOU.Core.SignTwistCosets
