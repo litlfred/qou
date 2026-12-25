@@ -100,7 +100,7 @@ def main() -> int:
 
     # ---- [1] DERIVE q* as the simple zero, bracketed between the anchors -------
     print("\n [1] q* = simple zero of S (findroot, midpoint start between anchors)")
-    q_star = mp.findroot(S, (q_pr + q_mu) / 2)
+    q_star = mp.findroot(S, (q_pr + q_mu) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     qstar_resid = abs(S(q_star))
     print(f"      q* = {mp.nstr(q_star,50)}")
     print(f"      S(q*) residual = {mp.nstr(qstar_resid,6)}   (< 1e-40: {qstar_resid < mp.mpf('1e-40')})")

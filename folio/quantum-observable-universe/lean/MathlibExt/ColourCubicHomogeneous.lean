@@ -35,10 +35,10 @@ identities:
   **not** a branch point (over any ring where `16` and `z` are nonzero divisors, e.g. a field of
   characteristic 0).
 
-Base ring §7c: everything is a `CommRing` identity except the last corollary (`Field`, `CharZero`).
+Base ring §7c: everything is a `CommRing` identity except the last corollary (`NoZeroDivisors`, `CharZero`).
 
 -- Ref: [leitner2026] computations/probes/colour_cubic_braid_monodromy_probe.py
--- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/hecke-monodromy-step-two.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/mass-archimedean-realisation/hecke-monodromy-step-two.md
 -/
 
 namespace ColourCubicHomogeneous
@@ -142,16 +142,16 @@ theorem colourDiscriminantHom_smul (t z w : R) :
 
 end Generic
 
-section Field
+section Infinity
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [NoZeroDivisors K] [CharZero K]
 
-/-- **Infinity is not a branch point.** Over a field of characteristic 0, the point
+/-- **Infinity is not a branch point.** Over a ring of characteristic 0 without zero divisors, the point
 `[z : 0]` with `z ≠ 0` (the affine `z = ∞`) is not a root of `D`. -/
 theorem infinity_not_branch_point {z : K} (hz : z ≠ 0) : colourDiscriminantHom z 0 ≠ 0 := by
   rw [colourDiscriminantHom_infinity]
   exact mul_ne_zero (by norm_num) (pow_ne_zero 6 hz)
 
-end Field
+end Infinity
 
 end ColourCubicHomogeneous

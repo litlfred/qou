@@ -13,9 +13,9 @@ assuming only fundamental domains for Riley's `4₁` group (`FigureEightFundamen
 for `ΓVℂ` (`MappingTorusLetterFundamentalDomain`). Both are instances of Poincaré's polyhedron
 theorem; neither is formalized.
 
-**Proof.** The cover data is the theorem `cover_data` of `QOU.Core.RileyFigureEightCover`,
-exact over `ℤ[ω]`: `Γ₀` has index `4` in Riley's group (congruence mod `1 − ω`), `τ` normalizes
-`Γ₀` (Schreier's lemma, `16` exact matrix identities), `τ² ∈ −Γ₀`, `±τ ∉ Γ₁` (the image of
+**Proof.** The cover data is that of `QOU.Core.RileyFigureEightCover`, exact over `ℤ[ω]`
+(basis-free, norm-one split quaternions), carried into `SL(2, ℂ)` by `φC`: `Γ₀` has index `4` in Riley's group (congruence mod `1 − ω`), `τ` normalizes
+`Γ₀` (Schreier's lemma), `τ² ∈ −Γ₀`, `±τ ∉ Γ₁` (the image of
 `Γ₁` in `SL(2, ℤ[ω]/4)` has `320` elements and misses `±τ`), and the sign twist
 `Γ₀' = ±Γ₀ ∩ Γ₁(1 − ω)` has index `2` in `ΓV`. These give the `MappingTorusLetterCover`
 instance, and `quotientVolume_mappingTorusLetter` gives the volume.
@@ -45,26 +45,30 @@ class MappingTorusLetterFundamentalDomain : Prop where
   exists_fd : ∃ D : Set (Fin 3 → ℝ), IsFundamentalDomain ΓVℂ D hypVolume
 
 instance [hF : MappingTorusLetterFundamentalDomain] : MappingTorusLetterCover ΓVℂ := by
-  obtain ⟨hι, hR⟩ := mappingTorusLetter_groups
-  obtain ⟨h₁, h₂, hpm', hpm, hneg, hc₁, hc₂⟩ := cover_data ιC hι
+  obtain ⟨hφ, hn, hR⟩ := mappingTorusLetter_groups
+  have hneg : ∀ {H L : Subgroup SQ}, (∀ g ∈ L, g ∈ H ∨ -g ∈ H) →
+      ∀ g ∈ L.map φC, g ∈ H.map φC ∨ -g ∈ H.map φC := fun h g hg => by
+    simpa [neg_one_mul] using QOU.Core.SignTwistCosets.map_or_mul φC hn
+      (fun g hg => by simpa [neg_one_mul] using h g hg) g hg
+  have hc₁ := QOU.Core.SignTwistCosets.existsUnique_map hφ (fun i => (g₁ i : SQ))
+    (H := Γ₀) (L := Γ₁) (fun γ hγ => index_four ⟨γ, hγ⟩)
+  have hc₂ := QOU.Core.SignTwistCosets.existsUnique_map hφ (fun i => (g₂ i : SQ))
+    (H := Γ₀') (L := ΓV) (fun γ hγ => index_two ⟨γ, hγ⟩)
   refine ⟨?_, ?_⟩
-  · -- `ΓVℂ ⊆ ±Γ₄₁ · φ(g₂ i)`: the image of `Γ₄₁ × Fin 2 × Bool`, and `Γ₄₁` is countable
-    -- as the image of the finitely presented knot group.
-    let F : rileyGroup₄₁ × Fin 2 × Bool → SL2C := fun x =>
-      (if x.2.2 then -(x.1 : SL2C) else x.1) * φK ιC (g₂ x.2.1)
-    have hsub : (ΓVℂ : Set SL2C) ⊆ Set.range F := by
-      intro γ hγ
-      obtain ⟨i, hi, -⟩ := hc₂ γ hγ
-      rcases hpm' _ hi with h | h
-      · exact ⟨(⟨_, hR ▸ h₁ h⟩, i, false), by simp [F]⟩
-      · exact ⟨(⟨_, hR ▸ h₁ h⟩, i, true), by simp [F]⟩
-    exact ((Set.countable_range F).mono hsub).to_subtype
+  · -- `ΓVℂ` is the image of the countable group `SQ`.
+    have hsub : (ΓVℂ : Set SL2C) ⊆ Set.range φC := by
+      rintro _ ⟨a, -, rfl⟩; exact ⟨a, rfl⟩
+    exact ((Set.countable_range φC).mono hsub).to_subtype
   · obtain ⟨D, hD⟩ := hF.exists_fd
-    have hmem₁ : ∀ i, φK ιC (g₁ i) ∈ rileyGroup₄₁ := fun i => by
+    have hmem₁ : ∀ i, φC (g₁ i) ∈ rileyGroup₄₁ := fun i => by
       rw [hR]; exact Subgroup.mem_map_of_mem _ (g₁ i).2
-    have hmem₂ : ∀ i, φK ιC (g₂ i) ∈ ΓVℂ := fun i => Subgroup.mem_map_of_mem _ (g₂ i).2
-    refine ⟨Γ₀ℂ, Γ₀'ℂ, D, hD, hR ▸ h₁, h₂, hpm', hpm, hneg, fun i => ⟨_, hmem₁ i⟩,
-      fun i => ⟨_, hmem₂ i⟩, fun γ => hc₁ γ (hR ▸ γ.2), fun γ => hc₂ γ γ.2⟩
+    have hmem₂ : ∀ i, φC (g₂ i) ∈ ΓVℂ := fun i => Subgroup.mem_map_of_mem _ (g₂ i).2
+    refine ⟨Γ₀ℂ, Γ₀'ℂ, D, hD, hR ▸ Subgroup.map_mono inf_le_left,
+      Subgroup.map_mono Γ₀'_le_ΓV, hneg Γ₀'_pm, hneg Γ₀_pm', ?_,
+      fun i => ⟨_, hmem₁ i⟩, fun i => ⟨_, hmem₂ i⟩, fun γ => hc₁ γ (hR ▸ γ.2),
+      fun γ => hc₂ γ γ.2⟩
+    rw [← hn]
+    exact QOU.Core.SignTwistCosets.not_mem_map hφ neg_one_not_mem_Γ₀'
 
 /-- **`Vol(H³/ΓVℂ) = 2 · Vol(4₁)`**, for the explicit group `ΓVℂ` of `M_V`. -/
 theorem quotientVolume_ΓVℂ [FigureEightFundamentalDomain] [MappingTorusLetterFundamentalDomain] :

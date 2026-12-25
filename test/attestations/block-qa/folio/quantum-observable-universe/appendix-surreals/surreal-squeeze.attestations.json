@@ -325,6 +325,23 @@
         "reviewed_at": "2026-12-07T23:55:41.495Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "notes": "surreal_squeeze_nonarchimedean: for any ordered field F with strictly monotone ι: R->F and positive infinitesimal ε (ε < ι r for all r>0), ε^3 < (ι δ)^2 ε^-1 for every real δ>0. Faithful generalisation of the R(ε) statement; library proof reduces to ε^4 < δ^2 exactly as the narrative does. Sorry-free, standard axioms. Note: the sibling surreal-squeeze.lean declares the same fully-qualified name (same statement), so lean.ref is ambiguous between two files."
+      },
+      {
+        "field_hash": {
+          "md": "7b10aa35481a",
+          "ts": "69131d195da3",
+          "lean": "34cbb80b1616"
+        },
+        "result": "pass",
+        "evidence": "QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean: in any ordered field with a strictly monotone R -> F and eps positive and below every positive real, eps^3 < (iota delta)^2 eps^-1 for real delta > 0; this covers R(eps) in No. Non-vacuous: surreal_squeeze_hyperreal instantiates it. The statement itself says delta is a standard real.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-no-decide-masking": [
@@ -687,6 +704,25 @@
         "reviewed_at": "2026-08-15T20:48:56.841Z",
         "reviewed_sha": "3e49f58e1fa5d5c2efdf9a964179fd4213f0194e",
         "evidence": "full-block read (agent:q04): no constructions of this category present"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7b10aa35481a",
+          "ts": "69131d195da3",
+          "lean": "34cbb80b1616"
+        },
+        "result": "pass",
+        "evidence": "QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean: in any ordered field with a strictly monotone R -> F and eps positive and below every positive real, eps^3 < (iota delta)^2 eps^-1 for real delta > 0; this covers R(eps) in No. Non-vacuous: surreal_squeeze_hyperreal instantiates it. The statement itself says delta is a standard real.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

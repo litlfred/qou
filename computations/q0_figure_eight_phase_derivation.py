@@ -98,7 +98,7 @@ def main():
     # digits before it reached the witness, while every existing use of
     # the float below is unchanged (bean qou-p77d).
     miss_pct_exact_mpf = fabs(miss_abs) / vol_41 * 100
-    miss_pct = float(miss_pct_exact_mpf)
+    miss_pct = miss_pct_exact_mpf
 
     print("=" * 70)
     print("q₀ DERIVATION: figure-eight phase = Vol(4₁)?")
@@ -110,7 +110,7 @@ def main():
     print(f"tr(ρ_{{(2,1)}}(4₁; q₀)) = {float(tr_at_q0):.15f}")
     print(f"θ = arccos(tr/2) = {float(theta_at_q0):.15f}")
     print(f"Vol(4₁)           = {float(vol_41):.15f}")
-    print(f"Miss: θ − Vol = {float(miss_abs):.6e} ({miss_pct:.4f}%)")
+    print(f"Miss: θ − Vol = {mp.nstr(miss_abs, 7)} ({mp.nstr(miss_pct, 6)}%)")
     print()
 
     # === Check: is the match good enough to attempt root-finding? ===
@@ -124,21 +124,21 @@ def main():
         try:
             q_derived = findroot(equation, q0, tol=mpf("1e-40"))
             q_diff = q_derived - q0
-            q_diff_ppb = float(fabs(q_diff) / q0 * 1e9)
+            q_diff_ppb = fabs(q_diff) / q0 * mpf("1e9")
 
             print(f"DERIVED q = {q_derived}")
             print(f"Known q₀  = {q0}")
-            print(f"Difference: {float(q_diff):.6e} ({q_diff_ppb:.1f} ppb)")
+            print(f"Difference: {mp.nstr(q_diff, 7)} ({mp.nstr(q_diff_ppb, 8)} ppb)")
             print()
 
             if q_diff_ppb < 1:
                 print("*** EXACT MATCH — q₀ is the UNIQUE solution of θ(q) = Vol(4₁) ***")
                 derivation_status = "exact"
             elif q_diff_ppb < 1000:
-                print(f"CLOSE MATCH — {q_diff_ppb:.1f} ppb deviation")
+                print(f"CLOSE MATCH — {mp.nstr(q_diff_ppb, 8)} ppb deviation")
                 derivation_status = "close"
             else:
-                print(f"APPROXIMATE — {q_diff_ppb:.0f} ppb deviation")
+                print(f"APPROXIMATE — {mp.nstr(q_diff_ppb, 8)} ppb deviation")
                 derivation_status = "approximate"
         except Exception as e:
             print(f"Root-finding failed: {e}")
@@ -146,7 +146,7 @@ def main():
             q_diff_ppb = None
             derivation_status = "failed"
     else:
-        print(f"Match too loose ({miss_pct:.1f}%) — not a viable derivation path")
+        print(f"Match too loose ({mp.nstr(miss_pct, 5)}%) — not a viable derivation path")
         q_derived = None
         q_diff_ppb = None
         derivation_status = "not_viable"
@@ -182,21 +182,21 @@ def main():
     wb.set_description(
         "Test whether θ(q₀) = Vol(4₁) where θ = arccos(tr(ρ_{(2,1)}(4₁;q))/2) "
         "is the spectral phase of the figure-eight on V_{(2,1)}. "
-        f"Result: {miss_pct:.4f}% miss at q₀. "
+        f"Result: {mp.nstr(miss_pct, 6)}% miss at q₀. "
         f"Derivation status: {derivation_status}."
     )
 
     wb.add_data("phase_at_q0", {
-        "tr_21": str(float(tr_at_q0)),
-        "theta": str(float(theta_at_q0)),
-        "vol_41": str(float(vol_41)),
-        "miss_pct": miss_pct,
+        "tr_21": fmt(tr_at_q0),
+        "theta": fmt(theta_at_q0),
+        "vol_41": fmt(vol_41),
+        "miss_pct": fmt(miss_pct),
     })
     if q_derived is not None:
         wb.add_data("root_finding", {
-            "q_derived": str(q_derived),
-            "q0_known": str(q0),
-            "diff_ppb": q_diff_ppb,
+            "q_derived": fmt(q_derived),
+            "q0_known": fmt(q0),
+            "diff_ppb": fmt(q_diff_ppb),
             "status": derivation_status,
         })
     wb.add_data("uniqueness", {

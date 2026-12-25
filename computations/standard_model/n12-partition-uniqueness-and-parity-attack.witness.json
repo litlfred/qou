@@ -1,0 +1,383 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T01:57:33.262995+00:00",
+  "commitSha": "42262b3be41c093a114870043f84a00b6af6f930",
+  "assertions": [
+    {
+      "name": "exhaustive_11_partitions_of_6_uniqueness",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "p(6)=11; strict+subsat=[[3,2,1]] globally unique without len=3; len3+subsat=[[3,2,1],[2,2,2]]"
+    },
+    {
+      "name": "sympy_exact_n12_algebraic_identities",
+      "computed": "9",
+      "expected": "9",
+      "passed": true,
+      "tolerance": "0",
+      "source": "9 exact SymPy polynomial identities over Q mod (q*qi - 1)"
+    },
+    {
+      "name": "z2_twist_parity_breaks_z_h_swap",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "m(W)=2 (even), m(Z)=3 (odd), m(H)=4 (even) uniquely separates H from Z in {3,4}"
+    },
+    {
+      "name": "all_4_patches_plancherel_f15_and_f4_custodial_locked",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "T222 < T321 < T411, 2 < P2 < P4 < P6 < P8, Y6 < Y8, mW^2 < mZ^2 < mH^2 across 4 patches"
+    },
+    {
+      "name": "max_algebraic_residual_below_1e_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "python-flint 110-dps algebraic identity residuals"
+    },
+    {
+      "name": "max_flint_arb_ball_radius_below_1e_95",
+      "computed": "9.6709537e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "python-flint 110-dps rigorous arb ball radius"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 204,
+  "computation": "n12-partition-uniqueness-and-parity-attack",
+  "scriptFile": "n12_partition_uniqueness_and_parity_probe.py",
+  "scriptHash": "320548eecffd",
+  "scriptCommitSha": "42262b3be41c093a114870043f84a00b6af6f930",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n12_partition_uniqueness_and_parity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n12_partition_uniqueness_and_parity_probe.py"
+  },
+  "description": "110/85-dps certified python-flint + SymPy witness for Hard-Root Attack #6 (N12): global 11-partition uniqueness of {1,2,3} without assuming len=3, complete 3-part Plancherel total order T222 < T321 < T411, Z<->H Z2 full-twist parity & F15 Yukawa separation, and unconditional custodial F4 quartic lock m_W^2 < m_Z^2 < m_H^2.",
+  "auditOnly": "docs/audits/2026-12-24-attack-n12-partition-uniqueness-and-parity.md",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 110,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "work_dps": 110,
+    "flint_dps": 110,
+    "output_dps": 85,
+    "partition_census": {
+      "total_partitions_of_6": 11,
+      "all_partitions": [
+        [
+          6
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          3,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "strict_and_subsaturating": [
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "len3_and_subsaturating": [
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "len3_all": [
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "z2_full_twist_parities": {
+        "W_T24_m2": 0,
+        "Z_T26_m3": 1,
+        "H_T28_m4": 0
+      }
+    },
+    "sympy_exact_checks": {
+      "T321_minus_T222_factored": true,
+      "T411_minus_T321_factored": true,
+      "P4_minus_P2_factored": true,
+      "P6_minus_P4_factored": true,
+      "P8_minus_P6_factored": true,
+      "plancherel_second_diff_convexity": true,
+      "Y8_minus_Y6_factored": true,
+      "F15_F11_dyadic_lock": true,
+      "q3_eq_3_plus_h_sq": true
+    },
+    "patches": [
+      {
+        "label": "proton_q0",
+        "q": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "P2": "2.04370620853252198940202",
+        "P4_W": "2.17673506679437625555841",
+        "P6_Z": "2.40490076180559871174098",
+        "P8_H": "2.73817555101231765877459",
+        "P10_sat": "3.19112561185023426372172",
+        "T222": "7.21470228541679613522295",
+        "T321": "7.31981137961229262607399",
+        "T411": "7.54459574543898677483854",
+        "T321_minus_T222": "0.105109094195496490851033",
+        "T411_minus_T321": "0.224784365826694148764558",
+        "Y6_Z": "2.02141411530818099609677",
+        "Y8_H": "2.83072926581003576851385",
+        "Y8_minus_Y6": "0.809315150501854772417080",
+        "q3_sq": "9.26414748385942023436245",
+        "G_ew": "0.548638355056654103",
+        "nine_G_ew": "4.93774519550988693",
+        "f4_margin_q3sq_minus_9G": "4.32640228834953331",
+        "f4_dominance_ratio_q3sq_over_9G": "1.87618986340",
+        "mH_tree_gev": "124.903376314338520",
+        "all_11_partition_traces": {
+          "6": "4.54133426005446576497491",
+          "5+1": "5.96028274092752528706043",
+          "4+2": "5.59602637365583297546270",
+          "4+1+1": "7.54459574543898677483854",
+          "3+3": "5.47635110202463531754918",
+          "3+2+1": "7.31981137961229262607399",
+          "3+1+1+1": "9.26838075139544642544983",
+          "2+2+2": "7.21470228541679613522295",
+          "2+2+1+1": "9.16327165719994993459880",
+          "2+1+1+1+1": "11.1118410289831037339746",
+          "1+1+1+1+1+1": "13.0604104007662575333505"
+        },
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "5.9085934e-109"
+      },
+      {
+        "label": "patch_105_100",
+        "q": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "P2": "2.00952947845804988662132",
+        "P4_W": "2.03820872479188198332999",
+        "P6_Z": "2.08631103726162764927890",
+        "P8_H": "2.15429480581774971023030",
+        "P10_sat": "2.24280788031820078060855",
+        "T222": "6.25893311178488294783671",
+        "T321": "6.27881456787125934283919",
+        "T411": "6.31922532990196474726853",
+        "T321_minus_T222": "0.0198814560863763950024821",
+        "T411_minus_T321": "0.0404107620307054044293366",
+        "Y6_Z": "0.892587446375604727714077",
+        "Y8_H": "1.20330634194278295172479",
+        "Y8_minus_Y6": "0.310718895567178224010709",
+        "q3_sq": "9.05726768170798175657262",
+        "G_ew": "0.548638355056654103",
+        "nine_G_ew": "4.93774519550988693",
+        "f4_margin_q3sq_minus_9G": "4.11952248619809483",
+        "f4_dominance_ratio_q3sq_over_9G": "1.83429223726",
+        "mH_tree_gev": "123.500879264617190",
+        "all_11_partition_traces": {
+          "6": "2.48499955243491623023556",
+          "5+1": "4.39090246899157065694832",
+          "4+2": "4.32911891757982842988745",
+          "4+1+1": "6.31922532990196474726853",
+          "3+3": "4.30858961163549942046060",
+          "3+2+1": "6.27881456787125934283919",
+          "3+1+1+1": "8.26892098019339566022027",
+          "2+2+2": "6.25893311178488294783671",
+          "2+2+1+1": "8.24903952410701926521779",
+          "2+1+1+1+1": "10.2391459364291555825989",
+          "1+1+1+1+1+1": "12.2292523487512918999799"
+        },
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "7.3722534e-109"
+      },
+      {
+        "label": "patch_111_100",
+        "q": "1.110000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "P2": "2.04372243324405486567649",
+        "P4_W": "2.17680138414500029679124",
+        "P6_Z": "2.40505538824979173507933",
+        "P8_H": "2.73846426601558914949219",
+        "P10_sat": "3.19160546484348286605155",
+        "T222": "7.21516616474937520523798",
+        "T321": "7.32032103841038118136276",
+        "T411": "7.54520823313348345963403",
+        "T321_minus_T222": "0.105154873661005976124775",
+        "T411_minus_T321": "0.224887194723102278271269",
+        "Y6_Z": "2.02184226160785720652629",
+        "Y8_H": "2.83137846038833259045320",
+        "Y8_minus_Y6": "0.809536198780475383926911",
+        "q3_sq": "9.26424625063311002814421",
+        "G_ew": "0.548638355056654103",
+        "nine_G_ew": "4.93774519550988693",
+        "f4_margin_q3sq_minus_9G": "4.32650105512322310",
+        "f4_dominance_ratio_q3sq_over_9G": "1.87620986580",
+        "mH_tree_gev": "124.904042121453708",
+        "all_11_partition_traces": {
+          "6": "4.54243580526624885076482",
+          "5+1": "5.96109280469435675751445",
+          "4+2": "5.59666085309327460113088",
+          "4+1+1": "7.54520823313348345963403",
+          "3+3": "5.47692853203117829898438",
+          "3+2+1": "7.32032103841038118136276",
+          "3+1+1+1": "9.26886841845059003986591",
+          "2+2+2": "7.21516616474937520523798",
+          "2+2+1+1": "9.16371354478958406374114",
+          "2+1+1+1+1": "11.1122609248297929222443",
+          "1+1+1+1+1+1": "13.0608083048700017807474"
+        },
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "9.6709537e-109"
+      },
+      {
+        "label": "patch_120_100",
+        "q": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "P2": "2.13444444444444444444444",
+        "P4_W": "2.55585308641975308641975",
+        "P6_Z": "3.32088197668038408779150",
+        "P8_H": "4.53238499936137783874409",
+        "P10_sat": "6.35324200528984572135007",
+        "T222": "9.96264593004115226337449",
+        "T321": "10.4091200624615150129553",
+        "T411": "11.4649481781293518941896",
+        "T321_minus_T222": "0.446474132420362749580857",
+        "T411_minus_T321": "1.05582811566783688123423",
+        "Y6_Z": "4.08672878239597622313672",
+        "Y8_H": "6.26978645088609459940050",
+        "Y8_minus_Y6": "2.18305766849011837626378",
+        "q3_sq": "9.82474197530864197530864",
+        "G_ew": "0.548638355056654103",
+        "nine_G_ew": "4.93774519550988693",
+        "f4_margin_q3sq_minus_9G": "4.88699677979875505",
+        "f4_dominance_ratio_q3sq_over_9G": "1.98972235024",
+        "mH_tree_gev": "128.626965665516524",
+        "all_11_partition_traces": {
+          "6": "12.9170712113112893640770",
+          "5+1": "11.5841101894603681706906",
+          "4+2": "9.67412398197022980914156",
+          "4+1+1": "11.4649481781293518941896",
+          "3+3": "9.06476999872275567748819",
+          "3+2+1": "10.4091200624615150129553",
+          "3+1+1+1": "12.1999442586206370980034",
+          "2+2+2": "9.96264593004115226337449",
+          "2+2+1+1": "11.7534701262002743484225",
+          "2+1+1+1+1": "13.5442943223593964334705",
+          "1+1+1+1+1+1": "15.3351185185185185185185"
+        },
+        "all_strict_inequalities_ok": true,
+        "max_algebraic_residual": "0",
+        "max_flint_arb_radius": "9.2480103e-109"
+      }
+    ],
+    "comparison_boundary_pdg2024": {
+      "pdg2024_M_W_gev": "80.3692",
+      "pdg2024_M_Z_gev": "91.1876",
+      "pdg2024_m_H_gev": "125.20",
+      "pdg2024_v_weak_gev": "246.219650794",
+      "pdg2024_sin2_theta_W_MSbar": "0.23122"
+    },
+    "max_algebraic_residual": "0",
+    "max_flint_arb_radius": "9.6709537e-109"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:reverse-limit-q-to-infinity",
+    "prop:reverse-crystal-bar-image",
     "conj:kazhdan-lusztig-classical-limit",
   ],
   cites: [

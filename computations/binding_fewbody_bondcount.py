@@ -148,7 +148,7 @@ def main() -> int:
     print(f"  {'iso':>5}{'A':>3}{'#bonds':>9}{'#bonds/A':>10}{'C(A,2)':>8}")
     for K, (B, Z, A) in ISO.items():
         nb = b_strong(B, Z, A) / (M_E * a_D(2) * w2)
-        coord[K] = float(nb / A)
+        coord[K] = mp.nstr(nb / A, 30)
         print(f"  {K:>5}{A:>3}{float(nb):>9.2f}{float(nb / A):>10.2f}{comb(A, 2):>8}")
     print("  → #bonds/A rises 0.5 (D) → plateau ~2.6-3.8 (A≥6): the saturation curve.")
     print("    ⁴He 3.28 (magic α; > 6 pairwise bonds ÷ 4 → needs n=3 term).\n")
@@ -167,12 +167,12 @@ def main() -> int:
             "~2.6-3.8 for A≥6). Synthesis: a_D=per-cluster energy, knot topology=cluster "
             "count; missing piece is geometric (bond-count), not an algebraic weight kernel. "
             "Weights anchored on D,T; no free fit.")
-        wb.add_data("w2_w3_anchored", {"w2": float(w2), "w3": float(w3)})
+        wb.add_data("w2_w3_anchored", {"w2": mp.nstr(w2, 30), "w3": mp.nstr(w3, 30)})
         wb.add_data("coordination_bonds_per_A", coord)
-        wb.add_data("chain_worst_err_pct", float(mx) * 100)
+        wb.add_data("chain_worst_err_pct", mp.nstr(mx * 100, 30))
         wb.add_assertion(
             name="fewbody_truncation_tames_overshoot",
-            computed=str(int(float(mx) * 100 < 100)), expected="1", tolerance=0,
+            computed=str(int(mx * 100 < 100)), expected="1", tolerance=0,
             source=(f"n_max=3 chain truncation worst |err| = {float(mx) * 100:.0f}% "
                     "(vs full-tower ~2e6%); residual is the geometric bond-count M_n(K)."))
         out = wb.save()

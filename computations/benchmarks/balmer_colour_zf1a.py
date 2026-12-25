@@ -18,16 +18,17 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from exact_cuts import dec  # noqa: E402
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
-mpf = lambda x: Fraction(str(x))  # exact rational from a decimal string
+exact = lambda x: Fraction(str(x))  # exact rational from a decimal string
 W = json.loads((HERE.parent / "master-atlas-80dps.witness.json").read_text())
 obs = W["data"]["observables"]; anc = W["data"]["anchors"]
 
-R_inf_eV = mpf(obs["rydberg_form_c_eV"]["pred"])
-m_e = mpf(anc["m_e_MeV"]); m_p = mpf(obs["m_p_MeV"]["pred"])
-alpha = 1 / mpf(obs["alpha_em_inv_form_c_bloch_b3"]["pred"])
-h = mpf("6.62607015e-34"); c = mpf(299792458); e = mpf("1.602176634e-19")
-hc_eV_nm = h * c / e * mpf(10) ** 9
+R_inf_eV = exact(obs["rydberg_form_c_eV"]["pred"])
+m_e = exact(anc["m_e_MeV"]); m_p = exact(obs["m_p_MeV"]["pred"])
+alpha = 1 / exact(obs["alpha_em_inv_form_c_bloch_b3"]["pred"])
+h = exact("6.62607015e-34"); c = exact(299792458); e = exact("1.602176634e-19")
+hc_eV_nm = h * c / e * exact(10) ** 9
 R_H_eV = R_inf_eV / (1 + m_e / m_p)
 
 # NIST ASD v5.12 unresolved Balmer lines: (n, Ritz vac nm, unc, observed vac nm, unc)
@@ -46,14 +47,14 @@ def sig_ratio(n: int) -> Fraction:
 
 tol = alpha ** 2
 rows, ok = [], True
-lam3_nist = mpf(NIST[0][1])
+lam3_nist = exact(NIST[0][1])
 for n, rz, rzu, ob, obu in NIST:
-    lam_pred = hc_eV_nm / (R_H_eV * (mpf(1) / 4 - mpf(1) / n ** 2))
+    lam_pred = hc_eV_nm / (R_H_eV * (exact(1) / 4 - exact(1) / n ** 2))
     r_pred = sig_ratio(n)
-    r_nist = lam3_nist / mpf(rz)                      # sigma_n / sigma_alpha = lambda_alpha / lambda_n
+    r_nist = lam3_nist / exact(rz)                      # sigma_n / sigma_alpha = lambda_alpha / lambda_n
     o1 = r_pred / r_nist - 1
-    o2_ritz = lam_pred / mpf(rz) - 1
-    o2_obs = lam_pred / mpf(ob) - 1
+    o2_ritz = lam_pred / exact(rz) - 1
+    o2_obs = lam_pred / exact(ob) - 1
     band, lo, hi = BANDS[n]
     o3 = lo <= lam_pred <= hi
     pass_n = (abs(o1) <= tol) and (abs(o2_ritz) <= tol) and o3
@@ -66,7 +67,7 @@ out = dict(bean="qou-zf1a", preregistration="computations/benchmarks/PREREGISTRA
            witness_commit=W.get("commitSha"), R_inf_eV=nstr(R_inf_eV, 15), R_H_eV=nstr(R_H_eV, 15),
            tolerance_alpha_sq=nstr(tol, 6), dataset="NIST ASD v5.12 H I (Kramida 2010), accessed 2026-12-11",
            rows=rows, all_pass=ok)
-(HERE / "balmer-colour-zf1a.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "balmer-colour-zf1a.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
 for r in rows:
     print(r)
 print("tolerance", out["tolerance_alpha_sq"], "ALL PASS" if ok else "FAIL")

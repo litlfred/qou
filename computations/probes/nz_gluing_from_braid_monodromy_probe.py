@@ -56,7 +56,6 @@ import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
 
 set_compute_dps()
-mp.dps = 50
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 0. Stallings / Gabai: fibre monodromy of a homogeneous 3-braid closure

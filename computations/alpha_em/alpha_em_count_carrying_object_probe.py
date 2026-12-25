@@ -314,7 +314,7 @@ assertions = [
     },
     {
         "name": "control_icosahedral_sum_d2_not_eight",
-        "computed": float(ico_sum), "expected": float((5 + sp.sqrt(5)) / 2),
+        "computed": str(sp.N(ico_sum, 50)), "expected": str(sp.N((5 + sp.sqrt(5)) / 2, 50)),
         "passed": abs(float(ico_sum) - 8) > 1.0, "tolerance": _tol(1e-9),
         "source": "Sigma(2,3,5) Sd_i^2=1+phi^2=(5+sqrt5)/2~3.618 != 8 (cross-check vs #3889 genuine S-matrix)",
     },

@@ -3,8 +3,8 @@ general-purpose obstructions — Lebesgue measure, Hilbert-space
 completion, hyperbolic geometry — that surreal numbers famously
 lack \cite{alling1987}. An honest audit of the **actual** QOU
 content, however, finds that most of these obstructions are
-*not triggered* by the main paper. We sort out which
-obstructions genuinely bite and which are only apparent.
+*not triggered* by the main paper. The list below separates the
+obstructions that genuinely bite from those that are only apparent.
 
 **0. An audit, not an axiomatisation**
 

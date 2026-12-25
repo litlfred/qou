@@ -56,10 +56,10 @@ def main():
 
     # Binding values from mass_table_comprehensive (Q_β scale)
     isotopes = {
-        "D":   {"B_qbeta": 0.465676, "B_AME": _NI.AME2020_B_H2_MEV, "A": 2, "Z": 1, "N": 1},
-        "T":   {"B_qbeta": 0.628974, "B_AME": float(AME_B_TRITIUM_MEV_VALIDATION), "A": 3, "Z": 1, "N": 2},
-        "3He": {"B_qbeta": 0.658111, "B_AME": AME_B_HE3_MEV_VALIDATION, "A": 3, "Z": 2, "N": 1},
-        "4He": {"B_qbeta": 0.713469, "B_AME": float(AME_B_HE4_MEV_VALIDATION), "A": 4, "Z": 2, "N": 2},
+        "D":   {"B_qbeta": mpf("0.465676"), "B_AME": mpf(str(_NI.AME2020_B_H2_MEV)), "A": 2, "Z": 1, "N": 1},
+        "T":   {"B_qbeta": mpf("0.628974"), "B_AME": mpf(str(AME_B_TRITIUM_MEV_VALIDATION)), "A": 3, "Z": 1, "N": 2},
+        "3He": {"B_qbeta": mpf("0.658111"), "B_AME": mpf(str(AME_B_HE3_MEV_VALIDATION)), "A": 3, "Z": 2, "N": 1},
+        "4He": {"B_qbeta": mpf("0.713469"), "B_AME": mpf(str(AME_B_HE4_MEV_VALIDATION)), "A": 4, "Z": 2, "N": 2},
     }
 
     # Correction candidates for the +12% deuteron residual
@@ -88,7 +88,7 @@ def main():
 
     results = {}
     for name, data in isotopes.items():
-        b_e0 = data["B_qbeta"] * float(scale_ratio)
+        b_e0 = data["B_qbeta"] * scale_ratio
         err_qb = (data["B_qbeta"] / data["B_AME"] - 1) * 100
         err_e0 = (b_e0 / data["B_AME"] - 1) * 100
         results[name] = {"B_E0": b_e0, "err_qb": err_qb, "err_e0": err_e0}
@@ -97,12 +97,12 @@ def main():
 
     print()
     print("=== Deuteron correction scan ===")
-    d_b_e0 = isotopes["D"]["B_qbeta"] * float(scale_ratio)
+    d_b_e0 = isotopes["D"]["B_qbeta"] * scale_ratio
     d_ame = isotopes["D"]["B_AME"]
     best_name = ""
-    best_err = 100.0
+    best_err = mpf(100)
     for cname, cval in corrections.items():
-        b_corr = d_b_e0 * float(cval)
+        b_corr = d_b_e0 * cval
         err = (b_corr / d_ame - 1) * 100
         marker = " ← BEST" if abs(err) < abs(best_err) else ""
         if abs(err) < abs(best_err):

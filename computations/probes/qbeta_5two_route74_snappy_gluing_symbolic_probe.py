@@ -49,7 +49,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 import sympy as sp
-from mpmath import fabs, im, mp, mpc, mpf, nstr, polyroots
+from mpmath import fabs, im, mp, mpc, mpf, nstr
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -58,6 +58,7 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import upper_half_root  # noqa: E402
 
 MINPOLY_COEFFS = [1, -2, 3, -1]          # y^3 - 2y^2 + 3y - 1
 
@@ -78,8 +79,7 @@ def main() -> int:
     rows = [[int(x) for x in r] for r in M.gluing_equations()]
     snappy_shapes = [mpc(str(z.real()), str(z.imag())) for z in M.tetrahedra_shapes("rect")]
 
-    y1 = [r for r in polyroots(MINPOLY_COEFFS, maxsteps=2000, extraprec=6000)
-          if im(r) > mpf(10) ** -30][0]
+    y1 = upper_half_root(MINPOLY_COEFFS).approx()
 
     # ---- G1: identify SnapPy's shapes as exact algebraic numbers -----------
     expected = [y1, 1 / (1 - y1), y1]

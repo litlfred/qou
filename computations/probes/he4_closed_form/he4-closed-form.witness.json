@@ -1,95 +1,93 @@
 {
   "engine": "sympy QQ(q) field + fractions.Fraction (hecke_exact.py)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-22T10:22:23.552248+00:00",
-  "commitSha": "413d56c2e251cc567cf52a896108a8d32d713221",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T06:22:40.292309+00:00",
+  "commitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
   "assertions": [
     {
       "name": "2H_chain_ratio_gap",
-      "computed": "2.5196724861012638098498779519543912444585959405553637700287054572814513143528595e-30",
+      "computed": "2.51967248610126380984987795195439124445859594055536377002871e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios are stored to 30 significant digits"
     },
     {
       "name": "3H_chain_ratio_gap",
-      "computed": "4.1273049477745369628879945938468098356890449526595993089039392836014551446884024e-31",
+      "computed": "4.12730494777453696288799459384680983568904495265959930890394e-31",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios are stored to 30 significant digits"
     },
     {
       "name": "3He_chain_ratio_gap",
-      "computed": "2.2413871984353927030008301833178739699201966295896964263287673482714500334424815e-30",
+      "computed": "2.24138719843539270300083018331787396992019662958969642632877e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios are stored to 30 significant digits"
     },
     {
       "name": "4He_chain_ratio_gap",
-      "computed": "1.5833195487285750520159968157651900098590069720954028323065534168908836345301105e-30",
+      "computed": "1.58331954872857505201599681576519000985900697209540283230655e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios are stored to 30 significant digits"
     },
     {
       "name": "3H_allpairs_over_gap",
-      "computed": "3.4059844568934905175479450872651871644148727706842536534655098957912907295879564e-30",
+      "computed": "3.40598445689349051754794508726518716441487277068425365346551e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios are stored to 30 significant digits"
     },
     {
       "name": "3H_allpairs_under_gap",
-      "computed": "4.1595269879878385461947439716848758834478430132100481448130824559015646166275814e-30",
+      "computed": "4.15952698798783854619474397168487588344784301321004814481308e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios are stored to 30 significant digits"
     },
     {
       "name": "3He_allpairs_over_gap",
-      "computed": "1.1535172354233581139930198279226394652795100383001422334964838003910581062436773e-30",
+      "computed": "1.15351723542335811399301982792263946527951003830014223349648e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios are stored to 30 significant digits"
     },
     {
       "name": "3He_allpairs_under_gap",
-      "computed": "3.0541517212802180034515718135289080081311024598506794101402534805218853838680629e-30",
+      "computed": "3.05415172128021800345157181352890800813110245985067941014025e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios are stored to 30 significant digits"
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 60,
   "computation": "he4-closed-form",
   "scriptFile": "he4_closed_form_probe.py",
-  "scriptHash": "b71eaabb1784",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "4f17ec601158",
+  "scriptCommitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "db052d35b0334597"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

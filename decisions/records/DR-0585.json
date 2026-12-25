@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L879",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L879"
+      "ref": "docs/coordination/owner-rulings.md#L1080",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1080"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 879"
+      "note": "from owner-rulings.md line 1080"
     }
   ],
   "summary": "Decision cards carry full context (decided, blast radius, default, recommendation, per option means/costs/risks/commits, one Recommended, prose first)",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L879",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1080",
   "tags": {
     "roles": [
       "adjudicator",

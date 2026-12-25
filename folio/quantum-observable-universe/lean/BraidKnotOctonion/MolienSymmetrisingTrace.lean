@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.SeminormalCharBranching
 import BraidKnotOctonion.WenzlMarkovTraceInstance
 import HeckeTemperleyLieb.OcneanuWeightWenzl
 import BraidKnotOctonion.BranchingGenericity
@@ -222,8 +223,8 @@ variable {K : Type*} [Field K]
 
 open QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
-/-- **The Markov corner identity for the Molien weight, at `z = 0`.** -/
-theorem markov_molienWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+/-- The matrix-entry form of the corner identity, the step the End statement reads off. -/
+private theorem markov_molienWeight_entries (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     {m : ℕ} (y : Hecke K q q⁻¹ m) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
         molienWeight (q ^ 2) L.1
@@ -239,6 +240,21 @@ theorem markov_molienWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRo
     (fun ν => (seminormalRep q hq hq2 m ν.2 y).trace)
     (fun r hr => markov_wenzlWeight q hq hq2 (gen_of_notRootOfUnity hq2) hr y)
 
+/-- **The Markov corner identity for the Molien weight, at `z = 0`.** -/
+theorem markov_molienWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    {m : ℕ} (y : Hecke K q q⁻¹ m) :
+    ∑ L : {ρ : YoungDiagram // ρ.cells.card = m + 2},
+        molienWeight (q ^ 2) L.1
+          * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau L.1 → K)
+              (seminormalRepEnd q hq hq2 (m + 1) L.2
+                (heckeIncl K q q⁻¹ m y * Hecke.σ K q q⁻¹ (m + 1) (Fin.last m)))
+      = 0 * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
+          molienWeight (q ^ 2) ν.1 * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
+            (seminormalRepEnd q hq hq2 m ν.2 y) := by
+  simp only [trace_seminormalRepEnd_heckeIncl_mul_last]
+  simp only [trace_seminormalRepEnd]
+  exact markov_molienWeight_entries q hq hq2 y
+
 /-- **The Molien Markov trace**: the seminormal trace weighted by `M_μ(q²)`, a Markov trace with
 parameter `z = 0`. -/
 noncomputable def molienMarkovTrace (q : K) (hq0 : q ≠ 0)
@@ -248,7 +264,7 @@ noncomputable def molienMarkovTrace (q : K) (hq0 : q ≠ 0)
       (gen_of_notRootOfUnity hq2) n)
     (fun ν => sum_addable_molienWeight (q ^ 2) (pow_ne_zero 2 hq0)
       (gen_of_notRootOfUnity hq2) ν)
-    (fun _ y => markov_molienWeight q hq0 hq2 y)
+    (fun _ y => markov_molienWeight_entries q hq0 hq2 y)
 
 theorem molienMarkovTrace_tr (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) :
     (molienMarkovTrace q hq0 hq2).tr = wtraceW q hq0 hq2 (molienWeight (q ^ 2)) := rfl

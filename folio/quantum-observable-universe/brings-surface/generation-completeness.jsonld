@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-torus-embeddable-complete",
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-generation-completeness"
+  ],
   "cites": [
     "references/lickorish1997"
   ],
@@ -29,6 +32,7 @@
     "spectral-filter",
     "embeddability"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.UnknottingByCrossingChanges.isKnot_iff_reachable",
   "text": "generation-completeness.md",
   "leanSource": "generation-completeness.lean",
   "provenance": "authored"

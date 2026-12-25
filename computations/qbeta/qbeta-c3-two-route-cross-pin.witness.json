@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T01:01:38.327358+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T06:37:58.117481+00:00",
+  "commitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
   "assertions": [
     {
       "name": "local_qpRatio_anchor_blind",
@@ -22,27 +22,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 17,
   "computation": "qbeta-c3-two-route-cross-pin",
   "scriptFile": "qbeta_c3_two_route_cross_pin_probe.py",
-  "scriptHash": "d1589c45398d",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptHash": "eb05bea68529",
+  "scriptCommitSha": "94793f4db0a187b5fa5392b33f51fdc7c6dd01fb",
   "precisionMetadata": {
     "compute_dps": 40,
-    "output_dps": 60,
-    "guard_digits": -20,
-    "truncation_bound": "1e-60"
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -39,9 +39,13 @@ from qou_substrate.precision import fmt  # noqa: E402
 from hecke_exact import H, KF, RING, ONE, ZERO, h, q, zD  # noqa: E402
 from jimbo import apply_gen  # noqa: E402
 
+import math
+
+import flint  # noqa: E402
+
 DPS = 70
-mp.mp.dps = DPS
-Q0 = C.q_at(DPS)
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = C.q_at(DPS)
 T0 = time.time()
 ASSERTS: list = []
 N = 4
@@ -66,6 +70,9 @@ def gk(x):
 
 
 def ev_frac(f, qv=Q0):
+    if isinstance(f, tuple):
+        num_p, den_p = f
+        return _ev_fmpz_poly(num_p, qv) / _ev_fmpz_poly(den_p, qv)
     num = sum(mp.mpf(int(c.numerator)) / mp.mpf(int(c.denominator)) * qv ** e[0]
               for e, c in f.numer.terms())
     den = sum(mp.mpf(int(c.numerator)) / mp.mpf(int(c.denominator)) * qv ** e[0]
@@ -73,23 +80,118 @@ def ev_frac(f, qv=Q0):
     return num / den
 
 
-_X = Symbol("q")
+def _ev_fmpz_poly(p: flint.fmpz_poly, qv=Q0):
+    cs = p.coeffs()
+    if not cs:
+        return mp.mpf(0)
+    acc = mp.mpf(0)
+    for c in reversed(cs):
+        acc = acc * qv + mp.mpf(int(c))
+    return acc
+
+
+def _vanish_order_fmpz_poly(p: flint.fmpz_poly) -> int:
+    cs = [int(c) for c in p.coeffs()]
+    if not cs:
+        return 0
+    # Synthetic division by (q - 1) on highest-degree-first list
+    coeffs = list(reversed(cs))
+    k = 0
+    while len(coeffs) > 1:
+        acc = 0
+        nxt = []
+        for a in coeffs:
+            acc += a
+            nxt.append(acc)
+        if nxt[-1] != 0:
+            break
+        coeffs = nxt[:-1]
+        k += 1
+    return k
+
+
+def _vanish_order_sympy_poly(poly) -> int:
+    terms = poly.terms()
+    if not terms:
+        return 0
+    deg = max(e[0] for e, _ in terms)
+    lcm = 1
+    for _, c in terms:
+        d = int(c.denominator)
+        lcm = lcm * d // math.gcd(lcm, d)
+    coeffs = [0] * (deg + 1)
+    for e, c in terms:
+        coeffs[deg - e[0]] = int(c.numerator) * (lcm // int(c.denominator))
+    k = 0
+    while len(coeffs) > 1:
+        acc = 0
+        nxt = []
+        for a in coeffs:
+            acc += a
+            nxt.append(acc)
+        if nxt[-1] != 0:
+            break
+        coeffs = nxt[:-1]
+        k += 1
+    return k
 
 
 def order_at_one(f):
     """Order of vanishing of an exact rational function at q = 1 (None if f ≡ 0)."""
+    if isinstance(f, tuple):
+        num_p, den_p = f
+        if num_p == 0:
+            return None
+        return _vanish_order_fmpz_poly(num_p) - _vanish_order_fmpz_poly(den_p)
     if f == 0:
         return None
-    k = 0
-    for part, sgn in ((f.numer, 1), (f.denom, -1)):
-        P = Poly(part.as_expr(), _X)
-        while P.eval(1) == 0:
-            P = P.quo(Poly(_X - 1, _X))
-            k += sgn
-    return k
+    return _vanish_order_sympy_poly(f.numer) - _vanish_order_sympy_poly(f.denom)
+
+
+def _kf_to_fmpz_pair(f):
+    """Convert exact KF element to (num: flint.fmpz_poly, den: flint.fmpz_poly)."""
+    if f == 0:
+        return (flint.fmpz_poly([]), flint.fmpz_poly([1]))
+    nterms = f.numer.terms()
+    dterms = f.denom.terms()
+    lcm = 1
+    for _, c in nterms:
+        d = int(c.denominator)
+        lcm = lcm * d // math.gcd(lcm, d)
+    for _, c in dterms:
+        d = int(c.denominator)
+        lcm = lcm * d // math.gcd(lcm, d)
+    ndeg = max(e[0] for e, _ in nterms)
+    ddeg = max(e[0] for e, _ in dterms)
+    nc = [0] * (ndeg + 1)
+    dc = [0] * (ddeg + 1)
+    for e, c in nterms:
+        nc[e[0]] = int(c.numerator) * (lcm // int(c.denominator))
+    for e, c in dterms:
+        dc[e[0]] = int(c.numerator) * (lcm // int(c.denominator))
+    return (flint.fmpz_poly(nc), flint.fmpz_poly(dc))
+
+
+def _fmpz_poly_to_kf(p: flint.fmpz_poly):
+    cs = p.coeffs()
+    if not cs:
+        return KF.zero
+    acc = KF.zero
+    for c in reversed(cs):
+        acc = acc * QK + int(c)
+    return acc
+
+
+def _pair_to_kf(pair):
+    num_p, den_p = pair
+    if num_p == 0:
+        return KF.zero
+    return _fmpz_poly_to_kf(num_p) / _fmpz_poly_to_kf(den_p)
 
 
 def fx(f):
+    if isinstance(f, tuple):
+        f = _pair_to_kf(f)
     return str(factor(f.as_expr()))
 
 
@@ -136,8 +238,152 @@ def basis_sector(k):
 
 
 SECT = {k: basis_sector(k) for k in range(3)}
+SECT_IDX = {k: {b: i for i, b in enumerate(SECT[k])} for k in range(3)}
 NUC_IN = [(0, 1, 1), (1, 0, 1), (1, 1, 0)]     # udd, dud, ddu  (n, T³ = −½)
 NUC_OUT = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]    # duu, udu, uud  (p, T³ = +½)
+_NUC_IN_IDX = [SECT_IDX[2][nb + (0,)] for nb in NUC_IN]
+_NUC_OUT_IDX = [SECT_IDX[2][pb + (1,)] for pb in NUC_OUT]
+_PZ = flint.fmpz_poly([])
+_P1 = flint.fmpz_poly([1])
+_PQ = flint.fmpz_poly([0, 1])
+
+
+def _q_pow_poly(L: int) -> flint.fmpz_poly:
+    return flint.fmpz_poly([0] * L + [1])
+
+
+def _build_poly_gen_rows():
+    """Precompute exact Z[q] sparse row tables for q * R_g on SECT[0..2]."""
+    out = {}
+    for g in (0, 1, 2, -1, -2, -3):
+        per_k = {}
+        for k in range(3):
+            basis = SECT[k]
+            idx = SECT_IDX[k]
+            d = len(basis)
+            rows = [[] for _ in range(d)]
+            for j, b in enumerate(basis):
+                img = apply_gen({b: ONE}, g, inv=False) if g >= 0 else apply_gen({b: ONE}, -g - 1, inv=True)
+                for b2, val in img.items():
+                    c = gk(val) * QK  # exact Z[q] polynomial!
+                    if c != 0:
+                        np_p, dp_p = _kf_to_fmpz_pair(c)
+                        assert dp_p == _P1
+                        rows[idx[b2]].append((j, np_p))
+            per_k[k] = rows
+        out[g] = per_k
+    return out
+
+
+_POLY_GEN_ROWS = _build_poly_gen_rows()
+_POLY_EYE = tuple(
+    [[_P1 if i == j else _PZ for j in range(len(SECT[k]))] for i in range(len(SECT[k]))]
+    for k in range(3)
+)
+
+
+def _mul_poly_gen_left(g, mats):
+    res = []
+    for k in range(3):
+        rows = _POLY_GEN_ROWS[g][k]
+        M = mats[k]
+        d = len(M)
+        out = []
+        for row_terms in rows:
+            new_row = [_PZ] * d
+            for m, c in row_terms:
+                Mm = M[m]
+                for j in range(d):
+                    v = Mm[j]
+                    if v != 0:
+                        new_row[j] = new_row[j] + c * v
+            out.append(new_row)
+        res.append(out)
+    return tuple(res)
+
+
+def _poly_mat_mul(A, B):
+    d = len(A)
+    out = [[_PZ] * d for _ in range(d)]
+    for i in range(d):
+        Ai = A[i]
+        oi = out[i]
+        for m in range(d):
+            aim = Ai[m]
+            if aim != 0:
+                Bm = B[m]
+                for j in range(d):
+                    bmj = Bm[j]
+                    if bmj != 0:
+                        oi[j] = oi[j] + aim * bmj
+    return out
+
+
+_POLY_WORD_CACHE: dict[tuple[int, ...], tuple] = {(): _POLY_EYE}
+
+
+def _word_poly_mats(w: tuple[int, ...]):
+    """Return exact (q^len(w) * rho(w)) matrices on SECT[0..2] over flint.fmpz_poly."""
+    hit = _POLY_WORD_CACHE.get(w)
+    if hit is not None:
+        return hit
+    if len(w) > len(BETA) and w[-len(BETA):] == BETA:
+        xm = _word_poly_mats(w[:-len(BETA)])
+        bm = _word_poly_mats(BETA)
+        res = tuple(_poly_mat_mul(xm[k], bm[k]) for k in range(3))
+        if len(w) <= 10:
+            _POLY_WORD_CACHE[w] = res
+        return res
+    tail = _word_poly_mats(w[1:])
+    res = _mul_poly_gen_left(w[0], tail)
+    if len(w) <= 10:
+        _POLY_WORD_CACHE[w] = res
+    return res
+
+
+def _analyse_word_poly(w: tuple[int, ...]):
+    """Exact flint.fmpz_poly analysis of a single word w (scaled by q^len(w))."""
+    wt = tuple(w)
+    den = _q_pow_poly(len(wt))
+    final, _ = strand_track(wt)
+    mats = _word_poly_mats(wt)
+    tr = {}
+    for k in range(3):
+        Mk = mats[k]
+        t = _PZ
+        for i in range(len(Mk)):
+            t = t + Mk[i][i]
+        tr[k] = t
+    idx2 = SECT_IDX[2]
+    M2 = mats[2]
+    cc = [[_PZ] * 3 for _ in range(3)]
+    for i, pb in enumerate(NUC_OUT):
+        st = pb + (1,)
+        posv = [0] * N
+        for s in range(N):
+            posv[final[s]] = st[s]
+        ri = idx2[tuple(posv)]
+        M2_ri = M2[ri]
+        for j, cj in enumerate(_NUC_IN_IDX):
+            cc[i][j] = M2_ri[cj]
+    rev = [[_PZ] * 3 for _ in range(3)]
+    for i, nb in enumerate(NUC_IN):
+        st = nb + (0,)
+        posv = [0] * N
+        for s in range(N):
+            posv[final[s]] = st[s]
+        ri = idx2[tuple(posv)]
+        M2_ri = M2[ri]
+        for j, cj in enumerate(_NUC_OUT_IDX):
+            rev[i][j] = M2_ri[cj]
+    chi = {
+        "4": (tr[0], den),
+        "31": (tr[1] - tr[0], den),
+        "22": (tr[2] - tr[1], den),
+    }
+    cc_p = [[(cc[i][j], den) for j in range(3)] for i in range(3)]
+    rev_p = [[(rev[i][j], den) for j in range(3)] for i in range(3)]
+    return chi, cc_p, rev_p
 
 
 def analyse_element(el):
@@ -146,29 +392,19 @@ def analyse_element(el):
     cc = [[KF.zero] * 3 for _ in range(3)]
     rev = [[KF.zero] * 3 for _ in range(3)]
     for c, w in el:
-        final, _ = strand_track(w)
-        for k in range(3):
-            for b in SECT[k]:
-                img = rho_word_on({b: ONE}, w)
-                tr[k] += c * gk(img.get(b, ZERO))
-        # n ⊗ ν -> p ⊗ e⁻, strand labels: input strands 0-2 nucleon, 3 = u (ν)
-        for j, nb in enumerate(NUC_IN):
-            img = rho_word_on({nb + (0,): ONE}, w)
-            for i, pb in enumerate(NUC_OUT):
-                st = pb + (1,)                       # strand labels, lepton strand = d (e⁻)
-                posv = [0] * N
-                for s in range(N):
-                    posv[final[s]] = st[s]
-                cc[i][j] += c * gk(img.get(tuple(posv), ZERO))
-        # reverse chirality: p ⊗ e⁻ -> n ⊗ ν
-        for j, pb in enumerate(NUC_OUT):
-            img = rho_word_on({pb + (1,): ONE}, w)
-            for i, nb in enumerate(NUC_IN):
-                st = nb + (0,)
-                posv = [0] * N
-                for s in range(N):
-                    posv[final[s]] = st[s]
-                rev[i][j] += c * gk(img.get(tuple(posv), ZERO))
+        chi_p, cc_p, rev_p = _analyse_word_poly(tuple(w))
+        t0 = _pair_to_kf(chi_p["4"])
+        t1 = t0 + _pair_to_kf(chi_p["31"])
+        t2 = t1 + _pair_to_kf(chi_p["22"])
+        tr[0] += c * t0
+        tr[1] += c * t1
+        tr[2] += c * t2
+        for i in range(3):
+            for j in range(3):
+                if cc_p[i][j][0] != 0:
+                    cc[i][j] += c * _pair_to_kf(cc_p[i][j])
+                if rev_p[i][j][0] != 0:
+                    rev[i][j] += c * _pair_to_kf(rev_p[i][j])
     chi = {"4": tr[0], "31": tr[1] - tr[0], "22": tr[2] - tr[1]}
     return chi, cc, rev
 
@@ -287,20 +523,71 @@ def weakvertex(i):
     return el_add(word_el((i,)), iota(i))
 
 
+_Y_POLY_CACHE: dict[int, tuple] = {}
+
+
+def _y_poly_bundle(y, beta_chi):
+    key = id(y)
+    hit = _Y_POLY_CACHE.get(key)
+    if hit is not None:
+        return hit
+    # Convert y[l] and trB once into exact (fmpz_poly, fmpz_poly)
+    yp = {l: _kf_to_fmpz_pair(y[l]) for l in ("4", "31", "22")}
+    trB_kf = sum(y[l] * beta_chi[l] for l in y)
+    trB_p = _kf_to_fmpz_pair(trB_kf)
+    # Common denominator across y4, y31, y22
+    d_all = yp["4"][1] * yp["31"][1] * yp["22"][1]
+    yn = {
+        "4": yp["4"][0] * yp["31"][1] * yp["22"][1],
+        "31": yp["31"][0] * yp["4"][1] * yp["22"][1],
+        "22": yp["22"][0] * yp["4"][1] * yp["31"][1],
+    }
+    res = (yn, d_all, trB_p)
+    _Y_POLY_CACHE[key] = res
+    return res
+
+
+def _is_zero_val(v) -> bool:
+    return (v[0] == 0) if isinstance(v, tuple) else (v == 0)
+
+
 # ---------------------------------------------------------------- per-candidate record
 def record(name, el, y, beta_chi, kind, gg=None, ggbar=None):
-    chiX, ccX, _ = analyse_element(el)
-    W = el_mul(el, word_el(BETA))   # ρ(W) = ρ(X)ρ(β): the nucleon braid acts first
-    chiW, cc, rev = analyse_element(W)
-    trW = sum(y[l] * chiW[l] for l in y)
-    trX = sum(y[l] * chiX[l] for l in y)
-    trB = sum(y[l] * beta_chi[l] for l in y)
-    Cx = trW - trB * trX
-    cc_nonzero = any(e != 0 for row in cc for e in row)
-    rev_nonzero = any(e != 0 for row in rev for e in row)
-    cc_orders = [order_at_one(e) for row in cc for e in row if e != 0]
-    chi_q0 = {l: ev_frac(chiW[l]) for l in chiW}
-    r3 = all(v >= 0 for v in chi_q0.values())
+    if kind == "word" and len(el) == 1 and el[0][0] == KF.one:
+        w = tuple(el[0][1])
+        chiX, _, _ = _analyse_word_poly(w)
+        chiW, cc, rev = _analyse_word_poly(w + BETA)
+        yn, d_all, (trB_n, trB_d) = _y_poly_bundle(y, beta_chi)
+        # trX = (sum yn[l]*chiX_n[l]) / (d_all * q^|w|)
+        # trW = (sum yn[l]*chiW_n[l]) / (d_all * q^(|w|+|BETA|))
+        trX_n = yn["4"] * chiX["4"][0] + yn["31"] * chiX["31"][0] + yn["22"] * chiX["22"][0]
+        trW_n = yn["4"] * chiW["4"][0] + yn["31"] * chiW["31"][0] + yn["22"] * chiW["22"][0]
+        denX = d_all * chiX["4"][1]
+        denW = d_all * chiW["4"][1]
+        # Cx = trW_n/denW - (trB_n*trX_n)/(trB_d*denX)
+        # Note denW = denX * q^|BETA|, so common denom = trB_d * denW
+        qB = _q_pow_poly(len(BETA))
+        Cx_n = trW_n * trB_d - trB_n * trX_n * qB
+        Cx_d = trB_d * denW
+        Cx = (_PZ, _P1) if Cx_n == 0 else (Cx_n, Cx_d)
+        cc_nonzero = any(e[0] != 0 for row in cc for e in row)
+        rev_nonzero = any(e[0] != 0 for row in rev for e in row)
+        cc_orders = [order_at_one(e) for row in cc for e in row if e[0] != 0]
+        chi_q0 = {l: ev_frac(chiW[l]) for l in chiW}
+        r3 = all(v >= 0 for v in chi_q0.values())
+    else:
+        chiX, ccX, _ = analyse_element(el)
+        W = el_mul(el, word_el(BETA))   # ρ(W) = ρ(X)ρ(β): the nucleon braid acts first
+        chiW, cc, rev = analyse_element(W)
+        trW = sum(y[l] * chiW[l] for l in y)
+        trX = sum(y[l] * chiX[l] for l in y)
+        trB = sum(y[l] * beta_chi[l] for l in y)
+        Cx = trW - trB * trX
+        cc_nonzero = any(e != 0 for row in cc for e in row)
+        rev_nonzero = any(e != 0 for row in rev for e in row)
+        cc_orders = [order_at_one(e) for row in cc for e in row if e != 0]
+        chi_q0 = {l: ev_frac(chiW[l]) for l in chiW}
+        r3 = all(v >= 0 for v in chi_q0.values())
     rec = {"name": name, "kind": kind}
     if kind == "word":
         w = el[0][1]
@@ -324,7 +611,7 @@ def record(name, el, y, beta_chi, kind, gg=None, ggbar=None):
         "cc_nonzero": cc_nonzero,
         "reverse_block_nonzero": rev_nonzero,
         "cc_min_order_q_to_1": min(cc_orders) if cc_orders else None,
-        "cross_term_zero": Cx == 0,
+        "cross_term_zero": _is_zero_val(Cx),
         "cross_term_order_q_to_1": order_at_one(Cx),
         "r3_feasible_at_q0": r3,
         "_Cx": Cx, "_cc": cc, "_chiW": chiW, "_chi_q0": chi_q0,
@@ -335,10 +622,10 @@ def record(name, el, y, beta_chi, kind, gg=None, ggbar=None):
 def public(rec, full=False):
     out = {k: v for k, v in rec.items() if not k.startswith("_")}
     out["chi_W_at_q0"] = {l: fmt(v) for l, v in rec["_chi_q0"].items()}
-    out["cross_term_at_q0"] = fmt(ev_frac(rec["_Cx"])) if rec["_Cx"] != 0 else "0"
+    out["cross_term_at_q0"] = fmt(ev_frac(rec["_Cx"])) if not _is_zero_val(rec["_Cx"]) else "0"
     if full:
-        out["cross_term_exact"] = fx(rec["_Cx"]) if rec["_Cx"] != 0 else "0"
-        out["cc_block_exact"] = [[fx(e) if e != 0 else "0" for e in row] for row in rec["_cc"]]
+        out["cross_term_exact"] = fx(rec["_Cx"]) if not _is_zero_val(rec["_Cx"]) else "0"
+        out["cc_block_exact"] = [[fx(e) if not _is_zero_val(e) else "0" for e in row] for row in rec["_cc"]]
         out["chi_W_exact"] = {l: fx(v) for l, v in rec["_chiW"].items()}
     return out
 
@@ -351,6 +638,11 @@ def normal_form(el):
 
 
 def main():
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     out: dict = {}
     # ---------- validation 1: CC block of the passage = (h q) T⁺  (ChargedCurrentW.beta_amp_left_pos)
     _, ccP, revP = analyse_element(word_el(PASS))

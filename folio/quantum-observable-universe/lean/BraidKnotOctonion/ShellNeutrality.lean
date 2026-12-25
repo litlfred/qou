@@ -154,11 +154,10 @@ def unionDiagram (lam μ : YoungDiagram) : YoungDiagram where
   card_eq := by simp [Multiset.card_add, lam.card_eq, μ.card_eq]
 
 /-- **Additivity of Jucys–Murphy charge.** Charge is linear over
-    multiset disjoint union: `κ(λ ⊔ μ) = κ(λ) + κ(μ)`. This is the
-    abstract version of the LR content-additivity claim used in
-    `LRFusion.ContentAdditive`. Provable directly from
+    multiset disjoint union: `κ(λ ⊔ μ) = κ(λ) + κ(μ)`. It concerns
+    the disjoint union of the content multisets, not the Littlewood–Richardson
+    product, whose terms have different charges. Provable directly from
     `Multiset.sum_add`. -/
--- Ref: [leitner2026] conj:diagrammatic-double-magic-lr-fusion
 theorem kappa_unionDiagram (lam μ : YoungDiagram) :
     kappa (unionDiagram lam μ) = kappa lam + kappa μ := by
   simp [kappa, unionDiagram, Multiset.sum_add]
@@ -177,10 +176,7 @@ theorem kappa_unionDiagram_empty_right (lam : YoungDiagram) :
     `λ` and `μ` are self-conjugate, so is `unionDiagram λ μ`. Pure
     Multiset arithmetic — `Multiset.map_add` plus the constituent
     self-conjugacies' contents equalities. No axioms.
-
-    This is the abstract analogue of the LR-rigidity claim for the
-    trivial union composite. -/
--- Ref: [leitner2026] conj:diagrammatic-double-magic-lr-fusion
+-/
 theorem unionDiagram_isSelfConjugate
     {lam μ : YoungDiagram}
     (hlam : isSelfConjugate lam) (hμ : isSelfConjugate μ) :

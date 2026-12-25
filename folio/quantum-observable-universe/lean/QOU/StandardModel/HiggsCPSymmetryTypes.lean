@@ -185,11 +185,11 @@ theorem torus_writhe (n : ℕ) : writhe (torus n) = n ∧ writhe (mirror (torus 
 /-! ## The belted word is conjugate to its mirror in `B₄` (Artin representation)
 
 Artin's representation `B_n → Aut(F_n)`, `σᵢ : xᵢ ↦ xᵢ xᵢ₊₁ xᵢ⁻¹, xᵢ₊₁ ↦ xᵢ`, is faithful
-(Artin 1925; Birman 1974, Cor. 1.8.3). We compute the images of the generators under the
+(Artin's theorem, proved as `artinRep_injective`). We compute the images of the generators under the
 automorphism of a word and check, in the free group, that `c β c⁻¹` and `mirror β` act the same,
 for `c = σ₀σ₁σ₂σ₁⁻¹σ₀⁻²` (found by exhaustive search,
 `computations/probes/higgs_belted_symmetry_certificate.py`). By faithfulness the two braids are
-equal, so the belted word is conjugate to its mirror, and its closure is mirror-invariant
+equal (`BraidWordEquality.belted_isConj_mirror`), so the belted word is conjugate to its mirror, and its closure is mirror-invariant
 (the corpus "a word conjugate to its mirror keeps its class"). The same check gives `4₁`:
 `(σ₀σ₁⁻¹)²` is conjugate to its mirror by `σ₀σ₁`.
 -/

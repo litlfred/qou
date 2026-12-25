@@ -88,34 +88,34 @@ def theta(p, w, pad=30):
 
 def build(c=1):
     """`c` is the 0-side character parameter: `e_t(z) = theta(cz)/theta(cz/t)`."""
-    mp.mp.dps = DPS
-    q = mp.mpf(Q_STR)
-    p = mp.sqrt(q)
-    c = mp.mpf(c)
-    disc = (q - 1) ** 2 - 4 * (q - 1)
-    t1 = (-(q - 1) + mp.sqrt(mp.mpc(disc))) / 2
-    t2 = (-(q - 1) - mp.sqrt(mp.mpc(disc))) / 2
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        q = mp.mpf(Q_STR)
+        p = mp.sqrt(q)
+        c = mp.mpf(c)
+        disc = (q - 1) ** 2 - 4 * (q - 1)
+        t1 = (-(q - 1) + mp.sqrt(mp.mpc(disc))) / 2
+        t2 = (-(q - 1) - mp.sqrt(mp.mpc(disc))) / 2
 
-    def gc(t):
-        g = [mp.mpc(1), mp.mpc(0)]
-        for k in range(2, NG):
-            g.append(t ** 2 * p ** (2 * k) * g[k - 2]
-                     / (t ** 2 * p ** (2 * k) + (q - 1) * t * p ** k + (q - 1)))
-        return g
+        def gc(t):
+            g = [mp.mpc(1), mp.mpc(0)]
+            for k in range(2, NG):
+                g.append(t ** 2 * p ** (2 * k) * g[k - 2]
+                         / (t ** 2 * p ** (2 * k) + (q - 1) * t * p ** k + (q - 1)))
+            return g
 
-    T = mp.sqrt((p ** 2 - 1) / p ** 3)
+        T = mp.sqrt((p ** 2 - 1) / p ** 3)
 
-    def hc(TT):
-        h = [mp.mpc(1)]
-        for k in range(1, NH):
-            lhs = TT ** 2 * p ** 3 * p ** (-2 * k) + (1 - p ** 2)
-            rhs = -TT * (1 - p ** 2) * p ** (-(k - 1)) * h[k - 1]
-            if k >= 2:
-                rhs += (TT ** 2 / p) * p ** (-2 * (k - 2)) * h[k - 2]
-            h.append(rhs / lhs)
-        return h
+        def hc(TT):
+            h = [mp.mpc(1)]
+            for k in range(1, NH):
+                lhs = TT ** 2 * p ** 3 * p ** (-2 * k) + (1 - p ** 2)
+                rhs = -TT * (1 - p ** 2) * p ** (-(k - 1)) * h[k - 1]
+                if k >= 2:
+                    rhs += (TT ** 2 / p) * p ** (-2 * (k - 2)) * h[k - 2]
+                h.append(rhs / lhs)
+            return h
 
-    g1, g2, hp, hm = gc(t1), gc(t2), hc(T), hc(-T)
+        g1, g2, hp, hm = gc(t1), gc(t2), hc(T), hc(-T)
 
     def yz(t, g, z):
         return (theta(p, c * z) / theta(p, c * z / t)) * mp.fsum(
@@ -142,6 +142,11 @@ def chi_of(M):
 
 
 def main() -> None:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     t0 = time.perf_counter()
     p, q, T, zero, infy = build(1)
     res: dict = {}

@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L928",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L928",
+      "ref": "docs/coordination/owner-rulings.md#L1131",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1131",
       "quote": "Admit as a key swap … How should #12906 pass the new result-completeness check?"
     },
     {
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 928"
+      "note": "from owner-rulings.md line 1131"
     }
   ],
   "summary": "A narrative proof that clears a `no-narrative-proof` finding but leaves the block's narrative–Lean agreement unreviewed, stale or disagreeing is admitted as a result-completeness…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L928",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1131",
   "tags": {
     "roles": [
       "adjudicator",

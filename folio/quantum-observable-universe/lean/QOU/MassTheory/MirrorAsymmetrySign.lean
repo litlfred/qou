@@ -104,8 +104,20 @@ theorem mirrorBracket_eq (A : ℕ) (hA : 1 ≤ A) :
   simp only [mirrorBracket, Nat.add_sub_cancel, div_pow, one_pow, four_pow_eq,
     pow_succ]
   have hm : (2 : ℚ) ^ m ≠ 0 := by positivity
-  field_simp
-  ring
+  have hD : (2 : ℚ) ^ m * (2 : ℚ) ^ m ≠ 0 := mul_ne_zero hm hm
+  apply mul_right_cancel₀ hD
+  calc (5 * (1 / (2 : ℚ) ^ m * (1 / 2) * (1 / 2))
+        - 13 * (1 / ((2 : ℚ) ^ m * (2 : ℚ) ^ m) * (1 / 4)))
+        * ((2 : ℚ) ^ m * (2 : ℚ) ^ m)
+      = 5 / 4 * ((1 / (2 : ℚ) ^ m) * (2 : ℚ) ^ m) * (2 : ℚ) ^ m
+        - 13 / 4 * ((1 / ((2 : ℚ) ^ m * (2 : ℚ) ^ m)) * ((2 : ℚ) ^ m * (2 : ℚ) ^ m)) := by ring
+    _ = 5 / 4 * 1 * (2 : ℚ) ^ m - 13 / 4 * 1 := by
+        rw [one_div_mul_cancel hm, one_div_mul_cancel hD]
+    _ = 1 * (1 / 4) * (5 * (2 : ℚ) ^ m - 13) := by ring
+    _ = (1 / ((2 : ℚ) ^ m * (2 : ℚ) ^ m) * ((2 : ℚ) ^ m * (2 : ℚ) ^ m))
+        * (1 / 4) * (5 * (2 : ℚ) ^ m - 13) := by rw [one_div_mul_cancel hD]
+    _ = 1 / ((2 : ℚ) ^ m * (2 : ℚ) ^ m) * (1 / 4) * (5 * (2 : ℚ) ^ m - 13)
+        * ((2 : ℚ) ^ m * (2 : ℚ) ^ m) := by ring
 
 /-- **The A = 2 boundary case: the bracket is negative.** `5·2 = 10 < 13`. Mirror
 pairs at `A = 2` are the diproton and dineutron, neither of which is bound, so
@@ -129,8 +141,12 @@ theorem mirrorBracket_pos {A : ℕ} (hA : 3 ≤ A) : 0 < mirrorBracket A := by
   -- off the `div_lt_div_iff` family, whose names move between Mathlib versions.
   have hmul : mirrorBracket A * (2 * (2 ^ A * 2 ^ A)) = 5 * 2 ^ A - 26 := by
     simp only [mirrorBracket, div_pow, one_pow, four_pow_eq, pow_succ]
-    field_simp
-    ring
+    calc (5 * (1 / (2 : ℚ) ^ A * (1 / 2)) - 13 * (1 / ((2 : ℚ) ^ A * (2 : ℚ) ^ A))) * (2 * ((2 : ℚ) ^ A * (2 : ℚ) ^ A))
+        = 5 * ((1 / (2 : ℚ) ^ A) * (2 : ℚ) ^ A) * (2 : ℚ) ^ A
+          - 26 * ((1 / ((2 : ℚ) ^ A * (2 : ℚ) ^ A)) * ((2 : ℚ) ^ A * (2 : ℚ) ^ A)) := by ring
+      _ = 5 * 1 * (2 : ℚ) ^ A - 26 * 1 := by
+          rw [one_div_mul_cancel hne, one_div_mul_cancel (mul_ne_zero hne hne)]
+      _ = 5 * (2 : ℚ) ^ A - 26 := by ring
   have hc : (0 : ℚ) < 2 * (2 ^ A * 2 ^ A) := by positivity
   nlinarith [hmul, key, hc]
 

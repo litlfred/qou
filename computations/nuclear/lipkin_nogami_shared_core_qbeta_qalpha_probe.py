@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -109,8 +109,19 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 95
+WORK_DPS = 110
 OUT_DPS = 85
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All AME2020 masses/Q-values and NUBASE2020 half-lives enter strictly at the post-hoc "
+        "experimental comparison boundary. Both Q_alpha_pred_MeV and the WKB reduced mass "
+        "mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed exclusively from "
+        "QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and arm QOU binding energies (F30 drained)."
+    ),
+}
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 
@@ -192,7 +203,6 @@ def main() -> int:
 
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * (mp.mpf(10) ** 15)
-    u_mev = codata("atomic mass constant energy equivalent in mev").value
     m_e_codata = codata("electron mass energy equivalent in mev").value
     r_pe_codata = codata("proton-electron mass ratio").value
 
@@ -352,7 +362,6 @@ def main() -> int:
 
     ea_he4 = ame_by_zn[(2, 2)]
     b_alpha_ame = mp.mpf(str(ea_he4["binding_energy_total_keV"])) / thousand
-    m_alpha_nuc = four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
 
     q_cut_mev = one / hundred
     beta_1013: list[tuple[int, int, int, str, mp.mpf, bool]] = []
@@ -1018,8 +1027,20 @@ def main() -> int:
             light_map_dn[(zi, ni)] = eval_light_simplicial_mev(zi, ni, b_k4_singlet_dn)
 
     # ── 5. Evaluate All 6 Pre-Registered Zero-Fit Ablation Arms (`selected = "none"`) ──
-    p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
-    n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
+    # BCS level sets for the 6-emitter WKB check (owner card 2026-12-15 "Adopt both", redone on the
+    # raw-Thomas spectrum 2026-12-22 "Redo it on current main"; probe computations/probes/nk51_nk54_arm_spectrum,
+    # PREREGISTRATION-2026-12-22-raw-thomas.md): every level is read from the arm's own Nilsson point
+    # (1, C_K(q_0), D(q_0)) at hbar*omega_0(A). The doublet gaps are 9(C - 2D) and 11(C - 2D) in closed
+    # form (N51 derived), and each set straddles its closure with the arm's own hole level, so N = 126
+    # needs no special case (N54 derived).
+    def bcs_alpha_level_sets(a_par: int) -> tuple[list[tuple[mp.mpf, int]], list[tuple[mp.mpf, int]]]:
+        hw_a = hw_bm_pref * (mp.mpf(a_par) ** (-one / three))
+        e_of = lambda s_sub: (twice_nilsson_centroid(one, c_kenyon_unit, d_nilsson_unit, s_sub) / two) * hw_a
+        gap_cd = (c_kenyon_unit - two * d_nilsson_unit) * hw_a
+        e_f72, e_g92 = e_of((5, 3, True)), e_of((6, 4, True))
+        p_set = [(e_of((5, 5, True)) - e_f72, 6), (zero, 4), (mp.mpf(9) * gap_cd, 5)]  # 1h11/2 hole, 2f7/2, 1h9/2
+        n_set = [(e_of((5, 1, False)) - e_g92, 1), (zero, 5), (mp.mpf(11) * gap_cd, 6)]  # 3p1/2 hole, 2g9/2, 1i11/2
+        return p_set, n_set
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
         ("210Po", 84, 126, _nubase_t_half(210, 84)),
         ("212Po", 84, 128, _nubase_t_half(212, 84)),
@@ -1209,6 +1230,12 @@ def main() -> int:
         qb_1013_two_mass_pct: list[mp.mpf] = []
         qb_1013_two_mass_kev: list[mp.mpf] = []
         qb_1013_exo = 0
+        # Binding-table reading of the same decays: Q = Q_n + B(daughter) - B(parent) + dB_e, with B this
+        # arm's own binding column. The production rows of ACCURACY.md print this one (owner card
+        # 2026-12-24, "Use the binding table").
+        qb_1013_two_mass_exo = 0
+        qb_1009_two_mass_pct: list[mp.mpf] = []
+        qb_1009_two_mass_kev: list[mp.mpf] = []
         qb_1009_pct: list[mp.mpf] = []
         qb_1009_kev: list[mp.mpf] = []
         qb_odd_pct: list[mp.mpf] = []
@@ -1227,7 +1254,11 @@ def main() -> int:
             qb_1013_two_mass_kev.append(abs(qp_2m - qe) * thousand)
             if qp > zero:
                 qb_1013_exo += 1
+            if qp_2m > zero:
+                qb_1013_two_mass_exo += 1
             if in_1009:
+                qb_1009_two_mass_pct.append(abs(qp_2m - qe) / qe * hundred)
+                qb_1009_two_mass_kev.append(abs(qp_2m - qe) * thousand)
                 qb_1009_pct.append(rp)
                 qb_1009_kev.append(ek)
                 if aa % 2 == 1:
@@ -1252,12 +1283,10 @@ def main() -> int:
                 - mp.mpf(str(ea_he4["mass_excess_keV"]))
             ) / thousand
             q_der = eval_q_alpha_neutral(zp, np_)
-            m_d_nuc = (
-                mp.mpf(ad) * u_mev
-                + mp.mpf(str(ed_ame["mass_excess_keV"])) / thousand
-                - mp.mpf(zd) * m_e_codata
-            )
-            mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
+            with mp.workdps(WORK_DPS):
+                m_alpha_qou = two * m_p_pred + two * m_n_pred - bmap[(2, 2)]
+                m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - bmap[(zd, nd)]
+                mu_mev = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
             b2_dau = (
                 cluster_inertia_quadrupole_85dps(polar_by_core[208][:ad])["beta2_FCC"]
                 if ad > 208
@@ -1267,19 +1296,18 @@ def main() -> int:
                 zd, ad, q_der, mu_mev, b2_dau, r0_fcc_fm, alpha_q, hbar_c_mev_fm, c_fm_s
             )
             kram_gap = kramers_scale / mp.sqrt(mp.mpf(ap))
-            if np_ == 126:
-                s_bcs = one / mp.mpf(20)
-            else:
-                _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_levels_c1, zp - 82, kram_gap)
-                _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_levels_c1, np_ - 126, kram_gap)
-                s_bcs = max(fp1) * max(fn1)
+            p_set, n_set = bcs_alpha_level_sets(ap)
+            _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_set, zp - 82 + 12, kram_gap)
+            _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_set, np_ - 126 + 2, kram_gap)
+            s_bcs = max(fp1) * max(fn1)
             t_bcs_s = wkb["T_half_prolate_s"] / s_bcs
             dex_v = mp.log10(t_bcs_s / t_exp_s)
             abs_dex_bcs.append(abs(dex_v))
             bench6_rows[nm] = {
-                "Q_alpha_AME_MeV": fmt(q_exp),
+                "Q_alpha_exp_MeV": fmt(q_exp),
                 "Q_alpha_pred_MeV": fmt(q_der),
                 "Q_alpha_rel_err_pct": fmt((q_der - q_exp) / q_exp * hundred),
+                "mu_reduced_QOU_MeV": fmt(mu_mev),
                 "dex_prolate_BCS": fmt(dex_v),
             }
 
@@ -1301,6 +1329,10 @@ def main() -> int:
             "wkb_6_emitter_mean_abs_dex": fmt(_mean(abs_dex_bcs)),
             "qbeta_1013_two_mass_subtraction_median_pct": fmt(_median(qb_1013_two_mass_pct)),
             "qbeta_1013_two_mass_subtraction_median_abs_keV": fmt(_median(qb_1013_two_mass_kev)),
+            "qbeta_1013_two_mass_subtraction_exothermic_count": qb_1013_two_mass_exo,
+            "qbeta_1009_two_mass_subtraction_median_pct": fmt(_median(qb_1009_two_mass_pct)),
+            "qbeta_1009_two_mass_subtraction_median_abs_keV": fmt(_median(qb_1009_two_mass_kev)),
+            "qbeta_1009_two_mass_subtraction_mean_abs_keV": fmt(_mean(qb_1009_two_mass_kev)),
             "qbeta_1013_unified_median_pct": fmt(_median(qb_1013_pct)),
             "qbeta_1013_unified_median_abs_keV": fmt(_median(qb_1013_kev)),
             "qbeta_1013_unified_mean_abs_keV": fmt(_mean(qb_1013_kev)),
@@ -1442,6 +1474,7 @@ def main() -> int:
     )
     wb.add_data("lipkin_nogami_magic_vs_midshell_profile", ln_magic_vs_midshell_profile)
     wb.add_data("ablation_arms", clean_arms_out)
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
 
     wb.add_assertion(
         "stage_t2_lipkin_nogami_variance_racah_subcritical_and_shape_relaxation_exact",

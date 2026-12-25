@@ -13,7 +13,8 @@ def main(base_p, sh_p, ame_p):
     set_compute_dps()
     B, S = load(base_p), load(sh_p)
     ame = json.load(open(ame_p)); ame = ame if isinstance(ame, list) else next(v for v in ame.values() if isinstance(v, list))
-    me = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
     cols = ["m_symbolic_MeV", "m_ruled_MeV", "m_ruled_em_MeV", "m_ruled_em_twist_MeV"]
     tr = []
     for e in ame:

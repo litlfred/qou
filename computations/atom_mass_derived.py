@@ -122,50 +122,140 @@ def hecke_mul(t1, t2):
 
 
 def reduce_nf(terms):
-    """Gröbner-Shirshov reduction: Hecke + Yang-Baxter + far-commutativity."""
-    changed = True
-    while changed:
-        changed = False
-        new_terms = {}
-        for word, coeff in terms.items():
-            if abs(coeff) < 1e-15:
-                continue
-            done = False
-            # Hecke: σᵢ² = HA·σᵢ + 1
-            for pos in range(len(word) - 1):
-                if word[pos] == word[pos + 1]:
-                    i = word[pos]
-                    pre, suf = word[:pos], word[pos + 2:]
-                    new_terms[pre + (i,) + suf] = new_terms.get(pre + (i,) + suf, 0.0) + coeff * HA
-                    new_terms[pre + suf] = new_terms.get(pre + suf, 0.0) + coeff
-                    done = changed = True
+    """Gröbner-Shirshov reduction: Hecke + Yang-Baxter + far-commutativity.
+    In-place list reduction stack avoids O(L^2) intermediate dict & tuple churn."""
+    reduced = {}
+    stack = [(list(w), c) for w, c in terms.items() if abs(c) > 1e-15]
+    ha = HA
+    while stack:
+        w, coeff = stack.pop()
+        if abs(coeff) < 1e-15:
+            continue
+        while True:
+            lw = len(w)
+            # 1. Hecke: σᵢ² = HA·σᵢ + 1
+            hecke_pos = -1
+            for pos in range(lw - 1):
+                if w[pos] == w[pos + 1]:
+                    hecke_pos = pos
                     break
-            if done:
-                continue
-            # Yang-Baxter: σᵢσⱼσᵢ = σⱼσᵢσⱼ (|i-j|=1), orient to smaller
-            for pos in range(len(word) - 2):
-                a, b, c = word[pos], word[pos + 1], word[pos + 2]
-                if a == c and abs(a - b) == 1:
-                    new_trip = (b, a, b)
-                    if new_trip < (a, b, a):
-                        nw = word[:pos] + new_trip + word[pos + 3:]
-                        new_terms[nw] = new_terms.get(nw, 0.0) + coeff
-                        done = changed = True
-                        break
-            if done:
-                continue
-            # Far-commutativity: σᵢσⱼ = σⱼσᵢ (|i-j|≥2), orient to smaller
-            for pos in range(len(word) - 1):
-                a, b = word[pos], word[pos + 1]
-                if abs(a - b) >= 2 and a > b:
-                    nw = word[:pos] + (b, a) + word[pos + 2:]
-                    new_terms[nw] = new_terms.get(nw, 0.0) + coeff
-                    done = changed = True
+            if hecke_pos >= 0:
+                w_short = w[:hecke_pos] + w[hecke_pos + 2:]
+                stack.append((w_short, coeff))
+                del w[hecke_pos + 1]
+                coeff *= ha
+                if abs(coeff) < 1e-15:
+                    w = None
                     break
-            if not done:
-                new_terms[word] = new_terms.get(word, 0.0) + coeff
-        terms = {w: c for w, c in new_terms.items() if abs(c) > 1e-15}
-    return terms
+                continue
+            # 2. Yang-Baxter: σᵢσⱼσᵢ -> σⱼσᵢσⱼ (|i-j|=1, j < i)
+            yb = False
+            for pos in range(lw - 2):
+                a = w[pos]
+                b = w[pos + 1]
+                if a == w[pos + 2] and b == a - 1:
+                    w[pos] = b
+                    w[pos + 1] = a
+                    w[pos + 2] = b
+                    yb = True
+                    break
+            if yb:
+                continue
+            # 3. Far-commutativity: σᵢσⱼ -> σⱼσᵢ (i - j >= 2)
+            fc = False
+            for pos in range(lw - 1):
+                a = w[pos]
+                b = w[pos + 1]
+                if a - b >= 2:
+                    w[pos] = b
+                    w[pos + 1] = a
+                    fc = True
+                    break
+            if fc:
+                continue
+            break
+        if w is not None:
+            tw = tuple(w)
+            reduced[tw] = reduced.get(tw, 0.0) + coeff
+    return {w: c for w, c in reduced.items() if abs(c) > 1e-15}
+
+
+def _reduce_single_word(word):
+    """Exact reduce_nf semantics on a single word (unit coefficient)."""
+    return reduce_nf({word: 1.0})
+
+
+def _mul_right_gen_reduced(terms, g):
+    """Exact reduce_nf({w + (g,): c}) assuming keys of `terms` are already reduced.
+    Exploits far-commutativity of generators >= g + 2 with g and caches prefix reductions."""
+    thresh = g + 2
+    cache = {}
+    out = {}
+    for w, c in terms.items():
+        i = len(w)
+        while i > 0 and w[i - 1] >= thresh:
+            i -= 1
+        u = w[:i]
+        v = w[i:]
+        red_u = cache.get(u)
+        if red_u is None:
+            red_u = _reduce_single_word(u + (g,))
+            cache[u] = red_u
+        if not v:
+            for rw, rc in red_u.items():
+                out[rw] = out.get(rw, 0.0) + c * rc
+        else:
+            v0 = v[0]
+            for rw, rc in red_u.items():
+                if not rw or (rw[-1] < v0 and not (len(rw) >= 2 and rw[-2] == v0 and rw[-1] == v0 - 1)):
+                    nw = rw + v
+                    out[nw] = out.get(nw, 0.0) + c * rc
+                else:
+                    for rw2, rc2 in _reduce_single_word(rw + v).items():
+                        out[rw2] = out.get(rw2, 0.0) + c * rc * rc2
+    return {w: c for w, c in out.items() if abs(c) > 1e-15}
+
+
+def _mul_right_h3_reduced(terms, h3_dict):
+    """Exact reduce_nf(hecke_mul(terms, h3_dict)) for h3_dict in H_3 (generators 0, 1).
+    Applies each H_3 word letter-by-letter to match exact left-to-right far-commutativity order."""
+    cache = {}
+    out = {}
+    h3_items = list(h3_dict.items())
+    for w, c in terms.items():
+        i = len(w)
+        while i > 0 and w[i - 1] >= 3:
+            i -= 1
+        u = w[:i]
+        v = w[i:]
+        red_u = cache.get(u)
+        if red_u is None:
+            acc = {}
+            for hw, hc in h3_items:
+                cur = {u: hc}
+                for g in hw:
+                    nxt = {}
+                    for cw, cc in cur.items():
+                        for rw, rc in _reduce_single_word(cw + (g,)).items():
+                            nxt[rw] = nxt.get(rw, 0.0) + cc * rc
+                    cur = {rw: rc for rw, rc in nxt.items() if abs(rc) > 1e-15}
+                for rw, rc in cur.items():
+                    acc[rw] = acc.get(rw, 0.0) + rc
+            red_u = {rw: rc for rw, rc in acc.items() if abs(rc) > 1e-15}
+            cache[u] = red_u
+        if not v:
+            for rw, rc in red_u.items():
+                out[rw] = out.get(rw, 0.0) + c * rc
+        else:
+            v0 = v[0]
+            for rw, rc in red_u.items():
+                if not rw or (rw[-1] < v0 and not (len(rw) >= 2 and rw[-2] == v0 and rw[-1] == v0 - 1)):
+                    nw = rw + v
+                    out[nw] = out.get(nw, 0.0) + c * rc
+                else:
+                    for rw2, rc2 in _reduce_single_word(rw + v).items():
+                        out[rw2] = out.get(rw2, 0.0) + c * rc * rc2
+    return {w: c for w, c in out.items() if abs(c) > 1e-15}
 
 
 def expand_inverse(word):
@@ -310,23 +400,23 @@ def build_atom(Z, N):
     for k in range(1, A):
         gen = min(k - 1, max(A - 2, 0))
         cx = nuclear_crossing(nucleon_types[k - 1], nucleon_types[k], gen)
-        nuc = nucleon_nfs[k]
-        # elem × crossing × nucleon, then reduce
-        temp = hecke_mul(elem, cx)
-        temp = hecke_mul(temp, nuc)
-        elem = reduce_nf(temp)
+        elem_g = _mul_right_gen_reduced(elem, gen)
+        c0 = cx.get((), 0.0)
+        if c0 != 0.0:
+            for w, c in elem.items():
+                elem_g[w] = elem_g.get(w, 0.0) + c * c0
+            elem_g = {w: c for w, c in elem_g.items() if abs(c) > 1e-15}
+        elem = _mul_right_h3_reduced(elem_g, nucleon_nfs[k])
 
     nucleus_nf = dict(elem)
 
     # Add Z electrons via Hopf links
-    electron = {(0, 1, 0): 1.0}  # e⁻ = σ₀σ₁σ₀ (closure: Hopf link)
     atom_elem = dict(nucleus_nf)
     for e_idx in range(Z):
         gen = e_idx % max(A - 1, 1)
-        hopf = {(gen,): 1.0}  # electromagnetic Hopf crossing
-        temp = hecke_mul(atom_elem, hopf)
-        temp = hecke_mul(temp, electron)
-        atom_elem = reduce_nf(temp)
+        # Multiply right by hopf (gen,) then electron = (0, 1, 0) letter-by-letter
+        for g in (gen, 0, 1, 0):
+            atom_elem = _mul_right_gen_reduced(atom_elem, g)
 
     metadata = {
         'nucleus_terms': len(nucleus_nf),
@@ -376,11 +466,18 @@ ELEMENTS = {
 }
 
 # AME2020 observed atomic masses (MeV)
+from decimal import Decimal
 AME2020_MASS = {
-    (1, 0): _NI.M_H1_MEV_VALIDATION,     (2, 2): float(M_HE4_ATOMIC_MEV_VALIDATION),   (3, 4): 6535.367,
-    (4, 5): 8394.794,    (5, 6): 10255.103,  (6, 6): 11177.930,
-    (7, 7): 13043.781,   (8, 8): 14899.169,  (9, 10): 17696.901,
-    (10, 10): 18622.835,
+    (1, 0): float(_NI.M_H1_MEV_VALIDATION),
+    (2, 2): float(M_HE4_ATOMIC_MEV_VALIDATION),
+    (3, 4): float(Decimal("6535.367")),
+    (4, 5): float(Decimal("8394.794")),
+    (5, 6): float(Decimal("10255.103")),
+    (6, 6): float(Decimal("11177.930")),
+    (7, 7): float(Decimal("13043.781")),
+    (8, 8): float(Decimal("14899.169")),
+    (9, 10): float(Decimal("17696.901")),
+    (10, 10): float(Decimal("18622.835")),
 }
 
 
@@ -396,8 +493,8 @@ def main():
     print(f"  B₃ NF: {len(B3_NF)} terms, net = {nf_net(B3_NF):.6f}")
     print(f"  Proton NF:  net = {PROTON_NET:.6f}, tr_M = {PROTON_TR:.6f}")
     print(f"  Neutron NF: net = {NEUTRON_NET:.6f}, tr_M = {NEUTRON_TR:.6f}")
-    print(f"  Energy scale E₀ = {E0_MEV:.3f} MeV (from m_p / tr_M(proton))")
-    print(f"  Derived m_n = {NEUTRON_TR * E0_MEV:.3f} MeV (CODATA: {M_N_MEV:.3f})")
+    print(f"  Energy scale E₀ = {float(E0_MEV):.3f} MeV (from m_p / tr_M(proton))")
+    print(f"  Derived m_n = {float(NEUTRON_TR * E0_MEV):.3f} MeV (CODATA: {float(M_N_MEV):.3f})")
     print()
 
     results = []
@@ -440,9 +537,9 @@ def main():
         print(f"  NF terms: nucleus={meta['nucleus_terms']}, atom={meta['atom_terms']}")
         print(f"  net: nucleus={meta['nucleus_net']:.6f}, atom={meta['atom_net']:.6f}")
         print(f"  tr_M: nucleus={tr_nucleus:.6f}, atom={tr_atom:.6f}")
-        print(f"  M_derived = {M_derived:.3f} MeV")
+        print(f"  M_derived = {float(M_derived):.3f} MeV")
         print(f"  M_observed = {M_obs:.3f} MeV")
-        print(f"  Δ = {delta:+.3f} MeV ({pct:+.4f}%)")
+        print(f"  Δ = {float(delta):+.3f} MeV ({float(pct):+.4f}%)")
         print(f"  time: {elapsed:.2f}s")
         print()
 
@@ -455,8 +552,8 @@ def main():
     print("─" * 100)
     for r in results:
         print(f"{r.element:>5} | {r.A:3d} | {r.atom_terms:8d} | {r.tr_M_atom:12.6f} | "
-              f"{r.M_derived_MeV:12.3f} | {r.M_observed_MeV:12.3f} | "
-              f"{r.delta_MeV:+8.3f} | {r.delta_pct:+7.3f}%")
+              f"{float(r.M_derived_MeV):12.3f} | {r.M_observed_MeV:12.3f} | "
+              f"{float(r.delta_MeV):+8.3f} | {float(r.delta_pct):+7.3f}%")
 
     # Witness
     w = WitnessBuilder("atom-mass-derived", engine="python")

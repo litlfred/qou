@@ -3,11 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:figure-eight-stokes-leading",
   lean: {
-    ref: "qou:QCalculus.FigureEightStokesQSeries.figureEight_stokes_leading",
+    ref: "qou:QCalculus.FigureEightStokesQSeries.figureEight_stokes_all_orders",
     validation: "not_checked",
   },
   title:
-    "The leading $4_1$ Stokes matrices are unimodular with Stokes constants $\\pm 3$, and $\\det W_{-1}(0) = 2$",
+    "The $4_1$ Stokes matrices are integral, unimodular and mutually inverse under transposition, with Stokes constants $\\pm 3$, and $\\det W_m(q) = 2$",
   tags: [
     "figure-eight",
     "stokes-matrix",
@@ -18,6 +18,17 @@ export default proposition({
   uses: ["prop:fivetwo-stokes-unimodular"],
   cites: ["garoufalidis-gu-marino2023peacock", "dimofte-gaiotto-gukov2014"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-23",
+      body:
+        "**Extended to all orders in $q$.** `lean.ref` is now " +
+        "`figureEight_stokes_all_orders` in `QCalculus/FigureEightStokesDeterminant.lean` " +
+        "(standard axioms only), which contains the constant terms, $\\det W_m(q) = 2$ for " +
+        "$m \\ge -1$ (GGM Theorem 9), integrality, $\\det S^\\pm(q) = 1$ and the inversion " +
+        "relation. The caveat of 2026-11-28 below now applies only to the analytic " +
+        "identification (GGM Conjecture 10).",
+    },
     {
       kind: "status",
       date: "2026-11-28",
