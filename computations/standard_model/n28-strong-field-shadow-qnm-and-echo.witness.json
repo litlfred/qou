@@ -1,0 +1,243 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T16:20:30.324156+00:00",
+  "commitSha": "0703fca1195ef971cc53d187ec23ad3f84ce41aa",
+  "assertions": [
+    {
+      "name": "sympy_16_exact_stage_t2_strong_field_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 16 Schwarzschild/Kerr/eikonal/Bardeen/oblateness identities"
+    },
+    {
+      "name": "kerr_equatorial_photon_sphere_cubic_max_residual_below_1e_105",
+      "computed": "3.03942610741e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 2: exact Bardeen photon-sphere roots solve r(r-3M)^2 = 4 a^2 M across all 6 spins"
+    },
+    {
+      "name": "kerr_shadow_diameter_strict_monotonicity_6sqrt3_down_to_9",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 2: strict monotonicity d_sh(0) > d_sh(0.5) > d_sh(0.7) > d_sh(0.9) > d_sh(0.99) > d_sh(1) = 9M"
+    },
+    {
+      "name": "leaver_1985_exact_qnm_220_continued_fraction_residual_below_1e_95",
+      "computed": "2.50935193938e-98",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact dual-number Leaver (1985) 650-term continued fraction root for Schwarzschild s=-2, l=2, n=0"
+    },
+    {
+      "name": "a4star_uv_horizon_and_echo_separation_mathematical_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorems 3 & 4: A4* UV shifts <1e-40 (30 M_sun) & <1e-56 (M87*); echo delay >16 (nuc) & >32 (Planck) damping times"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_105",
+      "computed": "6.53056046661e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Independent 115-dps python-flint arb/acb vs 115-dps mpmath cross-check across all 17 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 235,
+  "computation": "n28-strong-field-shadow-qnm-and-echo",
+  "scriptFile": "n28_strong_field_shadow_qnm_and_echo_probe.py",
+  "scriptHash": "d527eb282778",
+  "scriptCommitSha": "0703fca1195ef971cc53d187ec23ad3f84ce41aa",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n28_strong_field_shadow_qnm_and_echo_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n28_strong_field_shadow_qnm_and_echo_probe.py"
+  },
+  "description": "115/85-dps dual FLINT/mpmath + exact 16/16 SymPy certification of Active Root N28 + N64 Part 3: G_N-free strong-field Schwarzschild/Kerr shadow diameters, exact dual-number Leaver l=2 n=0 QNM vs eikonal spectrum, bare-K_V oblateness vs SO(3) central-metric soldering, A4* UV horizon shifts, and discrete-horizon echo separation (>16 to >39 ringdown damping times).",
+  "parameters": {
+    "flint_dps": "115",
+    "mpmath_dps": "115",
+    "output_dps": "85",
+    "q0_anchor": "proton",
+    "fitted_parameters": "0",
+    "selected": "none",
+    "fake_retirements": "0",
+    "measurement_gates": "0",
+    "lean_module": "QOU.StandardModel.N28StrongFieldShadowQnmAndEchoBridge"
+  },
+  "data": {
+    "sympy_exact_stage_t2_defects": {
+      "schw_photon_sphere_extremum_defect": "0",
+      "schw_b_crit_sq_27M2_defect": "0",
+      "schw_d_sh_sq_108M2_defect": "0",
+      "schw_lyapunov_equals_omega_ph_defect": "0",
+      "schw_b_crit_times_omega_ph_eq_1_defect": "0",
+      "eikonal_re_over_im_ratio_defect": "0",
+      "eikonal_220_5_to_1_ratio_defect": "0",
+      "eikonal_220_re_sq_25_over_108_defect": "0",
+      "eikonal_220_im_sq_1_over_108_defect": "0",
+      "eikonal_tau220_equals_d_sh_defect": "0",
+      "kerr_quartic_to_cubic_factorization_defect": "0",
+      "kerr_extremal_cubic_factorization_defect": "0",
+      "kerr_extremal_bardeen_cancellation_defect": "0",
+      "kerr_extremal_prograde_b_plus_2M_defect": "0",
+      "kerr_extremal_retrograde_b_minus_7M_defect": "0",
+      "bare_kv_double_pivotal_oblateness_sq_defect": "0"
+    },
+    "part_a_schwarzschild_shadow_and_qnm_220": {
+      "b_crit_over_M": "5.196152422706631880582339024517617100828415761431141884167420938355799050726400111243",
+      "d_sh_over_M_6_sqrt3": "10.39230484541326376116467804903523420165683152286228376833484187671159810145280022249",
+      "M_omega_ph": "0.1924500897298752548363829268339858185492005837567089586728674421613258907676444485646",
+      "eikonal_M_omega_R_220": "0.4811252243246881370909573170849645463730014593917723966821686054033147269191111214114",
+      "eikonal_M_omega_I_220_abs": "0.09622504486493762741819146341699290927460029187835447933643372108066294538382222428229",
+      "eikonal_Q_220": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "eikonal_tau_220_over_M": "10.39230484541326376116467804903523420165683152286228376833484187671159810145280022249",
+      "leaver_exact_M_omega_R_220": "0.3736716844180418357934920029770482610011879785109495680007865667982634344121897908143",
+      "leaver_exact_M_omega_I_220_abs": "0.08896231568893569828046092718452256844488324448106689964365994937711178606085242088577",
+      "leaver_exact_Q_220": "2.100168377611800571514100451264541864011908649649145485592755014363829137225849368128",
+      "leaver_exact_tau_220_over_M": "11.24071459084524097854994286175494152592138627106964684340570137193191468446696384152",
+      "honest_eikonal_minus_leaver_re_rel_diff": "0.2233379886857295717454516097415662311047455267204211653796223801310986389322452331351",
+      "honest_eikonal_minus_leaver_im_rel_diff": "0.07547649560668912868297872424323884950645117782509034892116033308786161585403392692249",
+      "leaver_cf_residual": "2.50935193937999e-98"
+    },
+    "part_a_kerr_equatorial_shadow_scorecard": {
+      "0": {
+        "r_ph_plus_over_M": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r_ph_minus_over_M": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "b_plus_over_M": "5.196152422706631880582339024517617100828415761431141884167420938355799050726400111243",
+        "b_minus_over_M": "5.196152422706631880582339024517617100828415761431141884167420938355799050726400111243",
+        "d_sh_eq_over_M": "10.39230484541326376116467804903523420165683152286228376833484187671159810145280022249",
+        "centroid_shift_over_M": "0"
+      },
+      "0.5": {
+        "r_ph_plus_over_M": "2.347296355333860697703433253538629592000751354368138774472482756264131644278029470843",
+        "r_ph_minus_over_M": "3.532088886237956070404785301110833347871664914160790491708090569284310777713749447056",
+        "b_plus_over_M": "4.096266658713868211214355903332500043614994742482371475124271707852932333141248341169",
+        "b_minus_over_M": "6.138155724715450304324655663948388819617248805586787798541719976645327265975336753698",
+        "d_sh_eq_over_M": "10.23442238342931851553901156728088886323224354806915927366599168449825959911658509487",
+        "centroid_shift_over_M": "1.020944533000791046555149880307944388001127031552208161708724134396197466417044206265"
+      },
+      "0.7": {
+        "r_ph_plus_over_M": "2.013334123597289820558420233767728546485426058405085431697321892273332541975792520375",
+        "r_ph_minus_over_M": "3.725345250761782342840510804167397401263679433708586483282472496771992324659589450197",
+        "b_plus_over_M": "3.556760166179862239036164632122999256373305705489434126547068810921003259193601648836",
+        "b_minus_over_M": "6.490346039474328436274964548111657641397052501427920681452594703533905334548201904142",
+        "d_sh_eq_over_M": "10.04710620565419067531112918023465689777035820691735480799966351445490859374180355298",
+        "centroid_shift_over_M": "1.466792936647233098619399957994329192511873397969243277452762946306451037677300127653"
+      },
+      "0.9": {
+        "r_ph_plus_over_M": "1.557854627423382803087083515364886221887533235266486820509323478422807340708754301106",
+        "r_ph_minus_over_M": "3.910267939103036726031394283000487341978818027576500681177852764610433322107606946872",
+        "b_plus_over_M": "2.844421403476169270865186119085925571337288876668590667175420639452346559762663362434",
+        "b_minus_over_M": "6.832319230446666592661015437465338879609514605357848589393001773475725531395808183360",
+        "d_sh_eq_over_M": "9.676740633922835863526201556551264450946803482026439256568422412928072091158471545795",
+        "centroid_shift_over_M": "1.993948913485248660897914659189706654136112864344628961108790567011689485816572410463"
+      },
+      "0.99": {
+        "r_ph_plus_over_M": "1.167641851857531438931180459513585759861649866022057146367773175308902105676600500771",
+        "r_ph_minus_over_M": "3.991102861089396715439980809754819931361122138359295405124972803533179998719623867807",
+        "b_plus_over_M": "2.251724335398952911772101792518831401765581649323452277093615443177407212730389193661",
+        "b_minus_over_M": "6.983323431102694163941015016154718458198264838768915007177387473741210998423171908610",
+        "d_sh_eq_over_M": "9.235047766501647075713116808673549859963846488092367284271002916918618211153561102271",
+        "centroid_shift_over_M": "2.365799547851870626084456611817943528216341594722731365041886015281901892846391357475"
+      },
+      "1": {
+        "r_ph_plus_over_M": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "r_ph_minus_over_M": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "b_plus_over_M": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "b_minus_over_M": "7.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "d_sh_eq_over_M": "9.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "centroid_shift_over_M": "2.500000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "part_b_bare_kv_oblateness_vs_so3_soldering_and_a4star_uv": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "H0_eq_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "bare_kv_double_pivotal_oblateness": "0.01086750084581361750457354316095883904792670761116249769129576118460237111565823727553",
+      "bare_kv_directional_oblateness_q0_minus_1": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "so3_soldered_l2_quadrupole_oblateness": "0",
+      "pure_qou_n47_nuclear_spacing_a_nuc_m": "7.069084655395118757898848729247307929153782512328794788857551474291526773667481663253e-16",
+      "a4star_uv_drph_nuclear_30_msun": "6.896688880731943586539313454162345434582343615608781693956949144903658815441544930063e-42",
+      "a4star_uv_drph_nuclear_sgra": "3.356985187793194118200239980509135036342004147862326875846552396367431453713388272820e-52",
+      "a4star_uv_drph_nuclear_m87": "1.469152873392161951465555621895851483683495671779019247659242910668890662113144296137e-58",
+      "a4star_uv_drph_planck_30_msun": "3.605238768091721482282682763603129599138180259245204917856320534360102270092770553079e-81",
+      "a4star_uv_drph_planck_m87": "7.679985261049849211628287902296331415737543316476918197530878135093406898704600642140e-98"
+    },
+    "part_b_discrete_horizon_echo_delays": {
+      "delta_t_echo_over_M_nuclear_30_msun": "185.1099801927189456117487268903280255802662559337196417320962574658252575026183093611",
+      "delta_t_echo_over_M_nuclear_sgra": "232.6016782894323397270469588526730843201043838189092397234823705406194187482291075779",
+      "delta_t_echo_over_M_nuclear_m87": "261.8854141005172989527748276347911833050807185987858198256432659666923420376008644114",
+      "delta_t_echo_over_M_planck_30_msun": "366.0089242923463721277266943601760485782912982034305847987321074685909295842613355255",
+      "delta_t_echo_over_M_planck_sgra": "413.5006223890597662430249263225211073181294260886201827901182205433850908298721337423",
+      "delta_t_echo_over_M_planck_m87": "442.7843582001447254687527951046392063031057608684967628922791159694580141192438905758",
+      "echo_delay_in_leaver_tau220_nuclear_30_msun": "16.46781249507729700873337593127904155247480555157503936028178882431461758878593262608",
+      "echo_delay_in_leaver_tau220_planck_30_msun": "32.56100146786348388056204862200302973753956624429618590860538275134391245320603704090",
+      "echo_delay_in_leaver_tau220_nuclear_m87": "23.29793288353787224519347790995531521372453716215763143661726127921028356327210663326",
+      "echo_delay_in_leaver_tau220_planck_m87": "39.39112185632405911702215060067930339878929785487877798494085520623957842769221104808"
+    },
+    "precision_and_honesty_audit": {
+      "max_flint_vs_mpmath_rel_diff": "6.53056046661277e-114",
+      "max_flint_arb_rel_radius": "3.80403142196308e-114",
+      "mpmath_leaver_M_omega_R_220": "0.3736716844180418357934920029770482610011879785109495680007865667982634344121897908143",
+      "mpmath_leaver_M_omega_I_220_abs": "0.08896231568893569828046092718452256844488324448106689964365994937711178606085242088577",
+      "mpmath_kerr_07_d_sh": "10.04710620565419067531112918023465689777035820691735480799966351445490859374180355298",
+      "mpmath_echo_nuc_30_over_M": "185.1099801927189456117487268903280255802662559337196417320962574658252575026183093611",
+      "n28_status": "HONESTLY_OPEN_STRONG_FIELD_HORIZON_SOLDERING_ISOLATED",
+      "f26_status": "HONESTLY_OPEN_ZERO_G_N_INPUTS_USED",
+      "runtime_seconds": "5.626"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "eht2019_m87_shadow_diameter_over_M": "11.0",
+      "eht2019_m87_shadow_diameter_over_M_unc": "1.5",
+      "eht2019_m87_circularity_deviation_upper_pct": "10",
+      "eht2022_sgra_b_crit_over_M_lower": "4.87",
+      "eht2022_sgra_b_crit_over_M_upper": "5.45",
+      "lvk_gw150914_final_spin_chi": "0.68",
+      "lvk_gw150914_final_mass_solar": "62.0",
+      "ref_bh_30_msun_rs_m": "8.8598e4",
+      "ref_bh_sgra_rs_m": "1.2699e10",
+      "ref_bh_m87_rs_m": "1.9196e13",
+      "codata2022_planck_length_m": "1.616255e-35",
+      "codata2022_planck_length_unc_m": "0.000018e-35",
+      "citations": [
+        "Event Horizon Telescope Collaboration (Akiyama et al., Astrophys. J. Lett. 875 (2019) L1-L6): M87* shadow diameter d_sh/M = 11.0 +/- 1.5, circularity deviation <= 10%.",
+        "Event Horizon Telescope Collaboration (Akiyama et al., Astrophys. J. Lett. 930 (2022) L12-L17): Sgr A* critical shadow radius 4.87 <= b_crit/M <= 5.45.",
+        "LIGO Scientific and Virgo Collaborations (Abbott et al., Phys. Rev. Lett. 116 (2016) 061102; Phys. Rev. D 103 (2021) 122002): GW150914 / GWTC-2 ringdown spectroscopy and horizon-echo searches.",
+        "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97 (2025) 025002): Planck length ell_Pl = 1.616255(18)e-35 m (comparison boundary only; F26 gravitational coupling remains open).",
+        "PDG 2024 (Navas et al., Phys. Rev. D 110 (2024) 030001): nominal solar Schwarzschild radius 2.95325 km (diagnostic scale reference only; zero G_N inputs in QOU ratios)."
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
