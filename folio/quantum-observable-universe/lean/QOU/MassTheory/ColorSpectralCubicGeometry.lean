@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Mass.ColorSpectralCubicGeometry — branch geometry of the color spectral cubic

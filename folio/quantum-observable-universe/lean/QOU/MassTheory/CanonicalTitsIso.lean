@@ -70,6 +70,9 @@ theorem canonical_frame_c_eq_one {T G_Markov G_Hodge : Matrix n n k} {c : k}
     (hprop : Tᵀ * G_Markov * T = c • G_Hodge)
     (hiso : Tᵀ * G_Markov * T = G_Hodge)
     (hGH : G_Hodge ≠ 0) : c = 1 :=
+  haveI : NoZeroSMulDivisors k (Matrix n n k) := ⟨fun {c M} h => or_iff_not_imp_left.mpr fun hc =>
+    funext fun i => funext fun j =>
+      (mul_eq_zero.mp (congrFun (congrFun h i) j : c * M i j = 0)).resolve_left hc⟩
   smul_eq_self_pins_one hprop hiso hGH
 
 end QOU.Archimedean.CanonicalTitsIso
