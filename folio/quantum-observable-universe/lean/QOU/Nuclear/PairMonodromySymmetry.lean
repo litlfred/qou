@@ -790,7 +790,8 @@ theorem PKi_nn (q : F) (hq : q ≠ 0) :
   rw [hs.commKi, hs.eigKi, hs.commK, hs.eigK, smul_smul]
   congr 1
   simp only [kOf, Bool.false_eq_true, ↓reduceIte, inv_inv]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q) * (mul_inv_cancel₀ hq)
 
 theorem block_image (q : F) (hq : q ≠ 0) (w : List Letter) :
     θ (P true * K3 q * word8 q w)

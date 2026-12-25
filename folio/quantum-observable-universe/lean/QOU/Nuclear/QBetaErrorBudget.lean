@@ -83,7 +83,8 @@ theorem qbetaOverMe_eq (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 
   unfold qbetaOverMe e0TowerOverMe rClosed
   rw [epsFlavour_V3_eq q hq hq2]
   unfold fV3
-  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
+  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by
+    rw [div_eq_mul_inv, ← inv_pow]; linear_combination (-2 * q⁻¹) * mul_inv_cancel₀ hq
   rw [hT]
   have hq1' : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
   rw [hq1']
@@ -153,7 +154,8 @@ variable {R : Type*} [Field R]
 theorem e0Tower_mul_sub_one (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0) :
     e0TowerOverMe q * (q - 1) = q / (2 * q - 1) := by
   unfold e0TowerOverMe
-  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
+  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by
+    rw [div_eq_mul_inv, ← inv_pow]; linear_combination (-2 * q⁻¹) * mul_inv_cancel₀ hq
   rw [hT]
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
   · linear_combination (q*(2 * q - 1)⁻¹) * (mul_inv_cancel₀ hq)
