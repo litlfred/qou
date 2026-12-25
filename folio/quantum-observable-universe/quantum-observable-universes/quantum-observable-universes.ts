@@ -781,6 +781,7 @@ export default chapter({
         "degree-max-plus-homomorphism",
         "degree-max-plus-homomorphism-proof",
         "dequantised-action",
+        "dequantised-action-max-plus",
         "least-action-principle",
         "max-plus-composition",
         "max-plus-composition-proof",

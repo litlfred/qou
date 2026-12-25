@@ -7,6 +7,7 @@ export default example({
   lean: { ref: "qou:QOU.Examples.su2Character", validation: "not_checked" },
   tags: ["su2", "character", "quantum-dimension", "chern-character", "grothendieck-group"],
   uses: [
+    "rem:chern-character-dimension-factorisation",
     "def:chern-character",
     "def:grothendieck-group-of-a-qou",
     "ex:quantum-universe-su2",

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:54:15.179024+00:00",
-  "commitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:17.144746+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_all_seven_stage_t2_weak_current_g2_defects_zero",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 217,
+  "durationMs": 17,
   "computation": "qou-substrate-weak-current-and-g2-bridge",
   "scriptFile": "qou_substrate_weak_current_and_g2_bridge_probe.py",
-  "scriptHash": "41f6534e6c17",
+  "scriptHash": "48bc3a4f7a2a",
   "scriptCommitSha": "d97aab7ae4620a07d182f1bb22199e3df2a7a636",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -68,8 +68,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -160,5 +160,8 @@
       "MuCap_2013_g_P_exp": "8.06 +/- 0.55 (QOU pure pion-pole pull: 0.944995 sigma)",
       "PDG2024_a_mu_EW_1L_ref": "194.8e-11 (QOU rel diff: -0.00472579%)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): electroweak-vev-custodial-closure, higgs-quartic-plancherel-rg, leptonic-tau-mu-universality-and-lifetime-bridge, np-two-sector-pathway-a, nucleon-two-body-pion-cloud-moments, qou-inner-radiative-correction-delta-rv",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

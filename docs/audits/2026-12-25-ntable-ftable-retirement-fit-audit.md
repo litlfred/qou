@@ -372,6 +372,24 @@ No disagreements on any verdict.
 
 A draft patch (project file `ntable-fit-audit-2026-12-25/ratchet-fix.patch`) adds value-based detection: numeric literals and imports matched against a registry of measured constants (CODATA, PDG, AME2020, Planck, IAU), data flow from the `COMPARISON_BOUNDARY` / `EXP_BOUNDARY` dicts into prediction code, case-insensitive name matching, and `--admit` for any rule edit. Its self-tests pass, but on main it flags 261 files (11 today) and over-flags pass/fail checks, so it needs tuning or one admitted baseline before it can gate. It should also drop the exemption for probes that only mention a Lean module and a witness (268730afbf7).
 
+## Cross-checks from other threads (2026-12-25)
+
+### F2, F19, F11 (quark-mass thread)
+Audits: litlfred/qou#19238 (k_R = 14 / F19), #19239 (premise B / #19208). Beans PR #19250 (qou-qk25, qou-qd25, note on qou-p5b1).
+
+- **F2 (k_R = 14).** Agree with part-f-rows: it is not derived. #19015 picks the rung nearest a PDG corridor, #19173 needs evenness plus maximality, and open #19222 assumes k > 12 from measured bounds. #18966 moved F2 from Fit to Open with no owner ruling. We propose F2 = Fit/Selected (the same thing as your "Selected").
+- **F19 (k window).** Agree that "merged into F2" is acceptable only if the evenness premise 2k_4C = k_R is stated. Under any gauge reading, M_4C >= M_{B-L} excludes k_4C < k_R/2 (R4, PR 15476). So the lock is a premise, and the E871 cut is a choice made by measurement. Ledger row 26 still cites F19, and ACCURACY.md line 427 contradicts lines 553-554; fix both together.
+- **F11 (c10 = [3]_q^2).** It was retired by PR 15476 into the named hypothesis "premise B" (class BarEvenVertexConjugateMass, Carl's tap Dec 18). #19208 does not derive B: dirac_cstar_hermitian unfolds to B's conclusion. Count B wherever F11 used to be counted.
+
+### F16 and ρ₀ (electroweak hypercharge and Higgs thread)
+
+- **F16.** On the Higgs vacuum the Jucys–Murphy word acts as a scalar (Lean `HiggsCovariantShadowObstruction.lean`, branch `claude/huev-rho-custodial-2026-12-25`, not yet on main). So the F16 label "covariant-derivative vertex word" does not hold for the Higgs. The algebra F16 proves is correct; only the label overreaches. Proposed: RELABEL.
+- **ρ₀ = 1 in #19212** is assumed, not derived.
+
+### Ratchet follow-ups
+
+The rename guard for the strict ratchet is in #19318, and the warn-only value-based audit is in #19316. Neither changes a row.
+
 ## Beans (one per finding, branch `cat/cat-harness/beans`, tag `fit-audit-2026-12-25`)
 
 N rows (parent qou-nt00): qou-yu95 N20, qou-vcai N43, qou-iuhz N44, qou-4ty0 N63, qou-ef5s N66, qou-qfdt N69.

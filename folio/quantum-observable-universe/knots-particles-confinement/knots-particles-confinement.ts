@@ -68,6 +68,7 @@ export default chapter({
       blocks: [
         "nucleon-derivation-intro",
         "crossing-energy",
+        "crossing-energy-crossing-sum",
         "unit-circle-photonic-sector",
         "antiparticle-crossing-reversal",
         "antiparticle-crossing-reversal-proof",
