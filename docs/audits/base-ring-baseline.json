@@ -161,8 +161,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/JMProjector.lean": {
-   "field-class": 6,
-   "field-tactic": 2
+   "field-class": 5
   },
   "BraidKnotOctonion/JMProjectorContinuity.lean": {
    "field-class": 1
@@ -220,7 +219,7 @@
   },
   "BraidKnotOctonion/MolienBalancedForm.lean": {
    "field-class": 1,
-   "field-tactic": 3
+   "field-tactic": 2
   },
   "BraidKnotOctonion/MolienSymmetrisingTrace.lean": {
    "field-class": 2,
@@ -230,8 +229,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/MurphyLagrangeCentralIdempotents.lean": {
-   "field-class": 8,
-   "field-tactic": 1
+   "field-class": 8
   },
   "BraidKnotOctonion/MurphyRefTab.lean": {
    "field-class": 1
@@ -262,8 +260,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/PolynomialShadowRigidity.lean": {
-   "field-class": 6,
-   "field-tactic": 2
+   "field-class": 6
   },
   "BraidKnotOctonion/QPlancherelPartitionInstance.lean": {
    "field-class": 1
@@ -296,8 +293,7 @@
    "field-class": 3
   },
   "BraidKnotOctonion/QuantumGLHWSpechtId.lean": {
-   "field-class": 8,
-   "field-tactic": 1
+   "field-class": 8
   },
   "BraidKnotOctonion/QuantumGLIntertwine.lean": {
    "field-class": 1
@@ -373,7 +369,7 @@
   },
   "BraidKnotOctonion/SpinSectorMeasure.lean": {
    "field-class": 1,
-   "field-tactic": 4
+   "field-tactic": 3
   },
   "BraidKnotOctonion/TLCarrierBridge.lean": {
    "field-class": 2
@@ -416,8 +412,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/WenzlMarkovCorner.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 3
   },
   "BraidKnotOctonion/WenzlMarkovLevelR.lean": {
    "field-class": 1,
