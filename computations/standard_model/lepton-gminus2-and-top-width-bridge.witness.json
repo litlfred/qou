@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T00:04:00.737282+00:00",
-  "commitSha": "32698a393f0a57f21159877c98b38e93346df635",
+  "computedAt": "2026-12-25T00:09:14.479308+00:00",
+  "commitSha": "5bf5ce79a0ede23a53329f1c88f3b03c929dec63",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects",
@@ -158,11 +158,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 121,
+  "durationMs": 57,
   "computation": "lepton-gminus2-and-top-width-bridge",
   "scriptFile": "lepton_gminus2_and_top_width_bridge_probe.py",
-  "scriptHash": "99f72b6da1e4",
-  "scriptCommitSha": "32698a393f0a57f21159877c98b38e93346df635",
+  "scriptHash": "72052374d10b",
+  "scriptCommitSha": "5bf5ce79a0ede23a53329f1c88f3b03c929dec63",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
