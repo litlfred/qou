@@ -55,17 +55,18 @@
     ],
     "reproduce": "python3 -u computations/standard_model/b_mixing_and_rare_decay_fcnc_bridge_probe.py"
   },
-  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 22 (F23 Drained) Zero-Fit Neutral Meson Mixing (Delta m_{Bd}, Delta m_{Bs}), Indirect CP Violation |epsilon_K| & Rare Decay BR(B_s -> mu+ mu-) (free_parameters = 0, selected = 'none'): unites QOU's Bring-curve CKM (#18921/#18944), 2L m_t (#18944), promoted sigma=-1 G_F (#18946), M_W = 80.35526 GeV (#18954), QOU heavy-light (f_B, B_hat_B, xi, eta_B), and first-principles QOU kaon inputs (B_K_hat^QOU = 0.7560 [-0.67 sigma vs FLAG 2024], F_K^QOU = 153.34 MeV, 2L NDR eta_tt^QOU = 0.57618 [-0.055%], LO RG eta_cc^QOU = 0.8617, bilocal RG eta_ct^QOU = 0.3644, superweak kappa_eps^SW = 0.9729, LO eta_Y = 1) with ZERO external FLAG/lattice/NNLO inputs in predictions.",
+  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 22 Neutral Meson Mixing (Delta m_{Bd}, Delta m_{Bs}), uses measured PDG m_Bs, m_Bd, tau_Bs, y_s, Delta m_K, m_K0 and the PDG-mass-normalised f_B (row F23, External input; tier-1 remedy #19), Indirect CP Violation |epsilon_K| & Rare Decay BR(B_s -> mu+ mu-) (free_parameters = 0, selected = 'none'): unites QOU's Bring-curve CKM (#18921/#18944), 2L m_t (#18944), promoted sigma=-1 G_F (#18946), M_W = 80.35526 GeV (#18954), QOU heavy-light (f_B, B_hat_B, xi, eta_B), and first-principles QOU kaon inputs (B_K_hat^QOU = 0.7560 [-0.67 sigma vs FLAG 2024], F_K^QOU = 153.34 MeV, 2L NDR eta_tt^QOU = 0.57618 [-0.055%], LO RG eta_cc^QOU = 0.8617, bilocal RG eta_ct^QOU = 0.3644, superweak kappa_eps^SW = 0.9729, LO eta_Y = 1) with no external FLAG/lattice/NNLO inputs in predictions.",
   "parameters": {
     "work_dps": 100,
     "out_dps": 85,
     "flint_prec_bits": 384,
     "free_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "measured PDG m_Bs, m_Bd, tau_Bs, y_s, Delta m_K, m_K0 and the PDG-mass-normalised f_B (row F23, External input; tier-1 remedy #19)"
   },
   "data": {
     "protocol": {
-      "wave": "Wave 22 (F23 Drained) — Zero-Fit Neutral Meson Mixing (Delta m_{Bd}, Delta m_{Bs}), |epsilon_K| & BR(B_s -> mu+ mu-)",
+      "wave": "Wave 22 — Neutral Meson Mixing (Delta m_{Bd}, Delta m_{Bs}), |epsilon_K| & BR(B_s -> mu+ mu-)",
       "free_parameters": 0,
       "selected": "none",
       "work_dps": 100,
@@ -77,7 +78,8 @@
         "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
         "computations/standard_model/hyperon-kl3-cabibbo-bridge.witness.json"
       ],
-      "audit_doc": "docs/audits/2026-12-24-wave22-b-k-mixing-epsilon-k-bs-mumu.md"
+      "audit_doc": "docs/audits/2026-12-24-wave22-b-k-mixing-epsilon-k-bs-mumu.md",
+      "measured_inputs": "measured PDG m_Bs, m_Bd, tau_Bs, y_s, Delta m_K, m_K0 and the PDG-mass-normalised f_B (row F23, External input; tier-1 remedy #19)"
     },
     "qou_zero_fit_electroweak_and_loop_inputs_85dps": {
       "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",

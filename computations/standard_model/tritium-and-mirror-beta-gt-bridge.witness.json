@@ -65,7 +65,7 @@
       "passed": true,
       "tolerance": "0.06",
       "unit": "yr",
-      "source": "Zero-fit Hall-Post D-state + Cloudy Bag g_A half-life (12.345 yr, +0.20%) vs 12.32(2) yr"
+      "source": "Hall-Post D-state + Cloudy Bag g_A half-life with AME-Q_beta phase space (12.345 yr, +0.20%) vs 12.32(2) yr"
     },
     {
       "name": "tritium_D_plus_MEC_CloudyBag_Thalf_within_3p5pct_12p32yr",
@@ -175,7 +175,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/tritium_and_mirror_beta_gt_bridge_probe.py"
   },
-  "description": "Zero-fit tritium (3H -> 3He) & six-member doubly-magic +- 1 T = 1/2 mirror beta-decay Gamow-Teller bridge uniting Pathway A1 Delta m_np, custodial G_F, Bring-curve |V_ud|, retired-F8 Delta_R^V, Cloudy Bag g_A, and Hall-Post D-state + Delta(1232) pion-MEC at 115/85-dps.",
+  "description": "Tritium (3H -> 3He) & six-member doubly-magic +- 1 T = 1/2 mirror beta-decay Gamow-Teller bridge uniting Pathway A1 Delta m_np, custodial G_F, Bring-curve |V_ud|, retired-F8 Delta_R^V, Cloudy Bag g_A, and Hall-Post D-state + Delta(1232) pion-MEC at 115/85-dps; published tritium T_1/2 arm qou_D_only_CloudyBag_gA_AME_f uses the phase space f of the measured AME Q_beta(3H); the Pathway A1 Q arm also takes dB3 = measured Delta m_np - measured Q (rows F25/F30, External input; tier-1 remedy #25).",
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
@@ -183,7 +183,8 @@
     "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
     "g_A_cloudy_bag_borromean_m3": "1.2656207792",
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "published tritium T_1/2 arm qou_D_only_CloudyBag_gA_AME_f uses the phase space f of the measured AME Q_beta(3H); the Pathway A1 Q arm also takes dB3 = measured Delta m_np - measured Q (rows F25/F30, External input; tier-1 remedy #25)"
   },
   "data": {
     "anti_fit_and_boundary_declaration": {
@@ -269,7 +270,7 @@
       },
       "qou_D_only_CloudyBag_gA_AME_f": {
         "arm": "qou_D_only_CloudyBag_gA_AME_f",
-        "note": "Zero-fit Hall-Post D-state only (-4.962%) + Cloudy Bag g_A (0 MEC)",
+        "note": "Published arm: Hall-Post D-state only (-4.962%) + Cloudy Bag g_A (0 MEC) with AME-Q_beta phase space f (measured Q_beta, F25/F30 External input)",
         "eta_GT": "0.9503827564",
         "M_GT_sq": "2.709682151",
         "B_eff": "5.363318406",

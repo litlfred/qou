@@ -63,17 +63,18 @@
     ],
     "reproduce": "python3 -u computations/standard_model/rare_kaon_kpinunu_and_bsgamma_bridge_probe.py"
   },
-  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 23 Zero-Fit Golden Rare Kaon Decays (K+ -> pi+ nu nubar, K_L -> pi0 nu nubar, Grossman-Nir bound) & Radiative Penguin B -> X_s gamma (free_parameters = 0, selected = 'none'): certifies exact Inami-Lim X_0(x_t) = 1.4898, D_0'(x_t) = 0.3755, E_0'(x_t) = 0.1898 with Stage-T2 rational sandwiches, golden kaon rates across all 6 Bring-curve CKM arms (Stage 3D BR(K+) = 8.56e-11 = -1.48 sigma NA62 2024; BR(K_L) = 3.09e-11 << KOTO), exact Grossman-Nir bound, and radiative B -> X_s gamma (LO 3.27e-4 = -1.16 sigma, NLO-est 3.44e-4 = -0.26 sigma HFLAV 2024).",
+  "description": "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness for Wave 23 Golden Rare Kaon Decays (K+ -> pi+ nu nubar, K_L -> pi0 nu nubar, B -> X_s gamma normalised to measured PDG BR(B -> X_c e nu) = 0.1065; K -> pi nu nubar normalised by measured K_l3 via MS07 kappa_+, kappa_L (row F23, External input; tier-1 remedy #23); Grossman-Nir bound) & Radiative Penguin B -> X_s gamma (free_parameters = 0, selected = 'none'): certifies exact Inami-Lim X_0(x_t) = 1.4898, D_0'(x_t) = 0.3755, E_0'(x_t) = 0.1898 with Stage-T2 rational sandwiches, golden kaon rates across all 6 Bring-curve CKM arms (Stage 3D BR(K+) = 8.56e-11 = -1.48 sigma NA62 2024; BR(K_L) = 3.09e-11 << KOTO), exact Grossman-Nir bound, and radiative B -> X_s gamma (LO 3.27e-4 = -1.16 sigma, NLO-est 3.44e-4 = -0.26 sigma HFLAV 2024).",
   "parameters": {
     "work_dps": 100,
     "out_dps": 85,
     "flint_prec_bits": 384,
     "free_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "B -> X_s gamma normalised to measured PDG BR(B -> X_c e nu) = 0.1065; K -> pi nu nubar normalised by measured K_l3 via MS07 kappa_+, kappa_L (row F23, External input; tier-1 remedy #23)"
   },
   "data": {
     "protocol": {
-      "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade + F29 Wave 18 Substrate Bridge) — Zero-Fit Golden Rare Kaon Decays & B -> X_s gamma",
+      "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade + F29 Wave 18 Substrate Bridge) — Golden Rare Kaon Decays & B -> X_s gamma",
       "free_parameters": 0,
       "selected": "none",
       "work_dps": 100,
@@ -86,7 +87,8 @@
         "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
         "max_rel_diff_vs_wave18_substrate": "9.60972731544e-86"
       },
-      "audit_doc": "docs/audits/2026-12-24-wave23-rare-kaon-kpinunu-and-bsgamma.md"
+      "audit_doc": "docs/audits/2026-12-24-wave23-rare-kaon-kpinunu-and-bsgamma.md",
+      "measured_inputs": "B -> X_s gamma normalised to measured PDG BR(B -> X_c e nu) = 0.1065; K -> pi nu nubar normalised by measured K_l3 via MS07 kappa_+, kappa_L (row F23, External input; tier-1 remedy #23)"
     },
     "qou_zero_fit_loop_and_rg_inputs_85dps": {
       "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",

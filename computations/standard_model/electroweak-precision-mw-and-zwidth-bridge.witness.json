@@ -177,12 +177,13 @@
     ],
     "reproduce": "python3 -u computations/standard_model/electroweak_precision_mw_and_zwidth_bridge_probe.py"
   },
-  "description": "100-dps flint.arb (85-dps output) + exact SymPy verification of QOU/StandardModel/ElectroweakPrecisionMWAndZWidthBridge.lean: zero-fit Sirlin Delta r & M_W, custodial (S,T,U) protection, Z-boson partial/total widths (Gamma_Z, Gamma_ll, Gamma_inv, R_l, N_nu = 3), and custodial Higgs width Gamma_H atop promoted sigma = -1 v_weak (#18946), custodial m_H (#18929), 2L m_t (#18944), and Form C 1/alpha (#18950).",
+  "description": "100-dps flint.arb (85-dps output) + exact SymPy verification of QOU/StandardModel/ElectroweakPrecisionMWAndZWidthBridge.lean: Sirlin Delta r & M_W, custodial (S,T,U) protection, Z-boson partial/total widths (Gamma_Z, Gamma_ll, Gamma_inv, R_l, N_nu = 3), and custodial Higgs width Gamma_H atop promoted sigma = -1 v_weak (#18946), custodial m_H (#18929), 2L m_t (#18944), and Form C 1/alpha (#18950); uses measured PDG M_Z and m_tau (row F22, External input; tier-1 remedy #9).",
   "parameters": {
     "work_dps": 105,
     "out_dps": 85,
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "PDG M_Z = 91.1876 GeV, PDG m_tau (row F22, External input)"
   },
   "data": {
     "q0Anchor": "proton",

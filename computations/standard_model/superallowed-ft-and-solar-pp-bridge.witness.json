@@ -166,7 +166,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/superallowed_ft_and_solar_pp_bridge_probe.py"
   },
-  "description": "Zero-fit superallowed 0+ -> 0+ nuclear Ft master constant, first-row CKM unitarity (Cabibbo Angle Anomaly), solar pp-fusion S_11(0) bridge, and weak-coupling-free Ft * S_11(0) master cancellation certified at 115/85-dps.",
+  "description": "Superallowed 0+ -> 0+ nuclear Ft master constant, first-row CKM unitarity (Cabibbo Angle Anomaly), solar pp-fusion S_11(0) bridge, and weak-coupling-free Ft * S_11(0) master cancellation certified at 115/85-dps; published S_11 arm pathway_A1_PDG_gA_KB_Lambda_Stage3A uses AME2020 B_d, PDG g_A = 1.2754 and the literature Kamionkowski-Bahcall Lambda^2 = 7.05; the BL arms also use measured a_pp, r_pp, rho_t (rows F25/F30, External input; tier-1 remedy #24).",
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
@@ -174,7 +174,8 @@
     "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
     "g_A_cloudy_bag_borromean_m3": "1.2656207792",
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "published S_11 arm pathway_A1_PDG_gA_KB_Lambda_Stage3A uses AME2020 B_d, PDG g_A = 1.2754 and the literature Kamionkowski-Bahcall Lambda^2 = 7.05; the BL arms also use measured a_pp, r_pp, rho_t (rows F25/F30, External input; tier-1 remedy #24)"
   },
   "data": {
     "anti_fit_and_boundary_declaration": {
@@ -670,7 +671,7 @@
         },
         "pathway_A1_PDG_gA_KB_Lambda_Stage3A": {
           "arm": "pathway_A1_PDG_gA_KB_Lambda_Stage3A",
-          "note": "Pathway A1 Delta m_np + custodial G_F + Stage 3A V_ud + Weinberg ln3 dRV + PDG g_A + KB Lambda^2=7.05",
+          "note": "Published arm; uses measured AME B_d, PDG g_A and literature KB Lambda^2=7.05 (F25/F30 External input): Pathway A1 Delta m_np + custodial G_F + Stage 3A V_ud + Weinberg ln3 dRV + PDG g_A + KB Lambda^2=7.05",
           "S11_MeV_b": "0.0000000000000000000000004009240723587234930224226535664057643679736447386290750929295989829698251273782776149",
           "S11_1e25_MeV_b": "4.0092407",
           "gamma_MeV": "45.68641286",

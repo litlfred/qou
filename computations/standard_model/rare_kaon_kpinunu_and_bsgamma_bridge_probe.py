@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Certified 85-dps Wave 23 Probe: Zero-Fit Golden Rare Kaon Decays (K+ -> pi+ nu nubar,
+"""Certified 85-dps Wave 23 Probe: Golden Rare Kaon Decays (K+ -> pi+ nu nubar,
 K_L -> pi0 nu nubar, Grossman-Nir Bound) & Radiative Penguin B -> X_s gamma.
+
+Measured inputs (tier-1 remedy #23, owner ruling 2026-12-25): the published B -> X_s gamma
+branching ratio is normalised to the measured PDG BR(B -> X_c e nu) = 0.1065, and the
+K -> pi nu nubar rates use the Mescia-Smith 2007 kappa_+, kappa_L extracted from measured K_l3
+(row F23, External input). Neither output is zero-fit.
 
 Companions:
   - Wave 23 Lean (Stage T2, pure [CommRing R] / [IsStrictOrderedRing R], 0 sorry):
@@ -536,7 +541,8 @@ def main() -> int:
 
     data = {
         "protocol": {
-            "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade + F29 Wave 18 Substrate Bridge) — Zero-Fit Golden Rare Kaon Decays & B -> X_s gamma",
+            "wave": "Wave 23 (F23 Part 3 pure-QOU M_W^Planch & 1L/2L QCD RG upgrade + F29 Wave 18 Substrate Bridge) — Golden Rare Kaon Decays & B -> X_s gamma",
+            "measured_inputs": "B -> X_s gamma normalised to measured PDG BR(B -> X_c e nu) = 0.1065; K -> pi nu nubar normalised by measured K_l3 via MS07 kappa_+, kappa_L (row F23, External input; tier-1 remedy #23)",
             "free_parameters": 0,
             "selected": "none",
             "work_dps": WORK_DPS,
@@ -613,7 +619,8 @@ def main() -> int:
         wb = WitnessBuilder("rare-kaon-kpinunu-and-bsgamma-bridge", engine="python-flint", output_dir=_HERE)
         wb.set_description(
             "Certified 85-dps proton-pinned python-flint (384-bit ball) + mpmath cross-checked witness "
-            "for Wave 23 Zero-Fit Golden Rare Kaon Decays (K+ -> pi+ nu nubar, K_L -> pi0 nu nubar, "
+            "for Wave 23 Golden Rare Kaon Decays (K+ -> pi+ nu nubar, K_L -> pi0 nu nubar, "
+            "B -> X_s gamma normalised to measured PDG BR(B -> X_c e nu) = 0.1065; K -> pi nu nubar normalised by measured K_l3 via MS07 kappa_+, kappa_L (row F23, External input; tier-1 remedy #23); "
             "Grossman-Nir bound) & Radiative Penguin B -> X_s gamma (free_parameters = 0, selected = 'none'): "
             "certifies exact Inami-Lim X_0(x_t) = 1.4898, D_0'(x_t) = 0.3755, E_0'(x_t) = 0.1898 with "
             "Stage-T2 rational sandwiches, golden kaon rates across all 6 Bring-curve CKM arms (Stage 3D "
@@ -625,6 +632,7 @@ def main() -> int:
         wb.add_parameter("flint_prec_bits", FLINT_PREC_BITS)
         wb.add_parameter("free_parameters", 0)
         wb.add_parameter("selected", "none")
+        wb.add_parameter("measured_inputs", "B -> X_s gamma normalised to measured PDG BR(B -> X_c e nu) = 0.1065; K -> pi nu nubar normalised by measured K_l3 via MS07 kappa_+, kappa_L (row F23, External input; tier-1 remedy #23)")
 
         wb.add_assertion(
             "Stage-T2 Grossman-Nir exact deficit identity residual across all CKM arms",
