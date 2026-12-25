@@ -23,7 +23,8 @@
     "aufbau",
     "hund",
     "shell-filling",
-    "electron-configuration"
+    "electron-configuration",
+    "slater-integrals"
   ],
   "text": "shell-filling-rule-aufbau-hund.md",
   "provenance": "authored"

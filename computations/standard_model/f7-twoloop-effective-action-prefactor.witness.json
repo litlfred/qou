@@ -1,0 +1,399 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T13:22:13.179234+00:00",
+  "commitSha": "492b0b30394fa57e12a6a948edfffddd9debf620",
+  "assertions": [
+    {
+      "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7TwoLoopEffectiveActionAndPrefactorBridge exact SymPy ring checks"
+    },
+    {
+      "name": "dual_mpmath_flint_all_observables_rel_diff_below_1e_minus_100",
+      "computed": "4.2596203821153084216e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "130-dps mpmath vs 135-dps flint.arb across Delta_{B_3}, Delta_{B_4}, all 6 cubic & 3 quartic roots"
+    },
+    {
+      "name": "all_anatomy_cubic_quartic_and_secant_residuals_below_1e_minus_100",
+      "computed": "3.4147034480985574959e-123",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Bring Schur-handle anatomy, closed-form Cardano cubic, Ferrari 3-loop quartic & secant laws"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii_below_1e_minus_95",
+      "computed": "1.17414142542041514e-122",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous python-flint Arb ball radii across all derived roots and polylog defects"
+    },
+    {
+      "name": "strict_six_way_prefactor_root_ordering_and_secant_brackets",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7TwoLoopEffectiveActionAndPrefactorBridge.f7_five_way_prefactor_root_separation_on_cubic"
+    },
+    {
+      "name": "three_loop_delta_B4_truncation_strictly_below_1ppb_and_bring_below_1ppt",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7TwoLoopEffectiveActionAndPrefactorBridge.f7_three_loop_truncation_hierarchy_and_sub_ppb_bound"
+    },
+    {
+      "name": "cubic_physical_branch_slope_positive_and_f7_lifts_above_A0_and_formB",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7TwoLoopEffectiveActionAndPrefactorBridge.f7_cubic_root_uniqueness_injectivity_and_monotonicity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 54,
+  "computation": "f7-twoloop-effective-action-prefactor",
+  "scriptFile": "f7_twoloop_effective_action_prefactor_probe.py",
+  "scriptHash": "d6ab549702d8",
+  "scriptCommitSha": "492b0b30394fa57e12a6a948edfffddd9debf620",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 60,
+    "guard_digits": 70,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f7_twoloop_effective_action_prefactor_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f7_twoloop_effective_action_prefactor_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature, zero-iteration dual 135-dps python-flint (flint.arb) + 130-dps mpmath (85-dps output) & exact SymPy witness certifying F7TwoLoopEffectiveActionAndPrefactorBridge.lean: exact 1/(64 pi^2) = (1/(4 pi)^2)*(1/g_Bring) loop-factor anatomy, strict 6-way separation against Form B and four standard QED 2-loop prefactors on the fine-structure fixed-point cubic, exact Cardano cubic & Ferrari 3-loop quartic roots certifying sub-1-ppb (and sub-0.001-ppb) Delta_{B_4} stability, and honest §3b-cond separation of the open continuum 2-loop loop-integral premise (fake_retirements = 0).",
+  "data": {
+    "lean_companion": "QOU.StandardModel.F7TwoLoopEffectiveActionAndPrefactorBridge",
+    "anti_fit_contract": {
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "numerical_quadrature_calls": 0,
+      "iterative_root_finders": 0,
+      "sympy_defects": {
+        "sec1_loop_anatomy_and_prefactor_ratios_defect": 0,
+        "sec2_cubic_secant_and_tangent_defect": 0,
+        "sec3_three_loop_quartic_secant_defect": 0
+      },
+      "working_dps_mpmath": 130,
+      "working_dps_flint": 135,
+      "output_dps": 85,
+      "global_max_cleared_residual": "3.4147034480985574959e-123",
+      "global_max_mpmath_vs_flint_rel_diff": "4.2596203821153084216e-115",
+      "global_max_flint_arb_radius": "1.17414142542041514e-122"
+    },
+    "bring_schwinger_loop_factor_anatomy_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "bring_genus_g": 4,
+      "bring_betti_b1": 8,
+      "bring_euler_char": -6,
+      "bring_schur_handle_ratio_r": "1/4",
+      "A0_tree_plus_zero_mode": "137.0354154443717780890712837556048309776426080407346353285272734992304113487452385885",
+      "c1_H1L_q2_over_8pi": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892",
+      "h_skein_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "Delta_B3_q0": "0.275736886236308582822653582537284329719256560345375864786632731456698712710627178041",
+      "Delta_B4_q0": "0.2202195429334114306523466106583200348749262455234762522081750491409172217976492089917",
+      "kappa_F7_1_over_64pi2": "0.001583143494411527678810616612651994357880605854253852325712641123346455015034928768613",
+      "c2_F7_q2_DeltaB3_over_64pi2": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+      "dA_inv_dc2_at_F7_root": "0.000053251127672227697032034655372591059",
+      "two_loop_shift_F7_minus_FormB": "4.674484826469812838523489e-8",
+      "two_loop_relative_shift_ppb": "0.341113638362",
+      "anatomy_max_residual": "2.81768146294730706e-132"
+    },
+    "five_way_prefactor_discrimination_table_85dps": [
+      {
+        "key": "Form_B_1loop_zero_c2",
+        "description": "0 (Form B baseline, Delta = 0)",
+        "kappa_85dps": "0",
+        "c2_85dps": "0",
+        "alpha_inv_0_85dps": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+        "alpha_inv_0_flint_arb_radius": "3.74214727134147641e-131",
+        "cubic_residual_mp": "4.33319224020744183e-125",
+        "post_hoc_experimental_pulls": {
+          "CODATA_2022": {
+            "diff_ppb": "-0.365225837593",
+            "pull_sigma": "-2.383289885"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_ppb": "-0.284954959408",
+            "pull_sigma": "-2.603272505"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_ppb": "-0.576849061837",
+            "pull_sigma": "-7.186280689"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_ppb": "0.590727348899",
+            "pull_sigma": "2.998181941"
+          }
+        }
+      },
+      {
+        "key": "QED_4D_2loop_1_over_4pi_pow4",
+        "description": "1/(4 pi)^4 = 1/(256 pi^4) (standard 4D 2-loop QED measure)",
+        "kappa_85dps": "0.00004010149318236068433262805963718239899151485099077446374284388856239711982637468847294",
+        "c2_85dps": "0.0000222354134042104998949828741230836857523245483578119667561757919603915643120367192531",
+        "alpha_inv_0_85dps": "137.0359991281349732598002089367296760348989437908845311908884468052858179184174718013",
+        "alpha_inv_0_flint_arb_radius": "3.73994595769854883e-131",
+        "cubic_residual_mp": "1.38391669675390698e-125",
+        "post_hoc_experimental_pulls": {
+          "CODATA_2022": {
+            "diff_ppb": "-0.356585328189",
+            "pull_sigma": "-2.326906035"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_ppb": "-0.276314450003",
+            "pull_sigma": "-2.524335116"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_ppb": "-0.568208552434",
+            "pull_sigma": "-7.078638795"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_ppb": "0.599367858312",
+            "pull_sigma": "3.042036047"
+          }
+        }
+      },
+      {
+        "key": "Half_Bring_1_over_128pi2",
+        "description": "1/(128 pi^2) = (1/2) * 1/(64 pi^2)",
+        "kappa_85dps": "0.0007915717472057638394053083063259971789403029271269261628563205616732275075174643843063",
+        "c2_85dps": "0.0004389094679884745350498943805617195378393444229823941317017942769440594066520098854904",
+        "alpha_inv_0_85dps": "137.0359991503233365604944003532775981921513579959368420859259927872332739537309754322",
+        "alpha_inv_0_flint_arb_radius": "3.99353048919371658e-131",
+        "cubic_residual_mp": "2.95947530820490338e-125",
+        "post_hoc_experimental_pulls": {
+          "CODATA_2022": {
+            "diff_ppb": "-0.194669018358",
+            "pull_sigma": "-1.270317307"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_ppb": "-0.11439814016",
+            "pull_sigma": "-1.045110896"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_ppb": "-0.406292242638",
+            "pull_sigma": "-5.061514858"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_ppb": "0.761284168297",
+            "pull_sigma": "3.86382728"
+          }
+        }
+      },
+      {
+        "key": "F7_Bring_Schwinger_1_over_64pi2",
+        "description": "1/(64 pi^2) = (1/(4 pi)^2) * (1/g_Bring) = 1/(8 pi)^2 (F7 canonical)",
+        "kappa_85dps": "0.001583143494411527678810616612651994357880605854253852325712641123346455015034928768613",
+        "c2_85dps": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+        "alpha_inv_0_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "alpha_inv_0_flint_arb_radius": "4.31812735456002864e-131",
+        "cubic_residual_mp": "3.59547183253427448e-125",
+        "post_hoc_experimental_pulls": {
+          "CODATA_2022": {
+            "diff_ppb": "-0.0241121992394",
+            "pull_sigma": "-0.1573447293"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_ppb": "0.0561586789727",
+            "pull_sigma": "0.5130507123"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_ppb": "-0.235735423555",
+            "pull_sigma": "-2.936749029"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_ppb": "0.931840987579",
+            "pull_sigma": "4.729472618"
+          }
+        }
+      },
+      {
+        "key": "Three_Over_64pi2",
+        "description": "3/(64 pi^2) = 3 * 1/(64 pi^2)",
+        "kappa_85dps": "0.004749430483234583036431849837955983073641817562761556977137923370039365045104786305838",
+        "c2_85dps": "0.002633456807930847210299366283370317227036066537894364790210765661664356439912059312943",
+        "alpha_inv_0_85dps": "137.0359992671854570229238302814707066486019812510466063948867848467202859289012336182",
+        "alpha_inv_0_flint_arb_radius": "7.41234224358683771e-131",
+        "cubic_residual_mp": "4.14147383426388795e-125",
+        "post_hoc_experimental_pulls": {
+          "CODATA_2022": {
+            "diff_ppb": "0.658115076072",
+            "pull_sigma": "4.294545573"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_ppb": "0.738385954339",
+            "pull_sigma": "6.745697135"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_ppb": "0.446491851612",
+            "pull_sigma": "5.562314275"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_ppb": "1.61406826354",
+            "pull_sigma": "8.192053964"
+          }
+        }
+      },
+      {
+        "key": "QED_Beta1_1_over_8pi2",
+        "description": "1/(8 pi^2) = 8 * 1/(64 pi^2) (standard 2-loop beta_1 scale)",
+        "kappa_85dps": "0.0126651479552922214304849329012159548630448468340308186057011289867716401202794301489",
+        "c2_85dps": "0.007022551487815592560798310088987512605429510767718306107228708431104950506432158167847",
+        "alpha_inv_0_85dps": "137.035999500909696751887354779572198774494359018662725192735020745734670470469618953",
+        "alpha_inv_0_flint_arb_radius": "4.66484245719142563e-129",
+        "cubic_residual_mp": "3.99588817342482144e-125",
+        "post_hoc_experimental_pulls": {
+          "CODATA_2022": {
+            "diff_ppb": "2.3636832562",
+            "pull_sigma": "15.42427127"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_ppb": "2.44395413461",
+            "pull_sigma": "22.32731312"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_ppb": "2.15206003138",
+            "pull_sigma": "26.80997243"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_ppb": "3.31963644531",
+            "pull_sigma": "16.84850729"
+          }
+        }
+      }
+    ],
+    "three_loop_delta_B4_stability_table_85dps": [
+      {
+        "key": "Bring_3loop_512pi3",
+        "description": "c_3 = [2]_q Delta_{B_4}(q) / (512 pi^3) = c_1 * Delta_{B_4} / (64 pi^2) (Bring harmonic step 1/(8 pi))",
+        "c3_85dps": "0.00002789498134311890227391005667499104143487248725722710745580704590682678767058909861536",
+        "alpha_inv_0_3loop_85dps": "137.0359991737066004585206247946017885903254777200319276502903035913817893276767309993",
+        "alpha_inv_0_3loop_flint_arb_radius": "1.41207886032029818e-123",
+        "shift_A3_minus_A2": "1.083977364979591294688765e-11",
+        "relative_shift_ppb": "7.9101650042018e-5",
+        "ratio_3loop_to_2loop_shift": "0.00023189237000866",
+        "quartic_residual_mp": "1.40466242225699316e-123",
+        "quartic_secant_residual_mp": "1.73018886990093039e-123"
+      },
+      {
+        "key": "Bring_3loop_4096pi4",
+        "description": "c_3 = [2]_q Delta_{B_4}(q) / (64 pi^2)^2 (squared 2-loop Bloch-Schwinger measure)",
+        "c3_85dps": "0.000001109906042053392752604846290207883014720842510471386962432164938024006515833486364732",
+        "alpha_inv_0_3loop_85dps": "137.0359991736961919857604195537137023597935819538456624494222342044820046744186160733",
+        "alpha_inv_0_3loop_flint_arb_radius": "1.62601606614363388e-124",
+        "shift_A3_minus_A2": "4.313008895906720588014228e-13",
+        "relative_shift_ppb": "3.1473546527288e-6",
+        "ratio_3loop_to_2loop_shift": "9.2267042380452e-6",
+        "quartic_residual_mp": "3.62368570982725466e-124",
+        "quartic_secant_residual_mp": "3.4147034480985575e-123"
+      },
+      {
+        "key": "Conservative_no_extra_loop_step_64pi2",
+        "description": "c_3 = [2]_q Delta_{B_4}(q) / (64 pi^2) (conservative upper bound: zero extra loop-measure suppression)",
+        "c3_85dps": "0.0007010773476765334949788315405535966425519725489865644371057811064831476658577979950978",
+        "alpha_inv_0_3loop_85dps": "137.0359991739681939109874691902540631483579205215383152037114466005756260075820047198",
+        "alpha_inv_0_3loop_flint_arb_radius": "1.17414142542041514e-122",
+        "shift_A3_minus_A2": "2.724332261166403085991622e-10",
+        "relative_shift_ppb": "0.0019880413012593",
+        "ratio_3loop_to_2loop_shift": "0.0058280909283084",
+        "quartic_residual_mp": "2.92521417830138414e-123",
+        "quartic_secant_residual_mp": "2.77263081680880727e-123"
+      }
+    ],
+    "honest_section_3b_cond_status": {
+      "F7_status": "NARROWED_AND_STRATIFIED_STILL_OPEN",
+      "premise_structure": "QOU.StandardModel.F7TwoLoopEffectiveActionAndPrefactorBridge.F7TwoLoopEffectiveActionPremise",
+      "global_realizations_declared": 0,
+      "algebraically_forced_components": "1. Exact loop-factor anatomy 1/(64 pi^2) = (1/(4 pi)^2) * (1/g_Bring) = 1/(b_1 pi)^2 linking 16 pi^2 c_2 = r [2]_q Delta_{B_3} and 8 pi c_2 = H_1L Delta_{B_3}; 2. Strict 6-way separation against Form B and four standard QED 2-loop prefactors (1/(4 pi)^4, 1/(128 pi^2), 3/(64 pi^2), 1/(8 pi)^2) on the fine-structure cubic; 3. Cubic root uniqueness, injectivity, and monotonic shift d(1/alpha)/dc_2 > 0; 4. Sub-1-ppb (and sub-0.001-ppb at Bring 512 pi^3) 3-loop Delta_{B_4} stability; 5. Prior results: b = 1 Woronowicz 3D contact mode (N28) and Bring n = -1 Selberg-zeta propagator difference (F7N70HeatKernelAndSzegoContourBridge).",
+      "open_continuum_qft_premise": "Microscopic continuum 2-loop Bloch-Schwinger effective-action Feynman loop-integral derivation fixing kappa_2L = 1/(64 pi^2) and dynamically identifying Delta = Delta_{B_3}(q) in the fine-structure fixed-point cubic. Non-redundancy proved in Theorem 8 (f7_premise_honest_non_redundancy); zero fake retirements."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published fine-structure constant measurements strictly isolated from all probe assertions and derivation inputs.",
+      "sources": {
+        "CODATA_2022": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, CODATA 2022 Recommended Values of the Fundamental Physical Constants, Rev. Mod. Phys. / NIST SP 959 (2024)",
+          "method": "CODATA 2022 global least-squares adjustment",
+          "alpha_em_inv_0": {
+            "value": "137.035999177",
+            "uncertainty": "0.000000021"
+          }
+        },
+        "Fan_2023_Penning_g_minus_2": {
+          "citation": "X. Fan, T. G. Myers, B. A. D. Sukra, and G. Gabrielse, Phys. Rev. Lett. 130, 071801 (2023)",
+          "method": "Single-electron Penning-trap g/2 combined with 10th-order QED",
+          "alpha_em_inv_0": {
+            "value": "137.035999166",
+            "uncertainty": "0.000000015"
+          }
+        },
+        "Morel_2020_LKB_Rb": {
+          "citation": "L. Morel, Z. Yao, P. Clade, and S. Guellati-Khelifa, Nature 588, 61-65 (2020)",
+          "method": "87Rb atom-interferometry recoil velocity (h/m_Rb)",
+          "alpha_em_inv_0": {
+            "value": "137.035999206",
+            "uncertainty": "0.000000011"
+          }
+        },
+        "Parker_2018_Berkeley_Cs": {
+          "citation": "R. H. Parker, C. Yu, W. Zhong, B. Estey, and H. Mueller, Science 360, 191-195 (2018)",
+          "method": "133Cs atom-interferometry recoil velocity (h/m_Cs)",
+          "alpha_em_inv_0": {
+            "value": "137.035999046",
+            "uncertainty": "0.000000027"
+          }
+        }
+      },
+      "F7_canonical_1_over_64pi2_post_hoc_summary": {
+        "alpha_inv_0_F7": "137.03599917369576068",
+        "pulls": {
+          "CODATA_2022": {
+            "diff_ppb": "-0.0241121992394",
+            "pull_sigma": "-0.1573447293"
+          },
+          "Fan_2023_Penning_g_minus_2": {
+            "diff_ppb": "0.0561586789727",
+            "pull_sigma": "0.5130507123"
+          },
+          "Morel_2020_LKB_Rb": {
+            "diff_ppb": "-0.235735423555",
+            "pull_sigma": "-2.936749029"
+          },
+          "Parker_2018_Berkeley_Cs": {
+            "diff_ppb": "0.931840987579",
+            "pull_sigma": "4.729472618"
+          }
+        },
+        "Bring_3loop_512pi3_shift_ppb": "7.910165004e-5"
+      }
+    }
+  }
+}

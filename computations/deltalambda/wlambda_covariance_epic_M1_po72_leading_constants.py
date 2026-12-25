@@ -54,7 +54,6 @@ from pathlib import Path as _Path_cfc
 _sys_cfc.path.insert(0, str(_Path_cfc(__file__).resolve().parent.parent))
 from closed_form_cuts import u_hat_named  # noqa: E402
 
-mp.mp.dps = 50
 
 
 def A_hat_closed(k):
@@ -92,77 +91,78 @@ def omega_2cos(t):
 
 
 def main():
-    print(f"# qou-po72 de-poissonized (CS) leading constants; dps={mp.mp.dps}; NO float64")
+    with mp.workdps(max(50, mp.mp.dps)):
+        print(f"# qou-po72 de-poissonized (CS) leading constants; dps={mp.mp.dps}; NO float64")
 
-    # --- 1. closed-form hats vs numerical integral (odd k) ---
-    print("# 1. closed-form hat coefficients vs numerical integral (odd k):")
-    maxerr = mp.mpf(0)
-    for k in (3, 5, 7, 9, 11):
-        dA = abs(A_hat_closed(k) - hat_integral(absx_2cos, k))
-        dO = abs(Omega_hat_closed(k) - hat_integral(omega_2cos, k))
-        maxerr = max(maxerr, dA, dO)
-        print(f"#    k={k:>2}: |A_closed-int|={mp.nstr(dA,3):>10}  |Omega_closed-int|={mp.nstr(dO,3)}")
-    Ohat3_anchor = mp.mpf(128) / (75 * mp.pi ** 2)
-    print(f"#    Omega_3 closed={mp.nstr(Omega_hat_closed(3),12)}  128/(75pi^2)={mp.nstr(Ohat3_anchor,12)}"
-          f"  diff={mp.nstr(Omega_hat_closed(3)-Ohat3_anchor,3)}")
-    print(f"#    max |closed - integral| over odd k<=11: {mp.nstr(maxerr,3)}")
+        # --- 1. closed-form hats vs numerical integral (odd k) ---
+        print("# 1. closed-form hat coefficients vs numerical integral (odd k):")
+        maxerr = mp.mpf(0)
+        for k in (3, 5, 7, 9, 11):
+            dA = abs(A_hat_closed(k) - hat_integral(absx_2cos, k))
+            dO = abs(Omega_hat_closed(k) - hat_integral(omega_2cos, k))
+            maxerr = max(maxerr, dA, dO)
+            print(f"#    k={k:>2}: |A_closed-int|={mp.nstr(dA,3):>10}  |Omega_closed-int|={mp.nstr(dO,3)}")
+        Ohat3_anchor = mp.mpf(128) / (75 * mp.pi ** 2)
+        print(f"#    Omega_3 closed={mp.nstr(Omega_hat_closed(3),12)}  128/(75pi^2)={mp.nstr(Ohat3_anchor,12)}"
+              f"  diff={mp.nstr(Omega_hat_closed(3)-Ohat3_anchor,3)}")
+        print(f"#    max |closed - integral| over odd k<=11: {mp.nstr(maxerr,3)}")
 
-    # --- 2. V_A = 8/(9 pi^2) via the rational series 1/72 ---
-    VA = mp.mpf(0)
-    for k in range(3, 4001, 2):
-        VA += A_hat_closed(k) ** 2 / k
-    VA_closed = 8 / (9 * mp.pi ** 2)
-    ser = sum(mp.mpf(1) / (k * (k * k - 4) ** 2) for k in range(3, 4001, 2))  # -> 1/72
-    print(f"# 2. V_A = sum_{{k odd>=3}} A_k^2/k = {mp.nstr(VA,16)}")
-    print(f"#    closed 8/(9pi^2) = {mp.nstr(VA_closed,16)}   diff={mp.nstr(VA-VA_closed,3)}")
-    print(f"#    rational series sum 1/[k(k^2-4)^2] = {mp.nstr(ser,16)}  vs 1/72={mp.nstr(mp.mpf(1)/72,16)}"
-          f"  diff={mp.nstr(ser-mp.mpf(1)/72,3)}")
+        # --- 2. V_A = 8/(9 pi^2) via the rational series 1/72 ---
+        VA = mp.mpf(0)
+        for k in range(3, 4001, 2):
+            VA += A_hat_closed(k) ** 2 / k
+        VA_closed = 8 / (9 * mp.pi ** 2)
+        ser = sum(mp.mpf(1) / (k * (k * k - 4) ** 2) for k in range(3, 4001, 2))  # -> 1/72
+        print(f"# 2. V_A = sum_{{k odd>=3}} A_k^2/k = {mp.nstr(VA,16)}")
+        print(f"#    closed 8/(9pi^2) = {mp.nstr(VA_closed,16)}   diff={mp.nstr(VA-VA_closed,3)}")
+        print(f"#    rational series sum 1/[k(k^2-4)^2] = {mp.nstr(ser,16)}  vs 1/72={mp.nstr(mp.mpf(1)/72,16)}"
+              f"  diff={mp.nstr(ser-mp.mpf(1)/72,3)}")
 
-    # --- 3. omega3 variance leading = 1/3, and P = A_3/3 = 8/(15 pi) ---
-    var_w3 = mp.mpf(1) / 3
-    P = A_hat_closed(3) / 3
-    P_closed = 8 / (15 * mp.pi)
-    print(f"# 3. Var(omega3)/n^3 -> (x^2)_3^2/3 = 1/3 (matches exact n(n-1)(n-2)/3)")
-    print(f"#    P = Cov(Sum|c|,omega3) leading = A_3/3 = {mp.nstr(P,14)}  8/(15pi)={mp.nstr(P_closed,14)}"
-          f"  diff={mp.nstr(P-P_closed,3)}")
+        # --- 3. omega3 variance leading = 1/3, and P = A_3/3 = 8/(15 pi) ---
+        var_w3 = mp.mpf(1) / 3
+        P = A_hat_closed(3) / 3
+        P_closed = 8 / (15 * mp.pi)
+        print(f"# 3. Var(omega3)/n^3 -> (x^2)_3^2/3 = 1/3 (matches exact n(n-1)(n-2)/3)")
+        print(f"#    P = Cov(Sum|c|,omega3) leading = A_3/3 = {mp.nstr(P,14)}  8/(15pi)={mp.nstr(P_closed,14)}"
+              f"  diff={mp.nstr(P-P_closed,3)}")
 
-    # --- 4. rho_P = 2 sqrt(6)/5 EXACT ---
-    rho_P = A_hat_closed(3) / mp.sqrt(3 * VA_closed)
-    rho_closed = 2 * mp.sqrt(6) / 5
-    print(f"# 4. rho_P = A_3/sqrt(3 V_A) = {mp.nstr(rho_P,16)}")
-    print(f"#    closed 2 sqrt(6)/5 = {mp.nstr(rho_closed,16)}   diff={mp.nstr(rho_P-rho_closed,3)}"
-          f"   (merged #5901: ~0.97980)")
+        # --- 4. rho_P = 2 sqrt(6)/5 EXACT ---
+        rho_P = A_hat_closed(3) / mp.sqrt(3 * VA_closed)
+        rho_closed = 2 * mp.sqrt(6) / 5
+        print(f"# 4. rho_P = A_3/sqrt(3 V_A) = {mp.nstr(rho_P,16)}")
+        print(f"#    closed 2 sqrt(6)/5 = {mp.nstr(rho_closed,16)}   diff={mp.nstr(rho_P-rho_closed,3)}"
+              f"   (merged #5901: ~0.97980)")
 
-    # --- 5. V_D = sum (Omega_k - A_k)^2/k (numerical: A_k alternates, no clean form claimed) ---
-    VD = mp.mpf(0)
-    for k in range(3, 4001, 2):
-        VD += (Omega_hat_closed(k) - A_hat_closed(k)) ** 2 / k
-    sig_ratio = mp.sqrt(VD / VA_closed)
-    margin = rho_closed - sig_ratio
-    print(f"# 5. V_D = sum_{{k odd>=3}} (Omega_k - A_k)^2/k = {mp.nstr(VD,16)}")
-    print(f"#    sig-ratio sqrt(V_D/V_A) = {mp.nstr(sig_ratio,14)}  (merged #5901: ~0.67961)")
-    print(f"#    margin m_inf = rho_P - sig-ratio = {mp.nstr(margin,14)}  (merged #5901: ~0.30019)")
-    # closed-form probes for V_D (report only; not asserted)
-    cand = {"64/(75pi^2) [=A_3^2/3 CS ceiling]": 64 / (75 * mp.pi ** 2),
-            "V_D/V_A rational?": VD / VA_closed}
-    print(f"#    (CS ceiling A_3^2/3 = 64/(75pi^2) = {mp.nstr(64/(75*mp.pi**2),12)}; "
-          f"V_D < ceiling? {VD < 64/(75*mp.pi**2)})")
+        # --- 5. V_D = sum (Omega_k - A_k)^2/k (numerical: A_k alternates, no clean form claimed) ---
+        VD = mp.mpf(0)
+        for k in range(3, 4001, 2):
+            VD += (Omega_hat_closed(k) - A_hat_closed(k)) ** 2 / k
+        sig_ratio = mp.sqrt(VD / VA_closed)
+        margin = rho_closed - sig_ratio
+        print(f"# 5. V_D = sum_{{k odd>=3}} (Omega_k - A_k)^2/k = {mp.nstr(VD,16)}")
+        print(f"#    sig-ratio sqrt(V_D/V_A) = {mp.nstr(sig_ratio,14)}  (merged #5901: ~0.67961)")
+        print(f"#    margin m_inf = rho_P - sig-ratio = {mp.nstr(margin,14)}  (merged #5901: ~0.30019)")
+        # closed-form probes for V_D (report only; not asserted)
+        cand = {"64/(75pi^2) [=A_3^2/3 CS ceiling]": 64 / (75 * mp.pi ** 2),
+                "V_D/V_A rational?": VD / VA_closed}
+        print(f"#    (CS ceiling A_3^2/3 = 64/(75pi^2) = {mp.nstr(64/(75*mp.pi**2),12)}; "
+              f"V_D < ceiling? {VD < 64/(75*mp.pi**2)})")
 
-    ok = (maxerr < mp.mpf('1e-30')
-          and abs(VA - VA_closed) < mp.mpf('1e-9')
-          and abs(ser - mp.mpf(1) / 72) < mp.mpf('1e-9')
-          and abs(P - P_closed) < mp.mpf('1e-30')
-          and abs(rho_P - rho_closed) < mp.mpf('1e-30')
-          and abs(sig_ratio - mp.mpf('0.67961')) < mp.mpf('1e-3')
-          and abs(margin - mp.mpf('0.30019')) < mp.mpf('1e-3')
-          and VD < 64 / (75 * mp.pi ** 2))
-    print()
-    print("# RESULT: de-poissonized (CS) leading constants DERIVED in closed form:")
-    print("#   V_A = 8/(9 pi^2), Var(omega3) leading = 1/3, P = 8/(15 pi), rho_P = 2 sqrt(6)/5 (EXACT).")
-    print("#   V_D summed exactly from closed-form hats (no elementary form); margin m_inf = 0.30019 > 0.")
-    print(f"RESULT: rho_P = 2 sqrt(6)/5, V_A = 8/(9pi^2), P = 8/(15pi); margin {mp.nstr(margin,6)} > 0. ok={ok}")
-    print("EXIT: 0")
-    return 0
+        ok = (maxerr < mp.mpf('1e-30')
+              and abs(VA - VA_closed) < mp.mpf('1e-9')
+              and abs(ser - mp.mpf(1) / 72) < mp.mpf('1e-9')
+              and abs(P - P_closed) < mp.mpf('1e-30')
+              and abs(rho_P - rho_closed) < mp.mpf('1e-30')
+              and abs(sig_ratio - mp.mpf('0.67961')) < mp.mpf('1e-3')
+              and abs(margin - mp.mpf('0.30019')) < mp.mpf('1e-3')
+              and VD < 64 / (75 * mp.pi ** 2))
+        print()
+        print("# RESULT: de-poissonized (CS) leading constants DERIVED in closed form:")
+        print("#   V_A = 8/(9 pi^2), Var(omega3) leading = 1/3, P = 8/(15 pi), rho_P = 2 sqrt(6)/5 (EXACT).")
+        print("#   V_D summed exactly from closed-form hats (no elementary form); margin m_inf = 0.30019 > 0.")
+        print(f"RESULT: rho_P = 2 sqrt(6)/5, V_A = 8/(9pi^2), P = 8/(15pi); margin {mp.nstr(margin,6)} > 0. ok={ok}")
+        print("EXIT: 0")
+        return 0
 
 
 if __name__ == "__main__":

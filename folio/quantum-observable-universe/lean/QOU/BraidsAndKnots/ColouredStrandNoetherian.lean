@@ -1,0 +1,248 @@
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under CC BY 4.0 as described in the repository LICENSE.
+-/
+import MathlibExt.QuantumAffineSpace
+
+/-!
+# The coloured strand ring is Noetherian
+
+Coloured strands carry `U = V ⊗ W`, with `V` the weak strand (rank two, vacuum algebra
+`Vac(V)`, the quantum plane `x₀ x₁ = q x₁ x₀`) and `W` the colour strand (rank three, colour
+ring `Col(W)`, the quantum 3-space `yₐ y_b = q y_b yₐ` for `a < b`, the derivation quotient of
+the `q`-volume form). The coloured strand ring is the (twisted) Segre product
+
+  `Vac(V) ∘_ψ Col(W) = ⊕ₖ Vac(V)ₖ ⊗ Col(W)ₖ`
+
+of He–Ueyama (*Twisted Segre products*, J. Algebra 611 (2022) 528–560, arXiv:2111.04245,
+§3), for the twisting `ψ : W ⊗ V → V ⊗ W` given by the `V`–`W` crossing.
+
+**Which twistings arise.** The `V`–`W` crossing is the flip times one scalar `λ` (the Deligne
+factor reading: `c_{W,V} = λ · flip`, `λ` the central `U(1)` charge of the Levi
+`S(GL₂ × GL₃)`). The `U_q(gl₂) ⊗ U_q(gl₃)` `R`-matrix has no term pairing the two factors, and
+the `q`-symmetric algebra of `V ⊕ W` for the Levi of `gl₅` has the monomial relations
+`y x = q^{±1} x y`. In every case `ψ(y_b ⊗ a) = λ^{deg a} a ⊗ y_b`: `ψ` is *diagonal* in the
+sense of He–Ueyama Def. 3.5, with `σ_bb = λ^{deg}` a graded automorphism of `Vac(V)`.
+
+**Proof.** For a diagonal scalar twisting the smash product `Vac(V) #_ψ Col(W)` (He–Ueyama
+Remark 3.3(3)) is the quantum affine 5-space on `x₀, x₁, y₀, y₁, y₂` (`smash`). It is left and
+right Noetherian (`QuantumAffine.isNoetherianRing`, skew Hilbert basis theorem). The Segre
+product is its part of weight zero for `wt(xᵢ) = +1`, `wt(y_b) = −1` (`colouredStrand`), and the
+weight-zero projection is linear over it on both sides, so it is a Noetherian retract
+(`Subring.isNoetherianRing_of_retraction`). This answers He–Ueyama Question 1.3(i) for the
+twistings that arise here (their Theorem 1.4 covers `k[u,v] ∘_ψ k[x,y]` with `ψ` diagonal).
+
+Over any commutative Noetherian ring `R`, with `q` and `λ` units. `λ = 1` is the untwisted Segre
+product, whose relations are `R_V ⊗ WW + VV ⊗ R_W` (18 of 36). Ring-first; no field, no
+matrix, no measured value.
+-/
+
+set_option autoImplicit false
+
+namespace QOU.BraidsAndKnots.ColouredStrandNoetherian
+
+open QuantumAffine
+
+variable {R : Type*} [CommRing R]
+
+/-- Strand generators: `inl i` is `xᵢ ∈ V` (`i < 2`), `inr b` is `y_b ∈ W` (`b < 3`). -/
+abbrev Strand := Fin 2 ⊕ Fin 3
+
+/-- Crossing scalars. `q` for two generators of the same strand in increasing order, `lam` for a
+colour generator passing a weak one (`y x = lam x y`), `1` otherwise. -/
+def crossing (q lam : Rˣ) : Strand → Strand → Rˣ
+  | .inl a, .inl b => if a < b then q else 1
+  | .inr a, .inr b => if a < b then q else 1
+  | .inr _, .inl _ => lam
+  | .inl _, .inr _ => 1
+
+/-- Colour weight: `+1` on `V`, `−1` on `W`. -/
+def colourWeight : Strand → ℤ
+  | .inl _ => 1
+  | .inr _ => -1
+
+/-- The smash product `Vac(V) #_ψ Col(W)`: the quantum affine 5-space. -/
+noncomputable abbrev smash (q lam : Rˣ) := QA (crossing q lam)
+
+/-- The generator `xᵢ` or `y_b` of the smash product. -/
+noncomputable abbrev gen (q lam : Rˣ) (s : Strand) : smash q lam := x (crossing q lam) s
+
+/-- **Vacuum algebra relation** (quantum plane): `x₀ x₁ = q x₁ x₀`. -/
+theorem vac_rel (q lam : Rˣ) :
+    gen q lam (.inl 0) * gen q lam (.inl 1) = (q : R) • (gen q lam (.inl 1) * gen q lam (.inl 0)) := by
+  rw [gen, gen, x_mul_x]
+  simp [crossing]
+
+/-- **Colour ring relations** (quantum 3-space): `yₐ y_b = q y_b yₐ` for `a < b`. -/
+theorem col_rel (q lam : Rˣ) {a b : Fin 3} (h : a < b) :
+    gen q lam (.inr a) * gen q lam (.inr b) = (q : R) • (gen q lam (.inr b) * gen q lam (.inr a)) := by
+  rw [gen, gen, x_mul_x]
+  simp [crossing, h, not_lt.mpr h.le]
+
+/-- **The crossing** (diagonal twisting): `y_b xᵢ = lam xᵢ y_b`. -/
+theorem crossing_rel (q lam : Rˣ) (i : Fin 2) (b : Fin 3) :
+    gen q lam (.inr b) * gen q lam (.inl i) = (lam : R) • (gen q lam (.inl i) * gen q lam (.inr b)) := by
+  rw [gen, gen, x_mul_x]
+  simp [crossing]
+
+/-- **The coloured strand ring**: the twisted Segre product `Vac(V) ∘_ψ Col(W)`, the weight-zero
+part of the smash product. -/
+noncomputable abbrev colouredStrand (q lam : Rˣ) : Subring (smash q lam) :=
+  weightZero (crossing q lam) colourWeight
+
+/-- The coloured strand generators `xᵢ y_b` (`V ⊗ W`, six of them) lie in the Segre product. -/
+theorem strand_mem (q lam : Rˣ) (i : Fin 2) (b : Fin 3) :
+    gen q lam (.inl i) * gen q lam (.inr b) ∈ colouredStrand q lam := by
+  rw [gen, gen, x, x, basis_mul]
+  have hw : weight colourWeight (Finsupp.single (Sum.inl i : Strand) 1 + Finsupp.single (.inr b) 1) = 0 := by
+    rw [weight_add]
+    simp [weight, Finsupp.single_apply, colourWeight]
+  have := basis_mem_weightZero (crossing q lam) colourWeight hw
+  rw [mem_weightZero] at this ⊢
+  rw [map_smul, this]
+
+/-! ### The Segre product is generated by the coloured strands `xᵢ y_b` -/
+
+/-- The weight of an exponent vector is (number of `V` letters) − (number of `W` letters), so
+weight zero is the Segre condition `deg_V = deg_W`. -/
+theorem weight_eq (m : Strand →₀ ℕ) :
+    weight colourWeight m = (∑ a : Fin 2, (m (.inl a) : ℤ)) - ∑ b : Fin 3, (m (.inr b) : ℤ) := by
+  simp [weight, Fintype.sum_sum_type, colourWeight, sub_eq_add_neg]
+
+/-- The subring generated by the scalars and the six strand products `xᵢ y_b`. -/
+noncomputable def strandClosure (q lam : Rˣ) : Subring (smash q lam) :=
+  Subring.closure (Set.range (algebraMap R (smash q lam)) ∪
+    Set.range fun p : Fin 2 × Fin 3 => gen q lam (.inl p.1) * gen q lam (.inr p.2))
+
+theorem smul_mem_strandClosure (q lam : Rˣ) (r : R) {z : smash q lam}
+    (hz : z ∈ strandClosure q lam) : r • z ∈ strandClosure q lam := by
+  rw [Algebra.smul_def]
+  exact Subring.mul_mem _ (Subring.subset_closure (Or.inl ⟨r, rfl⟩)) hz
+
+theorem basis_mem_strandClosure (q lam : Rˣ) : ∀ (n : ℕ) (m : Strand →₀ ℕ),
+    (∑ a : Fin 2, m (.inl a)) = n → weight colourWeight m = 0 →
+      basis (crossing q lam) m ∈ strandClosure q lam := by
+  intro n
+  induction n with
+  | zero =>
+    intro m hn hw
+    have hV : ∀ a, m (.inl a) = 0 := fun a =>
+      (Finset.sum_eq_zero_iff.mp hn) a (Finset.mem_univ a)
+    have hW0 : (∑ b : Fin 3, m (.inr b)) = 0 := by
+      rw [weight_eq] at hw
+      simp only [hV, Nat.cast_zero, Finset.sum_const_zero, zero_sub, neg_eq_zero] at hw
+      exact_mod_cast hw
+    have hW : ∀ b, m (.inr b) = 0 := fun b =>
+      (Finset.sum_eq_zero_iff.mp hW0) b (Finset.mem_univ b)
+    have hm : m = 0 := by
+      ext s
+      cases s with
+      | inl a => simp [hV a]
+      | inr b => simp [hW b]
+    subst hm
+    rw [basis_zero]
+    exact Subring.one_mem _
+  | succ n ih =>
+    intro m hn hw
+    obtain ⟨a, -, ha⟩ : ∃ a ∈ Finset.univ, m (.inl a) ≠ 0 := by
+      by_contra h
+      push_neg at h
+      rw [Finset.sum_eq_zero fun a _ => h a (Finset.mem_univ a)] at hn
+      exact Nat.succ_ne_zero n hn.symm
+    have hWsum : (∑ b : Fin 3, m (.inr b)) = n + 1 := by
+      rw [weight_eq, sub_eq_zero] at hw
+      have h' : ((∑ b : Fin 3, m (.inr b) : ℕ) : ℤ) = ((∑ a : Fin 2, m (.inl a) : ℕ) : ℤ) := by
+        push_cast; exact hw.symm
+      have := Nat.cast_injective (R := ℤ) h'
+      omega
+    obtain ⟨b, -, hb⟩ : ∃ b ∈ Finset.univ, m (.inr b) ≠ 0 := by
+      by_contra h
+      push_neg at h
+      rw [Finset.sum_eq_zero fun b _ => h b (Finset.mem_univ b)] at hWsum
+      exact Nat.succ_ne_zero n hWsum.symm
+    set d : Strand →₀ ℕ := Finsupp.single (.inl a) 1 + Finsupp.single (.inr b) 1 with hd
+    have hdle : d ≤ m := by
+      intro s
+      cases s with
+      | inl a' =>
+        by_cases h : a' = a
+        · subst h; simp [hd]; omega
+        · simp [hd, Ne.symm h]
+      | inr b' =>
+        by_cases h : b' = b
+        · subst h; simp [hd]; omega
+        · simp [hd, Ne.symm h]
+    set m' := m - d with hm'
+    have hsplit : d + m' = m := add_tsub_cancel_of_le hdle
+    have hwd : weight colourWeight d = 0 := by
+      rw [hd, weight_add]; simp [weight, Finsupp.single_apply, colourWeight]
+    have hw' : weight colourWeight m' = 0 := by
+      rw [← hsplit, weight_add, hwd, zero_add] at hw; exact hw
+    have hn' : (∑ a : Fin 2, m' (.inl a)) = n := by
+      have h1 : (∑ a' : Fin 2, m (.inl a')) = ∑ a' : Fin 2, (d (.inl a') + m' (.inl a')) := by
+        rw [← hsplit]; rfl
+      have h2 : (∑ a' : Fin 2, d (.inl a')) = 1 := by
+        simp [hd, Finsupp.single_apply]
+      rw [Finset.sum_add_distrib, h2, hn] at h1
+      omega
+    have hIH := ih m' hn' hw'
+    -- basis d is a unit multiple of x_a y_b
+    have hxy : gen q lam (.inl a) * gen q lam (.inr b) =
+        (chi (crossing q lam) (Finsupp.single (.inl a) 1) (Finsupp.single (.inr b) 1) : R) •
+          basis (crossing q lam) d := by
+      rw [gen, gen, x, x, basis_mul]
+    have hbd : basis (crossing q lam) d =
+        ((chi (crossing q lam) (Finsupp.single (.inl a) 1) (Finsupp.single (.inr b) 1))⁻¹ : Rˣ) •
+          (gen q lam (.inl a) * gen q lam (.inr b)) := by
+      rw [hxy, Units.smul_def, smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul]
+    have hmul : basis (crossing q lam) d * basis (crossing q lam) m' =
+        (chi (crossing q lam) d m' : R) • basis (crossing q lam) m := by
+      rw [basis_mul, hsplit]
+    have hbm : basis (crossing q lam) m =
+        ((chi (crossing q lam) d m')⁻¹ : Rˣ) •
+          (basis (crossing q lam) d * basis (crossing q lam) m') := by
+      rw [hmul, Units.smul_def, smul_smul, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_smul]
+    rw [hbm, Units.smul_def]
+    apply smul_mem_strandClosure
+    apply Subring.mul_mem _ _ hIH
+    rw [hbd, Units.smul_def]
+    apply smul_mem_strandClosure
+    exact Subring.subset_closure (Or.inr ⟨(a, b), rfl⟩)
+
+/-- **The coloured strand ring is generated by the six strands `xᵢ y_b`**: the weight-zero part
+is exactly the subring generated by `R` and `V ⊗ W` (the Segre product `⊕ₖ Vac(V)ₖ ⊗ Col(W)ₖ`). -/
+theorem colouredStrand_eq_closure (q lam : Rˣ) : colouredStrand q lam = strandClosure q lam := by
+  apply le_antisymm
+  · intro z hz
+    rw [colouredStrand, mem_weightZero] at hz
+    rw [← hz]
+    have hb : ∀ m, proj (crossing q lam) colourWeight (basis (crossing q lam) m) ∈
+        strandClosure q lam := by
+      intro m
+      rw [proj_basis]
+      split_ifs with h
+      · exact basis_mem_strandClosure q lam _ m rfl h
+      · exact Subring.zero_mem _
+    rw [← (basis (crossing q lam)).linearCombination_repr z, Finsupp.linearCombination_apply]
+    simp only [Finsupp.sum, map_sum]
+    exact Subring.sum_mem _ fun m _ => by
+      rw [map_smul]; exact smul_mem_strandClosure q lam _ (hb m)
+  · rw [strandClosure, Subring.closure_le]
+    rintro _ (⟨r, rfl⟩ | ⟨⟨i, b⟩, rfl⟩)
+    · change algebraMap R (smash q lam) r ∈ weightZero (crossing q lam) colourWeight
+      rw [Algebra.algebraMap_eq_smul_one, mem_weightZero, map_smul, proj_one]
+    · exact strand_mem q lam i b
+
+variable [IsNoetherianRing R]
+
+/-- **The coloured strand ring is left Noetherian.** -/
+theorem colouredStrand_isNoetherianRing (q lam : Rˣ) :
+    IsNoetherianRing (colouredStrand q lam) :=
+  weightZero_isNoetherianRing _ _
+
+/-- **The coloured strand ring is right Noetherian.** -/
+theorem colouredStrand_isNoetherianRing_op (q lam : Rˣ) :
+    IsNoetherianRing (colouredStrand q lam)ᵐᵒᵖ :=
+  weightZero_isNoetherianRing_op _ _
+
+end QOU.BraidsAndKnots.ColouredStrandNoetherian

@@ -32,5 +32,28 @@ theorem square_angle_unique {m2 t t' : ℝ} (ht : 0 < t) (ht' : 0 < t')
   · linarith
   · linarith
 
+/-- **P2, given the root.** The matching curve `2(x + y)² = m²(1 − xy)` is the quadratic
+`2x² + Bx + (2y² − m²) = 0` in `x`, with `B = (4 + m²)y`. Suppose `4x₀ + B ≥ 0` is a square root
+of its discriminant `B² − 8(2y² − m²)`. For `y ≥ 0` and `2y² < m²` the constant term is negative,
+so the roots have opposite signs and `x₀` is the only positive point of the curve. Any ordered
+commutative ring will do; only the existence of the square root needs more. -/
+theorem tri_curve_exists_unique_of_sq {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {m2 y x₀ : K} (hm : 0 < m2) (hy : 0 ≤ y) (hym : 2 * y ^ 2 < m2)
+    (h0 : 0 ≤ 4 * x₀ + (4 + m2) * y)
+    (hr : (4 * x₀ + (4 + m2) * y) ^ 2 = ((4 + m2) * y) ^ 2 - 8 * (2 * y ^ 2 - m2)) :
+    ∃! x : K, 0 < x ∧ 2 * (x + y) ^ 2 = m2 * (1 - x * y) := by
+  have hB : 0 ≤ (4 + m2) * y := by positivity
+  have hx₀ : 0 < x₀ := by nlinarith
+  have hc : 2 * (x₀ + y) ^ 2 = m2 * (1 - x₀ * y) := by
+    refine mul_left_cancel₀ (show (8 : K) ≠ 0 by norm_num) ?_
+    linear_combination hr
+  refine ⟨x₀, ⟨hx₀, hc⟩, ?_⟩
+  rintro x ⟨hx, hx2⟩
+  -- the two equations differ by `(x − x₀)(2(x + x₀) + B) = 0`
+  have h : (x - x₀) * (2 * (x + x₀) + (4 + m2) * y) = 0 := by linear_combination hx2 - hc
+  rcases mul_eq_zero.mp h with h | h
+  · linarith
+  · exfalso; linarith
+
 end QOU.MassTheory.MTower.KenyonChainKron
 

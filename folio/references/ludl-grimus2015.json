@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ludl-grimus2015",
+  "type": "article",
+  "title": "A complete survey of texture zeros in general and symmetric quark mass matrices",
+  "author": [
+    {
+      "family": "Ludl",
+      "given": "P. O."
+    },
+    {
+      "family": "Grimus",
+      "given": "W."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1501.04942",
+  "note": "arXiv:1501.04942. Read 2026-12-18 (T6-lit). Journal venue UNVERIFIED. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

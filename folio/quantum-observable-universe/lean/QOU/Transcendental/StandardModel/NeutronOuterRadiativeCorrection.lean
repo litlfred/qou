@@ -34,7 +34,7 @@ namespace QOU.StandardModel.NeutronOuterRadiativeCorrection
 
 section Ratio
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- Neutron decay rate in the factorised form. -/
 def neutronRate (K fn dOut dIn V2 g : F) : F :=
@@ -42,39 +42,45 @@ def neutronRate (K fn dOut dIn V2 g : F) : F :=
 
 /-- Inverse corrected `Ft` of a superallowed Fermi transition (`|M_F|² = 2`), with the
 normalisation constant `c` (for the standard convention, `c = ln 2`). -/
-def ftInv (K dIn V2 c : F) : F :=
-  K * 2 * (1 + dIn) * V2 / c
+noncomputable def ftInv (K dIn V2 c : F) : F :=
+  K * 2 * (1 + dIn) * V2 * Ring.inverse c
 
 /-- The ratio of the two rates is independent of `V2` and `dIn`. -/
 theorem rate_ratio_eq (K fn dOut dIn V2 g c : F)
-    (hK : K ≠ 0) (hIn : 1 + dIn ≠ 0) (hV : V2 ≠ 0) (hc : c ≠ 0) :
-    neutronRate K fn dOut dIn V2 g / ftInv K dIn V2 c =
-      c * fn * (1 + dOut) * (1 + 3 * g ^ 2) / 2 := by
-  unfold neutronRate ftInv
-  by_cases h2 : (2 : F) = 0
-  · simp [h2]
-  · field_simp
+    (hK : IsUnit K) (hIn : IsUnit (1 + dIn)) (hV : IsUnit V2) (hc : IsUnit c) :
+    neutronRate K fn dOut dIn V2 g * Ring.inverse (ftInv K dIn V2 c) =
+      c * fn * (1 + dOut) * (1 + 3 * g ^ 2) * Ring.inverse 2 := by
+  have hu := ((hK.mul hIn).mul hV)
+  have hi : Ring.inverse (Ring.inverse c) = c := by
+    obtain ⟨u, rfl⟩ := hc
+    rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have h : ftInv K dIn V2 c = (K * (1 + dIn) * V2) * (2 * Ring.inverse c) := by
+    unfold ftInv
+    ring
+  rw [h, Ring.mul_inverse_rev, Ring.mul_inverse_rev 2, hi, neutronRate]
+  linear_combination c * fn * (1 + dOut) * (1 + 3 * g ^ 2) * Ring.inverse 2 *
+    Ring.mul_inverse_cancel _ hu
 
 /-- Two values of `(V2, dIn)` give the same ratio: the Cabibbo element and the inner
 correction cancel exactly. -/
 theorem rate_ratio_indep (K fn dOut dIn dIn' V2 V2' g c : F)
-    (hK : K ≠ 0) (hIn : 1 + dIn ≠ 0) (hIn' : 1 + dIn' ≠ 0)
-    (hV : V2 ≠ 0) (hV' : V2' ≠ 0) (hc : c ≠ 0) :
-    neutronRate K fn dOut dIn V2 g / ftInv K dIn V2 c =
-      neutronRate K fn dOut dIn' V2' g / ftInv K dIn' V2' c := by
+    (hK : IsUnit K) (hIn : IsUnit (1 + dIn)) (hIn' : IsUnit (1 + dIn'))
+    (hV : IsUnit V2) (hV' : IsUnit V2') (hc : IsUnit c) :
+    neutronRate K fn dOut dIn V2 g * Ring.inverse (ftInv K dIn V2 c) =
+      neutronRate K fn dOut dIn' V2' g * Ring.inverse (ftInv K dIn' V2' c) := by
   rw [rate_ratio_eq K fn dOut dIn V2 g c hK hIn hV hc,
     rate_ratio_eq K fn dOut dIn' V2' g c hK hIn' hV' hc]
 
 /-- Applying the outer correction to a lifetime computed without it divides the lifetime
 by `1 + dOut`. -/
 theorem lifetime_with_outer (K fn dOut dIn V2 g : F)
-    (hR : neutronRate K fn 0 dIn V2 g ≠ 0) (hOut : 1 + dOut ≠ 0) :
-    (neutronRate K fn dOut dIn V2 g)⁻¹ = (neutronRate K fn 0 dIn V2 g)⁻¹ / (1 + dOut) := by
-  unfold neutronRate at hR ⊢
-  have hR' : K * fn * (1 + dIn) * V2 * (1 + 3 * g ^ 2) ≠ 0 := by
-    simpa using hR
-  field_simp
-  ring
+    :
+    Ring.inverse (neutronRate K fn dOut dIn V2 g) =
+      Ring.inverse (neutronRate K fn 0 dIn V2 g) * Ring.inverse (1 + dOut) := by
+  have h : neutronRate K fn dOut dIn V2 g = (1 + dOut) * neutronRate K fn 0 dIn V2 g := by
+    unfold neutronRate
+    ring
+  rw [h, Ring.mul_inverse_rev]
 
 end Ratio
 
@@ -101,9 +107,10 @@ noncomputable def sirlinG (M Em E : ℝ) : ℝ :=
     + 4 / b * spenceL (2 * b / (1 + b))
     + th / b * (2 * (1 + b ^ 2) + (Em - E) ^ 2 / (6 * E ^ 2) - 4 * th)
 
-/-- **Conjecture (open, no instance).** The photon dressing of the electron line in the
-model's neutron decay is Sirlin's outer function: for every electron energy `E` in the
-spectrum, `dressing E = (α / 2π) · g(E, E_m)`. Here `α`, `M` and `Em` are the model's fine
+/-- **Conjecture (open, no instance).** The first-order photon dressing of the electron line in
+the model's neutron decay is Sirlin's outer function: at each electron energy `E` in the open
+spectrum, the term of order `α` is `dressing E = (α / 2π) · g(E, E_m)`. The factor `1 + dressing E`
+is not the exact rate factor: it is negative near the endpoint (`NeutronOuterDressingEndpoint`). Here `α`, `M` and `Em` are the model's fine
 structure constant, nucleon-to-electron mass ratio and endpoint. The fields are hypotheses
 about given values; the identification is the content of the conjecture. -/
 class OuterRadiativeDressingClass where
@@ -113,7 +120,7 @@ class OuterRadiativeDressingClass where
   M : ℝ
   /-- Endpoint total energy in units of `m_e`. -/
   Em : ℝ
-  /-- Photon dressing of the electron line, as a function of the electron energy. -/
+  /-- First-order photon dressing of the electron line, as a function of the electron energy. -/
   dressing : ℝ → ℝ
   /-- The identification with Sirlin's outer function. -/
   dressing_eq : ∀ E, 1 < E → E < Em → dressing E = alpha / (2 * Real.pi) * sirlinG M Em E

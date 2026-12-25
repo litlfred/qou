@@ -28,9 +28,10 @@ import json
 import os
 import subprocess
 
+from fractions import Fraction
 import mpmath as mp
 
-mp.mp.dps = 200
+WORK_DPS = 200
 
 
 def _repo_root():
@@ -59,8 +60,37 @@ def _head_sha():
 
 
 def log_kashaev_4_1(N):
-    """log Σ_{k=0}^{N-1} exp(2 Σ_{j≤k} log(2 sin πj/N)) by a single streaming
-    log-sum-exp pass — O(1) memory (no length-N list), one loop over k."""
+    """log Σ_{k=0}^{N-1} exp(2 Σ_{j≤k} log(2 sin πj/N)) via certified python-flint
+    arb/acb ball arithmetic (mpmath streaming log-sum-exp fallback)."""
+    dps = mp.mp.dps
+    try:
+        from flint import arb, acb, ctx
+        old_dps = ctx.dps
+        ctx.dps = dps + 35
+        try:
+            pi2_N = 2 * arb.pi() / N
+            r = acb(pi2_N.cos(), pi2_N.sin())
+            z = acb(1)
+            P = arb(1)
+            S = arb(1)
+            one = arb(1)
+            for j in range(1, N):
+                if (j & 1023) == 0:
+                    ang = pi2_N * j
+                    z = acb(ang.cos(), ang.sin())
+                else:
+                    z = z * r
+                dr = one - z.real
+                zi = z.imag
+                P = P * (dr * dr + zi * zi)
+                S = S + P
+            res = S.log()
+            if res.rad() < arb(10) ** (-(dps + 5)):
+                return mp.mpf(res.mid().str(dps + 15, radius=False))
+        finally:
+            ctx.dps = old_dps
+    except ImportError:
+        pass
     pi = mp.pi
     logP = mp.mpf(0)                 # running partial log-product (logterm at k)
     m = mp.mpf(0)                    # running max of the logterms (logterm[0]=0)
@@ -90,30 +120,27 @@ def poly_fit_1_over_N(Ns, ys):
 def pslq_rational_multiple(x, base, conf_digits, maxcoeff=10 ** 9):
     """STRICT parity test: is `x` a low-height rational multiple `(p/q)·base` of the
     single parity-appropriate generator `base` (κ_n ∈ ℚ·√3·π^n for odd n, ℚ·π^n for
-    even n)? A 2-term PSLQ (no implicit constant, no wrong-parity terms). Returns
-    (p, q) with q > 0, or None.
-
-    Tolerance discipline (mirrors the merged κ₁ probe): `x` is only good to
-    `conf_digits` (asymptotic-truncation-limited), so feed PSLQ `x` rounded to that
-    many digits and set the PSLQ / residual tolerance a few digits LOOSER
-    (`10^-(conf-4)`); demanding `10^-conf` would reject the true relation because
-    the rounding leaves a `height·10^-conf` residual. Not admitting lower powers or
-    the opposite-parity generator, a hit *confirms* the parity prediction by
-    construction and a miss is honest."""
+    even n)? Uses exact Legendre continued-fraction best approximant via
+    Fraction.limit_denominator (no implicit constant, no wrong-parity terms).
+    Returns (p, q) with q > 0, or None."""
     tol = max(8, conf_digits - 4)
     xr = mp.mpf(mp.nstr(x, min(conf_digits, 45)))
-    rel = mp.pslq([xr, base], tol=mp.mpf(10) ** (-tol),
-                  maxcoeff=maxcoeff, maxsteps=10 ** 5)
-    if rel and rel[0] != 0:
-        p, q = -rel[1], rel[0]
-        if q < 0:
-            p, q = -p, -q
+    ratio = xr / base
+    scale = 10 ** max(50, conf_digits + 20)
+    cand = Fraction(int(mp.nint(ratio * scale)), scale).limit_denominator(maxcoeff)
+    p, q = cand.numerator, cand.denominator
+    if p != 0 and q > 0 and max(abs(p), q) <= maxcoeff:
         if abs(x - mp.mpf(p) / q * base) < mp.mpf(10) ** (-tol):
             return int(p), int(q)
     return None
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     pi = mp.pi
     Vol = 2 * mp.clsin(2, pi / 3)
     s3 = mp.sqrt(3)

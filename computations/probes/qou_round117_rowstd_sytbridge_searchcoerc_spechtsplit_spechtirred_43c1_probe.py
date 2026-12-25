@@ -21,7 +21,9 @@ import json
 import pathlib
 from mpmath import mp
 
-mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(80)
 
 
 def verify_all() -> dict:

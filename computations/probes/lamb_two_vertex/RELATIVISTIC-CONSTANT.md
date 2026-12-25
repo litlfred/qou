@@ -10,7 +10,7 @@ C = 11/24 + 3/8 - 1/5 = 5/6 - 1/5 = 19/30 (Eides, Grotch and Shelyuto, Phys. Rep
 | two vertices, weight 1 | Schur complement, photon parity; trace-invisible vertex | Lean: `LambTwoVertex.lean`, `LambVertexWeight.lean` |
 | 11/24 | photon energies above m: matching the NR cutoff to the relativistic loop | missing; needs the high-energy part of the loop (no relativistic electron propagator in the corpus) |
 | 3/8 | the electron's anomalous moment a_e = alpha/(2 pi) acting on the Coulomb field | missing: no corpus derivation of Schwinger's alpha/(2 pi) (grep 2026-12-14; magnetic-moment PR 10951 is negative) |
-| -1/5 | vacuum polarisation (Uehling, 4/15 times -3/4) | missing; h_q/pi vs 1/15 coincidence recorded in PR 13809 as numerology, not used |
+| -1/5 | vacuum polarisation (Uehling, 4/15 times -3/4) | conditional (2026-12-15): ring-first chain from three named premises (spectral form, spin-1/2 pair current, S-state density) in `LambUehling.lean`, `../lamb_uehling/`; the premises are open. h_q/pi vs 1/15 (PR 13809) is numerology, not used |
 
 Reading. The only literature inputs left in the leading Lamb shift are 11/24, 3/8 and -1/5.
 The cheapest next target is 3/8, since it follows exactly from a_e = alpha/(2 pi) once that is

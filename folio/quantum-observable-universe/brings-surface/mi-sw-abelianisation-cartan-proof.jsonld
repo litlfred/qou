@@ -12,7 +12,7 @@
   ],
   "label": "prf:mi-sw-abelianisation-cartan",
   "kind": "proof",
-  "title": "Proof that the Cartan component recovers the SW differential",
+  "title": "Proof of the weight split of the SU(2) connection",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-mi-sw-abelianisation-cartan"
   ],

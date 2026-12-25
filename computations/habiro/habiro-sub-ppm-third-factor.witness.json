@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:36:20.442302+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T12:15:37.150320+00:00",
+  "commitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "assertions": [
     {
       "name": "sub_ppm",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 173,
+  "durationMs": 1505,
   "computation": "habiro-sub-ppm-third-factor",
   "scriptFile": "habiro_sub_ppm_third_factor.py",
-  "scriptHash": "38edd789bf8e",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "f14553fc7ae8",
+  "scriptCommitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -41,20 +39,20 @@
     ],
     "reproduce": "python3 -u computations/habiro/habiro_sub_ppm_third_factor.py"
   },
-  "description": "Third correction factor search for Habiro bridge (FITTED, not derived). Tightest fit c₃ = 1/12 at 6.914e+05 ppm; structural near-match 1/1260 = 1/(C(9,4)·10) at 6.928e+05 ppm. Ladder: 9495 → 319 → 7.8 → 6.914e+05 ppm.",
+  "description": "Third correction factor search for Habiro bridge (FITTED, not derived). Tightest fit c₃ = 1/12 at 6.914e+5 ppm; structural near-match 1/1260 = 1/(C(9,4)·10) at 6.928e+5 ppm. Ladder: 9495 → 319 → 7.8 → 6.914e+5 ppm.",
   "auditOnly": "docs/audits/2026-05-28-habiro-product-correction-7ppm.md",
   "data": {
     "c3_observed": "70.5680298710524",
     "tightest_fit_candidate": "1/12",
-    "tightest_fit_residual_ppm": 691395.7779782754,
+    "tightest_fit_residual_ppm": "691395.777978275435144590475422815788928168603085737347489169",
     "structural_candidate": "1/1260 = 1/(C(9,4)·10)",
-    "structural_residual_ppm": 692766.3179053183,
+    "structural_residual_ppm": "692766.317905318432186259288795429967645184093466704608536196",
     "ladder": {
-      "level_0_ppm": 708838.456423727,
-      "level_1_ppm": 692225.5625534492,
-      "level_2_ppm": 692779.5069549743,
-      "level_3_tightest_ppm": 691395.7779782754,
-      "level_3_structural_1260_ppm": 692766.3179053183
+      "level_0_ppm": "708838.456423726944197930307445375429200086239625326849300990",
+      "level_1_ppm": "692225.562553449206067315261738124837024651132980662754153463",
+      "level_2_ppm": "692779.506954974299793758086121050465610270735387283181845210",
+      "level_3_tightest_ppm": "691395.777978275435144590475422815788928168603085737347489169",
+      "level_3_structural_1260_ppm": "692766.317905318432186259288795429967645184093466704608536196"
     }
   }
 }

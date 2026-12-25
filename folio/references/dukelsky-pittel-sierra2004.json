@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dukelsky-pittel-sierra2004",
+  "type": "article-journal",
+  "title": "Colloquium: Exactly solvable Richardson-Gaudin models for many-body quantum systems",
+  "author": [
+    {
+      "family": "Dukelsky",
+      "given": "J."
+    },
+    {
+      "family": "Pittel",
+      "given": "S."
+    },
+    {
+      "family": "Sierra",
+      "given": "G."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "volume": "76",
+  "issue": "3",
+  "page": "643-662",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "DOI": "10.1103/RevModPhys.76.643",
+  "note": "Review of Richardson-Gaudin integrable pairing models. ACCESS: free preprint arXiv:nucl-th/0405011 (https://arxiv.org/abs/nucl-th/0405011) under the arXiv assumed 1991-2003 non-exclusive distribution licence, which does not permit redistribution; journal version APS, paywalled. Journal ref and DOI from the arXiv API, 2026-12-19. No full text held; light ingest (owner 2026-12-04). The 'Colloquium:' title prefix is the RMP form and is not verified here.",
+  "URL": "https://arxiv.org/abs/nucl-th/0405011"
+}

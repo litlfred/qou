@@ -12,6 +12,6 @@ $c_\lambda \in \mathbb{Q}(q^2)$.*
 | $[3,2,1]$ | $8$ | H$_{6}$ dominant (36% Plancherel) |
 | $[4,1,1,1]$ | $10$ | H$_{7}$ self-conjugate |
 
-The single-generator values are computed in Young's seminormal form, where $\sigma_1$ acts diagonally by $a_{\pm1}\in\{q,-q^{-1}\}$ with $a_\rho = h/(1-q^{-2\rho})$. The pair and triple characters of $[3,1,1]$ are stated separately as [the pair-character conjecture](#conj:symbolic-character-table-pairs).
+The single-generator values are computed in Young's seminormal form, where $\sigma_1$ acts diagonally by $a_{\pm1}\in\{q,-q^{-1}\}$ with $a_\rho = h/(1-q^{-2\rho})$. The pair and triple characters of $[3,1,1]$ are stated separately as [the pair-character proposition](#prop:symbolic-character-table-pairs).
 
 The proof is [the single-generator character proof](#prf:symbolic-character-table).

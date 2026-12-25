@@ -41,7 +41,7 @@ turns into a statement about `HH_1`:
   collapse, over any ring in which `[2]_q` is invertible — in particular at every generic `q`,
   and at the substrate `q₀`.
 * `kaehlerIdeal_ne_top_of_hom` — **the tower has one**: if some ring homomorphism `φ : R →+* K` to
-  a field (with `2 ≠ 0` in `K`) sends `h² + 4 ↦ 0`, then `(2x − h) ≠ A_h` and the module is
+  a nonzero commutative ring in which `2` is a unit sends `h² + 4 ↦ 0`, then `(2x − h) ≠ A_h` and the module is
   non-zero. For `R = ℤ[q, q⁻¹]` and `φ : q ↦ i` (a primitive fourth root of unity, `[2]_i = 0`)
   this says exactly that `HH_1(H₂ / ℤ[q^{±1}]) ≠ 0` — the algebra over the ring of the tower is
   **not** formal, and inverting `[2]_q` (passing to the fibre) is what kills the degree.
@@ -60,8 +60,8 @@ structural content of the research doc's §2, at the one `n` where the corpus ha
 * Nothing about the GB filtration or the spectral sequence — see the GAP note in
   `mass-endomorphism/spectral-sequence-collapse.lean`, which stands.
 
-Ground ring: generic `[CommRing R]` throughout (§7c); the non-vanishing witness needs a field
-target only for `IsUnit 0 → False`. Bean `qou-onte` §7 item 2.
+Ground ring: generic `[CommRing R]` throughout (§7c); the non-vanishing witness needs a
+nonzero target, for `IsUnit 0 → False`. Bean `qou-onte` §7 item 2.
 -/
 
 namespace QOU.Hecke.H2KaehlerDegrees
@@ -116,20 +116,19 @@ theorem kaehlerIdeal_eq_top_of_isUnit (h : R) (hu : IsUnit (h ^ 2 + 4)) :
     exact hu.map (algebraMap R (Aq h))
   exact (isUnit_pow_iff two_ne_zero).mp hsq
 
-/-- **The tower has one.** If a ring homomorphism `φ : R →+* K` into a field with `2 ≠ 0` sends
-`h² + 4` to `0`, then `(2x − h) ≠ A_h`, so `A_h/(2x − h) ≠ 0`: `Ω¹ = HH_1 ≠ 0` (cited
+/-- **The tower has one.** If a ring homomorphism `φ : R →+* K` into a nonzero commutative ring in
+which `2` is a unit sends `h² + 4` to `0`, then `(2x − h) ≠ A_h`, so `A_h/(2x − h) ≠ 0`: `Ω¹ = HH_1 ≠ 0` (cited
 identification). The witness is the evaluation `x ↦ φ(h)/2`, under which the quadratic becomes
 `(X − φ(h)/2)²` and `2x − h ↦ 0`. -/
-theorem kaehlerIdeal_ne_top_of_hom (h : R) {K : Type*} [Field K] (φ : R →+* K)
-    (hφ : φ h ^ 2 + 4 = 0) (h2 : (2 : K) ≠ 0) :
+theorem kaehlerIdeal_ne_top_of_hom (h : R) {K : Type*} [CommRing K] [Nontrivial K] (φ : R →+* K)
+    (hφ : φ h ^ 2 + 4 = 0) (h2 : IsUnit (2 : K)) :
     kaehlerIdeal h ≠ ⊤ := by
   -- the root `t = φ h / 2` of the pushed-forward quadratic
-  set t : K := φ h / 2 with ht
+  obtain ⟨u, hu⟩ := h2.exists_right_inv
+  set t : K := φ h * u with ht
   have hroot : (quadPoly h).eval₂ φ t = 0 := by
     simp only [quadPoly, eval₂_sub, eval₂_pow, eval₂_mul, eval₂_C, eval₂_X, eval₂_one]
-    rw [ht]
-    field_simp
-    linear_combination (-1 : K) * hφ
+    linear_combination -u ^ 2 * hφ + (φ h ^ 2 * u + 2 * u + 1) * hu
   -- the evaluation homomorphism `A_h →+* K`
   let ψ : Aq h →+* K := AdjoinRoot.lift φ t hroot
   have hψ : ψ (kaehlerGen h) = 0 := by
@@ -137,8 +136,7 @@ theorem kaehlerIdeal_ne_top_of_hom (h : R) {K : Type*} [Field K] (φ : R →+* K
       simp only [ψ, kaehlerGen, x, map_sub, map_mul, map_ofNat, AdjoinRoot.lift_root,
         AdjoinRoot.algebraMap_eq, AdjoinRoot.lift_of]
     rw [e, ht]
-    field_simp
-    ring
+    linear_combination φ h * hu
   intro htop
   unfold kaehlerIdeal at htop
   rw [Ideal.span_singleton_eq_top] at htop
@@ -150,48 +148,41 @@ end Generic
 
 section Hecke
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [Inv K]
 
-/-- At the Hecke parameter `h = q − q⁻¹` (`q ≠ 0`), the discriminant is the square of the quantum
+/-- At the Hecke parameter `h = q − q⁻¹` (`q` a unit), the discriminant is the square of the quantum
 integer: `h² + 4 = (q + q⁻¹)² = [2]_q²`. -/
-theorem heckeParam_sq_add_four (q : K) (hq : q ≠ 0) :
+theorem heckeParam_sq_add_four (q : K) (hq : q * q⁻¹ = 1) :
     QOU.Hecke.InstanceH2.heckeParam K q ^ 2 + 4 = (q + q⁻¹) ^ 2 := by
-  unfold QOU.Hecke.InstanceH2.heckeParam
-  field_simp
-  ring
+  unfold QOU.Hecke.InstanceH2.heckeParam QStep.stepTwo
+  linear_combination -4 * hq
 
 /-- The discriminant identity in the corpus's own `H₂(q)`: `(2σ₁ − h)² = [2]_q²`. The two-strand
 Hecke algebra of `QOU.Hecke.InstanceH2` is `Aq (heckeParam K q)` definitionally. -/
-theorem two_x_sub_h_sq_hecke (q : K) (hq : q ≠ 0) :
+theorem two_x_sub_h_sq_hecke (q : K) (hq : q * q⁻¹ = 1) :
     kaehlerGen (QOU.Hecke.InstanceH2.heckeParam K q) ^ 2
       = algebraMap K (Aq (QOU.Hecke.InstanceH2.heckeParam K q)) ((q + q⁻¹) ^ 2) := by
   rw [two_x_sub_h_sq, heckeParam_sq_add_four q hq]
 
-/-- **Generic `q` kills the degree.** If `[2]_q = q + q⁻¹ ≠ 0` (every generic `q`, and the
+/-- **Generic `q` kills the degree.** If `[2]_q = q + q⁻¹` is a unit (every generic `q`, and the
 substrate `q₀`), the Kähler ideal of `H₂(q)` is everything: `HH_1(H₂(q)/K) = 0`. -/
-theorem kaehlerIdeal_eq_top_of_qint_ne_zero (q : K) (hq : q ≠ 0) (h2 : q + q⁻¹ ≠ 0) :
+theorem kaehlerIdeal_eq_top_of_qint_ne_zero (q : K) (hq : q * q⁻¹ = 1)
+    (h2 : IsUnit (q + q⁻¹)) :
     kaehlerIdeal (QOU.Hecke.InstanceH2.heckeParam K q) = ⊤ := by
   apply kaehlerIdeal_eq_top_of_isUnit
   rw [heckeParam_sq_add_four q hq]
-  exact (isUnit_pow_iff two_ne_zero).mpr (isUnit_iff_ne_zero.mpr h2)
+  exact h2.pow 2
 
-/-- **A fourth root of unity keeps it.** If `q² = −1` (so `[2]_q = 0`) and `2 ≠ 0` in `K`, the
+/-- **A fourth root of unity keeps it.** If `q² = −1` (so `[2]_q = 0`) and `2` is a unit in `K`, the
 Kähler ideal of `H₂(q)` is proper: `HH_1(H₂(q)/K) ≠ 0`. This is the `n = 2` shadow of the
 non-semisimple root-of-unity fibre, and — read through `ℤ[q^{±1}] → K`, `q ↦ i` — of the
 non-formality of the tower ring. -/
-theorem kaehlerIdeal_ne_top_of_fourth_root (q : K) (hq2 : q ^ 2 = -1) (h2 : (2 : K) ≠ 0) :
+theorem kaehlerIdeal_ne_top_of_fourth_root [Nontrivial K] (q : K) (hq : q * q⁻¹ = 1)
+    (hq2 : q ^ 2 = -1) (h2 : IsUnit (2 : K)) :
     kaehlerIdeal (QOU.Hecke.InstanceH2.heckeParam K q) ≠ ⊤ := by
-  have hq : q ≠ 0 := by
-    intro h0
-    rw [h0] at hq2
-    norm_num at hq2
   apply kaehlerIdeal_ne_top_of_hom _ (RingHom.id K) _ h2
   simp only [RingHom.id_apply]
-  rw [heckeParam_sq_add_four q hq]
-  have hinv : q⁻¹ = -q := by
-    field_simp
-    linear_combination hq2
-  rw [hinv]
+  rw [heckeParam_sq_add_four q hq, show q⁻¹ = -q by linear_combination q⁻¹ * hq2 - q * hq]
   ring
 
 end Hecke

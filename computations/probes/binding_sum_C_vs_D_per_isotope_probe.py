@@ -57,7 +57,7 @@ MUON q_0 = 1.10997859555733471... and are marked q0Anchor: "ambiguous").
 
 Ref: docs/audits/2026-08-08-mass-fibre-dimension-forces-convention-d.md
 Ref: docs/audits/2026-08-08-borromean-trace-convention-forcing.md
-Ref: folio/quantum-observable-universe/mass-theory/two-row-stratum.md
+Ref: folio/quantum-observable-universe/mass-habiro-plancherel/two-row-stratum.md
 Ref: computations/two_row_vs_higher_row_binding_split.py (same split, muon inputs)
 Ref: QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional (Delta_lambda value)
 """
@@ -254,7 +254,7 @@ def main() -> int:
     args = ap.parse_args()
 
     set_compute_dps()
-    mp.mp.dps = max(mp.mp.dps, args.dps + 20)
+    set_compute_dps(max(mp.mp.dps, args.dps + 20))
     q = mp.mpf(Q_50_DIGIT_STR)
     log(f"proton pin q_0 = {Q_50_DIGIT_STR}  (dps={mp.mp.dps})")
     log(f"z_C = {mp.nstr(z_C(q), 20)}   z_D = {mp.nstr(z_D(q), 20)}")
@@ -298,7 +298,7 @@ def main() -> int:
         "an output comparison target only."
     )
     wb.set_content_block("def:two-row-stratum")
-    path = wb.save()
+    path = wb.save({"q0Anchor": "proton"})  # Q_50_DIGIT_STR, proton pin (qou-6irj)
     log(f"witness -> {path}")
     return 0
 

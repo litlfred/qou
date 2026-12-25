@@ -22,6 +22,22 @@
         "reviewed_at": "2026-12-10T23:51:30.358Z",
         "reviewed_sha": "388900f3cf9fbde8ccd5671055da14cf7b848bb1",
         "notes": "Items 1-6 match categorical_trace_properties: dual independence through any ExactPairing X W via rightDualIso; cyclicity; tr(s·f) = s∘tr f with s·f = λ⁻¹(s▷X)λ ≫ f; tr s = s and d_1 = id; X ≅ Y ⇒ d_X = d_Y; under [BraidedCategory] tr(f⊗g) = tr f ∘ tr g and d_{X⊗Y} = d_X d_Y. Pivotal structure is MathlibExt.PivotalCategory; braided only for item 6, as stated."
+      },
+      {
+        "field_hash": {
+          "md": "7751838fe56b",
+          "ts": "73472e437a09",
+          "lean": "a11bdfb42eba",
+          "lean_statement": "86d86a7af149"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
+        "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
       }
     ],
     "proof-substantive": [

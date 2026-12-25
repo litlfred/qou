@@ -2,12 +2,12 @@
   "schema": "witness/v1",
   "computation": "wlambda-transfer-matrix-connected",
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
+  "engineVersion": "mpmath 1.3.0",
   "scriptFile": "wlambda_transfer_matrix_connected_probe.py",
-  "commitSha": "f603607f097ad30e397038d5345d39e2fe740ba0",
-  "scriptHash": "d72ee34c346f",
+  "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "scriptHash": "59cec7cb3210",
   "description": "W_lambda transfer-matrix reformulation of binding: validates the defect-cubic gate (n=7 Z-crossing), the deuteron single-bond bracket (#2528), and the connected-part mechanism (diagonal/disjoint=0, braided!=0). Fit-free; NOT a binding closure.",
-  "generated": "2026-11-20T15:21:27.504670+00:00",
+  "generated": "2026-12-23T02:36:39.446568+00:00",
   "assertions": [
     {
       "name": "defect_cubic_sign_flip_at_n7",
@@ -34,33 +34,33 @@
   "result": {
     "q0": "1.1099785827513808076",
     "Z_by_n": {
-      "2": 0.9945810912098311,
-      "3": 0.9874402297736877,
-      "4": 0.9821653238356108,
-      "5": 0.9822241482832541,
-      "6": 0.9910795236373502,
-      "7": 1.0124260879056353,
-      "8": 1.0505601475920447,
-      "9": 1.110923134957398
+      "2": "0.994581091209831111991678463329739263696381460657027952697055",
+      "3": "0.987440229773687729117875218675544503499448071254579046941465",
+      "4": "0.982165323835610783872076092737614714004675076537139556727986",
+      "5": "0.982224148283254053452615576237827417930881915033045064982042",
+      "6": "0.991079523637350140711333719064374092128516167076234864554625",
+      "7": "1.01242608790563518029852827401751565129778957401592932644970",
+      "8": "1.05056014759204468186051942893970098473421544889082413777116",
+      "9": "1.11092313495739793519940970273453586672159312269206319195756"
     },
     "one_minus_Z_by_n": {
-      "2": 0.005418908790168888,
-      "3": 0.01255977022631227,
-      "4": 0.017834676164389215,
-      "5": 0.017775851716745946,
-      "6": 0.00892047636264986,
-      "7": -0.01242608790563518,
-      "8": -0.050560147592044684,
-      "9": -0.11092313495739793
+      "2": "0.00541890879016888800832153667026073630361853934297204730294489",
+      "3": "0.0125597702263122708821247813244554965005519287454209530585350",
+      "4": "0.0178346761643892161279239072623852859953249234628604432720141",
+      "5": "0.0177758517167459465473844237621725820691180849669549350179575",
+      "6": "0.00892047636264985928866628093562590787148383292376513544537469",
+      "7": "-0.0124260879056351802985282740175156512977895740159293264496962",
+      "8": "-0.0505601475920446818605194289397009847342154488908241377711600",
+      "9": "-0.110923134957397935199409702734535866721593122692063191957563"
     },
-    "W_21_n3": 0.660673773661173,
+    "W_21_n3": "0.660673773661172947036517894001761255731943177303868999879507",
     "deuteron_bracket": [
-      0.395,
-      0.588,
-      0.660673773661173
+      "0.395",
+      "0.588",
+      "0.660673773661172947036517894001761255731943177303868999879507"
     ],
-    "disjoint_connected": 0.0,
-    "braided_connected": 0.7527021132519655,
+    "disjoint_connected": "0.0",
+    "braided_connected": "0.752702113251965401593779351620236137830175598874904681326028",
     "verdict": "MECHANISM PINNED (no closure): the W_lambda transfer matrix's trace carries the Lean-proved defect-cubic (n=7 Z-crossing); the deuteron single-bond W_(2,1) brackets f_pn from above (gap = connected term); and the connected part is ZERO for diagonal/disjoint bonds but NONZERO for braided/repeated crossings -> extensivity must come from the non-commuting braid transfer matrix with W_lambda injected per block, NOT from the scalar weighted trace. Not a binding closure."
   },
   "context": {
@@ -69,8 +69,8 @@
     "walls": "single-trace W_lambda surface EXHAUSTED (#2584); W_lambda != production weight y_lambda",
     "scope": "mechanism validation only; NOT a binding closure; no fit; nothing wired"
   },
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-  "computedAt": "2026-11-20T15:21:27.514524+00:00",
+  "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "computedAt": "2026-12-23T02:36:39.463670+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

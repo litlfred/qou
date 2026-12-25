@@ -56,7 +56,6 @@ os.environ.setdefault("QOU_OUTPUT_DPS", "50")
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(65)
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 65
 
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -171,7 +170,7 @@ def main() -> int:
     c4_fit_target = mp.mpf("-0.9715682590253777")
     c4_toy2 = -seq2[2]  # seq2[2] is c_4 (index 0 = c_2)
     # Actually seq2 = [c_2, c_3, c_4, ...]; seq2[2] is c_4 directly.
-    c4_residue = float(abs(seq2[2] - c4_fit_target))
+    c4_residue = abs(seq2[2] - c4_fit_target)
     builder.add_assertion(
         "toy2_depth2_c_4_matches_fit",
         computed=c4_residue,

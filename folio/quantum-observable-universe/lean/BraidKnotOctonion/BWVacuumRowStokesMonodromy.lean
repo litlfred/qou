@@ -92,8 +92,14 @@ theorem theta_inv_eigen (self : StokesMonodromyFraming τ) :
     (self.theta)⁻¹ ^ 2 - τ * (self.theta)⁻¹ + 1 = 0 := by
   have hne := self.theta_ne_zero
   have he := self.eigen
-  field_simp
-  linear_combination he
+  have hi : self.theta⁻¹ * self.theta = 1 := inv_mul_cancel₀ hne
+  have hi2 : self.theta⁻¹ ^ 2 * self.theta ^ 2 = 1 := by rw [← mul_pow, hi, one_pow]
+  apply mul_right_cancel₀ (pow_ne_zero 2 hne)
+  calc ((self.theta)⁻¹ ^ 2 - τ * (self.theta)⁻¹ + 1) * self.theta ^ 2
+      = (self.theta⁻¹ ^ 2 * self.theta ^ 2) - τ * (self.theta⁻¹ * self.theta) * self.theta + self.theta ^ 2 := by ring
+    _ = 1 - τ * 1 * self.theta + self.theta ^ 2 := by rw [hi, hi2]
+    _ = self.theta ^ 2 - τ * self.theta + 1 := by ring
+    _ = 0 * self.theta ^ 2 := by rw [he, zero_mul]
 
 /-- **The fibre/observable twist pair reconstructs the monodromy trace: `θ + θ⁻¹ = τ`.** Sum of the two
 eigenvalues `θ, θ⁻¹` equals `tr M = τ`. From `eigen` + `θ ≠ 0`. This is the genuine, sorry-free bridge:
@@ -102,7 +108,8 @@ theorem theta_add_inv_eq_tau (self : StokesMonodromyFraming τ) :
     self.theta + (self.theta)⁻¹ = τ := by
   have hne := self.theta_ne_zero
   have he := self.eigen
-  field_simp
+  apply mul_right_cancel₀ hne
+  rw [add_mul, inv_mul_cancel₀ hne]
   linear_combination he
 
 /-- **The eigenvalue product is `1`** (unimodularity at the eigenvalue level): `θ · θ⁻¹ = 1`. The

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T10:58:54.670887+00:00",
-  "commitSha": "6227d581f3b868d4eb1c48fc6b20410c72eb8255",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:53:08.685655+00:00",
+  "commitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "assertions": [
     {
       "name": "symbolic_arbitrary_radial_dirac_spin_orbit_and_walecka_contact_verified",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 193,
   "computation": "ntable-wave4-n43-d3-yukawa-dirac-spinorbit",
   "scriptFile": "ntable_wave4_n43_d3_yukawa_dirac_spinorbit_probe.py",
-  "scriptHash": "f87c43fd872f",
-  "scriptCommitSha": "6227d581f3b868d4eb1c48fc6b20410c72eb8255",
+  "scriptHash": "f9a5077d6fc6",
+  "scriptCommitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -66,15 +66,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -454,6 +451,41 @@
           }
         }
       ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Empirical nuclear spin-orbit splitting and magic-number benchmarks strictly isolated at the post-prediction comparison boundary; never fitted into QOU D_3 FCC Yukawa Dirac spin-orbit derivations.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "spin_orbit_benchmark_mass_numbers": {
+          "value": [
+            5,
+            17,
+            41,
+            79,
+            91,
+            133
+          ],
+          "uncertainty": null,
+          "unit": "mass_number_A",
+          "citation": "ENSDF/NNDC & AME2020 single-particle-plus-core spin-orbit doublets (5He, 17O, 41Ca, 79Ni, 91Zr, 133Sn)",
+          "role": "experimental_comparison_target_only"
+        },
+        "light_5He_to_heavy_spin_orbit_suppression_benchmark": {
+          "value": "0.5",
+          "uncertainty": "0.1",
+          "unit": "ratio",
+          "citation": "ENSDF/NNDC empirical p_{3/2}-p_{1/2} (5He) vs heavy closed-shell spin-orbit crossover benchmark",
+          "role": "experimental_comparison_target_only"
+        },
+        "codata2022_calibration_anchors": {
+          "value": "Cal_e (m_e), Cal_q (m_p/m_e), Cal_pi (m_pi_pm)",
+          "uncertainty": null,
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024 (ambient patch calibration benchmarks only)",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

@@ -17,8 +17,6 @@
     "papers/quantum-observable-universe/blocks/def-molecular-assembly-projector",
     "papers/quantum-observable-universe/blocks/def-embeddable-knot-operator",
     "papers/quantum-observable-universe/blocks/def-quark-antiquark-production",
-    "papers/quantum-observable-universe/blocks/rem-meson-to-proton-via-borromean",
-    "papers/quantum-observable-universe/blocks/rem-breit-wheeler-observation",
     "papers/quantum-observable-universe/blocks/def-f-bor-borromean-observable"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-co-lp-dual-binding",

@@ -197,23 +197,33 @@ def main() -> int:
     # onto range(G), so the residual is the projector onto the kernel and
     #     ||G G_PINV - I||_F = sqrt(corank) = sqrt(1) = 1,
     # exactly.  The EXACT leg is check 5's corank (rational arithmetic, no
-    # float64); the float64 leg below only confirms numpy agrees, and is
-    # reported as a float64 confirmation, never as an exactness claim.
+    # float64); the leg below confirms `pyhecke.gram.G_PINV` satisfies that
+    # projector residual in 60-dps mpmath (the imported arrays are float64
+    # fixtures, so tolerance stays at 1e-9).
+    import mpmath as mp
     corank3 = 6 - tl.gram_rank_exact(3)
     pinv_fro_exact = sp.sqrt(sp.Integer(corank3))
-    f64_note = "not measured (numpy/pyhecke.gram unavailable)"
+    f64_note = "not measured (pyhecke.gram unavailable)"
     f64_ok = True
     try:
-        import numpy as _np
         from pyhecke import gram as _gram
-        _G = _np.asarray(_gram.G, dtype=float)
-        _P = _np.asarray(_gram.G_PINV, dtype=float)
-        _R = _G @ _P - _np.eye(6)
-        _fro = float(_np.linalg.norm(_R, "fro"))
-        _eig = sorted(round(float(e.real), 9) for e in _np.linalg.eigvals(_G @ _P))
-        f64_ok = abs(_fro - 1.0) < 1e-9 and _eig == [0.0] + [1.0] * 5
-        f64_note = (f"float64 confirmation: ||G G_PINV - I||_F = {_fro:.6f}, "
-                    f"eigs(G G_PINV) = {_eig}")
+        with mp.workdps(60):
+            _G = mp.matrix([[mp.mpf(str(x)) for x in row] for row in _gram.G])
+            _P = mp.matrix([[mp.mpf(str(x)) for x in row] for row in _gram.G_PINV])
+            _GP = _G * _P
+            _R = _GP - mp.eye(6)
+            _fro = mp.sqrt(sum(abs(_R[i, j]) ** 2 for i in range(6) for j in range(6)))
+            _eigs = mp.eig(_GP, left=False, right=False)
+            _eig_sorted = sorted(mp.re(e) for e in _eigs)
+            _expected_eigs = [mp.mpf(0)] + [mp.mpf(1)] * 5
+            f64_ok = (
+                abs(_fro - 1) < mp.mpf("1e-9")
+                and all(abs(a - b) < mp.mpf("1e-9")
+                        for a, b in zip(_eig_sorted, _expected_eigs))
+            )
+            _eig_disp = [mp.nstr(e, 6) for e in _eig_sorted]
+            f64_note = (f"fixture confirmation: ||G G_PINV - I||_F = {mp.nstr(_fro, 7)}, "
+                        f"eigs(G G_PINV) = {_eig_disp}")
     except ImportError as _e:
         f64_note = f"not measured ({_e})"
     check("G_PINV_residual_is_sqrt_corank_eq_1_NOT_the_deleted_G_INV_1.64",

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-16T08:54:53.505061+00:00",
-  "commitSha": "50df357d68fcd06e73f27865aed51d7e304988a5",
+  "computedAt": "2026-12-23T06:21:53.597485+00:00",
+  "commitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
   "assertions": [
     {
       "name": "ran_all_patterns",
@@ -20,20 +20,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 79,
   "computation": "carbon-ring-stage5",
   "scriptFile": "carbon_ring_stage5_probe.py",
-  "scriptHash": "ea7c587e32db",
-  "scriptCommitSha": "50df357d68fcd06e73f27865aed51d7e304988a5",
+  "scriptHash": "837b410d07ab",
+  "scriptCommitSha": "5314f516781e70cede32f54a0f2fa762452ccace",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -80,9 +83,7 @@
         "4:(3, 1)",
         "4:(2, 2)",
         "5:(4, 1)",
-        "5:(3, 2)",
-        "6:(5, 1)",
-        "6:(4, 2)"
+        "6:(5, 1)"
       ],
       "chi_6": "1.6848955969162203201"
     },
@@ -374,7 +375,8 @@
       "failing_levels": [
         "4:(2, 2)",
         "5:(3, 2)",
-        "6:(4, 2)"
+        "6:(4, 2)",
+        "6:(3, 3)"
       ],
       "chi_6": "0.53470273505649069374"
     },
@@ -391,10 +393,8 @@
         "4:(3, 1)",
         "4:(2, 2)",
         "5:(4, 1)",
-        "5:(3, 2)",
         "6:(5, 1)",
-        "6:(4, 2)",
-        "6:(3, 3)"
+        "6:(4, 2)"
       ],
       "chi_6": "0.59350858405129060302"
     },
@@ -858,5 +858,6 @@
         "t=q0^2": "4.2968442341127667428e-6"
       }
     }
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

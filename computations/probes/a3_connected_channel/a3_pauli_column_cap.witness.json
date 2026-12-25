@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/a3_connected_channel/a3_pauli_column_cap.py",
+ "scriptFile": "computations/probes/a3_connected_channel/a3_pauli_column_cap.py",
  "audit_only": true,
  "free_parameters": 0,
  "q0Anchor": "proton",
@@ -26,7 +26,7 @@
    "B_full_MeV": "2.22376050331",
    "B_capped_MeV": "2.22376050331",
    "miss_vs_AME_pct": {
-    "2H": "-0.0363889"
+    "2H": "-0.0362181"
    }
   },
   "3": {
@@ -48,8 +48,8 @@
    "B_full_MeV": "7.42735231283",
    "B_capped_MeV": "7.42735231283",
    "miss_vs_AME_pct": {
-    "3H": "-12.4319",
-    "3He": "-3.76634"
+    "3H": "-12.4318",
+    "3He": "-3.76636"
    }
   },
   "4": {
@@ -75,7 +75,7 @@
    "B_full_MeV": "28.1946054032",
    "B_capped_MeV": "28.1946054032",
    "miss_vs_AME_pct": {
-    "4He": "-0.357138"
+    "4He": "-0.357147"
    }
   },
   "5": {
@@ -105,8 +105,8 @@
    "B_full_MeV": "124.617097508",
    "B_capped_MeV": "-51.77049302",
    "miss_vs_AME_pct": {
-    "5He": "-288.874",
-    "5Li": "-296.622"
+    "5He": "-287.842",
+    "5Li": "-296.617"
    }
   },
   "6": {
@@ -144,8 +144,8 @@
    "B_full_MeV": "643.62400806",
    "B_capped_MeV": "-4.52501313868",
    "miss_vs_AME_pct": {
-    "6He": "-115.46",
-    "6Li": "-114.145"
+    "6He": "-115.459",
+    "6Li": "-114.143"
    }
   }
  }

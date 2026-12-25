@@ -39,7 +39,7 @@ $\mathrm{tr}_M(\sigma_0\sigma_1\sigma_0)
 (the last step uses the Markov axiom on $\sigma_1$ paired with
 $\sigma_0 \in H_1$).
 
-At the proton-pinned $q_0 \approx 1.1099785828$ with $z = q^3/(q^2+1)$,
+At the calibrated $q_0 \approx 1.1099785828$ with $z = q^3/(q^2+1)$,
 $hz^2 + z \approx 0.6912$, and the naive $z^3 \approx 0.2300$ is off by a
 factor of 3.0.
 
@@ -57,9 +57,9 @@ See [Table 2](#tbl:frobenius-gram-matrix-table2-data).
 
 *Each basis element pairs maximally with exactly one knot
 operator (the operator whose braid word contains that element).
-The electron dual $e^{-\vee}$ pairs with $T_{2,3}$ (trefoil)
-with coefficient $1$ — the Frobenius dual selects the trefoil
-operator for the electron.*
+The dual $e^{-\vee}$ of the basis element $e^- = \sigma_0\sigma_1\sigma_0$ pairs
+with $T_{2,3}$ (trefoil) with coefficient $1$: the Frobenius dual selects
+the trefoil operator for $e^-$.*
 
 **Annihilation identity (symbolic)**
 

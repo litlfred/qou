@@ -37,11 +37,6 @@ theorem continuous_mvPolynomial_eval (P : MvPolynomial σ ℝ) :
   | mul_X p i hp =>
     simpa only [map_mul, eval_X] using hp.mul (continuous_apply i)
 
-/-- The non-vanishing set of a real polynomial is open. -/
-theorem isOpen_eval_ne_zero (P : MvPolynomial σ ℝ) :
-    IsOpen {x : σ → ℝ | eval x P ≠ 0} :=
-  isOpen_ne_fun (continuous_mvPolynomial_eval P) continuous_const
-
 /-- **The complement of the zero set of a nonzero real polynomial is dense** (proved from
 `exists_eval_ne_zero_near_field`, without `AnalyticAt`). -/
 theorem dense_eval_ne_zero {P : MvPolynomial σ ℝ} (hP : P ≠ 0) :
@@ -62,14 +57,6 @@ theorem dense_forall_eval_ne_zero {ι : Type*} (s : Finset ι) (P : ι → MvPol
   refine Dense.mono ?_ (dense_eval_ne_zero hprod)
   intro x hx
   simpa [map_prod, Finset.prod_ne_zero_iff] using hx
-
-/-- The complement of finitely many polynomial zero sets is open. -/
-theorem isOpen_forall_eval_ne_zero {ι : Type*} (s : Finset ι) (P : ι → MvPolynomial σ ℝ) :
-    IsOpen {x : σ → ℝ | ∀ i ∈ s, eval x (P i) ≠ 0} := by
-  have : {x : σ → ℝ | ∀ i ∈ s, eval x (P i) ≠ 0} = ⋂ i ∈ s, {x | eval x (P i) ≠ 0} := by
-    ext x; simp
-  rw [this]
-  exact isOpen_biInter_finset fun i _ => isOpen_eval_ne_zero (P i)
 
 end Density
 
@@ -98,35 +85,12 @@ theorem dense_det4_ne_zero (Q : Finset (ι × ι × ι × ι))
   ext x
   simp [coordsHomeomorph, eval_det4PolyR, det4R, det4]
 
-omit [DecidableEq ι] in
-theorem isOpen_det4_ne_zero (Q : Finset (ι × ι × ι × ι)) :
-    IsOpen {x : ι → Fin 3 → ℝ | ∀ t ∈ Q, det4 (x t.1) (x t.2.1) (x t.2.2.1) (x t.2.2.2) ≠ 0} := by
-  have := (isOpen_forall_eval_ne_zero Q
-    (fun t => det4PolyR (R := ℝ) t.1 t.2.1 t.2.2.1 t.2.2.2)).preimage
-      (coordsHomeomorph (ι := ι)).continuous
-  convert this using 1
-  ext x
-  simp [coordsHomeomorph, eval_det4PolyR, det4R, det4]
-
 /-- **Configurations in general position are dense.** -/
 theorem dense_generalPosition : Dense {x : ι → Fin 3 → ℝ | GeneralPosition x} := by
   have := dense_det4_ne_zero (ι := ι) distinctQuads fun t ht => mem_distinctQuads.1 ht
   convert this using 1
   ext x
   exact generalPosition_iff x
-
-/-- Configurations in general position form an open set. -/
-theorem isOpen_generalPosition : IsOpen {x : ι → Fin 3 → ℝ | GeneralPosition x} := by
-  have := isOpen_det4_ne_zero (ι := ι) distinctQuads
-  convert this using 1
-  ext x
-  exact generalPosition_iff x
-
-/-- Every configuration in `ℝ³` has configurations in general position arbitrarily close to it. -/
-theorem exists_generalPosition_near (x : ι → Fin 3 → ℝ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ y, GeneralPosition y ∧ dist x y < ε := by
-  obtain ⟨y, hy, hd⟩ := Metric.mem_closure_iff.1 (dense_generalPosition (ι := ι) x) ε hε
-  exact ⟨y, hy, hd⟩
 
 end Configurations
 
@@ -192,38 +156,6 @@ theorem iota_eventually_eq {p q a b c : Fin 3 → ℝ}
   exact iota_eventually_eq_of_continuousAt (X := Pt5) (t₀ := (p, q, a, b, c))
     c1.continuousAt c2.continuousAt c3.continuousAt c4.continuousAt c5.continuousAt
     h1 h2 h3 h4 h5
-
-theorem iota_locally_const {p q a b c : Fin 3 → ℝ}
-    (h1 : det4 a b c p ≠ 0) (h2 : det4 a b c q ≠ 0) (h3 : det4 p q a b ≠ 0)
-    (h4 : det4 p q b c ≠ 0) (h5 : det4 p q c a ≠ 0) :
-    ∃ ε > 0, ∀ p' q' a' b' c' : Fin 3 → ℝ, dist p' p < ε → dist q' q < ε → dist a' a < ε →
-      dist b' b < ε → dist c' c < ε → iota p' q' a' b' c' = iota p q a b c := by
-  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 (iota_eventually_eq h1 h2 h3 h4 h5)
-  refine ⟨ε, hε, fun p' q' a' b' c' dp dq da db dc => ?_⟩
-  refine hball (y := (p', q', a', b', c')) ?_
-  simp only [Prod.dist_eq, max_lt_iff]
-  exact ⟨dp, dq, da, db, dc⟩
-
-theorem iota_eq_of_isPreconnected {X : Type*} [TopologicalSpace X]
-    {p q a b c : X → Fin 3 → ℝ} (hp : Continuous p) (hq : Continuous q) (ha : Continuous a)
-    (hb : Continuous b) (hc : Continuous c) {S : Set X} (hS : IsPreconnected S)
-    (h1 : ∀ t ∈ S, det4 (a t) (b t) (c t) (p t) ≠ 0) (h2 : ∀ t ∈ S, det4 (a t) (b t) (c t) (q t) ≠ 0)
-    (h3 : ∀ t ∈ S, det4 (p t) (q t) (a t) (b t) ≠ 0) (h4 : ∀ t ∈ S, det4 (p t) (q t) (b t) (c t) ≠ 0)
-    (h5 : ∀ t ∈ S, det4 (p t) (q t) (c t) (a t) ≠ 0) {s t : X} (hs : s ∈ S) (ht : t ∈ S) :
-    iota (p s) (q s) (a s) (b s) (c s) = iota (p t) (q t) (a t) (b t) (c t) := by
-  haveI : PreconnectedSpace S := Subtype.preconnectedSpace hS
-  let f : S → ℤ := fun u => iota (p u) (q u) (a u) (b u) (c u)
-  have hf : IsLocallyConstant f := by
-    rw [IsLocallyConstant.iff_eventually_eq]
-    intro u
-    exact iota_eventually_eq_of_continuousAt (X := S) (t₀ := u)
-      (p := fun v => p v) (q := fun v => q v) (a := fun v => a v) (b := fun v => b v)
-      (c := fun v => c v)
-      (hp.comp continuous_subtype_val).continuousAt (hq.comp continuous_subtype_val).continuousAt
-      (ha.comp continuous_subtype_val).continuousAt (hb.comp continuous_subtype_val).continuousAt
-      (hc.comp continuous_subtype_val).continuousAt
-      (h1 u u.2) (h2 u u.2) (h3 u u.2) (h4 u u.2) (h5 u u.2)
-  exact hf.apply_eq_of_preconnectedSpace ⟨s, hs⟩ ⟨t, ht⟩
 
 end LocalConstancy
 

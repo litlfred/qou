@@ -4,7 +4,7 @@ title: "On the Mechanics of Quantum Observable Universes"
 type: software
 authors:
   - family-names: Leitner
-    given-names: Frederick Carl
+    given-names: Frederick
 repository-code: "https://github.com/litlfred/qou"
 url: "https://litlfred.github.io/qou/"
 license: CC-BY-4.0
@@ -20,6 +20,6 @@ preferred-citation:
   title: "On the Mechanics of Quantum Observable Universes"
   authors:
     - family-names: Leitner
-      given-names: Frederick Carl
+      given-names: Frederick
   year: 2026
   notes: "Work in progress. Source and Lean formalisation at https://github.com/litlfred/qou"

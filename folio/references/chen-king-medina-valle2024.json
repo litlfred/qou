@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen-king-medina-valle2024",
+  "type": "article-journal",
+  "title": "Quark-lepton mass relations from modular flavor symmetry",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Mu-Chun"
+    },
+    {
+      "family": "King",
+      "given": "Stephen F."
+    },
+    {
+      "family": "Medina",
+      "given": "Omar"
+    },
+    {
+      "family": "Valle",
+      "given": "José W. F."
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2024",
+  "page": "160",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "DOI": "10.1007/JHEP02(2024)160",
+  "URL": "https://doi.org/10.1007/JHEP02(2024)160",
+  "note": "arXiv:2312.09255. Verified from Springer page 2026-12-18 (T6-lit). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

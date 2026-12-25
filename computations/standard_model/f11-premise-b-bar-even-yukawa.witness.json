@@ -1,0 +1,310 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T13:01:33.845496+00:00",
+  "commitSha": "ebeddc8223954f0452f239a0f254ba5ad64ca97d",
+  "assertions": [
+    {
+      "name": "sympy_all_9_algebraic_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact verification of ChiralOp adjoint, framing cancellation, GJ reciprocity, and F11-F15-F16 cross-word lock"
+    },
+    {
+      "name": "gj_vertex_bar_adjoint_norm_equals_c10",
+      "computed": "0e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 3: (-q_0^4 [3]_{q_0})(-q_0^-4 [3]_{q_0}) = [3]_{q_0}^2 = c_10"
+    },
+    {
+      "name": "qint3_bulk_gap_expansion_exact",
+      "computed": "0e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 3: [3]_{q_0} = 3 + |Q|(|Q| + 4) in Z[delta]"
+    },
+    {
+      "name": "c10_bulk_gap_square_exact",
+      "computed": "0e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 3: c_10 = (3 + |Q|(|Q| + 4))^2 in Z[delta]"
+    },
+    {
+      "name": "bar_broken_g_sq_equals_q8_c10",
+      "computed": "0e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 8: g^2 = q_0^8 c_10 (framing fails to cancel)"
+    },
+    {
+      "name": "bar_broken_gbar_sq_equals_qi8_c10",
+      "computed": "0e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 8: bar(g)^2 = q_0^-8 c_10 (framing fails to cancel)"
+    },
+    {
+      "name": "f11_f15_cross_word_y8_defect_lock",
+      "computed": "0e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 5: g^2 - bar(g)^2 = [3]_{q_0} [2]_{q_0} Y_8(q_0)"
+    },
+    {
+      "name": "f11_f16_cross_word_jm_tower_gap5_lock",
+      "computed": "0e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 5: q_0^2 (g^2 - bar(g)^2) = c_10 (q_0^4 + q_0^-4) Delta_5^JM"
+    },
+    {
+      "name": "f15_yukawa_sq_universal_c10_factorization_k1_to_6",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Theorem 5: Y_{2k}^2 = (g * bar(g)) [k]_{q^2}^2 tr_{(2,1)}(J_2 - 1) for k = 1..6"
+    },
+    {
+      "name": "proton_pin_q0_bracket_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 9 hypothesis: 110997 <= 100000 * q_0 <= 110998"
+    },
+    {
+      "name": "proton_pin_q8_and_qi8_brackets_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 9: 230 < 100 * q_0^8 < 231 and 43 < 100 * q_0^-8 < 44"
+    },
+    {
+      "name": "proton_pin_c10_bracket_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 9: 926 < 100 * c_10(q_0) < 927"
+    },
+    {
+      "name": "strict_bar_broken_separation_0_lt_gbar2_lt_c10_lt_g2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 8: 0 < bar(g)^2 < c_10 < g^2 strictly at q_0 > 1"
+    },
+    {
+      "name": "bar_broken_arms_excluded_over_100sigma_vs_pdg2024_mc",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PDG 2024 m_c(m_c) = 1.2730(46) GeV excludes q_0^(+-8) framing shifts by >150 sigma"
+    },
+    {
+      "name": "flint_vs_mpmath_115dps_crosscheck",
+      "computed": "2.24999741e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Dual FLINT (arb, 115 dps) vs mpmath (with mp.workdps(115)) agreement"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 110,
+  "computation": "f11-premise-b-bar-even-yukawa",
+  "scriptFile": "f11_premise_b_bar_even_yukawa_probe.py",
+  "scriptHash": "04f2663a8d54",
+  "scriptCommitSha": "ebeddc8223954f0452f239a0f254ba5ad64ca97d",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f11_premise_b_bar_even_yukawa_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f11_premise_b_bar_even_yukawa_probe.py"
+  },
+  "parameters": {
+    "lean_module": "QOU.StandardModel.F11PremiseBBarEvenYukawaBridge",
+    "bean": "qou-p5b1",
+    "conjecture": "conj:bar-even-vertex-conjugate-mass",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "work_dps": 115,
+    "flint_dps": 115,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none"
+  },
+  "data": {
+    "sympy_exact_checks": {
+      "chiral_op_adjoint_involutive": true,
+      "chiral_op_adjoint_antimultiplicative": true,
+      "chiral_dirac_hermitian_and_mdag_m_scalar": true,
+      "chiral_framing_cancellation_general_all_m_eps": true,
+      "gj_q4_framing_cancellation_and_bar_even_c10": true,
+      "qint3_and_c10_bulk_gap_expansion": true,
+      "georgi_jarlskog_reciprocity_and_charm_lepton_lock": true,
+      "f11_f15_f16_cross_word_adjoint_lock": true,
+      "bar_broken_squares_defect_identity": true
+    },
+    "substrate_at_q0": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "delta_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "bulk_gap_absQ_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "qInt2_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qInt3_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "c10_norm_85dps": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778"
+    },
+    "premise_b_cstar_adjoint_and_framing_cancellation": {
+      "gj_vertex_g_85dps": "-4.620203730734217886816245580210119738568956740074113109736381620801574708082915920963",
+      "gj_vertex_bar_85dps": "-2.005138306398279069885172049682439507662413122025638096538011939329230317301534429771",
+      "bar_even_product_g_gbar_85dps": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "norm_residual_abs": "0e-113",
+      "bar_broken_g_sq_85dps": "21.34628251349038533914134721388653200514952953312861491373667621690252049726894838272",
+      "bar_broken_gbar_sq_85dps": "4.020579627785758875168245213946186946171587197801538208087999048343317373229372567545",
+      "q0_pow8_85dps": "2.304182068634077751080864058512315582382749182727962178565271095685423042741918235613",
+      "qi_pow8_85dps": "0.4339934823782399076937235472132485074346545902850241846575536670092719573718172076258",
+      "bar_breaking_defect_g2_minus_gbar2_85dps": "17.32570288570462646397310199994034505897794233532707670564867716855920312403957581517",
+      "proton_pin_brackets": {
+        "q0_in_110997_110998_over_1e5": true,
+        "q0_pow8_in_230_231_over_100": true,
+        "qi_pow8_in_43_44_over_100": true,
+        "c10_in_926_927_over_100": true,
+        "strict_order_0_lt_gbar2_lt_c10_lt_g2": true
+      }
+    },
+    "f11_f15_f16_cross_word_locks": {
+      "tr21_J2_minus_1_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "F15_Y8_85dps": "2.830729265810035768513851008853078907719856990414616485058166704888615382471130726358",
+      "F16_Delta5_JM_85dps": "1.058544272383349959867116061756457789179962269847451787579814410411242675883555655602",
+      "f11_f15_defect_residual": "0e-112",
+      "f11_f16_jm_residual": "0e-112",
+      "max_f15_yukawa_sq_rel_err_k1_to_6": "0"
+    },
+    "experimental_separation_vs_pdg2024": {
+      "note": "Post-hoc experimental comparison strictly isolated from QOU substrate derivations (all experimental inputs cited in comparison_boundary_experimental).",
+      "R_GJ_exp_m_mu_m_d_over_m_e_m_s_at_2GeV": "10.3936997725",
+      "R_GJ_exp_1sigma_unc": "0.17852598",
+      "c10_bar_even_predicted_unification": "9.26414748386",
+      "g_sq_bar_broken_value": "21.3462825135",
+      "gbar_sq_bar_broken_value": "4.02057962779",
+      "z_score_g2_vs_R_GJ_exp": "61.350076",
+      "z_score_gbar2_vs_R_GJ_exp": "35.698558",
+      "mc_if_g2_bar_broken_GeV": "2.933223773",
+      "mc_if_gbar2_bar_broken_GeV": "0.5524737031",
+      "z_score_g2_vs_pdg2024_mc": "360.91821",
+      "z_score_gbar2_vs_pdg2024_mc": "156.63615",
+      "unrun_lepton_sq_ratio_m_mu_over_m_tau_sq": "0.00353563332725",
+      "unrun_m_t_times_lepton_sq_ratio_GeV": "0.6101442433"
+    },
+    "honest_scope_boundary": {
+      "fake_retirements": 0,
+      "f11_premise_b_status": "derived_from_cstar_hermiticity_and_n32_conditional_on_physical_reading",
+      "lean_premise_structure": "QOU.StandardModel.F11PremiseBBarEvenYukawaBridge.F11PremiseBCStarAdjointReadingPremise",
+      "unconditionally_proved": [
+        "On 2x2 Weyl chirality operators ChiralOp R under any bar-involution ring hom, M(g, gC)^dag = M(g, gC) iff gC = bar(g), in which case M^dag M = M^2 = (g * bar(g)) I_2 is automatically scalar and bar-even.",
+        "Every framed coupling g = eps q^m r (eps^2 = 1, bar(r) = r) cancels its framing factor q^m identically under M^dag M; for Georgi-Jarlskog g = -q^4 [3]_q, g * bar(g) = [3]_q^2 = c_10 = (3 + |Q|(|Q| + 4))^2 in Z[delta].",
+        "Exact 4-way algebraic equivalence for gC in {bar(g), g} at q > 1: N32 bar-evenness of g*gC <=> C*-Hermiticity of M(g, gC) <=> gC = bar(g) <=> g*gC = [3]_q^2.",
+        "Exact Georgi-Jarlskog reciprocity [3]_q^4 N(s) N(e) = N(d) N(mu), charm-lepton lock equivalence, and F11-F15-F16 cross-word locks g^2 - bar(g)^2 = [3]_q [2]_q Y_8(q) and q^2(g^2 - bar(g)^2) = c_10(q^4 + q^-4) Delta_5^JM.",
+        "Strict separation 0 < bar(g)^2 < c_10 < g^2 for every q > 1, constructive proton-pin brackets q_0^8 in (2.30, 2.31), q_0^-8 in (0.43, 0.44), c_10 in (9.26, 9.27), and >150 sigma exclusion of both bar-broken framing arms against PDG 2024 m_c(m_c)."
+      ],
+      "stays_conditional": [
+        "Physical Reading Identification: identifying the physical Dirac Yukawa mass operator of the Standard Model with the C*-Hermitian chirality-block matrix M(g, bar(g)) whose lower-left conjugate block carries the N32 bar-adjoint coupling bar(g).",
+        "Unification Boundary Relations P2 (y_b y_b' = y_tau y_tau'), P3 (y_mu y_mu' = c_10 y_s y_s'), and P3' (y_d y_d' = c_10 y_e y_e') remain the standard GUT-scale boundary inputs for translating c_10 into fermion mass ratios."
+      ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "m_e_MeV": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024 (electron pole mass)"
+        },
+        "m_mu_MeV": {
+          "value": "105.6583755",
+          "uncertainty": "0.0000023",
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024 (muon pole mass)"
+        },
+        "m_tau_MeV": {
+          "value": "1776.93",
+          "uncertainty": "0.09",
+          "unit": "MeV",
+          "citation": "PDG 2024 (tau pole mass)"
+        },
+        "m_t_GeV": {
+          "value": "172.57",
+          "uncertainty": "0.29",
+          "unit": "GeV",
+          "citation": "PDG 2024 (top quark direct measurement average)"
+        },
+        "m_c_mc_GeV": {
+          "value": "1.2730",
+          "uncertainty": "0.0046",
+          "unit": "GeV",
+          "citation": "PDG 2024 (charm MS-bar mass m_c(m_c))"
+        },
+        "m_b_mb_GeV": {
+          "value": "4.183",
+          "uncertainty": "0.007",
+          "unit": "GeV",
+          "citation": "PDG 2024 (bottom MS-bar mass m_b(m_b))"
+        },
+        "m_s_2GeV_MeV": {
+          "value": "93.5",
+          "uncertainty": "0.8",
+          "unit": "MeV",
+          "citation": "PDG 2024 (strange MS-bar mass m_s(2 GeV))"
+        },
+        "m_d_2GeV_MeV": {
+          "value": "4.70",
+          "uncertainty": "0.07",
+          "unit": "MeV",
+          "citation": "PDG 2024 (down MS-bar mass m_d(2 GeV))"
+        }
+      }
+    },
+    "flint_vs_mpmath_crosscheck": {
+      "flint_dps": 115,
+      "mpmath_work_dps": 115,
+      "max_rel_diff": "2.24999741011e-114",
+      "max_arb_radius": "7.668082497e-114",
+      "elapsed_ms": 6350
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -65,8 +65,8 @@ $(-2,3,7)$ pretzel (`m016`), and the 2-component lepton / electroweak links:
 4. **Section 4 — Division-Free Two-Variable Alexander Lepton-Link Ordering Inversion & Torus-Link
    Quantum Integers:**
    - Proves over strict ordered commutative rings that at `1 < q` and `q - q⁻¹ < 1` (`q² - q - 1 < 0`),
-     the two-variable Alexander polynomials of `(e, μ, τ)` satisfy `0 < Δ_τ(q,q) < Δ_e(q,q) < Δ_μ(q,q)`
-     and `Δ_τ(q,q⁻¹) < 0 < Δ_e(q,q⁻¹) < Δ_μ(q,q⁻¹)` (inverting physical mass order $e < \mu < \tau$),
+     the two-variable Alexander polynomials of `e`, `μ` and the Whitehead word `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`
+     satisfy `0 < Δ_{C0}(q,q) < Δ_e(q,q) < Δ_μ(q,q)` and `Δ_{C0}(q,q⁻¹) < 0 < Δ_e(q,q⁻¹) < Δ_μ(q,q⁻¹)`,
      while diagonal symmetrized Alexander polynomials of `T(2, 2k)` reproduce `[k]_q` (`k = 1..4`).
 
 -- Ref: [dimofte-garoufalidis-2013] Dimofte & Garoufalidis, Geom. Topol. 17 (2013), 1253–1315; arXiv:1202.6268, Defns. 1.1–1.2, Thms. 1.3–1.4
@@ -403,24 +403,24 @@ def alexE {A : Type*} [CommRing A] (_ _ : A) : A := 1
 /-- Division-free two-variable Alexander polynomial of the muon `T(2,4)` link `Δ_μ(t₁, t₂) = 1 + t₁ t₂`. -/
 def alexMu {A : Type*} [CommRing A] (t₁ t₂ : A) : A := 1 + t₁ * t₂
 
-/-- Division-free two-variable Alexander polynomial of the tau Whitehead link `Δ_τ(t₁, t₂) = (t₁ - 1)(t₂ - 1)`. -/
-def alexTau {A : Type*} [CommRing A] (t₁ t₂ : A) : A := (t₁ - 1) * (t₂ - 1)
+/-- Division-free two-variable Alexander polynomial of the Whitehead link of `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`, `Δ_{C0}(t₁, t₂) = (t₁ - 1)(t₂ - 1)`. -/
+def alexC0 {A : Type*} [CommRing A] (t₁ t₂ : A) : A := (t₁ - 1) * (t₂ - 1)
 
-/-- **Lepton-Link Two-Variable Alexander Ordering Inversion (`|Δ_τ| < |Δ_e| < |Δ_μ|` at `q₀`):**
+/-- **Lepton-Link Two-Variable Alexander Ordering Inversion (`|Δ_{C0}| < |Δ_e| < |Δ_μ|` at `q₀`):**
 Over any strict ordered commutative ring `K` and unit `q : Kˣ` with `1 < q` and `(q : K) - 1 < 1`
 (satisfied at `q₀ ≈ 1.10998`, where `q₀ - 1 ≈ 0.11 < 1`):
-1. On the parallel locus `(q, q)`: `0 < alexTau q q < alexE q q < alexMu q q`;
-2. On the antiparallel/bar locus `(q, q⁻¹)`: `alexTau q q⁻¹ = -((q : K) + ↑q⁻¹ - 2) < 0`,
-   `alexE q q⁻¹ = 1`, `alexMu q q⁻¹ = 2`, and `|alexTau q q⁻¹| < alexE q q⁻¹ < alexMu q q⁻¹`.
-Hence abelian two-variable Alexander / Milnor torsion strictly inverts $\tau$ below $e$ and $\mu$. -/
-theorem lepton_two_var_alexander_inverts_tau_order
+1. On the parallel locus `(q, q)`: `0 < alexC0 q q < alexE q q < alexMu q q`;
+2. On the antiparallel/bar locus `(q, q⁻¹)`: `alexC0 q q⁻¹ = -((q : K) + ↑q⁻¹ - 2) < 0`,
+   `alexE q q⁻¹ = 1`, `alexMu q q⁻¹ = 2`, and `|alexC0 q q⁻¹| < alexE q q⁻¹ < alexMu q q⁻¹`.
+Hence abelian two-variable Alexander / Milnor torsion places $\mathrm{C0}$ strictly below $e$ and $\mu$. -/
+theorem lepton_two_var_alexander_inverts_c0_order
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (q : Kˣ) (hq1 : (1 : K) < (q : K)) (hq2 : (q : K) - 1 < 1) :
     let qv : K := q
     let qi : K := ↑q⁻¹
-    (0 < alexTau qv qv ∧ alexTau qv qv < alexE qv qv ∧ alexE qv qv < alexMu qv qv) ∧
-    (alexTau qv qi = -(qv + qi - 2) ∧ alexE qv qi = 1 ∧ alexMu qv qi = 2 ∧
-      alexTau qv qi < 0 ∧ -alexTau qv qi < alexE qv qi) := by
+    (0 < alexC0 qv qv ∧ alexC0 qv qv < alexE qv qv ∧ alexE qv qv < alexMu qv qv) ∧
+    (alexC0 qv qi = -(qv + qi - 2) ∧ alexE qv qi = 1 ∧ alexMu qv qi = 2 ∧
+      alexC0 qv qi < 0 ∧ -alexC0 qv qi < alexE qv qi) := by
   intro qv qi
   have hmul : qv * qi = 1 := q.val_inv
   have hsub_pos : 0 < qv - 1 := sub_pos.mpr hq1
@@ -450,10 +450,10 @@ theorem lepton_two_var_alexander_inverts_tau_order
     have h2 : (qv - 1) * (1 - qi) < 1 * (1 - qi) := mul_lt_mul_of_pos_right hq2 hpos1
     linarith
   refine ⟨⟨htau_par_pos, ?_, ?_⟩, ⟨htau_bar_id, rfl, ?_, htau_bar_neg, ?_⟩⟩
-  · unfold alexTau alexE; exact htau_par_lt1
+  · unfold alexC0 alexE; exact htau_par_lt1
   · unfold alexE alexMu; linarith
   · unfold alexMu; linear_combination hmul
-  · unfold alexTau alexE; exact hneg_tau_lt
+  · unfold alexC0 alexE; exact hneg_tau_lt
 
 /-- Diagonal symmetrized two-variable Conway–Alexander potential of the 2-component torus link
 `T(2, 2k)` (`k = 1, 2, 3, 4`) at `t₁ = t₂ = q²` (or `√(t₁ t₂) = q`), defined division-free over

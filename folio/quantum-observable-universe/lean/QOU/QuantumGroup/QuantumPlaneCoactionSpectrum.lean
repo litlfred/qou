@@ -761,6 +761,49 @@ theorem mc_middle_mem (l : ℕ) :
 
 end Weight
 
+/-! ## The counit of the rows
+
+The counit `ε` (`α, δ ↦ 1`, `β, γ ↦ 0`) of `O_q(SU(2))` picks out the identity: the `j`-th
+coefficient of `x^a y^b` has counit `1` if `j = b` and `0` otherwise. In particular the middle
+coefficient has counit `1`, which fixes the normalisation of the little q-Jacobi polynomial. -/
+
+section Counit
+
+open Polynomial
+
+private theorem cα : counit q (α q) = 1 := by simp [counit, diagCharAlgHom]
+private theorem cβ : counit q (β q) = 0 := by simp [counit, diagCharAlgHom]
+private theorem cγ : counit q (γ q) = 0 := by simp [counit, diagCharAlgHom]
+private theorem cδ : counit q (δ q) = 1 := by simp [counit, diagCharAlgHom]
+
+theorem counit_mcX (a j : ℕ) :
+    counit q (mcX (q := q) a j) = if j = 0 then 1 else 0 := by
+  induction a generalizing j with
+  | zero => rcases j with _ | j <;> simp [mcX, baseRow]
+  | succ a ih =>
+    rcases j with _ | j
+    · simp [mcX, newRow_zero, ih, cα, cβ]
+    · simp [mcX, newRow_succ, ih, cα, cβ]
+
+theorem counit_mc (a b j : ℕ) :
+    counit q (mc (q := q) a b j) = if j = b then 1 else 0 := by
+  induction b generalizing j with
+  | zero => simpa [mc] using counit_mcX q a j
+  | succ b ih =>
+    rcases j with _ | j
+    · simp [mc, newRow_zero, cγ]
+    · simp [mc, newRow_succ, ih, cγ, cδ]
+
+theorem counit_mc_middle (l : ℕ) : counit q (mc (q := q) l l l) = 1 := by
+  simp [counit_mc]
+
+/-- `ε(P(ζ)) = P(0)`. -/
+theorem counit_aeval_zetaB (P : R[X]) : counit q (aeval (zetaB q) P) = P.coeff 0 := by
+  rw [← aeval_algHom_apply, coeff_zero_eq_eval_zero]
+  simp [zetaB, cβ]
+
+end Counit
+
 section Field
 
 open Polynomial
@@ -859,6 +902,38 @@ theorem mc_middle_eq_smul_jacobiPoly (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) 
         smul_comm (lam q l)]
     · rw [coeff_sub, coeff_smul, coeff_smul, smul_eq_mul, smul_eq_mul, mul_comm, sub_self]
   rw [← hev, ← map_smul, sub_eq_zero.mp hQ, map_smul]
+
+/-- **The scalar.** Over a domain with `q²` not a root of unity, `p_l(0) ≠ 0` and
+`p_l(0) · t^l_{ll} = p_l(ζ)`: the middle coefficient is the little q-Jacobi polynomial normalised
+to value `1` at `ζ = 0`, i.e. the scalar in front of `p_l(ζ)` is `1 / p_l(0)`. -/
+theorem mc_middle_normalised (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (l : ℕ) :
+    (jacobiPoly q l).coeff 0 ≠ 0 ∧
+      (jacobiPoly q l).coeff 0 • mc (q := q) l l l = ev q (jacobiPoly q l) := by
+  obtain ⟨P, hP⟩ := mc_middle_mem q l
+  have hev : ev q P = mc (q := q) l l l := hP
+  have hP0 : P.coeff 0 = 1 := by
+    rw [← counit_aeval_zetaB, ← counit_mc_middle q l, ← hev]; rfl
+  have hL : Lp q P = lam q l • P := by
+    apply ev_injective q
+    rw [ev_Lp, hev, lap_mc_middle, map_smul, hev]
+    rfl
+  have hlead := coeff_jacobiPoly_ne_zero q hp l
+  have hQ : (jacobiPoly q l).coeff l • P - P.coeff l • jacobiPoly q l = 0 := by
+    apply eq_zero_of_eigen hp (l := l)
+    · rw [map_sub, map_smul, map_smul, Lp_jacobiPoly, hL, smul_sub, smul_comm (lam q l),
+        smul_comm (lam q l)]
+    · rw [coeff_sub, coeff_smul, coeff_smul, smul_eq_mul, smul_eq_mul, mul_comm, sub_self]
+  have hQ' := sub_eq_zero.mp hQ
+  -- constant terms: lead = P_l · p(0)
+  have h0 : (jacobiPoly q l).coeff l = P.coeff l * (jacobiPoly q l).coeff 0 := by
+    have := congrArg (fun f : K[X] => f.coeff 0) hQ'
+    simpa [coeff_smul, hP0] using this
+  have hpoly : (jacobiPoly q l).coeff 0 • P = jacobiPoly q l := by
+    apply smul_right_injective K[X] hlead
+    simp only
+    rw [smul_comm, hQ', smul_smul, h0, mul_comm]
+  refine ⟨fun h0' => hlead (by rw [h0, h0', mul_zero]), ?_⟩
+  rw [← hev, ← map_smul, hpoly]
 
 end Field
 

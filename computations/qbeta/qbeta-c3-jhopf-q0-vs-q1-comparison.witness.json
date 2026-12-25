@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T13:58:01.567576+00:00",
-  "commitSha": "837b5acb3b07d6cda32c950271818b04c01571c2",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T21:29:18.763119+00:00",
+  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "assertions": [
     {
       "name": "hoefsmit_b_two_closed_forms_agree",
@@ -22,26 +22,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 23,
   "computation": "qbeta-c3-jhopf-q0-vs-q1-comparison",
   "scriptFile": "qbeta_c3_jhopf_q0_vs_q1_comparison.py",
-  "scriptHash": "96cec7fcd6d1",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "55325f74f002",
+  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "9916510690677ea8"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

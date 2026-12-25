@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T17:09:42.895084+00:00",
-  "commitSha": "cb84d3d1632444052ebbb7eafd2d7edf8f3573d0",
+  "computedAt": "2026-12-22T17:55:57.914682+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "reproduces_committed_H_coth_bound_only",
@@ -96,11 +96,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3657,
+  "durationMs": 3422,
   "computation": "em-linking-kernel-exponent-degeneracy",
   "scriptFile": "em_linking_kernel_exponent_degeneracy_probe.py",
-  "scriptHash": "1fe8856e4a97",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "9088087e3311",
+  "scriptCommitSha": "a574ae159901881acad83aadea5fbdbe653e87d8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -109,7 +109,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -426,11 +426,11 @@
     "upstream_witness_hashes": [
       {
         "path": "em-linking-mirror-series.witness.json",
-        "sha256": "23ff1a347a0b112fea54e7712a47b0e8dd702d52abd577615f3c4e0421ac7b02",
-        "size_bytes": 10833,
-        "commitSha": "f8dae9f5eb2a3b3dcc28b8cde7a0acbee1479679",
-        "scriptCommitSha": "4f8a97edee323aa204716d5fceeee47bedf576d2",
-        "computedAt": "2026-08-24T14:40:43.555797+00:00"
+        "sha256": "d7a13606eae6c4e7eb67655d201621d95dac92f39c268d226b905784393915fa",
+        "size_bytes": 10856,
+        "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "computedAt": "2026-12-16T02:34:33.572542+00:00"
       },
       {
         "path": "bpp-higher-a-sparse.witness.json",

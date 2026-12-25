@@ -1,6 +1,6 @@
 {
   "schema": "https://litlfred.github.io/qou/schemas/witness/v1",
-  "computedAt": "2026-10-13T16:06:17.045550+00:00",
+  "computedAt": "2026-12-22T17:26:58.255283+00:00",
   "computation": {
     "script": "computations/deltalambda/rev_e_infinity_search_reduction_probe.py"
   },
@@ -700,7 +700,7 @@
     ],
     "value": "2.43929645512078402706542884314",
     "searched_7335": "2.43929645512078402706542884314",
-    "difference": "-2.4024712145216819537e-30",
+    "difference": "-2.4024712145216819536e-30",
     "blocks_enumerated": 696616
   },
   "evaluator_crosscheck_S8": {
@@ -853,5 +853,8 @@
       "detail": "8 profiles including the argmax [3, 2, 1, 1, 1] and the peak [4, 3, 2, 2, 1, 1, 1]; worst difference 2.056e-40 against a floor of 2.0e-38 \u2014 the 1e-40 integer scale times the number of rounded table entries a profile of this size touches.  The enumeration is fast because it looks values up and adds integers; this confirms the lookup tables were built right, which the enumeration cannot check on its own since it uses them for everything"
     }
   ],
-  "verdict": "The search space is provably finite and the greedy route into it is refuted.  Within the measured cut the enumeration is genuinely uncapped and lands on (8, 8) at #7335's e_inf.  What is left is two named inequalities, G1 and G2, neither of which is the arc's headline open problem."
+  "verdict": "The search space is provably finite and the greedy route into it is refuted.  Within the measured cut the enumeration is genuinely uncapped and lands on (8, 8) at #7335's e_inf.  What is left is two named inequalities, G1 and G2, neither of which is the arc's headline open problem.",
+  "engine": "python",
+  "scriptHash": "afc5a5431c6a",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5"
 }

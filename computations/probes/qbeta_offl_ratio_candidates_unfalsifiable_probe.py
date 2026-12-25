@@ -71,7 +71,7 @@ KAPPA = mp.sqrt(3) / 4
 # q0); fixed 2026-08-07, which moved the derived theta by -0.60% / -0.05%.
 Q0 = Q_MP
 
-VOL_41 = mp.mpf("2.029883212819307")     # figure-eight
+VOL_41 = 2 * mp.clsin(2, mp.pi / 3)     # figure-eight
 VOL_BOR = mp.mpf("7.327724753")          # Borromean rings
 
 

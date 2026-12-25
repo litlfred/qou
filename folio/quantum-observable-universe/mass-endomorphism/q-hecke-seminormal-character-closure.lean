@@ -84,6 +84,16 @@ theorem reducerFamily_tr (z : K) (n : ℕ) (x : Hecke K q q⁻¹ n) :
     (reducerFamily q hq0 z).tr n x
       = QOU.BraidKnot.HeckeFunctional.towerTr z (q - q⁻¹) (toTw q hq0 n x) := rfl
 
+/-- The trace of the seminormal representation is the same on matrices and on endomorphisms of
+the tableau space. -/
+private theorem trace_seminormalRepEnd (hq2 : GenericParameter.NotRootOfUnity q) {μ : YoungDiagram}
+    (n : ℕ) (hN : μ.cells.card = n + 1) (x : Hecke K q q⁻¹ n) :
+    LinearMap.trace K _ (seminormalRepEnd q hq0 hq2 n hN x)
+      = (seminormalRep q hq0 hq2 n hN x).trace := by
+  rw [LinearMap.trace_eq_matrix_trace K (Pi.basisFun K _), LinearMap.toMatrix_eq_toMatrix',
+    show LinearMap.toMatrix' (seminormalRepEnd q hq0 hq2 n hN x) = seminormalRep q hq0 hq2 n hN x from
+      LinearMap.toMatrixAlgEquiv'.apply_symm_apply _]
+
 /-- **`prop:q-hecke-seminormal-character-closure`.** Let `q` be generic in a field `K`
 (`q ≠ 0`, not a root of unity, `q² + 1 ≠ 0`, `q²` of infinite order) and `z_D = q³/(q²+1)`.
 
@@ -108,12 +118,17 @@ theorem q_hecke_seminormal_character_closure (hq2 : GenericParameter.NotRootOfUn
               * (seminormalRep q hq0 hq2 n ν.2 x).trace) ∧
     (∀ ν : YoungDiagram, 0 < ν.rowLen 2 →
       schurPrincipal 2 (q ^ 2) ν / (q ^ 2 + 1) ^ ν.cells.card = 0) := by
-  refine ⟨fun n x => ?_, fun T n x =>
-    QOU.BraidKnot.QHeckeSeminormalCharacterClosure.character_closure_wenzl q hq0 hq2 hq21 hgen
-      T n x, fun ν hν => ?_⟩
-  · rw [← reducerFamily_tr q hq0]
+  have key : ∀ (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) (n : ℕ)
+      (x : Hecke K q q⁻¹ n), T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
+        schurPrincipal 2 (q ^ 2) ν.1 / (q ^ 2 + 1) ^ (n + 1)
+          * (seminormalRep q hq0 hq2 n ν.2 x).trace := by
+    intro T n x
+    simp only [← trace_seminormalRepEnd]
     exact QOU.BraidKnot.QHeckeSeminormalCharacterClosure.character_closure_wenzl q hq0 hq2 hq21
-      hgen _ n x
+      hgen T n x
+  refine ⟨fun n x => ?_, key, fun ν hν => ?_⟩
+  · rw [← reducerFamily_tr q hq0]
+    exact key _ n x
   · rw [← ocneanuWeight_conventionD_eq_schurPrincipal q hq0 hq21 ν]
     exact ocneanuWeight_conventionD_eq_zero_of_three_rows q hq21 ν hν
 

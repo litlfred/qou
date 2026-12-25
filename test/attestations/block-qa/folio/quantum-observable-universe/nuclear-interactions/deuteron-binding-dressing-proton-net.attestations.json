@@ -106,6 +106,22 @@
         "reviewed_sha": "aec99e1ab0291813e19191e57541176cb1429042",
         "evidence": "Block moved mass-theory -> nuclear-interactions. Only text change: the two relative links to def:borromean-quark change path from ../predicted-spectra/borromean-quark.md to ../mass-theory/borromean-quark.md because that block moved in the same PR; the link target and the 'Conditional on' clause are the same. QOU/MassTheory/DeuteronBindingDressing.lean changes only Ref/docstring paths; delta_net_eq_neg_h_net_p and qbeta_eq_E0_h_net_p are unchanged.",
         "notes": "Re-review after PR #14495 (reading-order move of the block from mass-theory to nuclear-interactions). Statement, hypotheses and proof unchanged; the .lean diff is doc-comment paths only. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "321de8c51842",
+          "ts": "e4de0860990e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strangler-hub-worker",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:52:37.765Z",
+        "reviewed_sha": "0644b69d29baeb1c1a5686d98285b8bbd2f720ac",
+        "evidence": "Steps 1-4 (chi21 equal, chi3 and chi111 differences, convention-D trace split, trace difference in the trivial channel) match QOU.MassTheory.NucleonCharacterChannels chi21_neutron_eq_proton, chi3_neutron_sub_proton, chi111_neutron_sub_proton, markov_trace_split_conventionD, markov_trace_neutron_sub_proton, chi3_twoProton, stated for doubled nucleons 2p, 2n with q*qi=1 and w(q^2+1)=1, as the proof says. Hand-checked the sigma0 sigma1 sigma0 basis case and the sign-channel algebra.",
+        "notes": "minor: Step 5 (sign for q>1 and the E0 reading of Q_beta) is outside this module; the positivity is proved in neutron_qvalue_symbolic and markov_trace_neutron_eq_proton_iff."
       }
     ],
     "proof-statement-integrity": [

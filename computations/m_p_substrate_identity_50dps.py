@@ -546,12 +546,12 @@ def main():
     # Q_AME path. (predictions == predictions_pathC by construction now.)
     m_n_C_ppm = (m_n_pred - m_n_codata) / m_n_codata * mpf("1e6")
     Delta_codata = m_n_codata - m_p_codata
-    Delta_ppb = float((Delta_m_pred - Delta_codata) / Delta_codata * mpf("1e9"))
+    Delta_ppb = (Delta_m_pred - Delta_codata) / Delta_codata * mpf("1e9")
     w.add_data("predictions_pathC", {
         "m_n_MeV": mp.nstr(m_n_pred, 25),
         "m_n_residual_ppm": mp.nstr(m_n_C_ppm, 12),
         "Delta_m_pn_MeV": mp.nstr(Delta_m_pred, 25),
-        "Delta_m_pn_ppb": str(Delta_ppb),
+        "Delta_m_pn_ppb": mp.nstr(Delta_ppb, 25),
         "Q_beta_N3_MeV": mp.nstr(Q_beta_pred, 25),
         "derivation": "m_n = m_p + Q_β(scored D1 = A, |eps_flavour(V^3)|*E0, C1-C3 conditional) + m_e",
     })
