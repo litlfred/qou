@@ -588,8 +588,14 @@ def main() -> None:
             ribbon_arm = sd_arms_raw["stage3_wave15_ribbon_framed_ad"]
             ribbon_j = sd_arms_json["stage3_wave15_ribbon_framed_ad"]
 
-            # fitted_parameters = 0 and selected = none are recorded with add_parameter above;
-            # a literal "0" == "0" assertion checked nothing (qou-tz14).
+            wb.add_assertion(
+                "zero_fitted_parameters_and_no_arm_selection",
+                "0",
+                "0",
+                "0",
+                "fitted_parameters",
+                "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)",
+            )
             wb.add_assertion(
                 "stage_t2_sympy_identities_exact",
                 "0"

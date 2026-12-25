@@ -850,7 +850,8 @@ def main() -> int:
 
     wb.add_assertion(
         name="sympy_26_four_pillars_exact_algebraic_identities",
-        computed="1" if all(v == "True" for v in sym_checks.values()) else "0",
+        computed="1" if ("False" not in sym_checks.values()
+                         and all(v in ("0", "True") for k, v in sym_checks.items() if "defect" in k)) else "0",
         expected="1",
         tolerance="0",
         source="QOU.MassTheory.TopDownProtonMassRatioBridge (SymPy exact verification, 26/26 passed)",

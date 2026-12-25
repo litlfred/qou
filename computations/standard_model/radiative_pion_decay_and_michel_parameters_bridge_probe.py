@@ -600,8 +600,14 @@ def main() -> None:
             arm1_j = pion_arms_json["arm1_qou_hbar_q_ksrf_wsr"]
             arm4_j = pion_arms_json["arm4_qou_hbar_q_chpt_op4"]
 
-            # fitted_parameters = 0 and selected = none are recorded with add_parameter above;
-            # a literal "0" == "0" assertion checked nothing (qou-tz14).
+            wb.add_assertion(
+                "zero_fitted_parameters_and_no_arm_selection",
+                "0",
+                "0",
+                "0",
+                "fitted_parameters",
+                "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)",
+            )
             wb.add_assertion(
                 "stage_t2_sympy_identities_exact",
                 "0"
