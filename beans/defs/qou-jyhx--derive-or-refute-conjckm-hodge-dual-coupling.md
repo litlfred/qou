@@ -2,7 +2,7 @@
 # qou-jyhx
 $schema: bean/1.0.0
 title: 'Derive or refute conj:ckm-hodge-dual-coupling (up coupling = Hodge dual of down coupling on Bring)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - sm-26
     - ckm
 created_at: 2026-12-18T18:50:00Z
-updated_at: 2026-12-18T18:50:00Z
+updated_at: 2026-12-25T14:30:00Z
 parent: qou-8lxd
 ---
 
@@ -27,3 +27,6 @@ Cross-link from qou-juqp: the double transposition (colour transposition × weak
 
 ## 2026-12-20 — cross-link from qou-cfkj / qou-89sw (EW lane drain)
 On the multiplicity plane M of H¹(B;R) ≅ 4' ⊗ M, Bring's isometries act only as 1 (holomorphic) or σ = c*|_M (antiholomorphic), and neither is orientation-odd (Lean `isometry_images_not_orientation_odd`, branch claude/project-thread-5saads-89sw, QOU/StandardModel/BringMultiplicityPlane.lean, sorry-free; owner card pending). So the up/down coupling cannot come from an isometry acting through H¹; holomorphic + orientation-odd already forces X = rJ (`holomorphic_definite_cp_parity`). This bean's question is therefore exactly: why does the up/down coupling act by the Hodge star (a Kähler datum on M), not by any isometry. The isometry data ((34), C5 lines) lives in the 4' factor.
+
+## 2026-12-25 — claimed (thread "Derive generations, chirality and mixing")
+Lead: Alev–Chamarie for the linear part of the quantum plane. For q ≠ ±1 and invertible X, X carries Vac(V) onto its mirror iff X exchanges the two weight lines (antidiagonal in the basis where E_s = (0,1;−s,0)); X preserves Vac(V) iff X is diagonal. With PR #15733 (mirror = deck) and #17140 (bridge 2, the weight lines are the σ-eigenlines = the copies [2,1,1,1]^±), the mirror half of the premise becomes "the coupling exchanges the two copies"; holomorphy then gives X = rJ. Branch claude/ckm-mirror-weight-lines-2026-12-25.
