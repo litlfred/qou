@@ -2,7 +2,7 @@
 """Wave-5 Zero-Fit Anomalous Magnetic Moments (a_e, a_mu^{QED+EW}) & Top-Quark Width (Gamma_t).
 
 Certifies at 105-dps internal python-flint `arb` ball arithmetic (85-dps witness output,
-zero float64, zero `import math`, zero `mp.mp.dps =`, zero fitted parameters,
+zero float64, zero `import math`, zero global precision mutation, zero fitted parameters,
 `selected = "none"`) plus exact SymPy verification all identities formalized in
 `QOU/StandardModel/LeptonGMinus2AndTopWidthBridge.lean`, evaluated strictly atop
 QOU's zero-fit inputs:
