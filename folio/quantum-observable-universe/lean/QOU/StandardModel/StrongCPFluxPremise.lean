@@ -42,6 +42,13 @@ premise on main supplies `Φ = 0` and builds models that separate the premises.
    minus the generation charge, which gives the same selection graph, so the right-handed rule
    follows. This per-generation reading is not stated on main: `conj:ckm-three-plus-one-lines`
    names only the left-handed quark generations.
+7. `linking_number_charges_are_three_plus_one` (standard, `decide`): charge = linking number times
+   a unit `u` of `ℤ/5` gives exactly the three-plus-one charges `2d, 3d, 4d` with `d = -u` and
+   generation 2 in the middle, so the per-generation reading agrees with generation = linking
+   number and with the tridiagonal charged-lepton generator of F10. Scope: the Cayley generator of
+   the tri-bimaximal factor of F10 has all three off-diagonal entries non-zero (it is real, so its
+   flux is zero anyway), so the single-step rule must be read on the Dirac frames of charged
+   fermions only, not on the `A₄` neutrino frame.
 
 Ring-first: no `ℝ`, no `ℂ`, no measured input, no proof holes.
 
@@ -226,5 +233,16 @@ theorem per_generation_charge_gives_rh_rule (s q1 q2 q3 : ZMod 5) (hs : s ≠ 0)
       fun h => h3 (by rwa [adj_neg_iff]), fun h => h12 (by rwa [adj_neg_iff]),
       fun h => h13 (by rwa [adj_neg_iff]), fun h => h23 (by rwa [adj_neg_iff])⟩
   exact ⟨hs', selection_supported_im_det_zero s q1 q2 q3 hs _ _ _ _ _ _ hs'⟩
+
+/-- **Generation = linking number is consistent with the three-plus-one charges (standard).**
+For every unit `u` of `ℤ/5`, the charges `n u` of linking numbers `n = 1, 2, 3` are the
+three-plus-one charges `2d, 3d, 4d` of the coupling line `d = -u` (as a set, with generation 2 the
+middle line `3d`), and consecutive generations are `±d`-adjacent while generations 1 and 3 are
+not. -/
+theorem linking_number_charges_are_three_plus_one :
+    ∀ u : ZMod 5, u ≠ 0 →
+      (u = 4 * (-u) ∧ 2 * u = 3 * (-u) ∧ 3 * u = 2 * (-u)) ∧
+      Adj (-u) u (2 * u) ∧ Adj (-u) (2 * u) (3 * u) ∧ ¬ Adj (-u) u (3 * u) := by
+  decide
 
 end QOU.StandardModel.StrongCPFluxPremise
