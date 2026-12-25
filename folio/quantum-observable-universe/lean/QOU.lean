@@ -12630,6 +12630,8 @@ import QOU.Nuclear.NuclearRotationalBandsAndBCSCrankingBridge
 import QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS
 import QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge
 import QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge
+import QOU.StandardModel.AllElevenHardRootAndFrontierAttacksCapstone
+
 import QOU.StandardModel.EulerHeisenbergSchwingerAndKleinNishinaBridge
 import QOU.StandardModel.MuoniumPositroniumHFSAndHydrogen1S2SBridge
 import QOU.StandardModel.TopHelicityAndWBosonDecaysBridge
@@ -12639,3 +12641,4 @@ import QOU.Nuclear.HaloBorromeanNucleiAndSoftE1Bridge
 import QOU.StandardModel.KLMuMuUnitarityAndGIMFCNCBridge
 import QOU.Nuclear.GiantResonancesISGQRIVGDRAndTRKBridge
 import QOU.StandardModel.KaonEpsPrimeDeltaIHalfAndVusBridge
+import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
