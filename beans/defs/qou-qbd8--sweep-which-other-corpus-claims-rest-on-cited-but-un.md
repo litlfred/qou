@@ -66,3 +66,9 @@ Neumann re-checked: convention (corpus CS = −Neumann cs, consistent over 7 blo
 Yekutieli: the site-level iff holds in Lean only with `hLocalComp`; the prose omitted it.
 New: hadfield-krahmer-2005 dimension drop misquoted (3 → 1, Haar modular twist). riera-rodriguez-1992, yekutieli2015-twisted-dq, kohno1987, jones1985 OK.
 Fixes collected on branch claude/qbd8-citation-corrections-2026-12-25 (436f160e8ce); one owner card at end of sweep.
+
+## 2026-12-25 round 3 (Ingest the H2 binding papers thread)
+- bergman1978: text held (Carl upload). All prose uses OK against Thm 1.2 (comm. ring, monic rules, compatible DCC order, ambiguities resolvable). Two Lean comment pointers wrong (Flatness §5 -> §5.1, JetOrder §5 -> Thm 1.2): fixed in qou#19388. Library entry qou#19387, PDF qou-private#19.
+- yekutieli2015: hypothesis is vanishing fake curvature, theorem is Phi(MI)=Hol. mass-identity-C and topological-mass-holonomy say "flatness" / omit Phi; leading-coefficient proof attributes its own assumption to Yekutieli; two decorative cites in tetrahedron-loop-routing. Wording fixes pending (one card at sweep end).
+- gellmannoakesrenner1968: per-flavour M^2=B(m_u+m_d) etc. is Weinberg 1977 (isospin exact in GMOR); add weinberg1977-quark-masses. Others OK.
+- Not-held list with full bib: /mnt/project-files/qbd8-citation-sweep-2026-12-25/verdicts.md.
