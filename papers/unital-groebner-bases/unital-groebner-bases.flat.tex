@@ -307,7 +307,7 @@
 
 \title{Unital Gröbner Bases over Arbitrary Commutative Ground Rings}
 \author{Frederick Leitner, Robert Pawloski}
-\date{2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/e1dfd76fc3d170cfcf0f5d308686254f57bf77ee}{\texttt{e1dfd76fc}})}
+\date{2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/64c2aefc958a4f3a76e1ee519af11a0857dd5ba6}{\texttt{64c2aefc9}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -330,7 +330,7 @@
 \else
   {\large Frederick Leitner, Robert Pawloski}\\[0.4em]
 \fi
-{\large 2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/e1dfd76fc3d170cfcf0f5d308686254f57bf77ee}{\texttt{e1dfd76fc}})}
+{\large 2026-12-25 (commit \href{https://github.com/litlfred/qou/commit/64c2aefc958a4f3a76e1ee519af11a0857dd5ba6}{\texttt{64c2aefc9}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1212,7 +1212,7 @@ leading monomial of no non-zero $\beta_u \cdot \pi(g) \cdot \beta_v$.
 
 \begin{lemma}[{Lemma (lifting a basis to a topological basis)}]
   \label{lem:ugb-adic-topological-basis}
-  \blockannot[compiled]{lem:ugb-adic-topological-basis}{AdicCompletion.equivOfForallBijective}{unital-groebner-bases/unital-groebner-bases-chapter/hadic-topological-basis.md}
+  \blockannot[compiled]{lem:ugb-adic-topological-basis}{AdicCompletion.map_bijective_of_forall}{unital-groebner-bases/unital-groebner-bases-chapter/hadic-topological-basis.md}
 Let $R$ be a commutative ring, $J \le R$ an ideal, and $\varphi \colon F \to M$
 a homomorphism of $R$-modules. Write $\hat F$ for the $J$-adic completion of
 $F$.
@@ -1237,7 +1237,7 @@ $h$-adically.
 
 \begin{proof}[{Proof (Lean verified): Proof of the lifting lemma}]
   \label{prf:ugb-adic-topological-basis}
-  \blockannot[compiled]{prf:ugb-adic-topological-basis}{AdicCompletion.equivOfForallBijective}{unital-groebner-bases/unital-groebner-bases-chapter/hadic-topological-basis-proof.md}
+  \blockannot[compiled]{prf:ugb-adic-topological-basis}{AdicCompletion.map_bijective_of_forall}{unital-groebner-bases/unital-groebner-bases-chapter/hadic-topological-basis-proof.md}
   \uses{lem:ugb-adic-topological-basis}
 An element of the completion $\hat M$ is a compatible family
 $(x_n)_n$ with $x_n \in M/J^nM$.
@@ -1270,7 +1270,7 @@ $x \in h^{n+1}F$. Now apply (1).
 
 \begin{theorem}[{Theorem (unital Gröbner bases in h-adically complete algebras)}]
   \label{thm:ugb-hadic-groebner}
-  \blockannot[compiled]{thm:ugb-hadic-groebner}{UGB.Adic.hAdicNormalEquiv}{unital-groebner-bases/unital-groebner-bases-chapter/hadic-groebner.md}
+  \blockannot[compiled]{thm:ugb-hadic-groebner}{UGB.Adic.hAdic_groebner_basis_theorem}{unital-groebner-bases/unital-groebner-bases-chapter/hadic-groebner.md}
   \uses{def:ugb-hadic-setting, lem:ugb-adic-topological-basis, def:unital, def:groebner-basis, def:s-polynomial, thm:buchberger}
 Let $(\hat A, R_0, A_0, \pi, \hat\beta)$ be an \hyperref[def:ugb-hadic-setting]{$h$-adic lift}
 of a monomial algebra. Suppose $\hat A$ is $h$-adically complete and
@@ -1322,7 +1322,7 @@ setting of the diamond lemma for completed rings
 
 \begin{proof}[{Proof (Lean verified): Proof of the h-adic theorem}]
   \label{prf:ugb-hadic-groebner}
-  \blockannot[compiled]{prf:ugb-hadic-groebner}{UGB.Adic.hAdicNormalEquiv}{unital-groebner-bases/unital-groebner-bases-chapter/hadic-groebner-proof.md}
+  \blockannot[compiled]{prf:ugb-hadic-groebner}{UGB.Adic.hAdic_groebner_basis_theorem}{unital-groebner-bases/unital-groebner-bases-chapter/hadic-groebner-proof.md}
   \uses{thm:ugb-hadic-groebner, lem:ugb-adic-topological-basis, thm:buchberger, def:division-algorithm}
 The proof works modulo $h$, where \hyperref[thm:ugb-main]{Theorem 2} and
 \hyperref[thm:buchberger]{Theorem 8} apply over $R_0$, and climbs back up with the
