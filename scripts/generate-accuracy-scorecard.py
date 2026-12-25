@@ -6564,8 +6564,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "neutrino-scattering-cevns-and-ibd-bridge.witness.json": ("F29",),
         "neutron-beta-correlations-and-fierz-bridge.witness.json": ("F29",),
         "b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json": ("F29",),
-        # F30: Hybrid measured Q_alpha / AME kinematic input arm
-        "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": ("F30",),
+        # F30 (draining: 15 -> 3; nuclear_wave12 & 11 other nuclear/SM probes drained to pure-QOU mu_QOU + derived Q_alpha^QOU arm; final 3 blocked-quasiparticle probes in flight)
     }
     _FIT_F_IDS: set[str] = set()  # All empirical external fits in F22, F23 (CLN), F24 (NR), F27 (BN/HS) eliminated!
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
