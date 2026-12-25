@@ -1343,8 +1343,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/BirkhoffAmplitudeE.lean": {
-   "field-class": 7,
-   "field-tactic": 1
+   "field-class": 7
   },
   "QOU/Nuclear/BlockChargeSectorTrace.lean": {
    "field-class": 1,
@@ -1449,7 +1448,7 @@
   },
   "QOU/Nuclear/HydrogenCaptureFactor.lean": {
    "field-class": 2,
-   "field-tactic": 3
+   "field-tactic": 2
   },
   "QOU/Nuclear/HydrogenFlavourSplit.lean": {
    "field-class": 1,
@@ -1475,8 +1474,7 @@
    "field-tactic": 2
   },
   "QOU/Nuclear/LeptonTwoTermStokesCovariance.lean": {
-   "field-class": 1,
-   "field-tactic": 9
+   "field-class": 1
   },
   "QOU/Nuclear/LevelMapValuation.lean": {
    "field-class": 1
@@ -1501,16 +1499,14 @@
    "field-class": 1
   },
   "QOU/Nuclear/NucleonChargeDressedWords.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "QOU/Nuclear/NucleonSplitFourStrand.lean": {
    "field-class": 1,
    "field-tactic": 3
   },
   "QOU/Nuclear/NucleonSplitV3Diagonal.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "QOU/Nuclear/OhtsukiKappaSign.lean": {
    "field-class": 1
@@ -1535,14 +1531,13 @@
   },
   "QOU/Nuclear/PairMonodromySymmetry.lean": {
    "field-class": 1,
-   "field-tactic": 6
+   "field-tactic": 5
   },
   "QOU/Nuclear/PairReadoutTensorReduction.lean": {
    "field-class": 3
   },
   "QOU/Nuclear/ParityMapCandidates.lean": {
-   "field-class": 4,
-   "field-tactic": 2
+   "field-class": 4
   },
   "QOU/Nuclear/PhibSaddleA1Formal.lean": {
    "field-class": 1,
@@ -1552,8 +1547,7 @@
    "field-class": 4
   },
   "QOU/Nuclear/QBetaErrorBudget.lean": {
-   "field-class": 2,
-   "field-tactic": 2
+   "field-class": 2
   },
   "QOU/Nuclear/QBetaZeta4ResidueRefutation.lean": {
    "field-class": 1,
@@ -1602,8 +1596,7 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/TwelveQuarkWignerPauliBinding.lean": {
-   "field-class": 7,
-   "field-tactic": 15
+   "field-class": 7
   },
   "QOU/Nuclear/TwoRowNormalisation.lean": {
    "field-class": 1
@@ -1737,8 +1730,7 @@
    "field-tactic": 1
   },
   "ToricConicOpt/NuclearChamberGS.lean": {
-   "field-class": 6,
-   "field-tactic": 10
+   "field-class": 6
   },
   "ToricConicOpt/SymmetryReducedDualCertificate.lean": {
    "field-class": 5
