@@ -13,3 +13,6 @@ Library modules in topic `TwistedFrobeniusHopf` with no block in the paper: 18 n
 
 ## 2026-12-25 18:00Z — claimed (thread "Drain work items on epics")
 Re-measured on main a9764db2c5: 4 covered, 24 needs-block, 1 empty. Triage first (internal dispositions, ledger only), then the blocks go on a card for the owner.
+
+## 2026-12-25 18:15Z
+Triage: /mnt/project-files/kg-backfill-2026-12-25/twisted-frobenius-hopf-triage.md. 0 internal. 2 are copies of Lean that blocks name elsewhere: prop:frobenius-positivity-filter has a broken lean.ref (QOU.Nuclear.FrobeniusPositivityFilter is missing on main). 1 is c3 (left to the merge-management thread). 21 need blocks. Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMUfeyNpPPR7bNhMtjrgbRvz.
