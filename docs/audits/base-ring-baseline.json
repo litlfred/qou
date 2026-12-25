@@ -550,8 +550,7 @@
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/CoCasimirSurvivingBlocks.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "HeckeTemperleyLieb/DiagonalSeparation.lean": {
    "field-class": 1
@@ -603,14 +602,10 @@
    "field-class": 5
   },
   "HeckeTemperleyLieb/JucysMurphy.lean": {
-   "field-class": 3,
-   "field-tactic": 2
+   "field-class": 3
   },
   "HeckeTemperleyLieb/KZLevelFromHeckeNormalisation.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/MacdonaldTelescope.lean": {
-   "field-tactic": 4
   },
   "HeckeTemperleyLieb/MarkovParameterRecursion.lean": {
    "field-tactic": 1
@@ -659,11 +654,10 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/OffDiagNonvanishing.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "HeckeTemperleyLieb/Orbit6Braid.lean": {
-   "field-tactic": 3
+   "field-tactic": 1
   },
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
@@ -692,9 +686,6 @@
   },
   "HeckeTemperleyLieb/QPlancherel.lean": {
    "field-class": 3
-  },
-  "HeckeTemperleyLieb/QSchurYLambdaClosedForm.lean": {
-   "field-tactic": 3
   },
   "HeckeTemperleyLieb/SecondMarkovTrace.lean": {
    "field-tactic": 2
@@ -754,8 +745,7 @@
    "field-class": 5
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
-   "field-class": 8,
-   "field-tactic": 7
+   "field-class": 4
   },
   "HeckeTemperleyLieb/TwGram.lean": {
    "field-class": 1
