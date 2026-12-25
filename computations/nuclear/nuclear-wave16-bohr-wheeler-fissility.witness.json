@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:33:24.535195+00:00",
-  "commitSha": "f6db8e5ac4af20155109bf1e7e5ca06c7d8831ca",
+  "computedAt": "2026-12-25T12:38:34.482229+00:00",
+  "commitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "assertions": [
     {
       "name": "qou_critical_Z2_over_A_in_canonical_bohr_wheeler_window_49_to_51",
@@ -76,11 +76,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 44,
+  "durationMs": 92,
   "computation": "nuclear-wave16-bohr-wheeler-fissility",
   "scriptFile": "nuclear_wave16_bohr_wheeler_fissility_probe.py",
-  "scriptHash": "edf17a3de128",
-  "scriptCommitSha": "f6db8e5ac4af20155109bf1e7e5ca06c7d8831ca",
+  "scriptHash": "155dd533e346",
+  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -116,7 +116,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.BohrWheelerFissilityAndFissionBarrierBridge",
-      "elapsed_seconds": "213026706873/500000000"
+      "elapsed_seconds": "105258703079/250000000"
     },
     "derived_qou_macroscopic_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -765,6 +765,26 @@
         "alpha_dominates_over_SF_topo": null,
         "alpha_dominates_over_SF_PES": null
       }
-    ]
+    ],
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "RIPL3_actinide_fission_barriers_MeV": {
+          "count": 7,
+          "nuclides": "232Th (6.20), 235U (5.70), 238U (6.00), 239Pu (6.05), 240Pu (5.95), 248Cm (5.70), 252Cf (5.30)",
+          "unit": "MeV",
+          "citation": "RIPL-3 (Capote et al., Nucl. Data Sheets 110, 2009) & ENSDF"
+        },
+        "NUBASE2020_alpha_and_SF_half_lives": {
+          "count": 11,
+          "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & AME2020 (Wang et al. 2021)"
+        },
+        "superheavy_synthesis_288Fl_294Og": {
+          "citation": "Oganessian et al. (PRC 74, 2006; Rep. Prog. Phys. 78, 2015) & NUBASE2020"
+        }
+      }
+    }
   }
 }

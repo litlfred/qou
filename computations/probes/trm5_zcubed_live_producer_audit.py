@@ -149,7 +149,7 @@ def check4_same_gram(ranks: dict) -> dict:
              * (u**6 - u**5 + u**4 - u**3 + 2 * u**2 - u + 1)
              * (u**6 + u**5 + 2 * u**4 + u**3 + u**2 + u + 1)
              / (u**10 * (u**2 + 1) ** 12))
-    q0s = sp.Float(str(q_at(40)), 40)
+    q0s = sp.Float(mp.nstr(q_at(40), 40), 40)
     indep = sp.N(det_u.subs(u, sp.sqrt(q0s)), 20)
     mine = mp.mpf(ranks["z_C/correct"]["det"])
     return {

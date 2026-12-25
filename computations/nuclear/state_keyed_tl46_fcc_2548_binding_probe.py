@@ -950,6 +950,30 @@ def main() -> int:
         source="Arm C (TL_4/TL_6 tet+oct+hinge per-pair minimal) < Arm B < Arm A on 2,542 binding median (< 1.55%) and beats 0.0158% colour-tube rest-mass median with 0 selected parameters and 2,548/2,548 bound",
     )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_2548_nuclear_binding_atlas": {
+                    "count": 2548,
+                    "qbeta_pairs": 1009,
+                    "qalpha_emitters": 1051,
+                    "mirror_doublets": 37,
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "nuclear_charge_radii_and_ENSDF": {
+                    "citation": "Angeli & Marinova (ADNDT 99, 2013) & ENSDF / NUBASE2020",
+                },
+                "fundamental_mass_anchor": {
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+            },
+        },
+    )
+
     out_path = wb.save()
 
     print(f"Wrote {out_path} in {t_ms} ms")
