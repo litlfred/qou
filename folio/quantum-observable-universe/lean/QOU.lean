@@ -4791,6 +4791,7 @@ import QOU.StandardModel.ConstituentStrandFibreGrowthAndFatComplex
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CubeRootFrobeniusSwap
 import QOU.StandardModel.DeltaOmegaKStarDecaysBridge
+import QOU.StandardModel.DoublyHeavyBaryonsBcAndTetraquarksBridge
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.ElectronTwoOneInvolution
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
@@ -4833,6 +4834,7 @@ import QOU.StandardModel.HeavyMesonLeptonicAndHQETBridge
 import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
 import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
+import QOU.StandardModel.HeavyBaryonHQETAndRLambdaCBridge
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
@@ -4886,6 +4888,7 @@ import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
 import QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG
 import QOU.StandardModel.MolienWeylSeriesKaonChannelAndDim6QOrder
+import QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack
 import QOU.StandardModel.NegativeKinkAndNTableDerivations
 import QOU.StandardModel.NeutralCurrentVertexRow34EulerAndMirrorExclusion
 import QOU.StandardModel.NeutralLeptonAndElectroweakPremiseBridges
@@ -4934,6 +4937,7 @@ import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.StandardModel.QuarkWordMassDeterminant
+import QOU.StandardModel.QuarkoniumRadiativeAndLeptonicDecaysBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.EulerWeightSewing
 import QOU.StandardModel.GaugeSelfCouplingValue
@@ -5014,10 +5018,12 @@ import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.ElectroweakF6F7RunningBridge
 import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
+import QOU.StandardModel.ElectroweakSphaleronAndBaryogenesisBridge
 import QOU.StandardModel.LeptonGMinus2AndTopWidthBridge
 import QOU.StandardModel.BoundStateQEDPositroniumLambBridge
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
 import QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge
+import QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
@@ -12571,6 +12577,7 @@ import QOU.Nuclear.Wave3QuadrupoleBE2AndRotationalBridge
 import QOU.StandardModel.BMixingAndRareDecayFCNCBridge
 import QOU.StandardModel.DoubleBetaPhaseSpaceBridge
 import QOU.StandardModel.NTableWave6WaveBHardRoots
+import QOU.StandardModel.N28SelectionEliminationBridge
 import QOU.StandardModel.NTableWave7BringN70AndN47Variational
 import QOU.StandardModel.NeutrinoMSWAndMajoranaBridge
 import QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge
@@ -12580,5 +12587,23 @@ import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
 import QOU.Nuclear.FissionBarriersAndFissilityLimit
 import QOU.StandardModel.LongBaselineNeutrinoCPBridge
+import QOU.StandardModel.NTableTenRootIndependenceAudit
 import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
+
+import QOU.BraidsAndKnots.MirrorSelfPairing
 import QOU.Nuclear.IsobaricAnalogIMMEBridge
+import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
+import QOU.StandardModel.BurauTwoBlockEnd
+import QOU.StandardModel.BurauTwoBlockKernelEnd
+import QOU.StandardModel.DISSumRulesAndCrewtherBridge
+import QOU.StandardModel.F1F4F2F6CustodialQuarticAndSweedlerLockAttack
+import QOU.StandardModel.FTableMasterFrontierBridge
+import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
+import QOU.StandardModel.HadronicTauDecayRTauBridge
+import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
+import QOU.StandardModel.N12PartitionUniquenessAndParityAttack
+import QOU.StandardModel.N18N26N5TraceExtensivityAndFGOrderingAttack
+import QOU.StandardModel.N32N34RibbonDualityAndSUq5UnimodularityAttack
+import QOU.StandardModel.N70BringReebResolventAndF7Attack
+import QOU.StandardModel.NeutronBetaCorrelationsAndFierzBridge
+import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
