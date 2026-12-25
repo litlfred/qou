@@ -12765,3 +12765,4 @@ import QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge
 import QOU.MassTheory.BorromeanNormaliserAndMuonSeriesBridge
 import QOU.StandardModel.N26ElectronWordAndKoidePhaseBridge
 import QOU.StandardModel.N70BringSzegoKernelAndN18LogDetBridge
+import QOU.Nuclear.N44SingletRingAndBraidCubicBridge
