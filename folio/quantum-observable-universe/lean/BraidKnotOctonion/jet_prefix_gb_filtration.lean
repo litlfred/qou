@@ -105,7 +105,7 @@ theorem trM_eq_of_jet_prefix {P : Type} {partitions : Finset P}
     a_k * (partitions.sum fun lam => w lam * dimRes lam) = trM := by
   simp only [jet_prefix_gb_filtration] at h
   rw [h]
-  field_simp
+  exact div_mul_cancel₀ _ hne
 
 /-- **The evaluation is refutable at freely-chosen data**, which is why it is
 named rather than carried as a `sorry`.

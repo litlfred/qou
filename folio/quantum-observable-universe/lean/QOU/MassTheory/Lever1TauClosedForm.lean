@@ -42,7 +42,13 @@ theorem tau_kernel_closed_form (q : ℝ) (hq : q ≠ 0) (hq1 : q + 1 ≠ 0) :
       = 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) / (4 * q * (q + 1) ^ 2) := by
   have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
   have hq12 : (q + 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq1
-  field_simp
-  ring
+  have h3q : 3 * q ≠ 0 := mul_ne_zero (by norm_num) hq
+  rw [div_eq_div_iff (div_ne_zero hq12 h3q) (mul_ne_zero (mul_ne_zero (by norm_num) hq) hq12)]
+  apply mul_right_cancel₀ h3q
+  calc (1 + (3 * q ^ 2 + 4 + 3 / q ^ 2) / 4) * (4 * q * (q + 1) ^ 2) * (3 * q)
+      = 3 * (q + 1) ^ 2 * (3 * q ^ 4 + 8 * q ^ 2 + 3 / q ^ 2 * q ^ 2) := by ring
+    _ = 3 * (q + 1) ^ 2 * (3 * q ^ 4 + 8 * q ^ 2 + 3) := by rw [div_mul_cancel₀ _ hq2]
+    _ = 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * ((q + 1) ^ 2 / (3 * q) * (3 * q)) := by rw [div_mul_cancel₀ _ h3q]; ring
+    _ = 3 * (3 * q ^ 4 + 8 * q ^ 2 + 3) * ((q + 1) ^ 2 / (3 * q)) * (3 * q) := by ring
 
 end QOU.Mass.Lever1Tau
