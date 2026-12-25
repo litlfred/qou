@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-distribution-algebra",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:distribution-algebra",
+  "kind": "proposition",
+  "title": "The distribution algebra of a formal group law",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-group-law",
+    "papers/quantum-observable-universe/blocks/prop-formal-group-law-comultiplication"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-distribution-algebra"
+  ],
+  "tags": [
+    "formal-group",
+    "distributions",
+    "convolution",
+    "cartier-duality"
+  ],
+  "leanRef": "qou:FormalGroups.conv_assoc",
+  "text": "distribution-algebra.md",
+  "provenance": "authored"
+}
