@@ -1328,6 +1328,7 @@ import QCalculus.ClaspSumTransform
 import QCalculus.ThomaeJacksonCalculus
 import QCalculus.ThreeTermRecurrence
 import QOU.Algebra.BlockDetProd
+import QOU.Algebra.KernelOperator
 import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
