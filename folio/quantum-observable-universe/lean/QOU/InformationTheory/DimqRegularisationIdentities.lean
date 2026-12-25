@@ -1,3 +1,4 @@
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -32,54 +33,40 @@ Nothing here selects a scheme, and nothing here derives `−6`.
 
 namespace QOU.Information.DimqRegularisation
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The two continued geometric series sum to `−1`:
-`q²/(1 − q²) + q⁻²/(1 − q⁻²) = −1` whenever `q ≠ 0` and `q² ≠ 1`. -/
-theorem zeta_geometric_pair_eq_neg_one (q : K) (hq : q ≠ 0) (h₁ : q ^ 2 - 1 ≠ 0) :
-    q ^ 2 / (1 - q ^ 2) + (q ^ 2)⁻¹ / (1 - (q ^ 2)⁻¹) = -1 := by
-  have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
-  have h₁' : 1 - q ^ 2 ≠ 0 := by
-    intro h; apply h₁; linear_combination -h
-  have h₂ : 1 - (q ^ 2)⁻¹ = (q ^ 2 - 1) / q ^ 2 := by
-    field_simp
-  have h₂' : 1 - (q ^ 2)⁻¹ ≠ 0 := by
-    rw [h₂]; exact div_ne_zero h₁ hq2
-  rw [h₂, div_div_eq_mul_div, inv_mul_cancel₀ hq2, div_add_div _ _ h₁' h₁,
-    div_eq_iff (mul_ne_zero h₁' h₁)]
-  ring
+`q²/(1 − q²) + q⁻²/(1 − q⁻²) = −1`, for `q` a unit and `u = 1/(1 − q²)`, `v = 1/(1 − q⁻²)`. -/
+theorem zeta_geometric_pair_eq_neg_one (q : Kˣ) (u v : K) (hu : (1 - (q : K) ^ 2) * u = 1)
+    (hv : (1 - (↑q⁻¹ : K) ^ 2) * v = 1) :
+    (q : K) ^ 2 * u + (↑q⁻¹ : K) ^ 2 * v = -1 := by
+  have hv' : v = -(q : K) ^ 2 * u := by
+    linear_combination -v * hu - (q : K) ^ 2 * u * hv
+      - u * v * ((q : K) * ↑q⁻¹ + 1) * q.mul_inv
+  rw [hv']
+  linear_combination -hu - u * ((q : K) * ↑q⁻¹ + 1) * q.mul_inv
 
 /-- Hence the ζ-regularised numerator `(−1) − 2·ζ(0)` vanishes once `ζ(0)` is
-taken as `−1/2`: the scheme gives `dim_q^ζ(A) = 0` for every admissible `q`.
-(`CharZero` is needed only to know that `2 ≠ 0`.) -/
-theorem zeta_numerator_eq_zero [CharZero K] (q : K) (hq : q ≠ 0) (h₁ : q ^ 2 - 1 ≠ 0) :
-    q ^ 2 / (1 - q ^ 2) + (q ^ 2)⁻¹ / (1 - (q ^ 2)⁻¹) - 2 * (-1 / 2 : K) = 0 := by
-  rw [zeta_geometric_pair_eq_neg_one q hq h₁]
-  norm_num
+taken as `−1/2`, that is `2·ζ(0) = −1`: the scheme gives `dim_q^ζ(A) = 0` for every admissible
+`q`. -/
+theorem zeta_numerator_eq_zero (q : Kˣ) (u v ζ₀ : K) (hu : (1 - (q : K) ^ 2) * u = 1)
+    (hv : (1 - (↑q⁻¹ : K) ^ 2) * v = 1) (hζ : 2 * ζ₀ = -1) :
+    (q : K) ^ 2 * u + (↑q⁻¹ : K) ^ 2 * v - 2 * ζ₀ = 0 := by
+  rw [zeta_geometric_pair_eq_neg_one q u v hu hv, hζ, sub_self]
 
-/-- The Hadamard finite part `−1/u²` equals `−6` iff `u² = 1/6`. -/
-theorem hadamard_eq_neg_six_iff [CharZero K] (u : K) (hu : u ≠ 0) :
-    -1 / u ^ 2 = -6 ↔ u ^ 2 = 1 / 6 := by
-  have hu2 : u ^ 2 ≠ 0 := pow_ne_zero 2 hu
-  have h6 : (6 : K) ≠ 0 := by norm_num
-  constructor
-  · intro h
-    rw [div_eq_iff hu2] at h
-    rw [eq_div_iff h6]
-    linear_combination h
-  · intro h
-    rw [h]
-    norm_num
+/-- The Hadamard finite part `−1/u²` equals `−6` iff `6·u² = 1`. -/
+theorem hadamard_eq_neg_six_iff (u : Kˣ) :
+    -(↑u⁻¹ : K) ^ 2 = -6 ↔ 6 * (u : K) ^ 2 = 1 := by
+  constructor <;> intro h
+  · linear_combination (u : K) ^ 2 * h + ((u : K) * ↑u⁻¹ + 1) * u.mul_inv
+  · linear_combination (↑u⁻¹ : K) ^ 2 * h - 6 * ((u : K) * ↑u⁻¹ + 1) * u.mul_inv
 
 /-- `[2]_q = (q² − q⁻²)/(q − q⁻¹) = q + q⁻¹` — the quantum dimension of the
-fundamental object, finite for every `q ≠ 0` with `q² ≠ 1` (equivalently
-`q − q⁻¹ ≠ 0`). -/
-theorem qint_two (q : K) (hq : q ≠ 0) (h₁ : q ^ 2 - 1 ≠ 0) :
-    (q ^ 2 - (q ^ 2)⁻¹) / (q - q⁻¹) = q + q⁻¹ := by
-  have hq2 : q ^ 2 ≠ 0 := pow_ne_zero 2 hq
-  have h₁' : -1 + q ^ 2 ≠ 0 := by
-    intro h; apply h₁; linear_combination h
-  field_simp
-  ring
+fundamental object: any `x` with `(q − q⁻¹)·x = q² − q⁻²` equals `q + q⁻¹`, when `q − q⁻¹` is not a
+zero divisor. -/
+theorem qint_two (q : Kˣ) (h₁ : (q : K) - ↑q⁻¹ ∈ nonZeroDivisors K) {x : K}
+    (hx : ((q : K) - ↑q⁻¹) * x = (q : K) ^ 2 - (↑q⁻¹ : K) ^ 2) : x = (q : K) + ↑q⁻¹ := by
+  rw [← sub_eq_zero, ← mul_left_mem_nonZeroDivisors_eq_zero_iff h₁]
+  linear_combination hx
 
 end QOU.Information.DimqRegularisation

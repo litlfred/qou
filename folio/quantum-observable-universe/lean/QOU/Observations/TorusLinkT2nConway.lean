@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # QOU.Observations.TorusLinkT2nConway — the plain knot facts of `T(2,n)`
 
-Canonical Lean for content block `prop:torus-link-t2n-genus`, the knot-theoretic side of
+The polynomials of content block `prop:torus-link-t2n-genus`, the knot-theoretic side of
 `conj:higgs-t28`. `T(2,n)` is the closure of the two-strand braid `σ₁ⁿ`.
 
 * `swap_pow_eq_one_iff` — the permutation of `σ₁ⁿ` is trivial exactly when `n` is even, so
@@ -18,11 +18,10 @@ Canonical Lean for content block `prop:torus-link-t2n-genus`, the knot-theoretic
 * `conway_monic_natDegree` — `∇ₙ₊₁` is monic of degree `n`;
 * `conway_eight` — `∇(T(2,8)) = z⁷ + 6z⁵ + 10z³ + 4z`.
 
-The step from `deg ∇ = 2k − 1` to "every Seifert surface of `T(2,2k)` has genus `≥ k − 1`" is
-the classical bound `deg ∇_L ≤ 2g(S) + μ − 1` from the Seifert-matrix formula for `∇`; it is
-cited in the content block, not formalised here.
+That these polynomials are the Conway polynomials of the links `T(2,n)`, and that the genus of `T(2,n)` is `(n - gcd(2,n)) / 2`, is
+proved for polygonal links in `QOU.BraidsAndKnots.GenBraid.GenusFormula` (`two_strand_torus`).
 
--- Ref: [leitner2026] quantum-observable-universe/observations/torus-link-t2n-genus.md
+-- Ref: [leitner2026] quantum-observable-universe/knots-particles-confinement/torus-link-t2n-genus.md
 -/
 
 namespace QOU.Observations.TorusLinkT2nConway

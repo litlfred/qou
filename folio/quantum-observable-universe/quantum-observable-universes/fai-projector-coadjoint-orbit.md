@@ -7,4 +7,4 @@ $$
 $$
 Hence $\sigma$ maps the rank-1 projectors into the single adjoint orbit of $\sigma_0$ in $\mathrm{Ad}(A)$.
 
-That $\sigma$ identifies $\mathbb{P}(V) \cong G/T$ with the whole of this orbit, a closed coadjoint orbit, is the [projector orbit conjecture](#conj:fai-projector-coadjoint-orbit-conjecture).
+That $\sigma$ identifies $\mathbb{P}(V) \cong G/T$ with the whole of this orbit, a closed coadjoint orbit, is the [projector orbit theorem](#thm:fai-projector-coadjoint-orbit-full).

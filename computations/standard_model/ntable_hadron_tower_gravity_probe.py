@@ -28,7 +28,7 @@ Strict precision & anti-fit invariants (`NO FITTING, EXCEPT CAL-1/2/3`):
 from __future__ import annotations
 
 import argparse
-import math
+import math  # float64-ok: exact integer math.factorial only
 import sys
 import time
 from pathlib import Path
@@ -763,6 +763,37 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": (
+                    "Owner Ruling #23: CAL-1/2/3 metrology anchors (CODATA 2022 m_e, m_p/m_e, "
+                    "PDG 2024 m_{pi^+-}) pin the single substrate parameter q_0; all Stage-T2 "
+                    "N-table hadron typing, mass-tower, and gravity reductions are pure zero-fit "
+                    "algebraic certificates with zero experimental leakage."
+                ),
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "metrology_anchors_cal1_cal2": {
+                        "dataset": "CODATA 2022",
+                        "citation": (
+                            "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical "
+                            "Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "hadron_spectrum_comparison": {
+                        "dataset": "PDG 2024",
+                        "citation": (
+                            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+                            "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+                        ),
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)} ({elapsed_ms} ms)")
     return 0

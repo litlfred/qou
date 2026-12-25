@@ -227,10 +227,9 @@ def main() -> int:
     print(f"  bare-H₃ (σ₁σ₂⁻¹)³ order = 4 (1−τ_Borr = h⁴(3+h²)/(h²+4)).")
     if is_h4:
         print("  → n≈4: O(h⁴) CONFIRMED. Cabling PRESERVES the Brunnian order-suppression")
-        print("    (every 2-sub-link trivial kills O(h),O(h²),O(h³)). The ~49× H₉ lift is a")
-        print("    genuine DERIVED COEFFICIENT enhancement (3 width-3 cables ⇒ ~49× more h⁴")
-        print("    strand-pairs), NOT an order change and NOT a fit. The residual 1.6× to μ₃")
-        print("    is a COEFFICIENT question (cable width / tower height), not an order one.")
+        print("    (every 2-sub-link trivial kills O(h),O(h²),O(h³)). The H₉ lift is a")
+        print("    DERIVED COEFFICIENT enhancement (3 width-3 cables), NOT an order change")
+        print("    and NOT a fit. The residual to μ₃ is a COEFFICIENT question.")
     else:
         print("  → n≉4: cabling introduced lower-order content; exact magnitude depends on")
         print("    the (non-unique) cabling convention. Reported, not tuned.")
@@ -257,41 +256,58 @@ def main() -> int:
     if near_mu3 and not lands_mu3:
         print("  The DERIVED, 0-fit H₉ cabled-Borromean cluster reproduces the μ₃>0 SIGN")
         print("  (#4360) at the SAME level + normalization as ρ_F, and lifts the magnitude")
-        print(f"  from bare-H₃'s +0.006 MeV (~78× short) to {mp.nstr(c3_mean,4)} MeV — 0.63× of +0.4708")
-        print("  (~1.6× short), RIGHT ORDER OF MAGNITUDE, 0 fit. NOT a closure: it does not")
-        print("  land +0.4708 exactly, and (per the measured h-order above) the cabled trace")
-        print("  is O(h⁴) (measured n=4.1, Brunnian order-suppression PRESERVED by cabling),")
-        print("  so the ~49× lift is a DERIVED coefficient enhancement (3 width-3 cables), not")
-        print("  an order change or fit. The residual 1.6× to μ₃ is a coefficient question")
+        print(f"  from bare-H₃'s +0.006 MeV to {mp.nstr(c3_mean,4)} MeV — "
+              f"{mp.nstr(c3_mean/MU3,3)}× of +0.4708")
+        print(f"  (~{mp.nstr(shortfall_mu3,3)}× short), RIGHT ORDER OF MAGNITUDE, 0 fit. NOT a")
+        print(f"  closure. Measured h-order n={mp.nstr(n_order,4)}; the lift is a coefficient")
+        print("  enhancement, not an order change or fit. The residual to μ₃ is a coefficient question")
         print("  (cable width / tower height); closing it by a tuned choice to hit +0.4708")
         print("  would be a FIT and is DECLINED. Strong scope-(a) LEAD, not a derivation.")
     elif not near_mu3:
-        print("  The DERIVED H₉ Borromean magnitude misses the +0.4708 target and is not even")
-        print("  the right order — WALL. Magnitude source remains OPEN. 0 fit, μ₃ never inverted.")
+        print(f"  The DERIVED H₉ Borromean magnitude {mp.nstr(c3_mean,4)} MeV falls outside the")
+        print("  preregistered window 0.20 < c₃ < 0.80 MeV — WALL. Magnitude source remains")
+        print("  OPEN. 0 fit, μ₃ never inverted.")
 
+    # Summary prose is built from the computed values, so it cannot go stale
+    # when the canonical word or the Markov convention changes (bean qou-cds5:
+    # the grouped-word, convention-C figures 0.297 MeV / 0.63x / 49x / 4.098 were
+    # hard-coded here and outlived the move to the borromean word, convention D).
+    s_c3 = mp.nstr(c3_mean, 4)
+    s_ratio = mp.nstr(c3_mean / MU3, 3)
+    s_short = mp.nstr(shortfall_mu3, 3)
+    s_lift = mp.nstr(c3_mean / mp.mpf("0.006"), 3)
+    s_n = mp.nstr(n_order, 4)
+    order_txt = (f"the MEASURED h-order of the cabled trace is {s_n} => O(h^4) (cabling "
+                 "preserves the Brunnian order-suppression), so the lift is a derived "
+                 "coefficient enhancement, not an order change or fit"
+                 if is_h4 else
+                 f"the MEASURED h-order of the cabled trace is {s_n}, not 4: cabling "
+                 "introduced lower-order content")
+    if lands_mu3:
+        verdict_txt = "magnitude lands on +0.4708 within 10%"
+    elif near_mu3:
+        verdict_txt = ("scope-(a) NEAR-MISS LEAD: right order of magnitude, 0 fit, "
+                       "exact closure still open")
+    else:
+        verdict_txt = ("scope-(a) WALL under the preregistered window "
+                       "0.20 < c3 < 0.80 MeV: the derived magnitude falls below it; "
+                       "the magnitude source stays open")
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/borromean_h9_magnitude_lift_probe.py",
+        "scriptFile": "computations/deltalambda/borromean_h9_magnitude_lift_probe.py",
         "computation": "borromean-h9-magnitude-lift",
         "description": (
             "DERIVE-OR-WALL for the A=3 Borromean 3-body MAGNITUDE. #4360 proved the "
-            "Borromean cluster c₃=E₀·(1−τ_Borr)>0 supplies the μ₃=+0.4708>0 SIGN but at "
-            "bare H₃ its magnitude ≈+0.006 MeV (~78× short). This probe LIFTS the Borromean "
-            "cluster to the SAME H₉ joint-trace level ρ_F used (three_body_joint_trace_a3): "
-            "the perblock trace g=Σ_{λ⊢9} y_λ|χ_λ(word)| scaled by the SAME E₀, with the "
-            "faithful cabled Borromean inter-block linking (Δ_A·Δ_B⁻¹)³ (each nucleon a "
-            "width-3 cable). Level FIXED (H₉, 3 cables), 0 free params — no μ₃ inversion, no "
-            "tuned enhancement. Result: the DERIVED, 0-fit H₉ cabled-Borromean ⟨T,³He⟩ cluster "
-            "= +0.297 MeV, keeping the + sign (#4360) and lifting the magnitude ~49× above "
-            "bare-H₃'s +0.006 MeV to 0.63× of μ₃ (~1.6× short) — RIGHT ORDER OF MAGNITUDE, 0 "
-            "fit, SAME E₀ + y_λ normalization as ρ_F. NOT a closure: it does not land +0.4708 "
-            "exactly, but the MEASURED h-order of the cabled trace is 4.098 ⇒ O(h⁴) CONFIRMED "
-            "(cabling PRESERVES the Brunnian order-suppression), so the ~49× lift is a DERIVED "
-            "COEFFICIENT enhancement (3 width-3 cables ⇒ ~49× more h⁴ strand-pairs), not an "
-            "order change or fit; the residual 1.6× is a coefficient (cable width / tower "
-            "height) question. Closing it by a tuned cabling/multiplicity would be a FIT and is "
-            "declined. VERDICT: scope-(a) NEAR-MISS LEAD — sign derived (#4360), magnitude "
-            "order recovered 0-fit (O(h⁴), 0.63× μ₃), exact closure still open. Nothing wired."
+            "Borromean cluster c3=E0*(1-tau_Borr)>0 supplies the mu3=+0.4708>0 SIGN but at "
+            "bare H3 its magnitude is about +0.006 MeV. This probe LIFTS the Borromean "
+            "cluster to the SAME H9 joint-trace level rho_F used (three_body_joint_trace_a3): "
+            "the perblock trace g=sum_{lambda|-9} y_lambda|chi_lambda(word)| scaled by the SAME "
+            "E0, with the cabled Borromean inter-block linking (Delta_A*Delta_B^-1)^3 (each "
+            "nucleon a width-3 cable). Level FIXED (H9, 3 cables), 0 free params; no mu3 "
+            "inversion, no tuned enhancement. "
+            f"Result: the derived <T,3He> cluster mean is c3 = +{s_c3} MeV, {s_ratio} of mu3 "
+            f"(about {s_short}x short), a {s_lift}x lift over bare H3; {order_txt}. "
+            f"VERDICT: {verdict_txt}. Nothing wired."
         ),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {
@@ -329,15 +345,9 @@ def main() -> int:
                 "channel_deficit_A3": str(defA),
                 "channel_deficit_B3": str(defB),
                 "measured_order_is_h4": bool(is_h4),
-                "note": "bare-H₃ (σ₁σ₂⁻¹)³ is O(h⁴); the cabled 54-crossing word's MEASURED "
-                        "leading exponent is 4.098 ⇒ O(h⁴) CONFIRMED — cabling PRESERVES the "
-                        "Brunnian order-suppression (2-sub-links trivial kill O(h),O(h²),O(h³)). "
-                        "The ~49× H₉ lift is therefore a DERIVED COEFFICIENT enhancement (3 "
-                        "width-3 cables ⇒ ~49× more h⁴ strand-pairs), not an order change and "
-                        "not a fit. The residual 1.6× to μ₃ is a coefficient (cable width / "
-                        "tower height) question. Channels: (Δ_A)³=−0.125, (Δ_B⁻¹)³=+0.973 are "
-                        "large/non-Brunnian; the Borromean combination (Δ_A·Δ_B⁻¹)³=+0.049 is "
-                        "the small O(h⁴) value, confirming pairwise cancellation.",
+                "note": (f"bare-H3 (s1 s2^-1)^3 is O(h^4); {order_txt}. Channels: "
+                         f"(Delta_A)^3={mp.nstr(defA,4)}, (Delta_B^-1)^3={mp.nstr(defB,4)}, "
+                         f"Borromean combination={mp.nstr(1-gB_bare/g0_bare,4)}."),
             },
             "verdict": {
                 "classification": verdict,
@@ -347,13 +357,11 @@ def main() -> int:
                 "is_fit": False,
                 "wired": False,
                 "free_param_count": 0,
-                "scope": ("scope-(a) sign-derived (#4360) + scope-(a) magnitude NEAR-MISS: the "
-                          "0-fit, level-fixed H₉ cabled-Borromean cluster is 0.297 MeV = 0.63× μ₃ "
-                          "(~1.6× short), a ~49× lift over bare-H₃ that RECOVERS THE ORDER OF "
-                          "MAGNITUDE with the SAME E₀ + y_λ normalization as ρ_F, but does NOT "
-                          "land +0.4708 exactly. Not a clean derivation (cabling-convention "
-                          "ambiguity in the residual factor), not a fit (nothing tuned to μ₃), "
-                          "not a hard wall (right order, right sign). A LEAD."),
+                "scope": (f"scope-(a) sign derived (#4360); magnitude: the 0-fit, level-fixed "
+                          f"H9 cabled-Borromean cluster is {s_c3} MeV = {s_ratio} x mu3 "
+                          f"(about {s_short}x short), with the SAME E0 + y_lambda "
+                          f"normalization as rho_F. {verdict_txt}. Not a fit (nothing "
+                          "tuned to mu3)."),
                 "delta_lambda_status": "OPEN — A=3 magnitude order recovered 0-fit, not exactly "
                                        "derived; the exact closure stays open.",
                 "anti_fit": "level fixed at H₉, 3 cables; 0 free params; μ₃ never inverted; "

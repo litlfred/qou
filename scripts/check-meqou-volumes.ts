@@ -2,7 +2,7 @@
 /**
  * Check the volume map against the paper (owner rulings 2026-11-28 and
  * 2026-12-18: front matter, then Volumes I Mechanics, II Elements, III
- * Empirical Comparisons).
+ * Empirics).
  *
  *   bun scripts/check-meqou-volumes.ts            # report
  *   bun scripts/check-meqou-volumes.ts --strict   # also fail on forward edges

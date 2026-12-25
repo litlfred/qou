@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-knot-particle-correspondence",
   "tags": [
     "knot",

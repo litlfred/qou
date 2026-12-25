@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "34704a1587a5",
+          "ts": "da56daa5a887",
+          "lean": "176e041f116a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:39:53.036Z",
+        "reviewed_sha": "98a9e64c6ce5a6a3ad1e1fccb0d887705144c2f1",
+        "evidence": "Compared with quantum_peter_weyl clause by clause. Corepresentation and unitarity: clause 1. Spin 1/2 is the fundamental matrix: clause 2. (a): clause 3, with row i = j - m, and rowWeight = q^{2(n-i)}/(1+...+q^{2n}) = q^{2m}/[2j+1]. (b): clause 4, a Module.Basis. (c): clause 5, for every Hilbert completion; the inner product itself is haarCore. Lean is over R for real q other than 0, 1, -1, which contains the case q > 1 of the text. No vacuous hypothesis: GenericReal.ofOneLt gives an instance for every q > 1."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T16:39:53.036Z"
+}

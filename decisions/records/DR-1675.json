@@ -1,0 +1,125 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1675",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
+  "decides": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
+  "statement": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li.",
+  "topics": [
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "PR: probes and results only",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1562",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1562",
+      "quote": "PR plus A=6 (6He to 6Li)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuXj9zooPg8LQf7WZLzpRj43"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15997",
+      "url": "https://github.com/litlfred/qou/pull/15997"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15978",
+      "url": "https://github.com/litlfred/qou/pull/15978"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #15997, issue #15978"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1562"
+    }
+  ],
+  "summary": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1562",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15997",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15978",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

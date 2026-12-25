@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/nucleus_bond_valence/nucleus_bond_valence_probe.py",
+ "scriptFile": "computations/probes/nucleus_bond_valence/nucleus_bond_valence_probe.py",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "reads_AME": false,
@@ -711,5 +711,9 @@
    "pass": true
   }
  ],
- "allPassed": true
+ "allPassed": true,
+ "engine": "python",
+ "computedAt": "2026-12-23T06:52:10.250316+00:00",
+ "scriptHash": "72aabcc2ae81",
+ "commitSha": "72edfa6a949dcd98d001c0a118a7e1429914d54d"
 }

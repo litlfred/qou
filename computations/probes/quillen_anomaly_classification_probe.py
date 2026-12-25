@@ -434,13 +434,13 @@ def main() -> None:
     _ok.append(bool(abs(prod_8226 - mpf('8.226')) < mpf('5e-3')))
     assert _ok[-1], f'8.226 product drifted from corpus print: {prod_8226}'
     wb.add_assertion("naive_product_m5t0_mt0", computed=prod_naive,
-                     expected=2.922, tolerance=5e-3,
+                     expected="2.922", tolerance=5e-3,
                      source="m(5 tau_0)*m(tau_0), m(tau) = 1/(sqrt(Im tau) "
                             "|eta|^2): corpus print 2.922 (2026-07-18 "
                             "retraction audit) — product of genus-1 Quillen "
                             "norms, class (b)")
     wb.add_assertion("retracted_8226_product", computed=prod_8226,
-                     expected=8.226, tolerance=5e-3,
+                     expected="8.226", tolerance=5e-3,
                      source="m(5 tau_0)^3*m(tau_0): the retracted 8.226 is a "
                             "product of genus-1 Quillen norms — class (b), "
                             "frame data, not a candidate distinguished "

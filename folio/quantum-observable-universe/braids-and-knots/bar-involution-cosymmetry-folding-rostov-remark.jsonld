@@ -18,6 +18,11 @@
     "papers/quantum-observable-universe/blocks/thm-bar-involution-cosymmetry-folding"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-bar-involution-cosymmetry-folding",
+  "cites": [
+    "references/karapetiants-samko2001",
+    "references/yudovich1991",
+    "references/vaksman-soibelman1988"
+  ],
   "tags": [
     "bar-invariance",
     "involutive-operators",

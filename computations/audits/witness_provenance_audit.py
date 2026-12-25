@@ -39,6 +39,21 @@ Witnesses listed in `methodology-deprecation.witness.json` under
 CLI:
     python3 witness_provenance_audit.py            # report mode
     python3 witness_provenance_audit.py --strict   # exit 1 on any PROV_MISSING
+    python3 witness_provenance_audit.py --ratchet  # exit 1 on a PROV_MISSING
+                                                   # NOT in the baseline
+    python3 witness_provenance_audit.py --rebaseline   # drain only
+    python3 witness_provenance_audit.py --self-test
+
+Ratchet (bean qou-7aum, 2026-12-19). `--strict` is red on arrival while the
+backlog exists, so it can only ever be advisory, and the class grew
+10 -> 52 -> 168 with nothing blocking it. `--ratchet` tolerates the witnesses
+listed in `provenance-missing-baseline.json` and fails on any OTHER
+PROV_MISSING witness, so it is green at its own baseline and can only fire on
+a new gap. The baseline is keyed by path relative to `computations/` and
+DRAINS, never grows: `--rebaseline` refuses to add an entry. A rename of a
+baselined witness reads as new; fix the producer rather than re-adding it.
+`--ratchet` and `--rebaseline` do not write the audit witness, so running the
+gate leaves the tree clean.
 
 Emits `witness-provenance-audit.witness.json`.
 
@@ -69,6 +84,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+BASELINE = HERE / "provenance-missing-baseline.json"
 sys.path.insert(0, str(HERE.parent))
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
@@ -240,13 +256,79 @@ def has_reader(name: str, paper: set[str], py_counts: "dict[str, int]") -> bool:
     return name in paper or py_counts.get(name, 0) > 1
 
 
+def load_baseline(path: Path = BASELINE) -> set[str]:
+    if not path.exists():
+        return set()
+    return set(json.loads(path.read_text()).get("prov_missing", []))
+
+
+def write_baseline(current: set[str], prev: set[str],
+                   path: Path = BASELINE) -> int:
+    """Write the drain-only baseline. Refuses growth when a baseline exists."""
+    grown = sorted(current - prev)
+    if prev and grown:
+        print("REFUSED: --rebaseline would ADD entries (the baseline drains, "
+              "never grows). Fix these producers instead:")
+        for g in grown:
+            print(f"  + {g}")
+        return 1
+    path.write_text(json.dumps({
+        "description": (
+            "PROV_MISSING witnesses tolerated by witness_provenance_audit.py "
+            "--ratchet (bean qou-7aum). Paths relative to computations/. "
+            "Drains, never grows: route the producer through WitnessBuilder "
+            "and re-run, then --rebaseline."),
+        "prov_missing": sorted(current),
+    }, indent=1) + "\n")
+    print(f"baseline written: {len(current)} entries "
+          f"({len(prev - current)} drained)")
+    return 0
+
+
+def ratchet_verdict(current: set[str], baseline: set[str]) -> tuple[list, list]:
+    """(new, drained): new = missing and not baselined; drained = baselined
+    and no longer missing."""
+    return sorted(current - baseline), sorted(baseline - current)
+
+
+def selftest() -> int:
+    base = {"a/x.witness.json", "y.witness.json"}
+    new, drained = ratchet_verdict({"a/x.witness.json"}, base)
+    assert new == [] and drained == ["y.witness.json"], (new, drained)
+    new, drained = ratchet_verdict(base | {"z.witness.json"}, base)
+    assert new == ["z.witness.json"] and drained == [], (new, drained)
+    import tempfile
+    tmp = Path(tempfile.mkdtemp(prefix="provratchet-selftest-")) / "b.json"
+    assert write_baseline(base, set(), tmp) == 0
+    assert load_baseline(tmp) == base
+    assert write_baseline(base | {"z.witness.json"}, base, tmp) == 1, \
+        "growth must be refused"
+    assert load_baseline(tmp) == base
+    assert write_baseline({"y.witness.json"}, base, tmp) == 0
+    assert load_baseline(tmp) == {"y.witness.json"}
+    print("selftest OK: backlog tolerated, new caught, growth refused, "
+          "drain written")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--strict", action="store_true",
         help="Exit 1 if any PROV_MISSING witnesses are found (CI gate).",
     )
+    parser.add_argument(
+        "--ratchet", action="store_true",
+        help="Exit 1 only on a PROV_MISSING witness not in the baseline.",
+    )
+    parser.add_argument(
+        "--rebaseline", action="store_true",
+        help="Rewrite the baseline to the current set (drain only).",
+    )
+    parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
+    if args.self_test:
+        return selftest()
 
     legacy_removed = load_legacy_removed_set()
     acknowledged_floor = load_acknowledged_floor()
@@ -256,6 +338,7 @@ def main(argv: list[str] | None = None) -> int:
         "PROV_AUDIT_EXEMPT": [], "PROV_EXEMPT_NO_READER": [],
         "PROV_EXEMPT_ACKNOWLEDGED": [], "PROV_PARSE_ERROR": [],
     }
+    missing_paths: set[str] = set()
     # Scan the whole compute tree's witnesses (reorg scan-root fix).
     for wp in sorted((HERE.parent).rglob("*.witness.json")):
         if ("_deprecated" in wp.parts or "fsh-guts" in wp.parts):
@@ -274,6 +357,8 @@ def main(argv: list[str] | None = None) -> int:
         by_verdict[verdict].append(
             {"witness": wp.name, "missing_fields": missing}
         )
+        if verdict == "PROV_MISSING":
+            missing_paths.add(str(wp.relative_to(HERE.parent)))
 
     n_total = sum(len(v) for v in by_verdict.values())
     n_ok = len(by_verdict["PROV_OK"])
@@ -312,6 +397,23 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {r['witness']}: missing {r['missing_fields']}")
         if n_missing > 25:
             print(f"  ... (+ {n_missing - 25} more)")
+
+    if args.rebaseline:
+        return write_baseline(missing_paths, load_baseline())
+    if args.ratchet:
+        baseline = load_baseline()
+        if not BASELINE.exists():
+            print(f"RED: no baseline at {BASELINE}")
+            return 1
+        new, drained = ratchet_verdict(missing_paths, baseline)
+        print()
+        print(f"ratchet vs {BASELINE.name}: {len(baseline)} baselined, "
+              f"{len(new)} NEW, {len(drained)} drained")
+        for n in new:
+            print(f"  NEW  {n}  (route its producer through WitnessBuilder)")
+        if drained:
+            print("  drained entries can be removed with --rebaseline")
+        return 1 if new else 0
 
     builder = (
         WitnessBuilder("witness-provenance-audit", engine="python")

@@ -83,7 +83,11 @@ from q_parameter import q_at  # noqa: E402  (proton pin — the standing default
 
 
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with mp.workdps(max(COMPUTE_DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     q = sp.symbols("q", positive=True)
 
     hbar_q = (q - 1) / q
@@ -102,7 +106,7 @@ def main() -> int:
 
     q0 = q_at(mp.mp.dps)
     def at0(e):
-        return mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q_at(40)), 40)), 40)))
+        return mp.mpf(str(sp.N(e.subs(q, sp.Float(mp.nstr(q0, 40), 40)), 40)))
 
     v_total, v_share, v_dim = at0(ell_total), at0(ell_share), at0(ell_dim)
     ratio = v_dim / v_share

@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-nuclear-interactions-chapter-thread",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:nuclear-interactions-chapter-thread",
+  "kind": "prose",
+  "title": "The thread of this chapter",
+  "text": "nuclear-interactions-chapter-thread.md",
+  "provenance": "authored"
+}

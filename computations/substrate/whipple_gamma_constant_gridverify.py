@@ -60,88 +60,88 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import mpmath as mp
 
-mp.mp.dps = 60  # compute margin; 40 sig digits serialized
-HALF = mp.mpf(1) / 2
-TOL = mp.mpf("1e-40")
+with mp.workdps(max(60, mp.mp.dps)):
+    HALF = mp.mpf(1) / 2
+    TOL = mp.mpf("1e-40")
 
 
-def whipple_ratio(nu, mu, a):
-    """P^{-mu}_{nu-1/2}(coth a) / (sqrt(sinh a) * Q^{nu}_{mu-1/2}(cosh a)).
+    def whipple_ratio(nu, mu, a):
+        """P^{-mu}_{nu-1/2}(coth a) / (sqrt(sinh a) * Q^{nu}_{mu-1/2}(cosh a)).
 
-    EXACT probe convention (DLMF 14.9.16, type=3)."""
-    x = mp.coth(a)
-    y = mp.cosh(a)
-    p = mp.legenp(nu - HALF, -mu, x, type=3)
-    qq = mp.legenq(mu - HALF, nu, y, type=3)
-    return p / (mp.sqrt(mp.sinh(a)) * qq)
-
-
-# ---------------------------------------------------------------- (A) a-indep
-A_GRID = [mp.mpf("0.4"), mp.mpf("0.9"), mp.mpf("1.3"), mp.mpf("2.0"), mp.mpf("2.6")]
-AINDEP_POINTS = [
-    (mp.mpf("2.3"), mp.mpf("0.7")),   # probe point 1
-    (mp.mpf("1.6"), mp.mpf("0.25")),  # probe point 2
-    (mp.mpf("0.3"), mp.mpf("1.2")),   # extra generic point
-]
-aindep_spreads = []
-for nu, mu in AINDEP_POINTS:
-    vals = [whipple_ratio(nu, mu, a) for a in A_GRID]
-    spread = max(abs(v - vals[0]) / abs(vals[0]) for v in vals[1:])
-    aindep_spreads.append(spread)
-aindep_max = max(aindep_spreads)
-alpha_independent = aindep_max < TOL
+        EXACT probe convention (DLMF 14.9.16, type=3)."""
+        x = mp.coth(a)
+        y = mp.cosh(a)
+        p = mp.legenp(nu - HALF, -mu, x, type=3)
+        qq = mp.legenq(mu - HALF, nu, y, type=3)
+        return p / (mp.sqrt(mp.sinh(a)) * qq)
 
 
-def c(nu, mu):
-    """a-independent Whipple constant (read at a reference a; a-independence
-    already certified in block (A))."""
-    return whipple_ratio(nu, mu, mp.mpf("1.3"))
+    # ---------------------------------------------------------------- (A) a-indep
+    A_GRID = [mp.mpf("0.4"), mp.mpf("0.9"), mp.mpf("1.3"), mp.mpf("2.0"), mp.mpf("2.6")]
+    AINDEP_POINTS = [
+        (mp.mpf("2.3"), mp.mpf("0.7")),   # probe point 1
+        (mp.mpf("1.6"), mp.mpf("0.25")),  # probe point 2
+        (mp.mpf("0.3"), mp.mpf("1.2")),   # extra generic point
+    ]
+    aindep_spreads = []
+    for nu, mu in AINDEP_POINTS:
+        vals = [whipple_ratio(nu, mu, a) for a in A_GRID]
+        spread = max(abs(v - vals[0]) / abs(vals[0]) for v in vals[1:])
+        aindep_spreads.append(spread)
+    aindep_max = max(aindep_spreads)
+    alpha_independent = aindep_max < TOL
 
 
-# -------------------------------------------- (B) grid-verify the shift laws
-# >=8 generic points: non-integer AND non-half-integer.
-GRID = [(mp.mpf(x), mp.mpf(y)) for x, y in [
-    ("0.3", "0.7"), ("0.7", "1.2"), ("1.2", "0.9"), ("1.5", "2.2"),
-    ("2.2", "0.3"), ("0.9", "1.8"), ("1.8", "2.6"), ("2.6", "1.5"),
-]]
+    def c(nu, mu):
+        """a-independent Whipple constant (read at a reference a; a-independence
+        already certified in block (A))."""
+        return whipple_ratio(nu, mu, mp.mpf("1.3"))
 
-mu_dev = mp.mpf(0)
-nu_dev = mp.mpf(0)
-for nu, mu in GRID:
-    r_mu = c(nu, mu + 1) / c(nu, mu)
-    law_mu = 1 / (nu + mu + HALF)
-    mu_dev = max(mu_dev, abs(r_mu - law_mu) / abs(law_mu))
-    r_nu = c(nu + 1, mu) / c(nu, mu)
-    law_nu = -1 / (nu + mu + HALF)
-    nu_dev = max(nu_dev, abs(r_nu - law_nu) / abs(law_nu))
 
-mu_law_grid = mu_dev < TOL
-nu_law_grid = nu_dev < TOL
+    # -------------------------------------------- (B) grid-verify the shift laws
+    # >=8 generic points: non-integer AND non-half-integer.
+    GRID = [(mp.mpf(x), mp.mpf(y)) for x, y in [
+        ("0.3", "0.7"), ("0.7", "1.2"), ("1.2", "0.9"), ("1.5", "2.2"),
+        ("2.2", "0.3"), ("0.9", "1.8"), ("1.8", "2.6"), ("2.6", "1.5"),
+    ]]
 
-# -------------------------------------- (C) derived closed form + constant C
-# c(nu, mu) = C * e^{-i pi nu} / Gamma(nu + mu + 1/2); read C off the grid.
-C_samples = [c(nu, mu) * mp.gamma(nu + mu + HALF) * mp.exp(mp.mpc(0, 1) * mp.pi * nu)
-             for nu, mu in GRID]
-C0 = C_samples[0]
-C_spread = max(abs(Ci - C0) / abs(C0) for Ci in C_samples[1:])
-C_constant = C_spread < TOL
+    mu_dev = mp.mpf(0)
+    nu_dev = mp.mpf(0)
+    for nu, mu in GRID:
+        r_mu = c(nu, mu + 1) / c(nu, mu)
+        law_mu = 1 / (nu + mu + HALF)
+        mu_dev = max(mu_dev, abs(r_mu - law_mu) / abs(law_mu))
+        r_nu = c(nu + 1, mu) / c(nu, mu)
+        law_nu = -1 / (nu + mu + HALF)
+        nu_dev = max(nu_dev, abs(r_nu - law_nu) / abs(law_nu))
 
-with mp.workdps(60):
+    mu_law_grid = mu_dev < TOL
+    nu_law_grid = nu_dev < TOL
+
+    # -------------------------------------- (C) derived closed form + constant C
+    # c(nu, mu) = C * e^{-i pi nu} / Gamma(nu + mu + 1/2); read C off the grid.
+    C_samples = [c(nu, mu) * mp.gamma(nu + mu + HALF) * mp.exp(mp.mpc(0, 1) * mp.pi * nu)
+                 for nu, mu in GRID]
+    C0 = C_samples[0]
+    C_spread = max(abs(Ci - C0) / abs(C0) for Ci in C_samples[1:])
+    C_constant = C_spread < TOL
+
     C_SQRT_2_PI = +mp.sqrt(2 / mp.pi)
-C_imag_max = max(abs(Ci.imag) / abs(Ci) for Ci in C_samples)
-C_matches_sqrt2pi = abs(C0.real - C_SQRT_2_PI) / C_SQRT_2_PI < TOL
+    C_imag_max = max(abs(Ci.imag) / abs(Ci) for Ci in C_samples)
+    C_vs_sqrt2pi_rel = abs(C0.real - C_SQRT_2_PI) / C_SQRT_2_PI
+    C_matches_sqrt2pi = C_vs_sqrt2pi_rel < TOL
 
 
-def closed_form(nu, mu):
-    return C_SQRT_2_PI * mp.exp(-mp.mpc(0, 1) * mp.pi * nu) / mp.gamma(nu + mu + HALF)
+    def closed_form(nu, mu):
+        return C_SQRT_2_PI * mp.exp(-mp.mpc(0, 1) * mp.pi * nu) / mp.gamma(nu + mu + HALF)
 
 
-# -------------------- (D) test derived closed form vs direct compute on grid
-# Extended grid: add two extreme points to stress the closed form.
-TEST_GRID = GRID + [(mp.mpf("0.05"), mp.mpf("0.05")), (mp.mpf("3.4"), mp.mpf("2.9"))]
-closed_dev = max(abs(c(nu, mu) - closed_form(nu, mu)) / abs(c(nu, mu))
-                 for nu, mu in TEST_GRID)
-closed_form_matches = closed_dev < TOL
+    # -------------------- (D) test derived closed form vs direct compute on grid
+    # Extended grid: add two extreme points to stress the closed form.
+    TEST_GRID = GRID + [(mp.mpf("0.05"), mp.mpf("0.05")), (mp.mpf("3.4"), mp.mpf("2.9"))]
+    closed_dev = max(abs(c(nu, mu) - closed_form(nu, mu)) / abs(c(nu, mu))
+                     for nu, mu in TEST_GRID)
+    closed_form_matches = closed_dev < TOL
 
 assertions = {
     "alpha_independence_grid": bool(alpha_independent),
@@ -212,7 +212,7 @@ witness = {
         "constant_C_grid_spread": mp.nstr(C_spread, 5),
         "constant_C_value": mp.nstr(C0.real, 40),
         "constant_C_imag_max": mp.nstr(C_imag_max, 5),
-        "constant_C_vs_sqrt_2_over_pi_rel": mp.nstr(abs(C0.real - C_SQRT_2_PI) / C_SQRT_2_PI, 5),
+        "constant_C_vs_sqrt_2_over_pi_rel": mp.nstr(C_vs_sqrt2pi_rel, 5),
         "sqrt_2_over_pi": mp.nstr(C_SQRT_2_PI, 40),
         "derived_closed_form": closed_form_str,
         "closed_form_max_rel_dev_10pt_grid": mp.nstr(closed_dev, 5),

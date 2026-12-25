@@ -1,7 +1,7 @@
 {
-  "commitSha": "9b7e8d1a2993fb8b6e6dd327bc89d9854e01106c",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "compute": "pentagon_to_borromean_h4_probe",
-  "computedAt": "2026-12-11T18:25:25.130680+00:00",
+  "computedAt": "2026-12-22T16:25:53.991459+00:00",
   "description": "Tests whether the post-\u03c4 Pentagon archimedean refinement (Rogers log\u00b2 correction h\u00b2 \u2192 h\u2074 residual) at a natural Borromean (u, v) specialization gives the empirical h\u2074 = \u22123/4 coefficient of the Borromean Markov-trace closed form. Multiple specializations tested; matches indicate candidates for the categorical Pentagon \u2192 h\u2074 derivation.",
   "durationMs": 0,
   "engine": "mpmath",
@@ -17,9 +17,9 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "scriptFile": "pentagon_to_borromean_h4_probe.py",
-  "scriptHash": "eac55428b4b3",
+  "scriptHash": "3206e3dd615f",
   "specializations": [
     {
       "absolute_difference": "0.760709384885613232021734093202212794562751925348198274445475",

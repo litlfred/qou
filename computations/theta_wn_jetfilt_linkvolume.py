@@ -93,16 +93,16 @@ def report(name, model):
         Bp = model(K)
         err = (Bp - AME[K]) / AME[K] if AME[K] else mp.mpf(0)
         worst = max(worst, abs(err))
-        print(f"     {K:<4} B={float(Bp):8.4f}  AME={float(AME[K]):8.4f}  err={float(err)*100:+8.1f}%")
-    print(f"     worst |err| = {float(worst)*100:.1f}%\n")
-    return float(worst)
+        print(f"     {K:<4} B={mp.nstr(Bp, 6):>8s}  AME={mp.nstr(AME[K], 6):>8s}  err={mp.nstr(err*100, 4):>8s}%")
+    print(f"     worst |err| = {mp.nstr(worst*100, 4)}%\n")
+    return worst
 
 
 def main() -> int:
-    print(f"  q₀={float(q):.6f}  m_e={float(M_E):.6f}  "
-          f"a_D^(2,3,4)=({float(a_D(2)):.3f},{float(a_D(3)):.3f},{float(a_D(4)):.3f})")
-    print(f"  Vol: D(Hopf)={float(VOL['D'])}  ³H(8_11)={float(VOL['T']):.3f}  "
-          f"³He(L6a4)={float(VOL['3He']):.3f}\n")
+    print(f"  q₀={mp.nstr(q, 8)}  m_e={mp.nstr(M_E, 8)}  "
+          f"a_D^(2,3,4)=({mp.nstr(a_D(2), 5)},{mp.nstr(a_D(3), 5)},{mp.nstr(a_D(4), 5)})")
+    print(f"  Vol: D(Hopf)={mp.nstr(VOL['D'], 4)}  ³H(8_11)={mp.nstr(VOL['T'], 5)}  "
+          f"³He(L6a4)={mp.nstr(VOL['3He'], 5)}\n")
 
     w_raw   = report("(raw)   B = m_e·Vol_A",
                      lambda K: M_E * VOL[K])
@@ -112,10 +112,10 @@ def main() -> int:
                      lambda K: 2 * M_E * A[K] * VOL[K])
 
     print("### Verdict — closure option 1 (jet-filtration × link-volume)")
-    print(f"  • raw single-term worst |err| = {w_raw*100:.0f}%  (deuteron Vol=0 ⇒ B=0; A=3 ~−60%)")
-    print(f"  • super-exp × volume worst    = {w_jet*100:.0f}%  "
+    print(f"  • raw single-term worst |err| = {mp.nstr(w_raw*100, 3)}%  (deuteron Vol=0 ⇒ B=0; A=3 ~−60%)")
+    print(f"  • super-exp × volume worst    = {mp.nstr(w_jet*100, 3)}%  "
           f"({'HELPS' if w_jet < w_raw else 'no better'} vs raw)")
-    print(f"  • magic-shell 2·A·Vol worst   = {w_magic*100:.0f}%")
+    print(f"  • magic-shell 2·A·Vol worst   = {mp.nstr(w_magic*100, 3)}%")
     print("  • Structural reading: the volume supplies the ISOSPIN-awareness (³H>³He,")
     print("    matching the binding order), but the ⁴He magic shell wants the 2·A=8")
     print("    multiplicity, NOT a_D^(4)=2.53 — so the super-exp a_D^(n) and the")
@@ -136,12 +136,12 @@ def main() -> int:
                 "close the magnitude — ⁴He magic shell wants 2·A multiplicity ≠ a_D^(4); "
                 "deuteron Hopf Vol=0 is a structural wall. Narrows w_n(K) to "
                 "(multiplicity)×Vol_n(K). No fit.")
-            wb.add_data("worst_err", {"raw": w_raw, "jet_super_exp": w_jet, "magic_2A": w_magic})
-            wb.add_data("volumes", {k: float(VOL[k]) for k in VOL})
+            wb.add_data("worst_err", {"raw": mp.nstr(w_raw, 25), "jet_super_exp": mp.nstr(w_jet, 25), "magic_2A": mp.nstr(w_magic, 25)})
+            wb.add_data("volumes", {k: mp.nstr(VOL[k], 25) for k in VOL})
             wb.add_assertion(
                 name="aDn_times_volume_does_not_close_magnitude",
-                computed=str(int(w_jet > 0.05)), expected="1", tolerance=0,
-                source=(f"super-exp a_D^(n)·Vol worst |err| = {w_jet*100:.0f}% (>5%): volume is "
+                computed=str(int(w_jet > mp.mpf("0.05"))), expected="1", tolerance=0,
+                source=(f"super-exp a_D^(n)·Vol worst |err| = {mp.nstr(w_jet*100, 3)}% (>5%): volume is "
                         "the isospin carrier but a_D^(n) ≠ the magic-shell 2·A multiplicity; "
                         "closure needs (multiplicity)×Vol_n(K), Hopf-Vol=0 deuteron separate."))
             out = wb.save()

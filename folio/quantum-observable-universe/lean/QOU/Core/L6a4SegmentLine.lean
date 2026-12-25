@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Order.Ring.Defs
 
 /-!
 # QOU.Core.L6a4SegmentLine — the L6a4 volume along a segment, generic in the volume function
@@ -53,5 +54,22 @@ theorem segLine_zero (L : R → R) (c : R) (p x : ℕ → R) : segLine L c p x 0
 theorem segLine_one (L : R → R) (c : R) (p x : ℕ → R) : segLine L c p x 1 = segVol L c x := by
   have e : ∀ a b : R, c * a + 1 * (c * (b - a)) = c * b := fun a b => by ring
   simp only [segLine, lineTerm, tetLine, segVol, tetTerm, e]
+
+section Order
+
+variable {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+
+/-- **Positivity along a segment.** If `a > 0` and `a + u > 0`, then `a + s u > 0` for every
+`s ∈ [0, 1]`: the point is the convex combination `(1 − s) a + s (a + u)`. Over any strictly
+ordered commutative ring. -/
+theorem pos_on_segment {a u s : S} (ha : 0 < a) (hb : 0 < a + u) (h0 : 0 ≤ s) (h1 : s ≤ 1) :
+    0 < a + s * u := by
+  rcases eq_or_lt_of_le h0 with h | h
+  · subst h; simpa using ha
+  · have e : a + s * u = (1 - s) * a + s * (a + u) := by ring
+    rw [e]
+    exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 h1) ha.le) (mul_pos h hb)
+
+end Order
 
 end QOU.Core.L6a4SegmentLine

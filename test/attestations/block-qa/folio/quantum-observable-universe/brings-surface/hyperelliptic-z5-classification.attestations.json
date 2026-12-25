@@ -7,6 +7,107 @@
     "path": "folio/quantum-observable-universe/brings-surface/hyperelliptic-z5-classification"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e3b3c439c259",
+          "ts": "1346b8b6e291",
+          "lean": "f9e0f1933a7c",
+          "lean_statement": "83f8dd7937ea"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:02.119Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "The library ref takes `hg : g = 2` and returns g=2 (conclusion assumed); X≅𝒳₅ is not encoded. The sibling (namespace `QOU.X5Classification`, not the ref) proves only the Diophantine core. Narrative proof correct, checked step by step"
+      },
+      {
+        "field_hash": {
+          "md": "d839a49a4a6a",
+          "ts": "dc4f19392cf4",
+          "lean": "f9e0f1933a7c",
+          "lean_statement": "83f8dd7937ea"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:17:02.764Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class A/C. lean/BraidKnotOctonion/minimal_z5_classification.lean:52-54 'theorem minimal_z5_classification {g branch_count : N} (hg : g = 2) (hbranch : branch_count = branchCount g) : g = 2 ∧ branch_count = 2 * g + 2 ∧ branch_count = 6' assumes the headline conclusion g = 2 of .md:6 and has no curve, no Z5 action, no orbit-count argument, and nothing on X ≅ y^2 = x^5 - 1; the narrative's admissible-size argument (-proof.md:5-17) is only in the unreferenced sibling minimal_z5_branch_size (hyperelliptic-z5-classification.lean:41)."
+      },
+      {
+        "field_hash": {
+          "md": "d839a49a4a6a",
+          "ts": "48bfd35ea3c2",
+          "lean": "05e1353294a3",
+          "lean_statement": "d479d2c7e81b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:41:07.458Z",
+        "reviewed_sha": "576b5bdb147acb7d5a5a87bc4c2aca1ed07350fa",
+        "evidence": "Lean hyperelliptic_z5_classification: IsLeast of the genera >= 2 with a Z5-symmetric curve is 2; bolza (x^5 z - z^6) is such a curve; every genus-2 curve y^2 = F with such a symmetry has a CurveIso to it. The written proof follows the same steps (non-scalar substitution, two eigenvalues, exponents mod 5, normalisation). The existence of the equation y^2 = F for an abstract surface is cited and said so in the status note."
+      },
+      {
+        "field_hash": {
+          "md": "c1155bed2727",
+          "ts": "48bfd35ea3c2",
+          "lean": "05e1353294a3",
+          "lean_statement": "d479d2c7e81b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:13:45.751Z",
+        "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
+        "notes": "Adds g >= 2 (otherwise P^1 qualifies); the Lean's curve and branch-count conjuncts are unchanged and consistent. (RT-3 passes 23-26, owner card 2026-12-22 20:11Z)"
+      },
+      {
+        "field_hash": {
+          "md": "de1a8640d728",
+          "ts": "b157aa6256da",
+          "lean": "05e1353294a3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18698",
+          "version": "v1"
+        },
+        "reviewed_tree": "7acd3225cfa7234552627855ce688f6efa67328c",
+        "evidence": "RiemannRoch.Hyperelliptic.hyperelliptic_z5_curves (QOU/MathlibExt/Hyperelliptic/Classification.lean), axioms propext, Classical.choice, Quot.sound",
+        "notes": "Statement over any algebraically closed field with 2, 5 nonzero; cited steps proved in the proof block"
+      }
+    ],
     "voice-branch-jargon": [
       {
         "result": "pass",
@@ -182,57 +283,6 @@
         "reviewed_at": "2026-07-07T14:26:57.270497Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Proof machinery matches the statement regime."
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "e3b3c439c259",
-          "ts": "1346b8b6e291",
-          "lean": "f9e0f1933a7c",
-          "lean_statement": "83f8dd7937ea"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T21:56:02.119Z",
-        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "severity": "major",
-        "evidence": "The library ref takes `hg : g = 2` and returns g=2 (conclusion assumed); X≅𝒳₅ is not encoded. The sibling (namespace `QOU.X5Classification`, not the ref) proves only the Diophantine core. Narrative proof correct, checked step by step"
-      },
-      {
-        "field_hash": {
-          "md": "d839a49a4a6a",
-          "ts": "dc4f19392cf4",
-          "lean": "f9e0f1933a7c",
-          "lean_statement": "83f8dd7937ea"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:reviewer-nuclear-b4",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-08T00:17:02.764Z",
-        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
-        "severity": "major",
-        "evidence": "Class A/C. lean/BraidKnotOctonion/minimal_z5_classification.lean:52-54 'theorem minimal_z5_classification {g branch_count : N} (hg : g = 2) (hbranch : branch_count = branchCount g) : g = 2 ∧ branch_count = 2 * g + 2 ∧ branch_count = 6' assumes the headline conclusion g = 2 of .md:6 and has no curve, no Z5 action, no orbit-count argument, and nothing on X ≅ y^2 = x^5 - 1; the narrative's admissible-size argument (-proof.md:5-17) is only in the unreferenced sibling minimal_z5_branch_size (hyperelliptic-z5-classification.lean:41)."
       }
     ],
     "proof-rater-strategy-clarity": [

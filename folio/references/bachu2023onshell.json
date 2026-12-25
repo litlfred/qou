@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bachu2023onshell",
+  "type": "article",
+  "title": "Spontaneous Symmetry Breaking from an On-Shell Perspective",
+  "author": [
+    {
+      "family": "Bachu",
+      "given": "Brad"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2305.02502",
+  "note": "arXiv:2305.02502 [hep-th], submitted 4 May 2023, prepared for JHEP (no journal ref on arXiv at 2026-12-19). Read 2026-12-19 from the PDF Carl uploaded. Eq. (3.13) (Jacobi identity) has a sign typo; corrected form in QOU.StandardModel.OnShellHiggsMechanism. HUMAN-REVIEW: unreviewed."
+}

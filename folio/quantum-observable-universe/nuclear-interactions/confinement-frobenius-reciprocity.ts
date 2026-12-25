@@ -2,7 +2,7 @@ import { identification } from "../../schema/builders";
 
 export default identification({
   label: "ident:confinement-frobenius-reciprocity",
-  uses: ["prop:gram-inverse-active-pairing-under-stationarity", "prop:confinement-operator-selection", "conj:mass-coefficient-shadow-price"],
+  uses: ["prop:gram-inverse-active-pairing-under-stationarity", "prop:confinement-operator-selection"],
   renamedFrom: ["prop:confinement-frobenius-reciprocity", "conj:confinement-frobenius-reciprocity"],
   title:
     "Confinement Frobenius reciprocity: bound-state observables as $G^{-1}$-weighted dual pairings",

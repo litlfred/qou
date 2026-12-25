@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T12:30:30.479747+00:00",
-  "commitSha": "b7b54574c3889dd714b36bc77c6079d943182798",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:14:57.113918+00:00",
+  "commitSha": "7bbb540ef11888139439da1799b527e462b82278",
   "assertions": [
     {
       "name": "f1_sp8_symplectic_poincare_tree_and_viete_v_weak_fixed_point",
-      "computed": "6.15359540060742548121364846957584448349630667651107455099356e-92",
+      "computed": "6.41708014584950240306597967458781080085112419001841118803701e-92",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 141,
   "computation": "vacuum-aether-ew-eightfold-higgs-gj",
   "scriptFile": "vacuum_aether_ew_eightfold_higgs_gj_probe.py",
-  "scriptHash": "500458f7603c",
-  "scriptCommitSha": "b7b54574c3889dd714b36bc77c6079d943182798",
+  "scriptHash": "f604420174e8",
+  "scriptCommitSha": "7bbb540ef11888139439da1799b527e462b82278",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -42,15 +42,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -74,8 +71,8 @@
       "sp8_poincare_u2_u4_u6_u8_at_delta0": "472.2616596276679860749382429200519525287599851545174662879103304928784548750987288619",
       "nv_tree_half_q0_sp8_poincare": "262.1001638206669531779374082812828721072645236803336190114713014168223738333388874288",
       "galois_deck_two_nv_tree_at_delta0": "425.4691639698491245715953180210936445581132709409793987505137297298299165181598996984",
-      "nv_fixed_point_full": "262.4181688192310888391643120778312621581997499942663449280810745200401511536307434463",
-      "v_weak_q0_GeV": "246.2196435617122635841685566247716251747384371388162340698085217280305528841457478503",
+      "nv_fixed_point_full": "262.4181688586061895574298308804507962939006186318392877808057344166506292676823873398",
+      "v_weak_q0_GeV": "246.2196435986568216065068806876863802642485875995609058112558555551106842139765471553",
       "codata_2022_fermi_coupling_constant": {
         "quantity": "Fermi coupling constant",
         "value_str": "1.1663787e-5",
@@ -83,8 +80,8 @@
         "derived_v_ew_GeV": "246.21965079413737805",
         "derived_v_ew_unc_GeV": "6.33292559596992e-5"
       },
-      "v_weak_vs_codata_ppb": "-29.3738744699561",
-      "v_weak_vs_codata_sigma": "-0.114203538394102"
+      "v_weak_vs_codata_ppb": "-29.2238273152989",
+      "v_weak_vs_codata_sigma": "-0.113620165710143"
     },
     "option2_eightfold_exclusions_and_f18_h3_idempotents": {
       "even_exterior_degree_pairs_summing_to_5": [],
@@ -145,12 +142,54 @@
       "lambda_plancherel_u3_sq_over_72": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
       "georgi_jarlskog_colour_rank_W": 3,
       "georgi_jarlskog_lepton_to_down_quark_ratio_qL_over_qW": -3
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (2026-12-25): published CODATA 2022 & PDG 2024 electroweak, Higgs & fermion-mass benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+      "benchmarks": {
+        "G_F_GeV_inv2": {
+          "value": "1.1663788e-5",
+          "uncertainty": "0.0000006e-5",
+          "unit": "GeV^-2",
+          "citation": "CODATA 2022 / PDG 2024 (MuLan)"
+        },
+        "v_EW_GeV": {
+          "value": "246.21965",
+          "uncertainty": "0.00006",
+          "unit": "GeV",
+          "citation": "CODATA 2022 / PDG 2024 (v = (sqrt(2) G_F)^(-1/2))"
+        },
+        "m_H_GeV": {
+          "value": "125.20",
+          "uncertainty": "0.11",
+          "unit": "GeV",
+          "citation": "PDG 2024 (ATLAS/CMS combined)"
+        },
+        "M_Z_GeV": {
+          "value": "91.1880",
+          "uncertainty": "0.0020",
+          "unit": "GeV",
+          "citation": "PDG 2024 / LEP-1"
+        },
+        "M_W_GeV": {
+          "value": "80.3692",
+          "uncertainty": "0.0133",
+          "unit": "GeV",
+          "citation": "PDG 2024"
+        },
+        "m_tau_MeV": {
+          "value": "1776.93",
+          "uncertainty": "0.09",
+          "unit": "MeV",
+          "citation": "PDG 2024"
+        }
+      }
     }
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "work_dps": 95,
   "out_dps": 85,
   "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
-  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
 }

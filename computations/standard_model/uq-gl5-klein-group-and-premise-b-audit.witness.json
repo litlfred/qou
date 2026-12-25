@@ -1,0 +1,218 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T14:47:00.880559+00:00",
+  "commitSha": "568e8e505b337d6571662e58339a095469863219",
+  "assertions": [
+    {
+      "name": "sympy_exact_uq_gl5_all_6_checks_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy Q(q) computation across V, Vop, C, Cop + 200 compact *-structure actions"
+    },
+    {
+      "name": "compact_star_coproduct_no_flip_200_of_200_basis_actions",
+      "computed": "200",
+      "expected": "200",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem uq_gl5_compact_star_coproduct_no_flip (4 generators x 50 basis pairs)"
+    },
+    {
+      "name": "dual_engine_flint_450bit_vs_mpmath_115dps_max_rel_err_lt_1e_110",
+      "computed": "1.90230169452e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Independent 450-bit flint.arb vs 115-dps mpmath evaluation at proton-pinned q_0"
+    },
+    {
+      "name": "channel_C_bar_even_norm_g_gbar_eq_q3_sq_rel_err_lt_1e_110",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Lean theorem real_q_rigid_dual_breaks_premise_b_strictly (g * gbar = [3]_q^2)"
+    },
+    {
+      "name": "channel_Cop_rigid_dual_excess_identity_rel_err_lt_1e_110",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Lean theorem real_q_rigid_dual_breaks_premise_b_strictly (g^2 - [3]_q^2 = (q^8 - 1)[3]_q^2)"
+    },
+    {
+      "name": "bar_breaking_defect_identity_rel_err_lt_1e_110",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Lean theorem real_q_rigid_dual_breaks_premise_b_strictly (g^2 - gbar^2 = (q^8 - qi^8)[3]_q^2)"
+    },
+    {
+      "name": "bar_adjoint_nonpositivity_identity_rel_err_lt_1e_110",
+      "computed": "0e-133",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Lean theorem bar_adjoint_not_positive_on_real_ordered_ring (bar(h) * h = -h^2)"
+    },
+    {
+      "name": "bar_adjoint_strictly_negative_at_q0_violating_cstar_positivity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem bar_adjoint_not_positive_on_real_ordered_ring (bar(h_0) h_0 < 0)"
+    },
+    {
+      "name": "real_q_rigid_dual_strictly_exceeds_bar_even_norm",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict algebraic ordering 0 < gbar^2 < [3]_q^2 < g^2 for q_0 > 1"
+    },
+    {
+      "name": "premise_b_honestly_retained_open_zero_fake_retirements",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Hostile audit #19239 compliance: Premise B stays open inside F11PremiseBPartnerSelectionPremise"
+    },
+    {
+      "name": "zero_measurement_based_pass_fail_assertions_enforced",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Hostile audit #19239 §4 compliance: zero experimental selection/exclusion inside pass/fail set"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 71,
+  "computation": "uq-gl5-klein-group-and-premise-b-audit",
+  "scriptFile": "uq_gl5_klein_group_and_premise_b_audit_probe.py",
+  "scriptHash": "9fa448a0f626",
+  "scriptCommitSha": "568e8e505b337d6571662e58339a095469863219",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/uq_gl5_klein_group_and_premise_b_audit_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/uq_gl5_klein_group_and_premise_b_audit_probe.py"
+  },
+  "description": "Zero-fit 115/85-dps dual FLINT (450-bit arb) + mpmath + SymPy companion witness for QOU.StandardModel.UqGl5KleinGroupAndPremiseBAuditBridge: genuinely proves the symbolic U_q(gl_5) Klein-group Yukawa double-ratio law across all 4 channels (V, Vop, C, Cop) discharging BarEvenVertexConjugateMass.partner for all q, formally certifies the #19239 real-q compact *-structure no-flip & bar-adjoint C*-non-positivity obstruction, and keeps Premise B honestly open with ZERO measurement-based pass/fail assertions.",
+  "data": {
+    "metadata": {
+      "attack": "Cross-Swarm Hostile-Audit Hardening: Symbolic U_q(gl_5) Klein-Group Law & Real-q C*-Positivity No-Go",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "work_dps": 115,
+      "output_dps": 85,
+      "flint_prec_bits": 450,
+      "elapsed_ms": 2659,
+      "lean_module": "QOU.StandardModel.UqGl5KleinGroupAndPremiseBAuditBridge",
+      "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/UqGl5KleinGroupAndPremiseBAuditBridge.lean",
+      "response_ledger": "docs/audits/2026-12-25-cross-swarm-hostile-audit-response.md"
+    },
+    "sympy_uq_gl5_certification": {
+      "total_symbolic_defects": 0,
+      "defects": {
+        "ch_V_10_x_5bar_equals_neg_q4_q3": 0,
+        "ch_Vop_5bar_x_10_equals_neg_qi4_q3": 0,
+        "ch_C_10bar_x_5_equals_neg_qi4_q3": 0,
+        "ch_Cop_5_x_10bar_equals_neg_q4_q3": 0,
+        "real_q_compact_star_no_flip_all_200_actions": 0,
+        "bar_adjoint_nonpositivity_and_rigid_dual_separation": 0
+      },
+      "klein_group_channels": {
+        "V_10_x_5bar": "-q**2*(q**2 - q + 1)*(q**2 + q + 1)",
+        "Vop_5bar_x_10": "-(q**2 - q + 1)*(q**2 + q + 1)/q**6",
+        "C_10bar_x_5": "-(q**2 - q + 1)*(q**2 + q + 1)/q**6",
+        "Cop_5_x_10bar": "-q**2*(q**2 - q + 1)*(q**2 + q + 1)"
+      },
+      "compact_star_basis_actions_verified": 200,
+      "compact_star_basis_actions_total": 200
+    },
+    "proton_pin_algebraic_evaluation_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_eq_q0_minus_q0inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "q3_balanced_dim": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "g_V_and_Cop_neg_q4_q3": "-4.620203730734217886816245580210119738568956740074113109736381620801574708082915920963",
+      "gbar_Vop_and_C_neg_qi4_q3": "-2.005138306398279069885172049682439507662413122025638096538011939329230317301534429771",
+      "channel_C_bar_even_norm_g_gbar": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "channel_Cop_real_q_rigid_dual_g_sq": "21.34628251349038533914134721388653200514952953312861491373667621690252049726894838272",
+      "mirror_sq_gbar_sq": "4.020579627785758875168245213946186946171587197801538208087999048343317373229372567545",
+      "rigid_dual_excess_g_sq_minus_q3_sq": "12.08213502963096510477889462521524224414886727019195813090749359760742441143980426094",
+      "bar_breaking_defect_g_sq_minus_gbar_sq": "17.32570288570462646397310199994034505897794233532707670564867716855920312403957581517",
+      "bar_adjoint_MdagM_RR_entry_neg_h0_sq": "-0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "flint_vs_mpmath_max_rel_diff": "1.90230169452e-115"
+    },
+    "honest_premise_b_status": {
+      "status": "reformulated_with_partner_dichotomy_genuinely_proved; premise_B_open",
+      "genuinely_proved_here": [
+        "Symbolic U_q(gl_5) Klein-group Yukawa double-ratio law for all q over every [CommRing R] (V -> -q^4[3]_q, Vop -> -q^-4[3]_q, C -> -q^-4[3]_q, Cop -> -q^4[3]_q), genuinely discharging BarEvenVertexConjugateMass.partner.",
+        "Real-q compact Hopf *-structure no-flip coproduct Delta(F_i K_i) = (F_i K_i) (x) K_i + 1 (x) (F_i K_i) on all (S, T), plus non-positivity bar(h)*h = -h^2 < 0 of the bar-transpose adjoint on every ordered ring with q > 1."
+      ],
+      "conceded_open_premise": "Choosing fixed-leg-order C = 10bar (x) 5 (coupling gbar, giving g*gbar = [3]_q^2) over the real-q compact-*-structure rigid dual Cop = 5 (x) 10bar (coupling g, giving g^2 = q^8 [3]_q^2) remains an honest named open hypothesis (Premise B / F11PremiseBPartnerSelectionPremise; zero global instances, fake_retirements = 0)."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Strictly post-hoc symmetric comparison of ALL THREE algebraic arms (g*gbar, g^2, gbar^2) against the low-scale PDG 2024 ratio (m_mu/m_e)/(m_s(2 GeV)/m_d(2 GeV)). ZERO pass/fail assertions depend on this block. As flagged in #19239 §7, comparing a UV unification-scale coefficient directly to 2 GeV/pole ratios ignores QCD+EW RG running and thresholds.",
+      "symmetric_three_arm_lowscale_comparison_informational_only": {
+        "R_GJ_lowscale_PDG2024_2GeV_pole": "10.393699772086",
+        "arm_C_bar_even_g_gbar": "9.2641474838594",
+        "arm_C_bar_even_rel_diff_pct": "-10.867663228640",
+        "arm_Cop_rigid_dual_g_sq": "21.346282513490",
+        "arm_Cop_rigid_dual_rel_diff_pct": "105.37713212402",
+        "arm_mirror_sq_gbar_sq": "4.0205796277858",
+        "arm_mirror_sq_rel_diff_pct": "-61.317146772087"
+      },
+      "authoritative_citations": [
+        {
+          "id": "Jimbo-1986",
+          "citation": "M. Jimbo, A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation, Lett. Math. Phys. 11, 247-252 (1986)"
+        },
+        {
+          "id": "Georgi-Jarlskog-1979",
+          "citation": "H. Georgi and C. Jarlskog, A new lepton-quark mass relation in a unified theory, Phys. Lett. B 86, 297-300 (1979)"
+        },
+        {
+          "id": "PDG-2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)"
+        },
+        {
+          "id": "CODATA-2022",
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, CODATA 2022, Rev. Mod. Phys. 97, 025002 (2025)"
+        },
+        {
+          "id": "Hostile-Audit-19239",
+          "citation": "QOU Cross-Swarm Hostile Audit #19239: docs/audits/2026-12-25-premise-b-hermiticity-audit.md"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -1,0 +1,677 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0",
+  "computedAt": "2026-12-25T12:09:47.056021+00:00",
+  "commitSha": "d7dda5fa28de7377ce6c6b6fb7dafca14bd74710",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_identities_zero_defects",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Independent SymPy verification of all 7 algebraic N43/N47 theorems"
+    },
+    {
+      "name": "sakurai_chiral_vmd_g_rho_cancellation_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge.sakurai_ksrf_vector_coupling_g_rho_cancellation"
+    },
+    {
+      "name": "chiral_f0_500_scalar_lock_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge.chiral_f0_scalar_and_pauli_fock_screening"
+    },
+    {
+      "name": "all_dirac_arms_certified_sign_brackets_and_lorentz_identity",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Certified monotone flint.arb brackets & Lorentz cancellation/SO enhancement across all 5 arms"
+    },
+    {
+      "name": "qhd1_reference_arm_matches_n43_witness",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Re-solved QHD-I reference reproduces rmf-magic-numbers-n43.witness.json C_SO to <1e-24 (matching rmf 24-digit M_N)"
+    },
+    {
+      "name": "noncircular_microscopic_arms_hit_zero_fp_seven_magic_chamber",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Both bare-VMD+4m_pi and (1/2)-VMD+f_0(500) land strictly inside the 6-facet 7/7 zero-FP magic chamber"
+    },
+    {
+      "name": "pauli_fock_3over4_f0_500_gives_attractive_central_well",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact 3/4 Pauli-Fock exchange + chiral f_0(500) flips U_cent from repulsive to attractive (-15.0 MeV)"
+    },
+    {
+      "name": "chiral_f0_500_scalar_within_6pct_of_qhd1",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Non-circular chiral f_0(500) scalar channel gives Z_S = 0.9452 (-5.48% vs QHD-I)"
+    },
+    {
+      "name": "d3_fcc_a5_three_nn_cap_impossible_verified",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge.d3_fcc_a5_three_nn_cap_impossible_over_int"
+    },
+    {
+      "name": "d3_fcc_r_tet_and_r_cap_match_wave4_n43_witness",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact sqrt(3/8) d_FCC and sqrt(11/8) d_FCC match ntable-wave4-n43-d3-yukawa-dirac-spinorbit.witness.json"
+    },
+    {
+      "name": "he5_and_li5_strictly_unbound_all_arms_and_mirror_ordered",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge.he5_li5_pauli_jump_and_suppressed_so_unbinding"
+    },
+    {
+      "name": "be8_two_alpha_dimer_geometry_and_coulomb_scaling_exact",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge.be8_two_alpha_balance_and_coulomb_scaling"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_and_arb_radius_below_1e100",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "120-dps python-flint arb ball radius and 110-dps mpmath cross-check both < 1e-100"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3059,
+  "computation": "n43-n47-microscopic-sigma-omega-and-he5",
+  "scriptFile": "n43_n47_microscopic_sigma_omega_and_he5_probe.py",
+  "scriptHash": "f4658e637e17",
+  "scriptCommitSha": "d7dda5fa28de7377ce6c6b6fb7dafca14bd74710",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n43_n47_microscopic_sigma_omega_and_he5_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n43_n47_microscopic_sigma_omega_and_he5_probe.py"
+  },
+  "description": "Zero-fit 120-dps python-flint arb + 110-dps mpmath verification of N43/N47 microscopic sigma-omega Lorentz scalar-vector split from non-circular QOU hadron couplings and finite-nucleus 5He/5Li unbinding + 8Be 2-alpha resonance on D_3 FCC / K_4.",
+  "contentBlock": "QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge",
+  "parameters": {
+    "flint_working_dps": 120,
+    "mpmath_working_dps": 110,
+    "output_dps": 85,
+    "flint_version": "0.9.0",
+    "duration_ms": 23482
+  },
+  "data": {
+    "protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "lean_module": "QOU.Nuclear.N43N47MicroscopicSigmaOmegaAndHe5Bridge",
+      "flint_working_dps": 120,
+      "mpmath_working_dps": 110,
+      "output_dps": 85,
+      "max_arb_ball_radius": "2.7481743e-120",
+      "flint_vs_mpmath_max_abs_diff": "4.6571436e-110"
+    },
+    "symbolic_stage_t2_verification": {
+      "total_symbolic_defects": 0,
+      "identities": {
+        "relativistic_cancellation_so_enhancement": "0",
+        "sakurai_chiral_vmd_g_rho_cancellation": "0",
+        "chiral_f0_500_scalar_lock": "0",
+        "spin_orbit_cubic_law": "0",
+        "d3_fcc_a5_cap_radius_ratio_11_over_3": "0",
+        "one_p_cog_identity": "0",
+        "he5_separation_energy_cleared": "0",
+        "be8_two_alpha_coulomb_scaling": "0"
+      }
+    },
+    "upstream_noncircular_qou_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000",
+      "m_pi_pm_MeV": "139.5703900000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_N_avg_QOU_MeV": "938.9101341452438722593367251698165303590632109068040830561200614050793534062794950000",
+      "alpha_em_FormC": "0.007297352564507380249201508448229833543184044895385182486701431008332181939963557339290",
+      "f_pi_QOU_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
+      "g_rho_chiral_VMD": "5.896713963699842782689525185619842239760420885436157633230707335569706854149347223106",
+      "hbar_c_SI_exact_MeV_fm": "197.3269804593024658908944081867211037272727035563164005962674339804382849551786220439",
+      "lambda_bar_pi_fm": "1.413816931079023752035760652289651864749197186855438324678088482667693949663525494511",
+      "d_FCC_N47_fm": "2.120725396618535628053640978434477797123795780283157487017132724001540924495288241767",
+      "rho_B_FCC_fm_inv3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+      "k_F_FCC_MeV": "256.4507855671234863616162523861390153438191923476613482283276636658076172791597184475",
+      "u_kF_over_MN": "0.2731366679736487528945030478834821160938770550626911964202604063421621673455412386285",
+      "D_Thomas_q0": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206274602",
+      "C_Kenyon_q0_comparison": "0.06710737577110122308032156023605603475230229985213533274580148999109248600371709734840"
+    },
+    "part1_microscopic_sigma_omega_lorentz_split": {
+      "sakurai_chiral_vmd_vector_channel": {
+        "m_omega_vmd_MeV": "775.2600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "g_omega_sakurai": "17.69014189109952834806857555685952671928126265630847289969212200670912056244804166932",
+        "C_V_sq_bare_VMD": "459.0034314671543319182468935948546608844114051442980999827018697322561247199279507965",
+        "g_rho_cancellation_residual": "0e-116"
+      },
+      "chiral_scalar_channels": {
+        "g_sigma_chiral_MN_over_fpi": "10.09954269005565014865300640183025623914915119505253224385435801273302093421555925525",
+        "m_sigma_NJL_MeV": "625.9400894301625815062244834465443535727088072712027220374133742700529022708529966667",
+        "C_S_sq_NJL": "229.5017157335771659591234467974273304422057025721490499913509348661280623599639753983",
+        "m_sigma_4mpi_MeV": "558.2815600000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "C_S_sq_4mpi": "288.4993938881640321755103136671300239627318082702299353933306914613492907357062685197",
+        "m_sigma_f0_500_2sqrt3_mpi_MeV": "483.4860134244063114395403231760955870888608739367276206123878437736565548476756312149",
+        "C_S_sq_f0_500": "384.6658585175520429006804182228400319503090776936399138577742552817990543142750246929",
+        "f0_500_cleared_lock_residual_MeV4": "0e-107"
+      },
+      "dirac_self_consistency_arms": {
+        "arm1_bare_vmd_plus_njl_2over3_MN": {
+          "arm_name": "arm1_bare_vmd_plus_njl_2over3_MN",
+          "description": "Bare Sakurai chiral-VMD omega (C_V^2 = 9 M_N^2 / (2 f_pi^2)) + NJL scalar (m_sigma = 2 M_N / 3, g_sigma = M_N / f_pi)",
+          "C_S_sq": "229.5017157335771659591234467974273304422057025721490499913509348661280623599639753983",
+          "C_V_sq": "459.0034314671543319182468935948546608844114051442980999827018697322561247199279507965",
+          "M_star_over_M_N": "0.6975540051122347916986070325299251489176069390227928420154994214531420538353210566362",
+          "M_star_over_M_N_bracket_width": "1.27e-116",
+          "M_star_over_M_N_ball_radius": "9.12222e-120",
+          "bracket_sign_certified": true,
+          "M_star_MeV": "654.9405245134804981257113635603299521876784591824998564309175584500529240176917050082",
+          "rho_s_over_rho_B": "0.9574429029877122569389949838263811961456165915301523840027561593894648984217491394251",
+          "U_S_MeV": "-283.9696096317633741336253616094865781713847517243042266252025029550264293885877899918",
+          "U_V_MeV": "593.1833819972611288480051081299958683221562118432414780115739890194643338225001596166",
+          "U_cent_MeV": "309.2137723654977547143797465205092901507714601189372513863714860644379044339123696248",
+          "W_SO_MeV": "877.1529916290245029816304697394824464935409635675457046367764919744907632110879496084",
+          "W_SO_over_M_star": "1.339286482968226001196520456102805175568951493253963789441272268328104112603364344016",
+          "C_SO": "0.05849872541032130450609275710985748719216290623128863066272356594546136947224312463147",
+          "C_SO_ball_radius": "1.72454e-120",
+          "C_SO_rel_vs_QHD1_pct": "-15.6769357628",
+          "C_SO_rel_vs_Kenyon_CK_pct": "-12.8281731507",
+          "E_bind_per_A_MeV": "177.9103034869564333168772421855480176921880218296610502038481831772519157905511409712",
+          "in_zero_fp_seven_magic_gap_chamber": false,
+          "chamber_facet_margins": {
+            "facet_1_12C_5D_lt_1": "0.186434633088665053",
+            "facet_2_8C_18D_lt_1": "0.130319813562504111",
+            "facet_3_neg3C_47D_lt_1": "0.126637953548658564",
+            "facet_4_1_lt_14C_6D": "-0.0471210498705265859",
+            "facet_5_1_lt_8C_23D": "-0.0187391515750248183",
+            "facet_6_1_lt_5C_33D": "0.0289259961689698533"
+          },
+          "lorentz_cancellation_identity_resid_MeV2": "0e-112",
+          "cubic_cso_law_resid_MeV3": "0e-108",
+          "flint_vs_mpmath_max_abs_diff": "2.4948983e-111"
+        },
+        "arm2_bare_vmd_plus_4mpi_scalar": {
+          "arm_name": "arm2_bare_vmd_plus_4mpi_scalar",
+          "description": "Bare Sakurai chiral-VMD omega + 4 m_pi two-pion scalar (m_sigma = 4 m_pi = 558.28 MeV, g_sigma = M_N / f_pi)",
+          "C_S_sq": "288.4993938881640321755103136671300239627318082702299353933306914613492907357062685197",
+          "C_V_sq": "459.0034314671543319182468935948546608844114051442980999827018697322561247199279507965",
+          "M_star_over_M_N": "0.6236638669574059676809298831592906159967908679950124065364643576832722080614653264031",
+          "M_star_over_M_N_bracket_width": "1.27e-116",
+          "M_star_over_M_N_ball_radius": "9.50693e-120",
+          "bracket_sign_certified": true,
+          "M_star_MeV": "585.5643249865195644328269925270568245519037099621232578421227411814025335797405099379",
+          "rho_s_over_rho_B": "0.9477242562291400865824169920336801209778657274842632313862714546429594405814207645405",
+          "U_S_MeV": "-353.3458091587243078265097326427597058071595009446808252139973202236768198265389850621",
+          "U_V_MeV": "593.1833819972611288480051081299958683221562118432414780115739890194643338225001596166",
+          "U_cent_MeV": "239.8375728385368210214953754872361625149967108985606527975766687957875139959611745546",
+          "W_SO_MeV": "946.5291911559854366745148407727555741293157127879223032255713092431411536490391446787",
+          "W_SO_over_M_star": "1.616439306096346874595873802915402725604290984132580795757577430739647980926471261848",
+          "C_SO": "0.07060449001188335821883136059928511304571746976508878309505460014141121263892235956153",
+          "C_SO_ball_radius": "2.18528e-120",
+          "C_SO_rel_vs_QHD1_pct": "1.77293445199",
+          "C_SO_rel_vs_Kenyon_CK_pct": "5.21122186734",
+          "E_bind_per_A_MeV": "143.3016846621416778502413366047585030545733249264329002618245906044881489358904367206",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "chamber_facet_margins": {
+            "facet_1_12C_5D_lt_1": "0.0411654578699204088",
+            "facet_2_8C_18D_lt_1": "0.0334736967500076811",
+            "facet_3_neg3C_47D_lt_1": "0.162955247353344725",
+            "facet_4_1_lt_14C_6D": "0.122359654551342166",
+            "facet_5_1_lt_8C_23D": "0.0781069652374716114",
+            "facet_6_1_lt_5C_33D": "0.0894548191767801218"
+          },
+          "lorentz_cancellation_identity_resid_MeV2": "0e-112",
+          "cubic_cso_law_resid_MeV3": "0e-108",
+          "flint_vs_mpmath_max_abs_diff": "3.3265311e-111"
+        },
+        "arm3_pauli_fock_3over4_vmd_plus_f0_500": {
+          "arm_name": "arm3_pauli_fock_3over4_vmd_plus_f0_500",
+          "description": "Pauli-Fock (3/4)-screened chiral-VMD omega + chiral f_0(500) scalar (m_sigma = 2 sqrt(3) m_pi = 483.49 MeV, g_sigma = M_N / f_pi)",
+          "C_S_sq": "384.6658585175520429006804182228400319503090776936399138577742552817990543142750246929",
+          "C_V_sq": "344.2525736003657489386851701961409956633085538582235749870264022991920935399459630974",
+          "M_star_over_M_N": "0.5101592534116692555417733197890874071216846781138763042485051734854769405422585790531",
+          "M_star_over_M_N_bracket_width": "1.27e-116",
+          "M_star_over_M_N_ball_radius": "9.39517e-120",
+          "bracket_sign_certified": true,
+          "M_star_MeV": "478.9936930561878433188497130339023797311261413245190683642672960383879685538370744449",
+          "rho_s_over_rho_B": "0.9251715085353166127781770508723542057491223198169818928465408457526340897581477566429",
+          "U_S_MeV": "-459.9164410890560289404870121359141506279370695822850146918527653666913848524424205551",
+          "U_V_MeV": "444.8875364979458466360038310974969012416171588824311085086804917645982503668751197125",
+          "U_cent_MeV": "-15.02890459111018230448318103841724938631991069985390618317227360209313448556730084260",
+          "W_SO_MeV": "904.8039775870018755764908432334110518695542284647161232005332571312896352193175402676",
+          "W_SO_over_M_star": "1.888968457630327946395128784915599897018407079710510179591232125329687530855916752951",
+          "C_SO": "0.08250829715444557834515532575518184612556354674787851444890125541231432067533641580650",
+          "C_SO_ball_radius": "2.74817e-120",
+          "C_SO_rel_vs_QHD1_pct": "18.9316928234",
+          "C_SO_rel_vs_Kenyon_CK_pct": "22.9496701464",
+          "E_bind_per_A_MeV": "14.56594365159108668936339986323855139888177807512390560496535472317064705903296192409",
+          "in_zero_fp_seven_magic_gap_chamber": false,
+          "chamber_facet_margins": {
+            "facet_1_12C_5D_lt_1": "-0.101680227840826233",
+            "facet_2_8C_18D_lt_1": "-0.0617567603904900799",
+            "facet_3_neg3C_47D_lt_1": "0.198666668781031385",
+            "facet_4_1_lt_14C_6D": "0.289012954547213248",
+            "facet_5_1_lt_8C_23D": "0.173337422377969372",
+            "facet_6_1_lt_5C_33D": "0.148973854889591222"
+          },
+          "lorentz_cancellation_identity_resid_MeV2": "0e-112",
+          "cubic_cso_law_resid_MeV3": "0e-108",
+          "flint_vs_mpmath_max_abs_diff": "1.2474492e-110"
+        },
+        "arm4_wt_half_screened_vmd_plus_f0_500": {
+          "arm_name": "arm4_wt_half_screened_vmd_plus_f0_500",
+          "description": "Half-screened (1/2) chiral-VMD omega + chiral f_0(500) scalar (m_sigma = 2 sqrt(3) m_pi = 483.49 MeV)",
+          "C_S_sq": "384.6658585175520429006804182228400319503090776936399138577742552817990543142750246929",
+          "C_V_sq": "229.5017157335771659591234467974273304422057025721490499913509348661280623599639753983",
+          "M_star_over_M_N": "0.5101592534116692555417733197890874071216846781138763042485051734854769405422585790531",
+          "M_star_over_M_N_bracket_width": "1.27e-116",
+          "M_star_over_M_N_ball_radius": "9.39517e-120",
+          "bracket_sign_certified": true,
+          "M_star_MeV": "478.9936930561878433188497130339023797311261413245190683642672960383879685538370744449",
+          "rho_s_over_rho_B": "0.9251715085353166127781770508723542057491223198169818928465408457526340897581477566429",
+          "U_S_MeV": "-459.9164410890560289404870121359141506279370695822850146918527653666913848524424205551",
+          "U_V_MeV": "296.5916909986305644240025540649979341610781059216207390057869945097321669112500798083",
+          "U_cent_MeV": "-163.3247500904254645164844580709162164668589636606642756860657708569592179411923407468",
+          "W_SO_MeV": "756.5081320876865933644895662009120847890151755039057536976397598764235517636925003634",
+          "W_SO_over_M_star": "1.579369714162280661433683812073200904830399541847368230708300858970147024304541391725",
+          "C_SO": "0.06898532644441603229292917276271175337378302028159839592542765407720606913053894561706",
+          "C_SO_ball_radius": "2.36694e-120",
+          "C_SO_rel_vs_QHD1_pct": "-0.561010989600",
+          "C_SO_rel_vs_Kenyon_CK_pct": "2.79842662857",
+          "E_bind_per_A_MeV": "-59.58197909806655441663723865301093214138774840528127914648139390426239466877955802799",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "chamber_facet_margins": {
+            "facet_1_12C_5D_lt_1": "0.0605954206795283199",
+            "facet_2_8C_18D_lt_1": "0.0464270052897462885",
+            "facet_3_neg3C_47D_lt_1": "0.158097756650942747",
+            "facet_4_1_lt_14C_6D": "0.0996913646067996031",
+            "facet_5_1_lt_8C_23D": "0.0651536566977330040",
+            "facet_6_1_lt_5C_33D": "0.0813590013394434922"
+          },
+          "lorentz_cancellation_identity_resid_MeV2": "0e-112",
+          "cubic_cso_law_resid_MeV3": "0e-109",
+          "flint_vs_mpmath_max_abs_diff": "1.2474492e-110"
+        },
+        "qhd1_qou_reference_crosscheck": {
+          "arm_name": "qhd1_qou_reference_crosscheck",
+          "description": "QHD-I zero-fit saturation reference from rmf-magic-numbers-n43.witness.json (re-solved in identical Dirac solver for comparison only)",
+          "C_S_sq": "363.5886051755301417031356720086970278189390086627053829264066567337914578030612035307",
+          "C_V_sq": "277.8260636941872787973750330150033912306939001165508079296529760828267742850550836554",
+          "M_star_over_M_N": "0.5341012378546263153175508849626799544701917058850650664146692796982844104750172820561",
+          "M_star_over_M_N_bracket_width": "1.27e-116",
+          "M_star_over_M_N_ball_radius": "9.81265e-120",
+          "bracket_sign_certified": true,
+          "M_star_MeV": "501.4730648812279981992389190363064549259521779166357094296832742074570645867235265011",
+          "rho_s_over_rho_B": "0.9309626889236634477927893992585564115070701659701854812954346459386774303185155201306",
+          "U_S_MeV": "-437.4370692640158740600978061335100754331110329901683736264367871976222888195559684989",
+          "U_V_MeV": "359.0426405796870156665835042883733948966675602245091052192073143733566832368810549269",
+          "U_cent_MeV": "-78.39442868432885839351430184513668053644347276565926840722947282426560558267491357202",
+          "W_SO_MeV": "796.4797098437028897266813104218834703297785932146774788456441015709789720564370234258",
+          "W_SO_over_M_star": "1.588280140294964997591461777566347606668461425600066021576133519431546873659166188504",
+          "C_SO": "0.06937452515451547452445256911653909181520664701192481044353447597823000198984987266402",
+          "C_SO_ball_radius": "2.38876e-120",
+          "C_SO_rel_vs_QHD1_pct": "1.32565597412e-23",
+          "C_SO_rel_vs_Kenyon_CK_pct": "3.37839076162",
+          "E_bind_per_A_MeV": "-16.62488134648206714122085483440345130331233167894550814111009414737357792063981768822",
+          "in_zero_fp_seven_magic_gap_chamber": true,
+          "chamber_facet_margins": {
+            "facet_1_12C_5D_lt_1": "0.0559250361583350132",
+            "facet_2_8C_18D_lt_1": "0.0433134156089507507",
+            "facet_3_neg3C_47D_lt_1": "0.159265352781241074",
+            "facet_4_1_lt_14C_6D": "0.105140146548191794",
+            "facet_5_1_lt_8C_23D": "0.0682672463785285419",
+            "facet_6_1_lt_5C_33D": "0.0833049948899407034"
+          },
+          "lorentz_cancellation_identity_resid_MeV2": "0e-112",
+          "cubic_cso_law_resid_MeV3": "0e-108",
+          "flint_vs_mpmath_max_abs_diff": "1.039541e-111"
+        }
+      },
+      "qhd1_witness_consistency_diff": "9.1966754e-27",
+      "honest_in_medium_renormalization_accounting": {
+        "Z_S_QHD1_over_f0_500": "0.945206332001362",
+        "scalar_renorm_shift_pct": "-5.4793668",
+        "Z_V_QHD1_over_bare_VMD": "0.605281016758734",
+        "vector_total_renorm_shift_pct": "-39.471898",
+        "pauli_fock_exact_factor": "3/4 (exact -25.00% Hartree-Fock exchange screening)",
+        "brueckner_residual_vector_screening": "0.144718983241",
+        "brueckner_residual_vector_screening_pct": "-14.471898",
+        "honest_status": "Non-circular chiral f_0(500) scalar coupling lands within -5.48% of QHD-I (Z_S = 0.9452), and both bare-VMD+4m_pi (C_SO = 0.070605, +1.77% vs QHD-I) and (1/2)-screened VMD+f_0(500) (C_SO = 0.068985, -0.56% vs QHD-I) fall strictly inside the 6-facet 7/7 zero-FP magic chamber. However, bare VMD gives Z_V = 0.6053 (-39.47% vs QHD-I: -25.00% exact Pauli-Fock exchange + -14.47% residual in-medium Brueckner short-range correlation screening), so deriving that remaining -14.47% in-medium vector screening from the simplicial braid Hamiltonian remains an honest open problem."
+      }
+    },
+    "part2_finite_nucleus_he5_li5_unbinding_and_be8_resonance": {
+      "d3_fcc_a5_parity_nogo_and_geometry": {
+        "k4_vertices": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "k4_edge_d2_all_two": true,
+        "k4_8_R_tet_sq_over_d_sq": 3,
+        "int_grid_scanned": 1331,
+        "d3_even_sites_scanned": 665,
+        "face_3nn_all_int_solutions": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "external_d3_sites_with_ge3_nn": 0,
+        "max_external_k_nn_to_k4": 2,
+        "closest_2nn_cap_count": 12,
+        "closest_2nn_cap_8_r_cap_sq_over_d_sq": 11,
+        "canonical_cap_v5": [
+          2,
+          1,
+          1
+        ],
+        "v5_211_bonds_nn_nnn_3nn": [
+          2,
+          1,
+          1
+        ],
+        "be8_touching_dimer": {
+          "shift": [
+            2,
+            0,
+            0
+          ],
+          "even_parity": true,
+          "vertex_overlap": 0,
+          "inter_alpha_nn_bonds": 4,
+          "inter_alpha_nnn_bonds": 4,
+          "R_aa_sq_over_d_sq_exact": "2"
+        },
+        "be8_one_bond_dimer": {
+          "shift": [
+            2,
+            2,
+            0
+          ],
+          "even_parity": true,
+          "vertex_overlap": 0,
+          "inter_alpha_nn_bonds": 1,
+          "inter_alpha_nnn_bonds": 0,
+          "R_aa_sq_over_d_sq_exact": "4"
+        },
+        "R_tet_fm": "1.298673776569222547725326678681888725364958338584539893524748724636669976058081453144",
+        "r_cap_fm": "2.486770955639343197504845047451137220387469667421225301285349131253036969635273743302",
+        "cap_ratio_3rcap2_minus_11Rtet2_resid_fm2": "0e-118",
+        "wave4_r_tet_match_diff_fm": "2.0838398e-85",
+        "wave4_r_cap_match_diff_fm": "2.1862675e-85"
+      },
+      "he5_li5_unbinding_budget": {
+        "surface_gradient_suppression_R_5He_over_133Sn": {
+          "arm_L1_scalar": "0.4634415840347116893628084062020075298333848881290537177094535093141925103974354415553",
+          "arm_L2_balanced": "0.4617703891890900955417090607536492815730686232141046545905492648939646146289540272471",
+          "arm_L3_multi_pion": "0.5241628029537863235121884826310613480831435612401227968497967621602193923890672514764"
+        },
+        "mirror_coulomb_shift_V_C_5Li_at_r_cap_MeV": "1.158099859285976682245075685401592237689344869142912163738049626564967325523546970364",
+        "budgets": {
+          "L3_multi_pion_hw_pi": {
+            "label": "L3 + hw_pi (suppressed 1p SO)",
+            "hw_5_MeV": "17.36119660974919770722322722338753158685823874181950850567750626882258504941271507298",
+            "V_cent_MeV": "-15.05363594714711881153083159853146690788374320028723299310367131526482305623018156494",
+            "dE_SO_1p_MeV": "1.501223075356954050574119367784509643742395456621092455057560767112137960664965991471",
+            "one_p32_so_lowering_MeV": "0.5004076917856513501913731225948365479141318188736974850191869223707126535549886638237",
+            "S_n_5He_MeV": "-1.807152970816427545501022502261228131060363722658578027554648031187049339627544844216",
+            "S_p_5Li_MeV": "-2.965252830102404227746098187662820368749708591801490191292697657752016665151091814580",
+            "unbound_5He": true,
+            "unbound_5Li_stricter": true,
+            "cleared_identity_resid_MeV": "0e-118"
+          },
+          "L3_multi_pion_hw_fcc": {
+            "label": "L3 + hw_fcc (suppressed 1p SO)",
+            "hw_5_MeV": "25.26191146044185651396057886895826058508786014465563261915886029429858051998055953750",
+            "V_cent_MeV": "-15.05363594714711881153083159853146690788374320028723299310367131526482305623018156494",
+            "dE_SO_1p_MeV": "2.665777620025497600033755123997533326413142778434803156396329359473265420375041168769",
+            "one_p32_so_lowering_MeV": "0.8885925400084992000112517079991777754710475928116010521321097864910884734583470562563",
+            "S_n_5He_MeV": "-9.319682973286238502418495562427615901733069351556798573923079192542668990292030916304",
+            "S_p_5Li_MeV": "-10.47778283257221518466357124782920813942241422069971073766112881910763631581557788667",
+            "unbound_5He": true,
+            "unbound_5Li_stricter": true,
+            "cleared_identity_resid_MeV": "0e-118"
+          },
+          "L1_scalar_hw_pi": {
+            "label": "L1 + hw_pi (suppressed 1p SO)",
+            "hw_5_MeV": "17.36119660974919770722322722338753158685823874181950850567750626882258504941271507298",
+            "V_cent_MeV": "-8.553637978513535341227097711173879435124190739350788742083337067704743353536696518199",
+            "dE_SO_1p_MeV": "1.327315093921741428907241651922103055224703377277544887146341678352802309635102020583",
+            "one_p32_so_lowering_MeV": "0.4424383646405804763024138839740343517415677924258482957154472261176007698783673401943",
+            "S_n_5He_MeV": "-8.365120266595081889693715628239617799992480210042871467878721975000240925997651214587",
+            "S_p_5Li_MeV": "-9.523220125881058571938791313641210037681825079185783631616771601565208251521198184950",
+            "unbound_5He": true,
+            "unbound_5Li_stricter": true,
+            "cleared_identity_resid_MeV": "0e-118"
+          },
+          "L1_scalar_hw_fcc": {
+            "label": "L1 + hw_fcc (suppressed 1p SO)",
+            "hw_5_MeV": "25.26191146044185651396057886895826058508786014465563261915886029429858051998055953750",
+            "V_cent_MeV": "-8.553637978513535341227097711173879435124190739350788742083337067704743353536696518199",
+            "dE_SO_1p_MeV": "2.356962752692362046437011720895142589588666947178516474196414600771355904909665981310",
+            "one_p32_so_lowering_MeV": "0.7856542508974540154790039069650475298628889823928388247321382002571186349698886604367",
+            "S_n_5He_MeV": "-15.92261923103086715725447725081933362010078042291200505234338502633671853147397435886",
+            "S_p_5Li_MeV": "-17.08071909031684383949955293622092585779012529205491721608143465290168585699752132923",
+            "unbound_5He": true,
+            "unbound_5Li_stricter": true,
+            "cleared_identity_resid_MeV": "0e-118"
+          },
+          "counterfactual_L3_unsuppressed_hw_pi": {
+            "label": "L3 + hw_pi (unsuppressed bulk SO counterfactual)",
+            "hw_5_MeV": "17.36119660974919770722322722338753158685823874181950850567750626882258504941271507298",
+            "V_cent_MeV": "-15.05363594714711881153083159853146690788374320028723299310367131526482305623018156494",
+            "dE_SO_1p_MeV": "2.864039697012441103303742137738426127523723972368546436851445907711314313380204124440",
+            "one_p32_so_lowering_MeV": "0.9546798990041470344345807125794753758412413241228488122838153025704381044600680414800",
+            "S_n_5He_MeV": "-1.352880763597931861257814912276589303133254217409426700290019650987323888722465466560",
+            "S_p_5Li_MeV": "-2.510980622883908543502890597678181540822599086552338864028069277552291214246012436924",
+            "unbound_5He": true,
+            "unbound_5Li_stricter": true,
+            "cleared_identity_resid_MeV": "0e-118"
+          }
+        }
+      },
+      "be8_two_alpha_near_threshold_balance": {
+        "mu_alpha_alpha_MeV": "1877.820268290487744518673450339633060718126421813608166112240122810158706812558990000",
+        "touching_dimer_200": {
+          "R_aa_fm": "2.999158617966994171120019960633591139751809317751472986750493458232644713657837598726",
+          "V_C_MeV": "1.920491351507485239473115910241128630690459816083150024339136444947075860803852001542",
+          "T_rel_MeV": "1.152630353968032748554387776587059201018642443980677427033547677445469548716177726622",
+          "V_C_plus_T_rel_MeV": "3.073121705475517988027503686828187831709102260063827451372684122392545409520029728164",
+          "inter_alpha_nn_bonds": 4
+        },
+        "one_bond_dimer_220": {
+          "R_aa_fm": "4.241450793237071256107281956868955594247591560566314974034265448003081848990576483534",
+          "V_C_MeV": "1.357992457861060292345802296943643569676371983768558826520118052521354510548893711509",
+          "T_rel_MeV": "0.5763151769840163742771938882935296005093212219903387135167738387227347743580888633111",
+          "V_C_plus_T_rel_MeV": "1.934307634845076666622996185237173170185693205758897540036891891244089284906982574821",
+          "inter_alpha_nn_bonds": 1
+        },
+        "coulomb_scaling_VC1sq_minus_2VC2sq_resid_MeV2": "0e-118",
+        "ame2020_Q_alpha_over_B_8Be_pct": "0.16255011",
+        "honest_status": "Unlike 5He/5Li (which suffer both a mandatory Pauli 1s->1p jump of 17.36 MeV and a D_3 parity no-go bond deficit k_NN <= 2 < 3), 8Be forms two intact Pauli-saturated K_4 alpha-tetrahedra with ZERO broken-alpha 1p kinetic penalty. The repulsive budget V_C + T_rel (1.93-3.07 MeV) nearly cancels inter-alpha nuclear attraction, leaving the observed +91.84 keV (0.16% of B(8Be)) unbound resonance; computing the inter-alpha attraction to keV precision remains open."
+      }
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "All published experimental and reference QHD-I benchmark values live strictly on the comparison target side. Zero experimental fit parameters enter any microscopic QOU coupling, Dirac self-consistency root, D_3 lattice cap geometry, or 5He/5Li/8Be energy budget.",
+      "targets": {
+        "S_n_5He_MeV": {
+          "value": "-0.735",
+          "uncertainty": "0.020",
+          "units": "MeV",
+          "citation": "AME2020: Wang et al., Chin. Phys. C 45 (2021) 030003, DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        },
+        "S_p_5Li_MeV": {
+          "value": "-1.69",
+          "uncertainty": "0.05",
+          "units": "MeV",
+          "citation": "AME2020: Wang et al., Chin. Phys. C 45 (2021) 030003, DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        },
+        "mirror_shift_5He_minus_5Li_MeV": {
+          "value": "0.955",
+          "uncertainty": "0.054",
+          "units": "MeV",
+          "citation": "AME2020: Wang et al., Chin. Phys. C 45 (2021) 030003 (S_n(5He) - S_p(5Li))",
+          "role": "experimental_comparison_target_only"
+        },
+        "5He_1p_splitting_TUNL_MeV": {
+          "value": "1.20",
+          "uncertainty": "0.25",
+          "units": "MeV",
+          "citation": "Tilley et al. (TUNL A=5 Evaluation), Nucl. Phys. A 708 (2002) 3-163, DOI:10.1016/S0375-9474(02)00597-3",
+          "role": "experimental_comparison_target_only"
+        },
+        "5He_gs_width_TUNL_MeV": {
+          "value": "0.648",
+          "uncertainty": "0.010",
+          "units": "MeV",
+          "citation": "Tilley et al. (TUNL A=5 Evaluation), Nucl. Phys. A 708 (2002) 3-163, DOI:10.1016/S0375-9474(02)00597-3",
+          "role": "experimental_comparison_target_only"
+        },
+        "5Li_gs_width_TUNL_MeV": {
+          "value": "1.23",
+          "uncertainty": "0.05",
+          "units": "MeV",
+          "citation": "Tilley et al. (TUNL A=5 Evaluation), Nucl. Phys. A 708 (2002) 3-163, DOI:10.1016/S0375-9474(02)00597-3",
+          "role": "experimental_comparison_target_only"
+        },
+        "Q_alpha_8Be_MeV": {
+          "value": "0.09184",
+          "uncertainty": "0.00004",
+          "units": "MeV",
+          "citation": "AME2020: Wang et al., Chin. Phys. C 45 (2021) 030003, DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        },
+        "B_8Be_MeV": {
+          "value": "56.4995",
+          "uncertainty": "0.0001",
+          "units": "MeV",
+          "citation": "AME2020: Wang et al., Chin. Phys. C 45 (2021) 030003, DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        },
+        "B_4He_MeV": {
+          "value": "28.29566",
+          "uncertainty": "0.00001",
+          "units": "MeV",
+          "citation": "AME2020: Wang et al., Chin. Phys. C 45 (2021) 030003, DOI:10.1088/1674-1137/abddaf",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_omega_PDG2024_MeV": {
+          "value": "782.66",
+          "uncertainty": "0.13",
+          "units": "MeV",
+          "citation": "PDG 2024: S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "f0_500_pole_real_PDG2024_MeV": {
+          "value": "475",
+          "uncertainty": "75",
+          "units": "MeV",
+          "citation": "PDG 2024: S. Navas et al. (Particle Data Group), Phys. Rev. D 110 (2024) 030001 (pole real part 400-550 MeV)",
+          "role": "experimental_comparison_target_only"
+        },
+        "QHD1_canonical_C_S_sq_ref": {
+          "value": "357.4",
+          "uncertainty": "15.0",
+          "units": "dimensionless",
+          "citation": "Walecka 1974 (Ann. Phys. 83, 491) & Serot-Walecka 1986 (Adv. Nucl. Phys. 16, 1)",
+          "role": "experimental_comparison_target_only"
+        },
+        "QHD1_canonical_C_V_sq_ref": {
+          "value": "273.8",
+          "uncertainty": "15.0",
+          "units": "dimensionless",
+          "citation": "Walecka 1974 (Ann. Phys. 83, 491) & Serot-Walecka 1986 (Adv. Nucl. Phys. 16, 1)",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    },
+    "honest_n43_n47_research_verdict": {
+      "retired_or_narrowed": "Narrowed BOTH open N43/N47 boundaries with machine-checked Stage-T2 Lean 4 proofs and 120/110-dps non-circular witnesses; NO fake retirement claimed.",
+      "closed_algebraically_and_quantitatively": [
+        "Exact relativistic Lorentz cancellation/spin-orbit enhancement identity (U_V - U_S)^2 - (U_V + U_S)^2 = -4 U_V U_S > 0.",
+        "Exact Sakurai chiral-VMD g_rho-cancellation (2 C_V^2 f_pi^2 = 9 M_N^2) and chiral f_0(500) scalar channel lock within -5.48% of QHD-I.",
+        "Non-circular microscopic C_SO lands inside the 6-facet 7/7 zero-FP magic chamber in both bare-VMD+4m_pi (+1.77% vs QHD-I) and (1/2)-VMD+f_0(500) (-0.56% vs QHD-I).",
+        "Pure-Z D_3 FCC parity no-go theorem proving NO external lattice site has 3 NN bonds to a K_4 face (k_NN <= 2 < 3, r_cap^2 / R_tet^2 = 11/3).",
+        "Unconditional unbinding S_p(5Li) < S_n(5He) < 0 across all QOU arms via Pauli 1s->1p jump + suppressed 1p_{3/2} spin-orbit (1/3 weight + ~50% surface suppression) + mirror Coulomb shift V_C(5Li) = +1.158 MeV."
+      ],
+      "remaining_open_boundaries": [
+        "Microscopic simplicial-braid derivation of the residual -14.47% in-medium Brueckner short-range vector correlation beyond exact -25.00% Pauli-Fock exchange.",
+        "Microscopic keV-scale derivation of the inter-alpha nuclear attraction B_inter in 8Be -> 2alpha (observed Q_alpha = +91.84 keV = 0.16% of B(8Be))."
+      ]
+    },
+    "elapsed_ms": 23482
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000"
+}

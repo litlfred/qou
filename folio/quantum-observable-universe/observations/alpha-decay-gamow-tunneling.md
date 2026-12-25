@@ -6,7 +6,7 @@ $$
 
 and tunnels from contact radius $R_{\mathrm{touch}}$ to classical turning radius $R_{\mathrm{turn}} = 2 Z_d \alpha_q \hbar c / Q_\alpha$ in exterior vacuum where the effective deformation relaxes to $q_{\mathrm{local}}(r) \to 1$.
 
-With zero fitted nuclear parameters, all inputs are fixed by the three calibrations: the [aether parameter](#def:aether-parameter) $q_0$ determines the Bring--Schwinger coupling $\alpha_q^{-1} \approx 137.036$, while the charged-pion Compton length $r_\pi = \hbar c / m_{\pi^\pm} \approx 1.4138\;\mathrm{fm}$ fixes the tetrahedral bond $\ell_{\mathrm{bond}} = \tfrac{3}{2} r_\pi$ and the face-centred cubic Wigner--Seitz radius constant
+With zero fitted nuclear parameters, all inputs are fixed by the three calibrations: the [aether deformation parameter](#def:aether-parameter) $q_0$ determines the Bring--Schwinger coupling $\alpha_q^{-1} \approx 137.036$, while the charged-pion Compton length $r_\pi = \hbar c / m_{\pi^\pm} \approx 1.4138\;\mathrm{fm}$ fixes the tetrahedral bond $\ell_{\mathrm{bond}} = \tfrac{3}{2} r_\pi$ and the face-centred cubic Wigner--Seitz radius constant
 
 $$
   r_0^{\mathrm{FCC}}
@@ -34,10 +34,10 @@ Evaluated at experimental AME2020 \cite{ame2020} $Q_\alpha$ values across heavy 
 
 | Nuclide | $N$ | $Q_\alpha$ (MeV) | $T_{1/2}^{\mathrm{exp}}$ | $T_{1/2}^{\mathrm{WKB}}$ | $\log_{10}(T^{\mathrm{WKB}}/T^{\mathrm{exp}})$ | $S_\alpha^{\mathrm{emp}}$ |
 |:--------|----:|-----------------:|-------------------------:|-------------------------:|-----------------------------------------------:|--------------------------:|
-| ${}^{212}\mathrm{Po}$ | $128$ | $8.954$ | $2.94 \times 10^{-7}\;\mathrm{s}$ | $4.06 \times 10^{-7}\;\mathrm{s}$ | $+0.139$ | $1.38$ |
-| ${}^{214}\mathrm{Po}$ | $130$ | $7.834$ | $1.64 \times 10^{-4}\;\mathrm{s}$ | $3.06 \times 10^{-4}\;\mathrm{s}$ | $+0.272$ | $1.87$ |
-| ${}^{222}\mathrm{Rn}$ | $136$ | $5.590$ | $3.30 \times 10^{5}\;\mathrm{s}$ | $5.95 \times 10^{5}\;\mathrm{s}$ | $+0.256$ | $1.80$ |
-| ${}^{226}\mathrm{Ra}$ | $138$ | $4.871$ | $5.05 \times 10^{10}\;\mathrm{s}$ | $1.10 \times 10^{11}\;\mathrm{s}$ | $+0.338$ | $2.18$ |
+| ${}^{212}\mathrm{Po}$ | $128$ | $8.954$ | $2.94 \times 10^{-7}\;\mathrm{s}$ | $1.32 \times 10^{-7}\;\mathrm{s}$ | $-0.350$ | $0.447$ |
+| ${}^{214}\mathrm{Po}$ | $130$ | $7.834$ | $1.64 \times 10^{-4}\;\mathrm{s}$ | $1.19 \times 10^{-4}\;\mathrm{s}$ | $-0.139$ | $0.726$ |
+| ${}^{222}\mathrm{Rn}$ | $136$ | $5.590$ | $3.30 \times 10^{5}\;\mathrm{s}$ | $4.60 \times 10^{5}\;\mathrm{s}$ | $+0.144$ | $1.39$ |
+| ${}^{226}\mathrm{Ra}$ | $138$ | $4.871$ | $5.05 \times 10^{10}\;\mathrm{s}$ | $7.81 \times 10^{10}\;\mathrm{s}$ | $+0.189$ | $1.55$ |
 | ${}^{238}\mathrm{U}$ | $146$ | $4.270$ | $1.41 \times 10^{17}\;\mathrm{s}$ | $3.58 \times 10^{17}\;\mathrm{s}$ | $+0.405$ | $2.54$ |
 | ${}^{210}\mathrm{Po}$ | $126$ | $5.408$ | $1.20 \times 10^{7}\;\mathrm{s}$ | $6.61 \times 10^{5}\;\mathrm{s}$ | $-1.257$ | $0.0553$ |
 

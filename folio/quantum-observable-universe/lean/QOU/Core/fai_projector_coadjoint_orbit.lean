@@ -42,8 +42,8 @@ sorry-free*:
   (`tr σ = 0`) and `fai_projector_sigma_det` (`det σ = −¼`); the
   eigenvalue ordering is resolved by a `u = U` / `u = U·swap` case
   split.  The identification `ℙ(V) ≅ G/T` with the whole orbit, a closed
-  coadjoint orbit, is not proved here; it is the conjecture block
-  `conj:fai-projector-coadjoint-orbit-conjecture`.
+  coadjoint orbit, is not proved here; it is
+  `thm:fai-projector-coadjoint-orbit-full`.
 - **Block declaration**: `fai_projector_involution_and_orbit` states both
   items in one theorem and is the block's `lean.ref`.
 -/
@@ -180,7 +180,7 @@ theorem fai_projector_sigma_det {R : Type*} [Field R] [CharZero R]
     `σ₀ = ½·diag(1, −1)`.  Hence the `σ`-image of `ℙ(V)` is one
     `U(2)`-adjoint orbit (the `.md` lemma's second item). That `σ`
     identifies `ℙ(V) ≅ G/T` with the whole orbit is not proved here
-    (conjecture block `conj:fai-projector-coadjoint-orbit-conjecture`).
+    (see `thm:fai-projector-coadjoint-orbit-full`).
 
     Proof (spectral theorem, no `sorry`).  By `Matrix.IsHermitian.spectral_theorem`,
     `ρ = U · diagonal(eigenvalues) · U⋆` with `U` unitary, so

@@ -46,7 +46,6 @@ import sys
 
 import mpmath as mp
 
-mp.mp.dps = 50
 
 from qou_substrate.constants import q_at  # noqa: E402
 
@@ -72,6 +71,11 @@ def ratio_balanced(N: int) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     checks: list[tuple[str, bool, str]] = []
 
     print("[1] balanced closed form vs the three values reported on #6826")

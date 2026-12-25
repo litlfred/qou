@@ -16,8 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braid-stiffness-damping",
     "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
-    "papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain",
-    "papers/quantum-observable-universe/blocks/rem-kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark"
+    "papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-stiffness-damping",
   "cites": [

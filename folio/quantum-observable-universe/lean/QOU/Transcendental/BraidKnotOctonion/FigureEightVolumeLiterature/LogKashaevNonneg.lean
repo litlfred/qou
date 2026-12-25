@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 
 /-!
 # `FigureEightVolumeLiterature`, step 1 of 2: `log_kashaev_nonneg`

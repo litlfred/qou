@@ -1,0 +1,12 @@
+exact  cap 140: breakpoints 37984, 7/7 runs [], best 3 at C=-0.246252 [2, 8, 14, 28, 70, 76, 106]
+exact  cap 168: breakpoints 37984, 7/7 runs [], best 3 at C=-0.242192 [2, 8, 14, 28, 70, 76, 106]
+exact  cap 184: breakpoints 37984, 7/7 runs [], best 3 at C=-0.242192 [2, 8, 14, 28, 70, 76, 106]
+linear cap 140: breakpoints 22188, 7/7 runs [], best 3 at C=-0.333333 [2, 6, 8, 14, 28, 62, 90]
+linear cap 168: breakpoints 22188, 7/7 runs [], best 3 at C=-0.298116 [2, 6, 8, 14, 28, 90, 160]
+linear cap 184: breakpoints 22188, 7/7 runs [], best 3 at C=-0.295622 [2, 6, 8, 14, 28, 90, 160]
+predictions: {'P13_no_C_gives_7_of_7': True, 'P14_exact_best_at_most_5': True}
+✓ Witness: so-source-hunt-r2.witness.json  (1 assertions, all passed)
+
+real	3m19.171s
+user	3m18.258s
+sys	0m0.309s

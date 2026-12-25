@@ -105,15 +105,15 @@ from qbeta_utils import (  # noqa: E402
 
 
 def main() -> None:
-    # Adopt the canonical package precision policy: mp.dps = COMPUTE_DPS,
-    # serialization via fmt() at OUTPUT_DPS, guard digits as configured.
+    # Adopt the canonical package precision policy (COMPUTE_DPS,
+    # serialization via fmt() at OUTPUT_DPS, guard digits as configured).
     eff_dps = set_compute_dps()
     from qou_substrate.precision import OUTPUT_DPS, PRECISION_GUARD
 
     print("=" * 72)
     print("Δτ_M_canonical at the explicit √q-bearing instance — q₀ evaluation")
     print("=" * 72)
-    print(f"effective compute mp.dps = {eff_dps}  (output dps = {OUTPUT_DPS}, "
+    print(f"effective compute precision = {eff_dps} dps  (output dps = {OUTPUT_DPS}, "
           f"guard = {PRECISION_GUARD})")
 
     # ── q anchors, both derived at full compute precision ──
@@ -228,7 +228,7 @@ def main() -> None:
         expected=1.0,
     )
 
-    out = wn.save()
+    out = wn.save({"q0Anchor": "comparison", "q0AnchorReason": "evaluates at both q_at (proton) and q_muon_at (muon) on purpose (qou-6irj)"})
     print(f"\nWitness written: {out.name}")
 
 

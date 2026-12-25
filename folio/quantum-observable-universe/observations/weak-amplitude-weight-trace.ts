@@ -15,7 +15,9 @@ export default conjecture({
     "def:nucleon-elements-gamma-gamma-base",
     "def:sector-labelled-mass",
   ],
+  cites: ["wick-wightman-wigner1952", "itoh2015-q-schur-weyl", "mathas-soriano2006", "bichon-derijdt-vaes2006"],
   authorNotes: [
+    { kind: "note", date: "2026-12-18", body: "Owner card 2026-12-18 \"Draft PR: Lean, audit, refs\". Premise N as superselection: a definite-charge functional factors through one weight sector (QOU.Nuclear.NPPremiseNSuperselection.sector_support), the charge symmetry Θ = Δ·F·ρ swaps the nucleon sectors and inverts K (QOU.Nuclear.NPChargeSymmetryTheta), a tracial functional on End(W) is c·trace (QOU.Nuclear.NPSectorTracialState). Open owner choice: K⊗³ in the observable or in the density; with the Haar/KMS state (BDV eq. 1.1) conditioned on charge the split is 0. Audit docs/audits/2026-12-18-np-conditional-attacks.md." },
     {
       kind: "status",
       date: "2026-12-14",

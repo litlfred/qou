@@ -32,7 +32,7 @@ export default conjecture({
     // downstream saw it, so no rename pass and no validator ever touched it.
     //
     // The archimedean provenance is real and worth keeping, so it moves to
-    // the field that carries it here (cf. brings-surface/archimedean-leptons.ts,
+    // the field that carries it here (cf. particles-defined/archimedean-leptons.ts,
     // which tags it the same way). `lean.ref` still points at
     // QOU.Archimedean.baryonProductFromAlt. qou #5115 / beans `qou-j3m4`.
     "archimedean-universe",

@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "hertzog2026",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 575,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-2512.16980v1/arxiv-2512.16980v1.pdf"
+        },
+        "id": "hertzog2026",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-2512.16980v1. Source: https://arxiv.org/abs/2512.16980. Owner upload 2026-12-18; copy held in litlfred/qou-private library/arxiv-2512.16980v1/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Review after the final FNAL Muon g-2 result (124 ppb) and the second Theory Initiative White Paper: the experimental campaign, the SM prediction (which needs about a fourfold improvement), and what a sub-124-ppb experiment would need. Comparison-boundary source for QOU's muon g-2 audit (PR 15587) and the 211 ppb m_mu gap; numbers stay out of proofs.",
+          "keyResults": [
+            {
+              "locator": "Sec. 1, abstract",
+              "statement": "The final FNAL measurement reaches 124 ppb; the SM prediction must improve by a factor of about four to match it."
+            },
+            {
+              "locator": "Secs. 3-4",
+              "statement": "Status of the hadronic vacuum polarisation (data-driven versus lattice) and light-by-light contributions after White Paper 2."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "compute-check",
+              "rationale": "Comparison boundary for the muon g-2 audit (PR 15587): final FNAL 124 ppb and the White Paper 2 SM status. Never a proof input."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-25T14:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

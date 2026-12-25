@@ -64,9 +64,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qbeta_utils import c3_target_at  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from substrate import codata_constants as C  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()
 ME = mp.mpf(str(C.M_E_MEV))
 QCOD = mp.mpf(str(C.Q_BETA_MEV))
 with mp.workdps(60):
@@ -105,7 +106,7 @@ def main() -> int:
     # ---- [A1] the magnitude IS the anchor-offset ratio near the S-zero --------
     print("\n [A1] what the magnitude actually IS: the anchor-offset ratio near S=0")
     dSdq = (S_pr - S_mu) / (q_pr - q_mu)
-    q_star = mp.findroot(S, (q_pr + q_mu) / 2)     # the S-channel zero crossing
+    q_star = mp.findroot(S, (q_pr + q_mu) / 2)     # the S-channel zero crossing ; measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     off_ratio = (q_pr - q_star) / (q_mu - q_star)
     a1_resid = abs(S_pr / S_mu - off_ratio) / abs(S_pr / S_mu)
     print(f"      dS/dq ≈ {mp.nstr(dSdq,6)}  (hypersensitive: the ~1e-8 q-gap is amplified)")

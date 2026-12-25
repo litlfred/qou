@@ -11,7 +11,7 @@ import Mathlib.Tactic
   The Δ_λ binding residual's bar-ODD (isovector) part `b·T₃` is the **chiral
   residue** of the categorical mass (`QOU.WedderburnMass.chirality_residue_mass_term`'s
   `mass_chiral`), homed on the Bring surface via the Reeb involution `ξ ↦ −ξ`
-  (`brings-surface/archimedean-chirality.md`) and the A₅ Galois `√5 ↦ −√5` twist.
+  (`particles-defined/archimedean-chirality.md`) and the A₅ Galois `√5 ↦ −√5` twist.
   This file formalizes that the binding isovector closure is **downstream of the
   SAME keystone chiral datum** — the per-writhe weight `κ` IS the chiral-residue
   weight of the W_λ measure, whose value routes to `BWVacuumRowIsHecke`.

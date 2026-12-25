@@ -1,0 +1,154 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T08:27:48.696157+00:00",
+  "commitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_and_gls_antiderivative_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUInnerRadiativeDeltaRV (SymPy exact algebraic & antiderivative verification)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_below_1e_minus_84",
+      "computed": "1.7212817e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (with mp.workdps(110)) cross-check for delta_rv^QOU"
+    },
+    {
+      "name": "elastic_born_closed_form_matches_flint_acb_ball_below_1e_minus_90",
+      "computed": "0e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "QOUInnerRadiativeDeltaRV.born_rational_kernel_even_odd_split vs flint.acb.integral"
+    },
+    {
+      "name": "strict_qou_inner_radiative_scale_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUInnerRadiativeDeltaRV.qou_inner_radiative_scale_hierarchy"
+    },
+    {
+      "name": "pqcd_gls_strictly_lowers_axial_box_below_free_parton",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUInnerRadiativeDeltaRV.pqcd_gls_strictly_lowers_axial_box"
+    },
+    {
+      "name": "qou_delta_rv_within_1sigma_of_seng2018_comparison_boundary",
+      "computed": "0.336071549694",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Comparison-boundary check vs Seng, Gorchtein, Patel & Ramsey-Musolf (2018) PRL 121, 241804: 0.02467 +/- 0.00022"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 280,
+  "computation": "qou-inner-radiative-correction-delta-rv",
+  "scriptFile": "qou_inner_radiative_correction_delta_rv_probe.py",
+  "scriptHash": "f86b1c56c667",
+  "scriptCommitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_inner_radiative_correction_delta_rv_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_inner_radiative_correction_delta_rv_probe.py"
+  },
+  "description": "Strangler Drain F25 (Part 1) — First-principles QOU universal EW log + QED RG resummation + Sakurai-VMD (rho, a1) non-perturbative + 3-loop running-QCD GLS gamma-W box inner weak radiative correction delta_rv^QOU without external dispersion inputs (110/85-dps)",
+  "data": {
+    "protocol": {
+      "strangler_gap_addressed": "F25",
+      "q0Anchor": "proton",
+      "work_dps": 110,
+      "out_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "uses_external_dispersive_delta_rv": false,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUInnerRadiativeDeltaRV.lean"
+    },
+    "symbolic_verification": {
+      "sirlin_charge_averaging_defect": 0,
+      "weinberg_vmd_two_pole_defect": 0,
+      "finite_mw_propagator_pf_defect": 0,
+      "born_even_odd_split_defect": 0,
+      "gls_3loop_running_qcd_antiderivative_defect": 0
+    },
+    "upstream_qou_certified_scales_85dps": {
+      "alpha_inv_0_QOU": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "alpha_inv_MZ_QOU": "128.9500129812185715175437613042354131709593190359908227998815636129736473630457531549",
+      "M_W_plancherel_QOU_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
+      "M_Z_QOU_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_p_QOU_GeV": "0.9382720894273242473639400000000000000000000000000000000000000000000000000000000000000",
+      "m_rho_ksrf_QOU_GeV": "0.8260706337852811059023903669278035558148559469251758336849144889244505666863284991016",
+      "m_a1_weinberg_QOU_GeV": "1.168240293777282799375280093534020205208660442961223738912034888956503529263802435543",
+      "sqrt_s0_SVZ_QOU_GeV": "1.387821635207907985944980292620353049605738265558080283157341637001563723275387997714",
+      "s0_SVZ_QOU_GeV2": "1.926048891151151627010664870114011730061947268682874582828400378393554062508373354607",
+      "alpha_s_MZ_QOU": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_at_sqrt_s0_nf4_QOU": "0.3070677009608447329547378395718862921349354026181117296968989281714006032670282194768",
+      "g_A_cloudy_bag_QOU": "1.265620779200000000000000000000000000000000000000000000000000000000000000000000000000",
+      "mu_S_isoscalar_QOU": "0.8835057800000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "inner_radiative_delta_rv_qou_85dps": {
+      "univ_ew_1L_3ln_MZ_mp": "0.01594604257376121579862689158600179749529145641420775148110260429952127928978881603661",
+      "univ_ew_1L_ln_MZ_MW": "0.0001468748843658126208912357610065823457876537340298252987341399039259687062989789694654",
+      "S_qed_RG_factor_mp_to_MZ": "1.022295253576540172565895808642895080365656162352417694428115121656040360832870534518",
+      "delta_HO_QED_RG_resummation": "0.001033863478191884834393286528226017038600887133474025786644982590011988446485446469549",
+      "delta_univ_ew_total": "0.01712678093631891325391141387523439687967999728171160256648172679345923644257324147563",
+      "I_born_vmd_closed_form": "0.7472964037465198949694585829263581087205276169263112659167772843580131828732357822216",
+      "I_born_closed_vs_flint_acb_err": "0e-100",
+      "two_box_VA_born_vmd": "0.002196908379751427054620161714878083244176451858416727256175781971452341547620868762548",
+      "two_box_VA_inelastic_vmd_rho_a1": "0.001046117221787327518713275132987419184818044387425962345402989456400865269075570909892",
+      "two_box_VA_pqcd_free_parton": "0.004714011242243855491139082729589602287860788402424280606501514084111613596550262918187",
+      "two_box_VA_pqcd_2L_GLS": "0.004385293161261246407495185342638250590064135760396002458369634076180846110677697425753",
+      "two_box_VA_pqcd_3L_GLS": "0.004374129203075019704833250267523577884129401262049341483292310781561449144787463581144",
+      "svz_vmd_vs_pqcd_continuity_rel_pct": "2.32970",
+      "box_VA_QOU_total_3L": "0.003808577402306887139083343557694540156561948753946015542435541104707327980741951626792",
+      "two_box_VA_QOU_total_3L": "0.007617154804613774278166687115389080313123897507892031084871082209414655961483903253584",
+      "delta_rv_QOU_2L_GLS": "0.02475509969911891423474003606573814989873862928795029462643013229749328936994737857382",
+      "delta_rv_QOU_total": "0.02474393574093268753207810099062347719280389478960363365135280900287389240405714472921"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Observed/external dispersion & lattice benchmarks strictly for comparison; NEVER fed into predictions.",
+      "seng_gorchtein_patel_ramsey_musolf_2018": "0.02467 +/- 0.00022 (PRL 121, 241804, 2018)",
+      "qou_rel_pct_vs_seng2018": "0.299699",
+      "qou_pull_sigma_vs_seng2018": "0.336072",
+      "seng2018_box_VA_total": "0.00379 +/- 0.00010 (PRL 121, 241804, 2018)",
+      "qou_box_VA_pull_sigma_vs_seng2018": "0.185774",
+      "seng2018_box_VA_born": "0.00106 +/- 0.00006 (PRL 121, 241804, 2018)",
+      "qou_box_born_pull_sigma_vs_seng2018": "0.640903",
+      "ma_et_al_lattice_2024": "0.02439 +/- 0.00019 (PRL 132, 041901, 2024)",
+      "qou_pull_sigma_vs_ma2024": "1.86282",
+      "cirigliano_et_al_2023": "0.02426 +/- 0.00032 (PLB 838, 137748, 2023)",
+      "qou_pull_sigma_vs_cirigliano2023": "1.51230",
+      "marciano_and_sirlin_2006": "0.02361 +/- 0.00038 (PRL 96, 032002, 2006)",
+      "qou_pull_sigma_vs_ms2006": "2.98404"
+    }
+  }
+}

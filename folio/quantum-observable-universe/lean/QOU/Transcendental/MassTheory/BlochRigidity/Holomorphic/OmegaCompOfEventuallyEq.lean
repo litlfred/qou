@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
+import QOU.Transcendental.MassTheory.BlochRigidity.Derivative.GammaNormSqEqMulIm
 import QOU.Transcendental.MassTheory.BlochRigidity.Growth
 import QOU.Transcendental.MassTheory.BlochRigidity.Vanishing
 import Mathlib.Analysis.NormedSpace.Connected

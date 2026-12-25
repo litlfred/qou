@@ -27,7 +27,10 @@ def main():
     vp = all((2 / mp.mpf(1)) * mp.exp(-2 * r) > 0 for r in [mp.mpf(i) / 10 for i in range(1, 60)])
     vpp = all(-4 * mp.exp(-2 * r) < 0 for r in [mp.mpf(i) / 10 for i in range(1, 60)])
     lit = 41 / mp.cbrt(3)
-    for dl, d in (("3/2", mp.mpf(3) / 2), ("d*", mp.mpf("1.4746198"))):
+    # d* from its producer, not a 7-digit paste (bean qou-q5pf).
+    dstar = mp.mpf(json.loads((_HERE.parent / "bond_length_d_derivation" / "bond-length-d.witness.json")
+                              .read_text())["d_star_R2"])
+    for dl, d in (("3/2", mp.mpf(3) / 2), ("d*", dstar)):
         for el, eps in (("m_pi", MPI), ("hbar_c/d", MPI / d)):
             w = hw(eps, d)
             mu = MPI * MN_OVER_MPI / 2

@@ -70,18 +70,18 @@ def main() -> int:
         "s-systematic; exact action needs 3d-index #3805). scope-(a); no fit.")
     wb.set_content_block("conj:faddeev-phi-b-quasiperiod")
     wb.add_data("saddle", "e^{i pi/3}")
-    wb.add_data("neg_Vpp", [float(mp.re(-Vpp)), float(mp.im(-Vpp))])
-    wb.add_data("torsion_modulus", float(abs(Vpp)))
-    wb.add_data("im_V_saddle", float(mp.im(V(zc))))
-    wb.add_data("vol_4_1_over_4pi", float(band_val))
-    wb.add_assertion("hessian_is_sqrt3_torsion", computed=torsion_err, expected=0.0,
-                     tolerance=1e-20, source="−V''(z*) = −3/2 + i√3/2, |−V''| = √3")
-    wb.add_assertion("im_V_is_vol_4_1", computed=vol_err, expected=0.0,
-                     tolerance=1e-20, source="Im V(z*) = Vol(4_1)")
-    wb.add_assertion("vol_over_4pi_in_odd_band", computed=in_band, expected=1.0,
-                     tolerance=0.5, source="Vol(4_1)/(4π)=0.16153 ∈ [0.147,0.168] (#3810)")
+    wb.add_data("neg_Vpp", [mp.nstr(mp.re(-Vpp), 50), mp.nstr(mp.im(-Vpp), 50)])
+    wb.add_data("torsion_modulus", mp.nstr(abs(Vpp), 50))
+    wb.add_data("im_V_saddle", mp.nstr(mp.im(V(zc)), 50))
+    wb.add_data("vol_4_1_over_4pi", mp.nstr(band_val, 50))
+    wb.add_assertion("hessian_is_sqrt3_torsion", computed=mp.nstr(torsion_err, 50), expected="0",
+                     tolerance="1e-20", source="−V''(z*) = −3/2 + i√3/2, |−V''| = √3")
+    wb.add_assertion("im_V_is_vol_4_1", computed=mp.nstr(vol_err, 50), expected="0",
+                     tolerance="1e-20", source="Im V(z*) = Vol(4_1)")
+    wb.add_assertion("vol_over_4pi_in_odd_band", computed="1" if in_band else "0", expected="1",
+                     tolerance="0.5", source="Vol(4_1)/(4π)=0.16153 ∈ [0.147,0.168] (#3810)")
     wb.save()
-    ok = torsion_err < 1e-20 and vol_err < 1e-20 and in_band
+    ok = torsion_err < mp.mpf("1e-20") and vol_err < mp.mpf("1e-20") and in_band
     print(f"\n  RESULT: {'ALL OK' if ok else 'CHECK'}")
     return 0 if ok else 1
 

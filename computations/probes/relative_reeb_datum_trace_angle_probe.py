@@ -32,9 +32,10 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 C = REPO / "computations"
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps()
 Yw = json.loads((C / "y-lambda-at-q0.witness.json").read_text(encoding="utf-8"))
 assert Yw["q0Anchor"] == "proton"
 
@@ -62,6 +63,11 @@ def load_atom(tag):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):

@@ -3,7 +3,7 @@
   qou — Is the machine-written Lean still what its generators write?
 
   Source of truth: this file. Story TOOLS T9 (bean qou-gl2k), modelled on
-  folio-assistant-sci/processes/content/atomic-mass-drift-check.bpmn. Open it
+  processes/content/atomic-mass-drift-check.bpmn. Open it
   in bpmn.io or any BPMN 2.0 tool.
 
   The check is the `lean-regenerate-check` Tool in tool-defs/, which runs

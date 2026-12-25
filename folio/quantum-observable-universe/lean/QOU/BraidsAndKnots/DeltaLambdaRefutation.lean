@@ -9,6 +9,7 @@ general-n): `Δ_λ = (-1)^{n(λ)}·dim V_λ`
 (`QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional`). The six ansätze refuted
 below (Frobenius co-Casimir, Demazure-fibre, LP-Plancherel, LP-Frobenius,
 crystal-graph, augmented Markov) did **not** fail on the value — they failed to derive
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 the many-body **MAGNITUDE** `r* ≈ 1.585` (which no per-block `Δ_λ` can supply; the
 missing term is super-pairwise, pairwise cap `ρ_A ≤ C(A,2)` proved in
 `QOU.MassTheory.exchangeDet_pow_two_le_four`). So the gate rule —

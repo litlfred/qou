@@ -1,0 +1,61 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "1d8972616435",
+          "ts": "62b27e554fb0",
+          "lean": "127172a2dd4e",
+          "lean_statement": "955c499c8bbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:32.697Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "rCheck_isEndo rests on the proved R-matrix intertwining rMat_E/F/Kp/Km; leg23 case uses the coassociative splitting rho3_E/F; transfer_commute_casimir is a real centralizer argument, not trivial."
+      },
+      {
+        "field_hash": {
+          "md": "1d8972616435",
+          "ts": "0804bd017a11",
+          "lean": "e6352eebd471",
+          "lean_statement": "c0df061ed65b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:14:42.422Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "Lean is non-definitional: Ř intertwining derived from rMat_E/F/Kp/Km (truncated q-exponential identities), three-site coassociative splitting rho3_E/F proved pointwise, inverses via isUnit_rCheck; no sorry, olean built."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1d8972616435",
+          "ts": "0804bd017a11",
+          "lean": "e6352eebd471",
+          "lean_statement": "c0df061ed65b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:14:38.068Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "Statement hypotheses (s unit, q=s², q−q⁻¹ unit, [k]! units k≤d via rOrder d d = d) and claims 1–2 match rCheck_isEndo/rCheck_commute_casimir, leg12/leg23_rCheck_isEndo and transfer_commute_casimir, which now ranges over Algebra.adjoin of Ř₁, Ř₂ and their Ring.inverse (units by isUnit_rCheck, IsEndo.inverse); narrative steps (flip+rMat_E/F/K, rho3_E coassociative splitting, inverse, centraliser subalgebra) mirror the Lean."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T20:14:42.422Z"
+}

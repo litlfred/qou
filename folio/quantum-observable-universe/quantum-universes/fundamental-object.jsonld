@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
   ],
   "examples": [
-    "papers/quantum-observable-universe/blocks/ex-fundamental-object-su2"
+    "papers/quantum-observable-universe/blocks/ex-fundamental-object-su2",
+    "papers/quantum-observable-universe/blocks/ex-vacuum-algebra-quantum-plane"
   ],
   "cites": [
     "references/deligne1990",
@@ -31,7 +32,7 @@
   ],
   "defines": [
     "fundamental-object",
-    "vacuum-ring"
+    "vacuum-algebra"
   ],
   "leanRef": "qou:QOU.FundamentalObject",
   "text": "fundamental-object.md",

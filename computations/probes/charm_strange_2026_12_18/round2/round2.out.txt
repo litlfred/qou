@@ -1,0 +1,75 @@
+z = q**3/(q**2 + 1)  zbar = 1/(q*(q**2 + 1))  z/zbar = q**4
+trace checks passed: e ~ σ0²σ1, σ1σ0σ1 = e, K7 ~ σ0⁶σ1, σ0σ1⁻¹σ0 ~ σ0²σ1⁻¹
+tr(σ0⁻¹σ1σ0) = q**3/(q**2 + 1)  tr(σ0σ1σ0⁻¹) = q**3/(q**2 + 1)  tr(σ1) in B3 = q**3/(q**2 + 1)
+
+======== B. electron word sensitivity (C2: up = stabilising letter reversed) ========
+
+-- E1 e=σ0σ1σ0, flip middle letter (N5) [PRIMARY]
+   r = [q**(-6), q**2, q**2] 
+   h12 = q**8   h23 = 1
+   u<d on Interval.open(1, oo) | c>s on Interval.open(1, oo) | t>b on Interval.open(1, oo)
+
+-- E1 alt weight convention
+   r = [q**(-2), q**6, q**6] 
+   h12 = q**8   h23 = 1
+   u<d on Interval.open(1, oo) | c>s on Interval.open(1, oo) | t>b on Interval.open(1, oo)
+
+-- E1' flip first letter of σ0σ1σ0
+   r = [(q**2 + 1)/(q**2*(q**4 + 1)), q**2, q**2] 
+   h12 = q**4*(q**4 + 1)/(q**2 + 1)   h23 = 1
+   u<d on Interval.open(1, oo) | c>s on Interval.open(1, oo) | t>b on Interval.open(1, oo)
+
+-- E1' flip last letter of σ0σ1σ0
+   r = [(q**2 + 1)/(q**2*(q**4 + 1)), q**2, q**2] 
+   h12 = q**4*(q**4 + 1)/(q**2 + 1)   h23 = 1
+   u<d on Interval.open(1, oo) | c>s on Interval.open(1, oo) | t>b on Interval.open(1, oo)
+
+-- E2 e=σ0²σ1
+   r = [q**(-6), q**2, q**2] 
+   h12 = q**8   h23 = 1
+   u<d on Interval.open(1, oo) | c>s on Interval.open(1, oo) | t>b on Interval.open(1, oo)
+
+-- E3 e=σ0²σ1⁻¹ (uniform ladder, hypothetical)
+   r = [q**2, q**2, q**2] 
+   h12 = 1   h23 = 1
+   u<d on EmptySet | c>s on Interval.open(1, oo) | t>b on Interval.open(1, oo)
+
+E4 (trefoil σ0³ ∈ B2), E5 (Hopf σ0² ∈ B2): no stabilising letter, C2 undefined. Not evaluated.
+
+-- general formula check: h_jk = (z/zbar)^(eps_j - eps_k) = q^(4(eps_j - eps_k))
+   z/zbar = q**4 ; E1 h12 = q**8 ; E3 h12 = 1
+
+-- F. framing check: Markov-normalised (link-invariant) trace
+
+-- E1 with normalised trace
+   r = [q**(-2), q**(-2), q**(-2)] 
+   h12 = 1   h23 = 1
+   u<d on Interval.open(1, oo) | c>s on EmptySet | t>b on EmptySet
+
+======== C. tau word under C2 ========
+
+-- tau = K7 = σ0⁵σ1σ0 (s=+1), flip its σ1
+   r = [q**(-6), q**2, q**(-6)] 
+   h12 = q**8   h23 = q**(-8)
+   u<d on Interval.open(1, oo) | c>s on Interval.open(1, oo) | t>b on EmptySet
+
+C0 = σ0²σ1⁻¹σ0σ1⁻¹ has two σ1⁻¹ letters: rule undefined (and lk = 0, excluded by the Lean grading).
+
+-- binary-label obstruction: r takes values in {q**(-6), q**2} ; ordering pattern (r1<1<r2, r3>1) with 2 values forces r2 = r3 => h23 = 1
+
+======== J. bar involution swaps the weights ========
+K(q^-1) = Matrix([[1/q, 0], [0, q]])  equals swap(K): True
+t = q + 1/q is bar-invariant: True ; any f(s), s = t - 2, takes equal values on the two weights after bar => weight vector (1,1)
+
+######## E. PREREGISTERED DATA BLOCK ########
+E1first: KC5 all q>1 = True; corpus-fixed = False -> not compared
+E1last: KC5 all q>1 = True; corpus-fixed = False -> not compared
+E3: KC5 all q>1 = False; corpus-fixed = False -> not compared
+K7: KC5 all q>1 = False; corpus-fixed = False -> not compared
+new corpus-fixed candidates passing KC5 for all q>1: []
+E1 (reference, = route-2 C2, already compared in round 1): FAIL
+    h12: pred 2.30418 obs 22.8726 MISS
+    h23: pred 1.00000 obs 5.37612 MISS
+    u/d: pred 0.534703 obs 0.489362 ok
+    c/s: pred 1.23205 obs 11.1930 MISS
+    t/b: pred 1.23205 obs 60.1748 MISS
