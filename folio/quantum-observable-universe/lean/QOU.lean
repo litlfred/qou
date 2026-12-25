@@ -344,6 +344,8 @@ import CompactQuantumMetrics.OqSU2ModularNakayama
 import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2ConjugateStar
 import QOU.Core.HeckeDirectLimitAlgebra
+import QOU.Core.HydrogenFineStructureJOnly
+import QOU.Core.HydrogenRadialMoments
 import QOU.Nuclear.AlphaHolePair
 import QOU.StandardModel.ConjugateSectorMass
 import QOU.StandardModel.JointVolumeFormBox
@@ -3167,6 +3169,9 @@ import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 import QOU.StandardModel.ChargeFromStrandLabels
 import QOU.StandardModel.ColourWilsonLoopAreaLaw
 import QOU.StandardModel.ColourScreeningTriality
+import QOU.StandardModel.ColourStringTensionValuation
+import QOU.StandardModel.CubicalMinimalSurface
+import QOU.StandardModel.ColourCharacterExpansionOrder
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
@@ -4843,6 +4848,8 @@ import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
 import QOU.StandardModel.HeavyBaryonHQETAndRLambdaCBridge
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
+import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
+import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
 import QOU.StandardModel.HiggsSplitLinkBond
@@ -12813,4 +12820,9 @@ import QOU.Core.N18N32KmsModularPositivityBridge
 import QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge
 import QOU.StandardModel.F6OptionASeesawAndYukawaUnificationBridge
 import QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge
+import QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge
+import QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge
+import QOU.StandardModel.N12ElectroweakTorusLinkAndMwBridge
+import QOU.StandardModel.F9CkmUnitarityTriangleAndFcncBridge
+import QOU.Nuclear.N47LightClusterA5A8BbnBottleneckBridge
 import QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge

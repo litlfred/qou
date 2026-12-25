@@ -149,6 +149,8 @@ export default chapter({
             "temperley-lieb-sum-open-xxz-chain",
             "temperley-lieb-sum-open-xxz-chain-proof",
             "tl-is-the-xxz-chain",
+            "tl-loop-weight-cocycle",
+            "tl-loop-weight-cocycle-proof",
             "chi-sym-alt-closed-form",
             "chi-sym-alt-closed-form-proof",
             "chi-sym-alt-atomic-word-remark",

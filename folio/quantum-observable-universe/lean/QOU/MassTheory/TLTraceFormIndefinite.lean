@@ -22,16 +22,17 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 namespace QOU.MassTheory.TLTraceFormIndefinite
 
-variable {A : Type*} [Ring A] [Algebra ℝ A]
+variable {A : Type*} [Ring A]
 
-/-- The square of the commutator of two Temperley–Lieb generators. -/
-theorem commutator_sq (δ : ℝ) (e₁ e₂ : A)
+/-- The square of the commutator of two Temperley–Lieb generators, over any
+commutative base ring `R` (the identity uses only the defining relations). -/
+theorem commutator_sq {R : Type*} [CommRing R] [Algebra R A] (δ : R) (e₁ e₂ : A)
     (h₁ : e₁ * e₁ = δ • e₁) (h₂ : e₂ * e₂ = δ • e₂)
     (h₁₂₁ : e₁ * e₂ * e₁ = e₁) (h₂₁₂ : e₂ * e₁ * e₂ = e₂) :
     (e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁) =
@@ -45,7 +46,7 @@ theorem commutator_sq (δ : ℝ) (e₁ e₂ : A)
 
 /-- **The trace form is indefinite.** With the Markov-trace values above and
 `δ > 1`, the commutator `x = e₁e₂ − e₂e₁` has `τ(x x) < 0`. -/
-theorem trace_commutator_sq_neg (δ : ℝ) (hδ : 1 < δ) (e₁ e₂ : A) (τ : A →ₗ[ℝ] ℝ)
+theorem trace_commutator_sq_neg [Algebra ℝ A] (δ : ℝ) (hδ : 1 < δ) (e₁ e₂ : A) (τ : A →ₗ[ℝ] ℝ)
     (h₁ : e₁ * e₁ = δ • e₁) (h₂ : e₂ * e₂ = δ • e₂)
     (h₁₂₁ : e₁ * e₂ * e₁ = e₁) (h₂₁₂ : e₂ * e₁ * e₂ = e₂)
     (t₁ : τ e₁ = 1 / δ) (t₂ : τ e₂ = 1 / δ)
@@ -55,9 +56,9 @@ theorem trace_commutator_sq_neg (δ : ℝ) (hδ : 1 < δ) (e₁ e₂ : A) (τ : 
   have hval : τ ((e₁ * e₂ - e₂ * e₁) * (e₁ * e₂ - e₂ * e₁)) = 2 / δ ^ 2 - 2 := by
     rw [commutator_sq δ e₁ e₂ h₁ h₂ h₁₂₁ h₂₁₂]
     simp only [map_sub, map_add, map_smul, smul_eq_mul, t₁, t₂, t₁₂, t₂₁]
-    have : δ ≠ 0 := by linarith
-    field_simp
-    ring
+    have hδ0 : δ ≠ 0 := by linarith
+    have h1 : δ * (1 / δ) = 1 := mul_one_div_cancel hδ0
+    linear_combination (-2 : ℝ) * h1
   refine ⟨hval, ?_⟩
   rw [hval]
   have hδ2 : 1 < δ ^ 2 := by nlinarith
