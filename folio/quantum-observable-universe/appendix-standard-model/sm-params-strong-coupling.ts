@@ -41,7 +41,7 @@ export default prose({
       kind: "status",
       date: "2026-12-09",
       body:
-        "Wave-6 Sector 2 (qou-w6s2): side-by-side bare mu_cell(q_0) = m_p / [3]_{q_0} (308.266 MeV) and Type-B gluon-reflection dressed Lambda_MSbar^(3)(q_0) = ((q_0^2 + 2) / [3]_{q_0}^2) m_p (327.342 MeV) upward flow across Nf = 3 -> 4 -> 5 via closed-form Lambert-W_{-1} inversion of Phi_{N_f}(u) = u - r ln(1 + u / r) and CKS MS-bar decoupling (selected = none, 0 fitted parameters).",
+        "Wave-6 Sector 2 (qou-w6s2): side-by-side bare mu_cell(q_0) = m_p / [3]_{q_0} (308.266 MeV) and Type-B gluon-reflection dressed Lambda_MSbar^(3)(q_0) = ((q_0^2 + 2) / [3]_{q_0}^2) m_p (327.342 MeV) upward flow across Nf = 3 -> 4 -> 5 via closed-form Lambert-W_{-1} inversion of Phi_{N_f}(u) = u - r ln(1 + u / r) and CKS MS-bar decoupling. The dressed arm's n_f thresholds are the measured PDG m_c, m_b, so it is not a zero-fit result; the row is Selected since 2026-12-18 (label corrected by owner tap 2026-12-25 17:27Z).",
     },
   ],
 });

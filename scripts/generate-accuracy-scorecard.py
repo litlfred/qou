@@ -6524,6 +6524,68 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "bbn-primordial-helium-bridge.witness.json": ("F27",),
         "thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json": ("F27",),
         # F30 (draining: 15 -> 3; final 3 blocked-quasiparticle probes running for complete retirement)
+        # F22, F23, F25, F30: External input again by the owner ruling of 2026-12-25 15:55Z
+        # (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFCvQNcG1wrbjTsKDq2Fqbd); witnesses whose published
+        # numbers use those rows' declared inputs are tagged by the owner tap of 2026-12-25 17:27Z
+        # (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4). Source:
+        # tier-2/3 hand check of the measured-literal triage, 2026-12-25 (#39 ... #128).
+        # F22: PDG M_Z as the scale of the QOU alpha_s run / on-shell s^2 / Z propagator.
+        "dis-sum-rules-and-crewther-bridge.witness.json": ("F22",),
+        "qcd-running-alpha-s-and-r-ratio-bridge.witness.json": ("F22",),
+        "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F22",),
+        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F22",),
+        "lepton-gminus2-and-top-width-bridge.witness.json": ("F22",),
+        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F22",),
+        "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": ("F22",),
+        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F22",),
+        # F23: FLAG/lattice/Buras-Misiak inputs and PDG meson masses.
+        "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23",),
+        "proton-decay-and-seesaw-scale-bridge.witness.json": ("F23",),
+        "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F23",),
+        # F30: PDG hadron masses / AME Q values as kinematic, phase-space or tunnelling inputs.
+        "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": ("F30",),
+        "decuplet-strong-decays-and-su3-cg-bridge.witness.json": ("F30",),
+        "delta-omega-kstar-decays-bridge.witness.json": ("F30",),
+        "heavy-meson-leptonic-hqet-bridge.witness.json": ("F30", "F23"),
+        "kaon-decays-vector-meson-ksrf.witness.json": ("F30",),
+        "pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json": ("F30",),
+        "vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json": ("F30",),
+        "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F30",),
+        "quarkonium-radiative-leptonic-decays-bridge.witness.json": ("F30",),
+    }
+    # Measured inputs that no External-input row declares (or that a row declares only in part).
+    # Each published row that uses one says so, by the owner tap of 2026-12-25 17:27Z ("Tag
+    # F22/F23/F25/F30, relabel rest", decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+    # Label text only: no input is swapped and no number moves.
+    _MEASURED_INPUT_LABELS: dict[str, str] = {
+        "giant-resonances-and-dipole-polarizability.witness.json": "uses CODATA α in α_D",
+        "halo-borromean-nuclei-and-soft-e1.witness.json": "uses measured AME2020 S_n/S_2n in the halo radii and CODATA α in α_D",
+        "m1-scissors-mode-and-enders-sum-rule.witness.json": "uses measured Raman β₂ in the E_sc sum-rule diagnostic and the Sm chain",
+        "isgmr-breathing-mode-and-incompressibility-bridge.witness.json": "uses CODATA α",
+        "neutron-skin-and-pygmy-dipole-resonance-bridge.witness.json": "uses CODATA α",
+        "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": "at measured Q_α (AME2020)",
+        "chandrasekhar-limit-and-polytrope-stability-bridge.witness.json": "uses CODATA m_u in M_Ch and CODATA m_n in the OV scale",
+        "delta-omega-kstar-decays-bridge.witness.json": "uses PDG m_ρ, m_K*, m_K, m_π",
+        "doubly-heavy-baryons-bc-tetraquarks-bridge.witness.json": "Karliner–Rosner relations evaluated on PDG 2024 hadron masses",
+        "electroweak-f6-f7-running-bridge.witness.json": "F6 scales run from PDG couplings",
+        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": "T_c is the lattice T_c rescaled by QOU m_H",
+        "heavy-baryon-hqet-rlambdac-bridge.witness.json": "M(Ω_b*) uses PDG Ω_b, Ω_c masses + QOU m_c/m_b; Savage spacing is a PDG data check",
+        "kaon-decays-vector-meson-ksrf.witness.json": "KSRF/Sakurai widths use PDG m_ρ",
+        "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": "ε′/ε = QOU Im λ_t × lattice Im A_I × measured Re A_I, ε_K, Ω_eff",
+        "lepton-gminus2-and-top-width-bridge.witness.json": "a_e includes literature a_e^had (AKN 2019) and PDG m_τ",
+        "pion-anomaly-decays-scattering.witness.json": "uses measured m_π⁰",
+        "pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json": "a_μ^HVP,ππ uses the PDG m_ρ pole",
+        "proton-decay-and-seesaw-scale-bridge.witness.json": "scales from PDG couplings; Σm_ν uses the measured Δm²_atm scale; PDG m_π⁰",
+        "pseudoscalar-hlbl-and-muon-g2-bridge.witness.json": "uses PDG m_π⁰, m_η, m_η′ and WP20 HVP",
+        "quarkonium-radiative-leptonic-decays-bridge.witness.json": "normalised to measured Γ_ee(Υ)",
+        "weak-running-and-tau-lifetime-bridge.witness.json": "τ_τ uses PDG m_τ",
+        "apv-cesium-moller-and-weak-running-bridge.witness.json": "uses PDG m_τ",
+        "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": "uses PDG α(M_Z) and Freitas-2014 ρ_f",
+        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": "uses measured PDG m_b(m_b)",
+        "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": "uses measured τ_Bs",
+        "top-helicity-and-w-boson-decays-bridge.witness.json": "uses PDG m_b pole",
+        "vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json": "uses PDG m_ρ; the GMO angle is a relation among measured masses",
+        "strong-cp-su3-audit.witness.json": "δθ̄_loop uses PDG m_τ as the m_b seed",
     }
     _FIT_F_IDS: set[str] = set()  # All empirical external fits in F22, F23 (CLN), F24 (NR), F27 (BN/HS) eliminated!
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
@@ -6538,9 +6600,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
                         for fid in fids:
                             if fid not in found:
                                 found.append(fid)
+                meas = [lab for wname, lab in _MEASURED_INPUT_LABELS.items() if wname in ln]
+                has_fit = any(f in _FIT_F_IDS for f in found)
+                has_inp = any(f in _EXT_INPUT_F_IDS for f in found)
                 if found:
-                    has_fit = any(f in _FIT_F_IDS for f in found)
-                    has_inp = any(f in _EXT_INPUT_F_IDS for f in found)
                     label = "Fit/External" if has_fit else ("External input" if has_inp else "External formula")
                     badge = f" **[{label}: {', '.join(found)}]**"
                     # Annotate the Conditional status token in the row
@@ -6550,13 +6613,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
                         ln = ln.rstrip()
                         if ln.endswith("|"):
                             ln = ln[:-1].rstrip() + badge + " |"
-                    # Qualify bare zero-fit wording on rows that carry a published fit or external input
-                    if has_fit:
-                        ln = ln.replace("`0` fitted parameters", "`0` QOU tuned params; carries published fit/input")
-                        ln = ln.replace("`0` fit", "`0` QOU tuned; external input")
-                    elif has_inp:
-                        ln = ln.replace("`0` fitted parameters", "`0` QOU tuned params; external input")
-                        ln = ln.replace("`0` fit", "`0` QOU tuned; external input")
+                # Qualify bare zero-fit wording on rows that carry a published fit, an
+                # External-input row, or an undeclared measured input (_MEASURED_INPUT_LABELS).
+                if has_fit:
+                    ln = ln.replace("`0` fitted parameters", "`0` QOU tuned params; carries published fit/input")
+                    ln = ln.replace("`0` fit", "`0` QOU tuned; external input")
+                elif has_inp or meas:
+                    parts = ([f"uses External-input row {', '.join(found)}"] if has_inp else []) + meas
+                    tail = "; ".join(parts)
+                    ln = ln.replace("`0` fitted parameters", f"`0` QOU tuned params; {tail}")
+                    ln = ln.replace("`0` fit", f"`0` QOU tuned; {tail}")
+                    ln = ln.replace("**Zero-fit ", "**").replace("zero-fit ", "").replace("Zero-fit ", "")
+                    if ln.startswith("| [`computations/"):
+                        # Witness-provenance table: say it at the head of the description.
+                        ln = re.sub(r"(\| §[^|(]*\()", lambda mo: mo.group(1) + tail + "; ", ln, count=1)
             out_lines.append(ln)
         return "\n".join(out_lines) + ("\n" if doc.endswith("\n") else "")
 
