@@ -64,11 +64,11 @@ theorem perQuark_split_of_nucleon_ratio {K : Type*} [Field K] [CharZero K]
     (D - U) / ((U + D) / 2) = 6 * (1 - ρ) / (1 + ρ) := by
   have hDU : D - U = A * (1 - ρ) := by linear_combination hn - hp
   have hS : U + D = A * (1 + ρ) / 3 := by
-    field_simp
+    rw [eq_div_iff (by norm_num)]
     linear_combination hp + hn
   rw [hDU, hS]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-6*(1 + ρ)⁻¹*(ρ - 1)) * (mul_inv_cancel₀ hA)
 
 /-- The pivot split `g(q) = 6(1 − q²)/(1 + q²)` (proton heavier by `q²`). -/
 noncomputable def pivotSplit {K : Type*} [Field K] (q : K) : K :=
@@ -88,8 +88,12 @@ theorem pivotSplit_bar_odd {K : Type*} [Field K] (q : K) (hq : q ≠ 0)
     (hq2 : 1 + q ^ 2 ≠ 0) : pivotSplit q⁻¹ = -pivotSplit q := by
   have hq2' : q ^ 2 + 1 ≠ 0 := by rwa [add_comm]
   unfold pivotSplit
-  field_simp
-  ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hw : 1 + q⁻¹ ^ 2 = q⁻¹ ^ 2 * (1 + q ^ 2) := by
+    linear_combination (-(q * q⁻¹ + 1)) * e
+  simp only [div_eq_mul_inv]
+  rw [hw, mul_inv, ← inv_pow, inv_inv]
+  linear_combination (-6 * (1 + q ^ 2)⁻¹ * (q * q⁻¹ + 1)) * e
 
 /-- The Step-2 ansatz in `t = √q`: `h² ħ_q /√q = (t⁴ − 1)²(t² − 1)/t⁷`. -/
 noncomputable def ansatz {K : Type*} [Field K] (t : K) : K :=
@@ -99,14 +103,18 @@ noncomputable def ansatz {K : Type*} [Field K] (t : K) : K :=
 theorem ansatz_eq_factors {K : Type*} [Field K] (t : K) (ht : t ≠ 0) :
     ansatz t = ((t ^ 4 - 1) / t ^ 2) ^ 2 * ((t ^ 2 - 1) / t ^ 2) / t := by
   unfold ansatz
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- Condition (a) of Step 2 fails: the ansatz is bar-odd only up to `t⁴ = q²`. -/
 theorem ansatz_bar {K : Type*} [Field K] (t : K) (ht : t ≠ 0) :
     ansatz t⁻¹ = -(t ^ 4) * ansatz t := by
   unfold ansatz
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (t^4*(t^9*t⁻¹^6 + t^8*t⁻¹^5 - t^7*t⁻¹^6 + t^7*t⁻¹^4 - t^6*t⁻¹^5
+      + t^6*t⁻¹^3 - 2*t^5*t⁻¹^6 - t^5*t⁻¹^4 + t^5*t⁻¹^2 - 2*t^4*t⁻¹^5 - t^4*t⁻¹^3 + t^4*t⁻¹
+      + 2*t^3*t⁻¹^6 - 2*t^3*t⁻¹^4 - t^3*t⁻¹^2 + t^3 + t^2*t⁻¹^9 - t^2*t⁻¹^7 + t*t⁻¹^8
+      + t⁻¹^7)) * (mul_inv_cancel₀ ht)
 
 /-! ## 3. Order of vanishing at `t = 1` -/
 

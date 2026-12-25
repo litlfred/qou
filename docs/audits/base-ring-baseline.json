@@ -1074,12 +1074,10 @@
    "field-class": 2
   },
   "QOU/EightfoldWay/FlavorMassSplittingBound.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "QOU/EightfoldWay/FureyIdealTowerTest.lean": {
-   "field-class": 2,
-   "field-tactic": 7
+   "field-class": 2
   },
   "QOU/EightfoldWay/GellMannOkuboSecondOrder.lean": {
    "field-class": 5
@@ -1088,42 +1086,34 @@
    "field-class": 1
   },
   "QOU/EightfoldWay/MesonOctetTracelessSplit.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/EightfoldWay/MesonRatioSelectionStatus.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/EightfoldWay/MesonThreeByFourCharacterization.lean": {
-   "field-class": 8,
-   "field-tactic": 9
+   "field-class": 8
   },
   "QOU/EightfoldWay/MesonTwelveDimChannels.lean": {
-   "field-class": 3,
-   "field-tactic": 5
+   "field-class": 3
   },
   "QOU/EightfoldWay/PivotSplitOrder.lean": {
-   "field-class": 7,
-   "field-tactic": 5
+   "field-class": 7
   },
   "QOU/FluidDynamics/QArithmetic.lean": {
-   "field-class": 12
+   "field-class": 1
   },
   "QOU/FluidDynamics/TwistedHarmonicBound.lean": {
    "field-class": 1
   },
   "QOU/FluidDynamics/pair_phase1_riccati.lean": {
-   "field-class": 1,
-   "field-tactic": 7
+   "field-class": 1
   },
   "QOU/FluidDynamics/pair_viscous_core_race.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/FluidDynamics/physical_layer_leray.lean": {
-   "field-class": 1,
-   "field-tactic": 9
+   "field-class": 1
   },
   "QOU/FluidDynamics/q_ns_triad_core.lean": {
    "field-class": 2
@@ -1132,8 +1122,7 @@
    "field-class": 1
   },
   "QOU/FluidDynamics/q_ns_triad_noncomm.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/FluidDynamics/q_ns_twisted_transport.lean": {
    "field-class": 1
@@ -1688,8 +1677,7 @@
    "field-class": 2
   },
   "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
-   "field-class": 8,
-   "field-tactic": 5
+   "field-class": 8
   },
   "QOU/StandardModel/BringThreeGenerationsAndTauSatellite.lean": {
    "field-class": 7
@@ -1701,20 +1689,16 @@
    "field-class": 1
   },
   "QOU/StandardModel/CompositeT29ThresholdInstability.lean": {
-   "field-class": 4,
-   "field-tactic": 29
+   "field-class": 4
   },
   "QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean": {
-   "field-class": 14,
-   "field-tactic": 6
+   "field-class": 14
   },
   "QOU/StandardModel/ElectroweakVevFixedPointDecomposition.lean": {
-   "field-class": 6,
-   "field-tactic": 4
+   "field-class": 6
   },
   "QOU/StandardModel/ElectroweakVevGaps.lean": {
-   "field-class": 3,
-   "field-tactic": 2
+   "field-class": 3
   },
   "QOU/StandardModel/FeynmanPathIntegrals.lean": {
    "field-tactic": 1
@@ -1729,8 +1713,7 @@
    "field-class": 3
   },
   "QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean": {
-   "field-class": 6,
-   "field-tactic": 3
+   "field-class": 6
   },
   "QOU/StandardModel/PhotonJet.lean": {
    "field-class": 1
