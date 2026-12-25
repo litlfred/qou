@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:00:28.653697+00:00",
-  "commitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:21.734144+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -14,7 +14,7 @@
     },
     {
       "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
-      "computed": "4.73671101e-101",
+      "computed": "5.72937979e-101",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-84",
@@ -174,11 +174,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 18,
   "computation": "zeeman-lande-stark-and-atomic-trk-bridge",
   "scriptFile": "zeeman_lande_stark_and_atomic_trk_probe.py",
-  "scriptHash": "c06223c49591",
-  "scriptCommitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
+  "scriptHash": "0caca9a7e8fb",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -188,7 +188,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -211,8 +211,8 @@
       "wave": "F29 Wave 17",
       "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
       "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
-      "hydrogen_1S_alpha_E_SI_rel_diff_vs_qou_substrate": "2.7765136555354365722e-86",
-      "hydrogen_1S_stark_1MVm_rel_diff_vs_qou_substrate": "1.2874384773776541217e-86"
+      "hydrogen_1S_alpha_E_SI_rel_diff_vs_qou_substrate": "4.2755565321923514974e-86",
+      "hydrogen_1S_stark_1MVm_rel_diff_vs_qou_substrate": "4.2016246384123194591e-86"
     },
     "sympy_stage_t2_defects": {
       "lande_doublet_qed_sum_rule_defect": 0,
@@ -221,29 +221,29 @@
       "polarizability_sandwich_defect": 0,
       "sodium_d1_d2_spacing_defect": 0
     },
-    "cross_engine_flint_vs_mpmath_max_rel_err": "4.73671101e-101",
+    "cross_engine_flint_vs_mpmath_max_rel_err": "5.72937979e-101",
     "pillar1_lande_zeeman_and_sodium_85dps": {
-      "g_2S_half_QOU_ae": "2.0023193043610332920283211582018686",
+      "g_2S_half_QOU_ae": "2.0023193043610332804851068724480111",
       "lande_doublets": {
         "P_l1": {
           "g_plus_dirac": "1.3333333333333333333333333333333333",
           "g_minus_dirac": "0.66666666666666666666666666666666667",
-          "g_plus_QOU_ae": "1.3341064347870110973427737194006229",
-          "g_minus_QOU_ae": "0.66589356521298890265722628059937713",
+          "g_plus_QOU_ae": "1.3341064347870110934950356241493370",
+          "g_minus_QOU_ae": "0.66589356521298890650496437585066297",
           "sum_rule_minus_2": "0e-110"
         },
         "D_l2": {
           "g_plus_dirac": "1.2000000000000000000000000000000000",
           "g_minus_dirac": "0.80000000000000000000000000000000000",
-          "g_plus_QOU_ae": "1.2004638608722066584056642316403737",
-          "g_minus_QOU_ae": "0.79953613912779334159433576835962628",
+          "g_plus_QOU_ae": "1.2004638608722066560970213744896022",
+          "g_minus_QOU_ae": "0.79953613912779334390297862551039778",
           "sum_rule_minus_2": "0e-110"
         },
         "F_l3": {
           "g_plus_dirac": "1.1428571428571428571428571428571429",
           "g_minus_dirac": "0.85714285714285714285714285714285714",
-          "g_plus_QOU_ae": "1.1431884720515761845754744511716955",
-          "g_minus_QOU_ae": "0.85681152794842381542452554882830448",
+          "g_plus_QOU_ae": "1.1431884720515761829264438389211444",
+          "g_minus_QOU_ae": "0.85681152794842381707355616107885556",
           "sum_rule_minus_2": "0e-110"
         }
       },
@@ -252,16 +252,16 @@
       "Na_D1_sigma_shift_muB_B": "1.333333333333333333333333"
     },
     "pillar2_breit_rabi_and_paschen_back_85dps": {
-      "dnu_FS_H_2P_MHz": "10969.0515109812911210036608699",
-      "B_PaschenBack_H_2P_T": "0.78371388722009480192338228185630537",
+      "dnu_FS_H_2P_MHz": "10969.0515109810728475091968757",
+      "B_PaschenBack_H_2P_T": "0.78371388722008699971051008210932619",
       "stretched_state_linearity_rel_err": "0e-109"
     },
     "pillar3_stark_and_atomic_trk_85dps": {
       "alpha_E_H_1S_au": "4.5",
-      "alpha_E_H_1S_Ang3": "0.66683120022107232428404004809862153",
-      "alpha_E_H_1S_SI_C_m2_per_V": "7.4194977238539299002613601872646576e-41",
-      "dE_1S_quad_at_1MV_per_m_ueV": "-0.0002315443118568763842133701",
-      "dE_n2_lin_at_1MV_per_m_ueV": "158.7531631595097292606920",
+      "alpha_E_H_1S_Ang3": "0.66683120022108227033371028612099169",
+      "alpha_E_H_1S_SI_C_m2_per_V": "7.4194977238540774532310176846183598e-41",
+      "dE_1S_quad_at_1MV_per_m_ueV": "-0.0002315443118568809889793655",
+      "dE_n2_lin_at_1MV_per_m_ueV": "158.7531631595105185493183",
       "gordon_first_five_oscillator_strengths": {
         "f_1s_to_2p": "0.41619671797998272621043540110755474",
         "f_1s_to_3p": "0.079101562500000000000000000000000000",
@@ -285,5 +285,8 @@
       "H_2P_Paschen_Back_crossover_T": "~0.784 T (Delta E_FS / mu_B; Paschen & Back 1921)",
       "H_1S_static_polarizability_Ang3": "0.666793 A^3 (exact (9/2) a_0^3; Dalgarno & Lewis 1955; Schwerdtfeger & Nagle 2019)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): qou-substrate-stellar-freezeout-and-atomic-bridge, quantum-hall-josephson-and-impedance-bridge, quantum-metrology-and-alpha-recoil-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

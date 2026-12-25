@@ -22,7 +22,7 @@ q0 = 1.1099785827513808076  h = 0.209060298795639  KMAX = 4  dps = 70
   binding sign flips under mirror for p, n, G: False
   VERDICT: REFUTED (mirror does not give D)
 
-== (c) B = Sum_(i>=2) b(Y_i), production order (F2c flavours), cell P, K = 4, MeV with E0 = 0.78233340931 ==
+== (c) B = Sum_(i>=2) b(Y_i), production order (F2c flavours), cell P, K = 4, MeV with Q_beta(n) = 0.78233340931 (CAL-2 unit; not E0) ==
 | nucleus | B_S | B_D = -B_S | B_mirror | AME (diagnostic only) |
 |---|---|---|---|---|
 | 2H | 0.34543843 | -0.34543843 | 0.20500209 | 2.224566 |

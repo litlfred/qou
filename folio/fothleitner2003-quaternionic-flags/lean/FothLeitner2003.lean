@@ -16,7 +16,9 @@ import FothLeitner2003.GradedDerivation
 import FothLeitner2003.SchoutenRinehart
 import FothLeitner2003.BruhatQuatrisson
 import FothLeitner2003.BruhatQuatrissonBlocks
+import FothLeitner2003.BruhatQuatrissonBlocksAsPrinted
 import FothLeitner2003.LeafRank
+import FothLeitner2003.LeafRankAsPrinted
 import FothLeitner2003.QuatrissonAction
 import FothLeitner2003.OneParameterSubgroup
 import FothLeitner2003.QuatrissonActionSmooth

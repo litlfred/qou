@@ -1,18 +1,9 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:03:23.624125+00:00",
-  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T17:42:28.393290+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
-    {
-      "name": "zero_fitted_parameters_and_no_arm_selection",
-      "computed": "0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "0",
-      "unit": "fitted_parameters",
-      "source": "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)"
-    },
     {
       "name": "stage_t2_sympy_identities_exact",
       "computed": "0",
@@ -141,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 61,
+  "durationMs": 22,
   "computation": "rare-kaon-golden-modes-and-grossman-nir-bridge",
   "scriptFile": "rare_kaon_golden_modes_and_grossman_nir_probe.py",
-  "scriptHash": "17963e7c8110",
-  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
+  "scriptHash": "c268c253e908",
+  "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -153,7 +144,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -166,7 +157,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/rare_kaon_golden_modes_and_grossman_nir_probe.py"
   },
-  "description": "Zero-fit golden rare kaon decays K+ -> pi+ nu nubar (NA62 2024 5-sigma) & K_L -> pi0 nu nubar (KOTO), exact Grossman-Nir bound, universal Inami-Lim X_0(x_t) sandwich, N_nu = 3 counting & UT (rho_bar, eta_bar) intersection at 115/85-dps.",
+  "description": "Golden rare kaon decays K+ -> pi+ nu nubar (NA62 2024 5-sigma) & K_L -> pi0 nu nubar (KOTO), exact Grossman-Nir bound, universal Inami-Lim X_0(x_t) sandwich, N_nu = 3 counting & UT (rho_bar, eta_bar) intersection at 115/85-dps. Measured inputs (tier-1 remedy #31): the K -> pi nu nubar rates are normalised by measured K_l3 through the Mescia-Smith 2007 kappa_+, kappa_L and delta_EM (row F23, External input); BR(K+) and BR(K_L) are not zero-fit.",
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "x_t_qou": "4.1356444061335044535861971463589578",
@@ -175,7 +166,8 @@
     "R_GN_grossman_nir": "4.325755150624888390282000",
     "N_nu_SM": 3,
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "the K -> pi nu nubar rates are normalised by measured K_l3 through the Mescia-Smith 2007 kappa_+, kappa_L and delta_EM (row F23, External input); BR(K+) and BR(K_L) are not zero-fit."
   },
   "data": {
     "protocol": {

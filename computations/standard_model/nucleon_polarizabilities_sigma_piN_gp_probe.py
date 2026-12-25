@@ -50,6 +50,8 @@ for _p in (
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import json  # noqa: E402
+
 import flint  # noqa: E402
 import sympy as sp  # noqa: E402
 from codata_constants import M_PI_PM_MEV_VALIDATION  # noqa: E402
@@ -60,9 +62,14 @@ from qou_substrate.witness import WitnessBuilder  # noqa: E402
 FLINT_DPS = 110
 OUT_DPS = 85
 
-# Exact CODATA 2022 / SI 2019 conversion & electromagnetic constants (string-exact -> flint.arb)
+# Exact CODATA 2022 / SI 2019 conversion constants (string-exact -> flint.arb)
 HBAR_C_MEV_FM_STR = "197.3269804"
-ALPHA_EM_INV_STR = "137.035999177"
+# QOU's own Form-C 1/alpha (two-loop Bloch-B_3 cubic at the proton pin), read from the committed
+# electroweak F6/F7 running-bridge witness (owner card 2026-12-25 17:27Z; replaces CODATA 1/alpha).
+EWF7_WITNESS = _ROOT / "computations" / "standard_model" / "electroweak-f6-f7-running-bridge.witness.json"
+# Published radius arm (owner card 2026-12-25 17:27Z, "One structural arm each"): every headline
+# observable uses R_Bor, the radius F20 uses (F20 is Selected), so these numbers are Conditional on F20.
+PUBLISHED_RADIUS = "R_Bor"
 M_MU_MEV_STR = "105.6583755"
 M_N_MINUS_M_P_MEV_STR = "1.29333236"
 
@@ -438,7 +445,10 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
         mp_mev = arb(M_P_MEV_STR)
         hbar_c = arb(HBAR_C_MEV_FM_STR)
-        alpha_em = one / arb(ALPHA_EM_INV_STR)
+        alpha_inv_form_c = arb(
+            json.loads(EWF7_WITNESS.read_text(encoding="utf-8"))["data"]["f7_formC_bloch_b3_85dps"]["Form_C_alpha_inv"]
+        )
+        alpha_em = one / alpha_inv_form_c
         m_mu_mev = arb(M_MU_MEV_STR)
         mpi_mev = arb(M_PI_PM_MEV_VALIDATION)
         mn_mev = mp_mev + arb(M_N_MINUS_M_P_MEV_STR)
@@ -766,10 +776,10 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
             {
                 "name": "zero_fit_alpha_E1_CBM_Nstar_within_1_2_sigma_of_PDG_p",
-                "computed": arb_fmt(abs(_sigma_pull_arb(aE_r4_m3_hq, aE_p_exp, aE_p_unc)), 15),
+                "computed": arb_fmt(abs(_sigma_pull_arb(aE_bor_m3_hq, aE_p_exp, aE_p_unc)), 15),
                 "expected": "0",
                 "tolerance": "1.2",
-                "source": "PDG 2024 alpha_E1^p = 11.2(4) vs zero-fit CBM R_4 11.04 (-0.41 sigma) / R_Bor 10.78 (-1.06 sigma)",
+                "source": "PDG 2024 alpha_E1^p = 11.2(4) vs zero-fit CBM on the published radius R_Bor (the radius F20 uses)",
             },
             {
                 "name": "zero_fit_beta_M1_p_paramag_diamag_within_0_7_sigma_of_PDG",
@@ -811,6 +821,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "selected": "none",
                 "quadrature_calls": 0,
                 "lean_module": "QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge",
+                "published_radius_arm": PUBLISHED_RADIUS,
+                "published_radius_reason": "R_Bor is the radius F20 uses (F20 Selected); one radius for every headline observable, so the headline is Conditional on F20",
+                "alpha_em_source": "QOU Form-C 1/alpha (electroweak-f6-f7-running-bridge.witness.json :: f7_formC_bloch_b3_85dps.Form_C_alpha_inv)",
             },
             "symbolic_verification": sym_check,
             "comparison_boundary": COMPARISON_BOUNDARY,
@@ -831,6 +844,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "alpha_E1_CBM_Nstar_R_4_m3_85dps": arb_fmt(aE_r4_m3_hq),
                 "alpha_E1_CBM_Nstar_R_4_sigma_vs_PDG_p": arb_fmt(_sigma_pull_arb(aE_r4_m3_hq, aE_p_exp, aE_p_unc), 15),
                 "alpha_E1_CBM_Nstar_R_Bor_m3_85dps": arb_fmt(aE_bor_m3_hq),
+                "alpha_E1_CBM_Nstar_R_Bor_sigma_vs_PDG_p": arb_fmt(_sigma_pull_arb(aE_bor_m3_hq, aE_p_exp, aE_p_unc), 15),
                 "beta_M1_p_R_Bor_m3_85dps": arb_fmt(bM_p_bor_m3_hq),
                 "beta_M1_p_R_Bor_sigma_vs_PDG": arb_fmt(_sigma_pull_arb(bM_p_bor_m3_hq, bM_p_exp, bM_p_unc), 15),
                 "beta_M1_n_R_Bor_m3_85dps": arb_fmt(bM_n_bor_m3_hq),

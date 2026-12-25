@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cartier-divided-power-bialgebra",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cartier-divided-power-bialgebra",
+  "kind": "proposition",
+  "title": "Cartier duality: a bialgebra with a divided-power basis is the distribution algebra of a formal group law",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-distribution-algebra",
+    "papers/quantum-observable-universe/blocks/prop-gm-formal-group-law"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cartier-divided-power-bialgebra"
+  ],
+  "tags": [
+    "formal-group",
+    "cartier-duality",
+    "distributions",
+    "divided-powers",
+    "bialgebra"
+  ],
+  "leanRef": "qou:FormalGroups.cartier",
+  "text": "cartier-divided-power-bialgebra.md",
+  "provenance": "authored"
+}

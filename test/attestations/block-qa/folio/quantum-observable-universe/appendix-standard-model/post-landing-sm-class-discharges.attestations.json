@@ -75,6 +75,21 @@
         "reviewed_sha": "c2d2299f269eae19063a19d2184e2782c41c0862",
         "evidence": "Only change in #15037 commit c2d2299f2 for this block: the link text word 'conjecture' became 'identification' in 2 link(s) whose anchor is #ident:borromean-diquark-quadrupole-split. No other word, statement, proof or Lean change; prior pass stands.",
         "notes": "Second re-review after PR #15037 link-text fix. Reviewer did not author #15037. Checked with git word-diff c9b8857cd..c2d2299f2."
+      },
+      {
+        "field_hash": {
+          "md": "18f62a096d03",
+          "ts": "8f36e43fbf17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

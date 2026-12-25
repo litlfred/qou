@@ -1,18 +1,9 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:23:38.819074+00:00",
-  "commitSha": "379cfe0c76d2519b1a74507feab00e00b67461cd",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T17:42:41.540416+00:00",
+  "commitSha": "8821597a0db75ef9ee7ecb81013f395f64ff8497",
   "assertions": [
-    {
-      "name": "zero_fitted_parameters_and_no_arm_selection",
-      "computed": "0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "0",
-      "unit": "fitted_parameters",
-      "source": "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)"
-    },
     {
       "name": "stage_t2_sympy_identities_exact",
       "computed": "0",
@@ -29,7 +20,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Pure-QOU Cloudy-Bag f_D=210.108 MeV (-0.8926% vs FLAG 212.0 MeV), B_D^QOU(m_c)=0.892233"
+      "source": "Cloudy-Bag f_D (PDG-mass normalised)=210.108 MeV (-0.8926% vs FLAG 212.0 MeV), B_D^QOU(m_c)=0.892233"
     },
     {
       "name": "three_gen_charm_ckm_unitarity_below_1e_84",
@@ -74,7 +65,7 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "Delta m_(B_d) / Delta m_(D,SD) = 7.99462e+5x (> 10^5 x Double-GIM suppression!)"
+      "source": "Delta m_(B_d) / Delta m_(D,SD) = 7.45217e+5x (> 10^5 x Double-GIM suppression!)"
     },
     {
       "name": "short_distance_x_D_orders_below_hflav_confirming_long_distance_dominance",
@@ -137,15 +128,15 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "flint.arb vs mpmath 115-dps cross-check rel diff = 2.267e-115"
+      "source": "flint.arb vs mpmath 115-dps cross-check rel diff = 2.456e-115"
     }
   ],
   "allPassed": true,
-  "durationMs": 156,
+  "durationMs": 13,
   "computation": "charm-d0-mixing-double-gim-and-uspin-cp-bridge",
   "scriptFile": "charm_d0_mixing_double_gim_and_uspin_cp_probe.py",
-  "scriptHash": "b05cdec3316d",
-  "scriptCommitSha": "379cfe0c76d2519b1a74507feab00e00b67461cd",
+  "scriptHash": "2a323b68e111",
+  "scriptCommitSha": "f7d8657ace94bddf931e3bb72603e6b05a8d4c51",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -153,7 +144,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -166,7 +157,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/charm_d0_mixing_double_gim_and_uspin_cp_probe.py"
   },
-  "description": "Zero-fit neutral charm D0 - D0bar mixing (pure-QOU Cloudy-Bag f_D & 1L HQET B_D), exact Double-GIM (m_s^2 - m_d^2)^2 quartic suppression, and U-spin Delta A_CP(K+ K- / pi+ pi-) bridge certified at 115/85-dps.",
+  "description": "Neutral charm D0 - D0bar mixing (Cloudy-Bag f_D & 1L HQET B_D), exact Double-GIM (m_s^2 - m_d^2)^2 quartic suppression, and U-spin Delta A_CP(K+ K- / pi+ pi-) bridge certified at 115/85-dps. Measured inputs (tier-1 remedy #27): the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit.",
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
     "m_s_2GeV_QOU_MeV": "95.84056975934080852473521",
@@ -177,11 +168,12 @@
     "f_D_QOU_CloudyBag_GeV": "0.2101077831235441029476153",
     "B_D_QOU_1L_HQET": "0.8922327433936688498304791",
     "fitted_parameters": 0,
-    "selected": "none"
+    "selected": "none",
+    "measured_inputs": "the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit."
   },
   "data": {
     "protocol": {
-      "wave": "Gap #9 Wave-17 (Strangler F23 Part 4 Pure-QOU Cloudy-Bag f_D & B_D Upgrade)",
+      "wave": "Gap #9 Wave-17 (Strangler F23 Part 4 Cloudy-Bag f_D & B_D Upgrade; f_D HQET-normalised with PDG M_D0, F23 External input)",
       "fitted_parameters": 0,
       "selected": "none",
       "working_dps": 115,
@@ -252,7 +244,7 @@
       "S0_xt_top_box": "2.3210448",
       "lhcb_A_KK_plus_A_pipi_1e3": "3.00000",
       "lhcb_uspin_breaking_sum_sigma": "3.6229",
-      "flint_vs_mpmath_rel_diff": "2.26736e-115"
+      "flint_vs_mpmath_rel_diff": "2.4563e-115"
     },
     "charm_mixing_and_cp_arms": {
       "stage2_wave14_jm_h5_unframed": {
@@ -264,12 +256,12 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00063075534",
         "jarlskog_charm_cp_identity_rel_resid": "[3.0207016339441059616696244040e-85 +/- 2.52e-114]",
         "cp_suppression_Bd_over_charm": "1199.39",
-        "Delta_m_D_SD_ps_inv_85dps": "5.868089686805539816521499165235310506127776993883729771521726900396663878153230655120e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "5.868089686805456247707266046983728499299665532281557751998028372369024100187510402240e-7",
         "Delta_m_D_SD_ps_inv_short": "5.8680897e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.4790154e-10",
         "x_D_SD_pct_short": "2.4076772e-5",
-        "hierarchy_Delta_m_Bd_over_D_SD": "7.93164e+5",
-        "hierarchy_Delta_m_Bs_over_D_SD": "3.08248e+7",
+        "hierarchy_Delta_m_Bd_over_D_SD": "7.39347e+5",
+        "hierarchy_Delta_m_Bs_over_D_SD": "2.85046e+7",
         "uspin_FGLP_scale_300MeV_pct": "0.414471",
         "uspin_FGLP_scale_350MeV_pct": "0.304509",
         "two_abs_Im_lamb_over_lams_1e3": "1.26151",
@@ -284,12 +276,12 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00062205035",
         "jarlskog_charm_cp_identity_rel_resid": "[1.403465217596840394362374427e-86 +/- 2.89e-114]",
         "cp_suppression_Bd_over_charm": "1197.25",
-        "Delta_m_D_SD_ps_inv_85dps": "6.404911125153608505090320390979708107518835783603985782766864470444978055142437778233e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.404911125153517291278574958506021981562288957505394624139759660038169493842445220390e-7",
         "Delta_m_D_SD_ps_inv_short": "6.4049111e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6143179e-10",
         "x_D_SD_pct_short": "2.6279350e-5",
-        "hierarchy_Delta_m_Bd_over_D_SD": "7.99462e+5",
-        "hierarchy_Delta_m_Bs_over_D_SD": "2.81168e+7",
+        "hierarchy_Delta_m_Bd_over_D_SD": "7.45217e+5",
+        "hierarchy_Delta_m_Bs_over_D_SD": "2.60005e+7",
         "uspin_FGLP_scale_300MeV_pct": "0.452387",
         "uspin_FGLP_scale_350MeV_pct": "0.332366",
         "two_abs_Im_lamb_over_lams_1e3": "1.24410",
@@ -304,12 +296,12 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00062227296",
         "jarlskog_charm_cp_identity_rel_resid": "[1.7295674792107805271477196234e-85 +/- 3.17e-114]",
         "cp_suppression_Bd_over_charm": "1197.31",
-        "Delta_m_D_SD_ps_inv_85dps": "6.390296512172009434586578356979249787692414010305527561221253909881932344097729747976e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.390296512171918428904896119404408362105115461237197475154523128651408386130803741469e-7",
         "Delta_m_D_SD_ps_inv_short": "6.3902965e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6106343e-10",
         "x_D_SD_pct_short": "2.6219387e-5",
-        "hierarchy_Delta_m_Bd_over_D_SD": "7.99297e+5",
-        "hierarchy_Delta_m_Bs_over_D_SD": "2.81845e+7",
+        "hierarchy_Delta_m_Bd_over_D_SD": "7.45063e+5",
+        "hierarchy_Delta_m_Bs_over_D_SD": "2.60632e+7",
         "uspin_FGLP_scale_300MeV_pct": "0.451355",
         "uspin_FGLP_scale_350MeV_pct": "0.331608",
         "two_abs_Im_lamb_over_lams_1e3": "1.24455",
@@ -324,12 +316,12 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00065006616",
         "jarlskog_charm_cp_identity_rel_resid": "[1.2974455843381552680429885460e-85 +/- 4.58e-114]",
         "cp_suppression_Bd_over_charm": "1166.15",
-        "Delta_m_D_SD_ps_inv_85dps": "6.404340894916519114435897980018878664104933390324322363481227836248326654401867505645e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.404340894916427908744932443016042588688606425111201662535775311000532796206737912838e-7",
         "Delta_m_D_SD_ps_inv_short": "6.4043409e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6141741e-10",
         "x_D_SD_pct_short": "2.6277011e-5",
-        "hierarchy_Delta_m_Bd_over_D_SD": "8.10113e+5",
-        "hierarchy_Delta_m_Bs_over_D_SD": "2.90134e+7",
+        "hierarchy_Delta_m_Bd_over_D_SD": "7.55146e+5",
+        "hierarchy_Delta_m_Bs_over_D_SD": "2.68296e+7",
         "uspin_FGLP_scale_300MeV_pct": "0.452347",
         "uspin_FGLP_scale_350MeV_pct": "0.332336",
         "two_abs_Im_lamb_over_lams_1e3": "1.30013",
@@ -344,12 +336,12 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00069051039",
         "jarlskog_charm_cp_identity_rel_resid": "[1.5442559578824209651173296535e-85 +/- 4.11e-114]",
         "cp_suppression_Bd_over_charm": "1078.65",
-        "Delta_m_D_SD_ps_inv_85dps": "6.403417198360200590292303474139723536450353636934594856366689522137521883606860302443e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.403417198360109397755912942410121653332208834884417709181138619317686685922746577590e-7",
         "Delta_m_D_SD_ps_inv_short": "6.4034172e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6139413e-10",
         "x_D_SD_pct_short": "2.6273221e-5",
-        "hierarchy_Delta_m_Bd_over_D_SD": "8.87349e+5",
-        "hierarchy_Delta_m_Bs_over_D_SD": "3.12068e+7",
+        "hierarchy_Delta_m_Bd_over_D_SD": "8.27141e+5",
+        "hierarchy_Delta_m_Bs_over_D_SD": "2.88580e+7",
         "uspin_FGLP_scale_300MeV_pct": "0.452282",
         "uspin_FGLP_scale_350MeV_pct": "0.332289",
         "two_abs_Im_lamb_over_lams_1e3": "1.38102",
@@ -364,12 +356,12 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00062207409",
         "jarlskog_charm_cp_identity_rel_resid": "[8.591125156646965298884959338e-86 +/- 2.75e-114]",
         "cp_suppression_Bd_over_charm": "1197.25",
-        "Delta_m_D_SD_ps_inv_85dps": "6.403349622771861386392102463263221238949569839755543507806441187092581847987514550060e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.403349622771770194818071419888137283278909544475683995199119616582086852970138203330e-7",
         "Delta_m_D_SD_ps_inv_short": "6.4033496e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6139243e-10",
         "x_D_SD_pct_short": "2.6272944e-5",
-        "hierarchy_Delta_m_Bd_over_D_SD": "7.99444e+5",
-        "hierarchy_Delta_m_Bs_over_D_SD": "2.81240e+7",
+        "hierarchy_Delta_m_Bd_over_D_SD": "7.45200e+5",
+        "hierarchy_Delta_m_Bs_over_D_SD": "2.60072e+7",
         "uspin_FGLP_scale_300MeV_pct": "0.452277",
         "uspin_FGLP_scale_350MeV_pct": "0.332285",
         "two_abs_Im_lamb_over_lams_1e3": "1.24415",
@@ -384,7 +376,7 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00065026287",
         "jarlskog_charm_cp_identity_rel_resid": "[+/- 2.45e-114]",
         "cp_suppression_Bd_over_charm": "1096.23",
-        "Delta_m_D_SD_ps_inv_85dps": "6.353935531504405111127910476234235765127428558706415808275602023919236566851132946313e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.353935531504314623271312878632132493292108765048318779628618455513346571416332314886e-7",
         "Delta_m_D_SD_ps_inv_short": "6.3539355e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6014698e-10",
         "x_D_SD_pct_short": "2.6070197e-5",

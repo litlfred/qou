@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/integer-spin-rank-three-levels",
+    "path": "folio/quantum-observable-universe/eightfold-way/integer-spin-rank-three-levels"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8946b4324ccd",
+          "ts": "3fdf028d4a06",
+          "lean": "2330baca22b2",
+          "lean_statement": "18a1142f635a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches rank_three_no_invertible_iff, but the narrative proof is a list of Lean names, not an explanation.",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      }
+    ]
+  }
+}

@@ -40,7 +40,6 @@ export default prose({
   cites: [
     "madelung1927",
     "bohm1952",
-    "reshetikhin-turaev1990",
     "lohitsiri-tong2020-hypercharge-flt",
     "babu-leung-pantaleone1993",
   ],

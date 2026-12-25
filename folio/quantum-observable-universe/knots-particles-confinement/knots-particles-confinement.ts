@@ -68,6 +68,7 @@ export default chapter({
       blocks: [
         "nucleon-derivation-intro",
         "crossing-energy",
+        "crossing-energy-crossing-sum",
         "unit-circle-photonic-sector",
         "antiparticle-crossing-reversal",
         "antiparticle-crossing-reversal-proof",
@@ -424,7 +425,6 @@ export default chapter({
         "magic-shell-coupling-kappa",
         "magic-shell-coupling-kappa-remark",
         "magic-shell-coupling-kappa-table-data",
-        "quantum-dilogarithm-disambiguation",
       ],
     }),
 

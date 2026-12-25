@@ -15,5 +15,3 @@ $$
   \qquad
   \mathfrak{M}_- = (\sigma_0 - h)^2 = (1 + h^2)\,\mathbf{1} - h\,\sigma_0 .
 $$
-
-**The earlier word.** An earlier form of this definition used $(\sigma_0\sigma_1)^2\sigma_1\sigma_0 \in B_3$, built as $T_{01}\cdot\mathcal{B}\cdot T_{10}$ from two [quark--antiquark productions](#def:quark-antiquark-production) and the binding pair $\mathcal{B} = \sigma_0\sigma_1$. That word has six crossings, and its closure is the cinquefoil $T(2,5)$, which is a knot. It has one component, so it is not a two-constituent closure, and it is replaced by the Hopf class.
