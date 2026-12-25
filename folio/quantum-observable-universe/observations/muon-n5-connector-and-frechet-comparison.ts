@@ -7,11 +7,10 @@ export default remark({
   interprets: "thm:muon-n5-connector-and-frechet",
   uses: ["thm:muon-n5-connector-and-frechet"],
   cites: [
+    "wenzl1988",
+    "jones1987",
     "codata2022",
-    "rozansky1995",
-    "rozansky1997",
     "manin-marcolli2002",
-    "ohtsuki2016",
   ],
   computation: {
     engine: "mpmath",
