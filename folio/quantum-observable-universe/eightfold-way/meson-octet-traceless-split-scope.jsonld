@@ -12,7 +12,7 @@
   ],
   "label": "rem:meson-octet-traceless-split-scope",
   "kind": "remark",
-  "title": "The octet–singlet split needs $3$ to be invertible",
+  "title": "The octet–singlet split holds when $3$ is invertible",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition"
   ],

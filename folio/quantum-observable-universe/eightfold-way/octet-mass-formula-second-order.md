@@ -11,9 +11,9 @@ quadratic in the breaking, $eY^2 + f d^2 + g\,Yd$. Then:*
 5. *Over a field of characteristic $0$, any three meson-octet masses $(m_\pi, m_\eta, m_K)$ and any four baryon-octet masses
    $(m_N, m_\Lambda, m_\Sigma, m_\Xi)$ are attained. So each Gell-Mann–Okubo combination takes every value.*
 
-So at second order neither octet relation is a prediction: the structure space spans every octet spectrum. The decuplet
-keeps one relation, the equality of its two second differences, because there $I = 1 + Y/2$ and every term
-restricts to a quadratic in $Y$, which leaves four masses on a three-dimensional space.
+So at second order neither octet relation is a prediction: the structure space spans every octet spectrum. On the decuplet
+the equality of its two second differences still holds, since there $I = 1 + Y/2$ and every term restricts to a
+quadratic in $Y$.
 
 The statement concerns the standard $(I, Y)$ ansatz as given. It derives no value of $e$, $f$ or $g$, and it says
 nothing about whether the framework produces such a term. Only a derivation of those coefficients could make the
