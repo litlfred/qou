@@ -30,8 +30,9 @@ a field with `q²` not a root of unity it is the Ocneanu-weighted seminormal tra
 * **Item 3.**  `not_exists_markov_param_habiro`: no element of the Habiro ring solves
   `(1 + q²)·z = q³` (evaluate at `q = i`).
 * **Placement depth 0.**  `markovTrace_mem_subalgebra`, `braidWordImage_mem`.
-* **Base change.**  `markovTrace_baseChange`: `φ(tr_K(x)) = tr_L(baseMap φ x)` for any ring
-  homomorphism `φ : K →+* L` (Step 1 of `prf:gb-residue-spectral-sum`).
+* **Base change.**  `tr_baseChange`, `markovTrace_baseChange`: `φ(tr_K(x)) = tr_L(baseMap φ x)`
+  on the integral Hecke algebra, for any ring homomorphism `φ : K →+* L` (Step 1 of
+  `prf:gb-residue-spectral-sum`).
 * **Mass, as a hypothesis.**  `CategoricalMassMarkovIdentity` packages the mass identity of
   `prop:categorical-mass-markov` for the trace over `L`; from it and the base change
   `mass_eq_abs_partialFraction` derives claim 2 of `prop:gb-residue-spectral-sum`.
@@ -830,50 +831,64 @@ theorem full_pole_structure_mass_trace (hq : q * qi = 1) (T : MarkovTraceFamily 
 
 /-! ## Base change of the Markov trace -/
 
-/-- **Base change of the Markov trace.**  Let `φ : K →+* L` be any ring homomorphism (not
-necessarily injective), `T` a Markov trace family over `K` at `(q, qi, z)` and `U` one over `L` at
-`(φ q, φ qi, φ z)`.  Then `φ (tr_K(x)) = tr_L(baseMap φ x)` for every `x ∈ H_{n+1}(K; q)`: the trace
-computed over `L` (for instance `H_n(ℝ, q₀)`) is the trace computed over `K` (for instance the
-generic ring) and then evaluated.  The proof is the induction of `markovTrace_unique` over the
-coset basis: both sides are `1` on `H_1`, both commute with the tower inclusion, and the Markov
-rule sends a coset word `ι(w)·σ_m·ι(t)` to `z · tr(t w)` on both sides, with `φ z` over `L`. -/
-theorem markovTrace_baseChange {L : Type*} [CommRing L] (φ : K →+* L)
-    (T : MarkovTraceFamily K q qi z) (U : MarkovTraceFamily L (φ q) (φ qi) (φ z)) :
-    ∀ (n : ℕ) (x : Hecke K q qi n), φ (T.tr n x) = U.tr n (baseMap φ q qi n x) := by
-  intro n
-  induction n with
+/-- **Base change of the Markov trace (integral span).**  Let `φ : K →+* L` be any ring
+homomorphism (not necessarily injective), `T` a Markov trace family over `K` at `(q, qi, z)` and
+`U` one over `L` at `(φ q, φ qi, φ z)`.  Then `φ (tr_K(x)) = tr_L(baseMap φ x)` for every `x` in
+the `S`-span of the coset basis of `H_{m+1}(K; q)`: the trace computed over `L` (for instance in
+`H_n(ℝ, q₀)`) is the trace computed over `K` (for instance the generic ring) and then evaluated.
+The proof is the induction of `markovTrace_unique` over the coset basis, run on the additive span
+as in `tr_mem_zSpan`: both sides are `1` on `H_1`, both commute with the tower inclusion, and the
+Markov rule sends a coset word `ι(w)·σ_m·ι(t)` to `z · tr(t w)` on both sides, with `φ z` over
+`L`. -/
+theorem tr_baseChange {L : Type*} [CommRing L] (φ : K →+* L) (h1 : q - qi ∈ S)
+    (h2 : q * qi ∈ S) (T : MarkovTraceFamily K q qi z)
+    (U : MarkovTraceFamily L (φ q) (φ qi) (φ z)) :
+    ∀ (m : ℕ) (x : Hecke K q qi m), x ∈ intSpan S q qi m →
+      φ (T.tr m x) = U.tr m (baseMap φ q qi m x) := by
+  intro m
+  induction m with
   | zero =>
-      intro x
-      have hx : x ∈ Submodule.span K
-          (Set.range (cosetFam (K := K) (q := q) (qi := qi) 0)) := by
-        rw [span_cosetFam_eq_top]; trivial
-      induction hx using Submodule.span_induction with
+      intro x hx
+      induction hx using AddSubgroup.closure_induction with
       | mem y hy =>
-          obtain ⟨p, rfl⟩ := hy
-          show φ (T.tr 0 1) = U.tr 0 (baseMap φ q qi 0 1)
+          obtain ⟨c, hc, p, rfl⟩ := hy
+          rw [U.tr_baseMap_smul, map_smul, smul_eq_mul, map_mul]
+          show φ c * φ (T.tr 0 1) = φ c * U.tr 0 (baseMap φ q qi 0 1)
           rw [map_one (baseMap φ q qi 0), T.tr_one, U.tr_one, map_one]
       | zero => rw [map_zero, map_zero, map_zero, map_zero]
       | add a b _ _ ha hb => rw [map_add, map_add, map_add, map_add, ha, hb]
-      | smul c a _ ha => rw [U.tr_baseMap_smul, map_smul, smul_eq_mul, map_mul, ha]
+      | neg a _ ha => rw [map_neg, map_neg, map_neg, map_neg, ha]
   | succ m ih =>
-      intro x
-      have hx : x ∈ Submodule.span K
-          (Set.range (cosetFam (K := K) (q := q) (qi := qi) (m + 1))) := by
-        rw [span_cosetFam_eq_top]; trivial
-      induction hx using Submodule.span_induction with
+      intro x hx
+      induction hx using AddSubgroup.closure_induction with
       | mem y hy =>
-          obtain ⟨p, rfl⟩ := hy
+          obtain ⟨c, hc, p, rfl⟩ := hy
+          rw [U.tr_baseMap_smul, map_smul, smul_eq_mul, map_mul]
+          congr 1
           rw [cosetFam_succ]
           rcases Nat.eq_zero_or_pos (p.2 : ℕ) with h0 | hp
-          · rw [h0, descProd_zero, mul_one, baseMap_heckeIncl, U.tr_incl, T.tr_incl, ih]
-          · obtain ⟨t, ht⟩ := descProd_eq_last_mul_incl (K := K) (q := q) (qi := qi) m
+          · rw [h0, descProd_zero, mul_one, baseMap_heckeIncl, U.tr_incl, T.tr_incl,
+              ih _ (cosetFam_mem_intSpan m p.1)]
+          · obtain ⟨t, ht, htt⟩ := descProd_eq_last_mul_incl_word (K := K) (q := q) (qi := qi) m
               (p.2 : ℕ) hp (by have := p.2.isLt; omega)
-            rw [ht, map_mul (baseMap φ q qi (m + 1)), map_mul (baseMap φ q qi (m + 1)),
+            rw [htt, map_mul (baseMap φ q qi (m + 1)), map_mul (baseMap φ q qi (m + 1)),
               baseMap_heckeIncl, baseMap_heckeIncl, baseMap_σ, U.tr_coset,
-              ← map_mul (baseMap φ q qi m), T.tr_coset, map_mul, ih]
+              ← map_mul (baseMap φ q qi m), T.tr_coset, map_mul,
+              ih _ (mul_word_mem_intSpan h1 h2 m (word_mem_intSpan h1 h2 m ht)
+                (cosetFam_mem_words m p.1))]
       | zero => rw [map_zero, map_zero, map_zero, map_zero]
       | add a b _ _ ha hb => rw [map_add, map_add, map_add, map_add, ha, hb]
-      | smul c a _ ha => rw [U.tr_baseMap_smul, map_smul, smul_eq_mul, map_mul, ha]
+      | neg a _ ha => rw [map_neg, map_neg, map_neg, map_neg, ha]
+
+/-- **Base change of the Markov trace.**  For every `x` in the `ℤ[q - qi, q·qi]`-algebra generated
+by the `σ_i` (every standard basis element `T_w`, and every braid image when `q·qi = 1`),
+`φ (tr_K(x)) = tr_L(baseMap φ x)` for any ring homomorphism `φ : K →+* L`. -/
+theorem markovTrace_baseChange {L : Type*} [CommRing L] (φ : K →+* L)
+    (T : MarkovTraceFamily K q qi z) (U : MarkovTraceFamily L (φ q) (φ qi) (φ z)) (m : ℕ)
+    {x : Hecke K q qi m} (hx : x ∈ Algebra.adjoin (coeffRing q qi) (Set.range (σ K q qi m))) :
+    φ (T.tr m x) = U.tr m (baseMap φ q qi m x) :=
+  tr_baseChange φ sub_mem_coeffRing mul_mem_coeffRing T U m x
+    (adjoin_le_intSpan sub_mem_coeffRing mul_mem_coeffRing m hx)
 
 /-- **Hypothesis: the mass identity of `prop:categorical-mass-markov`.**  For values `𝔪` (the
 single-level categorical mass), `intA` (the descended trace `∫_A ρ(β_𝒦)`) and `trL` (the Markov
@@ -908,13 +923,15 @@ a commutative ring carrying a lattice (for `L = ℝ`, `φ(u) = u₀ > 0`), and `
 theorem mass_eq_abs_partialFraction {L : Type*} [CommRing L] [Lattice L] (φ : K →+* L)
     {u ui w : K} (T : MarkovTraceFamily K (u ^ 2) (ui ^ 2) z)
     (U : MarkovTraceFamily L (φ (u ^ 2)) (φ (ui ^ 2)) (φ z)) (m : ℕ)
-    (x : Hecke K (u ^ 2) (ui ^ 2) m) {𝔪 intA : L}
+    {x : Hecke K (u ^ 2) (ui ^ 2) m}
+    (hx : x ∈ Algebra.adjoin (coeffRing (u ^ 2) (ui ^ 2)) (Set.range (σ K (u ^ 2) (ui ^ 2) m)))
+    {𝔪 intA : L}
     (hmass : CategoricalMassMarkovIdentity 𝔪 intA (U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x))) :
     U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x) = φ (T.tr m x) ∧
     𝔪 = |φ (T.tr m x)| ∧
     ∀ (e : ℕ) (P A B : ℤ[X]), T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m →
       𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m| := by
-  have hbc := (markovTrace_baseChange φ T U m x).symm
+  have hbc := (markovTrace_baseChange φ T U m hx).symm
   have hstep1 : 𝔪 = |φ (T.tr m x)| := by rw [hmass.mass_eq_abs, hmass.quotTrace_eq, hbc]
   refine ⟨hbc, hstep1, fun e P A B htr => ?_⟩
   have hφ : ∀ p : ℤ[X], φ (aeval u p) = aeval (φ u) p := fun p =>
@@ -951,7 +968,7 @@ theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
         𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m|) ∧
     T.tr 1 (σ K (u ^ 2) (ui ^ 2) 1 (Fin.last 0)) = u ^ 2 - u ^ 2 * w :=
   ⟨markovTrace_cleared hu T hz m hx, markovTrace_partialFraction hu hw T hz m hx,
-    fun _ _ _ φ U _ _ hmass => mass_eq_abs_partialFraction φ T U m x hmass,
+    fun _ _ _ φ U _ _ hmass => mass_eq_abs_partialFraction φ T U m hx hmass,
     markovTrace_σ_two hw T hz⟩
 
 /-- **`prop:habiro-residue-sum-equivalence`.**  In the setting of
