@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T12:22:19.610062+00:00",
-  "commitSha": "a24176d016fe4262233a98cd23b141673c8dadcb",
+  "computedAt": "2026-12-25T12:23:26.483662+00:00",
+  "commitSha": "66446c722c2f391310ba7dffcf5950c1da7ac596",
   "assertions": [
     {
       "name": "woronowicz_pivotal_4x4_hecke_trace_and_partial_trace_exact",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 71,
+  "durationMs": 67,
   "computation": "f1-f4-spectral-action-and-pivotal-framing",
   "scriptFile": "f1_f4_spectral_action_and_pivotal_framing_probe.py",
-  "scriptHash": "950f078af561",
-  "scriptCommitSha": "a24176d016fe4262233a98cd23b141673c8dadcb",
+  "scriptHash": "0ff953065678",
+  "scriptCommitSha": "66446c722c2f391310ba7dffcf5950c1da7ac596",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 85,
@@ -122,13 +122,13 @@
     "F1_summary": "Woronowicz SU_q(2)-bicovariant pivotal trace K_V alone is strictly bar-even (n = 0, [2]_q/2, excluded by > 365,760 sigma on PDG 2024 G_F). Proved exact Pivotal-Framing Parity Obstruction: tr_V(q^n K_V) is bar-even iff n = 0; achieving 1 + q^2 = q [2]_q = tr_{V x V}(K S_+)/[3]_q strictly requires positive chiral ribbon framing (n = +1, Reidemeister-I curl ptr_2(T) = q^2 id_V, N32 orientation bit q > 1).",
     "F4_retired": false,
     "F4_status": "OPEN_SHARPENED_BY_SPECTRAL_ACTION_AND_QUILLEN_BISMUT_SEPARATION",
-    "F4_summary": "Three independent algebraic obstructions now constrain F4: (i) Gauge-BPS No-Go & Pure-O(4) 1-Loop Sign No-Go (PR #19176); (ii) Connes-Chamseddine Spectral-Action Quartic Separation — lambda_CC^(1/4) = (g_2^2/4)(b/a^2) < 1/8 strictly everywhere (3.23x-5.46x too small at top dominance), while SM-normalized g_2^2(b/a^2) misses lambda_0 = 1/8 at all 4 QOU scales (M_Z +23.8%, M_4C +4.03%, M_R -10.3%, M_U -26.7%; Pati-Salam b/a^2 = 1/4 strictly below 1/8 everywhere); (iii) N28 Quillen-Bismut Z_2-graded supertrace identically annihilates Phi^2 and Phi^4, while ungraded q^4 rescaling breaks bar-evenness. By contrast, the 3D-contact Woronowicz adjoint excess ([3]_q - 3)/(2 pi * [3]_1) = h_0^2/(6 pi) cleanly matches the positive sign and scale of delta_1^BG, with exact q-normalized sibling h_0^2/(2 pi [3]_{q_0}) differing by only 4.16 MeV (0.038 sigma vs PDG 2024). Both 8 lambda_0 = 1 and the 1/(2 pi) loop normalization remain honestly open."
+    "F4_summary": "Three independent algebraic obstructions now constrain F4: (i) Gauge-Bogomolnyi No-Go & Pure-O(4) 1-Loop Sign No-Go (PR #19176); (ii) Connes-Chamseddine Spectral-Action Quartic Separation — lambda_CC^(1/4) = (g_2^2/4)(b/a^2) < 1/8 strictly everywhere (3.23x-5.46x too small at top dominance), while SM-normalized g_2^2(b/a^2) misses lambda_0 = 1/8 at all 4 QOU scales (M_Z +23.8%, M_4C +4.03%, M_R -10.3%, M_U -26.7%; Pati-Salam b/a^2 = 1/4 strictly below 1/8 everywhere); (iii) N28 Quillen-Bismut Z_2-graded supertrace identically annihilates Phi^2 and Phi^4, while ungraded q^4 rescaling breaks bar-evenness. By contrast, the 3D-contact Woronowicz adjoint excess ([3]_q - 3)/(2 pi * [3]_1) = h_0^2/(6 pi) cleanly matches the positive sign and scale of delta_1^BG, with exact q-normalized sibling h_0^2/(2 pi [3]_{q_0}) differing by only 4.16 MeV (0.038 sigma vs PDG 2024). Both 8 lambda_0 = 1 and the 1/(2 pi) loop normalization remain honestly open."
   },
   "precision": {
     "work_dps": 115,
     "output_dps": 85,
     "flint_dps": 115,
-    "elapsed_ms": 2171,
+    "elapsed_ms": 2105,
     "max_rel_diff_flint_vs_mpmath": "8.45893671987943204e-115",
     "per_observable_rel_diff": {
       "z_Markov": "6.213460236e-116",
