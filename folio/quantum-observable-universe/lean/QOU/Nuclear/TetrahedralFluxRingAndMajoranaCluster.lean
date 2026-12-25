@@ -1649,12 +1649,15 @@ theorem closedPlaquette_connected_cumulants_field {K : Type*} [Field K]
     ((q ^ 12 * q2 ^ 4 + 8) / (q2 ^ 4 * q3 ^ 4) - (q ^ 3 / q3) ^ 4 =
       8 / (q2 ^ 4 * q3 ^ 4)) := by
   have _ := hq
-  -- Prove over general `q2 ≠ 0, q3 ≠ 0` so `field_simp` never expands `q + q⁻¹` or `q² + 1 + q⁻²`!
+  -- Prove over general `q2 ≠ 0, q3 ≠ 0` so the certificate never expands `q + q⁻¹` or `q² + 1 + q⁻²`.
   have hgen : ∀ (a b : K), a ≠ 0 → b ≠ 0 →
       ((q ^ 9 * a ^ 3 - 8) / (a ^ 3 * b ^ 3) - (q ^ 3 / b) ^ 3 = -8 / (a ^ 3 * b ^ 3)) ∧
       ((q ^ 12 * a ^ 4 + 8) / (a ^ 4 * b ^ 4) - (q ^ 3 / b) ^ 4 = 8 / (a ^ 4 * b ^ 4)) := by
     intro a b ha hb
-    refine ⟨by field_simp [ha, hb]; ring, by field_simp [ha, hb]; ring⟩
+    refine ⟨?_, ?_⟩
+    · linear_combination (q ^ 9 * b⁻¹ ^ 3 * (a ^ 2 * a⁻¹ ^ 2 + a * a⁻¹ + 1)) * mul_inv_cancel₀ ha
+    · linear_combination (q ^ 12 * b⁻¹ ^ 4 * (a * a⁻¹ + 1) * (a ^ 2 * a⁻¹ ^ 2 + 1)) *
+        mul_inv_cancel₀ ha
   exact hgen (q + q⁻¹) (q ^ 2 + 1 + q⁻¹ ^ 2) hq2 hq3
 
 end MultiClusterColourReconnection
