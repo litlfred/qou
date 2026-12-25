@@ -169,8 +169,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/JimboActionKernel.lean": {
-   "field-class": 4,
-   "field-tactic": 2
+   "field-class": 4
   },
   "BraidKnotOctonion/JimboGL.lean": {
    "field-class": 4,
@@ -385,16 +384,13 @@
    "field-class": 3
   },
   "BraidKnotOctonion/TLKernelEquality.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/TLKernelRootOfUnity.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "BraidKnotOctonion/TLKernelThresholdThree.lean": {
-   "field-class": 1,
-   "field-tactic": 10
+   "field-class": 1
   },
   "BraidKnotOctonion/TemperleyLiebDimCatalan.lean": {
    "field-class": 1
@@ -403,8 +399,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/TraceQuotGeneric.lean": {
-   "field-class": 6,
-   "field-tactic": 1
+   "field-class": 6
   },
   "BraidKnotOctonion/TwGramDetNonzero.lean": {
    "field-class": 3
