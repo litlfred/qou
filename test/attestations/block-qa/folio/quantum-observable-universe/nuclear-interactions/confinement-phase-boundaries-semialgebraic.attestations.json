@@ -23,6 +23,21 @@
         "reviewed_at": "2026-12-22T23:54:59.000Z",
         "reviewed_sha": "e82df02b4221813e228a42a8b87ffee919c1fea4",
         "evidence": "Read the statement, prf:confinement-phase-boundaries-semialgebraic and QOU.Confinement.confinement_phases side by side. Item 1: part (1) finite_frontier_strictlyFeasible (finitely many boundary points of the strictly feasible set in the open locus G, entries N/d with d nonzero on G, via the Tarski-Seidenberg theorem QOU.RealAlgebraic) and part (2) isOpen_strictlyFeasible (open when the equations have q-independent coefficients, as the normalisation tr = n_target does, and entries are continuous on G, which N/d are) give a finite union of open intervals. Item 2: part (3) analyticOnNhd_of_nondegenerate in any finite-dimensional normed star algebra with a positive faithful trace, existence (not uniqueness) of a non-degenerate strictly complementary optimal pair, matching the statement; part (4) isPositiveTrace_piTrace of isPositiveTrace_opTrace shows the operator-block algebra of the program is such an algebra. Non-vacuous: all four parts quantify over arbitrary data; no hypothesis is the conclusion. Axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "c081fe349d57",
+          "ts": "1638c6e68ad2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

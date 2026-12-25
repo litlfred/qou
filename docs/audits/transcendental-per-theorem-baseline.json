@@ -385,7 +385,7 @@
   "QOU/Transcendental/MathlibExt/LatticeGreen/Decay/Tilt.lean": 20,
   "QOU/Transcendental/MathlibExt/LiouvilleThird.lean": 12,
   "QOU/Transcendental/MathlibExt/LocalCocycleGenerated.lean": 1,
-  "QOU/Transcendental/MathlibExt/LocalCocycleTransport.lean": 6,
+  "QOU/Transcendental/MathlibExt/LocalCocycleTransport.lean": 5,
   "QOU/Transcendental/MathlibExt/ManifoldForms.lean": 3,
   "QOU/Transcendental/MathlibExt/MeromorphicPuncturedBoundedReal.lean": 1,
   "QOU/Transcendental/MathlibExt/MultipleZetaEuler.lean": 2,

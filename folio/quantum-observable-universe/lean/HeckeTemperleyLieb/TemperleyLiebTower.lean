@@ -151,13 +151,9 @@ theorem markov_branching_general (q r X Y D P : R) (hqr : q * r = 1)
     (hD : D = q + r) (hDne : D ≠ 0) (hP : P ≠ 0) :
     ((X * q ^ 2 - Y * r ^ 2) + (X - Y)) / (D * P) = (X * q - Y * r) / P := by
   rw [qint_three_term_pair q r X Y hqr, ← hD]
-  field_simp
+  exact mul_div_mul_left _ _ hDne
 
-end BranchingQuotient
-
-section Normalisation
-
-variable {R : Type*} [Field R]
+/-! ### Normalisation -/
 
 /-- **The `SU(2)` Markov trace normalises at three strands: `[2]³ = [4] + 2[2]`.**
 
@@ -166,12 +162,11 @@ means `[4] + 2[2] = [2]³`, the multiplicities `1, 2` being `dim (3)` and
 `dim (2,1)`. Equivalently it is the `q`-dimension of `V^⊗3` for the 2-dimensional
 `V`, decomposed as `V₃ ⊕ 2 V₁`.
 
-Written on `q` and `q⁻¹` with the `q`-integers expanded; `field_simp` supplies
-`q · q⁻¹ = 1` and `ring` closes it. -/
+Written on `q` and `q⁻¹` with the `q`-integers expanded; the certificate uses
+only `q · q⁻¹ = 1`. -/
 theorem qdim_normalisation_three (q : R) (hq : q ≠ 0) :
     (q + q⁻¹) ^ 3 = (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) + 2 * (q + q⁻¹) := by
-  field_simp
-  ring
+  linear_combination (3 * q + 3 * q⁻¹) * mul_inv_cancel₀ hq
 
 /-- **…and at four strands: `[2]⁴ = [5] + 3[3] + 2[1]`.**
 
@@ -183,16 +178,14 @@ theorem qdim_normalisation_four (q : R) (hq : q ≠ 0) :
     (q + q⁻¹) ^ 4
       = (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4)
         + 3 * (q ^ 2 + 1 + q⁻¹ ^ 2) + 2 * 1 := by
-  field_simp
-  ring
+  linear_combination (4 * q ^ 2 + 6 * (q * q⁻¹ + 1) + 4 * q⁻¹ ^ 2) * mul_inv_cancel₀ hq
 
 /-- **`[5] + [3] = [2]·[4]`** — the branching `y₍₃₎[H₃] = y₍₄₎ + y₍₃,₁₎`,
 after clearing `[2]⁴`. An instance of `qint_three_term_pair` at `m = 3`. -/
 theorem branch_four_to_three_sym (q : R) (hq : q ≠ 0) :
     (q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4) + (q ^ 2 + 1 + q⁻¹ ^ 2)
       = (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) := by
-  field_simp
-  ring
+  linear_combination (-(q ^ 2 + q⁻¹ ^ 2) - 2) * mul_inv_cancel₀ hq
 
 /-- **`[3] + [1] = [2]²`** — the branching `y₍₂,₁₎[H₃] = y₍₃,₁₎ + y₍₂,₂₎`.
 An instance at `m = 1`. Note the right-hand side is `[2]·[2]`, so this is the
@@ -203,10 +196,9 @@ Needs `q ≠ 0`: expanding `(q + q⁻¹)²` produces the cross term `2·q·q⁻�
 does not close without it. -/
 theorem branch_four_to_three_mixed (q : R) (hq : q ≠ 0) :
     (q ^ 2 + 1 + q⁻¹ ^ 2) + 1 = (q + q⁻¹) ^ 2 := by
-  field_simp
-  ring
+  linear_combination (-2 : R) * mul_inv_cancel₀ hq
 
-end Normalisation
+end BranchingQuotient
 
 section CatalanCount
 
@@ -454,8 +446,7 @@ theorem y_mixed_conventionD (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < q)
   -- `(q + q⁻¹) y₂₁ = q − z`, and `z(q²+1) = q³` gives `q − z = q/(q²+1)`
   have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
   have hs : (q : R) ^ 2 + 1 ≠ 0 := by positivity
-  field_simp at hb ⊢
-  nlinarith [hb, hz, hqq, sq_nonneg q, sq_nonneg (q ^ 2 + 1)]
+  linear_combination (q ^ 2 + 1) * q * hb - q * hz - y₂₁ * (q ^ 2 + 1) * hqq
 
 /-- **The closed-form symmetric weight under convention D.**
 `y₍₃₎ = (q⁴+1)/(q²+1)²`, which is `[4]_q/[2]_q³`, `0.50540422650393080319`.
@@ -488,8 +479,7 @@ def IsConventionD {R : Type*} [CommRing R] (q z : R) : Prop :=
   z * (q ^ 2 + 1) = q ^ 3
 
 /-- The divided form, for reading off the value. -/
-theorem isConventionD_iff_eq_div {R : Type*} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] (q z : R) :
+theorem isConventionD_iff_eq_div (q z : R) :
     IsConventionD q z ↔ z = q ^ 3 / (q ^ 2 + 1) := by
   have hs : (q : R) ^ 2 + 1 ≠ 0 := by positivity
   rw [IsConventionD, eq_div_iff hs]
@@ -509,11 +499,7 @@ theorem antisym_vanishes_iff_two_roots (q z y₃ y₂₁ y₁₃ : R) (hq : 0 < 
   · exact (z_eq_q_forces_trivial q z y₃ y₂₁ y₁₃ hq hz h1 h2 h3).2.2
   · exact conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ (ne_of_gt hq) hz h1 h2 h3
 
-end PinningOrdered
-
-section Characterisation
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+/-! ### Characterisation -/
 
 /-- **THE SHARPEST FORM. Convention D ⟺ the antisymmetriser dies and the
 mixed-symmetry block survives.**
@@ -561,7 +547,7 @@ theorem not_conventionD_of_antisym_survives (q z y₃ y₂₁ y₁₃ : R) (hq :
     ¬ IsConventionD q z := fun hD =>
   hsurv (conventionD_kills_antisymmetriser q z y₃ y₂₁ y₁₃ (ne_of_gt hq) hD h1 h2 h3)
 
-end Characterisation
+end PinningOrdered
 
 end ConventionPinning
 
@@ -861,8 +847,7 @@ does not require constructing `TLₙ`. -/
 theorem loop_reciprocal (q z : R) (hq : q ≠ 0) (hD : IsConventionD q z) :
     (q - z) * (q + q⁻¹) = 1 := by
   rw [IsConventionD] at hD
-  field_simp
-  linear_combination -hD
+  linear_combination (1 - q ^ 2 + z * q) * mul_inv_cancel₀ hq - q⁻¹ * hD
 
 end LoopParameter
 
@@ -914,8 +899,6 @@ every weight is `≥ 0`.
 -/
 
 section Weights
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- `[m]_q = (qᵐ − q⁻ᵐ)/(q − q⁻¹)`. -/
 noncomputable def qint (q : R) (m : ℕ) : R := (q ^ m - (q⁻¹) ^ m) / (q - q⁻¹)
