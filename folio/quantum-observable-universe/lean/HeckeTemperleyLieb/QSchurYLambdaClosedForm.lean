@@ -231,8 +231,8 @@ theorem qBracket_two (q : ℝ) (hq : q ≠ 0) (h2 : q - q⁻¹ ≠ 0) :
   unfold qBracket
   rw [dif_neg h2, div_eq_iff h2]
   simp only [zpow_neg, zpow_natCast]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **`[3]_q = q² + 1 + q⁻²`** — difference of cubes over `q − q⁻¹`. -/
 theorem qBracket_three (q : ℝ) (hq : q ≠ 0) (h2 : q - q⁻¹ ≠ 0) :
@@ -240,8 +240,8 @@ theorem qBracket_three (q : ℝ) (hq : q ≠ 0) (h2 : q - q⁻¹ ≠ 0) :
   unfold qBracket
   rw [dif_neg h2, div_eq_iff h2]
   simp only [zpow_neg, zpow_natCast]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- **`[2]_q! = q + q⁻¹`** (`= [2]_q · [1]_q`). -/
 theorem qFactorial_two (q : ℝ) (hq : q ≠ 0) (h2 : q - q⁻¹ ≠ 0) :
@@ -297,7 +297,9 @@ theorem qSchur_H2_normalization (q : ℝ) (hq : q ≠ 0) (h2 : q - q⁻¹ ≠ 0)
     -- q² ≥ 0 contradicts q² = -1
     have hsq : 0 ≤ q * q := mul_self_nonneg q
     linarith
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(q + q⁻¹)⁻¹ - q⁻¹*(q + q⁻¹)⁻¹ + 1) * (mul_inv_cancel₀ hq)
+      + (q*q⁻¹) * (mul_inv_cancel₀ hsum_ne)
 
 /-! ## H_3 explicit identities
 

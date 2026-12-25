@@ -1,4 +1,5 @@
 /-
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
 # The Borromean 3-body MAGNITUDE lift is a coefficient rescale, not an order change
 # — and the A=3 Δ_λ magnitude closure is a conditional coefficient identity.
 

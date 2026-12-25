@@ -1,0 +1,306 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:38:24.163334+00:00",
+  "commitSha": "7902996611e492c05186546afab47afb4de28de8",
+  "assertions": [
+    {
+      "name": "sympy_exact_9_saddle_derivation_and_stage_t2_checks_zero_defects",
+      "computed": "9",
+      "expected": "9",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QTowerSDualityAndSaddleAmplitude (exact SymPy steepest-descent & ring verification)"
+    },
+    {
+      "name": "casimir_central_charge_ladder_strict_monotone_descent",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QTowerSDualityAndSaddleAmplitude.casimir_central_charge_ladder_strict_ordering"
+    },
+    {
+      "name": "jacobi_quartic_identity_and_difference_factorization_below_1e_100",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "QTowerSDualityAndSaddleAmplitude.jacobi_quartic_difference_factorization"
+    },
+    {
+      "name": "saddle_O_tau3_monotone_improvement_all_5_tau_and_sub_ppm_at_lnq0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact O(tau^3) complex-saddle convergence: a_1=a_3=0, a_2=-1/54, S_2=11/(72 sqrt(3))"
+    },
+    {
+      "name": "f7_lambert_bose_einstein_propagator_eq_ln_P1_below_1e_105",
+      "computed": "0e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "QTowerSDualityAndSaddleAmplitude.f7_lambert_finite_bose_einstein_propagator (N -> inf)"
+    },
+    {
+      "name": "mellin_barnes_3pole_termination_matches_ln_P1_below_1e_105",
+      "computed": "7e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "QTowerSDualityAndSaddleAmplitude.mellin_barnes_three_pole_termination_cleared"
+    },
+    {
+      "name": "eisenstein_E2_quasi_modular_inversion_matches_propagator_below_1e_105",
+      "computed": "0e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact quasi-modular transformation E_2(q_0^{-1}) = 12/ln q_0 - 4 pi^2 / (ln q_0)^2 + O(10^{-160})"
+    },
+    {
+      "name": "flint_vs_mpmath_lambert_and_E2_rel_diff_below_1e_105",
+      "computed": "1.62998440115e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Dual-engine 115-dps FLINT arb vs mpmath on Lambert ln P_1 and Eisenstein E_2"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_90",
+      "computed": "1.674072304e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "python-flint 115-dps rigorous interval radius across all certified quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 1906,
+  "computation": "qtower-sduality-and-saddle-amplitude",
+  "scriptFile": "qtower_sduality_and_saddle_amplitude_probe.py",
+  "scriptHash": "cddb269a7f66",
+  "scriptCommitSha": "7902996611e492c05186546afab47afb4de28de8",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qtower_sduality_and_saddle_amplitude_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qtower_sduality_and_saddle_amplitude_probe.py"
+  },
+  "description": "115/85-dps dual FLINT (arb) + mpmath + exact SymPy witness for Strike Team C Part 3: canonical q-tower Casimir & Jacobi modular audit, exact O(tau^3) 4_1 complex-saddle obstruction (a_1 = a_3 = 0, a_2 = -1/54), and F7 Schwinger-Mellin <-> P_1(q^{-1}) bosonic Lambert-series bridge (zero measurement-based assertions).",
+  "parameters": {
+    "work_dps": 115,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.MassTheory.QTowerSDualityAndSaddleAmplitude",
+    "honest_structural_verdict": {
+      "muon_211ppb_retired": false,
+      "mp_me_offset_retired": false,
+      "fake_retirements": 0,
+      "test2_saddle_fluctuation_verdict": "REFUTED_EXACT_OBSTRUCTION_A1_EQ_0_A2_EQ_NEG_1_OVER_54",
+      "test1_casimir_modular_verdict": "FORCED_C1_LEAVES_2PCT_OPEN_AND_C6_UNMOTIVATED",
+      "test3_f7_mellin_lambert_verdict": "EXACT_ANALYTIC_UNIFICATION_CERTIFIED_TO_1E_105",
+      "summary": "(1) EXACT OBSTRUCTION (Test 2): Steepest-descent expansion of G_0(e^{-tau}) at u_0 = exp(i pi/3) proves ALL odd-order real amplitude corrections vanish identically (a_1 = a_3 = 0) and a_2 = -697/31104 + 121/31104 = -1/54 exact, shifting E_0(ln q_0) by only -0.02016% (216.315 -> 216.271 ppb, 117x too small to close -2.362%). (2) CASIMIR AUDIT (Test 1): Stripping the modular-forced c = 1 boson Casimir e^{-tau/24} shifts (-q_0^{-1}; q_0^{-1})_inf to 1874.20 (+2.072% vs m_p/m_e) and E_0 to 215.376 ppb (+1.975% vs muon gap) — NOT closing either ~2.4% offset. While c = 6 (q_0^{-1/4}) lands at -0.123% and -0.218% simultaneously, c = 6 is NOT forced by single-tower modular weight and remains strictly unmotivated/selected='none'. (3) F7 <-> P_1 BRIDGE (Test 3): Certified to < 1e-105 that the same q-boson Lambert sum -sum 1/(m(q^m - 1)) generates F7's perturbative Mellin-Barnes 3-pole expansion (-pi^2/(6 tau) + (1/2) ln(2 pi/tau) + tau/24) AND the non-perturbative S-dual instanton scale exp(-pi^2/(6 tau)) = 142.34 ppb."
+    },
+    "sympy_stage_t2_checks": {
+      "saddle_c1_eq_i_11_over_72sqrt3": true,
+      "saddle_c2_eq_neg_697_over_31104": true,
+      "saddle_c3_eq_neg_i_724351sqrt3_over_100776960": true,
+      "saddle_log_a1_and_a3_identically_zero": true,
+      "saddle_log_a2_exact_neg_1_over_54": true,
+      "saddle_log_im_L3_exact_neg_1081sqrt3_over_174960": true,
+      "casimir_1_minus_x12_factorization": true,
+      "jacobi_quartic_difference_factorization": true,
+      "f7_lambert_finite_bose_einstein_propagator": true
+    },
+    "test1_casimir_ladder_and_jacobi_85dps": {
+      "casimir_ladder": {
+        "c_0_bare": {
+          "factor": "1.000000000000000000000000",
+          "note": "bare (unshifted)",
+          "P_plus_times_fac": "1882.3691557481410533",
+          "post_hoc_P_plus_rel_diff_vs_mp_over_me_pct": "2.517028295",
+          "E0_times_fac_ppb": "216.314836198637",
+          "post_hoc_E0_rel_diff_vs_muon_gap_pct": "2.418953542"
+        },
+        "c_0p5_NS_fermion": {
+          "factor": "0.9978285959094932805331583",
+          "note": "1 Neveu-Schwarz fermion (e^{-tau/48})",
+          "P_plus_times_fac": "1878.2817716635058597",
+          "post_hoc_P_plus_rel_diff_vs_mp_over_me_pct": "2.294422400",
+          "E0_times_fac_ppb": "215.845129278478",
+          "post_hoc_E0_rel_diff_vs_muon_gap_pct": "2.196560608"
+        },
+        "c_1_real_boson_modular_forced": {
+          "factor": "0.9956619068147108303798624",
+          "note": "1 real boson / exact Dedekind eta ratio (e^{-tau/24})",
+          "P_plus_times_fac": "1874.2032629413915150",
+          "post_hoc_P_plus_rel_diff_vs_mp_over_me_pct": "2.072299873",
+          "E0_times_fac_ppb": "215.376442281847",
+          "post_hoc_E0_rel_diff_vs_muon_gap_pct": "1.974650578"
+        },
+        "c_2": {
+          "factor": "0.9913426326819059130934668",
+          "note": "c = 2 (e^{-tau/12})",
+          "P_plus_times_fac": "1866.0727945385787388",
+          "post_hoc_P_plus_rel_diff_vs_mp_over_me_pct": "1.629500724",
+          "E0_times_fac_ppb": "214.442119205312",
+          "post_hoc_E0_rel_diff_vs_muon_gap_pct": "1.532275041"
+        },
+        "c_3_dim_SU2": {
+          "factor": "0.9870420959627819126065460",
+          "note": "c = 3 / dim SU(2) (e^{-tau/8})",
+          "P_plus_times_fac": "1857.9775968653374136",
+          "post_hoc_P_plus_rel_diff_vs_mp_over_me_pct": "1.188622480",
+          "E0_times_fac_ppb": "213.511849309349",
+          "post_hoc_E0_rel_diff_vs_muon_gap_pct": "1.091818571"
+        },
+        "c_4": {
+          "factor": "0.9827602153726922297898770",
+          "note": "c = 4 (e^{-tau/6})",
+          "P_plus_times_fac": "1849.9175169139559453",
+          "post_hoc_P_plus_rel_diff_vs_mp_over_me_pct": "0.7496568062",
+          "E0_times_fac_ppb": "212.585615010881",
+          "post_hoc_E0_rel_diff_vs_muon_gap_pct": "0.6532728415"
+        },
+        "c_6_unmotivated_q0_neg_quarter": {
+          "factor": "0.9742520992026015780214933",
+          "note": "c = 6 / q_0^{-1/4} (e^{-tau/4}, unmotivated by 1-tower modular weight)",
+          "P_plus_times_fac": "1833.9021014618552979",
+          "post_hoc_P_plus_rel_diff_vs_mp_over_me_pct": "-0.1225699800",
+          "E0_times_fac_ppb": "210.745183255189",
+          "post_hoc_E0_rel_diff_vs_muon_gap_pct": "-0.2181195132"
+        }
+      },
+      "theta_2_q0_inv": "5.48716501722333834876666564504",
+      "theta_3_q0_inv": "5.48716501722333834876666564504",
+      "theta_4_q0_inv": "5.89363117790635562341111730580e-10",
+      "theta_4_over_theta_3": "1.074075804064063070418358e-10",
+      "theta_3_minus_theta_2": "1.82569305181557e-40",
+      "jacobi_quartic_rel_err": "0e-110"
+    },
+    "test2_saddle_O_tau3_series_85dps": {
+      "exact_symbolic_coefficients": {
+        "c1": "11*sqrt(3)*I/216",
+        "c2": "-697/31104",
+        "c3": "-724351*sqrt(3)*I/100776960",
+        "L1": "11*sqrt(3)*I/216",
+        "L2": "-1/54",
+        "L3": "-1081*sqrt(3)*I/174960"
+      },
+      "a1_real_amplitude": "0",
+      "a2_real_amplitude": "-1/54",
+      "a3_real_amplitude": "0",
+      "E0_smooth_envelope_ppb": "216.314836198637",
+      "E3_with_exact_a2_ppb": "216.271229176548",
+      "exact_a2_rel_shift_pct": "-0.02015905282",
+      "post_hoc_E3_rel_diff_vs_muon_gap_pct": "2.398306851",
+      "validation_grid": {
+        "tau_0p020": {
+          "tau": "0.020000000000000000000",
+          "G0_exact": "0.084412657187625372699",
+          "rel_err_LO": "0.0003079300293",
+          "rel_err_O_tau1": "7.421314727e-6",
+          "rel_err_O_tau2_with_neg_1_over_54": "1.387978193e-8",
+          "rel_err_O_tau3": "1.348519939e-9"
+        },
+        "tau_0p030": {
+          "tau": "0.030000000000000000000",
+          "G0_exact": "-0.065166964351129754269",
+          "rel_err_LO": "0.003329951227",
+          "rel_err_O_tau1": "1.702482387e-5",
+          "rel_err_O_tau2_with_neg_1_over_54": "3.580123446e-7",
+          "rel_err_O_tau3": "7.062472657e-9"
+        },
+        "tau_0p050": {
+          "tau": "0.050000000000000000000",
+          "G0_exact": "-0.069456547722569004177",
+          "rel_err_LO": "0.007426462252",
+          "rel_err_O_tau1": "4.400739477e-5",
+          "rel_err_O_tau2_with_neg_1_over_54": "2.289867205e-6",
+          "rel_err_O_tau3": "4.783574641e-8"
+        },
+        "tau_0p080": {
+          "tau": "0.080000000000000000000",
+          "G0_exact": "0.14602259600724280352",
+          "rel_err_LO": "0.004432862831",
+          "rel_err_O_tau1": "0.0001148292203",
+          "rel_err_O_tau2_with_neg_1_over_54": "3.695883784e-6",
+          "rel_err_O_tau3": "3.240873988e-7"
+        },
+        "tau_lnq0": {
+          "tau": "0.10434072031951951232",
+          "G0_exact": "0.19227898235306993865",
+          "rel_err_LO": "0.001924267405",
+          "rel_err_O_tau1": "0.0001983334313",
+          "rel_err_O_tau2_with_neg_1_over_54": "3.297079036e-6",
+          "rel_err_O_tau3": "9.619276435e-7"
+        }
+      }
+    },
+    "test3_f7_mellin_lambert_bridge_85dps": {
+      "ln_P1_direct": "-13.71169217175888236451891878393575445285051534255949638849112449992586010922288422604",
+      "ln_P1_lambert_bose_einstein": "-13.71169217175888236451891878393575445285051534255949638849112449992586010922288422604",
+      "ln_P1_mellin_barnes_3pole": "-13.71169217175888236451891878393575445285051534255949638849112449992586010922288422604",
+      "S1_q_d_dq_ln_P1": "146.3414523797341727086170345910394035714717158966044842495977098813376368930725077981",
+      "Eisenstein_E2_q0_inv": "-3511.194857113620145006808830184945685715321181518507621990345037152103285433740187155",
+      "Eisenstein_E2_quasi_modular_lead": "-3511.194857113620145006808830184945685715321181518507621990345037152103285433740187155",
+      "S_dual_tail_exp_neg_4pi2_over_lnq": "4.78717166575795e-165"
+    },
+    "precision": {
+      "work_dps": 115,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "lambert_rel_err": "0e-112",
+      "mellin_barnes_3pole_rel_err": "7e-113",
+      "eisenstein_E2_mod_rel_err": "0e-112",
+      "flint_vs_mpmath_lambert_rel_diff": "1.1135210667e-113",
+      "flint_vs_mpmath_E2_rel_diff": "1.62998440115e-112",
+      "max_arb_rel_radius": "1.674072304e-112"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "provenance_note": "All published CODATA 2022 lepton-proton mass ratios and mathematical-physics literature references are strictly isolated here for post-hoc diagnostic comparison and NEVER enter any assertion, algebraic proof, selection, or parameter fit.",
+      "datasets": {
+        "codata_2022_lepton_proton_ratios": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, CODATA 2022 Recommended Values, Rev. Mod. Phys. 97, 025002 (2025)",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "m_p_over_m_e": "1836.152673426",
+          "m_p_over_m_e_unc": "0.000000032"
+        },
+        "literature_saddle_and_modular_functions": {
+          "dglz_2009": "T. Dimofte, S. Gukov, J. Lenells, D. Zagier, Commun. Num. Theor. Phys. 3 (2009) 363 [arXiv:0903.2472]",
+          "garoufalidis_kashaev_2015": "S. Garoufalidis, R. Kashaev, Res. Math. Sci. 2 (2015) 11 [arXiv:1304.2705]",
+          "apostol_1976": "T. M. Apostol, Modular Functions and Dirichlet Series in Number Theory, Springer GTM 41 (1976)"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

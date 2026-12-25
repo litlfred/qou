@@ -31,7 +31,7 @@ $$
   =  13.6 \text{ eV}
 $$
 
-Here $\alpha$ is the fine structure constant. The framework relates $\alpha$ to the :refterm[aether parameter]{#aether-parameter} via:
+Here $\alpha$ is the fine structure constant. The framework relates $\alpha$ to the :refterm[aether deformation parameter]{#aether-parameter} via:
 
 $$
   \alpha =  \frac{\tanh(\ln q)}{C_{\mathrm{geom}}}

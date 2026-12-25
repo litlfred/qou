@@ -87,8 +87,21 @@ theorem telescope_two (Q X : ℝ) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : Q ≠ 
   norm_num [WenzlSchurElement.schurElement, nLambda, telescopeRHS,
     WenzlSchurElement.cellContent, Partition.hookLength, Partition.length,
     range_one_eq, range_two_eq]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(1 - Q)⁻¹*(X - 1)*(Q^2*X*Q⁻¹*(1 - Q)⁻¹*(1 - Q ^ 2)⁻¹ - Q*X*Q⁻¹*(1
+      - Q)⁻¹*(1 - Q ^ 2)⁻¹ + Q*X*Q⁻¹*(1 - Q ^ 2)⁻¹
+      + Q*X*(1 - Q ^ 2)⁻¹ - Q*(1 - Q ^ 2)⁻¹ - X*(1 - Q)⁻¹
+      + (1 - Q)⁻¹ - (1 - Q ^ 2)⁻¹)) * (mul_inv_cancel₀ hQ0)
+      + (-Q*Q⁻¹*(1 - Q)⁻¹*(X - 1)*(Q^3*X*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ - Q^3*(1 - Q)⁻¹^2*(1
+      - Q ^ 2)⁻¹ - Q^2*X*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ - Q^2*X*(1 - Q)⁻¹*(1 - Q ^ 2)⁻¹
+      + Q^2*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ + Q^2*(1 - Q)⁻¹*(1 - Q ^ 2)⁻¹
+      + Q*X*Q⁻¹*(1 - Q ^ 2)⁻¹ - Q*X*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ + Q*X*(1 - Q)⁻¹^2
+      + Q*X*(1 - Q ^ 2)⁻¹ + Q*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ - Q*(1 - Q)⁻¹^2 - Q*(1 - Q ^ 2)⁻¹
+      + X*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ - X*(1 - Q)⁻¹^2
+      + X*(1 - Q)⁻¹*(1 - Q ^ 2)⁻¹ - X*(1 - Q)⁻¹ - (1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹
+      + (1 - Q)⁻¹^2 - (1 - Q)⁻¹*(1 - Q ^ 2)⁻¹
+      + (1 - Q)⁻¹ - (1 - Q ^ 2)⁻¹)) * (mul_inv_cancel₀ h1)
+      + (Q*Q⁻¹*(1 - Q)⁻¹^4*(Q - 1)^2*(X - 1)^2) * (mul_inv_cancel₀ h2)
 
 /-! ### The old prefactor made this FALSE — proved, not merely measured
 
@@ -169,8 +182,15 @@ theorem telescope_three (Q X : ℝ) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : Q �
   norm_num [WenzlSchurElement.schurElement, nLambda, telescopeRHS,
     WenzlSchurElement.cellContent, Partition.hookLength, Partition.length,
     range_two_eq, range_three_eq]
-  field_simp
-  ring
+  have e0 := mul_inv_cancel₀ hQ0
+  have e1 := mul_inv_cancel₀ h1
+  have e2 := mul_inv_cancel₀ h2
+  have e3 := mul_inv_cancel₀ h3
+  simp only [div_eq_mul_inv, zpow_ofNat]
+  generalize (1 - Q ^ 3)⁻¹ = c at e3 ⊢
+  generalize (1 - Q ^ 2)⁻¹ = b at e2 ⊢
+  generalize (1 - Q)⁻¹ = a at e1 ⊢
+  linear_combination (-X*a^3*b*c*(Q - 1)^2*(X - 1)*(Q^2*X*Q⁻¹^2 + 2*Q^2*X - Q^2*Q⁻¹ - Q^2 + Q*X*Q⁻¹ + 2*Q*X - 3*Q + X - 2)) * e0 + (-a*b*c*(X - 1)*(Q^4*X^2*a*Q⁻¹^3 + 2*Q^4*X^2*a*Q⁻¹ + Q^4*X^2*a - Q^4*X*a*Q⁻¹^2 - Q^4*X*a*Q⁻¹ - 2*Q^4*X*a + Q^4*a - Q^3*X^2*a*Q⁻¹^3 - Q^3*X^2*a - Q^3*X^2*Q⁻¹^3 - Q^3*X^2 + Q^3*X*a*Q⁻¹^2 - Q^3*X*a*Q⁻¹ - Q^3*X*a + Q^3*X*Q⁻¹^2 + Q^3*X*Q⁻¹ + Q^3*a - Q^3 - 2*Q^2*X^2*a*Q⁻¹ + 2*Q^2*X*a + Q^2*X + 2*Q*X*a*Q⁻¹ + Q*X*a + Q*X - Q*a - a - 1)) * e1 + (a^2*c*(X - 1)*(Q^3*X^2*a - 2*Q^3*X*a + Q^3*a + 2*Q^2*X^2*Q⁻¹ - 2*Q^2*X - 2*Q*X*Q⁻¹ + 2*Q - X^2*a + 2*X*a - a)) * e2 + (-a^3*(X - 1)^3) * e3
 
 /-- **`n = 3` is sharp at `Q = 2`, `X = 3`**: the weighted sum is exactly `8`. -/
 theorem telescope_three_at_two_three :
@@ -254,8 +274,21 @@ theorem pieri_one (Q X : ℝ) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : Q ≠ -1) 
   norm_num [WenzlSchurElement.schurElement, nLambda,
     WenzlSchurElement.cellContent, Partition.hookLength, Partition.length,
     range_one_eq, range_two_eq]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-(1 - Q)⁻¹*(X - 1)*(Q^2*X*Q⁻¹*(1 - Q)⁻¹*(1 - Q ^ 2)⁻¹ - Q*X*Q⁻¹*(1
+      - Q)⁻¹*(1 - Q ^ 2)⁻¹ + Q*X*Q⁻¹*(1 - Q ^ 2)⁻¹
+      + Q*X*(1 - Q ^ 2)⁻¹ - Q*(1 - Q ^ 2)⁻¹ - X*(1 - Q)⁻¹
+      + (1 - Q)⁻¹ - (1 - Q ^ 2)⁻¹)) * (mul_inv_cancel₀ hQ0)
+      + (-Q*Q⁻¹*(1 - Q)⁻¹*(X - 1)*(Q^3*X*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ - Q^3*(1 - Q)⁻¹^2*(1
+      - Q ^ 2)⁻¹ - Q^2*X*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ - Q^2*X*(1 - Q)⁻¹*(1 - Q ^ 2)⁻¹
+      + Q^2*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ + Q^2*(1 - Q)⁻¹*(1 - Q ^ 2)⁻¹
+      + Q*X*Q⁻¹*(1 - Q ^ 2)⁻¹ - Q*X*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ + Q*X*(1 - Q)⁻¹^2
+      + Q*X*(1 - Q ^ 2)⁻¹ + Q*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ - Q*(1 - Q)⁻¹^2 - Q*(1 - Q ^ 2)⁻¹
+      + X*(1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹ - X*(1 - Q)⁻¹^2
+      + X*(1 - Q)⁻¹*(1 - Q ^ 2)⁻¹ - X*(1 - Q)⁻¹ - (1 - Q)⁻¹^2*(1 - Q ^ 2)⁻¹
+      + (1 - Q)⁻¹^2 - (1 - Q)⁻¹*(1 - Q ^ 2)⁻¹
+      + (1 - Q)⁻¹ - (1 - Q ^ 2)⁻¹)) * (mul_inv_cancel₀ h1)
+      + (Q*Q⁻¹*(1 - Q)⁻¹^4*(Q - 1)^2*(X - 1)^2) * (mul_inv_cancel₀ h2)
 
 /-- **The induction step, executed once.** `n = 2` derived from `n = 1` through
 `pieri_one` — not re-proved from scratch.
@@ -315,8 +348,17 @@ theorem pieri_two_one (Q X : ℝ) (hQ0 : Q ≠ 0) (hQ1 : Q ≠ 1) (hQm1 : Q ≠ 
   norm_num [WenzlSchurElement.schurElement, nLambda,
     WenzlSchurElement.cellContent, Partition.hookLength, Partition.length,
     range_one_eq, range_two_eq, range_three_eq]
-  field_simp
-  ring
+  have e0 := mul_inv_cancel₀ hQ0
+  have e1 := mul_inv_cancel₀ h1
+  have e2 := mul_inv_cancel₀ h2
+  have e3 := mul_inv_cancel₀ h3
+  have e4 := mul_inv_cancel₀ h4
+  simp only [div_eq_mul_inv, zpow_ofNat]
+  generalize (1 - Q ^ 4)⁻¹ = d at e4 ⊢
+  generalize (1 - Q ^ 3)⁻¹ = c at e3 ⊢
+  generalize (1 - Q ^ 2)⁻¹ = b at e2 ⊢
+  generalize (1 - Q)⁻¹ = a at e1 ⊢
+  linear_combination (-Q*X*a^3*b^2*c*d*(Q - 1)^3*(Q + 1)*(X - 1)*(Q*X - 1)*(Q*Q⁻¹ + 1)*(X*Q⁻¹ - 1)*(Q^2 + Q + 1)) * e0 + (-Q*a*b^2*c*d*(Q - 1)*(Q + 1)*(X - 1)*(Q*X - 1)*(X*Q⁻¹ - 1)*(Q^5*X*a*Q⁻¹^2 + Q^5*X*a - Q^5*a + Q^4*X*a - Q^4*a - Q^3*X*a - Q^3*X + Q^3 - Q^2*X*a*Q⁻¹^2 - Q*X*a - Q*X + Q*a + Q + a)) * e1 + (Q*a^2*c*d*(Q - 1)*(X - 1)*(Q*X - 1)*(X*Q⁻¹ - 1)*(Q^5*X*a*b - Q^5*a*b + Q^4*X*a*b + Q^4*X*b*Q⁻¹^2 + Q^4*X*b - Q^4*a*b - Q^4*b - Q^3*X*a + Q^3*X*b*Q⁻¹^2 + Q^3*X*b + Q^3*a - Q^3*b - Q^2*X*a + Q^2*X*b*Q⁻¹^2 + Q^2*X*b + Q^2*a - 2*Q^2*b - Q*X*a*b - Q*X*a + Q*a*b + Q*a - Q*b - X*a*b - X*a + a*b + a - b)) * e2 + (-Q*a^2*b*d*(X - 1)*(Q*X - 1)*(X*Q⁻¹ - 1)*(Q^2*X*Q⁻¹^2 + Q^2*X - Q^2 - 1)) * e3 + (Q*a*c*(X - 1)^2*(Q*X - 1)*(-Q*b^2 + a^2)*(X*Q⁻¹ - 1)) * e4
 
 /-- **(P) at `λ = (2,1)` is sharp at `Q = 2`, `X = 3`**: both sides are `20/7`,
 so the identity is not satisfied vacuously by both sides vanishing. -/

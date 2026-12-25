@@ -234,7 +234,7 @@ def main() -> int:
 
 def _main() -> int:
     t0 = time.monotonic()
-    q0 = mp.mpf(str(q_at()))  # proton pin (2026-08-07 experimental-anchor directive)
+    q0 = q_at(mp.mp.dps)  # proton pin (2026-08-07 experimental-anchor directive)
 
     assertions = []
 

@@ -1,0 +1,336 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:27:47.212001+00:00",
+  "commitSha": "88ba80f3c9faac644391697eb4284d800d6747a6",
+  "assertions": [
+    {
+      "name": "exterior_power_embeddings_exact_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact U_q(gl_5) equivariant embeddings Lambda^k(5) -> 5^otimes k (240 checks)"
+    },
+    {
+      "name": "R55_fundamental_equivariance_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Jimbo-Drinfeld R_check_{5,5} commutation with Delta(E_i), Delta(F_i) (200 checks)"
+    },
+    {
+      "name": "R13_and_R31_full_50x50_closure_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 50x50 fusion closure of R_check_{5,10bar} and R_check_{10bar,5} over Q(q)"
+    },
+    {
+      "name": "single_braiding_ratio_minus_q4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 50x50 single-braiding eigenvalue ratio lambda(45bar)/lambda(5bar) = -q^4"
+    },
+    {
+      "name": "monodromy_ratio_q8_locks_casimir_and_g_over_gbar",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 50x50 monodromy ratio mu(45bar)/mu(5bar) = q^8 = q^{c_2(45bar)-c_2(5bar)} = g/gbar"
+    },
+    {
+      "name": "compact_star_adjoint_and_spectral_decomposition_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Compact-* adjoint R_13^T = R_31 and spectral identity M_C = q^2 P_45bar + q^{-6} P_5bar on W"
+    },
+    {
+      "name": "U31_crossing_chirality_convergence_and_exact_unitarity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Unique unitary polar intertwiner U_31 = R_31 M_C^{-1/2} = R_13^{-1} M_C^{+1/2} and U_31^T U_31 = I_4"
+    },
+    {
+      "name": "U31_preserves_unit_channel_norms_and_transforms_g_to_gbar",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "U_31 preserves both compact-* unit channel norms (mult = +1) and transforms double ratio g -> gbar"
+    },
+    {
+      "name": "V_to_Vop_exact_q_scaling_of_R13_and_R31",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact scaling R_24|_{W_V} = q R_13|_W and R_42|_{W_V} = q R_31|_W (identical polar factor U_42 = U_31)"
+    },
+    {
+      "name": "leptoquark_slot_mixing_strictly_positive_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Mandatory leptoquark slot mixing (U_31)_30 = (q^2 - 1)/(q^4 + 1) > 0 for real q > 1"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_under_1e_110",
+      "computed": "1.76021e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Independent 450-bit flint.arb vs 115-dps mpmath cross-check across all 14 quantities at q_0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 226,
+  "computation": "f11-braided-r-matrix-leg-swap",
+  "scriptFile": "f11_braided_r_matrix_leg_swap_probe.py",
+  "scriptHash": "e4997300c981",
+  "scriptCommitSha": "88ba80f3c9faac644391697eb4284d800d6747a6",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f11_braided_r_matrix_leg_swap_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f11_braided_r_matrix_leg_swap_probe.py"
+  },
+  "description": "Exact 50x50 U_q(gl_5) universal braided R-matrix leg swap (R_check_{5,10bar}, R_check_{10bar,5}), Casimir q^8 monodromy lock, unique crossing-independent compact-* unitary polar intertwiner U_31, and leptoquark-slot-mixing no-go for F11 Premise B (zero measurement-based assertions, fake_retirements = 0).",
+  "data": {
+    "metadata": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "f11_premise_b_retired": false,
+      "measurement_based_assertions": 0,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F11BraidedRMatrixLegSwapBridge.lean",
+      "elapsed_sec_str": "273.936"
+    },
+    "sympy_50x50_universal_r_matrix_audit": {
+      "exterior_power_checks": 240,
+      "exterior_power_defects": 0,
+      "R55_equivariance_checks": 200,
+      "R55_equivariance_defects": 0,
+      "R13_50x50_closure_defects": 0,
+      "R31_50x50_closure_defects": 0,
+      "single_braiding_eigenvalues_Cop_to_C": {
+        "5bar": "-1/q**3",
+        "45bar": "q",
+        "ratio_45bar_over_5bar": "-q**4"
+      },
+      "single_braiding_eigenvalues_C_to_Cop": {
+        "5bar": "-1/q**3",
+        "45bar": "q",
+        "ratio_45bar_over_5bar": "-q**4"
+      },
+      "monodromy_50x50_eigenvalues_Cop": {
+        "5bar": "q**(-6)",
+        "45bar": "q**2",
+        "ratio_45bar_over_5bar": "q**8",
+        "matches_g_over_gbar": true
+      },
+      "casimir_gl5": {
+        "5_Lambda1": 5,
+        "10_Lambda2": 8,
+        "10bar_Lambda3": 9,
+        "5bar_Lambda4": 8,
+        "5bar_in_C": 8,
+        "45bar_in_C": 16,
+        "5_in_V": 12,
+        "45_in_V": 20
+      },
+      "casimir_gaps": {
+        "delta_c2_45bar_minus_5bar": 8,
+        "delta_c2_45_minus_5": 8,
+        "monodromy_exp_5bar_in_Cop": -6,
+        "monodromy_exp_45bar_in_Cop": 2,
+        "monodromy_exp_5_in_V": -4,
+        "monodromy_exp_45_in_V": 4
+      },
+      "weight_space_W_4x4": {
+        "R13_transpose_equals_R31_defect": 0,
+        "monodromy_spectral_decomp_defect": 0,
+        "U31_crossing_chirality_convergence_defect": 0,
+        "U31_exact_unitarity_defect": 0,
+        "U31_entry_3_0_quark_to_lepton_mixing": "(q**2 - 1)/(q**4 + 1)",
+        "U31_entry_0_3_lepton_to_quark_mixing": "(-q**4 + q**2)/(q**4 + 1)",
+        "pullback_R31_45bar": "q**2",
+        "pullback_R31_5bar": "q**(-6)",
+        "pullback_R13inv_45bar": "1",
+        "pullback_R13inv_5bar": "1",
+        "pullback_U31_45bar": "q",
+        "pullback_U31_5bar": "q**(-3)",
+        "compact_star_orthogonality_Cop": "0",
+        "compact_star_orthogonality_C": "0",
+        "normsq_ratio_45bar_Cop_over_C": "q**2",
+        "normsq_ratio_5bar_Cop_over_C": "q**(-6)",
+        "unit_norm_relative_channel_multiplier_R31": "q**4",
+        "unit_norm_relative_channel_multiplier_R13inv": "q**(-4)",
+        "unit_norm_relative_channel_multiplier_U31": "1",
+        "pullback_double_ratio_defects_3_colours": 0
+      },
+      "V_to_Vop_4x4": {
+        "R24_equals_q_R13_defect": 0,
+        "R42_equals_q_R31_defect": 0
+      },
+      "total_symbolic_defects": 0
+    },
+    "dual_engine_q0_audit": {
+      "flint_prec_bits": 450,
+      "mpmath_work_dps": 115,
+      "output_dps": 85,
+      "max_rel_err": "1.76021e-114",
+      "quantities": {
+        "q0": {
+          "flint_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "mpmath_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "short": "1.1099785827514",
+          "rel_err": "1.82918e-115"
+        },
+        "q3_bracket": {
+          "flint_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "mpmath_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "short": "3.0437062085325",
+          "rel_err": "1.33413e-115"
+        },
+        "g": {
+          "flint_85dps": "-4.620203730734217886816245580210119738568956740074113109736381620801574708082915920963",
+          "mpmath_85dps": "-4.620203730734217886816245580210119738568956740074113109736381620801574708082915920963",
+          "short": "-4.6202037307342",
+          "rel_err": "7.47067e-115"
+        },
+        "gbar": {
+          "flint_85dps": "-2.005138306398279069885172049682439507662413122025638096538011939329230317301534429771",
+          "mpmath_85dps": "-2.005138306398279069885172049682439507662413122025638096538011939329230317301534429771",
+          "short": "-2.0051383063983",
+          "rel_err": "5.06288e-115"
+        },
+        "g_times_gbar": {
+          "flint_85dps": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+          "mpmath_85dps": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+          "short": "9.2641474838594",
+          "rel_err": "4.38325e-116"
+        },
+        "g_squared": {
+          "flint_85dps": "21.34628251349038533914134721388653200514952953312861491373667621690252049726894838272",
+          "mpmath_85dps": "21.34628251349038533914134721388653200514952953312861491373667621690252049726894838272",
+          "short": "21.346282513490",
+          "rel_err": "1.59793e-114"
+        },
+        "gbar_squared": {
+          "flint_85dps": "4.020579627785758875168245213946186946171587197801538208087999048343317373229372567545",
+          "mpmath_85dps": "4.020579627785758875168245213946186946171587197801538208087999048343317373229372567545",
+          "short": "4.0205796277858",
+          "rel_err": "1.43922e-114"
+        },
+        "mu_monodromy_45bar": {
+          "flint_85dps": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+          "mpmath_85dps": "1.232052454166763931269804513535636184849681422916999801483286926167284029530793048334",
+          "short": "1.2320524541668",
+          "rel_err": "6.38578e-115"
+        },
+        "mu_monodromy_5bar": {
+          "flint_85dps": "0.5347027350564906937416534930004478809004267522326424373486834565917502932025436216867",
+          "mpmath_85dps": "0.5347027350564906937416534930004478809004267522326424373486834565917502932025436216867",
+          "short": "0.53470273505649",
+          "rel_err": "1.11542e-114"
+        },
+        "monodromy_ratio_q8": {
+          "flint_85dps": "2.304182068634077751080864058512315582382749182727962178565271095685423042741918235613",
+          "mpmath_85dps": "2.304182068634077751080864058512315582382749182727962178565271095685423042741918235613",
+          "short": "2.3041820686341",
+          "rel_err": "1.40986e-114"
+        },
+        "U31_diag_entry": {
+          "flint_85dps": "0.9839461554266362220690730190262541875102248106209162323594236899756917551655411923069",
+          "mpmath_85dps": "0.9839461554266362220690730190262541875102248106209162323594236899756917551655411923069",
+          "short": "0.98394615542664",
+          "rel_err": "2.57935e-116"
+        },
+        "U31_30_quark_lepton_mixing": {
+          "flint_85dps": "0.09215915910412753569325066145788282221460855303436675786227864982473339807743618632086",
+          "mpmath_85dps": "0.09215915910412753569325066145788282221460855303436675786227864982473339807743618632086",
+          "short": "0.092159159104128",
+          "rel_err": "1.46299e-114"
+        },
+        "U31_03_lepton_quark_mixing": {
+          "flint_85dps": "-0.1135449181481855955545657719537994656661181821973207432084800399933647362476530002840",
+          "mpmath_85dps": "-0.113544918148185595554565771953799465666118182197320743208480039993364736247653000284",
+          "short": "-0.11354491814819",
+          "rel_err": "1.76021e-114"
+        },
+        "R31_30_quark_lepton_mixing": {
+          "flint_85dps": "0.1696845764063078181194701013859875092507518172810719566260582199726704656649133399868",
+          "mpmath_85dps": "0.1696845764063078181194701013859875092507518172810719566260582199726704656649133399868",
+          "short": "0.16968457640631",
+          "rel_err": "1.38351e-114"
+        }
+      }
+    },
+    "honest_scientific_verdict": {
+      "what_was_genuinely_derived": "QOU's ribbon category Rep(U_q(gl_5)) supplies a canonical, crossing-chirality-independent, compact-* unitary isomorphism U_31 = R_31 M_C^{-1/2} = R_13^{-1} M_C^{+1/2} : C -> Cop whose squared braiding modulus M_C = R_13 R_31 has exact Casimir eigenvalue ratio q^{c_2(45bar)-c_2(5bar)} = q^{16-8} = q^8 = g/gbar. Pulling back the real-q compact-* rigid-dual Yukawa vertex (Y^V)* on Cop = 5 otimes 10bar along U_31 maps it unitarily (relative channel norm multiplier = +1) onto C = 10bar otimes 5 with basis-free Georgi-Jarlskog double ratio gbar = -q^{-4}[3]_q and Hermitian product g*gbar = [3]_q^2.",
+      "what_remains_honestly_open": "Leptoquark-Slot-Mixing No-Go: NO U_q(gl_5)-intertwiner Phi : C -> Cop with nonzero channel scales can preserve the quark/lepton product-slot decomposition when q > 1; U_31 necessarily mixes quark slot 0 and lepton slot 3 by (q^2 - 1)/(q^4 + 1) = 0.092159159104128. Why QOU's physical Dirac mass-squared contraction evaluates the conjugate vertex in the braided fixed-leg-order product basis C (via U_31* o *) rather than unbraided on Cop (via *) remains isolated in the zero-instance §3b-cond structure F11BraidedLegOrderPremise.",
+      "fake_retirements": 0
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Post-hoc observational context ONLY. Zero experimental values enter any algebraic derivation, parameter, or pass/fail assertion (strictly obeying #19239 §4).",
+      "citations": [
+        "Georgi & Jarlskog, Phys. Lett. B 86 (1979) 297 (classical SU(5) 45/5 factor = -3)",
+        "Particle Data Group (PDG 2024), Phys. Rev. D 110, 030001 (m_mu, m_tau, m_s(2 GeV), m_b(m_b))",
+        "CODATA 2022 (Rev. Mod. Phys. 97, 025002)"
+      ],
+      "symmetric_branch_report_at_q0": {
+        "classical_GJ_squared_limit_q_eq_1": "9.0",
+        "braided_unitary_U31_pullback_g_times_gbar": {
+          "sqrt_effective_factor_q3": "3.0437062085325",
+          "squared_factor_g_gbar": "9.2641474838594",
+          "shift_vs_classical_9_percent": "2.93497"
+        },
+        "unbraided_rigid_dual_Cop_g_squared": {
+          "sqrt_effective_factor_abs_g": "4.6202037307342",
+          "squared_factor_g_sq": "21.34628251349",
+          "shift_vs_classical_9_percent": "137.181"
+        },
+        "fixed_leg_squared_gbar_squared": {
+          "sqrt_effective_factor_abs_gbar": "2.0051383063983",
+          "squared_factor_gbar_sq": "4.0205796277858",
+          "shift_vs_classical_9_percent": "-55.3269"
+        },
+        "pdg_2024_low_scale_context_no_rge": {
+          "m_mu_over_m_s_2GeV": "1.13004",
+          "m_tau_over_m_b_mb": "0.424798",
+          "low_scale_mu_s_over_tau_b": "2.66017",
+          "note": "Reported symmetrically without gating any assertion; GUT-scale RGE running is required for direct m_s/m_b comparison."
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -276,5 +276,7 @@
   "linked": 110,
   "minLinkedLength": 5
  },
- "allPassed": false
+ "allPassed": false,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact integer/Fraction braid-word combinatorics; no q, no q_0 is read"
 }

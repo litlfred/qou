@@ -121,6 +121,22 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "golden-skew-dual-node.lean golden_skew_dual_node_complete proves qGold*qGoldDual = 1, qGoldDual = (3+sqrt 5)/2, monicity and Q[X]-irreducibility of X^2+X-1 and X^2-X-1 via mod-5 descent, reciprocal transform s^2*((1/s)^2+1/s-1) = -(s^2-s-1), and positive real root set {phiInv, phi} (0 sorry).",
         "notes": "Strengthened sibling Lean bundle and repointed lean.ref to golden_skew_dual_node_complete."
+      },
+      {
+        "field_hash": {
+          "md": "9222300a5176",
+          "ts": "94e108e97e6b",
+          "lean": "60b9cf687d6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "milnor-amalgamated-flow": [

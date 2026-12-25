@@ -514,7 +514,7 @@ def main() -> None:
     print(f"  RK4 convergence      : |400 - 800 steps| = {fmt_arb(rk4_conv_err, 6)} dex, lam(M_R) = {fmt_arb(lam_at_MR_up, 6)}")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:
