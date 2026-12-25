@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T01:02:00.448073+00:00",
-  "commitSha": "677b6d4c729465019c6fa0fcecb3c19f1e5591a1",
+  "computedAt": "2026-12-25T12:54:45.346976+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "sympy_exact_wave7_algebraic_identities",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1762,
+  "durationMs": 84,
   "computation": "ntable-wave7-bring-n70-and-n47-variational",
   "scriptFile": "ntable_wave7_bring_n70_and_n47_variational_probe.py",
-  "scriptHash": "786f37b4e0c7",
-  "scriptCommitSha": "677b6d4c729465019c6fa0fcecb3c19f1e5591a1",
+  "scriptHash": "bfc274f42606",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -284,5 +284,22 @@
     }
   },
   "max_algebraic_residual": "5.96114377601141101e-108",
-  "max_flint_arb_radius": "5.82386176172770891e-93"
+  "max_flint_arb_radius": "5.82386176172770891e-93",
+  "comparison_boundary_experimental": {
+    "schema": "qou.comparison_boundary_experimental.v1",
+    "policy": "Owner Ruling #23: CODATA 2022 metrology constants and empirical nuclear saturation reference scales (rho_0, K_0) enter strictly as post-derivation comparison targets; all N70 Bring golden-ratio / Szego gap and N47 variational equilibrium certificates are derived with zero fitted parameters.",
+    "role": "experimental_comparison_target_only",
+    "references": {
+      "metrology_constants": {
+        "dataset": "CODATA 2022",
+        "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+        "role": "experimental_comparison_target_only"
+      },
+      "nuclear_saturation_comparison": {
+        "dataset": "AME2020 / Nuclear Saturation Reference",
+        "citation": "M. Wang et al., The AME 2020 atomic mass evaluation (II), Chin. Phys. C 45, 030003 (2021), DOI:10.1088/1674-1137/abddaf",
+        "role": "experimental_comparison_target_only"
+      }
+    }
+  }
 }
