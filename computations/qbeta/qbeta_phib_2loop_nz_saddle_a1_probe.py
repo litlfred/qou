@@ -189,7 +189,7 @@ def main() -> int:
         from qbeta_c3_barodd_gluing_newton_solve import vol_of_m  # noqa: E402
         from qou_substrate.constants import q_at  # noqa: E402
 
-        q0 = mp.mpf(str(q_at()))
+        q0 = q_at(mp.mp.dps)
         raw = vol_of_m(q0)
         vol_sub = mp.mpf(str(mp.re(raw[0]))) if isinstance(raw, (tuple, list)) else mp.re(raw)
         print(f"\nsubstrate meridian m = q₀ = {mp.nstr(q0, 12)}")
