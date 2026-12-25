@@ -775,7 +775,8 @@ theorem isConvex_order {w : P.Aut} (hw : IsLongest b w) {l : List b.support}
   have hnd := h.nodup
   have hm : ∀ β : {x // b.IsPos x}, (β : ι) ∈ roots b l := fun β => (h.mem_iff _).2 β.2
   exact {
-    trichotomous := fun x y => (pair_total (hm x) (hm y)).imp_right (Or.imp_left Subtype.ext)
+    trichotomous := fun x y h1 h2 =>
+      (((pair_total (hm x) (hm y)).imp_right (Or.imp_left Subtype.ext)).resolve_left h1).resolve_right h2
     irrefl := fun x => List.nodup_iff_sublist.1 hnd x
     trans := fun x y z => pair_trans hnd }
 

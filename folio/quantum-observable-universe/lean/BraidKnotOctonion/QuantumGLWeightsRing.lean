@@ -1,6 +1,9 @@
 import BraidKnotOctonion.QuantumGLIntertwine
 import BraidKnotOctonion.QuantumGLWeights
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The weight decomposition of `(R^d)^{⊗(m+1)}` and its highest-weight spaces, over any ring
 

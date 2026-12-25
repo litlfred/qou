@@ -442,7 +442,7 @@ theorem exists_normalIdx {w : List (Fin m)} (h : IsBlock w) : ∃ p : NormalIdx 
     exact List.countP_mono_left fun p hp h => by
       simp only [Function.comp_apply, decide_eq_true_eq] at h ⊢
       exact (h1 p hp).trans h
-  · rw [NormalIdx.word, elems_toFinset ht, elems_toFinset hb, zipWith_fst_snd]
+  · unfold NormalIdx.word; rw [elems_toFinset ht, elems_toFinset hb, zipWith_fst_snd]
 
 section Main
 

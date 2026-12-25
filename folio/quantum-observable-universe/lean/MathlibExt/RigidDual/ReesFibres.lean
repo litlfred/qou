@@ -225,6 +225,8 @@ theorem exists_grMk_eq (z : ⨁ n, Φ.Piece n) : ∃ x : Φ.Rees, Φ.grMk x = Di
 
 open DirectSum in
 theorem grSum_bijective : Function.Bijective (DirectSum.toModule R ℕ Φ.Gr Φ.grOf) := by
+  letI : ∀ n, AddCommGroup (Φ.F n) := fun n => Submodule.addCommGroup _
+  letI : ∀ i, AddCommGroup (Φ.Piece i) := fun i => Submodule.Quotient.addCommGroup _
   constructor
   · rw [injective_iff_map_eq_zero]
     intro z hz

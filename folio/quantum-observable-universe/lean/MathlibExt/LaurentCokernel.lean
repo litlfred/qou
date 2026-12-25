@@ -37,7 +37,7 @@ instance : IsPrincipalIdealRing K[T;T⁻¹] := by
   have h := IsLocalization.map_comap (M := Submonoid.powers (X : K[X])) (S := K[T;T⁻¹]) I
   rw [hg] at h
   rw [← h]
-  exact (Ideal.map_span _ _).trans (by rw [Set.image_singleton]; rfl)
+  exact (Ideal.map_span _ _).trans (by rw [Set.image_singleton])
 
 /-- Every nonzero Laurent polynomial is a power of `T` times a polynomial with nonzero constant term. -/
 lemma exists_poly {f : K[T;T⁻¹]} (hf : f ≠ 0) : ∃ (n : ℤ) (p : K[X]), p.coeff 0 ≠ 0 ∧ f = T n * toLaurent p := by
@@ -135,7 +135,7 @@ theorem finrank_quotient (r : ι → ι → K[T;T⁻¹]) (hD : (Pi.basisFun K[T;
       simp only [hab]
       exact (bM.det.toMultilinearMap.map_smul_univ a bM).trans ((congrArg _ bM.det_self).trans (mul_one _))
     have e4 := congrArg (fun f => f bN₀) e2
-    have e5 : (fun i => ((bN₀ i : N) : ι → K[T;T⁻¹])) = r := funext fun i => Basis.span_apply hli i
+    have e5 : (fun i => ((bN₀ i : N) : ι → K[T;T⁻¹])) = r := funext fun i => congrArg Subtype.val (Basis.span_apply hli i)
     have e6 : bM.det r = (∏ i, a i) * bN.det bN₀ := by
       rw [← e3]; exact (congrArg bM.det e5).symm.trans e4
     rw [← e6]
@@ -200,7 +200,7 @@ theorem finrank_quotient (r : ι → ι → K[T;T⁻¹]) (hD : (Pi.basisFun K[T;
 
 /-- Two exponents of `u p` differ by at most the degree of `p`, for a unit `u`. -/
 lemma sub_le_natDegree {u : K[T;T⁻¹]ˣ} {p : K[X]} (hp : p.coeff 0 ≠ 0) {D : K[T;T⁻¹]} (h : D = u * toLaurent p) {m n : ℤ}
-    (hm : D m ≠ 0) (hn : D n ≠ 0) : n - m ≤ p.natDegree := by
+    (hm : D.coeff m ≠ 0) (hn : D.coeff n ≠ 0) : n - m ≤ p.natDegree := by
   have h0 : p ≠ 0 := fun h => hp (by rw [h, coeff_zero])
   have hD : D ≠ 0 := fun h => hm (by rw [h]; rfl)
   obtain ⟨k, p', hp', e⟩ := exists_poly hD
@@ -210,16 +210,16 @@ lemma sub_le_natDegree {u : K[T;T⁻¹]ˣ} {p : K[X]} (hp : p.coeff 0 ≠ 0) {D 
     have h1 : ((u⁻¹ : K[T;T⁻¹]ˣ) : K[T;T⁻¹]) * u = 1 := u.inv_mul
     have h2 := h.symm.trans e
     linear_combination (-(toLaurent p : K[T;T⁻¹])) * h1 + ((u⁻¹ : K[T;T⁻¹]ˣ) : K[T;T⁻¹]) * h2
-  have key : ∀ j : ℤ, D j ≠ 0 → k ≤ j ∧ j ≤ k + p'.natDegree := by
+  have key : ∀ j : ℤ, D.coeff j ≠ 0 → k ≤ j ∧ j ≤ k + p'.natDegree := by
     intro j hj
-    have h1 : j ∈ (D : ℤ →₀ K).support := Finsupp.mem_support_iff.2 hj
+    have h1 : j ∈ D.coeff.support := Finsupp.mem_support_iff.2 hj
     have h2 : D = ∑ i ∈ Finset.range (p'.natDegree + 1), LaurentPolynomial.C (p'.coeff i) * T (k + i) := by
       rw [e]
       conv_lhs => rw [p'.as_sum_range_C_mul_X_pow]
       rw [map_sum, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [toLaurent_C_mul_X_pow, T_add]; ring
-    rw [h2] at h1
+    rw [h2, AddMonoidAlgebra.coeff_sum] at h1
     obtain ⟨i, hi, h3⟩ := Finset.mem_biUnion.1 (Finsupp.support_finset_sum h1)
     have h4 := Finset.mem_singleton.1 (support_C_mul_T _ _ h3)
     have := Finset.mem_range.1 hi
@@ -229,8 +229,8 @@ lemma sub_le_natDegree {u : K[T;T⁻¹]ˣ} {p : K[X]} (hp : p.coeff 0 ≠ 0) {D 
   omega
 
 /-- **The span of the determinant** is at most the dimension of the cokernel. -/
-theorem le_finrank_quotient (r : ι → ι → K[T;T⁻¹]) {m n : ℤ} (hm : (Pi.basisFun K[T;T⁻¹] ι).det r m ≠ 0)
-    (hn : (Pi.basisFun K[T;T⁻¹] ι).det r n ≠ 0) :
+theorem le_finrank_quotient (r : ι → ι → K[T;T⁻¹]) {m n : ℤ} (hm : ((Pi.basisFun K[T;T⁻¹] ι).det r).coeff m ≠ 0)
+    (hn : ((Pi.basisFun K[T;T⁻¹] ι).det r).coeff n ≠ 0) :
     n - m ≤ finrank K ((ι → K[T;T⁻¹]) ⧸ Submodule.span K[T;T⁻¹] (Set.range r)) := by
   obtain ⟨-, u, p, hp, e, h⟩ := finrank_quotient r fun h => hm (by rw [h]; rfl)
   rw [h]

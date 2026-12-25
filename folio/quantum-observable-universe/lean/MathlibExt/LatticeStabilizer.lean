@@ -85,7 +85,7 @@ theorem commensurable_stabilizer [IsAddTorsionFree V] {A B : AddSubgroup V} (hA 
         exact ⟨n • a, ⟨a, ha, rfl⟩, smul_comm _ _ _⟩
     rw [this]
     exact (AddSubgroup.map_injective (fun a b h => ((AddCommute.all a b).nsmul_right_inj hn).mp h)).eq_iff
-  refine ⟨relIndex_stabilizer_ne_zero hA hn h₁ h₂, hC ▸ relIndex_stabilizer_ne_zero hB hn ?_ ?_⟩
+  refine ⟨⟨relIndex_stabilizer_ne_zero hA hn h₁ h₂⟩, ⟨hC ▸ relIndex_stabilizer_ne_zero hB hn ?_ ?_⟩⟩
   · exact fun b hb => ⟨b, h₂ hb, rfl⟩
   · rintro _ ⟨a, ha, rfl⟩
     exact h₁ a ha
@@ -122,8 +122,8 @@ theorem units_integral_eq :
 variable {S : Type*} [CommRing S] [Algebra S K] [Finite κ]
 
 theorem lattice_fg [Module.Finite ℤ R] : (lattice R K κ).FG := by
-  have : AddGroup.FG (κ → R) := Module.Finite.iff_addGroup_fg.1 inferInstance
-  exact (AddGroup.fg_iff_addSubgroup_fg _).1 (AddGroup.fg_range _)
+  exact (Submodule.fg_iff_addSubgroup_fg
+    (LinearMap.range (incl R K κ).toAddMonoidHom.toIntLinearMap)).1 (Submodule.fg_range _)
 
 /-- **`GL_κ(R)` and `GL_κ(S)` are commensurable** in `GL_κ(K)` if `n S ⊆ R ⊆ S` in `K`. -/
 theorem commensurable_units [IsAddTorsionFree K] [Module.Finite ℤ R] [Module.Finite ℤ S]

@@ -163,7 +163,7 @@ lemma exists_pow_relV (τ : Equiv.Perm (Fin n)) (a : Fin (reps σ).card) :
   have hs : σ.SameCycle (repOf σ a) (τ (repOf (τ⁻¹ * σ * τ) (cycMap σ τ a))) := by
     have := cyc_spec (τ⁻¹ * σ * τ) (τ⁻¹ (repOf σ a))
     rw [sameCycle_conj_iff] at this
-    simpa using this.symm
+    simpa [cycMap] using this.symm
   exact hs.exists_nat_pow_eq
 
 /-- The number of passes from the representative of cycle `a` to the image of the matching

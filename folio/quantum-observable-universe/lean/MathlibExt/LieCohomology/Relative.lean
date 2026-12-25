@@ -192,8 +192,10 @@ def RelHom.onCochains (n : ℕ) : relCochains K S n →ₗ[R] relCochains K' S' 
 /-- The map of complexes. -/
 noncomputable def RelHom.onComplex : relComplex K S ⟶ relComplex K' S' :=
   CochainComplex.ofHom (fun n => ModuleCat.ofHom (F.onCochains n)) fun n =>
-    ModuleCat.hom_ext <| LinearMap.ext fun f => Subtype.ext <|
-      map_d F.φ F.ψ F.compat (f : L [⋀^Fin n]→ₗ[R] M)
+    ModuleCat.hom_ext <| LinearMap.ext fun (f : relCochains K S n) => Subtype.ext <| by
+      simp only [relComplex, CochainComplex.of_d, ModuleCat.hom_comp, ModuleCat.hom_ofHom,
+        LinearMap.coe_comp, Function.comp_apply]
+      exact map_d F.φ F.ψ F.compat (f : L [⋀^Fin n]→ₗ[R] M)
 
 /-- The map on relative cohomology. -/
 noncomputable def relMap (n : ℕ) : relCohomology K S n ⟶ relCohomology K' S' n :=

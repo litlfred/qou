@@ -123,9 +123,9 @@ theorem det_quotientMap (hd : ∀ c, (δ c).1 = d c) (hfδ : f ∘ₗ δ = δ) :
     refine LinearMap.ext fun x => ?_
     have h1 : f (δ x.1) = δ x.1 := LinearMap.congr_fun hfδ x.1
     simp only [S, G, LinearMap.comp_apply, LinearMap.add_apply, fst_apply, snd_apply, inr_apply, LinearMap.prod_apply,
-      Pi.prod, map_add, LinearEquiv.coe_coe, h1]
+      Pi.prod, Function.prod, map_add, LinearEquiv.coe_coe, h1]
     conv_lhs => rw [f_inr (f := f) hd x.2]
-    rw [add_assoc]
+    (try rw [add_assoc])
   have h := congrArg LinearMap.det hc
   rw [det_comp, det_comp, mul_comm] at h
   have h2 := hu.mul_left_cancel h

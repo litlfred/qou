@@ -64,31 +64,31 @@ theorem inclAlg_jucysMurphy {q : ℕ} (i : Fin q) :
     simpa using hj
   · intro j hj
     have hj' : j.val < i.val := by simpa using hj
-    exact ⟨⟨j.val, by omega⟩, by simpa using hj', rfl⟩
+    exact ⟨⟨j.val, by omega⟩, Fin.mk_lt_of_lt_val hj', rfl⟩
 
 /-! ### Restriction to `S_q` -/
 
 /-- Restriction of functions from `S_{q+1}` to `S_q`. -/
 noncomputable def restr (q : ℕ) (z : MonoidAlgebra k (Perm (Fin (q + 1)))) :
     MonoidAlgebra k (Perm (Fin q)) :=
-  ∑ σ : Perm (Fin q), single σ (z (incl q σ))
+  ∑ σ : Perm (Fin q), single σ (z.coeff (incl q σ))
 
 theorem restr_apply {q : ℕ} (z : MonoidAlgebra k (Perm (Fin (q + 1)))) (σ : Perm (Fin q)) :
-    restr q z σ = z (incl q σ) := by
-  rw [restr, Finsupp.finset_sum_apply, sum_eq_single σ]
-  · exact Finsupp.single_eq_same
-  · exact fun τ _ h => Finsupp.single_eq_of_ne h.symm
+    (restr q z).coeff σ = z.coeff (incl q σ) := by
+  rw [restr, MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply, sum_eq_single σ]
+  · simp [MonoidAlgebra.coeff_single]
+  · exact fun τ _ h => by simp [MonoidAlgebra.coeff_single, Finsupp.single_eq_of_ne h.symm]
   · exact fun h => absurd (mem_univ _) h
 
 theorem coeff_one_inclAlg_mul {q : ℕ} (y : MonoidAlgebra k (Perm (Fin q)))
-    (z : MonoidAlgebra k (Perm (Fin (q + 1)))) : (inclAlg q y * z) 1 = (y * restr q z) 1 := by
+    (z : MonoidAlgebra k (Perm (Fin (q + 1)))) : (inclAlg q y * z).coeff 1 = (y * restr q z).coeff 1 := by
   induction y using MonoidAlgebra.induction_linear with
   | zero => rw [map_zero, zero_mul, zero_mul]; rfl
   | add a b ha hb =>
     rw [map_add, add_mul, add_mul]
     exact congrArg₂ (· + ·) ha hb
   | single g r =>
-    rw [inclAlg_single, single_mul_apply, single_mul_apply,
+    rw [inclAlg_single, MonoidAlgebra.coeff_single_mul_apply, MonoidAlgebra.coeff_single_mul_apply,
       restr_apply, map_mul (incl q), map_inv (incl q), map_one (incl q)]
 
 theorem conj_jucysMurphy_last {q : ℕ} (τ : Perm (Fin q)) :
@@ -113,12 +113,13 @@ theorem conj_jucysMurphy_last {q : ℕ} (τ : Perm (Fin q)) :
 
 /-- Powers of the last Jucys–Murphy element are invariant under conjugation by `S_q`. -/
 theorem pow_jucysMurphy_last_conj {q : ℕ} (l : ℕ) (τ σ : Perm (Fin q)) :
-    (jucysMurphy (k := k) (q + 1) (Fin.last q) ^ l) (incl q (τ * σ * τ⁻¹)) =
-      (jucysMurphy (k := k) (q + 1) (Fin.last q) ^ l) (incl q σ) := by
+    (jucysMurphy (k := k) (q + 1) (Fin.last q) ^ l).coeff (incl q (τ * σ * τ⁻¹)) =
+      (jucysMurphy (k := k) (q + 1) (Fin.last q) ^ l).coeff (incl q σ) := by
   have h : Commute (single (incl q τ) (1 : k)) (jucysMurphy (q + 1) (Fin.last q) ^ l) :=
     Commute.pow_right (conj_jucysMurphy_last τ) l
-  have h1 := congrArg (fun f : MonoidAlgebra k _ => f (incl q τ * incl q σ)) h.eq
-  simp only [single_mul_apply, mul_single_apply, one_mul, mul_one, inv_mul_cancel_left] at h1
+  have h1 := congrArg (fun f : MonoidAlgebra k _ => f.coeff (incl q τ * incl q σ)) h.eq
+  simp only [MonoidAlgebra.coeff_single_mul_apply, MonoidAlgebra.coeff_mul_single_apply, one_mul,
+    mul_one, inv_mul_cancel_left] at h1
   rw [map_mul (incl q), map_mul (incl q), map_inv, h1]
 
 end QOU.BraidKnot.GelfandZetlinTrace

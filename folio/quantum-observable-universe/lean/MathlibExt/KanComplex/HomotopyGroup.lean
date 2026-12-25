@@ -45,8 +45,8 @@ class HornFilling (X : SSet.{u}) : Prop where
     ∃ z : X _⦋n + 2⦌, ∀ i, i ≠ k → X.δ i z = y i
 
 theorem δ_δ {n : ℕ} {i j : Fin (n + 2)} (h : i ≤ j) (z : X _⦋n + 2⦌) :
-    X.δ i (X.δ j.succ z) = X.δ j (X.δ i.castSucc z) :=
-  congrFun (SimplicialObject.δ_comp_δ X h) z
+    X.δ i (X.δ j.succ z) = X.δ j (X.δ i.castSucc z) := by
+  simpa using ConcreteCategory.congr_hom (SimplicialObject.δ_comp_δ X h) z
 
 /-- The degenerate simplex on a vertex. -/
 def pt (x : X _⦋0⦌) (n : ℕ) : X _⦋n⦌ := X.map (SimplexCategory.const ⦋n⦌ ⦋0⦌ 0).op x
@@ -150,7 +150,7 @@ theorem bounds_pair (a : Sphere x n) (p : ℕ) (hp : p < n + 2) :
     obtain ⟨p, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
     have h₁ : j = (⟨j, by omega⟩ : Fin (n + 2)).castSucc := rfl
     have h₂ : (⟨p + 1, hp⟩ : Fin (n + 2)) = (⟨p, by omega⟩ : Fin (n + 1)).succ := rfl
-    have := congrFun (SimplicialObject.δ_comp_σ_of_le X (i := ⟨j, by omega⟩)
+    have := ConcreteCategory.congr_hom (SimplicialObject.δ_comp_σ_of_le X (i := ⟨j, by omega⟩)
       (j := (⟨p, by omega⟩ : Fin (n + 1))) (Fin.mk_le_mk.mpr (Nat.le_of_lt_succ h))) a.1
     rw [h₁, h₂]
     refine Eq.trans this ?_
@@ -160,17 +160,17 @@ theorem bounds_pair (a : Sphere x n) (p : ℕ) (hp : p < n + 2) :
   · rw [if_pos (Or.inl h)]
     have h₁ : j = (⟨p, hp⟩ : Fin (n + 2)).castSucc := Fin.ext h
     rw [h₁]
-    exact congrFun (SimplicialObject.δ_comp_σ_self X) a.1
+    exact ConcreteCategory.congr_hom (SimplicialObject.δ_comp_σ_self X) a.1
   · by_cases h' : (j : ℕ) = p + 1
     · rw [if_pos (Or.inr h')]
       have h₁ : j = (⟨p, hp⟩ : Fin (n + 2)).succ := Fin.ext h'
       rw [h₁]
-      exact congrFun (SimplicialObject.δ_comp_σ_succ X) a.1
+      exact ConcreteCategory.congr_hom (SimplicialObject.δ_comp_σ_succ X) a.1
     · rw [if_neg (by omega)]
       obtain ⟨l, hl⟩ : ∃ l : ℕ, (j : ℕ) = l + 1 := ⟨j - 1, by omega⟩
       have h₁ : j = (⟨l, by omega⟩ : Fin (n + 2)).succ := Fin.ext hl
       have h₂ : (⟨p, hp⟩ : Fin (n + 2)) = (⟨p, by omega⟩ : Fin (n + 1)).castSucc := rfl
-      have := congrFun (SimplicialObject.δ_comp_σ_of_gt X (i := ⟨l, by omega⟩)
+      have := ConcreteCategory.congr_hom (SimplicialObject.δ_comp_σ_of_gt X (i := ⟨l, by omega⟩)
         (j := (⟨p, by omega⟩ : Fin (n + 1))) (show p < l by omega)) a.1
       rw [h₁, h₂]
       refine Eq.trans this ?_

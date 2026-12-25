@@ -1,6 +1,9 @@
 import BraidKnotOctonion.SeminormalIrreducibles
 import HeckeTemperleyLieb.OffDiagNonvanishing
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Hoefsmit's seminormal form, in Hoefsmit's basis
 
@@ -191,7 +194,7 @@ theorem seminormalRepEndOf_hoefsmitVec (q qi : R) (hqi : q * qi = 1) (hq2 : Gene
     rw [AlgEquiv.apply_symm_apply] at h
     have e : (Pi.single T 1 : StandardYoungTableau μ → R) = fun j => if j = T then 1 else 0 :=
       funext fun j => Pi.single_apply T 1 j
-    rw [e]; exact h.symm
+    rw [e] at h ⊢; exact h.symm
   rw [Pi.smul_apply, hcol]
   by_cases h : SwapAdmissible T (i + 1)
   · have hk := rescale_mul_offDiag hq hq2 T (by omega) hkn h

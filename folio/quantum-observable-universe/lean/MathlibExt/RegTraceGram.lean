@@ -81,7 +81,7 @@ theorem bilin_nondegenerate_of_det_mem_nonZeroDivisors {M : Type*} [AddCommGroup
     refine b.repr.injective (Finsupp.ext fun k => ?_)
     rw [map_zero, Finsupp.zero_apply, ← mul_right_mem_nonZeroDivisors_eq_zero_iff h]
     calc b.repr y k * G.det = ∑ j, (∑ i, G.adjugate k i * G i j) * b.repr y j := by
-          simp [hadj', mul_comm]
+          simp_rw [hadj']; simp [mul_comm]
       _ = ∑ i, G.adjugate k i * ∑ j, G i j * b.repr y j := by
           simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]; exact Finset.sum_comm
       _ = 0 := by simp [hv]

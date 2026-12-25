@@ -38,7 +38,7 @@ def symm : Module.End R (X → R) := ∑ g : G, act g
 theorem symm_single_apply (x y : X) :
     (symm (R := R) (G := G)) (Pi.single x 1) y =
       ((Finset.univ.filter fun g : G => g⁻¹ • y = x).card : R) := by
-  simp only [symm, FunLike.coe_sum, Finset.sum_apply, act, LinearMap.coe_mk, AddHom.coe_mk]
+  simp only [symm, LinearMap.sum_apply, Finset.sum_apply, act, LinearMap.coe_mk, AddHom.coe_mk]
   rw [Finset.card_eq_sum_ones, Nat.cast_sum, Finset.sum_filter]
   refine Finset.sum_congr rfl fun g _ => ?_
   by_cases h : g⁻¹ • y = x

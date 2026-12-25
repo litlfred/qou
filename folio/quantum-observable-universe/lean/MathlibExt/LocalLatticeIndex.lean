@@ -60,7 +60,7 @@ theorem det_mem_integral (h : (Fin N → K) →ₗ[K] (Fin N → K))
   have e : (fun j' => if j' = j then (1 : K) else 0) = Pi.single j 1 := by
     funext j'; simp [Pi.single_apply]
   simp [RingHom.mapMatrix_apply, LinearMap.toMatrix'_apply, e, h₀, ← hcs, Finset.sum_apply,
-    FunLike.coe_sum]
+    FunLike.coe_sum, _root_.sum_apply, Pi.single_apply, apply_ite (algebraMap O K)]
 
 /-- An automorphism that maps the standard basis into `O^N`, and whose inverse does too, has
 determinant the image of a unit of `O`, when `O → K` is injective. -/

@@ -116,11 +116,11 @@ lemma sandwich : pair K t e j * pair K t e i * pair K t e j ≤
       (Submodule.smul_mem _ _ (mk inv ej ei))) (Submodule.smul_mem _ _ (mk1 inv ej))
   · rw [H.t_e_e hij]; exact mk1 inv ej
   · rw [H.ett' i j hij]; exact mk2 ej ei
-  · rw [H.ete' i j hij]; exact Submodule.smul_mem _ _ (by simpa only [one_mul, pair] using mk1 o ej)
+  · rw [H.ete' i j hij]; exact Submodule.smul_mem _ _ (by simpa only [one_mul, pair, SetLike.mem_coe] using mk1 o ej)
   · rw [H.e_e_t hij]
     exact Submodule.sub_mem _ (Submodule.add_mem _ (mk2 ej ti) (Submodule.smul_mem _ _ (mk2 ej ei)))
-      (Submodule.smul_mem _ _ (by simpa only [one_mul, pair] using mk1 o ej))
-  · rw [H.eee' i j hij]; simpa only [one_mul, pair] using mk1 o ej
+      (Submodule.smul_mem _ _ (by simpa only [one_mul, pair, SetLike.mem_coe] using mk1 o ej))
+  · rw [H.eee' i j hij]; simpa only [one_mul, pair, SetLike.mem_coe] using mk1 o ej
 
 end Adjacent
 
