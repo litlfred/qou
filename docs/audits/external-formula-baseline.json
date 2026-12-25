@@ -1,13 +1,13 @@
 {
   "schema": "qou-external-formula-ratchet/v1",
   "description": "Drain-only strangler baseline for F22-F30 external formulas, published fits, and external numerical inputs inside computations/{standard_model,nuclear}/*_probe.py. Experimental comparison targets with citation/provenance are permitted; this baseline only shrinks as F22-F30 items are derived from QOU.",
-  "total_files": 55,
-  "total_tag_hits": 67,
+  "total_files": 52,
+  "total_tag_hits": 64,
   "counts_by_f_id": {
     "F23": 1,
     "F26": 12,
     "F27": 2,
-    "F29": 49,
+    "F29": 46,
     "F30": 3
   },
   "files": {
@@ -116,16 +116,10 @@
     "computations/standard_model/lee_quigg_thacker_unitarity_and_ee_ww_probe.py": [
       "F29"
     ],
-    "computations/standard_model/mucap_and_radiative_neutron_decay_bridge_probe.py": [
-      "F29"
-    ],
     "computations/standard_model/nucleon_cloudy_bag_radii_probe.py": [
       "F29"
     ],
     "computations/standard_model/pion_anomaly_decays_scattering_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/pion_beta_cvc_and_weak_magnetism_bridge_probe.py": [
       "F29"
     ],
     "computations/standard_model/pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py": [
@@ -144,9 +138,6 @@
       "F29"
     ],
     "computations/standard_model/qcd_running_alpha_s_and_r_ratio_bridge_probe.py": [
-      "F29"
-    ],
-    "computations/standard_model/qou_parameter_economy_and_falsification_probe.py": [
       "F29"
     ],
     "computations/standard_model/quantum_hall_josephson_and_impedance_probe.py": [
