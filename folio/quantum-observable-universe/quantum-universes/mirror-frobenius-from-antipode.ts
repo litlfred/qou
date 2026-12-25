@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:mirror-frobenius-from-antipode",
-  title: "The mirror Frobenius relation from an involutive antipode",
+  title: "The two one-sided forms of the Frobenius relation, exchanged by an involution",
   lean: { ref: "qou:QOU.MassTheory.MirrorFrobeniusFromAntipode.mirror_of_antipode",
     validation: "not_checked",
   },

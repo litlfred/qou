@@ -12,7 +12,7 @@
   ],
   "label": "lem:mirror-frobenius-from-antipode",
   "kind": "lemma",
-  "title": "The mirror Frobenius relation from an involutive antipode",
+  "title": "The two one-sided forms of the Frobenius relation, exchanged by an involution",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-frobenius-relation"
   ],

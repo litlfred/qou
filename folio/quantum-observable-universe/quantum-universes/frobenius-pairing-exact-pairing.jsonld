@@ -12,11 +12,10 @@
   ],
   "label": "rem:frobenius-pairing-exact-pairing",
   "kind": "remark",
-  "title": "A non-degenerate Frobenius pairing is an exact pairing",
+  "title": "A pairing with a coevaluation satisfying the snake identities is an exact pairing",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
-    "papers/quantum-observable-universe/blocks/def-snake-identity",
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+    "papers/quantum-observable-universe/blocks/def-snake-identity"
   ],
   "tags": [
     "frobenius-pairing",

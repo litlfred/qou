@@ -12,7 +12,7 @@
   ],
   "label": "prf:mirror-frobenius-from-antipode",
   "kind": "proof",
-  "title": "Proof: the mirror Frobenius relation from an involutive antipode",
+  "title": "Proof: the two forms of the Frobenius relation are exchanged by an involution",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-mirror-frobenius-from-antipode"
   ],
