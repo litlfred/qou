@@ -149,11 +149,16 @@ def main() -> None:
     parser.add_argument("--no-write-witness", action="store_true", help="Dry-run assertions without writing witness")
     args = parser.parse_args()
 
-    # Load upstream certified 85-dps QOU witness (#18978)
+    # Load upstream certified 85-dps QOU witnesses (#18978 + F29 Wave-6 condensed-matter substrate bridge)
     w_met = json.loads(
         (REPO_ROOT / "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json")
         .read_text(encoding="utf-8")
     )["data"]
+    w_sub = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json")
+        .read_text(encoding="utf-8")
+    )["data"]
+    sub_exp = w_sub["qou_substrate_condensed_matter_export_85dps"]
 
     pi = arb.pi()
 
@@ -166,9 +171,11 @@ def main() -> None:
     R_gas_SI = N_A_SI * k_B_SI
     C_DP_molar = arb(3) * R_gas_SI  # Exact Dulong-Petit molar ceiling 3 R = 24.9433878545... J/(mol K)
 
-    # Upstream certified QOU quantities (#18978)
+    # Upstream certified QOU quantities (#18978 + F29 Wave-6 substrate bridge)
     m_e_kg = arb(w_met["formC_em_vacuum_and_metrology_ladder_85dps"]["m_e_from_Rinf_formC_kg"])
     sigma_SB_from_18978 = arb(w_met["exact_si2019_quantum_standards_85dps"]["sigma_SB_W_m2_K4"])
+    C_eq_from_substrate = arb(sub_exp["C_equipartition_3R_J_per_molK"])
+    debye_t3_from_substrate = arb(sub_exp["debye_T3_coeff_12pi4_over_5"])
 
     # =========================================================================
     # PILLAR 1: Universal Debye Constants & Phonon-Photon 3:2 Polarization Bridge
@@ -489,6 +496,16 @@ def main() -> None:
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge",
+        "substrate_continuum_bridge": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+            "substrate_anchors": [
+                "N64 3D FCC lattice acoustic dispersion (3 branches: 1L + 2T)",
+                "Cal_e / Cal_q / Cal_pi + exact 2019 SI (h, k_B, N_A)",
+            ],
+            "C_3R_rel_diff_vs_substrate": fmt_arb(abs(C_DP_molar / C_eq_from_substrate - arb(1)), 20),
+            "debye_T3_coeff_rel_diff_vs_substrate": fmt_arb(abs(debye_t3_coeff / debye_t3_from_substrate - arb(1)), 20),
+        },
         "sympy_stage_t2_defects": sympy_defects,
         "cross_engine_flint_vs_mpmath_max_rel_err": fmt_arb(max_mp_cross_err, 20),
         "polylog_vs_bernoulli_overlap_err_x1p5": fmt_arb(err_poly_vs_bern_1p5, 20),
