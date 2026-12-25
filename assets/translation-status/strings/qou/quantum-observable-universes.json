@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "quantum-observable-universes",
  "hashes": {
-  "ar": "e4153ab5fe4ccf51",
-  "es": "255181e07d326179",
-  "fr": "263f272476465069",
-  "ru": "dd019f712e43ba2b",
-  "zh": "85592867b2184f17"
+  "ar": "1598f840b877a05d",
+  "es": "ef3b34077b077081",
+  "fr": "991da7242ea4d43e",
+  "ru": "ea6f461f55eb1054",
+  "zh": "d0183d0db7d1e32f"
  },
  "strings": [
   {
@@ -13119,38 +13119,38 @@
    }
   },
   {
-   "msgid": "Divided-power convergence across the naive radius boundary. Evaluating <a0>the Drinfeld--Jimbo braiding-naturality simplicity and divided-power Euler theorem</a0> at the local ambient patch benchmark $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) confirms both clauses quantitatively:",
-   "hash": "2338d637686699d3",
+   "msgid": "Divided-power convergence at unit fidelity. Evaluating <a0>the Drinfeld--Jimbo braiding-naturality simplicity and divided-power Euler theorem</a0> at the local ambient patch benchmark $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) confirms both clauses quantitatively:",
+   "hash": "f5dd991825ee9b54",
    "sources": [
     "folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-comparison.md"
    ],
    "locales": {
     "ar": {
-     "text": "تقارب القوى المقسومة عبر حدّ نصف القطر الساذج. إن تقييم <a0>مبرهنة بساطة طبيعية ضفر درينفلد--جيمبو ومبرهنة أويلر للقوى المقسومة</a0> عند معيار الرقعة المحيطة المحلية $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) يؤكد كلا البندين كمّيًا:",
+     "text": "تقارب القوى المقسومة عند الأمانة الواحدية. إن تقييم <a0>مبرهنة بساطة طبيعية الضفر لدرينفلد--جيمبو ومبرهنة أويلر للقوى المقسومة</a0> عند المعيار المرجعي للرقعة المحيطة المحلية $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) يؤكد كلا البندين كمّيًا:",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Convergencia en potencias divididas a través de la frontera ingenua del radio. Evaluar <a0>el teorema de simplicidad por naturalidad del trenzado de Drinfeld--Jimbo y de Euler en potencias divididas</a0> en el valor de referencia del parche ambiente local $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) confirma ambas cláusulas cuantitativamente:",
+     "text": "Convergencia en potencias divididas con fidelidad unidad. Evaluar <a0>el teorema de simplicidad por naturalidad del trenzado de Drinfeld--Jimbo y de Euler en potencias divididas</a0> en la referencia del parche ambiente local $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) confirma cuantitativamente ambas cláusulas:",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Convergence à puissances divisées au-delà de la frontière du rayon naïf. L'évaluation <a0>du théorème de simplicité par naturalité du tressage de Drinfeld--Jimbo et d'Euler à puissances divisées</a0> au point de référence local de la carte ambiante $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) confirme quantitativement les deux clauses :",
+     "text": "Convergence à puissances divisées à fidélité unité. L'évaluation du <a0>théorème de simplicité par naturalité du tressage de Drinfeld--Jimbo et d'Euler à puissances divisées</a0> au point de référence $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) de la carte ambiante locale confirme quantitativement les deux clauses :",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Сходимость разделённых степеней за наивной границей радиуса. Вычисление <a0>теоремы Дринфельда--Джимбо о простоте из естественности сплетения и об эйлеровых разделённых степенях</a0> в эталонной точке локального объемлющего участка $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) количественно подтверждает оба пункта:",
+     "text": "Сходимость в разделённых степенях при единичной верности. Вычисление <a0>теоремы Дринфельда--Джимбо о простоте при естественности сплетения и об эйлеровых разделённых степенях</a0> в эталонной точке локальной объемлющей карты $q_0 = 1.10997858275\\dots$ ($q_0^{-1} = 0.90091828\\dots < 1$) количественно подтверждает оба утверждения:",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "跨越朴素半径边界的除幂收敛。在局域环境片基准 $q_0 = 1.10997858275\\dots$（$q_0^{-1} = 0.90091828\\dots < 1$）处对<a0>Drinfeld--Jimbo 辫结自然性单性与除幂 Euler 定理</a0>求值，从定量上证实了两个条款：",
+     "text": "单位保真度下的除幂收敛。在局部环境片基准 $q_0 = 1.10997858275\\dots$（$q_0^{-1} = 0.90091828\\dots < 1$）处对<a0>Drinfeld--Jimbo 辫结构自然性单性与除幂 Euler 定理</a0>求值，从定量上证实了两个条款：",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -21660,38 +21660,38 @@
    }
   },
   {
-   "msgid": "In the case of $\\mathrm{SU}(2)$, let $V = V_{1/2} \\cong \\mathbb{C}^2$. The symplectic form $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifies $V \\cong V^{\\vee}$ with $\\phi^{\\vee} = -\\phi$. Applying the volume form factorization, the evaluation pairing becomes the determinant $B(v, w) = v_1 w_2 - v_2 w_1$. Because $B$ is alternating, it factors through the wedge product, yielding the isomorphism $\\epsilon(v \\wedge w) = \\det(v, w)$ from $\\Lambda^2 \\mathbb{C}^2$ to $\\mathbb{C}$. Any tensor automorphism $g \\in G$ scales the volume form by its determinant: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. The categorical requirement that $\\epsilon$ is preserved forces $\\det(g) = 1$, restricting the gauge group from $\\mathrm{GL}(2, \\mathbb{C})$ to at least $\\mathrm{SL}(2, \\mathbb{C})$.",
-   "hash": "3aa48dd975c87762",
+   "msgid": "In the case of $\\mathrm{SU}(2)$, let $V = V_{1/2} \\cong \\mathbb{C}^2$. The symplectic form $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifies $V \\cong V^{\\vee}$ with $\\phi^{\\vee} = -\\phi$. Applying the volume form factorization, the evaluation pairing becomes the determinant $B(v, w) = v_1 w_2 - v_2 w_1$. Because $B$ is alternating, it factors through the wedge product, yielding the isomorphism $\\epsilon(v \\wedge w) = \\det(v, w)$ from $\\Lambda^2 \\mathbb{C}^2$ to $\\mathbb{C}$. Any tensor automorphism $g \\in G$ scales the volume form by its determinant: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. The categorical requirement that $\\epsilon$ is preserved forces $\\det(g) = 1$, restricting the gauge group from $\\mathrm{GL}(2, \\mathbb{C})$ to a subgroup of $\\mathrm{SL}(2, \\mathbb{C})$.",
+   "hash": "4c7755b3f69a3cc5",
    "sources": [
     "folio/quantum-observable-universe/quantum-observable-universes/su2-volume-from-rigidity.md"
    ],
    "locales": {
     "ar": {
-     "text": "في حالة $\\mathrm{SU}(2)$، لتكن $V = V_{1/2} \\cong \\mathbb{C}^2$. إن الصيغة السمبلكتية $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ تطابق $V \\cong V^{\\vee}$ مع $\\phi^{\\vee} = -\\phi$. وبتطبيق تحليل صيغة الحجم، يصبح اقتران التقييم هو المحدِّد $B(v, w) = v_1 w_2 - v_2 w_1$. ولأن $B$ متناوب، فإنه يمرّ عبر الجداء الخارجي (wedge)، مما يعطي التماثل $\\epsilon(v \\wedge w) = \\det(v, w)$ من $\\Lambda^2 \\mathbb{C}^2$ إلى $\\mathbb{C}$. وأيُّ تشاكل ذاتي تقابلي موتّري $g \\in G$ يضرب صيغة الحجم في محدِّده: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. والاشتراط الفئوي بأن تُحفَظ $\\epsilon$ يفرض $\\det(g) = 1$، فيقيّد زمرة المعايرة من $\\mathrm{GL}(2, \\mathbb{C})$ إلى $\\mathrm{SL}(2, \\mathbb{C})$ على الأقل.",
+     "text": "في حالة $\\mathrm{SU}(2)$، لتكن $V = V_{1/2} \\cong \\mathbb{C}^2$. إن الصيغة السمبلكتية $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ تطابق $V \\cong V^{\\vee}$ مع $\\phi^{\\vee} = -\\phi$. وبتطبيق تحليل صيغة الحجم، يصبح اقتران التقييم هو المحدِّد $B(v, w) = v_1 w_2 - v_2 w_1$. ولأن $B$ متناوب، فإنه يمرّ عبر الجداء الخارجي (wedge)، مما يعطي التماثل $\\epsilon(v \\wedge w) = \\det(v, w)$ من $\\Lambda^2 \\mathbb{C}^2$ إلى $\\mathbb{C}$. وأيُّ تشاكل ذاتي تقابلي موتّري $g \\in G$ يضرب صيغة الحجم في محدِّده: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. والاشتراط الفئوي بأن تُحفَظ $\\epsilon$ يفرض $\\det(g) = 1$، فيقيّد زمرة المعايرة من $\\mathrm{GL}(2, \\mathbb{C})$ إلى زمرة جزئية من $\\mathrm{SL}(2, \\mathbb{C})$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "En el caso de $\\mathrm{SU}(2)$, sea $V = V_{1/2} \\cong \\mathbb{C}^2$. La forma simpléctica $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifica $V \\cong V^{\\vee}$ con $\\phi^{\\vee} = -\\phi$. Aplicando la factorización de la forma de volumen, el emparejamiento de evaluación se convierte en el determinante $B(v, w) = v_1 w_2 - v_2 w_1$. Como $B$ es alternada, factoriza a través del producto exterior, lo que da el isomorfismo $\\epsilon(v \\wedge w) = \\det(v, w)$ de $\\Lambda^2 \\mathbb{C}^2$ en $\\mathbb{C}$. Todo automorfismo tensorial $g \\in G$ escala la forma de volumen por su determinante: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. La exigencia categórica de que $\\epsilon$ se preserve fuerza $\\det(g) = 1$, lo que restringe el grupo de gauge de $\\mathrm{GL}(2, \\mathbb{C})$ al menos a $\\mathrm{SL}(2, \\mathbb{C})$.",
+     "text": "En el caso de $\\mathrm{SU}(2)$, sea $V = V_{1/2} \\cong \\mathbb{C}^2$. La forma simpléctica $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifica $V \\cong V^{\\vee}$ con $\\phi^{\\vee} = -\\phi$. Aplicando la factorización de la forma de volumen, el emparejamiento de evaluación se convierte en el determinante $B(v, w) = v_1 w_2 - v_2 w_1$. Como $B$ es alternada, factoriza a través del producto exterior, lo que da el isomorfismo $\\epsilon(v \\wedge w) = \\det(v, w)$ de $\\Lambda^2 \\mathbb{C}^2$ en $\\mathbb{C}$. Todo automorfismo tensorial $g \\in G$ escala la forma de volumen por su determinante: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. La exigencia categórica de que $\\epsilon$ se preserve fuerza $\\det(g) = 1$, lo que restringe el grupo de gauge de $\\mathrm{GL}(2, \\mathbb{C})$ a un subgrupo de $\\mathrm{SL}(2, \\mathbb{C})$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Dans le cas de $\\mathrm{SU}(2)$, soit $V = V_{1/2} \\cong \\mathbb{C}^2$. La forme symplectique $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifie $V \\cong V^{\\vee}$ avec $\\phi^{\\vee} = -\\phi$. En appliquant la factorisation de la forme volume, l'accouplement d'évaluation devient le déterminant $B(v, w) = v_1 w_2 - v_2 w_1$. Comme $B$ est alterné, il se factorise par le produit extérieur, ce qui donne l'isomorphisme $\\epsilon(v \\wedge w) = \\det(v, w)$ de $\\Lambda^2 \\mathbb{C}^2$ vers $\\mathbb{C}$. Tout automorphisme tensoriel $g \\in G$ multiplie la forme volume par son déterminant : $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. L'exigence catégorique que $\\epsilon$ soit préservé impose $\\det(g) = 1$, ce qui restreint le groupe de jauge de $\\mathrm{GL}(2, \\mathbb{C})$ à au moins $\\mathrm{SL}(2, \\mathbb{C})$.",
+     "text": "Dans le cas de $\\mathrm{SU}(2)$, soit $V = V_{1/2} \\cong \\mathbb{C}^2$. La forme symplectique $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ identifie $V \\cong V^{\\vee}$ avec $\\phi^{\\vee} = -\\phi$. En appliquant la factorisation de la forme volume, l'accouplement d'évaluation devient le déterminant $B(v, w) = v_1 w_2 - v_2 w_1$. Comme $B$ est alterné, il se factorise par le produit extérieur, ce qui donne l'isomorphisme $\\epsilon(v \\wedge w) = \\det(v, w)$ de $\\Lambda^2 \\mathbb{C}^2$ vers $\\mathbb{C}$. Tout automorphisme tensoriel $g \\in G$ multiplie la forme volume par son déterminant : $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. L'exigence catégorique que $\\epsilon$ soit préservé impose $\\det(g) = 1$, ce qui restreint le groupe de jauge de $\\mathrm{GL}(2, \\mathbb{C})$ à un sous-groupe de $\\mathrm{SL}(2, \\mathbb{C})$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "В случае $\\mathrm{SU}(2)$ пусть $V = V_{1/2} \\cong \\mathbb{C}^2$. Симплектическая форма $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ отождествляет $V \\cong V^{\\vee}$, причём $\\phi^{\\vee} = -\\phi$. При применении факторизации формы объёма спаривание вычисления становится определителем $B(v, w) = v_1 w_2 - v_2 w_1$. Поскольку $B$ знакопеременно, оно пропускается через внешнее произведение, что даёт изоморфизм $\\epsilon(v \\wedge w) = \\det(v, w)$ из $\\Lambda^2 \\mathbb{C}^2$ в $\\mathbb{C}$. Любой тензорный автоморфизм $g \\in G$ умножает форму объёма на свой определитель: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. Категорное требование сохранения $\\epsilon$ вынуждает $\\det(g) = 1$, сужая калибровочную группу с $\\mathrm{GL}(2, \\mathbb{C})$ по меньшей мере до $\\mathrm{SL}(2, \\mathbb{C})$.",
+     "text": "В случае $\\mathrm{SU}(2)$ пусть $V = V_{1/2} \\cong \\mathbb{C}^2$. Симплектическая форма $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ отождествляет $V \\cong V^{\\vee}$, причём $\\phi^{\\vee} = -\\phi$. При применении факторизации формы объёма спаривание вычисления становится определителем $B(v, w) = v_1 w_2 - v_2 w_1$. Поскольку $B$ знакопеременно, оно пропускается через внешнее произведение, что даёт изоморфизм $\\epsilon(v \\wedge w) = \\det(v, w)$ из $\\Lambda^2 \\mathbb{C}^2$ в $\\mathbb{C}$. Любой тензорный автоморфизм $g \\in G$ умножает форму объёма на свой определитель: $\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$. Категорное требование сохранения $\\epsilon$ вынуждает $\\det(g) = 1$, сужая калибровочную группу с $\\mathrm{GL}(2, \\mathbb{C})$ до подгруппы в $\\mathrm{SL}(2, \\mathbb{C})$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "在 $\\mathrm{SU}(2)$ 的情形中，设 $V = V_{1/2} \\cong \\mathbb{C}^2$。辛形式 $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ 将 $V \\cong V^{\\vee}$ 等同起来，且 $\\phi^{\\vee} = -\\phi$。应用体积形式分解，求值配对成为行列式 $B(v, w) = v_1 w_2 - v_2 w_1$。由于 $B$ 是交错的，它经由楔积分解，从而给出从 $\\Lambda^2 \\mathbb{C}^2$ 到 $\\mathbb{C}$ 的同构 $\\epsilon(v \\wedge w) = \\det(v, w)$。任何张量自同构 $g \\in G$ 都以其行列式缩放体积形式：$\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$。$\\epsilon$ 被保持这一范畴要求迫使 $\\det(g) = 1$，从而将规范群从 $\\mathrm{GL}(2, \\mathbb{C})$ 至少限制到 $\\mathrm{SL}(2, \\mathbb{C})$。",
+     "text": "在 $\\mathrm{SU}(2)$ 的情形中，设 $V = V_{1/2} \\cong \\mathbb{C}^2$。辛形式 $\\phi = \\begin{smallmatrix} 0 & 1 \\\\ -1 & 0 \\end{smallmatrix}$ 将 $V \\cong V^{\\vee}$ 等同起来，且 $\\phi^{\\vee} = -\\phi$。应用体积形式分解，求值配对成为行列式 $B(v, w) = v_1 w_2 - v_2 w_1$。由于 $B$ 是交错的，它经由楔积分解，从而给出从 $\\Lambda^2 \\mathbb{C}^2$ 到 $\\mathbb{C}$ 的同构 $\\epsilon(v \\wedge w) = \\det(v, w)$。任何张量自同构 $g \\in G$ 都以其行列式缩放体积形式：$\\Lambda^2 g = \\det(g) \\cdot \\mathrm{id}$。$\\epsilon$ 被保持这一范畴要求迫使 $\\det(g) = 1$，从而将规范群从 $\\mathrm{GL}(2, \\mathbb{C})$ 限制到 $\\mathrm{SL}(2, \\mathbb{C})$ 的一个子群。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -27198,38 +27198,38 @@
    }
   },
   {
-   "msgid": "Let $K$ be an integral domain in which $2 \\neq 0$, and let $\\mathfrak{sl}_2(K)$, the traceless $2 \\times 2$ matrices over $K$, act on itself by the adjoint action $y \\cdot x = [y, x]$. Then the adjoint module has no non-zero invariant vector: if $[y, x] = 0$ for every $y \\in \\mathfrak{sl}_2(K)$, then $x = 0$. Equivalently, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, where $\\mathbf{1} = K$ is the trivial module.",
-   "hash": "4b430b3b72f436e5",
+   "msgid": "Let $K$ be an integral domain in which $2 \\neq 0$, and let $\\mathfrak{sl}_2(K)$, the traceless $2 \\times 2$ matrices over $K$, act on itself by the adjoint action $y \\cdot x = [y, x]$. Then the adjoint module has no non-zero invariant vector: if $[y, x] = 0$ for every $y \\in \\mathfrak{sl}_2(K)$, then $x = 0$. Equivalently, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, where $\\mathbf{1} = K$ is the trivial module. The same bracket argument is step (3) of the proof of the <a0>fibre-adjoint involution</a0>.",
+   "hash": "86f4bf2b5dc6dd15",
    "sources": [
     "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md"
    ],
    "locales": {
     "ar": {
-     "text": "لتكن $K$ حلقة تامة يكون فيها $2 \\neq 0$، ولتؤثر $\\mathfrak{sl}_2(K)$، أي المصفوفات $2 \\times 2$ عديمة الأثر على $K$، في نفسها بالفعل المرافق $y \\cdot x = [y, x]$. عندئذٍ لا يكون للوحدة المرافقة متجه لا متغير غير صفري: إذا كان $[y, x] = 0$ لكل $y \\in \\mathfrak{sl}_2(K)$، فإن $x = 0$. وعلى نحو مكافئ، $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$، حيث $\\mathbf{1} = K$ الوحدة التافهة.",
+     "text": "لتكن $K$ حلقة تامة يكون فيها $2 \\neq 0$، ولتؤثر $\\mathfrak{sl}_2(K)$، أي المصفوفات $2 \\times 2$ عديمة الأثر على $K$، في نفسها بالفعل المرافق $y \\cdot x = [y, x]$. عندئذٍ لا يكون للوحدة المرافقة متجه لا متغير غير صفري: إذا كان $[y, x] = 0$ لكل $y \\in \\mathfrak{sl}_2(K)$، فإن $x = 0$. وعلى نحو مكافئ، $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$، حيث $\\mathbf{1} = K$ الوحدة التافهة. وحجة القوس نفسها هي الخطوة (3) من برهان <a0>الالتفاف المرافق الليفي</a0>.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Sea $K$ un dominio de integridad en el que $2 \\neq 0$, y actúe $\\mathfrak{sl}_2(K)$, las matrices $2 \\times 2$ de traza nula sobre $K$, sobre sí misma mediante la acción adjunta $y \\cdot x = [y, x]$. Entonces el módulo adjunto no tiene ningún vector invariante no nulo: si $[y, x] = 0$ para todo $y \\in \\mathfrak{sl}_2(K)$, entonces $x = 0$. Equivalentemente, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, donde $\\mathbf{1} = K$ es el módulo trivial.",
+     "text": "Sea $K$ un dominio de integridad en el que $2 \\neq 0$, y actúe $\\mathfrak{sl}_2(K)$, las matrices $2 \\times 2$ de traza nula sobre $K$, sobre sí misma mediante la acción adjunta $y \\cdot x = [y, x]$. Entonces el módulo adjunto no tiene ningún vector invariante no nulo: si $[y, x] = 0$ para todo $y \\in \\mathfrak{sl}_2(K)$, entonces $x = 0$. Equivalentemente, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, donde $\\mathbf{1} = K$ es el módulo trivial. El mismo argumento del corchete es el paso (3) de la demostración de la <a0>involución adjunta de fibra</a0>.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Soit $K$ un anneau intègre dans lequel $2 \\neq 0$, et faisons agir $\\mathfrak{sl}_2(K)$, les matrices $2 \\times 2$ de trace nulle sur $K$, sur elle-même par l'action adjointe $y \\cdot x = [y, x]$. Alors le module adjoint n'a aucun vecteur invariant non nul : si $[y, x] = 0$ pour tout $y \\in \\mathfrak{sl}_2(K)$, alors $x = 0$. De manière équivalente, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, où $\\mathbf{1} = K$ est le module trivial.",
+     "text": "Soit $K$ un anneau intègre dans lequel $2 \\neq 0$, et faisons agir $\\mathfrak{sl}_2(K)$, les matrices $2 \\times 2$ de trace nulle sur $K$, sur elle-même par l'action adjointe $y \\cdot x = [y, x]$. Alors le module adjoint n'a aucun vecteur invariant non nul : si $[y, x] = 0$ pour tout $y \\in \\mathfrak{sl}_2(K)$, alors $x = 0$. De manière équivalente, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, où $\\mathbf{1} = K$ est le module trivial. Le même argument par crochet constitue l'étape (3) de la démonstration de l'<a0>involution adjointe de fibre</a0>.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Пусть $K$ — область целостности, в которой $2 \\neq 0$, и пусть $\\mathfrak{sl}_2(K)$, бесследовые матрицы $2 \\times 2$ над $K$, действует на себе присоединённым действием $y \\cdot x = [y, x]$. Тогда присоединённый модуль не имеет ненулевого инвариантного вектора: если $[y, x] = 0$ для каждого $y \\in \\mathfrak{sl}_2(K)$, то $x = 0$. Эквивалентно, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, где $\\mathbf{1} = K$ — тривиальный модуль.",
+     "text": "Пусть $K$ — область целостности, в которой $2 \\neq 0$, и пусть $\\mathfrak{sl}_2(K)$, бесследовые матрицы $2 \\times 2$ над $K$, действует на себе присоединённым действием $y \\cdot x = [y, x]$. Тогда присоединённый модуль не имеет ненулевого инвариантного вектора: если $[y, x] = 0$ для каждого $y \\in \\mathfrak{sl}_2(K)$, то $x = 0$. Эквивалентно, $\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$, где $\\mathbf{1} = K$ — тривиальный модуль. То же рассуждение со скобкой составляет шаг (3) доказательства <a0>послойно сопряжённой инволюции</a0>.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "设 $K$ 为一个 $2 \\neq 0$ 的整环，并令 $\\mathfrak{sl}_2(K)$（即 $K$ 上迹为零的 $2 \\times 2$ 矩阵）通过伴随作用 $y \\cdot x = [y, x]$ 作用于自身。则伴随模没有非零不变向量：若对每个 $y \\in \\mathfrak{sl}_2(K)$ 有 $[y, x] = 0$，则 $x = 0$。等价地，$\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$，其中 $\\mathbf{1} = K$ 是平凡模。",
+     "text": "设 $K$ 为一个 $2 \\neq 0$ 的整环，并令 $\\mathfrak{sl}_2(K)$（即 $K$ 上迹为零的 $2 \\times 2$ 矩阵）通过伴随作用 $y \\cdot x = [y, x]$ 作用于自身。则伴随模没有非零不变向量：若对每个 $y \\in \\mathfrak{sl}_2(K)$ 有 $[y, x] = 0$，则 $x = 0$。等价地，$\\mathrm{Hom}_{\\mathfrak{sl}_2}(\\mathbf{1}, \\mathfrak{sl}_2(K)) = 0$，其中 $\\mathbf{1} = K$ 是平凡模。同样的括号论证是<a0>纤维伴随对合</a0>证明的第 (3) 步。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -35194,38 +35194,38 @@
    }
   },
   {
-   "msgid": "Remark (not part of the proved statement). Over a field of characteristic $\\neq 2$ the adjoint module is the irreducible spin-1 representation $V_1$, of highest weight $2$, so the lemma reads $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. At generic $q$ the finite-dimensional type-1 modules of $U_q(\\mathfrak{sl}_2)$ are classified by the same highest weights and $V_1$ stays simple \\cite{kassel1995}, so by Schur's lemma $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ holds there too; this quantum statement is cited and used as an input, not reproved. Neither statement concerns the adjoint coaction of $\\mathcal{O}_q(G)$ on itself: by the Peter–Weyl decomposition $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, each summand $\\mathrm{End}(V_\\lambda)$ carries the invariant $\\mathrm{id}_{V_\\lambda}$, so the invariants of that coaction are the class functions and are not zero. The same bracket argument is step (3) of the proof of the <a0>fibre-adjoint involution</a0>.",
-   "hash": "0852c4d023696203",
+   "msgid": "Remark (not part of the proved statement). Over a field of characteristic $\\neq 2$ the adjoint module is the irreducible spin-1 representation $V_1$, of highest weight $2$, so the lemma reads $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. At generic $q$ the finite-dimensional type-1 modules of $U_q(\\mathfrak{sl}_2)$ are classified by the same highest weights and $V_1$ stays simple \\cite{kassel1995}, so by Schur's lemma $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ holds there too; this quantum statement is cited and used as an input, not reproved. Neither statement concerns the adjoint coaction of $\\mathcal{O}_q(G)$ on itself: by the Peter–Weyl decomposition $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, each summand $\\mathrm{End}(V_\\lambda)$ carries the invariant $\\mathrm{id}_{V_\\lambda}$, so the invariants of that coaction are the class functions and are not zero.",
+   "hash": "515a36cb4f495775",
    "sources": [
     "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2.md"
    ],
    "locales": {
     "ar": {
-     "text": "ملاحظة (ليست جزءًا من العبارة المبرهَنة). على حقل مميِّزه $\\neq 2$ تكون الوحدة المرافقة هي التمثيل غير القابل للاختزال ذو اللف المغزلي 1 $V_1$، ذو الوزن الأعلى $2$، فتُقرأ التمهيدية $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. وعند $q$ عام تُصنَّف الوحدات منتهية الأبعاد من النمط 1 لـ $U_q(\\mathfrak{sl}_2)$ بالأوزان العليا نفسها ويبقى $V_1$ بسيطًا \\cite{kassel1995}، ولذا بموجب تمهيدية شور يتحقق $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ هناك أيضًا؛ وهذه العبارة الكمومية مستشهَد بها ومستعمَلة مُدخَلًا، ولا يُعاد برهانها. ولا تتعلق أيٌّ من العبارتين بالتأثير المصاحب المرافق لـ $\\mathcal{O}_q(G)$ على نفسه: فبموجب تفكيك بيتر–فايل $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}، يحمل كل مُجمَّع مباشر $\\mathrm{End}(V_\\lambda)$ اللامتغير $\\mathrm{id}_{V_\\lambda}$، فتكون لا متغيرات ذلك التأثير المصاحب هي دوال الأصناف وليست صفرًا. وحجة القوس نفسها هي الخطوة (3) من برهان <a0>الالتفاف الليفي-المرافق</a0>.",
+     "text": "ملاحظة (ليست جزءًا من العبارة المبرهَنة). على حقل مميِّزه $\\neq 2$ تكون الوحدة المرافقة هي التمثيل غير القابل للاختزال ذو اللف المغزلي 1 $V_1$، ذو الوزن الأعلى $2$، فتُقرأ التمهيدية $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. وعند $q$ عام تُصنَّف الوحدات منتهية الأبعاد من النمط 1 لـ $U_q(\\mathfrak{sl}_2)$ بالأوزان العليا نفسها ويبقى $V_1$ بسيطًا \\cite{kassel1995}، ولذا بموجب تمهيدية شور يتحقق $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ هناك أيضًا؛ وهذه العبارة الكمومية مستشهَد بها ومستخدَمة مُدخلًا، ولا يُعاد برهانها. ولا تتعلق أيٌّ من العبارتين بالتأثير المصاحب المرافق لـ $\\mathcal{O}_q(G)$ على نفسه: فبموجب تفكيك بيتر–فايل $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}، يحمل كل مُجمَّع مباشر $\\mathrm{End}(V_\\lambda)$ اللامتغير $\\mathrm{id}_{V_\\lambda}$، فتكون لا متغيرات ذلك التأثير المصاحب هي دوال الأصناف وليست صفرًا.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Observación (no forma parte del enunciado demostrado). Sobre un cuerpo de característica $\\neq 2$, el módulo adjunto es la representación irreducible de espín 1 $V_1$, de peso máximo $2$, de modo que el lema se lee $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. Para $q$ genérico, los módulos de tipo 1 de dimensión finita de $U_q(\\mathfrak{sl}_2)$ se clasifican por los mismos pesos máximos y $V_1$ sigue siendo simple \\cite{kassel1995}, de modo que, por el lema de Schur, $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ también se cumple allí; este enunciado cuántico se cita y se usa como dato de entrada, no se vuelve a demostrar. Ninguno de los dos enunciados se refiere a la cocoacción adjunta de $\\mathcal{O}_q(G)$ sobre sí misma: por la descomposición de Peter–Weyl $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, cada sumando $\\mathrm{End}(V_\\lambda)$ lleva el invariante $\\mathrm{id}_{V_\\lambda}$, de modo que los invariantes de esa cocoacción son las funciones de clase y no son cero. El mismo argumento del corchete es el paso (3) de la demostración de la <a0>involución adjunta de la fibra</a0>.",
+     "text": "Observación (no forma parte del enunciado demostrado). Sobre un cuerpo de característica $\\neq 2$, el módulo adjunto es la representación irreducible de espín 1 $V_1$, de peso máximo $2$, de modo que el lema se lee $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. Para $q$ genérico, los módulos de tipo 1 de dimensión finita de $U_q(\\mathfrak{sl}_2)$ se clasifican por los mismos pesos máximos y $V_1$ sigue siendo simple \\cite{kassel1995}, de modo que, por el lema de Schur, $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ también se cumple allí; este enunciado cuántico se cita y se usa como dato de entrada, no se vuelve a demostrar. Ninguno de los dos enunciados se refiere a la cocoacción adjunta de $\\mathcal{O}_q(G)$ sobre sí misma: por la descomposición de Peter–Weyl $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, cada sumando $\\mathrm{End}(V_\\lambda)$ lleva el invariante $\\mathrm{id}_{V_\\lambda}$, de modo que los invariantes de esa cocoacción son las funciones de clase y no son cero.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Remarque (ne fait pas partie de l'énoncé démontré). Sur un corps de caractéristique $\\neq 2$, le module adjoint est la représentation irréductible de spin 1 $V_1$, de plus haut poids $2$, de sorte que le lemme s'écrit $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. Pour $q$ générique, les modules de type 1 de dimension finie de $U_q(\\mathfrak{sl}_2)$ sont classifiés par les mêmes plus hauts poids et $V_1$ reste simple \\cite{kassel1995}, de sorte que, par le lemme de Schur, $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ y est aussi vérifié ; cet énoncé quantique est cité et utilisé comme donnée d'entrée, non redémontré. Aucun des deux énoncés ne concerne la coaction adjointe de $\\mathcal{O}_q(G)$ sur elle-même : par la décomposition de Peter–Weyl $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, chaque facteur direct $\\mathrm{End}(V_\\lambda)$ porte l'invariant $\\mathrm{id}_{V_\\lambda}$, de sorte que les invariants de cette coaction sont les fonctions centrales et ne sont pas nuls. Le même argument de crochet constitue l'étape (3) de la démonstration de l'<a0>involution fibre-adjointe</a0>.",
+     "text": "Remarque (ne fait pas partie de l'énoncé démontré). Sur un corps de caractéristique $\\neq 2$, le module adjoint est la représentation irréductible de spin 1 $V_1$, de plus haut poids $2$, de sorte que le lemme s'écrit $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. Pour $q$ générique, les modules de type 1 de dimension finie de $U_q(\\mathfrak{sl}_2)$ sont classifiés par les mêmes plus hauts poids et $V_1$ reste simple \\cite{kassel1995}, de sorte que, par le lemme de Schur, $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ y est aussi vérifié ; cet énoncé quantique est cité et utilisé comme donnée d'entrée, sans être redémontré. Aucun des deux énoncés ne concerne la coaction adjointe de $\\mathcal{O}_q(G)$ sur elle-même : par la décomposition de Peter–Weyl $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}, chaque facteur direct $\\mathrm{End}(V_\\lambda)$ porte l'invariant $\\mathrm{id}_{V_\\lambda}$, de sorte que les invariants de cette coaction sont les fonctions centrales et ne sont pas nuls.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Замечание (не входит в доказанное утверждение). Над полем характеристики $\\neq 2$ присоединённый модуль есть неприводимое представление спина 1 $V_1$ старшего веса $2$, так что лемма гласит $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. При общем $q$ конечномерные модули типа 1 над $U_q(\\mathfrak{sl}_2)$ классифицируются теми же старшими весами, и $V_1$ остаётся простым \\cite{kassel1995}, поэтому по лемме Шура $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ выполняется и там; это квантовое утверждение цитируется и используется как входные данные, а не передоказывается. Ни одно из утверждений не касается присоединённого кодействия $\\mathcal{O}_q(G)$ на себе: по разложению Питера–Вейля $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988} каждое слагаемое $\\mathrm{End}(V_\\lambda)$ несёт инвариант $\\mathrm{id}_{V_\\lambda}$, поэтому инварианты этого кодействия — функции классов, и они не равны нулю. То же рассуждение со скобкой составляет шаг (3) доказательства <a0>послойно-сопряжённой инволюции</a0>.",
+     "text": "Замечание (не входит в доказанное утверждение). Над полем характеристики $\\neq 2$ присоединённый модуль есть неприводимое представление спина 1 $V_1$ старшего веса $2$, так что лемма гласит $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$. При общем $q$ конечномерные модули типа 1 над $U_q(\\mathfrak{sl}_2)$ классифицируются теми же старшими весами, и $V_1$ остаётся простым \\cite{kassel1995}, поэтому по лемме Шура $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ выполняется и там; это квантовое утверждение цитируется и используется как входные данные, а не доказывается заново. Ни одно из утверждений не касается присоединённого кодействия $\\mathcal{O}_q(G)$ на себе: по разложению Питера–Вейля $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988} каждое слагаемое $\\mathrm{End}(V_\\lambda)$ несёт инвариант $\\mathrm{id}_{V_\\lambda}$, поэтому инварианты этого кодействия — функции классов, и они не равны нулю.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "注记（不属于已证明陈述的一部分）。在特征 $\\neq 2$ 的域上，伴随模是最高权为 $2$ 的不可约自旋 1 表示 $V_1$，因此该引理读作 $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$。在一般的 $q$ 处，$U_q(\\mathfrak{sl}_2)$ 的有限维 1 型模由同样的最高权分类，且 $V_1$ 仍是单的 \\cite{kassel1995}，因此由 Schur 引理，$\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ 在那里同样成立；这一量子陈述为引用，并作为输入使用，此处未重新证明。两个陈述都不涉及 $\\mathcal{O}_q(G)$ 在自身上的伴随余作用：由 Peter–Weyl 分解 $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}，每个直和项 $\\mathrm{End}(V_\\lambda)$ 都带有不变量 $\\mathrm{id}_{V_\\lambda}$，因此该余作用的不变量是类函数，且不为零。同样的括号论证是<a0>纤维伴随对合</a0>证明中的第 (3) 步。",
+     "text": "注记（不属于已证明陈述的一部分）。在特征 $\\neq 2$ 的域上，伴随模是最高权为 $2$ 的不可约自旋 1 表示 $V_1$，因此该引理读作 $\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$。在一般的 $q$ 处，$U_q(\\mathfrak{sl}_2)$ 的有限维 1 型模由同样的最高权分类，且 $V_1$ 仍是单的 \\cite{kassel1995}，因此由 Schur 引理，$\\mathrm{Hom}(\\mathbf{1}, V_1) = 0$ 在那里同样成立；这一量子陈述为引用，并作为输入使用，此处未重新证明。两个陈述都不涉及 $\\mathcal{O}_q(G)$ 在自身上的伴随余作用：由 Peter–Weyl 分解 $\\mathcal{O}_q(G) \\cong \\bigoplus_\\lambda V_\\lambda^{*} \\otimes V_\\lambda$ \\cite{woronowicz1988}，每个直和项 $\\mathrm{End}(V_\\lambda)$ 都带有不变量 $\\mathrm{id}_{V_\\lambda}$，因此该余作用的不变量是类函数，且不为零。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -37573,38 +37573,38 @@
    }
   },
   {
-   "msgid": "Slot totality at unit channel fidelity $x = 1$. Because $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ as $k \\to \\infty$, the unexpanded power series $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ has convergence radius $q_0^{-1} < 1$ and diverges at full fidelity $x = 1$, whereas the quadratic-decay Euler divided-power series $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} converges for all $x \\ge 0$: at $N = 48$, $\\Xi_{48}(1) = 5.2914017609\\dots$ and $f(1) = (q_0 - q_0^{-1})\\ln\\Xi_{48}(1) = 0.349724096505\\dots$, matching the $600$-factor infinite product to better than $10^{-93}$.",
-   "hash": "90af2d9e5638f572",
+   "msgid": "Slot totality at unit channel fidelity $x = 1$. Because $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ as $k \\to \\infty$, the coefficients of the power series $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ decay like $q_0^{-k}/k$, so its convergence radius is $q_0 > 1$ and $x = 1$ lies inside its disc. The quadratic-decay Euler divided-power series $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} converges for all $x \\ge 0$: $\\Xi(1) = 51.2598977376\\dots$ and $f(1) = (q_0 - q_0^{-1})\\ln\\Xi(1) = 0.8230513145\\dots$, the series and the product agreeing to the working precision.",
+   "hash": "77daa8133c2bee07",
    "sources": [
     "folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-comparison.md"
    ],
    "locales": {
     "ar": {
-     "text": "شمولية الخانة عند أمانة القناة الواحدية $x = 1$. لأن $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ عندما $k \\to \\infty$، فإن متسلسلة القوى غير المنشورة $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ نصف قطر تقاربها $q_0^{-1} < 1$ وتتباعد عند الأمانة التامة $x = 1$، في حين أن متسلسلة أويلر للقوى المقسومة ذات الاضمحلال التربيعي $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} تتقارب لكل $x \\ge 0$: فعند $N = 48$، $\\Xi_{48}(1) = 5.2914017609\\dots$ و$f(1) = (q_0 - q_0^{-1})\\ln\\Xi_{48}(1) = 0.349724096505\\dots$، بما يطابق الجداء اللانهائي ذا العوامل الـ $600$ بدقة أفضل من $10^{-93}$.",
+     "text": "كلّية الموضع عند أمانة القناة الواحدية $x = 1$. لأن $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ عندما $k \\to \\infty$، فإن معاملات متسلسلة القوى $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ تتضاءل مثل $q_0^{-k}/k$، ولذا يكون نصف قطر تقاربها $q_0 > 1$ ويقع $x = 1$ داخل قرصها. وتتقارب متسلسلة أويلر للقوى المقسومة ذات التضاؤل التربيعي $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} لكل $x \\ge 0$: $\\Xi(1) = 51.2598977376\\dots$ و$f(1) = (q_0 - q_0^{-1})\\ln\\Xi(1) = 0.8230513145\\dots$، وتتفق المتسلسلة والجداء حتى دقة العمل.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Totalidad de ranuras con fidelidad de canal unidad $x = 1$. Como $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ cuando $k \\to \\infty$, la serie de potencias sin desarrollar $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ tiene radio de convergencia $q_0^{-1} < 1$ y diverge con fidelidad completa $x = 1$, mientras que la serie de Euler en potencias divididas de decaimiento cuadrático $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} converge para todo $x \\ge 0$: en $N = 48$, $\\Xi_{48}(1) = 5.2914017609\\dots$ y $f(1) = (q_0 - q_0^{-1})\\ln\\Xi_{48}(1) = 0.349724096505\\dots$, en concordancia con el producto infinito de $600$ factores con una precisión mejor que $10^{-93}$.",
+     "text": "Totalidad de ranuras con fidelidad de canal unidad $x = 1$. Como $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ cuando $k \\to \\infty$, los coeficientes de la serie de potencias $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ decaen como $q_0^{-k}/k$, de modo que su radio de convergencia es $q_0 > 1$ y $x = 1$ está dentro de su disco. La serie de Euler en potencias divididas de decaimiento cuadrático $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} converge para todo $x \\ge 0$: $\\Xi(1) = 51.2598977376\\dots$ y $f(1) = (q_0 - q_0^{-1})\\ln\\Xi(1) = 0.8230513145\\dots$, y la serie y el producto coinciden con la precisión de trabajo.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Totalité des créneaux à fidélité de canal unitaire $x = 1$. Comme $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ lorsque $k \\to \\infty$, la série entière non développée $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ a pour rayon de convergence $q_0^{-1} < 1$ et diverge à fidélité totale $x = 1$, alors que la série d'Euler à puissances divisées et à décroissance quadratique $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} converge pour tout $x \\ge 0$ : pour $N = 48$, $\\Xi_{48}(1) = 5.2914017609\\dots$ et $f(1) = (q_0 - q_0^{-1})\\ln\\Xi_{48}(1) = 0.349724096505\\dots$, en accord avec le produit infini à $600$ facteurs à mieux que $10^{-93}$ près.",
+     "text": "Totalité des créneaux à fidélité de canal unité $x = 1$. Comme $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ lorsque $k \\to \\infty$, les coefficients de la série entière $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ décroissent comme $q_0^{-k}/k$, de sorte que son rayon de convergence est $q_0 > 1$ et que $x = 1$ se trouve à l'intérieur de son disque. La série d'Euler à puissances divisées à décroissance quadratique $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} converge pour tout $x \\ge 0$ : $\\Xi(1) = 51.2598977376\\dots$ et $f(1) = (q_0 - q_0^{-1})\\ln\\Xi(1) = 0.8230513145\\dots$, la série et le produit concordant à la précision de travail.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Тотальность слота при единичной верности канала $x = 1$. Поскольку $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ при $k \\to \\infty$, неразложенный степенной ряд $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ имеет радиус сходимости $q_0^{-1} < 1$ и расходится при полной верности $x = 1$, тогда как ряд Эйлера в разделённых степенях с квадратичным затуханием $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} сходится для всех $x \\ge 0$: при $N = 48$ имеем $\\Xi_{48}(1) = 5.2914017609\\dots$ и $f(1) = (q_0 - q_0^{-1})\\ln\\Xi_{48}(1) = 0.349724096505\\dots$, что совпадает с бесконечным произведением из $600$ множителей с точностью лучше $10^{-93}$.",
+     "text": "Тотальность слотов при единичной канальной верности $x = 1$. Поскольку $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$ при $k \\to \\infty$, коэффициенты степенного ряда $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ убывают как $q_0^{-k}/k$, поэтому его радиус сходимости равен $q_0 > 1$ и точка $x = 1$ лежит внутри его круга сходимости. Эйлеров ряд в разделённых степенях с квадратичным затуханием $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} сходится при всех $x \\ge 0$: $\\Xi(1) = 51.2598977376\\dots$ и $f(1) = (q_0 - q_0^{-1})\\ln\\Xi(1) = 0.8230513145\\dots$, причём ряд и произведение совпадают с рабочей точностью.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "单位通道保真度 $x = 1$ 处的槽完全性。由于当 $k \\to \\infty$ 时 $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$，未展开的幂级数 $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ 的收敛半径为 $q_0^{-1} < 1$，并在完全保真度 $x = 1$ 处发散，而二次衰减的 Euler 分幂级数 $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} 对所有 $x \\ge 0$ 都收敛：在 $N = 48$ 时，$\\Xi_{48}(1) = 5.2914017609\\dots$ 且 $f(1) = (q_0 - q_0^{-1})\\ln\\Xi_{48}(1) = 0.349724096505\\dots$，与 $600$ 个因子的无穷乘积相符，误差小于 $10^{-93}$。",
+     "text": "单位信道保真度 $x = 1$ 处的槽全性。由于当 $k \\to \\infty$ 时 $[k]_{q_0} \\sim q_0^k / (q_0 - 1)$，幂级数 $\\sum_{k \\ge 1} x^k / (k [k]_{q_0})$ 的系数像 $q_0^{-k}/k$ 一样衰减，因此其收敛半径为 $q_0 > 1$，且 $x = 1$ 位于其收敛圆盘之内。二次衰减的 Euler 除幂级数 $\\Xi(x) = \\sum_{k \\ge 0} x^k q_0^{-k^2} / (q_0^{-2}; q_0^{-2})_k = \\prod_{m \\ge 0}(1 + x q_0^{-(2m+1)})$ \\cite{gasper-rahman-2004} 对所有 $x \\ge 0$ 收敛：$\\Xi(1) = 51.2598977376\\dots$，且 $f(1) = (q_0 - q_0^{-1})\\ln\\Xi(1) = 0.8230513145\\dots$，级数与乘积在工作精度内一致。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -39640,38 +39640,38 @@
    }
   },
   {
-   "msgid": "Step 1: where the quadratic relation comes from. This step explains the hypothesis of the theorem; it is not part of what the theorem proves. The volume constraint splits $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$, with $\\Lambda^2 V \\cong \\mathbf{1}$, and the braiding preserves this splitting because it is natural. On the simple summand $\\Lambda^2 V$ every endomorphism is a scalar, so $c_{V,V}$ acts there by some $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. When $S^2 V$ is simple as well, so $c_{V,V}$ acts on it by a scalar $\\lambda_+$, and $c_{V,V}$ satisfies the quadratic relation $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
-   "hash": "f318c86baaf37101",
+   "msgid": "Step 1: where the quadratic relation comes from. This step explains the hypothesis of the theorem; it is not part of what the theorem proves. The volume constraint splits $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$, with $\\Lambda^2 V \\cong \\mathbf{1}$, and the braiding preserves this splitting because it is natural. On the simple summand $\\Lambda^2 V$ every endomorphism is a scalar, so $c_{V,V}$ acts there by some $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. When $S^2 V$ is simple as well, $c_{V,V}$ acts on it by a scalar $\\lambda_+$ and satisfies the quadratic relation $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
+   "hash": "83bb4368bea24ded",
    "sources": [
     "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists-proof.md"
    ],
    "locales": {
     "ar": {
-     "text": "الخطوة 1: من أين تأتي العلاقة التربيعية. تشرح هذه الخطوة فرضيةَ المبرهنة؛ وليست جزءًا مما تثبته المبرهنة. يُجزِّئ قيدُ الحجم $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$، مع $\\Lambda^2 V \\cong \\mathbf{1}$، ويحافظ الضفرُ على هذه التجزئة لأنه طبيعي. وعلى المُجمَّع المباشر البسيط $\\Lambda^2 V$ يكون كل تشاكل ذاتي عددًا قياسيًا، ولذا يؤثر $c_{V,V}$ هناك بعددٍ ما $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. وعندما يكون $S^2 V$ بسيطًا كذلك، فإن $c_{V,V}$ يؤثر عليه بعدد قياسي $\\lambda_+$، ويحقق $c_{V,V}$ العلاقة التربيعية $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
+     "text": "الخطوة 1: من أين تأتي العلاقة التربيعية. تشرح هذه الخطوة فرضيةَ المبرهنة؛ وليست جزءًا مما تثبته المبرهنة. يُجزِّئ قيدُ الحجم $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$، مع $\\Lambda^2 V \\cong \\mathbf{1}$، ويحافظ الضفرُ على هذه التجزئة لأنه طبيعي. وعلى المُجمَّع المباشر البسيط $\\Lambda^2 V$ يكون كل تشاكل ذاتي عددًا قياسيًا، ولذا يؤثر $c_{V,V}$ هناك بعددٍ ما $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. وعندما يكون $S^2 V$ بسيطًا كذلك، فإن $c_{V,V}$ يؤثر عليه بعدد قياسي $\\lambda_+$، ويحقق العلاقة التربيعية $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Paso 1: de dónde procede la relación cuadrática. Este paso explica la hipótesis del teorema; no forma parte de lo que el teorema demuestra. La restricción de volumen descompone $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$, con $\\Lambda^2 V \\cong \\mathbf{1}$, y el trenzado preserva esta descomposición porque es natural. Sobre el sumando simple $\\Lambda^2 V$ todo endomorfismo es un escalar, de modo que $c_{V,V}$ actúa allí mediante algún $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. Cuando $S^2 V$ es también simple, de modo que $c_{V,V}$ actúa sobre él mediante un escalar $\\lambda_+$, y $c_{V,V}$ satisface la relación cuadrática $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
+     "text": "Paso 1: de dónde procede la relación cuadrática. Este paso explica la hipótesis del teorema; no forma parte de lo que el teorema demuestra. La restricción de volumen descompone $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$, con $\\Lambda^2 V \\cong \\mathbf{1}$, y el trenzado preserva esta descomposición porque es natural. Sobre el sumando simple $\\Lambda^2 V$ todo endomorfismo es un escalar, de modo que $c_{V,V}$ actúa allí mediante algún $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. Cuando $S^2 V$ es también simple, de modo que $c_{V,V}$ actúa sobre él mediante un escalar $\\lambda_+$, y satisface la relación cuadrática $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Étape 1 : d'où vient la relation quadratique. Cette étape explique l'hypothèse du théorème ; elle ne fait pas partie de ce que le théorème démontre. La contrainte de volume scinde $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$, avec $\\Lambda^2 V \\cong \\mathbf{1}$, et le tressage préserve ce scindage parce qu'il est naturel. Sur le terme simple $\\Lambda^2 V$, tout endomorphisme est un scalaire ; $c_{V,V}$ y agit donc par un certain $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. Lorsque $S^2 V$ est également simple, de sorte que $c_{V,V}$ y agit par un scalaire $\\lambda_+$, et $c_{V,V}$ satisfait la relation quadratique $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
+     "text": "Étape 1 : d'où vient la relation quadratique. Cette étape explique l'hypothèse du théorème ; elle ne fait pas partie de ce que le théorème démontre. La contrainte de volume scinde $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$, avec $\\Lambda^2 V \\cong \\mathbf{1}$, et le tressage préserve ce scindage parce qu'il est naturel. Sur le terme simple $\\Lambda^2 V$, tout endomorphisme est un scalaire ; $c_{V,V}$ y agit donc par un certain $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. Lorsque $S^2 V$ est également simple, de sorte que $c_{V,V}$ y agit par un scalaire $\\lambda_+$, et satisfait la relation quadratique $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Шаг 1: откуда берётся квадратичное соотношение. Этот шаг объясняет гипотезу теоремы; он не является частью того, что теорема доказывает. Ограничение объёма расщепляет $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$, где $\\Lambda^2 V \\cong \\mathbf{1}$, и сплетение сохраняет это расщепление, поскольку оно естественно. На простом слагаемом $\\Lambda^2 V$ всякий эндоморфизм является скаляром, поэтому $c_{V,V}$ действует там умножением на некоторый $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. Когда $S^2 V$ также прост, так что $c_{V,V}$ действует на нём скаляром $\\lambda_+$, и $c_{V,V}$ удовлетворяет квадратичному соотношению $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
+     "text": "Шаг 1: откуда берётся квадратичное соотношение. Этот шаг объясняет гипотезу теоремы; он не является частью того, что теорема доказывает. Ограничение объёма расщепляет $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$, где $\\Lambda^2 V \\cong \\mathbf{1}$, и сплетение сохраняет это расщепление, поскольку оно естественно. На простом слагаемом $\\Lambda^2 V$ всякий эндоморфизм является скаляром, поэтому $c_{V,V}$ действует там умножением на некоторый $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$. Когда $S^2 V$ также прост, так что $c_{V,V}$ действует на нём скаляром $\\lambda_+$, и удовлетворяет квадратичному соотношению $(T - \\lambda_+)(T - \\lambda_-) = 0$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "第 1 步：二次关系从何而来。这一步解释定理的假设；它不属于定理所证明的内容。体积约束给出分裂 $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$，其中 $\\Lambda^2 V \\cong \\mathbf{1}$，而辫结由于是自然的，保持这一分裂。在单直和项 $\\Lambda^2 V$ 上，每个自同态都是标量，因此 $c_{V,V}$ 在其上以某个 $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$ 作用。当 $S^2 V$ 也是单的时，于是 $c_{V,V}$ 在其上以标量 $\\lambda_+$ 作用，并且 $c_{V,V}$ 满足二次关系 $(T - \\lambda_+)(T - \\lambda_-) = 0$。",
+     "text": "第 1 步：二次关系从何而来。这一步解释定理的假设；它不属于定理所证明的内容。体积约束给出分裂 $V \\otimes V = S^2 V \\oplus \\Lambda^2 V$，其中 $\\Lambda^2 V \\cong \\mathbf{1}$，而辫结由于是自然的，保持这一分裂。在单直和项 $\\Lambda^2 V$ 上，每个自同态都是标量，因此 $c_{V,V}$ 在其上以某个 $\\lambda_- \\in \\mathrm{End}(\\mathbf{1})$ 作用。当 $S^2 V$ 也是单的时，于是 $c_{V,V}$ 在其上以标量 $\\lambda_+$ 作用，并且满足二次关系 $(T - \\lambda_+)(T - \\lambda_-) = 0$。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

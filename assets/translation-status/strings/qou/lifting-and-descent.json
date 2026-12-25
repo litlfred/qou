@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "lifting-and-descent",
  "hashes": {
-  "ar": "9a3b298781311322",
-  "es": "e641474635a06aa8",
-  "fr": "2639e2c0b224c7d9",
-  "ru": "200b13c777b76d41",
-  "zh": "0938ca5807b461fb"
+  "ar": "d178122144e024fc",
+  "es": "cb77b69d2bcbb6f6",
+  "fr": "66d7af2c5ffaf83d",
+  "ru": "9d70b02b4589415a",
+  "zh": "546ec828ebcfb44d"
  },
  "strings": [
   {
@@ -2626,38 +2626,38 @@
    }
   },
   {
-   "msgid": "Archimedean picture. In the archimedean setting, $\\partial \\mathcal{S}_0$ is the boundary of the $\\mathrm{SU}(2)$-frame bundle restricted to the vortex locus. The frame bundle $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ restricts over $S$ to two copies of $\\mathrm{U}(1) \\times \\mathbb{R}^3$, making $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$, a disjoint union of two solid tori boundaries.",
-   "hash": "08597d87dd283c4b",
+   "msgid": "Archimedean picture. In the archimedean setting, $\\partial \\mathcal{S}_0$ is the boundary of the $\\mathrm{SU}(2)$-frame bundle restricted to the vortex locus. The frame bundle $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ restricts over $S$ to two copies of $\\mathrm{U}(1) \\times \\mathbb{R}^3$, making $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$, a disjoint union of two copies of $\\partial(\\mathrm{U}(1) \\times D^3)$.",
+   "hash": "7f0a1f16ffb315e6",
    "sources": [
     "folio/quantum-observable-universe/lifting-and-descent/brane-boundary-su2.md"
    ],
    "locales": {
     "ar": {
-     "text": "الصورة الأرخميدية. في الإطار الأرخميدي، يكون $\\partial \\mathcal{S}_0$ حدَّ حزمة الأُطر لـ $\\mathrm{SU}(2)$ مقصورةً على موضع الدوّامة. وتُقصَر حزمة الأُطر $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ فوق $S$ إلى نسختين من $\\mathrm{U}(1) \\times \\mathbb{R}^3$، فيكون $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$، أي اتحادًا منفصلًا لحدّي طارتين مصمتتين.",
+     "text": "الصورة الأرخميدية. في الإطار الأرخميدي، يكون $\\partial \\mathcal{S}_0$ حدَّ حزمة الأُطر لـ $\\mathrm{SU}(2)$ مقصورةً على موضع الدوّامة. وتُقصَر حزمة الأُطر $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ فوق $S$ إلى نسختين من $\\mathrm{U}(1) \\times \\mathbb{R}^3$، فيكون $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$، أي اتحادًا منفصلًا لنسختين من $\\partial(\\mathrm{U}(1) \\times D^3)$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Imagen arquimediana. En el contexto arquimediano, $\\partial \\mathcal{S}_0$ es la frontera del fibrado de referencias de $\\mathrm{SU}(2)$ restringido al lugar del vórtice. El fibrado de referencias $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ se restringe sobre $S$ a dos copias de $\\mathrm{U}(1) \\times \\mathbb{R}^3$, lo que hace $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$, una unión disjunta de dos fronteras de toros sólidos.",
+     "text": "Imagen arquimediana. En el contexto arquimediano, $\\partial \\mathcal{S}_0$ es la frontera del fibrado de referencias de $\\mathrm{SU}(2)$ restringido al lugar del vórtice. El fibrado de referencias $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ se restringe sobre $S$ a dos copias de $\\mathrm{U}(1) \\times \\mathbb{R}^3$, lo que hace $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$, una unión disjunta de dos copias de $\\partial(\\mathrm{U}(1) \\times D^3)$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Image archimédienne. Dans le cadre archimédien, $\\partial \\mathcal{S}_0$ est le bord du fibré des repères de $\\mathrm{SU}(2)$ restreint au lieu du vortex. Le fibré des repères $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ se restreint au-dessus de $S$ en deux copies de $\\mathrm{U}(1) \\times \\mathbb{R}^3$, ce qui donne $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$, réunion disjointe de deux bords de tores pleins.",
+     "text": "Image archimédienne. Dans le cadre archimédien, $\\partial \\mathcal{S}_0$ est le bord du fibré des repères de $\\mathrm{SU}(2)$ restreint au lieu du vortex. Le fibré des repères $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ se restreint au-dessus de $S$ en deux copies de $\\mathrm{U}(1) \\times \\mathbb{R}^3$, ce qui donne $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$, réunion disjointe de deux copies de $\\partial(\\mathrm{U}(1) \\times D^3)$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Архимедова картина. В архимедовой ситуации $\\partial \\mathcal{S}_0$ — граница расслоения $\\mathrm{SU}(2)$-реперов, ограниченного на вихревой локус. Расслоение реперов $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ ограничивается над $S$ до двух копий $\\mathrm{U}(1) \\times \\mathbb{R}^3$, в результате чего $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$ — несвязное объединение границ двух полноторий.",
+     "text": "Архимедова картина. В архимедовой ситуации $\\partial \\mathcal{S}_0$ — граница расслоения $\\mathrm{SU}(2)$-реперов, ограниченного на вихревой локус. Расслоение реперов $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ ограничивается над $S$ до двух копий $\\mathrm{U}(1) \\times \\mathbb{R}^3$, в результате чего $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$ — несвязное объединение двух копий $\\partial(\\mathrm{U}(1) \\times D^3)$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "阿基米德图景。在阿基米德情形中，$\\partial \\mathcal{S}_0$ 是 $\\mathrm{SU}(2)$-标架丛限制到涡旋轨迹上的边界。标架丛 $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ 在 $S$ 上限制为 $\\mathrm{U}(1) \\times \\mathbb{R}^3$ 的两个副本，从而 $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$，即两个实心环面边界的不交并。",
+     "text": "阿基米德图景。在阿基米德情形中，$\\partial \\mathcal{S}_0$ 是 $\\mathrm{SU}(2)$-标架丛限制到涡旋轨迹上的边界。标架丛 $F(\\mathrm{SU}(2)) \\to \\mathrm{SU}(2)$ 在 $S$ 上限制为 $\\mathrm{U}(1) \\times \\mathbb{R}^3$ 的两个副本，从而 $\\partial \\mathcal{S}_0 \\cong (\\mathrm{U}(1) \\times S^2) \\sqcup (\\mathrm{U}(1) \\times S^2)$，即 $\\partial(\\mathrm{U}(1) \\times D^3)$ 的两个副本的不交并。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -12533,38 +12533,38 @@
    }
   },
   {
-   "msgid": "Motivic-Galois reading. The Kummer filtration on $H^2(\\mathcal{S}, \\mathbb{G}_m)$ is the restriction to the cyclotomic Galois subgroup $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ of the motivic-Galois filtration on the <a0>motivic base ring</a0>. At each finite place $p \\nmid \\chi(A)$ of $\\mathbb{Q}$, the realization $\\rho_p$ projects $\\kappa_0$ to a non-trivial Frobenius character in $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ through the cyclotomic ideal $\\mathbb{Z}[q]/\\Phi_n(q)$. The perpetual obstruction guarantees that the motivic-Galois character of the Frobenius–Hopf :refterm[aether]{#aether} is non-trivial in $\\mathrm{Hom}(\\chi_n, 1)$ for every $n$. This realises perpetuity at every cyclotomic place.",
-   "hash": "e61b30cdceae5c8d",
+   "msgid": "Motivic-Galois reading. The Kummer filtration on $H^2(\\mathcal{S}, \\mathbb{G}_m)$ is the restriction to the cyclotomic Galois subgroup $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ of the motivic-Galois filtration on the <a0>motivic base ring</a0>. At each finite place $p \\nmid \\chi(A)$ of $\\mathbb{Q}$, the realization $\\rho_p$ projects $\\kappa_0$ to a non-trivial Frobenius character in $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ through the cyclotomic ideal $\\mathbb{Z}[q]/\\Phi_n(q)$. The perpetual obstruction guarantees that the motivic-Galois character of the Frobenius–Hopf :refterm[aether]{#aether} is non-trivial in $\\mathrm{Hom}(\\chi_n, 1)$ for every $n$ that does not divide $|\\chi(\\mathcal{S})|$. This realises perpetuity at every cyclotomic place.",
+   "hash": "a4284d943303e3a5",
    "sources": [
     "folio/quantum-observable-universe/lifting-and-descent/kummer-tower-motivic-galois.md"
    ],
    "locales": {
     "ar": {
-     "text": "القراءة الحافزية-الغالوية. إن ترشيح كومر على $H^2(\\mathcal{S}, \\mathbb{G}_m)$ هو الترشيح الحافزي-الغالوي على <a0>حلقة أساس حافزية</a0> مقصورًا على زمرة غالوا الجزئية الدائرية $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$. عند كل مكان منتهٍ $p \\nmid \\chi(A)$ لـ $\\mathbb{Q}$، يُسقِط التحقق $\\rho_p$ الصنفَ $\\kappa_0$ إلى مميِّز فروبينيوس غير تافه في $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ عبر المثالي الدائري $\\mathbb{Z}[q]/\\Phi_n(q)$. ويضمن العائق الدائم أن المميِّز الحافزي-الغالوي لـ :refterm[أثير]{#aether} فروبينيوس–هوبف غير تافه في $\\mathrm{Hom}(\\chi_n, 1)$ لكل $n$. وهذا يحقق الدوام عند كل مكان دائري.",
+     "text": "القراءة الحافزية-الغالوية. إن ترشيح كومر على $H^2(\\mathcal{S}, \\mathbb{G}_m)$ هو الترشيح الحافزي-الغالوي على <a0>حلقة أساس حافزية</a0> مقصورًا على زمرة غالوا الجزئية الدائرية $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$. عند كل مكان منتهٍ $p \\nmid \\chi(A)$ لـ $\\mathbb{Q}$، يُسقِط التحقق $\\rho_p$ الصنفَ $\\kappa_0$ إلى مميِّز فروبينيوس غير تافه في $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ عبر المثالي الدائري $\\mathbb{Z}[q]/\\Phi_n(q)$. ويضمن العائق الدائم أن المميِّز الحافزي-الغالوي لـ :refterm[أثير]{#aether} فروبينيوس–هوبف غير تافه في $\\mathrm{Hom}(\\chi_n, 1)$ لكل $n$ لا يقسم $|\\chi(\\mathcal{S})|$. وهذا يحقق الدوام عند كل مكان دائري.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Lectura de Galois motívica. La filtración de Kummer sobre $H^2(\\mathcal{S}, \\mathbb{G}_m)$ es la restricción al subgrupo de Galois ciclotómico $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ de la filtración de Galois motívica sobre el <a0>anillo base motívico</a0>. En cada lugar finito $p \\nmid \\chi(A)$ de $\\mathbb{Q}$, la realización $\\rho_p$ proyecta $\\kappa_0$ sobre un carácter de Frobenius no trivial en $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ a través del ideal ciclotómico $\\mathbb{Z}[q]/\\Phi_n(q)$. La obstrucción perpetua garantiza que el carácter de Galois motívico del :refterm[éter]{#aether} de Frobenius–Hopf es no trivial en $\\mathrm{Hom}(\\chi_n, 1)$ para todo $n$. Esto realiza la perpetuidad en todo lugar ciclotómico.",
+     "text": "Lectura de Galois motívica. La filtración de Kummer sobre $H^2(\\mathcal{S}, \\mathbb{G}_m)$ es la restricción al subgrupo de Galois ciclotómico $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ de la filtración de Galois motívica sobre el <a0>anillo base motívico</a0>. En cada lugar finito $p \\nmid \\chi(A)$ de $\\mathbb{Q}$, la realización $\\rho_p$ proyecta $\\kappa_0$ sobre un carácter de Frobenius no trivial en $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ a través del ideal ciclotómico $\\mathbb{Z}[q]/\\Phi_n(q)$. La obstrucción perpetua garantiza que el carácter de Galois motívico del :refterm[éter]{#aether} de Frobenius–Hopf es no trivial en $\\mathrm{Hom}(\\chi_n, 1)$ para todo $n$ que no divida a $|\\chi(\\mathcal{S})|$. Esto realiza la perpetuidad en todo lugar ciclotómico.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Lecture galoisienne motivique. La filtration de Kummer sur $H^2(\\mathcal{S}, \\mathbb{G}_m)$ est la restriction au sous-groupe de Galois cyclotomique $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ de la filtration galoisienne motivique sur l'<a0>anneau de base motivique</a0>. En chaque place finie $p \\nmid \\chi(A)$ de $\\mathbb{Q}$, la réalisation $\\rho_p$ projette $\\kappa_0$ sur un caractère de Frobenius non trivial dans $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ via l'idéal cyclotomique $\\mathbb{Z}[q]/\\Phi_n(q)$. L'obstruction perpétuelle garantit que le caractère galoisien motivique de l':refterm[éther]{#aether} de Frobenius–Hopf est non trivial dans $\\mathrm{Hom}(\\chi_n, 1)$ pour tout $n$. Ceci réalise la perpétuité en toute place cyclotomique.",
+     "text": "Lecture galoisienne motivique. La filtration de Kummer sur $H^2(\\mathcal{S}, \\mathbb{G}_m)$ est la restriction au sous-groupe de Galois cyclotomique $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ de la filtration galoisienne motivique sur l'<a0>anneau de base motivique</a0>. En chaque place finie $p \\nmid \\chi(A)$ de $\\mathbb{Q}$, la réalisation $\\rho_p$ projette $\\kappa_0$ sur un caractère de Frobenius non trivial dans $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ via l'idéal cyclotomique $\\mathbb{Z}[q]/\\Phi_n(q)$. L'obstruction perpétuelle garantit que le caractère galoisien motivique de l':refterm[éther]{#aether} de Frobenius–Hopf est non trivial dans $\\mathrm{Hom}(\\chi_n, 1)$ pour tout $n$ ne divisant pas $|\\chi(\\mathcal{S})|$. Ceci réalise la perpétuité en toute place cyclotomique.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Мотивно-галуаское прочтение. Фильтрация Куммера на $H^2(\\mathcal{S}, \\mathbb{G}_m)$ есть ограничение на круговую подгруппу Галуа $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ мотивно-галуаской фильтрации на <a0>мотивном базовом кольце</a0>. В каждом конечном месте $p \\nmid \\chi(A)$ поля $\\mathbb{Q}$ реализация $\\rho_p$ проецирует $\\kappa_0$ в нетривиальный характер Фробениуса в $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ через круговой идеал $\\mathbb{Z}[q]/\\Phi_n(q)$. Вечное препятствие гарантирует, что мотивно-галуаский характер :refterm[эфира]{#aether} Фробениуса–Хопфа нетривиален в $\\mathrm{Hom}(\\chi_n, 1)$ для каждого $n$. Это реализует вечность в каждом круговом месте.",
+     "text": "Мотивно-галуаское прочтение. Фильтрация Куммера на $H^2(\\mathcal{S}, \\mathbb{G}_m)$ есть ограничение на круговую подгруппу Галуа $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ мотивно-галуаской фильтрации на <a0>мотивном базовом кольце</a0>. В каждом конечном месте $p \\nmid \\chi(A)$ поля $\\mathbb{Q}$ реализация $\\rho_p$ проецирует $\\kappa_0$ в нетривиальный характер Фробениуса в $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ через круговой идеал $\\mathbb{Z}[q]/\\Phi_n(q)$. Вечное препятствие гарантирует, что мотивно-галуаский характер :refterm[эфира]{#aether} Фробениуса–Хопфа нетривиален в $\\mathrm{Hom}(\\chi_n, 1)$ для каждого $n$, не делящего $|\\chi(\\mathcal{S})|$. Это реализует вечность в каждом круговом месте.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "motivic-Galois 解读。$H^2(\\mathcal{S}, \\mathbb{G}_m)$ 上的 Kummer 滤过是 <a0>motivic 基环</a0>上的 motivic-Galois 滤过在分圆 Galois 子群 $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ 上的限制。在 $\\mathbb{Q}$ 的每个有限位 $p \\nmid \\chi(A)$ 处，实现 $\\rho_p$ 经由分圆理想 $\\mathbb{Z}[q]/\\Phi_n(q)$ 将 $\\kappa_0$ 投影为 $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ 中的一个非平凡 Frobenius 特征标。永久障碍保证 Frobenius–Hopf :refterm[以太]{#aether}的 motivic-Galois 特征标对每个 $n$ 在 $\\mathrm{Hom}(\\chi_n, 1)$ 中非平凡。这在每个分圆位上实现了永久性。",
+     "text": "motivic-Galois 解读。$H^2(\\mathcal{S}, \\mathbb{G}_m)$ 上的 Kummer 滤过是 <a0>motivic 基环</a0>上的 motivic-Galois 滤过在分圆 Galois 子群 $\\mathrm{Gal}(\\mathbb{Q}(\\mu_\\infty)/\\mathbb{Q})$ 上的限制。在 $\\mathbb{Q}$ 的每个有限位 $p \\nmid \\chi(A)$ 处，实现 $\\rho_p$ 经由分圆理想 $\\mathbb{Z}[q]/\\Phi_n(q)$ 将 $\\kappa_0$ 投影为 $H^1_{\\mathrm{Gal}}(\\mathrm{Gal}(\\bar{\\mathbb{Q}}_p/\\mathbb{Q}_p),\\,\\mu_n(1))$ 中的一个非平凡 Frobenius 特征标。永久障碍保证 Frobenius–Hopf :refterm[以太]{#aether}的 motivic-Galois 特征标对每个不整除 $|\\chi(\\mathcal{S})|$ 的 $n$ 在 $\\mathrm{Hom}(\\chi_n, 1)$ 中非平凡。这在每个分圆位上实现了永久性。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -16004,38 +16004,38 @@
    }
   },
   {
-   "msgid": "Stabilization. Because $\\dim \\mathrm{SU}(2) = 3$, the jet bundle $J^k(\\mathrm{SU}(2))$ has a polynomially growing fibre dimension $\\binom{k + 3}{3}$. However, the tower of gerbes $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ stabilizes at level $n = 3$: for $n \\geq 3$, the obstruction classes $\\kappa_n$ repeat the pattern set by $\\kappa_0, \\kappa_1, \\kappa_2$, since $H^2(\\mathbb{CP}^1, \\mathcal{O}^{\\times}) \\cong \\mathbb{Z}$ is cyclic.",
-   "hash": "c01888725ff2f85b",
+   "msgid": "Stabilization. Because $\\dim \\mathrm{SU}(2) = 3$, the jet bundle $J^k(\\mathrm{SU}(2))$ has a polynomially growing fibre dimension $\\binom{k + 3}{3}$. However, the tower of gerbes $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ stabilizes at level $n = 3$: for $n \\geq 3$, the obstruction classes $\\kappa_n$ repeat the pattern set by $\\kappa_0, \\kappa_1, \\kappa_2$, since $H^2(\\mathbb{CP}^1, \\mathbb{Z}) \\cong \\mathbb{Z}$ is cyclic.",
+   "hash": "d6c08ea605c7da86",
    "sources": [
     "folio/quantum-observable-universe/lifting-and-descent/recursive-brane-tower-su2.md"
    ],
    "locales": {
     "ar": {
-     "text": "الاستقرار. لما كان $\\dim \\mathrm{SU}(2) = 3$، فإن لحزمة النفاثات $J^k(\\mathrm{SU}(2))$ بعدَ ليفٍ ينمو نموًا كثير الحدود $\\binom{k + 3}{3}$. غير أن برج الجربات $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ يستقر عند المستوى $n = 3$: فلـ $n \\geq 3$ تكرّر أصنافُ العائق $\\kappa_n$ النمطَ الذي وضعته $\\kappa_0, \\kappa_1, \\kappa_2$، لأن $H^2(\\mathbb{CP}^1, \\mathcal{O}^{\\times}) \\cong \\mathbb{Z}$ دورية.",
+     "text": "الاستقرار. لما كان $\\dim \\mathrm{SU}(2) = 3$، فإن لحزمة النفاثات $J^k(\\mathrm{SU}(2))$ بعدَ ليفٍ ينمو نموًا كثير الحدود $\\binom{k + 3}{3}$. غير أن برج الجربات $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ يستقر عند المستوى $n = 3$: فلـ $n \\geq 3$ تكرّر أصنافُ العائق $\\kappa_n$ النمطَ الذي وضعته $\\kappa_0, \\kappa_1, \\kappa_2$، لأن $H^2(\\mathbb{CP}^1, \\mathbb{Z}) \\cong \\mathbb{Z}$ دورية.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Estabilización. Como $\\dim \\mathrm{SU}(2) = 3$, el fibrado de jets $J^k(\\mathrm{SU}(2))$ tiene una dimensión de fibra de crecimiento polinómico $\\binom{k + 3}{3}$. Sin embargo, la torre de gerbes $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ se estabiliza en el nivel $n = 3$: para $n \\geq 3$, las clases de obstrucción $\\kappa_n$ repiten el patrón fijado por $\\kappa_0, \\kappa_1, \\kappa_2$, ya que $H^2(\\mathbb{CP}^1, \\mathcal{O}^{\\times}) \\cong \\mathbb{Z}$ es cíclico.",
+     "text": "Estabilización. Como $\\dim \\mathrm{SU}(2) = 3$, el fibrado de jets $J^k(\\mathrm{SU}(2))$ tiene una dimensión de fibra de crecimiento polinómico $\\binom{k + 3}{3}$. Sin embargo, la torre de gerbes $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ se estabiliza en el nivel $n = 3$: para $n \\geq 3$, las clases de obstrucción $\\kappa_n$ repiten el patrón fijado por $\\kappa_0, \\kappa_1, \\kappa_2$, ya que $H^2(\\mathbb{CP}^1, \\mathbb{Z}) \\cong \\mathbb{Z}$ es cíclico.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Stabilisation. Comme $\\dim \\mathrm{SU}(2) = 3$, le fibré des jets $J^k(\\mathrm{SU}(2))$ a une dimension de fibre à croissance polynomiale $\\binom{k + 3}{3}$. Cependant, la tour de gerbes $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ se stabilise au niveau $n = 3$ : pour $n \\geq 3$, les classes d'obstruction $\\kappa_n$ répètent le motif fixé par $\\kappa_0, \\kappa_1, \\kappa_2$, puisque $H^2(\\mathbb{CP}^1, \\mathcal{O}^{\\times}) \\cong \\mathbb{Z}$ est cyclique.",
+     "text": "Stabilisation. Comme $\\dim \\mathrm{SU}(2) = 3$, le fibré des jets $J^k(\\mathrm{SU}(2))$ a une dimension de fibre à croissance polynomiale $\\binom{k + 3}{3}$. Cependant, la tour de gerbes $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ se stabilise au niveau $n = 3$ : pour $n \\geq 3$, les classes d'obstruction $\\kappa_n$ répètent le motif fixé par $\\kappa_0, \\kappa_1, \\kappa_2$, puisque $H^2(\\mathbb{CP}^1, \\mathbb{Z}) \\cong \\mathbb{Z}$ est cyclique.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Стабилизация. Поскольку $\\dim \\mathrm{SU}(2) = 3$, джетовое расслоение $J^k(\\mathrm{SU}(2))$ имеет полиномиально растущую размерность слоя $\\binom{k + 3}{3}$. Однако башня герб $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ стабилизируется на уровне $n = 3$: при $n \\geq 3$ классы препятствий $\\kappa_n$ повторяют образец, заданный $\\kappa_0, \\kappa_1, \\kappa_2$, поскольку $H^2(\\mathbb{CP}^1, \\mathcal{O}^{\\times}) \\cong \\mathbb{Z}$ циклична.",
+     "text": "Стабилизация. Поскольку $\\dim \\mathrm{SU}(2) = 3$, джетовое расслоение $J^k(\\mathrm{SU}(2))$ имеет полиномиально растущую размерность слоя $\\binom{k + 3}{3}$. Однако башня герб $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ стабилизируется на уровне $n = 3$: при $n \\geq 3$ классы препятствий $\\kappa_n$ повторяют образец, заданный $\\kappa_0, \\kappa_1, \\kappa_2$, поскольку $H^2(\\mathbb{CP}^1, \\mathbb{Z}) \\cong \\mathbb{Z}$ циклична.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "稳定化。由于 $\\dim \\mathrm{SU}(2) = 3$，射流丛 $J^k(\\mathrm{SU}(2))$ 的纤维维数 $\\binom{k + 3}{3}$ 呈多项式增长。然而，gerbe 塔 $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ 在层级 $n = 3$ 处稳定：对 $n \\geq 3$，障碍类 $\\kappa_n$ 重复由 $\\kappa_0, \\kappa_1, \\kappa_2$ 确定的模式，因为 $H^2(\\mathbb{CP}^1, \\mathcal{O}^{\\times}) \\cong \\mathbb{Z}$ 是循环的。",
+     "text": "稳定化。由于 $\\dim \\mathrm{SU}(2) = 3$，射流丛 $J^k(\\mathrm{SU}(2))$ 的纤维维数 $\\binom{k + 3}{3}$ 呈多项式增长。然而，gerbe 塔 $\\mathfrak{G}_0 \\to \\mathfrak{G}_1 \\to \\mathfrak{G}_2 \\to \\cdots$ 在层级 $n = 3$ 处稳定：对 $n \\geq 3$，障碍类 $\\kappa_n$ 重复由 $\\kappa_0, \\kappa_1, \\kappa_2$ 确定的模式，因为 $H^2(\\mathbb{CP}^1, \\mathbb{Z}) \\cong \\mathbb{Z}$ 是循环的。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -21152,38 +21152,38 @@
    }
   },
   {
-   "msgid": "The idea is to bound $w_{\\mathrm{std}}(k)$ from below by Cauchy–Schwarz, using two facts about the skew counts $g_\\lambda = f^{\\lambda/(2,1)}$. Their correlation with $f^\\lambda$ is known exactly, and their total is at most the number of involutions $I(k)$. Since $I(k)$ grows only like $\\sqrt{2^k k!}$ while $k!$ grows like $k!$, the ratio forces $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$, which is super-exponential. The geometric bound is the last step, trading the factorial for a power of $4$.",
-   "hash": "8cfb49c193c94df2",
+   "msgid": "The idea is to bound $w_{\\mathrm{std}}(k)$ from below by Cauchy–Schwarz, using two facts about the skew counts $g_\\lambda = f^{\\lambda/(2,1)}$. Their correlation with $f^\\lambda$ is known exactly, and their total is at most the number of involutions $I(k)$. Since $I(k)$ grows only like $\\sqrt{2^k k!}$ while $\\sum_\\lambda (f^\\lambda)^2 = k!$, the ratio forces $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$, which is super-exponential. The geometric bound is the last step, trading the factorial for a power of $4$.",
+   "hash": "e4e12095f34d07a2",
    "sources": [
     "folio/quantum-observable-universe/lifting-and-descent/tower-geometric-lower-bound-proof.md"
    ],
    "locales": {
     "ar": {
-     "text": "الفكرة هي حدّ $w_{\\mathrm{std}}(k)$ من الأسفل بكوشي–شفارتز، باستعمال حقيقتين عن الأعداد المنحرفة $g_\\lambda = f^{\\lambda/(2,1)}$. فترابطها مع $f^\\lambda$ معروف بالضبط، ومجموعها لا يتجاوز عدد الالتفافات $I(k)$. وبما أن $I(k)$ لا ينمو إلا كـ $\\sqrt{2^k k!}$ بينما ينمو $k!$ كـ $k!$، فإن النسبة ترغم $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$، وهو فوق أسّي. والحدّ الهندسي هو الخطوة الأخيرة، إذ تحلّ قوةٌ لـ $4$ محلَّ المضروب.",
+     "text": "الفكرة هي حدّ $w_{\\mathrm{std}}(k)$ من الأسفل بكوشي–شفارتز، باستعمال حقيقتين عن الأعداد المنحرفة $g_\\lambda = f^{\\lambda/(2,1)}$. فترابطها مع $f^\\lambda$ معروف بالضبط، ومجموعها لا يتجاوز عدد الالتفافات $I(k)$. وبما أن $I(k)$ لا ينمو إلا كـ $\\sqrt{2^k k!}$ بينما $\\sum_\\lambda (f^\\lambda)^2 = k!$، فإن النسبة ترغم $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$، وهو فوق أسّي. والحدّ الهندسي هو الخطوة الأخيرة، إذ تحلّ قوةٌ لـ $4$ محلَّ المضروب.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "La idea es acotar inferiormente $w_{\\mathrm{std}}(k)$ mediante Cauchy–Schwarz, usando dos hechos sobre los recuentos sesgados $g_\\lambda = f^{\\lambda/(2,1)}$. Su correlación con $f^\\lambda$ se conoce exactamente, y su total es a lo sumo el número de involuciones $I(k)$. Como $I(k)$ crece solo como $\\sqrt{2^k k!}$ mientras que $k!$ crece como $k!$, el cociente fuerza $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$, que es superexponencial. La cota geométrica es el último paso, que cambia el factorial por una potencia de $4$.",
+     "text": "La idea es acotar inferiormente $w_{\\mathrm{std}}(k)$ mediante Cauchy–Schwarz, usando dos hechos sobre los recuentos sesgados $g_\\lambda = f^{\\lambda/(2,1)}$. Su correlación con $f^\\lambda$ se conoce exactamente, y su total es a lo sumo el número de involuciones $I(k)$. Como $I(k)$ crece solo como $\\sqrt{2^k k!}$ mientras que $\\sum_\\lambda (f^\\lambda)^2 = k!$, el cociente fuerza $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$, que es superexponencial. La cota geométrica es el último paso, que cambia el factorial por una potencia de $4$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "L'idée est de minorer $w_{\\mathrm{std}}(k)$ par Cauchy–Schwarz, en utilisant deux faits sur les décomptes gauches $g_\\lambda = f^{\\lambda/(2,1)}$. Leur corrélation avec $f^\\lambda$ est connue exactement, et leur total est au plus le nombre d'involutions $I(k)$. Comme $I(k)$ ne croît que comme $\\sqrt{2^k k!}$ tandis que $k!$ croît comme $k!$, le rapport impose $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$, ce qui est sur-exponentiel. La borne géométrique est la dernière étape, qui échange la factorielle contre une puissance de $4$.",
+     "text": "L'idée est de minorer $w_{\\mathrm{std}}(k)$ par Cauchy–Schwarz, en utilisant deux faits sur les décomptes gauches $g_\\lambda = f^{\\lambda/(2,1)}$. Leur corrélation avec $f^\\lambda$ est connue exactement, et leur total est au plus le nombre d'involutions $I(k)$. Comme $I(k)$ ne croît que comme $\\sqrt{2^k k!}$ tandis que $\\sum_\\lambda (f^\\lambda)^2 = k!$, le rapport impose $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$, ce qui est sur-exponentiel. La borne géométrique est la dernière étape, qui échange la factorielle contre une puissance de $4$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Идея состоит в том, чтобы оценить $w_{\\mathrm{std}}(k)$ снизу неравенством Коши–Шварца, используя два факта о косых числах $g_\\lambda = f^{\\lambda/(2,1)}$. Их корреляция с $f^\\lambda$ известна точно, а их сумма не превосходит числа инволюций $I(k)$. Поскольку $I(k)$ растёт лишь как $\\sqrt{2^k k!}$, тогда как $k!$ растёт как $k!$, отношение вынуждает $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$, что сверхэкспоненциально. Геометрическая оценка — последний шаг, обменивающий факториал на степень $4$.",
+     "text": "Идея состоит в том, чтобы оценить $w_{\\mathrm{std}}(k)$ снизу неравенством Коши–Шварца, используя два факта о косых числах $g_\\lambda = f^{\\lambda/(2,1)}$. Их корреляция с $f^\\lambda$ известна точно, а их сумма не превосходит числа инволюций $I(k)$. Поскольку $I(k)$ растёт лишь как $\\sqrt{2^k k!}$, тогда как $\\sum_\\lambda (f^\\lambda)^2 = k!$, отношение вынуждает $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$, что сверхэкспоненциально. Геометрическая оценка — последний шаг, обменивающий факториал на степень $4$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "其思想是利用关于斜计数 $g_\\lambda = f^{\\lambda/(2,1)}$ 的两个事实，借助 Cauchy–Schwarz 从下方界定 $w_{\\mathrm{std}}(k)$。它们与 $f^\\lambda$ 的关联是精确已知的，而它们的总和至多为对合数 $I(k)$。由于 $I(k)$ 仅像 $\\sqrt{2^k k!}$ 那样增长，而 $k!$ 像 $k!$ 那样增长，该比值迫使 $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$，这是超指数的。几何界是最后一步，以 $4$ 的幂换取阶乘。",
+     "text": "其思想是利用关于斜计数 $g_\\lambda = f^{\\lambda/(2,1)}$ 的两个事实，借助 Cauchy–Schwarz 从下方界定 $w_{\\mathrm{std}}(k)$。它们与 $f^\\lambda$ 的关联是精确已知的，而它们的总和至多为对合数 $I(k)$。由于 $I(k)$ 仅像 $\\sqrt{2^k k!}$ 那样增长，而 $\\sum_\\lambda (f^\\lambda)^2 = k!$，该比值迫使 $w_{\\mathrm{std}}(k)^2 \\ge k!/(81\\cdot 2^k)$，这是超指数的。几何界是最后一步，以 $4$ 的幂换取阶乘。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -21971,38 +21971,38 @@
    }
   },
   {
-   "msgid": "The motivic base ring is taken axiomatically: the ring $K_0(\\mathrm{Var}_k)$, the Lefschetz class $\\mathbb{L}$, the localization $\\widehat{\\mathcal{M}}$, and the realization functors are posited as given data, and every downstream construction is stated conditionally on this :refterm[aether]{#aether}.",
-   "hash": "3a4c81b5bd16f60b",
+   "msgid": "The motivic base ring is taken axiomatically: the ring $K_0(\\mathrm{Var}_k)$, the Lefschetz class $\\mathbb{L}$, the localization $\\widehat{\\mathcal{M}}$, and the realization functors are posited as given data, and every downstream construction is stated conditionally on this axiomatic input.",
+   "hash": "6a4f7bbcf204d407",
    "sources": [
     "folio/quantum-observable-universe/lifting-and-descent/motivic-substrate.md"
    ],
    "locales": {
     "ar": {
-     "text": "تؤخذ حلقة الأساس الحافزية مسلَّميًا: فالحلقة $K_0(\\mathrm{Var}_k)$، وصنف ليفشيتز $\\mathbb{L}$، والتوضيع $\\widehat{\\mathcal{M}}$، ودوالّيات التحقق، كلها تُفترض معطياتٍ مُعطاة، وكل بناء لاحق يُصاغ صياغةً مشروطة بهذا :refterm[الأثير]{#aether}.",
+     "text": "تؤخذ حلقة الأساس الحافزية مسلَّميًا: فالحلقة $K_0(\\mathrm{Var}_k)$، وصنف ليفشيتز $\\mathbb{L}$، والتوضيع $\\widehat{\\mathcal{M}}$، ودوالّيات التحقق، كلها تُفترض معطياتٍ مُعطاة، وكل بناء لاحق يُصاغ صياغةً مشروطة بهذا المُدخَل المسلَّمي.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El anillo base motívico se toma axiomáticamente: el anillo $K_0(\\mathrm{Var}_k)$, la clase de Lefschetz $\\mathbb{L}$, la localización $\\widehat{\\mathcal{M}}$ y los funtores de realización se postulan como datos dados, y toda construcción posterior se enuncia condicionalmente a este :refterm[éter]{#aether}.",
+     "text": "El anillo base motívico se toma axiomáticamente: el anillo $K_0(\\mathrm{Var}_k)$, la clase de Lefschetz $\\mathbb{L}$, la localización $\\widehat{\\mathcal{M}}$ y los funtores de realización se postulan como datos dados, y toda construcción posterior se enuncia condicionalmente a esta entrada axiomática.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "L'anneau de base motivique est pris axiomatiquement : l'anneau $K_0(\\mathrm{Var}_k)$, la classe de Lefschetz $\\mathbb{L}$, la localisation $\\widehat{\\mathcal{M}}$ et les foncteurs de réalisation sont posés comme données, et toute construction en aval est énoncée sous condition de cet :refterm[éther]{#aether}.",
+     "text": "L'anneau de base motivique est pris axiomatiquement : l'anneau $K_0(\\mathrm{Var}_k)$, la classe de Lefschetz $\\mathbb{L}$, la localisation $\\widehat{\\mathcal{M}}$ et les foncteurs de réalisation sont posés comme données, et toute construction en aval est énoncée sous condition de cette donnée axiomatique.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Мотивное базовое кольцо принимается аксиоматически: кольцо $K_0(\\mathrm{Var}_k)$, класс Лефшеца $\\mathbb{L}$, локализация $\\widehat{\\mathcal{M}}$ и функторы реализации постулируются как данные, и каждая последующая конструкция формулируется условно относительно этого :refterm[эфира]{#aether}.",
+     "text": "Мотивное базовое кольцо принимается аксиоматически: кольцо $K_0(\\mathrm{Var}_k)$, класс Лефшеца $\\mathbb{L}$, локализация $\\widehat{\\mathcal{M}}$ и функторы реализации постулируются как данные, и каждая последующая конструкция формулируется условно относительно этих аксиоматических входных данных.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "motivic 基环是公理化地采用的：环 $K_0(\\mathrm{Var}_k)$、Lefschetz 类 $\\mathbb{L}$、局部化 $\\widehat{\\mathcal{M}}$ 以及实现函子均被设定为给定数据，所有后续构造都以这一:refterm[以太]{#aether}为条件来陈述。",
+     "text": "motivic 基环是公理化地采用的：环 $K_0(\\mathrm{Var}_k)$、Lefschetz 类 $\\mathbb{L}$、局部化 $\\widehat{\\mathcal{M}}$ 以及实现函子均被设定为给定数据，所有后续构造都以这一公理化输入为条件来陈述。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -32957,38 +32957,38 @@
    }
   },
   {
-   "msgid": "Yekutieli's criterion. The lifting condition for a central extension of gerbes on a smooth projective variety $S$ banded by $\\mathcal{B}$ holds whenever $H^2(S, \\mathcal{B})$ classifies gerbes faithfully. A lift from level $n$ to level $n{+}1$ exists if and only if the obstruction class $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ vanishes.",
-   "hash": "c4f91da572057b73",
+   "msgid": "Yekutieli's criterion. The lifting condition for a central extension of gerbes on a smooth projective variety $S$ banded by $\\mathcal{B}$ holds whenever $H^2(S, \\mathcal{B})$ classifies gerbes faithfully. A lift from level $n$ to level $n{+}1$ exists if and only if the obstruction class $\\kappa_n \\in H^2(S, \\mathcal{B})$ vanishes.",
+   "hash": "9a1a65731abdbb1d",
    "sources": [
     "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-su2.md"
    ],
    "locales": {
     "ar": {
-     "text": "معيار يكوتيلي. يتحقق شرط الرفع لتمديد مركزي لجربات على متنوعة إسقاطية ملساء $S$، مُنطَّقةٍ بـ $\\mathcal{B}$، متى صنّفت $H^2(S, \\mathcal{B})$ الجرباتِ تصنيفًا أمينًا. ويوجد رفع من المستوى $n$ إلى المستوى $n{+}1$ إذا وفقط إذا انعدم صنف العائق $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$.",
+     "text": "معيار يكوتيلي. يتحقق شرط الرفع لتمديد مركزي لجربات على متنوعة إسقاطية ملساء $S$، مُنطَّقةٍ بـ $\\mathcal{B}$، متى صنّفت $H^2(S, \\mathcal{B})$ الجرباتِ تصنيفًا أمينًا. ويوجد رفع من المستوى $n$ إلى المستوى $n{+}1$ إذا وفقط إذا انعدم صنف العائق $\\kappa_n \\in H^2(S, \\mathcal{B})$.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Criterio de Yekutieli. La condición de levantamiento para una extensión central de gerbes sobre una variedad proyectiva lisa $S$ con banda $\\mathcal{B}$ se cumple siempre que $H^2(S, \\mathcal{B})$ clasifique fielmente los gerbes. Un levantamiento del nivel $n$ al nivel $n{+}1$ existe si y solo si la clase de obstrucción $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ se anula.",
+     "text": "Criterio de Yekutieli. La condición de levantamiento para una extensión central de gerbes sobre una variedad proyectiva lisa $S$ con banda $\\mathcal{B}$ se cumple siempre que $H^2(S, \\mathcal{B})$ clasifique fielmente los gerbes. Un levantamiento del nivel $n$ al nivel $n{+}1$ existe si y solo si la clase de obstrucción $\\kappa_n \\in H^2(S, \\mathcal{B})$ se anula.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Critère de Yekutieli. La condition de relèvement pour une extension centrale de gerbes sur une variété projective lisse $S$, liée par $\\mathcal{B}$, est satisfaite dès que $H^2(S, \\mathcal{B})$ classifie fidèlement les gerbes. Un relèvement du niveau $n$ au niveau $n{+}1$ existe si et seulement si la classe d'obstruction $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ s'annule.",
+     "text": "Critère de Yekutieli. La condition de relèvement pour une extension centrale de gerbes sur une variété projective lisse $S$, liée par $\\mathcal{B}$, est satisfaite dès que $H^2(S, \\mathcal{B})$ classifie fidèlement les gerbes. Un relèvement du niveau $n$ au niveau $n{+}1$ existe si et seulement si la classe d'obstruction $\\kappa_n \\in H^2(S, \\mathcal{B})$ s'annule.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Критерий Йекутиэли. Условие поднятия для центрального расширения гербов на гладком проективном многообразии $S$ с полосой $\\mathcal{B}$ выполняется всякий раз, когда $H^2(S, \\mathcal{B})$ точно классифицирует гербы. Подъём с уровня $n$ на уровень $n{+}1$ существует тогда и только тогда, когда класс препятствия $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ обращается в нуль.",
+     "text": "Критерий Йекутиэли. Условие поднятия для центрального расширения гербов на гладком проективном многообразии $S$ с полосой $\\mathcal{B}$ выполняется всякий раз, когда $H^2(S, \\mathcal{B})$ точно классифицирует гербы. Подъём с уровня $n$ на уровень $n{+}1$ существует тогда и только тогда, когда класс препятствия $\\kappa_n \\in H^2(S, \\mathcal{B})$ обращается в нуль.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "Yekutieli 判据。对于光滑射影簇 $S$ 上以 $\\mathcal{B}$ 为带的 gerbe 中心扩张，只要 $H^2(S, \\mathcal{B})$ 忠实地分类 gerbe，提升条件即成立。从层级 $n$ 到层级 $n{+}1$ 的提升存在当且仅当障碍类 $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ 为零。",
+     "text": "Yekutieli 判据。对于光滑射影簇 $S$ 上以 $\\mathcal{B}$ 为带的 gerbe 中心扩张，只要 $H^2(S, \\mathcal{B})$ 忠实地分类 gerbe，提升条件即成立。从层级 $n$ 到层级 $n{+}1$ 的提升存在当且仅当障碍类 $\\kappa_n \\in H^2(S, \\mathcal{B})$ 为零。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-25xo",
+  "dcterms:title": "F20 picks R_Bor over R_4 by matching CODATA (choice by the miss)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-25T14:40:00Z",
+  "dcterms:modified": "2026-12-25T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-25xo--f20-picks-r-bor-over-r-4-by-matching-codata-choice.md"
+  },
+  "dcterms:description": "Finding of the 2026-12-25 retirement fit audit (docs/audits/2026-12-25-ntable-ftable-retirement-fit-audit.md (PR pending, branch claude/retirement-fit-audit-2026-12-25)). Audit only: no row was changed; what to do with the row is the owner's call.\n\nf20_borromean_pion_cloud_and_recoil_bridge_probe.py lines 566-569 eliminate R_4 when below 92% of CODATA; selection_rationale (703-707) gives only that reason. F28 and F25 inherit the R_Bor choice."
+}

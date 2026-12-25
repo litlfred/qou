@@ -1099,8 +1099,8 @@
    "provenance": {
     "file": "computations/alpha-em-no-pi-correction-probe.witness.json",
     "path": "data.correction_alpha_over_4pi",
-    "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
-    "scriptHash": "82ee1d17e78b"
+    "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
+    "scriptHash": "77502d997b6f"
    }
   },
   {

@@ -2216,7 +2216,7 @@
 <ol>
 <li><strong>External experimental comparison data (permitted everywhere, citation &amp; provenance required):</strong> Comparing QOU predictions against <code>CODATA 2022</code>, <code>PDG 2024</code>, <code>AME2020</code>, <code>NuFIT 6.0</code>, <code>Planck 2018</code>, <code>FLAG 2024</code>, <code>LIGO/Virgo</code>, <code>NICER</code>, <code>NIST</code>, <code>Super-Kamiokande</code>, <code>COHERENT</code>, <code>Borexino</code>, or <code>T2K/NOvA</code> on the <strong>observed target side</strong> is always permitted and every target cites its source dataset.</li>
 <li><strong>Pure QOU derived / core-conjecture rows (<code>0</code> <code>F22</code>–<code>F30</code> dependencies):</strong> Computed strictly from \((\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)\) and QOU algebraic/numerical derivations without external fits, external lattice/dispersion/CODATA/Planck inputs, or outside continuum formulas (<code>130 / 253</code> SM &amp; nuclear witnesses).</li>
-<li><strong>Named fits &amp; selected constants (explicitly flagged as Fit / Selected, never counted as Derived):</strong> The proton integer \(12\) (Table 3.6a), kaon–pion pair \((3,4)\) (<code>N40</code>), seesaw rung \(k_R = 14\) (<code>F2</code>), and Strutinsky reference \(A_{\mathrm{ref}} = 150\) (<code>N52</code>). (<strong>All published empirical parametrizations in <code>F22</code>–<code>F30</code></strong> — <code>F22</code> <code>ACFW 2004 Eq. 9</code>, <code>F23</code> <code>CLN 1998</code>, <code>F24</code> NR universal fits, and <code>F27</code> <code>Bryan–Norman</code>/<code>Hu–Sugiyama</code>/<code>RECFAST</code> — <strong>have been eliminated</strong> by exact QOU derivations/ODEs!)</li>
+<li><strong>Named fits &amp; selected constants (explicitly flagged as Fit / Selected, never counted as Derived):</strong> The proton integer \(12\) (Table 3.6a; <code>N40KaonPionGMORAndProtonTwelveBridge.lean</code> proves all 5 \(q\)-deformations fail for every \(q &gt; 1\) and finds dual-anchor \(c^*(\alpha) = 11.9999998664 \pm 0.00000086\), \(0.155\sigma\) / <code>11 ppb</code> from exact <code>12</code> on Form-C \(1/\alpha\), honestly kept Selected pending a microscopic derivation), kaon–pion pair \((3,4)\) (<code>N40</code>, audited in <code>N40KaonPionGMORAndProtonTwelveBridge.lean</code> as an EM-shifted charged coincidence superseded by pure-QOU Stage-3F GMOR <code>-0.42%</code> NLO), seesaw rung \(k_R = 14\) (<code>F2</code>, upgraded to pure-substrate <code>N70</code>+<code>F19</code> Maximal Even Pole-Safe Rung Theorem), and Strutinsky reference \(A_{\mathrm{ref}} = 150\) (<code>N52</code>, audited in <code>N52StrutinskyArefSensitivityAndEliminationBridge.lean</code> with exact <code>-1/6</code> dimensional scaling and parameter-free <code>local_2m</code> \(A_{\mathrm{loc}}(m) = 2m\) strictly beating <code>A_ref = 150</code> across 1,040 AME2020 pairing gaps <code>214.70</code> vs <code>215.95 keV</code>). (<strong>All published empirical parametrizations in <code>F22</code>–<code>F30</code></strong> — <code>F22</code> <code>ACFW 2004 Eq. 9</code>, <code>F23</code> <code>CLN 1998</code>, <code>F24</code> NR universal fits, and <code>F27</code> <code>Bryan–Norman</code>/<code>Hu–Sugiyama</code>/<code>RECFAST</code> — <strong>have been eliminated</strong> by exact QOU derivations/ODEs!)</li>
 <li><strong>External inputs &amp; outside continuum formulas (<code>F22</code>–<code>F30</code>, explicitly tagged in §3 and queued for QOU derivation):</strong></li>
 </ol>
 <div class="table-wrap"><table><thead><tr>
@@ -2257,13 +2257,13 @@
 <td style="text-align:left"><strong><code>F26</code></strong></td>
 <td style="text-align:left">External input (<code>13 -&gt; 11</code>)</td>
 <td style="text-align:left">External <code>CODATA 2022</code> \(G_N\) &amp; <code>IAU 2015</code> \(G M_\odot\) used in astrophysical/GR bridges instead of QOU&#x27;s own <code>N64</code>/former-<code>F14</code> \(G_N^{\mathrm{QOU}}\)</td>
-<td style="text-align:left"><code>quantum_hall_josephson</code> &amp; \(G\)-free <code>bekenstein_kss</code> drained; Fefferman null-fibre obstruction &amp; non-<code>N70</code> \(k = 27\) certificate proved (<code>F26GravitationalCouplingFeffermanBridge.lean</code>); remaining <code>11</code> astrophysical/GR bridges honestly flagged pending <code>conj:gravitational-coupling-fefferman</code></td>
+<td style="text-align:left"><code>quantum_hall_josephson</code> &amp; \(G\)-free <code>bekenstein_kss</code> drained; Fefferman null-fibre obstruction, permanent Palatini unit band \(1 &lt; G_{\theta\theta}(\nabla_{\mathrm{Pal}}) &lt; 2\), and 26-decade polynomial-in-\(H\) hierarchy no-go proved (<code>F26GravitationalCouplingFeffermanBridge</code>, <code>F26N28PalatiniFeffermanHierarchyBridge</code>); remaining <code>11</code> astrophysical/GR bridges honestly flagged pending <code>conj:gravitational-coupling-fefferman</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>F27</code></strong></td>
-<td style="text-align:left">External input (<strong>fits eliminated</strong>)</td>
-<td style="text-align:left">External <code>COBE/FIRAS</code> \(T_{\mathrm{CMB},0} = 2.72548\;\mathrm{K}\) &amp; <code>Planck 2018</code> (\(H_0, \Omega_b h^2, \Omega_m h^2, \eta_B\)) cosmic epoch boundary inputs (<code>Bryan–Norman</code>, <code>Hu–Sugiyama</code>, <code>RECFAST</code> empirical fits eliminated via exact virial cubic &amp; QED Kramers–Milne Peebles ODE, <code>QOU.StandardModel.SphericalCollapseVirialCubicAndCosmologyODE</code>)</td>
-<td style="text-align:left">Fits eliminated (<code>0</code> empirical cosmology fits remaining); cosmic epoch boundary inputs honestly flagged</td>
+<td style="text-align:left">External input (<strong>fits eliminated; epoch boundary certified</strong>)</td>
+<td style="text-align:left">External <code>COBE/FIRAS</code> \(T_{\mathrm{CMB},0} = 2.72548\;\mathrm{K}\) &amp; <code>Planck 2018</code> (\(H_0, \Omega_b h^2, \Omega_m h^2, \eta_B\)) cosmic epoch boundary inputs (<code>Bryan–Norman</code>, <code>Hu–Sugiyama</code>, <code>RECFAST</code> empirical fits eliminated via <code>SphericalCollapseVirialCubicAndCosmologyODE</code>; exact epoch-free invariants \((T_\nu/T_\gamma, x_0 = 3.8300, \eta_B)\) vs irreducible Friedmann cosmic-clock inputs proved in <code>F27CosmicEpochSeparationBridge.lean</code>)</td>
+<td style="text-align:left">Fits eliminated (<code>0</code> empirical cosmology fits remaining); cosmic epoch boundary inputs formally certified irreducible</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>F28</code></strong></td>
@@ -2279,9 +2279,9 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>F30</code></strong></td>
-<td style="text-align:left">External input (draining: <code>15 -&gt; 3</code>)</td>
-<td style="text-align:left">Experimental <code>PDG 2024</code> hadron masses &amp; <code>AME2020</code> nuclear \(Q\)-values entered on hybrid kinematic/tunneling arms instead of QOU derived masses</td>
-<td style="text-align:left">Draining — <code>12/15</code> probes switched to pure-QOU WKB reduced masses \(\mu_{\mathrm{QOU}}\) &amp; end-to-end pure-QOU \(Q_\alpha^{\mathrm{QOU}}\) arms (<code>nuclear_wave12</code> <code>0.4135 dex</code> RMS, <code>she_alpha</code> <code>1.757 %</code> med); final <code>3</code> blocked-quasiparticle probes running for complete retirement</td>
+<td style="text-align:left"><strong>Retired</strong> (<code>15 -&gt; 0</code>)</td>
+<td style="text-align:left">Former experimental <code>PDG 2024</code> hadron masses &amp; <code>AME2020</code> nuclear \(Q\)-values entered on hybrid kinematic/tunneling arms instead of QOU derived masses</td>
+<td style="text-align:left"><strong>Retired (<code>0</code> hits)</strong> — all <code>15/15</code> probes (including final <code>3</code> blocked-quasiparticle probes <code>c2_qbeta</code>, <code>blocked_quasiparticle</code> (<code>6,622</code> staggerings), and <code>two_sided_blocked</code> (<code>13,418</code> staggerings)) switched to pure-QOU reduced masses \(\mu_{\mathrm{QOU}}\) &amp; explicit <code>comparison_boundary_experimental</code>; <code>7 / 9</code> Strangler F-IDs retired at <code>0</code> (<code>90.4 %</code> baseline reduction <code>105/136 -&gt; 11/13</code>)</td>
 </tr>
 </tbody></table></div>
 <hr>
@@ -3005,7 +3005,7 @@
 </tr>
 <tr>
 <td style="text-align:left">Master Parameter-Economy (<code>&gt;22x</code> overdetermination) &amp; Top-12 Experimental Falsification Ledger</td>
-<td style="text-align:right"><code>15/15</code> witnesses; <code>161</code> assertions</td>
+<td style="text-align:right"><code>15/15</code> witnesses; <code>164</code> assertions</td>
 <td style="text-align:right"><code>12</code> upcoming decisive experiments</td>
 <td style="text-align:right">n/a (no recorded uncertainty)</td>
 <td style="text-align:right">not computed</td>
@@ -7116,13 +7116,13 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/unified-bstarstar-joint.witness.json"><code>computations/nuclear/unified-bstarstar-joint.witness.json</code></a></td>
-<td style="text-align:right"><code>500070bc5f6a</code></td>
+<td style="text-align:right"><code>0641b705f374</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §4 (unified B** radial-star + color-tube + Yukawa Coulomb arms, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/simplicial-regime-topological-splice.witness.json"><code>computations/nuclear/simplicial-regime-topological-splice.witness.json</code></a></td>
-<td style="text-align:right"><code>0b24036fdc49</code></td>
+<td style="text-align:right"><code>c382678f03e6</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §4 (B** + simplicial/JM_4 topological splice 0.75% med / 1.05% mean across 2,542 nuclides, conditional)</td>
 </tr>
@@ -7148,7 +7148,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json"><code>computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json</code></a></td>
-<td style="text-align:right"><code>5d2421b89b2b</code></td>
+<td style="text-align:right"><code>758ea14ca22b</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1b, §3.2c (zero-fit state-keyed H_2(q) + per-pair minimal TL_4/TL_6 FCC simplicial binding &amp; rest mass across all 2,542 / 2,548 AME2020 nuclides: Arm A 1.81% / Arm B 1.58% / Arm C 1.48% med binding &amp; 0.0127% rest-mass med, selected = none, conditional)</td>
 </tr>
@@ -7256,7 +7256,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json"><code>computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json</code></a></td>
-<td style="text-align:right"><code>c3adda387388</code></td>
+<td style="text-align:right"><code>68d31423897d</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §3.4a, §4 (chiral Kaplan-Manohar m_u/m_d +0.07 sigma / -0.23 sigma, Bring-Z_5 CKM alpha 84.60 deg -0.13 sigma, &amp; 1L dim-5 Weinberg RG, conditional)</td>
 </tr>
@@ -7268,13 +7268,13 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/nilsson-oddodd-qbeta-and-translead-qalpha.witness.json"><code>computations/nuclear/nilsson-oddodd-qbeta-and-translead-qalpha.witness.json</code></a></td>
-<td style="text-align:right"><code>061baaa28d79</code></td>
+<td style="text-align:right"><code>78828bffdb2f</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §3.4b, §3.5b, §4 (Nilsson quadrupole deformation, Gallagher-Moszkowski odd-odd pairing 11.32% med Q_beta, &amp; trans-lead 210Po Q_alpha cliff closure, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json"><code>computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json</code></a></td>
-<td style="text-align:right"><code>268f0b016d62</code></td>
+<td style="text-align:right"><code>19d75b1169b1</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2, §3.4b, §3.5b, §4 (shared-A isobaric operator + Cottingham Q_n + Wigner SU(4) + Lipkin-Nogami + TFS Delta B_e: 9.986% med / 596.38 keV mean Q_beta across 1,009 transitions, conditional)</td>
 </tr>
@@ -7298,13 +7298,13 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json"><code>computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json</code></a></td>
-<td style="text-align:right"><code>d5dfde2ef48c</code></td>
+<td style="text-align:right"><code>277054360a46</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §3.4a–b, §3.5b, §4 (shared-(A-4) discrete 4Z-6 single-Yukawa peel 0.5611% med / 1.150% mean 2,542 binding, 18.77% med 1,051 Q_alpha / 0.8289 dex 6-emitter octupole+Y40 WKB, signed Lande-Nordheim GM 9.727% med 1,009 Q_beta, &amp; 6-emitter 3D Behrens-Buhring 0.2932 / 1.067 dex half-lives, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json"><code>computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json</code></a></td>
-<td style="text-align:right"><code>0de109176d04</code></td>
+<td style="text-align:right"><code>24985673f42a</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §3.4a, §3.7b–c, §4 (two-pion G-parity Miyazawa magnetic MEC mu_p/mu_n -1.48808 -1.930%, two-stage Sweedler M_H2 m_b(m_b) = 4.17579 GeV -0.172% -1.03 sigma, &amp; pion-Compton Category-6 a_t/a_s/alpha_E/beta_M/T_c scales, conditional)</td>
 </tr>
@@ -7316,25 +7316,25 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json"><code>computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json</code></a></td>
-<td style="text-align:right"><code>7f798980c31e</code></td>
+<td style="text-align:right"><code>a2030d4a1eb9</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §3.4b, §4 (cutoff-free 3-regime simplicial weld across all 2,548 measured A = 2..270 nuclides: 0.5604% med / 1.131% mean binding, A = 2..11 2.64% med, 1,013-transition Q_beta 9.745% med, &amp; restored 3H -&gt; 3He = 24.64 keV, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/sm-completeness-and-obstructions.witness.json"><code>computations/standard_model/sm-completeness-and-obstructions.witness.json</code></a></td>
-<td style="text-align:right"><code>807e449c64bf</code></td>
+<td style="text-align:right"><code>4a5513ba7d96</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.7c, §4 (35+1-operator QOU exhaustion vs 25/27-term Physics SM completeness, exact d &lt;= 4 flat 1H bijection with O_SM^(27), &amp; 85-dps Rows 28-36 beyond-SM suppression scales)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json"><code>computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json</code></a></td>
-<td style="text-align:right"><code>84fc4f2500d9</code></td>
+<td style="text-align:right"><code>5a8c74d658ab</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.3a, §3.4b, §3.5b, §4 (coupled 3-stage M_H2 + M_4C + M_R RG sin^2 theta_W = 0.230992, m_b = 4.17581 GeV, sqrt(Delta m^2_31) = 51.25 meV, &amp; zero-fit Hartree-TFS neutral-atomic Q_beta 9.721%, heavy-actinide Q_alpha 6.236%, 6-emitter WKB 0.789 dex, 238U +0.428% / -0.137 dex, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json"><code>computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json</code></a></td>
-<td style="text-align:right"><code>b904bc4b2c47</code></td>
+<td style="text-align:right"><code>a1f12803513a</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection on zero-fit N43(b)+(d) raw Thomas D_Thomas(q_0) = (q_0-1)/(4 q_0^2), shared-A-core quadratic shape relaxation + spherical variational floor, &amp; Pauli 4N-core blocking: 2,548 binding 0.5571% med, 1,051 Q_alpha 17.931% med, 1,009 Q_beta 11.98% med from the binding table (production row) and 9.586% med / 1,013 Q_beta 9.631% med from the separate isobaric-difference formula, &amp; 6-emitter derived-Q_alpha WKB 0.8939 dex DN / 1.3476 dex Y1, conditional)</td>
 </tr>
@@ -7346,7 +7346,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json"><code>computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json</code></a></td>
-<td style="text-align:right"><code>a77bbcc96392</code></td>
+<td style="text-align:right"><code>a361e87c0ee2</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, &amp; K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, &amp; A &gt;= 210 Q_alpha 7.476% med, conditional)</td>
 </tr>
@@ -7460,7 +7460,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/sm-row36-thetabar-n47.witness.json"><code>computations/standard_model/sm-row36-thetabar-n47.witness.json</code></a></td>
-<td style="text-align:right"><code>da49b7b1c509</code></td>
+<td style="text-align:right"><code>8c0c1b92f5ed</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.3a, §3.7c, §4 (Row-36 figure-eight cocenter dichotomy across locally varying q(x) &gt; 1 patches, 2-loop Im Tr = 0 Strong-CP protection, &amp; pion-Compton screening hierarchy)</td>
 </tr>
@@ -7472,13 +7472,13 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/sm-ffw-rows5-20-rows31-35.witness.json"><code>computations/standard_model/sm-ffw-rows5-20-rows31-35.witness.json</code></a></td>
-<td style="text-align:right"><code>5f4e70eeb67c</code></td>
+<td style="text-align:right"><code>e5386e7061e5</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.7c, §4 (charged-current W vertex V-A census, Rows 5-20 covariant Weyl sum, Pati-Salam M_4C^(k=7) = 2513.1 TeV proton-stable threshold, &amp; chiral pressure observables)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/ntable-hadron-tower-gravity.witness.json"><code>computations/standard_model/ntable-hadron-tower-gravity.witness.json</code></a></td>
-<td style="text-align:right"><code>9289b53cd9ec</code></td>
+<td style="text-align:right"><code>1d4d9c7328a2</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§4 (hadron bond mass tower &amp; Dirac-square gravity bridge verification)</td>
 </tr>
@@ -7648,7 +7648,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/ntable-tier1-n5-lepton-cutoff.witness.json"><code>computations/standard_model/ntable-tier1-n5-lepton-cutoff.witness.json</code></a></td>
-<td style="text-align:right"><code>b74437d39132</code></td>
+<td style="text-align:right"><code>92cb9f687dd6</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §4 (Markov-stabilised B_3 charged-lepton ribbon genus g_rib = g - 1 &lt; 4 intersected with Chebyshev-Adams cabling primitivity V_a o V_b = V_{ab} excluding L(4) = 9 = 3x3 to derive g in {1,2,3} &amp; -1 fermion-boson genus shift)</td>
 </tr>
@@ -7698,7 +7698,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/canted-isovector-rmf-2548-binding-collapse.witness.json"><code>computations/nuclear/canted-isovector-rmf-2548-binding-collapse.witness.json</code></a></td>
-<td style="text-align:right"><code>e8fe8c5bcadd</code></td>
+<td style="text-align:right"><code>111426e04248</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1b, §3.2c, §3.4b, §3.5b, §4 (zero-fit canted isovector H_2(q)+TL_4/TL_6 + Walecka QHD-I RMF + Weyl-Strutinsky-Nilsson 2,542/2,548 binding 0.434% med / 48.2 ppm rest-mass, bare two-mass 1,009 Q_beta 18.18% &amp; 1,051 Q_alpha 15.29%, 37-mirror Coulomb 4.23% &amp; 0.0 strong mirror, selected = none, conditional)</td>
 </tr>
@@ -7756,7 +7756,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json"><code>computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json</code></a></td>
-<td style="text-align:right"><code>fc881da1df26</code></td>
+<td style="text-align:right"><code>6e7fdd4c3a76</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1b, §3.2c, §3.4b, §3.5b, §4 (zero-fit Wave-2 HO CM recoil + deformed Nilsson AM-GM + Bohr-Wheeler Coulomb + 2-body Casimir 2,542/2,548 binding 0.1145% med / 9.87 ppm rest-mass, bare two-mass 1,009 Q_beta 13.28% &amp; 1,051 Q_alpha 14.73%, S_2n 3.24%, S_2p 5.62%, 37-mirror Coulomb 3.73% &amp; 0.0 strong mirror, selected = none, conditional)</td>
 </tr>
@@ -7846,7 +7846,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json"><code>computations/standard_model/strong-cp-and-eta-prime-anomaly-bridge.witness.json</code></a></td>
-<td style="text-align:right"><code>4a0d97817b42</code></td>
+<td style="text-align:right"><code>b8fdb89a83ae</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §4 (zero-fit exact Strong-CP deck protection theta_bar = 0, FKS Witten-Veneziano m_eta&#x27; +0.32%, &amp; Leutwyler quark-mass ellipse Q +0.73 sigma vs FLAG-24, selected = none, conditional)</td>
 </tr>
@@ -7858,7 +7858,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/quarkonium-spectroscopy-and-leptonic-width-bridge.witness.json"><code>computations/standard_model/quarkonium-spectroscopy-and-leptonic-width-bridge.witness.json</code></a></td>
-<td style="text-align:right"><code>bbb225778c20</code></td>
+<td style="text-align:right"><code>71f416096287</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §4 (zero-fit heavy quarkonium Cornell radial solver certified to 8.05e-100 across 384-bit FLINT vs mpmath, 1S cubic virial 1.99e-104, &amp; 1P Thomas fine-structure identities, selected = none, conditional)</td>
 </tr>
@@ -8044,7 +8044,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/quarkonium-radiative-leptonic-decays-bridge.witness.json"><code>computations/standard_model/quarkonium-radiative-leptonic-decays-bridge.witness.json</code></a></td>
-<td style="text-align:right"><code>7a54dfd3e896</code></td>
+<td style="text-align:right"><code>6f42c84b70ce</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §4 (zero-fit heavy quarkonium OZI Upsilon(1S) -0.35 sigma, Gamma_tot(Upsilon) = 55.66 keV +1.31 sigma, &amp; eta_b -&gt; gamma gamma = 0.5035 keV, selected = none, conditional)</td>
 </tr>
@@ -8056,7 +8056,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/isobaric-analog-imme-nolen-schiffer.witness.json"><code>computations/nuclear/isobaric-analog-imme-nolen-schiffer.witness.json</code></a></td>
-<td style="text-align:right"><code>1b8cd357265d</code></td>
+<td style="text-align:right"><code>a0d434d3c693</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §4 (zero-fit IAS/IMME/Nolen-Schiffer rho-omega CSB theta_{rho omega} = -4494.91 MeV^2 +0.042 sigma, 3.727x CDE collapse, &amp; 4.712x IMME b collapse, selected = none, conditional)</td>
 </tr>
@@ -8068,19 +8068,19 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/lambda-hypernuclei-and-hyperon-puzzle.witness.json"><code>computations/nuclear/lambda-hypernuclei-and-hyperon-puzzle.witness.json</code></a></td>
-<td style="text-align:right"><code>669d9079837a</code></td>
+<td style="text-align:right"><code>06aa38ce8a24</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §4 (zero-fit Lambda-hypernuclei 25/25 levels 0.392 MeV 1s MAE, 17.1x SU(6) tensor SO suppression, &amp; Hyperon Puzzle M_max = 2.062 M_sun -0.25 sigma, selected = none, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/gamow-teller-ikeda-and-solar-capture.witness.json"><code>computations/nuclear/gamow-teller-ikeda-and-solar-capture.witness.json</code></a></td>
-<td style="text-align:right"><code>a0f4fab3637a</code></td>
+<td style="text-align:right"><code>54cad3c02939</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §4 (zero-fit GTGR-IAS splitting, exact Ikeda 3(N-Z), Lorentz-Lorenz Q_GT^Delta(90Zr) = 0.8563 -0.394 sigma, &amp; solar 71Ga -0.593 sigma 27.47x collapse / 37Cl Homestake bracket, selected = none, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/double-lambda-xi-hypernuclei-and-octet-ns.witness.json"><code>computations/nuclear/double-lambda-xi-hypernuclei-and-octet-ns.witness.json</code></a></td>
-<td style="text-align:right"><code>39a85217f993</code></td>
+<td style="text-align:right"><code>2e74c15d2b78</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §4 (zero-fit Nagara 6_{Lambda Lambda}He, Xi-hypernuclei U_Xi(rho_0) = -14.33 MeV, &amp; strange-octet neutron-star thresholds Lambda &lt; Xi-, selected = none, conditional)</td>
 </tr>
@@ -8092,7 +8092,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/nuclear/halo-borromean-nuclei-and-soft-e1.witness.json"><code>computations/nuclear/halo-borromean-nuclei-and-soft-e1.witness.json</code></a></td>
-<td style="text-align:right"><code>12ad9a6dcef6</code></td>
+<td style="text-align:right"><code>c798225ed43f</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.2c, §4 (zero-fit 1n/2n Borromean halo nuclei 11Be/19C/6He/11Li/14Be radii within 0.43 sigma on 11Li, 8/5 soft-E1 peak, &amp; &gt;11x per-nucleon polarizability, selected = none, conditional)</td>
 </tr>
@@ -8272,13 +8272,13 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json"><code>computations/standard_model/pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json</code></a></td>
-<td style="text-align:right"><code>72fcd02b2a5b</code></td>
+<td style="text-align:right"><code>c4ea10bc0f04</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §4 (zero-fit pion/kaon VMD charge radii bracketing PDG &amp; Gounaris-Sakurai 2-pion HVP a_mu^{pi pi} within 2.05% of PDG-GS, selected = none, conditional)</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/pseudoscalar-hlbl-and-muon-g2-bridge.witness.json"><code>computations/standard_model/pseudoscalar-hlbl-and-muon-g2-bridge.witness.json</code></a></td>
-<td style="text-align:right"><code>5f72e419bc8e</code></td>
+<td style="text-align:right"><code>776e35cfbc33</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §4 (zero-fit Knecht-Nyffeler pseudoscalar HLbL pi0/eta/eta&#x27; sum -0.64 sigma vs WP20 &amp; -0.041 sigma vs total HLbL with exact N_c^2 = 9 amplification, selected = none, conditional)</td>
 </tr>
@@ -8290,7 +8290,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/standard_model/qou-parameter-economy-and-falsification-ledger.witness.json"><code>computations/standard_model/qou-parameter-economy-and-falsification-ledger.witness.json</code></a></td>
-<td style="text-align:right"><code>c3fa26ce792c</code></td>
+<td style="text-align:right"><code>4a3e559a6c8f</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§3.1a, §4 (zero-fit Parameter-Economy &gt;22x overdetermination &amp; Top-12 experimental falsification ledger cross-auditing 15/15 witnesses / 161/161 assertions, selected = none, conditional)</td>
 </tr>

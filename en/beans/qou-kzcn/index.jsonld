@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-kzcn",
+  "dcterms:title": "Lean: the cup algebra Vac(V) is Koszul at every n (exact 0 → A → Aⁿ → A → k → 0)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-25T14:15:00Z",
+  "dcterms:modified": "2026-12-25T14:15:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kzcn--koszul-cup-algebra-every-n.md"
+  },
+  "dcterms:description": "Claimed by project thread \"Prove the n = 2 Koszul dual ranks\" (Dec 25 restart). Extends MathlibExt/QuantumPlaneKoszul (n = 2, PR 15609) to every invertible cup: d₂ h = (h ℓ_j)_j with ℓ_j = Σ_i E_ij x_i, d₁ (f_j) = Σ f_j x_j, augmentation. Route: injectivity of d₂ and exactness at A from the normal-word basis (CupAlgebraHilbertInstance, words avoiding x_a x_b), exactness at Aⁿ by rank count from the Hilbert recursion h_d = n h_{d−1} − h_{d−2}. Generic proofs in MathlibExt; no new T3 crossing (see qou-n280). Math PR needs Carl's own tap."
+}

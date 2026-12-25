@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2laq",
+  "dcterms:title": "F18 [d<=4] retirement is circular",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-25T14:40:00Z",
+  "dcterms:modified": "2026-12-25T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2laq--f18-d-4-retirement-is-circular.md"
+  },
+  "dcterms:description": "Finding of the 2026-12-25 retirement fit audit (docs/audits/2026-12-25-ntable-ftable-retirement-fit-audit.md (PR pending, branch claude/retirement-fit-audit-2026-12-25)). Audit only: no row was changed; what to do with the row is the owner's call.\n\nF18 (retired in #18966, NTableRootReductionN70F18Bridge): (115,-333,218) = -(1,1,1) x (123,-95,-210), the SM N_H=1 slopes, so T(B) = -1320(N_H - 1) holds by construction (TriangleThresholdChargeClassification.lean:66-73)."
+}

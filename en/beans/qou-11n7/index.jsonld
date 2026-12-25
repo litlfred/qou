@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-11n7",
   "dcterms:title": "Prove that the QOU fixes the Markov trace and it equals the Wenzl closed form (conj:wenzl-bridge-applicability-qou)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T14:32:11Z",
   "dcterms:modified": "2026-12-19T10:40:00Z",

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ef5s",
+  "dcterms:title": "N66 retirement: domain-wall clause absorbed into N64, which does not state it",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-25T14:40:00Z",
+  "dcterms:modified": "2026-12-25T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nt00/",
+    "dcterms:identifier": "qou-nt00",
+    "dcterms:title": "Milestone: N-table to zero — strangle the named-choice register"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ef5s--n66-retirement-domain-wall-clause-absorbed-into-n6.md"
+  },
+  "dcterms:description": "Finding of the 2026-12-25 retirement fit audit (docs/audits/2026-12-25-ntable-ftable-retirement-fit-audit.md (PR pending, branch claude/retirement-fit-audit-2026-12-25)). Audit only: no row was changed; what to do with the row is the owner's call.\n\nN66 (retired in 39f2e684bbb / #18934) is closed by NTableCrossRowEquivalences (#18922), which only matches formulas to N18, N32, N64; the extra-direction/domain-wall clause is said to be absorbed into N64, but N64 does not state it."
+}

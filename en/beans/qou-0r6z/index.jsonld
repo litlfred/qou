@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0r6z",
+  "dcterms:title": "External-formula ratchet drains on renames: make it value-based",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-25T14:40:00Z",
+  "dcterms:modified": "2026-12-25T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0r6z--external-formula-ratchet-drains-on-renames-make-it.md"
+  },
+  "dcterms:description": "Finding of the 2026-12-25 retirement fit audit (docs/audits/2026-12-25-ntable-ftable-retirement-fit-audit.md (PR pending, branch claude/retirement-fit-audit-2026-12-25)). Audit only: no row was changed; what to do with the row is the owner's call.\n\nscripts/external-formula-ratchet.py (#19120) matches variable names only, case-sensitively, in *_probe.py, with no --admit; retiring commits narrowed rules (18a59ed495e, 61200d8b387, 14b9cdd4212). Original rules on main: 59 files; today's: 11. Draft value-based patch in project files (flags 261 files; needs tuning or one admitted baseline)."
+}

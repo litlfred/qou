@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-znn7",
+  "dcterms:title": "F22/F25: PDG M_Z still an input after retirement",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-25T14:40:00Z",
+  "dcterms:modified": "2026-12-25T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-znn7--f22-f25-pdg-m-z-still-an-input-after-retirement.md"
+  },
+  "dcterms:description": "Finding of the 2026-12-25 retirement fit audit (docs/audits/2026-12-25-ntable-ftable-retirement-fit-audit.md (PR pending, branch claude/retirement-fit-audit-2026-12-25)). Audit only: no row was changed; what to do with the row is the owner's call.\n\nM_Z = 91.1876 (PDG) enters via M_Z_anchor and is read from COMPARISON_BOUNDARY_EXPERIMENTAL in the Sirlin probe; F22 (61200d8b387/dc36ea373d5) and F25 (14b9cdd4212) retirements drained names, not the input."
+}

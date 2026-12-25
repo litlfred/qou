@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g2xs",
+  "dcterms:title": "Muon g−2: photon on an extra strand — does it fix the one-cup sign? (V8)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-25T14:17:00Z",
+  "dcterms:modified": "2026-12-25T14:45:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2xs--muon-g2-photon-on-extra-strand-sign.md"
+  },
+  "dcterms:description": "## What\n\nPut the photon on strand 4 (lepton in B₃ ⊂ B₄) with three preregistered vertices\n(σ₂σ₃⁻¹, A₄, σ₃²) and test tree-level g = 2 and the one-cup sign (δ = q + q⁻¹).\n\n## Done when\n\nPreregistered tests run, Lean checked, verdict recorded.\n\n## Outcome\n\nNo-go for the sign: every word on any number of strands gives a one-cup term ≤ 0 in every\npositive state (Lean `QOU/StandardModel/CupLineAnyStrandSignNoGo.lean`, `firstOrder_state_nonpos`).\nTree: no candidate gives g = 2 for all leptons at generic q (σ₂σ₃⁻¹ fails for the electron). Probe\n`computations/probes/muon_g2_2026_12_18/V8-extra-strand/`, branch `claude/muon-g2-graded-cup-nogo`.\nRelated: qou-g2gc."
+}

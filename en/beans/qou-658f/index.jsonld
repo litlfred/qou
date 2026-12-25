@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-658f",
   "dcterms:title": "Backfill KG nodes for Lean topic QOU.LiftingDescent (56 modules)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-11-28T20:58:29Z",
-  "dcterms:modified": "2026-11-28T20:58:29Z",
+  "dcterms:modified": "2026-12-25T14:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-qm2d/",
     "dcterms:identifier": "qou-qm2d",

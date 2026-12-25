@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-s7z2",
   "dcterms:title": "WenzlTowerStep at the Markov trace over the TL_n quotient (successor to the refuted qou-vndn)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-26T17:57:00Z",
-  "dcterms:modified": "2026-12-23T01:06:12Z",
+  "dcterms:modified": "2026-12-25T14:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-59vq/",
     "dcterms:identifier": "qou-59vq",

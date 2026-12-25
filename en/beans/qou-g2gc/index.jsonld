@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-g2gc",
+  "dcterms:title": "Muon g−2: does an open or framed readout force a graded cup sign? (V7)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-25T14:20:00Z",
+  "dcterms:modified": "2026-12-25T14:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g2gc--muon-g2-open-framed-readout-graded-cup-sign.md"
+  },
+  "dcterms:description": "## What\n\nTest whether the framework forces a graded (−1) sign on a cup in an open (non-class-function) or\nframed readout. Positive and size-correct one-loop anomaly on the cup line needs such a sign\n(owner convention δ = q + q⁻¹; every positive trace gives a negative one-cup term).\n\n## Done when\n\nPreregistered tests G1–G3 run, Lean checked, verdict recorded.\n\n## Outcome\n\nNo-go. A nonzero cup is never odd under a ℤ/2-grading (`cup_not_odd`); every functional\nnon-negative on cups (every positive state: vector states, traces) gives first(V) ≤ 0\n(`firstV_state_nonpos`); framing factors are positive. Lean\n`QOU/StandardModel/GradedCupSignNoGo.lean`, probe\n`computations/probes/muon_g2_2026_12_18/V7-graded-cup/`, branch\n`claude/muon-g2-graded-cup-nogo` (stacked on `claude/muon-g2-classfn-delta`; math PR waits on the\nowner's card). Remaining routes: photon off B₃; braid-breaking deformation with a stated principle."
+}

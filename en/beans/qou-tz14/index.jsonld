@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tz14",
+  "dcterms:title": "SM probes: tautological \"zero_fitted_parameters\" assertion turns the tautological-assertion ratchet red",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-25T14:08:59Z",
+  "dcterms:modified": "2026-12-25T14:08:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tz14--sm-probes-tautological-zero-fitted-assertion-red-ratchet.md"
+  },
+  "dcterms:description": "Filed by thread \"Drain work items on epics\" (Dec 25 2026), for the Standard Model probe swarm (strangler F23 and sm(gap9) wave PRs, e.g. #19120).\n\n## Problem\nOn main c111686de3, `scripts/tautological-assertion-census.py` counts 25 tautological assertions, but the ratchet in `scripts/precision-gates.sh` line 230 is `--max 11`, so the gate is red on main. 14 of the 25 sites are one templated assertion in `computations/standard_model/`:\n\n```python\nwb.add_assertion(\"zero_fitted_parameters_and_no_arm_selection\", \"0\", \"0\", \"0\", \"fitted_parameters\", ...)\n```\n\ncomputed and expected are the same literal, so the assertion can never fail and checks nothing. Each file already records the fact with `wb.add_parameter(\"fitted_parameters\", 0)`.\n\nFiles:\n- b_meson_sin2beta_and_unitarity_triangle_bridge_probe.py\n- b_to_d_dstar_lfu_ratios_and_vub_vcb_probe.py\n- charm_d0_mixing_double_gim_and_uspin_cp_probe.py\n- ckm_row_unitarity_w_two_and_d_semileptonic_probe.py\n- hqe_b_and_c_hadron_lifetime_hierarchy_probe.py\n- kaon_epsprime_delta_i_half_and_vus_bridge_probe.py\n- kl_mumu_unitarity_and_gim_fcnc_bridge_probe.py\n- leptonic_tau_mu_universality_and_lifetime_probe.py\n- pseudoscalar_leptonic_helicity_suppression_probe.py\n- qou_cloudy_bag_hqet_isgur_wise_and_kaon_rg_probe.py\n- qou_substrate_flavor_chiral_continuum_bridge_probe.py\n- radiative_pion_decay_and_michel_parameters_bridge_probe.py\n- rare_bs_mumu_and_b_to_xs_gamma_fcnc_probe.py\n- rare_kaon_golden_modes_and_grossman_nir_probe.py\n\n## Fix\nDrop the assertion and keep `wb.add_parameter(\"fitted_parameters\", 0)`. If a checked count is wanted, compute it from a declared inputs list (for example `computed=str(len(FITTED_INPUTS))`). Then re-run each producer and commit the script first and the witness second. New SM probes should not copy the template line.\n\n## Done when\n`python3 scripts/tautological-assertion-census.py --max 11` passes on main, or a lower bound passes if other sites have drained by then, and no `computations/standard_model/` probe carries the literal-equal assertion.\n\n## Claim note\nThread \"Drain work items on epics\" is leaving these files alone until the in-flight SM PRs merge. If the gate is still red then and nobody has claimed this bean, that thread takes it."
+}

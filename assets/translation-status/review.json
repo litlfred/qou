@@ -1464,21 +1464,21 @@
        "entries": 857,
        "translated": 821,
        "fuzzy": 0,
-       "hash": "9a3b298781311322"
+       "hash": "d178122144e024fc"
       },
       "es": {
        "state": "machine",
        "entries": 857,
        "translated": 821,
        "fuzzy": 0,
-       "hash": "e641474635a06aa8"
+       "hash": "cb77b69d2bcbb6f6"
       },
       "fr": {
        "state": "machine",
        "entries": 857,
        "translated": 821,
        "fuzzy": 0,
-       "hash": "2639e2c0b224c7d9"
+       "hash": "66d7af2c5ffaf83d"
       },
       "qa": {
        "state": "none",
@@ -1491,14 +1491,14 @@
        "entries": 857,
        "translated": 821,
        "fuzzy": 0,
-       "hash": "200b13c777b76d41"
+       "hash": "9d70b02b4589415a"
       },
       "zh": {
        "state": "machine",
        "entries": 857,
        "translated": 821,
        "fuzzy": 0,
-       "hash": "0938ca5807b461fb"
+       "hash": "546ec828ebcfb44d"
       }
      },
      "strings": "qou/lifting-and-descent.json"
@@ -3482,21 +3482,21 @@
        "entries": 2117,
        "translated": 1895,
        "fuzzy": 0,
-       "hash": "e4153ab5fe4ccf51"
+       "hash": "1598f840b877a05d"
       },
       "es": {
        "state": "machine",
        "entries": 2117,
        "translated": 1895,
        "fuzzy": 0,
-       "hash": "255181e07d326179"
+       "hash": "ef3b34077b077081"
       },
       "fr": {
        "state": "machine",
        "entries": 2117,
        "translated": 1895,
        "fuzzy": 0,
-       "hash": "263f272476465069"
+       "hash": "991da7242ea4d43e"
       },
       "qa": {
        "state": "none",
@@ -3509,14 +3509,14 @@
        "entries": 2117,
        "translated": 1895,
        "fuzzy": 0,
-       "hash": "dd019f712e43ba2b"
+       "hash": "ea6f461f55eb1054"
       },
       "zh": {
        "state": "machine",
        "entries": 2117,
        "translated": 1895,
        "fuzzy": 0,
-       "hash": "85592867b2184f17"
+       "hash": "d0183d0db7d1e32f"
       }
      },
      "strings": "qou/quantum-observable-universes.json"
