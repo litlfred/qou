@@ -12813,3 +12813,4 @@ import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeComm
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterCoverVolume
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterGroups
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolume
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolumeOneHyp
