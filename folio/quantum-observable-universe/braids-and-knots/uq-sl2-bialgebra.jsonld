@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-uq-sl2-bialgebra",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:uq-sl2-bialgebra",
+  "kind": "proposition",
+  "title": "The bialgebra $\\mathcal{U}_q(\\mathfrak{su}(2))$ and the uniqueness of its coproduct",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-exists"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-uq-sl2-bialgebra"
+  ],
+  "tags": [
+    "quantum-group",
+    "bialgebra",
+    "coproduct",
+    "matrix-coefficients"
+  ],
+  "leanRef": "qou:QOU.UqSl2.comul_unique",
+  "text": "uq-sl2-bialgebra.md",
+  "provenance": "authored"
+}

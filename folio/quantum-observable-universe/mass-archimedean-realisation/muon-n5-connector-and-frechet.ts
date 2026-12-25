@@ -14,10 +14,10 @@ export default theorem({
     "def:hecke-normal-form",
   ],
   cites: [
+    "wenzl1988",
+    "jones1987",
     "kashaev1997",
     "murakami-murakami2001",
-    "rozansky1995",
-    "rozansky1997",
     "manin-marcolli2002",
   ],
   computation: {

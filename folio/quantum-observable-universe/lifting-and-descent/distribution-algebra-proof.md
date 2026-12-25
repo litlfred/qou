@@ -1,0 +1,5 @@
+*Well defined.* A distribution pairs only with finitely many coefficients of a series. So $\langle \mu \boxtimes \nu, f(F(X, Y)) \rangle$ depends only on finitely many coefficients of $f$ and is a finite combination of them, and $\mu * \nu$ is again a distribution.
+
+*Associativity.* Pairing $(\mu * \nu) * \lambda$ with $f$ gives $\langle \mu \boxtimes \nu \boxtimes \lambda,\ f(F(F(X, Y), Z)) \rangle$. Here one uses that pairing $\mu * \nu$ with a series in $X$ is the same as pairing $\mu \boxtimes \nu$ with that series after the substitution $X \mapsto F(X, Y)$, and that $\boxtimes$ is compatible with such substitutions in disjoint variables. In the same way, $\mu * (\nu * \lambda)$ gives $\langle \mu \boxtimes \nu \boxtimes \lambda,\ f(F(X, F(Y, Z))) \rangle$. The two agree by the associativity of $F$.
+
+*Unit.* $\langle \varepsilon * \nu, f \rangle = \langle \varepsilon \boxtimes \nu, f(F(X, Y)) \rangle = \langle \nu, f(F(0, Y)) \rangle = \langle \nu, f \rangle$, by the unit law $F(0, Y) = Y$. The other side uses $F(X, 0) = X$.

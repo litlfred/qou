@@ -769,6 +769,11 @@ def main() -> int:
                 tolerance="0",
                 source=a["details"],
             )
+        # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+        wb.add_caveat("Measured inputs: uses PDG reference couplings for M_4C6 and the RK4 run; the witness numbers are not pure-QOU predictions.")
+        if wb.description:
+            for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                wb.description = wb.description.replace(_zf, "")
         out_path = wb.save(
             {
                 "q0Anchor": "proton",
