@@ -1,6 +1,6 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 2288,
+  "total_pages": 2289,
   "outputs": [
     {
       "slug": "introduction",
@@ -322,7 +322,7 @@
       "title": "Computational, Dual-Certificate, and Transfer-Matrix Algorithms",
       "pages": [
         1997,
-        2042
+        2043
       ],
       "path": "appendix-mass-binding-algorithms.pdf"
     },
@@ -330,8 +330,8 @@
       "slug": "appendix-standard-model",
       "title": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
       "pages": [
-        2043,
-        2112
+        2044,
+        2113
       ],
       "path": "appendix-standard-model.pdf"
     },
@@ -339,8 +339,8 @@
       "slug": "appendix-surreals",
       "title": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
       "pages": [
-        2113,
-        2192
+        2114,
+        2193
       ],
       "path": "appendix-surreals.pdf"
     },
@@ -348,8 +348,8 @@
       "slug": "appendix-formalisation-notes",
       "title": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
       "pages": [
-        2193,
-        2202
+        2194,
+        2203
       ],
       "path": "appendix-formalisation-notes.pdf"
     },
@@ -357,8 +357,8 @@
       "slug": "notation",
       "title": "Notation Register, Categorical Glossary, and Index of Definitions",
       "pages": [
-        2203,
-        2223
+        2204,
+        2224
       ],
       "path": "notation.pdf"
     },
@@ -366,8 +366,8 @@
       "slug": "glossary",
       "title": "Glossary of monoidal, rigid, and enriched categorical notions",
       "pages": [
-        2224,
-        2231
+        2225,
+        2232
       ],
       "path": "glossary.pdf"
     },
@@ -375,8 +375,8 @@
       "slug": "index-of-definitions",
       "title": "Index of definitions, theorems, and per-volume notation indices",
       "pages": [
-        2232,
-        2242
+        2233,
+        2243
       ],
       "path": "index-of-definitions.pdf"
     },
@@ -384,8 +384,8 @@
       "slug": "appendix-classical-results",
       "title": "Classical Results Used by Reference",
       "pages": [
-        2243,
-        2288
+        2244,
+        2289
       ],
       "path": "appendix-classical-results.pdf"
     },
