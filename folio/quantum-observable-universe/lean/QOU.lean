@@ -12693,3 +12693,5 @@ import QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge
 import QOU.StandardModel.PseudoscalarLeptonicHelicitySuppressionBridge
 import QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge
 import QOU.StandardModel.CKMRowUnitarityWTwoAndDSemileptonicBridge
+
+import QOU.StandardModel.QCDCasimirScalingAndBanksZaksWindowBridge
