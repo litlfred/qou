@@ -105,7 +105,7 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
   and iterating it N times closes the cycle. The boundary lemma now rests on this bean alone.
 - Analogue for S: T₂(x) = Σ xⁿ(x;q)_{n+1}(q;q)_n has −T₂′(1) = S_N and obeys the SECOND-order equation
   T₂(x) = 1 + x − 2qx² − x(1 + q − qx + q²x²)·T₂(qx) − q²x²(1 − qx)·T₂(q²x)  (formal; found by ansatz).
-- Iterating the 2×2 transfer around μ_N: the monodromy at x = 1 stays small (≈ N/8 for N ≤ 100), but the partial
+- Iterating the 2×2 transfer around μ_N: the monodromy at x = 1 stays small (max entry about 4, 6 and 12 at N = 20, 50, 100), but the partial
   products grow like e^{0.3N}, so the closed form has exponentially large terms and gives no bound term by term.
 - No first-order variant: for weights x^{an} (a = 0..3) times (x;q)_{n+1}·{(q;q)_n, (qx;q)_n, xⁿ(q/x;q)_n} there is no
   relation D·T = A + B·T(qx) with polynomial A, B, D of degree ≤ 6 (q = 3/7 test). The operator above has no
