@@ -1,0 +1,486 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T05:29:28.339642+00:00",
+  "commitSha": "93dfb746cb484af7f8542c41422b4fe7275a4c4a",
+  "assertions": [
+    {
+      "name": "zero_fitted_parameters_and_proton_anchor",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: fitted_parameters = 0, selected = none, q0Anchor = proton"
+    },
+    {
+      "name": "flint_105dps_vs_mpmath_95dps_crosscheck_lt_1e-85",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: max |arb - mpmath| = 2.3970182936e-94 (< 1e-85)"
+    },
+    {
+      "name": "pure_ldm_ablation_predicts_exact_symmetry_falsified_on_6of6_actinides",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: Pure QOU LDM (0 shells) peaks at exact A_CN/2 across all 7 actinides (qualitatively falsified on 6/6 asymmetric systems, Lean §1)"
+    },
+    {
+      "name": "qou_hermite4_strutinsky_132Sn_doubly_magic_shell_pocket_gt_12MeV",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: 132Sn QOU Strutinsky extra binding: E_sh(Z=50)=4.84090 + E_sh(N=82)=9.24251 = 14.0834 MeV"
+    },
+    {
+      "name": "qou_ldm_plus_strutinsky_reproduces_6of6_asymmetric_actinides_and_258Fm_symmetry",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: 6/6 asymmetric (230Th*..252Cf pinned at A_H=132..134) & abrupt 258Fm symmetric convergence at A_H=A_L=129 (Z=50+50 double-Tin)!"
+    },
+    {
+      "name": "universal_heavy_pinning_and_linear_light_shift_across_230Th_to_252Cf",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: A_H span = 2 u (132..134 pinned); A_L shift = +22 u across dA_CN = +22 u (slope = 22/22)"
+    },
+    {
+      "name": "asymmetric_over_symmetric_energy_gain_decreases_monotonically_toward_258Fm",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: Delta Q(asym - sym) drops monotonically from 230Th* to 252Cf before hitting 0 at 258Fm"
+    },
+    {
+      "name": "qou_fcc_scission_tke_matches_6_actinides_within_2p5pct_mean_err",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: 6-actinide mean |err| = 1.1182% (zero-fit 3 d_FCC neck; Viola 1985 empirical fit = 0.64974%)"
+    },
+    {
+      "name": "fm258_bimodal_tke_both_compact_and_elongated_modes_within_1sigma_Hulet1986",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: 258Fm compact=239.588 MeV (Hulet 238+-3, z=0.5295), elong=197.727 MeV (Hulet 200+-4, z=0.5683), bimodal jump=+41.862 MeV"
+    },
+    {
+      "name": "stage_t2_charge_defect_and_viola_cleared_residuals_lt_1e-28",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge Wave-20: max charge defect resid=0, max Viola cleared resid=0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 206,
+  "computation": "asymmetric-fission-sn132-pinning-and-fm258-bridge",
+  "scriptFile": "asymmetric_fission_sn132_pinning_and_fm258_probe.py",
+  "scriptHash": "b78e75d337eb",
+  "scriptCommitSha": "93dfb746cb484af7f8542c41422b4fe7275a4c4a",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/asymmetric_fission_sn132_pinning_and_fm258_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/asymmetric_fission_sn132_pinning_and_fm258_probe.py"
+  },
+  "description": "Zero-fit 105/95/85-dps python-flint Arb certification (q0Anchor='proton', fitted_parameters=0, selected='none') of actinide asymmetric fission fragment mass distributions (230Th*..252Cf), doubly-magic 132Sn heavy-peak pinning & linear light-peak shift, 258Fm double-Tin symmetric re-emergence & bimodal +42 MeV TKE jump (Hulet et al. PRL 1986), and Viola / QOU FCC scission Coulomb TKE systematics; backs Stage-T2 Lean QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge.",
+  "parameters": {
+    "work_dps": 95,
+    "flint_dps": 105,
+    "scan_dps": 35,
+    "output_dps": 85,
+    "duration_ms": 73504,
+    "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
+    "lean_module": "QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge"
+  },
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0_anchor": "proton",
+      "calibration_inputs": [
+        "Cal_e (M_E_MEV)",
+        "Cal_q (proton-pinned q_0)",
+        "Cal_pi (M_PI_PM_MEV_VALIDATION)"
+      ],
+      "upstream_zero_fit_sources": [
+        "#18925 (B_sat, J_sym)",
+        "#18928 (C_SO^RMF, D_Thomas, r_0^FCC, d_FCC)",
+        "#18993 (closed-Td FCC a_S0, kappa_s, a_C^cont, Hermite-4 Strutinsky)"
+      ],
+      "empirical_comparison_only": "ENDF/B-VIII.0, Hulet et al. PRL 56 (1986) 313, AME2020"
+    },
+    "derived_qou_fission_scales_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "r0_FCC_fm": "1.172060153692189361974145460176644013719827724810673402693432406369608381008107635041",
+      "d_FCC_lattice_fm": "2.120725396618535628053640978434477797123795780283157487017132724001540924495288241767",
+      "e2_MeV_fm": "1.439964546860266841258231593601900159493139751142079215353318208365732274755566828137",
+      "a_S0_FCC_MeV": "18.36461196746556303174305688377167025948811740949168208366467045824922805050555397264",
+      "kappa_s_QOU": "1.705720314307207005835955030780404007222505911249527059418358409273890785049123154438",
+      "a_C_cont_MeV": "0.7371457253506225686368479110956765200495110063459112880024249183784503262357586190300",
+      "Sn132_Strutinsky_Z50_bind_MeV": "4.840897547783052428634644232945545296012681554890280599967656066147339990078854243684",
+      "Sn132_Strutinsky_N82_bind_MeV": "9.242505376742477205521030431457779912861010637487170188847088562029945931664173071462",
+      "Sn132_Strutinsky_total_bind_MeV": "14.08340292452552963415567466440332520887369219237745078881474462817728592174302731515"
+    },
+    "precision_and_summary_audit": {
+      "flint_working_dps": 105,
+      "mpmath_crosscheck_dps": 95,
+      "max_flint_vs_mpmath_diff": "2.3970182936e-94",
+      "hermite4_strutinsky_resid": "8.37148968224e-104",
+      "max_charge_defect_cleared_resid": "0",
+      "max_viola_cleared_resid": "0",
+      "qou_S1_heavy_peak_span_u": 2,
+      "qou_S1_light_peak_shift_u": 22,
+      "six_actinide_mean_QOU_FCC_TKE_err_pct": "1.1181651",
+      "six_actinide_mean_Viola1985_err_pct": "0.64974129",
+      "fm258_bimodal_QOU_jump_MeV": "41.861552"
+    },
+    "actinide_fission_systems": {
+      "230Th*": {
+        "Z_CN": 90,
+        "A_CN": 230,
+        "mode": "asymmetric",
+        "experimental_ENDF_benchmark": {
+          "A_H_mean": "139.6",
+          "A_L_mean": "90.4",
+          "Z_H_dominant": 54,
+          "TKE_MeV": "163.6"
+        },
+        "arm1_pure_LDM_ablation": {
+          "A_H_peak": 115,
+          "A_L_peak": 115,
+          "Z_H_peak": 45,
+          "is_symmetric": true,
+          "Q_LDM_max_MeV": "198.6861178"
+        },
+        "arm2_qou_LDM_plus_Hermite4_Strutinsky": {
+          "A_H_peak_S1": 132,
+          "A_L_peak_S1": 98,
+          "Z_H_peak_S1": 50,
+          "N_H_peak_S1": 82,
+          "Q_max_MeV": "201.8419864",
+          "Q_sym_MeV": "181.5497430",
+          "Delta_Q_asym_minus_sym_MeV": "20.29224335",
+          "is_asymmetric": true,
+          "E_shell_H_MeV": "14.083403",
+          "E_shell_L_MeV": "-3.6851201"
+        },
+        "arm3_ame2020_empirical_scission_Q": {
+          "A_H_Qmax": 132,
+          "Z_H_Qmax": 50,
+          "Q_max_MeV": "188.6908244",
+          "Delta_Q_asym_minus_sym_MeV": "9.369852400"
+        },
+        "arm4_tke_coulomb_and_viola": {
+          "D_sciss_elong_3dFCC_fm": "17.73359717",
+          "TKE_QOU_FCC_S1_elong_MeV": "162.3996004",
+          "TKE_QOU_FCC_ENDF_elong_MeV": "158.1293833",
+          "TKE_Viola1985_MeV": "164.4897638"
+        }
+      },
+      "234U*": {
+        "Z_CN": 92,
+        "A_CN": 234,
+        "mode": "asymmetric",
+        "experimental_ENDF_benchmark": {
+          "A_H_mean": "138.8",
+          "A_L_mean": "95.2",
+          "Z_H_dominant": 54,
+          "TKE_MeV": "170.5"
+        },
+        "arm1_pure_LDM_ablation": {
+          "A_H_peak": 117,
+          "A_L_peak": 117,
+          "Z_H_peak": 46,
+          "is_symmetric": true,
+          "Q_LDM_max_MeV": "210.3782725"
+        },
+        "arm2_qou_LDM_plus_Hermite4_Strutinsky": {
+          "A_H_peak_S1": 134,
+          "A_L_peak_S1": 100,
+          "Z_H_peak_S1": 52,
+          "N_H_peak_S1": 82,
+          "Q_max_MeV": "210.6217498",
+          "Q_sym_MeV": "194.8000897",
+          "Delta_Q_asym_minus_sym_MeV": "15.82166012",
+          "is_asymmetric": true,
+          "E_shell_H_MeV": "10.826471",
+          "E_shell_L_MeV": "-5.5710785"
+        },
+        "arm3_ame2020_empirical_scission_Q": {
+          "A_H_Qmax": 130,
+          "Z_H_Qmax": 50,
+          "Q_max_MeV": "198.6209212",
+          "Delta_Q_asym_minus_sym_MeV": "7.628179000"
+        },
+        "arm4_tke_coulomb_and_viola": {
+          "D_sciss_elong_3dFCC_fm": "17.80009883",
+          "TKE_QOU_FCC_S1_elong_MeV": "168.2645858",
+          "TKE_QOU_FCC_ENDF_elong_MeV": "166.1647042",
+          "TKE_Viola1985_MeV": "170.6122981"
+        }
+      },
+      "236U*": {
+        "Z_CN": 92,
+        "A_CN": 236,
+        "mode": "asymmetric",
+        "experimental_ENDF_benchmark": {
+          "A_H_mean": "139.5",
+          "A_L_mean": "96.5",
+          "Z_H_dominant": 54,
+          "TKE_MeV": "170.5"
+        },
+        "arm1_pure_LDM_ablation": {
+          "A_H_peak": 118,
+          "A_L_peak": 118,
+          "Z_H_peak": 46,
+          "is_symmetric": true,
+          "Q_LDM_max_MeV": "209.2570522"
+        },
+        "arm2_qou_LDM_plus_Hermite4_Strutinsky": {
+          "A_H_peak_S1": 133,
+          "A_L_peak_S1": 103,
+          "Z_H_peak_S1": 51,
+          "N_H_peak_S1": 82,
+          "Q_max_MeV": "210.1136395",
+          "Q_sym_MeV": "194.4632078",
+          "Delta_Q_asym_minus_sym_MeV": "15.65043178",
+          "is_asymmetric": true,
+          "E_shell_H_MeV": "12.306654",
+          "E_shell_L_MeV": "-7.4174276"
+        },
+        "arm3_ame2020_empirical_scission_Q": {
+          "A_H_Qmax": 132,
+          "Z_H_Qmax": 50,
+          "Q_max_MeV": "199.3348840",
+          "Delta_Q_asym_minus_sym_MeV": "6.113589200"
+        },
+        "arm4_tke_coulomb_and_viola": {
+          "D_sciss_elong_3dFCC_fm": "17.83900899",
+          "TKE_QOU_FCC_S1_elong_MeV": "168.7854897",
+          "TKE_QOU_FCC_ENDF_elong_MeV": "165.8435575",
+          "TKE_Viola1985_MeV": "170.1496546"
+        }
+      },
+      "240Pu*": {
+        "Z_CN": 94,
+        "A_CN": 240,
+        "mode": "asymmetric",
+        "experimental_ENDF_benchmark": {
+          "A_H_mean": "139.6",
+          "A_L_mean": "100.4",
+          "Z_H_dominant": 54,
+          "TKE_MeV": "177.8"
+        },
+        "arm1_pure_LDM_ablation": {
+          "A_H_peak": 120,
+          "A_L_peak": 120,
+          "Z_H_peak": 47,
+          "is_symmetric": true,
+          "Q_LDM_max_MeV": "221.1553401"
+        },
+        "arm2_qou_LDM_plus_Hermite4_Strutinsky": {
+          "A_H_peak_S1": 133,
+          "A_L_peak_S1": 107,
+          "Z_H_peak_S1": 51,
+          "N_H_peak_S1": 82,
+          "Q_max_MeV": "221.6430696",
+          "Q_sym_MeV": "209.4831198",
+          "Delta_Q_asym_minus_sym_MeV": "12.15994985",
+          "is_asymmetric": true,
+          "E_shell_H_MeV": "12.306654",
+          "E_shell_L_MeV": "-8.1631747"
+        },
+        "arm3_ame2020_empirical_scission_Q": {
+          "A_H_Qmax": 132,
+          "Z_H_Qmax": 50,
+          "Q_max_MeV": "210.3332748",
+          "Delta_Q_asym_minus_sym_MeV": "5.970982800"
+        },
+        "arm4_tke_coulomb_and_viola": {
+          "D_sciss_elong_3dFCC_fm": "17.90922858",
+          "TKE_QOU_FCC_S1_elong_MeV": "176.3248617",
+          "TKE_QOU_FCC_ENDF_elong_MeV": "173.8605907",
+          "TKE_Viola1985_MeV": "176.3572556"
+        }
+      },
+      "246Cm*": {
+        "Z_CN": 96,
+        "A_CN": 246,
+        "mode": "asymmetric",
+        "experimental_ENDF_benchmark": {
+          "A_H_mean": "140.5",
+          "A_L_mean": "105.5",
+          "Z_H_dominant": 54,
+          "TKE_MeV": "184.2"
+        },
+        "arm1_pure_LDM_ablation": {
+          "A_H_peak": 123,
+          "A_L_peak": 123,
+          "Z_H_peak": 48,
+          "is_symmetric": true,
+          "Q_LDM_max_MeV": "232.1382898"
+        },
+        "arm2_qou_LDM_plus_Hermite4_Strutinsky": {
+          "A_H_peak_S1": 132,
+          "A_L_peak_S1": 114,
+          "Z_H_peak_S1": 50,
+          "N_H_peak_S1": 82,
+          "Q_max_MeV": "233.9824995",
+          "Q_sym_MeV": "226.7929500",
+          "Delta_Q_asym_minus_sym_MeV": "7.189549529",
+          "is_asymmetric": true,
+          "E_shell_H_MeV": "14.083403",
+          "E_shell_L_MeV": "-8.2832711"
+        },
+        "arm3_ame2020_empirical_scission_Q": {
+          "A_H_Qmax": 132,
+          "Z_H_Qmax": 50,
+          "Q_max_MeV": "222.6538080",
+          "Delta_Q_asym_minus_sym_MeV": "5.208528600"
+        },
+        "arm4_tke_coulomb_and_viola": {
+          "D_sciss_elong_3dFCC_fm": "18.01298266",
+          "TKE_QOU_FCC_S1_elong_MeV": "183.8628571",
+          "TKE_QOU_FCC_ENDF_elong_MeV": "181.5009514",
+          "TKE_Viola1985_MeV": "182.1823384"
+        }
+      },
+      "252Cf": {
+        "Z_CN": 98,
+        "A_CN": 252,
+        "mode": "asymmetric",
+        "experimental_ENDF_benchmark": {
+          "A_H_mean": "143.1",
+          "A_L_mean": "108.9",
+          "Z_H_dominant": 54,
+          "TKE_MeV": "185.9"
+        },
+        "arm1_pure_LDM_ablation": {
+          "A_H_peak": 126,
+          "A_L_peak": 126,
+          "Z_H_peak": 49,
+          "is_symmetric": true,
+          "Q_LDM_max_MeV": "243.3248852"
+        },
+        "arm2_qou_LDM_plus_Hermite4_Strutinsky": {
+          "A_H_peak_S1": 132,
+          "A_L_peak_S1": 120,
+          "Z_H_peak_S1": 50,
+          "N_H_peak_S1": 82,
+          "Q_max_MeV": "249.3787685",
+          "Q_sym_MeV": "246.6289572",
+          "Delta_Q_asym_minus_sym_MeV": "2.749811318",
+          "is_asymmetric": true,
+          "E_shell_H_MeV": "14.083403",
+          "E_shell_L_MeV": "-5.2112292"
+        },
+        "arm3_ame2020_empirical_scission_Q": {
+          "A_H_Qmax": 130,
+          "Z_H_Qmax": 50,
+          "Q_max_MeV": "236.7792026",
+          "Delta_Q_asym_minus_sym_MeV": "2.473735400"
+        },
+        "arm4_tke_coulomb_and_viola": {
+          "D_sciss_elong_3dFCC_fm": "18.11098631",
+          "TKE_QOU_FCC_S1_elong_MeV": "190.8187028",
+          "TKE_QOU_FCC_ENDF_elong_MeV": "189.1324523",
+          "TKE_Viola1985_MeV": "188.0869838"
+        }
+      },
+      "258Fm": {
+        "Z_CN": 100,
+        "A_CN": 258,
+        "mode": "bimodal_symmetric",
+        "experimental_ENDF_benchmark": {
+          "A_H_mean": "129.0",
+          "A_L_mean": "129.0",
+          "Z_H_dominant": 50,
+          "TKE_MeV": "238.0"
+        },
+        "arm1_pure_LDM_ablation": {
+          "A_H_peak": 129,
+          "A_L_peak": 129,
+          "Z_H_peak": 50,
+          "is_symmetric": true,
+          "Q_LDM_max_MeV": "254.7130004"
+        },
+        "arm2_qou_LDM_plus_Hermite4_Strutinsky": {
+          "A_H_peak_S1": 129,
+          "A_L_peak_S1": 129,
+          "Z_H_peak_S1": 50,
+          "N_H_peak_S1": 79,
+          "Q_max_MeV": "268.8970947",
+          "Q_sym_MeV": "268.8970947",
+          "Delta_Q_asym_minus_sym_MeV": "0e-31",
+          "is_asymmetric": false,
+          "E_shell_H_MeV": "7.0920471",
+          "E_shell_L_MeV": "7.0920471"
+        },
+        "arm3_ame2020_empirical_scission_Q": {
+          "A_H_Qmax": 130,
+          "Z_H_Qmax": 50,
+          "Q_max_MeV": "253.8149972",
+          "Delta_Q_asym_minus_sym_MeV": "2.312443400"
+        },
+        "arm4_tke_coulomb_and_viola": {
+          "D_sciss_elong_3dFCC_fm": "18.20648715",
+          "TKE_QOU_FCC_S1_elong_MeV": "197.7268508",
+          "TKE_QOU_FCC_ENDF_elong_MeV": "197.7268508",
+          "TKE_Viola1985_MeV": "194.0706453"
+        },
+        "fm258_bimodal_hulet1986_comparison": {
+          "D_sciss_compact_3over2_dFCC_fm": "15.02539905",
+          "D_sciss_elong_3_dFCC_fm": "18.20648715",
+          "TKE_QOU_compact_double_Sn_MeV": "239.5884033",
+          "TKE_QOU_elong_symmetric_MeV": "197.7268508",
+          "TKE_QOU_bimodal_jump_MeV": "41.86155249",
+          "Hulet1986_high_TKE_z_score": "0.529468",
+          "Hulet1986_low_TKE_z_score": "-0.568287"
+        }
+      }
+    },
+    "assertion_details": {
+      "zero_fitted_parameters_and_proton_anchor": "fitted_parameters = 0, selected = none, q0Anchor = proton",
+      "flint_105dps_vs_mpmath_95dps_crosscheck_lt_1e-85": "max |arb - mpmath| = 2.3970182936e-94 (< 1e-85)",
+      "pure_ldm_ablation_predicts_exact_symmetry_falsified_on_6of6_actinides": "Pure QOU LDM (0 shells) peaks at exact A_CN/2 across all 7 actinides (qualitatively falsified on 6/6 asymmetric systems, Lean §1)",
+      "qou_hermite4_strutinsky_132Sn_doubly_magic_shell_pocket_gt_12MeV": "132Sn QOU Strutinsky extra binding: E_sh(Z=50)=4.84090 + E_sh(N=82)=9.24251 = 14.0834 MeV",
+      "qou_ldm_plus_strutinsky_reproduces_6of6_asymmetric_actinides_and_258Fm_symmetry": "6/6 asymmetric (230Th*..252Cf pinned at A_H=132..134) & abrupt 258Fm symmetric convergence at A_H=A_L=129 (Z=50+50 double-Tin)!",
+      "universal_heavy_pinning_and_linear_light_shift_across_230Th_to_252Cf": "A_H span = 2 u (132..134 pinned); A_L shift = +22 u across dA_CN = +22 u (slope = 22/22)",
+      "asymmetric_over_symmetric_energy_gain_decreases_monotonically_toward_258Fm": "Delta Q(asym - sym) drops monotonically from 230Th* to 252Cf before hitting 0 at 258Fm",
+      "qou_fcc_scission_tke_matches_6_actinides_within_2p5pct_mean_err": "6-actinide mean |err| = 1.1182% (zero-fit 3 d_FCC neck; Viola 1985 empirical fit = 0.64974%)",
+      "fm258_bimodal_tke_both_compact_and_elongated_modes_within_1sigma_Hulet1986": "258Fm compact=239.588 MeV (Hulet 238+-3, z=0.5295), elong=197.727 MeV (Hulet 200+-4, z=0.5683), bimodal jump=+41.862 MeV",
+      "stage_t2_charge_defect_and_viola_cleared_residuals_lt_1e-28": "max charge defect resid=0, max Viola cleared resid=0"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

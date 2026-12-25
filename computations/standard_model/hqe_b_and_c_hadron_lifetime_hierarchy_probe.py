@@ -12,7 +12,7 @@ selected = "none"):
   - Wave-9 Heavy-Meson Leptonic HQET Bridge: bar_Lambda = M_B - m_b^{pole,2L},
            Politzer-Wise f_B/f_D, FLAG f_B, f_D, f_{Bs}
   - #18969 Weak Running & Tau Lifetime Bridge: promoted sigma = -1 G_F,
-           2-loop ACFW M_W
+           pure-QOU torus-link Plancherel M_W (F22 drained)
   - Wave-18 Bring-Curve CKM Bridge: Stage-3A & Stage-3D |V_cb|, |V_ud|, |V_us|, |V_ts|
 
 Computes and certifies at 115/85-dps (python-flint Arb ball arithmetic + mpmath
@@ -215,7 +215,7 @@ def main() -> None:
     # Upstream #18969 EW inputs
     wr_in = wr_w["data"]["qou_zero_fit_inputs_85dps"]
     G_F = flint.arb(wr_in["G_F_sigma_minus1_GeV_inv2"])
-    M_W = flint.arb(wr_in["M_W_2loop_ACFW_GeV"])
+    M_W = flint.arb(wr_in["M_W_qou_plancherel_GeV"])
 
     # Upstream Bring-curve CKM inputs (Stage-3A framed & Stage-3D down_and_cu)
     ckm_arms = {a["arm_id"]: a["moduli_85dps"] for a in ckm_w["data"]["ckm_unitarity_triangle_arms"]["arms"]}

@@ -10,7 +10,7 @@ selected = "none"):
   - Master Atlas (master-atlas-80dps.witness.json): q0_proton, m_e, m_mu/m_e
   - #18926 Muon-Lepton Radiative Bridge: QOU Koide m_tau/m_e -> m_tau = 1776.96937 MeV
   - #18969 Weak Running & Tau Lifetime Bridge: promoted sigma = -1 G_F,
-           Form C 1/alpha_EM(0), running 1/alpha(m_mu), 2-loop ACFW M_W, tau_mu cross-check
+           Form C 1/alpha_EM(0), running 1/alpha(m_mu), QOU Plancherel M_W, tau_mu cross-check
   - #19007 Hadronic Tau Decay R_tau Bridge: 4-loop FOPT R_tau across all 3 QOU alpha_s
            arms (N52, Type-B mid, CKS) + colorless N_c = 1 counterfactual
 
@@ -89,8 +89,8 @@ EXP_BOUNDARY: dict[str, str] = {
     # PDG 2024 tau mass [MeV] for transparent comparison vs QOU Koide m_tau
     "pdg2024_m_tau_MeV": "1776.86",
     "pdg2024_m_tau_unc_MeV": "0.12",
-    # Hadronic VP shift Delta_alpha_had(m_tau^2) from Pich (2014) / Erler for alpha(m_tau)
-    "delta_alpha_had_mtau": "0.0056",
+    # Hadronic VP comparison benchmark at m_tau^2 from Pich (2014) / Erler (isolated for comparison; prediction uses QOU SVZ-VMD!)
+    "had_vp_mtau_exp_Pich2014": "0.0056",
 }
 
 
@@ -211,7 +211,7 @@ def main() -> None:
     wr_mu = wr_w["data"]["muon_lifetime_85dps"]
     G_F = flint.arb(wr_in["G_F_sigma_minus1_GeV_inv2"])
     alpha_inv_0 = flint.arb(wr_in["alpha_inv_formC"])
-    M_W = flint.arb(wr_in["M_W_2loop_ACFW_GeV"])
+    M_W = flint.arb(wr_in["M_W_qou_plancherel_GeV"])
     alpha_inv_mmu_18969 = flint.arb(wr_mu["alpha_inv_mmu"])
     tau_mu_18969_us = flint.arb(wr_mu["tau_mu_arm1_closed_form_us"])
 
@@ -286,10 +286,11 @@ def main() -> None:
     da_e_mmu = (alpha_0 / (flint.arb(3) * pi_arb)) * ((m_mu / m_e).log() * flint.arb(2) - flint.arb(5) / flint.arb(3))
     alpha_inv_mmu_1L = alpha_inv_0 * (flint.arb(1) - da_e_mmu)
     # Use #18969's exact 2-loop+hadronic alpha(m_mu) directly for muon, and compute alpha(m_tau)
-    # via leptonic e + mu VP + Pich hadronic VP at m_tau^2
+    # via leptonic e + mu VP + QOU SVZ-VMD hadronic VP at m_tau^2 (F22 drained!)
     da_e_mtau = (alpha_0 / (flint.arb(3) * pi_arb)) * ((m_tau / m_e).log() * flint.arb(2) - flint.arb(5) / flint.arb(3))
     da_mu_mtau = (alpha_0 / (flint.arb(3) * pi_arb)) * ((m_tau / m_mu).log() * flint.arb(2) - flint.arb(5) / flint.arb(3))
-    da_had_mtau = flint.arb(EXP_BOUNDARY["delta_alpha_had_mtau"])
+    f22_w = load_json("computations/standard_model/qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json")["data"]
+    da_had_mtau = flint.arb(f22_w["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["da_had_QOU_mtau_spacelike"])
     alpha_inv_mtau = track(alpha_inv_0 * (flint.arb(1) - da_e_mtau - da_mu_mtau - da_had_mtau))
 
     alpha_mmu = flint.arb(1) / alpha_inv_mmu_18969
@@ -687,7 +688,7 @@ def main() -> None:
             "alpha_inv_mmu_18969": arb_fmt(alpha_inv_mmu_18969),
             "alpha_inv_mmu_1L_e_only": arb_fmt(alpha_inv_mmu_1L),
             "alpha_inv_mtau": arb_fmt(alpha_inv_mtau),
-            "M_W_2loop_ACFW_GeV": arb_fmt(M_W),
+            "M_W_qou_plancherel_GeV": arb_fmt(M_W),
             "hbar_SI2019_GeV_s": arb_fmt(hbar_GeV_s),
         },
     )

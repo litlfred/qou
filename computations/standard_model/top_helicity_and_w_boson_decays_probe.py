@@ -9,7 +9,7 @@ selected = "none", q0Anchor = "proton").
 
 Physics fused directly from zero-fit QOU proton-pinned inputs:
   - m_t^pole = 172.5135 GeV (Wave 18 #18944 / heavy-quark unification RG)
-  - M_W = 80.35526 GeV (2-loop ACFW / Plancherel #18954)
+  - M_W = 80.35516 GeV (pure-QOU torus-link Plancherel, F22 drained)
   - v_weak = 246.21964 GeV, G_F = 1 / (sqrt(2) v^2) (promoted custodial sigma = -1 #18946)
   - alpha_s(M_Z) = 0.11795 -> 4-loop RK4 running to alpha_s(M_W) and alpha_s(m_t) (#18996)
   - Bring-curve CKM |V_ud|, |V_us| unitarity check (#18921 / #18969)
@@ -320,7 +320,7 @@ def _load_upstream_qou_inputs() -> dict[str, str]:
 
     return {
         "m_t_pole_GeV": m_t_str,
-        "M_W_2L_GeV": str(w_wk["M_W_2loop_ACFW_GeV"]),
+        "M_W_2L_GeV": str(w_wk["M_W_qou_plancherel_GeV"]),
         "alpha_s_MZ": as_str,
         "V_ud_pure_q0": str(w_wk["V_ud_pure_q0"]),
         "V_us_pure_q0": str(w_wk["V_us_pure_q0"]),
