@@ -36,7 +36,7 @@
     "deformation",
     "diamond-lemma"
   ],
-  "leanRef": "ugb:UGB.Adic.hAdicNormalEquiv",
+  "leanRef": "ugb:UGB.Adic.hAdic_groebner_basis_theorem",
   "text": "hadic-groebner.md",
   "meta": {
     "formalStatus": "proved"

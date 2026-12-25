@@ -31,6 +31,8 @@ variable {K : Type*} [Field K] {d : ℕ} {m n : ℕ}
 theorem NotRootOfUnity.inv {q : K} (hgen : NotRootOfUnity q) : NotRootOfUnity q⁻¹ := fun m hm h => by
   rw [inv_pow, inv_eq_one] at h; exact hgen m hm h
 
+section Main
+
 variable [NeZero d] {q : K} (hq : q ≠ 0) (hgen : NotRootOfUnity q)
 
 include hq hgen
@@ -66,7 +68,8 @@ theorem com_dword_le (n : ℕ) : com (dword (d := d) q q⁻¹ n) ≤ Algebra.adj
   rw [inv_inv] at h1
   refine h1 ⟨hT.dn, hT.up, wt_of_exponent (κ := content) (κ' := content) (fun h a => prod_eq_prod_pow_content h a)
     (fun h a => prod_eq_prod_pow_content h a) fun a b hab => funext fun x => ?_⟩
-  have h2 := congrFun (exponent_of_wt (dword_wt q q⁻¹) (dword_wt q q⁻¹) hq hgen (fun h _ v => hT.wt h v) hab) x
+  have h2 := congrFun (exponent_of_wt (dword_wt q q⁻¹) (dword_wt q q⁻¹) (isUnit_iff_ne_zero.mpr hq)
+    (notRootOfUnity_iff_genericUnits.1 hgen) (fun h _ v => hT.wt h v) hab) x
   simp only [exponent_eq] at h2
   have := content_le a x
   have := content_le b x
@@ -226,7 +229,8 @@ theorem lower_mem (H : com (mixed (d := d) q q⁻¹ (m + 1) n) ≤ gen d q q⁻�
         ((hw _ μ).subtype (hwEnd _ μ e ⟨x, hx⟩)) = con0 K d q (m + 1) (n + 1) x p := rfl
     rw [h2, smul_eq_mul, inv_mul_cancel₀ hp, one_smul]
   rw [hE.unique hq hgen S h1]
-  exact mul_e_mul_mem hq hgen hqi H hd T.2 T'.2
+  exact mul_e_mul_mem (isUnit_iff_ne_zero.mpr hq) (notRootOfUnity_iff_genericUnits.1 hgen) hqi H
+    (isUnit_iff_ne_zero.mpr hd) T.2 T'.2
 
 theorem lower_mem' (H : ∀ k < n, ∀ m, com (mixed (d := d) q q⁻¹ m k) ≤ gen d q q⁻¹ m k) {μ : Fin d → ℕ}
     (hs : ∑ x, (μ x - n) < m) (u : hw (mixed (d := d) q q⁻¹ m n) μ) (hu : (u : (Fin m → Fin d) × (Fin n → Fin d) → K) ≠ 0)
@@ -290,13 +294,9 @@ theorem com_le_gen (n m : ℕ) : com (mixed (d := d) q q⁻¹ m n) ≤ gen d q q
   rw [h2]
   exact add_mem h1 hB
 
-end QOU.SchurWeyl.MixedTensor
+end Main
 
-namespace QOU.SchurWeyl.MixedTensor
-
-open Finset QOU.SchurWeyl.QuantumGLRing QOU.SchurWeyl.QuantumGL GenericParameter
-
-variable {K : Type*} [Field K] {d : ℕ} [NeZero d]
+variable [NeZero d]
 
 /-- **The two-sided Hecke algebra maps onto the operators on the mixed tensor space that commute with `U_q(gl_d)`.** -/
 theorem act_surjective (q : Kˣ) (hgen : NotRootOfUnity (q : K)) (m n : ℕ) : Function.Surjective (act d q m n) := by

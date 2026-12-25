@@ -35,6 +35,9 @@ exactly for `k ∈ {1,2,3}` (`even_ladder_S5_test_iff`). The surviving links are
   bridge is the open content of `qou-x4qm` (i). It is stated below as the named hypothesis
   `EquivariantGenerationBridge`, with no instance. Under it, the generation count is three
   (`generation_count_three_of_bridge`).
+* **The bridge cannot be read as a literal equivariant embedding.** Realising the Milnor monodromy
+  by an automorphism of `Σ₄` fails for `k = 2, 3` (`EvenLadderMonodromyFixedPoints`), so the order
+  test is a numerical agreement, not a second derivation of the count.
 * No measured value enters. The ladder and the test were fixed before this count was made
   (the test since 2026-10-10, the words by Carl's tap on 2026-12-04), so nothing is fitted.
 

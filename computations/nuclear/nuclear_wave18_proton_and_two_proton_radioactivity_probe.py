@@ -865,6 +865,11 @@ def main() -> int:
     for cname, passed in checks:
         wb.add_assertion(cname, 1 if passed else 0, 1, 0)
 
+    # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+    wb.add_caveat("Measured inputs: at measured Q_2p values (row F30 External input); the witness numbers are not pure-QOU predictions.")
+    if wb.description:
+        for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+            wb.description = wb.description.replace(_zf, "")
     out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
     print(f"Saved witness: {out_path}")
     print(f"1p (8 emitters): bare(l=0) med={_fmt_arb(med_1p_A, 5)} / RMS={_fmt_arb(rms_1p_A, 5)} -> Langer(l) med={_fmt_arb(med_1p_B, 5)} / RMS={_fmt_arb(rms_1p_B, 5)} ({_fmt_arb(med_1p_A/med_1p_B, 4)}x collapse) | BCS u_j^2 med={_fmt_arb(med_1p_C, 5)}")

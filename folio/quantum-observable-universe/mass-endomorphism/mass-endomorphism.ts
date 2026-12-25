@@ -127,6 +127,7 @@ export default chapter({
         "feynman-markov-identification-proof",
         "feynman-categorical-trace",
         "feynman-categorical-trace-proof",
+        "feynman-weight-and-mass-readings",
       ],
     }),
     section({
@@ -148,6 +149,8 @@ export default chapter({
         "markov-trace-gram-determinant-proof",
         "markov-trace-frobenius-selection",
         "markov-trace-frobenius-selection-proof",
+        "markov-block-measure",
+        "markov-block-measure-proof",
         "borromean-markov-trace-closed-form",
         "borromean-markov-trace-closed-form-proof",
         "h3-markov-wenzl-weights",

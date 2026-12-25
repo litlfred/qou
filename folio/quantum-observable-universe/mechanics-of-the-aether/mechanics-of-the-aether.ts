@@ -157,6 +157,7 @@ export default chapter({
         "information-bandwidth-remark",
         "speed-of-light-regimes-lieb-robinson",
         "affine-causal-cone-figure",
+        "affine-causal-cone-sim",
         "operational-entropy",
         "information-theoretic-time-julia-microscopic",
         "information-theoretic-time-arrow",
