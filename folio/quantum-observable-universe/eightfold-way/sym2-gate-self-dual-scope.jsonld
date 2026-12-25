@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-sym2-gate-self-dual-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sym2-gate-self-dual-scope",
+  "kind": "remark",
+  "title": "The parity bound holds only in the self-dual sector",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sym2-gate-three-dim-object"
+  ],
+  "tags": [
+    "eightfold-way",
+    "sym2-gate",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.Eightfold.Sym2GateComplexType.parity_invariant_fails_in_complex_sector",
+  "text": "sym2-gate-self-dual-scope.md",
+  "provenance": "authored"
+}

@@ -222,7 +222,10 @@ def main() -> int:
                "(max rel err < 1e-40) — the H₃⊂H₄ structural map; σ₃-free "
                "elements add no new DOF, so c_4 is σ₃-gated (open Stage C).",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Q_beta c_4 H_4-tower branching preflight at canonical proton anchor q_at(mp.dps)",
+    })
     print(f"\n  Witness: qbeta-h4-tower-branching-preflight.witness.json")
     print(f"  wall: {round(time.monotonic() - t0, 1)} s")
     return 0

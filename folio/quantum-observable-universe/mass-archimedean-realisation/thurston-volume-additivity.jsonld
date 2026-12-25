@@ -15,7 +15,8 @@
   "title": "Thurston additivity of hyperbolic volume over ideal tetrahedra",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
-    "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic"
+    "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic",
+    "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-thurston-volume-additivity"
@@ -24,7 +25,6 @@
     "references/francaviglia2003",
     "references/thurston1978",
     "references/milnor1982",
-    "references/gromov1982",
     "references/neumann-zagier1985"
   ],
   "tags": [

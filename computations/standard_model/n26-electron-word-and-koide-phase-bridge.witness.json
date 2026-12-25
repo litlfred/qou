@@ -1,0 +1,309 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T13:22:37.126057+00:00",
+  "commitSha": "f709aadde515a23ec6cc5b08dfff9f52bd1d9728",
+  "assertions": [
+    {
+      "name": "sympy_all_three_pillars_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification: 40-word B3 census, Koide cubic/Vandermonde, Klein syzygy & zeta_5"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_115dps_max_rel_err_lt_1e_100",
+      "computed": "6.24311981728e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent 400-bit FLINT arb/acb vs 115-dps mpmath cross-check"
+    },
+    {
+      "name": "p1_b3_40_word_exhaustion_exact_12_traceless_half_twists",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem n26_electron_half_twist_unique_traceless_len3"
+    },
+    {
+      "name": "p1_meson_vs_electron_strict_specht_separation_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem specht21_meson_vs_electron_separation"
+    },
+    {
+      "name": "p2_koide_cubic_symmetric_vs_direct_theta_K_lt_1e_105",
+      "computed": "0e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Lean theorem koide_cubic_symmetric_phase_and_discriminant"
+    },
+    {
+      "name": "p2_koide_vandermonde_discriminant_rel_err_lt_1e_105",
+      "computed": "0e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact cleared Vandermonde discriminant 16 Delta_3 = 27(8 a^6 - (4 e_3 + 2 a^3)^2)"
+    },
+    {
+      "name": "p2_koide_phase_strictly_inside_0_to_pi_over_12_bracket",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Lean theorem koide_phase_strict_cos3_bracket (1/2 < cos^2(3 theta_K) < 1)"
+    },
+    {
+      "name": "p2_analytic_phase_elasticity_matches_211ppb_shift_within_1e_4",
+      "computed": "4.25003852147e-8",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-4",
+      "source": "Exact analytic d(theta_K)/d ln(m_mu/m_e) verified against exact nonlinear shift"
+    },
+    {
+      "name": "p2_brannen_exact_2over9_excluded_gt_400sigma_by_codata2022_muon",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Post-hoc Brannen theta_K=2/9 implied m_mu/m_e vs CODATA 2022 inside comparison_boundary_experimental"
+    },
+    {
+      "name": "p3_klein_syzygy_rel_err_at_q0_lt_1e_105",
+      "computed": "0e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Lean theorem klein_syzygy_commRing evaluated at w = q_0"
+    },
+    {
+      "name": "p3_klein_zeta5_pentad_invariance_at_q0_lt_1e_105",
+      "computed": "0e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Lean theorem klein_zeta5_pentad_invariance evaluated at w = zeta_5 * q_0"
+    },
+    {
+      "name": "p3_klein_antipodal_involution_duality_at_q0_lt_1e_105",
+      "computed": "0e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Lean theorem klein_antipodal_involution_duality evaluated at w = -1 / q_0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 77,
+  "computation": "n26-electron-word-and-koide-phase-bridge",
+  "scriptFile": "n26_electron_word_and_koide_phase_bridge_probe.py",
+  "scriptHash": "5009f65d75c4",
+  "scriptCommitSha": "f709aadde515a23ec6cc5b08dfff9f52bd1d9728",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n26_electron_word_and_koide_phase_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n26_electron_word_and_koide_phase_bridge_probe.py"
+  },
+  "description": "Zero-fit dual 115-dps FLINT+mpmath+SymPy companion witness for QOU.StandardModel.N26ElectronWordAndKoidePhaseBridge (N26 40-word B3/H3(q) Specht exhaustion, N5 Koide phase theta_K cubic-symmetric law & Brannen 2/9 diagnostic, and qou-kle6 Klein-Bring zeta_5 pentad bridge)",
+  "data": {
+    "protocol": {
+      "attack": "N26 Electron Word Uniqueness, N5 Koide Phase Diagnostic & qou-kle6 Klein-Bring Pentad Bridge",
+      "lean_companion": "QOU.StandardModel.N26ElectronWordAndKoidePhaseBridge",
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "work_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 400,
+      "q0Anchor": "proton"
+    },
+    "qou_substrate_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "vol_4_1": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "m_mu_over_m_e_qou": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544"
+    },
+    "sympy_symbolic_certification": {
+      "total_defects": 0,
+      "defects": {
+        "p1_b3_40_word_specht_exhaustion": 0,
+        "p2_koide_cubic_symmetric_phase_and_vandermonde": 0,
+        "p3_klein_syzygy_zeta5_and_antipodal_duality": 0
+      },
+      "b3_len1_and_len3_family_counts": {
+        "traceless_pos_half_twist": 6,
+        "traceless_neg_half_twist": 6,
+        "unlink_pm_h": 12,
+        "opp_sign_hopf_pm_h_q2_qi2": 12,
+        "split_trefoil_pm_h_q2_1_qi2": 4,
+        "other": 0
+      },
+      "positive_half_twist_words": [
+        "s0s0s1",
+        "s0s1s0",
+        "s0s1s1",
+        "s1s0s0",
+        "s1s0s1",
+        "s1s1s0"
+      ],
+      "negative_half_twist_words": [
+        "s0is0is1i",
+        "s0is1is0i",
+        "s0is1is1i",
+        "s1is0is0i",
+        "s1is0is1i",
+        "s1is1is0i"
+      ]
+    },
+    "pillar1_n26_b3_specht_exhaustion_85dps": {
+      "total_odd_words_len_le_3": 40,
+      "traceless_half_twist_count": 12,
+      "positive_half_twist_class_size": 6,
+      "mirror_half_twist_class_size": 6,
+      "electron_delta3_trace": "0",
+      "electron_delta3_det": "-1",
+      "meson_sigma0_sq_trace_q0": "2.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "meson_sigma0_sq_det": "1",
+      "unlink_len1_trace_q0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "opp_sign_hopf_trace_q0": "0.4272578306063121984945250356845796300873502161802610971591514538947010462974611643370",
+      "split_trefoil_trace_q0": "0.6363181294019515139253712488142545739471077114432856525408475083536769452157110667038"
+    },
+    "pillar2_n5_koide_phase_and_brannen_diagnostic_85dps": {
+      "qou_proton_pin_arm": {
+        "m_mu_over_m_e": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+        "m_tau_over_m_e_koide": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675735",
+        "m_tau_koide_MeV": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764",
+        "theta_K_rad": "0.2222220508349699757317588780092625567849409585217112057799994655532418124450166762402",
+        "cos3_theta_K": "0.7858875787189483822005105157915250502428929729607009288245348140898438963846253792539",
+        "cos3_theta_K_sq": "0.6176192863847312901060418155065960951682401757787861206367780641305650024336240735316",
+        "cubic_vs_direct_theta_err": "0e-117",
+        "vandermonde_rel_err": "0e-117",
+        "analytic_elasticity_dtheta_dln_rmu": "0.01781144843680787964452857062062577625330487749886405732494896003349269041997741601026"
+      },
+      "codata2022_reference_arm": {
+        "m_mu_over_m_e": "206.768282700",
+        "theta_K_rad": "0.2222220470730878487589157190104616189058891740020217077142773551239830984463151507657",
+        "cos3_theta_K": "0.7858875856976467020083029217534415586095654293948739419192192099919527237721620293895",
+        "analytic_elasticity_dtheta_dln_rmu": "0.01781144995079476754432927338267900878795368344827689807598573083474994739282569500450"
+      },
+      "muon_211ppb_to_phase_and_brannen_2over9": {
+        "pi_over_12_upper_bound_rad": "0.261799387799149436538554",
+        "brannen_two_ninths_rad": "0.222222222222222222222222",
+        "qou_muon_residual_ppb": "211.20586445868",
+        "dtheta_qou_minus_codata_rad": "3.7618821269728e-9",
+        "dtheta_qou_minus_codata_ppb": "16.928482913919",
+        "linear_elasticity_rel_err": "4.2500385214673e-8",
+        "gap_two_ninths_minus_codata_rad": "1.7514913437346e-7",
+        "gap_two_ninths_minus_codata_ppm": "0.78817110468058",
+        "pct_of_2over9_gap_from_211ppb_muon": "2.1478165681091",
+        "brannen_exact_2over9_implied_m_mu_over_m_e": "206.770315972729388612550",
+        "brannen_exact_2over9_muon_err_ppm": "9.8335813541513",
+        "brannen_exact_2over9_pull_vs_CODATA2022_sigma": "442.01581073665"
+      }
+    },
+    "pillar3_qou_kle6_klein_bring_pentad_85dps": {
+      "w_eval_point": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "klein_f_q0": "22.61328813211978312153534432577389956491500370558703366080957654583818038901825650062",
+      "klein_H_q0": "-705.0480250531904759313447896183422155511530748011405819058748417721824825011728900562",
+      "klein_T_q0": "-102802.6753307985525328234777857218952356603106312674209750036915395924050026129687549",
+      "klein_icosahedral_resolvent_I_q0": "-0.03429997321704753601608366698363291989912206823999778422868912853631287265882485568071",
+      "syzygy_rel_err": "0e-118",
+      "zeta5_pentad_f_rel_err": "0e-118",
+      "zeta5_pentad_H_rel_err": "0e-117",
+      "zeta5_pentad_T_rel_err": "0e-117",
+      "antipodal_f_rel_err": "0e-118",
+      "antipodal_H_rel_err": "0e-118",
+      "antipodal_T_rel_err": "0e-118",
+      "qou_kle6_status": "OPEN (narrowed): Klein syzygy T^2+H^3=1728 f^5, zeta_5-pentad invariance, and antipodal duality proved over every [CommRing R], automatically discharging pentad resolvent invariance; sole residual is non-diagonal trefoil compatibility & orbit separation on w <-> eta (isolated in zero-instance KleinBringPentadSpectralBridge)."
+    },
+    "dual_engine_flint_vs_mpmath_115dps": {
+      "max_rel_err": "6.24311981728e-114",
+      "per_observable_rel_err": {
+        "tr_meson_q0": "1.98693281977e-115",
+        "theta_K_qou": "1.28483404606e-115",
+        "r_mu_brannen_2over9": "2.27809297863e-114",
+        "klein_I_q0": "6.24311981728e-114"
+      },
+      "all_lt_1e_100": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: All published experimental values and literature benchmarks are isolated strictly for post-hoc comparison; none enter Lean proofs or derivations.",
+      "authoritative_sources": [
+        {
+          "id": "CODATA-2022",
+          "citation": "P. J. Mohr, D. B. Newell, B. N. Taylor, E. Tiesinga, CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025)",
+          "values": {
+            "m_e_MeV": "0.51099895069(16)",
+            "m_mu_over_m_e": "206.7682827(46)"
+          }
+        },
+        {
+          "id": "PDG-2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+          "values": {
+            "m_tau_MeV": "1776.93 +/- 0.09"
+          }
+        },
+        {
+          "id": "Belle-II-2023",
+          "citation": "I. Adachi et al. (Belle II Collaboration), Phys. Rev. D 108, 032006 (2023)",
+          "values": {
+            "m_tau_MeV": "1777.09 +/- 0.14"
+          }
+        },
+        {
+          "id": "Koide-1983",
+          "citation": "Y. Koide, New view of quark and lepton mass hierarchy, Phys. Rev. D 28, 252-254 (1983)",
+          "values": {
+            "Q_lepton": "2/3"
+          }
+        },
+        {
+          "id": "Brannen-2006",
+          "citation": "C. A. Brannen, The Lepton Masses (2006), http://brannenworks.com/MASSES2.pdf",
+          "values": {
+            "theta_K_conjecture_rad": "2/9 = 0.2222222222..."
+          }
+        },
+        {
+          "id": "Klein-1884",
+          "citation": "F. Klein, Vorlesungen uber das Ikosaeder und die Auflosung der Gleichungen vom funften Grade, Teubner, Leipzig (1884)",
+          "values": {
+            "icosahedral_syzygy": "T_30^2 + H_20^3 = 1728 f_12^5"
+          }
+        }
+      ]
+    },
+    "elapsed_ms": 9032
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

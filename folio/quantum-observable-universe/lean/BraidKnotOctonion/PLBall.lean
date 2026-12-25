@@ -205,7 +205,8 @@ theorem pointCone_bary_simplexBoundarySet [DecidableEq E]
   have hγ0 : γ w0 = 0 := by
     rw [hγ]
     dsimp only
-    have hc' : c = s⁻¹ * (c * s) := by field_simp
+    have hc' : c = s⁻¹ * (c * s) := by
+      rw [mul_comm c s, ← mul_assoc, inv_mul_cancel₀ hspos.ne', one_mul]
     have hcs : c * s = c - μ w0 := by rw [hs, mul_sub, mul_one, ← mul_assoc, mul_comm c,
       hcm, one_mul]
     rw [hcs] at hc'

@@ -24,6 +24,8 @@ export default chapter({
             "grothendieck-period-proton-pin-bridge",
             "grothendieck-period-proton-pin-bridge-proof",
             "k-theory-period-rosetta",
+            "borel-rank-theorem",
+            "borel-rank-theorem-proof",
             "borel-partial-resolution",
             "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",
@@ -202,6 +204,7 @@ export default chapter({
         "tarski-sign-decision-depth",
         "tarski-sign-decision-depth-proof",
         "ecalle-borel-resummation",
+        "ecalle-borel-transseries",
         "analytic-obstructions",
         "analytic-obstructions-table1-data",
         "analytic-obstructions-table2-data",
@@ -244,7 +247,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$",
+      title: "Задачи: birthdays of the aether deformation parameters at $q = 1 + \\varepsilon$",
       label: "sec:surreals-zadachi",
       blocks: [
         "surreals-zadachi-intro",

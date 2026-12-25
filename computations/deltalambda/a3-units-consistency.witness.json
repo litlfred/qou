@@ -5,13 +5,13 @@
   "description": "The '1.6× A=3 magnitude near-miss' is dimensionally ill-posed AND scale-ambiguous. The 3-body cluster c₃=0.297 is a genuine ENERGY (E₀·deficit) compared directly to the DIMENSIONLESS μ₃=0.4708 (borromean probe:188 admits 'μ₃ dimensionless, read as MeV'). Repairing the pun does NOT give one 'honest gap': the categorical binding scale is unpinned — the master formula undershoots the DEUTERON by 5.85× (C_knot=B_AME/B_cat, an explicitly FITTED deficit ratio = the open Δ_λ gate). Normalizing c₃ by the AME deuteron gives a 3.53× UNDERSHOOT; by the categorical deuteron (scale-consistent, E₀/m_e cancels) a 1.66× OVERSHOOT — the two differ by exactly C_knot=5.85. So the near-miss is an artifact of the unpinned scale, not a robust proximity. (Self-correction: an earlier version reported 3.53× as 'the honest gap' — that picked one normalization and over-claimed.) The unambiguous object is C_knot itself; deriving it (the Δ_λ magnitude) is 'how to improve binding' and is currently a FIT (six ansätze + three walls failed). scope-(a) calibration; no fit; nothing wired; exact (mpmath). Corpus files carry the pun — flagged for coordination.",
   "audit_only": true,
   "tier": "scope-(a) units-consistency + scale-ambiguity calibration (self-correction); no fit",
-  "scriptHash": "38f6e2d205ff",
+  "scriptHash": "b3eb90a7e746",
   "result": {
     "the_pun": {
       "site": "borromean_h9_magnitude_lift_probe.py:188 — 'target μ₃ = 0.4708 (dimensionless, read as MeV)'",
       "mu3_dimensionless": "0.4708",
-      "c3_MeV": "0.297",
-      "punned_gap_mu3_over_c3": "1.58519 ('1.6× near-miss')",
+      "c3_MeV": "0.191529",
+      "punned_gap_mu3_over_c3": "2.45812 ('1.6× near-miss')",
       "why_ill_posed": "c₃ is a genuine energy (E₀·deficit, E₀=m_e/(q₀(q₀−1))≈4.19 MeV); μ₃ is dimensionless (ρ_strong−ρ_grad). Comparing them sets B(²H)=1 MeV."
     },
     "the_open_gate_C_knot": {
@@ -21,10 +21,10 @@
       "status": "the master formula B=m_e·|Σ y_λ χ^λ sgn f^λ| undershoots the DEUTERON by 5.85×; C_knot=B_AME/B_cat is an EXPLICITLY FITTED deficit ratio (not derived) = the open Δ_λ gate (binding_energy_categorical_deuteron.py)."
     },
     "scale_ambiguity": {
-      "normA_c3_over_B_AME": "0.13350918",
-      "gap_A_undershoot": "3.52635× UNDERshoot",
-      "normB_c3_over_B_cat": "0.7813073",
-      "gap_B_overshoot": "1.65953× OVERshoot",
+      "normA_c3_over_B_AME": "0.086097157",
+      "gap_A_undershoot": "5.46824× UNDERshoot",
+      "normB_c3_over_B_cat": "0.50384804",
+      "gap_B_overshoot": "1.0702× OVERshoot",
       "normalizations_differ_by_C_knot": true,
       "reading": "the two defensible normalizations differ by exactly C_knot=5.85, so the 'gap' swings from a 1.66× OVERSHOOT (÷categorical deuteron, scale-consistent) to a 3.53× UNDERSHOOT (÷AME deuteron). The '1.6× near-miss' is NOT robust — it is an artifact of the UNPINNED categorical binding scale. Neither normalization is rigorous: c₃ (Borromean E₀·deficit) and B_cat (master per-λ sum) are different computations."
     },
@@ -39,11 +39,11 @@
     "builds_on": "borromean_h9_magnitude_lift_probe.py:188 (the pun), #4364, three-walls, this PR's mu3/a3/a4 probes",
     "no_fit": true
   },
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptCommitSha": "3325ebd78a2ec825306e434e4ef9915e0bf16bbe",
   "scriptFile": "a3_units_consistency_probe.py",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
   "engine": "python",
-  "computedAt": "2026-12-16T02:34:33.342107+00:00",
+  "computedAt": "2026-12-25T15:26:14.485837+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T09:45:01.927800+00:00",
-  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T17:11:21.740512+00:00",
+  "commitSha": "c253e537f254bb122e7aadd7af7e1c78f26a0a2e",
   "assertions": [
     {
       "name": "scan_completed",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 54,
   "computation": "intra_ordering_value_fingerprint_audit",
   "scriptFile": "intra_ordering_value_fingerprint_audit.py",
-  "scriptHash": "8fdb68a85ac9",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "scriptHash": "ce164f92cd40",
+  "scriptCommitSha": "c253e537f254bb122e7aadd7af7e1c78f26a0a2e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,11 +30,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -45,7 +47,7 @@
   "description": "Scans every committed witness for grouped-era |tr_M| values, matched to 15 significant digits against fingerprints computed live from atom_braid_word_3A under both orderings at both documented pins. Keys on the VALUE rather than on a symptom, because the ordering ruling has escaped three symptom-keyed sweeps.",
   "data": {
     "significant_digits_required": 15,
-    "witness_files_scanned": 4911,
+    "witness_files_scanned": 4924,
     "grouped_candidates": {
       "computations/atomic-tr-m-helium4.witness.json": [
         [
@@ -783,6 +785,7 @@
       "computations/probes/path-b-defect-binding-probe.witness.json",
       "computations/probes/qbeta-derived-w-witness-bisect.witness.json",
       "computations/probes/ursell-alternation-sign-identity.witness.json",
+      "computations/qbeta/qbeta-chain-closed-form.witness.json",
       "computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json",
       "computations/qbeta/qbeta-klr-composite4-preflight-run.witness.json",
       "computations/vhat-per-crossing-chain.witness.json",
@@ -800,7 +803,6 @@
       "computations/phase5/phase2-m-e-hecke-diagnostic.witness.json",
       "computations/probes/rho-f-categorical-probe.witness.json",
       "computations/qbeta/qbeta-bond-factors-derived.witness.json",
-      "computations/qbeta/qbeta-chain-closed-form.witness.json",
       "computations/qbeta/qbeta-mixed-chain-closed-form.witness.json",
       "computations/qbeta/qbeta-option-e-order-dof-range.witness.json",
       "computations/tr-m-jones-markov-cross-check.witness.json",
@@ -958,8 +960,8 @@
         "scriptFile": "qbeta_bond_factors_derived_probe.py"
       },
       "computations/qbeta/qbeta-chain-closed-form.witness.json": {
-        "kind": "reflects",
-        "why": "reads artifacts; calls no trace machinery",
+        "kind": "neither",
+        "why": "no trace call and no artifact read — hardcodes, or computes inline",
         "scriptFile": "qbeta_chain_closed_form_probe.py"
       },
       "computations/qbeta/qbeta-habiro-phase5q-dn-refactorize.witness.json": {
@@ -1025,6 +1027,7 @@
       "computations/brng-two-row-dominant-block-a6.witness.json",
       "computations/build-six-term-substrate-model-b.witness.json",
       "computations/canonical-mass-table-extended.witness.json",
+      "computations/canonical-tr-m-three-path-comparison.witness.json",
       "computations/canonical-tr-m-via-chi-cache-muon.witness.json",
       "computations/canonical-tr-m-via-chi-cache.witness.json",
       "computations/chi-deuteron-h6-at-q0-50dps-muon.witness.json",
@@ -1044,7 +1047,6 @@
       "computations/deltalambda/perknot-pn-bond-mayer-grounding.witness.json",
       "computations/deltalambda/perknot-pn-bond-resolved-extensivity.witness.json",
       "computations/deuteron-from-scratch-ledger.witness.json",
-      "computations/emitted-particle-tracker.witness.json",
       "computations/habiro-coefficients-neutron.witness.json",
       "computations/habiro-coefficients-proton.witness.json",
       "computations/habiro/habiro-coefficients-atomic.witness.json",
@@ -1152,19 +1154,19 @@
       ],
       "computations/qbeta/qbeta_chain_closed_form_probe.py": [
         [
-          143,
+          149,
           "1.1457596924573008697",
           "proton",
           "proton"
         ],
         [
-          148,
+          154,
           "1.14575969245730086",
           "proton",
           "proton"
         ],
         [
-          150,
+          156,
           "1.14575969245730086",
           "proton",
           "proton"

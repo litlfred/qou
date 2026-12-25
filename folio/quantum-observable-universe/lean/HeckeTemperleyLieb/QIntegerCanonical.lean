@@ -355,8 +355,7 @@ theorem qIntBalClSing_eq_qIntBalCl {q : F} (h0 : q ≠ 0) (hm : q ≠ -1) (n : �
       intro h
       have hqq : q = q⁻¹ := by linear_combination h
       have hsq : q * q = 1 := by
-        field_simp at hqq
-        linear_combination hqq
+        linear_combination q * hqq + mul_inv_cancel₀ h0
       have hfac : (q - 1) * (q + 1) = 0 := by ring_nf; linear_combination hsq
       rcases mul_eq_zero.mp hfac with h' | h'
       · exact h1 (by linear_combination h')
@@ -442,7 +441,7 @@ already carries `[3]_q!` in two load-bearing places — the Borromean observable
 `F_Bor = |tr_M(β_Bor)| · [3]_q! / q³`, and the q-Schur Markov weight of the
 trivial partition, `y_{(3)}(q) := q³ / [3]_q!`.  A bracket product written out
 long-hand hides that identification. -/
-noncomputable def qFactBal (q : F) (n : ℕ) : F :=
+noncomputable def qFactBal {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
   ∏ i ∈ Finset.range n, qIntBal q (i + 1)
 
 /-- `[1]_q = 1` — away from the singular locus, where it is `0/0`.

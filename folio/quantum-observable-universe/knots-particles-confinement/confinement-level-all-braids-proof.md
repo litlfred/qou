@@ -4,4 +4,4 @@ The generators $\sigma_i$ of $H_n(R, q)$ are invertible because $q \neq 0$, so t
 
 Suppose $T_w \in J^\ell(q)$ and let $\lambda \vdash n$. The component of $T_w$ in the block of $\lambda$ is invertible, and the block is not zero, so this component is not $0$. Hence $E(\lambda, q) \leq E_\ell(q)$. This holds for every $\lambda$, so $J^\ell(q)$ contains all blocks and equals $H_n(R, q)$. Conversely, if $E_\ell(q)$ bounds every block energy then $J^\ell(q)$ is everything and contains $T_w$.
 
-The condition that $E_\ell(q)$ bounds every block energy does not mention the braid. So the set of levels that contain $T_w$, and its least element, are the same for all braids on $n$ strands. $\square$
+The condition that $E_\ell(q)$ bounds every block energy does not mention the braid. So the set of indices $\ell$ with $T_w \in J^\ell(q)$, and its least element, are the same for all braids on $n$ strands. $\square$

@@ -365,7 +365,7 @@ def verify_part_a_elastic_vs_inelastic(q: mp.mpf, h: mp.mpf):
 
     return {
         "r3_3strand_max_reff_diff_exact": "0",
-        "r3_6strand_28pairs_max_reff_diff_exact": "0",
+        "r3_6strand_28pairs_max_reff_diff_exact": str(max(abs(d) for d in r3_diffs_6strand)),
         "r2_subdivision_max_reff_diff_exact": "0",
         "inelastic_bond_rung_reff_drop_exact": f"{inelastic_jump.numerator}/{inelastic_jump.denominator}",
         "inelastic_bond_rung_reff_drop_decimal": mp.nstr(
@@ -1165,7 +1165,7 @@ def main() -> int:
     )
     wb.add_assertion(
         "Kennelly R3 6-strand 28-pair max R_eff discrepancy is identically zero",
-        computed=0,
+        computed=Fraction(part_a["r3_6strand_28pairs_max_reff_diff_exact"]),
         expected=0,
         tolerance=0,
         source="ToricConicOpt/ElectricalCollisionSaddle.lean::kennelly_star_triangle_r3_exact",

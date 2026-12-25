@@ -172,7 +172,10 @@ def main() -> int:
     wb.add_data("reduces_to_open_conjecture", "conj:dilogarithm-archimedean-limit "
                 "(Bloch-Suslin archimedean π) + explicit 2πg identity on Bring")
     wb.add_data("verdict", verdict)
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "geometric origin analysis of the 1/pi per-mode loop weight; no q0 dependence",
+    })
     print(f"\n witness → {out.name}")
     return 0
 

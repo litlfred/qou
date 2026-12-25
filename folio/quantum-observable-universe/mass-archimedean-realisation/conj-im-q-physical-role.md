@@ -1,4 +1,4 @@
-*The :refterm[aether parameter]{#aether-parameter} $q$ admits a complex extension
+*The :refterm[aether deformation parameter]{#aether-parameter} $q$ admits a complex extension
 ([complex base-ring polymorphism of the pre-archimedean aether](../mass-theory/q-zero-complex-extension.md)).
 The current QOU framework's observables (categorical masses
 $\mathfrak{m}_{q,\mathcal{K}} = |\mathrm{tr}_M|$ and per-braid
@@ -103,11 +103,10 @@ not: this shows that the framework's construction needs no
 $\mathrm{Im}\,q$, not that no construction does.
 
 What the rate formula genuinely lacks is its **scale**, not its shape. The
-weak-scale crossing count $N_v$ in $v = N_v\,\mathfrak{E}_\times\,\mu_0$ is
+weak-scale crossing count $N_v$ in $v = N_v\,m_e/3$ is
 undetermined, so $G_F$ enters numerically from experiment;
 [the Fermi-relation block](../predicted-spectra/hadron-half-life-fermi.md)
-lists it as open computation 1. Since $m_e = 3\mathfrak{E}_\times\mu_0$, both
-$\mathfrak{E}_\times$ and $\mu_0$ cancel and
+lists it as open computation 1. Its value
 $N_v = 3v/m_e = 1445519.51 \pm 0.37$ is $q$-independent — carrying no anchor and
 no Markov-parameter convention.
 

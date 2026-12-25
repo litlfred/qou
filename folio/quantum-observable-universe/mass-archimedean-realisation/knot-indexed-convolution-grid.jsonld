@@ -33,6 +33,5 @@
   ],
   "leanRef": "qou:QOU.MassTheory.MarkovTracePoleStructure.knot_indexed_convolution_grid_depth_zero",
   "text": "knot-indexed-convolution-grid.md",
-  "leanSource": "knot-indexed-convolution-grid.lean",
   "provenance": "authored"
 }

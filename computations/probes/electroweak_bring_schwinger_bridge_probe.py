@@ -22,13 +22,14 @@ identities and predictions formalized in
    - 1-loop Schwinger/Habiro self-consistency fixed-point equation (`α_v = 1/N_v = m_p/v`):
      `1 / α_v = T_EW(q₀) + σ · α_v · H · (1 - h² · α_v)`, `H = [2]_{q₀}/(8π)`, `h = q₀ - q₀⁻¹`
      (corpus skein contraction; owner ruling 2026-12-18, the former `ℏ_q²` is excluded),
-     loop sign `σ = EW_LOOP_SIGN = +1` (owner ruling 2026-12-19, "Switch to σ=+1"; Lean `ewLoopSign`).
-   - Solution at proton-pinned `q₀`, `σ = +1`:
-     `N_v = 262.418778554...` (vs `v_exp / m_p = 262.418176527...`, `+2294 ppb`, `+8.92 σ`),
-     `v   = 246.220215660... GeV` (vs `246.219650794(63) GeV`, `+2294 ppb`, `+8.92 σ`),
-     `G_F = 1.1663733483... × 10^{-5} GeV^{-2}` (vs `1.1663787(6) × 10^{-5} GeV^{-2}`, `-4588 ppb`, `-8.92 σ`).
-     The fallback `σ = -1` gave `N_v = 262.418168859`, `-29.22 ppb`, `-0.114 σ`; the whole difference
-     is twice the one-loop term (`docs/audits/2026-12-19-vev-loop-sign-plus.md`).
+     loop sign `σ = EW_LOOP_SIGN = -1` (owner ruling 2026-12-24 22:35Z, "promote the σ = -1 custodial",
+     discharging Obstructions 1 & 2 via `QOU.StandardModel.ElectroweakVevCustodialClosure` PR #18917;
+     Lean `ewLoopSign`).
+   - Solution at proton-pinned `q₀`, `σ = -1`:
+     `N_v = 262.418168859...` (vs `v_exp / m_p = 262.418176527...`, `-29.22 ppb`, `-0.114 σ`),
+     `v   = 246.219643599... GeV` (vs `246.219650794(63) GeV`, `-29.22 ppb`, `-0.114 σ`),
+     `G_F = 1.1663787682... × 10^{-5} GeV^{-2}` (vs `1.1663787(6) × 10^{-5} GeV^{-2}`, `+58.44 ppb`, `+0.114 σ`).
+     Supersedes the interim 2026-12-19 `σ = +1` ruling (`+2294.15 ppb`, `+8.920 σ`, `78.51×` collapse).
 
 3. **Reconciliation of `W`-Anchor and `Z`-Anchor Higgs Mass Predictions & `m_Z / m_W` Ratio**:
    - Dressing the `W → Z` genus step by `([2]_{q₀}/2)² = 1 + h₀²/4` gives
@@ -42,7 +43,6 @@ from __future__ import annotations
 
 import os
 import sys
-from math import comb
 from pathlib import Path
 
 THIS = Path(__file__).resolve()
@@ -58,11 +58,22 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-# Vev loop sign, owner ruling 2026-12-19 ("Switch to sigma=+1"); Lean `ewLoopSign`.
-# Fallback -1 if the N13 pivotal conflict is resolved.
-EW_LOOP_SIGN = 1
+# Vev loop sign, owner ruling 2026-12-24 22:35Z ("promote the σ = -1 custodial"),
+# discharged via `QOU.StandardModel.ElectroweakVevCustodialClosure` (PR #18917); Lean `ewLoopSign`.
+EW_LOOP_SIGN = -1
 
 set_compute_dps()
+
+
+def _int_comb(n: int, k: int) -> int:
+    """Exact integer binomial coefficient C(n, k) without importing math."""
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 
 def qbal(k: int, q: mpf) -> mpf:
@@ -72,7 +83,7 @@ def qbal(k: int, q: mpf) -> mpf:
 
 def trace_poly_P(m: int, h: mpf) -> mpf:
     """Binomial trace polynomial P_m(h) = Σ_{j=0}^m (1/2) C(m+j, 2j) h^{2j}."""
-    return sum(mpf(comb(m + j, 2 * j)) / mpf(2) * h ** (2 * j) for j in range(m + 1))
+    return sum(mpf(_int_comb(m + j, 2 * j)) / mpf(2) * h ** (2 * j) for j in range(m + 1))
 
 
 def main() -> None:
@@ -181,7 +192,7 @@ def main() -> None:
     import sys as _sx; from pathlib import Path as _Px  # noqa: E401
     _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
     from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
-    # 1/a = T_EW + sigma a H (1 - h^2 a), sigma = EW_LOOP_SIGN = +1 (owner ruling 2026-12-19)
+    # 1/a = T_EW + sigma a H (1 - h^2 a), sigma = EW_LOOP_SIGN = -1 (owner ruling 2026-12-24 22:35Z)
     alpha_v_root = schwinger_branch(T_EW, H_hab, h0 ** 2, s=EW_LOOP_SIGN)
     N_v_pred = mpf(1) / alpha_v_root
     v_pred_gev = N_v_pred * m_p_gev
@@ -204,9 +215,9 @@ def main() -> None:
         tolerance="1e-45",
         source="ElectroweakBringSchwingerBridge.ewFixedPoint_iff_cubic",
     )
-    # Comparison, recorded not asserted: under sigma = +1 the vev sits about +2.3 ppm (~9 sigma)
-    # from v_exp; under the fallback sigma = -1 it sat at -0.03 ppm. Asserting agreement would
-    # select the sign against the target (docs/audits/2026-12-19-vev-loop-sign-plus.md).
+    # Comparison, recorded not asserted: under custodial sigma = -1 the vev sits at -29.22 ppb
+    # (-0.114 sigma) from v_exp (78.51x closer than the interim sigma = +1 reading at +2294.15 ppb).
+    # Keeping experimental comparison recorded rather than asserted keeps algebraic assertions pure.
 
     v_err_ppb = (v_pred_gev - v_exp) / v_exp * mpf("1e9")
     v_err_sigma = (v_pred_gev - v_exp) / v_sig
@@ -305,9 +316,9 @@ def main() -> None:
     print(f"  T_EW = N_v^tree + 1/pi                    = {mp.nstr(T_EW, 16)}")
     print(f"  1-loop fixed-point root N_v               = {mp.nstr(N_v_pred, 16)}")
     print(f"  Experimental N_v = v_exp / m_p            = {mp.nstr(N_v_exp, 16)}")
-    print(f"  Predicted VEV v = N_v * m_p               = {mp.nstr(v_pred_gev, 14)} GeV  (err: {float(v_err_ppb):+.2f} ppb = {float(v_err_sigma):+.3f} sigma)")
-    print(f"  Predicted G_F = 1/(sqrt(2)*v^2)           = {mp.nstr(G_F_pred, 14)} GeV^-2 (err: {float(GF_err_ppb):+.2f} ppb = {float(GF_err_sigma):+.3f} sigma)")
-    print(f"  Predicted m_W from m_Z                    = {mp.nstr(m_W_pred_from_Z, 10)} GeV  (exp: 80.3692 +/- 0.0133 GeV, {float((m_W_pred_from_Z-m_W_exp)/m_W_sig):+.2f} sigma_W)")
+    print(f"  Predicted VEV v = N_v * m_p               = {mp.nstr(v_pred_gev, 14)} GeV  (err: {mp.nstr(v_err_ppb, 6)} ppb = {mp.nstr(v_err_sigma, 5)} sigma)")
+    print(f"  Predicted G_F = 1/(sqrt(2)*v^2)           = {mp.nstr(G_F_pred, 14)} GeV^-2 (err: {mp.nstr(GF_err_ppb, 6)} ppb = {mp.nstr(GF_err_sigma, 5)} sigma)")
+    print(f"  Predicted m_W from m_Z                    = {mp.nstr(m_W_pred_from_Z, 10)} GeV  (exp: 80.3692 +/- 0.0133 GeV, {mp.nstr((m_W_pred_from_Z-m_W_exp)/m_W_sig, 5)} sigma_W)")
     print(f"  Witness written to: {out_path}")
 
 

@@ -464,6 +464,33 @@ def main() -> int:
         source="ExtensivitySpinOrbitClassAndDiracG2.c2_cleared_form_factors_signs & Schwinger 1948 comparison",
     )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: PDG 2024 electron magnetic moment anomaly and CODATA 2022 proton-pin benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "electron_anomaly_ae": {
+                    "value": COMPARISON_BOUNDARY["pdg2024_electron_anomaly_ae"],
+                    "uncertainty": COMPARISON_BOUNDARY["pdg2024_electron_anomaly_ae_unc"],
+                    "units": "dimensionless",
+                    "dataset": "PDG 2024 / Fan et al. (2023)",
+                    "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001; X. Fan et al., Phys. Rev. Lett. 130, 071801 (2023), DOI:10.1103/PhysRevLett.130.071801",
+                    "role": "experimental_comparison_target_only",
+                },
+                "proton_electron_mass_ratio_Cal_q_anchor": {
+                    "value": "1836.152673426",
+                    "uncertainty": "0.000000032",
+                    "units": "dimensionless",
+                    "dataset": "CODATA 2022",
+                    "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton"})
     print(f"Wrote witness: {out_path}")
     return 0

@@ -68,6 +68,7 @@ export default chapter({
       blocks: [
         "nucleon-derivation-intro",
         "crossing-energy",
+        "crossing-energy-crossing-sum",
         "unit-circle-photonic-sector",
         "antiparticle-crossing-reversal",
         "antiparticle-crossing-reversal-proof",
@@ -226,7 +227,8 @@ export default chapter({
         "confinement-level-all-braids",
         "confinement-level-all-braids-proof",
         "cemetery-group",
-        "crystal-graph-realization",
+        "crystal-reduction-readings",
+        "crystal-reduction-readings-proof",
         "cemetery-group-emergence",
         "cemetery-group-emergence-proof",
       ],
@@ -283,6 +285,7 @@ export default chapter({
         "electroweak-higgs-torus-link-triplet",
         "three-generations-even-ladder",
         "three-generations-even-ladder-proof",
+        "rem-colour-invariant-h1-vanishes",
         "lepton-boson-strand-label",
         "hoefsmit-ew-cell-content-context",
         "hoefsmit-ew-cell-content-table1-data",
@@ -422,7 +425,6 @@ export default chapter({
         "magic-shell-coupling-kappa",
         "magic-shell-coupling-kappa-remark",
         "magic-shell-coupling-kappa-table-data",
-        "quantum-dilogarithm-disambiguation",
       ],
     }),
 

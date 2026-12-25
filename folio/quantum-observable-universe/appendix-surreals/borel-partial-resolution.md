@@ -1,16 +1,6 @@
 The depth correspondence ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence)) asserts both an inclusion and a sharpness condition. Via the K-theory translation ([K-theory $\leftrightarrow$ depth filtration Rosetta](#rem:k-theory-period-rosetta)), the sharpness condition factors through Borel's theorem on the algebraic K-theory of number fields. This proposition records the explicit Borel dimensions for each Bring-natural number field.
 
-**Theorem (Borel \cite{borel1974}).** Let $F$ be a number field with $r_1$ real embeddings and $r_2$ pairs of complex embeddings. Then for $n \geq 2$:
-
-$$
-\dim_{\mathbb{Q}} \bigl( K_{2n-1}(F) \otimes \mathbb{Q} \bigr) =
-\begin{cases}
-  r_2 & \text{if } n \text{ even}, \\
-  r_1 + r_2 & \text{if } n \text{ odd}.
-\end{cases}
-$$
-
-The same formula holds for the indecomposable part $K_{2n-1}^{\mathrm{ind}}$.
+Let $F$ be a number field with $r_1$ real embeddings and $r_2$ pairs of complex embeddings. By [Borel's rank theorem](#thm:borel-rank-theorem), for $n \geq 2$ the space $K_{2n-1}(F) \otimes \mathbb{Q}$ has dimension $r_2$ if $n$ is even and $r_1 + r_2$ if $n$ is odd. The indecomposable part $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$, the quotient by the products of classes of lower positive degree, has the same dimension.
 
 Each Bring-embeddable knot $K$ has a shape parameter $z_K \in \overline{\mathbb{Q}}^\times$ generating a number field $F_K = \mathbb{Q}(z_K)$. For the Bring-natural fields:
 

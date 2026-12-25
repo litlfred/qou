@@ -1,0 +1,267 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:18.388498+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge (SymPy exact checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
+      "computed": "1.4071179923e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (workdps=110) cross-check for ell_B, f_c, f_a, E_1(graphene)"
+    },
+    {
+      "name": "normal_flux_quantum_matches_upstream_19064_to_1e_minus_80",
+      "computed": "4.8309292650636969185e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness consistency of Phi_N = h/e = 2 Phi_0 with #19064"
+    },
+    {
+      "name": "magnetic_length_disk_threads_exact_one_cooper_flux_quantum",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.magnetic_length_normal_cooper_flux_identity"
+    },
+    {
+      "name": "landau_degeneracy_area_per_state_exact_2pi_ellB_sq",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.landau_degeneracy_equals_area_over_2pi_ellB_sq"
+    },
+    {
+      "name": "magnetic_length_1T_inside_25p65_to_25p66_nm_and_shrinks_at_10T",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.magnetic_length_inverse_sqrt_field_monotonicity"
+    },
+    {
+      "name": "landau_filling_quantum_hall_conductance_bridge_exact_to_1e_minus_80",
+      "computed": "8.4130131437377256261e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.landau_filling_quantum_hall_conductance_lock"
+    },
+    {
+      "name": "cyclotron_quantum_equals_exact_two_bohr_magnetons_to_1e_minus_80",
+      "computed": "1.3283866742106535105e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.cyclotron_energy_equals_two_bohr_magnetons"
+    },
+    {
+      "name": "cyclotron_frequency_per_tesla_inside_27p99_to_28p00_GHz",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit free-electron cyclotron frequency f_c/B = e / (2 pi m_e) from QOU #18978 m_e"
+    },
+    {
+      "name": "penning_trap_anomaly_frequency_inside_32p46_to_32p47_MHz_per_T",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.penning_trap_anomaly_cyclotron_frequency_ratio"
+    },
+    {
+      "name": "schwinger_ae_strictly_lifts_dirac_g2_degeneracy_to_1e_minus_95",
+      "computed": "0e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.schwinger_ae_strictly_lifts_dirac_degeneracy"
+    },
+    {
+      "name": "schwinger_ae_strictly_orders_E1_dn_lt_E0_up_and_E0_dn_lt_0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.schwinger_ae_pushes_ground_state_strictly_negative"
+    },
+    {
+      "name": "onsager_dhva_flux_quantum_equivalence_exact_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.onsager_dhva_frequency_flux_quantum_equivalence"
+    },
+    {
+      "name": "onsager_dhva_spherical_pi_cancellation_exact_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.onsager_free_electron_spherical_fermi_surface_lock"
+    },
+    {
+      "name": "copper_free_electron_dhva_frequency_inside_60_to_62_kT",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Zero-fit Onsager dHvA frequency for free-electron Cu from #19077 E_F"
+    },
+    {
+      "name": "aharonov_bohm_2pi_flux_periodicity_exact_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.aharonov_bohm_flux_quantum_2pi_periodicity"
+    },
+    {
+      "name": "aharonov_bohm_half_flux_destructive_pi_shift_exact_to_1e_minus_95",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.aharonov_bohm_half_flux_destructive_interference"
+    },
+    {
+      "name": "graphene_dirac_landau_E1_at_1T_inside_36_to_37_meV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Relativistic massless Dirac Landau scale E_1(1 T) = sqrt(2 e hbar v_F^2 B)"
+    },
+    {
+      "name": "graphene_landau_square_scaling_exact_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.graphene_dirac_landau_square_scaling"
+    },
+    {
+      "name": "graphene_landau_spacing_strictly_contracts_E3_m_E2_lt_E2_m_E1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LandauLevelsCyclotronDHVAAndAharonovBohmBridge.graphene_landau_nonuniform_spacing_contraction"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "landau-levels-cyclotron-dhva-and-aharonov-bohm-bridge",
+  "scriptFile": "landau_levels_cyclotron_dhva_and_aharonov_bohm_probe.py",
+  "scriptHash": "f9199aee8213",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/landau_levels_cyclotron_dhva_and_aharonov_bohm_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/landau_levels_cyclotron_dhva_and_aharonov_bohm_probe.py"
+  },
+  "description": "Wave-34 zero-fit Quantum Magnetism & Topological Phase Bridge: Magnetic Length ell_B, Dirac g=2 vs QOU Schwinger a_e Landau Splitting, Onsager dHvA & Aharonov-Bohm Phase (110/85-dps)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.LandauLevelsCyclotronDHVAAndAharonovBohmBridge",
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "N28 4D Yang-Mills uniform-B U(1) gauge holonomy",
+        "ChargeFromStrandLabels (elementary charge e quantization)",
+        "Cal_e / Cal_q / Form-C alpha_EM + Wave-5 a_e"
+      ],
+      "Phi_N_rel_diff_vs_substrate": "4.8309292650636969185e-86",
+      "ell_B_1T_rel_diff_vs_substrate": "4.6847177575073345961e-86"
+    },
+    "sympy_stage_t2_defects": {
+      "landau_filling_qhe_bridge_defect": 0,
+      "dirac_schwinger_lifting_defect": 0,
+      "onsager_dhva_equivalence_defect": 0,
+      "aharonov_bohm_periodicity_defect": 0,
+      "graphene_spacing_contraction_defect": 0
+    },
+    "cross_engine_flint_vs_mpmath_max_rel_err": "1.4071179923e-100",
+    "upstream_qou_inputs_85dps": {
+      "alpha_inv_formC_from_18978": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "a_e_qou_from_18978": "0.001159652180516640242553436224005547191723578027687554588189110129847246486805889320252",
+      "m_e_kg_from_18978": "9.109383713480622345000839656268107340694590128079431745902288950494861820072425018752e-31",
+      "R_K_ohm_from_19064": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
+      "mu_B_J_per_T_from_19064": "9.274010066165025541059845432015322733082321542550538661513976889217479496325240979993e-24",
+      "E_F_Cu_eV_from_19077": "7.03276129413157797866146485639"
+    },
+    "pillar1_magnetic_length_and_flux_85dps": {
+      "Phi_N_normal_h_over_e_Wb": "4.135667696923858646162230824294994680343091309868647104486483230038168188639305795793e-15",
+      "Phi_0_cooper_h_over_2e_Wb": "2.067833848461929323081115412147497340171545654934323552243241615019084094319652897896e-15",
+      "ell_B_at_1T_nm": "25.65564181522081060501238645237352050597205830349164931014712133448462695722131246586",
+      "ell_B_at_10T_nm": "8.1130262969554497174171514396079309",
+      "N_Phi_degeneracy_1T_1cm2": "24179892420.8491816223829142527",
+      "landau_qhe_bridge_rel_err": "8.4130131437377256261e-86"
+    },
+    "pillar2_cyclotron_dirac_g2_and_schwinger_ae_85dps": {
+      "f_c_per_B_GHz_per_T": "27.99248983551743876741131523340519639105336529692653091369392426132850252521169272557",
+      "hbar_omega_c_per_B_ueV_per_T": "115.7676359692189287171921823448003515582704664827927912661591953939016126773103467940",
+      "f_a_per_B_MHz_per_T": "32.46155187584768603294137230218354053946317167001924953828882112722066104176295129963",
+      "qed_dirac_lifting_2_ae_muB_ueV_per_T": "0.13425019148496136311113169293138945",
+      "ground_state_shift_E0_dn_ueV_per_T": "-0.067125095742480681555565846465694724",
+      "cyclotron_2muB_rel_err": "1.3283866742106535105e-86"
+    },
+    "pillar3_onsager_dhva_ab_and_graphene_85dps": {
+      "F_dHvA_Cu_free_electron_kT": "60.7489410598441818728994285895",
+      "dInvB_Cu_free_electron_invT": "1.64611922867082310940936959419e-5",
+      "onsager_flux_equivalence_rel_err": "0e-109",
+      "aharonov_bohm_periodicity_rel_err": "0e-109",
+      "graphene_E1_at_1T_meV": "36.2825566064715613173303963178",
+      "graphene_E2_at_1T_meV": "51.3112836304416212100247729047",
+      "graphene_E3_at_1T_meV": "62.8432314709025718067780058542",
+      "graphene_dE_1_to_2_meV": "15.0287270239700598926943765869",
+      "graphene_dE_2_to_3_meV": "11.5319478404609505967532329494"
+    },
+    "comparison_boundary_experimental": {
+      "note": "External Penning-trap, dHvA, Aharonov-Bohm & graphene Landau measurements strictly isolated from assertions.",
+      "Northwestern_Fan2023_a_e": "0.00115965218059(13) (f_a / f_c Penning trap; QOU Form C -0.56 sigma)",
+      "Shoenberg_Cu_dHvA_111_belly_kT": "58.15 kT (vs 61.1 kT ideal sphere; 5% deviation from Cu <111> Brillouin-zone necking)",
+      "Chambers_Tonomura_AB_effect": "2pi phase shift per Phi_N = h/e verified by electron holography (Tonomura et al. PRL 56 792 1986)",
+      "Graphene_IR_Landau_spectroscopy": "E_n = +/- v_F sqrt(2 e hbar B |n|) with protected n=0 zero mode (Jiang et al. PRL 98 197403 2007)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): bec-fermi-gas-pauli-landau-and-lorenz-bridge, qou-substrate-condensed-matter-continuum-bridge, quantum-hall-josephson-and-impedance-bridge, quantum-metrology-and-alpha-recoil-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

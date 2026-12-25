@@ -18,10 +18,10 @@ Among such triangulations the signed sum does not depend on the one chosen \cite
 
 A knot diagram also induces an ideal triangulation of the complement, but the number of tetrahedra is not the number of crossings: the standard diagram triangulation places an ideal octahedron, cut into four or five tetrahedra, at each crossing, and a minimal triangulation can be smaller. The figure-eight knot has four crossings and its complement is two ideal tetrahedra. Whatever triangulation is used, the volume is the sum of $D$ over its tetrahedra, as above.
 
-Real shapes give a zero sum. The vanishing of the volume of a torus knot complement has a different source: [torus links are not hyperbolic](#prop:torus-links-not-hyperbolic), and the simplicial volume of $S^3 \setminus T(p, q)$ is zero.
+Real shapes give a zero sum. The vanishing of the volume of a torus knot complement has a different source: [torus links are not hyperbolic](#prop:torus-links-not-hyperbolic), and [the simplicial volume of $S^3 \setminus T(p, q)$ is zero](#prop:torus-link-simplicial-volume-zero).
 
 **Extremality**
 
 The Bloch-Wigner function reaches its maximum at the regular shape $z = e^{i\pi/3}$, yielding the Lobachevsky constant $v_3 \approx 1.01494$. The figure-eight knot $4_1$ comprises exactly two such tetrahedra, so $V(4_1) = 2 v_3 \approx 2.02988$. Among orientable cusped hyperbolic 3-manifolds this is the minimum volume, a theorem of Cao and Meyerhoff.
 
-**Reading.** In the model, the value $V(4_1)$ is used to calibrate the quantum of action $\hbar_q^2$ and so to fix the aether parameter $q_0$. This is a calibration choice, not a consequence of the proposition.
+**Reading.** In the model, the value $V(4_1)$ is used to calibrate the quantum of action $\hbar_q^2$ and so to fix the aether deformation parameter $q_0$. This is a calibration choice, not a consequence of the proposition.

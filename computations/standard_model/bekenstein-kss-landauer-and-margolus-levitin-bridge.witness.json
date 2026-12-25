@@ -1,0 +1,273 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T11:56:08.507744+00:00",
+  "commitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
+  "assertions": [
+    {
+      "name": "all_4_upstream_witnesses_verified",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "4/4 merged QOU upstream witnesses (F29 thermo bridge, metrology, BH thermo, blackbody/CMB) verified"
+    },
+    {
+      "name": "sympy_exact_8_holographic_qinfo_and_G_cancellation_identities",
+      "computed": "8",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "0",
+      "source": "8 exact SymPy algebraic & G-cancellation identities matching BekensteinKSSLandauerAndMargolusLevitinBridge.lean"
+    },
+    {
+      "name": "all_6_quantum_info_holographic_checks_certified",
+      "computed": "6",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 6 G-free Bekenstein, Hawking, Landauer, Margolus-Levitin/Lloyd, KSS, and QOU cell-density checks certified"
+    },
+    {
+      "name": "max_identity_residual_below_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Maximum relative residual across G-free Bekenstein saturation, 2 T_H S_BH = M c^2, pi^2 ML ratio, Lloyd 640 S_BH^2, and Landauer-Hawking locks"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "3.0715845e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps rigorous relative arb ball radius across all holographic and quantum-info bounds"
+    },
+    {
+      "name": "qou_discrete_qinfo_and_horizon_substrate_bridge_matches_to_1e_minus_18",
+      "computed": "1.1625907e-25",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-18",
+      "source": "QOUSubstrateThermoAndQEDVacuumBridge (F29 Wave-2 discrete microstate, unitary speed-limit & horizon-cell bridge)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 59,
+  "computation": "bekenstein-kss-landauer-and-margolus-levitin-bridge",
+  "scriptFile": "bekenstein_kss_landauer_and_margolus_levitin_probe.py",
+  "scriptHash": "c5021639829f",
+  "scriptCommitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bekenstein_kss_landauer_and_margolus_levitin_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bekenstein_kss_landauer_and_margolus_levitin_probe.py"
+  },
+  "description": "115/85-dps certified 100% G-free python-flint (arb) + SymPy witness for Quantum-Information & Holographic Bounds: exact G-cancellation & Bekenstein-Hawking saturation, 2 T_H S_BH = M c^2, Landauer 300 K erasure, Margolus-Levitin & Lloyd 640 S_BH^2 lock, KSS viscosity floor, and QOU discrete horizon-cell density 4 / S_cell(q0).",
+  "auditOnly": "docs/audits/2026-12-25-master-bekenstein-kss-landauer-and-margolus-levitin-bounds.md",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "external_gravity_inputs_used": false,
+    "f26_drain_status": "HONESTLY_DRAINED_100PCT_G_FREE",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge",
+    "f29_wave2_substrate_bridge": "qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+    "f29_wave2_substrate_max_rel_err": "1.1625907e-25",
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "upstream_witnesses_verified": 4,
+    "upstream_certified_assertions_total": 60,
+    "sympy_exact_checks": {
+      "bekenstein_exact_schwarzschild_saturation": true,
+      "bekenstein_saturation_ratio_unity": true,
+      "hawking_bekenstein_2TH_SBH_eq_Mc2": true,
+      "bremermann_margolus_levitin_pi2_ratio": true,
+      "lloyd_bh_operations_640_SBH_squared": true,
+      "landauer_hawking_energy_bit_budget": true,
+      "exact_G_cancellation_all_4_horizon_ratios": true,
+      "planck_unit_G_free_entropy_4pi_Mhat_sq": true
+    },
+    "holographic_bounds_certification_85dps": {
+      "g_free_planck_unit_black_hole_locks_85dps": {
+        "unit_planck_Mhat_1": {
+          "M_over_M_Pl": "1.00000000000",
+          "R_s_over_l_Pl": "2.00000000000000000",
+          "S_BH_over_kB": "12.5663706143591730",
+          "N_QOU_horizon_cells": "5683.25856285673616",
+          "T_H_over_T_Pl": "0.0397887357729738339",
+          "t_evap_over_t_Pl": "16084.9543863797414",
+          "N_ops_Lloyd_total": "10240.0000000000000",
+          "saturation_ratio_S_BH_over_S_Bek": "1.000000000000000000000000",
+          "saturation_rel_res": "0e-115",
+          "first_law_rel_res": "0e-115",
+          "lloyd_640_rel_res": "0e-114",
+          "landauer_hawking_rel_res": "0e-114"
+        },
+        "stellar_scale_Mhat_1e38": {
+          "M_over_M_Pl": "1.00000000000e+38",
+          "R_s_over_l_Pl": "2.00000000000000000e+38",
+          "S_BH_over_kB": "1.25663706143591730e+77",
+          "N_QOU_horizon_cells": "5.68325856285673616e+79",
+          "T_H_over_T_Pl": "3.97887357729738339e-40",
+          "t_evap_over_t_Pl": "1.60849543863797414e+118",
+          "N_ops_Lloyd_total": "1.02400000000000000e+156",
+          "saturation_ratio_S_BH_over_S_Bek": "1.000000000000000000000000",
+          "saturation_rel_res": "0e-115",
+          "first_law_rel_res": "0e-114",
+          "lloyd_640_rel_res": "0e-114",
+          "landauer_hawking_rel_res": "0e-114"
+        },
+        "smbh_scale_Mhat_1e48": {
+          "M_over_M_Pl": "1.00000000000e+48",
+          "R_s_over_l_Pl": "2.00000000000000000e+48",
+          "S_BH_over_kB": "1.25663706143591730e+97",
+          "N_QOU_horizon_cells": "5.68325856285673616e+99",
+          "T_H_over_T_Pl": "3.97887357729738339e-50",
+          "t_evap_over_t_Pl": "1.60849543863797414e+148",
+          "N_ops_Lloyd_total": "1.02400000000000000e+196",
+          "saturation_ratio_S_BH_over_S_Bek": "1.000000000000000000000000",
+          "saturation_rel_res": "0e-115",
+          "first_law_rel_res": "0e-115",
+          "lloyd_640_rel_res": "0e-114",
+          "landauer_hawking_rel_res": "0e-114"
+        },
+        "QOU_S_cell_q0": "0.00884448277365904993774601929270",
+        "QOU_horizon_cells_per_nat_4_over_S_cell": "452.259346573995357116102666664"
+      },
+      "landauer_and_ultimate_laptop_85dps": {
+        "E_Landauer_300K_zJ": "2.870978885078723794504776",
+        "E_Landauer_300K_meV": "17.91924076380409748570067",
+        "nu_ML_1kg_ops_per_s": "5.425569958608528405030544e+50",
+        "nu_BB_1kg_ops_per_s": "5.354822914190094122031414e+51"
+      },
+      "kss_viscosity_bound_85dps": {
+        "eta_over_s_KSS_K_s": "6.078312359759455368288864e-13"
+      },
+      "g_free_radiation_and_holographic_scaling_85dps": {
+        "s0_CMB_over_kB_cm_inv3": "2891.220749821137899186382",
+        "S_CMB_per_1Gpc_radius_sphere_over_kB": "3.5581274242931784530e+86",
+        "S_dS_at_Rhat_1e61_over_kB": "3.1415926535897932385e+122",
+        "N_QOU_cells_at_Rhat_1e61": "1.4208146407141840394e+125"
+      },
+      "checks": {
+        "01_bekenstein_schwarzschild_exact_saturation_G_free": true,
+        "02_hawking_bekenstein_2TH_SBH_eq_Mc2_G_free": true,
+        "03_lloyd_640_SBH_sq_and_1kg_rate_5p426e50": true,
+        "04_landauer_300K_2p871zJ_17p92meV": true,
+        "05_kss_viscosity_bound_6p078e_13_exact_SI2019": true,
+        "06_qou_horizon_cell_density_and_G_free_entropy_scales": true
+      },
+      "all_6_checks_ok": true
+    },
+    "upstream_witness_audit": [
+      {
+        "path": "computations/standard_model/qou-substrate-thermo-and-qed-vacuum-bridge.witness.json",
+        "allPassed": true,
+        "assertions_passed": 12,
+        "assertions_total": 12,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "path": "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json",
+        "allPassed": true,
+        "assertions_passed": 20,
+        "assertions_total": 20,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "path": "computations/standard_model/black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json",
+        "allPassed": true,
+        "assertions_passed": 21,
+        "assertions_total": 21,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "path": "computations/standard_model/blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json",
+        "allPassed": true,
+        "assertions_passed": 7,
+        "assertions_total": 7,
+        "sha_present": true,
+        "ok": true
+      }
+    ],
+    "max_identity_residual": "0",
+    "max_flint_arb_rel_radius": "3.0715845e-115",
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "provenance_note": "Published theoretical bounds and observational astrophysical illustrations are strictly isolated here for post-hoc context and NEVER enter any QOU prediction, parameter, or assertion. All probe calculations above are 100% G-free (exact SI-2019 h, c, e, k_B, dimensionless Planck-unit ratios, and QOU's q0 = proton-pinned skein parameter). Converting astrophysical masses (1 M_sun, M87*) or the Hubble radius into Planck units requires external CODATA 2022 Newton's constant and IAU 2015 solar parameter, which belong to conj:gravitational-coupling-fefferman (F26) and are NOT used in this probe.",
+      "citations": [
+        {
+          "id": "Bekenstein_1981",
+          "reference": "J. D. Bekenstein, Phys. Rev. D 23, 287 (1981)",
+          "bound": "S / E <= 2 pi k_B R / (hbar c); saturated identically by Schwarzschild horizons (G cancels)"
+        },
+        {
+          "id": "Hawking_1975",
+          "reference": "S. W. Hawking, Commun. Math. Phys. 43, 199 (1975)",
+          "bound": "S_BH = k_B A / (4 l_Pl^2), 2 T_H S_BH = M c^2 (G cancels identically in dimensionless ratio)"
+        },
+        {
+          "id": "KSS_2005",
+          "reference": "P. Kovtun, D. T. Son, and A. O. Starinets, Phys. Rev. Lett. 94, 111601 (2005)",
+          "bound": "eta / s >= hbar / (4 pi k_B) = 6.078312e-13 K*s",
+          "fluid_benchmarks_ratio_to_KSS": {
+            "RHIC_LHC_QGP_approx": "1.5",
+            "liquid_4He_near_lambda_approx": "8.8",
+            "water_300K_approx": "380"
+          }
+        },
+        {
+          "id": "Landauer_1961",
+          "reference": "R. Landauer, IBM J. Res. Dev. 5, 183 (1961)",
+          "bound": "E_erase >= k_B T ln 2 (2.871 zJ = 17.92 meV at T = 300 K; exact SI-2019)"
+        },
+        {
+          "id": "Margolus_Levitin_1998_Lloyd_2000",
+          "reference": "N. Margolus and L. B. Levitin, Physica D 120, 188 (1998); S. Lloyd, Nature 406, 1047 (2000)",
+          "bound": "nu_ML = 2 E / (pi hbar) = 5.42557e50 ops/s for 1 kg; pi^2 k_B^2 nu_ML t_evap = 640 S_BH^2 (G cancels)"
+        },
+        {
+          "id": "Egan_Lineweaver_2010",
+          "reference": "C. A. Egan and C. H. Lineweaver, Astrophys. J. 710, 1825 (2010)",
+          "observational_cosmic_entropy_illustrations_over_kB": {
+            "S_CMB_observable_universe_approx": "3.1e88",
+            "S_SMBH_observable_universe_approx": "3.1e104",
+            "S_deSitter_cosmic_event_horizon_approx": "2.6e122",
+            "solar_mass_BH_illustration_S_BH_over_kB_approx": "1.05e77",
+            "M87_star_6p5e9_Msun_illustration_S_BH_over_kB_approx": "4.4e96",
+            "note": "Illustrative literature orders of magnitude only; mapping kg/m to Planck units uses external gravity scale."
+          }
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

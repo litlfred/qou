@@ -107,8 +107,10 @@ export default chapter({
         "tannaka-dual",
         "simple-objects-V",
         "hochschild-homology",
+        "hochschild-homology-low-degrees",
         "grothendieck-group-of-a-qou",
         "chern-character",
+        "chern-character-dimension-factorisation",
       ],
     }),
 
@@ -138,6 +140,7 @@ export default chapter({
         "categorical-connection-exists",
         "categorical-connection-exists-proof",
         "categorical-connection-exists-braided",
+        "categorical-connection-exists-braided-proof",
         "categorical-connection-unique",
         "categorical-connection-unique-proof",
         "categorical-module-connection",

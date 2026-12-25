@@ -224,7 +224,10 @@ def main() -> int:
                    "non-negative cone is unbounded so a free fit exists, but "
                    "the principled Wigner-SU(4) weight is not it.")),
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates T/He-3 Pauli-Young delta_lambda sign test from proton-anchored chi-tritium/chi-helium-3 witnesses",
+    })
     print(f"\nWitness: {out}")
     return 0
 

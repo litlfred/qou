@@ -19,14 +19,14 @@ open Polynomial
 
 namespace RiemannRoch
 
-section model
-
-variable {K : Type*} [Field K] {F : Type*} [Field F] [Algebra K F]
-
-theorem cyclo_five {ζ : K} (hζ : IsPrimitiveRoot ζ 5) :
+theorem cyclo_five {K : Type*} [CommRing K] [IsDomain K] {ζ : K} (hζ : IsPrimitiveRoot ζ 5) :
     1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0 := by
   have h := hζ.geom_sum_eq_zero (by norm_num)
   simpa [Finset.sum_range_succ] using h
+
+section model
+
+variable {K : Type*} [Field K] {F : Type*} [Field F] [Algebra K F]
 
 /-- A solution in which one eigen-coordinate dominates is a constant point. -/
 theorem isAlgebraic_ratio (h5 : (5 : F) ≠ 0) (ζ : K) {z : Fin 5 → F} (n : ℕ) (u : F)

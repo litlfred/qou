@@ -27,7 +27,9 @@ def csGramDetRatio {K : Type*} [Field K] (Gcl Gq : Matrix n n K) : K :=
 invertible change of basis. -/
 theorem csGramDetRatio_congr {K : Type*} [Field K]
     (B Gcl Gq : Matrix n n K) (hB : B.det ≠ 0) :
-    csGramDetRatio (Bᵀ * Gcl * B) (Bᵀ * Gq * B) = csGramDetRatio Gcl Gq :=
-  gramDetRatio_congr_invariant B Gcl Gq hB
+    csGramDetRatio (Bᵀ * Gcl * B) (Bᵀ * Gq * B) = csGramDetRatio Gcl Gq := by
+  unfold csGramDetRatio
+  simp only [det_mul, det_transpose]
+  rw [mul_div_mul_right _ _ hB, mul_div_mul_left _ _ hB]
 
 end QOU.Archimedean

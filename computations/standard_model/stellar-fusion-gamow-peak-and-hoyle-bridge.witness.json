@@ -1,0 +1,299 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:35.148807+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge (SymPy exact checks)"
+    },
+    {
+      "name": "gamow_peak_cube_law_and_width_identities_below_1e_minus_95",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.gamow_peak_variational_stationarity_cube_law"
+    },
+    {
+      "name": "gamow_energy_strict_charge_mass_ordering_pp_lt_aa_lt_cno",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.gamow_energy_quadratic_charge_scaling"
+    },
+    {
+      "name": "cno_strictly_dominates_pp_gamow_peak_barrier_and_exponent",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.cno_dominates_pp_gamow_peak_and_exponent"
+    },
+    {
+      "name": "solar_pp_gamow_peak_around_5p94_keV_and_gentle_exponent_3p7",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Solar core (T_c = 1.57e7 K) pp Gamow peak and temperature exponent at QOU Form C alpha"
+    },
+    {
+      "name": "solar_cno_gamow_peak_around_26p8_keV_and_steep_exponent_19",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Solar core (T_c = 1.57e7 K) 14N(p,gamma)15O Gamow peak and temperature exponent"
+    },
+    {
+      "name": "solar_core_proton_lifetime_from_qou_S11_in_Gyr_regime",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Solar-core proton fusion lifetime from QOU #18972 S_11(0) and Form C alpha"
+    },
+    {
+      "name": "pp_chain_positron_annihilation_4me_shift_exact",
+      "computed": "0e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.pp_chain_total_vs_bare_q_value_positron_annihilation"
+    },
+    {
+      "name": "pp_chain_q_values_bare_24p69_and_total_26p73_MeV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.pp_chain_exothermic_binding_positivity"
+    },
+    {
+      "name": "solar_irradiance_1AU_in_1360_to_1362_W_per_m2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "IAU 2015 exact L_sun / (4 pi AU^2) solar constant"
+    },
+    {
+      "name": "bahcall_luminosity_sum_rule_closure_below_1e_minus_95",
+      "computed": "0e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.bahcall_luminosity_sum_rule_positivity"
+    },
+    {
+      "name": "bahcall_subdominant_channels_strictly_reduce_pp_flux_below_pure_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.bahcall_subdominant_channels_reduce_pp_flux"
+    },
+    {
+      "name": "solar_neutrino_luminosity_fraction_2_to_3_percent",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.bahcall_neutrino_luminosity_fraction_bound"
+    },
+    {
+      "name": "triple_alpha_q_value_around_7p275_MeV_below_hoyle_7p654_MeV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.triple_alpha_q_value_and_hoyle_threshold_identity"
+    },
+    {
+      "name": "hoyle_resonance_above_3alpha_threshold_around_379_keV",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 12C(0_2^+) Hoyle state threshold energy Delta E_Hoyle = E_x - Q_3alpha"
+    },
+    {
+      "name": "hoyle_resonant_exponent_around_41_at_T8_eq_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.hoyle_resonant_temperature_exponent_identity"
+    },
+    {
+      "name": "hoyle_exponent_strictly_decreasing_with_rising_temperature",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.hoyle_exponent_monotone_decreasing_with_temperature"
+    },
+    {
+      "name": "hoyle_50keV_boltzmann_anthropic_sensitivity_exceeds_300x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exponential Boltzmann sensitivity exp(50 keV / k_B T_8) at helium ignition"
+    },
+    {
+      "name": "burning_regime_sensitivity_ladder_pp_lt_cno_lt_triple_alpha",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.burning_regime_sensitivity_ladder"
+    },
+    {
+      "name": "stellar_burning_energy_ladder_exact_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StellarFusionGamowPeakAndHoyleBridge.stellar_burning_energy_ladder"
+    },
+    {
+      "name": "wave17_substrate_bridge_gamow_and_hoyle_cross_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.gamow_saddle_stationarity_cleared"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 11,
+  "computation": "stellar-fusion-gamow-peak-and-hoyle-bridge",
+  "scriptFile": "stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py",
+  "scriptHash": "b0cc881c1803",
+  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py"
+  },
+  "description": "Wave-22 zero-fit Standard Solar Model Gamow Peak (pp vs CNO), Bahcall Solar Luminosity-Neutrino Sum Rule & Triple-Alpha 12C Hoyle State Resonance Bridge (105/85-dps)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.StellarFusionGamowPeakAndHoyleBridge",
+    "qou_substrate_continuum_bridge_provenance": {
+      "wave": "F29 Wave 17",
+      "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+      "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+      "pp_E0_rel_diff_vs_qou_substrate": "3.9281880531038712770e-12",
+      "hoyle_nu_T8_1_rel_diff_vs_qou_substrate": "1.8079302261360837741e-11"
+    },
+    "sympy_stage_t2_defects": {
+      "gamow_peak_variational_identities_defect": 0,
+      "pp_positron_annihilation_4me_defect": 0,
+      "triple_alpha_hoyle_identities_defect": 0
+    },
+    "qou_zero_fit_inputs_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_inv_FormC_from_18950": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "S11_0_qou_1e25_MeV_b_from_18972": "3.94799415297843537340194354441"
+    },
+    "pillar1_gamow_peaks_and_solar_rate_85dps": {
+      "T_sun_core_K": "1.57e7",
+      "kT_sun_core_keV": "1.352921322134000000000000000000000000000000000000000000000000000000000000000000000000",
+      "pp_chain": {
+        "E_G_keV": "493.1274764991933182732996396246720633498482314734571491016240300210429263780753244177",
+        "E_0_keV": "6.088095144987070688383828617685653417059201095689613162120815805976453166092049686350",
+        "Delta_E_0_keV": "6.627906148131949963779401585023823856976061346908266649226974695150307442839650406982",
+        "tau": "13.49988734463320636539619574425915509479040977400378687848482291582392048926237834360",
+        "nu_exponent": "3.833295781544402121798731914753051698263469924667928959494940971941306829754126114534",
+        "sigma_v_core_cm3_per_s": "1.41124936198926255727995058244e-43",
+        "tau_p_core_Gyr_at_np_3e25": "7.484641780897411659139117"
+      },
+      "cno_14N_p_gamma": {
+        "E_G_MeV": "45.08269134201513827990405455511704248650968021107350706894515356989324811277487196284",
+        "E_0_keV": "27.42615810791579256568933695689415959211904114815099706379464604015970442010698264116",
+        "Delta_E_0_keV": "14.06753882068787144654152790687342837240496809433097883491910453737614392353140515913",
+        "tau": "60.81541696302581579390804482738339219513590376418413789104527369040832263992231818025",
+        "nu_exponent": "19.60513898767527193130268160912779739837863458806137929701509123013610754664077272675"
+      },
+      "alpha_alpha_at_T8_eq_1": {
+        "E_G_MeV": "31.34396830208666211426577554374802466729631725023709683859755006875754309959601464146",
+        "E_0_keV": "83.48592345159312773566865661417753531556528746742640456357880464578356729943341863550",
+        "tau": "29.06441734814031649864790500689499803944055267086167076576693430628872223583039324568",
+        "nu_exponent": "9.021472449380105499549301668964999346480184223620556921922311435429574078610131081892"
+      }
+    },
+    "pillar2_bahcall_luminosity_sum_rule_85dps": {
+      "Q_pp_bare_MeV": "24.68702696742026163640000000000000000000000000000000000000000000000000000000000000000",
+      "Q_pp_total_MeV": "26.73102277018026163640000000000000000000000000000000000000000000000000000000000000000",
+      "S_sun_1AU_W_per_m2": "1361.166465408575451158934786914227693306800969109408722420888131801271255554180397230",
+      "Phi_pp_pure_ceiling_cm2_s": "64850390919.61260272665007636220710641652933144577799210265120973899279728059808847847",
+      "Phi_pp_sumrule_cm2_s": "59530962440.01749075081460155849605036699054177189160822741175403529582429892061520170",
+      "neutrino_luminosity_fraction": "0.0234867041243961123991013679817"
+    },
+    "pillar3_triple_alpha_hoyle_state_85dps": {
+      "Q_3alpha_MeV": "7.274747617739215090800000000000000000000000000000000000000000000000000000000000000000",
+      "E_x_Hoyle_0p2_MeV": "7.65407000000000",
+      "Delta_E_Hoyle_keV": "379.3223822607849092000000000000000000000000000000000000000000000000000000000000000000",
+      "boltzmann_50keV_sensitivity_factor_T8_1": "331.0465701748838495747214",
+      "by_T8": {
+        "T8_1.00": {
+          "T_K": "100000000.000000",
+          "kT_keV": "8.617333262000000000000000",
+          "dE_Hoyle_over_kT": "44.01853458928984719588532",
+          "nu_3alpha": "41.01853458928984719588532"
+        },
+        "T8_1.50": {
+          "T_K": "150000000.000000",
+          "kT_keV": "12.92599989300000000000000",
+          "dE_Hoyle_over_kT": "29.34568972619323146392355",
+          "nu_3alpha": "26.34568972619323146392355"
+        },
+        "T8_2.00": {
+          "T_K": "200000000.000000",
+          "kT_keV": "17.23466652400000000000000",
+          "dE_Hoyle_over_kT": "22.00926729464492359794266",
+          "nu_3alpha": "19.00926729464492359794266"
+        }
+      }
+    },
+    "comparison_boundary_observational": {
+      "note": "External Borexino and Standard Solar Model benchmarks strictly isolated from assertions.",
+      "Borexino_2018_Phi_pp_cm2_s": "6.1 +/- 0.5 (+0.3/-0.5) e10 (Nature 562 505 2018)",
+      "Phi_pp_sumrule_pull_vs_Borexino_sigma": "-0.293807511996502",
+      "SSM_B16_GS98_Phi_pp_cm2_s": "5.98e10 (Vinyoles et al. ApJ 835 202 2017)",
+      "Borexino_2020_CNO_flux_cm2_s": "7.0 (+3.0/-2.0) e8 (Nature 587 577 2020)",
+      "Adelberger_2011_S11_0_MeV_b": "4.01 +/- 0.04 e-25 (RMP 83 195 2011)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

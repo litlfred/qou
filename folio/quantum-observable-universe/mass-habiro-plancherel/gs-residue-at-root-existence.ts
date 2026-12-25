@@ -10,7 +10,7 @@ export default conjecture({
   },
   cites: ["habiro2004cyclotomic"],
   uses: [
-    "conj:gs-graded-markov-trace-existence",
+    "prop:graded-trace-block-sum",
     "def:habiro-ring",
   ],
   computation: {

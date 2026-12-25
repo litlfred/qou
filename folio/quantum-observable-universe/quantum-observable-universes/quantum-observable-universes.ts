@@ -64,7 +64,7 @@ export default chapter({
           ],
         }),
         section({
-          title: "The aether parameter",
+          title: "The aether deformation parameter",
           label: "sec:aether-parameter",
           renamedFrom: ["sec:substrate-parameter"],
           blocks: [
@@ -169,7 +169,7 @@ export default chapter({
 
     // ── Substrate parameter ───────────────────────────────────────────
     section({
-      title: "Braiding eigenvalues and the aether parameter",
+      title: "Braiding eigenvalues and the aether deformation parameter",
       // The label sec:aether-parameter moved with def:aether-parameter to
       // Chapter 1 (reading-order drain, owner card 2026-12-14).
       label: "sec:aether-braiding-eigenvalues",
@@ -285,6 +285,8 @@ export default chapter({
         "r-matrix-braiding",
         "markov-trace-ring-level",
         "markov-trace-ring-level-proof",
+        "markov-trace-ring-level-unique",
+        "markov-trace-ring-level-unique-proof",
         "markov-axioms-primitive",
         "jones-markov-trace",
         "jones-markov-trace-proof",
@@ -360,6 +362,11 @@ export default chapter({
         "rigid-dualizing-examples-proof",
         "rees-rigid-dual",
         "rees-rigid-dual-proof",
+        "graded-dualizing-complexes",
+        "balanced-dualizing-rigid",
+        "balanced-dualizing-rigid-proof",
+        "rees-dualizing-complex",
+        "rees-dualizing-complex-proof",
         "van-den-bergh-duality-oq-su2",
         "van-den-bergh-duality-oq-su2-proof",
         "reeb-epsilon",
@@ -502,6 +509,7 @@ export default chapter({
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-proof",
         "categorical-lichnerowicz-dolbeault",
+        "dolbeault-twist-cancellation",
       ],
     }),
 
@@ -772,6 +780,7 @@ export default chapter({
         "degree-max-plus-homomorphism",
         "degree-max-plus-homomorphism-proof",
         "dequantised-action",
+        "dequantised-action-max-plus",
         "least-action-principle",
         "max-plus-composition",
         "max-plus-composition-proof",
@@ -853,6 +862,8 @@ export default chapter({
         "braiding-naturality-simplicity-and-euler-divided-powers",
         "braiding-naturality-simplicity-and-euler-divided-powers-proof",
         "braiding-naturality-simplicity-and-euler-divided-powers-comparison",
+        "fundamental-object-simple-observable-quotient",
+        "fundamental-object-simple-observable-quotient-proof",
       ],
     }),
   ],

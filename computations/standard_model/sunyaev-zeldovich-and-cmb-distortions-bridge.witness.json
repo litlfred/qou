@@ -1,0 +1,220 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T09:28:22.697442+00:00",
+  "commitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_all_9_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge (exact SymPy ring & Kompaneets antiderivatives)"
+    },
+    {
+      "name": "tsz_null_extrema_redshift_and_ksz_cross_residuals",
+      "computed": "3.3265311e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-102",
+      "source": "110-dps Newton roots x_0, x_min, x_max, c_mu lock, z-invariance, and optical-depth-free kSZ/tSZ relation"
+    },
+    {
+      "name": "tsz_null_bracket_sign_flip_and_band_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "7/2 < x_0 < 4 (217.506 GHz), -2 < g(x_min) < 0 < g(x_max), 150 GHz decrement vs 220/353 GHz increment"
+    },
+    {
+      "name": "kompaneets_photon_conservation_and_4y_exact_zeta_lock",
+      "computed": "4.1595369e-111",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact closed-form antiderivative boundary vanishing (Delta n_gamma = 0) & J_4/I_3 = 4*Gamma(4)*zeta(4)/(pi^4/15) = 4"
+    },
+    {
+      "name": "upstream_q0_and_19056_cmb_anchors_exact_85dps",
+      "computed": "3.7924462e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-83",
+      "source": "Exact 85-dps consistency with heavy-quark q0 and #19056 CMB zeta(3), u_gamma0"
+    },
+    {
+      "name": "flint_arb_vs_mpmath_110dps_all_observables",
+      "computed": "4.4467095e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-102",
+      "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 34 observables (max_rad=8.23362e-113)"
+    },
+    {
+      "name": "f29_wave10_substrate_sz_continuum_bridge_cross_certified",
+      "computed": "2.43911603221e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certification of x_0, nu_0, c_mu, mu/y against QOUSubstrateMultiscaleAndSZContinuumBridge 85-dps witness"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 61,
+  "computation": "sunyaev-zeldovich-and-cmb-distortions-bridge",
+  "scriptFile": "sunyaev_zeldovich_and_cmb_distortions_probe.py",
+  "scriptHash": "48f69fad6a07",
+  "scriptCommitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/sunyaev_zeldovich_and_cmb_distortions_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/sunyaev_zeldovich_and_cmb_distortions_probe.py"
+  },
+  "description": "Wave-39 110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge: universal tSZ null (x_0 = 3.830016, nu_0 = 217.506 GHz), tSZ intensity extrema (128.653 / 369.774 GHz), Kompaneets photon-number conservation & 4y energy lock, exact Bose-Einstein mu constant c_mu = 1.400657, redshift invariance, and Coma-cluster tSZ/kSZ null isolation.",
+  "auditOnly": "docs/audits/2026-12-25-wave39-sunyaev-zeldovich-and-cmb-distortions.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMultiscaleAndSZContinuumBridge",
+    "f29_wave10_substrate_bridge": {
+      "witness": "computations/standard_model/qou-substrate-multiscale-and-sz-continuum-bridge.witness.json",
+      "max_rel_diff_vs_wave10_substrate": "2.43911603221e-85"
+    },
+    "precision_config": {
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "n_cross_certified_observables": 34,
+      "max_flint_vs_mpmath_rel_diff": "4.4467095e-110",
+      "max_flint_rel_radius": "8.2336177e-113"
+    },
+    "sympy_stage_t2_defects": {
+      "tsz_cleared_numerator_identity": 0,
+      "tsz_polynomial_null_certificate": 0,
+      "tsz_rj_floor_identity": 0,
+      "kompaneets_photon_conservation_antideriv": 0,
+      "kompaneets_4y_energy_antideriv": 0,
+      "mu_distortion_cleared_coefficient": 0,
+      "equal_energy_y_vs_mu_lock": 0,
+      "ksz_tsz_optical_depth_cancellation": 0,
+      "tsz_redshift_invariance_defect": 0
+    },
+    "qou_zero_fit_anchors_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "T0_CMB_from_19056_K": "2.72548",
+      "nu_unit_kBT0_over_h_GHz": "56.78978868824683360770033501682743277325550198106490013541435265366153722353814802278",
+      "I0_CMB_MJy_per_sr": "270.0569617373434326412798799783934478694626112628263028747261025483538251850776037878",
+      "zeta_3": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186",
+      "u_gamma0_J_per_m3": "0.00000000000004174678380800375443325836512904894976586942543002382643001954835275158212743513946418",
+      "m_e_c2_from_18978_keV": "510.9989506682226983210548495097882736553852236498162600454609630023703649761750563923",
+      "sigma_T_from_18978_m2": "0.00000000000000000000000000006652458705364380140722819676142452394995985712353670933509310930625952452450134728003"
+    },
+    "pillar1_tsz_universal_null_and_extrema_85dps": {
+      "x0_universal_null": "3.830016096309074962706006122009631301146725137571857972227494693282712475252634619559",
+      "nu0_universal_null_GHz": "217.5058047819764005594278910844973758597068718910535323835626223325760502617381177041",
+      "lam0_universal_null_mm": "1.378319343249280838246011973475827837755351256781165705129161230470981611660188888671",
+      "g_at_x0_residual": "0.0",
+      "xmin_peak_decrement": "2.265424868751605226277443466878137138453124574264764078751258550313545219082944471223",
+      "nu_min_peak_decrement_GHz": "128.6529995855029781544204560134960878214298786784759178065984102845269657301880291675",
+      "g_at_xmin": "-1.209880788352362673334832224018117641424895537778442430337342777924045615768052039215",
+      "f_SZ_at_xmin": "-4.117714198492281228918655125974417899797066106782023007074117615236198853586122286332",
+      "xmax_peak_increment": "6.511269888163885118353979515011825110369117823931802017993513041202802989210180247618",
+      "nu_max_peak_increment_GHz": "369.773641040971628421636415718994417301532040176623657021200738683275322104439473484",
+      "g_at_xmax": "2.530657896979434672742558807781925528313280466642888054416906691104273504046715854946",
+      "f_SZ_at_xmax": "6.782344446171778654992710246950202203966059017457756927170252022269740781750221064012",
+      "redshift_invariance_max_rel_res": "0.0",
+      "cmb_telescope_bands": {
+        "Planck_LFI_30GHz": {
+          "nu_GHz": "30.0",
+          "x": "0.5282639835955011133587293172246161011280301874252544280452718050722462528046132885915",
+          "g_x": "-1.953704422314891257125065069145323639381902765929481672409725900279839604736429952854",
+          "f_SZ_x": "-0.5327023665708629676042762369665752029944798956422079790262769633403520926263707766187"
+        },
+        "ACT_SPT_90GHz": {
+          "nu_GHz": "90.0",
+          "x": "1.584791950786503340076187951673848303384090562275763284135815415216738758413839865774",
+          "g_x": "-1.597941920033979347596476795700136126917558294517772338166718841186645617497526960542",
+          "f_SZ_x": "-3.269180593212077827294449851665331871197329115288539789939278667179401245069046267326"
+        },
+        "ACT_SPT_150GHz": {
+          "nu_GHz": "150.0",
+          "x": "2.641319917977505566793646586123080505640150937126272140226359025361231264023066442957",
+          "g_x": "-0.9533120232655378837167958889136370304703027204003163006431733633424131214880093660375",
+          "f_SZ_x": "-3.833776646046921150474199761208457589188962942985104086339988351091997311122068902316"
+        },
+        "SPT_ACT_220GHz": {
+          "nu_GHz": "220.0",
+          "x": "3.873935879700341497964014992980518074938888041118532472331993237196472520567164116338",
+          "g_x": "0.03832443988168123994478970197043676960025003971569845116288889206163579557416372295324",
+          "f_SZ_x": "0.1870220617130806240026933882687484644471420723522996374811930812374872267180153525688"
+        },
+        "Planck_HFI_353GHz": {
+          "nu_GHz": "353.0",
+          "x": "6.21590620697372976718771496600964945660648853870382710333269823968343090800094969576",
+          "g_x": "2.240787274637805803006104112199666323142960075395015581103255638115189894702478743481",
+          "f_SZ_x": "6.708436818339011510376367968654412436921173751670946427190542514420085398891075963601"
+        }
+      }
+    },
+    "pillar2_kompaneets_4y_and_mu_distortion_85dps": {
+      "kompaneets_antideriv_boundary_err": "4.1595369e-111",
+      "kompaneets_4y_exact_ratio_J4_over_I3": "4.0",
+      "kompaneets_4y_exact_rel_err": "8.3163278e-112",
+      "c_mu_exact_9pi4z3_over_2pi6m810z3sq": "1.400657325539940401659198173640587775485337844182793590503847439827646720674553120265",
+      "mu_over_y_at_equal_energy_injection": "5.602629302159761606636792694562351101941351376731174362015389759310586882698212481061",
+      "firas_95CL_y_bound_du_over_u": "0.00006",
+      "firas_95CL_mu_bound_du_over_u": "0.00006425554513507137454261971240290148473746494681023109096791254770303102868170088172796"
+    },
+    "pillar3_coma_cluster_tsz_and_ksz_benchmark_85dps": {
+      "kB_Te_Coma_keV": "8.2",
+      "tau_e_Coma": "0.0062",
+      "v_pec_Coma_km_s": "500.0",
+      "y_Coma": "0.00009949139804204605418584494626803627867730465597236266230278025953981497075776299940823",
+      "dT_RJ_Coma_uK": "-542.3236310712713595248733683092150336188405875191099777059630835411498130017357992543",
+      "dT_tSZ_150GHz_Coma_uK": "-258.5018190006334131074455588505259652952627036082954152345108213973761510155905644343",
+      "dT_tSZ_353GHz_Coma_uK": "607.6159456199365042143066570770284935704129131342041232832280559529028316767129659284",
+      "dT_kSZ_Coma_uK": "-28.18279037560044289039452753678012807113379750200386962369813853022279833337234921367",
+      "ksz_over_tsz_cross_identity_rel_res": "0.0"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Published Sunyaev-Zel'dovich (1972), COBE/FIRAS (Fixsen et al. 1996), Planck 2013 Coma, and ACT/SPT benchmarks recorded strictly for zero-fit comparison; NEVER asserted.",
+      "tSZ_null_literature_GHz": "217.5 GHz (exact x_0 = 3.830016 -> 217.506 GHz at T_0 = 2.72548 K)",
+      "tSZ_extrema_literature_GHz": "128.65 GHz decrement / 369.77 GHz increment",
+      "COBE_FIRAS_95CL_bounds": "|y| < 1.5e-5 (Delta u/u < 6.0e-5), |mu| < 9.0e-5 (Delta u/u < 6.43e-5)",
+      "Planck_2013_Coma_y0": "~1.0e-4 - 1.2e-4 (central Compton y parameter)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}
