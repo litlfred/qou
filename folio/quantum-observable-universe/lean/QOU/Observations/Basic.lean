@@ -22,10 +22,9 @@ base + Conway class"):
 - `SurrealField K` — adds `birthday_natCast` and Conway simplicity: the full
   Conway structure, whose intended model is `𝐍𝐨`.
 
-We **do not construct** `K` here.  Mathlib's surreal-numbers
-development (`SetTheory.Surreal.Basic`) does not yet expose a
-real-closed-field witness; the actual `K = 𝐍𝐨` carrier is
-axiomatised pending that development.
+The model `K = 𝐍𝐨` is constructed in `QOU/Transcendental/Observations/ConwaySurrealField.lean`,
+on the surreal numbers of Mathlib (`MathlibExt/SurrealNumbers/`: field, birthday, simplicity, sign
+expansions).
 
 This module is the foundation for everything else in
 `AppendixSurreals/`.
@@ -90,23 +89,20 @@ class BirthdayField (K : Type u) extends SurrealBase K where
   /-- Birthday is bounded under sum by ordinal natural-sum. -/
   birthday_add_le : ∀ x y : K,
     birthday (x + y) ≤ Ordinal.nadd (birthday x) (birthday y)
-  /-- Birthday of a dyadic midpoint is bounded by the natural-sum
-      of its parents' birthdays plus one.
+  /-- The birthday of the midpoint of two numbers **with finite birthdays** is bounded by the
+      natural sum of their birthdays plus one.
 
-      This is exactly Conway's `{L | R}` recipe: the midpoint
-      `(x + y) / 2` is born one day after the deepest of `x, y`.
-      The bound is genuinely independent of `birthday_add_le`: the
-      additive bound gives only upper bounds on `birthday (x + y)`
-      (hence lower bounds on summands), whereas this asks for an
-      upper bound on a *strictly earlier* surreal.
+      The condition is needed: in `𝐍𝐨`, `ω / 2` is born on day `ω · 2`, later than
+      `b(0) ♯ b(ω) + 1 = ω + 1` (`MathlibExt.SurrealNumbers.birthday_omega_half`). For finite
+      birthdays the bound is `QOU.AppendixSurreals.birthday_half_add_le`. It does not follow
+      from `birthday_add_le`, which bounds the birthday of a sum and not of a half.
 
       **Narrow kernel rationale.**  Every caller in the surreals
       appendix that reasons about halving does so in the form
       `(parent₁ + parent₂) / 2` (Gonshor sign-sequence step,
       dyadic refinement).  A standalone `birthday (x / 2)` axiom
-      would assert more than callers need; this combined form is
-      exactly the Conway midpoint recipe and nothing more. -/
-  birthday_avg_le : ∀ x y : K,
+      would assert more than callers need. -/
+  birthday_avg_le : ∀ x y : K, birthday x < Ordinal.omega0 → birthday y < Ordinal.omega0 →
     birthday ((x + y) / 2) ≤ Ordinal.nadd (birthday x) (birthday y) + 1
   /-- Real numbers have birthday at most ω. -/
   birthday_ofReal_le_omega : ∀ r : ℝ, birthday (ofReal r) ≤ Ordinal.omega0
@@ -122,8 +118,9 @@ class BirthdayField (K : Type u) extends SurrealBase K where
       lies on the same side of `z` as of `x`, then `z ≠ x` is born after `x`
       (the dyadic `ℝ*` birthday satisfies the first axiom and fails this one).
 
-    We axiomatise rather than construct: the intended model is `K = 𝐍𝐨`, which mathlib
-    does not yet expose as a `LinearOrderedField`.  Neither `ℝ*` birthday above is a
+    Conway's surreal numbers `𝐍𝐨`, with their birthday, are an instance
+    (`QOU.AppendixSurreals.surrealFieldConway` in
+    `QOU/Transcendental/Observations/ConwaySurrealField.lean`).  Neither `ℝ*` birthday above is a
     model; whether some other birthday on `ℝ*` is one is not addressed here.  Results
     that need only the ordered field, `ofReal` and `ω` are stated over `SurrealBase` and
     apply to `ℝ*`; lower bounds on the birthday are in `ConwayBirthday.lean`.
@@ -134,9 +131,10 @@ class SurrealField (K : Type u) extends BirthdayField K where
   /-- Conway: the natural number `n` is born on day `n`. -/
   birthday_natCast : ∀ n : ℕ, birthday ((n : ℕ) : K) = (n : Ordinal)
   /-- **Conway simplicity.**  For `x ≠ z`: if every `y` born before `x` lies on the same
-      side of `z` as of `x`, then `z` is born after `x`. -/
+      side of `z` as of `x`, then `z` is born after `x`.  Both sides are needed: at `x = 1/2`,
+      `z = 1` every older `y` satisfies `y < x ↔ y < z`, and `1` is born before `1/2`. -/
   simplicity : ∀ x z : K, x ≠ z →
-    (∀ y : K, birthday y < birthday x → (y < x ↔ y < z)) →
+    (∀ y : K, birthday y < birthday x → (y < x ↔ y < z) ∧ (x < y ↔ z < y)) →
     birthday x < birthday z
 
 /-- Coerce a real into a `SurrealBase` field. -/
@@ -312,7 +310,7 @@ theorem IsInfinitesimal.mul_finite {x y : K}
       apply mul_le_mul hxlt.le hyn hy_nonneg hofReal_nonneg
     have heq_mul : SurrealField.ofReal (ε / n) * SurrealField.ofReal (n : ℝ)
                     = (SurrealField.ofReal ε : K) := by
-      rw [← map_mul]; congr 1; field_simp
+      rw [← map_mul]; congr 1; exact div_mul_cancel₀ _ hn_pos_real.ne'
     rw [heq_mul] at hlt
     -- Strict: |x * y| < ofReal ε.  We have |x * y| = |x| * |y| ≤ ofReal ε.
     -- Need to sharpen: since |x| < ofReal (ε / n) strictly and |y| ≤ ofReal n,

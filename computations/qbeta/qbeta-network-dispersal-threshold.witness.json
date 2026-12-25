@@ -472,16 +472,16 @@
   ],
   "verdict": "scope-(a) negative: on the nine-strand configuration graph with KMS (q^2u) weights, every mean first-passage time is a rational function of q of bounded degree, at most about 1.6e3 hbar/Lambda at q0 (21.5 orders short). A lifetime needs a suppression of roughly 10^24 that this dispersal model does not contain. A threshold picture needs a separate small factor (a weak coupling, or a barrier grown with strand number) that has to be derived. It cannot be put in by hand.",
   "weak_link_test": {
-    "Gamma_per_s": "0.00104198002659278",
-    "tau_n_bare_s_corpus": "959.711294342125",
+    "Gamma_per_s": "0.0010419800259674",
+    "tau_n_bare_s_corpus": "959.711294918133",
     "pi_u0_stationary": "0.000727210986749865",
     "A_leak_everywhere": {
-      "mean_absorption_s": "959.711294342125",
+      "mean_absorption_s": "959.711294918133",
       "ratio_to_tau_n_bare": "1.0",
       "rel_err_vs_PDG_pct": "9.2567503"
     },
     "B_leak_at_threshold_u0": {
-      "mean_absorption_s": "1319715.06458033",
+      "mean_absorption_s": "1319715.06537241",
       "ratio_to_tau_n_bare": "1375.11673808631",
       "rel_err_vs_PDG_pct": "150140.79"
     },

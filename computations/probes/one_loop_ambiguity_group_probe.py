@@ -83,6 +83,7 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "substrate"))
+from exact_algebraic import real_root_in  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
 set_compute_dps()
@@ -127,7 +128,7 @@ def det_j(M) -> mp.mpf:
 def main() -> int:
     import snappy
 
-    plastic = mp.findroot(lambda x: x ** 3 - x - 1, mp.mpf("1.3"))
+    plastic = real_root_in([1, 0, -1, -1], 1, 2).approx()  # exact: x^3 - x - 1
     results = {}
     print(f"1-loop |det J| ambiguity-group probe — dps={mp.mp.dps}, "
           f"bits_prec={BITS}, {N_TRIALS} retriangulations\n")

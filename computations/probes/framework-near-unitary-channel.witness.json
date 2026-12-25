@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:47:13.478470+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "computedAt": "2026-12-21T22:22:19.744392+00:00",
+  "commitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
   "assertions": [
     {
       "name": "framework_has_a_degenerate_point_at_q_eq_1",
@@ -24,26 +24,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 5,
   "computation": "framework-near-unitary-channel",
   "scriptFile": "framework_near_unitary_channel_probe.py",
-  "scriptHash": "7e2e52bd7a6c",
-  "scriptCommitSha": "5c7575637073a672ffa358213868498d9c14449f",
+  "scriptHash": "8d76985167ba",
+  "scriptCommitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -56,12 +57,12 @@
     "degenerate_point": {
       "relation": "sigma^2 = h sigma + 1, eigenvalues q and -1/q",
       "splitting": "h = q - 1/q",
-      "h_at_q0": "0.209060298795639315430846213129674943859757495263022562533407",
+      "h_at_q0": "0.209060298795639315430846213129674943859757495263024555381696",
       "degenerate_at": "q = 1",
       "analogue_of": "the 3S1/1S0 near-degeneracy at threshold (Wigner SU(4) nearly exact)"
     },
     "near_match_not_evidence": {
-      "h": "0.209060298795639315430846213129674943859757495263022562533407",
+      "h": "0.209060298795639315430846213129674943859757495263024555381696",
       "deficit_band": [
         "0.176078328963388269834943381580286368205500372203733065589413",
         "0.213173902952301541977629691220357310636631424838998135795812"

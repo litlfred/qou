@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Finiteness of the $T_{m,n}$ generator set",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
     "papers/quantum-observable-universe/blocks/prop-euler-char-stability",
     "papers/quantum-observable-universe/blocks/prop-s5-equivariant-torus-knots"
   ],

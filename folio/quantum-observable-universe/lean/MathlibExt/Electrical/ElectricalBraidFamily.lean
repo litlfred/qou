@@ -21,7 +21,8 @@ namespace MathlibExt.Electrical.BraidFamily
 
 /-- Lam–Pylyavskyy, Remark 4.1: the one-parameter family joining Lusztig's relation (`t = 0`)
 to the electrical braid relation (`t = 1`, their Theorem 4.1 (3)).
-Ref: [lam-pylyavskyy2015] Rem. 4.1, p. 7. Cited result: arxiv-1103.3475v3#remark:4.1 -/
+Ref: [lam-pylyavskyy2015] Rem. 4.1, p. 7. Cited result: arxiv-1103.3475v3#remark:4.1 (part; missing:
+the family outside this nilpotent realisation) -/
 theorem electrical_braid_deformed {k A : Type*} [CommRing k] [Ring A] [Algebra k A]
     (e f : A) (t : k) (he : e * e = 0) (hf : f * f = 0)
     (hefe : e * f * e = t • e) (hfef : f * e * f = t • f)

@@ -1,4 +1,4 @@
-**Evaluation at $q = q_0$.** At the aether parameter, the two sides of the crossover inequality of [the energy crossover](#rem:borromean-hopf-energy-crossover) evaluate to
+**Evaluation at $q = q_0$.** At the aether deformation parameter, the two sides of the crossover inequality of [the energy crossover](#rem:borromean-hopf-energy-crossover) evaluate to
 $$
   \tfrac{3}{2}(q_0 + q_0^{-1}) \approx \tfrac{3}{2} \times 2.0108 \approx 3.016,
   \qquad

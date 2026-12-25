@@ -115,30 +115,40 @@ def lw(c):
 
 
 def branch_points():
-    """The 6 branch points (disc_X = 0) of the color cubic, via deg-6 interpolation (no sympy)."""
-    def bcd(z):
-        return (z + 1, z ** 2 + z + 1, z ** 3 + z ** 2 + z + 1)
+    """The 6 branch points (disc_X = 0) of the color cubic.
+
+    disc_X is a degree-6 Z-polynomial in z; its coefficients are recovered
+    EXACTLY by interpolation through the integer nodes -3..3 in Fractions (was a
+    float Vandermonde solve), and its roots are exact CRootOf cuts with rational
+    isolating rectangles (exact_algebraic, bean qou-y3xi; was mp.polyroots)."""
+    from fractions import Fraction
+    from exact_algebraic import all_roots_mp
 
     def disc(z):
-        b, c, d = bcd(z)
-        a = mp.mpf(1)
-        return 18 * a * b * c * d - 4 * b ** 3 * d + b ** 2 * c ** 2 - 4 * a * c ** 3 - 27 * a ** 2 * d ** 2
+        b, c, d = z + 1, z ** 2 + z + 1, z ** 3 + z ** 2 + z + 1
+        return 18 * b * c * d - 4 * b ** 3 * d + b ** 2 * c ** 2 - 4 * c ** 3 - 27 * d ** 2
 
-    nodes = [mp.mpf(k) - 3 for k in range(7)]
-    V = mp.matrix(7, 7)
-    rhs = mp.matrix(7, 1)
-    for i, zn in enumerate(nodes):
-        for j in range(7):
-            V[i, j] = zn ** j
-        rhs[i, 0] = disc(zn)
-    coef = mp.lu_solve(V, rhs)
-    return mp.polyroots([coef[6 - k, 0] for k in range(7)])
+    nodes = [k - 3 for k in range(7)]
+    # Lagrange interpolation over Q: coefficients low degree first.
+    coef = [Fraction(0)] * 7
+    for i, zi in enumerate(nodes):
+        basis = [Fraction(1)]  # prod_{j != i} (z - z_j) / (z_i - z_j)
+        for j, zj in enumerate(nodes):
+            if j == i:
+                continue
+            basis = [(basis[k - 1] if k else 0) - zj * (basis[k] if k < len(basis) else 0)
+                     for k in range(len(basis) + 1)]
+            basis = [v / (zi - zj) for v in basis]
+        coef = [a + disc(zi) * b for a, b in zip(coef, basis)]
+    assert all(c.denominator == 1 for c in coef)
+    return all_roots_mp([int(c) for c in reversed(coef)])
 
 
 def main() -> int:
     bps = branch_points()
     R = min(abs(b) for b in bps)
-    abs_bps = sorted(float(abs(b)) for b in bps)
+    abs_bps_mp = sorted(abs(b) for b in bps)
+    abs_bps = [float(v) for v in abs_bps_mp]
     print("=== lever-1: SW-period ↔ lw fork — quantitative rate refinement (mpmath) ===\n")
     print(f"color-cubic branch points |z| (6 = 3 pairs): "
           f"{['%.4f' % v for v in abs_bps]}")
@@ -151,13 +161,20 @@ def main() -> int:
 
     print(f"  {'n':>2} {'lw(n-1)':>10} {'lw-ratio':>9} {'(n-½)/R':>9} {'√n':>6} {'depth2-ratio':>13}")
     prev = None
+    lw_ratios_mp, d2_ratios_mp, naive_mp = [], [], []
     lw_ratios, d2_ratios, naive, sqrtn = [], [], [], []
     for n in range(2, 9):
         l = lw(n - 1)
-        rl = float(l / prev) if prev else float('nan')
-        st = float((n - mp.mpf('0.5')) / R)
-        rd = float(aD[n] / aD[n - 1]) if n > 2 else float('nan')
+        rl_mp = l / prev if prev else None
+        st_mp = (n - mp.mpf('0.5')) / R
+        rd_mp = aD[n] / aD[n - 1] if n > 2 else None
+        rl = float(rl_mp) if rl_mp is not None else float('nan')
+        st = float(st_mp)
+        rd = float(rd_mp) if rd_mp is not None else float('nan')
         if n > 2:
+            lw_ratios_mp.append(rl_mp)
+            d2_ratios_mp.append(rd_mp)
+            naive_mp.append(st_mp)
             lw_ratios.append(rl)
             d2_ratios.append(rd)
             naive.append(st)
@@ -166,10 +183,10 @@ def main() -> int:
         prev = l
 
     # --- the three structural facts ---
-    lw_grows = all(lw_ratios[i] < lw_ratios[i + 1] for i in range(len(lw_ratios) - 1))  # super-exp
-    d2_converges = abs(d2_ratios[-1] - d2_ratios[-2]) < 0.01                            # → λ₊ const
-    fork_splits = lw_ratios[-1] - d2_ratios[-1] > 0.5                                   # split at large n
-    naive_overshoots = naive[-1] / lw_ratios[-1] > 2.0                                  # ~2.5× at n=8
+    lw_grows = all(lw_ratios_mp[i] < lw_ratios_mp[i + 1] for i in range(len(lw_ratios_mp) - 1))  # super-exp
+    d2_converges = abs(d2_ratios_mp[-1] - d2_ratios_mp[-2]) < mp.mpf('0.01')                      # → λ₊ const
+    fork_splits = lw_ratios_mp[-1] - d2_ratios_mp[-1] > mp.mpf('0.5')                             # split at large n
+    naive_overshoots = naive_mp[-1] / lw_ratios_mp[-1] > 2                                        # ~2.5× at n=8
 
     print(f"\n### Findings (scope-(a))")
     print(f"  • FORK RESOLVED (reproduced in-container): lw ratio grows "
@@ -199,12 +216,12 @@ def main() -> int:
             "(q→1 telephone limit). Sharpens the open piece to the exact super-exp a_D^(n) kernel "
             "(q-Bessel-class), τ being its n≤4 shadow. Anti-fit: lw categorical, branch points "
             "geometric, overshoot reported not tuned. Scope-(a), no wiring.")
-        wb.add_data("branch_points_abs", abs_bps)
-        wb.add_data("R_nearest", float(R))
-        wb.add_data("lw_ratios", lw_ratios)
-        wb.add_data("depth2_ratios", d2_ratios)
-        wb.add_data("naive_single_branch_rate", naive)
-        wb.add_data("naive_overshoot_factor_n8", float(naive[-1] / lw_ratios[-1]))
+        wb.add_data("branch_points_abs", [mp.nstr(v, 30) for v in abs_bps_mp])
+        wb.add_data("R_nearest", mp.nstr(R, 30))
+        wb.add_data("lw_ratios", [mp.nstr(v, 30) for v in lw_ratios_mp])
+        wb.add_data("depth2_ratios", [mp.nstr(v, 30) for v in d2_ratios_mp])
+        wb.add_data("naive_single_branch_rate", [mp.nstr(v, 30) for v in naive_mp])
+        wb.add_data("naive_overshoot_factor_n8", mp.nstr(naive_mp[-1] / lw_ratios_mp[-1], 30))
         wb.add_assertion(
             name="fork_resolved_naive_rate_overshoots",
             computed=str(int(ok)), expected="1", tolerance=0,

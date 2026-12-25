@@ -43,7 +43,17 @@ for _p in ("tools/pyhecke/python", "tools/qou-substrate/python", "computations/s
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
-from hoefsmit_mpmath import BlockCacheMP, seminormal_matrices_mp, chi_lambda_of_word_sparse_mp  # noqa: E402
+from hoefsmit_mpmath import (  # noqa: E402
+    BlockCacheMP,
+    _HAS_FLINT_ARB,
+    _arb_to_mpf_checked,
+    _flint,
+    _mpf_to_arb,
+    _prepare_flint_generators,
+    _step_columns_flint,
+    chi_lambda_of_word_sparse_mp,
+    seminormal_matrices_mp,
+)
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n, partitions_of  # noqa: E402
 from gamma_gamma_aggregator_convexity_probe import nucleon_block  # noqa: E402
@@ -51,6 +61,57 @@ from gamma_gamma_aggregator_convexity_probe import nucleon_block  # noqa: E402
 DPS = 40
 set_compute_dps(DPS)
 TOL = mp.mpf("1e-30")
+
+
+def _word_to_arb_cols(prepped, dim: int, word, init_cols=None):
+    """Apply ``word`` on the right to ``init_cols`` (or identity) in ``O(|word| * dim^2)``."""
+    if init_cols is None:
+        cols = []
+        for j in range(dim):
+            col = _flint.arb_mat(dim, 1)
+            col[j, 0] = 1
+            cols.append(col)
+    else:
+        cols = [c * 1 for c in init_cols]
+    for c, d, g in word:
+        _step_columns_flint(cols, prepped[int(g)], _mpf_to_arb(c), _mpf_to_arb(d), dim)
+    return cols
+
+
+def _trace_cols_arb(cols, dim: int):
+    acc = _flint.arb(0)
+    for j in range(dim):
+        acc = acc + cols[j][j, 0]
+    return acc
+
+
+def _pack_rows_from_cols(cols_list, dim: int):
+    """Pack ``k`` matrices (each stored as ``dim`` column vectors ``cols[j][r, 0] = M[r, j]``)
+    into a ``k x (dim*dim)`` matrix where row ``i`` holds ``M_i[r, j]`` in ``(r, j)`` order.
+    """
+    k = len(cols_list)
+    M = _flint.arb_mat(k, dim * dim)
+    for idx, cols in enumerate(cols_list):
+        for j in range(dim):
+            col = cols[j]
+            for r in range(dim):
+                M[idx, r * dim + j] = col[r, 0]
+    return M
+
+
+def _pack_transposed_cols_from_cols(cols_list, dim: int):
+    """Pack ``k`` matrices into a ``(dim*dim) x k`` matrix where column ``idx`` holds
+    ``M_idx[j, r]`` in ``(r, j)`` order, so ``(pack_rows(A) * pack_transposed_cols(B))[i, j] == tr(A_i * B_j)``.
+    """
+    k = len(cols_list)
+    M = _flint.arb_mat(dim * dim, k)
+    for idx, cols in enumerate(cols_list):
+        for r in range(dim):
+            col = cols[r]
+            base = r * dim
+            for j in range(dim):
+                M[base + j, idx] = col[j, 0]
+    return M
 
 
 class Tracer:
@@ -65,10 +126,116 @@ class Tracer:
                 continue
             sig, dim, _ = seminormal_matrices_mp(lam, cache=cache)
             self.blocks.append((y[lam], sig, dim))
+        self._flint_blocks = None
+        self._flint_guard = max(int(mp.mp.dps) + 45, 110)
+        self._flint_target_dps = max(int(mp.mp.dps), DPS)
+        if _HAS_FLINT_ARB:
+            old_dps = _flint.ctx.dps
+            try:
+                _flint.ctx.dps = self._flint_guard
+                self._flint_blocks = [
+                    (_mpf_to_arb(yl), _prepare_flint_generators(sig, dim), dim)
+                    for yl, sig, dim in self.blocks
+                ]
+            finally:
+                _flint.ctx.dps = old_dps
+        self._word_cols_cache = {}
+        self._x_tpack_cache = {}
 
     def tr(self, word):
         return mp.fsum(yl * chi_lambda_of_word_sparse_mp(sig, dim, word, self.n - 1)
                        for yl, sig, dim in self.blocks)
+
+    def _get_word_cols(self, word_key, word):
+        cached = self._word_cols_cache.get(word_key)
+        if cached is not None:
+            return cached
+        mats = [_word_to_arb_cols(prepped, dim, word) for _, prepped, dim in self._flint_blocks]
+        self._word_cols_cache[word_key] = mats
+        return mats
+
+    def _get_x_tpack(self, species, x):
+        skey = tuple(species)
+        cached = self._x_tpack_cache.get(skey)
+        if cached is not None:
+            return cached
+        A = len(species)
+        x_cols = [self._get_word_cols(("x", species[i], i), x[i]) for i in range(A)]
+        tpacks = [
+            _pack_transposed_cols_from_cols([x_cols[i][bi] for i in range(A)], dim)
+            for bi, (_, _, dim) in enumerate(self._flint_blocks)
+        ]
+        self._x_tpack_cache[skey] = tpacks
+        return tpacks
+
+    def analyse_gram_flint(self, species, x, P):
+        """Compute ``(trP, m, mt, g_mat)`` in certified ``flint.arb`` arithmetic in
+        ``O(|P| * A * d^2 + A^2 * d^2)`` (zero ``O(d^3)`` matrix multiplies).
+
+        Returns ``None`` if flint is unavailable or any certified ball radius
+        exceeds ``10^{-(dps+5)}``, triggering the exact ``self.tr`` fallback.
+        """
+        if self._flint_blocks is None:
+            return None
+        A = len(species)
+        old_dps = _flint.ctx.dps
+        try:
+            _flint.ctx.dps = self._flint_guard
+            tol_arb = _flint.arb(10) ** (-(self._flint_target_dps + 5))
+            rx_cols = [self._get_word_cols(("rx", species[i], i), rev(x[i])) for i in range(A)]
+            x_tpacks = self._get_x_tpack(species, x)
+
+            trP_arb = _flint.arb(0)
+            m_arb = [_flint.arb(0) for _ in range(A)]
+            mt_arb = [_flint.arb(0) for _ in range(A)]
+            g_arb = [[_flint.arb(0) for _ in range(A)] for _ in range(A)]
+
+            for bi, (yl_arb, prepped, dim) in enumerate(self._flint_blocks):
+                if P:
+                    p_cols = _word_to_arb_cols(prepped, dim, P)
+                    lp_cols_list = [
+                        _word_to_arb_cols(prepped, dim, P, init_cols=rx_cols[i][bi])
+                        for i in range(A)
+                    ]
+                else:
+                    p_cols = _word_to_arb_cols(prepped, dim, [])
+                    lp_cols_list = [rx_cols[i][bi] for i in range(A)]
+
+                trP_arb = trP_arb + yl_arb * _trace_cols_arb(p_cols, dim)
+                for i in range(A):
+                    mt_arb[i] = mt_arb[i] + yl_arb * _trace_cols_arb(lp_cols_list[i], dim)
+
+                # Pack [MP, LP_0, ..., LP_{A-1}] as (A+1) x d^2 and multiply by x_tpacks[bi] (d^2 x A)
+                lhs_pack = _pack_rows_from_cols([p_cols] + lp_cols_list, dim)
+                tr_block = lhs_pack * x_tpacks[bi]
+                for j in range(A):
+                    m_arb[j] = m_arb[j] + yl_arb * tr_block[0, j]
+                for i in range(A):
+                    for j in range(A):
+                        g_arb[i][j] = g_arb[i][j] + yl_arb * tr_block[i + 1, j]
+
+            trP = _arb_to_mpf_checked(trP_arb, self._flint_target_dps, tol_arb)
+            if trP is None:
+                return None
+            m_vals = []
+            mt_vals = []
+            for i in range(A):
+                mv = _arb_to_mpf_checked(m_arb[i] / trP_arb, self._flint_target_dps, tol_arb)
+                mtv = _arb_to_mpf_checked(mt_arb[i] / trP_arb, self._flint_target_dps, tol_arb)
+                if mv is None or mtv is None:
+                    return None
+                m_vals.append(mv)
+                mt_vals.append(mtv)
+            g_vals = [[None] * A for _ in range(A)]
+            for i in range(A):
+                for j in range(A):
+                    gv = _arb_to_mpf_checked(g_arb[i][j] / trP_arb, self._flint_target_dps, tol_arb)
+                    if gv is None:
+                        return None
+                    g_vals[i][j] = gv
+            return trP, m_vals, mt_vals, g_vals
+        finally:
+            _flint.ctx.dps = old_dps
 
 
 def rev(w):
@@ -100,16 +267,21 @@ def analyse(tracer, species, bonds, h, log, kind="V_left"):
     x = [nucleon_block(s, h, 3 * i) for i, s in enumerate(species)]
     beta = [l for b in bonds for l in bond(b, h, kind)]
     P = rev(beta) + beta
-    trP = tracer.tr(P)
-    m = [tracer.tr(P + x[i]) / trP for i in range(A)]          # <1, x_i>
-    mt = [tracer.tr(rev(x[i]) + P) / trP for i in range(A)]    # <x_i, 1>
-    K = [[None] * A for _ in range(A)]
-    for i in range(A):
-        for j in range(i, A):
-            g = tracer.tr(rev(x[i]) + P + x[j]) / trP
-            K[i][j] = g - mt[i] * m[j]
-            if j != i:
-                K[j][i] = tracer.tr(rev(x[j]) + P + x[i]) / trP - mt[j] * m[i]
+    fast = tracer.analyse_gram_flint(species, x, P)
+    if fast is not None:
+        trP, m, mt, g_vals = fast
+        K = [[g_vals[i][j] - mt[i] * m[j] for j in range(A)] for i in range(A)]
+    else:
+        trP = tracer.tr(P)
+        m = [tracer.tr(P + x[i]) / trP for i in range(A)]          # <1, x_i>
+        mt = [tracer.tr(rev(x[i]) + P) / trP for i in range(A)]    # <x_i, 1>
+        K = [[None] * A for _ in range(A)]
+        for i in range(A):
+            for j in range(i, A):
+                g = tracer.tr(rev(x[i]) + P + x[j]) / trP
+                K[i][j] = g - mt[i] * m[j]
+                if j != i:
+                    K[j][i] = tracer.tr(rev(x[j]) + P + x[i]) / trP - mt[j] * m[i]
     rho = [[K[i][j] / mp.sqrt(K[i][i] * K[j][j]) for j in range(A)] for i in range(A)]
     asym = max(abs(K[i][j] - K[j][i]) for i in range(A) for j in range(A))
     log(f"    species {''.join(species)} bonds {bonds} ({kind}): trP = {mp.nstr(trP, 10)}, "
@@ -124,7 +296,11 @@ def analyse(tracer, species, bonds, h, log, kind="V_left"):
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = DPS
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _run_main(t0)
+
+
+def _run_main(t0: float) -> int:
     q = Q_MP
     h = q - 1 / q
 

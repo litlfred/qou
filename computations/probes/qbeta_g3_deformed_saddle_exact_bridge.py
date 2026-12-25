@@ -60,7 +60,6 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 
-mp.mp.dps = 60
 
 MERIDIAN_WITNESS = (_HERE.parent / "qbeta" /
                     "qbeta-c3-borel-pade-deformed-meridian.witness.json")
@@ -95,6 +94,11 @@ def V_of(u, y):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     print("=" * 78)
     print(" A_ω tranche B pt.1 — deformed Borel singularity: exact vs measured")
     print("=" * 78)
@@ -276,7 +280,10 @@ def main() -> int:
                             "0.0210i) — different double-scaling limits; "
                             "part-2 redirect to the Kashaev limit of the "
                             "block factorization")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates deformed saddle exact bridge at canonical proton anchor q_at(50)",
+    })
     return 0 if ok else 1
 
 

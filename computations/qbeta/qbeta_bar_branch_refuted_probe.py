@@ -88,17 +88,20 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
 DPS = 30
-mp.mp.dps = DPS
-Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
-M_E = mp.mpf("0.51099895069")
-HBAR_Q = (Q0 - 1)/Q0
-E0 = M_E/(Q0*(Q0 - 1))/(1 - HBAR_Q**2)      # tower-summed, as ruled
-STRANDS = 3
-B_PP = Q0**3/(Q0**2 + 1)
-B_NN = 1/(Q0**3 + Q0)
-B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
-         + Q0**2 - 2*Q0 + 1)/(12*Q0**5*(Q0**2 + 1)))
-L_PP, L_PN, L_NN = -mp.log(B_PP), -mp.log(B_PN), -mp.log(B_NN)
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+    import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+    _cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    M_E = +_CODATA_M_E
+    HBAR_Q = (Q0 - 1)/Q0
+    E0 = M_E/(Q0*(Q0 - 1))/(1 - HBAR_Q**2)      # tower-summed, as ruled
+    STRANDS = 3
+    B_PP = Q0**3/(Q0**2 + 1)
+    B_NN = 1/(Q0**3 + Q0)
+    B_PN = ((Q0**10 - 2*Q0**9 + 7*Q0**8 - 2*Q0**6 + 4*Q0**5 + 4*Q0**4
+             + Q0**2 - 2*Q0 + 1)/(12*Q0**5*(Q0**2 + 1)))
+    L_PP, L_PN, L_NN = -mp.log(B_PP), -mp.log(B_PN), -mp.log(B_NN)
 
 AME = ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
 
@@ -132,6 +135,11 @@ def _corr(xs, ys):
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a = []
 

@@ -13,6 +13,9 @@ declaration names). This file keeps what needs the real place.
 The real place enters through `cos_lt_one_pos` (kept with it, because their statements or proofs are analytic or use it: `evalMap_ratio_eq_transportFactor`, `cos_correction_ne_affine_even_part`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 cos_lt_one_pos
+
+Archimedean step: T3 `cos_lt_one_pos`. The remaining 1 statement(s) of this file are one per module in the `LadderCosClash/` chain; import `QOU.Transcendental.Nuclear.LadderCosClash.CosCorrectionNeAffineEvenPart` for all of them.
+
 -/
 set_option autoImplicit false
 
@@ -45,20 +48,5 @@ theorem cos_lt_one_pos {α : ℝ} (h0 : 0 < α) (h2 : α < 2 * Real.pi) :
     have : α = 0 := (Real.cos_eq_one_iff_of_lt_of_lt hlt h2).mp h
     linarith
 
-/-- **G2 form-clash.** At any gap `α ∈ (0, 2π)` the axiomatised cosine correction
-    (even part `cos α < 1`) differs from the even part of the proved affine
-    transport (the constant `1`). Hence the cosine's `O(α²)` content is unsourced
-    by the KC19 transport and is carried by the axiom alone. -/
-theorem cos_correction_ne_affine_even_part {α : ℝ} (h0 : 0 < α)
-    (h2 : α < 2 * Real.pi) (k : ℝ) :
-    Real.cos α ≠ (transportFactor k α + transportFactor k (-α)) / 2 := by
-  have he : (transportFactor k α + transportFactor k (-α)) / 2 = 1 := by
-    rw [transport_even_sum]; norm_num
-  rw [he]
-  exact ne_of_lt (cos_lt_one_pos h0 h2)
 
 end QOU.QBeta.LadderCosClash
-
-#print axioms QOU.QBeta.LadderCosClash.cos_correction_ne_affine_even_part
-#print axioms QOU.QBeta.LadderCosClash.evalMap_ratio_eq_transportFactor
-#print axioms QOU.QBeta.LadderCosClash.transport_even_sum

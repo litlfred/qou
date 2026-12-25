@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-24T20:44:50.626168+00:00",
-  "commitSha": "1bc44fa18d7923c48f03ebf2bb841e3dc9c241f4",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T02:36:37.848391+00:00",
+  "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
   "assertions": [
     {
       "name": "covariance_epic_phase4b_off_the_shelf_closers_eliminated",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 20,
   "computation": "wlambda-covariance-epic-phase4b-fkg-comonotone",
   "scriptFile": "wlambda_covariance_epic_phase4b_fkg_comonotone.py",
-  "scriptHash": "bc1af45e010f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "3d6487c3fdb8",
+  "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,9 +26,18 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/wlambda_covariance_epic_phase4b_fkg_comonotone.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/wlambda_covariance_epic_phase4b_fkg_comonotone.py"
   },
   "description": "Phase 4b of the covariance-kernel proof epic (qou-x631): test the two off-the-shelf closers for the Phase-4 interval reduction Cov_β(C₂,ln f)≤0 on [2,3], and CORRECT two Phase-4 over-statements. CORRECTION 1: C₂ and Σln h are NOT dominance-monotone — both are conjugation-invariant and U-shaped (large at row/column extremes, small in the middle). ROUTE FKG (needs (f^λ)^β log-supermodular on the dominance lattice): ELIMINATED — f is log-supermodular for k≤7 but FAILS at k=8 (λ=(4,2,1,1),μ=(3,3,2): f_λf_μ=3780>f_∨f_∧=3136). ROUTE Chebyshev (needs C₂,Σln h comonotone): ELIMINATED — only ~77–80% pairwise concordant (systematic discordant family (m,2) vs (m,1,1)). CORRECTION 3: the reduction does NOT sidestep the dimension — Σln h=ln k!−ln f still contains the log-dimension (∉ Ivanov–Olshanski algebra A); it lowers the dimension POWER (from (f)³-weighting to a ln f-covariance), a genuine simplification but not an escape. NET: the interval reduction stands; both off-the-shelf correlation-inequality closers fail; Cov_β(C₂,ln f)≤0 on [2,3] remains open. scope-(a); no fit; nothing wired; no c_k; L2 2/7.",
   "data": {
@@ -53,51 +62,51 @@
     "comonotone_fraction_head": [
       [
         3,
-        1.0
+        "1.00000000000000000000000000000000000000000000000000000000000"
       ],
       [
         4,
-        0.75
+        "0.750000000000000000000000000000000000000000000000000000000000"
       ],
       [
         5,
-        0.8889
+        "0.888888888888888888888888888888888888888888888888888888888889"
       ],
       [
         6,
-        0.6957
+        "0.695652173913043478260869565217391304347826086956521739130435"
       ],
       [
         7,
-        0.8085
+        "0.808510638297872340425531914893617021276595744680851063829787"
       ],
       [
         8,
-        0.7656
+        "0.765550239234449760765550239234449760765550239234449760765550"
       ],
       [
         9,
-        0.7852
+        "0.785185185185185185185185185185185185185185185185185185185185"
       ],
       [
         10,
-        0.7674
+        "0.767441860465116279069767441860465116279069767441860465116279"
       ],
       [
         11,
-        0.8058
+        "0.805838424983027834351663272233536999321113374066530889341480"
       ],
       [
         12,
-        0.7809
+        "0.780904880655504096900605628785179907374421090131813323833274"
       ],
       [
         13,
-        0.7973
+        "0.797294527567124410739905718384914941586390653822504611600738"
       ],
       [
         14,
-        0.7981
+        "0.798146240988671472708547888774459320288362512873326467559217"
       ]
     ],
     "chebyshev_eliminated": true,

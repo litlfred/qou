@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-21T22:00:39.710799+00:00",
-  "commitSha": "55e6dbabd3aca38474e9d259a807eaef5b578e77",
+  "computedAt": "2026-12-22T18:19:42.184011+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "tails_not_matching_the_collision_pattern",
@@ -12,22 +12,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 121,
+  "durationMs": 333,
   "computation": "hecke-tail-collision-check",
   "scriptFile": "hecke_tail_collision_check.py",
   "scriptHash": "b4b64ba2da92",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/hecke_tail_collision_check.py"
+    ],
+    "reproduce": "python3 -u computations/hecke_tail_collision_check.py"
   },
   "description": "Tests the hypothesis hecke-tail-assembly-fit declared untested: blockPass's hpark collision condition, which is a property of the OTHER term. The tail applies the block twice, once per surviving term, so each application has the other as bystander. Measured: hpark HOLDS at the first application and FAILS at the second -- and it fails only because the block's LAST step emits the bystander, which is the cancellation that ends the chain. The bystander is never a word the block REWRITES, and SingleStepReduction reads its coefficient off the source side only. So hpark is too strong, not wrong: blockTransportRight / blockPassFromTwo / blockPass need the source-only relaxation that farComm_transport_right_sources already carries one level down.",
   "parameters": {

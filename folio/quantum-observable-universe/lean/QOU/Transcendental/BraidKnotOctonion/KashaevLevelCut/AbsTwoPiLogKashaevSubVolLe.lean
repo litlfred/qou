@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut.Vol41MemLevelCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 
 /-!
 # `KashaevLevelCut`, step 6 of 6: `abs_two_pi_log_kashaev_sub_vol_le`

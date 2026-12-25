@@ -1,5 +1,4 @@
 import BraidKnotOctonion.QuantumSl2IrrepEnd
-import BraidKnotOctonion.QuantumSl2RMatrixRing
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-!

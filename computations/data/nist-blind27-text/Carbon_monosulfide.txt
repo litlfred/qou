@@ -1,0 +1,420 @@
+12/12/26, 3:00 PM                                                        Carbon monosulfide
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                        NIST Chemistry WebBook, SRD 69
+
+
+
+     Carbon monosulfide
+              Formula: CS
+              Molecular weight: 44.076
+              IUPAC Standard InChI: InChI=1S/CS/c1-2
+
+              IUPAC Standard InChIKey: DXHPZXWIPWDXHJ-UHFFFAOYSA-N
+              CAS Registry Number: 2944-05-0
+              Chemical structure:
+
+              This structure is also available as a 2d Mol file or as a computed 3d SD file
+              View 3d structure (requires JavaScript / HTML 5)
+              Permanent link for this species. Use this link for bookmarking this species for future reference.
+              Information on this page:
+                    Constants of diatomic molecules
+                    References
+                  Notes
+              Other data available:
+                    Gas phase thermochemistry data
+                    Reaction thermochemistry data
+                    Gas phase ion energetics data
+                    Ion clustering data
+              Data at other public NIST sites:
+                  Microwave spectra (on physics lab web site)
+                  Electron-Impact Ionization Cross Sections (on physics web site)
+                  Gas Phase Kinetics Database
+              Options:
+                  Switch to calorie-based units
+
+
+
+     Constants of diatomic molecules
+          Go To: Top, References, Notes
+
+
+          Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                 1/9
+12/12/26, 3:00 PM                                                        Carbon monosulfide
+
+           Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through October, 1976
+
+                           Symbols used in the table of constants
+          Symbol                                 Meaning
+          State       electronic state and / or symmetry symbol
+          Te          minimum electronic energy (cm-1)
+          ωe          vibrational constant – first term (cm-1)
+          ω ex e      vibrational constant – second term (cm-1)
+          ω ey e      vibrational constant – third term (cm-1)
+          Be          rotational constant in equilibrium position (cm-1)
+          αe          rotational constant – first term (cm-1)
+          γe          rotation-vibration interaction constant (cm-1)
+          De          centrifugal distortion constant (cm-1)
+          βe          rotational constant – first term, centrifugal force (cm-1)
+          re          internuclear distance (Å)
+          Trans.      observed transition(s) corresponding to electronic state
+          ν00         position of 0-0 band (units noted in table)
+
+                                                        Diatomic constants for 12C32S
+       State          Te        ωe      ωe x e ωe y e      Be           αe        γe          De   βe   re     Trans.          ν00
+      Fragments of further band systems and Rydberg series
+      ↳missing citation
+                    (81373) [1229]                                                                           G←X           81347
+      G
+                    ↳missing citation
+                                                                                                             F←X           77537
+      F
+                    ↳missing citation
+      Continuous absorption to a repulsive state; 74600 - 76300 cm-1.
+      ↳missing citation
+       State          Te        ωe      ωe x e ωe y e      Be           αe        γe          De   βe   re     Trans.          ν00
+                              [1459]                                                                                       71979
+                    (71890)                                                                                  (E ← X) (V)
+      E                       H                                                                                            H
+                    ↳missing citation
+                                                                                                                           71803
+                                                                                                             c←X1
+      c ( 3 Σ+ )                                                                                                           H
+                    ↳missing citation
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                                2/9
+12/12/26, 3:00 PM                                                        Carbon monosulfide
+
+                              [1425]                                                                                             71327
+                    (71255)                                                                                        C←X2
+      C ( 1 Σ+ )              H                                                                                                  H
+                    ↳missing citation
+                              [1332]                                                                                             64893
+                    (64868)                                                                                        (B ← X) (V)
+      B ( 1 Σ+ )              H                                                                                                  H
+                    ↳missing citation
+       State             Te        ωe   ωe x e ωe y e      Be           αe        γe          De   βe      re        Trans.        ν00
+                                        7.46                                             (2.5E-                                  56093
+                    56505     462.4 H        -0.108 0.5114         0.0109 4                             1.944      A' → X R
+      A' 1Σ+                            3                                                6)                                      H
+                    ↳missing citation
+                    Fragments of two perturbing states (Bx<0.61, By<0.77) near 39170 and 39950 cm-1.
+      x, y
+                    ↳Barrow, Dixon, et al., 1961
+      A new band at 39138 cm-1, originally Field and Bergeman, 1971 attributed to a 3Δ state, is now believed to be
+      due to v=11 of a 3Π Bruna, Kammer, et al., 1975.
+                              1073.4                    0.7800 5 6                       (1.65E-                                 38797.6
+                    38904.4          10.1                          0.0063      -0.0004                  1.5739     A↔X78R
+      A 1Π                    5Z                        $I                               6)                                      Z
+                    ↳missing citation; missing citation
+       State             Te        ωe   ωe x e ωe y e      Be           αe        γe          De   βe      re        Trans.        ν00
+                                                                                         (1.68E-
+                    38683     752 9     4.7             0.6194 9   0.0040                               1.766      e←XR          38417 9
+      e 3 Σ-                                                                             6)
+                    ↳missing citation
+                              795.6                                                      (1.63E-                                 35430.6
+                    35675.0             4.91            0.6367 10 0.0061                                1.7420     d←XR
+      d 3ΔI 11                10                                                         6)                                      10
+                    ↳missing citation; Field and Bergeman, 1971; Cossart and Bergeman, 1976
+                              830.7                     0.6489 10                        (1.58E-                                 31104.6
+                    31331.4             5.04                      0.0060                                1.7255     a' ← X R
+      a' 3Σ+                  10                        12                               6)                                      10
+                    ↳missing citation; Field and Bergeman, 1971; Cossart and Bergeman, 1976
+      Unclassified emission bands, probably due to triplet - triplet transitions, in the region 13300 - 22200 cm-1.
+      ↳missing citation
+       State             Te        ωe   ωe x e ωe y e      Be           αe        γe          De   βe      re        Trans.        ν00
+                    27661.0 1135.1                                                       [1.94E-                                 27585.7
+                                        7.73            0.7851 10 0.0072                                1.5687     a → X 15 R
+      a 3Π r        13        10                                                         6] 14                                   10
+                    ↳Tewarson and Palmer, 1968; missing citation; Cossart and Bergeman, 1976
+      X 1 Σ+                  1285.08                   0.8200462                        1.43E-         1.534941
+                    0                 6.46                        0.0059224
+                              Z                         $I                               6              16
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                                    3/9
+12/12/26, 3:00 PM                                                       Carbon monosulfide
+
+                    ↳Mockler and Bird, 1955; Kewley, Sastry, et al., 1963; Lovas and Krupenie, 1974
+
+
+     Notes
+     1 Single weak absorption band.
+     2 Bands described as diffuse.
+     3 ωeze = -0.0377.
+     4 αv= +0.00112(v+1/2)2 - 0.000208(v+1/2)3.
+     5 Deperturbed constants Barrow, Dixon, et al., 1961; all observed vibrational levels of this state are strongly
+       perturbed by interactions with a 3Π, a' 3Σ+, d 3Δ, e 3Σ- Lagerqvist, Westerlund, et al., 1959, Barrow, Dixon,
+       et al., 1961, Field and Bergeman, 1971. The following rather different set of deperturbed parameters is
+       given by Cossart and Bergeman, 1976; Te = 38895.7 Cossart and Bergeman, 1976, ωe = 1077.3 Cossart and
+       Bergeman, 1976, ωexe = 10.66 Cossart and Bergeman, 1976, Be = 0.7881 Cossart and Bergeman, 1976, αe =
+       0.0092 Cossart and Bergeman, 1976.
+     6 Λ-doubling intervals in v=0 (J=1-9) range from 0.00045 to 0.05961cm-1 Silvers, Bergeman, et al., 1970, Field
+       and Bergeman, 1971. The variation with J of the Stark effect was observed in optical-rf double resonance
+       and was analyzed Field and Bergeman, 1971 to give μel(v=0) = 0.63 D (+CS-); see also Silvers, Bergeman, et
+       al., 1970.
+     7 Lifetimes from Hanle effect observations τ(v=0) = 176 ns Silvers and Chiu, 1972 (corrected for lengthening
+       by triplet mixing), τ(v=2) = 203 ns Silvers and Chiu, 1972. The phase shift method Smith, 1969 gives τ(v=0)
+       = 255 ns Smith, 1969, τ(v=1) = 339 ns Smith, 1969, τ(v ≥ 2) = 292 ns Smith, 1969; f00 = 0.0059.
+     8 Morse-potential Franck-Condon factors Felenbok, 1965: compare with experimental values from the
+       fluorescence spectrum excited in the VUV photolysis of CS2 and OCS Lee and Judge, 1975. C34S isotopic
+       bands Narasimham and Gopal, 1966, Chaudhry, Upadhya, et al., 1970.
+     9 Only v=1 and 2 observed Barrow, Dixon, et al., 1961; the vibrational numbering is from isotope studies
+       Field and Bergeman, 1971. The following set of deperturbed parameters is given by Cossart and
+       Bergeman, 1976; Te = 38681.9, ωe = 752.8, ωexe = 4.95, Be = 0.6227, αe = 0.0062. Spin-splitting in v=1:
+       λ+1/2γ = 1.75 Barrow, Dixon, et al., 1961.
+     1
+       Deperturbed constants Cossart and Bergeman, 1976.
+     0
+     1 This state, originally Barrow, Dixon, et al., 1961, Field and Bergeman, 1971 considered to be 3Π and
+     1 labelled k, is now believed to be 3Δ Robbe and Schamps, 1972, Bruna, Kammer, et al., 1975. The name has
+       been changed to d 3Δ in order to emphasize the similarity to CO. A ~ -50.
+     1
+       Spin-splitting constant λ(v=10) = -1.28 Field and Bergeman, 1971.
+     2
+     1
+       A ~ 95 cm-1.
+     3
+     1
+       From Taylor, Setser, et al., 1972.
+     4
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                  4/9
+12/12/26, 3:00 PM                                                       Carbon monosulfide
+
+     1
+       Two subbands corresponding to 3Π1 - 3Σ+ and 3Π0 - 3Σ+ have been observed Taylor, Setser, et al., 1972.
+     5
+     1
+       Microwave sp. 20
+     6
+     1 From a short extrapolation of the vibrational levels in A 1Σ+ Bell, Ng, et al., 1972, assuming that the atomic
+     7 products arising at the dissociation limit are C, 3P2 + S, 3P2. The latest thermochemical (mass-
+       spectrometric) value is D00= 7.21 eV Hildenbrand, 1972. Both values agree with an upper limit (< 7.7 eV)
+       derived from infrared chemiluminescence studies Hancock, Morley, et al., 1971, and the corresponding
+       heats of formation, ΔHof0 = 66.11 or 69.5 kcal/mole, respectively, are supported by photodissociation
+       Okabe, 1972 and photoionization Dibeler and Walker, 1967 results for CS2. See, however, Hubin-Franskin,
+       Locht, et al., 1976, Hubin-Franskin, Katihabwa, et al., 1976 who suggest ΔHof0 = 33 kcal/mole, implying D00
+       = 8.79 eV.
+     1 From the photoelectron spectrum Jonathan, Morris, et al., 1972, King, Kroto, et al., 1972, Frost, Lee, et al.,
+     8 1972.
+     1
+       RKR potential functions Nair, Singh, et al., 1965.
+     9
+     2 Dipole moments [-CS+, see McGurk, Tigleaar, et al., 1973] from Stark effect μel(v=0) = 1.958 D Winnewisser
+     0 and Cook, 1968, μel(v=1) = 1.936 D Winnewisser and Cook, 1968. Zeeman effect McGurk, Tigleaar, et al.,
+       1973, molecular g factor -0.2702. 32S/33S and 32S/34S mass ratios from microwave spectra Rosenblum,
+       Townes, et al., 1958.
+     2 0
+       D0 (CS) + I.P.(S) - I.P.(CS).
+     1
+     2
+       From the photoelectron spectrum Frost, Lee, et al., 1972: see also Jonathan, Morris, et al., 1972.
+     2
+     2
+       A = -298.46 Horani, 1979.
+     3
+     2 From the photoelectron spectrum Frost, Lee, et al., 1972; Jonathan, Morris, et al., 1972 and King, Kroto, et
+     4 al., 1972 give 1330 and 1290 cm-1, respectively. Only one level has been found in the optical spectrum
+       Horani, 1979.
+     2
+       Spin-splitting constant γ0 = +0.0201.
+     5
+
+
+
+     References
+          Go To: Top, Constants of diatomic molecules, Notes
+
+
+          Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Barrow, Dixon, et al., 1961
+     Barrow, R.F.; Dixon, R.N.; Lagerqvist, A.; Wright, C.V., Rotational analysis of the absorption spectrum of carbon
+     monosulphide, Ark. Fys., 1961, 18, 543. [all data]
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                    5/9
+12/12/26, 3:00 PM                                                       Carbon monosulfide
+
+     Field and Bergeman, 1971
+     Field, R.W.; Bergeman, T.H., Radio-frequency spectroscopy and perturbation analysis in CS A1Π(v=O), J.
+     Chem. Phys., 1971, 54, 2936. [all data]
+
+     Bruna, Kammer, et al., 1975
+     Bruna, P.J.; Kammer, W.E.; Vasudevan, K., Vertical electronic spectrum of CS molecule, Chem. Phys., 1975, 9,
+     91. [all data]
+
+     Cossart and Bergeman, 1976
+     Cossart, D.; Bergeman, T., Off-diagonal spin-orbit and apparent spin-spin parameters in carbon monosulfide,
+     J. Chem. Phys., 1976, 65, 5462-5468. [all data]
+
+     Tewarson and Palmer, 1968
+     Tewarson, A.; Palmer, H.B., A new band system of CS in the near ultraviolet region, J. Mol. Spectrosc., 1968,
+     27, 246. [all data]
+
+     Mockler and Bird, 1955
+     Mockler, R.C.; Bird, G.R., Microwave spectrum of carbon monsulfide, Phys. Rev., 1955, 98, 1837. [all data]
+
+     Kewley, Sastry, et al., 1963
+     Kewley, R.; Sastry, K.V.L.N.; Winnewisser, M.; Gordy, W., Millimeter wave spectroscopy of unstable molecular
+     species. I. Carbon monosulfide, J. Chem. Phys., 1963, 39, 2856. [all data]
+
+     Lovas and Krupenie, 1974
+     Lovas, F.J.; Krupenie, P.H., Microwave spectra of molecules of astrophysical interest. VII. Carbon monoxide,
+     carbon monosulfide, and silicon monoxide, J. Phys. Chem. Ref. Data, 1974, 3, 245. [all data]
+
+     Lagerqvist, Westerlund, et al., 1959
+     Lagerqvist, A.; Westerlund, H.; Wright, C.V.; Barrow, R.F., Rotational analysis of the ultraviolet band system of
+     CS, Ark. Fys., 1959, 14, 387. [all data]
+
+     Silvers, Bergeman, et al., 1970
+     Silvers, S.J.; Bergeman, T.H.; Klemperer, W., Level crossing and double resonance on the A1Π state of CS, J.
+     Chem. Phys., 1970, 52, 4385. [all data]
+
+     Silvers and Chiu, 1972
+     Silvers, S.J.; Chiu, C.-L., Hanle effect measurement of the lifetime of the A1Π state of CS, J. Chem. Phys.,
+     1972, 56, 5663. [all data]
+
+     Smith, 1969
+     Smith, W.H., Absolute transition probabilities for some electronic states of CS, SO and S2, J. Quant.
+     Spectrosc. Radiat. Transfer, 1969, 9, 1191. [all data]
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                    6/9
+12/12/26, 3:00 PM                                                       Carbon monosulfide
+
+     Felenbok, 1965
+     Felenbok, P., Franck-Condon factors and r centroids for A1Π - X1Σ+ system of CS, Proc. Phys. Soc. London,
+     1965, 86, 676. [all data]
+
+     Lee and Judge, 1975
+     Lee, L.C.; Judge, D.L., CS(A1Π → X1Σ+) fluorescence from photodissociation of CS2 and OCS, J. Chem. Phys.,
+     1975, 63, 2782. [all data]
+
+     Narasimham and Gopal, 1966
+     Narasimham, N.A.; Gopal, K.S., Isotope shifts (C32S-C34S) in the bands of the A1Π-X1Σ+ system of CS, Curr. Sci.,
+     1966, 35, 485. [all data]
+
+     Chaudhry, Upadhya, et al., 1970
+     Chaudhry, A.K.; Upadhya, K.N.; Thakur, S.N., Rotational structure in the 1Π-1Σ+ transition of CS34 molecule,
+     Indian J. Phys., 1970, 44, 375. [all data]
+
+     Robbe and Schamps, 1972
+     Robbe, J.M.; Schamps, J., The nature of the k state of CS, Chem. Phys. Lett., 1972, 15, 596. [all data]
+
+     Taylor, Setser, et al., 1972
+     Taylor, G.W.; Setser, D.W.; Coxon, J.A., The emission spectrum of CS(a3Π → X1Σ+) excited by interaction of CS
+     containing molecules with metastable argon atoms, J. Mol. Spectrosc., 1972, 44, 108. [all data]
+
+     Bell, Ng, et al., 1972
+     Bell, S.; Ng, T.L.; Suggitt, C., An emission system of CS in the vacuum and near ultraviolet, J. Mol. Spectrosc.,
+     1972, 44, 267. [all data]
+
+     Hildenbrand, 1972
+     Hildenbrand, D.L., Thermochemistry of the molecules CS and CS+, Chem. Phys. Lett., 1972, 15, 379. [all data]
+
+     Hancock, Morley, et al., 1971
+     Hancock, G.; Morley, C.; Smith, I.W.M., Vibrational excitation of CO in the reaction: O + CS → CO + S, Chem.
+     Phys. Lett., 1971, 12, 193. [all data]
+
+     Okabe, 1972
+     Okabe, H., Photodissociation of CS2 in the vacuum ultraviolet; determination of D0° (SC-S), J. Chem. Phys.,
+     1972, 56, 4381. [all data]
+
+     Dibeler and Walker, 1967
+     Dibeler, V.H.; Walker, J.A., Mass-spectrometric study of photoionization. VI. O2, CO2, COS, and CS2, J. Opt. Soc.
+     Am., 1967, 57, 1007. [all data]
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                    7/9
+12/12/26, 3:00 PM                                                       Carbon monosulfide
+
+     Hubin-Franskin, Locht, et al., 1976
+     Hubin-Franskin, M.-J.; Locht, R.; Katihabwa, J., Dissociative ionization of carbon disulphide in the gas phase.
+     Heat of formation of the CS radical, Chem. Phys. Lett., 1976, 37, 488. [all data]
+
+     Hubin-Franskin, Katihabwa, et al., 1976
+     Hubin-Franskin, M.-J.; Katihabwa, J.; Collin, J.E., Dissociative electron attachment for the carbonyl sulphide
+     molecule in the gas phase. Heat of formation of the CS radical, Int. J. Mass Spectrom. Ion Phys., 1976, 20,
+     285. [all data]
+
+     Jonathan, Morris, et al., 1972
+     Jonathan, N.; Morris, A.; Okuda, M.; Ross, K.J.; Smith, D.J., Photoelectron spectroscopy of transient species.
+     The CS molecule, Faraday Discuss. Chem. Soc., 1972, 54, 48. [all data]
+
+     King, Kroto, et al., 1972
+     King, G.H.; Kroto, H.W.; Suffolk, R.J., The photoelectron spectrum of a short-lived species in the decomposition
+     products of CS2, Chem. Phys. Lett., 1972, 13, 457. [all data]
+
+     Frost, Lee, et al., 1972
+     Frost, D.C.; Lee, S.T.; McDowell, C.A., The high resolution photoelectron spectrum of CS, Chem. Phys. Lett.,
+     1972, 17, 153. [all data]
+
+     Nair, Singh, et al., 1965
+     Nair, K.P.R.; Singh, R.B.; Rai, D.K., Potential-energy curves and dissociation energies of oxides and sulfides of
+     group IV A elements, J. Chem. Phys., 1965, 43, 3570. [all data]
+
+     McGurk, Tigleaar, et al., 1973
+     McGurk, J.; Tigleaar, H.L.; Rock, S.L.; Norris, C.L.; Flygare, W.H., Detection assignment of the microwave
+     spectrum and the molecular Stark and Zeeman effects in CSe, and the Zeeman effect and sign of the dipole
+     moment in CS, J. Chem. Phys., 1973, 58, 1420. [all data]
+
+     Winnewisser and Cook, 1968
+     Winnewisser, G.; Cook, R.L., The dipole moment of carbon monosulfide, J. Mol. Spectrosc., 1968, 28, 266. [all
+     data]
+
+     Rosenblum, Townes, et al., 1958
+     Rosenblum, B.; Townes, C.H.; Geschwind, S., Recent determinations of atomic mass ratios by microwave
+     spectroscopy, Rev. Mod. Phys., 1958, 30, 409. [all data]
+
+     Horani, 1979
+     Horani, M., Unpublished cited in Huber and Herzberg, 1979, 1979, 187. [all data]
+
+     Huber and Herzberg, 1979
+     Huber, K.P.; Herzberg, G., Molecular Spectra and Molecular Structure. IV. Constants of Diatomic
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                    8/9
+12/12/26, 3:00 PM                                                       Carbon monosulfide
+
+     Molecules, Van Nostrand Reinhold Company, New York, 1979, 716. [all data]
+
+
+
+     Notes
+          Go To: Top, Constants of diatomic molecules, References
+
+              Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+              The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high
+              quality copy of the Database and to verify that the data contained therein have been selected on the
+              basis of sound scientific judgment. However, NIST makes no warranties to that effect, and NIST shall
+              not be liable for any damage that may result from errors or omissions in the Database.
+              Customer support for NIST Standard Reference Data products.
+
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+          Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+              Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                    Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C2944050&Mask=1000&Units=SI                                                9/9
+

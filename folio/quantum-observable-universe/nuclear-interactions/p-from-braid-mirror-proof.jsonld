@@ -21,6 +21,7 @@
     "references/kassel1995"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.p_from_braid_mirror_package",
+  "leanVerified": true,
   "text": "p-from-braid-mirror-proof.md",
   "provenance": "authored"
 }

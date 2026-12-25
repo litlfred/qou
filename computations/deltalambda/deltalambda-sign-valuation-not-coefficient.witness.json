@@ -3,12 +3,12 @@
   "description": "The \u0394_\u03bb chirality sign (\u22121)^{n(\u03bb)} is the fake-degree VALUATION (bottom monomial), not the cyclotomic residue of the full trace: route V reproduces it, route C (R_\u03bb(i)) is non-real/zero/mismatched. Closes the cyclotomic\u2192\u0394_\u03bb sign refinement (collapses to the derived jet-order route). scope-(b).",
   "audit_only": true,
   "tier": "symbolic-exact (partition combinatorics, root of unity)",
-  "computedAt": "2026-07-19T03:26:05.637987+00:00",
-  "commitSha": "317ea55baf271c225901d7646e46819c7df697f0",
+  "computedAt": "2026-12-20T21:47:51.821781+00:00",
+  "commitSha": "2095b8e6d23c82b2715fd1b51c59dac45abc3bf2",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "deltalambda_sign_valuation_not_coefficient_probe.py",
-  "scriptHash": "129dc3261622",
+  "scriptHash": "8eaeef9fb07e",
   "assertions": [
     {
       "name": "valuation_eq_n_lambda",
@@ -427,5 +427,9 @@
     "cited": "n(\u03bb)=min maj(SYT(\u03bb)) fake-degree valuation (Steinberg/Lusztig/Macdonald I.5); corpus witness deltalambda-grho-jet-order-derivation",
     "correction": "bean qou-my68 is the Q_\u03b2 Habiro same-element task, NOT the \u0394_\u03bb bridge; \u0394_\u03bb sign not blocked on it",
     "open_delta_lambda": "MAGNITUDE assembly \u0394_\u03bb = tr(g_\u03c1) (not sign)"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

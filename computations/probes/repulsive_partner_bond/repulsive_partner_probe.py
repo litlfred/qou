@@ -23,7 +23,10 @@ def curv(kp, r):  # |V''| / (eps e^{-2r}) at the minimum
 
 def main():
     q0 = P.q_at(dps=P.WORK_DPS)
-    dstar = mp.mpf("1.4746198")
+    # d* from its producer, not a 7-digit paste (bean qou-q5pf). The bisection
+    # there runs 120 halvings of [0.5, 3], so the 30 digits it emits are good.
+    dstar = mp.mpf(json.loads((_HERE.parent / "bond_length_d_derivation" / "bond-length-d.witness.json")
+                              .read_text())["d_star_R2"])
     qint = lambda k: (q0 ** k - q0 ** (-k)) / (q0 - 1 / q0)  # noqa: E731
     cand = {"4/5": mp.mpf(4) / 5, "4": 4, "5": 5, "42": 42, "41": 41, "461": 461, "[2]_q0": qint(2), "[3]_q0": qint(3)}
     for m in range(1, 9):
@@ -31,7 +34,7 @@ def main():
     out = {"id": "repulsive-partner-bond", "prereg": "PREREGISTRATION.md", "needed_c": {}, "candidates": {}}
     for kp in (3, 4):
         for lab, d in (("3/2", mp.mpf(3) / 2), ("d*", dstar)):
-            out["needed_c"][f"k'={kp},d={lab}"] = n(2 * mp.exp((kp - 2) * d) / kp)
+            out["needed_c"][f"k'={kp},d={lab}"] = n(2 * mp.exp((kp - 2) * d) / kp, 30)
         hits = []
         for lab, c in cand.items():
             c = mp.mpf(c)

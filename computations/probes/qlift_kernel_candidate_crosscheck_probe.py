@@ -21,7 +21,7 @@ Candidates for the q-lift of the PROVED classical depth-2 kernel
 Checks:
   T1  C1 exactness: residual [n+2]_q*b_{n+2} - b_{n+1} - b_n at several real q
       (0.9, 0.99, 1.01, 1.05, 1.10998) and the classical q=1 limit, n <= 20;
-      assert relative residual < 1e-45 at mp.dps = 50.
+      assert relative residual < 1e-45 at >=50-dps working precision.
   T2  Confluent-limit + gauge comparison: write both kernels monic in the same
       shape; test numerically whether ANY scalar gauge b_m -> lam^m * b_m maps
       C1's solution into C2's kernel at q = 1.05 (and at q = 1) for m <= 12.
@@ -358,7 +358,10 @@ def main():
         "t3_c2_kernel_bar",
         computed=bool(t3["c2_kernel_bar"]["pass"]), expected=True,
         source="C2 kernel bar-symmetry under q -> 1/q, to TOL_EXACT")
-    out = _bldr.save()
+    out = _bldr.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "evaluated on a fixed grid of sample q; 1.10998 is a sample point, no pinned q0 is read",
+    })
     print(f"witness written: {out}")
 
 

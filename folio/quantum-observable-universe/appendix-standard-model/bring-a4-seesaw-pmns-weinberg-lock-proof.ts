@@ -4,7 +4,7 @@ export default proof({
   label: "prf:bring-a4-seesaw-pmns-weinberg-lock",
   of: "thm:bring-a4-seesaw-pmns-weinberg-lock",
   title:
-    "Proof of pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free Bring-$A_4$ tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
+    "Proof of pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
   uses: [
     "thm:bring-a4-seesaw-pmns-weinberg-lock",
     "def:quantum-observable-universe",

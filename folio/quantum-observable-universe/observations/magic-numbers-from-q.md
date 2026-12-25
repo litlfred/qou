@@ -1,4 +1,4 @@
-*The Wedderburn-weighted nuclear character signal $\delta^2\Phi(Z)$, computed purely from the :refterm[aether parameter]{#aether-parameter} $q_0$ (per-partition Hoefsmit characters at Hecke levels $k = 3\ldots 10$, with no empirical input), is **conjectured** to carry nuclear shell structure.*
+*The Wedderburn-weighted nuclear character signal $\delta^2\Phi(Z)$, computed purely from the :refterm[aether deformation parameter]{#aether-parameter} $q_0$ (per-partition Hoefsmit characters at Hecke levels $k = 3\ldots 10$, with no empirical input), is **conjectured** to carry nuclear shell structure.*
 
 *For each partition $\lambda \vdash k$ with Wedderburn weight $w_\lambda = \dim_q(\lambda)^2/[k]_q!$, the nuclear braid $\mathcal{N}(Z, Z)$ has character $\chi_\lambda(Z)$ computed from the Hoefsmit seminormal matrices. The cumulative Wedderburn-weighted signal*
 
@@ -24,4 +24,4 @@ $$
 
 *3. **No value of $q$ repairs this.** Sweeping $q$ across $1 < q < \varphi$ (49 points, $K = 8$) moves the peak monotonically downward through $Z$ — the global maximum runs $12 \to 16 \to 14 \to 12 \to 10 \to 8$ as $q$ rises — so the signal is genuinely $q$-dependent. But $Z = 20$ and $Z = 2$ are local maxima at **no** sampled $q$, and the best overlap with the magic set anywhere in the interval is two of four maxima. The parity property itself holds only for $q \lesssim 1.16$ and fails above.*
 
-*What survives is the construction and its $q$-dependence, not the identification. Whether some other functional of the same Hoefsmit data carries shell structure is open; the second difference of the Wedderburn-weighted log-character, at any $q$ in the interval tested, does not. The selection principle remains open at [Proposition (homological shell condensation): BB-stratified $E_\infty^{p,>0}(n) = 0$ at magic $n$](../mass-endomorphism/homological-shell-condensation.md).*
+*What survives is the construction and its $q$-dependence, not the identification. Whether some other functional of the same Hoefsmit data carries shell structure is open; the second difference of the Wedderburn-weighted log-character, at any $q$ in the interval tested, does not. The selection principle remains open at [Proposition (homological shell condensation): BB-stratified $E_\infty^{p,>0}(n) = 0$ at magic $n$](../mass-archimedean-realisation/homological-shell-condensation.md).*

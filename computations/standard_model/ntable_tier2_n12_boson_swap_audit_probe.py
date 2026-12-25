@@ -648,6 +648,64 @@ def main() -> int:
             )
         for key, val in payload.items():
             wb.add_data(key, val)
+        _pdg24_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+        )
+        _codata22_cit = (
+            "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, "
+            "Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+        )
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: PDG 2024 electroweak boson pole masses and CODATA 2022 coupling benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "m_W_gev": {
+                        "value": "80.3692",
+                        "uncertainty": "0.0133",
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_Z_gev": {
+                        "value": "91.1876",
+                        "uncertainty": "0.0021",
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_H_gev": {
+                        "value": "125.20",
+                        "uncertainty": "0.11",
+                        "units": "GeV",
+                        "dataset": "PDG 2024 / LHC Run-2",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "G_F_gev_inv2": {
+                        "value": value_str("fermi coupling constant"),
+                        "uncertainty": "0.0000006e-5",
+                        "units": "GeV^-2",
+                        "dataset": "CODATA 2022 / PDG 2024",
+                        "citation": _codata22_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "alpha_em_inv": {
+                        "value": value_str("inverse fine-structure constant"),
+                        "uncertainty": "0.000000021",
+                        "units": "dimensionless",
+                        "dataset": "CODATA 2022",
+                        "citation": _codata22_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = Path(wb.save({"q0Anchor": "proton", "q0Value": q0_85_str}))
         out_path.chmod(0o644)
         print(f"Wrote witness: {out_path.relative_to(_ROOT)}")

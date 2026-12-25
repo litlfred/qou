@@ -1,0 +1,11 @@
+Translate from the right to the identity. Then $[\kappa,\kappa](g)$ becomes $\mathrm{Ad}_g[\Lambda,\Lambda]-[\Lambda,\Lambda]$, where the bracket is the Schouten bracket of the exterior algebra of the Lie algebra (`SchoutenLie.schouten`), and $[\aleph,\aleph](\Sigma g)$ is its image modulo the diagonal subalgebra $\mathfrak{s}$. In this form the definitions of $[\kappa,\kappa]$ and $[\aleph,\aleph]$ enter Lean (`kappaBracketR`, `alephBracket`); the step from vector fields on the group to this form is the standard one for invariant fields, recalled in the [proof of Proposition 4.1](#prf:fl-bruhat-quatrisson-hp1), and is not itself in Lean.
+
+For $n=3$ and the permutation matrix $w$ of $(1\,2)$, Lean proves
+$$
+[\kappa,\kappa](w)=-4\bigl([\omega_{12},\omega_{13}]+[\omega_{12},\omega_{23}]\bigr)
+$$
+(`kappaBracketR_w`), because $\mathrm{Ad}_w$ sends $\omega_{12}$ to $-\omega_{12}$ and exchanges $\omega_{13}$ and $\omega_{23}$. The coefficient of this element at $E^{2,3}\wedge S_i^{1,2}\wedge S_j^{1,2}\wedge S_k^{1,2}\wedge S_i^{1,3}\wedge S_j^{1,3}\wedge S_k^{1,3}$ is $-4$, so it is not zero modulo $\mathfrak{s}$ (`alephBracket_w_ne_zero`).
+
+**Every $n\ge3$.** Restriction of a matrix to its first three rows and columns sends $\Lambda$ of $\mathrm{Sp}(n)$ to $\Lambda$ of $\mathrm{Sp}(3)$ and $[\Lambda,\Lambda]$ to $[\Lambda,\Lambda]$, since every term with an index outside goes to zero (`map_comp_Lam`, `map_comp_sch_Lam`). It commutes with $\mathrm{Ad}_g$ for $g$ in the block subgroup $\mathrm{Sp}(3)$ and maps diagonal matrices to diagonal matrices. So it sends $[\aleph,\aleph](\Sigma w)$ on $\Sigma\backslash\mathrm{Sp}(n)$ to the same bracket for $n=3$ (`map_comp_alephBracket`), which is not zero.
+
+**The pair in Lean.** As printed, `prop_5_1_as_printed` states $[\aleph,\aleph]=0$ on $\Sigma\backslash\mathrm{Sp}(n)$ for every $n$, and is kept with `sorry` and its citation. Corrected, `prop_5_1_false` proves the negation for every $n\ge3$. The theorem `alephBracket_eq_zero_iff` says that $[\aleph,\aleph]=0$ on $\Sigma\backslash\mathrm{Sp}(n)$ exactly for $n\le2$, and `prop_5_1_corrected` proves, for every $n$, that $\kappa$ is invariant under left and right translation by $\Sigma$, so that it descends and $\aleph$ is $\Sigma$-invariant.

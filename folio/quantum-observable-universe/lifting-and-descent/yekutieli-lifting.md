@@ -1,12 +1,20 @@
-Let $(\mathbf{C}, A, \tau)$ be a [quantum observable universe](#def:quantum-observable-universe). Let $\{A_n\}_{n \geq 0}$ be the [recursive brane tower](#def:recursive-brane-tower). Let $\mathfrak{G}_n$ be the stack of Hopf lifts over the Hopf algebra $T(A)$ supplied by the [jet prolongation](#prop:jet-prolongation) at level $n$ (with its splitting $r \circ \ell = \mathrm{id}_A$); it is not a stack of quantum observable universes. Assume that each $\mathfrak{G}_n$ is a gerbe banded by a sheaf of abelian groups $\mathcal{B}$, and that the transition maps form central extensions of gerbes
+For every $n \ge 0$ let
 $$
-  1  \longrightarrow  \mathcal{B}
-   \longrightarrow  \mathfrak{G}_{n+1}
+  1  \longrightarrow  \mathcal{B}_n
+   \longrightarrow  \mathfrak{G}'_n
    \longrightarrow  \mathfrak{G}_n
-   \longrightarrow  1.
+   \longrightarrow  1
 $$
-Then these extensions satisfy the [Quantum lifting condition](#def:yekutieli-lifting-condition), and the Hopf lift over $T(A)$ from level $n$ to level $n{+}1$ exists if and only if the [quantum characteristic class](#def:quantum-characteristic-classes) obstruction $\kappa_n \in H^2(M, \mathcal{B})$ vanishes. In the archimedean realisation the band is taken to be $\mathcal{B} = \mathcal{O}_M^{\times}$.
+be a central extension of gerbes on a site $\mathcal{S}$, banded by a sheaf of abelian groups $\mathcal{B}_n$, and let $x_n$ be an object of $\mathfrak{G}_n$. Fix a covering $\mathcal{U}_n = \{U_i\}$ of $\mathcal{S}$ and assume:
 
-When $M$ is a closed surface (for example :refterm[Bring's surface]{#brings-surface}), this archimedean band carries no obstruction. The exponential sequence gives $H^2(M, \mathcal{O}_M^{\times}) \cong H^3(M, \mathbb{Z}) = 0$, since $H^2(M, \mathcal{O}_M) = 0$ in both the holomorphic and the smooth setting. So every $\kappa_n$ vanishes there. A non-vanishing obstruction on a surface requires a different band, such as $\mathbb{Z}$ or $\mathbb{Z}/2$.
+- $x_n$ has a local lift $y_i$ to $\mathfrak{G}'_n$ over each $U_i$;
+- over each overlap there is an isomorphism $y_j \to y_i$ over the identity of $x_n$, compatible with restriction;
+- every lift of $x_n$ to $\mathfrak{G}'_n$ is isomorphic to $y_i$ over $U_i$, by an isomorphism over the identity of $x_n$;
+- local objects of $\mathfrak{G}'_n$ given on $\mathcal{U}_n$ with compatible isomorphisms on overlaps glue.
 
-**Group-level reduction.** For a tower of central group extensions $1 \to A_n \to E_n \to G_n \to 1$ and homomorphisms $\varphi_n \colon H_n \to G_n$, $\varphi_n$ lifts to $E_n$ if and only if its obstruction class $\kappa(\varphi_n) \in H^2(H_n, A_n)$ vanishes: by the class criterion of the [Quantum lifting condition](#def:yekutieli-lifting-condition) at level $n$, the obstruction cocycle is a coboundary precisely when a lift exists. Consequently, if $\kappa_0 \neq 0$ and $\kappa_n \neq 0 \Rightarrow \kappa_{n+1} \neq 0$ for every $n$, induction yields $\kappa_n \neq 0$ at every level and no level lifts; persistence enters here as an explicit hypothesis rather than an automatic property of the tower. Steps 1–3 of the proof below give the corresponding gerbe-level argument over a site.
+For a gerbe the first three hold locally; that one covering serves for all of them is an assumption. Write $\kappa_n \in \check{H}^2(\mathcal{U}_n, \mathcal{B}_n)$ for the [quantum characteristic class](#def:quantum-characteristic-classes) of $x_n$ on that covering. Then:
+
+1. these extensions satisfy the [Quantum lifting condition](#def:yekutieli-lifting-condition): $x_n$ lifts to an object of $\mathfrak{G}'_n$ if and only if $\kappa_n$ vanishes;
+2. if $\kappa_0 \neq 0$, and $\kappa_n \neq 0$ implies $\kappa_{n+1} \neq 0$ for every $n$, then $x_n$ lifts for no $n$. The second condition is a hypothesis on the sequence, not a property that holds in general.
+
+For the :refterm[brane]{#brane} tower itself there is no such class: the extension of the group of level $n+1$ over the group of level $n$ splits, so [every torsor lifts](#prop:tangent-torsor-lifting).

@@ -1,0 +1,34 @@
+primary He4 A 4 deg max/mean 3 3.0 cert True gain 6.35207 | prod -28.7265 S6 -6.2776
+primary C12 A 12 deg max/mean 9 5.33333 cert True gain 28.1693 | prod -20.3746 S6 10.1905
+primary O16 A 16 deg max/mean 9 6.0 cert True gain 38.1124 | prod -7.78402 S6 24.6412
+primary Ca40 A 40 deg max/mean 12 7.5 cert True gain 90.3012 | prod -7.64828 S6 19.2273
+primary Fe56 A 56 deg max/mean 12 7.92857 cert True gain 117.369 | prod -12.001 S6 11.8286
+primary Sn120 A 120 deg max/mean 12 8.86667 cert True gain 216.911 | prod -6.17369 S6 15.081
+primary Pb208 A 208 deg max/mean 12 9.24038 cert True gain 324.224 | prod -2.94942 S6 16.883
+primary U238 A 238 deg max/mean 12 9.43697 cert True gain 365.059 | prod -0.0361236 S6 20.2746
+primary C13 A 13 deg max/mean 9 5.53846 cert False gain 31.7603 | prod -15.9007 S6 16.8054
+primary N13 A 13 deg max/mean 9 5.53846 cert False gain 31.7603 | prod -16.1567 S6 17.5931
+shape Li6 A 6 deg max/mean 5 3.66667 cert True gain 11.565 | prod 1.63673 S6 37.7841
+shape Li7 A 7 deg max/mean 6 4.0 cert True gain 14.4996 | prod -5.63007 S6 31.3163
+shape Be9 A 9 deg max/mean 7 4.66667 cert True gain 20.6781 | prod -14.0851 S6 21.4663
+shape B10 A 10 deg max/mean 7 5.0 cert True gain 24.2691 | prod -12.0064 S6 25.4744
+shape B11 A 11 deg max/mean 8 5.09091 cert True gain 25.4083 | prod -19.3187 S6 14.0232
+shape N14 A 14 deg max/mean 9 5.57143 cert True gain 32.8995 | prod -20.0842 S6 11.3508
+shape Ne20 A 20 deg max/mean 12 6.3 cert True gain 46.8105 | prod -11.8849 S6 18.0969
+shape Mg24 A 24 deg max/mean 12 6.58333 cert True gain 56.1651 | prod -13.8363 S6 15.0223
+shape Si28 A 28 deg max/mean 12 6.85714 cert False gain 65.4518 | prod -10.7301 S6 17.3779
+shape S32 A 32 deg max/mean 12 7.125 cert False gain 75.4626 | prod -10.8895 S6 17.0177
+shape Ar36 A 36 deg max/mean 12 7.33333 cert True gain 83.7458 | prod -9.52087 S6 18.3494
+shape Ca48 A 48 deg max/mean 12 7.54167 cert True gain 97.1063 | prod -12.263 S6 11.3266
+shape Ni58 A 58 deg max/mean 12 7.96552 cert True gain 121.27 | prod -11.2053 S6 12.7672
+shape Zr90 A 90 deg max/mean 12 8.44444 cert True gain 175.042 | prod -6.46681 S6 15.9301
+{
+ "prod": {
+  "light_A_le_16": "17.7885",
+  "heavy_A_ge_40": "5.7617"
+ },
+ "S6": {
+  "light_A_le_16": "15.1016",
+  "heavy_A_ge_40": "16.6589"
+ }
+} worse_by_2pts: ['O16', 'Ca40', 'Sn120', 'Pb208', 'U238'] FAIL

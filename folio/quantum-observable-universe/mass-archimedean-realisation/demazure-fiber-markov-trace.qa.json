@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4ee644f0ce95",
+          "ts": "082c87a03a6b",
+          "lean": "d3247a144cc1",
+          "lean_statement": "eced5985051c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:42:35.027Z",
+        "reviewed_sha": "031d24c63e970376b4ebeb83aadd359985d65db0",
+        "evidence": "Statement against Demazure.fiber_trace: independence of the reduced word, tableau expansion of D_{w0} at any x, positivity at x_i = q^{i-1} for q > 0 (Lean indexes x_0..x_n), uniqueness of the ratio, value y at w0. The Demazure-module sentence is cited and unused."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:42:35.027Z"
+}

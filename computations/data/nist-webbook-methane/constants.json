@@ -1,0 +1,16 @@
+{
+ "source": "NIST Chemistry WebBook, SRD 69: Methane (CH4), Vibrational and/or electronic energy levels (Shimanouchi, T., Tables of Molecular Vibrational Frequencies Consolidated Volume I, National Bureau of Standards, 1972, pp. 1-160)",
+ "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=800",
+ "accessed": "2026-12-22 (read through a fetch service's stored copy of 2026-12-17; no PDF printed)",
+ "terms": "Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved. Added under the owner's permission of 2026-12-12 ('can add NIST data to litlfred/qou') and the owner's card of 2026-12-22 ('Use published line tables').",
+ "units": {"nu": "cm-1"},
+ "symmetry": "T_d",
+ "CH4_fundamentals": {
+  "nu1_a1_sym_str": {"selected": 2917, "rating": "A", "infrared_gas": null, "raman_gas": 2917.0},
+  "nu2_e_deg_deform": {"selected": 1534, "rating": "A", "infrared_gas": 1533, "raman": 1533.6, "comment": "infrared inactive; observed through Coriolis interaction with nu4"},
+  "nu3_f2_deg_str": {"selected": 3019, "rating": "A", "infrared_gas": 3018.9, "raman": 3019.5},
+  "nu4_f2_deg_deform": {"selected": 1306, "rating": "C", "infrared_gas": 1306.2}
+ },
+ "rating_key": {"A": "0 to 1 cm-1 uncertainty", "C": "3 to 6 cm-1 uncertainty"},
+ "note": "Read from the WebBook page as rendered text, not from a printed PDF. Re-check against a printed page before relying on a digit (bean qou-zf3a)."
+}

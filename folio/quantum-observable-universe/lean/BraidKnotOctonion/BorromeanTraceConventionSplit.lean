@@ -131,8 +131,24 @@ theorem trD_t_eq_trM_borromean {t : ℚ} (ht : t ≠ 0) :
   have hden2 : ((t:ℚ)^2 - (t^2)⁻¹)^2 + 4 ≠ 0 := by
     have h4 : ((t:ℚ)^2 - (t^2)⁻¹)^2 + 4 > 0 := by positivity
     exact ne_of_gt h4
-  field_simp
-  ring
+  rw [div_eq_div_iff hden hden2]
+  have hmul : ((t : ℚ) ^ 2 - (t ^ 2)⁻¹) * t ^ 2 = t ^ 4 - 1 := by
+    rw [sub_mul, inv_mul_cancel₀ ht2]; ring
+  apply mul_right_cancel₀ (pow_ne_zero 12 ht)
+  calc (-t ^ 24 + 3 * t ^ 20 - 2 * t ^ 16 + 4 * t ^ 12 - 2 * t ^ 8 + 3 * t ^ 4 - 1) *
+        (((t : ℚ) ^ 2 - (t ^ 2)⁻¹) ^ 2 + 4) * t ^ 12
+      = (-t ^ 24 + 3 * t ^ 20 - 2 * t ^ 16 + 4 * t ^ 12 - 2 * t ^ 8 + 3 * t ^ 4 - 1) *
+        ((((t : ℚ) ^ 2 - (t ^ 2)⁻¹) * t ^ 2) ^ 2 + 4 * t ^ 4) * t ^ 8 := by ring
+    _ = (-t ^ 24 + 3 * t ^ 20 - 2 * t ^ 16 + 4 * t ^ 12 - 2 * t ^ 8 + 3 * t ^ 4 - 1) *
+        ((t ^ 4 - 1) ^ 2 + 4 * t ^ 4) * t ^ 8 := by rw [hmul]
+    _ = (4 * t ^ 12 + (t ^ 4 - 1) ^ 2 * t ^ 8 - 3 * (t ^ 4 - 1) ^ 4 * t ^ 4 - (t ^ 4 - 1) ^ 6) *
+        (t ^ 16 + 2 * t ^ 12 + t ^ 8) := by ring
+    _ = (4 * t ^ 12 + (((t : ℚ) ^ 2 - (t ^ 2)⁻¹) * t ^ 2) ^ 2 * t ^ 8
+          - 3 * (((t : ℚ) ^ 2 - (t ^ 2)⁻¹) * t ^ 2) ^ 4 * t ^ 4
+          - (((t : ℚ) ^ 2 - (t ^ 2)⁻¹) * t ^ 2) ^ 6) *
+        (t ^ 16 + 2 * t ^ 12 + t ^ 8) := by rw [hmul]
+    _ = (4 + ((t : ℚ) ^ 2 - (t ^ 2)⁻¹) ^ 2 - 3 * ((t : ℚ) ^ 2 - (t ^ 2)⁻¹) ^ 4
+          - ((t : ℚ) ^ 2 - (t ^ 2)⁻¹) ^ 6) * (t ^ 16 + 2 * t ^ 12 + t ^ 8) * t ^ 12 := by ring
 
 /-- **The split witness point.** At `t = 2` the two conventions give
 different exact rationals: `tr_C(2) = −236413/512` while

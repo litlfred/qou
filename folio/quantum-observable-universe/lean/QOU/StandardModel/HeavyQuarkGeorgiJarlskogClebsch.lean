@@ -31,12 +31,11 @@ for Wave-6B `qou-w6s4` (closing operators `#22–#24` of the 27-operator `ℒ_SM
    - `pendleton_ross_pure_qcd_fixed_point_cleared`: Cleared 1-loop pure-QCD ratio balance
      `2 · ((9/2) y_t² - 8 g_3² - (-7 g_3²)) = 9 y_t² - 2 g_3² = 0 ↔ 9 y_t² = 2 g_3²` (`y_t² / g_3² = 2/9`).
    - `pendleton_ross_electroweak_fixed_point_cleared`: Proves over `[CommRing R]` both:
-     * the `12 ×`-cleared electroweak-corrected quasi-IR balance
-       `12 · (9 y_t² - 2 g_3²) - (27 g_2² + 17 g_Y²) = 0 ↔ 108 y_t² = 24 g_3² + 27 g_2² + 17 g_Y²`
-       (and `180 y_t² = 40 g_3² + 45 g_2² + 17 g_1²` when `5 g_Y² = 3 g_1²`);
-     * the `12 ×`-cleared exact 1-loop ratio stationarity `12 · ((9/2) y_t² - g_3² - (9/4) g_2² - (17/12) g_Y²) = 0`
-       (`54 y_t² = 12 g_3² + 27 g_2² + 17 g_Y²`, or `90 y_t² = 20 g_3² + 45 g_2² + 17 g_1²` under
-       `5 g_Y² = 3 g_1²`) and Hill `β(y_t) = 0` ceiling `54 y_t² = 96 g_3² + 27 g_2² + 17 g_Y²`.
+     * the `6 ×`-cleared frozen-electroweak one-loop balance (from
+       `β_Y = Y (9 Y - 16 G_3 - (9/2) G_2 - (17/6) G_Y)` and `β_{G_3} = -14 G_3²`)
+       `6 · (9 y_t²) = 6 · (2 g_3²) + 3 · (9 g_2²) + 17 g_Y² ↔ 54 y_t² = 12 g_3² + 27 g_2² + 17 g_Y²`
+       (equivalently `90 y_t² = 20 g_3² + 45 g_2² + 17 g_1²` under `5 g_Y² = 3 g_1²`);
+     * the Hill `β(y_t) = 0` ceiling `54 y_t² = 96 g_3² + 27 g_2² + 17 g_Y²`.
    - `pendleton_ross_uv_contraction_and_focusing`: Proves over `[CommRing R]` that under the exact
      Bernoulli inverse-square law `F · u_IR = u_0 + I_F` (`u = 1 / y_t²`), the inhomogeneity `I_F`
      cancels identically between any two UV initial values (`F · (u_IR^{(1)} - u_IR^{(2)}) = u_0^{(1)} - u_0^{(2)}`),
@@ -137,23 +136,20 @@ theorem pendleton_ross_pure_qcd_fixed_point_cleared {R : Type*} [CommRing R]
 
 /-- **Electroweak-Corrected Pendleton–Ross / Hill Cleared Fixed-Point Identities (`[CommRing R]`):**
 Over **every** commutative ring `R`:
-1. Clearing `12` on `9 y_t² = 2 g_3² + (9/4) g_2² + (17/12) g_Y²` gives the exact integer identity
-   `108 y_t² = 24 g_3² + 27 g_2² + 17 g_Y²` (and `180 y_t² = 40 g_3² + 45 g_2² + 17 g_1²` when
-   `5 g_Y² = 3 g_1²`, where `g_Y` is raw SM hypercharge and `g_1` is `SU(5)`-normalized);
-2. Clearing `12` on exact 1-loop `d ln(y_t / g_3) / d ln μ = 0` (`(9/2) y_t² - g_3² - (9/4) g_2² - (17/12) g_Y² = 0`)
-   gives `54 y_t² = 12 g_3² + 27 g_2² + 17 g_Y²` (`90 y_t² = 20 g_3² + 45 g_2² + 17 g_1²` under
-   `5 g_Y² = 3 g_1²`);
+1. Clearing `6` on the frozen-electroweak one-loop balance `9 y_t² = 2 g_3² + (9/2) g_2² + (17/6) g_Y²`
+   (from `β_Y = Y (9 Y - 16 G_3 - (9/2) G_2 - (17/6) G_Y)` and `β_{G_3} = -14 G_3²`) gives the exact
+   integer identity `54 y_t² = 12 g_3² + 27 g_2² + 17 g_Y²`;
+2. This is the exact 1-loop `d ln(y_t / g_3) / d ln μ = 0` stationarity; under `5 g_Y² = 3 g_1²`
+   (`g_Y` raw SM hypercharge, `g_1` `SU(5)`-normalized) it reads
+   `90 y_t² = 20 g_3² + 45 g_2² + 17 g_1²`;
 3. Clearing `12` on the Hill `β(y_t) = 0` infrared ceiling (`(9/2) y_t² = 8 g_3² + (9/4) g_2² + (17/12) g_Y²`)
    gives `54 y_t² = 96 g_3² + 27 g_2² + 17 g_Y²`. -/
 theorem pendleton_ross_electroweak_fixed_point_cleared {R : Type*} [CommRing R]
     (yt_sq g3_sq g2_sq gY_sq g1_sq : R) :
-    (12 * (9 * yt_sq) - (12 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gY_sq) =
-      108 * yt_sq - (24 * g3_sq + 27 * g2_sq + 17 * gY_sq)) ∧
-    ((12 * (9 * yt_sq) = 12 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gY_sq) ↔
-      108 * yt_sq = 24 * g3_sq + 27 * g2_sq + 17 * gY_sq) ∧
-    (5 * gY_sq = 3 * g1_sq →
-      108 * yt_sq = 24 * g3_sq + 27 * g2_sq + 17 * gY_sq →
-      3 * (180 * yt_sq) = 3 * (40 * g3_sq + 45 * g2_sq + 17 * g1_sq)) ∧
+    (6 * (9 * yt_sq) - (6 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gY_sq) =
+      54 * yt_sq - (12 * g3_sq + 27 * g2_sq + 17 * gY_sq)) ∧
+    ((6 * (9 * yt_sq) = 6 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gY_sq) ↔
+      54 * yt_sq = 12 * g3_sq + 27 * g2_sq + 17 * gY_sq) ∧
     (6 * (9 * yt_sq - 2 * g3_sq) - (27 * g2_sq + 17 * gY_sq) =
       54 * yt_sq - (12 * g3_sq + 27 * g2_sq + 17 * gY_sq)) ∧
     (5 * gY_sq = 3 * g1_sq →
@@ -161,10 +157,8 @@ theorem pendleton_ross_electroweak_fixed_point_cleared {R : Type*} [CommRing R]
       3 * (90 * yt_sq) = 3 * (20 * g3_sq + 45 * g2_sq + 17 * g1_sq)) ∧
     (6 * (9 * yt_sq - 16 * g3_sq) - (27 * g2_sq + 17 * gY_sq) =
       54 * yt_sq - (96 * g3_sq + 27 * g2_sq + 17 * gY_sq)) := by
-  refine ⟨by ring, ?_, ?_, by ring, ?_, by ring⟩
+  refine ⟨by ring, ?_, by ring, ?_, by ring⟩
   · constructor <;> intro h <;> linear_combination h
-  · intro hgut h108
-    linear_combination 5 * h108 + 17 * hgut
   · intro hgut h54
     linear_combination 5 * h54 + 17 * hgut
 
@@ -313,10 +307,18 @@ class HeavyQuarkGeorgiJarlskogBridgeClass (R : Type*) [CommRing R]
   top_gauge_yukawa_eq : yt = gU
   /-- Rank-1 `5̄` third-generation bottom–tau boundary equality `y_b(M_U) = y_τ(M_U)`. -/
   bottom_tau_eq : yb = ytau
-  /-- Trace-free `B - L` Georgi–Jarlskog adjoint-`45` generation-2 Clebsch ratio `y_μ(M_R) = 3 y_s(M_R)`. -/
+  /-- Trace-free `B - L` Georgi–Jarlskog adjoint-`45` generation-2 Clebsch ratio `y_μ(M_R) = 3 y_s(M_R)`.
+  This is the leading-order Clebsch. In the Georgi–Jarlskog `1–2` texture
+  `M_d = [[0, A], [A, B]]`, `M_e = [[0, A], [A, -3B]]` the exact ratio is
+  `(3 + √(9 + 4ε²)) / (1 + √(1 + 4ε²)) = 3 - 8ε²/3 + O(ε⁴)` with `ε = A/B`, so it equals `3` only at
+  `ε = 0`, where the first generation is massless
+  (`computations/standard_model/flavour_residual_symmetry_bring_probe.py`, test T4). -/
   muon_three_strange_eq : ymu = 3 * ys
-  /-- Determinant-reciprocal generation-1 Clebsch ratio `y_d(M_R) = 3 y_e(M_R)`. -/
-  down_three_electron_eq : yd = 3 * ye
+  /-- Determinant reciprocity of the `1–2` texture, `y_μ y_e = y_s y_d`: the two `2 × 2` blocks have
+  equal determinant `-A²`. It holds exactly for every `ε` (test T4). Together with
+  `muon_three_strange_eq` it gives `y_d = 3 y_e` (`HeavyQuarkGeorgiJarlskogBridgeClass.down_three_electron`),
+  so that ratio is not a separate premise. -/
+  determinant_reciprocity : ymu * ye = ys * yd
   /-- Bilinear `10 × 10` quadratic charm step `y_b² y_c = c_10 y_s² y_t`. -/
   charm_quadratic_step : yb ^ 2 * yc = c10 * ys ^ 2 * yt
 
@@ -327,16 +329,28 @@ theorem heavyQuarkBridge_derived_identities {R : Type*} [CommRing R]
     ymu * ye = ys * yd ∧
       ytau * ymu * ye = yb * ys * yd ∧
       9 * ytau ^ 2 * yc = c10 * ymu ^ 2 * gU := by
-  have h1 : ymu * ye = ys * yd := by
-    rw [hb.muon_three_strange_eq, hb.down_three_electron_eq]; ring
+  have h1 : ymu * ye = ys * yd := hb.determinant_reciprocity
   have h2 : ytau * ymu * ye = yb * ys * yd := by
-    rw [hb.bottom_tau_eq, hb.muon_three_strange_eq, hb.down_three_electron_eq]; ring
+    linear_combination ytau * h1 - ys * yd * hb.bottom_tau_eq
   have h3 : 9 * ytau ^ 2 * yc = c10 * ymu ^ 2 * gU := by
     have hs := hb.charm_quadratic_step
     rw [hb.bottom_tau_eq, hb.top_gauge_yukawa_eq] at hs
     rw [hb.muon_three_strange_eq]
     linear_combination 9 * hs
   exact ⟨h1, h2, h3⟩
+
+/-- The generation-1 Clebsch `y_d = 3 y_e` follows from the bridge class over a domain with
+`y_s ≠ 0`: `3 y_s y_e = y_μ y_e = y_s y_d`, then cancel `y_s`. -/
+theorem HeavyQuarkGeorgiJarlskogBridgeClass.down_three_electron {R : Type*} [CommRing R] [IsDomain R]
+    {gU c10 yt yc yb ys yd ytau ymu ye : R}
+    (hb : HeavyQuarkGeorgiJarlskogBridgeClass R gU c10 yt yc yb ys yd ytau ymu ye)
+    (hs : ys ≠ 0) : yd = 3 * ye := by
+  have h := hb.determinant_reciprocity
+  rw [hb.muon_three_strange_eq] at h
+  have h' : ys * (yd - 3 * ye) = 0 := by linear_combination -h
+  rcases mul_eq_zero.mp h' with h0 | h0
+  · exact absurd h0 hs
+  · linear_combination h0
 
 /-- Non-vacuous rational consistency witness for `HeavyQuarkGeorgiJarlskogBridgeClass` over `ℚ`
 with strictly positive, pairwise distinct generation Yukawas. -/
@@ -353,15 +367,15 @@ theorem heavyQuarkGeorgiJarlskogBridge_consistent :
     top_gauge_yukawa_eq := by norm_num
     bottom_tau_eq := by norm_num
     muon_three_strange_eq := by norm_num
-    down_three_electron_eq := by norm_num
+    determinant_reciprocity := by norm_num
     charm_quadratic_step := by norm_num
   }
 
 /-- **Unified Master Theorem (`heavy_quark_georgi_jarlskog_clebsch_package`, Stage `T2`):**
 Conjoins all four items of `prop:heavy-quark-pendleton-ross-georgi-jarlskog` over `[CommRing R]`:
 1. `Λ^{even} K⁵ = 1 ⊕ 10 ⊕ 5̄` dimension `16` and cleared SM hypercharge Yukawa coefficients `(17, 5, 45)`;
-2. Pendleton–Ross pure-QCD (`9 y_t² = 2 g_3²`) and electroweak-corrected (`108 y_t² = 24 g_3² + 27 g_2² + 17 g_Y²`,
-   `54 y_t² = 12 g_3² + 27 g_2² + 17 g_Y²`) fixed-point identities plus Bernoulli UV-spread contraction
+2. Pendleton–Ross pure-QCD (`9 y_t² = 2 g_3²`) and frozen-electroweak one-loop (`6 · (9 y_t²) = 6 · (2 g_3²) + 3 · (9 g_2²) + 17 g_Y²`,
+   i.e. `54 y_t² = 12 g_3² + 27 g_2² + 17 g_Y²`) fixed-point identities plus Bernoulli UV-spread contraction
    `F (u_IR^{(1)} - u_IR^{(2)}) = u_0^{(1)} - u_0^{(2)}`;
 3. Trace-free `B - L` Georgi–Jarlskog adjoint-`45` sum `1·y + 1·y + 1·y + (-3)·y = 0`, Fritzsch
    `1–2` determinant reciprocity, `y_μ y_e = y_s y_d`, and common-scale QCD cancellation
@@ -378,8 +392,8 @@ theorem heavy_quark_georgi_jarlskog_clebsch_package {R : Type*} [CommRing R]
       twelveHyperchargeYukawaCoeff (sixYQ : R) (sixYd : R) = 5 ∧
       twelveHyperchargeYukawaCoeff (sixYL : R) (sixYe : R) = 45) ∧
     ((9 * yt_sq - 16 * g3_sq + 14 * g3_sq = 0 ↔ 9 * yt_sq = 2 * g3_sq) ∧
-      ((12 * (9 * yt_sq) = 12 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gY_sq) ↔
-        108 * yt_sq = 24 * g3_sq + 27 * g2_sq + 17 * gY_sq) ∧
+      ((6 * (9 * yt_sq) = 6 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gY_sq) ↔
+        54 * yt_sq = 12 * g3_sq + 27 * g2_sq + 17 * gY_sq) ∧
       (5 * gY_sq = 3 * g1_sq →
         54 * yt_sq = 12 * g3_sq + 27 * g2_sq + 17 * gY_sq →
         3 * (90 * yt_sq) = 3 * (20 * g3_sq + 45 * g2_sq + 17 * g1_sq)) ∧
@@ -401,7 +415,7 @@ theorem heavy_quark_georgi_jarlskog_clebsch_package {R : Type*} [CommRing R]
   have hch := up_down_quadratic_ten_and_geometric_charm_locks (R := R)
     yt yc yb ys ytau ymu c10 0 0 0 0 0 0 0 d_ln_yt Y_t C_gt d_ln_r c_btau delta_g
   refine ⟨⟨hext.1, ?_, ?_, ?_⟩,
-    ⟨hpr0.2.1, hprew.2.1, hprew.2.2.2.2.1, hfoc⟩,
+    ⟨hpr0.2.1, hprew.2.1, hprew.2.2.2.1, hfoc⟩,
     ⟨georgi_jarlskog_BL_trace_zero y, (fritzsch_georgi_jarlskog_det_reciprocity A B_d).1, ?_⟩,
     ⟨hch.1, hch.2.2⟩⟩
   · unfold twelveHyperchargeYukawaCoeff sixYQ sixYu; norm_num

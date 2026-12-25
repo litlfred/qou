@@ -114,11 +114,11 @@ def qfact(k, q):
 
 
 def main() -> int:
-    set_compute_dps(50)
+    set_compute_dps()  # package default (70); was 50, below the 60-digit output (bean qou-ty63)
     q = mp.mpf(Q_50_DIGIT_STR)
 
     print("=" * 78)
-    print("Ocneanu '12' EM-correction candidate (50 dps)")
+    print("Ocneanu '12' EM-correction candidate (package dps)")
     print("=" * 78)
     print(f"\nq_0 = {Q_50_DIGIT_STR}\n")
 
@@ -126,7 +126,8 @@ def main() -> int:
     qfact_3 = qfact(3, q)
     trM = abs(trM_borromean_closed(q))
     F_Bor = trM * qfact_3 / q ** 3
-    m_e = mp.mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    m_e = +_CODATA_M_E
     m_mu = mp.mpf(M_MU_MEV_VALIDATION)
     m_p = mp.mpf(M_P_MEV_VALIDATION)
     k_required = (2 * m_mu * F_Bor - m_p) / m_e

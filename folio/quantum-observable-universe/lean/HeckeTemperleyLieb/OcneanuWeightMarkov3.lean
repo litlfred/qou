@@ -1,11 +1,12 @@
 import HeckeTemperleyLieb.OcneanuWeight
 import HeckeTemperleyLieb.OcneanuWeightBranching
+import HeckeTemperleyLieb.OcneanuWeightNormalisationThreeField
 import HeckeTemperleyLieb.HeckeMarkov3
 
 /-!
-# QOU.SchurWeyl.OcneanuWeightMarkov3 — the general-`n` weight reproduces the proved `n = 3` weights
+# QOU.SchurWeyl.OcneanuWeightMarkov3: the general-`n` weight reproduces the proved `n = 3` weights
 
-`OcneanuWeight` defines the closed form `ocneanuWeight q z μ` over a generic `[Field R]`.  This file
+`OcneanuWeight` defines the closed form `ocneanuWeight q z μ` over a commutative ring.  This file
 evaluates it on the three Young diagrams of size `3` and checks it against `HeckeMarkov3`'s
 `markovWeight0/1/2` — the weights that file *proves* satisfy the normalisation and both Markov
 relations.  It also records the normalisation `Σ_λ d_λ w_λ = 1` at `n = 3` and at `n = 4`.
@@ -15,12 +16,18 @@ It is **not** a proof of the Markov property at general `n` — see `OcneanuWeig
 what is and is not claimed, and `computations/schurweyl/ocneanu_weight_general_n.py` for the
 exact-arithmetic derivation and its out-of-sample validation through `n = 6`.
 
+## The mechanism
+
+Every numerator factor of the closed form is a multiple of `q² − 1`: with `X = q z`, the cell in
+row `0`, column `j` gives `(q² − 1)(1 + X (1 + q² + ⋯ + q^{2(j−1)}))`, and the cell in row `i`,
+column `0` gives `(q² − 1)(q^{2i} − X (1 + q² + ⋯ + q^{2(i−1)}))`.  Every hook factor
+`q^{2h} − 1` is a multiple of `q² − 1` too.  There is one of each per cell, so all powers of
+`q² − 1` cancel and only the cyclotomic factors `q² + 1`, `q⁴ + q² + 1`, `q⁴ + 1` stay below.
+
 ## Base ring (§7c)
 
-Genuinely archimedean, and deliberately separated from the generic definition: `markovWeight0/1/2`
-are `ℝ`-valued, and the denominator non-vanishing facts (`q² + 1 ≠ 0`, `q⁴ + q² + 1 ≠ 0`,
-`q⁴ + 1 ≠ 0`) are discharged by `positivity`, which needs the ordering.  Over a general field those
-would have to become hypotheses; nothing else here would change.
+A commutative ring in which `q² − 1` and those cyclotomic factors are units. Over `ℝ` they are
+units as soon as `q² ≠ 1` (`hook_units_real`).
 
 LaTeX label: `thm:ocneanu-weight-markov3`
 -/
@@ -29,209 +36,77 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram
 
+variable {R : Type*} [CommRing R]
+
 /-- Hook lengths of the one-cell diagram. -/
 private theorem hook_one : hookLength (ofRowLens [1] (by decide)) (0, 0) = 1 := by decide
 
-/-- Hook lengths of the row `(3)`: `3, 2, 1`. -/
-private theorem hook_three :
-    hookLength (ofRowLens [3] (by decide)) (0, 0) = 3 ∧
-      hookLength (ofRowLens [3] (by decide)) (0, 1) = 2 ∧
-      hookLength (ofRowLens [3] (by decide)) (0, 2) = 1 := by decide
+/-- A common unit factor cancels from a quotient written with `Ring.inverse`. -/
+theorem mul_inverse_common_unit {v x y x' y' : R} (hv : IsUnit v) (hx : x = v * x') (hy : y = v * y') :
+    x * Ring.inverse y = x' * Ring.inverse y' := by
+  rw [hx, hy, Ring.mul_inverse_rev]
+  linear_combination x' * Ring.inverse y' * Ring.mul_inverse_cancel v hv
 
-/-- Hook lengths of the hook `(2,1)`: `3, 1, 1`. -/
-private theorem hook_twoOne :
-    hookLength (ofRowLens [2, 1] (by decide)) (0, 0) = 3 ∧
-      hookLength (ofRowLens [2, 1] (by decide)) (0, 1) = 1 ∧
-      hookLength (ofRowLens [2, 1] (by decide)) (1, 0) = 1 := by decide
-
-/-- Hook lengths of the column `(1³)`: `3, 2, 1`. -/
-private theorem hook_oneCubed :
-    hookLength (ofRowLens [1, 1, 1] (by decide)) (0, 0) = 3 ∧
-      hookLength (ofRowLens [1, 1, 1] (by decide)) (1, 0) = 2 ∧
-      hookLength (ofRowLens [1, 1, 1] (by decide)) (2, 0) = 1 := by decide
-
-/-- `q² − 1 ≠ 0`, `q⁴ − 1 ≠ 0`, `q⁶ − 1 ≠ 0` — the hook denominators occurring at `n ≤ 3`. -/
-private theorem hook_dens {q : ℝ} (hq2 : q ^ 2 ≠ 1) :
-    q ^ 2 - 1 ≠ 0 ∧ q ^ 4 - 1 ≠ 0 ∧ q ^ 6 - 1 ≠ 0 ∧ q ^ 8 - 1 ≠ 0 := by
-  have h2 : q ^ 2 - 1 ≠ 0 := sub_ne_zero_of_ne hq2
-  have hp : (0:ℝ) < q ^ 2 + 1 := by positivity
-  have hp' : (0:ℝ) < q ^ 4 + q ^ 2 + 1 := by positivity
-  have hp'' : (0:ℝ) < q ^ 4 + 1 := by positivity
-  have h4 : q ^ 4 - 1 ≠ 0 := by
-    have h : q ^ 4 - 1 = (q ^ 2 - 1) * (q ^ 2 + 1) := by ring
-    rw [h]; exact mul_ne_zero h2 (ne_of_gt hp)
-  refine ⟨h2, h4, ?_, ?_⟩
-  · have h : q ^ 6 - 1 = (q ^ 2 - 1) * (q ^ 4 + q ^ 2 + 1) := by ring
-    rw [h]; exact mul_ne_zero h2 (ne_of_gt hp')
-  · have h : q ^ 8 - 1 = (q ^ 4 - 1) * (q ^ 4 + 1) := by ring
-    rw [h]; exact mul_ne_zero h4 (ne_of_gt hp'')
+/-- Over `ℝ` the hook denominators occurring at `n ≤ 4` are units as soon as `q² ≠ 1`. -/
+theorem hook_units_real {q : ℝ} (hq2 : q ^ 2 ≠ 1) :
+    IsUnit (q ^ 2 - 1) ∧ IsUnit (q ^ 2 + 1) ∧ IsUnit (q ^ 4 + q ^ 2 + 1) ∧ IsUnit (q ^ 4 + 1) :=
+  ⟨(sub_ne_zero_of_ne hq2).isUnit, (by positivity : q ^ 2 + 1 ≠ 0).isUnit,
+    (by positivity : q ^ 4 + q ^ 2 + 1 ≠ 0).isUnit, (by positivity : q ^ 4 + 1 ≠ 0).isUnit⟩
 
 /-- The one-cell diagram: `w_{(1)} = 1`, the `n = 1` normalisation. -/
-theorem ocneanuWeight_rowLens_one (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
+theorem ocneanuWeight_rowLens_one (q z : R) (h2 : IsUnit (q ^ 2 - 1)) :
     ocneanuWeight q z (ofRowLens [1] (by decide)) = 1 := by
-  obtain ⟨h2, -, -, -⟩ := hook_dens hq2
   rw [ocneanuWeight,
     show (ofRowLens [1] (by decide : _)).cells = {(0, 0)} from by decide]
-  norm_num [hook_one]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (1) * (mul_inv_cancel₀ h2)
+  simp [hook_one, Ring.mul_inverse_cancel _ h2]
 
 /-- **`n = 3`, trivial block.**  The general-`n` closed form reproduces the proved
 `markovWeight0`. -/
-theorem ocneanuWeight_rowLens_three (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
+theorem ocneanuWeight_rowLens_three (q z : R) (h2 : IsUnit (q ^ 2 - 1)) :
     ocneanuWeight q z (ofRowLens [3] (by decide)) = markovWeight0 q z := by
-  obtain ⟨h2, h4, h6, h8⟩ := hook_dens hq2
-  obtain ⟨k0, k1, k2⟩ := hook_three
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  rw [ocneanuWeight, markovWeight0,
-    show (ofRowLens [3] (by decide : _)).cells = {(0, 0), (0, 1), (0, 2)} from by decide]
-  norm_num [k0, k1, k2]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((q*z + 1)*(q^3*z + q*z
-      + 1)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
-      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ h2) + ((q ^ 2 - 1)⁻¹*(q - 1)*(q + 1)*(q*z + 1)*(q^3*z + q*z
-      + 1)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
-      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ h4) + ((q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q - 1)^2*(q + 1)^2*(q^2
-      + 1)*(q*z + 1)*(q^3*z + q*z + 1)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
-      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ h6)
-      + (-(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹^2*(q - 1)^6*(q + 1)^6*(q^2 + 1)*(q*z
-      + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*z + q*z + 1)) * (mul_inv_cancel₀ hp)
-      + (-(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹^2*(q ^ 2 + 1)⁻¹*(q - 1)^6*(q + 1)^6*(q^2
-      + 1)^2*(q*z + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*z + q*z + 1)) * (mul_inv_cancel₀ hp')
+  rw [NormalisationThreeField.ocneanuWeight_three, markovWeight0, ← Ring.mul_inverse_rev]
+  exact mul_inverse_common_unit (h2.pow 3) (by ring) (by ring)
 
 /-- **`n = 3`, two-dimensional block.**  The general-`n` closed form reproduces the proved
 `markovWeight2`. -/
-theorem ocneanuWeight_rowLens_twoOne (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
+theorem ocneanuWeight_rowLens_twoOne (q z : R) (h2 : IsUnit (q ^ 2 - 1)) :
     ocneanuWeight q z (ofRowLens [2, 1] (by decide)) = markovWeight2 q z := by
-  obtain ⟨h2, h4, h6, h8⟩ := hook_dens hq2
-  obtain ⟨k0, k1, k2⟩ := hook_twoOne
-  have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  rw [ocneanuWeight, markovWeight2,
-    show (ofRowLens [2, 1] (by decide : _)).cells = {(0, 0), (0, 1), (1, 0)} from by decide]
-  norm_num [k0, k1, k2]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q*(q - z)*(q*z + 1)*(q^2*(q ^ 2 - 1)⁻¹ - (q ^ 2 - 1)⁻¹
-      + 1)*(q^10*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^8*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^6*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 3*q^4*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹
-      + 2*q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ + (q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ h2)
-      + (q*(q ^ 2 - 1)⁻¹^2*(q - 1)^2*(q + 1)^2*(q - z)*(q*z
-      + 1)*(q^10*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^8*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + q^6*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ - q^4*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4
-      + q ^ 2 + 1)⁻¹ + 3*q^4*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹
-      + 2*q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ + (q ^ 2 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹ + (q ^ 4 + q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ h6)
-      + (-q*(q ^ 2 - 1)⁻¹^4*(q ^ 6 - 1)⁻¹^2*(q - 1)^6*(q + 1)^6*(q - z)*(q*z + 1)*(q^2 - q
-      + 1)*(q^2 + q + 1)) * (mul_inv_cancel₀ hp')
+  rw [NormalisationThreeField.ocneanuWeight_twoOne, markovWeight2]
+  exact mul_inverse_common_unit (h2.pow 3) (by ring) (by ring)
 
 /-- **`n = 3`, sign block.**  The general-`n` closed form reproduces the proved `markovWeight1`. -/
-theorem ocneanuWeight_rowLens_oneCubed (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
+theorem ocneanuWeight_rowLens_oneCubed (q z : R) (h2 : IsUnit (q ^ 2 - 1)) :
     ocneanuWeight q z (ofRowLens [1, 1, 1] (by decide)) = markovWeight1 q z := by
-  obtain ⟨h2, h4, h6, h8⟩ := hook_dens hq2
-  obtain ⟨k0, k1, k2⟩ := hook_oneCubed
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  rw [ocneanuWeight, markovWeight1,
-    show (ofRowLens [1, 1, 1] (by decide : _)).cells = {(0, 0), (1, 0), (2, 0)} from by decide]
-  norm_num [k0, k1, k2]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^2*(q - z)*(q^3 - q^2*z - z)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6
-      - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
-      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ h2) + (q^2*(q ^ 2 - 1)⁻¹*(q - 1)*(q
-      + 1)*(q - z)*(q^3 - q^2*z - z)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2
-      + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
-      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ h4) + (q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q - 1)^2*(q
-      + 1)^2*(q - z)*(q^2
-      + 1)*(q^3 - q^2*z - z)*(q^12*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^10*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4
-      + q ^ 2 + 1)⁻¹ - q^8*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - q^6*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 3*q^4*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹
-      + q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 3*q^2*(q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ - (q ^ 2 - 1)⁻¹*(q ^ 4
-      - 1)⁻¹*(q ^ 6 - 1)⁻¹*(q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + (q ^ 2 - 1)⁻¹*(q ^ 4 - 1)⁻¹*(q ^ 6 - 1)⁻¹ + (q ^ 2 + 1)⁻¹*(q ^ 4 + q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ h6)
-      + (-q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹^2*(q - 1)^6*(q + 1)^6*(q - z)*(q^2
-      + 1)*(q^2 - q + 1)*(q^2 + q + 1)*(q^3 - q^2*z - z)) * (mul_inv_cancel₀ hp)
-      + (-q^2*(q ^ 2 - 1)⁻¹^2*(q ^ 4 - 1)⁻¹^2*(q ^ 6 - 1)⁻¹^2*(q ^ 2 + 1)⁻¹*(q - 1)^6*(q
-      + 1)^6*(q - z)*(q^2 + 1)^2*(q^2 - q + 1)*(q^2 + q
-      + 1)*(q^3 - q^2*z - z)) * (mul_inv_cancel₀ hp')
+  rw [NormalisationThreeField.ocneanuWeight_oneCubed, markovWeight1, ← Ring.mul_inverse_rev]
+  exact mul_inverse_common_unit (h2.pow 3) (by ring) (by ring)
 
 /-! ### Normalisation `Σ_λ d_λ w_λ = 1`
 
-The identity `tr_M(1) = 1`, since the identity's character in block `λ` is `d_λ`.  At `n = 3` this
-is `markovWeights_one` transported along the three theorems above; at `n = 4` it is an
-**out-of-sample** check on the closed form — the `n = 4` data pinned the framing monomial by a
+The identity `tr_M(1) = 1`, since the identity's character in block `λ` is `d_λ`.  At `n = 3` it is
+an identity between the proved weights, transported along the three theorems above; at `n = 4` it is
+an **out-of-sample** check on the closed form — the `n = 4` data pinned the framing monomial by a
 different route (the branching identity plus the `q`-Jucys–Murphy Markov relations), and no `n = 4`
 weight is asserted anywhere in this repository's Lean. -/
 
+/-- The proved `n = 3` weights sum to one with multiplicities `1, 2, 1`. -/
+theorem markovWeights_three_sum (q z : R) (h : IsUnit (q ^ 2 + 1))
+    (h' : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    markovWeight0 q z + 2 * markovWeight2 q z + markovWeight1 q z = 1 := by
+  rw [markovWeight0, markovWeight1, markovWeight2]
+  have e := Ring.mul_inverse_cancel _ h
+  have e' := Ring.mul_inverse_cancel _ h'
+  generalize Ring.inverse (q ^ 2 + 1) = a at e ⊢
+  generalize Ring.inverse (q ^ 4 + q ^ 2 + 1) = b at e' ⊢
+  linear_combination (1 + 2 * q * (z - q) * (q * z + 1) * b) * e + a * (q ^ 2 + 1) * e'
+
 /-- **Normalisation at `n = 3`:** `w_{(3)} + 2 w_{(2,1)} + w_{(1³)} = 1`. -/
-theorem ocneanuWeight_normalisation_three (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
+theorem ocneanuWeight_normalisation_three (q z : R) (h2 : IsUnit (q ^ 2 - 1))
+    (h : IsUnit (q ^ 2 + 1)) (h' : IsUnit (q ^ 4 + q ^ 2 + 1)) :
     ocneanuWeight q z (ofRowLens [3] (by decide))
         + 2 * ocneanuWeight q z (ofRowLens [2, 1] (by decide))
         + ocneanuWeight q z (ofRowLens [1, 1, 1] (by decide)) = 1 := by
-  rw [ocneanuWeight_rowLens_three q z hq2, ocneanuWeight_rowLens_twoOne q z hq2,
-    ocneanuWeight_rowLens_oneCubed q z hq2, markovWeight0, markovWeight1, markovWeight2]
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-2*q^3*z*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*z^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q*z*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 1) * (mul_inv_cancel₀ hp) + ((q ^ 2 + 1)⁻¹*(q^2 + 1)) * (mul_inv_cancel₀ hp')
+  rw [ocneanuWeight_rowLens_three q z h2, ocneanuWeight_rowLens_twoOne q z h2,
+    ocneanuWeight_rowLens_oneCubed q z h2, markovWeights_three_sum q z h h']
 
 /-- Hook lengths of the five partitions of `4`. -/
 private theorem hook_four :
@@ -264,31 +139,63 @@ private theorem hook_oneFour :
       hookLength (ofRowLens [1, 1, 1, 1] (by decide)) (2, 0) = 2 ∧
       hookLength (ofRowLens [1, 1, 1, 1] (by decide)) (3, 0) = 1 := by decide
 
+/-- A weight at `n = 4` over the denominator `E`, once `(q² − 1)⁴` is cancelled: `v` is the unit
+that completes the hook product to `(q² − 1)⁴ E`. -/
+private theorem weight_over (q z : R) (h2 : IsUnit (q ^ 2 - 1)) (mu : YoungDiagram) (v M E : R)
+    (hv : IsUnit v)
+    (hM : v * ∏ c ∈ mu.cells, (q ^ (2 * c.1) * (q ^ 2 - 1 - q * z) + q ^ (2 * c.2 + 1) * z)
+      = (q ^ 2 - 1) ^ 4 * M)
+    (hE : v * ∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1) = (q ^ 2 - 1) ^ 4 * E) :
+    ocneanuWeight q z mu = M * Ring.inverse E := by
+  rw [← mul_inverse_common_unit (h2.pow 4) hM hE]
+  exact (mul_inverse_common_unit hv rfl rfl).symm
+
 /-- **Normalisation at `n = 4`** (out of sample):
 `w_{(4)} + 3 w_{(3,1)} + 2 w_{(2,2)} + 3 w_{(2,1,1)} + w_{(1⁴)} = 1`,
-the coefficients being the standard-tableau dimensions `1, 3, 2, 3, 1`. -/
-theorem ocneanuWeight_normalisation_four (q z : ℝ) (hq2 : q ^ 2 ≠ 1) :
+the coefficients being the standard-tableau dimensions `1, 3, 2, 3, 1`.  All five weights have
+common denominator `(q² + 1)² (q⁴ + q² + 1) (q⁴ + 1)`; over it the claim is one polynomial
+identity in `q` and `z`. -/
+theorem ocneanuWeight_normalisation_four (q z : R) (h2 : IsUnit (q ^ 2 - 1))
+    (h : IsUnit (q ^ 2 + 1)) (h' : IsUnit (q ^ 4 + q ^ 2 + 1)) (h'' : IsUnit (q ^ 4 + 1)) :
     ocneanuWeight q z (ofRowLens [4] (by decide))
         + 3 * ocneanuWeight q z (ofRowLens [3, 1] (by decide))
         + 2 * ocneanuWeight q z (ofRowLens [2, 2] (by decide))
         + 3 * ocneanuWeight q z (ofRowLens [2, 1, 1] (by decide))
         + ocneanuWeight q z (ofRowLens [1, 1, 1, 1] (by decide)) = 1 := by
-  obtain ⟨h2, h4, h6, h8⟩ := hook_dens hq2
   obtain ⟨a0, a1, a2, a3⟩ := hook_four
   obtain ⟨b0, b1, b2, b3⟩ := hook_threeOne
   obtain ⟨c0, c1, c2, c3⟩ := hook_twoTwo
   obtain ⟨d0, d1, d2, d3⟩ := hook_twoOneOne
   obtain ⟨e0, e1, e2, e3⟩ := hook_oneFour
-  rw [ocneanuWeight, ocneanuWeight, ocneanuWeight, ocneanuWeight, ocneanuWeight,
-    show (ofRowLens [4] (by decide : _)).cells = {(0, 0), (0, 1), (0, 2), (0, 3)} from by decide,
-    show (ofRowLens [3, 1] (by decide : _)).cells = {(0, 0), (0, 1), (0, 2), (1, 0)} from by decide,
-    show (ofRowLens [2, 2] (by decide : _)).cells = {(0, 0), (0, 1), (1, 0), (1, 1)} from by decide,
-    show (ofRowLens [2, 1, 1] (by decide : _)).cells = {(0, 0), (0, 1), (1, 0), (2, 0)} from by decide,
-    show (ofRowLens [1, 1, 1, 1] (by decide : _)).cells = {(0, 0), (1, 0), (2, 0), (3, 0)}
-      from by decide]
-  norm_num [a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, c2, c3, d0, d1, d2, d3, e0, e1, e2, e3]
-  field_simp
-  ring
+  have s4 : (ofRowLens [4] (by decide)).cells = {(0, 0), (0, 1), (0, 2), (0, 3)} := by decide
+  have s31 : (ofRowLens [3, 1] (by decide)).cells = {(0, 0), (0, 1), (0, 2), (1, 0)} := by decide
+  have s22 : (ofRowLens [2, 2] (by decide)).cells = {(0, 0), (0, 1), (1, 0), (1, 1)} := by decide
+  have s211 : (ofRowLens [2, 1, 1] (by decide)).cells = {(0, 0), (0, 1), (1, 0), (2, 0)} := by
+    decide
+  have s1111 : (ofRowLens [1, 1, 1, 1] (by decide)).cells = {(0, 0), (1, 0), (2, 0), (3, 0)} := by
+    decide
+  have hE := Ring.mul_inverse_cancel _ (((h.pow 2).mul h').mul h'')
+  rw [weight_over q z h2 _ 1
+      ((1 + q * z) * (1 + q * z * (q ^ 2 + 1)) * (1 + q * z * (q ^ 4 + q ^ 2 + 1)))
+      ((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1)) isUnit_one
+      (by simp [s4]; ring) (by simp [s4, a0, a1, a2, a3]; ring),
+    weight_over q z h2 _ (q ^ 4 + q ^ 2 + 1)
+      ((1 + q * z) * (1 + q * z * (q ^ 2 + 1)) * (q ^ 2 - q * z) * (q ^ 4 + q ^ 2 + 1))
+      ((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1)) h'
+      (by simp [s31]; ring) (by simp [s31, b0, b1, b2, b3]; ring),
+    weight_over q z h2 _ (q ^ 4 + 1)
+      ((1 + q * z) * (q ^ 2 - q * z) * q ^ 2 * (q ^ 4 + 1))
+      ((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1)) h''
+      (by simp [s22]; ring) (by simp [s22, c0, c1, c2, c3]; ring),
+    weight_over q z h2 _ (q ^ 4 + q ^ 2 + 1)
+      ((1 + q * z) * (q ^ 2 - q * z) * (q ^ 4 - q * z * (q ^ 2 + 1)) * (q ^ 4 + q ^ 2 + 1))
+      ((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1)) h'
+      (by simp [s211]; ring) (by simp [s211, d0, d1, d2, d3]; ring),
+    weight_over q z h2 _ 1
+      ((q ^ 2 - q * z) * (q ^ 4 - q * z * (q ^ 2 + 1)) * (q ^ 6 - q * z * (q ^ 4 + q ^ 2 + 1)))
+      ((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * (q ^ 4 + 1)) isUnit_one
+      (by simp [s1111]; ring) (by simp [s1111, e0, e1, e2, e3]; ring)]
+  linear_combination hE
 
 /-! ### Cross-check: the general two-row formula against the proved `n = 3` weight
 
@@ -303,38 +210,31 @@ theorem markovWeight2_conventionD (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
     markovWeight2 q (q ^ 3 / (q ^ 2 + 1)) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
   have hq21 : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hdiag : twoRow 2 1 (by omega) = ofRowLens [2, 1] (by decide) := rfl
-  rw [← ocneanuWeight_rowLens_twoOne q (q ^ 3 / (q ^ 2 + 1)) hq2, ← hdiag,
+  rw [← ocneanuWeight_rowLens_twoOne q (q ^ 3 / (q ^ 2 + 1)) (hook_units_real hq2).1, ← hdiag,
     ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
     schurPrincipal_twoRow (q ^ 2) hgen (by omega), card_twoRow]
   norm_num [Finset.sum_range_succ]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  simp only [div_eq_mul_inv, ← inv_pow]
   · linear_combination (q^2*(q ^ 2 + 1)⁻¹^2) * (mul_inv_cancel₀ hq21)
 
-
-/-- **Direct `n = 3` Markov weight sum identity, Plancherel `(1, 0)` values, and `(1, 1/3)` values (`qou-bsec`).**
-For every `q, z : ℝ`, `markovWeight0 q z + 2 * markovWeight2 q z + markovWeight1 q z = 1`,
-at `(q, z) = (1, 0)` the weights equal `(1/6, 1/6, 1/3)`, and at `(q, z) = (1, 1/3)` they equal `(10/27, 1/27, 8/27)`. -/
-theorem markovWeights_three_sum_and_classical_values (q z : ℝ) :
-    markovWeight0 q z + 2 * markovWeight2 q z + markovWeight1 q z = 1 ∧
-      markovWeight0 1 0 = 1 / 6 ∧
-      markovWeight1 1 0 = 1 / 6 ∧
-      markovWeight2 1 0 = 1 / 3 ∧
-      markovWeight0 1 (1 / 3) = 10 / 27 ∧
-      markovWeight1 1 (1 / 3) = 1 / 27 ∧
-      markovWeight2 1 (1 / 3) = 8 / 27 := by
-  refine ⟨?_,
-    by rw [markovWeight0]; norm_num,
-    by rw [markovWeight1]; norm_num,
-    by rw [markovWeight2]; norm_num,
-    by rw [markovWeight0]; norm_num,
-    by rw [markovWeight1]; norm_num,
-    by rw [markovWeight2]; norm_num⟩
-  rw [markovWeight0, markovWeight1, markovWeight2]
-  have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-2*q^3*z*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q^2*z^2*(q ^ 4 + q ^ 2
-      + 1)⁻¹ - 2*q^2*(q ^ 4 + q ^ 2 + 1)⁻¹ + 2*q*z*(q ^ 4 + q ^ 2 + 1)⁻¹
-      + 1) * (mul_inv_cancel₀ hp) + ((q ^ 2 + 1)⁻¹*(q^2 + 1)) * (mul_inv_cancel₀ hp')
+/-- **Classical values of the `n = 3` weights (`qou-bsec`)**, in any commutative ring in which `2`
+and `3` are units.  At `(q, z) = (1, 0)` the weights are `1/6, 1/6, 1/3`, and at `(1, 1/3)` they
+are `10/27, 1/27, 8/27`; both are written without division.  They add up to one with multiplicities
+`1, 2, 1` by `markovWeights_three_sum`. -/
+theorem markovWeights_three_classical_values (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
+    6 * markovWeight0 (1 : R) 0 = 1 ∧
+      6 * markovWeight1 (1 : R) 0 = 1 ∧
+      3 * markovWeight2 (1 : R) 0 = 1 ∧
+      27 * markovWeight0 (1 : R) (Ring.inverse 3) = 10 ∧
+      27 * markovWeight1 (1 : R) (Ring.inverse 3) = 1 ∧
+      27 * markovWeight2 (1 : R) (Ring.inverse 3) = 8 := by
+  have a2 : (1 : R) ^ 2 + 1 = 2 := by norm_num
+  have a3 : (1 : R) ^ 4 + 1 ^ 2 + 1 = 3 := by norm_num
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e3 := Ring.mul_inverse_cancel _ h3
+  simp only [markovWeight0, markovWeight1, markovWeight2, a2, a3]
+  generalize Ring.inverse (2 : R) = a at e2 ⊢
+  generalize Ring.inverse (3 : R) = b at e3 ⊢
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> grind
 
 end QOU.SchurWeyl

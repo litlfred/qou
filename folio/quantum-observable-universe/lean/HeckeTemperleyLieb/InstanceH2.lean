@@ -49,7 +49,7 @@ open Polynomial
 
 universe u
 
-variable (R : Type u) [Field R] (q : R)
+variable (R : Type u) [CommRing R] [Inv R] (q : R)
 
 /-- The Hecke parameter `h = q − q⁻¹` of the §7a convention. -/
 def heckeParam : R := QStep.stepTwo q q⁻¹

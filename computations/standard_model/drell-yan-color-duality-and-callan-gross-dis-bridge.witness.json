@@ -1,0 +1,253 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T09:00:01.150866+00:00",
+  "commitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_exact_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic verification of all 10 Stage-T2 Wave-35 identities"
+    },
+    {
+      "name": "color_duality_product_and_ninefold_ratio_110dps",
+      "computed": "0e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "DrellYanColorDualityAndCallanGrossDISBridge.ee_drell_yan_nc_squared_ratio"
+    },
+    {
+      "name": "nc3_passes_and_nc1_excluded_in_opposite_directions_ee_vs_drell_yan",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DrellYanColorDualityAndCallanGrossDISBridge.ee_drell_yan_opposite_monotonicity_in_nc"
+    },
+    {
+      "name": "gls_3loop_sum_rule_within_0p5sigma_CCFR",
+      "computed": "0.349180529256",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "QOU 4L alpha_s(Q^2=3 GeV^2) GLS 3L sum rule vs CCFR 1993 & 1998"
+    },
+    {
+      "name": "neutrino_antinu_ratio_within_valence_sea_window_and_inversion_110dps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DrellYanColorDualityAndCallanGrossDISBridge.neutrino_antinu_ratio_bounds"
+    },
+    {
+      "name": "nachtmann_envelope_all_benchmarks_within_quarter_to_four",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DrellYanColorDualityAndCallanGrossDISBridge.nachtmann_quark_charge_envelope"
+    },
+    {
+      "name": "gottfried_nmc_deficit_matches_e866_dbar_minus_ubar_within_1sigma",
+      "computed": "0.722961045059",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "DrellYanColorDualityAndCallanGrossDISBridge.gottfried_sum_rule_sea_asymmetry_criterion"
+    },
+    {
+      "name": "five_eighteenths_fractional_charges_pass_and_integer_excluded_25sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "DrellYanColorDualityAndCallanGrossDISBridge.fractional_vs_integer_quark_charge_ratio"
+    },
+    {
+      "name": "flint_115dps_vs_mpmath_105dps_crosscheck",
+      "computed": "7.97805388147383445222995e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent 115-dps FLINT arb vs 105-dps mpmath cross-check"
+    },
+    {
+      "name": "f29_wave4_discrete_substrate_dirac_nlo_crosscheck_below_1e_minus_80",
+      "computed": "4.55745909312e-87",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (F29 Wave-4 discrete-substrate spin-1/2 Dirac law)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 162,
+  "computation": "drell-yan-color-duality-and-callan-gross-dis-bridge",
+  "scriptFile": "drell_yan_color_duality_and_callan_gross_dis_probe.py",
+  "scriptHash": "eb579770e7f9",
+  "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/drell_yan_color_duality_and_callan_gross_dis_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/drell_yan_color_duality_and_callan_gross_dis_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "f29_wave4_discrete_substrate_provenance": {
+    "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
+    "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+    "R_L_n2_Q2_10GeV2_abs_diff": "4.55745909312e-87"
+  },
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge",
+  "precision": {
+    "flint_dps": 115,
+    "mpmath_crosscheck_dps": 105,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_rel_diff": "7.97805388147383445222995e-100",
+    "color_duality_product_residual": "0e-114",
+    "neutrino_inversion_residual": "0e-115",
+    "elapsed_ms": 2114
+  },
+  "sympy_stage_t2_defects": {
+    "color_duality_product_defect": "0",
+    "color_duality_nc_squared_ratio_defect": "0",
+    "antinu_y_moment_one_third_defect": "0",
+    "neutrino_ratio_derivative_defect": "0",
+    "neutrino_ratio_finite_difference_defect": "0",
+    "neutrino_ratio_inversion_defect": "0",
+    "nachtmann_lower_gap_defect": "0",
+    "nachtmann_upper_gap_defect": "0",
+    "gottfried_sea_asymmetry_defect": "0",
+    "five_eighteenths_structure_identity_defect": "0"
+  },
+  "upstream_qou_zero_fit_qcd_inputs_85dps": {
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "alpha_s_MZ_QOU": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "alpha_s_34GeV_nf5": "0.1386448616019989865504249409549342940974041759036508336861709154176946532401544414584",
+    "alpha_s_8GeV_nf5": "0.1874977054842780838212048034800093204011154646450284182806581637078957452380095579162",
+    "alpha_s_Q2_10GeV2_nf3": "0.2388884111322872294326803740273251861458615886143210053234992579695398413389733752127",
+    "alpha_s_Q2_3GeV2_nf3": "0.3176427268128111540047344175307907451765523013285844563489939478478819811268509392246"
+  },
+  "drell_yan_vs_ee_color_duality_85dps": {
+    "R_tree_Nc3": "3.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+    "D_DY_tree_Nc3": "0.4074074074074074074074074074074074074074074074074074074074074074074074074074074074074",
+    "duality_ratio_Nc3": "9.00000000000000000000000",
+    "duality_ratio_Nc1": "1.00000000000000000000000",
+    "R_34GeV_3L_Nc3": "3.834512367862942270681669390128572914258765573147906399569248080464420836097787627723",
+    "R_34GeV_Nc1": "1.222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+    "pull_R_34GeV_Nc3_sigma": "-0.909752642741",
+    "pull_R_34GeV_Nc1_sigma": "-53.1555555556",
+    "K_DY_NLO_DIS_8GeV_Nc3": "1.563380616963260053071672539529046116975723825797044844902270633365375280682098720350",
+    "DY_norm_Nc3": "1.00000000000",
+    "DY_norm_Nc1": "1.918918507399213178374484373846239019745166969111804525983325943281882202117147835829",
+    "pull_DY_Nc3_sigma": "0",
+    "pull_DY_Nc1_sigma": "11.4864813425"
+  },
+  "gls_and_callan_gross_nlo_85dps": {
+    "S_GLS_3L_Q2_3p0": "2.527934442340486622963864872097783281008428203684986881185584895801614434036731319410",
+    "C_GLS_3L_ns_Q2_3p0": "0.8413635831565701411607278987297241937589344880130305833241677683419923748308559015148",
+    "pull_GLS_CCFR98_sigma": "0.349180529256",
+    "pull_GLS_CCFR93_sigma": "-0.275819470744",
+    "Callan_Gross_R_ns_n2_Q2_3p0": "0.06740588014592988789385976858799276948215574648348745816633356590415715600405102276832",
+    "Callan_Gross_R_ns_n2_Q2_10p0": "0.05069369530542996028304380281059880426145155200929593877706028526090335296312265751097",
+    "Callan_Gross_R_ns_n2_MZ": "0.02502976738358540647191978651971742533595268695344911750638315097566250304127602641851"
+  },
+  "neutrino_antinu_valence_and_sea_85dps": {
+    "rho_pure_valence_r0": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+    "r_Qbar_over_Q_extracted": "0.2051282051282051282051282051282051282051282051282051282051282051282051282051282051282",
+    "sea_momentum_share_Qbar_over_QplusQbar": "0.1702127659574468085106382978723404255319148936170212765957446808510638297872340425532",
+    "pull_exp_above_pure_valence_sigma": "56.8888888889"
+  },
+  "nachtmann_gottfried_and_five_eighteenths_85dps": {
+    "nachtmann_scan": {
+      "pure_u_dominance_d0": {
+        "d_over_u": "0",
+        "F2n_over_F2p": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "within_nachtmann_quarter_to_four": true
+      },
+      "large_x_d_over_u_0p25": {
+        "d_over_u": "0.25",
+        "F2n_over_F2p": "0.4705882352941176470588235294117647058823529411764705882352941176470588235294117647059",
+        "within_nachtmann_quarter_to_four": true
+      },
+      "SU6_valence_d_over_u_0p5": {
+        "d_over_u": "0.5",
+        "F2n_over_F2p": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "within_nachtmann_quarter_to_four": true
+      },
+      "isospin_sea_d_over_u_1p0": {
+        "d_over_u": "1.0",
+        "F2n_over_F2p": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "within_nachtmann_quarter_to_four": true
+      }
+    },
+    "Gottfried_symmetric_baseline": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+    "pull_Gottfried_sym_vs_NMC94_sigma": "3.78205128205",
+    "dbar_minus_ubar_from_NMC": "0.147500000000000000000000",
+    "dbar_minus_ubar_from_NMC_unc": "0.0390000000000",
+    "pull_NMC_vs_E866_dbar_minus_ubar_sigma": "0.722961045059",
+    "five_eighteenths_fractional": "0.2777777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+    "five_eighteenths_with_5pct_strange": "0.2694444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+    "integer_charge_half": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "pull_518_fractional_sigma": "-0.0277777777778",
+    "pull_integer_charge_sigma": "27.7500000000"
+  },
+  "comparison_boundary_experimental": {
+    "source": "PDG 2024 (PRD 110, 030001); CCFR Collaboration (Kim et al., PRL 81 (1998) 3595; Leung et al., PLB 317 (1993) 655); NMC Collaboration (Arneodo et al., PRD 50 (1994) R1); Fermilab E866/NuSea (Towell et al., PRD 64 (2001) 052002); CDHSW Collaboration (Berge et al., Z. Phys. C 49 (1991) 187); PETRA/PEP R(34 GeV) combination; Fermilab E605 / NA3 / NA10 Drell-Yan K-factor",
+    "R_ee_PETRA_34GeV": {
+      "val": "3.88",
+      "unc": "0.05"
+    },
+    "DY_ratio_exp_over_NLO_Nc3": {
+      "val": "1.00",
+      "unc": "0.08"
+    },
+    "GLS_CCFR98_Q2_3p0": {
+      "val": "2.50",
+      "unc": "0.08"
+    },
+    "GLS_CCFR93_Q2_3p0": {
+      "val": "2.55",
+      "unc": "0.08"
+    },
+    "sigma_antinu_over_nu_CDHSW_CCFR_PDG": {
+      "val": "0.504",
+      "unc": "0.003"
+    },
+    "Gottfried_NMC94": {
+      "val": "0.235",
+      "unc": "0.026"
+    },
+    "E866_NuSea_dbar_minus_ubar": {
+      "val": "0.118",
+      "unc": "0.012"
+    },
+    "F2_eN_over_nuN_CDHSW_NMC": {
+      "val": "0.278",
+      "unc": "0.008"
+    },
+    "note": "All collider and DIS benchmarks isolated strictly for post-hoc comparison; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

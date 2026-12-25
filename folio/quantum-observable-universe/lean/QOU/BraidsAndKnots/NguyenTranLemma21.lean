@@ -19,7 +19,8 @@ with `σ`-fixed part `𝒜^σ_K`. `A′_K` is the A-polynomial with its `L - 1` 
 `𝔭_K ⊂ √ε(𝒜^σ_K)`.
 
 The source proves it from two lemmas of Tran (arXiv:1404.0331), which are stated here as named
-hypotheses:
+hypotheses (`NguyenTranTorus.lean` proves both, and the lemma without hypotheses, in the quantum
+torus itself):
 
 * **[Tr4, Lemma 3.3]** (`Tran33`): if `h ∈ ℛ[M^{±1}]`, some `σ`-fixed `R ∈ ℛ[L^{±1}]` with
   `ε(R) = (L + L⁻¹ - 2)^r`, `r ≥ 1`, annihilates `h`.
@@ -41,7 +42,8 @@ in a commutative ring. This needs `m ≥ 1`, which holds in the source's one use
 `σ : T →+* T`. `L, M` are units of `C`, and `Poly` is the subset of `V` playing `ℛ[M^{±1}]`. The
 two cited lemmas of Tran are hypotheses. No property of the knot or of `t` is assumed.
 
--- Ref: [nguyen-tran-2021] Lemma 2.1, §2, p. 3; [tran2014] Lemmas 3.2, 3.3, §2, pp. 4–5
+-- Ref: [nguyen-tran-2021] Lemma 2.1, §2, p. 3
+-- Ref: [tran2014] Lemmas 3.2, 3.3, §2, pp. 4–5
 -/
 
 namespace QOU.BraidsAndKnots.NguyenTran
@@ -96,7 +98,8 @@ theorem eps_value (L M : Cˣ) (A' eP eR : C) (k l : ℤ) (m s : ℕ)
 `P J_K ∈ ℛ[M^{±1}]`, `σ(P) = P` and `ε(P) = M^k L^l (A′_K)^{2m}` with `m ≥ 1`, then
 `𝔭_K ⊂ √ε(𝒜^σ_K)`. The witness is `Q = P^{r-1} R^m P`, which corrects the order of the source's
 `R^m P^r`; see the module docstring.
-Cited result: arxiv-2006.02042v1#lemma:2.1 -/
+Cited result: arxiv-2006.02042v1#lemma:2.1 (part; missing:
+Tran's Lemmas 3.2 and 3.3, assumed here) -/
 theorem nguyen_tran_lemma_2_1 (ε : T →+* C) (σ : T →+* T) (J : V) (Poly : Set V)
     (L M : Cˣ) (A' : C) (p : Ideal C)
     (h33 : Tran33 ε σ L Poly) (h32 : Tran32 ε σ J L M A' p)

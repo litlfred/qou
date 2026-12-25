@@ -3,12 +3,12 @@
   "description": "Polarized photon-determinant leg of \u03b1_EM 1/(8\u03c0): with the exact period \u03c4_B=\u03c4\u2080\u00b7M (Thm 2.12), det(M)=125=det(diag(5,5,5,1)) and spec(M)={1,5,5,5}=spec(diag) \u21d2 polarized and product forms share covolume+metric spectrum (O(4)-equiv). The polarized determinant differs from the naive product (8.226, not interpreted) ONLY via the genus-4 theta-factor of the integer M-lattice \u2014 the precise deferred piece. No q\u2080; no 8\u03c0; nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-bring-s4-elliptic-factor-genus-and-period-block.md",
   "tier": "structural-exact (integer linear algebra of M + the paper's exact period; mpmath high-precision annihilation checks)",
-  "computedAt": "2026-08-23T08:52:59.126517+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-20T21:33:49.122623+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "bring_polarized_jacobian_determinant_probe.py",
-  "scriptHash": "f3de6fa55b5f",
+  "scriptHash": "d3ae25df812d",
   "assertions": [
     {
       "name": "covolume_polarization_independent",
@@ -53,5 +53,9 @@
     "not_interpreted": "8.226\u2248b\u2081=8 is a coincidence to resist (Prop 4.6 non-product polarization; 8.226\u22608; photon is a 1-form not a scalar) \u2014 no fitting",
     "remaining_pieces": "the genus-4 theta-factor (magnitude) + the reciprocal \u03c0 (RT/Front-2; naive D(\u03b6)=8 shared wall falsified, 677b74277/#3871)",
     "scope_guard": "no q\u2080, no 8\u03c0 manufactured, nothing wired, no tier change; scope-(a)"
-  }
+  },
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

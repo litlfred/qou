@@ -17,8 +17,10 @@ The bond-order LP is
 
     max  sum_k k * y_k     s.t.   0 <= y_k <= max(m_k, 0)   (k = 1..K_MAX)
 
-solved by HiGHS; the ACTIVE SET is A = { k : upper bound binds } and |A|
-is the predicted bond order, compared to the observed CO triple bond.
+solved in closed form with a verified dual certificate (bean qou-ysqm), on
+marginals computed in mpmath at the working precision (bean qou-c45y); the
+ACTIVE SET is A = { k : upper bound binds } and |A| is the predicted bond
+order, compared to the observed CO triple bond.
 
 Honest scope: this is a falsifiable probe — it reports whatever |A| the
 marginal energetics give.  A separate VALENCE cap (C uses 3 of 4 sites,
@@ -33,31 +35,39 @@ E_MOL = E_hartree / [2]_q^2 is derived from q0.
 Content block: prop:co-lp-dual-binding
 """
 import _path_bridge  # noqa: F401  — substrate modules live in substrate/
-import math
 import sys
 from pathlib import Path
 
-import numpy as np
+import mpmath as mp
 from fractions import Fraction
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as q0, Q_INV as qi, HA
-from hecke_core import E_HARTREE_EV
+from qou_substrate.precision import fmt, set_compute_dps
+from q_parameter import Q_MP
+from pyhecke.constants import e_hartree_ev_mp
 from witness_base import WitnessBuilder
 from exact_lp import box_lp_max, capacity_box_lp_max
 from experimental_constants import D0_CO_EV  # canonical experimental ref (not inline)
 
+# Everything below is mpmath at the working precision (bean qou-c45y): the
+# Phi_1 chain used to run on binary64 Q, HA and math.log.
+WORK_DPS = set_compute_dps()
+q0 = +Q_MP
+qi = 1 / q0
+HA = q0 - qi
+LP_TOL = mp.mpf(10) ** (-(WORK_DPS - 10))   # LP certificate tolerance in mpf arithmetic
+
 z = q0**3 / (q0**2 + 1)
 TWO_Q = q0 + qi
-E_MOL = E_HARTREE_EV / TWO_Q ** 2          # derived molecular scale (no hardcode)
+E_MOL = e_hartree_ev_mp(WORK_DPS) / TWO_Q ** 2          # derived molecular scale (no hardcode)
 DRESS = 5                                   # B3-confinement dressing of pe crossing
-TOL = 1e-9
+TOL = mp.mpf(10) ** (-(WORK_DPS - 10))      # sign threshold for the marginal table
 
 
 def covalent_channel_phi1(k, dress_a=DRESS, dress_b=DRESS):
     """Phi_1 of the reduced (2k+2)-strand interleaved covalent channel."""
     if k == 0:
-        return 0.0
+        return mp.mpf(0)
     strands = [('p', 0)]
     for _ in range(k):
         strands += [('e', 1), ('e', 0)]
@@ -65,48 +75,49 @@ def covalent_channel_phi1(k, dress_a=DRESS, dress_b=DRESS):
     n = len(strands)
     ha_da = q0 ** dress_a - qi ** dress_a
     ha_db = q0 ** dress_b - qi ** dress_b
-    phi = 0.0
+    phi = mp.mpf(0)
     for gen in range(n - 1):
-        a, b = 0.0, 1.0
+        a, b = mp.mpf(0), mp.mpf(1)
         ti, ai = strands[gen]
         for j in range(gen + 1, n):
             tj, aj = strands[j]
             same = (ai == aj)
-            c, d = 0.0, 1.0
+            c, d = 0, 1
             if (ti, tj) in (('p', 'e'), ('e', 'p')):
                 if same:
                     ha_d = ha_da if ai == 0 else ha_db
-                    c, d = 1.0, -(ha_d - HA)
+                    c, d = 1, -(ha_d - HA)
                 else:
-                    c, d = 1.0, -HA          # inter-atomic covalent pe (bare EM)
+                    c, d = 1, -HA            # inter-atomic covalent pe (bare EM)
             elif ti == 'p' and tj == 'p' and not same:
-                c, d = 1.0, 0.0              # pp repulsion
+                c, d = 1, 0                  # pp repulsion
             elif ti == 'e' and tj == 'e':
-                c, d = 1.0, 0.0              # ee repulsion
-            if c == 0.0 and d == 1.0:
+                c, d = 1, 0                  # ee repulsion
+            if c == 0 and d == 1:
                 continue
             a, b = a * (c * HA + d) + b * c, a * c + b * d
         v = z * a + b
-        if abs(v) < 1e-300:
-            return float('inf')
-        phi += math.log(abs(v))
+        if v == 0:
+            return mp.inf
+        phi += mp.log(abs(v))
     return phi
 
 
 def isolated_phi1(k, dress=DRESS):
     """Phi_1 of k electrons each bound to their own (dressed) proton."""
     if k == 0:
-        return 0.0
+        return mp.mpf(0)
     ha_d = q0 ** dress - qi ** dress
-    v = z * 1.0 - (ha_d - HA)
-    return k * math.log(abs(v))
+    v = z - (ha_d - HA)
+    return k * mp.log(abs(v))
 
 
 def main():
     print("=" * 70)
     print("CO BOND ORDER FROM THE LP ACTIVE SET")
     print("=" * 70)
-    print(f"q0 = {q0:.10f}   [2]_q = {TWO_Q:.10f}   E_MOL = {E_MOL:.4f} eV")
+    print(f"q0 = {mp.nstr(q0, 11)}   [2]_q = {mp.nstr(TWO_Q, 11)}   "
+          f"E_MOL = {mp.nstr(E_MOL, 5)} eV   ({WORK_DPS} dps)")
     print()
 
     # Build the witness up front so durationMs reflects the LP computation,
@@ -122,7 +133,7 @@ def main():
     w.set_content_block("prop:co-lp-dual-binding")
 
     k_max = 4
-    binding = [0.0]                          # binding(0) = 0
+    binding = [mp.mpf(0)]                        # binding(0) = 0
     for k in range(1, k_max + 1):
         iso = isolated_phi1(k) + isolated_phi1(k)        # k pairs: one e from each atom
         ch = covalent_channel_phi1(k)
@@ -134,17 +145,17 @@ def main():
     print("-" * 52)
     for k in range(1, k_max + 1):
         m = marginals[k - 1]
-        print(f"{k:>3} {binding[k]:>12.6f} {m:>14.6f} {m * E_MOL:>12.4f} "
+        print(f"{k:>3} {mp.nstr(binding[k], 7):>12} {mp.nstr(m, 7):>14} {mp.nstr(m * E_MOL, 5):>12} "
               f"{'+' if m > TOL else ('0' if abs(m) <= TOL else '-'):>6}")
     print()
 
     # Bond-order LP: max sum_k k*y_k s.t. 0 <= y_k <= max(m_k, 0).
-    # EXACT (bean qou-ysqm): the marginals enter as the exact binary rationals
-    # of their float64 values (Fraction(m)); the LP is solved in closed form
-    # with a verified rational dual certificate (exact_lp.box_lp_max).
-    ub = [max(Fraction(m), Fraction(0)) for m in marginals]
-    c = [Fraction(k) for k in range(1, k_max + 1)]
-    lp = box_lp_max(c, ub)
+    # Closed form with a verified dual certificate (exact_lp.box_lp_max, bean
+    # qou-ysqm), on mpmath marginals at the working precision (bean qou-c45y);
+    # the certificate is checked to tolerance LP_TOL in that arithmetic.
+    ub = [max(m, mp.mpf(0)) for m in marginals]
+    c = [mp.mpf(k) for k in range(1, k_max + 1)]
+    lp = box_lp_max(c, ub, tol=LP_TOL)
     if not lp["certified"]:
         raise SystemExit(f"bond-order LP certificate failed: {lp['certificate']}")
     x_star = lp["x_star"]
@@ -158,13 +169,13 @@ def main():
     observed_order = 3                                   # CO triple bond
 
     print(f"LP solved exactly: certificate {lp['certificate']}")
-    print(f"  x_star      = {[float(x) for x in x_star]}")
-    print(f"  y_star      = {[str(y) for y in y_star]}  (dual)")
+    print(f"  x_star      = {[mp.nstr(x, 7) for x in x_star]}")
+    print(f"  y_star      = {[mp.nstr(y, 7) for y in y_star]}  (dual)")
     print(f"  active_set  = {active_set}  (channels with m_k > 0)")
     print(f"  |active_set| = {predicted_order}   (predicted bond order)")
     print(f"  observed CO bond order = {observed_order}")
-    print(f"  primal_obj = {float(primal_obj):.6f}  dual_obj = {float(dual_obj):.6f}  "
-          f"gap = {duality_gap} (exact)")
+    print(f"  primal_obj = {mp.nstr(primal_obj, 7)}  dual_obj = {mp.nstr(dual_obj, 7)}  "
+          f"gap = {mp.nstr(duality_gap, 3)}")
     print()
 
     match = (predicted_order == observed_order)
@@ -195,7 +206,7 @@ def main():
     # and R^3 admits AT MOST 3 mutually-orthogonal directions. So the active-set
     # is capped at N_DIM = 3 — a linear-algebra fact, NOT a fit. This is the
     # universal ceiling: no p-block bond exceeds order 3.
-    sigma_b = marginals[0] * E_MOL                 # +4.62 eV single orthogonal channel (computed)
+    sigma_b = marginals[0] * E_MOL                 # single orthogonal channel binding, eV (computed)
     N_DIM = 3                                       # max mutually-orthogonal dirs in R^3 (structural)
 
     orth_lps = []
@@ -225,7 +236,7 @@ def main():
         return cap, len(r["active_set"])
 
     print("--- Orthogonal-channel model (correct topology; genuine test) ---")
-    print(f"  single orthogonal channel binds {sigma_b:.4f} eV (computed)")
+    print(f"  single orthogonal channel binds {mp.nstr(sigma_b, 5)} eV (computed)")
     print(f"  N_DIM = {N_DIM} (max mutually-orthogonal directions in R^3; universal cap)")
     # ── Ab-initio valence (octet rule from atomic number Z) ──────────
     # 2nd-row atom: valence electrons = Z - 2 (after the 1s^2 core); the
@@ -266,31 +277,33 @@ def main():
     print(f"      with N2. The pure-covalent ab-initio valence correctly yields 2 — the")
     print(f"      dative channel is the honest remaining piece (NOT fudged to 3).")
     print(f"  Universal cap N_DIM=3=dim(R^3) still holds (non-circular ceiling).")
-    print(f"  Energy caveat: equal-channel modelling overbinds ({N_DIM}x{sigma_b:.2f} eV)")
-    print(f"    pending a lateral-pi reduction.")
+    print(f"  Energy caveat: equal-channel modelling gives {N_DIM}x{mp.nstr(sigma_b, 3)} eV, "
+          f"below the observed D_0 = {D0_CO_EV} eV (underbinds; energy open)")
     print()
 
-    w.add_parameter("q", q0)
-    w.add_parameter("TWO_Q", TWO_Q)
-    w.add_parameter("E_MOL_eV", E_MOL)
+    w.add_parameter("q", fmt(q0))
+    w.add_parameter("TWO_Q", fmt(TWO_Q))
+    w.add_parameter("E_MOL_eV", fmt(E_MOL))
+    w.add_parameter("work_dps", WORK_DPS)
     w.add_parameter("dress", DRESS)
-    w.add_data("binding_per_k", binding)
-    w.add_data("marginals_phi1", marginals)
-    w.add_data("marginals_eV", [m * E_MOL for m in marginals])
-    w.add_data("sigma_channel_eV", marginals[0] * E_MOL)   # the one bound pair
+    # Decimal strings at the working precision (bean qou-c45y: no binary64).
+    w.add_data("binding_per_k", [fmt(b) for b in binding])
+    w.add_data("marginals_phi1", [fmt(m) for m in marginals])
+    w.add_data("marginals_eV", [fmt(m * E_MOL) for m in marginals])
+    w.add_data("sigma_channel_eV", fmt(marginals[0] * E_MOL))   # the one bound pair
     w.add_data("observed_D0_CO_eV", D0_CO_EV)              # from experimental_constants (not inline)
     # LP primal + dual (AGENTS.md LP-dual schema)
-    # Exact rationals serialized as strings p/q (exact_lp, bean qou-ysqm).
-    w.add_data("x_star", [str(x) for x in x_star])
-    w.add_data("y_star", [str(y) for y in y_star])
+    w.add_data("x_star", [fmt(x) for x in x_star])
+    w.add_data("y_star", [fmt(y) for y in y_star])
     w.add_data("y0_star", "0")                # no net-conservation constraint in box LP
     w.add_data("active_set", active_set)
-    w.add_data("primal_obj", str(primal_obj))
-    w.add_data("dual_obj", str(dual_obj))
-    w.add_data("duality_gap", str(duality_gap))
+    w.add_data("primal_obj", fmt(primal_obj))
+    w.add_data("dual_obj", fmt(dual_obj))
+    w.add_data("duality_gap", fmt(duality_gap))
+    w.add_data("lp_tolerance", fmt(LP_TOL))
     w.add_data("lp_certificate", lp["certificate"])
-    w.add_data("lp_backend", "exact-rational")
-    w.add_data("lp_method", lp["method"] + "; marginals enter as Fraction(float64)")
+    w.add_data("lp_backend", "closed-form-mpmath")
+    w.add_data("lp_method", lp["method"] + f"; marginals in mpmath at {WORK_DPS} dps")
     # NOT the prediction: this is the FALSIFIED single-chain probe (only σ
     # binds → active-set 1). The real prediction is the orthogonal-channel
     # model below (orthogonal_channel_model.co_active_set). Renamed from
@@ -299,7 +312,7 @@ def main():
     w.add_data("observed_bond_order", observed_order)
     # Orthogonal-channel model: the genuine test (active-set = bond order)
     w.add_data("orthogonal_channel_model", {
-        "single_channel_eV": sigma_b,
+        "single_channel_eV": fmt(sigma_b),
         "N_spatial_dim": N_DIM,
         "valence_rule": "bonding_capacity = 10 - Z (octet, 2nd row); no input",
         "diatomics": orth,
@@ -308,8 +321,8 @@ def main():
         "caveat": ("ab-initio octet valence: O2/N2 active-set = observed (2/3); "
                    "CO covalent = 2, observed 3 includes 1 DATIVE bond (O->C, "
                    "isoelectronic with N2) not yet derived. cap=3=dim(R^3) "
-                   "[non-circular]. Equal-channel energy overbinds pending "
-                   "lateral-pi reduction."),
+                   "[non-circular]. Equal-channel energy UNDERbinds (3*b_sigma < D_0); "
+                   "a lateral-pi reduction only lowers it, so the energy is open."),
     })
     w.add_assertion(
         "ab-initio covalent valence (cap=10-Z) -> active-set (O2,N2,CO) = (2,3,2)",
@@ -319,10 +332,10 @@ def main():
     )
     w.add_assertion(
         "bond-selection LP strong duality (gap ~ 0)",
-        computed=bool(duality_gap == 0 and lp["certified"]),
+        computed=bool(duality_gap <= LP_TOL and lp["certified"]),
         expected=True,
-        source="exact rational box LP (exact_lp.box_lp_max): primal/dual feasible, "
-               "complementary slackness, gap exactly 0",
+        source="closed-form box LP (exact_lp.box_lp_max) on mpmath marginals: "
+               "primal/dual feasible, complementary slackness, gap <= LP_TOL",
     )
     # Falsification finding (this probe's purpose): the interleaved single-
     # chain topology binds only the sigma pair (active-set = 1 < 3). A triple

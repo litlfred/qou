@@ -1,0 +1,79 @@
+{
+  "description": "Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "b_unlike_MeV": "2.2782802",
+    "b_like_MeV": "1.7955068",
+    "shortfall_MeV": "6.07",
+    "candidates": {
+      "S0 none": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "0.0",
+        "recovered_fraction": "0.0",
+        "composite_beta_median": "1.89564",
+        "composite_beta_mean": "7.09909",
+        "parent_binding_mean_rel_err": "0.137016"
+      }
+    },
+    "symmetry": {
+      "lambda=0.25": {
+        "mean_zstep_gain_MeV": "1.80597",
+        "recovered_fraction": "0.29752",
+        "composite_beta_median": "1.49176",
+        "parent_binding_mean_rel_err": "0.147377",
+        "parent_err_A_ge_91": "0.156408",
+        "n91": 643
+      },
+      "lambda=0.5": {
+        "mean_zstep_gain_MeV": "3.61194",
+        "recovered_fraction": "0.59505",
+        "composite_beta_median": "1.19807",
+        "parent_binding_mean_rel_err": "0.158498",
+        "parent_err_A_ge_91": "0.169762",
+        "n91": 643
+      },
+      "lambda=0.75": {
+        "mean_zstep_gain_MeV": "5.41791",
+        "recovered_fraction": "0.89257",
+        "composite_beta_median": "0.939526",
+        "parent_binding_mean_rel_err": "0.170821",
+        "parent_err_A_ge_91": "0.183116",
+        "n91": 643
+      },
+      "lambda=1.0": {
+        "mean_zstep_gain_MeV": "7.22389",
+        "recovered_fraction": "1.1901",
+        "composite_beta_median": "0.733745",
+        "parent_binding_mean_rel_err": "0.184609",
+        "parent_err_A_ge_91": "0.19647",
+        "n91": 643
+      },
+      "M1 + lambda=0.25 S2": {
+        "mean_zstep_gain_MeV": "5.21662",
+        "recovered_fraction": "0.85941",
+        "composite_beta_median": "1.21704",
+        "parent_binding_mean_rel_err": "0.21788"
+      },
+      "M1 + lambda=0.5 S2": {
+        "mean_zstep_gain_MeV": "7.02259",
+        "recovered_fraction": "1.1569",
+        "composite_beta_median": "1.03642",
+        "parent_binding_mean_rel_err": "0.20352"
+      }
+    },
+    "a_kin_MeV": "13.142577",
+    "kappa_ss": "2.0270661",
+    "P21_note": "see table"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:06:35.932467+00:00",
+  "scriptFile": "beta_symmetry_lambda_m1_probe.py",
+  "scriptHash": "3064563fc928",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
+}

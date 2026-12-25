@@ -1,4 +1,5 @@
 import BraidKnotOctonion.QuantumSl2LinkDiagramRing
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.RingTheory.HahnSeries.PowerSeries
 import Mathlib.RingTheory.HahnSeries.Summable
 import Mathlib.RingTheory.PowerSeries.WellKnown

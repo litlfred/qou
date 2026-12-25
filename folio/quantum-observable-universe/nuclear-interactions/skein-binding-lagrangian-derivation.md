@@ -7,7 +7,7 @@ The binding is modelled on the Jaco-Shalen-Johannson (JSJ) decomposition of the 
 $$
   \mathcal{L}_{\mathrm{qCLT}} = \alpha \sum_i \ln\lvert V_i\rvert,
 $$
-where $\alpha = \mathfrak{m}_e / (q_0(q_0-1))$ is the :refterm[aether]{#aether} scale, fixed by the :refterm[electron]{#electron-knot} mass and the unified :refterm[aether parameter]{#aether-parameter} $q_0 \approx 1.1100$; it is not derived, since the map from categorical energy to MeV is still open. The $V_i$ represent the Markov traces of the two-nucleon sub-braids. The proxy uses no empirical Bethe-Weizsäcker parameters ($a_V, a_S, a_A, a_P$); its inputs are the Hecke channel traces, the ansatz and the scale $\alpha$.
+where $\alpha = \mathfrak{m}_e / (q_0(q_0-1))$ is the :refterm[aether]{#aether} scale, fixed by the :refterm[electron]{#electron-knot} mass and the unified :refterm[aether deformation parameter]{#aether-parameter} $q_0 \approx 1.1100$; it is not derived, since the map from categorical energy to MeV is still open. The $V_i$ represent the Markov traces of the two-nucleon sub-braids. The proxy uses no empirical Bethe-Weizsäcker parameters ($a_V, a_S, a_A, a_P$); its inputs are the Hecke channel traces, the ansatz and the scale $\alpha$.
 
 **2. Derivation of Coulomb Repulsion.**
 The Coulomb term arises organically from the $q$-deformed wedge product $\wedge_q$ in the gauge sector of $\mathfrak{S}_q$:

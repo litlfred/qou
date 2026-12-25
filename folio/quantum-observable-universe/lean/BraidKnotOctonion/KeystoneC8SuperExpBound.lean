@@ -36,7 +36,7 @@ These are supplied as `f g : ι → ℝ` sum hypotheses — the minimal irreduci
 `s5-so3-keystone.md` line 40 / #2634). Building `StandardYoungTableau` + the
 hook-length formula in Mathlib would discharge (A)/(C) too; that is the open fill.
 
-Base ring: `weighted_cs` holds over any linearly ordered field and takes no square root
+Base ring: `weighted_cs` holds over any linearly ordered commutative ring and takes no square root
 (owner ruling 2026-11-27: keep transcendental and completion operations behind the
 boundary). The C8 bound itself uses division and order and is stated on `ℝ`.
 
@@ -55,9 +55,9 @@ open Finset
 
 /-- **Weighted Cauchy–Schwarz.** For nonnegative weights `g`,
 `(Σ f g)² ≤ (Σ f² g)(Σ g)`. Proved with no square root, over any linearly ordered
-field: the double sum `Σᵢ Σⱼ gᵢ gⱼ (fᵢ − fⱼ)²` is nonnegative and equals
+commutative ring: the double sum `Σᵢ Σⱼ gᵢ gⱼ (fᵢ − fⱼ)²` is nonnegative and equals
 `2·(Σ f² g)(Σ g) − 2·(Σ f g)²` (Lagrange's identity, weighted form). -/
-theorem weighted_cs {K ι : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem weighted_cs {K ι : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (s : Finset ι) (f g : ι → K) (hg : ∀ i ∈ s, 0 ≤ g i) :
     (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2 * g i) * (∑ i ∈ s, g i) := by
   have hnn : 0 ≤ ∑ i ∈ s, ∑ j ∈ s, g i * g j * (f i - f j) ^ 2 :=

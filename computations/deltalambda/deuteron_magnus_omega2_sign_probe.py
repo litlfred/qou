@@ -94,14 +94,15 @@ from magnus_weight_family_note import weight_family_note  # noqa: E402
 # module scope, before the first mpf. dps=140 with eps=1e-50 leaves ~90 good
 # digits in ∂_q σ after the difference cancels ~50.
 set_compute_dps()
-mp.mp.dps = 140
+_WORK_DPS = 140
 
 from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402
 
-Q0 = mp.mpf(_Q0_RESOLVED)
-H = Q0 - 1 / Q0
-EPS = mp.mpf(10) ** -50
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q0 = mp.mpf(_Q0_RESOLVED)
+    H = Q0 - 1 / Q0
+    EPS = mp.mpf(10) ** -50
 
 PARTITIONS_6 = [(6,), (5, 1), (4, 2), (4, 1, 1), (3, 3), (3, 2, 1),
                 (3, 1, 1, 1), (2, 2, 2), (2, 2, 1, 1), (2, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1)]
@@ -223,6 +224,11 @@ def germ_matrices(shape):
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> None:
     # canonical deuteron word — SOURCE OF TRUTH, not hardcoded
     from mass_at_3A_proper import atom_braid_word_3A
     triples = atom_braid_word_3A(1, 1)

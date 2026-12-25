@@ -1,24 +1,52 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-15T11:49:34.920461+00:00",
-  "commitSha": "ae53fd53cb95ae96f025aa66f181274d45e55416",
-  "assertions": [],
+  "computedAt": "2026-12-22T17:31:22.409672+00:00",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "assertions": [
+    {
+      "name": "products_vs_diagrams",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "closure_on_pairs",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "confluence",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "paper_examples",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 683,
+  "durationMs": 912,
   "computation": "tl-gs-reduction",
   "scriptFile": "tl_gs_reduction_probe.py",
-  "scriptHash": "aff68fefa179",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "91669a9716f5",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"

@@ -1,0 +1,303 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T11:49:54.322561+00:00",
+  "commitSha": "8589d7456f6841901a3857d4b03927cf1e990fda",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70HeatKernelAndSzegoContourBridge exact SymPy ring checks"
+    },
+    {
+      "name": "dual_mpmath_flint_all_observables_rel_diff_below_1e_minus_100",
+      "computed": "6.6627511292538597837e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "110-dps mpmath vs 115-dps flint.arb across Delta_{B_3}, 1/alpha(0), rungs n=-1..16 & heat kernel"
+    },
+    {
+      "name": "all_cleared_heat_kernel_selberg_and_cubic_residuals_below_1e_minus_100",
+      "computed": "7.6837879190959585472e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Schwinger propagator, thermal modes, Selberg log-deriv, Mellin-Selberg bridge & Form C cubic"
+    },
+    {
+      "name": "pillar1_schwinger_propagator_differences_strictly_positive_and_3mode_bracket",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70HeatKernelAndSzegoContourBridge.f7_heat_kernel_propagator_positivity_and_schur_normalization"
+    },
+    {
+      "name": "pillar1_form_c_cardano_root_in_physical_window_and_improves_over_form_b",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Cardano Form C root at QOU F7 canonical (s=3, b=1, r=1/4) vs Form B (Delta=0)"
+    },
+    {
+      "name": "pillar2_n70_convergence_disk_sharp_n_le_15_and_f2_even_ceiling_14",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70HeatKernelAndSzegoContourBridge.n70_analytic_convergence_radius_and_f2_even_ceiling_lock"
+    },
+    {
+      "name": "pillar3_mellin_to_selberg_n_minus_1_unified_bridge_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F7N70HeatKernelAndSzegoContourBridge.f7_n70_mellin_to_selberg_unified_bridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 119,
+  "computation": "f7-n70-heat-kernel-and-szego-contour",
+  "scriptFile": "f7_n70_heat_kernel_and_szego_contour_probe.py",
+  "scriptHash": "dbb015cb10d6",
+  "scriptCommitSha": "8589d7456f6841901a3857d4b03927cf1e990fda",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 60,
+    "guard_digits": 50,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f7_n70_heat_kernel_and_szego_contour_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f7_n70_heat_kernel_and_szego_contour_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature 110-dps mpmath + 115-dps python-flint (85-dps output) & exact SymPy witness certifying F7N70HeatKernelAndSzegoContourBridge.lean: F7 2-loop Schwinger heat-kernel Bose-Einstein propagator difference & exact Delta_{B_3}(q_0) trilogarithm + closed-form Cardano Form C 1/alpha(0), N70 Bring S_5-equivariant Selberg-zeta logarithmic-derivative lock F_n = 1 - Z'_n(1)/(4 Z_n(1)) & n <= 15 convergence disk, and the brand-new unified n = -1 Mellin-Selberg bridge.",
+  "data": {
+    "lean_companion": "QOU.StandardModel.F7N70HeatKernelAndSzegoContourBridge",
+    "anti_fit_contract": {
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "numerical_quadrature_calls": 0,
+      "iterative_root_finders": 0,
+      "sympy_defects": {
+        "pillar1_schwinger_propagator_and_mode_defect": 0,
+        "pillar2_n70_szego_and_selberg_zeta_defect": 0,
+        "pillar3_mellin_to_selberg_bridge_defect": 0,
+        "pillar1_bring_schur_2loop_normalization_defect": 0
+      },
+      "working_dps_mpmath": 110,
+      "working_dps_flint": 115,
+      "output_dps": 85,
+      "global_max_cleared_residual": "7.6837879190959585472e-107",
+      "global_max_mpmath_vs_flint_rel_diff": "6.6627511292538597837e-104"
+    },
+    "pillar1_f7_heat_kernel_and_form_c_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "D_minus1_q0_m2": "0.81165375436575805813221482214175212491853253779650630755266387068800625083814485403",
+      "lambda_minus1_1_minus_q0_m2": "0.18834624563424194186778517785824787508146746220349369244733612931199374916185514597",
+      "Delta_B3_q0": "0.275736886236308582822653582537284329719256560345375864786632731456698712710627178041",
+      "H_1L_q2_over_8pi": "0.08001104409611067251844601903266572969791087465415831677002825843628939307164115139892",
+      "c2_F7_q2_DeltaB3_over_64pi2": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+      "alpha_inv_0_Form_C_F7": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "alpha_inv_0_Form_B_Delta0": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+      "two_loop_shift_FormC_minus_FormB": "4.6744848264698128385e-8",
+      "thermal_modes_k1_to_k8": [
+        {
+          "k": "1",
+          "mode_num_1_minus_q_m2k": "0.188346245634241941867785177858",
+          "k_times_lam_m1_bernoulli_ub": "0.188346245634241941867785177858"
+        },
+        {
+          "k": "2",
+          "mode_num_1_minus_q_m2k": "0.34121818302396968198869626546",
+          "k_times_lam_m1_bernoulli_ub": "0.376692491268483883735570355716"
+        },
+        {
+          "k": "3",
+          "mode_num_1_minus_q_m2k": "0.465297264943509306258346507",
+          "k_times_lam_m1_bernoulli_ub": "0.565038736902725825603355533575"
+        },
+        {
+          "k": "4",
+          "mode_num_1_minus_q_m2k": "0.566006517621760092306276452787",
+          "k_times_lam_m1_bernoulli_ub": "0.753384982536967767471140711433"
+        },
+        {
+          "k": "5",
+          "mode_num_1_minus_q_m2k": "0.647747560657432117651073179487",
+          "k_times_lam_m1_bernoulli_ub": "0.941731228171209709338925889291"
+        },
+        {
+          "k": "6",
+          "mode_num_1_minus_q_m2k": "0.714092985123108318105389789261",
+          "k_times_lam_m1_bernoulli_ub": "1.13007747380545165120671106715"
+        },
+        {
+          "k": "7",
+          "mode_num_1_minus_q_m2k": "0.76794249797566422397111563432",
+          "k_times_lam_m1_bernoulli_ub": "1.31842371943969359307449624501"
+        },
+        {
+          "k": "8",
+          "mode_num_1_minus_q_m2k": "0.811649657253208366714219228627",
+          "k_times_lam_m1_bernoulli_ub": "1.50676996507393553494228142287"
+        }
+      ]
+    },
+    "pillar2_n70_selberg_zeta_and_rungs": {
+      "n_-1": {
+        "lambda_n": "0.188346245634241941867785177858",
+        "D_n": "0.811653754365758058132214822142",
+        "F_n": "1.23205245416676393126980451354",
+        "Selberg_Z_n_at_1": "0.433993482378239907693723547213",
+        "Selberg_Zp_n_at_1": "-0.402837010713003144191719783149",
+        "inside_convergence_disk": "true"
+      },
+      "n_0": {
+        "lambda_n": "0.20906029879563931543084621313",
+        "D_n": "0.79093970120436068456915378687",
+        "F_n": "1.2643188835726719038969830718",
+        "Selberg_Z_n_at_1": "0.391357356616728702107737298452",
+        "Selberg_Zp_n_at_1": "-0.413772558315543008691797839065",
+        "inside_convergence_disk": "true"
+      },
+      "n_3": {
+        "lambda_n": "0.285900795651582006277305669241",
+        "D_n": "0.714099204348417993722694330759",
+        "F_n": "1.40036565495469647382847079723",
+        "Selberg_Z_n_at_1": "0.260036431008638287106143107198",
+        "Selberg_Zp_n_at_1": "-0.41643862405142084487031258828",
+        "inside_convergence_disk": "true"
+      },
+      "n_4": {
+        "lambda_n": "0.317343759964835132112185289425",
+        "D_n": "0.682656240035164867887814710575",
+        "F_n": "1.46486612346572584804175008795",
+        "Selberg_Z_n_at_1": "0.217174213580832193894818355404",
+        "Selberg_Zp_n_at_1": "-0.403827739136156215528806844922",
+        "inside_convergence_disk": "true"
+      },
+      "n_7": {
+        "lambda_n": "0.433984041884969733081533174614",
+        "D_n": "0.566015958115030266918466825386",
+        "F_n": "1.76673464000951726309031702351",
+        "Selberg_Z_n_at_1": "0.102639541422665625742268116736",
+        "Selberg_Zp_n_at_1": "-0.314789167373797855652246712265",
+        "inside_convergence_disk": "true"
+      },
+      "n_10": {
+        "lambda_n": "0.593495673687377248543371194523",
+        "D_n": "0.406504326312622751456628805477",
+        "F_n": "2.4599984188875483841921478715",
+        "Selberg_Z_n_at_1": "0.0273061636141612585201275829313",
+        "Selberg_Zp_n_at_1": "-0.15946782281024056492204215188",
+        "inside_convergence_disk": "true"
+      },
+      "n_14": {
+        "lambda_n": "0.900898686626882878228941328179",
+        "D_n": "0.0991013133731171217710586718212",
+        "F_n": "10.0906836242925779338725668199",
+        "Selberg_Z_n_at_1": "0.0000964534220786839848917941683909",
+        "Selberg_Zp_n_at_1": "-0.003507310178390690735494466552",
+        "inside_convergence_disk": "true"
+      },
+      "n_15": {
+        "lambda_n": "0.999978247384687802972620242905",
+        "D_n": "0.0000217526153121970273797570952586",
+        "F_n": "45971.4836881836711729631457965",
+        "Selberg_Z_n_at_1": "2.23895785254867912096996995591e-19",
+        "Selberg_Zp_n_at_1": "-4.11703901756479179085955378086e-14",
+        "inside_convergence_disk": "true"
+      },
+      "n_16": {
+        "lambda_n": "1.10995443781426543915025298815",
+        "D_n": "-0.109954437814265439150252988145",
+        "F_n": "-9.09467612111478097342405052628",
+        "Selberg_Z_n_at_1": "0.000146167577592803956176622558091",
+        "Selberg_Zp_n_at_1": "0.00590205742082908005875847867873",
+        "inside_convergence_disk": "false"
+      }
+    },
+    "pillar3_mellin_selberg_proper_time_samples_85dps": {
+      "t_0p5": {
+        "t": "1/2",
+        "x_exp_minus_t": "0.606530659712633423603799534991",
+        "P1_minus_Pq": "0.5718545510446461003588442769746028029546605968343472583824953618240449750801478392852",
+        "mellin_selberg_bridge_resid": "6.2372458593869395311e-112"
+      },
+      "t_1p0": {
+        "t": "1/1",
+        "x_exp_minus_t": "0.367879441171442321595523770161",
+        "P1_minus_Pq": "0.1562755617984678905114489732753364283287783794913246343768268817109082950035175082141",
+        "mellin_selberg_bridge_resid": "0.0"
+      },
+      "t_2p0": {
+        "t": "2/1",
+        "x_exp_minus_t": "0.135335283236612691893999494972",
+        "P1_minus_Pq": "0.03311729230030439764521356909654178141560495326198711505437228548435397497377403670494",
+        "mellin_selberg_bridge_resid": "1.5593114648467348828e-112"
+      },
+      "t_4p0": {
+        "t": "4/1",
+        "x_exp_minus_t": "0.0183156388887341802937180212732",
+        "P1_minus_Pq": "0.003567071712903199057255745820533559741676927398909464618443721091732775301431463408465",
+        "mellin_selberg_bridge_resid": "1.9491393310584186035e-113"
+      }
+    },
+    "honest_derivation_status": {
+      "F7_N70_proved_mechanisms": "1. Exact Schwinger Bose-Einstein heat-kernel propagator difference (e^t-1)^-1 - (q^2 e^t-1)^-1 = sum_{k>=1} (1 - q^{-2k}) e^{-kt} with exact thermal-fugacity & q-integer factorization and Bring Schur-handle lock 8 pi c_2 = H_1L Delta_{B_3}. 2. Exact S_5-equivariant Bring Cauchy-Fredholm contour residue & Selberg-zeta logarithmic-derivative identity F_n(q) = 1 - Z'_n(1)/(4 Z_n(1)) with exact convergence radius n <= 15 locking F2's maximal even rung n = 14 = 2 * 7. 3. Brand-new unified Mellin-Selberg bridge locking the F7 heat-kernel propagator difference identically to Bring's n = -1 Selberg-zeta logarithmic derivative.",
+      "F7_N70_honest_remaining_open_frontiers": "1. N70: non-perturbative analytic construction of the q-deformed Reeb-twisted Schwarz-Szego kernel on Bring's genus-4 Riemann surface Sigma_4 proving its contour residue equals this Fredholm resolvent. 2. F7: full continuum 2-loop QED Feynman-diagram derivation of the exact 1/(64 pi^2) prefactor and dynamical identification Delta = Delta_{B_3}(q) from the microscopic effective action. Zero fake retirements."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published fine-structure constant measurements strictly isolated from all probe assertions and derivation inputs.",
+      "sources": {
+        "CODATA_2022": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell & B. N. Taylor (CODATA 2022), Rev. Mod. Phys. / NIST SP 959 (2024)",
+          "alpha_em_inv_0": {
+            "value": "137.035999177",
+            "uncertainty": "0.000000021"
+          }
+        },
+        "Fan_2023_Penning_g_minus_2": {
+          "citation": "X. Fan, T. G. Myers, B. A. D. Sukra & G. Gabrielse, Phys. Rev. Lett. 130, 071801 (2023)",
+          "alpha_em_inv_0": {
+            "value": "137.035999166",
+            "uncertainty": "0.000000015"
+          }
+        },
+        "Morel_2020_Rb_recoil": {
+          "citation": "L. Morel, Z. Yao, P. Clade & S. Guellati-Khelifa, Nature 588, 61-65 (2020)",
+          "alpha_em_inv_0": {
+            "value": "137.035999206",
+            "uncertainty": "0.000000011"
+          }
+        },
+        "Parker_2018_Cs_recoil": {
+          "citation": "R. H. Parker, C. Yu, W. Zhong, B. Estey & H. Mueller, Science 360, 191-195 (2018)",
+          "alpha_em_inv_0": {
+            "value": "137.035999046",
+            "uncertainty": "0.000000027"
+          }
+        }
+      }
+    }
+  }
+}

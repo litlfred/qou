@@ -10,7 +10,7 @@ This file proves, ring-first and with no division, the algebra behind that error
 
 Write `J` for a multiplicative Jucys–Murphy element of `H_n(q)` (corpus `qJM`,
 `J_{m+1} = σ_m J_m σ_m`) and `J'` for its inverse (corpus `qJMInv`). On a seminormal
-vector `J` acts by `q^{2c}`, `c` the content of the box (Ram 1997, Thm 4.1; corpus
+vector `J` acts by `q^{2c}`, `c` the content of the box (Ram 1997, Thm 3.22; corpus
 `QJucysMurphyEigen`). The corpus q-heat kernel generator is the bar-symmetric sum of
 `J + J' − 2` (`QHeatKernelRate.heatRate_block`).
 

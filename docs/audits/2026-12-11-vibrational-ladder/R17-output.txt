@@ -1,0 +1,5 @@
+word [0, 1, 2, 0, 1, 1, 2, 0, 1, 2] len 10 Dem (3, 2, 1, 0) len(Dem) 6 L = 4
+quadratic reductions over all branches: 14 ; normal-form support size 14
+(a) q0^L: r_e/a0 = 1.5180 obs 1.4011 miss +8.3 % PASS
+(b) q0^2: r_e/a0 = 1.2321 obs 1.4011 miss -12.1 % FAIL
+info Delta (Wang k, QOU depth, r_e from (a)) = 2.348 vs 1.994 miss +17.7 %

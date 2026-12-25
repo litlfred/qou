@@ -3,12 +3,12 @@
   "description": "No natural 5\u2082 structural smooth factor (\u03c31 Vol, \u03c33 bar-even part, [3]_q, [5]_q, \u03c33/\u03c31 ratio, \u03c31\u2013\u03c33 saddle separation) supplies the N_odd zero-at-q* the A3 prefactor requires \u2014 all monotone, bounded from zero across the substrate window; the zero is representational, not geometric. scope-(a); supports #3927 A3 (distinct route).",
   "audit_only": true,
   "tier": "numerical (structural enumeration; A3 support)",
-  "computedAt": "2026-08-23T09:26:13.338188+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-22T16:26:54.262825+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_5two_a3_prefactor_natural_factors_probe.py",
-  "scriptHash": "cd8e91ead5f4",
+  "scriptHash": "ab0310f0492e",
   "assertions": [
     {
       "name": "no_natural_5two_factor_zeros_near_substrate",
@@ -53,5 +53,9 @@
     "follows": "#3954 (\u03c33 carrier no N_odd zero, slope 12\u00d7 short)",
     "saddle_machinery": "qbeta_g3_5two_saddle_exact_predictions (V_sigma3=Re(V) erratum)",
     "nodd_zero": "q* = S=A/u\u00b3 crossing (representational; BarOddLadderShape)"
-  }
+  },
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

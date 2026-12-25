@@ -177,7 +177,10 @@ def main() -> None:
         name="e_multiset_unique",
         computed=len(per_flavour["e"]), expected=1, tolerance=0, unit="count",
         source="The electron twist multiset {-1,-1,-1} is uniquely determined.")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "finite combinatorial enumeration of strand-twist hypercharge assignments; no q0 dependence",
+    })
 
     print(f"assignments enumerated: {n_total}")
     print(f"survivors (spectrum + nucleon GMN): {len(survivors)}")

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-18T14:44:31.688890+00:00",
-  "commitSha": "fc5e2fd94f67435fca7dde11791d9d5c3c43936f",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T23:31:50.752700+00:00",
+  "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
   "assertions": [
     {
       "name": "twoMulP1_laurent_identity",
@@ -61,20 +61,20 @@
       "source": "ElectroweakBringSchwingerBridge.ewBringZeroMode_eq_three_halves_bringZeroMode"
     },
     {
+      "name": "ew_cubic_residual_at_root",
+      "computed": "5.43340744729602742050547157453267506840951871888348291374957e-71",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-45",
+      "source": "ElectroweakBringSchwingerBridge.ewFixedPoint_iff_cubicP"
+    },
+    {
       "name": "ewFixedPoint_iff_cubic_residual",
       "computed": "262.418168858606189557429830880450796293900618631863887664433",
       "expected": "262.418168858606189557429830880450796293900618631863887664433",
       "passed": true,
       "tolerance": "1e-45",
       "source": "ElectroweakBringSchwingerBridge.ewFixedPoint_iff_cubic"
-    },
-    {
-      "name": "ew_vev_within_1sigma_codata",
-      "computed": "246.219643599358987713580334400812105178985433808488517854271",
-      "expected": "246.219650794137378047576568972419806824669645332319592418323",
-      "passed": true,
-      "tolerance": "0.0000633292559596992069679195707978257336552878525642622569543639",
-      "source": "Electroweak VEV fixed-point prediction vs CODATA/PDG G_F (+/- 0.514 ppm)"
     },
     {
       "name": "higgs_W_Z_anchor_reconciliation_exact",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 171,
+  "durationMs": 456,
   "computation": "electroweak-bring-schwinger-bridge",
   "scriptFile": "electroweak_bring_schwinger_bridge_probe.py",
-  "scriptHash": "664f76327ad3",
-  "scriptCommitSha": "a5d0a8bcab562b6c63b97cde5941a3bfc46c7085",
+  "scriptHash": "bfe8bda372ad",
+  "scriptCommitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -98,13 +98,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.12.16",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -127,6 +126,7 @@
       "v_sigma_exp_GeV": "0.0000633292559596992069679195707978257336552878525642622569543639",
       "v_err_ppb": "-29.2209755278611083432357548072700231656941199300752436800252",
       "v_err_sigma": "-0.113609078163061511099808244952074533896573974005617512085637",
+      "ew_loop_sign": -1,
       "G_F_pred_GeV_inv2": "0.0000116637876816544988562830653923606516391979638249645895816351",
       "G_F_exp_GeV_inv2": "0.0000116637870000000000000000000000000000000000000000000000000000",
       "G_F_err_ppb": "58.4419536173185488891695854561814240799291507622382937159448",

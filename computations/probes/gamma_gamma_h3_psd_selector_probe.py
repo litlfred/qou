@@ -208,7 +208,7 @@ def main() -> int:
     for a in sys.argv[1:]:
         if a.startswith("--kmax="):
             kmax = int(a.split("=", 1)[1])
-    mp.mp.dps = DPS
+    set_compute_dps(max(DPS, mp.mp.dps))
     q = Q_MP
     qi = 1 / q
     h = q - qi

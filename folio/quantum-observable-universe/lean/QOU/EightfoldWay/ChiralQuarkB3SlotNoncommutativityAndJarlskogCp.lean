@@ -30,7 +30,8 @@ algebraic formalisation attacking Standard Model Wall 3 (CKM quark mixing and CP
      (including all 9 pairs `(n_j, n_k) ∈ {3, 5, 7}²`), proving Cayley–Hamilton equality
      `ρ(σ₁)^{2k+1} - ρ(σ₁)^{-(2k+1)} = (q^{2k+1} - q^{-(2k+1)}) I₂`, exact commutator determinant
      `det₂ [ρ(σ₀^{2j+1}), ρ(σ₁^{±(2k+1)})] = (q² + 1 + q⁻²) f_{2j+1}² f_{2k+1}² > 0` for `q > 0`,
-     strict monotonicity across local patch values `1 < q₁ ≤ q₂`, and explicit escape from
+     strict monotonicity of that determinant in `q` on `1 < q₁ < q₂` for windings in `{3, 5, 7}`
+     (`specht21_odd_winding_det_strictly_increasing_357`), and explicit escape from
      `#15307`'s `[M_u, M_d] = 0` and `0 ≤ det(M_u) det(M_d)` shared-word locks
      (`specht21_odd_winding_powers_and_commutator`, `distinct_b3_slots_break_shared_word_det_square_lock`).
 
@@ -518,6 +519,102 @@ theorem specht21_odd_winding_positivity_and_local_patch_monotonicity {R : Type*}
       rw [sq, sq]
       exact mul_le_mul hd_le hd_le (le_of_lt hd1_pos) (le_trans (le_of_lt hd1_pos) hd_le)
     linarith
+
+/-- The three generation couplings `f₃, f₅, f₇` and the commutator prefactor
+`q² + 1 + q⁻²` are polynomials with positive coefficients in `s = (q - q⁻¹)²`:
+`f₃ = s + 1`, `f₅ = s² + 3s + 1`, `f₇ = s³ + 5s² + 6s + 1`, `q² + 1 + q⁻² = s + 3`. -/
+private theorem spechtOffDiag_357_in_qminus_square {R : Type*} [CommRing R]
+    {u ui : R} (hu : u * ui = 1) :
+    spechtOffDiag u ui 3 = (u - ui) ^ 2 + 1 ∧
+      spechtOffDiag u ui 5 = ((u - ui) ^ 2) ^ 2 + 3 * (u - ui) ^ 2 + 1 ∧
+      spechtOffDiag u ui 7 =
+        ((u - ui) ^ 2) ^ 3 + 5 * ((u - ui) ^ 2) ^ 2 + 6 * (u - ui) ^ 2 + 1 ∧
+      u ^ 2 + 1 + ui ^ 2 = (u - ui) ^ 2 + 3 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [spechtOffDiag]; linear_combination hu
+  · simp only [spechtOffDiag]
+    linear_combination (3 * u ^ 2 - 5 * u * ui + 3 * ui ^ 2 + 1) * hu
+  · simp only [spechtOffDiag]
+    linear_combination (5 * u ^ 4 - 14 * u ^ 3 * ui + 19 * u ^ 2 * ui ^ 2 + 6 * u ^ 2 -
+      14 * u * ui ^ 3 - 11 * u * ui + 5 * ui ^ 4 + 6 * ui ^ 2 + 1) * hu
+  · linear_combination 2 * hu
+
+/-- **Theorem (`specht21_odd_winding_det_strictly_increasing_357`, Route 3A).**
+Over `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, for local patch values
+`1 < q₁ < q₂` (`q₁ * q₁_inv = 1`, `q₂ * q₂_inv = 1`) and generation windings
+`2j + 1, 2k + 1 ∈ {3, 5, 7}`, the odd-winding commutator determinant is strictly increasing in `q`:
+`det₂ [ρ(σ₀^{2j+1}), ρ(σ₁^{-(2k+1)})](q₁) < det₂ [ρ(σ₀^{2j+1}), ρ(σ₁^{-(2k+1)})](q₂)`.
+Proof: `s = (q - q⁻¹)²` is strictly increasing on `q > 1`, and the determinant is
+`(s + 3) · P_j(s)² · P_k(s)²` with `P_1, P_2, P_3` positive-coefficient polynomials. -/
+theorem specht21_odd_winding_det_strictly_increasing_357 {R : Type*}
+    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {q1 q1_inv q2 q2_inv : R} (hq1 : q1 * q1_inv = 1) (hq2 : q2 * q2_inv = 1)
+    (h1 : 1 < q1) (h12 : q1 < q2) {j k : ℕ}
+    (hj : j = 1 ∨ j = 2 ∨ j = 3) (hk : k = 1 ∨ k = 2 ∨ k = 3) :
+    End2Specht.det
+        (End2Specht.comm (End2Specht.pow (rhoSigma0 q1 q1_inv) (2 * j + 1))
+          (End2Specht.pow (rhoSigma1Inv q1 q1_inv) (2 * k + 1))) <
+      End2Specht.det
+        (End2Specht.comm (End2Specht.pow (rhoSigma0 q2 q2_inv) (2 * j + 1))
+          (End2Specht.pow (rhoSigma1Inv q2 q2_inv) (2 * k + 1))) := by
+  have hq1_pos : 0 < q1 := lt_trans zero_lt_one h1
+  have hq2_pos : 0 < q2 := lt_trans hq1_pos h12
+  have hq1i_pos : 0 < q1_inv :=
+    (specht21_odd_winding_positivity_and_local_patch_monotonicity hq1 hq1_pos 0 0).1
+  have hq2i_pos : 0 < q2_inv :=
+    (specht21_odd_winding_positivity_and_local_patch_monotonicity hq2 hq2_pos 0 0).1
+  have hq1i_lt1 : q1_inv < 1 := by
+    have hm : q1_inv * 1 < q1_inv * q1 := mul_lt_mul_of_pos_left h1 hq1i_pos
+    rwa [mul_one, mul_comm, hq1] at hm
+  have h21_inv : q2_inv < q1_inv := by
+    have hm : q1 * (q1_inv * q2_inv) < q2 * (q1_inv * q2_inv) :=
+      mul_lt_mul_of_pos_right h12 (mul_pos hq1i_pos hq2i_pos)
+    have hl : q1 * (q1_inv * q2_inv) = q2_inv := by linear_combination q2_inv * hq1
+    have hr : q2 * (q1_inv * q2_inv) = q1_inv := by linear_combination q1_inv * hq2
+    rwa [hl, hr] at hm
+  have hd1_pos : 0 < q1 - q1_inv := sub_pos.mpr (lt_trans hq1i_lt1 h1)
+  have hd_lt : q1 - q1_inv < q2 - q2_inv := sub_lt_sub h12 h21_inv
+  obtain ⟨e13, e15, e17, ep1⟩ := spechtOffDiag_357_in_qminus_square hq1
+  obtain ⟨e23, e25, e27, ep2⟩ := spechtOffDiag_357_in_qminus_square hq2
+  generalize hs1 : (q1 - q1_inv) ^ 2 = s1 at e13 e15 e17 ep1
+  generalize hs2 : (q2 - q2_inv) ^ 2 = s2 at e23 e25 e27 ep2
+  have hs1_pos : 0 < s1 := hs1 ▸ pow_pos hd1_pos 2
+  have hs_lt : s1 < s2 := by
+    rw [← hs1, ← hs2, sq, sq]
+    exact mul_lt_mul'' hd_lt hd_lt (le_of_lt hd1_pos) (le_of_lt hd1_pos)
+  have hsq_lt : s1 ^ 2 < s2 ^ 2 := by
+    rw [sq, sq]; exact mul_lt_mul'' hs_lt hs_lt (le_of_lt hs1_pos) (le_of_lt hs1_pos)
+  have hcube_lt : s1 ^ 3 < s2 ^ 3 := by
+    rw [pow_succ, pow_succ s2]
+    exact mul_lt_mul'' hsq_lt hs_lt (le_of_lt (pow_pos hs1_pos 2)) (le_of_lt hs1_pos)
+  have hsq_pos : 0 < s1 ^ 2 := pow_pos hs1_pos 2
+  have hcube_pos : 0 < s1 ^ 3 := pow_pos hs1_pos 3
+  -- each generation coupling is positive and strictly increasing in `q`
+  have hf : ∀ m : ℕ, (m = 1 ∨ m = 2 ∨ m = 3) →
+      0 < spechtOffDiag q1 q1_inv (2 * m + 1) ∧
+        spechtOffDiag q1 q1_inv (2 * m + 1) < spechtOffDiag q2 q2_inv (2 * m + 1) := by
+    intro m hm
+    rcases hm with rfl | rfl | rfl
+    · rw [show 2 * 1 + 1 = 3 from rfl, e13, e23]
+      exact ⟨by linarith, by linarith⟩
+    · rw [show 2 * 2 + 1 = 5 from rfl, e15, e25]
+      exact ⟨by linarith, by linarith⟩
+    · rw [show 2 * 3 + 1 = 7 from rfl, e17, e27]
+      exact ⟨by linarith, by linarith⟩
+  obtain ⟨hfj_pos, hfj_lt⟩ := hf j hj
+  obtain ⟨hfk_pos, hfk_lt⟩ := hf k hk
+  rw [(specht21_odd_winding_powers_and_commutator q1 q1_inv hq1 j k).2.2.2,
+    (specht21_odd_winding_powers_and_commutator q2 q2_inv hq2 j k).2.2.2, ep1, ep2]
+  have hp_lt : s1 + 3 < s2 + 3 := by linarith
+  have hfj2 : spechtOffDiag q1 q1_inv (2 * j + 1) ^ 2 < spechtOffDiag q2 q2_inv (2 * j + 1) ^ 2 := by
+    rw [sq, sq]; exact mul_lt_mul'' hfj_lt hfj_lt (le_of_lt hfj_pos) (le_of_lt hfj_pos)
+  have hfk2 : spechtOffDiag q1 q1_inv (2 * k + 1) ^ 2 < spechtOffDiag q2 q2_inv (2 * k + 1) ^ 2 := by
+    rw [sq, sq]; exact mul_lt_mul'' hfk_lt hfk_lt (le_of_lt hfk_pos) (le_of_lt hfk_pos)
+  have hA : (s1 + 3) * spechtOffDiag q1 q1_inv (2 * j + 1) ^ 2 <
+      (s2 + 3) * spechtOffDiag q2 q2_inv (2 * j + 1) ^ 2 :=
+    mul_lt_mul'' hp_lt hfj2 (by linarith) (le_of_lt (pow_pos hfj_pos 2))
+  exact mul_lt_mul'' hA hfk2
+    (le_of_lt (mul_pos (by linarith) (pow_pos hfj_pos 2))) (le_of_lt (pow_pos hfk_pos 2))
 
 /-- Coordinate-array-free `3 × 3` real endomorphism carrier `End3Slot R` (`0 Matrix`). -/
 @[ext]

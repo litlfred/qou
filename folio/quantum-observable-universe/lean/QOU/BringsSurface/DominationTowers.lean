@@ -19,7 +19,7 @@ its leading term.**
 ## §2 The Ohtsuki tower (bean `qou-7jbz`, route to `qou-7jok`)
 
 The Ohtsuki tower `𝔙_b = 𝔙₀ + Σ_{n≥1} κₙ (2πb²)ⁿ`
-([`rem-ohtsuki-tower-bar-parity`](../../../quantum-observable-universe/mass-theory/rem-ohtsuki-tower-bar-parity.md))
+([`rem-ohtsuki-tower-bar-parity`](../../../quantum-observable-universe/mass-archimedean-realisation/rem-ohtsuki-tower-bar-parity.md))
 is a coefficient sequence in `ℏ = 2πb²` with the complex volume at grade `0`.
 That is exactly `jetDomination`'s home, so no new structure is needed —
 `ohtsukiVal := jetVal` on the coefficient sequence, which is the depth of the
@@ -165,23 +165,26 @@ theorem no_relation_of_grade_zero {κ : ℕ → ℝ} (h : ohtsukiVal κ = (0 : W
 
 section Millennium
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Surreal squeeze (shared core).** Restated here so this file is the single
 place the millennium bounds cite. Identical to
 `appendix-surreals/surreal-squeeze.lean`'s `surreal_squeeze`. -/
-theorem squeeze_core (ε δ : K) (hε : 0 < ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
-    ε ^ 3 < δ ^ 2 * ε⁻¹ := by
-  rw [← div_eq_mul_inv]
-  exact (pow_lt_one₀ hε.le hε1 (by norm_num)).trans ((one_lt_div hε).mpr hεδ)
+theorem squeeze_core (ε δ : K) (hε : 0 < ε) (hu : IsUnit ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
+    ε ^ 3 < δ ^ 2 * Ring.inverse ε := by
+  have h := Ring.mul_inverse_cancel ε hu
+  have hi : 0 < Ring.inverse ε := pos_of_mul_pos_right (h ▸ one_pos) hε.le
+  calc ε ^ 3 < 1 := pow_lt_one₀ hε.le hε1 (by norm_num)
+    _ = ε * Ring.inverse ε := h.symm
+    _ < δ ^ 2 * Ring.inverse ε := mul_lt_mul_of_pos_right hεδ hi
 
 /-- **Scaled squeeze.** Multiplying through by a positive standard factor
 preserves the inequality — the step `rem:p-vs-np-surreal-bound` performs with
 the factor `2ⁿ`. -/
 theorem squeeze_scaled (c ε δ : K) (hc : 0 < c)
-    (hε : 0 < ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
-    c * ε ^ 3 < c * (δ ^ 2 * ε⁻¹) :=
-  mul_lt_mul_of_pos_left (squeeze_core ε δ hε hε1 hεδ) hc
+    (hε : 0 < ε) (hu : IsUnit ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
+    c * ε ^ 3 < c * (δ ^ 2 * Ring.inverse ε) :=
+  mul_lt_mul_of_pos_left (squeeze_core ε δ hε hu hε1 hεδ) hc
 
 /-- **q-Collatz bound** (`rem:collatz-surreal-bound`). The accumulated
 contact-volume deviation `V(δ) ≍ δ²·ε⁻¹` over one Reeb period strictly exceeds
@@ -191,9 +194,9 @@ the mass-gap dissipation `Δ_q ≍ ε³`, so no rogue orbit with standard-real d
 Proves the remark's *inference step* only; the contact-boundary model and the
 `std`-of-the-skein-resolution assumption are its premises, untouched here. -/
 theorem collatz_drift_exceeds_dissipation (ε δ : K)
-    (hε : 0 < ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
-    ε ^ 3 < δ ^ 2 * ε⁻¹ :=
-  squeeze_core ε δ hε hε1 hεδ
+    (hε : 0 < ε) (hu : IsUnit ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
+    ε ^ 3 < δ ^ 2 * Ring.inverse ε :=
+  squeeze_core ε δ hε hu hε1 hεδ
 
 /-- **P-vs-NP bound** (`rem:p-vs-np-surreal-bound`). For an NP-complete instance
 of size `n`, the classical simulation cost `2ⁿ·δₙ²·Ω_q` exceeds the mass-gap
@@ -203,9 +206,9 @@ Proves the remark's *inference step* only. That remark is explicitly
 conditional on an independent non-compressibility conjecture for
 `BQP_q → P`, which nothing here establishes. -/
 theorem pnp_simulation_exceeds_budget (twoPowN ε δ : K) (hpos : 0 < twoPowN)
-    (hε : 0 < ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
-    twoPowN * ε ^ 3 < twoPowN * (δ ^ 2 * ε⁻¹) :=
-  squeeze_scaled twoPowN ε δ hpos hε hε1 hεδ
+    (hε : 0 < ε) (hu : IsUnit ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
+    twoPowN * ε ^ 3 < twoPowN * (δ ^ 2 * Ring.inverse ε) :=
+  squeeze_scaled twoPowN ε δ hpos hε hu hε1 hεδ
 
 /-- **q-NS blowup bound** (`rem:ns-surreal-bound`). The enstrophy cost of a
 standard-scale singular deviation exceeds the dissipation budget.
@@ -217,9 +220,9 @@ untouched. Note those five classes are *not* hypotheses of this lemma — the
 inequality never depended on them; see the rewrite note in
 `appendix-surreals/surreal-squeeze.lean`. -/
 theorem ns_enstrophy_exceeds_dissipation (ε δ : K)
-    (hε : 0 < ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
-    ε ^ 3 < δ ^ 2 * ε⁻¹ :=
-  squeeze_core ε δ hε hε1 hεδ
+    (hε : 0 < ε) (hu : IsUnit ε) (hε1 : ε < 1) (hεδ : ε < δ ^ 2) :
+    ε ^ 3 < δ ^ 2 * Ring.inverse ε :=
+  squeeze_core ε δ hε hu hε1 hεδ
 
 end Millennium
 

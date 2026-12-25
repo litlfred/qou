@@ -1,24 +1,25 @@
 import QOU.Transcendental.QCalculus.PhiBFibreExtension.ExtensionNeZeroOnAxis
+import QOU.Transcendental.QCalculus.PhiBFibreExtension.IsEmptyPhiBFibreExtension
+import QOU.Transcendental.QCalculus.PhiBFibreExtension.PhiBFibreExtensionOfPos
 
 /-!
-# The def↔contour identification as an honest conjecture class (G1 remainder)
+# The real integral as the axis values of Faddeev's quantum dilogarithm
 
-The last analytic gap of the fibre-branch `Φ_b` construction: the constructed
-real-integral `phiB` (`QOU.MathlibExt.FaddeevPhiBRealIntegral`) is numerically
-pinned to the Faddeev contour integral to `8e-29`, but the identification has
-had no Lean shape — the contour integral itself is outside Mathlib's reach.
+`PhiBFibreExtension b` says that the real integral `phiB b`
+(`QOU.MathlibExt.FaddeevPhiBRealIntegral`) is the restriction to the real axis of a
+total function `Φ : ℂ → ℂ` satisfying the two modular-double shift equations (`FaddeevPhi`).
 
-This file gives the identification its honest §3b form **without** the
-contour: the open claim is that `phiB b` is the restriction to the real axis
-of a full `Φ : ℂ → ℂ` satisfying the two modular-double shift equations
-(`FaddeevPhi`).  Those functional equations characterize the contour integral
-up to the pentagon/Faddeev–Volkov rigidity (see
-`QOU.QBeta.CyclicDilogPentagon.faddeevPhi_unique_of_pentagon` for the
-uniqueness lever on the finite fibre analog), so the class carries exactly the
-def↔contour content that IS statable.  **No instance** — inhabiting it
-requires the analytic continuation of the real integral, which is the open
-input; the `8e-29` pin stays numerical evidence in
-`computations/qbeta/qbeta_phi_b_real_form_pin.py`, never a Lean claim.
+What is proved, for real `b > 0`:
+
+* `Complex.Faddeev.phiB_eq_extension_inv`: `phiB b x` is the reciprocal of the exponential of
+  Faddeev's contour integral, continued by its shift equation, at `(b + 1/b)/2 - ix`. This is the
+  identity between the real integral and the contour integral, with no condition on `b`.
+* `Complex.Faddeev.phiBFibreExtensionOfPos`: the class is inhabited unless `b²` is a ratio of two odd
+  positive integers.
+* `Complex.Faddeev.isEmpty_phiBFibreExtension`: at a ratio of two odd positive integers (for example
+  `b = 1`) it is empty. There a pole of `Φ_b` meets a zero of the shift factor `1 + e^{2πbz}`, the
+  meromorphic identity reads `0 · ∞`, and the unguarded field `shift_b` of `FaddeevPhi` forces the value
+  `0` at the origin.
 
 The derived theorems show the class is rigid rather than decorative: any
 extension is pinned by the constructed `phiB` on the real axis AND on the
