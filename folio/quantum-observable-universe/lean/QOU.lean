@@ -12900,3 +12900,5 @@ import QOU.StandardModel.OptionASevenObservableUnifiedClosureBridge
 import QOU.StandardModel.F1F5RibbonElectroweakUnificationBridge
 import QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge
 import QOU.StandardModel.F3F6NeutrinoMassScaleTriadBridge
+import MathlibExt.TensorSquareScalar
+import QOU.BraidsAndKnots.HeckeSelfBraidingIndecomposable
