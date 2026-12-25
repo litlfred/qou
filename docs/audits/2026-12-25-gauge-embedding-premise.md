@@ -6,6 +6,10 @@
   [`2026-12-25-huev-rho-custodial.md`](2026-12-25-huev-rho-custodial.md).
 - **Branch:** `claude/gauge-embedding-premise-2026-12-25`. Lean and audit only; no content-block change, no PR
   (owner card: "Open PR, Lean and audit only"; the PR is the coordinator's step).
+- **Named choice (added later on this branch):** owner card tap 2026-12-25 21:45:33Z, option "PR plus a named-choice row".
+  The embedding `HiggsRealifiedDoubletEmbedding` is registered as N71 in `intro-named-choices.md` (Electroweak group,
+  rests on N12), and `def:higgs-bidoublet-vacuum` gains one paragraph pointing at it. That is restatement (ii) of
+  "Precise extra content" below; the Lean and the verdicts of this audit are unchanged.
 - **Lean:** [`QOU/StandardModel/HiggsGaugeEmbeddingPremise.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/HiggsGaugeEmbeddingPremise.lean)
   and [`QOU/StandardModel/ChiralProbeSplitReduction.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/ChiralProbeSplitReduction.lean)
   (both imported in `lean/QOU.lean`). Each checked with `lean -DautoImplicit=false -s 65536` (toolchain v4.24.0,

@@ -18,6 +18,14 @@
   "N64",
   "N66",
   "N69",
-  "N70"
+  "N70",
+  "N71"
+ ],
+ "admitted": [
+  {
+   "id": "N71",
+   "date": "2026-12-25",
+   "reason": "Owner card tap 2026-12-25 21:45:33Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM8M7ThWkYgUXxCnMfsjNigf), option \"PR plus a named-choice row\": the Higgs gauge embedding (HiggsRealifiedDoubletEmbedding), proved independent of the core and implied by no named row, is registered as a named choice; count 16 -> 17 counted, 18 -> 19 active IDs."
+  }
  ]
 }
