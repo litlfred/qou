@@ -343,6 +343,7 @@ export default chapter({
         "pion-half-figure-eight",
         "pion-half-figure-eight-proof",
         "q-triangle-orbit-figure",
+        "q-triangle-orbit-sim",
         "pion-half-figure-eight-phases-remark",
         "outro-braids-and-knots",
       ],
