@@ -394,6 +394,55 @@ theorem isNoetherianRing_op_of_basis_leading (ord : MonomialOrder σ)
   simp only [Module.Basis.map_apply, MulOpposite.coe_opLinearEquiv, ← MulOpposite.op_mul, hr]
   exact hx i m
 
+/-- **Filtered skew Hilbert basis theorem, spanning form (left).** Let `mono m`, `m : σ →₀ ℕ`,
+span the `R`-algebra `A` (no independence is assumed), and let `x i ∈ A` be such that each
+`x i * mono m` can be written as `α i m • mono (m + eᵢ)` plus a combination of `mono n` with `n`
+strictly below `m + eᵢ`, for a unit `u`. Then `A` is left Noetherian.
+
+This is the leading-term argument run on the free module `(σ →₀ ℕ) →₀ R`, which maps onto `A`: a
+left ideal of `A` pulls back to a submodule stable under lifts of the `x i`. -/
+theorem isNoetherianRing_of_span_leading (ord : MonomialOrder σ) (mono : (σ →₀ ℕ) → A)
+    (hspan : ⊤ ≤ Submodule.span R (Set.range mono)) (x : σ → A)
+    (hx : ∀ i m, ∃ (u : Rˣ) (g : (σ →₀ ℕ) →₀ R), g (m + single i 1) = u ∧
+      VanishAbove ord g (m + single i 1) ∧ Finsupp.linearCombination R mono g = x i * mono m) :
+    IsNoetherianRing A := by
+  choose α g hg1 hg2 hg3 using hx
+  let π : ((σ →₀ ℕ) →₀ R) →ₗ[R] A := Finsupp.linearCombination R mono
+  let X : σ → Module.End R ((σ →₀ ℕ) →₀ R) := fun i => Finsupp.linearCombination R (g i)
+  have hXe : ∀ i m r, X i (single m r) = r • g i m := fun i m r => by
+    simp [X]
+  have hX : IsLeadingShift ord X α := by
+    intro i m r
+    rw [hXe]
+    refine ⟨?_, fun n hn => ?_⟩
+    · rw [Finsupp.smul_apply, hg1, smul_eq_mul, mul_comm]
+    · rw [Finsupp.smul_apply, hg2 i m n hn, smul_zero]
+  have hπX : ∀ i f, π (X i f) = x i * π f := by
+    intro i f
+    have h : π ∘ₗ X i = LinearMap.mulLeft R (x i) ∘ₗ π := by
+      refine Finsupp.lhom_ext fun m r => ?_
+      simp only [LinearMap.coe_comp, Function.comp_apply, hXe, map_smul, LinearMap.mulLeft_apply]
+      simp only [π, Finsupp.linearCombination_single, hg3, mul_smul_comm]
+    exact congrArg (fun φ => φ f) h
+  have hsurj : Function.Surjective π := by
+    rw [← LinearMap.range_eq_top, eq_top_iff]
+    simpa [π, Finsupp.range_linearCombination] using hspan
+  rw [IsNoetherianRing, ← monotone_stabilizes_iff_noetherian]
+  intro f
+  let N : ℕ →o Submodule R ((σ →₀ ℕ) →₀ R) :=
+    ⟨fun n => ((f n).restrictScalars R).comap π,
+      fun a c hac => Submodule.comap_mono (f.monotone hac)⟩
+  have hN : ∀ n, Stable X (N n) := by
+    intro n i v hv
+    change π (X i v) ∈ f n
+    rw [hπX]
+    exact (f n).smul_mem (x i) hv
+  obtain ⟨n, hn⟩ := stabilizes ord hX N hN
+  refine ⟨n, fun k hk => ?_⟩
+  have h := congrArg (Submodule.map π) (hn k hk)
+  simp only [N, OrderHom.coe_mk, Submodule.map_comap_eq_of_surjective hsurj] at h
+  exact Submodule.restrictScalars_injective R A A h
+
 omit [DecidableEq σ] [Finite σ] [IsNoetherianRing R] in
 /-- The exact-shift hypothesis `x i * b m = α i m • b (m + eᵢ)` in coordinates. -/
 theorem repr_of_exact (ord : MonomialOrder σ) (b : Module.Basis (σ →₀ ℕ) R A) {a : A} {m : σ →₀ ℕ}
