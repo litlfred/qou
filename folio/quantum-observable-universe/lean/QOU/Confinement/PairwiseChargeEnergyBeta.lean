@@ -107,8 +107,10 @@ theorem uniformEnergy_eq (h2 : (2 : R) ≠ 0) (w s : R) (L : List R) :
     uniformEnergy w s L = w / 2 * L.sum ^ 2 + (s - w / 2) * sqSum L := by
   have h := two_mul_pairSum L
   have hp : pairSum L = (L.sum ^ 2 - sqSum L) / 2 := by
-    field_simp; linear_combination h
-  unfold uniformEnergy; rw [hp]; field_simp; ring
+    rw [div_eq_mul_inv]; linear_combination 2⁻¹ * h - pairSum L * mul_inv_cancel₀ h2
+  unfold uniformEnergy; rw [hp]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- Charge conservation of the exchange is `c_d + c_ν = c_u + c_e`. -/
 theorem total_eq_iff_conserved (cu cd cnu ce : R) :
@@ -135,8 +137,8 @@ theorem uniform_split_SM (h3 : (3 : R) ≠ 0) (w s : R) :
     uniformEnergy w s (nNu (2 / 3) (-1 / 3) 0) - uniformEnergy w s (pE (2 / 3) (-1 / 3) (-1)) =
       (2 * w - 4 * s) / 3 := by
   simp only [uniformEnergy, pairSum, sqSum, nNu, pE, List.sum_cons, List.sum_nil]
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-w*3⁻¹ - s*3⁻¹ + s) * (mul_inv_cancel₀ h3)
 theorem uniform_split_SM_eq_zero_iff (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) (w s : R) :
     uniformEnergy w s (nNu (2 / 3) (-1 / 3) 0) - uniformEnergy w s (pE (2 / 3) (-1 / 3) (-1)) = 0 ↔
       w = 2 * s := by
@@ -167,22 +169,24 @@ theorem twoWeight_split_SM (h3 : (3 : R) ≠ 0) (wN wL sq sl : R) :
         twoWeightEnergy wN wL sq sl [2 / 3, 2 / 3, -1 / 3] (-1) =
       wL - wN / 3 - sq / 3 - sl := by
   simp only [twoWeightEnergy, pairSum, sqSum, List.sum_cons, List.sum_nil]
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-wN*3⁻¹ + wL - sq*3⁻¹) * (mul_inv_cancel₀ h3)
 /-- Equal weights recover §A. -/
 theorem twoWeight_uniform_SM (h3 : (3 : R) ≠ 0) (w s : R) :
     twoWeightEnergy w w s s [2 / 3, -1 / 3, -1 / 3] 0 -
         twoWeightEnergy w w s s [2 / 3, 2 / 3, -1 / 3] (-1) =
       uniformEnergy w s (nNu (2 / 3) (-1 / 3) 0) - uniformEnergy w s (pE (2 / 3) (-1 / 3) (-1)) := by
-  rw [twoWeight_split_SM h3, uniform_split_SM h3]; field_simp; ring
+  rw [twoWeight_split_SM h3, uniform_split_SM h3]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-w + s) * (mul_inv_cancel₀ h3)
 
 /-- **Nucleon-only EM split** `E(udd) − E(uud) = −w_N/3 − s_q/3`. -/
 theorem nucleon_em_split_SM (h3 : (3 : R) ≠ 0) (wN sq : R) :
     twoWeightEnergy wN 0 sq 0 [2 / 3, -1 / 3, -1 / 3] 0 -
         twoWeightEnergy wN 0 sq 0 [2 / 3, 2 / 3, -1 / 3] 0 = -wN / 3 - sq / 3 := by
   simp only [twoWeightEnergy, pairSum, sqSum, List.sum_cons, List.sum_nil]
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-3⁻¹*(wN + sq)) * (mul_inv_cancel₀ h3)
 /-- For a repulsive like-charge coupling `w_N > 0` and `s_q ≥ 0`, EM makes the neutron lighter. -/
 theorem nucleon_em_split_neg {S : Type*} [Field S] [LinearOrder S] [IsStrictOrderedRing S]
     (wN sq : S) (hw : 0 < wN) (hs : 0 ≤ sq) :
@@ -249,7 +253,9 @@ theorem allPairs4_pE :
     simp [allPairs4, Q12p, Q23p, Q13p, Q1p, Q2p, Q3p] <;> norm_num
 
 private theorem qdim4 (q : R) (hq : q ≠ 0) : (q + q⁻¹) ^ 4 = (q ^ 2 + 1) ^ 4 / q ^ 4 := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(q^2*q⁻¹ + q + 2*q⁻¹)*(q^4*q⁻¹^2 + 2*q^2*q⁻¹^2 + q^2 + 2*q*q⁻¹
+      + 2*q⁻¹^2)) * (mul_inv_cancel₀ hq)
   try ring
 
 /-- **Raw covariant split** with the spectator lepton (premises E1, E2). -/
@@ -264,8 +270,9 @@ theorem covariant_raw_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
   simp only [Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, smul_eq_mul]
   rw [trace_borromeanV3B q hq.isUnit, trace_borromeanV3A q hq.isUnit, qdim4 q hq]
   simp only [Ring.inverse_eq_inv']
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-6*q⁻¹^2*(q ^ 2 + 1)⁻¹^4*(q^4*q⁻¹^4 + q^3*q⁻¹^3 + q^2*q⁻¹^2 + q*q⁻¹
+      + 1)*(q^12 - 3*q^10 + 3*q^8 - 5*q^6 + 3*q^4 - 3*q^2 + 1)) * (mul_inv_cancel₀ hq)
 /-- Connected trace: the scalar part `tr X / 3` of the insertion removed. -/
 def connTrace (X V : Matrix (Fin 3) (Fin 3) R) : R := trace (X * V) - trace X / 3 * trace V
 
@@ -275,8 +282,8 @@ theorem connTrace_smul_one (h3 : (3 : R) ≠ 0) (c : R) (V : Matrix (Fin 3) (Fin
   simp only [connTrace, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_smul, Matrix.trace_one,
     Fintype.card_fin, smul_eq_mul]
   push_cast
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-c*V.trace) * (mul_inv_cancel₀ h3)
 /-- **The connected covariant split vanishes** (with the spectator lepton). -/
 theorem covariant_connected_split (q : R) (h3 : (3 : R) ≠ 0) :
     (q⁻¹ * q) * connTrace (allPairs4 Q12n Q23n Q13n Q1n Q2n Q3n (0 : R)) (borromeanV3B q) -
@@ -288,8 +295,11 @@ theorem trace_Q3p_borromeanV3 (q : R) (hq : q ≠ 0) :
     trace (Q3p * borromeanV3A q) =
       (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 + 4 * q ^ 6 - 6 * q ^ 4 + 6 * q ^ 2 - 2) / q ^ 6 := by
   simp [Q3p, borromeanV3A, borromeanVA, A₁, A₂Inv, Matrix.trace_fin_three]
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q*(q^10*q⁻¹^5 + q^9*q⁻¹^4 - 3*q^8*q⁻¹^5 + q^8*q⁻¹^3 - 3*q^7*q⁻¹^4
+      + q^7*q⁻¹^2 + 3*q^6*q⁻¹^5 - 3*q^6*q⁻¹^3 + q^6*q⁻¹ + 3*q^5*q⁻¹^4 - 3*q^5*q⁻¹^2 + q^5
+      + 4*q^4*q⁻¹^5 + 3*q^4*q⁻¹^3 - 3*q^4*q⁻¹ + 4*q^3*q⁻¹^4 + 3*q^3*q⁻¹^2 - 6*q^2*q⁻¹^5
+      + 4*q^2*q⁻¹^3 - 6*q*q⁻¹^4 + 3*q*q⁻¹^2 + 6*q⁻¹^5 + 3*q⁻¹)) * (mul_inv_cancel₀ hq)
 /-- **Raw adjacent split** `Q₁₂ + Q₂₃ + Q₃₄` (non-covariant comparison). -/
 theorem adjacent_raw_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     (q⁻¹ * q) * trace (adjacent4 Q12n Q23n Q3n (0 : R) * borromeanV3B q) / (q + q⁻¹) ^ 4 -
@@ -302,6 +312,8 @@ theorem adjacent_raw_split (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     ← Matrix.trace_add, ← Matrix.add_mul, trace_QAdjp_borromeanV3 q hq.isUnit,
     trace_Q3p_borromeanV3 q hq, qdim4 q hq]
   simp only [Ring.inverse_eq_inv']
-  field_simp; ring
-
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (3*(q ^ 2 + 1)⁻¹^4*(3*q^10 - 10*q^8 + 13*q^6 - 8*q^4
+      + 4*q^2 - 1)*(q^6*q⁻¹^6 + q^5*q⁻¹^5 + q^4*q⁻¹^4 + q^3*q⁻¹^3 + q^2*q⁻¹^2 + q*q⁻¹
+      + 1)) * (mul_inv_cancel₀ hq)
 end QOU.QuarkState.PairwiseChargeEnergyBeta

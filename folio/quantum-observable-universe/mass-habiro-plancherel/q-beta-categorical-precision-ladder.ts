@@ -38,6 +38,7 @@ export default remark({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-25", body: "States that alpha and both residuals (+0.0071 and +0.0377 ppm) use the convention-C Markov parameter z_C = v/(v^2+1) with v^2 = q, the only z its producer runs at; the canonical z = q^3/(q^2+1) is not covered (owner card 2026-12-25, bean qou-bm4i)." },
     { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): (per $\\mathfrak{Q}_\\beta$ spectral bridge, refuted and moved to the Recycle Bin 2026-12-15)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): from [Symbolic $Q$-value of free neutron decay](#prop:neutron-qvalue-symbolic)" },

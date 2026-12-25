@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.MarkovTraceDescent
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
 /-!
 # Pole structure of the Markov trace, its Habiro expansion and its partial fractions
@@ -29,6 +30,10 @@ a field with `q²` not a root of unity it is the Ocneanu-weighted seminormal tra
   element is `∑ a_k (q;q)_k` level by level), and `evalI : Ẑ[q] →+* ℤ[i]`.
 * **Item 3.**  `not_exists_markov_param_habiro`: no element of the Habiro ring solves
   `(1 + q²)·z = q³` (evaluate at `q = i`).
+* **Poles.**  `X_pow_four_add_one_eq_cyclotomic`, `squarefree_X_pow_four_add_one`,
+  `roots_X_pow_four_add_one`, `card_roots_X_pow_four_add_one`, `eval_cyc_pow_ne_zero`,
+  `cyc_pow_factor_at_root`: `u⁴ + 1 = Φ₈`, its roots over a domain with `2 ≠ 0` are the primitive
+  eighth roots, simple; the pole of `B/(u⁴+1)^m` at each has order at most `m`.
 * **Placement depth 0.**  `markovTrace_mem_subalgebra`, `braidWordImage_mem`.
 * **Base change.**  `tr_baseChange`, `markovTrace_baseChange`: `φ(tr_K(x)) = tr_L(baseMap φ x)`
   on the integral Hecke algebra, for any ring homomorphism `φ : K →+* L` (Step 1 of
@@ -502,6 +507,88 @@ theorem markovTrace_σ_two {u ui w : K} (hw : (u ^ 4 + 1) * w = 1)
   rw [T.param_eq]
   linear_combination (w) * hz + (u ^ 2 - z) * hw
 
+/-! ## The poles of the cyclotomic part
+
+The cyclotomic part `B(u)/(u⁴+1)^m` has its poles among the roots of `u⁴ + 1`.  Over `ℤ`,
+`u⁴ + 1` is the eighth cyclotomic polynomial and is squarefree; over any integral domain `L` with
+`2 ≠ 0` (for instance `ℚ(ζ₈)` or `ℂ`) its roots are exactly the primitive eighth roots of unity,
+each a simple root, four of them once one exists.  So at a primitive eighth root `ζ` the
+denominator factors as `(u⁴+1)^m = (u - ζ)^m · g(u)` with `g(ζ) ≠ 0`, i.e. `B/(u⁴+1)^m` has a pole of
+order at most `m` there; at every other point the denominator does not vanish, so there is no
+pole.  Everything here is polynomial algebra over a commutative ring. -/
+
+/-- `u⁴ + 1` is the eighth cyclotomic polynomial over `ℤ`. -/
+theorem X_pow_four_add_one_eq_cyclotomic : ((X : ℤ[X]) ^ 4 + 1) = cyclotomic 8 ℤ := by
+  have h := cyclotomic_prime_pow_eq_geom_sum (R := ℤ) (p := 2) (n := 2) Nat.prime_two
+  norm_num at h
+  exact h.symm
+
+/-- `u⁴ + 1` is squarefree in `ℤ[u]` (it is irreducible, being cyclotomic). -/
+theorem squarefree_X_pow_four_add_one : Squarefree ((X : ℤ[X]) ^ 4 + 1) := by
+  rw [X_pow_four_add_one_eq_cyclotomic]
+  exact (cyclotomic.irreducible (by norm_num)).squarefree
+
+theorem X_pow_four_add_one_eq_cyclotomic' {L : Type*} [CommRing L] :
+    ((X : L[X]) ^ 4 + 1) = cyclotomic 8 L := by
+  have h := congrArg (Polynomial.map (Int.castRingHom L)) X_pow_four_add_one_eq_cyclotomic
+  rw [map_cyclotomic] at h
+  simpa using h
+
+theorem neZero_eight {L : Type*} [CommRing L] (h2 : (2 : L) ≠ 0) [IsDomain L] :
+    NeZero ((8 : ℕ) : L) :=
+  ⟨by
+    have : ((8 : ℕ) : L) = 2 ^ 3 := by norm_num
+    rw [this]; exact pow_ne_zero _ h2⟩
+
+/-- Over an integral domain with `2 ≠ 0`, the roots of `u⁴ + 1` are the primitive eighth roots of
+unity, each with multiplicity one. -/
+theorem roots_X_pow_four_add_one {L : Type*} [CommRing L] [IsDomain L] (h2 : (2 : L) ≠ 0) :
+    ((X : L[X]) ^ 4 + 1).roots = (primitiveRoots 8 L).val ∧
+      ((X : L[X]) ^ 4 + 1).roots.Nodup := by
+  haveI := neZero_eight h2
+  rw [X_pow_four_add_one_eq_cyclotomic']
+  exact ⟨cyclotomic.roots_eq_primitiveRoots_val, roots_cyclotomic_nodup⟩
+
+/-- Once a primitive eighth root of unity exists, `u⁴ + 1` has exactly four (distinct) roots. -/
+theorem card_roots_X_pow_four_add_one {L : Type*} [CommRing L] [IsDomain L] (h2 : (2 : L) ≠ 0)
+    {ζ : L} (hζ : IsPrimitiveRoot ζ 8) : ((X : L[X]) ^ 4 + 1).roots.card = 4 := by
+  rw [(roots_X_pow_four_add_one h2).1, Finset.card_val, hζ.card_primitiveRoots]
+  decide
+
+/-- No pole away from the primitive eighth roots: `(u⁴+1)^m` does not vanish at any other point. -/
+theorem eval_cyc_pow_ne_zero {L : Type*} [CommRing L] [IsDomain L] (h2 : (2 : L) ≠ 0) (m : ℕ)
+    {μ : L} (hμ : ¬ IsPrimitiveRoot μ 8) : (((X : L[X]) ^ 4 + 1) ^ m).eval μ ≠ 0 := by
+  haveI := neZero_eight h2
+  rw [eval_pow]
+  refine pow_ne_zero _ ?_
+  rw [X_pow_four_add_one_eq_cyclotomic']
+  exact fun h => hμ (isRoot_cyclotomic_iff.mp h)
+
+/-- Pole order at most `m` at a primitive eighth root `ζ`: `(u⁴+1)^m = (u - ζ)^m · g` with
+`g(ζ) ≠ 0`, so `(u - ζ)^m · B/(u⁴+1)^m = B/g` is regular at `ζ`. -/
+theorem cyc_pow_factor_at_root {L : Type*} [CommRing L] [IsDomain L] (h2 : (2 : L) ≠ 0) (m : ℕ)
+    {ζ : L} (hζ : IsPrimitiveRoot ζ 8) :
+    ∃ g : L[X], ((X : L[X]) ^ 4 + 1) ^ m = (X - C ζ) ^ m * g ∧ g.eval ζ ≠ 0 := by
+  haveI := neZero_eight h2
+  have hroot : IsRoot (cyclotomic 8 L) ζ := isRoot_cyclotomic_iff.mpr hζ
+  have hg : (X - C ζ) * (cyclotomic 8 L /ₘ (X - C ζ)) = cyclotomic 8 L :=
+    mul_divByMonic_eq_iff_isRoot.mpr hroot
+  -- `ζ` is a simple root: a double root would repeat `ζ` in the (duplicate-free) roots.
+  have hgz : (cyclotomic 8 L /ₘ (X - C ζ)).eval ζ ≠ 0 := by
+    intro h
+    obtain ⟨k, hk⟩ := dvd_iff_isRoot.mpr h
+    have hdvd : (X - C ζ) ^ 2 ∣ cyclotomic 8 L := ⟨k, by rw [← hg, hk]; ring⟩
+    have hnd := Multiset.nodup_of_le (roots.le_of_dvd (cyclotomic_ne_zero 8 L) hdvd)
+      roots_cyclotomic_nodup
+    rw [roots_pow, roots_X_sub_C] at hnd
+    have h2' : (2 • ({ζ} : Multiset L)) = ζ ::ₘ ζ ::ₘ 0 := by
+      rw [two_nsmul]; rfl
+    rw [h2', Multiset.nodup_cons] at hnd
+    exact hnd.1 (Multiset.mem_cons_self _ _)
+  refine ⟨(cyclotomic 8 L /ₘ (X - C ζ)) ^ m, ?_, ?_⟩
+  · rw [X_pow_four_add_one_eq_cyclotomic', ← mul_pow, hg]
+  · rw [eval_pow]; exact pow_ne_zero _ hgz
+
 /-! ## Habiro's cyclotomic normal form of an integer polynomial -/
 
 /-- The `q`-Pochhammer symbol `(q^{s+1}; q)_k = ∏_{i<k} (1 - q^{s+i+1})` in `ℤ[q]`. -/
@@ -944,14 +1031,21 @@ and `(u⁴+1)·z = u⁶`, the trace of every `x ∈ H_{m+1}(q)` over `ℤ[q^{±1
 image of every braid word) is
 `tr(x) = N(u)/(u^e (u⁴+1)^m) = P(u) + A(u)·u^{-e} + B(u)/(u⁴+1)^m`
 with `N, P, A, B ∈ ℤ[u]`, `deg A < e`, `deg B < 4m`: a Laurent polynomial plus a cyclotomic part
-with poles only at the roots of `u⁴ + 1`, of order at most `m = n - 1` (claim 1).
+with poles only at the roots of `u⁴ + 1`, of order at most `m = n - 1` (claim 1, first two
+conjuncts).  The third conjunct is the pole statement of claim 1: `u⁴ + 1 = Φ₈` is squarefree over
+`ℤ`, and over every integral domain `L` with `2 ≠ 0` its roots are the primitive eighth roots of
+unity, simple, four of them when one exists; `(u⁴+1)^m` does not vanish elsewhere, and at each
+primitive eighth root `ζ` it is `(u - ζ)^m · g` with `g(ζ) ≠ 0`, so the pole of `B/(u⁴+1)^m` at `ζ`
+has order at most `m`.
 
-Claim 2 (the third conjunct) takes only the mass identity of `prop:categorical-mass-markov` as the
+Claim 2 (the fourth conjunct) takes only the mass identity of `prop:categorical-mass-markov` as the
 hypothesis `CategoricalMassMarkovIdentity`, for the Markov trace `U` over a commutative ring `L`
 carrying a lattice and a ring homomorphism `φ : K →+* L`.  Step 1 (the trace over `L` is the
 generic trace evaluated along `φ`) is proved (`markovTrace_baseChange`); then `𝔪 = |φ(tr(x))|`
 and, for every decomposition of claim 1, `𝔪 = |P(φ u) + A(φ u)·(φ ui)^e + B(φ u)·(φ w)^m|`.
-The fourth conjunct is claim 3. -/
+The last two conjuncts are claim 3: for `n = 2` the denominator is `u⁴ + 1 = (u - ζ) · g` with
+`g(ζ) ≠ 0` at each primitive eighth root `ζ`, so every cyclotomic pole is simple; and
+`tr(σ₁) = u² - u²/(u⁴+1)`. -/
 theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
     (hw : (u ^ 4 + 1) * w = 1) (T : MarkovTraceFamily K (u ^ 2) (ui ^ 2) z)
     (hz : (u ^ 4 + 1) * z = u ^ 6) (m : ℕ) {x : Hecke K (u ^ 2) (ui ^ 2) m}
@@ -959,6 +1053,14 @@ theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
     (∃ (N : ℤ[X]) (e : ℕ), u ^ e * (u ^ 4 + 1) ^ m * T.tr m x = aeval u N) ∧
     (∃ (e : ℕ) (P A B : ℤ[X]), A.degree < e ∧ B.degree < ((4 * m : ℕ) : WithBot ℕ) ∧
       T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m) ∧
+    ((((X : ℤ[X]) ^ 4 + 1) = cyclotomic 8 ℤ ∧ Squarefree ((X : ℤ[X]) ^ 4 + 1)) ∧
+      ∀ (L : Type) [CommRing L] [IsDomain L], (2 : L) ≠ 0 →
+        (((X : L[X]) ^ 4 + 1).roots = (primitiveRoots 8 L).val ∧
+          ((X : L[X]) ^ 4 + 1).roots.Nodup) ∧
+        (∀ ζ : L, IsPrimitiveRoot ζ 8 → ((X : L[X]) ^ 4 + 1).roots.card = 4) ∧
+        (∀ μ : L, ¬ IsPrimitiveRoot μ 8 → (((X : L[X]) ^ 4 + 1) ^ m).eval μ ≠ 0) ∧
+        (∀ ζ : L, IsPrimitiveRoot ζ 8 →
+          ∃ g : L[X], ((X : L[X]) ^ 4 + 1) ^ m = (X - C ζ) ^ m * g ∧ g.eval ζ ≠ 0)) ∧
     (∀ (L : Type) [CommRing L] [Lattice L] (φ : K →+* L)
       (U : MarkovTraceFamily L (φ (u ^ 2)) (φ (ui ^ 2)) (φ z)) (𝔪 intA : L),
       CategoricalMassMarkovIdentity 𝔪 intA (U.tr m (baseMap φ (u ^ 2) (ui ^ 2) m x)) →
@@ -966,9 +1068,17 @@ theorem gb_residue_spectral_sum_decomposition {u ui w : K} (hu : u * ui = 1)
       𝔪 = |φ (T.tr m x)| ∧
       ∀ (e : ℕ) (P A B : ℤ[X]), T.tr m x = aeval u P + aeval u A * ui ^ e + aeval u B * w ^ m →
         𝔪 = |aeval (φ u) P + aeval (φ u) A * φ ui ^ e + aeval (φ u) B * φ w ^ m|) ∧
+    (∀ (L : Type) [CommRing L] [IsDomain L], (2 : L) ≠ 0 → ∀ ζ : L, IsPrimitiveRoot ζ 8 →
+      ∃ g : L[X], (X : L[X]) ^ 4 + 1 = (X - C ζ) * g ∧ g.eval ζ ≠ 0) ∧
     T.tr 1 (σ K (u ^ 2) (ui ^ 2) 1 (Fin.last 0)) = u ^ 2 - u ^ 2 * w :=
   ⟨markovTrace_cleared hu T hz m hx, markovTrace_partialFraction hu hw T hz m hx,
+    ⟨⟨X_pow_four_add_one_eq_cyclotomic, squarefree_X_pow_four_add_one⟩,
+      fun _ _ _ h2 => ⟨roots_X_pow_four_add_one h2,
+        fun _ hζ => card_roots_X_pow_four_add_one h2 hζ,
+        fun _ hμ => eval_cyc_pow_ne_zero h2 m hμ,
+        fun _ hζ => cyc_pow_factor_at_root h2 m hζ⟩⟩,
     fun _ _ _ φ U _ _ hmass => mass_eq_abs_partialFraction φ T U m hx hmass,
+    fun _ _ _ h2 _ hζ => by simpa using cyc_pow_factor_at_root h2 1 hζ,
     markovTrace_σ_two hw T hz⟩
 
 /-- **`prop:habiro-residue-sum-equivalence`.**  In the setting of
