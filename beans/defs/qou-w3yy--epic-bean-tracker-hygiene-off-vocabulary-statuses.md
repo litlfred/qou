@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-09-26T10:50:40Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-25T14:06:17Z
 parent: qou-5vkl
 ---
 
@@ -56,3 +56,6 @@ Claimed by session https://claude.ai/code/session_0151ZZJvwiZvJiZySWT1zSBP (thre
 Done in this pass (beans branch ebaee5fa0c6): 10 malformed id lines fixed; duplicate `qou-pcit` merged (second file re-issued as `qou-pci2`, scrapped, body kept); 16 orphans re-parented, each with a dated note. `check-beans.sh` 14 -> 4, and all 4 are `beans/defs/README.md`, a generated folder README the checker reads as a bean (checker should skip it; a qou script change, not made here).
 
 Left, and why: 31 open orphans are mathematics or research beans (e.g. `qou-jpyb`, `qou-t3of`, `qou-mrir`, `qou-kbr1`, `qou-jsjv`, `qou-tpcm`, `qou-pylz`, `qou-377n`, `qou-joo1`, `qou-i9et`, `qou-8t9i`, `qou-t3bo`, `qou-k4lp`, `qou-ijqk`, `qou-4dm5`, `qou-nm1o`, `qou-u7cl`, `qou-5m3c`, `qou-zjf8`, `qou-nqnx`) whose epic is a topical call for their owning threads. The 8 `status: open` beans (`qou-cj01..07`, `qou-cj90`) are still under the held meta-epic and untouched. Duplicate per-block children under `qou-pcit` go to qou-bstl.
+
+## 2026-12-25 — epic goal re-checked, stays open (thread "Drain work items on epics")
+Re-measured on beans 7845459e. No off-vocabulary statuses are left (the 17 'status: open' beans are now todo) and no parents are broken. Orphan open beans are 7 of 1,570 (0.4%), down from 83%. Still left: 7 orphans (bcdrlsnx, ub28, atpth8ap7, uqt3drnxcok, kbeq, shom, yrxx) and 27 open beans whose parent is a task. Close once those are re-parented.

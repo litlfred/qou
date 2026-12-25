@@ -2,7 +2,7 @@
 # qou-q6ji
 $schema: bean/1.0.0
 title: 'Epic: MathlibExt: quantum 6j infrastructure'
-status: in-progress
+status: completed
 type: epic
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - mathlibext
     - six-j
 created_at: 2026-12-17T13:34:06Z
-updated_at: 2026-12-17T13:34:06Z
+updated_at: 2026-12-25T14:06:17Z
 parent: qou-ifwe
 ---
 
@@ -27,3 +27,6 @@ Reusable, division-free infrastructure for U_q(sl2) / Temperley-Lieb recoupling 
 - QOU/MassTheory/RacahSumIntegrality.lean, RacahSchultenGordon*.lean: Racah sum over a unit q, Schulten-Gordon recursion.
 - HeckeTemperleyLieb/SixJLevelFour*.lean: pentagon at level 4 over Q.
 - HeckeTemperleyLieb/RTL/JonesWenzl*.lean, QOU/MassTheory/MTower/JonesWenzl*.lean.
+
+## 2026-12-25 — completed (thread "Drain work items on epics")
+All children are completed (q6j1 via PR 15415, q6j2 via PR 15423, q6j3 via PRs 18457 and 18703). Goal checked on main c111686de3: MathlibExt/QuantumSixJ/ has 15 modules covering qInt, the spin-1/2 hook, theta, tetrahedron and its symmetries, the cleared 6j symbol, the Racah sum and its recurrences, orthogonality, the pentagon (Biedenharn-Elliott) and the root-of-unity case, with no sorry. The owner's ask, "add needed 6j mathlib infra", is met.

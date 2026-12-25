@@ -2,11 +2,11 @@
 # qou-lfe3
 $schema: bean/1.0.0
 title: 'Drain Bring''s surface result-completeness: agreement reviews (46 blocks)'
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-12-07T23:30:03Z
-updated_at: 2026-12-14T23:38:43Z
+updated_at: 2026-12-25T14:06:17Z
 parent: qou-lpep
 ---
 
@@ -60,3 +60,6 @@ Claimed by claude/bring-surface-drain-2026-12-07 (thread 'Drain Bring's surface 
 - yekutieli-leading-coefficient (unreviewed)
 
 2026-12-08: math PR on claude/bring-surface-math-2026-12-08 fixes 4 agreement items + 3 structural (owner card 2026-12-08).
+
+## 2026-12-25 — completed (thread "Drain work items on epics")
+The goal was an independent agreement review of the 46 Bring's-surface blocks. On main c111686de3, scripts/result-completeness-ratchet.py --report shows 1,647 blocks and one agreement violation corpus-wide (gb-residue-spectral-sum, stale, not a Bring block). docs/audits/result-completeness-baseline.json holds 6 entries, none of them Bring blocks. No Bring block is unreviewed or stale.

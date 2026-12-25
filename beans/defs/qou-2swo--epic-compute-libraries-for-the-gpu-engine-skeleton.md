@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:55:52Z
-updated_at: 2026-12-03T22:09:56Z
+updated_at: 2026-12-25T14:06:17Z
 parent: qou-10v9
 ---
 
@@ -17,3 +17,6 @@ Owner 2026-12-03: sketch the compute libraries the GPU design (#11098, PR #11101
 2026-12-03: skeleton in PR #11114 (branch claude/project-thread-nw8u73). Stays open for the remaining items listed above.
 
 2026-12-03 22:09Z: skeleton merged to main (PR #11114). Remaining items above still open.
+
+## 2026-12-25 — epic goal re-checked, stays open (thread "Drain work items on epics")
+All children are closed. Checked on main c111686de3: qou-modular, qou-tower, qou-scene, qou-shaders and qou-shaders-native (the wgpu runner) exist. The remaining item, a wasm binding crate for the new core (qou-modular / qou-tower / qou-scene), is not on main.

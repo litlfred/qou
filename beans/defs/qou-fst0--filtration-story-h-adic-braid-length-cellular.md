@@ -9,7 +9,7 @@ tags:
     - filtration
     - hecke
 created_at: 2026-12-17T13:37:44Z
-updated_at: 2026-12-17T13:37:44Z
+updated_at: 2026-12-25T14:06:17Z
 parent: qou-ifwe
 ---
 
@@ -20,3 +20,6 @@ Audit: docs/audits/2026-12-17-filtration-story.md. Worker session_01EucfRq5DQ2E9
 Precise statement: in the Hecke algebra filtered by powers of h = q - q^-1, degree 0 is the permutation, degree 1 the pairwise linking numbers, degree 2 the Milnor triple linking number; the Borromean braid is 1 at degrees 0 and 1 and first differs at degree 2; a trace first sees it at h^4.
 
 Children: qou-fst1 (first PR), qou-fst2 (census b0/Brunnian predicates), qou-fst3 (degree 1 = linking numbers, all L), qou-fst4 (h^4 quadratic law, all L), qou-fst5 (TL5 wall-number filtration), qou-fst6 (braid relation for the transfer step), qou-fst7 (four strands).
+
+## 2026-12-25 — epic goal re-checked, stays open (thread "Drain work items on epics")
+All listed children are closed. The owner's directive is open-ended ("keep chipping away", "can we prove iteratively all L?"), so this is not done just because no children are left. The next step is a child bean for the all-L statements that are still open.

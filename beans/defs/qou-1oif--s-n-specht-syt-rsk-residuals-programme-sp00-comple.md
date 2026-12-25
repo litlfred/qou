@@ -7,7 +7,7 @@ type: epic
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:06Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-25T14:06:17Z
 parent: qou-rtxm
 ---
 
@@ -54,3 +54,6 @@ Sub-epic P3.SN of Lean / Mathlib foundations (work-plan reorganisation 2026-10-0
 ## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
 
 Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.
+
+## 2026-12-25 — epic goal re-checked, stays open (thread "Drain work items on epics")
+All children are closed. The epic names 'residuals' of programme sp00 without listing them, so main gives nothing to check it against. It needs a re-scoped list of residuals, or the owner scrapping it.
