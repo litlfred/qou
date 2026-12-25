@@ -6489,6 +6489,121 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     for key, val in replacements.items():
         rendered = rendered.replace("{{" + key + "}}", val)
 
+    # ── Explicit F22–F30 external-formula, fit & external-input provenance tags ──
+    # Only witnesses that feed external fits, external numerical inputs, or outside
+    # continuum effective-theory formulas INSIDE the prediction are tagged here.
+    # Pure QOU derivations compared against cited experimental data stay untagged.
+    _EXTERNAL_F_TAGS: dict[str, tuple[str, ...]] = {
+        # F22: 2L EW ACFW Eq. 9 polynomial fit & external KNT19/PDG Delta_alpha_had^(5)
+        "electroweak-precision-mw-and-zwidth-bridge.witness.json": ("F22", "F29"),
+        "zpole-asymmetries-sin2theta-eff-bridge.witness.json": ("F22", "F29"),
+        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F22", "F29"),
+        "weak-running-and-tau-lifetime-bridge.witness.json": ("F22", "F29"),
+        "lepton-gminus2-and-top-width-bridge.witness.json": ("F22", "F29"),
+        "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F22", "F29"),
+        "higgs-vacuum-stability-and-rge-bridge.witness.json": ("F22", "F29"),
+        "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F22", "F29"),
+        "top-helicity-and-w-boson-decays-bridge.witness.json": ("F22", "F29"),
+        "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F22", "F29"),
+        # F23: Non-perturbative lattice/PDF/CLN/Buras/Misiak inputs
+        "b-mixing-and-rare-decay-fcnc-bridge.witness.json": ("F23", "F29"),
+        "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F23", "F29"),
+        "rare-kaon-kpinunu-and-bsgamma-bridge.witness.json": ("F23", "F29"),
+        "rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json": ("F23", "F29"),
+        "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23", "F29"),
+        "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F23", "F29"),
+        "heavy-meson-leptonic-hqet-bridge.witness.json": ("F23", "F29"),
+        "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F23", "F29"),
+        "hyperon-kl3-cabibbo-bridge.witness.json": ("F23", "F29"),
+        "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
+        # F24: External BPS/NV NS crust & NR universal fits
+        "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F24", "F26"),
+        # F25: External nuclear weak radiative (SGPR Delta_R^V, Hardy-Towner delta_NS/delta_C, 0nu2beta NMEs)
+        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F25", "F29"),
+        "tritium-and-mirror-beta-gt-bridge.witness.json": ("F25", "F29"),
+        "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F25", "F29"),
+        "neutrinoless-double-beta-and-majorana-bounds-bridge.witness.json": ("F25",),
+        "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F25", "F29"),
+        # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N
+        "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26", "F29"),
+        "black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json": ("F26", "F29"),
+        "chandrasekhar-limit-and-polytrope-stability-bridge.witness.json": ("F26", "F29"),
+        "eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json": ("F26", "F29"),
+        "gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json": ("F26", "F29"),
+        "inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json": ("F26", "F29"),
+        # F27: External COBE/Planck cosmological background & empirical fits
+        "cosmology-relic-neutrino-and-recombination-bridge.witness.json": ("F26", "F27", "F29"),
+        "blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json": ("F27", "F29"),
+        "bbn-primordial-helium-bridge.witness.json": ("F27", "F29"),
+        "thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json": ("F27", "F29"),
+        "stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json": ("F26", "F29"),
+        # F29: Outside continuum effective-theory formulas evaluated at QOU constants
+        "bcs-superconductivity-and-abrikosov-bridge.witness.json": ("F29",),
+        "casimir-force-zeta-regularization-and-polder-bridge.witness.json": ("F29",),
+        "euler-heisenberg-schwinger-and-klein-nishina-bridge.witness.json": ("F29",),
+        "quantum-hall-josephson-and-impedance-bridge.witness.json": ("F29",),
+        "quantum-metrology-and-alpha-recoil-bridge.witness.json": ("F29",),
+        "bound-state-qed-positronium-lamb-bridge.witness.json": ("F29",),
+        "muonium-positronium-hfs-and-hydrogen-1s2s-bridge.witness.json": ("F29",),
+        "qed-crossing-bhabha-moller-and-annihilation-bridge.witness.json": ("F29",),
+        "ee-mumu-gamma-z-interference-and-z-lineshape-bridge.witness.json": ("F29",),
+        "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F29",),
+        "dis-sum-rules-and-crewther-bridge.witness.json": ("F29",),
+        "qcd-running-alpha-s-and-r-ratio-bridge.witness.json": ("F29",),
+        "strong-cp-and-eta-prime-anomaly-bridge.witness.json": ("F29",),
+        "pion-anomaly-decays-scattering.witness.json": ("F29",),
+        "kaon-decays-vector-meson-ksrf.witness.json": ("F29",),
+        "pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json": ("F29",),
+        "pseudoscalar-hlbl-and-muon-g2-bridge.witness.json": ("F29",),
+        "radiative-pion-decay-and-michel-parameters-bridge.witness.json": ("F29",),
+        "vector-meson-leptonic-radiative-and-ksrf-bridge.witness.json": ("F29",),
+        "delta-omega-kstar-decays-bridge.witness.json": ("F29",),
+        "decuplet-strong-decays-and-su3-cg-bridge.witness.json": ("F29",),
+        "quarkonium-spectroscopy-and-leptonic-width-bridge.witness.json": ("F29",),
+        "quarkonium-radiative-leptonic-decays-bridge.witness.json": ("F29",),
+        "cevns-and-solar-msw-resonance-bridge.witness.json": ("F29",),
+        "neutrino-scattering-cevns-and-ibd-bridge.witness.json": ("F29",),
+        "neutron-beta-correlations-and-fierz-bridge.witness.json": ("F29",),
+        "b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json": ("F29",),
+        # F30: Hybrid measured Q_alpha / AME kinematic input arm
+        "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": ("F30",),
+    }
+    _FIT_F_IDS = {"F22", "F24", "F27"}
+    _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
+
+    def _annotate_external_f_tags(doc: str) -> str:
+        out_lines: list[str] = []
+        for ln in doc.splitlines():
+            if ln.startswith("|") and ".witness.json)" in ln and "[External" not in ln and "[Fit/External" not in ln:
+                found: list[str] = []
+                for wname, fids in _EXTERNAL_F_TAGS.items():
+                    if wname in ln:
+                        for fid in fids:
+                            if fid not in found:
+                                found.append(fid)
+                if found:
+                    has_fit = any(f in _FIT_F_IDS for f in found)
+                    has_inp = any(f in _EXT_INPUT_F_IDS for f in found)
+                    label = "Fit/External" if has_fit else ("External input" if has_inp else "External formula")
+                    badge = f" **[{label}: {', '.join(found)}]**"
+                    # Annotate the Conditional status token in the row
+                    if "**[Conditional](" in ln:
+                        ln = re.sub(r"(\*\*\[Conditional\]\([^)]+\)\*\*)", r"\1" + badge, ln, count=1)
+                    else:
+                        ln = ln.rstrip()
+                        if ln.endswith("|"):
+                            ln = ln[:-1].rstrip() + badge + " |"
+                    # Qualify bare zero-fit wording on rows that carry a published fit or external input
+                    if has_fit:
+                        ln = ln.replace("`0` fitted parameters", "`0` QOU tuned params; carries published fit/input")
+                        ln = ln.replace("`0` fit", "`0` QOU tuned; external input")
+                    elif has_inp:
+                        ln = ln.replace("`0` fitted parameters", "`0` QOU tuned params; external input")
+                        ln = ln.replace("`0` fit", "`0` QOU tuned; external input")
+            out_lines.append(ln)
+        return "\n".join(out_lines) + ("\n" if doc.endswith("\n") else "")
+
+    rendered = _annotate_external_f_tags(rendered)
     rendered = _add_target_columns(rendered)
     for first, key in _SIGMA_ROW_KEYS.items():
         o = obs[key]

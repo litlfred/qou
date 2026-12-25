@@ -4943,6 +4943,7 @@ import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.StandardModel.QuarkWordMassDeterminant
 import QOU.StandardModel.QuarkoniumRadiativeAndLeptonicDecaysBridge
+import QOU.StandardModel.QCDAxionMassThetaPotentialAndKSVZDFSZBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.EulerWeightSewing
 import QOU.StandardModel.GaugeSelfCouplingValue
@@ -12709,5 +12710,6 @@ import QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge
 import QOU.StandardModel.GRLensingEinsteinRingShapiroAndMercuryBridge
 
 import QOU.StandardModel.TopWidthGoldstoneEquivalenceAndNoToponiumBridge
-
+import QOU.StandardModel.CloudyBagZemachRadiusAndPure21cmHyperfine
+import QOU.StandardModel.QOUHadronicDispersionAndAnalyticalSirlinMW
 import QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge
