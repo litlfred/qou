@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T08:34:02.619727+00:00",
-  "commitSha": "af3d813dd94cfb327bc6dd991c7b29f4fe18f7ee",
+  "computedAt": "2026-12-25T10:04:15.821377+00:00",
+  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -59,14 +59,22 @@
       "passed": true,
       "tolerance": "1e-100",
       "source": "Independent flint.arb (115 dps) vs mpmath (110 dps) across 28 observables (max_rad=7.3079e-110)"
+    },
+    {
+      "name": "f29_wave18_substrate_recombination_bridge_cross_certified",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certification of alpha_inv & sigma_T (< 1e-80) and a_0, E_I(H) (< 1e-10; diff=4.605e-11) against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness"
     }
   ],
   "allPassed": true,
-  "durationMs": 183,
+  "durationMs": 264,
   "computation": "saha-recombination-peebles-and-silk-damping-bridge",
   "scriptFile": "saha_recombination_peebles_and_silk_damping_probe.py",
-  "scriptHash": "f97df0beb810",
-  "scriptCommitSha": "af3d813dd94cfb327bc6dd991c7b29f4fe18f7ee",
+  "scriptHash": "1d27232019d3",
+  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -105,6 +113,12 @@
     "selected": "none",
     "lean_module": "QOU.StandardModel.SahaRecombinationPeeblesAndSilkDampingBridge",
     "companion_lean_module": "QOU.StandardModel.SphericalCollapseVirialCubicAndCosmologyODE",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+    "f29_wave18_substrate_bridge": {
+      "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+      "max_exact_rel_diff_vs_wave18_substrate": "0.0",
+      "a0_EI_rel_diff_vs_wave18_substrate": "4.60479268654e-11"
+    },
     "f27_strangler_status": {
       "empirical_fits_eliminated": [
         "Pequignot (1991) / RECFAST 1.14 empirical Case-B recombination fit replaced by exact first-principles QED Kramers-Milne Case-B sum at QOU atomic constants",

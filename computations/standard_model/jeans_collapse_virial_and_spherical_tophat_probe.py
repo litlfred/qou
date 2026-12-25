@@ -657,12 +657,39 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
             },
         ]
 
+        # Cross-certify against F29 Wave-18 QOU discrete-substrate rare-kaon & recombination bridge
+        w18_p3 = json.loads(
+            (_ROOT / "computations" / "standard_model" / "qou-substrate-rare-kaon-and-recombination-bridge.witness.json")
+            .read_text(encoding="utf-8")
+        )["data"]["pillar3_recombination_and_tophat_virial_85dps"]
+        w18_sub_diff = max(
+            mp.fabs(Delta_ta_mp / mp.mpf(w18_p3["Delta_ta_9pi2_over_16"]) - 1),
+            mp.fabs(Delta_vir_mp / mp.mpf(w18_p3["Delta_vir_18pi2"]) - 1),
+            mp.fabs(delta_c_mp / mp.mpf(w18_p3["delta_c_linear_collapse"]) - 1),
+            mp.fabs(delta_ta_lin_mp / mp.mpf(w18_p3["delta_ta_linear_turnaround"]) - 1),
+        )
+        assertions.append(
+            {
+                "name": "f29_wave18_substrate_tophat_virial_bridge_cross_certified",
+                "computed": mp.nstr(w18_sub_diff, 12),
+                "expected": "0",
+                "passed": bool(w18_sub_diff <= mp.mpf("1e-80")),
+                "tolerance": "1e-80",
+                "source": "Cross-certification of Delta_ta, Delta_vir, delta_c, delta_ta_lin against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness",
+            }
+        )
+
         data: dict[str, Any] = {
             "q0Anchor": "proton",
             "fitted_parameters": 0,
             "selected": "none",
             "lean_module": "QOU.StandardModel.SphericalCollapseVirialCubicAndCosmologyODE",
             "companion_lean_module": "QOU.StandardModel.JeansCollapseVirialAndSphericalTophatBridge",
+            "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+            "f29_wave18_substrate_bridge": {
+                "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+                "max_rel_diff_vs_wave18_substrate": mp.nstr(w18_sub_diff, 12),
+            },
             "f27_strangler_status": {
                 "empirical_fits_eliminated": [
                     "Quadratic virial-overdensity polynomial fit replaced by exact flat-LCDM spherical-collapse ODE turnaround integral + exact turnaround-to-virial cubic 2 eta^3 - (1 + 2 zeta) eta + zeta = 0",

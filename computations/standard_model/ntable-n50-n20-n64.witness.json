@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T12:34:25.600422+00:00",
-  "commitSha": "4ac98e297a9a76dad9114da54e4c6481c39cda1d",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:34:32.283427+00:00",
+  "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "assertions": [
     {
       "name": "n50_cleared_algebraic_relations_rho_and_d_thomas",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 57,
   "computation": "ntable-n50-n20-n64",
   "scriptFile": "ntable_n50_n20_n64_probe.py",
-  "scriptHash": "542df2331f80",
-  "scriptCommitSha": "4ac98e297a9a76dad9114da54e4c6481c39cda1d",
+  "scriptHash": "12584ad727d7",
+  "scriptCommitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -82,15 +82,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -164,6 +161,21 @@
       "sixth_order_remainder_exact": "0.000000003585130064493708667120323470191933175481575808572188037335046251346713597450315195044",
       "sixth_order_taylor_term_lam6_div_360": "0.000000003584433128887623033261879792398117091369340993785049688582646551082439567304891405976",
       "scope_conclusion": "Proves over [CommRing R] (with 2 regular) that while bare S_4 coordinate permutation invariance admits the 2-parameter family a sum k_mu^2 + b(sum k_mu)^2, adding per-axis reflection invariance k_mu -> -k_mu (hypercubic group B_4) forces every off-diagonal bilinear coefficient to vanish and leaves unique Euclidean c sum k_mu^2 at quadratic order, pushing anisotropy strictly to quartic order sum k_mu^4 with leading scale (a/xi)^2 / 12 = 9.0725e-4 at q_0."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "raychev1998_u_q3_tau_nilsson": {
+          "value": "0.021948",
+          "citation": "Raychev et al., Phys. Rev. C 57 (1998) 2180; ENSDF / NNDC nuclear magic numbers (2, 8, 20, 28, 50, 82, 126)"
+        },
+        "m_p_over_m_e": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "citation": "CODATA 2022 / PDG 2024"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

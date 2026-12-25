@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T05:05:18.892773+00:00",
-  "commitSha": "f69a8d2825934f63cc10ec692c72411c91c66aa0",
+  "computedAt": "2026-12-25T09:28:24.261439+00:00",
+  "commitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
   "assertions": [
     {
       "name": "all_6_upstream_witnesses_verified",
@@ -43,14 +43,22 @@
       "passed": true,
       "tolerance": "1e-95",
       "source": "python-flint 115-dps rigorous relative arb ball radius across all large-number evaluations"
+    },
+    {
+      "name": "f29_wave10_substrate_multiscale_bridge_cross_certified",
+      "computed": "2.81061978969e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certification of N_1, N_2, N_baryon, t_Salpeter, l_Pl, d_H against QOUSubstrateMultiscaleAndSZContinuumBridge 85-dps witness"
     }
   ],
   "allPassed": true,
-  "durationMs": 60,
+  "durationMs": 112,
   "computation": "dirac-large-numbers-eddington-and-dicke-bridge",
   "scriptFile": "dirac_large_numbers_eddington_and_dicke_probe.py",
-  "scriptHash": "c55289c9ef3f",
-  "scriptCommitSha": "f69a8d2825934f63cc10ec692c72411c91c66aa0",
+  "scriptHash": "ea8b24b3a469",
+  "scriptCommitSha": "3c3b90f2c8634b9caa23bae0c636633fb75c6dbc",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -85,6 +93,11 @@
   "data": {
     "fitted_parameters": 0,
     "selected": "none",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMultiscaleAndSZContinuumBridge",
+    "f29_wave10_substrate_bridge": {
+      "witness": "computations/standard_model/qou-substrate-multiscale-and-sz-continuum-bridge.witness.json",
+      "max_rel_diff_vs_wave10_substrate": "2.81061978969e-85"
+    },
     "work_dps": 110,
     "flint_dps": 115,
     "output_dps": 85,
@@ -131,7 +144,8 @@
         "eddington_2NEdd_rel_res": "0e-113",
         "dicke_3ct_2reN1_rel_res": "0e-114",
         "dicke_3N2H0t_2N1_rel_res": "0e-113",
-        "weinberg_cubic_rel_res": "0e-112"
+        "weinberg_cubic_rel_res": "0e-112",
+        "f29_wave10_substrate_max_rel_diff": "2.81061978969e-85"
       },
       "checks": {
         "01_dirac_N1_in_1e39_decade": true,

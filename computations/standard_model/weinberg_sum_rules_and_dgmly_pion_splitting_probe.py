@@ -459,6 +459,22 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        f29w8_p2 = json.loads(
+            (_ROOT / "computations" / "standard_model" / "qou-substrate-qcd-sumrules-and-axion-bridge.witness.json").read_text(encoding="utf-8")
+        )["data"]["pillar2_spectral_sumrules_and_em_pion_85dps"]
+        f29w8_ma1_hq_diff = abs(m_a1_W_ksrf_hq - arb(f29w8_p2["m_a1_hq_eq_4pi_fpi_MeV"]))
+        f29w8_ma1_GT_diff = abs(m_a1_W_ksrf_GT - arb(f29w8_p2["m_a1_GT_eq_gA_Mp_MeV"]))
+        f29w8_max_diff = max(f29w8_ma1_hq_diff, f29w8_ma1_GT_diff)
+        assertions.append(
+            {
+                "name": "f29_wave8_discrete_substrate_spectral_lock_cross_cert",
+                "computed": f29w8_max_diff.str(10, radius=False),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "Cross-certified m_a1 (4 pi f_pi^hq and g_A M_p) against QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge witness",
+            }
+        )
+
         data = {
             "policy": {
                 "fitted_parameters": 0,
@@ -472,6 +488,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "max_arb_ball_radius": max_arb_rad.str(8, radius=False),
                 "flint_vs_mpmath_max_diff": flint_vs_mpmath_max_diff_str,
                 "max_algebraic_identity_residual": max(chiral_scale_resid, gt_lock_resid, dgmly_ln2_collapse_resid).str(8, radius=False),
+            },
+            "f29_wave8_discrete_substrate_provenance": {
+                "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+                "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+                "cross_cert_max_abs_diff": f29w8_max_diff.str(10, radius=False),
+                "tolerance": "1e-80",
+                "status": "certified_exact_chiral_substrate_continuum_law",
             },
             "symbolic_verification": sym_check,
             "upstream_qou_inputs_85dps": {

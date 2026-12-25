@@ -699,6 +699,17 @@ def main() -> None:
         max_rel_diff < mp.mpf("1e-95"),
         f"max_rel_diff={mp.nstr(max_rel_diff, 8)}",
     )
+    f29w8_p3 = json.loads(
+        (_HERE / "qou-substrate-qcd-sumrules-and-axion-bridge.witness.json").read_text(encoding="utf-8")
+    )["data"]["pillar3_casimir_and_banks_zaks_85dps"]
+    f29w8_cas_diff = abs(r0_su3 - flint.arb(f29w8_p3["C_A_over_C_F_su3"]))
+    f29w8_bz_diff = abs(nf16_as_2l_exact - flint.arb(f29w8_p3["alpha_s_star_nf16_2L_exact"]))
+    f29w8_max_diff = max(f29w8_cas_diff, f29w8_bz_diff)
+    add_assertion(
+        "f29_wave8_discrete_substrate_casimir_and_bz_cross_cert",
+        bool(f29w8_max_diff < flint.arb("1e-80")),
+        f"max_abs_diff={f29w8_max_diff.str(10, radius=False)} (< 1e-80 vs QOUSubstrateQCDSumRulesAndAxionBridge)",
+    )
 
     all_passed = all(a["passed"] for a in assertions)
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
@@ -752,6 +763,13 @@ def main() -> None:
         "fitted_parameters": 0,
         "selected": "none",
         "wave": "Lean Wave 39",
+        "f29_wave8_discrete_substrate_provenance": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+            "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+            "cross_cert_max_abs_diff": f29w8_max_diff.str(10, radius=False),
+            "tolerance": "1e-80",
+            "status": "certified_exact_su3_casimir_and_bz_continuum_law",
+        },
         "upstream_qou_alpha_s_MZ_typeB_85dps": arb_str85(as_mz_typeB_arb),
         "upstream_qou_alpha_s_MZ_upward_85dps": arb_str85(as_mz_upward_arb),
         "sympy_exact_identities": sympy_identities,

@@ -713,16 +713,38 @@ def main() -> None:
                 f"C_-(m_c)={arb_short(C_minus_mc_qou, 6)}, C_-/C_+={arb_short(delta_i_half_qou_rg_ratio, 6)} (> 2)",
             )
 
+            # Cross-certify against F29 Wave-18 QOU discrete-substrate rare-kaon & recombination bridge
+            w18_sub = load_json(
+                "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json"
+            )["data"]["pillar1_rare_kaon_isospin_unitarity_85dps"]
+            w18_sub_diff = max(
+                abs(fK_over_fpi_qou / arb(w18_sub["fK_over_fpi_qou"]) - one),
+                abs(delta_EM_K_pi_qou / arb(w18_sub["delta_EM_K_over_pi_qou"]) - one),
+            )
+            wb.add_assertion(
+                "f29_wave18_substrate_rare_kaon_bridge_cross_certified",
+                "0" if w18_sub_diff < arb("1e-80") else "1",
+                "0",
+                "0",
+                "flag",
+                f"Cross-certification of f_K/f_pi and delta_EM_K_pi against QOUSubstrateRareKaonAndRecombinationBridge 85-dps witness (max rel diff {w18_sub_diff.str(4)})",
+            )
+
             # Data payload
             wb.add_data(
                 "protocol",
                 {
-                    "wave": "Gap #9 Wave-13 (Strangler F23 Part 3 Pure-QOU RG Upgrade)",
+                    "wave": "Gap #9 Wave-13 (Strangler F23 Part 3 Pure-QOU RG Upgrade + F29 Wave 18 Substrate Bridge)",
                     "fitted_parameters": 0,
                     "selected": "none",
                     "working_dps": WORK_DPS,
                     "arb_dps": ARB_DPS,
                     "output_dps": OUT_DPS,
+                    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+                    "f29_wave18_substrate_bridge": {
+                        "witness": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+                        "max_rel_diff_vs_wave18_substrate": arb_short(w18_sub_diff, 12),
+                    },
                     "upstream_witnesses": [
                         "computations/master-atlas-80dps.witness.json",
                         "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",

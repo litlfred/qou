@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:25:30.799215+00:00",
-  "commitSha": "179cda9f05fe618aa84ee344b5fb4b3390e4e1f7",
+  "computedAt": "2026-12-25T09:16:08.954685+00:00",
+  "commitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 71,
+  "durationMs": 183,
   "computation": "debye-phonon-t3-dulong-petit-and-zpe-bridge",
   "scriptFile": "debye_phonon_t3_dulong_petit_and_zpe_probe.py",
-  "scriptHash": "35697f16dfa4",
-  "scriptCommitSha": "179cda9f05fe618aa84ee344b5fb4b3390e4e1f7",
+  "scriptHash": "63d88736b16a",
+  "scriptCommitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +199,16 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge",
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "N64 3D FCC lattice acoustic dispersion (3 branches: 1L + 2T)",
+        "Cal_e / Cal_q / Cal_pi + exact 2019 SI (h, k_B, N_A)"
+      ],
+      "C_3R_rel_diff_vs_substrate": "0e-110",
+      "debye_T3_coeff_rel_diff_vs_substrate": "3.2160912433870259854e-86"
+    },
     "sympy_stage_t2_defects": {
       "debye_t3_law_defect": 0,
       "debye_bernoulli_expansion_defect": 0,

@@ -107,11 +107,16 @@ def main() -> None:
     parser.add_argument("--no-write-witness", action="store_true", help="Dry-run assertions without writing witness")
     args = parser.parse_args()
 
-    # Load upstream certified 85-dps QOU witness (#18978)
+    # Load upstream certified 85-dps QOU witnesses (#18978 + F29 Wave-6 condensed-matter substrate bridge)
     w_met = json.loads(
         (REPO_ROOT / "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json")
         .read_text(encoding="utf-8")
     )["data"]
+    w_sub = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json")
+        .read_text(encoding="utf-8")
+    )["data"]
+    sub_exp = w_sub["qou_substrate_condensed_matter_export_85dps"]
 
     pi = arb.pi()
     gamma_E = arb.const_euler()
@@ -119,12 +124,13 @@ def main() -> None:
     sqrt2 = arb(2).sqrt()
     sqrt3 = arb(3).sqrt()
 
-    # Exact 2019 SI constants & QOU Form C magnetic constants (#18978)
+    # Exact 2019 SI constants & QOU Form C magnetic constants (#18978 + F29 Wave-6 substrate bridge)
     h_SI = arb("6.62607015e-34")
     e_SI = arb("1.602176634e-19")
     k_B_SI = arb("1.380649e-23")
     Phi_0_SI = h_SI / (arb(2) * e_SI)
     Phi_0_from_18978 = arb(w_met["exact_si2019_quantum_standards_85dps"]["Phi_0_Wb"])
+    Phi_0_from_substrate = arb(sub_exp["Phi_0_BCS_Wb"])
     mu_0_formC = arb(w_met["formC_em_vacuum_and_metrology_ladder_85dps"]["mu_0_N_per_A2"])
     alpha_inv_formC = arb(w_met["qou_inputs_85dps"]["alpha_inv_formC"])
 
@@ -412,6 +418,17 @@ def main() -> None:
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.BCSSuperconductivityAndAbrikosovBridge",
+        "substrate_continuum_bridge": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+            "substrate_anchors": [
+                "ChargeFromStrandLabels (2e Cooper-pair charge quantization)",
+                "N28 4D Yang-Mills U(1) gauge holonomy",
+                "Cal_e / Cal_q / Form-C alpha_EM",
+            ],
+            "Phi_0_BCS_rel_diff_vs_substrate": fmt_arb(abs(Phi_0_SI / Phi_0_from_substrate - arb(1)), 20),
+            "r_BCS_rel_diff_vs_substrate": fmt_arb(abs(r_BCS / arb(sub_exp["r_BCS_2Delta0_over_kBTc"]) - arb(1)), 20),
+        },
         "sympy_stage_t2_defects": sympy_defects,
         "cross_engine_flint_vs_mpmath_max_rel_err": fmt_arb(max_mp_cross_err, 20),
         "upstream_qou_inputs_85dps": {

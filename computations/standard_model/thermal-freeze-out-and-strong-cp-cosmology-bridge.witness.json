@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T02:46:13.663414+00:00",
-  "commitSha": "2ae84819dc97385aa4fd6d61eb9cf635d0f35493",
+  "computedAt": "2026-12-25T11:58:02.079544+00:00",
+  "commitSha": "35e8a2b25265f027e587819f328fd22fec2dfde8",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "ThermalFreezeOutAndStrongCPCosmologyBridge.weinberg_wilczek_axion_mass_inverse_fa_scaling"
+    },
+    {
+      "name": "wave17_substrate_bridge_freezeout_and_gk_ceiling_cross_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOUSubstrateStellarFreezeOutAndAtomicBridge.griest_kamionkowski_unitarity_ceiling_law"
     }
   ],
   "allPassed": true,
-  "durationMs": 146,
+  "durationMs": 697,
   "computation": "thermal-freeze-out-and-strong-cp-cosmology-bridge",
   "scriptFile": "thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py",
-  "scriptHash": "14089a0c0731",
-  "scriptCommitSha": "2ae84819dc97385aa4fd6d61eb9cf635d0f35493",
+  "scriptHash": "f510a623c510",
+  "scriptCommitSha": "35e8a2b25265f027e587819f328fd22fec2dfde8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,13 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge",
+    "qou_substrate_continuum_bridge_provenance": {
+      "wave": "F29 Wave 17",
+      "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+      "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+      "wimp_100GeV_xf_rel_diff_vs_qou_substrate": "4.8427581414009007021e-12",
+      "griest_kamionkowski_Dirac_m_rel_diff_vs_qou_substrate": "5.2514816646214165316e-11"
+    },
     "sympy_stage_t2_defects": {
       "cowsik_mcclelland_ratio_defect": 0,
       "lw_gk_geometric_mean_defect": 0,
@@ -207,7 +222,7 @@
       "weinberg_wilczek_excess_and_ratio_defect": 0
     },
     "qou_zero_fit_inputs_85dps": {
-      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "G_F_sigma_minus1_GeV_inv2_from_18946": "1.166378768165458190962393494452749864114624860104605163936170357439245120313019899607e-5",
       "M_Pl_GeV_from_18974": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
       "m_conv_Neff_3p044_eV_from_19004": "93.04455152741227835392814377237652839519087579063412252149864795506981254661632841766",

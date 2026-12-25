@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:17:36.705313+00:00",
-  "commitSha": "e2c118f2c9351ed521fcf5cf03f19adf7a42a5f2",
+  "computedAt": "2026-12-25T10:05:38.376668+00:00",
+  "commitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "assertions": [
     {
       "name": "all_6_rotors_strictly_inside_superfluid_sandwich_both_MB_and_exp",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 31,
   "computation": "nuclear-rotational-bands-and-bcs-cranking",
   "scriptFile": "nuclear_rotational_bands_and_bcs_cranking_probe.py",
-  "scriptHash": "dff22f68cc58",
-  "scriptCommitSha": "e2c118f2c9351ed521fcf5cf03f19adf7a42a5f2",
+  "scriptHash": "5fe4696ab988",
+  "scriptCommitSha": "3cbb48b2a6ad89bf0d955b8d77948fb146c49130",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -1866,7 +1866,13 @@
       "max_stage_t2_identity_resid": "0",
       "max_flint_vs_mpmath_rel_diff": "1.88806003053e-85",
       "walecka_qhd1_self_consistency_resid": "9.58807317441e-94",
-      "elapsed_seconds_str": "274.79"
+      "elapsed_seconds_str": "77.07"
+    },
+    "comparison_boundary_experimental": {
+      "provenance_note": "Published experimental yrast level energies, B(E2) transition strengths, quadrupole deformations beta_2, and backbending transition energies recorded strictly for zero-fit comparison (Owner Ruling #23).",
+      "yrast_energies_and_backbending": "ENSDF / NNDC Evaluated Nuclear Structure Data File (152Sm, 158Gd, 166Er, 172Yb, 232Th, 238U yrast bands J=2..12; 158Er & 162Er Coriolis backbending)",
+      "quadrupole_deformations_and_BE2": "Raman, Nestor & Tikkanen, ADNDT 78 (2001) 1-128 & Pritychenko et al., ADNDT 107 (2016) 1-139 (Raman 2001 / NNDC adopted B(E2; 0+ -> 2+) and Alaga ratios)",
+      "nuclear_masses": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"
     }
   }
 }

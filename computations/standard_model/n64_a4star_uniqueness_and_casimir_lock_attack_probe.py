@@ -597,6 +597,32 @@ def main() -> int:
 
         for k_name, v_val in data.items():
             wb.add_data(k_name, v_val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: N64 4D lattice uniqueness and Casimir alpha=1 locks are pure Stage-T2 algebraic certificates evaluated at the CODATA 2022 proton-pin q_0 local ambient patch; no external experimental parameters enter any derivation.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "proton_electron_mass_ratio_Cal_q_anchor": {
+                        "value": "1836.152673426",
+                        "uncertainty": "0.000000032",
+                        "units": "dimensionless",
+                        "dataset": "CODATA 2022",
+                        "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "A4star_4d_quantizer_G4_benchmark": {
+                        "value": "0.077559",
+                        "uncertainty": "exact (19 / (192 * 5^(1/4)) * ...)",
+                        "units": "dimensionless",
+                        "dataset": "Conway & Sloane (1999) Sphere Packings, Lattices and Groups (3rd ed., Ch. 21)",
+                        "citation": "J. H. Conway and N. J. A. Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Grundlehren der mathematischen Wissenschaften 290, Springer (1999), DOI:10.1007/978-1-4757-6568-7",
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": _arb_mid_str(q0)})
         print(f"Witness written to {out_path} ({elapsed_ms} ms)")

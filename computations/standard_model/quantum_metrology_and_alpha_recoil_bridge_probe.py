@@ -122,11 +122,17 @@ def main() -> None:
     pi = arb.pi()
 
     # Exact QOU Form C 1/alpha (#18950) & proton-pin m_p/m_e
-    q0 = arb(str(q_at(105)))
+    from mpmath import mp as _mp
+    with _mp.workdps(105):
+        q0 = arb(_mp.nstr(q_at(105), 105))
     alpha, alpha_inv = solve_alpha_form_c(q0)
 
     w_mu = json.loads((REPO_ROOT / "computations/standard_model/muon-lepton-radiative-bridge.witness.json").read_text())["data"]
     w_g2 = json.loads((REPO_ROOT / "computations/standard_model/lepton-gminus2-and-top-width-bridge.witness.json").read_text())["data"]
+    w_sub = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json").read_text()
+    )["data"]
+    sub_exp = w_sub["qou_substrate_condensed_matter_export_85dps"]
     mp_over_me = arb(w_mu["proton_pin_and_elasticities"]["m_p_over_m_e_roundtrip_85dps"])
     ae_qou = arb(w_g2["electron_ae_bridge_85dps"]["a_e_QED_EW_plus_ext_had"])
 
@@ -351,7 +357,7 @@ def main() -> None:
         computed=_flag(arb("5.670374419e-8") < sigma_SB < arb("5.670374420e-8")),
         expected="1",
         tolerance="0",
-        source="Exact 2019 SI Stefan-Boltzmann constant 2 pi^5 k_B^4 / (15 h^3 c^2)",
+        source="QOUSubstrateCondensedMatterContinuumBridge: exact 2019 SI photon-gas radiation constant 2 pi^5 k_B^4 / (15 h^3 c^2)",
     )
 
     data = {
@@ -359,6 +365,19 @@ def main() -> None:
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge",
+        "substrate_continuum_bridge": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+            "substrate_anchors": [
+                "Cal_e (m_e_MeV), Cal_q (q0_proton, m_p/m_e), Cal_pi (m_pi_pm_MeV)",
+                "Form-C Bloch B_3 alpha_EM + exact 2019 SI (h, c, e, k_B)",
+            ],
+            "R_K_rel_diff_vs_substrate": fmt_arb(abs(R_K / arb(sub_exp["R_K_ohm"]) - arb(1)), 20),
+            "K_J_rel_diff_vs_substrate": fmt_arb(abs(K_J / arb(sub_exp["K_J_Hz_per_V"]) - arb(1)), 20),
+            "Z_0_rel_diff_vs_substrate": fmt_arb(abs(Z_0 / arb(sub_exp["Z_0_ohm"]) - arb(1)), 20),
+            "noncircular_R_inf_m_inv_from_substrate": sub_exp["R_inf_m_inv_qou"],
+            "noncircular_m_e_kg_from_Cal_e": sub_exp["m_e_kg_Cal_e"],
+        },
         "sympy_stage_t2_defects": sym_defects,
         "qou_inputs_85dps": {
             "q0_proton_pin": fmt_arb(q0),

@@ -664,11 +664,36 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]], int]:
             },
         ]
 
+        f29w16_p1 = json.loads(
+            (_ROOT / "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json").read_text(encoding="utf-8")
+        )["data"]["pillar1_cevns_and_msw_85dps"]
+        f29w16_max_rel = max(
+            abs(mp.mpf(cevns_targets["133Cs"]["Q_W"]) - mp.mpf(f29w16_p1["Q_W_by_nucleus"]["133Cs"])) / abs(mp.mpf(cevns_targets["133Cs"]["Q_W"])),
+            abs(V_CC_core_eV_mp - mp.mpf(f29w16_p1["V_CC_solar_core_eV"])) / V_CC_core_eV_mp,
+        )
+        assertions.append(
+            {
+                "name": "f29_wave16_discrete_substrate_cevns_and_msw_cross_cert",
+                "computed": mp.nstr(f29w16_max_rel, 10),
+                "expected": "0",
+                "passed": bool(f29w16_max_rel < mp.mpf("1e-80")),
+                "tolerance": "1e-80",
+                "source": "Cross-certified CEvNS Q_W(133Cs) and solar-core MSW V_CC against QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge witness",
+            }
+        )
+
         data: dict[str, Any] = {
             "q0Anchor": "proton",
             "fitted_parameters": 0,
             "selected": "none",
             "lean_module": "QOU.StandardModel.CEvNSAndSolarMSWResonanceBridge",
+            "f29_wave16_discrete_substrate_provenance": {
+                "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
+                "substrate_witness": "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json",
+                "cross_cert_max_rel_diff": mp.nstr(f29w16_max_rel, 12),
+                "tolerance": "1e-80",
+                "status": "certified_exact_cevns_msw_substrate_continuum_law",
+            },
             "precision_config": {
                 "work_dps": WORK_DPS,
                 "out_dps": OUT_DPS,

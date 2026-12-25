@@ -108,13 +108,17 @@ def main() -> None:
     parser.add_argument("--no-write-witness", action="store_true", help="Dry-run assertions without writing witness")
     args = parser.parse_args()
 
-    # Load upstream certified 85-dps QOU witnesses (#18978 & #19064)
+    # Load upstream certified 85-dps QOU witnesses (#18978, #19064, Wave-17 substrate bridge)
     w_met = json.loads(
         (REPO_ROOT / "computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json")
         .read_text(encoding="utf-8")
     )["data"]
     w_qh = json.loads(
         (REPO_ROOT / "computations/standard_model/quantum-hall-josephson-and-impedance-bridge.witness.json")
+        .read_text(encoding="utf-8")
+    )["data"]
+    w_sub_w17 = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json")
         .read_text(encoding="utf-8")
     )["data"]
 
@@ -507,11 +511,31 @@ def main() -> None:
         source="Exact n=2 linear Stark shift 3 e a_0 E at E = 10^6 V/m",
     )
 
+    sub_p3 = w_sub_w17["pillar3_atomic_trk_zeeman_stark_85dps"]
+    sub_alphaE_SI = arb(sub_p3["hydrogen_1S_alpha_E_SI"])
+    sub_stark_1S = arb(sub_p3["hydrogen_1S_stark_1MVm_ueV"])
+    err_sub_alphaE = abs(sub_alphaE_SI - alpha_E_SI) / alpha_E_SI
+    err_sub_stark = abs(sub_stark_1S - dE_1S_quad_ueV) / abs(dE_1S_quad_ueV)
+    wb.add_assertion(
+        name="wave17_substrate_bridge_atomic_trk_zeeman_stark_cross_certified",
+        computed=_flag(bool(err_sub_alphaE < arb("1e-80")) and bool(err_sub_stark < arb("1e-80"))),
+        expected="1",
+        tolerance="0",
+        source="QOUSubstrateStellarFreezeOutAndAtomicBridge.ground_state_quadratic_stark_shift_negative",
+    )
+
     data = {
         "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.ZeemanLandeStarkAndAtomicTRKBridge",
+        "qou_substrate_continuum_bridge_provenance": {
+            "wave": "F29 Wave 17",
+            "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
+            "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
+            "hydrogen_1S_alpha_E_SI_rel_diff_vs_qou_substrate": fmt_arb(err_sub_alphaE, 20),
+            "hydrogen_1S_stark_1MVm_rel_diff_vs_qou_substrate": fmt_arb(err_sub_stark, 20),
+        },
         "sympy_stage_t2_defects": sympy_defects,
         "cross_engine_flint_vs_mpmath_max_rel_err": fmt_arb(max_mp_cross_err, 20),
         "pillar1_lande_zeeman_and_sodium_85dps": {

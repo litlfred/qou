@@ -753,6 +753,101 @@ def main() -> int:
             "arms": arms_json,
         },
     )
+    _pdg24_cit = (
+        "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+        "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+    )
+    _ckm_units = {
+        "alpha_deg": "deg",
+        "beta_deg": "deg",
+        "gamma_deg": "deg",
+        "delta_CKM_deg": "deg",
+    }
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: PDG 2024 CKM global-fit and quark-mass benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                **{
+                    f"ckm_{k}": {
+                        "value": fmt6(v_val),
+                        "uncertainty": fmt6(v_unc),
+                        "units": _ckm_units.get(k, "dimensionless"),
+                        "dataset": "PDG 2024 (global CKM unitarity fit)",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    }
+                    for k, (v_val, v_unc) in pdg_targets.items()
+                },
+                "M_Z_gev": {
+                    "value": "91.1876",
+                    "uncertainty": "0.0021",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "alpha_s_MZ": {
+                    "value": "0.1180",
+                    "uncertainty": "0.0009",
+                    "units": "dimensionless",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_u_2gev_gev": {
+                    "value": "0.00216",
+                    "uncertainty": "0.00007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_d_2gev_gev": {
+                    "value": "0.00470",
+                    "uncertainty": "0.00007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_s_2gev_gev": {
+                    "value": "0.0935",
+                    "uncertainty": "0.0008",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_c_mc_gev": {
+                    "value": "1.273",
+                    "uncertainty": "0.0046",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_b_mb_gev": {
+                    "value": "4.183",
+                    "uncertainty": "0.007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_t_mt_gev": {
+                    "value": "162.5",
+                    "uncertainty": "1.5",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     out_path = wb.save({"q0Anchor": "proton", "q0Value": fmt85(q0)})
     elapsed_ms = (time.monotonic_ns() - t0) // 1_000_000

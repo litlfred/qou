@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T05:17:20.585498+00:00",
-  "commitSha": "b9b54495efd80f9723c5248a9858d0729149bfed",
+  "computedAt": "2026-12-25T10:53:21.327965+00:00",
+  "commitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "assertions": [
     {
       "name": "zero_fitted_parameters_and_proton_anchor",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 55,
   "computation": "nuclear-pairing-odd-even-staggering-and-bcs-gap-bridge",
   "scriptFile": "nuclear_pairing_odd_even_staggering_and_bcs_gap_probe.py",
-  "scriptHash": "2ec778144a05",
-  "scriptCommitSha": "b9b54495efd80f9723c5248a9858d0729149bfed",
+  "scriptHash": "32954c6aa7f6",
+  "scriptCommitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -117,7 +117,7 @@
     "flint_dps": 105,
     "bcs_dps": 40,
     "output_dps": 85,
-    "duration_ms": 7824,
+    "duration_ms": 8677,
     "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
     "lean_module": "QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge"
   },
@@ -1496,6 +1496,40 @@
       "bcs_self_consistency_residuals_lt_1e-24_and_uv_ceiling_le_1": "max gap resid=1.6877397e-27, max num resid=8.6269e-33, max 4u^2v^2=0.9997441928 <= 1",
       "stage_t2_delta4_quadratic_cancellation_and_kramers_bm_law_lt_1e-85": "Delta4 quad cancel resid=0e-102, Kramers-BM law resid=0e-103",
       "pb_and_sn_midshell_mean_kramers_and_bcs_mae_below_0p25MeV": "Sn BCS MAE=0.1931 MeV, Pb BCS MAE=0.1666 MeV; Sn Kram MAE=0.1629 MeV, Pb Kram MAE=0.1926 MeV"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Measured AME2020 odd-even mass staggering gaps (Delta^(3), Delta^(4)), magic neutron-shell closures, and the empirical Bohr-Mottelson 12/sqrt(A) MeV pairing law strictly isolated at the post-prediction comparison boundary; never fitted into zero-fit QOU BCS/Kramers formulas.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "ame2020_isotopic_chains_Ca_Ni_Sn_Pb": {
+          "value": "computations/data/ame2020.json (measured non-estimated bindings for Z = 20, 28, 50, 82)",
+          "uncertainty": null,
+          "unit": "MeV",
+          "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; Huang et al. 2021, Chin. Phys. C 45, 030002)",
+          "role": "experimental_comparison_target_only"
+        },
+        "bohr_mottelson_empirical_pairing_scale": {
+          "value": "12.0",
+          "uncertainty": null,
+          "unit": "MeV * A^(-1/2)",
+          "citation": "Bohr & Mottelson (1969), Nuclear Structure Vol. I (empirical Delta ~ 12 / sqrt(A) MeV); AME2020",
+          "role": "experimental_comparison_target_only"
+        },
+        "magic_neutron_shell_pairing_collapse_closures": {
+          "value": [
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "uncertainty": null,
+          "unit": "neutron_number",
+          "citation": "AME2020 / NUBASE2020 / ENSDF/NNDC closed neutron shells",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

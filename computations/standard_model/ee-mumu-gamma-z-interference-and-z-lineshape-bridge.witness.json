@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T03:41:36.735611+00:00",
-  "commitSha": "bb86fa0791eb81362b94311d384d56125118f9c0",
+  "computedAt": "2026-12-25T09:42:15.526834+00:00",
+  "commitSha": "d1c616ac81475474370cde094c7229cc5ff7bfd0",
   "assertions": [
     {
       "name": "sympy_all_6_stage_t2_identities_zero_defect",
@@ -67,14 +67,22 @@
       "passed": true,
       "tolerance": "1e-95",
       "source": "Independent 120-dps FLINT arb vs 105-dps mpmath cross-check"
+    },
+    {
+      "name": "f29_wave12_discrete_substrate_gamma_z_afb_cross_cert",
+      "computed": "2.352086279111729e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge (qou-substrate-boundstate-qed-and-crossing-bridge.witness.json)"
     }
   ],
   "allPassed": true,
-  "durationMs": 126,
+  "durationMs": 405,
   "computation": "ee-mumu-gamma-z-interference-and-z-lineshape-bridge",
   "scriptFile": "ee_mumu_gamma_z_interference_and_z_lineshape_probe.py",
-  "scriptHash": "5df00c44bf50",
-  "scriptCommitSha": "bb86fa0791eb81362b94311d384d56125118f9c0",
+  "scriptHash": "25677ab3698b",
+  "scriptCommitSha": "d1c616ac81475474370cde094c7229cc5ff7bfd0",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -99,6 +107,13 @@
   "fitted_parameters": 0,
   "selected": "none",
   "lean_module": "QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge",
+  "f29_wave12_discrete_substrate_provenance": {
+    "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
+    "substrate_witness": "computations/standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json",
+    "cross_cert_max_rel_diff": "2.352086279111729e-86",
+    "tolerance": "1e-80",
+    "status": "certified_exact_gamma_z_afb_substrate_continuum_law"
+  },
   "precision": {
     "flint_dps": 120,
     "mpmath_crosscheck_dps": 105,
@@ -106,7 +121,7 @@
     "max_flint_vs_mpmath_diff": "1.35457679300097249326684e-100",
     "max_chiral_sos_residual": "0",
     "rl_factorization_residual": "0e-96",
-    "elapsed_ms": 965
+    "elapsed_ms": 1822
   },
   "sympy_stage_t2_defects": {
     "chiral_sos_F1_defect": "0",
