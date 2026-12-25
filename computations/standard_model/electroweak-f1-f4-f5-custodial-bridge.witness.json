@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T22:28:51.407360+00:00",
-  "commitSha": "47825b8fd4a3f1ba551ce167784e6f1a9d2d7fbe",
+  "computedAt": "2026-12-25T10:15:15.014217+00:00",
+  "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "assertions": [
     {
       "name": "sympy_custodial_bidoublet_dim_split_1",
@@ -222,11 +222,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 114,
+  "durationMs": 157,
   "computation": "electroweak-f1-f4-f5-custodial-bridge",
   "scriptFile": "electroweak_f1_f4_f5_custodial_bridge_probe.py",
-  "scriptHash": "7fa0d37aba71",
-  "scriptCommitSha": "47825b8fd4a3f1ba551ce167784e6f1a9d2d7fbe",
+  "scriptHash": "f332e3914778",
+  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -347,6 +347,26 @@
       "pdg2024_alpha_em_inv_MZ": "127.951",
       "codata2022_alpha_em_inv_0": "137.035999177",
       "qou_mesonic_alpha_em_inv_MZ_ref": "127.64"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative electroweak experimental targets isolated strictly for post-hoc comparison; never fed into QOU predictions.",
+      "authoritative_sources": [
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): m_H = 125.20 +- 0.11 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, M_Z = 91.1876 +- 0.0021 GeV",
+        "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): G_F -> v_weak = 246.21964 GeV, 1/alpha(0) = 137.035999177(21)"
+      ],
+      "benchmarks": {
+        "codata2022_m_p_mev": "938.27208943",
+        "pdg2024_G_F_gev_inv2": "1.1663787e-5",
+        "pdg2024_G_F_unc_gev_inv2": "0.0000006e-5",
+        "pdg2024_m_H_gev": "125.20",
+        "pdg2024_m_H_unc_gev": "0.11",
+        "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+        "pdg2024_sin2_theta_W_unc": "0.00004",
+        "pdg2024_alpha_em_inv_MZ": "127.951",
+        "codata2022_alpha_em_inv_0": "137.035999177",
+        "qou_mesonic_alpha_em_inv_MZ_ref": "127.64"
+      }
     }
   },
   "q0Anchor": "proton",

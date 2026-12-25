@@ -76,7 +76,9 @@ def main() -> None:
     args = parser.parse_args()
 
     pi = arb.pi()
-    q0 = arb(str(q_at(105)))
+    from mpmath import mp as _mp
+    with _mp.workdps(105):
+        q0 = arb(_mp.nstr(q_at(105), 105))
 
     # Load upstream QOU zero-fit witnesses (#18950 F6 cells, #18954 v_weak/m_t, #18921 |V_ud|)
     w_f67 = json.loads((REPO_ROOT / "computations/standard_model/electroweak-f6-f7-running-bridge.witness.json").read_text())["data"]
@@ -407,7 +409,16 @@ def main() -> None:
             "davidson_ibarra_headroom_ratio": fmt_arb(di_headroom_1110),
         },
         "comparison_boundary_experimental": {
+            "role": "experimental_comparison_target_only",
             "note": "Experimental bounds recorded for zero-fit comparison ONLY; never asserted.",
+            "authoritative_sources": [
+                "Super-Kamiokande Collaboration (Phys. Rev. D 102 (2020) 112011): tau(p -> e+ pi0) > 2.4e34 yr (90% CL)",
+                "Hyper-Kamiokande Design Report (arXiv:1805.04163): 10-yr reach ~ 1.0e35 yr",
+                "NuFIT 6.0 (JHEP 12 (2024) 216): sqrt(Delta m^2_31) = 0.0495 eV, sqrt(Delta m^2_21) = 0.0086 eV",
+                "Planck 2018 (A&A 641 (2020) A6) & DESI 2024: sum(m_nu) < 0.12 eV",
+                "Davidson & Ibarra (Phys. Lett. B 535 (2002) 25): thermal leptogenesis floor M_1 >= 4.9e8 - 1.0e9 GeV",
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): proton, pion, and Z masses",
+            ],
             "SuperKamiokande_2020_tau_p_e_pi0_yr": "> 2.4e34 (90% CL)",
             "HyperKamiokande_10yr_reach_yr": "~1.0e35",
             "cell_2101_status": "EXCLUDED by Super-K 2020 (1.40e34 - 2.27e34 yr < 2.4e34 yr)",

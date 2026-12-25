@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:10:07.476956+00:00",
-  "commitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "computedAt": "2026-12-25T10:16:11.568285+00:00",
+  "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 60,
+  "durationMs": 109,
   "computation": "higgs-vacuum-stability-and-rge-bridge",
   "scriptFile": "higgs_vacuum_stability_and_rge_bridge_probe.py",
-  "scriptHash": "573b37cc4a86",
-  "scriptCommitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "scriptHash": "273edd5e4c28",
+  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -205,7 +205,7 @@
       "higgs_beta1_expansion_defect": 0
     },
     "qou_zero_fit_inputs_85dps": {
-      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "v_weak_sigma_minus1_GeV": "246.2196435993581110959434752748134847253836465267217553229613651830621923456770306128",
       "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
       "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
@@ -275,6 +275,15 @@
         "NNLO_3L_shift_dex": "+0.25",
         "PDG2024_mt_172_57_mH_125_20_log10_Lambda": "~10.7"
       }
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative LHC/PDG 2024 electroweak & top-mass experimental targets and NNLO metastability reference isolated strictly for post-hoc comparison; never asserted.",
+      "authoritative_sources": [
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001) & LHC Higgs Combination: m_H = 125.20 +- 0.11 GeV, m_t = 172.57 +- 0.29 GeV, alpha_s(M_Z) = 0.1180 +- 0.0009",
+        "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): Planck mass M_Pl = 1.220890e19 GeV",
+        "Buttazzo et al. (JHEP 12 (2013) 089): SM NNLO vacuum stability & metastability benchmark"
+      ]
     }
   }
 }

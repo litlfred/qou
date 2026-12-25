@@ -175,7 +175,9 @@ def main() -> None:
 
     pi = arb.pi()
     ln10 = arb(10).log()
-    q0 = arb(str(q_at(105)))
+    from mpmath import mp as _mp
+    with _mp.workdps(105):
+        q0 = arb(_mp.nstr(q_at(105), 105))
 
     # Load exact QOU zero-fit witnesses (#18954, #18950)
     w4 = json.loads((REPO_ROOT / "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json").read_text())["data"]
@@ -490,6 +492,15 @@ def main() -> None:
                 "NNLO_3L_shift_dex": "+0.25",
                 "PDG2024_mt_172_57_mH_125_20_log10_Lambda": "~10.7",
             },
+        },
+        "comparison_boundary_experimental": {
+            "role": "experimental_comparison_target_only",
+            "note": "Authoritative LHC/PDG 2024 electroweak & top-mass experimental targets and NNLO metastability reference isolated strictly for post-hoc comparison; never asserted.",
+            "authoritative_sources": [
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001) & LHC Higgs Combination: m_H = 125.20 +- 0.11 GeV, m_t = 172.57 +- 0.29 GeV, alpha_s(M_Z) = 0.1180 +- 0.0009",
+                "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): Planck mass M_Pl = 1.220890e19 GeV",
+                "Buttazzo et al. (JHEP 12 (2013) 089): SM NNLO vacuum stability & metastability benchmark",
+            ],
         },
     }
     for k, v in data.items():
