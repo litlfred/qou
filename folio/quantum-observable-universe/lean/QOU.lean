@@ -12816,3 +12816,4 @@ import QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge
 import QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge
 import QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge
 import QOU.StandardModel.N12ElectroweakTorusLinkAndMwBridge
+import QOU.StandardModel.F9CkmUnitarityTriangleAndFcncBridge
