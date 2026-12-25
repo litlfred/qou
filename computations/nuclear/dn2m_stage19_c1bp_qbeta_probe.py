@@ -1322,6 +1322,8 @@ def main() -> int:
         print("stage9 diag rows", len(rows_d))
         return 0
 
+    s19_dump: dict[str, list] = {}
+
     def score(mode: str) -> tuple[dict[str, Any], dict[str, mp.mpf]]:
         bfun = (lambda z, n: bmap[(z, n)]) if mode == "arm4" else (lambda z, n: binding_c1(z, n, mode))
         rel_b = [abs(bfun(z, n) - b_ame) / b_ame * hundred for z, n, _a, _l, b_ame, _m, _i in nuclides_2548]
@@ -1358,6 +1360,8 @@ def main() -> int:
             if in_dom:
                 n_dom += 1
                 qbdom.append(rp)
+            if os.environ.get("DN2M_S19_DUMP"):
+                s19_dump.setdefault(mode, []).append([za, na, bool(in1009), bool(in_dom), str(qe), str(qp)])
             if in1009:
                 qb09.append(rp)
                 qb09k.append(abs(qp - qe) * thousand)
@@ -1398,6 +1402,8 @@ def main() -> int:
     raws = {}
     for arm in arms:
         outs[arm], raws[arm] = score(arm)
+    if os.environ.get("DN2M_S19_DUMP"):
+        Path(os.environ["DN2M_S19_DUMP"]).write_text(json.dumps(s19_dump))
     ref_resid = max(
         abs(arm4_raw["qa"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
         abs(arm4_raw["b"] - mp.mpf(prod_w["binding_2548_median_pct"])),
