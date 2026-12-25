@@ -4932,6 +4932,7 @@ import QOU.StandardModel.PhotonWaveInvariant
 import QOU.StandardModel.PhotonWeightsForced
 import QOU.StandardModel.PostLandingSmClassDischarges
 import QOU.StandardModel.ProtonQCGSpinFlavourState
+import QOU.StandardModel.PseudoscalarHLbLAndMuonG2Bridge
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
@@ -5029,6 +5030,7 @@ import QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
+import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
@@ -12621,3 +12623,5 @@ import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
 import QOU.StandardModel.RadiativePionDecayAndMichelParametersBridge
 import QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge
+import QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge
+import QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge
