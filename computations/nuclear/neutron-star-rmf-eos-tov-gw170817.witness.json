@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T00:11:26.968941+00:00",
-  "commitSha": "1ce1cc5d891960e694db2fcbe6e174411b43598c",
+  "computedAt": "2026-12-25T10:54:08.359289+00:00",
+  "commitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "assertions": [
     {
       "name": "hvh_saturation_all_5_arms_lt_1e80",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 19,
+  "durationMs": 101,
   "computation": "neutron-star-rmf-eos-tov-gw170817",
   "scriptFile": "neutron_star_rmf_eos_tov_probe.py",
-  "scriptHash": "e66341bac502",
-  "scriptCommitSha": "1ce1cc5d891960e694db2fcbe6e174411b43598c",
+  "scriptHash": "6163bfe9b54a",
+  "scriptCommitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -135,7 +135,7 @@
     "flint_dps": 105,
     "tov_dps": 35,
     "output_dps": 85,
-    "duration_ms": 67629,
+    "duration_ms": 94805,
     "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
     "lean_module": "QOU.Nuclear.NeutronStarRMFEosAndCausality"
   },
@@ -455,6 +455,34 @@
       "qmc_bag_hits_J0740_and_NICER_within_1sig": true,
       "zm1_falsified_by_PSR_J0740_below_1p9_Msun": true,
       "nonlinear_softening_reduces_Kinf_and_Lambda1p4_monotonically": true
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Multi-messenger pulsar mass/radius measurements (NICER / Shapiro delay) and LIGO/Virgo GW170817 tidal deformability bounds strictly isolated at the post-prediction comparison boundary; never fitted and never fed into zero-fit QOU RMF EOS or TOV equations.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "PSR_J0740_plus_6620_mass": {
+          "value": "2.08",
+          "uncertainty": "0.07",
+          "unit": "M_sun",
+          "citation": "NICER / Shapiro delay: Fonseca et al. (2021), ApJL 915, L12; Miller et al. (2021), ApJL 918, L28",
+          "role": "experimental_comparison_target_only"
+        },
+        "NICER_R_1p4_radius": {
+          "value": "12.45",
+          "uncertainty": "0.65",
+          "unit": "km",
+          "citation": "NICER: Miller et al. (2021), ApJL 918, L28; Riley et al. (2021), ApJL 918, L27",
+          "role": "experimental_comparison_target_only"
+        },
+        "GW170817_Lambda_1p4_tidal_deformability": {
+          "value": "190",
+          "uncertainty": "+390/-120",
+          "unit": "dimensionless",
+          "citation": "LIGO/Virgo GW170817: Abbott et al. (2018), PRL 121, 161101 (90% CI [70, 580])",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

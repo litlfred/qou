@@ -1086,6 +1086,41 @@ def main() -> int:
     )
     wb.add_data("arms", arms_data)
     wb.add_data("verification_checks", checks)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Multi-messenger pulsar mass/radius measurements (NICER / Shapiro delay) and LIGO/Virgo "
+                "GW170817 tidal deformability bounds strictly isolated at the post-prediction comparison "
+                "boundary; never fitted and never fed into zero-fit QOU RMF EOS or TOV equations."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "PSR_J0740_plus_6620_mass": {
+                    "value": "2.08",
+                    "uncertainty": "0.07",
+                    "unit": "M_sun",
+                    "citation": "NICER / Shapiro delay: Fonseca et al. (2021), ApJL 915, L12; Miller et al. (2021), ApJL 918, L28",
+                    "role": "experimental_comparison_target_only",
+                },
+                "NICER_R_1p4_radius": {
+                    "value": "12.45",
+                    "uncertainty": "0.65",
+                    "unit": "km",
+                    "citation": "NICER: Miller et al. (2021), ApJL 918, L28; Riley et al. (2021), ApJL 918, L27",
+                    "role": "experimental_comparison_target_only",
+                },
+                "GW170817_Lambda_1p4_tidal_deformability": {
+                    "value": "190",
+                    "uncertainty": "+390/-120",
+                    "unit": "dimensionless",
+                    "citation": "LIGO/Virgo GW170817: Abbott et al. (2018), PRL 121, 161101 (90% CI [70, 580])",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     for cname, cpass in checks.items():
         wb.add_assertion(
