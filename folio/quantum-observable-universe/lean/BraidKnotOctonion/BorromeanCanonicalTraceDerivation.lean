@@ -330,7 +330,9 @@ theorem weights_normalised (t : ℚ) (_ht : t ≠ 0) :
     wq3 t + 2 * wq21 t + wq111 t = 1 := by
   have hD := wden_ne_zero t
   unfold wq3 wq21 wq111
-  field_simp
+  apply mul_right_cancel₀ hD
+  rw [add_mul, add_mul, mul_assoc 2, div_mul_cancel₀ _ hD, div_mul_cancel₀ _ hD,
+    div_mul_cancel₀ _ hD]
   unfold wnum3 wnum21 wnum111 wden
   ring
 
@@ -343,8 +345,24 @@ theorem weights_markov_sigma (t : ℚ) (ht : t ≠ 0) :
       = zMarkov t := by
   have hD := wden_ne_zero t
   have h1 : (t^2 + 1 : ℚ) ≠ 0 := ne_of_gt (weight_den_factors_pos t).1
+  have ht2 : (t^2 : ℚ) ≠ 0 := pow_ne_zero 2 ht
+  have hti : (t^2)⁻¹ * t^2 = 1 := inv_mul_cancel₀ ht2
   unfold wq3 wq21 wq111 zMarkov
-  field_simp
+  apply mul_right_cancel₀ (mul_ne_zero hD (mul_ne_zero h1 ht2))
+  have hA : (t^2 * (wnum3 t / wden t) + (t^2 - (t^2)⁻¹) * (wnum21 t / wden t) -
+      (t^2)⁻¹ * (wnum111 t / wden t)) * (wden t * ((t^2 + 1) * t^2))
+      = (t^2 * wnum3 t * t^2 + (t^4 - (t^2)⁻¹ * t^2) * wnum21 t - ((t^2)⁻¹ * t^2) * wnum111 t) * (t^2 + 1) := by
+    rw [sub_mul, add_mul]
+    simp only [← mul_assoc]
+    rw [mul_assoc (t^2) (wnum3 t / wden t) (wden t), div_mul_cancel₀ _ hD,
+      mul_assoc (t^2 - (t^2)⁻¹) (wnum21 t / wden t) (wden t), div_mul_cancel₀ _ hD,
+      mul_assoc ((t^2)⁻¹) (wnum111 t / wden t) (wden t), div_mul_cancel₀ _ hD]
+    ring
+  have hB : t / (t^2 + 1) * (wden t * ((t^2 + 1) * t^2)) = t * wden t * t^2 := by
+    calc t / (t^2 + 1) * (wden t * ((t^2 + 1) * t^2))
+        = (t / (t^2 + 1) * (t^2 + 1)) * wden t * t^2 := by ring
+      _ = t * wden t * t^2 := by rw [div_mul_cancel₀ _ h1]
+  rw [hA, hB, hti]
   unfold wnum3 wnum21 wnum111 wden
   ring
 
@@ -356,8 +374,25 @@ theorem weights_markov_sigma0_sigma1 (t : ℚ) (ht : t ≠ 0) :
       = (zMarkov t)^2 := by
   have hD := wden_ne_zero t
   have h1 : (t^2 + 1 : ℚ) ≠ 0 := ne_of_gt (weight_den_factors_pos t).1
+  have ht4 : (t^4 : ℚ) ≠ 0 := pow_ne_zero 4 ht
+  have hti : (t^4)⁻¹ * t^4 = 1 := inv_mul_cancel₀ ht4
   unfold wq3 wq21 wq111 zMarkov
-  field_simp
+  apply mul_right_cancel₀ (mul_ne_zero hD (mul_ne_zero (pow_ne_zero 2 h1) ht4))
+  have hA : (t^4 * (wnum3 t / wden t) + (-1) * (wnum21 t / wden t) +
+      (t^4)⁻¹ * (wnum111 t / wden t)) * (wden t * ((t^2 + 1)^2 * t^4))
+      = (t^4 * wnum3 t * t^4 + (-1) * wnum21 t * t^4 + ((t^4)⁻¹ * t^4) * wnum111 t) * (t^2 + 1)^2 := by
+    rw [add_mul, add_mul]
+    simp only [← mul_assoc]
+    rw [mul_assoc (t^4) (wnum3 t / wden t) (wden t), div_mul_cancel₀ _ hD,
+      mul_assoc (-1) (wnum21 t / wden t) (wden t), div_mul_cancel₀ _ hD,
+      mul_assoc ((t^4)⁻¹) (wnum111 t / wden t) (wden t), div_mul_cancel₀ _ hD]
+    ring
+  have hB : (t / (t^2 + 1))^2 * (wden t * ((t^2 + 1)^2 * t^4)) = t^2 * wden t * t^4 := by
+    rw [div_pow]
+    calc t^2 / (t^2 + 1)^2 * (wden t * ((t^2 + 1)^2 * t^4))
+        = (t^2 / (t^2 + 1)^2 * (t^2 + 1)^2) * wden t * t^4 := by ring
+      _ = t^2 * wden t * t^4 := by rw [div_mul_cancel₀ _ (pow_ne_zero 2 h1)]
+  rw [hA, hB, hti]
   unfold wnum3 wnum21 wnum111 wden
   ring
 
@@ -380,8 +415,32 @@ theorem trC_borromean_derived (t : ℚ) (ht : t ≠ 0) :
   have hD := wden_ne_zero t
   have hden : trC_borromean_den t ≠ 0 := by
     unfold trC_borromean_den; positivity
+  have ht2 : (t^2 : ℚ) ≠ 0 := pow_ne_zero 2 ht
+  have hti : (t^2)⁻¹ * t^2 = 1 := inv_mul_cancel₀ ht2
+  have hpoly : (2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) * t^12
+      = 2 * t^12 - 3 * (t^4 - 1)^4 * t^4 - (t^4 - 1)^6 := by
+    calc (2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) * t^12
+        = 2 * t^12 - 3 * ((t^2 - (t^2)⁻¹) * t^2)^4 * t^4 - ((t^2 - (t^2)⁻¹) * t^2)^6 := by ring
+      _ = 2 * t^12 - 3 * (t^4 - (t^2)⁻¹ * t^2)^4 * t^4 - (t^4 - (t^2)⁻¹ * t^2)^6 := by ring
+      _ = 2 * t^12 - 3 * (t^4 - 1)^4 * t^4 - (t^4 - 1)^6 := by rw [hti]
   unfold wq3 wq21 wq111 trC_borromean
-  field_simp
+  apply mul_right_cancel₀ (mul_ne_zero hD (mul_ne_zero hden (pow_ne_zero 12 ht)))
+  have hA : (wnum3 t / wden t + wnum21 t / wden t * (2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) +
+      wnum111 t / wden t) * (wden t * (trC_borromean_den t * t^12))
+      = (wnum3 t * t^12 + wnum21 t * ((2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) * t^12) +
+          wnum111 t * t^12) * trC_borromean_den t := by
+    rw [add_mul, add_mul]
+    simp only [← mul_assoc]
+    rw [div_mul_cancel₀ _ hD,
+      mul_right_comm (wnum21 t / wden t) (2 - 3 * (t^2 - (t^2)⁻¹)^4 - (t^2 - (t^2)⁻¹)^6) (wden t),
+      div_mul_cancel₀ _ hD, div_mul_cancel₀ _ hD]
+    ring
+  have hB : trC_borromean_num t / trC_borromean_den t * (wden t * (trC_borromean_den t * t^12))
+      = trC_borromean_num t * wden t * t^12 := by
+    calc trC_borromean_num t / trC_borromean_den t * (wden t * (trC_borromean_den t * t^12))
+        = (trC_borromean_num t / trC_borromean_den t * trC_borromean_den t) * wden t * t^12 := by ring
+      _ = trC_borromean_num t * wden t * t^12 := by rw [div_mul_cancel₀ _ hden]
+  rw [hA, hB, hpoly]
   unfold wnum3 wnum21 wnum111 wden trC_borromean_num trC_borromean_den
   ring
 
