@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:09:59.823511+00:00",
-  "commitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "computedAt": "2026-12-25T09:32:53.787931+00:00",
+  "commitSha": "887d1a17095146354704c88c92b336d3557e13d8",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects",
@@ -158,11 +158,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 80,
+  "durationMs": 90,
   "computation": "lepton-gminus2-and-top-width-bridge",
   "scriptFile": "lepton_gminus2_and_top_width_bridge_probe.py",
-  "scriptHash": "a65ecb2775c2",
-  "scriptCommitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "scriptHash": "b61b6758b018",
+  "scriptCommitSha": "887d1a17095146354704c88c92b336d3557e13d8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -197,6 +197,14 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.LeptonGMinus2AndTopWidthBridge",
+    "qou_substrate_electroweak_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+      "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+      "pillars_used": [
+        "Pillar3_Top_Goldstone_Helicity"
+      ]
+    },
     "sympy_stage_t2_defects": {
       "jk_expansion_defect": 0,
       "jk_one_minus_f_defect": 0,
