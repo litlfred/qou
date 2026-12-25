@@ -12545,3 +12545,4 @@ import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
 import QOU.StandardModel.NTableWave5HardRootsWaveA
 import QOU.Nuclear.SuperheavyAlphaChainsAndSeparation
 import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
+import QOU.Nuclear.Wave3QuadrupoleBE2AndRotationalBridge
