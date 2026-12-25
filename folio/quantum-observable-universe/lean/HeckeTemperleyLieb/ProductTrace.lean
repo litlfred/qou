@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.SeminormalHeckeRep
 import Mathlib.LinearAlgebra.Trace
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Traces of products of distinct generators in the seminormal form, ring-first
 

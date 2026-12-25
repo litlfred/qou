@@ -245,7 +245,9 @@ theorem ell_flip (x y : Fin 5) (v : Fin 3 → K) :
     decide
   obtain ⟨p0, p1, p2, p3, p4⟩ := h
   fin_cases x <;> fin_cases y <;>
-    simp [ell, twist, flipFun, p0, p1, p2, p3, p4] <;> grind
+    simp [ell, twist, flipFun, p0, p1, p2, p3, p4, show (-1 : Fin 5) = 4 from rfl,
+      show (-2 : Fin 5) = 3 from rfl, show (-3 : Fin 5) = 2 from rfl,
+      show (-4 : Fin 5) = 1 from rfl] <;> grind
 
 theorem toBring_rot (k : Fin 5) (v : Fin 3 → K) :
     toBring z (rotFun z v) (finRotate 5 k) = toBring z v k := by
@@ -334,7 +336,7 @@ theorem Lifts.inv {σ : Perm (Fin 5)} {T : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)
     (h : Lifts z σ T) : Lifts z σ⁻¹ T⁻¹ := by
   refine ⟨fun x y v => ?_, fun k v => ?_⟩
   · have := h.1 (σ⁻¹ x) (σ⁻¹ y) (T⁻¹ v)
-    rw [Perm.inv_def, Equiv.apply_symm_apply, Perm.inv_def, Equiv.apply_symm_apply] at this
+    simp only [Perm.inv_def, Equiv.apply_symm_apply] at this
     exact this.symm.trans (congrArg _ (LinearEquiv.apply_symm_apply T v))
   · have := h.2 (σ⁻¹ k) (T⁻¹ v)
     rw [Perm.inv_def, Equiv.apply_symm_apply] at this
@@ -362,7 +364,8 @@ theorem eq_of_ell_eq (h : IsUnit (10 : K)) {v w : Fin 3 → K}
   have e2 := hv 4 0
   have e3 := hv 0 1
   have e4 := hv 1 2
-  simp [ell, twist] at e0 e1 e2 e3 e4
+  simp [ell, twist, show (-1 : Fin 5) = 4 from rfl, show (-2 : Fin 5) = 3 from rfl,
+    show (-3 : Fin 5) = 2 from rfl, show (-4 : Fin 5) = 1 from rfl] at e0 e1 e2 e3 e4
   have c0 : 10 * v 0 = 10 * w 0 := by
     linear_combination (2) * e0 + (2) * e1 + (2) * e2 + (2) * e3 + (2) * e4 + (8*(v 1 - w 1)
         + 4*(v 2 - w 2)*z^16 - 4*(v 2 - w 2)*z^15 + 4*(v 2 - w 2)*z^13 + 8*(v 2 - w 2)*z^12 -

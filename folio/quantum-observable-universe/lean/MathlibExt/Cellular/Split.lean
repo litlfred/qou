@@ -170,7 +170,7 @@ theorem bijective_formL_of_residue (l : L)
       rw [RingHom.mapMatrix_apply]
       show LinearMap.toMatrix' f t s = ι (LinearMap.toMatrix' (D.formL l) t s)
       rw [LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply, hfv]
-      simp [formL]
+      simp [formL, Pi.single_apply, apply_ite ι]
     rw [← LinearMap.det_toMatrix', e, ← RingHom.map_det, LinearMap.det_toMatrix']
     exact hι _ hdI
   have h1 := LinearMap.bot_lt_ker_of_det_eq_zero h0

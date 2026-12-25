@@ -4,6 +4,9 @@ import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Data.Finset.NatAntidiagonal
 import Mathlib.LinearAlgebra.TensorProduct.Map
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The tensor product of two chain complexes of modules
 
@@ -113,7 +116,8 @@ noncomputable def complex : ChainComplex (ModuleCat.{u} k) ℕ :=
 theorem complex_d (n : ℕ) (x : X C D (n + 1)) :
     ((complex C D).d (n + 1) n).hom x = dAux C D n x := by
   unfold complex
-  rw [ChainComplex.of_d]; rfl
+  simp only [ChainComplex.of_d]
+  rfl
 
 /-- The inclusion of the component of bidegree `(p, q)`. -/
 def ins {n : ℕ} (p q : ℕ) (h : p + q = n) : C.X p ⊗[k] D.X q →ₗ[k] X C D n :=
@@ -166,8 +170,10 @@ theorem mapAux_dAux (f : C ⟶ C') (g : D ⟶ D') (n : ℕ) (x : X C D (n + 1)) 
 
 /-- **The tensor product of two chain maps.** -/
 noncomputable def map (f : C ⟶ C') (g : D ⟶ D') : complex C D ⟶ complex C' D' :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (mapAux f g n))
-    fun n => ModuleCat.hom_ext (LinearMap.ext fun x => (mapAux_dAux f g n x).symm)
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (mapAux f g n))
+    fun n => ModuleCat.hom_ext (LinearMap.ext fun x => by
+      simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_ofHom, complex_d]
+      exact (mapAux_dAux f g n x).symm)
 
 theorem map_f (f : C ⟶ C') (g : D ⟶ D') (n : ℕ) (x : X C D n) :
     ((map f g).f n).hom x = mapAux f g n x := rfl

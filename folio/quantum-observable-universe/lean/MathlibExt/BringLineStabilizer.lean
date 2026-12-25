@@ -677,8 +677,8 @@ theorem symp_rel {M : Blocks E} (hM : IsSymplecticFor stdS M) :
       tp M.A * M.D - tp M.C * M.B = 1 ∧ tp M.D * M.A - tp M.B * M.C = 1 := by
   refine ⟨dot4_ext fun x y => ?_, dot4_ext fun x y => ?_, dot4_ext fun x y => ?_,
     dot4_ext fun x y => ?_⟩
-  · simpa only [stdS_tp] using hM.ac x y
-  · simpa only [stdS_tp] using hM.bd x y
+  · simpa only [stdS_tp, Module.End.mul_apply] using hM.ac x y
+  · simpa only [stdS_tp, Module.End.mul_apply] using hM.bd x y
   · simpa only [stdS_tp, LinearMap.sub_apply, Module.End.mul_apply, map_sub, Module.End.one_apply]
       using hM.ad x y
   · simpa only [stdS_tp, LinearMap.sub_apply, Module.End.mul_apply, map_sub, Module.End.one_apply]

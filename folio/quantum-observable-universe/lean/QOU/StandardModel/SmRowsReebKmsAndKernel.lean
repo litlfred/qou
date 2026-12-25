@@ -42,7 +42,7 @@ noncomputable def kmsChar (u : Rˣ) : Multiplicative ℤ →* R[T;T⁻¹] where
 
 /-- **KMS twist** `T ↦ u • T` as an `R`-algebra endomorphism of `R[T;T⁻¹]`. -/
 noncomputable def kmsTwist (u : Rˣ) : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹] :=
-  AddMonoidAlgebra.lift R ℤ R[T;T⁻¹] (kmsChar u)
+  AddMonoidAlgebra.lift R R[T;T⁻¹] ℤ (kmsChar u)
 
 /-- On monomials: `T n ↦ u^n • T n`. -/
 theorem kmsTwist_T (u : Rˣ) (n : ℤ) :

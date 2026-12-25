@@ -62,7 +62,7 @@ theorem kirillovOstrik_list {L : ℕ → C} {k : ℕ} (hk : 1 ≤ k) (hL : Level
     have := finrank_adj K (tensorRightAdjunction (L j) (L j)) (𝟙_ C) A
     exact this.symm.trans (finrank_congr_left K (λ_ (L j)))
   letI := hL.dual 1 hk
-  have hR : ∀ (M : Mod_ C A) (X : C), finrank K (M ⟶ (right A (L 1)).obj ((free A).obj X)) =
+  have hR : ∀ (M : Mod C A) (X : C), finrank K (M ⟶ (right A (L 1)).obj ((free A).obj X)) =
       finrank K (M ⟶ (free A).obj (X ⊗ L 1)) := fun M X =>
     finrank_congr_right K (rightFree A (L 1) X)
   obtain ⟨n, X, o, hlev, hmult⟩ := (hA.regular hC).exists_level (K := K) (right A (L 1))

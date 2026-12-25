@@ -25,10 +25,11 @@ namespace MathlibExt.AmenableCollapse
 variable {G : Type*} [CommGroup G]
 
 /-- The sum of the values of `f`, with weights given by an element of the group algebra. -/
-def pair (f : G → ℝ) : MonoidAlgebra ℝ G →ₗ[ℝ] ℝ := Finsupp.linearCombination ℝ f
+def pair (f : G → ℝ) : MonoidAlgebra ℝ G →ₗ[ℝ] ℝ :=
+  Finsupp.linearCombination ℝ f ∘ₗ (MonoidAlgebra.coeffLinearEquiv ℝ).toLinearMap
 
-theorem pair_single (f : G → ℝ) (g : G) (r : ℝ) : pair f (MonoidAlgebra.single g r) = r * f g :=
-  Finsupp.linearCombination_single ℝ r g
+theorem pair_single (f : G → ℝ) (g : G) (r : ℝ) : pair f (MonoidAlgebra.single g r) = r * f g := by
+  simp [pair, MonoidAlgebra.coeffLinearEquiv_apply, smul_eq_mul]
 
 theorem pair_mul (f : G → ℝ) (a b : MonoidAlgebra ℝ G) :
     pair f (a * b) = pair (fun g => pair (fun h => f (g * h)) b) a := by

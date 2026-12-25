@@ -131,7 +131,8 @@ def dil (R : Type*) [CommRing R] (n : ℕ) : PerR R →ₐ[R] PerR R where
     obtain ⟨N, hN, H⟩ := h.2
     refine ⟨N, hN, fun x => ?_⟩
     have := H.int_mul n (n * x)
-    simpa only [mul_add] using this⟩
+    push_cast [mul_add] at this ⊢
+    exact this⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl

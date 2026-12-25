@@ -28,13 +28,13 @@ open MonoidalCategory _root_.MathlibExt _root_.MathlibExt.BalancedCategory
 variable {C : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C] {A : C} [MonObj A]
 
 /-- A module is *local* when the double braiding with the algebra does not change the action. -/
-def IsLocal (N : Mod_ C A) : Prop := (β_ A N.X).hom ≫ (β_ N.X A).hom ≫ act N = act N
+def IsLocal (N : Mod C A) : Prop := (β_ A N.X).hom ≫ (β_ N.X A).hom ≫ act N = act N
 
 variable [BalancedCategory C]
 
 /-- **Locality through the twist.** When the twist of `A` is trivial, a module is local exactly
 when its twist is a morphism of modules. -/
-theorem isLocal_iff (hA : twist A = 𝟙 A) (N : Mod_ C A) :
+theorem isLocal_iff (hA : twist A = 𝟙 A) (N : Mod C A) :
     IsLocal N ↔ act N ≫ twist N.X = A ◁ twist N.X ≫ act N := by
   have h1 : act N ≫ twist N.X = A ◁ twist N.X ≫ (β_ A N.X).hom ≫ (β_ N.X A).hom ≫ act N := by
     rw [← twist_naturality, twist_tensor, hA, id_tensorHom]
@@ -52,7 +52,7 @@ theorem isLocal_iff (hA : twist A = 𝟙 A) (N : Mod_ C A) :
 
 /-- A module on which the twist is a scalar is local. -/
 theorem isLocal_of_twist {K : Type*} [CommRing K] [Preadditive C] [Linear K C]
-    [MonoidalPreadditive C] [MonoidalLinear K C] (hA : twist A = 𝟙 A) (N : Mod_ C A) {z : K}
+    [MonoidalPreadditive C] [MonoidalLinear K C] (hA : twist A = 𝟙 A) (N : Mod C A) {z : K}
     (h : twist N.X = z • 𝟙 N.X) : IsLocal N := by
   rw [isLocal_iff hA, h, Linear.comp_smul, Category.comp_id, MonoidalLinear.whiskerLeft_smul,
     Linear.smul_comp, MonoidalCategory.whiskerLeft_id,
@@ -64,15 +64,15 @@ are no morphisms between different ones, every module is a direct summand of a s
 module `M c` is local exactly when `c` is in `L`, and every local module is a direct summand of a
 sum of the local ones. -/
 structure IsModuleList (K : Type*) [CommRing K] [Preadditive C] [Linear K C]
-    [MonoidalPreadditive C] [MonoidalLinear K C] {V : Type*} (M : V → Mod_ C A) (L : V → Prop) :
+    [MonoidalPreadditive C] [MonoidalLinear K C] {V : Type*} (M : V → Mod C A) (L : V → Prop) :
     Prop where
   hom_eq_zero : ∀ c d, c ≠ d → ∀ f : M c ⟶ M d, f = 0
   end_scalar : ∀ c, Function.Bijective fun x : K => x • 𝟙 (M c)
-  dominated : ∀ N : Mod_ C A, ∃ (J : Type) (_ : Fintype J) (c : J → V) (f : ∀ j, N ⟶ M (c j))
+  dominated : ∀ N : Mod C A, ∃ (J : Type) (_ : Fintype J) (c : J → V) (f : ∀ j, N ⟶ M (c j))
     (g : ∀ j, M (c j) ⟶ N), ∑ j, f j ≫ g j = 𝟙 N
   isLocal : ∀ c, L c → IsLocal (M c)
   of_isLocal : Nontrivial K → ∀ c, IsLocal (M c) → L c
-  local_dominated : ∀ N : Mod_ C A, IsLocal N → ∃ (J : Type) (_ : Fintype J) (c : J → V)
+  local_dominated : ∀ N : Mod C A, IsLocal N → ∃ (J : Type) (_ : Fintype J) (c : J → V)
     (_ : ∀ j, L (c j)) (f : ∀ j, N ⟶ M (c j)) (g : ∀ j, M (c j) ⟶ N), ∑ j, f j ≫ g j = 𝟙 N
 
 end CategoryTheory.SeparableAlgebra
@@ -97,7 +97,7 @@ theorem local_dominated (hA : twist A = 𝟙 A) (hc : ∀ c, F.Conn v c)
     (L : V → Prop) [DecidablePred L]
     (hL : ∀ c, ¬ L c → ∀ x y : K, x • twist (M c) = y • 𝟙 (M c) → x = 0) :
     letI := R.monObj
-    ∀ (N : Mod_ C A), IsLocal N →
+    ∀ (N : Mod C A), IsLocal N →
     ∀ (J : Type) (_ : Fintype J) (c : J → V) (f : ∀ j, N ⟶ modOf R (S (c j)))
       (g : ∀ j, modOf R (S (c j)) ⟶ N), ∑ j, f j ≫ g j = 𝟙 N →
       ∑ j : {j // L (c j)}, f j ≫ g j = 𝟙 N := by
@@ -117,9 +117,9 @@ theorem local_dominated (hA : twist A = 𝟙 A) (hc : ∀ c, F.Conn v c)
       have h2 : x • twist (M c) = y • 𝟙 (M c) := by
         rw [← hy, h1, hx]
         exact ((Linear.comp_smul _ _ _ _ _ _).trans (congrArg _ (Category.comp_id _))).symm
-      refine Mod_.hom_ext _ _ (hx.trans ?_)
+      refine Mod.hom_ext _ _ (hx.trans ?_)
       rw [hL c hLc x y h2, zero_smul]; rfl
-    · exact Mod_.hom_ext _ _ (hom_eq_zero R (hc c) (hcd c d h) (S c) (S d) (g ≫ f))
+    · exact Mod.hom_ext _ _ (hom_eq_zero R (hc c) (hcd c d h) (S c) (S d) (g ≫ f))
   have hg : ∀ j, ¬ L (c j) → g j = 0 := fun j hj => by
     rw [← Category.comp_id (g j), ← hfg, Preadditive.comp_sum]
     refine Finset.sum_eq_zero fun k _ => ?_

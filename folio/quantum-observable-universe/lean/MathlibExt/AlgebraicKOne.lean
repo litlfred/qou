@@ -8,6 +8,8 @@ import Mathlib.Tactic.Group
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Abel
 
+open scoped commutatorElement
+
 /-!
 # The group `K₁` of a ring and Whitehead's lemma
 
@@ -196,6 +198,9 @@ variable (R : Type*) [Ring R]
 /-- The endomorphism ring of the free module on `ℕ`. -/
 abbrev StableEnd : Type _ := Module.End R (ℕ →₀ R)
 
+/-- Lean v4.35 port: instance search no longer finds this through `Module.End.instRing`. -/
+noncomputable instance : AddCommGroup (ℕ →₀ R) := Finsupp.instAddCommGroup
+
 variable {R}
 
 /-- The map `c e_{ij}`: it sends the `j`-th basis vector to `c` times the `i`-th one and the
@@ -277,7 +282,8 @@ variable (R)
 
 /-- `GL_N(R)` inside the units of the endomorphisms of `ℕ →₀ R`: only the first `N`
 coordinates are involved. -/
-noncomputable abbrev levelGL (N : ℕ) : Subgroup (StableEnd R)ˣ := cornerUnits (proj (Finset.range N))
+noncomputable abbrev levelGL (N : ℕ) : Subgroup (StableEnd R)ˣ :=
+  cornerUnits (proj (R := R) (Finset.range N))
 
 theorem levelGL_mono : Monotone (levelGL R) := by
   intro M N h g ⟨g1, g2⟩
@@ -494,7 +500,7 @@ noncomputable instance : CommGroup (KOne R) :=
   { (inferInstance : Group (stableGL R ⧸ (elementary R).subgroupOf (stableGL R))) with
     mul_comm := fun a b =>
       ((Subgroup.Normal.quotient_commutative_iff_commutator_le).mpr
-        (commutator_eq_elementary R).le).comm a b }
+        (commutator_eq_elementary R).le).is_comm.comm a b }
 
 /-- `K₁(R)` is the abelianization of `GL(R)`. -/
 noncomputable def kOneEquivAbelianization : KOne R ≃* Abelianization (stableGL R) :=

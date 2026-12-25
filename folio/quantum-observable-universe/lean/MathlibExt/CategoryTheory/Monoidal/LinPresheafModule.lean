@@ -119,7 +119,7 @@ open SeparableAlgebra in
 `obj v v`. -/
 noncomputable def modOf {c : V} {M : C} (S : F.Rep v c M) :
     letI := R.monObj
-    Mod_ C A :=
+    Mod C A :=
   letI := R.monObj
   ofAct M (S.lift (F.mul (x := v) R.u S.e))
     (S.hom_ext (by
@@ -140,7 +140,7 @@ open SeparableAlgebra in
 /-- The module of `v` itself is the regular module. -/
 theorem modOf_ofAlg :
     letI := R.monObj
-    modOf R (Rep.ofAlg R) = Mod_.regular A := rfl
+    modOf R (Rep.ofAlg R) = Mod.regular A := rfl
 
 /-- A morphism that commutes with the actions of `A` commutes with composition on the left. -/
 theorem res_act_hom {c d : V} {M N : C} (S : F.Rep v c M) (S' : F.Rep v d N) {f : M ⟶ N}
@@ -356,7 +356,7 @@ theorem dominated {I : Type} [Fintype I] {W D : I → C} [∀ i, ExactPairing (D
     (hW : ∀ i, F.Split v v (W i) (D i))
     (hA : letI := R.monObj; Separable A) :
     letI := R.monObj
-    ∀ (N : Mod_ C A) (r : ∀ i, N.X ⟶ W i) (s : ∀ i, W i ⟶ N.X), ∑ i, r i ≫ s i = 𝟙 N.X →
+    ∀ (N : Mod C A) (r : ∀ i, N.X ⟶ W i) (s : ∀ i, W i ⟶ N.X), ∑ i, r i ≫ s i = 𝟙 N.X →
     ∃ (J : Type) (_ : Fintype J) (c : J → V) (f : ∀ j, N ⟶ modOf R (S (c j)))
       (g : ∀ j, modOf R (S (c j)) ⟶ N), ∑ j, f j ≫ g j = 𝟙 N := by
   letI := R.monObj
@@ -368,7 +368,7 @@ theorem dominated {I : Type} [Fintype I] {W D : I → C} [∀ i, ExactPairing (D
     (avg_linear h2 h3 _)
   let π : freeObj A N.X ⟶ N := homMk (act N) (by
     rw [act_freeObj, Category.assoc, mul_act, Iso.inv_hom_id_assoc])
-  have hνπ : ν ≫ π = 𝟙 N := Mod_.hom_ext _ _ (by
+  have hνπ : ν ≫ π = 𝟙 N := Mod.hom_ext _ _ (by
     show avg σ _ ≫ π.hom = 𝟙 N.X
     rw [avg_comp]
     have : ((λ_ N.X).inv ≫ MonObj.one ▷ N.X) ≫ π.hom = 𝟙 N.X := by
@@ -379,7 +379,7 @@ theorem dominated {I : Type} [Fintype I] {W D : I → C} [∀ i, ExactPairing (D
     homMk (toMod R (S (c i j)) (a i j)) (toMod_linear R (S (c i j)) (a i j))
   let g0 : ∀ i, ∀ j : Fin (n i), modOf R (S (c i j)) ⟶ freeObj A (W i) := fun i j =>
     homMk (ofMod R (S (c i j)) (b i j)) (ofMod_linear R (S (c i j)) (b i j))
-  have h0 : ∀ i, ∑ j, f0 i j ≫ g0 i j = 𝟙 (freeObj A (W i)) := fun i => Mod_.hom_ext _ _ (by
+  have h0 : ∀ i, ∑ j, f0 i j ≫ g0 i j = 𝟙 (freeObj A (W i)) := fun i => Mod.hom_ext _ _ (by
     refine (map_sum (homAdd (freeObj A (W i)) (freeObj A (W i))) _ _).trans ?_
     exact sum_toMod_ofMod R (fun j => S (c i j)) (a i) (b i) (hab i))
   refine ⟨Σ i, Fin (n i), inferInstance, fun j => c j.1 j.2,
@@ -398,7 +398,7 @@ theorem dominated {I : Type} [Fintype I] {W D : I → C} [∀ i, ExactPairing (D
     simp only [Category.assoc]
   simp only [h4]
   rw [← Preadditive.comp_sum, ← Preadditive.sum_comp]
-  have h5 : ∑ i, (free A).map (r i ≫ s i) = 𝟙 (freeObj A N.X) := Mod_.hom_ext _ _ (by
+  have h5 : ∑ i, (free A).map (r i ≫ s i) = 𝟙 (freeObj A N.X) := Mod.hom_ext _ _ (by
     refine (map_sum (homAdd (freeObj A N.X) (freeObj A N.X)) _ _).trans ?_
     show ∑ i, A ◁ (r i ≫ s i) = 𝟙 (A ⊗ N.X)
     rw [← whiskerLeft_sum, hrs, whiskerLeft_id])

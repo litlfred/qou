@@ -107,7 +107,7 @@ variable {S : Type*} [CommRing S]
 
 /-- The `S`-algebra endomorphism `z ↦ u z` of `S[z, z⁻¹]`, for a unit `u`. -/
 noncomputable def scaleHom (u : Sˣ) : S[T;T⁻¹] →ₐ[S] S[T;T⁻¹] :=
-  AddMonoidAlgebra.lift S ℤ S[T;T⁻¹]
+  AddMonoidAlgebra.lift S S[T;T⁻¹] ℤ
     { toFun := fun m => C ((u ^ (Multiplicative.toAdd m) : Sˣ) : S) * T (Multiplicative.toAdd m)
       map_one' := by simp
       map_mul' := fun a b => by

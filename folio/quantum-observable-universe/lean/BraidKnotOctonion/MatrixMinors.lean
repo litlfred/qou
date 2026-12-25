@@ -205,7 +205,7 @@ theorem minor_mem (p : Fin (m + 1)) : minor R m p ∈ bi R (ini p) (ini p) := by
 
 /-- The value at the identity matrix. -/
 noncomputable def atOne (R : Type*) [CommRing R] (m : ℕ) : MPoly R m m →ₐ[R] R :=
-  AddMonoidAlgebra.lift R (Exps m m) R
+  AddMonoidAlgebra.lift R R (Exps m m)
     { toFun := fun M => ∏ a, ∏ p, (if a = p then 1 else 0 : R) ^ ((Multiplicative.toAdd M : Exps m m) a p)
       map_one' := by simp
       map_mul' := fun M N => by simp only [toAdd_mul, Pi.add_apply, pow_add, Finset.prod_mul_distrib] }

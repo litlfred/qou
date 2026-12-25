@@ -40,7 +40,7 @@ variable {R : Type*} [CommRing R]
 
 /-- `Tᵐ ↦ uᵐ Tᵐ` on `R[T^{±1}]`. -/
 def scaleHom (u : Rˣ) : R[T;T⁻¹] →ₐ[R] R[T;T⁻¹] :=
-  AddMonoidAlgebra.lift R ℤ R[T;T⁻¹]
+  AddMonoidAlgebra.lift R R[T;T⁻¹] ℤ
     { toFun := fun m => ((u ^ Multiplicative.toAdd m : Rˣ) : R) • T (Multiplicative.toAdd m)
       map_one' := by simp
       map_mul' := fun m n => by
@@ -140,7 +140,7 @@ theorem uq_smul' (m : Uq q c) : q2i q • q2 q • m = m := q2i_smul_q2 q m
 
 /-- `R[K^{±1}] → U`. -/
 def cartanK : R[T;T⁻¹] →ₐ[R] Uq q c :=
-  AddMonoidAlgebra.lift R ℤ (Uq q c)
+  AddMonoidAlgebra.lift R (Uq q c) ℤ
     { toFun := fun m => (((⟨K q c, Kinv q c, K_Kinv q c, Kinv_K q c⟩ : (Uq q c)ˣ) ^ Multiplicative.toAdd m :
         (Uq q c)ˣ) : Uq q c)
       map_one' := by simp

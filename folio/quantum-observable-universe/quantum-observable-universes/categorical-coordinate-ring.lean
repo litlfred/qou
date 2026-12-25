@@ -117,9 +117,9 @@ theorem categorical_coordinate_ring_universal
         φ (q_coord R) = qS ∧ φ (i_coord R) = iS := by
   -- `LaurentR R →ₐ[R] S` sending `T 1 ↦ qS`.
   let F : Multiplicative ℤ →* S := (Units.coeHom S).comp (zpowersHom Sˣ qS)
-  let f₁ : LaurentR R →ₐ[R] S := AddMonoidAlgebra.lift R ℤ S F
+  let f₁ : LaurentR R →ₐ[R] S := AddMonoidAlgebra.lift R S ℤ F
   have hf1 : f₁ (T 1) = (qS : S) := by
-    show AddMonoidAlgebra.lift R ℤ S F (Finsupp.single 1 1) = (qS : S)
+    show AddMonoidAlgebra.lift R S ℤ F (Finsupp.single 1 1) = (qS : S)
     rw [AddMonoidAlgebra.lift_single, one_smul]
     simp [F, zpowersHom_apply]
   -- Make `S` a `LaurentR R`-algebra via `f₁`, then `AdjoinRoot.liftHom`.

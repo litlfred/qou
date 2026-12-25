@@ -35,6 +35,9 @@ open Finsupp
 
 variable {k : Type*} [CommRing k] {X : Type*}
 
+/-- Lean v4.35 port: instance search no longer finds this inside `Module.End.instRing`. -/
+noncomputable instance : AddCommGroup (X →₀ k) := Finsupp.instAddCommGroup
+
 /-- The form `⟨u, v⟩ = ∑ w(x) u(x) v(x)`. -/
 noncomputable def form (w : X → k) : (X →₀ k) →ₗ[k] (X →₀ k) →ₗ[k] k :=
   Finsupp.lift _ k X fun x => w x • Finsupp.lapply x
