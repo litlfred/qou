@@ -703,3 +703,8 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - BASELINE (re-measure): `lean-direct-cone.sh …DeligneFactorInstance -k -j3`: 12-module cone, 2 rebuilt, 80 s. New file 5.2 s.
 - TRAP (authoring): under `Mathlib.Algebra.GCDMonoid.Basic` + the QOU StandardModel imports, `[Field K] → DecompositionMonoid K` does NOT synthesize; `GCDMonoid ℤ` needs a heavier import too. Prove it, don't assume it.
 - STABLE: `pre-transcription-audit.py --check` exits 1 on main from ~13 pre-existing NEW entries; report the new file's own stage, not the exit code.
+
+## 2026-12-25 — qou-ijqk domain case (deligneFactor_intended_of_domain)
+- STABLE: toolchain at `/tmp/lean-tc/lean-4.24.0-linux/bin` in that container; `source scripts/lean-direct-env.sh` then prepend it to PATH. RankOneSplit.lean verifies in ~5 s.
+- TRAP (authoring): new theorems appended after a file's `variable`-free sections need explicit `{R : Type*} [CommRing R]`; the "Unknown identifier `R`" error doubles as the autoImplicit=false control.
+- Result: braid-defect coefficients e13/e31 force all-nonzero braided gauge crossings to d(g-τ)(g'-π); DecompositionMonoid not needed. Commit e0c562a579.
