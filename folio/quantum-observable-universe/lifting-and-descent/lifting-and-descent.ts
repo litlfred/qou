@@ -203,6 +203,8 @@ export default chapter({
         "cosimplicial-crossed-groupoid",
         "ccg-crossed-module-structure",
         "ccg-crossed-module-structure-proof",
+        "crossed-module-inertia-central",
+        "crossed-module-inertia-central-proof",
         "cosimplicial-crossed-groupoid-proof",
         "descent-condition",
         "descent-cocycle-deviation",
