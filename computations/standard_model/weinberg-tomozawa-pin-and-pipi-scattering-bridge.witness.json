@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T04:45:04.940753+00:00",
-  "commitSha": "fd0f1ad5ac6e30d585b23657c6181a0436cb0f6f",
+  "computedAt": "2026-12-25T08:34:53.288054+00:00",
+  "commitSha": "0603682866d0566fd23c09087f112fada45b436a",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -19,6 +19,14 @@
       "passed": true,
       "tolerance": "1e-95",
       "source": "Exact piN<->pipi bridge, 2 a00 + 7 a02 = 0, CEX triangle, and 4 d_sigma_LO = 3 m_pi f^2_GMO verified in 105-dps flint.arb"
+    },
+    {
+      "name": "qou_su2_casimir_and_nlsm_substrate_bridge_matches_to_1e_minus_80",
+      "computed": "2.785770874e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge (F29 Wave-1 SU(2) Casimir & NLSM derivation of piN and pipi scattering lengths)"
     },
     {
       "name": "psi_experimental_a0_plus_consistent_with_zero_within_1sigma",
@@ -94,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 66,
+  "durationMs": 167,
   "computation": "weinberg-tomozawa-pin-and-pipi-scattering-bridge",
   "scriptFile": "weinberg_tomozawa_pin_and_pipi_scattering_probe.py",
-  "scriptHash": "b8a52981a55d",
-  "scriptCommitSha": "fd0f1ad5ac6e30d585b23657c6181a0436cb0f6f",
+  "scriptHash": "a2dc58e1c16d",
+  "scriptCommitSha": "0603682866d0566fd23c09087f112fada45b436a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -136,6 +144,9 @@
       "q0Anchor": "proton",
       "engine": "flint.arb",
       "lean_module": "QOU.StandardModel.WeinbergTomozawaPiNAndPiPiScatteringBridge",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge",
+      "f29_wave1_substrate_bridge": "qou-substrate-metrology-and-chiral-continuum-bridge.witness.json",
+      "f29_wave1_substrate_max_rel_err": "2.7857709e-85",
       "flint_working_dps": 105,
       "output_dps": 85,
       "numeric_quadrature_calls": 0,
