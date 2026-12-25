@@ -66,19 +66,11 @@ $$
 
 ***
 
-**4. No $S_{11}$ symmetry — crystallographic obstruction**
+**4. Period $11$ — crystallographic obstruction**
 
-The symmetry group of $T_{2,11}$ is **not** $S_{11}$ but the dihedral group:
+The torus knot $T_{2,11}$, the closure of $\sigma_1^{11} \in B_2$, has periods $2$ and $11$: rotations of $S^3$ of those orders, taken from the circle action that preserves the standard torus, carry the knot to itself. The two rotations commute and generate a cyclic group of order $22$. They lie in that circle action, so as symmetries up to isotopy they are trivial; the symmetry group of a nontrivial torus knot is $\mathbb{Z}_2$, and $T_{2,11}$ is chiral, so there is no reflection.
 
-$$
-  \mathrm{Sym}(T_{2,11})
-  = \mathbb{Z}_{11} \rtimes \mathbb{Z}_2
-  = D_{11}
-  \qquad (\text{order } 22).
-$$
-
-* $\mathbb{Z}_{11}$: rotational symmetry (the winding number is $11$, independent of the strand count — $T_{2,11}$ is a 2-strand braid $\sigma_1^{11} \in B_2$).
-* $\mathbb{Z}_2$: strand swap $S_2$ arising from $B_2 / \langle \sigma_1^2 = 1\rangle$.
+*Hypothesis.* The obstruction below assumes that a period of the knot must act through an automorphism of the Bring surface. This is a modelling hypothesis, not proved here.
 
 **$\mathbb{Z}_{11}$ cannot embed in $S_5$.** The maximum element order in $S_5$ is $6$ (cycle type $(2,3)$), and $11 > 5$ means no element of order $11$ can exist:
 
@@ -89,7 +81,7 @@ $$
 
 This acts as a **crystallographic obstruction at the group level**: $11$-fold rotational symmetry is incompatible with the $5$-sheet Bring surface, just as $5$-fold symmetry is incompatible with a lattice ([fivefold symmetry](#rem:fivefold-symmetry)).
 
-| Knot       |    Cyclic sym.    | Embeds in $S_5$? | Genus $\leq 4$? |        Status       |
+| Knot       |       Period      | Embeds in $S_5$? | Genus $\leq 4$? |        Status       |
 | ---------- | :---------------: | :--------------: | :-------------: | :-----------------: |
 | $T_{2,3}$  |   $\mathbb{Z}_3$  |        Yes       |   Yes ($g=1$)   |        Embeds       |
 | $T_{2,5}$  |   $\mathbb{Z}_5$  |        Yes       |   Yes ($g=2$)   |        Embeds       |

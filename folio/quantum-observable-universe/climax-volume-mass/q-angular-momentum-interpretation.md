@@ -32,10 +32,10 @@ $$
 | Knot | $n$ (strands) | $j$ | $J_q^2$ at the :refterm[aether parameter]{#aether-parameter} $q$ | Classical $j(j+1)$ |
 |------|:---:|:---:|:---:|:---:|
 | $0_1$ (unknot) | $1$ | $0$ | $0$ | $0$ |
-| $3_1$ (trefoil) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q = 0.7507$ | $0.75$ |
-| $4_1$ (figure-eight) | $2$ | $\frac{1}{2}$ | $0.7507$ | $0.75$ |
-| $5_1$ (cinquefoil) | $2$ | $\frac{1}{2}$ | $0.7507$ | $0.75$ |
-| $\mathcal{B}_3$ (Borromean) | $3$ | $\frac{1}{2}$ | $0.7507$ | $0.75$ |
+| $3_1$ (trefoil) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q$ | $3/4$ |
+| $4_1$ (figure-eight) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q$ | $3/4$ |
+| $5_1$ (cinquefoil) | $2$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q$ | $3/4$ |
+| $\mathcal{B}_3$ (Borromean) | $3$ | $\frac{1}{2}$ | $[1/2]_q [3/2]_q$ | $3/4$ |
 
 All single-component knots in $B_2$ carry spin $j = \tfrac{1}{2}$. The total spin of a link of $A$ blocks depends on coupling: the $A$ blocks (each $j = 1/2$) couple to total $J$ via $q$-Clebsch--Gordan coefficients.
 
