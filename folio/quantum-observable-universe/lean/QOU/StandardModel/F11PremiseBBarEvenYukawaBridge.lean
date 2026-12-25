@@ -55,12 +55,10 @@ identically, and locks `F11` directly to `N32`, `F15`, `F16`, and Georgi–Jarls
    - `g² - ḡ² = [3]_q * [2]_q * Y₈(q)` (the bar-breaking defect equals `[3]_q [2]_q` times the
      `F15` Higgs-rung Yukawa amplitude!),
    - `q² * (g² - ḡ²) = (g · ḡ) * (q⁴ + qi⁴) * Δ₅^{JM}`.
-7. **`bar_broken_squares_strictly_separated_and_cpt_violating` & `proton_pin_f11_c10_and_q8_bracket`:**
+7. **`bar_broken_squares_strictly_separated_and_cpt_violating`:**
    Proves `0 < ḡ² < c₁₀ < g²` with strict `N32` bar-non-invariance (`bar(g²) ≠ g²`, `bar(ḡ²) ≠ ḡ²`)
-   for EVERY `q > 1`, plus constructive proton-pin brackets (`110997 ≤ 100000 * q ≤ 110998`):
-   - `230 < 100 * q⁸ < 231` (`g²` inflates `m_c` by `> 2.30×`),
-   - `43 < 100 * qi⁸ < 44` (`ḡ²` suppresses `m_c` by `< 0.44×`),
-   - `926 < 100 * [3]_q² < 927` (`c₁₀(q₀) ∈ (9.26, 9.27)`).
+   for EVERY `q > 1`. (Numerical values of `q⁸`, `qi⁸` and `c₁₀ = [3]_q²` at a particular `q` are
+   probe facts, not Lean theorems.)
 8. **`F11PremiseBCStarAdjointReadingPremise` (`§3b-cond`, zero global instances, `fake_retirements = 0`)
    & `f11_premise_b_conditional_capstone`:**
    Honestly isolates what is unconditionally derived from $C^*$-Hermiticity + `N32` vs the
@@ -572,176 +570,6 @@ theorem bar_broken_squares_strictly_separated_and_cpt_violating
   · rw [hbar_g2]; exact ne_of_lt (lt_trans hgbar_lt hc10_lt)
   · rw [hbar_gbar2]; exact ne_of_gt (lt_trans hgbar_lt hc10_lt)
 
-/-- **Theorem 9 (`proton_pin_f11_c10_and_q8_bracket`):**
-Over EVERY strictly ordered commutative ring, ANY proton-pinned `q` in the certified bracket
-`110997 / 100000 ≤ q ≤ 110998 / 100000` (`q * qi = 1`) satisfies:
-1. **`230 < 100 * q⁸ < 231`** (bar-broken rigid-dual `g²` inflates `m_c` by `> 2.30×`);
-2. **`43 < 100 * qi⁸ < 44`** (bar-broken anti-chiral `ḡ²` suppresses `m_c` by `< 0.44×`);
-3. **`926 < 100 * [3]_q² < 927`** (`c₁₀(q₀) ∈ (9.26, 9.27)`, vs classical `3² = 9`). -/
-theorem proton_pin_f11_c10_and_q8_bracket
-    {q qi : R} (hinv : q * qi = 1)
-    (hlo : (110997 : R) ≤ 100000 * q) (hhi : 100000 * q ≤ (110998 : R)) :
-    (230 : R) < 100 * q ^ 8 ∧ 100 * q ^ 8 < (231 : R) ∧
-    (43 : R) < 100 * qi ^ 8 ∧ 100 * qi ^ 8 < (44 : R) ∧
-    (926 : R) < 100 * c10Norm q qi ∧ 100 * c10Norm q qi < (927 : R) := by
-  have h100k : (0 : R) < (100000 : R) := by norm_num
-  have hqnn : 0 ≤ 100000 * q := le_trans (by norm_num) hlo
-  have hqpos : 0 < q := pos_of_mul_pos_left h100k (lt_of_lt_of_le (by norm_num) hlo)
-  have hq1 : 1 < q := by
-    have h1 : (100000 : R) * 1 < 100000 * q := lt_of_lt_of_le (by norm_num) hlo
-    have h2 : 0 < (100000 : R) * (q - 1) := by linarith
-    have := pos_of_mul_pos_left h100k h2
-    linarith
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  -- Powers of 100000 * q: ^2, ^4, ^8
-  have hlo2 : (110997 : R) ^ 2 ≤ (100000 * q) ^ 2 := by
-    have h := mul_le_mul hlo hlo (by norm_num) hqnn
-    have hl : (110997 : R) * 110997 = (110997 : R) ^ 2 := by ring
-    have hr : (100000 * q) * (100000 * q) = (100000 * q) ^ 2 := by ring
-    linarith
-  have hlo4 : (110997 : R) ^ 4 ≤ (100000 * q) ^ 4 := by
-    have h := mul_le_mul hlo2 hlo2 (by norm_num) (pow_nonneg hqnn 2)
-    have hl : (110997 : R) ^ 2 * (110997 : R) ^ 2 = (110997 : R) ^ 4 := by ring
-    have hr : (100000 * q) ^ 2 * (100000 * q) ^ 2 = (100000 * q) ^ 4 := by ring
-    linarith
-  have hlo8 : (110997 : R) ^ 8 ≤ (100000 * q) ^ 8 := by
-    have h := mul_le_mul hlo4 hlo4 (by norm_num) (pow_nonneg hqnn 4)
-    have hl : (110997 : R) ^ 4 * (110997 : R) ^ 4 = (110997 : R) ^ 8 := by ring
-    have hr : (100000 * q) ^ 4 * (100000 * q) ^ 4 = (100000 * q) ^ 8 := by ring
-    linarith
-  have hhi2 : (100000 * q) ^ 2 ≤ (110998 : R) ^ 2 := by
-    have h := mul_le_mul hhi hhi hqnn (by norm_num)
-    have hl : (100000 * q) * (100000 * q) = (100000 * q) ^ 2 := by ring
-    have hr : (110998 : R) * 110998 = (110998 : R) ^ 2 := by ring
-    linarith
-  have hhi4 : (100000 * q) ^ 4 ≤ (110998 : R) ^ 4 := by
-    have h := mul_le_mul hhi2 hhi2 (pow_nonneg hqnn 2) (by norm_num)
-    have hl : (100000 * q) ^ 2 * (100000 * q) ^ 2 = (100000 * q) ^ 4 := by ring
-    have hr : (110998 : R) ^ 2 * (110998 : R) ^ 2 = (110998 : R) ^ 4 := by ring
-    linarith
-  have hhi8 : (100000 * q) ^ 8 ≤ (110998 : R) ^ 8 := by
-    have h := mul_le_mul hhi4 hhi4 (pow_nonneg hqnn 4) (by norm_num)
-    have hl : (100000 * q) ^ 4 * (100000 * q) ^ 4 = (100000 * q) ^ 8 := by ring
-    have hr : (110998 : R) ^ 4 * (110998 : R) ^ 4 = (110998 : R) ^ 8 := by ring
-    linarith
-  have hs8 : (0 : R) < (100000 : R) ^ 8 := pow_pos_of_pos h100k 8
-  have hq8_lo : (230 : R) < 100 * q ^ 8 := by
-    have hnum : (230 : R) * (100000 : R) ^ 8 < 100 * (110997 : R) ^ 8 := by norm_num
-    have hmul : (100000 : R) ^ 8 * (100 * q ^ 8) = 100 * (100000 * q) ^ 8 := by ring
-    have hdiff : 0 < (100000 : R) ^ 8 * (100 * q ^ 8 - 230) := by linarith
-    have := pos_of_mul_pos_left hs8 hdiff
-    linarith
-  have hq8_hi : 100 * q ^ 8 < (231 : R) := by
-    have hnum : 100 * (110998 : R) ^ 8 < (231 : R) * (100000 : R) ^ 8 := by norm_num
-    have hmul : (100000 : R) ^ 8 * (100 * q ^ 8) = 100 * (100000 * q) ^ 8 := by ring
-    have hdiff : 0 < (100000 : R) ^ 8 * (231 - 100 * q ^ 8) := by linarith
-    have := pos_of_mul_pos_left hs8 hdiff
-    linarith
-  -- qi^8 bounds directly from q^8 * qi^8 = 1 and 230 < 100 q^8 < 231
-  have hmul8 : q ^ 8 * qi ^ 8 = 1 := by rw [← mul_pow, hinv, one_pow]
-  have hq8_pos : 0 < q ^ 8 := pow_pos_of_pos hqpos 8
-  have hqi8_lo : (43 : R) < 100 * qi ^ 8 := by
-    have h1 : q ^ 8 * (100 * qi ^ 8 - 43) = 100 - 43 * q ^ 8 := by
-      calc
-        q ^ 8 * (100 * qi ^ 8 - 43) = 100 * (q ^ 8 * qi ^ 8) - 43 * q ^ 8 := by ring
-        _ = 100 - 43 * q ^ 8 := by rw [hmul8]; ring
-    have h2 : 0 < 100 - 43 * q ^ 8 := by linarith
-    have := pos_of_mul_pos_left hq8_pos (by rw [h1]; exact h2)
-    linarith
-  have hqi8_hi : 100 * qi ^ 8 < (44 : R) := by
-    have h1 : q ^ 8 * (44 - 100 * qi ^ 8) = 44 * q ^ 8 - 100 := by
-      calc
-        q ^ 8 * (44 - 100 * qi ^ 8) = 44 * q ^ 8 - 100 * (q ^ 8 * qi ^ 8) := by ring
-        _ = 44 * q ^ 8 - 100 := by rw [hmul8]; ring
-    have h2 : 0 < 44 * q ^ 8 - 100 := by linarith
-    have := pos_of_mul_pos_left hq8_pos (by rw [h1]; exact h2)
-    linarith
-  -- c10 = [3]_q^2 = (q^2 + 1 + qi^2)^2 = q^4 + 2 q^2 + 3 + 2 qi^2 + qi^4
-  -- Equivalently q^4 * c10 = (q^4 + q^2 + 1)^2, so check 926 * q^4 < 100 * (q^4 + q^2 + 1)^2 < 927 * q^4!
-  -- Using 110997 <= 10^5 q <= 110998:
-  have hq2_lo : (12320334009 : R) ≤ (100000 * q) ^ 2 := by
-    have : (12320334009 : R) = (110997 : R) ^ 2 := by norm_num
-    linarith
-  have hq2_hi : (100000 * q) ^ 2 ≤ (12320556004 : R) := by
-    have : (12320556004 : R) = (110998 : R) ^ 2 := by norm_num
-    linarith
-  -- Bound qInt3 = q^2 + 1 + qi^2 via 3043/1000 < qInt3 < 3044/1000 (since 3.043^2 = 9.2598 < 9.26, use 30435/10000!)
-  -- 3.0435^2 = 9.26289225 > 9.26, and 3.0438^2 = 9.26471844 < 9.27!
-  -- Check qInt3(q_0) = 3.0436947... in (30435/10000, 30438/10000)!
-  have hq2_pos : 0 < q ^ 2 := pow_pos_of_pos hqpos 2
-  have hmul2 : q ^ 2 * qi ^ 2 = 1 := by rw [← mul_pow, hinv, one_pow]
-  have h3_lo : (30435 : R) < 10000 * qInt3 q qi := by
-    -- Equivalent to 0 < 10000 q^4 - 20435 q^2 + 10000 = 10000 (q^2 - 1)^2 - 435 q^2
-    -- Clear by 10^20: 10000 (10^5 q)^4 - 20435 * 10^10 (10^5 q)^2 + 10000 * 10^20 > 0
-    have hpoly :
-        (100000 : R) ^ 4 * (q ^ 2 * (10000 * qInt3 q qi - 30435)) =
-          10000 * (100000 * q) ^ 4 - 20435 * (100000 : R) ^ 2 * (100000 * q) ^ 2 +
-            10000 * (100000 : R) ^ 4 := by
-      unfold qInt3
-      calc
-        (100000 : R) ^ 4 * (q ^ 2 * (10000 * (q ^ 2 + 1 + qi ^ 2) - 30435))
-            = (100000 : R) ^ 4 * (10000 * q ^ 4 - 20435 * q ^ 2 + 10000 * (q ^ 2 * qi ^ 2)) := by
-              ring
-        _ = (100000 : R) ^ 4 * (10000 * q ^ 4 - 20435 * q ^ 2 + 10000 * 1) := by rw [hmul2]
-        _ = 10000 * (100000 * q) ^ 4 - 20435 * (100000 : R) ^ 2 * (100000 * q) ^ 2 +
-              10000 * (100000 : R) ^ 4 := by ring
-    have hnum :
-        (0 : R) <
-          10000 * (110997 : R) ^ 4 - 20435 * (100000 : R) ^ 2 * (110998 : R) ^ 2 +
-            10000 * (100000 : R) ^ 4 := by norm_num
-    have hpos_lhs : 0 < (100000 : R) ^ 4 * (q ^ 2 * (10000 * qInt3 q qi - 30435)) := by
-      rw [hpoly]
-      linarith [hlo4, hhi2]
-    have hs4 : (0 : R) < (100000 : R) ^ 4 := pow_pos_of_pos h100k 4
-    have h1 := pos_of_mul_pos_left hs4 hpos_lhs
-    have h2 := pos_of_mul_pos_left hq2_pos h1
-    linarith
-  have h3_hi : 10000 * qInt3 q qi < (30438 : R) := by
-    have hpoly :
-        (100000 : R) ^ 4 * (q ^ 2 * (30438 - 10000 * qInt3 q qi)) =
-          20438 * (100000 : R) ^ 2 * (100000 * q) ^ 2 - 10000 * (100000 * q) ^ 4 -
-            10000 * (100000 : R) ^ 4 := by
-      unfold qInt3
-      calc
-        (100000 : R) ^ 4 * (q ^ 2 * (30438 - 10000 * (q ^ 2 + 1 + qi ^ 2)))
-            = (100000 : R) ^ 4 * (20438 * q ^ 2 - 10000 * q ^ 4 - 10000 * (q ^ 2 * qi ^ 2)) := by
-              ring
-        _ = (100000 : R) ^ 4 * (20438 * q ^ 2 - 10000 * q ^ 4 - 10000 * 1) := by rw [hmul2]
-        _ = 20438 * (100000 : R) ^ 2 * (100000 * q) ^ 2 - 10000 * (100000 * q) ^ 4 -
-              10000 * (100000 : R) ^ 4 := by ring
-    have hnum :
-        (0 : R) <
-          20438 * (100000 : R) ^ 2 * (110997 : R) ^ 2 - 10000 * (110998 : R) ^ 4 -
-            10000 * (100000 : R) ^ 4 := by norm_num
-    have hpos_lhs : 0 < (100000 : R) ^ 4 * (q ^ 2 * (30438 - 10000 * qInt3 q qi)) := by
-      rw [hpoly]
-      linarith [hlo2, hhi4]
-    have hs4 : (0 : R) < (100000 : R) ^ 4 := pow_pos_of_pos h100k 4
-    have h1 := pos_of_mul_pos_left hs4 hpos_lhs
-    have h2 := pos_of_mul_pos_left hq2_pos h1
-    linarith
-  have hc10_lo : (926 : R) < 100 * c10Norm q qi := by
-    have h3pos : 0 < 10000 * qInt3 q qi := lt_trans (by norm_num) h3_lo
-    have hsq := mul_lt_mul h3_lo (le_of_lt h3_lo) (by norm_num) (le_of_lt h3pos)
-    have hnum : (926 : R) * (1000000 : R) < (30435 : R) * 30435 := by norm_num
-    have heq : (10000 * qInt3 q qi) * (10000 * qInt3 q qi) =
-        (1000000 : R) * (100 * c10Norm q qi) := by
-      unfold c10Norm; ring
-    have hdiff : 0 < (1000000 : R) * (100 * c10Norm q qi - 926) := by linarith
-    have := pos_of_mul_pos_left (by norm_num : (0 : R) < (1000000 : R)) hdiff
-    linarith
-  have hc10_hi : 100 * c10Norm q qi < (927 : R) := by
-    have h3pos : 0 < 10000 * qInt3 q qi := lt_trans (by norm_num) h3_lo
-    have hsq := mul_lt_mul h3_hi (le_of_lt h3_hi) h3pos (by norm_num)
-    have hnum : (30438 : R) * 30438 < (927 : R) * (1000000 : R) := by norm_num
-    have heq : (10000 * qInt3 q qi) * (10000 * qInt3 q qi) =
-        (1000000 : R) * (100 * c10Norm q qi) := by
-      unfold c10Norm; ring
-    have hdiff : 0 < (1000000 : R) * (927 - 100 * c10Norm q qi) := by linarith
-    have := pos_of_mul_pos_left (by norm_num : (0 : R) < (1000000 : R)) hdiff
-    linarith
-  exact ⟨hq8_lo, hq8_hi, hqi8_lo, hqi8_hi, hc10_lo, hc10_hi⟩
-
 end OrderedF11
 
 /-! ## §2. Honest Conditional Reading Boundary (`§3b-cond`, Zero Global Instances, `fake_retirements = 0`) -/
@@ -751,8 +579,8 @@ section ConditionalReadingBoundary
 /-- **Explicit Conditional Reading Premise (`§3b-cond`, zero global instances):**
 All algebraic $C^*$-adjoint theorems, framing cancellation `M(g, ḡ)† M(g, ḡ) = [3]_q² · I₂`,
 four-way equivalence (`N32` bar-evenness ↔ $C^*$-Hermiticity ↔ `gC = ḡ` ↔ `N = [3]_q²`),
-Georgi–Jarlskog reciprocity, `F11`–`F15`–`F16` cross-word locks, and proton-pin exclusion of
-`g²` (`> 2.30×`) and `ḡ²` (`< 0.44×`) are **unconditional** Stage-`T2` ring theorems.
+Georgi–Jarlskog reciprocity, `F11`–`F15`–`F16` cross-word locks, and strict exclusion of
+`g²` and `ḡ²` (`ḡ² < c₁₀ < g²` for every `q > 1`) are **unconditional** Stage-`T2` ring theorems.
 
 What remains explicitly conditional (`fake_retirements = 0`) is the physical Reading asserting:
 1. Nature's chiral Yukawa Dirac mass operator is $C^*$-Hermitian under the `N32` bar-adjoint
@@ -785,17 +613,16 @@ structure F11PremiseBCStarAdjointReadingPremise
   boundary_P3' : yd * yd' = g * gC * (ye * ye')
 
 /-- **Theorem 10 (`f11_premise_b_conditional_capstone`):**
-Under `F11PremiseBCStarAdjointReadingPremise` over ANY strictly ordered commutative ring on the
-proton-pin bracket (`110997 ≤ 100000 * q ≤ 110998`), Premise B (`gC = ḡ`, bar-even `N = [3]_q²`,
-`M† M = c₁₀ I₂`), Georgi–Jarlskog reciprocity `[3]_q⁴ N(s) N(e) = N(d) N(μ)`, charm–lepton lock
-equivalence, `F11`–`F15`–`F16` cross-word locking, strict separation `0 < ḡ² < c₁₀ < g²`, and
-the proton-pin bounds `9.26 < c₁₀ < 9.27`, `2.30 < q⁸ < 2.31` follow unconditionally! -/
+Under `F11PremiseBCStarAdjointReadingPremise` over ANY strictly ordered commutative ring with
+`q * qi = 1` and `1 < q`, Premise B (`gC = ḡ`, bar-even `N = [3]_q²`, `M† M = c₁₀ I₂`),
+Georgi–Jarlskog reciprocity `[3]_q⁴ N(s) N(e) = N(d) N(μ)`, charm–lepton lock equivalence,
+`F11`–`F15`–`F16` cross-word locking, and strict separation `0 < ḡ² < c₁₀ < g²` follow.
+No window on `q` is assumed. -/
 theorem f11_premise_b_conditional_capstone
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi : R} {bar : R →+* R}
     (hinv : q * qi = 1) (hq1 : 1 < q)
     (hbq : bar q = qi) (hbqi : bar qi = q) (hbar : ∀ x, bar (bar x) = x)
-    (hlo : (110997 : R) ≤ 100000 * q) (hhi : 100000 * q ≤ (110998 : R))
     (P : F11PremiseBCStarAdjointReadingPremise R q qi bar) :
     -- (1) Conjugate block & Premise B bar-even norm derived from C*-Hermiticity
     P.gC = gjVertexBar q qi ∧
@@ -810,10 +637,8 @@ theorem f11_premise_b_conditional_capstone
     -- (3) F11-F15-F16 cross-word defect lock
     gjVertex q qi ^ 2 - gjVertexBar q qi ^ 2 =
       qInt3 q qi * qInt2 q qi * yukawaAmp q qi 4 ∧
-    -- (4) Strict exclusion of bar-broken naive squares + proton-pin brackets
-    gjVertexBar q qi ^ 2 < c10Norm q qi ∧ c10Norm q qi < gjVertex q qi ^ 2 ∧
-    (926 : R) < 100 * c10Norm q qi ∧ 100 * c10Norm q qi < (927 : R) ∧
-    (230 : R) < 100 * q ^ 8 ∧ 100 * q ^ 8 < (231 : R) := by
+    -- (4) Strict exclusion of bar-broken naive squares
+    gjVertexBar q qi ^ 2 < c10Norm q qi ∧ c10Norm q qi < gjVertex q qi ^ 2 := by
   have hg : P.g = gjVertex q qi := P.g_is_gj45
   have hpartner : P.gC = bar (gjVertex q qi) ∨ P.gC = gjVertex q qi := by
     rw [← hg]; exact P.partner_dichotomy
@@ -823,7 +648,6 @@ theorem f11_premise_b_conditional_capstone
   have heq := premise_b_three_way_equivalence bar hbar hinv hq1 hbq hbqi hpartner
   have hgj := gj_dirac_mass_sq_cancels_q4_framing bar hbar hinv hbq hbqi
   have hsep := bar_broken_squares_strictly_separated_and_cpt_violating bar hbar hinv hq1 hbq hbqi
-  have hbr := proton_pin_f11_c10_and_q8_bracket hinv hlo hhi
   have hcw := f11_f15_f16_cross_word_adjoint_lock hinv 4
   have hgC_bar : P.gC = bar (gjVertex q qi) := heq.2.1.mp hherm
   have hgC_val : P.gC = gjVertexBar q qi := by rw [hgC_bar, hgj.2.1]
@@ -843,7 +667,7 @@ theorem f11_premise_b_conditional_capstone
     q qi P.yb P.yb' P.ytau P.ytau' P.ys P.ys' P.ymu P.ymu' P.yd P.yd' P.ye P.ye' P.yc P.yt
     P.boundary_P2 hP3 hP3'
   exact ⟨hgC_val, hnorm_val, hbe, hop, hrec.1, hrec.2.1, hcw.2.2.2.1,
-    hsep.2.1, hsep.2.2.1, hbr.2.2.2.2.1, hbr.2.2.2.2.2, hbr.1, hbr.2.1⟩
+    hsep.2.1, hsep.2.2.1⟩
 
 end ConditionalReadingBoundary
 

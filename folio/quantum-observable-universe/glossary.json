@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T15:03:51.673Z",
+  "generated": "2026-12-25T18:31:09.303Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -585,7 +585,7 @@
       "section": "Structures on a Quantum Universe",
       "block": "def:categorical-connection",
       "kind": "definition",
-      "lean": "qou:QOU.CategoricalConnection"
+      "lean": "qou:QOU.LeibnizConnection"
     },
     {
       "slug": "categorical-dimension",
@@ -1342,6 +1342,15 @@
       "block": "def:crossing-energy",
       "kind": "definition",
       "lean": "qou:QOU.Braiding.CrossingEnergy"
+    },
+    {
+      "slug": "crossing-stable-hadron",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
+      "block": "def:hadron",
+      "kind": "definition",
+      "lean": "qou:QOU.Hadron"
     },
     {
       "slug": "cs-gram-determinant-ratio",
@@ -5017,6 +5026,15 @@
     },
     {
       "slug": "row-q-beta-borromean-quadrupole",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-q-beta-deformed-level-pairing",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
       "section": "For physicists",
