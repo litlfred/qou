@@ -9,7 +9,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:43Z
-updated_at: 2026-12-25T14:20:00Z
+updated_at: 2026-12-25T15:10:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -49,3 +49,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-25T14:20Z claimed (thread "Derive electroweak hypercharge and Higgs", S4)
 Owner thread: https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD . Working: rho = 1 from the covariant-derivative / Higgs-gauge vertex words (HWW, HZZ, HHWW, HHZZ) on main, using the custodial bidoublet closure of the 2026-12-24 ruling (sigma = -1). Branch claude/huev-rho-custodial-2026-12-25. Math PR only on an owner card.
+
+## 2026-12-25T15:10Z result (S4 thread)
+Conditional on the named premise `HiggsCovariantWordCustodialShadow`: the classical shadow of the Jucys–Murphy covariant derivative on X_H = End V acts as SU(2)_L on the left and g'B·T3R on the right, with the kinetic word the pivotal norm. Given it, all four vertex words (HWW, HZZ, HHWW, HHZZ) and rho = 1 in ring form (m_W² N² = m_Z² g², N = g² + g'²) are proved: Lean `HiggsGaugeVertexWordsCustodialRho.lean`, branch claude/huev-rho-custodial-2026-12-25 @8b77e7ef3ee (no PR yet; owner card pending). A Y = 0 triplet vev gives defect 4 g² v_T² N², so the custodial vacuum is what forces rho = 1. Note: #19212 `n12_custodial_rho_and_sirlin_shift_closure` assumes m_Z c_W = m_W, so its rho_0 = 1 holds by definition. Open: derive the premise; the q ≠ 1 Schur argument. Audit docs/audits/2026-12-25-huev-rho-custodial.md.
