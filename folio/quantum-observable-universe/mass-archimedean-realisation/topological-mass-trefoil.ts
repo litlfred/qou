@@ -2,7 +2,7 @@ import { example } from "../../schema/builders";
 
 export default example({
   label: "ex:topological-mass-trefoil",
-  title: "Topological mass of the trefoil knot (electron)",
+  title: "Topological mass of the trefoil knot (backup electron reading)",
   interprets: "conj:topological-mass-formula",
   uses: [
     "conj:topological-mass-formula",

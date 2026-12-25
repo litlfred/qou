@@ -69,7 +69,7 @@ $e^-$, repeating.
 
 The following evaluation is a numerical reading of the degree-cycling picture, not part of the proposition. It groups the whole series, descended and transient parts together, so its coefficients are not those of $\Phi^{\mathrm{trans}}$ alone.
 
-For the electron (trefoil, $\mathrm{Li}_2(q^{-2})/\hbar_q^2$
+For the electron in the backup trefoil reading ($\mathrm{Li}_2(q^{-2})/\hbar_q^2$
 mass formula), grouping the $\mathrm{Li}_2$ series by
 $n \bmod 3$:
 

@@ -2,7 +2,7 @@ The $\Phi_1$-minimisation of [Shell filling minimises $\Phi_1$: the LP dual of t
 
 1. Inner-shell sites are cheaper because each additional :refterm[electron]{#electron-knot} in a partly filled inner shell reduces $\Phi_1$ more than any valence electron.
 
-2. Paired slots are dearer because parallel electron trefoils have lower $\Phi_1$ than antiparallel pairs, and the $ee$ crossing ($\sigma$, repulsive) is paid only when two electrons share an orbital.
+2. Paired slots are dearer because parallel electron words have lower $\Phi_1$ than antiparallel pairs, and the $ee$ crossing ($\sigma$, repulsive) is paid only when two electrons share an orbital.
 
 **Hund's second rule from the Coulomb kernel.** Among the terms of largest spin, Hund's second rule picks the one of largest orbital angular momentum $L$. Unlike the two inequalities above, this choice is derived, under three conditions: first order in the electron repulsion, a single configuration, and the $1/r_{12}$ kernel, which is the Green function of the Laplacian in three dimensions. For every $p$ shell, and for the $d$ shells with one, four, five, six or nine electrons, there is only one term of largest spin, so nothing needs choosing. For $d^2$, $d^3$, $d^7$ and $d^8$ the choice is between an $F$ term and a $P$ term. The classical Slater–Condon energies give
 

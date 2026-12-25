@@ -80,6 +80,7 @@ $$
 
 **Shell transitions are R-I moves.**
 
+In the backup reading, where the electron is the trefoil $\sigma_0^3 \in B_2$ (closing to $T_{2,3}$), this works as follows; the count has not been re-derived for the primary electron word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the two-component Hopf link.
 When a :refterm[photon]{#photon} is absorbed by the hydrogen atom, the electron
 trefoil $T_{2,3}$ undergoes a **Reidemeister I move** within its
 Hopf link to the proton: a curl is added to the trefoil diagram
@@ -124,6 +125,6 @@ between identity and state is precisely one Reidemeister move:
 R-I.
 
 This is why an excited hydrogen atom is still hydrogen: the
-electron is still a trefoil (knot type unchanged by R-I).  But
+electron, in the backup reading, is still a trefoil (knot type unchanged by R-I).  But
 it is in a different state: the trefoil's writhe is different
 (embedding changed by R-I), and the binding energy differs.
