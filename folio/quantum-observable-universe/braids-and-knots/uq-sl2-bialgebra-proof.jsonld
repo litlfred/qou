@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-uq-sl2-bialgebra",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:uq-sl2-bialgebra",
+  "kind": "proof",
+  "title": "Proof that $\\mathcal{U}_q(\\mathfrak{su}(2))$ is a bialgebra with a unique matrix-coefficient coproduct",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uq-sl2-bialgebra"
+  ],
+  "text": "uq-sl2-bialgebra-proof.md",
+  "provenance": "authored"
+}
