@@ -12565,3 +12565,4 @@ import QOU.StandardModel.BMixingAndRareDecayFCNCBridge
 import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.Nuclear.BogutaBodmerUnifiedRMFCouplings
 import QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge
+import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
