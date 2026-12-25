@@ -12619,3 +12619,4 @@ import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
 
 import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
 import QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge
+import QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS
