@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:54:45.323760+00:00",
-  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:40:59.431166+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "arm_1p_B_langer_collapses_8_emitter_median_below_0p45_dex_and_gt_5x_over_l0",
@@ -55,10 +55,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 45,
+  "durationMs": 4,
   "computation": "nuclear-wave18-proton-and-two-proton-radioactivity",
   "scriptFile": "nuclear_wave18_proton_and_two_proton_radioactivity_probe.py",
-  "scriptHash": "ca341b464a60",
+  "scriptHash": "67bf82704a19",
   "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 105,
@@ -67,9 +67,8 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -96,7 +95,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.ProtonAndTwoProtonDripLineRadioactivityBridge",
-      "elapsed_seconds": "419096899/1000000000"
+      "elapsed_seconds": "56900839/500000000"
     },
     "derived_qou_scales": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -434,5 +433,8 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
