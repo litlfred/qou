@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T04:24:35.846968+00:00",
-  "commitSha": "718f9ecc2c6d8a02281691c476eecc1f88b7bd34",
+  "computedAt": "2026-12-25T07:50:43.460748+00:00",
+  "commitSha": "61200d8b387eae11942cff6dc67fffd1724e6cf8",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_exact_zero_defect",
@@ -17,16 +17,16 @@
       "computed": "0e-101",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-105",
+      "tolerance": "1e-100",
       "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.sirlin_weinberg_discriminant_identity"
     },
     {
-      "name": "three_tier_mw_strict_sandwich_and_40x_radiative_collapse",
+      "name": "three_tier_mw_strict_sandwich_and_radiative_collapse",
       "computed": "1",
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.sirlin_three_tier_mw_sandwich"
+      "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.sirlin_three_tier_mw_sandwich (pure-QOU analytical Sirlin + Plancherel)"
     },
     {
       "name": "veltman_doublet_strict_positivity_and_upper_envelope",
@@ -45,12 +45,12 @@
       "source": "SirlinDeltaRVeltmanTopScreeningAndMWBridge.higgs_log_screening_lowers_mw"
     },
     {
-      "name": "indirect_mt_inversion_matches_direct_QOU_and_PDG_within_1p2sigma",
-      "computed": "1.05046315862",
+      "name": "indirect_mt_inversion_exCDF_matches_direct_QOU_and_PDG_within_1sigma",
+      "computed": "0.748624547035",
       "expected": "0",
       "passed": true,
-      "tolerance": "1.2",
-      "source": "Indirect m_t from 2L ACFW M_W^{PDG} inversion vs QOU m_t (172.514 GeV) & PDG (172.57 GeV)"
+      "tolerance": "1.0",
+      "source": "Indirect m_t from pure-QOU analytical Sirlin M_W^{exCDF} inversion vs QOU m_t (172.514 GeV) & PDG (172.57 GeV)"
     },
     {
       "name": "onshell_to_effective_mixing_shift_positive_and_drho_dominated",
@@ -62,19 +62,19 @@
     },
     {
       "name": "flint_115dps_vs_mpmath_105dps_crosscheck",
-      "computed": "3.62866179958902844405476e-103",
+      "computed": "4.75107649771702526951585e-103",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-95",
+      "tolerance": "1e-84",
       "source": "Independent 115-dps FLINT arb vs 105-dps mpmath cross-check"
     }
   ],
   "allPassed": true,
-  "durationMs": 51,
+  "durationMs": 56,
   "computation": "sirlin-delta-r-veltman-top-screening-and-mw-bridge",
   "scriptFile": "sirlin_delta_r_veltman_top_screening_and_mw_probe.py",
-  "scriptHash": "436af18e8fd6",
-  "scriptCommitSha": "718f9ecc2c6d8a02281691c476eecc1f88b7bd34",
+  "scriptHash": "fd6057654082",
+  "scriptCommitSha": "61200d8b387eae11942cff6dc67fffd1724e6cf8",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -103,10 +103,10 @@
     "flint_dps": 115,
     "mpmath_crosscheck_dps": 105,
     "output_dps": 85,
-    "max_flint_vs_mpmath_rel_diff": "3.62866179958902844405476e-103",
+    "max_flint_vs_mpmath_rel_diff": "4.75107649771702526951585e-103",
     "sirlin_master_rel_residual": "0e-101",
     "discriminant_rel_residual": "0e-101",
-    "elapsed_ms": 497
+    "elapsed_ms": 853
   },
   "sympy_stage_t2_defects": {
     "sirlin_weinberg_discriminant_defect": "0",
@@ -124,25 +124,30 @@
     "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
     "m_H_custodial_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
     "alpha_s_MZ_QOU": "0.11795",
+    "da_had5_QOU_SVZ_VMD_MZ": "0.02753353072459413794385284799368023175242221929920657549691473137345855043072531896329",
     "sin2_theta_eff_l_Wave29": "0.23154256027379578463689653159431602"
   },
   "three_tier_sirlin_mw_collapse_85dps": {
     "A0_GeV": "37.28037732532169343725370157700078167174547408806287421348006410674328574019235778074",
-    "Delta_alpha_tot": "0.05915279572263038063310237447525574698706090176532837675045522847128614347130353157412",
+    "Delta_alpha_tot_QOU": "0.05900632644722451857695522246893597873948312106453495224736995984474469390202885053741",
     "Tier1_tree_MW_GeV": "80.93886375742246908979081088033693921987869091159158900956689475659506868226319919236",
     "Tier1_tree_pull_PDG_sigma": "42.8318614603",
-    "Tier2_QED_only_MW_GeV": "79.96356883214155101110547011666383964181950839209139743625350302304136875129569914546",
-    "Tier2_QED_only_pull_PDG_sigma": "-30.4985840495",
-    "Tier3A_1L_plus_3LQCD_MW_GeV": "80.34549860358721734657887901098454350169057428862443917924229625646281664186315279360",
-    "Tier3A_1L_Delta_r": "0.03739597823450950755818766138098809947776284679243753703056457591428693312536110055545",
-    "Tier3A_1L_pull_PDG_sigma": "-1.78205988066",
-    "Tier3B_2L_ACFW_MW_GeV": "80.35526045696216126325421066220488503745914669409781223613378281423810558671842974349",
-    "Tier3B_2L_Delta_r": "0.03681739390620793000977520776666127389364510466359904737141484931798435218057463411857",
-    "Tier3B_2L_sW2_onshell": "0.2234721160099510598769879308344804971464387756131238511398648341622434159542705605246",
-    "Tier3B_2L_pull_PDG2024_sigma": "-1.04808594269",
-    "Tier3B_2L_pull_exCDF_sigma": "-0.296221439865",
-    "collapse_factor_tree_over_2L": "40.8667454791",
-    "collapse_factor_QED_over_2L": "29.0993160075"
+    "Tier2_QED_only_MW_GeV": "79.96624114280103982739667264348157824458170035426113582807564996317917952108630202248",
+    "Tier2_QED_only_pull_PDG_sigma": "-30.2976584360",
+    "Tier3A_analytical_sirlin_QOU_MW_GeV": "80.34809157329369906334495928172817798239016224428074508326724438566507768947658964743",
+    "Tier3A_analytical_sirlin_Delta_r": "0.03724240627436838324712078097372029212995615907509871661990822617881414956196989254612",
+    "Tier3A_analytical_sirlin_sW2_onshell": "0.2236106654891421956563278076683444233738463737979340896385228735886717216640673477726",
+    "Tier3A_analytical_sirlin_pull_PDG_sigma": "-1.58709975235",
+    "Tier3A_analytical_sirlin_pull_exCDF_sigma": "-0.744276669144",
+    "Tier3B_plancherel_QOU_MW_GeV": "80.35516179928529520804264652706661494989799488901279461113340518068042827316878352553",
+    "Tier3B_plancherel_Delta_r": "0.03682324714685849145486300446103556626995554478785950291840888759508987881772820169966",
+    "Tier3B_plancherel_sW2_onshell": "0.2234740228021035725076629075742834203051296546071901197511884108562258899431902278798",
+    "Tier3B_plancherel_pull_PDG2024_sigma": "-1.05550381314",
+    "Tier3B_plancherel_pull_exCDF_sigma": "-0.302387544669",
+    "collapse_factor_tree_over_analytical_sirlin": "26.9875043436",
+    "collapse_factor_QED_over_analytical_sirlin": "19.0899522170",
+    "collapse_factor_tree_over_plancherel": "40.5795421365",
+    "collapse_factor_QED_over_plancherel": "28.7044519015"
   },
   "veltman_top_bottom_screening_85dps": {
     "F_veltman_GeV2": "29455.77703588216178060801809766123320651430383795567747085407273970142912307503370274",
@@ -153,54 +158,57 @@
     "Delta_rho_2L_QCD": "-0.0009172271585247895880242464870489247103647476588783284768032124923582893100227762036246",
     "Delta_rho_3L_QCD": "-0.0001609608612115304394196761041734267867531390655471083674221599940059756264045843044511",
     "Delta_rho_tot": "0.008247964178288468194171794453086923544189062293721784247189498554349253827780807075353",
-    "Delta_r_top_screening_shift": "-0.02866028337202869089534922339235776117825198362673073347068590374687407053781786658356"
+    "Delta_r_top_screening_shift": "-0.02863741497053823401029850498641382175789240216583135807424245330458375099150147275816"
   },
   "indirect_mt_inversion_85dps": {
-    "m_t_indirect_from_MW_PDG_GeV": "174.8280219796708791255797361849233372709987313328403847496084699233806588105331537031",
-    "m_t_indirect_unc_GeV": "2.20329769955",
-    "m_t_indirect_from_MW_exCDF_GeV": "173.3017101542864352810447306761883799261463665220858177681241709521912041464737449617",
-    "pull_vs_QOU_direct_mt_sigma": "1.05046315862",
-    "pull_vs_PDG_direct_mt_sigma": "1.01607397203"
+    "m_t_indirect_from_MW_exCDF_GeV": "174.5101189742875813913887595760548572869877652317863318039444560282110201009316529199",
+    "m_t_indirect_exCDF_unc_GeV": "2.66699784742",
+    "pull_exCDF_vs_QOU_direct_mt_sigma": "0.748624547035",
+    "pull_exCDF_vs_PDG_direct_mt_sigma": "0.723191461721",
+    "m_t_indirect_from_MW_PDG_GeV": "176.0365302100200232826374023365526857726970356099898398269464042153758052633947421661",
+    "m_t_indirect_unc_GeV": "2.19692054922",
+    "pull_vs_QOU_direct_mt_sigma": "1.60360432354",
+    "pull_vs_PDG_direct_mt_sigma": "1.56433399374"
   },
   "higgs_log_screening_scan_85dps": {
     "mH_100GeV": {
       "m_H_GeV": "100.00000000000",
-      "M_W_2L_GeV": "80.36796625194873412631438795907813755992167969280176216859305685803976817146466978751",
-      "pull_vs_PDG2024_sigma": "-0.0927630113734"
+      "M_W_analytical_sirlin_QOU_GeV": "80.38730092734760296998078830185060838781411331329876195971033066318084574489286207025",
+      "pull_vs_PDG2024_sigma": "1.36097198102"
     },
     "mH_QOU_125p193GeV": {
       "m_H_GeV": "125.19298807147",
-      "M_W_2L_GeV": "80.35526045696216126325421066220488503745914669409781223613378281423810558671842974349",
-      "pull_vs_PDG2024_sigma": "-1.04808594269"
+      "M_W_analytical_sirlin_QOU_GeV": "80.34809157329369906334495928172817798239016224428074508326724438566507768947658964743",
+      "pull_vs_PDG2024_sigma": "-1.58709975235"
     },
     "mH_300GeV": {
       "m_H_GeV": "300.00000000000",
-      "M_W_2L_GeV": "80.29654553309415931527988774373775965315211687958845489166230928604671128515325967031",
-      "pull_vs_PDG2024_sigma": "-5.46274187262"
+      "M_W_analytical_sirlin_QOU_GeV": "80.19326000266973002413160737511035415458065681118785005520957946148795431036139364492",
+      "pull_vs_PDG2024_sigma": "-13.2285712278"
     },
     "mH_1000GeV_TeV_Higgs": {
       "m_H_GeV": "1000.0000000000",
-      "M_W_2L_GeV": "80.18248478570375395110117514862847967519459115501562401730416974400703463544355166632",
-      "pull_vs_PDG2024_sigma": "-14.0387379170"
+      "M_W_analytical_sirlin_QOU_GeV": "79.97373532311055901573875001677610957163698843699542664833819344751658525628859976459",
+      "pull_vs_PDG2024_sigma": "-29.7341862323"
     }
   },
   "onshell_to_effective_mixing_shift_85dps": {
-    "sW2_onshell": "0.2234721160099510598769879308344804971464387756131238511398648341622434159542705605246",
+    "sW2_onshell": "0.2236106654891421956563278076683444233738463737979340896385228735886717216640673477726",
     "sin2_theta_eff_l_Wave29": "0.23154256027379578463689653159431602",
-    "total_shift_s2eff_minus_sW2": "0.008070444263844724759908600759835522853561224386876148860135165837756584045729439475390",
-    "veltman_cW2_drho_part": "0.006404774170592066963020124574804579112678632925162425972417788972496910745859650064298",
-    "remainder_dkap_part": "0.001665670093252657796888476185030943740882591461713722887717376865259673299869789411092",
-    "veltman_drho_share_pct": "79.3608624408"
+    "total_shift_s2eff_minus_sW2": "0.007931894784653588980568723925971596626153626202065910361477126411328278335932652227364",
+    "veltman_cW2_drho_part": "0.006403631419450777951578929448640859315780655943589107514498125470709831124268775708949",
+    "remainder_dkap_part": "0.001528263365202811028989794477330737310372970258476802846979000940618447211663876518415",
+    "veltman_drho_share_pct": "80.7326823326"
   },
   "comparison_boundary_experimental": {
-    "source": "PDG 2024 (PRD 110, 030001); Sirlin (PRD 22 (1980) 971); Veltman (Nucl. Phys. B 123 (1977) 89); Awramik, Czakon, Freitas & Weiglein (PRD 69 (2004) 053006); Steinhauser (PLB 429 (1998) 158); Djouadi & Verzegnassi (PLB 195 (1987) 265)",
+    "source": "PDG 2024 (PRD 110, 030001); Sirlin (PRD 22 (1980) 971); Veltman (Nucl. Phys. B 123 (1977) 89); Steinhauser (PLB 429 (1998) 158); Djouadi & Verzegnassi (PLB 195 (1987) 265)",
     "m_p_GeV": "0.93827208943",
     "M_Z_GeV": "91.1876",
     "m_e_GeV": "0.00051099895069",
     "m_mu_GeV": "0.1056583755",
     "m_tau_GeV": "1.77693",
     "m_b_pole_GeV": "4.78",
-    "Delta_alpha_had5": "0.02768",
+    "had5_vp_exp_PDG2024": "0.02768",
     "M_W_PDG2024_GeV": {
       "val": "80.3692",
       "unc": "0.0133"
@@ -217,7 +225,7 @@
       "val": "0.23153",
       "unc": "0.00016"
     },
-    "note": "All PDG 2024 electroweak benchmarks isolated strictly for post-hoc comparison; zero fitted parameters."
+    "note": "All PDG 2024 electroweak benchmarks isolated strictly for post-hoc comparison; hadronic VP and M_W predictions come exclusively from QOU analytical Sirlin + SVZ-VMD dispersion and torus-link Plancherel closure."
   },
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

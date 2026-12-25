@@ -170,12 +170,12 @@ def main() -> None:
         (_ROOT / "computations/standard_model/running-qed-alpha-mz-and-leptonic-vp-bridge.witness.json").read_text()
     )
 
-    MW_qou_str = w_sirlin["three_tier_sirlin_mw_collapse_85dps"]["Tier3B_2L_ACFW_MW_GeV"]
+    MW_qou_str = w_sirlin["three_tier_sirlin_mw_collapse_85dps"]["Tier3B_plancherel_QOU_MW_GeV"]
     sW2_on_str = w_sirlin["onshell_to_effective_mixing_shift_85dps"]["sW2_onshell"]
     s2eff_qou_str = w_sirlin["upstream_qou_zero_fit_ew_inputs_85dps"]["sin2_theta_eff_l_Wave29"]
     mH_qou_str = w_sirlin["upstream_qou_zero_fit_ew_inputs_85dps"]["m_H_custodial_1L_GeV"]
     v_qou_str = w_sirlin["upstream_qou_zero_fit_ew_inputs_85dps"]["v_weak_sigma_neg1_GeV"]
-    alpha_inv_MZ_str = w_qed["dyson_running_alpha_MZ_85dps"]["alpha_inv_MZ_KNT19_had"]
+    alpha_inv_MZ_str = w_qed["dyson_running_alpha_MZ_85dps"]["alpha_inv_MZ_QOU"]
 
     sympy_identities = run_sympy_identities()
 
@@ -466,12 +466,12 @@ def main() -> None:
         "selected": "none",
         "wave": "Lean Wave 41",
         "upstream_qou_ew_inputs_85dps": {
-            "MW_QOU_2L_ACFW_GeV": MW_qou_str,
+            "MW_QOU_Plancherel_GeV": MW_qou_str,
             "sW2_onshell_QOU": sW2_on_str,
             "sin2_theta_eff_l_QOU_Wave29": s2eff_qou_str,
             "mH_QOU_1L_GeV": mH_qou_str,
             "v_QOU_sigma_neg1_GeV": v_qou_str,
-            "alpha_inv_MZ_KNT19_Wave38": alpha_inv_MZ_str,
+            "alpha_inv_MZ_QOU_Wave38": alpha_inv_MZ_str,
         },
         "sympy_exact_identities": sympy_identities,
         "peskin_takeuchi_2x2_inversion": {

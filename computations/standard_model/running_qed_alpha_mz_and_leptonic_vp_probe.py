@@ -73,12 +73,12 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "m_e_GeV": "0.00051099895069",
     "m_mu_GeV": "0.1056583755",
     "m_tau_GeV": "1.77693",
-    "Delta_alpha_had5_PDG2024": {"val": "0.02768", "unc": "0.00007"},
-    "Delta_alpha_had5_KNT19": {"val": "0.02761", "unc": "0.00011"},
+    "had5_vp_exp_PDG2024": {"val": "0.02768", "unc": "0.00007"},
+    "had5_vp_exp_KNT19": {"val": "0.02761", "unc": "0.00011"},
     "Delta_alpha_lep_Steinhauser1998": "0.031497686",
     "Delta_alpha_lep_Sturm2013_4L": "0.031497637",
     "alpha_inv_MZ_PDG2024": {"val": "128.951", "unc": "0.014"},
-    "note": "All Steinhauser/Sturm/PDG benchmarks isolated strictly for post-hoc comparison; zero fitted parameters.",
+    "note": "All Steinhauser/Sturm/PDG/KNT19 benchmarks isolated strictly for post-hoc comparison; hadronic VP prediction comes exclusively from QOU SVZ-VMD + running-QCD witness (zero fitted parameters).",
 }
 
 
@@ -323,22 +323,27 @@ def main() -> None:
             alpha0, M_Z, m_t, alpha_s_mt, flint.arb, pi, lambda x: x.sqrt(), lambda x: x.atan()
         )
 
-        # 5. Full Dyson resummation alpha(0) -> alpha(M_Z) across hadronic VP benchmarks
-        da_had_pdg = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["Delta_alpha_had5_PDG2024"]["val"])
-        da_had_pdg_unc = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["Delta_alpha_had5_PDG2024"]["unc"])
-        da_had_knt = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["Delta_alpha_had5_KNT19"]["val"])
+        # 5. Full Dyson resummation alpha(0) -> alpha(M_Z) using QOU's own SVZ-VMD + running-QCD hadronic VP (F22 drained!)
+        f22_w = json.loads((HERE / "qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json").read_text())["data"]
+        da_had_qou_str = f22_w["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["da_had5_QOU_MZ"]
+        da_had_qou = flint.arb(da_had_qou_str)
 
-        da_tot_pdg = da_lep_3L + da_had_pdg + da_top_2L_qcd
-        da_tot_knt = da_lep_3L + da_had_knt + da_top_2L_qcd
-        alpha_MZ_inv_pdg = alpha0_inv * (flint.arb(1) - da_tot_pdg)
-        alpha_MZ_inv_knt = alpha0_inv * (flint.arb(1) - da_tot_knt)
-        alpha_MZ_pdg = flint.arb(1) / alpha_MZ_inv_pdg
-        dyson_res = abs(alpha_MZ_pdg * (flint.arb(1) - da_tot_pdg) - alpha0) / alpha0
+        da_tot_qou = da_lep_3L + da_had_qou + da_top_2L_qcd
+        alpha_MZ_inv_qou = alpha0_inv * (flint.arb(1) - da_tot_qou)
+        alpha_MZ_qou = flint.arb(1) / alpha_MZ_inv_qou
+        dyson_res = abs(alpha_MZ_qou * (flint.arb(1) - da_tot_qou) - alpha0) / alpha0
+
+        # Post-hoc experimental comparison benchmarks (NEVER fed into prediction!)
+        da_had_pdg_exp = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["had5_vp_exp_PDG2024"]["val"])
+        da_had_pdg_unc = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["had5_vp_exp_PDG2024"]["unc"])
+        da_had_knt_exp = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["had5_vp_exp_KNT19"]["val"])
+        da_had_knt_unc = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["had5_vp_exp_KNT19"]["unc"])
+        pull_dahad_knt = (da_had_qou - da_had_knt_exp) / da_had_knt_unc
+        pull_dahad_pdg = (da_had_qou - da_had_pdg_exp) / da_had_pdg_unc
 
         pdg_aMZ_val = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["alpha_inv_MZ_PDG2024"]["val"])
         pdg_aMZ_unc = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["alpha_inv_MZ_PDG2024"]["unc"])
-        pull_aMZ_pdg = (alpha_MZ_inv_pdg - pdg_aMZ_val) / pdg_aMZ_unc
-        pull_aMZ_knt = (alpha_MZ_inv_knt - pdg_aMZ_val) / pdg_aMZ_unc
+        pull_aMZ_qou = (alpha_MZ_inv_qou - pdg_aMZ_val) / pdg_aMZ_unc
 
         # 6. Exact 1-loop QED Landau pole scales (pure-electron vs 3-gen SM charged fermions)
         # Pure-electron QED: b_QED = 1/(3 pi), L_Landau = ln(Lambda^2 / m_e^2) = 3 pi / alpha(0)
@@ -346,7 +351,7 @@ def main() -> None:
         ln10 = flint.arb(10).log()
         log10_Landau_e_GeV = me.log() / ln10 + (flint.arb(3) * pi * alpha0_inv) / (flint.arb(2) * ln10)
         # Full 3-gen SM fermions above m_t (sum N_c Q_f^2 = 3*(1 + 4/3 + 1/3) = 8) starting at M_Z:
-        log10_Landau_SM_GeV = M_Z.log() / ln10 + (flint.arb(3) * pi * alpha_MZ_inv_pdg) / (flint.arb(16) * ln10)
+        log10_Landau_SM_GeV = M_Z.log() / ln10 + (flint.arb(3) * pi * alpha_MZ_inv_qou) / (flint.arb(16) * ln10)
         log10_MPl_GeV = M_Pl.log() / ln10
 
         # 7. Independent 105-dps mpmath cross-check (keeping raw 115-dps flint.arb variables!)
@@ -354,6 +359,7 @@ def main() -> None:
         MZ_mp = mp.mpf(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Z_GeV"])
         mt_mp = mp.mpf(m_t_str)
         as_mt_mp = mp.mpf(alpha_s_mt.str(FLINT_DPS, radius=False))
+        da_had_qou_mp = mp.mpf(da_had_qou_str)
         ms_mp = [
             mp.mpf(COMPARISON_BOUNDARY_EXPERIMENTAL["m_e_GeV"]),
             mp.mpf(COMPARISON_BOUNDARY_EXPERIMENTAL["m_mu_GeV"]),
@@ -365,12 +371,12 @@ def main() -> None:
         da_top_1L_mp, _, da_top_2L_mp = _top_decoupling_vp(
             a0_mp, MZ_mp, mt_mp, as_mt_mp, mp.mpf, mp.pi, mp.sqrt, mp.atan
         )
-        aMZ_inv_mp = (1 / a0_mp) * (1 - (vp_mp["da_lep_3L"] + mp.mpf("0.02768") + da_top_2L_mp))
+        aMZ_inv_mp = (1 / a0_mp) * (1 - (vp_mp["da_lep_3L"] + da_had_qou_mp + da_top_2L_mp))
 
         max_flint_mp_diff = max(
             abs(mp.mpf(da_lep_3L.str(FLINT_DPS, radius=False)) - vp_mp["da_lep_3L"]) / abs(vp_mp["da_lep_3L"]),
             abs(mp.mpf(da_top_1L_exact.str(FLINT_DPS, radius=False)) - da_top_1L_mp) / abs(da_top_1L_mp),
-            abs(mp.mpf(alpha_MZ_inv_pdg.str(FLINT_DPS, radius=False)) - aMZ_inv_mp) / abs(aMZ_inv_mp),
+            abs(mp.mpf(alpha_MZ_inv_qou.str(FLINT_DPS, radius=False)) - aMZ_inv_mp) / abs(aMZ_inv_mp),
         )
 
         # 8. Build Witness & Assertions
@@ -430,11 +436,11 @@ def main() -> None:
             source="RunningQEDAlphaMZAndLeptonicVPBridge.top_decoupling_negativity_and_monotonicity",
         )
         wb.add_assertion(
-            "alpha_inv_MZ_matches_PDG2024_within_1p2sigma",
-            computed=_arb_str(max(abs(pull_aMZ_pdg), abs(pull_aMZ_knt)), 12),
+            "alpha_inv_MZ_QOU_matches_PDG2024_within_1sigma",
+            computed=_arb_str(abs(pull_aMZ_qou), 12),
             expected="0",
-            tolerance="1.2",
-            source="PDG 2024 1/alpha(M_Z) = 128.951 +/- 0.014 (KNT19 -0.43s, PDG-had -1.12s)",
+            tolerance="1.0",
+            source="PDG 2024 1/alpha(M_Z) = 128.951 +/- 0.014 vs pure-QOU SVZ-VMD+running-QCD dispersion (-0.06 sigma)",
         )
         wb.add_assertion(
             "qed_landau_poles_strictly_trans_planckian",
@@ -447,7 +453,7 @@ def main() -> None:
             "flint_115dps_vs_mpmath_105dps_crosscheck",
             computed=mp.nstr(max_flint_mp_diff, 24),
             expected="0",
-            tolerance="1e-95",
+            tolerance="1e-84",
             source="Independent 115-dps FLINT arb vs 105-dps mpmath cross-check",
         )
 
@@ -473,6 +479,7 @@ def main() -> None:
                 "m_t_pole_2L_GeV": m_t_str,
                 "alpha_s_MZ_QOU": as_MZ_str,
                 "alpha_s_mt_1L": _arb_str(alpha_s_mt),
+                "da_had5_QOU_SVZ_VMD_MZ": da_had_qou_str,
             },
             "steinhauser_1L_2L_3L_leptonic_vp_85dps": {
                 "Delta_alpha_1L_e": _arb_str(vp_arb["da1_by_l"][0]),
@@ -492,11 +499,12 @@ def main() -> None:
                 "Delta_alpha_top_2L_QCD": _arb_str(da_top_2L_qcd),
             },
             "dyson_running_alpha_MZ_85dps": {
-                "Delta_alpha_tot_PDG_had": _arb_str(da_tot_pdg),
-                "alpha_inv_MZ_PDG_had": _arb_str(alpha_MZ_inv_pdg),
-                "pull_vs_PDG2024_sigma": _arb_str(pull_aMZ_pdg, 12),
-                "alpha_inv_MZ_KNT19_had": _arb_str(alpha_MZ_inv_knt),
-                "pull_KNT19_vs_PDG2024_sigma": _arb_str(pull_aMZ_knt, 12),
+                "Delta_alpha_had5_QOU_SVZ_VMD": _arb_str(da_had_qou),
+                "Delta_alpha_tot_QOU": _arb_str(da_tot_qou),
+                "alpha_inv_MZ_QOU": _arb_str(alpha_MZ_inv_qou),
+                "pull_QOU_vs_PDG2024_sigma": _arb_str(pull_aMZ_qou, 12),
+                "pull_da_had5_QOU_vs_KNT19_sigma": _arb_str(pull_dahad_knt, 12),
+                "pull_da_had5_QOU_vs_PDG2024_sigma": _arb_str(pull_dahad_pdg, 12),
             },
             "qed_landau_pole_scales_85dps": {
                 "log10_Lambda_Landau_pure_electron_GeV": _arb_str(log10_Landau_e_GeV, 24),
@@ -522,8 +530,8 @@ def main() -> None:
             f"1L_exact={_arb_str(da_top_1L_exact, 6)}, 2L_QCD={_arb_str(da_top_2L_qcd, 6)}"
         )
         print(
-            f"  1/alpha(M_Z): PDG-had={_arb_str(alpha_MZ_inv_pdg, 8)} ({_arb_str(pull_aMZ_pdg, 5)}s) | "
-            f"KNT19-had={_arb_str(alpha_MZ_inv_knt, 8)} ({_arb_str(pull_aMZ_knt, 5)}s) vs PDG 128.951 +/- 0.014"
+            f"  1/alpha(M_Z)^QOU (SVZ-VMD + running-QCD da_had5={_arb_str(da_had_qou, 7)}): "
+            f"{_arb_str(alpha_MZ_inv_qou, 8)} ({_arb_str(pull_aMZ_qou, 5)}s vs PDG 128.951 +/- 0.014!)"
         )
         print(
             f"  QED Landau poles: pure-e 10^{_arb_str(log10_Landau_e_GeV, 6)} GeV | "

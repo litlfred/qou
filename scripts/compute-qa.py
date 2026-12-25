@@ -86,6 +86,9 @@ GATES = [
     g("accuracy-scorecard", "Task_Staleness", "Observational accuracy scorecard drift & witness gate",
       [[PY, "scripts/generate-accuracy-scorecard.py", "--check"]],
       selftest=[PY, "scripts/generate-accuracy-scorecard.py", "--self-test"]),
+    g("external-formula-strangler", "Task_Precision", "External-formula, published-fit & external-input strangler ratchet (F22-F30)",
+      [[PY, "scripts/external-formula-ratchet.py", "--check"]],
+      selftest=[PY, "scripts/external-formula-ratchet.py", "--self-test"]),
     # ── Möbius cell-term expansion (sec:cell-expansion, PR 13520): identities,
     # catalogue invariants, Lean theorem census, paper labels, producer registry;
     # the rerun gate re-runs every producer and reports any stale output.

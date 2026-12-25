@@ -31,16 +31,16 @@ All 13 theorems in `PeskinTakeuchiSTUObliqueAnd4thGenBridge.lean` are proved ove
 
 | Scenario / Hypothesis | $(S, T)$ | 2D $\chi^2$ / Pull ($\sigma$) | Verdict |
 | :--- | :---: | :---: | :--- |
-| **QOU Wave 37 + Wave 29 (ex-CDF $M_W$ arm)** | `(+0.00482, +0.01211)` | **`0.152σ`** vs SM `(0, 0)` | Inside PDG ellipse |
-| **QOU Wave 37 + Wave 29 (PDG-avg $M_W$ arm)** | `(+0.03352, +0.05345)` | **`0.484σ`** vs SM `(0, 0)` | Inside PDG ellipse |
+| **QOU Wave 37 + Wave 29 (ex-CDF $M_W$ arm)** | `(+0.00511, +0.01252)` | **`0.155σ`** vs SM `(0, 0)` | Inside PDG ellipse |
+| **QOU Wave 37 + Wave 29 (PDG-avg $M_W$ arm)** | `(+0.03383, +0.05387)` | **`0.488σ`** vs SM `(0, 0)` | Inside PDG ellipse |
 | **Degenerate 4th Chiral Generation (`T = 0`)** | `(+0.21221, 0)` | $\chi^2 = 43.97$ (**`6.631σ`**) | **Excluded `> 6σ`** (+ `9× gg → H`) |
-| **Heavy Higgs `1 TeV` vs QOU `125.193 GeV`** | `(+0.11024, -0.31941)` | **`10.637σ`** (slope `-2.8975`) | **Excluded `> 10σ`** |
+| **Heavy Higgs `1 TeV` vs QOU `125.193 GeV`** | `(+0.11024, -0.31947)` | **`10.638σ`** (slope `-2.8980`) | **Excluded `> 10σ`** |
 
 ### 2.2 Warsaw Dimension-6 SMEFT Bounds (`95% CL`, $U^{(d=6)} = 0$)
 
 | Operator | Marginalized `95% CL` Scale | Single-Operator (`ρ = +0.92`) Scale |
 | :--- | :---: | :---: |
-| **`Q_{HWB}` ($\leftrightarrow S$)** | $\Lambda / \sqrt{|c_{HWB}|} > 8.152\;\mathrm{TeV}$ | **$> 13.022\;\mathrm{TeV}$** |
+| **`Q_{HWB}` ($\leftrightarrow S$)** | $\Lambda / \sqrt{|c_{HWB}|} > 8.153\;\mathrm{TeV}$ | **$> 13.024\;\mathrm{TeV}$** |
 | **`Q_{HD}` ($\leftrightarrow -T$)** | $\Lambda / \sqrt{|c_{HD}|} > 4.077\;\mathrm{TeV}$ | **$> 6.512\;\mathrm{TeV}$** |
 
 ---

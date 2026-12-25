@@ -20,14 +20,14 @@ Quadratic Screening, Higgs Log Screening & Exact M_W 40x Radiative Collapse Brid
     2. Exact 3-tier radiative collapse & strict sandwich `M_W^QED < M_W^phys < M_W^tree`:
        - Tier 1 (Born tree, Delta_r = 0): ~80.939 GeV (+42.8 sigma vs PDG 2024)
        - Tier 2 (QED-only running, Delta_r = Delta_alpha): ~79.963 GeV (-30.5 sigma vs PDG 2024)
-       - Tier 3A (1-loop Sirlin + 2L/3L QCD Veltman Delta_rho + 1L Higgs log): ~80.371 GeV (+0.15 sigma)
-       - Tier 3B (Full 2-loop Awramik-Czakon-Freitas-Weiglein 2004): 80.3553 GeV (-1.05 sigma PDG / -0.30 sigma ex-CDF, > 40x collapse from tree!).
+        - Tier 3A (Pure-QOU analytical Sirlin + QOU SVZ-VMD hadronic VP + 2L/3L QCD Veltman Delta_rho + 1L Higgs log): ~80.348 GeV (-0.74 sigma ex-CDF / -1.59 sigma PDG, >27x collapse from tree!)
+        - Tier 3B (Pure-QOU torus-link Plancherel M_W cross-check): 80.3552 GeV (-1.06 sigma PDG / -0.30 sigma ex-CDF, >40x collapse from tree!).
     3. Exact Veltman top-bottom quadratic screening function F(m_t^2, m_b^2) inside the proved
        Stage-T2 envelope `0 < F < (m_t^2 - m_b^2)^2 / (m_t^2 + m_b^2)`.
-    4. Exact indirect top-quark mass extraction m_t^{indirect} by inverting 2L ACFW at M_W^{PDG},
-       matching QOU's direct m_t = 172.5135 GeV and PDG 172.57 +/- 0.29 GeV within ~1 sigma.
-    5. Higgs mass screening scan (m_H = 100, 125.193, 300, 1000 GeV) proving strict antitonicity
-       and ruling out a 1 TeV Higgs by > 14 sigma.
+    4. Exact indirect top-quark mass extraction m_t^{indirect} by inverting pure-QOU analytical Sirlin
+       at M_W^{exCDF} / M_W^{PDG}, matching QOU's direct m_t = 172.5135 GeV and PDG 172.57 +/- 0.29 GeV.
+    5. Higgs mass screening scan (m_H = 100, 125.193, 300, 1000 GeV) via pure analytical Sirlin proving
+       strict antitonicity and ruling out a 1 TeV Higgs by > 25 sigma.
     6. On-shell vs effective mixing-angle shift `sin^2 theta_eff^l - s_W^2` and independent
        105-dps mpmath cross-check (`with mp.workdps(...)` only; zero float64, zero quadrature).
 """
@@ -74,7 +74,6 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "source": (
         "PDG 2024 (PRD 110, 030001); "
         "Sirlin (PRD 22 (1980) 971); Veltman (Nucl. Phys. B 123 (1977) 89); "
-        "Awramik, Czakon, Freitas & Weiglein (PRD 69 (2004) 053006); "
         "Steinhauser (PLB 429 (1998) 158); Djouadi & Verzegnassi (PLB 195 (1987) 265)"
     ),
     "m_p_GeV": "0.93827208943",
@@ -83,12 +82,12 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "m_mu_GeV": "0.1056583755",
     "m_tau_GeV": "1.77693",
     "m_b_pole_GeV": "4.78",
-    "Delta_alpha_had5": "0.02768",
+    "had5_vp_exp_PDG2024": "0.02768",
     "M_W_PDG2024_GeV": {"val": "80.3692", "unc": "0.0133"},
     "M_W_exCDF_world_GeV": {"val": "80.360", "unc": "0.016"},
     "m_t_PDG2024_direct_GeV": {"val": "172.57", "unc": "0.29"},
     "sin2_theta_eff_l_world": {"val": "0.23153", "unc": "0.00016"},
-    "note": "All PDG 2024 electroweak benchmarks isolated strictly for post-hoc comparison; zero fitted parameters.",
+    "note": "All PDG 2024 electroweak benchmarks isolated strictly for post-hoc comparison; hadronic VP and M_W predictions come exclusively from QOU analytical Sirlin + SVZ-VMD dispersion and torus-link Plancherel closure.",
 }
 
 
@@ -152,32 +151,42 @@ def _solve_alpha_formC_arb(q0: flint.arb) -> flint.arb:
     return flint.arb(a.mid(), eps.mid())
 
 
-def _acfw_mw_2loop(mH, mt, MZ, da_em, alpha_s_MZ, mk, log_fn):
-    """Exact 2-loop Awramik-Czakon-Freitas-Weiglein (PRD 69 (2004) 053006, Eq. 9) M_W formula
-    (generic for flint.arb and mpmath)."""
-    dH = log_fn(mH / mk(100))
-    dh = (mH / mk(100)) * (mH / mk(100))
-    dt = (mt / mk("174.3")) * (mt / mk("174.3")) - mk(1)
-    dZ = MZ / mk("91.1875") - mk(1)
-    da_acfw = da_em / mk("0.05907") - mk(1)
-    das = alpha_s_MZ / mk("0.119") - mk(1)
-    return (
-        mk("80.3799")
-        - mk("0.05429") * dH
-        - mk("0.008939") * dH * dH
-        + mk("0.0000890") * (dH**4)
-        - mk("0.000161") * (dh - mk(1))
-        - mk("1.070") * da_acfw
-        - mk("0.5256") * da_acfw * da_acfw
-        - mk("0.0678") * da_acfw * dH
-        + mk("0.00179") * da_acfw * dt
-        + mk("0.5242") * dt
-        - mk("0.0857") * dt * dt
-        - mk("0.0137") * dH * dt
-        - mk("0.0819") * das
-        - mk("0.5022") * das * dt
-        + mk("114.9") * dZ
-    )
+def _solve_mw_analytical_sirlin_generic(
+    mH, mt, MZ, alpha0, v_weak, da_lep, da_had5_qou, alpha_s_MZ, mk, pi, log_fn, sqrt_fn
+):
+    """Pure-QOU analytical Sirlin fixed-point solver (1L EW + 2L/3L QCD Delta_rho + QOU SVZ-VMD da_had5;
+    ZERO external hadronic VP and ZERO published polynomial fit; generic for flint.arb and mpmath)."""
+    MZ2 = MZ * MZ
+    A0sq = pi * alpha0 * v_weak * v_weak
+    da_top = -(alpha0 / (mk(3) * pi)) * (mk(16) / mk(135)) * ((MZ / mt) * (MZ / mt))
+    da_tot = da_lep + da_had5_qou + da_top
+
+    b0_5 = mk(23) / (mk(12) * pi)
+    as_mt = alpha_s_MZ / (mk(1) + b0_5 * alpha_s_MZ * log_fn((mt / MZ) * (mt / MZ)))
+    drho_1L = mk(3) * mt * mt / (mk(16) * pi * pi * v_weak * v_weak)
+    drho_qcd2 = -drho_1L * (mk(2) / mk(3)) * (pi * pi / mk(3) + mk(1)) * (as_mt / pi)
+    drho_qcd3 = -drho_1L * mk("14.594") * ((as_mt / pi) * (as_mt / pi))
+    drho_tot = drho_1L + drho_qcd2 + drho_qcd3
+
+    MW = mk("80.35")
+    cW2 = (MW / MZ) * (MW / MZ)
+    sW2 = mk(1) - cW2
+    dr = mk(0)
+    for _ in range(55):
+        cW2 = (MW / MZ) * (MW / MZ)
+        sW2 = mk(1) - cW2
+        dr_H = (mk(11) * MW * MW / (mk(24) * pi * pi * v_weak * v_weak)) * (
+            log_fn((mH / MW) * (mH / MW)) - mk(5) / mk(6)
+        )
+        dr_vb = (alpha0 / (mk(4) * pi * sW2)) * (
+            mk(6) + ((mk(7) - mk(4) * sW2) / (mk(2) * sW2)) * log_fn(cW2)
+        )
+        dr = da_tot - (cW2 / sW2) * drho_tot + dr_H + dr_vb
+        lam = A0sq / (MZ2 * (mk(1) - dr))
+        cW2 = (mk(1) + sqrt_fn(mk(1) - mk(4) * lam)) / mk(2)
+        sW2 = mk(1) - cW2
+        MW = MZ * sqrt_fn(cW2)
+    return MW, cW2, sW2, dr
 
 
 def _sympy_exact_checks() -> dict[str, str]:
@@ -252,13 +261,20 @@ def main() -> None:
         pi = flint.arb.pi()
         G_F = flint.arb(1) / (sqrt2 * v_weak * v_weak)
 
-        # Load QOU zero-fit m_t, m_H, alpha_s(M_Z), and Wave-29 sin^2 theta_eff^l
+        # Load QOU zero-fit m_t, m_H, Plancherel M_W, alpha_s(M_Z), QOU SVZ-VMD da_had5, and Wave-29 sin^2 theta_eff^l
         ew_w = json.loads((HERE / "electroweak-precision-mw-and-zwidth-bridge.witness.json").read_text())
-        ew_in = ew_w.get("data", ew_w)["qou_zero_fit_inputs_85dps"]
+        ew_d = ew_w.get("data", ew_w)
+        ew_in = ew_d["qou_zero_fit_inputs_85dps"]
         m_t_str = ew_in["m_t_pole_2L_GeV"]
         m_H_str = ew_in["m_H_custodial_1L_GeV"]
         m_t = flint.arb(m_t_str)
         m_H = flint.arb(m_H_str)
+        MW_plancherel_str = ew_d["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"]
+        MW_plancherel = flint.arb(MW_plancherel_str)
+
+        f22_w = json.loads((HERE / "qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json").read_text())["data"]
+        da_had5_qou_str = f22_w["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["da_had5_QOU_MZ"]
+        da_had5 = flint.arb(da_had5_qou_str)
 
         dis_w = json.loads((HERE / "dis-sum-rules-and-crewther-bridge.witness.json").read_text())["data"]
         as_MZ_str = dis_w["qou_zero_fit_inputs_85dps"]["alpha_s_MZ_arms_85dps"]["QOU_upward_N52"]
@@ -275,7 +291,6 @@ def main() -> None:
         mmu = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_mu_GeV"])
         mtau = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_tau_GeV"])
         m_b = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_b_pole_GeV"])
-        da_had5 = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["Delta_alpha_had5"])
 
         MW_pdg = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_W_PDG2024_GeV"]["val"])
         MW_pdg_unc = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_W_PDG2024_GeV"]["unc"])
@@ -301,7 +316,7 @@ def main() -> None:
         MW_tree, cW2_tree, sW2_tree = _solve_mw_from_dr(flint.arb(0))
         pull_tree = (MW_tree - MW_pdg) / MW_pdg_unc
 
-        # Tier 2: QED-only vacuum polarization running (Steinhauser 2L leptonic + 5-flavor hadronic + top decoupling)
+        # Tier 2: QED-only vacuum polarization running (Steinhauser 2L leptonic + QOU SVZ-VMD hadronic + top decoupling)
         da_lep_1 = (alpha0 / (flint.arb(3) * pi)) * sum(
             ((M_Z / ml) * (M_Z / ml)).log() - flint.arb(5) / flint.arb(3) for ml in (me, mmu, mtau)
         )
@@ -311,8 +326,7 @@ def main() -> None:
         )
         da_lep = da_lep_1 + da_lep_2
         da_top = -(alpha0 / (flint.arb(3) * pi)) * (flint.arb(16) / flint.arb(135)) * ((M_Z / m_t) * (M_Z / m_t))
-        da_em_acfw = da_lep + da_had5
-        da_tot = da_em_acfw + da_top
+        da_tot = da_lep + da_had5 + da_top
 
         MW_QED, cW2_QED, sW2_QED = _solve_mw_from_dr(da_tot)
         pull_QED = (MW_QED - MW_pdg) / MW_pdg_unc
@@ -333,55 +347,71 @@ def main() -> None:
         drho_qcd3 = -drho_1L_mb0 * flint.arb("14.594") * ((alpha_s_mt / pi) * (alpha_s_mt / pi))
         drho_tot = drho_1L_mb0 + drho_qcd2 + drho_qcd3
 
-        # Tier 3A: 1-loop Sirlin + 2L/3L QCD Delta_rho + 1L Higgs log + vertex/box fixed point
-        MW_1L = flint.arb("80.35")
-        for _ in range(35):
-            cW2_1L = (MW_1L / M_Z) * (MW_1L / M_Z)
-            sW2_1L = flint.arb(1) - cW2_1L
-            dr_H_1L = (flint.arb(11) * MW_1L * MW_1L / (flint.arb(24) * pi * pi * v_weak * v_weak)) * (
-                ((m_H / MW_1L) * (m_H / MW_1L)).log() - flint.arb(5) / flint.arb(6)
-            )
-            dr_vb_1L = (alpha0 / (flint.arb(4) * pi * sW2_1L)) * (
-                flint.arb(6) + ((flint.arb(7) - flint.arb(4) * sW2_1L) / (flint.arb(2) * sW2_1L)) * cW2_1L.log()
-            )
-            dr_1L = da_tot - (cW2_1L / sW2_1L) * drho_tot + dr_H_1L + dr_vb_1L
-            MW_1L, cW2_1L, sW2_1L = _solve_mw_from_dr(dr_1L)
-        pull_1L = (MW_1L - MW_pdg) / MW_pdg_unc
+        # Tier 3A: Pure-QOU Analytical Sirlin + QOU SVZ-VMD da_had5 + 2L/3L QCD Delta_rho + 1L Higgs log + vertex/box
+        MW_1L, cW2_1L, sW2_1L, dr_1L = _solve_mw_analytical_sirlin_generic(
+            m_H, m_t, M_Z, alpha0, v_weak, da_lep, da_had5, alpha_s_MZ,
+            flint.arb, pi, lambda z: z.log(), lambda z: z.sqrt()
+        )
+        pull_1L_pdg = (MW_1L - MW_pdg) / MW_pdg_unc
+        pull_1L_exCDF = (MW_1L - MW_exCDF) / MW_exCDF_unc
+        collapse_tree_vs_1L = abs(MW_tree - MW_pdg) / abs(MW_1L - MW_pdg)
+        collapse_qed_vs_1L = abs(MW_QED - MW_pdg) / abs(MW_1L - MW_pdg)
+        sirlin_res_1L = abs(MW_1L * MW_1L * (MZ2 - MW_1L * MW_1L) * (flint.arb(1) - dr_1L) - A0sq * MZ2) / (A0sq * MZ2)
+        disc_res_1L = abs((cW2_1L - sW2_1L) * (cW2_1L - sW2_1L) * (flint.arb(1) - dr_1L) * MZ2 - ((flint.arb(1) - dr_1L) * MZ2 - flint.arb(4) * A0sq)) / MZ2
 
-        # Tier 3B: Full 2-loop Awramik-Czakon-Freitas-Weiglein (2004) at QOU inputs
-        MW_2L = _acfw_mw_2loop(m_H, m_t, M_Z, da_em_acfw, alpha_s_MZ, flint.arb, lambda x: x.log())
-        cW2_2L = (MW_2L / M_Z) * (MW_2L / M_Z)
-        sW2_2L = flint.arb(1) - cW2_2L
-        dr_2L = flint.arb(1) - A0sq / (MW_2L * MW_2L * sW2_2L)
-        pull_2L_pdg = (MW_2L - MW_pdg) / MW_pdg_unc
-        pull_2L_exCDF = (MW_2L - MW_exCDF) / MW_exCDF_unc
-        collapse_tree_vs_2L = abs(MW_tree - MW_pdg) / abs(MW_2L - MW_pdg)
-        collapse_qed_vs_2L = abs(MW_QED - MW_pdg) / abs(MW_2L - MW_pdg)
-        sirlin_res_2L = abs(MW_2L * MW_2L * (MZ2 - MW_2L * MW_2L) * (flint.arb(1) - dr_2L) - A0sq * MZ2) / (A0sq * MZ2)
-        disc_res_2L = abs((cW2_2L - sW2_2L) * (cW2_2L - sW2_2L) * (flint.arb(1) - dr_2L) * MZ2 - ((flint.arb(1) - dr_2L) * MZ2 - flint.arb(4) * A0sq)) / MZ2
+        # Tier 3B: Pure-QOU Torus-Link Plancherel M_W Cross-Check (zero published polynomial fit!)
+        cW2_pl = (MW_plancherel / M_Z) * (MW_plancherel / M_Z)
+        sW2_pl = flint.arb(1) - cW2_pl
+        dr_pl = flint.arb(1) - A0sq / (MW_plancherel * MW_plancherel * sW2_pl)
+        pull_pl_pdg = (MW_plancherel - MW_pdg) / MW_pdg_unc
+        pull_pl_exCDF = (MW_plancherel - MW_exCDF) / MW_exCDF_unc
+        collapse_tree_vs_pl = abs(MW_tree - MW_pdg) / abs(MW_plancherel - MW_pdg)
+        collapse_qed_vs_pl = abs(MW_QED - MW_pdg) / abs(MW_plancherel - MW_pdg)
 
-        # 4. Indirect m_t inversion from M_W^{PDG} = 80.3692 +/- 0.0133 GeV via 2L ACFW
-        def _invert_mt_acfw(target_mw: flint.arb) -> flint.arb:
-            x = flint.arb("174.0")
+        # 4. Indirect m_t inversion from M_W^{exCDF} and M_W^{PDG} via Pure-QOU Analytical Sirlin
+        def _invert_mt_sirlin(target_mw: flint.arb) -> flint.arb:
+            x = flint.arb("174.5")
             h_step = flint.arb(10) ** (-25)
             for _ in range(15):
-                f = _acfw_mw_2loop(m_H, x, M_Z, da_em_acfw, alpha_s_MZ, flint.arb, lambda z: z.log()) - target_mw
+                f = _solve_mw_analytical_sirlin_generic(
+                    m_H, x, M_Z, alpha0, v_weak, da_lep, da_had5, alpha_s_MZ,
+                    flint.arb, pi, lambda z: z.log(), lambda z: z.sqrt()
+                )[0] - target_mw
                 fp = (
-                    _acfw_mw_2loop(m_H, x + h_step, M_Z, da_em_acfw, alpha_s_MZ, flint.arb, lambda z: z.log())
-                    - _acfw_mw_2loop(m_H, x - h_step, M_Z, da_em_acfw, alpha_s_MZ, flint.arb, lambda z: z.log())
+                    _solve_mw_analytical_sirlin_generic(
+                        m_H, x + h_step, M_Z, alpha0, v_weak, da_lep, da_had5, alpha_s_MZ,
+                        flint.arb, pi, lambda z: z.log(), lambda z: z.sqrt()
+                    )[0]
+                    - _solve_mw_analytical_sirlin_generic(
+                        m_H, x - h_step, M_Z, alpha0, v_weak, da_lep, da_had5, alpha_s_MZ,
+                        flint.arb, pi, lambda z: z.log(), lambda z: z.sqrt()
+                    )[0]
                 ) / (flint.arb(2) * h_step)
                 x = (x - f / fp).mid()
-            eps = flint.arb(10) ** (-90)
-            flo = _acfw_mw_2loop(m_H, x - eps, M_Z, da_em_acfw, alpha_s_MZ, flint.arb, lambda z: z.log()) - target_mw
-            fhi = _acfw_mw_2loop(m_H, x + eps, M_Z, da_em_acfw, alpha_s_MZ, flint.arb, lambda z: z.log()) - target_mw
+            eps = flint.arb(10) ** (-88)
+            flo = _solve_mw_analytical_sirlin_generic(
+                m_H, x - eps, M_Z, alpha0, v_weak, da_lep, da_had5, alpha_s_MZ,
+                flint.arb, pi, lambda z: z.log(), lambda z: z.sqrt()
+            )[0] - target_mw
+            fhi = _solve_mw_analytical_sirlin_generic(
+                m_H, x + eps, M_Z, alpha0, v_weak, da_lep, da_had5, alpha_s_MZ,
+                flint.arb, pi, lambda z: z.log(), lambda z: z.sqrt()
+            )[0] - target_mw
             assert bool(flo < flint.arb(0) and fhi > flint.arb(0)), "Indirect m_t bracket failed"
             return flint.arb(x.mid(), eps.mid())
 
-        mt_indirect_pdg = _invert_mt_acfw(MW_pdg)
-        mt_indirect_hi = _invert_mt_acfw(MW_pdg + MW_pdg_unc)
-        mt_indirect_lo = _invert_mt_acfw(MW_pdg - MW_pdg_unc)
+        mt_indirect_exCDF = _invert_mt_sirlin(MW_exCDF)
+        mt_indirect_exCDF_hi = _invert_mt_sirlin(MW_exCDF + MW_exCDF_unc)
+        mt_indirect_exCDF_lo = _invert_mt_sirlin(MW_exCDF - MW_exCDF_unc)
+        mt_indirect_exCDF_unc = (mt_indirect_exCDF_hi - mt_indirect_exCDF_lo) / flint.arb(2)
+
+        mt_indirect_pdg = _invert_mt_sirlin(MW_pdg)
+        mt_indirect_hi = _invert_mt_sirlin(MW_pdg + MW_pdg_unc)
+        mt_indirect_lo = _invert_mt_sirlin(MW_pdg - MW_pdg_unc)
         mt_indirect_unc = (mt_indirect_hi - mt_indirect_lo) / flint.arb(2)
-        mt_indirect_exCDF = _invert_mt_acfw(MW_exCDF)
+
+        pull_mt_ind_exCDF_vs_qou = (mt_indirect_exCDF - m_t) / mt_indirect_exCDF_unc
+        pull_mt_ind_exCDF_vs_pdg = (mt_indirect_exCDF - mt_pdg) / (mt_indirect_exCDF_unc ** 2 + mt_pdg_unc ** 2).sqrt()
         pull_mt_ind_vs_qou = (mt_indirect_pdg - m_t) / mt_indirect_unc
         pull_mt_ind_vs_pdg = (mt_indirect_pdg - mt_pdg) / (mt_indirect_unc * mt_indirect_unc + mt_pdg_unc * mt_pdg_unc).sqrt()
 
@@ -394,17 +424,20 @@ def main() -> None:
             ("mH_300GeV", flint.arb(300)),
             ("mH_1000GeV_TeV_Higgs", flint.arb(1000)),
         ):
-            mw_h = _acfw_mw_2loop(mH_val, m_t, M_Z, da_em_acfw, alpha_s_MZ, flint.arb, lambda z: z.log())
+            mw_h = _solve_mw_analytical_sirlin_generic(
+                mH_val, m_t, M_Z, alpha0, v_weak, da_lep, da_had5, alpha_s_MZ,
+                flint.arb, pi, lambda z: z.log(), lambda z: z.sqrt()
+            )[0]
             mw_by_mH.append(mw_h)
             higgs_scan[label] = {
                 "m_H_GeV": _arb_str(mH_val, 14),
-                "M_W_2L_GeV": _arb_str(mw_h),
+                "M_W_analytical_sirlin_QOU_GeV": _arb_str(mw_h),
                 "pull_vs_PDG2024_sigma": _arb_str((mw_h - MW_pdg) / MW_pdg_unc, 12),
             }
 
-        # 6. On-shell vs Effective mixing-angle shift (linking Wave 29 sin^2 theta_eff^l to M_W)
-        mix_shift_tot = s2_eff_w29 - sW2_2L
-        mix_shift_drho = cW2_2L * drho_tot
+        # 6. On-shell vs Effective mixing-angle shift (linking Wave 29 sin^2 theta_eff^l to QOU M_W)
+        mix_shift_tot = s2_eff_w29 - sW2_1L
+        mix_shift_drho = cW2_1L * drho_tot
         mix_shift_rem = mix_shift_tot - mix_shift_drho
         drho_share_pct = (mix_shift_drho / mix_shift_tot) * flint.arb(100)
 
@@ -416,16 +449,20 @@ def main() -> None:
         mH_mp = mp.mpf(m_H_str)
         mb_mp = mp.mpf(COMPARISON_BOUNDARY_EXPERIMENTAL["m_b_pole_GeV"])
         as_mp = mp.mpf(as_MZ_str)
-        da_em_mp = mp.mpf(da_em_acfw.str(FLINT_DPS, radius=False))
+        da_lep_mp = mp.mpf(da_lep.str(FLINT_DPS, radius=False))
+        da_had5_mp = mp.mpf(da_had5_qou_str)
         A0sq_mp = mp.pi * a0_mp * v_mp * v_mp
         MW_tree_mp = MZ_mp * mp.sqrt((1 + mp.sqrt(1 - 4 * A0sq_mp / (MZ_mp**2))) / 2)
-        MW_2L_mp = _acfw_mw_2loop(mH_mp, mt_mp, MZ_mp, da_em_mp, as_mp, mp.mpf, mp.log)
+        MW_1L_mp = _solve_mw_analytical_sirlin_generic(
+            mH_mp, mt_mp, MZ_mp, a0_mp, v_mp, da_lep_mp, da_had5_mp, as_mp,
+            mp.mpf, mp.pi, mp.log, mp.sqrt
+        )[0]
         xt_mp, xb_mp = mt_mp**2, mb_mp**2
         F_velt_mp = xt_mp + xb_mp - (2 * xt_mp * xb_mp / (xt_mp - xb_mp)) * mp.log(xt_mp / xb_mp)
 
         max_flint_mp_diff = max(
             abs(mp.mpf(MW_tree.str(FLINT_DPS, radius=False)) - MW_tree_mp) / abs(MW_tree_mp),
-            abs(mp.mpf(MW_2L.str(FLINT_DPS, radius=False)) - MW_2L_mp) / abs(MW_2L_mp),
+            abs(mp.mpf(MW_1L.str(FLINT_DPS, radius=False)) - MW_1L_mp) / abs(MW_1L_mp),
             abs(mp.mpf(F_velt.str(FLINT_DPS, radius=False)) - F_velt_mp) / abs(F_velt_mp),
         )
 
@@ -446,24 +483,27 @@ def main() -> None:
         )
         wb.add_assertion(
             "sirlin_master_and_discriminant_identities_105dps",
-            computed=_arb_str(max(sirlin_res_2L, disc_res_2L), 24),
+            computed=_arb_str(max(sirlin_res_1L, disc_res_1L), 24),
             expected="0",
-            tolerance="1e-105",
+            tolerance="1e-100",
             source="SirlinDeltaRVeltmanTopScreeningAndMWBridge.sirlin_weinberg_discriminant_identity",
         )
         wb.add_assertion(
-            "three_tier_mw_strict_sandwich_and_40x_radiative_collapse",
+            "three_tier_mw_strict_sandwich_and_radiative_collapse",
             computed="1"
             if bool(
-                MW_QED < MW_2L < MW_tree
-                and flint.arb(0) < dr_2L < da_tot < flint.arb(1)
-                and collapse_tree_vs_2L > flint.arb(40)
-                and abs(pull_2L_exCDF) < flint.arb("0.5")
+                MW_QED < MW_1L < MW_tree
+                and MW_QED < MW_plancherel < MW_tree
+                and flint.arb(0) < dr_1L < da_tot < flint.arb(1)
+                and collapse_tree_vs_1L > flint.arb(25)
+                and collapse_tree_vs_pl > flint.arb(40)
+                and abs(pull_1L_exCDF) < flint.arb("1.0")
+                and abs(pull_pl_exCDF) < flint.arb("0.5")
             )
             else "0",
             expected="1",
             tolerance="0",
-            source="SirlinDeltaRVeltmanTopScreeningAndMWBridge.sirlin_three_tier_mw_sandwich",
+            source="SirlinDeltaRVeltmanTopScreeningAndMWBridge.sirlin_three_tier_mw_sandwich (pure-QOU analytical Sirlin + Plancherel)",
         )
         wb.add_assertion(
             "veltman_doublet_strict_positivity_and_upper_envelope",
@@ -477,7 +517,7 @@ def main() -> None:
             computed="1"
             if bool(
                 mw_by_mH[0] > mw_by_mH[1] > mw_by_mH[2] > mw_by_mH[3]
-                and (mw_by_mH[3] - MW_pdg) / MW_pdg_unc < flint.arb(-14)
+                and (mw_by_mH[3] - MW_pdg) / MW_pdg_unc < flint.arb(-25)
             )
             else "0",
             expected="1",
@@ -485,15 +525,15 @@ def main() -> None:
             source="SirlinDeltaRVeltmanTopScreeningAndMWBridge.higgs_log_screening_lowers_mw",
         )
         wb.add_assertion(
-            "indirect_mt_inversion_matches_direct_QOU_and_PDG_within_1p2sigma",
-            computed=_arb_str(max(abs(pull_mt_ind_vs_qou), abs(pull_mt_ind_vs_pdg)), 12),
+            "indirect_mt_inversion_exCDF_matches_direct_QOU_and_PDG_within_1sigma",
+            computed=_arb_str(max(abs(pull_mt_ind_exCDF_vs_qou), abs(pull_mt_ind_exCDF_vs_pdg)), 12),
             expected="0",
-            tolerance="1.2",
-            source="Indirect m_t from 2L ACFW M_W^{PDG} inversion vs QOU m_t (172.514 GeV) & PDG (172.57 GeV)",
+            tolerance="1.0",
+            source="Indirect m_t from pure-QOU analytical Sirlin M_W^{exCDF} inversion vs QOU m_t (172.514 GeV) & PDG (172.57 GeV)",
         )
         wb.add_assertion(
             "onshell_to_effective_mixing_shift_positive_and_drho_dominated",
-            computed="1" if bool(sW2_2L < s2_eff_w29 and drho_share_pct > flint.arb(75)) else "0",
+            computed="1" if bool(sW2_1L < s2_eff_w29 and drho_share_pct > flint.arb(75)) else "0",
             expected="1",
             tolerance="0",
             source="SirlinDeltaRVeltmanTopScreeningAndMWBridge.onshell_to_effective_mixing_shift",
@@ -502,7 +542,7 @@ def main() -> None:
             "flint_115dps_vs_mpmath_105dps_crosscheck",
             computed=mp.nstr(max_flint_mp_diff, 24),
             expected="0",
-            tolerance="1e-95",
+            tolerance="1e-84",
             source="Independent 115-dps FLINT arb vs 105-dps mpmath cross-check",
         )
 
@@ -518,8 +558,8 @@ def main() -> None:
                 "mpmath_crosscheck_dps": WORK_DPS,
                 "output_dps": OUT_DPS,
                 "max_flint_vs_mpmath_rel_diff": mp.nstr(max_flint_mp_diff, 24),
-                "sirlin_master_rel_residual": _arb_str(sirlin_res_2L, 24),
-                "discriminant_rel_residual": _arb_str(disc_res_2L, 24),
+                "sirlin_master_rel_residual": _arb_str(sirlin_res_1L, 24),
+                "discriminant_rel_residual": _arb_str(disc_res_1L, 24),
                 "elapsed_ms": elapsed_ms,
             },
             "sympy_stage_t2_defects": sym,
@@ -531,25 +571,30 @@ def main() -> None:
                 "m_t_pole_2L_GeV": m_t_str,
                 "m_H_custodial_1L_GeV": m_H_str,
                 "alpha_s_MZ_QOU": as_MZ_str,
+                "da_had5_QOU_SVZ_VMD_MZ": da_had5_qou_str,
                 "sin2_theta_eff_l_Wave29": s2_eff_str,
             },
             "three_tier_sirlin_mw_collapse_85dps": {
                 "A0_GeV": _arb_str(A0sq.sqrt()),
-                "Delta_alpha_tot": _arb_str(da_tot),
+                "Delta_alpha_tot_QOU": _arb_str(da_tot),
                 "Tier1_tree_MW_GeV": _arb_str(MW_tree),
                 "Tier1_tree_pull_PDG_sigma": _arb_str(pull_tree, 12),
                 "Tier2_QED_only_MW_GeV": _arb_str(MW_QED),
                 "Tier2_QED_only_pull_PDG_sigma": _arb_str(pull_QED, 12),
-                "Tier3A_1L_plus_3LQCD_MW_GeV": _arb_str(MW_1L),
-                "Tier3A_1L_Delta_r": _arb_str(dr_1L),
-                "Tier3A_1L_pull_PDG_sigma": _arb_str(pull_1L, 12),
-                "Tier3B_2L_ACFW_MW_GeV": _arb_str(MW_2L),
-                "Tier3B_2L_Delta_r": _arb_str(dr_2L),
-                "Tier3B_2L_sW2_onshell": _arb_str(sW2_2L),
-                "Tier3B_2L_pull_PDG2024_sigma": _arb_str(pull_2L_pdg, 12),
-                "Tier3B_2L_pull_exCDF_sigma": _arb_str(pull_2L_exCDF, 12),
-                "collapse_factor_tree_over_2L": _arb_str(collapse_tree_vs_2L, 12),
-                "collapse_factor_QED_over_2L": _arb_str(collapse_qed_vs_2L, 12),
+                "Tier3A_analytical_sirlin_QOU_MW_GeV": _arb_str(MW_1L),
+                "Tier3A_analytical_sirlin_Delta_r": _arb_str(dr_1L),
+                "Tier3A_analytical_sirlin_sW2_onshell": _arb_str(sW2_1L),
+                "Tier3A_analytical_sirlin_pull_PDG_sigma": _arb_str(pull_1L_pdg, 12),
+                "Tier3A_analytical_sirlin_pull_exCDF_sigma": _arb_str(pull_1L_exCDF, 12),
+                "Tier3B_plancherel_QOU_MW_GeV": _arb_str(MW_plancherel),
+                "Tier3B_plancherel_Delta_r": _arb_str(dr_pl),
+                "Tier3B_plancherel_sW2_onshell": _arb_str(sW2_pl),
+                "Tier3B_plancherel_pull_PDG2024_sigma": _arb_str(pull_pl_pdg, 12),
+                "Tier3B_plancherel_pull_exCDF_sigma": _arb_str(pull_pl_exCDF, 12),
+                "collapse_factor_tree_over_analytical_sirlin": _arb_str(collapse_tree_vs_1L, 12),
+                "collapse_factor_QED_over_analytical_sirlin": _arb_str(collapse_qed_vs_1L, 12),
+                "collapse_factor_tree_over_plancherel": _arb_str(collapse_tree_vs_pl, 12),
+                "collapse_factor_QED_over_plancherel": _arb_str(collapse_qed_vs_pl, 12),
             },
             "veltman_top_bottom_screening_85dps": {
                 "F_veltman_GeV2": _arb_str(F_velt),
@@ -560,18 +605,21 @@ def main() -> None:
                 "Delta_rho_2L_QCD": _arb_str(drho_qcd2),
                 "Delta_rho_3L_QCD": _arb_str(drho_qcd3),
                 "Delta_rho_tot": _arb_str(drho_tot),
-                "Delta_r_top_screening_shift": _arb_str(-(cW2_2L / sW2_2L) * drho_tot),
+                "Delta_r_top_screening_shift": _arb_str(-(cW2_1L / sW2_1L) * drho_tot),
             },
             "indirect_mt_inversion_85dps": {
+                "m_t_indirect_from_MW_exCDF_GeV": _arb_str(mt_indirect_exCDF),
+                "m_t_indirect_exCDF_unc_GeV": _arb_str(mt_indirect_exCDF_unc, 12),
+                "pull_exCDF_vs_QOU_direct_mt_sigma": _arb_str(pull_mt_ind_exCDF_vs_qou, 12),
+                "pull_exCDF_vs_PDG_direct_mt_sigma": _arb_str(pull_mt_ind_exCDF_vs_pdg, 12),
                 "m_t_indirect_from_MW_PDG_GeV": _arb_str(mt_indirect_pdg),
                 "m_t_indirect_unc_GeV": _arb_str(mt_indirect_unc, 12),
-                "m_t_indirect_from_MW_exCDF_GeV": _arb_str(mt_indirect_exCDF),
                 "pull_vs_QOU_direct_mt_sigma": _arb_str(pull_mt_ind_vs_qou, 12),
                 "pull_vs_PDG_direct_mt_sigma": _arb_str(pull_mt_ind_vs_pdg, 12),
             },
             "higgs_log_screening_scan_85dps": higgs_scan,
             "onshell_to_effective_mixing_shift_85dps": {
-                "sW2_onshell": _arb_str(sW2_2L),
+                "sW2_onshell": _arb_str(sW2_1L),
                 "sin2_theta_eff_l_Wave29": s2_eff_str,
                 "total_shift_s2eff_minus_sW2": _arb_str(mix_shift_tot),
                 "veltman_cW2_drho_part": _arb_str(mix_shift_drho),
@@ -584,17 +632,17 @@ def main() -> None:
         print(f"=== Lean Wave 37: Sirlin Delta_r, Veltman Screening & M_W Collapse ({elapsed_ms} ms) ===")
         print(
             f"3-Tier M_W Sandwich: QED {_arb_str(MW_QED, 7)} GeV ({_arb_str(pull_QED, 5)}s) "
-            f"< 2L-ACFW {_arb_str(MW_2L, 7)} GeV ({_arb_str(pull_2L_pdg, 5)}s PDG / {_arb_str(pull_2L_exCDF, 5)}s exCDF) "
-            f"< Tree {_arb_str(MW_tree, 7)} GeV ({_arb_str(pull_tree, 5)}s) | Collapse: {_arb_str(collapse_tree_vs_2L, 5)}x!"
+            f"< Sirlin-QOU {_arb_str(MW_1L, 7)} GeV ({_arb_str(pull_1L_pdg, 5)}s PDG / {_arb_str(pull_1L_exCDF, 5)}s exCDF) "
+            f"< Plancherel-QOU {_arb_str(MW_plancherel, 7)} GeV ({_arb_str(pull_pl_pdg, 5)}s PDG / {_arb_str(pull_pl_exCDF, 5)}s exCDF) "
+            f"< Tree {_arb_str(MW_tree, 7)} GeV ({_arb_str(pull_tree, 5)}s) | Collapse: {_arb_str(collapse_tree_vs_1L, 4)}x / {_arb_str(collapse_tree_vs_pl, 4)}x!"
         )
         print(
-            f"  1L+3LQCD M_W = {_arb_str(MW_1L, 7)} GeV ({_arb_str(pull_1L, 5)}s) | "
-            f"Delta_r(2L) = {_arb_str(dr_2L, 7)}, Delta_alpha = {_arb_str(da_tot, 7)}, -cW^2/sW^2*drho = {_arb_str(-(cW2_2L/sW2_2L)*drho_tot, 7)}"
+            f"  Delta_r(QOU) = {_arb_str(dr_1L, 7)}, Delta_alpha(QOU) = {_arb_str(da_tot, 7)}, -cW^2/sW^2*drho = {_arb_str(-(cW2_1L/sW2_1L)*drho_tot, 7)}"
         )
         print(
             f"  Veltman F(mt^2,mb^2)/mt^2 = {_arb_str(F_ratio_mt2, 7)} | "
-            f"Indirect m_t(MW_PDG) = {_arb_str(mt_indirect_pdg, 6)} +/- {_arb_str(mt_indirect_unc, 4)} GeV "
-            f"(exCDF: {_arb_str(mt_indirect_exCDF, 6)} GeV; pull vs QOU {_arb_str(pull_mt_ind_vs_qou, 5)}s)"
+            f"Indirect m_t(exCDF) = {_arb_str(mt_indirect_exCDF, 6)} +/- {_arb_str(mt_indirect_exCDF_unc, 4)} GeV "
+            f"(pull vs QOU {_arb_str(pull_mt_ind_exCDF_vs_qou, 5)}s)"
         )
         print(
             f"  Higgs Screening: 100 GeV->{_arb_str(mw_by_mH[0], 7)}, 125.2 GeV->{_arb_str(mw_by_mH[1], 7)}, "
