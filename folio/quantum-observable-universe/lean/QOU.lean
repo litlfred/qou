@@ -5025,6 +5025,7 @@ import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
 import QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge
 import QOU.StandardModel.BlackHoleThermoQNMAndN28RingdownBridge
 import QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge
+import QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
@@ -12617,3 +12618,4 @@ import QOU.StandardModel.F9F10SkewCayleyCKMAndBringA4PMNSAttack
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
 
 import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
+import QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge
