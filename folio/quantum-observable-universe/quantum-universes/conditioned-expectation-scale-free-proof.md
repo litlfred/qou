@@ -6,4 +6,4 @@
 
 *Part 4.* If $\tau_u(ex) = \tau(ex)$, then $(u - 1)\,\tau(ex) = 0$, and in an integral domain one factor must vanish; neither does.
 
-*Part 5.* For $x = e$, $\tau_u(e e) = \tau_u(e) = 1 \cdot \tau_u(e)$.
+*Part 5.* For $x = e$, $\tau_u(e e) = \tau_u(e) = 1 \cdot \tau_u(e)$; this step uses only $e^2 = e$. The second statement is part 2.

@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/prf-matrix-block-higman-norm"
   ],
   "cites": [
-    "references/higman1955"
+    "references/higman1955",
+    "references/geckpfeiffer2000"
   ],
   "tags": [
     "higman-norm",
