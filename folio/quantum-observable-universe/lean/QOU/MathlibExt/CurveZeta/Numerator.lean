@@ -25,7 +25,7 @@ variable {K : Type*} [CommRing K]
 
 /-- `-X Q' = N Q`. -/
 def IsLogDeriv (Q N : PowerSeries K) : Prop :=
-  -(PowerSeries.X * PowerSeries.derivative K Q) = N * Q
+  -(PowerSeries.X * PowerSeries.derivative (R := K) Q) = N * Q
 
 theorem IsLogDeriv.mul {Q Q' N N' : PowerSeries K} (h : IsLogDeriv Q N) (h' : IsLogDeriv Q' N') :
     IsLogDeriv (Q * Q') (N + N') := by
@@ -56,7 +56,7 @@ theorem isLogDeriv_one_sub {d : ℕ} (hd : 0 < d) (a : K) :
     rw [mul_sub, mul_one, map_sub, mul_left_comm, PowerSeries.coeff_C_mul,
       PowerSeries.coeff_mul_X_pow']
     simp only [powSeries, PowerSeries.coeff_mk]
-  have h2 : PowerSeries.coeff n (-(PowerSeries.X * PowerSeries.derivative K
+  have h2 : PowerSeries.coeff n (-(PowerSeries.X * PowerSeries.derivative (R := K)
       (1 - PowerSeries.C a * PowerSeries.X ^ d))) = if n = d then (d : K) * a else 0 := by
     cases n with
     | zero => simp [hd.ne]
@@ -241,7 +241,7 @@ variable {P : Type*} {deg : P → ℕ}
 /-- The logarithmic derivative of the numerator, from `X Z' = N Z`. -/
 theorem isLogDeriv_numer {q δ : ℕ} (hδ : 0 < δ) {Q : ℤ[X]}
     (hQ : (zetaDenom q δ : PowerSeries ℤ) * zetaSeries deg = (Q : PowerSeries ℤ))
-    (hN : PowerSeries.X * PowerSeries.derivative ℤ (zetaSeries deg) =
+    (hN : PowerSeries.X * PowerSeries.derivative (R := ℤ) (zetaSeries deg) =
       PowerSeries.mk (fun r => (pointCount deg r : ℤ)) * zetaSeries deg) :
     IsLogDeriv (Q : PowerSeries ℤ) (powSeries δ 1 + powSeries δ ((q : ℤ) ^ δ) +
       -PowerSeries.mk (fun r => (pointCount deg r : ℤ))) := by
@@ -260,7 +260,7 @@ theorem isLogDeriv_numer {q δ : ℕ} (hδ : 0 < δ) {Q : ℤ[X]}
 theorem pointCount_eq_sum {K : Type*} [Field K] {q δ : ℕ} (hδ : 0 < δ) {Q : ℤ[X]}
     (h0 : Q.coeff 0 = 1) (hs : Splits (RingHom.id K) (Q.reverse.map (Int.castRingHom K)))
     (hQ : (zetaDenom q δ : PowerSeries ℤ) * zetaSeries deg = (Q : PowerSeries ℤ))
-    (hN : PowerSeries.X * PowerSeries.derivative ℤ (zetaSeries deg) =
+    (hN : PowerSeries.X * PowerSeries.derivative (R := ℤ) (zetaSeries deg) =
       PowerSeries.mk (fun r => (pointCount deg r : ℤ)) * zetaSeries deg)
     {r : ℕ} (hr : 0 < r) :
     (pointCount deg r : K) = (if δ ∣ r then (δ : K) * (1 + (q : K) ^ r) else 0) -

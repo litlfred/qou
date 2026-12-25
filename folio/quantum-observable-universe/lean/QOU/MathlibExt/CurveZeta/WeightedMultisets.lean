@@ -196,9 +196,9 @@ theorem mul_effCard (n : ℕ) :
 include hpos hfin in
 /-- `X Z' = N Z`, with `N = ∑ pointCount r X ^ r`. -/
 theorem X_mul_derivative_zetaSeries :
-    X * PowerSeries.derivative ℤ (zetaSeries deg) =
+    X * PowerSeries.derivative (R := ℤ) (zetaSeries deg) =
       PowerSeries.mk (fun r => (pointCount deg r : ℤ)) * zetaSeries deg := by
-  ext n
+  refine PowerSeries.ext fun n => ?_
   have := mul_effCard hpos hfin n
   cases n with
   | zero => simp [PowerSeries.coeff_mul, pointCount]

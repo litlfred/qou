@@ -124,9 +124,9 @@ theorem eq_one_of_mul_eq_one {u v : Trace I} (h : u * v = 1) : u = 1 ∧ v = 1 :
 
 /-! ## Projections onto dependent pairs -/
 
-variable [DecidableEq E] [Std.Symm E I] [IsIrrefl E I]
+variable [DecidableEq E] [Std.Symm I] [Std.Irrefl I]
 
-omit [DecidableEq E] [IsIrrefl E I] in
+omit [DecidableEq E] [Std.Irrefl I] in
 theorem symmI : Symmetric I := fun _ _ h => Std.Symm.symm _ _ h
 
 /-- The projection of a trace onto a pair of dependent letters. -/
@@ -135,21 +135,21 @@ noncomputable def pr {s t : E} (h : ¬ I s t) : Trace I → List E :=
 
 variable {s t : E} (h : ¬ I s t)
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 @[simp] theorem pr_mk (l : List E) : pr h (mk l) = proj s t l := rfl
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 @[simp] theorem pr_one : pr h (1 : Trace I) = [] := rfl
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 theorem pr_mul (u v : Trace I) : pr h (u * v) = pr h u ++ pr h v := by
   induction u using ind; induction v using ind; exact proj_append s t _ _
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 theorem pr_letter {a : E} (ha : a = s ∨ a = t) : pr h (mk [a] : Trace I) = [a] := by
   rw [pr_mk, proj_cons_of s t ha]; rfl
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 theorem pr_letter_of_not {a : E} (ha : ¬ (a = s ∨ a = t)) : pr h (mk [a] : Trace I) = [] := by
   rw [pr_mk, proj_cons_of_not s t ha]; rfl
 
@@ -200,7 +200,7 @@ theorem eq_of_le_of_len {u w : Trace I} (h : u ≤ w) (hl : len w ≤ len u) : u
   rw [len_mul] at hl
   rw [eq_one_of_len (u := v) (by omega), mul_one]
 
-omit [IsIrrefl E I] in
+omit [Std.Irrefl I] in
 theorem mem_pr {a : E} (ha : a = s ∨ a = t) (l : List E) : a ∈ pr h (mk l : Trace I) ↔ a ∈ l := by
   simp [proj, ha]
 

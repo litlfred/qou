@@ -52,7 +52,7 @@ theorem isIntegral_coord [FiniteDimensional k K] [Algebra.IsSeparable k K] {ι :
         if j = i then x i ⊗ₜ[k] (1 : Ω) else 0 := by
       intro j
       rw [← TensorProduct.tmul_sum, ← trace_eq_sum_embeddings Ω]
-      have := LinearMap.BilinForm.apply_dualBasis_left (Algebra.traceForm k K)
+      have := LinearMap.BilinForm.apply_dualBasis_left
         (traceForm_nondegenerate k K) b i j
       rw [Algebra.traceForm_apply] at this
       rw [this]
@@ -78,7 +78,7 @@ variable {K : Type*} [Field K] [Algebra k K] [Algebra.IsAlgebraic k K]
 theorem exists_finite_subext (z : B ⊗[k] K) : ∃ E : IntermediateField k K,
     FiniteDimensional k E ∧ ∃ w : B ⊗[k] E,
       Algebra.TensorProduct.map (AlgHom.id B B) E.val w = z := by
-  induction z with
+  induction z using TensorProduct.induction_on with
   | zero => exact ⟨⊥, inferInstance, 0, map_zero _⟩
   | tmul x y =>
     refine ⟨IntermediateField.adjoin k {y},

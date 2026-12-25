@@ -155,10 +155,10 @@ theorem zetaSeries_eq_pow {δ : ℕ} (hδ : 0 < δ) (hdvd : ∀ p, δ ∣ deg p)
   have h1 : IsLogDeriv (zetaSeries deg') (-M) := by
     unfold IsLogDeriv; rw [X_mul_derivative_zetaSeries hpos' hfin', neg_mul]
   -- `δ X Y' = N' Y`
-  have h2 : (δ : PowerSeries ℤ) * (PowerSeries.X * PowerSeries.derivative ℤ (rootSeries deg δ)) =
+  have h2 : (δ : PowerSeries ℤ) * (PowerSeries.X * PowerSeries.derivative (R := ℤ) (rootSeries deg δ)) =
       M * rootSeries deg δ := by
     ext m
-    have hd : PowerSeries.coeff m (PowerSeries.X * PowerSeries.derivative ℤ (rootSeries deg δ)) =
+    have hd : PowerSeries.coeff m (PowerSeries.X * PowerSeries.derivative (R := ℤ) (rootSeries deg δ)) =
         m * (effCard deg (δ * m) : ℤ) := by
       cases m with
       | zero => simp
