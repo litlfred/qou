@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T10:54:13.374779+00:00",
-  "commitSha": "6ccd831cedaa2bdcc7b7da49f235bda7a2544359",
+  "computedAt": "2026-12-25T11:56:06.611578+00:00",
+  "commitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
   "assertions": [
     {
       "name": "sympy_qbal_oscillator_identities_k0_to_10",
@@ -118,7 +118,7 @@
     },
     {
       "name": "mellin_bose_einstein_integral_equals_delta_s_s2_to_5",
-      "computed": "1.313717310304516004e-46",
+      "computed": "3.3265311250063677499e-111",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-35",
@@ -150,11 +150,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 129,
+  "durationMs": 68,
   "computation": "f7-n70-bring-trilogarithm-unification",
   "scriptFile": "f7_n70_bring_trilogarithm_unification_probe.py",
-  "scriptHash": "31b569386451",
-  "scriptCommitSha": "6ccd831cedaa2bdcc7b7da49f235bda7a2544359",
+  "scriptHash": "d8edcef69a3c",
+  "scriptCommitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 85,
@@ -190,7 +190,7 @@
     "output_dps": 85,
     "flint_dps": 115,
     "max_delta_s_flint_mp_diff": "4.90871249133752141e-109",
-    "max_mellin_integral_err_45dps": "1.313717310304516e-46",
+    "max_mellin_integral_err_45dps": "3.32653112500636775e-111",
     "q0_flint_radius": "4.83299472155016184e-117"
   },
   "master_szego_pole_duality_85dps": {
@@ -257,10 +257,10 @@
     "bernoulli_upper_s4_lam_m1_zeta_3": "0.2264029047488331238740162825524061917822",
     "Delta_4_strictly_below_lam_m1_zeta_3_strictly_below_Delta_3": true,
     "mellin_bose_einstein_integral_errors_45dps": {
-      "s_2": "8.7581154020301e-47",
-      "s_3": "8.7581154020301e-47",
-      "s_4": "6.5685865515226e-47",
-      "s_5": "1.3137173103045e-46"
+      "s_2": "3.3265311250064e-111",
+      "s_3": "8.3163278125159e-112",
+      "s_4": "1.4553573671903e-111",
+      "s_5": "1.4553573671903e-111"
     },
     "faddeev_q_product_N25_at_D_minus_1": "0.002137740367387455639642573614205147905928",
     "n28_3d_contact_lock": {
