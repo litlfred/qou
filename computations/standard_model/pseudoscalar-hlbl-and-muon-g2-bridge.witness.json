@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:30:20.386180+00:00",
-  "commitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "computedAt": "2026-12-25T12:12:14.182008+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "All 7 SymPy exact HLbL, ABJ-proportionality, FKS sum-rule, and Jacobian identities have zero defect",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 68,
+  "durationMs": 132,
   "computation": "pseudoscalar-hlbl-and-muon-g2-bridge",
   "scriptFile": "pseudoscalar_hlbl_and_muon_g2_bridge_probe.py",
-  "scriptHash": "47c76ab5d2b1",
-  "scriptCommitSha": "929e3033915645fc11c25986cc9581e49cf44260",
+  "scriptHash": "b1932a02a4c8",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -238,7 +238,38 @@
       "out_dps": 85,
       "max_arb_ball_radius": "1.20780e-104"
     },
-    "elapsed_ms": 10355
+    "elapsed_ms": 19585,
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "a_mu_HLbL_PS_WP20_e11": {
+          "value": "93.8",
+          "uncertainty": "4.0",
+          "unit": "10^-11",
+          "citation": "Aoyama et al. (Muon g-2 Theory Initiative WP20, Phys. Rept. 887, 2020)"
+        },
+        "a_mu_HLbL_total_WP20_e11": {
+          "value": "92",
+          "uncertainty": "19",
+          "unit": "10^-11",
+          "citation": "Aoyama et al. (WP20, Phys. Rept. 887, 2020) & PDG 2024"
+        },
+        "a_mu_exp_world_avg_e11": {
+          "value": "116592059",
+          "uncertainty": "22",
+          "unit": "10^-11",
+          "citation": "Fermilab Muon g-2 Run-1/2/3 & BNL E821 / PDG 2024"
+        },
+        "Gamma_pi0_gg_eV": {
+          "value": "7.802",
+          "uncertainty": "0.117",
+          "unit": "eV",
+          "citation": "PrimEx-II (Science 368, 2020) & PDG 2024"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

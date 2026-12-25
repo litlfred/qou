@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T08:25:30.819955+00:00",
-  "commitSha": "b23c0eb7fcf4cf5bd0d344d289ba51f69c43db7f",
+  "computedAt": "2026-12-25T12:10:04.271165+00:00",
+  "commitSha": "8d653fde24e57c4d90cb9c6cafa464e5fecc15f1",
   "assertions": [
     {
       "name": "stage_t2_nilsson_trace_zero_gm_alpha_invariance_and_strutinsky_identities_exact",
@@ -30,7 +30,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 44,
+  "durationMs": 69,
   "computation": "nilsson-oddodd-qbeta-and-translead-qalpha",
   "scriptFile": "nilsson_oddodd_qbeta_and_translead_qalpha_probe.py",
   "scriptHash": "ea1276c2cb1a",

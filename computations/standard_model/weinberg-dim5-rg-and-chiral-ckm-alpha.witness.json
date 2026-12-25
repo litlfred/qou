@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T09:49:55.587013+00:00",
-  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "computedAt": "2026-12-25T12:11:46.600447+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "stage_t2_symbolic_commring_identities_zero_defects",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 88,
+  "durationMs": 141,
   "computation": "weinberg-dim5-rg-and-chiral-ckm-alpha",
   "scriptFile": "weinberg_dim5_rg_and_chiral_ckm_alpha_probe.py",
-  "scriptHash": "dcab45edd335",
-  "scriptCommitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "scriptHash": "20abbeeb3770",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -905,6 +905,35 @@
         "weinberg_dim5_seesaw_m_nu_pos",
         "kaplan_manohar_cleared_ratio_identity"
       ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "m_u_over_m_d_MSbar_2GeV": {
+          "value": "0.474",
+          "uncertainty": "0.056",
+          "citation": "PDG 2024 & FLAG 2024"
+        },
+        "CKM_V_ub": {
+          "value": "0.00382",
+          "uncertainty": "0.00020",
+          "citation": "PDG 2024 / HFLAV 2024"
+        },
+        "CKM_unitarity_triangle_alpha_deg": {
+          "value": "84.1",
+          "uncertainty": "4.5",
+          "unit": "deg",
+          "citation": "PDG 2024 / HFLAV 2024"
+        },
+        "NuFIT60_dm31_sq_eV2": {
+          "value": "2.513e-3",
+          "uncertainty": "0.021e-3",
+          "unit": "eV^2",
+          "citation": "NuFIT 6.0 / PDG 2024"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

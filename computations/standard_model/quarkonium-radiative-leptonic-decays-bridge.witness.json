@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:04:58.327261+00:00",
-  "commitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
+  "computedAt": "2026-12-25T12:12:31.347045+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "assertions": [
     {
       "name": "All 10 SymPy exact Stage-T2 quarkonium algebraic identities have zero defect",
@@ -94,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 299,
+  "durationMs": 86,
   "computation": "quarkonium-radiative-leptonic-decays-bridge",
   "scriptFile": "quarkonium_radiative_leptonic_decays_bridge_probe.py",
-  "scriptHash": "26360daec7f3",
-  "scriptCommitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
+  "scriptHash": "ab94ac28c915",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -305,13 +305,48 @@
       "max_arb_ball_radius": "8.02364e-97",
       "max_stage_t2_algebraic_residual": "0"
     },
-    "elapsed_ms": 1012,
+    "elapsed_ms": 1575,
     "f29_wave16_discrete_substrate_provenance": {
       "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
       "substrate_witness": "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json",
       "cross_cert_max_rel_diff": "5.98846728730e-86",
       "tolerance": "1e-80",
       "status": "certified_exact_quarkonium_radiative_ozi_substrate_continuum_law"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "Upsilon1S_BR_ggg_over_ee": {
+          "value": "34.33",
+          "uncertainty": "0.65",
+          "citation": "PDG 2024"
+        },
+        "Upsilon1S_Gamma_tot_keV": {
+          "value": "54.02",
+          "uncertainty": "1.25",
+          "unit": "keV",
+          "citation": "PDG 2024"
+        },
+        "chi_c2_over_chi_c0_gg": {
+          "value": "0.255",
+          "uncertainty": "0.021",
+          "citation": "PDG 2024"
+        },
+        "J_psi_to_eta_c_gamma_keV": {
+          "value": "1.57",
+          "uncertainty": "0.37",
+          "unit": "keV",
+          "citation": "PDG 2024"
+        },
+        "Upsilon1S_to_eta_b_gamma_eV": {
+          "upper_bound": "15",
+          "lattice_benchmark": "9.2 +/- 1.0",
+          "unit": "eV",
+          "citation": "PDG 2024 & HPQCD lattice QCD"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

@@ -1884,6 +1884,39 @@ def main() -> int:
         source="WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_vub_cleared_interference_and_bring_z5",
     )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "m_u_over_m_d_MSbar_2GeV": {
+                    "value": "0.474",
+                    "uncertainty": "0.056",
+                    "citation": "PDG 2024 & FLAG 2024",
+                },
+                "CKM_V_ub": {
+                    "value": "0.00382",
+                    "uncertainty": "0.00020",
+                    "citation": "PDG 2024 / HFLAV 2024",
+                },
+                "CKM_unitarity_triangle_alpha_deg": {
+                    "value": "84.1",
+                    "uncertainty": "4.5",
+                    "unit": "deg",
+                    "citation": "PDG 2024 / HFLAV 2024",
+                },
+                "NuFIT60_dm31_sq_eV2": {
+                    "value": "2.513e-3",
+                    "uncertainty": "0.021e-3",
+                    "unit": "eV^2",
+                    "citation": "NuFIT 6.0 / PDG 2024",
+                },
+            },
+        },
+    )
+
     saved = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
     print(f"witness -> {saved}")
     print(f"report  -> {md_path}")

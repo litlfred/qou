@@ -727,6 +727,40 @@ def main() -> int:
 
         for k_name, v_val in data.items():
             wb.add_data(k_name, v_val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+                "benchmarks": {
+                    "r_pi_fm": {
+                        "value": "0.659",
+                        "uncertainty": "0.004",
+                        "unit": "fm",
+                        "citation": "PDG 2024",
+                    },
+                    "r_Kp_fm": {
+                        "value": "0.560",
+                        "uncertainty": "0.031",
+                        "unit": "fm",
+                        "citation": "PDG 2024",
+                    },
+                    "r2_K0_fm2": {
+                        "value": "-0.077",
+                        "uncertainty": "0.010",
+                        "unit": "fm^2",
+                        "citation": "PDG 2024",
+                    },
+                    "a_mu_HVP_pipi_e10": {
+                        "value": "506.0",
+                        "uncertainty": "3.4",
+                        "unit": "10^-10",
+                        "citation": "Aoyama et al. (Muon g-2 Theory Initiative WP20, Phys. Rept. 887, 2020) & PDG 2024",
+                    },
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": _arb_mid_str(q0)})
         print(f"Witness written to {out_path} ({elapsed_ms} ms)")

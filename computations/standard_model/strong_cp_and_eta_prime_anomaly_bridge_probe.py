@@ -584,6 +584,38 @@ def main() -> int:
 
         for k_name, v_val in data.items():
             wb.add_data(k_name, v_val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+                "benchmarks": {
+                    "m_eta_MeV": {
+                        "value": "547.862",
+                        "uncertainty": "0.017",
+                        "unit": "MeV",
+                        "citation": "PDG 2024",
+                    },
+                    "m_etap_MeV": {
+                        "value": "957.78",
+                        "uncertainty": "0.06",
+                        "unit": "MeV",
+                        "citation": "PDG 2024",
+                    },
+                    "Q_leutwyler": {
+                        "value": "22.5",
+                        "uncertainty": "0.5",
+                        "citation": "FLAG 2024",
+                    },
+                    "d_n_upper_bound_e_cm": {
+                        "upper_bound": "1.8e-26",
+                        "unit": "e cm",
+                        "citation": "nEDM Collaboration (PRL 124, 2020) & PDG 2024",
+                    },
+                },
+            },
+        )
 
         out_path = wb.save({"q0Anchor": "proton", "q0Value": fmt85(q0)})
         print(f"Witness written to {out_path} ({elapsed_ms} ms)")
