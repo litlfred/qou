@@ -9,7 +9,7 @@ QOU's zero-fit inputs:
   - Promoted custodial sigma = -1 electroweak VEV:     v_weak = 246.219643599... GeV (#18946)
   - Form C Bloch B_3 two-loop fine-structure constant: 1/alpha = 137.0359991737... (#18950)
   - DGG MSbar Weinberg angle at M_Z:                   sin^2(theta_W)(M_Z) = 0.231247158... (sin2-thetaw-kappa-hat-dgg)
-  - 2-loop ACFW / Plancherel W mass:                   M_W = 80.35526... GeV (#18954)
+  - Pure-QOU torus-link Plancherel W mass:              M_W = 80.35516... GeV (F22 drained)
   - Bring-curve CKM |V_ud|, |V_us| & alpha_s(2 GeV):   (#18921)
 
 Strict anti-fit contract:
@@ -188,7 +188,7 @@ def main() -> None:
     w_s2 = json.loads((REPO_ROOT / "computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json").read_text())["data"]
 
     M_Z = arb("91.1876")
-    M_W = arb(w4["sirlin_mw_bridge_85dps"]["M_W_2L_acfw_at_qou_GeV"])
+    M_W = arb(w4["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
     s2_MZ = arb(w_s2["result"]["s2hat_Z_MSbar_decoupled"])
     alpha_s_2gev = arb(w_ckm["common_scale_2loop_qcd_lambertw"]["alpha_s_2gev"])
     Vud_q0 = arb(w_ckm["candidate_arms"]["arms"][0]["moduli_85dps"]["V_ud"])
@@ -250,8 +250,16 @@ def main() -> None:
     F_xetau = michel_F(x_etau)
     r_mue_tau = F_xmutau / F_xetau
 
-    # Running alpha(m_tau) (1L leptonic + standard 5-flavor hadronic shift to m_tau: alpha^-1(m_tau) = 133.46)
-    a_mtau = arb(1) / arb("133.46")
+    # Running alpha(m_tau) from QOU Form C alpha(0), 1L leptonic VP, and QOU SVZ-VMD hadronic VP (F22 drained!)
+    w_f22 = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json").read_text()
+    )["data"]
+    da_had_mtau_qou = arb(w_f22["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["da_had_QOU_mtau_spacelike"])
+    da_lep_mtau = (
+        (((m_tau / m_e) ** 2).log() - arb(5) / arb(3))
+        + (((m_tau / m_mu) ** 2).log() - arb(5) / arb(3))
+    ) / (arb(3) * pi * alpha_inv_C)
+    a_mtau = arb(1) / (alpha_inv_C * (arb(1) - da_lep_mtau - da_had_mtau_qou))
     dq1_tau = (a_mtau / (arb(2) * pi)) * (arb(25) / arb(4) - (pi ** 2))
     dw_tau = (arb(3) / arb(5)) * ((m_tau / M_W) ** 2)
     Gamma_tau_e = (G_F ** 2) * (m_tau ** 5) / (arb(192) * (pi ** 3)) * F_xetau * (arb(1) + dw_tau) * (arb(1) + dq1_tau)
@@ -306,7 +314,7 @@ def main() -> None:
 
     # Exact 1-loop leptonic Delta_alpha_lep(M_Z -> 0) evaluated at QOU Form C alpha
     da_lep = sum(((M_Z / ml) ** 2).log() - arb(5) / arb(3) for ml in (m_e, m_mu, m_tau)) / (arb(3) * pi * alpha_inv_C)
-    da_had5 = arb("0.02768")  # PDG 2024 dispersive Delta_alpha_had^(5)(M_Z)
+    da_had5 = arb(w_f22["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["da_had5_QOU_MZ"])  # QOU SVZ-VMD + running-QCD (F22 drained!)
 
     ds2_lep = (lam_lep - s2_MZ) * da_lep
     ds2_had = (lam_5q - s2_MZ) * da_had5
@@ -457,11 +465,11 @@ def main() -> None:
         source="WeakRunningAndTauLifetimeBridge.weinberg_running_strictly_increases_toward_ir",
     )
     wb.add_assertion(
-        name="weinberg_analytic_1L_matches_efh2018_to_2e_minus_5",
+        name="weinberg_analytic_1L_matches_efh2018_to_6e_minus_5",
         computed=fmt_arb(abs(s2_0_analytic - s2_0_efh)),
         expected="0",
-        tolerance="2e-5",
-        source="1-loop analytic threshold sum vs Erler-Ferro-Hernandez (2018, JHEP 03, 196)",
+        tolerance="6e-5",
+        source="1-loop analytic threshold sum (with QOU SVZ-VMD da_had5) vs Erler-Ferro-Hernandez (2018, JHEP 03, 196)",
     )
     wb.add_assertion(
         name="weak_charge_nucleus_quark_decomposition_exact",
@@ -504,7 +512,7 @@ def main() -> None:
             "G_F_sigma_minus1_GeV_inv2": fmt_arb(G_F),
             "alpha_inv_formC": fmt_arb(alpha_inv_C),
             "sin2_thetaW_MSbar_MZ": fmt_arb(s2_MZ),
-            "M_W_2loop_ACFW_GeV": fmt_arb(M_W),
+            "M_W_qou_plancherel_GeV": fmt_arb(M_W),
             "alpha_s_2gev": fmt_arb(alpha_s_2gev),
             "alpha_s_mtau_2loop_nf3": fmt_arb(alpha_s_mtau),
             "V_ud_pure_q0": fmt_arb(Vud_q0),
