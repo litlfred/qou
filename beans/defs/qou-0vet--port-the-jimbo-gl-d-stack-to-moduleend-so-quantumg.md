@@ -2,13 +2,13 @@
 # qou-0vet
 $schema: bean/1.0.0
 title: Port the Jimbo gl_d stack to Module.End so QuantumGLWeightsRing drops its Matrix bridge
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - hecke-core
 created_at: 2026-12-15T15:16:59Z
-updated_at: 2026-12-25T14:50:00Z
+updated_at: 2026-12-25T16:55:00Z
 parent: qou-k4oq
 ---
 
@@ -35,3 +35,9 @@ Still blocked by the owner card 'Port after the Specht link': PR #14858 (S^λ �
 
 ## Claim 2026-12-25
 Claimed by thread "Port the QuantumSl2 R-matrix chain to Module.End" (QOU project), after owner card 2026-12-19 03:11Z ("Yes, port the Jimbo layer"). Scope widened to the full upstream layer (TensorEmbeddingGL, QuantumGLAction, JimboGL, QuantumGLWeights, Jantzen, JimboGLWeyl), with Matrix bridges kept for the Kohno consumers. The field-level consumers were already moved to End in PRs 15738 and 15742. Plan: /mnt/project-files/base-ring-drain-2026-12-11/jimbo-layer-end-plan.md.
+
+## Progress 2026-12-25 (thread "Port the QuantumSl2 R-matrix chain to Module.End")
+On main: PR #19286 (TensorEmbeddingGLEnd: braidAtE, Yang–Baxter, Hecke, braid relation, heckeActionGLE, bridge toMatrix'_braidAtE), PR #19325 (QuantumGLActionEnd: raiseE/lowerE/cartanE commuting with Ř; QuantumGLWeightsRingEnd: braidEnd = strandBraidE, raiseEnd = raiseE, lowerEnd = lowerE, cartanEnd = cartanE, rhoGL = heckeActionGLE ∘ skein; JimboGLEnd: jimboE, qtrE, Markov family at z_d, kernel = trace radical over a linearly ordered CommRing). PR #19386 (QuantumGLJantzenEnd) open, ready. JimboGLWeyl kept: its matrices are seminormal SYT blocks.
+
+## Postponed: switch the QuantumGLWeightsRing definitions (coordinator pick 2026-12-25 16:36Z, not an owner tap)
+Done-when item 1 (WeightsRing 0 Matrix tokens) needs `rhoGL`, `braidEnd`, `raiseEnd`, `lowerEnd` redefined as the native operators and `endOf` dropped. 147 files import QuantumGLWeightsRing and another swarm is active in them, so the bridge theorems in QuantumGLWeightsRingEnd stay and no definition changes for now. The switch touches about 30 proof lines that unfold the definitions (`rw [raiseEnd, endOf_apply]` etc.; replace with the `_eq_` bridge lemmas): ColourSwapModule:33,38; QuantumGLCommutantEnd:201; JimboOperators:42; QuantumTensorWeightModule:393,413,442; TensorTowerLimit:76; GhostWeightModule:82; SymmetricRange:87; TensorBaseChange:41,55; QuantumGLGenericField:534; QuantumGLNotRootOfUnity:169; RossoJonesSpecht:131; GhostStrands:304,308,489; QuantumGLHWBranching:57; MixedTensor/Mixed:52,57; MixedTensor/Summand:303,309; MixedTensor/HighestWeight:35,199; QuantumGLDualityRing:126,130,137; QOU/MassTheory/BridgeAHeckeTypeFromFusion:143; QOU/Transcendental/MassTheory/KZHolonomy/Cabling/GhostKZFirst:36; plus SiteEmbedding, FlipAlgebra, QuantumGLIsotypic, TemperleyLiebCommutantGL2, QuantumGLCartanProj, SchurWeylLetterSwap using `endOf` directly (these keep `endOf` as a bridge). Unclaimed after this note; the porting thread released it.
