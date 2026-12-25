@@ -2,7 +2,7 @@
 # qou-tduc
 $schema: bean/1.0.0
 title: 'Prove or refute the Graver/Gröbner-fan enumeration of A_0 and that G_phys is the reduced Gröbner basis on C_phys (conj:nuclear-chamber-graver-enumeration)'
-status: in-progress
+status: completed
 type: task
 parent: b9cj
 priority: normal
@@ -26,3 +26,7 @@ Split from prop:nuclear-chamber-groebner-basis items 1, 2 and 4 by the 2026-12-1
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## Fill-lean 2026-12-25 (qou PR #19391, branch claude/fill-lean-W7-2026-12-25)
+
+Proved in full: Graver 28/56, circuits 17/34, UGB 27/54 (minus ±(x_α − x_p x_n x_d)), 73 fan chambers, in ToricConicOpt/NuclearChamberGraver.lean (nuclear_chamber_graver_enumeration_statement, standard axioms). Restored as prop:nuclear-chamber-graver-enumeration with prf. R12 pass. Completed when #19391 merges.

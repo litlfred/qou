@@ -2,7 +2,7 @@
 # qou-11n7
 $schema: bean/1.0.0
 title: 'Prove that the QOU fixes the Markov trace and it equals the Wenzl closed form (conj:wenzl-bridge-applicability-qou)'
-status: in-progress
+status: todo
 type: task
 parent: b9cj
 priority: normal
@@ -36,3 +36,7 @@ PR #15862, branch claude/wenzl-bridge-jimbo-split-2026-12-19: new prop:wenzl-bri
 (Lean wenzl_bridge_jimbo_model, sorry-free) proves uniqueness + Wenzl identification for the
 Jimbo model V = K^d. conj:wenzl-bridge-applicability-qou narrowed to: the aether's fibre-functor
 trace pulled back to H_n is the Jimbo trace (Tannaka–Krein step). This bean stays open for that.
+
+## Fill-lean 2026-12-25 (qou PR #19390, branch claude/fill-lean-W6-2026-12-25)
+
+New prop:wenzl-bridge-ribbon-trace (Lean wenzl_bridge_ribbon_trace, standard axioms): in any R-linear ribbon category, a Hecke-relation self-braiding with scalar twist θ and unit dimension δ gives a Hecke action, and the normalised ribbon trace is the unique Markov trace with parameter θ/δ. Conjecture narrowed to: the QOU aether meets these hypotheses with θ/δ = z_d. R12 pass. Remaining open: that narrowed claim.
