@@ -610,3 +610,16 @@ What the run gave anyway, recorded only:
 - Main's headline Q_β (9.63 %) is the separate Hellmann–Feynman form and is not comparable.
 
 Next, which needs an amendment because the run is void: certify at N_max 28 against 27, or restrict the domain to the particle numbers that stage 8 already certified, decided by the certificate alone.
+
+### Stage 19, amendment A1: certified domain Z, N ≥ 49 (2026-12-25), reading (a)
+
+Witness `dn2m-stage19-c1bp-qbeta-mmin49.witness.json`. Domain: 1,481 nuclides. **Certificate 0.949 keV** (< 1 keV, valid). arm_4 still reproduces main.
+
+| two-mass Q_β⁻ | 1013 | 1009 | c1bP domain (1009, n = 452) |
+|---|---|---|---|
+| arm_4 | 12.05 % | 11.98 % | 13.93 % |
+| c1bP (D_Thomas) | **11.81 %** | **11.75 %** | **13.50 %** |
+
+- **Reading (a): c1bP is better than arm_4 on Q_β⁻** (ratio 0.98, inside the 1.25 scale). B 2548 is 0.564 % (arm_4 0.557 %, on scale) and Q_α 1051 is 20.10 % (unchanged from stage 8).
+- **qou-dn2m's done criterion is met.** A preregistered arm with a converged (< 1 keV) shell correction has now been scored on Q_α 1051, B 2548 and Q_β⁻ 1009 against arm_4.
+- Nothing new is wired. The existing Selected rows (binding/q_alpha_deformed_level_pairing) stand. A Q_β row would need its own card.
