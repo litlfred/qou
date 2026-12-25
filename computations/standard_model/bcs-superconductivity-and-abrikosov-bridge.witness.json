@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T04:04:26.456030+00:00",
-  "commitSha": "8025e4246f1361175e91c8d1e6568c5f9c593d48",
+  "computedAt": "2026-12-25T09:16:04.177385+00:00",
+  "commitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 131,
   "computation": "bcs-superconductivity-and-abrikosov-bridge",
   "scriptFile": "bcs_superconductivity_and_abrikosov_probe.py",
-  "scriptHash": "3dfe2daaeb3e",
-  "scriptCommitSha": "8025e4246f1361175e91c8d1e6568c5f9c593d48",
+  "scriptHash": "adc3a476c7fc",
+  "scriptCommitSha": "cdc28949ca0733dc711d0139cbd861d6da7906cb",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +199,17 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.BCSSuperconductivityAndAbrikosovBridge",
+    "substrate_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateCondensedMatterContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-condensed-matter-continuum-bridge.witness.json",
+      "substrate_anchors": [
+        "ChargeFromStrandLabels (2e Cooper-pair charge quantization)",
+        "N28 4D Yang-Mills U(1) gauge holonomy",
+        "Cal_e / Cal_q / Form-C alpha_EM"
+      ],
+      "Phi_0_BCS_rel_diff_vs_substrate": "1.9348963155785484704e-85",
+      "r_BCS_rel_diff_vs_substrate": "4.5248978990338978884e-86"
+    },
     "sympy_stage_t2_defects": {
       "bcs_sommerfeld_condensation_defect": 0,
       "gl_bogomolnyi_factorization_defect": 0,

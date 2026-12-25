@@ -114,8 +114,10 @@ def main() -> None:
     pi = arb.pi()
     ln2 = arb(2).log()
 
-    # Exact proton-pinned q_0 and Form C 1/alpha at 105 dps
-    q0 = arb(str(q_at(105)))
+    # Exact proton-pinned q_0 and Form C 1/alpha at 105 dps (avoid default 15-dps str() truncation)
+    from mpmath import mp as _mp
+    with _mp.workdps(105):
+        q0 = arb(_mp.nstr(q_at(105), 105))
     alpha, alpha_inv = solve_alpha_form_c(q0)
 
     # Load upstream QOU zero-fit witnesses (#18950/#18949/#18924/muon-bridge/wave5)
@@ -413,12 +415,34 @@ def main() -> None:
         tolerance="0",
         source="Rydberg frequency c*R_inf = alpha^2 m_e / (4 pi hbar) at Form C 1/alpha",
     )
+    f29w12_p1 = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json").read_text(encoding="utf-8")
+    )["data"]["pillar1_positronium_annihilation_85dps"]
+    f29w12_max_rel = max(
+        abs(tree_ratio_o_over_p - arb(f29w12_p1["tree_ratio_oPs_over_pPs"])) / tree_ratio_o_over_p,
+        abs(G0_pPs - arb(f29w12_p1["Gamma0_pPs_us_inv"])) / G0_pPs,
+        abs(G0_oPs - arb(f29w12_p1["Gamma0_oPs_us_inv"])) / G0_oPs,
+    )
+    wb.add_assertion(
+        name="f29_wave12_discrete_substrate_positronium_hierarchy_cross_cert",
+        computed=fmt_arb(f29w12_max_rel, 12),
+        expected="0",
+        tolerance="1e-80",
+        source="Cross-certified p-Ps/o-Ps tree widths and ratio against QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge witness",
+    )
 
     data = {
         "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
         "lean_module": "QOU.StandardModel.BoundStateQEDPositroniumLambBridge",
+        "f29_wave12_discrete_substrate_provenance": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateBoundStateQEDAndCrossingBridge",
+            "substrate_witness": "computations/standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json",
+            "cross_cert_max_rel_diff": fmt_arb(f29w12_max_rel, 12),
+            "tolerance": "1e-80",
+            "status": "certified_exact_boundstate_qed_substrate_continuum_law",
+        },
         "sympy_stage_t2_defects": sym_defects,
         "qou_zero_fit_inputs_85dps": {
             "q0_proton_pin": fmt_arb(q0),

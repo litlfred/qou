@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T00:19:21.093859+00:00",
-  "commitSha": "67ffc5c877a9d724bcbe9552cd5a8e4b4b671166",
+  "computedAt": "2026-12-25T09:00:16.986408+00:00",
+  "commitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
   "assertions": [
     {
       "name": "Stage-T2 1P Thomas-precession and 1S variational cubic virial exact residuals",
@@ -27,14 +27,22 @@
       "passed": true,
       "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge.wave21_quarkonium_spectroscopy_package"
+    },
+    {
+      "name": "F29 Wave-4 discrete-substrate 4:1 charge-squared ratio cross-certification below 1e-80",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (F29 Wave-4 discrete-substrate 4:1 law)"
     }
   ],
   "allPassed": true,
-  "durationMs": 46,
+  "durationMs": 38,
   "computation": "quarkonium-spectroscopy-and-leptonic-width-bridge",
   "scriptFile": "quarkonium_spectroscopy_and_leptonic_width_bridge_probe.py",
-  "scriptHash": "ef4c4521a3dd",
-  "scriptCommitSha": "67ffc5c877a9d724bcbe9552cd5a8e4b4b671166",
+  "scriptHash": "b4106818434c",
+  "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -298,7 +306,12 @@
       "variational_1S_cubic_virial_residual": "1.9900341e-104",
       "max_basis_N18_virial_residual": "6.00070557558e-12"
     },
-    "elapsed_ms": 5095
+    "elapsed_ms": 10234,
+    "f29_wave4_discrete_substrate_provenance": {
+      "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+      "e_c_sq_over_e_b_sq_abs_diff": "0.0"
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

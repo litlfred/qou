@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:56:22.180880+00:00",
-  "commitSha": "3781d9ffd0afbdb996d118cc6d5c6f6eb4c274c9",
+  "computedAt": "2026-12-25T10:04:58.327261+00:00",
+  "commitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
   "assertions": [
     {
       "name": "All 10 SymPy exact Stage-T2 quarkonium algebraic identities have zero defect",
@@ -83,14 +83,22 @@
       "passed": true,
       "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "PDG 2024 (< 15 eV) & HPQCD lattice QCD (9.2 +/- 1.0 eV)"
+    },
+    {
+      "name": "F29 Wave 16 discrete-substrate quarkonium OZI Upsilon/J/psi cross-certification (< 1e-80)",
+      "computed": "5.98846728730247292363595049666289612586460829207059818640787e-86",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge (qou-substrate-weak-coherence-and-decuplet-bridge.witness.json)"
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 299,
   "computation": "quarkonium-radiative-leptonic-decays-bridge",
   "scriptFile": "quarkonium_radiative_leptonic_decays_bridge_probe.py",
-  "scriptHash": "2872648b9acc",
-  "scriptCommitSha": "3781d9ffd0afbdb996d118cc6d5c6f6eb4c274c9",
+  "scriptHash": "26360daec7f3",
+  "scriptCommitSha": "77e7effd45d3570d8ba08a56a54d184849970ec2",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -297,7 +305,14 @@
       "max_arb_ball_radius": "8.02364e-97",
       "max_stage_t2_algebraic_residual": "0"
     },
-    "elapsed_ms": 325
+    "elapsed_ms": 1012,
+    "f29_wave16_discrete_substrate_provenance": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
+      "substrate_witness": "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json",
+      "cross_cert_max_rel_diff": "5.98846728730e-86",
+      "tolerance": "1e-80",
+      "status": "certified_exact_quarkonium_radiative_ozi_substrate_continuum_law"
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

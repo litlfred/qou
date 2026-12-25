@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lean Wave 32: Exact Electroweak Gauge Cancellation, Lee-Quigg-Thacker Partial-Wave
+"""Lean Wave 32: Exact Electroweak Gauge Cancellation, LQT Partial-Wave
 Unitarity Bound & LEP-2 e+e- -> W+W- Triple-Gauge Coupling Closure.
 
 120-dps python-flint (flint.arb) primary engine + independent 105-dps mpmath cross-check +
@@ -12,8 +12,9 @@ Physics fused directly from zero-fit QOU proton-pinned inputs:
   - m_H = 125.1930 GeV (custodial 1-loop Bring-Goldstone #18929, tree 72 lambda = [3]_q^2)
   - M_W = 80.35516 GeV (pure-QOU torus-link Plancherel, F22 drained), M_Z = 91.1876 GeV (boundary)
   - s2hat_Z_MSbar = 0.231247 (DGG #18954) & on-shell s_W^2 = 1 - M_W^2/M_Z^2 = 0.223462
+  - Substrate bridge: `QOU.StandardModel.QOUSubstrateUnitarityAndHelicityClosureBridge`
 
-Part A: Exact W_L^+ W_L^- -> W_L^+ W_L^- Gauge-Higgs Cancellation & Lee-Quigg-Thacker (1977) Unitarity:
+Part A: Exact W_L^+ W_L^- -> W_L^+ W_L^- Gauge-Higgs Cancellation & LQT (1977) Partial-Wave Unitarity:
   - Coupled-channel 4x4 J = 0 neutral scattering matrix eigenvalues {3, 1, 1, 1} (trace 6, max 3)
   - |a_0^max| = 3 m_H^2 / (16 pi v^2) = 0.015434 -> 32.40x below coupled-channel |Re a_0| <= 1/2 ceiling!
   - Exact unitarity ceilings:
@@ -74,7 +75,7 @@ FLINT_DPS = 120
 COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "source": (
         "LEP Electroweak Working Group (ALEPH, DELPHI, L3, OPAL), Phys. Rept. 532 (2013) 119 [arXiv:1302.3415]; "
-        "PDG 2024 (PRD 110, 030001); Lee-Quigg-Thacker (PRD 16 (1977) 1519)"
+        "PDG 2024 (PRD 110, 030001); LQT (PRD 16 (1977) 1519)"
     ),
     "m_p_GeV": "0.93827208943",
     "M_Z_GeV": "91.1876",
@@ -419,6 +420,8 @@ def main() -> None:
             "fitted_parameters": 0,
             "selected": "none",
             "lean_module": "QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge",
+            "substrate_continuum_bridge_lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateUnitarityAndHelicityClosureBridge.lean",
+            "substrate_continuum_bridge_witness": "computations/standard_model/qou-substrate-unitarity-and-helicity-closure-bridge.witness.json",
             "precision": {
                 "flint_dps": FLINT_DPS,
                 "mpmath_crosscheck_dps": WORK_DPS,

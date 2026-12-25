@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T00:53:47.267244+00:00",
-  "commitSha": "ea159a498ac79b630761f3c904d0f44c652075fc",
+  "computedAt": "2026-12-25T09:00:05.019685+00:00",
+  "commitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
   "assertions": [
     {
       "name": "symbolic_verification_zero_defects",
@@ -83,14 +83,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "Quadratic N_c^2 radiative discrimination excludes N_c=2 and N_c=4 by > 15 sigma vs PDG 713(20) keV"
+    },
+    {
+      "name": "f29_wave4_discrete_substrate_m1_crosscheck_below_1e_minus_80",
+      "computed": "4.496241827e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (F29 Wave-4 discrete-substrate Borromean M1 law)"
     }
   ],
   "allPassed": true,
-  "durationMs": 53,
+  "durationMs": 89,
   "computation": "delta-omega-kstar-decays-bridge",
   "scriptFile": "delta_omega_kstar_decays_bridge_probe.py",
-  "scriptHash": "a3709cbbffae",
-  "scriptCommitSha": "ea159a498ac79b630761f3c904d0f44c652075fc",
+  "scriptHash": "44982a104226",
+  "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -131,6 +139,11 @@
       "lean_module": "QOU.StandardModel.DeltaOmegaKStarDecaysBridge",
       "numeric_quadrature_calls": 0,
       "max_flint_arb_radius": "1.157407458e-106"
+    },
+    "f29_wave4_discrete_substrate_provenance": {
+      "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+      "mu_DN_isovector_sq_abs_diff": "4.496241827e-85"
     },
     "symbolic_verification": {
       "total_symbolic_defects": 0,

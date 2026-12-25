@@ -1423,6 +1423,62 @@ def main() -> int:
     wb.add_data("vacuum_stable_scalar_obstruction_scan", obstruction_scan)
     wb.add_data("arms", arms_data)
     wb.add_data("verification_checks", checks)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Experimental nuclear-structure, giant-resonance, parity-violating skin, and multi-messenger "
+                "neutron-star benchmarks strictly isolated at the post-prediction comparison boundary; "
+                "never fitted and never fed into zero-fit QOU Boguta-Bodmer RMF equations."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "nuclear_magic_numbers_known_7": {
+                    "value": [2, 8, 20, 28, 50, 82, 126],
+                    "uncertainty": None,
+                    "unit": "nucleon_number",
+                    "citation": "AME2020 / NUBASE2020 (Wang et al. 2021, Chin. Phys. C 45, 030003); ENSDF/NNDC",
+                    "role": "experimental_comparison_target_only",
+                },
+                "incompressibility_K_inf_ISGMR": {
+                    "value": "240",
+                    "uncertainty": "20",
+                    "unit": "MeV",
+                    "citation": "Garg & Colo (2018), Prog. Part. Nucl. Phys. 101, 55 (ISGMR empirical window [220, 260] MeV)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "symmetry_slope_L_sym_CREX_PREX2": {
+                    "value": "57.5",
+                    "uncertainty": "12.5",
+                    "unit": "MeV",
+                    "citation": "CREX (Adhikari et al. 2022, PRL 129, 042501) & PREX-2 (Adhikari et al. 2021, PRL 126, 172502) / Roca-Maza et al. empirical window [45, 70] MeV",
+                    "role": "experimental_comparison_target_only",
+                },
+                "neutron_star_mass_PSR_J0740_plus_6620": {
+                    "value": "2.08",
+                    "uncertainty": "0.07",
+                    "unit": "M_sun",
+                    "citation": "NICER / Shapiro delay: Fonseca et al. (2021), ApJL 915, L12; Miller et al. (2021), ApJL 918, L28",
+                    "role": "experimental_comparison_target_only",
+                },
+                "neutron_star_radius_R1p4_NICER": {
+                    "value": "12.45",
+                    "uncertainty": "0.65",
+                    "unit": "km",
+                    "citation": "NICER PSR J0030+0451 / J0740+6620: Miller et al. (2021), ApJL 918, L28; Riley et al. (2021), ApJL 918, L27",
+                    "role": "experimental_comparison_target_only",
+                },
+                "tidal_deformability_Lambda_1p4_GW170817": {
+                    "value": "190",
+                    "uncertainty": "+390/-120",
+                    "unit": "dimensionless",
+                    "citation": "LIGO/Virgo GW170817: Abbott et al. (2018), PRL 121, 161101 (90% CI [70, 580]; Abbott et al. 2017 <= 800)",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     for cname, cpass in checks.items():
         wb.add_assertion(

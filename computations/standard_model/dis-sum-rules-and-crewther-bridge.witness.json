@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:39:23.900987+00:00",
-  "commitSha": "af0b6f296d5597420a956ef42eba0935a7f62590",
+  "computedAt": "2026-12-25T09:19:43.937835+00:00",
+  "commitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "assertions": [
     {
       "name": "Exact SU(3) Broadhurst-Kataev Crewther identity residual through O(a^4) (n_f = 3..6)",
@@ -27,14 +27,22 @@
       "passed": true,
       "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "QOU.StandardModel.DISSumRulesAndCrewtherBridge.wave27_dis_sum_rules_and_crewther_package"
+    },
+    {
+      "name": "F29 Wave 8 discrete-substrate DIS sum-rule and conformal Crewther K1 cross-certification",
+      "computed": "3.23791719942255736234531487698905243218815878654227516547526e-86",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge (qou-substrate-qcd-sumrules-and-axion-bridge.witness.json)"
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 37,
   "computation": "dis-sum-rules-and-crewther-bridge",
   "scriptFile": "dis_sum_rules_and_crewther_bridge_probe.py",
-  "scriptHash": "6768efc6680d",
-  "scriptCommitSha": "af0b6f296d5597420a956ef42eba0935a7f62590",
+  "scriptHash": "f5faf8bbecca",
+  "scriptCommitSha": "79aa7334eedbce9f63d33b5c90783e6765099962",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -75,6 +83,13 @@
       "flint_prec_bits": 384,
       "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/DISSumRulesAndCrewtherBridge.lean",
       "audit_doc": "docs/audits/2026-12-24-wave27-dis-sum-rules-bjorken-gls.md"
+    },
+    "f29_wave8_discrete_substrate_provenance": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
+      "substrate_witness": "computations/standard_model/qou-substrate-qcd-sumrules-and-axion-bridge.witness.json",
+      "cross_cert_max_abs_diff": "3.23791719942e-86",
+      "tolerance": "1e-80",
+      "status": "certified_exact_su3_substrate_continuum_law"
     },
     "qou_zero_fit_inputs_85dps": {
       "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -573,7 +588,7 @@
       "max_crewther_O3_residual": "2.80031910864e-99",
       "max_crewther_O4_residual": "3.4382489464e-98"
     },
-    "elapsed_ms": 3696
+    "elapsed_ms": 6727
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

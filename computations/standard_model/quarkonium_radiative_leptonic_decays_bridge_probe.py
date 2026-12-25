@@ -680,6 +680,21 @@ def main() -> int:
         "elapsed_ms": elapsed_ms,
     }
 
+    f29w16_p4 = json.loads(
+        (_HERE / "qou-substrate-weak-coherence-and-decuplet-bridge.witness.json").read_text(encoding="utf-8")
+    )["data"]["pillar4_quarkonium_radiative_and_ozi_85dps"]
+    f29w16_max_rel = max(
+        abs(ozi_ups_mQ - _arb(f29w16_p4["OZI_Upsilon_at_mb_nf5"])) / ozi_ups_mQ,
+        abs(ozi_jpsi_mQ - _arb(f29w16_p4["OZI_Jpsi_at_mc_nf4"])) / ozi_jpsi_mQ,
+    )
+    data["f29_wave16_discrete_substrate_provenance"] = {
+        "lean_module": "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge",
+        "substrate_witness": "computations/standard_model/qou-substrate-weak-coherence-and-decuplet-bridge.witness.json",
+        "cross_cert_max_rel_diff": _arb_mid_str(f29w16_max_rel, 12),
+        "tolerance": "1e-80",
+        "status": "certified_exact_quarkonium_radiative_ozi_substrate_continuum_law",
+    }
+
     # Build assertions list
     with mp.workdps(FLINT_DPS):
         tol_exact = mp.mpf("1e-95")
@@ -756,6 +771,13 @@ def main() -> int:
                 mp.mpf(1),
                 mp.mpf("1e-12"),
                 "PDG 2024 (< 15 eV) & HPQCD lattice QCD (9.2 +/- 1.0 eV)",
+            ),
+            (
+                "F29 Wave 16 discrete-substrate quarkonium OZI Upsilon/J/psi cross-certification (< 1e-80)",
+                _arb_to_mpf(f29w16_max_rel),
+                mp.mpf(0),
+                mp.mpf("1e-80"),
+                "QOU.StandardModel.QOUSubstrateWeakCoherenceAndDecupletBridge (qou-substrate-weak-coherence-and-decuplet-bridge.witness.json)",
             ),
         ]
 

@@ -1322,6 +1322,45 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
             "part_a_n44_fcc_simplicial_dihedral": part_a,
             "part_b_n47_and_f4_ratios": part_b,
+            "comparison_boundary_experimental": {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": (
+                    "Evaluated AME2020 binding energies for the 18 alpha-conjugate & magic benchmark nuclides, "
+                    "PDG 2024 Higgs mass, and CODATA 2022 electroweak Fermi scale strictly isolated at the "
+                    "post-prediction comparison boundary; never fitted into QOU N44/N47/F4 derivations."
+                ),
+                "role": "experimental_comparison_target_only",
+                "targets": {
+                    "higgs_boson_mass_m_H_pdg2024": {
+                        "value": PDG2024_COMPARISON["m_h_gev"],
+                        "uncertainty": PDG2024_COMPARISON["m_h_unc_gev"],
+                        "unit": "GeV",
+                        "citation": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "charged_pion_mass_m_pi_pm_pdg2024": {
+                        "value": PDG2024_COMPARISON["m_pi_pm_mev"],
+                        "uncertainty": "0.00018",
+                        "unit": "MeV",
+                        "citation": "PDG 2024 (Cal_pi calibration anchor reference)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "electron_mass_m_e_codata2022": {
+                        "value": codata("electron mass energy equivalent in MeV").value_str,
+                        "uncertainty": codata("electron mass energy equivalent in MeV").uncertainty_str,
+                        "unit": "MeV",
+                        "citation": "CODATA 2022 (Cal_e calibration anchor reference)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "ame2020_18_alpha_conjugate_and_magic_nuclides": {
+                        "value": [sym for _, _, sym, _ in BENCHMARK_NUCLEI],
+                        "uncertainty": None,
+                        "unit": "MeV",
+                        "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; computations/data/ame2020.json)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
         }
         return data, assertions
 

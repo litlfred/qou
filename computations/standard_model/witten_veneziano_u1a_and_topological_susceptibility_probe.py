@@ -490,6 +490,20 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
         ]
 
+        # Cross-certify against F29 Wave-4 discrete-substrate hadronic/QCD continuum bridge
+        f29w4_path = _ROOT / "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json"
+        f29w4_p1 = json.loads(f29w4_path.read_text("utf-8"))["data"]["pillar1_u1a_topological_mass_law_85dps"]
+        f29w4_chi_diff = abs(c_ym_qou_hq["chi_ym_14"] - arb(f29w4_p1["chi_top_hbar_q_quarter_MeV"]))
+        assertions.append(
+            {
+                "name": "f29_wave4_discrete_substrate_u1a_crosscheck_below_1e_minus_80",
+                "computed": f29w4_chi_diff.str(10, radius=False),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge (F29 Wave-4 discrete-substrate U(1)_A law)",
+            }
+        )
+
         data = {
             "policy": {
                 "fitted_parameters": 0,
@@ -502,6 +516,11 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "numeric_quadrature_calls": 0,
                 "max_arb_ball_radius": max_arb_rad.str(8, radius=False),
                 "flint_vs_mpmath_max_diff": flint_vs_mpmath_max_diff_str,
+            },
+            "f29_wave4_discrete_substrate_provenance": {
+                "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
+                "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
+                "chi_top_hq_qouK_abs_diff_MeV": f29w4_chi_diff.str(10, radius=False),
             },
             "symbolic_verification": sym_check,
             "upstream_qou_inputs_85dps": {

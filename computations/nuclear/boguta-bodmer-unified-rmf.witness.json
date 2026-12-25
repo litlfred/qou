@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T00:49:06.007774+00:00",
-  "commitSha": "4afdeb74609447ed360707526d068d299a627a7f",
+  "computedAt": "2026-12-25T10:36:29.871872+00:00",
+  "commitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "assertions": [
     {
       "name": "hvh_saturation_all_6_arms_lt_1e80",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 427,
   "computation": "boguta-bodmer-unified-rmf",
   "scriptFile": "boguta_bodmer_unified_rmf_probe.py",
-  "scriptHash": "afd913f86834",
-  "scriptCommitSha": "4afdeb74609447ed360707526d068d299a627a7f",
+  "scriptHash": "b69b61ca6ee1",
+  "scriptCommitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -133,7 +133,7 @@
     "flint_dps": 105,
     "tov_dps": 35,
     "output_dps": 85,
-    "duration_ms": 21221,
+    "duration_ms": 201100,
     "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
     "lean_module": "QOU.Nuclear.BogutaBodmerUnifiedRMFCouplings"
   },
@@ -774,6 +774,63 @@
       "pure_q0_arm3_h0_invq0_hits_5of6_strict_including_GW170817_580": true,
       "vacuum_stable_arm4_1over5_invq0_hits_6of6_gw800_and_Lambda1p4_lt_590": true,
       "fsu_hybrid_arm5_hits_Kinf_L_magic_and_Mmax_gt_2p2_Msun": true
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Experimental nuclear-structure, giant-resonance, parity-violating skin, and multi-messenger neutron-star benchmarks strictly isolated at the post-prediction comparison boundary; never fitted and never fed into zero-fit QOU Boguta-Bodmer RMF equations.",
+      "role": "experimental_comparison_target_only",
+      "targets": {
+        "nuclear_magic_numbers_known_7": {
+          "value": [
+            2,
+            8,
+            20,
+            28,
+            50,
+            82,
+            126
+          ],
+          "uncertainty": null,
+          "unit": "nucleon_number",
+          "citation": "AME2020 / NUBASE2020 (Wang et al. 2021, Chin. Phys. C 45, 030003); ENSDF/NNDC",
+          "role": "experimental_comparison_target_only"
+        },
+        "incompressibility_K_inf_ISGMR": {
+          "value": "240",
+          "uncertainty": "20",
+          "unit": "MeV",
+          "citation": "Garg & Colo (2018), Prog. Part. Nucl. Phys. 101, 55 (ISGMR empirical window [220, 260] MeV)",
+          "role": "experimental_comparison_target_only"
+        },
+        "symmetry_slope_L_sym_CREX_PREX2": {
+          "value": "57.5",
+          "uncertainty": "12.5",
+          "unit": "MeV",
+          "citation": "CREX (Adhikari et al. 2022, PRL 129, 042501) & PREX-2 (Adhikari et al. 2021, PRL 126, 172502) / Roca-Maza et al. empirical window [45, 70] MeV",
+          "role": "experimental_comparison_target_only"
+        },
+        "neutron_star_mass_PSR_J0740_plus_6620": {
+          "value": "2.08",
+          "uncertainty": "0.07",
+          "unit": "M_sun",
+          "citation": "NICER / Shapiro delay: Fonseca et al. (2021), ApJL 915, L12; Miller et al. (2021), ApJL 918, L28",
+          "role": "experimental_comparison_target_only"
+        },
+        "neutron_star_radius_R1p4_NICER": {
+          "value": "12.45",
+          "uncertainty": "0.65",
+          "unit": "km",
+          "citation": "NICER PSR J0030+0451 / J0740+6620: Miller et al. (2021), ApJL 918, L28; Riley et al. (2021), ApJL 918, L27",
+          "role": "experimental_comparison_target_only"
+        },
+        "tidal_deformability_Lambda_1p4_GW170817": {
+          "value": "190",
+          "uncertainty": "+390/-120",
+          "unit": "dimensionless",
+          "citation": "LIGO/Virgo GW170817: Abbott et al. (2018), PRL 121, 161101 (90% CI [70, 580]; Abbott et al. 2017 <= 800)",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

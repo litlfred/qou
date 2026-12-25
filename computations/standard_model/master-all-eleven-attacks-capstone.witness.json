@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:14:45.099346+00:00",
-  "commitSha": "78a7f81f09d60941340441ea3423513aa01c668c",
+  "computedAt": "2026-12-25T10:39:26.159046+00:00",
+  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "assertions": [
     {
       "name": "all_11_attack_witnesses_verified",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 146,
+  "durationMs": 1403,
   "computation": "master-all-eleven-attacks-capstone",
   "scriptFile": "master_all_eleven_attacks_capstone_probe.py",
-  "scriptHash": "cb821f02baaf",
-  "scriptCommitSha": "78a7f81f09d60941340441ea3423513aa01c668c",
+  "scriptHash": "9e0ec9855d0e",
+  "scriptCommitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -196,7 +196,7 @@
         "allPassed": true,
         "assertions_count": 20,
         "all_assertions_passed": true,
-        "commitSha": "16898336fa9a554bb2f25937264158de41beaba9",
+        "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
         "sha_match_and_hex40": true,
         "engine": "python-flint",
         "engine_high_precision": true,
@@ -234,7 +234,7 @@
         "allPassed": true,
         "assertions_count": 10,
         "all_assertions_passed": true,
-        "commitSha": "26b59582c5ea7dd5d2cf80263e3a8e050e626c12",
+        "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
         "sha_match_and_hex40": true,
         "engine": "flint.arb",
         "engine_high_precision": true,
@@ -339,7 +339,30 @@
       "all_strict_cross_root_checks_ok": true
     },
     "max_algebraic_residual": "0",
-    "max_flint_arb_radius": "3.1984766e-112"
+    "max_flint_arb_radius": "3.1984766e-112",
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: this capstone audits purely algebraic cross-root locks across 11 certified attack witnesses evaluated at the CODATA 2022 proton-pin q_0 local ambient benchmark; sector experimental comparison targets live in each audited witness's own comparison_boundary_experimental block with zero leakage into QOU predictions.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "proton_electron_mass_ratio_Cal_q_anchor": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "units": "dimensionless",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "electron_mass_mev_Cal_e_anchor": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "units": "MeV",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
