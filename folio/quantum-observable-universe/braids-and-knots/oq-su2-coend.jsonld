@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-oq-su2-coend",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:oq-su2-coend",
+  "kind": "proposition",
+  "title": "$\\mathcal{O}_q(SU(2))$ is the coend of the fundamental representation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-matrix-coefficient-coproducts",
+    "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-oq-su2-coend"
+  ],
+  "tags": [
+    "quantum-group",
+    "tannaka-reconstruction",
+    "coend",
+    "frt",
+    "bialgebra"
+  ],
+  "leanRef": "qou:Coproduct.coendEquiv_comul",
+  "text": "oq-su2-coend.md",
+  "provenance": "authored"
+}

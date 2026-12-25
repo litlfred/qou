@@ -477,6 +477,41 @@
         "reviewed_sha": "68d54c5ca03377e69c89a4a54d8fac141a4605b7",
         "evidence": "full-text agentic read (agent:it-b1); no nonspeakable construction present"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dd5aa8d5e90c",
+          "ts": "f3d60ec4db4b",
+          "lean": "bfaaf77e58a4",
+          "lean_statement": "3f8512916e27"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5",
+        "evidence": "hydrogen-partition-function.md:19 'applied to the composite link K_H, beyond that hypothesis, it gives P_q V_q = N hbar_q'; :23 'so for this gas the correction is zero and P_q V_q = N hbar_q exactly'; quantum-ideal-gas-law.md:1 'N non-interacting particle knots, each a nontrivial knot'; hydrogen-partition-function.md:17 'the vibrational factor z_q^(vib) is not computed here'; :30 'The rotational heat capacity is C_V = beta_q^2 d^2 ln Z_q / d beta_q^2'; :30 'with a maximum near the rotational temperature T_q^(rot) = [1]_q [2]_q hbar_q'; hydrogen-partition-function.lean:94-132 (only hydrogen_partition_ground_pos, partition_monotone)",
+        "notes": "Most of the example matches its sources: z_rot matches the Lean def rotationalPartitionFunction (beta = q/(q-1) = 1/hbar_q, consistent with def quantum-temperature); the electron word and closure match electron-knot.md; the B3 writhe 0 matches categorical-proton ((s0 s1^-1)^3); the conjectural anomaly correction is marked not derived and matches prop:quantum-ideal-gas-law; Vol(B3)/hbar_q^2 = 7.3277/0.0098172 = about 746, not 1836, as stated. Three mismatches. (1) Line 23 states 'for this gas the correction is zero and P_q V_q = N hbar_q exactly', but line 19 admits K_H (a composite link) lies outside the prop's hypothesis of nontrivial knots. Nothing cited supports the exact law or the zero correction for this gas. (2) Line 30 calls beta^2 d^2 ln Z_q/d beta^2 the 'rotational' heat capacity. But Z_q includes the vibrational factor, which line 17 says is not computed, and Z_q is the N-atom function, so the formula is the full C_V. The rotational part needs ln z_rot. (3) Line 30 says 'As beta->0 the energy variance tends to a positive constant ... with a maximum near T_rot = [1][2] hbar_q'. The positive limit needs j_max >= 1, which is not stated. The location of the maximum is asserted, but no cited block or Lean supports it; the Lean proves only ground-state positivity and monotonicity in j_max."
+      },
+      {
+        "field_hash": {
+          "md": "52e342fd5037",
+          "ts": "f3d60ec4db4b",
+          "lean": "bfaaf77e58a4",
+          "lean_statement": "3f8512916e27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5",
+        "notes": "Example block; claims match sources. Electron given as sigma0 sigma1 sigma0 in B3 (Hopf-link closure) with trefoil as backup, matching electron-knot. Writhe arithmetic 0+3+-2 odd, 6 and 3 crossing counts, zero volume of torus closures all correct. Ideal gas law use is explicitly flagged as beyond the hypothesis of prop:quantum-ideal-gas-law (N nontrivial knots, V_q-independent single-fibre Z); the anomaly-corrected form is marked conjectural/not derived and the zero-correction remark matches the prop's own statement. z_vib explicitly not computed. Heat-capacity analysis (C = N beta^2 Var E, both limits zero for finite j_max >= 1, gap [1][2]hbar, max not located) is correct. Lean sibling (z_rot definition with beta = q/(q-1), ground-state positivity, monotonicity in j_max) is consistent and not overclaimed."
+      }
     ]
   }
 }
