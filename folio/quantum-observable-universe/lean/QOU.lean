@@ -2727,6 +2727,8 @@ import QOU.Core.RileyKnotGroups
 import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyParabolicRepresentation
+import QOU.Core.RileyFigureEightCover
+import QOU.Core.RileyFigureEightCoverEnd
 import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyPoincareWords
 import QOU.Core.SignTwistCosets
@@ -4788,6 +4790,7 @@ import QOU.StandardModel.ComptonHelicityTrace
 import QOU.StandardModel.ConstituentStrandFibreGrowthAndFatComplex
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CubeRootFrobeniusSwap
+import QOU.StandardModel.DeltaOmegaKStarDecaysBridge
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.ElectronTwoOneInvolution
 import QOU.StandardModel.ElectroweakBringSchwingerBridge
@@ -5011,6 +5014,11 @@ import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.ElectroweakF6F7RunningBridge
 import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
 import QOU.StandardModel.LeptonGMinus2AndTopWidthBridge
+import QOU.StandardModel.BoundStateQEDPositroniumLambBridge
+import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
+import QOU.StandardModel.GRPrecisionPulsarAndN28BoundsBridge
+import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
+import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
@@ -5028,10 +5036,12 @@ import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
 import QOU.StandardModel.WeinbergQTraceNoGo
 import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
+import QOU.StandardModel.HyperonAndKl3CabibboBridge
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
 import QOU.StandardModel.WritheIndependenceCriterion
 import QOU.StandardModel.WritheLevelParity
 import QOU.StandardModel.YukawaCovariantVertexWords
+import QOU.StandardModel.KaonDecaysAndVectorMesonKSRFBridge
 import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
@@ -12555,4 +12565,10 @@ import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
 import QOU.StandardModel.NTableWave6WaveBHardRoots
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
 import QOU.Nuclear.NeutronStarRMFEosAndCausality
+import QOU.Nuclear.BogutaBodmerUnifiedRMFCouplings
+import QOU.StandardModel.BMixingAndRareDecayFCNCBridge
 import QOU.StandardModel.NTableWave7BringN70AndN47Variational
+import QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge
+import QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge
+import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
+import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
