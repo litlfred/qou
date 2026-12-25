@@ -12590,3 +12590,7 @@ import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 
 import QOU.StandardModel.MuCapAndRadiativeNeutronDecayBridge
+import QOU.BraidsAndKnots.MirrorSelfPairing
+import QOU.StandardModel.BurauTwoBlockEnd
+import QOU.StandardModel.BurauTwoBlockKernelEnd
+import QOU.StandardModel.GaugeHeckeBraidThreeFaithful
