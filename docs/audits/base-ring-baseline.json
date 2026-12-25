@@ -895,8 +895,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/BondCutSymmetry.lean": {
-   "field-class": 2,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/BraidsAndKnots/BondCutSymmetryFibreTower.lean": {
    "field-class": 3
@@ -911,8 +910,7 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/CapturePlacement.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/ChiralityWritheRibbon.lean": {
    "field-tactic": 2
@@ -979,9 +977,6 @@
   },
   "QOU/BraidsAndKnots/MassGapKeystone.lean": {
    "field-tactic": 5
-  },
-  "QOU/BraidsAndKnots/MmuR9V9Closure.lean": {
-   "field-tactic": 1
   },
   "QOU/BraidsAndKnots/MuPFullHeckeWeights.lean": {
    "field-tactic": 2
@@ -1981,8 +1976,7 @@
    "field-tactic": 5
   },
   "QOU/StandardModel/BringThreeGenerationsAndTauSatellite.lean": {
-   "field-class": 7,
-   "field-tactic": 1
+   "field-class": 7
   },
   "QOU/StandardModel/ChargeConjugationTrace.lean": {
    "field-class": 1
@@ -2013,12 +2007,10 @@
    "field-class": 1
   },
   "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
-   "field-class": 3,
-   "field-tactic": 2
+   "field-class": 3
   },
   "QOU/StandardModel/NeutrinoUnknotSweedlerLift.lean": {
-   "field-class": 5,
-   "field-tactic": 7
+   "field-class": 3
   },
   "QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean": {
    "field-class": 6,
