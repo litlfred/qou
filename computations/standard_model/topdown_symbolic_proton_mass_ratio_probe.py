@@ -850,7 +850,7 @@ def main() -> int:
 
     wb.add_assertion(
         name="sympy_26_four_pillars_exact_algebraic_identities",
-        computed="1",
+        computed="1" if all(v == "True" for v in sym_checks.values()) else "0",
         expected="1",
         tolerance="0",
         source="QOU.MassTheory.TopDownProtonMassRatioBridge (SymPy exact verification, 26/26 passed)",
@@ -885,7 +885,7 @@ def main() -> int:
     )
     wb.add_assertion(
         name="dual_engine_flint_vs_mpmath_115dps_agreement",
-        computed="1",
+        computed="1" if max_rel_diff < mp.mpf("1e-95") else "0",
         expected="1",
         tolerance="0",
         source="flint.arb (115 dps) vs mpmath (with mp.workdps(115)) max rel diff < 1e-95",
