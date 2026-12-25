@@ -774,3 +774,69 @@ theorem TE_opE {n : ℕ} (M : (Fin (n + 1) → Fin 2) → (Fin (n + 1) → Fin 2
 theorem WPE_opE_iff {n : ℕ} (M : (Fin (n + 1) → Fin 2) → (Fin (n + 1) → Fin 2) → R) :
     WPE (opE M) ↔ WP M := by
   rw [WPE, ent_opE]; rfl
+
+/-! ## The torus braid `γ` on the standard modules `W_{r,j}` -/
+
+/-- The torus braid `γ = σ₀ ⋯ σ_{n−1}` on `V^{⊗(n+1)}`, as an operator. -/
+noncomputable def gamE (q : R) (n : ℕ) : Module.End R ((Fin (n + 1) → Fin 2) → R) :=
+  opE fun a b => gam q n a b
+
+theorem gamE_pow (q : R) (n : ℕ) :
+    ∀ p, gamE q n ^ p = opE fun a b => (gam q n ^ p) a b
+  | 0 => by
+    refine LinearMap.ext fun v => funext fun a => ?_
+    rw [pow_zero, Module.End.one_apply, opE_apply, pow_zero, Finset.sum_eq_single a]
+    · simp
+    · intro b _ hb; simp [Ne.symm hb]
+    · intro h; exact absurd (Finset.mem_univ a) h
+  | p + 1 => by
+    rw [pow_succ, gamE_pow q n p, gamE, opE_mul, pow_succ]
+    rfl
+
+theorem WPE_gamE_pow (q : R) (n p : ℕ) : WPE (gamE q n ^ p) := by
+  rw [gamE_pow, WPE_opE_iff]; exact WP_pow (WP_gam q n) p
+
+/-- **`γ^p` commutes with `E`.** -/
+theorem gamE_pow_comm_EmE (hq : IsUnit q) (n p : ℕ) :
+    gamE q n ^ p * EmE q n = EmE q n * gamE q n ^ p := by
+  rw [gamE_pow, EmE, opE_mul, opE_mul]
+  congr 1
+  funext a c
+  exact congrFun (congrFun (gam_pow_comm_Em hq n p) a) c
+
+/-- **`γ^p` on the standard module `W_{r,j}`** (`r = n + 1`): the restriction of the weight-
+`(r − j)` block of `γ^p` to `ker E`. -/
+noncomputable def gamWE (hq : IsUnit q) (n p j : ℕ) : Module.End R (WmodE q n j) :=
+  (XlE (gamE q n ^ p) (n + 1 - j)).restrict
+    (ker_ElE_inv q (WPE_gamE_pow q n p) (gamE_pow_comm_EmE hq n p) (n + 1 - j))
+
+section Field
+
+variable {𝕜 : Type*} [Field 𝕜]
+
+/-- **Schur–Weyl for the torus braid.** Each weight-space trace of `γ^p` is the sum of the
+traces of `γ^p` on the standard modules `W_{r,j}` with `j ≤ min(m, r − m)`. -/
+theorem TE_gamE_pow_split {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    (p m : ℕ) (hm : m ≤ n + 1) :
+    TE (gamE q n ^ p) m = ∑ j ∈ Finset.range (min m (n + 1 - m) + 1),
+      LinearMap.trace 𝕜 (WmodE q n j) (gamWE hq n p j) := by
+  rw [TE_eq_trace, trace_splitE hq hqn (WPE_gamE_pow q n p) (gamE_pow_comm_EmE hq n p) m hm]
+  rfl
+
+/-- **The quantum trace of `γ^p` over the standard modules**:
+`Σ_m q^{2m} T_m(γ^p) = Σ_{2j ≤ r} (Σ_{m=j}^{r−j} q^{2m}) · tr(γ^p | W_{r,j})`; the left side is
+`tr(W γ^p)` (`RossoJonesGeneral.trace_W_eq_sum_T`). -/
+theorem qtrace_gamE_pow_split {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1))
+    (p : ℕ) :
+    ∑ m ∈ Finset.range (n + 1 + 1), (q ^ 2) ^ m * TE (gamE q n ^ p) m
+      = ∑ j ∈ Finset.range ((n + 1) / 2 + 1),
+          (∑ m ∈ Finset.Icc j (n + 1 - j), (q ^ 2) ^ m) *
+            LinearMap.trace 𝕜 (WmodE q n j) (gamWE hq n p j) := by
+  rw [Finset.sum_congr rfl fun m hm => by
+    rw [TE_gamE_pow_split hq hqn p m (by simpa [Nat.lt_succ_iff] using hm), Finset.mul_sum]]
+  simp only [Finset.sum_mul]
+  refine Finset.sum_comm' fun m j => ?_
+  simp only [Finset.mem_range, Finset.mem_Icc, Nat.lt_succ_iff, le_min_iff]
+  omega
+
+end Field
