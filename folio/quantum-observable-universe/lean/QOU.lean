@@ -5012,6 +5012,7 @@ import QOU.StandardModel.VacuumMagneticVertex
 import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
+import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
 import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.VevDoubletLoopClosure
@@ -5036,6 +5037,7 @@ import QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge
 import QOU.StandardModel.InflationStarobinskyHiggsAndBicepKeckBridge
 import QOU.StandardModel.HiggsVacuumStabilityAndRGEBridge
 import QOU.StandardModel.QuantumMetrologyAndAlphaRecoilBridge
+import QOU.StandardModel.QuantumHallJosephsonAndImpedanceBridge
 import QOU.StandardModel.ProtonDecayAndSeesawScaleBridge
 import QOU.StandardModel.ThermalFreezeOutAndStrongCPCosmologyBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
@@ -12642,6 +12644,7 @@ import QOU.StandardModel.CasimirForceZetaRegularizationAndPolderBridge
 import QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge
 import QOU.Nuclear.HaloBorromeanNucleiAndSoftE1Bridge
 import QOU.StandardModel.KLMuMuUnitarityAndGIMFCNCBridge
+import QOU.Nuclear.AlphaDecayWKBGamowAndGeigerNuttallBridge
 import QOU.StandardModel.BlackbodyStefanBoltzmannWienAndCMBBridge
 import QOU.Nuclear.GiantResonancesISGQRIVGDRAndTRKBridge
 import QOU.StandardModel.KaonEpsPrimeDeltaIHalfAndVusBridge
@@ -12649,4 +12652,8 @@ import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
 import QOU.StandardModel.CEvNSAndSolarMSWResonanceBridge
 import QOU.StandardModel.BMesonSin2BetaAndUnitarityTriangleBridge
 import QOU.Nuclear.M1ScissorsModeAndEndersSumRuleBridge
+
+import QOU.StandardModel.QEDCrossingBhabhaMollerAndAnnihilationBridge
 import QOU.Nuclear.ISGMRBreathingModeAndIncompressibilityBridge
+import QOU.StandardModel.RareBsMuMuAndBToXsGammaFCNCBridge
+import QOU.StandardModel.RareKaonGoldenModesAndGrossmanNirBridge
