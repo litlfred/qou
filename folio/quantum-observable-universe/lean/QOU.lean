@@ -5008,6 +5008,7 @@ import QOU.StandardModel.ElectroweakF6F7RunningBridge
 import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
 import QOU.StandardModel.WeakComparisonGap
+import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
 import QOU.StandardModel.NucleonCovariantAxial
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonRelativisticDiracQuenching
