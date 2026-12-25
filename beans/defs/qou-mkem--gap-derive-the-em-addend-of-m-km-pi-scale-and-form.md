@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-20T08:13:33Z
-updated_at: 2026-11-27T15:10:00Z
+updated_at: 2026-12-25T15:40:00Z
 tags:
     - compute-accuracy
 parent: qou-3l2l
@@ -33,3 +33,11 @@ proper-time integral over [e^-1,1] U [1,1+hbar_q] (`meson_em_schwinger_proper_ti
 1+hbar_q vs q is not fixed by any corpus object (gap -log(1-hbar_q^2) > 0, +51 vs +967 ppb), and the Dashen sign
 identity shows the term is not the leading EM shift. Scale (alpha/pi)*m_pi^2 still chosen. α_em is not the blocker
 (Lipschitz bound, <= 0.048 ppb across sorry-free arms). Audit docs/audits/2026-11-27-mk-mpi-selection-status.md.
+
+**2026-12-25 (thread "Attack the m_K/m_π selected ratio").** Still open, label **Selected**. Where the parts stand:
+- *Reading*: settled negative. Under the conjecture's own EM shares, a positive addend needs `ε > [3][4] ≥ 12` (docs/audits/2026-12-23-pion-kaon-mass-laws.md §4, `addend_eq`, `addend_neg_of_dashen`).
+- *Other origin*: no known object matches (docs/audits/2026-12-18-mk-mpi-six-step-attack.md, EM step). The addend is about 2·10⁻⁴ of the ratio, which is 20–300× smaller than the known K/π EM shifts and about 500× smaller than NLO chiral corrections. Its nearest relative is the photon-loop chiral log.
+- *Form*: does not move the verdict (every order-2-jet form is inside 264 ppb).
+
+So what is still missing is a positive derivation of the scale. No route to one is known. Related relabel: PR #19231 (the retired P7 value 27.1965 is not a zero-fit ratio).
+
