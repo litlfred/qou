@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:11:04.130499+00:00",
-  "commitSha": "4751c6602abe37c6dc951de50b875f5641c0fc49",
+  "computedAt": "2026-12-25T14:45:19.355377+00:00",
+  "commitSha": "c2dd008dc41424e9b5bd3c183cb03dadd27fd601",
   "assertions": [
     {
       "name": "doubly_magic_6_of_6_exact_spherical",
@@ -34,7 +34,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 31,
   "computation": "wave3-quadrupole-be2-rotational",
   "scriptFile": "wave3_quadrupole_be2_rotational_probe.py",
   "scriptHash": "1ecb6ca475a7",
@@ -2113,7 +2113,7 @@
       "walecka_qhd1_saturation_resid_MeV": "9.588073174409622174e-94",
       "mpmath_95dps_crosscheck_max_BE2_diff_e2b2": "1.273167927525143812e-84",
       "prolate_ldm_cubic_lowering_all_14_deformed": true,
-      "elapsed_seconds_str": "144.39"
+      "elapsed_seconds_str": "832.13"
     }
   }
 }

@@ -590,3 +590,36 @@ Requested by Carl's tap "Derive C_K against J_q²" (card cmsg_01CLiYvjTLE97k3bqm
 | full q-sphere | **empty** for every (C, D) scanned |
 
 Reading: the full q-sphere Nilsson spectrum has no magic chamber at any spin-orbit strength, so C_K cannot be re-derived to rescue it; the obstruction is the q orbit-orbit term. The q-l·s alone has a window containing the bare Dirac C_D but needs D below D_Thomas; no derived D is in that window (not searched, and not to be chosen by fit). Production keeps the classical (log-twist) reading.
+
+## Stage 19: c1bP scored on Q_β⁻ (2026-12-25), VOID by the convergence certificate
+
+Preregistration `PREREGISTRATION_dn2m_stage19_c1bp_qbeta.md` (2f4de1f00a). Probe `dn2m_stage19_c1bp_qbeta_probe.py`. Witness `dn2m-stage19-c1bp-qbeta.witness.json`. Tables rebuilt with D_Thomas for the extended domain: 982 bulk Q_β⁻ pairs were added, so the domain grows from 1,190 to 2,134 nuclides, with particle numbers from 5 to 160.
+
+- **Checks.** arm_4 reproduces main's witness (assertion passed), including both two-mass Q_β medians. c1bP's Q_α 1051 is unchanged at 20.10 %.
+- **Certificate: 1.714 keV, above the 1 keV rule, so the run is VOID.** The extension reaches light particle numbers that stage 8's domain (A ≥ 100) never certified.
+
+What the run gave anyway, recorded only:
+
+| two-mass Q_β⁻ | 1013 | 1009 | c1bP domain (1009, n = 982) |
+|---|---|---|---|
+| arm_4 | 12.05 % | 11.98 % | 11.97 % |
+| c1bP (D_Thomas) | 14.63 % | 14.61 % | 14.61 % |
+
+- The c1bP/arm_4 ratio is 1.22, inside reading (a)'s 1.25, but the run is void so no reading is taken.
+- On the extended domain c1bP's binding median is 0.708 % (arm_4 0.557 %). Stage 8 gave 0.528 % on the Q_α domain. Applying c1bP to the extra, lighter bulk nuclei costs binding accuracy.
+- Main's headline Q_β (9.63 %) is the separate Hellmann–Feynman form and is not comparable.
+
+Next, which needs an amendment because the run is void: certify at N_max 28 against 27, or restrict the domain to the particle numbers that stage 8 already certified, decided by the certificate alone.
+
+### Stage 19, amendment A1: certified domain Z, N ≥ 49 (2026-12-25), reading (a)
+
+Witness `dn2m-stage19-c1bp-qbeta-mmin49.witness.json`. Domain: 1,481 nuclides. **Certificate 0.949 keV** (< 1 keV, valid). arm_4 still reproduces main.
+
+| two-mass Q_β⁻ | 1013 | 1009 | c1bP domain (1009, n = 452) |
+|---|---|---|---|
+| arm_4 | 12.05 % | 11.98 % | 13.93 % |
+| c1bP (D_Thomas) | **11.81 %** | **11.75 %** | **13.50 %** |
+
+- **Reading (a): c1bP is better than arm_4 on Q_β⁻** (ratio 0.98, inside the 1.25 scale). B 2548 is 0.564 % (arm_4 0.557 %, on scale) and Q_α 1051 is 20.10 % (unchanged from stage 8).
+- **qou-dn2m's done criterion is met.** A preregistered arm with a converged (< 1 keV) shell correction has now been scored on Q_α 1051, B 2548 and Q_β⁻ 1009 against arm_4.
+- Nothing new is wired. The existing Selected rows (binding/q_alpha_deformed_level_pairing) stand. A Q_β row would need its own card.
