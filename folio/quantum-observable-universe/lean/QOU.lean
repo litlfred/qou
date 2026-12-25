@@ -12555,3 +12555,4 @@ import QOU.StandardModel.HadronOctetDecupletSpectrumBridge
 import QOU.StandardModel.NTableWave6WaveBHardRoots
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
 import QOU.Nuclear.NeutronStarRMFEosAndCausality
+import QOU.StandardModel.NTableWave7BringN70AndN47Variational
