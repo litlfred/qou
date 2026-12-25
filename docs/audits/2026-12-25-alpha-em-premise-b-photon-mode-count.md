@@ -68,6 +68,36 @@ uses. Whether they are the same physical photon is a reading, not a theorem.
 - A block of dimension `n` would give `n(n−1)/2` modes. The photon's block has `n = 2`, which gives one.
   The trivial and sign blocks of `H₃` have `n = 1` and give none.
 
+## The identification B′ is a definition, and the paper's trace does not support it
+
+Asked next: can "the two-loop line is the winding between the photon's polarisation lines" be proved?
+Within the paper's own trace, it cannot. The paper's trace makes it false.
+
+1. **Where `q⁻²` comes from.** `OneHandedVertex.markov_weight_ratio` and `ModularSlotWeight` put the
+   density `D = diag(a, b)` on the two weight lines `e₁, e₂` of the fundamental module `V` of `U_q(sl₂)`.
+   The Markov (pivotal) condition on the partial trace of `Ř` forces `b = q⁻² a`.
+2. **Where the photon acts.** The photon element lies in `H₃(q)`. By quantum Schur–Weyl duality,
+   `V^{⊗3} = V_{3/2} ⊗ S^{(3)} ⊕ V_{1/2} ⊗ S^{(2,1)}`. The photon's two polarisation lines lie in the
+   two-dimensional Hecke multiplicity space `S^{(2,1)}`. The density `D` acts on the other factor,
+   `V_{1/2}`. The two commute, and they are different two-dimensional spaces.
+3. **The Markov trace on the photon's block is scalar.** Ocneanu's trace is `tr = Σ_λ w_λ χ_λ`, a weighted
+   sum of the irreducible characters (Jones, *Ann. of Math.* 126 (1987) 335–388). So on the `(2,1)` block
+   it is `w_{(2,1)}` times the matrix trace, and its density there is a scalar.
+   `scalar_density_no_winding` then gives modular eigenvalue `1` for every operator on the block. The
+   winding between the polarisation lines carries no `q⁻²`, so it has no thermal weight under the
+   paper's trace.
+
+So B′ holds only for a different state, a Gibbs density that is a function of the photon with ratio
+`q⁻²`. The paper defines no such state, and nothing in it fixes that ratio on the Hecke side. Adopting
+it would be a **definition**: a new state on `H₃(q)`. It could not be derived from the Markov trace,
+and it changes the paper's state, so it is the owner's call. The one-mode count above stays true for
+any such state. What fails is the claim that the paper's own trace supplies it.
+
+The `q⁻²` winding that main does derive is the one between the weight lines of `V`
+(`ModularSlotRealisation`, `DiracZeroModeLine`). That is a spin-½ line, not the photon's polarisation.
+So, reading main as it stands, the two-loop line is a `U_q` weight-line winding, not a photon
+polarisation mode. This agrees with the 2026-11-16 ruling that the term is not read as a virtual photon.
+
 ## Premise D (the number `r = 1/4`) is the old Φ premise
 
 The 2026-12-23 audit writes `c = (H/4) F` with `F = Δ/(2π)`, and reads `r = 1/4` as `1/g`. Compare it with
@@ -84,7 +114,7 @@ model. Reading `r` as `1/g` and reading it as `2π a₀ / 2` agree at `g = 4` on
 the one main already carries. It does not depend on the genus, and its 2 is the same number as the
 photon's two polarisation lines above. Nothing here chooses between the readings.
 
-Net effect on the 2026-12-23 list: B shrinks to B′ (the count is proved), D merges into Φ, and A and C stay.
+Net effect on the 2026-12-23 list. The one-mode count is proved for any density on the photon's block with ratio `q⁻²`. Under the paper's own (Markov) trace no such density exists, so B′ would be a new definition, not a result. D merges into Φ. A and C stay.
 
 ## Gates
 

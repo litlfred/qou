@@ -32,7 +32,14 @@ used: each product is written out entrywise). With `D = diag(a, b)`, the product
 So two lines give one oscillator. The count is that of positive roots of `sl₂`; no plane, no time
 direction and no gauge condition enters.
 
-What stays a premise: that the two-loop line *is* the modular winding between the photon's two
+5. `scalar_density_no_winding`: the Markov trace of `H₃(q)` is a multiple of the matrix trace on each
+   block (Jones 1987), so its density on the photon's block is a scalar, and then no operator on the
+   block has modular eigenvalue `λ ≠ 1`. The `q⁻²` weight of `QOU.Core.ModularSlotWeight` lives on the
+   weight lines of the fundamental `U_q(sl₂)` module, the Schur–Weyl partner of the block, on which the
+   photon element does not act.
+
+What stays a premise, and is a definition rather than something provable from the Markov trace:
+that the two-loop line *is* the modular winding between the photon's two
 polarisation lines, with a Gibbs density that is a function of the photon. This file does not give
 the momentum dependence `E = |p|` over a plane (premise C). No measured value enters.
 -/
@@ -120,5 +127,15 @@ theorem modular_eigen_one_iff {a l : R} (ha : a ≠ 0) (hl : l ^ 2 ≠ 1) (x₁�
   intro h
   have : (1 - l) * a = 0 := by linear_combination h
   exact one_sub_ne hl ((mul_eq_zero.mp this).resolve_right ha)
+
+/-- **A scalar density has no winding.** If the density is `c · 1` on the block (as the Markov trace
+of `H₃(q)` is on each of its blocks, Jones 1987), the relation `c x = λ x c` with `c ≠ 0` and
+`λ ≠ 1` holds only for `x = 0`, entry by entry. So under the Markov trace the winding between the
+photon's two lines has modular eigenvalue `1`, not `λ`. -/
+theorem scalar_density_no_winding {c l : R} (hc : c ≠ 0) (hl : l ≠ 1) {x : R}
+    (h : c * x = l * (x * c)) : x = 0 := by
+  have hs : (1 - l) * c ≠ 0 := mul_ne_zero (sub_ne_zero.mpr (Ne.symm hl)) hc
+  have : ((1 - l) * c) * x = 0 := by linear_combination h
+  exact (mul_eq_zero.mp this).resolve_left hs
 
 end QOU.Core.PhotonPolarisationModularMode
