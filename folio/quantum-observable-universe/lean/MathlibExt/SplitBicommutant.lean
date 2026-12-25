@@ -152,7 +152,8 @@ theorem U_diag_eq {a : A} {i : ι} {k : n i}
   · subst hj
     rw [Pi.single_eq_same, Pi.single_eq_same]
     ext s t
-    rw [LinearMap.toMatrixAlgEquiv'_apply]
+    rw [LinearMap.toMatrixAlgEquiv'_apply, Matrix.single_apply, LinearMap.comp_apply, LinearMap.proj_apply,
+      LinearMap.coe_single]
     change (if k = s ∧ k = t then (1 : R) else 0) = (Pi.single k (if k = t then (1 : R) else 0) : n j → R) s
     by_cases h1 : k = s
     · subst h1; simp
@@ -202,7 +203,8 @@ theorem exists_corner (i : ι) (hu : Unimodular (U W ρ i (b i) (b i))) (k l : n
     rintro _ ⟨φ, v, rfl⟩
     refine ⟨φ (z v), LinearMap.ext fun u => ?_⟩
     have h := LinearMap.congr_fun (corner_comm (W := W) (b := b) hx i k l (φ.smulRight u)) v
-    simpa only [Module.End.mul_apply, LinearMap.smulRight_apply, map_smul, LinearMap.smul_apply] using h
+    simp only [Module.End.mul_apply, LinearMap.smulRight_apply, map_smul, LinearMap.smul_apply] at h
+    exact h
   obtain ⟨a, ha⟩ := hI hu
   exact ⟨a, by rwa [one_smul] at ha⟩
 

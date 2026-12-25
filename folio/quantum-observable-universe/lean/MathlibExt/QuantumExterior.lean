@@ -185,7 +185,7 @@ theorem mulMap_one_right (a : QExterior ι R p) : mulMap a (basis ι R p ∅) = 
         LinearMap.id_apply]) a
 
 noncomputable instance instRing : Ring (QExterior ι R p) :=
-  { inferInstanceAs (AddCommGroup (QExterior ι R p)) with
+  { (inferInstance : AddCommGroup (QExterior ι R p)) with
     mul := (· * ·)
     one := 1
     left_distrib := fun a b c => map_add (mulMap a) b c
@@ -217,13 +217,13 @@ theorem gen_mul_self (i : ι) : gen R p i * gen R p i = 0 := by
 
 theorem gen_mul_gen_of_lt {i k : ι} (h : i < k) :
     gen R p i * gen R p k = basis ι R p {i, k} := by
-  rw [gen, gen, basis_mul, coeff_of_disjoint p (by simpa using h.ne'), inv_singleton_left,
+  rw [gen, gen, basis_mul, coeff_of_disjoint p (by simpa using h.ne), inv_singleton_left,
     Finset.filter_singleton, if_neg h.not_gt, Finset.card_empty, pow_zero, one_smul]
   rfl
 
 theorem gen_mul_gen {i k : ι} (h : i < k) :
     gen R p k * gen R p i = p • (gen R p i * gen R p k) := by
-  rw [gen_mul_gen_of_lt h, gen, gen, basis_mul, coeff_of_disjoint p (by simpa using h.ne),
+  rw [gen_mul_gen_of_lt h, gen, gen, basis_mul, coeff_of_disjoint p (by simpa using h.ne'),
     inv_singleton_left, Finset.filter_singleton, if_pos h, Finset.card_singleton, pow_one,
     Finset.union_comm]
   rfl
@@ -270,8 +270,8 @@ include hy
 theorem mul_mon (i : ι) (T : Finset ι) :
     y i * mon y T = coeff p {i} T • mon y (insert i T) := by
   induction T using Finset.induction_on_min with
-  | h0 => simp
-  | step m T hm ih =>
+  | empty => simp
+  | insert m T hm ih =>
     rw [mon_insert y hm]
     rcases lt_trichotomy i m with h | h | h
     · rw [coeff_of_disjoint p, inv_eq_zero, pow_zero, one_smul, mon_insert, mon_insert y hm]
@@ -291,7 +291,7 @@ theorem mul_mon (i : ι) (T : Finset ι) :
         by_cases hi : i ∈ T
         · rw [coeff_of_not_disjoint p (by simp [hi]), coeff_of_not_disjoint p (by simp [hi]),
             mul_zero]
-        · rw [coeff_of_disjoint p (by simp [hi, h.ne]), coeff_of_disjoint p (by simp [hi]),
+        · rw [coeff_of_disjoint p (by simp [hi, h.ne, h.ne']), coeff_of_disjoint p (by simp [hi]),
             inv_singleton_left, inv_singleton_left, Finset.filter_insert, if_pos h,
             Finset.card_insert_of_notMem (by simp [hmT]), pow_succ']
       rw [← mul_assoc, hy.swap h, smul_mul_assoc, mul_assoc, ih, e, mul_smul_comm, smul_smul,
@@ -304,8 +304,8 @@ theorem mul_mon (i : ι) (T : Finset ι) :
 relations. -/
 theorem mon_mul_mon (S T : Finset ι) : mon y S * mon y T = coeff p S T • mon y (S ∪ T) := by
   induction S using Finset.induction_on_min with
-  | h0 => simp
-  | step m S hm ih =>
+  | empty => simp
+  | insert m S hm ih =>
     have h1 : coeff p {m} S = 1 := by
       rw [coeff_of_disjoint p, inv_eq_zero, pow_zero]
       · simpa using hm
@@ -319,8 +319,8 @@ end IsQExterior
 
 theorem mon_gen (S : Finset ι) : mon (gen R p) S = basis ι R p S := by
   induction S using Finset.induction_on_min with
-  | h0 => rw [mon_empty, one_def]
-  | step m S hm ih =>
+  | empty => rw [mon_empty, one_def]
+  | insert m S hm ih =>
     rw [mon_insert _ hm, ih, gen, basis_mul, coeff_of_disjoint p, inv_eq_zero, pow_zero, one_smul,
       ← Finset.insert_eq]
     · simpa using hm

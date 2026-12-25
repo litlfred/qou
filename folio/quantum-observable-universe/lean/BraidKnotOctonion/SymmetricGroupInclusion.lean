@@ -64,7 +64,7 @@ theorem inclAlg_jucysMurphy {q : ℕ} (i : Fin q) :
     simpa using hj
   · intro j hj
     have hj' : j.val < i.val := by simpa using hj
-    exact ⟨⟨j.val, by omega⟩, Fin.mk_lt_of_lt_val hj', rfl⟩
+    exact ⟨⟨j.val, by omega⟩, Finset.mem_coe.2 (Finset.mem_filter.2 ⟨Finset.mem_univ _, hj'⟩), rfl⟩
 
 /-! ### Restriction to `S_q` -/
 

@@ -2,6 +2,7 @@ import MathlibExt.OneLoopTorsion.Pivot
 import MathlibExt.TraceDeterminant
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RingTheory.OrzechProperty
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Duality of a reduced determinant

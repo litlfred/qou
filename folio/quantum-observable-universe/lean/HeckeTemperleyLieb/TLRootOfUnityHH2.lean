@@ -147,7 +147,7 @@ theorem tl_induction {C : TLFin K δ m → Prop} (h0 : ∀ r, C (algebraMap K _ 
     (hadd : ∀ a b, C a → C b → C (a + b)) (x : TLFin K δ m) : C x := by
   obtain ⟨y, rfl⟩ := RingQuot.mkAlgHom_surjective K (Rel K δ (adjFin (n := m))) x
   induction y using FreeAlgebra.induction with
-  | grade0 r => simpa using h0 r
+  | grade0 r => rw [AlgHom.commutes]; exact h0 r
   | grade1 i => exact h1 i
   | mul a b ha hb => simpa using hmul _ _ ha hb
   | add a b ha hb => simpa using hadd _ _ ha hb

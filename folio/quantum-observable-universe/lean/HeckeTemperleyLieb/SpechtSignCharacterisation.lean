@@ -217,7 +217,7 @@ theorem polytabloid_mem_signVec {ν : YoungDiagram} (hν : nOf ν = n) (t : Tabl
     funext i
     rw [arrow_smul_apply]
     have := hπ i
-    simpa [colFn] using this
+    simpa [colFn, Equiv.Perm.inv_def, Equiv.symm_symm] using this
   have hm' : π ∈ colStab t := by simpa using (colStab t).inv_mem hm
   apply Subtype.ext
   show Mtab.rep ν π (polytabloid t) = (Perm.sign π : ℤ) • polytabloid t
@@ -236,7 +236,7 @@ over any commutative ring in which the order of the column stabiliser is not a z
 theorem signVec_specht_self {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν)
     (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
     signVec (spechtRepAt (k := k) hν) (colFn hν t) =
-      Submodule.span k {⟨polytabloid t, polytabloid_mem_specht t⟩} := by
+      Submodule.span k {(⟨polytabloid t, polytabloid_mem_specht t⟩ : SpechtSubmodule (k := k) ν)} := by
   have he := polytabloid_mem_signVec (k := k) hν t
   subst hν
   refine le_antisymm (fun v hv => ?_) ((Submodule.span_singleton_le_iff_mem _ _).2 he)

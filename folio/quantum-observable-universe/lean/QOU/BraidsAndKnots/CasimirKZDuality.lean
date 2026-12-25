@@ -153,6 +153,8 @@ noncomputable def derivOp (p : κ) (i : ι) : AddMonoid.End (MvPolynomial (κ ×
 
 omit [Fintype κ] in
 /-- **Polynomials on `k × n` matrices** carry the two actions. -/
+-- Lean v4.35 port: the `show` steps unfold `AddMonoid.End` multiplication on the new `MvPolynomial`.
+set_option maxHeartbeats 1000000 in
 theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
   XX p i q j := by
     refine AddMonoidHom.ext fun f => ?_

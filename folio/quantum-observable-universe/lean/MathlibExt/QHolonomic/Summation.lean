@@ -188,7 +188,7 @@ variable (α) in
 `(k, i) ↦ Σ_b p_b · G(k + b, ·)(i)`. -/
 noncomputable def actMv (r : ℕ) :
     MvPolynomial (Fin r) R →+ AddMonoid.End ((Fin r → ℤ) × ι → A) :=
-  Finsupp.liftAddHom (monoAct α r)
+  (Finsupp.liftAddHom (monoAct α r)).comp AddMonoidAlgebra.coeffAddEquiv.toAddMonoidHom
 
 lemma actMv_monomial (r : ℕ) (b : Fin r →₀ ℕ) (p : R) (G : (Fin r → ℤ) × ι → A)
     (x : (Fin r → ℤ) × ι) :
@@ -232,6 +232,7 @@ lemma act_finSuccEquiv (r : ℕ) (P : MvPolynomial (Fin (r + 1)) R)
         refine if_congr ⟨fun h => by rw [h, Finsupp.tail_cons], fun h => ?_⟩ rfl rfl
         rw [← h, Finsupp.cons_tail]
       · rw [if_neg h, MvPolynomial.coeff_zero, if_neg]
+        · simp
         rintro rfl
         exact h (Finsupp.cons_zero _ _)
     rw [e, act_monomial, actMv_monomial, actMv_monomial]

@@ -78,8 +78,9 @@ theorem schurTwo_of_two_rows (x y : R) (μ : YoungDiagram) (h : μ.rowLen 2 = 0)
       * (x ^ (μ.rowLen 0 - μ.rowLen 1 - i) * y ^ i)) (μ.rowLen 0 + 1 - μ.rowLen 1)]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [← key k]
-  simp [schur, Fin.tail, seq, Equiv.piUnique]
-  rfl
+  simp [schur, Fin.tail, seq, Equiv.piUnique_symm_apply, Fin.default_eq_zero, uniqueElim_default,
+    Finset.card_univ, Fintype.card_unique, Finset.univ_unique, Finset.card_singleton]
+  (try rfl)
 
 /-- `q² + 1 = q (q + q⁻¹)` is a unit. -/
 theorem isUnit_sq_add_one {q : R} (hq2 : GenericUnits q) : IsUnit (q ^ 2 + 1) := by

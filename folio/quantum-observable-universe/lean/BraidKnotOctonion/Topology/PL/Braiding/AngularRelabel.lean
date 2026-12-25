@@ -116,10 +116,7 @@ lemma swaps_scale {k : ℕ} (hk : k < M) (p q : Fin (m + 1)) :
 
 lemma rank_scale {k : ℕ} (hk : k < M) (p : Fin (m + 1)) : rank (scaleD c D) k p = rank D k p := by
   unfold rank
-  congr 1; ext q
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, scaleD, Prod.smul_fst, smul_eq_mul,
-    Set.mem_setOf_eq]
-  exact Iff.trans (Iff.of_eq (Set.mem_setOf_eq (a := q) (p := fun q => c k * (D p k).1 < c k * (D q k).1))) (mul_lt_mul_iff_of_pos_left (hc k hk))
+  simp only [scaleD, Prod.smul_fst, smul_eq_mul, mul_lt_mul_iff_of_pos_left (hc k hk)]
 
 theorem generic_scale (hG : Generic M σ D) : Generic M σ (scaleD c D) where
   inj k hk p q h := by

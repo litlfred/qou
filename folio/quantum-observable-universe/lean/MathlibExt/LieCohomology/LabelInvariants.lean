@@ -151,14 +151,14 @@ theorem IsOrthogonalFun.recolour_sum {F : (β → ι) → M} (hF : IsOrthogonalF
   rw [← Finset.sum_filter, ← Finset.sum_filter] at key
   have h₁ : ({c | recolour w W T k l c = l} : Finset β) = T := by
     ext c
-    simp only [recolour, Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [Finset.mem_filter_univ]; simp only [recolour]
     split_ifs with a b
     · simp [a]
     · simp [a, hkl]
     · simp [a, (hW c b).2]
   have h₂ : ({c | recolour w W T k l c = k} : Finset β) = W \ T := by
     ext c
-    simp only [recolour, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sdiff]
+    rw [Finset.mem_filter_univ, Finset.mem_sdiff]; simp only [recolour]
     split_ifs with a b
     · simp [a, hkl.symm]
     · simp [a, b]

@@ -7,6 +7,8 @@ import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.LinearAlgebra.Alternating.Curry
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic.Group
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Alexander polynomial of a closed coloured braid, by Fox calculus
@@ -81,8 +83,8 @@ theorem act_act (i : Fin n) (Y : Fin (n + 1) → G) : act (i, true) (act (i, fal
     act (i, false) (act (i, true) Y) = Y := by
   constructor <;> refine funext fun k => ?_ <;> by_cases h2 : k = i.succ <;> by_cases h1 : k = i.castSucc
   all_goals first
-    | (subst h1; simp only [act, put_castSucc, put_succ]; group)
-    | (subst h2; simp only [act, put_castSucc, put_succ]; group)
+    | (subst h1; simp only [act, put_castSucc, put_succ] <;> group)
+    | (subst h2; simp only [act, put_castSucc, put_succ] <;> group)
     | simp only [act, put_of_ne h1 h2]
 
 /-- The product `Y₀ Y₁ ⋯`. -/
@@ -302,8 +304,8 @@ theorem minor_rows {V : Fin (n + 1) → Fin (n + 1) → R} {p : Fin (n + 1) → 
     refine Fin.cases ?_ fun l => ?_
     · refine funext fun j => ?_
       have h1 := congrFun hp j
-      rw [Fin.sum_univ_succ, Pi.add_apply, sum_apply, Pi.zero_apply] at h1
-      rw [hL, sum_apply]
+      rw [Fin.sum_univ_succ, Pi.add_apply, Finset.sum_apply, Pi.zero_apply] at h1
+      rw [hL, Finset.sum_apply]
       have h2 : ∀ l : Fin n, (m 0 l • V l.succ) j = -((p 0)⁻¹ : Rˣ) * (p l.succ • V l.succ) j := fun l => by
         change -(((p 0)⁻¹ * p l.succ : Rˣ) : R) * V l.succ j = -((p 0)⁻¹ : Rˣ) * ((p l.succ : R) * V l.succ j)
         rw [Units.val_mul]; ring
@@ -311,7 +313,7 @@ theorem minor_rows {V : Fin (n + 1) → Fin (n + 1) → R} {p : Fin (n + 1) → 
       have h3 : ((p 0 : Rˣ) : R) * V 0 j + ∑ l : Fin n, (p l.succ • V l.succ) j = 0 := h1
       linear_combination -(((p 0)⁻¹ : Rˣ) : R) * h3 + V 0 j * (p 0).inv_mul
     · refine funext fun j => ?_
-      rw [hL, sum_apply]
+      rw [hL, Finset.sum_apply]
       exact coord_sum l fun l => V l.succ j
   refine ⟨e.det (m ∘ s), fun j => ?_⟩
   let g : (Fin n → R) [⋀^Fin n]→ₗ[R] R :=
@@ -448,7 +450,7 @@ theorem isAlexander_iff [IsDomain R] (hc : final w c = c) {a b : Fin (n + 1)} (h
   have h1 : IsAlexander w c Δ := by
     refine ⟨fun x hx => ?_, fun d hd => ?_⟩
     · rw [hI] at hx
-      exact Ideal.mem_span_singleton.1 (Ideal.mul_le_right hx)
+      exact Ideal.mem_span_singleton.1 (Ideal.mul_le_left hx)
     · obtain ⟨e, he⟩ := hd _ (hmem a)
       rcases ha.dvd_or_dvd (Dvd.intro _ he) with ⟨d', hd'⟩ | ⟨e', he'⟩
       · have h2 : Δ = d' * e := mul_left_cancel₀ ha.ne_zero (by rw [he, hd', mul_assoc])

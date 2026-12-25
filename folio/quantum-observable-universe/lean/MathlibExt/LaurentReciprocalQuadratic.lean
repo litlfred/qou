@@ -82,6 +82,8 @@ theorem reciprocal_anisotropic {c : k[T;T⁻¹]} (hc : ∀ (a b : k) (n : ℤ), 
 /-- **A root test.** There are a field `F` over `S = k[T;T⁻¹]` and a unit `z` of `F` such that
 `(L - 1)(L + L⁻¹ - c)` divides `q ∈ S[L;L⁻¹]` exactly when `q(1) = 0` and `q(z) = 0`,
 and `z` is a root of `L + L⁻¹ - c`. -/
+-- Lean v4.35 port: defeq checks through the new `LaurentPolynomial` structure are slower.
+set_option maxHeartbeats 1000000 in
 theorem exists_root_test {c : k[T;T⁻¹]} (hc : ∀ (a b : k) (n : ℤ), c ≠ C a * T n + C b * T (-n)) :
     ∃ z : (AlgebraicClosure (FractionRing k[T;T⁻¹]))ˣ,
       eval₂ (algebraMap _ _) z (T 1 + T (-1) - C c) = 0 ∧ ∀ q : (k[T;T⁻¹])[T;T⁻¹],

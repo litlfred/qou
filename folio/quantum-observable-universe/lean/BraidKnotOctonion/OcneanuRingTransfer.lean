@@ -65,6 +65,10 @@ theorem isUnit_qV : IsUnit qV := isUnit_C.mpr isUnit_xU
 
 theorem genericUnits_qV : GenericUnits qV := genericUnits_C isUnit_xU genericUnits_xU
 
+-- Lean v4.35 port: without a named instance, `algebraMap V KV` leaves the `CommSemiring V`
+-- argument as a stuck metavariable.
+noncomputable instance : CommSemiring V := inferInstance
+
 /-- The fraction field of `V`. -/
 abbrev KV : Type := FractionRing V
 

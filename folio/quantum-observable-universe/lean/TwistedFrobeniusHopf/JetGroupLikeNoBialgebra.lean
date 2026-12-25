@@ -205,12 +205,16 @@ variable (k : Type*) [CommRing k]
 
 /-- The derivation `t d/dt` of `k[t, 1/t]`, `tⁿ ↦ n tⁿ`. -/
 noncomputable def laurentEuler : k[T;T⁻¹] →ₗ[k] k[T;T⁻¹] :=
-  Finsupp.lsum k fun n : ℤ => (n : k) • Finsupp.lsingle n
+  (AddMonoidAlgebra.coeffLinearEquiv k).symm.toLinearMap ∘ₗ
+    (Finsupp.lsum k fun n : ℤ => (n : k) • Finsupp.lsingle n) ∘ₗ
+      (AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap
 
 @[simp]
 theorem laurentEuler_T (n : ℤ) : laurentEuler k (T n) = (n : k) • T n := by
-  unfold laurentEuler T
-  erw [Finsupp.lsum_single]
+  unfold laurentEuler
+  rw [LinearMap.comp_apply, LinearMap.comp_apply]
+  erw [show (AddMonoidAlgebra.coeffLinearEquiv k) (T n : k[T;T⁻¹]) = Finsupp.single n 1 from rfl,
+    Finsupp.lsum_single]
   rfl
 
 theorem laurentEuler_mul (a b : k[T;T⁻¹]) :
@@ -230,10 +234,12 @@ theorem laurentEuler_mul (a b : k[T;T⁻¹]) :
       ring
 
 /-- The coefficient of `t⁰`. -/
-noncomputable def laurentIntegral : k[T;T⁻¹] →ₗ[k] k := Finsupp.lapply 0
+noncomputable def laurentIntegral : k[T;T⁻¹] →ₗ[k] k :=
+  Finsupp.lapply (0 : ℤ) ∘ₗ (AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap
 
 theorem laurentIntegral_T (n : ℤ) : laurentIntegral k (T n) = if n = 0 then 1 else 0 := by
-  unfold laurentIntegral T
+  unfold laurentIntegral
+  rw [LinearMap.comp_apply]
   exact Finsupp.single_apply
 
 /-- The integral is normalised. -/

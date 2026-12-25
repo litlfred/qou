@@ -37,7 +37,7 @@ instance : (baseChange k A).Additive where
 
 /-- The functor `A ⊗ -` is exact when `A` is flat. -/
 instance [Module.Flat k A] : (baseChange k A).PreservesHomology := by
-  refine ((baseChange k A).exact_tfae.out 1 2).1 fun S hS => ?_
+  refine ((baseChange k A).exact_tfae.out 2 3).1 fun S hS => ?_
   have h₀ := (ShortComplex.moduleCat_exact_iff _).1 hS
   have h₁ : Function.Exact S.f.hom S.g.hom := fun y => ⟨fun h => h₀ y h, fun ⟨x, hx⟩ =>
     hx ▸ LinearMap.congr_fun (congrArg ModuleCat.Hom.hom S.zero) x⟩

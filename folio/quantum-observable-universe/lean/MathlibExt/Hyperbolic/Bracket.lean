@@ -163,7 +163,7 @@ theorem isUnit_of_isUnit_det2 (f : Module.End R (R × R)) (hf : IsUnit (det2 f))
   have hfg : f * g = 1 := by
     apply LinearMap.ext; intro v
     rw [Module.End.mul_apply, Module.End.one_apply, map_eq f (g v)]
-    simp only [g, LinearMap.smul_apply, LinearMap.prod_apply, Pi.prod, bracketRight,
+    simp only [g, LinearMap.smul_apply, LinearMap.prod_apply, Pi.prod, Function.prod, bracketRight,
       bracketLeft, LinearMap.coe_mk, AddHom.coe_mk, Prod.smul_fst, Prod.smul_snd, smul_eq_mul,
       bracket]
     ext
@@ -172,7 +172,7 @@ theorem isUnit_of_isUnit_det2 (f : Module.End R (R × R)) (hf : IsUnit (det2 f))
   have hgf : g * f = 1 := by
     apply LinearMap.ext; intro v
     rw [Module.End.mul_apply, Module.End.one_apply, map_eq f v]
-    simp only [g, LinearMap.smul_apply, LinearMap.prod_apply, Pi.prod, bracketRight,
+    simp only [g, LinearMap.smul_apply, LinearMap.prod_apply, Pi.prod, Function.prod, bracketRight,
       bracketLeft, LinearMap.coe_mk, AddHom.coe_mk, bracket, Prod.fst_add, Prod.snd_add,
       Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
     ext
