@@ -1,4 +1,5 @@
 import QOU.Transcendental.Representations.SU2Irreducibles
+import MathlibExt.SpecialUnitaryFinTwo
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Complex.Basic
@@ -13,9 +14,12 @@ one for each theorem below, read off the results of `MathlibExt.SL2ClebschGordan
 
 * `spinRep n`: the representation `V_{n/2}` of `SU(2)`, on binary forms of degree `n`.
 * `clebsch_gordan`: `V_{m/2} ⊗ V_{n/2} ≅ ⊕_k V_{(m+n)/2−k}`, and the swap for `m = n`.
-* `sym2_adjoint`: `Sym²(V_1) ≅ V_0 ⊕ V_2`.
-* `spinRep_irreducible`, `exists_iso_spinRep`: the irreducible continuous representations of finite
-  dimension are the `spinRep n`, each once.
+* `exists_iso_spinRep`: the irreducible continuous representations of finite dimension are the
+  `spinRep n`, each once; each `spinRep n` is irreducible by `isSU2.eq_bot_or_top`.
+
+`Sym²(V_1) ≅ V_0 ⊕ V_2` for `SU(2)` is `SL2.unitary_sym2_adjoint`, stated for the unitary elements of
+`SL₂(K)` over a field with an involution; the matrix description of `SU(2)` over a commutative ring
+with an involution is `Matrix.mem_specialUnitaryGroup_fin_two`.
 * `spin_labels`: this together with the simple modules of `U_q(sl₂)`, `q` not a root of unity.
 
 -- Ref: [fulton-harris1991] Fulton, Harris, "Representation Theory", Lecture 11
@@ -46,33 +50,12 @@ instance : ContinuousInv SU₂ :=
 
 instance : IsTopologicalGroup SU₂ where
 
-open Matrix in
-/-- **The elements of `SU(2)`**, over any commutative ring with an involution, are the matrices of
-determinant `1` with rows `(a, b)` and `(−b̄, ā)`: the inverse of such a matrix is its adjugate, so
-it is unitary exactly when its conjugate transpose is the adjugate. -/
-lemma mem_specialUnitaryGroup_fin_two {R : Type*} [CommRing R] [StarRing R]
-    {A : Matrix (Fin 2) (Fin 2) R} (hd : A.det = 1) :
-    A ∈ specialUnitaryGroup (Fin 2) R ↔ A 1 1 = star (A 0 0) ∧ A 1 0 = -star (A 0 1) := by
-  have h : A * A.adjugate = 1 := by rw [A.mul_adjugate, hd, one_smul]
-  have hs : A ∈ specialUnitaryGroup (Fin 2) R ↔ star A = A.adjugate := by
-    rw [mem_specialUnitaryGroup_iff, and_iff_left hd]
-    exact ⟨fun hu => left_inv_eq_right_inv (mem_unitaryGroup_iff'.1 hu) h,
-      fun hs => mem_unitaryGroup_iff.2 (hs ▸ h)⟩
-  rw [hs, A.adjugate_fin_two, ← Matrix.ext_iff]
-  simp only [Fin.forall_fin_two, star_apply, of_apply, cons_val',
-    cons_val_zero, cons_val_one, cons_val_fin_one]
-  constructor
-  · rintro ⟨⟨h1, -⟩, h3, -⟩
-    exact ⟨h1.symm, by rw [h3, neg_neg]⟩
-  · rintro ⟨h1, h2⟩
-    simp [h1, h2]
-
 theorem isSU2 : IsSU2 toSL2 where
-  mem u := (mem_specialUnitaryGroup_fin_two (Matrix.mem_specialUnitaryGroup_iff.1 u.2).2).1 u.2
+  mem u := (Matrix.mem_specialUnitaryGroup_fin_two (Matrix.mem_specialUnitaryGroup_iff.1 u.2).2).1 u.2
   surj := by
     rintro g ⟨hd, hc⟩
     refine ⟨⟨!![g.a, g.b; g.c, g.d], ?_⟩, by ext <;> simp [toSL2]⟩
-    exact (mem_specialUnitaryGroup_fin_two (by rw [Matrix.det_fin_two_of, g.det])).2 ⟨hd, hc⟩
+    exact (Matrix.mem_specialUnitaryGroup_fin_two (by rw [Matrix.det_fin_two_of, g.det])).2 ⟨hd, hc⟩
   inj := by
     intro u v h
     ext i j
