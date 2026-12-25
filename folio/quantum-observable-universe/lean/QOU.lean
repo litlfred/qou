@@ -12680,3 +12680,4 @@ import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
 import QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge
 
 import QOU.Nuclear.BuchdahlKeplerSpinAndILoveQBridge
+import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
