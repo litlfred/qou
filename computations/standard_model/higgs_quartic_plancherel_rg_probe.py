@@ -78,6 +78,20 @@ def _codata_mpf(name: str) -> tuple[mp.mpf, mp.mpf]:
     return mp.mpf(entry.value_str), mp.mpf(unc)
 
 
+_HQ_WITNESS = _ROOT / "computations" / "standard_model" / "heavy-quark-unification-rg.witness.json"
+_HQ_MT_POLE_KEY = ("top_sector_arms", "type_b_alpha_s_mid__NH2", "arms", "yt_MR_eq_gU", "mt_pole_1loop_yuk_gbgs2_gev")
+
+
+def _qou_mt_pole_gev() -> mp.mpf:
+    """QOU m_t^pole from the heavy-quark-unification-rg witness (no typed literal)."""
+    import json
+
+    node: Any = json.loads(_HQ_WITNESS.read_text("utf-8"))["data"]
+    for k in _HQ_MT_POLE_KEY:
+        node = node[k]
+    return mp.mpf(str(node))
+
+
 def _binom(n: int, k: int) -> int:
     if k < 0 or k > n:
         return 0
@@ -687,7 +701,10 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         mh_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mh_gev"])
         mh_pdg_unc = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mh_unc_gev"])
         vew_pdg = mp.mpf(COMPARISON_BOUNDARY["pdg2024_vew_gev"])
-        mt_pole_ref = mp.mpf(COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"])
+        # QOU top pole mass (owner ruling 2026-12-25, tier-1 remedy #13): read from the
+        # heavy-quark-unification-rg witness arm y_t(M_R) = g_U(q_0) + GBGS 2-loop QCD pole
+        # conversion; the PDG m_t pole stays in COMPARISON_BOUNDARY as a comparison only.
+        mt_pole_ref = _qou_mt_pole_gev()
         lam_pdg_eff = (mh_pdg ** 2) / (two * (vew_pdg ** 2))
 
         # ── Arm A: Closed-Form U_{q_0}(su_2) / H_3(q_0) Plancherel Formulas & Threshold Dressing ──
@@ -952,6 +969,12 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "inv_alpha_EM_MZ_q0_85dps": fmt(sc["inv_alpha_em_MZ"], OUT_DPS),
                 "sin2_theta_W_MSbar_MZ_q0_85dps": fmt(sw2, OUT_DPS),
                 "alpha_s_MZ_pure_q0_2loop_85dps": fmt(as_mz, OUT_DPS),
+                "m_t_pole_input_GeV_85dps": fmt(mt_pole_ref, OUT_DPS),
+                "m_t_pole_input_source": (
+                    "QOU: heavy-quark-unification-rg.witness.json "
+                    + "/".join(_HQ_MT_POLE_KEY)
+                    + " (tier-1 remedy #13, 2026-12-25; replaces PDG 2024 m_t pole, now comparison only)"
+                ),
                 "m_t_MSbar_at_Mt_GBGS_GeV_85dps": fmt(mt_msbar_mt, OUT_DPS),
                 "y_t_MSbar_at_Mt_85dps": fmt(yt_mt, OUT_DPS),
             },

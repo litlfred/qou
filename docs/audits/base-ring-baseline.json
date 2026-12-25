@@ -92,8 +92,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/CyclotomicOrbitSumAllDepths.lean": {
-   "field-class": 17,
-   "field-tactic": 3
+   "field-class": 1
   },
   "BraidKnotOctonion/CyclotomicTrilogImaginary.lean": {
    "field-class": 1,
@@ -169,8 +168,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/JimboActionKernel.lean": {
-   "field-class": 4,
-   "field-tactic": 2
+   "field-class": 4
   },
   "BraidKnotOctonion/JimboGL.lean": {
    "field-class": 4,
@@ -277,8 +275,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/QuantumGLDominance.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "BraidKnotOctonion/QuantumGLHWBound.lean": {
    "field-class": 3
@@ -385,16 +382,13 @@
    "field-class": 3
   },
   "BraidKnotOctonion/TLKernelEquality.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "BraidKnotOctonion/TLKernelRootOfUnity.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "BraidKnotOctonion/TLKernelThresholdThree.lean": {
-   "field-class": 1,
-   "field-tactic": 10
+   "field-class": 1
   },
   "BraidKnotOctonion/TemperleyLiebDimCatalan.lean": {
    "field-class": 1
@@ -403,8 +397,7 @@
    "field-class": 1
   },
   "BraidKnotOctonion/TraceQuotGeneric.lean": {
-   "field-class": 6,
-   "field-tactic": 1
+   "field-class": 6
   },
   "BraidKnotOctonion/TwGramDetNonzero.lean": {
    "field-class": 3
@@ -493,7 +486,7 @@
   },
   "HeckeTemperleyLieb/H4YoungChannelCert.lean": {
    "field-class": 1,
-   "field-tactic": 11
+   "field-tactic": 1
   },
   "HeckeTemperleyLieb/HabiroMagnitudeA3.lean": {
    "field-tactic": 1
@@ -567,9 +560,6 @@
   "HeckeTemperleyLieb/OffDiagNonvanishing.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/Orbit6Braid.lean": {
-   "field-tactic": 1
-  },
   "HeckeTemperleyLieb/PiBlockSeparation.lean": {
    "field-class": 1
   },
@@ -624,9 +614,6 @@
   "HeckeTemperleyLieb/SpechtActionInjective.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/SpechtBaseChange.lean": {
-   "field-class": 2
-  },
   "HeckeTemperleyLieb/SpechtBlockDimension.lean": {
    "field-class": 1
   },
@@ -652,7 +639,7 @@
    "field-class": 3
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
-   "field-class": 4
+   "field-class": 2
   },
   "HeckeTemperleyLieb/TwGram.lean": {
    "field-class": 1
@@ -1191,17 +1178,13 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/B3ExtensiveCellSumCarrier.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "QOU/MassTheory/BalancedMomentConfluence.lean": {
    "field-tactic": 1
   },
   "QOU/MassTheory/BlochRigidity/Algebra.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/BondChannelTzParity.lean": {
-   "field-tactic": 6
   },
   "QOU/MassTheory/BorromeanSL2ZFibre.lean": {
    "field-class": 1
@@ -1251,9 +1234,6 @@
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
    "field-class": 2
   },
-  "QOU/MassTheory/GammaGammaFrobeniusSelection.lean": {
-   "field-tactic": 3
-  },
   "QOU/MassTheory/GammaGammaSelectionTen.lean": {
    "field-class": 1
   },
@@ -1261,12 +1241,8 @@
    "field-class": 2,
    "field-tactic": 4
   },
-  "QOU/MassTheory/GammaGammaTraceFloor.lean": {
-   "field-tactic": 3
-  },
   "QOU/MassTheory/GammaGammaVertexOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/GammaGammaWordSelection.lean": {
    "field-class": 1
@@ -1275,8 +1251,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/GradedBindingFunctionalPairTerm.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/MassTheory/GroundStateOrderingRefutation.lean": {
    "field-class": 1,
@@ -1303,8 +1278,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/KeystoneBridgeC1Binding.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/KohnoComparison.lean": {
    "field-class": 2
@@ -1316,9 +1290,6 @@
   "QOU/MassTheory/LagrangianKZInputs.lean": {
    "field-class": 3,
    "field-tactic": 1
-  },
-  "QOU/MassTheory/MobiusEnergy.lean": {
-   "field-tactic": 3
   },
   "QOU/MassTheory/NeutronFourStrand.lean": {
    "field-class": 1,
@@ -1338,8 +1309,7 @@
    "field-tactic": 2
   },
   "QOU/MassTheory/PhotonBarClosure.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/MassTheory/PhotonPairNoFactorSector.lean": {
    "field-class": 1
@@ -1358,8 +1328,7 @@
    "field-tactic": 1
   },
   "QOU/MassTheory/ProtonQ3SchurElement.lean": {
-   "field-class": 7,
-   "field-tactic": 1
+   "field-class": 5
   },
   "QOU/MassTheory/RossoJonesH4.lean": {
    "field-class": 1
