@@ -65,6 +65,7 @@ export default chapter({
         "algebraic-quantum-volume",
         "habiro-ring",
         "quantum-bloch-group",
+        "quantum-bloch-group-literature",
         "quantum-bloch-group-framework-connection",
         "phi-q-piece",
         "rogers-dilogarithm-reflection",
