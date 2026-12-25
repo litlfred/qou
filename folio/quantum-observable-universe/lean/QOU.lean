@@ -12779,3 +12779,4 @@ import QOU.StandardModel.F11PremiseAYukawaAndElectronScaleBridge
 import QOU.StandardModel.F15F16QuarkYukawaHierarchyAndH5PartitionBridge
 import QOU.StandardModel.F4F1HiggsQuarticEffectiveActionBridge
 import QOU.StandardModel.YeTauPatiSalamAndUVRGEBridge
+import QOU.MassTheory.ProtonFreeEndToEndMassLadderBridge
