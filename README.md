@@ -213,8 +213,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1241 | 1226 | **1226 sorry-free (98.8%)** |
-| | Conjectures (open) | 346 | 302 | **227 class-axiomatised (65.6%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1244 | 1229 | **1229 sorry-free (98.8%)** |
+| | Conjectures (open) | 346 | 302 | **226 class-axiomatised (65.3%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -536,6 +536,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FibreTorsionFree` | `FibreTorsionFree.lean` |
 | `MathlibExt.FilterDvdEmod` | `FilterDvdEmod.lean` |
 | `MathlibExt.FilteredComplexSpectralSequence` | `FilteredComplexSpectralSequence.lean` |
+| `MathlibExt.FilteredSkewNoetherian` | `FilteredSkewNoetherian.lean` |
 | `MathlibExt.FinitelyGeneratedConeClosed` | `FinitelyGeneratedConeClosed.lean` |
 | `MathlibExt.FirstCoordinateShift` | `FirstCoordinateShift.lean` |
 | `MathlibExt.FiveTwoCubicRational` | `FiveTwoCubicRational.lean` |
@@ -938,6 +939,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QPairWord` | `QPairWord.lean` |
 | `MathlibExt.QPochhammer` | `QPochhammer.lean` |
 | `MathlibExt.QPolynomialSeries` | `QPolynomialSeries.lean` |
+| `MathlibExt.QSerreIdentities` | `QSerreIdentities.lean` |
 | `MathlibExt.QStep` | `QStep.lean` |
 | `MathlibExt.QuadraticClassIndependence` | `QuadraticClassIndependence.lean` |
 | `MathlibExt.QuadraticDualCup` | `QuadraticDualCup.lean` |
@@ -1262,6 +1264,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.UqMinus` | `UqMinus.lean` |
 | `MathlibExt.UqMinusA2Noetherian` | `UqMinusA2Noetherian.lean` |
 | `MathlibExt.UqMinusA2PBW` | `UqMinusA2PBW.lean` |
+| `MathlibExt.UqPlusNoetherian` | `UqPlusNoetherian.lean` |
+| `MathlibExt.UqPlusSl3Filtered` | `UqPlusSl3Filtered.lean` |
 | `MathlibExt.UqRankTwoFibre` | `UqRankTwoFibre.lean` |
 | `MathlibExt.UqSl2Classification` | `UqSl2Classification.lean` |
 | `MathlibExt.UqSl2ClebschGordan` | `UqSl2ClebschGordan.lean` |
