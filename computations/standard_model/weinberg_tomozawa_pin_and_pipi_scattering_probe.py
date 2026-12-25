@@ -177,6 +177,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     pol_w = json.loads(
         (_ROOT / "computations/standard_model/nucleon-polarizabilities-sigma-piN-gp.witness.json").read_text()
     )
+    sub_w = json.loads(
+        (_ROOT / "computations/standard_model/qou-substrate-metrology-and-chiral-continuum-bridge.witness.json").read_text()
+    )
 
     had_in = had_w["data"]["qou_zero_fit_inputs_85dps"]
     g_A_bor_str = nuc_w["data"]["zero_fit_cavity_and_pion_cloud_arms"]["R_Bor"]["mass_partitions"]["mq_Mp_over_3"][
@@ -184,6 +187,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     ]["fpi_GT_cav"]["arm_A_two_body_pion_inflight_surface_cbm"]["g_parity_protected_beta"]["g_A_bare_85dps"]
     sig_piN_Bor_str = pol_w["data"]["headline_summary"]["sigma_piN_total_R_Bor_m3_MeV_85dps"]
     sig_piN_R4_str = pol_w["data"]["headline_summary"]["sigma_piN_total_R_4_m3_MeV_85dps"]
+    sub_p3 = sub_w["data"]["pillar3_casimir_and_nlsm_chiral_scattering_85dps"]
 
     q0_mp_str = fmt(q_at(FLINT_DPS), FLINT_DPS)
 
@@ -367,6 +371,15 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         hq = cache["fpi_hq"]
         a00_enhancement_pct = track(arb(100) * (hq["a00_1l_chi"] - hq["a00_lo"]) / hq["a00_lo"])
         a02_shift_pct = track(arb(100) * (hq["a02_1l_chi"] - hq["a02_lo"]) / abs(hq["a02_lo"]))
+        err_sub_chiral = max(
+            abs(hq["a0m"] / arb(sub_p3["a0_minus_inv_mpi"]) - one),
+            abs(hq["a12"] / arb(sub_p3["a_half_inv_mpi"]) - one),
+            abs(hq["a32"] / arb(sub_p3["a_three_half_inv_mpi"]) - one),
+            abs(hq["a00_lo"] / arb(sub_p3["a00_LO_pipi"]) - one),
+            abs(hq["a02_lo"] / arb(sub_p3["a02_LO_pipi"]) - one),
+            abs(hq["a00_1l_chi"] / arb(sub_p3["a00_1loop_Lambda_chi"]) - one),
+            abs(hq["a02_1l_chi"] / arb(sub_p3["a02_1loop_Lambda_chi"]) - one),
+        )
 
         assertions = [
             {
@@ -382,6 +395,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "expected": "0",
                 "tolerance": "1e-95",
                 "source": "Exact piN<->pipi bridge, 2 a00 + 7 a02 = 0, CEX triangle, and 4 d_sigma_LO = 3 m_pi f^2_GMO verified in 105-dps flint.arb",
+            },
+            {
+                "name": "qou_su2_casimir_and_nlsm_substrate_bridge_matches_to_1e_minus_80",
+                "computed": err_sub_chiral.str(10, radius=False),
+                "expected": "0",
+                "tolerance": "1e-80",
+                "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge (F29 Wave-1 SU(2) Casimir & NLSM derivation of piN and pipi scattering lengths)",
             },
             {
                 "name": "psi_experimental_a0_plus_consistent_with_zero_within_1sigma",
@@ -455,6 +475,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "q0Anchor": "proton",
                 "engine": "flint.arb",
                 "lean_module": "QOU.StandardModel.WeinbergTomozawaPiNAndPiPiScatteringBridge",
+                "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge",
+                "f29_wave1_substrate_bridge": "qou-substrate-metrology-and-chiral-continuum-bridge.witness.json",
+                "f29_wave1_substrate_max_rel_err": err_sub_chiral.str(8, radius=False),
                 "flint_working_dps": FLINT_DPS,
                 "output_dps": OUT_DPS,
                 "numeric_quadrature_calls": 0,

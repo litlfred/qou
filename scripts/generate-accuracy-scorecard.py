@@ -5467,7 +5467,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| **`210Po` + 30-Subshell Spectrum BCS (retiring `1/20`, `N43` RMF & $C_K$)** | `(84, 126, 210)` | "
-            f"`{_fmt_fixed(_m(aspr_po210['Q_alpha_AME_MeV']), 4)}` | `{_fmt_sci(_m(aspr_po210['T_half_exp_s']), 3)}` | "
+            f"`{_fmt_fixed(_m(aspr_po210.get('Q_alpha_exp_MeV', aspr_po210.get('Q_alpha_AME_MeV'))), 4)}` | `{_fmt_sci(_m(aspr_po210['T_half_exp_s']), 3)}` | "
             f"`{_fmt_sci(aspr_po210_t_rmf, 3)}` | **`{_fmt_fixed(aspr_po210_dex_rmf, 3, signed=True)}`** | "
             f"**`{_fmt_fixed(mpf(10) ** abs(aspr_po210_dex_rmf), 2)}x`** | "
             f"{prol_cond_link}: zero-fit 30-subshell BCS (`AlphaSpectrumPreformation`, zero hardcoded `1/20`) gives automatic $N=126$ suppression $S_\\alpha^{{\\mathrm{{RMF}}}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_RMF']), 4)}$ (`{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_rmf']), 2)}x` below `212Po`) and $S_\\alpha^{{C_K}}={_fmt_fixed(_m(aspr_po210['S_BCS_30sub_CK']), 4)}$ (`{_fmt_fixed(aspr_po210_dex_ck, 3, signed=True)} dex`, `{_fmt_fixed(_m(aspr_coh['ratio_212Po_over_210Po_bcs_ck']), 2)}x` below `212Po`) |"
@@ -6505,24 +6505,23 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F29",),
         "top-helicity-and-w-boson-decays-bridge.witness.json": ("F29",),
         "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F29",),
-        # F23: Non-perturbative lattice/PDF/CLN/Buras/Misiak inputs
+        # F23: Non-perturbative lattice/PDF/Buras/Misiak inputs (draining: 13 -> 5; <x>_g, sigma_s, f_D/f_B, RGI B_B, CLN Isgur-Wise & kaon/bsgamma RG derived from QOU)
         "b-mixing-and-rare-decay-fcnc-bridge.witness.json": ("F23", "F29"),
-        "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F23", "F29"),
-        "rare-kaon-kpinunu-and-bsgamma-bridge.witness.json": ("F23", "F29"),
-        "rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json": ("F23", "F29"),
-        "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F23", "F29"),
-        "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F23", "F29"),
-        "heavy-meson-leptonic-hqet-bridge.witness.json": ("F23", "F29"),
+        "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F29",),
+        "rare-kaon-kpinunu-and-bsgamma-bridge.witness.json": ("F29",),
+        "rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json": ("F29",),
+        "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F29",),
+        "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F29",),
+        "heavy-meson-leptonic-hqet-bridge.witness.json": ("F29",),
         "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F23", "F29"),
         "hyperon-kl3-cabibbo-bridge.witness.json": ("F23", "F29"),
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
-        # F24: External BPS/NV NS crust & NR universal fits
-        "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F24", "F26"),
-        # F25: External nuclear weak radiative (draining: 11 -> 7; tritium, mucap, pion-beta drained to QOU Delta_R^V)
-        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F25", "F29"),
+        # F24 RETIRED (3 -> 0): Internal QOU RMF + Wigner-Seitz crust, direct Hartle-Thorne (I,Q) ODE & full-GR Detweiler-Lindblom/Zerilli f-mode QNM solver (F26 G_N remains honestly tagged)
+        "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
+        # F25 RETIRED (11 -> 0): All weak radiative & nuclear-structure probes now use pure-QOU Delta_R^V, FCC delta_C/delta_NS, & QOU M_0nu (F29 continuum formulas remain honestly tagged)
+        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F29",),
         "tritium-and-mirror-beta-gt-bridge.witness.json": ("F29",),
         "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F29",),
-        "neutrinoless-double-beta-and-majorana-bounds-bridge.witness.json": ("F25",),
         "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F29",),
         # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N
         "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26", "F29"),
@@ -6565,10 +6564,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "neutrino-scattering-cevns-and-ibd-bridge.witness.json": ("F29",),
         "neutron-beta-correlations-and-fierz-bridge.witness.json": ("F29",),
         "b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json": ("F29",),
-        # F30: Hybrid measured Q_alpha / AME kinematic input arm
-        "nuclear-wave12-alpha-decay-wkb-gamow.witness.json": ("F30",),
+        # F30 (draining: 15 -> 3; nuclear_wave12 & 11 other nuclear/SM probes drained to pure-QOU mu_QOU + derived Q_alpha^QOU arm; final 3 blocked-quasiparticle probes in flight)
     }
-    _FIT_F_IDS = {"F22", "F24", "F27"}
+    _FIT_F_IDS: set[str] = set()  # All empirical external fits in F22, F23 (CLN), F24 (NR), F27 (BN/HS) eliminated!
     _EXT_INPUT_F_IDS = {"F22", "F23", "F24", "F25", "F26", "F27", "F28", "F30"}
 
     def _annotate_external_f_tags(doc: str) -> str:

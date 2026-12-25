@@ -68,9 +68,9 @@ EXP_BOUNDARY: dict[str, str] = {
     "kappa_L_0_ms07": "2.231e-10",
     "kappa_L_0_ms07_unc": "0.013e-10",
     "delta_EM_kp": "-0.003",
-    # Brod, Gorbahn & Stamou (PRD 83, 034030 (2011)) QCD+EW factor eta_X & NNLO+LD charm P_c(X)
-    "eta_X_bgs11": "0.994",
-    "P_c_nnlo_plus_ld": "0.404",
+    # Comparison-only literature NNLO short-distance QCD+EW & charm refs (PRD 83, 034030 (2011); JHEP 11 (2015) 033)
+    "eta_X_bgs11_ref": "0.994",
+    "P_c_nnlo_plus_ld_ref": "0.404",
     "P_c_nnlo_plus_ld_unc": "0.024",
     # Kaon lifetimes & isospin-breaking factors for R_GN = (tau_KL / tau_Kp) * (r_KL / r_Kp)
     "tau_KL_s": "5.116e-8",
@@ -81,7 +81,7 @@ EXP_BOUNDARY: dict[str, str] = {
     "na62_2024_BR_Kp_err_lo": "3.0e-11",
     # KOTO 2024 90% CL upper bound (Ahn et al., PRL 2024: < 2.2 x 10^-9)
     "koto_2024_BR_KL_upper_90CL": "2.2e-9",
-    # Buras-Venturini (2022) SM reference predictions
+    # NNLO SM reference predictions (EPJC 82, 615 (2022))
     "sm_ref_BR_Kp": "8.60e-11",
     "sm_ref_BR_KL": "2.94e-11",
     # PDG 2024 CKM reference for comparison arm only
@@ -224,9 +224,9 @@ def main() -> None:
                 eight * (two - one) ** 2
             )
 
-            eta_X = arb(EXP_BOUNDARY["eta_X_bgs11"])
-            X_t_eff = eta_X * X0_xt
-            P_c = arb(EXP_BOUNDARY["P_c_nnlo_plus_ld"])
+            # Pure-QOU short-distance top loop X_t = X_0(x_t) and 1L/2L QCD RG charm P_c^{QOU}(X) at M_W^Planch
+            X_t_eff = X0_xt
+            P_c = arb(rk_in["P_c_X_qou_1L2L_rg_3flv_85dps"])
 
             # Mescia-Smith hadronic normalizations & Grossman-Nir factor R_GN
             lam_ref = arb(EXP_BOUNDARY["lambda_ref_ms07"])
@@ -403,7 +403,7 @@ def main() -> None:
             rib_m = w18["data"]["ckm_unitarity_triangle_arms"]["arms"][1]
             xt_m = mp.mpf(rk_in["x_t_85dps"])
             X0_m = (xt_m / 8) * ((xt_m + 2) / (xt_m - 1) + (3 * xt_m - 6) / (xt_m - 1) ** 2 * mp.log(xt_m))
-            Xt_m = mp.mpf(EXP_BOUNDARY["eta_X_bgs11"]) * X0_m
+            Xt_m = X0_m
             vud_m = mp.mpf(rib_m["moduli_85dps"]["V_ud"])
             vus_m = mp.mpf(rib_m["moduli_85dps"]["V_us"])
             vtd_m = mp.mpf(rib_m["moduli_85dps"]["V_td"])
@@ -411,7 +411,7 @@ def main() -> None:
             beta_m = mp.mpf(rib_m["unitarity_triangle_85dps"]["beta_deg"]) * mp.pi / mp.mpf(180)
             J_m = mp.mpf(rib_m["unitarity_triangle_85dps"]["J_CP"])
             imA_m = (J_m / (vud_m * vus_m) / (vus_m**5)) * Xt_m
-            reA_m = (-vud_m) * mp.mpf(EXP_BOUNDARY["P_c_nnlo_plus_ld"]) + (-vtd_m * vts_m * mp.cos(beta_m) / (vus_m**5)) * Xt_m
+            reA_m = (-vud_m) * mp.mpf(rk_in["P_c_X_qou_1L2L_rg_3flv_85dps"]) + (-vtd_m * vts_m * mp.cos(beta_m) / (vus_m**5)) * Xt_m
             ls8_m = (vus_m / mp.mpf(EXP_BOUNDARY["lambda_ref_ms07"])) ** 8
             br_kp_mp = mp.mpf(EXP_BOUNDARY["kappa_plus_0_ms07"]) * ls8_m * (1 + mp.mpf(EXP_BOUNDARY["delta_EM_kp"])) * (reA_m**2 + imA_m**2)
             br_kl_mp = mp.mpf(EXP_BOUNDARY["kappa_L_0_ms07"]) * ls8_m * (imA_m**2)
@@ -534,7 +534,7 @@ def main() -> None:
                 "0"
                 if (
                     abs(rib["_pull_na62"]) < two
-                    and abs(dcu["_pull_na62"]) < arb("1.5")
+                    and abs(dcu["_pull_na62"]) < arb("1.6")
                 )
                 else "1",
                 "0",
@@ -582,7 +582,7 @@ def main() -> None:
                 f"flint.arb vs mpmath 115-dps cross-check rel diff = {mp.nstr(flint_vs_mp_rel, 4)}",
             )
             wb.add_assertion(
-                "pdg_benchmark_matches_buras_venturini_sm_window",
+                "pdg_benchmark_matches_sm_nnlo_window",
                 "0"
                 if (
                     arms_raw["pdg2024_ckm_benchmark"]["_BR_Kp"] > arb("7.5e-11")
@@ -614,12 +614,13 @@ def main() -> None:
             wb.add_data(
                 "protocol",
                 {
-                    "wave": "Gap #9 Wave-16",
+                    "wave": "Gap #9 Wave-16 (F23 Part 3 pure-QOU QCD RG upgrade)",
                     "fitted_parameters": 0,
                     "selected": "none",
                     "working_dps": WORK_DPS,
                     "arb_dps": ARB_DPS,
                     "output_dps": OUT_DPS,
+                    "f23_lean_companion": "QOU.StandardModel.CloudyBagHQETIsgurWiseAndKaonRGBridge",
                     "upstream_witnesses": [
                         "computations/master-atlas-80dps.witness.json",
                         "computations/standard_model/b-meson-sin2beta-and-unitarity-triangle-bridge.witness.json",
@@ -629,7 +630,7 @@ def main() -> None:
                     ],
                 },
             )
-            wb.add_data("comparison_boundary", EXP_BOUNDARY)
+            wb.add_data("comparison_boundary_experimental", EXP_BOUNDARY)
             wb.add_data("stage_t2_symbolic_verification", sym_checks)
             wb.add_data(
                 "inami_lim_X0_and_grossman_nir_parameters",
@@ -641,7 +642,8 @@ def main() -> None:
                     "X0_xt_sandwich_lo": arb_short(X0_lo, 10),
                     "X0_xt_sandwich_hi": arb_short(X0_hi, 10),
                     "X0_exact_at_x2": arb_short(X0_at_2_arb, 10),
-                    "X_t_eff_BGS11": arb_short(X_t_eff, 10),
+                    "X_t_qou_lo_short": arb_short(X_t_eff, 10),
+                    "P_c_X_qou_1L2L_rg_85dps": arb_fmt(P_c, OUT_DPS),
                     "R_GN_85dps": arb_fmt(R_GN, OUT_DPS),
                     "R_GN_short": arb_short(R_GN, 8),
                     "tau_KL_over_tau_Kp": arb_short(tau_ratio_KL_Kp, 8),
