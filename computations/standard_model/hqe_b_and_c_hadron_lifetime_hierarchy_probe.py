@@ -10,7 +10,8 @@ selected = "none"):
   - #18997 Heavy-Baryon HQET R(Lambda_c) Bridge: alpha_s(m_b), alpha_s(m_c),
            m_b^{pole,2L}, m_c^{pole,2L}, m_b^{MSbar}, m_c^{MSbar}, Koide m_tau
   - Wave-9 Heavy-Meson Leptonic HQET Bridge: bar_Lambda = M_B - m_b^{pole,2L},
-           Politzer-Wise f_B/f_D, FLAG f_B, f_D, f_{Bs}
+           Politzer-Wise f_B/f_D (drained to QOU Cloudy-Bag + 2L HQET f_B, f_D)
+  - Strangler F23 Heavy-Light Witness: zero-fit QOU f_B = 188.72 MeV, f_D = 209.84 MeV
   - #18969 Weak Running & Tau Lifetime Bridge: promoted sigma = -1 G_F,
            pure-QOU torus-link Plancherel M_W (F22 drained)
   - Wave-18 Bring-Curve CKM Bridge: Stage-3A & Stage-3D |V_cb|, |V_ud|, |V_us|, |V_ts|
@@ -184,12 +185,14 @@ def main() -> None:
 
     sym_checks = verify_stage_t2_symbolic()
 
-    # Load all 5 upstream merged witnesses
+    # Load all 6 upstream merged witnesses (including F23 QOU heavy-light decay constants)
     atlas_w = load_json("computations/master-atlas-80dps.witness.json")
     baryon_w = load_json("computations/standard_model/heavy-baryon-hqet-rlambdac-bridge.witness.json")
     meson_w = load_json("computations/standard_model/heavy-meson-leptonic-hqet-bridge.witness.json")
     wr_w = load_json("computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json")
     ckm_w = load_json("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json")
+    hl_w = load_json("computations/standard_model/qou-heavy-light-decay-constants-and-bag-factors.witness.json")
+    hl_exp = hl_w["data"]["qou_canonical_heavy_light_export_85dps"]
 
     q0_proton_str = atlas_w["data"]["anchors"]["q0_proton_80dps"]
 
@@ -236,8 +239,9 @@ def main() -> None:
     M_Bstar = flint.arb(EXP_BOUNDARY["M_Bstar_GeV"])
     M_D = flint.arb(EXP_BOUNDARY["M_D_GeV"])
     M_Bc = flint.arb(EXP_BOUNDARY["M_Bc_GeV"])
-    f_B = flint.arb(EXP_BOUNDARY["f_B_GeV"])
-    f_D = flint.arb(EXP_BOUNDARY["f_D_GeV"])
+    # First-principles QOU heavy-light decay constants (F23 drain: ZERO FLAG inputs for f_B, f_D!)
+    f_B = flint.arb(hl_exp["f_B_GeV"])
+    f_D = flint.arb(hl_exp["f_D_GeV"])
     f_Bc = flint.arb(EXP_BOUNDARY["f_Bc_GeV"])
     m_s = flint.arb(EXP_BOUNDARY["m_s_GeV"])
 
@@ -637,10 +641,20 @@ def main() -> None:
                 "computations/standard_model/heavy-meson-leptonic-hqet-bridge.witness.json",
                 "computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json",
                 "computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json",
+                "computations/standard_model/qou-heavy-light-decay-constants-and-bag-factors.witness.json",
             ],
         },
     )
     wb.add_data("comparison_boundary", EXP_BOUNDARY)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "citation_flag": "FLAG 2024 (Aoki et al., arXiv:2411.04268, comparison only for f_B, f_Bs, f_D; HPQCD for heavy-heavy f_Bc)",
+            "citation_hflav": "HFLAV 2024 heavy-hadron lifetime averages",
+            "citation_pdg": "PDG 2024 (Phys. Rev. D 110, 030001)",
+            **EXP_BOUNDARY,
+        },
+    )
     wb.add_data("stage_t2_symbolic_verification", sym_checks)
     wb.add_data(
         "qcd_wilson_coefficients_and_pauli_interference",
