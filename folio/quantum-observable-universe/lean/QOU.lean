@@ -3180,6 +3180,11 @@ import QOU.StandardModel.ColourScreeningTriality
 import QOU.StandardModel.ColourStringTensionValuation
 import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.ColourCharacterExpansionOrder
+import QOU.StandardModel.ColourPlaquetteWeightBridge
+import QOU.StandardModel.ColourStrongCouplingSeries
+import QOU.StandardModel.ColourTwistContentBridge
+import QOU.StandardModel.ColourHaarDegreeThree
+import QOU.StandardModel.ColourHaarLinkGluing
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
