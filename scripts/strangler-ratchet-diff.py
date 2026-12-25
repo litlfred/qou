@@ -107,7 +107,8 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
     if not p.exists():
         return None
     r = subprocess.run([sys.executable, str(p), "--check"], cwd=root,
-                       capture_output=True, text=True, timeout=600)
+                       capture_output=True, text=True,
+                       timeout=int(os.environ.get("STRANGLER_RATCHET_TIMEOUT", "1800")))
     if r.returncode not in (0, 1):
         # The ratchet itself failed (traceback, missing tool). Its silence is
         # not "no findings": an empty base would make every head finding new.
