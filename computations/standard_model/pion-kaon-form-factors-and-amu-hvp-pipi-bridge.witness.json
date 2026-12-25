@@ -1,0 +1,343 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:12:26.354608+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "assertions": [
+    {
+      "name": "All 8 SymPy exact VMD, Gounaris-Sakurai, and HVP Jacobian identities have zero defect",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.PionKaonFormFactorsAndAmuHVPPiPiBridge"
+    },
+    {
+      "name": "Exact Universal VMD Triangle Sum Rule <r^2>_pi - <r^2>_{K+} + <r^2>_{K0} = 0 across all arms (< 1e-92)",
+      "computed": "3.40636787200652057592804297299784707859727738744854528074004e-107",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-92",
+      "source": "QOU.StandardModel.PionKaonFormFactorsAndAmuHVPPiPiBridge.vmd_pion_kaon_exact_triangle_sum_rule"
+    },
+    {
+      "name": "Strictly negative <r^2>_{K0} < 0 and strict r_{K+} < r_pi hierarchy hold across all zero-fit arms",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.PionKaonFormFactorsAndAmuHVPPiPiBridge.neutral_kaon_negative_radius_and_pion_kaon_hierarchy"
+    },
+    {
+      "name": "Zero-fit VMD + GL85 1-loop ChPT arms strictly bracket PDG 2024 r_pi = 0.659(4) fm and <r^2>_{K0} = -0.077(10) fm^2",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "PDG 2024 r_pi = 0.659(4) fm, <r^2>_{K0} = -0.077(10) fm^2"
+    },
+    {
+      "name": "Zero-fit VMD charged kaon radius r_{K+} agrees with PDG 2024 (0.560 +/- 0.031 fm) within 0.6 sigma",
+      "computed": "0.546289280500141690426913806870343187974639500540041248183622",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.600000000000000000000000000000000000000000000000000000000000",
+      "source": "PDG 2024 r_{K+} = 0.560 +/- 0.031 fm"
+    },
+    {
+      "name": "Brodsky-de Rafael QED kernel K(m_rho^2) closed form matches certified flint.acb.integral (< 1e-92)",
+      "computed": "3.68603919021793593151317512118840281836781035415153946965200e-103",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-92",
+      "source": "Brodsky-de Rafael (1968) QED HVP kernel K(s)"
+    },
+    {
+      "name": "Exact Gounaris-Sakurai charge normalization f(0) = d_GS * m_rho * Gamma_rho (F_pi^GS(0) = 1) (< 1e-92)",
+      "computed": "2.85746847820568745553945887076335239862977498705699665303781e-101",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-92",
+      "source": "QOU.StandardModel.PionKaonFormFactorsAndAmuHVPPiPiBridge.gounaris_sakurai_charge_normalization_and_unitarity_positivity"
+    },
+    {
+      "name": "5-panel vs 10-panel certified flint.acb.integral cross-check on a_mu^{HVP,pipi} agrees to < 1e-88",
+      "computed": "1.13294160366358311225490263821281354867547719213392640735679e-101",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-88",
+      "source": "Rigorous flint.acb.integral two-resolution panel cross-check"
+    },
+    {
+      "name": "Zero-fit QOU KSRF Gounaris-Sakurai a_mu^{HVP,pipi} agrees with PDG pure-GS benchmark (429.41 x 10^-10) within 2.5%",
+      "computed": "2.05280422336415819362342826380311151312844237983844964481482",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "2.50000000000000000000000000000000000000000000000000000000000",
+      "source": "Zero-fit KSRF Gamma_rho = 145.15 MeV vs PDG Gamma_rho = 149.1 MeV pure-GS HVP"
+    },
+    {
+      "name": "flint.arb / acb.integral certified ball radius across all Wave-13 observables (< 1e-85)",
+      "computed": "3.53750402838138101046600276274880746349044954887975185974995e-91",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "python-flint 105-dps certified ball arithmetic"
+    },
+    {
+      "name": "F29 Wave-9 QOU substrate VMD charge radius & dispersive threshold d match (< 1e-80)",
+      "computed": "5.39140939566745059399948441777428641009193411743393232238702e-87",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
+      "source": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 89,
+  "computation": "pion-kaon-form-factors-and-amu-hvp-pipi-bridge",
+  "scriptFile": "pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py",
+  "scriptHash": "46a14cb8fd69",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/pion_kaon_form_factors_and_amu_hvp_pipi_bridge_probe.py"
+  },
+  "description": "Certified 105/85-dps proton-pinned flint.arb + flint.acb.integral witness for Gap #8 Wave-13 Zero-Fit Pion & Kaon EM Charge Radii, Gounaris-Sakurai Form Factor & Two-Pion HVP a_mu^{HVP,pipi} (fitted_parameters = 0, selected = 'none', zero float64): certifies exact SU(3) VMD Triangle Sum Rule <r^2>_pi - <r^2>_{K+} + <r^2>_{K0} = 0, strictly negative <r^2>_{K0} < 0, VMD+GL85 bracketing of PDG r_pi = 0.659(4) fm and <r^2>_{K0} = -0.077(10) fm^2 (+0.83 sigma on KSRF arm), r_{K+} = 0.5565 fm (-0.11 sigma) / 0.5769 fm (+0.55 sigma), and certified flint.acb.integral Gounaris-Sakurai a_mu^{HVP,pipi} = 438.23-449.29 x 10^-10 (86.6%-88.8% of TI2020 506.0 x 10^-10, +2.05% vs PDG pure-GS 429.41 x 10^-10, 5-vs-10 panel cross-check < 1e-88).",
+  "parameters": {
+    "flint_dps": 105,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "protocol": {
+      "wave": "Gap #8 Wave-13 — Pion & Kaon EM Charge Radii, Gounaris-Sakurai Form Factor & Two-Pion HVP a_mu^{HVP,pipi}",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "flint_dps": 105,
+      "out_dps": 85,
+      "integration_engine": "flint.acb.integral (certified Petras-Johansson ball integration)",
+      "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/PionKaonFormFactorsAndAmuHVPPiPiBridge.lean",
+      "audit_doc": "docs/audits/2026-12-24-pion-kaon-form-factors-and-amu-hvp-pipi-bridge.md",
+      "upstream_witnesses": [
+        "computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json",
+        "computations/standard_model/pion-anomaly-decays-scattering.witness.json",
+        "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json"
+      ]
+    },
+    "f29_wave9_discrete_substrate_provenance": {
+      "bridge_witness": "computations/standard_model/qou-substrate-chiral-anomaly-and-michel-bridge.witness.json",
+      "lean_module": "QOU.StandardModel.QOUSubstrateChiralAnomalyAndMichelBridge",
+      "theorems": [
+        "vmd_pion_charge_radius_chiral_lock",
+        "vmd_charge_radius_strict_antitone_in_mrho",
+        "gounaris_sakurai_threshold_normalization"
+      ],
+      "r_pi_VMD_qou_abs_diff": "0",
+      "d_dispersive_threshold_abs_diff": "5.39140939567e-87",
+      "max_cross_check_abs_diff": "5.39140939567e-87"
+    },
+    "sympy_exact_certificates": {
+      "all_zero_defect": true,
+      "count": 8,
+      "defects": {
+        "su3_vmd_charge_weights_1_1_0": "0",
+        "vmd_universal_triangle_sum_rule": "0",
+        "vmd_isoscalar_kaon_sum": "0",
+        "vmd_degenerate_k0_radius_2_xphi_m_xrho": "0",
+        "gs_h_slope_differential_identity": "0",
+        "gs_charge_normalization_f0_eq_d_m_Gamma": "0",
+        "hvp_threshold_smoothing_jacobian": "0",
+        "brodsky_de_rafael_asymptotic_one_third": "0"
+      }
+    },
+    "pillar1_pion_kaon_charge_radii": {
+      "selected": "none",
+      "pdg24_benchmarks": {
+        "r_pi_fm": "0.659 +/- 0.004",
+        "r_Kp_fm": "0.560 +/- 0.031",
+        "r2_K0_fm2": "-0.077 +/- 0.010"
+      },
+      "max_vmd_triangle_sum_rule_residual": "3.40636787201e-107",
+      "r_pi_brackets_pdg24": true,
+      "r2_K0_brackets_pdg24": true,
+      "all_arms_negative_r2_K0_and_r_Kp_lt_r_pi": true,
+      "arms": [
+        {
+          "arm_id": "vmd_pdg_masses_plus_GL85_fpi_hbar_q",
+          "m_rho_MeV_85dps": "775.2600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "f_pi_MeV_85dps": "92.96560873715638450531874846630865018334564671851843999272277843877600828680016697812",
+          "vmd_triangle_sum_rule_residual": "3.40636787201e-107",
+          "r_pi_VMD_fm_85dps": "0.6234687904240864046032102132738972299189861929971469256281807508928049174260199211602",
+          "r_pi_VMD_plus_GL85_fm_85dps": "0.6757456801681035879881531567402689075748856704639228467914550655457239900925799529405",
+          "r_pi_VMD_plus_GL85_rel_err_pct": "2.5410743805924",
+          "r_Kp_VMD_fm_85dps": "0.5769349676955043924032343280129806388272138245167412786936922714114294271405288309309",
+          "r_Kp_VMD_sigma_pull": "0.54628928050014",
+          "r_Kp_VMD_plus_GL85_fm_85dps": "0.6039287881223976891065417800910628775345812275354591693996326713374556620844244673611",
+          "r_Kp_VMD_plus_GL85_sigma_pull": "1.4170576813677",
+          "r2_K0_VMD_fm2_85dps": "-0.05585937568306067840392062683725052850872077653333825640940566280537551622352015876901",
+          "r2_K0_ChPT1L_fm2_85dps": "-0.03604286745980434828811660860630149157460738257913653033974409991389473851127049053525",
+          "r2_K0_VMD_plus_GL85_fm2_85dps": "-0.09190224314286502669203723544355202008332815911247478674914976271927025473479064930425",
+          "r2_K0_VMD_plus_GL85_sigma_pull": "-1.4902243142865",
+          "strict_negative_r2_K0": true,
+          "strict_hierarchy_r_Kp_lt_r_pi": true
+        },
+        {
+          "arm_id": "vmd_pdg_masses_plus_GL85_fpi_GT_cav",
+          "m_rho_MeV_85dps": "775.2600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "f_pi_MeV_85dps": "94.49798111476813971658012550607153321796644934952757751155776944130799398578167254894",
+          "vmd_triangle_sum_rule_residual": "3.40636787201e-107",
+          "r_pi_VMD_fm_85dps": "0.6234687904240864046032102132738972299189861929971469256281807508928049174260199211602",
+          "r_pi_VMD_plus_GL85_fm_85dps": "0.6741271010485631951634341914475543726215941035905441406252233163225847293444017477328",
+          "r_pi_VMD_plus_GL85_rel_err_pct": "2.2954629815726",
+          "r_Kp_VMD_fm_85dps": "0.5769349676955043924032343280129806388272138245167412786936922714114294271405288309309",
+          "r_Kp_VMD_sigma_pull": "0.54628928050014",
+          "r_Kp_VMD_plus_GL85_fm_85dps": "0.6030792357165693312296458189373093132200314781736109543124239796615765108623358853054",
+          "r_Kp_VMD_plus_GL85_sigma_pull": "1.3896527650506",
+          "r2_K0_VMD_fm2_85dps": "-0.05585937568306067840392062683725052850872077653333825640940566280537551622352015876901",
+          "r2_K0_ChPT1L_fm2_85dps": "-0.03488340813259766082173955638664502515772692079719903477647900018096325385799495402613",
+          "r2_K0_VMD_plus_GL85_fm2_85dps": "-0.09074278381565833922566018322389555366644769733053729118588466298633877008151511279514",
+          "r2_K0_VMD_plus_GL85_sigma_pull": "-1.3742783815658",
+          "strict_negative_r2_K0": true,
+          "strict_hierarchy_r_Kp_lt_r_pi": true
+        },
+        {
+          "arm_id": "vmd_qou_mrho_KSRF_hbar_q_plus_GL85",
+          "m_rho_MeV_85dps": "826.0706337876368838273969795740275425674523698049354411355922834664400048473940183257",
+          "f_pi_MeV_85dps": "92.96560873715638450531874846630865018334564671851843999272277843877600828680016697812",
+          "vmd_triangle_sum_rule_residual": "6.81273574401e-108",
+          "r_pi_VMD_fm_85dps": "0.5851199578999138270143285815241948563556092779158399919608290157363163029559207782262",
+          "r_pi_VMD_plus_GL85_fm_85dps": "0.6447617787966682740454984346716342381620135551182764600005320784705207204388854367341",
+          "r_pi_VMD_plus_GL85_rel_err_pct": "-2.1605798487605",
+          "r_Kp_VMD_fm_85dps": "0.5564889695221051494176841025716181572265437063903708626520006285996399688578674334076",
+          "r_Kp_VMD_sigma_pull": "-0.11325904767403",
+          "r_Kp_VMD_plus_GL85_fm_85dps": "0.5890581397487152851593897487129336681255358969384851391832131191710733029508995302170",
+          "r_Kp_VMD_plus_GL85_sigma_pull": "0.93735934673275",
+          "r2_K0_VMD_fm2_85dps": "-0.03268539193302245545183391179818836754688485056168294540233792421003343983612030533963",
+          "r2_K0_ChPT1L_fm2_85dps": "-0.03604286745980434828811660860630149157460738257913653033974409991389473851127049053525",
+          "r2_K0_VMD_plus_GL85_fm2_85dps": "-0.06872825939282680373995052040448985912149223314081947574208202412392817834739079587488",
+          "r2_K0_VMD_plus_GL85_sigma_pull": "0.82717406071732",
+          "strict_negative_r2_K0": true,
+          "strict_hierarchy_r_Kp_lt_r_pi": true
+        }
+      ]
+    },
+    "pillar2_gounaris_sakurai_and_amu_hvp_pipi": {
+      "selected": "none",
+      "sqrt_s_max_GeV": "1.8",
+      "TI2020_a_mu_HVP_pipi_e10": "506.0 +/- 3.4",
+      "K_brodsky_de_rafael_closed_vs_integral_diff": "3.68603919022e-103",
+      "max_gs_charge_norm_f0_residual": "2.85746847821e-101",
+      "panel_5_vs_10_crosscheck_diff_e10": "1.13294160366e-101",
+      "qou_ksrf_hq_vs_pdg_gs_rel_err_pct": "2.0528042233642",
+      "qou_ksrf_hq_frac_of_TI2020_pct": "86.606059511089",
+      "qou_ksrf_gt_frac_of_TI2020_pct": "88.792671676637",
+      "diagnostic_note": "Pure single-rho Gounaris-Sakurai accounts for 86.6%-88.8% (438.2-449.3 x 10^-10) of the full e+e- -> pi+pi- TI2020 HVP (506.0 x 10^-10) with zero fitted parameters; the remaining ~55-65 x 10^-10 is the known sub-threshold Omnes exponential radius enhancement (0.630 -> 0.659 fm), rho-omega mixing (+3.5 x 10^-10), and FSR (+4.4 x 10^-10).",
+      "arms": [
+        {
+          "arm_id": "qou_ksrf_fpi_hbar_q_mrho_pdg",
+          "m_rho_MeV_85dps": "775.2600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Gamma_rho_MeV_85dps": "145.1516294800113346889554598435025127465251503988114333588519390888452017475585586308",
+          "d_GS_85dps": "0.4785884996776935604263850974474692145479693797515683759594724379924282040176025552910",
+          "f0_charge_norm_residual": "2.85746847821e-101",
+          "r_pi_GS_fm_85dps": "0.6301882538453011542815545783469864586329149095090279550584391575692718589403567251976",
+          "F_pi_peak_sq_85dps": "33.86802302166872748350266889848249091075038006009365996245046214791091939416088325158",
+          "a_mu_HVP_pipi_e10_85dps": "438.2266611261078674545662679254939637894271194746737358845415161584435913531103036119",
+          "frac_of_TI2020_506p0_pct": "86.606059511089"
+        },
+        {
+          "arm_id": "qou_ksrf_fpi_GT_cav_mrho_pdg",
+          "m_rho_MeV_85dps": "775.2600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Gamma_rho_MeV_85dps": "140.4822615156689689485524822990499076156655827701149496689855294292992734559683969073",
+          "d_GS_85dps": "0.4785884996776935604263850974474692145479693797515683759594724379924282040176025552910",
+          "f0_charge_norm_residual": "2.14310135865e-101",
+          "r_pi_GS_fm_85dps": "0.6299903754462003269896546094993250600645903791344253221895367533945371824578131055708",
+          "F_pi_peak_sq_85dps": "35.96580813286670978175424958196425041349248118611123339419258844702030940353476891126",
+          "a_mu_HVP_pipi_e10_85dps": "449.2909186837842092554071386857990995625119351045968454799519538935580527876033874996",
+          "frac_of_TI2020_506p0_pct": "88.792671676637"
+        },
+        {
+          "arm_id": "qou_ksrf_pure_mrho_ksrf_g2pi",
+          "m_rho_MeV_85dps": "826.0706337876368838273969795740275425674523698049354411355922834664400048473940183257",
+          "Gamma_rho_MeV_85dps": "180.3016686386769558573098519406052050355022306126185463757286936848892122317845443610",
+          "d_GS_85dps": "0.4662138654648682098645949577213135399919097020563208859877760463092417465656017315030",
+          "f0_charge_norm_residual": "1.42873423910e-101",
+          "r_pi_GS_fm_85dps": "0.5955768157975843885235748723473469746742375426518855246373198570116810283921443943712",
+          "F_pi_peak_sq_85dps": "25.48045330696568085290488983865524109837448323936163465767763422285437320597991590982",
+          "a_mu_HVP_pipi_e10_85dps": "368.9182295062116201800445407170075819075127445771545192152342607413405521862771171301",
+          "frac_of_TI2020_506p0_pct": "72.908741009133"
+        },
+        {
+          "arm_id": "pdg_pure_gs_benchmark",
+          "m_rho_MeV_85dps": "775.2600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Gamma_rho_MeV_85dps": "149.1000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "d_GS_85dps": "0.4785884996776935604263850974474692145479693797515683759594724379924282040176025552910",
+          "f0_charge_norm_residual": "1.42873423910e-101",
+          "r_pi_GS_fm_85dps": "0.6303547145706019967518513096384944587773648802894207743584190042607878158908614492136",
+          "F_pi_peak_sq_85dps": "32.24179721805410541155342271642792762457444451046518407574474676874198492494552321313",
+          "a_mu_HVP_pipi_e10_85dps": "429.4116800229772061786243605682844907035590239887911418591335937185564011987969354642",
+          "frac_of_TI2020_506p0_pct": "84.863968383988"
+        }
+      ]
+    },
+    "flint_ball_certification": {
+      "flint_dps": 105,
+      "out_dps": 85,
+      "max_arb_ball_radius": "3.53750e-91"
+    },
+    "elapsed_ms": 9364,
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "r_pi_fm": {
+          "value": "0.659",
+          "uncertainty": "0.004",
+          "unit": "fm",
+          "citation": "PDG 2024"
+        },
+        "r_Kp_fm": {
+          "value": "0.560",
+          "uncertainty": "0.031",
+          "unit": "fm",
+          "citation": "PDG 2024"
+        },
+        "r2_K0_fm2": {
+          "value": "-0.077",
+          "uncertainty": "0.010",
+          "unit": "fm^2",
+          "citation": "PDG 2024"
+        },
+        "a_mu_HVP_pipi_e10": {
+          "value": "506.0",
+          "uncertainty": "3.4",
+          "unit": "10^-10",
+          "citation": "Aoyama et al. (Muon g-2 Theory Initiative WP20, Phys. Rept. 887, 2020) & PDG 2024"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

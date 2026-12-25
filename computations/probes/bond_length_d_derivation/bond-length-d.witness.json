@@ -3,7 +3,7 @@
  "prereg": "PREREGISTRATION.md",
  "lambda_pi_fm": "1.413816931",
  "q0_sq": "1.23205245416676",
- "d_star_R2": "1.47461981290173",
+ "d_star_R2": "1.47461981290173080245858793475",
  "d_star_per_k": {
   "1": "6.0",
   "2": "1.4746198",
@@ -94,5 +94,10 @@
   "P5_scan_min_within_10pct_of_1p5": true
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-22T17:44:52.495915+00:00",
+ "scriptFile": "bond_length_d_probe.py",
+ "scriptHash": "be5f0b4790f6",
+ "commitSha": "cc3b747a5d397ddf3ceb0dd8bc15dbdc48388066"
 }

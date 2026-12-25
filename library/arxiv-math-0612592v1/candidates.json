@@ -21,11 +21,12 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 1,
+  "candidates": 2,
   "by_kind": {
-   "proposition": 1
+   "proposition": 1,
+   "theorem": 1
   },
-  "formalization_candidates": 1,
+  "formalization_candidates": 2,
   "by_domain": {
    "math": 1
   },
@@ -68,6 +69,23 @@
     "folio/quantum-observable-universe/lean/QOU/Mathlib/QAlienBridgeEquation.lean:conjDeriv_apply"
    ],
    "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "3.4",
+   "name": "The irreducible q-difference modules E(cz^{t/n})",
+   "statement": "Let K = C({z}), 0 < |q| < 1, (t,n) = 1 and |q|^{1/n} < |c| <= 1. The module E(cz^{t/n}) is pure, irreducible and has slope t/n. E(c_1 z^{t/n}) and E(c_2 z^{t/n}) are isomorphic if and only if c_1^n = c_2^n. Every irreducible q-difference module over K is isomorphic to some E(cz^{t/n}).",
+   "section_file": "sections/sec-002-towards-a-classification-of-modules.md",
+   "section_title": "Towards a classification of modules",
+   "pages": "5-9",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
   }
  ]
 }

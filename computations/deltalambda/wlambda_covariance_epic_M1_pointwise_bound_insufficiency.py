@@ -44,7 +44,7 @@ from __future__ import annotations
 import mpmath as mp
 from _m1_io_constants import M_INF  # single source; do NOT re-copy the literal
 
-mp.mp.dps = 30
+_WORK_DPS = 30
 
 
 def gA(k):
@@ -82,6 +82,11 @@ def U_and_V(theta):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     print(f"# Pointwise-bound insufficiency test for C_A; dps={mp.mp.dps}; NO float64")
     print("# U = Sum w |J| (what ANY pointwise |E|<=eps bound multiplies); V = Sum w J^2 = V_A")
     print("# If U/V ~ sqrt(theta), a pointwise eps ~ K theta^{-1/2} yields only an O(1) RELATIVE")

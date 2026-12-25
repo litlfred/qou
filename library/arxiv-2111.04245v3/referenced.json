@@ -1,0 +1,115 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Twisted Segre products",
+    "version": "v3",
+    "document_number": "arXiv:2111.04245v3",
+    "date": "2022-08-04",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-2111.04245v3.pdf",
+    "sha256": "a54e4e7c40c4051275a8586f3c05cd08b757c0fdc94ef3cec0a676d41cdeb070",
+    "bytes": 308908,
+    "mtime": "2026-12-25T14:06:32Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2. Preliminaries",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "3. Twisted Segre products",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "4. Quotient categories of twisted Segre products",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "4.1. Densely graded algebras",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "4.2. Dade's Theorem for densely bigraded algebras",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "4.3. Smash products",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "4.4. Twisted Segre products of Koszul AS-regular algebras",
+      "page": 11
+    },
+    {
+      "level": 1,
+      "title": "5. Twisted Segre products of quadratic algebras",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "6. Twisted Segre products of k[u,v] and k[x,y]",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "6.1. Twisting maps",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "6.2. Diagonal twisting maps",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "6.3. Defining relations",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "title": "6.4. Stable categories of graded maximal Cohen-Macaulay modules",
+      "page": 18
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgments",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 22
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/2111.04245"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'). Licence not established: export.arxiv.org is blocked by this session's network policy, and the PDF carries no licence notice. Copy held in litlfred/qou-private."
+  }
+}

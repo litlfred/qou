@@ -1,0 +1,201 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T11:56:21.282948+00:00",
+  "commitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
+  "assertions": [
+    {
+      "name": "sympy_exact_11_h5_representation_and_crossword_checks",
+      "computed": "11",
+      "expected": "11",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F15F16BringH5YukawaAndJucysMurphyUniqueness + explicit 4x4 Seminormal H_5(q) generators T_1..T_4"
+    },
+    {
+      "name": "flint_vs_mpmath_37_quantities_rel_diff_below_1e_100",
+      "computed": "3.3422188715505e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual-engine 115-dps FLINT arb vs 110-dps mpmath across all 37 H_5(q) / F15 / F16 / F11 / N5 / N64 quantities"
+    },
+    {
+      "name": "max_crossword_and_hook_identity_residual_below_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F15F16BringH5YukawaAndJucysMurphyUniqueness.f15_f16_f11_n5_n64_cross_word_master_lock"
+    },
+    {
+      "name": "max_flint_arb_rel_radius_below_1e_100",
+      "computed": "7.104383792e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "python-flint 115-dps certified interval radius across all 37 observables"
+    },
+    {
+      "name": "h5_axial_increments_strictly_increasing_and_convex",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F15F16BringH5YukawaAndJucysMurphyUniqueness.h5_axial_increments_strictly_increasing_and_convex"
+    },
+    {
+      "name": "h5_w4_jm_spectrum_gaps_and_traces_strictly_ordered",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F15F16BringH5YukawaAndJucysMurphyUniqueness.h5_w4_jm_spectrum_strictly_separated_and_ordered"
+    },
+    {
+      "name": "h5_all_5_hooks_casimir_strictly_ordered_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F15F16BringH5YukawaAndJucysMurphyUniqueness.h5_all_five_hooks_strict_casimir_ordering"
+    },
+    {
+      "name": "f15_yukawa_rung_hierarchy_and_f11_bar_defect_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F15F16BringH5YukawaAndJucysMurphyUniqueness.f15_f16_cross_word_strict_positivity_and_hierarchy"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 58,
+  "computation": "f15-f16-bring-h5-yukawa-jucys-murphy",
+  "scriptFile": "f15_f16_bring_h5_yukawa_jucys_murphy_probe.py",
+  "scriptHash": "a1f8e09ce779",
+  "scriptCommitSha": "5acef36932dd59f89cb7b0e5b68ab5ac9290660a",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f15_f16_bring_h5_yukawa_jucys_murphy_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f15_f16_bring_h5_yukawa_jucys_murphy_probe.py"
+  },
+  "description": "115/85-dps dual python-flint (arb) + mpmath + exact SymPy 4x4 H_5(q) representation witness for F15 (Yukawa chirality sandwich) + F16 (Jucys-Murphy tower uniqueness) and complete F15-F16-F11-N5-N64 cross-word master lock on Bring's H_5(q).",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.F15F16BringH5YukawaAndJucysMurphyUniqueness",
+    "honest_root_status": {
+      "F15": "SHARPLY_NARROWED_AND_ALGEBRAICALLY_LOCKED_TO_F16_F11_N5_N64_READING_STILL_OPEN",
+      "F16": "SHARPLY_NARROWED_AND_TOWER_UNIQUE_IN_RELATIVE_CENTRALIZER_READING_STILL_OPEN",
+      "proved_unconditionally": "Exact H_5(q) axial-increment convexity in N64 |Q|; explicit 4x4 Seminormal H_5(q) matrix certification of J_2..J_5 on Bring's W_4 = (4,1); exact Schur centrality of Z_5; exact multiplicity-free relative-centralizer affine uniqueness of J_k - 1 across H_2 -> H_3 -> H_4 -> H_5 with unified gap Delta_k^JM = q^{k-3} W_FG(k-1); exact q^2-geometric separation of all 5 H_5(q) hook irreps; and complete F15-F16-F11-N5-N64 cross-word master lock.",
+      "remaining_honest_reading_boundary": "Physical identification asserting why nature's Yukawa vertex and quark-mass splitting channels select the Specht chirality sandwich Y_{2k}(q) (F15) and Jucys-Murphy tower differences J_k - 1 (F16) rather than an alternative scalar element of the relative centralizer Z_{(k-1,1)}(H_{k-1}(q)) (isolated in Lean structure F15F16VertexDictionaryReadingPremise, zero global instances)."
+    },
+    "sympy_exact_checks": {
+      "burnside_120_and_hook_pascal_16": true,
+      "axial_increments_and_second_diffs_in_bulkGap": true,
+      "h5_w4_4x4_hecke_quadratic_relations": true,
+      "h5_w4_4x4_braid_relations": true,
+      "h5_w4_4x4_far_commutativity": true,
+      "h5_w4_4x4_jucys_murphy_exact_diagonals": true,
+      "h5_w4_4x4_jucys_murphy_pairwise_commutativity": true,
+      "h5_w4_4x4_casimir_Z5_schur_centrality": true,
+      "h5_w4_4x4_J5_relative_centralizer_of_H4": true,
+      "h5_all_5_hooks_geometric_casimir_separation": true,
+      "f15_f16_f11_n5_n64_crossword_master_lock_k1_to_6": true
+    },
+    "h5_axial_increments_and_bulk_gap_85dps": {
+      "N64_bulk_gap_Q": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "qInt2_minus_qInt1": "1.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qInt3_minus_qInt2": "1.032809341825399689649527357585525493878973212229373192272018370950668252138221762456",
+      "qInt4_minus_qInt3": "1.065976202675419172358549453418941933596114117872876908398949068903313891060128861815",
+      "qInt5_minus_qInt4": "1.110758864118957083199864463897571207868120223636767656358331956681201634031139455236"
+    },
+    "h5_w4_jucys_murphy_spectrum_and_gaps_85dps": {
+      "jm_leg_q_inv2_minus_1": "-0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459700",
+      "jm_arm1_q2_minus_1": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "jm_arm2_q4_minus_1": "0.5179532498183459375471101827762736396207805095131552131206164135350417518304223629966",
+      "jm_arm3_q6_minus_1": "0.8701980267491080179993308838982099140984948076439580951324782810992489267217005096322",
+      "Delta3_JM_eq_WFG2": "0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039",
+      "Delta4_JM_eq_q_Y2": "0.7062994954525878794148953606345215147022479717166489055679525428470355009922775089666",
+      "Delta5_JM_eq_q2_WFG4": "1.058544272383349959867116061756457789179962269847451787579814410411242675883555655602",
+      "tr_W4_J2_minus_1": "0.5078111168660498519416283627486606794675768065475057120025246491898583394305239990318",
+      "tr_W4_J3_minus_1": "1.079612708169213864496239701229935589009774979739816535277183623925373784029782628357",
+      "tr_W4_J4_minus_1": "1.717758280751557951225766071592509318258588364466774828926374978857338681220690089655",
+      "tr_W4_J5_minus_1": "2.422247834613082112130207473836381867214016960728380592950098713985753031003246382927"
+    },
+    "h5_all_5_hooks_casimir_Z5_85dps": {
+      "Z5_hook_5": "2.924385799368295637897109638722435320951705922802075288301652716486997750824834156576",
+      "Z5_hook_4_1_Bring_W4": "1.431857485099975944948460402351871863487489277870619417289045491489580958921060774993",
+      "Z5_hook_3_1_1_self_bar": "0.2204412753268982449604332529939014512324483022231506737932318224398058054602062194144",
+      "Z5_hook_2_1_1_1": "-0.7628092394349569988450234367819243074879054550573621019787011345034856531676725218955",
+      "Z5_hook_1_1_1_1_1": "-1.560868211223481022421104403104311984902932287689337718804434393661497725326648362604"
+    },
+    "f15_f16_f11_n5_n64_crossword_lock_85dps": {
+      "F11_c10_eq_qInt3_sq": "9.264147483859420234362452588671289761000662262936656782829182619295096085829144121778",
+      "F11_bar_defect_g2_minus_gbar2": "17.32570288570462646397310199994034505897794233532707670564867716855920312403957581517",
+      "F16_tr_21_J2_minus_1_eq_Q_Q_plus_4": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "F15_Y2_q0": "0.6363181294019515139253712488142545739471077114432856525408475083536769452157110667038",
+      "F15_Y4_q0": "1.300447311660569032485978462245155564131060407647982728939733948094067426803964051836",
+      "F15_Y6_q0": "2.021414115308180996096770685798929850269211293014956751492724838016848421494886861203",
+      "F15_Y8_Higgs_q0": "2.830729265810035768513851008853078907719856990414616485058166704888615382471130726358",
+      "N5_WFG5_q0": "1.091387012864929717055132249115480620271302912384958173558037893635091527885714149470",
+      "N5_WFG8_q0": "1.870188586255837843387140511299067074948094592442937993907717428676151085370101027988"
+    },
+    "precision": {
+      "work_dps": 110,
+      "flint_dps": 115,
+      "output_dps": 85,
+      "max_flint_vs_mpmath_rel_diff": "3.3422188715505e-104",
+      "max_identity_residual": "0",
+      "max_arb_rel_radius": "7.104383792e-115"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "provenance_note": "All published flavour/mass measurements are strictly isolated here for post-hoc context and NEVER enter any algebraic theorem, numerical parameter, or witness assertion. F15 and F16 remain honestly open as an explicit physical vertex-dictionary Reading (why physical Yukawa couplings and quark-mass splittings read the Specht chirality sandwich Y_{2k}(q) and Jucys-Murphy tower differences J_k - 1), while their algebraic uniqueness on Bring's H_5(q) tower and cross-word lock to F11, N5, and N64 are proved unconditionally over every strictly ordered commutative ring.",
+      "citations": [
+        {
+          "id": "PDG_2024_Quarks_Leptons_CKM",
+          "reference": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+          "context_benchmarks": {
+            "c10_classical_GJ_limit_3_sq": "9",
+            "PDG_2024_V_us": "0.22431 +/- 0.00085",
+            "PDG_2024_V_cb": "0.0411 +/- 0.0012",
+            "PDG_2024_V_ub": "0.00382 +/- 0.00020",
+            "PDG_2024_V_td": "0.00858 +/- 0.00019",
+            "PDG_2024_ratio_Vtd_over_Vub": "2.25 +/- 0.13"
+          }
+        },
+        {
+          "id": "Murphy_1983_Dipper_James_1986",
+          "reference": "G. E. Murphy, J. Algebra 81, 258 (1983); R. Dipper and G. James, Proc. LMS s3-52, 20 (1986)",
+          "context": "Seminormal representation theory and Jucys-Murphy centralizer towers of Iwahori-Hecke algebras H_n(q)."
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

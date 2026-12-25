@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/def-positron-knot",
-    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
+    "papers/quantum-observable-universe/blocks/sec-particle-knot-notation"
   ],
   "cites": [
     "references/kazhdan-lusztig1979"
@@ -34,7 +34,7 @@
   "defines": [
     "breit-wheeler-pair-production"
   ],
-  "leanRef": "qou:QOU.MassTheory.BreitWheelerPairProduction",
+  "leanRef": "qou:QOU.Archimedean.breitWheeler_channels",
   "text": "breit-wheeler-pair-production.md",
   "leanSource": "breit-wheeler-pair-production.lean",
   "provenance": "authored"

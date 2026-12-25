@@ -1,5 +1,6 @@
 import QOU.VariationalBicomplex.HelmholtzFromComplement
 import Mathlib.LinearAlgebra.Projection
+import Mathlib.LinearAlgebra.BilinearMap
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
@@ -97,45 +98,73 @@ end Weyl
 section Inner
 
 variable {R L G : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [Group G]
-  (ρ : G →* Module.End R (L →ₗ[R] L)) (I : (G → Module.End R (L →ₗ[R] L)) →
+
+/-- A function `w : L → L` with its linearity, bundled as an element of `End(L)`. -/
+def IsLinearEndo.toLin {w : L → L} (hw : IsLinearEndo R w) : L →ₗ[R] L where
+  toFun := w
+  map_add' := hw.1
+  map_smul' := hw.2
+
+@[simp] lemma IsLinearEndo.coe_toLin {w : L → L} (hw : IsLinearEndo R w) :
+    ⇑hw.toLin = w := rfl
+
+/-- `[ad x, w]` on `End(L)`, bundled: the linear map whose function is `adActL x w`. -/
+def adActLin (x : L) (w : L →ₗ[R] L) : L →ₗ[R] L :=
+  (isLinearEndo_adActL (R := R) x (w := ⇑w) ⟨w.map_add, w.map_smul⟩).toLin
+
+@[simp] lemma coe_adActLin (x : L) (w : L →ₗ[R] L) : ⇑(adActLin x w) = adActL x ⇑w := rfl
+
+variable (ρ : G →* Module.End R (L →ₗ[R] L)) (I : (G → Module.End R (L →ₗ[R] L)) →
     Module.End R (L →ₗ[R] L)) (p₀ : Module.End R (L →ₗ[R] L))
 
-/-- **Weyl's trick gives an inner-derivation averaging** (conditional on `hbicomm`). -/
+/-- **Weyl's trick gives an inner-derivation averaging** (conditional on `hbicomm`).
+The averaging `π` is `weylProj` read on a linear endomorphism given as a function
+with its linearity. -/
 def innerAveraging_of_weyl
     (hnorm : ∀ f, I (fun _ => f) = f)
     (hleft : ∀ F h, I (fun g => F (h * g)) = I F)
     (hcomp : ∀ a b F, I (fun g => a * F g * b) = a * I F * b)
     (hstab : ∀ g, p₀ * ρ g * p₀ = ρ g * p₀)
     (hrange : ∀ w, IsInnerDerivation (p₀ w))
-    (hfix : ∀ w, IsInnerDerivation w → p₀ w = w)
+    (hfix : ∀ w : L →ₗ[R] L, IsInnerDerivation w → p₀ w = w)
     (hbicomm : ∀ T : Module.End R (L →ₗ[R] L), (∀ g, ρ g * T = T * ρ g) →
-      ∀ x w, T (adActL x w) = adActL x (T w)) :
+      ∀ x w, T (adActLin x w) = adActLin x (T w)) :
     InnerAveraging R L where
-  π := weylProj ρ I p₀
-  inner w := by
-    have := congrArg (fun T => T w) (p0_comp_weylProj hcomp hstab)
+  π w hw := weylProj ρ I p₀ hw.toLin
+  add v w hv hw := by
+    have e : (hv.add hw).toLin = hv.toLin + hw.toLin := LinearMap.ext fun _ => rfl
+    rw [e, map_add]; rfl
+  smul r w hw := by
+    have e : (hw.smul r).toLin = r • hw.toLin := LinearMap.ext fun _ => rfl
+    rw [e, map_smul]; rfl
+  inner w hw := by
+    have := congrArg (fun T => T hw.toLin) (p0_comp_weylProj hcomp hstab)
     simp only [Module.End.mul_apply] at this
     rw [← this]; exact hrange _
-  fix w hw := by
-    have := congrArg (fun T => T w) (weylProj_comp_p0 hnorm hcomp hstab)
+  fix w hw hinn := by
+    have := congrArg (fun T => T hw.toLin) (weylProj_comp_p0 hnorm hcomp hstab)
     simp only [Module.End.mul_apply] at this
-    rw [hfix w hw] at this; exact this
-  equiv x w := hbicomm _ (weylProj_equivariant hleft hcomp) x w
+    rw [hfix hw.toLin hinn] at this; rw [this]; rfl
+  equiv x w hw := by
+    have e : (isLinearEndo_adActL x hw).toLin = adActLin x hw.toLin := LinearMap.ext fun _ => rfl
+    show ⇑(weylProj ρ I p₀ (isLinearEndo_adActL x hw).toLin) = _
+    rw [e, hbicomm _ (weylProj_equivariant hleft hcomp) x hw.toLin, coe_adActLin]
 
 /-- **`H² = 0` from Weyl's averaging**, conditional on `hbicomm`. -/
-theorem h2_vanishes_of_weyl (B : L ≃ₗ[R] Module.Dual R L)
-    (hinv : IsAdInvariant (B : L →ₗ[R] Module.Dual R L)) (hsym : ∀ x y, B x y = B y x)
+theorem h2_vanishes_of_weyl (B : L → L → R) (hB : IsBilinear B) (Binv : (L → R) → L)
+    (hleft' : ∀ x, Binv (B x) = x) (hright : ∀ f, IsLinearFunctional f → B (Binv f) = f)
+    (hinv : IsAdInvariant B) (hsym : ∀ x y, B x y = B y x)
     (hobs : AdObservable L)
     (hnorm : ∀ f, I (fun _ => f) = f)
     (hleft : ∀ F h, I (fun g => F (h * g)) = I F)
     (hcomp : ∀ a b F, I (fun g => a * F g * b) = a * I F * b)
     (hstab : ∀ g, p₀ * ρ g * p₀ = ρ g * p₀)
     (hrange : ∀ w, IsInnerDerivation (p₀ w))
-    (hfix : ∀ w, IsInnerDerivation w → p₀ w = w)
+    (hfix : ∀ w : L →ₗ[R] L, IsInnerDerivation w → p₀ w = w)
     (hbicomm : ∀ T : Module.End R (L →ₗ[R] L), (∀ g, ρ g * T = T * ρ g) →
-      ∀ x w, T (adActL x w) = adActL x (T w)) :
-    ∀ ω : L →ₗ[R] Module.Dual R L, IsAltCocycle2 ω → IsCoboundary2 ω :=
-  h2_vanishes_of_averaging B hinv hsym
+      ∀ x w, T (adActLin x w) = adActLin x (T w)) :
+    ∀ ω : L → L → R, IsBilinear ω → IsAltCocycle2 ω → IsCoboundary2 ω :=
+  h2_vanishes_of_averaging B hB Binv hleft' hright hinv hsym
     (innerAveraging_of_weyl ρ I p₀ hnorm hleft hcomp hstab hrange hfix hbicomm) hobs
 
 end Inner
@@ -146,8 +175,9 @@ inner derivations, and `p₀` fixes inner derivations and lands in them, then
 theorem hstab_of_preserves {R L G : Type*} [CommRing R] [LieRing L] [LieAlgebra R L] [Group G]
     (ρ : G →* Module.End R (L →ₗ[R] L)) (p₀ : Module.End R (L →ₗ[R] L))
     (hrange : ∀ w, IsInnerDerivation (p₀ w))
-    (hfix : ∀ w, IsInnerDerivation w → p₀ w = w)
-    (hpres : ∀ g w, IsInnerDerivation w → IsInnerDerivation (ρ g w)) (g : G) :
+    (hfix : ∀ w : L →ₗ[R] L, IsInnerDerivation w → p₀ w = w)
+    (hpres : ∀ (g : G) (w : L →ₗ[R] L), IsInnerDerivation w → IsInnerDerivation (ρ g w))
+    (g : G) :
     p₀ * ρ g * p₀ = ρ g * p₀ := by
   ext w : 1
   simp only [Module.End.mul_apply]
@@ -179,7 +209,7 @@ is needed. Over a field a complement always exists (`Submodule.exists_isCompl`).
 theorem exists_inner_projection
     (hc : ∃ Q : Submodule K (L →ₗ[K] L), IsCompl (innerDerivations (K := K) (L := L)) Q) :
     ∃ p₀ : Module.End K (L →ₗ[K] L), (∀ w, IsInnerDerivation (p₀ w)) ∧
-      ∀ w, IsInnerDerivation w → p₀ w = w := by
+      ∀ w : L →ₗ[K] L, IsInnerDerivation w → p₀ w = w := by
   obtain ⟨Q, hQ⟩ := hc
   refine ⟨(innerDerivations (K := K) (L := L)).subtype ∘ₗ
       Submodule.linearProjOfIsCompl _ Q hQ, fun w => ?_, fun w hw => ?_⟩

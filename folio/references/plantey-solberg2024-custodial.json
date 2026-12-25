@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "plantey-solberg2024-custodial",
+  "type": "article-journal",
+  "title": "Representation-theoretical characterization of canonical custodial symmetry in NHDM potentials",
+  "author": [
+    {
+      "family": "Plantey",
+      "given": "R."
+    },
+    {
+      "family": "Solberg",
+      "given": "M. Aa."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": 1006,
+  "page": "116650",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.nuclphysb.2024.116650",
+  "URL": "https://arxiv.org/abs/2407.05085",
+  "note": "arXiv:2407.05085v3. SO(4)_C = (SU(2)_L x SU(2)_R)/Z2 acting on bidoublets, broken to custodial SO(3)_C. ACCESS: open access, CC BY 4.0 (SCOAP3), licence line on page 1 of the owner-supplied PDF, read 2026-12-13. Citation only here. Cited by def:higgs-bidoublet-vacuum."
+}

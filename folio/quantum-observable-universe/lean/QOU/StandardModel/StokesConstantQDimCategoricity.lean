@@ -47,14 +47,14 @@ open Finset
 /-- The **quantum integer** `[n]_q = ∑_{i<n} qⁱ = 1 + q + ⋯ + q^{n-1}`.  Mirrors
 the corpus `QOU.MathlibExt.qInt` (`QIntegerFactorial.lean`); reproduced locally
 so this refutation verifies against Mathlib alone. -/
-abbrev qIntGeo {K : Type*} [Field K] (q : K) (n : ℕ) : K :=
+abbrev qIntGeo {K : Type*} [CommRing K] (q : K) (n : ℕ) : K :=
   QOU.QInteger.qIntGeo q n
 
 /-! ## 1. The `q = 1` vacuity engine — every integer is a `q=1` quantum integer -/
 
 section Vacuity
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **`q = 1` quantum-integer spectrum is all of `ℕ`.**  `[n]_q|_{q=1} = n`.
 This is the vacuity engine: since *every* natural number `n` equals `[n]_1`, a
@@ -124,7 +124,8 @@ theorem qIntPoly_coeff_nonneg (n k : ℕ) : 0 ≤ (qIntPoly n).coeff k := by
   rw [qIntPoly_coeff]; split <;> norm_num
 
 /-- The GGM `4₁` Stokes **descendant series** (leading terms, exact integers):
-`1 − 8q̃ − 9q̃² + 18q̃³ + 46q̃⁴`. -/
+`1 − 8q̃ − 9q̃² + 18q̃³ + 46q̃⁴`. The full series, with the same negative coefficient, is
+`(stokesPlus ℤ).m00` (`QOU.Nuclear.FourOneIndexStokes`, `stokes_ne_of_nonneg`). -/
 noncomputable def stokesDesc : Polynomial ℤ :=
   1 - C 8 * X - C 9 * X ^ 2 + C 18 * X ^ 3 + C 46 * X ^ 4
 

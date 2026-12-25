@@ -43,6 +43,91 @@ impl Default for PrecisionConfig {
     }
 }
 
+impl PrecisionConfig {
+    /// Configuration whose working precision is exactly `work_dps` decimal digits (no clamp).
+    /// Used for the elevated-precision derivative passes, which can exceed `250` digits.
+    pub fn exact_work_dps(work_dps: usize) -> Self {
+        let bits = ((work_dps as u32) * 3322).div_ceil(1000) + 16;
+        Self {
+            output_dps: work_dps,
+            work_dps,
+            prec_bits: bits,
+        }
+    }
+}
+
+/// One elevated-precision derivative pass: working digits `dps`, relative step `h = |x| 10^-k`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct DerivPass {
+    pub dps: usize,
+    pub k: u32,
+}
+
+/// The two derivative passes that certify every one of `output_dps` serialized digits.
+///
+/// A 4th-order central stencil has truncation `O(h^4) = 10^-4k` and rounding
+/// `O(10^-dps / h) = 10^-(dps-k)`; with `dps = 5k` both are `10^-4k`. Pass 1 takes
+/// `k = ceil(output_dps / 2)`, pass 2 `k = ceil(13 output_dps / 20)`, so each pass is good
+/// to `~10^-2 output_dps` and the two (different `(dps, h)`) must agree to
+/// `10^-(output_dps + 10)` (`deriv_agree_tolerance`). At `output_dps = 80` this is exactly
+/// `(200 dps, h = 1e-40|x|)`, `(260 dps, h = 1e-52|x|)`, the passes of
+/// `computations/master_atlas_jacobian_80dps.py` (`DERIV_PASSES`, bean qou-zl0p).
+pub fn jacobian_passes(output_dps: usize) -> [DerivPass; 2] {
+    let k1 = output_dps.div_ceil(2) as u32;
+    let k2 = (13 * output_dps).div_ceil(20) as u32;
+    [
+        DerivPass { dps: 5 * k1 as usize, k: k1 },
+        DerivPass { dps: 5 * k2 as usize, k: k2 },
+    ]
+}
+
+/// Required relative agreement between the two derivative passes: `10^-(output_dps + 10)`.
+pub fn deriv_agree_tolerance(prec: u32, output_dps: usize) -> Float {
+    f_i64(prec, 1) / f_i64(prec, 10).pow((output_dps + 10) as u32)
+}
+
+/// `dg/dx` at `x0` by a 4th-order central stencil `(8 d1 - d2) / (12 h)`, with
+/// `d1 = g(x+h) - g(x-h)`, `d2 = g(x+2h) - g(x-2h)` (symmetric differences first, so an
+/// `x`-independent `g` gives exactly `0`), evaluated once per pass at that pass's precision.
+///
+/// `point(i)` returns `x0` at pass `i`'s precision; `g(i, x)` evaluates at that precision.
+/// Returns `(derivative from the last pass, relative disagreement between the passes)`;
+/// an exactly-zero derivative in both passes returns `(0, 0)`. Port of `_deriv_verified`
+/// in `computations/master_atlas_jacobian_80dps.py`.
+pub fn deriv_verified(
+    passes: &[DerivPass],
+    mut point: impl FnMut(usize) -> Float,
+    mut g: impl FnMut(usize, &Float) -> Float,
+) -> (Float, Float) {
+    let mut vals: Vec<Float> = Vec::with_capacity(passes.len());
+    for (i, pass) in passes.iter().enumerate() {
+        let prec = PrecisionConfig::exact_work_dps(pass.dps).prec_bits;
+        let x = Float::with_val(prec, point(i));
+        let step = f_i64(prec, 1) / f_i64(prec, 10).pow(pass.k);
+        let h = if x.is_zero() {
+            step
+        } else {
+            Float::with_val(prec, x.clone().abs() * &step)
+        };
+        let h2 = Float::with_val(prec, &h * 2u32);
+        let d1 = g(i, &Float::with_val(prec, &x + &h)) - g(i, &Float::with_val(prec, &x - &h));
+        let d2 = g(i, &Float::with_val(prec, &x + &h2)) - g(i, &Float::with_val(prec, &x - &h2));
+        let num = Float::with_val(prec, &d1 * 8u32) - d2;
+        vals.push(Float::with_val(prec, num / Float::with_val(prec, &h * 12u32)));
+    }
+    let a = &vals[0];
+    let b = vals.last().expect("at least one derivative pass").clone();
+    let prec = b.prec();
+    if a.is_zero() && b.is_zero() {
+        return (f_i64(prec, 0), f_i64(prec, 0));
+    }
+    let diff = Float::with_val(prec, &b - a).abs();
+    let scale = std::cmp::max_by(a.clone().abs(), b.clone().abs(), |x, y| {
+        x.partial_cmp(y).expect("finite derivative")
+    });
+    (b, Float::with_val(prec, diff / scale))
+}
+
 /// Parse an exact decimal string into a `prec`-bit MPFR `Float` with zero `f64` intermediate.
 #[inline]
 pub fn f_str(prec: u32, s: &str) -> Float {

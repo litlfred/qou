@@ -35,7 +35,7 @@ namespace QOU.Observations.QCltMarkovFourthMoment
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.Observations.QCltMarkovSecondMoment
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 theorem X_eq {n : ℕ} (i : Fin n) :
     X (δ := δ) ε i = gen i - ε • (1 : TLFin K δ n) := by

@@ -13,6 +13,8 @@ comment warns.
 Evaluates BOTH the old (typed, stale) and new (derived) sample point from the
 same cache, so the comparison is exact and free once the cache exists.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -27,7 +29,7 @@ from pathlib import Path
 
 import mpmath as mp
 
-ROOT = Path("/home/user/qou")
+ROOT = Path(_REPO)
 sys.path.insert(0, str(ROOT / "computations" / "probes"))
 sys.path.insert(0, str(ROOT / "computations"))
 import _path_bridge as _bridge  # noqa: E402, F401
@@ -43,7 +45,7 @@ set_compute_dps()
 ORD_SEQ = 1600
 E_GF = 60
 MS = (-1, 0, 1, 2)                       # the probe's m values
-CACHE = Path("/home/user/qou/.a2_icache.json")   # survives container restarts
+CACHE = Path(_os_rr.path.join(_REPO, ".a2_icache.json"))   # survives container restarts
 
 q0 = q_at(50)
 q = 1 / q0

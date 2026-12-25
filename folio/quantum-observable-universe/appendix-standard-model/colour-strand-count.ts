@@ -11,7 +11,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.StandardModel.ColourCount.colour_weak_split",
   },
-  tags: ["appendix", "standard-model"],
+  tags: ["appendix", "standard-model", "key-result"],
   authorNotes: [
     {
       kind: "status",

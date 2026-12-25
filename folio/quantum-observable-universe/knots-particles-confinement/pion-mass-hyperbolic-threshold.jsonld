@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-meson-scale-independence",
     "papers/quantum-observable-universe/blocks/prop-pion-half-figure-eight",
-    "papers/quantum-observable-universe/blocks/fundamental-knots-operator-basis"
+    "papers/quantum-observable-universe/blocks/particle-knot-catalogue"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-meson-scale-independence",
   "tags": [

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-oq-su2",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/rigid-dualizing-oq-su2"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T04:34:33.000Z",
+        "reviewed_sha": "9b27bc7563fd8993a0bc8523de2b34b6b468e07c",
+        "field_hash": {
+          "md": "d94ec4379f8f",
+          "ts": "47aa1b3cd897",
+          "proof_md": "529d4c43700b"
+        },
+        "result": "pass",
+        "evidence": "Pass, by reading at 13b8cb0c55, and then the diff to 9b27bc7563, which changes only three text files; I did not compile it or print axioms (a text search of the theorem file, MathlibExt/QuantumKoszul and OqSU2Hopf, OqSU2Regular, OqSU2Dualizing found no sorry, axiom or native_decide). The conjuncts of rigid_dualizing_oqSU2 are the four values of nu and items 1 to 5, in order and with the same hypotheses: R commutative, q a unit, M projective over R in item 1 (HasProjectiveDimensionLT 4 is dimension at most 3), every bimodule N in items 2 and 4. Env is A over A^e, Outer has x on the first factor and y on the second, innerMap x y is u (x) v -> u y (x) x v, Canon nu is x.w.y = x w nu^-1(y); these are the actions in the text. Recomputed by hand: d1 d2 = 0, d2 d3 = 0 and the exactness argument of step 2 with its signs; the antipode against the coproduct on alpha, beta, gamma; the two Galois bijections; pi(e Delta'(a)) = eps(a) pi(e); (*) on all four generators and on products; both formulas for tau; K = ker tau and KN = the span of un - n nu(u); the shift l, ql, q^2 l in the dual complex; step 6, where the inner action becomes z -> nu(x) z y and then w -> x w nu^-1(y); the degree 3 - 6 = -3; the action and the bijection of step 7. All are right. The two text-only steps are acceptable. (a) A complex with cohomology only in degree n is isomorphic in the derived category to that cohomology in degree n, by the two truncations; omega is free over R, so omega (x)_R omega is the derived tensor product, and Lean supplies the vanishing and the bimodule isomorphism on Ext^3. (b) Over a field every module is projective over R, so by item 1 Ext^4(M, N) = 0 for all M, which is injective dimension of N at most 3. Both are proved or stated as consequences in the text and named in the author notes. Remarks, not defects. 1. The isomorphism of complexes now stands after the list, so the five items are exactly the Lean theorem, and step 6 of the proof marks where item 5 ends. 2. The isomorphisms of items 3 to 5 are additive in Lean; R-linearity follows from the stated bimodule formulas (item 3 and 5) and naturality (item 4). 3. I did not check the cited theorem of Brown and Zhang against the paper."
+      }
+    ]
+  }
+}

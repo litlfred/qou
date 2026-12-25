@@ -1,5 +1,4 @@
 import Mathlib.Algebra.DualNumber
-import Mathlib.LinearAlgebra.Dual.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Algebra.Lie.Basic
 import Mathlib.Algebra.Algebra.Prod
@@ -46,23 +45,24 @@ section Conjecture
 variable {L : Type*} [LieRing L] [LieAlgebra ℚ L]
 
 /-- An alternating Chevalley–Eilenberg 2-cocycle with trivial coefficients. -/
-def IsCE2Cocycle (ω : L →ₗ[ℚ] Module.Dual ℚ L) : Prop :=
+def IsCE2Cocycle (ω : L → L → ℚ) : Prop :=
   (∀ X, ω X X = 0) ∧ ∀ X Y Z, ω ⁅X, Y⁆ Z + ω ⁅Y, Z⁆ X + ω ⁅Z, X⁆ Y = 0
 
 /-- A 2-coboundary: `ω(X, Y) = μ([X, Y])` for some linear functional `μ`. -/
-def IsCE2Coboundary (ω : L →ₗ[ℚ] Module.Dual ℚ L) : Prop :=
-  ∃ μ : Module.Dual ℚ L, ∀ X Y, ω X Y = μ ⁅X, Y⁆
+def IsCE2Coboundary (ω : L → L → ℚ) : Prop :=
+  ∃ μ : L → ℚ, IsLinearFunctional μ ∧ ∀ X Y, ω X Y = μ ⁅X, Y⁆
 
 end Conjecture
 
 /-- **Conjecture (refuted below).** Observability and duality supply the
 degree-two (Helmholtz) condition at the Lie point: a finite-dimensional Lie
 algebra over `ℚ` with an invariant non-degenerate form and trivial centre has
-`H²(𝔤; ℚ) = 0`. -/
+`H²(𝔤; ℚ) = 0`. Forms are plain functions `L → L → ℚ` with their bilinearity as
+a hypothesis; non-degenerate means `X ↦ B X` is injective. -/
 class ObservabilityDualityGivesH2 : Prop where
   h2_vanishes : ∀ (L : Type) [LieRing L] [LieAlgebra ℚ L] [FiniteDimensional ℚ L]
-    (B : L →ₗ[ℚ] Module.Dual ℚ L), Function.Injective B → IsAdInvariant B →
-    AdObservable L → ∀ ω : L →ₗ[ℚ] Module.Dual ℚ L, IsCE2Cocycle ω → IsCE2Coboundary ω
+    (B : L → L → ℚ), IsBilinear B → Function.Injective B → IsAdInvariant B →
+    AdObservable L → ∀ ω : L → L → ℚ, IsBilinear ω → IsCE2Cocycle ω → IsCE2Coboundary ω
 
 namespace HelmholtzCounterexample
 
@@ -122,8 +122,9 @@ def exy : A := TrivSqZeroExt.inr (TrivSqZeroExt.inr 1)
   simp [exy, c0, cx, cy, cxy]
 
 
-instance : Module.Finite ℚ (DualNumber ℚ) := inferInstanceAs (Module.Finite ℚ (ℚ × ℚ))
-instance : Module.Finite ℚ A := inferInstanceAs (Module.Finite ℚ (DualNumber ℚ × DualNumber ℚ))
+instance : FiniteDimensional ℚ (DualNumber ℚ) := inferInstanceAs (FiniteDimensional ℚ (ℚ × ℚ))
+instance : FiniteDimensional ℚ A :=
+  inferInstanceAs (FiniteDimensional ℚ (DualNumber ℚ × DualNumber ℚ))
 
 /-- `𝔰𝔩₂(A)` in its Chevalley basis: an element `h H + e E + f F` is the triple
 `(h, e, f)` of coefficients in `A`, i.e. the traceless matrix `[[h, e], [f, -h]]`.
@@ -212,22 +213,23 @@ def bFun (X Y : L) : ℚ := cxy (2 * (hc X * hc Y) + ec X * fc Y + fc X * ec Y)
 @[simp] lemma cxy_two : cxy (2 : A) = 0 := by
   rw [← one_add_one_eq_two, cxy_add]; simp [cxy]
 
-def omega : L →ₗ[ℚ] Module.Dual ℚ L :=
-  LinearMap.mk₂ ℚ omegaFun
-    (by intros; simp [omegaFun, ccyc]; ring)
-    (by intros; simp [omegaFun, ccyc]; ring)
-    (by intros; simp [omegaFun, ccyc]; ring)
-    (by intros; simp [omegaFun, ccyc]; ring)
+/-- The 2-cocycle `ω`, as a form `L → L → ℚ`. -/
+def omega : L → L → ℚ := omegaFun
 
-def bForm : L →ₗ[ℚ] Module.Dual ℚ L :=
-  LinearMap.mk₂ ℚ bFun
-    (by intros; simp [bFun, add_mul, mul_add]; ring)
-    (by intros; simp [bFun, smul_mul_assoc]; ring)
-    (by intros; simp [bFun, mul_add]; ring)
-    (by intros; simp [bFun, mul_smul_comm]; ring)
+/-- The invariant form `B`, as a form `L → L → ℚ`. -/
+def bForm : L → L → ℚ := bFun
 
 @[simp] lemma omega_apply (X Y : L) : omega X Y = omegaFun X Y := rfl
 @[simp] lemma bForm_apply (X Y : L) : bForm X Y = bFun X Y := rfl
+
+theorem omega_bilinear : IsBilinear omega :=
+  ⟨fun _ => ⟨by intros; simp [omegaFun, ccyc]; ring, by intros; simp [omegaFun, ccyc]; ring⟩,
+    fun _ => ⟨by intros; simp [omegaFun, ccyc]; ring, by intros; simp [omegaFun, ccyc]; ring⟩⟩
+
+theorem bForm_bilinear : IsBilinear bForm :=
+  ⟨fun _ => ⟨by intros; simp [bFun, add_mul, mul_add]; ring,
+      by intros; simp [bFun, smul_mul_assoc]; ring⟩,
+    fun _ => ⟨by intros; simp [bFun, mul_add]; ring, by intros; simp [bFun, mul_smul_comm]; ring⟩⟩
 
 theorem omega_self (X : L) : omega X X = 0 := by
   simp [omegaFun, ccyc]; ring
@@ -253,19 +255,23 @@ lemma coords_zero_of_pairing {f : A}
   apply ext_coord <;> linarith
 
 theorem bForm_injective : Function.Injective bForm := by
-  rw [injective_iff_map_eq_zero]
-  intro X hX
-  have hB : ∀ Y : L, bFun X Y = 0 := fun Y => by
-    have := LinearMap.congr_fun hX Y; simpa using this
-  have he : ec X = 0 := coords_zero_of_pairing fun u => by
+  intro X₁ X₂ hX
+  have hB : ∀ Y : L, bFun (X₁ - X₂) Y = 0 := fun Y => by
+    have h := congrFun hX Y
+    have hs : bFun (X₁ - X₂) Y = bFun X₁ Y - bFun X₂ Y := by
+      simp only [bFun, hc_add, ec_add, fc_add, hc_neg, ec_neg, fc_neg, sub_eq_add_neg]
+      simp [add_mul, mul_add]; ring
+    rw [hs]; simpa using sub_eq_zero.mpr h
+  have he : ec (X₁ - X₂) = 0 := coords_zero_of_pairing fun u => by
     have := hB (e21 u); simpa [bFun, e21] using this
-  have hf : fc X = 0 := coords_zero_of_pairing fun u => by
+  have hf : fc (X₁ - X₂) = 0 := coords_zero_of_pairing fun u => by
     have := hB (e12 u); simpa [bFun, e12] using this
-  have hh : hc X = 0 := coords_zero_of_pairing fun u => by
+  have hh : hc (X₁ - X₂) = 0 := coords_zero_of_pairing fun u => by
     have := hB (hd u)
     simp [bFun, hd] at this
     rw [cxy_mul]; linarith
-  exact ext' (by simp [hh]) (by simp [he]) (by simp [hf])
+  have h0 : X₁ - X₂ = 0 := ext' (by simp [hh]) (by simp [he]) (by simp [hf])
+  exact sub_eq_zero.mp h0
 
 theorem sl2A_observable : AdObservable L := by
   intro z hz
@@ -283,8 +289,9 @@ theorem sl2A_observable : AdObservable L := by
     · have := congrArg cxy b; simp at this; linarith
   exact ext' (by simp [hh]) (by simp [c]) (by simp [a])
 
+/-- `ω` is not `μ ∘ [·,·]` for any function `μ : L → ℚ`, linear or not. -/
 theorem omega_not_coboundary :
-    ¬ ∃ μ : Module.Dual ℚ L, ∀ X Y : L, omega X Y = μ ⁅X, Y⁆ := by
+    ¬ ∃ μ : L → ℚ, ∀ X Y : L, omega X Y = μ ⁅X, Y⁆ := by
   rintro ⟨μ, hμ⟩
   have hb : (⁅e12 ex, e21 ey⁆ : L) = ⁅e12 ey, e21 ex⁆ :=
     ext' (by simp [e12, e21]; exact mul_comm (G := A) _ _) (by simp [e12, e21])
@@ -302,8 +309,9 @@ open HelmholtzCounterexample in
 `𝔰𝔩₂(ℚ[x, y]/(x², y²))` satisfies both hypotheses and has `H² ≠ 0`. -/
 theorem not_observabilityDualityGivesH2 : ¬ ObservabilityDualityGivesH2 := by
   intro h
-  exact omega_not_coboundary (h.h2_vanishes L bForm bForm_injective
-    (fun X Y Z => bForm_invariant X Y Z) sl2A_observable omega
-    ⟨omega_self, omega_cocycle⟩)
+  obtain ⟨μ, _, hμ⟩ := h.h2_vanishes L bForm bForm_bilinear bForm_injective
+    (fun X Y Z => bForm_invariant X Y Z) sl2A_observable omega omega_bilinear
+    ⟨omega_self, omega_cocycle⟩
+  exact omega_not_coboundary ⟨μ, hμ⟩
 
 end QOU.VariationalBicomplex

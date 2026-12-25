@@ -24,16 +24,14 @@ uses `exp`. No empirical input.
 
 namespace QOU.HeckeTemperleyLieb.TLRootOfUnity
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R : Type*} [CommRing R]
 
-omit [IsDomain R] in
 theorem tildeS_pow (ζ : Rˣ) (c a b : ℕ) : tildeS (ζ ^ c) a b = tildeS ζ a (c * b) := by
   unfold tildeS
   rw [← zpow_natCast ζ c, ← zpow_mul, ← zpow_mul]
   push_cast
   ring_nf
 
-omit [IsDomain R] in
 theorem tildeS_mod {ζ : Rˣ} {N : ℕ} (hζ : IsPrimitiveRoot ζ N) (a b : ℕ) :
     tildeS ζ a b = tildeS ζ a (b % N) := by
   have hN : ζ ^ ((a : ℤ) * N) = 1 := (hζ.zpow_eq_one_iff_dvd _).mpr (dvd_mul_left _ _)
@@ -47,7 +45,6 @@ theorem tildeS_mod {ζ : Rˣ} {N : ℕ} (hζ : IsPrimitiveRoot ζ N) (a b : ℕ)
   rw [e2, e1, zpow_add, zpow_add, zpow_mul (ζ) ((a : ℤ) * N), zpow_mul (ζ) ((a : ℤ) * N), hN,
     one_zpow, one_zpow, mul_one, mul_one]
 
-omit [IsDomain R] in
 /-- **Galois action by signed permutations.** -/
 theorem galois_signed_column {ζ : Rˣ} {ℓ : ℕ} (hℓ : 0 < ℓ) (hζ : IsPrimitiveRoot ζ (2 * ℓ))
     {c : ℕ} (hc : Nat.Coprime c (2 * ℓ)) {b : ℕ} (hb1 : 1 ≤ b) (hb2 : b < ℓ) :

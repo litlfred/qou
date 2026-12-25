@@ -22,17 +22,17 @@ becomes the polynomial condition
   `(w - x)(w - y)(w - z) = (x + y)(y + z)(z + x)`,   `w = cot ω`.
 
 This file proves that this cubic factors as `(w - (x + y + z)) (w² + 1)`, so
-over an ordered field its only solution is `w = x + y + z`: the pitch is forced
+over an ordered commutative ring its only solution is `w = x + y + z`: the pitch is forced
 to the classical Brocard angle `cot ω = cot A + cot B + cot C`, and the centre
 is a Brocard point. For the chiral facet with conductances `(1, q, q⁻¹)` the
 forced pitch is `cot ω = √(q + 1 + q⁻¹)`.
 
 The trigonometric rewriting itself is classical and is not formalised here;
-the statements below are the algebraic core, over a generic field.
+the statements below are the algebraic core, over a generic commutative ring, with `q` and `r` units.
 
 * `one_add_sq_eq` — `1 + x² = (x + y)(x + z)` when `xy + yz + zx = 1`.
 * `equalPitch_cubic` — the factorisation, with no hypothesis.
-* `equalPitch_iff` — over an ordered field the equal-pitch Ceva condition
+* `equalPitch_iff` — over an ordered commutative ring the equal-pitch Ceva condition
   holds iff `w = x + y + z`.
 * `chiral_sigma2` / `chiral_pitch` — for the facet `(1, q, q⁻¹)` with
   `r² = q + 1 + q⁻¹`, the normalised cotangents satisfy `xy + yz + zx = 1`
@@ -44,9 +44,9 @@ the statements below are the algebraic core, over a generic field.
 
 namespace MathlibExt.Electrical.FacetBrocardSpiral
 
-section Field
+section Ring
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- With `xy + yz + zx = 1`, `1 + x² = (x + y)(x + z)`. -/
 theorem one_add_sq_eq (x y z : K) (h : x * y + y * z + z * x = 1) :
@@ -67,37 +67,36 @@ theorem equalPitch_cubic_normalised (x y z w : K) (h : x * y + y * z + z * x = 1
 
 /-- For the chiral facet `(1, q, q⁻¹)`, with `r² = q + 1 + q⁻¹`, the normalised
 cotangents `x = q / r`, `y = 1 / (q r)`, `z = 1 / r` satisfy `xy + yz + zx = 1`. -/
-theorem chiral_sigma2 (q r : K) (hq : q ≠ 0) (hr : r ≠ 0) (hs : r ^ 2 = q + 1 + q⁻¹) :
-    q / r * (1 / (q * r)) + 1 / (q * r) * (1 / r) + 1 / r * (q / r) = 1 := by
-  have hs' : r ^ 2 * q = q ^ 2 + q + 1 := by
-    rw [hs]; field_simp
-  field_simp
-  linear_combination -hs'
+theorem chiral_sigma2 (q r : Kˣ) (hs : (r : K) ^ 2 = q + 1 + ↑q⁻¹) :
+    (q * ↑r⁻¹ : K) * (↑q⁻¹ * ↑r⁻¹) + (↑q⁻¹ * ↑r⁻¹) * ↑r⁻¹ + ↑r⁻¹ * (q * ↑r⁻¹) = 1 := by
+  linear_combination (↑r⁻¹ : K) ^ 2 * q.mul_inv - (↑r⁻¹ : K) ^ 2 * hs
+    + ((r : K) * ↑r⁻¹ + 1) * r.mul_inv
 
 /-- For the chiral facet the forced pitch is `cot ω = x + y + z = r`. -/
-theorem chiral_pitch (q r : K) (hq : q ≠ 0) (hr : r ≠ 0) (hs : r ^ 2 = q + 1 + q⁻¹) :
-    q / r + 1 / (q * r) + 1 / r = r := by
-  have hs' : r ^ 2 * q = q ^ 2 + q + 1 := by
-    rw [hs]; field_simp
-  field_simp
-  linear_combination -hs'
+theorem chiral_pitch (q r : Kˣ) (hs : (r : K) ^ 2 = q + 1 + ↑q⁻¹) :
+    (q * ↑r⁻¹ : K) + ↑q⁻¹ * ↑r⁻¹ + ↑r⁻¹ = r := by
+  linear_combination -(↑r⁻¹ : K) * hs + (r : K) * r.mul_inv
 
 /-- Brocard child-area weights of the chiral facet, up to the common factor
 `(q + 1) / (q² r²)`: `(q² + 1) : (q² + q) : (q³ + q)`. -/
-theorem chiral_brocard_weights (q r : K) (hq : q ≠ 0) (hr : r ≠ 0) :
-    let x := q / r; let y := 1 / (q * r); let z := 1 / r
-    (x + y) * (y + z) = (q + 1) / (q ^ 2 * r ^ 2) * (q ^ 2 + 1) ∧
-    (z + x) * (z + y) = (q + 1) / (q ^ 2 * r ^ 2) * (q ^ 2 + q) ∧
-    (x + y) * (x + z) = (q + 1) / (q ^ 2 * r ^ 2) * (q ^ 3 + q) := by
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+theorem chiral_brocard_weights (q r : Kˣ) :
+    let x : K := q * ↑r⁻¹; let y : K := ↑q⁻¹ * ↑r⁻¹; let z : K := ↑r⁻¹
+    let c : K := (q + 1) * (↑q⁻¹ * ↑r⁻¹) ^ 2
+    (x + y) * (y + z) = c * (q ^ 2 + 1) ∧ (z + x) * (z + y) = c * (q ^ 2 + q) ∧
+      (x + y) * (x + z) = c * (q ^ 3 + q) := by
+  have h := q.mul_inv
+  refine ⟨?_, ?_, ?_⟩ <;> dsimp only
+  · linear_combination -(↑r⁻¹ : K) ^ 2 * ((q : K) ^ 2 * ↑q⁻¹ + q * ↑q⁻¹ + ↑q⁻¹ + q) * h
+  · linear_combination -(↑r⁻¹ : K) ^ 2 * ((q : K) ^ 2 * ↑q⁻¹ + 2 * q * ↑q⁻¹ + ↑q⁻¹ + q + 1) * h
+  · linear_combination -(↑r⁻¹ : K) ^ 2 * ((q : K) ^ 3 * ↑q⁻¹ + q ^ 2 * ↑q⁻¹ + q * ↑q⁻¹ + q ^ 2 + ↑q⁻¹ + q) * h
 
-end Field
+end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Over an ordered field the equal-pitch Ceva condition has the unique solution
+/-- Over an ordered commutative ring the equal-pitch Ceva condition has the unique solution
 `w = x + y + z` (the Brocard angle). -/
 theorem equalPitch_iff (x y z w : K) (h : x * y + y * z + z * x = 1) :
     (w - x) * (w - y) * (w - z) = (x + y) * (y + z) * (z + x) ↔ w = x + y + z := by

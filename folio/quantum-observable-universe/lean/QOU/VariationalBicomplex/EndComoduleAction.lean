@@ -43,7 +43,7 @@ theorem actBy_end_eq_adActL_right (δL : L →ₗ[K] A ⊗[K] L)
       (LinearMap.lTensor A (TensorProduct.lift (LinearMap.id (R := K) (M := L →ₗ[K] L)).flip))
         ∘ₗ tensorCoaction δL δE)
     (hy : ∀ l, actBy δL x l = ⁅y, l⁆) (w : L →ₗ[K] L) :
-    actBy δE x w = adActL y w := by
+    actBy δE x w = adActLin y w := by
   apply LinearMap.ext; intro l
   have h := LinearMap.congr_fun (comodule_hom_comm_actBy (tensorCoaction δL δE) δL x
     (TensorProduct.lift (LinearMap.id (R := K) (M := L →ₗ[K] L)).flip) hev) (l ⊗ₜ w)
@@ -63,7 +63,7 @@ acts on `L` as `ad y`, it acts on `End(L)` as `[ad y, -]`. -/
 theorem act_endComodule_eq_adActL (b : Module.Basis ι K L)
     {x : ConvDual K A} (hx : x ∈ tangentLie K A) (y : L)
     (hy : ∀ l, Comodule.act (M := L) x l = ⁅y, l⁆) (w : L →ₗ[K] L) :
-    actBy (EndComodule.endCoact (A := A) b) (ConvDual.toLinearMap x) w = adActL y w :=
+    actBy (EndComodule.endCoact (A := A) b) (ConvDual.toLinearMap x) w = adActLin y w :=
   actBy_end_eq_adActL_right (Comodule.coact (K := K) (A := A)) (EndComodule.endCoact b)
     (ConvDual.toLinearMap x) y hx Comodule.counit_coact
     (EndComodule.endComodule (A := A) b).counit_coact (EndComodule.eval_comm b) hy w

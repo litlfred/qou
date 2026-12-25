@@ -33,10 +33,10 @@ energy at the full Markov-trace granularity (the self energy closes to the q-dim
 `lw`; the archimedean dressing `m = m_e·Vol·lw/ℏ_q²`). The additive-partition assignment is proved
 here; its lift to the exact mass formula is the remaining modelling step, not a fit.
 
-Ground ring `ℝ` (archimedean energy). No fit; `energy`, `isInter` are free data.
+Energies take values in any additive commutative group; the coordination coefficient `½` needs a
+commutative ring in which `2` is a unit. No fit; `energy`, `isInter` are free data.
 -/
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic
 
@@ -44,25 +44,25 @@ namespace QOU.Mass.SelfMutualPartition
 
 open Finset
 
-variable {C : Type*}
+variable {C M : Type*} [AddCommGroup M]
 
 /-- Self (intra-component) energy: the sum over crossings that are NOT inter-component. -/
-noncomputable def selfEnergy (E : Finset C) (energy : C → ℝ) (isInter : C → Prop)
-    [DecidablePred isInter] : ℝ :=
+noncomputable def selfEnergy (E : Finset C) (energy : C → M) (isInter : C → Prop)
+    [DecidablePred isInter] : M :=
   ∑ c ∈ E.filter (fun c => ¬ isInter c), energy c
 
 /-- Mutual (inter-component) energy: the sum over inter-component crossings. -/
-noncomputable def mutualEnergy (E : Finset C) (energy : C → ℝ) (isInter : C → Prop)
-    [DecidablePred isInter] : ℝ :=
+noncomputable def mutualEnergy (E : Finset C) (energy : C → M) (isInter : C → Prop)
+    [DecidablePred isInter] : M :=
   ∑ c ∈ E.filter (fun c => isInter c), energy c
 
 /-- Total energy of the assembled diagram: the sum over all its crossings. -/
-noncomputable def assemblyEnergy (E : Finset C) (energy : C → ℝ) : ℝ :=
+noncomputable def assemblyEnergy (E : Finset C) (energy : C → M) : M :=
   ∑ c ∈ E, energy c
 
 /-- **The crossing partition.** Every crossing of the assembled diagram is either self
 (intra-component) or mutual (inter-component), so the total energy splits exactly. -/
-theorem assemblyEnergy_partition (E : Finset C) (energy : C → ℝ) (isInter : C → Prop)
+theorem assemblyEnergy_partition (E : Finset C) (energy : C → M) (isInter : C → Prop)
     [DecidablePred isInter] :
     assemblyEnergy E energy = selfEnergy E energy isInter + mutualEnergy E energy isInter := by
   unfold assemblyEnergy selfEnergy mutualEnergy
@@ -73,25 +73,25 @@ theorem assemblyEnergy_partition (E : Finset C) (energy : C → ℝ) (isInter : 
 masses (each = that component's self energy, since an isolated component has no inter-component
 crossings) minus the assembled mass. Here the sum of isolated masses is `selfEnergy` (the self
 crossings are exactly those present in isolation). -/
-noncomputable def binding (E : Finset C) (energy : C → ℝ) (isInter : C → Prop)
-    [DecidablePred isInter] : ℝ :=
+noncomputable def binding (E : Finset C) (energy : C → M) (isInter : C → Prop)
+    [DecidablePred isInter] : M :=
   selfEnergy E energy isInter - assemblyEnergy E energy
 
 /-- **R2 — binding is exactly the (negative of the) mutual pairing.** The self energies cancel: rest
 mass is the self part, binding is the inter-component mutual part. The assignment mass ↔ self,
 binding ↔ mutual is a theorem of the crossing partition plus the mass-deficit definition, not a
 modelling postulate. -/
-theorem binding_eq_neg_mutualEnergy (E : Finset C) (energy : C → ℝ) (isInter : C → Prop)
+theorem binding_eq_neg_mutualEnergy (E : Finset C) (energy : C → M) (isInter : C → Prop)
     [DecidablePred isInter] :
     binding E energy isInter = - mutualEnergy E energy isInter := by
   unfold binding
   rw [assemblyEnergy_partition E energy isInter]
-  ring
+  abel
 
 /-- **Binding sees only inter-component structure.** Two assemblies with the same inter-component
 crossings and mutual energies have equal binding, whatever their self-crossings — the falsifiable
 form of "binding is purely the mutual pairing." -/
-theorem binding_indep_of_self (E₁ E₂ : Finset C) (energy : C → ℝ) (isInter : C → Prop)
+theorem binding_indep_of_self (E₁ E₂ : Finset C) (energy : C → M) (isInter : C → Prop)
     [DecidablePred isInter]
     (h : mutualEnergy E₁ energy isInter = mutualEnergy E₂ energy isInter) :
     binding E₁ energy isInter = binding E₂ energy isInter := by
@@ -107,32 +107,32 @@ noncomputable def interCrossingCount (E : Finset C) (isInter : C → Prop)
 /-- **Coordination units = ½ · (inter-component crossing count).** One coordination unit per clasp;
 a clasp is two inter-component crossings (a minimal Brunnian bond, `n₊ = n₋ = 1`). This is the
 general crossing-count → coordination coefficient — no minimal-bond restriction. -/
-noncomputable def coordinationUnits (E : Finset C) (isInter : C → Prop)
-    [DecidablePred isInter] : ℝ :=
-  (interCrossingCount E isInter : ℝ) / 2
+noncomputable def coordinationUnits (R : Type*) [CommRing R] (E : Finset C) (isInter : C → Prop)
+    [DecidablePred isInter] : R :=
+  (interCrossingCount E isInter : R) * Ring.inverse 2
 
 /-- **Complete graph of minimal single-clasp bonds.** If the `A`-nucleon carrier is the complete
 graph in which every one of the `C(A,2)` pairs is a single minimal clasp (two inter-component
 crossings), the inter-component crossing count is `2·C(A,2)`, so the coordination count is
 `C(A,2) = A(A−1)/2` and the per-nucleon coordination is `z = A − 1`. -/
-theorem complete_minimal_clasp_coordination (E : Finset C) (isInter : C → Prop)
-    [DecidablePred isInter] (A : ℕ)
+theorem complete_minimal_clasp_coordination {R : Type*} [CommRing R]
+    (E : Finset C) (isInter : C → Prop) [DecidablePred isInter] (A : ℕ)
     (h : interCrossingCount E isInter = 2 * A.choose 2) :
-    coordinationUnits E isInter = (A : ℝ) * ((A : ℝ) - 1) / 2 := by
+    coordinationUnits R E isInter = (A : R) * ((A : R) - 1) * Ring.inverse 2 := by
+  have hc : ((2 * A.choose 2 : ℕ) : R) = (A : R) * ((A : R) - 1) := by
+    rw [Nat.choose_two_right, Nat.mul_div_cancel' (Nat.even_mul_pred_self A).two_dvd]
+    cases A <;> simp
   unfold coordinationUnits
-  rw [h]
-  rw [Nat.cast_mul, Nat.cast_choose_two]
-  push_cast
-  ring
+  rw [h, hc]
 
 /-- Per-nucleon coordination of the complete minimal-clasp cluster is `z = A − 1`
-(`coordinationUnits · 2 / A`), for `A ≥ 1`. -/
-theorem complete_minimal_clasp_per_nucleon (E : Finset C) (isInter : C → Prop)
-    [DecidablePred isInter] (A : ℕ) (hA : 1 ≤ A)
+(`coordinationUnits · 2 / A`), where `2` and `A` are units. -/
+theorem complete_minimal_clasp_per_nucleon {R : Type*} [CommRing R] (h2 : IsUnit (2 : R))
+    (E : Finset C) (isInter : C → Prop) [DecidablePred isInter] (A : ℕ) (hA : IsUnit (A : R))
     (h : interCrossingCount E isInter = 2 * A.choose 2) :
-    coordinationUnits E isInter * 2 / A = (A : ℝ) - 1 := by
+    coordinationUnits R E isInter * 2 * Ring.inverse (A : R) = (A : R) - 1 := by
   rw [complete_minimal_clasp_coordination E isInter A h]
-  have hA0 : (A : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  field_simp
+  linear_combination ((A : R) * ((A : R) - 1) * Ring.inverse (A : R)) * Ring.mul_inverse_cancel _ h2
+    + ((A : R) - 1) * Ring.mul_inverse_cancel _ hA
 
 end QOU.Mass.SelfMutualPartition

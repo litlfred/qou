@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L501",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L501",
+      "ref": "docs/coordination/owner-rulings.md#L698",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L698",
       "quote": "I wonder if we will see recurrence relations in the continued fractions that are similar to to Q Jacobi or Q Bessel"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 501"
+      "note": "from owner-rulings.md line 698"
     }
   ],
   "summary": "Open question: do the colour-tower continued fractions follow q-Jacobi or q-Bessel recurrences?",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L501",
+  "targetLabel": "docs/coordination/owner-rulings.md#L698",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "bhattacharyya2008",
+  "library": {
+    "docId": "arxiv-0712.2456v4",
+    "dir": "library/arxiv-0712.2456v4",
+    "pdf": "library/arxiv-0712.2456v4/0712.2456v4.pdf",
+    "stage": "candidates",
+    "pages": 47,
+    "sections": 36,
+    "arxiv": "0712.2456v4"
+  },
   "type": "article-journal",
   "title": "Nonlinear Fluid Dynamics from Gravity",
   "author": [
@@ -41,5 +50,5 @@
   "page": "045",
   "DOI": "10.1088/1126-6708/2008/02/045",
   "URL": "https://arxiv.org/abs/0712.2456",
-  "note": "arXiv:0712.2456. Held in full at library/arxiv-0712.2456v4/ (ingested 2026-11-25). Title, authors, journal reference and DOI read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory."
+  "note": "arXiv:0712.2456. Held in full at library/arxiv-0712.2456v4/ (ingested 2026-11-25). Title, authors, journal reference and DOI read from the arXiv metadata record (export.arxiv.org API) on 2026-11-25; nothing added from memory. PDF library/arxiv-0712.2456v4/."
 }

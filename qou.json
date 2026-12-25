@@ -95,6 +95,14 @@
       "description": "Paper figures and their provenance records. A figure made by a simulator or a script has `<slug>.provenance.json` (qou-figure-provenance/v1) beside its image, naming the tool, its commit and file hashes, the parameters and seed, the Lean declarations it depends on and the hash of the output; the figure's caption cites it as a Generated-with line (folio/schema/figure-provenance.ts). Older figures here predate the record and carry their generator in the block's `meta` instead. Written by scripts/figure-from-simulator.mjs, checked by scripts/check-figure-provenance.ts. Issue #11131."
     },
     {
+      "id": "schemas",
+      "path": "schemas/",
+      "graphTypologies": [
+        "schemas"
+      ],
+      "description": "The folio's own schemas: JSON Schemas for decision cards and records, feedback records, the particle catalogue, the simulator scene and computation witnesses, and two TypeScript modules (qou-types.ts, lean-packages.ts). The platform's schemas are in cat-harness and cat-harness-tools. Bean qou-pjfi."
+    },
+    {
       "id": "uploads",
       "path": "uploads/",
       "graphTypologies": [

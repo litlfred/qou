@@ -15,16 +15,18 @@ export default chapter({
   label: "chap:stochastic-mechanics",
   sections: [
     section({
-      title: "Stochastic Markov kernels and the logarithmic-mean chain rule",
+      title: "The stochastic reading",
       label: "sec:pilot-wave-scope",
       renamedFrom: ["sec:stochastic-mechanics-intro"],
       blocks: [
         "stochastic-mechanics-intro",
         "stochastic-mechanics-chapter-thread",
+        "gibbs-weight",
+        "vertex-factor",
       ],
     }),
     section({
-      title: "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks",
+      title: "Leibniz bar decomposition of $c_5$",
       label: "sec:bar-leibniz-c5-bratteli-walks",
       renamedFrom: ["sec:markov-axioms-braid-link"],
       blocks: [
@@ -69,6 +71,7 @@ export default chapter({
         "phi-q-aj-machinery-identification",
         "phi-q-aj-machinery-identification-details",
         "reverse-limit-q-to-infinity",
+        "jackson-depth-filtration",
         "graded-baer-star-Hq",
         "outro-stochastic-mechanics",
       ],

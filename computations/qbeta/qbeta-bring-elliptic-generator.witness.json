@@ -79,14 +79,14 @@
     "provenance_caveat": "the library copy is OCR of a scanned page and is garbled in places. Only the legible and independently checkable parts are used: the curve equation, its j (re-derived), and the (5tau,...,tau) diagonalisation. The paper's own tau_0 is pinned by TWO j-values, the second illegible in this scan, so tau_0 is NOT reconstructed -- only the SL(2,Z) representative with j = -25/2.",
     "scope": "Scope-(a). Nothing derived, proposed, wired or readmitted; E is not adopted; no convention adjudicated."
   },
-  "gitCommit": "62c0f17dead69a805e2f18539311eaf01dde1cfc",
+  "gitCommit": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
   "durationMs": 0,
   "scriptFile": "qbeta_bring_elliptic_generator_probe.py",
-  "scriptHash": "f9e2d01e55bc",
-  "scriptCommitSha": "dfefda8e3fcaf8760b621f5078ec9a5f297dc5d1",
-  "commitSha": "62c0f17dead69a805e2f18539311eaf01dde1cfc",
-  "computedAt": "2026-09-03T05:10:51.440021+00:00",
-  "engineVersion": "mpmath 1.4.1",
+  "scriptHash": "8f8be930d2c8",
+  "scriptCommitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
+  "commitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
+  "computedAt": "2026-12-23T06:47:50.554231+00:00",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808"
+  "q0Value": "1.10997858275138080759166909561"
 }

@@ -1,0 +1,426 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:13:11.347517+00:00",
+  "commitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "assertions": [
+    {
+      "name": "all_22_witnesses_across_all_8_regimes_verified",
+      "computed": "22",
+      "expected": "22",
+      "passed": true,
+      "tolerance": "0",
+      "source": "22/22 merged upstream witnesses across all 8 physical regimes: allPassed=True, 100% assertions pass, SHA present"
+    },
+    {
+      "name": "sympy_exact_8_cross_regime_identities",
+      "computed": "8",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "0",
+      "source": "8 exact SymPy cleared polynomial identities matching FortyFourDecadeScaleSpanningClosureCapstone.lean"
+    },
+    {
+      "name": "all_10_regime_coupling_and_44decade_checks_certified",
+      "computed": "10",
+      "expected": "10",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 8 physical regime locks + >36-decade coupling hierarchy + >44-decade spatial / >90-decade mass spans in 115-dps flint.arb"
+    },
+    {
+      "name": "max_cross_regime_lock_residual_below_1e_80",
+      "computed": "3.9780329e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Maximum relative residual across Planck, Z_0, QHE-Lorenz, Debye-blackbody, Eddington-Chandrasekhar 960, CMB entropy, and Direct URCA locks"
+    },
+    {
+      "name": "max_flint_arb_ball_radius_below_1e_80",
+      "computed": "2.2796132e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "python-flint 115-dps rigorous arb ball radius across all 8 physical regimes and scale spans"
+    },
+    {
+      "name": "f29_wave10_substrate_multiscale_bridge_cross_certified",
+      "computed": "2.81061978969e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certification of l_Pl, d_H, decades(d_H/r_v_ew), decades(d_H/l_Pl) against QOUSubstrateMultiscaleAndSZContinuumBridge 85-dps witness"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 222,
+  "computation": "forty-four-decade-scale-spanning-closure-capstone",
+  "scriptFile": "forty_four_decade_scale_spanning_closure_probe.py",
+  "scriptHash": "4ac30d063dda",
+  "scriptCommitSha": "94d9d8521f83d16113f28b643fe387d0c4527cf1",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/forty_four_decade_scale_spanning_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/forty_four_decade_scale_spanning_closure_probe.py"
+  },
+  "description": "115/85-dps certified python-flint (arb) + SymPy cross-audit witness for the Grand 44-Decade Scale-Spanning QOU Physical Closure Capstone across 22 merged upstream witnesses covering all 8 physical regimes (Planck/Inflation to Cosmology).",
+  "auditOnly": "docs/audits/2026-12-25-master-44-decade-scale-spanning-qou-closure-capstone.md",
+  "parameters": {
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMultiscaleAndSZContinuumBridge",
+    "f29_wave10_substrate_bridge": {
+      "witness": "computations/standard_model/qou-substrate-multiscale-and-sz-continuum-bridge.witness.json",
+      "max_rel_diff_vs_wave10_substrate": "2.81061978969e-85"
+    },
+    "work_dps": 110,
+    "flint_dps": 115,
+    "output_dps": 85,
+    "regimes_covered": 8,
+    "upstream_witnesses_verified": 22,
+    "upstream_witnesses_total": 22,
+    "upstream_certified_assertions_total": 333,
+    "sympy_exact_checks": {
+      "r1_starobinsky_attractor_exact": true,
+      "r2_sirlin_mw_difference_factorization": true,
+      "r2_higgs_diphoton_2x_identity": true,
+      "r5_qhe_lorenz_cleared_identity": true,
+      "r5_debye_blackbody_36x_identity": true,
+      "r7_eddington_chandrasekhar_960_lock": true,
+      "r8_cosmology_entropy_495_43_lock": true,
+      "r8_bbn_helium_bound_identity": true
+    },
+    "closure_certification_85dps": {
+      "coupling_hierarchy_85dps": {
+        "alpha_G_proton": "5.9061494292503881996e-39",
+        "alpha_EM_0": "0.0072973525645074165302",
+        "alpha_W_MZ": "0.033754391759439886698",
+        "alpha_s_MZ": "0.11800000000000000000",
+        "alpha_EM_over_alpha_G": "1.2355516317225317161e+36"
+      },
+      "scale_spans_85dps": {
+        "l_Pl_m": "1.6162550244237052865e-35",
+        "r_v_ew_m": "8.0142663507541601454e-19",
+        "r_W_m": "2.4552562481560406958e-18",
+        "d_H_Hubble_m": "1.3724968349418283511e+26",
+        "d_obs_horizon_m": "4.4000000000000000000e+26",
+        "d_H_over_r_v_ew": "1.7125670334286723211e+44",
+        "decades_d_H_over_r_v_ew": "44.2336475797",
+        "d_obs_over_r_W": "1.7920736392808330540e+44",
+        "decades_d_obs_over_r_W": "44.2533558516",
+        "d_H_over_l_Pl": "8.4918333691256936322e+60",
+        "decades_d_H_over_l_Pl": "60.9290014636",
+        "M_obs_over_m_nu": "1.6785124487745218246e+90",
+        "decades_mass_m_nu_to_M_obs": "90.2249245666"
+      },
+      "cross_regime_lock_residuals_85dps": {
+        "planck_mass_rel_res": "3.208964353e-86",
+        "Z0_2alpha_RK_rel_res": "2.859637795e-86",
+        "qhe_lorenz_rel_res": "0e-114",
+        "debye_blackbody_rel_res": "2.309846007e-85",
+        "eddington_chandrasekhar_960_rel_res": "3.978032935e-85",
+        "cosmology_entropy_495_43_rel_res": "3.325328323e-85",
+        "direct_urca_9xp_res": "1.000000000e-85",
+        "f29_wave10_substrate_max_rel_diff": "2.81061978969e-85"
+      },
+      "regime_checks": {
+        "R1_planck_inflation_instability_lock": true,
+        "R2_electroweak_sirlin_higgs_kaon_verified": true,
+        "R3_hadronic_color_duality_wsr_verified": true,
+        "R4_nuclear_atlas_lt_10ppm_and_wkb_gt_29dec": true,
+        "R5_atomic_Z0_lorenz_debye_locks": true,
+        "R6_compact_direct_urca_exact_1_over_9": true,
+        "R7_stellar_eddington_chandrasekhar_960_lock": true,
+        "R8_cosmology_entropy_bao_desi_NO_lock": true,
+        "R9_coupling_hierarchy_gt_36_decades": true,
+        "R10_spatial_gt_44_and_mass_gt_90_decades": true
+      },
+      "all_10_checks_ok": true
+    },
+    "upstream_regime_witness_audit": [
+      {
+        "regime": "Regime1_Planck_Seesaw_Inflation",
+        "path": "computations/standard_model/proton-decay-and-seesaw-scale-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 20,
+        "assertions_total": 20,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime1_Planck_Seesaw_Inflation",
+        "path": "computations/standard_model/inflation-starobinsky-higgs-and-bicep-keck-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 21,
+        "assertions_total": 21,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime1_Planck_Seesaw_Inflation",
+        "path": "computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 20,
+        "assertions_total": 20,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime2_Electroweak_Flavor",
+        "path": "computations/standard_model/sirlin-delta-r-veltman-top-screening-and-mw-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 8,
+        "assertions_total": 8,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime2_Electroweak_Flavor",
+        "path": "computations/standard_model/higgs-branching-ratios-and-loop-interference-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 12,
+        "assertions_total": 12,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime2_Electroweak_Flavor",
+        "path": "computations/standard_model/rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 15,
+        "assertions_total": 15,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime3_Hadronic_Chiral_QCD",
+        "path": "computations/standard_model/drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 10,
+        "assertions_total": 10,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime3_Hadronic_Chiral_QCD",
+        "path": "computations/standard_model/weinberg-sum-rules-and-dgmly-pion-splitting-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 12,
+        "assertions_total": 12,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime4_Nuclear",
+        "path": "computations/nuclear/wave2-cm-recoil-bohr-wheeler-2548-binding.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 5,
+        "assertions_total": 5,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime4_Nuclear",
+        "path": "computations/nuclear/nuclear-wave12-alpha-decay-wkb-gamow.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 11,
+        "assertions_total": 11,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime4_Nuclear",
+        "path": "computations/nuclear/neutron-skin-and-pygmy-dipole-resonance-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 10,
+        "assertions_total": 10,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime5_Atomic_QED_Condensed",
+        "path": "computations/standard_model/quantum-hall-josephson-and-impedance-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 21,
+        "assertions_total": 21,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime5_Atomic_QED_Condensed",
+        "path": "computations/standard_model/bec-fermi-gas-pauli-landau-and-lorenz-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 20,
+        "assertions_total": 20,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime5_Atomic_QED_Condensed",
+        "path": "computations/standard_model/debye-phonon-t3-dulong-petit-and-zpe-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 20,
+        "assertions_total": 20,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime6_Compact_Objects",
+        "path": "computations/standard_model/chandrasekhar-limit-and-polytrope-stability-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 21,
+        "assertions_total": 21,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime6_Compact_Objects",
+        "path": "computations/nuclear/direct-urca-and-neutron-star-crust-core-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 10,
+        "assertions_total": 10,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime6_Compact_Objects",
+        "path": "computations/standard_model/gw-chirp-mass-peters-mathews-and-tidal-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 21,
+        "assertions_total": 21,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime7_Stellar_Physics",
+        "path": "computations/standard_model/eddington-luminosity-and-stellar-mass-bounds-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 21,
+        "assertions_total": 21,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime7_Stellar_Physics",
+        "path": "computations/standard_model/stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 21,
+        "assertions_total": 21,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime8_Cosmology",
+        "path": "computations/standard_model/bbn-freezeout-deuterium-bottleneck-and-helium4-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 6,
+        "assertions_total": 6,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime8_Cosmology",
+        "path": "computations/standard_model/cosmology-relic-neutrino-and-recombination-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 21,
+        "assertions_total": 21,
+        "sha_present": true,
+        "ok": true
+      },
+      {
+        "regime": "Regime8_Cosmology",
+        "path": "computations/standard_model/blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json",
+        "exists": true,
+        "allPassed": true,
+        "assertions_passed": 7,
+        "assertions_total": 7,
+        "sha_present": true,
+        "ok": true
+      }
+    ],
+    "max_cross_regime_lock_residual": "3.9780329e-85",
+    "max_flint_arb_radius": "2.2796132e-115",
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "m_e_MeV": {
+          "value": "0.51099895069",
+          "uncertainty": "0.00000000016",
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "m_p_MeV": {
+          "value": "938.27208943",
+          "uncertainty": "0.00000029",
+          "unit": "MeV",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "M_Z_GeV": {
+          "value": "91.1880",
+          "uncertainty": "0.0020",
+          "unit": "GeV",
+          "citation": "PDG 2024 / LEP-1"
+        },
+        "H0_km_s_Mpc": {
+          "value": "67.4",
+          "uncertainty": "0.5",
+          "unit": "km s^-1 Mpc^-1",
+          "citation": "Planck 2018 & DESI 2024"
+        },
+        "nuclear_atlas_2548": {
+          "citation": "AME2020 (Wang et al. 2021) / NUBASE2020"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

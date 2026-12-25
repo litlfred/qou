@@ -45,7 +45,8 @@ is used; but the uniqueness step should not be described as discharged.
 
 ## Base ring (§7c)
 
-Generic `[Field K]`, like the rest of the convention-D chain.  No ordering, no `ℝ`.
+A commutative ring in which `q`, `q² + 1` and every `1 − q^{2i}` (`i > 0`) are units; the last
+section restates the results over a field.  No ordering, no `ℝ`.
 
 LaTeX label: `thm:markov-normalisation`
 -/

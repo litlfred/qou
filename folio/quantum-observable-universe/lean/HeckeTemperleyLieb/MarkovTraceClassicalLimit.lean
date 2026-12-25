@@ -3,6 +3,7 @@ import Mathlib.GroupTheory.Perm.Option
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Quotient
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Group
@@ -104,7 +105,7 @@ theorem two_pow_mul_trClassical (σ : Perm α) :
   unfold trClassical
   rw [card_states_eq_two_pow_cycles]
   push_cast
-  field_simp
+  exact mul_div_cancel₀ _ (pow_ne_zero _ two_ne_zero)
 
 /-- The trivial braid has every colouring as a state. -/
 theorem trClassical_one : trClassical (1 : Perm α) = 1 := by
@@ -178,8 +179,7 @@ def statesMarkov (σ : Perm α) (a : α) : States (markovMove σ a) ≃ States �
 theorem trClassical_markov (σ : Perm α) (a : α) :
     trClassical (markovMove σ a) = (1 / 2) * trClassical σ := by
   unfold trClassical
-  rw [Fintype.card_congr (statesMarkov σ a), Fintype.card_option]
-  field_simp
+  rw [Fintype.card_congr (statesMarkov σ a), Fintype.card_option, pow_succ, mul_comm _ (2 : ℚ)]
   ring
 
 /-! ### The trace `z^{n − cyc(σ)}` and its value at `z_D(1) = 1/2`
@@ -248,21 +248,22 @@ theorem trZ_markov {R : Type*} [CommRing R] (z : R) (σ : Perm α) (a : α) :
       have := cycles_le_card σ; omega, pow_succ, mul_comm]
 
 /-- `z_D = q³/(q²+1)` is `1/2` at `q = 1`. -/
-theorem zD_at_one {K : Type*} [Field K] : (1 : K) ^ 3 / ((1 : K) ^ 2 + 1) = 1 / 2 := by
+theorem zD_at_one {R : Type*} [CommRing R] :
+    (1 : R) ^ 3 * Ring.inverse ((1 : R) ^ 2 + 1) = Ring.inverse 2 := by
   norm_num
 
-/-- **`2ⁿ · tr_{1/2}(σ) = 2^{cyc(σ)}`.** -/
-theorem two_pow_mul_trZ_half {K : Type*} [Field K] [CharZero K] (σ : Perm α) :
-    (2 : K) ^ Fintype.card α * trZ (1 / 2 : K) σ = 2 ^ cycles σ := by
+/-- **`2ⁿ · tr_{1/2}(σ) = 2^{cyc(σ)}`**, over any commutative ring in which `z` is a half. -/
+theorem two_pow_mul_trZ_half {R : Type*} [CommRing R] (z : R) (hz : 2 * z = 1) (σ : Perm α) :
+    (2 : R) ^ Fintype.card α * trZ z σ = 2 ^ cycles σ := by
   unfold trZ
   have hle := cycles_le_card σ
   obtain ⟨d, hd⟩ : ∃ d, Fintype.card α = cycles σ + d := ⟨Fintype.card α - cycles σ, by omega⟩
-  rw [hd, show cycles σ + d - cycles σ = d by omega, pow_add, mul_assoc, ← mul_pow]
-  norm_num
+  rw [hd, show cycles σ + d - cycles σ = d by omega, pow_add, mul_assoc, ← mul_pow,
+    hz, one_pow, mul_one]
 
 /-- **The trace `z^{n − cyc}` at `z = 1/2` is the state count.** -/
 theorem trZ_half_eq_trClassical (σ : Perm α) : trZ (1 / 2 : ℚ) σ = trClassical σ := by
-  have h1 := two_pow_mul_trZ_half (K := ℚ) σ
+  have h1 := two_pow_mul_trZ_half (1 / 2 : ℚ) (by norm_num) σ
   have h2 := two_pow_mul_trClassical σ
   have hne : (2 : ℚ) ^ Fintype.card α ≠ 0 := pow_ne_zero _ two_ne_zero
   apply mul_left_cancel₀ hne
@@ -284,11 +285,11 @@ exponential in the bit count `c`, while a Landauer energy counts bits. Bean `qou
 -/
 
 /-- **No braid-independent `E` makes `𝔪 · c = E · ln 𝔪` on the unknot and the 2-unlink, unless
-`[2] = 2`.** Here `t = [2]_q`, `c = c_q² ≠ 0`, and `L = ln t`. -/
-theorem not_landauer {K : Type*} [Field K] (t c E L : K) (ht : t ≠ 0) (hc : c ≠ 0)
-    (h1 : t * c = E * L) (h2 : t ^ 2 * c = E * (2 * L)) : t = 2 := by
-  have h : t * (t * c) = 2 * (t * c) := by linear_combination h2 - 2 * h1
-  have htc : t * c ≠ 0 := mul_ne_zero ht hc
-  exact mul_right_cancel₀ htc h
+`[2] = 2`.** Here `t = [2]_q`, `c = c_q²` (neither a zero divisor), and
+`L = ln t`. -/
+theorem not_landauer {R : Type*} [CommRing R] (t c E L : R) (ht : t ∈ nonZeroDivisors R)
+    (hc : c ∈ nonZeroDivisors R) (h1 : t * c = E * L) (h2 : t ^ 2 * c = E * (2 * L)) : t = 2 :=
+  sub_eq_zero.mp <| (mul_right_mem_nonZeroDivisors_eq_zero_iff (mul_mem ht hc)).mp <| by
+    linear_combination h2 - 2 * h1
 
 end QOU.Braiding.ClassicalTrace

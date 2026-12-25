@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fanchiotti-kniehl-sirlin1993",
+  "type": "article-journal",
+  "title": "Incorporation of QCD effects in basic corrections of the electroweak theory",
+  "author": [
+    {
+      "family": "Fanchiotti",
+      "given": "Sergio"
+    },
+    {
+      "family": "Kniehl",
+      "given": "Bernd A."
+    },
+    {
+      "family": "Sirlin",
+      "given": "Alberto"
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "volume": "48",
+  "page": "307-331",
+  "DOI": "10.1103/PhysRevD.48.307",
+  "URL": "https://doi.org/10.1103/PhysRevD.48.307",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

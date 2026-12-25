@@ -5,126 +5,132 @@ import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
-# Full row rank ⇒ some `r × r` minor is nonzero
+# Independent rows ⇒ some `r × r` minor is nonzero
 
-For `M : Matrix (Fin r) (Fin n) K` over a field, linearly independent rows
-force **some** `r × r` column selection to have nonzero determinant.
+For `M : Matrix (Fin r) (Fin n) R` over a commutative ring, linearly independent rows mean that
+**no nonzero `a : R` kills every `r × r` minor** (McCoy). Over a nontrivial ring, `a = 1` gives a
+nonzero minor.
 
 **Mathlib does not have this.** It has the square characterisation
-(`Matrix.linearIndependent_rows_iff_isUnit`, `m × m` only) and the rank API
-(`Matrix.rank`, `rank_eq_finrank_span_cols`), but nothing connecting rank to
-minors of a *rectangular* matrix — there is no minor API outside
-`Adjugate` and `PosDef`.
+(`Matrix.linearIndependent_rows_iff_isUnit`, `m × m` over a field) and the rank API, but nothing
+connecting independence to minors of a *rectangular* matrix.
 
 ## Why it is wanted here
 
-This is the missing hypothesis of `CauchyBinet.det_gram_map_ne_zero`, which
-takes "one `r × r` minor of the integer matrix `M` is nonzero" and returns
-"`det (N Nᵀ) ≠ 0` over every characteristic-zero field". Linear independence
-of the rows is what a caller actually has; a nonzero minor is what the
-Cauchy–Binet corollary wants. This file is the bridge, and
-`det_gram_map_ne_zero_of_linearIndependent` at the bottom is the composite:
+This is the missing hypothesis of `CauchyBinet.det_gram_map_ne_zero`, which takes "one `r × r`
+minor of the integer matrix `M` is nonzero" and returns "`det (N Nᵀ) ≠ 0` over every commutative
+ring of characteristic zero". Linear independence of the rows is what a caller actually has. The
+composite at the bottom is `det_gram_map_ne_zero_of_linearIndependent`:
 
   `M : Matrix (Fin r) (Fin n) ℤ` with `ℚ`-independent rows
-    ⟹ `det (N Nᵀ) ≠ 0` for `N = M.map (Int.cast : ℤ → k)`, any `[CharZero k]`.
+    ⟹ `det (N Nᵀ) ≠ 0` for `N = M.map (Int.cast : ℤ → k)`, any `[CommRing k] [CharZero k]`.
 
-## Proof route
+## Proof
 
-Three moves, all at the level of *column indices* — never converting a set of
-column vectors back into a set of indices, which is where this argument
-usually gets painful in a proof assistant.
-
-1. Independent rows ⇒ `M.rank = r` (`LinearIndependent.rank_matrix`) ⇒ the
-   columns span `K^r`, since `rank` is also the dimension of the column span.
-2. `exists_linearIndepOn_extension` extracts an **index set** `b ⊆ Fin n` whose
-   columns are independent and still cover the rest. It is stated for
-   `LinearIndepOn`, i.e. indexed by a set, so no vector-to-index step arises.
-3. Independent + spanning ⇒ `b` is a basis ⇒ `b.card = r`; enumerate `b` in
-   increasing order with `Finset.orderEmbOfFin` to get the `Selector`, and the
-   resulting square submatrix has independent columns, hence is a unit.
+Let `a ≠ 0`, and take the largest `s` such that `a` does not kill some `s × s` minor, on rows
+`f` and columns `g`. If `s < r`, add a row `i` outside `f`. The cofactors of the
+`(s+1) × (s+1)` matrices on the rows `i, f` and the columns `k, g` along their first column do
+not depend on `k`. Expanding along that column, `a` times these cofactors is a relation
+between the rows `i, f` of `M`, because `a` kills every `(s+1) × (s+1)` minor. The
+coefficient of row `i` is `a` times the chosen `s × s` minor, which is not zero. So `s = r`,
+and sorting the columns gives a `Selector`.
 -/
 
 namespace RankMinor
 
 open Matrix Finset CauchyBinet
 
-variable {K : Type*} [Field K]
+section McCoy
 
-/-! ## Step 1 — full row rank makes the columns span -/
+variable {R : Type*} [CommRing R]
 
-/-- **The columns of a full-row-rank matrix span `K^r`.** Row rank is column
-rank, so the column span has dimension `r` inside an `r`-dimensional space. -/
-theorem span_col_eq_top {r n : ℕ} (M : Matrix (Fin r) (Fin n) K)
-    (hM : LinearIndependent K M.row) :
-    Submodule.span K (Set.range M.col) = ⊤ := by
-  have hrank : M.rank = r := by simpa using hM.rank_matrix
-  refine Submodule.eq_top_of_finrank_eq ?_
-  rw [← M.rank_eq_finrank_span_cols, hrank, Module.finrank_fin_fun]
+/-- **One step of McCoy's argument.** If `a` does not kill the minor on rows `f` and columns `g`,
+and `i` is a row outside `f`, then `a` does not kill some minor one size larger, on the rows
+`i, f`. -/
+theorem exists_mul_det_cons_ne_zero {ι κ : Type*} {s : ℕ} {M : Matrix ι κ R}
+    (hM : LinearIndependent R M.row) {a : R} {f : Fin s → ι} {g : Fin s → κ}
+    (h : a * (M.submatrix f g).det ≠ 0) {i : ι} (hf : Function.Injective (Fin.cons i f : _ → ι)) :
+    ∃ k, a * (M.submatrix (Fin.cons i f : Fin (s + 1) → ι) (Fin.cons k g : Fin (s + 1) → κ)).det
+      ≠ 0 := by
+  by_contra hall
+  push_neg at hall
+  let c : Fin (s + 1) → R := fun j =>
+    a * ((-1) ^ (j : ℕ) * (M.submatrix ((Fin.cons i f : Fin (s + 1) → ι) ∘ j.succAbove) g).det)
+  have hrel : ∑ j, c j • (M.row ∘ (Fin.cons i f : Fin (s + 1) → ι)) j = 0 := by
+    funext k
+    rw [Pi.zero_apply, ← hall k, det_succ_column_zero, Finset.sum_apply, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have hsub : (M.submatrix (Fin.cons i f : Fin (s + 1) → ι)
+        (Fin.cons k g : Fin (s + 1) → κ)).submatrix j.succAbove Fin.succ
+        = M.submatrix ((Fin.cons i f : Fin (s + 1) → ι) ∘ j.succAbove) g := by
+      ext x y; simp
+    rw [hsub]
+    simp only [c, Pi.smul_apply, Function.comp_apply, row_apply, smul_eq_mul, submatrix_apply,
+      Fin.cons_zero]
+    ring
+  have h0 := Fintype.linearIndependent_iff.mp (hM.comp _ hf) c hrel 0
+  refine h ?_
+  have hz : (Fin.cons i f : Fin (s + 1) → ι) ∘ (0 : Fin (s + 1)).succAbove = f := by
+    ext x; simp
+  simpa [c, hz] using h0
 
-/-! ## Step 2 — extract an independent spanning set of column *indices*
+/-- **McCoy.** If the rows of `M` are independent, no nonzero `a` kills every maximal minor:
+for some strictly increasing choice of `r` columns, `a` times the minor is not zero. -/
+theorem exists_selector_mul_det_ne_zero {r n : ℕ} (M : Matrix (Fin r) (Fin n) R)
+    (hM : LinearIndependent R M.row) {a : R} (ha : a ≠ 0) :
+    ∃ f : Selector r n, a * (minorA M f).det ≠ 0 := by
+  have key : ∀ s ≤ r, ∃ (f : Fin s → Fin r) (g : Fin s → Fin n), Function.Injective f ∧
+      a * (M.submatrix f g).det ≠ 0 := by
+    intro s
+    induction s with
+    | zero => exact fun _ => ⟨Fin.elim0, Fin.elim0, fun x => x.elim0, by simpa using ha⟩
+    | succ s ih =>
+      intro hs
+      obtain ⟨f, g, hf, h⟩ := ih (by omega)
+      obtain ⟨i, hi⟩ : ∃ i, i ∉ Set.range f := by
+        by_contra hall
+        push_neg at hall
+        have := Fintype.card_le_of_surjective f hall
+        simp only [Fintype.card_fin] at this
+        omega
+      have hinj : Function.Injective (Fin.cons i f : Fin (s + 1) → Fin r) :=
+        Fin.cons_injective_iff.mpr ⟨hi, hf⟩
+      obtain ⟨k, hk⟩ := exists_mul_det_cons_ne_zero hM h hinj
+      exact ⟨_, _, hinj, hk⟩
+  obtain ⟨f, g, hf, h⟩ := key r le_rfl
+  -- the rows `f` are a permutation of all rows
+  let e : Equiv.Perm (Fin r) := Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf)
+  have hrow : (M.submatrix f g).det = (Equiv.Perm.sign e : R) * (M.submatrix id g).det :=
+    det_permute e (M.submatrix id g)
+  -- the columns `g` are distinct, so they sort into a selector
+  have hg : Function.Injective g := by
+    by_contra hg
+    exact h (by rw [hrow, det_submatrix_eq_zero_of_not_injective M hg, mul_zero, mul_zero])
+  refine ⟨sortSelector hg, fun h0 => h ?_⟩
+  have hsort : (M.submatrix id g).det
+      = (Equiv.Perm.sign (sortPerm hg) : R) * (minorA M (sortSelector hg)).det := by
+    rw [minorA, ← det_submatrix_comp_perm M (sortSelector hg).1 (sortPerm hg)]
+    congr 2
+    exact funext fun i => (sortSelector_comp_sortPerm hg i).symm
+  rw [hrow, hsort]
+  linear_combination (Equiv.Perm.sign e : R) * (Equiv.Perm.sign (sortPerm hg) : R) * h0
 
-`exists_linearIndepOn_extension` is the lemma that keeps this argument in the
-index world: it is stated for `LinearIndepOn K v b` with `b : Set ι`, so what
-comes back is a set of column indices, not a set of column vectors. -/
-
-/-- **An `r`-element set of columns forming a basis.** -/
-theorem exists_finset_col_basis {r n : ℕ} (M : Matrix (Fin r) (Fin n) K)
-    (hM : LinearIndependent K M.row) :
-    ∃ S : Finset (Fin n), S.card = r ∧ LinearIndepOn K M.col (S : Set (Fin n)) := by
-  obtain ⟨b, -, -, hcover, hind⟩ :=
-    exists_linearIndepOn_extension (K := K) (v := M.col)
-      (linearIndepOn_empty K M.col) (Set.empty_subset (Set.univ : Set (Fin n)))
-  -- the covered image already spans, so `b`'s columns span too
-  have hspan : Submodule.span K (M.col '' b) = ⊤ := by
-    refine top_le_iff.mp ?_
-    rw [← span_col_eq_top M hM, ← Set.image_univ]
-    exact Submodule.span_le.mpr hcover
-  -- independent + spanning = basis, and a basis of `K^r` has `r` elements
-  haveI : Fintype b := Set.Finite.fintype (Set.toFinite b)
-  -- `Basis` lives in `namespace Module` at this Mathlib revision
-  have hbasis : Module.Basis b K (Fin r → K) := by
-    refine Module.Basis.mk hind ?_
-    rw [← Set.image_eq_range, hspan]
-  have hcard : Fintype.card b = r := by
-    have := Module.finrank_eq_card_basis hbasis
-    rwa [Module.finrank_fin_fun, eq_comm] at this
-  refine ⟨b.toFinset, ?_, ?_⟩
-  · rwa [Set.toFinset_card]
-  · rwa [Set.coe_toFinset]
-
-/-! ## Step 3 — the selector, and the minor it names -/
-
-/-- **Full row rank ⇒ a nonzero maximal minor.** Some strictly monotone
-selection of `r` columns has invertible square submatrix.
-
+/-- **Independent rows ⇒ a nonzero maximal minor**, over any nontrivial commutative ring.
 This is the hypothesis `CauchyBinet.det_gram_map_ne_zero` asks for. -/
-theorem exists_selector_det_ne_zero {r n : ℕ} (M : Matrix (Fin r) (Fin n) K)
-    (hM : LinearIndependent K M.row) :
-    ∃ f : Selector r n, (minorA M f).det ≠ 0 := by
-  obtain ⟨S, hcard, hind⟩ := exists_finset_col_basis M hM
-  -- enumerate `S` in increasing order: that is exactly a `Selector`
-  set e := S.orderEmbOfFin hcard with he
-  refine ⟨⟨e, e.strictMono⟩, ?_⟩
-  -- the selected submatrix's columns are `M.col ∘ e`, independent because
-  -- `e` is an injection of `Fin r` onto `S`
-  have hmem : ∀ i, e i ∈ (S : Set (Fin n)) := fun i => S.orderEmbOfFin_mem hcard i
-  have hcols : LinearIndependent K (minorA M ⟨e, e.strictMono⟩).col := by
-    have : (minorA M ⟨e, e.strictMono⟩).col
-        = (fun x : (S : Set (Fin n)) => M.col x) ∘ (fun i => ⟨e i, hmem i⟩) := rfl
-    rw [this]
-    refine hind.comp _ (fun i j hij => ?_)
-    exact (S.orderEmbOfFin hcard).injective (congrArg Subtype.val hij)
-  exact (Matrix.isUnit_iff_isUnit_det _).mp
-    (Matrix.linearIndependent_cols_iff_isUnit.mp hcols) |>.ne_zero
+theorem exists_selector_det_ne_zero [Nontrivial R] {r n : ℕ} (M : Matrix (Fin r) (Fin n) R)
+    (hM : LinearIndependent R M.row) : ∃ f : Selector r n, (minorA M f).det ≠ 0 := by
+  simpa using exists_selector_mul_det_ne_zero M hM one_ne_zero
+
+end McCoy
 
 /-! ## Composite — the statement a caller actually has hypotheses for
 
 An integer matrix with `ℚ`-independent rows has a nonsingular Gram matrix over
-*every* characteristic-zero field. Nothing here is ordered except `ℤ`, which is
+*every* commutative ring of characteristic zero. Nothing here is ordered except `ℤ`, which is
 the whole point: the conclusion travels to `ℂ` without the form ever being
 positive definite there.
 
-The rank argument runs over `ℚ` (a field, so §1–3 apply), the sum of squares
+The minor argument runs over `ℚ`, the sum of squares
 runs over `ℤ` (ordered, so Cauchy–Binet gives positivity), and only the final
 `≠ 0` crosses into `k`. -/
 
@@ -134,9 +140,9 @@ theorem map_minorA {r n : ℕ} {R S : Type*} [CommRing R] [CommRing S]
     minorA (M.map φ) f = (minorA M f).map φ := rfl
 
 /-- **The composite.** `M` integer with `ℚ`-linearly independent rows ⇒
-`det (N Nᵀ) ≠ 0` where `N` is `M` cast into any characteristic-zero field. -/
+`det (N Nᵀ) ≠ 0` where `N` is `M` cast into any commutative ring of characteristic zero. -/
 theorem det_gram_map_ne_zero_of_linearIndependent {r n : ℕ} {k : Type*}
-    [Field k] [CharZero k] (M : Matrix (Fin r) (Fin n) ℤ)
+    [CommRing k] [CharZero k] (M : Matrix (Fin r) (Fin n) ℤ)
     (hM : LinearIndependent ℚ (M.map (Int.cast : ℤ → ℚ)).row) :
     ((M.map (Int.cast : ℤ → k)) * (M.map (Int.cast : ℤ → k))ᵀ).det ≠ 0 := by
   obtain ⟨f, hf⟩ := exists_selector_det_ne_zero _ hM
@@ -167,7 +173,7 @@ pure bookkeeping and belongs here, not at each call site. -/
 `det_gram_map_ne_zero_of_linearIndependent`, with the row and column indices
 arbitrary finite types. -/
 theorem det_gram_map_ne_zero_of_linearIndependent' {ι κ : Type*} [Fintype ι] [Fintype κ]
-    [DecidableEq ι] {k : Type*} [Field k] [CharZero k] (M : Matrix ι κ ℤ)
+    [DecidableEq ι] {k : Type*} [CommRing k] [CharZero k] (M : Matrix ι κ ℤ)
     (hM : LinearIndependent ℚ (M.map (Int.cast : ℤ → ℚ)).row) :
     ((M.map (Int.cast : ℤ → k)) * (M.map (Int.cast : ℤ → k))ᵀ).det ≠ 0 := by
   set eι := Fintype.equivFin ι with heι

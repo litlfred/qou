@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-30T13:57:41.758257+00:00",
-  "commitSha": "bce13f80469461c5a1bc42b8ac75e80530c4cbf6",
+  "computedAt": "2026-12-23T03:44:00.584146+00:00",
+  "commitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
   "assertions": [
     {
       "name": "chebyshev_load_bearing_identity_verified_count",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 356,
+  "durationMs": 790,
   "computation": "binomial-pattern-chebyshev-derivation",
   "scriptFile": "binomial_pattern_chebyshev_derivation.py",
-  "scriptHash": "bc2ac30f677d",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "ba9769e5e01c",
+  "scriptCommitSha": "0b5d7f1176495e0b50c183cd7f463b8c43a197a6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,14 +32,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

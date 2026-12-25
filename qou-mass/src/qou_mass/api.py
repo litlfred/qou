@@ -284,10 +284,25 @@ def predict_nucleon(
             method="borromean-tower",
             precision_dps=precision_dps,
         )
-    if particle == "p":
-        return predict("p", observable="mass", precision_dps=precision_dps)
-    if particle == "n":
-        return predict("n", observable="mass", precision_dps=precision_dps)
+    if particle in ("p", "n"):
+        # Read the free-nucleon row itself. `predict(..., "mass")` prefers the
+        # row's `composite_mass`, which is an ATOMIC mass: for Z=1, N=0 it is
+        # the hydrogen atom, one electron heavier than the proton.
+        Z, N = (1, 0) if particle == "p" else (0, 1)
+        row = _lookup_row(Z, N)
+        if row is None or row.get("prediction_type") != "mass":
+            raise ValueError(f"no free-nucleon mass row for {particle!r}")
+        ppm = row.get("err_ppm")
+        return Prediction(
+            atom=particle,
+            Z=Z, N=N,
+            observable="mass",
+            value=Decimal(str(row["prediction_MeV_50dps"])),
+            units="MeV",
+            ppm_vs_codata=(Decimal(str(ppm)) if ppm is not None else None),
+            method=row.get("layer", "?"),
+            precision_dps=precision_dps,
+        )
     raise ValueError(f"unknown particle: {particle!r}")
 
 

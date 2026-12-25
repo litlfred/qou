@@ -4,7 +4,7 @@ qbeta_ladder_convention_fee_probe.py — the Q_beta ladder's agreement rests on
 THREE simultaneously non-canonical choices, each larger than the residual it
 supports.
 
-# Ref: folio/quantum-observable-universe/mass-theory/q-beta-categorical-precision-ladder.md
+# Ref: folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.md
 # Ref: docs/audits/2026-05-24-q-beta-net-ansatz-fitting-finding.md
 # Ref: docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md
 
@@ -70,13 +70,23 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from _li_2_q_util import flavor_split_leading  # noqa: E402
-from qou_substrate.constants import Q_NEUTRON_MEV, M_E_MEV  # noqa: E402
+from qou_substrate.constants import M_E_MEV  # noqa: E402
+# This probe reproduces figures recorded against the AME-2020-derived decay
+# energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
+# 2022 since the owner ruling of 2026-12-22.
+from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
+Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
 
 set_compute_dps()
 
 ME = mp.mpf(str(M_E_MEV))
 QEXP = mp.mpf(str(Q_NEUTRON_MEV))
-MUON_WITNESS = HERE.parent / "q-pinning-50-digit.witness.json"
+# The muon (ideal / CAL-2) pin, through the q_parameter API rather than a
+# direct read of the anchor-defining witness (bean qou-aj91). q_muon_at(70)
+# is the same 70-digit string as q-pinning-50-digit.witness.json:
+# derived_50_digit.q, so no number moves.
+from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
+Q_MUON_LIVE_STR = mp.nstr(_q_muon_at(70), 70, strip_zeros=False)
 
 
 def ladder(q, z, w_mixed, n_rungs=5):
@@ -107,8 +117,7 @@ def main() -> int:
     import json
 
     q_pr = Q_MP
-    q_mu = mp.mpf(str(json.loads(MUON_WITNESS.read_text())
-                      ["derived_50_digit"]["q"]))
+    q_mu = mp.mpf(Q_MUON_LIVE_STR)
 
     wb = WitnessBuilder("qbeta-ladder-convention-fee", engine="mpmath")
     wb.set_description(

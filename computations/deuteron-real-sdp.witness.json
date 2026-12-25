@@ -944,8 +944,8 @@
             1000000.0
           ],
           "duality_gap": 0.0,
-          "primal_obj_str": "2.2245662",
-          "dual_obj_str": "2.2245662",
+          "primal_obj_str": "2.2245662000000000000000000000000000000000",
+          "dual_obj_str": "2.2245662000000000000000000000000000000000",
           "x_star_str": [
             "12.3662016408882500324426160101697429445151884634046278364096",
             "0.0",
@@ -1279,10 +1279,10 @@
     "phase_C_dual_solve": "diagnostic (unbounded on full space; bounded on positive subspace)",
     "phase_D_lean_wiring": "pending (deuteron_emptySDP -> deuteron_realSDP)"
   },
-  "scriptHash": "5d271c28f21f",
-  "scriptCommitSha": "351c5b8edd0cda2d8ef5d4d9fc42f628f7113ce1",
-  "commitSha": "351c5b8edd0cda2d8ef5d4d9fc42f628f7113ce1",
-  "computedAt": "2026-12-16T00:05:48.385858+00:00",
+  "scriptHash": "113c2b5769da",
+  "scriptCommitSha": "9fafe812535b605376591e4c95a68f4a91871412",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "computedAt": "2026-12-22T17:36:31.088473+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -67,26 +67,26 @@
       "tr_W": "0.69116647835844452615",
       "tr_WWp": "0.47771110080641416552",
       "product": "0.47771110080641416552",
-      "rel_diff": "0.0"
+      "rel_diff": "5.056735446e-46"
     },
     "bond_letters": {
       "pp": {
         "tr_V": "0.69116647835844452615",
         "tr_VVp": "0.47771110080641416552",
         "product": "0.47771110080641416552",
-        "rel_diff": "0.0"
+        "rel_diff": "5.0567354e-46"
       },
       "nn": {
         "tr_V": "0.36956860635762307233",
         "tr_VVp": "0.13658095480511575676",
         "product": "0.13658095480511575676",
-        "rel_diff": "0.0"
+        "rel_diff": "5.0567354e-46"
       },
       "pn": {
         "tr_V": "0.51382013006277486578",
         "tr_VVp": "0.2640111260577268794",
         "product": "0.2640111260577268794",
-        "rel_diff": "2.2958874e-41"
+        "rel_diff": "5.0567509e-46"
       }
     },
     "tripled_coefficient_MeV": "8.7727389412763",
@@ -94,8 +94,13 @@
     "peak_A": 62
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
     "producer": "computations/qbeta/qbeta_disjoint_support_factorisation_probe.py",
-    "elapsed_sec": 0.289
-  }
+    "elapsed_sec": 0.816
+  },
+  "engine": "python",
+  "computedAt": "2026-12-23T06:44:58.349484+00:00",
+  "scriptFile": "qbeta_disjoint_support_factorisation_probe.py",
+  "scriptHash": "6b8983ab46e2",
+  "commitSha": "c4fdff7b884727459921fe6a9747b10603c9b207"
 }

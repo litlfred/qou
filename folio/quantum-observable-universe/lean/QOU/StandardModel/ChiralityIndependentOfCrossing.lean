@@ -23,7 +23,7 @@ reads handedness off the **crossing sign**: `σᵢ` carries weight `q`, `σᵢ�
 carries `q⁻¹`, and "the weak force … couples only to left-handed particles.
 This maps to crossing chirality."
 
-[`brings-surface/archimedean-chirality.md`](../../../brings-surface/archimedean-chirality.md)
+[`particles-defined/archimedean-chirality.md`](../../../particles-defined/archimedean-chirality.md)
 reads it off the **Reeb involution** instead: "Chirality is … encoded in the
 `±`-eigenspaces of the Reeb involution `ξ ↦ −ξ`", carried by the *vertical*
 component `α_V`; "bosons, being purely horizontal, are chirality-blind."

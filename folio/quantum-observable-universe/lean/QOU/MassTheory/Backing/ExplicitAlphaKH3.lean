@@ -22,7 +22,7 @@ Let `A` be an `R`-algebra containing `σ₁, σ₂` with the Hecke relations
 Ground ring: any `CommRing R`, `q : Rˣ`; no field.
 -/
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/explicit-alpha-k-h3.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-archimedean-realisation/explicit-alpha-k-h3.md
 
 namespace QOU.MassTheory.Backing.ExplicitAlphaKH3
 

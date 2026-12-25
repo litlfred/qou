@@ -45,11 +45,8 @@ Only terminating sums occur, and every quotient is given as a (numerator, denomi
 * `sixJ_hook₀₀` … `sixJ_hook₂₂`: the four `6j` symbols of three spin-`1/2` strands, as explicit
   pairs; their quotients are `-1 / [2]`, `[3] / [2] ^ 2`, `1`, `1 / [2]`.
 
-## Not proved here
-
-The general orthogonality relation and the Biedenharn–Elliott (pentagon) identity for `sixJNum /
-sixJDen` are not stated in this file; see bean `qou-q6j3`.  The case of three spin-`1/2` strands
-is `MathlibExt.QuantumSixJ.sum_hookF_mul_hookF`.
+The orthogonality relation and the pentagon (Biedenharn–Elliott) identity for all colours are in
+`MathlibExt.QuantumSixJ.RacahPentagon`.
 
 ## References
 
@@ -344,7 +341,8 @@ theorem sixJ_hook₂₂ (δ : R) :
     ring
 
 /-- **The Kauffman–Lins `6j` symbols of three spin-`1/2` strands are the hook associator.**  The
-Kauffman–Lins loop value is `-[2]`, so the comparison is with `hookF (-δ)`: the diagonal symbols
+Kauffman–Lins loop value is `-[2]` (Kauffman's sign; the vacuum loop `d = [2] = −δ` is the loop of
+the sign-twisted cup, `TLRectFibre.loop_val_twisted`), so the comparison is with `hookF (-δ)`: the diagonal symbols
 are `hookF (-δ) i i / (-δ)`, and the product of the two off-diagonal symbols is
 `hookF (-δ) 0 1 * hookF (-δ) 1 0 / (-δ) ^ 2`.  (The off-diagonal symbols themselves depend on the
 normalisation of the basis vectors; their product does not.) -/

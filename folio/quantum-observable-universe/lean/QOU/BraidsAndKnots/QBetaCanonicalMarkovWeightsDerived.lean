@@ -45,8 +45,8 @@ member for any real exponent, not only no integer one.
 
 ## Base ring (§7c)
 
-`ℝ`, forced: `markovWeight0/1/2` and `canonical_y3/y21` are `ℝ`-valued, and the
-`positivity` discharges of `q² + 1 ≠ 0` / `q⁴ + q² + 1 ≠ 0` are archimedean.
+`ℝ`, because `canonical_y3/y21` are `ℝ`-valued; `markovWeight0/1/2` and `ocneanuWeight` hold over
+any commutative ring. The `positivity` discharges of `q² + 1 ≠ 0` / `q⁴ + q² + 1 ≠ 0` are archimedean.
 
 LaTeX label: `prop:qbeta-canonical-markov-weights-explicit-instance`
 -/
@@ -67,6 +67,7 @@ theorem canonical_y3_eq_markovWeight0 (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y3 markovWeight0 canonicalMarkovZD
+  simp only [Ring.inverse_eq_inv']
   field_simp
   ring
 
@@ -77,6 +78,7 @@ theorem canonical_y21_eq_markovWeight2 (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold canonical_y21 markovWeight2 canonicalMarkovZD
+  simp only [Ring.inverse_eq_inv']
   field_simp
   ring
 
@@ -87,6 +89,7 @@ theorem markovWeight1_at_markovZD (q : ℝ) :
   have hp : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hp' : (q ^ 4 + q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   unfold markovWeight1 canonicalMarkovZD
+  simp only [Ring.inverse_eq_inv']
   field_simp
   ring
 
@@ -110,8 +113,9 @@ theorem canonicalInstance_eq_ocneanuWeight (q : ℝ) (hq2 : q ^ 2 ≠ 1) :
           = ocneanuWeight q (canonicalMarkovZD q) (ofRowLens [2, 1] (by decide))
       ∧ CanonicalMarkovWeightsH3.y111 q
           = ocneanuWeight q (canonicalMarkovZD q) (ofRowLens [1, 1, 1] (by decide)) := by
-  rw [ocneanuWeight_rowLens_three q _ hq2, ocneanuWeight_rowLens_twoOne q _ hq2,
-    ocneanuWeight_rowLens_oneCubed q _ hq2]
+  have h2 := (hook_units_real hq2).1
+  rw [ocneanuWeight_rowLens_three q _ h2, ocneanuWeight_rowLens_twoOne q _ h2,
+    ocneanuWeight_rowLens_oneCubed q _ h2]
   exact canonicalInstance_eq_markovWeights q
 
 /-- Total weight normalisation `y_3(q) + 2 * y_{2,1}(q) = 1` of the canonical

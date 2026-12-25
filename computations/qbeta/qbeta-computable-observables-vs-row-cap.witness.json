@@ -112,37 +112,37 @@
     ],
     "projection": {
       "atom": {
-        "c_1": "0.24474637290221",
-        "c_sigma": "0.53930524342288",
-        "a": "1.7100027613742",
-        "b": "-1.1706975179513",
-        "tr_M": "0.57517224391777187083",
+        "c_1": "0.12201919421217",
+        "c_sigma": "0.048881556642677",
+        "a": "0.63253706137073",
+        "b": "-0.58365550472805",
+        "tr_M": "0.15196833920423160759",
         "in_cone": false,
         "is_convex": false
       },
       "free": {
-        "c_1": "0.48156636627372",
-        "c_sigma": "1.061144495454",
-        "a": "3.3646252091425",
-        "b": "-2.3034807136885",
-        "tr_M": "1.1317169043222100827",
+        "c_1": "0.24008666308561",
+        "c_sigma": "0.096180030498847",
+        "a": "1.2445887167425",
+        "b": "-1.1484086862437",
+        "tr_M": "0.2990150171846400767",
         "in_cone": false,
         "is_convex": false
       }
     },
     "delta_bind_projection": {
-      "c_1": "-0.2368199933715",
-      "c_sigma": "-0.52183925203113",
-      "a": "-1.6546224477684",
-      "b": "1.1327831957372",
+      "c_1": "-0.11806746887345",
+      "c_sigma": "-0.04729847385617",
+      "a": "-0.61205165537181",
+      "b": "0.56475318151564",
       "in_cone": false,
       "is_convex": false
     },
     "traces": {
-      "atom": "0.5751722439177718708265353",
-      "free": "1.131716904322210082731308",
-      "delta": "-0.5565446604044382119047722",
-      "linearity_residual": "2.29589e-41"
+      "atom": "0.1519683392042316075926657",
+      "free": "0.2990150171846400767021604",
+      "delta": "-0.1470466779804084691094947",
+      "linearity_residual": "8.60958e-42"
     },
     "tall_block": {
       "partition": [
@@ -151,7 +151,7 @@
         1
       ],
       "dim": 16,
-      "max_abs_operator_entry": "5.12143485442",
+      "max_abs_operator_entry": "2.13045781729",
       "ocneanu_weight_abs": "1.105854e-17"
     }
   },
@@ -161,15 +161,15 @@
     "what_survives": "Reading a SPECTRUM rather than a trace does see the tall blocks -- rho_(3,2,1)(Delta_bind) is nonzero while its trace contribution is exactly zero. That is not a rescue: the block carries no states at N = 2. Every route from a >2-row block to a physical number is either a trace (zeroed) or a spectrum (stateless).",
     "scope": "Scope-(a). No content block is edited here."
   },
-  "gitCommit": "c5deb6e9193197bb0369ab3a2e1b7b6ca84aea99",
+  "gitCommit": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
   "durationMs": 0,
   "scriptFile": "qbeta_computable_observables_vs_row_cap_probe.py",
-  "scriptHash": "37996abaad94",
-  "scriptCommitSha": "c5deb6e9193197bb0369ab3a2e1b7b6ca84aea99",
-  "commitSha": "c5deb6e9193197bb0369ab3a2e1b7b6ca84aea99",
+  "scriptHash": "4f72a3044c2b",
+  "scriptCommitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
+  "commitSha": "1e07d62e9c6697c93cccd8f8bde12c9c0d0b1819",
   "engine": "mpmath",
-  "computedAt": "2026-09-04T12:32:02.126632+00:00",
-  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-23T16:13:00.095560+00:00",
+  "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin"

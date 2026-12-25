@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-15T17:32:13.908735+00:00",
-  "commitSha": "515ef592b8ba070a212da2333472a3910ae0c4d3",
+  "computedAt": "2026-12-23T00:34:27.015811+00:00",
+  "commitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
   "assertions": [
     {
       "name": "D0_W_squared_is_q^-2",
@@ -27,20 +27,23 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 27,
   "computation": "gg-decay",
   "scriptFile": "gg_decay_probe.py",
-  "scriptHash": "a2836126f22b",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "ba6bfecee3b8",
+  "scriptCommitSha": "6bd996a8bcd063ebdcc0b9cf3019204bed327ada",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -370,5 +373,6 @@
     "BBB|BBBBBB;g1": "0.0125945280820296",
     "VVVVVV|BBBBBB;g0": "-0.045174613753292",
     "VVVVVV|BBBBBB;g1": "0.054122176179752"
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,0 +1,17 @@
+{
+ "status": "arxiv-nonexclusive",
+ "searched": [
+  {
+   "where": "https://arxiv.org/abs/1502.06698",
+   "result": "no licence statement found; copyrighted by default, so fair use only",
+   "on": "2026-12-18"
+  },
+  {
+   "where": "https://arxiv.org/abs/1502.06698v2",
+   "result": "licence link http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (arXiv non-exclusive distribution licence; no reuse grant), so fair use only",
+   "on": "2026-12-19"
+  }
+ ],
+ "note": "arXiv non-exclusive distribution licence: recorded by reference under fair use (owner 2026-12-04, light ingest). No PDF committed. The PDF was fetched from arxiv.org on 2026-12-19 and read once by referenced-source.py to write referenced.json (sha256 50379a55f3f3615d74b4c5d3e71670543792078e746b68d16df39c700d417db3) and its outline; manifest.jsonld written by gen-library-jsonld.ts --entry.",
+ "written_by": "alpha-em prior-art intake (decision card tapped 2026-12-18 14:33Z, 'Add all and ingest top five')"
+}
