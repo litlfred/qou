@@ -379,7 +379,7 @@
       "ref": "sim:gs-graph-moves",
       "title": "Gröbner–Shirshov steps as graph moves",
       "page": "simulators/gs_graph_moves.html",
-      "block": "folio/quantum-observable-universe/braids-and-knots/gs-graph-moves-sim.ts",
+      "block": "folio/quantum-observable-universe/notation/gs-graph-moves-sim.ts",
       "uses": [
         "rem:glossary-groebner-shirshov-basis",
         "def:hecke-normal-form"
