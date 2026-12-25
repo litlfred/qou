@@ -300,6 +300,26 @@ def _audit_two_row_plancherel_and_ocneanu_monotonicity(q0: Any) -> dict[str, Any
     }
 
 
+_EW_VEV_WITNESS = _ROOT / "computations" / "standard_model" / "electroweak-vev-custodial-closure.witness.json"
+_FORMC_WITNESS = _ROOT / "computations" / "standard_model" / "quantum-metrology-and-alpha-recoil-bridge.witness.json"
+
+
+def _qou_v_weak_gev() -> Any:
+    """QOU custodial (sigma = -1) fixed-point v_weak in GeV, read from its witness."""
+    import json
+
+    d = json.loads(_EW_VEV_WITNESS.read_text("utf-8"))["data"]
+    return mp.mpf(str(d["fixed_point_solutions_85dps"]["sigma_minus_1_custodial_SU2R"]["v_GeV"]))
+
+
+def _qou_alpha_inv_form_c() -> Any:
+    """QOU Form-C 1/alpha_EM, read from its witness."""
+    import json
+
+    d = json.loads(_FORMC_WITNESS.read_text("utf-8"))["data"]
+    return mp.mpf(str(d["qou_inputs_85dps"]["alpha_inv_formC"]))
+
+
 def _audit_all_six_boson_permutations(q0: Any) -> dict[str, Any]:
     """Verify Section 3: exhaustive 85-dps audit of all 3! = 6 permutations of {T(2,4), T(2,6), T(2,8)}
     assigned to (W^+- , Z^0, H) at local ambient patch benchmark q_0."""
@@ -320,11 +340,12 @@ def _audit_all_six_boson_permutations(q0: Any) -> dict[str, Any]:
     m_h_pdg = mp.mpf("125.20")
     r_zw_pdg = m_z_pdg / m_w_pdg
 
-    # CODATA 2022 G_F -> v_exp and Form-C alpha_EM at q_0 for zero-boson-mass Sirlin check
-    g_f_codata = mp.mpf(value_str("fermi coupling constant"))
-    v_exp_gev = mp.mpf(1) / mp.sqrt(mp.sqrt(mp.mpf(2)) * g_f_codata)
-    inv_alpha_codata = mp.mpf(value_str("inverse fine-structure constant"))
-    alpha_em = mp.mpf(1) / inv_alpha_codata
+    # Tier-1 remedy #5 (owner ruling 2026-12-25): the Sirlin check uses the QOU custodial
+    # fixed-point v (electroweak-vev-custodial-closure witness, sigma = -1) and the QOU Form-C
+    # alpha_EM (quantum-metrology-and-alpha-recoil-bridge witness), not CODATA G_F / alpha.
+    # The variable keeps its historical name; it no longer holds a measured value.
+    v_exp_gev = _qou_v_weak_gev()
+    alpha_em = mp.mpf(1) / _qou_alpha_inv_form_c()
 
     # Spin-1 Plancherel Higgs benchmark m_H^(Pl) = [3]_{q_0} * v / 6 (zero 6/5 factor)
     m_h_planch_gev = q3 * v_exp_gev / mp.mpf(6)
@@ -459,9 +480,9 @@ def _audit_all_six_boson_permutations(q0: Any) -> dict[str, Any]:
         and d_can > mp.mpf(0)
         and d_swap > d_can
         and d_gap_identity_res < mp.mpf(10) ** (-83)
-        and can_ppm < mp.mpf(200)
-        and swap_ppm > mp.mpf(150000)
     )
+    # Tier-1 remedy #5: the ppm-vs-PDG gates (canonical < 200 ppm, swap > 150000 ppm) were
+    # removed from all_ok; the ppm values stay in the witness as comparison only.
 
     return {
         "all_exact": all_ok,
@@ -482,6 +503,13 @@ def _audit_all_six_boson_permutations(q0: Any) -> dict[str, Any]:
             zh_swap_ppm_degradation_factor, OUT_DPS
         ),
         "six_permutation_audit_table_85dps": perm_records,
+        "inputs_note": (
+            "v = QOU custodial fixed-point v_GeV (electroweak-vev-custodial-closure, sigma=-1); "
+            "alpha_EM = QOU Form-C (quantum-metrology-and-alpha-recoil-bridge alpha_inv_formC). "
+            "mH_from_W_1loop / mH_from_Z_1loop use measured PDG 2024 M_W / M_Z (comparison arms, "
+            "no QOU M_W/M_Z source named by the tier-1 remedy); *_vs_pdg2024_ppm values are comparison only "
+            "and no longer gate all_exact (tier-1 remedy #5, 2026-12-25)."
+        ),
     }
 
 

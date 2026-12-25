@@ -486,6 +486,24 @@
         "severity": "full example read; no nonspeakable construction present",
         "evidence": "\r"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "38c74a6bbeca",
+          "ts": "fa7796781031",
+          "lean": "9e4a650163a0",
+          "lean_statement": "48866405d023"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ff978e2ddfed3fd5d58b498ed9c1348958c825ed",
+        "notes": "Prose matches its sources. μ_0 is used only as the half-life scale, which agrees with def:hadron-half-life and the 2026-12-22 owner ruling. The Lean comment gives G_F^2 m_e^5 = 243 E_× μ_× /(2N_v^4) = 81 q(q−1) μ_0/(2N_v^4), and mu_cross is documented as μ_× = m_e/(3E_×), separate from μ_0. Table 1 (243 (m_e/3)/(2N_v^4)) gives the same number. Recomputed at q0=1.10998: sensitivity closed form 48.197 (≈48 OK); W(q0) closed form 1.18750 (OK); W(1)=1/4 (OK); Table 5 MAE 4.5% (OK). all_six_agree proves the six t_pred/obs ratios of Table 3 lie in (1/1.25, 1.25), as line 44 says. Table 4 is honestly flagged as not reproduced by any script. g_A is accurately marked as a fit and N_v as open. Minor, not verdict-bearing: (a) line 66 calls W = tr((σ1σ2)^5) 'the coupling of the rate formula'. The definition's coupling is W_2 = t_1 + c_em t_2, so W is the t_1 term and equals the coupling only when t_2 = 0. (b) line 5 lists q, μ_0, the matrix element and the Table 6 inputs, but omits f(Q) and c_em, which the definition also treats as inputs. (c) the Table 3 ratio column is corr/obs, which all_six_corrected_agree covers, not all_six_agree. (d) the Lean module docstring is stale: q=1.110, 'factor 1.2', and overshoot attributed to the missing crossings of W."
+      }
     ]
   }
 }

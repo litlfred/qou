@@ -23,6 +23,7 @@ export default chapter({
         "quantum-networks-and-entanglement-chapter-thread",
         "electrical-networks-kron-intro",
         "electrical-network",
+        "electrical-network-passive-properties",
         "vacuum-network-principles",
         "vacuum-network-principles-proof",
         "reduced-mass-series-conductance-remark",

@@ -127,6 +127,7 @@ export default chapter({
         "feynman-markov-identification-proof",
         "feynman-categorical-trace",
         "feynman-categorical-trace-proof",
+        "feynman-weight-and-mass-readings",
       ],
     }),
     section({

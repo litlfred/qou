@@ -1,6 +1,7 @@
 import QOU.LiftingDescent.MassTraceIdentity
 import MathlibExt.YekutieliIntegration
 import QOU.Core.CategoricalLagrangianTwoTermBridge
+import QOU.Core.CategoricalConnectionLeibniz
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 
@@ -1585,6 +1586,20 @@ def matConnection {d : ℕ} (Ω : Matrix (Fin d) (Fin d) R) :
   leibniz_rhs := ((adEndo Ω ▷ matObj R d) ≫ (matFrobHopf d).mul +
       (matObj R d ◁ adEndo Ω) ≫ (matFrobHopf d).mul) ≫ (ρ_ (matObj R d)).inv
   leibniz := by rw [← Category.assoc, adEndo_leibniz]
+
+/-- **`matConnection Ω` satisfies the Leibniz rule** `∇(ab) = ∇(a)·b + a·∇(b)`
+(`QOU.CategoricalConnection.IsLeibniz`): its `leibniz_rhs` is the Leibniz sum, by
+`leibnizSum_mk_unit`, since `Ω¹ = 𝟙` and the braiding with `𝟙` is trivial. Bean qou-dmte. -/
+theorem matConnection_isLeibniz {d : ℕ} (Ω) :
+    (matConnection (R := R) (d := d) Ω).IsLeibniz := by
+  unfold QOU.CategoricalConnection.IsLeibniz matConnection
+  rw [QOU.CategoricalConnection.leibnizSum_mk_unit]
+
+/-- `matConnection Ω` as a `QOU.LeibnizConnection`, an instance of
+`def:categorical-connection` with its Leibniz rule proved. -/
+def matLeibnizConnection (d : ℕ) :=
+  fun Ω => (⟨matConnection (R := R) (d := d) Ω, matConnection_isLeibniz Ω⟩ :
+    QOU.LeibnizConnection (matFrobHopf (R := R) d))
 
 /-- Linear evaluation trace functional `τ_eval(f) = Tr(f(I_d))` on `End(matObj R d)`. -/
 def evalTraceLin (d : ℕ) : (matObj R d ⟶ matObj R d) →ₗ[R] R where
