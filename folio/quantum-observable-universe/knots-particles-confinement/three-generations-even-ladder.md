@@ -8,4 +8,4 @@ $$
 
 *Hence, if a lepton generation is a link $T(2,2k)$ whose components stay null-homologous on the aether, as every knot is in $S^3$, there are exactly three generations.*
 
-The bound uses only $g = 4$. The agreement with the orders of $S_5$ is numerical only: realising the Milnor monodromy of $T(2,2k)$ by an automorphism of Bring's surface fails for $k = 2$ and $k = 3$ (fixed-point count, Lean `EvenLadderMonodromyFixedPoints`), so the $S_5$ order test is not a second derivation.
+The bound uses only $g = 4$; the agreement with the orders of $S_5$ is a separate observation.
