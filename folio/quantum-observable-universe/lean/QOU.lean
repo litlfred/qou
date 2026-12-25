@@ -5014,6 +5014,7 @@ import QOU.StandardModel.ElectroweakVevCustodialClosure
 import QOU.StandardModel.ElectroweakF1F4F5CustodialBridge
 import QOU.StandardModel.ElectroweakF6F7RunningBridge
 import QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge
+import QOU.StandardModel.ElectroweakSphaleronAndBaryogenesisBridge
 import QOU.StandardModel.LeptonGMinus2AndTopWidthBridge
 import QOU.StandardModel.BoundStateQEDPositroniumLambBridge
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge
