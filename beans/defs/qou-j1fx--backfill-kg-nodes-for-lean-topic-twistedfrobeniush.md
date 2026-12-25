@@ -16,3 +16,6 @@ Re-measured on main a9764db2c5: 4 covered, 24 needs-block, 1 empty. Triage first
 
 ## 2026-12-25 18:15Z
 Triage: /mnt/project-files/kg-backfill-2026-12-25/twisted-frobenius-hopf-triage.md. 0 internal. 2 are copies of Lean that blocks name elsewhere: prop:frobenius-positivity-filter has a broken lean.ref (QOU.Nuclear.FrobeniusPositivityFilter is missing on main). 1 is c3 (left to the merge-management thread). 21 need blocks. Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMUfeyNpPPR7bNhMtjrgbRvz.
+
+## 2026-12-25 18:20Z
+Owner tap 18:04Z: "Write all 21, plus fix the 2 copies". Draft PR #19454 (branch claude/kg-backfill-tfh-sweedler-2026-12-25); batch 1 (4 Sweedler blocks) is in and reviewed. Next: the jet/bialgebra companions, Tangent Hopf, Frobenius/Nakayama, pairings, then the relink and the retirement.
