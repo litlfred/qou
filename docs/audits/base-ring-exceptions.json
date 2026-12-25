@@ -148,11 +148,6 @@
    "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-24: one section: D^lambda is simple, and every simple submodule on fewer strands is some D^nu. The ring statement is false: over Z the module D^(1) = Z has the submodule 2Z. The extension of actions from generators is over a commutative ring. Over any ring the simple modules are those over the residue fields (MurphySimpleAnyRing.lean)."
   },
-  "BraidKnotOctonion/ObservationTraceEveryN.lean": {
-   "field-class": 1,
-   "pr": "branch claude/hecke-character-table (bean qou-1jrr) — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-22: the trace laws of the observation map are stated over any commutative ring; only observation_eq_sum_heckeChar, the expansion in irreducible characters, is over a field, because heckeChar is built from the seminormal representation over a field, where the 1 - q^m are invertible."
-  },
   "BraidKnotOctonion/OcneanuMarkovStabilisation.lean": {
    "field-class": 1,
    "pr": "branch claude/ocneanu-markov-pm (qou-nhd1)",
