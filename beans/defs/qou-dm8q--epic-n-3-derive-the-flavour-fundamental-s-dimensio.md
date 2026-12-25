@@ -28,3 +28,5 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-0uga.
+
+- 2026-12-25 (S1 restart): PR #15614 MERGED 2026-12-24 20:14Z (AtomicityTangentForm: T6 from the definitions, SL₂ case of T4; ConductorSevenModular: PSL(2,7) relations ring-first, braid action, irreducibility). General T4 (`RankGroupEqRankLie`) is owned by thread "Prove rank G equals rank Lie G" (AtomicityGroupRank now over an integral domain, 2026-12-20); level-7 selection by thread "Derive why flavour picks conductor 7". W stays postulated (owner card 2026-12-04).
