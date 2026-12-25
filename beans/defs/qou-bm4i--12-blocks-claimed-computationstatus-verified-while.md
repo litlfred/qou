@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-23T12:22:58Z
-updated_at: 2026-08-23T20:40:05Z
+updated_at: 2026-12-25T16:05:00Z
 ---
 
 MEASURED + FIXED 2026-08-23 (`cd19e98ac8`). This bean tracks what the fix did
@@ -501,3 +501,34 @@ with a `max_relative_diff_across_q` of 7.89 recorded inside it. That class is
   `prop:spectrahedral-phase-collapse`, whose claim does not survive D (qou-zf9n).
 - The untraced Δ_λ residual drift and the A=3 mirror pair that fails to cancel
   (qou-zf9n).
+
+---
+
+## 2026-12-25 — who still uses the mislabelled (convention-C) weight family
+
+Report only; nothing was changed. The "other family under the y_λ label" that
+this bean diagnosed in ⁴He is the **convention-C Markov weights**, parameter
+`z_C = 1/(q^{1/2}+q^{-1/2}) ≈ 0.4993203` (C weight vector `(0.415396, 0.280930,
+0.022745)` on H₃), not the canonical `z_D = q³/(q²+1) ≈ 0.6126880`. At z_D every
+y_λ with ℓ(λ) ≥ 3 is 0 (Lean `markov_trace_eq_sum_rows_le`), so any C-frame
+figure that gives a ≥3-row block a nonzero share is wrong under the canonical y_λ.
+Survey of main at 267a1924623 (thread "Write proof sketches out as full proofs").
+
+| user | kind | survives under canonical y_λ? |
+|---|---|---|
+| `conj:active-set-trace-concentration` (¹²C… ⁴He paragraph and comparison items 1–2) | block | **No.** Quotes the C-frame ⁴He fingerprint: two-row stratum ≈ 92.7 %, (9,3) 29.0 %, (8,4) 23.6 %, (8,3,1) ≈ 4 %, sign block ≈ 5×10⁻¹⁰. Canonical: stratum 100 % exactly, every ≥3-row block 0, (9,3) +64.4 %, (8,4) −31.7 % (signed). The conjecture's support bound ℓ(λ) ≤ A itself is unaffected. Correction is on Carl's card (thread above). |
+| `prop:he4-two-row-dominance` (.md, .ts, .lean `HasHe4TwoRowDominance`) | block + Lean | **Yes.** Already migrated: exact theorem `he4_trace_eq_two_row_sum`, class records `ratio := 1`. Only history notes mention 86.6 % / ≥ 80 %. |
+| `rem:two-row-stratum-scope` (from `def:two-row-stratum`) | block | **Yes.** States the 100 % identity. |
+| Q_β categorical precision ladder: `q-beta-categorical-precision-ladder` (+ table2/table3 data) and producer `computations/qbeta/qbeta_precision_ladder_n5.py` | block (experimental remark) + probe | **No.** Producer says "EVERYTHING HERE IS CONVENTION C … the D-frame ladder does not exist (qou-cds1)". α = (z−1)h/2 uses z_C; at z_D, c₃ moves ≈ −2.07 → ≈ −974 (`qbeta_ladder_required_phase_probe.py`), and Lean `decayLadder_zC_threeRow_ne_zero` proves the C ladder and two-row forcing exclusive. The +0.0071 / +0.0377 ppm residuals are C-frame only. Block is already `status: experimental`; not a formal result. |
+| `rem-qstar-decay-sector-q0` | block | **Yes (as stated).** Gives both z values and the 23 % shift in α explicitly; a labelled comparison. |
+| `interface-band-between-isospin-weights` | block | **Yes.** z_C appears only as a labelled auxiliary comparison. |
+| `prf:markov-trace-axiomatic-closed-form`, `prop:deuteron-fusion-frame`, `q-beta-cos-resummation` | blocks | **Yes.** Migrated to D; C survives only in dated notes. |
+| `probe_he4_canonical_tr_m_fingerprint.py` | probe | **Output yes, docstring no.** Witness `he4-canonical-tr-m-block-fingerprint` passes under D; the docstring still cites the C figures (29.0 %, 23.6 %, 92.7 %, "≥ 80 %"). |
+| `qbeta_utils.markov_parameter` C arm, `CanonicalMarkovWeightsH3.explicitInstance` | library + Lean | **Yes.** Deliberate, gated C arm (Lean def fixes z_C on purpose). |
+| Lean `MarkovZFullBarCondition`, `WedderburnWeightDegeneracy.zC`, `PauliChannelBinding`, `DeuteronNaiveZMagnitude`, `JonesNormalisation`, `TemperleyLiebTower`, `GramSignature` | Lean | **Yes.** Theorems *about* z_C (bar parity, failure of the TL pin, degeneracy loci); true as stated, no conclusion transported to D. |
+| Witness triage (`computations/audits/convention_c_witness_triage.py`) | witnesses | 7 C witnesses left: 1 deliberate comparison; 6 **unresolved** q-β probes (`qbeta-convention-d-bar-covariant-ladder`, `qbeta-d-frame-eigenphase-window`, `qbeta-d-frame-z-determinations-experimental-budget`, `qbeta-klr-composite4-preflight-run`, `qbeta-ladder-required-phase`, `consumer-control-arm-audit`) — all C-vs-D comparison probes by their own docstrings; they need a look, not a sweep. |
+| N/F rows, production mass numbers | production | **None found.** No N-table/F-table row or production mass producer reads z_C; `free-neutron-decay.py` and `hecke_engine.py` carry z_C only in a comment recording the D migration. |
+
+Open after this survey: (1) the active-set conjecture's figures (card to Carl),
+(2) the probe docstring, (3) whether the Q_β ladder block should say in its
+own text that it is C-frame (tracked in `qou-cds1` / `qou-54g5`).
