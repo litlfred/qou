@@ -2,14 +2,14 @@
 # qou-zefj
 $schema: bean/1.0.0
 title: 'SM gap: Yukawa vertex word f f H (three families)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:42Z
-updated_at: 2026-12-25T18:05:00Z
+updated_at: 2026-12-25T22:03:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -52,3 +52,4 @@ Re-measure on main first: Y3 sandwich word, YukawaCovariantReading premises (cov
 
 ## Outcome (2026-12-25, thread "Separate charm from strange in the quark labels")
 Sandwich covariance derived; coupling = coordinate ℓ on the 1-dim L→R block (a definition); det Y = 0 for any three family words in H₃ (owner: "Stay in H3, record no-go"). Lean + audit in qou PR #19550. F15 sign clash split out to qou-f15m. Close when #19550 merges.
+Merged: qou PR #19550 (2026-12-25 22:01Z).
