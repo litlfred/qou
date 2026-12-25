@@ -12586,3 +12586,4 @@ import QOU.StandardModel.NTableTenRootIndependenceAudit
 import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
 import QOU.Nuclear.NuclearDripLinesAndRProcessPeaks
+import QOU.StandardModel.DISSumRulesAndCrewtherBridge
