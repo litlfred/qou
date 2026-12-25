@@ -12709,3 +12709,5 @@ import QOU.StandardModel.SunyaevZeldovichAndCMBDistortionsBridge
 import QOU.StandardModel.GRLensingEinsteinRingShapiroAndMercuryBridge
 
 import QOU.StandardModel.TopWidthGoldstoneEquivalenceAndNoToponiumBridge
+
+import QOU.StandardModel.PeskinTakeuchiSTUObliqueAnd4thGenBridge
