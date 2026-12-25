@@ -1194,9 +1194,6 @@
   "QOU/MassTheory/BlochRigidity/Algebra.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/BondChannelTzParity.lean": {
-   "field-tactic": 6
-  },
   "QOU/MassTheory/BorromeanSL2ZFibre.lean": {
    "field-class": 1
   },
@@ -1245,18 +1242,12 @@
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
    "field-class": 2
   },
-  "QOU/MassTheory/GammaGammaFrobeniusSelection.lean": {
-   "field-tactic": 3
-  },
   "QOU/MassTheory/GammaGammaSelectionTen.lean": {
    "field-class": 1
   },
   "QOU/MassTheory/GammaGammaSelectorH3.lean": {
    "field-class": 2,
    "field-tactic": 4
-  },
-  "QOU/MassTheory/GammaGammaTraceFloor.lean": {
-   "field-tactic": 3
   },
   "QOU/MassTheory/GammaGammaVertexOrder.lean": {
    "field-class": 1,
@@ -1310,9 +1301,6 @@
   "QOU/MassTheory/LagrangianKZInputs.lean": {
    "field-class": 3,
    "field-tactic": 1
-  },
-  "QOU/MassTheory/MobiusEnergy.lean": {
-   "field-tactic": 3
   },
   "QOU/MassTheory/NeutronFourStrand.lean": {
    "field-class": 1,
