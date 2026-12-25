@@ -12793,3 +12793,4 @@ import QOU.StandardModel.N34Rank4LatticeUniquenessAndF8CartanBridge
 import QOU.StandardModel.UqGl5KleinGroupAndPremiseBAuditBridge
 import QOU.MassTheory.Resurgent41StateIntegralAndPochhammerTest
 import QOU.StandardModel.QouQk25KR14F19ReconciliationBridge
+import QOU.StandardModel.GaugeYukawaFourFermionClosureBridge
