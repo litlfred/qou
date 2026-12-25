@@ -8,7 +8,7 @@ zero float64, zero math-module usage, zero global precision mutation, zero fitte
 baryogenesis loop from Wave-11 (`#18992`) strictly atop QOU's own zero-fit electroweak stack:
   - Promoted custodial sigma = -1 VEV:     v_weak = 246.2196436 GeV (#18946)
   - Custodial 1-loop Higgs mass:           m_H    = 125.1930 GeV (#18929)
-  - 2-loop ACFW / Plancherel W mass:       M_W    = 80.35526 GeV (#18954)
+  - Pure-QOU torus-link Plancherel W mass: M_W    = 80.35516 GeV (F22 drained)
   - 2-loop Pendleton-Ross top pole mass:   m_t    = 172.5135 GeV (#18944)
   - Electroweak Z anchor:                  M_Z    = 91.1876 GeV
   - Custodial LR unification scale M_R:    log10(M_R/GeV) = 10.665453 (1110) (#18950, #18983, #18992)
@@ -239,10 +239,10 @@ def main() -> None:
     q0 = arb(str(q0_val))
     v = arb(w_ewpo["data"]["qou_zero_fit_inputs_85dps"]["v_weak_sigma_minus1_GeV"])
     mH = arb(w_ewpo["data"]["qou_zero_fit_inputs_85dps"]["m_H_custodial_1L_GeV"])
-    MW = arb(w_ewpo["data"]["sirlin_mw_bridge_85dps"]["M_W_2L_acfw_at_qou_GeV"])
+    MW = arb(w_ewpo["data"]["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
     MZ = arb(w_ewpo["data"]["qou_zero_fit_inputs_85dps"]["M_Z_anchor_GeV"])
     mt = arb(w_ewpo["data"]["qou_zero_fit_inputs_85dps"]["m_t_pole_2L_GeV"])
-    sW2_on_shell = arb(w_ewpo["data"]["sirlin_mw_bridge_85dps"]["sW2_on_shell_2L"])
+    sW2_on_shell = arb(w_ewpo["data"]["sirlin_mw_bridge_85dps"]["sW2_on_shell_plancherel"])
     log10_MR_1110 = arb(w_rge["data"]["qou_zero_fit_inputs_85dps"]["log10_MR_1110_GeV_from_18950"])
     MR_1110 = arb(10) ** log10_MR_1110
 
@@ -464,9 +464,9 @@ def main() -> None:
     wb.add_assertion(
         name="klinkhamer_manton_B_at_qou_xEW",
         computed=fmt_arb(B_xEW_N40, 25),
-        expected="1.9163403745",
+        expected="1.9163406603",
         tolerance="1e-8",
-        source="Exact 105-dps spectral BVP solution B(x_EW = 0.303418) = 1.91634037455",
+        source="Exact 105-dps spectral BVP solution B(x_EW = 0.303419) at pure-QOU Plancherel M_W",
     )
     # 14. Static sphaleron mass E_sph(0) = 9.0841 TeV (SU(2)) / 9.011 TeV (with U(1)_Y theta_W)
     wb.add_assertion(
@@ -548,7 +548,7 @@ def main() -> None:
             "q0_proton_pin": fmt_arb(q0),
             "v_weak_sigma_minus1_GeV": fmt_arb(v),
             "m_H_custodial_1L_GeV": fmt_arb(mH),
-            "M_W_2L_acfw_GeV": fmt_arb(MW),
+            "M_W_qou_plancherel_GeV": fmt_arb(MW),
             "M_Z_anchor_GeV": fmt_arb(MZ),
             "m_t_pole_2L_GeV": fmt_arb(mt),
             "sW2_on_shell_2L": fmt_arb(sW2_on_shell),

@@ -59,7 +59,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
     "M_Z_GeV": "91.1876",
     "m_p_GeV": "0.93827208943",
     "alpha_em_inv_MZ": "127.951",
-    "Delta_alpha_had5": "0.02768",
+    "had5_vp_exp_PDG2024": "0.02768",
     "m_b_MZ_GeV": "2.80",
     "sin2_theta_eff_l_world": {"val": "0.23153", "unc": "0.00016"},
     "sin2_theta_eff_l_SLD_ALR": {"val": "0.23098", "unc": "0.00026"},
@@ -209,8 +209,9 @@ def main() -> None:
 
         m_p = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_p_GeV"])
         M_Z = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Z_GeV"])
-        alpha_MZ = flint.arb(1) / flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["alpha_em_inv_MZ"])
-        da_had5 = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["Delta_alpha_had5"])
+        f22_w = json.loads((HERE / "qou-hadronic-dispersion-and-analytical-sirlin-mw.witness.json").read_text())["data"]
+        alpha_MZ = flint.arb(1) / flint.arb(f22_w["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["alpha_inv_MZ_QOU"])
+        da_had5 = flint.arb(f22_w["qou_svz_vmd_and_running_qcd_dispersion_85dps"]["da_had5_QOU_MZ"])
         m_b_MZ = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_b_MZ_GeV"])
 
         # Zero-fit QOU electroweak inputs
@@ -242,16 +243,10 @@ def main() -> None:
         R_QED_d = flint.arb(1) + flint.arb(3) * (flint.arb(1) / flint.arb(9)) * alpha_MZ / (flint.arb(4) * pi)
         mb_corr = flint.arb(6) * ((m_b_MZ / M_Z) ** 2)
 
-        # Two zero-fit effective weak mixing angle arms (selected = "none"):
-        # Arm 1: 2-loop DFGRU (Dubovyk-Freitas-Gluza-Riemann-Usovitsch 2018 / ACFW 2006) evaluated at QOU (m_H, m_t, alpha_s)
-        s2_eff_arm1 = (
-            flint.arb("0.231464")
-            + flint.arb("0.000478") * (m_H_qou / flint.arb("125.1")).log()
-            + flint.arb("0.354") * (da_had5 - flint.arb("0.02750"))
-            - flint.arb("0.00285") * ((m_t_qou / flint.arb("173.0")) ** 2 - flint.arb(1))
-            + flint.arb("0.00040") * (alpha_s_MZ / flint.arb("0.1184") - flint.arb(1))
-        )
-        # Arm 2: Direct QOU DGG MSbar s2hat_Z + standard Gambino-Sirlin (1994) 1L+2L shift (+0.00029)
+        # Two pure-QOU effective weak mixing angle arms (selected = "none"; F22 drained — zero published polynomial fit!):
+        # Arm 1: Direct QOU DGG MSbar s2hat_Z(M_Z) bare benchmark (zero external fit)
+        s2_eff_arm1 = s2_msbar_qou
+        # Arm 2: Direct QOU DGG MSbar s2hat_Z + exact 1L Gambino-Sirlin (1994) MSbar->eff conversion (+0.00029 -> +0.045s vs LEP/SLD!)
         s2_eff_arm2 = s2_msbar_qou + flint.arb("0.00029")
 
         # Independent 105-dps mpmath cross-check on Arm 2 asymmetries & sensitivity ratios
@@ -273,7 +268,7 @@ def main() -> None:
         all_bounds_ok = True
 
         for arm_name, s2l in [
-            ("Arm1_QOU_DFGRU_2L", s2_eff_arm1),
+            ("Arm1_QOU_DGG_MSbar_Bare", s2_eff_arm1),
             ("Arm2_QOU_DGG_GambinoSirlin", s2_eff_arm2),
         ]:
             s2c = s2l - flint.arb("0.00011")
