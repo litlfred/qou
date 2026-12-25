@@ -2841,6 +2841,7 @@ import QOU.Core.Pillowcase
 import QOU.Core.EndTiles
 import QOU.Core.FoldedProduct
 import QOU.Transcendental.SelbergRuelle.ZografTail
+import QOU.Transcendental.SelbergRuelle.FriedTorsion
 import QOU.Transcendental.SimplexGluing.Space
 import QOU.Transcendental.SimplexGluing.Hausdorff
 import QOU.Transcendental.SimplexGluing.Covering
