@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:05:15.189740+00:00",
-  "commitSha": "6055fdad33be6945ace7c21d8f64e71672d69272",
+  "computedAt": "2026-12-25T09:30:18.490044+00:00",
+  "commitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "ChandrasekharLimitAndPolytropeStabilityBridge.free_fermi_ov_below_rmf_lift_ordering"
+    },
+    {
+      "name": "qou_discrete_substrate_n3_polytrope_bridge_matches_to_1e_minus_80",
+      "computed": "8.7971414838057536204e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 Fermi-sea n=3 polytrope & Planck-unit critical mass derivation)"
     }
   ],
   "allPassed": true,
-  "durationMs": 69,
+  "durationMs": 79,
   "computation": "chandrasekhar-limit-and-polytrope-stability-bridge",
   "scriptFile": "chandrasekhar_limit_and_polytrope_stability_bridge_probe.py",
-  "scriptHash": "8230d022c85f",
-  "scriptCommitSha": "6055fdad33be6945ace7c21d8f64e71672d69272",
+  "scriptHash": "d75eaa346c88",
+  "scriptCommitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,10 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.ChandrasekharLimitAndPolytropeStabilityBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+    "f29_wave3_substrate_bridge": "qou-substrate-astro-and-gr-continuum-bridge.witness.json",
+    "f29_wave3_substrate_max_rel_err": "8.79714148381e-86",
+    "f26_gravity_scale_boundary_status": "OPEN_EXTERNAL_F26_INPUT (CODATA-22 G_N kept honestly external; never fake-derived)",
     "sympy_stage_t2_defects": {
       "virial_total_energy_defect": 0,
       "polytrope_index_conversion_defect": 0,

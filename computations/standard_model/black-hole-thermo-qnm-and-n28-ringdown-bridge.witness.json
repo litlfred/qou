@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T02:21:00.043502+00:00",
-  "commitSha": "35dd77921fa51e18133ab146df9bde6762af6aee",
+  "computedAt": "2026-12-25T09:29:30.084686+00:00",
+  "commitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_five_defects_zero",
@@ -30,7 +30,7 @@
     },
     {
       "name": "qou_horizon_cell_density_at_q0",
-      "computed": "452.2593465740010119960431",
+      "computed": "452.2593465739953571161027",
       "expected": "452.25935",
       "passed": true,
       "tolerance": "1e-4",
@@ -38,7 +38,7 @@
     },
     {
       "name": "qou_horizon_cell_count_ratio_exact",
-      "computed": "0e-103",
+      "computed": "0e-104",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-95",
@@ -126,7 +126,7 @@
     },
     {
       "name": "n28_ringdown_bm_over_hs_ratio_6p908x_at_q0",
-      "computed": "6.9081356903692173869",
+      "computed": "6.9081356903692161396",
       "expected": "6.90814",
       "passed": true,
       "tolerance": "1e-4",
@@ -163,14 +163,22 @@
       "passed": true,
       "tolerance": "0",
       "source": "Strict horizon ordering r_s(Planck) < r_s(PBH) < r_s(GW150914) < r_s(Sgr A*) < r_s(M87*)"
+    },
+    {
+      "name": "qou_discrete_substrate_horizon_cells_and_viscosity_ratio_matches_to_1e_minus_80",
+      "computed": "7.213712258184861245e-86",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateAstroAndGRContinuumBridge (F29 Wave-3 horizon cell bridge 4/S_cell & G-free eta_H/s_H = hbar/(4 pi k_B))"
     }
   ],
   "allPassed": true,
-  "durationMs": 123,
+  "durationMs": 62,
   "computation": "black-hole-thermo-qnm-and-n28-ringdown-bridge",
   "scriptFile": "black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py",
-  "scriptHash": "202b293950dc",
-  "scriptCommitSha": "35dd77921fa51e18133ab146df9bde6762af6aee",
+  "scriptHash": "e0d77bb75166",
+  "scriptCommitSha": "e932e170a158d0b9adc46f2b17070be2268a8e94",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -199,6 +207,10 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.BlackHoleThermoQNMAndN28RingdownBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateAstroAndGRContinuumBridge",
+    "f29_wave3_substrate_bridge": "qou-substrate-astro-and-gr-continuum-bridge.witness.json",
+    "f29_wave3_substrate_max_rel_err": "7.21371225818e-86",
+    "f26_gravity_scale_boundary_status": "OPEN_EXTERNAL_F26_INPUT (CODATA-22 G_N kept honestly external; never fake-derived)",
     "sympy_stage_t2_defects": {
       "smarr_first_law_defect": 0,
       "area_entropy_equivalence_defect": 0,
@@ -207,15 +219,16 @@
       "n28_ringdown_difference_defect": 0
     },
     "pillar1_bh_thermo_cells_and_pbh_85dps": {
-      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
-      "H0_h0_squared": "0.04370620853252137765960748418075677300922653121853619884299543696084965172392668324670",
-      "S_cell_q0_18934": "0.008844482773658939349676144513393087516412013827173282902795944200929131487971485129388",
-      "QOU_cells_per_nat_4_over_Scell": "452.2593465740010119960431197747817152137281125516630648211739820392028343298593620860",
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "H0_h0_squared": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "S_cell_q0_18934": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+      "QOU_cells_per_nat_4_over_Scell": "452.2593465739953571161026666638747728366307916728640453201385990434699582100206109082",
+      "horizon_eta_over_s_SI_K_s": "6.078312359759455368288863709856736739154469942635210784442741826528488375215274973483e-13",
       "ell_P_m": "1.616255024423705286500047697249314156917498590079876463568563666973739718761228679345e-35",
       "M_Pl_kg": "2.176434342717898213927914919024147041117391374916514677312312813468755107727034839242e-8",
       "M_Pl_GeV": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
       "1Msun_S_BH": "104889144784655730335829311741134375017365654737220307101404567167503238963381.3375524",
-      "1Msun_N_cells": "47437096083014186690626402397202216694796807695554832804953035694286205367318642.09718",
+      "1Msun_N_cells": "47437096083013593555105588365477412778497905555740891308373096874144891685599632.19413",
       "1Msun_T_H_K": "6.170260410964976765597293964229444012666278164516570953728529782358859267969902045773e-8",
       "PBH_M_star_SB_1species_g": "172983803136087.1158237642107818189616452942228920751348217106347935940867469087893491",
       "PBH_M_star_Page1976_g": "464794686818633.3221735750061428327049672157041795132263844671843508100934354074129562",
@@ -243,40 +256,40 @@
       "GW150914_kerr_tau220_pull_sigma": "0.171446500251700"
     },
     "pillar3_n28_hs_vs_bm_ringdown_hierarchy_85dps": {
-      "d_curv_HS_at_q0": "0.02248984848769010365528831991318106356563551291002758672049853780078493147591181265246",
-      "d_curv_BM_at_q0": "0.1553629250088081738115614567559880067401164835179149581783120958088594928664404814093",
-      "d_BM_over_d_HS_at_q0": "6.908135690369217386911689711255832042604204023032163553439452065053541893482634234203",
+      "d_curv_HS_at_q0": "0.02248984848769042735112185937434745568123314657529309738913467781542994138964118704685",
+      "d_curv_BM_at_q0": "0.1553629250088103818942849218992131168997210769734985300532069037916505854405542226604",
+      "d_BM_over_d_HS_at_q0": "6.908135690369216139592613819056006556433789602079299237093116224145349269521710406170",
       "asymptotic_ratio_H_to_0": "7",
       "five_bh_scales": {
         "M87_star": {
           "r_s_m": "19196125494651.6214851637379219",
           "eps_curv_ellP_over_rs_sq": "7.08912468710016263922108680836e-97",
-          "delta_ringdown_HS": "1.59433340123226172008502775418e-98",
-          "delta_ringdown_BM": "1.10138714714003327802091722727e-97"
+          "delta_ringdown_HS": "1.59433340123228466728627431477e-98",
+          "delta_ringdown_BM": "1.10138714714004893139466330338e-97"
         },
         "SgrA_star": {
           "r_s_m": "12690115577.0027719264228587462",
           "eps_curv_ellP_over_rs_sq": "1.62214107319724268452058204959e-90",
-          "delta_ringdown_HS": "3.64817069618650101250437658143e-92",
-          "delta_ringdown_BM": "2.52020581908850825921563999043e-91"
+          "delta_ringdown_HS": "3.64817069618655352053505729919e-92",
+          "delta_ringdown_BM": "2.52020581908854407743242749081e-91"
         },
         "GW150914_remnant": {
           "r_s_m": "183101.504718215466473869500178",
           "eps_curv_ellP_over_rs_sq": "7.79176685822013193306688131252e-81",
-          "delta_ringdown_HS": "1.75235656092775904457836687342e-82",
-          "delta_ringdown_BM": "1.21055169007977122779354195765e-81"
+          "delta_ringdown_HS": "1.75235656092778426620304604056e-82",
+          "delta_ringdown_BM": "1.21055169007978843265932686180e-81"
         },
         "PBH_critical_Mstar": {
           "r_s_m": "6.90327967309997576155571000483e-16",
           "eps_curv_ellP_over_rs_sq": "5.48161890708618456695589030366e-40",
-          "delta_ringdown_HS": "1.23280778687625706806433420999e-41",
-          "delta_ringdown_BM": "8.51640347188495913514482128748e-41"
+          "delta_ringdown_HS": "1.23280778687627481183634695931e-41",
+          "delta_ringdown_BM": "8.51640347188508017382487485632e-41"
         },
         "Planck_micro_BH": {
           "r_s_m": "3.23251004884741057300009539450e-35",
           "eps_curv_ellP_over_rs_sq": "0.250000000000000000000000000000",
-          "delta_ringdown_HS": "0.00562246212192252591382207997830",
-          "delta_ringdown_BM": "0.0388407312522020434528903641890"
+          "delta_ringdown_HS": "0.00562246212192260683778046484359",
+          "delta_ringdown_BM": "0.0388407312522025954735712304748"
         }
       }
     },
