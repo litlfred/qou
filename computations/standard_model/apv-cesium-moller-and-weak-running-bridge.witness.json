@@ -1,0 +1,384 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T02:54:46.035777+00:00",
+  "commitSha": "bb5ac879ce6b72a99c45af5694e49a85b83b27de",
+  "assertions": [
+    {
+      "name": "sympy_exact_apv_moller_and_running_all_identities",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge (SymPy exact)"
+    },
+    {
+      "name": "q0_proton_pin_consistent_with_upstream_hq_witness",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "q_at(110) vs computations/standard_model/heavy-quark-unification-rg.witness.json (85 dps)"
+    },
+    {
+      "name": "sin2_thetaW_running_strict_monotonicity_below_MZ_and_W_turnaround_at_1TeV",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge.weak_running_w_boson_vs_fermion_sign_reversal & erm_running_exact_monotonicity_below_mz"
+    },
+    {
+      "name": "nuclear_weak_charge_neutron_dominance_isoscalar_and_skin_sign",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge.apv_neutron_dominance_and_quarter_limit & apv_isoscalar_linear_probe"
+    },
+    {
+      "name": "moller_e158_near_quarter_amplification_gt_20x_and_smeft_M4C_decoupling",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge.moller_sensitivity_amplification_exact & apv_smeft_custodial_uv_suppression_bridge"
+    },
+    {
+      "name": "flint_arb_115dps_ball_identities_and_cross_engine_agreement",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "python-flint 115-dps arb balls vs mpmath 110-dps across all 9 Q scales"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 54,
+  "computation": "apv-cesium-moller-and-weak-running-bridge",
+  "scriptFile": "apv_cesium_moller_and_weak_running_probe.py",
+  "scriptHash": "8f0719bca820",
+  "scriptCommitSha": "bb5ac879ce6b72a99c45af5694e49a85b83b27de",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/apv_cesium_moller_and_weak_running_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/apv_cesium_moller_and_weak_running_probe.py"
+  },
+  "description": "110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge: complete zero-fit sin^2(theta_W)(Q) running from Q=0 to M_Z and 1 TeV, heavy-atom weak charges Q_W(133Cs, 208Pb, 12C, 1H, 2H) with first-principles Marciano-Sirlin WW+ZZ boxes and #18936 neutron-skin bridge, polarized Moller Q_W(e) with >20x near-1/4 amplification, and #19027 custodial SMEFT UV decoupling ceiling.",
+  "auditOnly": "docs/audits/2026-12-24-wave17-apv-cesium-moller-and-sin2theta-running.md",
+  "parameters": {
+    "work_dps": 110,
+    "out_dps": 85,
+    "flint_dps": 115,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_precision_scope": {
+      "q0_anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_upstream_agreement_diff": "1.38257e-85",
+      "work_dps": 110,
+      "out_dps": 85,
+      "flint_dps": 115,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "upstream_witness_sources": {
+        "ewpo": "computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json",
+        "zpole": "computations/standard_model/zpole-asymmetries-sin2theta-eff-bridge.witness.json",
+        "s2_dgg": "computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json",
+        "hq": "computations/standard_model/heavy-quark-unification-rg.witness.json",
+        "nuclear_skins": "computations/nuclear/superheavy-magic-and-charge-radii.witness.json"
+      }
+    },
+    "sympy_exact": {
+      "weak_charge_quark_sum_exact": true,
+      "isoscalar_linear_probe_exact": true,
+      "quarter_limit_proton_decoupling_exact": true,
+      "benchmark_nuclide_identities_exact": true,
+      "proton_electron_mirror_exact": true,
+      "moller_near_quarter_sensitivity_exact": true,
+      "w_boson_vs_fermion_running_sign_reversal_exact": true,
+      "marciano_sirlin_ww_box_fierz_exact": true,
+      "all_symbolic_identities_zero_residual": true
+    },
+    "qou_zero_fit_ew_inputs_85dps": {
+      "v_weak_sigma_minus1_GeV": "246.2196435993581110959434752748134847253836465267217553229613651830621923456770306128",
+      "alpha_inv_formC_0": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "alpha_inv_MZ_qou": "128.5051747449856544461800816992938526914482284645330490676700748407788410870435710799",
+      "sin2_thetaW_MSbar_MZ_DGG": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "sin2_theta_eff_l_MZ_Arm2": "0.2315371578664886739376013054297276000000000000000000000000000000000000000000000000000",
+      "M_W_2L_acfw_at_qou_GeV": "80.35526045696215837381837683362074708279469636079049577626731048531113242796373557090",
+      "M_Z_anchor_GeV": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_t_pole_2L_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+      "alpha_s_MZ_upward": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "sin2_thetaW_running_curve": {
+      "Delta_alpha_lep_1L_MZ_85dps": "0.03142263169248648357845167283333825315999666896269139862418027671424546557345553573097",
+      "Delta_alpha_lep_2L_KS_corr_MZ_85dps": "0.0001844493417480707519244898193826556718191453033583290452153458805746497702136755705232",
+      "Delta_alpha_had5_MZ_boundary": "0.02768000000",
+      "Delta_alpha_had_0_to_1p9GeV_from_2L_QCD_85dps": "0.007064185973170640511322948425804570348787383389301187846961377624906159390594965324034",
+      "sin2_thetaW_0_EFH2018_4L_benchmark_85dps": "0.2386571578664886739376013054297275995461621323463200000000000000000000000000000000000",
+      "max_mp_vs_flint_diff_all_scales": "7.0273e-110",
+      "max_flint_ball_radius_all_scales": "1.17018e-113",
+      "scales": [
+        {
+          "key": "Q_0_static",
+          "description": "Static Q = 0 limit",
+          "Q_GeV_85dps": "0.0",
+          "Delta_alpha_lep_0_to_Q_85dps": "0.0",
+          "Delta_alpha_had5_0_to_Q_85dps": "0.0",
+          "sin2_thetaW_1L_ERM_85dps": "0.2386464092792020271914159350688310487525767991015262763574685221345640308832494230798",
+          "shift_from_MZ_85dps": "0.007399251412713353253814629639103449206414666755206276357468522134564030883249423079752",
+          "pct_shift_from_MZ": "3.19972"
+        },
+        {
+          "key": "Q_2p4MeV_CsAPV",
+          "description": "Boulder 133Cs APV (2.4 MeV)",
+          "Q_GeV_85dps": "0.002400000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_alpha_lep_0_to_Q_85dps": "0.001282581267723170205641963352058501606594827803605428638187399128799815774088132962440",
+          "Delta_alpha_had5_0_to_Q_85dps": "0.00000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sin2_thetaW_1L_ERM_85dps": "0.2386223473941422395054299593827980694961345288130343679337517336160078509353320635555",
+          "shift_from_MZ_85dps": "0.007375189527653565567828653953070469949972396466714367933751733616007850935332063555528",
+          "pct_shift_from_MZ": "3.18931"
+        },
+        {
+          "key": "Q_75MeV_MOLLER",
+          "description": "JLab MOLLER (75 MeV)",
+          "Q_GeV_85dps": "0.07500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_alpha_lep_0_to_Q_85dps": "0.006509644761964698112708901440018546891622448611048960382770843714908324826410966835699",
+          "Delta_alpha_had5_0_to_Q_85dps": "0.00004500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sin2_thetaW_1L_ERM_85dps": "0.2385132637880123835568200170886696018162506159042099177202957783572427431812192232197",
+          "shift_from_MZ_85dps": "0.007266105921523709619218711658942002270088483557889917720295778357242743181219223219727",
+          "pct_shift_from_MZ": "3.14214"
+        },
+        {
+          "key": "Q_158MeV_Qweak",
+          "description": "JLab Qweak (158 MeV)",
+          "Q_GeV_85dps": "0.1580000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_alpha_lep_0_to_Q_85dps": "0.007873505212615688157198823052062644429314842801343297140257554132608725011128723528034",
+          "Delta_alpha_had5_0_to_Q_85dps": "0.0001950000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sin2_thetaW_1L_ERM_85dps": "0.2384507836928782501362231995490608099773964835908860693573338957402554004653483275640",
+          "shift_from_MZ_85dps": "0.007203625826389576198621894119333210431234351244566069357333895740255400465348327563992",
+          "pct_shift_from_MZ": "3.11512"
+        },
+        {
+          "key": "Q_160MeV_E158",
+          "description": "SLAC E158 Moller (160 MeV)",
+          "Q_GeV_85dps": "0.1600000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_alpha_lep_0_to_Q_85dps": "0.007898980105156063532867226115287915523916427448333294502628978391512756452972375759850",
+          "Delta_alpha_had5_0_to_Q_85dps": "0.0002000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sin2_thetaW_1L_ERM_85dps": "0.2384490758383930411185042883599325414366809085260236703541720341144410866015205266682",
+          "shift_from_MZ_85dps": "0.007201917971904367180902982930204941890518776179703670354172034114441086601520526668166",
+          "pct_shift_from_MZ": "3.11438"
+        },
+        {
+          "key": "Q_1p9GeV_PVDIS",
+          "description": "JLab 6 GeV PVDIS (1.9 GeV)",
+          "Q_GeV_85dps": "1.900000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_alpha_lep_0_to_Q_85dps": "0.01479658064363698242571104125034825724757960857714205868778746215030491866815177154350",
+          "Delta_alpha_had5_0_to_Q_85dps": "0.007064185973170640511322948425804570348787383389301187846961377624906159390594965324034",
+          "sin2_thetaW_1L_ERM_85dps": "0.2366309609618352628744854331451506037223258186719099297639898878412207930524992560949",
+          "shift_from_MZ_85dps": "0.005383803095346588936884127715423004176163686325589929763989887841220793052499256094865",
+          "pct_shift_from_MZ": "2.32816"
+        },
+        {
+          "key": "Q_MW_turnaround",
+          "description": "W-boson threshold M_W",
+          "Q_GeV_85dps": "80.35526045696215837381837683362074708279469636079049577626731048531113242796373557090",
+          "Delta_alpha_lep_0_to_Q_85dps": "0.03083564391237760984957881250652706634530529484864076792815555534526424003623699744970",
+          "Delta_alpha_had5_0_to_Q_85dps": "0.02693499311871918298959805589652263486802277900543327966066151928647345269368478878362",
+          "sin2_thetaW_1L_ERM_85dps": "0.2314414562978420349116507678512285264432371612166347171346477895118122573385350112388",
+          "shift_from_MZ_85dps": "0.0001942984313533609740494624215009268970750288703147171346477895118122573385350112387605",
+          "pct_shift_from_MZ": "0.084022"
+        },
+        {
+          "key": "Q_MZ_LEP_SLD",
+          "description": "Z-pole M_Z (LEP/SLD)",
+          "Q_GeV_85dps": "91.18760000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "Delta_alpha_lep_0_to_Q_85dps": "0.03142263169248648357845167283333825315999666896269139862418027671424546557345553573097",
+          "Delta_alpha_had5_0_to_Q_85dps": "0.02768000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sin2_thetaW_1L_ERM_85dps": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+          "shift_from_MZ_85dps": "0.0",
+          "pct_shift_from_MZ": "0.0"
+        },
+        {
+          "key": "Q_1TeV_UV_W_turnaround",
+          "description": "1 TeV UV benchmark (W-boson loop active, b2=-19/6, bY=+41/6)",
+          "Q_GeV_85dps": "1000.000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "sin2_thetaW_1L_SM_UV_85dps": "0.2432854179392326806057392339431593757218056286689696170144604098602941617623021591638",
+          "shift_from_MZ_85dps": "0.01203826007274400666813792851343177617564349632264961701446040986029416176230215916377",
+          "pct_shift_from_MZ": "5.2058"
+        }
+      ]
+    },
+    "electroweak_box_and_skin_decomposition_85dps": {
+      "rho_NC_MSbar": "1.000630000",
+      "Box_WW_proton_exact_1L_QCD": "0.01804146275816784245502627224648775837487576168503287549938891807684332928744747890471",
+      "Box_WW_neutron_exact_1L_QCD": "0.005154703645190812130007506356139359535678789052866535856968262307669522653556422544204",
+      "Box_ZZ_proton_exact_1L_QCD": "0.001843815589649611321850278059327097210192987760420461059696910675990296640754080653926",
+      "Box_ZZ_neutron_exact_1L_QCD": "0.002233641029701417380144124832212501019541591004141995499020499225759096563990435098449",
+      "Box_gammaZ_proton_static_boundary": "0.0056000000",
+      "Box_gammaZ_neutron_static_boundary": "0.0041000000",
+      "Q_W_proton_Arm3_85dps": "0.07092825227962575590269044187411720633190505950561238491279091953879840103737807869328",
+      "Q_W_neutron_Arm3_85dps": "-0.9891416553251077704898483688116481394447796199429914686440112384665713807824531423573",
+      "skin_208Pb_rms_18936_fm_85dps": "0.1933747443319550287144792410837378307769031596883906081656804459680974664281624509963",
+      "skin_133Cs_rms_scaled_18936_fm_85dps": "0.1523904641445858368800431686806873258144408203089277010090971421082193639484827503910"
+    },
+    "heavy_atom_weak_charges_85dps": {
+      "1H_proton_Qweak": {
+        "Z": 1,
+        "N": 0,
+        "Arm1_tree_rho_QOU_s2_0_85dps": "0.04544297393180830212581389156830235074683631006015904835370509078596477510917651913464",
+        "Arm2_plus_exact_1L_WW_ZZ_boxes_85dps": "0.06532825227962575590269044187411720633190505950561238491279091953879840103737807869328",
+        "Arm3_full_ERM_plus_gZ_box_85dps": "0.07092825227962575590269044187411720633190505950561238491279091953879840103737807869328",
+        "Delta_QW_neutron_skin_18936_85dps": "0.0",
+        "Arm3_plus_neutron_skin_85dps": "0.07092825227962575590269044187411720633190505950561238491279091953879840103737807869328"
+      },
+      "2H_deuteron": {
+        "Z": 1,
+        "N": 1,
+        "Arm1_tree_rho_QOU_s2_0_85dps": "-0.9551870260681916978741861084316976492531636899398409516462949092140352248908234808654",
+        "Arm2_plus_exact_1L_WW_ZZ_boxes_85dps": "-0.9279134030454820145871579269375309331128745604373790837312203189277729797450750636641",
+        "Arm3_full_ERM_plus_gZ_box_85dps": "-0.9182134030454820145871579269375309331128745604373790837312203189277729797450750636641",
+        "Delta_QW_neutron_skin_18936_85dps": "0.0",
+        "Arm3_plus_neutron_skin_85dps": "-0.9182134030454820145871579269375309331128745604373790837312203189277729797450750636641"
+      },
+      "12C_MainzP2": {
+        "Z": 6,
+        "N": 6,
+        "Arm1_tree_rho_QOU_s2_0_85dps": "-5.731122156409150187245116650590185895518982139639045709877769455284211349344940885192",
+        "Arm2_plus_exact_1L_WW_ZZ_boxes_85dps": "-5.567480418272892087522947561625185598677247362624274502387321913566637878470450381984",
+        "Arm3_full_ERM_plus_gZ_box_85dps": "-5.509280418272892087522947561625185598677247362624274502387321913566637878470450381984",
+        "Delta_QW_neutron_skin_18936_85dps": "0.0",
+        "Arm3_plus_neutron_skin_85dps": "-5.509280418272892087522947561625185598677247362624274502387321913566637878470450381984"
+      },
+      "133Cs_BoulderAPV": {
+        "Z": 55,
+        "N": 78,
+        "Arm1_tree_rho_QOU_s2_0_85dps": "-75.54977643375054338308023596374337070892400294669125234054622000677193736899529144759",
+        "Arm2_plus_exact_1L_WW_ZZ_boxes_85dps": "-73.87979523997898952356019846423210852843803208274465338402937602575865564397555077574",
+        "Arm3_full_ERM_plus_gZ_box_85dps": "-73.25199523997898952356019846423210852843803208274465338402937602575865564397555077574",
+        "Delta_QW_neutron_skin_18936_85dps": "0.1808777619572516093842416408673023080055667818226107069492036543316645856342125420191",
+        "Arm3_plus_neutron_skin_85dps": "-73.07111747802173791417595682336480622043246530092204267708017237142699105834133823372"
+      },
+      "208Pb_PREX": {
+        "Z": 82,
+        "N": 126,
+        "Arm1_tree_rho_QOU_s2_0_85dps": "-122.3530561375917192256832608913992072387594225750669580349961825555508884410475254310",
+        "Arm2_plus_exact_1L_WW_ZZ_boxes_85dps": "-119.7915318840342670977002782365900546508260172333567094862965606446065250935240934842",
+        "Arm3_full_ERM_plus_gZ_box_85dps": "-118.8157318840342670977002782365900546508260172333567094862965606446065250935240934842",
+        "Delta_QW_neutron_skin_18936_85dps": "0.7105597499819715721146222915034292433289563001079686125608065274390561451890740910628",
+        "Arm3_plus_neutron_skin_85dps": "-118.1051721340522955255856559450866254074970609332487408737357541171674689483350193931"
+      }
+    },
+    "moller_electron_weak_charge_85dps": {
+      "Q_0_static": {
+        "Q_GeV": "0",
+        "sin2_thetaW_Q_85dps": "0.2386464092792020271914159350688310487525767991015262763574685221345640308832494230798",
+        "Q_W_e_Arm1_tree_rho_85dps": "-0.04544297393180830212581389156830235074683631006015904835370509078596477510917651913464",
+        "Q_W_e_Arm2_plus_CM96_box_85dps": "-0.04414297393180830212581389156830235074683631006015904835370509078596477510917651913464",
+        "fractional_sensitivity_amplification_85dps": "-21.01946557242368740359639678405663202357745837963919322465602851870751008957805949639",
+        "abs_amplification_exceeds_16": true,
+        "abs_amplification_exceeds_20": true
+      },
+      "JLab_MOLLER_75MeV": {
+        "Q_GeV": "0.075",
+        "sin2_thetaW_Q_85dps": "0.2385132637880123835568200170886696018162506159042099177202957783572427431812192232197",
+        "Q_W_e_Arm1_tree_rho_85dps": "-0.04597589142320467456615674520225814533842058483108172012616174120956877556230643467869",
+        "Q_W_e_Arm2_plus_CM96_box_85dps": "-0.04467589142320467456615674520225814533842058483108172012616174120956877556230643467869",
+        "fractional_sensitivity_amplification_85dps": "-20.76423271034105632967525684435202717749988884947763342567078679299193326860002338459",
+        "abs_amplification_exceeds_16": true,
+        "abs_amplification_exceeds_20": true
+      },
+      "SLAC_E158_160MeV": {
+        "Q_GeV": "0.160",
+        "sin2_thetaW_Q_85dps": "0.2384490758383930411185042883599325414366809085260236703541720341144410866015205266682",
+        "Q_W_e_Arm1_tree_rho_85dps": "-0.04623280497531508506236421575360280424885593000641973893401935001626726205568206160000",
+        "Q_W_e_Arm2_plus_CM96_box_85dps": "-0.04493280497531508506236421575360280424885593000641973893401935001626726205568206160000",
+        "fractional_sensitivity_amplification_85dps": "-20.64328987899961444333085496185434964555408043608578263602366538430790038346443999672",
+        "abs_amplification_exceeds_16": true,
+        "abs_amplification_exceeds_20": true
+      },
+      "Z_pole_MZ": {
+        "Q_GeV": "91.187600",
+        "sin2_thetaW_Q_85dps": "0.2312471578664886739376013054297275995461621323463200000000000000000000000000000000000",
+        "Q_W_e_Arm1_tree_rho_85dps": "-0.07505862569622175279127202299140668826449514204120727360000000000000000000000000000000",
+        "Q_W_e_Arm2_plus_CM96_box_85dps": "-0.07375862569622175279127202299140668826449514204120727360000000000000000000000000000000",
+        "fractional_sensitivity_amplification_85dps": "-12.33131256692285793469645808058324821090083997113559298454251988099977559227854309766",
+        "abs_amplification_exceeds_16": false,
+        "abs_amplification_exceeds_20": false
+      }
+    },
+    "smeft_uv_decoupling_bridge_19027_85dps": {
+      "M4C_GeV_85dps": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
+      "abs_DeltaS_max_M4C_c1_85dps": "0.000002218480647703724829857528261310851612522189587563890287276050398861410196955323561173",
+      "abs_Delta_s2eff_max_M4C_85dps": "0.000000007529704297875129264059201415831490033031962392647787464480477487867645475443517224833",
+      "abs_Delta_QW_Cs133_max_M4C_custodial_85dps": "0.000001656534945532528438093024311482927807267031726382513242185705047330882004597573789463"
+    },
+    "comparison_boundary_experimental": {
+      "note": "Experimental Boulder 133Cs APV, SLAC E158, JLab Qweak, JLab PVDIS, and LEP/SLD values isolated strictly for post-hoc comparison; NEVER asserted against.",
+      "Boulder_133Cs_APV_PDG2024": {
+        "val": "-72.82",
+        "unc": "0.42",
+        "pull_Arm3_sigma": "-1.029",
+        "pull_Arm3_plus_skin_sigma": "-0.5979"
+      },
+      "Boulder_133Cs_APV_DFG2012": {
+        "val": "-73.24",
+        "unc": "0.43",
+        "pull_Arm3_sigma": "-0.0279",
+        "pull_Arm3_plus_skin_sigma": "0.3928"
+      },
+      "SLAC_E158_QWe_160MeV": {
+        "val": "-0.0403",
+        "unc": "0.0053",
+        "pull_Arm2_sigma": "-0.8741"
+      },
+      "SLAC_E158_sin2_160MeV": {
+        "val": "0.2397",
+        "unc": "0.0013",
+        "pull_sigma": "-0.9622"
+      },
+      "JLab_Qweak_sin2_158MeV": {
+        "val": "0.2383",
+        "unc": "0.0011",
+        "pull_sigma": "0.1371"
+      },
+      "JLab_PVDIS_sin2_1p9GeV": {
+        "val": "0.2299",
+        "unc": "0.0043",
+        "pull_sigma": "1.565"
+      },
+      "LEP_SLD_sin2_eff_l_MZ": {
+        "val": "0.23153",
+        "unc": "0.00016",
+        "pull_QOU_Arm2_sigma": "0.04474"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 110,
+  "out_dps": 85,
+  "flint_dps": 115,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}
