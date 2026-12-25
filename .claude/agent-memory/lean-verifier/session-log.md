@@ -698,3 +698,8 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - `LEAN_NUM_THREADS=1 nice lean-direct-cone.sh QOU.MassTheory.MuonLeptonRelation QOU.MassTheory.PreArchimedeanBloch -B -j2`: 3-module cone, 13 s. Target file 2.6 s, exit 0, no edits. Std-3 axioms on all four decls. autoImplicit control still live (bare 0 / flagged 1).
 ## 2026-12-13 — StrongChargeSymmetry{,K3}FromWeightMirror (branch claude/project-thread-90yzf5), container with toolchain at /tmp/lean-tc
 - BASELINE: paper olean tree ABSENT (no `folio/.../lean/.lake`), root mathlib 3697. `lean-direct-cone.sh` with PATH=/tmp/lean-tc/lean-4.24.0-linux/bin: first file 3-module cone 4 s; K3 file (NineStrandConditionalDischarge cone) 31 modules, 28 built, 144 s, -j3. Not heavy.
+
+## 2026-12-25 — RankOneSplit.lean (branch claude/deligne-factor-domain-2026-12-25), /tmp/qou, toolchain /tmp/lean-tc
+- BASELINE (re-measure): `lean-direct-cone.sh …DeligneFactorInstance -k -j3`: 12-module cone, 2 rebuilt, 80 s. New file 5.2 s.
+- TRAP (authoring): under `Mathlib.Algebra.GCDMonoid.Basic` + the QOU StandardModel imports, `[Field K] → DecompositionMonoid K` does NOT synthesize; `GCDMonoid ℤ` needs a heavier import too. Prove it, don't assume it.
+- STABLE: `pre-transcription-audit.py --check` exits 1 on main from ~13 pre-existing NEW entries; report the new file's own stage, not the exit code.
