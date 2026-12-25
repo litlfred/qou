@@ -12563,4 +12563,5 @@ import QOU.Nuclear.NeutronStarRMFEosAndCausality
 import QOU.StandardModel.QuarkoniumSpectroscopyAndLeptonicWidthBridge
 import QOU.StandardModel.BMixingAndRareDecayFCNCBridge
 import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
+import QOU.Nuclear.BogutaBodmerUnifiedRMFCouplings
 import QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge
