@@ -12574,3 +12574,4 @@ import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
 import QOU.Nuclear.GiantResonancesAndDipolePolarizability
 import QOU.StandardModel.DoubleBetaPhaseSpaceBridge
+import QOU.StandardModel.NeutrinoMSWAndMajoranaBridge
