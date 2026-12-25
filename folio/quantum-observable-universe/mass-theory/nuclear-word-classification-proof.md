@@ -17,8 +17,8 @@ signature of the Borromean link. Frobenius positivity
 $G \cdot x \geq 0$ at all six basis channels is consistent with this
 reading but does not establish it.
 
-The binding scale follows from the topological mass formula
-([topological mass formula](#conj:topological-mass-formula)):
+Assuming the [topological mass formula](#conj:topological-mass-formula),
+which is a conjecture, the binding scale is
 $\mathfrak{m}(K) = \mathrm{Vol}(K)/\hbar_q^2$.  Here $K$ is a
 :refterm[branch link]{#branch-link}: the nuclear word itself has no volume.
 The volume determines the energy scale at which the nuclear braid binds.

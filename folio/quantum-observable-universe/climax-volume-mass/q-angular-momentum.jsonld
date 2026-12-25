@@ -15,8 +15,7 @@
   "title": "$q$-Angular momentum from the $\\mathrm{SU}_q(2)$ Casimir",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-momentum",
-    "papers/quantum-observable-universe/blocks/def-q-casimir",
-    "papers/quantum-observable-universe/blocks/prop-nuclear-spin-parity"
+    "papers/quantum-observable-universe/blocks/def-q-casimir"
   ],
   "tags": [
     "angular-momentum",

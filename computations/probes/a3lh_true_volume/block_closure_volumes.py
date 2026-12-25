@@ -108,7 +108,7 @@ def main() -> int:
                     expected="0", tolerance="1e-45", unit="volume",
                     source="LinkVolume.linkVol_join")
     print("largest deviation from additivity", mp.nstr(worst, 5))
-    w.save()
+    w.save(extra={"q0Anchor": "proton", "q0AnchorReason": "reads q_0 through _li_2_q_util.load_q_50dps() with its default anchor='proton' (q_parameter.Q_MP)"})
     return 0
 
 

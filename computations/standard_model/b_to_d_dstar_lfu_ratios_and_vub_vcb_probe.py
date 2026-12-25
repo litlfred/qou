@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Gap #9 Wave-18: Zero-Fit Semileptonic B -> D(*) l nu Lepton-Flavor Universality
+Gap #9 Wave-18: Semileptonic B -> D(*) l nu Lepton-Flavor Universality
 Ratios R(D) & R(D*), Exact Phase-Space Ordering 0 < R(D*) < R(D) < 1,
 Blanke-Crivellin-Nierste (BCN 2019) R(Lambda_c) Sum-Rule Lock to #18997,
 and Exclusive |V_ub|/|V_cb| Unitarity-Triangle Side R_u Bridge.
+
+Measured inputs (tier-1 remedy #26, owner ruling 2026-12-25): R(Lambda_c) uses the HFLAV SM reference values and the BCN 2019 sum-rule weights, and the yield ratio uses lattice R_FF (DLM 2015) form-factor ratios (row F23, External input); these outputs are not zero-fit.
 
 Unites 5 merged zero-fit QOU witnesses (proton anchor, fitted_parameters = 0,
 selected = "none"):
@@ -779,11 +781,12 @@ def main() -> None:
         output_dir=REPO_ROOT / "computations" / "standard_model",
     )
     wb.set_description(
-        "115/85-dps certified flint.arb/acb proton-pinned zero-fit witness for Gap #9 Wave-18: "
+        "115/85-dps certified flint.arb/acb proton-pinned witness for Gap #9 Wave-18: "
         "semileptonic B -> D(*) l nu LFU ratios R(D) & R(D*), exact cubic helicity suppression & "
         "0 < R(D*) < R(D) < 1 ordering, Blanke-Crivellin-Nierste (BCN 2019) R(Lambda_c) sum-rule "
         "convex lock to #18997, and exclusive |V_ub|/|V_cb| Unitarity-Triangle side R_u bridge "
         "across all 6 QOU CKM arms."
+        " Measured inputs (tier-1 remedy #26): R(Lambda_c) uses the HFLAV SM reference values and the BCN 2019 sum-rule weights, and the yield ratio uses lattice R_FF (DLM 2015) form-factor ratios (row F23, External input); these outputs are not zero-fit."
     )
     wb.set_output_dps(OUT_DPS)
     wb.add_parameter("q0_proton_80dps", q0_proton_str)
@@ -792,15 +795,10 @@ def main() -> None:
     wb.add_parameter("output_dps", OUT_DPS)
     wb.add_parameter("fitted_parameters", 0)
     wb.add_parameter("selected", "none")
+    wb.add_parameter("measured_inputs", "R(Lambda_c) uses the HFLAV SM reference values and the BCN 2019 sum-rule weights, and the yield ratio uses lattice R_FF (DLM 2015) form-factor ratios (row F23, External input); these outputs are not zero-fit.")
 
-    wb.add_assertion(
-        "zero_fitted_parameters_and_no_arm_selection",
-        "0",
-        "0",
-        "0",
-        "fitted_parameters",
-        "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)",
-    )
+    # fitted_parameters = 0 and selected = none are recorded with add_parameter above;
+    # a literal "0" == "0" assertion checked nothing (qou-tz14).
     wb.add_assertion(
         "stage_t2_sympy_identities_exact",
         "0" if all(v == "0" for v in sym_checks.values()) else "1",

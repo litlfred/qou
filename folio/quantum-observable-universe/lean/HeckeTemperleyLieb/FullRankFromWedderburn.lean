@@ -69,12 +69,12 @@ def h3CoordEquiv (R : Type u) [CommRing R] (h : R) : H3A R h ≃ₗ[R] (Fin 6 �
   right_inv _ := rfl
 
 /-- **`dim_K H₃(q) = 6 = 3!`.** -/
-theorem finrank_H3A (K : Type u) [Field K] (h : K) :
+theorem finrank_H3A (K : Type u) [CommRing K] [Nontrivial K] (h : K) :
     Module.finrank K (H3A K h) = 6 := by
   rw [(h3CoordEquiv K h).finrank_eq, Module.finrank_fin_fun]
 
 /-- **`H₃(q)` has the full Iwahori rank.** -/
-instance isHeckeOfFullRank_H3A (K : Type u) [Field K] (h : K) :
+instance isHeckeOfFullRank_H3A (K : Type u) [CommRing K] [Nontrivial K] (h : K) :
     IsHeckeOfFullRank K 3 (H3A K h) where
   free := Module.Free.of_equiv (h3CoordEquiv K h).symm
   finrank_eq := by rw [finrank_H3A]; rfl
@@ -94,12 +94,12 @@ def h4CoordEquiv (R : Type u) [CommRing R] (h : R) : H4A R h ≃ₗ[R] (Fin 24 �
 never had: it carried a `HeckeAlgebra R 4 q` instance on an operator algebra whose
 dimension was never pinned (bean qou-ti7p). Here the relations and the rank hold of
 one and the same carrier. -/
-theorem finrank_H4A (K : Type u) [Field K] (h : K) :
+theorem finrank_H4A (K : Type u) [CommRing K] [Nontrivial K] (h : K) :
     Module.finrank K (H4A K h) = 24 := by
   rw [(h4CoordEquiv K h).finrank_eq, Module.finrank_fin_fun]
 
 /-- **`H₄(q)` has the full Iwahori rank `24 = 4!`.** -/
-instance isHeckeOfFullRank_H4A (K : Type u) [Field K] (h : K) :
+instance isHeckeOfFullRank_H4A (K : Type u) [CommRing K] [Nontrivial K] (h : K) :
     IsHeckeOfFullRank K 4 (H4A K h) where
   free := Module.Free.of_equiv (h4CoordEquiv K h).symm
   finrank_eq := by rw [finrank_H4A]; rfl

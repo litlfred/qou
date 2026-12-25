@@ -25,7 +25,7 @@ On Markov traces, the bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigm
 
 **The conjectural content**
 
-The proposition relies on the color-sheet flavor structure established in [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube). Specifically:
+The proposition relies on the color-sheet flavor structure posited in the conjecture [Inter-nucleon Hecke channel assignment from Bring color-tube weighting](#conj:inter-nucleon-channel-color-tube). Specifically:
 
 1. **C is well-defined.** The flavor-content map $(F_1, F_2) \mapsto (\bar F_1, \bar F_2)$ commutes with the color-tube weight tensor $W_{c_1 c_2}(F_1, F_2)$—i.e. $W_{c_1 c_2}(\bar F_1, \bar F_2) = W_{c_1 c_2}(F_1, F_2)$ (the weights are flavor-conjugation invariant).
 2. **C is an involution.** Each color sheet flips back to its original flavor under two applications.

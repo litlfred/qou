@@ -1,5 +1,3 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Tactic
 
 /-!
@@ -26,34 +24,42 @@ namespace QOU.MassTheory.ChiralityMarker
 
 section Dirac
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- For `q` not a root of unity, `q^c = q^{−c}` only when `c = 0`. -/
-theorem zpow_sub_zpow_neg_eq_zero_iff (q : K) (hq0 : q ≠ 0)
+/-- For a unit `q` that is not a root of unity, `q^c = q^{−c}` only when `c = 0`. Ring-first:
+`q` is a unit of any commutative ring and the powers are taken in the unit group. -/
+theorem zpow_sub_zpow_neg_eq_zero_iff (q : Rˣ)
     (hroot : ∀ n : ℤ, q ^ n = 1 → n = 0) (c : ℤ) :
-    q ^ c - q ^ (-c) = 0 ↔ c = 0 := by
+    ((q ^ c : Rˣ) : R) - ((q ^ (-c) : Rˣ) : R) = 0 ↔ c = 0 := by
   constructor
   · intro h
-    have h1 : q ^ c = q ^ (-c) := sub_eq_zero.mp h
+    have h1 : q ^ c = q ^ (-c) := Units.ext (sub_eq_zero.mp h)
     have h2 : q ^ (c + c) = 1 := by
-      rw [zpow_add₀ hq0]
+      rw [zpow_add]
       nth_rewrite 2 [h1]
-      rw [← zpow_add₀ hq0, add_neg_cancel, zpow_zero]
+      rw [← zpow_add, add_neg_cancel, zpow_zero]
     have := hroot _ h2
     omega
   · rintro rfl
     simp
 
-/-- **The kernel of the Dirac marker.** For `q` not a root of unity, the eigenvalue
-`(q^c − q^{−c})² / (q − q⁻¹)²` vanishes exactly when `c = 0`. -/
-theorem dirac_eigenvalue_eq_zero_iff (q : K) (hq0 : q ≠ 0)
-    (hroot : ∀ n : ℤ, q ^ n = 1 → n = 0) (c : ℤ) :
-    (q ^ c - q ^ (-c)) ^ 2 / (q - q⁻¹) ^ 2 = 0 ↔ c = 0 := by
-  have hden : q - q⁻¹ ≠ 0 := by
-    have := (zpow_sub_zpow_neg_eq_zero_iff q hq0 hroot 1).not.mpr one_ne_zero
-    simpa using this
-  rw [div_eq_zero_iff, or_iff_left (pow_ne_zero 2 hden), pow_eq_zero_iff two_ne_zero]
-  exact zpow_sub_zpow_neg_eq_zero_iff q hq0 hroot c
+/-- `q − q⁻¹ ≠ 0` for a unit `q` that is not a root of unity (the case `c = 1` above). -/
+theorem sub_inv_ne_zero [Nontrivial R] (q : Rˣ) (hroot : ∀ n : ℤ, q ^ n = 1 → n = 0) :
+    (q : R) - ((q⁻¹ : Rˣ) : R) ≠ 0 := by
+  have := (zpow_sub_zpow_neg_eq_zero_iff q hroot 1).not.mpr one_ne_zero
+  simpa using this
+
+/-- **The kernel of the Dirac marker.** For a unit `q` that is not a root of unity, the
+eigenvalue `(q^c − q^{−c})² / (q − q⁻¹)²`, written `(q^c − q^{−c})² · (q − q⁻¹)^{−2}` with the
+denominator a unit, vanishes exactly when `c = 0`. Ring-first: any reduced commutative ring in
+which `q − q⁻¹` is a unit. Over a field the unit hypothesis is `sub_inv_ne_zero`, the ring is
+reduced, and `Ring.inverse` is `⁻¹`, so this contains the field statement. -/
+theorem dirac_eigenvalue_eq_zero_iff [IsReduced R] (q : Rˣ)
+    (hroot : ∀ n : ℤ, q ^ n = 1 → n = 0) (hden : IsUnit ((q : R) - ((q⁻¹ : Rˣ) : R))) (c : ℤ) :
+    (((q ^ c : Rˣ) : R) - ((q ^ (-c) : Rˣ) : R)) ^ 2 *
+        Ring.inverse (((q : R) - ((q⁻¹ : Rˣ) : R)) ^ 2) = 0 ↔ c = 0 := by
+  rw [(hden.pow 2).ringInverse.mul_left_eq_zero, ← zpow_sub_zpow_neg_eq_zero_iff q hroot c]
+  exact ⟨fun h => IsReduced.eq_zero _ ⟨2, h⟩, fun h => by rw [h, zero_pow two_ne_zero]⟩
 
 end Dirac
 

@@ -18,8 +18,8 @@
     "papers/quantum-observable-universe/blocks/conj-classical-limit-stpart"
   ],
   "cites": [
-    "references/conway1976",
-    "references/berarducci-mantova2018"
+    "references/gonshor1986",
+    "references/conway1976"
   ],
   "tags": [
     "tier:P",

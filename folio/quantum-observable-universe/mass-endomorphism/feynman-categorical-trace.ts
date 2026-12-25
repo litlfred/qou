@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "2026-12-25, Carl's tap 18:02Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSGBmHVAA23kHwbX5Ce65gZ): the Rep(SU_q(2)) QOU setting, the quantum-dimension weight form and the single-level mass |tr_M| moved to rem:feynman-weight-and-mass-readings; the statement is now the Hecke-tower identity the Lean covers." },
     {
       kind: "note",
       date: "2026-11-18",
@@ -16,11 +17,11 @@ export default proposition({
     },
   ],
   label: "prop:feynman-categorical-trace",
-  lean: { ref: "qou:QOU.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace",
+  lean: { ref: "qou:QOU.FeynmanPathIntegrals.eigenbasisAmplitude_conventionD",
     validation: "not_checked",
   },
   title: "Feynman transition amplitude as categorical trace",
   tags: ["path-integral", "feynman", "categorical-trace", "markov-trace", "eigenbasis"],
-  uses: ["prop:categorical-mass-markov", "lem:feynman-markov-identification"],
+  uses: ["lem:feynman-markov-identification"],
   proofs: ["prf:feynman-categorical-trace"],
 });

@@ -26,9 +26,9 @@ $$
 
 *so the transient part has zero $\gamma$ coefficient, and $\Phi_{\mathrm{mass}}(\beta) = a_0\,\gamma + \Phi^{\mathrm{trans}}(\beta)$.*
 
-For the particles evaluated below the three transient coefficients are positive, $a_1, a_3, a_5 > 0$, and they depend on the particle through its brane-tower weights; this is a numerical reading at the aether deformation parameter, not part of the proposition.
+The signs of $a_1, a_3, a_5$ are not determined here. The numerical reading below groups a whole series, so its three group sums are positive but are not the transient coefficients; it is not part of the proposition.
 
-**Vanishing of $\gamma$ (photon masslessness)**
+**Vanishing of $\gamma$ in the transient part**
 
 Hypothesis 1 says that the :refterm[descent projection]{#descent-involution} $\hat\tau_0$ at the first brane level
 projects onto the $H_1(q)$ content of $H_3(R, q)$.  Since
@@ -36,15 +36,14 @@ $H_1(q) = \mathrm{span}\{\gamma\}$ (the identity is the
 only degree-0 element), the descended component at level
 0 is $\gamma$.  The **transient** component at level 0
 therefore has zero $\gamma$ coefficient — it lives in
-$\ker(\hat\tau_0) = \mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}$.
+the image of $\ker(\hat\tau_0)$, which hypothesis 1 places inside $\mathrm{span}\{\sigma_0, \sigma_1, L_+, L_-, e^-\}$.
 
 The descended part is not zero: it is the multiple $a_0\,\gamma$
 of the identity. The vanishing is a statement about the transient
 part, the genuinely new content of $\Phi_{\mathrm{mass}}$ at the
 first level.
 
-This is the **NF statement that the photon is massless**:
-the transient part of the mass endomorphism has zero projection
+In words, the transient part of the mass endomorphism has zero projection
 onto $\gamma$.
 
 **Degree filtration and cycling**
@@ -53,14 +52,12 @@ The NF basis has word lengths (degrees):
 
 | Degree |    Basis elements    |      Tower levels     |
 | :----: | :------------------: | :-------------------: |
-|   $0$  |       $\gamma$       |   Descended (killed)  |
+|   $0$  |       $\gamma$       |   Descended           |
 |   $1$  | $\sigma_0, \sigma_1$ | $n = 1, 4, 7, \ldots$ |
 |   $2$  |      $L_+, L_-$      | $n = 2, 5, 8, \ldots$ |
 |   $3$  |         $e^-$        | $n = 3, 6, 9, \ldots$ |
 
-In the brane-tower reading, which is pending, the :refterm[descent projection]{#descent-involution} at level $n$ kills elements of degree
-$\leq (n-1) \bmod 3$, so the transient contribution at level
-$n$ lives in degree $(n \bmod 3)$ elements.  The tower cycles
+In the brane-tower reading, which is pending and not made precise here, the transient contribution at level $n$ is read as landing in the degree listed in the table, degree $1$, $2$ or $3$ as $n \equiv 1, 2, 0 \pmod 3$.  The tower cycles
 through degrees $1 \to 2 \to 3 \to 1 \to 2 \to 3 \to \cdots$,
 accumulating contributions to $\sigma_i$, then $L_\pm$, then
 $e^-$, repeating.
@@ -69,8 +66,7 @@ $e^-$, repeating.
 
 The following evaluation is a numerical reading of the degree-cycling picture, not part of the proposition. It groups the whole series, descended and transient parts together, so its coefficients are not those of $\Phi^{\mathrm{trans}}$ alone.
 
-For the electron (trefoil, $\mathrm{Li}_2(q^{-2})/\hbar_q^2$
-mass formula), grouping the $\mathrm{Li}_2$ series by
+For the natural-units electron unit $\mathrm{Li}_2(q^{-2})/\hbar_q^2$ (the calibration $\mathrm{Cal}_e$, not a trefoil volume prediction; see [topological mass of the trefoil](#ex:topological-mass-trefoil)), grouping the $\mathrm{Li}_2$ series by
 $n \bmod 3$:
 
 $$
@@ -81,17 +77,16 @@ $$
 
 gives:
 
-|             Group             |    Contributes to    | Fraction of $\mathrm{Li}_2$ |   NF coefficient   |
+|             Group             |    Contributes to    | Fraction of $\mathrm{Li}_2$ |   Group sum $/\hbar_q^2$   |
 | :---------------------------: | :------------------: | :-------------------------: | :----------------: |
-| $S_1$ ($n = 1, 4, 7, \ldots$) | $\sigma_0, \sigma_1$ |           $76.9\%$          | $a_1 \approx 86.2$ |
-| $S_2$ ($n = 2, 5, 8, \ldots$) |      $L_+, L_-$      |           $16.7\%$          | $a_3 \approx 37.4$ |
-| $S_0$ ($n = 3, 6, 9, \ldots$) |         $e^-$        |           $6.4\%$           | $a_5 \approx 13.4$ |
+| $S_1$ ($n = 1, 4, 7, \ldots$) | $\sigma_0, \sigma_1$ |           $77.0\%$          | $\approx 86.1$ |
+| $S_2$ ($n = 2, 5, 8, \ldots$) |      $L_+, L_-$      |           $16.7\%$          | $\approx 18.6$ |
+| $S_0$ ($n = 3, 6, 9, \ldots$) |         $e^-$        |           $6.4\%$           | $\approx 7.1$ |
 
-The electron mass is mostly carried by the **crossing
-channels** ($\sigma_0, \sigma_1$), not by the $e^-$
-channel itself.  The $e^-$ coefficient ($\approx 13.4$
-including the descended part) is only $12\%$ of the total
-mass element norm.
+In this grouping of the whole series, most of the weight falls
+in the group paired with the crossing channels ($\sigma_0, \sigma_1$);
+the grouping is not the split of $\Phi^{\mathrm{trans}}$ itself.  The $e^-$ group ($\approx 7.1$) is about $6.4\%$ of the total
+$\mathrm{Li}_2(q^{-2})/\hbar_q^2 \approx 111.9$.
 
 **Witness**: computed from $\mathrm{Li}_2(q^{-2})$ grouping
 at $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps).
