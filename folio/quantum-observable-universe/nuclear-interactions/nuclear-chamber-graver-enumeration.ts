@@ -1,9 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:nuclear-chamber-graver-enumeration",
+export default proposition({
+  label: "prop:nuclear-chamber-graver-enumeration",
   title: "Graver and Gröbner-fan enumeration of the cluster matrix",
-  tracking: ["qou-tduc"],
+  lean: {
+    ref: "qou:QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement",
+    validation: "not_checked",
+  },
+  proofs: ["prf:nuclear-chamber-graver-enumeration"],
   uses: ["prop:nuclear-chamber-groebner-basis"],
   cites: ["graver1975", "conti-traverso1991", "sturmfels-thomas1997"],
   computation: {
@@ -16,7 +20,8 @@ export default conjecture({
   },
   tags: ["toric-ideal", "groebner-fan", "graver-basis", "nuclear-binding"],
   authorNotes: [
-    { kind: "status", date: "2026-12-11", body: "Lean fill (bean qou-tduc): the reduced-Gröbner-basis clause and shell confluence are proved (ToricConicOpt/NuclearChamberReducedGB.lean) and returned to prop:nuclear-chamber-groebner-basis as items 4 and 5. The Graver, circuit, universal Gröbner and fan counts stay conjectural." },
+    { kind: "status", date: "2026-12-25", body: "Lean fill (bean qou-tduc): all four counts proved in ToricConicOpt/NuclearChamberGraver.lean (nuclear_chamber_graver_enumeration_statement; axioms propext, Classical.choice, Quot.sound; exact integer arithmetic, `omega` case splits and kernel `decide`). Restored from conj:nuclear-chamber-graver-enumeration to a proposition under the owner standing rule of 2026-12-11. The universal Gröbner basis and the fan chambers are formalised in fiber form (reduced bases of generic integer costs, chambers recorded by their reduced bases off the Graver hyperplanes); the passage to term orders and to the polyhedral fan is the standard dictionary of sturmfels-thomas1997, stated in the block." },
+    { kind: "status", date: "2026-12-11", body: "Lean fill (bean qou-tduc): the reduced-Gröbner-basis clause and shell confluence are proved (ToricConicOpt/NuclearChamberReducedGB.lean) and returned to prop:nuclear-chamber-groebner-basis as items 4 and 5." },
     {
       kind: "status",
       date: "2026-12-11",
