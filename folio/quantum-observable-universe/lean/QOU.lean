@@ -12636,3 +12636,4 @@ import QOU.StandardModel.TopHelicityAndWBosonDecaysBridge
 import QOU.StandardModel.LeeQuiggThackerUnitarityAndEEWWBridge
 import QOU.Nuclear.HaloBorromeanNucleiAndSoftE1Bridge
 import QOU.StandardModel.KLMuMuUnitarityAndGIMFCNCBridge
+import QOU.StandardModel.BlackbodyStefanBoltzmannWienAndCMBBridge
