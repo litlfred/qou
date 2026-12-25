@@ -9,7 +9,7 @@ tags:
     - fit-audit-2026-12-25
     - antigravity-swarm
 created_at: 2026-12-25T16:08:12Z
-updated_at: 2026-12-25T16:08:12Z
+updated_at: 2026-12-25T16:24:00Z
 parent: qou-myts
 ---
 Triage of the warn-only measured-literal audit (PR #19316). Full table: /mnt/project-files/ntable-fit-audit-2026-12-25/triage-216.md (project files). Groups: I declared (Cal_e, Cal_q, Cal_pi, F26/F27 External input) 63 files; II comparison only 20; III undeclared measured value inside a predicted number 133 (tier 1: 31, tier 2: 45, tier 3: 57). No number or row changed.
@@ -23,3 +23,11 @@ Group III top five:
 
 Rows touched (antigravity swarm): N12, N20/F5, N28/F26, N44/N47/F4, N47/F20, N64/F4, N70/N47, F1/F4/F5, F2/F6/F19, F6/F10 (CODATA M_Pl read from comparison dict with comment 'zero F26 tags!', evades ratchet), F11, F20, F22, F23, F25, F27, F30, F-table master.
 Before closing an item as comparison-only, check which arm the published row uses (AME-Q half-life and PDG-alpha probes carry a measured arm next to the QOU arm).
+
+2026-12-25 hand-check of all 31 tier-1 files (table: /mnt/project-files/ntable-fit-audit-2026-12-25/tier1-handcheck.md): 22 confirmed, 6 partial, 3 cleared.
+- Cleared (published arm is QOU, measured only in benchmark arms): mucap, neutron_beta_correlations, radiative_pion.
+- Partial: ftable_master_frontier, F11 premise-B, n12_partition, F1/F4/F5 (ACC:840 rests on an alpha^-1(M_Z)=127.64 literal nothing on main computes), F6/F10 M_Pl, 2548-atlas.
+- Confirmed, proposed relabel ('uses measured X'): F20 #1; F22 #8, #9 (ACC:472); F25 #10, #18, #24, #25; F23 #11, #19, #23, #26, #27, #28, #30, #31 (ACC:520); ACC:786 GTGR is the Nakayama-Galeao-Krmpotic 1982 empirical law, labelled Zero-fit.
+- Confirmed, proposed swap to a QOU value on main: N47 (drop the CODATA-dG-dressed arm), N12 (QOU v and Form-C alpha), N44 (m_p for (m_p+m_n)/2), F4 (QOU m_t 172.5135 GeV), F27 (Reeb-Coester B_d for AME B_d), F25 (Cloudy-Bag g_A).
+- F27 '2 probes' undercounts; Cloudy-Bag rows should read Conditional on F20.
+Owner card posted; NO repo change until Carl taps. Comparison-dict evasion now a warn finding (EVADE) in #19316.
