@@ -12763,3 +12763,4 @@ import QOU.StandardModel.N5N26KoideEquipartitionAndMassDirectionBridge
 import QOU.StandardModel.F7TwoLoopEffectiveActionAndPrefactorBridge
 import QOU.Nuclear.N47ChiralBogutaBodmerAndQMCEOSBridge
 import QOU.MassTheory.BorromeanNormaliserAndMuonSeriesBridge
+import QOU.StandardModel.N26ElectronWordAndKoidePhaseBridge
