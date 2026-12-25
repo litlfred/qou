@@ -211,7 +211,8 @@ theorem wedderburn_weights_sum (q : ℝ) (hq : q_fact_3 q ≠ 0) :
     w_sym q + w_std q + w_alt q
       = (2 + (q_int_2 q)^2) / q_fact_3 q := by
   unfold w_sym w_std w_alt
-  field_simp
+  rw [← add_div, ← add_div]
+  congr 1
   ring
 
 /-- **Wedderburn weights are strictly positive at any `q > 0`.** -/

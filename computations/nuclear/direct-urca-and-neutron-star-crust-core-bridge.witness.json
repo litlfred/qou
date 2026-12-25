@@ -1,0 +1,343 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T04:18:56.087365+00:00",
+  "commitSha": "ca756e55c5373676619d7aab703b6300b8bbe527",
+  "assertions": [
+    {
+      "name": "exact_durca_thresholds_and_mpmath_95dps_crosscheck_lt_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "ultrarel_npemu_xp_strictly_inside_1over9_to_1over6_and_tight_rational_bracket",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "finite_mmu_durca_xp_strictly_between_npe_1over9_and_ultrarel_npemu",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "beta_equilibrium_euler_and_tidal_cleared_residuals_certified",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "spinodal_sign_flip_and_crust_core_nt_in_0p06_to_0p10_fm3_anticorrelated_with_L",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "lower_L_unified_rmf_doubles_n_dUrca_and_restricts_cooling_to_M_gt_1p85_Msun",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "linear_qhd1_falsified_by_GW170817_Lambda_gt_580_and_NICER_J0437_gt_2sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "wave5_unified_h0_simultaneously_hits_all_3_NICER_pulsars_and_GW170817_within_1sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "wave5_unified_1over5_hits_all_3_NICER_pulsars_and_GW170817_within_1sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    },
+    {
+      "name": "compactness_tidal_ordering_R1p4_h0_lt_1over5_lt_qhd1_matches_Lambda1p4_ordering",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge Wave-16 zero-fit check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 19,
+  "computation": "direct-urca-and-neutron-star-crust-core-bridge",
+  "scriptFile": "direct_urca_and_neutron_star_crust_core_probe.py",
+  "scriptHash": "33c411b11692",
+  "scriptCommitSha": "ca756e55c5373676619d7aab703b6300b8bbe527",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/direct_urca_and_neutron_star_crust_core_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/direct_urca_and_neutron_star_crust_core_probe.py"
+  },
+  "description": "Zero-fit N43 Wave-16 certification (105-dps python-flint Arb + 95-dps mpmath, 85-dps output, q0Anchor='proton') of the neutron-star Direct URCA cooling threshold (pure npe 1/9, ultra-relativistic npeu 0.14771968..., and finite-m_mu n_dUrca / M_dUrca), thermodynamic spinodal crust-core transition (n_t ~ 0.08 fm^-3, P_t), and multi-messenger NICER (J0030, J0437, J0740) / GW170817 R_{1.4}, R_{2.0}, Lambda_{1.4} bridge across QOU RMF EOS arms (fitted_parameters = 0, selected = 'none'; backs Stage-T2 Lean QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge).",
+  "parameters": {
+    "work_dps": 95,
+    "flint_dps": 105,
+    "output_dps": 85,
+    "duration_ms": 22366,
+    "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
+    "lean_module": "QOU.Nuclear.DirectURCAAndNeutronStarCrustCoreBridge"
+  },
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0_anchor": "proton",
+      "calibration_inputs": [
+        "Cal_e (M_E_MEV)",
+        "Cal_q (proton-pinned q_0)",
+        "Cal_pi (M_PI_PM_MEV_VALIDATION)"
+      ],
+      "upstream_zero_fit_sources": [
+        "#18925 (J_sym^QOU = 29.2921 MeV)",
+        "#18928 (B_sat^QOU = 16.62488 MeV, y_0 = 0.534101)",
+        "#18975 (unified Boguta-Bodmer + omega-rho + zeta RMF EOS arms & TOV)",
+        "#19070 (neutron skin Delta r_np & symmetry-slope L_sym)"
+      ]
+    },
+    "exact_direct_urca_thresholds_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "rho0_fcc_fm3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+      "x_p_dUrca_pure_npe_exact_1_over_9": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "u_2_pow_minus_1_over_3": "0.7937005259840997373758528196361541301957466639499265049041428809126082528121095866368",
+      "x_p_dUrca_ultrarel_npemu": "0.1476890397500497230342821160236277046307993443182830448701424430017176465643015778290",
+      "lean_2u3_minus_1_resid": "0e-104",
+      "lean_xp_def_resid": "0e-104",
+      "flint_vs_mpmath_95dps_urca_diff": "2.13740327e-97",
+      "max_euler_rel_resid": "1.50984224538159e-25",
+      "max_tidal_cleared_resid": "0"
+    },
+    "multimessenger_comparison_benchmarks": {
+      "NICER_PSR_J0030_R1p4_km": {
+        "central": "12.71",
+        "sigma_plus": "1.14",
+        "sigma_minus": "1.19",
+        "reference": "Riley et al. ApJL 887 (2019) L21 (M ~ 1.34-1.44 M_sun)"
+      },
+      "NICER_PSR_J0437_R1p4_km": {
+        "central": "11.36",
+        "sigma_plus": "0.95",
+        "sigma_minus": "0.63",
+        "reference": "Choudhury et al. ApJL 971 (2024) L20 (M = 1.418 +- 0.037 M_sun)"
+      },
+      "NICER_PSR_J0740_Mmax_Msun": {
+        "central": "2.08",
+        "sigma_plus": "0.07",
+        "sigma_minus": "0.07",
+        "reference": "Fonseca et al. ApJL 915 (2021) L12 / Miller et al. ApJL 918 (2021) L28"
+      },
+      "NICER_PSR_J0740_R2p0_km": {
+        "central": "12.39",
+        "sigma_plus": "1.30",
+        "sigma_minus": "0.98",
+        "reference": "Riley et al. ApJL 918 (2021) L27 / Salmi et al. ApJ 974 (2024)"
+      },
+      "GW170817_Lambda_1p4": {
+        "central": "190",
+        "sigma_plus": "390",
+        "sigma_minus": "120",
+        "upper_90pct": "580",
+        "reference": "Abbott et al. (LIGO/Virgo) PRL 121 (2018) 161101"
+      },
+      "GW170817_R1p4_km": {
+        "central": "11.90",
+        "sigma_plus": "1.40",
+        "sigma_minus": "1.40",
+        "reference": "Abbott et al. (LIGO/Virgo) PRL 121 (2018) 161101"
+      }
+    },
+    "rmf_arms": {
+      "linear_walecka_qhd1": {
+        "description": "Linear Walecka QHD-I baseline (zeta_f = 0, xi_wr = 0, L = 99.03 MeV)",
+        "saturation_invariants": {
+          "K_inf_MeV": "573.0919058922398730861615",
+          "J_sym_MeV": "29.29213823094369668501351",
+          "L_sym_MeV": "99.03149978602808346011718"
+        },
+        "crust_core_spinodal": {
+          "n_t_spinodal_over_rho0": "0.100000000009313",
+          "n_t_spinodal_fm3": "0.0148272867303121",
+          "P_t_spinodal_MeV_fm3": "0.0120426479424838",
+          "n_t_core_P0p25_over_rho0": "0.525419071693609",
+          "n_t_core_P0p25_fm3": "0.0779053922884998",
+          "Y_p_at_n_t": "0.00127701859749093",
+          "spinodal_dPdn_neg_below_nt": false,
+          "core_dPdn_pos_above_nt": true
+        },
+        "direct_urca_cooling": {
+          "n_dUrca_over_rho0": "1.85162077212682",
+          "n_dUrca_fm3": "0.274545121015693",
+          "x_p_at_dUrca_onset": "0.132422079728694",
+          "P_dUrca_MeV_fm3": "46.2279552676863",
+          "M_dUrca_Msun": "1.98240335216",
+          "M_dUrca_over_M_max": "0.659994768865",
+          "R_at_M_dUrca_km": "14.5154576548",
+          "canonical_1p4_Msun_protected_from_fast_cooling": true
+        },
+        "multimessenger_tov_observables": {
+          "M_max_Msun": "3.00366524961",
+          "R_at_Mmax_km": "13.9040280324",
+          "R_1p4_km": "13.6334346401",
+          "C_1p4_compactness": "0.151632738148629",
+          "k2_1p4": "0.0886578013010487",
+          "Lambda_1p4": "737.328142467",
+          "R_2p0_km": "14.5343214167",
+          "Lambda_2p0": "124.281979602",
+          "tidal_cleared_3LamC5_minus_2k2_resid": "0e-32",
+          "z_NICER_J0030_R1p4": "0.8100303860",
+          "z_NICER_J0437_R1p4": "2.393089095",
+          "z_NICER_J0740_Mmax": "13.19521785",
+          "z_NICER_J0740_R2p0": "1.649478013",
+          "z_GW170817_Lambda1p4": "1.403405494",
+          "z_GW170817_R1p4": "1.238167600"
+        }
+      },
+      "wave5_unified_h0_invq0": {
+        "description": "Wave-5 pure q_0 unified RMF (zeta_f = h_0, xi_wr = q_0^-1, L = 54.67 MeV)",
+        "saturation_invariants": {
+          "K_inf_MeV": "218.4733227151904215042591",
+          "J_sym_MeV": "29.29213823094369668501351",
+          "L_sym_MeV": "54.66837169115943758861450"
+        },
+        "crust_core_spinodal": {
+          "n_t_spinodal_over_rho0": "0.412029497493058",
+          "n_t_spinodal_fm3": "0.0610927950010701",
+          "P_t_spinodal_MeV_fm3": "-0.131042635991942",
+          "n_t_core_P0p25_over_rho0": "0.644380962341977",
+          "n_t_core_P0p25_fm3": "0.0955442129130910",
+          "Y_p_at_n_t": "0.0451669565414966",
+          "spinodal_dPdn_neg_below_nt": true,
+          "core_dPdn_pos_above_nt": true
+        },
+        "direct_urca_cooling": {
+          "n_dUrca_over_rho0": "3.71942730664089",
+          "n_dUrca_fm3": "0.551490151429807",
+          "x_p_at_dUrca_onset": "0.137736119435114",
+          "P_dUrca_MeV_fm3": "118.652768257176",
+          "M_dUrca_Msun": "1.86587809062",
+          "M_dUrca_over_M_max": "0.917348406293",
+          "R_at_M_dUrca_km": "12.2019783399",
+          "canonical_1p4_Msun_protected_from_fast_cooling": true
+        },
+        "multimessenger_tov_observables": {
+          "M_max_Msun": "2.03399066027",
+          "R_at_Mmax_km": "11.4108239950",
+          "R_1p4_km": "12.1359215217",
+          "C_1p4_compactness": "0.170343499383780",
+          "k2_1p4": "0.0631345972125484",
+          "Lambda_1p4": "293.459606765",
+          "R_2p0_km": "11.8595917249",
+          "Lambda_2p0": "22.5911879400",
+          "tidal_cleared_3LamC5_minus_2k2_resid": "0e-32",
+          "z_NICER_J0030_R1p4": "-0.4824188893",
+          "z_NICER_J0437_R1p4": "0.8167594966",
+          "z_NICER_J0740_Mmax": "-0.6572762818",
+          "z_NICER_J0740_R2p0": "-0.5412329338",
+          "z_GW170817_Lambda1p4": "0.2652810430",
+          "z_GW170817_R1p4": "0.1685153727"
+        }
+      },
+      "wave5_unified_1over5_invq0": {
+        "description": "Wave-5 vacuum-stable unified RMF (zeta_f = 1/5, xi_wr = q_0^-1, L = 54.42 MeV)",
+        "saturation_invariants": {
+          "K_inf_MeV": "227.0175547499085819374415",
+          "J_sym_MeV": "29.29213823094369668501351",
+          "L_sym_MeV": "54.42460021381109526303033"
+        },
+        "crust_core_spinodal": {
+          "n_t_spinodal_over_rho0": "0.421878261845559",
+          "n_t_spinodal_fm3": "0.0625530995308721",
+          "P_t_spinodal_MeV_fm3": "-0.146420143286549",
+          "n_t_core_P0p25_over_rho0": "0.655179443808562",
+          "n_t_core_P0p25_fm3": "0.0971453347225120",
+          "Y_p_at_n_t": "0.0454955361585076",
+          "spinodal_dPdn_neg_below_nt": true,
+          "core_dPdn_pos_above_nt": true
+        },
+        "direct_urca_cooling": {
+          "n_dUrca_over_rho0": "3.73477752090268",
+          "n_dUrca_fm3": "0.553766171711907",
+          "x_p_at_dUrca_onset": "0.137761729339949",
+          "P_dUrca_MeV_fm3": "121.936264304680",
+          "M_dUrca_Msun": "1.89339188138",
+          "M_dUrca_over_M_max": "0.922681054458",
+          "R_at_M_dUrca_km": "12.2452068849",
+          "canonical_1p4_Msun_protected_from_fast_cooling": true
+        },
+        "multimessenger_tov_observables": {
+          "M_max_Msun": "2.05205457751",
+          "R_at_Mmax_km": "11.4650120223",
+          "R_1p4_km": "12.1692534291",
+          "C_1p4_compactness": "0.169876899805098",
+          "k2_1p4": "0.0625573652861007",
+          "Lambda_1p4": "294.791907286",
+          "R_2p0_km": "12.0010778325",
+          "Lambda_2p0": "24.8747777610",
+          "tidal_cleared_3LamC5_minus_2k2_resid": "0e-32",
+          "z_NICER_J0030_R1p4": "-0.4544088831",
+          "z_NICER_J0437_R1p4": "0.8518457148",
+          "z_NICER_J0740_Mmax": "-0.3992203213",
+          "z_NICER_J0740_R2p0": "-0.3968593546",
+          "z_GW170817_Lambda1p4": "0.2686971982",
+          "z_GW170817_R1p4": "0.1923238779"
+        }
+      }
+    },
+    "verification_checks": {
+      "exact_durca_thresholds_and_mpmath_95dps_crosscheck_lt_1e80": true,
+      "ultrarel_npemu_xp_strictly_inside_1over9_to_1over6_and_tight_rational_bracket": true,
+      "finite_mmu_durca_xp_strictly_between_npe_1over9_and_ultrarel_npemu": true,
+      "beta_equilibrium_euler_and_tidal_cleared_residuals_certified": true,
+      "spinodal_sign_flip_and_crust_core_nt_in_0p06_to_0p10_fm3_anticorrelated_with_L": true,
+      "lower_L_unified_rmf_doubles_n_dUrca_and_restricts_cooling_to_M_gt_1p85_Msun": true,
+      "linear_qhd1_falsified_by_GW170817_Lambda_gt_580_and_NICER_J0437_gt_2sigma": true,
+      "wave5_unified_h0_simultaneously_hits_all_3_NICER_pulsars_and_GW170817_within_1sigma": true,
+      "wave5_unified_1over5_hits_all_3_NICER_pulsars_and_GW170817_within_1sigma": true,
+      "compactness_tidal_ordering_R1p4_h0_lt_1over5_lt_qhd1_matches_Lambda1p4_ordering": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
