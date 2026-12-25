@@ -105,7 +105,7 @@ theorem two_pow_mul_trClassical (σ : Perm α) :
   unfold trClassical
   rw [card_states_eq_two_pow_cycles]
   push_cast
-  field_simp
+  exact mul_div_cancel₀ _ (pow_ne_zero _ two_ne_zero)
 
 /-- The trivial braid has every colouring as a state. -/
 theorem trClassical_one : trClassical (1 : Perm α) = 1 := by
@@ -179,8 +179,7 @@ def statesMarkov (σ : Perm α) (a : α) : States (markovMove σ a) ≃ States �
 theorem trClassical_markov (σ : Perm α) (a : α) :
     trClassical (markovMove σ a) = (1 / 2) * trClassical σ := by
   unfold trClassical
-  rw [Fintype.card_congr (statesMarkov σ a), Fintype.card_option]
-  field_simp
+  rw [Fintype.card_congr (statesMarkov σ a), Fintype.card_option, pow_succ, mul_comm _ (2 : ℚ)]
   ring
 
 /-! ### The trace `z^{n − cyc(σ)}` and its value at `z_D(1) = 1/2`

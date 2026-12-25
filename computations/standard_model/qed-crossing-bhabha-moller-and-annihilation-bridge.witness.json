@@ -1,0 +1,311 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T03:56:49.306055+00:00",
+  "commitSha": "3fd828ec831fd8e0d7185ffbf2787204a712247d",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_exact_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic verification of Stage-T2 Wave-34 identities"
+    },
+    {
+      "name": "formC_alpha0_inv_matches_CODATA2022_within_0p5sigma",
+      "computed": "0.157344729292",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "QOU Form C Bloch B_3 alpha(0) vs CODATA 2022 (137.035999177 +/- 2.1e-8)"
+    },
+    {
+      "name": "quartic_factorization_and_su_crossing_ratio_110dps",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "QEDCrossingBhabhaMollerAndAnnihilationBridge.moller_bhabha_exact_crossing_ratio"
+    },
+    {
+      "name": "universal_90deg_36_9_4_1_and_18_9_2_1_ratios_110dps",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "QEDCrossingBhabhaMollerAndAnnihilationBridge.qed_ninety_degree_universal_square_ratios"
+    },
+    {
+      "name": "breit_wheeler_detailed_balance_identity_110dps",
+      "computed": "0e-107",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "QEDCrossingBhabhaMollerAndAnnihilationBridge.pair_annihilation_breit_wheeler_detailed_balance"
+    },
+    {
+      "name": "dirac_1930_threshold_sigma_vrel_over_pi_re2_unity",
+      "computed": "9.99999976000e-9",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-7",
+      "source": "Dirac (1930) non-relativistic limit sigma*v_rel -> pi*r_e^2 at beta = 1e-4"
+    },
+    {
+      "name": "parapositronium_2gamma_width_2L_LL_within_1sigma_AlRamadhanGidley",
+      "computed": "0.847804418888",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "Parapositronium Gamma(p-Ps -> 2 gamma) from Form C alpha(0) vs PRL 72 (1994) 1632"
+    },
+    {
+      "name": "flint_120dps_vs_mpmath_105dps_crosscheck",
+      "computed": "5.58977747137325086051831e-106",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent 120-dps FLINT arb vs 105-dps mpmath cross-check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 95,
+  "computation": "qed-crossing-bhabha-moller-and-annihilation-bridge",
+  "scriptFile": "qed_crossing_bhabha_moller_and_annihilation_probe.py",
+  "scriptHash": "109b873a94b3",
+  "scriptCommitSha": "3fd828ec831fd8e0d7185ffbf2787204a712247d",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qed_crossing_bhabha_moller_and_annihilation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qed_crossing_bhabha_moller_and_annihilation_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.QEDCrossingBhabhaMollerAndAnnihilationBridge",
+  "precision": {
+    "flint_dps": 120,
+    "mpmath_crosscheck_dps": 105,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_diff": "5.58977747137325086051831e-106",
+    "max_quartic_factorization_rel_residual": "0",
+    "max_crossing_ratio_rel_residual": "0",
+    "max_90deg_ratio_residual": "0",
+    "max_detailed_balance_rel_residual": "0e-107",
+    "elapsed_ms": 1059
+  },
+  "sympy_stage_t2_defects": {
+    "bhabha_moller_su_crossing_defect": "0",
+    "moller_tu_exchange_symmetry_defect": "0",
+    "moller_quartic_factorization_defect": "0",
+    "bhabha_quartic_factorization_defect": "0",
+    "ninety_degree_ratio_vector": "36:9:4:1",
+    "dirac_closed_form_antiderivative_defect": "0",
+    "dirac_ul_limit_defect": "0",
+    "dirac_threshold_limit_defect": "0"
+  },
+  "upstream_qou_zero_fit_inputs_85dps": {
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "alpha_0_FormC": "0.007297352564507380249201508448229833543184044895385182486701431008332181939963557472999",
+    "alpha_0_inv_FormC": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+    "pull_alpha_0_inv_CODATA2022_sigma": "-0.157344729292"
+  },
+  "qed_crossing_and_90deg_ratios_85dps": {
+    "LEP2_188p6_90deg": {
+      "sqrt_s_GeV": "188.6",
+      "cos_theta": "0",
+      "M_moller": "18.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_bhabha": "4.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_gamma_gamma": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_mu_mu": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "dsigma_dOmega_moller_id_pb_sr": "2.623208047401115913227302141637871028571890918799437078981433643535981658835822883400",
+      "dsigma_dOmega_bhabha_pb_sr": "1.311604023700557956613651070818935514285945459399718539490716821767990829417911441700",
+      "dsigma_dOmega_gg_id_pb_sr": "0.2914675608223462125808113490708745587302101020888263421090481826151090732039803203778",
+      "dsigma_dOmega_mumu_pb_sr": "0.1457337804111731062904056745354372793651050510444131710545240913075545366019901601889",
+      "ratio_M_moller_over_M_bhabha": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected_s2_over_u2": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "crossing_ratio_rel_residual": "0e-119",
+      "amgm_gg_excess_above_2": "0e-119",
+      "ratio_90deg_raw_over_mumu": {
+        "moller": "36.0000000000000000000000",
+        "bhabha": "9.00000000000000000000000",
+        "gamma_gamma": "4.00000000000000000000000",
+        "mu_mu": "1"
+      },
+      "ratio_90deg_identical_particle_over_mumu": {
+        "moller_half": "18.0000000000000000000000",
+        "bhabha": "9.00000000000000000000000",
+        "gamma_gamma_half": "2.00000000000000000000000",
+        "mu_mu": "1"
+      }
+    },
+    "LEP2_206p6_90deg": {
+      "sqrt_s_GeV": "206.6",
+      "cos_theta": "0",
+      "M_moller": "18.00000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_bhabha": "4.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_gamma_gamma": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_mu_mu": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "dsigma_dOmega_moller_id_pb_sr": "2.186026782155373098890031855027401813987891757530515845489139974342091572622430428240",
+      "dsigma_dOmega_bhabha_pb_sr": "1.093013391077686549445015927513700906993945878765257922744569987171045786311215214120",
+      "dsigma_dOmega_gg_id_pb_sr": "0.2428918646839303443211146505586002015542101952811684272765711082602323969580478253600",
+      "dsigma_dOmega_mumu_pb_sr": "0.1214459323419651721605573252793001007771050976405842136382855541301161984790239126800",
+      "ratio_M_moller_over_M_bhabha": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected_s2_over_u2": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "crossing_ratio_rel_residual": "0e-119",
+      "amgm_gg_excess_above_2": "0e-119",
+      "ratio_90deg_raw_over_mumu": {
+        "moller": "36.0000000000000000000000",
+        "bhabha": "9.00000000000000000000000",
+        "gamma_gamma": "4.00000000000000000000000",
+        "mu_mu": "1"
+      },
+      "ratio_90deg_identical_particle_over_mumu": {
+        "moller_half": "18.0000000000000000000000",
+        "bhabha": "9.00000000000000000000000",
+        "gamma_gamma_half": "2.00000000000000000000000",
+        "mu_mu": "1"
+      }
+    },
+    "LEP2_206p6_60deg": {
+      "sqrt_s_GeV": "206.6",
+      "cos_theta": "0.5",
+      "M_moller": "37.55555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+      "M_bhabha": "21.12500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_gamma_gamma": "3.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "M_mu_mu": "0.6250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "dsigma_dOmega_moller_id_pb_sr": "4.560969459064914243363152882711492673629058111390829356637835255108808342878898053983",
+      "dsigma_dOmega_bhabha_pb_sr": "5.131090641448028523783546993050429257832690375314683026217564661997409385738760310730",
+      "dsigma_dOmega_gg_id_pb_sr": "0.4048197744732172405351910842643336692570169921352807121276185137670539949300797089334",
+      "dsigma_dOmega_mumu_pb_sr": "0.1518074154274564652006966565991251259713813720507302670478569426626452480987798908500",
+      "ratio_M_moller_over_M_bhabha": "1.777777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+      "expected_s2_over_u2": "1.777777777777777777777777777777777777777777777777777777777777777777777777777777777778",
+      "crossing_ratio_rel_residual": "0e-119",
+      "amgm_gg_excess_above_2": "1.33333333333333333333333"
+    },
+    "LEP2_206p6_37deg": {
+      "sqrt_s_GeV": "206.6",
+      "cos_theta": "0.8",
+      "M_moller": "204.4691358024691358024691358024691358024691358024691358024691358024691358024691358025",
+      "M_bhabha": "165.6200000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "M_gamma_gamma": "9.111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "M_mu_mu": "0.8200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "dsigma_dOmega_moller_id_pb_sr": "24.83194483268675532497716569476257122309153860646118205280599194448128986678511162724",
+      "dsigma_dOmega_bhabha_pb_sr": "40.22775062895254362646300842551536538140829254246711492554570695005968958419188083613",
+      "dsigma_dOmega_gg_id_pb_sr": "1.106507383560127124129522296989178695969179778503100613148823937629947586142217871085",
+      "dsigma_dOmega_mumu_pb_sr": "0.1991713290408228823433140134580521652744523601305581103667883087733905655055992167952",
+      "ratio_M_moller_over_M_bhabha": "1.234567901234567901234567901234567901234567901234567901234567901234567901234567901235",
+      "expected_s2_over_u2": "1.234567901234567901234567901234567901234567901234567901234567901234567901234567901235",
+      "crossing_ratio_rel_residual": "0e-118",
+      "amgm_gg_excess_above_2": "7.11111111111111111111111"
+    }
+  },
+  "lep2_dirac_pair_annihilation_and_cutoff_bounds_85dps": {
+    "182.7": {
+      "sqrt_s_GeV": "182.7",
+      "beta": "0.9999999999843543749667339392950457181223495390313553930827932851693014376770363902659",
+      "sigma_cmax_0p90_pb": "7.979589042003177576165473008442189964314285233232950670477686822536471411921840688649",
+      "sigma_cmax_0p96_pb": "11.44310070432103821769685453967522545566109763922664009722599462205517876903503338302",
+      "sigma_total_4pi_pb": "95.91395945299175531250040825906755700461463535510734141407523617265483383518504234237",
+      "sigma_breit_wheeler_pb": "191.8279188999809752448181983097315604542327748028107050059836174049725502529967720147",
+      "detailed_balance_rel_residual": "0e-107",
+      "dim8_90deg_shift_Lambda_plus_431GeV_pct": "1.61441473620",
+      "dim8_90deg_shift_Lambda_minus_339GeV_pct": "-4.21818284324",
+      "dim8_90deg_shift_m_estar_366GeV_pct": "3.10455853135"
+    },
+    "188.6": {
+      "sqrt_s_GeV": "188.6",
+      "beta": "0.9999999999853179521366794936449911569242848950165896150312924579732887391853447059244",
+      "sigma_cmax_0p90_pb": "7.488144960344908541020033915683755782257107971363703419937715168415062634727686804346",
+      "sigma_cmax_0p96_pb": "10.73834710272310691224329707730812595784096195677998631556074444806370744413359484989",
+      "sigma_total_4pi_pb": "90.23966658500821926290016494142152770327171799328549481157453525201961151102965203954",
+      "sigma_breit_wheeler_pb": "180.4793331647168261099545351840938964741715313591984641680409337373001820843498508579",
+      "detailed_balance_rel_residual": "0e-107",
+      "dim8_90deg_shift_Lambda_plus_431GeV_pct": "1.83327525836",
+      "dim8_90deg_shift_Lambda_minus_339GeV_pct": "-4.79002704097",
+      "dim8_90deg_shift_m_estar_366GeV_pct": "3.52543260170"
+    },
+    "199.5": {
+      "sqrt_s_GeV": "199.5",
+      "beta": "0.9999999999868784780192087136683329646093147210635986756712452177998851303768767333650",
+      "sigma_cmax_0p90_pb": "6.692244815381424086870967012974771563229625358005275223887270428394130945884355288155",
+      "sigma_cmax_0p96_pb": "9.596989388558765287494348484378250512763379652423676956725525939545626105135423264209",
+      "sigma_total_4pi_pb": "81.01610700524190136382026991129851941613848869415509712035919685351705881730084393442",
+      "sigma_breit_wheeler_pb": "162.0322140062315842121987555236340443116597407184117411564613493582546787109578025774",
+      "detailed_balance_rel_residual": "0e-107",
+      "dim8_90deg_shift_Lambda_plus_431GeV_pct": "2.29526335906",
+      "dim8_90deg_shift_Lambda_minus_339GeV_pct": "-5.99712100293",
+      "dim8_90deg_shift_m_estar_366GeV_pct": "4.41384687794"
+    },
+    "206.6": {
+      "sqrt_s_GeV": "206.6",
+      "beta": "0.9999999999877648477489750867776197909294092763847609564271336486172709947147164448993",
+      "sigma_cmax_0p90_pb": "6.240178108696237730542163465462592989722143348525641311709171519074621390399749209547",
+      "sigma_cmax_0p96_pb": "8.948704768607098585082653792493686579319459301693055217777341823639535726773855571298",
+      "sigma_total_4pi_pb": "75.75687921659890945855470545754515915273843771580961242893396279439279059804975257017",
+      "sigma_breit_wheeler_pb": "151.5137584294902311120217219193111643864336049797299723314398520986831829165733805640",
+      "detailed_balance_rel_residual": "0e-107",
+      "dim8_90deg_shift_Lambda_plus_431GeV_pct": "2.63986788344",
+      "dim8_90deg_shift_Lambda_minus_339GeV_pct": "-6.89751224679",
+      "dim8_90deg_shift_m_estar_366GeV_pct": "5.07652970170"
+    }
+  },
+  "relativistic_breit_wheeler_detailed_balance_2MeV_85dps": {
+    "sqrt_s_GeV": "0.002",
+    "beta": "0.8595813355312683547518245816955119595555977622975808764191422011467650588893203409638",
+    "sigma_ee_to_gg_pb": "91951030088.46881121563031741643418209132109326772885132465982975940672189764062718024",
+    "sigma_gg_to_ee_breit_wheeler_pb": "135881567536.8897289657615368080302447457394146949669154249303136877896023854693514034",
+    "detailed_balance_rel_residual": "0e-107"
+  },
+  "dirac_1930_threshold_and_parapositronium_85dps": {
+    "beta_nr": "0.0001000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "sigma_vrel_over_pi_re2": "1.000000009999999760000000495238095619047618701298691086690981018980064641232792388138",
+    "Gamma_pPs_Born_ns_inv": "8.032502913429645327739120730381712768248082227223598755306462011882224217327377216117",
+    "Gamma_pPs_1L_HarrisBrown_ns_inv": "7.985249546109545876114388955732728738073896191588436585227244421231012477672737952021",
+    "Gamma_pPs_2L_LL_ns_inv": "7.989458732487889607872487304799539180117114155562501180580273768672463007643763254763",
+    "pull_pPs_1L_sigma": "-3.32379640615",
+    "pull_pPs_2L_LL_sigma": "-0.847804418888"
+  },
+  "comparison_boundary_experimental": {
+    "source": "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002); LEP-2 EWWG (Phys. Rept. 532 (2013) 119, arXiv:1302.3415); OPAL Collaboration (Eur. Phys. J. C 26 (2003) 331, hep-ex/0210016; hep-ex/9907064); Al-Ramadhan & Gidley (Phys. Rev. Lett. 72 (1994) 1632)",
+    "m_e_GeV": "0.00051099895069",
+    "hbar_GeV_ns": "6.582119569e-16",
+    "hbar_c_sq_GeV2_pb": "389379372.1",
+    "alpha_0_inv_CODATA2022": {
+      "val": "137.035999177",
+      "unc": "0.000000021"
+    },
+    "Gamma_pPs_AlRamadhanGidley1994_ns_inv": {
+      "val": "7.9909",
+      "unc": "0.0017"
+    },
+    "LEP2_EWWG_2013_95CL_limits_GeV": {
+      "Lambda_plus_min_GeV": "431",
+      "Lambda_minus_min_GeV": "339",
+      "m_estar_min_GeV": "366"
+    },
+    "OPAL_189GeV_95CL_limits_GeV": {
+      "Lambda_plus_min_GeV": "304",
+      "Lambda_minus_min_GeV": "295",
+      "m_estar_min_GeV": "306"
+    },
+    "note": "All CODATA/LEP-2/positronium values isolated strictly for post-hoc comparison; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
