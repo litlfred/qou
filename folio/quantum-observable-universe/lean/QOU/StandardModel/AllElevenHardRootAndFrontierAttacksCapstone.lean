@@ -471,11 +471,11 @@ sum rule (`F10`), Frohman–Gelca `Y_8` lock (`F15`), Jucys–Murphy `J_2 - 1` t
 square lock (`F16`), Warsaw `d = 6` exact `2499 / 3045` counting + custodial isotropy + heavy
 2HDM square completion (`F18(d > 4)`), and exact Cloudy Bag MEC conversion (`F20`). -/
 theorem f9_through_f20_unified_invariants [LinearOrder R] [IsStrictOrderedRing R]
-    {q qi v c5 c1 c2 c3 M2 h1 h2 lam6 mu0 dG dmu : R}
-    (hinv : q * qi = 1) (hv : 0 < v) (hv2 : v ^ 2 = q)
+    {q qi v vi c5 c1 c2 c3 M2 h1 h2 lam6 mu0 dG dmu : R}
+    (hinv : q * qi = 1) (hv : 0 < v) (hv_inv : v * vi = 1)
     (hc5 : 4 * c5 ^ 2 + 2 * c5 = 1) (hcust : c1 = c2 ∧ c2 = c3)
     (hmec : mu0 * dG = 2 * dmu) :
-    (0 < 64 * v ^ 2 * (v * qInt2 q qi - 2 * hDef q qi)) ∧
+    (0 < 64 * v ^ 2 * (v * qInt2 (v * v) (vi * vi) - 2 * hDef (v * v) (vi * vi))) ∧
       ((120 : ℕ) = 10 * 12 ∧ (60 : ℕ) = 5 * 12 ∧ (4 * c5 + 1) ^ 2 = 5) ∧
       (qInt2 q qi * yukawaY8 q qi = qInt3 q qi * wFG q qi 8) ∧
       (yukawaY8 q qi ^ 2 =
@@ -487,13 +487,13 @@ theorem f9_through_f20_unified_invariants [LinearOrder R] [IsStrictOrderedRing R
         M2 ^ 2 * (M2 ^ 2 * h2 ^ 2 + 2 * lam6 * h1 ^ 3 * h2) =
           (M2 ^ 2 * h2 + lam6 * h1 ^ 3) ^ 2 - lam6 ^ 2 * h1 ^ 6) ∧
       (mu0 * dG - 2 * dmu = 0) := by
-  have hf9 : 0 < 64 * v ^ 2 * (v * qInt2 q qi - 2 * hDef q qi) := by
-    have hsos : 64 * v ^ 2 * (v * qInt2 q qi - 2 * hDef q qi) =
+  have hf9 : 0 < 64 * v ^ 2 * (v * qInt2 (v * v) (vi * vi) - 2 * hDef (v * v) (vi * vi)) := by
+    have hv2_inv : (v * v) * (vi * vi) = 1 := by
+      linear_combination (v * vi + 1) * hv_inv
+    have hsos : 64 * v ^ 2 * (v * qInt2 (v * v) (vi * vi) - 2 * hDef (v * v) (vi * vi)) =
         64 * v * (v ^ 2 - v - 1) ^ 2 + 16 * v * (2 * v - 3) ^ 2 + (8 * v - 9) ^ 2 + 47 := by
       unfold qInt2 hDef
-      have hq_eq : q = v ^ 2 := hv2.symm
-      rw [hq_eq] at hinv ⊢
-      linear_combination (64 * v + 128) * hinv
+      linear_combination (64 * v + 128) * hv2_inv
     rw [hsos]
     have t1 : 0 ≤ 64 * v * (v ^ 2 - v - 1) ^ 2 :=
       mul_nonneg (le_of_lt (mul_pos (by norm_num) hv)) (sq_nonneg _)
@@ -543,10 +543,10 @@ flagship algebraic certificates for ALL **10 active counted N-choices**
 (`F1, F2, F3, F4, F6, F7, F9, F10, F15, F16, F18(d > 4), F20`). -/
 theorem all_ten_n_roots_and_twelve_f_frontiers_master_capstone
     [LinearOrder R] [IsStrictOrderedRing R]
-    {q qi v vev G re rmu rtau c1 c2 lam yW yV S x y nFcc dFcc lamPi
+    {q qi v vi vev G re rmu rtau c1 c2 lam yW yV S x y nFcc dFcc lamPi
       mH mt c5 cw1 cw2 cw3 M2 h1 h2 lam6 mu0 dG dmu : R}
     (hq : 1 < q) (h4q2 : 4 * q ^ 2 < 5) (hinv : q * qi = 1)
-    (hv : 0 < v) (hv2 : v ^ 2 = q) (hvev : 0 < vev) (hG : G ≤ 1)
+    (hv : 0 < v) (hv_inv : v * vi = 1) (hvev : 0 < vev) (hG : G ≤ 1)
     (hre : 0 < re) (hmu : re < rmu) (htau : rmu < rtau)
     (hkoide : 3 * (re ^ 2 + rmu ^ 2 + rtau ^ 2) = 2 * (re + rmu + rtau) ^ 2)
     (hc1 : 0 < c1) (hc2 : 0 < c2)
@@ -597,7 +597,7 @@ theorem all_ten_n_roots_and_twelve_f_frontiers_master_capstone
     -- 16. F7 (bar-odd polylogarithm mode split)
     (2 * (1 - qi ^ (2 * k)) = -(wFG q qi k) ^ 2 + wFG q qi (2 * k)) ∧
     -- 17. F9 (unconditional ribbon-framed integer-SOS step determinant > 0)
-    (0 < 64 * v ^ 2 * (v * qInt2 q qi - 2 * hDef q qi)) ∧
+    (0 < 64 * v ^ 2 * (v * qInt2 (v * v) (vi * vi) - 2 * hDef (v * v) (vi * vi))) ∧
     -- 18. F10 (Bring A_4 index 10 / 5 cusps & golden C_5 identity)
     ((120 : ℕ) = 10 * 12 ∧ (60 : ℕ) = 5 * 12 ∧ (4 * c5 + 1) ^ 2 = 5) ∧
     -- 19. F15 (Frohman–Gelca Yukawa chirality sandwich identity [2]_q Y_8 = [3]_q W_FG(8))
@@ -624,7 +624,7 @@ theorem all_ten_n_roots_and_twelve_f_frontiers_master_capstone
   have hN70 := n70_reeb_shift_and_f7_unification hinv n
   have hF17 := f1_through_f7_unified_invariants hq h4q2 hinv hmH hmH_lt k
   have hF920 := f9_through_f20_unified_invariants (c1 := cw1) (c2 := cw2) (c3 := cw3)
-    (M2 := M2) (h1 := h1) (h2 := h2) (lam6 := lam6) hinv hv hv2 hc5 hcust hmec
+    (M2 := M2) (h1 := h1) (h2 := h2) (lam6 := lam6) hinv hv hv_inv hc5 hcust hmec
   exact ⟨hN5, hN12, ⟨hN18.1, hN18.2.1⟩, hN26, hN28, ⟨hN32.1, hN32.2.2.2⟩,
     ⟨hN34.2.1, hN34.2.2.1⟩, ⟨hN47.1, hN47.2.1, hN47.2.2.2⟩, hN64, ⟨hN70.1, hN70.2.2⟩,
     hF17.1, hF17.2.1, hF17.2.2.1, hF17.2.2.2.1, hF17.2.2.2.2.1, hF17.2.2.2.2.2,
