@@ -1,0 +1,356 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T16:07:20.376374+00:00",
+  "commitSha": "0602c9ee3e06966b48e9cfdeb84bccba6e236264",
+  "assertions": [
+    {
+      "name": "sympy_and_magnus_all_11_hecke_homfly_brunnian_and_triality_identities",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 11 exact SymPy + integer Magnus checks passed (0 defects): H_3(q) four-cube closed forms & V_4^{Bor} coordinates, beta_1+beta_3 centrality, universal HOMFLY h^2 P = w^2 + h^4(h^2-w^2), Conway h^4, sl_2/sl_3 Markov traces, 8x8 V^{x3} weight-sector identity across all 4 cubes, universal commutator law Tr([A12^a,A23^b])-2 = -[3]_q u_a^2 u_b^2, odd-twist r=1 exact closed form, -3*mu_bar^2 h^4 Heisenberg slope across all 13 words, and Koide Vandermonde S_3 coupling."
+    },
+    {
+      "name": "orientation_flip_2cubed_and_s3_permutation_parity_dichotomy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "2^3 = 8 strand-orientation flips split cleanly into 4 preserving (e1*e2*e3=+1) and 4 negating (e1*e2*e3=-1, incl. (-1,-1,-1)); S_3 splits into 3 even C_3 (preserving mu_bar) and 3 odd transpositions (negating mu_bar); crossing mirror sigma_i <-> sigma_i^-1 preserves mu_bar(123) (orthogonal to N32)."
+    },
+    {
+      "name": "brunnian_q0_strict_minimality_and_unlink_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At q0=1.10997858275138: 0 < |Tr-2|(L6a4)=0.00581418702 < bor^2=0.02322294331 < [A12^2,A23]=0.02428431881 < [A12^2,A23^2]=0.101429166 < (s0^3 s1^-3)^3=0.330196915; tau_2=0.998562163837 < 1, tau_3=0.998295963607 < 1."
+    },
+    {
+      "name": "exact_hyperbolic_volume_identities_and_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Vol(4_1)=2.02988321281931 < 3*v_3=3.04482481922896 < Vol(Oct)=Vol(L5a1)=4G=3.66386237670888 < Vol(L6a4)=8G=16*Lambda(pi/4)=2*Vol(Oct)=7.32772475341775 < 2*Vol(L6a4)=16G=14.6554495068355; Vol(L6a4)/Vol(4_1)=3.60992430852229."
+    },
+    {
+      "name": "global_dual_flint_mpmath_agreement_below_1e_100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max |flint.arb(400-bit) - mpmath(115-dps)| across all 27 quantities = 2.37297561789e-114 (< 1e-100); max FLINT ball rad = [4.0559075533033853323044335400923610022456450979340571204110031047390394283683514109619162487520822082387202884849055960e-119 +/- 3.13e-238]."
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 203,
+  "computation": "n26-borromean-milnor-triality",
+  "scriptFile": "n26_borromean_milnor_triality_probe.py",
+  "scriptHash": "2b3f25259012",
+  "scriptCommitSha": "0602c9ee3e06966b48e9cfdeb84bccba6e236264",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n26_borromean_milnor_triality_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n26_borromean_milnor_triality_probe.py"
+  },
+  "description": "Certified 115-dps dual FLINT (400-bit) + mpmath (115-dps) + exact SymPy + integer Magnus verification for Active Top-Level Independent Root N26: H_3(q) Klein four-group V_4^{Bor} decomposition, universal cleared HOMFLY/sl_N Markov trace, 2^3 strand-orientation & S_3 parity dichotomy, infinite Brunnian commutator uniqueness, exact Catalan/Lobachevsky hyperbolic volumes, and unified N26 x N5 x N32 x N37 triality coupling.",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 400,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.BraidsAndKnots.N26BorromeanMilnorTrialityBridge"
+  },
+  "data": {
+    "sympy_and_magnus": {
+      "checks": {
+        "h3_four_cubes_closed_form": true,
+        "h3_klein_four_group_coords_and_zero_electron_overlap": true,
+        "h3_conjugation_average_equal_and_central": true,
+        "universal_homfly_identity_all_four_cubes": true,
+        "alexander_conway_eq_h4": true,
+        "sl2_and_sl3_markov_trace_identities": true,
+        "full_8x8_V3_weight_sector_traces_identical_across_all_4_cubes": true,
+        "commutator_brunnian_universal_trace_law": true,
+        "odd_twist_r1_k3_exact_closed_form": true,
+        "heisenberg_kernel_neg3_mu_sq_slope_all_13_words": true,
+        "koide_vandermonde_milnor_s3_triality_coupling": true
+      },
+      "all_symbolic_passed": true,
+      "brunnian_magnus_and_specht_table": [
+        {
+          "label": "L6a4_bor1_(s0_s1i)^3",
+          "family": "chiral_cube",
+          "crossing_length": 6,
+          "mu_bar_123": 1,
+          "mu_bar_sq": 1,
+          "specht_h4_leading_coeff": "-3",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "L6a4_bor2_(s0i_s1)^3",
+          "family": "chiral_cube_mirror",
+          "crossing_length": 6,
+          "mu_bar_123": 1,
+          "mu_bar_sq": 1,
+          "specht_h4_leading_coeff": "-3",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "L6a4_bor3_(s1_s0i)^3",
+          "family": "chiral_cube_inverse",
+          "crossing_length": 6,
+          "mu_bar_123": -1,
+          "mu_bar_sq": 1,
+          "specht_h4_leading_coeff": "-3",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "L6a4_bor4_(s1i_s0)^3",
+          "family": "chiral_cube_inv_mirror",
+          "crossing_length": 6,
+          "mu_bar_123": -1,
+          "mu_bar_sq": 1,
+          "specht_h4_leading_coeff": "-3",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "bor_pow_2",
+          "family": "power_family",
+          "crossing_length": 12,
+          "mu_bar_123": 2,
+          "mu_bar_sq": 4,
+          "specht_h4_leading_coeff": "-12",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "bor_pow_3",
+          "family": "power_family",
+          "crossing_length": 18,
+          "mu_bar_123": 3,
+          "mu_bar_sq": 9,
+          "specht_h4_leading_coeff": "-27",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "odd_twist_r1_k3",
+          "family": "odd_twist_hexagonal",
+          "crossing_length": 18,
+          "mu_bar_123": 7,
+          "mu_bar_sq": 49,
+          "specht_h4_leading_coeff": "-147",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "odd_twist_r2_k5",
+          "family": "odd_twist_hexagonal",
+          "crossing_length": 30,
+          "mu_bar_123": 19,
+          "mu_bar_sq": 361,
+          "specht_h4_leading_coeff": "-1083",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "comm_A12^1_A23^1",
+          "family": "commutator_family",
+          "crossing_length": 8,
+          "mu_bar_123": 1,
+          "mu_bar_sq": 1,
+          "specht_h4_leading_coeff": "-3",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "comm_A12^2_A23^1",
+          "family": "commutator_family",
+          "crossing_length": 12,
+          "mu_bar_123": 2,
+          "mu_bar_sq": 4,
+          "specht_h4_leading_coeff": "-12",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "comm_A12^1_A23^2",
+          "family": "commutator_family",
+          "crossing_length": 12,
+          "mu_bar_123": 2,
+          "mu_bar_sq": 4,
+          "specht_h4_leading_coeff": "-12",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "comm_A12^2_A23^2",
+          "family": "commutator_family",
+          "crossing_length": 16,
+          "mu_bar_123": 4,
+          "mu_bar_sq": 16,
+          "specht_h4_leading_coeff": "-48",
+          "matches_neg3_mu_sq": true
+        },
+        {
+          "label": "comm_A12^3_A23^1",
+          "family": "commutator_family",
+          "crossing_length": 16,
+          "mu_bar_123": 3,
+          "mu_bar_sq": 9,
+          "specht_h4_leading_coeff": "-27",
+          "matches_neg3_mu_sq": true
+        }
+      ]
+    },
+    "q0_borromean_invariants": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_q_minus_qi": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "qInt2_q0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qInt3_q0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "borromean_core_t_q0": "2.99418581297996408672819936801871670008913958251181483468282894849667651424274711274",
+      "delta_np_q0": "0.6259653807112555105128255584994443680987642661496195677070615759679642563971637197237",
+      "markov_tau2_L6a4_q0": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+      "markov_tau3_L6a4_q0": "0.9982959636066169769611714916208447016753990044298190645884282562295543652862682814893",
+      "jones_P_L6a4_q0": "4.037892021512486076130218703696105009857353543225320943718779745351966794611685015104",
+      "sl3_P_L6a4_q0": "9.248361039393256020265795065388264641644673688249859266496779738271818964826021136449",
+      "conway_nabla_L6a4_q0": "0.001910232664288297950336574606959902391378498655620128613477838163354403615516707594638",
+      "h3_milnor_comm_coord_N32_even_q0": "0.08932264972933227675437524596173652192780642008263234668537943187393496435339251232253",
+      "h3_mirror_gen_antisym_N32_odd_q0": "0.01867381984163243700240335519141667386900975910719943746227958640996428791158055882532"
+    },
+    "brunnian_specht_defects_at_q0": {
+      "L6a4_c6_mu1": "0.005814187020035913271800631981283299910860417488185165317171051503323485757252887259551",
+      "bor_pow_2_c12_mu2": "0.02322294330943969899384502870238335972680441516023308725126527426769716351715754300518",
+      "comm_A12sq_A23_c12_mu2": "0.02428431881148469565575695025741387596736105650439913070463788420513387389682742282008",
+      "comm_A12sq_A23sq_c16_mu4": "0.1014291659531424581139918840350774970855834618018272106108694488255833792362131141469",
+      "odd_twist_r1_k3_c18_mu7": "0.3301969150022034760773653843784087380517202283037264607674503725810785238025062319706",
+      "ratio_bor2_over_L6a4": "3.99418581297996408672819936801871670008913958251181483468282894849667651424274711274",
+      "ratio_C21_over_L6a4": "4.17673506679437625555841391731651314146423434150964456475728102558451552509126831705",
+      "ratio_C22_over_L6a4": "17.44511581818982268100824327499161665567434113905156462225194886503275710047880871144",
+      "ratio_odd3_over_L6a4": "56.79158820731636945763166483638355575375423942511179536262264473970251331689151856181"
+    },
+    "exact_hyperbolic_volumes": {
+      "G_Catalan": "0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694794",
+      "Lambda_pi_over_4_eq_G_over_2": "0.4579827970886095075273017574661920553870746871408360671332490598108815098881273847397",
+      "Vol_ideal_reg_oct_eq_4G_eq_Vol_L5a1": "3.663862376708876060218414059729536443096597497126688537065992478487052079105019077917",
+      "Vol_Borromean_L6a4_eq_8G_eq_16_Lambda_pi4_eq_2_Vol_oct": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155835",
+      "Vol_2fold_cover_L6a4_eq_16G_eq_4_Vol_oct": "14.65544950683550424087365623891814577238638998850675414826396991394820831642007631167",
+      "Vol_figure_eight_4_1_eq_6_Lambda_pi3": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "Adams_3cusp_lower_bound_3v3": "3.044824819228960875063607662823560857825067922590899376052467320329792428774732066409",
+      "ratio_Vol_L6a4_over_Vol_4_1": "3.609924308522294908442346328532256558910196371408677492976972640242938984400544093073",
+      "exact_factor_note": "Vol(L6a4) = 2 * Vol(ideal_reg_oct) = 8 * G_Catalan = 16 * Lambda(pi/4) = 7.327724753417752... (note Lambda(pi/4) = G_Catalan/2, whereas 16 * G_Catalan = 4 * Vol(ideal_reg_oct) = 14.6554495068... is the 2-fold unbranched cover / augmented Borromean volume)."
+    },
+    "diagnostic_koide_vandermonde_posthoc_only": {
+      "role": "diagnostic_only_not_an_assertion_gate",
+      "koide_Q_charged_leptons": "0.66666446340263670294",
+      "koide_vandermonde_signed_area_MeV_3_2": "12632.816654633266984",
+      "interpretation": "Non-zero Vandermonde signed area shows physical mass ordering m_e < m_mu < m_tau breaks S_3 -> A_3 by a sign convention (flipping under odd transpositions just like Milnor mu_bar(123)), while Koide Q = 2/3 is strictly S_3-even."
+    },
+    "dual_engine_agreement": {
+      "flint_prec_bits": 400,
+      "mpmath_work_dps": 115,
+      "max_abs_diff": "2.37297561789e-114",
+      "max_flint_ball_radius": "[4.0559075533033853323044335400923610022456450979340571204110031047390394283683514109619162487520822082387202884849055960e-119 +/- 3.13e-238]",
+      "per_quantity_abs_diff": {
+        "h0": "3.648291391e-115",
+        "d2_q0": "5.075883675e-115",
+        "d3_q0": "4.06070694e-115",
+        "t_core_q0": "1.522765102e-115",
+        "delta_np_q0": "1.104004699e-114",
+        "tau2_L6a4_q0": "0.0",
+        "tau3_L6a4_q0": "2.537941837e-116",
+        "P_Jones_L6a4_q0": "5.075883675e-115",
+        "P_sl3_L6a4_q0": "6.09106041e-115",
+        "nabla_L6a4_q0": "1.345803142e-116",
+        "h3_milnor_comm_coord_q0": "3.108978751e-115",
+        "h3_mirror_gen_antisym_q0": "9.953490643e-116",
+        "defect_L6a4_q0": "4.025017133e-116",
+        "defect_bor2_q0": "1.546558307e-115",
+        "defect_C21_q0": "1.689317535e-115",
+        "defect_C22_q0": "6.836580824e-115",
+        "defect_odd3_q0": "2.372975618e-114",
+        "G_Catalan": "0.0",
+        "G_Catalan_via_Li2_i": "0.0",
+        "Lambda_pi_over_4": "0.0",
+        "Vol_Oct_Whitehead": "2.03035347e-115",
+        "Vol_Borromean_L6a4": "4.06070694e-115",
+        "Vol_2fold_cover_L6a4": "8.121413879e-115",
+        "Vol_4_1": "2.537941837e-115",
+        "Vol_4_1_via_3Cl2_2pi3": "2.537941837e-115",
+        "Adams_3cusp_lower_bound": "3.553118572e-115",
+        "ratio_Vol_L6a4_over_Vol_4_1": "3.553118572e-115"
+      }
+    },
+    "honest_scientific_verdict": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "n26_status": "TOP_LEVEL_ROOT_RETAINED_ORIENTATION_CONVENTION_ISOLATED",
+      "summary": "All conjugation-invariant / Markov-trace / HOMFLY / Jones / Conway / nucleon-core / Delta_np / Koide-Q / hyperbolic-volume observables are identically invariant under mu_bar(123) <-> -mu_bar(123). Inside H_3(q), the 4 Borromean cubes form a free V_4^{Bor} = Z_2^{N32-mirror} x Z_2^{Milnor} orbit where crossing mirror (N32) preserves mu_bar(123) and flips c_{s0}-c_{s1}, while Milnor sign flips c_{s0s1}-c_{s1s0} (N32-even). Thus mu_bar(123) = +-1 is an irreducible pure Z/2 orientation convention (orthogonal to N32 and N37, analogous to N37), fixed deterministically ONLY when the N1 photon vertex V = s0 s1^-1 is read as an ordered non-central element of H_3(q). Separately, L6a4 = [A12, A23] strictly and uniquely minimizes |Tr_{(2,1)} - 2| = [3]_q u_a^2 u_b^2 across the entire infinite Brunnian commutator family (and below bor^m and odd-twist hexagonal Brunnian links)."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published mathematical hyperbolic-volume benchmarks (Thurston 1978, Adams 1985) and CODATA 2022 / PDG 2024 charged-lepton mass ratios isolated strictly as diagnostic context (ZERO measurement-based pass/fail gates).",
+      "datasets": {
+        "codata_2022_pdg_2024_charged_leptons": {
+          "citation": "E. Tiesinga et al. (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002; S. Navas et al. (Particle Data Group, PDG 2024), Phys. Rev. D 110 (2024) 030001",
+          "m_e_MeV": "0.51099895069",
+          "m_mu_MeV": "105.6583755",
+          "m_tau_MeV": "1776.93",
+          "m_tau_MeV_unc": "0.09",
+          "m_p_over_m_e": "1836.152673426",
+          "m_mu_over_m_e": "206.7682827"
+        },
+        "hyperbolic_link_volume_literature": {
+          "citation": "W. P. Thurston, Geometry and Topology of Three-Manifolds, Princeton (1978) Ch. 3; C. C. Adams, Thrice-punctured spheres in hyperbolic 3-manifolds, Trans. AMS 287 (1985) 645-656; J. Milnor, Isotopy of links, Algebraic Geometry and Topology (1957) 280-306",
+          "Vol_4_1": "2 * Vol(ideal_reg_tet) = 6 * Lambda(pi/3) = 2 * Im(Li_2(exp(i*pi/3)))",
+          "Vol_Whitehead_L5a1": "Vol(ideal_reg_oct) = 4 * G_Catalan = 8 * Lambda(pi/4)",
+          "Vol_Borromean_L6a4": "2 * Vol(ideal_reg_oct) = 8 * G_Catalan = 16 * Lambda(pi/4)",
+          "Vol_2fold_cover_L6a4": "4 * Vol(ideal_reg_oct) = 16 * G_Catalan = 32 * Lambda(pi/4)",
+          "Adams_3cusp_lower_bound": "3 * v_3 = (3/2) * Vol(4_1)"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "Published mathematical hyperbolic-volume benchmarks (Thurston 1978, Adams 1985) and CODATA 2022 / PDG 2024 charged-lepton mass ratios isolated strictly as diagnostic context (ZERO measurement-based pass/fail gates).",
+    "datasets": {
+      "codata_2022_pdg_2024_charged_leptons": {
+        "citation": "E. Tiesinga et al. (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002; S. Navas et al. (Particle Data Group, PDG 2024), Phys. Rev. D 110 (2024) 030001",
+        "m_e_MeV": "0.51099895069",
+        "m_mu_MeV": "105.6583755",
+        "m_tau_MeV": "1776.93",
+        "m_tau_MeV_unc": "0.09",
+        "m_p_over_m_e": "1836.152673426",
+        "m_mu_over_m_e": "206.7682827"
+      },
+      "hyperbolic_link_volume_literature": {
+        "citation": "W. P. Thurston, Geometry and Topology of Three-Manifolds, Princeton (1978) Ch. 3; C. C. Adams, Thrice-punctured spheres in hyperbolic 3-manifolds, Trans. AMS 287 (1985) 645-656; J. Milnor, Isotopy of links, Algebraic Geometry and Topology (1957) 280-306",
+        "Vol_4_1": "2 * Vol(ideal_reg_tet) = 6 * Lambda(pi/3) = 2 * Im(Li_2(exp(i*pi/3)))",
+        "Vol_Whitehead_L5a1": "Vol(ideal_reg_oct) = 4 * G_Catalan = 8 * Lambda(pi/4)",
+        "Vol_Borromean_L6a4": "2 * Vol(ideal_reg_oct) = 8 * G_Catalan = 16 * Lambda(pi/4)",
+        "Vol_2fold_cover_L6a4": "4 * Vol(ideal_reg_oct) = 16 * G_Catalan = 32 * Lambda(pi/4)",
+        "Adams_3cusp_lower_bound": "3 * v_3 = (3/2) * Vol(4_1)"
+      }
+    }
+  }
+}

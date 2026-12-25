@@ -1,0 +1,491 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T16:16:17.641273+00:00",
+  "commitSha": "0de55539e80287d8d10592a656c27621e6b85242",
+  "assertions": [
+    {
+      "name": "sympy_all_six_lean_theorems_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F9RareFcncGoldenModesAndGrossmanNirBridge exact SymPy ring checks (6/6 theorems)"
+    },
+    {
+      "name": "inami_lim_x0_y0_s0_rational_bounds_and_three_way_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorems 1 & 2: 0.90 < Y_0 < 1.15 < 1.40 < X_0 < 1.70 < 2.18 < S_0 < 2.92 on [4,5]"
+    },
+    {
+      "name": "mfv_bd_over_bs_mumu_short_distance_cancellation",
+      "computed": "2.02333230665073283e-161",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Theorem 3: exact cancellation of G_F, M_W, Y_0(x_t), m_mu, |V_tb|^2 in BR(B_d)/BR(B_s)"
+    },
+    {
+      "name": "grossman_nir_exact_deficit_and_jarlskog_squared_lock",
+      "computed": "2.42960021316958793e-158",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Theorem 4: exact Grossman-Nir deficit identity & BR(K_L) proportional to J_CP^2"
+    },
+    {
+      "name": "grossman_nir_inequality_strictly_satisfied_all_three_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 4: BR(K_L) < R_GN * BR(K+) < 4.4 * BR(K+) across Stage 3A, 3B & (1,1,1,0)"
+    },
+    {
+      "name": "f18_heavy_scale_decoupling_exceeds_16_decades",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 5: (M_W/M_R)^2 < 1e-17, (M_W/M_U)^2 < 1e-29, |delta C_10^NP/C_10^SM| < 1e-16"
+    },
+    {
+      "name": "dual_engine_mpmath_vs_flint_arb_acb_global_agreement",
+      "computed": "1.19852343926383291e-158",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "160-dps mpmath vs 180-dps flint.arb/acb across X_0, Y_0, S_0, B_{s,d}->mumu, K->pinunu & F18 ratios"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii_below_1e_minus_135",
+      "computed": "4.71461548851124231e-179",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Rigorous python-flint Arb ball radii across all derived observables"
+    },
+    {
+      "name": "honest_section_3b_cond_zero_fake_retirements",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F9 & F18 remain honestly open under §3b-cond (0 global instances, 0 fitted params, 0 fake retirements, 0 measurement gates)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 184,
+  "computation": "f9-rare-fcnc-golden-modes-and-grossman-nir",
+  "scriptFile": "f9_rare_fcnc_golden_modes_and_grossman_nir_probe.py",
+  "scriptHash": "d8c354ee4439",
+  "scriptCommitSha": "0de55539e80287d8d10592a656c27621e6b85242",
+  "precisionMetadata": {
+    "compute_dps": 160,
+    "output_dps": 60,
+    "guard_digits": 100,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f9_rare_fcnc_golden_modes_and_grossman_nir_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f9_rare_fcnc_golden_modes_and_grossman_nir_probe.py"
+  },
+  "description": "Zero-fit, zero-quadrature, zero-iteration dual 160-dps mpmath + 180-dps python-flint (flint.arb/acb, 85-dps output) & exact SymPy witness certifying QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge: Inami-Lim 0 < Y_0 < X_0 < S_0 ordered-ring rational bounds on [4,5], BR(B_s->mu+mu-), BR(B_d->mu+mu-) & exact MFV short-distance cancellation, BR(K+->pi+nunu), BR(K_L->pi0nunu), exact Grossman-Nir deficit & J_CP^2 lock, and F18(d>4) heavy-scale decoupling (>17-29 decades) (0 measurement-based pass/fail gates, fake_retirements = 0).",
+  "data": {
+    "protocol_metadata": {
+      "working_dps_mpmath": 160,
+      "working_dps_flint_arb": 180,
+      "output_dps": 85,
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_assertions": 0,
+      "lean_companion": "QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge",
+      "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateRareKaonAndRecombinationBridge",
+      "f29_substrate_witness_bridge": "computations/standard_model/qou-substrate-rare-kaon-and-recombination-bridge.witness.json",
+      "global_max_algebraic_residual": "2.4296002131696e-158",
+      "global_max_dual_mp_vs_arb_rel_diff": "1.1985234392638e-158",
+      "global_max_flint_arb_radius": "4.7146154885112e-179"
+    },
+    "sympy_exact_verification": {
+      "total_checks": 6,
+      "total_defects": 0,
+      "per_theorem_defects": {
+        "thm1_inami_lim_x0_rational_envelope_4_to_5": 0,
+        "thm2_inami_lim_y0_bounds_and_xy_difference": 0,
+        "thm3_mfv_bd_over_bs_cancellation": 0,
+        "thm4_grossman_nir_deficit_and_jarlskog_lock": 0,
+        "thm5_f18_heavy_scale_decoupling": 0,
+        "thm6_honest_premise_nonvacuity": 0
+      }
+    },
+    "inami_lim_loop_functions_and_f18_decoupling_85dps": {
+      "x_t_MSbar_QOU": "4.135644406133504453586197146358957765257498260925341565974746687573062218140692340148",
+      "x_t_pole_QOU": "4.609128421925807052632283014989521102206898196164611900827358133454007839563512255851",
+      "Y0_xt_MSbar": "0.9484316575880130991465330530599045011864565534025337050914248355524895510689379003751",
+      "X0_xt_MSbar": "1.48976956556607325001798228638726604197889762323890962577428369557578227243564446984",
+      "S0_xt_MSbar": "2.321044833192722602130686844869567678890949336760208672984270253956793139250054394161",
+      "Y0_xt_pole": "1.031779345671314459018764033611464539698606261601664105892300438883673271952481416634",
+      "X0_xt_pole": "1.584068086092128462548514047010008398358724715324262376424526093083661388489907077532",
+      "S0_xt_pole": "2.522013167911847720253818636599917972023819985342944840405975730414589165393842216985",
+      "f_Bs_QOU_GeV": "0.2257143456719576247563524316986186794572078275293355300663822420702292004216605869113",
+      "f_Bd_QOU_GeV": "0.1887216766566962298355628256915514894245342467029866829777215379495019438519946111468",
+      "P_c_QOU_1L2L_RG": "0.385018142932622484896622695466608237622214669683306065546096518232394326956801800017",
+      "Grossman_Nir_ratio_R_GN": "4.325755150624888390282000069413731238176156150647961669660053037519672879066350414088",
+      "M_W_QOU_GeV": "80.3551617992852952080426465271",
+      "M_R_14_QOU_GeV": "69359320647.393243477646898838",
+      "M_U_1110_QOU_GeV": "30303737992151890.2222272793195",
+      "F18_ratio_MW_over_MR_sq": "1.3422020518156051723e-18",
+      "F18_ratio_MW_over_MU_sq": "7.0312923404671177215e-30",
+      "F18_conservative_10x_dC10_NP_over_SM_at_MR": "1.3422020518156051723e-17",
+      "F18_conservative_10x_dC10_NP_over_SM_at_MU": "7.0312923404671177215e-29"
+    },
+    "rare_decay_golden_mode_arms_85dps": {
+      "Stage3A_ribbon_0010": {
+        "description": "Wave 15A canonical ribbon-framed a_d = v h/[2], (0,0,1,0)",
+        "V_td_over_V_ts_sq_85dps": "0.04286298228350940837440218437335316948823036153157210126778974749808724295507701650283",
+        "J_CP_85dps": "0.0000300857940939262750240212844710494559303217579714660186018022754825669295856351523109",
+        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003308494679936284252414209336923824141161246765951952565957687828958718672205811636546",
+        "BR_Bd_to_mumu_pure_QOU_85dps": "0.00000000009110236353067924055111954059112755877534286587979215963576469232657022854921616274845",
+        "MFV_ratio_BR_Bd_over_Bs_pure_QOU_85dps": "0.02753589542795749960636358278923957142941766253019908307666705995753472670428534746832",
+        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000007206743685187986330088301822081883702699632187780532067095528297152527463349280350915",
+        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.00000000002782241021734386039422241738663233216522782484463264140229230246086529754949032332996",
+        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.000000000311746086154353210461211614062459610432357955578282635295992823452908285473707890788",
+        "Grossman_Nir_saturation_fraction": "0.089247023308476",
+        "Grossman_Nir_saturation_pct": "8.924702331",
+        "Grossman_Nir_headroom_factor": "11.2048555"
+      },
+      "Stage3B_asym_iwahori": {
+        "description": "Wave 15B asymmetric Iwahori-Hecke a_d = 2(q-1)/[2]",
+        "V_td_over_V_ts_sq_85dps": "0.04275119926700352699372222830350352934884266154475357414452861684159781734768712606422",
+        "J_CP_85dps": "0.00003002788714878490813557207100152229225702368578024413916332301313250057361280274802401",
+        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003308894305096331898778331477051522135642169248510124814473919732379477044454727102235",
+        "BR_Bd_to_mumu_pure_QOU_85dps": "0.00000000009087575164493004104344571607318779216105493448137173000545687092215219708452682674572",
+        "MFV_ratio_BR_Bd_over_Bs_pure_QOU_85dps": "0.02746408415190656072312490367571779650916452820575989096436030682948829781683966957804",
+        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000007189615848786426039667992447164222124498385727116708676904802317001120555688197700688",
+        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.00000000002777879707978011053517182142532709852002168540547486083571707819948067760952781491857",
+        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.0000000003110051778890221116568202800867977906221253855748063261536904153254175819501878740849",
+        "Grossman_Nir_saturation_fraction": "0.089319403838648",
+        "Grossman_Nir_saturation_pct": "8.931940384",
+        "Grossman_Nir_headroom_factor": "11.19577558"
+      },
+      "Stage3A_twin_1110": {
+        "description": "Wave 15A surviving binary twin (1,1,1,0)",
+        "V_td_over_V_ts_sq_85dps": "0.04387982145863215618731400298672199530791077626606890183549301348915240320128728509762",
+        "J_CP_85dps": "0.00003282644519878549789628544227849011192337769137728485240141227585000408489786040928186",
+        "BR_Bs_to_mumu_pure_QOU_85dps": "0.000000003564222569155144014204958319299812959595159903748929755401845591726047842967797382525",
+        "BR_Bd_to_mumu_pure_QOU_85dps": "0.0000000001004723329604240765640006563874631771508103721902422973383978280241370988129241745439",
+        "MFV_ratio_BR_Bd_over_Bs_pure_QOU_85dps": "0.02818912989046018854156738990815103768795611377364512924478960621836613974243112962092",
+        "BR_Kp_to_pip_nunu_pure_QOU_85dps": "0.00000000008161938599466383852484027016576227703834397857769064281512453347230739865404580713219",
+        "BR_KL_to_pi0_nunu_pure_QOU_85dps": "0.00000000003284186747975043854086287213407837424573926719323694404640991873166698332387113556204",
+        "Grossman_Nir_upper_bound_from_Kp_85dps": "0.0000000003530654793572579787476069087599462607279511377876677085587767248715367180163653452372",
+        "Grossman_Nir_saturation_fraction": "0.093019197287534",
+        "Grossman_Nir_saturation_pct": "9.301919729",
+        "Grossman_Nir_headroom_factor": "10.75046903"
+      }
+    },
+    "honest_section_3b_cond_status": {
+      "F9_F18_status": "ACTIVE_OPEN_PURE_SM_DECOUPLING_CERTIFIED",
+      "premise_structure": "QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge.F9RareDecayFcncPremise",
+      "global_realizations_declared": 0,
+      "fake_retirements": 0,
+      "proved_unconditional_in_lean": [
+        "Ordered-ring Padé/Simpson rational bounds 0.90 < Y_0(x) < 1.15 < 1.40 < X_0(x) < 1.70 < 2.18 < S_0(x) < 2.92 across 4 <= x <= 5",
+        "Complete short-distance & |V_tb|^2 cancellation in MFV ratio BR(B_d -> mu+mu-) / BR(B_s -> mu+mu-)",
+        "Exact Grossman-Nir non-negative deficit identity, upper bound BR(K_L) <= R_GN BR(K+) < 4.4 BR(K+), and exact J_CP^2 lock for BR(K_L)",
+        "F18(d > 4) heavy-scale decoupling: (M_W/M_R)^2 < 1e-17, (M_W/M_U)^2 < 1e-29, |delta C_10^NP / C_10^SM| < 1e-16"
+      ],
+      "remaining_minimal_open_premise": "First-principles derivation of F9's discrete Hodge-dual phase & Stage 3A/3B framing texture plus F18(d > 4) UV completion dynamics (which decouple from low-energy rare FCNC decays by > 17 decades)."
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "All published experimental rare-decay measurements, SM/FLAG benchmarks, and post-hoc z-scores / headroom ratios are strictly isolated from probe assertions and pure-QOU derivation inputs (#19239 §4).",
+      "sources": {
+        "HFLAV_2024_B_to_mumu": {
+          "citation": "Y. Amhis et al. (HFLAV) & CMS+LHCb+ATLAS Combination, Phys. Rev. D 107, 052008 (2023) & 2024 update; PDG 2024, Phys. Rev. D 110, 030001 (2024)",
+          "BR_Bs_to_mumu": [
+            "3.34e-9",
+            "0.27e-9"
+          ],
+          "BR_Bd_to_mumu_upper_95CL": "2.05e-10",
+          "BR_Bd_to_mumu_SM_ref": [
+            "1.03e-10",
+            "0.05e-10"
+          ],
+          "BR_Bd_over_Bs_SM_ref": [
+            "0.0281",
+            "0.0016"
+          ]
+        },
+        "NA62_2024_Kp_to_pip_nunu": {
+          "citation": "E. Cortina Gil et al. (NA62 Collaboration), Observation of the K+ -> pi+ nu nubar decay and measurement of its branching ratio, JHEP / CERN-EP-2024-319 (2024)",
+          "BR_Kp_to_pip_nunu": [
+            "13.0e-11",
+            "3.15e-11"
+          ],
+          "BR_Kp_err_hi": "3.3e-11",
+          "BR_Kp_err_lo": "3.0e-11",
+          "SM_ref_BR_Kp": [
+            "8.60e-11",
+            "0.42e-11"
+          ]
+        },
+        "KOTO_2024_KL_to_pi0_nunu": {
+          "citation": "J. K. Ahn et al. (KOTO Collaboration), Search for the K_L -> pi^0 nu nubar decay, Phys. Rev. Lett. / 2024 update",
+          "BR_KL_to_pi0_nunu_upper_90CL": "2.2e-9",
+          "SM_ref_BR_KL": [
+            "2.94e-11",
+            "0.15e-11"
+          ]
+        },
+        "Mescia_Smith_2007_and_Grossman_Nir_1997": {
+          "citation": "Y. Grossman and Y. Nir, Phys. Lett. B 398, 163-168 (1997); F. Mescia and C. Smith, Phys. Rev. D 76, 034017 (2007)",
+          "kappa_plus_0": [
+            "5.173e-11",
+            "0.025e-11"
+          ],
+          "kappa_L_0": [
+            "2.231e-10",
+            "0.013e-10"
+          ],
+          "delta_EM_kp": "-0.003",
+          "lambda_ref": "0.225"
+        },
+        "PDG_2024_and_FLAG_2024_hadronic_and_lifetimes": {
+          "citation": "S. Navas et al. (PDG 2024), Phys. Rev. D 110, 030001 (2024); Y. Aoki et al. (FLAG 2024), arXiv:2411.04268 (2024)",
+          "m_Bs_GeV": "5.36693",
+          "m_Bd_GeV": "5.27972",
+          "m_mu_GeV": "0.1056583755",
+          "tau_Bs_ps": "1.520",
+          "y_s_Bs": "0.064",
+          "tau_Bd_ps": "1.517",
+          "f_Bs_lattice24_GeV": [
+            "0.2303",
+            "0.0013"
+          ],
+          "f_Bd_lattice24_GeV": [
+            "0.1900",
+            "0.0013"
+          ]
+        }
+      },
+      "post_hoc_arm_diagnostics": {
+        "Stage3A_ribbon_0010": {
+          "BR_Bs_mumu_pure_QOU_vs_HFLAV24": {
+            "qou_value": "3.30849467994e-9",
+            "exp_value": "3.34e-9",
+            "exp_unc": "0.27e-9",
+            "rel_diff_pct": "-0.94327306",
+            "pull_sigma": "-0.11668637"
+          },
+          "BR_Bs_mumu_FLAG24_fB_diag_vs_HFLAV24": {
+            "qou_value": "3.44429223014e-9",
+            "exp_value": "3.34e-9",
+            "exp_unc": "0.27e-9",
+            "rel_diff_pct": "3.1225219",
+            "pull_sigma": "0.38626752"
+          },
+          "BR_Bd_mumu_pure_QOU_vs_SM_ref": {
+            "qou_value": "9.11023635307e-11",
+            "exp_value": "1.03e-10",
+            "exp_unc": "0.05e-10",
+            "rel_diff_pct": "-11.551103",
+            "pull_sigma": "-2.3795273"
+          },
+          "BR_Bd_mumu_FLAG24_fB_diag_vs_SM_ref": {
+            "qou_value": "9.23407236421e-11",
+            "exp_value": "1.03e-10",
+            "exp_unc": "0.05e-10",
+            "rel_diff_pct": "-10.348812",
+            "pull_sigma": "-2.1318553"
+          },
+          "BR_Bd_mumu_headroom_below_95CL_upper": "2.250216",
+          "MFV_ratio_Bd_over_Bs_pure_QOU_vs_SM_ref": {
+            "qou_value": "0.027535895428",
+            "exp_value": "0.0281",
+            "exp_unc": "0.0016",
+            "rel_diff_pct": "-2.0074896",
+            "pull_sigma": "-0.35256536"
+          },
+          "MFV_ratio_Bd_over_Bs_FLAG24_fB_diag_vs_SM_ref": {
+            "qou_value": "0.0268097819442",
+            "exp_value": "0.0281",
+            "exp_unc": "0.0016",
+            "rel_diff_pct": "-4.5915233",
+            "pull_sigma": "-0.80638628"
+          },
+          "BR_Kp_pip_nunu_pure_QOU_vs_NA62_2024": {
+            "qou_value": "7.20674368519e-11",
+            "exp_value": "13.0e-11",
+            "exp_unc": "3.15e-11",
+            "rel_diff_pct": "-44.56351",
+            "pull_sigma": "-1.839129"
+          },
+          "BR_Kp_pip_nunu_pure_QOU_vs_SM_ref": {
+            "qou_value": "7.20674368519e-11",
+            "exp_value": "8.60e-11",
+            "exp_unc": "0.42e-11",
+            "rel_diff_pct": "-16.200655",
+            "pull_sigma": "-3.3172769"
+          },
+          "BR_KL_pi0_nunu_pure_QOU_vs_SM_ref": {
+            "qou_value": "2.78224102173e-11",
+            "exp_value": "2.94e-11",
+            "exp_unc": "0.15e-11",
+            "rel_diff_pct": "-5.3659516",
+            "pull_sigma": "-1.0517265"
+          },
+          "BR_KL_headroom_below_KOTO_90CL_upper": "79.072948"
+        },
+        "Stage3B_asym_iwahori": {
+          "BR_Bs_mumu_pure_QOU_vs_HFLAV24": {
+            "qou_value": "3.3088943051e-9",
+            "exp_value": "3.34e-9",
+            "exp_unc": "0.27e-9",
+            "rel_diff_pct": "-0.93130823",
+            "pull_sigma": "-0.11520628"
+          },
+          "BR_Bs_mumu_FLAG24_fB_diag_vs_HFLAV24": {
+            "qou_value": "3.44470825796e-9",
+            "exp_value": "3.34e-9",
+            "exp_unc": "0.27e-9",
+            "rel_diff_pct": "3.1349778",
+            "pull_sigma": "0.38780836"
+          },
+          "BR_Bd_mumu_pure_QOU_vs_SM_ref": {
+            "qou_value": "9.08757516449e-11",
+            "exp_value": "1.03e-10",
+            "exp_unc": "0.05e-10",
+            "rel_diff_pct": "-11.771115",
+            "pull_sigma": "-2.4248497"
+          },
+          "BR_Bd_mumu_FLAG24_fB_diag_vs_SM_ref": {
+            "qou_value": "9.21110314069e-11",
+            "exp_value": "1.03e-10",
+            "exp_unc": "0.05e-10",
+            "rel_diff_pct": "-10.571814",
+            "pull_sigma": "-2.1777937"
+          },
+          "BR_Bd_mumu_headroom_below_95CL_upper": "2.2558273",
+          "MFV_ratio_Bd_over_Bs_pure_QOU_vs_SM_ref": {
+            "qou_value": "0.0274640841519",
+            "exp_value": "0.0281",
+            "exp_unc": "0.0016",
+            "rel_diff_pct": "-2.2630457",
+            "pull_sigma": "-0.39744741"
+          },
+          "MFV_ratio_Bd_over_Bs_FLAG24_fB_diag_vs_SM_ref": {
+            "qou_value": "0.0267398643105",
+            "exp_value": "0.0281",
+            "exp_unc": "0.0016",
+            "rel_diff_pct": "-4.8403405",
+            "pull_sigma": "-0.85008481"
+          },
+          "BR_Kp_pip_nunu_pure_QOU_vs_NA62_2024": {
+            "qou_value": "7.18961584879e-11",
+            "exp_value": "13.0e-11",
+            "exp_unc": "3.15e-11",
+            "rel_diff_pct": "-44.695263",
+            "pull_sigma": "-1.8445664"
+          },
+          "BR_Kp_pip_nunu_pure_QOU_vs_SM_ref": {
+            "qou_value": "7.18961584879e-11",
+            "exp_value": "8.60e-11",
+            "exp_unc": "0.42e-11",
+            "rel_diff_pct": "-16.399816",
+            "pull_sigma": "-3.3580575"
+          },
+          "BR_KL_pi0_nunu_pure_QOU_vs_SM_ref": {
+            "qou_value": "2.77787970798e-11",
+            "exp_value": "2.94e-11",
+            "exp_unc": "0.15e-11",
+            "rel_diff_pct": "-5.5142956",
+            "pull_sigma": "-1.0808019"
+          },
+          "BR_KL_headroom_below_KOTO_90CL_upper": "79.197094"
+        },
+        "Stage3A_twin_1110": {
+          "BR_Bs_mumu_pure_QOU_vs_HFLAV24": {
+            "qou_value": "3.56422256916e-9",
+            "exp_value": "3.34e-9",
+            "exp_unc": "0.27e-9",
+            "rel_diff_pct": "6.7132506",
+            "pull_sigma": "0.83045396"
+          },
+          "BR_Bs_mumu_FLAG24_fB_diag_vs_HFLAV24": {
+            "qou_value": "3.71051650041e-9",
+            "exp_value": "3.34e-9",
+            "exp_unc": "0.27e-9",
+            "rel_diff_pct": "11.093308",
+            "pull_sigma": "1.3722833"
+          },
+          "BR_Bd_mumu_pure_QOU_vs_SM_ref": {
+            "qou_value": "1.0047233296e-10",
+            "exp_value": "1.03e-10",
+            "exp_unc": "0.05e-10",
+            "rel_diff_pct": "-2.4540457",
+            "pull_sigma": "-0.50553341"
+          },
+          "BR_Bd_mumu_FLAG24_fB_diag_vs_SM_ref": {
+            "qou_value": "1.01838059651e-10",
+            "exp_value": "1.03e-10",
+            "exp_unc": "0.05e-10",
+            "rel_diff_pct": "-1.1280974",
+            "pull_sigma": "-0.23238807"
+          },
+          "BR_Bd_mumu_headroom_below_95CL_upper": "2.0403627",
+          "MFV_ratio_Bd_over_Bs_pure_QOU_vs_SM_ref": {
+            "qou_value": "0.0281891298905",
+            "exp_value": "0.0281",
+            "exp_unc": "0.0016",
+            "rel_diff_pct": "0.31718822",
+            "pull_sigma": "0.055706182"
+          },
+          "MFV_ratio_Bd_over_Bs_FLAG24_fB_diag_vs_SM_ref": {
+            "qou_value": "0.0274457908056",
+            "exp_value": "0.0281",
+            "exp_unc": "0.0016",
+            "rel_diff_pct": "-2.3281466",
+            "pull_sigma": "-0.40888075"
+          },
+          "BR_Kp_pip_nunu_pure_QOU_vs_NA62_2024": {
+            "qou_value": "8.16193859947e-11",
+            "exp_value": "13.0e-11",
+            "exp_unc": "3.15e-11",
+            "rel_diff_pct": "-37.215857",
+            "pull_sigma": "-1.5358925"
+          },
+          "BR_Kp_pip_nunu_pure_QOU_vs_SM_ref": {
+            "qou_value": "8.16193859947e-11",
+            "exp_value": "8.60e-11",
+            "exp_unc": "0.42e-11",
+            "rel_diff_pct": "-5.0937372",
+            "pull_sigma": "-1.0430033"
+          },
+          "BR_KL_pi0_nunu_pure_QOU_vs_SM_ref": {
+            "qou_value": "3.28418674798e-11",
+            "exp_value": "2.94e-11",
+            "exp_unc": "0.15e-11",
+            "rel_diff_pct": "11.707032",
+            "pull_sigma": "2.2945783"
+          },
+          "BR_KL_headroom_below_KOTO_90CL_upper": "66.987664"
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T12:23:20.639079+00:00",
-  "commitSha": "bcc1a17ccbd7ecb08de3c5b6e6a10198851c8f85",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:07.270646+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_exact_6_stage_t2_twoloop_portal_and_majorana_checks",
@@ -86,10 +86,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 59,
+  "durationMs": 16,
   "computation": "f2-f4-f6-twoloop-unification-and-portal",
   "scriptFile": "f2_f4_f6_twoloop_unification_and_portal_probe.py",
-  "scriptHash": "189cf93695fb",
+  "scriptHash": "86118adf7df8",
   "scriptCommitSha": "bcc1a17ccbd7ecb08de3c5b6e6a10198851c8f85",
   "precisionMetadata": {
     "compute_dps": 125,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -305,6 +305,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG M_Z, alpha^-1(M_Z), alpha_s(M_Z), sin^2 theta_W in M_4C and the unification solve; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T17:32:22.083509+00:00",
-  "commitSha": "a1ba31a0da4a6f4f937804d12f41dee59c523c1e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:26:18.326339+00:00",
+  "commitSha": "054a93b4e9274b2b32e8dd034b15df1ffdb39fb3",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 37,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "85c2e74c3f03",
-  "scriptCommitSha": "a1ba31a0da4a6f4f937804d12f41dee59c523c1e",
+  "scriptHash": "d3c87909fe88",
+  "scriptCommitSha": "1bbd33f6569e48de47af99e9f14312bb5e84cb3c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,13 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -508,6 +510,22 @@
           }
         ],
         "name": "alpha-decay Q-values with pairing on deformed levels"
+      },
+      "q_beta_deformed_level_pairing": {
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean",
+        "basis_excerpt": "class DeformedLevelPairingShell",
+        "gloss": "two-mass Q_beta- on the deformed-level pairing binding, c1bP used only where both nuclei have Z, N >= 49 (arm_4 elsewhere); same premises and selected constants as binding_deformed_level_pairing. Limits: the Z, N >= 49 cut was set after a void first run in which c1bP did worse; the difference of the two medians is not resolved; A 98-150 gets slightly worse",
+        "depends_on": [
+          {
+            "row": "binding_deformed_level_pairing",
+            "verified": true,
+            "note": "two-mass Q_beta computed on the deformed-level pairing binding"
+          }
+        ],
+        "name": "beta-decay Q-values with pairing on deformed levels"
       },
       "binding_pauli_ladder": {
         "status": "Conditional",
@@ -1608,7 +1626,7 @@
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
             "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
+            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
         ],
@@ -1632,7 +1650,7 @@
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
             "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
+            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
         ],
@@ -1665,7 +1683,7 @@
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
             "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
+            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
         ],
@@ -1689,7 +1707,7 @@
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
             "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
+            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
         ],
@@ -2845,7 +2863,7 @@
     "counts": {
       "Calibration": 3,
       "Derived": 0,
-      "Selected": 13,
+      "Selected": 14,
       "Conditional": 74,
       "Identification": 1,
       "Unclassified": 7

@@ -26,7 +26,7 @@
     "even-A",
     "config-exclusion"
   ],
-  "leanRef": "qou:QOU.Nuclear.FrobeniusPositivityFilter.frobenius_positivity_filter_package",
+  "leanRef": "qou:QOU.ParticleInteractions.frobenius_positivity_filter",
   "text": "frobenius-positivity-filter.md",
   "leanSource": "frobenius-positivity-filter.lean",
   "provenance": "authored"

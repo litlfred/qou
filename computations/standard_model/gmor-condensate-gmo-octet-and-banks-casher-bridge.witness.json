@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T04:56:51.169864+00:00",
-  "commitSha": "526ff60d3a8da69939fcf3134bc31de23f54d3c3",
+  "computedAt": "2026-12-25T18:01:13.113843+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -94,10 +94,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 75,
+  "durationMs": 14,
   "computation": "gmor-condensate-gmo-octet-and-banks-casher-bridge",
   "scriptFile": "gmor_condensate_gmo_octet_and_banks_casher_probe.py",
-  "scriptHash": "f99adda1f7a5",
+  "scriptHash": "977e373d93d5",
   "scriptCommitSha": "526ff60d3a8da69939fcf3134bc31de23f54d3c3",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -108,7 +108,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -121,7 +121,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/gmor_condensate_gmo_octet_and_banks_casher_probe.py"
   },
-  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked zero-fit witness (fitted_parameters=0, selected='none') for the Gell-Mann-Oakes-Renner (GMOR) relation, SU(3) pseudoscalar octet Gell-Mann-Okubo formula (m_{eta_8} = 566.74 MeV), exact eta-eta' two-state level repulsion (m_eta 547.86 < m_{eta_8} 566.74 < m_{eta_0} 946.73 < m_{eta'} 957.78 MeV; theta_P = -10.71 deg quad / -24.04 deg linear), m_s/m_hat closure (QOU Stage-3F 27.196 at -0.95 sigma vs FLAG 2024 27.33 +/- 0.14), RG-invariant [(m_u+m_d)Sigma]^(1/4) = 112.02 MeV, zero-fit 1-loop chiral-limit condensate Sigma_0^(1/3)(2 GeV) = 275.09 MeV (+0.62 sigma vs FLAG 2024 272 +/- 5 MeV; 272.79 MeV / +0.16 sigma at FLAG F_pi/F_0), and Banks-Casher Dirac zero-mode eigenvalue density rho(0)^(1/3) = 187.83 MeV.",
+  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked witness (fitted_parameters=0, selected='none') for the Gell-Mann-Oakes-Renner (GMOR) relation, SU(3) pseudoscalar octet Gell-Mann-Okubo formula (m_{eta_8} = 566.74 MeV), exact eta-eta' two-state level repulsion (m_eta 547.86 < m_{eta_8} 566.74 < m_{eta_0} 946.73 < m_{eta'} 957.78 MeV; theta_P = -10.71 deg quad / -24.04 deg linear), m_s/m_hat closure (QOU Stage-3F 27.196 at -0.95 sigma vs FLAG 2024 27.33 +/- 0.14), RG-invariant [(m_u+m_d)Sigma]^(1/4) = 112.02 MeV, 1-loop chiral-limit condensate Sigma_0^(1/3)(2 GeV) = 275.09 MeV (+0.62 sigma vs FLAG 2024 272 +/- 5 MeV; 272.79 MeV / +0.16 sigma at FLAG F_pi/F_0), and Banks-Casher Dirac zero-mode eigenvalue density rho(0)^(1/3) = 187.83 MeV.",
   "parameters": {
     "flint_dps": 105,
     "out_dps": 85,
@@ -312,6 +312,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG m_K, m_eta, m_eta' in m_s/m_hat and the GMO / Banks-Casher numbers; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561076887987449912187357"
 }

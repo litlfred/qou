@@ -314,6 +314,20 @@ noncomputable def hAdicNormalEquiv [WellFoundedLT ι]
       Â ⧸ closedIdeal h wl G :=
   normalEquiv D G hU hG (noTorsion_of_hAdicSPolysReduce D hreg hU hS)
 
+/-- **The `h`-adic unital Gröbner basis theorem, as a statement.** Under the hypotheses of
+`hAdicNormalEquiv`, there is an `R`-linear isomorphism from the `h`-adic completion of the free
+`R`-module on the normal words onto `Â / Ī` that sends each finite combination of normal words to
+its lift. -/
+theorem hAdic_groebner_basis_theorem [WellFoundedLT ι]
+    [IsAdicComplete (Ideal.span {h}) Â] (D : HAdicData h ρ π b₀ wl) (G : Set Â)
+    (hreg : ∀ a : Â, h • a = 0 → a = 0)
+    (hU : IsUnital b₀ (π '' G)) (hG : IsGroebnerBasis b₀ (π '' G))
+    (hS : HAdicSPolysReduce h ρ π b₀ wl G) :
+    ∃ e : AdicCompletion (Ideal.span {h}) (normalIdx b₀ (π '' G) →₀ R) ≃ₗ[R]
+        Â ⧸ closedIdeal h wl G,
+      ∀ x, e (AdicCompletion.of _ _ x) = normalMap h π b₀ wl G x :=
+  ⟨hAdicNormalEquiv D G hreg hU hG hS, fun x => normalEquiv_of D G hU hG _ x⟩
+
 /-- Every element of the low span of `π(G)` lifts to a combination of products in `lowLeSet`. -/
 theorem HAdicData.exists_lift_lowSpan (D : HAdicData h ρ π b₀ wl) (G : Set Â)
     (a : WithBot ι) {s₀ : A₀} (hs : s₀ ∈ lowSpan b₀ (π '' G) a) :

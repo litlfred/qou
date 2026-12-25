@@ -597,6 +597,24 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5c2be0e52250",
+          "ts": "7b2a30da71f9",
+          "lean": "529a732a60c2",
+          "lean_statement": "ca190af04baf"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pr19381",
+          "version": "v1"
+        },
+        "reviewed_tree": "3d9be2ec820f4879abbeb40a218a9bed1894903a",
+        "severity": "minor",
+        "evidence": "Reviewed lean.ref qou:QOU.LeibnizConnection (lean/QOU/Core/CategoricalConnectionLeibniz.lean, built clean, no sorryAx) against the .md. EQUIVALENT on the core definition: the Leibniz triangle mu >> nabla = nabla(a).b + a.nabla(b) is encoded as IsLeibniz (leibniz_rhs = leibnizSum), leibnizSum = ModuleConnection.leibnizD + leibnizN (braiding beta_{Omega1,A}.hom, same convention as MathlibExt ModuleConnection), and isLeibniz_iff_isDerivation identifies it with the two-sided IsDerivation; non-vacuous (a derivation kills the unit, unit_comp_eq_zero_of_isDerivation) and inhabited by matLeibnizConnection. GAPS (minor): (1) Lean assumes only [Preadditive C], not biadditive tensor (MonoidalPreadditive) as the prose says; the Lean is a harmless generalisation but the module docstring line 11-12 wrongly says [Preadditive C] makes tensor additive in each variable. (2) Omega1 is a free object, not the Omega^1(A) of def:higher-forms; R = End(1) is not formalised. (3) The curvature F = nabla^2 : A -> A (x) Omega^2(A) in the prose has no Lean counterpart in LeibnizConnection. (4) The prose triangle label 'nabla (x) 1 + 1 (x) nabla' omits mu and the braiding the Lean makes explicit. (5) leanSource in categorical-connection.jsonld still names the co-located categorical-connection.lean, which defines only QOU.CategoricalConnection.",
+        "notes": "Independent review of draft PR 19381 (branch claude/categorical-connection-leibniz-2026-12-25). No Lean or prose edited."
       }
     ],
     "milnor-amalgamated-flow": [

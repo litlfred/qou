@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-sweedler-frobenius-nakayama",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sweedler-frobenius-nakayama",
+  "kind": "proof",
+  "title": "Proof: the nondegenerate form on Sweedler's algebra and its Nakayama twist",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-sweedler-frobenius-nakayama"
+  ],
+  "text": "sweedler-frobenius-nakayama-proof.md",
+  "provenance": "authored"
+}
