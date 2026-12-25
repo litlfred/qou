@@ -12677,6 +12677,8 @@ import QOU.StandardModel.SahaRecombinationPeeblesAndSilkDampingBridge
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
+
+import QOU.StandardModel.RunningQEDAlphaMZAndLeptonicVPBridge
 import QOU.StandardModel.GZKCutoffSynchrotronICAndHillasBridge
 import QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge
 
