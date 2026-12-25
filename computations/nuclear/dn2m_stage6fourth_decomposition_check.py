@@ -11,17 +11,24 @@ import json
 from pathlib import Path
 import mpmath as mp
 
-mp.mp.dps = 50
 HERE = Path(__file__).resolve().parent
-CH = (mp.mpf("0.020137"), mp.mpf("0.025560"))
-d = json.loads((HERE / "dn2m-stage6fourth-proton-l2-decomposition.result.json").read_text())["nuclides"]
-rows = {}
-for k, r in d.items():
-    p0, p1, p2 = (mp.mpf(str(r[f"Z_P{i}"]["D_F"])) if isinstance(r[f"Z_P{i}"], dict) else mp.mpf(str(r[f"Z_P{i}"])) for i in (0, 1, 2))
-    rows[k] = dict(P0=p0, P1=p1, P2=p2, shape=p0 - p1, radius=p2 - p0,
-                   in_chamber={n: bool(CH[0] <= v <= CH[1]) for n, v in (("P0", p0), ("P1", p1), ("P2", p2))})
-    print(k, {a: mp.nstr(b, 6) for a, b in rows[k].items() if a != "in_chamber"}, rows[k]["in_chamber"])
-claim_shape = all(v["shape"] > 0 for v in rows.values())
-claim_radius_small = all(abs(v["radius"]) < abs(v["shape"]) for v in rows.values())
-print("shape part positive for all four:", claim_shape)
-print("radius part smaller in magnitude than shape part for all four:", claim_radius_small)
+
+
+def main() -> None:
+    with mp.workdps(50):
+        ch = (mp.mpf("0.020137"), mp.mpf("0.025560"))
+        d = json.loads((HERE / "dn2m-stage6fourth-proton-l2-decomposition.result.json").read_text())["nuclides"]
+        rows = {}
+        for k, r in d.items():
+            p0, p1, p2 = (mp.mpf(str(r[f"Z_P{i}"]["D_F"])) if isinstance(r[f"Z_P{i}"], dict) else mp.mpf(str(r[f"Z_P{i}"])) for i in (0, 1, 2))
+            rows[k] = dict(P0=p0, P1=p1, P2=p2, shape=p0 - p1, radius=p2 - p0,
+                           in_chamber={n: bool(ch[0] <= v <= ch[1]) for n, v in (("P0", p0), ("P1", p1), ("P2", p2))})
+            print(k, {a: mp.nstr(b, 6) for a, b in rows[k].items() if a != "in_chamber"}, rows[k]["in_chamber"])
+        claim_shape = all(v["shape"] > 0 for v in rows.values())
+        claim_radius_small = all(abs(v["radius"]) < abs(v["shape"]) for v in rows.values())
+        print("shape part positive for all four:", claim_shape)
+        print("radius part smaller in magnitude than shape part for all four:", claim_radius_small)
+
+
+if __name__ == "__main__":
+    main()
