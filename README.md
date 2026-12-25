@@ -213,7 +213,7 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1229 | 1214 | **1214 sorry-free (98.8%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1236 | 1221 | **1221 sorry-free (98.8%)** |
 | | Conjectures (open) | 347 | 302 | **227 class-axiomatised (65.4%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
@@ -493,6 +493,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.EndDeterminant` | `EndDeterminant.lean` |
 | `MathlibExt.EndEntries` | `EndEntries.lean` |
 | `MathlibExt.EndMap` | `EndMap.lean` |
+| `MathlibExt.EndPrincipalBlock` | `EndPrincipalBlock.lean` |
 | `MathlibExt.EndSemisimpleGeneral` | `EndSemisimpleGeneral.lean` |
 | `MathlibExt.EndTranspose` | `EndTranspose.lean` |
 | `MathlibExt.EquivariantBijection` | `EquivariantBijection.lean` |
@@ -560,6 +561,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FrobeniusAddChar` | `FrobeniusAddChar.lean` |
 | `MathlibExt.FrobeniusPowerSums` | `FrobeniusPowerSums.lean` |
 | `MathlibExt.FundamentalClass` | `FundamentalClass.lean` |
+| `MathlibExt.GAlgebraNoetherian` | `GAlgebraNoetherian.lean` |
 | `MathlibExt.GammaRationalRelations` | `GammaRationalRelations.lean` |
 | `MathlibExt.GateChains` | `GateChains.lean` |
 | `MathlibExt.GaussianWindowSum` | `GaussianWindowSum.lean` |
@@ -914,6 +916,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.PrimitiveTransfer` | `PrimitiveTransfer.lean` |
 | `MathlibExt.PrincipalMinorRing` | `PrincipalMinorRing.lean` |
 | `MathlibExt.PrismSum` | `PrismSum.lean` |
+| `MathlibExt.ProdEndBlocks` | `ProdEndBlocks.lean` |
 | `MathlibExt.ProductHomology` | `ProductHomology.lean` |
 | `MathlibExt.ProjectiveFrame` | `ProjectiveFrame.lean` |
 | `MathlibExt.QAlienBridgeEquation` | `QAlienBridgeEquation.lean` |
@@ -949,6 +952,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumFieldExtension` | `QuantumFieldExtension.lean` |
 | `MathlibExt.QuantumFundamentalModules` | `QuantumFundamentalModules.lean` |
 | `MathlibExt.QuantumGenericTypeA` | `QuantumGenericTypeA.lean` |
+| `MathlibExt.QuantumMatrixNoetherian` | `QuantumMatrixNoetherian.lean` |
+| `MathlibExt.QuantumMatrixTwoNoetherian` | `QuantumMatrixTwoNoetherian.lean` |
 | `MathlibExt.QuantumModularCech` | `QuantumModularCech.lean` |
 | `MathlibExt.QuantumModularCocycle` | `QuantumModularCocycle.lean` |
 | `MathlibExt.QuantumModularTower` | `QuantumModularTower.lean` |
@@ -958,6 +963,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumPlaneOpposite` | `QuantumPlaneOpposite.lean` |
 | `MathlibExt.QuantumPlanePBW` | `QuantumPlanePBW.lean` |
 | `MathlibExt.QuantumSimplicity` | `QuantumSimplicity.lean` |
+| `MathlibExt.QuantumSLTwoNoetherian` | `QuantumSLTwoNoetherian.lean` |
 | `MathlibExt.QuantumStrings` | `QuantumStrings.lean` |
 | `MathlibExt.QuantumTensorRule` | `QuantumTensorRule.lean` |
 | `MathlibExt.QuantumTorus` | `QuantumTorus.lean` |
@@ -1348,7 +1354,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumCasimir.*` | `34 files` |
 | `MathlibExt.QuantumExterior.*` | `7 files` |
 | `MathlibExt.QuantumKoszul.*` | `16 files` |
-| `MathlibExt.QuantumSixJ.*` | `15 files` |
+| `MathlibExt.QuantumSixJ.*` | `16 files` |
 | `MathlibExt.QuantumSL2.*` | `14 files` |
 | `MathlibExt.RepresentationTheory.*` | `1 files` |
 | `MathlibExt.RigidDual.*` | `18 files` |
@@ -1393,6 +1399,7 @@ by Lean modulo a single, named, axiomatised input.
 | `FothLeitner2003.BruhatLeaves` | `BruhatLeaves.lean` |
 | `FothLeitner2003.BruhatQuatrisson` | `BruhatQuatrisson.lean` |
 | `FothLeitner2003.BruhatQuatrissonBlocks` | `BruhatQuatrissonBlocks.lean` |
+| `FothLeitner2003.BruhatQuatrissonBlocksAsPrinted` | `BruhatQuatrissonBlocksAsPrinted.lean` |
 | `FothLeitner2003.Cited` | `Cited.lean` |
 | `FothLeitner2003.GradedDerivation` | `GradedDerivation.lean` |
 | `FothLeitner2003.HP1` | `HP1.lean` |
@@ -1400,6 +1407,7 @@ by Lean modulo a single, named, axiomatised input.
 | `FothLeitner2003.Iwasawa` | `Iwasawa.lean` |
 | `FothLeitner2003.KappaMultiplicative` | `KappaMultiplicative.lean` |
 | `FothLeitner2003.LeafRank` | `LeafRank.lean` |
+| `FothLeitner2003.LeafRankAsPrinted` | `LeafRankAsPrinted.lean` |
 | `FothLeitner2003.LeavesErratum` | `LeavesErratum.lean` |
 | `FothLeitner2003.OneParameterSubgroup` | `OneParameterSubgroup.lean` |
 | `FothLeitner2003.QuaternionicMatrices` | `QuaternionicMatrices.lean` |

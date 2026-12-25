@@ -47,8 +47,8 @@ theorem ratio_smul {p : k × k} (hp : p ≠ 0) (s : k) : ratio (s • p) p = s :
   simp only [Prod.smul_mk, smul_eq_mul]
   by_cases ha : a = 0
   · have hb : b ≠ 0 := fun hb => hp (by rw [ha, hb]; rfl)
-    rw [if_pos ha]; field_simp
-  · rw [if_neg ha]; field_simp
+    rw [if_pos ha]; exact mul_div_cancel_right₀ s hb
+  · rw [if_neg ha]; exact mul_div_cancel_right₀ s ha
 
 theorem E_same {p : k × k} (hp : p ≠ 0) (s r : kˣ) : E ((s : k) • p) ((r : k) • p) = ((s / r : kˣ) : k) := by
   have e : (s : k) • p = ((s / r : kˣ) : k) • ((r : k) • p) := by rw [smul_smul, Units.val_div_eq_div_val, div_mul_cancel₀ _ r.ne_zero]
@@ -70,15 +70,15 @@ theorem exists_smul' {p q : k × k} (hp : p ≠ 0) (hq : q ≠ 0) (h : det p q =
     have ha : a = 0 := by rw [hc, mul_zero, sub_zero] at h; exact (mul_eq_zero.1 h).resolve_right hd
     have hb : b ≠ 0 := fun h' => hp (by rw [ha, h']; rfl)
     refine ⟨Units.mk0 (b / d) (div_ne_zero hb hd), ?_⟩
-    simp only [Units.val_mk0, Prod.smul_mk, smul_eq_mul, ha, hc, mul_zero, Prod.mk.injEq, true_and]; field_simp
+    simp only [Units.val_mk0, Prod.smul_mk, smul_eq_mul, ha, hc, mul_zero, Prod.mk.injEq, true_and]; exact (div_mul_cancel₀ b hd).symm
   · have ha : a ≠ 0 := fun h' => hp (by
       have : b = 0 := by rw [h', zero_mul, zero_sub, neg_eq_zero] at h; exact (mul_eq_zero.1 h).resolve_right hc
       rw [h', this]; rfl)
     refine ⟨Units.mk0 (a / c) (div_ne_zero ha hc), ?_⟩
     simp only [Units.val_mk0, Prod.smul_mk, smul_eq_mul, Prod.mk.injEq]
     constructor
-    · field_simp
-    · field_simp; linear_combination -h
+    · exact (div_mul_cancel₀ a hc).symm
+    · rw [div_eq_mul_inv]; linear_combination (-c⁻¹) * h - b * mul_inv_cancel₀ hc
 
 theorem E_same' {p : k × k} (hp : p ≠ 0) (s : kˣ) : E ((s : k) • p) p = s := by
   have := E_same hp s 1
@@ -356,15 +356,15 @@ theorem exists_smul {p q : k × k} (hp : p ≠ 0) (hq : q ≠ 0) (h : det p q = 
     have ha : a = 0 := by rw [hc, mul_zero, sub_zero] at h; exact (mul_eq_zero.1 h).resolve_right hd
     have hb : b ≠ 0 := fun h' => hp (by rw [ha, h']; rfl)
     refine ⟨Units.mk0 (b / d) (div_ne_zero hb hd), ?_⟩
-    simp only [Units.val_mk0, Prod.smul_mk, smul_eq_mul, ha, hc, mul_zero, Prod.mk.injEq, true_and]; field_simp
+    simp only [Units.val_mk0, Prod.smul_mk, smul_eq_mul, ha, hc, mul_zero, Prod.mk.injEq, true_and]; exact (div_mul_cancel₀ b hd).symm
   · have ha : a ≠ 0 := fun h' => hp (by
       have : b = 0 := by rw [h', zero_mul, zero_sub, neg_eq_zero] at h; exact (mul_eq_zero.1 h).resolve_right hc
       rw [h', this]; rfl)
     refine ⟨Units.mk0 (a / c) (div_ne_zero ha hc), ?_⟩
     simp only [Units.val_mk0, Prod.smul_mk, smul_eq_mul, Prod.mk.injEq]
     constructor
-    · field_simp
-    · field_simp; linear_combination -h
+    · exact (div_mul_cancel₀ a hc).symm
+    · rw [div_eq_mul_inv]; linear_combination (-c⁻¹) * h - b * mul_inv_cancel₀ hc
 
 /-- **the cocycle identity on four nonzero vectors** -/
 theorem T4_eq_zero {q0 q1 q2 q3 : k × k} (hq0 : q0 ≠ 0) (hq1 : q1 ≠ 0) (hq2 : q2 ≠ 0) (hq3 : q3 ≠ 0) : T4 q0 q1 q2 q3 = 0 := by

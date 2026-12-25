@@ -144,6 +144,21 @@
         "reviewed_at": "2026-12-24T15:33:15.238Z",
         "evidence": "Independent check of QOU/FluidDynamics/ThermalTimeCausalStep.lean::no_free_scale_causal_statement (calling CalibrationLengths.no_free_scale_statement) against no-free-scale.md: over [CommRing R], item 1 (residual_unit_torus & energy weight -l), item 2 (braid_rescale_eq with explicit hfree : ∀ c, c • (s₀*s₁*s₀) = 0 → c = 0 & IsUnit (l₀*l₁)), item 3 (hecke_rescale, hecke_rescale_rigid under linear independence of 1 and s, hecke_rescale_sign_of_noZeroDiv giving l=±1 and h'=-h), and item 4 (τ²P = q, causalConeForm_eq_pressure C_q(ω,u) = ω² - qPu², thermalTime_sq_mul_pressure_iff_null, thermalTime_forward_null_branch q - (q-1)τ = 0) all match verbatim. 0 sorry.",
         "notes": "Independent narrative-Lean verification by Antigravity W7 (did not author PR #14403); replaces removed no-free-scale.qa.json after forward-merge."
+      },
+      {
+        "field_hash": {
+          "md": "b7cff37d2d8e",
+          "ts": "472eae0fccb6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-substantive": [

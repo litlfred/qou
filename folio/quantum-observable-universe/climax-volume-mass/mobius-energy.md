@@ -26,7 +26,7 @@ Assume the two kernel reductions of [the Frobenius--Hopf kernel lemma](#lem:mobi
 - **(N) Normalisation.** At $q = 1$ the trace normalisation and the line-element factor $\lVert d\varrho/ds \wedge_q d\varrho/dt \rVert$ together contribute $\tfrac14 \lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$. The wedge factor alone is not $\lvert \varrho'(s) \rvert \lvert \varrho'(t) \rvert$, so this is a separate hypothesis.
 - **(L) Limit under the integral.** As $q \to 1$, $E_{\mathrm{cat}}(\varrho)$ tends to the double integral over $S^1 \times S^1$ of the limiting two-point integrand, that is, the limit $q \to 1$ may be taken under the integral.
 
-Under these hypotheses, in the :refterm[classical limit]{#classical-limit-functor} $q \to 1$, the categorical Möbius energy recovers the classical Möbius energy up to a topological normalization:
+Under these hypotheses, in the :refterm[classical limit]{#classical-limit-functor} $q \to 1$, the categorical Möbius energy recovers the classical Möbius energy up to a factor and an additive constant:
 
 $$
   \lim_{q \to 1} E_{\mathrm{cat}}(\varrho)

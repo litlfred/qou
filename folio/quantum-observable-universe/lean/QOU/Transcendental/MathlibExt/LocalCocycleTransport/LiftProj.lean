@@ -6,7 +6,7 @@ import Mathlib.Tactic.Group
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
 /-!
-# `LocalCocycleTransport`, step 5 of 22: `lift_proj`
+# `LocalCocycleTransport`, step 6 of 23: `lift_proj`
 
 Split from `QOU.Transcendental.MathlibExt.LocalCocycleTransport` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which

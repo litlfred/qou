@@ -397,6 +397,22 @@
         "reviewed_at": "2026-12-11T14:27:20.257Z",
         "reviewed_sha": "a4cee9961463bc4b1372fb411714270e36c0656d",
         "evidence": "hoefsmit_block_hecke_iff: over a commutative ring with q a unit and 1 - q^4 a unit, the symmetric block !![a+, b; b, a-] with a+(1 - q^-4) = h, a-(1 - q^4) = h satisfies T^2 = hT + 1 iff b^2 [2]^2 = [3]. Narrative: trace a+ + a- = h holds identically, product a+ a- [2]^2 = -1, det = -1 forces b^2 = 1 + a+ a- = [3]/[2]^2, both directions; helpers seminormal_diag_solve and seminormal_diag_trace_prod are those steps. Ring-first, no fractions. Compiled rc=0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "b931901f944f",
+          "ts": "6597360a3b7c",
+          "lean": "68d588926776"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-no-decide-masking": [

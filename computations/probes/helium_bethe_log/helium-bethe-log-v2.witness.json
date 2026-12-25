@@ -3773,5 +3773,7 @@
    },
    "seconds_certify": 46
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0"
 }

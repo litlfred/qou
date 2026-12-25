@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T12:30:28.903514+00:00",
-  "commitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
+  "computedAt": "2026-12-25T15:33:36.773217+00:00",
+  "commitSha": "c2dd008dc41424e9b5bd3c183cb03dadd27fd601",
   "assertions": [
     {
       "name": "kappa_w_corrected_is_four_thirds_of_preregistered_2026_12_11",
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 112,
+  "durationMs": 267,
   "computation": "surface-symmetry-skin-and-alpha-quartet",
   "scriptFile": "surface_symmetry_skin_and_alpha_quartet_probe.py",
   "scriptHash": "162e9cc5bc73",
@@ -68,7 +68,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 432919
+    "duration_ms": 819517
   },
   "data": {
     "anti_fit_protocol": {

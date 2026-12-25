@@ -764,6 +764,22 @@
         "reviewed_at": "2026-12-08T00:16:42.285Z",
         "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
         "evidence": "lean/QOU/BraidsAndKnots/ConfinementPhaseStratification.lean:248-265 (theorem ConfinementPhaseStratification) proves openness of strictLocus g and constancy of activeSupport and its card on every preconnected C subset of the locus under complementarity + strict complementarity, matching .md:9-10 items 1-2; Lean assumes open positivity sets (implied by the narrative's continuity) so it is a mild generalisation; proof = projection of finite open intersection + connectedness dichotomy, as in -proof.md. Minor: lean.ref names a module path while decl lives in namespace QOU.BraidKnot; sibling .lean docstring numbers the constancy claim (3) vs .md item 2."
+      },
+      {
+        "field_hash": {
+          "md": "4ed01165268e",
+          "ts": "102859782fc3",
+          "lean": "cf34616e1f59"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

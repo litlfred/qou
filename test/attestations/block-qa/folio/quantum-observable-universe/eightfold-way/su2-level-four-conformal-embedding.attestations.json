@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/su2-level-four-conformal-embedding",
+    "path": "folio/quantum-observable-universe/eightfold-way/su2-level-four-conformal-embedding"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a17744c40f31",
+          "ts": "92d9994b56f1",
+          "lean": "e90553b60173",
+          "lean_statement": "cce637de414d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Statement matches conformal_iff_level_one; narrative proof is a list of Lean names (missing the 3(l+3)=2(4l+2) argument).",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      }
+    ]
+  }
+}

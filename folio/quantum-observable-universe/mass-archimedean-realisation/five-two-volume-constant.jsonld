@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"
   ],
   "cites": [
+    "references/mostow1968",
     "references/thurston1978",
     "references/neumann-zagier1985",
     "references/culler2024",

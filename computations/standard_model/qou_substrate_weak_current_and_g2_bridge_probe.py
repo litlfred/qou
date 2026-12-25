@@ -443,7 +443,7 @@ def main() -> None:
                 raise SystemExit(f"FAILED assertion: {a.to_dict()}")
         print(f"DRY-RUN PASS ({len(wb.assertions)}/{len(wb.assertions)} assertions, F29 Wave 14 Weak-Current & g-2 Bridge)")
     else:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): electroweak-vev-custodial-closure, higgs-quartic-plancherel-rg, leptonic-tau-mu-universality-and-lifetime-bridge, np-two-sector-pathway-a, nucleon-two-body-pion-cloud-moments, qou-inner-radiative-correction-delta-rv'})
         print(f"Wrote {out_path}")
     print(f"  g_M^CVC(QOU) = {fmt_arb(gM_cvc_qou, 6)} (PDG 3.705889; free-n pull {fmt_arb((gM_cvc_qou - gM_free_n_exp)/gM_free_n_unc, 4)} sigma)")
     print(f"  g_P^PCAC(q_0^2, QOU) = {fmt_arb(gP_q2_pcac, 6)} (vs MuCap 8.06+/-0.55: {fmt_arb((gP_q2_pcac - gP_mucap_exp)/gP_mucap_unc, 4)} sigma), Lambda_S/Lambda_T = {fmt_arb(hyperfine_ratio_S_over_T, 5)}")

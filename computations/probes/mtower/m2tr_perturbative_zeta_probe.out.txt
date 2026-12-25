@@ -1,0 +1,23 @@
+-- unknot
+h^0: c_k(N)=N**2  poly-ok=True  Z-value=0
+h^2: c_k(N)=N**2*(N - 1)*(N + 1)/3  poly-ok=True  Z-value=0
+h^4: c_k(N)=N**2*(N - 1)*(N + 1)*(2*N**2 - 3)/45  poly-ok=True  Z-value=0
+h^6: c_k(N)=N**2*(N - 1)*(N + 1)*(N**2 - 2)*(3*N**2 - 5)/945  poly-ok=True  Z-value=0
+h^8: c_k(N)=N**2*(N - 1)*(N + 1)*(2*N**2 - 3)*(N**4 - 5*N**2 + 7)/14175  poly-ok=True  Z-value=0
+-- trefoil
+h^0: c_k(N)=N**2  poly-ok=True  Z-value=0
+h^2: c_k(N)=-23*N**2*(N - 1)*(N + 1)/3  poly-ok=True  Z-value=0
+h^4: c_k(N)=N**2*(N - 1)*(N + 1)*(1922*N**2 - 9363)/45  poly-ok=True  Z-value=0
+h^6: c_k(N)=-N**2*(N - 1)*(N + 1)*(198069*N**4 - 3558733*N**2 + 11133350)/945  poly-ok=True  Z-value=0
+h^8: c_k(N)=N**2*(N - 1)*(N + 1)*(13619042*N**6 - 616620013*N**4 + 6344799389*N**2 - 16385977461)/14175  poly-ok=True  Z-value=0
+-- figure-eight
+h^0: c_k(N)=N**2  poly-ok=True  Z-value=0
+h^2: c_k(N)=25*N**2*(N - 1)*(N + 1)/3  poly-ok=True  Z-value=0
+h^4: c_k(N)=N**2*(N - 1)*(N + 1)*(2402*N**2 - 6483)/45  poly-ok=True  Z-value=0
+h^6: c_k(N)=N**2*(N - 1)*(N + 1)*(57759*N**4 - 453703*N**2 + 934418)/189  poly-ok=True  Z-value=0
+h^8: c_k(N)=N**2*(N - 1)*(N + 1)*(23304002*N**6 - 377852653*N**4 + 2191478909*N**2 - 4205869941)/14175  poly-ok=True  Z-value=0
+
+== level-1 cable A (x) A, trefoil ==
+h^0: resid=0, nonzero monomials violating (even, a^2 b^2 | ): []
+h^2: resid=0, nonzero monomials violating (even, a^2 b^2 | ): []
+h^4: skipped (needs more sample points than the 6x6 grid)
