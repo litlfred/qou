@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:09:56.096256+00:00",
-  "commitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "computedAt": "2026-12-25T09:32:39.679048+00:00",
+  "commitSha": "887d1a17095146354704c88c92b336d3557e13d8",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -50,7 +50,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "van Ritbergen-Stuart (1999, PRL 82, 488) 2-loop QED sign hierarchy"
+      "source": "QOUSubstrateElectroweakContinuumBridge.qed_1loop_2loop_alternating_envelope (2-loop QED sign hierarchy)"
     },
     {
       "name": "tau_mu_over_e_phase_space_ratio_in_unit_interval",
@@ -158,11 +158,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 61,
+  "durationMs": 166,
   "computation": "weak-running-and-tau-lifetime-bridge",
   "scriptFile": "weak_running_and_tau_lifetime_bridge_probe.py",
-  "scriptHash": "7148c5402417",
-  "scriptCommitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "scriptHash": "3ec72457a90f",
+  "scriptCommitSha": "887d1a17095146354704c88c92b336d3557e13d8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -191,6 +191,15 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.WeakRunningAndTauLifetimeBridge",
+    "qou_substrate_electroweak_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+      "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+      "pillars_used": [
+        "Pillar1_Fermi_VA_EW_Radiative",
+        "Pillar4_ZPole_Neutral_Current"
+      ]
+    },
     "sympy_stage_t2_defects": {
       "michel_poly_factorization_defect": 0,
       "michel_poly_complement_defect": 0,
