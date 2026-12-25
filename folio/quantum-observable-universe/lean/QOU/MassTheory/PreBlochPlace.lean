@@ -1,4 +1,5 @@
 import QOU.MassTheory.PreBlochSymmetry
+import Mathlib.Tactic.FinCases
 
 /-!
 # Additive maps on the pre-Bloch group from a place
@@ -366,7 +367,8 @@ def modTwo : FiveTermFunction (ZMod 2) (ZMod 3) where
   zero := rfl
   one := rfl
   three := by decide
-  inv {a b} := by revert a b; decide
+  inv {a b} h := by
+    fin_cases a <;> fin_cases b <;> first | (exfalso; revert h; decide) | decide
   refl := by decide
   five {a b t u} h1 h2 _ _ _ _ _ :=
     ((by decide : ∀ a : ZMod 2, a ≠ 0 → 1 - a ≠ 0 → False) a h1.ne_zero h2.ne_zero).elim
@@ -378,7 +380,8 @@ def modFive : FiveTermFunction (ZMod 5) (ZMod 3) where
   zero := rfl
   one := rfl
   three := by decide
-  inv {a b} := by revert a b; decide
+  inv {a b} h := by
+    fin_cases a <;> fin_cases b <;> first | (exfalso; revert h; decide) | decide
   refl := by decide
   five {a b t u} h1 h2 h3 h4 h5 := by
     have : Fact (1 < 5) := ⟨by decide⟩

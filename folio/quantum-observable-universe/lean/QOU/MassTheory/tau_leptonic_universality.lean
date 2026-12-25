@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Archimedean.tau_leptonic_universality — algebraic tau leptonic universality

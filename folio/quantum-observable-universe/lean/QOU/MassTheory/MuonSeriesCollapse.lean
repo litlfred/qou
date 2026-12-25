@@ -38,6 +38,12 @@ open PowerSeries
 
 variable {R : Type*} [CommRing R]
 
+/-- `derivativeFun` of a constant vanishes (`derivative_C` read through `derivativeFun`). -/
+theorem derivativeFun_C' (r : R) : derivativeFun (C r : R⟦X⟧) = 0 := derivative_C
+
+/-- `derivativeFun X = 1`. -/
+theorem derivativeFun_X' : derivativeFun (X : R⟦X⟧) = 1 := derivative_X
+
 /-- The readout of `V/t + κ·log t + c + S(t)` equals `V/u²` exactly in the chart `u = X·w`. -/
 def Collapses (V κ : R) (S w : R⟦X⟧) : Prop :=
   (C V - C κ * X - X ^ 2 * derivativeFun S) * w ^ 2 = C V * (w + X * derivativeFun w)
@@ -58,7 +64,9 @@ theorem logCoeff_eq_zero_of_collapses {V κ : R} {S w : R⟦X⟧} (hw : constant
   have x1 (f : R⟦X⟧) : coeff 1 (X * f) = constantCoeff f := by
     simp
   have d0 : constantCoeff (derivativeFun w) = coeff 1 w := by
-    simpa using coeff_derivativeFun w 0
+    have h := coeff_derivativeFun w 0
+    simp only [coeff_zero_eq_constantCoeff_apply, zero_add, Nat.cast_zero, mul_one] at h
+    exact h
   rw [e, map_sub, coeff_C_mul, sq1, coeff_C_mul, map_add, x1, x1, d0] at h1
   simp [hw] at h1
   linear_combination -h1
@@ -67,10 +75,8 @@ theorem logCoeff_eq_zero_of_collapses {V κ : R} {S w : R⟦X⟧} (hw : constant
 theorem primitive_sub (V c : R) (S : R⟦X⟧) :
     primitive V c S - X * derivativeFun (primitive V c S) = C V - X ^ 2 * derivativeFun S := by
   unfold primitive
-  simp only [derivativeFun_add, derivativeFun_mul, derivativeFun_C, smul_eq_mul]
-  have hX : derivativeFun (X : R⟦X⟧) = 1 := by
-    have := derivative_X (R := R)
-    simpa [derivative] using this
+  simp only [derivativeFun_add, derivativeFun_mul, derivativeFun_C', smul_eq_mul]
+  have hX : derivativeFun (X : R⟦X⟧) = 1 := derivativeFun_X'
   rw [hX]; ring
 
 /-- **Without a logarithmic term a collapsing chart exists**, for every constant `c`. -/
@@ -86,7 +92,7 @@ theorem exists_collapses (V : Rˣ) (c : R) (S : R⟦X⟧) :
     rw [map_mul, hp0, constantCoeff_C] at this
     exact V.isUnit.mul_right_cancel (by rw [this, one_mul])
   · have hd := congrArg derivativeFun hw
-    rw [derivativeFun_mul, derivativeFun_C, smul_eq_mul, smul_eq_mul] at hd
+    rw [derivativeFun_mul, derivativeFun_C', smul_eq_mul, smul_eq_mul] at hd
     have hs := primitive_sub (V : R) c S
     unfold Collapses
     rw [map_zero, zero_mul, sub_zero, ← hs]
@@ -99,7 +105,7 @@ theorem exists_const_of_collapses [IsAddTorsionFree R] {V : R} {S w : R⟦X⟧}
     ∃ c : R, w * primitive V c S = C V := by
   obtain ⟨v, hv⟩ : ∃ v, w * v = 1 := ⟨invOfUnit w 1, mul_invOfUnit w 1 (by simpa using hw)⟩
   have hd := congrArg derivativeFun hv
-  have h1 : derivativeFun (1 : R⟦X⟧) = 0 := by simpa using derivativeFun_C (1 : R)
+  have h1 : derivativeFun (1 : R⟦X⟧) = 0 := by exact derivativeFun_one
   rw [derivativeFun_mul, h1, smul_eq_mul, smul_eq_mul] at hd
   unfold Collapses at h
   rw [map_zero, zero_mul, sub_zero] at h
@@ -110,7 +116,7 @@ theorem exists_const_of_collapses [IsAddTorsionFree R] {V : R} {S w : R⟦X⟧}
     have hdz : derivativeFun z = C V * derivativeFun v - derivativeFun (primitive V 0 S) := by
       have : z + primitive V 0 S = C V * v := by rw [hz]; ring
       have := congrArg derivativeFun this
-      rw [derivativeFun_add, derivativeFun_mul, derivativeFun_C, smul_eq_mul, smul_eq_mul] at this
+      rw [derivativeFun_add, derivativeFun_mul, derivativeFun_C', smul_eq_mul, smul_eq_mul] at this
       linear_combination this
     rw [hdz, hz]
     linear_combination (-(v ^ 2)) * h - hs - C V * X * v * hd
@@ -122,11 +128,12 @@ theorem exists_const_of_collapses [IsAddTorsionFree R] {V : R} {S w : R⟦X⟧}
     cases n with
     | zero => simpa using e
     | succ m =>
-      rw [coeff_succ_X_mul, coeff_derivativeFun] at e
+      rw [coeff_succ_X_mul] at e
+      erw [coeff_derivativeFun] at e
       have hm : m ≠ 0 := fun h => hn (by rw [h])
       have : m • coeff (m + 1) z = 0 := by
         rw [nsmul_eq_mul]; linear_combination -e
-      exact nsmul_right_injective hm (this.trans (nsmul_zero m).symm)
+      exact (nsmul_eq_zero_iff_right hm).mp this
   refine ⟨coeff 1 z, ?_⟩
   have hzc : z = C (coeff 1 z) * X := by
     ext n
@@ -181,8 +188,7 @@ theorem not_collapses_hbar_chart [IsAddTorsionFree R] [Nontrivial R] {V : R} {S 
   intro h
   have h2 := (collapse_hbar_chart hS w0 w1 w2 w3 h).2
   have h3 : (24 : ℕ) • coeff 2 S = 0 := by rw [nsmul_eq_mul]; exact_mod_cast h2
-  have h4 : coeff 2 S = 0 :=
-    nsmul_right_injective (n := 24) (by norm_num) (h3.trans (nsmul_zero 24).symm)
+  have h4 : coeff 2 S = 0 := (nsmul_eq_zero_iff_right (n := 24) (by norm_num)).mp h3
   rw [h4] at h54
   simp at h54
 

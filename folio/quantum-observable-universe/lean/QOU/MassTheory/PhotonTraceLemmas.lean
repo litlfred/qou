@@ -132,6 +132,9 @@ theorem vertex_trace_det_two {hK : K} {a b : Matrix (Fin 2) (Fin 2) K}
     have hs : (V - 1).det • (V * V + (1 + hK ^ 2) • V + 1) = 0 := by
       rw [← one_mul (V * V + (1 + hK ^ 2) • V + 1), ← smul_mul_assoc, ← Matrix.adjugate_mul,
         mul_assoc, hcub, mul_zero]
+    haveI : NoZeroSMulDivisors K (Matrix (Fin 2) (Fin 2) K) :=
+      ⟨fun {c M} h => or_iff_not_imp_left.mpr fun hc => funext fun i => funext fun j =>
+        (mul_eq_zero.mp (congrFun (congrFun h i) j : c * M i j = 0)).resolve_left hc⟩
     rcases eq_zero_or_eq_zero_of_smul_eq_zero hs with h1 | h1
     · exact absurd h1 hfix
     · exact h1
@@ -152,6 +155,9 @@ theorem vertex_trace_det_two {hK : K} {a b : Matrix (Fin 2) (Fin 2) K}
           ring
   rw [hα, zero_smul, zero_add] at key
   have hdet : 1 - V.det = 0 := by
+    haveI : NoZeroSMulDivisors K (Matrix (Fin 2) (Fin 2) K) :=
+      ⟨fun {c M} h => or_iff_not_imp_left.mpr fun hc => funext fun i => funext fun j =>
+        (mul_eq_zero.mp (congrFun (congrFun h i) j : c * M i j = 0)).resolve_left hc⟩
     rcases eq_zero_or_eq_zero_of_smul_eq_zero key with h1 | h1
     · exact h1
     · exact absurd h1 one_ne_zero
