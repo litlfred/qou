@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T02:21:27.074965+00:00",
-  "commitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:52:08.921299+00:00",
+  "commitSha": "9cbd7e3f1e557d6979afe73f193c970a20e8ddbb",
   "assertions": [
     {
       "name": "tr_M_at_q0",
@@ -118,10 +118,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 275,
+  "durationMs": 43,
   "computation": "he4-canonical-tr-m-block-fingerprint",
   "scriptFile": "probe_he4_canonical_tr_m_fingerprint.py",
-  "scriptHash": "80407096087e",
+  "scriptHash": "d4da8d727bc5",
   "scriptCommitSha": "c69629a09920b90bfcd6d33d4dc3fd7d73a7f3d9",
   "precisionMetadata": {
     "compute_dps": 85,
@@ -130,7 +130,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -143,7 +143,7 @@
     ],
     "reproduce": "python3 -u computations/probe_he4_canonical_tr_m_fingerprint.py"
   },
-  "description": "⁴He two-row Wedderburn-stratum dominance of the canonical Markov trace. Sums the per-partition contributions c_λ = y_λ(q_0)·χ^λ_q(β_⁴He) over the full 77 partitions of 12 (canonical word atom_braid_word_3A(2,2), 50 dps Hoefsmit), and forms the two-row stratum ratio |Σ_{λ∈Λ²(12)} c_λ| / |tr_M|. Reproduces tr_M = 0.160974145442, the top-5 binding-receptive blocks (all two-row: (9,3) 29.0%, (8,4) 23.6%, (10,2) 15.4%, (11,1) 14.2%, (7,5) 9.4%; top-5 cum 91.1%), the trivial-rep 5.96% and vanishing sign rep, and verifies the two-row stratum ≥ 80% claim of prop:he4-two-row-dominance.",
+  "description": "⁴He two-row Wedderburn-stratum dominance of the canonical Markov trace. Sums the per-partition contributions c_λ = y_λ(q_0)·χ^λ_q(β_⁴He) over the full 77 partitions of 12 (canonical word atom_braid_word_3A(2,2), 50 dps Hoefsmit), and forms the two-row stratum ratio |Σ_{λ∈Λ²(12)} c_λ| / |tr_M|, which is exactly 1 under the canonical weights (every partition with three or more rows contributes 0), as prop:he4-two-row-dominance states. Also records the signed share of each two-row block and the top-5 cumulative.",
   "contentBlock": "prop:he4-two-row-dominance",
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",

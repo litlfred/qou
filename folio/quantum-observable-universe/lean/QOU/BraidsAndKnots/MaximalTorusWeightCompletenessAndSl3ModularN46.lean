@@ -1689,4 +1689,21 @@ theorem reeb_neutral_vector_on_fundamental_strand {R : Type*} [CommRing R] [Line
     have hqp1_ne : q + 1 ≠ 0 := ne_of_gt hqp1
     exact ⟨(mul_eq_zero.mp h0).resolve_left hqip1_ne, (mul_eq_zero.mp h1).resolve_left hqp1_ne⟩
 
+/-- **The rank-2 intrinsic clock is diagonal.** Over any `[CommRing R]`,
+`U_* = E_std⁻ᵀ E_std = diag(-qi, -q)` entrywise. -/
+theorem stdIntrinsicClock2_eq_diag {R : Type*} [CommRing R] (q qi : R) :
+    stdIntrinsicClock2 q qi 0 0 = -qi ∧ stdIntrinsicClock2 q qi 0 1 = 0 ∧
+      stdIntrinsicClock2 q qi 1 0 = 0 ∧ stdIntrinsicClock2 q qi 1 1 = -q := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    (simp [stdIntrinsicClock2, op2Mul, op2Trans, stdClockE2, stdClockE2Inv]; try ring)
+
+/-- **The rank-3 companion clock fixes `v₀ = (1, 1, 1)ᵀ` over any commutative ring.**
+`U_* v₀ = v₀` for `U_* = E⁻ᵀ E` of the companion form, with no order hypothesis. -/
+theorem companionIntrinsicClock3_fixes_v0 {R : Type*} [CommRing R] (q qi : R) :
+    op3Act (companionIntrinsicClock3 q qi) companionFixedVec = companionFixedVec := by
+  funext i
+  fin_cases i <;>
+    (simp [op3Act, companionIntrinsicClock3, op3Mul, op3Trans, sum3,
+      companionE, companionEInv, companionFixedVec]; try ring)
+
 end QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46

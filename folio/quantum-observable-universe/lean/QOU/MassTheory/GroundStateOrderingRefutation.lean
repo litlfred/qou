@@ -110,17 +110,41 @@ namespace QOU.MassTheory.GroundStateOrderingRefutation
 
 section Vieta
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-- `q` and `-q⁻¹` are exactly the roots of the characteristic polynomial
 `X² - hX - 1` of the corpus transfer matrix `S = ![![h,1],![1,0]]`, where
-`h = q - q⁻¹`.  This is what collapses `M_i` to `α • 1 + β • S` and hence
-gives the two-term readout `V̂ = c₊μ₊ + c₋μ₋`. -/
+`h = q - q⁻¹`, over any commutative ring in which `q` is a unit.  This is what
+collapses `M_i` to `α • 1 + β • S` and hence gives the two-term readout
+`V̂ = c₊μ₊ + c₋μ₋`. -/
+theorem transferEigen_isRootR {q x : R} (hq : IsUnit q) (hx : x = q ∨ x = -ri q) :
+    x ^ 2 - (q - ri q) * x - 1 = 0 := by
+  have e := Ring.mul_inverse_cancel q hq
+  rcases hx with rfl | rfl
+  · linear_combination e
+  · linear_combination e
+
+/-- …and the right product, `λ₊ · λ₋ = -1` — the `det S = -1` conjunct of
+`QOU.ParticleInteractions.ground_state_ordering`, over any commutative ring. -/
+theorem transferEigen_vietaR (q : R) (hq : IsUnit q) :
+    q * -ri q = -1 := by
+  linear_combination (-1 : R) * Ring.mul_inverse_cancel q hq
+
+end Vieta
+
+/-! ### Field forms of the Vieta pair -/
+
+section VietaField
+
+variable {R : Type*} [Field R]
+
+/-- Field form of `transferEigen_isRootR`. -/
 theorem transferEigen_isRoot {q x : R} (hq : q ≠ 0) (hx : x = q ∨ x = -q⁻¹) :
     x ^ 2 - (q - q⁻¹) * x - 1 = 0 := by
-  rcases hx with rfl | rfl
-  · field_simp; ring
-  · field_simp; ring
+  simpa only [Ring.inverse_eq_inv] using
+    transferEigen_isRootR (isUnit_iff_ne_zero.mpr hq) (by simpa only [Ring.inverse_eq_inv] using hx)
 
 /-- …and the right product, `λ₊ · λ₋ = -1` — the `det S = -1` conjunct of
 `QOU.ParticleInteractions.ground_state_ordering`.  This is the **only**
@@ -128,10 +152,9 @@ conjunct of that proposition that survives; the two ordering conjuncts are
 refuted by `sorted_lt_prescribed_A5`. -/
 theorem transferEigen_vieta (q : R) (hq : q ≠ 0) :
     q * -q⁻¹ = -1 := by
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-1) * (mul_inv_cancel₀ hq)
+  simpa only [Ring.inverse_eq_inv] using transferEigen_vietaR q (isUnit_iff_ne_zero.mpr hq)
 
-end Vieta
+end VietaField
 
 /-! ### The readout weights, generic in the Markov parameter `z` -/
 

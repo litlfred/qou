@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
     "papers/quantum-observable-universe/blocks/def-yekutieli-lifting-condition",
+    "papers/quantum-observable-universe/blocks/rem-yekutieli-lifting-condition-cases",
     "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes"
   ],
   "text": "yekutieli-lifting-proof.md",

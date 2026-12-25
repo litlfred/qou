@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/vortex-filament-q-laplacian",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/vortex-filament-q-laplacian"
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/vortex-filament-q-laplacian",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/vortex-filament-q-laplacian"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
