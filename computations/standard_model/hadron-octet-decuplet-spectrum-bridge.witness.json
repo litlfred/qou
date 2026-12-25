@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T23:40:07.415681+00:00",
-  "commitSha": "1f1b82b97d0c3ab5682bc36d442499ff67cd0548",
+  "computedAt": "2026-12-25T10:16:19.607053+00:00",
+  "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "assertions": [
     {
       "name": "Stage-T2 Sakharov-Zeldovich, GMO, and Lipkin-Federman-Rubinstein exact residuals across all arms",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 43,
   "computation": "hadron-octet-decuplet-spectrum-bridge",
   "scriptFile": "hadron_octet_decuplet_spectrum_bridge_probe.py",
-  "scriptHash": "66b9120d4a21",
-  "scriptCommitSha": "1f1b82b97d0c3ab5682bc36d442499ff67cd0548",
+  "scriptHash": "0e06bd4dca8b",
+  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -368,7 +368,15 @@
       "max_abs_diff_hqet": "4.88003175152e-91",
       "max_abs_diff_overall": "4.99999999999e-87"
     },
-    "elapsed_ms": 26
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative PDG 2024 hadron masses and hyperfine splittings isolated strictly for post-hoc comparison; never fed into QOU predictions.",
+      "authoritative_sources": [
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): baryon octet (N, Lambda, Sigma, Xi) and decuplet (Delta, Sigma*, Xi*, Omega) masses",
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): vector-pseudoscalar meson pairs (rho/pi, K*/K, D*/D, B*/B, J/psi/eta_c, Upsilon/eta_b)"
+      ]
+    },
+    "elapsed_ms": 88
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

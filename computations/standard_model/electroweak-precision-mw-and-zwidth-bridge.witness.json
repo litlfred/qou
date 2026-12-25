@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:09:51.082144+00:00",
-  "commitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "computedAt": "2026-12-25T09:32:21.882398+00:00",
+  "commitSha": "887d1a17095146354704c88c92b336d3557e13d8",
   "assertions": [
     {
       "name": "sympy_stage_t2_zero_defects",
@@ -150,11 +150,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 74,
+  "durationMs": 2013,
   "computation": "electroweak-precision-mw-and-zwidth-bridge",
   "scriptFile": "electroweak_precision_mw_and_zwidth_bridge_probe.py",
-  "scriptHash": "81dff4889cc9",
-  "scriptCommitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "scriptHash": "3514c96bb96c",
+  "scriptCommitSha": "887d1a17095146354704c88c92b336d3557e13d8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -189,6 +189,15 @@
     "fitted_parameters": 0,
     "selected": "none",
     "lean_module": "QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge",
+    "qou_substrate_electroweak_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+      "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+      "pillars_used": [
+        "Pillar1_Fermi_VA_EW_Radiative",
+        "Pillar4_ZPole_Neutral_Current"
+      ]
+    },
     "sympy_stage_t2_defects": {
       "sirlin_discriminant_defect": 0,
       "sirlin_difference_defect": 0,

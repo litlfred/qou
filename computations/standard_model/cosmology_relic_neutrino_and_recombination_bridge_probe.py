@@ -39,6 +39,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from flint import arb, ctx
+import mpmath as mp
 import sympy as sp
 
 THIS = Path(__file__).resolve()
@@ -252,7 +253,8 @@ def main() -> None:
         (REPO_ROOT / "computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json").read_text()
     )
 
-    q0 = arb(str(q_at(105)))
+    with mp.workdps(105):
+        q0 = arb(mp.nstr(q_at(105), 105))
     alpha_inv = arb(w_met["data"]["qou_inputs_85dps"]["alpha_inv_formC"])
     alpha = arb(1) / alpha_inv
     me_kg = arb(w_met["data"]["formC_em_vacuum_and_metrology_ladder_85dps"]["m_e_from_Rinf_formC_kg"])
@@ -621,11 +623,47 @@ def main() -> None:
         tolerance="0.00050",
         source="105-dps 100 theta_* = 1.040760 (-0.032% / -1.10 sigma vs Planck 2018 1.04109 +/- 0.00030)",
     )
+    # 21. Cross-certify against F29 Wave-15 pure-QOU substrate bridge witness
+    w_sub = json.loads(
+        (REPO_ROOT / "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json").read_text(
+            encoding="utf-8"
+        )
+    )["data"]
+    sub_p3 = w_sub["pillar3_relic_neutrino_entropy_85dps"]
+    f29_w15_max_rel_err = max(
+        abs(q0 - arb(w_sub["qou_pure_substrate_constants_85dps"]["q0_proton_pin"])) / q0,
+        abs(T_nu_over_T_g - arb(sub_p3["T_nu_over_T_gamma"])) / T_nu_over_T_g,
+        abs(r4 - arb(sub_p3["r4_T_ratio_fourth_power"])) / r4,
+        abs(g_rad_3 - arb(sub_p3["g_star_rad_Neff_3"])) / g_rad_3,
+        abs(g_rad_3044 - arb(sub_p3["g_star_rad_Neff_3p044"])) / g_rad_3044,
+        abs(T_nu0 - arb(sub_p3["f27_evaluated_T_nu0_at_external_2p72548K"])) / T_nu0,
+    )
+    wb.add_assertion(
+        name="f29_wave15_substrate_bridge_cross_check_below_1e_minus_80",
+        computed=fmt_arb(f29_w15_max_rel_err, 20),
+        expected="0",
+        tolerance="1e-80",
+        source="QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge (F29 Wave-15 substrate cross-check)",
+    )
 
     wb.add_data("q0Anchor", "proton-pinned q_0 (105-dps internal flint.arb; 85-dps witness output)")
     wb.add_data("fitted_parameters", 0)
     wb.add_data("selected", "none")
     wb.add_data("lean_module", "QOU.StandardModel.CosmologyRelicNeutrinoAndRecombinationBridge")
+    wb.add_data("substrate_derivation_lean_module", "QOU.StandardModel.QOUSubstrateGRInflationCosmologyBridge")
+    wb.add_data(
+        "f29_wave15_substrate_bridge",
+        "computations/standard_model/qou-substrate-gr-inflation-cosmology-bridge.witness.json",
+    )
+    wb.add_data("f29_wave15_substrate_max_rel_err", fmt_arb(f29_w15_max_rel_err, 20))
+    wb.add_data(
+        "f26_gravity_scale_boundary_status",
+        "OPEN external gravity-scale input (Newton constant G_N & M_Pl); NEVER fake-derived",
+    )
+    wb.add_data(
+        "f27_cosmic_epoch_boundary_status",
+        "OPEN external cosmic-epoch inputs (CMB monopole temperature, Hubble parameter, baryon & CDM densities); NEVER fake-derived",
+    )
     wb.add_data("sympy_stage_t2_defects", sympy_defects)
 
     wb.add_data(

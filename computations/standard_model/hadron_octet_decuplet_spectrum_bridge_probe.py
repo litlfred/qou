@@ -587,6 +587,14 @@ def main() -> int:
             "max_abs_diff_hqet": fmt12(hqet_flint_diff),
             "max_abs_diff_overall": fmt12(max_flint_diff),
         },
+        "comparison_boundary_experimental": {
+            "role": "experimental_comparison_target_only",
+            "note": "Authoritative PDG 2024 hadron masses and hyperfine splittings isolated strictly for post-hoc comparison; never fed into QOU predictions.",
+            "authoritative_sources": [
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): baryon octet (N, Lambda, Sigma, Xi) and decuplet (Delta, Sigma*, Xi*, Omega) masses",
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): vector-pseudoscalar meson pairs (rho/pi, K*/K, D*/D, B*/B, J/psi/eta_c, Upsilon/eta_b)",
+            ],
+        },
         "elapsed_ms": elapsed_ms,
     }
 

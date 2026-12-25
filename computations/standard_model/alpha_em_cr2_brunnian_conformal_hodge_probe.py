@@ -443,6 +443,27 @@ def main() -> int:
             )
         for key, val in payload.items():
             wb.add_data(key, val)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (2026-12-25): published experimental metrology recorded strictly for zero-fit comparison; NEVER fitted or asserted as model input.",
+                "benchmarks": {
+                    "alpha_em_inv_0": {
+                        "value": "137.035999177",
+                        "uncertainty": "0.000000021",
+                        "unit": "dimensionless",
+                        "citation": "CODATA 2022 (Tiesinga et al., Rev. Mod. Phys. / NIST)",
+                    },
+                    "m_p_over_m_e": {
+                        "value": "1836.152673426",
+                        "uncertainty": "0.000000032",
+                        "unit": "dimensionless",
+                        "citation": "CODATA 2022 (Tiesinga et al., NIST)",
+                    },
+                },
+            },
+        )
         out_path = Path(wb.save({"q0Anchor": "proton", "q0Value": q0_85_str}))
         out_path.chmod(0o644)
         print(f"Wrote witness: {out_path.relative_to(_ROOT)}")

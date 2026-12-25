@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T21:34:21.424010+00:00",
-  "commitSha": "20e644de87dffd90c13af4d44530add1709440db",
+  "computedAt": "2026-12-25T10:13:58.888458+00:00",
+  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "assertions": [
     {
       "name": "Ribbon vs asymmetric Iwahori-Hecke third-order bridge residual",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 56,
+  "durationMs": 77,
   "computation": "bring-curve-ckm-closure",
   "scriptFile": "bring_curve_ckm_closure_probe.py",
-  "scriptHash": "a3677fe3a17f",
-  "scriptCommitSha": "20e644de87dffd90c13af4d44530add1709440db",
+  "scriptHash": "1f73f859c8fb",
+  "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -1448,6 +1448,157 @@
         "J_CP_ball": "[3.002788714878490813557207100152229225702368578024413916332301313250057361280274802401334286912e-5 +/- 1.56e-99]"
       },
       "max_abs_diff_vs_mpmath": "4.863381270182317915500829004978300234609502089645206784230494829873157367359222224918e-86"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: PDG 2024 direct and global-fit CKM targets are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "direct_V_ud": {
+          "value": "0.97373",
+          "uncertainty": "0.00031",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (direct measurement)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "direct_V_us": {
+          "value": "0.22431",
+          "uncertainty": "0.00085",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (direct measurement)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_ud": {
+          "value": "0.97435",
+          "uncertainty": "0.00016",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_us": {
+          "value": "0.22501",
+          "uncertainty": "0.00068",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_ub": {
+          "value": "0.003732",
+          "uncertainty": "9.0e-5",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_cd": {
+          "value": "0.22487",
+          "uncertainty": "0.00068",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_cs": {
+          "value": "0.97349",
+          "uncertainty": "0.00016",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_cb": {
+          "value": "0.04183",
+          "uncertainty": "0.00079",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_td": {
+          "value": "0.00858",
+          "uncertainty": "0.00019",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_ts": {
+          "value": "0.04111",
+          "uncertainty": "0.00077",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_tb": {
+          "value": "0.999118",
+          "uncertainty": "3.4e-5",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_V_ub_over_V_cb": {
+          "value": "0.0892",
+          "uncertainty": "0.0022",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_J_CP": {
+          "value": "3.08e-5",
+          "uncertainty": "1.5e-6",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_alpha_deg": {
+          "value": "85.2",
+          "uncertainty": "4.8",
+          "units": "deg",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_beta_deg": {
+          "value": "22.2",
+          "uncertainty": "0.7",
+          "units": "deg",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_gamma_deg": {
+          "value": "65.6",
+          "uncertainty": "1.5",
+          "units": "deg",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_delta_CKM_deg": {
+          "value": "65.6",
+          "uncertainty": "1.5",
+          "units": "deg",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "global_fit_sin_2beta": {
+          "value": "0.699",
+          "uncertainty": "0.017",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 (global CKM unitarity fit)",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 12 (CKM Quark-Mixing Matrix), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

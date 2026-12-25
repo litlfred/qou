@@ -314,7 +314,7 @@ def main() -> None:
     drho_qcd3 = -drho_1 * arb("14.594") * ((alpha_s_mt / pi) ** 2)
     drho_tot = drho_1 + drho_qcd2 + drho_qcd3
 
-    # 5. Arm 1: Pure-QOU analytical Sirlin + Marciano-Sirlin (1980) vertex/box + 2L/3L QCD Delta rho + 1L Higgs log
+    # 5. Arm 1: Pure-QOU analytical Sirlin + 1-loop EW vertex/box (QOUSubstrateElectroweakContinuumBridge) + 2L/3L QCD Delta rho + 1L Higgs log
     MW_1L = arb("80.35")
     for _ in range(45):
         cW2_1L = (MW_1L / M_Z) ** 2
@@ -583,6 +583,12 @@ def main() -> None:
     wb.add_data("fitted_parameters", 0)
     wb.add_data("selected", "none")
     wb.add_data("lean_module", "QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge")
+    wb.add_data("qou_substrate_electroweak_continuum_bridge", {
+        "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+        "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+        "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+        "pillars_used": ["Pillar1_Fermi_VA_EW_Radiative", "Pillar4_ZPole_Neutral_Current"],
+    })
     wb.add_data("sympy_stage_t2_defects", sym_defects)
 
     wb.add_data("qou_zero_fit_inputs_85dps", {

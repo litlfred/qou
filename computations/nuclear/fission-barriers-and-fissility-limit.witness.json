@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T01:19:31.802137+00:00",
-  "commitSha": "03f86440ba97b7690441f01a1315e43b3f71f571",
+  "computedAt": "2026-12-25T10:25:56.563198+00:00",
+  "commitSha": "4bbf3c70de1a441ee00dcf6a1ea89e3c4a2f0fa0",
   "assertions": [
     {
       "name": "bohr_wheeler_saddle_and_sw4_cleared_identities_lt_1e80",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 38,
+  "durationMs": 20,
   "computation": "fission-barriers-and-fissility-limit",
   "scriptFile": "fission_barriers_and_fissility_limit_probe.py",
-  "scriptHash": "c32b4b610e88",
-  "scriptCommitSha": "03f86440ba97b7690441f01a1315e43b3f71f571",
+  "scriptHash": "44a1e7e9adc6",
+  "scriptCommitSha": "4bbf3c70de1a441ee00dcf6a1ea89e3c4a2f0fa0",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -132,7 +132,7 @@
     "work_dps": 95,
     "flint_dps": 105,
     "output_dps": 85,
-    "duration_ms": 84420,
+    "duration_ms": 94586,
     "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
     "lean_module": "QOU.Nuclear.FissionBarriersAndFissilityLimit"
   },
@@ -588,6 +588,110 @@
       "doubly_magic_310_126_supercritical_both_arms_and_clears_5MeV_shell_barrier": true,
       "superheavy_N184_ordering_310_126_strictly_dominates_304_120_and_298Fl": true,
       "fissility_ordering_232Th_lt_238U_lt_252Cf_and_LDM_barrier_antitone": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published RIPL-3 empirical actinide fission barriers and synthesized superheavy nucleus benchmarks isolated for post-prediction comparison only (Owner Ruling #23); never fitted or consumed inside QOU predictions.",
+      "authoritative_datasets": [
+        "RIPL-3 IAEA Reference Input Parameter Library (Capote et al., Nucl. Data Sheets 110, 3107, 2009; Smirenkin 1993)",
+        "ENSDF / NNDC / AME2020 / NUBASE2020 nuclear evaluations",
+        "Superheavy 294Og synthesis (Oganessian et al., PRC 74, 044602, 2006)"
+      ],
+      "actinide_fission_barriers_MeV": {
+        "232Th": {
+          "Z": 90,
+          "N": 142,
+          "A": 232,
+          "B_f_exp_MeV": "6.20",
+          "typical_eval_unc_MeV": "0.30",
+          "citation": "RIPL-3 outer/inner max (Capote et al. NDS 110, 2009)",
+          "role": "experimental_comparison_target_only"
+        },
+        "235U": {
+          "Z": 92,
+          "N": 143,
+          "A": 235,
+          "B_f_exp_MeV": "5.70",
+          "typical_eval_unc_MeV": "0.30",
+          "citation": "RIPL-3 inner barrier (Capote et al. NDS 110, 2009)",
+          "role": "experimental_comparison_target_only"
+        },
+        "238U": {
+          "Z": 92,
+          "N": 146,
+          "A": 238,
+          "B_f_exp_MeV": "6.00",
+          "typical_eval_unc_MeV": "0.30",
+          "citation": "RIPL-3 inner/outer barrier (Capote et al. NDS 110, 2009)",
+          "role": "experimental_comparison_target_only"
+        },
+        "239Pu": {
+          "Z": 94,
+          "N": 145,
+          "A": 239,
+          "B_f_exp_MeV": "6.05",
+          "typical_eval_unc_MeV": "0.30",
+          "citation": "RIPL-3 inner barrier (Capote et al. NDS 110, 2009)",
+          "role": "experimental_comparison_target_only"
+        },
+        "240Pu": {
+          "Z": 94,
+          "N": 146,
+          "A": 240,
+          "B_f_exp_MeV": "5.95",
+          "typical_eval_unc_MeV": "0.30",
+          "citation": "RIPL-3 inner barrier (Capote et al. NDS 110, 2009)",
+          "role": "experimental_comparison_target_only"
+        },
+        "248Cm": {
+          "Z": 96,
+          "N": 152,
+          "A": 248,
+          "B_f_exp_MeV": "5.70",
+          "typical_eval_unc_MeV": "0.30",
+          "citation": "RIPL-3 inner barrier (Capote et al. NDS 110, 2009)",
+          "role": "experimental_comparison_target_only"
+        },
+        "252Cf": {
+          "Z": 98,
+          "N": 154,
+          "A": 252,
+          "B_f_exp_MeV": "5.30",
+          "typical_eval_unc_MeV": "0.30",
+          "citation": "RIPL-3 inner barrier (Capote et al. NDS 110, 2009)",
+          "role": "experimental_comparison_target_only"
+        }
+      },
+      "superheavy_reference_targets": {
+        "294Og": {
+          "Z": 118,
+          "N": 176,
+          "A": 294,
+          "citation": "Heaviest synthesized element (Oganessian et al. PRC 74, 2006)",
+          "role": "experimental_comparison_target_only"
+        },
+        "298Fl": {
+          "Z": 114,
+          "N": 184,
+          "A": 298,
+          "citation": "Z = 114, N = 184 candidate island center",
+          "role": "experimental_comparison_target_only"
+        },
+        "304[120]": {
+          "Z": 120,
+          "N": 184,
+          "A": 304,
+          "citation": "Z = 120, N = 184 candidate (excluded as spherical magic in PR #18936)",
+          "role": "experimental_comparison_target_only"
+        },
+        "310[126]": {
+          "Z": 126,
+          "N": 184,
+          "A": 310,
+          "citation": "Z = 126, N = 184 QOU doubly magic island center (PR #18936/#18953)",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

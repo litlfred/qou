@@ -602,6 +602,45 @@ def main() -> int:
             source="QOU.Nuclear.FissionBarriersAndFissilityLimit Wave-7 zero-fit check",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": (
+                "Authoritative published RIPL-3 empirical actinide fission barriers and synthesized "
+                "superheavy nucleus benchmarks isolated for post-prediction comparison only "
+                "(Owner Ruling #23); never fitted or consumed inside QOU predictions."
+            ),
+            "authoritative_datasets": [
+                "RIPL-3 IAEA Reference Input Parameter Library (Capote et al., Nucl. Data Sheets 110, 3107, 2009; Smirenkin 1993)",
+                "ENSDF / NNDC / AME2020 / NUBASE2020 nuclear evaluations",
+                "Superheavy 294Og synthesis (Oganessian et al., PRC 74, 044602, 2006)",
+            ],
+            "actinide_fission_barriers_MeV": {
+                name: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "B_f_exp_MeV": exp_s,
+                    "typical_eval_unc_MeV": "0.30",
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for name, z_i, n_i, exp_s, ref_s in ACTINIDE_BENCHMARKS
+            },
+            "superheavy_reference_targets": {
+                name: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for name, z_i, n_i, ref_s in SUPERHEAVY_TARGETS
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(q0_a)})
     print(f"Wrote {out_path} in {t_ms} ms (allPassed={all(a.passed for a in wb.assertions)})")
     print(

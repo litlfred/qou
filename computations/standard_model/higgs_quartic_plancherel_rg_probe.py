@@ -1117,6 +1117,76 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        _pdg24_cit = (
+            "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+            "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+        )
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: PDG 2024 / LHC Run-2 Higgs, top, and electroweak benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "m_H_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mh_gev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_mh_unc_gev"],
+                        "units": "GeV",
+                        "dataset": "PDG 2024 / LHC Run-2 (ATLAS+CMS combination)",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "v_ew_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_vew_gev"],
+                        "uncertainty": "0.00006",
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_t_pole_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_mt_pole_unc_gev"],
+                        "units": "GeV",
+                        "dataset": "PDG 2024 / LHC+Tevatron",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_W_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mw_gev"],
+                        "uncertainty": "0.0133",
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_Z_gev": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_mz_gev"],
+                        "uncertainty": "0.0021",
+                        "units": "GeV",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "alpha_s_MZ": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_alpha_s_mz"],
+                        "uncertainty": COMPARISON_BOUNDARY["pdg2024_alpha_s_mz_unc"],
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "sin2_thetaW_msbar_MZ": {
+                        "value": COMPARISON_BOUNDARY["pdg2024_sin2_msbar_mz"],
+                        "uncertainty": "0.00004",
+                        "units": "dimensionless",
+                        "dataset": "PDG 2024",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         md_path = out_dir / "higgs-quartic-plancherel-rg.md"
         _write_markdown_summary(md_path, data, assertions)

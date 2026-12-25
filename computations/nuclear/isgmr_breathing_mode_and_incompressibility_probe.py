@@ -597,6 +597,54 @@ def main() -> int:
             source="QOU.Nuclear.ISGMRBreathingModeAndIncompressibilityBridge Wave-14 zero-fit check",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": (
+                "Authoritative published TAMU/RCNP ISGMR breathing-mode centroids, ISGQR centroids, "
+                "and RCNP Osaka 112..124Sn isotopic-chain centroids isolated for post-prediction "
+                "comparison only (Owner Ruling #23); never fitted or consumed inside QOU predictions."
+            ),
+            "authoritative_datasets": [
+                "RCNP / TAMU ISGMR & ISGQR compilation (Youngblood et al., PRL 82, 691, 1999; PRC 63, 067301, 2001; PRC 69, 034315, 2004; Patel et al., PLB 735, 387, 2014; Gupta et al., PRC 93, 044324, 2016; Garg & Colo, PPNP 101, 55, 2018)",
+                "RCNP Osaka Tin isotopic chain 112..124Sn (Li et al., PRL 99, 162503, 2007; PRC 81, 034309, 2010)",
+            ],
+            "spherical_isgmr_and_isgqr_MeV": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "E_ISGMR_exp_MeV": gmr_s,
+                    "E_ISGMR_unc_MeV": gmr_u,
+                    "E_ISGQR_exp_MeV": gqr_s,
+                    "E_ISGQR_unc_MeV": gqr_u,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, gmr_s, gmr_u, gqr_s, gqr_u, ref_s in SPHERICAL_BENCHMARKS_4
+            },
+            "rcnp_sn_isotopic_chain_MeV": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "E_ISGMR_exp_MeV": gmr_s,
+                    "E_ISGMR_unc_MeV": gmr_u,
+                    "citation": "Li et al., PRL 99, 162503 (2007); PRC 81, 034309 (2010)",
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, gmr_s, gmr_u in SN_CHAIN_7
+            },
+            "rcnp_extracted_K_tau_MeV": {
+                "value": "-550",
+                "uncertainty": "100",
+                "citation": "Li et al., PRL 99, 162503 (2007)",
+                "role": "experimental_comparison_target_only",
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(q0_a)})
     print(f"Wrote {out_path} in {t_ms} ms (allPassed={all(a.passed for a in wb.assertions)})")
     print(f"mp_diff_m1_pb={_fmt_arb(mp_diff_m1_pb, 6)}, max_stage_t2_resid={_fmt_arb(max_stage_t2_resid, 6)}")

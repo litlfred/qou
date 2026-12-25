@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-23T09:16:04.399320+00:00",
-  "commitSha": "4e4e70b88fac3f9701f961d6aed42f1265865bb8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:15:57.515330+00:00",
+  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_zero_defect",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 74,
   "computation": "strong-coupling-upward-rg-audit",
   "scriptFile": "strong_coupling_upward_rg_probe.py",
-  "scriptHash": "c519c31a479c",
-  "scriptCommitSha": "f2dd46a88616d864a8d745849d4c1c3f1fa7dea0",
+  "scriptHash": "330ce8b18fc9",
+  "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -66,11 +66,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -315,6 +315,69 @@
       "pdg2024_mb_msbar_mev": "4183",
       "pdg2024_MZ_mev": "91187.6",
       "pdg2024_mtau_mev": "1776.86"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: PDG 2024 strong-coupling/threshold benchmarks and FLAG 2021 lattice Lambda_MSbar^(3) are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "alpha_s_MZ": {
+          "value": "0.1180",
+          "uncertainty": "0.0009",
+          "units": "dimensionless",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "alpha_s_mtau": {
+          "value": "0.325",
+          "uncertainty": "0.015",
+          "units": "dimensionless",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "lambda_msbar_nf3_mev": {
+          "value": "332",
+          "uncertainty": "17",
+          "units": "MeV",
+          "dataset": "FLAG 2021 (Nf=3 lattice QCD average)",
+          "citation": "Y. Aoki et al. (Flavour Lattice Averaging Group - FLAG), FLAG Review 2021, Eur. Phys. J. C 82, 869 (2022), arXiv:2111.09849, DOI:10.1140/epjc/s10052-022-10536-1",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_c_msbar_mev": {
+          "value": "1273",
+          "uncertainty": "4.6",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_b_msbar_mev": {
+          "value": "4183",
+          "uncertainty": "7",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "M_Z_mev": {
+          "value": "91187.6",
+          "uncertainty": "2.1",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "m_tau_mev": {
+          "value": "1776.86",
+          "uncertainty": "0.12",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), Sec. 9 (Quantum Chromodynamics), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

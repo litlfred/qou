@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T23:18:16.773870+00:00",
-  "commitSha": "4cb7d36e833c62db0d3a0630a141885216b204b0",
+  "computedAt": "2026-12-25T10:15:00.263113+00:00",
+  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "assertions": [
     {
       "name": "Exact 3x3 Unitarity Triangle closure |S_u + S_c + S_t| across all Wave-15 arms",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 62,
   "computation": "bring-curve-cp-and-heavy-quark-bridge",
   "scriptFile": "bring_curve_cp_and_heavy_quark_bridge_probe.py",
-  "scriptHash": "ed9d51726b83",
-  "scriptCommitSha": "4cb7d36e833c62db0d3a0630a141885216b204b0",
+  "scriptHash": "1903f9ac6be7",
+  "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -791,7 +791,190 @@
       "max_abs_diff_heavy_quarks": "3.32167858731e-89",
       "max_abs_diff_overall": "3.32167858731e-89"
     },
-    "elapsed_ms": 69
+    "elapsed_ms": 128,
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: PDG 2024 CKM CP and quark-mass benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "ckm_V_ud_fit": {
+          "value": "0.97435",
+          "uncertainty": "0.00016",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_us_fit": {
+          "value": "0.22501",
+          "uncertainty": "0.00068",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_ub_dir": {
+          "value": "0.00382",
+          "uncertainty": "0.0002",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_ub_fit": {
+          "value": "0.003732",
+          "uncertainty": "9.0e-5",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_cb_dir": {
+          "value": "0.0411",
+          "uncertainty": "0.0012",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_cb_fit": {
+          "value": "0.04183",
+          "uncertainty": "0.00079",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_td_fit": {
+          "value": "0.00858",
+          "uncertainty": "0.00019",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_ts_dir": {
+          "value": "0.0415",
+          "uncertainty": "0.0009",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_ts_fit": {
+          "value": "0.04111",
+          "uncertainty": "0.00077",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_V_td_over_V_ts": {
+          "value": "0.207",
+          "uncertainty": "0.0032",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_J_CP": {
+          "value": "3.12e-5",
+          "uncertainty": "1.3e-6",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_rho_bar": {
+          "value": "0.159",
+          "uncertainty": "0.01",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_eta_bar": {
+          "value": "0.348",
+          "uncertainty": "0.01",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_sin_2beta": {
+          "value": "0.708",
+          "uncertainty": "0.011",
+          "units": "dimensionless",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_gamma_deg": {
+          "value": "65.6",
+          "uncertainty": "2.7",
+          "units": "deg",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "ckm_alpha_deg_fit": {
+          "value": "92.2",
+          "uncertainty": "1.6",
+          "units": "deg",
+          "dataset": "PDG 2024 / HFLAV 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "quark_mt_pole_gev": {
+          "value": "172.57",
+          "uncertainty": "0.29",
+          "units": "GeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "quark_mt_msbar_gev": {
+          "value": "162.5",
+          "uncertainty": "1.5",
+          "units": "GeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "quark_mb_msbar_gev": {
+          "value": "4.183",
+          "uncertainty": "0.007",
+          "units": "GeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "quark_mc_msbar_gev": {
+          "value": "1.273",
+          "uncertainty": "0.0046",
+          "units": "GeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "quark_ms_2gev_mev": {
+          "value": "93.5",
+          "uncertainty": "0.8",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "quark_md_2gev_mev": {
+          "value": "4.7",
+          "uncertainty": "0.07",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"

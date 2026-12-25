@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T00:39:29.156778+00:00",
-  "commitSha": "af59b24a9265933ba9c90b14c63b370ce4f5c5d9",
+  "computedAt": "2026-12-25T09:50:13.363168+00:00",
+  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
   "assertions": [
     {
       "name": "symbolic_verification_zero_defects",
@@ -82,15 +82,15 @@
       "expected": "7.926",
       "passed": true,
       "tolerance": "0.20",
-      "source": "Zero-fit exact closed-form Gamma(K_L^0 -> pi+- e-+ nu) [10^6 s^-1] with KSRF+GMO VMD + S_EW vs PDG 2024 7.926(39)"
+      "source": "Zero-fit exact closed-form Gamma(K_L^0 -> pi+- e-+ nu) [10^6 s^-1] with QOU chiral-VMD+GMO + S_EW vs PDG 2024 7.926(39)"
     }
   ],
   "allPassed": true,
-  "durationMs": 1718,
+  "durationMs": 97,
   "computation": "hyperon-kl3-cabibbo-bridge",
   "scriptFile": "hyperon_kl3_cabibbo_bridge_probe.py",
-  "scriptHash": "8890b9767c5c",
-  "scriptCommitSha": "af59b24a9265933ba9c90b14c63b370ce4f5c5d9",
+  "scriptHash": "3e7afea02b9f",
+  "scriptCommitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -113,7 +113,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/hyperon_kl3_cabibbo_bridge_probe.py"
   },
-  "description": "85-dps certified flint.arb proton-pinned zero-fit witness for Cabibbo semileptonic hyperon decays and K_{l3} Ademollo-Gatto protection (Gap #8 Wave 7): exact cleared Cabibbo sum rules across three zero-fit F/D arms (SU(6) 2/3, QOU Dirac cavity strange-quark quenching (2/3) Q_A(u)/Q_A(s) = 0.6267, and chiral pion-cloud soliton 5/9); exact closed-form relativistic hyperon phase space J_V(y), J_A(y) delivering Gamma(Lambda -> p e nu) = 3.149e6 s^-1 (-0.37%, -0.20 sigma) and Gamma(Xi- -> Lambda e nu) = 3.425e6 s^-1 (-0.30%, -0.05 sigma) on Wave-19 zero-fit baryon masses; Leutwyler-Roos 1-loop ChPT f_+(0) = 0.9776 (+0.81% vs FLAG 2024) and |V_{us}| f_+(0) = 0.2209 (+2.01% vs PDG 2024); and exact closed-form K_{e3} phase space I_0(r), I_1(r), I_2(r) with KSRF+GMO VMD K* slope and Sirlin S_EW giving Gamma(K_L^0 -> pi e nu) = 8.006e6 s^-1 (+1.01% vs PDG 7.926e6).",
+  "description": "85-dps certified flint.arb proton-pinned zero-fit witness for Cabibbo semileptonic hyperon decays and K_{l3} Ademollo-Gatto protection (Gap #8 Wave 7): exact cleared Cabibbo sum rules across three zero-fit F/D arms (SU(6) 2/3, QOU Dirac cavity strange-quark quenching (2/3) Q_A(u)/Q_A(s) = 0.6267, and chiral pion-cloud soliton 5/9); exact closed-form relativistic hyperon phase space J_V(y), J_A(y) delivering Gamma(Lambda -> p e nu) = 3.149e6 s^-1 (-0.37%, -0.20 sigma) and Gamma(Xi- -> Lambda e nu) = 3.425e6 s^-1 (-0.30%, -0.05 sigma) on Wave-19 zero-fit baryon masses; Leutwyler-Roos 1-loop ChPT f_+(0) = 0.9776 (+0.81% vs FLAG 2024) and |V_{us}| f_+(0) = 0.2209 (+2.01% vs PDG 2024); and exact closed-form K_{e3} phase space I_0(r), I_1(r), I_2(r) with QOU chiral-VMD+GMO K* slope and Sirlin S_EW giving Gamma(K_L^0 -> pi e nu) = 8.006e6 s^-1 (+1.01% vs PDG 7.926e6).",
   "parameters": {
     "flint_dps": 110,
     "out_dps": 85,
@@ -129,6 +129,16 @@
       "flint_dps": 110,
       "output_dps": 85,
       "lean_module": "QOU.StandardModel.HyperonAndKl3CabibboBridge",
+      "substrate_continuum_provenance": {
+        "wave": "Strangler F29 Wave 13",
+        "lean_module": "QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge",
+        "bridge_witness": "computations/standard_model/qou-substrate-flavor-chiral-continuum-bridge.witness.json",
+        "laws_certified": [
+          "cabibbo_axial_sum_rules",
+          "cabibbo_vector_clebsch_gordan_sum_rule",
+          "ademollo_gatto_second_order_cancellation"
+        ]
+      },
       "numeric_quadrature_calls": 0,
       "max_flint_arb_radius": "2.172613074e-105"
     },
@@ -379,8 +389,8 @@
       "fpi_hbar_q": {
         "label": "f_pi = hbar_{q_0} M_p = (1 - q_0^{-1}) M_p",
         "f_pi_MeV_85dps": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",
-        "m_rho_KSRF_MeV_85dps": "826.0706337852811059023903669278035558148559469251758336849144889244505666863284991016",
-        "m_Kstar_KSRF_GMO_MeV_85dps": "952.1710999891624496071896854269503291365942271274635453401848447642534443733966784555",
+        "m_rho_chiral_VMD_MeV_85dps": "826.0706337852811059023903669278035558148559469251758336849144889244505666863284991016",
+        "m_Kstar_chiral_VMD_GMO_MeV_85dps": "952.1710999891624496071896854269503291365942271274635453401848447642534443733966784555",
         "S_EW_short_distance_85dps": "1.021853057269461943656482346882711320159260503380918421564736039972875036807753045893",
         "ademollo_gatto_leutwyler_roos": {
           "H_Kpi_85dps": "-0.01430707964229951243154946367243261995179399692802209499154577883662201767733980089342",
@@ -418,8 +428,8 @@
       "fpi_GT_cav": {
         "label": "f_pi^{GT} = g_A^{(0)} M_p / (4 pi) (Borromean cavity GT scale)",
         "f_pi_MeV_85dps": "94.49798111449865155326515660368003830898516584501426391723330686818897438094892648150",
-        "m_rho_KSRF_MeV_85dps": "839.6869359680351480593794253925487351743062425541244936207585431120017853222254713100",
-        "m_Kstar_KSRF_GMO_MeV_85dps": "964.0079159880082354965805831694519582763142122012089536351885005201706235123204886097",
+        "m_rho_chiral_VMD_MeV_85dps": "839.6869359680351480593794253925487351743062425541244936207585431120017853222254713100",
+        "m_Kstar_chiral_VMD_GMO_MeV_85dps": "964.0079159880082354965805831694519582763142122012089536351885005201706235123204886097",
         "S_EW_short_distance_85dps": "1.021777106442545715472288210863576647766981371121294659282956286780549151337473956418",
         "ademollo_gatto_leutwyler_roos": {
           "H_Kpi_85dps": "-0.01384683665650342242237549902443898142161188621302213062136475374983123236461348978499",

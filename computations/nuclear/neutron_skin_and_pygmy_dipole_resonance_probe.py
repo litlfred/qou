@@ -554,6 +554,61 @@ def main() -> int:
             source="QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": (
+                "Authoritative published CREX, PREX-2, RCNP, MAMI, and GSI experimental neutron skin "
+                "thicknesses, electric dipole polarizabilities alpha_D, and Pygmy Dipole Resonance "
+                "(PDR) centroids & TRK exhaustions isolated for post-prediction comparison only "
+                "(Owner Ruling #23); never fitted or consumed inside QOU predictions."
+            ),
+            "authoritative_datasets": [
+                "CREX / PREX-2 JLab parity-violating electron scattering (Adhikari et al., PRL 126, 172502, 2021; PRL 129, 042501, 2022)",
+                "RCNP / GSI / MAMI dipole polarizability & neutron-skin evaluations (Tamii et al., PRL 107, 062502, 2011; Rossi et al., PRL 111, 242503, 2013; Tarbert et al., PRL 112, 242502, 2014; Hashimoto et al., PRC 92, 031305(R), 2015; Birkhan et al., PRL 118, 252501, 2017)",
+                "Pygmy Dipole Resonance compilations (Adrich et al., PRL 95, 132501, 2005; Wieland et al., PRL 102, 092502, 2009; Poltoratska et al., PRC 85, 041304, 2012; Savran, Aumann & Zilges, PPNP 70, 210, 2013; Bracco et al., PPNP 106, 360, 2019; Bassauer et al., PLB 810, 135804, 2020)",
+            ],
+            "neutron_skin_and_alpha_D_targets": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "Delta_r_np_exp_fm": dr_s,
+                    "Delta_r_np_unc_fm": dr_u,
+                    "alpha_D_exp_fm3": ad_s,
+                    "alpha_D_unc_fm3": ad_u,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, dr_s, dr_u, ad_s, ad_u, ref_s in SKIN_BENCHMARKS_7
+            },
+            "pb208_multi_probe_skin_targets_fm": {
+                probe_name: {
+                    "Delta_r_np_exp_fm": dr_s,
+                    "Delta_r_np_unc_fm": dr_u,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for probe_name, (dr_s, dr_u, ref_s) in PB208_MULTI_PROBES.items()
+            },
+            "pdr_centroid_and_trk_targets": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "E_PDR_exp_MeV": epdr_s,
+                    "E_PDR_unc_MeV": epdr_u,
+                    "f_TRK_exp_pct": ftrk_s,
+                    "f_TRK_unc_pct": ftrk_u,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, epdr_s, epdr_u, ftrk_s, ftrk_u, ref_s in PDR_BENCHMARKS_5
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(q0_a)})
     print(f"Wrote {out_path} in {t_ms} ms (allPassed={all(a.passed for a in wb.assertions)})")
     print(f"mp_diff={_fmt_arb(mp_crosscheck_max, 6)}, max_stage_t2_resid={_fmt_arb(max_stage_t2_resid, 6)}")
