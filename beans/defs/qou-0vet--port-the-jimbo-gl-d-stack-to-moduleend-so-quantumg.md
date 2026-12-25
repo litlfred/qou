@@ -2,13 +2,13 @@
 # qou-0vet
 $schema: bean/1.0.0
 title: Port the Jimbo gl_d stack to Module.End so QuantumGLWeightsRing drops its Matrix bridge
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - hecke-core
 created_at: 2026-12-15T15:16:59Z
-updated_at: 2026-12-15T15:16:59Z
+updated_at: 2026-12-25T14:50:00Z
 parent: qou-k4oq
 ---
 
@@ -32,3 +32,6 @@ Field-level consumers (QuantumGLHWDim, QuantumGLHWSpechtId, QuantumGLGenericFiel
 
 ## 2026-12-22 check (thread 'Prove Bragg spacing for crystals')
 Still blocked by the owner card 'Port after the Specht link': PR #14858 (S^λ ≅ seminormal Specht) is open. Not claimed.
+
+## Claim 2026-12-25
+Claimed by thread "Port the QuantumSl2 R-matrix chain to Module.End" (QOU project), after owner card 2026-12-19 03:11Z ("Yes, port the Jimbo layer"). Scope widened to the full upstream layer (TensorEmbeddingGL, QuantumGLAction, JimboGL, QuantumGLWeights, Jantzen, JimboGLWeyl), with Matrix bridges kept for the Kohno consumers. The field-level consumers were already moved to End in PRs 15738 and 15742. Plan: /mnt/project-files/base-ring-drain-2026-12-11/jimbo-layer-end-plan.md.
