@@ -97,13 +97,13 @@ structure CategoricalReebDerivation (C : Type u) [Category.{v} C]
   /-- The contact form `θ : A → 𝟙`. -/
   contact : obj ⟶ (𝟙_ C)
   /-- Multiplicativity: `φ_u ∘ μ = μ ∘ (φ_u ⊗ φ_u)`. -/
-  step_mul : ((step : obj ⟶ obj) ⊗ₘ (step : obj ⟶ obj)) ≫ mul = mul ≫ step
+  step_mul : (step.asHom ⊗ₘ step.asHom) ≫ mul = mul ≫ step.asHom
   /-- Unitality: `φ_u ∘ η = η`. -/
-  step_unit : unit ≫ step = unit
+  step_unit : unit ≫ step.asHom = unit
   /-- Invertibility: `φ_u` is a unit of `End obj`, so it is an automorphism. -/
   isUnit_step : IsUnit (step : End obj)
   /-- Normalization: the step preserves the contact form, `θ ∘ φ_u = θ`. -/
-  step_contact : step ≫ contact = contact
+  step_contact : step.asHom ≫ contact = contact
 
 namespace CategoricalReebDerivation
 
@@ -122,7 +122,7 @@ private theorem tensorHom_sub [MonoidalPreadditive C] {W X Y Z : C} (f : W ⟶ X
   rw [eq_sub_iff_add_eq, ← MonoidalPreadditive.tensor_add, sub_add_cancel]
 
 /-- The Reeb step as a morphism `φ_u : A ⟶ A`. -/
-def phi (R : CategoricalReebDerivation C) : R.obj ⟶ R.obj := R.step
+def phi (R : CategoricalReebDerivation C) : R.obj ⟶ R.obj := R.step.asHom
 
 /-- The categorical Reeb derivation `ξ_u = φ_u - id_A`. -/
 def xi (R : CategoricalReebDerivation C) : R.obj ⟶ R.obj := R.phi - 𝟙 R.obj
