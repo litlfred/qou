@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-integer-spin-rank-three-levels"
   ],
   "cites": [
-    "references/kirillov-ostrik2002"
+    "references/kirillov-ostrik2002",
+    "references/fuchs-schellekens-schweigert1996"
   ],
   "tags": [
     "eightfold-way",

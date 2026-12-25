@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fuchs-schellekens-schweigert1996",
+  "type": "article-journal",
+  "title": "A matrix $S$ for all simple current extensions",
+  "author": [
+    {
+      "family": "Fuchs",
+      "given": "Jürgen"
+    },
+    {
+      "family": "Schellekens",
+      "given": "A. N."
+    },
+    {
+      "family": "Schweigert",
+      "given": "Christoph"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "473",
+  "issue": "1-2",
+  "page": "323-366",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-th/9601078"
+}

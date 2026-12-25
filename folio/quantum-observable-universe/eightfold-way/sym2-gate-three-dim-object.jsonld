@@ -24,7 +24,7 @@
     "sym2-gate",
     "frobenius-schur"
   ],
-  "leanRef": "qou:QOU.Eightfold.Sym2GateMultiplicity.dimOfMult_ne_three_of_gate",
+  "leanRef": "qou:QOU.Eightfold.Sym2GateMultiplicity.even_dimOfMult_of_gate",
   "text": "sym2-gate-three-dim-object.md",
   "provenance": "authored"
 }

@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.EightfoldWay.FlavourLevelSelection.level_eq_seven",
   },
   uses: [],
-  cites: [],
+  cites: ["blichfeldt1917"],
   tags: ["eightfold-way", "braid-group", "conductor"],
   authorNotes: [
     { kind: "status", date: "2026-12-25", body: "KG backfill (bean qou-8imb). Sorry-free; axioms propext, Classical.choice, Quot.sound." },

@@ -13,6 +13,9 @@
   "label": "prop:primitive-braid-rep-conductor-seven",
   "kind": "proposition",
   "title": "A primitive complex three-dimensional braid representation has conductor seven",
+  "cites": [
+    "references/blichfeldt1917"
+  ],
   "tags": [
     "eightfold-way",
     "braid-group",

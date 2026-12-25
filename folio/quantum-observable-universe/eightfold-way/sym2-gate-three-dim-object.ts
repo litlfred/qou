@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:sym2-gate-three-dim-object",
   title: "No three-dimensional object of the single-fibre category passes the symmetric-square gate",
   lean: {
-    ref: "qou:QOU.Eightfold.Sym2GateMultiplicity.dimOfMult_ne_three_of_gate",
+    ref: "qou:QOU.Eightfold.Sym2GateMultiplicity.even_dimOfMult_of_gate",
   },
   uses: ["def:flavoured-quantum-observable-universe"],
   cites: ["fulton-harris1991"],
