@@ -38,3 +38,6 @@ PR #19353 (phi_k) merged. Left: heavy_isotope (owner card) and the F29 pair (for
 
 ## 2026-12-25 17:55Z
 heavy_isotope: owner card tap 17:30Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM4jT4qiYWDCeTHM8gbq1WWL) chose "Retire it to fsh-guts". Copied to fsh-guts/retired-probes/probes/ (bee33e23de); removal is PR #19429 (ready). Once it merges, only the F29 pair (kl_mumu, radiative_pion) is left, for the F-table swarm.
+
+## 2026-12-25 19:45Z
+PR #19429 (heavy_isotope retired to fsh-guts, owner tap 17:30Z) merged 17:50Z. Remaining: the two F29 producers (kl_mumu, radiative_pion), left to the N/F-table swarm.
