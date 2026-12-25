@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/sym2-gate-three-dim-object",
+    "path": "folio/quantum-observable-universe/eightfold-way/sym2-gate-three-dim-object"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "85a74b999a2e",
+          "ts": "3ca7d092a1e5",
+          "lean": "6e09d074ecc3",
+          "lean_statement": "f2d3f3e800af"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Lean covers generic q and classical dimension only (its scope says root-of-unity truncation is NOT covered); the statement drops both restrictions.",
+        "notes": "Fresh independent referee read, 2026-12-25."
+      }
+    ]
+  }
+}

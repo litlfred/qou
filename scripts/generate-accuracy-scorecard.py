@@ -142,7 +142,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/alpha-spectrum-preformation.witness.json", "§3.5a, §4 (zero-fit 30-subshell BCS S_alpha retiring hardcoded 1/20: 0.111 dex med / 0.156 dex mean RMF & 0.119 / 0.166 dex CK on canonical 6, 0.157 / 0.222 dex across 24.2 decades, conditional)"),
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
     ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.2% med & composite FNS beta half-lives, conditional)"),
-    ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s, conditional)"),
+    ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s; tau_n* uses the literature Wilkinson f_C (F25 External input), conditional)"),
     ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
@@ -166,6 +166,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json", "§3.3a, §3.4b, §3.5b, §4 (coupled 3-stage M_H2 + M_4C + M_R RG sin^2 theta_W = 0.230992, m_b = 4.17581 GeV, sqrt(Delta m^2_31) = 51.25 meV, & zero-fit Hartree-TFS neutral-atomic Q_beta 9.721%, heavy-actinide Q_alpha 6.236%, 6-emitter WKB 0.789 dex, 238U +0.428% / -0.137 dex, conditional)"),
     ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection on zero-fit N43(b)+(d) raw Thomas D_Thomas(q_0) = (q_0-1)/(4 q_0^2), shared-A-core quadratic shape relaxation + spherical variational floor, & Pauli 4N-core blocking: 2,548 binding 0.5571% med, 1,051 Q_alpha 17.931% med, 1,009 Q_beta 11.98% med from the binding table (production row) and 9.586% med / 1,013 Q_beta 9.631% med from the separate isobaric-difference formula, & 6-emitter derived-Q_alpha WKB 0.8939 dex DN / 1.3476 dex Y1, conditional)"),
     ("computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json", "§3.2c, §3.5b (conditional c1bP arm: shell and LN pairing on the Delta N <= 2 deformed oscillator levels at D_Thomas, on main's arm_4 core; conj:deformed-level-pairing-shell; production unchanged)"),
+    ("computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json", "§3.4b (c1bP two-mass Q_beta- on Z, N >= 49, arm_4 elsewhere; Selected; production unchanged)"),
     ("computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json", "§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, & K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, & A >= 210 Q_alpha 7.476% med, conditional)"),
     ("computations/probes/color-tube-extensive-channel-binding-mass.witness.json", "§3.1b (inter-nucleon colour tube, four-hinge channel, on T_d radial stars: 2,542-nuclide rest mass 0.0158 % median, selected channel)"),
     ("computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json", "§3.1a, §4 (second-order q-Chebyshev Coleman-Glashow baryon-octet isospin relation 0.0211 sigma, gamma-gamma (2,1) hook quark projection, & (q-1)^3 valuation)"),
@@ -239,7 +240,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/bring-curve-cp-and-heavy-quark-bridge.witness.json", "§3.1a, §3.4a, §4 (zero-fit Bring-curve CKM CP & Unitarity Triangle |V_td/V_ts| +0.01 sigma, |V_td| +0.08 sigma, |V_cb| +0.48 sigma, J_CP -0.86 sigma, gamma -0.50 sigma, alpha_UT -0.32 sigma, & heavy-quark 2-loop GBGS m_t^pole -0.195 sigma / m_c(m_c) +0.589 sigma F11 bridge, selected = none, conditional)"),
     ("computations/standard_model/nucleon-cloudy-bag-radii.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag nucleon axial & EM radii: r_A 0.66611 fm +0.008 sigma, M_A 1026.19 MeV +0.009 sigma, r_M^p 0.84983 fm -0.045 sigma, r_E^p & <r_E^2>_n enclosing CODATA/PDG, selected = none, conditional)"),
     ("computations/standard_model/electroweak-f6-f7-running-bridge.witness.json", "§3.3a, §4 (zero-fit two-stage custodial LR running F6 across 4 scalar cells & Bloch-B_3 Form C 1/alpha F7 15.15x collapse -2.383 sigma -> -0.157 sigma, selected = none, conditional)"),
-    ("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json", "§3.1a, §4 (zero-fit 2-loop ACFW M_W vs Plancherel torus-link 1.2 ppm coincidence & 2L EW + 3L QCD Z-boson widths Gamma_Z -0.61 sigma, Gamma_ll -0.03 sigma, R_l -0.96 sigma, selected = none, conditional)"),
+    ("computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json", "§3.1a, §4 (2-loop ACFW M_W vs Plancherel torus-link, uses measured PDG M_Z and m_tau (F22 External input), 1.2 ppm coincidence & 2L EW + 3L QCD Z-boson widths Gamma_Z -0.61 sigma, Gamma_ll -0.03 sigma, R_l -0.96 sigma, selected = none, conditional)"),
     ("computations/standard_model/lepton-gminus2-and-top-width-bridge.witness.json", "§3.3a, §4 (zero-fit 5-loop QED + 1L EW electron g-2 a_e -0.564 sigma / -0.063 ppb vs Fan 2023, muon a_mu^EW -0.007 sigma, & NNLO top width Gamma_t -0.18 sigma, selected = none, conditional)"),
     ("computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json", "§3.3a, §4 (zero-fit custodial G_F muon lifetime tau_mu +0.054 sigma / +54 ppb, 4L tau_tau +0.32 sigma, weak running sin^2 theta_W(0) +0.10 sigma, & proton weak charge Q_W(p) -0.19 sigma, selected = none, conditional)"),
     ("computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag muonic-H Lamb shift strictly enclosing CREMA -0.0024%, electronic-H Lamb shift +0.00055 sigma, & positronium o-Ps -0.218 sigma / p-Ps, selected = none, conditional)"),
@@ -251,18 +252,18 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/pion-anomaly-decays-scattering.witness.json", "§3.3a, §4 (zero-fit pion lepton universality R_{e/mu}^pi +0.098 sigma, ABJ anomaly Gamma(pi0 -> gamma gamma) -0.68 sigma, & charged-pion lifetime/radius, selected = none, conditional)"),
     ("computations/standard_model/quarkonium-spectroscopy-and-leptonic-width-bridge.witness.json", "§3.1a, §4 (zero-fit heavy quarkonium Cornell radial solver certified to 8.05e-100 across 384-bit FLINT vs mpmath, 1S cubic virial 1.99e-104, & 1P Thomas fine-structure identities, selected = none, conditional)"),
     ("computations/standard_model/kaon-decays-vector-meson-ksrf.witness.json", "§3.3a, §4 (zero-fit kaon lepton universality R_{e/mu}^K -0.65%, Cabibbo Gamma_K/Gamma_pi ratio, KSRF Gamma(rho -> pi pi), & Sakurai Gamma(rho -> e+e-), selected = none, conditional)"),
-    ("computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json", "§3.4a, §4 (zero-fit Inami-Lim neutral B-meson mixing Delta m_Bd +0.76% & rare FCNC BR(B_s -> mu+mu-) +0.51 sigma with Bring-curve CKM, selected = none, conditional)"),
+    ("computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json", "§3.4a, §4 (Inami-Lim neutral B-meson mixing, uses PDG m_B, tau_Bs, Delta m_K (F23 External input), Delta m_Bd +0.76% & rare FCNC BR(B_s -> mu+mu-) +0.51 sigma with Bring-curve CKM, selected = none, conditional)"),
     ("computations/standard_model/hyperon-kl3-cabibbo-bridge.witness.json", "§3.4a, §4 (zero-fit Dirac strange-quark axial quenching hyperon semileptonic rates Gamma(Lambda -> p e nu) -0.20 sigma & Gamma(Xi- -> Lambda e nu) -0.05 sigma, selected = none, conditional)"),
-    ("computations/standard_model/rare-kaon-kpinunu-and-bsgamma-bridge.witness.json", "§3.4a, §4 (zero-fit constructive QCD RG radiative penguin BR(B -> X_s gamma) NLO -0.24 sigma vs HFLAV-24 & rare kaon K -> pi nu nubar FCNC bridge, selected = none, conditional)"),
+    ("computations/standard_model/rare-kaon-kpinunu-and-bsgamma-bridge.witness.json", "§3.4a, §4 (constructive QCD RG radiative penguin BR(B -> X_s gamma) NLO normalised to measured BR(B -> X_c e nu) (F23 External input), -0.24 sigma vs HFLAV-24 & rare kaon K -> pi nu nubar FCNC bridge, selected = none, conditional)"),
     ("computations/standard_model/delta-omega-kstar-decays-bridge.witness.json", "§3.1a, §4 (zero-fit KSRF/VMD & large-N_c resonance decays Gamma(K* -> K pi) -0.15 sigma, Gamma(omega -> pi0 gamma) +0.57 sigma, & Gamma(Delta -> N gamma) +0.72 sigma, selected = none, conditional)"),
     ("computations/standard_model/neutrino-msw-and-majorana-bridge.witness.json", "§3.1a, §4 (zero-fit 3 solar MSW regimes pp/7Be/8B within <0.5 sigma, Daya Bay sin^2 2theta_13 +0.20 sigma, & normal-ordering Sum m_nu = 59.27 meV < 72 meV DESI-24, selected = none, conditional)"),
     ("computations/nuclear/she-alpha-chains-and-separation.witness.json", "§3.2c, §4 (zero-fit QHD-I RMF 12 superheavy Fl/Mc/Lv/Ts/Og alpha emitters 1.76% median Q_alpha error, 208Pb Delta_2n shell gap, & 2,300 measured S_2n, selected = none, conditional)"),
-    ("computations/standard_model/bbn-primordial-helium-bridge.witness.json", "§3.1a, §4 (zero-fit 2-ODE BBN freeze-out primordial 4He mass fraction Y_p = 0.24417 -0.28 sigma vs PDG-24, 583.9x collapse from R2 via Pathway A1 + unified tau_n, selected = none, conditional)"),
+    ("computations/standard_model/bbn-primordial-helium-bridge.witness.json", "§3.1a, §4 (2-ODE BBN freeze-out primordial 4He mass fraction Y_p = 0.24103 -1.32 sigma vs PDG-24 with QOU Reeb-Coester B_d and Planck eta_B (F27 External input), 583.9x collapse from R2 via Pathway A1 + unified tau_n at common AME B_d, selected = none, conditional)"),
     ("computations/nuclear/neutron-star-rmf-eos-tov-gw170817.witness.json", "§3.2c, §4 (zero-fit causal RMF neutron-star EOS & TOV solver corroborating M_max = 2.036 M_sun, R_1.4 = 12.61 km, Lambda_1.4 = 555.5 < 580 GW170817, selected = none, conditional)"),
     ("computations/nuclear/boguta-bodmer-unified-rmf.witness.json", "§3.2c, §4 (zero-fit vacuum-stable unified Boguta-Bodmer RMF simultaneously achieving 7/7 magic numbers 0 FP, K_inf = 218.5 MeV, L_sym = 54.7 MeV, M_max = 2.036 M_sun, R_1.4 = 12.21 km, Lambda_1.4 = 575.4, selected = none, conditional)"),
-    ("computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json", "§3.4a, §4 (zero-fit custodial sigma=-1 superallowed Ft_bar -0.46 sigma & solar pp fusion S_11(0) -0.041 sigma with 407.3x Pathway A1 collapse, selected = none, conditional)"),
+    ("computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json", "§3.4a, §4 (custodial sigma=-1 superallowed Ft_bar; S_11 uses AME B_d, PDG g_A and literature Lambda^2 (F25/F30 External input), -0.46 sigma & solar pp fusion S_11(0) -0.041 sigma with 407.3x Pathway A1 collapse, selected = none, conditional)"),
     ("computations/standard_model/gr-precision-pulsar-and-n28-bounds-bridge.witness.json", "§3.3a, §4 (zero-fit precision PPN GR Mercury perihelion, solar deflection, Hulse-Taylor P_dot, GW150914 area ratio, & N28 quantum-gravity horizon suppression >70 orders below Cassini, selected = none, conditional)"),
-    ("computations/standard_model/tritium-and-mirror-beta-gt-bridge.witness.json", "§3.4a, §4 (zero-fit Hall-Post D-state + Delta(1232) pion-MEC tritium T_1/2 +0.204% with >100,000x collapse vs R2 & 6-member T=1/2 mirror beta GT tower, selected = none, conditional)"),
+    ("computations/standard_model/tritium-and-mirror-beta-gt-bridge.witness.json", "§3.4a, §4 (Hall-Post D-state + Delta(1232) pion-MEC tritium T_1/2 with AME-Q_beta phase space (F25/F30 External input), +0.204% with >100,000x collapse vs R2 & 6-member T=1/2 mirror beta GT tower, selected = none, conditional)"),
     ("computations/nuclear/giant-resonances-and-dipole-polarizability.witness.json", "§3.2c, §4 (zero-fit nuclear electric dipole polarizabilities alpha_D 1.97% med with 48Ca -0.02 sigma, 68Ni -0.01 sigma, 120Sn -0.01 sigma, 208Pb -0.41 sigma & ISGMR breathing mode 3.37% med, selected = none, conditional)"),
     ("computations/standard_model/double-beta-phase-space-bridge.witness.json", "§3.4a, §4 (zero-fit 115-dps flint.acb Dirac-Coulomb 2nu-beta-beta phase-space factors matching Doi-Kotani-Takasugi to 0.20%-0.83% across all 5 flagship isotopes, selected = none, conditional)"),
     ("computations/nuclear/wave3-quadrupole-be2-rotational.witness.json", "§3.2c, §4 (zero-fit nuclear quadrupole deformations beta_2 7.04% med, B(E2) 13.82% med, Migdal E(2_1+) 15.69% / 4.45% mid-shell RE, Grodzins product 4.91% med, 6/6 doubly-magic exact spherical, 14/14 prolate, selected = none, conditional)"),
@@ -285,7 +286,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/isobaric-analog-imme-nolen-schiffer.witness.json", "§3.2c, §4 (zero-fit IAS/IMME/Nolen-Schiffer rho-omega CSB theta_{rho omega} = -4494.91 MeV^2 +0.042 sigma, 3.727x CDE collapse, & 4.712x IMME b collapse, selected = none, conditional)"),
     ("computations/standard_model/black-hole-thermo-qnm-and-n28-ringdown-bridge.witness.json", "§3.1a, §4 (zero-fit BH thermodynamics & QNM ringdown GW150914 f_220 +0.10 sigma / tau_220 +0.17 sigma & EHT M87* -0.77 sigma / Sgr A* +-0.63 sigma, selected = none, conditional)"),
     ("computations/nuclear/lambda-hypernuclei-and-hyperon-puzzle.witness.json", "§3.2c, §4 (zero-fit Lambda-hypernuclei 25/25 levels 0.392 MeV 1s MAE, 17.1x SU(6) tensor SO suppression, & Hyperon Puzzle M_max = 2.062 M_sun -0.25 sigma, selected = none, conditional)"),
-    ("computations/nuclear/gamow-teller-ikeda-and-solar-capture.witness.json", "§3.2c, §4 (zero-fit GTGR-IAS splitting, exact Ikeda 3(N-Z), Lorentz-Lorenz Q_GT^Delta(90Zr) = 0.8563 -0.394 sigma, & solar 71Ga -0.593 sigma 27.47x collapse / 37Cl Homestake bracket, selected = none, conditional)"),
+    ("computations/nuclear/gamow-teller-ikeda-and-solar-capture.witness.json", "§3.2c, §4 (GTGR-IAS splitting from the external Nakayama-Galeao-Krmpotic 1982 empirical law, GS98 SSM + NuFIT Delta m^2_31 solar rates, exact Ikeda 3(N-Z), Lorentz-Lorenz Q_GT^Delta(90Zr) = 0.8563 -0.394 sigma, & solar 71Ga -0.593 sigma 27.47x collapse / 37Cl Homestake bracket, selected = none, conditional)"),
     ("computations/nuclear/double-lambda-xi-hypernuclei-and-octet-ns.witness.json", "§3.2c, §4 (zero-fit Nagara 6_{Lambda Lambda}He, Xi-hypernuclei U_Xi(rho_0) = -14.33 MeV, & strange-octet neutron-star thresholds Lambda < Xi-, selected = none, conditional)"),
     ("computations/nuclear/giant-resonances-isgqr-ivgdr-and-trk.witness.json", "§3.2c, §4 (zero-fit ISGQR Landau effective-mass 5.89x collapse to 2.23% median, IVGDR eta_TV 2.21% median across 7 nuclei, & exact TRK / GT-SJ crossover A = 38.6, selected = none, conditional)"),
     ("computations/nuclear/halo-borromean-nuclei-and-soft-e1.witness.json", "§3.2c, §4 (zero-fit 1n/2n Borromean halo nuclei 11Be/19C/6He/11Li/14Be radii within 0.43 sigma on 11Li, 8/5 soft-E1 peak, & >11x per-nucleon polarizability, selected = none, conditional)"),
@@ -325,7 +326,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/quantum-hall-josephson-and-impedance-bridge.witness.json", "§3.3a, §4 (zero-fit SI-2019 metrology triangle closure 0e-109, Form C vacuum impedance Z_0 = 376.730313421 Ohm +0.145 sigma / +0.023 ppb, & Jain FQHE plateaus, selected = none, conditional)"),
     ("computations/standard_model/radiative-pion-decay-and-michel-parameters-bridge.witness.json", "§3.4a, §4 (zero-fit radiative pion decay F_V +0.12 sigma vs PIBETA, exact WSR/KSRF gamma = F_A/F_V = 1/2, & Michel parameter custodial W_R decoupling, selected = none, conditional)"),
     ("computations/standard_model/rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json", "§3.1a, §4 (zero-fit rare B_s -> mu+mu- +0.81 sigma vs HFLAV, NLO B -> X_s gamma -0.22 sigma vs -12.3 sigma bare EW, & 212.1x tau/mu LFU ratio, selected = none, conditional)"),
-    ("computations/standard_model/rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json", "§3.1a, §4 (zero-fit rare kaon golden modes K+ -> pi+ nu nubar 7.46e-11 -1.85 sigma vs NA62-24, K_L -> pi0 nu nubar 2.73e-11, & exact Grossman-Nir R_GN = 4.326, selected = none, conditional)"),
+    ("computations/standard_model/rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json", "§3.1a, §4 (rare kaon golden modes normalised by measured K_l3 via MS07 kappa (F23 External input), K+ -> pi+ nu nubar 7.46e-11 -1.85 sigma vs NA62-24, K_L -> pi0 nu nubar 2.73e-11, & exact Grossman-Nir R_GN = 4.326, selected = none, conditional)"),
     ("computations/standard_model/stellar-fusion-gamow-peak-and-hoyle-bridge.witness.json", "§3.3a, §4 (zero-fit solar pp/CNO Gamow peaks, Borexino pp-neutrino flux -0.29 sigma, & triple-alpha Hoyle state temperature sensitivity, selected = none, conditional)"),
     ("computations/standard_model/thermal-freeze-out-and-strong-cp-cosmology-bridge.witness.json", "§3.1a, §4 (zero-fit Cowsik-McClelland 188x NO neutrino closure deficit, thermal WIMP freeze-out Lee-Weinberg scale, & tree-level strong-CP theta_bar = 0 cosmology, selected = none, conditional)"),
     ("computations/standard_model/top-helicity-and-w-boson-decays-bridge.witness.json", "§3.1a, §4 (zero-fit NNLO top W-helicity fractions F_0 -0.35 sigma / F_L -0.43 sigma vs ATLAS+CMS & 4L QCD W-boson hadronic BR = 67.52% excluding N_c = 1, selected = none, conditional)"),
@@ -1373,6 +1374,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cbsp = loaded["computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json"]["data"]
     lnsc = loaded["computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json"]["data"]
     dlps = loaded["computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json"]["data"]["arms"]["c1bP_thomas"]
+    dlqb = loaded["computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json"]["data"]["arms"]
     ctx = loaded["computations/probes/color-tube-extensive-channel-binding-mass.witness.json"]["data"]["zero_fit_2542_nuclide_arms"]
     ssaq = loaded["computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json"]["data"]
     ewcg = loaded["computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json"]["data"]
@@ -2457,10 +2459,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _gt_cl = gtis["solar_neutrino_radiochemical_capture"]["Cl37_Homestake"]
     _gt_ga = gtis["solar_neutrino_radiochemical_capture"]["Ga71_GALLEX_GNO_SAGE"]
     binding_3d_band_rows.append(
-        f"| **Zero-fit Gamow–Teller Giant Resonance (`GTGR` vs `IAS`), Ikeda Sum Rule, & solar ${{}}^{{37}}\\mathrm{{Cl}}/{{}}^{{71}}\\mathrm{{Ga}}$ capture** (`0` fit, `selected = none`: "
-        f"GTGR–IAS splitting `{_fmt_fixed(_m(_gt_s['arm_A_NGK_median_abs_err_MeV']), 3)} MeV` (**`{_fmt_fixed(_m(_gt_s['arm_A_NGK_median_abs_pull_sigma']), 2)}σ`**) med across `6` nuclei with monotonic Wigner $SU(4)$ restoration; "
+        f"| **Gamow–Teller Giant Resonance (`GTGR` vs `IAS`), Ikeda Sum Rule, & solar ${{}}^{{37}}\\mathrm{{Cl}}/{{}}^{{71}}\\mathrm{{Ga}}$ capture** (external inputs, `selected = none`: "
+        f"GTGR–IAS splitting `{_fmt_fixed(_m(_gt_s['arm_A_NGK_median_abs_err_MeV']), 3)} MeV` (**`{_fmt_fixed(_m(_gt_s['arm_A_NGK_median_abs_pull_sigma']), 2)}σ`**) med across `6` nuclei from the external empirical law of Nakayama–Galeão–Krmpotić (1982), $26A^{{-1/3}} - 18.5(N-Z)/A$ MeV, not a QOU arm; "
         f"exact Ikeda $3(N-Z)$ & Lorentz–Lorenz $\\Delta$-hole $Q_{{\\mathrm{{GT}}}}^\\Delta({{}}^{{90}}\\mathrm{{Zr}}) = {_fmt_fixed(_m(_gt_ik['Q_GT_Delta_90Zr_surf_half']), 4)}$ (**`{_fmt_fixed(_m(_gt_ik['pull_Q_GT_90Zr_surf_half_sigma']), 2, signed=True)}σ`** vs RCNP); "
-        f"3-flavor solar MSW hits ${{}}^{{71}}\\mathrm{{Ga}}$ **`{_fmt_fixed(_m(_gt_ga['GS98_QOU_MSW_zone_SNU']), 2)} SNU`** (**`{_fmt_fixed(_m(_gt_ga['GS98_QOU_MSW_zone_pull_sigma']), 2, signed=True)}σ`**, **`{_fmt_fixed(_m(_gt_ga['collapse_factor_GS98_zone']), 1)}x`** collapse) & ${{}}^{{37}}\\mathrm{{Cl}}$ `[{_fmt_fixed(_m(_gt_cl['AGSS09_QOU_MSW_zone_SNU']), 2)}, {_fmt_fixed(_m(_gt_cl['GS98_QOU_MSW_zone_SNU']), 2)}] SNU` enclosing Homestake (`{_fmt_fixed(_m(_gt_cl['AGSS09_QOU_MSW_zone_pull_sigma']), 2, signed=True)}σ`)) | `6` GTGR + `2` solar | — | — | "
+        f"3-flavor solar MSW (GS98/AGSS09 standard-solar-model rates rescaled by $(g_A^{{\\mathrm{{QOU}}}}/g_A^{{\\mathrm{{PDG}}}})^2$, with measured NuFIT $\\Delta m^2_{{31}}$, F3/F10) hits ${{}}^{{71}}\\mathrm{{Ga}}$ **`{_fmt_fixed(_m(_gt_ga['GS98_QOU_MSW_zone_SNU']), 2)} SNU`** (**`{_fmt_fixed(_m(_gt_ga['GS98_QOU_MSW_zone_pull_sigma']), 2, signed=True)}σ`**, **`{_fmt_fixed(_m(_gt_ga['collapse_factor_GS98_zone']), 1)}x`** collapse) & ${{}}^{{37}}\\mathrm{{Cl}}$ `[{_fmt_fixed(_m(_gt_cl['AGSS09_QOU_MSW_zone_SNU']), 2)}, {_fmt_fixed(_m(_gt_cl['GS98_QOU_MSW_zone_SNU']), 2)}] SNU` enclosing Homestake (`{_fmt_fixed(_m(_gt_cl['AGSS09_QOU_MSW_zone_pull_sigma']), 2, signed=True)}σ`)) | `6` GTGR + `2` solar | — | — | "
         f"**`{_fmt_fixed(_m(_gt_ga['GS98_QOU_MSW_zone_SNU']), 2)} SNU`** (${{}}^{{71}}\\mathrm{{Ga}}$) / **`{_fmt_fixed(_m(_gt_ik['Q_GT_Delta_90Zr_surf_half']), 3)}`** ($Q_{{\\mathrm{{GT}}}}$) | `0` | **[Conditional]({gl_rel})** (`QOU.Nuclear.GamowTellerIkedaAndSolarCaptureBridge`, [witness](computations/nuclear/gamow-teller-ikeda-and-solar-capture.witness.json)) |"
     )
     _dlx_xi = dlxh["pillar2_xi_hypernuclei_15XiC_and_12XiBe"]["arms"]["qou_half_zm_exact"]
@@ -2821,7 +2823,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_fixed(mh_mid_pull, 2, signed=True)}σ`** | No | "
             f"**[Selected]({gl_rel})** (the value shown is the closest of the six computed, a midpoint of the tree and one-loop results): [`thm:higgs-plancherel-and-spectral-quartic`](folio/quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic.md) "
             f"($\\lambda_{{\\mathrm{{Pl}}}} = [3]_{{q_0}}^2/72$: bare spin-1 Plancherel `{_fmt_fixed(mh_pl, 4)} GeV`, `-0.24%`; 1L Degrassi midpoint `{_fmt_fixed(mh_mid, 4)} GeV`, **`+0.43σ`**; "
-            f"single-sheet $H_3$ 2L `{_fmt_fixed(mh_h3, 4)} GeV`, **`{_fmt_fixed(mh_h3_pull, 2, signed=True)}σ`**; 2L CW downward flow from $\\lambda(M_R)=h_A^2/24$: `124.77–126.49 GeV`); "
+            f"single-sheet $H_3$ 2L `{_fmt_fixed(mh_h3, 4)} GeV`, **`{_fmt_fixed(mh_h3_pull, 2, signed=True)}σ`**; 2L CW downward flow from $\\lambda(M_R)=h_A^2/24$: `{_fmt_fixed(_m(hqpr['arm_b_two_loop_coleman_weinberg_downward_flow']['pre_existing_MR_thresholds']['MR_Sweedler_k12_seesaw']['m_H_pole_2loop_match_GeV_85dps']), 2)}–{_fmt_fixed(_m(hqpr['arm_b_two_loop_coleman_weinberg_downward_flow']['pre_existing_MR_thresholds']['MR_Sweedler_k14_7hop']['m_H_pole_2loop_match_GeV_85dps']), 2)} GeV`; $m_t^{{\\mathrm{{pole}}}}$ is the QOU `{_fmt_fixed(_m(hqpr['calibration_and_electroweak_scales']['m_t_pole_input_GeV_85dps']), 4)} GeV` of `heavy-quark-unification-rg`); "
             f"agreement {_ag(None, mh_mid_pull)} |"
         ),
         (
@@ -2879,8 +2881,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_rel_human((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}`** ($\\Gamma_Z$) | "
             f"`{_fmt_ppq((_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_GeV']) - mpf('2.4955')) / mpf('2.4955'))}` | "
             f"**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`** ($\\Gamma_Z$); **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`** ($\\Gamma_{{\\ell\\ell}}$) | No | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
-            f"Plancherel torus-link $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_torus_link_GeV']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_pull_sigma_vs_PDG']), 2, signed=True)}σ` PDG) agrees with analytical Sirlin+SVZ-VMD $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_1L_sirlin_ms80_qcd_GeV']), 4)}\\;\\mathrm{{GeV}}$ to **`{_fmt_fixed(abs(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_minus_sirlin1L_MeV'])), 2)} MeV`** (F22 retired); "
+            f"**[Conditional]({gl_rel})** (uses measured PDG $M_Z$ and $m_\\tau$ (row F22, External input), `selected = none`, `QOU.StandardModel.ElectroweakPrecisionMWAndZWidthBridge`, [witness](computations/standard_model/electroweak-precision-mw-and-zwidth-bridge.witness.json)): "
+            f"Plancherel torus-link $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_torus_link_GeV']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_pull_sigma_vs_PDG']), 2, signed=True)}σ` PDG) agrees with analytical Sirlin+SVZ-VMD $M_W = {_fmt_fixed(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_1L_sirlin_ms80_qcd_GeV']), 4)}\\;\\mathrm{{GeV}}$ to **`{_fmt_fixed(abs(_m(ewmw['sirlin_mw_bridge_85dps']['M_W_plancherel_minus_sirlin1L_MeV'])), 2)} MeV`** (both anchored on the measured PDG $M_Z$, F22 External input); "
             f"2L EW + 3L QCD yields $\\Gamma_Z$ **`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_Z_pull_sigma']), 2, signed=True)}σ`**, "
             f"$\\Gamma_{{\\ell\\ell}} = {_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_MeV']), 3)}\\;\\mathrm{{MeV}}$ (**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['Gamma_ll_pull_sigma']), 3, signed=True)}σ`**), "
             f"$R_\\ell = {_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['R_l']), 3)}$ (**`{_fmt_fixed(_m(ewmw['z_boson_widths_bridge_85dps']['arm_B_full_2L_EW_rho_plus_3L_QCD']['R_l_pull_sigma']), 2, signed=True)}σ`**); "
@@ -2954,14 +2956,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Primordial BBN ${{}}^{{4}}\\mathrm{{He}}$ mass fraction $Y_p$ (2-ODE freeze-out, Pathway A1 + unified $\\tau_n$) | "
-            f"`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['Y_p']), 5)}` | "
+            f"`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['Y_p']), 5)}` | "
             f"`0.2450 ± 0.0030` (PDG 2024) | `—` | "
-            f"**`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['rel_err_vs_pdg_pct']), 2, signed=True)}%`** | "
-            f"`{_fmt_ppq(_m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['rel_err_vs_pdg_pct']) / HUNDRED)}` | "
-            f"**`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['pull_vs_pdg_sigma']), 2, signed=True)}σ`** | No | "
+            f"**`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['rel_err_vs_pdg_pct']), 2, signed=True)}%`** | "
+            f"`{_fmt_ppq(_m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['rel_err_vs_pdg_pct']) / HUNDRED)}` | "
+            f"**`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['pull_vs_pdg_sigma']), 2, signed=True)}σ`** | No | "
             f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.BBNPrimordialHeliumBridge`, [witness](computations/standard_model/bbn-primordial-helium-bridge.witness.json)): "
-            f"Pathway A1 $\\Delta m_{{np}}$ + unified $\\tau_n$ + $N_{{\\mathrm{{eff}}}} = 3$ collapse the R2 BBN residual by **`{_fmt_fixed(_m(bbny['sensitivity_derivatives_and_collapse']['error_collapse_factor_R2_to_A1_vs_SM']), 1)}x`** to $Y_p = {_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['Y_p']), 5)}$ (**`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['pull_vs_pdg_sigma']), 2, signed=True)}σ`**); "
-            f"agreement {_ag(None, _m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['pull_vs_pdg_sigma']))} |"
+            f"Pathway A1 $\\Delta m_{{np}}$ + unified $\\tau_n$ + $N_{{\\mathrm{{eff}}}} = 3$ + the QOU Reeb–Coester deuteron binding $B_d$ (`deuteron-triton` witness, carries the F20 condition) give $Y_p = {_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['Y_p']), 5)}$ (**`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['pull_vs_pdg_sigma']), 2, signed=True)}σ`**); "
+            f"uses Planck $\\eta_B$ (F27 External input); tier-1 remedy #16 (2026-12-25) replaced the measured AME $B_d$ arm (`{_fmt_fixed(_m(bbny['bbn_2ode_arms']['post_swarm_A1_AME_Bd_N3']['Y_p']), 5)}`, now comparison only); "
+            f"the R2 → A1 collapse **`{_fmt_fixed(_m(bbny['sensitivity_derivatives_and_collapse']['error_collapse_factor_R2_to_A1_vs_SM']), 1)}x`** vs the SM benchmark is evaluated at a common AME $B_d$; "
+            f"agreement {_ag(None, _m(bbny['bbn_2ode_arms']['post_swarm_A1_ReebCoester_Bd_N3']['pull_vs_pdg_sigma']))} |"
         ),
         (
             f"| Long-baseline accelerator $\\nu$ CP asymmetry (T2K, NOvA, DUNE) & 3-flavor unitarity | "
@@ -3374,7 +3378,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`13.0(+3.3/-3.0) × 10⁻¹¹` (NA62-24); `< 2.2 × 10⁻⁹` (KOTO) | `—` | "
             f"`—` ($R_{{\\mathrm{{GN}}}} = {_fmt_fixed(_m(rkgn['inami_lim_X0_and_grossman_nir_parameters']['R_GN_short']), 3)}$) | `—` | "
             f"`{_fmt_fixed(_m(rkgn['golden_kaon_arms']['stage3_wave15_ribbon_framed_ad']['BR_Kp_pull_vs_NA62_2024_sigma']), 2, signed=True)}σ` (NA62-24) | No | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.RareKaonGoldenModesAndGrossmanNirBridge`, [witness](computations/standard_model/rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json)): "
+            f"**[Conditional]({gl_rel})** (normalised by measured $K_{{\\ell 3}}$ via the MS07 $\\kappa_+, \\kappa_L$ and $\\delta_{{\\mathrm{{EM}}}}$ (row F23, External input), `selected = none`, `QOU.StandardModel.RareKaonGoldenModesAndGrossmanNirBridge`, [witness](computations/standard_model/rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json)): "
             f"certifies exact $N_\\nu = 3$ proportionality, Grossman–Nir bound $R_{{\\mathrm{{GN}}}} = {_fmt_fixed(_m(rkgn['inami_lim_X0_and_grossman_nir_parameters']['R_GN_short']), 3)}$, and golden-mode predictions consistent with NA62-24 (`{_fmt_fixed(_m(rkgn['golden_kaon_arms']['stage3_wave15_ribbon_framed_ad']['BR_Kp_pull_vs_NA62_2024_sigma']), 2, signed=True)}σ`) & KOTO |"
         ),
         (
@@ -4883,7 +4887,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_rel_human(ew_tn_rel)}` | `{_fmt_ppq(ew_tn_rel)}` | `{_fmt_fixed(ew_tn_pull, 1, signed=True)}σ` | "
             f"{ew_sel}, "
             f"[`conj:inner-gamma-w-radiative-box-beta-shift`](folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
-            f"sits strictly between bottle (`878.4 s`) and beam (`887.7 s`), `-0.40 s` from the `883.05 s` midpoint |"
+            f"sits strictly between bottle (`878.4 s`) and beam (`887.7 s`), `-0.40 s` from the `883.05 s` midpoint; uses the literature Wilkinson (1982) phase-space factor $f_C$ (built on the measured $\\Delta m_{{np}}$; row F25, External input) |"
         ),
         (
             f"| Three-generation skew-Cayley CKM $\\lvert V_{{ub}}\\rvert, \\lvert V_{{cb}}\\rvert, \\delta_{{\\mathrm{{CKM}}}}, \\alpha, J_{{\\mathrm{{CP}}}}$ (`2 GeV`) | "
@@ -4925,11 +4929,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Neutral $B$-meson mixing ($\\Delta m_{{B_d}}, \\Delta m_{{B_s}}/\\Delta m_{{B_d}}$) & rare $B_s \\to \\mu^+\\mu^-$ FCNC | "
-            f"Zero-fit Inami–Lim box/penguin loops + Bring-curve CKM (`3A`/`3B`) & Buras $V_{{cb}}$-free ratio | "
+            f"Inami–Lim box/penguin loops + Bring-curve CKM (`3A`/`3B`) & Buras $V_{{cb}}$-free ratio; uses measured PDG $m_{{B_s}}, m_{{B_d}}, \\tau_{{B_s}}, y_s, \\Delta m_K, m_{{K^0}}$ (row F23, External input) | "
             f"`{_fmt_fixed(_m(bmix['fcnc_predictions_across_ckm_arms']['arms'][2]['Delta_m_Bd_ps_inv_85dps']), 4)} ps⁻¹` ($\\Delta m_{{B_d}}$ `3B`) | `0.5065 ± 0.0019 ps⁻¹` (HFLAV 2024) | "
             f"**`{_fmt_fixed(_m(bmix['fcnc_predictions_across_ckm_arms']['arms'][2]['Delta_m_Bd_rel_err_pct']), 2, signed=True)}%`** | `{_fmt_ppq(_m(bmix['fcnc_predictions_across_ckm_arms']['arms'][2]['Delta_m_Bd_rel_err_pct']) / HUNDRED)}` | "
             f"`{_fmt_fixed(_m(bmix['fcnc_predictions_across_ckm_arms']['arms'][1]['BR_Bs_to_mumu_pull_sigma_pdg24']), 2, signed=True)}σ` ($B_s\\to\\mu^+\\mu^-$) | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.BMixingAndRareDecayFCNCBridge`, [witness](computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json)): "
+            f"**[Conditional]({gl_rel})** (uses PDG $m_B$, $\\tau_{{B_s}}$, $\\Delta m_K$ (F23 External input) and the $f_B$ of `qou-heavy-light-decay-constants` (HQET-normalised with PDG meson masses), `selected = none`, `QOU.StandardModel.BMixingAndRareDecayFCNCBridge`, [witness](computations/standard_model/b-mixing-and-rare-decay-fcnc-bridge.witness.json)): "
             f"`3B` gives $\\Delta m_{{B_d}}$ **`{_fmt_fixed(_m(bmix['fcnc_predictions_across_ckm_arms']['arms'][2]['Delta_m_Bd_rel_err_pct']), 2, signed=True)}%`**, "
             f"`3A` gives $\\Delta m_{{B_s}}$ `{_fmt_fixed(_m(bmix['fcnc_predictions_across_ckm_arms']['arms'][1]['Delta_m_Bs_rel_err_pct']), 2, signed=True)}%` and $\\mathrm{{BR}}(B_s\\to\\mu^+\\mu^-)$ `{_fmt_fixed(_m(bmix['fcnc_predictions_across_ckm_arms']['arms'][1]['BR_Bs_to_mumu_pull_sigma_pdg24']), 2, signed=True)}σ`, "
             f"$\\Delta m_{{B_s}}/\\Delta m_{{B_d}}$ `{_fmt_fixed(_m(bmix['fcnc_predictions_across_ckm_arms']['arms'][3]['Delta_m_Bs_over_Bd_rel_err_pct']), 2, signed=True)}%`; "
@@ -4949,22 +4953,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Radiative $B \\to X_s \\gamma$ penguin & rare kaon $K \\to \\pi\\nu\\bar\\nu$ FCNC bridge | "
-            f"Zero-fit $C_7^{{\\mathrm{{eff}}}}(m_b)$ QCD RG enhancement from QOU $(m_t, M_W, \\alpha_s)$ + Bring-curve CKM | "
+            f"$C_7^{{\\mathrm{{eff}}}}(m_b)$ QCD RG enhancement from QOU $(m_t, M_W, \\alpha_s)$ + Bring-curve CKM, normalised to measured $\\mathrm{{BR}}(B\\to X_c e\\nu)$ (row F23, External input) | "
             f"`{_fmt_fixed(_m(rkbs['radiative_b_to_xs_gamma']['BR_B_to_Xs_gamma_NLO_est_85dps']) * mpf('1e4'), 3)} × 10⁻⁴` (NLO) | `3.49 ± 0.19 × 10⁻⁴` (HFLAV 2024) | "
             f"**`{_fmt_rel_human((_m(rkbs['radiative_b_to_xs_gamma']['BR_B_to_Xs_gamma_NLO_est_85dps']) - mpf('3.49e-4')) / mpf('3.49e-4'))}`** | `{_fmt_ppq((_m(rkbs['radiative_b_to_xs_gamma']['BR_B_to_Xs_gamma_NLO_est_85dps']) - mpf('3.49e-4')) / mpf('3.49e-4'))}` | "
             f"**`{_fmt_fixed(_m(rkbs['radiative_b_to_xs_gamma']['BR_B_to_Xs_gamma_NLO_pull_sigma_hflav24']), 2, signed=True)}σ`** | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.RareKaonKPiNuNuAndBsGammaBridge`, [witness](computations/standard_model/rare-kaon-kpinunu-and-bsgamma-bridge.witness.json)): "
+            f"**[Conditional]({gl_rel})** (normalised to measured PDG $\\mathrm{{BR}}(B\\to X_c e\\nu)$ (F23 External input), `selected = none`, `QOU.StandardModel.RareKaonKPiNuNuAndBsGammaBridge`, [witness](computations/standard_model/rare-kaon-kpinunu-and-bsgamma-bridge.witness.json)): "
             f"constructive QCD RG boosts $C_7(M_W) = {_fmt_fixed(_m(rkbs['radiative_b_to_xs_gamma']['C7_0_MW_85dps']), 4)} \\to C_7^{{\\mathrm{{eff}}}}(m_b) = {_fmt_fixed(_m(rkbs['radiative_b_to_xs_gamma']['C7_eff_LO_mb_85dps']), 4)}$ "
             f"(LO `{_fmt_fixed(_m(rkbs['radiative_b_to_xs_gamma']['BR_B_to_Xs_gamma_LO_pull_sigma_hflav24']), 2, signed=True)}σ`, NLO **`{_fmt_fixed(_m(rkbs['radiative_b_to_xs_gamma']['BR_B_to_Xs_gamma_NLO_pull_sigma_hflav24']), 2, signed=True)}σ`**); "
             f"agreement {_ag(None, _m(rkbs['radiative_b_to_xs_gamma']['BR_B_to_Xs_gamma_NLO_pull_sigma_hflav24']))} |"
         ),
         (
             f"| Superallowed $0^+\\to 0^+$ $\\overline{{\\mathcal{{F}}t}}$ & solar $pp$ fusion $S_{{11}}(0)$ | "
-            f"Zero-fit custodial $\\sigma=-1$ $G_F$ + Bring-curve $V_{{ud}}$ + Pathway A1 $Q_{{pp}}$ & Sommerfeld $f_{{pp}}$ | "
+            f"Custodial $\\sigma=-1$ $G_F$ + Bring-curve $V_{{ud}}$ + Pathway A1 $Q_{{pp}}$ & Sommerfeld $f_{{pp}}$; $S_{{11}}$ uses AME $B_d$, PDG $g_A$ and the literature Kamionkowski–Bahcall $\\Lambda^2$ (rows F25/F30, External input) | "
             f"`{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_PDG_gA_KB_Lambda_Stage3A']['S11_1e25_MeV_b']), 4)} × 10⁻²⁵ MeV·b` ($S_{{11}}$) | `4.01 ± 0.04 × 10⁻²⁵ MeV·b` (SF II); `3072.24 ± 1.85 s` ($\\overline{{\\mathcal{{F}}t}}$) | "
             f"**`{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_PDG_gA_KB_Lambda_Stage3A']['rel_err_pct_vs_SF2']), 3, signed=True)}%`** | `{_fmt_ppq(_m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_PDG_gA_KB_Lambda_Stage3A']['rel_err_pct_vs_SF2']) / HUNDRED)}` | "
             f"**`{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_PDG_gA_KB_Lambda_Stage3A']['z_score_vs_SF2_4p01_0p04']), 3, signed=True)}σ`** ($S_{{11}}$) | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.SuperallowedFtAndSolarPPBridge`, [witness](computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json)): "
+            f"**[Conditional]({gl_rel})** (uses AME $B_d$, PDG $g_A$, literature $\\Lambda^2$ (F25/F30 External input), `selected = none`, `QOU.StandardModel.SuperallowedFtAndSolarPPBridge`, [witness](computations/standard_model/superallowed-ft-and-solar-pp-bridge.witness.json)): "
             f"Pathway A1 collapses solar $pp$ $S_{{11}}(0)$ **`{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['S11_collapse_factor_A1_vs_R2_PDG_gA_KB']), 1)}x`** vs R2 to **`{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_PDG_gA_KB_Lambda_Stage3A']['z_score_vs_SF2_4p01_0p04']), 3, signed=True)}σ`** "
             f"(Cloudy Bag $g_A$ `{_fmt_fixed(_m(sftpp['solar_pp_s11_arms']['arms']['pathway_A1_CloudyBag_gA_KB_Lambda_Stage3A']['S11_1e25_MeV_b']), 4)}`); "
             f"$\\overline{{\\mathcal{{F}}t}} = {_fmt_fixed(_m(sftpp['superallowed_ft_master_constant']['headline_custodial_stage3A_arms']['qou_sector5_sharp_s']), 2)}\\;\\mathrm{{s}}$ (sector-5 `-0.46σ`, `39.3x` collapse vs legacy $2\\times 2$; Weinberg $\\ln 3$ `{_fmt_fixed(_m(sftpp['superallowed_ft_master_constant']['headline_custodial_stage3A_arms']['qou_weinberg_ln3_s']), 2)}\\;\\mathrm{{s}}`); "
@@ -4972,11 +4976,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| Tritium ${{}}^{{3}}\\mathrm{{H}} \\to {{}}^{{3}}\\mathrm{{He}}$ half-life & 6-member $T=1/2$ mirror $\\beta$ GT tower | "
-            f"Zero-fit Hall–Post $D$-state + $\\Delta(1232)$ pion-MEC + Cloudy Bag $g_A$ + Pathway A1 $Q_\\beta({{}}^{{3}}\\mathrm{{H}})$ | "
+            f"Hall–Post $D$-state + $\\Delta(1232)$ pion-MEC + Cloudy Bag $g_A$; the published $D$-only value uses the phase space $f$ of the measured AME $Q_\\beta({{}}^{{3}}\\mathrm{{H}})$ (rows F25/F30, External input) | "
             f"`{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_only_CloudyBag_gA_AME_f']['T_half_pred_yr']), 4)} yr` ($D$-only) | `12.32 ± 0.02 yr` (`ft = 1129.6 s`) | "
             f"**`{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_only_CloudyBag_gA_AME_f']['T_half_rel_err_pct_vs_12p32yr']), 3, signed=True)}%`** | `{_fmt_ppq(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_only_CloudyBag_gA_AME_f']['T_half_rel_err_pct_vs_12p32yr']) / HUNDRED)}` | `—` | "
-            f"**[Conditional]({gl_rel})** (`0` fitted parameters, `selected = none`, `QOU.StandardModel.TritiumAndMirrorBetaGTBridge`, [witness](computations/standard_model/tritium-and-mirror-beta-gt-bridge.witness.json)): "
-            f"Pathway A1 + $D$-state collapses pre-swarm R2 tritium $T_{{1/2}}$ (`+455,863%`) by **`>100,000x`** to **`{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_only_CloudyBag_gA_AME_f']['T_half_rel_err_pct_vs_12p32yr']), 3, signed=True)}%`** "
+            f"**[Conditional]({gl_rel})** (published arm `qou_D_only_CloudyBag_gA_AME_f` uses the AME-$Q_\\beta$ phase space (F25/F30 External input), `selected = none`, `QOU.StandardModel.TritiumAndMirrorBetaGTBridge`, [witness](computations/standard_model/tritium-and-mirror-beta-gt-bridge.witness.json)): "
+            f"$D$-state with AME-$Q_\\beta$ phase space collapses pre-swarm R2 tritium $T_{{1/2}}$ (`+455,863%`) by **`>100,000x`** to **`{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_only_CloudyBag_gA_AME_f']['T_half_rel_err_pct_vs_12p32yr']), 3, signed=True)}%`** "
             f"($D$+MEC end-to-end Pathway A1 `{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_plus_Delta1232_MEC_hq_CloudyBag_PathwayA1_f']['T_half_rel_err_pct_vs_12p32yr']), 2, signed=True)}%`, $ft$ `{_fmt_fixed(_m(trmb['tritium_comparative_ft_and_halflife_arms']['qou_D_plus_Delta1232_MEC_hq_CloudyBag_PathwayA1_f']['ft_rel_err_pct_vs_1129p6']), 2, signed=True)}%`); "
             f"6-member $T=1/2$ mirror tower strictly ordered below $2\\overline{{\\mathcal{{F}}t}}$ |"
         ),
@@ -5321,6 +5325,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| {_PROD_ROW_LABEL} composite $Q_{{\\beta^-}}$, from the production binding table ($A \\ge 2$) | `1009` | `{int(prod_arm['qbeta_1013_two_mass_subtraction_exothermic_count'])}/1013` (unified) | `—` | "
         f"**`{_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_pct']), 3)}%`** | `{_fmt_ppq(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_pct']) / HUNDRED)}` | "
         f"{ln_cond_link}: `{_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_median_abs_keV']), 1)} keV` median / `{_fmt_fixed(_m(prod_arm['qbeta_1009_two_mass_subtraction_mean_abs_keV']), 1)} keV` mean $\\lvert\\Delta Q\\rvert$ |"
+    )
+    _dq_c, _dq_a = dlqb["c1bP_thomas"], dlqb["arm_4_production_reference"]
+    beta_band_rows.append(
+        "| **Deformed-level pairing arm `c1bP`** two-mass composite $Q_{\\beta^-}$ (c1bP where both nuclei have $Z, N \\ge 49$, production elsewhere; "
+        "[witness](computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json)) | `1009` | — | `—` | "
+        f"**`{_fmt_fixed(_m(_dq_c['qbeta_1009_two_mass_median_pct']), 3)}%`** (production rescored `{_fmt_fixed(_m(_dq_a['qbeta_1009_two_mass_median_pct']), 3)}%`) | "
+        f"`{_fmt_ppq(_m(_dq_c['qbeta_1009_two_mass_median_pct']) / HUNDRED)}` | "
+        f"{_st('q_beta_deformed_level_pairing')}: on the `{int(_dq_c['qbeta_c1bp_domain_count_1009'])}` transitions in the domain, "
+        f"`{_fmt_fixed(_m(_dq_c['qbeta_c1bp_domain_median_pct_1009']), 2)}%` vs `{_fmt_fixed(_m(_dq_a['qbeta_c1bp_domain_median_pct_1009']), 2)}%`. "
+        "Limits: scored on $Z, N \\ge 49$ only; that cut was set after a void first run in which c1bP did worse; "
+        "the difference of the two medians is not resolved; $A = 98\\dots 150$ gets slightly worse |"
     )
     beta_band_rows.append(
         f"| **Lipkin–Nogami Number-Projected Pairing ($\\Delta_{{\\mathrm{{LN}}}} + \\lambda_2 > 0$ at Magic Closures) + Shared-$A$-Core Quadratic Shape Relaxation Composite $Q_{{\\beta^-}}$ ($A \\ge 2$, `0` fit)** | `1009` (`1013` unified) | "
@@ -7069,8 +7084,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "resonance_omega_pi0gamma_sigma": _hv(abs(_m(dokd["headline_summary"]["omega_pi0gamma_GT_KSRF1_sigma"]))),
         "neutrino_sum_mnu_NO_pure_qou_meV": _hv(_m(nmsw["neutrino_mass_scale_anchors"]["anchors"][1]["NO_minimal_m1_0"]["sum_mnu_meV_85dps"])),
         "she_12_alpha_emitters_median_err_pct": _hv(_m(shea["arms"]["arm5_qhd1_rmf"]["she_alpha_emitters_summary"]["median_Q_alpha_rel_err_pct"])),
-        "bbn_Yp_post_swarm_pred": _hv(_m(bbny["bbn_2ode_arms"]["post_swarm_A1_AME_Bd_N3"]["Y_p"])),
-        "bbn_Yp_post_swarm_sigma": _hv(abs(_m(bbny["bbn_2ode_arms"]["post_swarm_A1_AME_Bd_N3"]["pull_vs_pdg_sigma"]))),
+        "bbn_Yp_post_swarm_pred": _hv(_m(bbny["bbn_2ode_arms"]["post_swarm_A1_ReebCoester_Bd_N3"]["Y_p"])),
+        "bbn_Yp_post_swarm_sigma": _hv(abs(_m(bbny["bbn_2ode_arms"]["post_swarm_A1_ReebCoester_Bd_N3"]["pull_vs_pdg_sigma"]))),
         "bbn_Yp_collapse_factor_R2_to_A1": _hv(_m(bbny["sensitivity_derivatives_and_collapse"]["error_collapse_factor_R2_to_A1_vs_SM"])),
         "neutron_star_unified_M_max_Msun": _hv(_m(bbrm["arms"]["bb_vac_stable_zeta_h0_hp_invq0"]["tov_and_gw170817"]["M_max_M_sun"])),
         "neutron_star_unified_R_1p4_km": _hv(_m(bbrm["arms"]["bb_vac_stable_zeta_h0_hp_invq0"]["tov_and_gw170817"]["R_1p4_km"])),

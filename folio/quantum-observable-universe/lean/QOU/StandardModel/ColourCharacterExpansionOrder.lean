@@ -132,4 +132,21 @@ theorem leading_terms_are_flat_fundamental {Rt Rx : ℕ} (S : Plaq T D →₀ R)
   · exact Or.inl (Prod.ext h1 h2)
   · exact Or.inr (Prod.ext h1 h2)
 
+/-- **When the leading colourings cannot cancel.** If the `N` leading terms all carry the same
+weight `w` and `N • w ≠ 0` in `K`, the leading coefficient is nonzero. Over `ℤ`, or any ring of
+characteristic zero with no zero divisors, this needs only `w ≠ 0` and `N ≥ 1`. -/
+theorem lead_ne_zero_of_uniform {K ι : Type*} [CommRing K] (F : Finset ι) (P : ι → Prop)
+    [DecidablePred P] (w : ι → K) (w₀ : K) (hw : ∀ i ∈ F.filter P, w i = w₀)
+    (hN : (F.filter P).card • w₀ ≠ 0) : ∑ i ∈ F.filter P, w i ≠ 0 := by
+  rwa [Finset.sum_congr rfl hw, Finset.sum_const]
+
+/-- In characteristic `2`, the `2 ^ A` fundamental/antifundamental colourings of the flat disc
+(`A ≥ 1` plaquettes) with a common weight do cancel: `2 ^ A • w₀ = 0`. So `hlead` is a real
+hypothesis over `ZMod 2`, and the order there can exceed `8 · Rt · Rx`. -/
+theorem two_pow_smul_eq_zero_char_two {K : Type*} [CommRing K] [CharP K 2] (A : ℕ) (hA : 1 ≤ A)
+    (w₀ : K) : (2 ^ A) • w₀ = 0 := by
+  obtain ⟨B, rfl⟩ : ∃ B, A = B + 1 := ⟨A - 1, by omega⟩
+  have h2 : (2 : K) = 0 := by exact_mod_cast CharP.cast_eq_zero K 2
+  rw [nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat, h2, zero_pow (by omega), zero_mul]
+
 end QOU.StandardModel.ColourCharacterExpansionOrder

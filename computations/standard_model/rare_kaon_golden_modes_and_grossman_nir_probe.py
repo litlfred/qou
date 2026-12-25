@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Gap #9 Wave-16: Zero-Fit Golden Rare Kaon Decays K+ -> pi+ nu nubar (NA62 2024
+Gap #9 Wave-16: Golden Rare Kaon Decays K+ -> pi+ nu nubar (NA62 2024
 5-sigma Discovery) & K_L -> pi0 nu nubar (KOTO) + Exact Grossman-Nir Bound,
 Universal Inami-Lim X_0(x_t) Sandwich, N_nu = 3 Counting & Unitarity-Triangle
 (rho_bar, eta_bar) Ellipse-Line Intersection Bridge.
+
+Measured inputs (tier-1 remedy #31, owner ruling 2026-12-25): the K -> pi nu nubar rates are normalised by measured K_l3 through the Mescia-Smith 2007 kappa_+, kappa_L and delta_EM (row F23, External input); BR(K+) and BR(K_L) are not zero-fit.
 
 Unites 5 merged zero-fit QOU witnesses (proton anchor, fitted_parameters = 0,
 selected = "none"):
@@ -437,9 +439,10 @@ def main() -> None:
                 output_dir=REPO_ROOT / "computations" / "standard_model",
             )
             wb.set_description(
-                "Zero-fit golden rare kaon decays K+ -> pi+ nu nubar (NA62 2024 5-sigma) & "
+                "Golden rare kaon decays K+ -> pi+ nu nubar (NA62 2024 5-sigma) & "
                 "K_L -> pi0 nu nubar (KOTO), exact Grossman-Nir bound, universal Inami-Lim "
                 "X_0(x_t) sandwich, N_nu = 3 counting & UT (rho_bar, eta_bar) intersection at 115/85-dps."
+                " Measured inputs (tier-1 remedy #31): the K -> pi nu nubar rates are normalised by measured K_l3 through the Mescia-Smith 2007 kappa_+, kappa_L and delta_EM (row F23, External input); BR(K+) and BR(K_L) are not zero-fit."
             )
             wb.set_output_dps(OUT_DPS)
             wb.add_parameter("q0_proton_80dps", fmt(q0_proton, 80))
@@ -450,6 +453,7 @@ def main() -> None:
             wb.add_parameter("N_nu_SM", 3)
             wb.add_parameter("fitted_parameters", 0)
             wb.add_parameter("selected", "none")
+            wb.add_parameter("measured_inputs", "the K -> pi nu nubar rates are normalised by measured K_l3 through the Mescia-Smith 2007 kappa_+, kappa_L and delta_EM (row F23, External input); BR(K+) and BR(K_L) are not zero-fit.")
 
             # fitted_parameters = 0 and selected = none are recorded with add_parameter above;
             # a literal "0" == "0" assertion checked nothing (qou-tz14).

@@ -1644,11 +1644,6 @@
    "overbundled_qou_axiom": 1,
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names the axioms): an existence statement about models of the quantum-universe axioms over every commutative ring; the observable universe is named only in the scope remark, which says that these models do not extend to one."
-  },
-  "QOU/MassTheory/BridgeASimpleFibreNotHecke.lean": {
-   "gratuitous_post_tau_fibre": 29,
-   "reason": "Hand-reviewed 2026-12-24 (binders and statements): already over any commutative ring; only scalar_of_commute takes a domain, for the cancellation by q^2 - 1. The linear maps are the crossing, the group action, the cap and the endomorphisms on one, two and three strands, and the statement is about these operators on the fibre.",
-   "pr": "qou-aq30 late findings"
   }
  }
 }
