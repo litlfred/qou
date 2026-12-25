@@ -12801,3 +12801,5 @@ import QOU.Nuclear.N43RmfKenyonReebSpinOrbitBridge
 import QOU.MassTheory.MuonGapBorelPadeAndHVPSchemeBridge
 import QOU.StandardModel.F7AlphaBringSelbergNormalizationBridge
 import QOU.StandardModel.F4SpectralActionPlancherelQuartic
+
+import QOU.StandardModel.DownSectorLRRunningAndGJBridge
