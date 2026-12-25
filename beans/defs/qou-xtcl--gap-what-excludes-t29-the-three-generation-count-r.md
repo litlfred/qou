@@ -237,3 +237,28 @@ Target: the one remaining premise of G4 (gap map 2026-12-04): the embedding keep
 Draft PR #12872, docs/audits/2026-12-07-generations-null-homology-premise.md. Linking numbers in Σ×I exist without null-homology (Boden–Chrisman–Karimi arXiv:2107.00426) and are symmetric in configuration (A) since [c₂] = −[c₁]. Premise ⇔ each component bounds its own Seifert surface in Σ₄×I (Boden–Karimi arXiv:2111.07409): restatement, not derivation. Bridge stays open.
 
 ## 2026-12-07 — PR #12872 merged (audit doc). Bridge still open; bean stays open.
+
+## 2026-12-25 status (thread "Derive generations, chirality and mixing")
+
+The g = 4 exclusion rests on ONE real input: each lepton link component stays null-homologous
+(separating and essential) on Σ₄. Under it, k ≤ g − 1 = 3 follows by Euler additivity
+(prop:three-generations-even-ladder, `EvenLadderEssentialCurves.configB_bring`), with no strictness
+premise and no word length.
+
+Routes tried and FAILED. Do not repeat them:
+1. **Plain link invariants** (genus, signature, linking number, Alexander polynomial) cannot separate
+   g = 4 from g ≤ 3. The same abstract Seifert surface embeds non-separatingly for every k ≤ 4
+   (`configA_bring`).
+2. **S₅ monodromy realisation.** The order-2k test is numerical only. Realising the Milnor monodromy by an
+   automorphism of Bring's surface fails for k = 2 and k = 3 (`EvenLadderMonodromyFixedPoints`). For
+   k = 3, no order-6 element preserves any embedded F_3 at all: Riemann–Hurwitz gives −4 = 6χ − 3r,
+   impossible mod 3.
+3. **Colour-singlet route** (ColourSingletNullHomology, #19405, N34 Bring–Weyl clause). This only restates
+   the premise as "a colourless strand's carrier class is fixed by the colour S₃", which is equivalent to
+   null-homology because H¹ has no colour-fixed vectors. It is not a derivation.
+4. **The 9 = 3·3 word-length rule** (N5 row) depends on the once-stabilised 3-strand presentation and is not
+   a link invariant. **"T(2,8) is the Higgs"** is conj:higgs-t28, and both Higgs candidates stay open
+   (Carl, 2026-12-04).
+
+Note: /mnt/project-files/generations-premises-2026-12-25/note.md. Cards with Carl: base the cutoff on the
+null-homologous premise; correct the order-test wording.
