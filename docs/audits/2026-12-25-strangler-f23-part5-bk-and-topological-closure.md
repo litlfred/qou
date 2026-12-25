@@ -65,7 +65,7 @@ Note that the two canonical QOU Double-VMD scales ($\sqrt{s_0^{\mathrm{SVZ,QOU}}
    - Exact Lean-certified AM-GM isospin ceiling $4\chi_{2f} \le f_\pi^2 m_\pi^2$ (strict inequality whenever $m_u \neq m_d$, vanishing at $m_u = 0$),
    - Exact Lean-certified 3-flavor strange-quark screening $0 < \chi_{3f} < \chi_{2f}$,
    - Exact Lean-certified quenched-vs-unquenched screening bound $2\chi_{\mathrm{full}}\Delta_{\mathrm{WV}} \le 3\chi_{\mathrm{YM}} m_\pi^2 \implies 20\chi_{\mathrm{full}} < \chi_{\mathrm{YM}}$:
-   - QOU doublet arm (`z = 0.4779`, `m_s/m_hat = 27.1965`): $(\chi_{3f}^{\mathrm{QOU}})^{1/4} = \mathbf{77.596\;\mathrm{MeV}}$ (**`+1.00σ`** vs Borsanyi et al. 2016 `75.6 ± 2.0 MeV`, exact **`29.56×`** chiral light-quark topological screening!). With the current ρ = 24.0173 (relabel note) the same formula gives `77.555 MeV`.
+   - QOU doublet arm (`z = 0.4779`, `m_s/m_hat = 27.1965`): $(\chi_{3f}^{\mathrm{QOU}})^{1/4} = \mathbf{77.596\;\mathrm{MeV}}$ (**`+1.00σ`** vs Borsanyi et al. 2016 `75.6 ± 2.0 MeV`, exact **`29.56×`** chiral light-quark topological screening!). With the current ρ = 24.0173 (relabel note) the same formula gives `77.555 MeV` (`+0.98σ`), recomputed from this probe's witness in `computations/probes/retired_rho_relabel_2026_12_25/`.
 
 ---
 
