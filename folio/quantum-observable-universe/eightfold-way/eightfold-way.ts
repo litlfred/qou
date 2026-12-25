@@ -155,6 +155,7 @@ export default chapter({
         "su2-level-four-local-modules-proof",
         "su2-level-four-conformal-embedding",
         "su2-level-four-conformal-embedding-proof",
+        "flavour-colour-object-gates-blind",
         "eightfold-open-problems",
       ],
     }),
