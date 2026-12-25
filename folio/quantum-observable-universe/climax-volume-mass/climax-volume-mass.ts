@@ -29,6 +29,7 @@ export default chapter({
         "mobius-energy-proof",
         "jones-mobius-diagonal",
         "jones-mobius-diagonal-proof",
+        "jones-mobius-diagonal-normalisation",
         "nsi-q-deformed-kernel",
         "nsi-q-deformed-kernel-proof",
         "non-self-intersection",

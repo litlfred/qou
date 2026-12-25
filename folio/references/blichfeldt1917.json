@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "blichfeldt1917",
+  "type": "book",
+  "title": "Finite Collineation Groups",
+  "author": [
+    {
+      "family": "Blichfeldt",
+      "given": "Hans F."
+    }
+  ],
+  "publisher": "University of Chicago Press",
+  "publisher-place": "Chicago",
+  "issued": {
+    "date-parts": [
+      [
+        1917
+      ]
+    ]
+  },
+  "note": "Classification of the finite primitive subgroups of PGL_3(C): A_5, A_6, PSL(2,7) and the Hessian groups."
+}

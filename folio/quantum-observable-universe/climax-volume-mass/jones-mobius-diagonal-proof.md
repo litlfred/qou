@@ -27,34 +27,14 @@ $$
   C(\varrho) = \mathrm{tr}_M\bigl(\rho(\beta_K)\bigr).
 $$
 
-A raw Markov trace depends on the braid, not only on its closure. With the
-writhe $e$ and strand count $n$ of $\beta_K$, the normalisation of
-[the Markov pair](#prop:markov-pair-z2) and the
-[Jones–Markov theorem](#thm:jones-markov-trace) turn the right-hand side into
-the Jones polynomial, so under the hypothesis
-$q^{-2e}\,[2]_q^{\,n-1}\,C(\varrho) = J_K(q)$.
-
 *The rearrangement.* Solving $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ for
-$C$ and applying the normalisation gives
-$J_K(q) = q^{-2e}\,[2]_q^{\,n-1}\bigl(T_{\mathrm{reg}}(\varrho) - E_{\mathrm{cat}}(\varrho)\bigr)$:
-up to that normalisation, the Jones polynomial is the self-energy the
-renormalization removes. One consequence is
-worth stating, because it is a test of the hypothesis rather than a proof of
-it. The left-hand side is an isotopy invariant, while $T_{\mathrm{reg}}$ and
-$E_{\mathrm{cat}}$ each depend on the embedding $\varrho$. So, with $\beta_K$ and hence $e$ and $n$ fixed, the hypothesis forces
-$q^{-2e}\,[2]_q^{\,n-1}(T_{\mathrm{reg}} - E_{\mathrm{cat}})$ to be unchanged
-under isotopy, even though $T_{\mathrm{reg}}$ and $E_{\mathrm{cat}}$ are not.
-
-*Strictness.* The map from the two-point data to its diagonal coefficient
-keeps one number and forgets the off-diagonal part of the kernel. That part
-carries the comultiplication's fusion coefficients,
-$\Delta(e_\lambda) = \sum_{\mu\nu} N^\lambda_{\mu\nu}\, e_\mu \otimes e_\nu$, which
-the single trace $\mathrm{tr}_M(\rho(\beta_K))$ does not determine. So the Jones
-data sits inside the Möbius two-point data as its contact term, and the
-converse map loses information.
+$C$ and substituting the hypothesis gives
+$\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}}(\varrho) - E_{\mathrm{cat}}(\varrho)$.
+This is the whole of the conclusion; it uses only that the energies take
+values in an additive group.
 
 *Scope.* This is the fundamental ($N = 2$) case. The $N$-coloured contacts form
 the coloured Markov traces $\mathrm{tr}_M^{(N)}(\rho(\beta_K))$; the lemma is the
 first of these and says nothing about their limit.
 
-Over any additive group, combining the conditional contact hypothesis $C = \mathrm{tr}_M(\rho(\beta_K))$ with the finite-part decomposition $E_{\mathrm{cat}} = T_{\mathrm{reg}} - C$ yields $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$, while the identification of the normalised Markov trace $q^{-2e}[2]_q^{\,n-1}\,\mathrm{tr}_M(\rho(\beta_K))$ with $J_K(q)$ is [the Markov pair](#prop:markov-pair-z2) normalisation and the [Jones–Markov theorem](#thm:jones-markov-trace). $\blacksquare$
+In the Lean, `markov_eq_mobius_contact` carries the contact hypothesis as the field `contact_is_markov` and the finite-part decomposition as a second field, and concludes $\mathrm{tr}_M(\rho(\beta_K)) = T_{\mathrm{reg}} - E_{\mathrm{cat}}$ over any additive group. $\blacksquare$
