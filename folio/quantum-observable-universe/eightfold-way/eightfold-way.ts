@@ -93,6 +93,9 @@ export default chapter({
       blocks: [
         "baryon-multiplets-intro",
         "flavoured-quantum-observable-universe",
+        "sym2-gate-three-dim-object",
+        "sym2-gate-three-dim-object-proof",
+        "sym2-gate-self-dual-scope",
         "schur-weyl-eightfold",
         "schur-weyl-eightfold-proof",
         "cauchy-decomposition",
