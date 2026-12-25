@@ -85,6 +85,22 @@
         "reviewed_at": "2026-12-07T18:40:34.762Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "New section QOU.Archimedean.GaugeConformal in the sibling .lean (verified exit 0, sorry-free), over any field with q, q' != 0 and n, m in Z: transfer_eigen (eigenvalues q, -q^{-1}), pole_ratio_plus, pole_ratio_minus, gauge_conformal_invariance_deformation (both transformations with alpha = q'/q). The older gauge_conformal_invariance (mul_div_mul_left at one q) is left in place; lean.ref should point to GaugeConformal.gauge_conformal_invariance_deformation."
+      },
+      {
+        "field_hash": {
+          "md": "f323e2a16dd9",
+          "ts": "cd6373e78e24",
+          "lean": "600509e8239f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "milnor-amalgamated-flow": [

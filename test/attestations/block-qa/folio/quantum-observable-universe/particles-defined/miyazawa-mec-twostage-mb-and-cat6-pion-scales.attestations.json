@@ -23,6 +23,38 @@
         "reviewed_at": "2026-12-09T21:35:17.917Z",
         "reviewed_sha": "9eb70e95616b601dcf0e3613eefe5f1be26b5abe",
         "notes": "Verified 1-to-1 equivalence between all 3 parts of thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales / prf:miyazawa-mec-twostage-mb-and-cat6-pion-scales and Stage-T2 declarations g_parity_twopion_selects_isovector_magnetic_protects_gA, isoscalar_and_gA_conservation_under_mec, miyazawa_mec_cross_diff_eq, miyazawa_mec_strict_monotonicity, higgs_wavefunction_cancellation_and_2hdm_vs_1hdm_slope, two_stage_top_exponent_enclosure_and_monotonicity, miyazawa_mec_and_twostage_bottom_rg_package in QOU/StandardModel/MiyazawaMagneticMecAndTwoStageBottomRG.lean and borromean_tait_laplacian_exact_solve, nn_scattering_dichotomy_and_core_pion_crossover, goldberger_treiman_hbchpt_polarizability_clearing, gyrator_sub_unity_and_polarizability_hierarchy, deconfinement_thresholds_and_tc_ordering, category6_cal3_pion_scale_map_package in QOU/Observations/Category6Cal3PionScaleMap.lean (0 sorry, 0 custom axioms, 0 Matrix, 0 [Field], 0 R/C/Q)."
+      },
+      {
+        "field_hash": {
+          "md": "164c5de4400a",
+          "ts": "abfc6546f87d",
+          "lean": "85efcffc9df7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:03:18.384Z",
+        "reviewed_sha": "1343235eb60ed9c732020a4a6cba2104af5f1cab",
+        "notes": "m_p g_A = 4 pi f_pi relabelled a model hypothesis, not Goldberger-Treiman (RT-3 pass 22, owner card 2026-12-22); the Lean takes it as a hypothesis, so agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "d748e22ad3ec",
+          "ts": "abfc6546f87d",
+          "lean": "85efcffc9df7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

@@ -28,7 +28,7 @@ sys.path.insert(0, str(HERE.parent))
 from exact_algebraic import certified_real_root  # certified cut of a real root (qou-sdx8)
 try:
     from q_parameter import q_at  # proton pin
-    Q0 = mp.mpf(str(q_at(50)))
+    Q0 = q_at(50)
 except Exception:  # pragma: no cover - fallback to the recorded 50-digit pin
     from qou_substrate.constants import Q_50_DIGIT_STR
     Q0 = mp.mpf(Q_50_DIGIT_STR)

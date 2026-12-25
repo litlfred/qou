@@ -2,7 +2,7 @@ Let $R$ be a commutative ring. For cleared constituent-quark magnetic numerators
 $$
 \Delta(q) = q(q^2 + 1)(3q^2 + 1), \qquad R_{0,\mathrm{num}}(q) = q^6 + 6q^4 + 5q^2 + 1, \qquad D_{\infty,\mathrm{num}}(q) = (2q^2 + 1)^2,
 $$
-at the [aether parameter](#def:aether-parameter) $q \in R$, the following algebraic identities and ordered-ring bounds hold.
+at the [aether deformation parameter](#def:aether-parameter) $q \in R$, the following algebraic identities and ordered-ring bounds hold.
 
 1. *Two-pion $G$-parity selection, isoscalar conservation, and cross-ratio monotonicity.* Under $n$-pion $G$-parity $G(n\pi) = (-1)^n \in \mathbb{Z}$ \cite{siegert1937,miyazawa1951}, every even-pion state satisfies $G((2k)\pi) = +1 = G(J_\mu^{\mathrm{EM,IV}})$ and $G((2k)\pi) \neq -1 = G(A_\mu^{\mathrm{IV}})$. Replacing $G$ by $G + \delta G$ in $(M_p, M_n)$ while holding $G_{\mathrm{ax}} = G$ in $g_A(d, G_{\mathrm{ax}})$ preserves $M_p(S, G + \delta G) + M_n(S, G + \delta G) = M_p(S, G) + M_n(S, G) = 2S$ and satisfies
    $$

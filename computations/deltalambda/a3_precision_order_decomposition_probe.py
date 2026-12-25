@@ -51,6 +51,13 @@ Exact (mpmath). EXPLORATORY — audit + witness only; no fit, nothing wired.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import hashlib
 import json
 import subprocess
@@ -66,7 +73,7 @@ with mp.workdps(max(60, mp.mp.dps)):
     Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
 
     RHO3 = mp.mpf("3.8128")          # ρ_strong(3) = B(³H)/B(²H), physical (frame-independent)
-    C3 = mp.mpf("0.297")             # derived leading (h⁴) Borromean 3-body cluster, #4364
+    C3 = mp.mpf(c3_cluster_mev_str())             # derived leading (h⁴) Borromean 3-body cluster, #4364
     COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, the O(1) physical expectation for cluster coeffs
 
 

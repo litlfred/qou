@@ -14,6 +14,6 @@ $$
 
 *with $x = T_w$ and $r_k \in J^k$. Once the lifts are fixed, this split is unique, and it holds for generic $q$. The graded trace evaluates on the associated graded algebra, transported back by the lifts; for $k = 1$ it is the leading-order term. The residue is the trace of the part of $T_w$ lying in the deeper stratum $J^k$.*
 
-A different choice of lifts moves a term from the graded part to the residue and leaves the total unchanged, so the split is canonical only relative to the chosen lifts, for example standard-basis words of minimal filtration degree. Specialising to $q = q_0$ gives the split at the aether parameter.
+A different choice of lifts moves a term from the graded part to the residue and leaves the total unchanged, so the split is canonical only relative to the chosen lifts, for example standard-basis words of minimal filtration degree. Specialising to $q = q_0$ gives the split at the aether deformation parameter.
 
 **Reading.** The residue is expected to coincide with the residue sum $\mathrm{Res}_{\mathrm{GB}}$ that tallies the rewriting defects from higher filtration strata via the Habiro expansion; that identification is not part of the proposition. Under it, the split mirrors Strutinsky's macroscopic-plus-shell decomposition, with the graded trace as the smooth, macroscopic liquid-drop baseline and the residue as the oscillating shell corrections.

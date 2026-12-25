@@ -25,7 +25,7 @@ Archimedean step: T2 abs_window_kashaev_sub_oneOverN_le
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real Polynomial MathlibExt
+open Real Polynomial _root_.MathlibExt
 
 /-- The per-term error bracket at offset `d`. -/
 noncomputable def fourOneTermErr (ε d Eb : ℝ) : ℝ :=

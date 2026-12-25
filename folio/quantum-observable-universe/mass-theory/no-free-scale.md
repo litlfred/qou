@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring and $q \in R^\times$ the aether parameter, with $h = q - q^{-1}$ and $\hbar_q = 1 - q^{-1}$.*
+*Let $R$ be a commutative ring and $q \in R^\times$ the aether deformation parameter, with $h = q - q^{-1}$ and $\hbar_q = 1 - q^{-1}$.*
 
 1. *(One residual unit.) Among rescalings of mass, length and time by integer weights $(m, l, t)$, those fixing both $\hbar$ (weight $m + 2l - t$) and $c$ (weight $l - t$) are exactly $(-l, l, l)$. So once $\hbar$ and $c$ are fixed (the Planck normalisation), one multiplicative group $\mathbb G_m$ of units survives; its element of weight $l$ acts with weight $l$ on lengths and, since an energy has dimension $ML^2T^{-2}$, with weight $-l + 2l - 2l = -l$ on energies.*
 2. *(Braid rigidity.) Let $\sigma_0, \sigma_1$ in an $R$-algebra satisfy $\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1$, such that $c\,\sigma_0\sigma_1\sigma_0 = 0$ implies $c = 0$ for every $c \in R$. If the rescaled generators $\lambda_i\sigma_i$ also satisfy the braid relation and $\lambda_0\lambda_1$ is a unit, then $\lambda_0 = \lambda_1$.*

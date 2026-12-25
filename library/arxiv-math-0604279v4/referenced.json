@@ -1,0 +1,100 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Multilinear forms and graded algebras",
+    "version": "v4",
+    "document_number": "arXiv:math/0604279v4",
+    "date": "2014-07-02",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-math-0604279v4.pdf",
+    "sha256": "9409a416d030ad4488964121640be31de11031380670df3a4cdf492c6c154bcd",
+    "bytes": 349915,
+    "mtime": "2026-12-25T14:06:32Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2 Bilinear forms and global dimension D=2",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "title": "3 Multilinear forms",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "4  Global dimension D=3",
+      "page": 11
+    },
+    {
+      "level": 1,
+      "title": "5 Homogeneous algebras associated with multilinear forms",
+      "page": 14
+    },
+    {
+      "level": 1,
+      "title": "6 Examples",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "title": "6.1 Yang-Mills algebra",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "title": "6.2 Super Yang-Mills algebra",
+      "page": 19
+    },
+    {
+      "level": 2,
+      "title": "6.3 The algebras A(, N) for s+1N 2",
+      "page": 20
+    },
+    {
+      "level": 2,
+      "title": "6.4 The algebra Au",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "7 Semi-cross product (twist)",
+      "page": 22
+    },
+    {
+      "level": 1,
+      "title": "8 Actions of quantum groups",
+      "page": 24
+    },
+    {
+      "level": 1,
+      "title": "9 Further prospect",
+      "page": 27
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/math/0604279"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'). Licence not established: export.arxiv.org is blocked by this session's network policy, and the PDF carries no licence notice. Copy held in litlfred/qou-private."
+  }
+}
