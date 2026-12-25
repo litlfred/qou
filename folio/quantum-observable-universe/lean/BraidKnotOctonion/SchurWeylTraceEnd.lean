@@ -840,3 +840,224 @@ theorem qtrace_gamE_pow_split {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRe
   omega
 
 end Field
+
+/-! ## The full twist `γ^r` is a scalar on each `W_{r,j}` -/
+
+theorem opE_add {ι : Type*} [Fintype ι] (M N : ι → ι → R) : opE M + opE N = opE (M + N) := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  simp only [LinearMap.add_apply, Pi.add_apply, opE_apply, add_mul, Finset.sum_add_distrib]
+
+/-- The weighted rotation `ρ` as an operator. -/
+noncomputable def rhoE (q : R) (n : ℕ) : Module.End R ((Fin (n + 1) → Fin 2) → R) :=
+  opE fun a b => rho q n a b
+
+/-- The weighted rotation `ρ'` as an operator. -/
+noncomputable def rho'E (q : R) (n : ℕ) : Module.End R ((Fin (n + 1) → Fin 2) → R) :=
+  opE fun a b => rho' q n a b
+
+/-- The operator `K` with `γ = ρ + E K`. -/
+noncomputable def KmE (q : R) (n : ℕ) : Module.End R ((Fin (n + 1) → Fin 2) → R) :=
+  opE fun a b => Km q n a b
+
+theorem gamE_eq_rhoE_add (hq : IsUnit q) (n : ℕ) : gamE q n = rhoE q n + EmE q n * KmE q n := by
+  rw [gamE, rhoE, EmE, KmE, opE_mul, opE_add, gam_eq_rho_add hq n]; rfl
+
+theorem rhoE_mul_EmE (hq : IsUnit q) (n : ℕ) : rhoE q n * EmE q n = EmE q n * rho'E q n := by
+  have h := rho_mul_Em hq n
+  rw [rhoE, rho'E, EmE, opE_mul, opE_mul]
+  congr 1
+
+theorem KmE_mul_EmE (hq : IsUnit q) (n : ℕ) : KmE q n * EmE q n = gamE q n - rho'E q n := by
+  have h := Km_mul_Em hq n
+  rw [KmE, EmE, gamE, rho'E, opE_mul, opE_sub]
+  congr 1
+
+theorem rhoE_pow (q : R) (n : ℕ) :
+    ∀ p, rhoE q n ^ p = opE fun a b => (rho q n ^ p) a b
+  | 0 => by
+    refine LinearMap.ext fun v => funext fun a => ?_
+    rw [pow_zero, Module.End.one_apply, opE_apply, pow_zero, Finset.sum_eq_single a]
+    · simp
+    · intro b _ hb; simp [Ne.symm hb]
+    · intro h; exact absurd (Finset.mem_univ a) h
+  | p + 1 => by
+    rw [pow_succ, rhoE_pow q n p, rhoE, opE_mul, pow_succ]
+    rfl
+
+/-- **`ρ^r` is the scalar `twistScalar` on weight `j`.** -/
+theorem rhoE_pow_apply (q : R) {n j : ℕ} {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp j v) :
+    (rhoE q n ^ (n + 1)) v = twistScalar q n j • v := by
+  funext a
+  rw [rhoE_pow, opE_apply, rho_eq_wRot, Pi.smul_apply, smul_eq_mul]
+  simp only [wRot, rotMat_pow_apply, rot_iterate_self, ite_mul, zero_mul]
+  rw [Finset.sum_ite_eq Finset.univ a, if_pos (Finset.mem_univ _)]
+  by_cases ha : ones a = j
+  · have hP := prod_wRot_weights (fun j => q ^ (n - j))
+      (fun j => q ^ (j - 1) * Ring.inverse q ^ 2) (n + 1) a
+    simp only at hP
+    rw [hP]
+    have hS : lastOnes (n + 1) a = ones a := by
+      have := lastOnes_mul a (rot_iterate_self a)
+      exact Nat.eq_of_mul_eq_mul_left (Nat.succ_pos n) this
+    rw [hS, ha, twistScalar]
+  · rw [hv a ha, mul_zero, mul_zero]
+
+theorem prj_EmE (q : R) {n : ℕ} (m : ℕ) (y : (Fin (n + 1) → Fin 2) → R) :
+    prj (m + 1) (EmE q n y) = EmE q n (prj m y) := by
+  funext a
+  unfold prj
+  split_ifs with ha
+  · simp only [EmE_apply]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    by_cases hE : Em q n a b = 0
+    · simp [hE]
+    · have := Em_weight q a b hE
+      rw [if_pos (by omega)]
+  · exact (supp_EmE q (supp_prj m y) a ha).symm
+
+theorem prj_zero_EmE (q : R) {n : ℕ} (y : (Fin (n + 1) → Fin 2) → R) :
+    prj 0 (EmE q n y) = 0 := by
+  funext a
+  unfold prj
+  split_ifs with ha
+  · simp only [EmE_apply, Pi.zero_apply]
+    refine Finset.sum_eq_zero fun b _ => ?_
+    by_cases hE : Em q n a b = 0
+    · rw [hE, zero_mul]
+    · have := Em_weight q a b hE; omega
+  · rfl
+
+theorem supp_WPE {n m : ℕ} {X : Module.End R ((Fin (n + 1) → Fin 2) → R)}
+    (hX : WPE X) {v : (Fin (n + 1) → Fin 2) → R} (hv : Supp m v) : Supp m (X v) := by
+  intro a ha
+  rw [apply_eq_sum_ent]
+  refine Finset.sum_eq_zero fun b _ => ?_
+  by_cases hX0 : ent X a b = 0
+  · rw [hX0, zero_mul]
+  · rw [hv b (by rw [← hX a b hX0]; exact ha), mul_zero]
+
+theorem EpowE_eq (q : R) {n : ℕ} (k : ℕ) (x : (Fin (n + 1) → Fin 2) → R) :
+    EpowE q n k x = (EmE q n ^ k) x := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [EpowE_succ, ih, pow_succ', Module.End.mul_apply]
+
+theorem EpowE_EmE (q : R) {n : ℕ} (k : ℕ) (x : (Fin (n + 1) → Fin 2) → R) :
+    EpowE q n k (EmE q n x) = EpowE q n (k + 1) x := by
+  rw [EpowE_eq, EpowE_eq, pow_succ, Module.End.mul_apply]
+
+theorem EpowE_comm {n : ℕ} (q : R) {X : Module.End R ((Fin (n + 1) → Fin 2) → R)}
+    (hc : X * EmE q n = EmE q n * X) (k : ℕ) (x : (Fin (n + 1) → Fin 2) → R) :
+    EpowE q n k (X x) = X (EpowE q n k x) := by
+  rw [EpowE_eq, EpowE_eq, ← Module.End.mul_apply, ← Module.End.mul_apply,
+    ((Commute.pow_left hc.symm k)).eq]
+
+/-- The full twist on highest-weight vectors that are in the image of `E^{r−2j}`. -/
+theorem fullTwistE_of_range (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (j : ℕ)
+    (hj : 2 * j ≤ n + 1) {w : (Fin (n + 1) → Fin 2) → R} (hw : Supp (n + 1 - j) w)
+    (hE : EmE q n w = 0)
+    (hr : ∃ u, EcE q n j (n + 1 - 2 * j) u = fun y : St n (j + (n + 1 - 2 * j)) => w y.1) :
+    (gamE q n ^ (n + 1)) w = twistScalar q n j • w := by
+  set k := n + 1 - 2 * j with hk
+  have hwk : Supp (j + k) w := by rwa [show j + k = n + 1 - j by omega]
+  obtain ⟨u, hu⟩ := hr
+  set v := ext0 j u with hvdef
+  have hsv : Supp j v := supp_ext0 u
+  have hvw : EpowE q n k v = w := by
+    rw [hvdef, ← ext0_EcE, hu]
+    funext c
+    simp only [ext0]
+    split_ifs with h
+    · rfl
+    · exact (hwk c h).symm
+  obtain ⟨kp, hA, -⟩ := pow_decomp (gamE q n) (rhoE q n) (rho'E q n) (EmE q n) (KmE q n)
+    (gamE_eq_rhoE_add hq n) (rhoE_mul_EmE hq n) (KmE_mul_EmE hq n) (n + 1)
+  have hGv : (gamE q n ^ (n + 1)) v = twistScalar q n j • v + EmE q n (kp v) := by
+    rw [hA, LinearMap.add_apply, rhoE_pow_apply q hsv, Module.End.mul_apply]
+  have hGsupp : Supp j ((gamE q n ^ (n + 1)) v) := supp_WPE (WPE_gamE_pow q n (n + 1)) hsv
+  have key : ∃ y : (Fin (n + 1) → Fin 2) → R, (j = 0 → y = 0) ∧
+      (∀ i, j = i + 1 → Supp i y) ∧
+        (gamE q n ^ (n + 1)) v = twistScalar q n j • v + EmE q n y := by
+    have hp := congrArg (prj j) hGv
+    rw [prj_of_supp hGsupp, prj_add, prj_smul, prj_of_supp hsv] at hp
+    rcases Nat.eq_zero_or_pos j with h0 | hpos
+    · refine ⟨0, fun _ => rfl, fun i hi => by omega, ?_⟩
+      rw [hp, h0, prj_zero_EmE, LinearMap.map_zero]
+    · obtain ⟨i, hi⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+      refine ⟨prj i (kp v), fun h => by omega, fun i' hi' => ?_, ?_⟩
+      · rw [show i' = i by omega]; exact supp_prj i _
+      · rw [hp, hi, prj_EmE]
+  obtain ⟨y, hy0, hyS, hGvy⟩ := key
+  have h1 : (gamE q n ^ (n + 1)) w = twistScalar q n j • w + EpowE q n (k + 1) y := by
+    rw [← hvw, ← EpowE_comm q (gamE_pow_comm_EmE hq n (n + 1)) k v, hGvy, EpowE_eq, EpowE_eq,
+      EpowE_eq, map_add, LinearMap.map_smul, pow_succ, Module.End.mul_apply]
+  have h2 : EpowE q n (k + 2) y = 0 := by
+    have h3 := congrArg (fun x => EmE q n x) h1
+    simp only at h3
+    rw [map_add, ← EpowE_succ, LinearMap.map_smul, hE, smul_zero, zero_add,
+      ← Module.End.mul_apply, ← gamE_pow_comm_EmE hq n (n + 1), Module.End.mul_apply, hE,
+      LinearMap.map_zero] at h3
+    exact h3.symm
+  have hy : y = 0 := by
+    rcases Nat.eq_zero_or_pos j with h0 | hpos
+    · exact hy0 h0
+    · obtain ⟨i, hi⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+      exact EpowE_inj hq hqn i (k + 2) (by omega) y (hyS i hi) h2
+  rw [h1, hy, EpowE_eq, LinearMap.map_zero, add_zero]
+
+/-- **The full twist on highest-weight vectors.** If `w` has weight `r − j` (`2j ≤ r`) and
+`E w = 0`, then `γ^r w = twistScalar · w`. Over a ring `E^{r−2j}` need not be onto, but some
+multiple `c w`, with `c` not a zero divisor, is in its image, and `c` cancels. -/
+theorem fullTwistE (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (j : ℕ)
+    (hj : 2 * j ≤ n + 1) {w : (Fin (n + 1) → Fin 2) → R} (hw : Supp (n + 1 - j) w)
+    (hE : EmE q n w = 0) : (gamE q n ^ (n + 1)) w = twistScalar q n j • w := by
+  obtain ⟨c, hc, hr⟩ := MathlibExt.exists_regular_smul_mem_range
+    (by rw [card_St, card_St, show j + (n + 1 - 2 * j) = n + 1 - j by omega,
+      Nat.choose_symm (by omega)])
+    (EcE q n j (n + 1 - 2 * j)) (EcE_inj hq hqn j _ (by omega))
+  have h := fullTwistE_of_range hq hqn j hj (w := c • w)
+    (fun b hb => by rw [Pi.smul_apply, hw b hb, smul_zero])
+    (by rw [LinearMap.map_smul, hE, smul_zero]) (hr fun y => w y.1)
+  rw [LinearMap.map_smul, smul_comm, ← sub_eq_zero, ← smul_sub] at h
+  exact sub_eq_zero.mp (eq_zero_of_smul hc h)
+
+theorem fullTwistE_pow (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (j : ℕ)
+    (hj : 2 * j ≤ n + 1) {w : (Fin (n + 1) → Fin 2) → R} (hw : Supp (n + 1 - j) w)
+    (hE : EmE q n w = 0) :
+    ∀ t, (gamE q n ^ ((n + 1) * t)) w = twistScalar q n j ^ t • w
+  | 0 => by simp
+  | t + 1 => by
+    rw [show (n + 1) * (t + 1) = (n + 1) * t + (n + 1) by ring, pow_add, Module.End.mul_apply,
+      fullTwistE hq hqn j hj hw hE, LinearMap.map_smul,
+      fullTwistE_pow hq hqn j hj hw hE t, smul_smul, pow_succ, mul_comm]
+
+theorem ext0_XlE {n : ℕ} {X : Module.End R ((Fin (n + 1) → Fin 2) → R)} (hX : WPE X)
+    (m : ℕ) (u : St n m → R) : ext0 m (XlE X m u) = X (ext0 m u) := by
+  funext a
+  by_cases ha : ones a = m
+  · rw [apply_eq_sum_ent]
+    simp only [ext0, ha, dif_pos, XlE, opR_apply]
+    rw [sum_over_weight (fun c => ent X a c * (if h : ones c = m then u ⟨c, h⟩ else 0)) m
+      (fun c hc => by simp [hc])]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [dif_pos c.2]
+  · rw [supp_WPE hX (supp_ext0 u) a ha]
+    simp only [ext0]; rw [dif_neg ha]
+
+/-- **The full twist on the standard module `W_{r,j}`** (`2j ≤ r`): `γ^{rt}` acts on `W_{r,j}`
+as the scalar `(q^{r(r−1) − 2j(r−j+1)})^t` (`twistScalar`). -/
+theorem gamWE_fullTwist (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (j t : ℕ)
+    (hj : 2 * j ≤ n + 1) :
+    gamWE hq n ((n + 1) * t) j = twistScalar q n j ^ t • LinearMap.id := by
+  apply LinearMap.ext
+  rintro ⟨u, hu⟩
+  apply Subtype.ext
+  rw [gamWE, LinearMap.restrict_apply, LinearMap.smul_apply, LinearMap.id_apply,
+    Submodule.coe_smul]
+  apply ext0_inj
+  rw [ext0_XlE (WPE_gamE_pow q n _), ext0_smul]
+  have hE : EmE q n (ext0 (n + 1 - j) u) = 0 := by
+    rw [← ext0_ElE]
+    have : ElE q n (n + 1 - j) u = 0 := hu
+    rw [this]; funext c; simp [ext0]
+  exact fullTwistE_pow hq hqn j hj (supp_ext0 u) hE t
