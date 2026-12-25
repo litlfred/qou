@@ -12653,3 +12653,4 @@ import QOU.Nuclear.M1ScissorsModeAndEndersSumRuleBridge
 import QOU.StandardModel.QEDCrossingBhabhaMollerAndAnnihilationBridge
 import QOU.Nuclear.ISGMRBreathingModeAndIncompressibilityBridge
 import QOU.StandardModel.RareBsMuMuAndBToXsGammaFCNCBridge
+import QOU.Nuclear.BohrWheelerFissilityAndFissionBarrierBridge
