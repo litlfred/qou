@@ -1317,11 +1317,6 @@
    "pr": "#11549",
    "reason": "Sign behaviour of polynomials at large arguments over an ordered (Archimedean) field: the bounds divide by leading coefficients. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
   },
-  "QOU/Core/YekutieliZhangReesDualizing.lean": {
-   "field-class": 1,
-   "pr": "#11549",
-   "reason": "Formalizes the cited Yekutieli–Zhang rigid dualizing complex setting, stated over a base field k with FiniteDimensional k; the hypotheses are those of the cited result."
-  },
   "QOU/EightfoldWay/MesonJonesTraceUnitRatio.lean": {
    "field-class": 1,
    "field-tactic": 5,
