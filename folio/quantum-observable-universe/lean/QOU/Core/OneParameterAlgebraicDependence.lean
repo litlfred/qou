@@ -57,6 +57,8 @@ theorem not_algebraicIndependent_of_rational {R K ι : Type*} [CommRing R] [Comm
   haveI : FaithfulSMul Ru S := (faithfulSMul_iff_algebraMap_injective Ru S).2 fun a b hab =>
     Subtype.ext (congrArg (fun s : S => (s : K)) hab)
   haveI : IsScalarTower R Ru S := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  haveI : FaithfulSMul R Ru := (faithfulSMul_iff_algebraMap_injective R Ru).2 fun a b hab =>
+    hinj (congrArg (fun x : Ru => (x : K)) hab)
   have hdeg : Algebra.trdeg R S ≤ 1 := by
     rw [← trdeg_add_eq R Ru (A := S), trdeg_eq_zero (R := Ru) (A := S), add_zero]
     exact trdeg_adjoin_singleton_le_one u

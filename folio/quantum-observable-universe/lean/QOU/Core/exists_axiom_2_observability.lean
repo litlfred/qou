@@ -13,6 +13,8 @@ over a commutative ring, the adjoint representation of `𝔰𝔩₂` has no inva
 
 namespace QOU.QuantumObservableUniverse
 
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 open LieAlgebra.SpecialLinear
 
 /-- **Lemma.** Over a commutative ring `K` the adjoint module of `𝔰𝔩₂(K)` has trivial invariant

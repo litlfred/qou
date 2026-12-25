@@ -320,7 +320,8 @@ theorem bReach_to_zero {H : Type*} [Group H] (a b c : H) (j : Fin 8) (h : H)
 theorem bPair_mem_reach (i : Fin 8) (k : Fin 4) :
     bPair i k ∈ Subgroup.closure {h | Reach bGluing bPair 0 0 h} := by
   have hr := bReach_to_zero _ _ _ _ _ (Reach.step k (bReach_from_zero bA bB bC i))
-  simpa using Subgroup.inv_mem _ (Subgroup.subset_closure hr)
+  exact (by simpa [bPair] using Subgroup.inv_mem _ (Subgroup.subset_closure hr) :
+    bWord bA bB bC i k ∈ Subgroup.closure (Reach bGluing (bWord bA bB bC) 0 0))
 
 /-! ## §5 — over a ring containing `i` -/
 

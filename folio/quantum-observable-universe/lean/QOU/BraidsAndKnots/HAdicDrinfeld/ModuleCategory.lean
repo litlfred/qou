@@ -174,7 +174,7 @@ instance : Linear k (Rep.{u, w, v} D) where
 /-- The action of the invariant tensor `t` on `X ⊗ Y`. -/
 def casimirHom (X Y : Rep.{u, w, v} D) : tensorObj X Y ⟶ tensorObj X Y :=
   ⟨pairAction X Y D.t, fun a => by
-    rw [tensorObj_ρ, ← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_mul (pairAction X Y),
+    erw [tensorObj_ρ, ← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_mul (pairAction X Y),
       ← map_mul (pairAction X Y), (D.invariant a).eq]⟩
 
 /-- The underlying map of a conjugate `i ≫ g ≫ i⁻¹`. -/
@@ -186,7 +186,7 @@ theorem conj_f {X Y : Rep.{u, w, v} D} (i : X ≅ Y) (g : Y ⟶ Y) (φ : X.V →
 
 /-- The underlying map, as a ring map on endomorphisms. -/
 def endRingHom (X : Rep.{u, w, v} D) : End X →+* Module.End k X.V where
-  toFun φ := Hom.f φ
+  toFun φ := Hom.f φ.asHom
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl

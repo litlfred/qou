@@ -37,7 +37,8 @@ theorem six_lt_card_partition {n : ℕ} (hn : 5 ≤ n) : 6 < Fintype.card (Nat.P
     have := Fintype.card_le_of_injective
       (fun k => (⟨fiveParts k, fun h => hpos k _ h, hsum k⟩ : Nat.Partition 5))
       fun k l h => hinj (congrArg Nat.Partition.parts h)
-    simpa using this
+    simp only [Fintype.card_fin] at this
+    exact this
   | succ n _ ih =>
     refine ih.trans_le (Fintype.card_le_of_injective addOne fun p q h => ?_)
     exact Nat.Partition.ext ((Multiset.cons_inj_right 1).mp (congrArg Nat.Partition.parts h))

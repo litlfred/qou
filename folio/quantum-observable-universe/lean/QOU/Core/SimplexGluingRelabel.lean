@@ -26,9 +26,10 @@ omit [Fintype V] [DecidableEq V] in
 theorem IsIso.symm (h : IsIso G G' e α) : IsIso G' G e.symm fun t => (α (e.symm t))⁻¹ := by
   intro t k t' σ
   rw [h]
-  simp only [Equiv.apply_symm_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
   rw [show α (e.symm t') * ((α (e.symm t'))⁻¹ * σ * (α (e.symm t))⁻¹⁻¹) * (α (e.symm t))⁻¹ = σ by
     group]
+  simp only [Equiv.apply_symm_apply]
+  rw [← Equiv.Perm.mul_apply, mul_inv_cancel, Equiv.Perm.one_apply]
 
 /-- **Glued points go to glued points.** -/
 theorem IsIso.rel (h : IsIso G G' e α) {x y : T × Point V R c} (hr : Rel G x y) :
