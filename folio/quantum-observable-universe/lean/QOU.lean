@@ -12608,3 +12608,5 @@ import QOU.StandardModel.N32N34RibbonDualityAndSUq5UnimodularityAttack
 import QOU.StandardModel.N70BringReebResolventAndF7Attack
 import QOU.StandardModel.NeutronBetaCorrelationsAndFierzBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
+
+import QOU.StandardModel.N47TwoYukawaFCCEquilibriumAttack
