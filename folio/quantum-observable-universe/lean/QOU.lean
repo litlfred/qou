@@ -12675,3 +12675,4 @@ import QOU.StandardModel.SahaRecombinationPeeblesAndSilkDampingBridge
 import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
+import QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge
