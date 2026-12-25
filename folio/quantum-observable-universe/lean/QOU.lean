@@ -12645,3 +12645,4 @@ import QOU.Nuclear.GiantResonancesISGQRIVGDRAndTRKBridge
 import QOU.StandardModel.KaonEpsPrimeDeltaIHalfAndVusBridge
 import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
 import QOU.StandardModel.BMesonSin2BetaAndUnitarityTriangleBridge
+import QOU.Nuclear.M1ScissorsModeAndEndersSumRuleBridge
