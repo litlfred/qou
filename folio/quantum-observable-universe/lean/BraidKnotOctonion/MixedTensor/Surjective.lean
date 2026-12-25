@@ -31,8 +31,6 @@ variable {K : Type*} [Field K] {d : ℕ} {m n : ℕ}
 theorem NotRootOfUnity.inv {q : K} (hgen : NotRootOfUnity q) : NotRootOfUnity q⁻¹ := fun m hm h => by
   rw [inv_pow, inv_eq_one] at h; exact hgen m hm h
 
-section Main
-
 variable [NeZero d] {q : K} (hq : q ≠ 0) (hgen : NotRootOfUnity q)
 
 include hq hgen
@@ -294,9 +292,13 @@ theorem com_le_gen (n m : ℕ) : com (mixed (d := d) q q⁻¹ m n) ≤ gen d q q
   rw [h2]
   exact add_mem h1 hB
 
-end Main
+end QOU.SchurWeyl.MixedTensor
 
-variable [NeZero d]
+namespace QOU.SchurWeyl.MixedTensor
+
+open Finset QOU.SchurWeyl.QuantumGLRing QOU.SchurWeyl.QuantumGL GenericParameter
+
+variable {K : Type*} [Field K] {d : ℕ} [NeZero d]
 
 /-- **The two-sided Hecke algebra maps onto the operators on the mixed tensor space that commute with `U_q(gl_d)`.** -/
 theorem act_surjective (q : Kˣ) (hgen : NotRootOfUnity (q : K)) (m n : ℕ) : Function.Surjective (act d q m n) := by
