@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:14:09.411792+00:00",
-  "commitSha": "7e461d23461a717423ec70bffb03a27e54c9df2a",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:41:00.590090+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "all_11_mirrors_strictly_below_2Ft0_ceiling_and_schmidt_dichotomy_exact",
@@ -55,10 +55,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 32,
+  "durationMs": 7,
   "computation": "nuclear-wave20-mirror-beta-decays",
   "scriptFile": "nuclear_wave20_mirror_beta_decays_probe.py",
-  "scriptHash": "878a5c39b4fc",
+  "scriptHash": "2c7d2fd54cdf",
   "scriptCommitSha": "7e461d23461a717423ec70bffb03a27e54c9df2a",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -69,9 +69,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -98,7 +97,7 @@
       "mpmath_crosscheck_dps": 95,
       "output_dps": 85,
       "lean_module": "QOU.Nuclear.MirrorBetaDecaysAndGTQuenchingBridge",
-      "elapsed_seconds": "7640347/500000000"
+      "elapsed_seconds": "2977349/1000000000"
     },
     "upstream_qou_scales_85dps": {
       "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
@@ -570,5 +569,8 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): electroweak-vev-custodial-closure, gamow-teller-ikeda-and-solar-capture, neutron-beta-correlations-and-fierz-bridge, nuclear-wave17-cluster-radioactivity, superallowed-ft-and-solar-pp-bridge, tritium-and-mirror-beta-gt-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

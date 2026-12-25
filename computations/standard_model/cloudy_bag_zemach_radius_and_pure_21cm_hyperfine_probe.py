@@ -361,7 +361,7 @@ def main() -> None:
                 raise SystemExit(f"FAILED assertion: {a.to_dict()}")
         print(f"DRY-RUN PASS ({len(wb.assertions)}/{len(wb.assertions)} assertions, F28 Cloudy-Bag Zemach & Pure 21-cm HFS)")
     else:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): bound-state-qed-positronium-lamb-bridge, nucleon-cloudy-bag-radii, nucleon-two-body-pion-cloud-moments, quantum-metrology-and-alpha-recoil-bridge'})
         print(f"Wrote {out_path}")
     print(f"  r_Z^QOU (hbar_q / GT / mid) = {fmt_arb(rZ_hbar_fm, 6)} / {fmt_arb(rZ_GT_fm, 6)} / {fmt_arb(rZ_mid_fm, 6)} fm")
     print(f"  <r^3>_(2)^QOU (mid)         = {fmt_arb(r3_mid_fm3, 5)} fm^3 (vs CREMA 2.27 ± 0.16 -> {fmt_arb((r3_mid_fm3 - r3_crema_fm3) / r3_crema_unc, 3)} sigma)")

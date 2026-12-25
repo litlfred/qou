@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T14:28:11.829522+00:00",
-  "commitSha": "67a234b4fc5df507680778994c2c0dc0956ae322",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:43:01.414986+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 708,
+  "durationMs": 16,
   "computation": "n64-bulk-gap-universality-and-thermal-hub",
   "scriptFile": "n64_bulk_gap_universality_and_thermal_hub_probe.py",
-  "scriptHash": "d3f3ed5cb56f",
+  "scriptHash": "50bd9c15158d",
   "scriptCommitSha": "67a234b4fc5df507680778994c2c0dc0956ae322",
   "precisionMetadata": {
     "compute_dps": 115,
@@ -66,9 +66,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -360,5 +359,8 @@
         "nuclear_cell_vs_AME2020_Fe56_BA_pct": "-5.595026867"
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
