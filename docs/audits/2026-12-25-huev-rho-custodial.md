@@ -121,7 +121,7 @@ expected and both triplets fail. The expectation was not edited.
 
 ## Open (what would make it Derived)
 
-1. Derive `HiggsCovariantWordCustodialShadow`: show the classical shadow `(D − 1)/h → JM` of the
+1. (Attempted 2026-12-25, see "Discharge attempt": obstructed; the JM cable word is diagonal. Remaining route: derive `ChiralProbeSplit`.) Derive `HiggsCovariantWordCustodialShadow`: show the classical shadow `(D − 1)/h → JM` of the
    tower word acts on `X_H = A ⊗ A*` by left multiplication (SU(2)_L) and by the right Cartan
    `T₃ᴿ` (hypercharge), with coupling ratio g'/g left free (ρ = 1 does not need its value).
 2. q ≠ 1 (quantities carry quantum dimensions). The vacuum η is invariant under the diagonal
@@ -132,3 +132,93 @@ expected and both triplets fail. The expectation was not edited.
    untested. No vertex operators or 6j symbols are commuted in the classical-shadow proof.
 3. The ρ = 1 row of `sm-operator-comparison-tables.md` (21–23) could cite the Lean once an owner
    card approves the content change.
+
+## Discharge attempt (2026-12-25, same bean)
+
+**Verdict: (b), an exact obstruction.** `HiggsCovariantWordCustodialShadow` does not follow from
+the corpus Jucys–Murphy word, at any `q`, and the corpus does not define it either (it is not a
+definition in disguise: no block or Lean file assigns the JM word a left/right action on `X_H`).
+Lean: [`QOU/StandardModel/HiggsCovariantShadowObstruction.lean`](../../folio/quantum-observable-universe/lean/QOU/StandardModel/HiggsCovariantShadowObstruction.lean)
+(imported in `lean/QOU.lean`; `lean -DautoImplicit=false -s 65536`, exit 0, no warnings;
+`#print axioms`: `propext, Quot.sound` for the generic-`q` theorems, plus `Classical.choice` from
+Mathlib's quaternion `simp`/`ring` for the shadow theorems; no new axiom, no placeholder proof,
+no matrix type, no fraction).
+
+### Where the strands are (corpus evidence)
+
+- `YukawaCovariantVertexWords.lean` l. 121–134: `YukawaCovariantReading.covD_eq : covD = s₁ s₀ s₀ s₁ − 1`;
+  `jucysMurphy_two` (l. 42): `J₂ = 1 + h (s₁ + s₁ s₀ s₁)`; `fullTwist_three`: `J₂ = Δ₂⁻² Δ₃²`, the
+  monodromy of strand 2 round the cable of strands 0, 1.
+- `Sm36HiggsChainOrder.lean` l. 84–103 (`CovariantHiggsReading.dhWord = covD · (s₀⁸ − 1)`) and
+  `H4D2_dvd` of #14082: the Higgs leg sits on the crossing `s₀`, i.e. the two Higgs strands
+  (`V_L`, `V_R` of `X_H = A ⊗ A*`, `def:higgs-bidoublet-vacuum`) are strands 0 and 1, and the
+  derivative strand is strand 2.
+- So `s₀` does **not** carry a gauge field: inside `J₂` the letter `s₀²` is the internal
+  `V_L`–`V_R` monodromy of the Higgs pair; the only strand that could carry a field is strand 2.
+
+### Key computation (generic `q`)
+
+In the Temperley–Lieb quotient (`V` two-dimensional) write `sᵢ = q − Uᵢ`, `Uᵢ² = [2] Uᵢ`,
+`U₀ U₁ U₀ = U₀` (`hecke_of_tl`: these `sᵢ` satisfy the repo relation `s² = 1 + (q − q⁻¹) s`).
+`U₀ = η ∘ ε ⊗ id₂` is the vacuum point/copoint of `X_H` on strands 0, 1. Then
+
+- `s₀ U₀ = −q⁻¹ U₀`, `s₀ s₁ U₀ = −q U₁ U₀`, `s₁ s₀ s₁ U₀ = U₁ U₀`;
+- `jmShadow_on_vacuum`: `(s₁ + s₁ s₀ s₁) U₀ = q U₀`;
+- `jm_on_vacuum`: `J₂ U₀ = q² U₀`; `covD_on_vacuum`: `D U₀ = q (q − q⁻¹) U₀`.
+
+`D η` is a fixed multiple of `η` (the framing scalar of the monodromy round the cable, as
+naturality of the braiding predicts): no `su(2)` direction, no `W`, no `B`. At `q = 1` the JM
+element is the classical `L₂ = (0 2) + (1 2) = 1 + 2 S₂ · (S₀ + S₁)`: strand 2 couples to the
+**total** spin of the Higgs pair, which is zero on the vacuum singlet.
+
+### Classical shadow (`q = 1`, `X_H ≅ ℍ[R]`)
+
+Any gauge field that the JM word can carry enters through the state of strand 2, and the same
+state couples to both Higgs strands. Through `V_R ≅ V*` (the `ε` pairing turns `1 ⊗ σ` into
+`Φ ↦ −Φ σ`) the word is `Φ ↦ P Φ − Φ P`: the diagonal, custodial `SU(2)_V`.
+
+- `kinetic_vacuum_axial`: `normSq (L φ − φ r) = φ² normSq (L − r)`. Gauge masses come only from
+  the axial difference `L − r`.
+- `diagonal_word_kills_vacuum`, `diagonal_kinetic_zero`, `jmSingleProbe_massless`: with `r = L`
+  every gauge mass is zero.
+- `diagonal_ne_electroweak`: on integers `covWord ≠ 0` on the vacuum while every diagonal word is
+  `0`, so no single-probe reading equals `covWord`.
+
+The other strand assignment (gauge on the side strand 0, Higgs on strands 1, 2) gives
+`(0 2) + (1 2)` = a field on **one** factor of `X_H` plus a fieldless internal swap
+(`sideStrand_left_only`, `sideStrand_right_full`). On `V_R` this is a genuine right action, but
+with a full `su(2)` letter: three right-handed fields `W_R`, not hypercharge. `fullRight_mixing`:
+a full right letter mixes the charged `W` with `W_R`, `normSq (L − r) = Σ (g W_a − g_R X_a)²`;
+hypercharge `= T₃ᴿ` is the Cartan restriction `X₁ = X₂ = 0` (`cartan_restriction`), which no JM
+word supplies (it is the `cartanHypercharge` definition of `ElectroweakVevCustodialClosure`).
+
+### Which step fails, and the minimal extra premise
+
+The step that fails is "the monodromy of one strand round `X_H` acts chirally". It acts through
+the diagonal (total) charge of the cable, which the custodial vacuum annihilates, so the JM word
+alone gives `m_W = m_Z = 0`. The minimal extra premise is the Conditional class
+**`ChiralProbeSplit`** (no instance): the classical shadow of the covariant derivative is the sum
+of a left monodromy round `V_L` alone, with an `su(2)` letter `g W·(i, j, k)`, and a right
+monodromy round `V_R` alone, with the Cartan letter `g' B k`. Under it
+`shadow_of_chiralProbeSplit` and `chiralProbeSplit_kinetic` give the premise of
+`HiggsGaugeVertexWordsCustodialRho` and hence the vertex words and ρ = 1. In braid terms this is
+two single-crossing monodromies (`s² − 1 = h s` on each Higgs strand, with independent probe
+states, the right one Cartan-valued), not the cable JM element `s₁ s₀² s₁ − 1`.
+
+### Generic `q`
+
+`jm_on_vacuum` and `covD_on_vacuum` hold over any commutative ring with `q` a unit, so the
+obstruction is not a `q = 1` artefact. Whether a q-deformed `ChiralProbeSplit` keeps
+`kin_Z/kin_W = N/g²` is still open (Open item 2 above). No vertex operator or 6j symbol is
+commuted: the TL computation is in a noncommutative ring, word order kept throughout.
+
+### Literature
+
+Schur–Weyl / Jucys–Murphy: the JM elements generate the Gelfand–Tsetlin subalgebra and lie in the
+centraliser of the diagonal `U_q(sl₂)` action on `V^{⊗n}` (Jucys 1974, Murphy 1981,
+Okounkov–Vershik 1996, already cited in `YukawaCovariantVertexWords.lean`); so any JM word
+commutes with the diagonal action and acts on each isotypic part by a scalar. That is the
+textbook reason the obstruction exists; the TL computation above is its exact form on the
+vacuum. Chiral gauging of a bidoublet with SU(2)_L on the left and U(1) ⊂ SU(2)_R on the right is
+the standard custodial setup (Sikivie et al. 1980; Logan 2014 §5.3, cited above). No probe was
+run for this section (all statements are Lean theorems).

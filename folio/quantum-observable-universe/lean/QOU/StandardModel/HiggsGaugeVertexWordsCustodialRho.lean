@@ -60,6 +60,12 @@ identification of the corpus covariant derivative (the Jucys–Murphy word
 `D = s₁ s₀² s₁ − 1` of `YukawaCovariantReading`, Conditional) with the left-`SU(2)_L` /
 right-`T₃ᴿ` gauge letter on `X_H`, together with the kinetic pairing being the pivotal norm.
 No measured value enters; `g, g', v, h` and the fields are free ring elements.
+
+Discharge attempt (`HiggsCovariantShadowObstruction`): the premise does NOT follow from the JM
+word. The JM word is the monodromy of one strand round the whole cable `X_H`; on the vacuum it is
+the scalar `q` (`jmShadow_on_vacuum`), and its single-probe shadow `P Φ − Φ P` kills the vacuum.
+The minimal extra premise is `ChiralProbeSplit` (left `su(2)` monodromy round `V_L`, right Cartan
+monodromy round `V_R`).
 -/
 
 set_option autoImplicit false
