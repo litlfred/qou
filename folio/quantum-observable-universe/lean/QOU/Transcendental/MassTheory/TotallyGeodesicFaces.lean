@@ -129,7 +129,7 @@ noncomputable def verticalPlaneReflectionIsom {n : ℝ × ℝ} (hn : n.1 ^ 2 + n
     show ‖(ContinuousLinearMap.id ℝ E
       - ((2 : ℝ) • innerSL ℝ (verticalPlaneNormal n)).smulRight (verticalPlaneNormal n)) v‖ = ‖v‖
     simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply,
-      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, innerSL_apply,
+      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, innerSL_apply_apply,
       smul_eq_mul]
     exact householder_norm (inner_verticalPlaneNormal_self hn) v
   hheight := by

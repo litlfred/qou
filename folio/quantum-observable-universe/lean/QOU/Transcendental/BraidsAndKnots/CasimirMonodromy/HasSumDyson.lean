@@ -58,7 +58,7 @@ theorem hasSum_dyson {Y : ℝ → A} (hY : ContinuousOn Y (Icc 0 1)) (κ : ℂ) 
       abel
     · exact fun n _ => hint (continuousOn_const.smul (hdc n)) t ht
     · have := hint (continuousOn_finset_sum (Finset.range N) fun n _ => (continuousOn_const (c := κ ^ n)).smul (hdc n)) t ht
-      simpa only [Finset.mul_sum] using this
+      simpa only [Finset.mul_sum, Pi.smul_apply, Pi.smul_apply'] using this
   have hb1 := norm_iterated_le hM0 hM (f := R) (C := C) (fun t ht => by simpa [R] using hC t ht) hR
   have hb2 := norm_iterated_le hM0 hM (f := fun n t => κ ^ n • dyson Y n t) (C := ‖(1 : A)‖) (fun t _ => by simp [dyson]) fun n t _ => hstep n t
   have hle : ∀ (D : ℝ) n, D * M ^ n / n.factorial * t ^ n = D * ((M * t) ^ n / n.factorial) := fun D n => by rw [mul_pow]; ring

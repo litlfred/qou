@@ -5,6 +5,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.Hausdorff
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.MetricSpace.IsometricSMul
+import Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-!
 # The selection rule for the triple integral on a surface (`prop:bring-spectral-sunset-selection`)

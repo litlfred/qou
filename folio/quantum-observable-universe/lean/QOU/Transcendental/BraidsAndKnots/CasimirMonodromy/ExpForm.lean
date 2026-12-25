@@ -20,10 +20,10 @@ attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
 
 /-- **The exponential of an operator** on a finite-dimensional complex vector space. All norms on `End V` give the same series. -/
 noncomputable def expEnd {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (x : Module.End ℂ V) : Module.End ℂ V :=
-  NormedSpace.exp ℂ x
+  NormedSpace.exp x
 
 theorem hasSum_exp_form {A : Type*} [Ring A] [Algebra ℂ A] [Module.Finite ℂ A] (F : A →ₗ[ℂ] ℂ) (x : A) :
-    HasSum (fun r : ℕ => F ((r.factorial : ℂ)⁻¹ • x ^ r)) (F (NormedSpace.exp ℂ x)) :=
+    HasSum (fun r : ℕ => F ((r.factorial : ℂ)⁻¹ • x ^ r)) (F (NormedSpace.exp x)) :=
   (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) x).mapL ⟨F, F.continuous_of_finiteDimensional⟩
 
 end KZHolonomy

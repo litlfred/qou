@@ -59,13 +59,13 @@ theorem catalanDirichletSeries_leibniz_12_13 :
     have h12 : ∑ i ∈ Finset.range 12, (-1 : ℝ) ^ i * f i =
         (102476291858462752 / 111983464450883025 : ℝ) := by
       norm_num [hf_def, Finset.sum_range_succ]
-    linarith
+    exact (le_of_eq h12.symm).trans hlow
   · have hup := hf_anti.tendsto_le_alternating_series hfl 6
     rw [show 2 * 6 + 1 = 13 from rfl] at hup
     have h13 : ∑ i ∈ Finset.range 13, (-1 : ℝ) ^ i * f i =
         (102476291858462752 / 111983464450883025 : ℝ) + 1 / 625 := by
       norm_num [hf_def, Finset.sum_range_succ]
-    linarith
+    exact hup.trans (le_of_eq h13)
 
 
 end QOU.Interactions.WedderburnCatalanBridge
