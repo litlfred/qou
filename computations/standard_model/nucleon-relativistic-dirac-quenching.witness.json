@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T20:01:24.673901+00:00",
-  "commitSha": "484eae344a898a2013df36fc773a4722946c9254",
+  "computedAt": "2026-12-25T10:14:47.097055+00:00",
+  "commitSha": "7bbb540ef11888139439da1799b527e462b82278",
   "assertions": [
     {
       "name": "stage_t2_zero_symbolic_defects",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 109,
+  "durationMs": 133,
   "computation": "nucleon-relativistic-dirac-quenching",
   "scriptFile": "nucleon_relativistic_dirac_quenching_probe.py",
-  "scriptHash": "7da7aa0d4e8a",
-  "scriptCommitSha": "484eae344a898a2013df36fc773a4722946c9254",
+  "scriptHash": "8680e6d7a87d",
+  "scriptCommitSha": "7bbb540ef11888139439da1799b527e462b82278",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -79,8 +79,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -413,6 +412,42 @@
       "delta_G_isovector_required_from_G_cov_85dps": "0.1328625614497622202826698598167160198343440221010252464271291611047671250776985548280",
       "delta_G_isovector_required_from_G_qcg_85dps": "0.09711726651817371031284613960632346760594729173835899370262785752186552084526782421364",
       "verdict": "Honest structural obstruction for all one-body flavor-symmetric relativistic Dirac/Melosh mechanisms on mu_p/mu_n: spherical-cavity radial factor mu_R and Pauli-Dirac orbital factor 1 - (2/3) P_L cancel identically in mu_p/mu_n (locking -1.506303), while light-cone Melosh rotation + unquenched proton Dirac charge strictly increases |mu_p/mu_n| above the static value (e.g. -1.693 in Brodsky-Schlumpf 1994). Closing mu_p/mu_n upward to -1.459898 requires a predominantly isovector two-body / pion-cloud current with mu_S * delta_V > mu_V * delta_S."
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (2026-12-25): published PDG 2024, CODATA 2022 & FLAG 2024 nucleon axial/magnetic benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+      "benchmarks": {
+        "g_A_nucleon": {
+          "value": "1.2754",
+          "uncertainty": "0.0013",
+          "unit": "dimensionless",
+          "citation": "PDG 2024 (free-neutron beta decay asymmetry)"
+        },
+        "g_A_FLAG2024": {
+          "value": "1.265",
+          "uncertainty": "0.020",
+          "unit": "dimensionless",
+          "citation": "FLAG 2024 Nf=2+1+1 lattice comparison benchmark"
+        },
+        "mu_p_muN": {
+          "value": "2.79284734463",
+          "uncertainty": "0.00000000082",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "mu_n_muN": {
+          "value": "-1.91304273",
+          "uncertainty": "0.00000045",
+          "unit": "mu_N",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "mu_p_over_mu_n": {
+          "value": "-1.45989805",
+          "uncertainty": "0.00000034",
+          "unit": "dimensionless",
+          "citation": "CODATA 2022 / PDG 2024"
+        }
+      }
     }
   },
   "q0Anchor": "proton",
