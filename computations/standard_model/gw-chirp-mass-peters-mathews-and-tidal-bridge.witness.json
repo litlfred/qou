@@ -1,0 +1,329 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T03:16:05.487414+00:00",
+  "commitSha": "cf5cd04a7a0a594a0533e6bd3766cf3ce382f083",
+  "assertions": [
+    {
+      "name": "sympy_all_six_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge (SymPy exact checks)"
+    },
+    {
+      "name": "symmetric_mass_ratio_le_quarter_across_all_four_binaries",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.symmetric_mass_ratio_le_quarter_iff_equal"
+    },
+    {
+      "name": "chirp_mass_equal_mass_saturation_64_Mc5_eq_M5",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.chirp_mass_equal_mass_saturation"
+    },
+    {
+      "name": "chirp_mass_strictly_below_ceiling_for_unequal_mass_binaries",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.chirp_mass_ceiling_exact_64"
+    },
+    {
+      "name": "peters_mathews_eccentricity_strictly_above_1_and_monotone_dp_lt_ht",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.peters_mathews_eccentric_exceeds_circular"
+    },
+    {
+      "name": "peters_mathews_hulse_taylor_and_double_pulsar_fe_values",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact Peters-Mathews f(e) for PSR B1913+16 and PSR J0737-3039A/B"
+    },
+    {
+      "name": "quadrupole_orbital_decay_strictly_negative_for_both_pulsars",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Peters-Mathews energy loss P_dot < 0 for PSR B1913+16 and PSR J0737-3039A/B"
+    },
+    {
+      "name": "universal_chirp_coalescence_and_cycle_invariants_exact",
+      "computed": "0e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.chirp_coalescence_invariant_product"
+    },
+    {
+      "name": "gw170817_coalescence_time_from_30Hz_in_55_to_65s_and_over_2500_cycles",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Leading-order quadrupole inspiral duration and cycles for GW170817 from 30 Hz"
+    },
+    {
+      "name": "gw150914_coalescence_time_from_35Hz_subsecond_and_far_shorter_than_gw170817",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Leading-order quadrupole inspiral duration scaling M_c^{-5/3} for GW150914 vs GW170817"
+    },
+    {
+      "name": "tidal_deformability_equal_mass_identity_all_six_qou_arms_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.tidal_deformability_equal_mass_identity"
+    },
+    {
+      "name": "tidal_deformability_strictly_positive_all_six_qou_rmf_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.tidal_deformability_strict_positivity"
+    },
+    {
+      "name": "tidal_deformability_monotonicity_across_ordered_qou_rmf_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.tidal_deformability_monotone_in_love_numbers"
+    },
+    {
+      "name": "all_six_qou_rmf_arms_below_720_tidal_benchmark",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU #18975, Boguta-Bodmer & #19020 RMF tilde_Lambda < 720 mathematical ceiling check"
+    },
+    {
+      "name": "tidal_5pn_spa_vs_timedomain_8_to_3_bridge_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.tidal_5pn_phase_spa_vs_timedomain_exact_ratio"
+    },
+    {
+      "name": "tidal_5pn_dephasing_strictly_negative_all_six_qou_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.tidal_5pn_phase_equal_mass_negative"
+    },
+    {
+      "name": "tidal_5pn_dephasing_grows_steeply_from_800Hz_to_1000Hz",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "5PN f^(5/3) tidal phase growth toward BNS merger"
+    },
+    {
+      "name": "bbh_tidal_love_number_and_5pn_phase_exact_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GWChirpMassPetersMathewsAndTidalBridge.tidal_5pn_phase_bbh_vanishing"
+    },
+    {
+      "name": "pn_expansion_parameter_x_remains_perturbative_at_400_to_1000Hz",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PN compactness parameter x = (pi G M f / c^3)^(2/3) ordering"
+    },
+    {
+      "name": "gw170817_hyperon_phi2over9_arm_gives_multi_radian_dephasing_at_1kHz",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Observable multi-radian 5PN tidal dephasing at f = 1000 Hz for QOU Lambda_1.4 = 294.0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 453,
+  "computation": "gw-chirp-mass-peters-mathews-and-tidal-bridge",
+  "scriptFile": "gw_chirp_mass_peters_mathews_and_tidal_bridge_probe.py",
+  "scriptHash": "382c7fd4c627",
+  "scriptCommitSha": "cf5cd04a7a0a594a0533e6bd3766cf3ce382f083",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/gw_chirp_mass_peters_mathews_and_tidal_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/gw_chirp_mass_peters_mathews_and_tidal_bridge_probe.py"
+  },
+  "description": "Wave-20 zero-fit Gravitational-Wave Chirp Mass, Peters-Mathews Quadrupole Decay (Hulse-Taylor, Double Pulsar, GW150914, GW170817) & GW170817 5PN Tidal Dephasing Bridge (105/85-dps)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.GWChirpMassPetersMathewsAndTidalBridge",
+    "sympy_stage_t2_defects": {
+      "symmetric_mass_ratio_deficit_defect": 0,
+      "peters_mathews_numerator_defect": 0,
+      "chirp_coalescence_and_cycles_defect": 0,
+      "tidal_equal_mass_identity_defect": 0,
+      "tidal_symmetry_and_bh_vanishing_defect": 0,
+      "tidal_5pn_spa_timedomain_bridge_defect": 0
+    },
+    "pillar1_peters_mathews_and_chirp_85dps": {
+      "T_sun_s_from_18974": "4.925490947641266978197229498498379006272904695898399673003372502378850819913513828070e-6",
+      "hulse_taylor_PSR_B1913p16": {
+        "M_c_Msun": "1.230745710353684016598011642580291674786510068539633523268790206123927486650938019759",
+        "eta": "0.2499279782494313282611348627285440202941288269057255291097911569293926765883296755620",
+        "f_e": "11.85683668817043830875778954506334494196707602728288326653799516067163853421227487790",
+        "Pdot_GR_s_per_s": "-2.402101679865543077359071420055378226597977236716135601895662419433442380945199110229e-12"
+      },
+      "double_pulsar_PSR_J0737_3039": {
+        "M_c_Msun": "1.125274693135912781150792114484326969178406055402185240628507760131477599221560322971",
+        "eta": "0.2497020127985581321374107942350981128351327457773389506585180380608387768218820345031",
+        "f_e": "1.051543049918405981614094275233400443146032121212690024739137474211674863920805508553",
+        "Pdot_GR_s_per_s": "-1.247810313787582218252144152306533010594195365015269475687074025726608847159276006451e-12"
+      },
+      "gw170817_from_30Hz": {
+        "M_c_det_Msun": "1.1977000000000000000",
+        "M_eq_det_Msun": "2.751592039559897655285430988311847747753800419744864144707543613239577120259665176286",
+        "fdot_30Hz_Hz_per_s": "0.2040836037405159380608904336054449632712890461590143365886037773793157381092073997773",
+        "tau_c_30Hz_s": "55.12446758978208147690027790096216992843670289091294344581277394459457843927219422011",
+        "N_cyc_30Hz": "2645.974444309539910891213339246184156564961738763821285399013149340539765085065322565"
+      },
+      "gw150914_from_35Hz": {
+        "M_c_canonical_det_Msun": "30.5",
+        "M_c_from_38p8_33p4_det_Msun": "31.32127812213904126352642606849520055409242421617254292459835121723042596327865331360",
+        "fdot_35Hz_Hz_per_s": "79.16489853549246849601554530280629176032823042886687163752298480294923428018894612929",
+        "tau_c_35Hz_s": "0.1657931765568497621986045590272327927214550866399942642317880741229507599521829687941",
+        "N_cyc_35Hz": "9.284417887183586683121855305525036392401484851839678796980132150885242557322246252467",
+        "tau_c_from_38p8_33p4_s": "0.1586112270623063550606800418021772110189578844074345979756915563353192610416327108557"
+      }
+    },
+    "pillar2_gw170817_5pn_tidal_dephasing_85dps": {
+      "x_PN_400Hz": "0.0661955745080707055308475227904",
+      "x_PN_800Hz": "0.105078924609750766411580323101",
+      "x_PN_1000Hz": "0.121933290779164546831796924647",
+      "m_src_eq_GW170817_Msun": "1.362356249026483518063172",
+      "bbh_tilde_Lambda": "0",
+      "bbh_Delta_Psi_SPA_rad": "0",
+      "bbh_Delta_Phi_GW_rad": "0",
+      "qou_rmf_arms": [
+        {
+          "arm_id": "hyperon_19020_bb_zeta_h0_hp_invq0",
+          "source_pr": "#19020",
+          "M_max_Msun": "2.0350788958700000000",
+          "Lambda_1p4_equal_mass_tilde_Lambda": "244.538731400000000000000000000",
+          "tilde_Lambda_q0p80_GW170817_m6_scaling": "291.7630452074047331092876",
+          "Delta_Psi_SPA_800Hz_rad": "-1.600083295954174077521358",
+          "Delta_Phi_GW_800Hz_rad": "-4.266888789211130873390288",
+          "Delta_Psi_SPA_1000Hz_rad": "-2.320915237297258046193711",
+          "Delta_Phi_GW_1000Hz_rad": "-6.189107299459354789849896"
+        },
+        {
+          "arm_id": "hyperon_19020_bb_zeta_eta_hp_zm_phi2over9",
+          "source_pr": "#19020",
+          "M_max_Msun": "2.0621547887700000000",
+          "Lambda_1p4_equal_mass_tilde_Lambda": "293.947054200000000000000000000",
+          "tilde_Lambda_q0p80_GW170817_m6_scaling": "350.7129000471213261745591",
+          "Delta_Psi_SPA_800Hz_rad": "-1.923375363189425003622987",
+          "Delta_Phi_GW_800Hz_rad": "-5.129000968505133342994632",
+          "Delta_Psi_SPA_1000Hz_rad": "-2.789849252695611932891089",
+          "Delta_Phi_GW_1000Hz_rad": "-7.439598007188298487709571"
+        },
+        {
+          "arm_id": "rmf_18975_zm1_nonlinear_qou_rho",
+          "source_pr": "#18975",
+          "M_max_Msun": "1.7995532310430620533",
+          "Lambda_1p4_equal_mass_tilde_Lambda": "388.799151836288423100000000000",
+          "tilde_Lambda_q0p80_GW170817_m6_scaling": "463.8824445697260869229614",
+          "Delta_Psi_SPA_800Hz_rad": "-2.544018384215743717760528",
+          "Delta_Phi_GW_800Hz_rad": "-6.784049024575316580694740",
+          "Delta_Psi_SPA_1000Hz_rad": "-3.690089788962943834655551",
+          "Delta_Phi_GW_1000Hz_rad": "-9.840239437234516892414803"
+        },
+        {
+          "arm_id": "rmf_18975_exp_nonlinear_qou_rho",
+          "source_pr": "#18975",
+          "M_max_Msun": "2.0358831310952303176",
+          "Lambda_1p4_equal_mass_tilde_Lambda": "555.470335719924671070000000000",
+          "tilde_Lambda_q0p80_GW170817_m6_scaling": "662.7404818213785251203113",
+          "Delta_Psi_SPA_800Hz_rad": "-3.634593180781948965379784",
+          "Delta_Phi_GW_800Hz_rad": "-9.692248482085197241012758",
+          "Delta_Psi_SPA_1000Hz_rad": "-5.271964725825827034176091",
+          "Delta_Phi_GW_1000Hz_rad": "-14.05857260220220542446957"
+        },
+        {
+          "arm_id": "boguta_bodmer_zeta_h0_hp_invq0",
+          "source_pr": "Boguta-Bodmer RMF",
+          "M_max_Msun": "2.0359449667988688325",
+          "Lambda_1p4_equal_mass_tilde_Lambda": "575.448876922450580080000000000",
+          "tilde_Lambda_q0p80_GW170817_m6_scaling": "686.5771967118139341189748",
+          "Delta_Psi_SPA_800Hz_rad": "-3.765318198748137387888848",
+          "Delta_Phi_GW_800Hz_rad": "-10.04084852999503303437026",
+          "Delta_Psi_SPA_1000Hz_rad": "-5.461580908221355185804704",
+          "Delta_Phi_GW_1000Hz_rad": "-14.56421575525694716214588"
+        },
+        {
+          "arm_id": "rmf_18975_qmc_bag_qou_rho",
+          "source_pr": "#18975",
+          "M_max_Msun": "2.0635178277530216002",
+          "Lambda_1p4_equal_mass_tilde_Lambda": "617.777344878317667450000000000",
+          "tilde_Lambda_q0p80_GW170817_m6_scaling": "737.0799642655014708560035",
+          "Delta_Psi_SPA_800Hz_rad": "-4.042284854016859578559885",
+          "Delta_Phi_GW_800Hz_rad": "-10.77942627737829220949303",
+          "Delta_Psi_SPA_1000Hz_rad": "-5.863320075214599202882227",
+          "Delta_Phi_GW_1000Hz_rad": "-15.63552020057226454101927"
+        }
+      ]
+    },
+    "comparison_boundary_observational": {
+      "note": "External pulsar timing and LIGO/Virgo measurements strictly isolated from assertions.",
+      "PSR_B1913p16_WeisbergHuang2016_Pdot": "-2.40263(5)e-12 s/s (intrinsic/GR ratio ~ 0.9983 +/- 0.0016)",
+      "PSR_B1913p16_obs_over_GR": "1.00021994078722",
+      "PSR_J0737_3039_Kramer2021_Pdot": "-1.247752(79)e-12 s/s (PRX 11 041050 2021: 0.999963 +/- 0.000063)",
+      "PSR_J0737_3039_obs_over_GR": "0.999953267105635",
+      "PSR_J0737_3039_pull_sigma": "-0.738149209901497",
+      "LIGO_GW170817_low_spin_tilde_Lambda_90pct": "<= 720 (Abbott et al. PRX 9 011001 2019; 300^{+420}_{-230})",
+      "LIGO_GW170817_M_c_det_Msun": "1.1977 +/- 0.0001 (Abbott et al. PRL 119 161101 2017)",
+      "LIGO_GW150914_M_c_det_Msun": "30.5^{+1.8}_{-1.7} (Abbott et al. PRL 116 061102 2016)"
+    }
+  }
+}
