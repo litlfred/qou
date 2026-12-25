@@ -20,3 +20,7 @@
 
 - **(a)** c1bP's two-mass Q_β⁻ 1009 median ≤ 1.25 × arm_4's: on scale. With stage 8 (B 0.528 % against 0.557 %, Q_α 20.10 % against 17.93 %), qou-dn2m's done criterion is then met. Nothing is wired beyond the existing Selected rows.
 - **(b)** Otherwise: c1bP loses Q_β⁻ beyond scale. Record it, and the scorecard rows get a note.
+
+## Amendment A1 (2026-12-25 ~16:45Z, committed before the rerun)
+
+The first run was void: certificate 1.714 keV, because the extended domain reaches particle numbers below stage 8's (Z, N ≥ 49). A1 restricts c1bP's domain to the extended domain's nuclides with **Z ≥ 49 and N ≥ 49**, the particle numbers stage 8 certified. The certificate is recomputed over M ≥ 49 at that domain's smallest A, and must be below 1 keV. The restriction is fixed by convergence alone. Transitions with either nucleus outside the domain take arm_4's B for both nuclei, as before. Same tables, same scores and same readings (a)/(b). No rebuild: env `DN2M_S19_MMIN=49`.

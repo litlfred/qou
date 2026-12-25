@@ -1178,6 +1178,10 @@ def main() -> int:
     only_keys = os.environ.get("DN2M_S8_SCORE_ONLY")
     if only_keys:
         d_sets = {k_: v_ for k_, v_ in d_sets.items() if k_ in only_keys.split(",")}
+    s19_mmin = int(os.environ.get("DN2M_S19_MMIN", "0"))
+    if s19_mmin:
+        s_set = {zn for zn in s_set if min(zn) >= s19_mmin}  # amendment A1: certified particle numbers only
+    m_cert = [m_ for m_ in m_needed if m_ >= s19_mmin]
     for key in d_sets:
         sd = json.loads((s8_dir / f"set-{key}.json").read_text(encoding="utf-8"))
         assert abs(sd["D"] - d_sets[key]) == 0.0, key
@@ -1186,7 +1190,7 @@ def main() -> int:
         for ig in range(len(grid)):
             r26 = {int(k_): mp.mpf(v_) for k_, v_ in sd["de26"][ig].items()}
             r25 = {int(k_): mp.mpf(v_) for k_, v_ in sd["de25"][ig].items()}
-            tmax = max(tmax, max(abs(r26[m_] - r25[m_]) for m_ in m_needed))
+            tmax = max(tmax, max(abs(r26[m_] - r25[m_]) for m_ in m_cert))
             de_l.append(r26)
             dpv = [mp.mpf(v_) for v_ in sd["dP"][ig]]
             row_p: dict[tuple[int, int], mp.mpf] = {}
@@ -1422,7 +1426,7 @@ def main() -> int:
             edef_bands[arm][f"{lo_b}_{hi_b}"] = fmt(_median(e_v))
     set_compute_dps(OUT_DPS)
     duration_ms = int((time.monotonic_ns() - t0_ns) // 1_000_000)
-    wb = WitnessBuilder("dn2m-stage19-c1bp-qbeta", engine="mpmath", output_dir=HERE)
+    wb = WitnessBuilder("dn2m-stage19-c1bp-qbeta" + (f"-mmin{s19_mmin}" if s19_mmin else ""), engine="mpmath", output_dir=HERE)
     wb.set_description(
         "dn2m stage 19 (qou-dn2m), preregistered in PREREGISTRATION_dn2m_stage19_c1bp_qbeta.md: stage-8 c1bP, domain extended to bulk Q_beta pairs, two-mass Q_beta score. Stage 8: c1bP (stage 4) with "
         "the l^2 strength D = 11/500, D_Thomas = (q0-1)/(4 q0^2) (#15352), or D_p, D_n from the corpus well per A bin. "
