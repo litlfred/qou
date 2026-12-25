@@ -754,6 +754,48 @@ def main() -> int:
             source="QOU.Nuclear.GiantResonancesISGQRIVGDRAndTRKBridge Wave-12 zero-fit check",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": (
+                "Authoritative published RCNP/TAMU ISGQR centroids and photoneutron/RCNP/GSI IVGDR "
+                "centroids and dipole polarizabilities isolated for post-prediction comparison only "
+                "(Owner Ruling #23); never fitted or consumed inside QOU predictions."
+            ),
+            "authoritative_datasets": [
+                "RCNP / TAMU ISGQR (alpha, alpha') evaluations (Youngblood et al., PRC 63, 067301, 2001; PRC 69, 034315, 2004; Li et al., PRC 81, 034309, 2010; Lui et al., PRC 83, 064327, 2011; Gupta et al., PRC 93, 044324, 2016)",
+                "Photoneutron / RCNP / GSI IVGDR & alpha_D evaluations (Berman & Fultz, RMP 47, 713, 1975; Tamii et al., PRL 107, 062502, 2011; Rossi et al., PRL 111, 242503, 2013; Hashimoto et al., PRC 92, 031305(R), 2015; Birkhan et al., PRL 118, 252501, 2017; IAEA/RIPL-3)",
+            ],
+            "isgqr_centroids_MeV": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "E_ISGQR_exp_MeV": exp_s,
+                    "E_ISGQR_unc_MeV": unc_s,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, exp_s, unc_s, ref_s in ISGQR_BENCHMARKS
+            },
+            "ivgdr_centroids_and_alpha_D": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "E_IVGDR_exp_MeV": egdr_s,
+                    "E_IVGDR_unc_MeV": egdr_u,
+                    "alpha_D_exp_fm3": ad_s,
+                    "alpha_D_unc_fm3": ad_u,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, egdr_s, egdr_u, ad_s, ad_u, ref_s in IVGDR_BENCHMARKS
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(q0_a)})
     print(f"Wrote {out_path} in {t_ms} ms (allPassed={all(a.passed for a in wb.assertions)})")
     print(f"y_Dirac={_fmt_arb(y_dirac, 8)}, y_Landau={_fmt_arb(y_landau, 8)}, A_cross={_fmt_arb(a_cross_qou, 6)}")

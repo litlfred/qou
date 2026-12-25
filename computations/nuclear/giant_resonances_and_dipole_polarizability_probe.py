@@ -767,6 +767,48 @@ def main() -> int:
             source="QOU.Nuclear.GiantResonancesAndDipolePolarizability Wave-6 zero-fit check",
         )
 
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "role": "experimental_comparison_target_only",
+            "note": (
+                "Authoritative published TAMU/RCNP ISGMR breathing-mode centroids, RCNP/GSI electric "
+                "dipole polarizabilities alpha_D, and photoneutron IVGDR centroids isolated for "
+                "post-prediction comparison only (Owner Ruling #23); never fitted or consumed inside QOU predictions."
+            ),
+            "authoritative_datasets": [
+                "RCNP / TAMU ISGMR compilation (Youngblood et al., PRL 82, 691, 1999; PRC 69, 034315, 2004; Li et al., PRL 99, 162503, 2007; PRC 81, 034309, 2010; Patel et al., PLB 735, 387, 2014; Garg & Colo, PPNP 101, 55, 2018)",
+                "RCNP / GSI electric dipole polarizability (Tamii et al., PRL 107, 062502, 2011; Rossi et al., PRL 111, 242503, 2013; Hashimoto et al., PRC 92, 031305(R), 2015; Birkhan et al., PRL 118, 252501, 2017)",
+                "Photoneutron IVGDR compilation (Berman & Fultz, RMP 47, 713, 1975; IAEA/RIPL-3)",
+            ],
+            "isgmr_centroids_MeV": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "E_ISGMR_exp_MeV": exp_s,
+                    "E_ISGMR_unc_MeV": unc_s,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, exp_s, unc_s, ref_s in ISGMR_BENCHMARKS
+            },
+            "dipole_polarizability_and_ivgdr": {
+                nuc: {
+                    "Z": z_i,
+                    "N": n_i,
+                    "A": z_i + n_i,
+                    "alpha_D_exp_fm3": ad_s,
+                    "alpha_D_unc_fm3": ad_u,
+                    "E_IVGDR_exp_MeV": egdr_s,
+                    "citation": ref_s,
+                    "role": "experimental_comparison_target_only",
+                }
+                for nuc, z_i, n_i, ad_s, ad_u, egdr_s, ref_s in DIPOLE_BENCHMARKS
+            },
+        },
+    )
+
     out_path = wb.save({"q0Anchor": "proton", "q0Value": _fmt_arb(q0_a)})
     print(f"Wrote {out_path} in {t_ms} ms (allPassed={all(a.passed for a in wb.assertions)})")
     print("\n--- ISGMR Breathing Mode Summary ---")

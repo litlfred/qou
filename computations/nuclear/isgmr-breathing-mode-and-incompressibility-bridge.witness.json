@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T03:56:10.435511+00:00",
-  "commitSha": "9f85f051f50b467a157ea0b7cffc5919e755a72c",
+  "computedAt": "2026-12-25T10:26:16.251887+00:00",
+  "commitSha": "4bbf3c70de1a441ee00dcf6a1ea89e3c4a2f0fa0",
   "assertions": [
     {
       "name": "eos_5pt_stencil_matches_exact_Kinf_Lsym_lt_1e55",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 22,
   "computation": "isgmr-breathing-mode-and-incompressibility-bridge",
   "scriptFile": "isgmr_breathing_mode_and_incompressibility_probe.py",
-  "scriptHash": "a8efa92c9eb1",
-  "scriptCommitSha": "9f85f051f50b467a157ea0b7cffc5919e755a72c",
+  "scriptHash": "b4582d9d4708",
+  "scriptCommitSha": "4bbf3c70de1a441ee00dcf6a1ea89e3c4a2f0fa0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -118,7 +118,7 @@
     "work_dps": 95,
     "flint_dps": 105,
     "output_dps": 85,
-    "duration_ms": 27,
+    "duration_ms": 30,
     "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
     "lean_module": "QOU.Nuclear.ISGMRBreathingModeAndIncompressibilityBridge"
   },
@@ -486,6 +486,131 @@
       "sn_chain_112_to_124_strictly_monotone_softening_with_negative_Ktau": true,
       "sn_chain_unified_h0_median_err_lt_4pct_and_slashes_linear_qhd1_gt_20x": true,
       "radius_free_GMR_over_GQR_hits_90Zr_and_144Sm_within_1p5pct_W12_and_2p5pct_FG": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published TAMU/RCNP ISGMR breathing-mode centroids, ISGQR centroids, and RCNP Osaka 112..124Sn isotopic-chain centroids isolated for post-prediction comparison only (Owner Ruling #23); never fitted or consumed inside QOU predictions.",
+      "authoritative_datasets": [
+        "RCNP / TAMU ISGMR & ISGQR compilation (Youngblood et al., PRL 82, 691, 1999; PRC 63, 067301, 2001; PRC 69, 034315, 2004; Patel et al., PLB 735, 387, 2014; Gupta et al., PRC 93, 044324, 2016; Garg & Colo, PPNP 101, 55, 2018)",
+        "RCNP Osaka Tin isotopic chain 112..124Sn (Li et al., PRL 99, 162503, 2007; PRC 81, 034309, 2010)"
+      ],
+      "spherical_isgmr_and_isgqr_MeV": {
+        "40Ca": {
+          "Z": 20,
+          "N": 20,
+          "A": 40,
+          "E_ISGMR_exp_MeV": "19.18",
+          "E_ISGMR_unc_MeV": "0.37",
+          "E_ISGQR_exp_MeV": "17.80",
+          "E_ISGQR_unc_MeV": "0.30",
+          "citation": "Youngblood et al. PRC 63 (2001) 067301",
+          "role": "experimental_comparison_target_only"
+        },
+        "90Zr": {
+          "Z": 40,
+          "N": 50,
+          "A": 90,
+          "E_ISGMR_exp_MeV": "17.81",
+          "E_ISGMR_unc_MeV": "0.30",
+          "E_ISGQR_exp_MeV": "14.30",
+          "E_ISGQR_unc_MeV": "0.20",
+          "citation": "Youngblood et al. PRC 69 (2004) 034315 / Gupta et al. PRC 93 (2016)",
+          "role": "experimental_comparison_target_only"
+        },
+        "144Sm": {
+          "Z": 62,
+          "N": 82,
+          "A": 144,
+          "E_ISGMR_exp_MeV": "15.40",
+          "E_ISGMR_unc_MeV": "0.30",
+          "E_ISGQR_exp_MeV": "12.78",
+          "E_ISGQR_unc_MeV": "0.20",
+          "citation": "Youngblood et al. PRC 69 (2004) 034315 / Garg & Colo PPNP 101 (2018)",
+          "role": "experimental_comparison_target_only"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "E_ISGMR_exp_MeV": "14.17",
+          "E_ISGMR_unc_MeV": "0.28",
+          "E_ISGQR_exp_MeV": "10.89",
+          "E_ISGQR_unc_MeV": "0.10",
+          "citation": "Youngblood et al. PRL 82 (1999) 691 / Patel et al. PLB 735 (2014)",
+          "role": "experimental_comparison_target_only"
+        }
+      },
+      "rcnp_sn_isotopic_chain_MeV": {
+        "112Sn": {
+          "Z": 50,
+          "N": 62,
+          "A": 112,
+          "E_ISGMR_exp_MeV": "16.20",
+          "E_ISGMR_unc_MeV": "0.10",
+          "citation": "Li et al., PRL 99, 162503 (2007); PRC 81, 034309 (2010)",
+          "role": "experimental_comparison_target_only"
+        },
+        "114Sn": {
+          "Z": 50,
+          "N": 64,
+          "A": 114,
+          "E_ISGMR_exp_MeV": "16.10",
+          "E_ISGMR_unc_MeV": "0.10",
+          "citation": "Li et al., PRL 99, 162503 (2007); PRC 81, 034309 (2010)",
+          "role": "experimental_comparison_target_only"
+        },
+        "116Sn": {
+          "Z": 50,
+          "N": 66,
+          "A": 116,
+          "E_ISGMR_exp_MeV": "15.85",
+          "E_ISGMR_unc_MeV": "0.20",
+          "citation": "Li et al., PRL 99, 162503 (2007); PRC 81, 034309 (2010)",
+          "role": "experimental_comparison_target_only"
+        },
+        "118Sn": {
+          "Z": 50,
+          "N": 68,
+          "A": 118,
+          "E_ISGMR_exp_MeV": "15.60",
+          "E_ISGMR_unc_MeV": "0.10",
+          "citation": "Li et al., PRL 99, 162503 (2007); PRC 81, 034309 (2010)",
+          "role": "experimental_comparison_target_only"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "E_ISGMR_exp_MeV": "15.40",
+          "E_ISGMR_unc_MeV": "0.20",
+          "citation": "Li et al., PRL 99, 162503 (2007); PRC 81, 034309 (2010)",
+          "role": "experimental_comparison_target_only"
+        },
+        "122Sn": {
+          "Z": 50,
+          "N": 72,
+          "A": 122,
+          "E_ISGMR_exp_MeV": "15.00",
+          "E_ISGMR_unc_MeV": "0.10",
+          "citation": "Li et al., PRL 99, 162503 (2007); PRC 81, 034309 (2010)",
+          "role": "experimental_comparison_target_only"
+        },
+        "124Sn": {
+          "Z": 50,
+          "N": 74,
+          "A": 124,
+          "E_ISGMR_exp_MeV": "14.80",
+          "E_ISGMR_unc_MeV": "0.10",
+          "citation": "Li et al., PRL 99, 162503 (2007); PRC 81, 034309 (2010)",
+          "role": "experimental_comparison_target_only"
+        }
+      },
+      "rcnp_extracted_K_tau_MeV": {
+        "value": "-550",
+        "uncertainty": "100",
+        "citation": "Li et al., PRL 99, 162503 (2007)",
+        "role": "experimental_comparison_target_only"
+      }
     }
   },
   "q0Anchor": "proton",
