@@ -274,6 +274,9 @@ abbrev Op (A : Type*) [Ring A] : Type _ := Module.End Aᵐᵒᵖ (ℤ → A)
 /-- Lean v4.35 port: instance search no longer finds this inside `Module.End.instRing`. -/
 instance (A : Type*) [Ring A] : AddCommGroup (ℤ → A) := Pi.addCommGroup
 
+/-- Lean v4.35 port: the `Ring` structure on `Op A`, named so `RingHom.range` finds it. -/
+instance (A : Type*) [Ring A] : Ring (Op A) := Module.End.instRing
+
 /-- `L a` multiplies the value at `n` by `σⁿ a` on the left. -/
 def opL : A →ₐ[R] Op A where
   toFun a :=

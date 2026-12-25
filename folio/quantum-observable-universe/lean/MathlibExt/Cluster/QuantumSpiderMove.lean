@@ -55,7 +55,8 @@ variable {R : Type*} [CommRing R] {Λ : Type*} [AddCommGroup Λ] {A : Type*} [Ri
 /-- The linear map `R[Λ] → A` with `x^v ↦ g v X_v`: a sum of monomials becomes the sum of the
 corresponding basis elements of the quantum torus, weighted by `g`. -/
 noncomputable def quantize (g : Λ → R) (X : Λ → A) : AddMonoidAlgebra R Λ →ₗ[R] A :=
-  Finsupp.lsum R fun v => (LinearMap.toSpanSingleton R A (g v • X v))
+  (Finsupp.lsum R fun v => (LinearMap.toSpanSingleton R A (g v • X v))) ∘ₗ
+    (AddMonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 omit [AddCommGroup Λ] in
 @[simp] theorem quantize_single (g : Λ → R) (X : Λ → A) (v : Λ) (r : R) :
@@ -63,14 +64,15 @@ omit [AddCommGroup Λ] in
   (Finsupp.lsum_single R _ v r).trans (by (try simp))
 
 /-- The elements of `R[Λ]` whose monomials `x^v` all have `h v = n`. -/
-def Homog (h : Λ →+ ℤ) (n : ℤ) (f : AddMonoidAlgebra R Λ) : Prop := ∀ v, f v ≠ 0 → h v = n
+def Homog (h : Λ →+ ℤ) (n : ℤ) (f : AddMonoidAlgebra R Λ) : Prop :=
+  ∀ v, f.coeff v ≠ 0 → h v = n
 
 theorem Homog.induction {h : Λ →+ ℤ} {n : ℤ} {f : AddMonoidAlgebra R Λ} (hf : Homog h n f)
     {F G : AddMonoidAlgebra R Λ →ₗ[R] A}
     (H : ∀ v, h v = n → F (single v 1) = G (single v 1)) : F f = G f := by
-  have hs : f = ∑ v ∈ f.support, f v • (single v 1 : AddMonoidAlgebra R Λ) := by
-    conv_lhs => rw [← Finsupp.sum_single f]
-    exact Finset.sum_congr rfl fun v _ => by simp
+  have hs : f = ∑ v ∈ f.coeff.support, f.coeff v • (single v 1 : AddMonoidAlgebra R Λ) := by
+    conv_lhs => rw [← AddMonoidAlgebra.sum_coeff_single f]
+    exact Finset.sum_congr rfl fun v _ => by simp [smul_single']
   rw [hs, map_sum, map_sum]
   exact Finset.sum_congr rfl fun v hv => by
     rw [map_smul, map_smul, H v (hf v (Finsupp.mem_support_iff.1 hv))]
@@ -84,14 +86,17 @@ theorem Homog.mul [DecidableEq Λ] {h : Λ →+ ℤ} {m n : ℤ} {f f' : AddMono
     (hf' : Homog h n f') : Homog h (m + n) (f * f') := by
   intro w hw
   obtain ⟨x, hx, y, hy, rfl⟩ := Finset.mem_add.1
-    (AddMonoidAlgebra.support_mul f f' (Finsupp.mem_support_iff.2 hw))
+    (AddMonoidAlgebra.support_coeff_mul_subset f f' (Finsupp.mem_support_iff.2 hw))
   rw [map_add, hf x (Finsupp.mem_support_iff.1 hx), hf' y (Finsupp.mem_support_iff.1 hy)]
 
 theorem Homog.prod [DecidableEq Λ] {h : Λ →+ ℤ} {κ : Type*} (s : Finset κ) {n : κ → ℤ}
     {f : κ → AddMonoidAlgebra R Λ} (hf : ∀ i, Homog h (n i) (f i)) :
     Homog h (∑ i ∈ s, n i) (∏ i ∈ s, f i) := by
   induction s using Finset.cons_induction with
-  | empty => simpa using Homog.single h (0 : Λ) (1 : R)
+  | empty =>
+    have e := Homog.single (R := R) h (0 : Λ) 1
+    rw [map_zero] at e
+    rwa [sum_empty, prod_empty, AddMonoidAlgebra.one_def]
   | cons i s hi ih => rw [sum_cons, prod_cons]; exact (hf i).mul ih
 
 section Dimer
@@ -371,7 +376,7 @@ theorem quantum_hamiltonian_conj [DecidableEq Λ] {O B' : Type*} [Fintype O] [De
   rw [← quantum_hamiltonian_eq hι hω hX ht hg hl hv]
   have h : ∀ z : AddMonoidAlgebra R Λ, (Ψ 0 : A) * quantize g X z * ((Ψ 0)⁻¹ : Aˣ)
       = quantize g (mutate ω X w t) z := fun z => by
-    induction z using Finsupp.induction_linear with
+    induction z using AddMonoidAlgebra.induction_linear with
     | zero => simp
     | add x y hx hy =>
       exact (by rw [map_add, mul_add, add_mul, hx, hy, map_add])
