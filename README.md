@@ -1317,7 +1317,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CuspChains.*` | `12 files` |
 | `MathlibExt.DGBimodule.*` | `83 files` |
 | `MathlibExt.DualQuasiBialgebra.*` | `16 files` |
-| `MathlibExt.Electrical.*` | `102 files` |
+| `MathlibExt.Electrical.*` | `103 files` |
 | `MathlibExt.FibredGerbe.*` | `2 files` |
 | `MathlibExt.FunctionField.*` | `3 files` |
 | `MathlibExt.GarsiaProcesi.*` | `4 files` |
@@ -1409,6 +1409,7 @@ by Lean modulo a single, named, axiomatised input.
 | `FothLeitner2003.RankCorrected` | `RankCorrected.lean` |
 | `FothLeitner2003.RankDomain` | `RankDomain.lean` |
 | `FothLeitner2003.RankErratum` | `RankErratum.lean` |
+| `FothLeitner2003.RankErratumAsPrinted` | `RankErratumAsPrinted.lean` |
 | `FothLeitner2003.SchoutenJacobi` | `SchoutenJacobi.lean` |
 | `FothLeitner2003.SchoutenLie` | `SchoutenLie.lean` |
 | `FothLeitner2003.SchoutenRinehart` | `SchoutenRinehart.lean` |
