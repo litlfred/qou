@@ -2262,6 +2262,7 @@ import QOU.Core.C1SeriesCoeffs
 import QOU.Core.CalculusDimensionObstruction
 import QOU.Core.CatalanConstantTermPeriodResidues
 import QOU.Core.CategoricalBraKet
+import QOU.Core.CategoricalConnectionLeibniz
 import QOU.Core.CategoricalDiracOddPair
 import QOU.Core.CategoricalDqSquared
 import QOU.Core.CategoricalDynamics
@@ -2280,6 +2281,7 @@ import QOU.Core.Cech.OrientedTriangulationFaceCount
 import QOU.Core.Cech.Contraction
 import QOU.Core.Cech.SplitExtension
 import QOU.Core.Cech.TwistedGluing
+import QOU.LiftingDescent.ChenMatConnectionLeibniz
 import QOU.LiftingDescent.TwistedDeformation
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.TwistedEquivalence
