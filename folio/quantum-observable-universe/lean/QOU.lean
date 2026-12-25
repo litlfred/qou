@@ -5549,6 +5549,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticAt
 import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticSaddle
 import QOU.Transcendental.BraidKnotOctonion.FourOneModelWindow
 import QOU.Transcendental.BraidKnotOctonion.FourOneModelD4Bound
+import QOU.Transcendental.BraidKnotOctonion.FourOneD4ConstLe
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowModelSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowModelSumScaled
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowOneOverN
