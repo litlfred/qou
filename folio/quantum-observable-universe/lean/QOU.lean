@@ -12577,4 +12577,5 @@ import QOU.StandardModel.RareKaonKPiNuNuAndBSGammaBridge
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
 import QOU.StandardModel.SuperallowedFtAndSolarPPBridge
 import QOU.StandardModel.TritiumAndMirrorBetaGTBridge
+import QOU.StandardModel.LongBaselineNeutrinoCPBridge
 import QOU.StandardModel.NeutrinoScatteringCEvNSAndIBDBridge
