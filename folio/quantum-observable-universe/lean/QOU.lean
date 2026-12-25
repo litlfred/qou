@@ -5462,12 +5462,15 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle.KashaevSaddl
 import QOU.Transcendental.BraidKnotOctonion.FigureEightComplexVolume.LeadingComplexVolume
 import QOU.Transcendental.MathlibExt.BostConnes.Embeddings
 import QOU.Transcendental.MathlibExt.BostConnes.Existence
+import QOU.Transcendental.MathlibExt.BostConnes.Existence.SmoothSumConvergesTo
 import QOU.Transcendental.MathlibExt.BostConnes.Extreme
 import QOU.Transcendental.MathlibExt.BostConnes.Galois
 import QOU.Transcendental.MathlibExt.BostConnes.HighTemperature
 import QOU.Transcendental.MathlibExt.BostConnes.KMS
 import QOU.Transcendental.MathlibExt.BostConnes.KMSStates
 import QOU.Transcendental.MathlibExt.BostConnes.LowTemperature
+import QOU.Transcendental.MathlibExt.BostConnes.LowTemperature.GibbsConvergesTo
+import QOU.Transcendental.MathlibExt.BostConnes.LowTemperature.PartitionConvergesTo
 import QOU.Transcendental.MathlibExt.BostConnes.Periodic
 import QOU.Transcendental.MathlibExt.BostConnes.PrimeReciprocals
 import QOU.Transcendental.MathlibExt.BostConnes.Roots
