@@ -6494,10 +6494,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # continuum effective-theory formulas INSIDE the prediction are tagged here.
     # Pure QOU derivations compared against cited experimental data stay untagged.
     _EXTERNAL_F_TAGS: dict[str, tuple[str, ...]] = {
-        # F22 (14->0), F24 (3->0), F25 (11->0), F28 (1->0), & F29 (64->0) COMPLETELY RETIRED!
-        # All 63/63 baseline + 12 bonus F29 continuum probes now have machine-checked sorry-free Stage-T2 Lean 4 discrete-substrate derivations (19 QOUSubstrate*.lean modules in QOU.lean) + passing 0-float witnesses.
-        # F23: Non-perturbative lattice/PDF/OPE inputs (draining: 13 -> 1 in ratchet; Part 5 keystone QOUKaonBagParameterBKAndLargeNcBridge landed; only hadronic-tau-decay-rtau & witten-veneziano remaining for F23 -> 0)
-        "hadronic-tau-decay-rtau-bridge.witness.json": ("F23",),
+        # F22 (14->0), F23 (13->0), F24 (3->0), F25 (11->0), F28 (1->0), & F29 (64->0) COMPLETELY RETIRED (6 / 9 Strangler F-IDs at 0)!
+        # All 63/63 baseline + 12 bonus F29 continuum probes now have machine-checked sorry-free ring-first Lean 4 discrete-substrate derivations (19 QOUSubstrate*.lean modules in QOU.lean) + passing 0-float witnesses.
         # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N (honest structural boundary pending conj:gravitational-coupling-fefferman)
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
         "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26",),
