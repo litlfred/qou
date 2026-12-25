@@ -12688,3 +12688,4 @@ import QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge
 
 import QOU.Nuclear.BuchdahlKeplerSpinAndILoveQBridge
 import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
+import QOU.StandardModel.PseudoscalarLeptonicHelicitySuppressionBridge
