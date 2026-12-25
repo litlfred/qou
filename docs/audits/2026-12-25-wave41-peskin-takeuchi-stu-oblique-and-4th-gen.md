@@ -31,8 +31,8 @@ All 13 theorems in `PeskinTakeuchiSTUObliqueAnd4thGenBridge.lean` are proved ove
 
 | Scenario / Hypothesis | $(S, T)$ | 2D $\chi^2$ / Pull ($\sigma$) | Verdict |
 | :--- | :---: | :---: | :--- |
-| **QOU Wave 37 + Wave 29 (ex-CDF $M_W$ arm)** | `(+0.00511, +0.01252)` | **`0.155σ`** vs SM `(0, 0)` | Inside PDG ellipse |
-| **QOU Wave 37 + Wave 29 (PDG-avg $M_W$ arm)** | `(+0.03383, +0.05387)` | **`0.488σ`** vs SM `(0, 0)` | Inside PDG ellipse |
+| **QOU Wave 37 + Wave 29 (ex-CDF $M_W$ arm)** | `(+0.00790, +0.01432)` | **`0.143σ`** vs SM `(0, 0)` | Inside PDG ellipse |
+| **QOU Wave 37 + Wave 29 (PDG-avg $M_W$ arm)** | `(+0.03661, +0.05566)` | **`0.489σ`** vs SM `(0, 0)` | Inside PDG ellipse |
 | **Degenerate 4th Chiral Generation (`T = 0`)** | `(+0.21221, 0)` | $\chi^2 = 43.97$ (**`6.631σ`**) | **Excluded `> 6σ`** (+ `9× gg → H`) |
 | **Heavy Higgs `1 TeV` vs QOU `125.193 GeV`** | `(+0.11024, -0.31947)` | **`10.638σ`** (slope `-2.8980`) | **Excluded `> 10σ`** |
 
