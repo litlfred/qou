@@ -39,11 +39,11 @@ theorem exists_invariant_of_polynomial_root [Fintype G] [AddCommGroup A] [Distri
     [NoZeroDivisors (AddMonoidAlgebra ℤ A)] {R : Type*} [CommRing R] (ev : AddMonoidAlgebra ℤ A →+* R)
     {α : A} (hα : Function.Injective fun k : ℕ => k • α) {Q : ℤ[X]} (hQ : Q ≠ 0)
     (hroot : aeval (ev (single α 1)) Q = 0) :
-    ∃ E : AddMonoidAlgebra ℤ A, (∀ (σ : G) (β : A), E (σ • β) = E β) ∧ E 0 ≠ 0 ∧ ev E = 0 := by
+    ∃ E : AddMonoidAlgebra ℤ A, (∀ (σ : G) (β : A), E.coeff (σ • β) = E.coeff β) ∧ E.coeff 0 ≠ 0 ∧ ev E = 0 := by
   let act : G → AddMonoidAlgebra ℤ A →+* AddMonoidAlgebra ℤ A := fun σ =>
     mapDomainRingHom ℤ (DistribSMul.toAddMonoidHom A σ)
-  have act_apply : ∀ (σ : G) (E : AddMonoidAlgebra ℤ A) (β : A), act σ E (σ • β) = E β := fun σ E β =>
-    Finsupp.mapDomain_apply (MulAction.injective σ) E β
+  have act_apply : ∀ (σ : G) (E : AddMonoidAlgebra ℤ A) (β : A), (act σ E).coeff (σ • β) = E.coeff β :=
+    fun σ E β => Finsupp.mapDomain_apply_of_injective (MulAction.injective σ) E.coeff β
   have act_mul : ∀ (σ τ : G) (E : AddMonoidAlgebra ℤ A), act σ (act τ E) = act (σ * τ) E := by
     intro σ τ E
     ext β
@@ -53,9 +53,9 @@ theorem exists_invariant_of_polynomial_root [Fintype G] [AddCommGroup A] [Distri
     simp only [← mul_smul]
     exact (act_apply (σ * τ) E δ).symm
   have act_inj : ∀ σ : G, Function.Injective (act σ) := fun σ =>
-    Finsupp.mapDomain_injective (MulAction.injective σ)
+    AddMonoidAlgebra.mapDomain_injective (MulAction.injective σ)
   have inv_of : ∀ E : AddMonoidAlgebra ℤ A, (∀ σ, act σ E = E) →
-      ∀ (σ : G) (β : A), E (σ • β) = E β := fun E h σ β => by
+      ∀ (σ : G) (β : A), E.coeff (σ • β) = E.coeff β := fun E h σ β => by
     conv_lhs => rw [← h σ]
     exact act_apply σ E β
   -- the relation as an element of the group ring
@@ -64,10 +64,10 @@ theorem exists_invariant_of_polynomial_root [Fintype G] [AddCommGroup A] [Distri
     intro h
     apply hQ
     ext k
-    have := congrArg (fun E : AddMonoidAlgebra ℤ A => E (k • α)) h
+    have := congrArg (fun E : AddMonoidAlgebra ℤ A => E.coeff (k • α)) h
     simp only [hF₀, aeval_eq_sum_range, single_pow, one_pow] at this
-    rw [Finsupp.finset_sum_apply] at this
-    rw [coeff_zero]
+    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply] at this
+    rw [Polynomial.coeff_zero]
     by_cases hk : k ∈ range (Q.natDegree + 1)
     · rw [sum_eq_single_of_mem k hk] at this
       · simpa using this
@@ -95,10 +95,10 @@ theorem exists_invariant_of_polynomial_root [Fintype G] [AddCommGroup A] [Distri
       exact act_apply 1 F₀ β
     rw [this, hevF₀]
   -- multiply by the orbit of `e^{-β₀}`
-  obtain ⟨β₀, hβ₀⟩ : ∃ β, F β ≠ 0 := by
+  obtain ⟨β₀, hβ₀⟩ : ∃ β, F.coeff β ≠ 0 := by
     by_contra h
     push_neg at h
-    exact hF0 (Finsupp.ext h)
+    exact hF0 (AddMonoidAlgebra.ext (Finsupp.ext h))
   set H : AddMonoidAlgebra ℤ A := ∑ σ : G, single (σ • -β₀) 1 with hH
   have hHinv : ∀ σ, act σ H = H := fun τ => by
     rw [hH, map_sum]
@@ -107,11 +107,11 @@ theorem exists_invariant_of_polynomial_root [Fintype G] [AddCommGroup A] [Distri
     rw [mapDomain_single]
     simp [mul_smul]
   refine ⟨F * H, inv_of _ fun σ => by rw [map_mul, hFinv, hHinv], ?_, by rw [map_mul, hevF, zero_mul]⟩
-  have : (F * H) 0 = Fintype.card G * F β₀ := by
-    rw [hH, mul_sum, Finsupp.finset_sum_apply]
-    have : ∀ σ : G, (F * single (σ • -β₀) 1 : AddMonoidAlgebra ℤ A) 0 = F β₀ := by
+  have : (F * H).coeff 0 = Fintype.card G * F.coeff β₀ := by
+    rw [hH, mul_sum, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
+    have : ∀ σ : G, (F * single (σ • -β₀) 1 : AddMonoidAlgebra ℤ A).coeff 0 = F.coeff β₀ := by
       intro σ
-      rw [mul_single_apply_aux (m₂ := σ • β₀), mul_one]
+      rw [coeff_mul_single_eq_coeff_mul (m₂ := σ • β₀), mul_one]
       · exact inv_of F hFinv σ β₀
       · intro a _
         rw [smul_neg, ← sub_eq_add_neg, sub_eq_zero]
@@ -123,17 +123,17 @@ theorem exists_invariant_of_polynomial_root [Fintype G] [AddCommGroup A] [Distri
 /-- Symmetric sums of polynomial values at integral exponents are integers. -/
 theorem exists_int_eq_sum_aeval [CommRing A] [MulSemiringAction G A]
     (hfix : ∀ x : A, IsIntegral ℤ x → (∀ σ : G, σ • x = x) → ∃ t : ℤ, (t : A) = x)
-    {E : AddMonoidAlgebra ℤ A} (hE : ∀ (σ : G) (β : A), E (σ • β) = E β) {b : ℤ}
-    (hb : ∀ β ∈ E.support, IsIntegral ℤ ((b : A) * β)) {g : ℤ[X]} {D : ℕ} (hD : g.natDegree ≤ D) :
-    ∃ t : ℤ, (t : A) = (b : A) ^ D * ∑ β ∈ E.support, (E β : A) * aeval β g := by
+    {E : AddMonoidAlgebra ℤ A} (hE : ∀ (σ : G) (β : A), E.coeff (σ • β) = E.coeff β) {b : ℤ}
+    (hb : ∀ β ∈ E.coeff.support, IsIntegral ℤ ((b : A) * β)) {g : ℤ[X]} {D : ℕ} (hD : g.natDegree ≤ D) :
+    ∃ t : ℤ, (t : A) = (b : A) ^ D * ∑ β ∈ E.coeff.support, (E.coeff β : A) * aeval β g := by
   apply hfix
   · rw [mul_sum]
     refine IsIntegral.sum _ fun β hβ => ?_
     rw [aeval_eq_sum_range' (Nat.lt_succ_of_le hD), mul_sum, mul_sum]
     refine IsIntegral.sum _ fun j hj => ?_
     have hj' : j ≤ D := Nat.lt_succ_iff.mp (mem_range.mp hj)
-    have : (b : A) ^ D * ((E β : A) * g.coeff j • β ^ j) =
-        ((E β * g.coeff j * b ^ (D - j) : ℤ) : A) * ((b : A) * β) ^ j := by
+    have : (b : A) ^ D * ((E.coeff β : A) * g.coeff j • β ^ j) =
+        ((E.coeff β * g.coeff j * b ^ (D - j) : ℤ) : A) * ((b : A) * β) ^ j := by
       have hpow : (b : A) ^ D = (b : A) ^ (D - j) * (b : A) ^ j := by
         rw [← pow_add, Nat.sub_add_cancel hj']
       rw [hpow, zsmul_eq_mul]

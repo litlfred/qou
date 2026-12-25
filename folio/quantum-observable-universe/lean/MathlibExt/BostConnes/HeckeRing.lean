@@ -55,6 +55,10 @@ open Finsupp MulOpposite
 
 variable {R : Type*} [CommRing R] (χ : PosQ →* Rˣ)
 
+-- Lean v4.35 port: name the group structure so that `Module.End R (CosetSpace →₀ R)` and the
+-- Hecke subalgebra find their ring structures.
+noncomputable instance : AddCommGroup (CosetSpace →₀ R) := Finsupp.instAddCommGroup
+
 /-- The weight `χ(α)⁻¹`. -/
 def wt (x : CosetSpace) : R := ((χ x.2)⁻¹ : Rˣ)
 
@@ -354,7 +358,7 @@ theorem row_invariant (T : HeckeR χ) (z : ℤ) (x : CosetSpace) :
     rw [smul_def]; exact Prod.ext rfl (one_mul _)
   rw [← hx]
   conv_lhs => rw [h]
-  exact mapDomain_apply (MulAction.injective g) _ _
+  exact mapDomain_apply_of_injective (MulAction.injective g) _ _
 
 /-- A positive rational is `b⁻¹ a` with `a`, `b` coprime. -/
 theorem exists_coprime_ratio (q : PosQ) : ∃ (a b : ℕ) (ha : 0 < a) (hb : 0 < b),
@@ -447,7 +451,7 @@ theorem row_mul_eq_sum (S T : HeckeR χ) (g : CosetSpace → AffineQ) (hg : ∀ 
       rw [translate_single, hg, smul_single, smul_eq_mul, mul_one]
     have e' : translate AffineQ (g x) (row T) y = row T ((g x)⁻¹ • y) := by
       conv_lhs => rw [← smul_inv_smul (g x) y]
-      exact mapDomain_apply (MulAction.injective (g x)) _ _
+      exact mapDomain_apply_of_injective (MulAction.injective (g x)) _ _
     rw [e, map_smul, act_translate, Finsupp.smul_apply, ← row_apply, e', smul_eq_mul]
   rw [row_mul]
   conv_lhs => rw [← Finsupp.sum_single (row S)]
@@ -461,12 +465,13 @@ theorem row_star (T : HeckeR χ) (g : AffineQ) :
   have h := adj_spec T.unop (single base 1) (single (g • base) 1)
   have e : translate AffineQ g (row (star T)) base = row (star T) (g⁻¹ • base) := by
     conv_lhs => rw [← smul_inv_smul g base]
-    exact mapDomain_apply (MulAction.injective g) _ _
+    exact mapDomain_apply_of_injective (MulAction.injective g) _ _
   have h1 : wt χ base = 1 := by rw [wt, base, map_one, inv_one, Units.val_one]
   rw [form_comm, form_single, form_single, (isWeight χ).smul, h1, ← translate_single] at h
   change _ = 1 * (1 * act (star T) (translate AffineQ g (single base 1)) base) at h
   rw [act_translate, ← row_apply, e] at h
-  simpa using h.symm
+  simp only [one_mul, mul_one] at h
+  exact h.symm
 
 
 /-! ## The presentation -/

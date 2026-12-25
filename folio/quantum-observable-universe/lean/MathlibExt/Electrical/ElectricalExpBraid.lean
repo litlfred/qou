@@ -56,6 +56,12 @@ namespace MathlibExt.Electrical.ExpBraid
 open Finset
 open scoped Nat
 
+-- Lean v4.35 port: `DivisibleBy.div_cancel` now asks for `HasUniqueDiv`, which follows from
+-- `IsAddTorsionFree` when addition is commutative.
+local instance (priority := 100) instHasUniqueDivOfTorsionFree {A : Type*} [Ring A]
+    [IsAddTorsionFree A] : HasUniqueDiv A :=
+  ⟨fun _ hn a b h => ((AddCommute.all a b).nsmul_right_inj hn).mp h⟩
+
 /-! ## Divided powers of one element -/
 
 /-- Divided powers of `e`: a sequence with `n! e⁽ⁿ⁾ = eⁿ` that vanishes from `top` on. -/
