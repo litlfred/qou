@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T08:09:57.839828+00:00",
-  "commitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "computedAt": "2026-12-25T09:33:17.247072+00:00",
+  "commitSha": "887d1a17095146354704c88c92b336d3557e13d8",
   "assertions": [
     {
       "name": "sympy_exact_apv_moller_and_running_all_identities",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 55,
+  "durationMs": 375,
   "computation": "apv-cesium-moller-and-weak-running-bridge",
   "scriptFile": "apv_cesium_moller_and_weak_running_probe.py",
-  "scriptHash": "6037bf97b768",
-  "scriptCommitSha": "dc36ea373d556922da81de5ef91a4c16ccb65908",
+  "scriptHash": "d3d5e0260fbf",
+  "scriptCommitSha": "887d1a17095146354704c88c92b336d3557e13d8",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -81,7 +81,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/apv_cesium_moller_and_weak_running_probe.py"
   },
-  "description": "110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge: complete zero-fit sin^2(theta_W)(Q) running from Q=0 to M_Z and 1 TeV, heavy-atom weak charges Q_W(133Cs, 208Pb, 12C, 1H, 2H) with first-principles Marciano-Sirlin WW+ZZ boxes and #18936 neutron-skin bridge, polarized Moller Q_W(e) with >20x near-1/4 amplification, and #19027 custodial SMEFT UV decoupling ceiling.",
+  "description": "110/85-dps proton-pinned & python-flint (115-dps arb) certified witness for QOU.StandardModel.AtomicParityViolationMollerAndWeakRunningBridge: complete zero-fit sin^2(theta_W)(Q) running from Q=0 to M_Z and 1 TeV, heavy-atom weak charges Q_W(133Cs, 208Pb, 12C, 1H, 2H) with first-principles 1-loop WW+ZZ boxes (QOUSubstrateElectroweakContinuumBridge) and #18936 neutron-skin bridge, polarized Moller Q_W(e) with >20x near-1/4 amplification, and #19027 custodial SMEFT UV decoupling ceiling.",
   "auditOnly": "docs/audits/2026-12-24-wave17-apv-cesium-moller-and-sin2theta-running.md",
   "parameters": {
     "work_dps": 110,
@@ -373,6 +373,15 @@
         "unc": "0.00016",
         "pull_QOU_Arm2_sigma": "0.04474"
       }
+    },
+    "qou_substrate_electroweak_continuum_bridge": {
+      "lean_module": "QOU.StandardModel.QOUSubstrateElectroweakContinuumBridge",
+      "witness": "computations/standard_model/qou-substrate-electroweak-continuum-bridge.witness.json",
+      "strangler_lane": "F29-Wave-5-Electroweak-Continuum-Substrate-Bridges",
+      "pillars_used": [
+        "Pillar1_Fermi_VA_EW_Radiative",
+        "Pillar4_ZPole_Neutral_Current"
+      ]
     }
   },
   "q0Anchor": "proton",

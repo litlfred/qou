@@ -6494,12 +6494,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # continuum effective-theory formulas INSIDE the prediction are tagged here.
     # Pure QOU derivations compared against cited experimental data stay untagged.
     _EXTERNAL_F_TAGS: dict[str, tuple[str, ...]] = {
-        # F22 RETIRED (14 -> 0): EW probes now use pure-QOU SVZ-VMD dispersion, analytical Sirlin, Plancherel M_W & DGG+GS (F29 continuum formulas remain tagged honestly)
-        "electroweak-precision-mw-and-zwidth-bridge.witness.json": ("F29",),
+        # F22 RETIRED (14 -> 0) & F29 Wave 5 EW substrate bridge drained 6 EW probes (electroweak-precision, apv-cesium, weak-running, lepton-gminus2, leptonic-tau-mu, top-width-goldstone)
         "zpole-asymmetries-sin2theta-eff-bridge.witness.json": ("F29",),
-        "apv-cesium-moller-and-weak-running-bridge.witness.json": ("F29",),
-        "weak-running-and-tau-lifetime-bridge.witness.json": ("F29",),
-        "lepton-gminus2-and-top-width-bridge.witness.json": ("F29",),
         "higgs-branching-ratios-and-loop-interference-bridge.witness.json": ("F29",),
         "higgs-vacuum-stability-and-rge-bridge.witness.json": ("F29",),
         "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F29",),
