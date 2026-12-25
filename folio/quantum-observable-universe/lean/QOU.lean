@@ -5549,6 +5549,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticAt
 import QOU.Transcendental.BraidKnotOctonion.KashaevQuarticSaddle
 import QOU.Transcendental.BraidKnotOctonion.FourOneModelWindow
 import QOU.Transcendental.BraidKnotOctonion.FourOneModelD4Bound
+import QOU.Transcendental.BraidKnotOctonion.FourOneTermErrLe
 import QOU.Transcendental.BraidKnotOctonion.FourOneD4ConstLe
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowModelSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowModelSumScaled
@@ -9037,6 +9038,7 @@ import QOU.Transcendental.MathlibExt.GaussPoly.HasDerivAtGaussPoly
 import QOU.Transcendental.MathlibExt.GaussPoly.IntegralMulExpNegMulSq
 import QOU.Transcendental.MathlibExt.GaussPoly.IntervalMomentRecursion
 import QOU.Transcendental.MathlibExt.GaussPoly.PowTwoMulMulExpLe
+import QOU.Transcendental.MathlibExt.GaussPoly.SumIccMonomialsShiftedGaussLe
 import QOU.Transcendental.MathlibExt.GaussPoly.SumIccShiftedGaussLe
 import QOU.Transcendental.MathlibExt.GaussianShearIntegral
 import QOU.Transcendental.MathlibExt.GaussianShearIntegral.IntegralCexpNegPiMulDivTwo
