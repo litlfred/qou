@@ -12620,3 +12620,4 @@ import QOU.StandardModel.NeutronBetaCorrelationsAndFierzBridge
 import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
 import QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge
+import QOU.Nuclear.NuclearRotationalBandsAndBCSCrankingBridge
