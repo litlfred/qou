@@ -320,3 +320,187 @@ theorem Em_injE (hq : IsUnit q) {n m : ℕ} (hqn : QIntRegular q (n + 1)) (hm : 
   have := hdown (m + 1) le_rfl
   rwa [Nat.sub_self] at this
 
+
+/-! ## Entries of an operator; rectangular kernels -/
+
+section Ent
+
+variable {ι κ μ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+
+/-- The `(a, b)` entry of an operator in the standard basis: the `a`-coordinate of `X e_b`. -/
+def ent (X : Module.End R (ι → R)) (a b : ι) : R := X (Pi.single b 1) a
+
+theorem apply_eq_sum_ent (X : Module.End R (ι → R)) (v : ι → R) (a : ι) :
+    X v a = ∑ b, ent X a b * v b := by
+  conv_lhs => rw [show v = ∑ b, v b • (Pi.single b 1 : ι → R) from by
+    funext x; simp [Finset.sum_apply, Pi.single_apply]]
+  simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, ent, mul_comm]
+
+theorem ent_mul (X Y : Module.End R (ι → R)) (a c : ι) :
+    ent (X * Y) a c = ∑ b, ent X a b * ent Y b c := by
+  rw [ent, Module.End.mul_apply, apply_eq_sum_ent]; rfl
+
+theorem ent_opE (M : ι → ι → R) : ent (opE M) = M := by
+  funext a c
+  rw [ent, opE_apply, Finset.sum_eq_single c]
+  · simp
+  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro h; exact absurd (Finset.mem_univ c) h
+
+omit [Fintype ι] in
+theorem ent_one (a b : ι) : ent (1 : Module.End R (ι → R)) a b = if a = b then 1 else 0 := by
+  simp [ent, Pi.single_apply]
+
+omit [DecidableEq ι] in
+/-- The linear map with rectangular kernel `M`: `(opR M v) a = Σ_b M a b · v b`. -/
+noncomputable def opR (M : κ → ι → R) : (ι → R) →ₗ[R] (κ → R) :=
+  LinearMap.pi fun a => ∑ b, M a b • LinearMap.proj b
+
+omit [DecidableEq ι] [Fintype κ] in
+theorem opR_apply (M : κ → ι → R) (v : ι → R) (a : κ) : opR M v a = ∑ b, M a b * v b := by
+  simp [opR, LinearMap.sum_apply]
+
+omit [DecidableEq ι] in
+theorem opR_comp [Fintype μ] (M : μ → κ → R) (N : κ → ι → R) :
+    opR M ∘ₗ opR N = opR fun a c => ∑ b, M a b * N b c := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  simp only [LinearMap.comp_apply, opR_apply, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun b _ => by ring
+
+theorem trace_opR (M : ι → ι → R) : LinearMap.trace R (ι → R) (opR M) = ∑ a, M a a := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R ι)]
+  change ∑ a, LinearMap.toMatrix (Pi.basisFun R ι) (Pi.basisFun R ι) (opR M) a a = _
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [LinearMap.toMatrix_apply, Pi.basisFun_repr, Pi.basisFun_apply, opR_apply,
+    Finset.sum_eq_single a]
+  · simp
+  · intro b _ hb; simp [Pi.single_apply, hb]
+  · intro h; exact absurd (Finset.mem_univ a) h
+
+end Ent
+
+/-! ## Weight-space blocks; `E` is surjective on the upper half -/
+
+/-- `X` preserves the weight (the number of ones). -/
+def WPE {n : ℕ} (X : Module.End R ((Fin (n + 1) → Fin 2) → R)) : Prop :=
+  ∀ a b, ent X a b ≠ 0 → ones a = ones b
+
+/-- The weight-`m` block of `X`. -/
+noncomputable def XlE {n : ℕ} (X : Module.End R ((Fin (n + 1) → Fin 2) → R)) (m : ℕ) :
+    (St n m → R) →ₗ[R] (St n m → R) :=
+  opR fun a b : St n m => ent X a.1 b.1
+
+/-- `E` from weight `m` to weight `m + 1`. -/
+noncomputable def ElE (q : R) (n m : ℕ) : (St n m → R) →ₗ[R] (St n (m + 1) → R) :=
+  opR fun (a : St n (m + 1)) (b : St n m) => Em q n a.1 b.1
+
+theorem ElE_comp_XlE {n : ℕ} (q : R) {X : Module.End R ((Fin (n + 1) → Fin 2) → R)}
+    (hX : WPE X) (hc : X * EmE q n = EmE q n * X) (m : ℕ) :
+    ElE q n m ∘ₗ XlE X m = XlE X (m + 1) ∘ₗ ElE q n m := by
+  rw [ElE, XlE, XlE, opR_comp, opR_comp]
+  congr 1
+  funext a b
+  have h := congrArg (fun Y => ent Y a.1 b.1) hc
+  simp only [ent_mul, EmE, ent_opE] at h
+  rw [← sum_over_weight (fun v => Em q n a.1 v * ent X v b.1) m fun v hv => by
+      by_cases h0 : ent X v b.1 = 0
+      · simp [h0]
+      · exact absurd (by rw [hX v b.1 h0, b.2]) hv,
+    ← sum_over_weight (fun v => ent X a.1 v * Em q n v b.1) (m + 1) fun v hv => by
+      by_cases h0 : Em q n v b.1 = 0
+      · simp [h0]
+      · exact absurd (by rw [Em_weight q v b.1 h0, b.2]) hv, h]
+
+theorem ker_ElE_inv {n : ℕ} (q : R) {X : Module.End R ((Fin (n + 1) → Fin 2) → R)}
+    (hX : WPE X) (hc : X * EmE q n = EmE q n * X) (m : ℕ) :
+    ∀ v ∈ LinearMap.ker (ElE q n m), XlE X m v ∈ LinearMap.ker (ElE q n m) := by
+  intro v hv
+  rw [LinearMap.mem_ker] at hv ⊢
+  rw [← LinearMap.comp_apply, ElE_comp_XlE q hX hc, LinearMap.comp_apply, hv, map_zero]
+
+/-- **The standard module** `W_{r,j}`, `r = n + 1`: the vectors of weight `r − j` killed by
+`E` (the highest-weight vectors of the summand `L_{r−2j}` of `V^{⊗r}`). -/
+noncomputable def WmodE (q : R) (n j : ℕ) : Submodule R (St n (n + 1 - j) → R) :=
+  LinearMap.ker (ElE q n (n + 1 - j))
+
+/-- The trace of `X` on the kernel of `E` at weight `m`. -/
+noncomputable def trKE (q : R) {n : ℕ} (X : Module.End R ((Fin (n + 1) → Fin 2) → R))
+    (hX : WPE X) (hc : X * EmE q n = EmE q n * X) (m : ℕ) : R :=
+  LinearMap.trace R (LinearMap.ker (ElE q n m)) ((XlE X m).restrict (ker_ElE_inv q hX hc m))
+
+section Field
+
+variable {𝕜 : Type*} [Field 𝕜]
+
+/-- **`E` is surjective on the upper half**: from weight `m` onto weight `m + 1` when
+`r ≤ 2m + 1`. -/
+theorem ElE_surj {q : 𝕜} (hq : IsUnit q) {n : ℕ} (hqn : QIntRegular q (n + 1)) (m : ℕ)
+    (hm : n + 1 ≤ 2 * m + 1) : Function.Surjective (ElE q n m) := by
+  by_cases hmn : n + 1 < m + 1
+  · intro y
+    refine ⟨0, funext fun x => ?_⟩
+    exact absurd x.2 (by have := ones_le' x.1; omega)
+  -- the transposed kernel is injective
+  have hinj : Function.Injective
+      (opR fun (b : St n m) (a : St n (m + 1)) => Em q n a.1 b.1) := by
+    rw [← LinearMap.ker_eq_bot, eq_bot_iff]
+    intro u hu
+    rw [LinearMap.mem_ker] at hu
+    rw [Submodule.mem_bot]
+    set v : (Fin (n + 1) → Fin 2) → 𝕜 :=
+      fun c => if h : ones (cmp c) = m + 1 then u ⟨cmp c, h⟩ else 0 with hv
+    have hsv : Supp (n - m) v := by
+      intro c hc
+      have := ones_cmp c
+      simp only [hv]
+      rw [dif_neg (by omega)]
+    have hEv : EmE (Ring.inverse q) n v = 0 := by
+      funext a
+      by_cases ha : ones a = n - m + 1
+      · have hx : ones (cmp a) = m := by have := ones_cmp a; omega
+        have h0 := congrFun hu ⟨cmp a, hx⟩
+        rw [opR_apply, Pi.zero_apply] at h0
+        rw [EmE_apply, Pi.zero_apply, ← h0]
+        have e : ∀ c, Em (Ring.inverse q) n a c * v c
+            = (fun y => Em q n y (cmp a) * (if h : ones y = m + 1 then u ⟨y, h⟩ else 0))
+                (cmp c) := by
+          intro c
+          simp only [hv, Em_transpose hq (cmp a) (cmp c), cmp_cmp]
+        rw [Finset.sum_congr rfl fun c _ => e c,
+          Fintype.sum_equiv (Function.Involutive.toPerm cmp cmp_cmp)
+            (fun c => (fun y => Em q n y (cmp a) *
+              (if h : ones y = m + 1 then u ⟨y, h⟩ else 0)) (cmp c))
+            (fun y => Em q n y (cmp a) * (if h : ones y = m + 1 then u ⟨y, h⟩ else 0))
+            (fun c => rfl)]
+        rw [sum_over_weight _ (m + 1) (fun y hy => by simp [hy])]
+        refine Finset.sum_congr rfl fun y _ => ?_
+        rw [dif_pos y.2]
+      · exact supp_EmE (Ring.inverse q) hsv a ha
+    have hqn' : QIntRegular (Ring.inverse q) (n + 1) := fun k h1 h2 => by
+      rw [qn_inv hq]; exact hqn k h1 h2
+    have hv0 := Em_injE hq.ringInverse hqn' (by omega) hsv hEv
+    funext y
+    have := congrFun hv0 (cmp y.1)
+    simp only [hv, cmp_cmp, y.2, dif_pos, Pi.zero_apply] at this
+    exact this
+  -- rank of the transpose
+  have hrank : Module.finrank 𝕜 (LinearMap.range (ElE q n m))
+      = Module.finrank 𝕜 (St n (m + 1) → 𝕜) := by
+    have h1 := (LinearMap.toMatrix' (ElE q n m)).rank_transpose
+    have hT : (LinearMap.toMatrix' (ElE q n m)).transpose.mulVecLin
+        = opR fun (b : St n m) (a : St n (m + 1)) => Em q n a.1 b.1 := by
+      refine LinearMap.ext fun w => funext fun b => ?_
+      change ∑ x, LinearMap.toMatrix' (ElE q n m) x b * w x = _
+      simp [LinearMap.toMatrix'_apply, ElE, opR_apply, Pi.single_apply]
+    have hM : (LinearMap.toMatrix' (ElE q n m)).mulVecLin = ElE q n m :=
+      LinearMap.ext fun w => LinearMap.toMatrix'_mulVec _ w
+    change Module.finrank 𝕜 (LinearMap.range
+        (LinearMap.toMatrix' (ElE q n m)).transpose.mulVecLin)
+      = Module.finrank 𝕜 (LinearMap.range (LinearMap.toMatrix' (ElE q n m)).mulVecLin) at h1
+    rw [hT, hM, LinearMap.finrank_range_of_inj hinj] at h1
+    exact h1.symm
+  rw [← LinearMap.range_eq_top]
+  exact Submodule.eq_top_of_finrank_eq hrank
+
+end Field
