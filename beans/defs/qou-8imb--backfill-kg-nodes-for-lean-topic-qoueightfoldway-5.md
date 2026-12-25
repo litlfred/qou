@@ -2,10 +2,10 @@
 # qou-8imb
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.EightfoldWay (59 modules)
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-28T20:58:29Z
-updated_at: 2026-11-28T20:58:29Z
+updated_at: 2026-12-25T15:05:00Z
 parent: qou-qm2d
 ---
 
