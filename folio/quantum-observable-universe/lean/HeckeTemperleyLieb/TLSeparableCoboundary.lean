@@ -22,6 +22,8 @@ semisimplicity: the idempotent is the hypothesis.
 * `tl3_sepCoord`: on three strands such an idempotent exists whenever `δ² − 1 = [3]` is a unit,
   with explicit entries in `ℤ[δ, (δ² − 1)⁻¹]`; `δ` need not be a unit. This recovers
   `TLLoopWeightCoboundary.tl3_isCoboundary_of_isUnit` (`tl3_isCoboundary_of_isUnit'`).
+* `tl3_separable_iff`: when `2` is a unit, `TL_3(δ)` has a separability idempotent iff
+  `δ² − 1` is a unit, iff `Φ_δ` is a coboundary. The converse fails on two strands at `δ = 0`.
 
 No `sorry`, no axiom, no `native_decide`.
 -/
@@ -219,6 +221,15 @@ noncomputable def tl3_sepCoord (δ : K) (h : IsUnit (δ ^ 2 - 1)) : SepCoord δ 
 /-- The separability route recovers `tl3_isCoboundary_of_isUnit`. -/
 theorem tl3_isCoboundary_of_isUnit' (δ : K) (h : IsUnit (δ ^ 2 - 1)) : IsCoboundary δ 3 :=
   tl_isCoboundary_of_separable δ 3 (tl3_sepCoord δ h)
+
+/-- **Three strands, `2` a unit: separable ⟺ `Φ_δ` a coboundary ⟺ `[3] = δ² − 1` a unit.**
+So on three strands the loop-weight class is the whole obstruction to separability. On two
+strands this fails: at `δ = 0` with `2` a unit, `Φ_δ` is a coboundary
+(`tl2_isCoboundary_iff`) although `TL_2(0) = K[e]/(e²)` is not separable. -/
+theorem tl3_separable_iff (δ : K) (h2 : IsUnit (2 : K)) :
+    Nonempty (SepCoord δ 3) ↔ IsUnit (δ ^ 2 - 1) :=
+  ⟨fun ⟨S⟩ => (tl3_isCoboundary_iff δ h2).1 (tl_isCoboundary_of_separable δ 3 S),
+    fun h => ⟨tl3_sepCoord δ h⟩⟩
 
 end TL
 
