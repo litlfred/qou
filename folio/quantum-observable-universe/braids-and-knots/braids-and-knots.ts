@@ -124,6 +124,7 @@ export default chapter({
           blocks: [
             "hecke-closure-xxz-intro",
             "hecke-normal-form",
+            "hecke-normal-form-completion",
             "gs-diamond-lemma",
             "gs-confluence",
             "gs-normal-form-basis",

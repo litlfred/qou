@@ -751,6 +751,11 @@
    "pr": "#11573",
    "reason": "Gauss and Jacobi sums over a finite field: Mathlib's gaussSum and jacobiSum take a multiplicative character of a finite field F (the field structure supplies F^× as a cyclic group and the character orthogonality), so the binder is the hypothesis of the Mathlib API, not a division in this file."
   },
+  "MathlibExt/GolodShafarevich.lean": {
+   "field-class": 1,
+   "pr": "branch claude/golod-shafarevich-field-2026-12-25 (owner card 2026-12-25)",
+   "reason": "Owner tapped 'Add the exception, include it' on 2026-12-25 (card cmsg_01CLiYvjTLE97k3bqmy2GDQMU1JzcSuuLivJDEyR4Zs18q). One file-level binder. The Golod-Shafarevich inequality dim V * a(k+1) - dim Rel * a(k) <= a(k+2) counts dimensions (finrank) of graded pieces of the free algebra; over a commutative ring rank is not additive on non-free submodules, so the ring statement needs a separate free-module hypothesis on every graded piece."
+  },
   "MathlibExt/HasseDavenportNorm.lean": {
    "field-class": 1,
    "pr": "qou-hdp1 slice C (Hasse-Davenport absolute values) — needs owner card (audit 2026-12-25, PR 19301)",
