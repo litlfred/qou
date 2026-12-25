@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Pre-archimedean separation, corollaries, and open problems for the archimedean functor uniqueness",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness"
+    "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-archimedean-functor-uniqueness",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-archimedean-functor-uniqueness",
   "cites": [
     "references/suslin1991",
     "references/bloch2000"

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:27:12.523590+00:00",
-  "commitSha": "e3be1a2da3372f9990c64c52327377d2f8de0520",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:48:08.587892+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_all_seven_stage_t2_unitarity_helicity_defects_zero",
@@ -46,10 +46,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 64,
+  "durationMs": 11,
   "computation": "qou-substrate-unitarity-and-helicity-closure-bridge",
   "scriptFile": "qou_substrate_unitarity_and_helicity_closure_bridge_probe.py",
-  "scriptHash": "532208096370",
+  "scriptHash": "2f3a75d47180",
   "scriptCommitSha": "e3be1a2da3372f9990c64c52327377d2f8de0520",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -60,8 +60,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -185,5 +185,8 @@
       "Belle_PDG_R_taumu_B_tree_ref": "222.6 (QOU tree: 215.88295, rel diff: -3.018%)",
       "HPQCD_F_Bc_lattice_ref_MeV": "427 +/- 6 (QOU 1s Cornell: 615.834 MeV, rel diff: 44.22%)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): bring-curve-cp-and-heavy-quark-bridge, electroweak-vev-custodial-closure, hadron-octet-decuplet-spectrum-bridge, higgs-quartic-plancherel-rg, kaon-decays-vector-meson-ksrf, leptonic-tau-mu-universality-and-lifetime-bridge, qou-heavy-light-decay-constants-and-bag-factors, qou-inner-radiative-correction-delta-rv, quarkonium-spectroscopy-and-leptonic-width-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T07:24:54.982736+00:00",
-  "commitSha": "18a59ed495e5c1636e56f9ec9bb2c2975ea51c01",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T16:19:17.560610+00:00",
+  "commitSha": "070d62d7f3f23be00eebedba968d8dc009d97388",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -14,7 +14,7 @@
     },
     {
       "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
-      "computed": "2.498371736e-100",
+      "computed": "2.910135825e-100",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-84",
@@ -30,7 +30,7 @@
     },
     {
       "name": "rydberg_compton_alpha2_pi_free_triple_lock_to_1e_minus_80",
-      "computed": "2.2706632109714073594e-85",
+      "computed": "2.5728145823894661965e-85",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -126,7 +126,7 @@
     },
     {
       "name": "muonium_fermi_hfs_matches_upstream_18970_to_1e_minus_80",
-      "computed": "4.4420429559194691378e-85",
+      "computed": "9.5406330136077638012e-86",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-80",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 60,
+  "durationMs": 12,
   "computation": "hydrogen-fine-structure-lamb-shift-and-21cm-hyperfine-bridge",
   "scriptFile": "hydrogen_fine_structure_lamb_shift_and_21cm_hyperfine_probe.py",
-  "scriptHash": "ca6086710e45",
-  "scriptCommitSha": "18a59ed495e5c1636e56f9ec9bb2c2975ea51c01",
+  "scriptHash": "ead59897f9ec",
+  "scriptCommitSha": "eb65060f3042612a9f7d56dd1a243b20d6d31799",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -180,7 +180,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -207,48 +207,51 @@
       "rydberg_compton_ladder_defect": 0,
       "isotope_shift_difference_defect": 0
     },
-    "cross_engine_flint_vs_mpmath_max_rel_err": "2.498371736e-100",
+    "cross_engine_flint_vs_mpmath_max_rel_err": "2.910135825e-100",
     "tier1_bohr_gross_and_isotope_85dps": {
-      "cR_inf_Hz": "3289841960644623.798810361003299118346325439025902039045587618264850170577932555990871",
-      "cR_H_Hz": "3288051231976162.299973325719787478436161931979530260428965694253647476950844120172640",
-      "cR_D_Hz": "3288945908016945.161583639299262462685544236229377063581273628792067417759048178075242",
-      "nu_Lyman_alpha_Bohr_MHz": "2466038423.9821217249799942898406088",
-      "lambda_Lyman_alpha_Bohr_nm": "121.568445602684345726252720610",
-      "nu_Balmer_alpha_Bohr_MHz": "456673782.21891143055185079441492756",
-      "lambda_Balmer_alpha_Bohr_nm": "656.469606254495466921764691293",
-      "rydberg_compton_triple_lock_rel_err": "2.2706632109714073594e-85"
+      "cR_inf_Hz": "3289841960644591.085952357402186404505949586164459764683028993588708408140314996576239",
+      "cR_H_Hz": "3288051231976129.604921603804886935333277089544683202321813512055502749910845297739281",
+      "cR_D_Hz": "3288945908016912.457635620652947190662756434692902646180179320318190366699554855402233",
+      "nu_Lyman_alpha_Bohr_MHz": "2466038423.9820972036912028536652015",
+      "lambda_Lyman_alpha_Bohr_nm": "121.568445602685554553712000727",
+      "nu_Balmer_alpha_Bohr_MHz": "456673782.21890688957244497290096324",
+      "lambda_Balmer_alpha_Bohr_nm": "656.469606254501994590044803924",
+      "rydberg_compton_triple_lock_rel_err": "2.5728145823894661965e-85"
     },
     "tier2_dirac_qed_2p_fine_structure_85dps": {
-      "dnu_FS_LO_inf_mass_MHz": "10949.283770821766579063988953855796",
-      "dnu_FS_Dirac_Sommerfeld_inf_MHz": "10949.648197484382631320182454660747",
-      "dnu_FS_Dirac_recoil_QED_MHz": "10969.051511792012443264880191312075"
+      "dnu_FS_LO_inf_mass_MHz": "10949.283770821548828564408213363035",
+      "dnu_FS_Dirac_Sommerfeld_inf_MHz": "10949.648197484273748822828468013205",
+      "dnu_FS_Dirac_recoil_QED_MHz": "10969.051511791794169770400064512876"
     },
     "tier3_bethe_welton_uehling_lamb_shift_85dps": {
-      "dnu_Lamb_1L_SelfEnergy_MHz": "1077.6712835866933267610302702119791",
-      "dnu_Lamb_1L_Uehling_VP_MHz": "-27.084480647666204632921022209298995",
-      "dnu_Lamb_1L_Total_MHz": "1050.5868029390271221281092480026802",
-      "dnu_Lamb_QOU_CloudyBag_mid_from_18970_MHz": "1057.8450049286810881915185718360604",
-      "dnu_2P32_minus_2S12_interval_MHz": "9911.2065068633313550733616194760148"
+      "dnu_Lamb_1L_SelfEnergy_MHz": "1077.6712835866678835280908127505585",
+      "dnu_Lamb_1L_Uehling_VP_MHz": "-27.084480647665531340115374204845060",
+      "dnu_Lamb_1L_Total_MHz": "1050.5868029390023521879754385457134",
+      "dnu_Lamb_QOU_CloudyBag_mid_from_18970_MHz": "1057.8450049286810854390332955793275",
+      "dnu_2P32_minus_2S12_interval_MHz": "9911.2065068631130843313667689335483"
     },
     "tier4_fermi_21cm_hfs_and_muonium_ratio_85dps": {
-      "nu_F_H_qou_pion_cloud_mup_MHz": "1428.3130174561902451949428549301265",
-      "nu_F_Mu_R1_MHz": "4453.8389924709319304784039245214311",
+      "nu_F_H_qou_pion_cloud_mup_MHz": "1428.3130174561618400609068212697915",
+      "nu_F_Mu_R1_MHz": "4453.8389924708433561308975451262171",
       "ratio_EF_H_over_EF_Mu_alpha4_free": "0.32069255756005242678362421965661093",
       "r_Z_qou_cloudy_bag_fm": "1.06800385970920999334594680610",
-      "delta_Zemach_qou_ppm": "40.34272458983160443943579",
-      "nu_H21_point_QED_pure_qou_MHz": "1429.9460246577914934392593809844303",
-      "nu_H21_QED_plus_Zemach_pure_qou_MHz": "1429.8883367391403996046043149671706",
-      "lambda_21cm_pure_qou_cm": "20.9661447189419380047822779918",
-      "E_F1_triplet_MHz": "357.472084184785099901151078742",
-      "E_F0_singlet_MHz": "-1072.41625255435529970345323623"
+      "delta_Zemach_qou_ppm": "40.34272458983180501530490",
+      "nu_H21_point_QED_pure_qou_MHz": "1429.9460246577630478177099320510273",
+      "nu_H21_QED_plus_Zemach_pure_qou_MHz": "1429.8883367391119548438160753128025",
+      "lambda_21cm_pure_qou_cm": "20.9661447189423550841834163820",
+      "E_F1_triplet_MHz": "357.472084184777988710954018828",
+      "E_F0_singlet_MHz": "-1072.41625255433396613286205648"
     },
     "comparison_boundary_experimental": {
       "note": "External atomic hydrogen spectroscopy measurements strictly isolated from assertions.",
-      "H_2P32_2P12_FS_exp_MHz": "10969.0416 (CODATA/EGS; Dirac+recoil+a_e diff = 0.90361514 ppm)",
+      "H_2P32_2P12_FS_exp_MHz": "10969.0416 (CODATA/EGS; Dirac+recoil+a_e diff = 0.90361512 ppm)",
       "H_2S12_2P12_Lamb_LundeenPipkin1981_MHz": "1057.845 +/- 0.009 (QOU Cloudy Bag mid = 1057.8450 MHz -> +0.0005 sigma)",
       "H_1S_21cm_maser_exp_MHz": "1420.405751768(1) (Essen et al. 1971; pure-QOU QED+Zemach diff = 6675.9691 ppm)",
       "H_21cm_wavelength_cm": "21.106114054 cm (radio astronomy HI galactic line)",
       "CREMA2013_r_Z_fm": "1.082 +/- 0.037 fm (Antognini et al., Science 339, 417, 2013; QOU Cloudy Bag = 1.06800 fm, -0.38 sigma)"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): bound-state-qed-positronium-lamb-bridge, muonium-positronium-hfs-and-hydrogen-1s2s-bridge, nucleon-cloudy-bag-radii, quantum-metrology-and-alpha-recoil-bridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,6 +1,6 @@
-The preceding sections established the finite-field Weil bound and its logarithmic exponent symmetry at fixed prime-power parameters. What remains is the algebraic degeneration $q \to 1$ of the $q$-deformed operators themselves: the limit collapses the quantum Planck parameter $\hbar_q \to 0$, sends the Jackson $q$-derivative toward the ordinary derivative, and specialises the braided monoidal structure to a symmetric one.
+The tools above work at a fixed $q$. What remains is the algebraic degeneration $q \to 1$ of the $q$-deformed operators themselves: the limit collapses the quantum Planck parameter $\hbar_q \to 0$, sends the Jackson $q$-derivative toward the ordinary derivative, and specialises the braided monoidal structure to a symmetric one.
 
-**Skeleton of this section.** The remaining results share the surreal rate calculus machinery. Treating the Reeb infinitesimal $\varepsilon$ (Reeb infinitesimal) as a strictly positive infinitesimal in $\mathbb{R}(\varepsilon) \subset \mathbf{No}$, there are two categorical invariants:
+**Skeleton of this section.** The remaining results share the surreal rate calculus machinery. Treating the Reeb infinitesimal $\varepsilon$ as a strictly positive infinitesimal in $\mathbb{R}(\varepsilon) \subset \mathbf{No}$, there are two categorical invariants:
 
 $$
   \Delta_q \;\asymp\; \varepsilon^3

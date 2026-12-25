@@ -464,7 +464,7 @@ def main() -> None:
                 raise SystemExit(f"FAILED assertion: {a.to_dict()}")
         print(f"DRY-RUN PASS ({len(wb.assertions)}/{len(wb.assertions)} assertions, F29 Final Closure 63/63)")
     else:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): bring-curve-cp-and-heavy-quark-bridge, electroweak-vev-custodial-closure, hadron-octet-decuplet-spectrum-bridge, higgs-quartic-plancherel-rg, kaon-decays-vector-meson-ksrf, leptonic-tau-mu-universality-and-lifetime-bridge, qou-heavy-light-decay-constants-and-bag-factors, qou-inner-radiative-correction-delta-rv, quarkonium-spectroscopy-and-leptonic-width-bridge'})
         print(f"Wrote {out_path}")
     print(f"  sqrt(s_unit)^QOU = {fmt_arb(sqrt_s_unit_GeV, 8)} GeV, a0_max = {fmt_arb(a0_max_qou, 6)} ({fmt_arb(unitarity_safety_factor, 5)}x below 1/2)")
     print(f"  R_emu(pi, tree) = {fmt_arb(arb(flavor_data['pi']['R_e_over_mu_tree']), 6)}, R_taumu(B) = {fmt_arb(arb(flavor_data['B']['R_tau_over_mu_tree']), 6)}, F_Bc^QOU = {fmt_arb(F_Bc, 6)} MeV")

@@ -346,6 +346,7 @@ def main():
             wit["code_check_independent_electrons"] = [bethe("indep", "main", certify=False)]
         if "--helium" in args:
             wit["helium"] = [bethe("helium", r) for r in ("comparison", "main")]
+        wit.update({"q0Anchor": "independent", "q0AnchorReason": 'atomic problem at classical coupling (Hartree units, exact rationals); the producer never reads q0'})
         json.dump(wit, open(out, "w"), indent=1)
 
 if __name__ == "__main__":

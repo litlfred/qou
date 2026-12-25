@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Wave-4 Zero-Fit Electroweak Precision Observables (EWPO) & M_W / Delta r / Gamma_Z Bridge.
+"""Wave-4 Electroweak Precision Observables (EWPO) & M_W / Delta r / Gamma_Z Bridge.
+
+Measured inputs (tier-1 remedy #9, owner ruling 2026-12-25): the measured PDG M_Z = 91.1876 GeV
+(Born lambda, M_W^Plancherel = M_Z / (...), Gamma_Z ~ M_Z^3) and the measured PDG m_tau
+(Delta alpha_lep) enter the published numbers (row F22, External input). F22 is not retired.
 
 Certifies at 100-dps internal python-flint `arb` ball arithmetic (85-dps witness output,
 zero float64, zero `import math`, zero fitted parameters, `selected = "none"`) plus exact
 SymPy verification all identities formalized in
 `QOU/StandardModel/ElectroweakPrecisionMWAndZWidthBridge.lean`, evaluated strictly atop
-QOU's zero-fit inputs:
+QOU inputs plus the measured PDG M_Z and m_tau (F22 External input):
   - Promoted custodial sigma = -1 electroweak VEV: v_weak = 246.219643599... GeV (#18946)
   - Custodial 1-loop Bring-Goldstone Higgs mass:   m_H = 125.19296... GeV (#18929)
   - 2-loop Pendleton-Ross top pole mass:           m_t = 172.513539... GeV (#18944)
@@ -316,7 +320,7 @@ def main() -> None:
     drho_qcd3 = -drho_1 * arb("14.594") * ((alpha_s_mt / pi) ** 2)
     drho_tot = drho_1 + drho_qcd2 + drho_qcd3
 
-    # 5. Arm 1: Pure-QOU analytical Sirlin + 1-loop EW vertex/box (QOUSubstrateElectroweakContinuumBridge) + 2L/3L QCD Delta rho + 1L Higgs log
+    # 5. Arm 1: analytical Sirlin (at measured PDG M_Z, F22) + 1-loop EW vertex/box (QOUSubstrateElectroweakContinuumBridge) + 2L/3L QCD Delta rho + 1L Higgs log
     MW_1L = arb("80.35")
     for _ in range(45):
         cW2_1L = (MW_1L / M_Z) ** 2
@@ -336,7 +340,7 @@ def main() -> None:
     sW2_1L = arb(1) - cW2_1L
     sirlin_res_1L = (MW_1L ** 2) * (M_Z ** 2 - MW_1L ** 2) * (arb(1) - dr_1L) - A0_sq_from_v * (M_Z ** 2)
 
-    # 6. Arm 2: Pure-QOU torus-link Plancherel trace m_W = M_Z / ((P_3/P_2)([2]/2)^2) (F22 drained!)
+    # 6. Arm 2: torus-link Plancherel trace m_W = M_Z / ((P_3/P_2)([2]/2)^2) at measured PDG M_Z (F22 External input)
     P2 = arb(1) / arb(2) + (arb(3) / arb(2)) * (h0 ** 2) + (arb(1) / arb(2)) * (h0 ** 4)
     P3 = arb(1) / arb(2) + arb(3) * (h0 ** 2) + (arb(5) / arb(2)) * (h0 ** 4) + (arb(1) / arb(2)) * (h0 ** 6)
     MW_plancherel = M_Z / ((P3 / P2) * ((q2 / arb(2)) ** 2))
@@ -436,16 +440,18 @@ def main() -> None:
         output_dir=THIS.parent,
     ).set_description(
         "100-dps flint.arb (85-dps output) + exact SymPy verification of "
-        "QOU/StandardModel/ElectroweakPrecisionMWAndZWidthBridge.lean: zero-fit "
+        "QOU/StandardModel/ElectroweakPrecisionMWAndZWidthBridge.lean: "
         "Sirlin Delta r & M_W, custodial (S,T,U) protection, Z-boson partial/total "
         "widths (Gamma_Z, Gamma_ll, Gamma_inv, R_l, N_nu = 3), and custodial Higgs "
         "width Gamma_H atop promoted sigma = -1 v_weak (#18946), custodial m_H (#18929), "
-        "2L m_t (#18944), and Form C 1/alpha (#18950)."
+        "2L m_t (#18944), and Form C 1/alpha (#18950); uses measured PDG M_Z and m_tau "
+        "(row F22, External input; tier-1 remedy #9)."
     )
     wb.add_parameter("work_dps", WORK_DPS)
     wb.add_parameter("out_dps", OUT_DPS)
     wb.add_parameter("fitted_parameters", 0)
     wb.add_parameter("selected", "none")
+    wb.add_parameter("measured_inputs", "PDG M_Z = 91.1876 GeV, PDG m_tau (row F22, External input)")
 
     # 18 Certified Algebraic & Fixed-Point Assertions (zero experimental target assertions!)
     wb.add_assertion(

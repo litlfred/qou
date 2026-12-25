@@ -1,0 +1,81 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-2611.04022v1",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": null,
+    "pdf_sha256": "4ea1969b5b37b9e71ad941ff4c9e88631cf6011af772136bda7d7ffaddbcc3b7",
+    "file": "arxiv-2611.04022v1.pdf"
+  },
+  "provenance": {
+    "title": "Hochschild cohomology of Temperley--Lieb algebras: a Kauffman diagram perspective",
+    "authors": "Viktor Lopatkin",
+    "arxiv": {
+      "id": "2611.04022",
+      "version": "1",
+      "primary_class": "math.RA",
+      "stamp_date": "2 Nov 2026"
+    },
+    "doi": null,
+    "refereed": false,
+    "note": "Preprint, not refereed; the paper carries a declaration of AI-assisted research and manuscript preparation."
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index for the results this folio uses; no full text, no proofs. Read the source via the reference's URL.",
+  "summary": {
+    "candidates": 5,
+    "by_kind": {
+      "theorem": 4,
+      "proposition": 1
+    },
+    "formalization_candidates": 1
+  },
+  "candidates": [
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "1.2",
+      "name": "Overview",
+      "statement": null,
+      "note": "HH^1 and HH^2 of each nonsemisimple block of TL_N(beta), beta != 0, ord(q^2) >= 3, are one-dimensional, spanned by D_B and Phi_B; cited, not formalised.",
+      "lean": null
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "7.3",
+      "name": "Hochschild cohomology and representatives",
+      "statement": null,
+      "note": "HH^* of the doubled-line algebra Lambda(m) over any field; cited.",
+      "lean": null
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "18.1",
+      "name": null,
+      "statement": null,
+      "note": "The marked-circle cochain Phi_beta is a Hochschild 2-cocycle for all parameters. Formalised over every commutative ring.",
+      "lean": "QOU.HeckeTemperleyLieb.TLLoopWeightCocycle.phi_cocycle"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "19.3",
+      "name": "Blockwise non-innerness and normalization",
+      "statement": null,
+      "note": "The tower derivation D_B is outer; cited.",
+      "lean": null
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "19.4",
+      "name": "Blockwise nontriviality of the marked-circle class",
+      "statement": null,
+      "note": "[Phi_B] != 0 in HH^2(B) for every nonsemisimple block; cited from an unrefereed preprint, not formalised.",
+      "lean": null
+    }
+  ]
+}
