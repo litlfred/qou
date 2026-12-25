@@ -12771,3 +12771,4 @@ import QOU.Nuclear.N44SingletRingAndBraidCubicBridge
 import QOU.StandardModel.F2LRRungUniquenessAndScaleIdBridge
 import QOU.StandardModel.F18SMCompletenessAndNeutralKnotKernelBridge
 import QOU.StandardModel.F11PremiseAYukawaAndElectronScaleBridge
+import QOU.StandardModel.F15F16QuarkYukawaHierarchyAndH5PartitionBridge
