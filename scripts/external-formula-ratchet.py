@@ -36,9 +36,13 @@ F_RULES: dict[str, tuple[str, ...]] = {
     "F22": (
         r"\bACFW(?:_|\b)",
         r"Awramik",
-        r"Delta_alpha_had",
-        r"delta_alpha_had",
-        r"KNT19",
+        r"Delta_alpha_had5_PDG",
+        r"Delta_alpha_had5_KNT19",
+        r"delta_alpha_had_mtau",
+        r"Delta_alpha_had\w*\s*=\s*0\.0276",
+        r"da_had5\s*=\s*(?:flint\.)?arb\(\"0\.0276",
+        r'COMPARISON_BOUNDARY_EXPERIMENTAL\["Delta_alpha_had5"\]',
+        r"Delta_alpha_had5_MZ_boundary",
     ),
     "F23": (
         r"f_D_FLAG",

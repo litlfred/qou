@@ -12711,3 +12711,4 @@ import QOU.StandardModel.GRLensingEinsteinRingShapiroAndMercuryBridge
 
 import QOU.StandardModel.TopWidthGoldstoneEquivalenceAndNoToponiumBridge
 import QOU.StandardModel.CloudyBagZemachRadiusAndPure21cmHyperfine
+import QOU.StandardModel.QOUHadronicDispersionAndAnalyticalSirlinMW
