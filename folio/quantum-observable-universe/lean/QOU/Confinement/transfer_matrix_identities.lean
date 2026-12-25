@@ -116,8 +116,8 @@ the mixed crossing collapse and the trace is `q − q⁻¹` instead. -/
 theorem T_pn_trace (q : K) (h2 : (2 : K) ≠ 0) : (T_pn q).trace = 0 := by
   unfold T_pn transferMatrix
   simp [Matrix.trace_fin_two_of]
-  field_simp
-  ring_nf
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q + q⁻¹) * (mul_inv_cancel₀ h2)
 
 /-- The mixed crossing is not unimodular:
 `det T_pn = −(1 + (q − q⁻¹)²/4)` — the algebraic average `½(σ + σ⁻¹)`
@@ -129,8 +129,9 @@ theorem T_pn_det (q : K) (h2 : (2 : K) ≠ 0) :
     rw [this]; exact mul_ne_zero h2 h2
   unfold T_pn transferMatrix
   simp [Matrix.det_fin_two_of]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q - q⁻¹)^2*(8*2⁻¹^3*4⁻¹ - 2*2⁻¹^3 - 4*2⁻¹^2*4⁻¹ + 2⁻¹^2 - 2*2⁻¹*4⁻¹
+      + 2⁻¹ - 4⁻¹)) * (mul_inv_cancel₀ h2) + (-4*2⁻¹^3*(q - q⁻¹)^2*(2⁻¹ - 1)) * (mul_inv_cancel₀ h4)
 
 /-- **Transfer matrix identities** (`prop:transfer-matrix-identities`):
 
