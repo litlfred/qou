@@ -47,3 +47,10 @@ Interband absorption by the Fermi golden rule for light polarised along x at nor
 
 Steps 1, 2, 3 and the algebra of 4 and 5 (the cleared identity 32 hbar^2 omega Gamma = e^2 E0^2, and 16 hbar sigma_1 = e^2),
 with the two archimedean steps stated as named hypotheses: the cone as first jet, and the cone integral's value.
+
+## Inputs (taken, not derived)
+
+"Derived" in this note covers only the algebra above. These physics inputs are taken as given:
+- the Fermi golden rule / Kubo linear-response formula for the absorption rate, and the minimal coupling e v sigma_x A_x;
+- the flavour count 4 = 2 spins x 2 valleys (K, K'); the valleys are the two zeros on main, but spin is an input;
+- the thin-film transmission T = (1 + sigma/(2 eps0 c))^{-2} and the SI definition of alpha.

@@ -28,6 +28,10 @@ commutative ring, and states the two archimedean steps as explicit hypotheses:
 
 The absorbance `πα` then follows from `σ/(ε₀ c) = e²/(4ħ ε₀ c)`, the `π` entering only through
 `α = e²/(4π ε₀ ħ c)`; that unit conversion is not formalised here. No measured value enters this file.
+
+Inputs, taken and not derived: the golden-rule / Kubo formula (encoded in `hΓ`, `hσ`), minimal coupling, and the
+flavour factor 4 = 2 spins × 2 valleys (spin is an input; the valleys are the two zeros of
+`QOU.Core.HoneycombGaplessAlgebra`).
 -/
 
 namespace QOU.Core.GrapheneUniversalConductance
