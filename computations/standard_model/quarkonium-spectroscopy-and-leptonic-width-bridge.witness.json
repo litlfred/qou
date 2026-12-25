@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T09:00:16.986408+00:00",
-  "commitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "computedAt": "2026-12-25T12:54:52.519880+00:00",
+  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "assertions": [
     {
       "name": "Stage-T2 1P Thomas-precession and 1S variational cubic virial exact residuals",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 38,
+  "durationMs": 22,
   "computation": "quarkonium-spectroscopy-and-leptonic-width-bridge",
   "scriptFile": "quarkonium_spectroscopy_and_leptonic_width_bridge_probe.py",
-  "scriptHash": "b4106818434c",
-  "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "scriptHash": "111ca9aa45f5",
+  "scriptCommitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,
@@ -306,11 +306,28 @@
       "variational_1S_cubic_virial_residual": "1.9900341e-104",
       "max_basis_N18_virial_residual": "6.00070557558e-12"
     },
-    "elapsed_ms": 10234,
+    "elapsed_ms": 5889,
     "f29_wave4_discrete_substrate_provenance": {
       "witness": "computations/standard_model/qou-substrate-hadronic-qcd-continuum-bridge.witness.json",
       "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
       "e_c_sq_over_e_b_sq_abs_diff": "0.0"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: PDG 2024 charmonium & bottomonium spectroscopy splittings, 1P fine-structure R_chi ratios (chi_c, chi_b(1P,2P)), and leptonic widths Gamma(V -> e+e-) are strictly post-derivation experimental comparison targets; zero experimental inputs enter the zero-fit QOU Cornell-Laguerre predictions.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "quarkonium_spectroscopy_and_widths": {
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "fundamental_constants": {
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",
