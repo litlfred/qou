@@ -23,7 +23,7 @@ Archimedean step: T3 abs_gaussPoly_fourOneModel_D4_le
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real Polynomial MathlibExt
+open Real Polynomial _root_.MathlibExt
 
 theorem abs_gaussPoly_fourOneModel_D4_le {s : ℝ} (hs : 0 < s) (ε x : ℝ) :
     |gaussPoly (s ^ 2) (gaussDIter (s ^ 2) (fourOneModelPoly ε) 4) x|

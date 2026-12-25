@@ -19,7 +19,7 @@ Archimedean step: T3 abs_window_model_sum_sub_le_scaled
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real Polynomial MathlibExt
+open Real Polynomial _root_.MathlibExt
 
 /-- The scaled fourth-derivative constant of the 4₁ model at `a = √3 ε`. -/
 noncomputable def fourOneD4Const (ε : ℝ) : ℝ :=
