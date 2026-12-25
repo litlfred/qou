@@ -9,7 +9,7 @@ tags:
     - compute-accuracy
     - standard-model
 created_at: 2026-12-25T14:08:59Z
-updated_at: 2026-12-25T15:43:23Z
+updated_at: 2026-12-25T15:49:38Z
 parent: qou-5vkl
 related:
     - qou-26f2
@@ -53,3 +53,6 @@ Thread "Drain work items on epics" is leaving these files alone until the in-fli
 
 ## 2026-12-25 15:45Z — claimed (thread "Drain work items on epics")
 No open PR touches the flagged files (the 8 open SM PRs add new probes without the template). The census on main 0efa0ec19c is 22, with 18 SM sites: the 14 template sites plus 4 in uq_gl5_klein_group_and_premise_b_audit (2) and topdown_symbolic_proton_mass_ratio (2). Taking all 18.
+
+## 2026-12-25 16:10Z — PR #19317 (ready)
+16 SM sites fixed: 12 template assertions dropped, 2 uq_gl5 compliance statements moved to data, and 2 topdown assertions now computed. Census 22 -> 6, ratchet --max 11 -> 6 (green). Not touched: kl_mumu_unitarity_and_gim_fcnc_bridge and radiative_pion_decay_and_michel_parameters_bridge. Both now fail an f29 substrate assertion on main (f29_wave18_substrate_two_photon_unitarity_bridge_cross_certified and f29_wave9_substrate_michel_va_and_custodial_wr_match_below_1e_80), so their 2 template sites wait for that fix. Close this bean when #19317 merges and the f29 failures are filed or fixed.
