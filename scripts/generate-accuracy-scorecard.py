@@ -6518,11 +6518,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
         # F24: External BPS/NV NS crust & NR universal fits
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F24", "F26"),
-        # F25: External nuclear weak radiative (draining: 11 -> 7; tritium, mucap, pion-beta drained to QOU Delta_R^V)
+        # F25: External nuclear weak radiative & structure (draining: 11 -> 7; tritium, mucap, pion-beta drained to QOU Delta_R^V + FCC delta_C; 0nu2beta drained to QOU M_0nu)
         "superallowed-ft-and-solar-pp-bridge.witness.json": ("F25", "F29"),
         "tritium-and-mirror-beta-gt-bridge.witness.json": ("F29",),
         "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F29",),
-        "neutrinoless-double-beta-and-majorana-bounds-bridge.witness.json": ("F25",),
         "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F29",),
         # F26: External CODATA G_N & IAU GM_sun instead of QOU G_N
         "gr-precision-pulsar-and-n28-bounds-bridge.witness.json": ("F26", "F29"),
