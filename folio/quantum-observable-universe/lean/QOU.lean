@@ -5057,6 +5057,7 @@ import QOU.StandardModel.WeinbergPeriodFamilyReduction
 import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
 import QOU.StandardModel.WeinbergQTraceNoGo
 import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
+import QOU.StandardModel.WeinbergSumRulesAndDGMLYPionSplittingBridge
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
 import QOU.StandardModel.HyperonAndKl3CabibboBridge
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
