@@ -12678,3 +12678,5 @@ import QOU.StandardModel.BToDDstarLFURatiosAndVubVcbBridge
 
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
 import QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge
+
+import QOU.Nuclear.BuchdahlKeplerSpinAndILoveQBridge
