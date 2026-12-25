@@ -6510,7 +6510,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F29",),
         "heavy-meson-leptonic-hqet-bridge.witness.json": ("F29",),
         "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F29",),
-        "hyperon-kl3-cabibbo-bridge.witness.json": ("F29",),
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
         # F24 RETIRED (3 -> 0): Internal QOU RMF + Wigner-Seitz crust, direct Hartle-Thorne (I,Q) ODE & full-GR Detweiler-Lindblom/Zerilli f-mode QNM solver (F26 G_N remains honestly tagged)
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
@@ -6545,7 +6544,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "drell-yan-color-duality-and-callan-gross-dis-bridge.witness.json": ("F29",),
         "dis-sum-rules-and-crewther-bridge.witness.json": ("F29",),
         "qcd-running-alpha-s-and-r-ratio-bridge.witness.json": ("F29",),
-        "strong-cp-and-eta-prime-anomaly-bridge.witness.json": ("F29",),
         "pion-anomaly-decays-scattering.witness.json": ("F29",),
         "kaon-decays-vector-meson-ksrf.witness.json": ("F29",),
         "pion-kaon-form-factors-and-amu-hvp-pipi-bridge.witness.json": ("F29",),
