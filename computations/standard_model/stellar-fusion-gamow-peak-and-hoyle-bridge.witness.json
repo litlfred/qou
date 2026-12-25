@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:00:20.549081+00:00",
-  "commitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
+  "computedAt": "2026-12-25T11:52:11.676288+00:00",
+  "commitSha": "931364313badc56e6c631a08d53fa4888374dd02",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -174,11 +174,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 66,
+  "durationMs": 1123,
   "computation": "stellar-fusion-gamow-peak-and-hoyle-bridge",
   "scriptFile": "stellar_fusion_gamow_peak_and_hoyle_bridge_probe.py",
-  "scriptHash": "6956a2f5aa2b",
-  "scriptCommitSha": "691b318e27b543ba74f80c56a1b6aae357b104ef",
+  "scriptHash": "216c5c1efbff",
+  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -211,7 +211,7 @@
       "wave": "F29 Wave 17",
       "lean_module": "QOU.StandardModel.QOUSubstrateStellarFreezeOutAndAtomicBridge",
       "upstream_witness": "computations/standard_model/qou-substrate-stellar-freezeout-and-atomic-bridge.witness.json",
-      "pp_E0_rel_diff_vs_qou_substrate": "3.9248735212413677715e-12",
+      "pp_E0_rel_diff_vs_qou_substrate": "3.9281880531038712770e-12",
       "hoyle_nu_T8_1_rel_diff_vs_qou_substrate": "1.8079302261360837741e-11"
     },
     "sympy_stage_t2_defects": {
@@ -220,7 +220,7 @@
       "triple_alpha_hoyle_identities_defect": 0
     },
     "qou_zero_fit_inputs_85dps": {
-      "q0_proton_pin": "1.109978582751380000000000000000000000000000000000000000000000000000000000000000000000",
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
       "alpha_inv_FormC_from_18950": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
       "S11_0_qou_1e25_MeV_b_from_18972": "3.94799415297843537340194354441"
     },
