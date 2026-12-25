@@ -1,5 +1,8 @@
 # External-Formula Strangler Milestone (`#19120`): `F23` Part 5 Closure — First-Principles QOU Kaon Bag Parameter $\hat B_K^{\mathrm{QOU}}$ & Chiral-Large-$N_c$ Topological Susceptibility $\chi_{\mathrm{top}}^{\mathrm{QOU}}$
 
+> **Relabel note (2026-12-25).** The value `m_s/m̂ = 27.1965` used below is the **retired** chiral premise P7, `3(q₀ + 1 + q₀⁻¹)²`, i.e. `3[3]²` in the half-step convention `[n]_{q^{1/2}}`; with the balanced `[3]_{q₀}` of N40 it would be 27.79. The owner retired it on 2026-12-18; the paper now uses the leading-order meson-scheme ratio `ρ = 2[3]_{q₀}[4]_{q₀} − 1 = 24.0173` ([strange ratio from the kaon–pion core](#prop:strange-ratio-from-kaon-pion-core)), itself resting on the Selected core N40. It is not a zero-fit QOU value. The original numbers are kept; rows with the current ρ are added beside them. No production value or paper statement changes. Audit: `docs/audits/2026-12-25-retired-strange-ratio-relabel.md`.
+
+
 **Date:** 2026-12-25  
 **Lane:** W2 — Flagship Final `F23` Closure Keystone (`F23` Part 5)  
 **Branch:** `antigravity/strangler-f23-part5-bk-and-topological-closure`  
@@ -62,7 +65,7 @@ Note that the two canonical QOU Double-VMD scales ($\sqrt{s_0^{\mathrm{SVZ,QOU}}
    - Exact Lean-certified AM-GM isospin ceiling $4\chi_{2f} \le f_\pi^2 m_\pi^2$ (strict inequality whenever $m_u \neq m_d$, vanishing at $m_u = 0$),
    - Exact Lean-certified 3-flavor strange-quark screening $0 < \chi_{3f} < \chi_{2f}$,
    - Exact Lean-certified quenched-vs-unquenched screening bound $2\chi_{\mathrm{full}}\Delta_{\mathrm{WV}} \le 3\chi_{\mathrm{YM}} m_\pi^2 \implies 20\chi_{\mathrm{full}} < \chi_{\mathrm{YM}}$:
-   - QOU doublet arm (`z = 0.4779`, `m_s/m_hat = 27.1965`): $(\chi_{3f}^{\mathrm{QOU}})^{1/4} = \mathbf{77.596\;\mathrm{MeV}}$ (**`+1.00σ`** vs Borsanyi et al. 2016 `75.6 ± 2.0 MeV`, exact **`29.56×`** chiral light-quark topological screening!).
+   - QOU doublet arm (`z = 0.4779`, `m_s/m_hat = 27.1965`): $(\chi_{3f}^{\mathrm{QOU}})^{1/4} = \mathbf{77.596\;\mathrm{MeV}}$ (**`+1.00σ`** vs Borsanyi et al. 2016 `75.6 ± 2.0 MeV`, exact **`29.56×`** chiral light-quark topological screening!). With the current ρ = 24.0173 (relabel note) the same formula gives `77.555 MeV`.
 
 ---
 
