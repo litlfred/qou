@@ -125,6 +125,23 @@
         },
         "reviewed_tree": "031e82329801fc9310adfd5fabd8e1f140f84d7e",
         "evidence": "Only change on the branch: the last sentence (groebner-basis.md:48) now links prop:nuclear-chamber-graver-enumeration instead of the conjecture; items 1-5 and lean.ref nuclear_chamber_groebner_basis_full_statement unchanged (lean and lean_statement field hashes equal those of the R6 and 2026-12-22 passes), so R6's item-by-item check stands. Link target exists and states the enumeration."
+      },
+      {
+        "field_hash": {
+          "md": "3e547e14741a",
+          "ts": "4f77cc9ff33a",
+          "lean": "d4d79a3c27ed",
+          "lean_statement": "ed19e087891f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:36.965Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "'endothermic' corrected to 'exothermic' (2c_alpha < c_8Be with c = -B). Binomials, inequalities and reductions stated and formalised are unchanged. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
       }
     ]
   }
