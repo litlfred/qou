@@ -12808,3 +12808,4 @@ import QOU.StandardModel.N28LinearizedGravitonDispersionAndCtBridge
 import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
 import QOU.StandardModel.N5KoideS3CirculantAndRadiativeStabilityBridge
 import QOU.MassTheory.QTowerSDualityAndSaddleAmplitude
+import QOU.StandardModel.F1F5RibbonElectroweakUnificationBridge
