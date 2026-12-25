@@ -47,3 +47,9 @@ No measured value enters.
 and the 2S1/2 = 2P1/2 degeneracy, but both take the order-alpha^4 values as hypotheses (`hFS`, `hS`, `hP`). The Dec 19
 narrowing missed this file. The new Lean here derives those hypotheses from the three Pauli terms; the route and target
 above are unchanged.
+
+## Inputs reduced (2026-12-25, later)
+
+`QOU/Core/HydrogenRadialMoments.lean` derives the relativistic-kinetic bracket 3 - 4n/(l+1/2) and both spin-orbit brackets
+from two analytic inputs: Kramers' relation (at s = 0 and s = -1) and Hellmann-Feynman in l. The inputs are now: the Pauli
+reduction, Kramers' relation, Hellmann-Feynman, the Darwin term's |psi(0)|^2, and spin 1/2.

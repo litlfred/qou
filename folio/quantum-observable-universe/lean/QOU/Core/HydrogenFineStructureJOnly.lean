@@ -10,7 +10,8 @@ import Mathlib.Tactic.Ring
 
 Route: `docs/audits/2026-12-25-fine-structure-route-zf1b.md` (fixed before this file). In units of
 `Eₙ²/(2mc²) = R α²/(4n⁴)`, the order-`α⁴` shift of a hydrogen level is the sum of three Pauli terms
-(inputs, taken from Bethe–Salpeter §§16–17 with the Kramers expectation values, not derived here):
+(the relativistic and spin–orbit brackets are derived in `QOU.Core.HydrogenRadialMoments` from Kramers and
+Hellmann–Feynman; the Darwin bracket and the Pauli reduction itself are inputs, Bethe–Salpeter §§16–17):
 
 * relativistic kinetic `3 - 4n/(l + 1/2)`;
 * spin–orbit `2n/((l + 1/2)(l + 1))` for `j = l + 1/2`, and `-2n/(l (l + 1/2))` for `j = l - 1/2`;
