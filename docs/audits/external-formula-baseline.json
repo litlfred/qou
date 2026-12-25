@@ -1,10 +1,10 @@
 {
   "schema": "qou-external-formula-ratchet/v1",
   "description": "Drain-only strangler baseline for F22-F30 external formulas, published fits, and external numerical inputs inside computations/{standard_model,nuclear}/*_probe.py. Experimental comparison targets with citation/provenance are permitted; this baseline only shrinks as F22-F30 items are derived from QOU.",
-  "total_files": 79,
-  "total_tag_hits": 97,
+  "total_files": 78,
+  "total_tag_hits": 96,
   "counts_by_f_id": {
-    "F23": 12,
+    "F23": 11,
     "F26": 12,
     "F27": 2,
     "F29": 63,
@@ -218,9 +218,6 @@
     ],
     "computations/standard_model/radiative_pion_decay_and_michel_parameters_bridge_probe.py": [
       "F29"
-    ],
-    "computations/standard_model/rare_bs_mumu_and_b_to_xs_gamma_fcnc_probe.py": [
-      "F23"
     ],
     "computations/standard_model/rare_kaon_golden_modes_and_grossman_nir_probe.py": [
       "F23",
