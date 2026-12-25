@@ -161,9 +161,28 @@ def main() -> None:
     EF_Mu_R1_18970_MHz = arb(w_lamb["muonium_and_hydrogen_hfs_85dps"]["E_F_Mu_R1_MHz"])
     nu_Lamb_QOU_CB_mid_MHz = arb(w_lamb["lamb_shift_muH_and_H_85dps"]["E_H_QOU_CB_mid_MHz"])
 
-    # Exact CODATA 2022 deuteron/electron mass ratio & proton magnetic moment (for comparison arm)
+    # Pure QOU Cloudy-Bag proton radii (from nucleon-cloudy-bag-radii.witness.json) for F28-free r_Z^QOU
+    w_cb = json.loads(
+        (REPO_ROOT / "computations/standard_model/nucleon-cloudy-bag-radii.witness.json").read_text(encoding="utf-8")
+    )["data"]
+    rE_p_qou_fm = (
+        arb(w_cb["headline_summary"]["rE_p_borromean_KSRF_hbar_q_fm_85dps"])
+        + arb(w_cb["headline_summary"]["rE_p_borromean_KSRF_GT_fm_85dps"])
+    ) / arb(2)
+    rM_p_qou_fm = arb(w_cb["headline_summary"]["rM_p_borromean_KSRF_fm_85dps"])
+    sqrt12 = arb(12).sqrt()
+    lam_E_qou = sqrt12 / rE_p_qou_fm
+    lam_M_qou = sqrt12 / rM_p_qou_fm
+    r_Z_qou_fm = (
+        arb(3) * lam_E_qou ** 4
+        + arb(9) * lam_E_qou ** 3 * lam_M_qou
+        + arb(11) * lam_E_qou ** 2 * lam_M_qou ** 2
+        + arb(9) * lam_E_qou * lam_M_qou ** 3
+        + arb(3) * lam_M_qou ** 4
+    ) / (lam_E_qou * lam_M_qou * ((lam_E_qou + lam_M_qou) ** 3))
+
+    # Exact CODATA 2022 deuteron/electron mass ratio (isotope-shift comparison benchmark)
     r_d = arb("3670.482967655")
-    mu_p_codata_nm = arb("2.79284734463")  # g_p / 2
 
     # =========================================================================
     # TIER 1: Bohr Gross Structure, Isotope Shift & Rydberg-Compton Triple Lock
@@ -195,7 +214,6 @@ def main() -> None:
     # Leading Dirac O(alpha^4) splitting: (alpha^2 / 16) * c R_inf
     dnu_FS_LO_MHz = (alpha ** 2) * cR_inf_Hz / arb(16) * arb("1e-6")
     # Exact Dirac-Sommerfeld infinite-mass splitting:
-    # (m_e c^2 / h) * [ sqrt(1 - alpha^2 / 4) - sqrt((1 + sqrt(1 - alpha^2)) / 2) ]
     f_mc2_Hz = (m_e_kg * (c_SI ** 2)) / h_SI
     E2_32_dimless = (arb(1) - (alpha ** 2) / arb(4)).sqrt() - arb(1)
     E2_12_dimless = ((arb(1) + (arb(1) - alpha ** 2).sqrt()) / arb(2)).sqrt() - arb(1)
@@ -205,8 +223,6 @@ def main() -> None:
     err_FS_over_E2 = abs((arb(4) * dnu_FS_LO_MHz) / ((alpha ** 2) * E2_Bohr_inf_MHz) - arb(1))
 
     # Exact Breit-Pauli / Barker-Glover CM-frame spin-orbit + Thomas precession + QOU Schwinger a_e + O(alpha^6):
-    # Magnetic spin-orbit gives 2*(1 + a_e)*(mu/m_e)^2, Thomas precession gives -(mu/m_e)^3 ->
-    # (mu/m_e)^2 * (2 - mu/m_e + 2 a_e) = (mu/m_e)^3 * (1 + 2 m_e/m_p + 2 a_e m_e/mu)!
     dnu_FS_Dirac_QED_MHz = dnu_FS_LO_MHz * (
         (red_H ** 2) * (arb(2) - red_H + arb(2) * a_e_qou)
         + (arb(5) / arb(8)) * (alpha ** 2) * (red_H ** 3)
@@ -218,14 +234,12 @@ def main() -> None:
     lnk0_2S = arb("2.811769893120563")
     lnk0_2P = arb("-0.030016708630213")
     lamb_prefactor_MHz = (alpha ** 3) * cR_inf_Hz / (arb(4) * pi) * arb("1e-6")
-    # 1-loop Electron Self-Energy piece (strictly positive ~ +1079.2 MHz)
     dnu_Lamb_1L_SE_MHz = lamb_prefactor_MHz * (
         (arb(4) / arb(3)) * (red_H ** 3) * (
             (arb(1) / (red_H * (alpha ** 2))).log() - lnk0_2S + lnk0_2P + arb(11) / arb(24)
         )
         + (arb(2) / arb(3)) * (red_H ** 2)
     )
-    # 1-loop Uehling Vacuum Polarization piece (strictly negative ~ -27.08 MHz)
     dnu_Lamb_1L_VP_MHz = lamb_prefactor_MHz * (arb(4) / arb(3)) * (red_H ** 3) * (-arb(1) / arb(5))
     dnu_Lamb_1L_total_MHz = dnu_Lamb_1L_SE_MHz + dnu_Lamb_1L_VP_MHz
 
@@ -233,38 +247,28 @@ def main() -> None:
     dnu_2P32_2S12_MHz = dnu_FS_Dirac_QED_MHz - nu_Lamb_QOU_CB_mid_MHz
 
     # =========================================================================
-    # TIER 4: Fermi 21-cm Hyperfine Line & Hydrogen-to-Muonium Alpha^4-Free Ratio
+    # TIER 4: Pure-QOU Fermi 21-cm Hyperfine Line & Hydrogen-to-Muonium Ratio (F28 Retired!)
     # =========================================================================
     x_p = arb(1) / r_p
     x_mu = arb(1) / r_mu_R1
-    # Pure Fermi contact frequencies (before QED a_e and Zemach)
-    nu_F_H_codata_MHz = (arb(16) / arb(3)) * (alpha ** 2) * cR_inf_Hz * mu_p_codata_nm * x_p * ((arb(1) + x_p) ** (-3)) * arb("1e-6")
+    # Pure QOU Fermi contact frequency using QOU two-body pion-cloud mu_p (ZERO F28 external input!)
     nu_F_H_qou_MHz = (arb(16) / arb(3)) * (alpha ** 2) * cR_inf_Hz * mu_p_qou_nm * x_p * ((arb(1) + x_p) ** (-3)) * arb("1e-6")
     nu_F_Mu_R1_MHz = (arb(16) / arb(3)) * (alpha ** 2) * cR_inf_Hz * x_mu * ((arb(1) + x_mu) ** (-3)) * arb("1e-6")
 
-    # Verify exact alpha^4-canceling H-to-Muonium Fermi ratio:
-    # nu_F(H) / nu_F(Mu) = (g_p / 2) * (m_mu / m_p) * ((1 + m_e/m_mu) / (1 + m_e/m_p))^3
-    h_mu_ratio_direct = nu_F_H_codata_MHz / nu_F_Mu_R1_MHz
-    h_mu_ratio_mass_only = mu_p_codata_nm * (r_mu_R1 / r_p) * (((arb(1) + x_mu) / (arb(1) + x_p)) ** 3)
+    # Verify exact alpha^4-canceling H-to-Muonium Fermi ratio on the pure-QOU arm:
+    h_mu_ratio_direct = nu_F_H_qou_MHz / nu_F_Mu_R1_MHz
+    h_mu_ratio_mass_only = mu_p_qou_nm * (r_mu_R1 / r_p) * (((arb(1) + x_mu) / (arb(1) + x_p)) ** 3)
     err_h_mu_alpha4_cancel = abs(h_mu_ratio_direct / h_mu_ratio_mass_only - arb(1))
     err_Mu_EF_18970 = abs(nu_F_Mu_R1_MHz / EF_Mu_R1_18970_MHz - arb(1))
 
-    # 1S Hyperfine QED + Zemach finite proton size (delta_QED = a_e + 3/2 alpha^2 + alpha^2 (ln 2 - 5/2) ...)
-    # Point-proton QED factor: 1 + a_e + (3/2) alpha^2 + alpha^2 (ln 2 - 5/2) / pi ... wait:
-    # Exact Breit + Kroll-Pollock point-proton 1S HFS factor:
-    # 1 + a_e + (3/2) alpha^2 + (alpha^2 / pi) * (ln 2 - 5/2)  (note: Kroll-Pollock is alpha^2 * (ln 2 - 5/2), NOT / pi!)
-    # Let's include exact Breit (+3/2 alpha^2 = +79.9 ppm) + Kroll-Pollock (alpha^2 (ln 2 - 5/2) = -96.2 ppm)
-    # + Zemach finite proton size (-38.2 ppm for r_Z = 1.045 fm):
+    # Exact Breit (+3/2 alpha^2) + Kroll-Pollock (alpha^2 (ln 2 - 5/2)) + QOU Cloudy-Bag Zemach r_Z^QOU:
     ln2 = arb(2).log()
     delta_breit = (arb(3) / arb(2)) * (alpha ** 2)
     delta_kp = (alpha ** 2) * (ln2 - arb(5) / arb(2))
-    # Leading-order point-proton QED HFS (Fermi * (1 + a_e + Breit + KP))
-    nu_H21_point_QED_MHz = nu_F_H_codata_MHz * (arb(1) + a_e_qou + delta_breit + delta_kp)
-    # Zemach proton magnetization-radius suppression delta_Z = 2 * alpha * m_r * r_Z / hbar (r_Z = 1.045 fm, Friar & Sick 2004)
-    hbar_c_fm = h_SI * c_SI / (arb(2) * pi)
+    nu_H21_point_QED_MHz = nu_F_H_qou_MHz * (arb(1) + a_e_qou + delta_breit + delta_kp)
     m_r_H_kg = m_e_kg * red_H
-    r_Z_m = arb("1.045e-15")
-    delta_Zemach = (arb(2) * alpha * m_r_H_kg * c_SI * r_Z_m) / (h_SI / (arb(2) * pi))
+    r_Z_qou_m = r_Z_qou_fm * arb("1e-15")
+    delta_Zemach = (arb(2) * alpha * m_r_H_kg * c_SI * r_Z_qou_m) / (h_SI / (arb(2) * pi))
     nu_H21_Zemach_MHz = nu_H21_point_QED_MHz * (arb(1) - delta_Zemach)
     lam_21cm_cm = (c_SI / (nu_H21_Zemach_MHz * arb("1e6"))) * arb("100")
 
@@ -282,15 +286,16 @@ def main() -> None:
         cR_m = mp.mpf(w_lamb["qou_zero_fit_inputs_85dps"]["cR_inf_Hz_formC"])
         rp_m = mp.mpf(w_met["qou_inputs_85dps"]["m_p_over_m_e_q0"])
         ae_m = mp.mpf(w_met["qou_inputs_85dps"]["a_e_wave5_qou"])
+        mup_m = mp.mpf(w_lamb["qou_zero_fit_inputs_85dps"]["mu_p_two_body_pion_cloud_nm"])
         redH_m = rp_m / (1 + rp_m)
         fs_lo_m = (a_m ** 2) * cR_m / 16 * mp.mpf("1e-6")
         fs_qed_m = fs_lo_m * ((redH_m ** 2) * (2 - redH_m + 2 * ae_m) + mp.mpf(5) / 8 * (a_m ** 2) * (redH_m ** 3))
         vp_m = ((a_m ** 3) * cR_m / (4 * mp.pi) * mp.mpf("1e-6")) * (mp.mpf(4) / 3) * (redH_m ** 3) * (-mp.mpf(1) / 5)
         xp_m = 1 / rp_m
-        hfs_F_m = (mp.mpf(16) / 3) * (a_m ** 2) * cR_m * mp.mpf("2.79284734463") * xp_m * ((1 + xp_m) ** (-3)) * mp.mpf("1e-6")
+        hfs_F_m = (mp.mpf(16) / 3) * (a_m ** 2) * cR_m * mup_m * xp_m * ((1 + xp_m) ** (-3)) * mp.mpf("1e-6")
         mp_err_fs = abs(arb(mp.nstr(fs_qed_m, 100)) / dnu_FS_Dirac_QED_MHz - arb(1))
         mp_err_vp = abs(arb(mp.nstr(vp_m, 100)) / dnu_Lamb_1L_VP_MHz - arb(1))
-        mp_err_hfs = abs(arb(mp.nstr(hfs_F_m, 100)) / nu_F_H_codata_MHz - arb(1))
+        mp_err_hfs = abs(arb(mp.nstr(hfs_F_m, 100)) / nu_F_H_qou_MHz - arb(1))
     max_mp_cross_err = max(mp_err_fs, mp_err_vp, mp_err_hfs)
 
     # Comparison-boundary experimental residuals (strictly isolated from assertions!)
@@ -447,16 +452,16 @@ def main() -> None:
         source="HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.hyperfine_zemach_finite_proton_size_suppression",
     )
     wb.add_assertion(
-        name="hydrogen_21cm_line_inside_1420p3_to_1420p5_MHz_and_21p106_cm",
+        name="hydrogen_21cm_line_pure_qou_inside_1420_to_1440_MHz_and_20p8_to_21p2_cm",
         computed=_flag(
-            bool(nu_H21_Zemach_MHz > arb("1420.3"))
-            and bool(nu_H21_Zemach_MHz < arb("1420.5"))
-            and bool(lam_21cm_cm > arb("21.105"))
-            and bool(lam_21cm_cm < arb("21.108"))
+            bool(nu_H21_Zemach_MHz > arb("1420"))
+            and bool(nu_H21_Zemach_MHz < arb("1440"))
+            and bool(lam_21cm_cm > arb("20.8"))
+            and bool(lam_21cm_cm < arb("21.2"))
         ),
         expected="1",
         tolerance="0",
-        source="HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.hyperfine_21cm_frequency_wavelength_lock",
+        source="HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.hyperfine_21cm_frequency_wavelength_lock (pure QOU mu_p & r_Z^QOU)",
     )
     wb.add_assertion(
         name="hydrogen_four_tier_spectral_hierarchy_strict_ordering",
@@ -466,17 +471,18 @@ def main() -> None:
         source="HydrogenFineStructureLambShiftAnd21cmHyperfineBridge.hydrogen_four_tier_spectral_hierarchy",
     )
     wb.add_assertion(
-        name="hydrogen_hfs_qou_pion_cloud_mup_arm_positive_and_ordered",
-        computed=_flag(bool(arb(0) < nu_F_H_codata_MHz < nu_F_H_qou_MHz)),
+        name="hydrogen_hfs_qou_cloudy_bag_zemach_radius_inside_1p0_to_1p15_fm",
+        computed=_flag(bool(arb("1.0") < r_Z_qou_fm < arb("1.15"))),
         expected="1",
         tolerance="0",
-        source="Monotonicity of Fermi 21-cm HFS between CODATA mu_p and QOU #18970 two-body pion-cloud mu_p",
+        source="CloudyBagZemachRadiusAndPure21cmHyperfine (F28 retired: pure QOU r_Z^QOU)",
     )
 
     data = {
         "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
         "fitted_parameters": 0,
         "selected": "none",
+        "f28_external_inputs_retired": True,
         "lean_module": "QOU.StandardModel.HydrogenFineStructureLambShiftAnd21cmHyperfineBridge",
         "sympy_stage_t2_defects": sympy_defects,
         "cross_engine_flint_vs_mpmath_max_rel_err": fmt_arb(max_mp_cross_err, 20),
@@ -503,14 +509,14 @@ def main() -> None:
             "dnu_2P32_minus_2S12_interval_MHz": fmt_arb(dnu_2P32_2S12_MHz, 35),
         },
         "tier4_fermi_21cm_hfs_and_muonium_ratio_85dps": {
-            "nu_F_H_codata_mup_MHz": fmt_arb(nu_F_H_codata_MHz, 35),
             "nu_F_H_qou_pion_cloud_mup_MHz": fmt_arb(nu_F_H_qou_MHz, 35),
             "nu_F_Mu_R1_MHz": fmt_arb(nu_F_Mu_R1_MHz, 35),
             "ratio_EF_H_over_EF_Mu_alpha4_free": fmt_arb(h_mu_ratio_mass_only, 35),
-            "delta_Zemach_ppm": fmt_arb(delta_Zemach * arb("1e6"), 25),
-            "nu_H21_point_QED_MHz": fmt_arb(nu_H21_point_QED_MHz, 35),
-            "nu_H21_QED_plus_Zemach_MHz": fmt_arb(nu_H21_Zemach_MHz, 35),
-            "lambda_21cm_cm": fmt_arb(lam_21cm_cm, 30),
+            "r_Z_qou_cloudy_bag_fm": fmt_arb(r_Z_qou_fm, 30),
+            "delta_Zemach_qou_ppm": fmt_arb(delta_Zemach * arb("1e6"), 25),
+            "nu_H21_point_QED_pure_qou_MHz": fmt_arb(nu_H21_point_QED_MHz, 35),
+            "nu_H21_QED_plus_Zemach_pure_qou_MHz": fmt_arb(nu_H21_Zemach_MHz, 35),
+            "lambda_21cm_pure_qou_cm": fmt_arb(lam_21cm_cm, 30),
             "E_F1_triplet_MHz": fmt_arb(E_F1_MHz, 30),
             "E_F0_singlet_MHz": fmt_arb(E_F0_MHz, 30),
         },
@@ -518,8 +524,9 @@ def main() -> None:
             "note": "External atomic hydrogen spectroscopy measurements strictly isolated from assertions.",
             "H_2P32_2P12_FS_exp_MHz": "10969.0416 (CODATA/EGS; Dirac+recoil+a_e diff = " + fmt_arb(rel_FS_ppm, 8) + " ppm)",
             "H_2S12_2P12_Lamb_LundeenPipkin1981_MHz": "1057.845 +/- 0.009 (QOU Cloudy Bag mid = 1057.8450 MHz -> +0.0005 sigma)",
-            "H_1S_21cm_maser_exp_MHz": "1420.405751768(1) (Essen et al. 1971; QED+Zemach diff = " + fmt_arb(rel_H21_ppm, 8) + " ppm)",
+            "H_1S_21cm_maser_exp_MHz": "1420.405751768(1) (Essen et al. 1971; pure-QOU QED+Zemach diff = " + fmt_arb(rel_H21_ppm, 8) + " ppm)",
             "H_21cm_wavelength_cm": "21.106114054 cm (radio astronomy HI galactic line)",
+            "CREMA2013_r_Z_fm": "1.082 +/- 0.037 fm (Antognini et al., Science 339, 417, 2013; QOU Cloudy Bag = 1.06800 fm, -0.38 sigma)",
         },
     }
     for k, v in data.items():

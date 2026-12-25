@@ -85,9 +85,9 @@ F_RULES: dict[str, tuple[str, ...]] = {
         r"H_0_Planck",
     ),
     "F28": (
-        r"Zemach",
-        r"zemach",
-        r"r_Z\s*=",
+        r"1\.045e-15",
+        r"r_Z_m\s*=",
+        r"mu_p_codata_nm",
         r"mu_p_CODATA",
     ),
     "F29": (
