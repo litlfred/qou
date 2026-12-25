@@ -6518,8 +6518,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
         # F24: External BPS/NV NS crust & NR universal fits
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F24", "F26"),
-        # F25: External nuclear weak radiative & structure (draining: 11 -> 7; tritium, mucap, pion-beta drained to QOU Delta_R^V + FCC delta_C; 0nu2beta drained to QOU M_0nu)
-        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F25", "F29"),
+        # F25 RETIRED (11 -> 0): All weak radiative & nuclear-structure probes now use pure-QOU Delta_R^V, FCC delta_C/delta_NS, & QOU M_0nu (F29 continuum formulas remain honestly tagged)
+        "superallowed-ft-and-solar-pp-bridge.witness.json": ("F29",),
         "tritium-and-mirror-beta-gt-bridge.witness.json": ("F29",),
         "mucap-and-radiative-neutron-decay-bridge.witness.json": ("F29",),
         "pion-beta-cvc-and-weak-magnetism-bridge.witness.json": ("F29",),
