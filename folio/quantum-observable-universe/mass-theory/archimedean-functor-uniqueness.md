@@ -41,7 +41,7 @@ $$
   + D\!\left(\tfrac{1-x}{1-y}\right) \;=\; 0
 $$
 
-(Suslin's orientation \cite{suslin1991}. An earlier version of this statement printed the last two arguments swapped; with them swapped the relation fails for $D$, for example at $x=0.3+0.7i$, $y=-0.4+0.2i$.)
+(Suslin's orientation \cite{suslin1991}. The order of the last two arguments matters: with them swapped the relation fails for $D$, for example at $x=0.3+0.7i$, $y=-0.4+0.2i$.)
 
 > **Proposition (conditional on (C1)).**
 > The archimedean limit is a theorem, and so is the Bloch-Suslin rigidity (C2): it is the Lean instance `QOU.Archimedean.blochSuslinRigidity_blochD` for the Bloch-Wigner function. Pentagon coherence (C1) is the one hypothesis. It rests on the open [cosimplicial crossed groupoid](#conj:cosimplicial-crossed-groupoid) conjecture, so the statement is a conditional proposition.

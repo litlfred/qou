@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:feynman-markov-identification",
-  lean: { ref: "qou:QOU.FeynmanPathIntegrals.markov_identification_of_markovTrace",
+  lean: { ref: "qou:QOU.FeynmanPathIntegrals.eigenbasisAmplitude_conventionD",
     validation: "not_checked",
   },
   title: "Markov-weighted eigenbasis sum equals the Markov trace",
@@ -10,6 +10,7 @@ export default lemma({
   uses: ["thm:jones-markov-trace"],
   proofs: ["prf:feynman-markov-identification"],
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "2026-12-25, Carl's tap 18:02Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSGBmHVAA23kHwbX5Ce65gZ): the quantum-dimension closed form of the two-row weights moved to rem:feynman-weight-and-mass-readings with its Schur-polynomial computation." },
     {
       kind: "status",
       date: "2026-09-03",
