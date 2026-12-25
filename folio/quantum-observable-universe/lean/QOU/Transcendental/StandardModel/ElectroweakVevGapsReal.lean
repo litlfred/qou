@@ -36,8 +36,8 @@ class EwVevReducedHypotheses (q Nv treeTerm zeroMode s c αloop b0 : ℝ) (k : �
   /-- Uniform per-carrier zero-mode rule, three carriers on `Σ₄`. -/
   zero_mode : zeroMode = perCarrierZeroMode 3 4
   /-- Sector assignment: the loop dressing the vev sector is the SM `SU(2)_L` anti-screened loop
-  (owner ruling 2026-12-24 22:35Z, `σ = -1`, backed by the hypercharge-neutral custodial
-  `SU(2)_L × SU(2)_R` bidoublet closure `QOU.StandardModel.ElectroweakVevCustodialClosure`
+  (owner ruling 2026-12-24 22:35Z, `σ = -1`, backed by the Cartan-hypercharge-invariant
+  custodial `SU(2)_L × SU(2)_R` bidoublet closure `QOU.StandardModel.ElectroweakVevCustodialClosure`
   discharging Obstructions 1 & 2, and `EwLoopClosedThroughEps`). -/
   sector_group : b0 = oneLoopB0 (2 : ℝ) (12 * (1 / 2)) (1 / 2)
   /-- Sign rule `s = sgn b₀` (`signRule`; anti-screening `b₀ < 0` gives `s = -1`). -/

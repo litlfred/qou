@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-uq-sl2-noetherian",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:uq-sl2-noetherian",
+  "kind": "proof",
+  "title": "Proof that $\\mathcal{U}_q(\\mathfrak{su}(2))$ is Noetherian",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uq-sl2-noetherian"
+  ],
+  "text": "uq-sl2-noetherian-proof.md",
+  "provenance": "authored"
+}

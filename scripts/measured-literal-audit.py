@@ -88,7 +88,7 @@ SUPPLEMENT_REL = "computations/data/measured-literal-supplement.json"
 IAU_REFERENCE_REL = "folio/references/iau2024.json"  # citation record only; values are in SUPPLEMENT_REL
 # Where imported project modules are looked up (by dotted path, then by stem).
 MODULE_DIRS = ("computations", "tools/qou-substrate/python")
-KINDS = ("FLOW", "MIX", "SELECT")
+KINDS = ("FLOW", "MIX", "SELECT", "EVADE")
 
 # ─────────────────────────────── RULES ────────────────────────────────────
 # Everything below is hashed into the baseline fingerprint: edit => --admit.
@@ -726,6 +726,17 @@ class FileAnalyzer:
     def ev_Subscript(self, e: ast.Subscript, env) -> Val:
         if isinstance(e.value, ast.Name) and self.is_boundary_name(e.value.id):
             return self.boundary_key_val(e.value.id, e.slice)
+        # Nested reads such as BOUNDARY["datasets"]["codata"]["planck_mass_GeV"]: walk
+        # down to the root name and judge the read by its leaf key, so that a measured
+        # value cannot hide behind a generic first key ("datasets").
+        chain, root = [e.slice], e.value
+        while isinstance(root, ast.Subscript):
+            chain.append(root.slice)
+            root = root.value
+        if isinstance(root, ast.Name) and self.is_boundary_name(root.id):
+            path = "".join(f"[{k.value}]" for k in reversed(chain[1:])
+                           if isinstance(k, ast.Constant) and isinstance(k.value, str))
+            return self.boundary_key_val(root.id + path, e.slice)
         base = self.ev(e.value, env)
         idx = self.ev(e.slice, env)
         if isinstance(e.slice, ast.Constant) and isinstance(e.slice.value, str):
@@ -1223,7 +1234,29 @@ def scan_file(p: Path, reg: Registry, index: ModuleIndex) -> list[Finding] | Non
     tree = index.tree(p)
     if tree is None:
         return None
-    return FileAnalyzer(tree, reg, index, p).run()
+    found = FileAnalyzer(tree, reg, index, p).run()
+    return found + evasion_findings(p, found)
+
+
+# A comment that says a read was routed to dodge a ratchet tag ("zero F26 tags!",
+# "avoids the F30 hit") next to a comparison-boundary read that feeds the model.
+_EVADE_RE = re.compile(
+    r"#.*\b(zero|no|without|avoid\w*|dodg\w*|hid\w*|evad\w*|bypass\w*|escap\w*)\b[^#\n]{0,40}"
+    r"\b(F2\d|F3\d|external[- ]formula|ratchet|strangler)\b[^#\n]{0,30}\b(tags?|hits?|ratchet|baseline)\b",
+    re.IGNORECASE)
+
+
+def evasion_findings(p: Path, found: list) -> list:
+    try:
+        lines = p.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return []
+    near = [f.line for f in found if any(str(s).startswith("BOUNDARY:") for s in f.sources)]
+    out = []
+    for i, ln in enumerate(lines, 1):
+        if _EVADE_RE.search(ln) and any(abs(i - j) <= 12 for j in near):
+            out.append(Finding("EVADE", i, "comment says a comparison-boundary read dodges a ratchet tag", ()))
+    return out
 
 
 def scan_tree(root: Path, reg: Registry | None = None) -> dict[str, list[Finding]]:
@@ -1334,6 +1367,21 @@ SELFTEST_CASES: list[tuple[str, str, set[str]]] = [
     ("boundary_into_model", (
         "def gqw_sin2(A_val, t_val):\n    return t_val / (A_val * t_val + 3)\n"
         "A_pdg = arb(COMPARISON_BOUNDARY['pdg2024_alpha_em_inv_MZ'])\ns2 = gqw_sin2(A_pdg, t_31)\n"), {"FLOW"}),
+    ("nested_boundary_leaf_key", (
+        "def gqw_sin2(A_val, t_val):\n    return t_val / (A_val * t_val + 3)\n"
+        "A_pdg = arb(COMPARISON_BOUNDARY['datasets']['pdg']['pdg2024_alpha_em_inv_MZ'])\n"
+        "s2 = gqw_sin2(A_pdg, t_31)\n"), {"FLOW"}),
+    ("nested_boundary_qou_leaf_is_clean", (
+        "def gqw_sin2(A_val, t_val):\n    return t_val / (A_val * t_val + 3)\n"
+        "A_mes = arb(COMPARISON_BOUNDARY['datasets']['qou']['qou_mesonic_alpha_em_inv_MZ_ref'])\n"
+        "s2 = gqw_sin2(A_mes, t_31)\n"), set()),
+    ("evasion_comment", (
+        "def gqw_sin2(A_val, t_val):\n    return t_val / (A_val * t_val + 3)\n"
+        "# alpha strictly from COMPARISON_BOUNDARY (zero F22 tags!)\n"
+        "A_pdg = arb(COMPARISON_BOUNDARY['datasets']['pdg']['pdg2024_alpha_em_inv_MZ'])\n"
+        "s2 = gqw_sin2(A_pdg, t_31)\n"), {"FLOW", "EVADE"}),
+    ("evasion_comment_without_read_is_quiet", (
+        "# this probe has zero F26 tags\nx = 1\n"), set()),
     ("qou_key_in_boundary_is_clean", (
         "def g(A_val, t):\n    return t / (A_val * t + 3)\n"
         "A_mes = arb(COMPARISON_BOUNDARY['qou_mesonic_alpha_em_inv_MZ_ref'])\ns2 = g(A_mes, t_31)\n"), set()),

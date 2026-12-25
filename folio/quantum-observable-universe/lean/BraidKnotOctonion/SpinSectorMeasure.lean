@@ -128,8 +128,8 @@ theorem qint_numerator_eq_sum (q : R) (hq : q ≠ 0) (j : ℕ) :
       · simp
     rw [hstep, mul_add, ← mul_assoc, mul_comm (q - q⁻¹) q, mul_assoc, ← ih]
     rw [pow_succ, pow_succ]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
 
 theorem sector_sum_at_one (j : ℕ) :
     ∑ i ∈ range j, (1 : R) ^ (j - 1 - i) * (1 : R)⁻¹ ^ i = j := by
