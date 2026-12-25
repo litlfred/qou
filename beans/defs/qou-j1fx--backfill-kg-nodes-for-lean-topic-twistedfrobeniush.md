@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic TwistedFrobeniusHopf (18 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:31Z
-updated_at: 2026-12-25T17:55:25Z
+updated_at: 2026-12-25T20:30:00Z
 parent: qou-qm2d
 ---
 
@@ -19,3 +19,6 @@ Triage: /mnt/project-files/kg-backfill-2026-12-25/twisted-frobenius-hopf-triage.
 
 ## 2026-12-25 18:20Z
 Owner tap 18:04Z: "Write all 21, plus fix the 2 copies". Draft PR #19454 (branch claude/kg-backfill-tfh-sweedler-2026-12-25); batch 1 (4 Sweedler blocks) is in and reviewed. Next: the jet/bialgebra companions, Tangent Hopf, Frobenius/Nakayama, pairings, then the relink and the retirement.
+
+## 2026-12-25 20:30Z
+All 21 blocks are in PR #19454, in 6 batches, each independently reviewed against the Lean with every finding applied. prop:frobenius-positivity-filter now points at QOU.ParticleInteractions.frobenius_positivity_filter; TwistedFrobeniusHopf/frobenius_gram_matrix.lean is retired to fsh-guts (retired-lean/TwistedFrobeniusHopf/, commit 6a33fa6e4c). Five blocks first named a def or instance, which the proved-result axiom audit flags; five one-line theorems were added (jetMap_bijective, antipode_laws, frobLinearMap_bijective, twistedAmbidextrous_bijective, twistedCenterTrace_bijective), compiled with lean-direct, axioms propext/Classical.choice/Quot.sound only. KG check PASS. Coverage now leaves 5 modules: HopfCubicOddCarrier (c3, other thread), and TangentHopf, TangentHopfNoIntegral, SplayBialgebra, NakayamaGradingObstruction, which back results already in the paper; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQM4Bx9xj8TAz9kgk1Xh4ja4E. Done when #19454 merges and the card is answered.
