@@ -44,3 +44,21 @@ A nonzero electron anomaly in qou needs one of these:
 The muon is the reverse case. μV is not conjugate to μ (V lowers lk from 2 to 1), so class functions
 do respond for the muon. Physics has a_e ≈ a_μ at one loop. This asymmetry is the linking-number
 obstruction seen at the group level.
+
+## 5. Under the owner's convention δ = q + q⁻¹ (card 2026-12-18 23:21Z)
+
+Probe: `computations/probes/muon_g2_2026_12_18/V6-positive-loop/`. Lean: `per_cup_delta`
+(`MagneticCupTraceWeight`), `cupCoeff_V_delta` (`VacuumMagneticVertex`).
+- The braid relation with a = q forces b = b′ = −1 (or b = −q²), and the letter sum of V is −δ.
+- **The per-cup candidate is refuted.** It gives −[2]. Its sign was the sign of the Kauffman loop,
+  which is now superseded.
+- Every readout tested is negative: Markov −1, spin-½ block −2, per cup −2 at q = 1, with or without
+  subtracting the electric part. In general the sign is −sign(r(e)/r(tree)).
+- A positive sign needs a readout that counts a cup with weight −1 relative to the tree. No rule for
+  that is derived.
+
+## 6. What landed on main Dec 19–25 (review)
+- `QOUSubstrateWeakCurrentAndG2Bridge.lean` (F29 Wave 14), `PseudoscalarHLbLAndMuonG2Bridge.lean`
+  (Wave-14) and `LandauLevelsCyclotronDHVAAndAharonovBohmBridge.lean` (Wave-34) all take Schwinger's
+  relation 2π a = α, or the QED series, as a hypothesis or input. None derives the one-loop
+  coefficient from the braid representation. They do not change or simplify the no-gos here.

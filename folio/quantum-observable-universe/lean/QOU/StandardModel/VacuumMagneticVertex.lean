@@ -230,9 +230,16 @@ theorem cupCoeff_V (α α' β β' d τe c' : R) (hα : α * α' = 1)
     simpa [mul_assoc, hc] using this
   rw [this]; linear_combination -hτ
 
-/-- Corpus normalisation `a = q, b = b' = 1, d = −(q + q⁻¹)`: the coefficient is `−1`. -/
+/-- Kauffman-sign normalisation `a = q, b = b' = 1, d = −(q + q⁻¹)` (superseded by the owner's
+`δ = q + q⁻¹`, see `cupCoeff_V_delta`): the coefficient is `−1`. -/
 theorem cupCoeff_V_corpus (q qi τe : R) (hτ : -(q + qi) * τe = 1) :
     (q * 1 + 1 * qi) * τe = -1 := by
+  linear_combination -hτ
+
+/-- Owner convention `δ = q + q⁻¹` (card 2026-12-18 23:21Z): `a = q, b = b' = −1`, Markov
+`δ·τₑ = 1`. The one-cup coefficient of `V` is again `−1`. -/
+theorem cupCoeff_V_delta (q qi τe : R) (hτ : (q + qi) * τe = 1) :
+    (q * (-1) + (-1) * qi) * τe = -1 := by
   linear_combination -hτ
 
 end OneCup

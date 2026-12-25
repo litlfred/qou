@@ -1,0 +1,11 @@
+braid-relation solutions b (a = q): [-1, -q**2]
+
+b = -1: letter sum S = -(q**2 + 1)/q  (= -d: True)
+  Markov  (t_e/t1 = 1/d)           magnetic -1 -> -1;  magnetic - electric -q**2/(q**2 + 1) -> -1/2
+  spin-1/2 block (t_e/t1 = d/2)    magnetic -(q**2 + 1)**2/(2*q**2) -> -2;  magnetic - electric -(q**2 + 1)/2 -> -1
+  per cup (t_e = 1)                magnetic -(q**2 + 1)/q -> -2;  magnetic - electric -q -> -1
+
+b = -q**2: letter sum S = -(q**2 + 1)/q  (= -d: True)
+  Markov  (t_e/t1 = 1/d)           magnetic -1 -> -1;  magnetic - electric -1/(q**2 + 1) -> -1/2
+  spin-1/2 block (t_e/t1 = d/2)    magnetic -(q**2 + 1)**2/(2*q**2) -> -2;  magnetic - electric -(q**2 + 1)/(2*q**2) -> -1
+  per cup (t_e = 1)                magnetic -(q**2 + 1)/q -> -2;  magnetic - electric -1/q -> -1

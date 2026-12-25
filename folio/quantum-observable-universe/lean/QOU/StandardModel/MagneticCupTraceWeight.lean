@@ -15,6 +15,8 @@ with `t e₀ = t e₁ = tₑ`, the first-order response coefficient of every lep
 * `cup_sum_eq_neg_d` : under the braid relation and `σσ⁻¹ = 1`, `αβ' + βα' = −d` (every rank).
   So `C·t 1 = −d·tₑ`: the whole sign and size sit in the single number `tₑ / t 1`.
 * `coeff_markov` : the Markov value `d·tₑ = t 1` gives `C = −1` (V1's result).
+* Under the owner's convention `δ = q + q⁻¹` the per-cup value is `−[2]` (`per_cup_delta`); every
+  readout above is then negative.
 * `coeff_spin_half_block` : the trace of the spin-½ cell module of `TL₃` (`2 tₑ = d·t 1`)
   gives `2·C = −d²`, so `C = −2` at `d² = 4` (q = 1): the Schwinger magnitude, wrong sign.
 * `coeff_nonpos_of_pair_weight_nonneg` (**sign no-go**): writing `tₑ = d·π` (`π` = trace of the
@@ -84,9 +86,19 @@ theorem coeff_nonpos_of_pair_weight_nonneg {S : Type*} [CommRing S] [LinearOrder
 
 /-- **Per-cup readout is trace-independent.** For every trace, the first-order part of `V`
 measured against the weight `tₑ` of one cup is `−d`: `t(first V) = (−d)·tₑ`, whatever `t` is.
-In the corpus convention `α = q, β = β' = 1, d = −(q + q⁻¹)` this is `q + q⁻¹ = [2]`. -/
+In the Kauffman-sign normalisation `α = q, β = β' = 1, d = −(q + q⁻¹)` this is `q + q⁻¹ = [2]`.
+That normalisation is superseded: the owner fixed `δ = q + q⁻¹` (card, 2026-12-18 23:21Z), and
+there the per-cup value is `−[2]` (`per_cup_delta`), so the per-cup candidate gives the wrong sign. -/
 theorem per_cup_corpus (q qi tₑ : R) :
     (q * 1 + 1 * qi) * tₑ = -(-(q + qi)) * tₑ := by ring
+
+/-- **Per-cup value under the owner's convention `δ = q + q⁻¹`.** The braid relation with `α = q`
+and `qi` the inverse of `q` forces `β = β' = −1`, and the letter sum is `−δ = −[2]`. -/
+theorem per_cup_delta (q qi : R) (hq : q * qi = 1) :
+    q ^ 2 + q * (-1) * (q + qi) + (-1) ^ 2 = 0 ∧ (q * (-1) + (-1) * qi) = -(q + qi) := by
+  constructor
+  · linear_combination (-1 : R) * hq
+  · ring
 
 /-- **Two-block traces on `TL₃`.** A trace `t = w₃·χ_{3/2} + w₁·χ_{1/2}` has `t 1 = w₃ + 2 w₁`
 and `tₑ = w₁ d` (cups vanish on the spin-3/2 block). Then `C·t 1 = −d²·w₁`. -/
