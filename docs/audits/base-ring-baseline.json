@@ -92,8 +92,7 @@
    "field-class": 2
   },
   "BraidKnotOctonion/CyclotomicOrbitSumAllDepths.lean": {
-   "field-class": 17,
-   "field-tactic": 3
+   "field-class": 1
   },
   "BraidKnotOctonion/CyclotomicTrilogImaginary.lean": {
    "field-class": 1,
