@@ -535,6 +535,7 @@ def rho (q : R) (v : Fin 6 → R) : Matrix (Fin 2) (Fin 2) R :=
   v 0 • 1 + v 1 • rA q + v 2 • rB q + v 3 • (rB q * rA q) + v 4 • (rA q * rB q)
     + v 5 • (rA q * rB q * rA q)
 
+set_option maxHeartbeats 1600000 in
 /-- **`ρ` is multiplicative** on the NF algebra at `h = q − q⁻¹`, so the
 `(2,1)` projection of a normal form is well defined. -/
 theorem rho_mul (q : R) (hq : q ≠ 0) (u v : Fin 6 → R) :
@@ -542,7 +543,11 @@ theorem rho_mul (q : R) (hq : q ≠ 0) (u v : Fin 6 → R) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [rho, rA, rB, mulNF, mulσ₀, mulσ₁, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    first | ring1 |
+      linear_combination (-q*(q*u 3*v 3 + q*u 4*v 3 - q⁻¹*u 4*v 3 - q⁻¹*u 4*v 4 + u 1*v 3 - u 1*v 4 + u 2*v 4 - u 3*v 1 + u 3*v 2 + u 4*v 1 - u 4*v 5 - u 5*v 3)) * mul_inv_cancel₀ hq |
+      linear_combination (q^2*q⁻¹*u 3*v 5 - q^2*u 3*v 4 - q^2*u 5*v 5 - q*q⁻¹^2*u 4*v 5 + q*q⁻¹*u 2*v 5 + q*q⁻¹*u 3*v 3 + q*q⁻¹*u 5*v 5 - q*u 1*v 4 - q*u 3*v 1 - q*u 4*v 5 - q*u 5*v 3 - q⁻¹^2*u 4*v 3 - q⁻¹^2*u 5*v 5 + q⁻¹*u 2*v 3 + q⁻¹*u 3*v 5 + q⁻¹*u 4*v 2 + q⁻¹*u 5*v 4 - u 1*v 1 - u 2*v 2 - u 3*v 4 - u 4*v 3 - u 5*v 5) * mul_inv_cancel₀ hq |
+      linear_combination (q^2*q⁻¹*u 5*v 3 - q^2*u 4*v 3 - q^2*u 5*v 5 - q*q⁻¹^2*u 5*v 4 + q*q⁻¹*u 4*v 4 + q*q⁻¹*u 5*v 2 + q*q⁻¹*u 5*v 5 - q*u 2*v 3 - q*u 3*v 5 - q*u 4*v 2 - q*u 5*v 4 - q⁻¹^2*u 3*v 4 - q⁻¹^2*u 5*v 5 + q⁻¹*u 1*v 4 + q⁻¹*u 3*v 1 + q⁻¹*u 4*v 5 + q⁻¹*u 5*v 3 - u 1*v 1 - u 2*v 2 - u 3*v 4 - u 4*v 3 - u 5*v 5) * mul_inv_cancel₀ hq |
+      linear_combination (q⁻¹*(q^3*u 5*v 5 - 3*q^2*q⁻¹*u 5*v 5 + q^2*u 3*v 5 + q^2*u 4*v 5 + q^2*u 5*v 3 + q^2*u 5*v 4 + 3*q*q⁻¹^2*u 5*v 5 - q*q⁻¹*u 3*v 5 - 2*q*q⁻¹*u 4*v 5 - 2*q*q⁻¹*u 5*v 3 - q*q⁻¹*u 5*v 4 + q*u 2*v 5 + q*u 3*v 3 + q*u 4*v 3 + q*u 5*v 1 + q*u 5*v 5 - q⁻¹^3*u 5*v 5 + q⁻¹^2*u 3*v 5 + q⁻¹^2*u 4*v 5 + q⁻¹^2*u 5*v 3 + q⁻¹^2*u 5*v 4 - q⁻¹*u 1*v 5 - q⁻¹*u 4*v 3 - q⁻¹*u 4*v 4 - q⁻¹*u 5*v 2 - q⁻¹*u 5*v 5 + u 2*v 3 + u 3*v 5 + u 4*v 2 + u 5*v 4)) * mul_inv_cancel₀ hq
 
 theorem rho_unit (q : R) : rho q e0 = 1 := by simp [rho, e0]
 
@@ -650,8 +655,7 @@ theorem gSplus_one (h2 : (2 : R) ≠ 0) : gSplus (1 : R) = -1 := by
     have : (4 : R) = 2 * 2 := by norm_num
     rw [this]; exact mul_ne_zero h2 h2
   simp [gSplus]
-  field_simp
-  norm_num
+  rw [div_eq_iff h4]; ring
 
 /-- **The `(2,1)` channel cannot see a global flavour flip of `Δ = σ₀σ₁σ₀`.**
 `ρ(Δ⁻¹) = ρ(Δ)`, equivalently the full twist `Δ²` acts as `1` on `(2,1)`. So on
@@ -660,15 +664,16 @@ full normal forms differ (`word010_hPart_one`). -/
 theorem rho_delta_inv (q : R) (hq : q ≠ 0) :
     lA q (-1) * lB q (-1) * lA q (-1) = rA q * rB q * rA q := by
   simp only [lA, lB, rA, rB, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp <;>
+    first | ring1 | linear_combination q * mul_inv_cancel₀ hq
 
 theorem rho_delta_sq (q : R) (hq : q ≠ 0) :
     rA q * rB q * rA q * (rA q * rB q * rA q) = 1 := by
   simp only [rA, rB, Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp
-  all_goals (try field_simp)
-  all_goals (try ring_nf)
-  all_goals (try simp)
+  all_goals first | ring1 | linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq |
+    linear_combination q * mul_inv_cancel₀ hq | linear_combination mul_inv_cancel₀ hq |
+    (left; left; ring1) | (right; left; ring1) | (left; ring1) | (right; ring1)
 
 end Rep
 

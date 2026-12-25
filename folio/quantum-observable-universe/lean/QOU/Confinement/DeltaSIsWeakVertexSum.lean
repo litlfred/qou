@@ -55,8 +55,9 @@ theorem deltaS_eq_grading_sum (h2 : (2 : K) ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (s�
     generalize q + q⁻¹ = B at hq2 ⊢
     have h4 : (4 : K) ≠ 0 := by
       rw [show (4 : K) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (t*(4*B*2⁻¹*B⁻¹*4⁻¹ + 2*B*B⁻¹*4⁻¹ - 2⁻¹)) * (mul_inv_cancel₀ h2)
+        + (-2*t*2⁻¹^2) * (mul_inv_cancel₀ hq2) + (-2*B*t*2⁻¹^2*B⁻¹) * (mul_inv_cancel₀ h4)
   rw [inv s₁, inv s₂, ← smul_add, smul_smul, hc]
   unfold deltaS
   generalize q - q⁻¹ = t

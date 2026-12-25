@@ -939,7 +939,7 @@
   },
   "QOU/Confinement/ConventionDLineWeights.lean": {
    "field-class": 1,
-   "field-tactic": 3
+   "field-tactic": 1
   },
   "QOU/Confinement/DecayGammaGammaFourStrand.lean": {
    "field-class": 4,
@@ -947,7 +947,7 @@
   },
   "QOU/Confinement/DeltaSIsWeakVertexSum.lean": {
    "field-class": 1,
-   "field-tactic": 2
+   "field-tactic": 1
   },
   "QOU/Confinement/FlavourDoubletFourStrands.lean": {
    "field-class": 1,
@@ -958,8 +958,7 @@
    "field-tactic": 1
   },
   "QOU/Confinement/FlavourRoundTrip.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "QOU/Confinement/GammaGammaFourStrandFlavour.lean": {
    "field-class": 1,
@@ -973,7 +972,7 @@
    "field-tactic": 5
   },
   "QOU/Confinement/GramMatrixH3Symbolic.lean": {
-   "field-tactic": 6
+   "field-tactic": 5
   },
   "QOU/Confinement/GramQuotientDetD.lean": {
    "field-tactic": 1
@@ -986,8 +985,7 @@
    "field-class": 1
   },
   "QOU/Confinement/NucleonPhotonColourWeights.lean": {
-   "field-class": 2,
-   "field-tactic": 3
+   "field-class": 2
   },
   "QOU/Confinement/NucleonStateWeightedSelection.lean": {
    "field-class": 1
@@ -996,8 +994,7 @@
    "field-class": 1
   },
   "QOU/Confinement/OverStrandWeight.lean": {
-   "field-class": 1,
-   "field-tactic": 6
+   "field-class": 1
   },
   "QOU/Confinement/PairwiseChargeEnergyBeta.lean": {
    "field-class": 2,
@@ -1005,7 +1002,7 @@
   },
   "QOU/Confinement/PhotonPairNormalForm.lean": {
    "field-class": 1,
-   "field-tactic": 6
+   "field-tactic": 2
   },
   "QOU/Confinement/QBetaChiralityReduction.lean": {
    "field-class": 2,
@@ -1023,8 +1020,7 @@
    "field-tactic": 1
   },
   "QOU/Confinement/WeakScaleFactorisation.lean": {
-   "field-class": 1,
-   "field-tactic": 5
+   "field-class": 1
   },
   "QOU/Confinement/WeakVertexInverseLetter.lean": {
    "field-class": 1
@@ -1034,7 +1030,7 @@
   },
   "QOU/Confinement/WeakVertexMidpoint.lean": {
    "field-class": 2,
-   "field-tactic": 4
+   "field-tactic": 2
   },
   "QOU/Confinement/YukawaVacuumPairing.lean": {
    "field-class": 2
@@ -1051,7 +1047,7 @@
   },
   "QOU/Confinement/transfer_matrix_identities.lean": {
    "field-class": 1,
-   "field-tactic": 3
+   "field-tactic": 1
   },
   "QOU/Core/CategoricalHamiltonianLegendre.lean": {
    "field-class": 9
