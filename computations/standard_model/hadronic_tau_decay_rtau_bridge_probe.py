@@ -328,6 +328,8 @@ def main() -> int:
     qcd_w = json.loads((_HERE / "qcd-running-alpha-s-and-r-ratio-bridge.witness.json").read_text())["data"]
     ckm_w = json.loads((_HERE / "bring-curve-ckm-closure.witness.json").read_text())["data"]
     tau_w = json.loads((_HERE / "weak-running-and-tau-lifetime-bridge.witness.json").read_text())["data"]
+    sub_w = json.loads((_HERE / "qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json").read_text())["data"]
+    sub_exp = sub_w["qou_substrate_qcd_higgs_apv_export_85dps"]
 
     q0 = q_at(WORK_DPS)
     mtau_mp = mp.mpf(qcd_w["qou_zero_fit_qcd_thresholds_85dps"]["m_tau_QOU_Koide_GeV_85dps"])
@@ -511,6 +513,16 @@ def main() -> int:
             "flint_prec_bits": FLINT_PREC_BITS,
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/HadronicTauDecayRTauBridge.lean",
             "audit_doc": "docs/audits/2026-12-24-wave28-hadronic-tau-decay-rtau-fopt-cipt.md",
+        },
+        "substrate_continuum_bridge": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateQCDHiggsAPVContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json",
+            "substrate_anchors": [
+                "SU(3)_c colour multiplicity N_c = 3 uniqueness vs N_c = 1",
+                "Bring-curve Wave-15 CKM unitarity (|V_ud|^2 + |V_us|^2)",
+            ],
+            "fopt_g2_abs_diff_vs_substrate": fmt12(abs(gs_m[1] - mp.mpf(sub_exp["g2_fopt_exact"]))),
+            "R_tau_tree_Nc3_from_substrate": sub_exp["R_tau_tree_Nc3"],
         },
         "exact_nf3_fopt_and_adler_coefficients_85dps": {
             "J0_85dps": fmt85(J_m[0]),

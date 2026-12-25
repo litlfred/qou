@@ -377,6 +377,8 @@ def main() -> int:
         "heavy_quark_pole_running_and_f11_f15_bridge"
     ]
     mu_w = json.loads((_HERE / "muon-lepton-radiative-bridge.witness.json").read_text())["data"]
+    sub_w = json.loads((_HERE / "qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json").read_text())["data"]
+    sub_exp = sub_w["qou_substrate_qcd_higgs_apv_export_85dps"]
 
     q0 = q_at(WORK_DPS)
     mz_mp = mp.mpf(ew_w["qou_zero_fit_inputs_85dps"]["M_Z_anchor_GeV"])
@@ -678,6 +680,17 @@ def main() -> int:
             "flint_prec_bits": FLINT_PREC_BITS,
             "lean_companion": "folio/quantum-observable-universe/lean/QOU/StandardModel/QCDRunningAlphaSAndRRatioBridge.lean",
             "audit_doc": "docs/audits/2026-12-24-wave26-qcd-running-alpha-s-and-r-ratio.md",
+        },
+        "substrate_continuum_bridge": {
+            "lean_module": "QOU.StandardModel.QOUSubstrateQCDHiggsAPVContinuumBridge",
+            "witness": "computations/standard_model/qou-substrate-qcd-higgs-apv-continuum-bridge.witness.json",
+            "substrate_anchors": [
+                "SU(3)_c colour multiplicity N_c = 3 & ChargeFromStrandLabels (Q_u = +2/3, Q_d = -1/3)",
+                "Exact tree-level Adler R(s) staircase (2, 10/3, 11/3)",
+            ],
+            "R0_nf3_abs_diff_vs_substrate": fmt12(abs(mp.mpf(2) - mp.mpf(sub_exp["R0_nf3"]))),
+            "R0_nf4_abs_diff_vs_substrate": fmt12(abs(mp.mpf(10) / mp.mpf(3) - mp.mpf(sub_exp["R0_nf4"]))),
+            "R0_nf5_abs_diff_vs_substrate": fmt12(abs(mp.mpf(11) / mp.mpf(3) - mp.mpf(sub_exp["R0_nf5"]))),
         },
         "qou_zero_fit_qcd_thresholds_85dps": {
             "q0_proton_85dps": fmt85(q0),
