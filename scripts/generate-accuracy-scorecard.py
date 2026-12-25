@@ -6501,16 +6501,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "electroweak-sphaleron-and-baryogenesis-bridge.witness.json": ("F29",),
         "top-helicity-and-w-boson-decays-bridge.witness.json": ("F29",),
         "lee-quigg-thacker-unitarity-and-ee-ww-bridge.witness.json": ("F29",),
-        # F23: Non-perturbative lattice/PDF/Buras/Misiak inputs (draining: 13 -> 5; <x>_g, sigma_s, f_D/f_B, RGI B_B, CLN Isgur-Wise & kaon/bsgamma RG derived from QOU)
-        "b-mixing-and-rare-decay-fcnc-bridge.witness.json": ("F23", "F29"),
+        # F23: Non-perturbative lattice/PDF/Buras/Misiak inputs (draining: 13 -> 1 in ratchet; b-mixing, heavy-baryon, hyperon-kl3 drained to pure QOU; hadronic-tau-decay-rtau & witten-veneziano remaining)
+        "b-mixing-and-rare-decay-fcnc-bridge.witness.json": ("F29",),
         "rare-bs-mumu-and-b-to-xs-gamma-fcnc-bridge.witness.json": ("F29",),
         "rare-kaon-kpinunu-and-bsgamma-bridge.witness.json": ("F29",),
         "rare-kaon-golden-modes-and-grossman-nir-bridge.witness.json": ("F29",),
         "kaon-epsprime-delta-i-half-and-vus-bridge.witness.json": ("F29",),
         "kl-mumu-unitarity-and-gim-fcnc-bridge.witness.json": ("F29",),
         "heavy-meson-leptonic-hqet-bridge.witness.json": ("F29",),
-        "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F23", "F29"),
-        "hyperon-kl3-cabibbo-bridge.witness.json": ("F23", "F29"),
+        "heavy-baryon-hqet-rlambdac-bridge.witness.json": ("F29",),
+        "hyperon-kl3-cabibbo-bridge.witness.json": ("F29",),
         "hadronic-tau-decay-rtau-bridge.witness.json": ("F23", "F29"),
         # F24 RETIRED (3 -> 0): Internal QOU RMF + Wigner-Seitz crust, direct Hartle-Thorne (I,Q) ODE & full-GR Detweiler-Lindblom/Zerilli f-mode QNM solver (F26 G_N remains honestly tagged)
         "neutron-star-rmf-eos-tov-gw170817.witness.json": ("F26",),
