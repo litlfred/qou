@@ -172,9 +172,7 @@ The monodromy charge of `L_k` against `L_j` is `h_{k-j} − h_k − h_j = −j/2
 theorem top_monodromy_charge (k j : ℕ) (hj : j ≤ k) :
     confWeight k (k - j) - confWeight k k - confWeight k j = -(j : ℚ) / 2 := by
   unfold confWeight
-  have hk : ((k : ℚ) + 2) ≠ 0 := by positivity
-  rw [Nat.cast_sub hj]
-  field_simp
+  rw [Nat.cast_sub hj, ← sub_div, ← sub_div, div_eq_iff (by positivity)]
   ring
 
 /-- `L_k` is in the integer-spin part exactly when `k` is even. -/

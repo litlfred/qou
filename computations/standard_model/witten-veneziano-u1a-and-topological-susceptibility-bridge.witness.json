@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T11:28:41.467872+00:00",
-  "commitSha": "08541da08c78a0c5ea2cfa392bc0160bfb28d83d",
+  "computedAt": "2026-12-25T18:02:05.868719+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -126,10 +126,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 160,
+  "durationMs": 22,
   "computation": "witten-veneziano-u1a-and-topological-susceptibility-bridge",
   "scriptFile": "witten_veneziano_u1a_and_topological_susceptibility_probe.py",
-  "scriptHash": "58b83659e842",
+  "scriptHash": "d880753b6248",
   "scriptCommitSha": "08541da08c78a0c5ea2cfa392bc0160bfb28d83d",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -140,7 +140,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -153,7 +153,7 @@
     ],
     "reproduce": "python3 -u computations/standard_model/witten_veneziano_u1a_and_topological_susceptibility_probe.py"
   },
-  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked zero-fit witness (fitted_parameters=0, selected='none') for the Witten-Veneziano U(1)_A resolution, pure-QOU Borromean FKS topological susceptibility closure (chi_YM^(1/4) = 180.933 MeV LO y=1 / 175.553 MeV NLO 1/q0^2, chi_3f^(1/4) = 77.596 MeV doublet, cross-certified < 1e-80 against F23 Part 5 keystone QOUKaonBagParameterBKAndLargeNcBridge), Weinberg (1975) m_eta <= sqrt(3) m_pi bound falsification (4.097x on m_{eta'}, 2.343x on m_eta), 't Hooft 1/N_c planar scaling, and Leutwyler-Smilga (1992) full-QCD topological susceptibility with ~29x-34x dynamical-quark topological screening.",
+  "description": "Certified 105/85-dps proton-pinned flint.arb + mpmath cross-checked witness (fitted_parameters=0, selected='none') for the Witten-Veneziano U(1)_A resolution, pure-QOU Borromean FKS topological susceptibility closure (chi_YM^(1/4) = 180.933 MeV LO y=1 / 175.553 MeV NLO 1/q0^2, chi_3f^(1/4) = 77.596 MeV doublet, cross-certified < 1e-80 against F23 Part 5 keystone QOUKaonBagParameterBKAndLargeNcBridge), Weinberg (1975) m_eta <= sqrt(3) m_pi bound falsification (4.097x on m_{eta'}, 2.343x on m_eta), 't Hooft 1/N_c planar scaling, and Leutwyler-Smilga (1992) full-QCD topological susceptibility with ~29x-34x dynamical-quark topological screening.",
   "parameters": {
     "flint_dps": 105,
     "out_dps": 85,
@@ -640,6 +640,9 @@
       }
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG m_pi0, m_eta, m_eta' in chi_top; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561076887987449912187357"
 }

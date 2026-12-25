@@ -1,9 +1,10 @@
 {
   "schema": "qou-measured-literal-audit/v1",
   "policy": "Class-A measured inputs (FLOW/MIX/SELECT) per file. Drain-only: a new file, a grown count or a rules/registry change needs --write --admit \"<reason>\".",
-  "rules_sha256": "f28910f369a7bbe603efe1f878f5140844215b1c88723511e35ecb301805eca0",
+  "rules_sha256": "51b060d403c73c27216f9c251e5c914a5611e8c73fa767660698124841023818",
   "total_files": 216,
   "totals": {
+    "EVADE": 1,
     "FLOW": 373,
     "MIX": 1059,
     "SELECT": 2
@@ -404,6 +405,7 @@
       "MIX": 4
     },
     "computations/standard_model/f6_f10_leptogenesis_and_mbb_bridge_probe.py": {
+      "EVADE": 1,
       "MIX": 2
     },
     "computations/standard_model/f9_final_ribbon_bit_and_strong_cp_probe.py": {

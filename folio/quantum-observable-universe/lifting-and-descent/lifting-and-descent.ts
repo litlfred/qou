@@ -248,6 +248,33 @@ export default chapter({
       ],
     }),
 
+    // ── Formal groups at the classical point (bean qou-658f, 2026-12-25) ─
+    section({
+      title: "The multiplicative formal group at the classical point",
+      label: "sec:formal-groups-classical-point",
+      blocks: [
+        "formal-groups-classical-point-intro",
+        "gm-formal-group-law",
+        "gm-formal-group-law-proof",
+        "formal-group-law-comultiplication",
+        "formal-group-law-comultiplication-proof",
+        "distribution-algebra",
+        "distribution-algebra-proof",
+        "gm-formal-logarithm",
+        "gm-formal-logarithm-proof",
+        "gm-formal-exponential",
+        "gm-formal-exponential-proof",
+        "gm-automorphisms",
+        "gm-automorphisms-proof",
+        "gm-primitive-distribution",
+        "gm-primitive-distribution-proof",
+        "cartier-divided-power-bialgebra",
+        "cartier-divided-power-bialgebra-proof",
+        "splay-integration-any-ring",
+        "splay-integration-any-ring-proof",
+      ],
+    }),
+
     section({
       title: "Задачи: descent and lifting for $\\mathrm{SU}(2)$",
       label: "sec:lifting-zadachi",

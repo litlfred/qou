@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-knot-holonomy-ambient-involution-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:knot-holonomy-ambient-involution-scope",
+  "kind": "remark",
+  "title": "An outer automorphism of the ambient group does not make a representation complex",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes"
+  ],
+  "tags": [
+    "eightfold-way",
+    "holonomy",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.Eightfold.AmbientInvolutionDoesNotDecideType.fsType_not_determined_by_dual",
+  "text": "knot-holonomy-ambient-involution-scope.md",
+  "provenance": "authored"
+}

@@ -160,6 +160,56 @@ theorem cover_data_end (hι : Function.Injective ι) :
   · exact SignTwistCosets.existsUnique_map hφ (fun i => (g₂ i : SQ))
       (fun γ hγ => index_two ⟨γ, hγ⟩)
 
+
+/-! ### Entries of the transfer
+
+The four entries of `φEnd ι u` in the standard basis of `K²`. They are what the
+`SL(2, ℂ)` reading of the cover (`MappingTorusLetterGroups`) is built from. -/
+
+/-- The `(i, j)` entry of `φEnd ι u`. -/
+noncomputable def entryEnd (u : SQ) (i j : Fin 2) : K :=
+  Module.End.entry ((φEnd ι u : (Module.End K (Fin 2 → K))ˣ) : Module.End K (Fin 2 → K)) i j
+
+/-- **The determinant of `φEnd ι u` is the reduced norm of `u`, which is `1`.** -/
+theorem entryEnd_det (u : SQ) :
+    entryEnd ι u 0 0 * entryEnd ι u 1 1 - entryEnd ι u 0 1 * entryEnd ι u 1 0 = 1 := by
+  simp only [entryEnd, φEnd_coe, ψEnd_00, ψEnd_01, ψEnd_10, ψEnd_11, mapQ_re, mapQ_imI, mapQ_imJ,
+    mapQ_imK]
+  have h := congrArg ι (nrd_SQ u)
+  rw [nrd_apply] at h
+  simp only [map_add, map_mul, map_sub, map_one] at h
+  linear_combination h
+
+/-- Entries of a product. -/
+theorem entryEnd_mul (a b : SQ) (i j : Fin 2) :
+    entryEnd ι (a * b) i j = entryEnd ι a i 0 * entryEnd ι b 0 j + entryEnd ι a i 1 * entryEnd ι b 1 j := by
+  simp only [entryEnd, map_mul, Units.val_mul, Module.End.entry_mul, Fin.sum_univ_two]
+
+theorem entryEnd_one (i j : Fin 2) : entryEnd ι 1 i j = if i = j then 1 else 0 := by
+  simp [entryEnd, Module.End.entry, Pi.single_apply]
+
+theorem entryEnd_neg_one (i j : Fin 2) : entryEnd ι (-1) i j = -(if i = j then 1 else 0) := by
+  simp [entryEnd, φEnd_neg_one, Module.End.entry, Pi.single_apply]
+
+/-- The entries determine the element, when `ι` is injective. -/
+theorem entryEnd_injective (hι : Function.Injective ι) {a b : SQ}
+    (h : ∀ i j, entryEnd ι a i j = entryEnd ι b i j) : a = b :=
+  φEnd_injective ι hι (Units.ext (Module.End.ext_entry h))
+
+/-- **Riley's meridians in coordinates:** `x ↦ [[1, 1], [0, 1]]`, `y ↦ [[1, 0], [ι c, 1]]`. -/
+theorem entryEnd_holE :
+    (entryEnd ι (holE (PresentedGroup.of 0)) 0 0 = 1 ∧ entryEnd ι (holE (PresentedGroup.of 0)) 0 1 = 1 ∧
+      entryEnd ι (holE (PresentedGroup.of 0)) 1 0 = 0 ∧ entryEnd ι (holE (PresentedGroup.of 0)) 1 1 = 1) ∧
+    (entryEnd ι (holE (PresentedGroup.of 1)) 0 0 = 1 ∧ entryEnd ι (holE (PresentedGroup.of 1)) 0 1 = 0 ∧
+      entryEnd ι (holE (PresentedGroup.of 1)) 1 0 = ι cE ∧ entryEnd ι (holE (PresentedGroup.of 1)) 1 1 = 1) := by
+  have hx : ((holE (PresentedGroup.of 0) : SQ) : QE) = ⟨1, 0, 0, 1⟩ := by
+    rw [holE, holonomyU_of0]; ext <;> simp [xS, model]
+  have hy : ((holE (PresentedGroup.of 1) : SQ) : QE) = ⟨1, 0, 1, -1⟩ := by
+    rw [holE, holonomyU_of1]; ext <;> simp [yS, model]
+  refine ⟨?_, ?_⟩ <;>
+    simp only [entryEnd, φEnd_coe, hx, hy, ψEnd_00, ψEnd_01, ψEnd_10, ψEnd_11, mapQ_re, mapQ_imI,
+      mapQ_imJ, mapQ_imK] <;> simp
+
 end Transfer
 
 end QOU.Core.RileyFigureEightCover

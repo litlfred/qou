@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-distribution-algebra",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:distribution-algebra",
+  "kind": "proof",
+  "title": "Proof that convolution makes the distributions an associative unital algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-distribution-algebra"
+  ],
+  "text": "distribution-algebra-proof.md",
+  "provenance": "authored"
+}

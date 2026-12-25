@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 25590,
+  "type": 25552,
   "literal": 1867
  },
  "files": {
@@ -3703,9 +3703,6 @@
   },
   "lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzQuadHolds.lean": {
    "type": 3
-  },
-  "lean/BraidKnotOctonion/KohnoUqCommute.lean": {
-   "type": 38
   },
   "lean/BraidKnotOctonion/RossoJonesTwoRow.lean": {
    "type": 7

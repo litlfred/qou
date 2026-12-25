@@ -1,20 +1,19 @@
-*An **:defterm[atom]{#atom} of type $(Z, N)$**, or **:defterm[atom word]{#atom-word}**, is an element $T_w$ of the Hecke algebra $H_{n(K)}(q)$ whose Gröbner–Shirshov normal form admits a block decomposition:*
+*An **:defterm[atom]{#atom} of type $(Z, N)$**, or **:defterm[atom word]{#atom-word}**, is the image in the Hecke algebra $H_{n(K)}(q)$ of a braid word on $n(K)$ strands*
 
 $$
-  T_w
-  \;=\;
-  T_{w_{q^Z}} \;\cdot\; T_{w_{\bar q^N}} \;\cdot\; T_{w_{\mathrm{inter}}},
-  \qquad
-  w \;=\; w_{q^Z} \cdot w_{\bar q^N} \cdot w_{\mathrm{inter}}
-  \;\in\; S_{n(K)}.
+  \beta \;=\; \beta_{q^Z} \cdot \beta_{\bar q^N} \cdot \beta_{\mathrm{inter}} ,
 $$
+
+*in which the connector letters may be averaged, as described below.*
 
 *The components are:*
 
-- *$n(K)$ is the braid index of $K$. For a $(Z, N)$ atom built from Borromean baryons on $3$ strands each plus inter-nucleon connectors, $n(K) = 3(Z+N)$.*
-- *$w_{q^Z} \in S_{n(K)}$ is the proton-quark block. It is the product of $Z$ permutations. Each permutation realizes the :refterm[Borromean baryon]{#borromean-baryon} normal form for one $\mathfrak{u}\mathfrak{u}\mathfrak{d}$ proton-quark substructure on a disjoint $3$-strand block.*
-- *$w_{\bar q^N}$ is the neutron-quark block. It consists of $N$ disjoint Borromean normal forms for $\mathfrak{u}\mathfrak{d}\mathfrak{d}$ neutron-quark substructures.*
-- *$w_{\mathrm{inter}}$ is the inter-nucleon connector. This permutation realizes the pp, nn, and pn crossings between the $Z + N$ disjoint baryon blocks, one crossing $\sigma^{\pm 1}$ for each adjacent pair; a pn pair is one crossing $\sigma^{\pm 1}$ whose trace-averaged weight is $\tfrac{1}{2}(\sigma + \sigma^{-1})$ ([trace average](#lem:pn-crossing-trace-average)).*
+- *$n(K) = 3(Z+N)$ is the number of strands: three for each nucleon.*
+- *$\beta_{q^Z}$ is the proton block: $Z$ copies of the Borromean word $(\sigma_0\sigma_1^{-1})^3$ ([Borromean baryon](#def:borromean-baryon)), each on its own block of $3$ adjacent strands, with strand weights $\mathfrak{u}\mathfrak{u}\mathfrak{d}$.*
+- *$\beta_{\bar q^N}$ is the neutron block: $N$ further copies of the Borromean word on disjoint $3$-strand blocks, with strand weights $\mathfrak{u}\mathfrak{d}\mathfrak{d}$.*
+- *$\beta_{\mathrm{inter}}$ is the inter-nucleon connector: one crossing $\sigma^{\pm 1}$ between each adjacent pair of nucleon blocks, for the pp, nn and pn pairs; a pn crossing enters with its trace-averaged weight $\tfrac{1}{2}(\sigma + \sigma^{-1})$ ([trace average](#lem:pn-crossing-trace-average)).*
+
+*The Borromean word is a pure braid, so its image in $H_3(q)$ is a sum of several normal-form basis elements $T_w$, not a single one; the atom word is therefore described by its braid word, not by one permutation.*
 
 **Branch links.**
 *Each averaged letter of the atom word, such as the $\mathfrak{p}\mathfrak{n}$ weight $\tfrac{1}{2}(\sigma + \sigma^{-1})$, is the mean of two braid letters. Fixing one sign at every averaged letter gives a braid word $\beta$ on $n(K)$ strands; its Markov closure $\hat\beta$ is a **:defterm[branch link]{#branch-link}** of the atom. The atom word is the weighted mean of the images $T_\beta$ over all branches, so it is in general not the image of a single braid.*
