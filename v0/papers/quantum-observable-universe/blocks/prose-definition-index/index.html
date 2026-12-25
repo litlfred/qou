@@ -688,9 +688,9 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:confinement-level">def:confinement-level</a></td>
-<td>Confinement level via shadow-price filtration</td>
+<td>Confinement level read from the block terms of the trace</td>
 <td>Ch 19</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinementLevel"><code>QOU.BraidsAndKnots.ConfinementLevel</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.level"><code>QOU.HeckeTL.BlockEnergyLevel.level</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:constituent-magnetic-moment">def:constituent-magnetic-moment</a></td>
@@ -3642,7 +3642,7 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:confinement-level-all-braids">prop:confinement-level-all-braids</a></td>
-<td>All braids on <code class="language-math math-inline">n</code> strands have the same confinement level</td>
+<td>All braids on <code class="language-math math-inline">n</code> strands lie in the same filtration levels</td>
 <td>Ch 19</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ConfinementLevelOfBraids/QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff"><code>QOU.SchurWeyl.ConfinementLevelOfBraids.braid_mem_iff</code></a></td>
 </tr>
@@ -4922,7 +4922,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="../../../../../en/quantum-observable-universe/#prop:confinement-level-exists">prop:confinement-level-exists</a></td>
 <td>Existence of the confinement level, and its bound by the top level <code class="language-math math-inline">m</code></td>
 <td>Ch 19</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.ConfinementLevelExists/QOU.BraidKnot.confinement_level_exists"><code>QOU.BraidKnot.confinement_level_exists</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.confinement_level_exists"><code>QOU.HeckeTL.BlockEnergyLevel.confinement_level_exists</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:frobenius-pairing-exists">prop:frobenius-pairing-exists</a></td>
@@ -5642,7 +5642,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="../../../../../en/quantum-observable-universe/#prop:confinement-local-constancy">prop:confinement-local-constancy</a></td>
 <td>Local constancy of confinement level off <code class="language-math math-inline">\mathcal{B}</code></td>
 <td>Ch 19</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.ConfinementLocalConstancy/QOU.BraidKnot.ConfinementLocalConstancy"><code>QOU.BraidKnot.ConfinementLocalConstancy</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.eventually_levelOf_eq"><code>QOU.HeckeTL.BlockEnergyLevel.eventually_levelOf_eq</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:local-aether-q">prop:local-aether-q</a></td>
@@ -8708,7 +8708,7 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="../../../../../en/quantum-observable-universe/#prop:confinement-level-unique">prop:confinement-level-unique</a></td>
 <td>Uniqueness of the confinement level</td>
 <td>Ch 19</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ConfinementLevel/QOU.BraidKnot.ConfinementLevel.unique"><code>QOU.BraidKnot.ConfinementLevel.unique</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.level_unique"><code>QOU.HeckeTL.BlockEnergyLevel.level_unique</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:unstable-atom-decay-channel">prop:unstable-atom-decay-channel</a></td>
@@ -10232,10 +10232,10 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ResidueAtRoot"><code>BraidKnotOctonion.ResidueAtRoot</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:gs-graded-markov-trace-existence">conj:gs-graded-markov-trace-existence</a></td>
-<td>Existence of the graded Markov trace on the GS filtration (categorical existence)</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:graded-trace-block-sum">prop:graded-trace-block-sum</a></td>
+<td>The graded Markov trace on the energy blocks</td>
 <td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.IwahoriHecke.MarkovTrace/QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence"><code>QOU.IwahoriHecke.MarkovTrace.GradedMarkovTraceExistence</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum"><code>QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:categorical-connection-exists-braided">prop:categorical-connection-exists-braided</a></td>
@@ -10268,10 +10268,10 @@ addEventListener("DOMContentLoaded", () => {
 <td>—</td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:gs-spectral-sum-finite">conj:gs-spectral-sum-finite</a></td>
-<td>Finiteness of the GS residue spectral sum</td>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:graded-trace-residue-vanishing">prop:graded-trace-residue-vanishing</a></td>
+<td>The residue spectral sum stops at the confinement level</td>
 <td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.GBResidueSpectralSum/QOU.BraidKnot.spectral_sum_finite"><code>QOU.BraidKnot.spectral_sum_finite</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BlockEnergyLevel/QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero"><code>QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:casimir-first-q-correction">conj:casimir-first-q-correction</a></td>

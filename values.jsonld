@@ -346,6 +346,62 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_sigma",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.16",
+   "value": "0.15734472929186529135",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.alpha_inv_form_c_sigma"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.bbn_Yp_post_swarm_sigma",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.bbn_Yp_post_swarm_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.28",
+   "value": "0.27536214000000000000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.bbn_Yp_post_swarm_sigma"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.bh_gw150914_f220_sigma",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.bh_gw150914_f220_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.10",
+   "value": "0.10172728355712500000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.bh_gw150914_f220_sigma"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.binding_2542_wave2_arm3_median_err_pct",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.binding_2542_wave2_arm3_median_err_pct | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.115",
+   "value": "0.11455862563979703468",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.binding_2542_wave2_arm3_median_err_pct"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct | precision: 2",
    "state": "resolved",
@@ -388,6 +444,34 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.cosmology_rs_zstar_Mpc",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.cosmology_rs_zstar_Mpc | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "144.40",
+   "value": "144.40176974903578123",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.cosmology_rs_zstar_Mpc"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.cosmology_rs_zstar_planck_sigma",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.cosmology_rs_zstar_planck_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.11",
+   "value": "0.10857788832391800000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.cosmology_rs_zstar_planck_sigma"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct | precision: 2",
    "state": "resolved",
@@ -417,6 +501,48 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.dipole_polarizability_alphaD_2pi_median_err_pct",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.dipole_polarizability_alphaD_2pi_median_err_pct | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "1.97",
+   "value": "1.9728363852700000000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.dipole_polarizability_alphaD_2pi_median_err_pct"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.ewpt_Tc_3DEFT_GeV",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.ewpt_Tc_3DEFT_GeV | precision: 5",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "159.62",
+   "value": "159.61855793285174164",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.ewpt_Tc_3DEFT_GeV"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.ewpt_Tc_3DEFT_sigma",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.ewpt_Tc_3DEFT_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.079",
+   "value": "0.079038621901161094980",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.ewpt_Tc_3DEFT_sigma"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic",
    "state": "resolved",
@@ -442,6 +568,62 @@
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.fusion_n_reactions"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.hypernuclei_1s_MAE_MeV",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.hypernuclei_1s_MAE_MeV | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.39",
+   "value": "0.39170111760000000000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.hypernuclei_1s_MAE_MeV"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.hyperon_puzzle_M_max_phi_Msun",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.hyperon_puzzle_M_max_phi_Msun | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "2.06",
+   "value": "2.0621547887700000000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.hyperon_puzzle_M_max_phi_Msun"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.m_H_custodial_bring_goldstone_pred_GeV",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_H_custodial_bring_goldstone_pred_GeV | precision: 6",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "125.193",
+   "value": "125.19298807147180489",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.m_H_custodial_bring_goldstone_pred_GeV"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.m_H_custodial_bring_goldstone_sigma",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.m_H_custodial_bring_goldstone_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.064",
+   "value": "0.063744804801773800000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.m_H_custodial_bring_goldstone_sigma"
    }
   },
   {
@@ -573,6 +755,20 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.mw_2loop_acfw_pred_GeV",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.mw_2loop_acfw_pred_GeV | precision: 7",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "80.35526",
+   "value": "80.355260456962158374",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.mw_2loop_acfw_pred_GeV"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct | precision: 2",
    "state": "resolved",
@@ -598,6 +794,62 @@
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.qbeta_production_median_err_pct"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.rest_mass_2542_wave2_arm3_median_err_ppm",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.rest_mass_2542_wave2_arm3_median_err_ppm | precision: 3",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "9.87",
+   "value": "9.8675085329559711201",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.rest_mass_2542_wave2_arm3_median_err_ppm"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.rprocess_peak1_N50_A_QOU",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.rprocess_peak1_N50_A_QOU",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "80",
+   "value": 80,
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.rprocess_peak1_N50_A_QOU"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.rprocess_peak2_N82_A_QOU",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.rprocess_peak2_N82_A_QOU",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "130",
+   "value": 130,
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.rprocess_peak2_N82_A_QOU"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.rprocess_peak3_N126_A_QOU",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.rprocess_peak3_N126_A_QOU",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "196",
+   "value": 196,
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.rprocess_peak3_N126_A_QOU"
    }
   },
   {
@@ -629,14 +881,42 @@
    }
   },
   {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.sin2_thetaW_0_pull_sigma",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.sin2_thetaW_0_pull_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.10",
+   "value": "0.10235116364400000000",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.sin2_thetaW_0_pull_sigma"
+   }
+  },
+  {
+   "key": "qou.computations.accuracy.accuracy-headlines.data.v_weak_custodial_sigma_minus_1_sigma",
+   "reference": "qou.computations.accuracy.accuracy-headlines.data.v_weak_custodial_sigma_minus_1_sigma | precision: 2",
+   "state": "resolved",
+   "usedIn": [
+    "folio/quantum-observable-universe/introduction/intro-key-results.md"
+   ],
+   "formatted": "0.11",
+   "value": "0.11360907816306151110",
+   "provenance": {
+    "file": "computations/accuracy/accuracy-headlines.witness.json",
+    "path": "data.v_weak_custodial_sigma_minus_1_sigma"
+   }
+  },
+  {
    "key": "qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb",
    "reference": "qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2",
    "state": "resolved",
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
-   "formatted": "2300",
-   "value": "2294.1509823851957495",
+   "formatted": "29",
+   "value": "29.223827315298905216",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.v_weak_err_ppb"
@@ -649,8 +929,8 @@
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
    ],
-   "formatted": "246.22022",
-   "value": "246.22021565919112996",
+   "formatted": "246.21964",
+   "value": "246.21964359865682161",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.v_weak_pred_GeV"
@@ -663,8 +943,8 @@
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
    ],
-   "formatted": "8.9",
-   "value": "8.9194961347938917253",
+   "formatted": "-0.11",
+   "value": "-0.11362016571014275726",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.v_weak_pull"
@@ -677,8 +957,8 @@
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md"
    ],
-   "formatted": "2290",
-   "value": "2294.1509823851957495",
+   "formatted": "-29.2",
+   "value": "-29.223827315298905216",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.v_weak_rel_ppb"
@@ -2183,8 +2463,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.hbar_q_proton_80dps",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2199,8 +2479,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.markov_z_proton_80dps",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2215,8 +2495,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.q0_proton_80dps",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2231,8 +2511,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.anchors.vol_4_1_80dps",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2247,8 +2527,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.2.B_AME_MeV",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2263,8 +2543,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.3.B_AME_MeV",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2279,8 +2559,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.4.B_AME_MeV",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2295,8 +2575,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.nuclide_summary.5.B_AME_MeV",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2311,8 +2591,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.delta_m_np_MeV.pred",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2327,8 +2607,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_e_MeV.pred",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2343,8 +2623,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_k_pm_MeV.exp",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2359,8 +2639,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_k_pm_MeV.pred",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2375,8 +2655,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pred",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2391,8 +2671,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pred",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2407,8 +2687,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.pull_exp",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2423,8 +2703,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_mu_MeV.rel_ppb",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2439,8 +2719,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_pi_pm_MeV.exp",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2455,8 +2735,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.m_pi_pm_MeV.pred",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2471,8 +2751,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.q_beta_base_MeV.exp",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {
@@ -2487,8 +2767,8 @@
    "provenance": {
     "file": "computations/master-atlas-80dps.witness.json",
     "path": "data.observables.q_beta_base_MeV.pred",
-    "commitSha": "e489ef50fc35a70923fbfe1d1f922730d160ad83",
-    "scriptHash": "b976d11c95b8"
+    "commitSha": "9fdd89659e4785f489954dd441753f850b1b7af5",
+    "scriptHash": "7e2837642bb1"
    }
   },
   {

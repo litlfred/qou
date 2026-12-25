@@ -24,7 +24,7 @@
   "kind": "conjecture",
   "title": "Existence of the cyclotomic residue at each filtration level",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-gs-graded-markov-trace-existence",
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-block-sum",
     "papers/quantum-observable-universe/blocks/def-habiro-ring"
   ],
   "cites": [
@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:gs-residue-at-root-existence">en/quantum-observable-universe/#conj:gs-residue-at-root-existence</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Conjecture II.10.11</span> <strong>Existence of the cyclotomic residue at each filtration level.</strong> For an element <code class="language-math math-inline">x</code> of the <a href="../../../../../en/quantum-observable-universe/#def:habiro-ring">Habiro ring</a> <code class="language-math math-inline">\widehat{\mathbb{Z}[q]} = \varprojlim_n \mathbb{Z}[q]/((q;q)_n)</code> and a root of unity <code class="language-math math-inline">\zeta</code>, the <strong>Habiro evaluation</strong> <code class="language-math math-inline">\mathrm{ev}_\zeta(x) \in \mathbb{Z}[\zeta]</code> is the image of <code class="language-math math-inline">x</code> under the cyclotomic projection <code class="language-math math-inline">\widehat{\mathbb{Z}[q]} \to \mathbb{Z}[q]/(\Phi^{\mathrm{cyc}}_\ell(q)) \cong \mathbb{Z}[\zeta]</code>, with <code class="language-math math-inline">\Phi^{\mathrm{cyc}}_\ell</code> the <code class="language-math math-inline">\ell</code>-th cyclotomic polynomial and <code class="language-math math-inline">\ell</code> the order of <code class="language-math math-inline">\zeta</code>. In this block <code class="language-math math-inline">\mathrm{Res}_{q \to \zeta}[x]</code> means <code class="language-math math-inline">\mathrm{ev}_\zeta(x)</code>; it is defined only for <code class="language-math math-inline">x</code> in the Habiro ring.</p>
-<p><em>Conjecture. For each filtration level <code class="language-math math-inline">\ell \ge 1</code> at which the graded Markov trace <code class="language-math math-inline">\mathrm{tr}_{M, \ell}</code> exists (<a href="../../../../../en/quantum-observable-universe/#conj:gs-graded-markov-trace-existence">graded Markov trace existence</a>), and each primitive <code class="language-math math-inline">\ell</code>-th root of unity <code class="language-math math-inline">\zeta_\ell</code>:</em></p>
+<p><em>Conjecture. For each level <code class="language-math math-inline">\ell \ge 1</code>, with <code class="language-math math-inline">\mathrm{tr}_{M, \ell}</code> the <a href="../../../../../en/quantum-observable-universe/#prop:graded-trace-block-sum">graded Markov trace on the energy blocks</a>, and each primitive <code class="language-math math-inline">\ell</code>-th root of unity <code class="language-math math-inline">\zeta_\ell</code>:</em></p>
 <ol>
 <li><em>(membership) <code class="language-math math-inline">\Phi_q(u) \cdot \mathrm{tr}_{M, \ell}(T_w)</code> lies in the Habiro ring, where <code class="language-math math-inline">\Phi_q</code> is the quantum dilogarithm and <code class="language-math math-inline">u</code> is specialised as in the downstream mass formula, so that</em></li>
 </ol>
@@ -98,7 +98,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:gs-residue-at-root-existence</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Existence of the cyclotomic residue at each filtration level</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-gs-graded-markov-trace-existence</li><li>papers/quantum-observable-universe/blocks/def-habiro-ring</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-graded-trace-block-sum</li><li>papers/quantum-observable-universe/blocks/def-habiro-ring</li></ul></dd>
 <dt>cites</dt><dd>references/habiro2004cyclotomic</dd>
 <dt>tags</dt><dd><ul><li>gs-filtration</li><li>spectral-sequence</li><li>residue</li><li>cyclotomic</li><li>quantum-dilogarithm</li><li>noncomputable-opaque</li><li>audit-flag-13a</li></ul></dd>
 <dt>leanRef</dt><dd>qou:BraidKnotOctonion.ResidueAtRoot</dd>

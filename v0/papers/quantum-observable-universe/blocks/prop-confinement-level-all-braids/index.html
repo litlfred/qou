@@ -22,7 +22,7 @@
   ],
   "label": "prop:confinement-level-all-braids",
   "kind": "proposition",
-  "title": "All braids on $n$ strands have the same confinement level",
+  "title": "All braids on $n$ strands lie in the same filtration levels",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-confinement-level",
     "papers/quantum-observable-universe/blocks/prop-confinement-level-exists"
@@ -71,8 +71,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-confinement-level-all-braids</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:confinement-level-all-braids">en/quantum-observable-universe/#prop:confinement-level-all-braids</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.7.67</span> <strong>All braids on <code class="language-math math-inline">n</code> strands have the same confinement level.</strong> <em>Let <code class="language-math math-inline">q</code> be nonzero and not a root of unity, and let <code class="language-math math-inline">J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) = H_n(R, q)</code> be the <a href="../../../../../en/quantum-observable-universe/#def:confinement-level">confinement filtration</a>. The image <code class="language-math math-inline">T_w \in H_n(R, q)</code> of a braid on <code class="language-math math-inline">n</code> strands lies in <code class="language-math math-inline">J^\ell(q)</code> if and only if <code class="language-math math-inline">J^\ell(q) = H_n(R, q)</code>. So all closed braids on <code class="language-math math-inline">n</code> strands have the same <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confinement-level">confinement level</a> at <code class="language-math math-inline">q</code>: the least <code class="language-math math-inline">\ell</code> for which <code class="language-math math-inline">E_\ell(q)</code> is at least every block energy <code class="language-math math-inline">E(\lambda, q)</code>, <code class="language-math math-inline">\lambda \vdash n</code>.</em></p>
-<p>The level therefore depends on a braid only through its number of strands. It separates elements of <code class="language-math math-inline">H_n(R, q)</code> that are not invertible, such as the block idempotents, whose levels are the positions of their energies.</p>
+<p><span class="fa-block-kind">Proposition II.7.67</span> <strong>All braids on <code class="language-math math-inline">n</code> strands lie in the same filtration levels.</strong> <em>Let <code class="language-math math-inline">q</code> be nonzero and not a root of unity, and let <code class="language-math math-inline">J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) = H_n(R, q)</code> be the <a href="../../../../../en/quantum-observable-universe/#def:confinement-level">confinement filtration</a>. The image <code class="language-math math-inline">T_w \in H_n(R, q)</code> of a braid on <code class="language-math math-inline">n</code> strands lies in <code class="language-math math-inline">J^\ell(q)</code> if and only if <code class="language-math math-inline">J^\ell(q) = H_n(R, q)</code>. So the least <code class="language-math math-inline">\ell</code> with <code class="language-math math-inline">T_w \in J^\ell(q)</code> is the same for all closed braids on <code class="language-math math-inline">n</code> strands: the least <code class="language-math math-inline">\ell</code> for which <code class="language-math math-inline">E_\ell(q)</code> is at least every block energy <code class="language-math math-inline">E(\lambda, q)</code>, <code class="language-math math-inline">\lambda \vdash n</code>.</em></p>
+<p>Membership in the filtration therefore depends on a braid only through its number of strands. It separates elements of <code class="language-math math-inline">H_n(R, q)</code> that are not invertible, such as the block idempotents, whose least levels are the positions of their energies. This is why the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-confinement-level">confinement level</a> is read from the terms of the trace instead.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -82,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:confinement-level-all-braids</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>All braids on $n$ strands have the same confinement level</dd>
+<dt>title</dt><dd>All braids on $n$ strands lie in the same filtration levels</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-confinement-level</li><li>papers/quantum-observable-universe/blocks/prop-confinement-level-exists</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-confinement-level-all-braids</dd>
 <dt>tags</dt><dd><ul><li>confinement</li><li>filtration</li><li>braid</li></ul></dd>
