@@ -782,7 +782,7 @@
    "field-class": 2
   },
   "QOU/BraidsAndKnots/BondLetterIdentification.lean": {
-   "field-tactic": 5
+   "field-tactic": 2
   },
   "QOU/BraidsAndKnots/BorromeanRingColouredTrace.lean": {
    "field-class": 1
@@ -794,15 +794,13 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/DeltaLambdaSignRule.lean": {
-   "field-class": 4,
-   "field-tactic": 1
+   "field-class": 4
   },
   "QOU/BraidsAndKnots/FuchsianFormal.lean": {
    "field-class": 4
   },
   "QOU/BraidsAndKnots/GLnResidues.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/HeckePresentationBridge.lean": {
    "field-class": 2
@@ -813,7 +811,7 @@
   },
   "QOU/BraidsAndKnots/HydrogenCaptureFactorisation.lean": {
    "field-class": 2,
-   "field-tactic": 6
+   "field-tactic": 1
   },
   "QOU/BraidsAndKnots/InterNucleonChannelColorTube.lean": {
    "field-class": 2,
@@ -845,21 +843,18 @@
    "field-class": 1
   },
   "QOU/BraidsAndKnots/MassGapKeystone.lean": {
-   "field-tactic": 5
+   "field-tactic": 1
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1
   },
-  "QOU/BraidsAndKnots/QBetaCanonicalMarkovWeightsDerived.lean": {
-   "field-tactic": 4
-  },
   "QOU/BraidsAndKnots/QBetaPerBlockChiClosedForms.lean": {
    "field-class": 2,
-   "field-tactic": 8
+   "field-tactic": 3
   },
   "QOU/BraidsAndKnots/QEDHigherOrderCovariance.lean": {
    "field-class": 1,
-   "field-tactic": 4
+   "field-tactic": 3
   },
   "QOU/BraidsAndKnots/QHeckeSeminormalCharacterClosure.lean": {
    "field-class": 2

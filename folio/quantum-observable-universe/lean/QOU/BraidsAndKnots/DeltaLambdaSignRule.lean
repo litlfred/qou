@@ -471,8 +471,8 @@ def spectralCosArg {K : Type*} [Field K] (q : K) : K :=
 /-- `h = (q+1)·ℏ` — the exact relation between `h = q − q⁻¹` and `ℏ = (q−1)/q` over `[Field K]`. -/
 theorem h_eq_qplus1_hbar {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
     q - 1 / q = (q + 1) * ((q - 1) / q) := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q) * (mul_inv_cancel₀ hq)
 
 /-- The kaon–pion mass ratio `m_K/m_π = (q⁵ − q⁻⁵) · (9/5)²` from Hecke characters
 and Seifert volumes (`(q⁵−q⁻⁵) = χ_{(2,1)}(σ₁⁵)` on `T(2,5)`; `(9/5)²` the squared
