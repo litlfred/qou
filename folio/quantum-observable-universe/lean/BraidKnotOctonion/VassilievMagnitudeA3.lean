@@ -1,15 +1,16 @@
+-- Scope: `r*` is a variable under an interval hypothesis; the producer gives r* ≈ 2.458 (owner ruling
+-- 2026-12-22). The convention-C value 1.585 ≈ log₂ 3 at the retired literal c₃ = 0.297 is recorded as
+-- refuted (owner card 2026-12-25). No measured value enters a statement here.
 /-
--- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
--- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
-# GAP-A-3 beyond-Hecke: can a Vassiliev weight-system supply the A=3 magnitude factor r* ≈ 1.585?
+# GAP-A-3 beyond-Hecke: can a Vassiliev weight-system supply the A=3 magnitude factor r* ≈ 2.458?
 
-The A=3 (triton) Δ_λ 3-body **magnitude** factor `r* = μ₃ / c₃ ≈ 1.585` is the ratio
+The A=3 (triton) Δ_λ 3-body **magnitude** factor `r* = μ₃ / c₃ ≈ 2.458` is the ratio
 between the target additive-residual moment `μ₃ = +0.4708` (`AdditiveResidualSimplex`
 #4320) and the Hecke-level near-miss `c₃ = +0.297` (#4364 `BorromeanMagnitudeLift`, the
 `H₉` joint-trace lift of the proved Borromean 3-body cluster). It is now bracketed out of
 every Hecke-level ingredient — not a derived tower level (#4364/#4376), not a geometric
 `W_λ` (#4392, `S⁴=1`), not a coordination-edge factor (#4472, `K₃` breaks Brunnian order).
-So the missing `1.585×` would require genuinely NEW beyond-Hecke structure. This file tests
+So the missing `2.458×` would require genuinely NEW beyond-Hecke structure. This file tests
 the last-named candidate: a **Kontsevich-integral / Vassiliev weight-system** correction, at
 the Brunnian-deficit degree `2(A−1)=4` OR the genuine length-A Milnor degree `A−1=2`
 (the factor-of-2 grading crux, DD-1, `MilnorVassilievGrading.lean`).
@@ -27,18 +28,18 @@ Vassiliev weight `(3/4)h⁴` is `≤` the full deficit `h⁴(3+h²)/(h²+4)`, be
 `h²` from `3/4` (at `h=0`) toward `1`, so the leading term is the SMALLEST term of a
 positive convergent series. Hence the **weight-to-Hecke ratio is `≤ 1`** for every `h`
 (`vassiliev_weight_cannot_supply_magnitude`), while the required factor is
-`r* > 3/2 > 1`. **A Vassiliev weight-system correction cannot supply `1.585×`.**
+`r* > 3/2 > 1`. **A Vassiliev weight-system correction cannot supply `2.458×`.**
 
 The mechanism is structural, not numerical: the finite-type filtration is a *re-expansion of
 the same Markov trace* the Hecke level already sums. The Hecke near-miss `c₃ = 0.297` IS the
-full finite-type sum; any finite-type truncation (a "weight") is `≤` that sum, never `1.585×`
+full finite-type sum; any finite-type truncation (a "weight") is `≤` that sum, never `2.458×`
 larger. The magnitude gap lives OUTSIDE the finite-type filtration of this deficit object.
 
 For the alternate length-A Milnor degree `A−1=2`: the genuine μ̄(123) is realized as an
 **integer**-valued Vassiliev invariant taking value `±1` (scaffold
 `QOU.KnotTheory.Vassiliev.BrunnianVassilievBridge.muBar_realized`, `val : K → ℤ`); the
 corpus-measured Milnor ratio is the integer `−2 = J_Hopf(q=1)`. An integer weight (`±1` or
-`−2`) cannot equal `r* ∈ (3/2, 2) ∖ ℤ` (`no_integer_weight_eq_rStar`) — wrong value, and for
+`−2`) cannot equal `r* ∈ (2, 3) ∖ ℤ` (`no_integer_weight_eq_rStar`) — wrong value, and for
 the `−` branch wrong sign.
 
 **Numerology dismissal.** `r* ≈ log₂ 3 = 1.58496…` is a bare coincidence. `log₂ 3` is
@@ -97,58 +98,45 @@ theorem leadingWeight_le_borrDeficit (h : ℝ) : leadingWeight h ≤ borrDeficit
   rw [le_div_iff₀ (by positivity : (0 : ℝ) < h ^ 2 + 4)]
   nlinarith [sq_nonneg (h ^ 3), sq_nonneg h]
 
-/-! ### 3. The A=3 magnitude target `r* = μ₃ / c₃ ≈ 1.585` -/
+/-! ### 3. The A=3 magnitude target `r* = μ₃ / c₃`
 
-/-- Hecke-level near-miss `c₃ = +0.297 MeV` (#4364, the atom-dressed `H₉` Borromean lift). -/
-noncomputable def c3bare : ℝ := 297 / 1000
-
-/-- Target additive-residual moment `μ₃ = +0.4708 MeV` (`AdditiveResidualSimplex`, #4320). -/
-noncomputable def mu3 : ℝ := 4708 / 10000
-
-/-- The required A=3 magnitude factor `r* = μ₃ / c₃ ≈ 1.585`. -/
-noncomputable def rStar : ℝ := mu3 / c3bare
-
-theorem rStar_gt_three_halves : (3 / 2 : ℝ) < rStar := by
-  unfold rStar
-  unfold mu3
-  unfold c3bare
-  norm_num
-
-theorem rStar_lt_two : rStar < 2 := by
-  unfold rStar
-  unfold mu3
-  unfold c3bare
-  norm_num
+`r*` enters only as a real variable under an explicit interval hypothesis. Its value is not
+a theorem here: `c₃` (the A=3 cluster energy, scaled by `E₀ = m_e/(q₀(q₀−1))`) and `μ₃` (the
+additive-residual target) both carry measured inputs, and measured values stay out of formal
+proofs. The computation that shows the hypothesis holds is the producer: `c₃ = 0.1915 MeV`
+(`computations/deltalambda/borromean-h9-magnitude-lift.witness.json`, read by
+`computations/a3_cluster_c3.py`), so `r* = 0.4708/0.1915 ≈ 2.458 ∈ (2, 3)`
+(`s5so3-wlambda-borromean-lift.witness.json`, `r_needed`). The convention-C value `1.585`
+at the retired literal `c₃ = 0.297` is recorded as refuted (owner card 2026-12-25). -/
 
 /-! ### 4. Verdict — the Vassiliev weight cannot supply the magnitude factor -/
 
 /-- **MAIN (scope-(b) structural exclusion).** For every `h ≠ 0` the Vassiliev weight-to-Hecke
-ratio `leadingWeight h / borrDeficit h ≤ 1 < 3/2 < r*`. A finite-type weight-system correction
-of the Borromean deficit cannot supply the `1.585×` A=3 magnitude factor: it is bounded above
-by the full series value (the complete trace sum), whereas `r*` requires *exceeding* it. -/
-theorem vassiliev_weight_cannot_supply_magnitude (h : ℝ) (hh : h ≠ 0) :
-    leadingWeight h / borrDeficit h < rStar := by
+ratio `leadingWeight h / borrDeficit h ≤ 1`, so it is below any magnitude factor `r > 1`. A
+finite-type weight-system correction of the Borromean deficit cannot supply the A=3 magnitude
+factor: it is bounded above by the full series value (the complete trace sum), whereas `r*`
+requires *exceeding* it. -/
+theorem vassiliev_weight_cannot_supply_magnitude (h : ℝ) (hh : h ≠ 0) (r : ℝ) (hr : 1 < r) :
+    leadingWeight h / borrDeficit h < r := by
   have hpos := borrDeficit_pos h hh
   have hle := leadingWeight_le_borrDeficit h
   have hratio : leadingWeight h / borrDeficit h ≤ 1 := (div_le_one hpos).mpr hle
-  have := rStar_gt_three_halves
   linarith
 
 /-- The length-A link-invariance reading (`A−1=2`): the genuine μ̄(123) is realized as an INTEGER-valued
 finite-type invariant (`BrunnianVassilievBridge.muBar_realized`, value `±1`), and the
-corpus-measured link ratio is the integer `−2`. No integer weight equals `r* ∈ (3/2, 2)`. -/
-theorem no_integer_weight_eq_rStar (z : ℤ) : (z : ℝ) ≠ rStar := by
+corpus-measured link ratio is the integer `−2`. No integer weight equals a magnitude factor
+`r ∈ (2, 3)`. -/
+theorem no_integer_weight_eq_rStar (r : ℝ) (h2 : 2 < r) (h3 : r < 3) (z : ℤ) : (z : ℝ) ≠ r := by
   intro hz
-  have h1 : (3 / 2 : ℝ) < (z : ℝ) := hz ▸ rStar_gt_three_halves
-  have h2 : (z : ℝ) < 2 := hz ▸ rStar_lt_two
-  have hlo : (1 : ℤ) < z := by exact_mod_cast (by linarith : (1 : ℝ) < (z : ℝ))
-  have hhi : z < 2 := by exact_mod_cast h2
+  have hlo : (2 : ℤ) < z := by exact_mod_cast (hz ▸ h2 : (2 : ℝ) < (z : ℝ))
+  have hhi : z < 3 := by exact_mod_cast (hz ▸ h3 : (z : ℝ) < 3)
   omega
 
-/-- The specific corpus-measured Milnor weight `−2 = J_Hopf(q=1)` is not `r*`. -/
-theorem measured_milnor_weight_ne_rStar : (-2 : ℝ) ≠ rStar := by
-  have := no_integer_weight_eq_rStar (-2)
-  simpa using this
+/-- The specific corpus-measured Milnor weight `−2 = J_Hopf(q=1)` is not a magnitude factor
+`r > 0`. -/
+theorem measured_milnor_weight_ne_rStar (r : ℝ) (hr : 0 < r) : (-2 : ℝ) ≠ r := by
+  intro h; linarith
 
 /-! ### 5. Numerology dismissal — `log₂ 3` is irrational -/
 
