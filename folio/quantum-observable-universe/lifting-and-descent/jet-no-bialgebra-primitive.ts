@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.LiftingDescent.jet_polynomial_no_bialgebra",
     validation: "not_checked",
   },
-  uses: ["lem:jet-prolongation-categorical-jet", "def:categorical-jet"],
+  uses: ["lem:jet-prolongation-categorical-jet", "def:categorical-jet", "prop:jet-prolongation"],
   proofs: ["prf:jet-no-bialgebra-primitive"],
   tags: ["jet-bundle", "bialgebra", "primitive-element", "counterexample"],
   authorNotes: [

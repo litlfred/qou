@@ -14,6 +14,6 @@ so $e$ is primitive. The element $x \otimes 1 - 1 \otimes x$ lies in $I$, becaus
 $$
   f_D(tu) = \sum_{i,j} a_i c_j\,D(b_i d_j) = \Bigl(\sum_i a_i b_i\Bigr)\Bigl(\sum_j c_j D(d_j)\Bigr) + \Bigl(\sum_j c_j d_j\Bigr)\Bigl(\sum_i a_i D(b_i)\Bigr) = 0,
 $$
-and $I^2$ is spanned by such products. For $S = k[X]$ and $D = d/dX$, $f_D(X \otimes 1 - 1 \otimes X) = X \cdot 0 - 1 \cdot 1 = -1 \neq 0$, so the element is not in $I^2$.
+and $I^2$ is spanned by such products. For $S = k[X]$ and $D = d/dX$, $f_D(X \otimes 1 - 1 \otimes X) = X \cdot 0 - 1 \cdot 1 = -1$, which is nonzero because $k$ is nontrivial, so the element is not in $I^2$.
 
-*Part 4.* A field of characteristic zero is reduced, $2 \neq 0$ in it is not a zero divisor, and every vector space is projective. If such a $\Delta$ existed, part 2 with $x = X$ would put $X \otimes 1 - 1 \otimes X$ in $I^2$, contradicting part 3.
+*Part 4.* A field of characteristic zero is reduced, $2$ is a non-zero-divisor in it, and every vector space is projective. If such a $\Delta$ existed, part 2 with $x = X$ would put $X \otimes 1 - 1 \otimes X$ in $I^2$, contradicting part 3.

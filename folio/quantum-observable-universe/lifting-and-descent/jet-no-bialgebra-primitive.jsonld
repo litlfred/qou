@@ -15,7 +15,8 @@
   "title": "A primitive element obstructs a bialgebra structure on the jet object",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-jet-prolongation-categorical-jet",
-    "papers/quantum-observable-universe/blocks/def-categorical-jet"
+    "papers/quantum-observable-universe/blocks/def-categorical-jet",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-jet-no-bialgebra-primitive"

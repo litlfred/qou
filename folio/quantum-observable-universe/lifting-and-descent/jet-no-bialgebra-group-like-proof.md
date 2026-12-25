@@ -4,6 +4,6 @@ Two facts do the work. First, if $e \in J^1(S)$ has $e^2 = 0$ and $\Delta(e^2) =
 
 *Part 2.* As in part 2 of [the primitive obstruction](#prop:jet-no-bialgebra-primitive), $e = [x \otimes 1 - 1 \otimes x]$ is primitive with $e^2 = 0$, and $\psi(e) = \varphi(x D(1) - D(x)) = -\varphi(D(x))$ has square $1$.
 
-*Part 3.* For $k[t, t^{-1}]$ take $g = t$, $g' = t^{-1}$, the derivation $D = t\,d/dt$ (so $D(t^n) = n t^n$, and $t^{-1} D(t) = 1$) and $\varphi = \int$, with $\int 1 = 1$. For $k[X]$ take $D = d/dX$ and $\varphi$ the constant coefficient, so $\varphi(D(X)) = 1$. In both cases parts 1 and 2 give $2 = 0$.
+*Part 3.* For $k[t, t^{-1}]$ take $g = t$, $g' = t^{-1}$; then $g'g = 1$, both are group-like, and $\Delta_S(1) = \Delta_S(t^0) = 1 \otimes 1$. Take the derivation $D = t\,d/dt$ (so $D(t^n) = n t^n$, and $t^{-1} D(t) = 1$) and $\varphi = \int$, with $\int 1 = 1$. For $k[X]$ take $D = d/dX$ and $\varphi$ the constant coefficient, so $\varphi(D(X)) = 1$. In both cases parts 1 and 2 give $2 = 0$.
 
 *Part 4.* On a monomial, $\Delta(t^n) = t^n \otimes t^n$, so $(\mathrm{id} \otimes \int)\Delta(t^n) = t^n \int t^n$, which is $1$ for $n = 0$ and $0$ otherwise, and equals $(\int t^n)\,1$; the other side is the same. Both sides are linear in $a$. For the primitive $x$, the invariance condition at $a = x$ reads $\varphi(1)\,x + \varphi(x)\,1 = \varphi(x)\,1$, so $\varphi(1)\,x = 0$ and $\varphi(1) = 0$.
