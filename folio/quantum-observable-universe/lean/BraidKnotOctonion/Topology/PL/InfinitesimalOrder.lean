@@ -98,8 +98,8 @@ lemma nonneg_iff {p : 𝕜[X]} : 0 ≤ p ↔ 0 ≤ p.trailingCoeff := by
 scoped instance isStrictOrderedRing : IsStrictOrderedRing 𝕜[X] :=
   haveI : IsOrderedAddMonoid 𝕜[X] :=
     { add_le_add_left := fun p q h r => by
-        show 0 ≤ (r + q - (r + p)).trailingCoeff
-        rwa [add_sub_add_left_eq_sub] }
+        show 0 ≤ (q + r - (p + r)).trailingCoeff
+        rwa [add_sub_add_right_eq_sub] }
   haveI : ZeroLEOneClass 𝕜[X] := ⟨by
     rw [nonneg_iff, ← C_1, trailingCoeff, natTrailingDegree_C, coeff_C_zero]; exact zero_le_one⟩
   haveI : IsOrderedRing 𝕜[X] := .of_mul_nonneg fun p q hp hq => by

@@ -402,7 +402,7 @@ lemma bd_sdiff (h0 : bd tri X = ∅) (hY : Y ⊆ X) : bd tri (X \ Y) = (bd tri Y
   · rintro ⟨⟨x, y⟩, h, e⟩
     obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 e
     refine key (X \ Y) sdiff_subset x y ?_
-    rwa [sdiff_sdiff_eq_self hY]
+    rwa [Finset.sdiff_sdiff_eq_self hY]
 
 include hinj hcoh in
 /-- A closed connected set without one triangle is connected and has one boundary component. -/

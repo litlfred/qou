@@ -267,10 +267,10 @@ theorem coord_tvec : ∀ (k : ℕ) (a b : Fin k → Fin n),
 theorem coeff_eq_zero_of_action_tvec (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n)
     (hd : StrictAnti d) (c : Perm (Fin (m + 1)) → R)
     (hx : ((crossing (n := n) q qi h).heckeAction m
-      (∑ w, c w • stdElt (K := R) (q := q) (qi := qi) m w)).hom (tvec (m + 1) d) = 0) :
+      (∑ w, c w • stdElt (K := R) (q := q) (qi := qi) m w)).asHom.hom (tvec (m + 1) d) = 0) :
     ∀ w, c w = 0 := by
   let evalV : End (P R n (m + 1)) →ₗ[R] P R n (m + 1) :=
-    { toFun := fun f => f.hom (tvec (m + 1) d)
+    { toFun := fun f => f.asHom.hom (tvec (m + 1) d)
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   have hv : evalV ((crossing (n := n) q qi h).heckeAction m
@@ -301,7 +301,7 @@ theorem exists_sum_stdElt {m : ℕ} (x : Hecke R q qi m) :
 /-- An element of `H_{m+1}(q)` that kills a strictly decreasing basis tensor is zero. -/
 theorem eq_zero_of_action_tvec (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n)
     (hd : StrictAnti d) (x : Hecke R q qi m)
-    (hx : ((crossing (n := n) q qi h).heckeAction m x).hom (tvec (m + 1) d) = 0) : x = 0 := by
+    (hx : ((crossing (n := n) q qi h).heckeAction m x).asHom.hom (tvec (m + 1) d) = 0) : x = 0 := by
   obtain ⟨c, rfl⟩ := exists_sum_stdElt q qi x
   exact Finset.sum_eq_zero fun w _ => by
     rw [coeff_eq_zero_of_action_tvec q qi h d hd c hx w, zero_smul]

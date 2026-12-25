@@ -280,7 +280,8 @@ unconditional-in-`λ` form was available only while `chi_lambda` was a free
 field that could itself vanish. -/
 theorem rankOne_yLambda_support_one (n : ℕ) (hn : n ≤ 1) :
     (rankOneWedderburn n hn).y_lambda (lam0 n) = 1 := by
-  simp [rankOneWedderburn]
+  show (if (lam0 n).parts = (lam0 n).parts then (1 : _) else 0) = 1
+  exact if_pos rfl
 
 /-! ## The consequence, restated for the current class -/
 

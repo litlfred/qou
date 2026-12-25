@@ -8,6 +8,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

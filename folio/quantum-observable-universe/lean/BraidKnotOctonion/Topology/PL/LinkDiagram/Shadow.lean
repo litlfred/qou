@@ -215,22 +215,26 @@ lemma exchange_tails (p : X × Bool) :
 lemma next_a (h : x ∈ A) : D.next A (D.a x) = D.σ (D.a x) := by
   have := exchange_tails (D := D) (A := A) (x, true)
   simp only [tails, Function.Embedding.coeFn_mk, h, if_true] at this
-  rw [next, Perm.mul_apply, this]
+  rw [next, Perm.mul_apply]
+  exact congrArg D.σ this
 
 lemma next_c (h : x ∈ A) : D.next A (D.c x) = D.σ (D.c x) := by
   have := exchange_tails (D := D) (A := A) (x, false)
   simp only [tails, Function.Embedding.coeFn_mk, h, if_true, Bool.false_eq_true, if_false] at this
-  rw [next, Perm.mul_apply, this]
+  rw [next, Perm.mul_apply]
+  exact congrArg D.σ this
 
 lemma next_a' (h : x ∉ A) : D.next A (D.a x) = D.σ (D.c x) := by
   have := exchange_tails (D := D) (A := A) (x, true)
   simp only [tails, Function.Embedding.coeFn_mk, h, if_true, if_false, Bool.not_true, Bool.false_eq_true] at this
-  rw [next, Perm.mul_apply, this]
+  rw [next, Perm.mul_apply]
+  exact congrArg D.σ this
 
 lemma next_c' (h : x ∉ A) : D.next A (D.c x) = D.σ (D.a x) := by
   have := exchange_tails (D := D) (A := A) (x, false)
   simp only [tails, Function.Embedding.coeFn_mk, h, if_true, if_false, Bool.not_false, Bool.false_eq_true] at this
-  rw [next, Perm.mul_apply, this]
+  rw [next, Perm.mul_apply]
+  exact congrArg D.σ this
 
 lemma next_other {v : V} (h : ∀ x, v ≠ D.a x ∧ v ≠ D.c x) : D.next A v = D.σ v := by
   rw [next, Perm.mul_apply, exchange, Equiv.Perm.viaFintypeEmbedding_apply_notMem_range]

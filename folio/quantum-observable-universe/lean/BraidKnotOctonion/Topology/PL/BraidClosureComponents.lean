@@ -101,7 +101,6 @@ theorem card_cycleMins (σ : Perm α) :
     · intro r hr
       exact cycleOf_mem_cycleFactorsFinset_iff.mpr (mem_filter.mp hr).2
     · intro r hr r' hr' h
-      simp only at h
       obtain ⟨hrm, hrs⟩ := mem_filter.mp hr
       obtain ⟨hrm', hrs'⟩ := mem_filter.mp hr'
       have hr'c : r' ∈ (σ.cycleOf r').support := mem_support_cycleOf_iff.mpr ⟨.refl _ _, hrs'⟩
