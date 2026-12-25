@@ -47,3 +47,6 @@ Category: citation/library. Verdict: open; citation or cross-check queue; each c
 
 ## 2026-12-19T03:31:52Z — one more instance, fixed
 conj:dilog-pentagon-is-associator attributed 'the shuffle–associator identification' to faddeev_kashaev1994; the held paper proves only the operator pentagon (class: attribution the source does not make). Fixed in PR #15767. Sweep itself still open.
+
+## 2026-12-25T15:30Z — claimed by thread "Ingest the H2 binding papers"
+Session https://claude.ai/code/session_01VQDpPfV48dPF9g3vp4BuLE. Working the method above against library/.
