@@ -1,0 +1,213 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T05:28:02.023643+00:00",
+  "commitSha": "9df79cd1e6486c16bcc05c7c0b602634b2d0cc27",
+  "assertions": [
+    {
+      "name": "peskin_takeuchi_2x2_inversion_roundtrip_under_1e_105",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "det=0.107365806310, rt_exCDF=0e-116, rt_PDG=0e-116"
+    },
+    {
+      "name": "qou_ew_s_t_inside_pdg24_ellipse_within_1sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU(ex-CDF): S=0.0048237, T=0.0121110 (0.1521s vs origin); SM(0,0) vs PDG=1.21909123903s"
+    },
+    {
+      "name": "degenerate_4th_gen_nondecoupling_excluded_above_6sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Delta S_4th = 2/(3 pi) = 0.212206590789; chi2_2D=43.9744639371 (6.63132444819s excluded!)"
+    },
+    {
+      "name": "heavy_higgs_1TeV_slope_lock_and_above_10sigma_exclusion",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1 TeV Higgs: dS=0.110235, dT=-0.319410, excl=10.637s"
+    },
+    {
+      "name": "warsaw_dim6_smeft_multi_TeV_bounds_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "95% CL: Lambda/sqrt(|c_HWB|) > 8.15222106610 TeV (marg) / 13.0220135862 TeV (1-op); Lambda/sqrt(|c_HD|) > 4.07657308145 / 6.51174564837 TeV"
+    },
+    {
+      "name": "flint_390bit_vs_mpmath_105dps_agreement_under_1e_95",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max_rel_diff=5.5686093e-102"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 502,
+  "computation": "peskin-takeuchi-stu-oblique-and-4th-gen-bridge",
+  "scriptFile": "peskin_takeuchi_stu_oblique_and_4th_gen_probe.py",
+  "scriptHash": "8ec9196c1003",
+  "scriptCommitSha": "9df79cd1e6486c16bcc05c7c0b602634b2d0cc27",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/peskin_takeuchi_stu_oblique_and_4th_gen_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/peskin_takeuchi_stu_oblique_and_4th_gen_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "wave": "Lean Wave 41",
+  "upstream_qou_ew_inputs_85dps": {
+    "MW_QOU_2L_ACFW_GeV": "80.35526045696216126325421066220488503745914669409781223613378281423810558671842974349",
+    "sW2_onshell_QOU": "0.2234721160099510598769879308344804971464387756131238511398648341622434159542705605246",
+    "sin2_theta_eff_l_QOU_Wave29": "0.23154256027379578463689653159431602",
+    "mH_QOU_1L_GeV": "125.1929880714718048869776655135213929278606642439603570480861777665418468650151223335",
+    "v_QOU_sigma_neg1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+    "alpha_inv_MZ_KNT19_Wave38": "128.9449686361269089184437690457064600031914435615262244854128313807584307746655674897"
+  },
+  "sympy_exact_identities": {
+    "jacobian_det_exact": "(s - 1)*(2*s - 1)/4",
+    "S_inversion_u0_exact": "S",
+    "T_inversion_u0_exact": "T",
+    "S_plus_U_general_exact": "S + U",
+    "4scT_plus_U_general_exact": "-4*T*s**2 + 4*T*s + U",
+    "heavy_higgs_4c_dTH_plus_9_dSH": "0"
+  },
+  "peskin_takeuchi_2x2_inversion": {
+    "jacobian_det_85dps": "0.1073658063095192174994617562805203291247933034169964140914150361951148475306512107230",
+    "QOU_origin_0_0_vs_PDG24_sigma": "1.21909123903",
+    "arm_exCDF_MW": {
+      "Delta_s2eff_85dps": "-1.256027379578463689653159431602000000000000000000000000000000000000000000000000000000e-5",
+      "Delta_MW2_over_MW2_85dps": "9.805554948318117881152144512370429018818655418051746335699996561725189600204440413223e-5",
+      "S_inverted_85dps": "0.004823783481285717563575087405794877951376405982003385051873320022762887755263563947920",
+      "T_inverted_85dps": "0.01211109314332139562851942452653713083107754906462246255531893357519501828654553413543",
+      "roundtrip_abs_residual": "0e-116",
+      "chi2_2d_vs_SM_origin_0_0": "0.0231443340774",
+      "sigma_equiv_vs_SM_origin": "0.152132620031",
+      "chi2_2d_vs_PDG24_ellipse": "1.21560644120",
+      "sigma_equiv_vs_PDG24": "1.10254543725"
+    },
+    "arm_PDG24_avg_MW": {
+      "Delta_s2eff_85dps": "-1.256027379578463689653159431602000000000000000000000000000000000000000000000000000000e-5",
+      "Delta_MW2_over_MW2_85dps": "0.0003469779584369625240443149470601621667606209226855964607842841529996025215664443006311",
+      "S_inverted_85dps": "0.03351518271952358735903356233710439682010569020327942477603770912879923677982927972553",
+      "T_inverted_85dps": "0.05344546487308894176907988665648640559087059710732331650795621673453594678435853516090",
+      "roundtrip_abs_residual": "0e-116",
+      "chi2_2d_vs_SM_origin_0_0": "0.234590682148",
+      "sigma_equiv_vs_SM_origin": "0.484345622617",
+      "chi2_2d_vs_PDG24_ellipse": "1.18355241929",
+      "sigma_equiv_vs_PDG24": "1.08791195383"
+    }
+  },
+  "fourth_generation_nondecoupling": {
+    "Delta_S_quark_doublet_85dps": "0.1591549430918953357688837633725143620344596457404564487476673440588967976342265350901",
+    "Delta_S_lepton_doublet_85dps": "0.05305164769729844525629458779083812067815321524681881624922244801963226587807551169670",
+    "Delta_S_4th_gen_2_over_3pi_85dps": "0.2122065907891937810251783511633524827126128609872752649968897920785290635123020467868",
+    "Delta_T_degenerate": "0",
+    "chi2_2d_degenerate_vs_PDG24": "43.9744639371",
+    "sigma_equiv_degenerate_vs_PDG24": "6.63132444819",
+    "sigma_equiv_best_T_compensated": "2.52206590789",
+    "gluon_fusion_higgs_rate_multiplier": "9"
+  },
+  "heavy_higgs_st_trajectory": {
+    "exact_slope_dTH_over_dSH_85dps": "-2.897513465245806073316795156050183306328140564982875520453112971126009809542598153667",
+    "points": {
+      "mH_QOU_125p193GeV": {
+        "mH_GeV": "125.19298807",
+        "L_H_ln_ratio_sq": "0e-116",
+        "Delta_S_H_85dps": "0e-118",
+        "Delta_T_H_85dps": "0e-118",
+        "slope_lock_residual_4cW2_dTH_plus_9_dSH": "0e-117",
+        "chi2_2d_correlated": "1.48618344907",
+        "sigma_equiv_correlated": "1.21909123903",
+        "chi2_uncorrelated_diag": "0.166944444444"
+      },
+      "mH_300GeV": {
+        "mH_GeV": "300",
+        "L_H_ln_ratio_sq": "1.74785204676",
+        "Delta_S_H_85dps": "0.04636321550572427516521987500907926152828264713449570741051153425937968263058636848157",
+        "Delta_T_H_85dps": "-0.1343380412199292318183921227146824812780221748805694882011870499267711868182084820636",
+        "slope_lock_residual_4cW2_dTH_plus_9_dSH": "0e-116",
+        "chi2_2d_correlated": "26.7187859440",
+        "sigma_equiv_correlated": "5.16902175890",
+        "chi2_uncorrelated_diag": "2.19262925919"
+      },
+      "mH_500GeV": {
+        "mH_GeV": "500",
+        "L_H_ln_ratio_sq": "2.76950329429",
+        "Delta_S_H_85dps": "0.07346335653251033674502982725950007717424338659658135220819033492550914297896680964499",
+        "Delta_T_H_85dps": "-0.2128610647551021501723362945149157722129540586106743108490502883542749770552614452753",
+        "slope_lock_residual_4cW2_dTH_plus_9_dSH": "0e-116",
+        "chi2_2d_correlated": "56.0792156760",
+        "sigma_equiv_correlated": "7.48860572310",
+        "chi2_uncorrelated_diag": "4.73649431255"
+      },
+      "mH_1000GeV_1TeV": {
+        "mH_GeV": "1000",
+        "L_H_ln_ratio_sq": "4.15579765541",
+        "Delta_S_H_85dps": "0.1102359565579522689777725659458330256713583447181905972897342072100294374867479233947",
+        "Delta_T_H_85dps": "-0.3194101684809184198102288567546353681144209504902441775691210653073394042597687397025",
+        "slope_lock_residual_4cW2_dTH_plus_9_dSH": "0e-116",
+        "chi2_2d_correlated": "113.157073023",
+        "sigma_equiv_correlated": "10.6375313406",
+        "chi2_uncorrelated_diag": "9.79257447947"
+      }
+    }
+  },
+  "warsaw_dim6_smeft_bounds_95CL": {
+    "U_dim6": "0",
+    "Lambda_over_sqrt_cHWB_marginalized_TeV_85dps": "8.152221066102089680981397850778198559828036326722234341987751583738861034562323172699",
+    "Lambda_over_sqrt_cHD_marginalized_TeV_85dps": "4.076573081450715271862708828872091561222691815371428827504621333676316893331078375069",
+    "Lambda_over_sqrt_cHWB_single_op_TeV_85dps": "13.02201358619281506830430240462018322378777266480206652765068504215742705254099179428",
+    "Lambda_over_sqrt_cHD_single_op_TeV_85dps": "6.511745648372281461495753085361909749161937055279667855979812049471300729117802065868"
+  },
+  "comparison_boundary_experimental": {
+    "pdg24_S_U0": "-0.04",
+    "pdg24_S_U0_err": "0.10",
+    "pdg24_T_U0": "0.01",
+    "pdg24_T_U0_err": "0.12",
+    "pdg24_rho_ST_U0": "0.92",
+    "MW_exCDF_GeV": "80.3592",
+    "MW_exCDF_err_GeV": "0.0133",
+    "MW_PDG24_GeV": "80.3692",
+    "MW_PDG24_err_GeV": "0.0133",
+    "sin2_eff_world": "0.23153",
+    "sin2_eff_world_err": "0.00016"
+  },
+  "flint_390bit_vs_mpmath_105dps_crosscheck": {
+    "flint_prec_bits": 390,
+    "mpmath_work_dps": 105,
+    "max_rel_diff": "5.56860927753e-102"
+  },
+  "elapsed_ms": 5096,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
