@@ -186,18 +186,77 @@ theorem shift_vanishAbove (hX : IsShift X α) (i : σ) {f : (σ →₀ ℕ) →�
     rw [hf p hlt, mul_zero, Finsupp.single_zero, Finsupp.zero_apply]
   · exact Finsupp.single_eq_of_ne (Ne.symm hpn)
 
+variable (X α) in
+/-- **Leading-term shift**: `X i (e m)` has coefficient `α i m` at `m + eᵢ` and vanishes strictly
+above `m + eᵢ`; terms below `m + eᵢ` are arbitrary. -/
+def IsLeadingShift : Prop :=
+  ∀ i m r, X i (single m r) (m + single i 1) = (α i m : R) * r ∧
+    VanishAbove ord (X i (single m r)) (m + single i 1)
+
+/-- An exact shift is a leading-term shift, for every monomial order. -/
+theorem IsShift.isLeadingShift (hX : IsShift X α) : IsLeadingShift ord X α := by
+  intro i m r
+  rw [hX i m r]
+  refine ⟨Finsupp.single_eq_same, fun n hn => Finsupp.single_eq_of_ne fun h => ?_⟩
+  rw [h] at hn
+  exact lt_irrefl _ hn
+
+theorem toSyn_add_lt {p m : σ →₀ ℕ} (i : σ) (h : ord.toSyn p < ord.toSyn m) :
+    ord.toSyn (p + single i 1) < ord.toSyn (m + single i 1) := by
+  rw [map_add, map_add]
+  exact add_lt_add_right h _
+
+theorem toSyn_add_le {p m : σ →₀ ℕ} (i : σ) (h : ord.toSyn p ≤ ord.toSyn m) :
+    ord.toSyn (p + single i 1) ≤ ord.toSyn (m + single i 1) := by
+  rw [map_add, map_add]
+  exact add_le_add_right h _
+
+/-- Below the top: if `f` vanishes above `m`, every other exponent of its support lies below `m`. -/
+theorem lt_of_vanishAbove {f : (σ →₀ ℕ) →₀ R} {m p : σ →₀ ℕ} (hf : VanishAbove ord f m)
+    (hp : f p ≠ 0) (hpm : p ≠ m) : ord.toSyn p < ord.toSyn m := by
+  rcases lt_trichotomy (ord.toSyn p) (ord.toSyn m) with h | h | h
+  · exact h
+  · exact absurd (ord.toSyn.injective h) hpm
+  · exact absurd (hf p h) hp
+
+theorem le_of_vanishAbove {f : (σ →₀ ℕ) →₀ R} {m p : σ →₀ ℕ} (hf : VanishAbove ord f m)
+    (hp : f p ≠ 0) : ord.toSyn p ≤ ord.toSyn m :=
+  not_lt.mp fun h => hp (hf p h)
+
+theorem leading_apply_add (hX : IsLeadingShift ord X α) (i : σ) {f : (σ →₀ ℕ) →₀ R}
+    {m : σ →₀ ℕ} (hf : VanishAbove ord f m) : X i f (m + single i 1) = (α i m : R) * f m := by
+  conv_lhs => rw [← Finsupp.sum_single f]
+  rw [map_finsuppSum, Finsupp.sum_apply, Finsupp.sum]
+  have hoff : ∀ p ∈ f.support, p ≠ m → X i (single p (f p)) (m + single i 1) = 0 := fun p hp hpm =>
+    (hX i p (f p)).2 _ (toSyn_add_lt ord i
+      (lt_of_vanishAbove ord hf (Finsupp.mem_support_iff.mp hp) hpm))
+  by_cases hm : m ∈ f.support
+  · rw [Finset.sum_eq_single m hoff (fun h => absurd hm h)]
+    exact (hX i m (f m)).1
+  · rw [Finsupp.notMem_support_iff.mp hm, mul_zero]
+    exact Finset.sum_eq_zero fun p hp => hoff p hp fun h => hm (h ▸ hp)
+
+theorem leading_vanishAbove (hX : IsLeadingShift ord X α) (i : σ) {f : (σ →₀ ℕ) →₀ R}
+    {m : σ →₀ ℕ} (hf : VanishAbove ord f m) : VanishAbove ord (X i f) (m + single i 1) := by
+  intro n hn
+  conv_lhs => rw [← Finsupp.sum_single f]
+  rw [map_finsuppSum, Finsupp.sum_apply, Finsupp.sum]
+  refine Finset.sum_eq_zero fun p hp => (hX i p (f p)).2 n ?_
+  exact lt_of_le_of_lt (toSyn_add_le ord i
+    (le_of_vanishAbove ord hf (Finsupp.mem_support_iff.mp hp))) hn
+
 /-- One shift step: `lcIdeal N m ≤ lcIdeal N (m + eᵢ)` for a stable `N`. -/
-theorem lcIdeal_le_shift (hX : IsShift X α) {N : Submodule R ((σ →₀ ℕ) →₀ R)}
+theorem lcIdeal_le_shift (hX : IsLeadingShift ord X α) {N : Submodule R ((σ →₀ ℕ) →₀ R)}
     (hN : Stable X N) (i : σ) (m : σ →₀ ℕ) :
     lcIdeal ord N m ≤ lcIdeal ord N (m + single i 1) := by
   rintro c ⟨f, hf, rfl, hfv⟩
   have h1 : (α i m : R) * f m ∈ lcIdeal ord N (m + single i 1) :=
-    ⟨X i f, hN i f hf, shift_apply_add hX i f m, shift_vanishAbove ord hX i hfv⟩
+    ⟨X i f, hN i f hf, leading_apply_add ord hX i hfv, leading_vanishAbove ord hX i hfv⟩
   have h2 := (lcIdeal ord N (m + single i 1)).mul_mem_left ((α i m)⁻¹ : Rˣ) h1
   rwa [← mul_assoc, Units.inv_mul, one_mul] at h2
 
 /-- **Stable submodules give monotone leading ideals**: `lcIdeal N m ≤ lcIdeal N (m + b)`. -/
-theorem lcIdeal_mono (hX : IsShift X α) {N : Submodule R ((σ →₀ ℕ) →₀ R)} (hN : Stable X N)
+theorem lcIdeal_mono (hX : IsLeadingShift ord X α) {N : Submodule R ((σ →₀ ℕ) →₀ R)} (hN : Stable X N)
     (b : σ →₀ ℕ) : ∀ m, lcIdeal ord N m ≤ lcIdeal ord N (m + b) := by
   induction b using Finsupp.induction with
   | zero => intro m; rw [add_zero]
@@ -262,7 +321,7 @@ variable [DecidableEq σ] [Finite σ] [IsNoetherianRing R]
   {X : σ → Module.End R ((σ →₀ ℕ) →₀ R)} {α : σ → (σ →₀ ℕ) → Rˣ}
 
 /-- **Ascending chains of stable submodules stabilise.** -/
-theorem stabilizes (ord : MonomialOrder σ) (hX : IsShift X α) (N : ℕ →o Submodule R ((σ →₀ ℕ) →₀ R))
+theorem stabilizes (ord : MonomialOrder σ) (hX : IsLeadingShift ord X α) (N : ℕ →o Submodule R ((σ →₀ ℕ) →₀ R))
     (hN : ∀ n, Stable X (N n)) : ∃ n, ∀ k, n ≤ k → N n = N k := by
   let J : ℕ →o Ideal (MvPolynomial σ R) :=
     ⟨fun n => polyIdeal (lcIdeal ord (N n)) (fun m b => lcIdeal_mono ord hX (hN n) b m),
@@ -285,20 +344,27 @@ section Algebra
 variable [DecidableEq σ] [Finite σ] [IsNoetherianRing R]
   {A : Type*} [Ring A] [Algebra R A]
 
-/-- **Skew Hilbert basis theorem (left).** An `R`-algebra with a basis `b m`, `m : σ →₀ ℕ`, on
-which elements `x i` act by `x i * b m = α i m • b (m + eᵢ)` with unit `α i m` is left
-Noetherian. -/
-theorem isNoetherianRing_of_basis (ord : MonomialOrder σ) (b : Module.Basis (σ →₀ ℕ) R A) (x : σ → A)
-    (α : σ → (σ →₀ ℕ) → Rˣ) (hx : ∀ i m, x i * b m = (α i m : R) • b (m + single i 1)) :
+/-- **Filtered skew Hilbert basis theorem (left).** Let `A` be an `R`-algebra with a basis `b m`,
+`m : σ →₀ ℕ`, and `x i ∈ A` such that, for a monomial order, `x i * b m` has coefficient the
+unit `α i m` at `m + eᵢ` and none strictly above: `x i * b m = α i m • b (m + eᵢ) + (lower)`.
+Then `A` is left Noetherian. -/
+theorem isNoetherianRing_of_basis_leading (ord : MonomialOrder σ) (b : Module.Basis (σ →₀ ℕ) R A)
+    (x : σ → A) (α : σ → (σ →₀ ℕ) → Rˣ)
+    (hx : ∀ i m, b.repr (x i * b m) (m + single i 1) = α i m ∧
+      VanishAbove ord (b.repr (x i * b m)) (m + single i 1)) :
     IsNoetherianRing A := by
   let X : σ → Module.End R ((σ →₀ ℕ) →₀ R) := fun i =>
     b.repr.toLinearMap ∘ₗ LinearMap.mulLeft R (x i) ∘ₗ b.repr.symm.toLinearMap
-  have hX : IsShift X α := by
+  have hXe : ∀ i m r, X i (single m r) = r • b.repr (x i * b m) := by
     intro i m r
     simp only [X, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
-      Module.Basis.repr_symm_single, LinearMap.mulLeft_apply, hx, smul_smul,
-      map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one]
-    rw [mul_comm]
+      Module.Basis.repr_symm_single, LinearMap.mulLeft_apply, map_smul]
+  have hX : IsLeadingShift ord X α := by
+    intro i m r
+    rw [hXe]
+    refine ⟨?_, fun n hn => ?_⟩
+    · rw [Finsupp.smul_apply, (hx i m).1, smul_eq_mul, mul_comm]
+    · rw [Finsupp.smul_apply, (hx i m).2 n hn, smul_zero]
   rw [IsNoetherianRing, ← monotone_stabilizes_iff_noetherian]
   intro f
   let N : ℕ →o Submodule R ((σ →₀ ℕ) →₀ R) :=
@@ -314,15 +380,43 @@ theorem isNoetherianRing_of_basis (ord : MonomialOrder σ) (b : Module.Basis (σ
   exact Submodule.restrictScalars_injective R A A
     (Submodule.map_injective_of_injective b.repr.injective h)
 
+/-- **Filtered skew Hilbert basis theorem (right).** The mirror hypothesis on `b m * x i` gives
+right Noetherian: `Aᵐᵒᵖ` is (left) Noetherian. -/
+theorem isNoetherianRing_op_of_basis_leading (ord : MonomialOrder σ)
+    (b : Module.Basis (σ →₀ ℕ) R A) (x : σ → A) (α : σ → (σ →₀ ℕ) → Rˣ)
+    (hx : ∀ i m, b.repr (b m * x i) (m + single i 1) = α i m ∧
+      VanishAbove ord (b.repr (b m * x i)) (m + single i 1)) :
+    IsNoetherianRing Aᵐᵒᵖ := by
+  refine isNoetherianRing_of_basis_leading ord (b.map (MulOpposite.opLinearEquiv R))
+    (fun i => MulOpposite.op (x i)) α fun i m => ?_
+  have hr : ∀ a : A, (b.map (MulOpposite.opLinearEquiv R)).repr (MulOpposite.op a) = b.repr a :=
+    fun a => by simp [Module.Basis.map_repr]
+  simp only [Module.Basis.map_apply, MulOpposite.coe_opLinearEquiv, ← MulOpposite.op_mul, hr]
+  exact hx i m
+
+omit [DecidableEq σ] [Finite σ] [IsNoetherianRing R] in
+/-- The exact-shift hypothesis `x i * b m = α i m • b (m + eᵢ)` in coordinates. -/
+theorem repr_of_exact (ord : MonomialOrder σ) (b : Module.Basis (σ →₀ ℕ) R A) {a : A} {m : σ →₀ ℕ}
+    {u : R} (h : a = u • b m) : b.repr a m = u ∧ VanishAbove ord (b.repr a) m := by
+  subst h
+  refine ⟨by simp, fun n hn => ?_⟩
+  rw [map_smul, Module.Basis.repr_self, Finsupp.smul_apply,
+    Finsupp.single_eq_of_ne (fun h => lt_irrefl _ (h ▸ hn)), smul_zero]
+
+/-- **Skew Hilbert basis theorem (left).** An `R`-algebra with a basis `b m`, `m : σ →₀ ℕ`, on
+which elements `x i` act by `x i * b m = α i m • b (m + eᵢ)` with unit `α i m` is left
+Noetherian. -/
+theorem isNoetherianRing_of_basis (ord : MonomialOrder σ) (b : Module.Basis (σ →₀ ℕ) R A) (x : σ → A)
+    (α : σ → (σ →₀ ℕ) → Rˣ) (hx : ∀ i m, x i * b m = (α i m : R) • b (m + single i 1)) :
+    IsNoetherianRing A :=
+  isNoetherianRing_of_basis_leading ord b x α fun i m => repr_of_exact ord b (hx i m)
+
 /-- **Skew Hilbert basis theorem (right).** If `b m * x i = α i m • b (m + eᵢ)` with unit
 `α i m`, then `A` is right Noetherian: `Aᵐᵒᵖ` is (left) Noetherian. -/
 theorem isNoetherianRing_op_of_basis (ord : MonomialOrder σ) (b : Module.Basis (σ →₀ ℕ) R A) (x : σ → A)
     (α : σ → (σ →₀ ℕ) → Rˣ) (hx : ∀ i m, b m * x i = (α i m : R) • b (m + single i 1)) :
-    IsNoetherianRing Aᵐᵒᵖ := by
-  refine isNoetherianRing_of_basis ord (b.map (MulOpposite.opLinearEquiv R))
-    (fun i => MulOpposite.op (x i)) α fun i m => ?_
-  simp only [Module.Basis.map_apply, MulOpposite.coe_opLinearEquiv]
-  rw [← MulOpposite.op_mul, hx, MulOpposite.op_smul]
+    IsNoetherianRing Aᵐᵒᵖ :=
+  isNoetherianRing_op_of_basis_leading ord b x α fun i m => repr_of_exact ord b (hx i m)
 
 end Algebra
 
