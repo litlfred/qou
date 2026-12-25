@@ -35,8 +35,8 @@
       }
     },
     "R_spin_averaged_at_q0": "2.9786142409559419401",
-    "tau_bare_if_q_Wigner_Eckart_s": "965.399292450723",
-    "tau_bare_classical_s": "959.720214025666"
+    "tau_bare_if_q_Wigner_Eckart_s": "965.390320564984",
+    "tau_bare_classical_s": "959.711294918133"
   },
   "G2_classical_SU6": {
     "fermi": "1",
