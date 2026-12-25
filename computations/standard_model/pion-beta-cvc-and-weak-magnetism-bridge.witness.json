@@ -1,0 +1,305 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T02:37:44.082938+00:00",
+  "commitSha": "b7dfb580d285be568a801227bb64097f888656de",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_identities_exact_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "All 6 Stage-T2 SymPy identities matching Lean PionBetaCVCAndWeakMagnetismBridge vanish identically"
+    },
+    {
+      "name": "pibeta_dalitz_acb_integrals_certified_lt_1e_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "flint.acb.integral certifies exact 3-body PIBETA Dalitz phase space to max rad [4.609e-100 +/- 4.07e-104]"
+    },
+    {
+      "name": "pibeta_cleared_br_identity_arb_lt_1e_100",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Exact cleared PIBETA branching-ratio identity holds to 0 < 1e-100"
+    },
+    {
+      "name": "pibeta_qou_Stage3A_PDG_tau_within_1sigma_PSI_PIBETA",
+      "computed": "1.0388170",
+      "expected": "1.036",
+      "passed": true,
+      "tolerance": "0.006",
+      "unit": "1e-8",
+      "source": "Zero-fit QOU G_F + Stage 3A |V_ud| + #18907 Delta_R^V + #18963 r2_pi vs PSI PIBETA (1.036 +- 0.006)e-8"
+    },
+    {
+      "name": "pibeta_qou_full_zero_fit_tree_tau_within_1sigma_PSI_PIBETA",
+      "computed": "1.0417232",
+      "expected": "1.036",
+      "passed": true,
+      "tolerance": "0.006",
+      "unit": "1e-8",
+      "source": "100% zero-fit QOU including #18963 tree tau_pi+ = 26.1058 ns vs PSI PIBETA (1.036 +- 0.006)e-8"
+    },
+    {
+      "name": "pibeta_no_radiative_correction_excluded_gt_5sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Radiative-correction ablation (delta_pie3 = 0) excluded at -5.1267 sigma (> 5 sigma)"
+    },
+    {
+      "name": "pibeta_exact_O_Delta2_recoil_shift_matches_minus_1p2e_4",
+      "computed": "-0.00012339030",
+      "expected": "-0.0001234",
+      "passed": true,
+      "tolerance": "0.00001",
+      "unit": "dimensionless",
+      "source": "Exact 3-body Dalitz vs static Kallen-Sirlin*(1-Delta)^3 isolates O(Delta^2) recoil = -1.234e-4"
+    },
+    {
+      "name": "kallen_sirlin_artanh_lower_bound_strictly_positive_at_eps",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Exact rational artanh lower bound 0 < (1-x)^5(1+x^2)/(1+x)^3 < f_KS(x) certified at x = eps = 0.012375"
+    },
+    {
+      "name": "ademollo_gatto_shift_lt_1e_4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Ademollo-Gatto quadratic isospin-breaking protection |df_AG| = [6.0500e-5 +/- 3e-14] < 1e-4 (100x below PIBETA unc)"
+    },
+    {
+      "name": "gell_mann_qou_impulse_a_WM_within_1sigma_0p55_0p06",
+      "computed": "0.53178734",
+      "expected": "0.55",
+      "passed": true,
+      "tolerance": "0.06",
+      "unit": "pct/MeV",
+      "source": "QOU #18924 Cloudy Bag impulse CVC weak-magnetism slope a_WM = 0.5318 %/MeV vs 0.55 +- 0.06 %/MeV"
+    },
+    {
+      "name": "gell_mann_qou_mirror_diff_within_1sigma_LeeMoWu1963",
+      "computed": "1.0635747",
+      "expected": "1.07",
+      "passed": true,
+      "tolerance": "0.12",
+      "unit": "pct/MeV",
+      "source": "QOU #18924 mirror difference a_- - a_+ = 1.0636 %/MeV vs Lee-Mo-Wu (1963) 1.07 +- 0.12 %/MeV"
+    },
+    {
+      "name": "gell_mann_qou_gM_within_1sigma_free_neutron_4p47_0p87",
+      "computed": "4.739482",
+      "expected": "4.47",
+      "passed": true,
+      "tolerance": "0.87",
+      "unit": "nuclear_magneton",
+      "source": "QOU #18924 zero-fit weak magnetism g_M = mu_p - mu_n = 4.7395 vs free-neutron extraction 4.47 +- 0.87 (+0.31 sigma)"
+    },
+    {
+      "name": "gell_mann_cvc_strictly_exceeds_dirac_by_gt_4x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Full CVC weak magnetism (mu_V = 4.7395) exceeds pure Dirac (kappa_V = 0) slope by 4.74x"
+    },
+    {
+      "name": "gell_mann_no_wm_excluded_gt_9sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "flag",
+      "source": "Zero weak magnetism (g_M = 0) excluded at 9.17 sigma (0.55/0.06) and 14.0 sigma (Kaina-Soergel 0.84/0.06)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 92,
+  "computation": "pion-beta-cvc-and-weak-magnetism-bridge",
+  "scriptFile": "pion_beta_cvc_and_weak_magnetism_bridge_probe.py",
+  "scriptHash": "5082a8a70432",
+  "scriptCommitSha": "b7dfb580d285be568a801227bb64097f888656de",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/pion_beta_cvc_and_weak_magnetism_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/pion_beta_cvc_and_weak_magnetism_bridge_probe.py"
+  },
+  "description": "Zero-fit pion beta decay (pi^+ -> pi^0 e^+ nu_e, PSI PIBETA CVC test), Ademollo-Gatto quadratic protection, and Gell-Mann weak magnetism (A=12 triad & free neutron) certified via flint.acb.integral at 110/85-dps.",
+  "parameters": {
+    "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
+    "alpha_em_inv_form_c_bloch_b3": "137.03599917369576068487082888165490093696745523009713052906372861469357360018624",
+    "G_F_custodial_sigma_minus_1_GeV_inv2": "0.00001166378768165449885628306539236065163919796382496677638006352223419393997024011372472",
+    "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
+    "Delta_R_V_Weinberg_two_pole": "0.024522321191207286369",
+    "g_A_cloudy_bag_borromean_m3": "1.2656207792",
+    "mu_V_cloudy_bag_2body": "4.73948196",
+    "r2_pi_KSRF_ChLog_fm2": "0.415295534282164",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "anti_fit_and_boundary_declaration": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "upstream_qou_witnesses": [
+        "computations/master-atlas-80dps.witness.json",
+        "computations/standard_model/electroweak-vev-custodial-closure.witness.json",
+        "computations/standard_model/bring-curve-ckm-closure.witness.json",
+        "computations/probes/low-q2-f3-chiral-vmd-probe.witness.json",
+        "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json",
+        "computations/standard_model/pion-anomaly-decays-scattering.witness.json"
+      ],
+      "external_comparison_boundary": {
+        "PSI_PIBETA_2004_PRL93_181803_BR": "(1.036 +- 0.006)e-8",
+        "PDG_2024_dm_pi_MeV": "4.5936 +- 0.0005",
+        "PDG_2024_tau_pip_ns": "26.033 +- 0.005",
+        "CKNP_2003_EPJC27_255_delta_pie3": "0.0334 (outer+chiral 0.00888)",
+        "Lee_Mo_Wu_1963_PRL10_253_a_diff_pct_MeV": "1.07 +- 0.12 (a_- = +0.55(10), a_+ = -0.52(6))",
+        "Wu_Lee_Mo_1977_PRL39_72_a_diff_pct_MeV": "0.86 +- 0.08",
+        "Kaina_Soergel_1977_PLB70_411_a_diff_pct_MeV": "0.84 +- 0.06",
+        "Free_neutron_weak_magnetism_gM_exp": "4.47 +- 0.87 (5.1 sigma > 0)"
+      }
+    },
+    "stage_t2_symbolic_verification": {
+      "all_exact_zero": true,
+      "defects": {
+        "cvc_isospin_lowering_sq_defect": "0",
+        "kallen_sirlin_factorization_defect": "0",
+        "kallen_sirlin_artanh_lower_bound_defect": "0",
+        "ademollo_gatto_reflection_defect": "0",
+        "gell_mann_mirror_antisymmetry_defect": "0",
+        "gell_mann_mirror_sum_defect": "0"
+      }
+    },
+    "pibeta_phase_space_and_cvc": {
+      "eps_me2_over_dmpi2": "0.0123746711426",
+      "Delta_dmpi_over_2mpip": "0.0164562125247",
+      "I_norm_exact_bare_85dps": "0.8953451308393983385013594565404073563793030603321610890834080903053797589104489882570",
+      "I_norm_exact_bare_short": "0.895345130839",
+      "I_norm_exact_r2pi_short": "0.895366131301",
+      "r2pi_slope_relative_shift": "2.3455158e-5",
+      "f0_static_Kallen_Sirlin": "0.941158932781",
+      "f_ks_recoil_cubic": "0.895455621381",
+      "delta_recoil_O_Delta2": "-0.0001233903043",
+      "kallen_sirlin_f_at_eps": "0.909088651933",
+      "kallen_sirlin_artanh_lb_at_eps": "0.905740492315",
+      "delta_pie3_QOU_Weinberg_plus_CKNP_outer": "0.033402321",
+      "ademollo_gatto_quadratic_shift_est": "6.0500000e-5",
+      "arms": {
+        "qou_Stage3A_WeinbergRC_r2pi_PDG_tau": {
+          "note": "QOU G_F + Stage 3A |V_ud| + #18907 Delta_R^V + CKNP outer + #18963 r2_pi slope + PDG tau_pi+",
+          "Gamma_0_s_inv": "0.3861405353",
+          "Gamma_rad_s_inv": "0.3990385255",
+          "BR_85dps": "1.038816993388505307485181076392683703231591591141280400777090278009055606433485114484e-8",
+          "BR_1e_8": "1.0388170",
+          "rel_err_vs_PIBETA_pct": "0.27191",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "0.4695"
+        },
+        "qou_Stage3B_WeinbergRC_r2pi_PDG_tau": {
+          "note": "QOU G_F + Stage 3B |V_ud| + #18907 Delta_R^V + CKNP outer + #18963 r2_pi slope + PDG tau_pi+",
+          "Gamma_0_s_inv": "0.3861906336",
+          "Gamma_rad_s_inv": "0.3990902972",
+          "BR_85dps": "1.038951770625665615639356436627775114567109305974240320475266095515549179356443567668e-8",
+          "BR_1e_8": "1.0389518",
+          "rel_err_vs_PIBETA_pct": "0.28492",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "0.49196"
+        },
+        "qou_full_zero_fit_Stage3A_tree_tau": {
+          "note": "100% zero-fit QOU including #18963 tree tau_pi+ = 26.1058 ns",
+          "Gamma_0_s_inv": "0.3861405353",
+          "Gamma_rad_s_inv": "0.3990385255",
+          "BR_85dps": "1.041723215891429275679206429101588201256036810580797158859633521596151218065300735516e-8",
+          "BR_1e_8": "1.0417232",
+          "rel_err_vs_PIBETA_pct": "0.55243",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "0.95387"
+        },
+        "qou_full_zero_fit_Stage3A_MS_tau": {
+          "note": "100% zero-fit QOU including #18963 MS tau_pi+ = 25.6397 ns",
+          "Gamma_0_s_inv": "0.3861405353",
+          "Gamma_rad_s_inv": "0.3990385255",
+          "BR_85dps": "1.023120984595944485468320768190170592126438242781937117059666689238485270324089630082e-8",
+          "BR_1e_8": "1.0231210",
+          "rel_err_vs_PIBETA_pct": "-1.2431",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "-2.1465"
+        },
+        "qou_Stage3A_CKNP2003_RC_bare_fplus": {
+          "note": "QOU G_F + Stage 3A |V_ud| + CKNP (2003) delta_pie3=0.0334 + bare CVC f_+(0)=sqrt(2)",
+          "Gamma_0_s_inv": "0.3861314785",
+          "Gamma_rad_s_inv": "0.3990282699",
+          "BR_85dps": "1.038790295044509606571339978577391649483497023477250249056633227539493935405925555479e-8",
+          "BR_1e_8": "1.0387903",
+          "rel_err_vs_PIBETA_pct": "0.26933",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "0.46505"
+        },
+        "no_radiative_correction_ablation": {
+          "note": "Ablation with delta_pie3 = 0 (radiative corrections turned off)",
+          "Gamma_0_s_inv": "0.3861405353",
+          "Gamma_rad_s_inv": "0.3861405353",
+          "BR_85dps": "1.005239655540019017238670133582181236089818236847968184386528671604841452389985500425e-8",
+          "BR_1e_8": "1.0052397",
+          "rel_err_vs_PIBETA_pct": "-2.9691",
+          "pull_sigma_vs_PIBETA_1p036_0p006": "-5.1267"
+        }
+      }
+    },
+    "gell_mann_weak_magnetism_bridge": {
+      "gM_QOU_CloudyBag_muV": "4.73948196",
+      "gM_CODATA_muV": "4.705890070",
+      "gM_QOU_pull_vs_free_neutron_sigma": "0.30975",
+      "a_WM_impulse_QOU_pct_MeV": "0.53178734",
+      "a_diff_impulse_QOU_pct_MeV": "1.0635747",
+      "a_WM_impulse_CODATA_pct_MeV": "0.52396959",
+      "a_diff_impulse_CODATA_pct_MeV": "1.0479392",
+      "a_WM_pure_Dirac_kappa0_pct_MeV": "0.11220368",
+      "a_diff_pure_Dirac_kappa0_pct_MeV": "0.22440737",
+      "A12_b_gamma_from_38p5eV_FormC_alpha": "34.129969",
+      "A12_a_12B_CVC_pct_MeV": "0.55632522",
+      "A12_a_12N_CVC_pct_MeV": "-0.59048554",
+      "A12_a_diff_CVC_pct_MeV": "1.1468108",
+      "pull_a_WM_vs_0p55_0p06_sigma": "-0.30354",
+      "pull_a_diff_vs_LeeMoWu1963_sigma": "-0.053544",
+      "second_class_gT_Gparity": "0"
+    },
+    "flint_arb_ball_certification": {
+      "arb_working_dps": 110,
+      "max_dalitz_acb_ball_rad": "[4.6085936186077281540564887544240327727233563697458331824462435651015618401640429493332867502824883568231803106e-100 +/- 4.15e-211]",
+      "max_cleared_br_identity_resid": "0"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483"
+}
