@@ -59,8 +59,9 @@ junction on `V`-strands (which `no_trivalent_vertex_rank_two` excludes).
 
 No global instance is provided. For the intended gauge families over a field it is proved as
 `deligneFactor_intended` (`RankTwoColourJunction.DeligneFactorInstance`). It is claimed only for
-the intended gauge families; for degenerate families (for example empty ones) the field fails, since
-any invertible braid solution would then qualify.
+the intended gauge families. For empty families it fails over any commutative ring with `2 ≠ 0`:
+`not_deligneFactor_empty` (`RankTwoColourJunction.DeligneFactorDegenerate`) exhibits a twisted flip
+that is invertible and braided but not a scalar times a product crossing.
 
 Evidence, not proof: A12 obstruction O1 and A2 Theorem A (the nine product lines of the
 equivariant commutant), recorded in the note
