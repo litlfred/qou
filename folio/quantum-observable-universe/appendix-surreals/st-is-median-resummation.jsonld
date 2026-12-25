@@ -20,6 +20,7 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
   "cites": [
+    "references/berarducci-mantova2019",
     "references/crew2023",
     "references/ecalle1981",
     "references/berarducci-mantova2018",
