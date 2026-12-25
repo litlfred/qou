@@ -2,10 +2,10 @@
 # qou-wh4o
 $schema: bean/1.0.0
 title: Restate SU(2) over Module.End to drain the last 3 per-theorem units of qou-dr17
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-24T08:05:56Z
-updated_at: 2026-12-24T08:05:56Z
+updated_at: 2026-12-25T16:40:00Z
 parent: qou-tnz0
 ---
 
