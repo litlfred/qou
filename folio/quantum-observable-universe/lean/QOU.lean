@@ -12619,4 +12619,5 @@ import QOU.StandardModel.F9F10SkewCayleyCKMAndBringA4PMNSAttack
 import QOU.StandardModel.NeutronBetaCorrelationsAndFierzBridge
 import QOU.StandardModel.PionBetaCVCAndWeakMagnetismBridge
 import QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge
+import QOU.StandardModel.RadiativePionDecayAndMichelParametersBridge
 import QOU.StandardModel.ZPoleAsymmetriesAndSin2ThetaEffBridge
