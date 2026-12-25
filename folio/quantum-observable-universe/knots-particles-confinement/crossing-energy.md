@@ -1,4 +1,4 @@
-Let $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a composite of knots linked by $\mathcal{L}$, with braid $\beta \in B_n$ representing the linking, and write $q = e^{\lambda}$ for the aether parameter ([aether parameter](#def:aether-parameter)). The **:defterm[crossing energy]{#crossing-energy}** of $\mathfrak{H}$ is
+Let $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$ be a composite of knots linked by $\mathcal{L}$, with braid $\beta \in B_n$ representing the linking, and write $q = e^{\lambda}$ for the aether deformation parameter ([aether deformation parameter](#def:aether-parameter)). The **:defterm[crossing energy]{#crossing-energy}** of $\mathfrak{H}$ is
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})

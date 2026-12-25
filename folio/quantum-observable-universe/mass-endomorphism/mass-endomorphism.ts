@@ -64,6 +64,7 @@ export default chapter({
         "topological-mass-proof",
         "algebraic-quantum-volume",
         "habiro-ring",
+        "quantum-dilogarithm-disambiguation",
         "quantum-bloch-group",
         "quantum-bloch-group-literature",
         "quantum-bloch-group-framework-connection",

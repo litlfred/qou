@@ -277,8 +277,11 @@ theorem seminormalParam_pos_nat' (q : K) (hq : q ≠ 0) (j : ℕ) (hj : (q : K) 
     seminormalParam q ((j : ℤ)) = (q ^ 2 - 1) * q ^ (2 * j) / (q * (q ^ (2 * j) - 1)) := by
   have hz : (q : K) ^ (2 * j) ≠ 0 := pow_ne_zero _ hq
   have hz1 : (q : K) ^ (2 * j) - 1 ≠ 0 := sub_ne_zero_of_ne hj
-  rw [seminormalParam_pos_nat q j]
-  field_simp
+  have e := mul_inv_cancel₀ hq
+  have ez := mul_inv_cancel₀ hz
+  have h1 : 1 - ((q : K) ^ (2 * j))⁻¹ ≠ 0 := fun h => hz1 (by linear_combination q ^ (2 * j) * h + ez)
+  rw [seminormalParam_pos_nat q j, div_eq_div_iff h1 (mul_ne_zero hq hz1)]
+  linear_combination (-(q ^ (2 * j) - 1)) * e + (q ^ 2 - 1) * ez
 
 theorem markov_corner_row1 (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (hk : k < m) :

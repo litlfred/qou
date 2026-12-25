@@ -247,7 +247,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$",
+      title: "Задачи: birthdays of the aether deformation parameters at $q = 1 + \\varepsilon$",
       label: "sec:surreals-zadachi",
       blocks: [
         "surreals-zadachi-intro",
