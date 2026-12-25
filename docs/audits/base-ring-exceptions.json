@@ -100,9 +100,8 @@
   },
   "BraidKnotOctonion/KohnoBCDCasimir.lean": {
    "field-class": 1,
-   "field-tactic": 6,
    "pr": "branch claude/kohno-bcd-7rv0kw — needs owner card (audit 2026-12-25, PR 19301)",
-   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: the projection identity for the trace-form Casimir (sum_trace_smul_eq_proj) is over any commutative ring. The so(B)/sp(B) part needs a nondegenerate form to define the adjoint through B.toDual and a basis of W, and divides by 2, so it is over a field. field_simp is used only to clear the factor 1/2 in the scalar identities of the spectral idempotents."
+   "reason": "[NEEDS OWNER CARD: none cited, exceptions audit 2026-12-25; not approved] Hand-reviewed 2026-12-23: the projection identity for the trace-form Casimir (sum_trace_smul_eq_proj) is over any commutative ring. The so(B)/sp(B) part needs a nondegenerate form to define the adjoint through B.toDual and a basis of W, and divides by 2, so it is over a field. Its field_simp calls were replaced by ring1/linear_combination over 2 * 2⁻¹ = 1 (shard C batch 21)."
   },
   "BraidKnotOctonion/KohnoBCDDualBasis.lean": {
    "field-class": 1,
