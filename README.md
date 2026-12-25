@@ -213,8 +213,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1289 | 1273 | **1273 sorry-free (98.8%)** |
-| | Conjectures (open) | 345 | 302 | **226 class-axiomatised (65.5%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1291 | 1275 | **1275 sorry-free (98.8%)** |
+| | Conjectures (open) | 345 | 302 | **225 class-axiomatised (65.2%)** |
 | | Definitions | 358 | 351 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -536,6 +536,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FibreTorsionFree` | `FibreTorsionFree.lean` |
 | `MathlibExt.FilterDvdEmod` | `FilterDvdEmod.lean` |
 | `MathlibExt.FilteredComplexSpectralSequence` | `FilteredComplexSpectralSequence.lean` |
+| `MathlibExt.FilteredGradedNoetherian` | `FilteredGradedNoetherian.lean` |
+| `MathlibExt.FilteredReesNoetherian` | `FilteredReesNoetherian.lean` |
 | `MathlibExt.FilteredSkewNoetherian` | `FilteredSkewNoetherian.lean` |
 | `MathlibExt.FinitelyGeneratedConeClosed` | `FinitelyGeneratedConeClosed.lean` |
 | `MathlibExt.FirstCoordinateShift` | `FirstCoordinateShift.lean` |
@@ -1276,6 +1278,8 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.UqSl2TensorInvariants` | `UqSl2TensorInvariants.lean` |
 | `MathlibExt.UqSl2WeightStrings` | `UqSl2WeightStrings.lean` |
 | `MathlibExt.UqSl3Noetherian` | `UqSl3Noetherian.lean` |
+| `MathlibExt.UqSlNoetherian` | `UqSlNoetherian.lean` |
+| `MathlibExt.UqSlRees` | `UqSlRees.lean` |
 | `MathlibExt.VacuumAlgebra` | `VacuumAlgebra.lean` |
 | `MathlibExt.VacuumAlgebraNoetherianIff` | `VacuumAlgebraNoetherianIff.lean` |
 | `MathlibExt.VacuumAlgebraQuantumPlane` | `VacuumAlgebraQuantumPlane.lean` |

@@ -193,8 +193,9 @@ def stateTwoI3 : ChiralGenState → ℤ
   | .dL | .eL => -1
   | .uR | .dR | .nuR | .eR => 0
 
-/-- Integer cleared hypercharge `k(s) = 2 T(s) - 3 (2 I₃(s))`, so `Y_2(s) = k(s) / 3` in the
-`Q = I₃ + Y_2 / 2` normalization and `Y_1(s) = k(s) / 6` in the `Q = I₃ + Y_1` normalization. -/
+/-- Integer cleared hypercharge `k(s) = 6Y(s) = 2 T(s) - 3 (2 I₃(s))` in the paper's normalization
+`Q = I₃ + Y` (`Y = Y_1 = k / 6`); the doubled `Y_2 = 2Y = k / 3` of `strand-twist-datum` is kept
+only as an equivalent rescaling. -/
 def clearedHypercharge6 (s : ChiralGenState) : ℤ :=
   2 * stateTwist s - 3 * stateTwoI3 s
 
@@ -202,7 +203,7 @@ def clearedHypercharge6 (s : ChiralGenState) : ℤ :=
 def ribbonHyperchargeThirds (s : ChiralGenState) : ℚ :=
   (clearedHypercharge6 s : ℚ) / 3
 
-/-- Rational `Y_1 = T/3 - I₃ ∈ ⅙ℤ` hypercharge (`Q = I₃ + Y_1` normalization). -/
+/-- Rational `Y = Y_1 = T/3 - I₃ ∈ ⅙ℤ` hypercharge (the paper's `Q = I₃ + Y` normalization). -/
 def ribbonHyperchargeSixths (s : ChiralGenState) : ℚ :=
   (clearedHypercharge6 s : ℚ) / 6
 

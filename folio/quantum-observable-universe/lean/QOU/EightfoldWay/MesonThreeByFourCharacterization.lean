@@ -76,9 +76,12 @@ theorem qIntBal_small_laurent {K : Type*} [Field K] (q : K)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [qIntBal_def, div_eq_iff hqdiff]; ring
   · rw [qIntBal_def, div_eq_iff hqdiff]; ring
-  · rw [qIntBal_def, div_eq_iff hqdiff]; field_simp [hq]; ring
-  · rw [qIntBal_def, div_eq_iff hqdiff]; field_simp [hq]; ring
-  · rw [qIntBal_def, div_eq_iff hqdiff]; field_simp [hq]; ring
+  · rw [qIntBal_def, div_eq_iff hqdiff]
+    linear_combination (q - q⁻¹) * mul_inv_cancel₀ hq
+  · rw [qIntBal_def, div_eq_iff hqdiff]
+    linear_combination ((q - q⁻¹) * (q + q⁻¹)) * mul_inv_cancel₀ hq
+  · rw [qIntBal_def, div_eq_iff hqdiff]
+    linear_combination ((q - q⁻¹) * (q + q⁻¹) * (q ^ 2 + q⁻¹ ^ 2 + 1)) * mul_inv_cancel₀ hq
 
 /-- **Split-Bundle `F = V₂ ⊕ W₃*` Diquark/Meson Decompositions and `V₂ ⊗ Sym²_q(W₃*)` Product**:
 For any field `K` and `q : K` with `q ≠ 0`, `q - q⁻¹ ≠ 0`, and `q + q⁻¹ ≠ 0`:
@@ -98,16 +101,16 @@ theorem splitBundle_sym2_w3_tensor_v2_eq_3x4 {K : Type*} [Field K] (q : K)
     rw [hb2, hb3, hb4]
     apply mul_left_cancel₀ hqsum
     rw [mul_add, mul_div_cancel₀ _ hqsum]
-    field_simp [hq]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(q + q⁻¹)*(q^2 + q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)
   · rw [hb2, hb3, hb4]
-    field_simp [hq]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q - q⁻¹)^2) * (mul_inv_cancel₀ hq)
   · unfold qDimSym2W3
     exact mul_div_cancel₀ _ hb2_ne
   · rw [hb2, hb3, hb4, hb6]
-    field_simp [hq]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q + q⁻¹)*(q*q⁻¹ + 2)) * (mul_inv_cancel₀ hq)
 
 /-- **Exact Cyclotomic Curvature-Gap Identities Across All `a · b = 12` Factorizations**:
 Over any field `K` with `q ≠ 0` and `q - q⁻¹ ≠ 0`, the gaps among `[3]_q [4]_q`, `[2]_q [6]_q`,
@@ -123,14 +126,20 @@ theorem twelve_factorizations_cyclotomic_gaps {K : Type*} [Field K] (q : K)
   obtain ⟨hb1, hb2, hb3, hb4, hb6⟩ := qIntBal_small_laurent q hq hqdiff
   refine ⟨?_, ?_⟩
   · rw [hb2, hb3, hb4, hb6]
-    field_simp [hq]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(q + q⁻¹)*(q^3 + 2*q^2*q⁻¹ + q^2 + 2*q*q⁻¹^2 + 2*q + q⁻¹^3 + q⁻¹^2
+        + 2*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
   · apply mul_left_cancel₀ hqdiff
     have hb12 : (q - q⁻¹) * qIntBal q 12 = q ^ 12 - q⁻¹ ^ 12 := by
       rw [qIntBal_def, mul_div_cancel₀ _ hqdiff]
     rw [hb1, one_mul, mul_sub, hb12, hb2, hb3, hb4, hb6]
-    field_simp [hq]
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(q - q⁻¹)*(q + q⁻¹)*(3*q^7 + q^6*q⁻¹^2 - 2*q^6*q⁻¹ + 4*q^6 - q^5*q⁻¹^3
+        + 3*q^5*q⁻¹^2 - 2*q^5*q⁻¹ + 5*q^5 + 2*q^4*q⁻¹^4 + 8*q^4*q⁻¹^2 - 2*q^4*q⁻¹
+        + 7*q^4 - q^3*q⁻¹^5 - 6*q^3*q⁻¹^3 + 3*q^3*q⁻¹^2 - 3*q^3*q⁻¹ + 5*q^3 + q^2*q⁻¹^6
+        + 3*q^2*q⁻¹^5 + 8*q^2*q⁻¹^4 + 3*q^2*q⁻¹^3 + 10*q^2*q⁻¹^2 + q^2*q⁻¹
+        + 6*q^2 - 2*q*q⁻¹^6 - 2*q*q⁻¹^5 - 2*q*q⁻¹^4 - 3*q*q⁻¹^3 + q*q⁻¹^2 + 2*q + 3*q⁻¹^7
+        + 4*q⁻¹^6 + 5*q⁻¹^5 + 7*q⁻¹^4 + 5*q⁻¹^3 + 6*q⁻¹^2 + 2*q⁻¹ + 2)) * (mul_inv_cancel₀ hq)
 
 end QuantumDimensionCharacterization
 
@@ -192,8 +201,8 @@ theorem dashen_equal_em_shift_identity {K : Type*} [Field K]
     (R₀ m₀_sq dEM : K) (hden : m₀_sq + dEM ≠ 0) :
     (R₀ * m₀_sq + dEM) / (m₀_sq + dEM) - R₀ =
       -((R₀ - 1) * dEM) / (m₀_sq + dEM) := by
-  field_simp [hden]
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (R₀) * (mul_inv_cancel₀ hden)
 
 end ChiralAndDashenIdentities
 
