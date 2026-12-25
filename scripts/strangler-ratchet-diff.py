@@ -62,7 +62,11 @@ def ratchets() -> dict:
 # result-completeness ratchet reads every folio block (.ts/.md/.lean/.qa.json)
 # and the block-QA attestation store (2026-12-15).
 TREE = ["folio", "scripts", "docs/audits", "test/results/block-qa",
-        "test/attestations/block-qa"]
+        "test/attestations/block-qa",
+        # nonexact-compute-audit.py scans python under computations/, qou-mass/,
+        # tools/ and rust under crates/. Without them the base had no python
+        # files, so every head finding read as NEW on every PR (2026-12-25).
+        "computations", "qou-mass", "tools", "crates"]
 
 FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
 COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
@@ -159,7 +163,7 @@ def _prune_stale_base_caches(
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
     tmp_dir = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
-    cache_name = f"strangler-ratchet-base-v4-{sha[:12]}"
+    cache_name = f"strangler-ratchet-base-v5-{sha[:12]}"
     cache = tmp_dir / cache_name
     if (cache / ".done").exists():
         return cache
@@ -288,9 +292,9 @@ def selftest() -> int:
     assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
     with tempfile.TemporaryDirectory() as td:
         tdp = Path(td)
-        stale_dir = tdp / "strangler-ratchet-base-v4-000000000000"
-        fresh_dir = tdp / "strangler-ratchet-base-v4-111111111111"
-        keep_dir = tdp / "strangler-ratchet-base-v4-222222222222"
+        stale_dir = tdp / "strangler-ratchet-base-v5-000000000000"
+        fresh_dir = tdp / "strangler-ratchet-base-v5-111111111111"
+        keep_dir = tdp / "strangler-ratchet-base-v5-222222222222"
         for d in (stale_dir, fresh_dir, keep_dir):
             d.mkdir()
             (d / ".done").write_text("ok")
