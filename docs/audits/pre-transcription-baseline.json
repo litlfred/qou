@@ -4351,6 +4351,9 @@
   "QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean": {
    "stage": 3
   },
+  "QOU/StandardModel/RankTwoColourJunction/NineProductCrossings.lean": {
+   "stage": 3
+  },
   "QOU/StandardModel/RankTwoColourJunction/RankOneSplit.lean": {
    "stage": 4
   },
