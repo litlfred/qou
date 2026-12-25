@@ -172,7 +172,6 @@ theorem three_blockEntry_independent_p21
           + c * blockEntry p21 ⟨1, by rw [seminormalDim_p21]; omega⟩
               ⟨0, by rw [seminormalDim_p21]; omega⟩ x = 0) :
     a = 0 ∧ b = 0 ∧ c = 0 := by
-  classical
   set i0 : Fin (seminormalDim p21) := ⟨0, by rw [seminormalDim_p21]; omega⟩
   set i1 : Fin (seminormalDim p21) := ⟨1, by rw [seminormalDim_p21]; omega⟩
   have hne : i0 ≠ i1 := by simp [i0, i1, Fin.ext_iff]

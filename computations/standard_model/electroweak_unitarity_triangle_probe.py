@@ -381,8 +381,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # ── 1. Zero-fit Bring-Schwinger alpha_EM(0; q_0), N_v(q_0), M_W(q_0), M_Z(q_0) ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_form_b = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
     delta_b3 = mp.zeta(3) - mp.polylog(3, qi0 ** 2)
     c3_bloch = h_hab * (delta_b3 / (eight * pi)) - h_hab * (h0 ** 2)
@@ -393,8 +394,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     a2pi = alpha_em_form_b / (two * pi)
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = _solve_real_cubic_closed_form(
-        (hbar_q0 ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     n_v = one / alpha_v
     v_weak_mev = n_v * m_p_cal_mev
@@ -1016,6 +1018,22 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (2026-12-25): published PDG 2024 & Hardy-Towner 2020 electroweak/CKM benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+                "benchmarks": {
+                    "V_ud": {"value": "0.97367", "uncertainty": "0.00032", "unit": "dimensionless", "citation": "PDG 2024 / Hardy & Towner (2020) PRC 102"},
+                    "V_us": {"value": "0.22431", "uncertainty": "0.00085", "unit": "dimensionless", "citation": "PDG 2024"},
+                    "V_cb": {"value": "0.0411", "uncertainty": "0.0012", "unit": "dimensionless", "citation": "PDG 2024 / HFLAV 2024"},
+                    "V_ub": {"value": "0.00382", "uncertainty": "0.00020", "unit": "dimensionless", "citation": "PDG 2024 / HFLAV 2024"},
+                    "Ft_superallowed_s": {"value": "3072.24", "uncertainty": "1.85", "unit": "s", "citation": "Hardy & Towner (2020) PRC 102, 045501"},
+                    "tau_neutron_s": {"value": "878.4", "uncertainty": "0.5", "unit": "s", "citation": "PDG 2024"},
+                    "sin2_thetaW_MSbar_MZ": {"value": "0.23122", "uncertainty": "0.00004", "unit": "dimensionless", "citation": "PDG 2024 / LEP-SLD"},
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)}")
     return 0

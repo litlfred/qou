@@ -15,6 +15,7 @@
       "_precision",
       "binding_K_direct",
       "canonical_mass",
+      "certified_cut",
       "codata_2022_source",
       "codata_constants",
       "derived_masses",
@@ -43,8 +44,10 @@
       },
       "canonical_mass": {
         "description": "absolute nucleon mass (m_p, m_n)",
-        "modules": 13,
-        "unresolved": [],
+        "modules": 14,
+        "unresolved": [
+          "flint"
+        ],
         "untraceable": []
       },
       "meson_mass_from_hecke": {
@@ -55,7 +58,7 @@
       },
       "per_observable_100x_status": {
         "description": "the L2 dashboard \u2014 all seven scored observables",
-        "modules": 16,
+        "modules": 17,
         "unresolved": [
           "flint"
         ],
@@ -76,6 +79,15 @@
         "modules": 2,
         "unresolved": [],
         "untraceable": [
+          {
+            "module": "qbeta_t4_stokes3_crux_probe",
+            "line": 35,
+            "value": 70,
+            "assigned_to": null,
+            "class": "UNTRACEABLE",
+            "verdict": null,
+            "source": "mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)"
+          },
           {
             "adjudicated_free": "A_omega = 3 is the GGM literature value of a Stokes datum, imported rather than derived. QOU/QBeta/AfreeThetaConstraint.lean proves (sorry-free) that the T4/T5 channel has two anchor equations in three unknowns, so A_omega is a genuine free parameter pinned only by a one-sided A >= 2.05; ratio_attained constructs an admissible A for every target ratio. It is NOT a rep dimension, group order, exponent or index, so the small-int whitelist must not wave it through.",
             "module": "qbeta_t4_stokes3_crux_probe",
@@ -108,11 +120,11 @@
       }
     },
     "counts": {
-      "modules": 19,
+      "modules": 20,
       "unresolved_imports": 1,
-      "unit_or_structural_floats": 28,
+      "unit_or_structural_floats": 15,
       "adjudicated_legit": 0,
-      "untraceable": 4
+      "untraceable": 5
     },
     "untraceable": [
       {
@@ -123,6 +135,15 @@
         "class": "UNTRACEABLE",
         "verdict": null,
         "source": "T = 137 + mp.mpf(2) / (3 * mp.pi)"
+      },
+      {
+        "module": "qbeta_t4_stokes3_crux_probe",
+        "line": 35,
+        "value": 70,
+        "assigned_to": null,
+        "class": "UNTRACEABLE",
+        "verdict": null,
+        "source": "mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)"
       },
       {
         "adjudicated_free": "A_omega = 3 is the GGM literature value of a Stokes datum, imported rather than derived. QOU/QBeta/AfreeThetaConstraint.lean proves (sorry-free) that the T4/T5 channel has two anchor equations in three unknowns, so A_omega is a genuine free parameter pinned only by a one-sided A >= 2.05; ratio_attained constructs an admissible A for every target ratio. It is NOT a rep dimension, group order, exponent or index, so the small-int whitelist must not wave it through.",
@@ -157,10 +178,10 @@
   },
   "scriptFile": "no_free_parameter_certificate.py",
   "scriptHash": "6f926bb1a47c",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
-  "commitSha": "cd5c338782a6471cda22c6915341cbbc469e31a9",
+  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
+  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
   "engine": "python",
-  "computedAt": "2026-12-06T14:54:49.099106+00:00",
+  "computedAt": "2026-12-19T16:31:05.639744+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

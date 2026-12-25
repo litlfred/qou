@@ -2,7 +2,9 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import QOU.BraidsAndKnots.QSubstrate
 
 /-!
 # Pimsner–Popa constant of `TL₆ ⊂ TL₉` and the three-body gap
@@ -27,8 +29,8 @@ conditional expectation.
   `ε = κ/(κ+m₀)`, `κ = κ'/λ`, gives a fully confined mixture, so
   `g* - g_chain ≤ κ (c₀ - g_chain)/(κ + m₀)`.
 
-The Pimsner–Popa inequality itself enters only as the named hypothesis
-`PimsnerPopaIneq`; everything else is proved.
+The Pimsner–Popa inequality enters part (B) as the hypothesis `PimsnerPopaIneq`. It is proved
+for `TL₆ ⊂ TL₉` with `λ = δ⁻⁶` in `QOU.Confinement.PimsnerPopaTL`.
 -/
 
 namespace QOU.Confinement.PimsnerPopaGap
@@ -94,23 +96,80 @@ live blocks of `H₉`. Away from the boundary these are the three-step path sums
 two-row Young graph; at the boundary they exceed the path sums. -/
 theorem cube_10 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 10 q = qInt 7 q + 3 * qInt 9 q + 3 * qInt 11 q + qInt 13 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (3*q^10 + 3*q^9*q⁻¹ + q^8*q⁻¹^2 + 6*q^8 + 4*q^7*q⁻¹ + q^6*q⁻¹^2 + 7*q^6
+      + 4*q^5*q⁻¹ + q^4*q⁻¹^2 + 7*q^4 + 4*q^3*q⁻¹ + q^2*q⁻¹^8 + q^2*q⁻¹^6 + q^2*q⁻¹^4
+      + 2*q^2*q⁻¹^2 + 8*q^2 + 3*q*q⁻¹^9 + 4*q*q⁻¹^7 + 4*q*q⁻¹^5 + 4*q*q⁻¹^3 + 8*q*q⁻¹ + 3*q⁻¹^10
+      + 6*q⁻¹^8 + 7*q⁻¹^6 + 7*q⁻¹^4 + 8*q⁻¹^2 + 8) * e
 
 theorem cube_8 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 8 q = qInt 5 q + 3 * qInt 7 q + 3 * qInt 9 q + qInt 11 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (3*q^8 + 3*q^7*q⁻¹ + q^6*q⁻¹^2 + 6*q^6 + 4*q^5*q⁻¹ + q^4*q⁻¹^2 + 7*q^4
+      + 4*q^3*q⁻¹ + q^2*q⁻¹^6 + q^2*q⁻¹^4 + 2*q^2*q⁻¹^2 + 8*q^2 + 3*q*q⁻¹^7 + 4*q*q⁻¹^5
+      + 4*q*q⁻¹^3 + 8*q*q⁻¹ + 3*q⁻¹^8 + 6*q⁻¹^6 + 7*q⁻¹^4 + 8*q⁻¹^2 + 8) * e
 
 theorem cube_6 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 6 q = qInt 3 q + 3 * qInt 5 q + 3 * qInt 7 q + qInt 9 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (3*q^6 + 3*q^5*q⁻¹ + q^4*q⁻¹^2 + 6*q^4 + 4*q^3*q⁻¹ + q^2*q⁻¹^4
+      + 2*q^2*q⁻¹^2 + 8*q^2 + 3*q*q⁻¹^5 + 4*q*q⁻¹^3 + 8*q*q⁻¹ + 3*q⁻¹^6 + 6*q⁻¹^4 + 8*q⁻¹^2 + 8) * e
 
 theorem cube_4 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 4 q = qInt 1 q + 3 * qInt 3 q + 3 * qInt 5 q + qInt 7 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (3*q^4 + 3*q^3*q⁻¹ + 2*q^2*q⁻¹^2 + 7*q^2 + 3*q*q⁻¹^3 + 8*q*q⁻¹ + 3*q⁻¹^4
+      + 7*q⁻¹^2 + 8) * e
 
 theorem cube_2 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 2 q = 2 * qInt 1 q + 3 * qInt 3 q + qInt 5 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (2*(2*q^2 + 3*q*q⁻¹ + 2*q⁻¹^2 + 3)) * e
+
+/-- **The Jones traces are compatible**: `Σ_l a_kl [λ_l] = δ³ [μ_k]`, that is
+`s_k = Σ_l a_kl t_l`. -/
+theorem embed_trace (q : ℝ) (hq : q ≠ 0) (k : Small) :
+    ∑ l, (embed k l : ℝ) * qInt (bigIdx l) q = delta q ^ 3 * qInt (smallIdx k) q := by
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  fin_cases k <;>
+    simp [embed, bigIdx, smallIdx, delta, qInt, Fin.sum_univ_succ, Finset.sum_range_succ] <;>
+    norm_num [_root_.zpow_neg, zpow_ofNat] <;>
+    try simp only [← _root_.inv_pow]
+  · linear_combination (-3*q^7 - 3*q^6*q⁻¹ - q^5*q⁻¹^2 - 6*q^5 - 4*q^4*q⁻¹ - q^3*q⁻¹^2 - 7*q^3 -
+      q^2*q⁻¹^5 - q^2*q⁻¹^3 - 5*q^2*q⁻¹ - 3*q*q⁻¹^6 - 4*q*q⁻¹^4 - 5*q*q⁻¹^2 - 8*q - 3*q⁻¹^7 -
+      6*q⁻¹^5 - 7*q⁻¹^3 - 8*q⁻¹) * e
+  · linear_combination (-3*q^5 - 3*q^4*q⁻¹ - q^3*q⁻¹^2 - 6*q^3 - q^2*q⁻¹^3 - 5*q^2*q⁻¹ - 3*q*q⁻¹^4
+      - 5*q*q⁻¹^2 - 8*q - 3*q⁻¹^5 - 6*q⁻¹^3 - 8*q⁻¹) * e
+  · linear_combination (-3*q^3 - 4*q^2*q⁻¹ - 4*q*q⁻¹^2 - 7*q - 3*q⁻¹^3 - 7*q⁻¹) * e
+  · linear_combination (-3*q - 3*q⁻¹) * e
+
+/-- The weights `t_λ/s_μ` of the trace-preserving conditional expectation `TL₉ → TL₆`. -/
+noncomputable def jonesWeight (q : ℝ) (k : Small) (l : Big) : ℝ :=
+  qInt (bigIdx l) q / (delta q ^ 3 * qInt (smallIdx k) q)
+
+/-- The weights of each block of `TL₆` sum to `1`: the conditional expectation is unital. -/
+theorem jonesWeight_unital {q : ℝ} (hq : 0 < q) (k : Small) :
+    ∑ l, (embed k l : ℝ) * jonesWeight q k l = 1 := by
+  have hd : 0 < delta q := qInt_pos (by norm_num) hq
+  have hs : 0 < qInt (smallIdx k) q := qInt_pos (by fin_cases k <;> decide) hq
+  have h := embed_trace q hq.ne' k
+  simp only [jonesWeight, ← mul_div_assoc, ← Finset.sum_div, h]
+  exact div_self (by positivity)
 
 /-- `ppColumn` written out, block by block. -/
 theorem ppColumn_explicit (q : ℝ) :
@@ -214,7 +273,8 @@ theorem ppIndex_eq (q : ℝ) (hq : 0 < q) :
 theorem ppConst_closed (q : ℝ) (hq : 0 < q) :
     (delta q ^ 6)⁻¹ = q ^ 6 / (q ^ 2 + 1) ^ 6 := by
   rw [delta_eq q]
-  have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq.ne']; linear_combination mul_inv_cancel₀ hq.ne'
   rw [this, div_pow, inv_div]
 
 end Constant
@@ -225,39 +285,79 @@ section Repair
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Pimsner–Popa inequality** (named hypothesis). `E(Z) - λ Z ⪰ 0` for every `Z ⪰ 0`.
+/-- **Pimsner–Popa inequality.** `E(Z) - λ Z ⪰ 0` for every `Z ⪰ 0` in the large algebra `M`
+(the block-diagonal matrices), on which the conditional expectation `E` is defined.
 
 Cited result: pimsner-popa-1986 Theorem 6.1 (p. 93) together with Proposition 2.1 / the
 definition of `λ(M,N)` (p. 63): for `N ⊂ M` finite dimensional with faithful trace,
 the best constant is `λ(M,N) = (max_l Σ_k min(a_kl, n_k) s_k / t_l)⁻¹`. Instantiated at
-`TL₆ ⊂ TL₉` with the Jones trace, `ppIndex_eq` evaluates it to `δ⁻⁶`. -/
-def PimsnerPopaIneq (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) (lam : ℝ) : Prop :=
-  ∀ Z : Matrix n n ℝ, Z.PosSemidef → (E Z - lam • Z).PosSemidef
+`TL₆ ⊂ TL₉` with the Jones trace, `ppIndex_eq` evaluates it to `δ⁻⁶`.
+
+Proved, with that constant, for every inclusion of finite-dimensional algebras with a trace
+(`MathlibExt.PimsnerPopa.condExp_ge_smul`) and for `TL₆ ⊂ TL₉`
+(`QOU.Confinement.PimsnerPopaTL.pimsnerPopaIneq_TL`). -/
+def PimsnerPopaIneq (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ)
+    (M : Set (Matrix n n ℝ)) (lam : ℝ) : Prop :=
+  ∀ Z ∈ M, Z.PosSemidef → (E Z - lam • Z).PosSemidef
+
+/-- The Pimsner–Popa inequality from its form with quadratic forms written out. -/
+theorem pimsnerPopaIneq_of_forms {E M} {lam : ℝ}
+    (h : ∀ Z ∈ M, (∀ p q, Z q p = Z p q) → (∀ y : n → ℝ, 0 ≤ ∑ p, ∑ q, y p * y q * Z p q) →
+      (∀ p q, E Z q p - lam * Z q p = E Z p q - lam * Z p q) ∧
+      ∀ y : n → ℝ, 0 ≤ ∑ p, ∑ q, y p * y q * (E Z p q - lam * Z p q)) :
+    PimsnerPopaIneq (n := n) E M lam := by
+  intro Z hZ hpos
+  have hform : ∀ y : n → ℝ, star y ⬝ᵥ Z *ᵥ y = ∑ p, ∑ q, y p * y q * Z p q := fun y => by
+    simp only [dotProduct, mulVec, star_trivial, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
+  obtain ⟨h1, h2⟩ := h Z hZ (fun p q => by simpa using hpos.1.apply p q)
+    fun y => (hform y).symm ▸ hpos.2 y
+  refine ⟨by ext p q; simpa using h1 p q, fun y => (h2 y).trans (le_of_eq ?_)⟩
+  simp only [dotProduct, mulVec, star_trivial, Finset.mul_sum, sub_apply, smul_apply, smul_eq_mul]
+  exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
+
+/-- The Pimsner–Popa inequality tested on a rank-one matrix `ξ ξᵀ` and a vector `y`. -/
+theorem PimsnerPopaIneq.form_rankOne {E M} {lam : ℝ} (h : PimsnerPopaIneq (n := n) E M lam)
+    (ξ y : n → ℝ) (hξ : (fun p q => ξ p * ξ q) ∈ M) :
+    lam * (∑ p, ξ p * y p) ^ 2 ≤ ∑ p, ∑ q, y p * y q * E (fun p q => ξ p * ξ q) p q := by
+  have hform : ∀ v : n → ℝ, v ⬝ᵥ (fun p q => ξ p * ξ q) *ᵥ v = (∑ p, ξ p * v p) ^ 2 := fun v => by
+    rw [sq, Finset.sum_mul_sum]
+    simp only [dotProduct, mulVec, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
+  have hpos : PosSemidef (fun p q => ξ p * ξ q) :=
+    ⟨by ext p q; simp [conjTranspose_apply, mul_comm], fun v => by
+      rw [star_trivial, hform]; positivity⟩
+  have h2 := (h _ hξ hpos).2 y
+  rw [star_trivial, sub_mulVec, dotProduct_sub, smul_mulVec, dotProduct_smul, hform,
+    smul_eq_mul, sub_nonneg] at h2
+  refine h2.trans (le_of_eq ?_)
+  simp only [dotProduct, mulVec, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
 
 lemma posSemidef_smul_one {c : ℝ} (hc : 0 ≤ c) : (c • (1 : Matrix n n ℝ)).PosSemidef :=
   PosSemidef.one.smul hc
 
 /-- **Negative part is controlled through the subalgebra.** If `E(X) ⪰ 0`,
-`X = Xp - Xm` with `Xp, Xm ⪰ 0`, `κ' - E(Xp) ⪰ 0`, and the Pimsner–Popa inequality
+`X = Xp - Xm` with `Xp, Xm ⪰ 0`, `Xm ∈ M`, `κ' - E(Xp) ⪰ 0`, and the Pimsner–Popa inequality
 holds with constant `λ > 0`, then `X + (κ'/λ) ⪰ 0`. -/
 theorem neg_part_bound (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' : ℝ}
-    (hlam : 0 < lam) (hPP : PimsnerPopaIneq E lam)
+    {M : Set _} (hlam : 0 < lam) (hPP : PimsnerPopaIneq E M lam)
     {X Xp Xm : Matrix n n ℝ} (hX : X = Xp - Xm) (hp : Xp.PosSemidef) (hm : Xm.PosSemidef)
+    (hmM : Xm ∈ M)
     (hEX : (E X).PosSemidef) (hκ : (κ' • (1 : Matrix n n ℝ) - E Xp).PosSemidef) :
     (X + (κ' / lam) • (1 : Matrix n n ℝ)).PosSemidef := by
   have hinv : 0 ≤ lam⁻¹ := inv_nonneg.mpr hlam.le
   have h1 := hκ.smul hinv
   have h2 := hEX.smul hinv
-  have h3 := (hPP Xm hm).smul hinv
+  have h3 := (hPP Xm hmM hm).smul hinv
   have hsum := ((hp.add h1).add h2).add h3
   convert hsum using 1
   have hEp : E Xp = E X + E Xm := by rw [hX, map_sub]; abel
   rw [hEp, hX]
-  have hl : lam ≠ 0 := hlam.ne'
+  have e : lam * lam⁻¹ = 1 := mul_inv_cancel₀ hlam.ne'
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul]
-  field_simp
-  ring
+  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  linear_combination (Xm i j) * e
 
 /-- **Repair by mixing in a strictly confined state.** If `X + κ ⪰ 0` and
 `S₀ - m₀ ⪰ 0` with `m₀ > 0`, `κ ≥ 0`, then with `ε = κ/(κ+m₀)` the mixture
@@ -271,10 +371,11 @@ theorem repair_posSemidef {X S₀ : Matrix n n ℝ} {κ m₀ : ℝ} (hκ : 0 ≤
   have hb : 0 ≤ κ / (κ + m₀) := div_nonneg hκ hpos.le
   have hsum := (hX.smul ha).add (hS.smul hb)
   convert hsum using 1
+  set D := κ + m₀ with hD
+  have e : D * D⁻¹ = 1 := mul_inv_cancel₀ hpos.ne'
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul]
-  field_simp
-  ring
+  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  linear_combination (-(X i j)) * e + (X i j * D⁻¹) * hD
 
 /-- **The cost bound.** Mixing a chain-optimal mixture of cost `g_chain` with a state of
 cost `c₀ ≥ g_chain` at weight `ε = κ/(κ+m₀)` costs
@@ -285,7 +386,8 @@ theorem gap_bound {gstar gchain c₀ κ m₀ : ℝ} (hκ : 0 ≤ κ) (hm : 0 < m
     gstar - gchain ≤ κ * (c₀ - gchain) / (κ + m₀) := by
   have hpos : 0 < κ + m₀ := by linarith
   have : (1 - κ / (κ + m₀)) * gchain + (κ / (κ + m₀)) * c₀ - gchain
-      = κ * (c₀ - gchain) / (κ + m₀) := by field_simp; ring
+      = κ * (c₀ - gchain) / (κ + m₀) := by
+    simp only [div_eq_mul_inv]; ring
   linarith
 
 /-- The bound never exceeds the trivial bound `c₀ - g_chain` (use `s₀` alone). -/
@@ -306,14 +408,16 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- **Pimsner–Popa repair bound, assembled.** Let `X` be the chain-optimal mixture's
 full matrix (block-diagonal over the live `H₉` blocks), `E` the conditional expectation
 onto one adjacent pair, with `E(X) ⪰ 0` (the chain constraint). Suppose the
-Pimsner–Popa inequality holds with constant `λ`, `X = Xp - Xm` with `Xp, Xm ⪰ 0`,
+Pimsner–Popa inequality holds with constant `λ` on `M`, `X = Xp - Xm` with `Xp, Xm ⪰ 0`,
+`Xm ∈ M`,
 `E(Xp) ⪯ κ'`, and the strictly confined state has `S₀ ⪰ m₀ > 0` and cost `c₀`.
 If every PSD mixture `(1-ε)X + εS₀` with `ε ∈ [0,1]` has cost at least `g*`
 (`hmin`: this is what `g*` being the minimum of the full test means), then
 `g* - g_chain ≤ (κ'/λ)(c₀ - g_chain)/(κ'/λ + m₀)`. -/
 theorem gap_bound_of_PP (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' m₀ gstar gchain c₀ : ℝ}
-    (hlam : 0 < lam) (hPP : PimsnerPopaIneq E lam)
+    {M : Set _} (hlam : 0 < lam) (hPP : PimsnerPopaIneq E M lam)
     {X Xp Xm S₀ : Matrix n n ℝ} (hX : X = Xp - Xm) (hp : Xp.PosSemidef) (hm : Xm.PosSemidef)
+    (hmM : Xm ∈ M)
     (hEX : (E X).PosSemidef) (hκ' : 0 ≤ κ')
     (hκ : (κ' • (1 : Matrix n n ℝ) - E Xp).PosSemidef)
     (hm₀ : 0 < m₀) (hS : (S₀ - m₀ • (1 : Matrix n n ℝ)).PosSemidef)
@@ -321,7 +425,7 @@ theorem gap_bound_of_PP (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ'
       gstar ≤ (1 - ε) * gchain + ε * c₀) :
     gstar - gchain ≤ (κ' / lam) * (c₀ - gchain) / (κ' / lam + m₀) := by
   have hk : 0 ≤ κ' / lam := div_nonneg hκ' hlam.le
-  have hXb := neg_part_bound E hlam hPP hX hp hm hEX hκ
+  have hXb := neg_part_bound E hlam hPP hX hp hm hmM hEX hκ
   have hrep := repair_posSemidef hk hm₀ hXb hS
   have hpos : 0 < κ' / lam + m₀ := by linarith
   have he0 : 0 ≤ κ' / lam / (κ' / lam + m₀) := div_nonneg hk hpos.le
@@ -329,15 +433,15 @@ theorem gap_bound_of_PP (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ'
     rw [div_le_one hpos]; linarith
   exact gap_bound hk hm₀ (hmin _ he0 he1 hrep)
 
-/-- The proton pin `q₀`, read as an exact decimal. -/
-noncomputable def qPin : ℝ := 1.1099785827513808075916690956107688798744991218736
+/-- The proton pin `q₀`. One home for the q₀ literal (Carl's card 2026-12-11, "One home, others reference it"): the value lives only in `QOU.HeckeAlgebra.QSubstrate.q_0`; this name points at it. -/
+noncomputable def qPin : ℝ := QOU.HeckeAlgebra.QSubstrate.q_0
 
 /-- `δ(q₀)⁶ < 66.121`, so `λ(q₀) = δ(q₀)⁻⁶ > 1/66.121`. (`δ(q₀)⁶ = 66.12090429…`.) -/
 theorem delta_pin_pow6_lt : delta qPin ^ 6 < 66.121 := by
-  rw [delta_eq]; unfold qPin; norm_num
+  rw [delta_eq]; unfold qPin QOU.HeckeAlgebra.QSubstrate.q_0; norm_num
 
 theorem delta_pin_pow6_pos : 0 < delta qPin ^ 6 := by
-  have := qInt_pos (n := 2) (by norm_num) (show (0 : ℝ) < qPin by unfold qPin; norm_num)
+  have := qInt_pos (n := 2) (by norm_num) (show (0 : ℝ) < qPin by unfold qPin QOU.HeckeAlgebra.QSubstrate.q_0; norm_num)
   unfold delta; positivity
 
 /-- Monotonicity of the bound `κ (c - g)/(κ + m)` in `κ` (up), `m` (down) and `c - g` (up). -/

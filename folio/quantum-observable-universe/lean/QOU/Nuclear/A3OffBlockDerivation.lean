@@ -121,23 +121,20 @@ Markov weights `w_{(3)}, w_{(1,1,1)}` — which are `q↔q⁻¹` bar-conjugate (
 
 /-- Character of the trivial (symmetric) 1-dim rep on the Borromean braid
     `β = (σ₁σ₂⁻¹)³`, `σᵢ ↦ q`: `(q·q⁻¹)³ = 1`. -/
-theorem trivChar_borromean {R : Type*} [Field R] (q : R) (hq : q ≠ 0) :
-    (q * q⁻¹) ^ 3 = 1 := by
-  rw [mul_inv_cancel₀ hq, one_pow]
+theorem trivChar_borromean {R : Type*} [CommRing R] (q : Rˣ) :
+    ((q : R) * (↑q⁻¹ : R)) ^ 3 = 1 := by
+  rw [q.mul_inv, one_pow]
 
 /-- Character of the sign (antisymmetric) 1-dim rep on the Borromean braid,
-    `σᵢ ↦ −q⁻¹`: `((−q⁻¹)·(−q⁻¹)⁻¹)³ = 1`. -/
-theorem signChar_borromean {R : Type*} [Field R] (q : R) (hq : q ≠ 0) :
-    ((-q⁻¹) * (-q⁻¹)⁻¹) ^ 3 = 1 := by
-  rw [mul_inv_cancel₀ (neg_ne_zero.mpr (inv_ne_zero hq)), one_pow]
+    `σᵢ ↦ −q⁻¹`: `((−q⁻¹)·(−q))³ = 1`. -/
+theorem signChar_borromean {R : Type*} [CommRing R] (q : Rˣ) :
+    ((-(↑q⁻¹ : R)) * (-(q : R))) ^ 3 = 1 := by
+  rw [neg_mul_neg, q.inv_mul, one_pow]
 
-/-- **The two transpose-paired 1-dim blocks carry the SAME Borromean character.**  So
-    `m_{(3)}` and `m_{(1,1,1)}` differ only by their Markov weights: the off-block
-    `B = (m_{(3)} − m_{(1,1,1)})/2` is `(w_{(3)} − w_{(1,1,1)})/2`, a pure *weight*
-    difference (bar-odd, Part 5). -/
-theorem borromean_chars_equal {R : Type*} [Field R] (q : R) (hq : q ≠ 0) :
-    (q * q⁻¹) ^ 3 = ((-q⁻¹) * (-q⁻¹)⁻¹) ^ 3 := by
-  rw [trivChar_borromean q hq, signChar_borromean q hq]
+/-- **The two transpose-paired 1-dim blocks carry the SAME Borromean character.** -/
+theorem borromean_chars_equal {R : Type*} [CommRing R] (q : Rˣ) :
+    ((q : R) * (↑q⁻¹ : R)) ^ 3 = ((-(↑q⁻¹ : R)) * (-(q : R))) ^ 3 := by
+  rw [trivChar_borromean q, signChar_borromean q]
 
 /-! ### Part 2 — the derived off-blocks (transpose-eigenbasis rotation of the
 self-adjoint mass endomorphism). -/
@@ -150,63 +147,48 @@ self-adjoint mass endomorphism). -/
     transpose-fixed and decouples from the off-block.)  `a = m_{(3)}`, `b = m_{(1,1,1)}`
     are the branching block contributions — the derivation fixes `B`; it is NOT free
     (contrast Route 2). -/
-def offBlock {R : Type*} [Field R] (a b : R) : R := a - b
+def offBlock {R : Type*} [CommRing R] (a b : R) : R := a - b
 
 /-- Odd diagonal super-block `D` (physical `D = (a+b)/2`; the `/2` cancels in the ratio,
     so `oddDiag a b = a + b`), coincident with the even `e₊` `(2,2)`-entry `A` under the
     symmetric rotation. -/
-def oddDiag {R : Type*} [Field R] (a b : R) : R := a + b
+def oddDiag {R : Type*} [CommRing R] (a b : R) : R := a + b
 
-/-- The Berezinian cross-term `t = B·D⁻¹·C` assembled from the derived branching
-    off-blocks (`B = C = offBlock`, `D = oddDiag`), in the `/2`-cancelled normalization. -/
-def crossTerm {R : Type*} [Field R] (a b : R) : R :=
-  offBlock a b * (oddDiag a b)⁻¹ * offBlock a b
+/-- The Berezinian cross-term `t = B·D⁻¹·C` over `[CommRing R]` (`u : Rˣ` witnessing `a + b`). -/
+def crossTerm {R : Type*} [CommRing R] (a b : R) (u : Rˣ) : R :=
+  offBlock a b * (↑u⁻¹ : R) * offBlock a b
 
-/-- The even-face magnitude factor `(A − t)/A` on the bar-even mass/C1 (`e₊`) face,
-    where `A = D = oddDiag` is the even `(2,2)`-entry: the factor by which the full
-    Berezinian face rescales the naive block-diagonal single-trace value.  The `/2`
-    normalization cancels in `(A − t)/A`, so this factor is normalization-independent. -/
-def magnitudeFactor {R : Type*} [Field R] (a b : R) : R :=
-  (oddDiag a b - crossTerm a b) / oddDiag a b
+/-- The even-face magnitude factor `(A − t) · A⁻¹` over `[CommRing R]`. -/
+def magnitudeFactor {R : Type*} [CommRing R] (a b : R) (u : Rˣ) : R :=
+  (oddDiag a b - crossTerm a b u) * (↑u⁻¹ : R)
 
-/-- **The derived even-face factor is `1 − ((a−b)/(a+b))²` (sorry-free).**  Pure
-    Schur-complement algebra: `t = (a−b)²/(a+b)`, `A = a+b`, so
-    `(A − t)/A = 1 − ((a−b)/(a+b))²` (the physical `/2` normalization cancels).  This is
-    the *derivation's* output — the off-block is pinned, the factor is a fixed function
-    of the two branching block values. -/
-theorem magnitudeFactor_eq {R : Type*} [Field R] (a b : R) (hab : a + b ≠ 0) :
-    magnitudeFactor a b = 1 - ((a - b) / (a + b)) ^ 2 := by
+/-- **The derived even-face factor is `1 − ((a−b)·(a+b)⁻¹)²` (sorry-free).** -/
+theorem magnitudeFactor_eq {R : Type*} [CommRing R] (a b : R) (u : Rˣ) (hu : (u : R) = a + b) :
+    magnitudeFactor a b u = 1 - ((a - b) * (↑u⁻¹ : R)) ^ 2 := by
   unfold magnitudeFactor crossTerm offBlock oddDiag
-  field_simp
+  rw [← hu]
+  calc ((u : R) - (a - b) * (↑u⁻¹ : R) * (a - b)) * (↑u⁻¹ : R)
+      = (u : R) * (↑u⁻¹ : R) - ((a - b) * (↑u⁻¹ : R)) ^ 2 := by ring
+    _ = 1 - ((a - b) * (↑u⁻¹ : R)) ^ 2 := by rw [u.mul_inv]
 
 /-! ### Part 3 — the structural exclusion (scope-(b), invariant = square
 non-negativity). -/
 
-/-- **THE STRUCTURAL EXCLUSION (scope-(b), invariant cited: `sq_nonneg`).**  The
-    branching-derived even-face magnitude factor is `≤ 1` for ALL real diagonal blocks
-    `a, b` with `a + b ≠ 0`: it is `1` minus a real square.  The self-adjoint
-    Hecke/Wedderburn branching Schur complement is a **REDUCTION**, never a lift —
-    independent of the sign of `a+b` (the square erases it).  This is the categorical
-    content of "every single-Markov-trace ingredient is bracketed *short*": the
-    branching correction can only shrink, never enlarge, the naive value. -/
-theorem magnitudeFactor_le_one {R : Type*} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] (a b : R) (hab : a + b ≠ 0) :
-    magnitudeFactor a b ≤ 1 := by
-  rw [magnitudeFactor_eq a b hab]
-  have h := sq_nonneg ((a - b) / (a + b))
+/-- **THE STRUCTURAL EXCLUSION (scope-(b), invariant cited: `sq_nonneg`).** -/
+theorem magnitudeFactor_le_one {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (u : Rˣ) (hu : (u : R) = a + b) :
+    magnitudeFactor a b u ≤ 1 := by
+  rw [magnitudeFactor_eq a b u hu]
+  have h := sq_nonneg ((a - b) * (↑u⁻¹ : R))
   linarith
 
 /-- **The observed A=3 lift `r* ≈ 1.585 > 1` is UNREACHABLE by the branching Schur
-    complement (sorry-free).**  For any target `r > 1` — the observed `r* = μ₃/c₃`
-    and the whole Route-5 acceptance band `[1.50, 1.71]` — the branching-derived
-    magnitude factor never equals `r`.  A genuine *enhancement* is structurally outside
-    the self-adjoint branching route; the lift must come from the anti-self-adjoint
-    (GGM/Stokes) off-block the branching leaves free. -/
-theorem observed_lift_unreachable {R : Type*} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] (a b : R) (hab : a + b ≠ 0) (r : R) (hr : 1 < r) :
-    magnitudeFactor a b ≠ r := by
+    complement (sorry-free).** -/
+theorem observed_lift_unreachable {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (a b : R) (u : Rˣ) (hu : (u : R) = a + b) (r : R) (hr : 1 < r) :
+    magnitudeFactor a b u ≠ r := by
   intro h
-  have hle := magnitudeFactor_le_one a b hab
+  have hle := magnitudeFactor_le_one a b u hu
   rw [h] at hle
   linarith
 
@@ -268,17 +250,12 @@ off-block" wall. -/
     **No instance is supplied**: deriving `B_geom, C_geom` IS the open keystone;
     discharging this by *choosing* them to hit `κ_phys` would be the forbidden fit and
     is explicitly not done. -/
-class A3LiftFromDerivedOffBlock {R : Type*} [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] (σ : R →+* R) (A B_geom C_geom D_geom κ_phys : R) : Prop where
-  /-- The geometrically-derived off-blocks BREAK graded self-adjointness — they are the
-      anti-self-adjoint (GGM/Stokes) amplitude the branching leaves free.  The bar
-      involution `σ` is quantified as a genuine ring homomorphism applied to `B_geom`;
-      the self-adjoint reference value of `C_geom` is `−(σ B_geom)`. -/
+class A3LiftFromDerivedOffBlock {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] (σ : R →+* R) (A : Rˣ) (B_geom C_geom : R) (D_geom : Rˣ) (κ_phys : R) : Prop where
+  /-- The geometrically-derived off-blocks BREAK graded self-adjointness. -/
   anti_self_adjoint : C_geom ≠ -(σ B_geom)
-  /-- The derived (not fitted) off-blocks drive the even-face correction to the physical
-      **lift** `κ_phys`, which strictly EXCEEDS `1` — an enhancement provably outside the
-      self-adjoint branching route (`magnitudeFactor_le_one`). -/
+  /-- The derived (not fitted) off-blocks drive the even-face correction to `κ_phys > 1`. -/
   geom_gives_lift :
-    (A - B_geom * D_geom⁻¹ * C_geom) / A = κ_phys ∧ 1 < κ_phys
+    ((A : R) - B_geom * (↑D_geom⁻¹ : R) * C_geom) * (↑A⁻¹ : R) = κ_phys ∧ 1 < κ_phys
 
 end QOU.QBeta.A3OffBlockDerivation

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T07:50:16.648552+00:00",
-  "commitSha": "b4ce741ab7e44a02e03d4033b876ac988fff5ab0",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T15:09:07.981432+00:00",
+  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "assertions": [
     {
       "name": "extended_prescreen_completed",
@@ -14,26 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 187,
+  "durationMs": 4286,
   "computation": "q-dirac-linking-weight-extended-50dps",
   "scriptFile": "q_dirac_linking_weight_extended_50dps.py",
-  "scriptHash": "14bc1fa5816b",
-  "scriptCommitSha": "ebc21d1ae73e13c7e8e15b6c6876350fc9b0086f",
+  "scriptHash": "a56a5aff5ad3",
+  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "4d25408e46482f36"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -227,5 +228,8 @@
       "skipped_degenerate_a0": 9,
       "errored": 0
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates extended H_4 q-Dirac linking-weight variants at canonical proton anchor q_parameter",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

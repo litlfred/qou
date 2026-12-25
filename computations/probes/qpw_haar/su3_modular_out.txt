@@ -1,0 +1,44 @@
+N=4
+ideal pivots 10
+rows 22761 built in 0.3s
+modular rank 715 of 715 in 0.1s
+h(u_11 minor) mod p -> 1/21
+h(u_22 minor) mod p -> 4/21
+h(u_33 minor) mod p -> 16/21
+
+real	0m0.710s
+user	0m0.666s
+sys	0m0.041s
+N=5
+ideal pivots 55
+rows 118458 built in 2.6s
+modular rank 2002 of 2002 in 0.6s
+h(u_11 minor) mod p -> 1/21
+h(u_22 minor) mod p -> 4/21
+h(u_33 minor) mod p -> 16/21
+
+real	0m3.547s
+user	0m3.447s
+sys	0m0.092s
+N=6
+ideal pivots 220
+rows 521907 built in 17.4s
+modular rank 5005 of 5005 in 3.9s
+h(u_11 minor) mod p -> 1/21
+h(u_22 minor) mod p -> 4/21
+h(u_33 minor) mod p -> 16/21
+
+real	0m22.962s
+user	0m22.710s
+sys	0m0.220s
+N=7
+ideal pivots 715
+rows 2008680 built in 108.2s
+modular rank 11440 of 11440 in 24.8s
+h(u_11 minor) mod p -> 1/21
+h(u_22 minor) mod p -> 4/21
+h(u_33 minor) mod p -> 16/21
+
+real	2m20.959s
+user	2m19.161s
+sys	0m1.287s

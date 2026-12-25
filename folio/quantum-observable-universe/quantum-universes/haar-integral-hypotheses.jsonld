@@ -12,7 +12,7 @@
   ],
   "label": "rem:haar-integral-hypotheses",
   "kind": "remark",
-  "title": "When a Haar integral exists",
+  "title": "Existence of a Haar integral",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether"

@@ -1,0 +1,97 @@
+{
+ "K5": {
+  "local_layouts": 54,
+  "11111": {
+   "n": 120,
+   "mean_ratio": "0.0008783918408",
+   "stderr": "0.0001492",
+   "readout": {
+    "L": "10.07387767",
+    "MeV": "29.750566",
+    "ratio": "0.000878391840847"
+   },
+   "negative_layouts": 11
+  },
+  "pnpnp": {
+   "n": 120,
+   "mean_ratio": "0.0007048217489",
+   "stderr": "0.0004228",
+   "readout": {
+    "L": "10.38901351",
+    "MeV": "30.681238",
+    "ratio": "0.000704821748869"
+   },
+   "negative_layouts": 55
+  },
+  "ppnnp": {
+   "n": 120,
+   "mean_ratio": "0.0006936199206",
+   "stderr": "0.0004254",
+   "readout": {
+    "L": "10.41194684",
+    "MeV": "30.748965",
+    "ratio": "0.000693619920577"
+   },
+   "negative_layouts": 53
+  }
+ },
+ "Be8": {
+  "1": {
+   "exact": 9,
+   "ppnnppnn": {
+    "n": 9,
+    "mean_ratio": "2.897280196e-6",
+    "stderr": "6.167e-67",
+    "readout": {
+     "L": "18.25377633",
+     "MeV": "53.90776",
+     "ratio": "2.89728019616e-6"
+    },
+    "negative_layouts": 0
+   }
+  },
+  "2": {
+   "exact": 81,
+   "ppnnppnn": {
+    "n": 81,
+    "mean_ratio": "1.957828492e-6",
+    "stderr": "2.293e-6",
+    "readout": {
+     "L": "18.81482306",
+     "MeV": "55.564665",
+     "ratio": "1.95782849177e-6"
+    },
+    "negative_layouts": 35
+   }
+  },
+  "3": {
+   "sampled": 120,
+   "ppnnppnn": {
+    "n": 120,
+    "mean_ratio": "6.956630161e-7",
+    "stderr": "2.043e-6",
+    "readout": {
+     "L": "20.29600579",
+     "MeV": "59.938952",
+     "ratio": "6.95663016148e-7"
+    },
+    "negative_layouts": 59
+   }
+  },
+  "4": {
+   "sampled": 120,
+   "ppnnppnn": {
+    "n": 120,
+    "mean_ratio": "-3.837922317e-6",
+    "stderr": "2.472e-6",
+    "readout": {
+     "L": null,
+     "MeV": null,
+     "ratio": "-3.837922317e-6"
+    },
+    "negative_layouts": 61
+   }
+  }
+ },
+ "seconds": "1632"
+}

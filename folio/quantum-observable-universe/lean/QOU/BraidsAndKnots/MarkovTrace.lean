@@ -82,11 +82,11 @@ open QOU.HeckeAlgebra QOU.HeckeAlgebra.Hoefsmit QOU.HeckeAlgebra.Wedderburn
     `λ` at parameter `q`.  Axiomatised; concrete Wenzl 1988 §3
     formula is deferred to the next round of Lean port. -/
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 §3 (Jones-Markov coefficients y_λ)
-noncomputable def JonesMarkovCoefficient {K : Type*} [Field K] {n : ℕ}
+noncomputable def JonesMarkovCoefficient {K : Type*} [CommRing K] {n : ℕ}
     (lam : Nat.Partition n) (t : K) : K :=
     QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam t
 
-/-- **Identification** (Wenzl 1988 Lemma 3.2): the abstract Jones-Markov
+/-- **Identification** (Wenzl 1988 Theorem 3.6): the abstract Jones-Markov
     coefficient IS the Wenzl closed form.
 
     Definitional, hence `rfl` — `JonesMarkovCoefficient` is defined as
@@ -97,9 +97,9 @@ noncomputable def JonesMarkovCoefficient {K : Type*} [Field K] {n : ℕ}
     makes `JonesMarkovCoefficient` something other than `wenzlClosedForm`
     breaks a theorem rather than silently changing what the corpus means by
     `y_λ`. -/
--- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2
+-- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Theorem 3.6
 theorem jonesMarkovCoefficient_eq_wenzlClosedForm
-    {K : Type*} [Field K] {n : ℕ} (lam : Nat.Partition n) (t : K) :
+    {K : Type*} [CommRing K] {n : ℕ} (lam : Nat.Partition n) (t : K) :
     JonesMarkovCoefficient lam t
       = QOU.HeckeAlgebra.JonesMarkovWenzl.wenzlClosedForm lam t := rfl
 
@@ -109,11 +109,12 @@ theorem markovZ_eq_markovParameter (r : QSubstrate.SubstrateRoot) :
     QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ r.t = QSubstrate.markovParameter := by
   have h4 : r.t ^ 4 = QSubstrate.q_0 ^ 2 := by rw [← r.sq_eq]; ring
   have h6 : r.t ^ 6 = QSubstrate.q_0 ^ 3 := by rw [← r.sq_eq]; ring
-  simp only [QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ, QSubstrate.markovParameter, h4, h6]
+  simp only [QOU.HeckeAlgebra.JonesMarkovWenzl.markovZ, QSubstrate.markovParameter, h4, h6,
+    Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- The Jones-Markov coefficients `y_λ(q)` are real-valued and
     sum to 1 across partitions: `Σ_{λ ⊢ n} y_λ(q) = 1` (the
-    central-element normalisation, per Wenzl 1988 Lemma 3.2).
+    central-element normalisation, per Wenzl 1988 Theorem 3.6).
 
     Stated against an explicit `Finset` of partitions
     (`partitions_as_finset n`) since `Nat.Partition n` is a
@@ -133,7 +134,7 @@ axiom JonesMarkovCoefficient_sum_eq_one :
     (∑ lam ∈ partitions_as_finset n, JonesMarkovCoefficient lam q) = 1
 ```
 
-cited to Wenzl 1988 Lemma 3.2. **The proposition is false and the axiom is
+cited to Wenzl 1988 Theorem 3.6. **The proposition is false and the axiom is
 deleted.** Refutation:
 `QOU.HeckeAlgebra.JonesMarkovSumCounterexample.not_jonesMarkovCoefficient_sum_eq_one`
 — sorry-free, depending on no QOU axiom, and registered in
@@ -316,7 +317,7 @@ noncomputable def markovTraceOnWedderburn {n : ℕ} (r : QSubstrate.SubstrateRoo
     is defined as the decomposition of `H_n(q_0)` (see
     `Wedderburn.lean`), so `q_0` is the only `q` the statement can
     honestly mean.  Bean `qou-ck1f`. -/
--- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2 (Wenzl bridge: tr_M = Σ_λ y_λ·χ^λ)
+-- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Theorem 3.6 (Wenzl bridge: tr_M = Σ_λ y_λ·χ^λ)
 @[simp] theorem wenzlBridge {n : ℕ} (r : QSubstrate.SubstrateRoot)
     (x : WedderburnDecomposition n) :
     markovTraceOnWedderburn r x =

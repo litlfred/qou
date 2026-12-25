@@ -217,13 +217,15 @@ the hom at all: both sides are rewritten into `algebraMap _ * _` form with
 `Algebra.smul_def`, so only ring operations and `AlgHom.commutes` are used.
 Papering over the diamond with a cast would have been the wrong fix.
 
-Base ring: this section is over `[Field R]`, not brick 1's `[CommRing R]`,
+Base ring: the algebra structure on the quotient and `quotMk` are over any
+`[CommRing R]`; only the descent of the presentation is over `[Field R]`,
 because `HeckeBraidedPresentationOfRank` is itself stated over a field. That is
-the presentation class's requirement, not a strengthening chosen here; brick 1
-stays at `CommRing`/`Module`.
+the presentation class's requirement, not a strengthening chosen here.
 -/
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A]
+section AlgebraQuot
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable (tau : A →ₗ[R] R) (hcyc : ∀ x y : A, tau (x * y) = tau (y * x))
 
 /-- **The quotient is an `R`-algebra.** Centrality of `algebraMap`'s image is
@@ -254,6 +256,11 @@ inside the quotient map. -/
 theorem quotMk_apply (a : A) :
     quotMk tau hcyc a = ((traceRadicalIdeal tau hcyc).ringCon.mk' a) := rfl
 
+end AlgebraQuot
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+variable (tau : A →ₗ[R] R) (hcyc : ∀ x y : A, tau (x * y) = tau (y * x))
+
 /-- **The braided presentation descends to the quotient.**
 
 Every relation of `HeckeBraidedPresentationOfRank` holds for the images of the
@@ -277,7 +284,7 @@ above is kept as the record of what this file did not do; read it as naming an o
 question, not a live blocker. Bean `qou-s7z2`.
 -/
 theorem heckeBraidedPresentationOfRank_quot
-    (q : R) (n : ℕ) (σ : ℕ → A)
+    (q : Rˣ) (n : ℕ) (σ : ℕ → A)
     [inst : QOU.Machinery.HeckeTower.HeckeBraidedPresentationOfRank q n A σ] :
     QOU.Machinery.HeckeTower.HeckeBraidedPresentationOfRank q n
       (TraceQuot tau hcyc) (fun i => quotMk tau hcyc (σ i)) where

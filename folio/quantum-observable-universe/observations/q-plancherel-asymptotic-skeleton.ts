@@ -26,8 +26,9 @@ export default conjecture({
     "thoma-simplex",
     "partly-established",
   ],
-  uses: ["prop:wedderburn-weight-canonical", "prop:algebraic-gns-embedding", "prop:plancherel-term-7-formulation"],
+  uses: ["prop:wedderburn-weight-canonical", "prop:algebraic-gns-embedding", "conj:plancherel-term-7-formulation"],
   authorNotes: [
+    { kind: "note", date: "2026-12-23", body: "Construction history and process wording removed from the prose (bean qsb4). Former heading: \"Which weight this is, and why it changed\". Former sentences: \"So this proposition is not being restated over a new object; it is being restated over the existing fake-degree measure\"; \"each verified independently over all partitions of n ≤ 10 in the same probe. Without them the identity would be an agreement at 96 sample points; with them it is a derivation.\"; \"that family is still in production. Restating this block does not migrate …\". The two hook/content identities are Macdonald, Symmetric Functions and Hall Polynomials, I.1, Examples 2 and 3." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Molien fake-degree weight is that of `QOU.MathlibExt.MolienFakeDegreeGeneralN.molienSum`; exact-rational verification for $n = 1,\\dots,9$ ([`probes/molien_feray_meliot_bridge_probe.py`](../../../computations/probes/molien_feray_meliot_bridge_probe.py)); `molienSum_eq_qFactorial` (Lean) says $\\sum_\\lambda f^\\lambda q^{-\\kappa_\\lambda}\\dim_q(\\lambda) = [n]_q!$, and" },
     {
       kind: "refined-framing",

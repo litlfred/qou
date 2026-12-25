@@ -69,7 +69,6 @@ theorem eq_zero_of_X_pow_dvd {P : R[X]} {m : ℕ} (hdeg : P.natDegree < m)
 /-- The tail `x − xₙ` is divisible by `u^{eₙ}`. -/
 theorem X_pow_dvd_sub {e : ℕ → ℕ} (he : StrictMono e) (n : ℕ) :
     (PowerSeries.X : PowerSeries R) ^ e n ∣ lac R e - φ R (stage e n) := by
-  classical
   refine PowerSeries.X_pow_dvd_iff.mpr fun m hm => ?_
   rw [map_sub, QOU.Core.QLiouville.coeff_exponentSeries, Polynomial.coeToPowerSeries.ringHom_apply,
     Polynomial.coeff_coe, stage, finset_sum_coeff]

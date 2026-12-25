@@ -15,10 +15,14 @@ export default proposition({
   proofs: ["prf:convention-d-kills-antisymmetriser"],
   tags: [
     "temperley-lieb",
-    "convention-d",
+    "two-row-markov-trace",
     "markov-trace",
     "wedderburn-weights",
     "characterisation",
     "trace-convention",
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/convention-d-kills-antisymmetriser-0.svg", blockIndex: 0, hash: "53abf8b006ca" },
+  ],
+
 });

@@ -53,7 +53,7 @@ implementing `REQ-GLOBAL-01..06`, `REQ-S2-01..03`, `RT-02`, and `RT-03`):
      cleared equivalence between Route A (UV-to-IR `(inv_aU, L)`) and Route B (QOU-derived IR
      `inv_aEM(M_Z; q_0)`), proves invariance of the minimal-SM coupling triangle
      `115 invA1 - 333 invA2 + 218 invA3 = 0`, proves the division-free ordered-ring desert bound
-     `13 · scale < invA3` (`α_s^{1-loop}(M_Z) < 1/13`) whenever `127 · scale < invAEM` and
+     `13 · scale < invA3` (`α_s^{1-loop}(M_Z) < 1/13`) whenever `2943000 · scale < 23862 · invAEM` and
      `231 · invAEM < 1000 · invA2`, and formalizes the cleared Sirlin on-shell `M_Z^2 - M_W^2`
      versus `MS-bar` scheme difference.
 
@@ -334,16 +334,19 @@ theorem gqw_routeA_routeB_and_triangle_invariant {R : Type*} [CommRing R]
 /-- **Division-Free Minimal-SM Single-Scale Desert `α_s(M_Z)` Undershoot Theorem (`[IsStrictOrderedRing R]`):**
 Over any strict ordered commutative ring `R` with positive scale unit `0 < scale`, if single-step
 1-loop minimal-SM unification holds (`115 invA1 - 333 invA2 + 218 invA3 = 0`) with
-`3 invAEM = 5 invA1 + 3 invA2`, `127 · scale < invAEM`, and `231 · invAEM < 1000 · invA2`
-(`sin² θ_W(M_Z) > 0.231`), then `13 · scale < invA3` (and in fact `27 · scale < 2 · invA3`, i.e.,
-`α_3⁻¹(M_Z) > 13.5`, `α_s^{1-loop}(M_Z) < 2/27 ≈ 0.0741 < 0.1180`). -/
+`3 invAEM = 5 invA1 + 3 invA2`, `2943000 · scale < 23862 · invAEM`, and
+`231 · invAEM < 1000 · invA2` (`sin² θ_W(M_Z) > 0.231`), then `13 · scale < invA3` (and in fact
+`27 · scale < 2 · invA3`, i.e., `α_3⁻¹(M_Z) > 13.5`, `α_s^{1-loop}(M_Z) < 2/27 ≈ 0.0741 < 0.1180`).
+The threshold `invAEM > (2943000 / 23862) · scale ≈ 123.3 · scale` is derived from the one-loop
+coefficients (it is exactly what `α_3⁻¹ > 13.5` needs); no measured value enters the statement
+(owner ruling 2026-12-13, bean `qou-r127`). -/
 theorem gqw_minimal_sm_desert_undershoot
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (invA1 invA2 invA3 invAEM scale : R)
-    (_hscale : 0 < scale)
+    (hscale : 0 < scale)
     (htri : 115 * invA1 - 333 * invA2 + 218 * invA3 = 0)
     (hEM_def : 3 * invAEM = 5 * invA1 + 3 * invA2)
-    (hEM_lo : 127 * scale < invAEM)
+    (hEM_lo : 2943000 * scale < 23862 * invAEM)
     (hW_lo : 231 * invAEM < 1000 * invA2) :
     13 * scale < invA3 ∧ 27 * scale < 2 * invA3 := by
   have hrel : 218 * invA3 = 402 * invA2 - 69 * invAEM := by

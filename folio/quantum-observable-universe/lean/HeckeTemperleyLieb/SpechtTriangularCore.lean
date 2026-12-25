@@ -69,7 +69,7 @@ open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 open QOU.BraidKnot.SpechtStandardBasis
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [IsDomain k] [CharZero k]
 variable {μ : YoungDiagram}
 
 /-! ## 1. The key lemma: `C_t ∩ R_t = {1}` (sorry-free)
@@ -111,7 +111,7 @@ theorem colStab_inf_rowStab_eq_one (t : Specht.Tableau μ)
 
 /-! ## 2. FACT 1 — the diagonal coefficient is `1` (sorry-free) -/
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **The diagonal coefficient is `1`.** The coefficient of the leading tabloid
 `{T}` in the standard polytabloid `e_T` is `1`:
 `(standardPolytabloid T)(leadTab T) = 1`. The sum over `C_t` collapses to its
@@ -120,7 +120,6 @@ to the `{t}`-coefficient iff `{π • t} = {t}` iff `π ∈ R_t`, which together
 `π ∈ C_t` forces `π = 1`, whose sign is `+1`. -/
 theorem standardPolytabloid_diag_coeff (T : StandardYoungTableau μ) :
     (standardPolytabloid (k := k) T) (leadTab T) = 1 := by
-  classical
   set t : Specht.Tableau μ := sytToTableau T with ht
   -- Unfold to the polytabloid and the leading tabloid.
   show (Specht.polytabloid (k := k) t) (Specht.Tabloid.mk t) = 1
@@ -169,7 +168,7 @@ theorem standardPolytabloid_diag_coeff (T : StandardYoungTableau μ) :
     intro h
     exact absurd (Finset.mem_univ _) h
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- The `diag_unit` field: `(standardPolytabloid T)(leadTab T)` is a unit. -/
 theorem standardPolytabloid_diag_unit (T : StandardYoungTableau μ) :
     IsUnit ((standardPolytabloid (k := k) T) (leadTab T)) := by
@@ -370,7 +369,7 @@ theorem leadTab_injective_core (T₁ T₂ : StandardYoungTableau μ)
     rfl
   · rw [T₁.zero_off i j hij, T₂.zero_off i j hij]
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- The `lead_inj` field: `leadTab` is injective on standard Young tableaux —
 **fully sorry-free** (the row-pattern decoding `leadTab_eq_iff` plus the
 leading-tabloid-determines-SYT core `leadTab_injective_core`). -/
@@ -380,7 +379,7 @@ theorem leadTab_injective : Function.Injective (leadTab (μ := μ)) := by
 
 /-! ## 4. The genuine dominance core (one cited `sorry`) -/
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **The dominance core, discharged by reduction.** Proved **sorry-free modulo**
 the deeper relation-level core `SpechtDominanceCore.dominance_relation_exists`: the
 `SpechtDominanceCore` reduction peels off the `LinearOrder` construction (a
@@ -396,7 +395,7 @@ theorem standardPolytabloid_dominance_order :
 
 /-! ## 5. The reassembled `Triangular` bundle (sorry-free modulo the single core) -/
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- **Reassembled brick-4 bundle.** A verbatim restatement of
 `SpechtStandardBasis.standardPolytabloid_triangular`, proved sorry-free modulo
 **the single** isolated dominance core `standardPolytabloid_dominance_order`
@@ -412,7 +411,7 @@ theorem standardPolytabloid_triangular' :
                 diag_unit := standardPolytabloid_diag_unit
                 supp_le := hsupp }⟩
 
-omit [CharZero k] in
+omit [IsDomain k] [CharZero k] in
 /-- Zero-subtracted difference between the cardinality of `rowSet T i` and `μ.rowLen i` vanishes. -/
 theorem rowSet_card_sub_rowLen_eq_zero (T : StandardYoungTableau μ) (i : ℕ) :
     (rowSet T i).card - μ.rowLen i = 0 := by

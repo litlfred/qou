@@ -1,13 +1,13 @@
 {
   "engine": "python-flint arb, certified cuts",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T21:09:23.154865+00:00",
-  "commitSha": "8cbcdc32cbf3dee8788e7bc054b398699457c2fc",
+  "computedAt": "2026-12-18T19:47:22.474067+00:00",
+  "commitSha": "46c323bfe031e2588c66e3d65fdfdfe1839ae928",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
-      "computed": "11.6732130066",
-      "expected": "11.6732130066",
+      "computed": "11.6743521782",
+      "expected": "11.6743521782",
       "passed": true,
       "tolerance": "0",
       "source": "sym_energy_even with d = 8 eps_F/(3A)"
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
   "scriptHash": "093c09fc4e04",
@@ -51,14 +51,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -79,26 +77,26 @@
       "no_fit": "no parameter fitted, scanned or chosen against data"
     },
     "inputs": {
-      "m_N_model_MeV": "939.001760992365",
+      "m_N_model_MeV": "938.910134145244",
       "lambda_pi_fm": "1.41381693076304",
       "r0_fermi_fcc_fm": "1.17206015343023",
-      "eps_F_MeV": "35.019639019894",
-      "a_kin_MeV": "11.6732130066313",
-      "qbeta_free_neutron_model_MeV": "0.349878974933204"
+      "eps_F_MeV": "35.0230565345144",
+      "a_kin_MeV": "11.6743521781715",
+      "qbeta_free_neutron_model_MeV": "0.76509048514925"
     },
     "binding": {
       "count": 2542,
-      "production_mean_abs_pct": "5.8433044",
-      "production_median_abs_pct": "5.4147323",
-      "conditional_mean_abs_pct": "10.864787",
-      "conditional_median_abs_pct": "9.442767",
-      "conditional_within_10pct": 1484,
+      "production_mean_abs_pct": "15.922403",
+      "production_median_abs_pct": "16.315445",
+      "conditional_mean_abs_pct": "20.980711",
+      "conditional_median_abs_pct": "20.394308",
+      "conditional_within_10pct": 3,
       "conditional_bound": 2540,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-49.0034",
-        "A_17_to_56": "-14.6099",
-        "A_57_to_150": "-10.243",
-        "A_151_plus": "-8.02479"
+        "A_2_to_16": "-49.1822",
+        "A_17_to_56": "-18.114",
+        "A_57_to_150": "-18.7878",
+        "A_151_plus": "-22.3671"
       }
     },
     "t1_pairing": {
@@ -118,32 +116,32 @@
     },
     "composite_qbeta": {
       "count": 1009,
-      "production_mean_abs_pct": "404.95716",
-      "production_median_abs_pct": "129.46361",
-      "production_exothermic": 417,
+      "production_mean_abs_pct": "709.91079",
+      "production_median_abs_pct": "189.56549",
+      "production_exothermic": 254,
       "production_median_abs_pct_by_band": {
-        "A_2_to_16": "72.6694",
-        "A_17_to_56": "80.4238",
-        "A_57_to_150": "118.545",
-        "A_151_plus": "320.264"
+        "A_2_to_16": "71.2316",
+        "A_17_to_56": "81.6358",
+        "A_57_to_150": "170.3",
+        "A_151_plus": "546.785"
       },
-      "conditional_mean_abs_pct": "386.07817",
-      "conditional_median_abs_pct": "69.473624",
-      "conditional_exothermic": 1003,
+      "conditional_mean_abs_pct": "224.50145",
+      "conditional_median_abs_pct": "57.154445",
+      "conditional_exothermic": 867,
       "conditional_median_abs_pct_by_band": {
-        "A_2_to_16": "27.0198",
-        "A_17_to_56": "26.4903",
-        "A_57_to_150": "58.92",
-        "A_151_plus": "206.939"
+        "A_2_to_16": "27.2167",
+        "A_17_to_56": "24.6316",
+        "A_57_to_150": "42.0808",
+        "A_151_plus": "143.314"
       },
-      "conditional_pair_mean_abs_pct": "384.88409",
-      "conditional_pair_median_abs_pct": "70.3636",
-      "conditional_pair_exothermic": 1004,
+      "conditional_pair_mean_abs_pct": "228.81328",
+      "conditional_pair_median_abs_pct": "55.037857",
+      "conditional_pair_exothermic": 869,
       "conditional_pair_median_abs_pct_by_band": {
-        "A_2_to_16": "30.0438",
-        "A_17_to_56": "25.9684",
-        "A_57_to_150": "59.6478",
-        "A_151_plus": "224.274"
+        "A_2_to_16": "31.5911",
+        "A_17_to_56": "24.0364",
+        "A_57_to_150": "40.7555",
+        "A_151_plus": "144.816"
       }
     },
     "coordination_conditional": {

@@ -116,6 +116,13 @@ Cross-references:
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import os
@@ -131,13 +138,14 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 import sympy as sp  # noqa: E402
 from mpmath import mp  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 WITNESS_OUT = HERE / "bring-cubic-monodromy-probe.witness.json"
 
 # 50 significant digits: the branch points are separated by ~1.2e-1 and
 # the closest approach of a transported root to its neighbour is ~1e-2,
 # so this is ~48 digits of headroom on every comparison the run makes.
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # Continuation resolution. The guard below reports the worst
 # (step displacement) / (root separation) ratio actually attained; if
@@ -404,7 +412,8 @@ def _segment(z_from, z_to, n):
 def numeric_monodromy(exact: dict) -> dict:
     """Six loops from a common base point; read the permutations off."""
     coeffs = [mp.mpf(c) for c in discriminant_int_coeffs()]
-    bps = list(mp.polyroots(coeffs, maxsteps=200, extraprec=300))
+    # the branch points are the roots of an integer polynomial: exact cuts (exact_algebraic, sdx8)
+    bps = all_roots_mp([int(c) for c in discriminant_int_coeffs()])
     bps.sort(key=lambda w: (mp.nstr(w.real, 20), mp.nstr(w.imag, 20)))
 
     sep_bp = min(abs(bps[i] - bps[j])
@@ -719,7 +728,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(
         out, script_path=__file__, engine="python")
     out["scriptFile"] = os.path.basename(__file__)
-    WITNESS_OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    atomic_write_json(WITNESS_OUT, out, indent=2, ensure_ascii=False)
     print(f"\nWrote: {WITNESS_OUT.name}")
     return 0
 

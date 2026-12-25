@@ -86,6 +86,11 @@ import sys
 
 from mpmath import mp
 
+_SUBSTRATE_DIR = str(pathlib.Path(__file__).resolve().parents[1] / "computations" / "substrate")
+if _SUBSTRATE_DIR not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_DIR)
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+
 mp.dps = 60
 
 #: Two independent sample points.  q0 is the substrate anchor (proton pin) so a
@@ -93,7 +98,7 @@ mp.dps = 60
 #: second point with no special status, present only to turn "agrees here" into
 #: "is the same function".  Both are > 1 so `q - 1/q > 0` and no reference curve
 #: is near a pole.
-_Q0 = mp.mpf("1.1099785827513808")
+_Q0 = mp.mpf(Q_50_DIGIT_STR)
 _Q1 = mp.mpf("1.7")
 
 _REFS = {

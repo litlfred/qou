@@ -1156,4 +1156,73 @@ theorem bring_spin_and_verlinde_counts :
 
 end HitchinMilnorWoodAndVerlinde
 
+
+/-! ## The statement of `prop:complexified-cartan-modular-double-hitchin`
+
+What the block states after the result-completeness drain (2026-12-11): items 1 and 3 in full,
+the `A₅` obstruction of item 2, and the algebraic Milnor–Wood bound with the Fuchsian datum and
+the parity count of item 4. The unit-tangent homology `BringUnitTangentH1` above is a model type,
+not a computation, and the Verlinde identification is a definition; both are in
+`rem:complexified-cartan-hitchin-context`, not here. -/
+
+section Statement
+
+open ModularDoubleQWeylTetrahedron in
+/-- **`prop:complexified-cartan-modular-double-hitchin`, as stated.** -/
+theorem complexified_cartan_statement :
+    -- (1) the Cartan torus and the polar split
+    (∀ {R : Type} [CommRing R] (z w : Rˣ), (cartanDiag z).det = 1 ∧
+      cartanDiag z * cartanDiag w = cartanDiag (z * w) ∧
+      (cartanDiag z).trace = (z : R) + ((z⁻¹ : Rˣ) : R) ∧
+      cartanAdjoint z (sl2E (R := R)) = ((z : R) ^ 2) • sl2E ∧
+      cartanAdjoint z (sl2F (R := R)) = (((z⁻¹ : Rˣ) : R) ^ 2) • sl2F ∧
+      cartanAdjoint z (sl2H (R := R)) = (1 : R) • sl2H)
+    ∧ (∀ {R : Type} [CommRing R] (L : LoxodromicPolarSplit R),
+      cartanDiag L.z = cartanDiag L.r * cartanDiag L.u ∧
+      cartanDiag L.r * cartanDiag L.u = cartanDiag L.u * cartanDiag L.r ∧
+      L.bar L.z = L.r * L.u⁻¹ ∧ L.z * L.bar L.z = L.r ^ 2 ∧ L.z * (L.bar L.z)⁻¹ = L.u ^ 2)
+    -- (2) no surjection of the (2,4,5) triangle group onto A₅
+    ∧ (∀ φ : VonDyck245Hom (alternatingGroup (Fin 5)), φ.imageSubgroup ≠ ⊤)
+    -- (3) the modular double
+    ∧ (∀ {R : Type} [CommRing R] {A : Type} [Ring A] [Algebra R A] {qHalf qTildeHalf : Rˣ}
+        (M : ModularDoubleQWeylTetrahedron R A qHalf qTildeHalf),
+        ((M.zpp : A) * M.dual.z = (M.dual.z : A) * M.zpp ∧
+          (M.zpp : A) * M.dual.zp = (M.dual.zp : A) * M.zpp ∧
+          (M.z : A) * M.dual.zpp = (M.dual.zpp : A) * M.z ∧
+          (M.zp : A) * M.dual.zpp = (M.dual.zpp : A) * M.zp ∧
+          (M.zpp : A) * M.dual.zpp = (M.dual.zpp : A) * M.zpp) ∧
+        M.toQWeylTetrahedron.ahatOp * M.dual.ahatOp =
+          M.dual.ahatOp * M.toQWeylTetrahedron.ahatOp ∧
+        M.swap.swap = M)
+    ∧ (∀ {R : Type} [CommRing R] (qHalf qTildeHalf : Rˣ),
+        Nonempty (ModularDoubleQWeylTetrahedron R (Module.End R ((ℤ × ℤ) → R)) qHalf qTildeHalf))
+    ∧ (∀ {R : Type} [CommRing R] {B : Type} [Ring B] [Algebra R B] (q qt : Rˣ)
+        (E F Et Ft : B) (K Kt : Bˣ),
+        E * Et = Et * E → E * Ft = Ft * E → (Kt : B) * E = E * Kt →
+        F * Et = Et * F → F * Ft = Ft * F → (Kt : B) * F = F * Kt →
+        (K : B) * Et = Et * K → (K : B) * Ft = Ft * K → (K : B) * Kt = (Kt : B) * K →
+        clearedUqCasimir q E F K * clearedUqCasimir qt Et Ft Kt =
+          clearedUqCasimir qt Et Ft Kt * clearedUqCasimir q E F K)
+    -- (4) algebraic Milnor–Wood, the Fuchsian datum, the parity count
+    ∧ (∀ {g : ℕ} (H : SplitHiggsBundleDatum g),
+        -(2 * (g : ℤ) - 2) ≤ H.eulerNumber ∧ H.eulerNumber ≤ 2 * (g : ℤ) - 2)
+    ∧ ((hitchinFuchsianDatum 4 (by decide)).d = 3 ∧
+        (hitchinFuchsianDatum 4 (by decide)).eulerNumber = 6)
+    ∧ ((goldmanEulerStrata 4).card = 13 ∧ (goldmanEvenStrata 4).card = 7 ∧
+        (goldmanOddStrata 4).card = 6)
+    ∧ (evenSpinCount 4 = 136 ∧ oddSpinCount 4 = 120) := by
+  refine ⟨fun z w => ⟨cartanDiag_det z, cartanDiag_mul z w, cartanDiag_trace z,
+      cartanAdjoint_root_scaling z⟩,
+    fun L => L.polar_identities, no_vonDyck245_surjection_to_A5,
+    fun M => ⟨M.cross_comm_zpp, M.ahatOp_comm_dual_ahatOp, M.swap_swap⟩,
+    fun qHalf qTildeHalf => modularDoubleQWeyl_nonempty _ qHalf qTildeHalf,
+    fun q qt E F Et Ft K Kt h1 h2 h3 h4 h5 h6 h7 h8 h9 =>
+      cleared_modular_double_casimir_comm q qt E F Et Ft K Kt h1 h2 h3 h4 h5 h6 h7 h8 h9,
+    fun H => ⟨(algebraic_milnor_wood_splitHiggs H).1, (algebraic_milnor_wood_splitHiggs H).2.1⟩,
+    ⟨bring_fuchsian_saturation_and_shatz_jump.1, bring_fuchsian_saturation_and_shatz_jump.2.1⟩,
+    ⟨goldman_strata_partition_g4.1, goldman_strata_partition_g4.2.1,
+      goldman_strata_partition_g4.2.2.1⟩, ⟨by decide, by decide⟩⟩
+
+end Statement
+
 end QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge

@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1867c89a399e",
+          "ts": "225e705f1172",
+          "lean": "0160c3282157",
+          "lean_statement": "d5ca4dd856a6"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sm-eightfold",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:58:43.198Z",
+        "reviewed_sha": "c8e583f6521a474bc47194e765900f44e4f0d096",
+        "severity": "minor",
+        "evidence": "hashMap (algebra map, sigma_i -> -sigma_i^{-1}) and #(e_lam)=e_lam' are proved, by the route L_k -> L_k^{-1}, #(pi_T)=pi_{T'}, sum over the bijection T->T'. Not in Lean: #(sigma_i^{-1}) = -sigma_i and the braid-word formula (stated as 'In particular', though it follows from the definition, not from the display), and the unitalicised partial-inversion claim; the JM paragraph's 'changes its sign pattern' and 'e_lam is the Lagrange projector' misdescribe the Lean route.",
+        "notes": "Fix: (1) replace 'In particular' with 'Explicitly, on words,'; add Lean lemma hashMap_sigmaInv : hashMap (sigma_inv i) = -sigma i (or mark the word form as an immediate consequence). (2) Rewrite JM paragraph: '# sends each Jucys-Murphy element L_k to L_k^{-1}, so the Lagrange projector pi_T, a product in L_k with targets q^{2c_k(T)}, goes to the one picking contents -c_k(T), which is pi_{T'} for the transposed tableau T'. Summing over SYT(lam), and T -> T' being a bijection onto SYT(lam'), gives #(e_lam)=e_lam'.'"
+      },
+      {
+        "field_hash": {
+          "md": "b3becebae31a",
+          "ts": "225e705f1172",
+          "lean": "0160c3282157",
+          "lean_statement": "d5ca4dd856a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sm-eightfold-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:01:30.834Z",
+        "reviewed_sha": "9f13a710cdbfb9df378ed82f089a337fb874b0f9",
+        "evidence": "Statement now reads 'Explicitly, on words'; hashMap_σInv proves #(σ_i^-1) = -σ_i and is cited; JM paragraph follows the Lean route (IsHash.map_qJM L_k -> L_k^-1, map_proj #π_T = π_T', map_centralIdem sum over SYT via tr bijection) at generic q (NotRootOfUnity), matching hashMap_centralIdem."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:01:30.834Z"
+}

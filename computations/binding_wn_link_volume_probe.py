@@ -7,7 +7,7 @@ The jet-filtration binding is B_strong = Σ_{n=2}^{A} m_e·a_D^(n)·w_n(K) with 
 na-Stokes SW period a_D^(n) the DERIVED extensive kernel (a q-Hermite / Rogers–
 Szegő eigenfunction — companion probe) and w_n(K) the OPEN multiplier. The audit
 doc's option #1 (the literal "hyperbolic volumes via non-abelian Stokes") reads
-w_n as the hyperbolic volume of the n-body sub-link of the Borromean atom knot
+w_n as the hyperbolic volume of the n-body sub-link of the Borromean atom word
 𝓑_K, since a_D^(n) is the na-Stokes surface integral over the Vol>0 components.
 
 This probe runs the STRUCTURAL (formalize-first) test against that hypothesis,
@@ -154,7 +154,10 @@ def main() -> int:
                 computed=str(int(not any_close)), expected="1", tolerance=0,
                 source=("1 = link-volume route does not supply w_n (n=2 non-hyperbolic, "
                         "scope-(b)); 0 = volumes reproduce w_n → promote."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "hyperbolic link-volume comparison for jet-filtration weights w_n(K); no q0 dependence",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness emit skipped: {e})")

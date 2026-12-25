@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.425Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -31,7 +31,7 @@ msgstr ""
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
-msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
+msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams"
 msgstr ""
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts

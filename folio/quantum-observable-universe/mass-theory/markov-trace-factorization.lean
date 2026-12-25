@@ -75,12 +75,15 @@ theorem asymptoticRatio_eq_inv_hbar (q : ℝ) (hq : 0 < q) :
   congr 1
   rw [inv_eq_one_div]
 
-/-- Numerical verification: at q = 1.1097, the asymptotic ratio ≈ 10.116. -/
+/-- Closed form of the asymptotic ratio: `q/(q − 1)` for `q ≠ 0, 1`. Symbolic in `q`
+(owner card 2026-12-11, "Restate symbolic, retire windows"): its value near `10.09` at `q₀ ≈ 1.10998` is prose; the decimal check
+`asymptoticRatio_at_q` (at the stale `q = 1.1097`) is archived in fsh-guts `retired-lean/q-1-1097-literals-2026-12-11/`. -/
 -- Ref: [leitner2026] §6/markov-trace-factorization
-theorem asymptoticRatio_at_q :
-    |asymptoticRatio 1.1097 - 10.116| < 0.01 := by
+theorem asymptoticRatio_closed_form (q : ℝ) (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
+    asymptoticRatio q = q / (q - 1) := by
   unfold asymptoticRatio
-  norm_num
+  have hd : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
+  field_simp
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Crossing coefficients in the Hecke algebra

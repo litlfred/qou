@@ -14,4 +14,13 @@ export default remark({
   title: "Scope of the $\\mathrm{SU}(N)$ frame",
   interprets: "prop:sl-n-color-framing",
   uses: ["prop:sl-n-color-framing"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_su3_k0k4_level3_thetaqcd_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-su3-k0k4-level3-thetaqcd.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
 });

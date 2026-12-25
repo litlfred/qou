@@ -82,8 +82,11 @@ from lr_coefficients import lr_coef, partitions_of  # noqa: E402
 set_compute_dps()  # 50 dps compute, 40 dps output
 
 # ── q_0 ──────────────────────────────────────────────────────────
-Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-Q0 = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
+# The proton pin (owner ruling 2026-11-28), read through q_parameter: the
+# chi caches this probe reads are computed at the same pin, so q0 and the
+# traces now agree. QOU_Q0_ANCHOR=muon switches the pin.
+from q_parameter import q_at  # noqa: E402
+Q0 = q_at(mp.mp.dps)
 
 
 # ── Chi-cache helpers ─────────────────────────────────────────────
@@ -91,7 +94,7 @@ Q0 = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
 def load_chi_h3(atom: str) -> dict[tuple[int, ...], mp.mpf]:
     """Return {partition: χ^λ(β_atom)} for H_3 (A=1) from 50-dps witness."""
     fname = f"chi-{atom}-h3-at-q0-50dps.witness.json"
-    data = json.loads((HERE / fname).read_text())
+    data = json.loads(_pb.witness_path(fname, HERE).read_text())
     out: dict[tuple[int, ...], mp.mpf] = {}
     for entry in data["by_partition"]:
         lam = tuple(entry["partition"])
@@ -114,7 +117,7 @@ def load_tr_M(atom: str) -> mp.mpf:
         "helium-3": ("h9",  "chi-helium-3-h9-at-q0-50dps.witness.json"),
     }
     _, fname = strand_map[atom]
-    data = json.loads((HERE / fname).read_text())
+    data = json.loads(_pb.witness_path(fname, HERE).read_text())
     return mp.mpf(data["tr_M_at_q0"])
 
 

@@ -16,6 +16,32 @@ Honest expectation either way: the total Gap includes the genuine 3-body+ physic
 which case the cleaner (if confounded) object was the pairwise one. A flat ratio
 would instead say the q-Reeb phase captures the whole gap. Report the numbers, no fit.
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import sys
 from pathlib import Path
 
@@ -31,7 +57,7 @@ from _precision import set_compute_dps  # noqa: E402 — dps must rise before mo
 import pyhecke_native  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from q_parameter import Q_MP as Q0  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, Q_MP as Q0  # noqa: E402
 from codata_constants import (
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
@@ -39,14 +65,14 @@ from codata_constants import (
     M_E_MEV  # noqa: E402,
 )
 
-q0 = mp.mpf(str(Q0)); q0f = float(Q0)
-E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
-
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps()
+
+q0 = mp.mpf(str(Q0))
+E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))
 
 ATOMS = {  # name: (Z, N, n_strands, B_AME_MeV, sum_abs_dtheta_rad)
     "T":   (1, 2, 9,  AME_B_TRITIUM_MEV_VALIDATION,  mp.mpf("8.2233")),
@@ -59,20 +85,19 @@ _YCACHE = {}
 def yw(n):
     if n not in _YCACHE:
         _YCACHE[n] = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
-                      for k, v in y_lambda_at(n, q0).items()}
+                      for k, v in y_lambda_at(n, q0, max_rows=2).items() if v != 0}
     return _YCACHE[n]
 
 
 def perblock(word, n):
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    cp = pyhecke_native.chi_q_atomic_all_partitions(n, factors, q0f)
+    factors = [(mp.nstr(mp.mpmathify(c), 65), mp.nstr(mp.mpmathify(d), 65), int(g) + 1)
+               for (c, d, g) in word]
     Y = yw(n)
-    tot = mp.mpf(0)
-    for s, chi in cp:
-        key = tuple(s)
-        if key in Y:
-            tot += Y[key] * abs(mp.mpf(repr(chi)))
-    return tot
+    return mp.fsum(
+        y * abs(mp.mpf(pyhecke_native.chi_q_atomic_mpfr(
+            list(sh), factors, Q_50_DIGIT_STR, 60)))
+        for sh, y in Y.items()
+    )
 
 
 def main():
@@ -119,9 +144,9 @@ def main():
                  "full_spread_pct": mp.nstr(spread, 6), "verdict": verdict},
     }
     from witness_base import WitnessBuilder
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "yardstick-free-phase-binding", witness, script_path=__file__,
-        engine="mpmath", output_dir=str(REPO / "computations")).save()
+        engine="mpmath", output_dir=str(REPO / "computations")))
     print(f"\nwrote {out.relative_to(REPO)}")
 
 

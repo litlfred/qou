@@ -1,0 +1,78 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d986614ac172",
+          "ts": "07024567f233",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b0",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:39.381Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "Items 1-2 of md:3-16 equal lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean:620 lightNuclei_v3_bond_deficit_package (trV3Core/trV3TwoBond closed forms over any CommRing, convention-D cleared identities, unconditional 1-r2 closed form) plus :470 v3_bond_deficit_h4_h6_jet for the h^4,h^6 remainder; sorry-free, traces computed by a permutation-basis evaluator, not assumed. Finding: md:22 (statement block) quotes measured-scale values '6.30 keV at E_0(q_0) = 4.186 MeV' and proof.md:18 carries a q0 numeric evaluation; both are marked 'not part of the proposition' and have no Lean, but do not belong in the proposition/proof blocks.",
+        "notes": "Move the q0 evaluation and keV/MeV figures to a remark/evaluation block; add the jet theorem to the package (or cite it in lean.ref)."
+      },
+      {
+        "field_hash": {
+          "md": "d986614ac172",
+          "ts": "07024567f233",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:52:04.898Z",
+        "reviewed_sha": "c61ec1d1366f43874b19102b0aed068eedaaa459",
+        "evidence": "LightNucleiV3BondDeficitClosedForm.lean:621-646 states item 1 (t3,t4 computed as Markov traces lean:276-281, difference, one-row locus) and item 2 (cleared defect -(3+h^2), cleared t3,t4, 1-r2 closed form over field with units, exact h^6 remainder giving 3/4,13/16 jet); q0 enclosure explicitly outside the proposition (md:18)"
+      },
+      {
+        "field_hash": {
+          "md": "1d7753dccd65",
+          "ts": "74e6ff4d1ca9",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:09.975Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) changed only the 'Evaluation at the input q_0' paragraph (light-nuclei-v3-bond-deficit.md:18): dropped ', with no Lean' (moved to a .ts author note). The paragraph still says the q_0 values are an evaluation of the item-2 closed form and not part of the proposition; the proof block (light-nuclei-v3-bond-deficit-proof.md:18) keeps it outside the proof. Items 1-2 unchanged and still match lightNuclei_v3_bond_deficit_package (lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean:500). Lean file unchanged vs main."
+      },
+      {
+        "field_hash": {
+          "md": "f811ed286448",
+          "ts": "74e6ff4d1ca9",
+          "lean": "31b6ca693cc4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:53:12.517834Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Items 1-2 vs lean/QOU/Nuclear/LightNucleiV3BondDeficitClosedForm.lean lightNuclei_v3_bond_deficit_package (:500): trV3Core/trV3TwoBond are computed from an explicit permutation-basis Ocneanu-Markov evaluator (trBasis, ME) with Hecke/braid/Markov sanity identities (me_h4_hecke_and_markov_identities); closed forms, difference, vanishing on z^2-hz-1=0, convention-D cleared identities, field form with IsUnit q, q^2+1, denominator (= md's nonzero hypotheses), and h^4/h^6 remainder with IsUnit 4 - all match. The q0 evaluation paragraph is explicitly outside the proposition with no Lean (owner cards 2026-12-07/12-11). Compiled clean 2026-12-18. Note: proof item 2 pastes a linear_combination certificate; an explanation via h^2+4=(q+q^-1)^2 and z(q+q^-1)=q^2 would read better (exposition, not agreement)."
+      }
+    ]
+  }
+}

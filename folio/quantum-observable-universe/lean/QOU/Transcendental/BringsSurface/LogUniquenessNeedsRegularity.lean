@@ -22,7 +22,6 @@ theorem exists_mul_add_not_mul_log :
       ¬ ∃ c : ℝ, ∀ x, 0 < x → f x = c * Real.log x := by
   obtain ⟨g, hadd, hnot⟩ :
       ∃ g : ℝ → ℝ, (∀ s t, g (s + t) = g s + g t) ∧ ¬ ∃ c : ℝ, ∀ t, g t = c * t := by
-      classical
       let b := Module.Basis.ofVectorSpace ℚ ℝ
       let ι := Module.Basis.ofVectorSpaceIndex ℚ ℝ
       -- `1` has a nonzero coordinate at some basis index `i`

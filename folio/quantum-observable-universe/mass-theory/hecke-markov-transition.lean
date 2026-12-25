@@ -43,7 +43,7 @@ namespace QOU.Braiding
 
     We work at the level of eigenvalues (scalars), which suffices for
     the transition probability computation. -/
--- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Ann. Appl. Probab. 12 (2000), arXiv:math/0401318
+-- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Michigan Math. J. 48 (2000) 157–190
 structure SpectralIdempotentData where
   /-- Deformation parameter q. -/
   q : ℝ
@@ -84,7 +84,7 @@ noncomputable def SpectralIdempotentData.p_minus (d : SpectralIdempotentData) : 
 /-- **p₊ + p₋ = 1**: the transition probabilities form a probability
     distribution.  This is the normalisation of eigenvalues to a
     stochastic operator. -/
--- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Ann. Appl. Probab. 12 (2000), arXiv:math/0401318
+-- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Michigan Math. J. 48 (2000) 157–190
 theorem SpectralIdempotentData.prob_sum_one (d : SpectralIdempotentData) :
     d.p_plus + d.p_minus = 1 := by
   unfold p_plus p_minus gap
@@ -110,7 +110,7 @@ theorem SpectralIdempotentData.p_minus_pos (d : SpectralIdempotentData) :
     doubly stochastic (`s_i` is a permutation matrix), so its stationary law
     is the uniform measure, not the Mallows measure: q² here is a one-step
     ratio, not the fugacity of a stationary distribution. -/
--- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Ann. Appl. Probab. 12 (2000), arXiv:math/0401318
+-- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Michigan Math. J. 48 (2000) 157–190
 theorem SpectralIdempotentData.boltzmann_ratio (d : SpectralIdempotentData) :
     d.p_plus / d.p_minus = d.q ^ 2 := by
   unfold p_plus p_minus
@@ -186,7 +186,7 @@ noncomputable def MarkovTransitionStep.vertexVolume (s : MarkovTransitionStep) :
 --      — Jones, "Hecke algebra representations of braid groups and link
 --      polynomials," Ann. Math. 126 (1987). Verified against the
 --      published version.
--- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Ann. Appl. Probab. 12 (2000), arXiv:math/0401318
+-- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Michigan Math. J. 48 (2000) 157–190
 structure MarkovChainFactorization where
   /-- Number of strands. -/
   n : ℕ
@@ -227,7 +227,7 @@ structure CrossingData where
 
     This is the spectral content of the Markov parameter:
     the expected eigenvalue under the stochastic transition operator. -/
--- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Ann. Appl. Probab. 12 (2000), arXiv:math/0401318
+-- Ref: [diaconis-ram2000] Diaconis & Ram, "Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques," Michigan Math. J. 48 (2000) 157–190
 theorem eigenvalue_expectation (d : SpectralIdempotentData) :
     d.p_plus * d.q + d.p_minus * (-d.q⁻¹) =
     d.q - d.q⁻¹ := by

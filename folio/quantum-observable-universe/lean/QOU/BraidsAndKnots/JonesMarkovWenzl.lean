@@ -29,20 +29,22 @@ where:
 - `wenzlClosedForm λ t` — the closed-form expression for `y_λ`, written out
   as a product over the cells of `λ`
 - `JonesMarkovCoefficient_eq_wenzl` — the one genuine external input
-  (Wenzl 1988 Lemma 3.2), identifying the abstract `y_λ` with that product
+  (Wenzl 1988 Theorem 3.6), identifying the abstract `y_λ` with that product
 
 Everything except the last item is now computed. Until 2026-08-08 the middle
 three were opaque `axiom`s, which left the identification an equation between
 two unconstrained functions — no content whatsoever, while the module header
 advertised "the Wenzl 1988 §3 closed form".
 
-## Base ring (AGENTS.md §7c) — generic over a field, in the half-power variable `t`
+## Base ring (AGENTS.md §7c) — generic over a commutative ring, in the half-power variable `t`
 
 Everything here is stated in the variable `t` with `q = t²`, over an arbitrary
-`{K : Type*} [Field K]`. The q-integer is the balanced bracket
+`{K : Type*} [CommRing K]`. The q-integer is the balanced bracket
 `[k] = (t^k − t^{−k}) / (t − t⁻¹)` (`QOU.QInteger.qIntBal`), the Markov
 parameter (convention D, `z = q³/(q²+1)`) is `t⁶/(t⁴+1)`, and the content weight
-`q^{n·c}` is the integer power `t^{2·n·c}`. No square root, no real power and no
+`q^{n·c}` is the integer power `t^{2·n·c}` (`QOU.QInteger.ringZpow`); every inverse is
+`Ring.inverse`, which over a field is `⁻¹` (`Ring.inverse_eq_inv'`, `ringZpow_eq_zpow`), so the
+field statements are these at `K` a field. No square root, no real power and no
 order structure appears, so the module sits **on the category side** of the
 substrate→archimedean wall. Until 2026-12-05 it was stated over `ℝ` in the
 variable `q` with `Real.rpow` half-powers; the owner ruled it be restated over
@@ -81,11 +83,12 @@ namespace QOU.HeckeAlgebra.JonesMarkovWenzl
 
 open QOU.HeckeAlgebra
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The q-integer in the half-power variable `t` (`q = t²`):
-    `[k] := (t^k − t^{−k}) / (t − t⁻¹)`, the canonical balanced bracket.
-    Equals `1 + q + ⋯ + q^{k−1}` up to the unit `t^{1−k}` when `t² ≠ 1`. -/
+    `[k] := (t^k − t^{−k}) / (t − t⁻¹)`, the canonical balanced bracket, with the inverses
+    taken as `Ring.inverse`.  Equals `1 + q + ⋯ + q^{k−1}` up to the unit `t^{1−k}` when
+    `t − t⁻¹` is a unit. -/
 noncomputable def qInteger (k : ℕ) (t : K) : K := QOU.QInteger.qIntBal t k
 
 /-- Unfolding equation: `qInteger` *is* the canonical balanced bracket, with no
@@ -93,22 +96,20 @@ noncomputable def qInteger (k : ℕ) (t : K) : K := QOU.QInteger.qIntBal t k
 theorem qInteger_eq_canonical (t : K) (k : ℕ) :
     qInteger k t = QOU.QInteger.qIntBal t k := rfl
 
-/-- `[1] = 1` when the denominator `t − t⁻¹` is nonzero (`t² ≠ 1`). -/
-theorem qInteger_one (t : K) (h_denom : t - t⁻¹ ≠ 0) : qInteger 1 t = 1 := by
+/-- `[1] = 1` when the denominator `t − t⁻¹` is a unit (over a field: nonzero, `t² ≠ 1`). -/
+theorem qInteger_one (t : K) (h_denom : IsUnit (t - Ring.inverse t)) : qInteger 1 t = 1 := by
   unfold qInteger
-  rw [QOU.QInteger.qIntBal_def]
-  simp only [pow_one]
-  exact div_self h_denom
+  simp only [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, pow_one]
+  exact Ring.mul_inverse_cancel _ h_denom
 
 /-- `[0] = 0`. -/
 theorem qInteger_zero (t : K) : qInteger 0 t = 0 := by
   unfold qInteger
-  rw [QOU.QInteger.qIntBal_def]
-  simp
+  simp [QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal]
 
 /-- **Markov parameter, convention D, in the half-power variable:**
-    `z = q³/(q²+1)` with `q = t²`, i.e. `t⁶/(t⁴+1)`. -/
-def markovZ (t : K) : K := t ^ 6 / (t ^ 4 + 1)
+    `z = q³/(q²+1)` with `q = t²`, i.e. `t⁶/(t⁴+1)`, the division by `Ring.inverse`. -/
+noncomputable def markovZ (t : K) : K := t ^ 6 * Ring.inverse (t ^ 4 + 1)
 
 /-! ## Partition combinatorics — computed, not axiomatised
 
@@ -172,7 +173,7 @@ theorem cellHookLength_corner {n : ℕ} (lam : Nat.Partition n) :
   simp [cellHookLength]
 
 /-- **Wenzl closed form** for the Jones-Markov coefficient `y_λ(q)`
-    (Wenzl 1988 Lemma 3.2):
+    (Wenzl 1988 Theorem 3.6):
 
         y_λ(t) = z(t)^{n-1} · ∏_{(i,j) ∈ λ} [h_{(i,j)}^λ]⁻¹ · t^{2·|λ|·c_{(i,j)}^λ}   (q = t²)
 
@@ -186,15 +187,15 @@ theorem cellHookLength_corner {n : ℕ} (lam : Nat.Partition n) :
     a correction of mine. Making it an explicit definition is what turns the
     identification below into a checkable claim; verifying the convention
     against the source is the remaining task in bean `qou-t7zg`. -/
--- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2 (closed form for y_λ(q))
+-- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Theorem 3.6 (closed form for y_λ(q))
 noncomputable def wenzlClosedForm {n : ℕ} (lam : Nat.Partition n) (t : K) : K :=
   markovZ t ^ (n - 1) *
     (List.range (partsList lam).length).foldl
       (fun acc i =>
         acc * (List.range (rowLen lam i)).foldl
           (fun a j =>
-            a * (qInteger (cellHookLength lam i j) t)⁻¹
-              * t ^ (2 * (n : ℤ) * cellContent lam i j))
+            a * Ring.inverse (qInteger (cellHookLength lam i j) t)
+              * QOU.QInteger.ringZpow t (2 * (n : ℤ) * cellContent lam i j))
           1)
       1
 
@@ -211,7 +212,7 @@ noncomputable def wenzlClosedForm {n : ℕ} (lam : Nat.Partition n) (t : K) : K 
 /-! ## Identification with the abstract Jones-Markov coefficient
 
 `QOU.HeckeAlgebra.MarkovTrace.JonesMarkovCoefficient` is now **defined** to be
-`wenzlClosedForm`, so the Wenzl 1988 Lemma 3.2 identification is definitional
+`wenzlClosedForm`, so the Wenzl 1988 Theorem 3.6 identification is definitional
 rather than an axiom. It is recorded as a `rfl` theorem at the definition site
 (`MarkovTrace.jonesMarkovCoefficient_eq_wenzlClosedForm`) rather than here,
 because `MarkovTrace` imports this module and not the other way round.

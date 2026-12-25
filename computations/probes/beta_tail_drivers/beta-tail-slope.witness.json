@@ -1,0 +1,27 @@
+{
+  "description": "Diagnostic leave-tail-out isospin slope vs the beta small-Q tail; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n_tail": 16,
+    "n_rest": 993,
+    "slope_c_MeV": "11.6731",
+    "R2_out_tail": "0.2123",
+    "rms_resid_tail": "3.4029",
+    "rms_resid_rest": "3.4971",
+    "rms_ratio": "0.97309",
+    "mean_ddb_tail": "-8.0917",
+    "mean_pred_tail": "-8.3885",
+    "P4_confirmed": false,
+    "P5_confirmed": true
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:19.209787+00:00",
+  "scriptFile": "beta_tail_slope_probe.py",
+  "scriptHash": "74b842b7b4c3",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
+}

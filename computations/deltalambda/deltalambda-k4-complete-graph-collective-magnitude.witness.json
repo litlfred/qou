@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T13:49:13.340862+00:00",
-  "commitSha": "acb646cc6fe482bb452007b31eba2d1d358cefe0",
+  "computedAt": "2026-12-15T23:20:41.867914+00:00",
+  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
   "assertions": [
     {
       "name": "no_parameter_free_graph_invariant_matches_all_four",
@@ -48,12 +48,12 @@
   "durationMs": 2,
   "computation": "deltalambda-k4-complete-graph-collective-magnitude",
   "scriptFile": "deltalambda_k4_complete_graph_collective_magnitude_probe.py",
-  "scriptHash": "41934fedee6d",
-  "scriptCommitSha": "884e4ab20d628ae6f6261536cbbfb7bd043e5083",
+  "scriptHash": "de065414523d",
+  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -63,8 +63,9 @@
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "56872bc54313b172"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -77,10 +78,10 @@
   "result": {
     "hypothesis": "the missing collective Δ_λ term is a parameter-free invariant of the complete coordination graph K_A (²H=K₂, ³H/³He=K₃, ⁴He=K₄), not an additive sum of per-pair terms (#3943)",
     "constants": {
-      "q0": "1.10997858275",
-      "E0_MeV_m_e/(q(q-1))": "4.1859814",
-      "g_reeb_parameter_free_m": "0.446727067906",
-      "ceiling_1/sqrt5": "0.4472135955"
+      "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+      "E0_MeV_m_e/(q(q-1))": "4.18598136329447589694506215875900841014348689087960498278367",
+      "g_reeb_parameter_free_m": "0.446727067905661380152533681323644424725253662282078698870678",
+      "ceiling_1/sqrt5": "0.447213595499957939281834733746255247088123671922305144854179"
     },
     "derived_inputs_not_fitted": {
       "B_dim_MeV_single_trace": {

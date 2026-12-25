@@ -22,7 +22,7 @@
   "tags": [
     "interface-scalar",
     "markov-trace",
-    "convention-d",
+    "two-row-markov-trace",
     "deuteron"
   ],
   "leanRef": "qou:QOU.QBeta.InterfaceScalar.markov_stabilisation_fails_on_repeat",

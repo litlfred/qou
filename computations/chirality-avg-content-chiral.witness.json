@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T07:03:24.119776+00:00",
-  "commitSha": "8caaf3a73055a704de0a178b562bfda3f12ccce5",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T14:47:06.240345+00:00",
+  "commitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
   "assertions": [
     {
       "name": "sigma1_cubed_B3_avg_c_nonzero_and_mirror_antisymmetric",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 115,
   "computation": "chirality-avg-content-chiral",
   "scriptFile": "chirality_avg_content_chiral.py",
-  "scriptHash": "d9ab4cd7f50f",
-  "scriptCommitSha": "8ab97bce811c3a3def7fd0b478a1284a5053f753",
+  "scriptHash": "e65941c25fa0",
+  "scriptCommitSha": "ea0da3bb8f4b4e8fd942954ac5e755660884a720",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -58,9 +57,9 @@
     "reproduce": "python3 -u computations/chirality_avg_content_chiral.py"
   },
   "description": "Chiral residual of GAP-A-2 in derivation-audit-report.md. Computes ⟨c⟩_β = (Σ w_λ χ^λ(β) c(λ)) / (Σ w_λ χ^λ(β)) for chiral 3-braids at q_0 to expose the structural-but-non-zero values that the chiral case takes.  Companion to chirality-avg-content.witness.json (amphichiral case, plus the minimal-level trefoil at H_2).  The writhe is computed from each braid word, and each row records the verified topology of its closure (component count, determinant, braid index) — three rows carried wrong knot names and one a wrong hardcoded writhe until 2026-08-10 (qou-okxx).",
-  "auditOnly": "content/quantum-observable-universe/braids-and-knots/derivation-audit-report.md (GAP-A-2 chiral residual)",
+  "auditOnly": "folio/quantum-observable-universe/braids-and-knots/derivation-audit-report.md (GAP-A-2 chiral residual)",
   "parameters": {
-    "q_0": 1.1099785827513808,
+    "q_0": "1.10997858275138080759166909561076887987449912187360000000000",
     "q0_anchor": "proton",
     "q0_anchor_note": "EXPERIMENTAL / Physical-Observations pin (m_p/m_e). `q_parameter` auto-selects the anchor from `q0_anchor_manifest.json` by the running producer's stem; `chirality_avg_content_chiral` is in NEITHER list, so it takes the proton default — which is also what the 2026-08-07 owner directive prescribes for touched compute.  The PREVIOUSLY COMMITTED witness was built in the muon era (q_0 = 1.1099785955541805), so every ⟨c⟩ here moved by ~1e-7 relative on the 2026-08-10 re-run purely from the anchor, independently of the writhe and label corrections.  The one number that moved for a substantive reason is the fourth row's a_K (1.089679 -> 1.044839), from the hardcoded writhe 4 being replaced by the computed +2.  NOTE the companion `chirality_avg_content.py` is manifest-tagged `ideal_muon`, so ⟨c⟩ values must not be compared across the two witnesses below the 1e-7 level.",
     "n": 3,
@@ -146,8 +145,8 @@
         "denominator": "0.4919742638436712072907057131478336451440252532405963920447723241399983",
         "avg_content_c_beta_mp": "1.814923853687827301217663062254635204045742287867103275218360108122882",
         "a_K_first_order_mp": "2.138285569429931041217189829753349954469554445068022480461456121882287",
-        "avg_content_c_beta": 1.8149238536878274,
-        "a_K_first_order": 2.138285569429931,
+        "avg_content_c_beta": "1.81492385368782730121766306225463520404574228786710327521836",
+        "a_K_first_order": "2.13828556942993104121718982975334995446955444506802248046146",
         "note": ""
       },
       {
@@ -212,8 +211,8 @@
         "denominator": "-0.4919742638436712072907057131478336451440252532405681658550076100567874",
         "avg_content_c_beta_mp": "-1.814923853687827301217663062254635204045742287867129575939739707758935",
         "a_K_first_order_mp": "2.138285569429931041217189829753349954469554445068038975771466601759251",
-        "avg_content_c_beta": -1.8149238536878274,
-        "a_K_first_order": 2.138285569429931,
+        "avg_content_c_beta": "-1.81492385368782730121766306225463520404574228786712957593974",
+        "a_K_first_order": "2.13828556942993104121718982975334995446955444506803897577147",
         "note": ""
       },
       {
@@ -290,8 +289,8 @@
         "denominator": "1.603734995168138520288524948874864465200627116968635529218301672655665",
         "avg_content_c_beta_mp": "0.3542766130339881542068191515186681136734620328651327307716044025238567",
         "a_K_first_order_mp": "1.44439104746315589708681225583557341730244989746490909385374611479614",
-        "avg_content_c_beta": 0.35427661303398816,
-        "a_K_first_order": 1.4443910474631558,
+        "avg_content_c_beta": "0.354276613033988154206819151518668113673462032865132730771604",
+        "a_K_first_order": "1.44439104746315589708681225583557341730244989746490909385375",
         "note": ""
       },
       {
@@ -368,8 +367,8 @@
         "denominator": "1.667765228031773150388914925294853681951948851922710331166478961362227",
         "avg_content_c_beta_mp": "0.1072405859546341990090822210673897452914698858003422401223019302456907",
         "a_K_first_order_mp": "1.044839497885390533042356018740743573576042904861883393585718195057867",
-        "avg_content_c_beta": 0.1072405859546342,
-        "a_K_first_order": 1.0448394978853905,
+        "avg_content_c_beta": "0.107240585954634199009082221067389745291469885800342240122302",
+        "a_K_first_order": "1.04483949788539053304235601874074357357604290486188339358572",
         "note": ""
       }
     ],

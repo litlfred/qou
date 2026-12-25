@@ -52,6 +52,9 @@ import Mathlib.MeasureTheory.Integral.Pi
 # GaussianShearIntegral
 
 Two-dimensional sheared Gaussian integral identity.
+
+Archimedean step: T3 `integral_cexp_two_pi_sq_shift`. The remaining 2 statement(s) of this file are one per module in the `GaussianShearIntegral/` chain; import `QOU.Transcendental.MathlibExt.GaussianShearIntegral.IntegralVdvStep4` for all of them.
+
 -/
 
 namespace MathlibExt
@@ -86,62 +89,5 @@ theorem integral_cexp_two_pi_sq_shift (s : ℝ) :
   congr 1
   rw [← Real.sqrt_eq_rpow, show (1 / 2 : ℝ) = (2 : ℝ)⁻¹ by norm_num, Real.sqrt_inv]
 
-/-- **`∫_ℝ e^{−πAu²/2} du = (2/A)^{1/2}`** for any complex `A` with `Re A > 0`.
-
-`Re A = c+d ≥ 1` on the Whitehead chains, so the hypothesis is never binding
-there; it is exactly the condition that makes the Gaussian converge. -/
-theorem integral_cexp_neg_pi_mul_div_two {A : ℂ} (hA : 0 < A.re) :
-    ∫ u : ℝ, Complex.exp (-((π : ℂ) * A / 2) * (u : ℂ) ^ 2)
-      = (2 / A) ^ ((1 : ℂ) / 2) := by
-  have hb : (0 : ℝ) < ((π : ℂ) * A / 2).re := by
-    simp only [Complex.div_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-      Complex.normSq_apply]
-    norm_num
-    positivity
-  rw [integral_gaussian_complex hb]
-  congr 1
-  have hπ : (π : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
-  have hAne : A ≠ 0 := by
-    intro h; rw [h] at hA; simp at hA
-  field_simp
-
-/-- **The Step-4 Gaussian: `2^{−n/2}·(2/A)^{1/2}`**, for every `n` and every
-complex `A` with `Re A > 0`.
-
-Stated as the iterated integral (`v` first, then `u`) — see the file header on
-what that does and does not claim.  Note there is no rank restriction and no
-`erfc`: with the signs of the Taylor expansion restored, the transverse
-integrals are complete Gaussians and the whole thing is elementary. -/
-theorem integral_vdv_step4 (n : ℕ) {A : ℂ} (hA : 0 < A.re) :
-    (∫ u : ℝ, ∫ v : Fin n → ℝ,
-        Complex.exp (-(π : ℂ) *
-          (A * (u : ℂ) ^ 2 / 2 + 2 * ∑ j, ((v j : ℂ) + (u : ℂ) / 2) ^ 2)))
-      = (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) ^ n * (2 / A) ^ ((1 : ℂ) / 2) := by
-  have hinner : ∀ u : ℝ,
-      (∫ v : Fin n → ℝ, Complex.exp (-(π : ℂ) *
-          (A * (u : ℂ) ^ 2 / 2 + 2 * ∑ j, ((v j : ℂ) + (u : ℂ) / 2) ^ 2)))
-        = Complex.exp (-((π : ℂ) * A / 2) * (u : ℂ) ^ 2)
-            * (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) ^ n := by
-    intro u
-    have hfac : ∀ v : Fin n → ℝ,
-        Complex.exp (-(π : ℂ) *
-            (A * (u : ℂ) ^ 2 / 2 + 2 * ∑ j, ((v j : ℂ) + (u : ℂ) / 2) ^ 2))
-          = Complex.exp (-((π : ℂ) * A / 2) * (u : ℂ) ^ 2) *
-              ∏ j, Complex.exp (-(2 * (π : ℂ)) * ((v j : ℂ) + ((u / 2 : ℝ) : ℂ)) ^ 2) := by
-      intro v
-      rw [← Complex.exp_sum, ← Complex.exp_add]
-      congr 1
-      push_cast
-      rw [← Finset.mul_sum]
-      ring
-    simp_rw [hfac]
-    rw [integral_const_mul]
-    congr 1
-    rw [integral_fintype_prod_volume_eq_pow (fun w : ℝ =>
-      Complex.exp (-(2 * (π : ℂ)) * ((w : ℂ) + ((u / 2 : ℝ) : ℂ)) ^ 2))]
-    rw [integral_cexp_two_pi_sq_shift (u / 2)]
-    simp
-  simp_rw [hinner]
-  rw [integral_mul_const, integral_cexp_neg_pi_mul_div_two hA, mul_comm]
 
 end MathlibExt

@@ -1,0 +1,351 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T08:34:39.691230+00:00",
+  "commitSha": "0603682866d0566fd23c09087f112fada45b436a",
+  "assertions": [
+    {
+      "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumHallJosephsonAndImpedanceBridge (SymPy exact checks)"
+    },
+    {
+      "name": "flint_vs_mpmath_110dps_cross_engine_agreement_below_1e_minus_84",
+      "computed": "1.1726885807e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "Independent python-flint arb vs mpmath (workdps=110) cross-check for R_K, K_J, Phi_0, Z_0"
+    },
+    {
+      "name": "metrology_triangle_KJ_times_Phi0_unity_to_1e_minus_95",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.metrology_triangle_kj_phi0_unity"
+    },
+    {
+      "name": "metrology_triangle_G0_times_RK_equals_two_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.metrology_triangle_g0_rk_equals_two"
+    },
+    {
+      "name": "metrology_triangle_elementary_charge_recovery_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.metrology_triangle_rk_kj_charge_recovery"
+    },
+    {
+      "name": "metrology_triangle_planck_constant_recovery_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.metrology_triangle_rk_kj_planck_recovery"
+    },
+    {
+      "name": "metrology_triangle_ohms_law_closure_2iV_eq_nRKI_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.metrology_triangle_ohms_law_current_lock"
+    },
+    {
+      "name": "cooper_pair_flux_quantum_exact_half_normal_to_1e_minus_95",
+      "computed": "0e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.cooper_pair_fluxoid_quantization_half_normal"
+    },
+    {
+      "name": "vacuum_impedance_Z0_strictly_bounded_between_0_and_RK",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.vacuum_impedance_rk_bridge_and_ordering"
+    },
+    {
+      "name": "vacuum_impedance_matches_upstream_18978_to_1e_minus_80",
+      "computed": "2.3684549501880989932e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness consistency of Z_0 = 2 alpha_FormC R_K with #18978"
+    },
+    {
+      "name": "maxwell_eps0_mu0_c2_unity_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.vacuum_impedance_maxwell_permeability_permittivity"
+    },
+    {
+      "name": "si2019_mu0_c_e2_equals_2_alpha_h_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.fine_structure_from_impedance_and_rk"
+    },
+    {
+      "name": "bohr_over_nuclear_magneton_equals_mp_over_me_to_1e_minus_95",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.bohr_nuclear_magneton_proton_electron_ratio"
+    },
+    {
+      "name": "charge_free_magneton_flux_product_2me_muB_Phi0_eq_pi_hbar2",
+      "computed": "0e-109",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.magneton_flux_quantum_product_identity"
+    },
+    {
+      "name": "iqhe_hall_resistance_strictly_decreasing_for_nu_1_2_3_4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.iqhe_hall_resistance_inverse_plateau_ordering"
+    },
+    {
+      "name": "iqhe_resistance_conductance_duality_to_1e_minus_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.iqhe_conductance_resistance_duality"
+    },
+    {
+      "name": "landauer_buttiker_channel_conductance_monotone_and_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.landauer_buttiker_n_channel_conductance_monotone"
+    },
+    {
+      "name": "laughlin_quasiparticle_charge_flux_invariance_to_1e_minus_95",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.laughlin_odd_denominator_charge_flux_duality"
+    },
+    {
+      "name": "laughlin_fractional_resistances_strictly_exceed_RK_and_increase",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.laughlin_fractional_hall_resistance_exceeds_rk"
+    },
+    {
+      "name": "jain_s1_sequence_strictly_increasing_below_half_filling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumHallJosephsonAndImpedanceBridge.jain_sequence_strictly_monotone_in_p"
+    },
+    {
+      "name": "qou_discrete_substrate_holonomy_derivation_matches_to_1e_minus_80",
+      "computed": "1.9348963155785484704e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "QOUSubstrateMetrologicalAndChiralContinuumBridge (F29 Wave-1 discrete U(1) holonomy & Form-C bridge)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 651,
+  "computation": "quantum-hall-josephson-and-impedance-bridge",
+  "scriptFile": "quantum_hall_josephson_and_impedance_probe.py",
+  "scriptHash": "57af5ceb9be3",
+  "scriptCommitSha": "0603682866d0566fd23c09087f112fada45b436a",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/quantum_hall_josephson_and_impedance_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/quantum_hall_josephson_and_impedance_probe.py"
+  },
+  "description": "Wave-26 zero-fit Quantum Hall Effect, Josephson Metrology Triangle, QOU Form C Vacuum Impedance & Laughlin/Jain Fractional Hierarchy Bridge (110/85-dps flint.arb + mpmath cross-check)",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (110-dps internal flint.arb + mpmath cross-check, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.QuantumHallJosephsonAndImpedanceBridge",
+    "substrate_derivation_lean_module": "QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge",
+    "f29_wave1_substrate_bridge": {
+      "witness": "qou-substrate-metrology-and-chiral-continuum-bridge.witness.json",
+      "status": "derived_from_qou_discrete_substrate",
+      "max_rel_err_vs_substrate_bridge": "1.9348963155785484704e-85"
+    },
+    "sympy_stage_t2_defects": {
+      "metrology_triangle_closure_defect": 0,
+      "metrology_triangle_ohms_law_defect": 0,
+      "vacuum_impedance_maxwell_defect": 0,
+      "laughlin_jain_duality_defect": 0,
+      "magneton_flux_duality_defect": 0
+    },
+    "cross_engine_flint_vs_mpmath_max_rel_err": "1.1726885807e-100",
+    "upstream_qou_inputs_85dps": {
+      "alpha_inv_formC_from_18978": "137.0359991736950793695924693801712184085262175156165550617365944600043982136372547376",
+      "alpha_formC": "0.007297352564507416530162889062847127064479233703692831394950340674101376924556301799442",
+      "m_p_over_m_e_from_18978": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_e_kg_from_18978": "9.109383713480531764973140994974214047948892574103699055758253081554249924683345144498e-31"
+    },
+    "pillar1_si2019_metrology_triangle_85dps": {
+      "R_K_ohm": "25812.80745930450666004551670608744304245727322140342176832971607322896576857271653228",
+      "R_K_over_2_ohm": "12906.40372965225333002275835304372152122863661070171088416485803661448288428635826614",
+      "K_J_Hz_per_V": "483597848416983.6324476582850545281353533511866004014460969749920320417978068040828092",
+      "K_J_GHz_per_V": "483597.8484169836324476582850545281353533511866004014460969749920320417978068040828092",
+      "Phi_0_Wb": "2.067833848461929323081115412147497340171545654934323552243241615019084094319652897896e-15",
+      "Phi_N_normal_h_over_e_Wb": "4.135667696923858646162230824294994680343091309868647104486483230038168188639305795793e-15",
+      "G_0_S": "7.748091729863650646680823323308763943587286047673370919563838303160735477574139476927e-5",
+      "shapiro_step_10GHz_uV": "20.678338484619293230811154121474973",
+      "shapiro_step_70GHz_uV": "144.74836939233505261567807885032481",
+      "ohms_triangle_closure_rel_err": "0e-109"
+    },
+    "pillar2_formC_vacuum_impedance_and_magnetons_85dps": {
+      "Z_0_ohm": "376.7303134205838250544025213823473293886706489034365473248241742616213506399059238945",
+      "Z_0_over_RK_equals_2alpha": "0.01459470512901483306032577812569425412895846740738566278990068134820275384911260359888",
+      "mu_0_N_per_A2": "1.256637061298532817174481825631341697690976098216041670150435119557348406142711982082e-6",
+      "mu_0_over_4pi_1e7_minus_1_ppb": "-0.1093270940565694142988609",
+      "eps_0_F_per_m": "8.854187818588392474973907382120769500273114579739213027272460786373803517327195855290e-12",
+      "mu_B_J_per_T": "9.274010066165117758065418241227374719527138736889576337680459817599119118279366075599e-24",
+      "mu_N_J_per_T": "5.050783739492170150843308309672419805151294137453854870773655782298633374600734117723e-27",
+      "magneton_flux_product_2me_muB_Phi0_rel_err": "0e-109"
+    },
+    "pillar3_qhe_landauer_laughlin_jain_85dps": {
+      "iqhe_plateaux": {
+        "nu_1": {
+          "R_xy_ohm": "25812.80745930450666004551670608744304246",
+          "G_xy_S": "3.874045864931825323340411661654381971794e-5",
+          "G_over_G0": "0.50000000000000000000"
+        },
+        "nu_2": {
+          "R_xy_ohm": "12906.40372965225333002275835304372152123",
+          "G_xy_S": "7.748091729863650646680823323308763943587e-5",
+          "G_over_G0": "1.0000000000000000000"
+        },
+        "nu_3": {
+          "R_xy_ohm": "8604.269153101502220015172235362481014152",
+          "G_xy_S": "0.0001162213759479547597002123498496314591538",
+          "G_over_G0": "1.5000000000000000000"
+        },
+        "nu_4": {
+          "R_xy_ohm": "6453.201864826126665011379176521860760614",
+          "G_xy_S": "0.0001549618345972730129336164664661752788717",
+          "G_over_G0": "2.0000000000000000000"
+        }
+      },
+      "landauer_G0_1ch_S": "7.7480917298636506466808233233087639e-5",
+      "landauer_G_graphene_4ch_S": "0.00030992366919454602586723293293235056",
+      "laughlin_odd_denominator_plateaux": {
+        "nu_1_over_3": {
+          "m_index": "1",
+          "filling_nu": "0.33333333333333333333333333333333333",
+          "e_star_over_e": "0.33333333333333333333333333333333333",
+          "e_star_C": "5.3405887800000000000000000000000000e-20",
+          "Phi_star_Wb": "6.2035015453857879692433462364424920e-15",
+          "R_xy_ohm": "77438.42237791351998013655011826232912737",
+          "charge_flux_invariance_err": "0e-110"
+        },
+        "nu_1_over_5": {
+          "m_index": "2",
+          "filling_nu": "0.20000000000000000000000000000000000",
+          "e_star_over_e": "0.20000000000000000000000000000000000",
+          "e_star_C": "3.2043532680000000000000000000000000e-20",
+          "Phi_star_Wb": "1.0339169242309646615405577060737487e-14",
+          "R_xy_ohm": "129064.0372965225333002275835304372152123",
+          "charge_flux_invariance_err": "0e-109"
+        },
+        "nu_1_over_7": {
+          "m_index": "3",
+          "filling_nu": "0.14285714285714285714285714285714286",
+          "e_star_over_e": "0.14285714285714285714285714285714286",
+          "e_star_C": "2.2888237628571428571428571428571429e-20",
+          "Phi_star_Wb": "1.4474836939233505261567807885032481e-14",
+          "R_xy_ohm": "180689.6522151315466203186169426121012972",
+          "charge_flux_invariance_err": "0e-109"
+        }
+      },
+      "jain_s1_primary_sequence": {
+        "nu_1_over_3": {
+          "p_level": "1",
+          "s_flux": "1",
+          "filling_nu": "0.33333333333333333333333333333333333",
+          "R_xy_ohm": "77438.42237791351998013655011826232912737",
+          "gap_below_half": "0.166666666666666666666666666667"
+        },
+        "nu_2_over_5": {
+          "p_level": "2",
+          "s_flux": "1",
+          "filling_nu": "0.40000000000000000000000000000000000",
+          "R_xy_ohm": "64532.01864826126665011379176521860760614",
+          "gap_below_half": "0.100000000000000000000000000000"
+        },
+        "nu_3_over_7": {
+          "p_level": "3",
+          "s_flux": "1",
+          "filling_nu": "0.42857142857142857142857142857142857",
+          "R_xy_ohm": "60229.88407171051554010620564753736709907",
+          "gap_below_half": "0.0714285714285714285714285714286"
+        },
+        "nu_4_over_9": {
+          "p_level": "4",
+          "s_flux": "1",
+          "filling_nu": "0.44444444444444444444444444444444444",
+          "R_xy_ohm": "58078.81678343513998510241258869674684553",
+          "gap_below_half": "0.0555555555555555555555555555556"
+        }
+      },
+      "jain_s2_nu_2_over_9_R_xy_ohm": "116157.6335668702799702048251773934936911"
+    },
+    "comparison_boundary_experimental": {
+      "note": "External CODATA 2022 and GaAs/graphene quantum-Hall benchmarks strictly isolated from assertions.",
+      "R_K_CODATA2022_exact_ohm": "25812.8074593045... (exact SI 2019)",
+      "K_J_CODATA2022_exact_GHz_per_V": "483597.8484169836... (exact SI 2019)",
+      "Z_0_CODATA2022_ohm": "376.730313412 +/- 0.000000059",
+      "Z_0_QOU_pull_vs_CODATA2022_sigma": "0.145488560244111",
+      "Z_0_QOU_diff_vs_CODATA2022_ppb": "0.0227850659976360",
+      "mu_B_CODATA2022_J_per_T": "9.2740100657(29)e-24",
+      "mu_B_QOU_pull_vs_CODATA2022_sigma": "0.160385433815661",
+      "graphene_vs_GaAs_RK_over_2_universality": "(-4.7 +/- 8.6)e-11 (Tzalenchuk et al. Nature Nanotech 5 186 2010; Ribeiro-Palau et al. 2015)",
+      "FQHE_1_over_3_quasiparticle_charge": "e/3 verified via shot noise (de-Picciotto et al. Nature 389 162 1997; Saminadayar et al. PRL 79 2526 1997)"
+    }
+  }
+}

@@ -46,7 +46,6 @@ from typing import Tuple
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-import numpy as np
 import mpmath as mp
 
 from _precision import set_compute_dps, fmt  # noqa: E402
@@ -54,7 +53,7 @@ set_compute_dps()
 
 from witness_base import WitnessBuilder
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
-from q_parameter import Q as Q0_FLOAT, Q_MP, HA_MP
+from q_parameter import Q_MP, HA_MP
 from experimental_constants import M_E_MEV, M_P_MEV, M_N_MEV
 from experimental_constants import m_n_derived_3input  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402
@@ -84,17 +83,17 @@ def cell_contents(shape) -> list[int]:
     return [j - i for i, row in enumerate(shape) for j in range(row)]
 
 
-def c_ell(shape, ell: int, q_val: float) -> float:
+def c_ell(shape, ell: int, q_val):
     """e_ℓ({q^{2c(□)} : □ ∈ λ}) at numerical q."""
     cells = cell_contents(shape)
     if ell == 0:
-        return 1.0
+        return mp.mpf(1)
     if len(cells) < ell:
-        return 0.0
+        return mp.mpf(0)
     eigenvalues = [q_val ** (2 * c) for c in cells]
-    total = 0.0
+    total = mp.mpf(0)
     for subset in combinations(eigenvalues, ell):
-        prod = 1.0
+        prod = mp.mpf(1)
         for v in subset:
             prod *= v
         total += prod
@@ -103,12 +102,12 @@ def c_ell(shape, ell: int, q_val: float) -> float:
 
 def q_int_num(n, q_val):
     if n == 0:
-        return 0.0
-    return sum(q_val ** (n - 1 - 2 * k) for k in range(n))
+        return mp.mpf(0)
+    return sum((q_val ** (n - 1 - 2 * k) for k in range(n)), mp.mpf(0))
 
 
 def q_factorial_num(n, q_val):
-    res = 1.0
+    res = mp.mpf(1)
     for k in range(1, n + 1):
         res *= q_int_num(k, q_val)
     return res
@@ -229,24 +228,28 @@ def main() -> int:
     print("─" * 100)
     print("  Comparisons")
     print("─" * 100)
-    M_D_codata = M_P_MEV + m_n_derived_3input - float(AME_B_DEUTERON_MEV_VALIDATION)   # AME atomic mass
-    Z_M_p_plus_N_M_n = 1 * M_P_MEV + 1 * m_n_derived_3input
-    print(f"\n  CODATA atomic D mass:        {M_D_codata:.4f} MeV")
-    print(f"  Z·m_p + N·m_n (free):       {Z_M_p_plus_N_M_n:.4f} MeV")
-    print(f"  AME B(D):                   2.2246 MeV")
-    print(f"\n  Σ_ℓ u^{{(ℓ)*}}(β_D) at H_6 = {float(sum_u):.4f} MeV")
+    M_D_codata = (
+        mp.mpf(str(M_P_MEV))
+        + mp.mpf(str(m_n_derived_3input))
+        - mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION))
+    )  # AME atomic mass
+    Z_M_p_plus_N_M_n = mp.mpf(str(M_P_MEV)) + mp.mpf(str(m_n_derived_3input))
+    print(f"\n  CODATA atomic D mass:        {mp.nstr(M_D_codata, 8)} MeV")
+    print(f"  Z·m_p + N·m_n (free):       {mp.nstr(Z_M_p_plus_N_M_n, 8)} MeV")
+    print(f"  AME B(D):                   {mp.nstr(mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)), 5)} MeV")
+    print(f"\n  Σ_ℓ u^{{(ℓ)*}}(β_D) at H_6 = {mp.nstr(sum_u, 8)} MeV")
 
     # The H_6 sum is at the natural Hecke level for the deuteron, so it
     # captures more structure than the H_3 proton sum. But it's still NOT
     # expected to recover M_D directly — the iterative LP-dual converges
     # only with the FULL braid encoding + the difference-frame
     # interpretation (per term7-alpha5).
-    if abs(sum_u) > 1.0:
-        ratio_to_M_D = float(sum_u) / M_D_codata
-        print(f"\n  Σ_ℓ u^{{(ℓ)*}} / M_D_codata = {ratio_to_M_D:.6f}")
-        print(f"  This captures {ratio_to_M_D*100:.3f}% of the deuteron's CODATA mass.")
+    if abs(sum_u) > 1:
+        ratio_to_M_D = sum_u / M_D_codata
+        print(f"\n  Σ_ℓ u^{{(ℓ)*}} / M_D_codata = {mp.nstr(ratio_to_M_D, 6)}")
+        print(f"  This captures {mp.nstr(ratio_to_M_D * 100, 5)}% of the deuteron's CODATA mass.")
         print(f"\n  Compare to Phase 1.14 (proton at H_3): 1.445 MeV / 938 = 0.15%")
-        print(f"  At H_6, the sum is {float(sum_u):.2f} MeV — captures more structure")
+        print(f"  At H_6, the sum is {mp.nstr(sum_u, 6)} MeV — captures more structure")
         print(f"  but still falls short of full M_D, consistent with the framework's")
         print(f"  claim that absolute mass requires the FULL trace + difference frame.")
 
@@ -254,19 +257,18 @@ def main() -> int:
     print(f"\n  Per-level contribution magnitudes:")
     sorted_levels = sorted(u_levels.items(), key=lambda kv: abs(kv[1]), reverse=True)
     for ell, u_l in sorted_levels:
-        pct = abs(float(u_l)) / abs(float(sum_u)) * 100 if abs(sum_u) > 1e-12 else 0
-        print(f"    ℓ={ell}:  u^{{(ℓ)*}} = {float(u_l):>+12.6f} MeV  ({pct:5.1f}% of |Σ|)")
+        pct = abs(u_l) / abs(sum_u) * 100 if abs(sum_u) > mp.mpf("1e-12") else mp.mpf(0)
+        print(f"    ℓ={ell}:  u^{{(ℓ)*}} = {mp.nstr(u_l, 10):>12s} MeV  ({mp.nstr(pct, 4):>5s}% of |Σ|)")
 
     # Witness emission
-    w = WitnessBuilder("iterative-lp-dual-h6-deuteron", engine="numpy+mpmath")
+    w = WitnessBuilder("iterative-lp-dual-h6-deuteron", engine="mpmath")
     w.set_description(
         "Iterative LP-dual at H_6 for the deuteron β_D per term7-alpha5's "
         "prop:mass-formula-iterative-lp-dual.  Computes u^{(ℓ)*}(β_D) = "
         "m_e · Σ_λ y_λ(q_0) · c_ℓ(λ) · χ^λ(β_D) / [6]_q! for ℓ ∈ {0,…,6} "
         "with y_λ from y-lambda-mpfr-witness.json (50 dps, 11 partitions of 6) "
-        "and χ^λ(β_D) computed numerically by applying the deuteron's "
-        "atom_braid_word_3A(1,1) (23 crossings) to Hoefsmit seminormal "
-        "matrices for each partition.  Cross-validates Σ_λ y_λ·χ^λ(β_D) "
+        "and χ^λ(β_D) computed via exact MPFR Hoefsmit seminormal "
+        "representations for each partition.  Cross-validates Σ_λ y_λ·χ^λ(β_D) "
         "against the canonical |tr_M(β_D)| from "
         "markov-peel-atomic-tr-m.witness.json (leading δ).  Reports Σ_ℓ u^{(ℓ)*}(β_D) "
         "and compares to CODATA M_D, Z·m_p+N·m_n, AME B(D)."
@@ -275,9 +277,9 @@ def main() -> int:
     w.add_parameter("q_0", fmt(q_val))
     w.add_parameter("h", fmt(h_val))
     w.add_parameter("hecke_level_n", 6)
-    w.add_parameter("M_D_codata_atomic_MeV", M_D_codata)
-    w.add_parameter("Z_M_p_plus_N_M_n_MeV", Z_M_p_plus_N_M_n)
-    w.add_parameter("M_e_codata", M_E_MEV)
+    w.add_parameter("M_D_codata_atomic_MeV", fmt(M_D_codata))
+    w.add_parameter("Z_M_p_plus_N_M_n_MeV", fmt(Z_M_p_plus_N_M_n))
+    w.add_parameter("M_e_codata", fmt(m_e))
     w.add_data("y_lambda_at_q0",
                {str(k): fmt(v) for k, v in y_at_q0.items()})
     w.add_data("chi_lambda_beta_D_at_q0",
@@ -304,7 +306,7 @@ def main() -> int:
     )
     w.add_assertion(
         "sum_u_finite",
-        computed=bool(0 < abs(float(sum_u)) < 10000),
+        computed=bool(0 < abs(sum_u) < 10000),
         expected=True,
     )
     w.add_data("lean_uniqueness_ref", lean_uniqueness_ref("deuteron (²H)"))

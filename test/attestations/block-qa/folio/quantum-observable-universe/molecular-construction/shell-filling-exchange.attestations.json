@@ -1,0 +1,51 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/molecular-construction/shell-filling-exchange",
+    "path": "folio/quantum-observable-universe/molecular-construction/shell-filling-exchange"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c1e5903999a5",
+          "ts": "989f276ec7bf",
+          "lean": "dfd8a097f901",
+          "lean_statement": "ccf83b1b59a0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-shell-filling-exchange",
+          "agent_skill": "proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        },
+        "reviewed_at": "2026-12-15T16:56:34.786Z",
+        "reviewed_sha": "b3ffc1862b9cb3e5868abce7d2f1a19165329f38",
+        "notes": "Independent review: statement, narrative and shell_filling_exchange match clause by clause (md slots 1/2 = Lean Fin 2 indices 0/1); narrative explains the exchange move e = min(1 - x_s, x_t) and the cost drop e(c_s - c_t), i.e. shift/feasible_shift/cost_shift/full_of_cheaper in words; CostSeparation and PairingGap are Prop hypotheses only, never instances; no measured values."
+      },
+      {
+        "field_hash": {
+          "md": "1b752974ff1a",
+          "ts": "989f276ec7bf",
+          "lean": "69c7e59f4558",
+          "lean_statement": "9c290c12ad9a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-shell-filling-exchange",
+          "agent_skill": "proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        },
+        "reviewed_at": "2026-12-15T17:04:33.392Z",
+        "reviewed_sha": "1bed0cec627fcb53dc52412a6f0efb8aee8c9461",
+        "notes": "Re-review after the character restatement (owner 2026-12-15): clause 2 now indexes shells by a partially ordered set; Lean CostSeparation/inner_full take any Preorder, which covers it. Clauses 1 and 3, the narrative proof and non-vacuity unchanged from the independent review of the previous revision."
+      }
+    ]
+  }
+}

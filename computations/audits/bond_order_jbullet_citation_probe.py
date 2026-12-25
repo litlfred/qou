@@ -81,6 +81,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+import block_qa_store  # noqa: E402  (story C4: QA records left the in-tree sidecar)
 # `content/` was renamed to `folio/` in the 2026-10-04 reorg. This probe
 # predates it; left unrepathed it resolves a directory that does not exist,
 # `read()` returns "" for every block and `rglob` yields nothing -- measured
@@ -241,8 +243,7 @@ def section4() -> None:
 
 def section5() -> None:
     print("\n=== 5. 🛑 the criterion built for this RAN and passed with 0 findings ===\n")
-    p = CITER.with_suffix(".qa.json")
-    d = json.loads(read(p) or "{}")
+    d = block_qa_store.read_block(block_qa_store.block_root_of(CITER, ROOT), ROOT) or {}
     crit = d.get("criteria", {})
     entry = (crit.get("da-citation-misuse") or [{}])[-1]
     check(

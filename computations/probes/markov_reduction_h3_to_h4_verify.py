@@ -65,24 +65,29 @@ _ROOT = Path(__file__).resolve().parents[2]
 # entirely. Neither package is installable (both 404 on PyPI per AGENTS.md), so
 # the omission was fatal rather than merely fragile in a clean checkout.
 sys.path[:0] = [
+    str(_ROOT / "computations"),
+    str(_ROOT / "computations" / "substrate"),
+    str(_ROOT / "computations" / "hecke"),
     str(_ROOT / "qou-mass" / "src" / "qou_mass" / "_internal"),
     str(_ROOT / "tools" / "pyhecke" / "python"),
     str(_ROOT / "tools" / "qou-substrate" / "python"),
 ]
 
-import numpy as np  # noqa: E402
 import mpmath as mp  # noqa: E402
-from q_parameter import Q as Q0_FLOAT, Q_MP  # noqa: E402
-from syt_prefix_cache import BlockCache, build_seminormal_matrices_cached  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-q = float(Q0_FLOAT)
-h = q - 1.0 / q
-# Markov parameter z = 1/(√q + 1/√q).  Evaluate in an explicit high-precision
-# mpmath context (unary + forces re-rounding at the context precision) so the
-# value never silently truncates at a low ambient dps before the float cast.
-with mp.workdps(100):
-    z = float(+(1.0 / (mp.sqrt(Q_MP) + 1.0 / mp.sqrt(Q_MP))))  # Markov parameter
-TOL = 1e-9
+DPS = 85
+set_compute_dps(DPS)
+
+from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+q = q_at(DPS)
+h = q - mp.mpf(1) / q
+# Markov parameter z = 1/(√q + 1/√q) (historical convention-C input parameter
+# documented in header caveat; evaluated at 85-dps mpmath).
+z = mp.mpf(1) / (mp.sqrt(q) + mp.mpf(1) / mp.sqrt(q))
+TOL = mp.mpf("1e-60")
 
 
 def partitions_of(n):
@@ -96,48 +101,52 @@ def partitions_of(n):
     return list(gen(n, n))
 
 
-def chi(shape_sigmas, word):
-    """chi_lambda(word): character of a braid word in the seminormal rep.
+def _trace_mp(M: mp.matrix) -> mp.mpf:
+    return mp.fsum(M[i, i] for i in range(M.rows))
+
+
+def chi(shape_sigmas, word) -> mp.mpf:
+    """chi_lambda(word): character of a braid word in the 85-dps seminormal rep.
     word is a list of (generator_index, +-1); sigma^{-1} = sigma - h*I."""
-    d = shape_sigmas[0].shape[0]
-    M = np.eye(d)
+    d = shape_sigmas[0].rows
+    I = mp.eye(d)
+    M = mp.eye(d)
     for (g, s) in word:
-        A = shape_sigmas[g] if s == 1 else (shape_sigmas[g] - h * np.eye(d))
-        M = M @ A
-    return float(np.trace(M))
+        A = shape_sigmas[g] if s == 1 else (shape_sigmas[g] - h * I)
+        M = M * A
+    return _trace_mp(M)
 
 
 # Markov-property constraints (tr_M(sigma-word) = z^k) that pin the n weights.
 _CONSTRAINTS = {
     3: ([[], [(0, 1)], [(0, 1), (1, 1)]],
-        [1.0, z, z ** 2]),
+        [mp.mpf(1), z, z ** 2]),
     4: ([[], [(0, 1)], [(0, 1), (1, 1)], [(0, 1), (2, 1)], [(0, 1), (1, 1), (2, 1)]],
-        [1.0, z, z ** 2, z ** 2, z ** 3]),
+        [mp.mpf(1), z, z ** 2, z ** 2, z ** 3]),
 }
 
 
 def build_Hn(n):
-    cache = BlockCache(q, h)
     shapes = partitions_of(n)
     data = {}
     for shp in shapes:
-        sig, _, _ = build_seminormal_matrices_cached(shp, cache=cache)
-        data[shp] = [s.toarray() if hasattr(s, "toarray") else np.asarray(s) for s in sig]
+        sig, _, _ = build_seminormal_matrices_mp(shp, q)
+        data[shp] = list(sig)
     words, b = _CONSTRAINTS[n]
-    A = np.array([[chi(data[shp], w) for shp in shapes] for w in words])
-    y_vec = np.linalg.solve(A, np.array(b, dtype=float))
-    return shapes, data, {shp: float(v) for shp, v in zip(shapes, y_vec)}
+    A = mp.matrix([[chi(data[shp], w) for shp in shapes] for w in words])
+    y_vec = mp.lu_solve(A, mp.matrix(b))
+    return shapes, data, {shp: y_vec[i] for i, shp in enumerate(shapes)}
 
 
 def main() -> int:
     H3 = build_Hn(3)
     H4 = build_Hn(4)
-    tr3 = lambda w: sum(H3[2][s] * chi(H3[1][s], w) for s in H3[0])
-    tr4 = lambda w: sum(H4[2][s] * chi(H4[1][s], w) for s in H4[0])
+    tr3 = lambda w: mp.fsum(H3[2][s] * chi(H3[1][s], w) for s in H3[0])
+    tr4 = lambda w: mp.fsum(H4[2][s] * chi(H4[1][s], w) for s in H4[0])
 
-    print(f"q_0 = {q:.10f}   h = {h:.10f}   z = 1/(sqrt q + 1/sqrt q) = {z:.10f}")
-    print(f"norm  tr3(1)={tr3([]):.10f}  tr4(1)={tr4([]):.10f}   (expect 1)")
-    print(f"      tr3(s0)={tr3([(0,1)]):.10f}  tr4(s0)={tr4([(0,1)]):.10f}  (expect z={z:.10f})")
+    print(f"q_0 = {float(q):.10f}   h = {float(h):.10f}   z = 1/(sqrt q + 1/sqrt q) = {float(z):.10f}")
+    print(f"norm  tr3(1)={float(tr3([])):.10f}  tr4(1)={float(tr4([])):.10f}   (expect 1)")
+    print(f"      tr3(s0)={float(tr3([(0,1)])):.10f}  tr4(s0)={float(tr4([(0,1)])):.10f}  (expect z={float(z):.10f})")
     print()
 
     # H_3 words (in sigma_0, sigma_1) that are NOT constraint words.
@@ -161,7 +170,7 @@ def main() -> int:
         s = abs(t4 - t3) < TOL
         red_ok &= r
         restr_ok &= s
-        print(f"{name:<13}{t3:>13.8f}{t4:>13.8f}{t4s:>13.8f}{z * t3:>13.8f}  "
+        print(f"{name:<13}{float(t3):>13.8f}{float(t4):>13.8f}{float(t4s):>13.8f}{float(z * t3):>13.8f}  "
               f"{'OK' if r else 'FAIL':>3} {'OK' if s else 'FAIL':>5}")
 
     print()

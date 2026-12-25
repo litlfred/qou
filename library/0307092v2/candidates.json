@@ -16,16 +16,16 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 39,
+  "candidates": 40,
   "by_kind": {
    "theorem": 11,
-   "proposition": 10,
+   "proposition": 11,
    "corollary": 4,
    "lemma": 11,
    "remark": 2,
    "example": 1
   },
-  "formalization_candidates": 36,
+  "formalization_candidates": 37,
   "by_domain": {
    "math": 39
   },
@@ -44,6 +44,23 @@
   "needs_lean_proof": 36
  },
  "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.5",
+   "name": "The Rogers dilogarithm on the extended pre-Bloch group",
+   "statement": "R(z; p, q) = R(z) + (pi i/2)(p log(1-z) + q log z) - pi^2/6, with R the Rogers dilogarithm, is well defined on the Z x Z cover of C minus {0,1} with values in C modulo pi^2. The lifted five-term relation and the transfer relation are functional equations for it, and the lifted five-term relation is the most general lift with this property. So R gives a homomorphism from the extended pre-Bloch group to C modulo pi^2.",
+   "section_file": "sections/sec-001-2-the-extended-bloch-group.md",
+   "section_title": "The extended Bloch group",
+   "pages": "4-8",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  },
   {
    "kind": "theorem",
    "source_kind": "theorem",

@@ -89,8 +89,10 @@ fn main() {
     let obj_str = format!("{}", obj);
     assert!(
         obj_str.len() >= 40,
-        "MpfrFloat obj_val printout too short ({} chars) — \
-         expected ~50-digit MPFR precision, got something f64-like",
+        concat!(
+            "MpfrFloat obj_val printout too short ({} chars) — ",
+            "expected ~50-digit MPFR precision, got something f64-like",
+        ),
         obj_str.len()
     );
     // Also bound the achieved obj-value error: a working solver should

@@ -15,7 +15,7 @@
   • The SPECIFIC identification "the h⁴ coefficient OF the Pachner-invariant
     state sum = −3/4" is CONJECTURAL and currently UN-EXHIBITED: the natural
     (u,v)-specialisation probe `computations/probes/pentagon_to_borromean_h4_probe.py`
-    (witness `computations/pentagon-to-borromean-h4-probe.witness.json`,
+    (witness `computations/probes/pentagon-to-borromean-h4-probe.witness.json`,
     `matches_borromean_target_within_1pct = false` for EVERY specialisation
     tested) does not reproduce −3/4.  So this class is deliberately left with
     NO instance — the missing categorical (u,v) specialisation IS the §3b

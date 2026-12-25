@@ -13,7 +13,13 @@ come from the mass-formula assembly.
 The numeric assembly + dual certificate live in
 `computations/deuteron_real_sdp.py` →
 `deuteron-real-sdp.witness.json` (Phase A cost, Phase B branching
-constraints, Phase C strong-duality solve).  This file is the Lean
+constraints, Phase C dual solve).  At `q₀` the program on all 11 blocks
+is unbounded: the `(5,1)` block has negative cost, and the blocks with
+`y_λ = 0` carry no Frobenius norm, so they absorb the net constraint
+while that block grows without limit.  Strong duality holds on
+the support, the four blocks `(6), (5,1), (4,2), (3,3)` with
+`y_λ > 0`, and that support-restricted solve is the certificate this
+file abstracts.  This file is the Lean
 **type-level** wiring: it states the real SDP as an `SDPPrimal` over the
 11 Wedderburn blocks `λ ⊢ 6`, and derives uniqueness from the generic
 ℝ-uniqueness bridge `real_strict_complementarity_unique_of_dualSlack_posDef`
@@ -39,7 +45,6 @@ clarabel/cvxpy dual) is the final wiring step, tracked as a follow-up.
 
 namespace QOU.BraidKnot
 
-open Matrix
 open QOU.MathlibExt.SDP
 open QOU.MathlibExt.SDPRealUniqueness
 
@@ -59,14 +64,19 @@ abbrev deuteronBlockCount : ℕ := 11
                   mass formula, branching constraints), at the block
                   dimension `m`.
     * `rs`      — a real strong-duality pair (primal optimum `Φ⋆`, dual
-                  `y⋆`) certified by the clarabel/cvxpy solve.
+                  `y⋆`) certified by the clarabel-MPFR solve on the
+                  support blocks.
     * `dualSlack_posDef` — the dual slack `S(y⋆) = T − Σ yᵢ⋆ Aᵢ` is
                   positive-definite (strong-duality / strict-
-                  complementarity certificate; the bounded positive-norm
-                  subspace solve in #1582 supplies this).
+                  complementarity certificate).
 
-    A term of this class is exactly the witness's strong-duality
-    certificate.  Everything downstream is proved from it. -/
+    The program on all 11 blocks has no such pair: it is unbounded,
+    because the zero-norm blocks absorb the net constraint while the
+    negative-cost `(5,1)` block grows.  The pair
+    comes from the support-restricted solve, the `support_restricted`
+    record of the witness, where primal and dual optima agree.  A term
+    of this class is exactly that certificate.  Everything downstream is
+    proved from it. -/
 structure RealSDPCertificate (m : ℕ) where
   /-- The real per-nucleus SDP at block dimension `m`. -/
   sdp : SDPPrimal m ℝ (Fin 3)

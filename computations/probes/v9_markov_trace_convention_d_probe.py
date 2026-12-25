@@ -40,6 +40,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
 import random
@@ -51,107 +52,140 @@ import mpmath as mp
 
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+import flint  # noqa: E402
 
-mp.mp.dps = 70
+set_compute_dps(70)
 
-# Coefficients: {(z_power, t_power): int}, t = q^(1/2).
+# Coefficients in H_A(q) elements have z_power == 0 and even t_power = 2*k (q = t^2).
+# Represent shifted elements as (q_shift, {perm: flint.fmpz_poly}) where true coeff is
+# poly(q) * q^(-q_shift) = poly(t^2) * t^(-2*q_shift).
+_F1 = flint.fmpz_poly([1])
+_FQ = flint.fmpz_poly([0, 1])           # q
+_FQ2_M1 = flint.fmpz_poly([-1, 0, 1])   # q^2 - 1 = q * h
+_F1_MQ2 = flint.fmpz_poly([1, 0, -1])   # 1 - q^2 = -q * h
 ONE = {(0, 0): 1}
-H = {(0, 2): 1, (0, -2): -1}          # h = q - q^-1 = t^2 - t^-2
 
 
-def cadd_into(r, c, s=1):
-    for k, v in c.items():
-        nv = r.get(k, 0) + s * v
-        if nv:
-            r[k] = nv
-        else:
-            r.pop(k, None)
-
-
-def cmul(a, b):
-    r = defaultdict(int)
-    for (z1, t1), v1 in a.items():
-        for (z2, t2), v2 in b.items():
-            r[(z1 + z2, t1 + t2)] += v1 * v2
-    return {k: v for k, v in r.items() if v}
-
-
-def mul_s(elem, i):
-    """elem · T_{s_i}; ws > w iff w(i) < w(i+1)."""
+def _mul_s_poly(elem, i):
+    """Return (q * elem) · T_{s_i} in flint.fmpz_poly (adds +1 to q_shift)."""
     out = {}
     for w, c in elem.items():
         l = list(w)
-        l[i], l[i + 1] = l[i + 1], l[i]
+        wi, wi1 = l[i], l[i + 1]
+        l[i], l[i + 1] = wi1, wi
         ws = tuple(l)
-        cadd_into(out.setdefault(ws, {}), c)
-        if w[i] > w[i + 1]:                    # T_w T_s = T_ws + h T_w
-            cadd_into(out.setdefault(w, {}), cmul(c, H))
+        cq = c * _FQ
+        prev = out.get(ws)
+        out[ws] = cq if prev is None else (prev + cq)
+        if wi > wi1:                    # q * T_w T_s = q * T_ws + (q^2 - 1) * T_w
+            ch = c * _FQ2_M1
+            prev_w = out.get(w)
+            out[w] = ch if prev_w is None else (prev_w + ch)
     return {w: c for w, c in out.items() if c}
 
 
 def word_to_elem(word, n):
-    e = {tuple(range(n)): dict(ONE)}
+    e = {tuple(range(n)): _F1}
+    shift = 0
     for g in word:
-        e = mul_s(e, g)
-    return e
+        e = _mul_s_poly(e, g)
+        shift += 1
+    return (shift, e)
 
 
 @lru_cache(maxsize=None)
-def tr_perm(w):
+def _tr_perm_poly(w):
+    """Return (q_shift, {z_power: flint.fmpz_poly}) for tr(T_w)."""
     n = len(w)
     if n == 0:
-        return frozenset(ONE.items())
+        return (0, {0: _F1})
     if w[-1] == n - 1:
-        return tr_perm(w[:-1])
+        return _tr_perm_poly(w[:-1])
     j = w.index(n - 1)
     x = w[:j] + w[j + 1:]                      # w = x · s_{n-2} … s_j, x ∈ S_{n-1}
-    e = {x: dict(ONE)}
+    e = {x: _F1}
+    e_shift = 0
     for i in range(n - 3, j - 1, -1):
-        e = mul_s(e, i)
-    acc = {}
+        e = _mul_s_poly(e, i)
+        e_shift += 1
+    # Accumulate with common q_shift
+    parts = []
+    max_sh = 0
     for u, c in e.items():
-        cadd_into(acc, cmul(c, dict(tr_perm(u))))
-    return frozenset(((zp + 1, tp), v) for (zp, tp), v in acc.items())
-
-
-def trace(elem):
+        u_sh, u_map = _tr_perm_poly(u)
+        tot_sh = e_shift + u_sh
+        if tot_sh > max_sh:
+            max_sh = tot_sh
+        parts.append((tot_sh, c, u_map))
     acc = {}
+    for tot_sh, c, u_map in parts:
+        pad = max_sh - tot_sh
+        c_pad = c if pad == 0 else (c * flint.fmpz_poly([0] * pad + [1]))
+        for zp, up in u_map.items():
+            nz = zp + 1
+            prod = c_pad * up
+            prev = acc.get(nz)
+            acc[nz] = prod if prev is None else (prev + prod)
+    acc = {zp: p for zp, p in acc.items() if p}
+    return (max_sh, acc)
+
+
+def trace(elem_shifted):
+    e_shift, elem = elem_shifted
+    # Accumulate {(z_power, t_power): int}
+    acc = defaultdict(int)
     for w, c in elem.items():
-        cadd_into(acc, cmul(c, dict(tr_perm(w))))
-    return acc
+        w_sh, w_map = _tr_perm_poly(w)
+        tot_sh = e_shift + w_sh
+        for zp, wp in w_map.items():
+            prod = c * wp
+            coeffs = prod.coeffs()
+            for deg, val in enumerate(coeffs):
+                iv = int(val)
+                if iv:
+                    acc[(zp, 2 * (deg - tot_sh))] += iv
+    return {k: v for k, v in acc.items() if v}
 
 
 def nucleus_element(z, n):
     a = z + n
     types = ["p"] * z + ["n"] * n
-    e = {tuple(range(a)): dict(ONE)}
+    e = {tuple(range(a)): _F1}
+    shift = 0
     pn = 0
     for k in range(1, a):
+        tk = types[k]
         for i in range(k):
-            if types[i] == types[k] == "p":
-                c, d = {(0, 0): 1}, {}
-            elif types[i] == types[k] == "n":
-                c, d = {(0, 0): 1}, {(0, 2): -1, (0, -2): 1}
-            else:
-                c, d = {(0, 0): 2}, {(0, 2): -1, (0, -2): 1}
-                pn += 1
-            s = mul_s(e, i)
-            new = {}
-            for w, cc in s.items():
-                cadd_into(new.setdefault(w, {}), cmul(cc, c))
-            if d:
+            ti = types[i]
+            s = _mul_s_poly(e, i)       # equals q * (e · T_{s_i})
+            shift += 1
+            if ti == tk == "p":
+                e = s
+            elif ti == tk == "n":
+                # q * (e · (T_s - h)) = s + (1 - q^2) * e
                 for w, cc in e.items():
-                    cadd_into(new.setdefault(w, {}), cmul(cc, d))
-            e = {w: cc for w, cc in new.items() if cc}
-    return e, pn
+                    term = cc * _F1_MQ2
+                    prev = s.get(w)
+                    s[w] = term if prev is None else (prev + term)
+                e = {w: cc for w, cc in s.items() if cc}
+            else:
+                # q * (e · (2 T_s - h)) = 2 * s + (1 - q^2) * e
+                pn += 1
+                new = {w: 2 * cc for w, cc in s.items()}
+                for w, cc in e.items():
+                    term = cc * _F1_MQ2
+                    prev = new.get(w)
+                    new[w] = term if prev is None else (prev + term)
+                e = {w: cc for w, cc in new.items() if cc}
+    return (shift, e), pn
 
 
 def evaluate(tr, zv, tv):
     return mp.fsum(v * zv ** zp * tv ** tp for (zp, tp), v in tr.items())
 
 
-NUCLEI = [("4H", 1, 3), ("5He", 2, 3), ("5Li", 3, 2), ("8Be", 4, 4),
-          ("8Li", 3, 5), ("10B", 5, 5), ("10Be", 4, 6)]
+NUCLEI = [(_lab, *_nuclide(_lab).zn) for _lab in ("4H", "5He", "5Li", "8Be", "8Li", "10B", "10Be")]
 
 
 def main() -> int:
@@ -183,13 +217,13 @@ def main() -> int:
         den = mp.mpf(2) ** pn
         rows.append({
             "nucleus": name, "Z": z, "N": n, "pn_count": pn,
-            "n_permutations": len(e),
+            "n_permutations": len(e[1]),
             "tr_markov_D": mp.nstr(evaluate(tr, z_d, t0) / den, 40),
             "tr_markov_C_correct_trace": mp.nstr(evaluate(tr, z_c, t0) / den, 40),
             "trace_zh_exact": [[zp, tp, str(v)] for (zp, tp), v in sorted(tr.items())],
             "seconds": f"{time.time() - t_start:.2f}",
         })
-        print(f"  {name:5s} pn={pn:3d} perms={len(e):6d} "
+        print(f"  {name:5s} pn={pn:3d} perms={len(e[1]):6d} "
               f"tr_D={rows[-1]['tr_markov_D'][:22]}  ({rows[-1]['seconds']}s)", flush=True)
 
     w = WitnessBuilder("v9-markov-trace-convention-d", engine="python-exact")

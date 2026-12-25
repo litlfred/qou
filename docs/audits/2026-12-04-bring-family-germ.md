@@ -163,7 +163,7 @@ facts by `decide`; no field class, no `field_simp`.
 
 **Period**: `folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BringS4FamilyVanishingPeriods.lean`
 (namespace `QOU.Archimedean.BringS4FamilyVanishingPeriods`): `IsS4Cusp`,
-`graphPeriodSum_s4_cusp`, `phi_equation_s4_cusp`, `phi_equation_bouquet4`,
+`graphCycleSum_s4_cusp (Core; formerly graphPeriodSum_s4_cusp)`, `phi_equation_s4_cusp`, `phi_equation_bouquet4`,
 `phi_equation_doubledTriangle`. Equations, not the class `GermPeriodShare`.
 
 Both files are imported in `QOU.lean`. No existing Lean file edited.

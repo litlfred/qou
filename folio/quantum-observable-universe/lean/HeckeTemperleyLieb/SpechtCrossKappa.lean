@@ -112,7 +112,6 @@ theorem kapCross_of_eq_zero_of_clash {μ ν : YoungDiagram} (h : nOf μ = nOf ν
     (hcol : colPattern t a = colPattern t b)
     (hrow : rowPattern s (finCongr h a) = rowPattern s (finCongr h b)) :
     kapCross (k := k) h t (Mtab.of s) = 0 := by
-  classical
   set τ : Perm (Fin (nOf μ)) := Equiv.swap a b with hτ
   -- `τ` stabilises the column pattern of `t`
   have hτcol : τ ∈ colStab t := by
@@ -190,7 +189,6 @@ for `spechtIso_imp_dom_both`; it remains as the honest orthogonal decomposition.
 theorem kapL_kapL (μ : YoungDiagram) (t : Tableau μ) (x : Mtab (k := k) μ) :
     SpechtIrreducible.kapL (k := k) μ t (SpechtIrreducible.kapL (k := k) μ t x)
       = (Fintype.card (colStab t)) • SpechtIrreducible.kapL (k := k) μ t x := by
-  classical
   rw [SpechtIrreducible.kapL_apply (x := SpechtIrreducible.kapL (k := k) μ t x)]
   have hinner : ∀ π : colStab t,
       (Equiv.Perm.sign (π : Perm (Fin (nOf μ))) : ℤ) •
@@ -214,9 +212,9 @@ theorem kapL_polytabloid (μ : YoungDiagram) (t : Tableau μ) :
   conv_lhs => rw [← SpechtIrreducible.kapL_of_self (k := k) μ t]
   rw [kapL_kapL, SpechtIrreducible.kapL_of_self]
 
-/-- A polytabloid is never zero over a characteristic-zero field: its
+/-- A polytabloid is never zero over a commutative ring of characteristic zero: its
 self-pairing is `|C_t|`. -/
-theorem polytabloid_ne_zero {K : Type} [Field K] [CharZero K] (μ : YoungDiagram)
+theorem polytabloid_ne_zero {K : Type} [CommRing K] [CharZero K] (μ : YoungDiagram)
     (t : Tableau μ) : polytabloid (k := K) t ≠ 0 := by
   intro hzero
   have h := SpechtIrreducible.bilinM_polytabloid_self (k := K) μ t

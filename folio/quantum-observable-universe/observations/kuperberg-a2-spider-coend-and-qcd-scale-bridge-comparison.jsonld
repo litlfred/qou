@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison",
+  "kind": "remark",
+  "title": "Zero-parameter $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi) \\to \\Lambda_{\\mathrm{QCD}} \\to \\alpha_s(M_Z)$ two-loop compression across Kuperberg $A_2$ web scales and chiral-limit separation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+  "cites": [
+    "references/kuperberg1996",
+    "references/caswell1974",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "eightfold-way",
+    "qcd-running",
+    "strong-coupling",
+    "kuperberg-spiders",
+    "benchmarks"
+  ],
+  "text": "kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison.md",
+  "provenance": "authored"
+}

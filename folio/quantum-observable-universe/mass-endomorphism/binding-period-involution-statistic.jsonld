@@ -16,7 +16,11 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-binding-period-involution-statistic"
   ],
-  "leanRef": "qou:QOU.Mass.BindingInvolutionStatistic.binding_period_involution_statistic_four",
+  "cites": [
+    "references/stanley1999",
+    "references/sagan2001"
+  ],
+  "leanRef": "qou:QOU.Mass.InvolutionStatisticGeneral.binding_period_involution_statistic_general",
   "text": "binding-period-involution-statistic.md",
   "leanSource": "binding-period-involution-statistic.lean",
   "provenance": "authored"

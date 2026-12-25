@@ -91,7 +91,7 @@ end Trace
 
 section Conjecture
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q z : K}
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q : Kˣ} {z : K}
 
 /-- **Conjecture (owner ruling 2026-11-21, two-term): the electron `σ₀σ₁σ₀` is one mass unit.**
 
@@ -103,18 +103,20 @@ All data are parameters, so this is a falsifiable statement about them; no insta
 none may be manufactured by choosing `matter`. The matter term for a lepton is the open part
 (PR #8743, bean `qou-99qc`). Backup model: `TrefoilElectronMassConj`.
 @conjecture: primary -/
-class HopfElectronTwoTermMassConj (U : HeckeCoset.MarkovTraceFamily K q q⁻¹ z) (ρ : ℕ)
+class HopfElectronTwoTermMassConj
+    (U : HeckeCoset.MarkovTraceFamily K (q : K) (↑q⁻¹ : K) z) (ρ : ℕ)
     (matter : K) : Prop where
   /-- The two-term trace of the electron word is one electron mass unit. -/
-  two_term_unit : (ρ : K) * |U.tr 2 (electronWord K q q⁻¹) + matter| = 1
+  two_term_unit : (ρ : K) * |U.tr 2 (electronWord K (q : K) (↑q⁻¹ : K)) + matter| = 1
 
 omit [IsStrictOrderedRing K] in
 /-- The conjecture, with the braid term written out: `ρ · |(q − q⁻¹) z² + z + matter| = 1`. -/
-theorem HopfElectronTwoTermMassConj.closed_form {U : HeckeCoset.MarkovTraceFamily K q q⁻¹ z}
-    {ρ : ℕ} {matter : K} (hq : q ≠ 0) (h : HopfElectronTwoTermMassConj U ρ matter) :
-    (ρ : K) * |(q - q⁻¹) * (z * z) + z + matter| = 1 := by
+theorem HopfElectronTwoTermMassConj.closed_form
+    {U : HeckeCoset.MarkovTraceFamily K (q : K) (↑q⁻¹ : K) z}
+    {ρ : ℕ} {matter : K} (h : HopfElectronTwoTermMassConj U ρ matter) :
+    (ρ : K) * |((q : K) - (↑q⁻¹ : K)) * (z * z) + z + matter| = 1 := by
   have h1 := h.two_term_unit
-  rwa [tr_electronWord, mul_inv_cancel₀ hq, one_mul] at h1
+  rwa [tr_electronWord, q.mul_inv, one_mul] at h1
 
 end Conjecture
 

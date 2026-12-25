@@ -1,0 +1,20 @@
+K4 q^+2l positive uniform {'L': '8.18729718658', 'B_MeV': '24.179', 'vs_AME_pct': '-14.55'}
+K4 q^+2l positive primary {'L': '8.19997254163', 'B_MeV': '24.2165', 'vs_AME_pct': '-14.42'}
+prism q^+2l positive uniform {'L': '9.83435194387', 'B_MeV': '29.0432', 'vs_AME_pct': '-9.223'}
+prism q^+2l positive primary {'L': '9.845729585', 'B_MeV': '29.0768', 'vs_AME_pct': '-9.118'}
+coef q^+2l positive uniform c3bar 0.629398273715151 c4bar -0.280942811603898
+K4 q^+2l negative uniform {'L': '8.09062612456', 'B_MeV': '23.8936', 'vs_AME_pct': '-15.56'}
+K4 q^+2l negative primary {'L': '8.10526931884', 'B_MeV': '23.9368', 'vs_AME_pct': '-15.4'}
+prism q^+2l negative uniform {'L': '9.81584986238', 'B_MeV': '28.9885', 'vs_AME_pct': '-9.394'}
+prism q^+2l negative primary {'L': '9.82982624122', 'B_MeV': '29.0298', 'vs_AME_pct': '-9.265'}
+coef q^+2l negative uniform c3bar 0.647188552869784 c4bar -0.467279637337671
+K4 q^-2l positive uniform {'L': '9.87468464467', 'B_MeV': '29.1623', 'vs_AME_pct': '3.063'}
+K4 q^-2l positive primary {'L': '9.79004631866', 'B_MeV': '28.9123', 'vs_AME_pct': '2.179'}
+prism q^-2l positive uniform {'L': '10.7044387499', 'B_MeV': '31.6128', 'vs_AME_pct': '-1.192'}
+prism q^-2l positive primary {'L': '10.6614094378', 'B_MeV': '31.4857', 'vs_AME_pct': '-1.589'}
+coef q^-2l positive uniform c3bar 0.620275375397029 c4bar (1.47430043486964 - 1.40534590882241j)
+K4 q^-2l negative uniform {'L': '9.23558005895', 'B_MeV': '27.2749', 'vs_AME_pct': '-3.608'}
+K4 q^-2l negative primary {'L': '9.19805737155', 'B_MeV': '27.1641', 'vs_AME_pct': '-3.999'}
+prism q^-2l negative uniform {'L': '10.6483096733', 'B_MeV': '31.447', 'vs_AME_pct': '-1.71'}
+prism q^-2l negative primary {'L': '10.6210895176', 'B_MeV': '31.3666', 'vs_AME_pct': '-1.961'}
+coef q^-2l negative uniform c3bar 0.651874196203981 c4bar (0.869474390225868 - 0.281069181764482j)

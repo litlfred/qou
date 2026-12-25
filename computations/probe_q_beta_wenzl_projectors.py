@@ -1,3 +1,10 @@
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys
 from pathlib import Path
 import json
@@ -19,9 +26,14 @@ for _p_qp in (_Path_qp(__file__).resolve().parent,
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV
 
-mp.dps = 200
+_WORK_DPS = 200
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     HERE = Path(__file__).parent.resolve()
     sys.path.insert(0, str(HERE))
     import _path_bridge as _pb
@@ -94,8 +106,7 @@ def main():
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = Path(__file__).name
-    with open(HERE / "q-beta-c3-wenzl-decomposition.witness.json", "w") as f:
-        json.dump(witness, f, indent=2)
+    atomic_write_json(HERE / "q-beta-c3-wenzl-decomposition.witness.json", witness, indent=2, ensure_ascii=True)
 
     return 0
 

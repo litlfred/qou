@@ -115,6 +115,7 @@ floor throughout is the stored f64 `y_lambda` table's precision.
 from __future__ import annotations
 
 import math
+import json
 import sys
 import warnings
 from pathlib import Path
@@ -132,6 +133,7 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
@@ -148,7 +150,7 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
+set_compute_dps(85)
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 HF = float(_H)
@@ -323,7 +325,8 @@ def main() -> int:
     b2 = float(AME_B_DEUTERON_MEV_VALIDATION)
     b3h = float(AME_B_TRITIUM_MEV_VALIDATION)
     b3he = float(AME_B_HE3_MEV_VALIDATION)
-    L2 = 0.676821586741                       # 2H, its single p-n bond
+    _bonds_wit = json.loads((HERE / "binding_lp_with_inter_nucleon_bonds_probe.witness.json").read_text(encoding="utf-8"))
+    L2 = float(_bonds_wit["data"]["L_totals"]["deuteron"])  # 2H, its single p-n bond
     e_a, e_m = b2 / b3he, b3h / b3he
     out = {}
     print(f"     {'model':<18s} {'2H/3He':>18s} {'3H/3He':>18s}")
@@ -347,7 +350,10 @@ def main() -> int:
 
     # ── A6. no single distance weight fits both ratios ────────────────
     print("\n  6. and no single distance weight fits both ratios")
-    L_pn, L_pp, L_nn = 0.676821592386, 0.489899384255, 0.907262265533
+    _ext_wit = json.loads((HERE.parent / "bond-extensivity-equal-weight.witness.json").read_text(encoding="utf-8"))
+    L_pn = float(_bonds_wit["data"]["bond_constants"]["L_pn"])
+    L_pp = round(float(_ext_wit["data"]["eps_bond"]["pp"]), 12)
+    L_nn = float(_bonds_wit["data"]["bond_constants"]["L_nn"])
     f_a = (L_pn / e_a - 2 * L_pn) / L_pp
     f_m = (e_m * 2 * L_pn - (L_pn + L_nn)) / (L_pn - e_m * L_pp)
     ok = abs(f_a - f_m) > 1.0 and f_m < 0

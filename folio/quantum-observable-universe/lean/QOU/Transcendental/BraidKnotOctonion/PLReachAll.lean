@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
+import QOU.Transcendental.BraidKnotOctonion.PLPerturb.DeltaEquivOfPreconnected
 
 set_option autoImplicit false
 
@@ -30,7 +31,6 @@ theorem deltaEquiv_of_reaches_all (L : PolygonalLink ℝ E) (P : Fin L.k → Pol
       L'.Reaches m (P i))
     (L'' : PolygonalLink ℝ E) (hk : L.k = L''.k) (hc : ∀ i, L''.comp (Fin.cast hk i) = P i) :
     DeltaEquiv L L'' := by
-  classical
   have key : ∀ j, j ≤ L.k → ∃ Lj : PolygonalLink ℝ E, DeltaEquiv L Lj ∧ ∃ hj : L.k = Lj.k,
       ∀ i, Lj.comp (Fin.cast hj i) = if (i : ℕ) < j then P i else L.comp i := by
     intro j

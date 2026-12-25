@@ -11,8 +11,8 @@ weak-vertex form factor `|W(q)|²`, with
 (`WeakVertexT35TraceClosedForm`). The rate scales by `|W|²/s²` under that
 substitution, so the half-lives scale by `s²/|W|²`.
 
-This file records, as a checked inequality at the proton pin
-`q₀ ≈ 1.1099785`, that the factor lies between `129` and `130` — the
+Evaluated at the input `q₀` (an evaluation, with no Lean: owner card
+2026-12-11), the factor lies between `129` and `130`: the
 substitution shortens every predicted half-life by two orders of magnitude.
 It therefore cannot be the `10–17 %` correction the corpus attributed to it.
 This is a scope-(a) negative about the *prescribed substitution*, not about
@@ -44,17 +44,59 @@ over a field. Verified `lean`-direct.
 
 namespace QOU.Braiding.WeakVertexT35
 
+section RingForms
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring form of `sSq`: `s² = (q − 1)² q⁻¹`. -/
+noncomputable def sSqR (q : R) : R := (q - 1) ^ 2 * Ring.inverse q
+
+/-- `s² = q + q⁻¹ − 2` over a commutative ring. -/
+theorem sSqR_eq (q : R) (hq : IsUnit q) : sSqR q = q + Ring.inverse q - 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  unfold sSqR
+  linear_combination (q - 2) * e
+
+/-- Ring form of `substitutionRateFactor`, `|W|² s⁻²`. -/
+noncomputable def substitutionRateFactorR (q : R) : R :=
+  (weakVertexTraceR q) ^ 2 * Ring.inverse (sSqR q)
+
+/-- Closed form of the ring rate factor: `q⁵ (q¹² + q⁸ − 1)² ((q² + 1)⁴ (q − 1)²)⁻¹`. -/
+theorem substitutionRateFactorR_eq (q : R) (hq0 : IsUnit q) (hq1 : IsUnit (q - 1))
+    (h2 : IsUnit (q ^ 2 + 1)) :
+    substitutionRateFactorR q =
+      q ^ 5 * (q ^ 12 + q ^ 8 - 1) ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 4 * (q - 1) ^ 2) := by
+  have e := Ring.mul_inverse_cancel q hq0
+  have e1 := Ring.mul_inverse_cancel _ hq1
+  have es := Ring.mul_inverse_cancel _ h2
+  have hinv : Ring.inverse (sSqR q) = q * Ring.inverse (q - 1) ^ 2 := by
+    have hu : IsUnit (sSqR q) := (hq1.pow 2).mul (isUnit_ringInverse.2 hq0)
+    have et := Ring.inverse_mul_cancel _ hu
+    have h1 : sSqR q * (q * Ring.inverse (q - 1) ^ 2) = 1 := by
+      unfold sSqR
+      linear_combination ((q - 1) * Ring.inverse (q - 1)) ^ 2 * e +
+        ((q - 1) * Ring.inverse (q - 1) + 1) * e1
+    linear_combination (-Ring.inverse (sSqR q)) * h1 + (q * Ring.inverse (q - 1) ^ 2) * et
+  unfold substitutionRateFactorR weakVertexTraceR
+  rw [hinv]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  · ring
+
+end RingForms
+
 variable {K : Type*} [Field K]
+
 
 /-- The single-crossing coupling `s² = (q^{1/2} − q^{-1/2})² = q + q⁻¹ − 2 = (q − 1)²/q`,
 written without the square root. -/
 noncomputable def sSq (q : K) : K := (q - 1) ^ 2 / q
 
+theorem sSq_eq_R (q : K) : sSq q = sSqR q := by
+  simp only [sSq, sSqR, Ring.inverse_eq_inv', div_eq_mul_inv]
+
 /-- `s² = q + q⁻¹ − 2`: the square-root form and the rational form agree. -/
 theorem sSq_eq (q : K) (hq : q ≠ 0) : sSq q = q + q⁻¹ - 2 := by
-  unfold sSq
-  field_simp
-  ring
+  simpa [sSq_eq_R, Ring.inverse_eq_inv'] using sSqR_eq q hq.isUnit
 
 /-- The rate-scaling factor of the prescribed substitution, `|W|²/s²`, as a rational
 function of `q`. **One** power of `sSq`: the rate carries the single-crossing amplitude
@@ -66,21 +108,10 @@ noncomputable def substitutionRateFactor (q : K) : K :=
 theorem substitutionRateFactor_eq (q : K) (hq0 : q ≠ 0) (hq1 : q ≠ 1) (h2 : q ^ 2 + 1 ≠ 0) :
     substitutionRateFactor q =
       q ^ 5 * (q ^ 12 + q ^ 8 - 1) ^ 2 / ((q ^ 2 + 1) ^ 4 * (q - 1) ^ 2) := by
-  unfold substitutionRateFactor weakVertexTrace sSq
   have hq1' : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
-  field_simp
-
-/-- **The negative, checked at the proton pin, at the corrected power.** At
-`q₀ = 1.1099785` the factor lies in `(129, 130)`: the substitution multiplies every decay
-rate by about `129`, shortening every predicted half-life by two orders of magnitude. Far
-too large to be the `10–17 %` correction the corpus attributed to it, so the scope-(a)
-negative stands — at `129×`, not the `1.19·10⁴` this file claimed until 2026-09-05
-(bean `qou-xql6`). Stated as a two-sided band on the measured value, not a round window. -/
-theorem substitutionRateFactor_near_one_hundred_thirty :
-    (129 : ℝ) < substitutionRateFactor (1.1099785 : ℝ) ∧
-      substitutionRateFactor (1.1099785 : ℝ) < 130 := by
-  rw [substitutionRateFactor_eq _ (by norm_num) (by norm_num) (by positivity)]
-  constructor <;> norm_num
+  have := substitutionRateFactorR_eq q hq0.isUnit hq1'.isUnit h2.isUnit
+  simpa [substitutionRateFactor, substitutionRateFactorR, weakVertexTrace_eq_R, sSq_eq_R,
+    Ring.inverse_eq_inv', div_eq_mul_inv] using this
 
 /-- **Why the factor has no classical limit** — the fact that retired the "order derived"
 bridge of bean `qou-q2l7`. At `q = 1` the denominator vanishes while the numerator does

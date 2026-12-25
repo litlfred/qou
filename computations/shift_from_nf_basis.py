@@ -35,7 +35,7 @@ operator-selection LP for cross-partition cancellation Δ_cross, use
 the Gram-inverse to translate.
 
 Reference blocks:
-  - prop:atom-knot-mass-derivation
+  - prop:atom-word-mass-derivation
   - prop:operator-selection-lp
 """
 from __future__ import annotations
@@ -320,7 +320,7 @@ def main() -> int:
             source="empirical_shift_neutron_h3_standalone (this witness)",
         )
     )
-    out_path = builder.save()
+    out_path = builder.save(extra={"q0Anchor": "independent", "q0AnchorReason": "pure symbolic normal-form basis shift computation in formal indeterminate q; no physical q0 pin"})
     print()
     print(f"Witness: {out_path}")
     return 0

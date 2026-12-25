@@ -1,8 +1,8 @@
 {
   "engine": "snappea",
   "engineVersion": "snappy 3.3.2",
-  "computedAt": "2026-12-11T00:57:21.553317+00:00",
-  "commitSha": "fb1c08e1741412d6d25ec1526c6a11cfd2de72c6",
+  "computedAt": "2026-12-19T03:34:05.256730+00:00",
+  "commitSha": "0301dad6665e96b442cf60135353a5c87169b2ff",
   "assertions": [
     {
       "name": "Vol(0_1) — unknot (neutrino)",
@@ -97,7 +97,7 @@
     {
       "name": "ℏ_q = 1 - 1/q",
       "computed": 0.09908172650757774,
-      "expected": 0.09905,
+      "expected": 0.09907,
       "passed": true,
       "tolerance": "0.001",
       "unit": "dimensionless",
@@ -108,12 +108,12 @@
   "durationMs": 0,
   "computation": "knot-volumes",
   "scriptFile": "knot-volumes.py",
-  "scriptHash": "4d63fe54a3f5",
-  "scriptCommitSha": "fb1c08e1741412d6d25ec1526c6a11cfd2de72c6",
+  "scriptHash": "892a65592383",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -124,7 +124,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {

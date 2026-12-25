@@ -45,6 +45,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 del _sys, _Path, _bridge
 
 import sys
@@ -66,11 +67,8 @@ from experimental_constants import M_E_MEV  # noqa: E402
 
 def li2q_symmetric(z, q, terms=400):
     """Symmetric q-dilogarithm Li_2^q(z) = Σ_{n≥1} z^n/(n·[n]_q)."""
-    total = mp.mpf(0)
-    for n in range(1, terms + 1):
-        qn = (q ** n - q ** (-n)) / (q - 1 / q)  # [n]_q
-        total += z ** n / (n * qn)
-    return total
+    # Was a fixed 400-term partial sum; now the certified series.
+    return _li_2_q_cert(z, q)
 
 
 def main() -> int:

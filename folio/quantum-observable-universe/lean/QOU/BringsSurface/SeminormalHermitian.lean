@@ -68,7 +68,7 @@ theorem trace_mul_dag (g : n → ℝ) (hg : ∀ i, g i ≠ 0) (X : Matrix n n �
     intro k i; simp [dag, mul_diagonal, diagonal_mul]
   simp only [trace, diag, mul_apply, hM]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  field_simp [hg i, hg j]
+  ring
 
 theorem trace_mul_dag_nonneg (g : n → ℝ) (hg : ∀ i, 0 < g i) (X : Matrix n n ℝ) :
     0 ≤ (X * dag g X).trace := by
@@ -125,7 +125,7 @@ theorem pair_factor_pos (q : ℝ) (hq : 1 < q) (m : ℕ) (hm : 2 ≤ m) :
   have hq4 : q ^ 2 < q ^ 4 := by nlinarith
   have hX1 : 1 < X := by linarith
   have hXq : q ^ 2 < X := by linarith
-  simp only [seminormalParam, e1, e2]
+  simp only [seminormalParam_eq_div, e1, e2]
   have hX0 : X ≠ 0 := by positivity
   have hXm : X - 1 ≠ 0 := by linarith
   have h1X : 1 - X ≠ 0 := by linarith
@@ -134,8 +134,20 @@ theorem pair_factor_pos (q : ℝ) (hq : 1 < q) (m : ℕ) (hm : 2 ≤ m) :
     linarith
   have key : 1 + (q - q⁻¹) / (1 - X) * ((q - q⁻¹) / (1 - X⁻¹)) =
       (X - q ^ 2) * (X * q ^ 2 - 1) / (q ^ 2 * (X - 1) ^ 2) := by
-    field_simp
-    ring
+    have ha := mul_inv_cancel₀ h1X
+    have hb := mul_inv_cancel₀ h1Xi
+    have hXi := mul_inv_cancel₀ hX0
+    have hqi := mul_inv_cancel₀ hq0.ne'
+    rw [eq_div_iff (mul_ne_zero (pow_ne_zero 2 hq0.ne') (pow_ne_zero 2 hXm)), div_eq_mul_inv,
+      div_eq_mul_inv]
+    generalize (1 - X)⁻¹ = a at ha ⊢
+    generalize (1 - X⁻¹)⁻¹ = b at hb ⊢
+    have h1 : q * (q - q⁻¹) = q ^ 2 - 1 := by linear_combination -hqi
+    have h2 : (X - 1) * a = -1 := by linear_combination -ha
+    have h3 : (X - 1) * b = X := by linear_combination X * hb + b * hXi
+    linear_combination
+      (q * (q - q⁻¹) + (q ^ 2 - 1)) * ((X - 1) * a) * ((X - 1) * b) * h1 +
+        (q ^ 2 - 1) ^ 2 * ((X - 1) * b) * h2 - (q ^ 2 - 1) ^ 2 * h3
   rw [key]
   have : 0 < X * q ^ 2 - 1 := by nlinarith
   have : 0 < X - q ^ 2 := by linarith

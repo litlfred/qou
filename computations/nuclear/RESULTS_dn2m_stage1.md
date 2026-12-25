@@ -316,26 +316,35 @@ Bold marks the value inside the chamber (0.020137, 0.025560).
 
 Nothing is scored or adopted.
 
-## Stage 6⁗: where the proton l² excess comes from
+## Stage 6⁗: why the proton l² strength runs high
 
-**Preregistration:** `PREREGISTRATION_dn2m_stage6fourth_proton_l2_decomposition.md` (committed by the previous driver before any run). **Probe:** `dn2m_stage6fourth_proton_l2_decomposition_probe.py` (written by the takeover session from the stage 6‴ probe, committed before the run); **result:** `dn2m-stage6fourth-proton-l2-decomposition.result.json`. Run under `flock heavy.lock`, checkpointed per nuclide and variant. A diagnostic attribution only; nothing is a candidate, nothing is selected, no AME value is read. The neutron reference reproduces stage 6‴ (¹²⁰Sn 0.0279, ²³⁸U 0.0251).
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fourth_proton_l2_decomposition.md`. **Probe:** `dn2m_stage6fourth_proton_l2_probe.py`. Carl tapped "Derive why protons run high" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMKR3s1oohudHMnNmyJkyNnW).
 
-| nuclide | neutron D_F | P0 corpus | P1 Coulomb shape removed | P2 one radius |
+The first run was cut off before ²³⁸U, at 23:33Z on Dec 11. ²³⁸U was rerun alone on Dec 18 with the same code (`DN2M_S6_ONLY=92_146`). Both logs are committed as `dn2m-stage6fourth-proton-l2.run1.log` and `dn2m-stage6fourth-proton-l2.run2-U238.log`, and the ²³⁸U result json is `dn2m-stage6fourth-proton-l2-92_146.result.json`.
+
+| proton D_F | ¹²⁰Sn | ¹⁷⁰Yb | ²⁰⁸Pb | ²³⁸U |
 |---|---|---|---|---|
-| ¹²⁰Sn | 0.0279 | 0.0309 | 0.0178 | 0.0358 |
-| ¹⁷⁰Yb | 0.0258 | 0.0392 | 0.0297 | 0.0454 |
-| ²⁰⁸Pb | undefined (3s virtual) | 0.0358 | 0.0206 | 0.0419 |
-| ²³⁸U | 0.0251 | 0.0380 | 0.0256 | 0.0446 |
+| P0 corpus (Coulomb ball at q₀²λ̄_πA^{1/3}) | 0.0309 | 0.0392 | 0.0358 | 0.0380 |
+| P1 Coulomb flattened to V_C(0) | 0.0178 | 0.0297 | 0.0206 | 0.0256 |
+| P2 Coulomb ball at the well radius | 0.0358 | 0.0454 | 0.0419 | 0.0446 |
+| neutron, for reference | 0.0279 | 0.0258 | undefined (3s virtual) | 0.0251 |
 
-The chamber is 0.020137 to 0.025560.
+**Reading (attribution only):**
+- **P1 − P0 ≈ −0.010 to −0.015.** The Coulomb potential's shape inside the nucleus causes the whole proton excess. With the parabola removed, proton D_F (0.018–0.030) falls to the neutron scale.
+- **P2 − P0 ≈ +0.005 to +0.006.** Putting the charge at the well radius makes the parabola steeper and the excess larger. So the two corpus radii do not cause the excess.
+- **Mechanism.** Inside a charged ball the potential falls outward as a parabola. Added to the flat-bottomed nuclear well, it flattens the interior further, and a flatter well splits l more strongly.
+- **Law H** (`docs/audits/2026-12-05-one-radius-law-two-moments.md`, relayed by the Coulomb-radius thread) says c_fcc is the half-density radius for well geometry and q₀² is the rms-equivalent Coulomb moment. A Coulomb potential built from the well's own density would lie near P2, so the proton excess is robust under law H.
 
-- **P1 − P0 (Coulomb shape inside the nucleus):** 0.0131, 0.0095, 0.0152, 0.0124 for Sn, Yb, Pb, U. Removing the shape brings the proton D_F down to the neutron level or below it (¹²⁰Sn P1 0.0178 is below the neutron 0.0279). So the Coulomb shape accounts for essentially all of the proton excess.
-- **P2 − P0 (the two corpus radii differing):** +0.0049, +0.0062, +0.0061, +0.0066. Putting the Coulomb ball at the well radius raises D_F further, so the radius mismatch (R_C 8.6–10.8 fm against well 5.8–7.3 fm) is not the cause; it partly offsets the shape effect.
-- **In the chamber:** P1 lands in it for ²⁰⁸Pb (0.0206) and at its upper edge for ²³⁸U (0.02566, above 0.02556 by 0.0001).
+**Comparison with main.** Since #15352, production uses the zero-fit Thomas value D_Thomas = (q₀ − 1)/(4q₀²) = 0.02232. That value is A- and species-independent, and it is proved inside the seven-magic chamber.
+- The well's neutron D_F (0.025–0.028, A ≥ 120) sits 12–25 % above it.
+- The well's proton D_F with Coulomb (0.031–0.039) sits 40–75 % above it.
+- Without the Coulomb parabola, the protons (0.018–0.030) bracket it.
 
-**Reading (scope a, attribution only).** The proton l² strength runs high because of the shape of the corpus Coulomb potential inside the nucleus, not because of the radius choice. This says nothing about whether the corpus Coulomb ball radius (c = q₀², owner ruling) is right. A model change needs the owner's tap, and none is proposed. Limits: float64 finite-difference levels (declared); ¹²⁰Sn and ¹⁷⁰Yb in P1 are not bracketed by the chamber, so no band claim is made.
+**Open question this raises.** Can one species-blind D, together with the chamber built from both species' magic numbers, absorb a Coulomb-driven proton l² term? Or should the proton oscillator carry its own D? The second would be a model change, and needs the owner's tap.
 
 ## Stage 6''''': finite-size (diffuse) proton Coulomb, F0 / F2 (takeover branch, PR #13734)
+
+The takeover branch's own rerun of stage 6⁗ (`dn2m_stage6fourth_proton_l2_decomposition_probe.py`, result `dn2m-stage6fourth-proton-l2-decomposition.result.json`, audit `dn2m_stage6fourth_decomposition_check.py`) reproduces the stage-6⁗ table above to every printed digit; it is kept as the reference run for this stage.
 
 **Preregistration:** `PREREGISTRATION_dn2m_stage6fifth_finite_size_proton_coulomb.md`, committed before the probe ran. **Probe:** `dn2m_stage6fifth_finite_size_coulomb_probe.py` (float64 finite-difference solver as in 6'''', declared). **Result:** `dn2m-stage6fifth-finite-size-coulomb.result.json`. Neutron reference reproduced stage 6''' exactly for 120Sn (0.027854, to all digits). Chamber 0.020137-0.025560. `selected = "none"`.
 
@@ -373,3 +382,211 @@ The chamber is 0.020137 to 0.025560.
 **Backup verdict: NEGATIVE (scope (a)).** 0 of 3 inside the chamber for both S1 and S2; screening raises D_F further above the chamber than the uniform ball (P0 0.031-0.039), so it moves the wrong way. These are diagnostic variants with no derivation and the screening lengths were not chosen by outcome. Nothing wired; c = q0^2 untouched; `selected = "none"`.
 
 **Net for 6'''''.** None of P0, F0, F2, S1, S2 puts the proton D_F in the chamber; only removing the Coulomb term (P1, 208Pb) does. The proton l^2 excess is tied to the presence of the interior Coulomb potential, and no corpus-length variant of it tested here removes it.
+
+## Stages 7 and 7′: the Coulomb l² correction at first order
+
+**Preregistrations:** `PREREGISTRATION_dn2m_stage7_coulomb_l2_first_order.md` and `PREREGISTRATION_dn2m_stage7prime_coulomb_depth_first_order.md`. **Probe:** `dn2m_stage7_coulomb_l2_first_order_probe.py`. **Result:** `dn2m-stage7-coulomb-l2-first-order.result.json`. Carl's tap: card cmsg_01CLiYvjTLE97k3bqmy2GDQM8fvwcyxri4sfhUQMtRhpak.
+
+**Stage 7, the parabola alone: C1 fails, with the wrong sign.**
+- In a pure oscillator ⟨r²⟩_{n_r l} = b²(N + 3/2), the same for every l, so the parabola gives no l² term.
+- In the finite well, the near-threshold low-l levels are the extended ones. The parabola lowers them most, which *reduces* the l splitting: ΔD_C = −0.0071 (Sn), −0.0004 (Yb), −0.0029 (U).
+
+**Stage 7′, the full P0 − P1 perturbation: right sign, and mostly the proton depth.**
+
+| | ¹²⁰Sn | ¹⁷⁰Yb | ²³⁸U |
+|---|---|---|---|
+| depth term (V_C(0)/ħω)·S_N[⟨f⟩] | +0.0233 | +0.0132 | +0.0223 |
+| Coulomb term | −0.0063 | −0.0003 | −0.0028 |
+| first order, total | 0.0170 | 0.0129 | 0.0196 |
+| measured excess D_P0 − D_P1 | 0.0131 | 0.0095 | 0.0124 |
+| miss | +30 % | +35 % | +58 % |
+
+²⁰⁸Pb is undefined: its P1 3p level is unbound.
+
+- **C1′ fails at the ±30 % line.** Sn is borderline at 29.6 %; Yb and U fail. First order overshoots by 1.3–1.6×, so the second-order term, from the wavefunctions changing, is not small.
+- **Mechanism, corrected.** The proton excess comes from the corpus depth rule `V_p = E_F,p + B/A + V_C(0)`. To keep the proton Fermi level at −B/A despite the Coulomb potential, the proton nuclear well is deeper by V_C(0) = (3/2)(Z−1)αħc/R_C, which is 12–18 MeV here. A deeper well is more square, so it splits l more. The Coulomb parabola itself works slightly the other way. This is the corpus analogue of the optical model's Coulomb correction to the proton depth.
+- **Correction to stage 6⁗.** Stage 6⁗ called P0 − P1 "the Coulomb shape". That difference also contains the depth term, and the depth term is what drives the excess.
+- **The closed-form part.** The prefactor V_C(0)/ħω = (3/2)(Z−1)αħc/(R_C·ħω(A)) is a ring expression in Z and A at fixed q₀. The slope S_N[⟨f⟩] is a property of the well, not of the oscillator: in a pure oscillator well its analogue vanishes.
+
+Nothing is wired.
+
+## Stage 8, part 1: c1bP rescored on main (D_Thomas) and wired as a Conditional row (2026-12-18)
+
+Amendment A1 (preregistration, before any scoring run): main merged #15352 and three earlier producer changes (N53 cap dropped, one scored neutron, the βstar_min spherical variational floor), so the stage-8 producer was rebuilt on main's producer, with c1bP removing main's whole shell term `max(sh_sph, sh_d + db_def)`. The arm_4 reference reproduces main's witness exactly (assertion passes).
+
+| arm | binding 2548 med | Q_α 1051 med | Q_α A<150 | Q_α A≥150 | Q_α 150–209 | cert (keV) |
+|---|---|---|---|---|---|---|
+| arm_4 (main, D_Thomas) | 0.5571 % | 17.93 % | 31.58 % | 15.53 % | 23.01 % | — |
+| c1bP, D = 11/500 | 0.5275 % | 20.07 % | 27.60 % | 19.13 % | 21.99 % | 0.88 |
+| c1bP, D_Thomas | 0.5275 % | 20.10 % | 29.30 % | 19.22 % | 22.11 % | 0.95 |
+
+Binding improves; Q_α rises 17.9 → 20.1 %, the same error scale (owner rule 2026-12-04). It improves below A = 150 and in 150–209, and loses at A ≥ 210. On Carl's "wire in compute if lean" (2026-12-18), c1bP-Thomas is wired as rows `binding_deformed_level_pairing` and `q_alpha_deformed_level_pairing`, labelled Selected because they keep production's selected pairing constants (1/√A strength, LN window and step counts), stated as conditional on `conj:deformed-level-pairing-shell` (Lean class `QOU.Nuclear.DeformedLevelPairing.DeformedLevelPairingShell`, compiled, no sorry, axioms propext/Classical.choice/Quot.sound). Production is unchanged. The well arm (12 per-bin D sets) follows in part 2.
+
+Lean (`DeformedLevelPairingShell.lean`), in words: cutting an operator to |ΔN| ≤ k keeps it symmetric and leaves anything already in the band alone, and band widths add under products, so the cut removes only the |ΔN| = 4 tail; the ladder-referenced pairing correction vanishes on the ladder; the grid minimum is attained and never positive because the sphere is on the grid at zero liquid-drop cost; so the arm's binding is at least its spherical value (`binding_ge_spherical`), which is main's βstar_min floor restated for the deformed levels.
+
+## Stage 8, part 2: the well-derived D per species (2026-12-18), VOID by (iv), would refute by (i)
+
+| arm | binding 2548 med | Q_α 1051 med | A<150 | A≥150 | 150–209 | deformed / on boundary |
+|---|---|---|---|---|---|---|
+| arm_4 (main) | 0.5571 % | 17.93 % | 31.58 % | 15.53 % | 23.01 % | — |
+| c1bP-11/500 | 0.5275 % | 20.07 % | 27.60 % | 19.13 % | 21.99 % | 938 / 10 |
+| c1bP-Thomas | 0.5275 % | 20.10 % | 29.30 % | 19.22 % | 22.11 % | 939 / 10 |
+| c1bP-well | 0.5333 % | 22.01 % | 32.42 % | 21.36 % | 20.92 % | 1025 / 34 |
+
+Convergence certificate per set (keV): 11/500 0.88, Thomas 0.95; well neutrons 1.9, 0.19, 9.8, 0.20, 1.9, 12.8; well protons 45, 491, 89, 340, 815, 1504.
+
+- **(iv) fires, so the run is void.** Every proton set and four neutron sets are above 1 keV. The proton D_F values (0.032 to 0.039) lie outside the magic-number chamber (0.02014, 0.02556), where stage 1 had already found that the r²Y40 tail does not converge at N_max = 26. The well's proton l² strength cannot be scored with this oscillator.
+- **Not certified, for information only:** (i) would fire (Q_α 22.01 % > 17.93 %), while (ii) and (iii) would not (binding 0.533 % < 0.557 %; 34 of 1025 on the boundary). Only 150–209 improves (20.9 %).
+- Nothing changes in production or in the wired c1bP-Thomas row.
+
+## Stage 9: where c1bP loses Q_α above A = 210 (diagnostic, preregistered)
+
+337 emitters with parent A ≥ 210 and both nuclides in S_full. The terms sum exactly to ΔQ = Q(c1bP) − Q(arm_4) (residual 0). Medians in MeV, signed errors as Q_pred − Q_AME.
+
+| band | n | ΔQ | arm_4 err | c1bP err | shell | E_LD | Pauli | pairing |
+|---|---|---|---|---|---|---|---|---|
+| all | 337 | −0.72 | −0.01 | −0.98 | −0.82 | 0.00 | +0.01 | 0.00 |
+| 210–229 | 173 | −1.04 | +0.09 | −1.25 | −1.32 | 0.00 | +0.01 | 0.00 |
+| 230–249 | 111 | −0.73 | +0.22 | −0.54 | −0.68 | −0.05 | +0.02 | 0.00 |
+| 250+ | 53 | +0.40 | −1.56 | −1.37 | +0.22 | −0.10 | −0.02 | 0.00 |
+
+By neutron number: N 126–127 ΔQ −0.88; N 128–133 −1.30 (shell −1.40); N 134–139 −1.32 (shell −1.87, E_LD +0.50); N ≥ 140 −0.19.
+
+- **Mechanism M1, shell.** The loss comes from the shell term alone. c1bP's shell energy falls off faster than arm_4's as the daughter approaches N = 126, Z = 82, so the daughter gains too much shell binding and Q comes out about 1.3 MeV low for N = 128–139. M2 (boundary), M3 (Pauli and pairing) and M4 (stiffness) are all at or below 0.1 MeV in the median, except E_LD +0.5 in N 134–139, where shapes change.
+- 105 of the 337 parents are spherical in c1bP but deformed in arm_4 (θ₂² > 0). Above A = 250, c1bP beats arm_4 (16.1 % against 20.5 %).
+- **Reading.** arm_4 damps its spherical table with the selected k_skew = 4 second harmonic, while c1bP's Strutinsky correction on the oscillator has no such damping. The oscillator's N = 126 gap with l² at D_Thomas is too strong for the nuclides just past it. The oscillator is known to be poorest near ²⁰⁸Pb, where Nilsson–Strutinsky calculations use a folded-Yukawa or Woods–Saxon well (Möller et al. FRDM2012, in the library from PR 13633).
+
+## Stage 10 (exploratory, not preregistered): can arm_4's k_skew = 4 be derived?
+
+Carl tapped "Derive arm_4's k² damping" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMWRfbwi1btnYHnLSXe8a4wp). Reading the code: arm_4's table between closures m₀ < m₁ is `amp(f)·[(1 − 6f(1−f)) − k f(1−f)(1−2f)]`, with f = (M − m₀)/(m₁ − m₀) and k = 4 from N = 28 on. The k term is not a damping. It is an odd skew about mid-shell, which is a phase shift of the fundamental shell oscillation (f(1−f)(1−2f) has the zeros of sin 2πf). It makes the shell energy rise faster into a closure and fall faster after it.
+
+Two derived values of the same quantity, each obtained by projecting a curve onto the basis {1 − 6f(1−f), −f(1−f)(1−2f)} with a linear background (a projection of model output, no data):
+
+| shell | k from the Fermi-momentum variable u ∝ M^{1/3} | k_eff of c1bP's own spherical Strutinsky δe (D_Thomas) |
+|---|---|---|
+| 50–82 | +0.99 (phase −0.19 rad) | −1.66 |
+| 82–126 | +0.86 (−0.16 rad) | −0.02 |
+| 126–184 | +0.76 (−0.14 rad) | −2.11 (data only up to M = 160) |
+
+- **Neither gives 4.** Writing the shell oscillation as periodic in the Fermi momentum (k_F R ∝ M^{1/3}, the periodic-orbit variable) gives a skew of the right sign but 4–5 times too small. The derived oscillator levels give no skew, or a skew of the opposite sign.
+- So k_skew = 4 stays a selected constant: no derivation found here. It is also not something c1bP lacks, because c1bP computes its shell energy from levels and has no table to damp. The heavy Q_α gap between the two arms is the gap between arm_4's selected skew and what the derived levels give.
+- These runs were exploratory and were not preregistered. A scored use of the derived k ≈ 0.8 needs a preregistration first.
+
+## Stage 11: arm_4 with the shell profile in the Fermi-momentum variable (preregistered)
+
+All other parts are main's arm_4. The ref arm reproduces main exactly.
+
+| arm | skew | binding 2548 | Q_α 1051 | Q_α A≥150 | Q_α 150–209 | Q_β 1013 | WKB 6 emitters | ²¹⁰Po WKB |
+|---|---|---|---|---|---|---|---|---|
+| ref (main) | selected k = 4 | 0.5571 % | 17.93 % | 15.53 % | 23.01 % | 9.631 % | 1.35 dex | 0.51 dex |
+| **u (derived)** | symmetric in u ∝ M^{1/3} | 0.6027 % | 19.73 % | 18.64 % | 23.86 % | 9.646 % | 5.39 dex | 16.6 dex |
+| kproj | per-shell projection of u | 0.6020 % | 20.00 % | 18.67 % | 23.84 % | 9.631 % | 5.54 dex | 16.5 dex |
+| k0 | none | 0.6193 % | 20.13 % | 19.77 % | 23.84 % | 9.631 % | 6.57 dex | 23.8 dex |
+
+- **Reading (a) holds for binding and Q_α.** The derived u profile stays on main's error scale (Q_α 19.73 % < 1.25 × 17.93 %). It recovers about a third of what k = 4 gains over no skew (binding 0.619 → 0.603 against 0.557; Q_α 20.13 → 19.73 against 17.93). u and its polynomial stand-in agree.
+- **The α half-lives break.** The WKB median goes from 1.35 to 5.4 dex, and ²¹⁰Po from 0.5 to 16.6 dex. Just past N = 126, k = 4 sets a Q_α that the derived profile does not reproduce, and the half-life is exponentially sensitive to it. This was not among the preregistered readings, and it is reported as found.
+- Conclusion: k_skew = 4 is still a selected constant. The Fermi-momentum variable explains part of its sign and size, not the N = 126 behaviour. Nothing is adopted, and production is unchanged.
+
+## Stage 12: shell profile between oscillator closures, shifted by the spin-orbit intruders (preregistered)
+
+| arm | binding 2548 | Q_α 1051 | Q_α A≥150 | Q_α 150–209 | Q_β 1013 | WKB 6 | ²¹⁰Po WKB |
+|---|---|---|---|---|---|---|---|
+| ref (main, k = 4) | 0.5571 % | 17.93 % | 15.53 % | 23.01 % | 9.631 % | 1.35 dex | 0.51 dex |
+| u (stage 11) | 0.6027 % | 19.73 % | 18.64 % | 23.86 % | 9.646 % | 5.39 dex | 16.6 dex |
+| **uHO (intruder-shifted)** | 0.6008 % | 19.31 % | 18.58 % | 23.83 % | 9.655 % | 5.22 dex | 16.0 dex |
+
+- **Reading (b).** Binding and Q_α stay on scale, but the WKB median of 5.22 dex is above 2 × 1.35, so (a) fails. The intruder shift moves every column slightly toward ref (Q_α 19.73 → 19.31 %), but it does not supply the N = 126 behaviour: ²¹⁰Po stays at 16 dex.
+- Two derived profiles (stages 11 and 12) both reproduce binding and Q_α on main's scale and both lose the α half-lives. What k = 4 carries is concentrated at the ²¹⁰Po Q_α, which neither profile reproduces. k_skew = 4 stays a selected constant, and production is unchanged.
+
+## Stage 13: Q_α(²¹⁰Po) between the selected (k = 4) and the derived (uHO) shell tables (preregistered diagnostic)
+
+²¹⁰Po (84, 126) → ²⁰⁶Pb (82, 124). Both nuclides are spherical in both arms (θ₂² ≤ 1.3 × 10⁻⁵), and the floor takes the spherical branch, so the attenuation/floor part is 0.
+
+| term (MeV) | ref k = 4 | uHO | contribution to ΔQ = Q_uHO − Q_ref |
+|---|---|---|---|
+| table at Z = 84 (parent) | 4.032 | 4.838 | −0.806 (Z side, 41 %) |
+| table at N = 124 (daughter) | 8.440 | 7.268 | −1.172 (N side, 59 %) |
+| table at Z = 82, N = 126 | 6.806, 9.528 | same | 0 |
+| shell part of Q | +1.685 | −0.292 | **−1.977** |
+
+- **Carrier: the table shape right at the doubly magic closure, on both sides.** k = 4 makes the shell energy rise faster into a closure (N = 124 is 1.17 MeV higher) and fall faster just past it (Z = 84 is 0.81 MeV lower). The derived profiles are smooth in M (or M^{1/3}) and cannot make that cusp. The floor and the deformation play no part.
+- A cusp at a closure is what a single-particle gap does: the first pair past a closure goes above the gap. The corpus derives those gaps: `n50_thomas_in_seven_magic_chamber` (Lean) gives every magic gap at (1, C_K, D_Thomas), and main's witness records `seven_magic_closure_gaps_over_hw`. A derived cusp, the gap times the pair count within one pair of the closure, is the next candidate.
+
+## Stage 14: shell cusp at the magic numbers from the derived gaps (preregistered)
+
+The derived gaps at (1, C_K, D_Thomas), in ħω: 28 → 0.357, 50 → 0.447, 82 → 0.536, 126 → 0.352, 184 → 0.106. At A = 208, ħω = 7.30 MeV, so the gaps at 82 and 126 are 3.91 and 2.57 MeV.
+
+| arm | binding 2548 | Q_α 1051 | Q_α A≥150 | Q_α 150–209 | Q_β 1013 | WKB 6 | ²¹⁰Po WKB |
+|---|---|---|---|---|---|---|---|
+| ref (main, k = 4) | 0.5571 % | 17.93 % | 15.53 % | 23.01 % | 9.631 % | 1.35 dex | 0.51 dex |
+| uHO (stage 12) | 0.6008 % | 19.31 % | 18.58 % | 23.83 % | 9.655 % | 5.22 dex | 16.0 dex |
+| **gapHO** | 0.5973 % | 20.52 % | 18.40 % | 26.12 % | 9.631 % | 3.82 dex | 3.95 dex |
+| gapF | 0.6107 % | 20.77 % | 18.68 % | 26.42 % | 9.631 % | 3.92 dex | 3.95 dex |
+
+- **Reading (b).** The WKB median of 3.82 dex is above 2 × 1.35, so (a) fails. With the derived gap cusp, ²¹⁰Po goes from 16 dex to 3.95 dex, and the WKB median from 5.2 to 3.8 dex. But Q_α in 150–209 worsens (23.8 → 26.1 %), and the 1051 median goes to 20.5 %, still under the same-scale bound (22.4 %).
+- The derived cusp supplies most of the ²¹⁰Po effect that k = 4 carries, without any selected constant, at a cost in mid-mass Q_α. k_skew = 4 stays selected, and production is unchanged.
+
+## Stage 15: exact closure slopes from the smooth Fermi level λ̃ (2026-12-18)
+
+Preregistration `PREREGISTRATION_dn2m_stage15_fermi_level_closure_slopes.md` (Carl's tap, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVKNMBRepnFHqAvZQ48QPe2; q-spherical arm per Carl's msg cmsg_01CLiYvjTLE97k3bqmy2GDQM9S8nRAmKWmtHY2Zba24den). Modes lamA, lamQ of `dn2m_stage11_arm4_fermi_momentum_skew_probe.py`; witnesses `dn2m-stage11-arm4-skew-lam{A,Q}.witness.json`.
+
+λ̃(m_c) (order 6, width 1.2 ħω, spherical subshells N = 0..16), in ħω; pos = (λ̃ − e_below)/gap (stage 14 assumed 0.5):
+
+| m_c | lamA gap | lamA pos | lamQ gap | lamQ pos |
+|---|---|---|---|---|
+| 28 | 0.3574 | 0.494 | 0.3685 | 0.485 |
+| 50 | 0.4466 | 0.495 | 0.4764 | 0.482 |
+| 82 | 0.5359 | 0.570 | 0.5993 | 0.530 |
+| 126 | 0.3519 | 0.418 | 0.3490 | 0.275 |
+| 184 | 0.1061 | **−0.444** | not a closure | — |
+
+- lamA's gaps equal the 30-subshell derived gaps (check). At 184 the smooth Fermi level lies *below* the last filled level, so the slope below 184 has the wrong sign: 184 is not a closure of the smooth density at this width. In the q-spherical spectrum 184 is not a closure at all (order changes above N = 6). 28–126 stay closures in both.
+
+arm_4 (stage-11 table; ref = main 0.5571 %, 17.93 %, 1.348 dex, ²¹⁰Po 0.509):
+
+| mode | B2548 | Qα1051 | A≥150 | 150–209 | WKB6 | ²¹⁰Po dex |
+|---|---|---|---|---|---|---|
+| gapHO (st. 14) | 0.5973 % | 20.52 % | — | 26.12 % | 3.82 | 3.95 |
+| lamA | 0.6174 % | 22.93 % | 20.63 % | 29.96 % | 1.80 | 4.65 |
+| lamQ | 0.6582 % | 22.38 % | 19.86 % | 32.99 % | 3.51 | −2.60 |
+
+Reading **(b)** for both (lamQ Qα 22.38 % is inside 1.25 × 17.93 = 22.41 %, but WKB 3.51 > 2.70). The exact λ̃ moves the slopes off mid-gap mainly at 126 (λ̃ sits low in the gap, more so in q) and 184 (no closure). k_skew = 4 stays selected; nothing wired.
+
+## Stage 16: full q-sphere centroids (orbit-orbit and l·s through J_q²), chamber check (2026-12-18)
+
+Requested by Carl's tap "Also q-CG quadrupole split" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMHSka71WJGU16WaU19d9tgi), which covers stage 16 then 17. **Not preregistered as a scored run:** the spectrum was computed first, as the chamber check the stage-15 preregistration already states for q-spherical spectra; nothing was scored.
+
+Centroids e = N − C_K·(J_q²(j) − J_q²(l) − J_q²(½)) − D_Thomas·(J_q²(l) − ⟨J_q²(l)⟩_N), q = q₀, N = 0..9:
+
+- Spin-orbit through J_q² is much stronger at high l (l = 6, j = 13/2: 8.43 against the classical 6).
+- **The 126 closure collapses:** gap 0.0925 ħω (classical 0.352). The largest gaps above 82 are now at **152 (0.311)** and 142 (0.21); 184 is not a closure. Order differs from the production 30-subshell chamber list from N = 4 upward.
+- The orbit-only q-sphere (stage 15 lamQ) keeps 2…126 and adds a gap at 164 (0.346).
+
+Reading: with C_K as derived (against the classical l·s), the full q-sphere spectrum fails the 7-magic chamber, so it is not scored; the producer's fixed chamber order would not even apply. Whether C_K should be read against J_q² is a derivation question, not a probe.
+
+## Stage 17: q-CG quadrupole split in arm_4 (2026-12-18)
+
+Preregistration `PREREGISTRATION_dn2m_stage17_qcg_quadrupole_split.md`; modes cg1, qcg; CG from `dn2m_qcg_rank2.py`.
+
+- The q-CG works as built: at q = 1 A_j·G₁ reproduces the rank-2 part of production's F_cl (ratio 0.92–1.09); at q₀ the split is strongly reshaped at high j (j = 13/2: F/F_cl 0.08–0.92; j = 15/2: one doublet changes sign).
+- **Every arm scores identically to ref in both modes** (arm_4 B 0.5571 %, Qα 17.930 %, WKB 1.3476 dex, ²¹⁰Po 0.5088). Reason: production computes `q_split_unit` and never reads it. The only consumer (`lvls_sph_98`) discards it (`_qs_u`), and deformation enters only through the macroscopic y20/y40 surface terms. This is the same dead variable stage 1 found ("arm_4's q_split_unit is computed but never read").
+- Reading: neither (a) nor (b) can be read, because the probe is inert in arm_4. A q-CG quadrupole split can only act where levels are actually split by Y20: the c1bP arm, whose ΔN ≤ 2 operator r²Y20 has classical CG matrix elements (`deformed_oscillator_dn2.py`).
+
+## Stage 18: C_K against J_q² (derivation + chamber scan, 2026-12-18)
+
+Requested by Carl's tap "Derive C_K against J_q²" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMEePfofQaT4J1vtc15bjZbK). No scoring; a spectrum scan, exploratory (script `dn2m_stage18_qsphere_chamber_scan.py`).
+
+**Where C_K's l-dependence comes from.** prop:framing-spin-orbit-belt-scale item 1: the ribbon-twist ratio of the two spin channels is θ_{2l+1}/θ_{2l−1} = q^{2l+1} exactly. An energy is the log of a multiplicative twist eigenvalue (the twist is the exponential of the *classical* Casimir), so the doublet splitting is C·(2l+1): classical l·s, the Casimir sitting in the exponent. C_D = (q−1)/2 and C_K = ρ·C_D are first-order coefficients of that reading.
+
+**The J_q² reading.** For j± = l ± ½: [j₊][j₊+1] − [j₋][j₋+1] = [2l+1]_q (from [a+1] − [a−1] = q^a + q^−a and [x](q^x + q^−x) = [2x]; checked numerically). So "l·s through J_q²" replaces 2l+1 by the quantum dimension [2l+1]_q. The two agree to first order in ln q, so the first-order coefficient C is unchanged. No re-derivation of C turns (2l+1) into [2l+1]_q: the difference is the l-dependence, not the strength.
+
+**Chamber scan** (zero-false-positive order of the 30 production subshells, cumulative ≤ 184):
+
+| spectrum | (C, D) chamber |
+|---|---|
+| classical (production) | C 0.062–0.074, D 0.020–0.024 (contains C_K, D_Thomas) |
+| q-orbit only, D·J_q²(l) | **empty** for every (C, D) scanned |
+| q-l·s only, C·[2l+1]_q | C 0.0445–0.057, D 0.0178–0.0205 (C_D = (q−1)/2 = 0.0550 inside; D_Thomas 0.0223 outside) |
+| full q-sphere | **empty** for every (C, D) scanned |
+
+Reading: the full q-sphere Nilsson spectrum has no magic chamber at any spin-orbit strength, so C_K cannot be re-derived to rescue it; the obstruction is the q orbit-orbit term. The q-l·s alone has a window containing the bare Dirac C_D but needs D below D_Thomas; no derived D is in that window (not searched, and not to be chosen by fit). Production keeps the classical (log-twist) reading.

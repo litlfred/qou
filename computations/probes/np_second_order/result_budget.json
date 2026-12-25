@@ -1,0 +1,14 @@
+{
+ "B1_t_eq_3_minus_h4_[3]": true,
+ "B1_factor": "-(q - 1)**4*(q + 1)**4*(q**2 - q + 1)*(q**2 + q + 1)",
+ "B2_series_in_ln_q": {
+  "[2]/2": "-ell**4/12 + ell**2/2",
+  "q^2": "2*ell",
+  "t/3": "-16*ell**4",
+  "T": "13*ell**4/12 - ell**3 + ell**2",
+  "cell/2": "-15*ell**4 - ell**3 + 3*ell**2/2 + 2*ell"
+ },
+ "B2_second_order_coeff": "3/2",
+ "B3_delta_c_diagnostic": "1.2328113",
+ "B3_data_c2_diagnostic": "2.7328113"
+}

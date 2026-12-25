@@ -4,9 +4,12 @@ import Mathlib.Tactic.Ring
 /-!
 # Tetraplectic geometry of the Bring cone — the Reeb quaternionic twist
 
-The affine cone of Bring's curve is a real 4-manifold; its 3-dimensional link
-carries a 3-Sasakian (degenerate quaternionic-contact) structure whose Reeb
-triad is modelled here on the quaternion algebra `Quaternion R`.
+The affine cone of Bring's curve is a real 4-manifold, singular at its vertex.
+Its 3-dimensional link is the unit tangent bundle `UT(Σ₄)` (Euler number `−6`,
+`BraidKnotOctonion/BringConeLinkEulerNumber.lean`), whose natural Reeb triad is the
+split form `𝔰𝔩₂(ℝ)` (`BringConeSplit.lean`). What is modelled here is the cone's
+smooth local model, the quaternion algebra `Quaternion R`, with its compact triad;
+it is not a structure on the link.
 
 We take the three Reeb operators to be **right-multiplication** by the
 imaginary units `i, j, k`.  Right-multiplication is used (rather than left) so
@@ -64,7 +67,7 @@ theorem reeb_twist_ki (p : BringCone R) :
 
 /-! ## The square of a Reeb operator is negation — a candidate for `ι`
 
-Bean `qou-wqto`. `brings-surface/archimedean-chirality.md` states that chirality
+Bean `qou-wqto`. `particles-defined/archimedean-chirality.md` states that chirality
 sits in the ±-eigenspaces of **the Reeb involution `ξ ↦ −ξ`**, and
 `QOU/StandardModel/ChiralityGradingConstruction.lean` (V10) proves that a
 globally `ι`-odd grading exists **iff `ι` is fixed-point free**

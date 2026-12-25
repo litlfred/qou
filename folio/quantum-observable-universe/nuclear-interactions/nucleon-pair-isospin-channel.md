@@ -27,7 +27,7 @@ $$
   \end{cases}
 $$
 
-## What the map encodes
+**What the map encodes**
 
 Two couplings and no others carry overall antisymmetry under simultaneous exchange of
 the colour-sheet and flavour labels: exchange-symmetric flavour with the

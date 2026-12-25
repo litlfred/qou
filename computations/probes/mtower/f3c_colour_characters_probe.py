@@ -44,7 +44,10 @@ def rep21():
         be2 = al * (h - al) + 1
         s1 = mp.matrix([[al, mp.sqrt(be2)], [mp.sqrt(be2), h - al]])
         return (s0 * s1 * s0 - s1 * s0 * s1)[0, 0]
-    al = mp.findroot(resid, mp.mpf("-0.3"))
+    # Exact algebraic solution of (s0*s1*s0 - s1*s0*s1)[0,0] = 0:
+    # (alpha - q)*((q^2 + 1)*alpha + 1/q) = 0; orthogonal (2,1) branch is alpha = -1/(q*(q^2+1)).
+    al = -mp.mpf(1) / (q * (q * q + 1))
+    assert abs(resid(al)) < mp.mpf("1e-60")
     be = mp.sqrt(al * (h - al) + 1)
     s1 = mp.matrix([[al, be], [be, h - al]])
     return s0, s1

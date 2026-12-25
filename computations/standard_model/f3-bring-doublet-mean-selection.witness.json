@@ -1,0 +1,534 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:46:20.883159+00:00",
+  "commitSha": "f6ae71b41ce8db017e05be4871393b41de760640",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3BringDoubletMeanSelection.lean (exact SymPy ring verification)"
+    },
+    {
+      "name": "max_stage_t2_and_tanh_identity_residual",
+      "computed": "1.101913435158359317164222885552282074985691537687822875239392846034471034782784488394e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F3BringDoubletMeanSelection.{f3_mu_phi_ladder_identities,f3_custodial_probability_transfer,markov_z2_deck_asymmetry_and_norm_factorization}"
+    },
+    {
+      "name": "max_flint_400bit_vs_mpmath_110dps_diff",
+      "computed": "2.661224900005094199943783572654568030154122958944176000578156307404005517965970085178e-108",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent python-flint arb (400-bit) vs mpmath (110-dps) cross-certification"
+    },
+    {
+      "name": "custodial_probability_partition_w0_plus_w1_eq_1",
+      "computed": "8.316327812515919374824323664545525094231634246700550001806738460637517243643656516182e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F3BringDoubletMeanSelection.f3_custodial_probability_transfer"
+    },
+    {
+      "name": "r_inv_equals_16_tanh_sq_ln_q0",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "r_inv = 16 h^2/[2]_q^2 = 16 tanh^2(ln q)"
+    },
+    {
+      "name": "r_inv_equals_16_custodial_singlet_triplet_transfer",
+      "computed": "1.101913435158359317164222885552282074985691537687822875239392846034471034782784488394e-110",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F3BringDoubletMeanSelection.f3_custodial_probability_transfer"
+    },
+    {
+      "name": "r_inv_equals_16_markov_z2_z2bar_sq_diff",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F3BringDoubletMeanSelection.markov_z2_deck_asymmetry_and_norm_factorization"
+    },
+    {
+      "name": "raw_markov_z2_breaks_deck_symmetry_by_h0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3BringDoubletMeanSelection.markov_z2_deck_asymmetry_and_norm_factorization"
+    },
+    {
+      "name": "unique_well_posed_exponent_in_scan_is_k_minus1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3BringDoubletMeanSelection.f3_well_posedness_iff_k_neg_one"
+    },
+    {
+      "name": "k_sub_minus1_explicit_nonmonotonicity_at_u4_u12",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3BringDoubletMeanSelection.f3_sub_minus_one_ladder_nonmonotone"
+    },
+    {
+      "name": "k_nonneg_explicit_unboundedness_witness_u_eq_B_plus_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3BringDoubletMeanSelection.f3_nonneg_ladder_unbounded"
+    },
+    {
+      "name": "normal_ordering_domain_strict_nesting_encloses_h0_sq",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3BringDoubletMeanSelection.f3_normal_ordering_thresholds"
+    },
+    {
+      "name": "strict_phenomenology_monotonicity_across_f3_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "F3BringDoubletMeanSelection.f3_seesaw_phenomenology_monotonicity"
+    },
+    {
+      "name": "all_f3_arms_satisfy_katrin_planck_desi_kamlandzen_bounds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "comparison_boundary_experimental (KATRIN 2024, Planck 2018, DESI 2024, KamLAND-Zen 800)"
+    },
+    {
+      "name": "r_inv_within_half_sigma_of_nufit60_ic24_and_ic19",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "comparison_boundary_experimental (NuFIT 6.0 IC24 & IC19)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 104,
+  "computation": "f3-bring-doublet-mean-selection",
+  "scriptFile": "f3_bring_doublet_mean_selection_probe.py",
+  "scriptHash": "209090a79bdb",
+  "scriptCommitSha": "f6ae71b41ce8db017e05be4871393b41de760640",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 60,
+    "guard_digits": 50,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f3_bring_doublet_mean_selection_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f3_bring_doublet_mean_selection_probe.py"
+  },
+  "description": "Certified 85-dps dual FLINT (400-bit) + mpmath (110-dps) algebraic selection analysis of open free factor F3 (m_nu2/m_nu3 doublet-mean O(h^4) normalization): proves via Stage-T2 Lean module F3BringDoubletMeanSelection.lean and exact SymPy/FLINT/mpmath cross-certification that r_inv = 16 h^2/[2]_q^2 = 4 h^2/mu_Phi = 16(w_1 - 3 w_0) = 16 a_e^2 = 16 tanh^2(ln q) = 16 z_2 z_2bar (z_2 - z_2bar)^2 is the UNIQUE integer exponent k = -1 in the F5 custodial-bidoublet ladder r_k = 4 h^2 mu_Phi^k that is both globally strictly monotone and uniformly bounded on u = h^2 > 0, giving dm21^2/dm31^2 = 0.0299066 (+0.13 sigma vs NuFIT 6.0 IC24) while transparently preserving the conditional readout premise (selected = 'none', fitted_parameters = 0).",
+  "data": {
+    "metadata": {
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "work_dps": 110,
+      "output_dps": 85,
+      "flint_prec_bits": 400,
+      "elapsed_ms": 1981,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/F3BringDoubletMeanSelection.lean"
+    },
+    "sympy_stage_t2_verification": {
+      "total_symbolic_defects": 0,
+      "custodial_ladder_defects": 0,
+      "probability_transfer_defects": 0,
+      "deck_and_markov_norm_defects": 0,
+      "z_ladder_classification_defects": 0,
+      "normal_ordering_threshold_defects": 0
+    },
+    "qou_substrate_custodial_bidoublet_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "u0_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "q2_0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q3_0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "dim_q_Phi": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "mu_V1_n18_doublet_mean": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954",
+      "mu_Phi_f5_bidoublet_mean": "1.010926552133130497350504833919347077442053490178376527258987699213822570092234475591",
+      "w0_singlet_weight": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+      "w1_triplet_weight": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+      "eps_Phi_probability_transfer": "0.0108084530078616063751174064809445513207023954996187253041126284092991879619248261265",
+      "a_e_skew_cayley_step": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+      "tanh_ln_q0": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+      "z2_weak_markov": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+      "z2bar_deck_dual_markov": "0.4036277383508259361649836508162243041665508962820402043425906306452152493665376854814",
+      "z2_minus_z2bar": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "z2_times_z2bar": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+      "max_identity_residual": "1.10191343516e-110",
+      "max_flint_vs_mpmath_diff": "2.66122490001e-108"
+    },
+    "f3_mu_phi_z_ladder_classification": {
+      "selected": "none",
+      "unique_well_posed_exponent_k": -1,
+      "global_ceiling_at_k_minus1": "16",
+      "cleared_headroom_at_k_minus1": "64",
+      "normal_ordering_thresholds_h2_max": {
+        "r_inv_4_over_15_85dps": "0.2666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "r_0_1_over_4_85dps": "0.25",
+        "r_mul_sqrt5_minus_2_85dps": "0.2360679774997896964091736687312762354406183596115257242708972454105209256378048994144",
+        "physical_h0_sq_inside_all_three": true
+      },
+      "entries": [
+        {
+          "exponent_k": -3,
+          "is_canonical_f3_arm": false,
+          "arm_label": "r_-3 = 4 h^2 * mu_Phi^(-3)",
+          "r_k_at_q0_85dps": "0.1692171258753200699159860082865150154567301727626359340386221030855555002517710818514",
+          "r_k_sq_at_q0_85dps": "0.02863443568950391713814951252266712816164104104619891759598334474647972880008852295031",
+          "globally_strictly_monotone_on_u_pos": false,
+          "globally_uniformly_bounded_on_u_pos": true,
+          "satisfies_F3LadderWellPosednessPremise": false,
+          "diagnostic_ratio_r_k_12_over_r_k_4_12dps": "0.375",
+          "comparison_vs_nufit60_ic24": {
+            "rel_err_pct": "-3.92745408849",
+            "pull_sigma": "-1.47050855119"
+          },
+          "comparison_vs_nufit60_ic19": {
+            "rel_err_pct": "-3.12461944299",
+            "pull_sigma": "-1.17085936335"
+          },
+          "comparison_vs_pdg2024": {
+            "rel_err_pct": "-3.77993011268",
+            "pull_sigma": "-1.4344499157"
+          }
+        },
+        {
+          "exponent_k": -2,
+          "is_canonical_f3_arm": false,
+          "arm_label": "r_-2 = 4 h^2 * mu_Phi^(-2)",
+          "r_k_at_q0_85dps": "0.1710660856230152603045710065805583282541993948236508680993004532761323166732996411436",
+          "r_k_sq_at_q0_85dps": "0.02926360565038078833926575397286307045644156425810770743416387835494132446149107332674",
+          "globally_strictly_monotone_on_u_pos": false,
+          "globally_uniformly_bounded_on_u_pos": true,
+          "satisfies_F3LadderWellPosednessPremise": false,
+          "diagnostic_ratio_r_k_12_over_r_k_4_12dps": "0.75",
+          "comparison_vs_nufit60_ic24": {
+            "rel_err_pct": "-1.81650066835",
+            "pull_sigma": "-0.680130106134"
+          },
+          "comparison_vs_nufit60_ic19": {
+            "rel_err_pct": "-0.996025743572",
+            "pull_sigma": "-0.373231393224"
+          },
+          "comparison_vs_pdg2024": {
+            "rel_err_pct": "-1.6657352229",
+            "pull_sigma": "-0.632131726998"
+          }
+        },
+        {
+          "exponent_k": -1,
+          "is_canonical_f3_arm": true,
+          "arm_label": "r_inv = 16 h^2 / [2]_q^2 = 4 h^2 / mu_Phi (unique bounded-monotone)",
+          "r_k_at_q0_85dps": "0.172935248125785702001878503695112821131238327993899604865802054548787007390797218024",
+          "r_k_sq_at_q0_85dps": "0.02990660004432706715691995383287188603262293072397978826402562036247505147996123008614",
+          "globally_strictly_monotone_on_u_pos": true,
+          "globally_uniformly_bounded_on_u_pos": true,
+          "satisfies_F3LadderWellPosednessPremise": true,
+          "diagnostic_ratio_r_k_12_over_r_k_4_12dps": "1.5",
+          "comparison_vs_nufit60_ic24": {
+            "rel_err_pct": "0.340835662742",
+            "pull_sigma": "0.127614924406"
+          },
+          "comparison_vs_nufit60_ic19": {
+            "rel_err_pct": "1.17933846772",
+            "pull_sigma": "0.441922452538"
+          },
+          "comparison_vs_pdg2024": {
+            "rel_err_pct": "0.49491380101",
+            "pull_sigma": "0.187815393135"
+          }
+        },
+        {
+          "exponent_k": 0,
+          "is_canonical_f3_arm": true,
+          "arm_label": "r_0 = 4 h^2 (classical dim(Phi)=4 baseline)",
+          "r_k_at_q0_85dps": "0.1748248341300879576080773427095532390728558428540244361438031874211611214757516094558",
+          "r_k_sq_at_q0_85dps": "0.03056372262861276720538519371135843826205597848992205781564541061367045784826732151421",
+          "globally_strictly_monotone_on_u_pos": true,
+          "globally_uniformly_bounded_on_u_pos": false,
+          "satisfies_F3LadderWellPosednessPremise": false,
+          "diagnostic_ratio_r_k_12_over_r_k_4_12dps": "3.0",
+          "comparison_vs_nufit60_ic24": {
+            "rel_err_pct": "2.54557405301",
+            "pull_sigma": "0.953108127629"
+          },
+          "comparison_vs_nufit60_ic19": {
+            "rel_err_pct": "3.40250085568",
+            "pull_sigma": "1.27498726113"
+          },
+          "comparison_vs_pdg2024": {
+            "rel_err_pct": "2.70303767222",
+            "pull_sigma": "1.02577879629"
+          }
+        },
+        {
+          "exponent_k": 1,
+          "is_canonical_f3_arm": true,
+          "arm_label": "r_mul = [2]_q^2 h^2 = 4 h^2 * mu_Phi (unnormalized quantum-trace)",
+          "r_k_at_q0_85dps": "0.1767350667943762555584139173165131414642343415096445647572810255845155250912683170504",
+          "r_k_sq_at_q0_85dps": "0.03123528383481263654093193645951152396046640697440810419370066035663289974866217503751",
+          "globally_strictly_monotone_on_u_pos": true,
+          "globally_uniformly_bounded_on_u_pos": false,
+          "satisfies_F3LadderWellPosednessPremise": false,
+          "diagnostic_ratio_r_k_12_over_r_k_4_12dps": "6.0",
+          "comparison_vs_nufit60_ic24": {
+            "rel_err_pct": "4.7987560439",
+            "pull_sigma": "1.79673947515"
+          },
+          "comparison_vs_nufit60_ic19": {
+            "rel_err_pct": "5.67451166544",
+            "pull_sigma": "2.12635658107"
+          },
+          "comparison_vs_pdg2024": {
+            "rel_err_pct": "4.95967953151",
+            "pull_sigma": "1.88215434513"
+          }
+        },
+        {
+          "exponent_k": 2,
+          "is_canonical_f3_arm": false,
+          "arm_label": "r_2 = 4 h^2 * mu_Phi^(2)",
+          "r_k_at_q0_85dps": "0.178666171715457308363948218963573942039794070545595888239943248001184997434460715764",
+          "r_k_sq_at_q0_85dps": "0.03192160091545727711058496554036837951385650377400674886588884556956780787931264987345",
+          "globally_strictly_monotone_on_u_pos": true,
+          "globally_uniformly_bounded_on_u_pos": false,
+          "satisfies_F3LadderWellPosednessPremise": false,
+          "diagnostic_ratio_r_k_12_over_r_k_4_12dps": "12.0",
+          "comparison_vs_nufit60_ic24": {
+            "rel_err_pct": "7.10144606214",
+            "pull_sigma": "2.65890750723"
+          },
+          "comparison_vs_nufit60_ic19": {
+            "rel_err_pct": "7.99644421865",
+            "pull_sigma": "2.99643260812"
+          },
+          "comparison_vs_pdg2024": {
+            "rel_err_pct": "7.26590544008",
+            "pull_sigma": "2.75734660041"
+          }
+        }
+      ]
+    },
+    "f3_neutrino_phenomenology_comparison": {
+      "selected": "none",
+      "upstream_qou_pmns_arm": "PMNS_W16_A_unframed_jm_upper_octant",
+      "upstream_qou_seesaw_arm": "LR_k14_ribbon_q0_mtau_tree_no_RG",
+      "qou_pmns_Ue2_sq_85dps": "0.292362603717373583685431781659764500658436843067036421075766914092738676359678284963",
+      "qou_pmns_Ue3_sq_85dps": "0.02257494729557165257980628338454966080349844336211720941847881356593529651763006246993",
+      "anchors": [
+        {
+          "anchor_id": "pure_qou_seesaw_LR_k14_ribbon_q0_mtau_x_PMNS_Arm_A",
+          "uses_external_mass_scale": false,
+          "strict_monotonicity_across_k_minus1_0_plus1": true,
+          "all_arms_satisfy_experimental_upper_bounds": true,
+          "arms": [
+            {
+              "exponent_k": -1,
+              "arm_id": "F3_k_minus1_r_inv",
+              "m2_meV_85dps": "8.738827632078938349468710288626313510667678332365930383024688749157805319062575902728",
+              "m3_meV_85dps": "50.53236819438156958216538286339316303783922700001747857151277674264182258566037523506",
+              "dm21_sq_eV2_85dps": "0.0000763671083831863846831295072423174918925419070279753076798880129558033667362628174866",
+              "dm21_sq_pull_sigma_vs_nufit60": "0.77216230694",
+              "sum_mnu_meV_85dps": "59.27119582646050793163409315201947654850690533238340895453746549179962790472295113779",
+              "m_beta_katrin_meV_85dps": "8.942732880729648038129918547275732121530251252745764839180573507118323655295772148468",
+              "m_bb_majorana_max_meV_85dps": "3.695671948660514020039737639636978090673229146810153875765320501362639079351127115919",
+              "m_bb_majorana_min_meV_85dps": "1.414140851243343605882141846570207615122656197576710379532281877215166056972688540834",
+              "passes_katrin_450meV": true,
+              "passes_planck_120meV": true,
+              "passes_desi_72meV": true,
+              "passes_kamlandzen_28meV": true
+            },
+            {
+              "exponent_k": 0,
+              "arm_id": "F3_k_0_r_0",
+              "m2_meV_85dps": "8.834312887783290206367977857496682393303584437452146324080448113290158971616466056754",
+              "m3_meV_85dps": "50.53236819438156958216538286339316303783922700001747857151277674264182258566037523506",
+              "dm21_sq_eV2_85dps": "0.00007804508419925393629836857604861917099355515469409480747700939570585256790052859334423",
+              "dm21_sq_pull_sigma_vs_nufit60": "1.65530747329",
+              "sum_mnu_meV_85dps": "59.36668108216485978853336072088984543114281143746962489559322485593198155727684129181",
+              "m_beta_katrin_meV_85dps": "8.970119773706674622706559310454792427318258898946061497042985505633980322857006063263",
+              "m_bb_majorana_max_meV_85dps": "3.723588266634857527424441724081603837502246913167974041889699430411337783519341344919",
+              "m_bb_majorana_min_meV_85dps": "1.442057169217687113266845931014833361951673963934530545656660806263864761140902769834",
+              "passes_katrin_450meV": true,
+              "passes_planck_120meV": true,
+              "passes_desi_72meV": true,
+              "passes_kamlandzen_28meV": true
+            },
+            {
+              "exponent_k": 1,
+              "arm_id": "F3_k_plus1_r_mul",
+              "m2_meV_85dps": "8.930841468112040960039512323684499548920808328995129159500689553392636446496644374627",
+              "m3_meV_85dps": "50.53236819438156958216538286339316303783922700001747857151277674264182258566037523506",
+              "dm21_sq_eV2_85dps": "0.00007975992932854963512808336833444370983801494470222322985769187528148109777327426421154",
+              "dm21_sq_pull_sigma_vs_nufit60": "2.55785754134",
+              "sum_mnu_meV_85dps": "59.46320966249361054220489518707766258676003532901260773101346629603445903215701960969",
+              "m_beta_katrin_meV_85dps": "8.998022301684766896028009840114214377738584911092660297678779825160954891689692174988",
+              "m_bb_majorana_max_meV_85dps": "3.751809613712912747104566350491611958317739514087395043359234769367213408610662768514",
+              "m_bb_majorana_min_meV_85dps": "1.470278516295742332946970557424841482767166564853951547126196145219740386232224193429",
+              "passes_katrin_450meV": true,
+              "passes_planck_120meV": true,
+              "passes_desi_72meV": true,
+              "passes_kamlandzen_28meV": true
+            }
+          ]
+        },
+        {
+          "anchor_id": "comparison_only_nufit60_ic24_dm31_scale_x_PMNS_Arm_A",
+          "uses_external_mass_scale": true,
+          "strict_monotonicity_across_k_minus1_0_plus1": true,
+          "all_arms_satisfy_experimental_upper_bounds": true,
+          "arms": [
+            {
+              "exponent_k": -1,
+              "arm_id": "F3_k_minus1_r_inv",
+              "m2_meV_85dps": "8.669214838230387272430793442906077682071085613354680508774777157226831847023837654374",
+              "m3_meV_85dps": "50.12983143797712791188180373138625826177939620467943532149202289257721407843268489936",
+              "dm21_sq_eV2_85dps": "0.00007515528591139391976533984398200704959998142490936120790749638397089980436914257120648",
+              "dm21_sq_pull_sigma_vs_nufit60": "0.134361005997",
+              "sum_mnu_meV_85dps": "58.79904627620751518431259717429233594385048181803411583026680004980404592545652255373",
+              "m_beta_katrin_meV_85dps": "8.871495794168553482670601382518024020412557349744255500760020318253397681706974945296",
+              "m_bb_majorana_max_meV_85dps": "3.66623252493855022439916945496228502625668155167674784438970010558364662763561955605",
+              "m_bb_majorana_min_meV_85dps": "1.402875919642101081413211700206014179000721733503494962326124352195062433251662743841",
+              "passes_katrin_450meV": true,
+              "passes_planck_120meV": true,
+              "passes_desi_72meV": true,
+              "passes_kamlandzen_28meV": true
+            },
+            {
+              "exponent_k": 0,
+              "arm_id": "F3_k_0_r_0",
+              "m2_meV_85dps": "8.763939466113620069995134439027517131831773871736638920733807866488228864080777140582",
+              "m3_meV_85dps": "50.12983143797712791188180373138625826177939620467943532149202289257721407843268489936",
+              "dm21_sq_eV2_85dps": "0.00007680663496570388398713299179664375535254667394517413129071691687215386057269577896521",
+              "dm21_sq_pull_sigma_vs_nufit60": "1.00349208721",
+              "sum_mnu_meV_85dps": "58.89377090409074798187693817041377539361117007641607424222583075906544294251346203994",
+              "m_beta_katrin_meV_85dps": "8.898664525372030067835869438147138683705615828200570253588638992482055955562044120567",
+              "m_bb_majorana_max_meV_85dps": "3.693926463782651490917915936636869404604606260236813767781324456487956628636186946036",
+              "m_bb_majorana_min_meV_85dps": "1.430569858486202347931958181880598557348646442063560885717748703099372434252230133826",
+              "passes_katrin_450meV": true,
+              "passes_planck_120meV": true,
+              "passes_desi_72meV": true,
+              "passes_kamlandzen_28meV": true
+            },
+            {
+              "exponent_k": 1,
+              "arm_id": "F3_k_plus1_r_mul",
+              "m2_meV_85dps": "8.859699107581710397471603960659534859362894253945183613130387887302554147277585528811",
+              "m3_meV_85dps": "50.12983143797712791188180373138625826177939620467943532149202289257721407843268489936",
+              "dm21_sq_eV2_85dps": "0.00007849426827688415562736195632275245971265208072668756583876975947621847706838804586925",
+              "dm21_sq_pull_sigma_vs_nufit60": "1.89172014573",
+              "sum_mnu_meV_85dps": "58.98953054555883830935340769204579312114229045862461893462241077987976822571027042817",
+              "m_beta_katrin_meV_85dps": "8.926344784069874473172435562427345765744593656660681878292297016839698550001288558926",
+              "m_bb_majorana_max_meV_85dps": "3.721923001893304557670455027283382624358701240092458132901474117766014484599206696804",
+              "m_bb_majorana_min_meV_85dps": "1.458566396596855414684497272527111777102741421919205250837898364377430290215249884594",
+              "passes_katrin_450meV": true,
+              "passes_planck_120meV": true,
+              "passes_desi_72meV": true,
+              "passes_kamlandzen_28meV": true
+            }
+          ]
+        }
+      ]
+    },
+    "honest_f3_verdict": {
+      "status_recommendation": "NARROWED_TO_SINGLE_CONDITIONAL_PREMISE_ELIGIBLE_FOR_MERGE_INTO_N18_PLUS_F5",
+      "unconditionally_proved": [
+        "Integer prefactor 4 = dim(Phi) = [2]_1^2 from [2]_q^2 - h^2 = 4 (CommRing R).",
+        "All three F3 arms lie on the exact F5 custodial bidoublet trace-mean ladder r_k(q) = 4 h^2 * mu_Phi^k with mu_Phi = dim_q(Phi)/4 = [2]_q^2/4 = mu_{V_1}^2 (k = -1, 0, +1) and exact geometric-mean lock r_{-1} * r_{+1} = r_0^2.",
+        "r_inv (k = -1) equals THREE independent QOU-native normalized expressions simultaneously: (a) 16 * (w_1 - 3 w_0) = 16 * (1 - 4 w_0) = 16 * (4 w_1 - 3) (F5 custodial bidoublet singlet-vs-triplet probability transfer on Phi = V_0 (+) V_1), (b) 16 * a_e^2 = 16 * tanh^2(ln q) (exact square of the F9/F10 [2]_q-normalized skew-Cayley step a_e = h/[2]_q), and (c) 16 * z_2(q) * z_2(q^-1) * (z_2(q) - z_2(q^-1))^2 (exact N32 bar-even Ocneanu-Jones weak Markov norm, whereas raw z_2 breaks q <-> q^-1 by h).",
+        "COMPLETE Z-CLASSIFICATION THEOREM (F3BringDoubletMeanSelection.lean): across ALL integer exponents k in Z, k = -1 (r_inv = 16 h^2 / [2]_q^2) is the UNIQUE exponent that is simultaneously strictly monotone on u = h^2 > 0 AND uniformly bounded on (0, inf) (bounded strictly below 16 with constant cleared headroom 64; every k >= 0 is unbounded via constructive witness u = B + 1; every k <= -2 fails monotonicity at u_1 = 4 < 12 = u_2 with ratio 3 / 2^{|k|} <= 3/4 < 1).",
+        "Strict Normal-Ordering domain nesting D_mul (h^2 < sqrt(5)-2) subset D_0 (h^2 < 1/4) subset D_inv (h^2 < 4/15), and strict seesaw monotonicity of dm21^2/dm31^2, Sum(m_nu), m_beta, and m_{bb}^{max} across k in {-1, 0, +1}."
+      ],
+      "explicit_conditional_premise_remaining": "Brutal honesty: at fixed finite proton-pinned q_0 ~ 1.10996, r_0(q_0) (+0.95 sigma IC24) and r_mul(q_0) (+1.79 sigma IC24) remain algebraically finite and consistent over [CommRing R] if one does NOT impose either (i) global (1, inf)-boundedness + monotonicity of the mu_Phi^k ladder (F3LadderWellPosednessPremise) or (ii) the N18+F5 normalized tracial state readout tau_Phi = tr_q / dim_q(Phi) on the two-Higgs Weinberg operator (noting N18 explicitly flags which electroweak factors are normalized as a formula-level convention). In addition, the leading 4 h_hat^2 Bring-A_4 seesaw texture scaling itself has not yet been derived from a dynamical Yukawa RG/residue calculation. Therefore F3's O(h^4) ambiguity is completely eliminated conditionally on F3LadderWellPosednessPremise / N18+F5 normalized bidoublet readout (eligible for Owner Ruling retirement/merge of the O(h^4) normalization choice into N18 + F5), while transparently keeping the conditional structure explicit with zero global Lean instances.",
+      "r_inv_nufit60_ic24_pull_sigma": "0.127614924406",
+      "r_inv_nufit60_ic19_pull_sigma": "0.441922452538",
+      "r_inv_pdg2024_pull_sigma": "0.187815393135"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Published neutrino oscillation, kinematic beta-decay, neutrinoless double-beta decay, and cosmological mass-sum measurements/bounds used strictly for post-derivation comparison against zero-fit QOU predictions.",
+      "datasets": {
+        "nufit_6_0_ic24_no": {
+          "citation": "I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, and T. Schwetz, NuFIT-6.0 (2024), JHEP 12 (2024) 216, arXiv:2410.05380 (Normal Ordering, IC24 with SK-atm)",
+          "dm21_sq_eV2": "7.49e-5",
+          "dm21_sq_unc_eV2": "0.19e-5",
+          "dm31_sq_no_eV2": "2.513e-3",
+          "dm31_sq_no_unc_eV2": "0.021e-3",
+          "dm21_over_dm31_sq_ratio": "0.029805013927576602",
+          "dm21_over_dm31_sq_ratio_unc": "0.000796050927846235",
+          "sin2_theta12": "0.308",
+          "sin2_theta12_unc": "0.012",
+          "sin2_theta13": "0.02195",
+          "sin2_theta13_unc": "0.00058"
+        },
+        "nufit_6_0_ic19_no": {
+          "citation": "I. Esteban et al., NuFIT-6.0 (2024), JHEP 12 (2024) 216, arXiv:2410.05380 (Normal Ordering, IC19 without SK-atm)",
+          "dm21_sq_eV2": "7.49e-5",
+          "dm21_sq_unc_eV2": "0.19e-5",
+          "dm31_sq_no_eV2": "2.534e-3",
+          "dm31_sq_no_unc_eV2": "0.021e-3",
+          "dm21_over_dm31_sq_ratio": "0.029558011049723757",
+          "dm21_over_dm31_sq_ratio_unc": "0.000788875181131251"
+        },
+        "pdg_2024_neutrino": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110 (2024) 030001 (Normal Ordering)",
+          "dm21_sq_eV2": "7.53e-5",
+          "dm21_sq_unc_eV2": "0.18e-5",
+          "dm32_sq_no_eV2": "2.455e-3",
+          "dm32_sq_no_unc_eV2": "0.028e-3"
+        },
+        "katrin_2024": {
+          "citation": "M. Aker et al. (KATRIN Collaboration), Direct neutrino-mass measurement based on 259 days of KATRIN data, Science 388 (2025) 180, arXiv:2406.13516",
+          "m_beta_upper_90cl_eV": "0.45"
+        },
+        "kamland_zen_800_2024": {
+          "citation": "S. Abe et al. (KamLAND-Zen Collaboration), Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset, arXiv:2406.11438 (2024)",
+          "m_bb_upper_90cl_nme_lo_eV": "0.028",
+          "m_bb_upper_90cl_nme_hi_eV": "0.122"
+        },
+        "planck_2018_and_desi_2024": {
+          "citation": "N. Aghanim et al. (Planck Collaboration), A&A 641 (2020) A6; A. G. Adame et al. (DESI Collaboration), JCAP 02 (2025) 021, arXiv:2404.03002",
+          "planck2018_sum_mnu_upper_95cl_eV": "0.120",
+          "desi2024_sum_mnu_upper_95cl_eV": "0.072"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

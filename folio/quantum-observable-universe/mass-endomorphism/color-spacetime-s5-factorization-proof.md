@@ -1,4 +1,4 @@
-**Proof.** All three parts are about how a product of permutation groups sits inside the permutations of a disjoint union, plus one divisibility argument. Label the five coordinates by the disjoint union $\{0, 1\} \sqcup \{2, 3, 4\}$ of the spacetime pair and the colour triple, and let $(\rho, \tau) \in S_2 \times S_3$ act by $\rho$ on the first set and $\tau$ on the second.
+All three parts are about how a product of permutation groups sits inside the permutations of a disjoint union, plus one divisibility argument. Label the five coordinates by the disjoint union $\{0, 1\} \sqcup \{2, 3, 4\}$ of the spacetime pair and the colour triple, and let $(\rho, \tau) \in S_2 \times S_3$ act by $\rho$ on the first set and $\tau$ on the second.
 
 *(1) Faithfulness.* The map $(\rho, \tau) \mapsto \rho \sqcup \tau$ is a group homomorphism, since composing two such permutations composes the pieces separately. If $\rho \sqcup \tau$ is the identity of $S_5$, it fixes each of $0, 1$, so $\rho = \mathrm{id}$, and each of $2, 3, 4$, so $\tau = \mathrm{id}$. The kernel is trivial and the embedding is injective.
 

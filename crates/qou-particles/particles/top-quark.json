@@ -1,0 +1,36 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "top-quark",
+ "label": "def:quark",
+ "symbol": "t",
+ "kind": "quark",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.topQuark"
+ ],
+ "word": null,
+ "charge": null,
+ "antiparticle": null,
+ "generation": 2,
+ "comparison": [],
+ "dictionary": {
+  "tex": "t",
+  "name": "top quark",
+  "family": "quark",
+  "rowKind": "strand-weight",
+  "idStatus": "Defined",
+  "ruling": {
+   "date": "2026-12-05",
+   "key": "top quark row"
+  },
+  "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+  "block": "def:quark",
+  "also": "prop:quark-top-row-from-weight-symmetry",
+  "weight2T3": 1,
+  "lean": [],
+  "generation": 3,
+  "order": 25
+ },
+ "labels": [
+  "top"
+ ]
+}

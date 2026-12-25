@@ -31,7 +31,7 @@ group action when restricted to the bi-filtration, and the joint
 group $G_{\mathrm{mot}} \times B_{n_K}$ stabilises each
 $\mathcal{H}_q^{(n, K)}$ stratum.*
 
-### Structural motivation for the prediction
+**Structural motivation for the prediction**
 
 Three motivations:
 
@@ -52,7 +52,7 @@ Three motivations:
  the Hecke-element argument. These are **a priori orthogonal**,
  so commutativity is the natural conjecture.
 
-### Equivalent statements
+**Equivalent statements**
 
 - The bi-filtration $\mathcal{H}_q^{(n, K)}$ is a **bi-graded
  $(G_{\mathrm{mot}} \times B_{n_K})$-module**.
@@ -63,7 +63,7 @@ Three motivations:
 - The joint orbit of any $\alpha \in \mathcal{H}_q^{(n, K)}$ under
  $G_{\mathrm{mot}} \times B_{n_K}$ stays within $\mathcal{H}_q^{(n, K)}$.
 
-### Concrete prediction at $(n, K) = (3, \zeta_5\text{-Bring})$
+**Concrete prediction at $(n, K) = (3, \zeta_5\text{-Bring})$**
 
 For the Bring depth-3 bi-filtration cell
 ([Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)](#conj:bring-trilog-depth-3-witness)):
@@ -84,7 +84,7 @@ $S_5$-invariant (= regular-representation trace), so the joint-
 invariant subspace contains $\zeta(3)$. Higher invariants would
 test the joint commutativity sharply.
 
-### Concrete prediction at $(n, K) = (2, 4_1)$
+**Concrete prediction at $(n, K) = (2, 4_1)$**
 
 For the figure-8 ($\lambda_K = (2, 2)$ self-conjugate cell):
 
@@ -99,7 +99,8 @@ For the figure-8 ($\lambda_K = (2, 2)$ self-conjugate cell):
 Joint action stabilises the entire stratum trivially —
 **consistent with the prediction** that the figure-8 is the
 canonical fixed point for both groups in $\mathcal{H}_q^{(2, K)}$.
-### Significance
+
+**Significance**
 
 If discharged, the joint action gives:
 

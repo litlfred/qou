@@ -36,7 +36,6 @@ theorem prod_pairs_split {r a : ℕ} (ha : a < r) (g : ℕ → ℕ → M) :
       = ((∏ j ∈ Finset.Ico (a + 1) r, g a j) * ∏ i ∈ Finset.range a, g i a)
         * ((∏ i ∈ Finset.range a, ∏ j ∈ (Finset.Ico (i + 1) r).erase a, g i j)
             * ∏ i ∈ Finset.Ico (a + 1) r, ∏ j ∈ Finset.Ico (i + 1) r, g i j) := by
-  classical
   have hsplit : ∏ i ∈ Finset.range r, (∏ j ∈ Finset.Ico (i + 1) r, g i j)
       = (∏ i ∈ Finset.range a, ∏ j ∈ Finset.Ico (i + 1) r, g i j)
         * ∏ i ∈ Finset.Ico a r, ∏ j ∈ Finset.Ico (i + 1) r, g i j :=
@@ -66,7 +65,6 @@ theorem prod_pairs_split_ne {r a : ℕ} (ha : a < r) (g h : ℕ → ℕ → M)
         * ((∏ j ∈ Finset.Ico (a + 1) r, g a j) * ∏ i ∈ Finset.range a, g i a)
       = (∏ i ∈ Finset.range r, ∏ j ∈ Finset.Ico (i + 1) r, g i j)
         * ((∏ j ∈ Finset.Ico (a + 1) r, h a j) * ∏ i ∈ Finset.range a, h i a) := by
-  classical
   have hrest : (∏ i ∈ Finset.range a, ∏ j ∈ (Finset.Ico (i + 1) r).erase a, h i j)
       * (∏ i ∈ Finset.Ico (a + 1) r, ∏ j ∈ Finset.Ico (i + 1) r, h i j)
       = (∏ i ∈ Finset.range a, ∏ j ∈ (Finset.Ico (i + 1) r).erase a, g i j)

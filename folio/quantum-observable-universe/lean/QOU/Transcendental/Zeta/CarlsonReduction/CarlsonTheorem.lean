@@ -3,7 +3,7 @@ import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Topology.Algebra.Order.Floor
 import QOU.Transcendental.Zeta.CarlsonTheorem
-
+import QOU.Transcendental.Zeta.CarlsonTheorem.Carlson
 /-!
 # `CarlsonReduction`, step 1 of 11: `carlsonTheorem`
 

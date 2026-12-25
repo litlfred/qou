@@ -10,7 +10,7 @@ Only commutativity of $K$ is used here.
 
 **Part 1, optimality.** Let $u \in \mathbb{N}^{m_k}$ satisfy $A_k u = b$. The identity with $z = u$ reads $c_k(u) = \bar{c}_k(y^*)(u) + b^\top y^*$. Each term $u_j\,\bar{c}_k(y^*)_j$ is a product of two nonnegative elements, so $\bar{c}_k(y^*)(u) \ge 0$ and $c_k(u) \ge b^\top y^*$; this is weak duality \cite{bertsimas1997}. For $u^*$, complementary slackness makes every term $u^*_j\,\bar{c}_k(y^*)_j$ zero, so $c_k(u^*) = b^\top y^*$. Together, $c_k(u^*) = b^\top y^* \le c_k(u)$ for every feasible $u$: the pair $(u^*, y^*)$ certifies its own optimality, with no appeal to an existence theorem.
 
-**Part 2, stability.** The move $g$ lies in $\ker_{\mathbb{Z}}(A_k)$, so by Part 1 its cost $c_k(g)$ is the same under every choice of shadow prices; it is a property of the move alone. From $|\delta_V(g)| < \Delta_k$ we get $\delta_V(g) \ge -|\delta_V(g)|$, and with $c_k(g) \ge \Delta_k$,
+**Part 2, stability.** The move $g$ lies in $\ker_{\mathbb{Z}}(A_k)$, so by Part 1 its cost $c_k(g)$ is the same under every choice of shadow prices; it is a property of the move alone. From $|\delta_V(g)| < \Delta_k$ it follows that $\delta_V(g) \ge -|\delta_V(g)|$, and with $c_k(g) \ge \Delta_k$,
 $$
   c_k(g) + \delta_V(g) \;\ge\; \Delta_k - |\delta_V(g)| \;>\; 0 .
 $$

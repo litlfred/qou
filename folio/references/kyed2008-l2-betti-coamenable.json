@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kyed2008-l2-betti-coamenable",
+  "type": "article",
+  "title": "L2-Betti numbers of coamenable quantum groups",
+  "author": [
+    {
+      "family": "Kyed",
+      "given": "David"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0704.1582",
+  "note": "ACCESS: light ingest. arXiv:0704.1582v4 [math.OA], 27 Nov 2008, identified from the first page; journal venue not verified here. Open-access arXiv preprint; PDF held in litlfred/qou-private commit cb48742d2 (uploads/0704.1582v4.pdf), from the 2026-12-13 project uploads, not committed here."
+}

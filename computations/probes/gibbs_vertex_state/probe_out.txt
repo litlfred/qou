@@ -1,0 +1,197 @@
+{
+ "commutant_dim": 2,
+ "Rcheck_commutes_with_Delta": true,
+ "hecke_relation": true,
+ "braid_relation": true,
+ "R_eigenvalues": {
+  "q": 3,
+  "-1/q": 1
+ },
+ "projectors_ok": true,
+ "invariant_dim_V2": 1,
+ "invariant_vector": [
+  "0",
+  "1",
+  "-1/q",
+  "0"
+ ],
+ "casimir_eigs": [
+  "(q**3 + q)/(q**4 - 2*q**2 + 1)",
+  "(q**6 + 1)/(q**5 - 2*q**3 + q)",
+  "(q**6 + 1)/(q**5 - 2*q**3 + q)"
+ ],
+ "P3_singlet_prob": {
+  "gibbs_K": "q**2/(q**2 + 1)**2",
+  "uniform": "1/4",
+  "K2": "q**4/(q**4 + 1)**2",
+  "Kinv": "q**2/(q**2 + 1)**2",
+  "generic_2_1": "2/9"
+ },
+ "P3_triplet_prob": {
+  "gibbs_K": "(q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1)",
+  "uniform": "3/4",
+  "K2": "(q**8 + q**4 + 1)/(q**8 + 2*q**4 + 1)",
+  "Kinv": "(q**4 + q**2 + 1)/(q**4 + 2*q**2 + 1)",
+  "generic_2_1": "7/9"
+ },
+ "P3_gibbs_matches_qdim": true,
+ "P1_P2_state_independent": true,
+ "P4_markov": {
+  "gibbs_K/R": {
+   "scalar": true,
+   "diag": [
+    "q**3/(q**2 + 1)",
+    "q**3/(q**2 + 1)"
+   ]
+  },
+  "gibbs_K/Rinv": {
+   "scalar": true,
+   "diag": [
+    "1/(q**3 + q)",
+    "1/(q**3 + q)"
+   ]
+  },
+  "uniform/R": {
+   "scalar": false,
+   "diag": [
+    "q/2",
+    "q - 1/(2*q)"
+   ]
+  },
+  "uniform/Rinv": {
+   "scalar": false,
+   "diag": [
+    "-q/2 + 1/q",
+    "1/(2*q)"
+   ]
+  },
+  "K2/R": {
+   "scalar": false,
+   "diag": [
+    "q**5/(q**4 + 1)",
+    "(q**5 - q**3 + q)/(q**4 + 1)"
+   ]
+  },
+  "K2/Rinv": {
+   "scalar": false,
+   "diag": [
+    "(q**4 - q**2 + 1)/(q**5 + q)",
+    "1/(q**5 + q)"
+   ]
+  },
+  "Kinv/R": {
+   "scalar": false,
+   "diag": [
+    "q/(q**2 + 1)",
+    "(q**4 + q**2 - 1)/(q**3 + q)"
+   ]
+  },
+  "Kinv/Rinv": {
+   "scalar": false,
+   "diag": [
+    "(-q**4 + q**2 + 1)/(q**3 + q)",
+    "q/(q**2 + 1)"
+   ]
+  },
+  "generic_2_1/R": {
+   "scalar": false,
+   "diag": [
+    "2*q/3",
+    "q - 2/(3*q)"
+   ]
+  },
+  "generic_2_1/Rinv": {
+   "scalar": false,
+   "diag": [
+    "-q/3 + 1/q",
+    "1/(3*q)"
+   ]
+  }
+ },
+ "P4_zD_check": {
+  "R_K_scalar": "q**3/(q**2 + 1)",
+  "equals_q2_over_[2]": true,
+  "equals_zD=q^3/(q^2+1)": true
+ },
+ "P4_generic_condition": "[]",
+ "P4_generic_diff": "-(-a + b*q**2)/q",
+ "P5_KMS_K_solution": "{(q**2*w3, 0, 0, w3)}",
+ "P5_KMS_K2_solution": "{(q**4*w3, 0, 0, w3)}",
+ "P3_blocks_q=11/10": {
+  "2": {
+   "blocks (casimir: (gibbs, uniform))": {
+    "24310/441": [
+     "12100/48841",
+     "1/4"
+    ],
+    "2771561/48510": [
+     "36741/48841",
+     "3/4"
+    ]
+   },
+   "gibbs_sum": "1"
+  },
+  "3": {
+   "blocks (casimir: (gibbs, uniform))": {
+    "24641/441": [
+     "24200/48841",
+     "1/2"
+    ],
+    "314358881/5336100": [
+     "24641/48841",
+     "1/2"
+    ]
+   },
+   "gibbs_sum": "1"
+  },
+  "4": {
+   "blocks (casimir: (gibbs, uniform))": {
+    "24310/441": [
+     "292820000/2385443281",
+     "1/8"
+    ],
+    "2771561/48510": [
+     "5*2**(49/54)*3**(175/324)*5**(35/54)*7**(115/162)/343",
+     "9/16"
+    ],
+    "35937424601/586971000": [
+     "758924981/2385443281",
+     "5/16"
+    ]
+   },
+   "gibbs_sum": "1051744981/2385443281 + 5*2**(49/54)*3**(175/324)*5**(35/54)*7**(115/162)/343"
+  }
+ },
+ "P3_sum_rule_exact_n<=8": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true
+ },
+ "P6_ratio_extremal_N2_equals_(1+o)^-2": true,
+ "P6_ratio_singlet_equals_1/(1-o^2)": true,
+ "P6_ratio_zero_triplet": "(q**2 + 1)**2/(4*q**2)",
+ "P6_extremal_N_legs": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true
+ },
+ "JM_V3_eigs": {
+  "J2": [
+   "q**(-2)",
+   "q**2"
+  ],
+  "J3": [
+   "q**(-2)",
+   "q**2",
+   "q**4"
+  ]
+ },
+ "JM_V3_expect_gibbs_J2": "(q**4 + 1)/(q**2 + 1)",
+ "JM_V3_expect_unif_J2": "(3*q**4 + 1)/(4*q**2)"
+}

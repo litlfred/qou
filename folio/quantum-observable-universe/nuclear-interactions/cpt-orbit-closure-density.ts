@@ -10,7 +10,6 @@ export default conjecture({
   },
   uses: [
     "rem:frobenius-packing-density",
-    "conj:symmetric-crystal-pair-production",
   ],
   cites: [
     "kashiwara1991",

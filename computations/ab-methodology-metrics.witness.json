@@ -1,15 +1,13 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-27T10:54:59.890183+00:00",
-  "commitSha": "e10bbd62f3182f36f3774b09f287027dd67b27eb",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T06:43:49.882863+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "ab-methodology-metrics",
   "scriptFile": "ab_methodology_metrics.py",
-  "scriptHash": "cf11f11b7cfd",
-  "scriptCommitSha": "c9ce7e21f1a8255292142925f7602f0b242e9909",
+  "scriptHash": "b4f8d691f23c",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,13 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -35,92 +35,95 @@
   "exploratory": true,
   "scope_doc": "docs/workplans/2026-06-11-ab-methodology-metrics-scope.md",
   "data": {
-    "n_first_verdicts": 12817,
-    "n_blocks": 3577,
+    "n_first_verdicts": 1605,
+    "n_blocks": 1222,
     "adoption_dates": {
-      "proof-build-green": "2026-07-13T00:59:15.685Z",
-      "proof-claims-unencoded": "2026-07-04T00:30:14.885Z",
-      "proof-compile-cost": "2026-08-09T12:59:50.164Z",
-      "proof-conditional-class-banner": "2026-07-13T00:59:15.685Z",
-      "proof-dependent-conjecture-not-conditional": "2026-06-26T14:30:00.000Z",
+      "proof-claims-unencoded": "2026-07-07T14:26:55.754478Z",
+      "proof-conditional-class-banner": "2026-09-03T15:49:35.367Z",
       "proof-docstring-sorry-mismatch": "2026-09-03T04:38:38.063Z",
-      "proof-lean-compiles": "2026-07-13T00:59:15.685Z",
-      "proof-narrative-lean-equiv": "2026-06-24T12:30:00.000Z",
-      "proof-no-axiom-growth": "2026-07-13T00:59:15.685Z",
-      "proof-no-bare-sorries": "2026-06-21T19:19:07.308Z",
-      "proof-no-conj-propagation-violation": "2026-07-13T00:59:15.685Z",
-      "proof-no-cost-regression": "2026-08-09T11:25:47.744Z",
-      "proof-no-decide-masking": "2026-06-22T02:36:55.142Z",
+      "proof-narrative-lean-equiv": "2026-07-06T04:41:29.430Z",
+      "proof-no-bare-sorries": "2026-07-07T14:26:56.496760Z",
+      "proof-no-decide-masking": "2026-07-08T00:35:07.000Z",
       "proof-no-empty-prop-carrier": "2026-07-07T14:26:56.037686Z",
-      "proof-no-false-premise": "2026-06-22T02:50:55.754Z",
+      "proof-no-false-premise": "2026-07-08T00:35:07.000Z",
       "proof-no-placeholder-stub": "2026-07-02T17:07:15.000Z",
-      "proof-no-self-assuming-projection": "2026-06-22T02:50:55.754Z",
-      "proof-no-trivial-skeleton": "2026-07-13T00:59:15.685Z",
-      "proof-no-trivial-true": "2026-06-22T02:50:55.754Z",
-      "proof-no-unused-hypotheses": "2026-07-04T10:39:27.233Z",
-      "proof-not-machine-trivial": "2026-08-09T11:25:47.744Z",
-      "proof-rater-goal-plausibility": "2026-07-04T10:39:27.233Z",
-      "proof-rater-novelty": "2026-07-04T10:39:27.233Z",
-      "proof-rater-strategy-clarity": "2026-07-04T10:39:27.233Z",
-      "proof-statement-integrity": "2026-06-28T22:55:43.946Z",
-      "proof-substantive": "2026-07-13T00:59:15.685Z"
+      "proof-no-self-assuming-projection": "2026-07-08T00:35:07.000Z",
+      "proof-no-trivial-skeleton": "2026-12-07T18:22:29.000Z",
+      "proof-no-trivial-true": "2026-07-08T00:35:07.000Z",
+      "proof-no-unused-hypotheses": "2026-07-08T00:35:07.000Z",
+      "proof-rater-goal-plausibility": "2026-07-08T00:35:07.000Z",
+      "proof-rater-novelty": "2026-07-08T00:35:07.000Z",
+      "proof-rater-strategy-clarity": "2026-07-08T00:35:07.000Z",
+      "proof-statement-integrity": "2026-07-08T00:35:07.000Z",
+      "proof-substantive": "2026-12-07T23:35:27.258Z"
     },
     "criteria_counts": {
-      "proof-no-trivial-skeleton": 3577,
-      "proof-no-bare-sorries": 1209,
-      "proof-lean-compiles": 1209,
-      "proof-build-green": 1035,
-      "proof-compile-cost": 1003,
-      "proof-no-axiom-growth": 752,
-      "proof-substantive": 752,
-      "proof-conditional-class-banner": 752,
-      "proof-no-conj-propagation-violation": 751,
-      "proof-not-machine-trivial": 739
+      "proof-narrative-lean-equiv": 1190,
+      "proof-substantive": 71,
+      "proof-statement-integrity": 60,
+      "proof-no-placeholder-stub": 50,
+      "proof-no-self-assuming-projection": 46,
+      "proof-no-trivial-true": 32,
+      "proof-rater-goal-plausibility": 27,
+      "proof-no-false-premise": 25,
+      "proof-no-decide-masking": 25,
+      "proof-no-unused-hypotheses": 25
     },
     "cohort_table": [
       {
-        "cohort": "2026-06",
-        "n_blocks": 145,
-        "M1_pass_pct": "40.0000000000000000000000000000000000000000000000000000000000",
-        "M1_n": 15,
-        "M2_mean_score": null,
-        "M2_n": 0,
-        "M4_median_revisions_to_green": "1.00000000000000000000000000000000000000000000000000000000000",
-        "M5_pass_pct": null,
-        "M5_n": 275
-      },
-      {
         "cohort": "2026-07",
-        "n_blocks": 66,
-        "M1_pass_pct": "100.000000000000000000000000000000000000000000000000000000000",
-        "M1_n": 1,
+        "n_blocks": 63,
+        "M1_pass_pct": "50.0000000000000000000000000000000000000000000000000000000000",
+        "M1_n": 12,
         "M2_mean_score": "0.850000000000000000000000000000000000000000000000000000000000",
         "M2_n": 3,
         "M4_median_revisions_to_green": "1.00000000000000000000000000000000000000000000000000000000000",
         "M5_pass_pct": null,
-        "M5_n": 60
+        "M5_n": 1
       },
       {
         "cohort": "2026-08",
-        "n_blocks": 3225,
-        "M1_pass_pct": "12.5000000000000000000000000000000000000000000000000000000000",
-        "M1_n": 16,
+        "n_blocks": 9,
+        "M1_pass_pct": "22.2222222222222222222222222222222222222222222222222222222222",
+        "M1_n": 9,
         "M2_mean_score": null,
         "M2_n": 0,
         "M4_median_revisions_to_green": "1.00000000000000000000000000000000000000000000000000000000000",
         "M5_pass_pct": null,
-        "M5_n": 1487
+        "M5_n": 0
       },
       {
         "cohort": "2026-09",
-        "n_blocks": 141,
-        "M1_pass_pct": null,
-        "M1_n": 0,
+        "n_blocks": 14,
+        "M1_pass_pct": "0.0",
+        "M1_n": 10,
         "M2_mean_score": null,
         "M2_n": 0,
         "M4_median_revisions_to_green": "1.00000000000000000000000000000000000000000000000000000000000",
         "M5_pass_pct": null,
-        "M5_n": 139
+        "M5_n": 0
+      },
+      {
+        "cohort": "2026-11",
+        "n_blocks": 491,
+        "M1_pass_pct": "53.5714285714285714285714285714285714285714285714285714285714",
+        "M1_n": 28,
+        "M2_mean_score": null,
+        "M2_n": 0,
+        "M4_median_revisions_to_green": "2.00000000000000000000000000000000000000000000000000000000000",
+        "M5_pass_pct": null,
+        "M5_n": 0
+      },
+      {
+        "cohort": "2026-12",
+        "n_blocks": 645,
+        "M1_pass_pct": "100.000000000000000000000000000000000000000000000000000000000",
+        "M1_n": 1,
+        "M2_mean_score": null,
+        "M2_n": 0,
+        "M4_median_revisions_to_green": "1.00000000000000000000000000000000000000000000000000000000000",
+        "M5_pass_pct": null,
+        "M5_n": 0
       }
     ],
     "insufficient": {
@@ -131,8 +134,7 @@
           "proof-no-axiom-growth": "checkProofNoAxiomGrowth (qa-checkers-extended.ts:2783) is a bare `return {result: \"n/a\", hits: []}`; its one parameter is underscore-prefixed and unread"
         },
         "first_verdicts_by_criterion": {
-          "proof-no-axiom-growth": 752,
-          "proof-no-bare-sorries": 1209
+          "proof-no-bare-sorries": 1
         },
         "unblocked_by": "implementing or retiring the upstream checkers",
         "beans": [

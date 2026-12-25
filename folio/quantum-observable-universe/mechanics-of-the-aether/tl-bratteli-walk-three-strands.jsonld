@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-tl-bratteli-walk-three-strands",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tl-bratteli-walk-three-strands",
+  "kind": "remark",
+  "title": "The three-strand Temperley–Lieb blocks",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tl-bratteli-walk"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-tl-bratteli-walk",
+  "tags": [
+    "temperley-lieb",
+    "bratteli"
+  ],
+  "text": "tl-bratteli-walk-three-strands.md",
+  "provenance": "authored"
+}

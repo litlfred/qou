@@ -81,13 +81,10 @@ namespace SubstrateEWHypotheses
 
 variable [TorusKnotMass] [CategoricalHiggsIdempotent]
 
-/-- The substrate's natural h-parameter: h_0 = q_0 - q_0⁻¹.
-    Per `q_parameter.py` (CAL-2 anchor): q_0 ≈ 1.10970000000.
-    Computed value h_0 ≈ 0.208555546489...
-
-    This noncomputable definition records the structural origin;
-    actual numerical value comes from the substrate calibration. -/
-noncomputable def h_substrate_value : ℝ := 1.1097 - 1 / 1.1097
+/-- The substrate's natural h-parameter at substrate parameter `q`: `h = q − q⁻¹`.
+    Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"): the stale decimal `q = 1.1097` is gone, and the
+    value at the production `q₀` (about `0.209`) comes from the compute, not Lean. -/
+noncomputable def h_substrate_value (q : ℝ) : ℝ := q - 1 / q
 
 /-- **§3b-cond conjectural class** bundling the three substrate→EW
     structural hypotheses, parameterised by the non-angle transcendental ring
@@ -98,10 +95,10 @@ noncomputable def h_substrate_value : ℝ := 1.1097 - 1 / 1.1097
     **No global instance is provided** — the conjectural content lives entirely
     in these class fields. -/
 -- Ref: [leitner2026] docs/audits/2026-05-24-ew-couplings-substrate-empirical-matches.md
-class SubstrateEWDerivations (piSym logCardS3Sym : ℝ) : Prop where
+class SubstrateEWDerivations (q₀ piSym logCardS3Sym : ℝ) : Prop where
   /-- Hyp 1 (+0.26%): `g = π·h_0`.  Open: Yekutieli MI connection-1-form
       integration around a closed loop. -/
-  claim_g_eq_pi_h : gauge_coupling_g = piSym * h_substrate_value
+  claim_g_eq_pi_h : gauge_coupling_g = piSym * h_substrate_value q₀
   /-- Hyp 2 (−0.50%): `∃ v_framework, v_framework / v_SM = log|S_3|`.
       Open: Chern–Simons partition function on the S_3 knot-operator group. -/
   claim_v_ratio : ∃ v_framework_GeV : ℝ,

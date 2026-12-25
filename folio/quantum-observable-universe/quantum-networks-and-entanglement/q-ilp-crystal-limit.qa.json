@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2958b3a044c7",
+          "ts": "ea5eac68360d",
+          "lean": "24c960a5a202",
+          "lean_statement": "bfe57a773ea7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5-braid-interactions",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:58:12.132Z",
+        "reviewed_sha": "41daa08832b05f141925fc8eb71824f200772f53",
+        "notes": "Narrative statement and proof checked item by item against the Lean (sorry-free, ring ℤ / ℤ[X]); same hypotheses, same conclusions."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T17:58:12.132Z"
+}

@@ -48,6 +48,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
@@ -745,12 +746,12 @@ def main() -> int:
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
-        ("210Po", 84, 126, mp.mpf("11955712.32")),
-        ("212Po", 84, 128, mp.mpf("2.944e-7")),
-        ("214Po", 84, 130, mp.mpf("0.0001636")),
-        ("222Rn", 86, 136, mp.mpf("330177.6")),
-        ("226Ra", 88, 138, mp.mpf("50492160000.0")),
-        ("238U", 92, 146, mp.mpf("1.409993568e17")),
+        ("210Po", 84, 126, _nubase_t_half(210, 84)),
+        ("212Po", 84, 128, _nubase_t_half(212, 84)),
+        ("214Po", 84, 130, _nubase_t_half(214, 84)),
+        ("222Rn", 86, 136, _nubase_t_half(222, 86)),
+        ("226Ra", 88, 138, _nubase_t_half(226, 88)),
+        ("238U", 92, 146, _nubase_t_half(238, 92)),
     ]
 
     # (arm_name, use_topological_splice, use_ikeda_clusters, bulk_coul_mode)
@@ -1206,6 +1207,32 @@ def main() -> int:
         1,
         0,
         source="be8_alpha_resonance_and_a5_drip_instability & isobaric_qbeta_regime_conservation_and_triton_restoration",
+    )
+
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_2548_nuclide_atlas": {
+                    "count": 2548,
+                    "beta_minus_pairs": 1013,
+                    "alpha_emitters": 1119,
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "NUBASE2020_alpha_half_lives_and_drip_resonances": {
+                    "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & ENSDF (8Be, 5He, 5Li, 4H, 4Li, 3H)",
+                },
+                "nuclear_charge_radii": {
+                    "citation": "Angeli & Marinova (ADNDT 99, 2013)",
+                },
+                "fundamental_mass_anchor": {
+                    "citation": "CODATA 2022 / PDG 2024",
+                },
+            },
+        },
     )
 
     out_path = wb.save()

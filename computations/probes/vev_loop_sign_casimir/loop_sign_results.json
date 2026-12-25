@@ -1,0 +1,31 @@
+{
+  "h_linear_coeff": {
+    "SU2_singlet_Lambda2V": "-1",
+    "SU2_triplet_Sym2V": "1",
+    "U1_particle_antiparticle": "-1",
+    "U1_same_sign_pair": "1"
+  },
+  "observed_sign": {
+    "EM": 1,
+    "vev": -1
+  },
+  "rules": {
+    "C1_vertex_pair": {
+      "EM": -1,
+      "vev": -1,
+      "matches_both": false
+    },
+    "C2_adjoint_casimir": {
+      "EM": 0,
+      "vev": -1,
+      "matches_both": false
+    },
+    "C3_beta_sm_matter_EXCLUDED": {
+      "EM": 1,
+      "vev": -1,
+      "matches_both": true
+    }
+  },
+  "passing_casimir_rules": [],
+  "verdict": "scope (a) negative: no corpus-fixed Casimir channel gives both signs"
+}

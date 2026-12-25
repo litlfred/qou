@@ -80,8 +80,8 @@ _COMP = _HERE.parent
 for _p in (str(_COMP), str(_HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from _li_2_q_util import load_q_50dps  # noqa: E402
-from substrate._precision import set_compute_dps  # noqa: E402
+from substrate.q_parameter import q_at  # noqa: E402
+from substrate._precision import set_compute_dps, fmt  # noqa: E402
 from substrate.experimental_constants import M_E_MEV  # noqa: E402
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import (
@@ -90,7 +90,7 @@ from codata_constants import (
 )
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
 
-set_compute_dps()
+set_compute_dps(85)
 COMP = str(_COMP)
 
 # ── Derived-elsewhere inputs (consumed from #3943, NOT recomputed, NOT fitted) ──
@@ -158,7 +158,7 @@ def _signed_det_I_plus_G(types, m, w_pn=1):
 
 def main() -> int:
     t0 = time.monotonic()
-    q, qi, z = load_q_50dps()
+    q = q_at(85)
     m_e = mp.mpf(str(M_E_MEV))
     import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
     E0 = _qbeta_e0.order_zero_scaled(m_e, q)                        # substrate energy unit (MeV)
@@ -255,10 +255,10 @@ def main() -> int:
                        "the complete coordination graph K_A (²H=K₂, ³H/³He=K₃, ⁴He=K₄), "
                        "not an additive sum of per-pair terms (#3943)"),
         "constants": {
-            "q0": mp.nstr(q, 12),
-            "E0_MeV_m_e/(q(q-1))": mp.nstr(E0, 8),
-            "g_reeb_parameter_free_m": mp.nstr(g_reeb, 12),
-            "ceiling_1/sqrt5": mp.nstr(ceiling, 12),
+            "q0": fmt(q),
+            "E0_MeV_m_e/(q(q-1))": fmt(E0),
+            "g_reeb_parameter_free_m": fmt(g_reeb),
+            "ceiling_1/sqrt5": fmt(ceiling),
         },
         "derived_inputs_not_fitted": {
             "B_dim_MeV_single_trace": {k: mp.nstr(v, 8) for k, v in B_DIM.items()},

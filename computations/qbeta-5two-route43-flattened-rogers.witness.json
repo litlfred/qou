@@ -88,5 +88,14 @@
     "signature": "-3pi^2/2 is -9 units of pi^2/6 and the flattened sum is -1 unit, while the individual Re(V_j) are irrational in those units. Integral only in the sum -- a Chern-Simons-type quantisation.",
     "not_proved": "this is a reformulation. Nothing here derives the integer -1, and Neumann's parity/geometric conditions on the flattening are not imposed -- eps was found by search and then recognised. The target becomes: show sum_sigma [y_sigma; eps_sigma, 0] is torsion in extended-Bloch B-hat(C).",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route43_flattened_rogers_probe.py",
+  "scriptHash": "10b0f77bd946",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "engine": "python",
+  "computedAt": "2026-12-22T17:38:02.768147+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

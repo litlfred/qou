@@ -40,8 +40,13 @@ export PATH="$HOME/.elan/bin:$PATH"
 # plus the sibling *path* packages (ugb/leitner2005), which do NOT live under
 # .lake/packages — QOU imports UGB.GrobnerShirshov.NormalFormBasisProof.
 LP="$OUT"
-for p in "$ROOT"/.lake/packages/*/.lake/build/lib/lean; do
-  [ -d "$p" ] && LP="$LP:$p"
+# Dependency packages live under the root Lake workspace in some containers and
+# under the paper's own Lake workspace ($LEANDIR/.lake/packages) in others, where
+# the root one does not exist (bean qou-ldcp). Take both, each directory once.
+for p in "$ROOT"/.lake/packages/*/.lake/build/lib/lean \
+         "$LEANDIR"/.lake/packages/*/.lake/build/lib/lean; do
+  [ -d "$p" ] || continue
+  case ":$LP:" in *":$p:"*) ;; *) LP="$LP:$p" ;; esac
 done
 for p in "$ROOT"/folio/*/lean/.lake/build/lib/lean; do
   [ -d "$p" ] && [ "$p" != "$OUT" ] && LP="$LP:$p"

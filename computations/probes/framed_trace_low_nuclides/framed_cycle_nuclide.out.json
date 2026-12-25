@@ -1,0 +1,28 @@
+{
+ "3H": {
+  "B_AME": "8.4817962",
+  "chain_control_rel": "0.0",
+  "chain_B_raw": "6.696688143",
+  "chain_Berr_pct_raw": "-21.0463",
+  "chain_B_framed": "5.90647762",
+  "chain_Berr_pct_framed": "-30.3629",
+  "triangle_control_rel": "0.0",
+  "triangle_B_raw": "8.853611625",
+  "triangle_Berr_pct_raw": "4.38369",
+  "triangle_B_framed": "8.364248034",
+  "triangle_Berr_pct_framed": "-1.38589"
+ },
+ "3He": {
+  "B_AME": "7.7180413",
+  "chain_control_rel": "0.0",
+  "chain_B_raw": "4.932293509",
+  "chain_Berr_pct_raw": "-36.094",
+  "chain_B_framed": "5.90647762",
+  "chain_Berr_pct_framed": "-23.4718",
+  "triangle_control_rel": "0.0",
+  "triangle_B_raw": "7.108989663",
+  "triangle_Berr_pct_raw": "-7.89127",
+  "triangle_B_framed": "8.152762333",
+  "triangle_Berr_pct_framed": "5.63253"
+ }
+}

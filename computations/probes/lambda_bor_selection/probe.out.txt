@@ -1,0 +1,23 @@
+G        ratio   0.12558233 
+2G       ratio   0.25116466 
+4G       ratio   0.50232932 
+8G       ratio    1.0046586 HIT
+16G      ratio    2.0093173 
+V41      ratio   0.27830463 
+2V41     ratio   0.55660926 
+4V41     ratio    1.1132185 
+1        ratio   0.13710376 
+2        ratio   0.27420753 
+4        ratio   0.54841506 
+8        ratio    1.0968301 
+pi       ratio   0.43072418 
+2pi      ratio   0.86144836 
+4pi      ratio    1.7228967 
+8pi      ratio    3.4457934 
+pi^2     ratio    1.3531599 
+4pi^2    ratio    5.4126397 
+zeta3    ratio   0.16480653 
+8zeta3   ratio    1.3184522 
+log2     ratio  0.095033088 
+e        ratio   0.37268667 
+hits 1 of 22

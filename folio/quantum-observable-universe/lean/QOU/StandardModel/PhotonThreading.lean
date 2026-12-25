@@ -77,7 +77,7 @@ noncomputable def crossingEnergy {M : Type*} (sp : ArchimedeanAetherField M)
 /-- **Categorical mass** via photon threading.
     `m_H = (q - 1)² · E_H = E_H / c_q²`
 
-    Label: `prop:photon-threading-mass` -/
+    Label: `conj:photon-threading-mass` -/
 noncomputable def categoricalMass {M : Type*} (sp : ArchimedeanAetherField M)
     (p : M) (hp : HeckeParams) (β : BraidWord) : ℝ :=
   let q := sp.field p

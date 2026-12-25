@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-molien-weight-probability",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:molien-weight-probability",
+  "kind": "proposition",
+  "title": "The Molien weight $f^\\lambda q^{-\\kappa_\\lambda}\\dim_q(\\lambda)/[n]_q!$ is a probability measure on partitions for $q > 1$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-molien-weight-probability"
+  ],
+  "cites": [
+    "references/steinberg1964"
+  ],
+  "tags": [
+    "molien",
+    "fake-degree",
+    "q-plancherel",
+    "wedderburn",
+    "lean"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MolienWeightProbability.molienWeight_isProbability",
+  "text": "molien-weight-probability.md",
+  "leanSource": "molien-weight-probability.lean",
+  "provenance": "authored"
+}

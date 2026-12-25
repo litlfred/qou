@@ -48,11 +48,12 @@ for _p in (
         sys.path.insert(0, str(_p))
 
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 WORK_DPS = int(os.environ.get("QOU_COMPUTE_DPS", "95"))
 OUT_DPS = 85
-mp.dps = WORK_DPS
+set_compute_dps(max(WORK_DPS, mp.dps))
 
 PRIME_MOD = (1 << 61) - 1
 
@@ -404,7 +405,7 @@ def max_abs_entry(m: mp.matrix) -> mp.mpf:
 
 
 def main() -> int:
-    mp.dps = WORK_DPS
+    set_compute_dps(max(WORK_DPS, mp.dps))
 
     # 1. Z[S_n] Drinfeld-Kohno + Jucys-Murphy + Casimir checks for n = 3, 4, 5
     dk_summaries = [verify_dk_symm_group(n) for n in (3, 4, 5)]

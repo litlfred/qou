@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/kauffman-fusion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T18:00:21Z",
+        "reviewed_sha": "f5d34e3bf7e4343d8ea38626176d43c6c1c819f0",
+        "field_hash": {
+          "md": "f7f859187d56",
+          "ts": "a43d6a566b73",
+          "proof_md": "481804412a70"
+        },
+        "result": "pass",
+        "evidence": "PASS. Statement, narrative proof and Lean agree, with the hypothesis delta^2 - 4 in nonZeroDivisors. NaturalEnd, Coaction, BraidedFibre, FusionRule, HalfTwist, SimpleEnd, KauffmanCrossing and KauffmanSquare were recompiled at e06549f9b4 with default options, then all six blocks that import them; axioms of this theorem: propext, Classical.choice, Quot.sound. STEP 1: the inverse crossing is b + aE, because ab = 1 and E^2 = delta E (comp_eq_id_of_kauffman), and it slides because the inverse braiding is natural (fibreEnd_natural_inv, by the reversed braiding). STEP 2 is unchanged except that delta need not be a unit; checked by computer algebra at a5b9b146ed. STEP 3: q^2 - 1 = a^2(a^2 - b^2) is right. STEPS 4 AND 5: the localisation at x0(delta^2 - 4) makes x0 and a^2 - b^2 units, which is all that Step 3 needs; the rest is as before. The remark that delta^2 - 4 = (q - q^{-1})^2 is a zero divisor iff q^2 - 1 is one is right; so are the flip example (R nonzero) and the sentence in substrate-parameter-intro.md. CHANGE SINCE e06549f9b4: one sentence in the proof now says that every solution is a combination of the identity and the cup-cap, which is exactly what is shown and what exists_of_slides states. No Lean file changed, so nothing was recompiled."
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@ import Mathlib.Algebra.Polynomial.Laurent
 /-!
 # QOU.SU2Emergence — Emergence of the gauge group
 
-Given a quantum observable universe (C, A, ω), the gauge group
+Given a quantum observable universe (C, A, τ), the gauge group
 G_q = Aut⊗(ω) is isomorphic to SU(2) (or SL(2, R) depending on
 the signature of the Frobenius pairing).
 

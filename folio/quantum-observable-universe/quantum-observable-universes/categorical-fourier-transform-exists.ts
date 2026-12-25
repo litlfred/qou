@@ -11,4 +11,7 @@ export default conjecture({
   ],
   tracking: ["qou-kdos"],
   tags: ["existence", "fourier", "peter-weyl", "conditional"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"[categorical-coordinate ring](#prop:categorical-coordinate-ring)\" replaced by \"coordinate ring\" (forward link to a later section; the ring is written out.)" },
+  ],
 });

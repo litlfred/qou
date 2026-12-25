@@ -1,0 +1,7 @@
+M_4C = 2.51672e+6 GeV; alpha_s(M_4C) = 0.050165; m(2GeV)/m(M_4C) = 2.4648
+BR(K_L -> mu e) at M_4C: 3.31e-12 (axial +) / 3.199e-12 (axial -);  E871 limit 4.7e-12
+ratio to limit: 0.7042 / 0.6807
+lower bound on M (axial +): 2.3079e+6 GeV
+lower bound on M (axial -): 2.2885e+6 GeV
+k=6: M = 5.8401e+5 GeV, BR = 1.229e-9
+k=8: M = 1.0845e+7 GeV, BR = 8.966e-15

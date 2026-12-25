@@ -38,6 +38,9 @@ it.
 Archimedean step: T2 liouvilleStep (imported from `DigitTowerValue`).
 
 No `sorry`, no axiom, no empirical input.
+
+Archimedean step: T3 `regular_iff_transcendental`. The remaining 2 statement(s) of this file are one per module in the `NavierStokesDichotomy/` chain; import `QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy.SingularIffRational` for all of them.
+
 -/
 
 namespace QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy
@@ -65,15 +68,5 @@ theorem regular_iff_transcendental :
   rw [not_singular_iff_forall_check]
   exact piOne_iff_transcendental _
 
-/-- **Internal NS blow-up is algebraicity (rationality).** -/
-theorem singular_iff_isAlgebraic :
-    ctx.is_NS_singular ↔ IsAlgebraic ℚ (nsNumber R) := by
-  have h := (regular_iff_transcendental (R := R)).not
-  rw [not_not, Transcendental, not_not] at h
-  exact h
-
-theorem singular_iff_rational :
-    ctx.is_NS_singular ↔ ∃ q : ℚ, nsNumber R = q :=
-  singular_iff_isAlgebraic.trans (isAlgebraic_iff_exists_rat _)
 
 end QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy

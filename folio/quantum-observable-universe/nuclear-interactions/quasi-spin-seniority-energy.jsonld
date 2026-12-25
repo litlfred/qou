@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-quasi-spin-seniority-energy",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:quasi-spin-seniority-energy",
+  "kind": "lemma",
+  "title": "Racah's seniority energy from the quasi-spin relations",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quasi-spin-seniority-energy"
+  ],
+  "cites": [
+    "references/racah1943",
+    "references/kerman1961"
+  ],
+  "tags": [
+    "pairing",
+    "seniority",
+    "quasi-spin",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuasiSpinSeniorityStaggering.pairing_eigen",
+  "text": "quasi-spin-seniority-energy.md",
+  "provenance": "authored"
+}

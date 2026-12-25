@@ -15,6 +15,13 @@ no tuning (discipline gate: report the raw discrepancy, never force a match).
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import _path_bridge  # noqa: F401
 from codata_constants import M_D_MEV_VALIDATION  # noqa: E402 (codata sweep)
 import json
@@ -43,7 +50,8 @@ VOL_B3 = 8 * mp.catalan                      # Vol(𝓑₃) = 8·G (Adams 1985),
 # corpus at probes/gap_a4_T2_per_knot_vol_probe.py, so the two disagreed.
 # Vol(6₂) has no closed form, hence a literal; it is checked by
 # computations/hyperbolic_volume_literal_audit.py.
-VOL_6_2 = mp.mpf("4.40083251612304610144120386564")
+from knot_volumes import vol_at  # noqa: E402
+VOL_6_2 = vol_at("6_2", mp.mp.dps)
 M_D_AME = mp.mpf(M_D_MEV_VALIDATION)            # deuteron mass (CODATA/AME), MeV
 
 # canonical H₆ deuteron trace tr_M(β_D) from the chi-deuteron-h6 cache
@@ -101,5 +109,5 @@ from qou_substrate.witness import WitnessBuilder as _WB
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
     witness, script_path=__file__, engine=None, q0_anchor=None)
-(HERE / "vol-density-deuteron-perknot.witness.json").write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+atomic_write_json(HERE / "vol-density-deuteron-perknot.witness.json", witness, indent=2, ensure_ascii=False)
 print("witness -> vol-density-deuteron-perknot.witness.json")

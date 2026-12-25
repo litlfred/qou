@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists-braided",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-connection-exists-braided",
+  "kind": "proposition",
+  "title": "Existence and universality of the universal first-order calculus",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-connection",
+    "papers/quantum-observable-universe/blocks/prop-categorical-connection-exists"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-connection-exists-braided"
+  ],
+  "cites": [
+    "references/beggs-majid2020"
+  ],
+  "tags": [
+    "existence",
+    "connection",
+    "universal-calculus",
+    "monoidal-category"
+  ],
+  "leanRef": "qou:QOU.CategoricalConnection.UniversalCalculus.universal_calculus",
+  "text": "categorical-connection-exists-braided.md",
+  "leanSource": "categorical-connection-exists-braided.lean",
+  "provenance": "authored"
+}

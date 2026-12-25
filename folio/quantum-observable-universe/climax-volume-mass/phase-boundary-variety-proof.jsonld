@@ -15,7 +15,7 @@
   "title": "Proof that the phase-boundary variety is finite, Zariski-closed and measure-zero",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-phase-boundary-variety",
-    "papers/quantum-observable-universe/blocks/prop-shadow-price-continuity"
+    "papers/quantum-observable-universe/blocks/rem-shadow-price-rationality"
   ],
   "leanRef": "qou:QOU.BraidKnot.PhaseBoundaryVariety",
   "text": "phase-boundary-variety-proof.md",

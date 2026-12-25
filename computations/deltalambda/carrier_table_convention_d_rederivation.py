@@ -54,6 +54,7 @@ from pathlib import Path
 import sys as _sys, pathlib as _pl  # noqa: E402
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp  # noqa: E402
 
 _COMP = Path(__file__).resolve().parent.parent
@@ -71,17 +72,21 @@ from codata_constants import (  # noqa: E402
 )
 
 set_compute_dps()
-mp.dps = max(mp.dps, 80)
+_WORK_DPS = 80
 
-q0 = q_at(80)
-M_E = mp.mpf(str(M_E_MEV))
+with mp.workdps(max(mp.dps, _WORK_DPS)):
+    q0 = q_at(80)
+    M_E = mp.mpf(str(M_E_MEV))
 
-B_AME = {
-    "D": mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
-    "T": mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
-    "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
-    "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION)),
-}
+    B_AME = {
+        "D": mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
+        "T": mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
+        "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
+        "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION)),
+    }
+    B_AME["5Li"] = mp.mpf(str(AME_B_LI5_MEV_VALIDATION))
+    B_AME["6Li"] = mp.mpf(str(AME_B_LI6_MEV_VALIDATION))
+
 A_OF = {"D": 2, "T": 3, "3He": 3, "4He": 4, "5Li": 5, "6Li": 6}
 ANCHORS = ["D", "T", "3He", "4He"]
 REEB = "binding-reeb-phase-decomposition.witness.json"
@@ -92,9 +97,7 @@ LARGE_A_ATOM = {
     "5Li": "chi-lithium-5-h15-at-q0-50dps-matrix-m.witness.json",
     "6Li": "chi-lithium-6-h18-at-q0-50dps-matrix-m.witness.json",
 }
-LARGE_A_ZN = {"5Li": (3, 2), "6Li": (3, 3)}
-B_AME["5Li"] = mp.mpf(str(AME_B_LI5_MEV_VALIDATION))
-B_AME["6Li"] = mp.mpf(str(AME_B_LI6_MEV_VALIDATION))
+LARGE_A_ZN = {_lab: _nuclide(_lab).zn for _lab in ("5Li", "6Li")}
 
 
 def _int_factorial(n: int) -> int:
@@ -199,6 +202,11 @@ def rederive_large_a(atom: str) -> dict:
 
 
 def main() -> int:
+    with mp.workdps(max(mp.dps, _WORK_DPS)):
+        return _main()
+
+
+def _main() -> int:
     reeb = json.loads((_COMP / REEB).read_text())
     wb = WitnessBuilder("carrier-table-convention-d-rederivation",
                         engine="mpmath")

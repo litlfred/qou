@@ -19,7 +19,8 @@
     "site:realisations": "bash scripts/site-step.sh realisations",
     "site:simulations": "bash scripts/site-step.sh simulations",
     "site:python-api": "bash scripts/site-step.sh python-api",
-    "site:rust-api": "bash scripts/site-step.sh rust-api"
+    "site:rust-api": "bash scripts/site-step.sh rust-api",
+    "site:deploy-exclude": "bash scripts/site-step.sh deploy-exclude"
   },
   "_workspaces_comment": "The layers mounted at the root from index.lock.json (gitignored), as dth-hrh lists them: they import each other by package name (@litlfred/cat-harness-tools, ...), which only one hoisted root node_modules resolves (bunfig.toml).",
   "workspaces": [
@@ -34,7 +35,6 @@
   },
   "dependencies": {
     "@unified-latex/unified-latex-util-parse": "^1.8.3",
-    "glob": "^11.0.0",
     "mdast-util-directive": "^3.1.0",
     "mdast-util-gfm-strikethrough": "^2.0.0",
     "mdast-util-gfm-table": "^2.0.0",
@@ -44,6 +44,6 @@
     "remark": "^15.0.1",
     "remark-directive": "^4.0.0",
     "remark-math": "^6.0.0",
-    "zod": "^4.3.6"
+    "zod": "^4.6.6"
   }
 }

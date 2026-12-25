@@ -63,7 +63,11 @@ from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
-Q = mp.mpf("1.1099785955573347198997632204832250266562084087801536866079811461")
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+# typed as a literal (beans qou-1c4y, qou-9ugp).
+from q_parameter import q_at  # noqa: E402
+Q = q_at(mp.mp.dps)
 
 
 def partitions_of(n: int) -> list[tuple[int, ...]]:
@@ -218,7 +222,10 @@ def main() -> int:
                "(max rel err < 1e-40) — the H₃⊂H₄ structural map; σ₃-free "
                "elements add no new DOF, so c_4 is σ₃-gated (open Stage C).",
     )
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Q_beta c_4 H_4-tower branching preflight at canonical proton anchor q_at(mp.dps)",
+    })
     print(f"\n  Witness: qbeta-h4-tower-branching-preflight.witness.json")
     print(f"  wall: {round(time.monotonic() - t0, 1)} s")
     return 0

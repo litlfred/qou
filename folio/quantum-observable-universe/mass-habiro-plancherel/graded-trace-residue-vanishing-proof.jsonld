@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-graded-trace-residue-vanishing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:graded-trace-residue-vanishing",
+  "kind": "proof",
+  "title": "Proof that the residue spectral sum stops at the confinement level",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-residue-vanishing",
+    "papers/quantum-observable-universe/blocks/prop-graded-trace-block-sum"
+  ],
+  "leanVerified": true,
+  "text": "graded-trace-residue-vanishing-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,21 @@
+{
+ "case": "4He tetrahedron, all 54 bonds, lexicographic, positive band",
+ "T_laurent": {
+  "60": "1",
+  "62": "2",
+  "64": "3",
+  "66": "4",
+  "68": "7",
+  "70": "10",
+  "72": "9",
+  "74": "8",
+  "76": "8",
+  "78": "8",
+  "80": "4"
+ },
+ "interpolation_K": 124,
+ "checks_passed": true,
+ "mirror_negative_band_q_to_1_over_q": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "Laurent polynomial in generic q, evaluated mod primes; no q0"
+}

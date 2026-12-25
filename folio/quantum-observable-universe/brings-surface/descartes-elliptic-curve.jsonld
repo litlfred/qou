@@ -24,7 +24,7 @@
     "golden-ratio",
     "weierstrass"
   ],
-  "leanRef": "qou:QOU.Archimedean.descartes_elliptic_curve",
+  "leanRef": "qou:QOU.Archimedean.descartes_elliptic_curve_statement",
   "text": "descartes-elliptic-curve.md",
   "leanSource": "descartes-elliptic-curve.lean",
   "provenance": "authored"

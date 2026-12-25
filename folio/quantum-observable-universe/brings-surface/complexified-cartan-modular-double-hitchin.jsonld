@@ -12,7 +12,7 @@
   ],
   "label": "prop:complexified-cartan-modular-double-hitchin",
   "kind": "proposition",
-  "title": "Complexified Cartan scaling, the modular-double tetrahedron, and the Fuchsian zero-mode ratio on Bring's surface",
+  "title": "Complexified Cartan scaling, the modular-double tetrahedron, and the algebraic Milnor--Wood bound on Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-brings-surface",
     "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic"
@@ -36,7 +36,7 @@
     "hitchin-section",
     "verlinde-formula"
   ],
-  "leanRef": "qou:QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.gysin_split_exact_bring_g4",
+  "leanRef": "qou:QOU.BringsSurface.ComplexifiedCartanModularDoubleHitchinBridge.complexified_cartan_statement",
   "text": "complexified-cartan-modular-double-hitchin.md",
   "provenance": "authored"
 }

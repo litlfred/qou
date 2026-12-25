@@ -1,7 +1,7 @@
 import QOU.Core.SharpBandPeaks
 import QOU.Core.BorromeanSharpBandAlg
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpBand
-import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume.TendstoLogBorromeanKashaevVol
 import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!

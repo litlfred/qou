@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hoefsmit-V21-cos-symmetrization",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hoefsmit-V21-cos-symmetrization",
+  "kind": "proposition",
+  "title": "Hoefsmit seminormal matrices for $V_{(2,1)}$: Hecke quadratic, trace $q - q^{-1}$, determinant $-1$, and phase-inversion invariance of the symmetrised character",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-1d-irrep-closed-form-character"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hoefsmit-V21-cos-symmetrization"
+  ],
+  "cites": [
+    "references/hoefsmit1974",
+    "references/wenzl1988",
+    "references/jones1985"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "hoefsmit-seminormal",
+    "2d-irrep",
+    "markov-symmetrization",
+    "cos-resummation",
+    "V_(2,1)",
+    "non-trivial-markov-machinery",
+    "1ppb-roadmap"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.hoefsmit_V21_cos_symmetrization",
+  "text": "hoefsmit-V21-cos-symmetrization.md",
+  "provenance": "authored"
+}

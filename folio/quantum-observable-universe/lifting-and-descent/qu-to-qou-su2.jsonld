@@ -12,9 +12,10 @@
   ],
   "label": "ex:qu-to-qou-su2",
   "kind": "example",
-  "title": "From quantum universe to QOU: $\\mathrm{SU}(2)$ verification",
+  "title": "Structural properties of a QOU: $\\mathrm{SU}(2)$ verification",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
+    "papers/quantum-observable-universe/blocks/rem-qu-to-qou-terminal-fibre",
     "papers/quantum-observable-universe/blocks/ex-yekutieli-lifting-su2"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-qu-to-qou",

@@ -89,4 +89,89 @@ theorem FrobeniusHopfData.frobeniusForm_unique_of_schur
   refine ⟨inv (eqToHom hobj ≫ fh₂.frobeniusForm) ≫ fh₁.frobeniusForm, inferInstance, ?_⟩
   simp
 
+section CentralSymmetric
+
+variable {R B : Type*} [CommRing R] [Ring B] [Algebra R B]
+
+/-- The twisting map `a ↦ λ(a · _)` of a linear form `λ : B → R`.  The form is
+    **non-degenerate** when this map `B → B*` is bijective. -/
+def frobeniusTwist (lam : B →ₗ[R] R) (a : B) : B →ₗ[R] R :=
+  lam ∘ₗ LinearMap.mulLeft R a
+
+theorem frobeniusTwist_apply (lam : B →ₗ[R] R) (a x : B) :
+    frobeniusTwist lam a x = lam (a * x) := rfl
+
+/-- If `μ(x) = λ(a x)` for symmetric `λ, μ` and `λ` non-degenerate, then `a`
+    is central. -/
+theorem frobeniusTwist_central (lam mu : B →ₗ[R] R)
+    (hinj : Function.Injective (frobeniusTwist lam))
+    (hsl : ∀ x y, lam (x * y) = lam (y * x)) (hsm : ∀ x y, mu (x * y) = mu (y * x))
+    (a : B) (ha : ∀ x, mu x = lam (a * x)) : ∀ x, a * x = x * a := by
+  intro x
+  have h : frobeniusTwist lam (a * x) = frobeniusTwist lam (x * a) := by
+    ext y
+    simp only [frobeniusTwist_apply]
+    calc lam (a * x * y) = mu (x * y) := by rw [mul_assoc, ha]
+      _ = mu (y * x) := hsm x y
+      _ = lam (a * (y * x)) := ha _
+      _ = lam (a * y * x) := by rw [mul_assoc]
+      _ = lam (x * (a * y)) := hsl _ _
+      _ = lam (x * a * y) := by rw [mul_assoc]
+  exact hinj h
+
+/-- **Uniqueness of the Frobenius pairing, central symmetric case**
+    (`prop:frobenius-pairing-unique`).  Let `B = τ(A)` be an `R`-algebra whose
+    structure map `R → B` is injective and has image the centre (`Z(B) = R·1`).
+    If `λ₁, λ₂ : B → R` are symmetric and non-degenerate (`a ↦ λᵢ(a · _)` is a
+    bijection `B → B*`), then `λ₂ = c • λ₁` for a unit `c ∈ Rˣ`. -/
+-- Ref: [leitner2026] quantum-universes/frobenius-pairing-unique
+theorem frobeniusForm_unique_central_symmetric (lam₁ lam₂ : B →ₗ[R] R)
+    (hnd₁ : Function.Bijective (frobeniusTwist lam₁))
+    (hnd₂ : Function.Bijective (frobeniusTwist lam₂))
+    (hs₁ : ∀ x y, lam₁ (x * y) = lam₁ (y * x)) (hs₂ : ∀ x y, lam₂ (x * y) = lam₂ (y * x))
+    (hcent : ∀ z : B, (∀ x, z * x = x * z) → ∃ r : R, z = algebraMap R B r)
+    (hinj : Function.Injective (algebraMap R B)) :
+    ∃ c : Rˣ, lam₂ = (c : R) • lam₁ := by
+  obtain ⟨a, ha⟩ := hnd₁.2 lam₂
+  obtain ⟨a', ha'⟩ := hnd₂.2 lam₁
+  have ha_x : ∀ x, lam₂ x = lam₁ (a * x) := fun x => by
+    rw [← ha]; rfl
+  have ha'_x : ∀ x, lam₁ x = lam₂ (a' * x) := fun x => by
+    rw [← ha']; rfl
+  obtain ⟨c, hc⟩ := hcent a (frobeniusTwist_central lam₁ lam₂ hnd₁.1 hs₁ hs₂ a ha_x)
+  obtain ⟨d, hd⟩ := hcent a' (frobeniusTwist_central lam₂ lam₁ hnd₂.1 hs₂ hs₁ a' ha'_x)
+  have haa' : a * a' = 1 := by
+    apply hnd₁.1
+    ext x
+    simp only [frobeniusTwist_apply, one_mul]
+    rw [mul_assoc, ← ha_x, ← ha'_x]
+  have hcd : c * d = 1 := by
+    apply hinj
+    rw [map_mul, ← hc, ← hd, haa', map_one]
+  refine ⟨⟨c, d, hcd, by rw [mul_comm, hcd]⟩, ?_⟩
+  ext x
+  simp only [LinearMap.smul_apply, smul_eq_mul]
+  rw [ha_x, hc, ← Algebra.smul_def, map_smul, smul_eq_mul]
+
+/-- **`prop:frobenius-pairing-unique`, both claims.**  `H` stands for the
+    `R`-module of morphisms `A → 𝟙` and `T : H → (B → R)` for the action of
+    `τ` on them, `R`-linear.  For non-degenerate symmetric forms `∫₁, ∫₂ ∈ H`
+    there is a unit `c` with `τ(∫₂) = c • τ(∫₁)`; if `τ` is faithful on `H`
+    (`T` injective), then `∫₂ = c • ∫₁`. -/
+-- Ref: [leitner2026] quantum-universes/frobenius-pairing-unique
+theorem frobenius_pairing_unique {H : Type*} [AddCommGroup H] [Module R H]
+    (T : H →ₗ[R] (B →ₗ[R] R)) (f₁ f₂ : H)
+    (hnd₁ : Function.Bijective (frobeniusTwist (T f₁)))
+    (hnd₂ : Function.Bijective (frobeniusTwist (T f₂)))
+    (hs₁ : ∀ x y, T f₁ (x * y) = T f₁ (y * x)) (hs₂ : ∀ x y, T f₂ (x * y) = T f₂ (y * x))
+    (hcent : ∀ z : B, (∀ x, z * x = x * z) → ∃ r : R, z = algebraMap R B r)
+    (hinj : Function.Injective (algebraMap R B)) :
+    ∃ c : Rˣ, T f₂ = (c : R) • T f₁ ∧ (Function.Injective T → f₂ = (c : R) • f₁) := by
+  obtain ⟨c, hc⟩ :=
+    frobeniusForm_unique_central_symmetric (T f₁) (T f₂) hnd₁ hnd₂ hs₁ hs₂ hcent hinj
+  exact ⟨c, hc, fun hT => hT (by rw [map_smul]; exact hc)⟩
+
+end CentralSymmetric
+
 end QOU
+

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

@@ -9,7 +9,7 @@ axiom JonesMarkovCoefficient_sum_eq_one :
     (∑ lam ∈ partitions_as_finset n, JonesMarkovCoefficient lam q) = 1
 ```
 
-cited to Wenzl 1988 Lemma 3.2 (the central-element normalisation). **The
+cited to Wenzl 1988 Theorem 3.6 (the central-element normalisation). **The
 proposition is false**, and this module proves its negation rather than
 deriving `False` from the axiom, so the result survives the axiom's deletion
 and blocks the statement from being restated.
@@ -26,7 +26,7 @@ the sum is `0`, not `1`.
 
 ## What the real normalisation is, and what this does NOT establish
 
-Wenzl's Lemma 3.2 is a statement about a *normalised* trace, where the weights
+Wenzl's Theorem 3.6 is a statement about a *normalised* trace, where the weights
 enter against their dimensions — `Σ_λ y_λ · d_λ`, not the bare `Σ_λ y_λ`. Two
 further mismatches are visible in the formalisation and are worth recording
 because they are independent of the `q = 1` collapse:
@@ -45,7 +45,7 @@ false. It does **not** supply the corrected statement; naming the right
 normalisation is a separate question and is deliberately left open rather than
 guessed at.
 
--- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Lemma 3.2
+-- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457 Theorem 3.6
 -/
 import QOU.BraidsAndKnots.MarkovTrace
 
@@ -63,8 +63,8 @@ theorem qInteger_one_eq_zero (k : ℕ) : qInteger k (1 : ℝ) = 0 := by
 
 /-- Once a row accumulator is `0` it stays `0`, over any list of columns. -/
 theorem foldl_zero {n : ℕ} (lam : Nat.Partition n) (i : ℕ) (l : List ℕ) :
-    l.foldl (fun a j => a * (qInteger (cellHookLength lam i j) (1 : ℝ))⁻¹
-        * (1 : ℝ) ^ (2 * (n : ℤ) * cellContent lam i j)) 0 = 0 := by
+    l.foldl (fun a j => a * Ring.inverse (qInteger (cellHookLength lam i j) (1 : ℝ))
+        * QOU.QInteger.ringZpow (1 : ℝ) (2 * (n : ℤ) * cellContent lam i j)) 0 = 0 := by
   induction l with
   | nil => rfl
   | cons hd tl ih => simpa using ih
@@ -72,8 +72,8 @@ theorem foldl_zero {n : ℕ} (lam : Nat.Partition n) (i : ℕ) (l : List ℕ) :
 /-- A nonempty row folds to `0` at `q = 1`. -/
 theorem inner_fold_zero {n : ℕ} (lam : Nat.Partition n) (i L : ℕ) (hL : L ≠ 0) :
     (List.range L).foldl
-      (fun a j => a * (qInteger (cellHookLength lam i j) (1 : ℝ))⁻¹
-        * (1 : ℝ) ^ (2 * (n : ℤ) * cellContent lam i j)) 1 = 0 := by
+      (fun a j => a * Ring.inverse (qInteger (cellHookLength lam i j) (1 : ℝ))
+        * QOU.QInteger.ringZpow (1 : ℝ) (2 * (n : ℤ) * cellContent lam i j)) 1 = 0 := by
   obtain ⟨L', rfl⟩ : ∃ m, L = m + 1 := ⟨L - 1, by omega⟩
   rw [List.range_succ_eq_map, List.foldl_cons]
   simpa [qInteger_one_eq_zero] using foldl_zero lam i ((List.range L').map Nat.succ)
@@ -114,8 +114,8 @@ theorem partsList_length_ne_zero {n : ℕ} (lam : Nat.Partition n) (hn : n ≠ 0
 
 theorem outer_foldl_zero {n : ℕ} (lam : Nat.Partition n) (l : List ℕ) :
     l.foldl (fun acc i => acc * (List.range (rowLen lam i)).foldl
-      (fun a j => a * (qInteger (cellHookLength lam i j) (1 : ℝ))⁻¹
-        * (1 : ℝ) ^ (2 * (n : ℤ) * cellContent lam i j)) 1) 0 = 0 := by
+      (fun a j => a * Ring.inverse (qInteger (cellHookLength lam i j) (1 : ℝ))
+        * QOU.QInteger.ringZpow (1 : ℝ) (2 * (n : ℤ) * cellContent lam i j)) 1) 0 = 0 := by
   induction l with
   | nil => rfl
   | cons hd tl ih => simpa using ih

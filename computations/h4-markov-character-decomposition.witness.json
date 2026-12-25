@@ -1,7 +1,7 @@
 {
   "schema": "witness/v1-informal",
   "description": "Frobenius decomposition of the level-4 Markov trace over the five H4(q) Wedderburn blocks, with characters read off the committed Lean block maps.",
-  "producer": "computations/h4_markov_character_decomposition.py",
+  "scriptFile": "computations/h4_markov_character_decomposition.py",
   "consumes": [
     "QOU.Machinery.HeckeH4BlockMap22.blockOf22",
     "QOU.Machinery.HeckeH4BlockMap31.blockOf31",
@@ -292,5 +292,12 @@
     ]
   },
   "verdict": "DERIVED (not fitted): all 24 identities hold identically in (q, z). Five equations determine the weights; the other 19 are independent checks that could have failed. The q=1 specialisation reproduces the S4 character table, and every weight is singular exactly on the wedderburn_4 genericity locus (q, A=q^2+1, B=q^4+q^2+1, C=q^4+1).",
-  "scope": "Establishes the arithmetic input to the Lean bridge. It does NOT by itself make trM4_cyclic independent of the ASCII Gram chain — the 24 identities still have to be discharged IN Lean as `hbasis`."
+  "scope": "Establishes the arithmetic input to the Lean bridge. It does NOT by itself make trM4_cyclic independent of the ASCII Gram chain — the 24 identities still have to be discharged IN Lean as `hbasis`.",
+  "scriptHash": "ea127e54a32c",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
+  "computedAt": "2026-12-22T18:50:20.921503+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "slansky1981",
+  "type": "article-journal",
+  "title": "Group theory for unified model building",
+  "author": [
+    {
+      "family": "Slansky",
+      "given": "Richard"
+    }
+  ],
+  "container-title": "Physics Reports",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "volume": "79",
+  "page": "1-128",
+  "DOI": "10.1016/0370-1573(81)90092-2",
+  "URL": "https://doi.org/10.1016/0370-1573(81)90092-2",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

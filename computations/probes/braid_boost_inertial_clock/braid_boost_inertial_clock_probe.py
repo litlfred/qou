@@ -23,6 +23,13 @@ No float64 anywhere.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -30,7 +37,6 @@ from pathlib import Path
 import sympy as sp
 import mpmath as mp
 
-mp.mp.dps = 80
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 hbar = 1 - 1 / q
@@ -117,6 +123,11 @@ def q0_proton():
 
 
 def main():
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     q0 = q0_proton()
     cases = [(2, []), (2, [1]), (2, [1, 1]), (2, [1, 1, 1]), (2, [1, -1]),
              (3, [1, 2]), (3, [1, -2]), (3, [1, 2, 1]), (3, [1, -2, 1, -2, 1, -2])]
@@ -149,7 +160,7 @@ def main():
         "rows": rows,
     }
     p = Path(__file__).with_name("braid-boost-inertial-clock.witness.json")
-    p.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(p, out, indent=2, ensure_ascii=True)
     print("wrote", p)
 
 

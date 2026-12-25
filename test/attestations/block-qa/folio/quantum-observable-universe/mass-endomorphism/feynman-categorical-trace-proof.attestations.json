@@ -1,0 +1,665 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e",
+          "lean": "09245d47c57d"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e",
+          "lean": "09245d47c57d"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:57:10.086Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.232Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No false claims identified in 'Proof of Feynman transition amplitude as categorical trace'; the algebraic relation involving $H_n(R, q)$ is mathematically consistent.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.238Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The block 'Proof of Feynman transition amplitude as categorical trace' presents substantial mathematical content, establishing relation $H_n(R, q)$.",
+        "severity": "minor"
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.244Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Proof of Feynman transition amplitude as categorical trace'. The construction is derived from prop:feynman-categorical-trace, lem:feynman-trace-collapse, lem:feynman-markov-identification.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.250Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No overclaims: the scope of 'Proof of Feynman transition amplitude as categorical trace' is appropriately qualified and constrained.",
+        "severity": "minor"
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.256Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Proof of Feynman transition amplitude as categorical trace'. All constants are canonically derived.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.262Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The argument flow in 'Proof of Feynman transition amplitude as categorical trace' is logically sound, mapping onto the cited dependencies: prop:feynman-categorical-trace, lem:feynman-trace-collapse, lem:feynman-markov-identification.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      },
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:34.966Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "feynman-categorical-trace.md:15 'w_λ = dim_q(V_λ)·dim(S_λ)/dim_q(V^{⊗n})' (n=3, q=1: (4·1·1 + 2·2·2)/8 = 3/2 ≠ 1); md:20-26 '𝔪 = tr_M(ρ(β)) = |⟨ψ_f|ψ_i⟩|' vs proof.md:22-23 '= |tr_M(ρ(β))|'",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
+      },
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:12:07.681Z",
+        "reviewed_sha": "5f209b510c5b50294fd755d263c17c75d49be3ed",
+        "severity": "minor",
+        "evidence": "Chains three lemmas whose Lean carriers are self-assuming (conclusions held as class fields). The 'path integral' is defined as the trace, not derived, so the identification is definitional."
+      },
+      {
+        "field_hash": {
+          "md": "03d6169df0ee",
+          "ts": "4b000a566027",
+          "lean": "7f1b1c00abc1",
+          "lean_statement": "3044f7537af9"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:16:18.794Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "minor",
+        "evidence": "Full review 2026-11-21. Diff removed the factor \\cdot\\dim(S_\\lambda) from the Markov weight (prf:15-16), so the prf now gives w_lambda = dim_q(V_lambda)/dim_q(V^{tensor n}), the same weight the statement gives (md:14) against the unnormalised character tr_{S_lambda}; this is the correct Schur-Weyl weight, so the prf/statement mismatch is fixed. What remains: the prf only chains three lemmas, and the Lean ref QOU.FeynmanPathIntegrals.mass_eq_abs_amplitude (FeynmanPathIntegrals.lean:214-217) is closed by rewriting with the structure field FeynmanCategoricalTrace.amplitude_eq_markov, so the amplitude=trace identification is a field of the carrier, not derived; the 'path integral' is defined as the weighted trace sum, so the identification is definitional. No owner-ruling conflict."
+      },
+      {
+        "field_hash": {
+          "md": "03d6169df0ee",
+          "ts": "4b000a566027",
+          "lean": "7f1b1c00abc1",
+          "lean_statement": "3044f7537af9"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:22:16.843Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "minor",
+        "evidence": "Full review 2026-11-21. The proof is a valid composition of four cited blocks: lem:feynman-eigenbasis-decomposition, lem:feynman-trace-collapse, lem:feynman-markov-identification (whose status note records it is now a theorem at convention D via MarkovIdentificationInstance / eq_wtrace_of_markov, general n, sorry-free; general z open) and prop:categorical-mass-markov (single-level mass = |integral of rho(beta)|). The weights w_lambda = dim_q(V_lambda)/dim_q(V^{otimes n}) with ell(lambda) <= 2 agree with the convention-D Jones weights [n-2k+1]_q/[2]_q^n. Lean mass_eq_abs_amplitude (lean/QOU/FeynmanPathIntegrals.lean:214) is a rewrite by the structure field amplitude_eq_markov, so the Lean side carries the identification as a field, not a derivation. Minor gaps: (1) the statement's last display writes m|single level = tr_M(rho(beta)) without absolute value, while the proof (and prop:categorical-mass-markov) only gives m = |tr_M|; tr_M can be negative, so the middle equality is unsupported as written. (2) The 'Feynman transition amplitude on the eigenbasis' is DEFINED in lem:feynman-markov-identification as the Markov-weighted sum, so the step 'path integral collapses to this sum' is definitional; the proof should say so rather than present it as a physical collapse. (3) The Markov identification holds at convention D only, which the proof does not state. No empirical data used; no ruling conflict (convention D consistent)."
+      },
+      {
+        "field_hash": {
+          "md": "b6683635053a",
+          "ts": "26921a022e1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:19.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "Each step now justified: amplitude := weighted block sum (definition in lem:feynman-markov-identification); equals tr_M because the weighted sum is a Markov trace at z_D and the Markov trace is unique; three-row weights vanish at z_D; two-row weights are quantum-dimension ratios; sigma^{-1} = sigma - h from the quadratic relation; mass is |tr_M| by prop:categorical-mass-markov, with the absolute value stated on both sides."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.268Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The referenced Lean file folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.lean is missing, leading to complete divergence.",
+        "severity": "minor",
+        "evidence": "The referenced Lean file folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.lean is missing, leading to complete divergence."
+      },
+      {
+        "field_hash": {
+          "md": "b6683635053a",
+          "ts": "26921a022e1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:19.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "The Lean ref is qou:QOU.FeynmanPathIntegrals.abs_amplitude_eq_abs_markovTrace in lean/QOU/StandardModel/MarkovIdentificationInstance.lean (exists, no sorry); it derives |amplitude| = |tr_M| at z = q^3/(q^2+1) from eq_wtrace_of_markov (every Markov trace equals the Ocneanu-weighted seminormal trace) and the three-row vanishing. The rewritten narrative follows exactly this route: definitional amplitude, uniqueness of the Markov trace at z_D, two-row survival, quadratic relation, mass by absolute value."
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.274Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "No citations are present in 'Proof of Feynman transition amplitude as categorical trace', hence no citation misuse is possible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.280Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "Key terms and symbols (including $H_n(R, q)$) in 'Proof of Feynman transition amplitude as categorical trace' are mathematically defined and unambiguous.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.286Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The algebraic and logical relations in 'Proof of Feynman transition amplitude as categorical trace' are independent of empirical tuning parameters.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.292Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The physical concepts described in 'Proof of Feynman transition amplitude as categorical trace' are consistent with quantum observable mechanics.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.298Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "The derivation steps and formal definitions in 'Proof of Feynman transition amplitude as categorical trace' are reproducible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.ts:1"
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "e66d7e8f4d7e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent"
+        },
+        "reviewed_at": "2026-06-28T10:58:52.304Z",
+        "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
+        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.lean is missing.",
+        "severity": "critical",
+        "verdict": "open-objection",
+        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.lean is missing, preventing formal verification of the claims in 'Proof of Feynman transition amplitude as categorical trace'.",
+        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/mass-endomorphism/feynman-categorical-trace-proof.lean is missing."
+      },
+      {
+        "field_hash": {
+          "md": "b6683635053a",
+          "ts": "26921a022e1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:15:19.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "Earlier objection (missing sibling Lean) no longer applies: the proof's lean ref resolves to a sorry-free theorem at convention D. The narrative now says the eigenbasis amplitude is defined as the weighted block sum (no physical collapse claimed), justifies the identity by uniqueness of the Markov trace, derives the weights, the term count and the inverse rule, and keeps absolute values on both sides of the mass equality as the statement does."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.942Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "'collapses to a finite weighted sum over the irreducible summands, with no regularisation needed' - substantive: the absence of regularisation is the mathematical point of the collapse (contrasted with the divergent continuum integral), not emphasis by denial."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.655Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "Full read of prf:feynman-categorical-trace (three-lemma chain plus the categorical-mass identification). No construction of this category present."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.691Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "Full read of prf:feynman-categorical-trace (three-lemma chain plus the categorical-mass identification). No construction of this category present."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.979Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "'The argument proceeds in three steps' is accurate: the three cited lemmas are eigenbasis decomposition, trace collapse, and Markov identification; the fourth citation (categorical mass as Markov trace) is the concluding identification, not a fourth step.",
+        "notes": "RIGOR (reported, not fixed): VERIFIED CORRECT and worth propagating - the Markov weight given here, w_lambda = dim_q(V_lambda).dim(S_lambda)/dim_q(V^{(x)n}), sums to 1 EXACTLY over lambda, because V^{(x)n} = (+)_lambda V_lambda (x) S_lambda makes the numerators add to the denominator. At n = 2 this is ([3]_q + 1)/[2]_q^2 = 1 identically (since [2]_q^2 = q^2+2+q^{-2} = [3]_q + 1). This is the CORRECT normalisation, and it is the concrete fix for clause (4) of thm:em-spectral-completeness, which instead writes w_+- = (dim_q V_+-)^2/[2]_q! and consequently does not sum to 1 at q != 1."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.726Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "Full read of prf:feynman-categorical-trace (three-lemma chain plus the categorical-mass identification). No construction of this category present."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.764Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "Full read of prf:feynman-categorical-trace (three-lemma chain plus the categorical-mass identification). No construction of this category present."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.800Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "Full read of prf:feynman-categorical-trace (three-lemma chain plus the categorical-mass identification). No construction of this category present."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.835Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "Full read of prf:feynman-categorical-trace (three-lemma chain plus the categorical-mass identification). No construction of this category present."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.870Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "Full read of prf:feynman-categorical-trace (three-lemma chain plus the categorical-mass identification). No construction of this category present."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "26d07a687fca",
+          "ts": "4b000a566027"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:53:45.907Z",
+        "reviewed_sha": "c1391f37ca0217a692533b9d000e3a5ff00bff4c",
+        "evidence": "Full read of prf:feynman-categorical-trace (three-lemma chain plus the categorical-mass identification). No construction of this category present."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1f72b14c6948",
+          "ts": "26921a022e1d",
+          "lean": "9f34f86183c5",
+          "lean_statement": "56b9f0c2cc34"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-23T11:19:31.165Z",
+        "reviewed_sha": "5711c86a1cbcf12581ade51054871dee77743e75",
+        "evidence": "Re-checked after merging main 2026-11-23: narrative proof unchanged from the 2026-11-18 rewrite and matches its Lean ref; Lean re-verified lean-direct exit 0."
+      },
+      {
+        "field_hash": {
+          "md": "b066c2d2d667",
+          "ts": "26921a022e1d",
+          "lean": "af8caf9bd70c",
+          "lean_statement": "56b9f0c2cc34"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a2-feynman-t2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T13:53:13.359Z",
+        "notes": "Re-verified after clarifying two-row Schur-Weyl sector decomposition vs irreducible d_lambda-dimensional Hecke module blocks; equations and Lean correspondence to abs_amplitude_eq_abs_markovTrace unchanged."
+      }
+    ]
+  }
+}

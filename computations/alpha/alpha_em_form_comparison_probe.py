@@ -20,6 +20,14 @@ Run:  python3 -u computations/alpha/alpha_em_form_comparison_probe.py
 
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -114,7 +122,7 @@ FORMS = [
 def main() -> int:
     entry = codata("inverse fine-structure constant")
     c22 = entry.value
-    c18 = mp.mpf("137.035999084")  # the CODATA-2018 value the doc scored against
+    c18 = _ALPHA_EM_INV  # the CODATA-2018 value the doc scored against
 
     print("=" * 76)
     print("alpha_EM closed forms — every form the corpus carries, both pins")
@@ -157,9 +165,9 @@ def main() -> int:
     print("Truncation vs pin — which one owns the residual")
     print("=" * 76)
     for pin_name, q in pins:
-        trunc = _alpha_em_inv_derived(q, order=2)
+        order2 = _alpha_em_inv_derived(q, order=2)
         exact = _alpha_em_inv_derived(q)
-        dt = float((trunc - c22) / c22 * 10 ** 9)
+        dt = float((order2 - c22) / c22 * 10 ** 9)
         de = float((exact - c22) / c22 * 10 ** 9)
         print(f"  {pin_name:<7s} order-2 {dt:9.2f} ppb   exact {de:9.2f} ppb   "
               f"resummation shrinks |residual| by {abs(dt) - abs(de):.2f} ppb")
@@ -184,8 +192,8 @@ def main() -> int:
     # loop above holding the last iteration's (muon) values. They happen to
     # coincide -- the resummation gain is pin-invariant -- so the number was
     # right by luck while the sentence reported the proton residual beside it.
-    trunc_ppb = abs(float((_alpha_em_inv_derived(q, order=2) - c22) / c22 * 10 ** 9))
-    gain = trunc_ppb - resid
+    order2_ppb = abs(float((_alpha_em_inv_derived(q, order=2) - c22) / c22 * 10 ** 9))
+    gain = order2_ppb - resid
     print()
     print(f"  Higher orders are worth {gain:.2f} ppb against a {resid:.0f} ppb "
           f"residual — one part in {resid / gain:.0f} of")

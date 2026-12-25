@@ -54,6 +54,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
@@ -348,6 +349,12 @@ def main() -> int:
     slot1 = compute_k2_slot1_invariants(q0, work_dps=WORK_DPS)
     b_pair = m_e * q_m1_lin * slot1["b1_k2_markov"]
     b_like = b_pair * slot1["w_like_over_pn"]
+    # Derived Wigner coefficient (prop:wigner-coefficient-from-channel-split): kappa_W = (2z/3)(w_pn - w_like), z = 12.
+    kappa_w_derived = (mp.mpf(2) * mp.mpf(12) / mp.mpf(3)) * (b_pair - b_like)
+    # PREREGISTRATION_wigner_kappa_w_corrected_coefficient.md: the corrected statement
+    # 36 kappa_W = 32 z (w_pn - w_like), so kappa_W = (8z/9)(w_pn - w_like) = (32/3)(...) at z = 12.
+    # kappa_w_derived above is kept unchanged so arms 7-9 reproduce their preregistered run.
+    kappa_w_corrected = (mp.mpf(8) * mp.mpf(12) / mp.mpf(9)) * (b_pair - b_like)
     w_face = b_pair * rho_q1
     w_tet = b_pair * (rho_q1 ** 2)
     w_hinge = w_tet * eta_tv
@@ -678,6 +685,20 @@ def main() -> int:
         if sym_mode == "m1a":
             a_half = a_kin_fcc / (one + kappa_ss * ua)
             return -a_half * (mp.mpf(2 * (d_iso ** 2) + 2 * d_iso) / am)
+        if sym_mode in ("kw_t1", "kw_4t2", "kw_t4", "kwc_t1", "kwc_4t2", "kwc_t4"):
+            # PREREGISTRATION_wigner_kappa_w_three_arms.md: kinetic half of w8a5 kept,
+            # linear-kink half replaced by kappa_W f(T)/A, kappa_W = 8 (b_pair - b_like) (derived).
+            t2 = mp.mpf(d_iso)  # 2T
+            base_mode = sym_mode.replace("kwc_", "kw_")
+            kappa_w = kappa_w_corrected if sym_mode.startswith("kwc_") else kappa_w_derived
+            if base_mode == "kw_t1":
+                f_t = t2 * (t2 + two) / four          # T(T+1)
+            elif base_mode == "kw_4t2":
+                f_t = t2 * (t2 + four)                 # 4T(T+2) = D(D+4)
+            else:
+                f_t = t2 * (t2 + mp.mpf(8)) / four     # T(T+4)
+            e_kin_half = -(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso ** 2) / am)
+            return e_kin_half - kappa_w * (f_t / am)
         if sym_mode == "m1b":
             e_kin = -a_kin_k2 * (mp.mpf(d_iso ** 2) / am)
             e_pot = -(a_vol_tfcg / (one + kappa_pot * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)
@@ -966,12 +987,12 @@ def main() -> int:
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
-        ("210Po", 84, 126, mp.mpf(1195571232) / hundred),
-        ("212Po", 84, 128, mp.mpf(2944) / (ten ** 10)),
-        ("214Po", 84, 130, mp.mpf(1636) / (ten ** 7)),
-        ("222Rn", 86, 136, mp.mpf(3301776) / ten),
-        ("226Ra", 88, 138, mp.mpf(50492160000)),
-        ("238U", 92, 146, mp.mpf(1409993568) * (ten ** 8)),
+        ("210Po", 84, 126, _nubase_t_half(210, 84)),
+        ("212Po", 84, 128, _nubase_t_half(212, 84)),
+        ("214Po", 84, 130, _nubase_t_half(214, 84)),
+        ("222Rn", 86, 136, _nubase_t_half(222, 86)),
+        ("226Ra", 88, 138, _nubase_t_half(226, 88)),
+        ("238U", 92, 146, _nubase_t_half(238, 92)),
     ]
 
     # (arm_name, sym_mode, coul_mode, table_sh_mode, beta_sh_mode, use_hf_alpha_peel, use_k4_quartet)
@@ -983,6 +1004,12 @@ def main() -> int:
         ("arm_4_strutinsky_2h_table_and_k4_quartet", "w8a5", "y1_classical", "skew4_2h", "sym_1h", False, True),
         ("arm_5_matched_skin_fock_hf2h_k4_quartet", "m1a", "y1_hf_skin", "skew4_2h", "skew4_2h", True, True),
         ("arm_6_unscreened_kin_fock_hf2h_k4_quartet", "m1b", "y1_hf_skin", "skew4_2h", "skew4_2h", True, True),
+        ("arm_7_kappa_w_t_t_plus_1", "kw_t1", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_8_kappa_w_4t_t_plus_2", "kw_4t2", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_9_kappa_w_t_t_plus_4", "kw_t4", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_10_kappa_w_corr_t_t_plus_1", "kwc_t1", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_11_kappa_w_corr_4t_t_plus_2", "kwc_4t2", "y1_classical", "skew4_2h", "sym_1h", False, True),
+        ("arm_12_kappa_w_corr_t_t_plus_4", "kwc_t4", "y1_classical", "skew4_2h", "sym_1h", False, True),
     ]
 
     b_he4_classical = eval_bulk_res_part(2, 2, "w8a5", "y1_classical", "skew4_1h", False)
@@ -1084,6 +1111,7 @@ def main() -> int:
         qb_1013_pct: list[mp.mpf] = []
         qb_1013_kev: list[mp.mpf] = []
         qb_1013_exo = 0
+        qb_cls: dict[str, list[mp.mpf]] = {"odd_A": [], "ee_to_oo": [], "oo_to_ee": []}
         qb_1009_pct: list[mp.mpf] = []
         qb_1009_kev: list[mp.mpf] = []
         qb_bulk_resids: list[mp.mpf] = []
@@ -1098,6 +1126,13 @@ def main() -> int:
             ek = abs(dq_b) * thousand
             qb_1013_pct.append(rp)
             qb_1013_kev.append(ek)
+            # Per-class Q_beta (PREREGISTRATION_wigner_kappa_w_three_arms.md outputs): parent (za, na).
+            if aa % 2 == 1:
+                qb_cls["odd_A"].append(rp)
+            elif za % 2 == 0:
+                qb_cls["ee_to_oo"].append(rp)
+            else:
+                qb_cls["oo_to_ee"].append(rp)
             if qp > zero:
                 qb_1013_exo += 1
             if in_1009:
@@ -1159,6 +1194,9 @@ def main() -> int:
             "qbeta_1013_unified_median_pct": fmt(_median(qb_1013_pct)),
             "qbeta_1013_unified_mean_abs_keV": fmt(_mean(qb_1013_kev)),
             "qbeta_1013_exothermic_count": qb_1013_exo,
+            "qbeta_1013_odd_A_median_pct": fmt(_median(qb_cls["odd_A"])),
+            "qbeta_1013_ee_to_oo_median_pct": fmt(_median(qb_cls["ee_to_oo"])),
+            "qbeta_1013_oo_to_ee_median_pct": fmt(_median(qb_cls["oo_to_ee"])),
             "qbeta_1009_canonical_median_pct": fmt(_median(qb_1009_pct)),
             "qbeta_1009_canonical_mean_abs_keV": fmt(_mean(qb_1009_kev)),
             "qbeta_bulk_corr_inv_A": fmt(corr_qb_inva),
@@ -1286,6 +1324,16 @@ def main() -> int:
     )
     wb.add_data("mirror_doublet_nolen_schiffer_sample", mirror_audit_rows)
     wb.add_data("ablation_arms", clean_arms_out)
+    wb.add_data("kappa_w_derived_MeV", fmt(kappa_w_derived))
+    wb.add_data("kappa_w_corrected_MeV", fmt(kappa_w_corrected))
+    # PREREGISTRATION_wigner_kappa_w_corrected_coefficient.md: kappa_W^corr / kappa_W = 4/3 exactly.
+    wb.add_assertion(
+        "kappa_w_corrected_is_four_thirds_of_preregistered_2026_12_11",
+        1 if mp.fabs(three * kappa_w_corrected - four * kappa_w_derived) < mp.mpf(10) ** (-80) else 0,
+        1,
+        0,
+        source="prop:wigner-coefficient-from-channel-split (QOU.Nuclear.WignerCoefficientFromChannelSplit.kappa_W_from_edge_weights)",
+    )
 
     tol_sph = mp.mpf(10) ** (-80)
     wb.add_assertion(
@@ -1340,6 +1388,43 @@ def main() -> int:
         1,
         0,
         source="M1 + M2 two-channel symmetry-skin, Fock-Slater proton exchange, and Nolen-Schiffer 36-mirror-doublet audit",
+    )
+
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "role": "experimental_comparison_target_only",
+            "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+            "benchmarks": {
+                "AME2020_2548_binding_and_rest_masses": {
+                    "count": 2548,
+                    "qbeta_pairs": 1013,
+                    "qalpha_emitters": 1051,
+                    "mirror_doublets": 37,
+                    "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)",
+                },
+                "NUBASE2020_alpha_half_lives": {
+                    "count": 6,
+                    "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & ENSDF",
+                },
+                "PREX2_208Pb_neutron_skin_fm": {
+                    "value": "0.283",
+                    "uncertainty": "0.071",
+                    "unit": "fm",
+                    "citation": "PREX-2 Collaboration (Adhikari et al., PRL 126, 2021)",
+                },
+                "CREX_48Ca_neutron_skin_fm": {
+                    "value": "0.121",
+                    "uncertainty": "0.035",
+                    "unit": "fm",
+                    "citation": "CREX Collaboration (Adhikari et al., PRL 129, 2022)",
+                },
+                "nuclear_charge_radii": {
+                    "citation": "Angeli & Marinova (ADNDT 99, 2013)",
+                },
+            },
+        },
     )
 
     out_path = wb.save()

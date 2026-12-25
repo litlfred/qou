@@ -15,7 +15,10 @@
   "title": "The skein module of the 3-sphere is free on the unknot",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hadron-operations",
-    "papers/quantum-observable-universe/blocks/def-hadron-fibre-embedding"
+    "papers/quantum-observable-universe/blocks/def-hadron-fibre-embedding",
+    "papers/quantum-observable-universe/blocks/def-polygonal-link-type",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-skein-generation"
@@ -28,7 +31,7 @@
     "generation",
     "homflypt"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.skein_generation",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.link_skein_module_free_on_unknot",
   "text": "skein-generation.md",
   "provenance": "authored"
 }

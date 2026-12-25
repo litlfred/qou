@@ -72,7 +72,7 @@ def main() -> int:
     mir = []
     for nm, z1, z2, A in MIR.PAIRS:
         split = MIR.split_ame(z1, z2, A)
-        dec1 = mp.mpf(CE.mirror_displacement_mev(z2, z1, A))  # production c = 1
+        dec1 = mp.mpf(CE.mirror_displacement_mev(z2, z1, A, cell="one"))  # c = 1 numerator (default is now q0sq)
         row = {"pair": nm, "A": A, "split_AME": split}
         for lab, c in (("c1", one), ("q0sq", c_cell), ("fcc", c_fcc)):
             row["dEC_" + lab] = dec1 / c

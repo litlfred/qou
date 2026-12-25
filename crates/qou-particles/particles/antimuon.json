@@ -1,0 +1,46 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "antimuon",
+ "label": "def:antiparticle",
+ "symbol": "μ⁺",
+ "kind": "lepton",
+ "leanData": [],
+ "word": {
+  "strands": 3,
+  "letters": [
+   -1,
+   -1,
+   -1,
+   -1,
+   2
+  ]
+ },
+ "charge": null,
+ "antiparticle": "muon",
+ "generation": null,
+ "comparison": [],
+ "dictionary": {
+  "tex": "\\mu^+",
+  "name": "antimuon",
+  "family": "lepton",
+  "rowKind": "word",
+  "closure": "mirror T(2,4)",
+  "components": 2,
+  "lk": -2,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-12-07",
+   "key": "CP image"
+  },
+  "antiparticleOf": "muon",
+  "note": "",
+  "block": "def:antiparticle",
+  "lean": [
+   "QOU.StandardModel.Particles.antiparticleCP"
+  ],
+  "order": 16
+ },
+ "labels": [
+  "lepton"
+ ]
+}

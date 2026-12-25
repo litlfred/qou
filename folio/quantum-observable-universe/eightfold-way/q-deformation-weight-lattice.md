@@ -48,27 +48,25 @@ The following are proved:
 - The root-angle ratio $\cos\theta = a_{ij}/a_{ii} = -1/2$
 .
 
-**Pending.**
-That Drinfeld--Jimbo quantisation leaves the root datum and its weight
-combinatorics invariant is the
-[deformation theorem for highest-weight modules](#prop:quantum-weight-multiplicities);
-it belongs to the standard list below, not to the proved list above.  What is proved is the
-*arithmetic* of the separation on the $A_2$ datum, which is a weaker
-statement and should not be cited for the stronger one.
+**The root datum and the weights.**
+The algebra $\mathcal{U}_q(\mathfrak{g})$ is built from the Cartan matrix, so the
+root lattice $\Lambda_R = \mathbb{Z}\alpha_1 \oplus \mathbb{Z}\alpha_2$, the weight
+lattice $\Lambda_W = \mathbb{Z}\omega_1 \oplus \mathbb{Z}\omega_2$ and the Weyl group
+$W(A_2) \cong S_3$ are the same for every $q$ by construction. The content is in the
+modules. For $q$ not a root of unity the
+[weight multiplicity theorem](#prop:quantum-weight-multiplicities) proves:
 
-**What is $q$-independent — standard.**
-These follow from the Drinfeld--Jimbo construction and the
-[deformation theorem for highest-weight modules](#prop:quantum-weight-multiplicities):
+- the finite-dimensional irreducible type-$1$ modules are the $L_q(\lambda)$, one for
+  each dominant weight $\lambda$;
+- the weight multiplicities of $L_q(\lambda)$ are those of the irreducible
+  $\mathfrak{g}$-module $L(\lambda)$, and they are invariant under $W$;
+- tensor products decompose with the same multiplicities as for $\mathfrak{g}$.
 
-- The root lattice $\Lambda_R = \mathbb{Z}\alpha_1 \oplus
-  \mathbb{Z}\alpha_2$ and the weight lattice $\Lambda_W =
-  \mathbb{Z}\omega_1 \oplus \mathbb{Z}\omega_2$.
-- The Weyl group $W(A_2) \cong S_3$.
-- Weight multiplicities: for generic $q$ the representation category
-  $\mathrm{Rep}\,\mathcal{U}_q(\mathfrak{g})$ is tensor-equivalent to
-  $\mathrm{Rep}\,\mathfrak{g}$.  Crystal bases exist precisely because
-  the weight combinatorics is $q$-independent (the $q \to 0$ limit
-  retains the same lattice).
+The two categories of modules are nevertheless
+[not tensor-equivalent](#prop:quantum-modules-no-symmetry): the modules of
+$\mathfrak{g}$ have a symmetric crossing, and those of $\mathcal{U}_q(\mathfrak{g})$
+have none. The weight lattice does not see $q$; the way in which tensor products are
+re-bracketed and crossed does.
 
 **What $q$ does deform.**
 

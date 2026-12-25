@@ -339,7 +339,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/hopf-diquark.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.md",
   "chapter": "observations"
  },
  {
@@ -385,7 +385,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/borromean-hopf-energy-crossover.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/borromean-hopf-energy-crossover.md",
   "chapter": "observations"
  },
  {
@@ -403,7 +403,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/three-calibration-discipline.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md",
   "chapter": "observations"
  },
  {
@@ -582,7 +582,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/joint-galois-braid-discharged.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/joint-galois-braid-discharged.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -618,7 +618,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -636,7 +636,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -654,7 +654,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/two-filtration-bridge-small-cases.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/two-filtration-bridge-small-cases.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -672,7 +672,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/quantum-peter-weyl.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-peter-weyl.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -690,7 +690,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -699,7 +699,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -717,7 +717,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/ns-kummer-specialisation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-kummer-specialisation.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -735,7 +735,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction-tower.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-tower.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -744,7 +744,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction-computation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction-computation.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -762,7 +762,7 @@
   "criteria": [
    "clarity-defterm-bold"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -789,7 +789,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/acoustic-horizon-conditions.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -798,7 +798,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/p1-spectral-sobolev.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -817,7 +817,7 @@
    "clarity-defterm-bold",
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -835,7 +835,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -918,7 +918,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md",
   "chapter": "information-theory"
  },
  {
@@ -927,7 +927,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/planck-time.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-time.md",
   "chapter": "information-theory"
  },
  {
@@ -936,7 +936,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/quantum-temperature.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature.md",
   "chapter": "information-theory"
  },
  {
@@ -945,7 +945,7 @@
   "criteria": [
    "clarity-defterm-bold"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/gravitational-constant.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/gravitational-constant.md",
   "chapter": "information-theory"
  },
  {
@@ -1019,7 +1019,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/big-bang-state.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/big-bang-state.md",
   "chapter": "information-theory"
  },
  {
@@ -3117,7 +3117,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -3163,7 +3163,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/metallic-character-knot.md",
+  "mdPath": "folio/quantum-observable-universe/organic-chemistry/metallic-character-knot.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -3226,7 +3226,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/noble-gas-characterization.md",
+  "mdPath": "folio/quantum-observable-universe/information-theory/noble-gas-characterization.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -3235,7 +3235,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/skein-finiteness-bound.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -3253,7 +3253,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -3281,7 +3281,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -3300,7 +3300,7 @@
    "clarity-defterm-bold",
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/q-value-transition.md",
+  "mdPath": "folio/quantum-observable-universe/nuclear-interactions/q-value-transition.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -3390,7 +3390,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -3427,7 +3427,7 @@
    "clarity-defterm-bold",
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.md",
+  "mdPath": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -4190,7 +4190,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/brings-surface/trivial-knot-photon-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/particles-defined/trivial-knot-photon-interpretation.md",
   "chapter": "brings-surface"
  },
  {
@@ -4217,7 +4217,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md",
+  "mdPath": "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -4442,7 +4442,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/deconfinement-golden-threshold.md",
+  "mdPath": "folio/quantum-observable-universe/nuclear-interactions/deconfinement-golden-threshold.md",
   "chapter": "observations"
  },
  {
@@ -4451,7 +4451,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/observability-independent-motivation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/observability-independent-motivation.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -4505,7 +4505,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/force-knot-identification.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/force-knot-identification.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -4658,7 +4658,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/torus-knot-prime-powers.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-prime-powers.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -4676,7 +4676,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/hausdorff-dimension-recurrence.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/hausdorff-dimension-recurrence.md",
   "chapter": "information-theory"
  },
  {
@@ -4892,7 +4892,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/tau-M-asymptotic-rep-theory-interpretation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -4910,7 +4910,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/information-causality.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/information-causality.md",
   "chapter": "information-theory"
  },
  {
@@ -4946,7 +4946,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/skein-turing-machine.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/skein-turing-machine.md",
   "chapter": "information-theory"
  },
  {
@@ -5018,7 +5018,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/confinement-curvature-rank.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/confinement-curvature-rank.md",
   "chapter": "observations"
  },
  {
@@ -5036,7 +5036,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/q-chromaticity.md",
+  "mdPath": "folio/quantum-observable-universe/nuclear-interactions/q-chromaticity.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -5054,7 +5054,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/cosmological-chirality-flip.md",
+  "mdPath": "folio/quantum-observable-universe/nuclear-interactions/cosmological-chirality-flip.md",
   "chapter": "observations"
  },
  {
@@ -5081,7 +5081,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/substrate-gm-torsion.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/substrate-gm-torsion.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -5279,7 +5279,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/hamilton-jacobi-phase.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/hamilton-jacobi-phase.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -5306,7 +5306,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation-interpretation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -5324,7 +5324,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/organic-chemistry/chain-ring-comparison-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/observations/chain-ring-comparison-interpretation.md",
   "chapter": "organic-chemistry"
  },
  {
@@ -5387,7 +5387,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/madelung-fluid.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/madelung-fluid.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -5495,7 +5495,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/braid-fluid.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/braid-fluid.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -5522,7 +5522,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/trefoil-vortex-chirality-flip.md",
+  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/trefoil-vortex-chirality-flip.md",
   "chapter": "observations"
  },
  {
@@ -5657,7 +5657,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-computational-fallback.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-computational-fallback.md",
   "chapter": "information-theory"
  },
  {
@@ -5855,7 +5855,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/helium-hopf-diagram.md",
+  "mdPath": "folio/quantum-observable-universe/nuclear-interactions/helium-hopf-diagram.md",
   "chapter": "predicted-spectra"
  },
  {
@@ -5900,7 +5900,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/geodesic-vortices.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/geodesic-vortices.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -6017,7 +6017,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/electron-immortality.md",
+  "mdPath": "folio/quantum-observable-universe/nuclear-interactions/electron-immortality.md",
   "chapter": "observations"
  },
  {
@@ -6044,7 +6044,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/virtual-particles-exceptional-divisor.md",
+  "mdPath": "folio/quantum-observable-universe/information-theory/virtual-particles-exceptional-divisor.md",
   "chapter": "observations"
  },
  {
@@ -6323,7 +6323,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/symmetry-preserving-leptons.md",
+  "mdPath": "folio/quantum-observable-universe/nuclear-interactions/symmetry-preserving-leptons.md",
   "chapter": "observations"
  },
  {
@@ -6386,7 +6386,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/observability-in-fluid-context.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/observability-in-fluid-context.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -6404,7 +6404,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction-interpretation.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -6413,7 +6413,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/non-commutative-probability-dictionary.md",
+  "mdPath": "folio/quantum-observable-universe/braids-and-knots/non-commutative-probability-dictionary.md",
   "chapter": "observations"
  },
  {
@@ -6593,7 +6593,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl-interpretation.md",
   "chapter": "information-theory"
  },
  {
@@ -6755,7 +6755,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/brings-surface/knot-basis-color-content.md",
+  "mdPath": "folio/quantum-observable-universe/particles-defined/knot-basis-color-content.md",
   "chapter": "brings-surface"
  },
  {
@@ -7043,7 +7043,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/quantum-temperature-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature-interpretation.md",
   "chapter": "information-theory"
  },
  {
@@ -7133,7 +7133,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -7205,7 +7205,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-details.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-details.md",
   "chapter": "fluid-dynamics"
  },
  {
@@ -7493,7 +7493,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/brings-surface/torus-knot-generators-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-generators-interpretation.md",
   "chapter": "brings-surface"
  },
  {
@@ -7511,7 +7511,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry.md",
   "chapter": "climax-volume-mass"
  },
  {
@@ -7637,7 +7637,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/surreal-notation-cheat-sheet.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/surreal-notation-cheat-sheet.md",
   "chapter": "stochastic-mechanics"
  },
  {

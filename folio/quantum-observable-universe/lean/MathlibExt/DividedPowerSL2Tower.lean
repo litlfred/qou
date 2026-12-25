@@ -106,12 +106,14 @@ lemma subst_mul (γ δ : Matrix (Fin 2) (Fin 2) ℤ) :
   try simp only [C_add, C_mul]
   ring
 
-open Classical in
+
 /-- The divided-power structure on `Pol`, a `ℚ`-algebra: `P^{[n]} = Pⁿ/n!` (Mathlib
 `RatAlgebra.dividedPowers` on the unit ideal; it is the only divided-power structure there,
 `RatAlgebra.dividedPowers_unique`). All statements below go through its `dpow`; no factorial is
 inverted in this file's lattice statements. -/
-noncomputable def dpPol : DividedPowers (⊤ : Ideal Pol) := DividedPowers.RatAlgebra.dividedPowers ⊤
+noncomputable def dpPol : DividedPowers (⊤ : Ideal Pol) :=
+  haveI : DecidablePred (· ∈ (⊤ : Ideal Pol)) := fun _ => isTrue Submodule.mem_top
+  DividedPowers.RatAlgebra.dividedPowers ⊤
 
 lemma mem_top_pol (P : Pol) : P ∈ (⊤ : Ideal Pol) := Submodule.mem_top
 
@@ -333,7 +335,6 @@ def lineSupp : AddSubgroup Fn where
     ∀ v, F v ≠ 0 → ∃ ℓ ∈ L, (ℓ.1 : ℚ) * v.1 + (ℓ.2 : ℚ) * v.2 = 0}
   zero_mem' := ⟨∅, by simp, fun v h => (h rfl).elim⟩
   add_mem' := by
-    classical
     rintro F G ⟨L, hL, hF⟩ ⟨L', hL', hG⟩
     refine ⟨L ∪ L', fun ℓ hℓ => ?_, fun v hv => ?_⟩
     · rcases Finset.mem_union.1 hℓ with h | h
@@ -350,7 +351,6 @@ def lineSupp : AddSubgroup Fn where
     exact ⟨L, hL, fun v hv => hF v (by simpa using hv)⟩
 
 lemma lineSupp_slash (γ : SL2Z) {F : Fn} (hF : F ∈ lineSupp) : fslash γ F ∈ lineSupp := by
-  classical
   obtain ⟨L, hL, hF⟩ := hF
   let g : Matrix (Fin 2) (Fin 2) ℤ := γ
   have hdet : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
@@ -632,10 +632,11 @@ end BernoulliValues
 
 /-! ## The Eisenstein period function -/
 
-open Classical in
 /-- The divided-power structure on `ℚ` (Mathlib `RatAlgebra.dividedPowers` on the unit ideal):
 `γ_n(1)` is the divided power `1^{[n]}`, the number with `n! · γ_n(1) = 1`. -/
-noncomputable def dpQ : DividedPowers (⊤ : Ideal ℚ) := DividedPowers.RatAlgebra.dividedPowers ⊤
+noncomputable def dpQ : DividedPowers (⊤ : Ideal ℚ) :=
+  haveI : DecidablePred (· ∈ (⊤ : Ideal ℚ)) := fun _ => isTrue Submodule.mem_top
+  DividedPowers.RatAlgebra.dividedPowers ⊤
 
 lemma mem_top_rat (a : ℚ) : a ∈ (⊤ : Ideal ℚ) := Submodule.mem_top
 

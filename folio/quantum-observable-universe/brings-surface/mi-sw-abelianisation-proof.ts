@@ -2,10 +2,12 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:mi-sw-abelianisation",
-  title: "Proof of Abelianisation of the MI integral on exceptional divisors",
+  sketch: true,
+  title: "Abelianisation of the MI integral on exceptional divisors (not a proof; the claim is a conjecture)",
   uses: [
-    "prop:mi-sw-abelianisation",
+    "conj:mi-sw-abelianisation",
     "lem:mi-sw-abelianisation-cartan",
+    "rem:mi-sw-cartan-seiberg-witten",
     "prop:jet-prolongation",
   ],
   authorNotes: [

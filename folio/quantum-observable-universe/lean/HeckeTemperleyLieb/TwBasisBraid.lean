@@ -50,7 +50,7 @@ simp silently leaves the `Rs` unapplied, and the error surfaces much later as
 `module` reporting `1 = 0`.
 -/
 
-open Equiv Classical
+open Equiv
 namespace QOU.Hecke.TwBasis
 open QOU.Hecke.SymmetricCoxeter
 

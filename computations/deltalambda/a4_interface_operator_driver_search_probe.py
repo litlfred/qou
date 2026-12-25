@@ -52,6 +52,7 @@ scope-(a) open; nothing is wired; `free_parameters = 0`.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -61,7 +62,7 @@ _COMP = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(_COMP), str(_COMP / "substrate"),
                 str(_COMP.parent / "tools" / "qou-substrate" / "python")]
 
-mp.mp.dps = 50
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 
 def q0_mp() -> mp.mpf:
@@ -87,6 +88,11 @@ def b4_dimless(m: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = q0_mp()
     ceil = 1 / mp.sqrt(5)
     h = 1 - 1 / q
@@ -95,10 +101,15 @@ def main() -> int:
     lam_anti = -1 / q
     abs_anti = abs(lam_anti)
 
-    # required magnitudes (anchor-inversions; diagnostic-only; NEVER wired) — from
-    # the sibling qou-j16x, E₀ = 4.18598 MeV normalization of the det-gate cumulant.
-    mstar_b4 = mp.mpf("0.416420800556079151")
-    mstar_mu4 = mp.mpf("0.351817429146571937")
+    # required magnitudes (anchor-inversions; diagnostic-only; NEVER wired) — loaded
+    # from sibling qou-j16x b4-nonsaturating-mstar-diagnostic.witness.json.
+    _mstar_w = json.loads(
+        (Path(__file__).resolve().parent / "b4-nonsaturating-mstar-diagnostic.witness.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    mstar_b4 = mp.mpf(str(_mstar_w["data"]["canonical_mstar_E0_b4"]))
+    mstar_mu4 = mp.mpf(str(_mstar_w["data"]["mstar__E0 (canonical det-gate) | mu4=4.591048"]))
 
     scale_like = {
         "|lam_anti/lam_sym| = 1/q^2": 1 / q ** 2,

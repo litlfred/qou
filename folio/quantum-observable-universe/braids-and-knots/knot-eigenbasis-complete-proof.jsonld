@@ -14,16 +14,15 @@
   "kind": "proof",
   "title": "Proof of Completeness of the knot-type eigenbasis",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete"
+    "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
+    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor"
   ],
   "cites": [
-    "references/geckpfeiffer2000",
     "references/jimbo1986",
-    "references/chari1994guide",
-    "references/alexander1923",
-    "references/jones1987"
+    "references/wenzl1988"
   ],
-  "leanRef": "qou:QOU.Braiding.knot_eigenbasis_complete",
+  "leanRef": "qou:QOU.SchurWeyl.TwoRow.tensor_tower_decomposition",
+  "leanVerified": true,
   "text": "knot-eigenbasis-complete-proof.md",
   "leanSource": "knot-eigenbasis-complete-proof.lean",
   "provenance": "authored"

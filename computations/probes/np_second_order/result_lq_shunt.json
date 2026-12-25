@@ -1,0 +1,90 @@
+{
+ "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+ "A5_step": "(q - 1)/(q*(q + 1)**2)",
+ "cells": {
+  "A1_fibre_wired": {
+   "at_q1": "2",
+   "MeV": "1.276089436",
+   "rel": "-0.0133319",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "A2_Lq=1": {
+   "at_q1": "2",
+   "MeV": "1.264792096",
+   "rel": "-0.022067",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "A3_Lq=1/hb": {
+   "at_q1": "2",
+   "MeV": "1.263573894",
+   "rel": "-0.0230089",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "A4_Lq=1/(2pi hb)": {
+   "at_q1": "2",
+   "MeV": "1.264038355",
+   "rel": "-0.0226498",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "A5_Lq=h": {
+   "at_q1": "2",
+   "MeV": "1.29232313",
+   "rel": "-0.000780094",
+   "lead_0.1pct": true,
+   "pass_sigma/100": false
+  },
+  "A6_Lq=q-1": {
+   "at_q1": "2",
+   "MeV": "1.37406413",
+   "rel": "0.0624218",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "A7_Lq^2=m1^2": {
+   "at_q1": "2",
+   "MeV": "1.387408165",
+   "rel": "0.0727393",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "S1_massive_tower": {
+   "at_q1": "2",
+   "MeV": "1.276227316",
+   "rel": "-0.0132253",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "S2_k1": {
+   "at_q1": "2",
+   "MeV": "1.289994812",
+   "rel": "-0.00258034",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "S2_k2": {
+   "at_q1": "2",
+   "MeV": "1.331862467",
+   "rel": "0.0297916",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "S2_k3": {
+   "at_q1": "2",
+   "MeV": "1.416054002",
+   "rel": "0.0948882",
+   "lead_0.1pct": false,
+   "pass_sigma/100": false
+  },
+  "S3_Lq^2=sl3_shunt": {
+   "at_q1": "2",
+   "MeV": "1.29232313",
+   "rel": "-0.000780094",
+   "lead_0.1pct": true,
+   "pass_sigma/100": false
+  }
+ }
+}

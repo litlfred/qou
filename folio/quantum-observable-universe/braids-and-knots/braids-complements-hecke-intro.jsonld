@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-braids-complements-hecke-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:braids-complements-hecke-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur l'algÃ¨bre de Hecke: Complements on the Hecke Algebra",
+  "text": "braids-complements-hecke-intro.md",
+  "provenance": "authored"
+}

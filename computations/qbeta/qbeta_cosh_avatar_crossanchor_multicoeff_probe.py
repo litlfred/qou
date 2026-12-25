@@ -214,7 +214,7 @@ def taylor_coeffs(F: Callable[[mpf], mpf], k_max: int,
     For each k in 2..k_max,
         c_k = F^(k)(0) / k!,
     and the k-th derivative at 0 is approximated by the k-th finite
-    central difference at small step.  Step 1e-8 with mp.dps=70 gives
+    central difference at small step.  Step 1e-8 at 70 dps gives
     ample headroom for k ≤ 5 (the residual is ~step²·F^(k+2)/12,
     well below ppm).
 
@@ -260,10 +260,10 @@ def main() -> int:
 
     ck_p = ck_target_at(qp, q_codata, me, K_MAX)
     ck_m = ck_target_at(qm, q_codata, me, K_MAX)
-    print(f"\n  c_k targets (proton):  {[float(v) for v in ck_p]}")
-    print(f"  c_k targets (muon):    {[float(v) for v in ck_m]}")
-    swings = [float(fabs(p - m)) for p, m in zip(ck_p, ck_m)]
-    print(f"  cross-anchor swings:   {swings}")
+    print(f"\n  c_k targets (proton):  {[mp.nstr(v, 10) for v in ck_p]}")
+    print(f"  c_k targets (muon):    {[mp.nstr(v, 10) for v in ck_m]}")
+    swings = [fabs(p - m) for p, m in zip(ck_p, ck_m)]
+    print(f"  cross-anchor swings:   {[mp.nstr(s, 10) for s in swings]}")
 
     cand_p = make_candidates(qp)
     cand_m = make_candidates(qm)
@@ -275,6 +275,7 @@ def main() -> int:
 
     results = []
     closures = []
+    ppm_scale = mpf(10) ** 6
     for name in names:
         Fp = cand_p[name]
         Fm = cand_m[name]
@@ -289,11 +290,11 @@ def main() -> int:
         # mislabelled as ppm), and the near-zero regime degrades
         # gracefully instead of dividing by zero.
         misses_p = [
-            float(fabs(pred - tgt) / max(fabs(tgt), ZERO_FLOOR)) * 1e6
+            fabs(pred - tgt) / max(fabs(tgt), ZERO_FLOOR) * ppm_scale
             for pred, tgt in zip(ck_pred_p, ck_p)
         ]
         misses_m = [
-            float(fabs(pred - tgt) / max(fabs(tgt), ZERO_FLOOR)) * 1e6
+            fabs(pred - tgt) / max(fabs(tgt), ZERO_FLOOR) * ppm_scale
             for pred, tgt in zip(ck_pred_m, ck_m)
         ]
         max_miss = max(max(misses_p), max(misses_m))
@@ -301,15 +302,15 @@ def main() -> int:
         all_match = all(m < TOL_PPM for m in misses_p + misses_m)
 
         # Compact display: c_2 / c_3 misses, max miss
-        print(f"  {name:<40} c2 ppm: p={misses_p[0]:>8.1f} m={misses_m[0]:>8.1f}  "
-              f"c3 ppm: p={misses_p[1]:>10.1f} m={misses_m[1]:>10.1f}  "
-              f"max={max_miss:>10.1e}  "
+        print(f"  {name:<40} c2 ppm: p={mp.nstr(misses_p[0], 6):>8} m={mp.nstr(misses_m[0], 6):>8}  "
+              f"c3 ppm: p={mp.nstr(misses_p[1], 8):>10} m={mp.nstr(misses_m[1], 8):>10}  "
+              f"max={mp.nstr(max_miss, 4):>10}  "
               f"{'CLOSURE' if all_match else ('c2-OK' if c2_match else '-')}")
         results.append({
             "candidate": name,
-            "misses_ppm_proton": misses_p,
-            "misses_ppm_muon": misses_m,
-            "max_miss_ppm": max_miss,
+            "misses_ppm_proton": [fmt(v) for v in misses_p],
+            "misses_ppm_muon": [fmt(v) for v in misses_m],
+            "max_miss_ppm": fmt(max_miss),
             "c2_match": c2_match,
             "all_match": all_match,
             "ck_predicted_proton": [fmt(v) for v in ck_pred_p],
@@ -334,11 +335,11 @@ def main() -> int:
         print(f"  at both anchors within {TOL_PPM} ppm.")
         print(f"  {len(c2_only)} candidate(s) passed the c_2 pre-filter; none extended.")
         # Best single candidate
-        ranked = sorted(results, key=lambda r: r["max_miss_ppm"])
+        ranked = sorted(results, key=lambda r: mpf(r["max_miss_ppm"]))
         if ranked:
             best = ranked[0]
             print(f"  Best (smallest max-miss): {best['candidate']}  "
-                  f"max_miss = {best['max_miss_ppm']:.2e} ppm")
+                  f"max_miss = {mp.nstr(mpf(best['max_miss_ppm']), 4)} ppm")
         print()
         print("  STRUCTURAL REFUTATION (not just numerical).  Every candidate")
         print("  here is built from cos(αu) / cosh(αu) / their products — all")
@@ -383,7 +384,7 @@ def main() -> int:
     wb.add_data("q_muon", fmt(qm))
     wb.add_data("ck_target_proton", [fmt(v) for v in ck_p])
     wb.add_data("ck_target_muon", [fmt(v) for v in ck_m])
-    wb.add_data("ck_cross_anchor_swings", [str(s) for s in swings])
+    wb.add_data("ck_cross_anchor_swings", [fmt(s) for s in swings])
     wb.add_data("n_candidates", len(names))
     wb.add_data("n_closures", len(closures))
     wb.add_data("verdict", verdict)
@@ -425,7 +426,7 @@ def main() -> int:
     # has discriminating power).
     wb.add_assertion(
         "cross_anchor_c3_swing_resolvable",
-        computed=1.0 if swings[1] > 1e-3 else 0.0,
+        computed=1.0 if swings[1] > mpf("1e-3") else 0.0,
         expected=1.0,
     )
 

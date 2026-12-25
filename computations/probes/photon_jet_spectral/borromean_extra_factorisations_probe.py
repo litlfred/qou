@@ -8,6 +8,13 @@ degree-6 minimal polynomial of s2. We evaluate at the proton pin q0, q = 3/2 and
 find the real roots of the s2 polynomial with mpmath at 60 dps, recover all six weights, and
 check gamma(phi) gamma(psi) - V^3 in the regular representation (exact model matrices,
 mpmath arithmetic). Reads q0 from qou_substrate (proton pin)."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 from pathlib import Path
 import mpmath as mp
@@ -53,7 +60,7 @@ for name, qv in (('q0_proton', q0), ('3/2', mp.mpf(3)/2), ('7/5', mp.mpf(7)/5)):
         res = mp.mnorm(g1*g2 - V3, 1)
         pts.append({k: mp.nstr(v, 20) for k, v in vals.items()} | {'residual': mp.nstr(res, 5)})
     out['points'][name] = {'h': mp.nstr(hv, 20), 'n_real_extra': len(pts), 'real_extra_factorisations': pts}
-(here/'borromean-extra-factorisations.witness.json').write_text(json.dumps(out, indent=1))
+atomic_write_json(here/'borromean-extra-factorisations.witness.json', out, indent=1, ensure_ascii=True)
 for k, v in out['points'].items():
     print(k, 'real extra:', v['n_real_extra'])
     for p in v['real_extra_factorisations']: print('  ', p)

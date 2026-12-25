@@ -84,11 +84,13 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 COMP = REPO / "computations"
-for _p in (str(COMP), str(COMP / "substrate")):
+for _p in (str(COMP), str(COMP / "substrate"), str(REPO / "tools" / "qou-substrate" / "python")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402 — proton pin
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 q = sp.Symbol("q", positive=True)
@@ -100,6 +102,7 @@ def bar(e):
 
 
 def main() -> int:
+    set_compute_dps(85)
     z_C = sp.sqrt(q) / (q + 1)
     z_D = q**3 / (q**2 + 1)
     h = q - 1 / q
@@ -156,8 +159,8 @@ def main() -> int:
         "h_is_bar_odd": str(sp.simplify(bar(h) / h)),
     }
 
-    q0 = q_at(40)
-    q0s = sp.Float(str(q0), 40)
+    q0 = q_at(85)
+    q0s = sp.Float(str(q0), 85)
     numeric = {
         k: str(sp.N(v.subs(q, q0s), 20))
         for k, v in (("z_D", z_D), ("z_D_minus_1", z_D - 1),
@@ -194,10 +197,32 @@ def main() -> int:
         "q0Value": str(q0),
     }
 
-    out = WitnessBuilder.wrap_legacy(
+    _wb = WitnessBuilder.wrap_legacy(
         "qbeta-d-frame-ladder-bar-weight-prune", payload,
         script_path=__file__, engine="python+sympy (exact in q)",
-    ).save()
+    )
+    _wb.add_assertion(
+        "bar_z_D_equals_q_minus4_z_D_and_z_D_minus_h",
+        computed=1 if forms["all_three_equal"] else 0,
+        expected=1,
+        tolerance=0,
+        source="Exact identity bar(z_D) = q^-4 z_D = z_D - h = 1/(q^3 + q) in Q(q)",
+    )
+    _wb.add_assertion(
+        "bar_homogeneity_forces_c_eq_1_in_C_and_c_eq_q2_in_D",
+        computed=1 if (
+            prune["C_reproduces_existing_ladder"]
+            and prune["D_is_homogeneous"]
+            and not phases["D"]["is_bar_eigenvector"]
+        ) else 0,
+        expected=1,
+        tolerance=0,
+        source="Bar-weight matching on alpha = (z - c) h / 2 across conventions C and D (bean qou-cds1)",
+    )
+    out = atomic_write_json(
+        HERE / "qbeta-d-frame-ladder-bar-weight-prune.witness.json",
+        _wb.build(),
+    )
 
     print("=== D-frame ladder: the bar-weight prune ===")
     print(f"  bar(z_D) = q^-4 z_D = z_D - h : {forms['all_three_equal']}"

@@ -304,7 +304,7 @@ The QOU framework admits **exactly three** external calibration
 inputs, per
 [`prop:three-calibration-inputs`](../../../folio/quantum-observable-universe/braids-and-knots/three-calibration-inputs.md)
 and
-[`prop:three-calibration-discipline`](../../../folio/quantum-observable-universe/observations/three-calibration-discipline.md):
+[`prop:three-calibration-discipline`](../../../folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md):
 
 | ID | Quantity | DOF of $H^1 = 2W$ | Source |
 |----|----------|-------------------|--------|
@@ -388,8 +388,8 @@ for cross-validation.
 names the corresponding Lean declaration. Verify that:
 - The declaration exists in the `.lean` sibling file.
 - The Lean type signature matches the mathematical statement in `.md`.
-- Formalization status is derived at build time (not stored in `.ts`);
-  cross-check against `proof-objects.json`.
+- Formalization status is derived at build time (not stored in `.ts`)
+  from the `.lean` sibling and its build output.
 
 **Formalization cross-check.** Use `lean_hover_info` on the declaration
 named by `lean.ref` to confirm the Lean type matches the narrative claim.

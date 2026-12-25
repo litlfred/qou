@@ -1,3 +1,7 @@
-*Each shadow price $u_\lambda(q) = w_\lambda(q)/d_\lambda(q) - 1/[k]_q!$ is a **rational function** of $q$ over the base ring, with denominator $[k]_q! \cdot d_\lambda(q)$. On the generic locus $\{q : [k]_q! \cdot d_\lambda(q) \neq 0\}$, $u_\lambda$ is continuous in $q$ (smooth in the $\mathbb{R}$ realisation, $p$-adic continuous in $\mathbb{Q}_p$, well-defined Zariski on $\mathbb{F}_p$).*
+*Let $\lambda \vdash k$ and let $q$ lie on the generic locus, where $[k]_q!$ and $d_\lambda(q)$ are units of the base ring $R$ (any commutative ring, including $\mathbb{F}_p$). Then the shadow price $u_\lambda(q) = w_\lambda(q)/d_\lambda(q) - 1/[k]_q!$ satisfies*
+$$
+  u_\lambda(q)\cdot [k]_q!\, d_\lambda(q) = w_\lambda(q)\,[k]_q! - d_\lambda(q),
+$$
+*and it is the only element of $R$ that does: on the generic locus $u_\lambda$ is a well-defined quotient with denominator $[k]_q! \cdot d_\lambda(q)$.*
 
-*By continuity, if $|y_{\lambda_1}(q)| < |y_{\lambda_2}(q)|$ strictly, then the [local shadow-price ordering](#def:local-shadow-ordering) $\lambda_1 \preceq_q \lambda_2$ holds on a neighborhood.*
+*Now let the base ring be a normed field $K$, such as $\mathbb{R}$ or $\mathbb{Q}_p$, and suppose the shadow prices $y_{\lambda_1}$, $y_{\lambda_2}$ are quotients of polynomials in $q$ over $K$ whose denominators do not vanish at $q_0$. Then both are continuous at $q_0$, and if $|y_{\lambda_1}(q_0)| < |y_{\lambda_2}(q_0)|$ strictly, the [local shadow-price ordering](#def:local-shadow-ordering) $\lambda_1 \preceq_{q_0} \lambda_2$ holds.*

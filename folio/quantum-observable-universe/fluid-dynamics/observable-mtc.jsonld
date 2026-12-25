@@ -12,14 +12,15 @@
   ],
   "label": "def:observable-mtc",
   "kind": "definition",
-  "title": "Observable modular tensor category at $q = \\zeta_N$",
+  "title": "Observable modular tensor category at $q = e^{i\\pi/N}$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hopf-non-cocommutativity",
     "papers/quantum-observable-universe/blocks/rem-berry-vortex-moduli"
   ],
   "cites": [
     "references/moore-seiberg1989",
-    "references/kitaev2006"
+    "references/kitaev2006",
+    "references/turaev1994"
   ],
   "tags": [
     "modular-tensor-category",
@@ -30,7 +31,7 @@
   "defines": [
     "observable-mtc"
   ],
-  "leanRef": "qou:QOU.ObservableMTC",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedMonoidal.TLMonObj",
   "text": "observable-mtc.md",
   "leanSource": "observable-mtc.lean",
   "provenance": "authored"

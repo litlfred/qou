@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -26,86 +26,94 @@ namespace QOU.QBeta.CrossingTraceWeights
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-- Convention-D Markov parameter `z_D = q³/(q² + 1)`. -/
-def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+noncomputable def zD (q : R) : R := q ^ 3 * ri (q ^ 2 + 1)
 
 /-- `τ(σ)` for a Markov parameter `z`. -/
 def trSigma (z : R) : R := z
 
 /-- `τ(σ⁻¹) = τ(σ − h) = z − (q − q⁻¹)`. -/
-def trSigmaInv (q z : R) : R := z - (q - q⁻¹)
+noncomputable def trSigmaInv (q z : R) : R := z - (q - ri q)
 
 /-- Weight of the symmetric channel: from `τ(1) = y₂ + y₁₁` and `τ(σ) = q y₂ − q⁻¹ y₁₁`. -/
-def y2 (q z : R) : R := (z + q⁻¹) / (q + q⁻¹)
+noncomputable def y2 (q z : R) : R := (z + ri q) * ri (q + ri q)
 
 /-- Weight of the antisymmetric channel, `1 − y₂`. -/
-def y11 (q z : R) : R := 1 - y2 q z
+noncomputable def y11 (q z : R) : R := 1 - y2 q z
 
 theorem channel_sum (q z : R) : y2 q z + y11 q z = 1 := by
   unfold y11; ring
 
+/-- `[2]⁻¹ = q/(q² + 1)` for `q` and `q² + 1` units. -/
+theorem inv_qTwo (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    ri (q + ri q) = q * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  have h : (q + ri q) * (q * ri (q ^ 2 + 1)) = 1 := by
+    linear_combination (norm := ring1) e2 + ri (q ^ 2 + 1) * e
+  have hu : IsUnit (q + ri q) := isUnit_of_mul_eq_one _ _ h
+  calc ri (q + ri q) = ri (q + ri q) * ((q + ri q) * (q * ri (q ^ 2 + 1))) := by
+        rw [h, mul_one]
+    _ = q * ri (q ^ 2 + 1) := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hu, one_mul]
+
 /-- The channel weights reproduce `τ(σ)` from the eigenvalues `q`, `−q⁻¹`. -/
-theorem channel_trSigma (q z : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    q * y2 q z - q⁻¹ * y11 q z = trSigma z := by
-  have hs : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+theorem channel_trSigma (q z : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    q * y2 q z - ri q * y11 q z = trSigma z := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
   unfold y11 y2 trSigma
-  rw [hs]
-  field_simp
-  ring
+  rw [inv_qTwo q hq hq2]
+  linear_combination (z + ri q) * e2 + (z + ri q) * ri (q ^ 2 + 1) * e
 
-theorem trSigma_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    trSigma (zD q) = q ^ 2 / (q + q⁻¹) := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-    rw [this]; exact div_ne_zero hq2 hq
+theorem trSigma_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    trSigma (zD q) = q ^ 2 * ri (q + ri q) := by
   unfold trSigma zD
-  field_simp
-
-theorem trSigmaInv_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    trSigmaInv q (zD q) = q⁻¹ ^ 2 / (q + q⁻¹) := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-    rw [this]; exact div_ne_zero hq2 hq
-  unfold trSigmaInv zD
-  field_simp
+  rw [inv_qTwo q hq hq2]
   ring
+
+theorem trSigmaInv_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    trSigmaInv q (zD q) = ri q ^ 2 * ri (q + ri q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  unfold trSigmaInv zD
+  rw [inv_qTwo q hq hq2]
+  linear_combination (q - ri q) * e2 + (ri (q ^ 2 + 1) * q - ri q * ri (q ^ 2 + 1)) * e
 
 /-- The #8923 pair-Skein crossing mass is `τ(σ) μ_a + τ(σ⁻¹) μ_b`. -/
-theorem pairSkein_eq_trace (q μa μb : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    (q ^ 2 * μa + q⁻¹ ^ 2 * μb) / (q + q⁻¹)
+theorem pairSkein_eq_trace (q μa μb : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    (q ^ 2 * μa + ri q ^ 2 * μb) * ri (q + ri q)
       = trSigma (zD q) * μa + trSigmaInv q (zD q) * μb := by
   rw [trSigma_eq q hq hq2, trSigmaInv_eq q hq hq2]
   ring
 
-theorem crossing_sum_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    trSigma (zD q) + trSigmaInv q (zD q) = (q ^ 2 + q⁻¹ ^ 2) / (q + q⁻¹) := by
+theorem crossing_sum_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    trSigma (zD q) + trSigmaInv q (zD q) = (q ^ 2 + ri q ^ 2) * ri (q + ri q) := by
   rw [trSigma_eq q hq hq2, trSigmaInv_eq q hq hq2]
   ring
 
-theorem channel_y2_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    y2 q (zD q) = (q ^ 2 + 1 + q⁻¹ ^ 2) / (q + q⁻¹) ^ 2 := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-    rw [this]; exact div_ne_zero hq2 hq
+theorem channel_y2_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    y2 q (zD q) = (q ^ 2 + 1 + ri q ^ 2) * ri (q + ri q) ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
   unfold y2 zD
-  field_simp
-  ring
+  rw [inv_qTwo q hq hq2]
+  linear_combination (-1 - ((q ^ 2 + 1) * ri (q ^ 2 + 1) - 1 + ri (q ^ 2 + 1) * (q * ri q - 1)) + q ^ 2 * ri (q ^ 2 + 1)) * e2 + (-ri (q ^ 2 + 1) - ((q ^ 2 + 1) * ri (q ^ 2 + 1) - 1 + ri (q ^ 2 + 1) * (q * ri q - 1)) * ri (q ^ 2 + 1) + 2 * q ^ 2 * ri (q ^ 2 + 1) ^ 2) * e
 
-theorem channel_y11_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    y11 q (zD q) = 1 / (q + q⁻¹) ^ 2 := by
-  have hs : q + q⁻¹ ≠ 0 := by
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-    rw [this]; exact div_ne_zero hq2 hq
+theorem channel_y11_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    y11 q (zD q) = 1 * ri (q + ri q) ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ hq2
   unfold y11
-  rw [channel_y2_eq q hq hq2]
-  field_simp
-  ring
+  rw [channel_y2_eq q hq hq2, inv_qTwo q hq hq2]
+  linear_combination (-2 - ((q ^ 2 + 1) * ri (q ^ 2 + 1) - 1 + ri (q ^ 2 + 1) * (q * ri q - 1))) * e2 + ((-2 - ((q ^ 2 + 1) * ri (q ^ 2 + 1) - 1 + ri (q ^ 2 + 1) * (q * ri q - 1))) * ri (q ^ 2 + 1) + 2 * q ^ 2 * ri (q ^ 2 + 1) ^ 2) * e
 
 /-- At the other admissible root `z = q`, the crossing weights sum to `[2] = q + q⁻¹`. -/
 theorem crossing_sum_at_q (q : R) :
-    trSigma q + trSigmaInv q q = q + q⁻¹ := by
+    trSigma q + trSigmaInv q q = q + ri q := by
   unfold trSigma trSigmaInv; ring
 
 end Generic
@@ -114,7 +122,9 @@ section Real
 
 /-- For real `q > 0`, `q ≠ 1`, `[2]_q > 2`. -/
 theorem two_lt_qint (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) : 2 < q + q⁻¹ := by
-  have : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by field_simp; ring
+  have e := mul_inv_cancel₀ hq.ne'
+  have : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by
+    rw [div_eq_mul_inv]; linear_combination (2 - q) * e
   have hp : 0 < (q - 1) ^ 2 := by
     have : q - 1 ≠ 0 := sub_ne_zero.mpr h1
     positivity
@@ -124,13 +134,15 @@ theorem two_lt_qint (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) : 2 < q + q⁻¹ := by
 /-- Convention D: the crossing-element trace weights do not sum to `1` for `q > 0`, `q ≠ 1`. -/
 theorem crossing_sum_ne_one_D (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
     trSigma (zD q) + trSigmaInv q (zD q) ≠ 1 := by
-  rw [crossing_sum_eq q hq.ne' (by positivity)]
+  rw [crossing_sum_eq q hq.ne'.isUnit (by positivity : (0:ℝ) < q ^ 2 + 1).ne'.isUnit]
+  simp only [Ring.inverse_eq_inv']
+  rw [← div_eq_mul_inv]
   have hs : 0 < q + q⁻¹ := by positivity
   have h2 := two_lt_qint q hq h1
   intro h
   rw [div_eq_one_iff_eq hs.ne'] at h
   have key : q ^ 2 + q⁻¹ ^ 2 - (q + q⁻¹) = ((q + q⁻¹) - 2) * ((q + q⁻¹) + 1) := by
-    field_simp; ring
+    linear_combination (-2 : ℝ) * mul_inv_cancel₀ hq.ne'
   rw [h, sub_self] at key
   have : 0 < ((q + q⁻¹) - 2) * ((q + q⁻¹) + 1) := by
     apply mul_pos <;> linarith
@@ -139,7 +151,7 @@ theorem crossing_sum_ne_one_D (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
 /-- The other admissible root `z = q`: the sum is `[2]_q > 2`, so not `1`. -/
 theorem crossing_sum_ne_one_q (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
     trSigma q + trSigmaInv q q ≠ 1 := by
-  rw [crossing_sum_at_q]
+  rw [crossing_sum_at_q, Ring.inverse_eq_inv']
   have := two_lt_qint q hq h1
   linarith
 

@@ -57,7 +57,6 @@ open QOU.BraidKnot.SpechtIrreducible (filterCard_reindex colCells_card Col_card)
 partial sum of row lengths. -/
 theorem card_cells_row_lt (μ : YoungDiagram) (r : ℕ) :
     (μ.cells.filter (fun cell => cell.1 < r)).card = ∑ j ∈ Finset.range r, μ.rowLen j := by
-  classical
   rw [Finset.card_eq_sum_card_fiberwise
         (f := Prod.fst) (t := Finset.range r)
         (by intro cell hcell
@@ -93,7 +92,6 @@ theorem dominance_of_noclash {n : ℕ} {μ ν : YoungDiagram} (ct rs : Fin n →
         = ∑ j ∈ Finset.range r, ν.rowLen j)
     (hnoclash : ∀ a b : Fin n, ct a = ct b → rs a = rs b → a = b) :
     ∀ i, (∑ j ∈ Finset.range i, ν.rowLen j) ≤ ∑ j ∈ Finset.range i, μ.rowLen j := by
-  classical
   intro r
   -- split the first-`r`-rows labels by their column under `ct`
   have hfib : (Finset.univ.filter (fun l : Fin n => rs l < r)).card
@@ -156,7 +154,6 @@ theorem colPattern_card {μ : YoungDiagram} (t : Tableau μ) (c : ℕ) :
 theorem rowPattern_card {μ : YoungDiagram} (t : Tableau μ) (r : ℕ) :
     (Finset.univ.filter (fun l => rowPattern t l < r)).card
       = ∑ j ∈ Finset.range r, μ.rowLen j := by
-  classical
   have h := filterCard_reindex t (fun cell => cell.1 < r)
   simp only [rowPattern] at *
   rw [h, card_cells_row_lt]
@@ -177,7 +174,6 @@ theorem dominance_of_tableau_noclash {μ ν : YoungDiagram} (h : nOf μ = nOf ν
       colPattern t a = colPattern t b →
       rowPattern s (Fin.cast h a) = rowPattern s (Fin.cast h b) → a = b) :
     ∀ i, (∑ j ∈ Finset.range i, ν.rowLen j) ≤ ∑ j ∈ Finset.range i, μ.rowLen j := by
-  classical
   refine dominance_of_noclash (colPattern t) (fun l => rowPattern s (Fin.cast h l))
     (colPattern_mem t) (colPattern_card t) ?_ hnoclash
   -- the row count transports along the label bijection `Fin.cast h`

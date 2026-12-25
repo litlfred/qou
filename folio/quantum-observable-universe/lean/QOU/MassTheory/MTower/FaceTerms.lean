@@ -39,22 +39,38 @@ theorem sub_edges_faces_gen {L : ℝ → ℝ}
   rwa [Finset.sum_disjSum] at h
 
 /-- **F1, `K₃`.** `B(3)/B(2) ≤ 3 + b_f/b_e`. -/
-theorem ratio_K3_faces {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem ratio_K3_faces {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (B3 be bf : K) (hbe : 0 < be) (h : B3 ≤ 3 * be + bf) :
-    B3 / be ≤ 3 + bf / be := by
-  rw [div_le_iff₀ hbe, add_mul, div_mul_cancel₀ _ hbe.ne']; linarith
+    B3 * Ring.inverse be ≤ 3 + bf * Ring.inverse be := by
+  by_cases hu : IsUnit be
+  swap
+  · rw [Ring.inverse_non_unit _ hu]; norm_num
+  have e := Ring.mul_inverse_cancel _ hu
+  refine le_of_mul_le_mul_right ?_ hbe
+  have h1 : (3 + bf * Ring.inverse be) * be = 3 * be + bf := by linear_combination bf * e
+  have h2 : B3 * Ring.inverse be * be = B3 := by linear_combination B3 * e
+  rw [h1, h2]; exact h
 
 /-- **F1, `K₄`.** `B(4)/B(2) ≤ 6 + 4 b_f/b_e`. -/
-theorem ratio_K4_faces {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem ratio_K4_faces {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (B4 be bf : K) (hbe : 0 < be) (h : B4 ≤ 6 * be + 4 * bf) :
-    B4 / be ≤ 6 + 4 * (bf / be) := by
-  rw [div_le_iff₀ hbe, add_mul, mul_assoc, div_mul_cancel₀ _ hbe.ne']; linarith
+    B4 * Ring.inverse be ≤ 6 + 4 * (bf * Ring.inverse be) := by
+  by_cases hu : IsUnit be
+  swap
+  · rw [Ring.inverse_non_unit _ hu]; norm_num
+  have e := Ring.mul_inverse_cancel _ hu
+  refine le_of_mul_le_mul_right ?_ hbe
+  have h1 : (6 + 4 * (bf * Ring.inverse be)) * be = 6 * be + 4 * bf := by
+    linear_combination 4 * bf * e
+  have h2 : B4 * Ring.inverse be * be = B4 := by linear_combination B4 * e
+  rw [h1, h2]; exact h
 
 /-- **F3.** What a target ratio forces on the face/edge gain ratio. -/
-theorem needs_face_ratio {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem needs_face_ratio {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (B3 B4 be bf r3 r4 : K) (hbe : 0 < be) (h3 : B3 ≤ 3 * be + bf)
-    (h4 : B4 ≤ 6 * be + 4 * bf) (hr3 : r3 ≤ B3 / be) (hr4 : r4 ≤ B4 / be) :
-    r3 - 3 ≤ bf / be ∧ (r4 - 6) / 4 ≤ bf / be := by
+    (h4 : B4 ≤ 6 * be + 4 * bf) (hr3 : r3 ≤ B3 * Ring.inverse be)
+    (hr4 : r4 ≤ B4 * Ring.inverse be) :
+    r3 - 3 ≤ bf * Ring.inverse be ∧ r4 - 6 ≤ 4 * (bf * Ring.inverse be) := by
   have a := ratio_K3_faces B3 be bf hbe h3
   have b := ratio_K4_faces B4 be bf hbe h4
   constructor <;> linarith

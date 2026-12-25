@@ -53,7 +53,7 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 open scoped Kronecker
 
-variable {R : Type*} [Field R] {m : Type*} [Fintype m] [DecidableEq m]
+variable {R : Type*} [CommRing R] {m : Type*} [Fintype m] [DecidableEq m]
 
 /-- Proton: each letter acts as `C i ⊗ A i` on colour ⊗ `W_p`. -/
 noncomputable def rhoAc (C : Fin 4 → Matrix m m R) (q : R) :
@@ -72,13 +72,13 @@ def Pc (q : R) : Matrix (m × Fin 3) (m × Fin 3) R := (1 : Matrix m m R) ⊗ₖ
 noncomputable def PcInv (q : R) : Matrix (m × Fin 3) (m × Fin 3) R :=
   (1 : Matrix m m R) ⊗ₖ (P q)⁻¹
 
-theorem intertwine_gen_c (C : Fin 4 → Matrix m m R) (q : R) (hq : q ≠ 0) (i : Fin 4) :
+theorem intertwine_gen_c (C : Fin 4 → Matrix m m R) (q : R) (hq : IsUnit q) (i : Fin 4) :
     Pc q * (C i ⊗ₖ genA q i) = (C i ⊗ₖ genB q i) * Pc q := by
   unfold Pc
   rw [← mul_kronecker_mul, ← mul_kronecker_mul, one_mul, mul_one, intertwine_gen q hq i]
 
 /-- `1 ⊗ P` intertwines the colour-tensor representations on the whole free algebra. -/
-theorem intertwine_rhoc (C : Fin 4 → Matrix m m R) (q : R) (hq : q ≠ 0)
+theorem intertwine_rhoc (C : Fin 4 → Matrix m m R) (q : R) (hq : IsUnit q)
     (x : FreeAlgebra R (Fin 4)) :
     Pc q * rhoAc C q x = rhoBc C q x * Pc q := by
   induction x using FreeAlgebra.induction with
@@ -93,13 +93,13 @@ theorem intertwine_rhoc (C : Fin 4 → Matrix m m R) (q : R) (hq : q ≠ 0)
   | add a b ha hb =>
     rw [map_add, map_add, mul_add, add_mul, ha, hb]
 
-theorem Pc_mul_PcInv (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem Pc_mul_PcInv (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     Pc (m := m) q * PcInv q = 1 := by
   unfold Pc PcInv
   rw [← mul_kronecker_mul, one_mul, Matrix.mul_nonsing_inv _ (isUnit_det_P q hq hq2),
     one_kronecker_one]
 
-theorem PcInv_mul_Pc (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem PcInv_mul_Pc (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     PcInv (m := m) q * Pc q = 1 := by
   unfold Pc PcInv
   rw [← mul_kronecker_mul, one_mul, Matrix.nonsing_inv_mul _ (isUnit_det_P q hq hq2),
@@ -113,7 +113,7 @@ theorem colour_comm_Pc (M : Matrix m m R) (q : R) :
 
 /-- **Every colour insertion, every element: the two nucleons have the same trace.** -/
 theorem trace_colour_insert_eq (C : Fin 4 → Matrix m m R) (M : Matrix m m R) (q : R)
-    (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (x : FreeAlgebra R (Fin 4)) :
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) (x : FreeAlgebra R (Fin 4)) :
     trace ((M ⊗ₖ (1 : Matrix (Fin 3) (Fin 3) R)) * rhoBc C q x) =
       trace ((M ⊗ₖ (1 : Matrix (Fin 3) (Fin 3) R)) * rhoAc C q x) := by
   have hB : rhoBc C q x = Pc q * rhoAc C q x * PcInv q := by
@@ -138,14 +138,14 @@ theorem kron_smul_one (Kc : Matrix m m R) (a : R) :
 
 /-- **The colour-tensor nucleon split is the flavour `K`-weight alone:** `q²·τ_n = τ_p`,
 for every colour braiding `C`, every colour weight `Kc` and every element `x`. -/
-theorem tauNc_eq (C : Fin 4 → Matrix m m R) (Kc : Matrix m m R) (q : R) (hq : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) (x : FreeAlgebra R (Fin 4)) :
+theorem tauNc_eq (C : Fin 4 → Matrix m m R) (Kc : Matrix m m R) (q : R) (hq : IsUnit q)
+    (hq2 : IsUnit (q ^ 2 + 1)) (x : FreeAlgebra R (Fin 4)) :
     q ^ 2 * tauNc C Kc q x = tauPc C Kc q x := by
+  have e := Ring.mul_inverse_cancel q hq
   unfold tauNc tauPc Kp Kn
-  simp only [Ring.inverse_eq_inv']
   rw [kron_smul_one, kron_smul_one, Matrix.smul_mul, Matrix.smul_mul, trace_smul, trace_smul,
     trace_colour_insert_eq C Kc q hq hq2 x, smul_eq_mul, smul_eq_mul, ← mul_assoc]
   congr 1
-  field_simp
+  linear_combination q * e
 
 end QOU.Nuclear.ColourTensorNucleonBlind

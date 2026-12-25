@@ -68,7 +68,7 @@ prose, the fact that actually does the work:
 That sentence is **not encoded as a field**. Encode it — as `hblock` below — and
 the weighted decomposition follows in four lines from completeness, additivity
 of the trace, and right-distributivity. Nothing else is needed: no Schur
-orthogonality, no Mathas §3.43, no representation theory at all.
+orthogonality, no Mathas Cor. 3.40, no representation theory at all.
 
 ## The three statements, in increasing strength
 
@@ -138,7 +138,7 @@ projection into a theorem.
 
 Note what is *not* claimed here: that any such `y_λ` and `χ_λ` exist, or that
 they are unique. Existence is the Wedderburn–Artin content and uniqueness is
-Schur orthogonality (Mathas 1999 §3.43); both remain open in the tree. What is
+Schur orthogonality (Mathas 1999 Cor. 3.40); both remain open in the tree. What is
 settled is that **the summation identity is not an independent axiom** — it was
 never the thing that needed assuming. -/
 theorem trace_eq_sum_weighted_characters (tr : A →+ R) (s : Finset ι) (pi : ι → A)

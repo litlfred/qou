@@ -61,7 +61,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: E402, F401  (Phase 6 substrate-subdir bridge)
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60  # ≥ 50 dps per AGENTS.md precision discipline
 
 
 def bloch_wigner(z: mp.mpc) -> mp.mpf:
@@ -74,6 +73,11 @@ def fmt(x, n: int = 50) -> str:
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
     builder = (
         WitnessBuilder("rhoF-vs-adjoint-torsion", engine="python")
         .set_description(
@@ -144,8 +148,21 @@ def main() -> int:
     # Geometric tetrahedron shape z solves the shape cubic  z³ - z² + 1 = 0
     # (disc = -23); trace field K = ℚ[ξ]/(ξ³ - 2ξ² + 3ξ - 1), the disc -23
     # cubic (corpus: qbeta_5two_gswz_saddle_arithmeticity_probe.py).
-    shape_roots = mp.polyroots([1, -1, 0, 1])
-    z52 = next(r for r in shape_roots if mp.im(r) < -1e-9)  # geometric branch
+    # Exact Cardano roots of z³ - z² + 1 = 0 (depressed z = t + 1/3 => t³ - t/3 + 25/27 = 0)
+    _wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(_wdps + 20):
+        _third = mp.mpf(1) / 3
+        _s69 = mp.sqrt(mp.mpf(69)) / 18
+        _vp = -((mp.mpf(25) / 54 - _s69) ** _third)
+        _vm = -((mp.mpf(25) / 54 + _s69) ** _third)
+        _om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        _zr = _third + _vp + _vm
+        _z1 = _third + _om * _vp + mp.conj(_om) * _vm
+        _z2 = mp.conj(_z1)
+        for _z in (_zr, _z1, _z2):
+            assert abs(_z ** 3 - _z ** 2 + 1) < mp.mpf("1e-70")
+    shape_roots = [+mp.mpf(_zr), +mp.mpc(mp.re(_z1), mp.im(_z1)), +mp.mpc(mp.re(_z2), mp.im(_z2))]
+    z52 = next(r for r in shape_roots if mp.im(r) < 0)  # geometric branch (Im < 0)
     vol52 = 3 * abs(bloch_wigner(z52))   # 5₂ = 3 tetrahedra, D(z1)=D(z2)=D(z)
     # Read the reference from the corpus registry instead of typing it in
     # (witness-value copy audit): VOL_5_2_MPF is the SnapPy HP 50-dps value.
@@ -293,7 +310,7 @@ def main() -> int:
         "note": verdict,
     })
 
-    out_path = builder.save()
+    out_path = builder.save(extra={"q0Anchor": "independent", "q0AnchorReason": "compares topological adjoint torsion and rhoF invariants of hyperbolic knots; no physical q0 pin"})
     print(f"\nWitness: {out_path}")
     print("\nVERDICT:", verdict)
     return 0

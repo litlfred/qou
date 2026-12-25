@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-Z shard producer for the recursive atom-knot atlas (`Z = 0..118`).
+"""Per-Z shard producer for the recursive atom-word atlas (`Z = 0..118`).
 
 Extends `canonical_mass_table_extended.py` with full AME 2020 coverage across
 `Z = 0..118` (`3558` nuclides). Emits `canonical-isotope-witness-Z<NN>.witness.json`
@@ -24,6 +24,33 @@ CLI:
 # Ref: [manuscript] QOU.Nuclear.TetrahedralAlphaSimplexCoordination
 """
 from __future__ import annotations
+
+
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
 
 import argparse
 import json
@@ -357,7 +384,7 @@ def emit_z_shard(
             engine="python+mpmath",
         )
         .set_description(
-            f"Per-Z={Z} shard of the recursive atom-knot atlas (element {el}, 85 dps, "
+            f"Per-Z={Z} shard of the recursive atom-word atlas (element {el}, 85 dps, "
             "proton pin). Wires the closed-form 3D tetrahedral α-simplex coordination "
             "(`TetrahedralAlphaSimplexCoordination`), exact 4x4 Cauchy–Binet Hankel "
             "SU(4) Plancherel normalization `Z_{3A}^{(4)}(q_0)`, and two-term QED "
@@ -377,12 +404,13 @@ def emit_z_shard(
     for u in builder_upstreams:
         if u.exists():
             builder.add_upstream(u)
-    return builder.save(
+    return _save_silent_witness(
+        builder,
         {
             "q0Anchor": "proton",
             "q0AnchorReason": "proton-ratio substrate pin q_at(95) for Z=0..118 isotope witnesses",
             "q0Value": q0_str,
-        }
+        },
     )
 
 
@@ -429,12 +457,13 @@ def emit_index(
         .add_parameter("ame_entries", ame_data.get("_metadata", {}).get("n_entries"))
         .add_data("by_Z", by_z)
     )
-    return builder.save(
+    return _save_silent_witness(
+        builder,
         {
             "q0Anchor": "proton",
             "q0AnchorReason": "proton-ratio substrate pin q_at(95) for Z=0..118 isotope witness index",
             "q0Value": q0_str,
-        }
+        },
     )
 
 

@@ -9,5 +9,5 @@ This is the algebraic content that replaces the informal
 "$O(\varepsilon^{-1})$ exceeds $O(\varepsilon^3)$ as $\varepsilon \to 0$":
 no limit is needed, only an inequality inside $\mathbf{No}$. Readings of
 this separation as evidence about classical open problems are heuristic
-dictionaries and are kept in the companion speculative paper; no result
+dictionaries and are kept in the companion paper on classical open problems; no result
 in this monograph depends on them.

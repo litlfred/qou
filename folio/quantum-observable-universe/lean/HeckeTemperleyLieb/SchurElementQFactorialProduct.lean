@@ -360,10 +360,8 @@ end HookBoundsAndExtremalDiagrams
 section ProductFormulaAndZeroLocus
 
 private lemma dvd_fintype_prod {ι M : Type*} [Fintype ι] [CommMonoid M] (f : ι → M) (i : ι) :
-    f i ∣ ∏ j : ι, f j := by
-  classical
-  exact ⟨∏ j ∈ Finset.univ.erase i, f j,
-    (Finset.mul_prod_erase Finset.univ f (Finset.mem_univ i)).symm⟩
+    f i ∣ ∏ j : ι, f j :=
+  Finset.dvd_prod_of_mem f (Finset.mem_univ i)
 
 /-- **All-`n` Divisibility (`[n]_Q! ∣ ∏_{|μ|=n} schurHookProd Q μ` over `[CommRing R]`):**
 For every commutative ring `R` and every `n : ℕ`, the Poincaré `q`-factorial `qFactGeo Q n`

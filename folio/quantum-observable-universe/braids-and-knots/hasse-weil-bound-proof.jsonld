@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hasse-weil-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hasse-weil-bound",
+  "kind": "proof",
+  "title": "Proof of the Hasse--Weil bound for curves over a finite field",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
+    "papers/quantum-observable-universe/blocks/def-local-q-zeta-function"
+  ],
+  "cites": [
+    "references/rosen2002"
+  ],
+  "text": "hasse-weil-bound-proof.md",
+  "provenance": "authored"
+}

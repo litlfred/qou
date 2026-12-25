@@ -56,7 +56,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from witness_base import WitnessBuilder  # noqa: E402
 from hecke_characters import standard_young_tableaux, partitions_of  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 
 def crystal_chi_at_q_zero(shape: tuple[int, ...], gen_index: int) -> int:
@@ -94,7 +94,7 @@ def crystal_chi_at_q_zero(shape: tuple[int, ...], gen_index: int) -> int:
 
 def main() -> int:
     print("Crystal-limit transport probe — scaffolding")
-    print(f"  q_0 = {Q0:.6f}\n")
+    print(f"  q_0 = {Q_50_DIGIT_STR[:8]}\n")
     rows = []
     for shape in partitions_of(3):
         chi_crystal = crystal_chi_at_q_zero(shape, gen_index=1)
@@ -128,7 +128,10 @@ def main() -> int:
             tolerance=0,
             source="H_3 has 3 partitions: (3), (2,1), (1,1,1)",
         )
-        .save())
+        .save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates crystal-limit observable transport using canonical proton anchor q_parameter",
+        }))
     print(f"\n  Witness: {out}")
     return 0
 
