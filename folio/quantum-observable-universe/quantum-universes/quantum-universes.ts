@@ -110,6 +110,7 @@ export default chapter({
         "hochschild-homology-low-degrees",
         "grothendieck-group-of-a-qou",
         "chern-character",
+        "chern-character-dimension-factorisation",
       ],
     }),
 
