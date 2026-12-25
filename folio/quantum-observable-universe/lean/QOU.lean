@@ -12720,6 +12720,7 @@ import QOU.Nuclear.QOUSubstrateNuclearContinuumBridge
 import QOU.StandardModel.QOUSubstrateFlavorChiralContinuumBridge
 import QOU.StandardModel.F1F4CustodialEffectiveActionBridge
 import QOU.StandardModel.QOUSubstrateWeakCurrentAndG2Bridge
+import QOU.StandardModel.N18N32VermaShiftUniquenessAndConvergenceLock
 import QOU.Nuclear.N47FccTwoPionAndTouchingBagDerivation
 import QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge
 import QOU.StandardModel.QOUSubstrateThermoAndQEDVacuumBridge
@@ -12740,3 +12741,4 @@ import QOU.StandardModel.F2F6BringCeilingAndDoubletSeesaw
 import QOU.StandardModel.N28HSvsBMBimoduleAndBianchiSelection
 import QOU.StandardModel.F26GravitationalCouplingFeffermanBridge
 import QOU.StandardModel.F18UVDimensionSixMicroscopicMatching
+import QOU.StandardModel.F7N70HeatKernelAndSzegoContourBridge
