@@ -1,8 +1,8 @@
 {
   "engine": "flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T08:59:49.802313+00:00",
-  "commitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T18:01:48.443687+00:00",
+  "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_12_polynomial_defects_zero",
@@ -62,10 +62,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 68,
+  "durationMs": 15,
   "computation": "qou-substrate-hadronic-qcd-continuum-bridge",
   "scriptFile": "qou_substrate_hadronic_qcd_continuum_bridge_probe.py",
-  "scriptHash": "80f8bccb0e5e",
+  "scriptHash": "2bfb451bf82f",
   "scriptCommitSha": "23fe6dc99f0ec416f17b0de363a206181413dc9f",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -76,7 +76,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -109,7 +109,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateHadronicQCDContinuumBridge",
-      "elapsed_ms": 644
+      "elapsed_ms": 168
     },
     "symbolic_verification": {
       "p1_quark_trace_cancels_pion": 0,
@@ -175,6 +175,9 @@
       "PDG2024_Gamma_Delta_Ngamma_MeV": "0.66 +- 0.06"
     }
   },
+  "caveats": [
+    "Measured inputs: uses PDG m_eta, m_eta' in M_0^2 and PDG M_Z in the alpha_s run; the witness numbers are not pure-QOU predictions."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "flint_dps": 115,

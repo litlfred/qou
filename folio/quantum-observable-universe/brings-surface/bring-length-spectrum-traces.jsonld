@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-length-spectrum-traces",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-length-spectrum-traces",
+  "kind": "proposition",
+  "title": "The trace conditions behind Bring's length spectrum",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-length-spectrum-traces"
+  ],
+  "cites": [
+    "references/takeuchi1977",
+    "references/clark-voight2019",
+    "references/horie-yamauchi2025"
+  ],
+  "tags": [
+    "brings-surface",
+    "length-spectrum",
+    "quaternion-algebra",
+    "arithmetic-group",
+    "selberg-trace"
+  ],
+  "leanRef": "qou:QOU.BringLengthSpectrum.systole_trace_min",
+  "text": "bring-length-spectrum-traces.md",
+  "provenance": "authored"
+}

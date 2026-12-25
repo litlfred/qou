@@ -90,7 +90,7 @@ noncomputable def obs_bismuth210 : ℝ := 5.012 * sec_per_day
 -- functions of q alone.
 --
 -- The standard-physics combination G_F² m_e⁵ decomposes as
--- 243 E_× μ₀ / (2 N_v⁴) where N_v is the weak-scale crossing
+-- 243 E_× μ_× / (2 N_v⁴) = 81 q(q−1) μ₀ / (2 N_v⁴) where N_v is the weak-scale crossing
 -- count (open computation).  Predicted half-lives are computed
 -- using the CODATA value of G_F² m_e⁵ as the dimensional input.
 --
@@ -535,9 +535,10 @@ noncomputable def hbarQSq (q : ℝ) : ℝ := (1 - q⁻¹) ^ 2
 -- Ref: [leitner2026] §6/hadron-half-life-verification
 noncomputable def E_cross (q : ℝ) : ℝ := (q - q⁻¹) / 2
 
-/-- Dimensional scale μ₀ ≈ 1.6296 MeV/Skein. -/
+/-- Crossing-count unit μ_× = m_e/(3E_×) ≈ 1.6296 MeV. This is not the half-life
+    unit μ₀ = E_0 = m_e/(q(q−1)) (owner ruling 2026-12-22). -/
 -- Ref: [leitner2026] §6/hadron-half-life-verification
-noncomputable def mu_0 : ℝ := 1.6296
+noncomputable def mu_cross : ℝ := 1.6296
 
 /-- Sensitivity of the decay rate to `q`, as a closed form:
     `S(q) = (q² − 1)/(q² + 1) + 5(q² + 1)/(q² − 1)`
