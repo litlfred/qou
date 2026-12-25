@@ -22,6 +22,7 @@ labelled as one.
 | 2026-12-19 | table B −2 | U-qJ answered (PR 15731); U-Pf closed, derived given N18 and N20 (no new choice) |
 | 2026-12-19 | table A synced to the register | N13 cited premise, N23 derived, N24 merged into N18 (all already in `intro-named-choices.md`; ledger was stale). Active mass-tower choices: N18, N20 |
 | 2026-12-25 | table A −1 | N20 retired into the cited exclusion premise (PR 18966). Active mass-tower choices: N18 only (register: 10 active in all) |
+| 2026-12-25 (evening) | no change | U-bond and U-mb annotated from PRs 19233 and 19489 (section below); issue 18668 closed as done by PR 18669 |
 
 ## A. Named choices of the mass tower
 
@@ -1039,3 +1040,32 @@ PR 17239 (fitted-E₀ producers moved to the bin).
 
 Open in this ledger after this pass: N18 (choice, other swarm) and U-mes (owner's tap). Every other
 row is closed, derived, cited or owned by another thread.
+
+## Two binding results that touch table B (2026-12-25, evening)
+
+Neither result changes a count. Both are preregistered probes, and nothing in production changed.
+
+**U-bond (bond selection): least action and fewest crossings are different rules on bonds.**
+PR 19233 (`computations/probes/least_action_agreement/`, issue 16232) tests `conj:least-action-principle`
+against the fewest-crossings rule. On positive words the two agree exactly: on all 84 gluon words and on
+the covalent bonds built from σ₄, σ₅, σ₆, the dequantised action deg_q tr_M(T_w) equals the crossing
+count, as prop:positive-word-degree says, and both pick σ₅². On the full photon alphabet, with the letters
+V_s = σ_sσ_{s+1}⁻¹, they disagree. Least action picks V₅V₄ (degree −2) in order pe and a four-way tie at
+degree −1 in order ep, while fewest crossings picks σ₅². This does not refute the conjecture, which is
+stated on positive feasible sets. It does mean least action does not settle the bond under the full
+photon alphabet (rem:ilp-covalent-bond) without restricting to positive bonds, so it cannot replace the
+bond choice N11 on its own. The evidence note is on the conjecture (PR 19483).
+
+**U-mb (missing strong binding): the helium-4 pairing term stands in for it.**
+PR 19489 (`computations/probes/he4_pairing_double_count/`, issue 18788). On a level with one pair slot,
+the pairing energy is the pair's own interaction: the Ω = 1 case of `pairingEnergy` in
+`QOU/Nuclear/QuasiSpinSeniorityStaggering.lean` gives −G. The production helium-4 tetrahedron already
+holds 2·b_like = 3.5910 MeV in its two like bonds and adds 3/4·w_tet = 2.5448 MeV of pairing on top.
+If the like bond is that pair's interaction, 71 % of the added term is counted twice. Removing it moves
+every Q_α by exactly −2.5448 MeV and raises the Q_α median error from 17.93 % to 68.03 %. The term is
+therefore doing the work of binding the bond network does not supply, which is the U-mb datum. Whether
+production keeps it is left to the derived-terms work and the owner's card.
+
+Also checked: issue 18668 (pair term split into its disconnected and connected parts) was done by PR 18669,
+which reached main through PR 18632. The disconnected (M − 1)Σg part carries the A² growth, and the
+heavy-nucleus gap sits in the bond term and its scale. The issue is now closed.
