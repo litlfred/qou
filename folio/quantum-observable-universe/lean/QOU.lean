@@ -12681,3 +12681,4 @@ import QOU.StandardModel.GZKCutoffSynchrotronICAndHillasBridge
 import QOU.StandardModel.LeptonicTauMuUniversalityAndLifetimeBridge
 
 import QOU.Nuclear.BuchdahlKeplerSpinAndILoveQBridge
+import QOU.StandardModel.HQEBAndCHadronLifetimeHierarchyBridge
