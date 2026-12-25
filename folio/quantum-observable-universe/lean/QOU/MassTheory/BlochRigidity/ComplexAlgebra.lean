@@ -106,7 +106,8 @@ theorem one_sub_odd {φ : ℂ → ℝ}
     rw [show (1 : ℂ) - 2 = -1 by norm_num, e1, e2]; simp
   by_cases h6 : z ^ 2 - z + 1 = 0
   · have : 1 - z = z⁻¹ := by
-      field_simp; linear_combination -h6
+      apply mul_right_cancel₀ hz0
+      rw [inv_mul_cancel₀ hz0]; linear_combination -h6
     rw [this, hinv z hz0 hz1]
   · have := two_term hinv h5 hz0 hz1 h2 h6
     rw [nsmul_eq_mul] at this
@@ -154,8 +155,9 @@ theorem mixed_eq_mul_im {β : ℂ → ℝ}
     rcases mul_eq_zero.1 this with h | h
     · exact hx0 h
     · exact h1a h
-  have hya : y / x = a := by rw [hydef]; field_simp
-  have hyb : (1 - x) / (1 - y) = b := by rw [h1x, h1y]; field_simp
+  have hya : y / x = a := by rw [hydef, mul_div_cancel_right₀ _ hx0]
+  have hyb : (1 - x) / (1 - y) = b := by
+    rw [h1x, h1y, div_div_div_cancel_right₀ hab', mul_div_cancel_right₀ _ h1a]
   have Hc := h x y hx0 hx1 hy0 hy1 hxy
   rw [hya, hyb] at Hc
   have cj : ∀ z : ℂ, z ≠ 0 → (starRingEnd ℂ) z ≠ 0 := fun z hz => by
